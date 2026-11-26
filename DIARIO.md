@@ -28,6 +28,16 @@
   a ilha pesa 7 KB. Botões de girar (teclado), "Reiniciar" e "Voltar à imagem"; cores pelos tokens, repintadas
   quando o tema muda.
 
+### O que fizemos (subfase 2.3a: Montador, etapas 1 e 2)
+- Motor 3D do Montador: **3Dmol.js** (animação por quadros); Threlte fica para orbitais e arraste 3D.
+- Rigor aprovado: sem orbitais d na "expansão do octeto"; etapa 2 divide a camada de valência do átomo central em
+  elétrons que **participam** e que **não participam** das ligações e conta o total **ao redor do átomo central**.
+- `src/data/atomos-valencia.json`: configuração (CRC p. 1-19/1-20) e eletronegatividade de Pauling (CRC p. 9-74).
+- `src/data/montador.json`: 11 exercícios; a regra da etapa 2 reproduz o AXₙEₘ do `vsepr.json` nos 11.
+- Tokens novos `--erro` e `--aviso` (contraste 5,7–9,1:1 nos dois temas).
+- `Montador.svelte` (no `/estilo`): diagrama 3s/3p clicável, Pauli (erro), Aufbau e Hund (avisos) ao vivo,
+  "Pedir uma dica", configuração final; etapa 2 com o porquê de cada erro e a fórmula AXₙEₘ montada aos poucos.
+
 ### Pendências
 - [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
 - [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.

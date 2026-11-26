@@ -10,6 +10,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { AREAS, NOME_DA_AREA } from '../lib/areas';
 import Estrutura2D from '../components/ilustracoes/Estrutura2D.astro';
 import Molecula3D from '../components/Molecula3D.astro';
+import Montador from '../components/Montador.svelte';
 import vsepr from '../data/vsepr.json';
 
 // Ângulo real da água lido do arquivo de dados (CRC), sem número solto aqui.
@@ -191,6 +192,12 @@ const registros = [
           />
         </li>
       </ul>
+    </section>
+
+    <section aria-labelledby="t-montador">
+      <h2 id="t-montador">Montador de geometria (parte 2.3a)</h2>
+      <p class="legenda">Etapas 1 e 2. Teste com o SF₄ e depois troque a molécula.</p>
+      <Montador client:visible />
     </section>
 
     <section aria-labelledby="t-ilustracoes">

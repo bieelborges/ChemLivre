@@ -181,3 +181,9 @@ aquecer se não for usar.
 Transformar as coordenadas x, y, z de cada átomo num desenho plano, como uma foto: gira-se a molécula para um
 bom ângulo e "achata-se" o eixo de profundidade. Os átomos de trás são desenhados primeiro.
 *Analogia:* a sombra de um modelo de bolas e varetas na parede: a forma 3D vira um desenho 2D que ainda a revela.
+
+**Validação ao vivo**
+O componente confere a resposta a cada clique, e não só no botão "Verificar": se o aluno coloca ↑↑ num orbital, a
+mensagem de Pauli aparece na hora.
+*Analogia:* o professor que, passando pela bancada, avisa "esse béquer está sem rótulo" no momento, e não só na
+correção do relatório.

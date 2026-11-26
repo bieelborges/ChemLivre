@@ -69,7 +69,8 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 - **Astro** (site estático; conteúdo em Markdown/MDX/JSON; JS só nas "ilhas" interativas)
 - **KaTeX + mhchem** para equações e fórmulas (`\ce{...}`), unidades no SI — geradas na construção (zero JS)
 - **3Dmol.js** para moléculas/cristais/proteínas; **Three.js** para visualizações sob medida
-- Framework das ilhas: **Svelte + Threlte** (aprovado em 13/11/2026)
+- Framework das ilhas: **Svelte + Threlte** (aprovado em 13/11/2026). Moléculas (Molecula3D e Montador do VSEPR) usam
+  **3Dmol.js** (decisão de 26/11/2026); Threlte fica para orbitais, lóbulos, arraste 3D e física interativa.
 - Diagramas em **SVG próprio** (+ módulos do D3, como `d3-scale`); **GSAP ScrollTrigger** só em páginas de equipamento;
   **model-viewer** para realidade aumentada (bônus, carregado no clique)
 - **Plotly** fora do padrão (pesado); só se surgir gráfico 3D de superfície

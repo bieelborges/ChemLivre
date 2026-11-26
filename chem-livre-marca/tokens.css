@@ -31,6 +31,12 @@
   --acidos-suave: #E6F4EC;
   --elementos: #A3440B;
   --elementos-suave: #FDEEE4;
+  /* Feedback (26/11/2026): só para mensagens de erro e aviso, nunca decorativo.
+     A mensagem sempre diz o que houve: a cor nunca é a única pista. */
+  --erro: #B42318;
+  --erro-suave: #FDECEA;
+  --aviso: #8A5300;
+  --aviso-suave: #FFF3DC;
 
   /* Espaços (escala 4/8) */
   --espaco-1: 4px;
@@ -95,6 +101,10 @@
     --acidos-suave: #13301F;
     --elementos: #F5A26E;
     --elementos-suave: #3A2213;
+    --erro: #F59A92;
+    --erro-suave: #3B1917;
+    --aviso: #F5C46B;
+    --aviso-suave: #33260C;
   }
 }
 :root[data-tema="escuro"] {
@@ -119,6 +129,10 @@
   --acidos-suave: #13301F;
   --elementos: #F5A26E;
   --elementos-suave: #3A2213;
+  --erro: #F59A92;
+  --erro-suave: #3B1917;
+  --aviso: #F5C46B;
+  --aviso-suave: #33260C;
 }
 
 /* ---------- Fontes (licença SIL OFL 1.1; textos em fonts/OFL-*.txt) ----------

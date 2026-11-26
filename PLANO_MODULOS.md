@@ -95,6 +95,32 @@ Formato de cada módulo: **Conteúdo** (com os acréscimos pedidos) · **Âncora
 ### 2. VSEPR
 - **Conteúdo:** contagem de pares no átomo central, arranjo dos pares × geometria molecular, repulsões (PI–PI > PI–PL > PL–PL), desvios dos ângulos ideais, polaridade.
 - **Âncora — Montador de geometria.** Etapas: (1) o aluno faz a distribuição eletrônica do átomo central; (2) conta os elétrons de valência disponíveis; (3) adiciona pares ligantes e pares isolados; (4) a molécula 3D **se reorganiza** e mostra nome da geometria, ângulos e vetores de dipolo (soma vetorial → polar ou apolar).
+- **Motor 3D do Montador (decidido em 26/11/2026): 3Dmol.js**, o mesmo do `Molecula3D` (zero KB extra). A reorganização
+  da molécula é uma animação curta de **quadros intermediários** (coordenadas interpoladas). **Threlte** fica para quando o
+  objetivo exigir: lóbulos de pares isolados e orbitais com forma, arrastar átomos no espaço 3D, física interativa.
+- **Montador revisado (sugestões do Gabriel, aprovado em 26/11/2026).** Construído em 3 partes:
+  - **2.3a · Etapa 1 — átomo central:** diagrama de energia clicável (s < p), elétrons ↑↓ colocados por clique ou teclado,
+    validação ao vivo de **Pauli** (erro) e **Hund** (aviso), configuração final (ex.: S: [Ne] 3s² 3p⁴) e nº de elétrons
+    de valência; "Dica" revela só o número. **Etapa 2 — contagem (ajustada pelo Gabriel em 26/11/2026):** (a) a
+    **camada de valência do átomo central dividida** em elétrons que **participam** das ligações (um por ligação simples)
+    e que **não participam** (formam os pares isolados); (b) os elétrons que os ligantes trazem; (c) o total **ao redor
+    do átomo central**. Ex.: SF₄: S tem 6 e⁻ de valência → 4 participam (S–F) e 2 não participam (1 par isolado);
+    os 4 F trazem 4 → 6 + 4 = 10 e⁻ = 5 pares (AX₄E). Feedback com o porquê e a fórmula AXₙEₘ já parcial.
+  - **2.3b · Etapa 3 — pares:** botões "+ par ligante" / "+ par isolado", contadores ao vivo (ex.: 2/4), aviso ao passar do
+    total, "Desfazer último par"; quando fecha: "4 pares ligantes + 1 isolado → arranjo bipirâmide trigonal (AX₄E)".
+  - **2.3c · Etapa 4 — geometria e polaridade:** reorganização em 3D, nome da geometria **molecular** e do **arranjo**
+    (geometria dos pares), ângulos ideais com nota de desvio; o aluno **prevê polar/apolar antes** de ver a seta do dipolo.
+  - Gerais: só avança com a etapa certa (ou "ver a resposta"); erro sempre com o porquê; teclado, texto alternativo e
+    cor nunca como única pista; exemplos: SF₄, ClF₃, XeF₂, BrF₅, PCl₅, SF₆, NH₃, H₂O.
+  - **Rigor (aprovado em 26/11/2026; o item 2 foi ajustado na etapa 2 acima):** (1) **não** explicar a "expansão do octeto" por orbitais d (sp³d): hoje se sabe que os d
+    quase não participam; o Montador mostra que o VSEPR funciona com 5 e 6 pares e o porquê fica para o módulo 4
+    (ligação 3c-4e). (2) Na etapa 2, "total de elétrons de valência da **molécula**" (Lewis: SF₄ = 34) é diferente do
+    total **ao redor do átomo central** (VSEPR: 6 + 4 = 10 → 5 pares); usar só o segundo, com esse nome. (3) Ligante
+    **monovalente** (F, Cl, H) conta 1 elétron; O e S terminais (ligação dupla) contam **0**: regra a mostrar.
+    (4) ΔEN precisa de tabela de eletronegatividade com fonte (Pauling, no CRC). (5) Vermelho/amarelo de erro e aviso
+    precisam de **tokens novos** (`--erro`, `--aviso`) com contraste medido nos dois temas.
+  - **Para depois:** vidas, pontuação e "modo avaliação" com relatório vão junto com o motor de questões (2.4) e com o
+    progresso da Fase 7 (login), para não duplicar regras; perguntas de ΔEN e caráter iônico entram como questões da 2.4.
 - **Apoio:** `Molecula3D` para moléculas reais (SF₄, ClF₃, XeF₄, IF₅…); botão de realidade aumentada.
 - **Dados e fontes:** ângulos ideais são geométricos (109,5°, 120°, 90°…); ângulos e momentos de dipolo **reais** vêm do NIST CCCBDB (geometrias experimentais) ou do CRC Handbook.
 - **Celular:** 3D com menos efeitos; pares adicionados por botões grandes ("+ par ligante", "+ par isolado").
