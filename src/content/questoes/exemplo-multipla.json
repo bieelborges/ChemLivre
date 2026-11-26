@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "modulo": "vsepr",
+  "enunciado": "Segundo o modelo VSEPR, qual é a geometria molecular do \\ce{SF4}?",
+  "alternativas": [
+    {
+      "texto": "Tetraédrica",
+      "correta": false,
+      "porque": "Tetraédrica seria para 4 pares ao redor do S, mas há 5 (4 ligantes + 1 isolado)."
+    },
+    {
+      "texto": "Gangorra",
+      "correta": true,
+      "porque": "São 5 pares (AX₄E): arranjo bipirâmide trigonal, com o par isolado numa posição equatorial."
+    },
+    {
+      "texto": "Quadrada plana",
+      "correta": false,
+      "porque": "Quadrada plana é AX₄E₂, com 6 pares; o \\ce{SF4} tem 5."
+    },
+    {
+      "texto": "Pirâmide de base quadrada",
+      "correta": false,
+      "porque": "Essa é a geometria de AX₅E (como o \\ce{IF5}), com 5 ligantes."
+    }
+  ],
+  "dicas": [
+    "Conte os elétrons ao redor do S: os 6 de valência dele e 1 de cada F.",
+    "10 elétrons formam 5 pares: 4 ligantes e 1 isolado (AX₄E).",
+    "Na bipirâmide trigonal, o par isolado prefere uma posição equatorial."
+  ],
+  "resolucao": "O S tem 6 elétrons de valência e cada F traz 1: 10 elétrons, 5 pares (AX₄E). O arranjo é bipirâmide trigonal e o par isolado ocupa uma posição equatorial, onde tem menos vizinhos a 90°. Os 4 F formam uma gangorra.",
+  "fonte": {
+    "tipo": "exemplo",
+    "referencia": "teste do motor (substituir na subfase 2.4c)"
+  },
+  "revisado": false
+}

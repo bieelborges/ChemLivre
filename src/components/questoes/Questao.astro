@@ -1,0 +1,60 @@
+---
+// Questao.astro — mostra uma questão interativa no MDX: <Questao id="vsepr-01" />
+// Aqui (na construção do site) as fórmulas viram HTML pronto; a parte
+// interativa fica na ilha QuestaoInterativa.svelte (client:visible).
+import { getEntry } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import { comFormulas } from '../../lib/formulas';
+import QuestaoInterativa from './QuestaoInterativa.svelte';
+
+interface Props {
+  id: string;
+  /** Número exibido ("Questão 1"). */
+  numero?: number;
+}
+const { id, numero } = Astro.props;
+const q = await getEntry('questoes', id);
+if (!q) throw new Error(`Questão "${id}" não existe em src/content/questoes/`);
+const d = q.data;
+
+// Tudo o que tem texto vira HTML com fórmulas desenhadas.
+const html = {
+  enunciado: comFormulas(d.enunciado),
+  dicas: d.dicas.map(comFormulas),
+  resolucao: comFormulas(d.resolucao),
+};
+const detalhes =
+  d.tipo === 'multipla'
+    ? { tipo: d.tipo, alternativas: d.alternativas.map((a) => ({ html: comFormulas(a.texto), correta: a.correta, porque: comFormulas(a.porque) })) }
+    : d.tipo === 'arrastar'
+      ? {
+          tipo: d.tipo,
+          itens: d.itens.map((i) => ({ id: i.id, html: comFormulas(i.texto) })),
+          alvos: d.alvos.map((a) => ({ id: a.id, html: comFormulas(a.texto) })),
+          resposta: d.resposta,
+        }
+      : d.tipo === 'slider'
+        ? { tipo: d.tipo, min: d.min, max: d.max, passo: d.passo, unidade: d.unidade, resposta: d.resposta, tolerancia: d.tolerancia }
+        : { tipo: d.tipo, lacunas: d.lacunas.map((l) => ({ rotulo: comFormulas(l.rotulo), opcoes: l.opcoes, correta: l.correta })) };
+
+const rotuloFonte = { autoral: 'Questão autoral', inspirada: 'Questão nova, inspirada em', adaptada: 'Adaptada de', exemplo: 'Exemplo para testar o motor' }[
+  d.fonte.tipo
+];
+---
+
+<figure class="cartao questao">
+  <QuestaoInterativa client:visible id={q.id} numero={numero} html={html} detalhes={detalhes} />
+  <figcaption class="legenda">
+    {rotuloFonte}{d.fonte.tipo !== 'autoral' && d.fonte.tipo !== 'exemplo' && `: ${d.fonte.referencia}`}
+    {d.fonte.dados && <span> · Dados: {d.fonte.dados}</span>}
+    {!d.revisado && <span> · em revisão</span>}
+  </figcaption>
+</figure>
+
+<style>
+  .questao {
+    margin: 0;
+    display: grid;
+    gap: var(--espaco-3);
+  }
+</style>

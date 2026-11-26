@@ -37,4 +37,63 @@ const paginas = defineCollection({
   }),
 });
 
-export const collections = { inorganica, paginas };
+/**
+ * Questões interativas (uma por arquivo .json em src/content/questoes/).
+ * Quatro tipos: múltipla escolha, arrastar (associar), slider e preencher diagrama.
+ * Toda questão PRECISA ter fonte, dicas em passos, resolução e 'revisado'.
+ * Textos podem ter fórmulas: \ce{SF4} e $104{,}5^\circ$ (desenhadas na construção).
+ */
+const fonteQuestao = z.object({
+  /** autoral = criada para o Chem Livre; inspirada = modelo de prova/livro, enunciado e dados novos;
+   *  adaptada = exercício de livro reescrito (citar livro, edição e nº). exemplo = só para testar o motor. */
+  tipo: z.enum(['autoral', 'inspirada', 'adaptada', 'exemplo']),
+  /** Referência legível: "Russell, Química Geral, vol. 1, p. 410" ou "modelo: EUQ 2026/1". */
+  referencia: z.string(),
+  /** Dados numéricos usados e de onde vêm (ex.: "ângulo H–O–H: CRC 84ª ed., p. 9-19"). */
+  dados: z.string().optional(),
+});
+const base = {
+  modulo: z.string(),
+  enunciado: z.string(),
+  dicas: z.array(z.string()).min(1),
+  resolucao: z.string(),
+  fonte: fonteQuestao,
+  revisado: z.boolean().default(false),
+};
+const questoes = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/questoes' }),
+  schema: z.discriminatedUnion('tipo', [
+    z.object({
+      tipo: z.literal('multipla'),
+      ...base,
+      alternativas: z.array(z.object({ texto: z.string(), correta: z.boolean(), porque: z.string() })).min(2),
+    }),
+    z.object({
+      tipo: z.literal('arrastar'),
+      ...base,
+      /** Itens (que o aluno arrasta) e alvos (onde solta); 'resposta' diz o alvo certo de cada item. */
+      itens: z.array(z.object({ id: z.string(), texto: z.string() })).min(2),
+      alvos: z.array(z.object({ id: z.string(), texto: z.string() })).min(2),
+      resposta: z.record(z.string(), z.string()),
+    }),
+    z.object({
+      tipo: z.literal('slider'),
+      ...base,
+      min: z.number(),
+      max: z.number(),
+      passo: z.number(),
+      unidade: z.string(),
+      resposta: z.number(),
+      /** Aceita respostas a até ± tolerância da resposta. */
+      tolerancia: z.number(),
+    }),
+    z.object({
+      tipo: z.literal('diagrama'),
+      ...base,
+      /** Lacunas de um esquema: cada uma com as opções e a certa. */
+      lacunas: z.array(z.object({ rotulo: z.string(), opcoes: z.array(z.string()).min(2), correta: z.string() })).min(1),
+    }),
+  ]),
+});
+
+export const collections = { inorganica, paginas, questoes };

@@ -1,0 +1,365 @@
+<script lang="ts">
+  // ============================================================
+  // QuestaoInterativa.svelte — o motor das questões (4 tipos).
+  // Recebe o HTML já pronto (fórmulas desenhadas na construção) e
+  // cuida só da interação: responder, verificar, dicas e resolução.
+  // As dicas vêm do tutor (src/lib/tutor.ts), uma de cada vez.
+  // ============================================================
+  import { proximaDica } from '../../lib/tutor';
+
+  type Alt = { html: string; correta: boolean; porque: string };
+  type Item = { id: string; html: string };
+  type Detalhes =
+    | { tipo: 'multipla'; alternativas: Alt[] }
+    | { tipo: 'arrastar'; itens: Item[]; alvos: Item[]; resposta: Record<string, string> }
+    | { tipo: 'slider'; min: number; max: number; passo: number; unidade: string; resposta: number; tolerancia: number }
+    | { tipo: 'diagrama'; lacunas: { rotulo: string; opcoes: string[]; correta: string }[] };
+
+  interface Props {
+    id: string;
+    numero?: number;
+    html: { enunciado: string; dicas: string[]; resolucao: string };
+    detalhes: Detalhes;
+  }
+  let { id, numero, html, detalhes }: Props = $props();
+
+  // ---------- estado comum ----------
+  let resultado = $state<'certo' | 'errado' | null>(null);
+  let explicacao = $state(''); // HTML: por que errou (ou acertou)
+  let dicasVistas = $state<string[]>([]);
+  let verResolucao = $state(false);
+  // svelte-ignore state_referenced_locally
+  const tutor = { id, dicas: html.dicas };
+  function pedirDica() {
+    const d = proximaDica(tutor, dicasVistas.length);
+    if (d) dicasVistas = [...dicasVistas, d];
+  }
+  const acabaramDicas = $derived(dicasVistas.length >= html.dicas.length);
+
+  // ---------- múltipla escolha ----------
+  let escolhida = $state<number | null>(null);
+
+  // ---------- arrastar (associar item → alvo) ----------
+  let associacao = $state<Record<string, string>>({}); // item -> alvo
+  let itemSelecionado = $state<string | null>(null);
+  function soltar(item: string, alvo: string) {
+    associacao = { ...associacao, [item]: alvo };
+    itemSelecionado = null;
+    resultado = null;
+  }
+  function clicarAlvo(alvo: string) {
+    if (itemSelecionado) soltar(itemSelecionado, alvo);
+  }
+  const itensNoAlvo = (alvo: string) => (detalhes.tipo === 'arrastar' ? detalhes.itens.filter((i) => associacao[i.id] === alvo) : []);
+  const itensSoltos = $derived(detalhes.tipo === 'arrastar' ? detalhes.itens.filter((i) => !associacao[i.id]) : []);
+
+  // ---------- slider ----------
+  // svelte-ignore state_referenced_locally
+  let valor = $state(detalhes.tipo === 'slider' ? detalhes.min : 0);
+  const virgula = (x: number) => String(x).replace('.', ',');
+
+  // ---------- diagrama (lacunas) ----------
+  // svelte-ignore state_referenced_locally
+  let preenchido = $state<string[]>(detalhes.tipo === 'diagrama' ? detalhes.lacunas.map(() => '') : []);
+
+  // ---------- verificar ----------
+  function verificar() {
+    if (detalhes.tipo === 'multipla') {
+      if (escolhida === null) return;
+      const a = detalhes.alternativas[escolhida];
+      resultado = a.correta ? 'certo' : 'errado';
+      explicacao = a.porque;
+    } else if (detalhes.tipo === 'arrastar') {
+      const errados = detalhes.itens.filter((i) => associacao[i.id] !== detalhes.resposta[i.id]);
+      resultado = errados.length === 0 ? 'certo' : 'errado';
+      explicacao = errados.length === 0 ? '' : `${errados.length} associação(ões) ainda não estão certas. Reveja as destacadas.`;
+    } else if (detalhes.tipo === 'slider') {
+      const ok = Math.abs(valor - detalhes.resposta) <= detalhes.tolerancia;
+      resultado = ok ? 'certo' : 'errado';
+      explicacao = ok ? '' : valor > detalhes.resposta ? 'O valor está alto demais.' : 'O valor está baixo demais.';
+    } else {
+      const errados = detalhes.lacunas.filter((l, k) => preenchido[k] !== l.correta).length;
+      resultado = errados === 0 ? 'certo' : 'errado';
+      explicacao = errados === 0 ? '' : `${errados} lacuna(s) ainda não estão certas.`;
+    }
+  }
+  const podeVerificar = $derived(
+    detalhes.tipo === 'multipla'
+      ? escolhida !== null
+      : detalhes.tipo === 'arrastar'
+        ? detalhes.itens.every((i) => associacao[i.id])
+        : detalhes.tipo === 'diagrama'
+          ? preenchido.every((x) => x)
+          : true,
+  );
+</script>
+
+<div class="q">
+  <div class="enunciado">
+    {#if numero}<p class="rotulo numero">Questão {numero}</p>{/if}
+    <div>{@html html.enunciado}</div>
+  </div>
+
+  <!-- MÚLTIPLA ESCOLHA -->
+  {#if detalhes.tipo === 'multipla'}
+    <fieldset class="alternativas">
+      <legend class="so-leitor">Alternativas</legend>
+      {#each detalhes.alternativas as a, k}
+        <label class:marcada={escolhida === k}>
+          <input type="radio" name={`q-${id}`} value={k} onchange={() => ((escolhida = k), (resultado = null))} />
+          <span class="letra mono">{String.fromCharCode(97 + k)})</span>
+          <span>{@html a.html}</span>
+        </label>
+      {/each}
+    </fieldset>
+
+  <!-- ARRASTAR -->
+  {:else if detalhes.tipo === 'arrastar'}
+    <p class="legenda">Arraste cada item para o seu lugar, ou clique no item e depois no lugar (também funciona pelo teclado).</p>
+    <div class="banco" role="group" aria-label="Itens para associar">
+      {#each itensSoltos as i}
+        <button
+          type="button"
+          class="ficha"
+          class:selecionada={itemSelecionado === i.id}
+          aria-pressed={itemSelecionado === i.id}
+          draggable="true"
+          ondragstart={(e) => e.dataTransfer?.setData('text/plain', i.id)}
+          onclick={() => (itemSelecionado = itemSelecionado === i.id ? null : i.id)}
+        >{@html i.html}</button>
+      {/each}
+      {#if itensSoltos.length === 0}<span class="legenda">Todos os itens foram colocados.</span>{/if}
+    </div>
+    <div class="alvos">
+      {#each detalhes.alvos as a}
+        <div
+          class="alvo"
+          role="button"
+          tabindex="0"
+          aria-label={`Colocar aqui o item selecionado`}
+          ondragover={(e) => e.preventDefault()}
+          ondrop={(e) => {
+            e.preventDefault();
+            const item = e.dataTransfer?.getData('text/plain');
+            if (item) soltar(item, a.id);
+          }}
+          onclick={() => clicarAlvo(a.id)}
+          onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), clicarAlvo(a.id))}
+        >
+          <span class="nome-alvo">{@html a.html}</span>
+          {#each itensNoAlvo(a.id) as i}
+            <button
+              type="button"
+              class="ficha colocada"
+              class:errada={resultado === 'errado' && detalhes.resposta[i.id] !== a.id}
+              onclick={(e) => {
+                e.stopPropagation();
+                const { [i.id]: _, ...resto } = associacao;
+                associacao = resto;
+                resultado = null;
+              }}
+              aria-label="Tirar este item daqui"
+            >{@html i.html} ×</button>
+          {/each}
+        </div>
+      {/each}
+    </div>
+
+  <!-- SLIDER -->
+  {:else if detalhes.tipo === 'slider'}
+    <label class="slider">
+      <span class="valor mono" aria-live="polite">{virgula(valor)} {detalhes.unidade}</span>
+      <input type="range" min={detalhes.min} max={detalhes.max} step={detalhes.passo} bind:value={valor} oninput={() => (resultado = null)} aria-label="Valor da resposta" />
+      <span class="limites legenda"><span>{virgula(detalhes.min)}</span><span>{virgula(detalhes.max)}</span></span>
+    </label>
+
+  <!-- PREENCHER DIAGRAMA -->
+  {:else}
+    <div class="lacunas">
+      {#each detalhes.lacunas as l, k}
+        <label class="lacuna" class:errada={resultado === 'errado' && preenchido[k] !== l.correta}>
+          <span>{@html l.rotulo}</span>
+          <select bind:value={preenchido[k]} onchange={() => (resultado = null)}>
+            <option value="" disabled>escolha…</option>
+            {#each l.opcoes as o}<option value={o}>{o}</option>{/each}
+          </select>
+        </label>
+      {/each}
+    </div>
+  {/if}
+
+  <div class="acoes">
+    <button type="button" class="botao botao-principal" onclick={verificar} disabled={!podeVerificar}>Verificar</button>
+    <button type="button" class="botao botao-secundario" onclick={pedirDica} disabled={acabaramDicas}>
+      {dicasVistas.length === 0 ? 'Pedir uma dica' : acabaramDicas ? 'Sem mais dicas' : 'Outra dica'}
+    </button>
+    <button type="button" class="botao botao-secundario" onclick={() => (verResolucao = !verResolucao)}>
+      {verResolucao ? 'Esconder resolução' : 'Ver resolução'}
+    </button>
+  </div>
+
+  <div aria-live="polite">
+    {#if resultado}
+      <div class={`msg ${resultado}`}>
+        <strong>{resultado === 'certo' ? 'Certo!' : 'Ainda não.'}</strong>
+        {#if explicacao}<span>{@html explicacao}</span>{/if}
+      </div>
+    {/if}
+    {#if dicasVistas.length}
+      <ol class="dicas">
+        {#each dicasVistas as d, k}<li><strong>Dica {k + 1}:</strong> {@html d}</li>{/each}
+      </ol>
+    {/if}
+    {#if verResolucao}
+      <div class="resolucao"><strong>Resolução comentada.</strong> {@html html.resolucao}</div>
+    {/if}
+  </div>
+</div>
+
+<style>
+  .q {
+    display: grid;
+    gap: var(--espaco-3);
+  }
+  .numero {
+    margin: 0 0 var(--espaco-1);
+    color: var(--destaque-texto);
+  }
+  .alternativas {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .alternativas label {
+    display: flex;
+    gap: var(--espaco-2);
+    align-items: baseline;
+    padding: var(--espaco-2) var(--espaco-3);
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-sm);
+    cursor: pointer;
+    min-height: var(--altura-toque);
+  }
+  .alternativas label.marcada {
+    border-color: var(--destaque);
+    background: var(--destaque-suave);
+  }
+  .alternativas input {
+    accent-color: var(--destaque);
+  }
+  .banco,
+  .alvos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  .alvos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--espaco-6) * 3), 1fr));
+  }
+  .alvo {
+    display: grid;
+    gap: var(--espaco-2);
+    align-content: start;
+    min-height: calc(var(--altura-toque) * 2);
+    padding: var(--espaco-3);
+    border: var(--borda-fina) dashed var(--texto-secundario);
+    border-radius: var(--raio-sm);
+    cursor: pointer;
+  }
+  .nome-alvo {
+    font-weight: 600;
+    color: var(--texto);
+  }
+  .ficha {
+    min-height: var(--altura-toque);
+    padding: var(--espaco-1) var(--espaco-3);
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-pilula);
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+    cursor: grab;
+  }
+  .ficha.selecionada {
+    outline: var(--contorno-foco) solid var(--destaque);
+    background: var(--destaque-suave);
+  }
+  .ficha.colocada {
+    background: var(--destaque-suave);
+    color: var(--destaque-texto);
+    cursor: pointer;
+  }
+  .ficha.errada,
+  .lacuna.errada select {
+    outline: var(--contorno-foco) solid var(--erro);
+  }
+  .slider {
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .valor {
+    font-size: var(--tamanho-h3);
+    color: var(--texto);
+  }
+  .slider input {
+    width: 100%;
+    min-height: var(--altura-toque);
+    accent-color: var(--destaque);
+  }
+  .limites {
+    display: flex;
+    justify-content: space-between;
+  }
+  .lacunas {
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .lacuna {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+  }
+  select {
+    min-height: var(--altura-toque);
+    padding: 0 var(--espaco-3);
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-sm);
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+  }
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  .msg,
+  .resolucao {
+    padding: var(--espaco-2) var(--espaco-3);
+    border-radius: var(--raio-sm);
+    margin-top: var(--espaco-2);
+  }
+  .msg.certo,
+  .resolucao {
+    background: var(--destaque-suave);
+    color: var(--destaque-texto);
+  }
+  .resolucao {
+    color: var(--texto);
+  }
+  .msg.errado {
+    background: var(--erro-suave);
+    color: var(--erro);
+  }
+  .dicas {
+    margin: var(--espaco-2) 0 0;
+    padding-left: var(--espaco-4);
+    display: grid;
+    gap: var(--espaco-1);
+  }
+</style>

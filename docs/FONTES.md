@@ -33,6 +33,7 @@ Não fornecem dados ao site; servem de ideia, comparação ou referência a link
 | StudyFetch – Sparky Visuals | plataforma comercial de tutor por IA | https://www.studyfetch.com/features/sparke-visuals | ideia: dica socrática; futuro tutor |
 | Carrossel "Chemistry Activities for High Schoolers" (adroit) | post do Instagram | https://www.instagram.com/p/Df_mXQfpV-v/ | ideia da página "Para além da sala de aula" |
 | Zoho Mail – plano grátis | serviço | https://www.zoho.com/mail/zohomail-pricing.html | e-mail da marca |
+| DeepChem – "The Basic Tools of the Deep Life Sciences" | tutorial (Python, Colab) | https://deepchem.io/tutorials/the-basic-tools-of-the-deep-life-sciences/ | "Para além da sala de aula" (Química computacional / ML); licença: conferir no GitHub do DeepChem |
 | Crossref · OpenAlex · Unpaywall | APIs bibliográficas | https://www.crossref.org · https://openalex.org · https://unpaywall.org | completar dados da estante |
 
 ## Como acrescentar uma fonte

@@ -72,6 +72,16 @@
   (CRC/NIST). Não desenhamos seta resultante: os pares isolados também contribuem (ex.: NF₃).
 - Regra conferida nas 11 moléculas: as 5 polares têm dipolo medido ≠ 0; as 6 apolares têm 0 ou não aparecem na tabela.
 
+### Subfase 2.4a: motor de questões (26/11/2026)
+- Regras novas: texto dos módulos com base nos livros e artigos, **com página citada**; provas e exercícios servem de
+  **modelo** e o site publica questões **novas**. Arquivos de prova ficam só em `referencias/`.
+- Livros novos no acervo: Russell vol. 1 (texto pesquisável; VSEPR nas p. 410–419 do PDF), Brady vol. 1 (escaneado),
+  Atkins *Princípios* (o PDF só tem a 2ª parte do livro: **sem** o capítulo de VSEPR).
+- Questões em `src/content/questoes/*.json` (o site não constrói se faltar fonte, dicas, resolução ou `revisado`).
+  `Questao.astro` desenha as fórmulas na construção; `QuestaoInterativa.svelte` faz os 4 tipos: múltipla escolha
+  (com o porquê de cada alternativa), arrastar (com alternativa por clique/teclado), slider (com tolerância) e
+  preencher diagrama. "Pedir uma dica" (via `tutor.ts`) e "Ver resolução". 4 questões de **exemplo** no `/estilo`.
+
 ### Pendências
 - [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
 - [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.

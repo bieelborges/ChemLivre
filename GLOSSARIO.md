@@ -192,3 +192,8 @@ correção do relatório.
 Vetor que mede a separação de cargas numa ligação ou molécula. Pela IUPAC, ele aponta do polo negativo (δ−) para o
 positivo (δ+). Muitos livros de Química Geral desenham a seta ao contrário, para o δ−; o Chem Livre usa a IUPAC e avisa.
 *Analogia:* uma bússola cujo ponteiro sempre indica onde está o "lado positivo" da molécula.
+
+**Esquema (com união discriminada)**
+O "formulário obrigatório" de cada questão: o campo `tipo` decide quais outros campos ela precisa ter (múltipla
+escolha precisa de `alternativas`; slider, de `min`, `max` e `resposta`). Se faltar algo, o site não é construído.
+*Analogia:* a ficha de cadastro de um reagente que muda conforme a classe: um ácido pede concentração; um sólido, pureza.

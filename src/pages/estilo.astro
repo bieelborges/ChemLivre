@@ -11,6 +11,7 @@ import { AREAS, NOME_DA_AREA } from '../lib/areas';
 import Estrutura2D from '../components/ilustracoes/Estrutura2D.astro';
 import Molecula3D from '../components/Molecula3D.astro';
 import Montador from '../components/Montador.svelte';
+import Questao from '../components/questoes/Questao.astro';
 import vsepr from '../data/vsepr.json';
 
 // Ângulo real da água lido do arquivo de dados (CRC), sem número solto aqui.
@@ -198,6 +199,15 @@ const registros = [
       <h2 id="t-montador">Montador de geometria (parte 2.3a)</h2>
       <p class="legenda">Etapas 1 e 2. Teste com o SF₄ e depois troque a molécula.</p>
       <Montador client:visible />
+    </section>
+
+    <section aria-labelledby="t-questoes">
+      <h2 id="t-questoes">Motor de questões (4 tipos)</h2>
+      <p class="legenda">Questões de EXEMPLO, só para testar o motor. As do módulo chegam na subfase 2.4c.</p>
+      <Questao id="exemplo-multipla" numero={1} />
+      <Questao id="exemplo-arrastar" numero={2} />
+      <Questao id="exemplo-slider" numero={3} />
+      <Questao id="exemplo-diagrama" numero={4} />
     </section>
 
     <section aria-labelledby="t-ilustracoes">
