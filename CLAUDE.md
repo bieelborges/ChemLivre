@@ -138,3 +138,6 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 ## Qualidade do conteúdo químico
 - Linguagem rigorosa de nível superior, mas clara; citar livros-texto clássicos e IUPAC.
 - **Nunca inventar valores.** Na dúvida sobre constante/dado/mecanismo, sinalizar para o usuário conferir.
+- **Fontes de consulta** (regra de 26/11/2026): todo material usado para conferir dado ou conteúdo fica **salvo em
+  `referencias/`** (e no `inventario.csv`) **ou listado em `docs/FONTES.md`** com link para acessar, comprar ou verificar se o
+  Gabriel tem. Livros: citar edição e página; bases online: URL. Fonte de dados principal hoje: CRC Handbook, 84ª ed. (PDF local).

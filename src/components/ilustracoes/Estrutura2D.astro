@@ -1,0 +1,227 @@
+---
+// Estrutura2D.astro — registro C do guia de ilustração (bolas e varetas em 2D).
+// Você descreve a molécula (átomos, ligações, pares isolados, ângulos) e o
+// componente desenha em SVG, com as cores e raios de src/data/elementos-desenho.json.
+// Sem JavaScript no navegador: tudo é gerado na construção do site.
+//
+// Exemplo no MDX:
+// <Estrutura2D descricao="Água: angular, ângulo H–O–H de 104,5°"
+//   atomos={[{ el: 'O', x: 160, y: 90 }, { el: 'H', x: 100, y: 150 }, { el: 'H', x: 220, y: 150 }]}
+//   ligacoes={[{ a: 0, b: 1 }, { a: 0, b: 2 }]}
+//   pares={[{ atomo: 0, angulo: -120 }, { atomo: 0, angulo: -60 }]} />
+import dados from '../../data/elementos-desenho.json';
+
+type Tipo = 'simples' | 'dupla' | 'tripla' | 'cunha' | 'tracejada';
+interface Atomo { el: keyof typeof dados.elementos; x: number; y: number }
+interface Ligacao { a: number; b: number; tipo?: Tipo }
+interface Par { atomo: number; /** direção em graus (0 = direita, -90 = para cima) */ angulo: number }
+interface Angulo { a: number; centro: number; b: number; texto: string }
+
+interface Props {
+  /** Descrição em texto (obrigatória): é o que o leitor de tela lê. */
+  descricao: string;
+  atomos: Atomo[];
+  ligacoes?: Ligacao[];
+  pares?: Par[];
+  angulos?: Angulo[];
+  /** Pixels por picômetro: escala ÚNICA para todos os átomos desta figura. */
+  escala?: number;
+  largura?: number;
+  altura?: number;
+}
+
+const { descricao, atomos, ligacoes = [], pares = [], angulos = [], escala = 0.45, largura = 320, altura = 220 } =
+  Astro.props;
+
+const info = (el: Atomo['el']) => dados.elementos[el];
+const raio = (el: Atomo['el']) => info(el).raio_pm * escala;
+
+// Vetor unitário de a para b, e o perpendicular a ele.
+function direcao(i: number, j: number) {
+  const dx = atomos[j].x - atomos[i].x;
+  const dy = atomos[j].y - atomos[i].y;
+  const d = Math.hypot(dx, dy) || 1;
+  return { ux: dx / d, uy: dy / d, px: -dy / d, py: dx / d, d };
+}
+
+// Traços de cada ligação (desenhados ANTES dos átomos, que cobrem as pontas).
+function tracos(l: Ligacao) {
+  const A = atomos[l.a];
+  const B = atomos[l.b];
+  const { ux, uy, px, py, d } = direcao(l.a, l.b);
+  const tipo = l.tipo ?? 'simples';
+  const linha = (o: number) => ({ x1: A.x + px * o, y1: A.y + py * o, x2: B.x + px * o, y2: B.y + py * o });
+  if (tipo === 'dupla') return { linhas: [linha(-4), linha(4)] };
+  if (tipo === 'tripla') return { linhas: [linha(-6), linha(0), linha(6)] };
+  if (tipo === 'cunha') {
+    // Cunha cheia: estreita no átomo A, larga no átomo B (ligação "saindo" do papel).
+    const w = 7;
+    const pontos = `${A.x},${A.y} ${B.x + px * w},${B.y + py * w} ${B.x - px * w},${B.y - py * w}`;
+    return { cunha: pontos };
+  }
+  if (tipo === 'tracejada') {
+    // Cunha tracejada: traços que crescem de A para B (ligação "entrando" no papel).
+    const n = 7;
+    const inicio = raio(A.el);
+    const linhas = Array.from({ length: n }, (_, k) => {
+      const t = (inicio + ((d - inicio) * (k + 1)) / (n + 1)) / d;
+      const meio = 1.5 + 6 * t;
+      const cx = A.x + ux * d * t;
+      const cy = A.y + uy * d * t;
+      return { x1: cx + px * meio, y1: cy + py * meio, x2: cx - px * meio, y2: cy - py * meio };
+    });
+    return { linhas, fino: true };
+  }
+  return { linhas: [linha(0)] };
+}
+
+// Par isolado: um lóbulo com dois pontos, na direção pedida.
+function par(p: Par) {
+  const A = atomos[p.atomo];
+  const r = raio(A.el);
+  const rad = (p.angulo * Math.PI) / 180;
+  const dist = r + 14;
+  const cx = A.x + Math.cos(rad) * dist;
+  const cy = A.y + Math.sin(rad) * dist;
+  const px = -Math.sin(rad) * 4;
+  const py = Math.cos(rad) * 4;
+  return { cx, cy, rot: p.angulo, pontos: [{ x: cx + px, y: cy + py }, { x: cx - px, y: cy - py }] };
+}
+
+// Arco de ângulo entre as ligações centro→a e centro→b, com o rótulo.
+function arco(g: Angulo) {
+  const C = atomos[g.centro];
+  const r = raio(C.el) + 16;
+  const a1 = Math.atan2(atomos[g.a].y - C.y, atomos[g.a].x - C.x);
+  let a2 = Math.atan2(atomos[g.b].y - C.y, atomos[g.b].x - C.x);
+  let delta = a2 - a1;
+  while (delta > Math.PI) delta -= 2 * Math.PI;
+  while (delta < -Math.PI) delta += 2 * Math.PI;
+  a2 = a1 + delta;
+  const p1 = { x: C.x + Math.cos(a1) * r, y: C.y + Math.sin(a1) * r };
+  const p2 = { x: C.x + Math.cos(a2) * r, y: C.y + Math.sin(a2) * r };
+  const meio = a1 + delta / 2;
+  const rotulo = { x: C.x + Math.cos(meio) * (r + 16), y: C.y + Math.sin(meio) * (r + 16) };
+  return { d: `M${p1.x},${p1.y} A${r},${r} 0 0 ${delta > 0 ? 1 : 0} ${p2.x},${p2.y}`, rotulo };
+}
+---
+
+<svg
+  class="estrutura"
+  viewBox={`0 0 ${largura} ${altura}`}
+  role="img"
+  aria-label={descricao}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <g class="ligacoes">
+    {
+      ligacoes.map((l) => {
+        const t = tracos(l);
+        return t.cunha ? (
+          <polygon class="cunha" points={t.cunha} />
+        ) : (
+          t.linhas!.map((s) => <line class:list={['ligacao', { fino: t.fino }]} {...s} />)
+        );
+      })
+    }
+  </g>
+  <g class="pares">
+    {
+      pares.map((p) => {
+        const q = par(p);
+        return (
+          <g>
+            <ellipse class="lobulo" cx={q.cx} cy={q.cy} rx="13" ry="8" transform={`rotate(${q.rot} ${q.cx} ${q.cy})`} />
+            {q.pontos.map((pt) => <circle class="eletron" cx={pt.x} cy={pt.y} r="2.2" />)}
+          </g>
+        );
+      })
+    }
+  </g>
+  <g class="angulos">
+    {
+      angulos.map((g) => {
+        const q = arco(g);
+        return (
+          <g>
+            <path class="arco" d={q.d} />
+            <text class="valor" x={q.rotulo.x} y={q.rotulo.y} text-anchor="middle" dominant-baseline="middle">{g.texto}</text>
+          </g>
+        );
+      })
+    }
+  </g>
+  <g class="atomos">
+    {
+      atomos.map((a) => {
+        const e = info(a.el);
+        return (
+          <g>
+            <circle
+              class="atomo"
+              cx={a.x}
+              cy={a.y}
+              r={raio(a.el)}
+              style={`fill: var(${e.cor}); stroke: var(--texto)`}
+            />
+            <text
+              class="simbolo"
+              x={a.x}
+              y={a.y}
+              text-anchor="middle"
+              dominant-baseline="central"
+              style={`fill: var(${e.texto}); font-size: ${Math.max(12, raio(a.el) * 1.05)}px`}
+            >
+              {a.el}
+            </text>
+          </g>
+        );
+      })
+    }
+  </g>
+</svg>
+
+<style>
+  .estrutura {
+    width: 100%;
+    height: auto;
+  }
+  .ligacao,
+  .arco {
+    stroke: var(--texto);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    fill: none;
+  }
+  .ligacao.fino {
+    stroke-width: 2;
+  }
+  .arco {
+    stroke: var(--texto-secundario);
+    stroke-width: 1.5;
+  }
+  .cunha {
+    fill: var(--texto);
+  }
+  .atomo {
+    stroke-width: 2;
+  }
+  .simbolo {
+    font-family: var(--fonte-mono);
+    /* tamanho calculado pelo raio de cada átomo (atributo style acima) */
+    font-weight: 600;
+  }
+  .lobulo {
+    fill: var(--destaque-suave);
+    stroke: var(--texto-secundario);
+    stroke-width: 1.5;
+  }
+  .eletron {
+    fill: var(--texto);
+  }
+  .valor {
+    fill: var(--texto);
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-legenda);
+  }
+</style>

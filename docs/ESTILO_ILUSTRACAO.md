@@ -112,6 +112,8 @@ Como os modelos simples que escolhi (bolas e ligações):
   C cinza-grafite, H branco com contorno, O vermelho (`--coordenacao`), N azul
   (`--destaque`), Cl e F verde (`--acidos`), S amarelo (`--solidos`), metais em
   `--redox`. Mantenha a convenção para o aluno reconhecer.
+  Aprovado em 26/11/2026 para os demais: B e P em `--elementos`, I em `--redox`, Xe em `--destaque-suave`
+  com contorno. Raios e cores em `src/data/elementos-desenho.json`; componente `Estrutura2D.astro`.
 - Raio proporcional ao raio covalente (escala única por ilustração) e ângulos
   reais. Cunha e tracejado para 3D em 2D.
 - Cargas parciais (δ+ δ−), interações (linhas tracejadas) e setas de força em

@@ -5,6 +5,28 @@
 
 ---
 
+## Fase 2 — Módulo VSEPR (iniciada em 26/11/2026)
+
+### O que fizemos (subfase 2.1)
+- `src/data/vsepr.json`: 13 geometrias ideais (AX₂ a AX₄E₂) e 12 moléculas com dados experimentais de **duas fontes**:
+  CRC Handbook, 84ª ed. (principal, com página) e NIST CCCBDB (conferência, com URL). Tudo com `revisado: false`.
+- O CRC confirmou a correção do ClF₃ (par axial com ligações longas) e preencheu o IF₅ (∠Fax–I–Feq 82,1°; 2,18 D).
+  O SF₄ não está na tabela de estruturas da 84ª edição: a geometria dele fica só com o NIST.
+- Nova regra: toda fonte de consulta fica salva em `referencias/` ou listada em `docs/FONTES.md` com link.
+
+- **Registro C (moléculas):** componente `src/components/ilustracoes/Estrutura2D.astro` (átomos, ligações simples,
+  dupla e tripla, cunha cheia e tracejada, pares isolados e arcos de ângulo), em SVG gerado na construção (zero
+  JavaScript). Raios de Cordero (2008) e cores por tokens em `src/data/elementos-desenho.json`. Exemplos na página
+  `/estilo`: H₂O (ângulo lido do CRC), CH₄ em perspectiva e CO₂.
+
+### Pendências
+- [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
+- [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.
+- [ ] Conferir os raios de Cordero no artigo (lidos por uma tabela que o reproduz).
+- [ ] Escolher qual fonte o site mostra quando as duas diferem (ex.: H₂O 1,8546 D no CRC e 1,857 D no NIST).
+
+---
+
 ## Fase 1 — Esqueleto do site (18/11 a 26/11/2026, concluída)
 
 ### O que fizemos
@@ -55,7 +77,8 @@
 - [ ] criar o Instagram da marca; 
 - [x] Fontes recortadas (26/11/2026): de 286 para 134 KB. A Hubot Sans modificada passou a se chamar **Chem Livre Sans**
   (exigência do nome reservado da OFL); detalhes em `chem-livre-marca/fonts/LEIA-ME.md`.
-- [ ] Medir o Lighthouse no celular (meta ≥ 90) em pagespeed.web.dev — tarefa do Gabriel depois do próximo envio.
+- [x] Lighthouse (PageSpeed Insights, 26/11/2026): **100 / 100 / 100 / 100** (desempenho, acessibilidade, práticas
+  recomendadas, SEO) no celular e no computador. Meta era ≥ 90.
 - [x] `biblioteca-imagens/` e `.zip` fora do Git, exceto `biblioteca-imagens/selecionadas/` (81 imagens de uso livre,
   licenças conferidas, créditos completos e textos das licenças junto) — 18/11/2026.
 - [ ] Teste "Equipamentos por dentro": escolher a fonte do ε do KMnO₄ em 525 nm (a literatura diverge:

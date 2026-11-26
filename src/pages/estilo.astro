@@ -8,6 +8,15 @@ import 'katex/contrib/mhchem';
 import 'katex/dist/katex.min.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AREAS, NOME_DA_AREA } from '../lib/areas';
+import Estrutura2D from '../components/ilustracoes/Estrutura2D.astro';
+import vsepr from '../data/vsepr.json';
+
+// Ângulo real da água lido do arquivo de dados (CRC), sem número solto aqui.
+const agua = vsepr.moleculas.find((m) => m.formula === 'H2O')!;
+const anguloAgua = agua.crc.angulos![0].valor.toFixed(1).replace('.', ',');
+// Posições: H a 100 px do O, separados pelo ângulo real.
+const meio = ((agua.crc.angulos![0].valor / 2) * Math.PI) / 180;
+const hAgua = (lado: number) => ({ el: 'H' as const, x: 160 + lado * 100 * Math.sin(meio), y: 95 + 100 * Math.cos(meio) });
 
 // Fórmula de exemplo desenhada na construção do site (zero JavaScript).
 const formula = katex.renderToString(String.raw`\ce{[Co(NH3)6]^3+}`, { output: 'htmlAndMathml' });
@@ -115,6 +124,53 @@ const registros = [
         <button type="button" class="botao botao-secundario">Secundário</button>
         <span data-area="redox"><button type="button" class="botao botao-area">De área (Redox)</button></span>
       </div>
+    </section>
+
+    <section aria-labelledby="t-registro-c">
+      <h2 id="t-registro-c">Registro C · Moléculas</h2>
+      <p class="legenda">
+        Raio proporcional ao raio covalente (Cordero, 2008), escala única por figura. Cores por elemento em
+        <code>src/data/elementos-desenho.json</code>.
+      </p>
+      <ul class="grade-moleculas">
+        <li class="cartao">
+          <Estrutura2D
+            descricao={`Água: geometria angular, com dois pares isolados no oxigênio e ângulo H–O–H de ${anguloAgua} graus.`}
+            atomos={[{ el: 'O', x: 160, y: 95 }, hAgua(-1), hAgua(1)]}
+            ligacoes={[{ a: 0, b: 1 }, { a: 0, b: 2 }]}
+            pares={[{ atomo: 0, angulo: -128 }, { atomo: 0, angulo: -52 }]}
+            angulos={[{ a: 1, centro: 0, b: 2, texto: `${anguloAgua}°` }]}
+          />
+          <p class="legenda">H₂O · angular (AX₂E₂) · ângulo do CRC, 84ª ed., p. 9-19</p>
+        </li>
+        <li class="cartao">
+          <Estrutura2D
+            descricao="Metano em perspectiva: carbono no centro, duas ligações no plano do papel, uma em cunha cheia (para fora do papel) e uma em cunha tracejada (para dentro)."
+            atomos={[
+              { el: 'C', x: 150, y: 110 },
+              { el: 'H', x: 150, y: 20 },
+              { el: 'H', x: 65, y: 150 },
+              { el: 'H', x: 200, y: 195 },
+              { el: 'H', x: 250, y: 140 },
+            ]}
+            ligacoes={[
+              { a: 0, b: 1 },
+              { a: 0, b: 2 },
+              { a: 0, b: 3, tipo: 'cunha' },
+              { a: 0, b: 4, tipo: 'tracejada' },
+            ]}
+          />
+          <p class="legenda">CH₄ · tetraédrica (AX₄) · cunha cheia e tracejada</p>
+        </li>
+        <li class="cartao">
+          <Estrutura2D
+            descricao="Dióxido de carbono: linear, carbono no centro ligado a dois oxigênios por ligações duplas."
+            atomos={[{ el: 'O', x: 50, y: 110 }, { el: 'C', x: 160, y: 110 }, { el: 'O', x: 270, y: 110 }]}
+            ligacoes={[{ a: 1, b: 0, tipo: 'dupla' }, { a: 1, b: 2, tipo: 'dupla' }]}
+          />
+          <p class="legenda">CO₂ · linear (AX₂) · ligações duplas</p>
+        </li>
+      </ul>
     </section>
 
     <section aria-labelledby="t-ilustracoes">
@@ -241,6 +297,15 @@ const registros = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--espaco-3);
+  }
+  .grade-moleculas {
+    display: grid;
+    gap: var(--espaco-3);
+    grid-template-columns: repeat(auto-fill, minmax(calc(var(--espaco-6) * 5), 1fr));
+  }
+  .grade-moleculas li {
+    display: grid;
+    gap: var(--espaco-2);
   }
   .letra {
     color: var(--destaque-texto);

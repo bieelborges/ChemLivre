@@ -164,3 +164,10 @@ o macOS mudou essas permissões, e o Git passou a achar que 160 arquivos tinham 
 Um código curto calculado a partir de todos os bytes do arquivo (usamos o MD5). Dois arquivos com o mesmo hash são
 cópias exatas, mesmo com nomes diferentes. Foi assim que achamos as duplicatas do acervo.
 *Analogia:* o espectro de uma substância: dois frascos com espectros idênticos têm o mesmo conteúdo, seja qual for o rótulo.
+
+**rₑ, r₀ e μₑ, μ₀ (definições de distância e de dipolo)**
+A molécula vibra o tempo todo, então "o comprimento da ligação" depende de como se mede. rₑ é a distância no
+**equilíbrio**, no fundo do poço de energia potencial (um valor extrapolado); r₀ é a média no estado vibracional
+fundamental. O mesmo vale para o dipolo (μₑ, μ₀). Por isso CRC e NIST diferem na terceira casa decimal.
+*Analogia:* medir a altura de uma criança que não para de pular: você pode estimar a altura "parada" (rₑ) ou tirar
+a média durante os pulos (r₀). Os dois números estão certos; só respondem a perguntas diferentes.

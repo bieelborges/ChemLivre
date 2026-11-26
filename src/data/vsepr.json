@@ -1,0 +1,613 @@
+{
+  "_leia": "Dados do módulo 2 (VSEPR). 'geometrias' = valores GEOMÉTRICOS ideais (matemática). 'moleculas' = valores EXPERIMENTAIS em fase gasosa, de duas fontes: 'crc' (principal; PDF em referencias/autorais e UFSC/crc handbook.pdf, conferido em 26/11/2026) e 'nist' (CCCBDB, conferência, lido em 26/11/2026). null = a fonte não traz o dado. Pequenas diferenças entre as fontes vêm de definições diferentes (re, r0, μe, μ0). Só o Gabriel muda 'revisado' para true.",
+  "geometrias": [
+    {
+      "axe": "AX2",
+      "pares": 2,
+      "isolados": 0,
+      "arranjo": "linear",
+      "geometria": "linear",
+      "angulos_ideais": [
+        180
+      ]
+    },
+    {
+      "axe": "AX3",
+      "pares": 3,
+      "isolados": 0,
+      "arranjo": "trigonal plano",
+      "geometria": "trigonal plana",
+      "angulos_ideais": [
+        120
+      ]
+    },
+    {
+      "axe": "AX2E",
+      "pares": 3,
+      "isolados": 1,
+      "arranjo": "trigonal plano",
+      "geometria": "angular",
+      "angulos_ideais": [
+        120
+      ],
+      "nota": "o ângulo real é menor que 120° (repulsão do par isolado)"
+    },
+    {
+      "axe": "AX4",
+      "pares": 4,
+      "isolados": 0,
+      "arranjo": "tetraédrico",
+      "geometria": "tetraédrica",
+      "angulos_ideais": [
+        109.47
+      ]
+    },
+    {
+      "axe": "AX3E",
+      "pares": 4,
+      "isolados": 1,
+      "arranjo": "tetraédrico",
+      "geometria": "pirâmide trigonal",
+      "angulos_ideais": [
+        109.47
+      ],
+      "nota": "o ângulo real é menor que 109,47°"
+    },
+    {
+      "axe": "AX2E2",
+      "pares": 4,
+      "isolados": 2,
+      "arranjo": "tetraédrico",
+      "geometria": "angular",
+      "angulos_ideais": [
+        109.47
+      ],
+      "nota": "o ângulo real é menor que 109,47°"
+    },
+    {
+      "axe": "AX5",
+      "pares": 5,
+      "isolados": 0,
+      "arranjo": "bipirâmide trigonal",
+      "geometria": "bipirâmide trigonal",
+      "angulos_ideais": [
+        90,
+        120,
+        180
+      ]
+    },
+    {
+      "axe": "AX4E",
+      "pares": 5,
+      "isolados": 1,
+      "arranjo": "bipirâmide trigonal",
+      "geometria": "gangorra",
+      "angulos_ideais": [
+        90,
+        120,
+        180
+      ],
+      "nota": "o par isolado ocupa posição equatorial"
+    },
+    {
+      "axe": "AX3E2",
+      "pares": 5,
+      "isolados": 2,
+      "arranjo": "bipirâmide trigonal",
+      "geometria": "forma de T",
+      "angulos_ideais": [
+        90,
+        180
+      ],
+      "nota": "os pares isolados ocupam posições equatoriais"
+    },
+    {
+      "axe": "AX2E3",
+      "pares": 5,
+      "isolados": 3,
+      "arranjo": "bipirâmide trigonal",
+      "geometria": "linear",
+      "angulos_ideais": [
+        180
+      ]
+    },
+    {
+      "axe": "AX6",
+      "pares": 6,
+      "isolados": 0,
+      "arranjo": "octaédrico",
+      "geometria": "octaédrica",
+      "angulos_ideais": [
+        90,
+        180
+      ]
+    },
+    {
+      "axe": "AX5E",
+      "pares": 6,
+      "isolados": 1,
+      "arranjo": "octaédrico",
+      "geometria": "pirâmide de base quadrada",
+      "angulos_ideais": [
+        90,
+        180
+      ]
+    },
+    {
+      "axe": "AX4E2",
+      "pares": 6,
+      "isolados": 2,
+      "arranjo": "octaédrico",
+      "geometria": "quadrada plana",
+      "angulos_ideais": [
+        90,
+        180
+      ],
+      "nota": "os pares isolados ficam em posições opostas (trans)"
+    }
+  ],
+  "moleculas": [
+    {
+      "formula": "H2O",
+      "axe": "AX2E2",
+      "crc": {
+        "angulos": [
+          {
+            "nome": "H–O–H",
+            "valor": 104.51,
+            "tipo": "θe"
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "O–H",
+            "valor": 0.9575,
+            "tipo": "re"
+          }
+        ],
+        "dipolo_D": 1.8546,
+        "metodo": "MW, IR",
+        "pagina_estrutura": "9-19",
+        "pagina_dipolo": "9-46",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-19; “Dipole Moments” p. 9-46"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "H–O–H",
+            "valor": 104.4776
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "O–H",
+            "valor": 0.958
+          }
+        ],
+        "dipolo_D": 1.857,
+        "fonte": "NIST CCCBDB: geometria https://cccbdb.nist.gov/expgeom2x.asp?casno=7732185&charge=0 (re); dipolo https://cccbdb.nist.gov/diplistx.asp (μe)"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "NH3",
+      "axe": "AX3E",
+      "crc": {
+        "angulos": [
+          {
+            "nome": "H–N–H",
+            "valor": 106.7,
+            "tipo": "θe"
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "N–H",
+            "valor": 1.012,
+            "tipo": "re"
+          }
+        ],
+        "dipolo_D": 1.4718,
+        "metodo": "IR",
+        "pagina_estrutura": "9-20",
+        "pagina_dipolo": "9-46",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-20; “Dipole Moments” p. 9-46"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "H–N–H",
+            "valor": 106.67
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "N–H",
+            "valor": 1.012
+          }
+        ],
+        "dipolo_D": 1.476,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=7664417&charge=0; dipolo https://cccbdb.nist.gov/diplistx.asp"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "CH4",
+      "axe": "AX4",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "C–H",
+            "valor": 1.087,
+            "tipo": "re"
+          }
+        ],
+        "dipolo_D": null,
+        "metodo": "MW (Td)",
+        "pagina_estrutura": "9-34",
+        "nota": "ângulo não listado (Td: 109,47° por simetria); apolar, ausente da tabela de dipolos",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-34; “Dipole Moments” p. —"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "H–C–H",
+            "valor": 109.471
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "C–H",
+            "valor": 1.087
+          }
+        ],
+        "dipolo_D": 0,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=74828&charge=0; dipolo https://cccbdb.nist.gov/diplistx.asp"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "BF3",
+      "axe": "AX3",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "B–F",
+            "valor": 1.313
+          }
+        ],
+        "dipolo_D": null,
+        "metodo": "ED, IR (D3h)",
+        "pagina_estrutura": "9-16",
+        "nota": "D3h: 120° por simetria; apolar, ausente da tabela de dipolos",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-16; “Dipole Moments” p. —"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "F–B–F",
+            "valor": 120
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "B–F",
+            "valor": 1.307
+          }
+        ],
+        "dipolo_D": 0,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=7637072&charge=0; dipolo https://cccbdb.nist.gov/diplistx.asp"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "CO2",
+      "axe": "AX2",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "C–O",
+            "valor": 1.16,
+            "tipo": "re"
+          }
+        ],
+        "dipolo_D": null,
+        "metodo": "IR",
+        "pagina_estrutura": "9-17",
+        "nota": "linear; apolar, ausente da tabela de dipolos",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-17; “Dipole Moments” p. —"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "O–C–O",
+            "valor": 180
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "C–O",
+            "valor": 1.162
+          }
+        ],
+        "dipolo_D": 0,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=124389&charge=0; dipolo https://cccbdb.nist.gov/diplistx.asp"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "PCl5",
+      "axe": "AX5",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "P–Cl axial (Cla)",
+            "valor": 2.124
+          },
+          {
+            "nome": "P–Cl equatorial (Clb)",
+            "valor": 2.02
+          }
+        ],
+        "dipolo_D": null,
+        "metodo": "ED (D3h)",
+        "pagina_estrutura": "9-21",
+        "nota": "D3h: 90°, 120° e 180° por simetria",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-21; “Dipole Moments” p. —"
+      },
+      "nist": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "P–Cl axial",
+            "valor": 2.124
+          },
+          {
+            "nome": "P–Cl equatorial",
+            "valor": 2.02
+          }
+        ],
+        "dipolo_D": 0,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=10026138&charge=0 (ângulos não listados); dipolo https://cccbdb.nist.gov/diplistx.asp"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "SF4",
+      "axe": "AX4E",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": null,
+        "dipolo_D": 0.632,
+        "incerteza_D": 0.003,
+        "pagina_dipolo": "9-46",
+        "nota": "SF4 NÃO está na tabela de estruturas desta edição (pula de SF2 para SF6); geometria só pelo NIST",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. —; “Dipole Moments” p. 9-46"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "Fax–S–Fax",
+            "valor": 173.07
+          },
+          {
+            "nome": "Feq–S–Feq",
+            "valor": 101.55
+          },
+          {
+            "nome": "Fax–S–Feq",
+            "valor": 87.81
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "S–F axial",
+            "valor": 1.646
+          },
+          {
+            "nome": "S–F equatorial",
+            "valor": 1.545
+          }
+        ],
+        "dipolo_D": 0.632,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=7783600&charge=0; dipolo https://cccbdb.nist.gov/diplistx.asp"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "ClF3",
+      "axe": "AX3E2",
+      "crc": {
+        "angulos": [
+          {
+            "nome": "Fax–Cl–Feq (∠FaClFb)",
+            "valor": 87.5
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "Cl–F axial (Fa, 2 átomos)",
+            "valor": 1.698
+          },
+          {
+            "nome": "Cl–F equatorial (Fb, 1 átomo)",
+            "valor": 1.598
+          }
+        ],
+        "dipolo_D": 0.6,
+        "incerteza_D": 0.1,
+        "metodo": "MW (C2v)",
+        "pagina_estrutura": "9-17",
+        "pagina_dipolo": "9-45",
+        "nota": "confirma a atribuição: o par Fa (axial) tem as ligações longas",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-17; “Dipole Moments” p. 9-45"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "Fax–Cl–Feq",
+            "valor": 87.45
+          },
+          {
+            "nome": "Fax–Cl–Fax",
+            "valor": 174.9
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "Cl–F equatorial",
+            "valor": 1.597
+          },
+          {
+            "nome": "Cl–F axial",
+            "valor": 1.697
+          }
+        ],
+        "dipolo_D": 0.6,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=7790912&charge=0 (re); dipolo https://cccbdb.nist.gov/diplistx.asp."
+      },
+      "revisado": false
+    },
+    {
+      "formula": "XeF2",
+      "axe": "AX2E3",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "Xe–F",
+            "valor": 1.977
+          }
+        ],
+        "dipolo_D": null,
+        "metodo": "IR (linear)",
+        "pagina_estrutura": "9-23",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-23; “Dipole Moments” p. —"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "F–Xe–F",
+            "valor": 180
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "Xe–F",
+            "valor": 1.974
+          }
+        ],
+        "dipolo_D": null,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=13709369&charge=0; dipolo não listado (nulo por simetria D∞h, sem valor medido na fonte)"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "SF6",
+      "axe": "AX6",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "S–F",
+            "valor": 1.561
+          }
+        ],
+        "dipolo_D": null,
+        "metodo": "ED (Oh)",
+        "pagina_estrutura": "9-21",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-21; “Dipole Moments” p. —"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "F–S–F",
+            "valor": 90
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "S–F",
+            "valor": 1.561
+          }
+        ],
+        "dipolo_D": 0,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=2551624&charge=0; dipolo https://cccbdb.nist.gov/diplistx.asp"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "IF5",
+      "axe": "AX5E",
+      "crc": {
+        "angulos": [
+          {
+            "nome": "Fax–I–Feq",
+            "valor": 82.1
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "I–F (média)",
+            "valor": 1.86
+          },
+          {
+            "nome": "(I–F)eq − (I–F)ax",
+            "valor": 0.03
+          }
+        ],
+        "dipolo_D": 2.18,
+        "incerteza_D": 0.11,
+        "metodo": "ED, MW (C4v)",
+        "pagina_estrutura": "9-19",
+        "pagina_dipolo": "9-46",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-19; “Dipole Moments” p. 9-46"
+      },
+      "nist": {
+        "angulos": null,
+        "ligacoes_A": null,
+        "dipolo_D": null,
+        "fonte": "NIST CCCBDB sem geometria nem dipolo (https://cccbdb.nist.gov/expgeom2x.asp?casno=7783666&charge=0): BUSCAR OUTRA FONTE"
+      },
+      "revisado": false
+    },
+    {
+      "formula": "XeF4",
+      "axe": "AX4E2",
+      "crc": {
+        "angulos": null,
+        "ligacoes_A": [
+          {
+            "nome": "Xe–F",
+            "valor": 1.94
+          }
+        ],
+        "dipolo_D": null,
+        "metodo": "ED (D4h)",
+        "pagina_estrutura": "9-23",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9: “Bond Lengths and Angles in Gas-Phase Molecules” p. 9-23; “Dipole Moments” p. —"
+      },
+      "nist": {
+        "angulos": [
+          {
+            "nome": "F–Xe–F",
+            "valor": 90
+          }
+        ],
+        "ligacoes_A": [
+          {
+            "nome": "Xe–F",
+            "valor": 1.935
+          }
+        ],
+        "dipolo_D": null,
+        "fonte": "NIST CCCBDB: https://cccbdb.nist.gov/expgeom2x.asp?casno=13709610&charge=0 (r0); dipolo não listado (nulo por simetria D4h, sem valor medido na fonte)"
+      },
+      "revisado": false
+    }
+  ]
+}

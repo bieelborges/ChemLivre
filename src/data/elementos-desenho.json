@@ -1,0 +1,89 @@
+{
+  "_leia": "Como cada elemento é DESENHADO nas ilustrações do registro C (docs/ESTILO_ILUSTRACAO.md, seção 4). 'raio_pm' = raio covalente de Cordero et al. 2008 (o desenho usa uma escala única por ilustração). 'cor' e 'texto' = tokens da marca (nunca hex). 'cor_no_guia' = true quando a cor vem do guia de estilo; false = fora do guia, aprovada pelo Gabriel em 26/11/2026. Só o Gabriel muda 'revisado' para true.",
+  "fonte_raios": "B. Cordero et al., Covalent radii revisited, Dalton Trans. 2008, 2832–2838, https://doi.org/10.1039/b801115j. Lido em 26/11/2026 pela tabela que reproduz o artigo em https://en.wikipedia.org/wiki/Covalent_radius (o site da RSC bloqueou o acesso automático): CONFERIR no artigo.",
+  "elementos": {
+    "H": {
+      "raio_pm": 31,
+      "cor": "--superficie",
+      "texto": "--texto",
+      "contorno": true,
+      "cor_no_guia": true,
+      "revisado": false
+    },
+    "B": {
+      "raio_pm": 84,
+      "cor": "--elementos",
+      "texto": "--fundo",
+      "cor_no_guia": false,
+      "revisado": false
+    },
+    "C": {
+      "raio_pm": 76,
+      "cor": "--texto-secundario",
+      "texto": "--fundo",
+      "cor_no_guia": true,
+      "nota": "sp3; sp2 = 73 e sp = 69 pm",
+      "revisado": false
+    },
+    "N": {
+      "raio_pm": 71,
+      "cor": "--destaque",
+      "texto": "--fundo",
+      "cor_no_guia": true,
+      "revisado": false
+    },
+    "O": {
+      "raio_pm": 66,
+      "cor": "--coordenacao",
+      "texto": "--fundo",
+      "cor_no_guia": true,
+      "revisado": false
+    },
+    "F": {
+      "raio_pm": 57,
+      "cor": "--acidos",
+      "texto": "--fundo",
+      "cor_no_guia": true,
+      "revisado": false
+    },
+    "P": {
+      "raio_pm": 107,
+      "cor": "--elementos",
+      "texto": "--fundo",
+      "cor_no_guia": false,
+      "nota": "CPK usa laranja para P",
+      "revisado": false
+    },
+    "S": {
+      "raio_pm": 105,
+      "cor": "--solidos",
+      "texto": "--fundo",
+      "cor_no_guia": true,
+      "revisado": false
+    },
+    "Cl": {
+      "raio_pm": 102,
+      "cor": "--acidos",
+      "texto": "--fundo",
+      "cor_no_guia": true,
+      "revisado": false
+    },
+    "I": {
+      "raio_pm": 139,
+      "cor": "--redox",
+      "texto": "--fundo",
+      "cor_no_guia": false,
+      "nota": "CPK usa violeta para I",
+      "revisado": false
+    },
+    "Xe": {
+      "raio_pm": 140,
+      "cor": "--destaque-suave",
+      "texto": "--destaque-texto",
+      "contorno": true,
+      "cor_no_guia": false,
+      "nota": "gás nobre; CPK usa ciano",
+      "revisado": false
+    }
+  }
+}
