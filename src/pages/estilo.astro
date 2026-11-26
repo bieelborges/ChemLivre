@@ -9,6 +9,7 @@ import 'katex/dist/katex.min.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AREAS, NOME_DA_AREA } from '../lib/areas';
 import Estrutura2D from '../components/ilustracoes/Estrutura2D.astro';
+import Molecula3D from '../components/Molecula3D.astro';
 import vsepr from '../data/vsepr.json';
 
 // Ângulo real da água lido do arquivo de dados (CRC), sem número solto aqui.
@@ -169,6 +170,25 @@ const registros = [
             ligacoes={[{ a: 1, b: 0, tipo: 'dupla' }, { a: 1, b: 2, tipo: 'dupla' }]}
           />
           <p class="legenda">CO₂ · linear (AX₂) · ligações duplas</p>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-mol3d">
+      <h2 id="t-mol3d">Molecula3D</h2>
+      <p class="legenda">Imagem estática primeiro; o 3D (3Dmol.js) só é baixado ao tocar em "Ativar 3D".</p>
+      <ul class="grade-moleculas">
+        <li class="cartao">
+          <Molecula3D
+            formula="SF4"
+            descricao="Tetrafluoreto de enxofre em gangorra: dois flúor axiais quase em linha (173°) e dois equatoriais a 102°; o par isolado do enxofre ocupa a terceira posição equatorial."
+          />
+        </li>
+        <li class="cartao">
+          <Molecula3D
+            formula="ClF3"
+            descricao="Trifluoreto de cloro em forma de T: dois flúor axiais (175°) e um equatorial a 87,5° de cada um; os dois pares isolados do cloro ocupam posições equatoriais."
+          />
         </li>
       </ul>
     </section>

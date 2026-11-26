@@ -19,6 +19,15 @@
   JavaScript). Raios de Cordero (2008) e cores por tokens em `src/data/elementos-desenho.json`. Exemplos na página
   `/estilo`: H₂O (ângulo lido do CRC), CH₄ em perspectiva e CO₂.
 
+### O que fizemos (subfase 2.2)
+- **3Dmol.js 2.5.5** (BSD-3), fixado nessa versão: a 3.0.0 tinha só 4 dias e é uma versão "maior".
+- `src/data/moleculas3d.json`: coordenadas experimentais de 8 moléculas (NIST CCCBDB). Distâncias e ângulos
+  recalculados das coordenadas batem com o CRC 84 (ex.: SF₄ 87,8° / 101,6° / 173,1°).
+- `Molecula3D.astro`: imagem estática gerada das coordenadas (vista de três quartos, `src/lib/projecao.ts`) +
+  ilha `Visualizador3D.svelte` com `client:visible`. O 3Dmol (574 KB) **só é baixado ao tocar em "Ativar 3D"**;
+  a ilha pesa 7 KB. Botões de girar (teclado), "Reiniciar" e "Voltar à imagem"; cores pelos tokens, repintadas
+  quando o tema muda.
+
 ### Pendências
 - [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
 - [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.

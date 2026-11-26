@@ -1,0 +1,55 @@
+---
+// Molecula3D.astro — molécula real com imagem estática + 3D sob demanda.
+// Uso no MDX:  <Molecula3D formula="SF4" descricao="..." />
+// 1. Na construção do site, as coordenadas experimentais (NIST, em
+//    src/data/moleculas3d.json) viram um desenho 2D: é a imagem estática.
+// 2. A ilha Visualizador3D só aparece com client:visible e só baixa o
+//    3Dmol.js quando o aluno toca em "Ativar 3D".
+import dados from '../data/moleculas3d.json';
+import Estrutura2D from './ilustracoes/Estrutura2D.astro';
+import Visualizador3D from './Visualizador3D.svelte';
+import { projetar } from '../lib/projecao';
+
+interface Props {
+  formula: keyof typeof dados.moleculas;
+  /** Descrição em texto da molécula (obrigatória, para leitor de tela). */
+  descricao: string;
+  /** Legenda visível sob a figura (opcional). */
+  legenda?: string;
+}
+const { formula, descricao, legenda } = Astro.props;
+const mol = dados.moleculas[formula];
+if (!mol) throw new Error(`Molecula3D: "${formula}" não está em src/data/moleculas3d.json`);
+
+// Imagem estática: projeta e desenha os átomos de trás primeiro.
+const pontos = projetar(mol.atomos);
+const ordem = [...pontos].sort((a, b) => a.z - b.z);
+const posicao = new Map(ordem.map((p, k) => [p.i, k]));
+const atomos2D = ordem.map((p) => ({ el: p.el as 'H', x: p.x, y: p.y }));
+// Todos os átomos ligados ao central (o primeiro da lista).
+const ligacoes = mol.atomos.slice(1).map((_, k) => ({ a: posicao.get(0)!, b: posicao.get(k + 1)! }));
+
+// Fórmula com subscritos para a legenda (SF4 -> SF₄).
+const subscrito = (f: string) => f.replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
+---
+
+<figure class="molecula3d">
+  <div data-estatica>
+    <Estrutura2D descricao={descricao} atomos={atomos2D} ligacoes={ligacoes} escala={0.25} />
+  </div>
+  <Visualizador3D client:visible atomos={mol.atomos} formula={formula} />
+  <figcaption class="legenda">
+    {legenda ?? subscrito(formula)} · coordenadas experimentais: <a href={mol.fonte.match(/https?:\/\/\S+/)?.[0]}>NIST CCCBDB</a>
+  </figcaption>
+</figure>
+
+<style>
+  .molecula3d {
+    margin: 0;
+    display: grid;
+    gap: var(--espaco-3);
+  }
+  [data-estatica][hidden] {
+    display: none;
+  }
+</style>

@@ -171,3 +171,13 @@ A molécula vibra o tempo todo, então "o comprimento da ligação" depende de c
 fundamental. O mesmo vale para o dipolo (μₑ, μ₀). Por isso CRC e NIST diferem na terceira casa decimal.
 *Analogia:* medir a altura de uma criança que não para de pular: você pode estimar a altura "parada" (rₑ) ou tirar
 a média durante os pulos (r₀). Os dois números estão certos; só respondem a perguntas diferentes.
+
+**Carregamento sob demanda (*import* dinâmico)**
+Em vez de baixar uma biblioteca quando a página abre, o código só a busca quando o aluno pede (ex.: "Ativar 3D").
+*Analogia:* deixar o espectrofotômetro desligado na bancada e só ligá-lo na hora da medida: ninguém espera a lâmpada
+aquecer se não for usar.
+
+**Projeção (3D → 2D)**
+Transformar as coordenadas x, y, z de cada átomo num desenho plano, como uma foto: gira-se a molécula para um
+bom ângulo e "achata-se" o eixo de profundidade. Os átomos de trás são desenhados primeiro.
+*Analogia:* a sombra de um modelo de bolas e varetas na parede: a forma 3D vira um desenho 2D que ainda a revela.
