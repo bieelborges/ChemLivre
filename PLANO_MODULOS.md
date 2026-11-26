@@ -119,6 +119,10 @@ Formato de cada módulo: **Conteúdo** (com os acréscimos pedidos) · **Âncora
     **monovalente** (F, Cl, H) conta 1 elétron; O e S terminais (ligação dupla) contam **0**: regra a mostrar.
     (4) ΔEN precisa de tabela de eletronegatividade com fonte (Pauling, no CRC). (5) Vermelho/amarelo de erro e aviso
     precisam de **tokens novos** (`--erro`, `--aviso`) com contraste medido nos dois temas.
+  - **Montagem visual (26/11/2026, substitui o formulário das etapas 2 e 3):** o aluno coloca os elétrons do central,
+    traz os ligantes, liga elétron a elétron e forma os pares isolados; um quadro ao lado conta tudo. Ao completar,
+    **"Organizar pela repulsão"** leva a molécula ao arranjo do VSEPR (isolados equatoriais na bipirâmide, trans no
+    octaedro) e mostra geometria, ângulos ideais e reais. Decidido em 26/11/2026: **B (3D com Threlte)**, carregado só ao chegar à montagem; A (SVG) fica como "versão leve".
   - **Para depois:** vidas, pontuação e "modo avaliação" com relatório vão junto com o motor de questões (2.4) e com o
     progresso da Fase 7 (login), para não duplicar regras; perguntas de ΔEN e caráter iônico entram como questões da 2.4.
 - **Apoio:** `Molecula3D` para moléculas reais (SF₄, ClF₃, XeF₄, IF₅…); botão de realidade aumentada.

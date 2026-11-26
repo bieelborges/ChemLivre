@@ -11,6 +11,30 @@
 | B. Cordero et al., *Covalent radii revisited*, Dalton Trans. 2008, 2832–2838 | artigo | **link:** https://doi.org/10.1039/b801115j (RSC; verificar acesso pela UFSC). Lido via tabela que o reproduz em https://en.wikipedia.org/wiki/Covalent_radius: **conferir no artigo** | `src/data/elementos-desenho.json` (raios dos desenhos) |
 | NIST *Computational Chemistry Comparison and Benchmark Database* (CCCBDB), Release 22 | banco de dados | **online e gratuito:** https://cccbdb.nist.gov | `src/data/vsepr.json` (conferência) |
 
+## Inspirações e consultas citadas nas conversas (registro de 26/11/2026)
+
+Não fornecem dados ao site; servem de ideia, comparação ou referência a linkar. Nada delas é copiado.
+
+| Fonte | Tipo | Como acessar | Para quê |
+|---|---|---|---|
+| Brilliant | plataforma de ensino | https://brilliant.org | inspiração: interação passo a passo |
+| Duolingo | app de ensino | https://www.duolingo.com | inspiração: trilhas curtas e progresso (Fase 7) |
+| Google Classroom | plataforma de ensino | https://classroom.google.com | inspiração: organização em módulos |
+| *Quant books* (hft.md) | estante de livros on-line | https://hft.md/quant-books/ | inspiração da estante 3D |
+| RELLE – laboratórios remotos (UFSC) | laboratório remoto | https://novo.relle.ufsc.br/labs/7 | comparação com o laboratório virtual |
+| Wiki do IFSC – Laboratórios remotos | página de referência | https://wiki.sj.ifsc.edu.br/index.php/Laboratórios_remotos | comparação com o laboratório virtual |
+| Otterbein Symmetry (galeria e fluxograma) | site de simetria | https://symotter.org/gallery · https://symotter.org/assets/flowchart.pdf | módulo 3: **linkar** como "para ir além"; licença não informada, não copiar |
+| pgf-PeriodicTable (H. Gomes), LPPL 1.3 | pacote LaTeX | https://ctan.org/pkg/pgf-periodictable | materiais em PDF; ideia da tabela do módulo 1 |
+| pgf-spectra (H. Gomes), LPPL 1.3 | pacote LaTeX | https://ctan.org/pkg/pgf-spectra | ideia: espectros de emissão (módulos 1 e 11) |
+| NIST Atomic Spectra Database | banco de dados | https://physics.nist.gov/asd | fonte proposta para as linhas espectrais |
+| PubChem | banco de dados | https://pubchem.ncbi.nlm.nih.gov | fonte proposta de coordenadas 3D (módulo 3) |
+| R. M. Hartshorn et al., guia resumido de nomenclatura inorgânica, *Pure Appl. Chem.* 87(9-10), 1039–1049 (2015) | artigo IUPAC | **salvo:** `referencias/colegas:externo/…(UdQ)/IUPAC Artigo Nomenclatura Inorgânica.pdf` | módulo 9 (nomenclatura) |
+| G. Bachelard, *A formação do espírito científico* | livro | comprar/verificar: https://www.estantevirtual.com.br/busca/bachelard%20formacao%20espirito%20cientifico | texto "Sobre" (obstáculos epistemológicos) |
+| StudyFetch – Sparky Visuals | plataforma comercial de tutor por IA | https://www.studyfetch.com/features/sparke-visuals | ideia: dica socrática; futuro tutor |
+| Carrossel "Chemistry Activities for High Schoolers" (adroit) | post do Instagram | https://www.instagram.com/p/Df_mXQfpV-v/ | ideia da página "Para além da sala de aula" |
+| Zoho Mail – plano grátis | serviço | https://www.zoho.com/mail/zohomail-pricing.html | e-mail da marca |
+| Crossref · OpenAlex · Unpaywall | APIs bibliográficas | https://www.crossref.org · https://openalex.org · https://unpaywall.org | completar dados da estante |
+
 ## Como acrescentar uma fonte
 1. Se você tem o arquivo: salve em `referencias/` e registre em `referencias/inventario.csv`.
 2. Se não tem: acrescente uma linha nesta tabela com o link para acessar ou comprar.

@@ -71,6 +71,8 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 - **3Dmol.js** para moléculas/cristais/proteínas; **Three.js** para visualizações sob medida
 - Framework das ilhas: **Svelte + Threlte** (aprovado em 13/11/2026). Moléculas (Molecula3D e Montador do VSEPR) usam
   **3Dmol.js** (decisão de 26/11/2026); Threlte fica para orbitais, lóbulos, arraste 3D e física interativa.
+  **Montagem do Montador (etapas 2–3): Threlte 3D** (decisão do Gabriel, 26/11/2026: "maior riqueza teórica e visual"),
+  baixado só quando o aluno chega à montagem; o desenho 2D (SVG) fica como "versão leve".
 - Diagramas em **SVG próprio** (+ módulos do D3, como `d3-scale`); **GSAP ScrollTrigger** só em páginas de equipamento;
   **model-viewer** para realidade aumentada (bônus, carregado no clique)
 - **Plotly** fora do padrão (pesado); só se surgir gráfico 3D de superfície

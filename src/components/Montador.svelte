@@ -1,13 +1,15 @@
 <script lang="ts">
   // ============================================================
   // Montador.svelte — recurso âncora do módulo 2 (VSEPR).
-  // Parte 2.3a: etapa 1 (camada de valência com Pauli e Hund) e
-  // etapa 2 (contagem dos elétrons ao redor do átomo central).
-  // As etapas 3 e 4 chegam nas partes 2.3b e 2.3c.
+  // Etapa 1: camada de valência do átomo central (Pauli e Hund).
+  // Etapas 2 e 3: o aluno MONTA a molécula (3D com Threlte; versão leve
+  // em 2D) e organiza pela repulsão; um quadro ao lado faz a contagem.
   // Nenhum número é inventado: tudo vem dos arquivos de src/data/.
   // ============================================================
   import atomos from '../data/atomos-valencia.json';
   import dados from '../data/montador.json';
+  import Montagem2D from './montagem/Montagem2D.svelte';
+  import { Montagem } from '../lib/montagem.svelte';
 
   type Spin = 0 | 1 | -1; // 0 = vazio, 1 = ↑, -1 = ↓
   type Caixa = [Spin, Spin];
@@ -24,6 +26,8 @@
   const sobrescrito = (k: number) => String(k).replace(/\d/g, (d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);
   const subscrito = (f: string) => f.replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
   const virgula = (x: number) => String(x).replace('.', ',');
+  // singular ou plural: plural(1, 'par isolado', 'pares isolados') -> "1 par isolado"
+  const plural = (k: number, um: string, varios: string) => `${k} ${k === 1 ? um : varios}`;
 
   // ---------- ETAPA 1: orbitais ----------
   let s = $state<Caixa>([0, 0]);
@@ -40,9 +44,7 @@
     msgs1 = [];
     etapa1Certa = false;
     dicaVista = false;
-    resp = { participam: '', nao: '', ligantes: '', total: '' };
-    msgs2 = [];
-    etapa2Certa = false;
+    montagem = new Montagem(exercicios[i]);
   }
 
   // Cada clique troca a vaga: vazia → ↑ → ↓ → vazia.
@@ -108,46 +110,15 @@
     return `${cerne}${central.n}s${sobrescrito(central.ns)}${pTxt}`;
   }
 
-  // ---------- ETAPA 2: contagem ----------
-  let resp = $state({ participam: '', nao: '', ligantes: '', total: '' });
-  let msgs2 = $state<Msg[]>([]);
-  let etapa2Certa = $state(false);
-  const esperado = $derived({ participam: ex.n, nao: V - ex.n, ligantes: ex.n, total: V + ex.n });
-  const pares = $derived({ ligantes: ex.n, isolados: (V - ex.n) / 2 });
-  const axe = $derived(
-    `AX${subscrito(String(pares.ligantes))}` + (pares.isolados === 0 ? '' : pares.isolados === 1 ? 'E' : `E${subscrito(String(pares.isolados))}`),
-  );
-  // Fórmula parcial: mostra o que o aluno já acertou.
-  const parcial = $derived.by(() => {
-    const n = Number(resp.participam) === esperado.participam ? subscrito(String(ex.n)) : 'ₙ';
-    const okE = Number(resp.nao) === esperado.nao;
-    const e = okE ? (pares.isolados === 0 ? '' : pares.isolados === 1 ? 'E' : `E${subscrito(String(pares.isolados))}`) : 'Eₘ';
-    return `AX${n}${e}`;
+  // ---------- ETAPAS 2 e 3: montagem visual (Threlte 3D ou versão leve 2D) ----------
+  // A montagem guarda o estado; os desenhos (3D e 2D) só leem e mostram.
+  let montagem = $state<Montagem>(new Montagem(exercicios[5]));
+  let versaoLeve = $state(false);
+  // O 3D (Three.js, ~800 KB) só é baixado quando o aluno chega à montagem.
+  let carregar3D = $state<Promise<typeof import('./montagem/Montagem3D.svelte')> | null>(null);
+  $effect(() => {
+    if (etapa1Certa && !versaoLeve && !carregar3D) carregar3D = import('./montagem/Montagem3D.svelte');
   });
-
-  function verificar2() {
-    const m: Msg[] = [];
-    const lig = `${ex.central}–${ex.ligante}`;
-    if (Number(resp.participam) !== esperado.participam) {
-      m.push({ tipo: 'erro', texto: `Participam das ligações: cada ligação simples ${lig} usa 1 elétron do ${ex.central}. Quantas ligações ${lig} existem no ${subscrito(ex.formula)}?` });
-    }
-    if (Number(resp.nao) !== esperado.nao) {
-      m.push({ tipo: 'erro', texto: `Não participam: são os elétrons de valência do ${ex.central} que sobram depois das ligações (valência − participam). Eles formam os pares isolados.` });
-    }
-    if (Number(resp.ligantes) !== esperado.ligantes) {
-      m.push({ tipo: 'erro', texto: `Elétrons dos ligantes: cada ${ex.ligante} é monovalente e traz 1 elétron para a sua ligação com o ${ex.central}.` });
-    }
-    if (Number(resp.total) !== esperado.total) {
-      m.push({ tipo: 'erro', texto: `Total ao redor do ${ex.central}: some os elétrons de valência do ${ex.central} com os que os ligantes trazem. (Não é o total de Lewis da molécula.)` });
-    }
-    etapa2Certa = m.length === 0;
-    msgs2 = etapa2Certa
-      ? [{
-          tipo: 'certo',
-          texto: `Certo! ${esperado.total} elétrons ao redor do ${ex.central} = ${esperado.total / 2} pares: ${pares.ligantes} ligante(s) + ${pares.isolados} isolado(s) → ${axe}.`,
-        }]
-      : m;
-  }
 </script>
 
 <section class="montador cartao" aria-labelledby="titulo-montador">
@@ -222,35 +193,26 @@
     </ul>
   </div>
 
-  <!-- ETAPA 2 -->
+  <!-- ETAPAS 2 e 3: montagem -->
   {#if etapa1Certa}
-    <div class="etapa" aria-labelledby="t-etapa2">
-      <h4 id="t-etapa2" class="rotulo">Etapa 2 · Elétrons ao redor do átomo central</h4>
-      <p>
-        No {subscrito(ex.formula)}, o {ex.central} faz {ex.n} ligações simples com {ex.ligante}. Divida a camada de valência
-        do {ex.central} ({V} elétrons) e conte os elétrons ao redor dele.
-      </p>
-      <div class="campos">
-        <label><span>Elétrons do {ex.central} que <strong>participam</strong> das ligações</span>
-          <input type="number" min="0" inputmode="numeric" bind:value={resp.participam} /></label>
-        <label><span>Elétrons do {ex.central} que <strong>não participam</strong> (pares isolados)</span>
-          <input type="number" min="0" inputmode="numeric" bind:value={resp.nao} /></label>
-        <label><span>Elétrons que os ligantes ({ex.ligante}) trazem</span>
-          <input type="number" min="0" inputmode="numeric" bind:value={resp.ligantes} /></label>
-        <label><span>Total de elétrons <strong>ao redor do {ex.central}</strong></span>
-          <input type="number" min="0" inputmode="numeric" bind:value={resp.total} /></label>
+    <div class="etapa" aria-labelledby="t-montagem">
+      <div class="cabeca-etapa">
+        <h4 id="t-montagem" class="rotulo">Etapas 2 e 3 · Monte o {subscrito(ex.formula)} ao redor do {ex.central}</h4>
+        <button type="button" class="botao botao-secundario" onclick={() => (versaoLeve = !versaoLeve)}>
+          {versaoLeve ? 'Voltar ao 3D' : 'Versão leve (2D)'}
+        </button>
       </div>
-      <p class="formula mono" aria-live="polite">Fórmula: {etapa2Certa ? axe : parcial}</p>
-      {#if !etapa2Certa}
-        <div class="acoes">
-          <button type="button" class="botao botao-principal" onclick={verificar2}>Verificar</button>
-        </div>
-      {/if}
-      <ul class="mensagens" aria-live="polite">
-        {#each msgs2 as m}<li class={`msg ${m.tipo}`}><strong>{m.tipo === 'erro' ? 'Erro' : 'Muito bem'}:</strong> {m.texto}</li>{/each}
-      </ul>
-      {#if etapa2Certa}
-        <p class="legenda">Etapas 3 (pares) e 4 (geometria e polaridade) chegam na próxima parte do Montador.</p>
+      {#if versaoLeve}
+        <Montagem2D m={montagem} />
+      {:else if carregar3D}
+        {#await carregar3D}
+          <p class="legenda" role="status">Carregando o 3D…</p>
+        {:then mod}
+          <mod.default m={montagem} />
+        {:catch}
+          <p class="legenda" role="status">O 3D não carregou neste aparelho. Use a versão leve:</p>
+          <Montagem2D m={montagem} />
+        {/await}
       {/if}
     </div>
   {/if}
@@ -347,6 +309,13 @@
     display: grid;
     gap: var(--espaco-2);
   }
+  .cabeca-etapa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+  }
   .msg {
     padding: var(--espaco-2) var(--espaco-3);
     border-radius: var(--raio-sm);
@@ -363,20 +332,5 @@
   .msg.certo {
     background: var(--destaque-suave);
     color: var(--destaque-texto);
-  }
-  .campos {
-    display: grid;
-    gap: var(--espaco-3);
-  }
-  .campos label {
-    display: grid;
-    gap: var(--espaco-1);
-  }
-  .campos input {
-    max-width: calc(var(--espaco-6) * 2);
-  }
-  .formula {
-    margin: 0;
-    color: var(--texto);
   }
 </style>

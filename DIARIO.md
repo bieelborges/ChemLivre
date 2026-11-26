@@ -38,6 +38,32 @@
 - `Montador.svelte` (no `/estilo`): diagrama 3s/3p clicável, Pauli (erro), Aufbau e Hund (avisos) ao vivo,
   "Pedir uma dica", configuração final; etapa 2 com o porquê de cada erro e a fórmula AXₙEₘ montada aos poucos.
 
+### O que fizemos (subfase 2.3b: Montador, etapa 3)
+- Botões "+ par ligante", "+ par isolado" e "Desfazer último par"; contadores ao vivo (ex.: 2/4) e fila de fichas
+  (ligante em azul-suave, isolado com contorno tracejado: a forma também diferencia).
+- Erro com o porquê ao passar do total, ao pôr ligante a mais ou par isolado onde não há (ex.: CH₄).
+- Fechamento: "4 pares ligantes + 1 par isolado = 5 pares → arranjo bipirâmide trigonal (AX₄E)", com o nome do
+  arranjo lido do `vsepr.json`. Testado com SF₄ e CH₄.
+
+### Mudança de rumo (26/11/2026): etapas 2 e 3 viram montagem visual
+- O Gabriel apontou que as etapas 2 e 3 tinham virado **formulário**. Nova proposta: o aluno **monta** a molécula
+  (coloca os elétrons do átomo central, traz os ligantes, liga elétron a elétron e forma os pares isolados) e um
+  **quadro ao lado** faz a contagem sozinho. A 2.3b (formulário de pares) não foi commitada.
+- Dois protótipos com a **mesma regra química** (`src/lib/montagem.svelte.ts`) em `/prototipos/montagem`:
+  **A** (SVG plano, estilo registro C) e **B** (3D com Threlte, lóbulo translúcido no par isolado, lista
+  "Montar pelo teclado"). Nos dois, o elétron ligado se volta para o seu ligante e o par isolado vai para o maior
+  espaço livre (prévia da repulsão). Testados com SF₄; decisão do Gabriel pendente.
+- **Botão "Organizar pela repulsão"** (pedido do Gabriel): com a montagem completa, os pares vão para o arranjo de menor
+  repulsão (direções ideais em `montagem.svelte.ts`). Regras: na bipirâmide, pares isolados **equatoriais**; no octaedro,
+  dois isolados **trans**. O quadro mostra geometria, arranjo, ângulos ideais e reais (CRC/NIST) e explica o desvio
+  (ou o equilíbrio, no XeF₂/XeF₄). Conferido: SF₄ gangorra, ClF₃ forma de T, XeF₄ quadrada plana, H₂O angular.
+
+### Decisão: montagem em 3D (26/11/2026)
+- O Gabriel escolheu o **3D com Threlte** ("maior riqueza teórica e visual"). No Montador, depois da etapa 1, o aluno
+  monta a molécula em 3D (`Montagem3D.svelte`); o Three.js (~800 KB) só é baixado nesse momento. A versão em SVG
+  ficou como **"Versão leve (2D)"** (`Montagem2D.svelte`), com a mesma montagem (trocar não perde o que foi feito).
+- Saíram o formulário das etapas 2 e 3 e a página de protótipos.
+
 ### Pendências
 - [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
 - [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.
