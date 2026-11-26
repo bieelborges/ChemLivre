@@ -13,7 +13,7 @@ import { unified } from '@astrojs/markdown-remark';
 import remarkMath from 'remark-math'; // reconhece $...$ e $$...$$ no texto
 import rehypeKatex from 'rehype-katex'; // transforma a matemática em HTML
 // Liga a extensão mhchem (\ce{...}) no MESMO KaTeX usado pelo rehype-katex.
-// Por isso o katex está fixado na versão 0.16 no package.json.
+// Por isso o katex está fixado numa versão só (0.19.1) pelo "overrides" do package.json.
 import 'katex/contrib/mhchem';
 
 export default defineConfig({

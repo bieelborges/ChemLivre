@@ -1,10 +1,42 @@
 ---
-// sobre.astro — esqueleto da página "Sobre" (texto do Gabriel a escrever).
-import PaginaEsqueleto from '../components/PaginaEsqueleto.astro';
+// sobre.astro — página "Sobre". O texto mora em src/content/paginas/sobre.md:
+// para mudar a página, edite aquele arquivo, não este.
+import { getEntry, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pagina = await getEntry('paginas', 'sobre');
+if (!pagina) throw new Error('Falta o arquivo src/content/paginas/sobre.md');
+const { Content } = await render(pagina);
 ---
 
-<PaginaEsqueleto
-  titulo="Sobre o Chem Livre"
-  descricao="O Chem Livre é uma plataforma aberta e gratuita de Química de nível superior, com foco em visualização. Conteúdo sob licença CC BY 4.0 e código aberto sob licença MIT."
-  previsao="ainda nesta etapa"
-/>
+<BaseLayout titulo={pagina.data.titulo} descricao={pagina.data.descricao}>
+  <article class="container texto-corrido">
+    <h1>{pagina.data.titulo}</h1>
+    <Content />
+  </article>
+</BaseLayout>
+
+<style>
+  .texto-corrido {
+    display: grid;
+    gap: var(--espaco-3);
+    max-width: calc(var(--largura-leitura) + var(--espaco-6) * 2);
+    padding-block: var(--espaco-5);
+  }
+  .texto-corrido :global(h2) {
+    margin-top: var(--espaco-4);
+  }
+  .texto-corrido :global(h3) {
+    margin-top: var(--espaco-3);
+  }
+  .texto-corrido :global(ul),
+  .texto-corrido :global(ol) {
+    margin: 0;
+    padding-left: var(--espaco-4);
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .texto-corrido :global(strong) {
+    color: var(--texto);
+  }
+</style>

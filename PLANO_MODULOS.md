@@ -274,11 +274,12 @@ tratamento de resíduos como etapa obrigatória.
 
 ⚠️ **Pontos para você conferir/decidir:**
 - **Direitos (decidido em 17/11/2026):** a autorização do professor não virá a tempo. Os roteiros servem só como referência de **quais** experimentos fazer; o laboratório é escrito a partir dos **artigos e procedimentos originais** (muitos de livre acesso), citados com link e com palavras próprias, sem mencionar a disciplina.
-- **Valores simulados** (rendimento esperado, ε do [Co(acac)₃] em acetona, λ de medida, volumes no ponto final) **não podem ser inventados.** Fontes: literatura que você indicar e **dados reais enviados por estudantes** (proposta abaixo).
+- **Valores simulados** (rendimento esperado, ε do [Co(acac)₃] em acetona, λ de medida, volumes no ponto final) **não podem ser inventados.** Fontes: literatura que você indicar e, a partir da Fase 7, **dados reais enviados por estudantes** (decisão abaixo).
 
-**Proposta (17/11/2026, a aprovar): estudantes compartilham seus dados reais.**
+**Decisão (proposta de 17/11/2026, aprovada com mudança em 24/11/2026): estudantes compartilham seus dados reais, por um pedido oficial feito no próprio site.**
 - **O que se envia:** só a tabela de dados medidos (massas, rendimento, absorbâncias, volume no ponto final), o experimento e o semestre. **Não** o relatório inteiro: ele costuma conter texto do roteiro da disciplina e dados pessoais.
-- **Como, por fase:** até a Fase 7, um **formulário externo gratuito** com link na página do experimento; na Fase 7, envio pelo próprio site com login (já prevista a parte de comunidade e LGPD).
+- **Como:** um **pedido oficial no próprio Chem Livre** (página de chamada com objetivo, termos de uso, consentimento e aviso de LGPD) e envio pelo próprio site, com login, **na Fase 7**. **Sem formulário externo** (decisão de 24/11/2026): um pedido assinado pelo site tem mais credibilidade, e hoje há poucos contatos com estudantes atuais; quem já se formou dificilmente guardou os arquivos. O público é quem fizer os experimentos daqui em diante.
+- **Até a Fase 7:** os valores simulados vêm **só da literatura** (artigos e procedimentos originais, com `fonte`). A página do experimento pode mostrar um aviso "em breve: compare com dados reais de turmas".
 - **Regras:** caixa de consentimento; licença **CC BY 4.0** dos dados; nome opcional (só para quem quer crédito público); nenhum dado sensível. Você revisa cada envio (`revisado`) antes de entrar no site.
 - **E se o aluno enviar o relatório inteiro e o site censurar os dados sensíveis? (análise de 17/11/2026)**
   - *O que funciona bem:* achar dados com **padrão fixo** (matrícula, CPF, e-mail, telefone, linhas com "Nota"). Uma busca por padrões (*expressão regular*) faz isso com segurança.
@@ -287,7 +288,7 @@ tratamento de resíduos como etapa obrigatória.
   - *LGPD:* se o arquivo inteiro chega a um servidor antes de ser censurado, o Chem Livre passa a guardar dados pessoais e notas, com toda a responsabilidade legal de quem faz isso. E um erro de censura publicado num repositório público não se desfaz.
   - **Conclusão:** censura automática do relatório inteiro **não é segura o bastante**. Uma taxa de acerto de 95% ainda deixa vazar um nome a cada 20 relatórios.
   - **Alternativa recomendada, "o arquivo nunca sai do seu computador":** o aluno arrasta o relatório na página; o **próprio navegador** lê o arquivo (nada é enviado), procura as tabelas e números e **preenche o formulário de dados**; o aluno confere, corrige, marca o consentimento e **só a tabela é enviada**. Ele tem a comodidade de "mandar o arquivo" sem o risco.
-  - *Quando:* na Fase 3, o formulário simples (digitado). A leitura automática do arquivo vem depois (Fase 6 ou 7). Bibliotecas: **pdf.js** (Mozilla, Apache 2.0) para PDF e **mammoth.js** (BSD) para DOCX, carregadas só quando o aluno escolhe um arquivo. Como cada relatório tem um formato, o aluno sempre confere os campos.
+  - *Quando:* tudo na Fase 7, junto com o login: primeiro o formulário digitado, depois a leitura automática do arquivo. Bibliotecas: **pdf.js** (Mozilla, Apache 2.0) para PDF e **mammoth.js** (BSD) para DOCX, carregadas só quando o aluno escolhe um arquivo. Como cada relatório tem um formato, o aluno sempre confere os campos.
   - *Relatório inteiro como exemplo didático* (ex.: "um bom relatório"): só com autorização escrita de **todos** os autores do grupo, revisão manual sua e nunca de forma automática.
 - **O que o aluno ganha:** a página do experimento mostra a **distribuição dos rendimentos reais** das turmas ao lado do resultado da simulação. É um recurso didático por si só ("por que o meu rendimento ficou abaixo da média?").
 - Pequenas inconsistências no roteiro (para não repetirmos): a referência do Exp. 1 (autores/ano do *Inorganic Syntheses* vol. 2) e a fórmula "Na[Co(CO₃)₃]" no título do Exp. 4 (no texto é Na₃[Co(CO₃)₃]). O item 3.1 do Exp. 3 é um sal duplo de magnésio e amônio, não um alúmen de metal de transição.
@@ -353,7 +354,7 @@ Estrutura (azul), Ácidos e bases (verde), Sólidos (amarelo), Redox (roxo), Coo
 | 4 | Equipamento por dentro: espectrofotômetro UV-Vis (ligado à curva do laboratório); ilustração **registro B**, a partir do teste aprovado em `testes/` | Página com a vista explodida e leitura ao vivo |
 | 5 | Demais módulos, **um por vez**, na ordem da trilha (cada um é uma subfase: 5.1, 5.2…) | Um módulo novo a cada subfase |
 | 6 | Revisão: celular, acessibilidade, opinião de alunos, guia "como criar uma nova área" | Relatório de revisão |
-| 7 | Comunidade, login e **progresso** (mapa, XP, sequência, repetição espaçada); comparar Supabase, Giscus e fórum externo; termos e LGPD | Conta de aluno com progresso salvo |
+| 7 | Comunidade, login e **progresso** (mapa, XP, sequência, repetição espaçada); comparar Supabase, Giscus e fórum externo; termos e LGPD; **chamada oficial e envio de dados reais de experimentos** (seção 8) | Conta de aluno com progresso salvo |
 | Futuro | Tutor de IA, newsletter, cursos, painel administrativo | — |
 
 Ilustrações: o guia `docs/ESTILO_ILUSTRACAO.md` (4 registros) é aplicado **aos poucos, por fase** (decisão de 18/11/2026).
@@ -373,6 +374,6 @@ Ilustrações: o guia `docs/ESTILO_ILUSTRACAO.md` (4 registros) é aplicado **ao
 - [x] Plotly fora do padrão (gráficos em SVG próprio)
 - [x] Primeiro laboratório: **Exp. 4 [Co(acac)₃]**
 - [x] ~~Pedir autorização para creditar a disciplina~~ → decidido em 17/11/2026: roteiros só como referência; citar apenas os procedimentos originais
-- [ ] **(nova, 17/11)** Estudantes compartilham dados reais: formulário externo até a Fase 7, depois envio pelo site (seção 8)
+- [x] **(17/11, aprovado com mudança em 24/11)** Estudantes compartilham dados reais por **pedido oficial no próprio site**, com login, na Fase 7; sem formulário externo; até lá, só dados da literatura (seção 8)
 - [x] **(17/11)** Família "Elementos" = laranja dicromato (opção A) e módulo 16 em Coordenação (seção 9)
 - [x] Roteiro de fases atualizado (seção 11)

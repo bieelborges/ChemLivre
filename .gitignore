@@ -27,7 +27,10 @@ dist/
 
 # Esboço visual do site (2,9 MB, com imagens e fontes embutidas).
 # Fica só no Mac, para consulta; decisão de 18/11/2026.
-Chem Livre — Esboço do site.html
+# Os "*" valem por qualquer caractere: o macOS pode gravar o "ç" e o
+# travessão "—" de jeitos diferentes por dentro, e o nome exato deixava
+# de bater. Com os curingas a regra pega o arquivo de qualquer jeito. (24/11/2026)
+Chem Livre*Esbo*o do site.html
 
 # Biblioteca de imagens de terceiros (várias licenças): fica fora do
 # repositório, EXCETO as 81 imagens selecionadas pelo Gabriel para uso
@@ -39,3 +42,8 @@ biblioteca-imagens/*
 
 # Pacotes .zip são cópias compactadas de pastas que já existem aqui.
 *.zip
+
+# Protótipos de teste (laboratório virtual, estante 3D): ficam só no Mac.
+# Eles repetem cópias das fontes e do Three.js, que não devem ir duas vezes
+# ao repositório; quando virarem parte do site, entram em src/. (24/11/2026)
+testes/

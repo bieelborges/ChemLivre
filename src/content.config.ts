@@ -27,4 +27,14 @@ const inorganica = defineCollection({
   }),
 });
 
-export const collections = { inorganica };
+/** Páginas de texto corrido (Sobre e, no futuro, outras), uma por arquivo .md. */
+const paginas = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/paginas' }),
+  schema: z.object({
+    titulo: z.string(),
+    /** Uma frase para buscadores e para quando o link é compartilhado. */
+    descricao: z.string(),
+  }),
+});
+
+export const collections = { inorganica, paginas };

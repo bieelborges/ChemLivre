@@ -5,7 +5,7 @@
 
 ---
 
-## Fase 1 — Esqueleto do site (18/11/2026, em andamento)
+## Fase 1 — Esqueleto do site (18/11 a 26/11/2026, concluída)
 
 ### O que fizemos
 - **Commit inicial** (`957a593`), conferido antes: sem `referencias/`, sem o esboço (que ficou só no Mac) e com o
@@ -25,6 +25,18 @@
   (moléculas na Fase 2, vidrarias na 3, equipamentos por dentro na 4). Nova página `/estilo` (fora do menu):
   mostruário das cores, tipografia, botões e etiquetas, nos dois temas.
 
+### Arrumação antes de fechar a fase (24/11/2026)
+- `.gitignore`: a regra do esboço ganhou curingas (`Chem Livre*Esbo*o do site.html`), porque o nome exato deixava de
+  bater; `testes/` saiu do Git (os protótipos ficam só no Mac).
+- Nenhuma citação de disciplina ou professor: corrigidos o prompt do laboratório virtual (v2), os roteiros e o rodapé
+  do protótipo do laboratório, a titulação e as notas da estante (que citavam o código de um plano de ensino).
+- Dados reais dos experimentos: decidido o **pedido oficial pelo próprio site**, com login, na Fase 7; sem formulário
+  externo. Até lá, só dados da literatura.
+- Inventário do acervo revisado: 3 arquivos autorais confirmados, 2 que pareciam meus eram de outras pessoas,
+  21 cópias separadas em `referencias/_duplicados-para-apagar/` e 18 arquivos novos registrados. Nova coluna
+  `metadados` com o nome gravado dentro de cada arquivo (pista de autoria).
+- Rascunho do texto "Sobre" em `textos/sobre.md`, com uma parte sobre o projeto e outra sobre mim.
+
 ### O que aprendi (resumo do professor)
 1. **Conferir antes de registrar**: o que entra num commit público fica no histórico para sempre, inclusive o e-mail.
 2. **Versões importam**: duas cópias do KaTeX fariam o `\ce{}` falhar em silêncio; o npm *overrides* padroniza.
@@ -32,11 +44,18 @@
 4. **Funciona sem JavaScript primeiro**: o menu do celular usa `<details>`, que o navegador já sabe abrir sozinho.
 
 ### Pendências
-- [ ] Criar o repositório público `ChemLivre` no GitHub e fazer o primeiro envio (`git push`) — tarefa do Gabriel.
-- [ ] Ativar o GitHub Pages com a fonte "GitHub Actions" (Settings → Pages).
-- [ ] Conferir os resumos dos 16 módulos em `src/content/inorganica/` (texto meu, a partir do PLANO).
-- [ ] Escrever o texto da página "Sobre".
-- [ ] Recortar as fontes (*subsetting*) e medir o Lighthouse (meta ≥ 90).
+- [x] Criar o repositório público `ChemLivre` no GitHub e fazer o primeiro envio (`git push`) — feito pelo Gabriel.
+- [x] Ativar o GitHub Pages com a fonte "GitHub Actions" — site no ar em `bieelborges.github.io/ChemLivre`.
+- [x] Conferir os resumos dos 16 módulos em `src/content/inorganica/` (texto meu, a partir do PLANO).
+- [x] Página "Sobre" publicada a partir do rascunho (texto em `src/content/paginas/sobre.md`, ortografia revisada em 26/11/2026).
+- [ ] Rodar `git config core.fileMode false` e conferir o `git status` — tarefa do Gabriel.
+- [x] Apagar pelo Finder a pasta `referencias/_duplicados-para-apagar/` depois de dar uma olhada.
+- [x] Conferir as pistas de autoria da coluna `metadados` do inventário.
+- [x] Criar o e-mail contato@chemlivre.com.br, trocar o e-mail provisório do "Sobre".
+- [ ] criar o Instagram da marca; 
+- [x] Fontes recortadas (26/11/2026): de 286 para 134 KB. A Hubot Sans modificada passou a se chamar **Chem Livre Sans**
+  (exigência do nome reservado da OFL); detalhes em `chem-livre-marca/fonts/LEIA-ME.md`.
+- [ ] Medir o Lighthouse no celular (meta ≥ 90) em pagespeed.web.dev — tarefa do Gabriel depois do próximo envio.
 - [x] `biblioteca-imagens/` e `.zip` fora do Git, exceto `biblioteca-imagens/selecionadas/` (81 imagens de uso livre,
   licenças conferidas, créditos completos e textos das licenças junto) — 18/11/2026.
 - [ ] Teste "Equipamentos por dentro": escolher a fonte do ε do KMnO₄ em 525 nm (a literatura diverge:
@@ -68,8 +87,9 @@
 4. **Contraste se mede**: a razão de contraste (WCAG) é um número calculado a partir das cores; 4,5:1 é o mínimo para texto.
 
 ### Pendências
-- [ ] Aprovar a proposta de compartilhamento de dados pelos estudantes (`PLANO_MODULOS.md`, seção 8).
-- [ ] Aprovar o plano da Fase 1 e o commit inicial.
+- [x] Proposta de compartilhamento de dados pelos estudantes: aprovada com mudança em 24/11/2026 — pedido oficial pelo
+  próprio site, com login, na Fase 7; sem formulário externo (`PLANO_MODULOS.md`, seção 8).
+- [x] Aprovar o plano da Fase 1 e o commit inicial.
 - [x] Família "Elementos" = laranja dicromato; módulo 16 em Coordenação (aprovado em 17/11/2026).
 
 ---
@@ -100,13 +120,14 @@
 - [x] Família de cor "Elementos" (módulos 8, 14, 15): laranja dicromato, aprovada em 17/11/2026.
 - [x] Licenças das fontes: Geist Serif e Geist Mono = SIL OFL 1.1 (conferido nos metadados). Hubot Sans: conferir no repositório oficial na Fase 1.
 - [x] Autorização do professor: não virá a tempo → roteiros só como referência; citar os procedimentos originais (17/11/2026).
-- [ ] Dados reais para o laboratório: proposta de estudantes enviarem só os dados medidos (formulário até a Fase 7) — aguardando aprovação.
+- [x] Dados reais para o laboratório: estudantes enviam só os dados medidos, por pedido oficial no site, na Fase 7 (decidido em 24/11/2026).
 
 ### Com minhas palavras (tarefa do Gabriel)
 <!-- Escolha UM recurso âncora do PLANO_MODULOS.md e descreva, em 3 a 5 frases, o que o aluno faz nele
      e qual erro conceitual comum ele ajuda a combater. Depois me peça para revisar. -->
 
----
+--- No módulo de simetria e grupos de ponto: o recurso ancora para facilitar a identificação de 
+Operações de simetria (eixos de rotação, planos especulares, ...) seria a molécula representada em 3D podendo rotacionar, fixar a câmera, 
 
 ## Fase 0 — Planejamento (11/11/2026)
 
@@ -129,7 +150,8 @@
 
 ### Pendências
 - [x] Remover da pasta os 3 PDFs "Notas dos testes de Química de Coordenação…" (dados de alunos) — conferido em 17/11/2026.
-- [ ] Revisar `referencias/inventario.csv`, principalmente as linhas "autoral – confirmar".
+- [x] Revisar `referencias/inventario.csv`, principalmente as linhas "autoral – confirmar" — feito em 24/11/2026
+  (as pistas de autoria dos outros arquivos seguem na Fase 1).
 - [ ] Responder antes da Fase 1: domínio registrado? cores/fonte/logo preferidos?
 
 ### Com minhas palavras (tarefa do Gabriel)

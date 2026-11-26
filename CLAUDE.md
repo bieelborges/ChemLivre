@@ -44,7 +44,7 @@ Gabriel Borges, professor de Química (licenciado UFSC, Florianópolis). **Inici
 5. Demais módulos da trilha, um por vez (subfases 5.1, 5.2…)
 6. Revisão (celular, acessibilidade, opinião de alunos, documentar como criar nova área)
 7. Comunidade, login e **progresso estilo Duolingo** (mapa, XP, sequência de dias, repetição espaçada) —
-   comparar Supabase, Giscus, fórum externo antes; termos e LGPD
+   comparar Supabase, Giscus, fórum externo antes; termos e LGPD; chamada oficial e envio de dados reais de experimentos
 Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel administrativo.
 
 ## Trilha de Inorgânica (nova ordem, 16 módulos — aprovada em 13/11/2026)
@@ -120,14 +120,17 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
   Gabriel para uso livre no site (conferido em 18/11/2026: 34 CC0, 33 CC BY 3.0 Servier, 7 CC BY 4.0, 7 MIT), com
   `CREDITOS-selecionadas.csv` e os textos das licenças. Grupo 3 (Servier) = só referência para redesenhar.
   Toda imagem usada aparece em `/creditos`. Licenças aceitas: CC0, CC BY, MIT, ISC (nunca BY-SA, BY-NC).
-- Inventário: `referencias/inventario.csv` (arquivo, autor, origem, tipo, bloco, status, observacao).
+- Inventário: `referencias/inventario.csv` (arquivo, autor, origem, tipo, bloco, status, observacao, metadados).
+  A coluna `metadados` traz o nome gravado dentro do arquivo: é pista de autoria, não confirmação. Revisão de 24/11/2026:
+  duplicatas movidas para `referencias/_duplicados-para-apagar/` (o Gabriel apaga pelo Finder).
 - Os 3 PDFs "Notas dos testes de Química de Coordenação…" (dados de alunos) foram removidos (conferido em 17/11/2026).
 - Roteiros de aula prática (acervo privado): servem **só como referência de quais experimentos fazer** (decisão de 17/11/2026: a autorização
   do professor não virá a tempo). O site **não cita nem credita a disciplina**; o texto parte dos **artigos e procedimentos
   originais** (muitos de livre acesso), citados com link e reescritos com palavras próprias.
-- **Dados reais para o laboratório virtual** (proposta de 17/11/2026, a aprovar): estudantes compartilham **só os dados
+- **Dados reais para o laboratório virtual** (aprovado com mudança em 24/11/2026): estudantes compartilham **só os dados
   medidos** (massas, rendimentos, absorbâncias), nunca o relatório inteiro, com consentimento, licença CC BY 4.0 e sem
-  dados pessoais obrigatórios (LGPD). Até a Fase 7: formulário externo gratuito; depois, envio pelo próprio site com login.
+  dados pessoais obrigatórios (LGPD). O pedido é **oficial, feito no próprio site**, e o envio acontece pelo site com login,
+  **na Fase 7**. **Sem formulário externo.** Até lá, os valores simulados vêm só da literatura (com `fonte`).
   Todo dado de estudante passa pela revisão do Gabriel (`revisado`) antes de aparecer.
   Censura automática do relatório inteiro foi avaliada e **descartada** (nomes não têm padrão; risco LGPD). Alternativa:
   o navegador lê o arquivo localmente, preenche o formulário e **só a tabela é enviada** (PLANO, seção 8).

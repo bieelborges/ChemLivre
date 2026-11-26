@@ -146,3 +146,21 @@ a cada envio (`push`).
 Uma regra no `package.json` que obriga todas as bibliotecas a usarem a mesma versão de uma dependência. Usamos para
 haver um só KaTeX no projeto.
 *Analogia:* padronizar uma solução estoque para todo o laboratório, em vez de cada bancada preparar a sua.
+
+## Fase 1 — arrumação antes de fechar a fase (24/11/2026)
+
+**Curinga (`*`) no `.gitignore`**
+Um `*` numa regra vale por "qualquer sequência de caracteres". `Chem Livre*Esbo*o do site.html` pega o arquivo mesmo
+que o macOS tenha gravado o "ç" ou o travessão de um jeito diferente por dentro.
+*Analogia:* procurar no inventário do almoxarifado por "sulfato de *" em vez de digitar o nome exato de cada frasco.
+
+**Permissões de arquivo e `core.fileMode`**
+Cada arquivo tem "permissões" (quem pode ler, gravar ou executar). Ao mover a pasta entre lugares (OneDrive, home),
+o macOS mudou essas permissões, e o Git passou a achar que 160 arquivos tinham mudado, sem nenhuma letra diferente.
+`git config core.fileMode false` manda o Git ignorar só as permissões.
+*Analogia:* trocar a etiqueta de "uso restrito" de um frasco: o reagente dentro é o mesmo.
+
+**Hash (impressão digital de um arquivo)**
+Um código curto calculado a partir de todos os bytes do arquivo (usamos o MD5). Dois arquivos com o mesmo hash são
+cópias exatas, mesmo com nomes diferentes. Foi assim que achamos as duplicatas do acervo.
+*Analogia:* o espectro de uma substância: dois frascos com espectros idênticos têm o mesmo conteúdo, seja qual for o rótulo.

@@ -47,7 +47,7 @@
 
   /* Famílias de fonte */
   --fonte-titulo: "Geist Serif", Georgia, serif;
-  --fonte-texto: "Hubot Sans", system-ui, sans-serif;
+  --fonte-texto: "Chem Livre Sans", system-ui, sans-serif; /* versão recortada da Hubot Sans (ver fonts/LEIA-ME.md) */
   --fonte-mono: "Geist Mono", ui-monospace, monospace;
 
   /* Tipografia: tamanho / altura da linha.
@@ -121,7 +121,9 @@
   --elementos-suave: #3A2213;
 }
 
-/* ---------- Fontes (licença SIL OFL 1.1; textos em fonts/OFL-*.txt) ---------- */
-@font-face { font-family: "Geist Serif"; src: url("fonts/GeistSerif-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Hubot Sans"; src: url("fonts/HubotSans-Variable.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* ---------- Fontes (licença SIL OFL 1.1; textos em fonts/OFL-*.txt) ----------
+   Arquivos RECORTADOS (só os caracteres usados), mais leves: 26/11/2026.
+   "Chem Livre Sans" é a Hubot Sans modificada; a OFL exige outro nome. */
+@font-face { font-family: "Geist Serif"; src: url("fonts/GeistSerif-Subset.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Chem Livre Sans"; src: url("fonts/ChemLivreSans-Variable.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Subset.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
