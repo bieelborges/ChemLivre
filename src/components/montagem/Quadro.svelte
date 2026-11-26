@@ -6,7 +6,8 @@
 
   let { m }: { m: Montagem } = $props();
   const livres = $derived(m.eletrons - m.emLigacoes - m.naoLigantes);
-  const virgula = (x: number) => String(x).replace('.', ',');
+  // vírgula decimal e sinal de menos tipográfico (−), como pede o guia da marca
+  const virgula = (x: number) => String(x).replace('.', ',').replace('-', '−');
   const geo = $derived(m.arranjo);
   // Frase sobre o desvio dos ângulos reais em relação aos ideais.
   // Compara os ângulos reais com os ideais antes de escolher o texto:
@@ -71,6 +72,49 @@
       {/if}
       <p class="legenda">{desvio}</p>
     </div>
+
+    <!-- ETAPA 4: polaridade (o aluno prevê ANTES de ver as setas) -->
+    <div class="polaridade" aria-live="polite">
+      {#if !m.previsao}
+        <p><strong>Agora preveja:</strong> o {m.formula} é polar ou apolar?</p>
+        <div class="botoes">
+          <button type="button" class="botao botao-principal" onclick={() => m.prever('polar')}>Polar</button>
+          <button type="button" class="botao botao-secundario" onclick={() => m.prever('apolar')}>Apolar</button>
+        </div>
+      {:else}
+        {@const acertou = (m.previsao === 'polar') === m.polar}
+        {@const en = m.eletronegatividades}
+        <p class={`msg ${acertou ? 'certo' : 'erro'}`}>
+          <strong>{acertou ? 'Muito bem' : 'Atenção'}:</strong> o {m.formula} é <strong>{m.polar ? 'polar' : 'apolar'}</strong>.
+        </p>
+        <p>
+          Cada ligação {m.ex.central}–{m.ex.ligante} é polar: χ({m.ex.ligante}) − χ({m.ex.central}) =
+          <span class="mono">{virgula(en.ligante)} − {virgula(en.central)} = {virgula(m.deltaEN)}</span>, então o
+          {m.deltaNegativo === 'ligante' ? m.ex.ligante : m.ex.central} fica com δ− e o
+          {m.deltaNegativo === 'ligante' ? m.ex.central : m.ex.ligante} com δ+.
+        </p>
+        <p>
+          {#if m.polar}
+            Na geometria {geo.geometria}, os dipolos das ligações <strong>não se cancelam</strong>: sobra um momento de dipolo resultante.
+          {:else}
+            Na geometria {geo.geometria}, os dipolos das ligações são iguais e simétricos: <strong>se cancelam</strong>, e o momento de dipolo resultante é zero.
+          {/if}
+        </p>
+        <p>
+          <strong>Momento de dipolo medido:</strong>
+          {#if m.dipoloMedido}
+            <span class="mono">{virgula(m.dipoloMedido.valor)} D</span> <span class="legenda">({m.dipoloMedido.fonte})</span>
+          {:else}
+            não listado nas fontes (nulo por simetria).
+          {/if}
+        </p>
+        <p class="legenda">
+          Setas no desenho: um vetor por ligação, na <strong>convenção IUPAC</strong> (do δ− para o δ+). Muitos livros de
+          Química Geral desenham o contrário (seta para o δ−). Os pares isolados também contribuem para o dipolo; por isso
+          o valor vem da medida, não do desenho.
+        </p>
+      {/if}
+    </div>
   {:else if m.mensagem}
     <p class={`msg ${m.mensagem.tipo}`} role="status">
       <strong>{m.mensagem.tipo === 'erro' ? 'Atenção' : 'Muito bem'}:</strong> {m.mensagem.texto}
@@ -125,6 +169,13 @@
     border-radius: var(--raio-sm);
     background: var(--destaque-suave);
     color: var(--texto);
+  }
+  .polaridade {
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .polaridade p {
+    margin: 0;
   }
   .resultado p {
     margin: 0;

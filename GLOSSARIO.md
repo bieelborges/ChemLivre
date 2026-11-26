@@ -187,3 +187,8 @@ O componente confere a resposta a cada clique, e não só no botão "Verificar":
 mensagem de Pauli aparece na hora.
 *Analogia:* o professor que, passando pela bancada, avisa "esse béquer está sem rótulo" no momento, e não só na
 correção do relatório.
+
+**Momento de dipolo (convenção IUPAC)**
+Vetor que mede a separação de cargas numa ligação ou molécula. Pela IUPAC, ele aponta do polo negativo (δ−) para o
+positivo (δ+). Muitos livros de Química Geral desenham a seta ao contrário, para o δ−; o Chem Livre usa a IUPAC e avisa.
+*Analogia:* uma bússola cujo ponteiro sempre indica onde está o "lado positivo" da molécula.

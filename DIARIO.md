@@ -64,6 +64,14 @@
   ficou como **"Versão leve (2D)"** (`Montagem2D.svelte`), com a mesma montagem (trocar não perde o que foi feito).
 - Saíram o formulário das etapas 2 e 3 e a página de protótipos.
 
+### Etapa 4: polaridade (26/11/2026)
+- Depois de organizar, o aluno **prevê** "polar" ou "apolar"; só então aparecem as setas e a explicação.
+- **Convenção IUPAC** (decisão do Gabriel): o vetor momento de dipolo aponta do δ− para o δ+, com legenda avisando
+  que muitos livros usam o contrário. Uma seta por ligação, no 3D (haste + cone) e no 2D.
+- Explicação: ΔEN de Pauling (CRC p. 9-74), quem fica δ−/δ+, se os dipolos se cancelam pela simetria e o valor medido
+  (CRC/NIST). Não desenhamos seta resultante: os pares isolados também contribuem (ex.: NF₃).
+- Regra conferida nas 11 moléculas: as 5 polares têm dipolo medido ≠ 0; as 6 apolares têm 0 ou não aparecem na tabela.
+
 ### Pendências
 - [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
 - [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.

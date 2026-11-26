@@ -77,6 +77,8 @@ export class Montagem {
   mensagem = $state<Mensagem | null>(null);
   /** true depois do botão "Organizar pela repulsão" */
   organizado = $state(false);
+  /** previsão do aluno sobre a polaridade (etapa 4) */
+  previsao = $state<'polar' | 'apolar' | null>(null);
 
   constructor(ex: Exercicio) {
     this.ex = ex;
@@ -128,6 +130,7 @@ export class Montagem {
     this.selecionado = null;
     this.mensagem = null;
     this.organizado = false;
+    this.previsao = null;
   }
 
   /** Leva os pares para o arranjo de menor repulsão (só com a montagem completa). */
@@ -149,6 +152,45 @@ export class Montagem {
     const mol = vsepr.moleculas.find((x) => x.formula === this.ex.formula);
     if (!mol) return '';
     return mol.crc.angulos ? 'CRC Handbook, 84ª ed.' : mol.nist.angulos ? 'NIST CCCBDB' : '';
+  }
+
+  // ---------- POLARIDADE (etapa 4) ----------
+  // Convenção IUPAC: o vetor momento de dipolo aponta do δ− para o δ+.
+  get eletronegatividades() {
+    const e = atomos.elementos;
+    return {
+      central: e[this.ex.central as keyof typeof e].eletronegatividade_pauling,
+      ligante: e[this.ex.ligante as keyof typeof e].eletronegatividade_pauling,
+    };
+  }
+  /** Diferença de eletronegatividade (Pauling): ligante − central. */
+  get deltaEN() {
+    const { central, ligante } = this.eletronegatividades;
+    return Math.round((ligante - central) * 100) / 100;
+  }
+  /** Em cada ligação, quem fica com δ− (o átomo mais eletronegativo). */
+  get deltaNegativo(): 'central' | 'ligante' {
+    return this.deltaEN > 0 ? 'ligante' : 'central';
+  }
+  /** Soma dos vetores das ligações (todas iguais) no arranjo ideal: zero = se cancelam. */
+  get somaLigacoes(): number {
+    const s = this.arranjoFinal.ligantes.reduce((a, d) => [a[0] + d[0], a[1] + d[1], a[2] + d[2]], [0, 0, 0]);
+    return Math.hypot(s[0], s[1], s[2]);
+  }
+  /** Polar quando os dipolos de ligação NÃO se cancelam pela simetria. */
+  get polar() {
+    return this.somaLigacoes > 1e-3;
+  }
+  prever(p: 'polar' | 'apolar') {
+    if (this.organizado) this.previsao = p;
+  }
+  /** Momento de dipolo medido (CRC, ou NIST), com fonte. null = a fonte não lista. */
+  get dipoloMedido(): { valor: number; fonte: string } | null {
+    const mol = vsepr.moleculas.find((x) => x.formula === this.ex.formula);
+    if (!mol) return null;
+    if (mol.crc.dipolo_D != null) return { valor: mol.crc.dipolo_D, fonte: 'CRC Handbook, 84ª ed., p. ' + (mol.crc.pagina_dipolo ?? '') };
+    if (mol.nist.dipolo_D != null) return { valor: mol.nist.dipolo_D, fonte: 'NIST CCCBDB' };
+    return null;
   }
 
   /** Clique num elétron do central ou no elétron desemparelhado de um ligante. */

@@ -123,6 +123,32 @@
     }
     return vagas[i];
   };
+  // Setas de dipolo (convenção IUPAC: do δ− para o δ+), deslocadas ao lado
+  // de cada ligação para não cobrir a vareta. Só aparecem depois da previsão.
+  const setas = $derived.by(() => {
+    if (!m.previsao) return [];
+    return m.ligacoes.map((l) => {
+      const a = new Vector3(); // centro do átomo central
+      const b = posLig(l.j);
+      const ab = b.clone().sub(a).normalize();
+      let lado = new Vector3(0, 1, 0).cross(ab);
+      if (lado.length() < 0.1) lado = new Vector3(1, 0, 0).cross(ab);
+      lado.normalize().multiplyScalar(0.42);
+      const inicio = m.deltaNegativo === 'ligante' ? b.clone().sub(ab.clone().multiplyScalar(rLigante + 0.15)) : ab.clone().multiplyScalar(rCentral + 0.15);
+      const fim = m.deltaNegativo === 'ligante' ? ab.clone().multiplyScalar(rCentral + 0.15) : b.clone().sub(ab.clone().multiplyScalar(rLigante + 0.15));
+      inicio.add(lado);
+      fim.add(lado);
+      // haste (cilindro) até a base da ponta, e ponta (cone) apontando para o δ+
+      const ponta = 0.32;
+      const dir = fim.clone().sub(inicio).normalize();
+      const baseDaPonta = fim.clone().sub(dir.clone().multiplyScalar(ponta));
+      const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir);
+      return {
+        haste: cilindro(inicio, baseDaPonta),
+        ponta: { pos: baseDaPonta.add(dir.clone().multiplyScalar(ponta / 2)).toArray() as [number, number, number], q: [q.x, q.y, q.z, q.w] as [number, number, number, number], comp: ponta },
+      };
+    });
+  });
   const clicar = (e: { stopPropagation: () => void }, r: Ref) => {
     e.stopPropagation();
     m.clicar(r);
@@ -187,6 +213,18 @@
   <T.Mesh position={c.pos} quaternion={c.q}>
     <T.CylinderGeometry args={[0.05, 0.05, c.comp, 12]} />
     <T.MeshStandardMaterial color={cores.texto} />
+  </T.Mesh>
+{/each}
+
+<!-- setas de dipolo (IUPAC: δ− → δ+) -->
+{#each setas as s}
+  <T.Mesh position={s.haste.pos} quaternion={s.haste.q}>
+    <T.CylinderGeometry args={[0.04, 0.04, s.haste.comp, 12]} />
+    <T.MeshStandardMaterial color={cores.selecao} />
+  </T.Mesh>
+  <T.Mesh position={s.ponta.pos} quaternion={s.ponta.q}>
+    <T.ConeGeometry args={[0.12, s.ponta.comp, 16]} />
+    <T.MeshStandardMaterial color={cores.selecao} />
   </T.Mesh>
 {/each}
 

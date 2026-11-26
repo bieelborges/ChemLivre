@@ -158,12 +158,32 @@
 
 <div class="prototipo">
   <svg viewBox="0 0 400 400" role="group" aria-label={`Montagem do ${m.formula}: átomo central ${ex.central} com ${m.eletrons} elétrons e ${m.ligantes} ligantes`}>
+    <defs>
+      <marker id="ponta-dipolo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="ponta" />
+      </marker>
+    </defs>
     <!-- ligações (desenhadas antes dos átomos) -->
     {#each m.ligacoes as l}
       {@const a = posEletron(l.i)}
       {@const b = eLigante(l.j)}
       <line class="ligacao" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
     {/each}
+    <!-- setas de dipolo (convenção IUPAC: do δ− para o δ+), ao lado de cada ligação -->
+    {#if m.previsao}
+      {#each m.ligacoes as l}
+        {@const p = posLigante(l.j)}
+        {@const ux = (p.x - C) / Math.hypot(p.x - C, p.y - C)}
+        {@const uy = (p.y - C) / Math.hypot(p.x - C, p.y - C)}
+        {@const ox = -uy * 12}
+        {@const oy = ux * 12}
+        {@const perto = { x: C + ux * (rCentral + 6) + ox, y: C + uy * (rCentral + 6) + oy }}
+        {@const longe = { x: p.x - ux * (rLigante * p.escala + 6) + ox, y: p.y - uy * (rLigante * p.escala + 6) + oy }}
+        {@const de = m.deltaNegativo === 'ligante' ? longe : perto}
+        {@const ate = m.deltaNegativo === 'ligante' ? perto : longe}
+        <line class="dipolo" x1={de.x} y1={de.y} x2={ate.x} y2={ate.y} marker-end="url(#ponta-dipolo)" />
+      {/each}
+    {/if}
     <!-- pares isolados -->
     {#each m.isolados as _, k}
       {@const lb = lobuloIsolado(k)}
@@ -253,6 +273,13 @@
     stroke: var(--texto);
     stroke-width: 3;
     stroke-linecap: round;
+  }
+  .dipolo {
+    stroke: var(--aviso);
+    stroke-width: 2.5;
+  }
+  .ponta {
+    fill: var(--aviso);
   }
   .lobulo {
     fill: var(--destaque-suave);
