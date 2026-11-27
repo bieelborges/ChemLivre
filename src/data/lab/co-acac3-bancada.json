@@ -1,0 +1,164 @@
+{
+  "_leia": "Dados da bancada 1 (síntese do [Co(acac)3] + UV-Vis). Cada valor com fonte; só o Gabriel muda 'revisado' para true. Especificações dos aparelhos: docs/ESPECIFICACOES.md.",
+  "sintese": {
+    "fonte": "H. F. Bauer, W. C. Drinkard, J. Am. Chem. Soc. 1960, 82, 5031–5032",
+    "intermediario": {
+      "formula": "Na3[Co(CO3)3]·3H2O",
+      "reagentes": [
+        {
+          "nome": "Co(NO3)2·6H2O",
+          "massa_g": 29.1,
+          "n_mol": 0.1
+        },
+        {
+          "nome": "H2O2 30%",
+          "volume_mL": 10,
+          "obs": "excesso"
+        },
+        {
+          "nome": "NaHCO3",
+          "massa_g": 42.0,
+          "n_mol": 0.5,
+          "agua_mL": 50
+        }
+      ],
+      "condicoes": "gotejar a solução de Co(II) + H2O2 sobre a pasta fria de NaHCO3; 1 h a 0 °C com agitação; filtrar; lavar com 3 × 10 mL de água fria, etanol absoluto e éter",
+      "rendimento_g": 33.3,
+      "rendimento_pct": 92,
+      "decompoe_C": 93
+    },
+    "produto": {
+      "formula": "[Co(acac)3]",
+      "reagentes": [
+        {
+          "nome": "Na3[Co(CO3)3]·3H2O",
+          "massa_g": 3.6,
+          "n_mol": 0.01
+        },
+        {
+          "nome": "acetilacetona",
+          "massa_g": 3.0,
+          "n_mol": 0.03
+        },
+        {
+          "nome": "HNO3 70%",
+          "volume_mL": 2.0
+        }
+      ],
+      "condicoes": "refluxo por 30 min em acetona–água 60%; evaporar até aparecer precipitado verde; resfriar e filtrar; recristalizar em acetona e água",
+      "rendimento_g": 3.4,
+      "rendimento_pct": 95,
+      "decompoe_C": 220
+    },
+    "revisado": false
+  },
+  "massas_atomicas": {
+    "_fonte": "Pesos atômicos padrão abreviados, IUPAC/CIAAW: https://ciaaw.org/atomic-weights.htm",
+    "H": 1.008,
+    "C": 12.011,
+    "N": 14.007,
+    "O": 15.999,
+    "Na": 22.99,
+    "Co": 58.933,
+    "revisado": false
+  },
+  "espectrofotometro": {
+    "tipo": "feixe único, para ensino (genérico, sem marca)",
+    "componentes": [
+      "lâmpada de filamento de tungstênio com fonte estabilizada",
+      "rede de difração simples",
+      "suporte de cubeta (amostra ou referência)",
+      "célula fotoelétrica",
+      "mostrador em %T e absorbância",
+      "bloqueador que cai entre o feixe e o detector quando a cubeta é retirada (ajuste de 0% T)",
+      "controle de luz em V (ajuste de 100% T)"
+    ],
+    "faixa_nm": [
+      340,
+      625
+    ],
+    "largura_de_banda_nm": 20,
+    "exatidao_lambda_nm": 2.5,
+    "fonte": "D. A. Skoog, F. J. Holler, T. A. Nieman, Princípios de Análise Instrumental, cap. 13, p. 292–293 (instrumento de feixe único típico de ensino)",
+    "ruido": {
+      "sT": 0.003,
+      "descricao": "incerteza absoluta de 0,3% T, típica de espectrofotômetros de preço moderado (Caso I); precisão de 1–2% só com A entre 0,1 e 1",
+      "fonte": "Skoog, cap. 13, p. 283 (Tabela 13-4 e texto)"
+    },
+    "perda_por_reflexao": {
+      "fracao": 0.085,
+      "descricao": "≈ 8,5% de um feixe de luz amarela se perdem por reflexão numa célula de vidro com água; o branco compensa essa perda",
+      "fonte": "Skoog, cap. 13, p. 276–277 (Exemplo 4-2)"
+    },
+    "revisado": false
+  },
+  "cubeta": {
+    "externo_mm": [
+      12.5,
+      12.5,
+      45
+    ],
+    "caminho_mm": 10,
+    "tolerancia_mm": 0.05,
+    "fonte": "Mettler-Toledo, cubeta Standard O de vidro óptico, 10 mm (catálogo online); docs/ESPECIFICACOES.md",
+    "revisado": false
+  },
+  "bequer_50mL": {
+    "diametro_mm": 42,
+    "altura_max_mm": 62,
+    "parede_min_mm": 0.8,
+    "fonte": "DIN EN ISO 3819:2013-12 (projeto de norma), tabela reproduzida em https://de.wikipedia.org/wiki/Becherglas — conferir na norma",
+    "revisado": false
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links oficiais da classificação GHS (PubChem). A classificação detalhada NÃO foi copiada (leitura automática inconsistente); o aluno consulta o link e a FISPQ do fornecedor. Pendência: o Gabriel revisa os pictogramas.",
+    "lista": [
+      {
+        "nome": "Co(NO3)2·6H2O",
+        "cid": 24821,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24821#section=GHS-Classification"
+      },
+      {
+        "nome": "H2O2",
+        "cid": 784,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/784#section=GHS-Classification"
+      },
+      {
+        "nome": "NaHCO3",
+        "cid": 516892,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/516892#section=GHS-Classification"
+      },
+      {
+        "nome": "acetilacetona",
+        "cid": 31261,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31261#section=GHS-Classification"
+      },
+      {
+        "nome": "HNO3",
+        "cid": 944,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944#section=GHS-Classification"
+      },
+      {
+        "nome": "etanol",
+        "cid": 702,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702#section=GHS-Classification"
+      },
+      {
+        "nome": "éter etílico",
+        "cid": 3283,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/3283#section=GHS-Classification"
+      },
+      {
+        "nome": "acetona",
+        "cid": 180,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180#section=GHS-Classification"
+      },
+      {
+        "nome": "[Co(acac)3]",
+        "cid": 56840974,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/56840974#section=GHS-Classification"
+      }
+    ],
+    "revisado": false
+  }
+}
