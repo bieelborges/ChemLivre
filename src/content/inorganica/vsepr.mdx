@@ -6,4 +6,135 @@ resumo: "Da contagem de pares de elétrons do átomo central à geometria da mol
 estado: em-breve
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Texto do módulo 2 (rascunho de 26/11/2026, aguardando revisão do Gabriel).
+  Base: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), seção 3.2–3.3, p. 51–67
+  (PDF em referencias/, página impressa = página do PDF − 15). Escrito com palavras próprias.
+  Números experimentais: src/data/*.json (CRC Handbook, 84ª ed., e NIST CCCBDB), com página ou link.
+*/}
+
+import Montador from '../../components/Montador.svelte';
+import Molecula3D from '../../components/Molecula3D.astro';
+
+## A ideia central
+
+O modelo de repulsão dos pares de elétrons da camada de valência (VSEPR, na sigla em inglês; em português também
+**RPECV**) prevê a forma de uma molécula a partir de uma hipótese simples: os pares de elétrons ao redor do átomo
+central se repelem e se afastam o máximo possível. A ideia foi proposta por Sidgwick e Powell em 1940 e desenvolvida
+por Gillespie e Nyholm a partir de 1957 *(Miessler, 5ª ed., p. 51)*.
+
+Contam como "pares" tanto os **pares ligantes** (as ligações) quanto os **pares isolados** (que não participam de
+ligação). Os dois influenciam a forma, mas só os átomos aparecem na geometria que se mede *(p. 51)*.
+
+O VSEPR é um modelo **aproximado**. Na maioria dos casos ele acerta a forma, mas as estruturas reais são determinadas
+por experimentos, como a difração de raios X e de elétrons e a espectroscopia *(p. 51)*. Por isso, neste módulo, todo
+ângulo **real** vem de uma medida publicada, com a fonte ao lado.
+
+## Como descrever uma molécula: AXₙEₘ
+
+Escrevemos a molécula como **AXₙEₘ**: A é o átomo central, X cada átomo ligado a ele e E cada par isolado no átomo
+central. O total de posições ocupadas, n + m, é o **número estéreo**; ele define o arranjo dos pares *(p. 51)*.
+
+> **Atenção à notação.** O Miessler escreve AXₘEₙ, com as letras trocadas (m átomos ligados, n pares isolados)
+> *(p. 51)*. Neste site usamos AXₙEₘ: o índice de X é sempre o número de átomos ligados.
+
+| Número estéreo | Arranjo dos pares | Ângulos ideais |
+|---|---|---|
+| 2 | linear | 180° |
+| 3 | trigonal plano | 120° |
+| 4 | tetraédrico | 109,5° |
+| 5 | bipirâmide trigonal | 90°, 120°, 180° |
+| 6 | octaédrico | 90°, 180° |
+
+Com 5 pares não existe poliedro regular: a bipirâmide trigonal tem duas posições diferentes, **axiais** (acima e abaixo)
+e **equatoriais** (no triângulo central) *(p. 51)*. Os ângulos da tabela são geométricos, não medidas.
+
+## Monte você mesmo
+
+No Montador, você preenche a camada de valência do átomo central, monta a molécula ligando elétron a elétron e depois
+organiza os pares pela repulsão. Comece pelo SF₄.
+
+<Montador client:visible />
+
+## Pares isolados ocupam mais espaço
+
+A regra prática do VSEPR é que as repulsões envolvendo pares isolados (pi) são mais fortes que as que envolvem pares
+ligantes (pl), na ordem pi–pi > pi–pl > pl–pl *(p. 53)*.
+
+O motivo é a atração dos núcleos. Um par ligante é atraído por **dois** núcleos e fica concentrado entre eles. Um par
+isolado é atraído por **um** só núcleo, se espalha e ocupa mais espaço ao redor do átomo central *(p. 53)*.
+
+O efeito aparece na série isoeletrônica de número estéreo 4. No metano, sem pares isolados, os ângulos H–C–H são os do
+tetraedro, 109,5°. Na amônia, com um par isolado, o ângulo H–N–H medido é 106,7°; na água, com dois, o ângulo H–O–H é
+104,5° *(explicação: p. 53; valores: CRC Handbook, 84ª ed., p. 9-19 e 9-20)*. Cada par isolado a mais fecha um pouco
+as ligações.
+
+## Bipirâmide trigonal: o par isolado vai para o equador
+
+Com número estéreo 5, um par isolado poderia ficar numa posição axial ou equatorial. Na posição **axial** ele teria
+**três** vizinhos a 90°; na **equatorial**, só **dois**. Por isso o par isolado do SF₄ fica no equador, e a molécula
+tem forma de **gangorra** *(p. 53)*.
+
+<Molecula3D
+  formula="SF4"
+  descricao="Tetrafluoreto de enxofre em gangorra: dois flúor axiais quase em linha (173°) e dois equatoriais a 102°; o par isolado do enxofre ocupa a terceira posição equatorial."
+/>
+
+No ClF₃, com dois pares isolados, as três estruturas possíveis se comparam pelo mesmo critério. Descarta-se primeiro a
+que coloca os dois pares isolados a 90° entre si; depois, entre as que sobram, vence a que tem menos interações pi–pl a
+90°. O resultado é a **forma de T**, com os dois pares isolados no equador *(p. 54)*.
+
+<Molecula3D
+  formula="ClF3"
+  descricao="Trifluoreto de cloro em forma de T: dois flúor axiais e um equatorial; os dois pares isolados do cloro ocupam posições equatoriais."
+/>
+
+As medidas confirmam o efeito dos pares isolados: o ângulo F<sub>ax</sub>–Cl–F<sub>eq</sub> é 87,5°, menor que 90°, e
+as ligações axiais (169,8 pm) são mais longas que a equatorial (159,8 pm) *(p. 54; o CRC dá 1,698 e 1,598 Å, p. 9-17)*.
+De modo geral, na bipirâmide trigonal as ligações axiais são mais longas, porque os átomos axiais têm mais vizinhos a
+90° *(p. 61)*.
+
+Seguindo a mesma regra, os pares isolados ficam sempre no equador: SF₄ (gangorra), BrF₃ (forma de T) e XeF₂ (linear,
+com três pares isolados equatoriais) *(p. 54)*.
+
+## Octaedro: pares isolados opostos
+
+No octaedro as seis posições são equivalentes. Um par isolado empurra as ligações vizinhas e fecha os ângulos, como no
+IF₅ (pirâmide de base quadrada; ângulo F<sub>ax</sub>–I–F<sub>eq</sub> de 82,1°, *CRC, p. 9-19*). Com dois pares isolados,
+a repulsão pi–pi é mínima quando eles ficam **opostos** (trans), e a molécula é **quadrada plana**, como o XeF₄
+*(p. 54)*.
+
+## Outros efeitos sobre os ângulos
+
+- **Ligações múltiplas** repelem um pouco mais que as simples e tendem a ocupar as mesmas posições que os pares
+  isolados (no equador da bipirâmide). Quando há os dois, o par isolado costuma ter efeito maior *(p. 55–56)*.
+- **Eletronegatividade dos átomos externos:** quanto mais eletronegativo o átomo ligado, mais ele puxa o par ligante
+  para longe do átomo central; o par isolado ganha espaço e o ângulo diminui. Na série PF₃, PCl₃, PBr₃ os ângulos
+  crescem do F para o Br *(p. 59–60)*.
+- **Eletronegatividade do átomo central:** um átomo central mais eletronegativo concentra os pares ligantes perto de
+  si, as repulsões pl–pl aumentam e os ângulos crescem *(p. 59–60)*.
+- **Tamanho:** às vezes o tamanho vence a eletronegatividade. O ângulo em N(CF₃)₃ é maior que em N(CH₃)₃, embora o CF₃
+  seja mais eletronegativo: os grupos CF₃, maiores, precisam de mais espaço *(p. 60)*.
+
+Um modelo complementar, o **empacotamento do ligante próximo** (LCP, de Gillespie), parte das distâncias entre os
+átomos externos, que quase não mudam numa série com o mesmo átomo central *(p. 63–65)*.
+
+## Polaridade
+
+Quando os átomos ligados têm eletronegatividades diferentes, cada ligação é polar. O momento de dipolo da molécula é a
+soma **vetorial** dos dipolos das ligações, e por isso depende da geometria *(p. 66)*.
+
+- Em moléculas simétricas com átomos externos iguais, como CH₄, PCl₅ e SF₆, os dipolos das ligações se cancelam, e a
+  molécula é apolar *(p. 67)*.
+- Os pares isolados também contribuem. Na amônia e na água eles reforçam os dipolos das ligações; no NF₃ eles se opõem,
+  e o momento de dipolo fica pequeno *(p. 66)*. Por isso, somar só os dipolos das ligações nem sempre dá o valor real
+  *(p. 66)*, e os valores medidos vêm de tabelas, como o CRC.
+
+> **Convenção das setas.** Neste site, o vetor momento de dipolo aponta do polo negativo (δ−) para o positivo (δ+),
+> como na convenção IUPAC. Muitos livros de Química Geral desenham a seta ao contrário.
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, seções 3.2 e 3.3, p. 51–67.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press, 2003–2004, seção 9.
+- NIST, *Computational Chemistry Comparison and Benchmark Database* (CCCBDB), https://cccbdb.nist.gov.

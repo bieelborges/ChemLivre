@@ -9,6 +9,7 @@
 |---|---|---|---|
 | D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press (2003–2004) | livro de referência | **salvo:** `referencias/autorais e UFSC/crc handbook.pdf`; edição atual: https://hbcp.chemnetbase.com (assinatura; verificar acesso pela biblioteca da UFSC) | `src/data/vsepr.json` (seção 9, p. 9-16 a 9-46) |
 | B. Cordero et al., *Covalent radii revisited*, Dalton Trans. 2008, 2832–2838 | artigo | **link:** https://doi.org/10.1039/b801115j (RSC; verificar acesso pela UFSC). Lido via tabela que o reproduz em https://en.wikipedia.org/wiki/Covalent_radius: **conferir no artigo** | `src/data/elementos-desenho.json` (raios dos desenhos) |
+| G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014 | livro-texto | **salvo:** `referencias/colegas:externo/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.pdf` (página impressa = página do PDF − 15) | texto do módulo 2 (seções 3.2–3.3, p. 51–67) |
 | NIST *Computational Chemistry Comparison and Benchmark Database* (CCCBDB), Release 22 | banco de dados | **online e gratuito:** https://cccbdb.nist.gov | `src/data/vsepr.json` (conferência) |
 
 ## Inspirações e consultas citadas nas conversas (registro de 26/11/2026)

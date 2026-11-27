@@ -82,8 +82,15 @@
   (com o porquê de cada alternativa), arrastar (com alternativa por clique/teclado), slider (com tolerância) e
   preencher diagrama. "Pedir uma dica" (via `tutor.ts`) e "Ver resolução". 4 questões de **exemplo** no `/estilo`.
 
+### Subfase 2.4b: texto do módulo VSEPR (26/11/2026, rascunho)
+- Miessler, 5ª ed., no acervo (texto pesquisável; página impressa = PDF − 15). Texto do módulo escrito com palavras
+  próprias a partir das seções 3.2–3.3 (p. 51–67), com **28 citações de página** e números do CRC/NIST.
+- Notação: o Miessler usa AXₘEₙ (letras trocadas); o site mantém AXₙEₘ e avisa no texto.
+- Imagens de páginas escaneadas: só em pasta temporária, apagadas; os livros são lidos pelo texto.
+
 ### Pendências
 - [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
+- [ ] Gabriel: revisar o texto do módulo VSEPR (`src/content/inorganica/vsepr.mdx`) e, se aprovado, mudar `estado` para `disponivel`.
 - [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.
 - [ ] Conferir os raios de Cordero no artigo (lidos por uma tabela que o reproduz).
 - [ ] Escolher qual fonte o site mostra quando as duas diferem (ex.: H₂O 1,8546 D no CRC e 1,857 D no NIST).

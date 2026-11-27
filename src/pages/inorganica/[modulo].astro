@@ -103,6 +103,32 @@ const { Content } = await render(modulo);
     background: var(--superficie);
     border: var(--borda-fina) solid var(--borda);
   }
+  /* tabelas e citações do texto do módulo */
+  .texto :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--tamanho-rotulo);
+  }
+  .texto :global(th),
+  .texto :global(td) {
+    text-align: left;
+    padding: var(--espaco-2) var(--espaco-3);
+    border-bottom: var(--borda-fina) solid var(--borda);
+  }
+  .texto :global(th) {
+    color: var(--texto);
+    font-weight: 600;
+  }
+  .texto :global(blockquote) {
+    margin: 0;
+    padding: var(--espaco-3);
+    border-left: var(--contorno-foco) solid var(--destaque);
+    background: var(--superficie);
+    border-radius: 0 var(--raio-sm) var(--raio-sm) 0;
+  }
+  .texto :global(em) {
+    color: var(--texto-secundario);
+  }
   .vizinhos {
     display: flex;
     flex-wrap: wrap;
