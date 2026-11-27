@@ -1,0 +1,65 @@
+---
+// co-acac3.astro — Bancada 1 do laboratório virtual:
+// síntese do [Co(acac)3] e curva de calibração por UV-Vis em etanol.
+// As "lousas" (explicações curtas) ficam aqui; a bancada interativa
+// é a ilha BancadaCoAcac (carrega ao aparecer na tela).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCoAcac from '../../components/lab/bancada/BancadaCoAcac.svelte';
+import { url } from '../../lib/caminhos';
+---
+
+<BaseLayout titulo="[Co(acac)₃]: síntese e curva de calibração" descricao="Calcule a síntese do tris(acetilacetonato)cobalto(III), prepare padrões em etanol e determine a concentração do produto com um espectrofotômetro de feixe único simulado.">
+  <div class="container pagina">
+  <h1>[Co(acac)₃]: síntese e curva de calibração</h1>
+  <p class="texto">Calcule a síntese do tris(acetilacetonato)cobalto(III), prepare padrões em etanol e determine a concentração do produto com um espectrofotômetro de feixe único simulado.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+
+  <div class="lousas">
+    <section class="cartao">
+      <h2>Lousa 1 · A síntese</h2>
+      <p>O Co(II) é oxidado a Co(III) por H₂O₂ em meio de bicarbonato, formando o Na₃[Co(CO₃)₃]·3H₂O. Depois, a acetilacetona substitui os carbonatos e se forma o [Co(acac)₃], verde (Bauer e Drinkard, J. Am. Chem. Soc. 1960, 82, 5031).</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 2 · Por que o complexo é verde</h2>
+      <p>O Co(III) d⁶ de spin baixo tem uma banda d–d em torno de 595 nm em etanol, com log ε = 2,10 (Barnum, J. Inorg. Nucl. Chem. 1961, 21, 221, Tabela 2, p. 223). A solução absorve o laranja e o vermelho e deixa passar o verde.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 3 · Lei de Beer–Lambert</h2>
+      <p>A = ε·b·c: com caminho b = 1 cm fixo, a absorbância é proporcional à concentração. A curva de calibração mede essa reta com padrões e usa a inclinação para achar a concentração de uma amostra desconhecida.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 4 · O aparelho</h2>
+      <p>No feixe único, o 0% T é ajustado sem cubeta (com o bloqueador no feixe) e o 100% T com o branco, que desconta a reflexão nas paredes da cubeta, ≈ 8,5% (Skoog, <em>Princípios de Análise Instrumental</em>, cap. 13, pp. 276–277). Com ruído típico de 0,3% em T, o erro relativo é menor para A entre ≈ 0,1 e 1 (p. 283).</p>
+    </section>
+  </div>
+
+  <section class="cartao largura" aria-labelledby="t-bancada">
+    <h2 id="t-bancada">Bancada</h2>
+    <BancadaCoAcac client:visible />
+  </section>
+
+  <p class="legenda">Valores com fonte em <code>src/data/</code>, ainda não revisados pelo autor. A amostra do produto (25,0 mg em 25,0 mL) é uma escolha didática, não do artigo.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-5);
+  }
+  .lousas {
+    display: grid;
+    gap: var(--espaco-3);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espaco-6) * 4)), 1fr));
+    width: 100%;
+  }
+  .lousas h2 {
+    font-size: var(--tamanho-h3);
+    line-height: var(--linha-h3);
+    margin: 0 0 var(--espaco-2);
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

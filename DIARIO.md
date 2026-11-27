@@ -5,6 +5,33 @@
 
 ---
 
+## Fase 3 — Laboratório virtual, bancada 1 (27/11/2026, pronta para revisão)
+
+### O que fizemos
+- **Motor da bancada** (`src/lab/motor/bancada.svelte.ts`): 9 etapas (segurança → amostra), modos tutorial, sozinho
+  (com estrelas), bancada livre e demonstração; 4 testes, incluindo a demonstração completa (R² > 0,99, erro < 5%).
+- **Tela** (`src/components/lab/bancada/`): cálculos da síntese, padrões com a cor calculada pelo espectro,
+  espectrofotômetro de feixe único (0% T, 100% T, ruído do Skoog), caderno com CSV, curva, lupa molecular,
+  5 perguntas (3 conferidas com os dados do próprio aluno) e cena 3D (cubeta e béquer em escala; aparelho em esquema).
+- **Página** `/laboratorio/co-acac3` com 4 lousas citadas; `/laboratorio` ganhou o link para a bancada.
+- No navegador, a demonstração deu inclinação 123,8 L/mol (ε da fonte: 126), R² 0,9998 e erro de 1,6% no produto.
+
+### O que aprendi (resumo do professor)
+1. **Simulação honesta = modelo + fonte + teste**: cada número da bancada vem de um arquivo com `fonte`, e um teste
+   confere que o modelo reproduz o livro (ex.: Tabela 13-4 do Skoog, rendimento de 95% do artigo).
+2. **O erro também se ensina**: pular o branco soma ≈ 0,039 à absorbância, porque a cubeta reflete ≈ 8,5% da luz.
+3. **O pesado só carrega quando pedido**: a cena 3D só é baixada no clique; o experimento funciona inteiro sem ela.
+
+### Para o Gabriel revisar
+- [ ] Dados em `src/data/co-acac3.json` e `src/data/lab/co-acac3-bancada.json` (marcar `revisado: true`).
+- [ ] Textos das 4 lousas e das 5 perguntas; a amostra de 25,0 mg em 25,0 mL é escolha didática.
+- [ ] Pictogramas GHS: hoje só há os links do PubChem.
+- [ ] Nada foi enviado ao GitHub (commit local); depois da revisão, decidir o *push*.
+
+### Tarefa do Gabriel
+Abra a bancada no modo **Sozinho**, pule o branco (100% T) de propósito e meça os padrões. Compare o intercepto da
+reta com o da demonstração e explique, com suas palavras, de onde vem a diferença.
+
 ## Fase 3 — Laboratório virtual (preparação, 26/11/2026)
 
 ### O que fizemos

@@ -209,3 +209,14 @@ aparelho, e você descobre antes de confiar nos resultados.
 Uma função cuja resposta depende só do que ela recebe (mesma entrada, mesma saída), sem mexer na tela nem guardar
 estado. É por isso que dá para testá-la sozinha.
 *Analogia:* uma equação no caderno: A = ε·b·c dá sempre o mesmo A para os mesmos ε, b e c.
+
+**Motor e tela (estado separado da interface)**
+O "motor" (`src/lab/motor/bancada.svelte.ts`) guarda tudo o que acontece no experimento (padrões, ajustes, leituras) e
+decide quando uma etapa está cumprida; a tela só mostra o estado e chama os métodos. Por isso o motor tem testes próprios.
+*Analogia:* o caderno de laboratório e o aparelho, de um lado, e a bancada onde você trabalha, do outro: quem confere o
+resultado é o caderno, não a bancada.
+
+**Gerador aleatório com semente**
+Gera um "ruído" que parece aleatório mas se repete sempre que a semente é a mesma. Assim a demonstração e os testes dão
+sempre os mesmos números, e o ruído continua realista (desvio de 0,3% em T).
+*Analogia:* uma tabela de números aleatórios impressa: começando na mesma linha, você lê sempre a mesma sequência.
