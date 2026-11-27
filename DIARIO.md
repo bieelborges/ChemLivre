@@ -5,6 +5,25 @@
 
 ---
 
+## Fase 3 — Refação da bancada, parte 3: perguntas como ações (27/11/2026)
+
+### O que fizemos
+As 5 perguntas do fim da bancada (`Perguntas.svelte`) deixaram de ter caixa de texto e alternativas. Agora o aluno
+**arrasta marcadores** sobre gráficos (também pelo teclado, com as setas):
+1. **Ajusta a reta à mão** sobre os próprios padrões; a inclinação ao vivo é conferida com a regressão (ε·b).
+2. **Lê a concentração do produto** levando o marcador até a reta cruzar a absorbância medida.
+3. **Arrasta a barra de luz** até 91,5% (8,5% refletidos, Skoog) e vê A = −log T ≈ 0,039: o erro de pular o branco.
+4. **Escolhe o λ** sobre a curva ε(λ) da banda d–d (Barnum), vendo quanto ±2,5 nm mudam ε.
+5. **Acha o mínimo do erro relativo** na curva da Eq. 13-13 (Skoog); a faixa 0,1–1 aparece ao acertar.
+Cada pergunta tem dicas em passos (base do futuro tutor).
+
+### O que aprendi (resumo do professor)
+- **Pergunta boa é ação**: em vez de escolher a frase certa, o aluno mostra no gráfico onde está a resposta.
+
+### Para o Gabriel revisar
+- [ ] Testar as perguntas 1 e 2 com uma curva sua (rode a bancada até medir o produto).
+- [ ] A curva ε(λ) foi lida à mão da figura do Barnum: tem poucos pontos no topo, que fica "pontudo".
+
 ## Fase 3 — Refação da bancada, parte 2: mesa de cálculo (27/11/2026)
 
 ### O que fizemos
