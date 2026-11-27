@@ -35,17 +35,75 @@ Gabriel Borges, professor de Química (licenciado UFSC, Florianópolis). **Inici
 
 0. Planejamento — concluída em 11/11/2026; **revisão em 13/11/2026** (identidade visual, trilha com 16 módulos,
    plano de recursos interativos, roteiros de aula prática de referência) — **plano aprovado em 13/11/2026**.
-1. Esqueleto: Astro + framework das ilhas, tokens de design claro/escuro, fontes, página inicial, menu,
+1. ✅ Esqueleto: Astro + framework das ilhas, tokens de design claro/escuro, fontes, página inicial, menu,
    página da trilha (16 módulos), layout de módulo, deploy
-2. Primeiro módulo completo (VSEPR): texto, Montador de geometria (âncora), `Molecula3D`,
+2. ✅ Primeiro módulo completo (VSEPR): texto, Montador de geometria (âncora), `Molecula3D`,
    motor de questões interativas (4 tipos), 5 questões comentadas, ilustrações do registro C — modelo para os demais
-3. Laboratório virtual: 1º experimento dos roteiros de referência + modo demonstração (aprovado: Exp. 4, [Co(acac)₃] + UV-Vis)
+3. ✅ Laboratório virtual: 1º experimento dos roteiros de referência + modo demonstração (aprovado: Exp. 4, [Co(acac)₃] + UV-Vis)
 4. Equipamento por dentro: espectrofotômetro UV-Vis (rolagem com GSAP), ligado à curva de calibração do laboratório
 5. Demais módulos da trilha, um por vez (subfases 5.1, 5.2…)
 6. Revisão (celular, acessibilidade, opinião de alunos, documentar como criar nova área)
 7. Comunidade, login e **progresso estilo Duolingo** (mapa, XP, sequência de dias, repetição espaçada) —
    comparar Supabase, Giscus, fórum externo antes; termos e LGPD; chamada oficial e envio de dados reais de experimentos
 Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel administrativo.
+
+## Estado atual (27/11/2026)
+- **Fases 0–3 concluídas.** Fase 1 (esqueleto, Lighthouse 100×4), Fase 2 (módulo VSEPR, `estado: disponivel` após revisão),
+  Fase 3 (bancada [Co(acac)₃] + UV-Vis em `/laboratorio/co-acac3`). **Próxima: Fase 4** (espectrofotômetro por dentro).
+- Verificação padrão antes de qualquer commit: `npm run testar` (Vitest, 36 testes) e `npm run build` (25 páginas) sem erro,
+  e `git status` para conferir que nada de `referencias/` entra.
+- Pendências de revisão do Gabriel ficam no fim de cada entrada do `DIARIO.md` ("Para o Gabriel revisar"); `revisado: true`
+  só ele marca.
+
+## Lições aprendidas — Inorgânica (Fases 1–3)
+> Consolidado do código real em 27/11/2026. Vale como padrão para as demais áreas e para as próximas fases.
+
+### Arquitetura que funcionou
+- **Química/dados fora da tela.** Modelos puros e testados em `src/lab/modelos/` (espectro, cor CIE, instrumento, síntese),
+  estado e etapas em `src/lab/motor/bancada.svelte.ts`, cena 3D em `src/lab/cena/`, telas em `src/components/lab/`.
+  Trocar a interface (aconteceu 3 vezes) não mexe na química nem nos testes. Mesmo princípio no VSEPR:
+  `src/lib/montagem.svelte.ts` guarda a regra e 2D/3D só a leem.
+- **Cada número tem etiqueta.** `src/data/*.json` com `fonte` (livro + página, ou URL) e `revisado`; os testes conferem
+  que o modelo reproduz o livro (Tabela 13-4 do Skoog, rendimento de 95% de Bauer & Drinkard). Valor sem fonte → `[PENDENTE_FONTE]`.
+  Quando duas fontes divergem, registrar as duas e explicar (CRC × NIST; ε do KMnO₄).
+- **Questões e conteúdo no `src/content/`** com esquema validado: o build falha se faltar fonte, dicas, resolução ou `revisado`.
+- **Peso sob demanda.** 3Dmol (574 KB) e Three/Threlte (~800 KB) só descem ao clicar ("Ativar 3D", "Entrar na bancada 3D",
+  `import()` dinâmico). Todo recurso 3D tem **versão leve** (2D/SVG ou controles) que funciona inteira sem ele.
+
+### Tecnologia: o que mudou do plano original
+- **Moléculas:** 3Dmol.js 2.5.5 (fixada; a 3.0 era recente demais). **Montador VSEPR:** Threlte com versão leve 2D.
+- **Bancada do laboratório:** **Three.js puro** (`src/lab/cena/`, com OrbitControls, CSS2DRenderer e RoomEnvironment),
+  **não Threlte**: uma cena imperativa, com muitas peças e rótulos vivos, ficou mais simples assim. Threlte segue
+  indicado para orbitais e arraste 3D. Física (Rapier) só se for necessária.
+- Dependências 3D fixadas em versão exata (`three`, `@threlte/*`, `3dmol`, `vitest`); KaTeX único via `overrides`.
+
+### Interação: regras que o Gabriel firmou ao rejeitar versões
+1. **Nada de formulário.** Foram rejeitados: etapas 2–3 do Montador, cálculos digitados e perguntas com caixa de texto.
+   Interagir é **montar, arrastar, ler no gráfico, tocar no objeto**. Tudo com alternativa por teclado (setas).
+2. **O 3D é o recurso principal e tem de ter capricho** (nível do protótipo `testes/laboratorio-titulacao`): sala, vidraria
+   **em escala** com perfil real, vidro PBR, rótulos vivos, ações clicando nos objetos. Peças e medidas vêm de norma,
+   catálogo ou manual (`docs/ESPECIFICACOES.md`); o que não é publicado (interior do aparelho) segue o diagrama do livro
+   e **a tela avisa que é aproximado**.
+3. **Pergunta boa é ação:** o aluno mostra a resposta num gráfico (ajustar a reta, achar o mínimo do erro, escolher o λ),
+   e cada pergunta traz `dicas` em passos (base do tutor, `src/lib/tutor.ts`).
+4. **Prever antes de ver** (polar/apolar antes das setas) e **o erro também se ensina** (pular o branco soma ≈ 0,039 à
+   absorbância pelos ≈ 8,5% de reflexão da cubeta).
+5. **A lupa molecular fica presa ao objeto que amplia** (cubeta), na própria cena.
+6. **Experimentos têm modos:** tutorial, sozinho (estrelas), livre e demonstração; a demonstração completa é testada
+   (R² > 0,99, erro < 5%).
+- **A "mesa de cálculo" (cadeia de fórmulas arrastáveis) foi criada e depois removida** (commits a00abb7 → 0f2ca2c):
+  a síntese passou a ser metodologia passo a passo (Bauer & Drinkard) e o preparo dos padrões voltou ao controle deslizante.
+  Não recriar sem o Gabriel pedir; a lição é validar a interação cedo, em protótipo pequeno, antes de construir ao redor dela.
+
+### Processo
+- Refação em **partes pequenas e commitáveis** ("refação, parte 1/2/3"), cada uma testável no navegador; plano aprovado antes.
+- Cada subfase fecha com: testes + build + entrada no `DIARIO.md` ("O que fizemos", "O que aprendi", "Para o Gabriel revisar").
+- Rigor: ortografia e termos revisados pelo Gabriel; convenções declaradas na tela (momento de dipolo pela **IUPAC**, com
+  aviso de que muitos livros invertem; AXₙEₘ mantido mesmo quando o Miessler usa AXₘEₙ).
+- Commits **sem** `Co-Authored-By` nem rodapé "Generated with Claude Code" (repositório é a vitrine da marca pessoal);
+  e-mail *noreply* do GitHub. Isto vale mesmo que o ambiente sugira o contrário.
+- Pendências abertas de dado: solubilidade do [Co(acac)₃] em etanol; ε do KMnO₄ em 525 nm (Fase 4); curva ε(λ) lida à mão
+  da figura do Barnum; pictogramas GHS (hoje só links do PubChem).
 
 ## Trilha de Inorgânica (nova ordem, 16 módulos — aprovada em 13/11/2026)
 1 Estrutura atômica e tendências periódicas (inclui Z_ef e regras de Slater) · 2 VSEPR · 3 Simetria e grupos de ponto ·
