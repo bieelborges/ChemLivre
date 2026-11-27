@@ -92,3 +92,17 @@ export function corDaSolucao(curva: PontoEspectro[], concentracaoMolL: number, c
 
 /** "#rrggbb" a partir de [r, g, b] em 0–255. */
 export const hex = (c: [number, number, number]) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+
+/**
+ * Cor aproximada de uma luz MONOCROMÁTICA de λ (nm), para desenhar o feixe
+ * depois da rede. Cores espectrais ficam fora do gamute do sRGB (algum canal
+ * negativo): soma-se branco até o menor canal chegar a zero (dessaturação
+ * mínima) e normaliza-se pelo maior canal. É uma cor de tela, não uma medida.
+ */
+export function corDoComprimentoDeOnda(lambdaNm: number): [number, number, number] {
+  const rgb = xyzParaRgbLinear(funcoesDeCor(lambdaNm));
+  const menor = Math.min(...rgb);
+  const des = rgb.map((v) => v - Math.min(0, menor));
+  const maior = Math.max(...des) || 1;
+  return des.map((v) => Math.round(255 * gama(v / maior))) as [number, number, number];
+}

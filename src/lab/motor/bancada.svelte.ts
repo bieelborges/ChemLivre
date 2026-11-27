@@ -197,6 +197,19 @@ export class Bancada {
     this.mensagem = null;
     this.conferir();
   }
+  /**
+   * Leitura AO VIVO no mostrador (não anota no caderno): o aparelho real lê
+   * o tempo todo. Sem cubeta, o bloqueador está no feixe: T = 0.
+   */
+  espiar() {
+    const c = this.cubeta;
+    if (c.tipo === 'vazia') {
+      this.ultimaLeitura = this.zeroFeito ? { ok: true, T: 0, A: Infinity } : { ok: false, motivo: 'Ajuste o 0% T.' };
+      return;
+    }
+    const cmm = c.tipo === 'padrao' ? this.padroes[c.k] : c.tipo === 'amostra' ? this.cAmostraVerdadeira : 0;
+    this.ultimaLeitura = ler(this.aVerdadeira(cmm), { lambdaNm: this.lambdaNm, zeroFeito: this.zeroFeito, brancoFeito: this.brancoFeito }, instr, this.aleatorio);
+  }
   /** Lê o que está na cubeta e registra no caderno. */
   medir() {
     const c = this.cubeta;

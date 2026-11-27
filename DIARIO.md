@@ -5,6 +5,34 @@
 
 ---
 
+## Fase 3 — Refação da bancada, parte 1: bancada 3D (27/11/2026)
+
+### Por que refizemos
+Na revisão, o Gabriel apontou: o 3D (o recurso principal) estava simples demais; cálculos e perguntas viraram formulário;
+a lupa ficava longe da cubeta. Plano aprovado: (1) bancada 3D, (2) cadeia de fórmulas, (3) perguntas como ações.
+
+### O que fizemos (parte 1)
+- **Bancada 3D como centro da página** (`src/lab/cena/`): sala, bancada, vidraria **em escala** (cubeta Mettler-Toledo,
+  béquer ISO 3819, balão volumétrico DWK de 25 mL) e um **espectrofotômetro de feixe único** com a carcaça do manual da
+  linha Spectronic 20 (41,3 × 21,6 × 34,3 cm), os controles nas posições do manual e o **caminho óptico do Skoog
+  (Fig. 13-17b)** por dentro: lâmpada, lente condensadora, fenda de entrada, lente objetiva, rede (girada pelo came do λ),
+  fenda de saída, controle de luz em V, cubeta, bloqueador, filtro e fotocélula.
+- **O feixe tem a cor do λ** (nova função testada `corDoComprimentoDeOnda`); a rede abre um leque de cores e só a faixa
+  de λ ± 10 nm passa pela fenda. Depois da cubeta, o feixe enfraquece conforme T.
+- **Ações tocando nos objetos** (ou pela lista, para teclado): encher a cubeta, colocar e retirar do aparelho, girar o λ
+  (arrastando o botão), 0% T, 100% T, anotar a leitura. O mostrador lê **ao vivo** (novo `espiar()` no motor, com teste).
+- **Lupa presa à cubeta**, dentro da cena, no próprio feixe.
+- Os controles antigos ficaram numa "versão leve (sem 3D)".
+
+### O que aprendi (resumo do professor)
+1. **Especificação antes do desenho**: as medidas externas vêm do manual; as internas não existem publicadas, então a
+   ordem segue o diagrama do livro e a tela avisa que as posições são aproximadas.
+2. **Cena separada do motor**: a química não mudou (os mesmos testes passam); só mudou a forma de interagir.
+
+### Para o Gabriel revisar
+- [ ] Conferir as novas entradas de `docs/ESPECIFICACOES.md` (manual do Spectronic 20 e catálogo DWK).
+- [ ] Partes 2 (cadeia de fórmulas) e 3 (perguntas como ações) ainda por fazer.
+
 ## Fase 3 — Laboratório virtual, bancada 1 (27/11/2026, pronta para revisão)
 
 ### O que fizemos

@@ -220,3 +220,8 @@ resultado é o caderno, não a bancada.
 Gera um "ruído" que parece aleatório mas se repete sempre que a semente é a mesma. Assim a demonstração e os testes dão
 sempre os mesmos números, e o ruído continua realista (desvio de 0,3% em T).
 *Analogia:* uma tabela de números aleatórios impressa: começando na mesma linha, você lê sempre a mesma sequência.
+
+**Rótulo vivo (CSS2D)**
+Uma etiqueta HTML "presa" a um objeto 3D: quando a câmera gira, ela acompanha o objeto. É assim que os balões mostram a
+concentração e a lupa fica ao lado da cubeta.
+*Analogia:* a etiqueta colada no balão volumétrico: você gira o balão e a etiqueta gira junto.

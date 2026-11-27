@@ -90,7 +90,71 @@
       "descricao": "≈ 8,5% de um feixe de luz amarela se perdem por reflexão numa célula de vidro com água; o branco compensa essa perda",
       "fonte": "Skoog, cap. 13, p. 276–277 (Exemplo 4-2)"
     },
-    "revisado": false
+    "revisado": false,
+    "carcaca": {
+      "largura_cm": 41.3,
+      "altura_cm": 21.6,
+      "profundidade_cm": 34.3,
+      "massa_kg": 8.2,
+      "descricao": "proporções de um espectrofotômetro didático de feixe único da linha Spectronic 20 (16,25 × 8,5 × 13,5 pol; 18 lb); o modelo do site é genérico, sem marca",
+      "fonte": "Spectronic Instruments, SPECTRONIC 20 series Operator's Manual, Tabela 1-1 (Specifications); https://www.employees.csbsju.edu/mross/secure/ch336/InstrumentManuals/Spectronic%2020%20Manual.pdf",
+      "revisado": false
+    },
+    "controles": {
+      "lista": [
+        {
+          "id": "compartimento",
+          "nome": "compartimento de amostra com tampa do adaptador",
+          "posicao": "tampo"
+        },
+        {
+          "id": "lambda",
+          "nome": "controle de comprimento de onda, com escala em janela ao lado do botão (graduações de 5 nm)",
+          "posicao": "tampo, à direita"
+        },
+        {
+          "id": "zero",
+          "nome": "liga/desliga e ajuste de 0% T (compartimento vazio e tampa fechada)",
+          "posicao": "frente, à esquerda"
+        },
+        {
+          "id": "cem",
+          "nome": "ajuste de 100% T / 0 A (move o bloqueador óptico que regula a luz)",
+          "posicao": "frente, à direita"
+        },
+        {
+          "id": "filtro",
+          "nome": "alavanca de filtro: 340–599 nm ou 600–950 nm",
+          "posicao": "base"
+        },
+        {
+          "id": "mostrador",
+          "nome": "mostrador digital (%T, A)",
+          "posicao": "painel frontal"
+        }
+      ],
+      "adaptador": "aceita tubo de ½ pol ou cubeta quadrada de ½ pol (12,5 mm)",
+      "fonte": "Thermo Fisher, SPECTRONIC 20+ and 20D+ User Guide, pp. 2–3 (componentes), p. 1 do cap. Acessórios (adaptador) e Operating features; https://www.engineering.upenn.edu/~belab/equipment/equipment_links/Spec20_Manual.pdf",
+      "revisado": false
+    },
+    "caminho_optico": {
+      "ordem": [
+        "lâmpada de tungstênio",
+        "lente condensadora",
+        "fenda de entrada",
+        "lente objetiva",
+        "rede de reflexão (girada pelo came do comprimento de onda)",
+        "lente objetiva (volta)",
+        "fenda de saída",
+        "controle de luz em V",
+        "amostra (cubeta) e bloqueador",
+        "filtro",
+        "célula fotoelétrica de medida"
+      ],
+      "descricao": "caminho dobrado: a luz vai da lâmpada até a rede, volta pela lente objetiva e sai pela fenda de saída; distâncias internas no 3D são aproximadas (sem medidas publicadas)",
+      "fonte": "Skoog, Princípios de Análise Instrumental, cap. 13, Fig. 13-17b (diagrama óptico do Spectronic 20) e Fig. 13-18 (controle de luz), p. 294",
+      "revisado": false
+    }
   },
   "cubeta": {
     "externo_mm": [
@@ -159,6 +223,15 @@
         "url": "https://pubchem.ncbi.nlm.nih.gov/compound/56840974#section=GHS-Classification"
       }
     ],
+    "revisado": false
+  },
+  "balao_volumetrico_25mL": {
+    "diametro_mm": 40,
+    "altura_mm": 110,
+    "gargalo_interno_mm": 9,
+    "junta": "NS 10/19",
+    "tolerancia_mL": 0.04,
+    "fonte": "DWK Life Sciences, DURAN balão volumétrico classe A 25 mL (catálogo online: d 40 mm, h 110 mm, gargalo 9 ± 1 mm) e MBL classe A 25 mL (±0,04 mL; ISO 1042); https://www.dwk.com/mbl-volumetric-flask-class-a-25-ml-frd168",
     "revisado": false
   }
 }

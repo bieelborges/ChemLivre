@@ -35,3 +35,25 @@ describe('Motor da bancada 1', () => {
     expect(b.estrelas).toBe(1);
   });
 });
+
+describe('Leitura ao vivo (espiar)', () => {
+  it('sem cubeta e com 0% T feito, o mostrador marca T = 0 (bloqueador no feixe)', () => {
+    const b = new Bancada(1);
+    b.colocar({ tipo: 'vazia' });
+    b.fazerZero();
+    b.espiar();
+    expect(b.ultimaLeitura?.ok && b.ultimaLeitura.T).toBe(0);
+  });
+  it('espiar não anota no caderno', () => {
+    const b = new Bancada(1);
+    b.prepararPadrao(4);
+    b.ajustarLambda(595);
+    b.fazerZero();
+    b.colocar({ tipo: 'branco' });
+    b.fazerBranco();
+    b.colocar({ tipo: 'padrao', k: 0 });
+    b.espiar();
+    expect(b.medicoes.length).toBe(0);
+    expect(b.ultimaLeitura?.ok).toBe(true);
+  });
+});

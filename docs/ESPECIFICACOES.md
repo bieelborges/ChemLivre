@@ -50,3 +50,17 @@ espectrofotômetros de feixe simples e duplo; a ler.
 ❌ Catálogos de fabricantes com tabelas de dimensões (DURAN/DWK, Pyrex): a buscar.
 ❌ Balão de fundo redondo, condensador de refluxo, funil de Büchner, kitassato, balão volumétrico e pipeta: a buscar
 (normas ISO e catálogos).
+
+### Atualização de 27/11/2026 (bancada 3D)
+✅ **Espectrofotômetro didático de feixe único (proporções da linha Spectronic 20, sem marca no site):**
+- Carcaça 41,3 × 21,6 × 34,3 cm (L × A × P), 8,2 kg; largura de banda 20 nm; 340–950 nm; exatidão ±2,5 nm perto de
+  525 nm; ruído ±0,5% T: *SPECTRONIC 20 series Operator's Manual*, Tabela 1-1
+  (https://www.employees.csbsju.edu/mross/secure/ch336/InstrumentManuals/Spectronic%2020%20Manual.pdf).
+- Controles (compartimento com tampa no tampo, λ com janela de escala, 0% T à esquerda, 100% T à direita, alavanca de
+  filtro 340–599/600–950 nm) e adaptador para cubeta quadrada de ½ pol: Thermo Fisher, *SPECTRONIC 20+ and 20D+ User
+  Guide*, pp. 1–3 (https://www.engineering.upenn.edu/~belab/equipment/equipment_links/Spec20_Manual.pdf).
+- Caminho óptico: Skoog, Fig. 13-17b e 13-18, p. 294 (lâmpada → lente condensadora → fenda de entrada → lente objetiva →
+  rede → fenda de saída → controle de luz em V → amostra/bloqueador → filtro → fotocélula). As distâncias **internas**
+  não são publicadas: no 3D a ordem e o arranjo são do diagrama, as posições são aproximadas (aviso na tela).
+✅ **Balão volumétrico 25 mL classe A:** Ø 40 mm, altura 110 mm, gargalo interno 9 ± 1 mm, NS 10/19, ±0,04 mL
+(DWK/DURAN e MBL, catálogo online; ISO 1042).

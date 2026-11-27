@@ -11,8 +11,7 @@
   import co from '../../../data/co-acac3.json';
   import { Bancada, ETAPAS, AMOSTRA, MM, type Modo } from '../../../lab/motor/bancada.svelte';
   import { corDaSolucao, epsilonEm, hex } from '../../../lab/modelos/cor';
-  import Lupa from './Lupa.svelte';
-  import Perguntas from './Perguntas.svelte';
+    import Perguntas from './Perguntas.svelte';
 
   const b = new Bancada(2026);
   const curva = co.curva_visivel_etanol.pontos;
@@ -62,18 +61,14 @@
     URL.revokeObjectURL(url);
   }
 
-  // ---------- cena 3D (pesada): só carrega quando pedida ----------
-  let cena3D = $state<Promise<typeof import('./Cena3D.svelte')> | null>(null);
+  // ---------- bancada 3D (pesada): só carrega quando o aluno entra ----------
+  let cena3D = $state<Promise<typeof import('./Bancada3D.svelte')> | null>(null);
 
   // ---------- gráfico da curva ----------
   const G = { L: 300, H: 200, e: 40, d: 10, t: 10, b: 32, cMax: 10, aMax: 1.3 };
   const gx = (c: number) => G.e + (c / G.cMax) * (G.L - G.e - G.d);
   const gy = (a: number) => G.H - G.b - (a / G.aMax) * (G.H - G.t - G.b);
 
-  // o que está na cubeta, para a lupa
-  const cNaCubeta = $derived(
-    b.cubeta.tipo === 'padrao' ? b.padroes[b.cubeta.k] : b.cubeta.tipo === 'amostra' ? b.cAmostraVerdadeira : 0,
-  );
   const atualId = $derived(b.concluido ? '' : b.atual.id);
   const foco = (id: string) => (b.modo === 'tutorial' || b.modo === 'demonstracao') && atualId === id;
 </script>
@@ -141,6 +136,30 @@
       <p class="legenda mono">M: Co(NO₃)₂·6H₂O {fmt(MM.nitrato, 2)} · Na₃[Co(CO₃)₃]·3H₂O {fmt(MM.intermediario, 2)} · [Co(acac)₃] {fmt(MM.produto, 2)} g/mol (IUPAC/CIAAW)</p>
     </section>
 
+  </div>
+
+  <!-- BANCADA 3D: o recurso principal (carrega só quando o aluno entra) -->
+  <section class="cartao principal" aria-labelledby="t-3d">
+    <h3 id="t-3d">3. Bancada: padrões e espectrofotômetro</h3>
+    {#if !cena3D}
+      <div class="poster">
+        <p>Toque nos objetos da bancada: encha a cubeta, coloque no aparelho, gire o seletor de λ, ajuste 0% T e 100% T e
+          abra o espectrofotômetro para ver a luz passar pela rede e pela cubeta.</p>
+        <button type="button" class="botao botao-principal" onclick={() => (cena3D = import('./Bancada3D.svelte'))}>Entrar na bancada 3D</button>
+        <p class="legenda">Carrega cerca de 700 KB. Sem 3D, use a versão leve logo abaixo.</p>
+      </div>
+    {:else}
+      {#await cena3D}
+        <p class="legenda" role="status">Carregando a bancada…</p>
+      {:then mod}
+        <mod.default {b} />
+      {:catch}
+        <p class="legenda" role="status">O 3D não carregou neste aparelho; use a versão leve abaixo.</p>
+      {/await}
+    {/if}
+    <details class="leve">
+      <summary>Versão leve (sem 3D)</summary>
+      <div class="grade">
     <!-- 3. PADRÕES -->
     <section class="cartao" class:foco={foco('padroes')} aria-labelledby="t-pad">
       <h3 id="t-pad">3. Padrões em etanol</h3>
@@ -185,7 +204,9 @@
       </p>
       <p class="legenda">Ruído de 0,3% T, típico de aparelhos de preço moderado (Skoog, cap. 13, p. 283).</p>
     </section>
-  </div>
+      </div>
+    </details>
+  </section>
 
   <!-- CADERNO, CURVA E RESULTADO -->
   <div class="grade">
@@ -222,28 +243,7 @@
       {/if}
     </section>
 
-    <section class="cartao" aria-labelledby="t-lupa">
-      <h3 id="t-lupa">Lupa molecular (cubeta)</h3>
-      <Lupa cMmol={cNaCubeta} a={b.aVerdadeira(cNaCubeta)} cor={cNaCubeta > 0 ? corDe(cNaCubeta) : 'transparent'} />
-    </section>
   </div>
-
-  <!-- CENA 3D (sob demanda) -->
-  <section class="cartao" aria-labelledby="t-3d">
-    <h3 id="t-3d">Bancada em 3D</h3>
-    {#if !cena3D}
-      <p class="legenda">A cena 3D é pesada (~800 KB): só carrega quando você pede. O experimento funciona inteiro sem ela.</p>
-      <button type="button" class="botao botao-secundario" onclick={() => (cena3D = import('./Cena3D.svelte'))}>Ver a bancada em 3D</button>
-    {:else}
-      {#await cena3D}
-        <p class="legenda" role="status">Carregando o 3D…</p>
-      {:then mod}
-        <mod.default {b} />
-      {:catch}
-        <p class="legenda" role="status">O 3D não carregou neste aparelho; o experimento continua funcionando acima.</p>
-      {/await}
-    {/if}
-  </section>
 
   <!-- PERGUNTAS -->
   <section class="cartao" aria-labelledby="t-perg">
@@ -416,6 +416,32 @@
   }
   .amostra {
     fill: var(--aviso);
+  }
+  .principal {
+    gap: var(--espaco-3);
+  }
+  .poster {
+    display: grid;
+    gap: var(--espaco-2);
+    justify-items: start;
+    padding: var(--espaco-5) var(--espaco-4);
+    border-radius: var(--raio-md);
+    background: var(--fundo);
+  }
+  .poster p {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .leve summary {
+    cursor: pointer;
+    min-height: var(--altura-toque);
+    display: flex;
+    align-items: center;
+  }
+  @media (max-width: 700px) {
+    .principal {
+      padding-inline: var(--espaco-1);
+    }
   }
   .recomecar {
     justify-self: start;
