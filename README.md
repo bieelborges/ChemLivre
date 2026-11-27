@@ -23,8 +23,8 @@ aprendizagem em Química:
 | Fase | Descrição | Situação |
 |---|---|---|
 | 0 | Planejamento (revisão de 13/11: identidade visual, trilha com 16 módulos, recursos interativos) | ✅ concluída |
-| 1 | Esqueleto do site, identidade visual e publicação | ⏳ em andamento |
-| 2 | Primeiro módulo completo (VSEPR) | — |
+| 1 | Esqueleto do site, identidade visual e publicação | ✅ concluída |
+| 2 | Primeiro módulo completo (VSEPR) | ✅ concluída |
 | 3 | Laboratório virtual | — |
 | 4 | Equipamento por dentro (espectrofotômetro UV-Vis) | — |
 | 5 | Demais módulos da trilha | — |

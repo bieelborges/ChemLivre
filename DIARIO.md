@@ -5,7 +5,18 @@
 
 ---
 
-## Fase 2 — Módulo VSEPR (iniciada em 26/11/2026)
+## Fase 2 — Módulo VSEPR (26/11/2026, concluída e publicada)
+
+### O que aprendi (resumo do professor)
+1. **Fonte antes de texto**: nenhum número ou frase técnica entra sem livro, página ou link à frente. Quando duas
+   fontes diferem (CRC × NIST), as duas ficam registradas e se explica o porquê (rₑ × r₀).
+2. **Interativo é fazer, não preencher**: o formulário virou montagem; o aluno liga elétrons e vê a forma surgir.
+3. **Prever antes de ver**: o aluno responde "polar ou apolar?" antes das setas: o erro vira aprendizado.
+4. **Peso sob demanda**: o 3D (~800 KB) só desce quando o aluno precisa; a página continua leve.
+5. **Um lugar para cada regra**: a química da montagem mora num arquivo só, e os desenhos (3D e 2D) só leem dele.
+
+### Pendências que ficam
+- [ ] Revisar dados (`src/data/*.json`) e as 5 questões, marcando `revisado: true` (hoje aparecem "em revisão").
 
 ### O que fizemos (subfase 2.1)
 - `src/data/vsepr.json`: 13 geometrias ideais (AX₂ a AX₄E₂) e 12 moléculas com dados experimentais de **duas fontes**:
