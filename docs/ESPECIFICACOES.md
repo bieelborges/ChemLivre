@@ -18,14 +18,12 @@
 - **O artigo não traz dados de UV-Vis** (λ, ε) do [Co(acac)₃].
 
 ### Dados espectroscópicos do [Co(acac)₃]
-❌ **ε e λ de medida: sem fonte aberta.** Candidatos (pagos; o Gabriel pode baixar pela CAPES/UFSC):
-- *Co(acac)₃: synthesis, reactions, and spectra: an experiment for general chemistry*, J. Chem. Educ. 1980, 57, 525,
-  https://doi.org/10.1021/ed057p525
-- R. H. Barnum, *Electronic absorption spectra of acetylacetonato complexes — I*, J. Inorg. Nucl. Chem. 1961,
-  https://www.sciencedirect.com/science/article/abs/pii/0022190261802972
-⏳ Indício (não usar como dado): um estudo de absorção transiente descreve uma banda larga em torno de 2,1 eV
-(≈ 590 nm) e transferência de carga acima de 2,4 eV (Frontiers in Chemistry 2019,
-https://www.frontiersin.org/journals/chemistry/articles/10.3389/fchem.2019.00348/full).
+✅ Banda d–d (única no visível), D. W. Barnum, *J. Inorg. Nucl. Chem.* **1961**, 21, 221–237, Tabela 2, p. 223
+(PDF em `referencias/`): etanol 595 nm, log ε 2,10 (ε ≈ 126 L mol⁻¹ cm⁻¹); benzeno 596 nm, 2,15; clorofórmio 592 nm,
+2,10; dioxano 597 nm, 2,12. Dados em `src/data/co-acac3.json`.
+✅ Confirmação: G. M. Shalhoub, *J. Chem. Educ.* **1980**, 57, 525: um único máximo entre 350 e 750 nm, em 600 nm
+(tolueno; sem ε).
+⏳ Forma da banda (largura): só na figura do Barnum (Fig. 3); para a cor calculada pela CIE será preciso ler a curva.
 
 ### Cubeta
 ✅ Cubeta padrão de 10 mm: externo 12,5 × 12,5 × 45 mm, caminho óptico 10 mm, tolerância ±0,05 mm (cubetas de vidro
@@ -41,8 +39,9 @@ detector. Candidatos:
   https://pmc.ncbi.nlm.nih.gov/articles/PMC9123456/
 - HardwareX 2021, espectrofotômetro modular impresso em 3D: https://doaj.org/article/7552a848e7f345b192da7f04174531c3
 - Comparação de arquiteturas abertas (arXiv): https://arxiv.org/pdf/2610.09180
-❌ Livro de análise instrumental (ex.: Skoog, *Princípios de Análise Instrumental*) para o arranjo de um aparelho
-comercial de feixe simples: não está no acervo.
+⏳ Skoog, *Princípios de Análise Instrumental* (PDF em `referencias/`, 422 p., texto pesquisável): arranjo de
+espectrofotômetros de feixe simples e duplo; a ler.
+⏳ HardwareX 2021, *3D-printable and open-source modular smartphone visible spectrophotometer* (PDF em `referencias/`).
 
 ### Vidraria (béquer, balões, condensador, funil de Büchner, kitassato)
 ⏳ Normas ISO (texto completo pago; só amostras abertas):

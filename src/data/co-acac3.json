@@ -1,0 +1,67 @@
+{
+  "_leia": "Dados espectroscópicos do [Co(acac)3] para a bancada 1 do laboratório virtual. log ε como publicado; ε calculado (10^log ε) e arredondado. Só o Gabriel muda 'revisado' para true.",
+  "banda_d_d": {
+    "descricao": "Única banda no visível (transição d–d, Co(III) d6 spin baixo)",
+    "por_solvente": [
+      {
+        "solvente": "etanol",
+        "lambda_max_nm": 595,
+        "log_epsilon": 2.1,
+        "epsilon_L_mol_cm": 126
+      },
+      {
+        "solvente": "benzeno",
+        "lambda_max_nm": 596,
+        "log_epsilon": 2.15,
+        "epsilon_L_mol_cm": 141
+      },
+      {
+        "solvente": "clorofórmio",
+        "lambda_max_nm": 592,
+        "log_epsilon": 2.1,
+        "epsilon_L_mol_cm": 126
+      },
+      {
+        "solvente": "dioxano",
+        "lambda_max_nm": 597,
+        "log_epsilon": 2.12,
+        "epsilon_L_mol_cm": 132
+      }
+    ],
+    "fonte": "D. W. Barnum, Electronic absorption spectra of acetylacetonato complexes — I, J. Inorg. Nucl. Chem. 1961, 21, 221–237, Tabela 2, p. 223 (PDF em referencias/)",
+    "confirmacao": "G. M. Shalhoub, J. Chem. Educ. 1980, 57, 525: um único máximo entre 350 e 750 nm, em 600 nm (solução em tolueno; sem ε)",
+    "revisado": false
+  },
+  "outras_bandas_etanol": {
+    "valores": [
+      {
+        "lambda_nm": 228,
+        "log_epsilon": 4.6
+      },
+      {
+        "lambda_nm": 256,
+        "log_epsilon": 4.53
+      },
+      {
+        "lambda_nm": 295,
+        "log_epsilon": 4.0,
+        "ombro": true
+      },
+      {
+        "lambda_nm": 323,
+        "log_epsilon": 3.89
+      },
+      {
+        "lambda_nm": 400,
+        "log_epsilon": 2.5,
+        "ombro": true
+      }
+    ],
+    "fonte": "Barnum 1961, Tabela 2, p. 223 (valores entre parênteses na tabela = ombros)",
+    "revisado": false
+  },
+  "procedimento": {
+    "fonte": "H. F. Bauer, W. C. Drinkard, J. Am. Chem. Soc. 1960, 82, 5031–5032 (PDF em referencias/)",
+    "revisado": false
+  }
+}

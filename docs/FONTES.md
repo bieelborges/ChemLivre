@@ -10,6 +10,10 @@
 | D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press (2003–2004) | livro de referência | **salvo:** `referencias/autorais e UFSC/crc handbook.pdf`; edição atual: https://hbcp.chemnetbase.com (assinatura; verificar acesso pela biblioteca da UFSC) | `src/data/vsepr.json` (seção 9, p. 9-16 a 9-46) |
 | B. Cordero et al., *Covalent radii revisited*, Dalton Trans. 2008, 2832–2838 | artigo | **link:** https://doi.org/10.1039/b801115j (RSC; verificar acesso pela UFSC). Lido via tabela que o reproduz em https://en.wikipedia.org/wiki/Covalent_radius: **conferir no artigo** | `src/data/elementos-desenho.json` (raios dos desenhos) |
 | G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014 | livro-texto | **salvo:** `referencias/colegas:externo/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.pdf` (página impressa = página do PDF − 15) | texto do módulo 2 (seções 3.2–3.3, p. 51–67) |
+| D. W. Barnum, *Electronic absorption spectra of acetylacetonato complexes — I*, J. Inorg. Nucl. Chem. 1961, 21, 221–237 | artigo | **salvo** em `referencias/` (acesso CAPES) | `src/data/co-acac3.json` (Tabela 2, p. 223) |
+| G. M. Shalhoub, *Co(acac)₃: synthesis, reactions, and spectra*, J. Chem. Educ. 1980, 57, 525 | artigo | **salvo** em `referencias/` (acesso CAPES) | confirmação do máximo em 600 nm |
+| H. F. Bauer, W. C. Drinkard, J. Am. Chem. Soc. 1960, 82, 5031 | artigo | **salvo** em `referencias/` | procedimento da bancada 1 |
+| D. A. Skoog et al., *Princípios de Análise Instrumental* | livro | **salvo** em `referencias/` | arranjo do espectrofotômetro (a ler) |
 | NIST *Computational Chemistry Comparison and Benchmark Database* (CCCBDB), Release 22 | banco de dados | **online e gratuito:** https://cccbdb.nist.gov | `src/data/vsepr.json` (conferência) |
 
 ## Inspirações e consultas citadas nas conversas (registro de 26/11/2026)
