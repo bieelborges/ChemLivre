@@ -197,3 +197,15 @@ positivo (δ+). Muitos livros de Química Geral desenham a seta ao contrário, p
 O "formulário obrigatório" de cada questão: o campo `tipo` decide quais outros campos ela precisa ter (múltipla
 escolha precisa de `alternativas`; slider, de `min`, `max` e `resposta`). Se faltar algo, o site não é construído.
 *Analogia:* a ficha de cadastro de um reagente que muda conforme a classe: um ácido pede concentração; um sólido, pureza.
+
+**Teste automático (Vitest)**
+Um pequeno programa que confere se uma função dá a resposta esperada (ex.: "com c = 1,0 × 10⁻³ mol/L, A ≈ 0,126").
+Rodando `npm run testar`, todos os testes são conferidos em segundos; se alguém mudar o modelo e quebrar a química, o
+teste avisa.
+*Analogia:* a solução-padrão que você mede antes das amostras: se o padrão não dá o valor certo, algo está errado no
+aparelho, e você descobre antes de confiar nos resultados.
+
+**Função pura**
+Uma função cuja resposta depende só do que ela recebe (mesma entrada, mesma saída), sem mexer na tela nem guardar
+estado. É por isso que dá para testá-la sozinha.
+*Analogia:* uma equação no caderno: A = ε·b·c dá sempre o mesmo A para os mesmos ε, b e c.

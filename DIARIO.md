@@ -15,8 +15,17 @@
 - `docs/ESPECIFICACOES.md`: o que está conferido (procedimento, cubeta padrão 12,5 × 12,5 × 45 mm) e o que falta
   (ε do [Co(acac)₃], arranjo do espectrofotômetro, dimensões da vidraria).
 
+- Dados do [Co(acac)₃]: Barnum 1961 (Tabela 2, p. 223), etanol 595 nm, ε ≈ 126 L mol⁻¹ cm⁻¹; **solvente da bancada:
+  etanol** (decisão do Gabriel). Confirmação: Shalhoub, J. Chem. Educ. 1980 (600 nm, tolueno).
+- **Subfase 3.1 (início):** Vitest 5.1.0; `src/lab/modelos/espectro.ts` (Beer–Lambert, transmitância, regressão
+  com R², concentração pela curva) com **12 testes automáticos** (`npm run testar`), usando os dados do Barnum.
+  Prévia interativa da curva de calibração na página `/laboratorio` (valores ideais, sem ruído).
+
 ### Pendências
-- [ ] Gabriel: baixar pela CAPES/UFSC o J. Chem. Educ. 1980, 57, 525 e o Barnum (J. Inorg. Nucl. Chem. 1961), para
+- [x] Artigos de UV-Vis baixados pela CAPES (Barnum 1961, Shalhoub 1980) — 26/11/2026.
+- [ ] Ler a forma da banda (Fig. 3 do Barnum) para a cor calculada pela CIE.
+- [ ] Ruído e precisão do espectrofotômetro com fonte (Skoog).
+- [ ] (antigo) Gabriel: baixar pela CAPES/UFSC o J. Chem. Educ. 1980, 57, 525 e o Barnum (J. Inorg. Nucl. Chem. 1961), para
   termos o ε e o λ do [Co(acac)₃]; se tiver, o Skoog (*Princípios de Análise Instrumental*).
 
 ---
