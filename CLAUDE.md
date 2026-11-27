@@ -146,6 +146,9 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
   Gabriel tem. Livros: citar edição e página; bases online: URL. Fonte de dados principal hoje: CRC Handbook, 84ª ed. (PDF local).
 - **Texto dos módulos** (regra de 26/11/2026): linguagem baseada nos livros-texto da bibliografia e em artigos de referência,
   **com palavras próprias e página citada** em cada afirmação; nada de memória do modelo sem fonte aberta à frente.
+- **Laboratório virtual:** seguir `docs/LABORATORIO.md`. Primeira bancada: [Co(acac)₃] + UV-Vis (Bauer & Drinkard, JACS 1960).
+  **Aparelhos 3D sem invenção** (regra de 26/11/2026): dimensões e arranjos vêm de normas (ISO/ASTM), catálogos e
+  manuais de fabricantes e livros de instrumentação, registrados em `docs/ESPECIFICACOES.md` com fonte.
 - **Questões** (regra de 26/11/2026): provas (EUQ, concursos, seleções de PPG) e exercícios de livros servem de **modelo**;
   o site publica questões **novas** (enunciado, dados e alternativas próprios), nunca a cópia. Arquivos de prova ficam só em
   `referencias/` (fora do Git).

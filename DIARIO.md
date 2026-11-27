@@ -5,6 +5,22 @@
 
 ---
 
+## Fase 3 — Laboratório virtual (preparação, 26/11/2026)
+
+### O que fizemos
+- `docs/LABORATORIO.md` (guia permanente, a partir do prompt v2). Decisões do Gabriel: **primeira bancada =
+  [Co(acac)₃] + UV-Vis** (vinagre depois); 3D em **Threlte**; **aparelhos sem invenção**, a partir de normas,
+  catálogos e livros de instrumentação.
+- Procedimento original lido (Bauer & Drinkard, JACS 1960): quantidades, tempos e rendimentos registrados.
+- `docs/ESPECIFICACOES.md`: o que está conferido (procedimento, cubeta padrão 12,5 × 12,5 × 45 mm) e o que falta
+  (ε do [Co(acac)₃], arranjo do espectrofotômetro, dimensões da vidraria).
+
+### Pendências
+- [ ] Gabriel: baixar pela CAPES/UFSC o J. Chem. Educ. 1980, 57, 525 e o Barnum (J. Inorg. Nucl. Chem. 1961), para
+  termos o ε e o λ do [Co(acac)₃]; se tiver, o Skoog (*Princípios de Análise Instrumental*).
+
+---
+
 ## Fase 2 — Módulo VSEPR (26/11/2026, concluída e publicada)
 
 ### O que aprendi (resumo do professor)
