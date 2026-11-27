@@ -84,6 +84,10 @@ Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel adminis
    **em escala** com perfil real, vidro PBR, rótulos vivos, ações clicando nos objetos. Peças e medidas vêm de norma,
    catálogo ou manual (`docs/ESPECIFICACOES.md`); o que não é publicado (interior do aparelho) segue o diagrama do livro
    e **a tela avisa que é aproximado**.
+   **Equipamentos "por dentro" (Fase 4, regra de 27/11/2026):** o protótipo `testes/equipamentos-por-dentro/` é só ponto de
+   partida; referências em ordem: manuais técnicos e livros de instrumentação, normas, hardware aberto. **Sem cota de peças**
+   (a regra "40–80" caiu): cada equipamento tem as suas, mais detalhe nas peças principais, modelos técnicos à risca ou
+   minimamente adaptados, nada inventado; cada peça está em `src/data/equipamentos/*.json` com fonte.
 3. **Pergunta boa é ação:** o aluno mostra a resposta num gráfico (ajustar a reta, achar o mínimo do erro, escolher o λ),
    e cada pergunta traz `dicas` em passos (base do tutor, `src/lib/tutor.ts`).
 4. **Prever antes de ver** (polar/apolar antes das setas) e **o erro também se ensina** (pular o branco soma ≈ 0,039 à

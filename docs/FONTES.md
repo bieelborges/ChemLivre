@@ -13,7 +13,8 @@
 | D. W. Barnum, *Electronic absorption spectra of acetylacetonato complexes — I*, J. Inorg. Nucl. Chem. 1961, 21, 221–237 | artigo | **salvo** em `referencias/` (acesso CAPES) | `src/data/co-acac3.json` (Tabela 2, p. 223) |
 | G. M. Shalhoub, *Co(acac)₃: synthesis, reactions, and spectra*, J. Chem. Educ. 1980, 57, 525 | artigo | **salvo** em `referencias/` (acesso CAPES) | confirmação do máximo em 600 nm |
 | H. F. Bauer, W. C. Drinkard, J. Am. Chem. Soc. 1960, 82, 5031 | artigo | **salvo** em `referencias/` | procedimento da bancada 1 |
-| D. A. Skoog et al., *Princípios de Análise Instrumental* | livro | **salvo** em `referencias/` | arranjo do espectrofotômetro (a ler) |
+| D. A. Skoog, F. J. Holler, T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed., Bookman, 2002 (PDF de 422 p.; página impressa = 2 × página do PDF − 6, esquerda; +1, direita) | livro | **salvo:** `referencias/colegas:externo/Analise Instrumental.pdf` | arranjo, fontes, cubeta, monocromador e detector do espectrofotômetro (Fase 3 e 4): `src/data/equipamentos/espectrofotometro.json` |
+| GSAP (GreenSock), licença "Standard No Charge" (Webflow) | biblioteca de animação | https://gsap.com/standard-license · npm `gsap` | Fase 4 (rolagem). Conferida em 27/11/2026: uso comercial e não comercial liberado **desde que o usuário final não pague** para acessar o produto; só proíbe ferramentas visuais de animação sem código que concorram com o Webflow. Não é MIT: citar em `/creditos`; fixar a versão. |
 | NIST *Computational Chemistry Comparison and Benchmark Database* (CCCBDB), Release 22 | banco de dados | **online e gratuito:** https://cccbdb.nist.gov | `src/data/vsepr.json` (conferência) |
 
 ## Inspirações e consultas citadas nas conversas (registro de 26/11/2026)

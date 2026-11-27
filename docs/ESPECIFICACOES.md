@@ -43,6 +43,28 @@ detector. Candidatos:
 espectrofotômetros de feixe simples e duplo; a ler.
 ⏳ HardwareX 2021, *3D-printable and open-source modular smartphone visible spectrophotometer* (PDF em `referencias/`).
 
+### Atualização de 27/11/2026 (Fase 4.1: espectrofotômetro "por dentro")
+Regra do Gabriel (27/11/2026): o protótipo `testes/equipamentos-por-dentro/` é só ponto de partida; **a referência vale
+mais que o desenho**: manuais técnicos e livros de instrumentação primeiro, artigos de hardware aberto só como
+complemento. Lista de peças com função, página e base (texto/figura/manual): `src/data/equipamentos/espectrofotometro.json`.
+✅ **Arranjo de feixe único (Skoog, Fig. 13-17b, p. 294, lido na imagem da página):** lâmpada de tungstênio → lente
+condensadora → fenda de entrada → lente objetiva → rede (came do λ) → fenda de saída → controle de luz → cubeta →
+bloqueador → filtro → célula fotoelétrica; sem espelho e com uma só lâmpada. Texto: Skoog p. 293 (Spectronic 20: fonte
+estabilizada, bloqueador para o 0% T, controle de luz em V para o 100% T, largura de banda 20 nm, medidor de 5½ pol.).
+✅ **Fontes e cubeta:** Skoog p. 287–288 (tungstênio 350–2500 nm; deutério ≈160–375 nm com janela de quartzo; cubeta de
+quartzo abaixo de 350 nm; 1 cm). **Monocromador:** Skoog p. 152 (rede, 300–2000 ranhuras/mm) e p. 158 (fendas e largura
+de banda). **Detector:** Skoog p. 162 (fototubo a vácuo; corrente proporcional à potência radiante).
+✅ **Manual do operador (Spectronic 20 series):** lâmpada de 6,0 V e 3,00 A, vida nominal 250 h (Seção 3); dois
+fototubos, 340–600 e 600–950 nm, nos modelos 20/20D (Tab. 2-2); o controle 100%T/0A move um oclusor óptico (p. 3).
+**O Spectronic 20+ usa detector de estado sólido** (Skoog p. 293): o desenho segue o 20 original e a página diz isso.
+⏳ **Diferenças do protótipo (a corrigir na 4.2):** 13 peças (faltam condensadora, objetiva, came, controle de luz,
+bloqueador e filtro); "espelho colimador" e **duas lâmpadas** (são de um UV-Vis de feixe duplo, Skoog Fig. 13-19);
+"fotodiodo" (sem fonte para este aparelho); KMnO₄ (o ε diverge na literatura; a figura passa a usar o [Co(acac)₃]).
+❌ **Sem fonte (não entra no desenho como fato):** densidade de ranhuras da rede do Spectronic 20; distâncias internas;
+quantas lentes há no monocromador (o diagrama do Skoog rotula uma "lente objetiva"; **a bancada 3D desenha duas**, a
+conferir em `src/lab/cena/espectrofotometro.ts`); componentes da placa eletrônica.
+⏳ **Hardware aberto (HardwareX, arXiv):** não foi necessário para este arranjo; fica como complemento (links acima).
+
 ### Vidraria (béquer, balões, condensador, funil de Büchner, kitassato)
 ⏳ Normas ISO (texto completo pago; só amostras abertas):
 - ISO 3819:2015 Béqueres (diâmetro externo, altura total e espessura mínima por capacidade; tolerância de diâmetro

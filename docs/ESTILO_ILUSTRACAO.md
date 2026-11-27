@@ -72,15 +72,20 @@ deste projeto; repositório github.com/wheresryan22/anatomy, licença MIT). Leia
 cromatógrafo a gás): use-o como ponto de partida e padrão de qualidade.
 
 - **O objeto é a explicação:** o equipamento real, com suas peças reais
-  (parafusos, juntas, fendas, conectores, réguas, botões), nunca caixas com
+  (fendas, lentes, rede, conectores, réguas, botões), nunca caixas com
   setas.
 - **Isométrico**, azimute 38–45°, elevação 30°. Sólidos opacos em tons de papel
   (sombreamento em 4 tons do kit), não wireframe.
 - **Uma única cor de destaque** (`--destaque`) para a parte que o aluno deve
   observar: a membrana de vidro, o feixe de luz, a coluna capilar. Cor química
   só quando a cor é o assunto (a solução na cubeta).
-- **Muitas peças pequenas e verdadeiras:** 40–80 peças por figura. Nada de faces
-  vazias: se uma região está lisa, falta uma peça real.
+- **Número de peças: o que o equipamento real tiver** (regra do Gabriel, 27/11/2026, no lugar de "40–80 peças").
+  Não há cota: cada equipamento tem a sua. **Quanto mais peças, mais detalhado**, mas só peça que exista no aparelho e
+  tenha fonte. **O detalhe vai primeiro para as peças mais importantes** (as que carregam a explicação: no
+  espectrofotômetro, a rede, as fendas, a cubeta e o detector). Seguir os **modelos técnicos** (manuais, normas,
+  livros de instrumentação) à risca ou com adaptação mínima, e dizer na tela o que foi adaptado. Nada de inventar peça
+  para encher espaço; detalhe construtivo genérico (parafuso, junta) só entra sem rótulo e marcado como genérico.
+  Cada peça do desenho existe no arquivo de dados do equipamento (`src/data/equipamentos/`), com fonte.
 - **Vista explodida:** clique (ou Enter) desmonta; as peças se afastam com mola
   suave na direção em que realmente saem (tampa para cima, porta para frente,
   eletrodo em partes).
@@ -180,8 +185,8 @@ Uma página `/estilo` mostra todos os componentes juntos, nos dois modos.
 - [ ] Só tokens da marca, sem degradê nem hex solto?
 - [ ] Traço uniforme e coerente com o tamanho e o registro?
 - [ ] Funciona nos modos claro e escuro, e com 390px de largura?
-- [ ] Registro B: peças reais suficientes, vista explodida sem peças se
-      atravessando, leitura ao vivo verdadeira, zoom de 4× sem áreas vazias?
+- [ ] Registro B: toda peça tem fonte no arquivo de dados, as peças principais estão mais detalhadas, vista
+      explodida sem peças se atravessando, leitura ao vivo verdadeira, nada inventado para preencher espaço?
 - [ ] `role="img"` e `aria-label` úteis; operável pelo teclado?
 - [ ] Parece Chem Livre mesmo sem o logo?
 
