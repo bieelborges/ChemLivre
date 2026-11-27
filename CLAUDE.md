@@ -13,7 +13,8 @@ Domínio pretendido: chemlivre.com.br. Repositório **público**: https://github
 
 ## Quem é o usuário
 Gabriel Borges, professor de Química (licenciado UFSC, Florianópolis). **Iniciante em programação**
-(intro a Python, curso Asimov), não conhece desenvolvimento web. É o **revisor final de todo conteúdo químico**.
+(intro a Python, curso Asimov), não conhece desenvolvimento web. É o autor e o revisor **por amostragem** do conteúdo
+químico (política de 27/11/2026: ver "Revisão e transparência").
 
 ## Modo professor (obrigatório)
 - Antes de cada passo: 2–3 frases sobre **o que** vamos fazer e **por quê**.
@@ -52,8 +53,26 @@ Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel adminis
   Fase 3 (bancada [Co(acac)₃] + UV-Vis em `/laboratorio/co-acac3`). **Próxima: Fase 4** (espectrofotômetro por dentro).
 - Verificação padrão antes de qualquer commit: `npm run testar` (Vitest, 36 testes) e `npm run build` (25 páginas) sem erro,
   e `git status` para conferir que nada de `referencias/` entra.
-- Pendências de revisão do Gabriel ficam no fim de cada entrada do `DIARIO.md` ("Para o Gabriel revisar"); `revisado: true`
-  só ele marca.
+- Pendências de revisão do Gabriel ficam no fim de cada entrada do `DIARIO.md` ("Para o Gabriel revisar"); ele revisa
+  por amostragem (constantes, mecanismos, enunciados). O `revisado: true` dos arquivos de dados segue sendo só dele
+  enquanto o esquema de estados não for implementado (ver abaixo).
+
+## Revisão e transparência (decisão de 27/11/2026)
+Site construído **em público**: o Gabriel não revisa tudo sozinho. Em vez disso:
+- **Conferência por IA contra a fonte citada** é o nível de partida; nunca dizer "correto", e sim "conferido com a fonte".
+  Quem confere um conteúdo escrito por IA tem pontos cegos parecidos: o que protege o leitor é a **fonte com página**.
+  Conferências automáticas (testes contra o modelo, build que recusa dado sem fonte) valem mais que a opinião de IA.
+- **Estados de revisão nos dados** (a implementar, antes da Fase 5): `ia` (conferido com a fonte) → `comunidade` (≥ 2
+  pessoas, com nome ou usuário público) → `autor` (só o Gabriel). Substitui o `revisado` booleano.
+- **Aviso único, sem selo em cada seção:** frase fixa no rodapé e em `/sobre` (conteúdo feito com apoio de IA,
+  conferido contra as fontes, ainda não revisado pelo autor, com convite a apontar erros); "em revisão" só nos itens
+  ainda não marcados. **Não** pôr selo visível em cada seção.
+- **"Reportar erro" por seção ou questão** (link pequeno): abre um painel curto (página e seção já preenchidas,
+  categoria, texto livre, nenhum dado pessoal obrigatório) que envia por **issue do GitHub pré-preenchida**, com
+  **e-mail `contato@chemlivre.com.br` como alternativa**. **Serviço externo de formulário (tipo Formspree): adiado para a
+  Fase 7, não descartado** (junto com login e Supabase; avaliar LGPD).
+- **Registro público de correções:** o que mudou, por quê e quem apontou (com crédito).
+- Tarefa pequena a fazer antes da Fase 5: esquema de estados, painel "Reportar erro", aviso no rodapé e `/sobre`.
 
 ## Lições aprendidas — Inorgânica (Fases 1–3)
 > Consolidado do código real em 27/11/2026. Vale como padrão para as demais áreas e para as próximas fases.
@@ -124,7 +143,8 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 - **Celular:** tudo funciona com toque; 3D pesado tem versão simplificada.
 - **Acessibilidade:** todo componente exige `descricao` (texto) e é operável pelo teclado; arrastar sempre tem alternativa por teclado.
 - **Componentes reutilizáveis** usados no MDX (ex.: `<Molecula3D arquivo="SF4" />`); catálogo em `PLANO_MODULOS.md`, seção 6.
-- **Dados com proveniência:** todo número fica em arquivo de dados com `fonte` e `revisado` (só o Gabriel marca `true`).
+- **Dados com proveniência:** todo número fica em arquivo de dados com `fonte` e `revisado` (hoje só o Gabriel marca `true`;
+  vira estado `ia`/`comunidade`/`autor`, ver "Revisão e transparência").
 - Questões: múltipla escolha, arrastar, slider e preencher diagrama; cada uma com `dicas` em passos (base do futuro tutor de IA).
 
 ## Tecnologias (decididas na Fase 0, revisadas em 13/11/2026)
