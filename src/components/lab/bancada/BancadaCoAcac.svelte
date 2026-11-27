@@ -9,13 +9,19 @@
   import { onDestroy } from 'svelte';
   import dadosBancada from '../../../data/lab/co-acac3-bancada.json';
   import co from '../../../data/co-acac3.json';
-  import { Bancada, ETAPAS, AMOSTRA, type Modo } from '../../../lab/motor/bancada.svelte';
+  import { Bancada, ETAPAS, AMOSTRA, MM, type Modo } from '../../../lab/motor/bancada.svelte';
   import { corDaSolucao, epsilonEm, hex } from '../../../lab/modelos/cor';
-  import MesaCalculo from '../MesaCalculo.svelte';
-  import { cartoesSintese, equacaoSintese, objetivosSintese, pesos, quimicasSintese } from '../../../lab/motor/mesas-co-acac3';
     import Perguntas from './Perguntas.svelte';
 
   const b = new Bancada(2026);
+  // a síntese agora é leitura do procedimento (sem contas a digitar): as etapas de cálculo do roteiro ficam cumpridas
+  $effect(() => {
+    if (!b.molsOk || !b.teoricoOk) {
+      b.molsOk = true;
+      b.teoricoOk = true;
+      b.conferir();
+    }
+  });
   const curva = co.curva_visivel_etanol.pontos;
   const fmt = (x: number, casas: number) => x.toFixed(casas).replace('.', ',').replace('-', '−');
   const corDe = (cMmol: number) => hex(corDaSolucao(curva, cMmol / 1000, 1));
@@ -125,20 +131,47 @@
 
   </div>
 
-  <!-- 2. SÍNTESE: mesa de cálculo (cadeia de fórmulas, sem formulário) -->
-  <section class="cartao" class:foco={foco('mols') || foco('teorico')} aria-labelledby="t-sin">
-    <h3 id="t-sin">2. Síntese: as contas do preparo</h3>
-    <p class="legenda">1ª etapa: {dadosBancada.sintese.intermediario.condicoes}. 2ª etapa: {dadosBancada.sintese.produto.condicoes}. Monte a cadeia: massa molar → quantidade de matéria → proporção da equação → massa.</p>
-    <MesaCalculo
-      titulo="Mesa de cálculo da síntese"
-      cartoes={cartoesSintese}
-      quimicas={quimicasSintese}
-      formulas={['M', 'nmM', 'rhomV', 'w', 'proporcao', 'rendimento']}
-      equacao={equacaoSintese}
-      objetivos={objetivosSintese(b)}
-      {pesos}
-    />
-    <p class="legenda">Densidades de catálogo (Sigma-Aldrich); pesos atômicos IUPAC/CIAAW. Equação balanceada por contagem de átomos.</p>
+  <!-- 2. SÍNTESE: metodologia passo a passo (texto, sem recurso interativo) -->
+  <section class="cartao metodo" aria-labelledby="t-sin">
+    <h3 id="t-sin">2. Síntese: metodologia passo a passo</h3>
+    <p class="legenda">
+      Procedimento de H. F. Bauer e W. C. Drinkard, <em>J. Am. Chem. Soc.</em> <strong>1960</strong>, 82, 5031–5032,
+      descrito com palavras próprias. Massas molares pelos pesos atômicos IUPAC/CIAAW.
+    </p>
+
+    <h4>Etapa 1. Intermediário: Na₃[Co(CO₃)₃]·3H₂O (tris(carbonato)cobaltato(III) de sódio)</h4>
+    <p>O Co(II) é oxidado a Co(III) pelo H₂O₂ num meio com excesso de bicarbonato, que fornece os ligantes carbonato.</p>
+    <ol>
+      <li>Dissolva <strong>29,1 g de Co(NO₃)₂·6H₂O</strong> em água até completar <strong>50 mL</strong> e junte
+        <strong>10 mL de H₂O₂ 30%</strong> (em excesso).</li>
+      <li>Em outro recipiente, prepare uma pasta de <strong>42,0 g de NaHCO₃</strong> em <strong>50 mL de água</strong>
+        e resfrie em banho de gelo.</li>
+      <li>Goteje a solução de cobalto sobre a pasta fria, <strong>sob agitação constante</strong>.</li>
+      <li>Mantenha a mistura a <strong>0 °C por 1 h</strong>, ainda agitando. Forma-se um sólido verde-oliva.</li>
+      <li>Filtre. Lave o sólido no próprio filtro com <strong>3 porções de 10 mL de água fria</strong>, depois bem com
+        <strong>etanol absoluto</strong> e por fim com <strong>éter seco</strong>.</li>
+      <li>Resultado do artigo: <strong>33,3 g (92%)</strong>; o sólido se decompõe a 93 °C.</li>
+    </ol>
+    <p class="conta mono">n(Co(NO₃)₂·6H₂O) = m/M = 29,1 g ÷ {fmt(MM.nitrato, 2)} g/mol = {fmt(29.1 / MM.nitrato, 3)} mol (o artigo: 0,10 mol)<br />
+      n(NaHCO₃) = 42,0 g ÷ 84,01 g/mol = 0,500 mol (o artigo: 0,50 mol), 5 vezes a quantidade de cobalto</p>
+
+    <h4>Etapa 2. Produto: [Co(acac)₃] (tris(acetilacetonato)cobalto(III))</h4>
+    <p>Em meio ácido, a acetilacetona (Hacac) desloca os carbonatos, que saem como CO₂; o HNO₃ fornece os prótons.</p>
+    <ol>
+      <li>Misture <strong>3,6 g do intermediário</strong> (0,01 mol), <strong>3,0 g de acetilacetona</strong> (0,03 mol)
+        e <strong>2,0 mL de HNO₃ 70%</strong> numa mistura de <strong>acetona e água a 60%</strong>.</li>
+      <li>Aqueça em <strong>refluxo por 30 min</strong>.</li>
+      <li>Evapore a solução até aparecer um <strong>precipitado verde</strong>.</li>
+      <li>Resfrie e filtre.</li>
+      <li>Recristalize em <strong>acetona e água</strong>.</li>
+      <li>Resultado do artigo: <strong>3,4 g (95% do teórico)</strong>; decompõe a 220 °C.</li>
+    </ol>
+    <p class="conta mono">Na₃[Co(CO₃)₃]·3H₂O + 3 Hacac + 3 HNO₃ → [Co(acac)₃] + 3 NaNO₃ + 3 CO₂ + 6 H₂O<br />
+      n(intermediário) = 3,6 g ÷ {fmt(MM.intermediario, 2)} g/mol = {fmt(3.6 / MM.intermediario, 5)} mol<br />
+      proporção 1 : 1 → m teórica = {fmt(3.6 / MM.intermediario, 5)} mol × {fmt(MM.produto, 2)} g/mol = {fmt((3.6 / MM.intermediario) * MM.produto, 2)} g<br />
+      rendimento = 3,4 g ÷ {fmt((3.6 / MM.intermediario) * MM.produto, 2)} g = {fmt((100 * 3.4) / ((3.6 / MM.intermediario) * MM.produto), 0)}% (o artigo informa 95%)</p>
+    <p class="legenda">A equação foi balanceada por contagem de átomos (o artigo não a escreve). O artigo não traz espectro
+      UV-Vis; os dados de absorção usados na bancada vêm de Barnum (1961).</p>
   </section>
 
   <!-- BANCADA 3D: o recurso principal (carrega só quando o aluno entra) -->
@@ -419,6 +452,24 @@
   }
   .amostra {
     fill: var(--aviso);
+  }
+  .metodo h4 {
+    margin: var(--espaco-2) 0 0;
+  }
+  .metodo ol {
+    margin: 0;
+    padding-left: var(--espaco-4);
+    display: grid;
+    gap: var(--espaco-1);
+  }
+  .metodo p {
+    margin: 0;
+  }
+  .conta {
+    padding: var(--espaco-2) var(--espaco-3);
+    border-radius: var(--raio-sm);
+    background: var(--fundo);
+    font-size: var(--tamanho-rotulo);
   }
   .principal {
     gap: var(--espaco-3);
