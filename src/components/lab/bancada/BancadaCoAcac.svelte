@@ -9,8 +9,10 @@
   import { onDestroy } from 'svelte';
   import dadosBancada from '../../../data/lab/co-acac3-bancada.json';
   import co from '../../../data/co-acac3.json';
-  import { Bancada, ETAPAS, AMOSTRA, MM, type Modo } from '../../../lab/motor/bancada.svelte';
+  import { Bancada, ETAPAS, AMOSTRA, type Modo } from '../../../lab/motor/bancada.svelte';
   import { corDaSolucao, epsilonEm, hex } from '../../../lab/modelos/cor';
+  import MesaCalculo from '../MesaCalculo.svelte';
+  import { cartoesSintese, equacaoSintese, objetivosSintese, pesos, quimicasSintese } from '../../../lab/motor/mesas-co-acac3';
     import Perguntas from './Perguntas.svelte';
 
   const b = new Bancada(2026);
@@ -120,23 +122,24 @@
     </section>
 
     <!-- 2. SÍNTESE (cálculos) -->
-    <section class="cartao" class:foco={foco('mols') || foco('teorico')} aria-labelledby="t-sin">
-      <h3 id="t-sin">2. Síntese</h3>
-      <p class="legenda">{dadosBancada.sintese.intermediario.condicoes}. Depois: {dadosBancada.sintese.produto.condicoes}.</p>
-      <label class="campo">
-        <span>n(Co(NO₃)₂·6H₂O) em 29,1 g (mol)</span>
-        <input inputmode="decimal" bind:value={b.respMols} disabled={b.molsOk} />
-        <button type="button" class="botao botao-secundario" onclick={() => b.conferirMols()} disabled={b.molsOk}>Conferir</button>
-      </label>
-      <label class="campo">
-        <span>Massa teórica de [Co(acac)₃] a partir de 3,6 g do intermediário (g)</span>
-        <input inputmode="decimal" bind:value={b.respTeorico} disabled={b.teoricoOk} />
-        <button type="button" class="botao botao-secundario" onclick={() => b.conferirTeorico()} disabled={b.teoricoOk}>Conferir</button>
-      </label>
-      <p class="legenda mono">M: Co(NO₃)₂·6H₂O {fmt(MM.nitrato, 2)} · Na₃[Co(CO₃)₃]·3H₂O {fmt(MM.intermediario, 2)} · [Co(acac)₃] {fmt(MM.produto, 2)} g/mol (IUPAC/CIAAW)</p>
-    </section>
 
   </div>
+
+  <!-- 2. SÍNTESE: mesa de cálculo (cadeia de fórmulas, sem formulário) -->
+  <section class="cartao" class:foco={foco('mols') || foco('teorico')} aria-labelledby="t-sin">
+    <h3 id="t-sin">2. Síntese: as contas do preparo</h3>
+    <p class="legenda">1ª etapa: {dadosBancada.sintese.intermediario.condicoes}. 2ª etapa: {dadosBancada.sintese.produto.condicoes}. Monte a cadeia: massa molar → quantidade de matéria → proporção da equação → massa.</p>
+    <MesaCalculo
+      titulo="Mesa de cálculo da síntese"
+      cartoes={cartoesSintese}
+      quimicas={quimicasSintese}
+      formulas={['M', 'nmM', 'rhomV', 'w', 'proporcao', 'rendimento']}
+      equacao={equacaoSintese}
+      objetivos={objetivosSintese(b)}
+      {pesos}
+    />
+    <p class="legenda">Densidades de catálogo (Sigma-Aldrich); pesos atômicos IUPAC/CIAAW. Equação balanceada por contagem de átomos.</p>
+  </section>
 
   <!-- BANCADA 3D: o recurso principal (carrega só quando o aluno entra) -->
   <section class="cartao principal" aria-labelledby="t-3d">

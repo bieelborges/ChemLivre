@@ -14,6 +14,9 @@
   import { corDaSolucao, corDoComprimentoDeOnda, hex } from '../../../lab/modelos/cor';
   import { AMOSTRA, type Bancada, type Cubeta } from '../../../lab/motor/bancada.svelte';
   import Lupa from './Lupa.svelte';
+  import MesaCalculo from '../MesaCalculo.svelte';
+  import { cartoesPadroes, E, objetivosPadroes, pesos, quimicasPadroes } from '../../../lab/motor/mesas-co-acac3';
+  import { converter, sig, type Grandeza } from '../../../lab/modelos/grandezas';
 
   let { b }: { b: Bancada } = $props();
 
@@ -30,7 +33,7 @@
   let raioX = $state(false);
   let lupa = $state(false);
   let fora = $state<Conteudo | null>(null); // o que há na cubeta quando ela está FORA do aparelho
-  let novoPadrao = $state(2);
+  let mesa = $state(false); // folha da mesa de cálculo dos padrões, por cima da cena
 
   // ---------- o que está na cubeta agora ----------
   const noAparelho = $derived(b.cubeta.tipo !== 'vazia');
@@ -177,6 +180,14 @@
     if (lupa) cena?.focar('cubeta');
   }
 
+  // resultado da diluição → botão "Preparar o padrão" (o balão aparece na estante)
+  function acaoPadrao(g: Grandeza) {
+    if (g.origem !== 'diluída' || g.especie !== E.produto) return null;
+    const cm = Number(converter(g.valor, g.unidade, 'mmol/L').toFixed(2));
+    if (b.padroes.includes(cm)) return { rotulo: `Padrão de ${sig(cm, 3)} mmol/L já preparado`, fazer: () => {} };
+    return { rotulo: `Preparar o padrão de ${sig(cm, 3)} mmol/L (A ≈ ${sig(co.escolha_bancada.epsilon_L_mol_cm * co.escolha_bancada.caminho_cm * cm / 1000, 2)})`, fazer: () => b.prepararPadrao(cm) };
+  }
+
   // ---------- o que cada objeto é (aparece na barra de ações) ----------
   const OBJETOS: { id: string; nome: string; sobre: string }[] = [
     { id: 'estante', nome: 'Balões dos padrões', sobre: 'Balões volumétricos de 25 mL classe A (Ø 40 × 110 mm, DWK; ISO 1042). Cor calculada pelo espectro.' },
@@ -197,7 +208,7 @@
     seguranca: 'Use os links de segurança acima da bancada.',
     mols: 'Faça os cálculos da síntese acima da bancada.',
     teorico: 'Faça os cálculos da síntese acima da bancada.',
-    padroes: 'Toque na estante de balões.',
+    padroes: 'Toque na estante e abra a mesa de cálculo: calcule o estoque e dilua com as pipetas.',
     lambda: 'Arraste o botão de λ no tampo do aparelho (ou toque nele e use a barra).',
     zero: 'Com o compartimento vazio, toque no botão da esquerda (0% T).',
     branco: 'Encha a cubeta com etanol, coloque no aparelho e toque no botão da direita (100% T).',
@@ -268,11 +279,7 @@
                 {/each}
               </div>
             {/if}
-            <label class="faixa">
-              <span>Novo padrão: <span class="mono">{fmt(novoPadrao, 1)} mmol/L</span> (A ≈ {fmt(126e-3 * novoPadrao, 2)})</span>
-              <input type="range" min="0.5" max="12" step="0.5" bind:value={novoPadrao} aria-label="Concentração do novo padrão" />
-            </label>
-            <button type="button" class="botao botao-secundario" onclick={() => b.prepararPadrao(novoPadrao)}>Preparar balão</button>
+            <button type="button" class="botao botao-secundario" onclick={() => { mesa = true; sel = null; }}>Preparar padrões na mesa de cálculo</button>
           {:else if objetoSel.id === 'etanol'}
             <button type="button" class="botao botao-principal" onclick={() => encher({ tipo: 'branco' })}>Encher a cubeta com etanol</button>
           {:else if objetoSel.id === 'amostra'}
@@ -305,6 +312,29 @@
         </div>
       </div>
     {/if}
+    <!-- folha da mesa de cálculo (fica montada para não perder as contas) -->
+    <div class="folha" hidden={!mesa} role="dialog" aria-label="Mesa de cálculo dos padrões">
+      <div class="acoes-topo">
+        <strong>Preparar os padrões</strong>
+        <button type="button" class="fechar" aria-label="Voltar para a bancada" onclick={() => (mesa = false)}>×</button>
+      </div>
+      <p class="legenda">
+        1) Ache a concentração do estoque (M → n → c). 2) Ponha a fórmula da diluição, toque em c₂ e use o estoque, uma
+        pipeta e o balão de 25 mL. 3) Troque a pipeta para fazer outro padrão. Cada resultado tem o botão para preparar o
+        balão. Mire em A entre 0,1 e 1 (ε ≈ 126 L mol⁻¹ cm⁻¹ em 595 nm).
+      </p>
+      <p class="legenda">Preparados: {b.padroes.length ? b.padroes.map((c) => fmt(c, 2)).join(' · ') + ' mmol/L' : 'nenhum'}</p>
+      <MesaCalculo
+        titulo="Mesa de cálculo dos padrões"
+        cartoes={cartoesPadroes}
+        quimicas={quimicasPadroes}
+        formulas={['M', 'nmM', 'cnV', 'diluicao']}
+        objetivos={objetivosPadroes()}
+        {pesos}
+        acao={acaoPadrao}
+      />
+      <p class="legenda">A conferir: a solubilidade do [Co(acac)₃] em etanol nessa concentração (≈ 10 mmol/L) não foi encontrada nas fontes consultadas.</p>
+    </div>
   </div>
 
   <!-- lista de objetos: o mesmo que tocar na cena (teclado e leitor de tela) -->
@@ -341,6 +371,7 @@
   .palco :global(.camada-rotulos) {
     position: absolute;
     inset: 0;
+    z-index: 1;
     pointer-events: none;
   }
   .palco :global(.rotulo-vivo) {
@@ -397,6 +428,7 @@
   }
   .topo-palco {
     position: absolute;
+    z-index: 3;
     top: var(--espaco-2);
     left: var(--espaco-2);
     right: var(--espaco-2);
@@ -434,6 +466,7 @@
   }
   .msg {
     position: absolute;
+    z-index: 3;
     left: 50%;
     transform: translateX(-50%);
     bottom: calc(var(--espaco-6) * 2.6);
@@ -456,6 +489,7 @@
   }
   .acoes {
     position: absolute;
+    z-index: 3;
     left: var(--espaco-2);
     right: var(--espaco-2);
     bottom: var(--espaco-2);
@@ -497,6 +531,25 @@
   }
   .faixa input {
     accent-color: var(--destaque);
+  }
+  .folha {
+    position: absolute;
+    inset: var(--espaco-2);
+    overflow: auto;
+    padding: var(--espaco-3);
+    border-radius: var(--raio-md);
+    background: var(--superficie);
+    border: var(--borda-fina) solid var(--borda);
+    display: grid;
+    gap: var(--espaco-2);
+    align-content: start;
+    z-index: 5; /* por cima das etiquetas 3D */
+  }
+  .folha[hidden] {
+    display: none;
+  }
+  .folha p {
+    margin: 0;
   }
   .lista {
     display: flex;

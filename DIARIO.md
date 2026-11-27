@@ -5,6 +5,33 @@
 
 ---
 
+## Fase 3 — Refação da bancada, parte 2: mesa de cálculo (27/11/2026)
+
+### O que fizemos
+- **Mesa de cálculo** (`src/components/lab/MesaCalculo.svelte`, reutilizável): o aluno põe uma fórmula na mesa, **toca na
+  grandeza que quer descobrir** (a fórmula se rearranja), **arrasta** os cartões de grandeza para os espaços e vê a conta,
+  as conversões (mL → L, mg → g, % → fração) e as **unidades se cancelando**. Cada resultado vira um cartão novo que entra
+  na próxima fórmula: a cadeia. Fórmulas: massa molar (pela fórmula química), n = m/M, c = n/V, ρ = m/V, w (% m/m),
+  diluição c₁V₁ = c₂V₂, proporção pela equação e rendimento.
+- **Modelo testado** (`src/lab/modelos/grandezas.ts`, 11 testes): toda fórmula escrita como "produto = produto", o que
+  permite isolar qualquer grandeza do mesmo jeito; leitor de fórmulas químicas (parênteses, colchetes, hidratos).
+- **Síntese**: os campos de digitar saíram; os desafios se cumprem pela cadeia (n do nitrato, massa teórica) e há
+  desafios opcionais com densidade e % m/m: HNO₃ 70% (dá ≈ 3 mol por Co, como na equação), H₂O₂ 30% (excesso),
+  volume de acetilacetona e rendimento.
+- **Padrões**: na bancada 3D, a estante abre a mesa: estoque (M → n → c) e diluição com as pipetas volumétricas; cada
+  resultado tem o botão "Preparar o padrão", e o balão aparece na estante.
+- Fontes novas: densidades de catálogo (Sigma-Aldrich), pipetas BLAUBRAND (ISO 648), equação balanceada por contagem.
+
+### O que aprendi (resumo do professor)
+1. **Uma fórmula, muitas perguntas**: n·M = m responde n, m ou M; o aluno escolhe o que quer e vê a fórmula mudar.
+2. **Unidade é conferência**: se o g não se cancela, a montagem está errada antes mesmo de olhar o número.
+
+### Para o Gabriel revisar
+- [ ] Densidades e teores em `src/data/lab/co-acac3-bancada.json` (`propriedades_reagentes`).
+- [ ] **Solubilidade do [Co(acac)₃] em etanol** (estoque de ≈ 10 mmol/L): não achei no CRC 84ª ed. nem no Barnum.
+- [ ] A equação balanceada da 2ª etapa (escrita por mim, conferida por contagem de átomos; o artigo não a traz).
+- [ ] Parte 3 (perguntas como ações) por fazer.
+
 ## Fase 3 — Refação da bancada, parte 1: bancada 3D (27/11/2026)
 
 ### Por que refizemos

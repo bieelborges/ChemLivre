@@ -225,3 +225,11 @@ sempre os mesmos números, e o ruído continua realista (desvio de 0,3% em T).
 Uma etiqueta HTML "presa" a um objeto 3D: quando a câmera gira, ela acompanha o objeto. É assim que os balões mostram a
 concentração e a lupa fica ao lado da cubeta.
 *Analogia:* a etiqueta colada no balão volumétrico: você gira o balão e a etiqueta gira junto.
+
+**Cadeia de cálculo**
+Uma sequência de fórmulas em que o resultado de uma vira a entrada da próxima (M → n → c → diluição).
+*Analogia:* a marcha analítica: cada etapa entrega o material pronto para a seguinte.
+
+**Isolar uma grandeza**
+Reescrever a fórmula para que a grandeza procurada fique sozinha de um lado (n·M = m → n = m/M ou M = m/n).
+*Analogia:* girar a bureta para ler o menisco de frente: a informação é a mesma, só muda o ponto de vista.

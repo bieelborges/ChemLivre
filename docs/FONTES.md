@@ -40,6 +40,10 @@ Não fornecem dados ao site; servem de ideia, comparação ou referência a link
 | Zoho Mail – plano grátis | serviço | https://www.zoho.com/mail/zohomail-pricing.html | e-mail da marca |
 | DeepChem – "The Basic Tools of the Deep Life Sciences" | tutorial (Python, Colab) | https://deepchem.io/tutorials/the-basic-tools-of-the-deep-life-sciences/ | "Para além da sala de aula" (Química computacional / ML); licença: conferir no GitHub do DeepChem |
 | Crossref · OpenAlex · Unpaywall | APIs bibliográficas | https://www.crossref.org · https://openalex.org · https://unpaywall.org | completar dados da estante |
+| Spectronic 20+/20D+ User Guide (Thermo Fisher) e Operator's Manual | manuais de aparelho | https://www.engineering.upenn.edu/~belab/equipment/equipment_links/Spec20_Manual.pdf · https://www.employees.csbsju.edu/mross/secure/ch336/InstrumentManuals/Spectronic%2020%20Manual.pdf | medidas e controles do espectrofotômetro 3D |
+| Catálogos Sigma-Aldrich (HNO₃ 70% 438073; H₂O₂ 30% H3410; acetilacetona P7754) | catálogo de fabricante | https://www.sigmaaldrich.com/US/en/product/sigald/438073 · https://sigmaaldrich.com/FI/en/product/sigald/h3410 · https://sigmaaldrich.com/CA/en/product/sigald/p7754 | densidades usadas nas contas de preparo (bancada 1) |
+| Pipetas volumétricas BLAUBRAND (DIN EN ISO 648) | catálogo de fabricante | https://sigmaaldrich.com/LU/en/substance/branduspblaubrandvolumetricpipettesonemark1234598765 | volumes de pipeta da bancada 1 |
+| PhET *Beer's Law Lab* e *Molarity* · ChemCollective Virtual Lab · Labster (espectrofotometria) | simulações de ensino | https://phet.colorado.edu · https://chemcollective.org/vlab · https://labster.com | inspiração (27/11/2026): feixe e solução juntos; vidraria manipulável |
 
 ## Como acrescentar uma fonte
 1. Se você tem o arquivo: salve em `referencias/` e registre em `referencias/inventario.csv`.
