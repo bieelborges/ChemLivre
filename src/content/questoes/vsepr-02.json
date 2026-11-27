@@ -1,0 +1,61 @@
+{
+  "tipo": "arrastar",
+  "modulo": "vsepr",
+  "enunciado": "Classifique cada substância como polar ou apolar, com base na geometria prevista pelo VSEPR.",
+  "itens": [
+    {
+      "id": "ch4",
+      "texto": "\\ce{CH4}"
+    },
+    {
+      "id": "sf6",
+      "texto": "\\ce{SF6}"
+    },
+    {
+      "id": "xef4",
+      "texto": "\\ce{XeF4}"
+    },
+    {
+      "id": "h2o",
+      "texto": "\\ce{H2O}"
+    },
+    {
+      "id": "sf4",
+      "texto": "\\ce{SF4}"
+    },
+    {
+      "id": "clf3",
+      "texto": "\\ce{ClF3}"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "polar",
+      "texto": "Polar"
+    },
+    {
+      "id": "apolar",
+      "texto": "Apolar"
+    }
+  ],
+  "resposta": {
+    "ch4": "apolar",
+    "sf6": "apolar",
+    "xef4": "apolar",
+    "h2o": "polar",
+    "sf4": "polar",
+    "clf3": "polar"
+  },
+  "dicas": [
+    "Primeiro descubra a geometria de cada uma (AXₙEₘ).",
+    "Ligações polares iguais, arrumadas de forma simétrica, se cancelam.",
+    "Quadrada plana (XeF₄) e octaédrica (SF₆) são simétricas; gangorra, forma de T e angular não são."
+  ],
+  "resolucao": "CH₄ (tetraédrica), SF₆ (octaédrica) e XeF₄ (quadrada plana, com os 2 pares isolados opostos) são simétricas: os dipolos das ligações se cancelam e elas são apolares. H₂O (angular), SF₄ (gangorra) e ClF₃ (forma de T) não são simétricas e têm momento de dipolo: 1,85 D, 0,63 D e 0,6 D.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "modelo: EUQ 2026/1 (polaridade de uma série); conteúdo: Miessler, 5ª ed., p. 66–67",
+    "dados": "momentos de dipolo: CRC Handbook, 84ª ed., p. 9-45 e 9-46"
+  },
+  "revisado": false
+}

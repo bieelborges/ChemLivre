@@ -88,8 +88,15 @@
 - Notação: o Miessler usa AXₘEₙ (letras trocadas); o site mantém AXₙEₘ e avisa no texto.
 - Imagens de páginas escaneadas: só em pasta temporária, apagadas; os livros são lidos pelo texto.
 
+### Subfase 2.4c: 5 questões comentadas (26/11/2026)
+- Questões **novas**, com o EUQ 2026/1 e os exercícios do Miessler como modelo: XeF₂ (múltipla), polaridade de 6
+  substâncias (arrastar), ângulo axial do SF₄ (slider), análise do IF₅ (diagrama) e série PF₃/PCl₃/PBr₃ (múltipla).
+- Cada número com fonte (CRC, NIST ou Tabela 3.6 do Miessler); legenda "Questão nova · modelo… · Dados… · em revisão".
+- As questões de exemplo saíram; o `/estilo` mostra as do módulo.
+
 ### Pendências
 - [ ] Gabriel: conferir os valores no PDF do CRC e marcar `revisado: true`.
+- [ ] Gabriel: revisar as 5 questões (`src/content/questoes/vsepr-0*.json`) e marcar `revisado: true`.
 - [ ] Gabriel: revisar o texto do módulo VSEPR (`src/content/inorganica/vsepr.mdx`) e, se aprovado, mudar `estado` para `disponivel`.
 - [x] Registro C e as 4 cores fora do guia (B e P em laranja, I em roxo, Xe em azul-suave) aprovados em 26/11/2026.
 - [ ] Conferir os raios de Cordero no artigo (lidos por uma tabela que o reproduz).

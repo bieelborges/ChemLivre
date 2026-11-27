@@ -37,7 +37,7 @@ const detalhes =
         ? { tipo: d.tipo, min: d.min, max: d.max, passo: d.passo, unidade: d.unidade, resposta: d.resposta, tolerancia: d.tolerancia }
         : { tipo: d.tipo, lacunas: d.lacunas.map((l) => ({ rotulo: comFormulas(l.rotulo), opcoes: l.opcoes, correta: l.correta })) };
 
-const rotuloFonte = { autoral: 'Questão autoral', inspirada: 'Questão nova, inspirada em', adaptada: 'Adaptada de', exemplo: 'Exemplo para testar o motor' }[
+const rotuloFonte = { autoral: 'Questão autoral', inspirada: 'Questão nova', adaptada: 'Questão adaptada', exemplo: 'Exemplo para testar o motor' }[
   d.fonte.tipo
 ];
 ---
@@ -45,7 +45,7 @@ const rotuloFonte = { autoral: 'Questão autoral', inspirada: 'Questão nova, in
 <figure class="cartao questao">
   <QuestaoInterativa client:visible id={q.id} numero={numero} html={html} detalhes={detalhes} />
   <figcaption class="legenda">
-    {rotuloFonte}{d.fonte.tipo !== 'autoral' && d.fonte.tipo !== 'exemplo' && `: ${d.fonte.referencia}`}
+    {rotuloFonte}{d.fonte.tipo !== 'autoral' && d.fonte.tipo !== 'exemplo' && ` · ${d.fonte.referencia}`}
     {d.fonte.dados && <span> · Dados: {d.fonte.dados}</span>}
     {!d.revisado && <span> · em revisão</span>}
   </figcaption>
