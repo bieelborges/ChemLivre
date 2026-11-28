@@ -5,6 +5,28 @@
 
 ---
 
+## Fim da Fase 4 — Equipamentos por dentro (27/11/2026)
+
+### O que ficou
+Página `/equipamentos` com o espectrofotômetro de feixe único em corte: abre sozinho ao aparecer, a carcaça some e a câmera chega perto das
+peças de dentro; clicar numa peça amplia e abre uma legenda arrastável (função, fonte, etapa do caminho da luz); o botão de λ gira o botão,
+o came e a rede e recorta as cores na fenda de saída. Há texto sobre a escolha da fonte de luz, as três leituras (0 % T, 100 % T, % T) e como o
+sinal vira número e gráfico. **Genérico de propósito:** serve a vários experimentos; a curva de calibração e os dados ficam na bancada.
+
+### O que aprendi (resumo do professor)
+1. **Separar o equipamento do experimento**: o espectrofotômetro é o mesmo em muitos experimentos; o que muda (amostra, curva) mora na bancada.
+2. **Uma figura que lê os dados**: o desenho só marca cada peça com um `id`; o texto vem do JSON com fonte. Corrigir uma frase não mexe no desenho.
+3. **Interação que não engana**: quando algo não tem fonte (o ângulo real da rede), a tela diz "ilustrativo" em vez de inventar um número.
+4. **Revisar o conceito, não só o código**: a cubeta "erguida" parecia fora do feixe; o desenho estava limpo, mas errado para ensinar.
+
+### Tarefa pequena para o Gabriel (modo professor)
+Abra `/equipamentos`, escolha **uma** peça (por exemplo, a fenda de saída) e escreva, com as suas palavras, em 3 a 4 frases, o que ela faz com a luz
+e que erro conceitual de aluno ela ajuda a evitar. Depois me mostre para compararmos com a legenda da página.
+
+### Pendências herdadas (revisão no fim das fases)
+- Frases de função das peças e dos controles; página exata da Eq. 13-1 do Skoog; transformador da bancada 3D sem fonte; densidade de
+  ranhuras da rede (ângulo hoje ilustrativo); citar o kit Anatomy em `/creditos` quando a página existir.
+
 ## Fase 4.2 — Figura "por dentro" do espectrofotômetro (27/11/2026)
 
 ### O que fizemos

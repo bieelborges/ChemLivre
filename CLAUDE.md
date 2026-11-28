@@ -41,7 +41,9 @@ químico (política de 27/11/2026: ver "Revisão e transparência").
 2. ✅ Primeiro módulo completo (VSEPR): texto, Montador de geometria (âncora), `Molecula3D`,
    motor de questões interativas (4 tipos), 5 questões comentadas, ilustrações do registro C — modelo para os demais
 3. ✅ Laboratório virtual: 1º experimento dos roteiros de referência + modo demonstração (aprovado: Exp. 4, [Co(acac)₃] + UV-Vis)
-4. Equipamento por dentro: espectrofotômetro UV-Vis (rolagem com GSAP), ligado à curva de calibração do laboratório
+4. ✅ Equipamento por dentro: espectrofotômetro de feixe único em corte, **genérico** (serve a vários experimentos): abre sozinho ao
+   aparecer, zoom por peça com legenda arrastável, botão de λ que gira a rede, caminho da luz e do sinal até o gráfico.
+   Decidido em 27/11/2026: **sem rolagem GSAP** e **sem curva/dados de experimento aqui** (isso fica na bancada)
 5. Demais módulos da trilha, um por vez (subfases 5.1, 5.2…)
 6. Revisão (celular, acessibilidade, opinião de alunos, documentar como criar nova área)
 7. Comunidade, login e **progresso estilo Duolingo** (mapa, XP, sequência de dias, repetição espaçada) —
@@ -49,8 +51,10 @@ químico (política de 27/11/2026: ver "Revisão e transparência").
 Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel administrativo.
 
 ## Estado atual (27/11/2026)
-- **Fases 0–3 concluídas.** Fase 1 (esqueleto, Lighthouse 100×4), Fase 2 (módulo VSEPR, `estado: disponivel` após revisão),
-  Fase 3 (bancada [Co(acac)₃] + UV-Vis em `/laboratorio/co-acac3`). **Próxima: Fase 4** (espectrofotômetro por dentro).
+- **Fases 0–4 concluídas.** Fase 1 (esqueleto, Lighthouse 100×4), Fase 2 (módulo VSEPR, `estado: disponivel` após revisão),
+  Fase 3 (bancada [Co(acac)₃] + UV-Vis em `/laboratorio/co-acac3`), Fase 4 (`/equipamentos`: espectrofotômetro por dentro; figura gerada por
+  `ferramentas/gerar-espectrofotometro.mjs`, kit MIT em `ferramentas/anatomia-kit/`, texto em `src/data/equipamentos/`). **Próxima: Fase 5**
+  (demais módulos); antes dela, a tarefa pequena de revisão em público (ver abaixo).
 - Verificação padrão antes de qualquer commit: `npm run testar` (Vitest, 36 testes) e `npm run build` (25 páginas) sem erro,
   e `git status` para conferir que nada de `referencias/` entra.
 - Pendências de revisão do Gabriel ficam no fim de cada entrada do `DIARIO.md` ("Para o Gabriel revisar"); ele revisa

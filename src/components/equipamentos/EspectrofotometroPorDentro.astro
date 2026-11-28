@@ -64,8 +64,8 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
 
   <div class="controles" role="group" aria-label="Controles do aparelho">
     <label class="ctl">
-      <span class="ctl-nome">Comprimento de onda (λ): <output data-lambda-saida>595 nm</output></span>
-      <input type="range" data-lambda min={grade.min_nm} max={grade.max_nm} step={grade.passo_nm} value="595" aria-label="Comprimento de onda em nanômetros" />
+      <span class="ctl-nome">Comprimento de onda (λ): <output data-lambda-saida>550 nm</output></span>
+      <input type="range" data-lambda min={grade.min_nm} max={grade.max_nm} step={grade.passo_nm} value="550" aria-label="Comprimento de onda em nanômetros" />
     </label>
   </div>
 
@@ -163,7 +163,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     let atual: string | null = null; // peça ampliada
     let quadroAnim = 0;
     let desloc = { x: 0, y: 0 }; // quanto o usuário arrastou a legenda
-    let lam = 595; // comprimento de onda (nm); 595 é onde o [Co(acac)₃] tem a banda d–d (co-acac3.json)
+    let lam = 550; // comprimento de onda inicial (nm): meio do visível; o equipamento é genérico, serve a vários experimentos
 
     // ---------- o aparelho: λ → botão, came, rede e feixe ----------
     const visivel = (nm: number) => nm >= 380 && nm <= 780; // a cor na tela só faz sentido no visível
@@ -500,7 +500,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       olho.observe(quadro);
     }
 
-    // estado inicial: λ = 595 nm, tungstênio
+    // estado inicial: λ = 550 nm
     definirLambda(lam);
   }
 </script>

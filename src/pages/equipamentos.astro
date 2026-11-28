@@ -1,7 +1,8 @@
 ---
 // equipamentos.astro — "Equipamentos por dentro" (Fase 4).
 // 4.2: figura isométrica do espectrofotômetro, peça por peça, com o texto vindo de src/data/equipamentos/.
-// 4.3 (próxima): rolagem com GSAP; 4.4: caminho da luz ligado à curva do laboratório.
+// Decisões do Gabriel (27/11/2026): sem rolagem com GSAP (a figura abre sozinha ao aparecer) e sem ligação com curvas de
+// experimento aqui: o equipamento é genérico; curva de calibração e dados ficam na bancada.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
 import EspectrofotometroPorDentro from '../components/equipamentos/EspectrofotometroPorDentro.astro';
@@ -16,7 +17,7 @@ const descricao =
     <p class="texto">{descricao}</p>
     <EspectrofotometroPorDentro />
     <p class="legenda">
-      Este aparelho é o mesmo da <a href={url('/laboratorio/co-acac3')}>bancada do [Co(acac)₃]</a>, onde você mede a curva de calibração.
+      O mesmo tipo de aparelho é usado em vários experimentos. Na <a href={url('/laboratorio/co-acac3')}>bancada do [Co(acac)₃]</a> você o opera medindo uma curva de calibração.
     </p>
   </div>
 </BaseLayout>
