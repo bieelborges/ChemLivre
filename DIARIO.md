@@ -56,6 +56,13 @@ fundo/Esc voltam. A legenda fica do lado oposto da peça (embaixo no celular, co
 - **Só o que importa para a teoria e o experimento tem legenda:** carcaça, tampo, chassi, painel, visor e cabo ficaram só como
   estrutura (não clicáveis). Aberturas das fendas exageradas no desenho para a banda ficar visível (avisado na página).
 
+### Abertura automática e visão geral mais próxima (27/11/2026)
+O aparelho nasce fechado e **abre sozinho quando a figura entra na tela** (uma vez; sem GSAP, bastou um `IntersectionObserver`). O botão
+do topo saiu; um botão pequeno no canto do quadro vira "Montar de novo" e, com uma peça ampliada, "Ver tudo (Esc)". Ao abrir, a
+**carcaça some** (paredes, piso, tampo, painel, visor) e a câmera se aproxima das peças de dentro (enquadramento calculado a partir
+delas); os controles (λ, 0 % T, 100 % T, filtro, colar da cubeta) e a cubeta se separam do lugar de origem. A rolagem com GSAP ficou
+dispensada na Fase 4 (decisão do Gabriel).
+
 ### Para o Gabriel revisar
 - [ ] **Ao final das fases** (decidido por ele): as 14 funções das peças e as 5 dos controles em `espectrofotometro.json`.
 - [ ] A bancada 3D tem um **transformador** sem fonte (não está na figura); decidir se fica.

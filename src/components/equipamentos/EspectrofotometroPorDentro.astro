@@ -7,7 +7,9 @@
 // nunca do desenho. Se a peça não tem fonte, ela não aparece no desenho como fato.
 //
 // Como o aluno usa (tudo dentro do quadro):
-//  1. fechado: clicar (ou o botão "Desmontar", ou Enter) desmonta: tampo sobe, painel avança, parede sai, cubeta se ergue;
+//  1. o aparelho nasce FECHADO e ABRE SOZINHO quando a figura entra na tela; ao abrir, a carcaça (paredes, tampo, painel, visor)
+//     some e a câmera se aproxima das peças de dentro; os controles e a cubeta se separam do lugar de origem. O botão pequeno
+//     do canto ("Montar de novo") e o clique/Enter na figura fecham e abrem de novo à vontade;
 //  2. desmontado: clicar numa peça AMPLIA a peça e abre a LEGENDA no próprio quadro (nome, função, fonte);
 //  3. a legenda pode ser ARRASTADA (ou movida com as setas, quando o cabeçalho dela está em foco) e tem ‹ › para
 //     passar à peça vizinha e ✕ para voltar; clicar no fundo ou Esc também volta à vista geral.
@@ -58,7 +60,6 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       <h2 id="t-por-dentro">Espectrofotômetro de feixe único, por dentro</h2>
       <p class="sub">Modelo didático genérico, com a ordem óptica do Spectronic 20 (Skoog, Fig. 13-17b).</p>
     </div>
-    <button class="botao botao-principal" type="button" data-alternar aria-pressed="false">Desmontar</button>
   </div>
 
   <div class="controles" role="group" aria-label="Controles do aparelho">
@@ -72,7 +73,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     <div class="cantos" aria-hidden="true">
       <span class="canto c-fig">Fig 1</span>
       <span class="canto c-titulo">Feixe único · 340–950 nm</span>
-      <span class="canto c-dica" data-dica>clique para desmontar</span>
+      <button type="button" class="canto c-dica" data-alternar data-dica>Desmontar</button>
       <span class="canto c-leitura" data-leitura>espectrofotômetro em corte</span>
     </div>
     <div
@@ -119,7 +120,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     posições no desenho são aproximadas. As ranhuras da rede estão só indicadas (a densidade do Spectronic 20 não tem fonte).
     O desenho segue o Spectronic 20 original, com fotocélula a vácuo; o 20+ tem detector de estado sólido (Skoog, p. 293).
     O mostrador desenhado é o digital do 20D+, como na bancada 3D; o 20+ tem medidor analógico.
-    As aberturas das fendas estão exageradas para a banda de 20 nm ficar visível. A rotação da rede é ilustrativa. Ao desmontar, o tampo, o painel frontal e a parede direita saem para mostrar o interior.
+    As aberturas das fendas estão exageradas para a banda de 20 nm ficar visível. A rotação da rede é ilustrativa. Ao abrir, a carcaça (tampo, painel e paredes) some para mostrar o interior, e os controles e a cubeta se separam do lugar de origem.
   </p>
 </section>
 
@@ -146,8 +147,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     const svg = palco.querySelector<SVGSVGElement>('svg')!;
     const geo = JSON.parse(svg.dataset.geo!);
     const leitura = raiz.querySelector<HTMLElement>('[data-leitura]')!;
-    const dica = raiz.querySelector<HTMLElement>('[data-dica]')!;
-    const botao = raiz.querySelector<HTMLButtonElement>('[data-alternar]')!;
+    const botao = raiz.querySelector<HTMLButtonElement>('[data-alternar]')!; // botão pequeno do canto: Desmontar / Montar de novo / Ver tudo
     const card = raiz.querySelector<HTMLElement>('[data-card]')!;
     const alca = raiz.querySelector<HTMLElement>('[data-alca]')!;
     const q = (s: string) => card.querySelector<HTMLElement>(s)!;
@@ -157,8 +157,9 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     const parado = matchMedia('(prefers-reduced-motion: reduce)');
     const nums = (t: string) => t.trim().split(/\s+/).map(Number);
     const vbFechado = nums(svg.dataset.vbFechado!);
-    const vbAberto = nums(svg.dataset.vbAberto!);
     let aberto = false;
+    let jaAbriuSozinho = false; // a abertura automática acontece uma vez só
+    let vbVisao: number[] | null = null; // enquadramento da visão geral aberta (calculado na primeira vez)
     let atual: string | null = null; // peça ampliada
     let quadroAnim = 0;
     let desloc = { x: 0, y: 0 }; // quanto o usuário arrastou a legenda
@@ -261,6 +262,23 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       quadroAnim = requestAnimationFrame(passo);
     };
 
+    // Visão geral com o aparelho aberto: aproxima das peças que FICAM (sem a carcaça que some), na proporção do quadro.
+    const visao = (): number[] => {
+      if (vbVisao) return vbVisao;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const g of grupos) {
+        if (g.hasAttribute('data-some')) continue;
+        const b = g.getBBox();
+        const dx = Number(g.dataset.dx), dy = Number(g.dataset.dy);
+        x0 = Math.min(x0, b.x + dx); y0 = Math.min(y0, b.y + dy);
+        x1 = Math.max(x1, b.x + b.width + dx); y1 = Math.max(y1, b.y + b.height + dy);
+      }
+      const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const w = Math.max((x1 - x0) * 1.08, (y1 - y0) * 1.08 * RAZAO);
+      vbVisao = [cx - w / 2, cy - w / RAZAO / 2, w, w / RAZAO];
+      return vbVisao;
+    };
+
     // Caixa da peça já na posição "desmontada" e o enquadramento que a deixa de um lado, para a legenda ocupar o outro.
     const alvoZoom = (id: string): number[] => {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -275,7 +293,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       // desktop: peça à esquerda (30 % da largura), legenda à direita; celular: peça em cima, legenda embaixo
       const [fx, fy, ocupa] = estreito ? [0.5, 0.3, 0.8] : [0.3, 0.5, 0.5];
       let vbw = Math.max(w / ocupa, (h / (estreito ? 0.5 : 0.7)) * RAZAO, 120);
-      vbw = Math.min(vbw, vbAberto[2]);
+      vbw = Math.min(vbw, visao()[2]);
       const vbh = vbw / RAZAO;
       return [cx - fx * vbw, cy - fy * vbh, vbw, vbh];
     };
@@ -283,18 +301,18 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     // ---------- desmontar / montar ----------
     const aplicarExplosao = () => {
       for (const g of grupos) g.style.transform = aberto ? `translate(${g.dataset.dx}px, ${g.dataset.dy}px)` : '';
-      botao.textContent = aberto ? 'Montar' : 'Desmontar';
-      botao.setAttribute('aria-pressed', String(aberto));
       palco.toggleAttribute('data-aberto', aberto);
     };
+    // o botão do canto muda de papel: Desmontar → Montar de novo → (com uma peça ampliada) Ver tudo
     const dicaAtual = () => {
-      dica.textContent = !aberto ? 'clique para desmontar' : atual ? 'Esc ou clique no fundo para voltar' : 'clique numa peça para ampliar';
+      botao.textContent = !aberto ? 'Desmontar' : atual ? 'Ver tudo (Esc)' : 'Montar de novo';
     };
     const alternar = () => {
+      jaAbriuSozinho = true; // se o aluno mexeu, não abrimos sozinhos depois
       aberto = !aberto;
       if (!aberto) fecharCard();
       aplicarExplosao();
-      enquadrar(aberto ? vbAberto : vbFechado);
+      enquadrar(aberto ? visao() : vbFechado);
       dicaAtual();
     };
 
@@ -359,11 +377,12 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     }
     function selecionar(id: string) {
       if (!info[id]) return;
-      if (!aberto) { aberto = true; aplicarExplosao(); }
+      if (!aberto) { aberto = true; jaAbriuSozinho = true; aplicarExplosao(); }
       atual = id;
       preencher(id);
       marcar(id);
       card.hidden = false;
+      quadro.setAttribute('data-com-legenda', '');
       requestAnimationFrame(prender);
       enquadrar(alvoZoom(id));
       dicaAtual();
@@ -371,12 +390,13 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     function fecharCard() {
       atual = null;
       card.hidden = true;
+      quadro.removeAttribute('data-com-legenda');
       marcar(null);
       leitura.textContent = textoPadrao();
     }
     const verTudo = () => {
       fecharCard();
-      enquadrar(aberto ? vbAberto : vbFechado);
+      enquadrar(aberto ? visao() : vbFechado);
       dicaAtual();
     };
     const vizinha = (passo: number) => {
@@ -434,7 +454,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); vizinha(1); }
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); vizinha(-1); }
     });
-    botao.addEventListener('click', alternar);
+    botao.addEventListener('click', () => (atual ? verTudo() : alternar()));
     q('[data-anterior]').addEventListener('click', () => vizinha(-1));
     q('[data-seguinte]').addEventListener('click', () => vizinha(1));
     q('[data-fechar]').addEventListener('click', () => { verTudo(); palco.focus(); });
@@ -467,6 +487,18 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       prender();
     });
     addEventListener('resize', () => { if (!card.hidden) { prender(); if (atual) enquadrar(alvoZoom(atual)); } });
+
+    // abre sozinho quando a figura aparece (uma vez): dá um instante para ver o aparelho fechado
+    if ('IntersectionObserver' in window) {
+      const olho = new IntersectionObserver((vistos) => {
+        if (vistos.some((v) => v.isIntersecting) && !jaAbriuSozinho && !aberto) {
+          jaAbriuSozinho = true;
+          olho.disconnect();
+          setTimeout(() => { if (!aberto) alternar(); }, 700);
+        }
+      }, { threshold: 0.55 });
+      olho.observe(quadro);
+    }
 
     // estado inicial: λ = 595 nm, tungstênio
     definirLambda(lam);
@@ -546,6 +578,8 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
   .por-dentro .cl-part { transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s; }
   .por-dentro [data-palco][data-aberto] .cl-part { cursor: pointer; }
   .por-dentro .cl-part[data-decorativo] { pointer-events: none; }
+  /* ao abrir, a carcaça some: ficam só as peças de dentro e os controles */
+  .por-dentro [data-palco][data-aberto] .cl-part[data-some] { opacity: 0; pointer-events: none; transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.5s 0.1s; }
   .por-dentro .cl-part[data-id='botao_lambda'] { cursor: grab; touch-action: none; }
   .por-dentro [data-palco][data-foco] .cl-part:not([data-on]) { opacity: 0.28; }
   .por-dentro .cl-part[data-on] .iso-edge,
@@ -579,7 +613,21 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
   }
   .c-fig { top: 0; left: 0; }
   .c-titulo { top: 0; right: 0; text-transform: uppercase; }
-  .c-dica { bottom: 0; left: 0; text-transform: uppercase; }
+  .canto.c-dica {
+    bottom: -12px;
+    left: -8px;
+    padding: 12px 8px;
+    background: none;
+    border: 0;
+    font-family: var(--fonte-mono);
+    text-transform: uppercase;
+    color: var(--destaque-texto);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .canto.c-dica:focus-visible { outline: 2px solid var(--destaque); border-radius: var(--raio-sm); }
   .c-leitura { bottom: 0; right: 0; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
   .palco { cursor: pointer; outline: none; border-radius: var(--raio-sm); max-width: 760px; margin-inline: auto; }
   .palco:focus-visible { box-shadow: 0 0 0 2px var(--destaque); }
@@ -678,8 +726,9 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
 
   /* celular: a legenda desce para a parte de baixo do quadro e a peça sobe */
   @media (max-width: 640px) {
-    .quadro { padding: 48px var(--espaco-2) 56px; min-height: 620px; }
-    .c-dica { bottom: 18px; }
+    .quadro { padding: 48px var(--espaco-2) 56px; }
+    .quadro[data-com-legenda] { min-height: 620px; }
+    .canto.c-dica { bottom: 6px; }
     .legenda-peca { top: auto; bottom: 40px; right: 8px; left: 8px; width: auto; max-height: 46%; }
   }
 </style>

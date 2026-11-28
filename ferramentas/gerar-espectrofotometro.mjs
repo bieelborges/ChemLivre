@@ -55,7 +55,8 @@ const CAME = pos(13.6, -3);
 const LAMBDA = pos(13, -3); // botão de λ no tampo (o eixo desce até o came)
 
 // explosão (em unidades do desenho)
-const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], cubeta: [0, 0, 80], lateral: [120, 0, 0] };
+const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], cubeta: [0, 0, 0], lateral: [120, 0, 0], // saem e somem ao abrir
+  botaoLambda: [0, 0, 36], colar: [0, 0, 100], frenteZero: [90, 45, 0], frenteCem: [-90, 45, 0], frenteAlavanca: [60, 45, 0] }; // controles: ficam, separados do lugar de origem
 
 // ---------------------------------------------------------------- câmera
 const pontos = [
@@ -73,9 +74,9 @@ const L = (d, o) => k.lineSvg(d, o);
 
 // cada peça é um grupo com o id do JSON; `ex` = vetor de explosão (vira deslocamento de tela, calculado aqui)
 const pecas = [];
-function peca(id, corpo, { ex = [0, 0, 0], generico = false, decorativo = false, ordem = 0 } = {}) {
+function peca(id, corpo, { ex = [0, 0, 0], generico = false, decorativo = false, some = false, ordem = 0 } = {}) {
   const [dx, dy] = k.axisVector(P, ex);
-  pecas.push({ ordem, html: `<g class="cl-part" data-id="${id}"${generico ? ' data-generico' : ''}${decorativo ? ' data-decorativo' : ''} data-dx="${dx.toFixed(2)}" data-dy="${dy.toFixed(2)}">${corpo}</g>` });
+  pecas.push({ ordem, html: `<g class="cl-part" data-id="${id}"${generico ? ' data-generico' : ''}${decorativo ? ' data-decorativo' : ''}${some ? ' data-some' : ''} data-dx="${dx.toFixed(2)}" data-dy="${dy.toFixed(2)}">${corpo}</g>` });
 }
 
 // quadros de referência: eixo x deitado (perfis em y–z) e eixo y deitado (botões na frente)
@@ -103,7 +104,7 @@ function sobreInclinado(xc, larg, t, lt, esp) {
   c += S(k.slabOf({ x: CAIXA.x, y: CAIXA.y, w: W, d: E, r: 1 }, 8, H - 8 - E, P, 2, 0.5), { tone: 'mid' }); // fundo
   // parede esquerda com o perfil da carcaça (frente vertical até YQUEBRA e depois inclinada)
   c += S(prismaX([[-D / 2, 8], [D / 2, 8], [D / 2, YQUEBRA], [YTOPO, H - E], [-D / 2, H - E]], -W / 2, -W / 2 + E), { tone: 'mid' });
-  peca('carcaca', c, { generico: true, decorativo: true, ordem: 0 });
+  peca('carcaca', c, { generico: true, decorativo: true, some: true, ordem: 0 });
 }
 {
   // placa do chassi óptico (38 × 18 cm) sobre 4 colunas, como na bancada 3D
@@ -118,7 +119,7 @@ function sobreInclinado(xc, larg, t, lt, esp) {
 /* ============================================================ parede direita (sai para o lado; fecha o aparelho) */
 {
   const dir = prismaX([[-D / 2, 8], [D / 2, 8], [D / 2, YQUEBRA], [YTOPO, H - E], [-D / 2, H - E]], W / 2 - E, W / 2);
-  peca('carcaca', S(dir, { tone: 'mid' }), { generico: true, decorativo: true, ex: EXP.lateral, ordem: 60 });
+  peca('carcaca', S(dir, { tone: 'mid' }), { generico: true, decorativo: true, some: true, ex: EXP.lateral, ordem: 60 });
 }
 
 /* ============================================================ amplificador (placa 22 × 9 cm, a 6 cm de altura) */
@@ -281,22 +282,22 @@ const yF = D / 2;
 {
   const PN = { x: -W / 2, y: yF - E, w: W, d: E, r: 1 };
   const ex = EXP.painel;
-  peca('painel', S(k.slabOf(PN, 8, YQUEBRA - 8, P, 2, 0.6), { tone: 'hi' }), { generico: true, decorativo: true, ex, ordem: 40 });
+  peca('painel', S(k.slabOf(PN, 8, YQUEBRA - 8, P, 2, 0.6), { tone: 'hi' }), { generico: true, decorativo: true, some: true, ex, ordem: 40 });
 
   // botões 0 % T (esquerda) e 100 % T (direita): r 1,7 cm, 1,8 cm de saliência, a 4,4 cm de altura
-  const botao = (id, x) => {
+  const botao = (id, x, exb) => {
     const F = G.frameAlong([x, yF, cm(4.4)], eixoY);
     const r = cm(1.7);
     let c = S(G.disc(0, cm(1.8), r, F, P), { tone: 'mid' }) + S(G.disc(cm(1.8), cm(1.9), r * 0.92, F, P), { tone: 'hi' });
     c += L(G.ribsOf(F, 0.3, cm(1.8) - 0.3, r, 24, P), { tone: 'lo' });
     c += L(k.segment([x, yF + cm(1.95), cm(4.4) + r * 0.1], [x, yF + cm(1.95), cm(4.4) + r * 0.8], P), { tone: 'lit' });
-    peca(id, c, { ex, ordem: 42 });
+    peca(id, c, { ex: exb, ordem: 42 });
   };
-  botao('ligar_zero', -W / 2 + cm(5));
-  botao('botao_100', W / 2 - cm(5));
+  botao('ligar_zero', -W / 2 + cm(5), EXP.frenteZero);
+  botao('botao_100', W / 2 - cm(5), EXP.frenteCem);
 
   // alavanca do filtro (base da frente): 0,5 × 0,5 × 2,2 cm
-  peca('alavanca_filtro', S(k.slabOf({ x: cm(-6) - 1.75, y: yF - 1, w: 3.5, d: cm(2.2) + 1, r: 0.3 }, cm(0.6) - 1.75, 3.5, P, 2), { tone: 'hi' }), { ex, ordem: 43 });
+  peca('alavanca_filtro', S(k.slabOf({ x: cm(-6) - 1.75, y: yF - 1, w: 3.5, d: cm(2.2) + 1, r: 0.3 }, cm(0.6) - 1.75, 3.5, P, 2), { tone: 'hi' }), { ex: EXP.frenteAlavanca, ordem: 43 });
 }
 
 /* ============================================================ tampo (por último: cobre tudo quando fechado) */
@@ -307,7 +308,12 @@ const yF = D / 2;
   const incl = [[YTOPO, H], [yF, YQUEBRA], [yF - 0.6, YQUEBRA - E], [YTOPO - 0.6, H - E]];
   let t = S(k.slabOf(planoTopo, H - E, E, P, 2, 0.6), { tone: 'hi' }) + S(prismaX(incl, -W / 2, W / 2), { tone: 'hi' });
   t += L(k.planOutline(k.insetPlan(planoTopo, 5), H, P, 2), { tone: 'faint' });
-  peca('tampo', t, { generico: true, decorativo: true, ex, ordem: 50 });
+  // janela graduada do λ (9 × 2,8 cm; graduação de 5 nm: esquema): faz parte do tampo e some com ele
+  const jan = { x: cm(12.5) - cm(4.5), y: cm(2.2) - cm(1.4), w: cm(9), d: cm(2.8), r: 1 };
+  t += S(k.slabOf(jan, H, 0.8, P, 2), { tone: 'lo', crease: 'none' });
+  const tk = k.topTicks(jan.x + 4, jan.x + jan.w - 4, 3, 5, jan.y + 4, H + 0.8, [3, 5.5], P, 'x');
+  t += L(tk.minor + tk.major, { tone: 'mid' });
+  peca('tampo', t, { generico: true, decorativo: true, some: true, ex, ordem: 50 });
 
   // compartimento da amostra: colar (r 2,4–2,6 cm) + tampa articulada (r 2,5 cm) sobre a cubeta
   const [cx, cy] = CUB;
@@ -315,7 +321,7 @@ const yF = D / 2;
   comp += S(k.cylinder(cx, cy, cm(2.5), H + cm(0.9), cm(1.1), P, 36, 0.6), { tone: 'hi' });
   comp += L(k.ring(cx, cy, cm(1.4), H + cm(2), P, 28), { tone: 'faint' });
   comp += S(k.cylinder(cx, cy - cm(2.4), 2.2, H, cm(0.9), P, 12), { tone: 'lo' }); // dobradiça
-  peca('tampa_compartimento', comp, { ex, ordem: 51 });
+  peca('tampa_compartimento', comp, { ex: EXP.colar, ordem: 51 });
 
   // botão do comprimento de onda (r 2,1 cm) + janela graduada de 9 × 2,8 cm (graduação de 5 nm: esquema)
   const [bx, by] = LAMBDA;
@@ -327,16 +333,12 @@ const yF = D / 2;
     const ang = ((-150 + (300 * i) / (NF - 1) - 90) * Math.PI) / 180;
     return L(k.segment([bx + Math.cos(ang) * r * 0.25, by + Math.sin(ang) * r * 0.25, H + cm(1.2) + 1], [bx + Math.cos(ang) * r * 0.85, by + Math.sin(ang) * r * 0.85, H + cm(1.2) + 1], P), { tone: 'lit' });
   }) + `</g>`;
-  const jan = { x: cm(12.5) - cm(4.5), y: cm(2.2) - cm(1.4), w: cm(9), d: cm(2.8), r: 1 };
-  b += S(k.slabOf(jan, H, 0.8, P, 2), { tone: 'lo', crease: 'none' });
-  const tk = k.topTicks(jan.x + 4, jan.x + jan.w - 4, 3, 5, jan.y + 4, H + 0.8, [3, 5.5], P, 'x');
-  b += L(tk.minor + tk.major, { tone: 'mid' });
-  peca('botao_lambda', b, { ex, ordem: 52 });
+  peca('botao_lambda', b, { ex: EXP.botaoLambda, ordem: 52 });
 
   // mostrador (display do 20D+, 13 × 5,1 cm) e 4 teclas de modo sobre o painel inclinado
   let m = S(sobreInclinado(cm(-6), cm(13), dIncl.len / 2 + cm(0.6), cm(5.1), 1.2), { tone: 'lo', crease: 'none' });
   for (let i = 0; i < 4; i++) m += S(sobreInclinado(cm(5 + i * 3), cm(2.2), dIncl.len / 2 + cm(1.2), cm(1.4), 1.4), { tone: 'mid' });
-  peca('medidor', m, { ex, decorativo: true, ordem: 53 });
+  peca('medidor', m, { ex, decorativo: true, some: true, ordem: 53 });
 }
 
 /* ============================================================ feixe e fio (por cima das peças ópticas) */
