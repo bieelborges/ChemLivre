@@ -1,0 +1,685 @@
+---
+// EspectrofotometroPorDentro.astro — a figura "por dentro" do espectrofotômetro (Fase 4.2, registro B).
+//
+// Para que serve: mostra o aparelho em corte, desenhado em SVG isométrico (gerado por
+// ferramentas/gerar-espectrofotometro.mjs). Cada peça do desenho tem um `data-id` igual ao `id` do arquivo
+// src/data/equipamentos/espectrofotometro.json: o NOME, a FUNÇÃO e a FONTE que o aluno lê vêm de lá,
+// nunca do desenho. Se a peça não tem fonte, ela não aparece no desenho como fato.
+//
+// Como o aluno usa (tudo dentro do quadro):
+//  1. fechado: clicar (ou o botão "Desmontar", ou Enter) desmonta: tampo sobe, painel avança, parede sai, cubeta se ergue;
+//  2. desmontado: clicar numa peça AMPLIA a peça e abre a LEGENDA no próprio quadro (nome, função, fonte);
+//  3. a legenda pode ser ARRASTADA (ou movida com as setas, quando o cabeçalho dela está em foco) e tem ‹ › para
+//     passar à peça vizinha e ✕ para voltar; clicar no fundo ou Esc também volta à vista geral.
+//  4. CONTROLE: o botão de λ (controle deslizante de 5 em 5 nm, ou arrastando o botão do tampo) gira o botão, o came e a rede e
+//     recorta o leque de cores na fenda de saída (banda de 20 nm). O ângulo da rede é ilustrativo (sem fonte para o real).
+//  5. A legenda de cada peça diz em que ETAPA do caminho da luz ela está (de onde a luz vem e para onde segue) e traz as
+//     discussões do JSON (`discussao`): por que tungstênio e as outras fontes (lâmpada), as três leituras (fotocélula) e como o
+//     sinal vira número e gráfico (amplificador). Tudo com fonte e página.
+//  Só as peças que importam à teoria e ao experimento têm legenda; carcaça, tampo, chassi, painel, visor e cabo são só estrutura.
+// Teclado: Enter desmonta/monta; setas ‹ › escolhem a peça seguinte/anterior; Esc volta. A lista completa das peças
+// fica recolhida ("Lista de peças") para leitores de tela e para quem prefere escolher por nome.
+import figuraSvg from '../ilustracoes/espectrofotometro-por-dentro.svg?raw';
+import '../ilustracoes/iso-kit.css';
+import dados from '../../data/equipamentos/espectrofotometro.json';
+
+// Peças que o desenho tem só como estrutura (sem função didática): não têm legenda nem clique.
+// O feixe de luz é o único "genérico" que fica, porque é o caminho óptico, o centro da teoria.
+const FEIXE = {
+  nome: 'Feixe de luz',
+  funcao: 'O caminho da luz, na ordem do diagrama do Skoog (Fig. 13-17b): lâmpada, condensadora, fenda de entrada, objetiva, rede, de volta pela objetiva, fenda de saída, controle de luz, cubeta, bloqueador, filtro e fotocélula. Depois da rede as cores se separam; só a faixa escolhida passa pela fenda de saída.',
+};
+
+type Secao = { titulo: string; texto: string; passos?: string[]; fontes: string[] };
+const mapa: Record<string, { nome: string; funcao: string; fontes: string[]; base: string; discussao: Secao[] }> = {};
+const DECORATIVAS = new Set(['medidor']); // tem dado no JSON, mas o visor não é clicável (decisão do Gabriel, 27/11/2026)
+for (const p of dados.pecas) {
+  if (!DECORATIVAS.has(p.id)) mapa[p.id] = { nome: p.nome, funcao: p.funcao, fontes: p.fontes, base: p.base, discussao: (p as { discussao?: Secao[] }).discussao ?? [] };
+}
+for (const c of dados.controles_externos) {
+  mapa[c.id] = { nome: c.nome, funcao: c.funcao, fontes: c.fontes, base: c.base, discussao: [] };
+}
+mapa.feixe = { ...FEIXE, fontes: ['Skoog Fig. 13-17b, p. 294'], base: 'texto', discussao: [] };
+
+// Ordem de navegação (‹ › e setas): caminho da luz, depois controles externos, depois o feixe.
+const ordem = [
+  ...dados.pecas.map((p) => p.id).filter((id) => !DECORATIVAS.has(id)),
+  ...dados.controles_externos.map((c) => c.id),
+  'feixe',
+];
+const grade = dados.grade_lambda;
+// Caminho da LUZ (as 11 primeiras do diagrama do Skoog); o que vem depois (amplificador, medidor) é o caminho do SINAL.
+const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('amplificador'));
+---
+
+<section class="por-dentro" data-por-dentro data-pecas={JSON.stringify(mapa)} data-ordem={JSON.stringify(ordem)} data-luz={JSON.stringify(caminhoLuz)} data-grade={JSON.stringify(grade)} aria-labelledby="t-por-dentro">
+  <div class="cabeca">
+    <div>
+      <h2 id="t-por-dentro">Espectrofotômetro de feixe único, por dentro</h2>
+      <p class="sub">Modelo didático genérico, com a ordem óptica do Spectronic 20 (Skoog, Fig. 13-17b).</p>
+    </div>
+    <button class="botao botao-principal" type="button" data-alternar aria-pressed="false">Desmontar</button>
+  </div>
+
+  <div class="controles" role="group" aria-label="Controles do aparelho">
+    <label class="ctl">
+      <span class="ctl-nome">Comprimento de onda (λ): <output data-lambda-saida>595 nm</output></span>
+      <input type="range" data-lambda min={grade.min_nm} max={grade.max_nm} step={grade.passo_nm} value="595" aria-label="Comprimento de onda em nanômetros" />
+    </label>
+  </div>
+
+  <div class="quadro" data-quadro>
+    <div class="cantos" aria-hidden="true">
+      <span class="canto c-fig">Fig 1</span>
+      <span class="canto c-titulo">Feixe único · 340–950 nm</span>
+      <span class="canto c-dica" data-dica>clique para desmontar</span>
+      <span class="canto c-leitura" data-leitura>espectrofotômetro em corte</span>
+    </div>
+    <div
+      class="palco"
+      data-palco
+      tabindex="0"
+      role="group"
+      aria-label="Figura do espectrofotômetro em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      set:html={figuraSvg}
+    />
+
+    <!-- legenda da peça: fica DENTRO do quadro, pode ser arrastada -->
+    <aside class="legenda-peca" data-card hidden aria-live="polite" aria-label="Legenda da peça">
+      <div class="card-topo" data-alca tabindex="0" role="button" aria-label="Mover a legenda: arraste ou use as setas do teclado">
+        <span class="alca" aria-hidden="true">⠿</span>
+        <span class="card-grupo" data-l-grupo></span>
+      </div>
+      <h3 data-l-nome></h3>
+      <p data-l-funcao></p>
+      <p class="card-caminho" data-l-caminho hidden></p>
+      <p class="card-extra" data-l-extra hidden></p>
+      <div class="card-mais" data-l-mais></div>
+      <p class="card-fonte" data-l-fonte></p>
+      <div class="card-nav">
+        <button type="button" data-anterior aria-label="Peça anterior">‹</button>
+        <span class="card-pos" data-pos></span>
+        <button type="button" data-seguinte aria-label="Próxima peça">›</button>
+        <button type="button" data-fechar class="card-fechar">Ver tudo</button>
+      </div>
+    </aside>
+  </div>
+
+  <details class="lista-ac">
+    <summary>Lista de peças (para escolher por nome)</summary>
+    <ol class="lista">
+      {ordem.map((id) => (
+        <li><button type="button" data-peca={id}>{mapa[id].nome}</button></li>
+      ))}
+    </ol>
+  </details>
+
+  <p class="legenda avisos">
+    <strong>Aproximado:</strong> a ordem das peças é a do diagrama do livro; as distâncias entre elas não são publicadas, então as
+    posições no desenho são aproximadas. As ranhuras da rede estão só indicadas (a densidade do Spectronic 20 não tem fonte).
+    O desenho segue o Spectronic 20 original, com fotocélula a vácuo; o 20+ tem detector de estado sólido (Skoog, p. 293).
+    O mostrador desenhado é o digital do 20D+, como na bancada 3D; o 20+ tem medidor analógico.
+    As aberturas das fendas estão exageradas para a banda de 20 nm ficar visível. A rotação da rede é ilustrativa. Ao desmontar, o tampo, o painel frontal e a parede direita saem para mostrar o interior.
+  </p>
+</section>
+
+<script>
+  // Interação da figura. Sem biblioteca: só eventos, CSS e a animação do viewBox (a rolagem com GSAP vem na Fase 4.3).
+  import { corDoComprimentoDeOnda, hex } from '../../lab/modelos/cor';
+
+  type Info = { nome: string; funcao: string; fontes: string[]; base: string; discussao: Secao[] };
+  type Secao = { titulo: string; texto: string; passos?: string[]; fontes: string[] };
+  const BASE: Record<string, string> = {
+    texto: 'descrito no livro ou manual',
+    figura: 'aparece só no diagrama do livro',
+    manual: 'descrito no manual do fabricante',
+  };
+  const RAZAO = 680 / 560; // proporção do desenho (largura / altura)
+
+  for (const raiz of document.querySelectorAll<HTMLElement>('[data-por-dentro]')) {
+    const info: Record<string, Info> = JSON.parse(raiz.dataset.pecas ?? '{}');
+    const ordem: string[] = JSON.parse(raiz.dataset.ordem ?? '[]');
+    const caminhoLuz: string[] = JSON.parse(raiz.dataset.luz ?? '[]');
+    const grade = JSON.parse(raiz.dataset.grade ?? '{}');
+    const quadro = raiz.querySelector<HTMLElement>('[data-quadro]')!;
+    const palco = raiz.querySelector<HTMLElement>('[data-palco]')!;
+    const svg = palco.querySelector<SVGSVGElement>('svg')!;
+    const geo = JSON.parse(svg.dataset.geo!);
+    const leitura = raiz.querySelector<HTMLElement>('[data-leitura]')!;
+    const dica = raiz.querySelector<HTMLElement>('[data-dica]')!;
+    const botao = raiz.querySelector<HTMLButtonElement>('[data-alternar]')!;
+    const card = raiz.querySelector<HTMLElement>('[data-card]')!;
+    const alca = raiz.querySelector<HTMLElement>('[data-alca]')!;
+    const q = (s: string) => card.querySelector<HTMLElement>(s)!;
+    const campoLambda = raiz.querySelector<HTMLInputElement>('[data-lambda]')!;
+    const saidaLambda = raiz.querySelector<HTMLOutputElement>('[data-lambda-saida]')!;
+    const grupos = [...palco.querySelectorAll<SVGGElement>('.cl-part')];
+    const parado = matchMedia('(prefers-reduced-motion: reduce)');
+    const nums = (t: string) => t.trim().split(/\s+/).map(Number);
+    const vbFechado = nums(svg.dataset.vbFechado!);
+    const vbAberto = nums(svg.dataset.vbAberto!);
+    let aberto = false;
+    let atual: string | null = null; // peça ampliada
+    let quadroAnim = 0;
+    let desloc = { x: 0, y: 0 }; // quanto o usuário arrastou a legenda
+    let lam = 595; // comprimento de onda (nm); 595 é onde o [Co(acac)₃] tem a banda d–d (co-acac3.json)
+
+    // ---------- o aparelho: λ → botão, came, rede e feixe ----------
+    const visivel = (nm: number) => nm >= 380 && nm <= 780; // a cor na tela só faz sentido no visível
+    const textoPadrao = () => `λ = ${lam} nm`;
+
+    const { sinA, cosA, sinE, cosE } = (() => {
+      const a = (geo.P.azimuth * Math.PI) / 180, e = (geo.P.elevation * Math.PI) / 180;
+      return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e) };
+    })();
+    const kP = geo.P.scale * Math.sqrt(1.6);
+    const proj = ([x, y, z]: number[]) => [geo.P.origin[0] + (x * sinA - y * cosA) * kP, geo.P.origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * kP];
+    const caminho = (pts: number[][]) => 'M' + pts.map((p) => proj(p).map((v) => v.toFixed(2)).join(' ')).join('L');
+    const noZ = (p: number[]) => [p[0], p[1], geo.z];
+    const linha = (pts: number[][], estilo: string, extra = '') => `<path class="iso-line" d="${caminho(pts)}" style="${estilo}" ${extra}/>`;
+    const ponto = (p: number[], cor: string) => { const [x, y] = proj(p); return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="0.55" style="fill:${cor};stroke:none"/>`; };
+    const feixe = grupos.find((g) => g.dataset.id === 'feixe')!;
+
+    // o leque depois da lente objetiva: cada cor vai a um ponto do plano da fenda; só a do λ escolhido (±10 nm) passa
+    const desenharFeixe = () => {
+      const luz = 1;
+      const vis = visivel(lam);
+      const corLam = vis ? hex(corDoComprimentoDeOnda(lam)) : 'var(--anatomy-mid)';
+      const neutro = 'stroke:var(--anatomy-mid)';
+      const objV = noZ(geo.objVolta), fs = noZ(geo.fsai);
+      let s = '';
+      // luz que entra (da fonte até a rede) e volta à objetiva: sem cor própria (policromática, ou invisível no UV)
+      const entrada = [geo.lamp, geo.cond, geo.fend, geo.objIda, geo.rede].map(noZ);
+      s += linha(entrada, `${neutro};opacity:0.9`, 'data-flow');
+      s += linha([noZ(geo.rede), objV], `${neutro};opacity:0.9`, 'data-flow');
+      // leque: outras cores caem nas lâminas da fenda (param); a faixa ±10 nm passa
+      for (const d of [-40, -20, 20, 40]) {
+        const nm = lam + d;
+        if (nm < grade.min_nm - 60 || nm > grade.max_nm + 60) continue;
+        const cor = visivel(nm) ? hex(corDoComprimentoDeOnda(nm)) : 'var(--anatomy-lo)';
+        const fim = [geo.fsai[0] - 1.2, geo.fsai[1] + d * geo.kk, geo.z];
+        s += linha([objV, fim], `stroke:${cor};opacity:${0.55 * luz + 0.1};stroke-width:0.9`, 'data-dotted');
+        s += ponto(fim, cor);
+      }
+      for (const d of [-10, 10]) {
+        const nm = lam + d;
+        const cor = visivel(nm) ? hex(corDoComprimentoDeOnda(nm)) : 'var(--anatomy-mid)';
+        s += linha([objV, [fs[0], fs[1] + d * geo.kk, geo.z]], `stroke:${cor};opacity:${0.8 * luz};stroke-width:0.8`);
+      }
+      // o feixe escolhido atravessa a fenda, a cubeta e chega à fotocélula
+      const saida = [objV, fs, geo.cluz, geo.cub, geo.bloq, geo.filt, geo.foto].map((p, i) => (i === 0 ? p : noZ(p)));
+      s += linha(saida, `stroke:${corLam};opacity:${luz};stroke-width:1.5`, vis ? 'data-flow' : 'data-dashed');
+      s += ponto(fs, corLam) + ponto(noZ(geo.foto), corLam);
+      feixe.innerHTML = s;
+    };
+
+    const mostrarQuadro = (nome: string, i: number) => {
+      for (const g of palco.querySelectorAll<SVGGElement>(`[data-frames="${nome}"] > [data-frame]`)) g.style.display = Number(g.dataset.frame) === i ? '' : 'none';
+    };
+    const definirLambda = (nm: number, origem?: 'campo') => {
+      lam = Math.min(grade.max_nm, Math.max(grade.min_nm, Math.round(nm / grade.passo_nm) * grade.passo_nm));
+      const i = Math.round(((lam - grade.min_nm) / (grade.max_nm - grade.min_nm)) * (geo.nf - 1));
+      for (const nome of ['rede', 'came', 'botao']) mostrarQuadro(nome, i);
+      saidaLambda.textContent = `${lam} nm`;
+      if (origem !== 'campo') campoLambda.value = String(lam);
+      campoLambda.setAttribute('aria-valuetext', `${lam} nanômetros`);
+      desenharFeixe();
+      if (atual) { preencher(atual); } else leitura.textContent = textoPadrao();
+    };
+    campoLambda.addEventListener('input', () => definirLambda(Number(campoLambda.value), 'campo'));
+
+    // texto que depende do estado atual (λ e fonte), somado à legenda da peça
+    const extra = (id: string): string => {
+      const alcance = `${lam - grade.largura_de_banda_nm / 2} a ${lam + grade.largura_de_banda_nm / 2} nm`;
+      switch (id) {
+        case 'botao_lambda': case 'came_lambda':
+          return `Agora: λ = ${lam} nm. A janela do aparelho tem graduação de ${grade.passo_nm} em ${grade.passo_nm} nm. Gire o botão arrastando-o, ou use o controle de λ acima da figura.`;
+        case 'rede':
+          return `Com λ = ${lam} nm a rede está desenhada numa inclinação ilustrativa: a densidade de ranhuras do Spectronic 20 não tem fonte, então o ângulo real não é calculado.`;
+        case 'fenda_saida':
+          return `Com λ = ${lam} nm passa a faixa de ${alcance} (banda de ${grade.largura_de_banda_nm} nm). As outras cores batem nas lâminas e param. A abertura está exagerada no desenho.`;
+        case 'filtro': case 'alavanca_filtro':
+          return `Para λ = ${lam} nm, a alavanca fica na posição ${lam < grade.filtro_troca_nm ? '340–599' : '600–950'} nm.`;
+        case 'cubeta':
+          return lam < 350 ? 'Abaixo de ≈350 nm a cubeta precisa ser de quartzo ou sílica fundida (Skoog p. 288): o vidro absorve o ultravioleta.' : '';
+        default: return '';
+      }
+    };
+
+    // ---------- enquadramento: anima o viewBox (aproxima ao fechar, afasta ao desmontar, amplia a peça) ----------
+    const enquadrar = (alvo: number[]) => {
+      cancelAnimationFrame(quadroAnim);
+      const de = nums(svg.getAttribute('viewBox')!);
+      if (parado.matches) { svg.setAttribute('viewBox', alvo.join(' ')); return; }
+      const t0 = performance.now();
+      const passo = (agora: number) => {
+        const t = Math.min((agora - t0) / 700, 1);
+        const e = 1 - Math.pow(1 - t, 3);
+        svg.setAttribute('viewBox', de.map((v, i) => (v + (alvo[i] - v) * e).toFixed(2)).join(' '));
+        if (t < 1) quadroAnim = requestAnimationFrame(passo);
+      };
+      quadroAnim = requestAnimationFrame(passo);
+    };
+
+    // Caixa da peça já na posição "desmontada" e o enquadramento que a deixa de um lado, para a legenda ocupar o outro.
+    const alvoZoom = (id: string): number[] => {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const g of grupos.filter((g) => g.dataset.id === id)) {
+        const b = g.getBBox();
+        const dx = Number(g.dataset.dx), dy = Number(g.dataset.dy);
+        x0 = Math.min(x0, b.x + dx); y0 = Math.min(y0, b.y + dy);
+        x1 = Math.max(x1, b.x + b.width + dx); y1 = Math.max(y1, b.y + b.height + dy);
+      }
+      const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const estreito = quadro.clientWidth < 640;
+      // desktop: peça à esquerda (30 % da largura), legenda à direita; celular: peça em cima, legenda embaixo
+      const [fx, fy, ocupa] = estreito ? [0.5, 0.3, 0.8] : [0.3, 0.5, 0.5];
+      let vbw = Math.max(w / ocupa, (h / (estreito ? 0.5 : 0.7)) * RAZAO, 120);
+      vbw = Math.min(vbw, vbAberto[2]);
+      const vbh = vbw / RAZAO;
+      return [cx - fx * vbw, cy - fy * vbh, vbw, vbh];
+    };
+
+    // ---------- desmontar / montar ----------
+    const aplicarExplosao = () => {
+      for (const g of grupos) g.style.transform = aberto ? `translate(${g.dataset.dx}px, ${g.dataset.dy}px)` : '';
+      botao.textContent = aberto ? 'Montar' : 'Desmontar';
+      botao.setAttribute('aria-pressed', String(aberto));
+      palco.toggleAttribute('data-aberto', aberto);
+    };
+    const dicaAtual = () => {
+      dica.textContent = !aberto ? 'clique para desmontar' : atual ? 'Esc ou clique no fundo para voltar' : 'clique numa peça para ampliar';
+    };
+    const alternar = () => {
+      aberto = !aberto;
+      if (!aberto) fecharCard();
+      aplicarExplosao();
+      enquadrar(aberto ? vbAberto : vbFechado);
+      dicaAtual();
+    };
+
+    // ---------- legenda ----------
+    const marcar = (id: string | null) => {
+      for (const g of grupos) g.toggleAttribute('data-on', g.dataset.id === id);
+      palco.toggleAttribute('data-foco', id !== null);
+    };
+    const posicionar = () => { card.style.transform = `translate(${desloc.x}px, ${desloc.y}px)`; };
+    // mantém a legenda inteira dentro do quadro (e longe dos cantos com texto)
+    const prender = () => {
+      const r = card.getBoundingClientRect(), qr = quadro.getBoundingClientRect();
+      const baseX = r.left - desloc.x, baseY = r.top - desloc.y;
+      const minX = qr.left + 6 - baseX, maxX = qr.right - 6 - r.width - baseX;
+      const minY = qr.top + 6 - baseY, maxY = qr.bottom - 6 - r.height - baseY;
+      desloc.x = Math.min(Math.max(desloc.x, Math.min(minX, maxX)), Math.max(minX, maxX));
+      desloc.y = Math.min(Math.max(desloc.y, Math.min(minY, maxY)), Math.max(minY, maxY));
+      posicionar();
+    };
+    // "etapa n de N" do caminho da luz, de onde a luz vem e para onde segue (a ordem é a do JSON/Skoog)
+    const textoCaminho = (id: string): string => {
+      const i = caminhoLuz.indexOf(id);
+      if (i < 0) return '';
+      const nome = (k: string) => info[k]?.nome ?? '';
+      const antes = i > 0 ? `recebe a luz de: ${nome(caminhoLuz[i - 1])}` : 'é onde a luz nasce';
+      const depois = i < caminhoLuz.length - 1 ? `entrega a: ${nome(caminhoLuz[i + 1])}` : 'a luz acaba aqui e vira sinal elétrico (segue ao amplificador)';
+      return `Caminho da luz, etapa ${i + 1} de ${caminhoLuz.length} · ${antes} · ${depois}`;
+    };
+    function preencher(id: string) {
+      const p = info[id];
+      q('[data-l-grupo]').textContent = BASE[p.base] ?? '';
+      q('[data-l-nome]').textContent = p.nome;
+      q('[data-l-funcao]').textContent = p.funcao;
+      const cam = textoCaminho(id);
+      const camEl = q('[data-l-caminho]');
+      camEl.textContent = cam;
+      camEl.hidden = !cam;
+      const ex = extra(id);
+      const exEl = q('[data-l-extra]');
+      exEl.textContent = ex;
+      exEl.hidden = !ex;
+      // seções de discussão (por que essa fonte, as três leituras, do sinal ao gráfico...), cada uma com a sua fonte
+      const mais = q('[data-l-mais]');
+      mais.replaceChildren();
+      for (const s of p.discussao) {
+        const sec = document.createElement('section');
+        const h = document.createElement('h4'); h.textContent = s.titulo;
+        const x = document.createElement('p'); x.textContent = s.texto;
+        const f = document.createElement('p'); f.className = 'card-fonte'; f.textContent = 'Fonte: ' + s.fontes.join(' · ');
+        sec.append(h, x);
+        if (s.passos) {
+          const ol = document.createElement('ol');
+          for (const passo of s.passos) { const li = document.createElement('li'); li.textContent = passo; ol.append(li); }
+          sec.append(ol);
+        }
+        sec.append(f);
+        mais.append(sec);
+      }
+      q('[data-l-fonte]').textContent = p.fontes.length ? 'Fonte: ' + p.fontes.join(' · ') : '';
+      q('[data-pos]').textContent = `${ordem.indexOf(id) + 1} de ${ordem.length}`;
+      leitura.textContent = p.nome;
+    }
+    function selecionar(id: string) {
+      if (!info[id]) return;
+      if (!aberto) { aberto = true; aplicarExplosao(); }
+      atual = id;
+      preencher(id);
+      marcar(id);
+      card.hidden = false;
+      requestAnimationFrame(prender);
+      enquadrar(alvoZoom(id));
+      dicaAtual();
+    }
+    function fecharCard() {
+      atual = null;
+      card.hidden = true;
+      marcar(null);
+      leitura.textContent = textoPadrao();
+    }
+    const verTudo = () => {
+      fecharCard();
+      enquadrar(aberto ? vbAberto : vbFechado);
+      dicaAtual();
+    };
+    const vizinha = (passo: number) => {
+      const i = atual ? ordem.indexOf(atual) : passo > 0 ? -1 : 0;
+      selecionar(ordem[(i + passo + ordem.length) % ordem.length]);
+    };
+
+    // ---------- girar o botão de λ arrastando (o clique simples continua abrindo a legenda) ----------
+    let giro: { cx: number; cy: number; ang: number; lam: number; mexeu: boolean; id: number } | null = null;
+    let ignorarClique = false;
+    const anguloDe = (e: PointerEvent, cx: number, cy: number) => (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
+    for (const g of grupos.filter((g) => g.dataset.id === 'botao_lambda')) {
+      g.addEventListener('pointerdown', (e) => {
+        const r = g.getBoundingClientRect();
+        giro = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, ang: anguloDe(e, r.left + r.width / 2, r.top + r.height / 2), lam, mexeu: false, id: e.pointerId };
+        g.setPointerCapture(e.pointerId);
+      });
+      g.addEventListener('pointermove', (e) => {
+        if (!giro || e.pointerId !== giro.id) return;
+        let d = anguloDe(e, giro.cx, giro.cy) - giro.ang;
+        if (d > 180) d -= 360;
+        if (d < -180) d += 360;
+        if (!giro.mexeu && Math.abs(d) < 4) return;
+        giro.mexeu = true;
+        definirLambda(giro.lam + d * ((grade.max_nm - grade.min_nm) / 300)); // 300° de giro cobrem 340–950 nm
+      });
+      const soltar = () => { if (giro?.mexeu) ignorarClique = true; giro = null; };
+      g.addEventListener('pointerup', soltar);
+      g.addEventListener('pointercancel', soltar);
+    }
+
+    // ---------- eventos do quadro ----------
+    palco.addEventListener('click', (e) => {
+      if (ignorarClique) { ignorarClique = false; return; }
+      const g = (e.target as Element).closest<SVGGElement>('.cl-part:not([data-decorativo])');
+      if (!aberto) { alternar(); return; }
+      if (g) selecionar(g.dataset.id!);
+      else if (atual) verTudo();
+    });
+    // passar o cursor: só dá um destaque leve (e o nome no canto) enquanto nenhuma peça está ampliada
+    palco.addEventListener('pointerover', (e) => {
+      if (atual) return;
+      const g = (e.target as Element).closest<SVGGElement>('.cl-part:not([data-decorativo])');
+      marcar(g ? g.dataset.id! : null);
+      leitura.textContent = g ? info[g.dataset.id!].nome : textoPadrao();
+    });
+    palco.addEventListener('pointerleave', () => {
+      if (atual) return;
+      marcar(null);
+      leitura.textContent = textoPadrao();
+    });
+    palco.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); atual ? verTudo() : alternar(); return; }
+      if (e.key === 'Escape') { if (atual) verTudo(); return; }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); vizinha(1); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); vizinha(-1); }
+    });
+    botao.addEventListener('click', alternar);
+    q('[data-anterior]').addEventListener('click', () => vizinha(-1));
+    q('[data-seguinte]').addEventListener('click', () => vizinha(1));
+    q('[data-fechar]').addEventListener('click', () => { verTudo(); palco.focus(); });
+    card.addEventListener('keydown', (e) => { if (e.key === 'Escape') { verTudo(); palco.focus(); } });
+    for (const b of raiz.querySelectorAll<HTMLButtonElement>('[data-peca]')) {
+      b.addEventListener('click', () => selecionar(b.dataset.peca!));
+    }
+
+    // ---------- arrastar a legenda (mouse e toque) e mover com as setas (teclado) ----------
+    let arrasto: { px: number; py: number; x: number; y: number } | null = null;
+    alca.addEventListener('pointerdown', (e) => {
+      arrasto = { px: e.clientX, py: e.clientY, x: desloc.x, y: desloc.y };
+      alca.setPointerCapture(e.pointerId);
+      card.dataset.arrastando = '';
+    });
+    alca.addEventListener('pointermove', (e) => {
+      if (!arrasto) return;
+      desloc = { x: arrasto.x + e.clientX - arrasto.px, y: arrasto.y + e.clientY - arrasto.py };
+      prender();
+    });
+    const soltarCard = () => { arrasto = null; delete card.dataset.arrastando; };
+    alca.addEventListener('pointerup', soltarCard);
+    alca.addEventListener('pointercancel', soltarCard);
+    alca.addEventListener('keydown', (e) => {
+      const passo = e.shiftKey ? 48 : 16;
+      const mov: Record<string, [number, number]> = { ArrowLeft: [-passo, 0], ArrowRight: [passo, 0], ArrowUp: [0, -passo], ArrowDown: [0, passo] };
+      if (!mov[e.key]) return;
+      e.preventDefault(); e.stopPropagation();
+      desloc = { x: desloc.x + mov[e.key][0], y: desloc.y + mov[e.key][1] };
+      prender();
+    });
+    addEventListener('resize', () => { if (!card.hidden) { prender(); if (atual) enquadrar(alvoZoom(atual)); } });
+
+    // estado inicial: λ = 595 nm, tungstênio
+    definirLambda(lam);
+  }
+</script>
+
+<style is:global>
+  /* ---- as cores do kit da figura viram os tokens do site (claro, escuro e botão manual) ---- */
+  .por-dentro {
+    --anatomy-paper: var(--superficie);
+    --anatomy-card: var(--superficie);
+    --anatomy-text: var(--texto-secundario);
+    --anatomy-muted: var(--texto-secundario);
+    --anatomy-mono: var(--fonte-mono);
+    --anatomy-weight: 0.6px;
+    --anatomy-lit: var(--destaque);
+    --anatomy-blue: var(--destaque);
+    --anatomy-red: var(--coordenacao);
+    --anatomy-green: var(--acidos);
+    --anatomy-face: #ffffff;
+    --anatomy-top: #ffffff;
+    --anatomy-shade-0: #dcdfe5;
+    --anatomy-shade-1: #e5e8ed;
+    --anatomy-shade-2: #edeff3;
+    --anatomy-shade-3: #f4f5f8;
+    --anatomy-lit-top: #ffffff;
+    --anatomy-lit-shade: #e8f0fc;
+    --anatomy-hi: #0e1116;
+    --anatomy-mid: #6b7383;
+    --anatomy-lo: #a9afba;
+    --anatomy-faint: #d3d7de;
+    --anatomy-dot: #2b313b;
+    --anatomy-halo: #8a8a80;
+    --anatomy-halo-opacity: 0.32;
+    --cl-solucao: #17704a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema='claro']) .por-dentro {
+      --anatomy-face: #1d232c;
+      --anatomy-top: #202733;
+      --anatomy-shade-0: #11151b;
+      --anatomy-shade-1: #141920;
+      --anatomy-shade-2: #171c24;
+      --anatomy-shade-3: #1b212a;
+      --anatomy-lit-top: #22314a;
+      --anatomy-lit-shade: #1a2638;
+      --anatomy-hi: #d5dae2;
+      --anatomy-mid: #7a8494;
+      --anatomy-lo: #4a5260;
+      --anatomy-faint: #2a303a;
+      --anatomy-dot: #d5dae2;
+      --anatomy-halo: #050505;
+      --anatomy-halo-opacity: 0.9;
+      --cl-solucao: #6fd3a3;
+    }
+  }
+  :root[data-tema='escuro'] .por-dentro {
+    --anatomy-face: #1d232c;
+    --anatomy-top: #202733;
+    --anatomy-shade-0: #11151b;
+    --anatomy-shade-1: #141920;
+    --anatomy-shade-2: #171c24;
+    --anatomy-shade-3: #1b212a;
+    --anatomy-lit-top: #22314a;
+    --anatomy-lit-shade: #1a2638;
+    --anatomy-hi: #d5dae2;
+    --anatomy-mid: #7a8494;
+    --anatomy-lo: #4a5260;
+    --anatomy-faint: #2a303a;
+    --anatomy-dot: #d5dae2;
+    --anatomy-halo: #050505;
+    --anatomy-halo-opacity: 0.9;
+    --cl-solucao: #6fd3a3;
+  }
+
+  .por-dentro .cl-solucao { fill: var(--cl-solucao); fill-opacity: 0.55; stroke: none; }
+  .por-dentro .cl-part { transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s; }
+  .por-dentro [data-palco][data-aberto] .cl-part { cursor: pointer; }
+  .por-dentro .cl-part[data-decorativo] { pointer-events: none; }
+  .por-dentro .cl-part[data-id='botao_lambda'] { cursor: grab; touch-action: none; }
+  .por-dentro [data-palco][data-foco] .cl-part:not([data-on]) { opacity: 0.28; }
+  .por-dentro .cl-part[data-on] .iso-edge,
+  .por-dentro .cl-part[data-on] .iso-line { stroke: var(--destaque); }
+  @media (prefers-reduced-motion: reduce) {
+    .por-dentro .cl-part { transition: opacity 0.01s; }
+  }
+</style>
+
+<style>
+  .por-dentro { display: grid; gap: var(--espaco-3); width: 100%; }
+  .cabeca { display: flex; flex-wrap: wrap; gap: var(--espaco-3); align-items: flex-end; justify-content: space-between; }
+  .cabeca h2 { margin: 0; }
+  .sub { margin: var(--espaco-1) 0 0; color: var(--texto-secundario); }
+  .quadro {
+    position: relative;
+    padding: 52px var(--espaco-3);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    overflow: hidden;
+  }
+  .cantos { position: absolute; inset: 18px 20px; pointer-events: none; z-index: 1; }
+  .canto {
+    position: absolute;
+    font-family: var(--fonte-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--texto-secundario);
+    white-space: nowrap;
+  }
+  .c-fig { top: 0; left: 0; }
+  .c-titulo { top: 0; right: 0; text-transform: uppercase; }
+  .c-dica { bottom: 0; left: 0; text-transform: uppercase; }
+  .c-leitura { bottom: 0; right: 0; max-width: 50%; overflow: hidden; text-overflow: ellipsis; }
+  .palco { cursor: pointer; outline: none; border-radius: var(--raio-sm); max-width: 760px; margin-inline: auto; }
+  .palco:focus-visible { box-shadow: 0 0 0 2px var(--destaque); }
+
+  /* legenda da peça, dentro do quadro e arrastável */
+  .legenda-peca {
+    position: absolute;
+    z-index: 2;
+    top: 44px;
+    right: 16px;
+    width: min(330px, 44%);
+    max-height: calc(100% - 88px);
+    overflow: auto;
+    display: grid;
+    gap: var(--espaco-2);
+    padding: 0 var(--espaco-3) var(--espaco-3);
+    background: var(--superficie);
+    border: 1px solid var(--destaque);
+    border-radius: var(--raio-sm);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+  }
+  .legenda-peca[hidden] { display: none; }
+  .legenda-peca[data-arrastando] { box-shadow: 0 12px 36px rgb(0 0 0 / 0.3); }
+  .legenda-peca h3, .legenda-peca p { margin: 0; }
+  .legenda-peca h3 { font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .legenda-peca p { font-size: var(--tamanho-rotulo); line-height: 1.5; color: var(--texto-corpo); }
+  .card-fonte { font-size: var(--tamanho-legenda) !important; color: var(--texto-secundario) !important; }
+  .card-topo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin: 0 calc(-1 * var(--espaco-3));
+    padding: var(--espaco-2) var(--espaco-3);
+    background: var(--destaque-suave);
+    border-radius: var(--raio-sm) var(--raio-sm) 0 0;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    position: sticky;
+    top: 0;
+  }
+  .legenda-peca[data-arrastando] .card-topo { cursor: grabbing; }
+  .card-topo:focus-visible { outline: 2px solid var(--destaque); outline-offset: -2px; }
+  .alca { color: var(--destaque-texto); }
+  .card-grupo { font-size: var(--tamanho-legenda); font-weight: 600; color: var(--destaque-texto); }
+  .card-nav { display: flex; align-items: center; gap: var(--espaco-2); }
+  .card-nav button {
+    min-width: 44px;
+    min-height: 44px;
+    font: inherit;
+    color: var(--texto);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pilula);
+    cursor: pointer;
+  }
+  .card-nav button:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .card-nav .card-fechar { margin-left: auto; padding: 0 var(--espaco-3); font-size: var(--tamanho-rotulo); }
+  .card-pos { font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+
+  .controles { display: flex; flex-wrap: wrap; gap: var(--espaco-3) var(--espaco-4); align-items: end; }
+  .ctl { display: grid; gap: var(--espaco-1); min-width: 220px; flex: 1 1 260px; }
+  .ctl-nome { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .ctl-nome output { color: var(--texto); font-family: var(--fonte-mono); font-weight: 600; }
+  .ctl input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--destaque); }
+  .ctl select { min-height: 44px; padding: 0 var(--espaco-3); font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-sm); }
+  .ctl-aviso { flex: 1 1 100%; margin: 0; padding: var(--espaco-2) var(--espaco-3); background: var(--aviso-suave); border-radius: var(--raio-sm); color: var(--texto-corpo); }
+  .ctl-aviso[hidden] { display: none; }
+  .card-extra { padding: var(--espaco-2); background: var(--destaque-suave); border-radius: var(--raio-sm); }
+  .card-caminho { font-family: var(--fonte-mono); font-size: var(--tamanho-legenda) !important; color: var(--destaque-texto) !important; }
+  .card-caminho[hidden] { display: none; }
+  .card-mais { display: grid; gap: var(--espaco-2); }
+  .card-mais :global(section) { display: grid; gap: var(--espaco-1); padding-top: var(--espaco-2); border-top: 1px solid var(--borda); }
+  .card-mais :global(h4) { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto); }
+  .card-mais :global(p) { margin: 0; font-size: var(--tamanho-rotulo); line-height: 1.5; color: var(--texto-corpo); }
+  .card-mais :global(p.card-fonte) { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .card-mais :global(ol) { margin: 0; padding-left: 1.3em; display: grid; gap: var(--espaco-1); font-size: var(--tamanho-rotulo); line-height: 1.5; color: var(--texto-corpo); }
+  .card-extra[hidden] { display: none; }
+  .lista-ac summary { cursor: pointer; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); min-height: 44px; display: flex; align-items: center; }
+  .lista { list-style: none; margin: var(--espaco-2) 0 0; padding: 0; display: grid; gap: var(--espaco-1); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .lista button {
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+    padding: 0 var(--espaco-3);
+    font: inherit;
+    font-size: var(--tamanho-rotulo);
+    color: var(--texto);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-sm);
+    cursor: pointer;
+  }
+  .lista button:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .avisos { margin: 0; }
+
+  /* celular: a legenda desce para a parte de baixo do quadro e a peça sobe */
+  @media (max-width: 640px) {
+    .quadro { padding: 48px var(--espaco-2) 56px; min-height: 620px; }
+    .c-dica { bottom: 18px; }
+    .legenda-peca { top: auto; bottom: 40px; right: 8px; left: 8px; width: auto; max-height: 46%; }
+  }
+</style>

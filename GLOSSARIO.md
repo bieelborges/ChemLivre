@@ -233,3 +233,15 @@ Uma sequência de fórmulas em que o resultado de uma vira a entrada da próxima
 **Isolar uma grandeza**
 Reescrever a fórmula para que a grandeza procurada fique sozinha de um lado (n·M = m → n = m/M ou M = m/n).
 *Analogia:* girar a bureta para ler o menisco de frente: a informação é a mesma, só muda o ponto de vista.
+
+**Projeção isométrica**
+Desenho de um objeto 3D em que os três eixos aparecem com a mesma escala e ângulos fixos (aqui, elevação de 30°), sem ponto de fuga.
+*Analogia:* a planta de uma maquete vista de cima e de lado ao mesmo tempo: nada encolhe com a distância, então dá para medir no desenho.
+
+**Vista explodida**
+Desenho em que as peças de um aparelho são afastadas ao longo do eixo por onde realmente saem, mantendo a ordem de montagem.
+*Analogia:* abrir uma boneca russa e deixar cada metade ao lado da outra, na ordem.
+
+**Ordem de pintura (painter's order)**
+Regra de desenhar do mais distante para o mais próximo, para que o que está na frente cubra o que está atrás.
+*Analogia:* pintar uma paisagem começando pelo céu e deixando as árvores do primeiro plano por último.

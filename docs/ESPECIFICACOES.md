@@ -61,8 +61,8 @@ fototubos, 340–600 e 600–950 nm, nos modelos 20/20D (Tab. 2-2); o controle 1
 bloqueador e filtro); "espelho colimador" e **duas lâmpadas** (são de um UV-Vis de feixe duplo, Skoog Fig. 13-19);
 "fotodiodo" (sem fonte para este aparelho); KMnO₄ (o ε diverge na literatura; a figura passa a usar o [Co(acac)₃]).
 ❌ **Sem fonte (não entra no desenho como fato):** densidade de ranhuras da rede do Spectronic 20; distâncias internas;
-quantas lentes há no monocromador (o diagrama do Skoog rotula uma "lente objetiva"; **a bancada 3D desenha duas**, a
-conferir em `src/lab/cena/espectrofotometro.ts`); componentes da placa eletrônica.
+quantas lentes há no monocromador (o diagrama do Skoog rotula **uma** "lente objetiva"; **decisão de 27/11/2026: seguir o Skoog**.
+A bancada 3D já desenha uma só, o que estava errado era o comentário do arquivo, corrigido; a luz de ida e a de volta passam por ela); componentes da placa eletrônica.
 ⏳ **Hardware aberto (HardwareX, arXiv):** não foi necessário para este arranjo; fica como complemento (links acima).
 
 ### Vidraria (béquer, balões, condensador, funil de Büchner, kitassato)

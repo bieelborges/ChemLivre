@@ -8,9 +8,9 @@
 //    escala (graduação de 5 nm), 0% T na frente à esquerda, 100% T na frente
 //    à direita, alavanca de filtro na base (User Guide 20+/20D+, pp. 1–3);
 //  • caminho óptico: lâmpada → lente condensadora → fenda de entrada → lente
-//    objetiva → rede (girada pelo came do λ) → lente objetiva → fenda de saída
-//    → controle de luz em V → cubeta → bloqueador → filtro → fotocélula
-//    (Skoog, Fig. 13-17b e 13-18, p. 294).
+//    objetiva → rede (girada pelo came do λ) → fenda de saída (a luz volta pela
+//    MESMA lente objetiva: o Skoog desenha uma só) → controle de luz em V →
+//    cubeta → bloqueador → filtro → fotocélula (Skoog, Fig. 13-17b e 13-18, p. 294).
 // As distâncias INTERNAS não são publicadas: a ordem e o arranjo seguem o
 // diagrama; as posições são aproximadas (a tela avisa).
 // Unidade: cm. Origem no centro da base; +z = frente do aparelho.

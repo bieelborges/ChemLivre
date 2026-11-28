@@ -3,27 +3,56 @@
   "fontes": {
     "skoog": "D. A. Skoog, F. J. Holler, T. A. Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (PDF em referencias/; cap. 7 componentes ópticos, cap. 13 instrumentação)",
     "manual_operador": "Thermo Electron, SPECTRONIC 20 series Operator's Manual (Tab. 1-1, Tab. 2-2, Seção 3). https://www.employees.csbsju.edu/mross/secure/ch336/InstrumentManuals/Spectronic%2020%20Manual.pdf",
-    "guia_usuario": "Thermo Fisher, SPECTRONIC 20+ and 20D+ User Guide, pp. 1–3. https://www.engineering.upenn.edu/~belab/equipment/equipment_links/Spec20_Manual.pdf",
+    "guia_usuario": "Thermo Fisher, SPECTRONIC 20+ and 20D+ User Guide, pp. 1–3. https://www.engineering.upenn.edu/~belab/equipment/equipment_links/Spec20_Manual.pdf O 20+ tem mostrador analógico e o 20D+ tem display digital (LCD), p. 7 do PDF. Numeração impressa reinicia por capítulo: citar seção e página do PDF.",
     "cubeta": "Mettler-Toledo, cubeta padrão de vidro óptico de 10 mm (docs/ESPECIFICACOES.md)"
   },
   "instrumento": {
     "nome": "Espectrofotômetro de feixe único, região visível (modelo didático genérico)",
     "arranjo": "feixe único, rede de difração, faixa 340–950 nm, largura de banda 20 nm, exatidão de λ ±2,5 nm perto de 525 nm",
-    "carcaca_cm": { "largura": 41.3, "altura": 21.6, "profundidade": 34.3 },
+    "carcaca_cm": {
+      "largura": 41.3,
+      "altura": 21.6,
+      "profundidade": 34.3
+    },
     "fonte": "Manual do operador, Tabela 1-1 (arranjo e desempenho); Skoog p. 293 (texto do Spectronic 20)",
     "aviso": "As distâncias internas entre as peças não são publicadas: a ORDEM é a do diagrama do Skoog; as posições no desenho são aproximadas e a página avisa isso."
   },
   "ordem_do_feixe": [
-    "lampada", "lente_condensadora", "fenda_entrada", "lente_objetiva", "rede",
-    "fenda_saida", "controle_luz", "cubeta", "bloqueador", "filtro", "fototubo",
-    "amplificador", "medidor"
+    "lampada",
+    "lente_condensadora",
+    "fenda_entrada",
+    "lente_objetiva",
+    "rede",
+    "fenda_saida",
+    "controle_luz",
+    "cubeta",
+    "bloqueador",
+    "filtro",
+    "fototubo",
+    "amplificador",
+    "medidor"
   ],
   "grupos": [
-    { "id": "fonte", "nome": "Fonte de luz" },
-    { "id": "monocromador", "nome": "Monocromador (fenda de entrada, elemento dispersor, fenda de saída)" },
-    { "id": "amostra", "nome": "Amostra" },
-    { "id": "detector", "nome": "Detector" },
-    { "id": "leitura", "nome": "Processador e leitor" }
+    {
+      "id": "fonte",
+      "nome": "Fonte de luz"
+    },
+    {
+      "id": "monocromador",
+      "nome": "Monocromador (fenda de entrada, elemento dispersor, fenda de saída)"
+    },
+    {
+      "id": "amostra",
+      "nome": "Amostra"
+    },
+    {
+      "id": "detector",
+      "nome": "Detector"
+    },
+    {
+      "id": "leitura",
+      "nome": "Processador e leitor"
+    }
   ],
   "pecas": [
     {
@@ -31,23 +60,63 @@
       "grupo": "fonte",
       "nome": "Lâmpada de filamento de tungstênio",
       "funcao": "Emite luz branca contínua, com energia de corpo negro; no visível é a fonte padrão. O brilho muda muito com a tensão, por isso o aparelho a alimenta com uma fonte estabilizada.",
-      "dados": { "tensao_V": 6.0, "corrente_A": 3.0, "vida_nominal_h": 250, "faixa_util_nm": "350–2500" },
+      "dados": {
+        "tensao_V": 6.0,
+        "corrente_A": 3.0,
+        "vida_nominal_h": 250,
+        "faixa_util_nm": "350–2500"
+      },
       "fontes": [
         "Skoog p. 287 (lâmpada de tungstênio: corpo negro, faixa 350–2500 nm, sensibilidade à tensão)",
         "Skoog p. 293 (Spectronic 20: filamento de tungstênio e fonte estabilizada)",
         "Manual do operador, Seção 3 (6,0 V, 3,00 A, vida nominal 250 h)"
       ],
       "base": "texto",
-      "revisado": false
+      "revisado": false,
+      "discussao": [
+        {
+          "titulo": "Por que tungstênio neste aparelho",
+          "texto": "O Spectronic 20 mede de 340 a 950 nm. A lâmpada de tungstênio dá luz contínua, de corpo negro, com faixa útil de 350 a 2500 nm: cobre quase toda essa faixa e vai além, até o infravermelho próximo.",
+          "fontes": [
+            "Skoog p. 287",
+            "Manual do operador, Tab. 1-1"
+          ]
+        },
+        {
+          "titulo": "E no ultravioleta?",
+          "texto": "Abaixo de ≈350 nm o tungstênio emite pouco. Para o ultravioleta serve a lâmpada de deutério: contínuo de ≈160 a 375 nm, com janela de quartzo, porque o vidro absorve abaixo de ≈350 nm. As duas faixas se complementam: deutério até ≈375 nm, tungstênio a partir de 350 nm.",
+          "fontes": [
+            "Skoog p. 287"
+          ]
+        },
+        {
+          "titulo": "Tungstênio-halogênio",
+          "texto": "Também de filamento, mas com vida mais de duas vezes maior e emissão que se estende ao ultravioleta.",
+          "fontes": [
+            "Skoog p. 288"
+          ]
+        },
+        {
+          "titulo": "Se o UV entra em jogo",
+          "texto": "A cubeta também muda: abaixo de ≈350 nm precisa ser de quartzo ou sílica fundida.",
+          "fontes": [
+            "Skoog p. 288"
+          ]
+        }
+      ]
     },
     {
       "id": "lente_condensadora",
       "grupo": "fonte",
       "nome": "Lente condensadora",
       "funcao": "Junta a luz da lâmpada e a concentra sobre a fenda de entrada.",
-      "fontes": ["Skoog Fig. 13-17b, p. 294 (nome e posição)"],
+      "fontes": [
+        "Skoog Fig. 13-17b, p. 294 (nome e posição)"
+      ],
       "base": "figura",
-      "pendente": ["[PENDENTE_FONTE] texto que descreva a função desta lente no Spectronic 20; hoje a função vem da óptica geral e do diagrama"],
+      "pendente": [
+        "[PENDENTE_FONTE] texto que descreva a função desta lente no Spectronic 20; hoje a função vem da óptica geral e do diagrama"
+      ],
       "revisado": false
     },
     {
@@ -55,7 +124,10 @@
       "grupo": "monocromador",
       "nome": "Fenda de entrada",
       "funcao": "Deixa entrar só um feixe estreito de luz. A imagem dela é projetada sobre a fenda de saída, e a largura das duas define quão estreita é a faixa de λ que sai.",
-      "fontes": ["Skoog p. 158 (imagem da fenda de entrada sobre a de saída; largura de banda)", "Skoog Fig. 13-17b, p. 294"],
+      "fontes": [
+        "Skoog p. 158 (imagem da fenda de entrada sobre a de saída; largura de banda)",
+        "Skoog Fig. 13-17b, p. 294"
+      ],
       "base": "texto",
       "revisado": false
     },
@@ -64,9 +136,14 @@
       "grupo": "monocromador",
       "nome": "Lente objetiva",
       "funcao": "Colima a luz que vem da fenda de entrada, para que chegue paralela à rede (o monocromador usa um colimador, que pode ser espelho ou lente).",
-      "fontes": ["Skoog Fig. 13-17b, p. 294", "Skoog p. 156 (colimador: espelho ou lente)"],
+      "fontes": [
+        "Skoog Fig. 13-17b, p. 294",
+        "Skoog p. 156 (colimador: espelho ou lente)"
+      ],
       "base": "figura",
-      "pendente": ["[PENDENTE_FONTE] quantas lentes há entre a fenda de entrada, a rede e a fenda de saída: o diagrama do Skoog rotula uma 'lente objetiva'; o desenho da bancada 3D usa duas, o que precisa ser conferido"],
+      "pendente": [
+        "[PENDENTE_FONTE] quantas lentes há entre a fenda de entrada, a rede e a fenda de saída: o diagrama do Skoog rotula uma 'lente objetiva'; o desenho da bancada 3D usa duas, o que precisa ser conferido"
+      ],
       "revisado": false
     },
     {
@@ -74,9 +151,14 @@
       "grupo": "monocromador",
       "nome": "Rede de difração (reflexão)",
       "funcao": "É o elemento dispersor: espalha a luz branca em suas cores. Redes de UV-visível têm de 300 a 2000 ranhuras/mm, sendo comuns 1200 a 1440. Girá-la muda qual cor chega à fenda de saída.",
-      "fontes": ["Skoog p. 152 (redes de reflexão e densidade de ranhuras)", "Skoog p. 293 (difração por uma rede simples no Spectronic 20)"],
+      "fontes": [
+        "Skoog p. 152 (redes de reflexão e densidade de ranhuras)",
+        "Skoog p. 293 (difração por uma rede simples no Spectronic 20)"
+      ],
       "base": "texto",
-      "pendente": ["[PENDENTE_FONTE] densidade de ranhuras da rede do Spectronic 20 (não aparece no Skoog nem nos manuais lidos)"],
+      "pendente": [
+        "[PENDENTE_FONTE] densidade de ranhuras da rede do Spectronic 20 (não aparece no Skoog nem nos manuais lidos)"
+      ],
       "revisado": false
     },
     {
@@ -84,7 +166,10 @@
       "grupo": "monocromador",
       "nome": "Came do comprimento de onda",
       "funcao": "Liga o botão de λ ao giro da rede: ao mover o botão, a rede inclina e outra cor passa pela fenda de saída.",
-      "fontes": ["Skoog Fig. 13-17b, p. 294 (came do comprimento de onda)", "Guia do usuário, pp. 1–3 (controle e janela de λ)"],
+      "fontes": [
+        "Skoog Fig. 13-17b, p. 294 (came do comprimento de onda)",
+        "Guia do usuário, pp. 1–3 (controle e janela de λ)"
+      ],
       "base": "figura",
       "revisado": false
     },
@@ -93,8 +178,14 @@
       "grupo": "monocromador",
       "nome": "Fenda de saída",
       "funcao": "Só deixa sair a faixa de λ que cai sobre ela. No Spectronic 20 a largura de banda é de 20 nm: o 'λ' do botão é o centro dessa faixa.",
-      "dados": { "largura_de_banda_nm": 20 },
-      "fontes": ["Skoog p. 158", "Skoog p. 293 e Fig. 13-18, p. 294", "Manual do operador, Tabela 1-1 (largura de banda 20 nm)"],
+      "dados": {
+        "largura_de_banda_nm": 20
+      },
+      "fontes": [
+        "Skoog p. 158",
+        "Skoog p. 293 e Fig. 13-18, p. 294",
+        "Manual do operador, Tabela 1-1 (largura de banda 20 nm)"
+      ],
       "base": "texto",
       "revisado": false
     },
@@ -103,7 +194,10 @@
       "grupo": "monocromador",
       "nome": "Controle de luz (corte em V)",
       "funcao": "Uma peça com corte em V entra mais ou menos no feixe, na saída da fenda. É o que se ajusta no '100% T' para o medidor marcar 100% com o branco.",
-      "fontes": ["Skoog p. 293 e Fig. 13-18, p. 294", "Manual do operador, p. 3 (o controle 100%T/0A move um oclusor óptico que regula a luz que passa pela amostra)"],
+      "fontes": [
+        "Skoog p. 293 e Fig. 13-18, p. 294",
+        "Manual do operador, p. 3 (o controle 100%T/0A move um oclusor óptico que regula a luz que passa pela amostra)"
+      ],
       "base": "texto",
       "revisado": false
     },
@@ -112,8 +206,15 @@
       "grupo": "amostra",
       "nome": "Cubeta com a solução",
       "funcao": "Guarda a amostra com caminho óptico fixo (1 cm). A solução absorve parte da luz; o que passa é a transmitância. Janelas limpas e perpendiculares ao feixe reduzem perdas por reflexão.",
-      "dados": { "caminho_optico_cm": 1.0, "externo_mm": "12,5 × 12,5 × 45", "material_visivel": "vidro de silicato (350–2000 nm); quartzo abaixo de 350 nm" },
-      "fontes": ["Skoog p. 288 (recipientes de amostra, materiais, 1 cm, reflexão)", "Mettler-Toledo, cubeta padrão de 10 mm (docs/ESPECIFICACOES.md)"],
+      "dados": {
+        "caminho_optico_cm": 1.0,
+        "externo_mm": "12,5 × 12,5 × 45",
+        "material_visivel": "vidro de silicato (350–2000 nm); quartzo abaixo de 350 nm"
+      },
+      "fontes": [
+        "Skoog p. 288 (recipientes de amostra, materiais, 1 cm, reflexão)",
+        "Mettler-Toledo, cubeta padrão de 10 mm (docs/ESPECIFICACOES.md)"
+      ],
       "base": "texto",
       "revisado": false
     },
@@ -122,7 +223,9 @@
       "grupo": "amostra",
       "nome": "Bloqueador (obturador)",
       "funcao": "Uma lâmina que cai sozinha entre o feixe e o detector quando a cubeta é retirada. Com a luz cortada, ajusta-se o 0% T.",
-      "fontes": ["Skoog p. 293 e Fig. 13-17b, p. 294"],
+      "fontes": [
+        "Skoog p. 293 e Fig. 13-17b, p. 294"
+      ],
       "base": "texto",
       "revisado": false
     },
@@ -131,9 +234,14 @@
       "grupo": "detector",
       "nome": "Filtro de faixa (alavanca)",
       "funcao": "Há dois filtros, um por faixa de λ (340–599 nm e 600–950 nm); a alavanca escolhe o certo para o λ em uso.",
-      "fontes": ["Guia do usuário, pp. 1–3 e Manual do operador (alavanca de filtro; Tabela 2-2)", "Skoog Fig. 13-17b, p. 294 (posição do filtro, depois da cubeta)"],
+      "fontes": [
+        "Guia do usuário, pp. 1–3 e Manual do operador (alavanca de filtro; Tabela 2-2)",
+        "Skoog Fig. 13-17b, p. 294 (posição do filtro, depois da cubeta)"
+      ],
       "base": "manual",
-      "pendente": ["[PENDENTE_FONTE] por que o filtro fica depois da cubeta no desenho do Skoog; o motivo físico em geral (eliminar ordens superiores da rede) está em Skoog p. 153–154, a conferir antes de afirmar na tela"],
+      "pendente": [
+        "[PENDENTE_FONTE] por que o filtro fica depois da cubeta no desenho do Skoog; o motivo físico em geral (eliminar ordens superiores da rede) está em Skoog p. 153–154, a conferir antes de afirmar na tela"
+      ],
       "revisado": false
     },
     {
@@ -141,43 +249,153 @@
       "grupo": "detector",
       "nome": "Fotocélula (fototubo a vácuo)",
       "funcao": "Transforma a luz que sai da cubeta em uma corrente elétrica. Em um fototubo, cada fóton que atinge o cátodo pode ejetar um elétron; a corrente é proporcional à potência da luz.",
-      "dados": { "faixas_nm": "340–600 e 600–950 (dois fototubos nos modelos 20/20D)" },
+      "dados": {
+        "faixas_nm": "340–600 e 600–950 (dois fototubos nos modelos 20/20D)"
+      },
       "fontes": [
         "Skoog p. 162 (fototubo a vácuo: corrente proporcional à potência radiante)",
         "Skoog p. 293 (célula fotoelétrica no Spectronic 20; o 20+ usa transdutor de estado sólido)",
         "Manual do operador, Tabela 2-2 (fototubos por faixa)"
       ],
       "base": "texto",
-      "pendente": ["Decisão do modelo: o desenho segue o Spectronic 20 original (fototubo); o 20+ tem detector de estado sólido, e a página dirá isso"],
-      "revisado": false
+      "pendente": [
+        "Decisão do modelo: o desenho segue o Spectronic 20 original (fototubo); o 20+ tem detector de estado sólido, e a página dirá isso"
+      ],
+      "revisado": false,
+      "discussao": [
+        {
+          "titulo": "Do detector ao número: as três leituras",
+          "texto": "A medida tem três etapas:",
+          "fontes": [
+            "Skoog p. 291",
+            "Skoog p. 293 (Spectronic 20: bloqueador e controle em V)"
+          ],
+          "passos": [
+            "Com o obturador fechando o feixe, ajusta-se 0 % T.",
+            "Com o branco na cubeta, ajusta-se 100 % T: é o P₀.",
+            "Com a amostra no caminho, lê-se % T. Como o sinal do detector é linear com a potência radiante, essa leitura é a razão P/P₀."
+          ]
+        }
+      ]
     },
     {
       "id": "amplificador",
       "grupo": "leitura",
       "nome": "Amplificador (placa eletrônica)",
       "funcao": "Amplifica o sinal fraco do detector antes de ele chegar ao medidor.",
-      "fontes": ["Skoog p. 293 (o sinal elétrico amplificado alimenta o medidor)"],
+      "fontes": [
+        "Skoog p. 293 (o sinal elétrico amplificado alimenta o medidor)"
+      ],
       "base": "texto",
-      "pendente": ["[PENDENTE_FONTE] componentes da placa (o desenho mostra só um bloco, sem inventar circuito)"],
-      "revisado": false
+      "pendente": [
+        "[PENDENTE_FONTE] componentes da placa (o desenho mostra só um bloco, sem inventar circuito)"
+      ],
+      "revisado": false,
+      "discussao": [
+        {
+          "titulo": "Do sinal ao gráfico, passo a passo",
+          "texto": "Seguindo o caminho depois da luz:",
+          "fontes": [
+            "Skoog p. 162",
+            "Skoog p. 170 (processadores de sinal)",
+            "Skoog p. 291",
+            "Skoog Eq. 13-1 (início do cap. 13, p. 276–277)"
+          ],
+          "passos": [
+            "O detector entrega uma corrente proporcional à potência radiante (P).",
+            "O processador de sinal amplifica essa corrente, pode filtrá-la e até fazer a conversão logarítmica.",
+            "Com 0 % T e 100 % T ajustados, a leitura é a transmitância, T = P/P₀.",
+            "A absorbância vem de A = −log T. Pela lei de Beer, A = ε·b·c: um medidor com escala logarítmica já lê A direto."
+          ]
+        },
+        {
+          "titulo": "Com computador",
+          "texto": "Num espectrofotômetro de arranjo de diodos, as correntes de cada diodo (proporcionais à potência radiante) são amplificadas, digitalizadas e guardadas na memória do computador. Cada diodo corresponde a um comprimento de onda; varrer as saídas em sequência dá o espectro, o gráfico de A contra λ. Medindo A de padrões de concentração conhecida em λ fixo, o gráfico de A contra c é a reta de calibração da lei de Beer.",
+          "fontes": [
+            "Skoog p. 290",
+            "Skoog Eq. 13-1"
+          ]
+        },
+        {
+          "titulo": "No Spectronic 20",
+          "texto": "Não há computador: o resultado é lido no mostrador (analógico no 20+, digital no 20D+) e o gráfico é feito depois, ponto a ponto, como na bancada do laboratório virtual.",
+          "fontes": [
+            "Guia do usuário Spectronic 20+/20D+, p. 7 do PDF"
+          ]
+        }
+      ]
     },
     {
       "id": "medidor",
       "grupo": "leitura",
       "nome": "Medidor (mostrador)",
-      "funcao": "Mostra a leitura numa escala de 5½ polegadas, calibrada em transmitância (% T) e em absorbância. A absorbância é a leitura de T passada para escala logarítmica: A = −log T.",
-      "dados": { "escala_pol": 5.5 },
-      "fontes": ["Skoog p. 293", "Manual do operador, Tabela 1-1 (medidor com escala espelhada de 5½ pol.)"],
+      "funcao": "Mostra a leitura em % T e em absorbância. No Spectronic 20+ é um medidor analógico (escala de 5½ polegadas); no 20D+ é um display digital que mostra o comprimento de onda e a leitura, com quatro indicadores de modo (transmitância, absorbância, concentração e fator). A absorbância é a leitura de T em escala logarítmica: A = −log T.",
+      "dados": {
+        "escala_pol": 5.5
+      },
+      "fontes": [
+        "Skoog p. 293",
+        "Manual do operador, Tabela 1-1 (medidor com escala espelhada de 5½ pol.)",
+        "Guia do usuário Spectronic 20+/20D+, \"Spectrophotometer Basics\" (p. 7 do PDF) e \"Operating features of SPECTRONIC 20D+\" (p. 14 do PDF)"
+      ],
       "base": "texto",
-      "revisado": false
+      "revisado": false,
+      "decisao": "O desenho mostra o display digital do 20D+, como a bancada 3D; o medidor analógico é o do 20+ e do Spectronic 20 original (Skoog p. 293)."
     }
   ],
   "controles_externos": [
-    { "id": "ligar_zero", "nome": "Liga/desliga e 0% T (botão à esquerda)", "fonte": "Guia do usuário, pp. 1–3" },
-    { "id": "botao_lambda", "nome": "Botão de comprimento de onda, com janela de escala", "fonte": "Guia do usuário, pp. 1–3" },
-    { "id": "botao_100", "nome": "Botão de 100% T (à direita)", "fonte": "Guia do usuário, pp. 1–3; Manual do operador, p. 3" },
-    { "id": "alavanca_filtro", "nome": "Alavanca de filtro", "fonte": "Guia do usuário, pp. 1–3" },
-    { "id": "tampa_compartimento", "nome": "Compartimento da amostra com tampa, no tampo", "fonte": "Guia do usuário, pp. 1–3" }
+    {
+      "id": "ligar_zero",
+      "nome": "Liga/desliga e 0% T (botão à esquerda)",
+      "funcao": "Liga e desliga o aparelho. Girado para o ajuste de zero, leva o mostrador a 0 % T quando o compartimento está vazio e a tampa do adaptador está fechada.",
+      "fontes": [
+        "Guia do usuário Spectronic 20+/20D+ (Thermo Fisher, 2007), seção \"Operating features of SPECTRONIC 20+\" (p. 13 do PDF)",
+        "Skoog p. 293 (bloqueador que corta o feixe para o 0 % T)"
+      ],
+      "base": "manual",
+      "revisado": false
+    },
+    {
+      "id": "botao_lambda",
+      "nome": "Botão de comprimento de onda, com janela de escala",
+      "funcao": "Escolhe o comprimento de onda da análise. O valor lido aparece numa janela com escala graduada de 5 em 5 nm, ao lado do botão; a escala indica também qual posição do filtro usar.",
+      "fontes": [
+        "Guia do usuário Spectronic 20+/20D+ (Thermo Fisher, 2007), seção \"Operating features of SPECTRONIC 20+\" (p. 13 do PDF)"
+      ],
+      "base": "manual",
+      "revisado": false
+    },
+    {
+      "id": "botao_100",
+      "nome": "Botão de 100% T (à direita)",
+      "funcao": "Com a cubeta do branco (solução de referência) no compartimento, ajusta o mostrador a 100 % T (0,0 A). Precisa ser refeito sempre que o comprimento de onda muda.",
+      "fontes": [
+        "Guia do usuário Spectronic 20+/20D+ (Thermo Fisher, 2007), seção \"Operating features of SPECTRONIC 20+\" (p. 13 do PDF)",
+        "Manual do operador Spectronic 20, p. 3 (oclusor óptico do controle 100 %T/0A)"
+      ],
+      "base": "manual",
+      "revisado": false
+    },
+    {
+      "id": "alavanca_filtro",
+      "nome": "Alavanca de filtro",
+      "funcao": "Seleciona o filtro da medida: uma posição para 340–599 nm e outra para 600–950 nm. A etiqueta acima da alavanca mostra a posição certa para o comprimento de onda escolhido.",
+      "fontes": [
+        "Guia do usuário Spectronic 20+/20D+ (Thermo Fisher, 2007), \"Operating features\" (p. 13 do PDF) e \"Technique\" (p. 17 do PDF)"
+      ],
+      "base": "manual",
+      "revisado": false
+    },
+    {
+      "id": "tampa_compartimento",
+      "nome": "Compartimento da amostra com tampa, no tampo",
+      "funcao": "Fecha o compartimento da amostra. O adaptador atual aceita tubo de ensaio de ½ pol. ou cubeta quadrada de ½ pol.; a marca do tubo deve ficar alinhada com a marca do adaptador, voltada para a frente.",
+      "fontes": [
+        "Guia do usuário Spectronic 20+/20D+ (Thermo Fisher, 2007), \"Accessories\" (p. 11 do PDF) e \"Technique\" (p. 17 do PDF)"
+      ],
+      "base": "manual",
+      "revisado": false
+    }
   ],
   "extensao_uv": {
     "_leia": "Camada opcional na página: o que muda num UV-Vis de verdade. NÃO faz parte do desenho do Spectronic 20.",
@@ -196,5 +414,13 @@
     "[PENDENTE_FONTE] densidade de ranhuras da rede do Spectronic 20",
     "[PENDENTE_FONTE] função da lente condensadora e da lente objetiva em texto (hoje só no diagrama)",
     "Parafusos, juntas e outros detalhes construtivos: não têm fonte nem função didática; se entrarem no desenho, ficam sem rótulo e marcados como genéricos"
-  ]
+  ],
+  "grade_lambda": {
+    "min_nm": 340,
+    "max_nm": 950,
+    "passo_nm": 5,
+    "largura_de_banda_nm": 20,
+    "filtro_troca_nm": 600,
+    "fonte": "Manual do operador, Tab. 1-1 (340–950 nm; banda de 20 nm); Guia do usuário, \"Operating features\" (graduação de 5 nm; filtro 340–599 e 600–950 nm)"
+  }
 }

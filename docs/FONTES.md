@@ -14,6 +14,8 @@
 | G. M. Shalhoub, *Co(acac)₃: synthesis, reactions, and spectra*, J. Chem. Educ. 1980, 57, 525 | artigo | **salvo** em `referencias/` (acesso CAPES) | confirmação do máximo em 600 nm |
 | H. F. Bauer, W. C. Drinkard, J. Am. Chem. Soc. 1960, 82, 5031 | artigo | **salvo** em `referencias/` | procedimento da bancada 1 |
 | D. A. Skoog, F. J. Holler, T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed., Bookman, 2002 (PDF de 422 p.; página impressa = 2 × página do PDF − 6, esquerda; +1, direita) | livro | **salvo:** `referencias/colegas:externo/Analise Instrumental.pdf` | arranjo, fontes, cubeta, monocromador e detector do espectrofotômetro (Fase 3 e 4): `src/data/equipamentos/espectrofotometro.json` |
+| Anatomy (skill de figuras isométricas), github.com/wheresryan22/anatomy, licença MIT (© 2026 Ryan) | código (kit de desenho) | https://github.com/wheresryan22/anatomy | copiado em `ferramentas/anatomia-kit/` (com o `LICENSE`); gera as figuras "por dentro" (Fase 4). Citar em `/creditos`. |
+| Thermo Fisher, *SPECTRONIC 20+ and 20D+ User Guide* (2007), lido por OCR em 27/11/2026 | manual de aparelho | https://www.engineering.upenn.edu/~belab/equipment/equipment_links/Spec20_Manual.pdf | funções dos controles externos (0 % T, λ, 100 % T, filtro, compartimento) e display analógico (20+) × digital (20D+): `espectrofotometro.json`. Numeração impressa reinicia por capítulo: citar seção + página do PDF. |
 | GSAP (GreenSock), licença "Standard No Charge" (Webflow) | biblioteca de animação | https://gsap.com/standard-license · npm `gsap` | Fase 4 (rolagem). Conferida em 27/11/2026: uso comercial e não comercial liberado **desde que o usuário final não pague** para acessar o produto; só proíbe ferramentas visuais de animação sem código que concorram com o Webflow. Não é MIT: citar em `/creditos`; fixar a versão. |
 | NIST *Computational Chemistry Comparison and Benchmark Database* (CCCBDB), Release 22 | banco de dados | **online e gratuito:** https://cccbdb.nist.gov | `src/data/vsepr.json` (conferência) |
 
@@ -50,3 +52,5 @@ Não fornecem dados ao site; servem de ideia, comparação ou referência a link
 1. Se você tem o arquivo: salve em `referencias/` e registre em `referencias/inventario.csv`.
 2. Se não tem: acrescente uma linha nesta tabela com o link para acessar ou comprar.
 3. No arquivo de dados, cada número leva a fonte com página (livro) ou URL (base online).
+
+> Skoog (lido por OCR em 27/11/2026, páginas impressas): processadores de sinal e conversão logarítmica p. 170; 0 % T / 100 % T / escala logarítmica p. 291; arranjo de diodos com computador e espectro p. 290; A = −log T = ε·b·c, Eq. 13-1, cap. 13 (p. 276–277, **conferir a página exata**).

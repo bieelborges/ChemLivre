@@ -1,10 +1,35 @@
 ---
-// equipamentos.astro — esqueleto de "Equipamentos por dentro" (Fase 4).
-import PaginaEsqueleto from '../components/PaginaEsqueleto.astro';
+// equipamentos.astro — "Equipamentos por dentro" (Fase 4).
+// 4.2: figura isométrica do espectrofotômetro, peça por peça, com o texto vindo de src/data/equipamentos/.
+// 4.3 (próxima): rolagem com GSAP; 4.4: caminho da luz ligado à curva do laboratório.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/caminhos';
+import EspectrofotometroPorDentro from '../components/equipamentos/EspectrofotometroPorDentro.astro';
+
+const descricao =
+  'Como funcionam os instrumentos do laboratório, peça por peça. O primeiro é o espectrofotômetro de feixe único: abra o aparelho e veja o caminho da luz, da lâmpada à fotocélula.';
 ---
 
-<PaginaEsqueleto
-  titulo="Equipamentos por dentro"
-  descricao="Como funcionam os instrumentos do laboratório, peça por peça. O primeiro será o espectrofotômetro UV-Vis, ligado à curva de calibração do laboratório virtual."
-  previsao="Fase 4"
-/>
+<BaseLayout titulo="Equipamentos por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <h1>Equipamentos por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <EspectrofotometroPorDentro />
+    <p class="legenda">
+      Este aparelho é o mesmo da <a href={url('/laboratorio/co-acac3')}>bancada do [Co(acac)₃]</a>, onde você mede a curva de calibração.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-4);
+    padding-block: var(--espaco-5);
+  }
+  .texto {
+    max-width: var(--largura-leitura);
+    font-size: var(--tamanho-h3);
+    line-height: var(--linha-h3);
+  }
+</style>

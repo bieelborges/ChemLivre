@@ -5,6 +5,61 @@
 
 ---
 
+## Fase 4.2 — Figura "por dentro" do espectrofotômetro (27/11/2026)
+
+### O que fizemos
+- **Gerador da figura** (`ferramentas/gerar-espectrofotometro.mjs`): desenha em SVG isométrico (kit Anatomy, MIT) o aparelho
+  de feixe único em corte, com a **ordem do Skoog (Fig. 13-17b)** e as posições da bancada 3D: lâmpada, condensadora,
+  fenda de entrada, objetiva, rede (com came e braço), fenda de saída, controle de luz em V, cubeta com a solução,
+  bloqueador, filtro, fotocélula, placa do amplificador, painel com medidor, botões e alavanca, tampo com o botão de λ.
+  Saída: `src/components/ilustracoes/espectrofotometro-por-dentro.svg` (+ `iso-kit.css`).
+- **Corrigido em relação ao protótipo:** sem espelho colimador, sem duas lâmpadas, sem fotodiodo; cubeta com
+  [Co(acac)₃] em vez de KMnO₄ (o ε do KMnO₄ diverge na literatura).
+- **Componente da página** (`src/components/equipamentos/EspectrofotometroPorDentro.astro`): cada peça do desenho tem
+  `data-id` igual ao `id` do `espectrofotometro.json`; **nome, função e fonte vêm do JSON**, não do desenho. Botão
+  "Desmontar" (tampo sobe, painel avança, cubeta se ergue), leitor da peça, lista de peças (teclado e celular), setas,
+  `prefers-reduced-motion`, claro/escuro pelos tokens do site. Peças sem texto no livro aparecem como "estrutura genérica".
+- A página avisa: posições aproximadas, ranhuras da rede só indicadas, desenho do Spectronic 20 original (fototubo),
+  paredes da frente e da direita removidas.
+
+### O que aprendi (resumo do professor)
+1. **Um desenho que lê os dados**: o SVG só traz o `id`; o texto mora no JSON com fonte. Se a fonte mudar, o desenho não precisa mudar.
+2. **Corte em vez de caixa fechada**: remover as paredes próximas é como abrir um mapa na dobra certa para ver o miolo.
+3. **Medir antes de afirmar**: o que o livro não publica (distâncias, ranhuras) ficou marcado como aproximado, não inventado.
+
+### Decisões do Gabriel (27/11/2026) e o que fizemos
+- **Objetiva: seguir o Skoog** (uma só). A bancada 3D já desenhava uma; só o comentário do arquivo dizia duas (corrigido).
+- **Funções dos controles externos** escritas a partir do guia do Spectronic 20+/20D+ (lido por OCR do PDF), com seção e página;
+  o guia diz que o 20+ tem medidor analógico e o 20D+ display digital. O desenho mostra o **display do 20D+**, como a bancada 3D.
+- **Kit de desenho copiado para o projeto** (`ferramentas/anatomia-kit/`, MIT, com o `LICENSE`) e a figura refeita com as
+  **medidas da bancada 3D**: carcaça com painel inclinado, mostrador e 4 teclas, botões r 1,7 cm, chassi 38 × 18 cm, placa
+  22 × 9 cm, lentes, fendas de 1,1 × 2,6 cm, rede, came, controle em V, adaptador e cubeta de ½ pol. Aparelho fechado de verdade;
+  ao desmontar saem o tampo, o painel frontal e a parede direita.
+
+### Mudança pedida pelo Gabriel depois de ver a página (27/11/2026)
+Em vez de "só desmontar/montar" + lista e leitor embaixo: **desmontado, clicar numa peça amplia (zoom animado) e abre a legenda
+dentro do quadro**, que se **arrasta** (ou se move com as setas no cabeçalho dela), tem ‹ › para trocar de peça e "Ver tudo";
+fundo/Esc voltam. A legenda fica do lado oposto da peça (embaixo no celular, com o quadro mais alto) e foi conferida para
+**não sobrepor** a peça. A lista completa virou um item recolhido ("Lista de peças"), para leitor de tela e escolha por nome.
+
+### Interações pedidas (27/11/2026): λ, rede e fonte de luz
+- **Botão de λ** (controle de 5 em 5 nm, 340–950 nm, ou arrastando o botão do tampo): gira o botão, o came e a **rede** (31 posições
+  desenhadas) e o **leque de cores** depois da objetiva é recortado pela fenda de saída: passa λ ± 10 nm (banda de 20 nm, Manual
+  do operador, Tab. 1-1); as outras cores param nas lâminas. A legenda do filtro diz a posição certa (340–599 ou 600–950 nm).
+  **O ângulo da rede é ILUSTRATIVO** (±20°): a densidade de ranhuras do Spectronic 20 não tem fonte, e a legenda avisa isso.
+- **Troca de fonte de luz: sem interação** (decisão do Gabriel). A discussão da escolha da fonte virou texto na legenda da
+  **lâmpada** (tungstênio 350–2500 nm; deutério ≈160–375 nm com quartzo; tungstênio-halogênio; cubeta de quartzo no UV), com página do Skoog.
+- **Legendas na ordem do caminho da luz:** cada peça diz "etapa n de 11, recebe a luz de X, entrega a Y" (ordem do JSON/Skoog).
+  A **fotocélula** traz as três leituras (0 % T, 100 % T, % T) e o **amplificador** traz "do sinal ao gráfico": corrente proporcional
+  à potência (p. 162) → processador de sinal, com conversão logarítmica (p. 170) → T = P/P₀ (p. 291) → A = −log T = ε·b·c (Eq. 13-1)
+  → com computador, correntes digitalizadas e guardadas, uma por comprimento de onda, e o espectro sai da varredura (p. 290).
+- **Só o que importa para a teoria e o experimento tem legenda:** carcaça, tampo, chassi, painel, visor e cabo ficaram só como
+  estrutura (não clicáveis). Aberturas das fendas exageradas no desenho para a banda ficar visível (avisado na página).
+
+### Para o Gabriel revisar
+- [ ] **Ao final das fases** (decidido por ele): as 14 funções das peças e as 5 dos controles em `espectrofotometro.json`.
+- [ ] A bancada 3D tem um **transformador** sem fonte (não está na figura); decidir se fica.
+
 ## Fase 3 — Refação da bancada, parte 3: perguntas como ações (27/11/2026)
 
 ### O que fizemos
