@@ -5,6 +5,33 @@
 
 ---
 
+## Antes da Fase 5 — Equipe de agentes e inspirações (28/11/2026)
+
+### O que fizemos
+- **Equipe de 7 agentes** (`.claude/agents/`): bibliógrafo (fontes **e dados**, que saem dos livros), redator de módulo, construtor de âncora
+  (modelo puro com testes + recurso interativo), banco de questões, bancada e equipamentos, revisor de fontes (independente: só lê e relata) e
+  escriba do professor. Ajustes do Gabriel: dados dentro do bibliógrafo; sem agente de pesquisa (a pesquisa foi feita uma vez). Cada um tem
+  **dono de arquivos** e regras fixas; o Claude principal coordena e é o único que faz build, commit e push (`docs/AGENTES.md`).
+- **Ordem e paralelismo:** por módulo, bibliógrafo → (redator ∥ construtor ∥ questões) → revisor → integração → escriba. Entre módulos,
+  ondas de 3 (A: 1, 3, 4 · B: 5, 6, 7 · C: 8, 9, 10 · D: 11, 12, 13 · E: 14, 15, 16), respeitando quem reaproveita componente de quem.
+- **Modelo de módulo** (`docs/MODELO_DE_MODULO.md`) e **contrato** (`docs/contratos/_modelo.md`): o que o VSEPR e as Fases 3–4 ensinaram, para replicar.
+- **Inspirações das 15 âncoras** (`src/data/inspiracoes.json` → `/creditos`): 37 recursos já existentes, pouco conhecidos na comunidade e
+  quase todos em inglês; o papel do Chem Livre é adaptá-los, melhorá-los e oferecê-los **em português**. Licença só quando confirmada e a
+  **lacuna** de cada âncora (onde o Chem Livre pode oferecer algo novo: Born–Haber, espectro ↔ cor, distribuição de espécies, efeito trans,
+  estrutura ↔ curva de saturação, entre outras). Teste automático impede link ou licença faltando.
+- `ferramentas/ocr-pdf.js`: a leitura de livros escaneados, agora no projeto.
+
+### O que aprendi (resumo do professor)
+1. **Dividir por tipo de tarefa, não por módulo**: quem escreve não confere; quem confere não corrige. Isso reduz os pontos cegos.
+2. **Contrato antes do trabalho paralelo**: sem nomes combinados, dois agentes editam o mesmo arquivo e um desfaz o outro.
+3. **Dono de arquivo evita conflito**: cada caminho tem um responsável; o que é compartilhado fica com o coordenador.
+4. **Pesquisar antes de construir**: saber o que já existe mostra onde está a lacuna, e é a lacuna que justifica criar.
+
+### Para o Gabriel revisar
+- [x] Divisão de papéis aprovada (28/11/2026), com dois ajustes dele: dados dentro do bibliógrafo e sem agente pesquisador.
+- [ ] Aprovar as ondas (`docs/AGENTES.md`).
+- [ ] Conferir se as licenças "a confirmar" em `/creditos` podem esperar até o recurso ser de fato inspirado por elas.
+
 ## Antes da Fase 5 — Revisão em público (28/11/2026)
 
 ### O que fizemos

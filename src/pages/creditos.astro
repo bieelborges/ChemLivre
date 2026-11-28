@@ -4,6 +4,7 @@
 // Ao entrar uma biblioteca, uma fonte tipográfica ou uma imagem nova, acrescente a linha correspondente.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { REPOSITORIO } from '../lib/reportar';
+import inspiracoes from '../data/inspiracoes.json';
 
 const software = [
   { nome: 'Astro', licenca: 'MIT', link: 'https://astro.build', uso: 'o gerador do site' },
@@ -65,6 +66,34 @@ const referencias = [
     <h2>Imagens de terceiros</h2>
     <p>Nenhuma imagem de terceiros está em uso por enquanto. Quando houver, cada uma será listada aqui, com autor, licença e link.</p>
 
+    <h2>Inspirações para os recursos interativos</h2>
+    <p>
+      Existem bons recursos de Química pelo mundo, mas poucos são conhecidos por quem estuda no Brasil, e a maioria que encontramos está em
+      inglês. Antes de criar cada recurso, estudamos o que já existe para nos <strong>inspirar, adaptar e melhorar</strong>, conforme o
+      planejamento de cada módulo e, principalmente, <strong>em português</strong> e de graça. <strong>Nada foi copiado:</strong> o código, os
+      textos e as figuras do Chem Livre são próprios. Os links vêm de uma pesquisa e serão conferidos, um a um, quando cada recurso for de
+      fato usado como inspiração. Onde a licença não foi confirmada, está escrito "a confirmar".
+    </p>
+    {
+      inspiracoes.ancoras.map((a) => (
+        <section class="inspiracao">
+          <h3>Módulo {a.modulo}: {a.ancora}</h3>
+          <ul>
+            {a.recursos.map((r) => (
+              <li>
+                <a href={r.url}>{r.nome}</a> ({r.tipo}; licença: {r.licenca}): {r.ideia}.
+              </li>
+            ))}
+          </ul>
+          <p class="legenda">Onde queremos ir além: {a.lacuna}</p>
+        </section>
+      ))
+    }
+    <h3>Para vários módulos</h3>
+    <ul>
+      {inspiracoes.transversais.map((r) => <li><a href={r.url}>{r.nome}</a> ({r.tipo}; licença: {r.licenca}): {r.ideia}.</li>)}
+    </ul>
+
     <h2>Principais referências</h2>
     <p>
       O texto é escrito com palavras próprias, com a fonte e a página citadas junto de cada afirmação. Estas são as referências mais
@@ -95,5 +124,13 @@ const referencias = [
     gap: var(--espaco-2);
     margin: 0;
     padding-left: var(--espaco-4);
+  }
+  .inspiracao {
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .inspiracao h3,
+  .inspiracao p {
+    margin: 0;
   }
 </style>

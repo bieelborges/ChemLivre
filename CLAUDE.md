@@ -82,6 +82,14 @@ Até lá, tudo fica no nível de partida e o site diz isso com discrição:
   se a pessoa quiser. **Créditos** em `/creditos`: toda biblioteca, fonte tipográfica e imagem de terceiros usada.
 - **`/sobre` é texto do Gabriel**, revisado por ele (28/11/2026); não reescrever sem ele pedir.
 
+## Fase 5 — equipe de agentes (decisão de 28/11/2026)
+O trabalho repetitivo de cada módulo é dividido por **tipo de tarefa** entre agentes especialistas (`.claude/agents/`), em paralelo quando
+não há dependência. O Claude principal é o coordenador (plano, contrato, build, commit). **Leia `docs/AGENTES.md`** (papéis, dono de arquivos,
+ordem, ondas de 3 módulos) e **`docs/MODELO_DE_MODULO.md`** (o que o VSEPR e as Fases 3–4 ensinaram, para replicar). Ondas: A (1, 3, 4),
+B (5, 6, 7), C (8, 9, 10), D (11, 12, 13), E (14, 15, 16). Contratos em `docs/contratos/`, mapas de fontes em `docs/fontes/`,
+revisões independentes em `docs/revisoes/`. **Inspirações por âncora** (recursos que já existem, com licença e "lacuna") em
+`src/data/inspiracoes.json`, mostradas em `/creditos`. Livros escaneados: `ferramentas/ocr-pdf.js` (Mac).
+
 ## Lições aprendidas — Inorgânica (Fases 1–3)
 > Consolidado do código real em 27/11/2026. Vale como padrão para as demais áreas e para as próximas fases.
 
