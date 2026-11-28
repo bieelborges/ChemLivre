@@ -7,6 +7,8 @@ import 'katex/dist/katex.min.css'; // estilo das fórmulas (só nas páginas de 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { NOME_DA_AREA } from '../../lib/areas';
 import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import { estadoDoConjunto } from '../../lib/revisao';
 
 export async function getStaticPaths() {
   const modulos = (await getCollection('inorganica')).sort((a, b) => a.data.numero - b.data.numero);
@@ -19,6 +21,9 @@ export async function getStaticPaths() {
 const { modulo, anterior, proximo } = Astro.props;
 const { numero, titulo, area, resumo, estado } = modulo.data;
 const { Content } = await render(modulo);
+// estado de revisão da página = o do item MENOS revisado (as questões do módulo; o texto ainda é 'ia')
+const questoes = (await getCollection('questoes')).filter((q) => q.data.modulo === modulo.id);
+const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia', ...questoes.map((q) => q.data.revisao)]);
 ---
 
 <BaseLayout titulo={titulo} descricao={resumo}>
@@ -31,6 +36,7 @@ const { Content } = await render(modulo);
       <span class="etiqueta">{NOME_DA_AREA[area]}</span>
       <h1>{titulo}</h1>
       <p class="resumo">{resumo}</p>
+      {estadoRevisao && <AvisoRevisao estado={estadoRevisao} />}
     </header>
 
     {

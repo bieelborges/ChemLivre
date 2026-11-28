@@ -6,6 +6,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaCoAcac from '../../components/lab/bancada/BancadaCoAcac.svelte';
 import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
 ---
 
 <BaseLayout titulo="[Co(acac)₃]: síntese e curva de calibração" descricao="Calcule a síntese do tris(acetilacetonato)cobalto(III), prepare padrões em etanol e determine a concentração do produto com um espectrofotômetro de feixe único simulado.">
@@ -13,6 +14,7 @@ import { url } from '../../lib/caminhos';
   <h1>[Co(acac)₃]: síntese e curva de calibração</h1>
   <p class="texto">Calcule a síntese do tris(acetilacetonato)cobalto(III), prepare padrões em etanol e determine a concentração do produto com um espectrofotômetro de feixe único simulado.</p>
   <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  <AvisoRevisao />
 
   <div class="lousas">
     <section class="cartao">
@@ -38,7 +40,7 @@ import { url } from '../../lib/caminhos';
     <BancadaCoAcac client:visible />
   </section>
 
-  <p class="legenda">Valores com fonte em <code>src/data/</code>, ainda não revisados pelo autor. A amostra do produto (25,0 mg em 25,0 mL) é uma escolha didática, não do artigo.</p>
+  <p class="legenda">Valores com fonte, guardados em <code>src/data/</code> no repositório. A amostra do produto (25,0 mg em 25,0 mL) é uma escolha didática, não do artigo.</p>
   </div>
 </BaseLayout>
 

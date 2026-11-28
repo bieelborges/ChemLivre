@@ -61,22 +61,26 @@ Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel adminis
   por amostragem (constantes, mecanismos, enunciados). O `revisado: true` dos arquivos de dados segue sendo só dele
   enquanto o esquema de estados não for implementado (ver abaixo).
 
-## Revisão e transparência (decisão de 27/11/2026)
-Site construído **em público**: o Gabriel não revisa tudo sozinho. Em vez disso:
+## Revisão e transparência (decisão de 27/11/2026, refinada em 28/11/2026)
+Site construído **em público**: o Gabriel não revisa tudo sozinho, e a **comunidade e o autor só revisam depois do site pronto**.
+Até lá, tudo fica no nível de partida e o site diz isso com discrição:
 - **Conferência por IA contra a fonte citada** é o nível de partida; nunca dizer "correto", e sim "conferido com a fonte".
   Quem confere um conteúdo escrito por IA tem pontos cegos parecidos: o que protege o leitor é a **fonte com página**.
-  Conferências automáticas (testes contra o modelo, build que recusa dado sem fonte) valem mais que a opinião de IA.
-- **Estados de revisão nos dados** (a implementar, antes da Fase 5): `ia` (conferido com a fonte) → `comunidade` (≥ 2
-  pessoas, com nome ou usuário público) → `autor` (só o Gabriel). Substitui o `revisado` booleano.
-- **Aviso único, sem selo em cada seção:** frase fixa no rodapé e em `/sobre` (conteúdo feito com apoio de IA,
-  conferido contra as fontes, ainda não revisado pelo autor, com convite a apontar erros); "em revisão" só nos itens
-  ainda não marcados. **Não** pôr selo visível em cada seção.
-- **"Reportar erro" por seção ou questão** (link pequeno): abre um painel curto (página e seção já preenchidas,
-  categoria, texto livre, nenhum dado pessoal obrigatório) que envia por **issue do GitHub pré-preenchida**, com
-  **e-mail `contato@chemlivre.com.br` como alternativa**. **Serviço externo de formulário (tipo Formspree): adiado para a
-  Fase 7, não descartado** (junto com login e Supabase; avaliar LGPD).
-- **Registro público de correções:** o que mudou, por quê e quem apontou (com crédito).
-- Tarefa pequena a fazer antes da Fase 5: esquema de estados, painel "Reportar erro", aviso no rodapé e `/sobre`.
+  Conferências automáticas valem mais que a opinião de IA: `src/lib/revisao.test.ts` reprova dado sem fonte (nem marca de
+  pendência), estado inválido e o campo antigo `revisado`.
+- **Estados de revisão** (IMPLEMENTADO): campo `revisao` nos dados e questões, `ia` (conferido com a fonte) → `comunidade` (≥ 2 pessoas,
+  com nome ou usuário público) → `autor` (só o Gabriel). Substituiu o `revisado` booleano (`src/lib/revisao.ts`). O estado de uma
+  página é o do item **menos revisado**. Hoje: tudo `ia`, exceto o que o Gabriel já marcou (`autor`).
+- **Aviso discreto, no estilo da Wikipédia** (`AvisoRevisao.astro`): uma linha recolhida sob o título ("Revisão pendente") nas páginas de
+  conteúdo, que abre e diz o estado e que qualquer pessoa pode sugerir alterações. **Sem selo em cada seção ou questão.**
+  Frase fixa no **rodapé** (apoio de IA, conferido com as fontes, ainda não revisado por autor nem comunidade).
+- **"Reportar erro" mora SÓ NO RODAPÉ** (um painel para o site inteiro, não um botão por seção): a página já vai preenchida, categoria
+  e texto livre, nenhum dado pessoal; envia por **issue do GitHub pré-preenchida** ou **e-mail `contato@chemlivre.com.br`**
+  (`src/lib/reportar.ts`, testado). Os avisos das páginas só abrem esse mesmo painel. **Serviço externo de formulário: adiado para a
+  Fase 7**, junto com login e Supabase (avaliar LGPD).
+- **Registro público de correções** em `/correcoes` (dados em `src/data/correcoes.json`): o que mudou, por quê e quem apontou, com crédito
+  se a pessoa quiser. **Créditos** em `/creditos`: toda biblioteca, fonte tipográfica e imagem de terceiros usada.
+- **`/sobre` é texto do Gabriel**, revisado por ele (28/11/2026); não reescrever sem ele pedir.
 
 ## Lições aprendidas — Inorgânica (Fases 1–3)
 > Consolidado do código real em 27/11/2026. Vale como padrão para as demais áreas e para as próximas fases.

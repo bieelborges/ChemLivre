@@ -47,7 +47,6 @@ const rotuloFonte = { autoral: 'Questão autoral', inspirada: 'Questão nova', a
   <figcaption class="legenda">
     {rotuloFonte}{d.fonte.tipo !== 'autoral' && d.fonte.tipo !== 'exemplo' && ` · ${d.fonte.referencia}`}
     {d.fonte.dados && <span> · Dados: {d.fonte.dados}</span>}
-    {!d.revisado && <span> · em revisão</span>}
   </figcaption>
 </figure>
 

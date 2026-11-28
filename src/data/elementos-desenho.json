@@ -1,5 +1,5 @@
 {
-  "_leia": "Como cada elemento é DESENHADO nas ilustrações do registro C (docs/ESTILO_ILUSTRACAO.md, seção 4). 'raio_pm' = raio covalente de Cordero et al. 2008 (o desenho usa uma escala única por ilustração). 'cor' e 'texto' = tokens da marca (nunca hex). 'cor_no_guia' = true quando a cor vem do guia de estilo; false = fora do guia, aprovada pelo Gabriel em 26/11/2026. Só o Gabriel muda 'revisado' para true.",
+  "_leia": "Como cada elemento é DESENHADO nas ilustrações do registro C (docs/ESTILO_ILUSTRACAO.md, seção 4). 'raio_pm' = raio covalente de Cordero et al. 2008 (o desenho usa uma escala única por ilustração). 'cor' e 'texto' = tokens da marca (nunca hex). 'cor_no_guia' = true quando a cor vem do guia de estilo; false = fora do guia, aprovada pelo Gabriel em 26/11/2026. Estado de revisão em 'revisao': 'ia' (conferido com a fonte por IA) → 'comunidade' (≥ 2 pessoas, com nome ou usuário público) → 'autor' (só o Gabriel); só o Gabriel marca 'autor' e a comunidade entra depois do site pronto.",
   "fonte_raios": "B. Cordero et al., Covalent radii revisited, Dalton Trans. 2008, 2832–2838, https://doi.org/10.1039/b801115j. Lido em 26/11/2026 pela tabela que reproduz o artigo em https://en.wikipedia.org/wiki/Covalent_radius (o site da RSC bloqueou o acesso automático): CONFERIR no artigo.",
   "elementos": {
     "H": {
@@ -8,14 +8,14 @@
       "texto": "--texto",
       "contorno": true,
       "cor_no_guia": true,
-      "revisado": false
+      "revisao": "ia"
     },
     "B": {
       "raio_pm": 84,
       "cor": "--elementos",
       "texto": "--fundo",
       "cor_no_guia": false,
-      "revisado": false
+      "revisao": "ia"
     },
     "C": {
       "raio_pm": 76,
@@ -23,28 +23,28 @@
       "texto": "--fundo",
       "cor_no_guia": true,
       "nota": "sp3; sp2 = 73 e sp = 69 pm",
-      "revisado": false
+      "revisao": "ia"
     },
     "N": {
       "raio_pm": 71,
       "cor": "--destaque",
       "texto": "--fundo",
       "cor_no_guia": true,
-      "revisado": false
+      "revisao": "ia"
     },
     "O": {
       "raio_pm": 66,
       "cor": "--coordenacao",
       "texto": "--fundo",
       "cor_no_guia": true,
-      "revisado": false
+      "revisao": "ia"
     },
     "F": {
       "raio_pm": 57,
       "cor": "--acidos",
       "texto": "--fundo",
       "cor_no_guia": true,
-      "revisado": false
+      "revisao": "ia"
     },
     "P": {
       "raio_pm": 107,
@@ -52,21 +52,21 @@
       "texto": "--fundo",
       "cor_no_guia": false,
       "nota": "CPK usa laranja para P",
-      "revisado": false
+      "revisao": "ia"
     },
     "S": {
       "raio_pm": 105,
       "cor": "--solidos",
       "texto": "--fundo",
       "cor_no_guia": true,
-      "revisado": false
+      "revisao": "ia"
     },
     "Cl": {
       "raio_pm": 102,
       "cor": "--acidos",
       "texto": "--fundo",
       "cor_no_guia": true,
-      "revisado": false
+      "revisao": "ia"
     },
     "I": {
       "raio_pm": 139,
@@ -74,7 +74,7 @@
       "texto": "--fundo",
       "cor_no_guia": false,
       "nota": "CPK usa violeta para I",
-      "revisado": false
+      "revisao": "ia"
     },
     "Xe": {
       "raio_pm": 140,
@@ -83,7 +83,7 @@
       "contorno": true,
       "cor_no_guia": false,
       "nota": "gás nobre; CPK usa ciano",
-      "revisado": false
+      "revisao": "ia"
     }
   }
 }

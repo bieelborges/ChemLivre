@@ -1,0 +1,99 @@
+---
+// creditos.astro — créditos e licenças de tudo o que o Chem Livre usa.
+// Regra do projeto: toda imagem de terceiros usada aparece aqui (licenças aceitas: CC0, CC BY, MIT, ISC; nunca BY-SA nem BY-NC).
+// Ao entrar uma biblioteca, uma fonte tipográfica ou uma imagem nova, acrescente a linha correspondente.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { REPOSITORIO } from '../lib/reportar';
+
+const software = [
+  { nome: 'Astro', licenca: 'MIT', link: 'https://astro.build', uso: 'o gerador do site' },
+  { nome: 'Svelte', licenca: 'MIT', link: 'https://svelte.dev', uso: 'as partes interativas' },
+  { nome: 'Three.js', licenca: 'MIT', link: 'https://threejs.org', uso: 'a bancada 3D do laboratório' },
+  { nome: 'Threlte', licenca: 'MIT', link: 'https://threlte.xyz', uso: 'o montador de geometria 3D' },
+  { nome: '3Dmol.js', licenca: 'BSD-3-Clause', link: 'https://3dmol.org', uso: 'as moléculas em 3D' },
+  { nome: 'KaTeX e mhchem', licenca: 'MIT', link: 'https://katex.org', uso: 'fórmulas e equações químicas' },
+  { nome: 'Vitest e TypeScript', licenca: 'MIT e Apache-2.0', link: 'https://vitest.dev', uso: 'testes e verificação do código' },
+  {
+    nome: 'Anatomy (kit de desenho isométrico)',
+    licenca: 'MIT, © 2026 Ryan',
+    link: 'https://github.com/wheresryan22/anatomy',
+    uso: 'a figura "por dentro" dos equipamentos (cópia em ferramentas/anatomia-kit)',
+  },
+];
+const fontes = [
+  { nome: 'Geist Serif e Geist Mono', licenca: 'SIL OFL 1.1', quem: 'Vercel' },
+  { nome: 'Chem Livre Sans', licenca: 'SIL OFL 1.1', quem: 'versão modificada (recorte e pesos limitados) da Hubot Sans, © 2022 GitHub' },
+];
+const referencias = [
+  'CRC Handbook of Chemistry and Physics, 84ª ed.: ângulos, comprimentos de ligação e momentos de dipolo.',
+  'D. A. Skoog, F. J. Holler e T. A. Nieman, Princípios de Análise Instrumental, 5ª ed. (Bookman, 2002): espectrofotometria e instrumentação.',
+  'G. L. Miessler, P. J. Fischer e D. A. Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014): geometria molecular, módulo 2.',
+  'B. Cordero et al., Covalent radii revisited, Dalton Trans. 2008, 2832–2838: raios covalentes usados nas ilustrações.',
+  'Bauer e Drinkard, J. Am. Chem. Soc., 1960: síntese do [Co(acac)₃]. D. W. Barnum, J. Inorg. Nucl. Chem. 1961, 21, 221: espectro.',
+  'IUPAC/CIAAW: pesos atômicos padrão. Manuais do Spectronic 20 (Thermo Fisher) e catálogos de fabricantes: medidas e controles dos aparelhos.',
+];
+---
+
+<BaseLayout titulo="Créditos" descricao="Licenças e créditos do que o Chem Livre usa: programas, fontes tipográficas, imagens e referências.">
+  <article class="container texto-corrido">
+    <h1>Créditos</h1>
+    <p>
+      O Chem Livre só existe porque muita gente publica o seu trabalho com licença aberta. Aqui estão as peças que usamos e como agradecer
+      a cada uma. O conteúdo do site é CC BY 4.0 e o código é MIT.
+    </p>
+
+    <h2>Programas</h2>
+    <ul>
+      {
+        software.map((s) => (
+          <li>
+            <a href={s.link}>{s.nome}</a> ({s.licenca}): {s.uso}.
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Fontes tipográficas</h2>
+    <ul>
+      {fontes.map((f) => <li><strong>{f.nome}</strong> ({f.licenca}): {f.quem}.</li>)}
+    </ul>
+    <p class="legenda">
+      Os textos das licenças acompanham as fontes em
+      <a href={`${REPOSITORIO}/tree/main/chem-livre-marca/fonts`}>chem-livre-marca/fonts</a>.
+    </p>
+
+    <h2>Imagens de terceiros</h2>
+    <p>Nenhuma imagem de terceiros está em uso por enquanto. Quando houver, cada uma será listada aqui, com autor, licença e link.</p>
+
+    <h2>Principais referências</h2>
+    <p>
+      O texto é escrito com palavras próprias, com a fonte e a página citadas junto de cada afirmação. Estas são as referências mais
+      usadas até agora:
+    </p>
+    <ul>
+      {referencias.map((r) => <li>{r}</li>)}
+    </ul>
+    <p>
+      A lista completa, com edição, página e onde conferir cada fonte, está em
+      <a href={`${REPOSITORIO}/blob/main/docs/FONTES.md`}>docs/FONTES.md</a>.
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  .texto-corrido {
+    display: grid;
+    gap: var(--espaco-3);
+    max-width: calc(var(--largura-leitura) + var(--espaco-6) * 2);
+    padding-block: var(--espaco-5);
+  }
+  .texto-corrido :global(h2) {
+    margin-top: var(--espaco-4);
+  }
+  ul {
+    display: grid;
+    gap: var(--espaco-2);
+    margin: 0;
+    padding-left: var(--espaco-4);
+  }
+</style>

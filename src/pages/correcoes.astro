@@ -1,0 +1,70 @@
+---
+// correcoes.astro — registro público de correções (decisão de 27/11/2026).
+// Para que serve: mostrar o que mudou, por quê e quem apontou (com crédito, se a pessoa quiser). Os dados moram em
+// src/data/correcoes.json: para registrar uma correção, acrescente um item lá; esta página não precisa mudar.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import dados from '../data/correcoes.json';
+
+type Correcao = { data: string; onde: string; mudou: string; porque: string; apontado_por?: string; link?: string };
+const correcoes = (dados.correcoes as Correcao[]).slice().sort((a, b) => b.data.localeCompare(a.data));
+const dataBR = (d: string) => d.split('-').reverse().join('/');
+---
+
+<BaseLayout titulo="Correções" descricao="Registro público do que foi corrigido no Chem Livre, por quê e quem apontou.">
+  <article class="container texto-corrido">
+    <h1>Correções</h1>
+    <p>
+      Aqui fica o registro público do que mudou depois de publicado: o que estava, como ficou, por quê e quem apontou (com crédito, se
+      a pessoa quiser). Errar faz parte de construir em público; o que importa é corrigir à vista de todos.
+    </p>
+    <p>Achou algo para entrar nesta lista? Use <button type="button" class="link-botao" data-abrir-reportar>Reportar erro</button>, no rodapé.</p>
+
+    {
+      correcoes.length === 0 ? (
+        <p class="cartao vazio">Nenhuma correção registrada ainda. O site é novo e está aguardando as primeiras revisões.</p>
+      ) : (
+        <ol class="lista">
+          {correcoes.map((c) => (
+            <li class="cartao">
+              <p class="rotulo">{dataBR(c.data)} · {c.onde}</p>
+              <p><strong>O que mudou:</strong> {c.mudou}</p>
+              <p><strong>Por quê:</strong> {c.porque}</p>
+              {c.apontado_por && <p class="legenda">Apontado por {c.apontado_por}.</p>}
+              {c.link && <p class="legenda"><a href={c.link}>Ver no GitHub</a></p>}
+            </li>
+          ))}
+        </ol>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .texto-corrido {
+    display: grid;
+    gap: var(--espaco-3);
+    max-width: calc(var(--largura-leitura) + var(--espaco-6) * 2);
+    padding-block: var(--espaco-5);
+  }
+  .lista {
+    display: grid;
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lista p,
+  .vazio {
+    margin: 0;
+  }
+  .link-botao {
+    padding: 0;
+    font: inherit;
+    color: var(--destaque-texto);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+</style>

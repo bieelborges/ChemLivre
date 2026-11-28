@@ -8,6 +8,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { AREAS } from './lib/areas';
+import { ESTADOS_DE_REVISAO } from './lib/revisao';
 
 /** Módulos da trilha de Química Inorgânica (um arquivo .mdx por módulo). */
 const inorganica = defineCollection({
@@ -20,7 +21,7 @@ const inorganica = defineCollection({
     area: z.enum(AREAS),
     /** Uma frase sobre o que o módulo cobre (aparece no cartão da trilha). */
     resumo: z.string(),
-    /** 'em-breve' até o módulo ser escrito e revisado pelo Gabriel. */
+    /** 'em-breve' até o módulo ser escrito e publicado. */
     estado: z.enum(['disponivel', 'em-breve']).default('em-breve'),
     /** Módulos opcionais aparecem marcados na trilha. */
     opcional: z.boolean().default(false),
@@ -40,7 +41,7 @@ const paginas = defineCollection({
 /**
  * Questões interativas (uma por arquivo .json em src/content/questoes/).
  * Quatro tipos: múltipla escolha, arrastar (associar), slider e preencher diagrama.
- * Toda questão PRECISA ter fonte, dicas em passos, resolução e 'revisado'.
+ * Toda questão PRECISA ter fonte, dicas em passos, resolução e estado de revisão.
  * Textos podem ter fórmulas: \ce{SF4} e $104{,}5^\circ$ (desenhadas na construção).
  */
 const fonteQuestao = z.object({
@@ -58,7 +59,8 @@ const base = {
   dicas: z.array(z.string()).min(1),
   resolucao: z.string(),
   fonte: fonteQuestao,
-  revisado: z.boolean().default(false),
+  /** ia = conferido com a fonte por IA; comunidade = ≥ 2 pessoas, com nome ou usuário público; autor = só o Gabriel. */
+  revisao: z.enum(ESTADOS_DE_REVISAO).default('ia'),
 };
 const questoes = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/questoes' }),

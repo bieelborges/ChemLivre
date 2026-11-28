@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados da bancada 1 (síntese do [Co(acac)3] + UV-Vis). Cada valor com fonte; só o Gabriel muda 'revisado' para true. Especificações dos aparelhos: docs/ESPECIFICACOES.md.",
+  "_leia": "Dados da bancada 1 (síntese do [Co(acac)3] + UV-Vis). Cada valor com fonte; Estado de revisão em 'revisao': 'ia' (conferido com a fonte por IA) → 'comunidade' (≥ 2 pessoas, com nome ou usuário público) → 'autor' (só o Gabriel); só o Gabriel marca 'autor' e a comunidade entra depois do site pronto. Especificações dos aparelhos: docs/ESPECIFICACOES.md.",
   "sintese": {
     "fonte": "H. F. Bauer, W. C. Drinkard, J. Am. Chem. Soc. 1960, 82, 5031–5032",
     "intermediario": {
@@ -50,7 +50,7 @@
       "rendimento_pct": 95,
       "decompoe_C": 220
     },
-    "revisado": true
+    "revisao": "autor"
   },
   "massas_atomicas": {
     "_fonte": "Pesos atômicos padrão abreviados, IUPAC/CIAAW: https://ciaaw.org/atomic-weights.htm",
@@ -60,7 +60,7 @@
     "O": 15.999,
     "Na": 22.99,
     "Co": 58.933,
-    "revisado": true
+    "revisao": "autor"
   },
   "espectrofotometro": {
     "tipo": "feixe único, para ensino (genérico, sem marca)",
@@ -90,7 +90,7 @@
       "descricao": "≈ 8,5% de um feixe de luz amarela se perdem por reflexão numa célula de vidro com água; o branco compensa essa perda",
       "fonte": "Skoog, cap. 13, p. 276–277 (Exemplo 4-2)"
     },
-    "revisado": true,
+    "revisao": "autor",
     "carcaca": {
       "largura_cm": 41.3,
       "altura_cm": 21.6,
@@ -98,7 +98,7 @@
       "massa_kg": 8.2,
       "descricao": "proporções de um espectrofotômetro didático de feixe único da linha Spectronic 20 (16,25 × 8,5 × 13,5 pol; 18 lb); o modelo do site é genérico, sem marca",
       "fonte": "Spectronic Instruments, SPECTRONIC 20 series Operator's Manual, Tabela 1-1 (Specifications); https://www.employees.csbsju.edu/mross/secure/ch336/InstrumentManuals/Spectronic%2020%20Manual.pdf",
-      "revisado": true
+      "revisao": "autor"
     },
     "controles": {
       "lista": [
@@ -135,7 +135,7 @@
       ],
       "adaptador": "aceita tubo de ½ pol ou cubeta quadrada de ½ pol (12,5 mm)",
       "fonte": "Thermo Fisher, SPECTRONIC 20+ and 20D+ User Guide, pp. 2–3 (componentes), p. 1 do cap. Acessórios (adaptador) e Operating features; https://www.engineering.upenn.edu/~belab/equipment/equipment_links/Spec20_Manual.pdf",
-      "revisado": true
+      "revisao": "autor"
     },
     "caminho_optico": {
       "ordem": [
@@ -153,7 +153,7 @@
       ],
       "descricao": "caminho dobrado: a luz vai da lâmpada até a rede, volta pela lente objetiva e sai pela fenda de saída; distâncias internas no 3D são aproximadas (sem medidas publicadas)",
       "fonte": "Skoog, Princípios de Análise Instrumental, cap. 13, Fig. 13-17b (diagrama óptico do Spectronic 20) e Fig. 13-18 (controle de luz), p. 294",
-      "revisado": true
+      "revisao": "autor"
     }
   },
   "cubeta": {
@@ -165,14 +165,14 @@
     "caminho_mm": 10,
     "tolerancia_mm": 0.05,
     "fonte": "Mettler-Toledo, cubeta Standard O de vidro óptico, 10 mm (catálogo online); docs/ESPECIFICACOES.md",
-    "revisado": true
+    "revisao": "autor"
   },
   "bequer_50mL": {
     "diametro_mm": 42,
     "altura_max_mm": 62,
     "parede_min_mm": 0.8,
     "fonte": "DIN EN ISO 3819:2013-12 (projeto de norma), tabela reproduzida em https://de.wikipedia.org/wiki/Becherglas — conferir na norma",
-    "revisado": true
+    "revisao": "autor"
   },
   "reagentes_seguranca": {
     "_leia": "Links oficiais da classificação GHS (PubChem). A classificação detalhada NÃO foi copiada (leitura automática inconsistente); o aluno consulta o link e a FISPQ do fornecedor. Pendência: o Gabriel revisa os pictogramas.",
@@ -223,7 +223,7 @@
         "url": "https://pubchem.ncbi.nlm.nih.gov/compound/56840974#section=GHS-Classification"
       }
     ],
-    "revisado": true
+    "revisao": "autor"
   },
   "balao_volumetrico_25mL": {
     "diametro_mm": 40,
@@ -232,7 +232,7 @@
     "junta": "NS 10/19",
     "tolerancia_mL": 0.04,
     "fonte": "DWK Life Sciences, DURAN balão volumétrico classe A 25 mL (catálogo online: d 40 mm, h 110 mm, gargalo 9 ± 1 mm) e MBL classe A 25 mL (±0,04 mL; ISO 1042); https://www.dwk.com/mbl-volumetric-flask-class-a-25-ml-frd168",
-    "revisado": true
+    "revisao": "autor"
   },
   "propriedades_reagentes": {
     "_leia": "densidades e teores dos reagentes comerciais usados nas contas de preparo (valores de catálogo, marcados como literatura pelo fabricante)",
@@ -262,7 +262,7 @@
         "fonte": "Sigma-Aldrich, acetilacetona ReagentPlus ≥ 99% (P7754): densidade 0,975 g/mL a 25 °C (lit.); https://sigmaaldrich.com/CA/en/product/sigald/p7754"
       }
     ],
-    "revisado": false
+    "revisao": "ia"
   },
   "pipetas_volumetricas_mL": {
     "valores": [
@@ -275,13 +275,13 @@
       25
     ],
     "fonte": "Pipetas volumétricas de um traço BLAUBRAND (DIN EN ISO 648): capacidades de catálogo; https://sigmaaldrich.com/LU/en/substance/branduspblaubrandvolumetricpipettesonemark1234598765",
-    "revisado": false
+    "revisao": "ia"
   },
   "solucao_estoque": {
     "massa_mg": 89.1,
     "balao_mL": 25.0,
     "descricao": "estoque de [Co(acac)₃] de referência em etanol (≈ 10,0 mmol/L), diluído com pipeta em balões de 25 mL; escolha didática",
     "a_conferir": "solubilidade do [Co(acac)₃] em etanol nessa concentração: não encontrada no CRC 84ª ed. nem no Barnum (1961)",
-    "revisado": false
+    "revisao": "ia"
   }
 }

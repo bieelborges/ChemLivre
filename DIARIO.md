@@ -5,6 +5,21 @@
 
 ---
 
+## Antes da Fase 5 — Revisão em público (28/11/2026)
+
+### O que fizemos
+- **Estados de revisão** (`ia` → `comunidade` → `autor`) no lugar do `revisado` verdadeiro/falso, em todos os dados e questões; o build exige o campo.
+- **Teste de fontes** (`revisao.test.ts`): reprova dado sem fonte, estado inválido e o campo antigo; com controles plantados que provam que o teste falha quando deve.
+- **Rodapé** com o aviso único e o painel **Reportar erro** (issue do GitHub pré-preenchida ou e-mail; sem dado pessoal; `reportar.ts` testado).
+- **Aviso discreto** de revisão sob o título das páginas (como na Wikipédia), sem selo por seção; `/correcoes` (registro público) e `/creditos`.
+- O `/sobre` ficou como o Gabriel escreveu; só devolvemos a linha `---` do cabeçalho, que o editor tinha apagado e quebrava o build.
+
+### O que aprendi (resumo do professor)
+1. **Conferência automática vale mais que opinião**: um teste que reprova dado sem fonte protege o leitor mesmo quando ninguém está olhando.
+2. **Teste que nunca falha não prova nada**: por isso plantamos casos errados para ver o teste reprovar.
+3. **Acessibilidade aparece nos detalhes**: um Enter num botão gera um "clique" com coordenadas 0,0; o painel quase fechava sozinho para quem usa teclado.
+4. **Escopo é decisão do autor**: "revisões públicas" era um aviso discreto, não uma página pesada; perguntar cedo evita retrabalho.
+
 ## Fim da Fase 4 — Equipamentos por dentro (27/11/2026)
 
 ### O que ficou

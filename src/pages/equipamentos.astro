@@ -5,6 +5,7 @@
 // experimento aqui: o equipamento é genérico; curva de calibração e dados ficam na bancada.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
+import AvisoRevisao from '../components/AvisoRevisao.astro';
 import EspectrofotometroPorDentro from '../components/equipamentos/EspectrofotometroPorDentro.astro';
 
 const descricao =
@@ -15,6 +16,7 @@ const descricao =
   <div class="container pagina">
     <h1>Equipamentos por dentro</h1>
     <p class="texto">{descricao}</p>
+    <AvisoRevisao />
     <EspectrofotometroPorDentro />
     <p class="legenda">
       O mesmo tipo de aparelho é usado em vários experimentos. Na <a href={url('/laboratorio/co-acac3')}>bancada do [Co(acac)₃]</a> você o opera medindo uma curva de calibração.

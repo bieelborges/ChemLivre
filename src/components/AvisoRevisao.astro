@@ -1,0 +1,82 @@
+---
+// AvisoRevisao.astro — aviso DISCRETO de revisão, no estilo dos avisos da Wikipédia (decisão do Gabriel, 27/11/2026).
+//
+// Para que serve: dizer, sem alarde, em que estado de revisão a página está e que qualquer pessoa pode sugerir alterações.
+// Fica recolhido (uma linha pequena sob o título) e abre ao clicar. Não é um selo em cada seção: é um só por página.
+// O botão "Reportar erro" NÃO se repete aqui: o painel é um só, no rodapé; este link só o abre.
+import { ROTULO, type EstadoDeRevisao } from '../lib/revisao';
+import { url } from '../lib/caminhos';
+
+interface Props {
+  /** Estado de revisão do conjunto da página (o do item menos revisado). Por enquanto, quase tudo é 'ia'. */
+  estado?: EstadoDeRevisao;
+}
+const { estado = 'ia' } = Astro.props;
+---
+
+<details class="aviso-revisao" data-estado={estado}>
+  <summary>
+    <span class="ponto" aria-hidden="true"></span>
+    {estado === 'autor' ? 'Revisado pelo autor' : 'Revisão pendente'}
+  </summary>
+  <p>
+    Este conteúdo está {ROTULO[estado]}. É um projeto em construção, aberto a sugestões: se notar algo errado ou que possa melhorar,
+    use <button type="button" class="link-botao" data-abrir-reportar>Reportar erro</button> (também no rodapé). O que já foi
+    corrigido está em <a href={url('/correcoes')}>Correções</a>.
+  </p>
+</details>
+
+<style>
+  .aviso-revisao {
+    font-size: var(--tamanho-legenda);
+    line-height: var(--linha-legenda);
+    color: var(--texto-secundario);
+  }
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: 32px;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:hover {
+    color: var(--texto);
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+    border-radius: var(--raio-sm);
+  }
+  .ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--raio-pilula);
+    background: var(--aviso);
+  }
+  [data-estado='comunidade'] .ponto {
+    background: var(--destaque);
+  }
+  [data-estado='autor'] .ponto {
+    background: var(--acidos);
+  }
+  p {
+    max-width: var(--largura-leitura);
+    margin: var(--espaco-1) 0 0;
+    padding-left: var(--espaco-3);
+    border-left: 2px solid var(--borda);
+  }
+  .link-botao {
+    padding: 0;
+    font: inherit;
+    color: var(--destaque-texto);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+</style>

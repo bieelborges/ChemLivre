@@ -1,9 +1,15 @@
 ---
-// Rodape.astro — licenças (CC BY 4.0 e MIT) e link para o código.
+// Rodape.astro — rodapé de todas as páginas: aviso único de revisão, "Reportar erro", licenças e links.
+//
+// Por que o "Reportar erro" mora AQUI (decisão do Gabriel, 27/11/2026): um só lugar para o site inteiro, em vez de um botão em cada
+// seção ou página. Ele abre um painel curto (a página já vai preenchida) e envia por issue do GitHub pré-preenchida ou por
+// e-mail, sem serviço externo e sem pedir dado pessoal (ver src/lib/reportar.ts).
 // A atribuição segue o LICENSE-CONTEUDO.md: "Chem Livre, por Gabriel Borges".
 import Simbolo from './Simbolo.astro';
+import { url } from '../lib/caminhos';
+import { CATEGORIAS, EMAIL_CONTATO, REPOSITORIO } from '../lib/reportar';
 
-const repositorio = 'https://github.com/bieelborges/ChemLivre';
+const repositorio = REPOSITORIO;
 const ano = 2026;
 ---
 
@@ -13,7 +19,17 @@ const ano = 2026;
       <Simbolo />
       <span><strong>Chem Livre</strong>, por Gabriel Borges. Química sem muros.</span>
     </p>
+
+    <p class="aviso-unico">
+      O conteúdo é feito com apoio de IA e conferido com as fontes citadas; ainda não foi revisado pelo autor nem pela comunidade.
+      Achou um erro ou tem uma sugestão?
+      <button type="button" class="link-botao" data-abrir-reportar>Reportar erro</button>.
+    </p>
+
     <ul class="legenda">
+      <li><a href={url('/sobre')}>Sobre</a></li>
+      <li><a href={url('/correcoes')}>Correções</a></li>
+      <li><a href={url('/creditos')}>Créditos</a></li>
       <li>
         Conteúdo sob
         <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="license">CC BY 4.0</a>
@@ -28,6 +44,83 @@ const ano = 2026;
     <p class="legenda">© {ano} Gabriel Borges</p>
   </div>
 </footer>
+
+<dialog class="reportar" data-reportar aria-labelledby="t-reportar">
+  <form method="dialog" class="reportar-form" data-form-reportar>
+    <h2 id="t-reportar">Reportar erro ou sugerir alteração</h2>
+    <p class="legenda">
+      Qualquer pessoa pode ajudar. Não pedimos nome, e-mail nem outro dado pessoal. Corrigimos e damos crédito em{' '}
+      <a href={url('/correcoes')}>Correções</a>, se você quiser.
+    </p>
+
+    <p class="legenda">Página: <code data-pagina></code></p>
+
+    <label class="campo">
+      <span class="rotulo">O que é?</span>
+      <select name="categoria" data-categoria>
+        {CATEGORIAS.map((c) => <option value={c.id}>{c.rotulo}</option>)}
+      </select>
+    </label>
+
+    <label class="campo">
+      <span class="rotulo">Conte o que viu (se puder, diga a seção e a fonte certa)</span>
+      <textarea name="texto" rows="5" required minlength="10" data-texto placeholder="Ex.: Na tabela de ângulos, o valor da H₂O está diferente do CRC (p. 9-19)."></textarea>
+    </label>
+    <p class="erro" data-erro role="alert" hidden>Escreva pelo menos uma frase, para eu conseguir entender e conferir.</p>
+
+    <div class="envios">
+      <button type="button" class="botao botao-principal" data-enviar-github>Abrir no GitHub</button>
+      <button type="button" class="botao botao-secundario" data-enviar-email>Enviar por e-mail</button>
+      <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+    </div>
+    <p class="legenda">
+      No GitHub, o relato fica público e aparece com o seu usuário (é preciso ter conta). Por e-mail, ele chega só ao autor
+      ({EMAIL_CONTATO}).
+    </p>
+  </form>
+</dialog>
+
+<script>
+  // Painel "Reportar erro": qualquer botão com data-abrir-reportar (aqui no rodapé ou nos avisos das páginas) abre o mesmo painel.
+  import { relatoValido, urlDaIssue, urlDoEmail, type CategoriaId } from '../lib/reportar';
+
+  const painel = document.querySelector<HTMLDialogElement>('[data-reportar]');
+  if (painel) {
+    const campoTexto = painel.querySelector<HTMLTextAreaElement>('[data-texto]')!;
+    const campoCategoria = painel.querySelector<HTMLSelectElement>('[data-categoria]')!;
+    const mostraPagina = painel.querySelector<HTMLElement>('[data-pagina]')!;
+    const erro = painel.querySelector<HTMLElement>('[data-erro]')!;
+
+    const abrir = () => {
+      mostraPagina.textContent = location.pathname + location.hash;
+      erro.hidden = true;
+      painel.showModal();
+      campoTexto.focus();
+    };
+    document.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('[data-abrir-reportar]')) { e.preventDefault(); abrir(); }
+    });
+
+    const relato = () => ({ categoria: campoCategoria.value as CategoriaId, texto: campoTexto.value, pagina: location.href });
+    const enviar = (montar: (r: ReturnType<typeof relato>) => string, nova: boolean) => {
+      const r = relato();
+      if (!relatoValido(r.texto)) { erro.hidden = false; campoTexto.focus(); return; }
+      if (nova) window.open(montar(r), '_blank', 'noopener');
+      else location.href = montar(r);
+      painel.close();
+      campoTexto.value = '';
+    };
+    painel.querySelector('[data-enviar-github]')!.addEventListener('click', () => enviar(urlDaIssue, true));
+    painel.querySelector('[data-enviar-email]')!.addEventListener('click', () => enviar(urlDoEmail, false));
+    // clicar fora do painel fecha
+    // (só quando o alvo do clique é o próprio painel: um Enter num botão também gera "clique", com coordenadas 0,0)
+    painel.addEventListener('click', (e) => {
+      if (e.target !== painel) return;
+      const r = painel.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) painel.close();
+    });
+  }
+</script>
 
 <style>
   .rodape {
@@ -50,6 +143,28 @@ const ano = 2026;
     width: var(--espaco-4);
     height: var(--espaco-4);
   }
+  .aviso-unico {
+    margin: 0;
+    max-width: var(--largura-leitura);
+    font-size: var(--tamanho-rotulo);
+    line-height: var(--linha-rotulo);
+    color: var(--texto-secundario);
+  }
+  .link-botao {
+    padding: 0;
+    font: inherit;
+    color: var(--destaque-texto);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .link-botao:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+    border-radius: var(--raio-sm);
+  }
   ul {
     display: flex;
     flex-wrap: wrap;
@@ -57,5 +172,60 @@ const ano = 2026;
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  /* painel "Reportar erro" */
+  .reportar {
+    width: min(560px, calc(100% - var(--espaco-4)));
+    padding: var(--espaco-4);
+    color: var(--texto);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+  }
+  .reportar::backdrop {
+    background: rgb(0 0 0 / 0.45);
+  }
+  .reportar-form {
+    display: grid;
+    gap: var(--espaco-3);
+  }
+  .reportar h2 {
+    margin: 0;
+  }
+  .campo {
+    display: grid;
+    gap: var(--espaco-1);
+  }
+  .campo select,
+  .campo textarea {
+    width: 100%;
+    padding: var(--espaco-2) var(--espaco-3);
+    font: inherit;
+    color: var(--texto);
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-sm);
+  }
+  .campo select {
+    min-height: 44px;
+  }
+  .campo textarea {
+    resize: vertical;
+  }
+  .erro {
+    margin: 0;
+    padding: var(--espaco-2) var(--espaco-3);
+    color: var(--erro);
+    background: var(--erro-suave);
+    border-radius: var(--raio-sm);
+  }
+  .erro[hidden] {
+    display: none;
+  }
+  .envios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
   }
 </style>
