@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "modulo": "tlv-e-tom",
+  "enunciado": "O hélio forma átomos livres e não a molécula estável \\ce{He2}. Qual alternativa explica isso na Teoria do Orbital Molecular?",
+  "alternativas": [
+    {
+      "texto": "Os 4 elétrons ocupam o σ1s (2 elétrons) e o σ*1s (2 elétrons): a estabilização do ligante é anulada pela desestabilização do antiligante, e a ordem de ligação é 0.",
+      "correta": true,
+      "porque": "OL = ½ (2 − 2) = 0. Não há ganho líquido de energia ao juntar os átomos, então o \\ce{He2} não é uma molécula estável."
+    },
+    {
+      "texto": "Como o σ*1s tem energia menor que o σ1s, os elétrons entram nele primeiro e a molécula se desfaz.",
+      "correta": false,
+      "porque": "O orbital antiligante tem energia maior que a dos átomos separados, e o ligante, menor. Os elétrons ocupam primeiro o σ1s, de menor energia."
+    },
+    {
+      "texto": "Os orbitais antiligantes não existem na TOM; o \\ce{He2} não se forma porque o He não tem orbitais p.",
+      "correta": false,
+      "porque": "Os orbitais antiligantes existem sempre: dois orbitais atômicos combinados dão dois OM, um ligante e um antiligante. A falta de orbitais p não é o motivo, já que o \\ce{H2} também só usa orbitais 1s."
+    },
+    {
+      "texto": "Como o He é um gás nobre de camada completa, ele não pode combinar seus orbitais com os de outro átomo.",
+      "correta": false,
+      "porque": "Os orbitais 1s dos dois átomos se combinam normalmente em σ1s e σ*1s. É o preenchimento dos dois OM que anula a ligação, e não a impossibilidade de combiná-los."
+    }
+  ],
+  "dicas": [
+    "Dois orbitais atômicos 1s combinados dão quantos orbitais moleculares? Um deles é ligante e o outro antiligante.",
+    "Cada He tem 2 elétrons: quantos elétrons há para distribuir e em quais OM eles ficam?",
+    "Calcule a ordem de ligação com OL = ½ (ligantes − antiligantes) e compare com o H₂."
+  ],
+  "resolucao": "A combinação dos dois orbitais 1s dá o σ1s (ligante, de energia menor que a dos átomos separados) e o σ*1s (antiligante, de energia maior). O \\ce{H2} tem 2 elétrons e preenche só o σ1s: OL = 1. O \\ce{He2} teria 4 elétrons, preenchendo também o σ*1s: OL = ½ (2 − 2) = 0. Com ordem de ligação 0 não há ligação, e o hélio permanece como átomos livres. O erro mais comum é achar que o antiligante 'não existe' ou 'tem energia menor': ele existe e fica acima dos orbitais atômicos de origem.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed.: p. 124 (fórmula da ordem de ligação); p. 126–127 (diagramas de H₂ e He₂, OL = 0 para He₂)"
+  },
+  "revisao": "ia"
+}

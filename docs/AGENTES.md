@@ -4,12 +4,13 @@
 > depende de outra coisa. O Claude principal é o **coordenador**; os agentes são especialistas com **dono de arquivos** e regras fixas.
 > Definições em `.claude/agents/*.md`. Modelo do que cada um entrega: `docs/MODELO_DE_MODULO.md`.
 
-## 1. Quem faz o quê (7 agentes)
+## 1. Quem faz o quê (8 agentes)
 
 | Agente | Entrega | Escreve só em | Depende de |
 |---|---|---|---|
 | `bibliografo` | mapa de fontes com **página impressa** e os **dados** que saem delas (com `fonte` e `revisao`) | `docs/fontes/<modulo>.md`, `src/data/<modulo>*.json` | plano e contrato aprovados |
-| `redator-de-modulo` | texto do módulo (MDX) | `src/content/inorganica/<modulo>.mdx` | mapa de fontes e dados, contrato |
+| `redator-de-modulo` (**roteirista de cenas**, modelo simples) | MDX visual primeiro: cenas de ≤ 50 palavras, janelas "Entenda melhor", termos do glossário | `src/content/inorganica/<modulo>.mdx`, entradas do módulo em `src/data/conceitos.json` | mapa de fontes e dados, contrato |
+| `construtor-de-visuais` (**modelo de maior raciocínio**) | figuras e cenas da biblioteca visual (SVG, gráficos, fórmulas vivas, 3D), redesenhadas a partir de fórmulas e dados | `src/components/visuais/`, `src/components/<modulo>/` | mapa de fontes (figuras de referência), contrato |
 | `construtor-de-ancora` | **modelo puro com testes** (a química fora da tela) e o recurso âncora interativo; confirma as inspirações do módulo | `src/lib/<modulo>*`, `src/lab/modelos/<modulo>*`, `src/components/<modulo>/`, a entrada do módulo em `src/data/inspiracoes.json` | dados do bibliografo, contrato |
 | `banco-de-questoes` | 5 questões novas com dicas e resolução | `src/content/questoes/<modulo>-NN.json` | mapa de fontes e dados (e o modelo, para conferir números, quando pronto) |
 | `bancada-e-equipamentos` | experimentos de bancada e equipamentos 3D | `src/lab/`, `src/components/lab/`, `src/data/lab/`, `src/data/equipamentos/`, páginas de laboratório e equipamentos, `ferramentas/gerar-*` | independe dos módulos (faixa própria) |
@@ -29,7 +30,7 @@ Agentes **não comitam** e **não rodam o build** (rodam só `npm run testar`).
 ```
 0  Claude + Gabriel ── plano (1 página) + contrato ──► aprovação
 1  bibliografo ── mapa de fontes + dados                       (sequencial: tudo depende dele)
-2  redator-de-modulo  ║  construtor-de-ancora  ║  banco-de-questoes     (em paralelo)
+2  roteirista (redator-de-modulo)  ║  construtor-de-visuais  ║  construtor-de-ancora  ║  banco-de-questoes     (em paralelo)
         (o construtor faz primeiro o modelo testado e avisa; o banco de questões confere seus números com ele)
 3  revisor-de-fontes                                           (depois de tudo; independente de quem escreveu)
 4  Claude ── integra (build, testes), corrige o que o revisor achou, mostra ao Gabriel
@@ -79,3 +80,14 @@ quando a sessão começa:** depois de criar ou mudar um arquivo em `.claude/agen
 - **Agente que "confirma" o que ele mesmo escreveu:** o `revisor-de-fontes` é outro agente, só lê, e relata; quem corrige é o coordenador.
 - **Erro de química que passa em todas as conferências:** a defesa é a **fonte com página** + teste contra o livro + amostragem do Gabriel. IA conferindo IA tem pontos cegos parecidos; por isso o estado fica `ia`.
 - **Custo:** cada agente começa do zero; por isso o contrato e o mapa de fontes são curtos e completos.
+
+## 7. Modelos por agente (decisão de 28/11/2026)
+- **Texto, simples:** `redator-de-modulo` (roteirista), `banco-de-questoes` e `escriba-do-professor` usam o modelo mais simples (`haiku`).
+- **Raciocínio e construção:** `construtor-de-ancora`, `construtor-de-visuais`, `bancada-e-equipamentos` (3D) e `revisor-de-fontes` usam o modelo de maior capacidade (`opus`).
+- `bibliografo` (extrai dados dos livros e confere páginas) fica em `sonnet`: não é texto livre, é leitura e conferência; pode subir ou descer a pedido.
+- O texto simples é compensado pela **revisão independente forte**: quem escreve com modelo simples é conferido pelo revisor de maior capacidade.
+
+## 8. Figuras: de onde vêm (decisão de 28/11/2026)
+1. `referencias/` (livros, artigos, slides) serve para **conferir se o recurso visual faz sentido** e como é feito; **não pode ser publicado** (acervo sem permissão): redesenhar com código a partir de fórmulas e dados.
+2. Imagem pronta: só bancos livres (CC0, CC BY, MIT, ISC) e `biblioteca-imagens/selecionadas/`; toda imagem entra em `/creditos`. Sem imagens geradas por IA quando houver alternativa.
+3. Animações explicativas: skill `manim` (estilo 3Blue1Brown), de fórmulas, leves e sob demanda; ou SVG/CSS animado.

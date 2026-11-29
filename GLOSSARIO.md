@@ -245,3 +245,36 @@ Desenho em que as peças de um aparelho são afastadas ao longo do eixo por onde
 **Ordem de pintura (painter's order)**
 Regra de desenhar do mais distante para o mais próximo, para que o que está na frente cubra o que está atrás.
 *Analogia:* pintar uma paisagem começando pelo céu e deixando as árvores do primeiro plano por último.
+
+**Contrato (entre agentes)**
+Documento que fixa, antes do trabalho em paralelo, os nomes dos dados, das funções e dos componentes que cada agente vai entregar ou usar (`docs/contratos/`).
+*Analogia:* o projeto de uma ponte construída por duas equipes, uma de cada margem: se o encontro no meio não estiver desenhado antes, as metades não se encontram.
+
+**Agente (subagente)**
+Um assistente de IA com um papel fixo e arquivos próprios, acionado pelo Claude principal para uma tarefa específica (`.claude/agents/`).
+*Analogia:* um técnico de laboratório especialista numa só técnica: faz a sua parte e devolve o relatório, em vez de tocar no experimento dos outros.
+
+**Revisão independente**
+Conferência feita por quem **não escreveu** o conteúdo: só lê, compara com a fonte e relata os problemas (`docs/revisoes/`).
+*Analogia:* o revisor cego de um artigo científico: quem escreveu não se revisa, porque enxerga o que quis dizer e não o que escreveu.
+
+**Controle plantado (em teste)**
+Um caso errado de propósito, que o teste precisa reprovar; se não reprovar, o teste não vale nada.
+*Analogia:* o branco de uma análise: uma amostra em que você sabe que não há analito; se o aparelho acusar algum, o aparelho está errado.
+
+**Carga nuclear efetiva (Z_ef) e blindagem**
+Z_ef é a carga positiva que um elétron realmente "sente": a carga do núcleo menos a parte cancelada (blindada) pelos outros elétrons. As regras de Slater estimam essa blindagem.
+*Analogia:* uma lâmpada atrás de uma cortina: o núcleo é a lâmpada, os elétrons internos são camadas de cortina, e quem está do outro lado enxerga só uma luz fraca.
+
+**Grupo de ponto**
+O conjunto de todas as operações de simetria (giros, reflexões, inversão) que deixam uma molécula igual a ela mesma; classifica a molécula (C₂ᵥ, T_d, O_h...).
+*Analogia:* o "sobrenome" de simetria de uma molécula: moléculas com o mesmo sobrenome se comportam de modo parecido em muitas propriedades.
+
+**Orbital molecular (OM) e ordem de ligação**
+OM é uma região de uma molécula, formada pela combinação de orbitais atômicos, onde os elétrons ficam. A ordem de ligação é (elétrons ligantes − antiligantes) ÷ 2.
+*Analogia:* duas ondas na água que se somam (ligante) ou se cancelam (antiligante); contar quantas ajudam e quantas atrapalham diz se a ligação se sustenta.
+
+**Paramagnetismo e diamagnetismo**
+Paramagnética é a espécie com elétrons desemparelhados, atraída por um ímã; diamagnética tem todos emparelhados e é levemente repelida.
+*Analogia:* pequenas bússolas soltas (desemparelhados) que se alinham ao campo, contra pares de bússolas que se anulam (emparelhados).
+

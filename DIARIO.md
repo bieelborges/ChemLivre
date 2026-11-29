@@ -5,6 +5,51 @@
 
 ---
 
+## Fase 5, onda A — módulos 1, 3 e 4 construídos pela equipe de agentes (28/11/2026)
+
+### O que fizemos
+- **Os três módulos, com a equipe de agentes:** 3 bibliógrafos (fontes + dados) → 9 agentes em paralelo (3 redatores, 3 construtores de âncora, 3 bancos de questões) → 3 revisores independentes → correções do coordenador. Cada módulo tem texto com página, dados com fonte, modelo puro com testes e 5 questões novas.
+- **Âncoras:** M1 Tabela periódica viva + Calculadora de Slater; M3 Operações de simetria animadas ("prever antes de ver") + Fluxograma de grupos de ponto; M4 Diagrama de OM interativo + orbitais (corte SVG ou 3D) + hibridização. O `DiagramaEnergia` é genérico e serve aos módulos 6, 10 e 11.
+- **Testes:** de 69 para **289** (modelos reproduzem o livro, com página, e têm controles plantados; o revisor do M4 ainda rodou 9 mutações e os testes reprovaram todas).
+- **Revisões** em `docs/revisoes/`: M1, 4 achados importantes (texto contradizia os dados na afinidade eletrônica; 5 passagens coladas ao livro; 2 detalhes de questões), M3, 0 críticos, M4, 0 críticos e 1 problema de rigor. Todos corrigidos pelo coordenador, exceto os listados abaixo.
+- **Correção de rigor mais importante (M4):** o texto atribuía ao livro (p. 196) a descrição "3 centros e 4 elétrons" do FHF⁻, que a página não traz; ela está no exercício 8.43 (XeF₂). E a hipervalência do PCl₅ e do SF₆ por esse modelo ficou como **hipótese de trabalho com [PENDENTE_FONTE]**, não como "mecanismo".
+- **Layout no celular:** corrigido o vazamento horizontal (tabelas do texto rolam dentro delas; a grade do artigo e as questões de lacunas deixaram de alargar a página). Os quatro módulos passam a 390 px sem rolagem lateral.
+- Marcadores de trabalho (`[PENDENTE_FONTE]`, `DERIVADA`) não aparecem mais crus na tela (`paraOAluno`, com teste).
+
+### O que aprendi (resumo do professor)
+1. **Quem escreve não confere:** os revisores acharam, em minutos, o que os redatores não viram (uma página citada que não dizia o que o texto dizia).
+2. **Contrato antes do paralelo:** nove agentes trabalharam ao mesmo tempo sem pisar nos arquivos uns dos outros, porque os nomes estavam combinados.
+3. **Uma causa, vários sintomas:** a página larga no celular vinha de grades CSS que não podiam encolher (`min-width: auto`); a correção foi uma só linha em três lugares, e não um remendo por elemento.
+4. **O erro mais perigoso é o que parece certo:** "3 centros e 4 elétrons" é uma ideia correta, mas atribuída à página errada. Fonte com página não é enfeite.
+
+### Tarefa pequena para o Gabriel
+Abra a **Calculadora de Slater** (módulo 1) e escolha o Fe 3d. Escreva, com as suas palavras, em 3 a 4 frases, por que a Z_ef do 3d do ferro (6,25) é **menor** que a do 4s não é: o que muda no agrupamento dos elétrons quando se estuda um elétron d em vez de um s ou p. Depois comparamos com a explicação do módulo.
+
+### Para o Gabriel revisar
+- [ ] **Alternadores "teste" a escolher:** raio covalente × van der Waals; Slater × Clementi–Raimondi; 3D × 2D e painel × uma pergunta por vez (simetria); livre × guiado e SVG × 3D (TLV e TOM).
+- [ ] **Valores de Cordero, Clementi–Raimondi, Bondi e Mantina:** foram lidos em tabelas da Wikipédia; conferir nos artigos (acesso UFSC/CAPES).
+- [ ] **Decisões de conteúdo:** extensão de B/Be para Mg/Al (M1, questão 3); regra do eixo principal pelo S₂ₙ, "CHFClBr é quiral" e "σd divide o ângulo" (M3, interpretações nossas); TLV × estrutura de Lewis como tese do M4; ordem dos OM de B₂ a N₂ como padrão do site; NH₃ 106,6° (Miessler) × 106,7° (CRC).
+- [ ] **Sem fonte de livro ainda:** NO e He₂⁺ (M4); polaridade ↔ grupo de ponto (M3; o Atkins do acervo está em `.djvu`); hipervalência do PCl₅ e do SF₆ por 3c-4e.
+- [ ] **Pendências técnicas:** círculo mínimo de H e He no modo "tamanho" e texto técnico no cartão do elemento (M1); folhas Dn e S₂ₙ do fluxograma sem molécula de teste (M3); nota da p. 128 sobre as distâncias do O₂⁻ e a nota XI da p. 135 (M4); testar no celular de verdade.
+
+## Fase 5, onda A — planos e contratos dos módulos 1, 3 e 4 (28/11/2026)
+
+### O que fizemos
+- **Ondas aprovadas** pelo Gabriel (A: 1, 3, 4 · B: 5, 6, 7 · C: 8, 9, 10 · D: 11, 12, 13 · E: 14, 15, 16) e a regra dele para dúvidas:
+  **"na dúvida, faça os dois tipos e compare"**. Cada módulo da onda A tem **plano** (`docs/planos/<slug>.md`) e **contrato** (`docs/contratos/<slug>.md`).
+- **Módulo 1 (estrutura atômica):** raio covalente (Cordero) **e** de van der Waals, e Z_ef de Slater **com** a comparação de Clementi–Raimondi, cada par com alternador "teste".
+- **Módulo 3 (simetria):** animação em 3D **e** versão leve 2D; fluxograma em painel **e** uma pergunta por vez.
+- **Módulo 4 (TLV e TOM):** formas dos orbitais em SVG **e** em 3D (Threlte); diagrama de OM em modo livre **e** guiado; componente genérico `DiagramaEnergia`.
+- **Etapa 1 em andamento:** três bibliógrafos (mapa de fontes + dados), um por módulo, em paralelo. Como as definições de `.claude/agents/` só entram em
+  sessão nova, eles foram acionados como agentes gerais seguindo o papel escrito no arquivo.
+
+### O que aprendi (resumo do professor)
+1. **Duas variantes lado a lado** resolvem dúvida de conceito melhor que discussão: o aluno e o professor veem qual explica melhor.
+2. **Contrato antes do trabalho paralelo**: os três módulos podem andar juntos porque os nomes de dados, funções e componentes já estão combinados.
+
+### Para o Gabriel revisar
+- [ ] Os alternadores "teste" (raio, Clementi–Raimondi, 3D × 2D, painel × passo a passo, SVG × 3D, livre × guiado): escolher o padrão de cada um quando ver as versões.
+
 ## Antes da Fase 5 — Equipe de agentes e inspirações (28/11/2026)
 
 ### O que fizemos

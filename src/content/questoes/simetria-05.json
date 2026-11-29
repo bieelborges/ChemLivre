@@ -1,0 +1,80 @@
+{
+  "tipo": "diagrama",
+  "modulo": "simetria",
+  "enunciado": "Siga o fluxograma para achar o grupo de ponto do pentafluoreto de bromo, \\ce{BrF5} (pirâmide de base quadrada), e a ordem desse grupo.",
+  "lacunas": [
+    {
+      "rotulo": "Tem alta simetria (Td, Oh, Ih) ou é linear?",
+      "opcoes": [
+        "sim",
+        "não"
+      ],
+      "correta": "não"
+    },
+    {
+      "rotulo": "Eixo de maior ordem (eixo principal)",
+      "opcoes": [
+        "C₂",
+        "C₄",
+        "C₅"
+      ],
+      "correta": "C₄"
+    },
+    {
+      "rotulo": "Há 4 eixos C₂ perpendiculares ao eixo principal?",
+      "opcoes": [
+        "sim",
+        "não"
+      ],
+      "correta": "não"
+    },
+    {
+      "rotulo": "Há plano horizontal (σh)?",
+      "opcoes": [
+        "sim",
+        "não"
+      ],
+      "correta": "não"
+    },
+    {
+      "rotulo": "Há planos verticais (σv)?",
+      "opcoes": [
+        "sim",
+        "não"
+      ],
+      "correta": "sim"
+    },
+    {
+      "rotulo": "Grupo de ponto",
+      "opcoes": [
+        "C4h",
+        "C4v",
+        "D4h",
+        "D4d"
+      ],
+      "correta": "C4v"
+    },
+    {
+      "rotulo": "Ordem do grupo (nº de operações)",
+      "opcoes": [
+        "4",
+        "8",
+        "16"
+      ],
+      "correta": "8"
+    }
+  ],
+  "dicas": [
+    "O \\ce{BrF5} não é linear, tetraédrico, octaédrico nem icosaédrico: passe para a pergunta do eixo principal.",
+    "Imagine o eixo que passa pelo F do topo e pelo centro da base: quantos giros iguais cabem em 360°?",
+    "Sem C₂ perpendiculares, a molécula é da família C. Sem σh, resta perguntar pelos planos verticais: se há, o grupo é $C_{nv}$.",
+    "A ordem vem da tabela de caracteres do $C_{4v}$: E, 2C₄, C₂, 2σv, 2σd."
+  ],
+  "resolucao": "O \\ce{BrF5} não é de alta simetria. O eixo principal passa pelo F do ápice e é C₄. Não há C₂ perpendiculares a ele (o ápice não tem equivalente do outro lado) e não há σh (a molécula não é igual acima e abaixo da base). Há planos verticais, logo o grupo é $C_{4v}$. Suas classes (E, 2C₄, C₂, 2σv, 2σd) somam 1+2+1+2+2 = 8 operações.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., fluxograma, Fig. 4.7, p. 81; \\ce{BrF5} como exemplo $C_{4v}$, Tab. 4.4, p. 87; tabela de caracteres do $C_{4v}$, Apêndice C, p. 627",
+    "dados": "classes do $C_{4v}$: src/data/simetria.json (tabelas_de_caracteres)"
+  },
+  "revisao": "ia"
+}

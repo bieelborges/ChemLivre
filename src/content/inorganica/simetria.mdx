@@ -6,4 +6,362 @@ resumo: "Elementos e operações de simetria, classificação de moléculas em g
 estado: em-breve
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Texto do módulo 3 (28/11/2026), escrito pelo agente redator-de-modulo; estado de revisão: ia (conferido com a fonte,
+  ainda não revisado pelo Gabriel). Publicação (estado: disponivel) só quando o coordenador mandar.
+  Base: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 4, p. 75–102, e Apêndice C,
+  p. 625–634; seção 3.3, p. 66–67 (polaridade). PDF em referencias/ (fora do Git): página impressa = página do PDF − 15
+  (conferido: PDF 90 = p. 75; PDF 96 = p. 81; PDF 649 = p. 634). Fluxograma = Fig. 4.7, p. 81.
+  Mapa de fontes: docs/fontes/simetria.md. Dados (moléculas, fluxograma, tabelas de caracteres): src/data/simetria.json.
+  Escrito com palavras próprias; nenhuma frase, tabela ou figura copiada do livro. As tabelas de caracteres abaixo são
+  geradas a partir do JSON (dados matemáticos, conferidos por ortogonalidade pelo bibliógrafo), não digitadas à mão.
+*/}
+
+import OperacoesSimetria from '../../components/simetria/OperacoesSimetria.svelte';
+import FluxogramaGrupoPontual from '../../components/simetria/FluxogramaGrupoPontual.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+import dados from '../../data/simetria.json';
+
+{/*
+  Pequenos ajudantes para mostrar as tabelas de caracteres a partir do JSON.
+  Simbolo: escreve "2C3" como 2C₃, "σv(xz)" como σᵥ(xz) e "A1g" como A₁g, usando <sub> (o JSON guarda texto simples).
+  Caractere: troca o hífen do número negativo pelo sinal de menos tipográfico (−1).
+*/}
+
+export function Simbolo({ texto }) {
+  const op = texto.match(/^(\d*)([CSσ])([^'(]*)('*)(.*)$/);
+  if (op) return <span>{op[1]}{op[2]}<sub>{op[3]}</sub>{op[4]}{op[5]}</span>;
+  const rep = texto.match(/^([ABET])(\d?[gu]?)('*)$/);
+  if (rep) return <span>{rep[1]}<sub>{rep[2]}</sub>{rep[3]}</span>;
+  return <span>{texto}</span>;
+}
+
+export const caractere = (c) => (c < 0 ? `−${-c}` : `${c}`);
+
+export const tabela = (grupo) => dados.tabelas_de_caracteres.find((t) => t.grupo === grupo);
+
+export const c2v = tabela('C2v');
+
+export const c3v = tabela('C3v');
+
+## A ideia central
+
+Dizer que uma molécula é "simétrica" é vago. A Química usa uma definição precisa: uma **operação de simetria** é um
+movimento (girar, refletir, inverter) depois do qual a molécula fica **indistinguível** de como estava. Se uma foto
+tirada antes e outra tirada depois fossem iguais, a operação é de simetria; se houver qualquer diferença, não é
+*(Miessler, 5ª ed., p. 75)*.
+
+O conjunto de todas as operações de simetria de uma molécula se chama o seu **grupo de ponto**. Com ele, a teoria de
+grupos ajuda a prever espectros no infravermelho, descrever os orbitais usados nas ligações, prever a atividade ótica e
+interpretar espectros eletrônicos *(p. 75 e 80)*. Por isso este módulo vem antes dos orbitais moleculares (módulo 4) e
+da espectroscopia (módulo 11).
+
+## Elemento × operação
+
+Dois conceitos andam juntos e não devem ser confundidos *(p. 75)*:
+
+- o **elemento de simetria** é a entidade geométrica: um eixo, um plano, um ponto (centro);
+- a **operação de simetria** é a ação feita em relação a ele: girar em torno do eixo, refletir no plano, inverter
+  pelo centro.
+
+Um mesmo elemento pode gerar mais de uma operação. Um eixo de ordem 3, por exemplo, gera o giro de 120° e o de 240°
+*(p. 76)*. E ter um eixo não é o mesmo que ter um plano: a água tem um eixo C<sub>2</sub> **e** dois planos, mas são
+três elementos distintos, cada um com a sua operação *(Exemplo 4.1, p. 80)*.
+
+Só os **átomos** contam. Os pares isolados ajudam a definir a forma (módulo 2), mas a simetria é decidida pela posição
+dos núcleos *(Exemplo 4.1, p. 80)*.
+
+## As cinco operações
+
+| Operação | Símbolo | Elemento | O que faz |
+|---|---|---|---|
+| Identidade | E | nenhum | não muda nada |
+| Rotação própria | C<sub>n</sub> | eixo de rotação | gira 360°/n |
+| Reflexão | σ | plano especular | leva cada ponto ao lado oposto do plano |
+| Inversão | i | centro de inversão | leva cada ponto ao lado oposto do centro |
+| Rotação imprópria | S<sub>n</sub> | eixo impróprio | gira 360°/n e depois reflete no plano perpendicular ao eixo |
+
+*(Resumo nosso; o livro reúne o mesmo na Tabela 4.1, p. 79.)*
+
+**Identidade (E).** Não desloca nenhum átomo. Parece inútil, mas a matemática dos grupos exige que ela exista, e toda
+molécula a tem, mesmo a que não tem mais nenhuma simetria *(p. 75)*.
+
+**Rotação (C<sub>n</sub>).** Um giro de 360°/n em torno de um eixo; o sentido anti-horário é tomado como positivo. No
+CHCl<sub>3</sub>, o eixo C<sub>3</sub> coincide com a ligação C–H e o giro é de 120°. Dois giros seguidos (240°) formam
+a operação C<sub>3</sub><sup>2</sup>, que também é de simetria; três giros seguidos devolvem a molécula ao ponto de
+partida, ou seja, C<sub>3</sub><sup>3</sup> = E *(p. 76)*. Quando há vários eixos, o de **maior n** é o **eixo
+principal**, e costuma ser escolhido como o eixo z *(p. 77)*. Eixos C<sub>2</sub> perpendiculares ao principal recebem
+apóstrofo: C<sub>2</sub>′ quando passam por átomos, C<sub>2</sub>″ quando passam entre eles *(p. 77)*.
+
+**Reflexão (σ).** Cada ponto atravessa o plano na perpendicular e para à mesma distância do outro lado *(p. 77)*. Os
+planos recebem nomes conforme a posição em relação ao eixo principal *(p. 77 e 89)*:
+
+- σ<sub>h</sub> (horizontal): perpendicular ao eixo principal;
+- σ<sub>v</sub> (vertical): contém o eixo principal;
+- σ<sub>d</sub> (diedral): contém o eixo principal e fica **entre** dois eixos C<sub>2</sub>′, dividindo o ângulo entre
+  eles.
+
+Uma molécula linear, como o CO<sub>2</sub>, tem infinitos planos que contêm o seu eixo *(p. 77)*.
+
+**Inversão (i).** Cada ponto passa pelo centro e vai para a posição oposta, à mesma distância *(p. 77)*. O etano na
+conformação alternada tem centro de inversão; o metano, não: depois da inversão, os hidrogênios que estavam num plano
+vertical aparecem num plano horizontal, e a molécula fica diferente *(p. 77–78, Fig. 4.4)*. Octaedros e quadrados têm
+centro de inversão; tetraedros e triângulos não têm *(p. 78)*.
+
+**Rotação imprópria (S<sub>n</sub>).** Gira 360°/n e, em seguida, reflete no plano perpendicular ao eixo. As duas
+etapas não precisam ser operações de simetria sozinhas: só a combinação precisa ser. O metano tem três eixos S<sub>4</sub>, e duas
+operações S<sub>4</sub> seguidas equivalem a uma C<sub>2</sub> *(p. 78, Fig. 4.6)*; mas o giro de 90° sozinho não é de
+simetria, porque o grupo do metano, T<sub>d</sub>, não tem eixos C<sub>4</sub> *(p. 83)*.
+
+> **Convenção: σ e i no lugar de S<sub>1</sub> e S<sub>2</sub>.** Pela definição, S<sub>1</sub> (girar 360° e refletir) é
+> uma reflexão, e S<sub>2</sub> (girar 180° e refletir) é uma inversão. Como o livro, escrevemos sempre σ e i nesses
+> dois casos; a preferência vem da forma como as operações são agrupadas em classes nas tabelas de caracteres
+> *(p. 78, nota IV)*.
+
+## Veja as operações acontecerem
+
+No recurso abaixo, os átomos estão numerados. Escolha uma operação e acompanhe na tabela ao lado para onde cada átomo
+foi: numa operação de simetria, cada átomo vai para a posição de um átomo **do mesmo elemento**, e a molécula parece não
+ter mudado. Comece pela água: compare a rotação C<sub>2</sub> com as duas reflexões e confira que a água não tem centro
+de inversão *(Exemplo 4.1, p. 80)*. Depois experimente a amônia e o metano.
+
+<OperacoesSimetria
+  client:visible
+  molecula="H2O"
+  descricao="Molécula de água com os átomos numerados (O, H1, H2). Botões aplicam as operações E, C2, as reflexões nos planos xz e yz e a inversão; uma tabela mostra para onde vai cada átomo. A rotação C2 e a reflexão no plano yz trocam H1 e H2; E e a reflexão no plano xz deixam os átomos no lugar; a inversão leva a molécula a uma posição diferente, porque a água não tem centro de inversão. Há versão 3D (carregada ao clicar) e versão 2D."
+/>
+
+> **Convenção dos eixos da água.** Seguimos o livro: o eixo C<sub>2</sub> é o z e a molécula fica no plano **xz**
+> *(p. 92)*. Alguns textos colocam a água no plano yz; com essa escolha, os rótulos B<sub>1</sub> e B<sub>2</sub> da
+> tabela de caracteres trocam de lugar *(p. 92, nota VI)*. Antes de comparar um resultado com outro livro, confira qual
+> plano ele usou.
+
+As coordenadas usadas no recurso estão em `src/data/simetria.json`. Quando existe medida em fase gasosa, ela vem do CRC
+Handbook (84ª ed., seção 9, com a página em cada molécula). Algumas geometrias são **idealizadas** (comprimentos
+emprestados de outras moléculas e ângulos ideais) e servem só para mostrar a simetria, não como estrutura real:
+CHFClBr, H<sub>2</sub>C=CClBr, HClBrC–CHClBr, BrF<sub>5</sub> e H<sub>2</sub>O<sub>2</sub>. No
+[B<sub>12</sub>H<sub>12</sub>]<sup>2−</sup>, a escala é apenas ilustrativa.
+
+## Do conjunto de operações ao grupo de ponto: o fluxograma
+
+Não é preciso listar todas as operações para achar o grupo. Uma sequência fixa de perguntas leva até ele; o livro a
+resume num fluxograma *(Fig. 4.7, p. 81; passos 1–6 no texto, p. 80–81)*:
+
+1. **A molécula tem simetria muito baixa ou muito alta?** Se tem só E, só um plano ou só um centro de inversão, o grupo
+   é C<sub>1</sub>, C<sub>s</sub> ou C<sub>i</sub> *(Tab. 4.2, p. 82)*. Se é linear, tetraédrica, octaédrica ou
+   icosaédrica, o grupo é um dos casos especiais *(Tab. 4.3, p. 83)*. Se não é nenhum dos dois, siga em frente.
+2. **Qual é o eixo de maior ordem (C<sub>n</sub>)?** Esse é o eixo principal. Se houver vários eixos equivalentes de
+   mesma ordem, qualquer um serve *(p. 84)*.
+3. **Há n eixos C<sub>2</sub> perpendiculares ao principal?** Se sim, a molécula está num grupo **D**; se não, num grupo
+   **C** ou **S** *(p. 80 e 84)*.
+4. **Há um plano σ<sub>h</sub>?** Se sim: D<sub>nh</sub> ou C<sub>nh</sub> *(p. 80 e 85)*.
+5. **Há planos que contêm o eixo principal?** Nos grupos D, são σ<sub>d</sub> e o grupo é D<sub>nd</sub>; sem eles,
+   D<sub>n</sub>. Nos grupos C, são σ<sub>v</sub> e o grupo é C<sub>nv</sub> *(p. 81 e 86)*.
+6. **Há um eixo S<sub>2n</sub> na mesma linha do eixo principal?** Se sim: S<sub>2n</sub>; se não: C<sub>n</sub>
+   *(p. 81 e 86)*.
+
+Os casos especiais do passo 1 se reconhecem pelos eixos *(p. 83)*:
+
+- **lineares:** com centro de inversão, D<sub>∞h</sub> (CO<sub>2</sub>); sem centro, C<sub>∞v</sub> (HCl);
+- **T<sub>d</sub>** (tetraedro, como o CH<sub>4</sub>): eixos C<sub>3</sub> e C<sub>2</sub>, mas **nenhum** C<sub>4</sub>;
+  quatro eixos C<sub>3</sub>, três C<sub>2</sub>, três S<sub>4</sub> e seis planos σ<sub>d</sub>;
+- **O<sub>h</sub>** (octaedro, como o SF<sub>6</sub>): eixos C<sub>4</sub>, além de C<sub>3</sub> e C<sub>2</sub>; 48
+  operações ao todo;
+- **I<sub>h</sub>** (icosaedro, como o [B<sub>12</sub>H<sub>12</sub>]<sup>2−</sup>): seis eixos C<sub>5</sub>; 120
+  operações ao todo.
+
+Agora percorra o fluxograma com a amônia. Responda cada pergunta olhando a molécula e veja se chega ao grupo certo.
+
+<FluxogramaGrupoPontual
+  client:visible
+  molecula="NH3"
+  descricao="Fluxograma de classificação em grupos de ponto (Miessler, Fig. 4.7, p. 81) aplicado à amônia. O aluno responde, uma a uma, as perguntas: simetria muito baixa ou muito alta (não), eixo de maior ordem (C3), eixos C2 perpendiculares (não, grupo C), plano horizontal (não), planos verticais (sim, três), e chega a C3v. O resultado é conferido com o modelo. Pode ser visto como painel inteiro ou uma pergunta por vez."
+/>
+
+> **Uma armadilha no passo 2 (observação nossa, não do livro).** O livro só diz que, entre eixos **equivalentes** de
+> mesma ordem, qualquer um pode ser o principal *(p. 84)*. No aleno, H<sub>2</sub>C=C=CH<sub>2</sub>, há três eixos
+> C<sub>2</sub> que **não** são equivalentes: o que passa pelos três carbonos também é um eixo S<sub>4</sub>; os outros
+> dois, perpendiculares a ele, não são. Se você escolher um dos perpendiculares como principal, não encontra plano
+> nenhum que o contenha ou que seja perpendicular a ele, e o fluxograma termina em D<sub>2</sub>, um grupo errado. Com o
+> eixo dos carbonos, chega-se a D<sub>2d</sub>, que é o grupo dado pelo livro *(Tab. 4.4, p. 88)*. Regra prática:
+> entre eixos de mesma ordem não equivalentes, tome como principal o que também é eixo S<sub>2n</sub>. Ela combina com
+> a prioridade que o livro dá ao eixo S<sub>2n</sub> na hora de nomear as representações desses grupos *(p. 99, nota
+> VII)*, mas é uma regra nossa: confira com o seu professor ou com outra fonte.
+
+## Exemplos por grupo
+
+Os exemplos abaixo são os do livro, com a página onde o grupo aparece. Os que estão no recurso interativo têm geometria
+em `src/data/simetria.json`.
+
+**Baixa simetria** *(Tab. 4.2, p. 82; texto, p. 83)*
+
+- C<sub>1</sub>: CHFClBr, sem nenhuma simetria além de E.
+- C<sub>s</sub>: H<sub>2</sub>C=CClBr, com um só plano (o da molécula).
+- C<sub>i</sub>: HClBrC–CHClBr na conformação alternada em que cada átomo tem o seu igual do lado oposto, com só um
+  centro de inversão.
+
+**Grupos C** *(p. 85–86; Tab. 4.4, p. 87; Exemplo 4.2, p. 88)*
+
+- C<sub>2</sub>: H<sub>2</sub>O<sub>2</sub>, com um eixo C<sub>2</sub> e nenhum plano.
+- C<sub>2v</sub>: H<sub>2</sub>O e SF<sub>4</sub>, com um eixo C<sub>2</sub> e dois planos que o contêm.
+- C<sub>3v</sub>: NH<sub>3</sub> e PCl<sub>3</sub>.
+- C<sub>4v</sub>: BrF<sub>5</sub> (pirâmide de base quadrada).
+- C<sub>2h</sub>: 1,5-dibromonaftaleno e trans-N<sub>2</sub>F<sub>2</sub>, com eixo C<sub>2</sub> e plano
+  σ<sub>h</sub>. No recurso usamos o glioxal trans, OHC–CHO, que tem o mesmo arranjo plano; atenção: o CRC registra a
+  sua simetria C<sub>2h</sub> como **suposta**, não medida *(CRC Handbook, 84ª ed., p. 9-33)*.
+- C<sub>∞v</sub>: HCl, HF, CO, HCN.
+
+**Grupos D** *(p. 85–86; Tab. 4.4, p. 87–88; Exemplo 4.2, p. 88)*
+
+- D<sub>3h</sub>: BF<sub>3</sub> e PF<sub>5</sub>.
+- D<sub>4h</sub>: XeF<sub>4</sub> e [PtCl<sub>4</sub>]<sup>2−</sup>.
+- D<sub>6h</sub>: benzeno.
+- D<sub>3d</sub>: etano na conformação alternada.
+- D<sub>2d</sub>: aleno.
+- D<sub>3</sub>: [Co(en)<sub>3</sub>]<sup>3+</sup> (en = etilenodiamina).
+- D<sub>∞h</sub>: CO<sub>2</sub>, F<sub>2</sub>, N<sub>2</sub>, acetileno.
+
+O recurso inclui também o eteno, que o livro não usa como exemplo; o grupo dele, D<sub>2h</sub>, sai do próprio
+fluxograma (três eixos C<sub>2</sub> perpendiculares entre si e um plano σ<sub>h</sub>), e a tabela de caracteres
+D<sub>2h</sub> está no Apêndice C *(p. 630)*.
+
+O livro traz ainda exemplos de C<sub>3h</sub>, C<sub>3</sub>, D<sub>4d</sub>, D<sub>5h</sub> e D<sub>5d</sub>
+*(Tab. 4.4, p. 87–88)* e de S<sub>4</sub> (o 1,3,5,7-tetrafluorociclo-octatetraeno, *p. 86*). Eles ainda não estão no
+recurso interativo, porque não temos as geometrias com fonte.
+
+**Grupos raros.** Os grupos T, O e I são os "pedaços" de T<sub>d</sub>, O<sub>h</sub> e I<sub>h</sub> que só têm
+rotações próprias; T<sub>h</sub> é o grupo T com centro de inversão. Todos são raros em Química *(p. 89, Tab. 4.5)*.
+
+## Uma primeira leitura das tabelas de caracteres
+
+Cada operação de simetria pode ser escrita como uma matriz 3 × 3 que transforma as coordenadas (x, y, z) de um ponto.
+O **caractere** de uma matriz é o seu traço, a soma dos números da diagonal *(p. 92–93)*. Para cada grupo de ponto, os
+caracteres se organizam numa **tabela de caracteres**, que é única para o grupo; as dos grupos comuns estão no
+Apêndice C do livro *(p. 94 e 625–634)*. Aqui fazemos só a leitura; a teoria completa das representações fica para os
+módulos 4 e 11.
+
+<table>
+  <caption>Tabela de caracteres do grupo C<sub>2v</sub> (água no plano xz). Dados: src/data/simetria.json, a partir do Miessler, Apêndice C, p. 626.</caption>
+  <thead>
+    <tr>
+      <th scope="col"><Simbolo texto={c2v.grupo} /></th>
+      {c2v.operacoes.map((op) => <th scope="col"><Simbolo texto={op} /></th>)}
+      <th scope="col">funções</th>
+    </tr>
+  </thead>
+  <tbody>
+    {c2v.irreps.map((r) => (
+      <tr>
+        <th scope="row"><Simbolo texto={r.nome} /></th>
+        {r.caracteres.map((c) => <td>{caractere(c)}</td>)}
+        <td>{r.funcoes ?? ''}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Como ler *(p. 94–96 e 98–100)*:
+
+- **Colunas** são as operações, reunidas em **classes**; **linhas** são as **representações irredutíveis**. O número de
+  linhas é igual ao número de colunas *(Tab. 4.7, p. 95)*.
+- A **ordem** do grupo (h) é o número total de operações: 4 no C<sub>2v</sub>. A soma dos quadrados dos números da
+  coluna E (as dimensões) é igual à ordem *(Tab. 4.7, p. 95)*.
+- A primeira linha, com todos os caracteres iguais a 1, é a **totalmente simétrica**; existe em todo grupo
+  *(Tab. 4.7, p. 95)*.
+- À direita aparecem funções como x, y, z, R<sub>z</sub> ou xy. Elas dizem que coisa tem a simetria daquela linha: o
+  orbital p<sub>x</sub> se comporta como x, o d<sub>xy</sub> como xy, e o orbital s sempre pertence à primeira linha
+  *(p. 98)*. É assim que, no módulo 4, saberemos quais orbitais podem se combinar.
+
+No C<sub>3v</sub> da amônia, as duas rotações C<sub>3</sub> e C<sub>3</sub><sup>2</sup> têm o mesmo caractere e ficam
+numa só coluna, escrita 2C<sub>3</sub>; o mesmo ocorre com as três reflexões, 3σ<sub>v</sub>. A ordem é 6
+*(p. 97–99, Tab. 4.9)*.
+
+<table>
+  <caption>Tabela de caracteres do grupo C<sub>3v</sub>. Dados: src/data/simetria.json, a partir do Miessler, Apêndice C, p. 626.</caption>
+  <thead>
+    <tr>
+      <th scope="col"><Simbolo texto={c3v.grupo} /></th>
+      {c3v.operacoes.map((op) => <th scope="col"><Simbolo texto={op} /></th>)}
+      <th scope="col">funções</th>
+    </tr>
+  </thead>
+  <tbody>
+    {c3v.irreps.map((r) => (
+      <tr>
+        <th scope="row"><Simbolo texto={r.nome} /></th>
+        {r.caracteres.map((c) => <td>{caractere(c)}</td>)}
+        <td>{r.funcoes ?? ''}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+Os **rótulos** das linhas seguem regras *(p. 99–100)*:
+
+- A e B têm dimensão 1: A é simétrica (caractere 1) em relação à rotação pelo eixo principal; B é antissimétrica (−1).
+  E tem dimensão 2 e T, dimensão 3. (Não confunda o rótulo E com a operação identidade E.)
+- Os índices 1 e 2 dizem se a linha é simétrica ou antissimétrica em relação a um C<sub>2</sub> perpendicular ou, se ele
+  não existe, a um plano vertical.
+- g e u (do alemão *gerade* e *ungerade*) dizem se ela é simétrica ou antissimétrica em relação à inversão.
+- ′ e ″ dizem se ela é simétrica ou antissimétrica em relação a σ<sub>h</sub>, nos grupos em que isso é preciso para
+  distinguir linhas, como D<sub>3h</sub>.
+
+## Por que a simetria importa
+
+**Quiralidade.** Uma molécula é quiral (não se sobrepõe à sua imagem no espelho) quando não tem nenhuma operação além
+de E ou quando só tem rotações próprias C<sub>n</sub> *(p. 100)*. Os grupos que só têm rotações próprias são
+C<sub>1</sub> *(p. 82)*, C<sub>n</sub> e D<sub>n</sub> *(p. 86)* e os raros T, O e I *(p. 89)*. Pela regra, o CHFClBr
+(C<sub>1</sub>) é quiral, e o [Ru(en)<sub>3</sub>]<sup>2+</sup>, de simetria D<sub>3</sub>, existe em duas formas espelhadas, como hélices
+de três pás para a esquerda e para a direita *(p. 100–101)*. Moléculas quirais giram o plano da luz polarizada
+(atividade ótica) *(p. 100)*.
+
+**Polaridade.** Ligações polares nem sempre dão uma molécula polar: se a forma é muito simétrica, os dipolos das
+ligações se cancelam. É o caso de moléculas tetraédricas como CH<sub>4</sub> e CCl<sub>4</sub> e de moléculas com
+átomos externos iguais e número estéreo 6, como o SF<sub>6</sub> *(seção 3.3, p. 67)*; o CH<sub>4</sub> é
+T<sub>d</sub> e o SF<sub>6</sub> é O<sub>h</sub> *(p. 83)*. A regra geral, que diz exatamente quais grupos de ponto
+admitem momento de dipolo permanente, não está no capítulo 4 do Miessler; vamos acrescentá-la quando tivermos a fonte
+com página. [PENDENTE_FONTE]
+
+{/*
+  [PENDENTE_FONTE] Regra "polaridade ↔ grupo de ponto" (só C1, Cs, Cn e Cnv admitem dipolo permanente).
+  Não está no Miessler, cap. 4 (conferido, p. 75–102); a seção 3.3 (p. 66–67, relida em 28/11/2026) só diz que a
+  simetria cancela os dipolos de ligação (CH4, CCl4, SO3, NO3−, CO3²−, PCl5, SF6, p. 67) e não fala em grupos.
+  Candidatos: Atkins & de Paula, Physical Chemistry, 8ª ed., cap. 12 ("Molecular symmetry", seção sobre polaridade):
+  está no acervo só em .djvu (não consegui ler neste Mac; sem página conferida). A apostila "fq_III_13_cap_12.pdf"
+  (p. 22) traz a regra, mas tem autoria não identificada e status "só referência": não serve como fonte citada.
+*/}
+
+**Vibrações.** Uma molécula de N átomos tem 3N movimentos possíveis; descontadas as translações e as rotações, sobram
+3N − 6 vibrações (3N − 5 se for linear). A simetria diz quais delas aparecem no infravermelho e no Raman
+*(p. 75 e 101, Tab. 4.10)*. Esse assunto, e o uso da simetria para montar orbitais moleculares, voltam nos módulos 4 e
+11 *(p. 75)*.
+
+> **Convenções deste módulo.** Notação de **Schoenflies** (C<sub>2v</sub>, D<sub>3h</sub>, T<sub>d</sub>…), como no
+> livro. Eixo principal = eixo de maior ordem, colocado em z *(p. 77)*. Planos σ<sub>h</sub>, σ<sub>v</sub> e
+> σ<sub>d</sub> como definidos acima; nos grupos D<sub>nd</sub>, como D<sub>2d</sub> (aleno) e D<sub>3d</sub> (etano
+> alternado), os planos verticais são σ<sub>d</sub> *(p. 89, nota 1)*. σ e i no lugar de S<sub>1</sub> e
+> S<sub>2</sub> *(p. 78)*. Água no plano xz *(p. 92)*. A tradução brasileira do livro diz "grupo de pontos"; aqui
+> escrevemos "grupo de ponto", que é o mesmo conceito.
+
+## Para ir além
+
+- **Symmetry Resources**, de Dean Johnston (Otterbein University): animações das operações de simetria em moléculas,
+  site indicado pelo próprio livro *(p. 75, nota I)*: http://symmetry.otterbein.edu (endereço como impresso no livro)
+- Tabelas de caracteres completas dos grupos mais usados: Miessler, Apêndice C, p. 625–634.
+
+## Pratique
+
+Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho antes de pedir uma dica.
+
+<Questao id="simetria-01" numero={1} />
+<Questao id="simetria-02" numero={2} />
+<Questao id="simetria-03" numero={3} />
+<Questao id="simetria-04" numero={4} />
+<Questao id="simetria-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 4, p. 75–102; seção 3.3,
+  p. 66–67; Apêndice C, p. 625–634.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press, 2003–2004, seção 9 ("Bond Lengths and
+  Angles in Gas-Phase Molecules"), p. 9-16 a 9-34.

@@ -1,0 +1,68 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Ordene os átomos pelo raio covalente, do menor (1º) ao maior (5º). Atenção: cada átomo tem uma combinação própria de camada e carga nuclear efetiva.",
+  "itens": [
+    {
+      "id": "f",
+      "texto": "\\ce{F}"
+    },
+    {
+      "id": "c",
+      "texto": "\\ce{C}"
+    },
+    {
+      "id": "cl",
+      "texto": "\\ce{Cl}"
+    },
+    {
+      "id": "li",
+      "texto": "\\ce{Li}"
+    },
+    {
+      "id": "na",
+      "texto": "\\ce{Na}"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "p1",
+      "texto": "1º (menor)"
+    },
+    {
+      "id": "p2",
+      "texto": "2º"
+    },
+    {
+      "id": "p3",
+      "texto": "3º"
+    },
+    {
+      "id": "p4",
+      "texto": "4º"
+    },
+    {
+      "id": "p5",
+      "texto": "5º (maior)"
+    }
+  ],
+  "resposta": {
+    "f": "p1",
+    "c": "p2",
+    "cl": "p3",
+    "li": "p4",
+    "na": "p5"
+  },
+  "dicas": [
+    "No mesmo período, o raio diminui da esquerda para a direita. No mesmo grupo, aumenta de cima para baixo.",
+    "Compare primeiro os pares do mesmo período (F e C, Li) e do mesmo grupo (Li e Na), e depois posicione o Cl.",
+    "O Cl está no 3º período, mas tem muita carga nuclear efetiva (pelas regras de Slater, 3p do Cl ≈ 6,1; 2s do Li ≈ 1,3). Em que posição ele cai em relação ao Li?"
+  ],
+  "resolucao": "Ordem crescente do raio covalente: F (57 pm) < C (76 pm) < Cl (102 pm) < Li (128 pm) < Na (166 pm). F e C estão no 2º período, e o raio diminui de C para F porque a carga nuclear efetiva cresce ao longo do período. O Cl tem mais camadas que o F, mas sua carga nuclear efetiva é bem maior que a do Li (≈ 6,1 contra ≈ 1,3 pelas regras de Slater): por isso fica menor que o Li, mesmo com $Z$ maior e mais elétrons. A ideia 'o raio cresce com Z' falha: o que importa é a camada de valência e a carga nuclear efetiva. Os valores são raios covalentes de Cordero (2008); o Miessler traz outra tabela (Sanderson/Chen, Tab. 2.8) com números um pouco diferentes, mas a mesma ordem para estes átomos.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "tendências do raio: Miessler, 5ª ed., p. 38–40 (Tab. 2.8, p. 39); Z_ef de Slater: p. 30–33",
+    "dados": "raios covalentes: Cordero et al., Dalton Trans. 2008, 2832 (F 57, C 76, Cl 102, Li 128, Na 166 pm; lidos por fonte secundária, a conferir); Z_ef do Cl e do Li calculados pelas regras de Slater"
+  },
+  "modulo": "estrutura-atomica",
+  "revisao": "ia"
+}

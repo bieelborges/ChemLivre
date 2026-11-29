@@ -1,0 +1,77 @@
+{
+  "tipo": "arrastar",
+  "modulo": "simetria",
+  "enunciado": "Associe cada molécula ao seu grupo de ponto (notação de Schoenflies). Dica: a forma da molécula decide; os átomos ligados ao central não mudam o grupo se o arranjo é o mesmo.",
+  "itens": [
+    {
+      "id": "brf5",
+      "texto": "\\ce{BrF5} (pirâmide de base quadrada)"
+    },
+    {
+      "id": "aleno",
+      "texto": "Aleno, \\ce{H2C=C=CH2}"
+    },
+    {
+      "id": "glioxal",
+      "texto": "Glioxal trans, \\ce{OHC-CHO}"
+    },
+    {
+      "id": "hcl",
+      "texto": "\\ce{HCl}"
+    },
+    {
+      "id": "co2",
+      "texto": "\\ce{CO2}"
+    },
+    {
+      "id": "benzeno",
+      "texto": "Benzeno, \\ce{C6H6}"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "c4v",
+      "texto": "$C_{4v}$"
+    },
+    {
+      "id": "d2d",
+      "texto": "$D_{2d}$"
+    },
+    {
+      "id": "c2h",
+      "texto": "$C_{2h}$"
+    },
+    {
+      "id": "cinfv",
+      "texto": "$C_{\\infty v}$"
+    },
+    {
+      "id": "dinfh",
+      "texto": "$D_{\\infty h}$"
+    },
+    {
+      "id": "d6h",
+      "texto": "$D_{6h}$"
+    }
+  ],
+  "resposta": {
+    "brf5": "c4v",
+    "aleno": "d2d",
+    "glioxal": "c2h",
+    "hcl": "cinfv",
+    "co2": "dinfh",
+    "benzeno": "d6h"
+  },
+  "dicas": [
+    "Comece pelas lineares: tem centro de inversão (o meio é igual nos dois lados)? Se sim, é $D_{\\infty h}$; se não, $C_{\\infty v}$.",
+    "Ache o eixo de maior ordem de cada uma: C₄ na pirâmide de base quadrada, C₆ no benzeno, C₂ no glioxal e no aleno.",
+    "Com o eixo principal, pergunte: há C₂ perpendiculares? há σh? há planos verticais? (siga o fluxograma)."
+  ],
+  "resolucao": "HCl e \\ce{CO2} são lineares; só o \\ce{CO2} tem centro de inversão, então \\ce{CO2} é $D_{\\infty h}$ e HCl é $C_{\\infty v}$. O \\ce{BrF5} tem eixo C₄, nenhum C₂ perpendicular e nenhum σh, mas tem planos verticais: $C_{4v}$. O benzeno tem eixo C₆, seis C₂ perpendiculares e σh: $D_{6h}$. O glioxal trans tem eixo C₂, σh e centro de inversão, sem C₂ perpendicular: $C_{2h}$. O aleno tem dois C₂ perpendiculares ao eixo principal (que também é S₄) e planos σd, sem σh: $D_{2d}$.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., fluxograma da Fig. 4.7, p. 81; exemplos na Tab. 4.4, p. 87–88",
+    "dados": "grupos das moléculas: src/data/simetria.json (geometrias do CRC Handbook, 84ª ed., p. 9-16 a 9-33; grupos conferidos pelo fluxograma do livro)"
+  },
+  "revisao": "ia"
+}

@@ -1,0 +1,65 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Use a diferença de eletronegatividade de Pauling ($\\Delta\\chi$) para classificar o caráter predominante de cada ligação. As três classes são uma convenção didática, e o critério abaixo é **nosso**, sem fonte única: Δχ < 0,4 é apolar; de 0,4 a 1,7, polar; acima de 1,7, predominantemente iônica. Na realidade a passagem é contínua.",
+  "itens": [
+    {
+      "id": "clcl",
+      "texto": "\\ce{Cl-Cl}"
+    },
+    {
+      "id": "ph",
+      "texto": "\\ce{P-H}"
+    },
+    {
+      "id": "hcl",
+      "texto": "\\ce{H-Cl}"
+    },
+    {
+      "id": "oh",
+      "texto": "\\ce{O-H}"
+    },
+    {
+      "id": "nacl",
+      "texto": "\\ce{Na-Cl}"
+    },
+    {
+      "id": "kf",
+      "texto": "\\ce{K-F}"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "apolar",
+      "texto": "Covalente apolar ($\\Delta\\chi \\approx 0$)"
+    },
+    {
+      "id": "polar",
+      "texto": "Covalente polar"
+    },
+    {
+      "id": "ionica",
+      "texto": "Predominantemente iônica"
+    }
+  ],
+  "resposta": {
+    "clcl": "apolar",
+    "ph": "apolar",
+    "hcl": "polar",
+    "oh": "polar",
+    "nacl": "ionica",
+    "kf": "ionica"
+  },
+  "dicas": [
+    "Procure a eletronegatividade de cada átomo na tabela e calcule a diferença. Não use 'metal + não metal' como regra.",
+    "Átomos iguais têm $\\Delta\\chi = 0$. Mas átomos diferentes também podem ter diferença quase nula.",
+    "Diferença pequena: elétrons compartilhados quase igualmente. Intermediária: compartilhados com deslocamento. Grande: o par fica praticamente num só átomo."
+  ],
+  "resolucao": "Critério didático nosso (Δχ < 0,4 apolar; 0,4 a 1,7 polar; > 1,7 iônica). Valores de Pauling: Cl 3,16; P 2,19; H 2,20; O 3,44; Na 0,93; K 0,82; F 3,98. $\\Delta\\chi$: Cl–Cl = 0; P–H = 0,01; H–Cl = 0,96; O–H = 1,24; Na–Cl = 2,23; K–F = 3,16. Cl–Cl e P–H são apolares (o P–H surpreende: os dois átomos têm quase a mesma eletronegatividade, apesar de serem de elementos diferentes). H–Cl e O–H são covalentes polares. Na–Cl e K–F são predominantemente iônicas: a diferença é grande e o par de ligação fica praticamente no elemento mais eletronegativo. Nenhuma ligação é 100% iônica; a escala de Pauling surgiu das energias de ligação (Miessler, p. 57–59).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "eletronegatividade e polaridade da ligação: Miessler, 5ª ed., p. 57–59 (o livro usa a escala de Allen na Tab. 3.5; aqui usamos Pauling, como no CRC)",
+    "dados": "eletronegatividade de Pauling: CRC Handbook, 84ª ed., p. 9-74 (H 2,20; P 2,19; O 3,44; F 3,98; Na 0,93; Cl 3,16; K 0,82)"
+  },
+  "modulo": "estrutura-atomica",
+  "revisao": "ia"
+}

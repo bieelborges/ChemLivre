@@ -219,7 +219,15 @@
 <style>
   .q {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* uma lacuna com texto longo não alarga o cartão no celular */
     gap: var(--espaco-3);
+  }
+  .q :global(select) {
+    max-width: 100%;
+  }
+  .q > :global(*),
+  .lacunas > :global(*) {
+    min-width: 0; /* filhos da grade podem encolher abaixo do conteúdo (a fórmula rola) */
   }
   .numero {
     margin: 0 0 var(--espaco-1);
@@ -316,6 +324,11 @@
   .lacunas {
     display: grid;
     gap: var(--espaco-2);
+  }
+  .lacuna > span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto; /* fórmula longa rola dentro da lacuna em vez de alargar a página */
   }
   .lacuna {
     display: flex;

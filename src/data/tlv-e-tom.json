@@ -1,0 +1,263 @@
+{
+  "_leia": "Dados do módulo 4 (TLV e TOM). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014 (página IMPRESSA = página do PDF − 15). Comprimentos de ligação: CRC Handbook, 84ª ed., tabela 'Spectroscopic Constants of Diatomic Molecules' (r_e, em Å, convertido para pm) e Tabela 5.1 do Miessler (p. 130). Campos com sufixo '_livro' trazem o que o LIVRO afirma (texto ou figura citada). Campos com sufixo '_derivado' NÃO estão no livro: saem do próprio modelo (contagem de elétrons de valência e regras da p. 123–124) e ficam rotulados como tal. null = a fonte não traz o dado (veja a lista 'pendente'). Mapa de fontes: docs/fontes/tlv-e-tom.md. Estado de revisão: 'ia' (conferido com a fonte por IA); só o Gabriel marca 'autor'.",
+
+  "convencoes": {
+    "notacao_dos_om": "σ2s, σ*2s, π2p, σ2p, π*2p, σ*2p (g/u omitidos; o Miessler os usa na Fig. 5.5 e na Fig. 5.7, p. 123 e 126). Em CO e NO o Miessler numera dentro de cada simetria (2σ, 2σ*, 1π, 3σ, 1π*, 3σ*; nota X, p. 135).",
+    "ordem_de_ligacao": "OL = ½ (n.º de elétrons ligantes − n.º de elétrons antiligantes) (Miessler, p. 124).",
+    "ordem_dos_om_no_livro": "Li2 a N2: π2p abaixo de σ2p (com mistura s–p, Fig. 5.7, p. 126; texto p. 127–128). O2, F2 e Ne2: σ2p abaixo de π2p (Fig. 5.7, p. 126; texto p. 128). O livro diz que a ordem σ2p × π2p em N2 é 'controversa' (p. 128) e que o espectro fotoelétrico mostra π2p abaixo de σ2p em N2 (p. 132).",
+    "fonte": "Miessler, 5ª ed., p. 124, 126–128, 132",
+    "revisao": "ia"
+  },
+
+  "energias_orbitais_atomicos": {
+    "descricao": "Energias potenciais dos orbitais atômicos de valência (eV), média ponderada sobre todos os estados de energia (valores de Mann, Meek e Allen, J. Am. Chem. Soc. 2000, 122, 2780). São negativas porque representam a atração média entre elétrons de valência e núcleo (Miessler, p. 133–134).",
+    "unidade": "eV",
+    "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133 (valores conferidos na imagem da página); gráfico equivalente na Fig. 5.12, p. 132",
+    "revisao": "ia",
+    "elementos": [
+      { "simbolo": "H",  "Z": 1,  "e_1s": -13.61, "e_2s": null,   "e_2p": null,   "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "He", "Z": 2,  "e_1s": -24.59, "e_2s": null,   "e_2p": null,   "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "Li", "Z": 3,  "e_1s": null,   "e_2s": -5.39,  "e_2p": null,   "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "Be", "Z": 4,  "e_1s": null,   "e_2s": -9.32,  "e_2p": null,   "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "B",  "Z": 5,  "e_1s": null,   "e_2s": -14.05, "e_2p": -8.30,  "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "C",  "Z": 6,  "e_1s": null,   "e_2s": -19.43, "e_2p": -10.66, "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "N",  "Z": 7,  "e_1s": null,   "e_2s": -25.56, "e_2p": -13.18, "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "O",  "Z": 8,  "e_1s": null,   "e_2s": -32.38, "e_2p": -15.85, "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "F",  "Z": 9,  "e_1s": null,   "e_2s": -40.17, "e_2p": -18.65, "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" },
+      { "simbolo": "Ne", "Z": 10, "e_1s": null,   "e_2s": -48.47, "e_2p": -21.59, "fonte": "Miessler, 5ª ed., Tabela 5.2, p. 133", "revisao": "ia" }
+    ],
+    "diferenca_2s_2p_citada_no_livro_eV": {
+      "B": 5.7, "C": 8.8, "N": 12.4, "F": 21.5,
+      "nota": "O Miessler cita estas diferenças no texto (p. 128) para explicar por que a mistura s–p some de B2 para O2/F2. Os valores da Tabela 5.2 dão B 5,75; C 8,77; N 12,38; F 21,52 (batem após arredondar).",
+      "fonte": "Miessler, 5ª ed., p. 128",
+      "revisao": "ia"
+    }
+  },
+
+  "especies": [
+    {
+      "id": "H2", "formula": "H₂", "eletrons_de_valencia": 2, "mistura_sp": false,
+      "ordem_dos_om": ["σ1s", "σ*1s"],
+      "ordem_de_ligacao_livro": 1, "magnetismo_livro": null, "magnetismo_derivado": "dia",
+      "comprimento_de_ligacao_pm": 74.144, "comprimento_de_ligacao_miessler_pm": 74.1,
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-82 (r_e = 0,74144 Å); Miessler, 5ª ed., Tabela 5.1, p. 130",
+      "fonte": "Miessler, 5ª ed., p. 126 (OL = 1; um único orbital σ com um par); magnetismo: derivado (nenhum elétron desemparelhado)",
+      "revisao": "ia"
+    },
+    {
+      "id": "H2+", "formula": "H₂⁺", "eletrons_de_valencia": 1, "mistura_sp": false,
+      "ordem_dos_om": ["σ1s", "σ*1s"],
+      "ordem_de_ligacao_livro": 0.5, "magnetismo_livro": null, "magnetismo_derivado": "para",
+      "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": 105.2,
+      "fonte_comprimento": "Miessler, 5ª ed., p. 126 e Tabela 5.1, p. 130 (105,2 pm). O CRC (tabela de constantes de diatômicas) não traz H2⁺.",
+      "fonte": "Miessler, 5ª ed., p. 126 (um elétron no orbital σ, OL = ½); magnetismo: derivado (1 elétron desemparelhado)",
+      "revisao": "ia"
+    },
+    {
+      "id": "He2", "formula": "He₂", "eletrons_de_valencia": 4, "mistura_sp": false,
+      "ordem_dos_om": ["σ1s", "σ*1s"],
+      "ordem_de_ligacao_livro": 0, "magnetismo_livro": null, "magnetismo_derivado": "dia",
+      "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": null,
+      "fonte_comprimento": "sem ligação estável: não há distância de ligação a citar (He₂ só foi detectado em feixes moleculares a baixa pressão e temperatura, Miessler, p. 127)",
+      "fonte": "Miessler, 5ª ed., p. 126–127 (OL = 0; existe como átomos livres); magnetismo: derivado (todos emparelhados)",
+      "revisao": "ia"
+    },
+    {
+      "id": "He2+", "formula": "He₂⁺", "eletrons_de_valencia": 3, "mistura_sp": false,
+      "ordem_dos_om": ["σ1s", "σ*1s"],
+      "ordem_de_ligacao_livro": null, "ordem_de_ligacao_derivado": 0.5,
+      "magnetismo_livro": null, "magnetismo_derivado": "para",
+      "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": null,
+      "uso": "contraste (ordem de ligação ½ com dois elétrons ligantes e um antiligante); NÃO aparece no capítulo 5 do Miessler, por isso o valor é derivado da fórmula da p. 124",
+      "fonte": "derivado da fórmula de ordem de ligação do Miessler, 5ª ed., p. 124 e do diagrama de H₂/He₂, p. 126; o livro não trata He₂⁺ [PENDENTE_FONTE para citar valor experimental]",
+      "revisao": "ia"
+    },
+    {
+      "id": "Li2", "formula": "Li₂", "eletrons_de_valencia": 2, "mistura_sp": true,
+      "ordem_dos_om": ["σ2s", "σ*2s", "π2p", "σ2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 1, "magnetismo_livro": "dia",
+      "comprimento_de_ligacao_pm": 267.29, "comprimento_de_ligacao_miessler_pm": null,
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-83 (r_e = 2,6729 Å). Não está na Tabela 5.1 do Miessler.",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 1; 0 elétrons desemparelhados) e p. 127",
+      "revisao": "ia"
+    },
+    {
+      "id": "Be2", "formula": "Be₂", "eletrons_de_valencia": 4, "mistura_sp": true,
+      "ordem_dos_om": ["σ2s", "σ*2s", "π2p", "σ2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 0, "magnetismo_livro": "dia",
+      "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": null,
+      "fonte_comprimento": "Be₂ não consta da Tabela 5.1 do Miessler nem da tabela de diatômicas do CRC 84ª ed. [PENDENTE_FONTE]",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 0; 0 desemparelhados) e p. 127 (espécie instável; nota V: cálculos dão ligação muito fraca)",
+      "revisao": "ia"
+    },
+    {
+      "id": "B2", "formula": "B₂", "eletrons_de_valencia": 6, "mistura_sp": true,
+      "ordem_dos_om": ["σ2s", "σ*2s", "π2p", "σ2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 1, "magnetismo_livro": "para",
+      "comprimento_de_ligacao_pm": 159.0, "comprimento_de_ligacao_miessler_pm": 159.0,
+      "estado_fundamental_crc": "3Σg− (tripleto: dois elétrons desemparelhados)",
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-81 (r_e = 1,590 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (159,0 pm)",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 1; 2 desemparelhados) e p. 127 (paramagnético; sem a mistura s–p σ2p ficaria abaixo de π2p e o B₂ seria diamagnético)",
+      "revisao": "ia"
+    },
+    {
+      "id": "C2", "formula": "C₂", "eletrons_de_valencia": 8, "mistura_sp": true,
+      "ordem_dos_om": ["σ2s", "σ*2s", "π2p", "σ2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 2, "magnetismo_livro": "dia",
+      "comprimento_de_ligacao_pm": 124.25, "comprimento_de_ligacao_miessler_pm": 124.2,
+      "estado_fundamental_crc": "1Σg+ (singleto)",
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-81 (r_e = 1,2425 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (124,2 pm)",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 2; 0 desemparelhados) e p. 127–128 (duas ligações π e nenhuma σ; diamagnético)",
+      "revisao": "ia"
+    },
+    {
+      "id": "N2", "formula": "N₂", "eletrons_de_valencia": 10, "mistura_sp": true,
+      "ordem_dos_om": ["σ2s", "σ*2s", "π2p", "σ2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 3, "magnetismo_livro": "dia",
+      "comprimento_de_ligacao_pm": 109.77, "comprimento_de_ligacao_miessler_pm": 109.8,
+      "estado_fundamental_crc": "1Σg+ (singleto)",
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-83 (r_e = 1,09769 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (109,8 pm)",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 3; 0 desemparelhados); p. 127–128 (ligação tripla; distância 109,8 pm, energia de dissociação 942 kJ/mol); espectro fotoelétrico mostra π2p abaixo de σ2p, p. 132",
+      "revisao": "ia"
+    },
+    {
+      "id": "O2", "formula": "O₂", "eletrons_de_valencia": 12, "mistura_sp": false,
+      "ordem_dos_om": ["σ2s", "σ*2s", "σ2p", "π2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 2, "magnetismo_livro": "para",
+      "comprimento_de_ligacao_pm": 120.75, "comprimento_de_ligacao_miessler_pm": 120.8,
+      "estado_fundamental_crc": "3Σg− (tripleto: dois elétrons desemparelhados)",
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-83 (r_e = 1,20752 Å); Miessler, 5ª ed., Tabela 5.1 e tabela da p. 128 (120,8 pm)",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 2; 2 desemparelhados) e p. 128 (paramagnético; a estrutura de Lewis O=O prevê diamagnético, p. 122; o O₂ líquido é retido entre os polos de um ímã); espectro fotoelétrico, Fig. 5.11, p. 131",
+      "revisao": "ia"
+    },
+    {
+      "id": "O2+", "formula": "O₂⁺", "eletrons_de_valencia": 11, "mistura_sp": false,
+      "ordem_dos_om": ["σ2s", "σ*2s", "σ2p", "π2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 2.5, "magnetismo_livro": null, "magnetismo_derivado": "para",
+      "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": 111.6,
+      "fonte_comprimento": "Miessler, 5ª ed., tabela da p. 128 e Tabela 5.1, p. 130 (111,6 pm). O CRC (tabela de diatômicas neutras) não traz O₂⁺.",
+      "fonte": "Miessler, 5ª ed., p. 128 (OL = 2,5 na tabela de O₂⁺, O₂, O₂⁻ e O₂²⁻); magnetismo: derivado (1 elétron desemparelhado em π*)",
+      "revisao": "ia"
+    },
+    {
+      "id": "O2-", "formula": "O₂⁻", "eletrons_de_valencia": 13, "mistura_sp": false,
+      "ordem_dos_om": ["σ2s", "σ*2s", "σ2p", "π2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 1.5, "magnetismo_livro": null, "magnetismo_derivado": "para",
+      "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": 135,
+      "fonte_comprimento": "Miessler, 5ª ed., tabela da p. 128 e Tabela 5.1, p. 130 (135 pm; superóxido)",
+      "fonte": "Miessler, 5ª ed., p. 128 (OL = 1,5); magnetismo: derivado (1 elétron desemparelhado em π*)",
+      "revisao": "ia"
+    },
+    {
+      "id": "F2", "formula": "F₂", "eletrons_de_valencia": 14, "mistura_sp": false,
+      "ordem_dos_om": ["σ2s", "σ*2s", "σ2p", "π2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 1, "magnetismo_livro": "dia",
+      "comprimento_de_ligacao_pm": 141.19, "comprimento_de_ligacao_miessler_pm": 141.2,
+      "estado_fundamental_crc": "1Σg+ (singleto)",
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-82 (r_e = 1,41193 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (141,2 pm)",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 1; 0 desemparelhados) e p. 128 (diamagnético, ligação simples; a diferença 2s–2p de 21,5 eV elimina a mistura s–p)",
+      "revisao": "ia"
+    },
+    {
+      "id": "Ne2", "formula": "Ne₂", "eletrons_de_valencia": 16, "mistura_sp": false,
+      "ordem_dos_om": ["σ2s", "σ*2s", "σ2p", "π2p", "π*2p", "σ*2p"],
+      "ordem_de_ligacao_livro": 0, "magnetismo_livro": "dia",
+      "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": null,
+      "fonte_comprimento": "sem ligação estável; não consta do CRC nem do Miessler (Ne₂ é 'espécie transitória', p. 128)",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 0; 0 desemparelhados) e p. 128",
+      "revisao": "ia"
+    },
+    {
+      "id": "CO", "formula": "CO", "eletrons_de_valencia": 10, "mistura_sp": true,
+      "heteronuclear": true,
+      "ordem_dos_om": ["2σ", "2σ*", "1π", "3σ", "1π*", "3σ*"],
+      "ordem_dos_om_nota": "Numeração do Miessler (dentro de cada simetria; 1σ e 1σ* de orbitais 1s omitidos, nota X da p. 135). 2σ vem do 2s do O; 2σ* do 2s do C. HOMO = 3σ (lóbulo maior no C); LUMO = 1π*. Aqui 1π está abaixo de 3σ, como em N₂ (p. 135).",
+      "ordem_de_ligacao_livro": 3, "magnetismo_livro": null, "magnetismo_derivado": "dia",
+      "comprimento_de_ligacao_pm": 112.823, "comprimento_de_ligacao_miessler_pm": 112.8,
+      "estado_fundamental_crc": "1Σ+ (singleto)",
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-81 (r_e = 1,12823 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (112,8 pm)",
+      "fonte": "Miessler, 5ª ed., p. 134–135 (Fig. 5.13; quatro pares ligantes e um antiligante, ordem de ligação 3; nota XI, p. 135: a classificação ligante/antiligante dos σ não é tão simples quanto em H₂)",
+      "revisao": "ia"
+    },
+    {
+      "id": "NO", "formula": "NO", "eletrons_de_valencia": 11, "mistura_sp": null,
+      "heteronuclear": true,
+      "ordem_dos_om": ["2σ", "2σ*", "1π", "3σ", "1π*", "3σ*"],
+      "ordem_dos_om_nota": "DERIVADA por analogia com CO (mesmos orbitais, mais um elétron em 1π*). O capítulo 5 do Miessler NÃO traz o diagrama de NO [PENDENTE_FONTE: confirmar em outro livro].",
+      "ordem_de_ligacao_livro": null, "ordem_de_ligacao_derivado": 2.5,
+      "magnetismo_livro": null, "magnetismo_derivado": "para",
+      "comprimento_de_ligacao_pm": 115.077, "comprimento_de_ligacao_miessler_pm": 115.1,
+      "estado_fundamental_crc": "2Π1/2 (dubleto: 1 elétron desemparelhado, corrobora o paramagnetismo)",
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-83 (r_e = 1,15077 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (NO 115,1 pm; NO⁺ 106,3 pm; NO⁻ 126,7 pm)",
+      "fonte": "Miessler, 5ª ed., Tabela 5.1, p. 130 (distâncias, 11 elétrons de valência); ordem de ligação e magnetismo: derivados da regra da p. 124 e do termo 2Π do CRC, p. 9-83 [PENDENTE_FONTE: valor do livro]",
+      "revisao": "ia"
+    },
+    {
+      "id": "HF", "formula": "HF", "eletrons_de_valencia": 8, "mistura_sp": false,
+      "heteronuclear": true,
+      "ordem_dos_om": ["σ(2s do F, quase não ligante)", "σ", "π (2px, 2py do F, não ligantes)", "σ*"],
+      "ordem_dos_om_nota": "Exemplo 5.3: o 2s do F está mais de 26 eV abaixo do 1s do H (quase sem interação); o 2pz do F (−18,65 eV) combina com o 1s do H (−13,61 eV) em σ e σ*; 2px e 2py do F ficam não ligantes. Sem notação g/u.",
+      "ordem_de_ligacao_livro": 1, "magnetismo_livro": null, "magnetismo_derivado": "dia",
+      "comprimento_de_ligacao_pm": 91.681, "comprimento_de_ligacao_miessler_pm": null,
+      "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-82 (r_e = 0,91681 Å). HF não consta da Tabela 5.1 do Miessler.",
+      "fonte": "Miessler, 5ª ed., Exemplo 5.3, p. 136 (uma ligação σ polar; dois π não ligantes e o σ do 2s ocupados): OL = 1 lida do diagrama, não escrita como número no texto",
+      "revisao": "ia"
+    }
+  ],
+
+  "hibridizacao": {
+    "descricao": "Orbitais híbridos (modelo de ligação localizada). O Miessler diz que o número de orbitais atômicos usados costuma igualar o número estérico do VSEPR (p. 160) e que os híbridos 'são úteis, contanto que seus limites sejam reconhecidos' (p. 159).",
+    "fonte": "Miessler, 5ª ed., seção 5.4.7, p. 159–162 (Fig. 5.34, p. 161); ângulos ideais: Fig. 3.8, p. 52",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "sp", "orbitais_atomicos": "1 s + 1 p", "numero_de_orbitais": 2,
+        "geometria": "linear", "angulo_ideal_graus": [180],
+        "exemplos": ["CO₂ (híbridos sp, p. 160)"],
+        "fonte": "Miessler, 5ª ed., p. 160 e Fig. 5.34, p. 161; ângulo: Fig. 3.8, p. 52 (CO₂, 180°)",
+        "revisao": "ia"
+      },
+      {
+        "id": "sp2", "orbitais_atomicos": "1 s + 2 p", "numero_de_orbitais": 3,
+        "geometria": "trigonal plana", "angulo_ideal_graus": [120],
+        "exemplos": ["SO₃ (p. 160)", "BF₃ (Exemplo 5.4, p. 161–162)", "H₂O na descrição alternativa sp² (p. 160)"],
+        "fonte": "Miessler, 5ª ed., p. 160–162 e Fig. 5.34, p. 161; ângulo: Fig. 3.8, p. 52 (SO₃, 120°)",
+        "revisao": "ia"
+      },
+      {
+        "id": "sp3", "orbitais_atomicos": "1 s + 3 p", "numero_de_orbitais": 4,
+        "geometria": "tetraédrica", "angulo_ideal_graus": [109.5],
+        "exemplos": ["CH₄ (p. 159–160)", "NH₃ (híbridos sp³ com um par isolado, ângulo real 106,6°, p. 160)", "H₂O (descrição sp³, ângulo real 104,5°, p. 160)"],
+        "fonte": "Miessler, 5ª ed., p. 159–160 e Fig. 5.34, p. 161; ângulo: Fig. 3.8, p. 52 (CH₄, 109,5°)",
+        "revisao": "ia"
+      },
+      {
+        "id": "sp3d", "orbitais_atomicos": "1 s + 3 p + 1 d", "numero_de_orbitais": 5,
+        "geometria": "bipirâmide trigonal", "angulo_ideal_graus": [90, 120],
+        "nome_no_livro": "dsp³",
+        "exemplos": ["PCl₅ (geometria, Fig. 3.8, p. 52)", "PF₅ (Exercício 5.11, p. 162: o livro pede ao leitor para determinar o híbrido, sem dar a resposta)"],
+        "aviso_de_rigor": "O Miessler representa 5 e 6 orbitais como dsp³ e d²sp³ (Fig. 5.34, p. 161), com orbitais d. Regra do projeto: NÃO explicar a 'expansão do octeto' por orbitais d; a hipervalência se explica por VSEPR e pela TOM (ligação de 3 centros e 4 elétrons). Usar este item só como rótulo de geometria, com a ressalva.",
+        "fonte": "Miessler, 5ª ed., Fig. 5.34, p. 161; ângulos: Fig. 3.8, p. 52 (PCl₅, 90° e 120°)",
+        "revisao": "ia"
+      },
+      {
+        "id": "sp3d2", "orbitais_atomicos": "1 s + 3 p + 2 d", "numero_de_orbitais": 6,
+        "geometria": "octaédrica", "angulo_ideal_graus": [90],
+        "nome_no_livro": "d²sp³",
+        "exemplos": ["SF₆ (geometria, Fig. 3.8, p. 52)"],
+        "aviso_de_rigor": "Mesmo aviso do sp³d: no livro, d²sp³ aparece na Fig. 5.34 (p. 161) com orbitais d; para metais de transição o modelo é discutido no cap. 10 do livro, não neste módulo.",
+        "fonte": "Miessler, 5ª ed., Fig. 5.34, p. 161; ângulo: Fig. 3.8, p. 52 (SF₆, 90°)",
+        "revisao": "ia"
+      }
+    ]
+  },
+
+  "pendente": [
+    "[PENDENTE_FONTE] NO: ordem de ligação (2,5), magnetismo (paramagnético) e ordem dos OM não estão no capítulo 5 do Miessler; valores derivados do modelo e do termo 2Π do CRC (p. 9-83). Procurar em outro livro-texto (Shriver & Atkins ou o acervo) antes de marcar como 'do livro'.",
+    "[PENDENTE_FONTE] He₂⁺: não aparece no Miessler; ordem de ligação ½ é derivada.",
+    "[PENDENTE_FONTE] Comprimento de ligação de Be₂, Ne₂ e He₂⁺: nenhuma das duas fontes traz.",
+    "[PENDENTE_FONTE] Magnetismo declarado pelo livro para H₂, H₂⁺, He₂, O₂⁺, O₂⁻, CO e HF: o Miessler não dá o rótulo; ficou em 'magnetismo_derivado'.",
+    "[PENDENTE_FONTE] Ordem exata dos OM do O₂⁺ e O₂⁻: o livro só mostra o diagrama de O₂ (p. 126); íons assumem a mesma ordem (inferência).",
+    "[PENDENTE_FONTE] Comprimentos de O₂⁺, O₂⁻ (e H₂⁺): só no Miessler; o CRC 84ª ed. não tem a espécie."
+  ]
+}

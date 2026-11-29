@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "No ferro ($Z = 26$, \\ce{[Ar] 4s^2 3d^6}), calcule pelas regras de Slater a carga nuclear efetiva $Z_{ef}$ sentida por **um elétron 3d**. Ajuste o valor.",
+  "min": 2,
+  "max": 12,
+  "passo": 0.05,
+  "unidade": "",
+  "resposta": 6.25,
+  "tolerancia": 0.05,
+  "dicas": [
+    "Agrupe os elétrons: (1s)(2s,2p)(3s,3p)(3d)(4s,4p). Para um alvo 3d, só contam os grupos do próprio 3d e os da esquerda.",
+    "Os 2 elétrons 4s estão em um grupo à direita do 3d: não blindam (contribuição 0).",
+    "Outros elétrons 3d: 5 × 0,35. Todos os grupos à esquerda do 3d (1s, 2s2p, 3s3p = 2 + 8 + 8 = 18 elétrons): 18 × 1,00. Depois $Z_{ef} = Z - S$."
+  ],
+  "resolucao": "Alvo: um elétron 3d. Mesmo grupo (os outros 5 elétrons 3d): $5 \\times 0{,}35 = 1{,}75$. Grupos à esquerda (1s, 2s2p e 3s3p, 18 elétrons): para alvo d, cada um contribui 1,00, total 18,00. Os 2 elétrons 4s ficam à direita e não contribuem. $S = 19{,}75$ e $Z_{ef} = 26 - 19{,}75 = 6{,}25$. Erro comum: contar o 4s como blindagem (mesmo com 0,85, daria 4,55). Como é uma regra simples, o resultado é aproximado: os valores de Clementi e Raimondi (cálculos SCF) dão cerca de 11,2 para o 3d do Fe, bem diferente. Esse é o tipo de limite que o Miessler comenta (p. 34).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "regras de Slater: Miessler, Química Inorgânica, 5ª ed., p. 30 e 32; método conferido com o Exemplo 2.3 (Ni 3d: Z* = 7,55, p. 33)",
+    "dados": "conta feita com as regras e conferida por script com os exemplos do livro (O 2p = 4,55; Ni 3d = 7,55; Ni 4s = 4,05); configuração do Fe: CRC Handbook, 84ª ed., p. 1-19; Clementi e Raimondi, J. Chem. Phys. 1963, 38, 2686 (3d do Fe = 11,18; lido por fonte secundária, a conferir)"
+  },
+  "modulo": "estrutura-atomica",
+  "revisao": "ia"
+}

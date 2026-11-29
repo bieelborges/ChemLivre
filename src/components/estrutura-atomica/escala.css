@@ -1,0 +1,56 @@
+/* ============================================================
+   escala.css — liga as variáveis da escala de cor (--escala-0 a 5 e --escala-div-0 a 6) ao tema.
+   As PORCENTAGENS não moram aqui: vêm do modelo (MISTURA_SEQUENCIAL e MISTURA_DIVERGENTE em
+   src/lib/estrutura-atomica.ts), que o componente escreve no style como --escala-claro-k e --escala-escuro-k.
+   Este arquivo só escolhe qual das duas escadas vale, com os mesmos seletores de tema do tokens.css
+   (sistema escuro sem escolha manual "claro", ou escolha manual "escuro").
+   Por que duas escadas: no tema escuro a cor da área é clara, e acima de ~46% de mistura o texto perde
+   o contraste de 4,5:1 (o teste do modelo confere isso com as cores reais).
+   ============================================================ */
+.escala-viva {
+  --escala-0: var(--escala-claro-0);
+  --escala-1: var(--escala-claro-1);
+  --escala-2: var(--escala-claro-2);
+  --escala-3: var(--escala-claro-3);
+  --escala-4: var(--escala-claro-4);
+  --escala-5: var(--escala-claro-5);
+  --escala-div-0: var(--escala-div-claro-0);
+  --escala-div-1: var(--escala-div-claro-1);
+  --escala-div-2: var(--escala-div-claro-2);
+  --escala-div-3: var(--escala-div-claro-3);
+  --escala-div-4: var(--escala-div-claro-4);
+  --escala-div-5: var(--escala-div-claro-5);
+  --escala-div-6: var(--escala-div-claro-6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) .escala-viva {
+    --escala-0: var(--escala-escuro-0);
+    --escala-1: var(--escala-escuro-1);
+    --escala-2: var(--escala-escuro-2);
+    --escala-3: var(--escala-escuro-3);
+    --escala-4: var(--escala-escuro-4);
+    --escala-5: var(--escala-escuro-5);
+    --escala-div-0: var(--escala-div-escuro-0);
+    --escala-div-1: var(--escala-div-escuro-1);
+    --escala-div-2: var(--escala-div-escuro-2);
+    --escala-div-3: var(--escala-div-escuro-3);
+    --escala-div-4: var(--escala-div-escuro-4);
+    --escala-div-5: var(--escala-div-escuro-5);
+    --escala-div-6: var(--escala-div-escuro-6);
+  }
+}
+:root[data-tema="escuro"] .escala-viva {
+  --escala-0: var(--escala-escuro-0);
+  --escala-1: var(--escala-escuro-1);
+  --escala-2: var(--escala-escuro-2);
+  --escala-3: var(--escala-escuro-3);
+  --escala-4: var(--escala-escuro-4);
+  --escala-5: var(--escala-escuro-5);
+  --escala-div-0: var(--escala-div-escuro-0);
+  --escala-div-1: var(--escala-div-escuro-1);
+  --escala-div-2: var(--escala-div-escuro-2);
+  --escala-div-3: var(--escala-div-escuro-3);
+  --escala-div-4: var(--escala-div-escuro-4);
+  --escala-div-5: var(--escala-div-escuro-5);
+  --escala-div-6: var(--escala-div-escuro-6);
+}

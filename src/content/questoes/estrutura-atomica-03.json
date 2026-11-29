@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "A primeira energia de ionização do magnésio (7,65 eV) é maior que a do alumínio (5,99 eV), embora o Al tenha mais prótons e esteja à direita no mesmo período. Qual é a explicação mais adequada?",
+  "alternativas": [
+    {
+      "texto": "O elétron que sai do Al é um 3p, que penetra menos que o 3s do Mg: fica mais exposto à blindagem e é mais fácil de remover.",
+      "correta": true,
+      "porque": "Correto. Um elétron 3p tem menor probabilidade perto do núcleo que um 3s da mesma camada, é blindado pelos 3s e fica menos preso. É a mesma lógica da anomalia B < Be (Miessler, p. 36–37). Observação: as regras de Slater tratam 3s e 3p como um só grupo e dão até um $Z_{ef}$ maior para o Al (3,50 contra 2,85 do Mg), então elas sozinhas não explicam esta anomalia."
+    },
+    {
+      "texto": "O Al tem menor carga nuclear efetiva que o Mg, por isso o elétron de valência é menos atraído.",
+      "correta": false,
+      "porque": "A carga nuclear efetiva do Al é maior que a do Mg (pelas regras de Slater, 3,50 e 2,85). Se a única causa fosse $Z_{ef}$, a EI do Al seria maior. A diferença vem do tipo de orbital (3p, menos penetrante)."
+    },
+    {
+      "texto": "O Mg tem a camada de valência totalmente preenchida, e é sempre impossível remover elétrons de um subnível completo.",
+      "correta": false,
+      "porque": "Não é impossível: o Mg perde dois elétrons com facilidade. O que ocorre é que o 3s, mais penetrante, fica mais preso que o 3p do Al. 'Subnível completo é estável' é uma simplificação que não é a causa principal aqui."
+    },
+    {
+      "texto": "O raio do Al é maior que o do Mg, e por isso o elétron está mais longe do núcleo.",
+      "correta": false,
+      "porque": "O raio covalente do Al (121 pm) é menor que o do Mg (141 pm), não maior. A tendência no período é o raio diminuir; a causa da queda da EI não é o raio."
+    }
+  ],
+  "dicas": [
+    "Compare as configurações: Mg termina em 3s², Al em 3s² 3p¹. Qual elétron sai primeiro no Al?",
+    "Para a mesma camada (n = 3), qual orbital tem maior probabilidade perto do núcleo: 3s ou 3p?",
+    "Quanto mais penetrante o orbital, menos ele é blindado pelos outros elétrons e mais preso fica."
+  ],
+  "resolucao": "O Mg ([Ne] 3s²) perde um elétron 3s; o Al ([Ne] 3s² 3p¹) perde o 3p. O orbital 3s penetra mais perto do núcleo que o 3p e é, por isso, mais preso. O elétron 3p do Al é parcialmente blindado pelos 3s², e sua remoção custa menos energia: 5,99 eV contra 7,65 eV. É o mesmo padrão de B < Be, no período anterior. Atenção: pelas regras de Slater, 3s e 3p ficam no mesmo grupo e seus elétrons contam do mesmo modo, então elas dão $Z_{ef}$ = 3,50 (Al 3p) e 2,85 (Mg 3s); a anomalia aparece justamente onde as regras simples não diferenciam s de p.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "anomalia da EI e penetração: Miessler, 5ª ed., p. 36–37 (Fig. 2.13, p. 37) e p. 21–24 (funções radiais)",
+    "dados": "EI: CRC Handbook, 84ª ed., p. 10-178 (Mg 7,64624 eV; Al 5,98577 eV); raios covalentes: Cordero 2008 (Mg 141 pm; Al 121 pm); Z_ef pelas regras de Slater, calculadas por script"
+  },
+  "modulo": "estrutura-atomica",
+  "revisao": "ia"
+}

@@ -76,6 +76,7 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
 <style>
   .pagina {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* um filho largo não alarga a página: ele rola ou quebra dentro da coluna */
     gap: var(--espaco-5);
     padding-block: var(--espaco-5);
     max-width: calc(var(--largura-leitura) + var(--espaco-6) * 2);
@@ -97,6 +98,7 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
   /* Texto do módulo: parágrafos e títulos com respiro. */
   .texto {
     display: grid;
+    grid-template-columns: minmax(0, 1fr); /* sem isto, uma tabela larga alarga todos os parágrafos */
     gap: var(--espaco-3);
   }
   .texto :global(h2) {
@@ -111,7 +113,9 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
   }
   /* tabelas e citações do texto do módulo */
   .texto :global(table) {
-    width: 100%;
+    display: block; /* no celular a tabela rola dentro dela, sem alargar a página */
+    max-width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
     font-size: var(--tamanho-rotulo);
   }

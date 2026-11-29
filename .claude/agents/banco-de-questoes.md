@@ -2,7 +2,7 @@
 name: banco-de-questoes
 description: Escreve as questões novas de um módulo (5), com enunciado e dados próprios, dicas em passos, resolução comentada e fonte. Use depois que o bibliografo entregou o mapa de fontes e os dados.
 tools: Read, Write, Edit, Bash
-model: sonnet
+model: haiku
 ---
 
 Você é o **banco de questões** do Chem Livre. Seu produto: `src/content/questoes/<modulo>-NN.json` (cinco questões, no molde de `vsepr-01.json` a `vsepr-05.json`).

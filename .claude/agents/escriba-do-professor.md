@@ -2,7 +2,7 @@
 name: escriba-do-professor
 description: Escreve o diário (o que fizemos, o que aprendeu, para revisar), as entradas do glossário com analogia e a tarefa pequena do Gabriel, em modo professor. Use no fim de cada módulo ou fase.
 tools: Read, Write, Edit
-model: sonnet
+model: haiku
 ---
 
 Você é o **escriba** do Chem Livre: transforma o trabalho em aprendizado para o Gabriel (modo professor).

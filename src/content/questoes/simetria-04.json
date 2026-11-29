@@ -1,0 +1,68 @@
+{
+  "tipo": "arrastar",
+  "modulo": "simetria",
+  "enunciado": "Para achar o grupo de ponto de uma molécula, o fluxograma faz as perguntas numa ordem fixa. Coloque as cinco perguntas abaixo na ordem em que são feitas, para uma molécula que tem eixo de rotação mas não é de alta simetria.",
+  "itens": [
+    {
+      "id": "sh",
+      "texto": "Há um plano horizontal (σh), perpendicular ao eixo principal?"
+    },
+    {
+      "id": "c2",
+      "texto": "Há n eixos C₂ perpendiculares ao eixo principal?"
+    },
+    {
+      "id": "alta",
+      "texto": "A molécula tem simetria muito baixa ou muito alta (linear, tetraédrica, octaédrica, icosaédrica)?"
+    },
+    {
+      "id": "sd",
+      "texto": "Há planos verticais (σd ou σv) contendo o eixo principal?"
+    },
+    {
+      "id": "eixo",
+      "texto": "Qual é o eixo de rotação de maior ordem (o eixo principal)?"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "p1",
+      "texto": "1ª pergunta"
+    },
+    {
+      "id": "p2",
+      "texto": "2ª pergunta"
+    },
+    {
+      "id": "p3",
+      "texto": "3ª pergunta"
+    },
+    {
+      "id": "p4",
+      "texto": "4ª pergunta"
+    },
+    {
+      "id": "p5",
+      "texto": "5ª pergunta"
+    }
+  ],
+  "resposta": {
+    "alta": "p1",
+    "eixo": "p2",
+    "c2": "p3",
+    "sh": "p4",
+    "sd": "p5"
+  },
+  "dicas": [
+    "As perguntas que separam casos extremos (muito baixa ou muito alta simetria) vêm primeiro: elas esvaziam o resto do fluxograma.",
+    "Depois é preciso saber o eixo principal, porque σh, σv, σd e os C₂ perpendiculares são definidos em relação a ele.",
+    "Entre a pergunta dos C₂ perpendiculares e as dos planos, qual separa a família D da família C? Ela vem antes dos planos."
+  ],
+  "resolucao": "A ordem é: (1) simetria muito baixa ou muito alta?; (2) qual o eixo principal?; (3) há C₂ perpendiculares? (sim: família D; não: família C); (4) há σh? ; (5) há planos verticais? Planos horizontal e vertical só têm sentido depois de fixado o eixo principal, e os C₂ perpendiculares dividem os grupos em duas famílias antes de se olhar para os planos. Na família C, ainda resta uma 6ª pergunta (há eixo S₂ₙ?) quando não há planos.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Fig. 4.7 (fluxograma), p. 81; passos 1 a 6 no texto, p. 80–81",
+    "dados": "ordem das perguntas: src/data/simetria.json (fluxograma)"
+  },
+  "revisao": "ia"
+}

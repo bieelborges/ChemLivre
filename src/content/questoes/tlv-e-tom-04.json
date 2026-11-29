@@ -1,0 +1,38 @@
+{
+  "tipo": "arrastar",
+  "modulo": "tlv-e-tom",
+  "enunciado": "Ordene as moléculas diatômicas abaixo da distância de ligação mais curta (1.º) para a mais longa (5.º). Entre as de mesma ordem de ligação (OL), lembre-se de que átomos maiores ficam mais distantes.",
+  "itens": [
+    { "id": "b2", "texto": "\\ce{B2} (OL = 1)" },
+    { "id": "c2", "texto": "\\ce{C2} (OL = 2)" },
+    { "id": "n2", "texto": "\\ce{N2} (OL = 3)" },
+    { "id": "o2", "texto": "\\ce{O2} (OL = 2)" },
+    { "id": "f2", "texto": "\\ce{F2} (OL = 1)" }
+  ],
+  "alvos": [
+    { "id": "p1", "texto": "1.º (mais curta)" },
+    { "id": "p2", "texto": "2.º" },
+    { "id": "p3", "texto": "3.º" },
+    { "id": "p4", "texto": "4.º" },
+    { "id": "p5", "texto": "5.º (mais longa)" }
+  ],
+  "resposta": {
+    "n2": "p1",
+    "o2": "p2",
+    "c2": "p3",
+    "f2": "p4",
+    "b2": "p5"
+  },
+  "dicas": [
+    "Quanto maior a ordem de ligação, mais curta a ligação: comece pela que tem OL = 3 e deixe as de OL = 1 para o fim.",
+    "Dentro de cada par com mesma OL, compare o tamanho dos átomos: B é maior que F; C é maior que O.",
+    "Ordem esperada: N₂ < O₂ < C₂ < F₂ < B₂. Observe que a ordem de ligação sozinha não ordena todas: ela separa os grupos, o tamanho do átomo desempata."
+  ],
+  "resolucao": "A ordem de ligação separa três grupos: N₂ (OL 3, a mais curta), O₂ e C₂ (OL 2) e F₂ e B₂ (OL 1, as mais longas). Dentro de cada grupo, o desempate vem do tamanho do átomo: o O é menor que o C, então O₂ (120,75 pm) é mais curta que C₂ (124,25 pm); e o F é menor que o B, então F₂ (141,19 pm) é mais curta que B₂ (159,0 pm). N₂ (109,77 pm) < O₂ < C₂ < F₂ < B₂. A diferença entre O₂ e C₂ é de só cerca de 3,5 pm: a ordem de ligação explica a tendência geral, mas os valores medidos têm a palavra final.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed.: Tabela 5.1, p. 130 (distâncias); ordens de ligação: Fig. 5.7, p. 126 e p. 127–128",
+    "dados": "r_e: CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-81 a 9-83 (N₂ 109,77 pm; O₂ 120,75 pm; C₂ 124,25 pm; F₂ 141,19 pm; B₂ 159,0 pm)"
+  },
+  "revisao": "ia"
+}

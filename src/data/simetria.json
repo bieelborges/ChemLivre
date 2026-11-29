@@ -1,0 +1,2980 @@
+{
+  "_leia": "Dados do módulo 3 (Simetria e grupos de ponto). 'moleculas': coordenadas cartesianas em Å, centradas no centro de massa geométrico ou no átomo central, eixo principal ao longo de z; 'geometria' = 'experimental' (comprimentos e ângulos do CRC Handbook, 84ª ed., seção 9) ou 'idealizada' (matemática, com comprimentos emprestados do CRC ou escala ilustrativa; o campo 'notas' diz qual). 'grupo' é o do livro (Miessler, p. indicada em 'grupo_no_livro') e é conferido numericamente nos testes do modelo. 'fluxograma': Figura 4.7 do Miessler, p. 81. 'tabelas_de_caracteres': Apêndice C do Miessler, p. 625–634, conferidas por ortogonalidade. Estado de revisão em 'revisao': 'ia' (conferido com a fonte por IA) → 'comunidade' → 'autor' (só o Gabriel).",
+  "fonte": "G. L. Miessler, P. J. Fischer, D. A. Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 4 (p. 75–102) e Apêndice C (p. 625–634); CRC Handbook of Chemistry and Physics, 84ª ed., seção 9 (p. 9-16 a 9-34). Página impressa = página do PDF − 15 (Miessler).",
+  "revisao": "ia",
+  "moleculas": [
+    {
+      "id": "CHFClBr",
+      "formula": "CHFClBr",
+      "nome": "bromoclorofluorometano",
+      "grupo": "C1",
+      "atomos": [
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 0.6276,
+          "y": 0.6276,
+          "z": 0.6276
+        },
+        {
+          "el": "F",
+          "x": 0.765,
+          "y": -0.765,
+          "z": -0.765
+        },
+        {
+          "el": "Cl",
+          "x": -1.0115,
+          "y": 1.0115,
+          "z": -1.0115
+        },
+        {
+          "el": "Br",
+          "x": -1.1172,
+          "y": -1.1172,
+          "z": 1.1172
+        }
+      ],
+      "geometria": "idealizada",
+      "notas": "Geometria idealizada: os cinco comprimentos vêm de moléculas diferentes e os ângulos são os do tetraedro; serve só para ilustrar a simetria (C1: nenhuma além de E).",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.2, p. 82 (exemplo de C1); texto p. 83",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”: C–H 1,087 (CH4, p. 9-34); C–F 1,325 e C–Cl 1,752 (CClF3, p. 9-17); C–Br 1,935 (CBr4, p. 9-16). Ângulos tetraédricos ideais (109,47°) por geometria.",
+      "revisao": "ia"
+    },
+    {
+      "id": "H2C=CClBr",
+      "formula": "C2H2ClBr",
+      "nome": "1-bromo-1-cloroeteno",
+      "grupo": "Cs",
+      "atomos": [
+        {
+          "el": "C",
+          "x": -0.6695,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": 0.6695,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.213,
+          "y": 0.9414,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.213,
+          "y": -0.9414,
+          "z": 0.0
+        },
+        {
+          "el": "Cl",
+          "x": 1.5455,
+          "y": 1.5173,
+          "z": 0.0
+        },
+        {
+          "el": "Br",
+          "x": 1.637,
+          "y": -1.6758,
+          "z": 0.0
+        }
+      ],
+      "geometria": "idealizada",
+      "notas": "Molécula planar com ângulos de 120° (idealizada); o único elemento de simetria além de E é o plano molecular.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.2, p. 82 (exemplo de Cs)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”: C=C 1,339 e C–H 1,087 (etileno, p. 9-31); C–Cl 1,752 (CClF3, p. 9-17); C–Br 1,935 (CBr4, p. 9-16). Todos os ângulos = 120° por geometria.",
+      "revisao": "ia"
+    },
+    {
+      "id": "HClBrC-CHClBr",
+      "formula": "C2H2Cl2Br2",
+      "nome": "1,2-dibromo-1,2-dicloroetano (alternado, anti, forma meso)",
+      "grupo": "Ci",
+      "atomos": [
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.7676
+        },
+        {
+          "el": "Br",
+          "x": 1.8243,
+          "y": 0.0,
+          "z": -1.4126
+        },
+        {
+          "el": "Cl",
+          "x": -0.8259,
+          "y": 1.4305,
+          "z": -1.3516
+        },
+        {
+          "el": "H",
+          "x": -0.5157,
+          "y": -0.8932,
+          "z": -1.1323
+        },
+        {
+          "el": "C",
+          "x": -0.0,
+          "y": -0.0,
+          "z": 0.7676
+        },
+        {
+          "el": "Br",
+          "x": -1.8243,
+          "y": -0.0,
+          "z": 1.4126
+        },
+        {
+          "el": "Cl",
+          "x": 0.8259,
+          "y": -1.4305,
+          "z": 1.3516
+        },
+        {
+          "el": "H",
+          "x": 0.5157,
+          "y": 0.8932,
+          "z": 1.1323
+        }
+      ],
+      "geometria": "idealizada",
+      "notas": "Conformação alternada com os dois carbonos “opostos” (anti); o centro de inversão está no meio da ligação C–C.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.2, p. 82 (exemplo de Ci)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”: C–C 1,5351 e C–H 1,0940 (etano, p. 9-31); C–Cl 1,752 (CClF3, p. 9-17); C–Br 1,935 (CBr4, p. 9-16). Ângulos tetraédricos ideais.",
+      "revisao": "ia"
+    },
+    {
+      "id": "H2O",
+      "formula": "H2O",
+      "nome": "água",
+      "grupo": "C2v",
+      "atomos": [
+        {
+          "el": "O",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 0.7571,
+          "y": 0.0,
+          "z": -0.5861
+        },
+        {
+          "el": "H",
+          "x": -0.7571,
+          "y": 0.0,
+          "z": -0.5861
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Estrutura de equilíbrio em fase gasosa; molécula no plano xz, eixo C2 = z (convenção do livro).",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), seção 4.3.2, p. 92 (água é C2v)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-19: O–H (re) 0,9575 Å; ∠HOH (θe) 104,51°.",
+      "revisao": "ia"
+    },
+    {
+      "id": "NH3",
+      "formula": "NH3",
+      "nome": "amônia",
+      "grupo": "C3v",
+      "atomos": [
+        {
+          "el": "N",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 0.9375,
+          "y": 0.0,
+          "z": -0.381
+        },
+        {
+          "el": "H",
+          "x": -0.4688,
+          "y": 0.8119,
+          "z": -0.381
+        },
+        {
+          "el": "H",
+          "x": -0.4688,
+          "y": -0.8119,
+          "z": -0.381
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Estrutura de equilíbrio em fase gasosa; eixo C3 = z, par isolado do lado +z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Figura 4.11, p. 85 (NH3 é C3v)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-20: N–H (re) 1,012 Å; ∠HNH (θe) 106,7°. Posições dos H obtidas por geometria a partir desses dois valores.",
+      "revisao": "ia"
+    },
+    {
+      "id": "BrF5",
+      "formula": "BrF5",
+      "nome": "pentafluoreto de bromo (pirâmide de base quadrada)",
+      "grupo": "C4v",
+      "atomos": [
+        {
+          "el": "Br",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.753
+        },
+        {
+          "el": "F",
+          "x": 1.7466,
+          "y": 0.0,
+          "z": 0.1497
+        },
+        {
+          "el": "F",
+          "x": 0.0,
+          "y": 1.7466,
+          "z": 0.1497
+        },
+        {
+          "el": "F",
+          "x": -1.7466,
+          "y": 0.0,
+          "z": 0.1497
+        },
+        {
+          "el": "F",
+          "x": -0.0,
+          "y": -1.7466,
+          "z": 0.1497
+        }
+      ],
+      "geometria": "idealizada",
+      "notas": "Todas as ligações Br–F com o comprimento médio 1,753 Å (o CRC dá só a média e a diferença); o ângulo de 85,1° é o do CRC. Idealização: a diferença axial–equatorial é ignorada.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 87 (BrF5 piramidal quadrado é C4v)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-16: Br–F (média) 1,753 Å; ∠FaxBrFeq 85,1°; diferença (Br–Feq) − (Br–Fax) = 0,069 Å (não usada aqui).",
+      "revisao": "ia"
+    },
+    {
+      "id": "OHC-CHO",
+      "formula": "C2H2O2",
+      "nome": "glioxal (conformação trans)",
+      "grupo": "C2h",
+      "atomos": [
+        {
+          "el": "C",
+          "x": -0.763,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": 0.763,
+          "y": -0.0,
+          "z": -0.0
+        },
+        {
+          "el": "O",
+          "x": -1.3908,
+          "y": 1.0367,
+          "z": 0.0
+        },
+        {
+          "el": "O",
+          "x": 1.3908,
+          "y": -1.0367,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.4411,
+          "y": -0.9064,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 1.4411,
+          "y": 0.9064,
+          "z": 0.0
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Planar no plano xy, eixo C2 = z (perpendicular ao plano). O CRC diz que o C2h é suposto, não medido; ∠CCH = 360° − 121,2° − 112° = 126,8° por geometria plana.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 87 (trans-N2F2 é C2h; o glioxal trans é o análogo planar)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-33: C–C 1,526; C=O 1,212; C–H 1,132 Å; ∠CCO 121,2°; ∠HCO 112°; conformação trans, “C2h (assumed)” (o CRC marca a simetria como assumida).",
+      "revisao": "ia"
+    },
+    {
+      "id": "H2O2",
+      "formula": "H2O2",
+      "nome": "peróxido de hidrogênio",
+      "grupo": "C2",
+      "atomos": [
+        {
+          "el": "O",
+          "x": -0.7375,
+          "y": -0.0,
+          "z": 0.0
+        },
+        {
+          "el": "O",
+          "x": 0.7375,
+          "y": -0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -0.8176,
+          "y": 0.8255,
+          "z": 0.4785
+        },
+        {
+          "el": "H",
+          "x": 0.8176,
+          "y": -0.8255,
+          "z": 0.4785
+        }
+      ],
+      "geometria": "idealizada",
+      "notas": "O–H emprestado da água (o CRC não traz esse valor para o H2O2); o resto é do CRC. Eixo C2 = z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Figuras 4.9–4.12, p. 84–86 (H2O2 é C2)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-19: O–O 1,475 Å; ∠OOH 94,8°; ângulo diedro 119,8° (C2). O comprimento O–H não consta na linha do H2O2: usado 0,9575 Å (O–H da água, p. 9-19).",
+      "revisao": "ia"
+    },
+    {
+      "id": "BF3",
+      "formula": "BF3",
+      "nome": "trifluoreto de boro",
+      "grupo": "D3h",
+      "atomos": [
+        {
+          "el": "B",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 1.313,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": -0.6565,
+          "y": 1.1371,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": -0.6565,
+          "y": -1.1371,
+          "z": 0.0
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Planar trigonal; eixo C3 = z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 87 (BF3 é D3h)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-16: B–F 1,313 Å (D3h, ED, IR).",
+      "revisao": "ia"
+    },
+    {
+      "id": "XeF4",
+      "formula": "XeF4",
+      "nome": "tetrafluoreto de xenônio",
+      "grupo": "D4h",
+      "atomos": [
+        {
+          "el": "Xe",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 1.94,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 0.0,
+          "y": 1.94,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": -1.94,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": -0.0,
+          "y": -1.94,
+          "z": 0.0
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Quadrado plano; eixo C4 = z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Exemplo 4.2, p. 88 (XeF4 é D4h)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-23: Xe–F 1,94 Å (D4h, ED).",
+      "revisao": "ia"
+    },
+    {
+      "id": "C6H6",
+      "formula": "C6H6",
+      "nome": "benzeno",
+      "grupo": "D6h",
+      "atomos": [
+        {
+          "el": "C",
+          "x": 1.399,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": 0.6995,
+          "y": 1.2116,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": -0.6995,
+          "y": 1.2116,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": -1.399,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": -0.6995,
+          "y": -1.2116,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": 0.6995,
+          "y": -1.2116,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 2.5,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 1.25,
+          "y": 2.1651,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.25,
+          "y": 2.1651,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -2.5,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.25,
+          "y": -2.1651,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 1.25,
+          "y": -2.1651,
+          "z": 0.0
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Hexágono regular plano (idealização do anel); eixo C6 = z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 87 (benzeno é D6h)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-25: C–C 1,399 e C–H 1,101 Å (ED, IR). Hexágono regular por geometria: raio do anel = C–C.",
+      "revisao": "ia"
+    },
+    {
+      "id": "C2H6",
+      "formula": "C2H6",
+      "nome": "etano (conformação alternada)",
+      "grupo": "D3d",
+      "atomos": [
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.7675
+        },
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.7675
+        },
+        {
+          "el": "H",
+          "x": 1.0202,
+          "y": 0.0,
+          "z": 1.1626
+        },
+        {
+          "el": "H",
+          "x": 0.5101,
+          "y": 0.8835,
+          "z": -1.1626
+        },
+        {
+          "el": "H",
+          "x": -0.5101,
+          "y": 0.8835,
+          "z": 1.1626
+        },
+        {
+          "el": "H",
+          "x": -1.0202,
+          "y": 0.0,
+          "z": -1.1626
+        },
+        {
+          "el": "H",
+          "x": -0.5101,
+          "y": -0.8835,
+          "z": 1.1626
+        },
+        {
+          "el": "H",
+          "x": 0.5101,
+          "y": -0.8835,
+          "z": -1.1626
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Alternado (diedro de 60° entre os H dos dois carbonos); eixo C3 = z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Figura 4.11, p. 85 (etano alternado é D3d)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-31: C–C 1,5351; C–H 1,0940 Å; ∠CCH 111,17° (conformação alternada, MW).",
+      "revisao": "ia"
+    },
+    {
+      "id": "H2C=C=CH2",
+      "formula": "C3H4",
+      "nome": "aleno (propadieno)",
+      "grupo": "D2d",
+      "atomos": [
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.3084
+        },
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.3084
+        },
+        {
+          "el": "H",
+          "x": 0.9327,
+          "y": 0.0,
+          "z": 1.8666
+        },
+        {
+          "el": "H",
+          "x": -0.9327,
+          "y": 0.0,
+          "z": 1.8666
+        },
+        {
+          "el": "H",
+          "x": 0.0,
+          "y": 0.9327,
+          "z": -1.8666
+        },
+        {
+          "el": "H",
+          "x": 0.0,
+          "y": -0.9327,
+          "z": -1.8666
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Os dois grupos CH2 ficam em planos perpendiculares entre si; eixo S4 = z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 88 (aleno é D2d)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-25: C=C 1,3084; C–H 1,087 Å; ∠HCH 118,2° (IR). Esqueleto C=C=C linear, planos dos dois CH2 perpendiculares (idealização por simetria).",
+      "revisao": "ia"
+    },
+    {
+      "id": "C2H4",
+      "formula": "C2H4",
+      "nome": "eteno (etileno)",
+      "grupo": "D2h",
+      "atomos": [
+        {
+          "el": "C",
+          "x": -0.6695,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": 0.6695,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 1.2342,
+          "y": 0.9288,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 1.2342,
+          "y": -0.9288,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.2342,
+          "y": 0.9288,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.2342,
+          "y": -0.9288,
+          "z": 0.0
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Planar no plano xy, C=C ao longo de x.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), tabela de caracteres do D2h, p. 630 (o livro não traz o eteno como exemplo; o grupo vem do fluxograma, Fig. 4.7, p. 81)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-31: C–H 1,087; C=C 1,339 Å; ∠CCH 121,3° (MW).",
+      "revisao": "ia"
+    },
+    {
+      "id": "CH4",
+      "formula": "CH4",
+      "nome": "metano",
+      "grupo": "Td",
+      "atomos": [
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 0.6276,
+          "y": 0.6276,
+          "z": 0.6276
+        },
+        {
+          "el": "H",
+          "x": 0.6276,
+          "y": -0.6276,
+          "z": -0.6276
+        },
+        {
+          "el": "H",
+          "x": -0.6276,
+          "y": 0.6276,
+          "z": -0.6276
+        },
+        {
+          "el": "H",
+          "x": -0.6276,
+          "y": -0.6276,
+          "z": 0.6276
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Tetraedro regular.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.3 e texto, p. 83 (CH4 é Td)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-34: C–H (re) 1,087 Å. Tetraedro regular por geometria (H em vértices alternados de um cubo).",
+      "revisao": "ia"
+    },
+    {
+      "id": "SF6",
+      "formula": "SF6",
+      "nome": "hexafluoreto de enxofre",
+      "grupo": "Oh",
+      "atomos": [
+        {
+          "el": "S",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 1.561,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": -1.561,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 0.0,
+          "y": 1.561,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 0.0,
+          "y": -1.561,
+          "z": 0.0
+        },
+        {
+          "el": "F",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.561
+        },
+        {
+          "el": "F",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.561
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Octaedro regular.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.3 e texto, p. 83 (SF6 é Oh)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-21: S–F 1,561 Å (Oh, ED).",
+      "revisao": "ia"
+    },
+    {
+      "id": "B12H12",
+      "formula": "[B12H12]2-",
+      "nome": "íon dodecaidro-closo-dodecaborato(2−)",
+      "grupo": "Ih",
+      "atomos": [
+        {
+          "el": "B",
+          "x": 0.0,
+          "y": 0.5257,
+          "z": 0.8507
+        },
+        {
+          "el": "B",
+          "x": 0.5257,
+          "y": 0.8507,
+          "z": 0.0
+        },
+        {
+          "el": "B",
+          "x": 0.8507,
+          "y": 0.0,
+          "z": 0.5257
+        },
+        {
+          "el": "B",
+          "x": 0.0,
+          "y": 0.5257,
+          "z": -0.8507
+        },
+        {
+          "el": "B",
+          "x": 0.5257,
+          "y": -0.8507,
+          "z": 0.0
+        },
+        {
+          "el": "B",
+          "x": -0.8507,
+          "y": 0.0,
+          "z": 0.5257
+        },
+        {
+          "el": "B",
+          "x": 0.0,
+          "y": -0.5257,
+          "z": 0.8507
+        },
+        {
+          "el": "B",
+          "x": -0.5257,
+          "y": 0.8507,
+          "z": 0.0
+        },
+        {
+          "el": "B",
+          "x": 0.8507,
+          "y": 0.0,
+          "z": -0.5257
+        },
+        {
+          "el": "B",
+          "x": 0.0,
+          "y": -0.5257,
+          "z": -0.8507
+        },
+        {
+          "el": "B",
+          "x": -0.5257,
+          "y": -0.8507,
+          "z": 0.0
+        },
+        {
+          "el": "B",
+          "x": -0.8507,
+          "y": 0.0,
+          "z": -0.5257
+        },
+        {
+          "el": "H",
+          "x": 0.0,
+          "y": 1.0515,
+          "z": 1.7013
+        },
+        {
+          "el": "H",
+          "x": 1.0515,
+          "y": 1.7013,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 1.7013,
+          "y": 0.0,
+          "z": 1.0515
+        },
+        {
+          "el": "H",
+          "x": 0.0,
+          "y": 1.0515,
+          "z": -1.7013
+        },
+        {
+          "el": "H",
+          "x": 1.0515,
+          "y": -1.7013,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.7013,
+          "y": 0.0,
+          "z": 1.0515
+        },
+        {
+          "el": "H",
+          "x": 0.0,
+          "y": -1.0515,
+          "z": 1.7013
+        },
+        {
+          "el": "H",
+          "x": -1.0515,
+          "y": 1.7013,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 1.7013,
+          "y": 0.0,
+          "z": -1.0515
+        },
+        {
+          "el": "H",
+          "x": 0.0,
+          "y": -1.0515,
+          "z": -1.7013
+        },
+        {
+          "el": "H",
+          "x": -1.0515,
+          "y": -1.7013,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": -1.7013,
+          "y": 0.0,
+          "z": -1.0515
+        }
+      ],
+      "geometria": "idealizada",
+      "notas": "Os números não são ångströms reais: só mostram a simetria Ih. Comprimentos B–B e B–H reais: [PENDENTE_FONTE].",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.3, p. 83 ([B12H12]2− é Ih)",
+      "fonte": "Icosaedro regular por geometria: 12 B a distância 1,0 do centro, cada H alinhado com seu B a distância 2,0. ESCALA ILUSTRATIVA (sem comprimento de fonte).",
+      "revisao": "ia"
+    },
+    {
+      "id": "HCl",
+      "formula": "HCl",
+      "nome": "cloreto de hidrogênio",
+      "grupo": "C∞v",
+      "atomos": [
+        {
+          "el": "Cl",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "H",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.2746
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Linear, ao longo de z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), texto p. 83 (HCl é C∞v)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-18: H–Cl (re) 1,2746 Å (MW).",
+      "revisao": "ia"
+    },
+    {
+      "id": "CO2",
+      "formula": "CO2",
+      "nome": "dióxido de carbono",
+      "grupo": "D∞h",
+      "atomos": [
+        {
+          "el": "C",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "O",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.16
+        },
+        {
+          "el": "O",
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.16
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Linear, ao longo de z.",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), texto p. 83 (CO2 é D∞h)",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-17: C=O (re) 1,1600 Å (IR).",
+      "revisao": "ia"
+    }
+  ],
+  "fluxograma": {
+    "_leia": "Árvore de decisão da Figura 4.7 (p. 81). 'sim'/'nao' apontam para o 'id' de outro nó ou, se não houver nó com esse id, para um GRUPO (ou família de grupos: Dnh, Dnd, Dn, Cnh, Cnv, S2n, Cn, em que n é o da ordem do eixo principal). Nós com 'complemento: true' NÃO estão na figura: detalham, com as Tabelas 4.2 e 4.3 e o texto das p. 82–83, a folha 'C1, Cs, Ci' e a folha 'Td, Oh, C∞v, D∞h, Ih'. 'passo' é o número do passo no livro.",
+    "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81",
+    "revisao": "ia",
+    "inicio": "baixa",
+    "nos": [
+      {
+        "id": "baixa",
+        "passo": 1,
+        "pergunta": "A molécula tem simetria muito baixa (só E, só um plano ou só um centro de inversão)?",
+        "sim": "baixa_E",
+        "nao": "alta",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81",
+        "folha_do_livro": [
+          "C1",
+          "Cs",
+          "Ci"
+        ]
+      },
+      {
+        "id": "baixa_E",
+        "passo": 1,
+        "pergunta": "Tem apenas a operação identidade (E), sem nenhum outro elemento?",
+        "sim": "C1",
+        "nao": "baixa_plano",
+        "complemento": true,
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.2, p. 82"
+      },
+      {
+        "id": "baixa_plano",
+        "passo": 1,
+        "pergunta": "O único elemento além de E é um plano de reflexão?",
+        "sim": "Cs",
+        "nao": "Ci",
+        "complemento": true,
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.2, p. 82 (o outro caso é só um centro de inversão)"
+      },
+      {
+        "id": "alta",
+        "passo": 1,
+        "pergunta": "A molécula tem alta simetria (linear, tetraédrica, octaédrica ou icosaédrica)?",
+        "sim": "alta_linear",
+        "nao": "principal",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81",
+        "folha_do_livro": [
+          "Td",
+          "Oh",
+          "C∞v",
+          "D∞h",
+          "Ih"
+        ]
+      },
+      {
+        "id": "alta_linear",
+        "passo": 1,
+        "pergunta": "A molécula é linear?",
+        "sim": "alta_linear_i",
+        "nao": "alta_c5",
+        "complemento": true,
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.3 e texto, p. 83"
+      },
+      {
+        "id": "alta_linear_i",
+        "passo": 1,
+        "pergunta": "Tem centro de inversão?",
+        "sim": "D∞h",
+        "nao": "C∞v",
+        "complemento": true,
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), texto, p. 83 (lineares com i são D∞h; sem i, C∞v)"
+      },
+      {
+        "id": "alta_c5",
+        "passo": 1,
+        "pergunta": "Tem eixos C5?",
+        "sim": "Ih",
+        "nao": "alta_c4",
+        "complemento": true,
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), texto, p. 83 (Ih tem eixos C5, C3 e C2)"
+      },
+      {
+        "id": "alta_c4",
+        "passo": 1,
+        "pergunta": "Tem eixos C4 (além de C3 e C2)?",
+        "sim": "Oh",
+        "nao": "Td",
+        "complemento": true,
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), texto, p. 83 (Oh tem C4, C3 e C2; Td só C3 e C2)"
+      },
+      {
+        "id": "principal",
+        "passo": 2,
+        "pergunta": "Qual é o eixo de rotação de maior ordem (Cn, o eixo principal)?",
+        "sim": "c2perp",
+        "nao": null,
+        "tipo": "identificar",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81",
+        "nota": "Passo de identificação: não há ramo 'não' (toda molécula deste ramo tem algum eixo). Se houver vários eixos de mesma ordem máxima e equivalentes, qualquer um serve (p. 84). ATENÇÃO (observação do bibliógrafo, não está no livro): se forem eixos NÃO equivalentes (ex.: os três C2 do aleno, D2d), a escolha muda o resultado; o modelo deve preferir o eixo que também é eixo S2n."
+      },
+      {
+        "id": "c2perp",
+        "passo": 3,
+        "pergunta": "Há n eixos C2 perpendiculares ao eixo principal?",
+        "sim": "sh_D",
+        "nao": "sh_C",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81",
+        "familias": {
+          "sim": "grupos D",
+          "nao": "grupos C ou S2n"
+        }
+      },
+      {
+        "id": "sh_D",
+        "passo": 4,
+        "pergunta": "Há um plano horizontal (σh), perpendicular ao eixo principal?",
+        "sim": "Dnh",
+        "nao": "sd_D",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81"
+      },
+      {
+        "id": "sd_D",
+        "passo": 5,
+        "pergunta": "Há planos verticais (σd) contendo o eixo principal?",
+        "sim": "Dnd",
+        "nao": "Dn",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81"
+      },
+      {
+        "id": "sh_C",
+        "passo": 4,
+        "pergunta": "Há um plano horizontal (σh), perpendicular ao eixo principal?",
+        "sim": "Cnh",
+        "nao": "sv_C",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81"
+      },
+      {
+        "id": "sv_C",
+        "passo": 5,
+        "pergunta": "Há planos verticais (σv) contendo o eixo principal?",
+        "sim": "Cnv",
+        "nao": "s2n",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81"
+      },
+      {
+        "id": "s2n",
+        "passo": 6,
+        "pergunta": "Há um eixo S2n colinear com o eixo principal?",
+        "sim": "S2n",
+        "nao": "Cn",
+        "fonte": "Miessler, Fig. 4.7, p. 81; texto dos passos 1–6, p. 80–81"
+      }
+    ]
+  },
+  "tabelas_de_caracteres": [
+    {
+      "grupo": "C1",
+      "ordem": 1,
+      "operacoes": [
+        "E"
+      ],
+      "tamanho_das_classes": [
+        1
+      ],
+      "irreps": [
+        {
+          "nome": "A",
+          "caracteres": [
+            1
+          ],
+          "funcoes": "x, y, z, Rx, Ry, Rz; x², y², z², xy, xz, yz"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 625. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "Cs",
+      "ordem": 2,
+      "operacoes": [
+        "E",
+        "σh"
+      ],
+      "tamanho_das_classes": [
+        1,
+        1
+      ],
+      "irreps": [
+        {
+          "nome": "A'",
+          "caracteres": [
+            1,
+            1
+          ],
+          "funcoes": "x, y, Rz; x², y², z², xy"
+        },
+        {
+          "nome": "A''",
+          "caracteres": [
+            1,
+            -1
+          ],
+          "funcoes": "z, Rx, Ry; yz, xz"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 625. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "Ci",
+      "ordem": 2,
+      "operacoes": [
+        "E",
+        "i"
+      ],
+      "tamanho_das_classes": [
+        1,
+        1
+      ],
+      "irreps": [
+        {
+          "nome": "Ag",
+          "caracteres": [
+            1,
+            1
+          ],
+          "funcoes": "Rx, Ry, Rz; x², y², z², xy, xz, yz"
+        },
+        {
+          "nome": "Au",
+          "caracteres": [
+            1,
+            -1
+          ],
+          "funcoes": "x, y, z"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 625. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "C2",
+      "ordem": 2,
+      "operacoes": [
+        "E",
+        "C2"
+      ],
+      "tamanho_das_classes": [
+        1,
+        1
+      ],
+      "irreps": [
+        {
+          "nome": "A",
+          "caracteres": [
+            1,
+            1
+          ],
+          "funcoes": "z, Rz; x², y², z², xy"
+        },
+        {
+          "nome": "B",
+          "caracteres": [
+            1,
+            -1
+          ],
+          "funcoes": "x, y, Rx, Ry; yz, xz"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 625. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "C2v",
+      "ordem": 4,
+      "operacoes": [
+        "E",
+        "C2",
+        "σv(xz)",
+        "σv'(yz)"
+      ],
+      "tamanho_das_classes": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "irreps": [
+        {
+          "nome": "A1",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "z; x², y², z²"
+        },
+        {
+          "nome": "A2",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "funcoes": "Rz; xy"
+        },
+        {
+          "nome": "B1",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "funcoes": "x, Ry; xz"
+        },
+        {
+          "nome": "B2",
+          "caracteres": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "funcoes": "y, Rx; yz"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 626. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia",
+      "nota": "Eixos como no livro: molécula da água no plano xz (p. 92). Se o plano molecular for yz, B1 e B2 trocam (nota VI, p. 92)."
+    },
+    {
+      "grupo": "C3v",
+      "ordem": 6,
+      "operacoes": [
+        "E",
+        "2C3",
+        "3σv"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        3
+      ],
+      "irreps": [
+        {
+          "nome": "A1",
+          "caracteres": [
+            1,
+            1,
+            1
+          ],
+          "funcoes": "z; x²+y², z²"
+        },
+        {
+          "nome": "A2",
+          "caracteres": [
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "E",
+          "caracteres": [
+            2,
+            -1,
+            0
+          ],
+          "funcoes": "(x, y), (Rx, Ry); (x²−y², xy), (xz, yz)"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 626. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "C4v",
+      "ordem": 8,
+      "operacoes": [
+        "E",
+        "2C4",
+        "C2",
+        "2σv",
+        "2σd"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "irreps": [
+        {
+          "nome": "A1",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "z; x²+y², z²"
+        },
+        {
+          "nome": "A2",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "B1",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "x²−y²"
+        },
+        {
+          "nome": "B2",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "funcoes": "xy"
+        },
+        {
+          "nome": "E",
+          "caracteres": [
+            2,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "funcoes": "(x, y), (Rx, Ry); (xz, yz)"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 627. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "C2h",
+      "ordem": 4,
+      "operacoes": [
+        "E",
+        "C2",
+        "i",
+        "σh"
+      ],
+      "tamanho_das_classes": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "irreps": [
+        {
+          "nome": "Ag",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "Rz; x², y², z², xy"
+        },
+        {
+          "nome": "Bg",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "funcoes": "Rx, Ry; xz, yz"
+        },
+        {
+          "nome": "Au",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "Bu",
+          "caracteres": [
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "funcoes": "x, y"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 627. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "D2d",
+      "ordem": 8,
+      "operacoes": [
+        "E",
+        "2S4",
+        "C2",
+        "2C2'",
+        "2σd"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "irreps": [
+        {
+          "nome": "A1",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y², z²"
+        },
+        {
+          "nome": "A2",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "B1",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "x²−y²"
+        },
+        {
+          "nome": "B2",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "funcoes": "z; xy"
+        },
+        {
+          "nome": "E",
+          "caracteres": [
+            2,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "funcoes": "(x, y), (Rx, Ry); (xz, yz)"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 629. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "D3d",
+      "ordem": 12,
+      "operacoes": [
+        "E",
+        "2C3",
+        "3C2",
+        "i",
+        "2S6",
+        "3σd"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "irreps": [
+        {
+          "nome": "A1g",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y², z²"
+        },
+        {
+          "nome": "A2g",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "Eg",
+          "caracteres": [
+            2,
+            -1,
+            0,
+            2,
+            -1,
+            0
+          ],
+          "funcoes": "(Rx, Ry); (x²−y², xy), (xz, yz)"
+        },
+        {
+          "nome": "A1u",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "A2u",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "Eu",
+          "caracteres": [
+            2,
+            -1,
+            0,
+            -2,
+            1,
+            0
+          ],
+          "funcoes": "(x, y)"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 629. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "D2h",
+      "ordem": 8,
+      "operacoes": [
+        "E",
+        "C2(z)",
+        "C2(y)",
+        "C2(x)",
+        "i",
+        "σ(xy)",
+        "σ(xz)",
+        "σ(yz)"
+      ],
+      "tamanho_das_classes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "irreps": [
+        {
+          "nome": "Ag",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x², y², z²"
+        },
+        {
+          "nome": "B1g",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "funcoes": "Rz; xy"
+        },
+        {
+          "nome": "B2g",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1
+          ],
+          "funcoes": "Ry; xz"
+        },
+        {
+          "nome": "B3g",
+          "caracteres": [
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1
+          ],
+          "funcoes": "Rx; yz"
+        },
+        {
+          "nome": "Au",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "B1u",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "B2u",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "funcoes": "y"
+        },
+        {
+          "nome": "B3u",
+          "caracteres": [
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "x"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 630. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "D3h",
+      "ordem": 12,
+      "operacoes": [
+        "E",
+        "2C3",
+        "3C2",
+        "σh",
+        "2S3",
+        "3σv"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3
+      ],
+      "irreps": [
+        {
+          "nome": "A1'",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y², z²"
+        },
+        {
+          "nome": "A2'",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "E'",
+          "caracteres": [
+            2,
+            -1,
+            0,
+            2,
+            -1,
+            0
+          ],
+          "funcoes": "(x, y); (x²−y², xy)"
+        },
+        {
+          "nome": "A1''",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "A2''",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "E''",
+          "caracteres": [
+            2,
+            -1,
+            0,
+            -2,
+            1,
+            0
+          ],
+          "funcoes": "(Rx, Ry); (xz, yz)"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 630. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "D4h",
+      "ordem": 16,
+      "operacoes": [
+        "E",
+        "2C4",
+        "C2",
+        "2C2'",
+        "2C2''",
+        "i",
+        "2S4",
+        "σh",
+        "2σv",
+        "2σd"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "irreps": [
+        {
+          "nome": "A1g",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y², z²"
+        },
+        {
+          "nome": "A2g",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "B1g",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "x²−y²"
+        },
+        {
+          "nome": "B2g",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          "funcoes": "xy"
+        },
+        {
+          "nome": "Eg",
+          "caracteres": [
+            2,
+            0,
+            -2,
+            0,
+            0,
+            2,
+            0,
+            -2,
+            0,
+            0
+          ],
+          "funcoes": "(Rx, Ry); (xz, yz)"
+        },
+        {
+          "nome": "A1u",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "A2u",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "B1u",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "nome": "B2u",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "nome": "Eu",
+          "caracteres": [
+            2,
+            0,
+            -2,
+            0,
+            0,
+            -2,
+            0,
+            2,
+            0,
+            0
+          ],
+          "funcoes": "(x, y)"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 630. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "D6h",
+      "ordem": 24,
+      "operacoes": [
+        "E",
+        "2C6",
+        "2C3",
+        "C2",
+        "3C2'",
+        "3C2''",
+        "i",
+        "2S3",
+        "2S6",
+        "σh",
+        "3σd",
+        "3σv"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        2,
+        1,
+        3,
+        3,
+        1,
+        2,
+        2,
+        1,
+        3,
+        3
+      ],
+      "irreps": [
+        {
+          "nome": "A1g",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y², z²"
+        },
+        {
+          "nome": "A2g",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "B1g",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1
+          ]
+        },
+        {
+          "nome": "B2g",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "nome": "E1g",
+          "caracteres": [
+            2,
+            1,
+            -1,
+            -2,
+            0,
+            0,
+            2,
+            1,
+            -1,
+            -2,
+            0,
+            0
+          ],
+          "funcoes": "(Rx, Ry); (xz, yz)"
+        },
+        {
+          "nome": "E2g",
+          "caracteres": [
+            2,
+            -1,
+            -1,
+            2,
+            0,
+            0,
+            2,
+            -1,
+            -1,
+            2,
+            0,
+            0
+          ],
+          "funcoes": "(x²−y², xy)"
+        },
+        {
+          "nome": "A1u",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "A2u",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1,
+            1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "B1u",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ]
+        },
+        {
+          "nome": "B2u",
+          "caracteres": [
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "nome": "E1u",
+          "caracteres": [
+            2,
+            1,
+            -1,
+            -2,
+            0,
+            0,
+            -2,
+            -1,
+            1,
+            2,
+            0,
+            0
+          ],
+          "funcoes": "(x, y)"
+        },
+        {
+          "nome": "E2u",
+          "caracteres": [
+            2,
+            -1,
+            -1,
+            2,
+            0,
+            0,
+            -2,
+            1,
+            1,
+            -2,
+            0,
+            0
+          ]
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 631. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "Td",
+      "ordem": 24,
+      "operacoes": [
+        "E",
+        "8C3",
+        "3C2",
+        "6S4",
+        "6σd"
+      ],
+      "tamanho_das_classes": [
+        1,
+        8,
+        3,
+        6,
+        6
+      ],
+      "irreps": [
+        {
+          "nome": "A1",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y²+z²"
+        },
+        {
+          "nome": "A2",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "E",
+          "caracteres": [
+            2,
+            -1,
+            2,
+            0,
+            0
+          ],
+          "funcoes": "(2z²−x²−y², x²−y²)"
+        },
+        {
+          "nome": "T1",
+          "caracteres": [
+            3,
+            0,
+            -1,
+            1,
+            -1
+          ],
+          "funcoes": "(Rx, Ry, Rz)"
+        },
+        {
+          "nome": "T2",
+          "caracteres": [
+            3,
+            0,
+            -1,
+            -1,
+            1
+          ],
+          "funcoes": "(x, y, z); (xy, xz, yz)"
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 633. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "Oh",
+      "ordem": 48,
+      "operacoes": [
+        "E",
+        "8C3",
+        "6C2",
+        "6C4",
+        "3C2(=C4²)",
+        "i",
+        "6S4",
+        "8S6",
+        "3σh",
+        "6σd"
+      ],
+      "tamanho_das_classes": [
+        1,
+        8,
+        6,
+        6,
+        3,
+        1,
+        6,
+        8,
+        3,
+        6
+      ],
+      "irreps": [
+        {
+          "nome": "A1g",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y²+z²"
+        },
+        {
+          "nome": "A2g",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ]
+        },
+        {
+          "nome": "Eg",
+          "caracteres": [
+            2,
+            -1,
+            0,
+            0,
+            2,
+            2,
+            0,
+            -1,
+            2,
+            0
+          ],
+          "funcoes": "(2z²−x²−y², x²−y²)"
+        },
+        {
+          "nome": "T1g",
+          "caracteres": [
+            3,
+            0,
+            -1,
+            1,
+            -1,
+            3,
+            1,
+            0,
+            -1,
+            -1
+          ],
+          "funcoes": "(Rx, Ry, Rz)"
+        },
+        {
+          "nome": "T2g",
+          "caracteres": [
+            3,
+            0,
+            1,
+            -1,
+            -1,
+            3,
+            -1,
+            0,
+            -1,
+            1
+          ],
+          "funcoes": "(xy, xz, yz)"
+        },
+        {
+          "nome": "A1u",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "A2u",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "nome": "Eu",
+          "caracteres": [
+            2,
+            -1,
+            0,
+            0,
+            2,
+            -2,
+            0,
+            1,
+            -2,
+            0
+          ]
+        },
+        {
+          "nome": "T1u",
+          "caracteres": [
+            3,
+            0,
+            -1,
+            1,
+            -1,
+            -3,
+            -1,
+            0,
+            1,
+            1
+          ],
+          "funcoes": "(x, y, z)"
+        },
+        {
+          "nome": "T2u",
+          "caracteres": [
+            3,
+            0,
+            1,
+            -1,
+            -1,
+            -3,
+            1,
+            0,
+            1,
+            -1
+          ]
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 634. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "Ih",
+      "ordem": 120,
+      "operacoes": [
+        "E",
+        "12C5",
+        "12C5²",
+        "20C3",
+        "15C2",
+        "i",
+        "12S10",
+        "12S10³",
+        "20S6",
+        "15σ"
+      ],
+      "tamanho_das_classes": [
+        1,
+        12,
+        12,
+        20,
+        15,
+        1,
+        12,
+        12,
+        20,
+        15
+      ],
+      "irreps": [
+        {
+          "nome": "Ag",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y²+z²"
+        },
+        {
+          "nome": "T1g",
+          "caracteres": [
+            3,
+            1.618034,
+            -0.618034,
+            0,
+            -1,
+            3,
+            -0.618034,
+            1.618034,
+            0,
+            -1
+          ],
+          "funcoes": "(Rx, Ry, Rz)"
+        },
+        {
+          "nome": "T2g",
+          "caracteres": [
+            3,
+            -0.618034,
+            1.618034,
+            0,
+            -1,
+            3,
+            1.618034,
+            -0.618034,
+            0,
+            -1
+          ]
+        },
+        {
+          "nome": "Gg",
+          "caracteres": [
+            4,
+            -1,
+            -1,
+            1,
+            0,
+            4,
+            -1,
+            -1,
+            1,
+            0
+          ]
+        },
+        {
+          "nome": "Hg",
+          "caracteres": [
+            5,
+            0,
+            0,
+            -1,
+            1,
+            5,
+            0,
+            0,
+            -1,
+            1
+          ],
+          "funcoes": "(2z²−x²−y², x²−y², xy, xz, yz)"
+        },
+        {
+          "nome": "Au",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "T1u",
+          "caracteres": [
+            3,
+            1.618034,
+            -0.618034,
+            0,
+            -1,
+            -3,
+            0.618034,
+            -1.618034,
+            0,
+            1
+          ],
+          "funcoes": "(x, y, z)"
+        },
+        {
+          "nome": "T2u",
+          "caracteres": [
+            3,
+            -0.618034,
+            1.618034,
+            0,
+            -1,
+            -3,
+            -1.618034,
+            0.618034,
+            0,
+            1
+          ]
+        },
+        {
+          "nome": "Gu",
+          "caracteres": [
+            4,
+            -1,
+            -1,
+            1,
+            0,
+            -4,
+            1,
+            1,
+            -1,
+            0
+          ]
+        },
+        {
+          "nome": "Hu",
+          "caracteres": [
+            5,
+            0,
+            0,
+            -1,
+            1,
+            -5,
+            0,
+            0,
+            1,
+            -1
+          ]
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 634. Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia",
+      "nota": "Números com √5: (1+√5)/2 = 1,618034 e (1−√5)/2 = −0,618034 (o livro escreve ½(1±√5))."
+    },
+    {
+      "grupo": "C∞v",
+      "ordem": null,
+      "operacoes": [
+        "E",
+        "2C∞(φ)",
+        "∞σv"
+      ],
+      "tamanho_das_classes": null,
+      "irreps": [
+        {
+          "nome": "A1 (Σ+)",
+          "caracteres": [
+            1,
+            1,
+            1
+          ],
+          "funcoes": "z; x²+y², z²"
+        },
+        {
+          "nome": "A2 (Σ−)",
+          "caracteres": [
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "E1 (Π)",
+          "caracteres": [
+            2,
+            "2cos φ",
+            0
+          ],
+          "funcoes": "(x, y), (Rx, Ry); (xz, yz)"
+        },
+        {
+          "nome": "E2 (Δ)",
+          "caracteres": [
+            2,
+            "2cos 2φ",
+            0
+          ],
+          "funcoes": "(x²−y², xy)"
+        }
+      ],
+      "nota": "Grupo de ordem infinita: o livro lista só as primeiras representações (A1, A2, E1, E2, E3...). φ é o ângulo da rotação.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 632.",
+      "revisao": "ia"
+    },
+    {
+      "grupo": "D∞h",
+      "ordem": null,
+      "operacoes": [
+        "E",
+        "2C∞(φ)",
+        "∞σv",
+        "i",
+        "2S∞(φ)",
+        "∞C2"
+      ],
+      "tamanho_das_classes": null,
+      "irreps": [
+        {
+          "nome": "Σg+",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y², z²"
+        },
+        {
+          "nome": "Σg−",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "Πg",
+          "caracteres": [
+            2,
+            "2cos φ",
+            0,
+            2,
+            "−2cos φ",
+            0
+          ],
+          "funcoes": "(Rx, Ry); (xz, yz)"
+        },
+        {
+          "nome": "Δg",
+          "caracteres": [
+            2,
+            "2cos 2φ",
+            0,
+            2,
+            "2cos 2φ",
+            0
+          ],
+          "funcoes": "(x²−y², xy)"
+        },
+        {
+          "nome": "Σu+",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "Σu−",
+          "caracteres": [
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            1
+          ]
+        },
+        {
+          "nome": "Πu",
+          "caracteres": [
+            2,
+            "2cos φ",
+            0,
+            -2,
+            "2cos φ",
+            0
+          ],
+          "funcoes": "(x, y)"
+        },
+        {
+          "nome": "Δu",
+          "caracteres": [
+            2,
+            "2cos 2φ",
+            0,
+            -2,
+            "−2cos 2φ",
+            0
+          ]
+        }
+      ],
+      "nota": "Grupo de ordem infinita: lista parcial, como no livro. φ é o ângulo da rotação.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 632.",
+      "revisao": "ia"
+    }
+  ],
+  "pendente": [
+    "[PENDENTE_FONTE] Comprimentos B–B e B–H reais do [B12H12]2− (o desenho usa escala ilustrativa 1,0 / 2,0).",
+    "[PENDENTE_FONTE] Molécula de grupo S4 (o livro usa o 1,3,5,7-tetrafluorociclo-octatetraeno, Fig. 4.9–4.12, p. 84–86): sem geometria de fonte, fica de fora.",
+    "[PENDENTE_FONTE] Exemplos de C2, C3h, D5h/D5d (ferroceno), D4d, C3 etc.: coordenadas não montadas nesta rodada.",
+    "[PENDENTE_FONTE] O–H do H2O2: não consta na linha do CRC (p. 9-19); usado o O–H da água (0,9575 Å).",
+    "[PENDENTE_FONTE] Comprimentos Br–F axial e equatorial separados do BrF5 (o CRC dá só a média e a diferença, p. 9-16).",
+    "Conferir no PDF o grupo D2h do eteno: o Miessler não traz o eteno como exemplo (o grupo vem do fluxograma e do teste numérico)."
+  ]
+}

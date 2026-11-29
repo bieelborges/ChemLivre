@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "modulo": "tlv-e-tom",
+  "enunciado": "Retirando 1 elétron do \\ce{O2} obtém-se o cátion \\ce{O2+}. Ajuste o valor da ordem de ligação dessa espécie, usando o diagrama de orbitais moleculares do \\ce{O2} (sem mistura s–p).",
+  "min": 0,
+  "max": 3,
+  "passo": 0.5,
+  "unidade": "",
+  "resposta": 2.5,
+  "tolerancia": 0.1,
+  "dicas": [
+    "O O₂⁺ tem 11 elétrons de valência. Distribua-os nos mesmos OM do O₂.",
+    "O elétron retirado sai do orbital de maior energia ocupado: um dos π*2p, que é antiligante.",
+    "Agora há 8 elétrons ligantes e 3 antiligantes. Aplique OL = ½ (ligantes − antiligantes)."
+  ],
+  "resolucao": "O elétron de maior energia do \\ce{O2} está num orbital π*2p, antiligante. Ao retirá-lo, os elétrons ligantes continuam 8 e os antiligantes passam de 4 para 3: OL = ½ (8 − 3) = 2,5. Retirar um elétron antiligante fortalece a ligação: a distância de ligação cai de 120,8 pm no \\ce{O2} para 111,6 pm no \\ce{O2+}.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed.: p. 124 (OL = ½ (ligantes − antiligantes)); Fig. 5.7, p. 126; tabela da p. 128 (OL = 2,5 para O₂⁺)",
+    "dados": "distâncias O₂ (120,8 pm) e O₂⁺ (111,6 pm): Miessler, 5ª ed., Tabela 5.1, p. 130"
+  },
+  "revisao": "ia"
+}

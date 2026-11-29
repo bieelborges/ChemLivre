@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "simetria",
+  "enunciado": "Uma aluna diz: \"Se uma molécula tem um eixo $C_2$, ela necessariamente tem um plano de simetria que o contém.\" Qual das moléculas abaixo mostra que a afirmação é falsa, isto é, tem um eixo $C_2$ e nenhum plano de simetria?",
+  "alternativas": [
+    {
+      "texto": "\\ce{H2O2} (conformação torcida, grupo $C_2$)",
+      "correta": true,
+      "porque": "O grupo $C_2$ só tem E e C₂ (Apêndice C, p. 625). Como os dois O–H ficam fora de um mesmo plano, nenhum plano reflete a molécula nela mesma: eixo sem plano."
+    },
+    {
+      "texto": "\\ce{H2O} (grupo $C_{2v}$)",
+      "correta": false,
+      "porque": "A água tem o eixo C₂ e dois planos verticais que o contêm (σv e σv′, tabela do $C_{2v}$, p. 626). Aqui o eixo vem acompanhado de planos, o que é o caso comum e não o contraexemplo."
+    },
+    {
+      "texto": "Glioxal trans, \\ce{OHC-CHO} (grupo $C_{2h}$)",
+      "correta": false,
+      "porque": "O grupo $C_{2h}$ tem E, C₂, i e σh (p. 627): há um plano, o plano molecular, perpendicular ao eixo C₂."
+    },
+    {
+      "texto": "Eteno, \\ce{C2H4} (grupo $D_{2h}$)",
+      "correta": false,
+      "porque": "O grupo $D_{2h}$ tem três eixos C₂ e três planos, σ(xy), σ(xz) e σ(yz) (p. 630). Muitos eixos, muitos planos."
+    }
+  ],
+  "dicas": [
+    "Eixo e plano são elementos diferentes: o eixo gera giros, o plano gera reflexões. Um não implica o outro.",
+    "Procure o grupo que lista C₂ mas nenhuma operação σ na tabela de caracteres.",
+    "Veja as colunas das tabelas de caracteres dos grupos $C_2$, $C_{2v}$, $C_{2h}$ e $D_{2h}$: em qual não aparece σ?"
+  ],
+  "resolucao": "Eixo de rotação e plano de reflexão são elementos independentes. No $C_2$ as únicas operações são E e C₂; não há σ. A \\ce{H2O2}, com os dois grupos O–H em planos diferentes (ângulo diedro de 119,8°), é o exemplo. Nos outros três grupos ($C_{2v}$, $C_{2h}$, $D_{2h}$) o eixo C₂ vem junto de planos, mas isso é consequência da forma específica de cada molécula, não de uma regra geral.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., definições de elemento e operação, p. 75–78; tabelas de caracteres do Apêndice C, p. 625–627 e 630",
+    "dados": "geometria da \\ce{H2O2} (diedro 119,8°): CRC Handbook, 84ª ed., p. 9-19"
+  },
+  "revisao": "ia"
+}

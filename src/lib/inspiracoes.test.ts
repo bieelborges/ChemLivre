@@ -22,8 +22,11 @@ describe('inspirações (/creditos)', () => {
   it('cobre os módulos 1 e 3 a 16 (o 2, VSEPR, já está pronto)', () => {
     expect(dados.ancoras.map((a) => a.modulo)).toEqual([1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
   });
-  it('não declara licença aberta sem tê-la confirmado', () => {
+  it('só declara licença aberta onde ela foi CONFIRMADA na página oficial', () => {
     const abertas = todos.filter((r) => /^(MIT|CC|BSD|Apache)/i.test(r.licenca));
-    expect(abertas.map((r) => r.nome)).toEqual(['Mol*']);
+    // acrescente aqui um recurso SÓ depois de abrir a página oficial e confirmar a licença (e escreva a data no próprio campo)
+    const confirmadas = ['Mol*', 'zeff (F. L. S. Bustamante)', "Slater's Rules and Periodicity (LibreTexts)", 'MO Energy Diagram Explorer (D. McCreary)'];
+    expect(abertas.map((r) => r.nome).sort()).toEqual([...confirmadas].sort());
+    for (const r of abertas) if (r.nome !== 'Mol*') expect(r.licenca, `${r.nome}: data da confirmação`).toMatch(/2026/);
   });
 });

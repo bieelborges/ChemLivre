@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Do sódio ($Z = 11$) ao cloro ($Z = 17$), no 3º período, o número de elétrons aumenta de 11 para 17, mas o raio covalente diminui (166 pm no Na, 102 pm no Cl). Por que os átomos encolhem?",
+  "alternativas": [
+    {
+      "texto": "Os elétrons adicionados entram na mesma camada (n = 3) e blindam pouco uns aos outros, enquanto a carga nuclear cresce: $Z_{ef}$ aumenta e puxa a camada de valência para perto do núcleo.",
+      "correta": true,
+      "porque": "Correto. Pelas regras de Slater, o elétron de valência sente $Z_{ef}$ ≈ 2,2 no Na (3s) e ≈ 6,1 no Cl (3p), porque cada elétron a mais na mesma camada cancela só 0,35 unidade de carga, enquanto cada próton soma 1,00: o saldo é +0,65 a cada passo."
+    },
+    {
+      "texto": "Mais elétrons significam mais repulsão entre eles, o que os aproxima do núcleo.",
+      "correta": false,
+      "porque": "Repulsão entre elétrons afasta, não aproxima. Esse é o erro 'mais elétrons = átomo maior' às avessas; o que importa é o balanço entre o aumento da carga nuclear e a blindagem."
+    },
+    {
+      "texto": "O raio cresce com $Z$; a tabela mostra o contrário porque o Cl é um não metal e os não metais têm raios menores por definição.",
+      "correta": false,
+      "porque": "Metal ou não metal não define o raio. O raio não cresce com $Z$ ao longo do período: cresce descendo no grupo, quando entra uma camada nova. A causa da diminuição é o aumento de $Z_{ef}$."
+    },
+    {
+      "texto": "O Cl perde as camadas internas ao ganhar elétrons de valência.",
+      "correta": false,
+      "porque": "Nenhuma camada se perde: o Na e o Cl têm as mesmas camadas internas (1s, 2s, 2p). O que muda é a carga nuclear efetiva sentida pelos elétrons da camada 3."
+    }
+  ],
+  "dicas": [
+    "Os dois átomos têm a mesma camada de valência (n = 3) e as mesmas camadas internas.",
+    "Quando o número atômico sobe de uma unidade, quanto cada novo elétron da mesma camada blinda (regras de Slater)? Fica perto de 1 ou bem menos?",
+    "Calcule $Z_{ef}$ para o 3s do Na e o 3p do Cl: carga nuclear menos a soma das contribuições."
+  ],
+  "resolucao": "Pelas regras de Slater, Na 3s: $S = 8 \\times 0{,}85 + 2 \\times 1{,}00 = 8{,}80$ e $Z_{ef} = 11 - 8{,}80 = 2{,}20$. Cl 3p: $S = 6 \\times 0{,}35 + 8 \\times 0{,}85 + 2 \\times 1{,}00 = 10{,}90$ e $Z_{ef} = 17 - 10{,}90 = 6{,}10$. Seis prótons a mais, mas seis elétrons na mesma camada que blindam só 0,35 cada: sobram 3,9 unidades de carga efetiva. A camada 3 é puxada para dentro e o raio diminui. O raio só aumenta de forma marcante quando uma nova camada passa a ser ocupada (descendo no grupo).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "regras de Slater: Miessler, 5ª ed., p. 30–33; tendência do raio no período: p. 38–40",
+    "dados": "raios covalentes: Cordero 2008 (Na 166 pm, Cl 102 pm; lidos por fonte secundária, a conferir); Z_ef calculadas por script e conferidas com o Exemplo 2.3 do livro (p. 32–33)"
+  },
+  "modulo": "estrutura-atomica",
+  "revisao": "ia"
+}

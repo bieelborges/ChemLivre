@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "simetria",
+  "enunciado": "O \\ce{XeF4} é quadrado plano e pertence ao grupo de ponto $D_{4h}$. Quantas operações de simetria (a ordem do grupo) esse grupo tem?",
+  "alternativas": [
+    {
+      "texto": "8",
+      "correta": false,
+      "porque": "Seria a ordem do $C_{4v}$ (ou de $D_4$): faltam as operações com i e σh e S₄. O $D_{4h}$ tem o dobro das operações de $D_4$."
+    },
+    {
+      "texto": "10",
+      "correta": false,
+      "porque": "10 é o número de classes (colunas) da tabela de caracteres do $D_{4h}$, não o de operações. Várias classes têm 2 operações (por exemplo 2C₄)."
+    },
+    {
+      "texto": "16",
+      "correta": true,
+      "porque": "Somando as operações de cada classe: 1 + 2 + 1 + 2 + 2 + 1 + 2 + 1 + 2 + 2 = 16 (Apêndice C, p. 630)."
+    },
+    {
+      "texto": "32",
+      "correta": false,
+      "porque": "Seria uma estimativa por contar C₄ de novo para cada plano. Operações iguais não se repetem: cada uma é contada uma vez."
+    }
+  ],
+  "dicas": [
+    "Leia o cabeçalho da tabela de caracteres do $D_{4h}$: o número na frente de cada operação diz quantas há na classe (2C₄ = duas operações).",
+    "Some os números das 10 colunas, lembrando que E, C₂, i e σh valem 1 cada.",
+    "Confira por outro caminho: o somatório dos quadrados das dimensões das representações irredutíveis também dá a ordem."
+  ],
+  "resolucao": "As classes do $D_{4h}$ são E, 2C₄, C₂, 2C₂′, 2C₂″, i, 2S₄, σh, 2σv e 2σd: 1+2+1+2+2+1+2+1+2+2 = 16 operações. Conferência: há 8 representações de dimensão 1 e 2 de dimensão 2, e $8\\times 1^2 + 2\\times 2^2 = 16$. A ordem é o número de operações, não o de classes (10).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., tabela de caracteres do $D_{4h}$, Apêndice C, p. 630; regra \"soma dos quadrados das dimensões = ordem\", p. 94–99",
+    "dados": "ordem e classes do $D_{4h}$: src/data/simetria.json (tabelas_de_caracteres)"
+  },
+  "revisao": "ia"
+}

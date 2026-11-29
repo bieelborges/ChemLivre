@@ -90,6 +90,13 @@ B (5, 6, 7), C (8, 9, 10), D (11, 12, 13), E (14, 15, 16). Contratos em `docs/co
 revisões independentes em `docs/revisoes/`. **Inspirações por âncora** (recursos que já existem, com licença e "lacuna") em
 `src/data/inspiracoes.json`, mostradas em `/creditos`. Livros escaneados: `ferramentas/ocr-pdf.js` (Mac).
 
+## Módulos "visual primeiro" (decisão de 28/11/2026)
+A prioridade do site é a **comunicação visual**. Cada módulo é uma sequência de **cenas** (um conceito = uma figura ou recurso interativo, legenda ≤ ~50 palavras),
+com o **recurso âncora no topo**; o texto longo vai para janelas **"Entenda melhor"** e para **termos de glossário clicáveis** (`conceitos.json`, página `/conceitos`),
+com redirecionamento entre módulos. Plano e biblioteca de figuras: `docs/PLANO_VISUAL.md`. Piloto: módulo 1. **Figuras:** conferir em `referencias/` se o recurso faz sentido,
+mas **redesenhar** com código a partir de fórmulas e dados (o acervo não pode ser publicado); imagem pronta só de banco livre ou `biblioteca-imagens/selecionadas/`;
+animações com a skill `manim`; sem imagem gerada por IA quando houver alternativa. **Modelos dos agentes:** texto no mais simples; revisão e construção 3D/visual no de maior raciocínio.
+
 ## Lições aprendidas — Inorgânica (Fases 1–3)
 > Consolidado do código real em 27/11/2026. Vale como padrão para as demais áreas e para as próximas fases.
 
