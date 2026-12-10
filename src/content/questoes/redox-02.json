@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "No diagrama de Frost do cloro em meio ácido, os pontos (estado de oxidação; nE° em V) são: ClO₄⁻ (+7; 9,707), ClO₃⁻ (+5; 7,329), HClO₂ (+3; 4,901), HClO (+1; 1,611), Cl₂ (0; 0,0) e Cl⁻ (−1; −1,358). Qual passo entre espécies vizinhas tem o maior potencial padrão, isto é, qual é o oxidante mais forte entre os pares vizinhos da cadeia?",
+  "alternativas": [
+    {
+      "texto": "HClO₂ → HClO, que é o segmento mais inclinado (E° = 1,645 V).",
+      "correta": true,
+      "porque": "No Frost, o E° de cada par vizinho é a inclinação do segmento: (4,901 − 1,611)/(3 − 1) = 1,645 V. Os demais segmentos são menos inclinados (1,189; 1,214; 1,611; 1,358 V)."
+    },
+    {
+      "texto": "O par do ClO₄⁻, porque ele é o ponto mais alto do diagrama.",
+      "correta": false,
+      "porque": "Erro comum: confundir altura com força oxidante. A altura (nE°) mede energia livre acumulada; a força de cada passo é a inclinação. O segmento ClO₄⁻/ClO₃⁻ tem inclinação 1,189 V, a menor da cadeia."
+    },
+    {
+      "texto": "Cl₂ → Cl⁻, porque é o último passo e leva à espécie mais reduzida.",
+      "correta": false,
+      "porque": "A posição na cadeia não decide. A inclinação desse segmento é 1,358 V, menor que a de HClO₂/HClO (1,645 V) e a de HClO/Cl₂ (1,611 V)."
+    },
+    {
+      "texto": "ClO₃⁻ → HClO₂, porque é o segmento com maior queda de nE° (≈ 2,43 V) entre os dois primeiros trechos.",
+      "correta": false,
+      "porque": "Compara quedas sem dividir pela variação do estado de oxidação. A queda de nE° vale E° × Δox, e o Δox do ClO₃⁻/HClO₂ é 2: 2,428/2 = 1,214 V, menor que 1,645 V."
+    }
+  ],
+  "dicas": [
+    "O E° do par entre dois vizinhos é a inclinação da reta que liga os dois pontos (variação de nE° dividida pela variação do estado de oxidação).",
+    "Calcule, para cada segmento, (nE° da espécie mais oxidada − nE° da menos oxidada) ÷ (diferença dos estados de oxidação).",
+    "Compare as cinco inclinações. Cuidado: três segmentos pulam de 2 em 2 unidades de estado de oxidação, e o último vai de 0 para −1."
+  ],
+  "resolucao": "A inclinação de cada segmento é o E° do par. ClO₄⁻/ClO₃⁻: (9,707 − 7,329)/2 = 1,189 V. ClO₃⁻/HClO₂: (7,329 − 4,901)/2 = 1,214 V. HClO₂/HClO: (4,901 − 1,611)/2 = 1,645 V. HClO/Cl₂: 1,611 V. Cl₂/Cl⁻: 1,358 V. O maior é 1,645 V, portanto o par HClO₂/HClO. O ponto mais alto (ClO₄⁻) não é o oxidante 'mais forte' por isso: altura é energia livre acumulada, inclinação é força de redução do passo. Os valores dos pares vêm do CRC (série eletroquímica) e foram combinados na forma do Miessler, p. 251–252.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252 (leitura do diagrama de Frost); E° do Cl: CRC Handbook, 'Electrochemical Series' (página impressa pendente)",
+    "dados": "pontos de Frost e E° do Cl em ácido: src/data/redox.json (elementos Cl, meio ácido: 1,189; 1,214; 1,645; 1,611; 1,35827 V)"
+  },
+  "modulo": "redox",
+  "revisao": "ia"
+}

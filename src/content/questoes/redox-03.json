@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Em meio ácido (pH 0), o diagrama de Latimer do oxigênio é: $\\ce{O2} \\xrightarrow{0{,}695\\ \\text{V}} \\ce{H2O2} \\xrightarrow{1{,}763\\ \\text{V}} \\ce{H2O}$ (potenciais por átomo de O, no sentido da redução). O que se pode prever sobre o \\ce{H2O2} puro em solução ácida padrão?",
+  "alternativas": [
+    {
+      "texto": "Ele desproporciona em \\ce{O2} e \\ce{H2O} ($2\\,\\ce{H2O2} \\to \\ce{O2} + 2\\,\\ce{H2O}$), com E° da reação = 1,763 − 0,695 = 1,068 V.",
+      "correta": true,
+      "porque": "O E° da direita (1,763 V) é maior que o da esquerda (0,695 V): o H₂O₂ é reduzido a H₂O com facilidade e oxidado a O₂ com facilidade, então uma parte reduz a outra. E° da reação positivo e ΔG° = −nFE° ≈ −206 kJ por mol da reação escrita (n = 2)."
+    },
+    {
+      "texto": "Ele é estável, porque o valor da esquerda (0,695 V) é menor que o da direita (1,763 V).",
+      "correta": false,
+      "porque": "Inverte a regra. Com o oxidado à esquerda, é E°(direita) > E°(esquerda) que indica desproporcionamento. Na regra invertida, 0,695 < 1,763 'provaria' estabilidade, o que não é o caso."
+    },
+    {
+      "texto": "Ele é estável, porque seu estado de oxidação (−1) fica entre os do O₂ (0) e da H₂O (−2).",
+      "correta": false,
+      "porque": "Estar no 'meio' não garante estabilidade; muitos intermediários desproporcionam. O que decide é a comparação dos dois E° vizinhos (ou o ponto acima da reta no Frost)."
+    },
+    {
+      "texto": "Ele só desproporciona se o E° da reação for igual à soma 0,695 + 1,763 = 2,458 V.",
+      "correta": false,
+      "porque": "O E° da reação é a diferença (E°redução − E°oxidação = 1,763 − 0,695 = 1,068 V), não a soma. Somar os dois potenciais não tem sentido: um é de redução do H₂O₂ e o outro, da redução do O₂, que aqui é lido ao contrário."
+    }
+  ],
+  "dicas": [
+    "Escreva as duas semirreações do H₂O₂: uma o reduz a H₂O (E° = 1,763 V) e outra o oxida a O₂ (a inversa da redução do O₂, de 0,695 V).",
+    "Para a reação ocorrer, o par que reduz o H₂O₂ precisa ter E° maior que o do par em que ele é oxidado. Compare os dois valores do Latimer.",
+    "E° da reação = E°(catodo) − E°(anodo). Depois use ΔG° = −nFE° só para confirmar o sinal."
+  ],
+  "resolucao": "Num Latimer escrito do mais oxidado (esquerda) ao mais reduzido (direita), a espécie do meio desproporciona se E°(direita) > E°(esquerda). Aqui 1,763 V > 0,695 V, então o H₂O₂ age como oxidante (vira H₂O) e como redutor (vira O₂) ao mesmo tempo: $2\\,\\ce{H2O2} \\to \\ce{O2} + 2\\,\\ce{H2O}$, com E° = 1,763 − 0,695 = 1,068 V e ΔG° ≈ −206 kJ por mol da reação escrita (n = 2). No Frost isso é o ponto do H₂O₂ acima da reta que une O₂ a H₂O. O erro mais comum é inverter a desigualdade e concluir 'estável'. Ressalva: o diagrama diz que é termodinamicamente favorável; a decomposição é lenta sem catalisador. (O CRC dá 1,776 V para H₂O₂/H₂O; usamos o valor do Miessler.)",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 250–251 (diagramas de Latimer do oxigênio e desproporcionamento do H₂O₂; Exemplo 8.1 e Exercício 8.2)",
+    "dados": "E° O₂/H₂O₂ = 0,695 V e H₂O₂/H₂O = 1,763 V; E° da reação 1,068 V; ΔG° ≈ −206,1 kJ: src/data/redox.json (h2o2, ácido)"
+  },
+  "modulo": "redox",
+  "revisao": "ia"
+}

@@ -32,12 +32,17 @@ const filtro = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '';
 const comTela = process.argv.includes('--tela');
 const pastaTelas = process.env.AUDITORIA_TELAS ?? join(process.cwd(), 'auditoria-ux-telas');
 
-// Páginas a auditar: as de módulo, as de conceito e as principais.
+// Páginas a auditar: as principais + todo módulo que já tem cenas (descobertos sozinhos em src/content/inorganica/*.mdx).
+// Assim um módulo novo entra na auditoria sem ninguém lembrar de editar esta lista.
+const modulosComCenas = readdirSync('src/content/inorganica')
+  .filter((f) => f.endsWith('.mdx'))
+  .filter((f) => readFileSync(join('src/content/inorganica', f), 'utf8').includes('<Cena'))
+  .map((f) => `/inorganica/${f.replace(/\.mdx$/, '')}/`);
 const PAGINAS = [
   '/', '/inorganica/', '/conceitos/', '/questoes/', '/equipamentos/', '/laboratorio/',
-  '/inorganica/estrutura-atomica/', '/inorganica/vsepr/', '/inorganica/simetria/',
-  '/inorganica/tlv-e-tom/', '/inorganica/acidos-e-bases/', '/inorganica/solidos-ionicos/',
+  ...modulosComCenas,
 ].filter((p) => p.includes(filtro));
+if (PAGINAS.length === 0) { console.error(`Nenhuma página casa com o filtro "${filtro}". Nada foi auditado (relatório anterior preservado).`); process.exit(1); }
 
 const TELAS = [
   { nome: 'desktop', largura: 1280, altura: 800, toque: false },
@@ -118,7 +123,9 @@ function medirNaPagina({ toque }) {
   const minimo = toque ? 44 : 24;
   const pequenos = controles.filter((el) => {
     if (el.tagName === 'A' && el.closest('p, li, figcaption')) return false;
-    const r = el.getBoundingClientRect();
+    // opção de rádio/caixa dentro de <label>: o alvo de toque é o rótulo inteiro
+    const alvo = (el.tagName === 'INPUT' && el.closest('label')) || el;
+    const r = alvo.getBoundingClientRect();
     return Math.min(r.width, r.height) < minimo;
   });
   saida.alvosPequenos = pequenos.slice(0, 10).map((el) => {

@@ -1,0 +1,1354 @@
+{
+ "_leia": "Dados do módulo 7 (Redox, diagramas de Latimer e de Frost). Nitrogênio em ácido: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8, p. 250–253 (página IMPRESSA = página do PDF − 15). Cloro, manganês e cromo (ácido e básico) e a água: CRC Handbook (texto local; rodapé © 2000, não é a 84ª ed. confirmada), 'Electrochemical Series' (Vanýsek), PDF 1217–1227 do arquivo local; a numeração impressa do CRC não aparece no texto indexado: [PENDENTE_FONTE]. O Apêndice B-7 do Miessler (Latimer de outros elementos) não está no texto local. Cada etapa tem `n` (elétrons por átomo = variação do estado de oxidação), `E_V` (E° a 298 K, 1 mol/L, 1 atm), `tipo` (direta = valor de livro; derivada = soma de duas semirreações do mesmo livro; lacuna = sem fonte). Pontos de Frost: nE_V = soma das variações de estado de oxidação × E° a partir da espécie de referência (nE(menor) − nE(maior) = Δox × E°). Mapa de fontes: docs/fontes/redox.md. Estado de revisão: 'ia'.",
+ "convencoes": {
+  "potencial": "E° de redução a 298,15 K, atividades 1 (≈ 1 mol/L), pressão de 1 atm (101,325 kPa), como no CRC (a IUPAC hoje usa 1 bar; a diferença é desprezível para estes E°); ácido = [H⁺] 1 mol/L (pH 0); básico = [OH⁻] 1 mol/L (pH 14).",
+  "frost": "Eixo x = estado de oxidação; eixo y = nE° em volts (= −ΔG°/F, onde ΔG° é a energia livre de formar a espécie a partir da referência). Reta entre vizinhas: inclinação (Δ nE° ÷ Δ estado de oxidação) = E°; como o eixo x é decrescente, a reta de um E° positivo desce para a direita. Espécie acima da reta entre seus vizinhos desproporciona.",
+  "latimer": "Estado de oxidação decresce da esquerda para a direita; o número sobre a seta é o E° da redução da espécie da esquerda para a da direita.",
+  "desproporcionamento": "No Latimer, a espécie do meio desproporciona se E°(direita) > E°(esquerda). O exemplo do H₂O₂ (Miessler p. 251) mostra a regra: 0,695 < 1,763.",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 250–253",
+  "revisao": "ia"
+ },
+ "elementos": [
+  {
+   "id": "N",
+   "nome": "nitrogênio",
+   "meios": {
+    "acido": {
+     "referencia_do_eixo_y": "N2",
+     "especies": [
+      {
+       "id": "NO3-",
+       "formula": "NO₃⁻",
+       "nome": "nitrato",
+       "estado_de_oxidacao": 5
+      },
+      {
+       "id": "N2O4",
+       "formula": "N₂O₄",
+       "nome": "tetróxido de dinitrogênio",
+       "estado_de_oxidacao": 4
+      },
+      {
+       "id": "HNO2",
+       "formula": "HNO₂",
+       "nome": "ácido nitroso",
+       "estado_de_oxidacao": 3
+      },
+      {
+       "id": "NO",
+       "formula": "NO",
+       "nome": "óxido nítrico",
+       "estado_de_oxidacao": 2
+      },
+      {
+       "id": "N2O",
+       "formula": "N₂O",
+       "nome": "óxido nitroso",
+       "estado_de_oxidacao": 1
+      },
+      {
+       "id": "N2",
+       "formula": "N₂",
+       "nome": "dinitrogênio",
+       "estado_de_oxidacao": 0
+      },
+      {
+       "id": "NH3OH+",
+       "formula": "NH₃OH⁺",
+       "nome": "hidroxilamínio",
+       "estado_de_oxidacao": -1
+      },
+      {
+       "id": "N2H5+",
+       "formula": "N₂H₅⁺",
+       "nome": "hidrazínio",
+       "estado_de_oxidacao": -2
+      },
+      {
+       "id": "NH4+",
+       "formula": "NH₄⁺",
+       "nome": "amônio",
+       "estado_de_oxidacao": -3
+      }
+     ],
+     "potenciais": [
+      {
+       "de": "NO3-",
+       "para": "N2O4",
+       "n": 1,
+       "E_V": 0.803,
+       "semirreacao": "\\ce{NO3- + 2H+ + e- -> 1/2 N2O4 + H2O}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice)",
+       "revisao": "ia"
+      },
+      {
+       "de": "N2O4",
+       "para": "HNO2",
+       "n": 1,
+       "E_V": 1.07,
+       "semirreacao": "\\ce{1/2 N2O4 + H+ + e- -> HNO2}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice)",
+       "revisao": "ia"
+      },
+      {
+       "de": "HNO2",
+       "para": "NO",
+       "n": 1,
+       "E_V": 0.996,
+       "semirreacao": "\\ce{HNO2 + H+ + e- -> NO + H2O}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice)",
+       "revisao": "ia"
+      },
+      {
+       "de": "NO",
+       "para": "N2O",
+       "n": 1,
+       "E_V": 1.59,
+       "semirreacao": "\\ce{NO + H+ + e- -> 1/2 N2O + 1/2 H2O}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice)",
+       "revisao": "ia"
+      },
+      {
+       "de": "N2O",
+       "para": "N2",
+       "n": 1,
+       "E_V": 1.77,
+       "semirreacao": "\\ce{1/2 N2O + H+ + e- -> 1/2 N2 + 1/2 H2O}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice)",
+       "revisao": "ia"
+      },
+      {
+       "de": "N2",
+       "para": "NH3OH+",
+       "n": 1,
+       "E_V": -1.87,
+       "semirreacao": "\\ce{1/2 N2 + 2H+ + e- + H2O -> NH3OH+}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice); semirreação balanceada por esta pessoa (átomos e carga conferidos)",
+       "revisao": "ia",
+       "observacao": "semirreação balanceada por átomo de N pelo bibliógrafo (átomos e carga conferidos); o livro dá só o valor de E°"
+      },
+      {
+       "de": "NH3OH+",
+       "para": "N2H5+",
+       "n": 1,
+       "E_V": 1.41,
+       "semirreacao": "\\ce{NH3OH+ + 1/2 H+ + e- -> 1/2 N2H5+ + H2O}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice)",
+       "revisao": "ia",
+       "observacao": "semirreação balanceada por átomo de N pelo bibliógrafo (átomos e carga conferidos); o livro dá só o valor de E°"
+      },
+      {
+       "de": "N2H5+",
+       "para": "NH4+",
+       "n": 1,
+       "E_V": 1.275,
+       "semirreacao": "\\ce{1/2 N2H5+ + 3/2 H+ + e- -> NH4+}",
+       "tipo": "direta",
+       "fonte": "Miessler, 5ª ed., p. 251 (diagrama de Latimer do N em ácido; OCR conferido por soma contra as respostas do Exercício 8.3, p. 615 do Apêndice)",
+       "revisao": "ia"
+      }
+     ],
+     "frost": [
+      {
+       "especie": "NO3-",
+       "estado_de_oxidacao": 5,
+       "nE_V": 6.229,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "N2O4",
+       "estado_de_oxidacao": 4,
+       "nE_V": 5.426,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "HNO2",
+       "estado_de_oxidacao": 3,
+       "nE_V": 4.356,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "NO",
+       "estado_de_oxidacao": 2,
+       "nE_V": 3.36,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "N2O",
+       "estado_de_oxidacao": 1,
+       "nE_V": 1.77,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "N2",
+       "estado_de_oxidacao": 0,
+       "nE_V": 0.0,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "NH3OH+",
+       "estado_de_oxidacao": -1,
+       "nE_V": 1.87,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "N2H5+",
+       "estado_de_oxidacao": -2,
+       "nE_V": 0.46,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "NH4+",
+       "estado_de_oxidacao": -3,
+       "nE_V": -0.815,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      }
+     ],
+     "verificacoes": [
+      {
+       "descricao": "Frost do livro (respostas do Exercício 8.3, Apêndice p. 615) × calculado",
+       "itens": {
+        "N2O": [
+         1.77,
+         1.77
+        ],
+        "NH3OH+": [
+         1.87,
+         1.87
+        ],
+        "N2H5+": [
+         0.46,
+         0.46
+        ],
+        "NH4+": [
+         -0.815,
+         -0.815
+        ],
+        "NO": [
+         3.36,
+         3.36
+        ],
+        "HNO2": [
+         4.36,
+         4.356
+        ],
+        "N2O4": [
+         5.42,
+         5.426
+        ],
+        "NO3-": [
+         6.22,
+         6.229
+        ]
+       },
+       "formato": "[valor impresso no livro, valor calculado]",
+       "nota": "as diferenças de até 0,009 V (NO₃⁻: 6,229 contra 6,22) são arredondamento do livro (o texto soma passos já arredondados); N2O4 e HNO2 estão arredondados para baixo no gabarito",
+       "fonte": "Miessler, 5ª ed., p. 252 (N2O, NH3OH⁺, N₂H₅⁺) e Apêndice (respostas do Exercício 8.3, p. 615; PDF 630)",
+       "revisao": "ia"
+      },
+      {
+       "descricao": "Conferência por soma com semirreações diretas do CRC (E médio ponderado pelos elétrons)",
+       "itens": [
+        {
+         "par": "NO3-/NO (3 e⁻)",
+         "soma": 0.9563,
+         "crc": 0.957,
+         "dif_V": -0.0007
+        },
+        {
+         "par": "NO3-/HNO2 (2 e⁻)",
+         "soma": 0.9365,
+         "crc": 0.934,
+         "dif_V": 0.0025
+        },
+        {
+         "par": "NO/N2 (2 e⁻ por N)",
+         "soma": 1.68,
+         "crc": 1.678,
+         "dif_V": 0.002
+        },
+        {
+         "par": "HNO2/N2O (2 e⁻ por N)",
+         "soma": 1.293,
+         "crc": 1.297,
+         "dif_V": -0.004
+        }
+       ],
+       "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+       "nota": "valores do CRC lidos na coluna de potenciais do texto indexado (a ordem das colunas está embaralhada; o alinhamento reação↔valor foi inferido pela ordem crescente da Tabela 2); todos fecham em 0,02 V",
+       "revisao": "ia"
+      }
+     ],
+     "divergencias_miessler_crc": [
+      {
+       "par": "HNO2/NO",
+       "miessler": 0.996,
+       "crc": 0.983,
+       "obs": "diferença de 0,013 V; o módulo usa o Miessler (a Fig. 8.4 é dele)"
+      },
+      {
+       "par": "N2O4/HNO2",
+       "miessler": 1.07,
+       "crc": 1.065
+      },
+      {
+       "par": "NO/N2O",
+       "miessler": 1.59,
+       "crc": 1.591
+      },
+      {
+       "par": "N2O/N2",
+       "miessler": 1.77,
+       "crc": 1.766
+      },
+      {
+       "par": "NH3OH+/N2H5+",
+       "miessler": 1.41,
+       "crc": 1.42
+      },
+      {
+       "par": "N2/NH3OH+",
+       "miessler": -1.87,
+       "crc": "[PENDENTE_FONTE] (não encontrado no CRC local)"
+      }
+     ],
+     "fonte_da_figura": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, Fig. 8.4, p. 251",
+     "revisao": "ia"
+    },
+    "basico": {
+     "nota": "não pedido pelo contrato (só ácido, Fig. 8.4)",
+     "fonte": "[PENDENTE_FONTE]",
+     "revisao": "ia"
+    }
+   }
+  },
+  {
+   "id": "Cl",
+   "nome": "cloro",
+   "meios": {
+    "acido": {
+     "referencia_do_eixo_y": "Cl2",
+     "especies": [
+      {
+       "id": "ClO4-",
+       "formula": "ClO₄⁻",
+       "nome": "perclorato",
+       "estado_de_oxidacao": 7
+      },
+      {
+       "id": "ClO3-",
+       "formula": "ClO₃⁻",
+       "nome": "clorato",
+       "estado_de_oxidacao": 5
+      },
+      {
+       "id": "HClO2",
+       "formula": "HClO₂",
+       "nome": "ácido cloroso",
+       "estado_de_oxidacao": 3
+      },
+      {
+       "id": "HClO",
+       "formula": "HClO",
+       "nome": "ácido hipocloroso",
+       "estado_de_oxidacao": 1
+      },
+      {
+       "id": "Cl2",
+       "formula": "Cl₂",
+       "nome": "cloro",
+       "estado_de_oxidacao": 0
+      },
+      {
+       "id": "Cl-",
+       "formula": "Cl⁻",
+       "nome": "cloreto",
+       "estado_de_oxidacao": -1
+      }
+     ],
+     "potenciais": [
+      {
+       "de": "ClO4-",
+       "para": "ClO3-",
+       "n": 2,
+       "E_V": 1.189,
+       "semirreacao": "\\ce{ClO4- + 2H+ + 2e- -> ClO3- + H2O}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "de": "ClO3-",
+       "para": "HClO2",
+       "n": 2,
+       "E_V": 1.214,
+       "semirreacao": "\\ce{ClO3- + 3H+ + 2e- -> HClO2 + H2O}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "de": "HClO2",
+       "para": "HClO",
+       "n": 2,
+       "E_V": 1.645,
+       "semirreacao": "\\ce{HClO2 + 2H+ + 2e- -> HClO + H2O}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "de": "HClO",
+       "para": "Cl2",
+       "n": 1,
+       "E_V": 1.611,
+       "semirreacao": "\\ce{HClO + H+ + e- -> 1/2 Cl2 + H2O}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "de": "Cl2",
+       "para": "Cl-",
+       "n": 1,
+       "E_V": 1.35827,
+       "semirreacao": "\\ce{1/2 Cl2 + e- -> Cl-}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE]) (Cl₂(g) + 2 e⁻ → 2 Cl⁻)",
+       "revisao": "ia"
+      }
+     ],
+     "frost": [
+      {
+       "especie": "ClO4-",
+       "estado_de_oxidacao": 7,
+       "nE_V": 9.707,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "ClO3-",
+       "estado_de_oxidacao": 5,
+       "nE_V": 7.329,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "HClO2",
+       "estado_de_oxidacao": 3,
+       "nE_V": 4.901,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "HClO",
+       "estado_de_oxidacao": 1,
+       "nE_V": 1.611,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cl2",
+       "estado_de_oxidacao": 0,
+       "nE_V": 0.0,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cl-",
+       "estado_de_oxidacao": -1,
+       "nE_V": -1.3583,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      }
+     ],
+     "verificacoes": [
+      {
+       "descricao": "Somas contra semirreações diretas do CRC",
+       "itens": [
+        {
+         "par": "ClO3-/Cl2 (ácido, 5 e⁻)",
+         "soma": 1.4658,
+         "crc": 1.47,
+         "dif_V": -0.0042
+        },
+        {
+         "par": "ClO4-/Cl2 (ácido, 7 e⁻)",
+         "soma": 1.3867,
+         "crc": 1.39,
+         "dif_V": -0.0033
+        },
+        {
+         "par": "HClO/Cl- (ácido, 2 e⁻)",
+         "soma": 1.4846,
+         "crc": 1.482,
+         "dif_V": 0.0026
+        },
+        {
+         "par": "HClO2/Cl- (ácido, 4 e⁻)",
+         "soma": 1.5648,
+         "crc": 1.57,
+         "dif_V": -0.0052
+        },
+        {
+         "par": "ClO3-/Cl- (básico, 6 e⁻)",
+         "soma": 0.6103,
+         "crc": 0.62,
+         "dif_V": -0.0097
+        },
+        {
+         "par": "ClO2-/Cl- (básico, 4 e⁻)",
+         "soma": 0.7505,
+         "crc": 0.76,
+         "dif_V": -0.0095
+        }
+       ],
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "nota": "todas fecham em ≤ 0,02 V; HClO2/Cl⁻ (1,570) foi lido da coluna de valores e alinhado pela soma",
+       "revisao": "ia"
+      }
+     ]
+    },
+    "basico": {
+     "referencia_do_eixo_y": "Cl2",
+     "especies": [
+      {
+       "id": "ClO4-",
+       "formula": "ClO₄⁻",
+       "nome": "perclorato",
+       "estado_de_oxidacao": 7
+      },
+      {
+       "id": "ClO3-",
+       "formula": "ClO₃⁻",
+       "nome": "clorato",
+       "estado_de_oxidacao": 5
+      },
+      {
+       "id": "ClO2-",
+       "formula": "ClO₂⁻",
+       "nome": "clorito",
+       "estado_de_oxidacao": 3
+      },
+      {
+       "id": "ClO-",
+       "formula": "ClO⁻",
+       "nome": "hipoclorito",
+       "estado_de_oxidacao": 1
+      },
+      {
+       "id": "Cl2",
+       "formula": "Cl₂",
+       "nome": "cloro",
+       "estado_de_oxidacao": 0
+      },
+      {
+       "id": "Cl-",
+       "formula": "Cl⁻",
+       "nome": "cloreto",
+       "estado_de_oxidacao": -1
+      }
+     ],
+     "potenciais": [
+      {
+       "de": "ClO4-",
+       "para": "ClO3-",
+       "n": 2,
+       "E_V": 0.36,
+       "semirreacao": "\\ce{ClO4- + H2O + 2e- -> ClO3- + 2OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "de": "ClO3-",
+       "para": "ClO2-",
+       "n": 2,
+       "E_V": 0.33,
+       "semirreacao": "\\ce{ClO3- + H2O + 2e- -> ClO2- + 2OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "de": "ClO2-",
+       "para": "ClO-",
+       "n": 2,
+       "E_V": 0.66,
+       "semirreacao": "\\ce{ClO2- + H2O + 2e- -> ClO- + 2OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "de": "ClO-",
+       "para": "Cl2",
+       "n": 1,
+       "E_V": 0.3237,
+       "semirreacao": "\\ce{ClO- + H2O + e- -> 1/2 Cl2 + 2OH-}",
+       "tipo": "derivada",
+       "fonte": "derivado de duas semirreações do CRC: E(ClO⁻/Cl₂) = 2·E(ClO⁻/Cl⁻) − E(Cl₂/Cl⁻) = 2(0,841) − 1,35827 (o CRC local não traz a semirreação direta ClO⁻/Cl₂)",
+       "revisao": "ia",
+       "observacao": "soma de ΔG° das duas semirreações; com o 0,81 da Tabela 1 do CRC daria 0,262 V (ver divergências)"
+      },
+      {
+       "de": "Cl2",
+       "para": "Cl-",
+       "n": 1,
+       "E_V": 1.35827,
+       "semirreacao": "\\ce{1/2 Cl2 + e- -> Cl-}",
+       "tipo": "direta",
+       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE]) (par independente do pH, o mesmo do meio ácido)",
+       "revisao": "ia"
+      }
+     ],
+     "frost": [
+      {
+       "especie": "ClO4-",
+       "estado_de_oxidacao": 7,
+       "nE_V": 3.0237,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "ClO3-",
+       "estado_de_oxidacao": 5,
+       "nE_V": 2.3037,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "ClO2-",
+       "estado_de_oxidacao": 3,
+       "nE_V": 1.6437,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "ClO-",
+       "estado_de_oxidacao": 1,
+       "nE_V": 0.3237,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cl2",
+       "estado_de_oxidacao": 0,
+       "nE_V": 0.0,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cl-",
+       "estado_de_oxidacao": -1,
+       "nE_V": -1.3583,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      }
+     ],
+     "divergencias_crc": [
+      {
+       "par": "ClO-/Cl- (básico)",
+       "tabela_2_crc": 0.841,
+       "tabela_1_crc": 0.81,
+       "obs": "o próprio CRC local traz dois valores; o módulo usa 0,841 (Tabela 2, ordenada por potencial) e mostra a incerteza de 0,03 V nesta etapa; o valor derivado de ClO⁻/Cl₂ muda de 0,324 para 0,262 V, e o veredito (Cl₂ desproporciona em meio básico, Miessler p. 292) não muda"
+      }
+     ],
+     "fonte_do_veredito": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 292 (Fig. 8.37; Cl₂ desproporciona em base)",
+     "revisao": "ia"
+    }
+   }
+  },
+  {
+   "id": "Mn",
+   "nome": "manganês",
+   "meios": {
+    "acido": {
+     "referencia_do_eixo_y": "Mn",
+     "especies": [
+      {
+       "id": "MnO4-",
+       "formula": "MnO₄⁻",
+       "nome": "permanganato",
+       "estado_de_oxidacao": 7
+      },
+      {
+       "id": "MnO2",
+       "formula": "MnO₂",
+       "nome": "dióxido de manganês",
+       "estado_de_oxidacao": 4
+      },
+      {
+       "id": "Mn3+",
+       "formula": "Mn³⁺",
+       "nome": "manganês(III) aquoso",
+       "estado_de_oxidacao": 3
+      },
+      {
+       "id": "Mn2+",
+       "formula": "Mn²⁺",
+       "nome": "manganês(II) aquoso",
+       "estado_de_oxidacao": 2
+      },
+      {
+       "id": "Mn",
+       "formula": "Mn",
+       "nome": "manganês metálico",
+       "estado_de_oxidacao": 0
+      }
+     ],
+     "potenciais": [
+      {
+       "de": "MnO4-",
+       "para": "MnO2",
+       "n": 3,
+       "E_V": 1.679,
+       "semirreacao": "\\ce{MnO4- + 4H+ + 3e- -> MnO2 + 2H2O}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "MnO2",
+       "para": "Mn3+",
+       "n": 1,
+       "E_V": 0.9065,
+       "semirreacao": "\\ce{MnO2 + 4H+ + e- -> Mn^3+ + 2H2O}",
+       "tipo": "derivada",
+       "fonte": "derivado de duas semirreações do CRC: E = 2·E(MnO₂/Mn²⁺) − E(Mn³⁺/Mn²⁺) = 2(1,224) − 1,5415",
+       "revisao": "ia",
+       "observacao": "o CRC local não traz MnO₂/Mn³⁺ (o valor usual na literatura é perto de 0,95 V, não consultado)"
+      },
+      {
+       "de": "Mn3+",
+       "para": "Mn2+",
+       "n": 1,
+       "E_V": 1.5415,
+       "semirreacao": "\\ce{Mn^3+ + e- -> Mn^2+}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "Mn2+",
+       "para": "Mn",
+       "n": 2,
+       "E_V": -1.185,
+       "semirreacao": "\\ce{Mn^2+ + 2e- -> Mn}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      }
+     ],
+     "frost": [
+      {
+       "especie": "MnO4-",
+       "estado_de_oxidacao": 7,
+       "nE_V": 5.115,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "MnO2",
+       "estado_de_oxidacao": 4,
+       "nE_V": 0.078,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Mn3+",
+       "estado_de_oxidacao": 3,
+       "nE_V": -0.8285,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Mn2+",
+       "estado_de_oxidacao": 2,
+       "nE_V": -2.37,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Mn",
+       "estado_de_oxidacao": 0,
+       "nE_V": 0.0,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      }
+     ],
+     "verificacoes": [
+      {
+       "descricao": "Somas contra semirreações diretas do CRC (Mn, ácido)",
+       "itens": [
+        {
+         "par": "MnO4-/Mn2+ (5 e⁻) via MnO2",
+         "soma": 1.497,
+         "crc": 1.507,
+         "dif_V": -0.01
+        },
+        {
+         "par": "MnO2/Mn3+ derivado × Mn2O3/Mn2+",
+         "soma": null,
+         "crc": 1.485,
+         "nota": "Mn₂O₃ é sólido, outra espécie; não entra na cadeia"
+        }
+       ],
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "nota": "o CRC não fecha perfeitamente: 1,679 (MnO₄⁻/MnO₂) e 1,507 (MnO₄⁻/Mn²⁺) divergem 0,010 V da soma; no gráfico de Frost o ponto do MnO₄⁻ sai em 5,115 V pela cadeia e 5,165 V pela reação direta (diferença de 0,050 V em nE°). O módulo usa a cadeia (consistente com o desenho do Latimer)",
+       "revisao": "ia"
+      },
+      {
+       "descricao": "Base: MnO4-/MnO2 direto × cadeia",
+       "itens": [
+        {
+         "par": "MnO4-/MnO2 (3 e⁻)",
+         "soma": 0.586,
+         "crc": 0.595,
+         "dif_V": -0.009
+        }
+       ],
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      }
+     ]
+    },
+    "basico": {
+     "referencia_do_eixo_y": "dois segmentos (MnO2 e Mn)",
+     "especies": [
+      {
+       "id": "MnO4-",
+       "formula": "MnO₄⁻",
+       "nome": "permanganato",
+       "estado_de_oxidacao": 7
+      },
+      {
+       "id": "MnO42-",
+       "formula": "MnO₄²⁻",
+       "nome": "manganato",
+       "estado_de_oxidacao": 6
+      },
+      {
+       "id": "MnO2",
+       "formula": "MnO₂",
+       "nome": "dióxido de manganês",
+       "estado_de_oxidacao": 4
+      },
+      {
+       "id": "MnOH3",
+       "formula": "Mn(OH)₃",
+       "nome": "hidróxido de manganês(III)",
+       "estado_de_oxidacao": 3
+      },
+      {
+       "id": "MnOH2",
+       "formula": "Mn(OH)₂",
+       "nome": "hidróxido de manganês(II)",
+       "estado_de_oxidacao": 2
+      },
+      {
+       "id": "Mn",
+       "formula": "Mn",
+       "nome": "manganês metálico",
+       "estado_de_oxidacao": 0
+      }
+     ],
+     "potenciais": [
+      {
+       "de": "MnO4-",
+       "para": "MnO42-",
+       "n": 1,
+       "E_V": 0.558,
+       "semirreacao": "\\ce{MnO4- + e- -> MnO4^2-}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "MnO42-",
+       "para": "MnO2",
+       "n": 2,
+       "E_V": 0.6,
+       "semirreacao": "\\ce{MnO4^2- + 2H2O + 2e- -> MnO2 + 4OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "MnO2",
+       "para": "MnOH3",
+       "n": 1,
+       "E_V": "[PENDENTE_FONTE]",
+       "semirreacao": "[PENDENTE_FONTE]",
+       "tipo": "lacuna",
+       "fonte": "[PENDENTE_FONTE] o CRC local não traz MnO₂/Mn(OH)₃ nem MnO₂/Mn(OH)₂; Miessler Apêndice B-7 (fora do texto local)",
+       "revisao": "ia"
+      },
+      {
+       "de": "MnOH3",
+       "para": "MnOH2",
+       "n": 1,
+       "E_V": 0.15,
+       "semirreacao": "\\ce{Mn(OH)3 + e- -> Mn(OH)2 + OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "MnOH2",
+       "para": "Mn",
+       "n": 2,
+       "E_V": -1.56,
+       "semirreacao": "\\ce{Mn(OH)2 + 2e- -> Mn + 2OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      }
+     ],
+     "frost": [
+      {
+       "especie": "MnO4-",
+       "estado_de_oxidacao": 7,
+       "nE_V": 1.758,
+       "segmento": "A (referência MnO2)",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "especie": "MnO42-",
+       "estado_de_oxidacao": 6,
+       "nE_V": 1.2,
+       "segmento": "A (referência MnO2)",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "especie": "MnO2",
+       "estado_de_oxidacao": 4,
+       "nE_V": 0.0,
+       "segmento": "A (referência MnO2)",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "especie": "MnOH3",
+       "estado_de_oxidacao": 3,
+       "nE_V": -2.97,
+       "segmento": "B (referência Mn)",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "especie": "MnOH2",
+       "estado_de_oxidacao": 2,
+       "nE_V": -3.12,
+       "segmento": "B (referência Mn)",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Mn",
+       "estado_de_oxidacao": 0,
+       "nE_V": 0.0,
+       "segmento": "B (referência Mn)",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "revisao": "ia"
+      }
+     ],
+     "lacuna": {
+      "descricao": "Falta a etapa MnO₂/Mn(OH)₃ (ou MnO₂/Mn(OH)₂) em meio básico no CRC local, então o diagrama de Frost do Mn em base não fecha num só eixo.",
+      "fonte": "[PENDENTE_FONTE]",
+      "revisao": "ia",
+      "proposta": "trocar o Mn por Cr nas telas de meio básico (bloco 'alternativa_cromo', completo em ácido e base) ou localizar Miessler Apêndice B-7 / Bard, Parsons e Jordan 1985."
+     }
+    }
+   }
+  },
+  {
+   "id": "Cr",
+   "nome": "cromo (alternativa proposta ao Mn em meio básico)",
+   "observacao": "completo em ácido e em base com semirreações diretas do CRC; não pedido pelo contrato",
+   "meios": {
+    "acido": {
+     "referencia_do_eixo_y": "Cr",
+     "especies": [
+      {
+       "id": "Cr2O72-",
+       "formula": "Cr₂O₇²⁻",
+       "nome": "dicromato (por Cr)",
+       "estado_de_oxidacao": 6
+      },
+      {
+       "id": "Cr3+",
+       "formula": "Cr³⁺",
+       "nome": "cromo(III) aquoso",
+       "estado_de_oxidacao": 3
+      },
+      {
+       "id": "Cr2+",
+       "formula": "Cr²⁺",
+       "nome": "cromo(II) aquoso",
+       "estado_de_oxidacao": 2
+      },
+      {
+       "id": "Cr",
+       "formula": "Cr",
+       "nome": "cromo metálico",
+       "estado_de_oxidacao": 0
+      }
+     ],
+     "potenciais": [
+      {
+       "de": "Cr2O72-",
+       "para": "Cr3+",
+       "n": 3,
+       "E_V": 1.232,
+       "semirreacao": "\\ce{1/2 Cr2O7^2- + 7H+ + 3e- -> Cr^3+ + 7/2 H2O}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "Cr3+",
+       "para": "Cr2+",
+       "n": 1,
+       "E_V": -0.407,
+       "semirreacao": "\\ce{Cr^3+ + e- -> Cr^2+}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "Cr2+",
+       "para": "Cr",
+       "n": 2,
+       "E_V": -0.913,
+       "semirreacao": "\\ce{Cr^2+ + 2e- -> Cr}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      }
+     ],
+     "frost": [
+      {
+       "especie": "Cr2O72-",
+       "estado_de_oxidacao": 6,
+       "nE_V": 1.463,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cr3+",
+       "estado_de_oxidacao": 3,
+       "nE_V": -2.233,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cr2+",
+       "estado_de_oxidacao": 2,
+       "nE_V": -1.826,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cr",
+       "estado_de_oxidacao": 0,
+       "nE_V": 0.0,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      }
+     ],
+     "verificacoes": [
+      {
+       "descricao": "Cr3+/Cr (3 e⁻) soma × direto",
+       "itens": [
+        {
+         "par": "Cr3+/Cr",
+         "soma": -0.7443,
+         "crc": -0.744,
+         "dif_V": -0.0003
+        }
+       ],
+       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      }
+     ]
+    },
+    "basico": {
+     "referencia_do_eixo_y": "Cr",
+     "especies": [
+      {
+       "id": "CrO42-",
+       "formula": "CrO₄²⁻",
+       "nome": "cromato",
+       "estado_de_oxidacao": 6
+      },
+      {
+       "id": "CrOH3",
+       "formula": "Cr(OH)₃",
+       "nome": "hidróxido de cromo(III)",
+       "estado_de_oxidacao": 3
+      },
+      {
+       "id": "Cr",
+       "formula": "Cr",
+       "nome": "cromo metálico",
+       "estado_de_oxidacao": 0
+      }
+     ],
+     "potenciais": [
+      {
+       "de": "CrO42-",
+       "para": "CrOH3",
+       "n": 3,
+       "E_V": -0.13,
+       "semirreacao": "\\ce{CrO4^2- + 4H2O + 3e- -> Cr(OH)3 + 5OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      },
+      {
+       "de": "CrOH3",
+       "para": "Cr",
+       "n": 3,
+       "E_V": -1.48,
+       "semirreacao": "\\ce{Cr(OH)3 + 3e- -> Cr + 3OH-}",
+       "tipo": "direta",
+       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "revisao": "ia"
+      }
+     ],
+     "frost": [
+      {
+       "especie": "CrO42-",
+       "estado_de_oxidacao": 6,
+       "nE_V": -4.83,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "CrOH3",
+       "estado_de_oxidacao": 3,
+       "nE_V": -4.44,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      },
+      {
+       "especie": "Cr",
+       "estado_de_oxidacao": 0,
+       "nE_V": 0.0,
+       "fonte": "calculado: soma de (variação do estado de oxidação × E°) das etapas de 'potenciais' (convenção do Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252)",
+       "revisao": "ia"
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "agua": {
+  "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+  "revisao": "ia",
+  "temperatura_K": 298.15,
+  "acido": {
+   "o2_h2o": {
+    "E_V": 1.229,
+    "semirreacao": "\\ce{O2 + 4H+ + 4e- -> 2H2O}",
+    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "revisao": "ia"
+   },
+   "h_h2": {
+    "E_V": 0.0,
+    "semirreacao": "\\ce{2H+ + 2e- -> H2}",
+    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração); Miessler, 5ª ed., p. 250, nota III (referência do eletrodo padrão de hidrogênio)",
+    "revisao": "ia"
+   }
+  },
+  "basico": {
+   "o2_oh": {
+    "E_V": 0.401,
+    "semirreacao": "\\ce{O2 + 2H2O + 4e- -> 4OH-}",
+    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "revisao": "ia"
+   },
+   "h2o_h2": {
+    "E_V": -0.8277,
+    "semirreacao": "\\ce{2H2O + 2e- -> H2 + 2OH-}",
+    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração); Miessler, 5ª ed., p. 250 dá −0,828 V",
+    "revisao": "ia"
+   }
+  },
+  "nernst": {
+   "R_J_mol_K": 8.314462618,
+   "F_C_mol": 96485.33212,
+   "T_K": 298.15,
+   "inclinacao_V_por_pH": 0.05916,
+   "inclinacao_arredondada_V": 0.0592,
+   "formula": "E(pH) = E° − (2,303·R·T/F)·(m/n)·pH, com m prótons e n elétrons; para O₂/H₂O e H⁺/H₂ m/n = 1",
+   "fonte": "R e F: CODATA 2018 (NIST) https://physics.nist.gov/cgi-bin/cuu/Value?r e https://physics.nist.gov/cgi-bin/cuu/Value?f ; inclinação calculada",
+   "revisao": "ia"
+  },
+  "limites": {
+   "superior": {
+    "descricao": "O₂/H₂O: 1,229 V em pH 0; 0,401 V em pH 14",
+    "conferencia": "1,229 − 14 × 0,0592 = 0,400 V (CRC dá 0,401)"
+   },
+   "inferior": {
+    "descricao": "H⁺/H₂: 0 V em pH 0; −0,8277 V em pH 14",
+    "conferencia": "0 − 14 × 0,0592 = −0,829 V (CRC dá −0,8277)"
+   },
+   "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+   "revisao": "ia"
+  },
+  "miessler_p251": {
+   "o2_h2o_acido": 1.23,
+   "obs": "Exemplo 8.1: média de 0,695 e 1,763 V (ambos 2 e⁻) dá 1,23 V",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251",
+   "revisao": "ia"
+  }
+ },
+ "h2o2": {
+  "acido": {
+   "especies": [
+    {
+     "id": "O2",
+     "formula": "O₂",
+     "nome": "oxigênio",
+     "estado_de_oxidacao": 0
+    },
+    {
+     "id": "H2O2",
+     "formula": "H₂O₂",
+     "nome": "peróxido de hidrogênio",
+     "estado_de_oxidacao": -1
+    },
+    {
+     "id": "H2O",
+     "formula": "H₂O",
+     "nome": "água",
+     "estado_de_oxidacao": -2
+    }
+   ],
+   "potenciais": [
+    {
+     "de": "O2",
+     "para": "H2O2",
+     "n": 1,
+     "E_V": 0.695,
+     "semirreacao": "\\ce{O2 + 2H+ + 2e- -> H2O2}",
+     "tipo": "direta",
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 250 (diagramas de Latimer do oxigênio) e p. 251 (Exemplo 8.1)",
+     "revisao": "ia",
+     "observacao": "n = 2 elétrons por molécula de O₂ (1 por átomo de O)"
+    },
+    {
+     "de": "H2O2",
+     "para": "H2O",
+     "n": 1,
+     "E_V": 1.763,
+     "semirreacao": "\\ce{H2O2 + 2H+ + 2e- -> 2H2O}",
+     "tipo": "direta",
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 250 (diagramas de Latimer do oxigênio) e p. 251 (Exemplo 8.1)",
+     "revisao": "ia",
+     "observacao": "n = 2 elétrons por molécula de H₂O₂ (1 por átomo de O)"
+    }
+   ],
+   "latimer": "0 —0,695→ −1 —1,763→ −2",
+   "desproporcionamento": {
+    "reacao": "\\ce{2H2O2 -> 2H2O + O2}",
+    "E_reacao_V": 1.068,
+    "delta_G_kJ_mol_de_reacao": -206.1,
+    "nota": "n = 2 e⁻ para a reação como escrita (2 H₂O₂); E°(reação) = E°(direita) − E°(esquerda) = 1,763 − 0,695 = 1,068 V; ΔG° = −nFE° ≈ −206 kJ por mol da reação escrita. Critério no Latimer: desproporciona quando E° da direita > E° da esquerda.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251 (texto e Exercício 8.2)",
+    "revisao": "ia"
+   },
+   "crc": {
+    "o2_h2o2": 0.695,
+    "h2o2_h2o": 1.776,
+    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "obs": "divergência: 1,776 (CRC) × 1,763 (Miessler) para H₂O₂/H₂O; E° da reação com CRC = 1,081 V",
+    "revisao": "ia"
+   }
+  },
+  "basico": {
+   "especies": [
+    {
+     "id": "O2",
+     "formula": "O₂",
+     "nome": "oxigênio",
+     "estado_de_oxidacao": 0
+    },
+    {
+     "id": "HO2-",
+     "formula": "HO₂⁻",
+     "nome": "hidroperóxido",
+     "estado_de_oxidacao": -1
+    },
+    {
+     "id": "OH-",
+     "formula": "OH⁻",
+     "nome": "hidróxido",
+     "estado_de_oxidacao": -2
+    }
+   ],
+   "potenciais": [
+    {
+     "de": "O2",
+     "para": "HO2-",
+     "n": 1,
+     "E_V": -0.0649,
+     "semirreacao": "\\ce{O2 + H2O + 2e- -> HO2- + OH-}",
+     "tipo": "direta",
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 250 (diagramas de Latimer do oxigênio) e p. 251 (Exemplo 8.1)",
+     "revisao": "ia"
+    },
+    {
+     "de": "HO2-",
+     "para": "OH-",
+     "n": 1,
+     "E_V": 0.867,
+     "semirreacao": "\\ce{HO2- + H2O + 2e- -> 3OH-}",
+     "tipo": "direta",
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 250 (diagramas de Latimer do oxigênio) e p. 251 (Exemplo 8.1)",
+     "revisao": "ia"
+    }
+   ],
+   "crc": {
+    "o2_ho2": -0.076,
+    "ho2_oh": 0.878,
+    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "obs": "divergência de 0,011 V nos dois pares; ambos os conjuntos fecham com O₂/OH⁻ = 0,401 V (4 e⁻): 2(−0,0649)+2(0,867) = 1,604 e 2(−0,076)+2(0,878) = 1,604",
+    "revisao": "ia"
+   }
+  }
+ },
+ "hidrogenio": {
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 250",
+  "latimer_acido": "H⁺ —0→ H₂ —(−2,25)→ H⁻",
+  "latimer_basico": "H₂O —(−0,828)→ H₂ —(−2,25)→ H⁻",
+  "revisao": "ia",
+  "observacao": "E°(H₂O/H₂) em base: Miessler −0,828 V, CRC −0,8277 V (mesmo valor, arredondamento)"
+ },
+ "ellingham": {
+  "nota": "nenhum dado numérico; uma frase de contexto em 'Entenda melhor'",
+  "pagina": "[PENDENTE_FONTE] (o Miessler local não traz o termo 'Ellingham'; busca no texto sem resultado)",
+  "fonte": "[PENDENTE_FONTE]",
+  "revisao": "ia"
+ }
+}

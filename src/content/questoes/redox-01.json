@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O diagrama de Frost do nitrogênio em meio ácido (pH 0) tem estes pontos (estado de oxidação, nE° em V): NO₃⁻ (+5; 6,229), NO (+2; 3,36), N₂O (+1; 1,77), N₂ (0; 0,0), N₂H₅⁺ (−2; 0,46) e NH₄⁺ (−3; −0,815). Lendo só a altura dos pontos, qual dessas espécies é a mais estável termodinamicamente?",
+  "alternativas": [
+    {
+      "texto": "NH₄⁺, o ponto mais baixo do diagrama.",
+      "correta": true,
+      "porque": "No Frost, quanto mais baixo o ponto, mais estável a espécie (nE° = −ΔG°/F, onde ΔG° é a energia livre de formar a espécie a partir do N₂). O ponto de −0,815 V é o mais baixo da lista, abaixo até do N₂."
+    },
+    {
+      "texto": "N₂, porque é uma substância simples, e o nE° dele vale zero.",
+      "correta": false,
+      "porque": "Erro comum: confundir 'zero' com 'o mais estável'. O zero é só a referência escolhida para o eixo (o N₂ define o nE° = 0). Há um ponto abaixo dele (NH₄⁺), logo o N₂ não é o mais estável do diagrama em pH 0."
+    },
+    {
+      "texto": "NO₃⁻, o ponto mais alto, porque o nitrogênio está no estado de oxidação máximo (+5).",
+      "correta": false,
+      "porque": "Confunde 'estado de oxidação alto' com 'estável'. O ponto mais alto é o MENOS estável; NO₃⁻ é um oxidante forte justamente por estar no alto do diagrama."
+    },
+    {
+      "texto": "N₂O, porque o ponto fica no meio do diagrama, entre os extremos.",
+      "correta": false,
+      "porque": "A posição horizontal (estado de oxidação) não diz nada sobre a estabilidade; só a altura (nE°) importa. O N₂O (1,77 V) está bem acima do N₂ (0,0) e do NH₄⁺ (−0,815)."
+    }
+  ],
+  "dicas": [
+    "No Frost, a altura de um ponto é nE° = −ΔG°/F, onde ΔG° é a energia livre de FORMAR a espécie a partir do N₂ (a referência); ele não é o ΔG° da redução da espécie até o N₂. Assim, quanto menor a altura, menor a energia livre da espécie. Qual extremo do eixo vertical significa energia mais baixa?",
+    "Ordene os nE° da lista, do menor para o maior: −0,815; 0,0; 0,46; 1,77; 3,36; 6,229.",
+    "O zero do eixo é escolhido por convenção (aqui, o N₂). Isso quer dizer que valores abaixo de zero são possíveis: o que eles indicam em relação ao N₂?"
+  ],
+  "resolucao": "No diagrama de Frost, a altura de cada ponto mede a energia livre da espécie em relação à referência, então o ponto mais baixo é o mais estável. Entre as espécies listadas, NH₄⁺ tem nE° = −0,815 V, abaixo do N₂ (0,0), do N₂H₅⁺ (0,46) e de todas as de nitrogênio oxidado. Isso significa que, em pH 0 e nas condições padrão, a conversão de N₂ em NH₄⁺ (com redutor adequado) é favorecida em energia livre, mesmo que seja lenta na prática (o diagrama diz o que é possível, não a velocidade). O erro mais comum é tratar o N₂ como o fundo do poço só porque está em zero: o zero é uma referência, não um limite.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252 (construção do diagrama de Frost e Fig. 8.4, nitrogênio em ácido)",
+    "dados": "pontos de Frost do N em ácido: src/data/redox.json (elementos N, meio ácido, frost), calculados dos potenciais de Latimer do Miessler p. 251"
+  },
+  "modulo": "redox",
+  "revisao": "ia"
+}

@@ -1058,6 +1058,86 @@
       "modulo_principal": "solidos-ionicos",
       "tambem_em": [],
       "cena": "defeitos"
+    },
+    {
+      "id": "potencial-padrao-de-reducao",
+      "nome": "Potencial padrão de redução",
+      "definicao": "Tensão (E°) de uma semirreação de redução em condições padrão (298,15 K, atividade 1, 1 atm como no CRC; a diferença para 1 bar é desprezível) em relação ao eletrodo padrão de hidrogênio, que vale 0 V.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 250 (nota III); CRC Handbook, 'Electrochemical Series' (página impressa [PENDENTE_FONTE])",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "diagrama-de-latimer",
+      "nome": "Diagrama de Latimer",
+      "definicao": "Lista as espécies de um elemento, da mais oxidada à mais reduzida, com o E° de cada etapa de redução sobre a seta que liga vizinhas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 250–251",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "latimer-frost"
+    },
+    {
+      "id": "diagrama-de-frost",
+      "nome": "Diagrama de Frost",
+      "definicao": "Gráfico de nE° (volts) contra o estado de oxidação. A inclinação da reta entre dois pontos, Δ(nE°) ÷ Δ(estado de oxidação), é o E° do par; com o eixo x decrescente (como no Miessler), o sinal da inclinação visual se inverte.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 251–252 (Fig. 8.4)",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "estado-de-oxidacao",
+      "nome": "Estado de oxidação",
+      "definicao": "Carga que um átomo teria se os elétrons de cada ligação ficassem com o átomo mais eletronegativo. Organiza as espécies de um elemento nos diagramas de Latimer e de Frost.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 250–252 (uso nos diagramas); definição formal com página: [PENDENTE_FONTE]",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "desproporcionamento",
+      "nome": "Desproporcionamento",
+      "definicao": "Reação em que uma espécie se transforma ao mesmo tempo numa mais oxidada e numa mais reduzida. No Latimer ocorre quando o E° da direita é maior que o da esquerda.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 251 (H₂O₂) e p. 292 (Cl₂ em base)",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "desproporcionamento"
+    },
+    {
+      "id": "comproporcionamento",
+      "nome": "Comproporcionamento",
+      "definicao": "Inverso do desproporcionamento: duas espécies do mesmo elemento, em estados de oxidação diferentes, dão uma de estado intermediário.",
+      "fonte": "[PENDENTE_FONTE] (definição com página não localizada no Miessler local)",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "desproporcionamento"
+    },
+    {
+      "id": "dominio-de-estabilidade-da-agua",
+      "nome": "Domínio de estabilidade da água",
+      "definicao": "Faixa de potencial, em função do pH, entre H⁺/H₂ e O₂/H₂O. Acima dela a água é oxidada; abaixo, reduzida (termodinamicamente).",
+      "fonte": "CRC Handbook, 'Electrochemical Series' (página impressa [PENDENTE_FONTE]); Miessler, 5ª ed., p. 250 (nota III)",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "agua"
+    },
+    {
+      "id": "equacao-de-nernst",
+      "nome": "Equação de Nernst",
+      "definicao": "Relaciona o potencial de uma semirreação com a concentração das espécies e o pH. A 298,15 K, para pares com m = n, o potencial cai 0,0592 V por unidade de pH.",
+      "fonte": "D. A. Skoog, F. J. Holler, T. A. Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 511 (Eq. 22-13, forma geral); fator 0,0592 V: cálculo com R e F do CODATA 2018, NIST",
+      "revisao": "ia",
+      "modulo_principal": "redox",
+      "tambem_em": [],
+      "cena": "agua"
     }
   ]
 }

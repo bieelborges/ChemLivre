@@ -264,6 +264,9 @@
   }
   .alternativas input {
     accent-color: var(--destaque);
+    flex: none;
+    width: 1.25rem; /* botão de opção maior que o padrão de 13 px; o rótulo inteiro também é clicável */
+    height: 1.25rem;
   }
   .banco,
   .alvos {

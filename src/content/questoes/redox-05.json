@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Em meio ácido (pH 0) o Cl₂ é estável frente ao desproporcionamento (E° HClO/Cl₂ = 1,611 V; E° Cl₂/Cl⁻ = 1,358 V), mas em meio básico (pH 14) ele desproporciona em ClO⁻ e Cl⁻. No Frost de pH 14, o ponto do ClO⁻ cai para nE° ≈ 0,32 V (valor calculado a partir de dois E° do CRC, já que o par ClO⁻/Cl₂ não consta nele), enquanto o do Cl⁻ continua em −1,358 V. Por que o diagrama muda assim?",
+  "alternativas": [
+    {
+      "texto": "O par do cloro(+1) com o Cl₂ depende do pH (em ácido, HClO/Cl₂ consome H⁺; em base, ClO⁻/Cl₂ produz OH⁻), então o ponto do ClO⁻ desce; o par Cl₂/Cl⁻ não envolve H⁺ nem OH⁻ e não muda. O Cl₂ (nE° = 0) passa a ficar acima da reta entre ClO⁻ e Cl⁻ (que passa por ≈ −0,52 V em estado 0).",
+      "correta": true,
+      "porque": "A reta ClO⁻/Cl⁻ cruza o estado 0 em (0,32 − 1,358)/2 ≈ −0,52 V; como o Cl₂ está em 0, ele fica acima e desproporciona. Em pH 0 a reta HClO/Cl⁻ cruza em (1,611 − 1,358)/2 ≈ +0,13 V, acima do Cl₂, que então é estável."
+    },
+    {
+      "texto": "O OH⁻ reduz o Cl₂ diretamente, então o ponto do Cl₂ sobe de 0 para valores positivos em base.",
+      "correta": false,
+      "porque": "O ponto do Cl₂ não se move: é a referência do eixo (nE° = 0). Quem muda é o ponto do ClO⁻, por causa da dependência do pH. O OH⁻ não 'reduz' o Cl₂; ele estabiliza o ClO⁻ (E° do par cai)."
+    },
+    {
+      "texto": "O pH muda o E° do par Cl₂/Cl⁻ de 1,358 V para um valor menor, e isso torna o Cl₂ instável.",
+      "correta": false,
+      "porque": "Cl₂ + 2e⁻ → 2Cl⁻ não envolve H⁺ nem OH⁻, então seu E° não depende do pH (o JSON usa o mesmo 1,358 V nos dois meios). O que depende do pH são os pares redox com oxigênio, como HClO/Cl₂ em ácido, que em base vira ClO⁻/Cl₂ (HClO/ClO⁻ é um par ácido-base, não redox)."
+    },
+    {
+      "texto": "O pH não altera o diagrama de Frost; a diferença é só cinética, o Cl₂ reage mais rápido em base.",
+      "correta": false,
+      "porque": "O diagrama de Frost é específico de cada pH: o E° de pares com H⁺ ou OH⁻ muda com o pH (Nernst), e o veredito termodinâmico muda junto. Por isso há diagramas distintos para ácido e básico."
+    }
+  ],
+  "dicas": [
+    "Escreva as semirreações: em ácido, HClO + H⁺ + e⁻ → ½ Cl₂ + H₂O; em base, ClO⁻ + H₂O + e⁻ → ½ Cl₂ + 2 OH⁻. Qual delas envolve H⁺ ou OH⁻? E a do Cl₂/Cl⁻?",
+    "Se o E° de um par muda com o pH, o ponto correspondente se desloca no Frost; se não muda, o ponto fica. Quem se desloca aqui?",
+    "Calcule em cada meio o nE° que a reta entre a espécie com Cl(+1) e o Cl⁻ tem no estado 0: (nE°(+1) + nE°(−1))/2. Compare com 0 (o Cl₂)."
+  ],
+  "resolucao": "No Frost, uma espécie desproporciona se seu ponto está acima da reta entre os vizinhos. Em pH 0 a reta entre HClO (1,611 V) e Cl⁻ (−1,358 V) passa por ≈ +0,13 V no estado 0; o Cl₂ (0) está abaixo, logo é estável. Em pH 14 o ponto do cloro(+1) (ClO⁻) cai para ≈ 0,32 V, pois o par ClO⁻/Cl₂ produz OH⁻ em vez de consumir H⁺; a reta ClO⁻/Cl⁻ passa por ≈ −0,52 V no estado 0, e o Cl₂ fica acima: desproporciona (Cl₂ + 2OH⁻ → ClO⁻ + Cl⁻ + H₂O). O Cl₂/Cl⁻ não envolve H⁺/OH⁻ e não se move. Aviso: o ponto do ClO⁻ é calculado (2·0,841 − 1,358 = 0,324 V; com o 0,81 V da outra tabela do CRC seria 0,262 V) e o veredito não muda (Miessler, p. 292). Erro comum: achar que o pH mexe em todos os pontos do diagrama, quando só mexe nos pares que trocam H⁺/OH⁻.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 292 (Fig. 8.37, Cl₂ desproporciona em base) e p. 251–252; E° do CRC Handbook, 'Electrochemical Series' (página impressa pendente)",
+    "dados": "Cl em ácido e básico: src/data/redox.json (HClO/Cl₂ 1,611 V; Cl₂/Cl⁻ 1,35827 V; ClO⁻/Cl₂ 0,3237 V é CALCULADO, 2·0,841 − 1,35827, não um dado do livro)"
+  },
+  "modulo": "redox",
+  "revisao": "ia"
+}

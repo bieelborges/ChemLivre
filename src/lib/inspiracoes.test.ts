@@ -25,7 +25,7 @@ describe('inspirações (/creditos)', () => {
   it('só declara licença aberta onde ela foi CONFIRMADA na página oficial', () => {
     const abertas = todos.filter((r) => /^(MIT|CC|BSD|Apache)/i.test(r.licenca));
     // acrescente aqui um recurso SÓ depois de abrir a página oficial e confirmar a licença (e escreva a data no próprio campo)
-    const confirmadas = ['Mol*', 'zeff (F. L. S. Bustamante)', "Slater's Rules and Periodicity (LibreTexts)", 'MO Energy Diagram Explorer (D. McCreary)'];
+    const confirmadas = ['Mol*', 'zeff (F. L. S. Bustamante)', "Slater's Rules and Periodicity (LibreTexts)", 'MO Energy Diagram Explorer (D. McCreary)', 'Latimer and Frost Diagrams (LibreTexts)'];
     expect(abertas.map((r) => r.nome).sort()).toEqual([...confirmadas].sort());
     for (const r of abertas) if (r.nome !== 'Mol*') expect(r.licenca, `${r.nome}: data da confirmação`).toMatch(/2026/);
   });

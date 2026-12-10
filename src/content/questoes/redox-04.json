@@ -1,0 +1,35 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Parte do diagrama de Latimer do nitrogênio em meio ácido (potenciais por átomo de N; o estado de oxidação decresce da esquerda para a direita): $\\ce{NO} \\xrightarrow{1{,}59} \\ce{N2O} \\xrightarrow{1{,}77} \\ce{N2} \\xrightarrow{-1{,}87} \\ce{NH3OH+} \\xrightarrow{1{,}41} \\ce{N2H5+}$ (estados +2, +1, 0, −1, −2; os números sobre as setas são E° em V). Com o N₂ como referência (nE° = 0), arraste cada espécie para o nE° do seu ponto no diagrama de Frost. Regra: nE° da espécie menos oxidada = nE° da espécie vizinha mais oxidada − (variação do estado de oxidação × E° da seta).",
+  "itens": [
+    { "id": "NO", "texto": "NO (+2)" },
+    { "id": "N2O", "texto": "N₂O (+1)" },
+    { "id": "NH3OH", "texto": "NH₃OH⁺ (−1)" },
+    { "id": "N2H5", "texto": "N₂H₅⁺ (−2)" }
+  ],
+  "alvos": [
+    { "id": "v336", "texto": "nE° = 3,36 V" },
+    { "id": "v177", "texto": "nE° = 1,77 V" },
+    { "id": "v187", "texto": "nE° = 1,87 V" },
+    { "id": "v046", "texto": "nE° = 0,46 V" }
+  ],
+  "resposta": {
+    "NO": "v336",
+    "N2O": "v177",
+    "NH3OH": "v187",
+    "N2H5": "v046"
+  },
+  "dicas": [
+    "Comece pelo N₂: nE° = 0. Para ir ao N₂O (um passo para cima), some 1 × 1,77; para o NH₃OH⁺ (um passo para baixo), subtraia 1 × (−1,87).",
+    "Para baixo: nE°(menos oxidada) = nE°(mais oxidada) − Δox × E°. Com E° negativo (−1,87 V), subtrair dá um valor positivo: 0 − (1)(−1,87) = +1,87 V.",
+    "Para cima, some a partir do N₂O: NO = 1,77 + 1,59. Para o N₂H₅⁺, parta do NH₃OH⁺: 1,87 − 1,41."
+  ],
+  "resolucao": "Cada seta do Latimer é a inclinação do segmento correspondente no Frost, e nE° acumula Δox × E°. N₂O (+1): 1 × 1,77 = 1,77 V acima do N₂. NO (+2): 1,77 + 1 × 1,59 = 3,36 V. Para baixo, N₂ → NH₃OH⁺ tem E° = −1,87 V, então nE°(NH₃OH⁺) = 0 − (1)(−1,87) = +1,87 V: o ponto sobe, pois um E° negativo significa que, indo para o estado de oxidação menor, o nE° aumenta (inclinação negativa no Frost). Por fim N₂H₅⁺: 1,87 − 1,41 = 0,46 V. Erro comum: colocar o NH₃OH⁺ em −1,87 V, esquecendo que se subtrai um E° negativo. Os valores conferem com a Fig. 8.4 do Miessler (1,77; 1,87; 0,46; 3,36).",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 251–252 (construção do diagrama de Frost a partir do Latimer, Fig. 8.4)",
+    "dados": "E° do Latimer do N em ácido (1,59; 1,77; −1,87; 1,41 V) e nE° resultantes (3,36; 1,77; 1,87; 0,46 V): src/data/redox.json (elementos N, meio ácido, potenciais e frost)"
+  },
+  "modulo": "redox",
+  "revisao": "ia"
+}

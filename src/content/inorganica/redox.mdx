@@ -2,8 +2,149 @@
 numero: 7
 titulo: "Redox: diagramas de Latimer e de Frost"
 area: redox
-resumo: "Potenciais padrão lidos em diagramas de Latimer e de Frost: estabilidade de estados de oxidação, desproporcionamento e comproporcionamento."
+resumo: "Potenciais padrão lidos em diagramas de Latimer e de Frost: estabilidade de estados de oxidação, desproporcionamento e o papel do pH e da água."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 7 no formato "visual primeiro" (10/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação.
+  Escrito com palavras próprias; nada copiado do acervo.
+
+  Base bibliográfica:
+  - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 8, p. 250–253 e 292. Página impressa = página do PDF − 15.
+  - CRC Handbook (texto local, rodapé © 2000), "Electrochemical Series": página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração).
+  Números: vêm de src/data/redox.json (fonte no próprio arquivo).
+  Convenções: E° a 298,15 K, 1 mol/L (ácido = pH 0; básico = pH 14), 1 atm (como no CRC); eixo y = nE° em volts.
+  Decisões de estrutura: a cena "por que nE°" foi fundida na cena de construção (Latimer → Frost), porque não há
+  figura própria para ela; vira texto em "Entenda melhor". Mn só em meio ácido (em base falta uma etapa no CRC local).
+  Fora desta página, por falta de fonte com página: Ellingham, comproporcionamento (definição), páginas impressas do CRC.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import FrostClicavel from '../../components/redox/FrostClicavel.svelte';
+import LatimerParaFrost from '../../components/redox/LatimerParaFrost.svelte';
+import DominioDaAgua from '../../components/redox/DominioDaAgua.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Toque numa espécie: ela é estável ou se decompõe?" ancora>
+  <FrostClicavel
+    client:visible
+    elemento="N"
+    meio="acido"
+    descricao="Diagrama de Frost do nitrogênio em meio ácido: eixo horizontal com o estado de oxidação (de +5 à esquerda até −3 à direita) e eixo vertical com nE° em volts. Nove pontos: NO₃⁻, N₂O₄, HNO₂, NO, N₂O, N₂ (na origem), NH₃OH⁺, N₂H₅⁺ e NH₄⁺, ligados por retas; a inclinação da reta entre dois pontos (variação de nE° dividida pela variação do estado de oxidação) é o E° do par, e como o eixo horizontal é decrescente, um E° positivo aparece como reta que desce para a direita. Tocar num ponto mostra a reta entre os vizinhos, o veredito (desproporciona, estável ou comproporciona) e abre um cartão com a fórmula e o E°. Acima do diagrama aparece o diagrama de Latimer correspondente. Botões alternam meio ácido e básico e os elementos; as setas esquerda e direita percorrem as espécies."
+  />
+  <Legenda>
+    Toque num ponto: se ele fica acima da reta entre os vizinhos, a espécie se <Termo id="desproporcionamento">desproporciona</Termo>; se fica abaixo, é estável. O E° do par é a inclinação da reta (Δ nE° ÷ Δ estado de oxidação); no eixo invertido, E° positivo desce para a direita.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler o diagrama de Frost do nitrogênio">
+    Neste <Termo id="diagrama-de-frost">diagrama de Frost</Termo>, o eixo horizontal traz o <Termo id="estado-de-oxidacao">estado de oxidação</Termo> e o vertical, o nE° (n é o número de elétrons transferidos desde a espécie de referência, aqui o N₂) *(Miessler, 5ª ed., p. 251–252, Fig. 8.4)*. O E° do par é a inclinação da reta entre os dois pontos, Δ(nE°) ÷ Δ(estado de oxidação); por exemplo, de N₂O até NH₃OH⁺ a reta tem inclinação −0,05 V *(p. 252)*. **Convenção do eixo:** como o eixo horizontal é decrescente (oxidado à esquerda, como na Fig. 8.4), um E° positivo aparece como reta que **desce** para a direita, e o sinal da inclinação visual se inverte; leia o valor, não a "subida". A reta mais inclinada do nitrogênio, N₂ → NH₃OH⁺, tem E° = −1,87 V, par redutor: a inclinação visual não diz sozinha se o par é oxidante. Leitura do gráfico (nossa, sem atribuir à página): neste eixo, quanto mais alto e à esquerda o ponto, maior a energia livre da espécie e mais oxidante ela tende a ser.
+
+    **Valores usados.** Os potenciais entre vizinhas (V, ácido) são os do <Termo id="diagrama-de-latimer">diagrama de Latimer</Termo> do livro: NO₃⁻ →0,803→ N₂O₄ →1,07→ HNO₂ →0,996→ NO →1,59→ N₂O →1,77→ N₂ →−1,87→ NH₃OH⁺ →1,41→ N₂H₅⁺ →1,275→ NH₄⁺ *(p. 251)*. Os pontos de Frost batem com o gabarito do Exercício 8.3 em até 0,009 V, por arredondamento do livro *(Apêndice, p. 615)*.
+
+    **Divergência Miessler × CRC.** O CRC dá HNO₂/NO = 0,983 V (o livro, 0,996), N₂O/N₂ = 1,766, NH₃OH⁺/N₂H₅⁺ = 1,42; o par N₂/NH₃OH⁺ não foi achado no CRC local *[PENDENTE_FONTE]*. O módulo segue o livro, porque a figura é dele *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*.
+
+    **Convenções.** E° de redução a 298,15 K, atividade 1 (≈ 1 mol/L) e 1 atm (101,325 kPa), como no CRC (a IUPAC hoje usa 1 bar; a diferença é desprezível para estes E°); "ácido" é pH 0 e "básico", pH 14. O Frost de um elemento só vale para o meio escolhido.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="latimer-frost" titulo="Do Latimer ao Frost: acrescente uma etapa de cada vez">
+  <LatimerParaFrost
+    client:visible
+    elemento="N"
+    meio="acido"
+    descricao="Escada de conversão do diagrama de Latimer do nitrogênio em ácido para o diagrama de Frost. A cada etapa de redução, o aluno palpita com os botões Sobe e Desce e aparece a seta do Latimer com seu E° e o ponto correspondente do Frost, com nE° igual ao anterior mais a variação do estado de oxidação multiplicada pelo E°. Parte-se do N₂, no ponto (0, 0), e avança-se para os dois lados. Palpite pelos botões Sobe e Desce; teclado: Tab e Enter."
+  />
+  <Legenda>
+    Acrescente as etapas uma a uma: cada ponto novo sobe ou desce do anterior em (variação do estado de oxidação) × E°. Compare com a figura anterior.
+  </Legenda>
+  <EntendaMelhor titulo="Por que se soma nE°, e não E°">
+    O potencial é uma grandeza intensiva e **não** se soma entre etapas; a energia livre se soma, e ΔG° = −nFE° *(Miessler, 5ª ed., p. 251, Exemplo 8.1)*. Daí a regra: para dois passos, E° total = (n₁E°₁ + n₂E°₂)/(n₁ + n₂). Exemplo do livro: O₂ →0,695→ H₂O₂ →1,763→ H₂O, com 2 e⁻ cada, dá a média 1,23 V para O₂/H₂O em ácido *(p. 251)*.
+
+    **Construção.** Parte-se da espécie de referência em (0, 0), o N₂ para o nitrogênio; cada etapa desloca o ponto de (variação do estado de oxidação) na horizontal e de (variação) × E° na vertical *(p. 251–252)*. Sentido contrário à redução inverte o sinal.
+
+    **"Pular" etapas.** O E° entre dois estados não vizinhos é (Σ nE°)/(Σ n) das etapas entre eles. O módulo só compara com uma semirreação direta quando ela existe no CRC; por exemplo, NO₃⁻/NO calculado 0,956 V e CRC 0,957 V *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*. Na escala do eixo, nE° = −ΔG°/F, em volts, onde ΔG° é a energia livre de **formar a espécie a partir da referência** (N₂), por átomo; a forma ΔG° = −nFE° vale para a redução entre duas espécies.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="desproporcionamento" titulo="Quem fica acima da reta se decompõe: Mn³⁺">
+  <LatimerParaFrost
+    client:visible
+    elemento="Mn"
+    meio="acido"
+    descricao="Escada de conversão do diagrama de Latimer do manganês em meio ácido para o diagrama de Frost, com cinco espécies: MnO₄⁻ (+7), MnO₂ (+4), Mn³⁺ (+3), Mn²⁺ (+2) e Mn (0). Acrescentando as etapas, o ponto do Mn³⁺ aparece acima da reta que liga o MnO₂ ao Mn²⁺: ele desproporciona em MnO₂ e Mn²⁺. O MnO₂ fica abaixo da reta entre MnO₄⁻ e Mn³⁺ e é estável. Palpite pelos botões Sobe e Desce; teclado: Tab e Enter."
+  />
+  <Legenda>
+    Acrescente as etapas e compare Mn³⁺ e MnO₂: Mn³⁺ cai acima da reta e se <Termo id="desproporcionamento">desproporciona</Termo>; o caminho inverso é o <Termo id="comproporcionamento">comproporcionamento</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A regra, o H₂O₂ e a ressalva do Mn">
+    **A regra no Latimer** (mais oxidado à esquerda): a espécie do meio se desproporciona quando o E° da direita é **maior** que o da esquerda; E°(reação) = E°(direita) − E°(esquerda) *(regra que o livro mostra com o H₂O₂, Miessler, 5ª ed., p. 251, sem enunciá-la como regra geral)*. Exemplo do livro: O₂ →0,695→ H₂O₂ →1,763→ H₂O; como 1,763 > 0,695, o H₂O₂ se decompõe em O₂ e H₂O, com E° = 1,068 V e ΔG° ≈ −206 kJ por mol da reação 2 H₂O₂ → 2 H₂O + O₂ *(p. 251; o valor de ΔG° é cálculo, n = 2)*. O CRC dá 1,776 V para H₂O₂/H₂O (reação, 1,081 V) *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*.
+
+    **Comproporcionamento** é o processo inverso: duas espécies de estados diferentes dão uma de estado intermediário. Definição com página: *[PENDENTE_FONTE]* (o livro local não a traz).
+
+    **Valores do Mn (ácido, V; CRC).** MnO₄⁻/MnO₂ 1,679; MnO₂/Mn²⁺ 1,224; Mn³⁺/Mn²⁺ 1,5415; Mn²⁺/Mn −1,185. A etapa MnO₂/Mn³⁺ (0,9065 V) é **calculada** (2 × 1,224 − 1,5415), pois não está no CRC local. O CRC não fecha perfeitamente: o MnO₄⁻/Mn²⁺ direto (1,507) difere 0,010 V da cadeia (1,497), o que move o ponto MnO₄⁻ em 0,05 V *(CRC; página impressa [PENDENTE_FONTE])*. O manganês só aparece em meio ácido: em base falta MnO₂/Mn(OH)₃ no CRC local *[PENDENTE_FONTE]*.
+
+    **Termodinâmico não é cinético.** O Frost diz o que **pode** ocorrer, não a velocidade nem os produtos que de fato saem; o livro usa o Cu em HNO₃ como exemplo *(p. 252–253, Fig. 8.5)*. Ellingham (diagramas de óxidos em função da temperatura): só menção, *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ph" titulo="O pH muda o diagrama: cloro em meio básico">
+  <LatimerParaFrost
+    client:visible
+    elemento="Cl"
+    meio="basico"
+    descricao="Escada de conversão do diagrama de Latimer do cloro em meio básico para o diagrama de Frost, com seis espécies: ClO₄⁻ (+7), ClO₃⁻ (+5), ClO₂⁻ (+3), ClO⁻ (+1), Cl₂ (0) e Cl⁻ (−1). O Cl₂ fica acima da reta entre ClO⁻ e Cl⁻ e se desproporciona em hipoclorito e cloreto; em meio ácido o mesmo Cl₂ ficaria abaixo da reta e seria estável. O ponto ClO⁻ é calculado, não vem direto de tabela. Palpite pelos botões Sobe e Desce; teclado: Tab e Enter."
+  />
+  <Legenda>
+    Compare com o cloro em ácido: em base o Cl₂ passa a ficar acima da reta e se desproporciona. O ponto ClO⁻ é <em>calculado</em>, não tabelado.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o meio muda tudo, e de onde vem o ClO⁻">
+    Em base a semirreação troca H⁺ por OH⁻ e muda o E°, logo a forma do diagrama *(Miessler, 5ª ed., p. 250, diagramas de H e O; p. 292, Fig. 8.37, cloro em base)*. O livro mostra o Cl₂ se desproporcionando em meio básico *(p. 292)*.
+
+    **Valores do Cl (V; CRC).** Ácido: ClO₄⁻/ClO₃⁻ 1,189; ClO₃⁻/HClO₂ 1,214; HClO₂/HClO 1,645; HClO/Cl₂ 1,611; Cl₂/Cl⁻ 1,35827. Básico: ClO₄⁻/ClO₃⁻ 0,36; ClO₃⁻/ClO₂⁻ 0,33; ClO₂⁻/ClO⁻ 0,66; ClO⁻/Cl₂ 0,3237; Cl₂/Cl⁻ 1,35827 *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*.
+
+    **O ponto ClO⁻ é calculado.** O CRC local não traz ClO⁻/Cl₂; o valor sai de 2 × E°(ClO⁻/Cl⁻) − E°(Cl₂/Cl⁻) = 2 × 0,841 − 1,35827. O próprio CRC dá também 0,81 para ClO⁻/Cl⁻ (outra tabela), o que levaria a 0,262 V; o veredito não muda: em ambos, o E° da direita (1,358) supera o da esquerda.
+
+    **Checagens com o CRC.** As somas fecham com semirreações diretas em até 0,02 V (por exemplo, ClO₃⁻/Cl₂ em ácido: 1,466 calculado × 1,47).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="agua" titulo="A água como limite: o que ela oxida ou reduz?">
+  <DominioDaAgua
+    client:visible
+    descricao="Faixa de estabilidade da água em função do pH. A linha superior é O₂/H₂O (1,229 V em pH 0; 0,401 V em pH 14) e a inferior é H⁺/H₂ (0 V em pH 0; −0,8277 V em pH 14); ambas caem 0,0592 V por unidade de pH. Botões de anterior e próximo mudam o pH em degraus. Pontos de espécies do nitrogênio, do cloro, do manganês e do cromo aparecem na faixa: quem está acima do limite superior oxida a água e quem está abaixo do inferior reduz a água. Teclado: setas ou botões."
+  />
+  <Legenda>
+    Mude o pH com os botões: a faixa da água desce junto. Par acima da faixa: a forma oxidada oxida a água; abaixo: a forma reduzida reduz a água.
+  </Legenda>
+  <EntendaMelhor titulo="Os limites da água e a equação de Nernst">
+    Os dois limites são as semirreações da própria água: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O, 1,229 V em ácido (em base, O₂/OH⁻, 0,401 V), e 2 H⁺ + 2 e⁻ → H₂, 0 V (em base, H₂O/H₂, −0,8277 V; o Miessler dá −0,828) *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE]; Miessler, 5ª ed., p. 250, nota III)*.
+
+    A <Termo id="equacao-de-nernst">equação de Nernst</Termo> dá a queda com o pH: E = E° − (2,303 RT/F)(m/n) pH, e a 298,15 K o fator vale 0,05916 V por unidade de pH (≈ 0,0592), com m/n = 1 para estes dois pares *(forma geral: Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., p. 511, Eq. 22-13; R e F: CODATA 2018, NIST)*. Conferência: 1,229 − 14 × 0,0592 = 0,400 V, contra 0,401 do CRC.
+
+    **Leitura.** O <Termo id="dominio-de-estabilidade-da-agua">domínio de estabilidade da água</Termo> é a faixa entre as duas retas; fora dela, termodinamicamente, a água é oxidada a O₂ ou reduzida a H₂. Se a reação acontece de fato depende da velocidade, que o diagrama não informa. O diagrama de Pourbaix completo fica fora deste módulo.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Diagramas de Latimer de outros elementos: Miessler, 5ª ed., Apêndice B-7 (ainda não consultado para este módulo, *[PENDENTE_FONTE]*).
+- Potenciais do Cr em ácido e em base, e o cloro em base com o Frost ao lado: no módulo, use os botões do Frost da âncora (elemento e meio).
+- Eletroquímica de pilhas e baterias, Pourbaix e Ellingham: fora do módulo.
+
+## Pratique
+
+Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho antes de pedir uma dica.
+
+<Questao id="redox-01" numero={1} />
+<Questao id="redox-02" numero={2} />
+<Questao id="redox-03" numero={3} />
+<Questao id="redox-04" numero={4} />
+<Questao id="redox-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 8, p. 250–253 e 292; Apêndice, p. 615.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, CRC Press: "Electrochemical Series" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985). Edição do arquivo local por confirmar; página impressa [PENDENTE_FONTE].
+- R e F: CODATA 2018, NIST, https://physics.nist.gov/cgi-bin/cuu/Value?r e https://physics.nist.gov/cgi-bin/cuu/Value?f
