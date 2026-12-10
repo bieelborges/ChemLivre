@@ -70,8 +70,9 @@
   const escondidos = $derived(niveis.filter((n) => !largo && (n.coluna ?? 1) !== 1));
 
   const energias = $derived(visiveis.map((n) => n.energia));
-  const eMin = $derived(Math.min(...energias));
-  const eMax = $derived(Math.max(...energias));
+  // Lista vazia (tela estreita, antes de medir a largura): Math.min() daria Infinity e a altura do SVG, -Infinity.
+  const eMin = $derived(energias.length ? Math.min(...energias) : 0);
+  const eMax = $derived(energias.length ? Math.max(...energias) : 0);
   const altura = $derived((eMax - eMin) * ALTURA_DA_LINHA + 2 * MARGEM);
   const y = (e: number) => MARGEM + (eMax - e) * ALTURA_DA_LINHA;
   const xColuna = (c: number) => (c === 0 ? largura * 0.12 : c === 2 ? largura * 0.88 : (largo ? largura / 2 : 20 + largura * 0.38)); // estreito: mais à esquerda, para caber o rótulo

@@ -124,7 +124,7 @@
     </div>
   </header>
 
-  <svg viewBox="-150 -125 300 250" role="img" aria-label={`${descricao} Agora: ${n} pares, arranjo ${ideal.arranjo}${equilibrado ? ', em equilíbrio' : rodando ? ', se afastando' : ', ainda amontoados'}.`}>
+  <svg viewBox="-150 -125 300 250" role="group" aria-label={`${descricao} Agora: ${n} pares, arranjo ${ideal.arranjo}${equilibrado ? ', em equilíbrio' : rodando ? ', se afastando' : ', ainda amontoados'}.`}>
     <circle r={R} class="esfera" />
     <ellipse rx={R} ry={R * 0.34} class="esfera" transform="rotate(0)" />
     {#each nuvens as c (c.i)}

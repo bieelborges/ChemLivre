@@ -1,0 +1,1628 @@
+{
+ "_leia": "Dados do módulo 6 (Sólidos iônicos e teoria de bandas). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 7 (página IMPRESSA = página do PDF − 15). Termoquímica: CRC Handbook (texto indexado local; o rodapé das páginas diz © 2000 CRC Press LLC, ver mapa de fontes) — 'Lattice Energies' (Jenkins e Roobottom, p. 12-24), Seção 5 (ΔfH°, p. 5-1, 5-3, 5-10, 5-11), Seção 10 (afinidades p. 10-147; potenciais de ionização p. 10-178). Páginas do CRC inferidas pela sequência do texto indexado, não olhadas na imagem. Posições fracionárias e Z vêm da geometria das estruturas descritas pelo livro (não de banco externo). Conversão eV → kJ/mol: 96,485332 (CODATA 2018, NIST). Mapa de fontes: docs/fontes/solidos-ionicos.md. Estado de revisão: 'ia'. [PENDENTE_FONTE] = não achado com segurança.",
+ "convencoes": {
+  "energia_de_rede": "No ciclo de Born–Haber a 'entalpia de rede' do Miessler (p. 223) é a do processo de FORMAR o cristal a partir dos íons gasosos (valor negativo, ex.: LiF −1050 kJ/mol). O CRC tabula U_POT como valor POSITIVO (energia para separar o cristal em íons gasosos). O módulo usa energia de rede positiva = energia liberada ao formar o sólido (módulo do valor), e diz isso na tela.",
+  "madelung": "Constante M do Miessler (p. 224–225): U = N·M·Z+·Z−/r0 · e²/(4πε0) · (1 − ρ/r0), com r0 = distância cátion–ânion mais próxima e as cargas Z fora da constante; o próprio livro avisa que há outras definições (Quane, J. Chem. Educ. 1970, 47, 396).",
+  "relacao_de_raio": "Regra aproximada (esferas duras); o livro avisa que acerta cerca de dois terços dos casos (p. 223).",
+  "fonte": "Miessler, 5ª ed., p. 222–225",
+  "revisao": "ia"
+ },
+ "estruturas": [
+  {
+   "id": "NaCl",
+   "nome": "cloreto de sódio (sal-gema)",
+   "sistema": "cúbica de face centrada (dois cfc deslocados de meia aresta)",
+   "z": 4,
+   "formula_na_celula": "Na4Cl4",
+   "relacao_raio_prevista": {
+    "intervalo": "0,414–0,732",
+    "nc": 6,
+    "geometria": "octaédrica"
+   },
+   "ions": [
+    {
+     "id": "Na+",
+     "simbolo": "Na⁺",
+     "carga": 1,
+     "nc": 6,
+     "posicoes": [
+      {
+       "xyz": [
+        0.5,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "0",
+        "0"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.5,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1/2",
+        "0"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "1/2"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "0",
+        "1"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.5,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1/2",
+        "1"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "1/2"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.5,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1",
+        "0"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.5,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1/2",
+        "0"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "1/2"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.5,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1",
+        "1"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.5,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1/2",
+        "1"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "1/2"
+       ],
+       "tipo": "aresta"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "interior"
+      }
+     ],
+     "n_na_celula": "4",
+     "raio_pm": 116,
+     "fonte_raio": "Miessler, 5ª ed., Exemplo 7.2, p. 223 (r+ = 116 pm para NC 6; 113 pm para NC 4)"
+    },
+    {
+     "id": "Cl-",
+     "simbolo": "Cl⁻",
+     "carga": -1,
+     "nc": 6,
+     "posicoes": [
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "0",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "0",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        0.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "0"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "1",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        1.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        1.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "1"
+       ],
+       "tipo": "face"
+      }
+     ],
+     "n_na_celula": "4",
+     "raio_pm": 167,
+     "fonte_raio": "Miessler, 5ª ed., Exemplo 7.2, p. 223"
+    }
+   ],
+   "fonte": "Miessler, 5ª ed., 7.1.2, p. 219–220 (Fig. 7.7a); relação de raio Tab. 7.1, p. 222; Exemplo 7.2, p. 223. Posições: geometria da própria estrutura (dois cfc deslocados de meia aresta, descrição da p. 219).",
+   "revisao": "ia"
+  },
+  {
+   "id": "CsCl",
+   "nome": "cloreto de césio",
+   "sistema": "cúbica simples (um íon no vértice, o outro no centro; NÃO é cúbica de corpo centrado)",
+   "z": 1,
+   "formula_na_celula": "CsCl",
+   "relacao_raio_prevista": {
+    "intervalo": "0,732–1,00",
+    "nc": 8,
+    "geometria": "cúbica"
+   },
+   "ions": [
+    {
+     "id": "Cl-",
+     "simbolo": "Cl⁻",
+     "carga": -1,
+     "nc": 8,
+     "posicoes": [
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      }
+     ],
+     "n_na_celula": "1",
+     "raio_pm": 167,
+     "fonte_raio": "Miessler, 5ª ed., p. 220 (167 pm, citado no texto de CsCl)"
+    },
+    {
+     "id": "Cs+",
+     "simbolo": "Cs⁺",
+     "carga": 1,
+     "nc": 8,
+     "posicoes": [
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "interior"
+      }
+     ],
+     "n_na_celula": "1",
+     "raio_pm": 202,
+     "fonte_raio": "Miessler, 5ª ed., p. 220 (202 pm, 'raio médio' citado no texto; ver divergência no mapa)"
+    }
+   ],
+   "fonte": "Miessler, 5ª ed., 7.1.2, p. 220 (Fig. 7.7b e nota II: 'CsCl não é cúbico de corpo centrado'); Tab. 7.1, p. 222. Posições: geometria da estrutura descrita na p. 220.",
+   "revisao": "ia"
+  },
+  {
+   "id": "ZnS-blenda",
+   "nome": "blenda de zinco (esfalerita), ZnS",
+   "sistema": "cúbica de face centrada; cada íon ocupa metade das cavidades tetraédricas do outro",
+   "z": 4,
+   "formula_na_celula": "Zn4S4",
+   "relacao_raio_prevista": {
+    "intervalo": "0,435 (raio para NC 4) e 0,518 (raio para NC 6): ambas as razões ficam na faixa de NC 6",
+    "nc": 6,
+    "nc_observado": 4,
+    "geometria": "tetraédrica (observada)",
+    "observacao": "Exemplo 7.2 (p. 223): r+/r− = 74/170 = 0,435 (NC 4) ou 88/170 = 0,518 (NC 6); as duas preveem NC 6, mas a primeira fica perto do limite tetraédrico de 0,414. Observado: Zn²⁺ em cavidade tetraédrica (NC 4). O livro lembra que o ZnS é muito covalente, e a regra deve ser usada com cautela."
+   },
+   "ions": [
+    {
+     "id": "Zn2+",
+     "simbolo": "Zn²⁺",
+     "carga": 2,
+     "nc": 4,
+     "posicoes": [
+      {
+       "xyz": [
+        0.25,
+        0.25,
+        0.25
+       ],
+       "xyz_frac": [
+        "1/4",
+        "1/4",
+        "1/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.75,
+        0.75,
+        0.25
+       ],
+       "xyz_frac": [
+        "3/4",
+        "3/4",
+        "1/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.75,
+        0.25,
+        0.75
+       ],
+       "xyz_frac": [
+        "3/4",
+        "1/4",
+        "3/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.25,
+        0.75,
+        0.75
+       ],
+       "xyz_frac": [
+        "1/4",
+        "3/4",
+        "3/4"
+       ],
+       "tipo": "interior"
+      }
+     ],
+     "n_na_celula": "4",
+     "raio_pm": 74,
+     "fonte_raio": "Miessler, 5ª ed., Exemplo 7.2, p. 223 (74 pm para NC 4)"
+    },
+    {
+     "id": "S2-",
+     "simbolo": "S²⁻",
+     "carga": -2,
+     "nc": 4,
+     "posicoes": [
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "0",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "0",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        0.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "0"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "1",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        1.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        1.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "1"
+       ],
+       "tipo": "face"
+      }
+     ],
+     "n_na_celula": "4",
+     "raio_pm": 170,
+     "fonte_raio": "Miessler, 5ª ed., Exemplo 7.2, p. 223"
+    }
+   ],
+   "fonte": "Miessler, 5ª ed., 7.1.2, p. 220 (blenda de zinco, Fig. 7.8a); Exemplo 7.2, p. 223. Posições: geometria (fcc de S com Zn em 4 das 8 cavidades tetraédricas, descrição da p. 220).",
+   "revisao": "ia"
+  },
+  {
+   "id": "ZnS-wurtzita",
+   "nome": "wurtzita, ZnS",
+   "sistema": "hexagonal (empacotamento compacto hexagonal; metade das cavidades tetraédricas ocupada)",
+   "z": 2,
+   "formula_na_celula": "Zn2S2",
+   "nc": 4,
+   "ions_posicoes_hexagonais": {
+    "Zn": [
+     [
+      "1/3",
+      "2/3",
+      "0"
+     ],
+     [
+      "2/3",
+      "1/3",
+      "1/2"
+     ]
+    ],
+    "S": [
+     [
+      "1/3",
+      "2/3",
+      "u"
+     ],
+     [
+      "2/3",
+      "1/3",
+      "1/2+u"
+     ]
+    ],
+    "u_ideal": "3/8",
+    "observacao": "Posições da célula hexagonal padrão (a, a, c, 120°) com u = 3/8 para tetraedro ideal. O livro só descreve a estrutura em palavras e figura (p. 220, Fig. 7.8b,c); as frações vêm da geometria, não de página: [PENDENTE_FONTE] para confirmação numérica externa. Usar só como 'Entenda melhor'."
+   },
+   "fonte": "Miessler, 5ª ed., 7.1.2, p. 220 (descrição e Fig. 7.8b,c); valores numéricos das posições: [PENDENTE_FONTE]",
+   "revisao": "ia"
+  },
+  {
+   "id": "CaF2",
+   "nome": "fluorita, CaF2",
+   "sistema": "cúbica de face centrada de Ca²⁺; todos os 8 buracos tetraédricos ocupados por F⁻ (Fig. 7.9a)",
+   "z": 4,
+   "formula_na_celula": "Ca4F8",
+   "relacao_raio_prevista": {
+    "valor_exemplo": 0.97,
+    "nc_previstos": "8 (Ca²⁺) e 4 (F⁻)",
+    "fonte_valor": "Miessler, 5ª ed., Exercício 7.3, p. 223 (r+/r− = 0,97)",
+    "observacao": "O livro cita CaF2 na faixa de NC 8 (Tab. 7.1, p. 222)"
+   },
+   "ions": [
+    {
+     "id": "Ca2+",
+     "simbolo": "Ca²⁺",
+     "carga": 2,
+     "nc": 8,
+     "posicoes": [
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "0",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "0",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        0.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "0"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "xyz_frac": [
+        "1",
+        "1",
+        "1"
+       ],
+       "tipo": "vertice"
+      },
+      {
+       "xyz": [
+        0.0,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "0",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "0",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        0.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "0"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        1.0,
+        0.5,
+        0.5
+       ],
+       "xyz_frac": [
+        "1",
+        "1/2",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        1.0,
+        0.5
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1",
+        "1/2"
+       ],
+       "tipo": "face"
+      },
+      {
+       "xyz": [
+        0.5,
+        0.5,
+        1.0
+       ],
+       "xyz_frac": [
+        "1/2",
+        "1/2",
+        "1"
+       ],
+       "tipo": "face"
+      }
+     ],
+     "n_na_celula": "4"
+    },
+    {
+     "id": "F-",
+     "simbolo": "F⁻",
+     "carga": -1,
+     "nc": 4,
+     "posicoes": [
+      {
+       "xyz": [
+        0.25,
+        0.25,
+        0.25
+       ],
+       "xyz_frac": [
+        "1/4",
+        "1/4",
+        "1/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.25,
+        0.25,
+        0.75
+       ],
+       "xyz_frac": [
+        "1/4",
+        "1/4",
+        "3/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.25,
+        0.75,
+        0.25
+       ],
+       "xyz_frac": [
+        "1/4",
+        "3/4",
+        "1/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.25,
+        0.75,
+        0.75
+       ],
+       "xyz_frac": [
+        "1/4",
+        "3/4",
+        "3/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.75,
+        0.25,
+        0.25
+       ],
+       "xyz_frac": [
+        "3/4",
+        "1/4",
+        "1/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.75,
+        0.25,
+        0.75
+       ],
+       "xyz_frac": [
+        "3/4",
+        "1/4",
+        "3/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.75,
+        0.75,
+        0.25
+       ],
+       "xyz_frac": [
+        "3/4",
+        "3/4",
+        "1/4"
+       ],
+       "tipo": "interior"
+      },
+      {
+       "xyz": [
+        0.75,
+        0.75,
+        0.75
+       ],
+       "xyz_frac": [
+        "3/4",
+        "3/4",
+        "3/4"
+       ],
+       "tipo": "interior"
+      }
+     ],
+     "n_na_celula": "8"
+    }
+   ],
+   "fonte": "Miessler, 5ª ed., 7.1.2, p. 220–221 (Fig. 7.9a); Exercício 7.3, p. 223. Posições: geometria (Ca em cfc, F nos 8 buracos tetraédricos, p. 220). NC 8/4: o livro informa 8 em torno de Ca (p. 220) e cita 'NC 8 e 4' para a fluorita (p. 221, sobre CeO2 e UO2).",
+   "revisao": "ia"
+  },
+  {
+   "id": "TiO2-rutilo",
+   "nome": "rutilo, TiO2 (só 'Entenda melhor')",
+   "sistema": "tetragonal; octaedros TiO6 distorcidos que compartilham arestas",
+   "z": 2,
+   "formula_na_celula": "Ti2O4",
+   "nc": "Ti 6; O 3",
+   "posicoes": "[PENDENTE_FONTE] (o livro descreve com palavras na p. 221; não se usa em contagem)",
+   "fonte": "Miessler, 5ª ed., 7.1.2, p. 221 (Fig. 7.11); Tab. 7.1, p. 222 (rutilo citado com NC 6)",
+   "revisao": "ia"
+  }
+ ],
+ "raios_exemplos": {
+  "nota": "Raios (pm) citados no texto do Miessler como exemplos, não a tabela completa do Apêndice B-1 (não lida).",
+  "itens": [
+   {
+    "ion": "F-",
+    "raio_pm": 119,
+    "nc": "6",
+    "fonte": "Miessler, 5ª ed., p. 223 (CsF)",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Cs+",
+    "raio_pm": 181,
+    "nc": "6",
+    "fonte": "Miessler, 5ª ed., p. 223 (CsF); o texto da p. 220 dá 202 pm para o Cs no CsCl (NC 8)",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "relacao_de_raio_limites": {
+  "tabela": "Tab. 7.1",
+  "limites": [
+   {
+    "de": 0,
+    "ate": 0.414,
+    "nc": 4,
+    "geometria": "tetraédrica",
+    "exemplos": [
+     "ZnS"
+    ]
+   },
+   {
+    "de": 0.414,
+    "ate": 0.732,
+    "nc": 6,
+    "geometria": "octaédrica",
+    "exemplos": [
+     "NaCl",
+     "TiO2 (rutilo)"
+    ]
+   },
+   {
+    "de": 0.732,
+    "ate": 1.0,
+    "nc": 8,
+    "geometria": "cúbica",
+    "exemplos": [
+     "CsCl",
+     "CaF2 (fluorita)"
+    ]
+   },
+   {
+    "de": 1.0,
+    "ate": null,
+    "nc": 12,
+    "geometria": "cubo-octaédrica",
+    "exemplos": [
+     "não iônicos"
+    ]
+   }
+  ],
+  "fonte": "Miessler, 5ª ed., Tabela 7.1, p. 222 (0,414 é o raio ideal em buraco octaédrico, 0,732 vem do cubo, 0,73r citado na p. 220). O limite 0,225 (tetraédrico mínimo) e a faixa 'quadrado planar 4' que a tabela lista não são usados.",
+  "revisao": "ia"
+ },
+ "energia_de_rede": {
+  "madelung": [
+   {
+    "estrutura": "NaCl",
+    "M": 1.74756,
+    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225 (dígitos lidos no texto indexado, que os inverteu; coincidem com o valor clássico 1,7476)",
+    "revisao": "ia"
+   },
+   {
+    "estrutura": "CsCl",
+    "M": 1.76267,
+    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225",
+    "revisao": "ia"
+   },
+   {
+    "estrutura": "ZnS-blenda",
+    "M": 1.63805,
+    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225",
+    "revisao": "ia"
+   },
+   {
+    "estrutura": "ZnS-wurtzita",
+    "M": 1.64132,
+    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225",
+    "revisao": "ia"
+   },
+   {
+    "estrutura": "CaF2",
+    "M": 2.51939,
+    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225",
+    "revisao": "ia"
+   },
+   {
+    "estrutura": "TiO2-rutilo",
+    "M": "[PENDENTE_FONTE]",
+    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225 (dígitos truncados no texto indexado)",
+    "revisao": "ia"
+   }
+  ],
+  "born_mayer": {
+   "equacao": "U = (N·M·Z+·Z−/r0)·(e²/4πε0)·(1 − ρ/r0)",
+   "rho_pm": 30,
+   "e2_sobre_4pie0_J_m": "2,307e-28",
+   "fonte": "Miessler, 5ª ed., 7.2.1, p. 224 (ρ = 30 pm 'para compostos simples', r0 em pm; as energias dobram para cargas 2 e 1 e quadruplicam para 2 e 2)",
+   "observacao": "O Miessler não traz Born–Landé nem tabela de expoente n: [PENDENTE_FONTE] para n. Usa-se só Born–Mayer.",
+   "revisao": "ia"
+  },
+  "correcao_entalpia": {
+   "equacao": "ΔH_xtal = ΔU + ΔnRT",
+   "valor_AB_kj_mol": -4.95,
+   "valor_AB2_kj_mol": -7.43,
+   "fonte": "Miessler, 5ª ed., 7.2.1, p. 224 (Δn = −2 para AB, −3 para AB2; 298 K)",
+   "revisao": "ia"
+  },
+  "crc_lattice": [
+   {
+    "sal": "LiF",
+    "u_pot_calc": 1030,
+    "u_pot_bfhc": 1049,
+    "fonte": "CRC Handbook, 'Lattice Energies', Tabela 1, p. 12-24",
+    "revisao": "ia"
+   },
+   {
+    "sal": "NaCl",
+    "u_pot_calc": 769,
+    "u_pot_bfhc": 790,
+    "fonte": "CRC Handbook, 'Lattice Energies', Tabela 1, p. 12-24",
+    "revisao": "ia"
+   },
+   {
+    "sal": "CsCl",
+    "u_pot_calc": 657,
+    "u_pot_bfhc": 670,
+    "fonte": "CRC Handbook, 'Lattice Energies', Tabela 1, p. 12-24",
+    "revisao": "ia"
+   },
+   {
+    "sal": "CaF2",
+    "u_pot_calc": 2640,
+    "u_pot_bfhc": 2651,
+    "fonte": "CRC Handbook, 'Lattice Energies', Tabela 1, p. 12-24",
+    "revisao": "ia"
+   }
+  ],
+  "crc_lattice_fonte": "CRC Handbook, 'Lattice Energies' (Jenkins e Roobottom), Tabela 1, p. 12-24 (halogenetos); unidade kJ/mol; U_POT positivo",
+  "crc_lattice_revisao": "ia",
+  "solubilidade_RbCl": {
+   "rede_kj_mol": 689,
+   "solvatacao_Rb+": -358,
+   "solvatacao_Cl-": -316,
+   "dissolucao_kj_mol": 15,
+   "fonte": "Miessler, 5ª ed., 7.2.2, p. 225 (Coe, Chem. Phys. Lett. 1994, 229, 161)",
+   "revisao": "ia"
+  }
+ },
+ "born_haber": [
+  {
+   "id": "NaCl",
+   "formula": "NaCl",
+   "tipo_de_carga": "1+/1−",
+   "passos": [
+    {
+     "ordem": 1,
+     "etapa": "Na(s) → Na(g), sublimação",
+     "dh_kj_mol": 107.5,
+     "fonte": "CRC Handbook, Seção 5, ΔfH° de Na(g), p. 5-3 (CODATA key values)",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 2,
+     "etapa": "½ Cl2(g) → Cl(g), dissociação",
+     "dh_kj_mol": 121.301,
+     "fonte": "CRC Handbook, Seção 5, ΔfH° de Cl(g), p. 5-1 (CODATA key values)",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 3,
+     "etapa": "Na(g) → Na⁺(g) + e⁻, 1ª energia de ionização",
+     "dh_kj_mol": 495.85,
+     "fonte": "CRC Handbook, Seção 10, 'Ionization Potentials of Atoms', p. 10-178: 5,13908 eV × 96,485332 kJ/mol por eV",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 4,
+     "etapa": "Cl(g) + e⁻ → Cl⁻(g), afinidade eletrônica (sinal negativo = energia liberada)",
+     "dh_kj_mol": -348.57,
+     "fonte": "CRC Handbook, Seção 10, 'Atomic Electron Affinities', p. 10-147: 3,612724 eV × 96,485332",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 5,
+     "etapa": "Na⁺(g) + Cl⁻(g) → NaCl(s), formação da rede",
+     "dh_kj_mol": null,
+     "fonte": "fecha pelo ciclo: ΔfH − (passos 1 a 4); comparar com U_BFHC do CRC, p. 12-24",
+     "revisao": "ia"
+    }
+   ],
+   "dhf_kj_mol": -411.2,
+   "dhf_fonte": "CRC Handbook, Seção 5, tabela de propriedades termodinâmicas, p. 5-11 (ClNa cristal −411,2)",
+   "dh_rede_calculada_kj_mol": -787.27,
+   "u_bfhc_crc_kj_mol": 790,
+   "u_pot_calc_crc_kj_mol": 769,
+   "fechamento": "|ΔH_rede| = 787,27; somando a correção do CRC ΔH_L = U_POT + (nM/2−2)·a·RT + (nX/2−2)·b·RT (−2,48 kJ/mol para NaCl; p. 12-22 do CRC) dá 789,75, igual ao U_BFHC de 790 (diferença 0,25).",
+   "tolerancia_kj_mol": 5,
+   "fonte": "CRC Handbook: ver cada etapa; U_BFHC e U_POT em 'Lattice Energies', p. 12-24",
+   "revisao": "ia"
+  },
+  {
+   "id": "CaF2",
+   "formula": "CaF2",
+   "tipo_de_carga": "2+/1−",
+   "passos": [
+    {
+     "ordem": 1,
+     "etapa": "Ca(s) → Ca(g), sublimação",
+     "dh_kj_mol": 177.8,
+     "fonte": "CRC Handbook, Seção 5, ΔfH° de Ca(g), p. 5-1 (CODATA key values)",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 2,
+     "etapa": "F2(g) → 2 F(g), dissociação (2 × 79,38)",
+     "dh_kj_mol": 158.76,
+     "fonte": "CRC Handbook, Seção 5, ΔfH° de F(g) = 79,38, p. 5-1 (CODATA key values)",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 3,
+     "etapa": "Ca(g) → Ca²⁺(g) + 2 e⁻, 1ª + 2ª ionização",
+     "dh_kj_mol": 1735.28,
+     "fonte": "CRC Handbook, Seção 10, p. 10-178: 6,11316 + 11,87172 eV × 96,485332 (589,83 + 1145,45 kJ/mol)",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 4,
+     "etapa": "2 F(g) + 2 e⁻ → 2 F⁻(g), afinidade (2 × −328,16)",
+     "dh_kj_mol": -656.33,
+     "fonte": "CRC Handbook, Seção 10, p. 10-147: 3,401189 eV × 96,485332 × 2",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 5,
+     "etapa": "Ca²⁺(g) + 2 F⁻(g) → CaF2(s), formação da rede",
+     "dh_kj_mol": null,
+     "fonte": "fecha pelo ciclo; comparar com U_BFHC do CRC, p. 12-24",
+     "revisao": "ia"
+    }
+   ],
+   "dhf_kj_mol": -1228.0,
+   "dhf_fonte": "CRC Handbook, Seção 5, p. 5-10 (CaF2 cristal −1228,0)",
+   "dh_rede_calculada_kj_mol": -2643.51,
+   "u_bfhc_crc_kj_mol": 2651,
+   "u_pot_calc_crc_kj_mol": 2640,
+   "fechamento": "|ΔH_rede| = 2643,51; correção do CRC para AB2 (−3,72 kJ/mol) dá U ≈ 2647,2, contra U_BFHC = 2651 (diferença 3,8 kJ/mol; vem de arredondamentos e das temperaturas dos termos de ΔfH dos íons gasosos). Por isso a tolerância declarada é 5 kJ/mol.",
+   "tolerancia_kj_mol": 5,
+   "fonte": "CRC Handbook: ver cada etapa; U_BFHC e U_POT em 'Lattice Energies', p. 12-24",
+   "revisao": "ia"
+  },
+  {
+   "id": "LiF-miessler",
+   "formula": "LiF",
+   "tipo_de_carga": "1+/1−",
+   "nota": "Exemplo do próprio livro (p. 223), útil como terceira conferência do ciclo.",
+   "passos": [
+    {
+     "ordem": 1,
+     "etapa": "Li(s) → Li(g), sublimação",
+     "dh_kj_mol": 161,
+     "fonte": "Miessler, 5ª ed., p. 223",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 2,
+     "etapa": "½ F2(g) → F(g), dissociação",
+     "dh_kj_mol": 79,
+     "fonte": "Miessler, 5ª ed., p. 223",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 3,
+     "etapa": "Li(g) → Li⁺(g) + e⁻, ionização",
+     "dh_kj_mol": 520,
+     "fonte": "Miessler, 5ª ed., p. 223",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 4,
+     "etapa": "F(g) + e⁻ → F⁻(g), afinidade eletrônica",
+     "dh_kj_mol": -328,
+     "fonte": "Miessler, 5ª ed., p. 223",
+     "revisao": "ia"
+    },
+    {
+     "ordem": 5,
+     "etapa": "Li⁺(g) + F⁻(g) → LiF(s), entalpia de rede",
+     "dh_kj_mol": -1050,
+     "fonte": "Miessler, 5ª ed., p. 223",
+     "revisao": "ia"
+    }
+   ],
+   "dhf_kj_mol": -618,
+   "dhf_fonte": "Miessler, 5ª ed., p. 223 (soma 161 + 79 + 520 − 328 − 1050 = −618; dígitos do texto indexado estavam invertidos, conferidos pela soma)",
+   "tolerancia_kj_mol": 0,
+   "fonte": "Miessler, 5ª ed., p. 223",
+   "revisao": "ia"
+  }
+ ],
+ "bandas": {
+  "definicoes": [
+   {
+    "termo": "banda de valência / banda de condução / lacuna",
+    "texto_curto": "n átomos dão n orbitais moleculares que se juntam em banda; a banda mais alta com elétrons é a de valência, a vazia acima dela é a de condução; a lacuna separa as duas.",
+    "fonte": "Miessler, 5ª ed., 7.3, p. 227",
+    "revisao": "ia"
+   },
+   {
+    "termo": "isolante, condutor, semicondutor",
+    "texto_curto": "Isolante: banda de valência cheia e lacuna grande. Condutor: banda parcialmente cheia ou bandas sobrepostas. Semicondutor: bandas cheia e vazia próximas (≈ 2 eV ou menos); a condutância cresce com a temperatura.",
+    "fonte": "Miessler, 5ª ed., 7.3, p. 227–228 (Fig. 7.14 e 7.15)",
+    "revisao": "ia"
+   },
+   {
+    "termo": "metal × temperatura",
+    "texto_curto": "A condutância dos metais diminui com a temperatura (vibração atrapalha os elétrons); a dos semicondutores aumenta.",
+    "fonte": "Miessler, 5ª ed., 7.3, p. 228",
+    "revisao": "ia"
+   }
+  ],
+  "lacunas_ev": [
+   {
+    "material": "Si",
+    "lacuna_ev": 1.11,
+    "classe": "semicondutor",
+    "fonte": "Miessler, 5ª ed., Tabela 7.3, p. 229 (dados de CRC, 92ª ed., p. 12-90)",
+    "revisao": "ia"
+   },
+   {
+    "material": "Ge",
+    "lacuna_ev": 0.664,
+    "classe": "semicondutor",
+    "fonte": "Miessler, 5ª ed., Tabela 7.3, p. 229",
+    "revisao": "ia"
+   },
+   {
+    "material": "α-Sn",
+    "lacuna_ev": 0.08,
+    "classe": "semicondutor",
+    "fonte": "Miessler, 5ª ed., Tabela 7.3, p. 229",
+    "revisao": "ia"
+   },
+   {
+    "material": "GaAs",
+    "lacuna_ev": 1.441,
+    "classe": "semicondutor",
+    "fonte": "Miessler, 5ª ed., Tabela 7.3, p. 229",
+    "revisao": "ia"
+   },
+   {
+    "material": "GaP",
+    "lacuna_ev": 2.272,
+    "classe": "semicondutor",
+    "fonte": "Miessler, 5ª ed., Tabela 7.3, p. 229",
+    "revisao": "ia"
+   },
+   {
+    "material": "ZnS",
+    "lacuna_ev": 3.8,
+    "classe": "semicondutor (lacuna larga)",
+    "fonte": "Miessler, 5ª ed., Tabela 7.3, p. 229",
+    "revisao": "ia"
+   },
+   {
+    "material": "C (diamante)",
+    "lacuna_ev": "[PENDENTE_FONTE]",
+    "classe": "isolante",
+    "fonte": "[PENDENTE_FONTE] — não está na Tab. 7.3 do Miessler; buscar no CRC (Seção 12, propriedades de semicondutores) antes de usar",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "defeitos": [
+  {
+   "tipo": "vazio (lacuna) e autointersticial",
+   "definicao": "Vazio: átomo que falta na rede (defeito mais simples; ≈ 1 em 10 000 perto do ponto de fusão). Autointersticial: átomo deslocado para um interstício, com distorção em várias camadas; costuma ser bem menos numeroso que os vazios.",
+   "exemplo": "átomos faltantes em metais perto da fusão",
+   "fonte": "Miessler, 5ª ed., 7.6, p. 237",
+   "revisao": "ia"
+  },
+  {
+   "tipo": "Frenkel",
+   "definicao": "Átomo ou íon sai do seu lugar para uma posição intersticial e deixa uma vacância (par vazio + autointersticial).",
+   "exemplo": "[PENDENTE_FONTE] (exemplo AgBr/AgCl não está no Miessler indexado nem no CRC lido)",
+   "fonte": "CRC Handbook, glossário de termos científicos ('Defect'), p. 2-43 (página inferida; Miessler 5ª ed. NÃO traz o termo em 7.6, p. 237)",
+   "revisao": "ia"
+  },
+  {
+   "tipo": "Schottky",
+   "definicao": "Vacância criada quando um átomo/íon migra para a superfície (em sólido iônico, vacâncias de cátion e de ânion na proporção que mantém a neutralidade).",
+   "exemplo": "[PENDENTE_FONTE]",
+   "fonte": "CRC Handbook, glossário ('Defect'), p. 2-43 (a definição do CRC é curta; a parte iônica estequiométrica é conhecimento padrão sem página: [PENDENTE_FONTE])",
+   "revisao": "ia"
+  },
+  {
+   "tipo": "substituição / solução sólida",
+   "definicao": "Um átomo substitui outro de tamanho e eletronegatividade parecidos (Ni–Cu em qualquer proporção) ou um átomo pequeno ocupa interstícios.",
+   "exemplo": "liga Ni–Cu",
+   "fonte": "Miessler, 5ª ed., 7.6, p. 237",
+   "revisao": "ia"
+  },
+  {
+   "tipo": "deslocamentos (borda, espiral)",
+   "definicao": "Camadas que não se encaixam; enfraquecem e atrapalham a condução; os em espiral são sítios de crescimento do cristal.",
+   "exemplo": "silício policristalino em fotocélulas",
+   "fonte": "Miessler, 5ª ed., 7.6, p. 237",
+   "revisao": "ia"
+  },
+  {
+   "tipo": "centros de cor / não estequiometria",
+   "definicao": "[PENDENTE_FONTE] — o Miessler indexado só cita materiais não estequiométricos de passagem (NiAs, p. 221) e não define centros de cor.",
+   "exemplo": "[PENDENTE_FONTE]",
+   "fonte": "[PENDENTE_FONTE]; menção a não estequiometria em Miessler, 5ª ed., p. 221",
+   "revisao": "ia"
+  }
+ ]
+}

@@ -97,7 +97,7 @@
       : 'Não quiral: a molécula tem σ, i ou Sₙ, então a imagem é a própria molécula vista de outro jeito (com os números trocados).'}
   </p>
 
-  <div class="rolagem">
+  <div class="rolagem" role="region" tabindex="0" aria-label="Pares de moléculas quirais (role para o lado, se precisar)">
     <table>
       <thead>
         <tr><th scope="col">molécula</th><th scope="col">grupo</th><th scope="col">σ</th><th scope="col">i</th><th scope="col">Sₙ</th><th scope="col">quiral?</th></tr>

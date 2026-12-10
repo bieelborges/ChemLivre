@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma cadeia linear de N átomos, cada um com um orbital, dá N orbitais moleculares (modelo de Hückel, de energia $E_k = \\alpha + 2\\beta\\cos\\!\\big(\\tfrac{k\\pi}{N+1}\\big)$). Ao aumentar N de uma cadeia curta para uma cadeia enorme, o que acontece com a banda formada pelos N níveis?",
+  "alternativas": [
+    {
+      "texto": "Os níveis se espremem em faixas cada vez mais próximas entre si, e a largura total da banda cresce até um limite de $4|\\beta|$.",
+      "correta": true,
+      "porque": "Cada átomo novo acrescenta um nível dentro da mesma faixa de energia: o espaçamento entre níveis diminui (quase contínuo), enquanto a largura total sobe e se aproxima de 4|β|, sem passar disso."
+    },
+    {
+      "texto": "A largura da banda cresce sem limite, proporcional a N, porque cada átomo acrescenta uma energia a mais.",
+      "correta": false,
+      "porque": "Erro comum: confundir 'mais níveis' com 'banda mais larga sem limite'. A largura satura em 4|β|, que depende do acoplamento entre vizinhos, não de N."
+    },
+    {
+      "texto": "Os N níveis continuam separados por lacunas grandes, como os de moléculas pequenas, e nunca formam uma banda.",
+      "correta": false,
+      "porque": "Com N grande o espaçamento entre níveis vizinhos fica tão pequeno que eles se comportam como um contínuo: é isso que se chama banda."
+    },
+    {
+      "texto": "A largura da banda diminui, pois os elétrons ficam mais deslocalizados e a energia total cai.",
+      "correta": false,
+      "porque": "A deslocalização espalha os níveis por uma faixa maior, não menor. A largura aumenta de 2 átomos (ligante e antiligante) até o limite 4|β|."
+    }
+  ],
+  "dicas": [
+    "Comece por N = 2: há dois níveis (ligante e antiligante). Acrescente mais átomos e veja onde os novos níveis entram.",
+    "Os níveis extremos da cadeia se aproximam dos limites $\\alpha \\pm 2|\\beta|$ quando N cresce.",
+    "Compare o espaçamento entre níveis vizinhos (diminui) com a largura total (cresce, mas satura)."
+  ],
+  "resolucao": "Com N crescente, cada átomo acrescenta um orbital molecular dentro da mesma faixa de energia: os níveis se apertam (espaçamento ∼ 1/N), e por isso a banda parece contínua. Os níveis extremos, $\\alpha \\pm 2\\beta\\cos\\!\\big(\\tfrac{\\pi}{N+1}\\big)$, se aproximam de $\\alpha \\pm 2|\\beta|$, então a largura total tende a 4|β| e não passa disso. A banda cheia e a vazia são separadas por uma lacuna (de valência e de condução), que é o que decide se o sólido conduz. O erro mais comum é imaginar que a banda 'cresce sem fim' com N.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Química Inorgânica, 5ª ed., 7.3, p. 227–228 (bandas a partir de orbitais moleculares)",
+    "dados": "energia E_k da cadeia linear de Hückel e limite 4|β|: contrato do módulo (docs/contratos/solidos-ionicos.md, seção 2); nenhum valor numérico de β usado"
+  },
+  "modulo": "solidos-ionicos",
+  "revisao": "ia"
+}

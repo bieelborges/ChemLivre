@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na fluorita (\\ce{CaF2}), o Exercício 7.3 do livro dá a razão de raios $r_+/r_- = 0{,}97$. Usando os limites da regra da razão de raios, que número de coordenação se prevê para o \\ce{Ca^2+}?",
+  "alternativas": [
+    {
+      "texto": "8, geometria cúbica, pois 0,97 está entre 0,732 e 1,00.",
+      "correta": true,
+      "porque": "Na tabela, a faixa 0,732–1,00 corresponde a NC 8 (cúbica). Na fluorita real o Ca²⁺ de fato tem 8 vizinhos F⁻ (e cada F⁻ tem 4 Ca²⁺)."
+    },
+    {
+      "texto": "6, geometria octaédrica, como no NaCl.",
+      "correta": false,
+      "porque": "Erro de decorar 'sal iônico = NC 6'. NC 6 vale só para razão entre 0,414 e 0,732; 0,97 está bem acima desse limite."
+    },
+    {
+      "texto": "12, porque a razão está quase em 1.",
+      "correta": false,
+      "porque": "NC 12 pede razão acima de 1,0, e a tabela os associa a casos não iônicos. 0,97 ainda está dentro da faixa do NC 8."
+    },
+    {
+      "texto": "4, geometria tetraédrica, o mesmo número do \\ce{F-}.",
+      "correta": false,
+      "porque": "NC 4 é o do F⁻ (cercado por 4 Ca²⁺) e não o do Ca²⁺; para NC 4 a razão deveria ser menor que 0,414."
+    }
+  ],
+  "dicas": [
+    "Os limites da Tab. 7.1: até 0,414 → NC 4; 0,414–0,732 → NC 6; 0,732–1,00 → NC 8; acima de 1,00 → NC 12.",
+    "Em qual faixa cai 0,97?",
+    "Lembre que é uma regra aproximada (esferas duras): ela acerta cerca de dois terços dos casos."
+  ],
+  "resolucao": "Quanto maior a razão entre o raio do cátion e o do ânion, mais ânions cabem ao redor dele. Como 0,732 < 0,97 < 1,00, a tabela prevê NC 8 (cúbica) para o Ca²⁺, em acordo com a estrutura da fluorita (NC 8 para Ca²⁺ e 4 para F⁻, o que também explica a proporção 1 : 2). Lembre que a regra é aproximada e falha em cerca de um terço dos casos: serve de guia, não de lei. Erro comum: usar 'NC 6' para todo sal só porque o NaCl é o exemplo mais famoso.",
+  "fonte": {
+    "tipo": "adaptada",
+    "referencia": "Miessler, Química Inorgânica, 5ª ed., Tabela 7.1 e Exercício 7.3, p. 223; NC da fluorita, p. 220–221",
+    "dados": "limites 0,414 / 0,732 / 1,0 e NC 4, 6, 8, 12: src/data/solidos-ionicos.json, relacao_de_raio_limites (Miessler Tab. 7.1, p. 222); r+/r− = 0,97: estruturas CaF2.relacao_raio_prevista (Ex. 7.3, p. 223)"
+  },
+  "modulo": "solidos-ionicos",
+  "revisao": "ia"
+}

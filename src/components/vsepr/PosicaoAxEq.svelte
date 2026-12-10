@@ -94,7 +94,7 @@
   </header>
 
   <div class="corpo">
-    <svg viewBox="-125 -125 250 250" role="img" aria-label={`${descricao} Agora: ${k} par(es) isolado(s); ${p.axiais} axial(is) e ${p.equatoriais} equatorial(is); ${c.piPl} repulsões par isolado–ligante e ${c.piPi} par isolado–par isolado a 90°.`}>
+    <svg viewBox="-125 -125 250 250" role="group" aria-label={`${descricao} Agora: ${k} par(es) isolado(s); ${p.axiais} axial(is) e ${p.equatoriais} equatorial(is); ${c.piPl} repulsões par isolado–ligante e ${c.piPi} par isolado–par isolado a 90°.`}>
       <!-- esqueleto: triângulo do equador e eixo -->
       <polygon points={pontos.slice(2).map((q) => `${q.sx},${q.sy}`).join(' ')} class="equador" />
       <line x1={pontos[0].sx} y1={pontos[0].sy} x2={pontos[1].sx} y2={pontos[1].sy} class="eixo" />

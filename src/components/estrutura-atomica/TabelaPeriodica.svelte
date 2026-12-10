@@ -258,6 +258,7 @@
   </details>
 
   <!-- ===== a tabela ===== -->
+  <p class="dica-rolagem">Role a tabela para o lado: os grupos 13 a 18 ficam à direita.</p>
   <div class="rolagem">
       <div class="grade" class:ampla={ligado('tamanho')} bind:this={grade} role="group" aria-label={`Tabela periódica: ${rotuloAtual}, mostrando ${descricaoDosModos}`}>
         <!-- números dos grupos e dos períodos -->
@@ -472,6 +473,26 @@
   .grade.ampla {
     grid-template-columns: var(--espaco-4) repeat(18, minmax(3.5rem, 1fr));
     min-width: calc(var(--espaco-4) + 18 * 3.5rem + 18 * var(--espaco-1));
+  }
+  /* Telas largas: a grade SEMPRE cabe na largura da figura (18 grupos visíveis, sem rolagem escondida).
+     Cada casa encolhe junto (36 px ou mais num cartão de 780 px, acima dos 24 px mínimos para mouse). */
+  @media (min-width: 960px) {
+    .grade,
+    .grade.ampla {
+      grid-template-columns: var(--espaco-4) repeat(18, minmax(0, 1fr));
+      min-width: 0;
+    }
+    .elemento {
+      min-width: 0;
+    }
+    .dica-rolagem {
+      display: none;
+    }
+  }
+  .dica-rolagem {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: var(--tamanho-legenda);
   }
   .cab {
     align-self: end;

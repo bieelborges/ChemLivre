@@ -116,7 +116,7 @@
   {#if ops.length > MAXIMO}
     <p class="legenda">Grupo grande demais para a tabela ({ops.length} operações); use C<sub>2v</sub> ou C<sub>3v</sub>.</p>
   {:else}
-    <div class="rolagem">
+    <div class="rolagem" role="region" tabindex="0" aria-label="Tabela de produto das operações (role para o lado)">
       <table>
         <thead>
           <tr>
@@ -252,8 +252,10 @@
   .feito {
     color: var(--destaque-texto);
   }
+  /* Item ainda "não revelado": cor secundária em vez de opacidade, para manter o contraste mínimo (4,5:1) */
   .apagado {
-    opacity: 0.35;
+    color: var(--texto-secundario);
+    font-weight: 400;
   }
   .mini,
   .tres figure {

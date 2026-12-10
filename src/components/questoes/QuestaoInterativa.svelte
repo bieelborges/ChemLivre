@@ -51,6 +51,13 @@
     if (itemSelecionado) soltar(itemSelecionado, alvo);
   }
   const itensNoAlvo = (alvo: string) => (detalhes.tipo === 'arrastar' ? detalhes.itens.filter((i) => associacao[i.id] === alvo) : []);
+  // Nome acessível de um item com fórmula: o KaTeX guarda o TeX original numa <annotation>;
+  // tiramos de lá um texto simples (\ce{CH4} -> CH4) para o leitor de tela ler o botão.
+  function rotuloPlano(html: string): string {
+    const m = html.match(/<annotation[^>]*>([\s\S]*?)<\/annotation>/);
+    const tex = m ? m[1] : html.replace(/<[^>]+>/g, ' ');
+    return tex.replace(/\\ce\s*\{|\\mathrm\s*\{/g, '').replace(/[{}\\]/g, ' ').replace(/\^/g, ' carga ').replace(/_/g, ' ').replace(/\s+/g, ' ').trim() || 'item';
+  }
   const itensSoltos = $derived(detalhes.tipo === 'arrastar' ? detalhes.itens.filter((i) => !associacao[i.id]) : []);
 
   // ---------- slider ----------
@@ -123,6 +130,7 @@
           class="ficha"
           class:selecionada={itemSelecionado === i.id}
           aria-pressed={itemSelecionado === i.id}
+          aria-label={rotuloPlano(i.html)}
           draggable="true"
           ondragstart={(e) => e.dataTransfer?.setData('text/plain', i.id)}
           onclick={() => (itemSelecionado = itemSelecionado === i.id ? null : i.id)}

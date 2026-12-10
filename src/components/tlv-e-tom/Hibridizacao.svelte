@@ -123,7 +123,7 @@
   <div class="corpo">
     <svg
       viewBox="-120 -120 240 240"
-      role="img"
+      role="group"
       aria-label={`${descricao} ${g.hibridos.length} híbridos ${nomeTela(atual)} em geometria ${h.geometria}, ângulo ideal ${h.angulo_ideal_graus.map(virgula).join(' e ')}°${sobram ? `; ${sobram} orbital(is) p sem hibridizar, tracejado(s)` : ''}.`}
     >
       {#each pecas as p}

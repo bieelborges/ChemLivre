@@ -8,7 +8,7 @@
   // Movimento reduzido: nada anima; aparecem os quadros "antes" e "depois" (e o do meio, no Sn).
   // Toda a matemática vem de src/lib/simetria.ts e simetria-visual.ts; aqui só se desenha.
   // ============================================================
-  import { onDestroy } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import { formulaUnicode } from '../../lib/formula-unicode';
   import {
     aplicarOperacao,
@@ -95,6 +95,7 @@
   $effect(() => {
     void mol;
     void tipo;
+    untrack(() => {
     reiniciar();
     ({ az, inc } = melhorVista(posicoesDe(mol)));
     // Sn: com o eixo de pé e a vista quase de lado, os 4 H do CH4 parecem um "X" plano (metano plano: erro induzido
@@ -103,6 +104,7 @@
       inc = Math.max(inc, 28);
       az = az % 90 === 0 || az % 90 === 45 ? az + 20 : az;
     }
+    });
   });
   onDestroy(() => cancelar());
 
@@ -455,8 +457,10 @@
     align-items: center;
     gap: var(--espaco-2);
   }
-  .elemento-operacao li.apagado {
-    opacity: 0.6;
+  /* "Ainda não aplicado": cor secundária em vez de opacidade, para manter o contraste mínimo (4,5:1) */
+  .elemento-operacao li.apagado,
+  .elemento-operacao li.apagado strong {
+    color: var(--texto-secundario);
   }
   .elemento-operacao svg {
     flex: none;

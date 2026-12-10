@@ -13,7 +13,7 @@
   // Modo leve 2D (SVG) e modo 3D (3Dmol, baixado só ao escolher "3D").
   // Toda a matemática vem de src/lib/simetria.ts; aqui só se desenha.
   // ============================================================
-  import { onDestroy } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import desenho from '../../data/elementos-desenho.json';
   import {
     MOLECULAS,
@@ -120,14 +120,17 @@
     alvoPrevisao = null;
   }
   // ao trocar de molécula, tudo volta ao início e o primeiro eixo é escolhido
+  // (untrack: só a troca de molécula dispara; o que o efeito lê dentro não pode reativá-lo, senão vira laço)
   $effect(() => {
     void molId;
-    reiniciar();
-    const temCn = elementosDeSimetria(buscar(molId)!).some((o) => o.tipo === 'Cn');
-    tipoSel = temCn ? 'Cn' : 'E';
-    idxSel = 0;
-    ({ az, inc } = melhorVista(buscar(molId)!.atomos.map((a) => [a.x, a.y, a.z] as Vec)));
-    vistaPadrao = { az, inc };
+    untrack(() => {
+      reiniciar();
+      const temCn = elementosDeSimetria(buscar(molId)!).some((o) => o.tipo === 'Cn');
+      tipoSel = temCn ? 'Cn' : 'E';
+      idxSel = 0;
+      ({ az, inc } = melhorVista(buscar(molId)!.atomos.map((a) => [a.x, a.y, a.z] as Vec)));
+      vistaPadrao = { az, inc };
+    });
   });
   let vistaPadrao = { az: 25, inc: 20 };
   // (onDestroy também roda no servidor, onde não existe cancelAnimationFrame)

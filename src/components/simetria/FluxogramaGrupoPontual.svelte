@@ -24,6 +24,7 @@
     nomeDoElemento,
     type Vec,
   } from '../../lib/simetria';
+  import { untrack } from 'svelte';
   import Vista2D from './Vista2D.svelte';
   import EscolhaMolecula from './EscolhaMolecula.svelte';
   import { ESCOLHER_MOLECULA, pedidoEhParaMim, type PedidoDeMolecula } from './eventos';
@@ -71,8 +72,10 @@
   }
   $effect(() => {
     void molId;
-    recomecar();
-    ({ az, inc } = melhorVista(buscar(molId)!.atomos.map((a) => [a.x, a.y, a.z] as Vec)));
+    untrack(() => {
+      recomecar();
+      ({ az, inc } = melhorVista(buscar(molId)!.atomos.map((a) => [a.x, a.y, a.z] as Vec)));
+    });
   });
 
   const respostaCerta = (no: string) => certo.respostas.find((r) => r.no === no);

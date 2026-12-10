@@ -80,6 +80,11 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
 </BaseLayout>
 
 <style>
+  /* Link da trilha com área de toque de pelo menos 24 px de altura (WCAG 2.5.8) */
+  .trilha a {
+    display: inline-block;
+    padding-block: 6px;
+  }
   .pagina {
     display: grid;
     grid-template-columns: minmax(0, 1fr); /* um filho largo não alarga a página: ele rola ou quebra dentro da coluna */

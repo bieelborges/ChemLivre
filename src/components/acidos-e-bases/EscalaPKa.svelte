@@ -334,15 +334,15 @@
   {:else if foco === 'tendencias'}
     <div class="paineis">
       <div class="painel">
-        <h4>Hidretos binários</h4>
+        <h3>Hidretos binários</h3>
         <PontosPKa linhas={painelHid} min={0} max={15} passo={5} rotuloEixo="pKa em água" descricao="pKa de hidretos binários em água" aoTocar={(id, el) => mostrar(fichaTendencia(id), el)} />
       </div>
       <div class="painel">
-        <h4>Oxiácidos do cloro</h4>
+        <h3>Oxiácidos do cloro</h3>
         <PontosPKa linhas={painelOxi} min={-12} max={10} passo={4} rotuloEixo="pKa a 298 K" descricao="pKa dos oxiácidos do cloro" aoTocar={(id, el) => mostrar(fichaTendencia(id), el)} />
       </div>
       <div class="painel">
-        <h4>Aqua-íons</h4>
+        <h3>Aqua-íons</h3>
         <PontosPKa linhas={painelAqua} min={0} max={11} passo={5} rotuloEixo="pKa = −log Ka do aqua-íon" descricao="pKa de aqua-íons metálicos" aoTocar={(id, el) => mostrar(fichaTendencia(id), el)} />
       </div>
     </div>
@@ -531,7 +531,7 @@
     grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
     gap: var(--espaco-3);
   }
-  .painel h4 {
+  .painel h3 {
     margin: 0 0 var(--espaco-1);
     font-size: var(--tamanho-rotulo);
     color: var(--texto-secundario);

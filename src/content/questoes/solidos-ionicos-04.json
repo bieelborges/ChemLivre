@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Num cristal de silício puro, a banda de valência está cheia e a banda de condução, vazia, com uma lacuna de 1,11 eV entre elas (germânio: 0,664 eV; GaAs: 1,441 eV; ZnS: 3,8 eV). Qual afirmação descreve melhor o que acontece com a condutância do silício quando a temperatura sobe?",
+  "alternativas": [
+    {
+      "texto": "Aumenta, porque mais elétrons ganham energia para saltar da banda de valência para a de condução.",
+      "correta": true,
+      "porque": "Com lacuna pequena (≈ 2 eV ou menos), a agitação térmica promove elétrons e deixa buracos: aparecem portadores e a condutância cresce com T. É o oposto do que ocorre num metal."
+    },
+    {
+      "texto": "Diminui, porque as vibrações da rede atrapalham os elétrons, como num metal.",
+      "correta": false,
+      "porque": "Esse é o comportamento de um metal, cuja banda já está parcialmente preenchida. No semicondutor domina o aumento do número de portadores."
+    },
+    {
+      "texto": "Fica igual a zero em qualquer temperatura, pois a banda de valência está cheia.",
+      "correta": false,
+      "porque": "Banda cheia só impede a condução a 0 K. Numa lacuna de 1,11 eV há promoção térmica; tratar o semicondutor como isolante perfeito é o erro típico."
+    },
+    {
+      "texto": "Não muda, pois o tamanho da lacuna é uma propriedade fixa do material.",
+      "correta": false,
+      "porque": "A lacuna é fixa, mas o número de elétrons que a atravessam não é: depende de T. A condutância muda mesmo sem a lacuna mudar."
+    }
+  ],
+  "dicas": [
+    "Olhe a ocupação das bandas: a de valência está cheia, a de condução, vazia. O que é preciso para haver corrente?",
+    "A lacuna de 1,11 eV é pequena ou grande, comparada com ≈ 2 eV? Compare com o ZnS (3,8 eV).",
+    "O que a temperatura faz com os elétrons da banda de valência?"
+  ],
+  "resolucao": "Um condutor tem banda parcialmente cheia ou bandas sobrepostas; um isolante tem banda de valência cheia e lacuna grande; um semicondutor tem a banda cheia e a vazia próximas (≈ 2 eV ou menos). Si (1,11 eV), Ge (0,664 eV) e GaAs (1,441 eV) são semicondutores; o ZnS (3,8 eV) é classificado como semicondutor de lacuna larga. Elevar a temperatura promove mais elétrons para a banda de condução, e a condutância cresce; no Ge, de lacuna menor, a promoção é ainda mais fácil à mesma T. Nos metais ocorre o contrário (a condutância cai com T). Erro comum: lembrar só 'banda cheia = não conduz' e esquecer que a lacuna, quando pequena, pode ser vencida termicamente.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Química Inorgânica, 5ª ed., 7.3, p. 227–229 (Fig. 7.14, 7.15 e Tabela 7.3)",
+    "dados": "lacunas Si 1,11; Ge 0,664; GaAs 1,441; ZnS 3,8 eV: src/data/solidos-ionicos.json, bandas.lacunas_ev (Miessler Tab. 7.3, p. 229); metais e temperatura: p. 228"
+  },
+  "modulo": "solidos-ionicos",
+  "revisao": "ia"
+}

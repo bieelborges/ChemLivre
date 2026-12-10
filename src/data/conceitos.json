@@ -927,6 +927,137 @@
       "modulo_principal": "vsepr",
       "tambem_em": [],
       "cena": "axial-equatorial"
+    },
+    {
+      "id": "celula-unitaria",
+      "nome": "Célula unitária",
+      "definicao": "Menor bloco do cristal que, repetido nas três direções, reconstrói o retículo inteiro. Os íons nos vértices, arestas e faces pertencem também às células vizinhas, e só uma fração deles conta para a célula.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 219–220 (Fig. 7.7)",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "numero-de-coordenacao",
+      "nome": "Número de coordenação",
+      "definicao": "Quantidade de vizinhos mais próximos que cercam um íon no cristal. No NaCl cada íon tem 6; no CsCl, 8; na blenda de zinco, 4.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 220–222",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [
+        {
+          "modulo": "coordenacao-e-isomeria"
+        }
+      ],
+      "cena": "estruturas"
+    },
+    {
+      "id": "relacao-de-raio",
+      "nome": "Relação de raio",
+      "definicao": "Razão entre o raio do íon menor e o do maior, usada para prever o número de coordenação (limites 0,414 e 0,732, entre outros). É regra aproximada: acerta cerca de dois terços dos casos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 222 (Tab. 7.1)",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "estruturas"
+    },
+    {
+      "id": "constante-de-madelung",
+      "nome": "Constante de Madelung",
+      "definicao": "Fator numérico que resume a geometria da rede ao somar as atrações e repulsões de todos os pares de íons. Cada estrutura tem a sua (NaCl 1,74756; CsCl 1,76267).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 224–225 (Tab. 7.2)",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "born-haber"
+    },
+    {
+      "id": "energia-de-rede",
+      "nome": "Energia de rede",
+      "definicao": "Energia envolvida em juntar íons gasosos para formar o cristal. Neste site, o valor é a energia liberada (módulo); alguns livros dão o processo inverso, com sinal oposto.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 223–224; CRC Handbook, 'Lattice Energies', p. 12-24",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [
+        {
+          "modulo": "acidos-e-bases"
+        },
+        {
+          "modulo": "redox"
+        }
+      ],
+      "cena": "born-haber"
+    },
+    {
+      "id": "ciclo-de-born-haber",
+      "nome": "Ciclo de Born–Haber",
+      "definicao": "Caminho em etapas (sublimar, dissociar, ionizar, capturar elétron, formar a rede) que leva dos elementos ao sólido iônico; a soma das etapas é a entalpia de formação, o que permite achar a energia de rede.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 223",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "born-haber"
+    },
+    {
+      "id": "banda-de-valencia",
+      "nome": "Banda de valência",
+      "definicao": "Conjunto de níveis de energia, próximos entre si, que vem dos orbitais de valência dos átomos do sólido. É a banda mais alta que contém elétrons.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 227",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "bandas"
+    },
+    {
+      "id": "banda-de-conducao",
+      "nome": "Banda de condução",
+      "definicao": "Banda de níveis logo acima da banda de valência, vazia (ou parcialmente cheia). Elétrons que alcançam esses níveis podem conduzir corrente.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 227–228",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "bandas"
+    },
+    {
+      "id": "lacuna-de-banda",
+      "nome": "Lacuna de banda",
+      "definicao": "Faixa de energia sem níveis entre a banda de valência e a de condução. Lacuna grande isola; lacuna de cerca de 2 eV ou menos caracteriza um semicondutor.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 227–229 (Tab. 7.3)",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "bandas"
+    },
+    {
+      "id": "densidade-de-estados",
+      "nome": "Densidade de estados",
+      "definicao": "Curva que mostra quantos níveis de energia há em cada faixa da banda, e não só onde a banda começa e termina.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 228 (Fig. 7.15)",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "bandas"
+    },
+    {
+      "id": "defeito-de-schottky",
+      "nome": "Defeito de Schottky",
+      "definicao": "Vacância criada quando um átomo ou íon sai do seu lugar na rede e vai para a superfície do cristal.",
+      "fonte": "CRC Handbook of Chemistry and Physics, glossário, verbete 'Defect', p. 2-43 (página inferida; confira na imagem)",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "defeitos"
+    },
+    {
+      "id": "defeito-de-frenkel",
+      "nome": "Defeito de Frenkel",
+      "definicao": "Átomo ou íon que sai do seu lugar e ocupa uma posição intersticial, deixando uma vacância: o par vazio mais autointersticial.",
+      "fonte": "CRC Handbook of Chemistry and Physics, glossário, verbete 'Defect', p. 2-43 (página inferida; confira na imagem)",
+      "revisao": "ia",
+      "modulo_principal": "solidos-ionicos",
+      "tambem_em": [],
+      "cena": "defeitos"
     }
   ]
 }

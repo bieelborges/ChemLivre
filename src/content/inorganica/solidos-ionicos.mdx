@@ -2,8 +2,160 @@
 numero: 6
 titulo: "Sólidos iônicos e teoria de bandas"
 area: solidos
-resumo: "Retículos e células unitárias, energia de rede e ciclo de Born–Haber, defeitos em sólidos e a teoria de bandas."
+resumo: "Da célula unitária ao ciclo de Born–Haber, e dos orbitais às bandas e aos defeitos do cristal."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 6 no formato "visual primeiro" (10/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação.
+  Escrito com palavras próprias; nenhuma frase, tabela ou figura copiada do acervo.
+
+  Base bibliográfica:
+  - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 7 (p. 213–244). Página impressa = página do PDF − 15.
+  - CRC Handbook: "Lattice Energies" (Jenkins e Roobottom), p. 12-24; Seção 5 (ΔfH°); Seção 10 (EI e AE); glossário "Defect", p. 2-43.
+    As páginas do CRC foram inferidas pela sequência do texto indexado (ver docs/fontes/solidos-ionicos.md).
+  Números: vêm de src/data/solidos-ionicos.json (fonte e página no próprio arquivo).
+  Convenções: energia de rede = energia LIBERADA (módulo); relação de raio = regra aproximada.
+  Fora desta página, por falta de fonte com página: exemplos de sais para Schottky e Frenkel, lacuna do diamante, Madelung do rutilo.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import CelulaExplodida from '../../components/solidos-ionicos/CelulaExplodida.svelte';
+import BornHaber from '../../components/solidos-ionicos/BornHaber.svelte';
+import BandasDeOrbitais from '../../components/solidos-ionicos/BandasDeOrbitais.svelte';
+import DefeitosEmCristal from '../../components/solidos-ionicos/DefeitosEmCristal.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+import { url as caminho } from '../../lib/caminhos';
+
+<Cena id="ancora" titulo="Abra a célula: quanto de cada íon é seu?" ancora>
+  <CelulaExplodida
+    client:visible
+    estrutura="NaCl"
+    descricao="Célula unitária do NaCl desmontada em camadas. Os íons Cl⁻ ocupam os vértices e os centros das faces; os íons Na⁺, o centro e os pontos médios das arestas. Toque em cada tipo de posição (vértice, aresta, face, interior) para ver a fração do íon que pertence à célula: um oitavo no vértice, um quarto na aresta, metade na face, inteiro no interior. A soma dá 4 Na⁺ e 4 Cl⁻, a fórmula NaCl. Com o teclado, use as setas para trocar de posição e Enter para somar. Cada íon abre um cartão com raio, número de coordenação e constante de Madelung."
+  />
+  <Legenda>
+    Toque em cada posição e some as frações: a <Termo id="celula-unitaria">célula unitária</Termo> do NaCl fecha em 4 Na⁺ e 4 Cl⁻.
+  </Legenda>
+  <EntendaMelhor titulo="Por que contamos frações">
+    Um íon no vértice é dividido entre oito células vizinhas, e só um oitavo dele conta para esta; na aresta, um quarto; na face, metade; no interior, ele inteiro *(Miessler, 5ª ed., p. 219–220, Fig. 7.7)*.
+
+    **NaCl.** Dois retículos cúbicos de face centrada, um de Na⁺ e outro de Cl⁻, deslocados de meia aresta. Cada íon tem 6 vizinhos de carga oposta, ou seja, <Termo id="numero-de-coordenacao">número de coordenação</Termo> 6:6 *(p. 219–220)*. Na célula, 8 vértices × ⅛ + 6 faces × ½ dão 4 íons Cl⁻; 12 arestas × ¼ + 1 centro dão 4 íons Na⁺. Z = 4 fórmulas por célula.
+
+    **Raios usados nos cartões.** Na⁺ 116 pm (NC 6) e Cl⁻ 167 pm, os valores que o livro usa no Exemplo 7.2 *(p. 223)*. Para Na⁺ com NC 4 o livro usa 113 pm *(p. 222)*. Os raios dependem da coordenação, por isso ela vem sempre ao lado do número.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="estruturas" titulo="Mesmo método, outra proporção: a fluorita">
+  <CelulaExplodida
+    client:visible
+    estrutura="CaF2"
+    descricao="Célula unitária da fluorita, CaF₂. Os íons Ca²⁺ ocupam os vértices e os centros das faces, e os oito íons F⁻ ficam no interior, um em cada buraco tetraédrico. Toque em cada tipo de posição para ver a fração e a soma: 4 Ca²⁺ e 8 F⁻, ou seja, Ca₄F₈, a fórmula CaF₂. Cada íon abre um cartão com raio, número de coordenação (8 no Ca²⁺ e 4 no F⁻) e constante de Madelung. Teclado: setas e Enter."
+  />
+  <Legenda>
+    Repita a contagem: por que 8 F⁻ para 4 Ca²⁺? Compare o <Termo id="numero-de-coordenacao">número de coordenação</Termo> dos dois íons.
+  </Legenda>
+  <EntendaMelhor titulo="Quatro estruturas, uma regra de bolso e o rutilo">
+    **As quatro estruturas do livro.** NaCl (6:6, Z = 4); CsCl (8:8, Z = 1); blenda de zinco, ZnS (4:4, Z = 4); fluorita, CaF₂ (8:4, Z = 4) *(Miessler, p. 219–221, Fig. 7.7 a 7.9)*. O CsCl é uma célula cúbica simples, com um íon no vértice e o outro no centro; não é "de corpo centrado", porque os dois íons são diferentes *(p. 220, nota II)*. Na blenda, um íon forma o retículo cúbico de face centrada e o outro ocupa metade dos buracos tetraédricos *(p. 220)*. Na fluorita, o Ca²⁺ forma o retículo de face centrada e o F⁻ ocupa todos os 8 buracos tetraédricos; se os papéis se invertem (Li₂O, por exemplo), tem-se a antifluorita *(p. 220–221)*. A **wurtzita** é a versão hexagonal do ZnS, menos comum *(p. 220, Fig. 7.8)*.
+
+    **Rutilo, TiO₂.** Octaedros TiO₆ distorcidos, ligados em colunas; o Ti tem número de coordenação 6 e o O, 3 *(p. 221, Fig. 7.11)*. Fica só aqui, sem figura.
+
+    **<Termo id="relacao-de-raio">Relação de raio</Termo>: regra aproximada.** Quanto menor o cátion em relação ao ânion, menor o buraco que ele ocupa: abaixo de 0,414, coordenação 4 (tetraédrica); de 0,414 a 0,732, coordenação 6 (octaédrica); de 0,732 a 1,00, coordenação 8 (cúbica) *(Tab. 7.1, p. 222)*. A regra trata os íons como esferas duras e, segundo o livro, acerta cerca de dois terços dos casos *(p. 223)*. Exemplos do livro: NaCl, 116/167 = 0,695 (coordenação 6, como na estrutura); ZnS, 74/170 = 0,435 (NC 4) ou 88/170 = 0,518 (NC 6): as duas razões preveem coordenação 6, mas o Zn²⁺ ocupa cavidades tetraédricas (coordenação 4), pois o ZnS é muito covalente e a regra deve ser usada com cautela *(Exemplo 7.2, p. 223)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="born-haber" titulo="Born–Haber: monte a escada do NaCl">
+  <BornHaber
+    client:visible
+    sal="NaCl"
+    descricao="Diagrama de energia em degraus, montado passo a passo. Partindo de Na(s) e ½ Cl₂(g), o aluno escolhe a próxima etapa e a escada cresce: sublimação do sódio (+107,5 kJ/mol), dissociação do cloro (+121,3), primeira ionização do sódio (+495,9), afinidade eletrônica do cloro (−348,6) e, por fim, a formação da rede. A soma das etapas deve levar a ΔH de formação do NaCl, −411,2 kJ/mol; a etapa que falta é a rede, de módulo cerca de 787 kJ/mol (energia liberada). Teclado: Tab entre as etapas e Enter para escolher."
+  />
+  <Legenda>
+    Escolha a próxima etapa e feche o ciclo. A etapa que faltava é a <Termo id="energia-de-rede">energia de rede</Termo>, mostrada aqui como energia liberada.
+  </Legenda>
+  <EntendaMelhor titulo="O ciclo de Born–Haber, a convenção de sinal e Madelung">
+    **O ciclo.** O <Termo id="ciclo-de-born-haber">ciclo de Born–Haber</Termo> leva dos elementos ao sólido iônico por etapas: sublimar o metal, dissociar o não metal, ionizar o metal, capturar o elétron e juntar os íons gasosos na rede. A soma de todas as etapas é a entalpia de formação do sólido, e por isso a etapa da rede pode ser obtida por diferença *(Miessler, 5ª ed., p. 223, com o exemplo do LiF)*.
+
+    **Números do NaCl (kJ/mol).** Sublimação do Na +107,5 e dissociação de ½ Cl₂ +121,301 *(CRC Handbook, Seção 5, p. 5-3 e 5-1)*; primeira ionização do Na +495,85 (5,13908 eV) *(CRC, Seção 10, p. 10-178)*; afinidade eletrônica do Cl −348,57 (3,612724 eV) *(p. 10-147)*; entalpia de formação do NaCl(s) −411,2 *(p. 5-11)*. Conversão de eV: 96,485332 kJ/mol por eV *(CODATA 2018, NIST)*. A diferença dá uma rede de **787,27 kJ/mol liberados**. Com a correção do CRC para a temperatura (2,48 kJ/mol), chega-se a 789,75, e o CRC dá 790 pelo ciclo (U<sub>BFHC</sub>) e 769 pelo cálculo de potencial (U<sub>POT</sub>), dois métodos diferentes *(CRC, "Lattice Energies", p. 12-24; páginas do CRC inferidas, a conferir na imagem)*. A tolerância declarada para o fechamento é de 5 kJ/mol.
+
+    **Convenção de sinal.** O Miessler dá a entalpia de rede como a do processo de formar o cristal, **negativa** (LiF: −1050 kJ/mol; soma 161 + 79 + 520 − 328 − 1050 = −618) *(p. 223)*. O CRC tabula o valor **positivo**, energia necessária para separar o cristal em íons gasosos *(p. 12-24)*. O site mostra o **módulo**, a energia liberada ao formar o sólido; ao ler outro livro, confira qual processo ele descreve.
+
+    **<Termo id="constante-de-madelung">Constante de Madelung</Termo>.** Somar as atrações e repulsões de todos os pares de íons dá um fator de geometria, M: NaCl 1,74756; CsCl 1,76267; blenda 1,63805; wurtzita 1,64132; CaF₂ 2,51939 *(Tab. 7.2, p. 225)*. A energia sobe com as cargas dos íons e cai com a distância entre eles; o livro corrige a repulsão com ρ = 30 pm, e as energias dobram para cargas 2 e 1 e quadruplicam para 2 e 2 *(p. 224)*. Valores lidos do texto indexado; conferir na imagem.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="rede-e-carga" titulo="Cargas maiores, rede mais forte: CaF₂">
+  <BornHaber
+    client:visible
+    sal="CaF2"
+    descricao="O mesmo diagrama em degraus, agora para o CaF₂: sublimação do cálcio (+177,8 kJ/mol), dissociação do flúor (+158,8), primeira e segunda ionizações do cálcio (+1735,3), afinidade de dois átomos de flúor (−656,3) e formação da rede. A soma leva à formação do CaF₂, −1228,0 kJ/mol; a rede libera cerca de 2644 kJ/mol. Teclado: Tab entre as etapas e Enter para escolher."
+  />
+  <Legenda>
+    Compare as escadas do NaCl e do CaF₂: com cátion 2+, a rede libera mais de três vezes a energia.
+  </Legenda>
+  <EntendaMelhor titulo="Os números do CaF₂ e a ponte com a solubilidade">
+    **CaF₂ (kJ/mol).** Sublimação do Ca +177,8 e dissociação de F₂ em 2 F +158,76 *(CRC Handbook, Seção 5, p. 5-1)*; primeira e segunda ionizações do Ca, 589,83 + 1145,45 = +1735,28 *(CRC, Seção 10, p. 10-178)*; afinidade de 2 F, 2 × (−328,16) = −656,33 *(p. 10-147)*; formação do CaF₂(s) −1228,0 *(p. 5-10)*. A rede libera 2643,51 kJ/mol; o CRC dá 2651 pelo ciclo (U<sub>BFHC</sub>) e 2640 pelo cálculo (U<sub>POT</sub>), e a diferença de 3,8 kJ/mol para o ciclo cabe na tolerância de 5 kJ/mol *(CRC, "Lattice Energies", p. 12-24; páginas do CRC inferidas)*. Para sais AB₂, o Miessler usa a correção ΔnRT = −7,43 kJ/mol, e o CRC outra, de −3,72 *(Miessler, p. 224; CRC, p. 12-22)*: duas convenções diferentes, que não se misturam.
+
+    **Solubilidade e <Termo id="hsab">HSAB</Termo>.** Dissolver um sal custa a energia de rede e devolve a energia de solvatação dos íons. Para o RbCl, 689 − 358 − 316 = +15 kJ/mol *(Miessler, 7.2.2, p. 225)*: duas parcelas grandes e quase iguais, e o sinal do saldo é difícil de prever. O livro observa que sais com íons de tamanhos parecidos, como LiF e CsI, tendem a ser menos solúveis *(p. 225–226)*; o mesmo raciocínio de tamanho e polarizabilidade volta no <a href={caminho('/inorganica/acidos-e-bases')}>módulo 5</a>.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="bandas" titulo="De orbitais a bandas: junte os átomos">
+  <BandasDeOrbitais
+    client:visible
+    descricao="Diagrama de níveis de energia de uma cadeia de N átomos, em unidades de β. Botões de anterior e próximo mudam N por 1, 2, 4, 8, 16 e 32: os níveis se multiplicam e se juntam numa banda cuja largura se aproxima de 4 vezes o módulo de β. Uma marca indica o nível de Fermi e a ocupação: com banda parcialmente cheia, o sólido conduz; com a banda de valência cheia e uma lacuna acima, isola. Teclado: setas esquerda e direita mudam N."
+  />
+  <Legenda>
+    Aumente N com os botões: N orbitais viram uma <Termo id="banda-de-valencia">banda</Termo>. Quem tem lacuna e banda cheia isola; quem tem banda parcial conduz.
+  </Legenda>
+  <EntendaMelhor titulo="Bandas, lacuna e a classificação dos sólidos">
+    **De orbitais a bandas.** N átomos que se combinam dão N orbitais moleculares, tão próximos em energia que formam uma banda quase contínua *(Miessler, 5ª ed., p. 227, Fig. 7.14)*. A <Termo id="banda-de-valencia">banda de valência</Termo> é a mais alta com elétrons; a <Termo id="banda-de-conducao">banda de condução</Termo> é a vazia logo acima, e entre as duas fica a <Termo id="lacuna-de-banda">lacuna</Termo>. A <Termo id="densidade-de-estados">densidade de estados</Termo> mostra onde os níveis se concentram *(p. 227–228, Fig. 7.15)*. Para a ideia de orbital molecular, veja <Termo id="teoria-do-orbital-molecular">TOM</Termo>, no <a href={caminho('/inorganica/tlv-e-tom')}>módulo 4</a>.
+
+    **O modelo da figura.** A cadeia linear de Hückel dá os níveis E<sub>k</sub> = α + 2β cos(kπ/(N+1)), com k = 1 a N, em unidades de β; a largura da banda cresce com N e tende a 4|β|. É um cálculo do modelo, não um número do livro; por isso a figura não traz eV.
+
+    **Isolante, condutor, semicondutor.** Banda de valência cheia e lacuna grande: isolante. Banda parcialmente cheia, ou bandas que se sobrepõem: condutor. Lacuna pequena (cerca de 2 eV ou menos): semicondutor *(p. 227–228)*. A condutância dos metais **cai** com a temperatura, pois a vibração da rede atrapalha os elétrons; a dos semicondutores **sobe**, pois mais elétrons alcançam a banda de condução *(p. 228)*.
+
+    **Lacunas (eV, Tab. 7.3, p. 229).** Ge 0,664; Si 1,11; GaAs 1,441; GaP 2,272; ZnS 3,8 (semicondutor de lacuna larga). Dopagem n e p e aplicações: Miessler, p. 229–232.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="defeitos" titulo="Nenhum cristal é perfeito">
+  <DefeitosEmCristal
+    client:visible
+    descricao="Animação em loop curto, com pausa, de uma camada de um cristal iônico em duas quadrículas. Defeito de Schottky: um cátion e um ânion vizinhos saem para a superfície, deixando duas vacâncias (o par mantém a carga total). Defeito de Frenkel: um íon sai do seu lugar e fica entre os outros, numa posição intersticial, deixando uma vacância; a vacância e o íon intersticial aparecem destacados. Botão de pausa e botões de anterior e próximo funcionam pelo teclado."
+  />
+  <Legenda>
+    Pare a animação e compare onde o íon vai parar: <Termo id="defeito-de-schottky">Schottky</Termo> (para a superfície) ou <Termo id="defeito-de-frenkel">Frenkel</Termo> (para um interstício).
+  </Legenda>
+  <EntendaMelhor titulo="Tipos de defeito e o que se sabe com fonte">
+    **Definições curtas.** Frenkel: átomo ou íon sai do seu lugar para uma posição intersticial e deixa uma vacância. Schottky: vacância criada quando um átomo ou íon migra para a superfície *(CRC Handbook, glossário, verbete "Defect", p. 2-43; página inferida, a conferir na imagem)*. A figura mostra o par cátion–ânion saindo, para manter a carga total nula: é a representação usual, mas o CRC não descreve o par *[PENDENTE_FONTE]*. O resto segue só estas definições; **o Miessler não traz os termos**, e exemplos de sais para cada tipo ficam *[PENDENTE_FONTE]*.
+
+    **O que o Miessler diz (5ª ed., 7.6, p. 237).** Todo cristal tem imperfeições. O defeito mais simples é o vazio, átomo que falta na rede, cerca de 1 em 10 000 perto do ponto de fusão. No autointersticial, o átomo vai para um espaço entre os outros, distorcendo várias camadas em volta, e costuma ser bem menos numeroso que os vazios. Há também substituições, como a liga Ni–Cu em qualquer proporção, e deslocamentos de camadas, que enfraquecem o sólido e atrapalham a condução; os deslocamentos em espiral são sítios de crescimento do cristal.
+
+    **Pendências.** Centros de cor e não estequiometria não foram definidos por fonte com página: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Silicatos, supercondutividade e estruturas mais complexas (perovskita, espinélios): Miessler, 5ª ed., cap. 7, p. 233–244; ficam fora deste módulo.
+- Semicondutores dopados (n e p) e a Tab. 7.3: Miessler, p. 229–232.
+- Solubilidade e energia de solvatação: Miessler, 7.2.2, p. 225–226.
+- Energias de rede tabeladas por método (U<sub>POT</sub> e U<sub>BFHC</sub>): CRC Handbook, "Lattice Energies", Jenkins e Roobottom.
+
+## Pratique
+
+Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho antes de pedir uma dica.
+
+<Questao id="solidos-ionicos-01" numero={1} />
+<Questao id="solidos-ionicos-02" numero={2} />
+<Questao id="solidos-ionicos-03" numero={3} />
+<Questao id="solidos-ionicos-04" numero={4} />
+<Questao id="solidos-ionicos-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 7, p. 213–244.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, CRC Press: "Lattice Energies" (Jenkins e Roobottom), p. 12-24; Seção 5 (ΔfH°); Seção 10 (afinidades eletrônicas e potenciais de ionização); glossário, verbete "Defect", p. 2-43. A edição exata do arquivo local está por confirmar, e as páginas do CRC foram inferidas.
+- Conversão de eV para kJ/mol: CODATA 2018, NIST, https://physics.nist.gov/cgi-bin/cuu/Value?evjmol

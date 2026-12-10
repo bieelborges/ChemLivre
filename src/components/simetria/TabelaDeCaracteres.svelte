@@ -202,7 +202,7 @@
     {/if}
   </p>
 
-  <div class="rolagem">
+  <div class="rolagem" role="region" tabindex="0" aria-label="Tabela de caracteres (role para o lado)">
     <table>
       <thead>
         <tr>

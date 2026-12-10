@@ -84,7 +84,7 @@
   </header>
 
   <div class="corpo">
-    <svg viewBox="-130 -125 260 235" role="img" aria-label={`${descricao} Agora: ${nome(m.formula)}, ${m.isolados} par(es) isolado(s), ângulo medido ${virgula(m.real)}° contra ${virgula(m.ideal)}° ideal.`}>
+    <svg viewBox="-130 -125 260 235" role="group" aria-label={`${descricao} Agora: ${nome(m.formula)}, ${m.isolados} par(es) isolado(s), ângulo medido ${virgula(m.real)}° contra ${virgula(m.ideal)}° ideal.`}>
       <!-- ideal: tracejado -->
       {#each hIdeal as p}
         <line x1="0" y1="0" x2={p.x} y2={p.y} class="ideal" />

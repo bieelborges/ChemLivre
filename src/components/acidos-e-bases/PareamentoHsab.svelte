@@ -198,7 +198,7 @@
 
   <div class="colunas" role="group" aria-label={descricao}>
     <div class="coluna" data-papel="acido" role="group" aria-label="Ácidos">
-      <h4>Ácidos</h4>
+      <h3>Ácidos</h3>
       {#each acidos as e, i (e.id)}
         <button
           type="button"
@@ -224,7 +224,7 @@
       {/each}
     </div>
     <div class="coluna" data-papel="base" role="group" aria-label="Bases">
-      <h4>Bases</h4>
+      <h3>Bases</h3>
       {#each bases as e, i (e.id)}
         <button
           type="button"
@@ -253,7 +253,7 @@
 
   {#if modo === 'excecoes'}
     <div class="casos">
-      <h4>Casos do livro</h4>
+      <h3>Casos do livro</h3>
       <div class="casos-botoes">
         {#each casos as c}
           <button type="button" class="botao-caso" aria-pressed={caso === c.id} onclick={(ev) => abrirCaso(c.id, ev.currentTarget)}>{c.titulo}</button>
@@ -359,10 +359,10 @@
     align-content: start;
     gap: var(--espaco-1);
   }
-  .coluna h4 {
+  .coluna h3 {
     grid-column: 1 / -1;
   }
-  h4 {
+  h3 {
     margin: 0;
     font-size: var(--tamanho-rotulo);
     color: var(--texto-secundario);

@@ -222,6 +222,7 @@
   .montador {
     display: grid;
     gap: var(--espaco-4);
+    min-width: 0; /* filho de grid não alarga a página: quebra linha em vez de vazar (celular de 390 px) */
   }
   .topo {
     display: flex;
@@ -262,6 +263,7 @@
   }
   .nivel {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--espaco-3);
   }
@@ -270,6 +272,7 @@
   }
   .caixas {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--espaco-2);
   }
   .caixa {

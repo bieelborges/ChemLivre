@@ -5,11 +5,22 @@
 
 ---
 
+## Módulo 6 (sólidos iônicos e bandas) e auditoria de UX dos módulos 1 a 5 (10/12/2026)
+**O que fizemos:** módulo 6 no fluxo enxuto (bibliógrafo → roteirista, âncora e questões em paralelo → um revisor): célula unitária explodida (você prevê a fração de cada íon), ciclo de Born–Haber montado em escada, bandas de orbitais por N, defeitos em cristal; 731 testes. Criamos o **auditor** `ferramentas/auditar-ux.mjs`, que mede acessibilidade e layout em navegador de verdade, e corrigimos o que ele achou nos módulos 1 a 5: botões das questões sem nome para leitor de tela, SVG com controles aninhados, laço de efeito do Svelte que travava a página de simetria, `-Infinity` num diagrama, tabela periódica **cortada nos grupos 13 a 18**, estouro lateral no VSEPR, títulos fora de ordem.
+**O que aprendi:** (1) medir bate achar: a tabela cortada só apareceu olhando a figura, e o laço de efeito só apareceu medindo o tempo da auditoria; (2) o revisor independente pegou página errada (222 em vez de 223) que quem escreveu não viu; (3) `untrack` no Svelte 5 diz "só reaja a isto", como uma folha de gabarito que só vale para uma pergunta.
+**Para o Gabriel revisar:**
+- [ ] Abrir `/inorganica/solidos-ionicos/` (celular, escuro, teclado). Na célula do NaCl dois íons se sobrepõem no desenho isométrico; aceitável?
+- [ ] Schottky e Frenkel: o CRC só define "átomo ou íon que sai do lugar"; a figura mostra o par cátion–ânion (sem fonte). Trazer West ou Shriver, ou ficar assim?
+- [ ] Conferir na imagem as p. 223 e 225 do Miessler e as p. 5-1/5-2 do CRC (páginas da seção 5 são frágeis).
+- [ ] Questão 2 (ordem do ciclo): aceita uma só ordem, declarada como convenção da escada. Aceitar qualquer ordem válida?
+- [ ] Tabela periódica do módulo 1: agora cabe os 18 grupos no desktop; no celular rola para o lado com aviso. Aprovado?
+- [ ] Sobram achados moderados no auditor (landmark duplicado, rolagem da tabela de caracteres no celular) e alvos de toque pequenos (termos do glossário, "Reportar erro"): ver `docs/revisoes/auditoria-ux.md`.
+
 ## Módulo 5, ácidos e bases (09/12/2026)
 **O que fizemos:** fluxo enxuto (contrato aprovado por você, bibliógrafo, roteirista e construtor em paralelo, questões, um revisor). 8 cenas, âncora do pareamento duro/mole, escala de pKa, setas de Lewis, 10 conceitos novos no glossário, 5 questões, 677 testes.
 **O que aprendi:** o revisor pegou uma explicação sem apoio na fonte (13,995 é o pKw da água no CRC, não "convenção de 55,5 mol/L") e uma alternativa de questão defensável (hidrocarboneto). Já corrigi.
 **Para o Gabriel revisar:**
-- [ ] Abrir `/inorganica/acidos-e-bases/` no navegador (âncora, teclado, celular, escuro): ninguém testou no navegador.
+- [x] Abrir `/inorganica/acidos-e-bases/` no navegador (âncora, teclado, celular, escuro): ninguém testou no navegador.
 - [ ] Conferir na imagem do Miessler: Tab. 6.13, 6.16, 6.17 (E_B do dietilsulfeto 0,399 × 0,339) e a coluna do Cl⁻ na p. 202.
 - [ ] Confirmar a edição do CRC (cabeçalho 84ª, páginas "© 2000") e o pKa de HCl, HBr, HI, HNO₃ (sem fonte).
 - [ ] Detalhes do revisor: Zn²⁺ p. 200 ou 201; Cr³⁺ como "duro" na Q01.

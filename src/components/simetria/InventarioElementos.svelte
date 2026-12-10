@@ -9,6 +9,7 @@
   import { formulaUnicode } from '../../lib/formula-unicode';
   import { centro, elementosDeSimetria, molecula as buscar, rotulosDosAtomos, type Operacao, type TipoOperacao, type Vec } from '../../lib/simetria';
   import { operacoesGeradas } from '../../lib/simetria-visual';
+  import { untrack } from 'svelte';
   import CartaoItem from '../visuais/CartaoItem.svelte';
   import Simbolo from './Simbolo.svelte';
   import Vista2D from './Vista2D.svelte';
@@ -34,8 +35,11 @@
   let az = $state(25);
   let inc = $state(20);
   $effect(() => {
-    ({ az, inc } = melhorVista(posicoesDe(mol)));
-    ligados = new Set(['Cn', 'sigma']);
+    const posicoes = posicoesDe(mol); // só a molécula dispara; as escritas abaixo ficam fora do rastreio
+    untrack(() => {
+      ({ az, inc } = melhorVista(posicoes));
+      ligados = new Set(['Cn', 'sigma']);
+    });
   });
 
   const TIPOS: { tipo: TipoOperacao; rotulo: string; nome: string }[] = [
