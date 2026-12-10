@@ -1,0 +1,32 @@
+{
+  "tipo": "arrastar",
+  "modulo": "blocos-s-e-p",
+  "enunciado": "Três fitas limpas, uma de lítio, uma de sódio e uma de potássio, são queimadas ao ar, cada uma na sua cápsula. Arraste cada metal para o produto que o livro indica como principal da combustão no ar.",
+  "itens": [
+    { "id": "li", "texto": "Li" },
+    { "id": "na", "texto": "Na" },
+    { "id": "k", "texto": "K" }
+  ],
+  "alvos": [
+    { "id": "oxido", "texto": "óxido: ânion \\ce{O^2-}" },
+    { "id": "peroxido", "texto": "peróxido: ânion \\ce{O2^2-}" },
+    { "id": "superoxido", "texto": "superóxido: ânion \\ce{O2-}" }
+  ],
+  "resposta": {
+    "li": "oxido",
+    "na": "peroxido",
+    "k": "superoxido"
+  },
+  "dicas": [
+    "Os três metais são do mesmo grupo, mas o livro não manda esperar o mesmo produto: ele traz uma tabela com o produto principal de cada metal alcalino queimado no ar.",
+    "Dos três ânions possíveis, o óxido tem um só átomo de O, o peróxido tem dois átomos de O ligados com carga 2− e o superóxido tem dois átomos de O com carga 1−.",
+    "Lembre a sequência da tabela: o menor do grupo fica com o ânion mais simples, o do meio com o peróxido, e do potássio em diante vem o superóxido."
+  ],
+  "resolucao": "Pela tabela do livro, a combustão no ar dá: Li, \\ce{Li2O} (o peróxido \\ce{Li2O2} aparece só em menor quantidade); Na, \\ce{Na2O2} (o óxido \\ce{Na2O} é o produto menor); K, \\ce{KO2}. As equações balanceadas dos produtos principais são \\ce{4 Li + O2 -> 2 Li2O}, \\ce{2 Na + O2 -> Na2O2} e \\ce{K + O2 -> KO2}. O erro comum é supor que todo alcalino faz o mesmo óxido \\ce{M2O} só porque tem um elétron de valência: o produto muda ao longo do grupo. O livro apenas registra o fato; ele não explica por que o lítio dá óxido, então este exercício pede o resultado, não a causa. Os produtos formados são observados em combustão no ar, não em oxigênio puro.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 256 (tabela da combustão dos metais alcalinos no ar)",
+    "dados": "produtos principais e menores: src/data/blocos-s-e-p-a.json (reacoes, reagente O2)"
+  },
+  "revisao": "ia"
+}

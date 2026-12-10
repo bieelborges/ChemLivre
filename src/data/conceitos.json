@@ -198,6 +198,10 @@
       "tambem_em": [
         {
           "modulo": "solidos-ionicos"
+        },
+        {
+          "modulo": "blocos-s-e-p",
+          "cena": "grupo-1"
         }
       ]
     },
@@ -238,7 +242,7 @@
     {
       "id": "eletronegatividade",
       "nome": "Eletronegatividade",
-      "definicao": "Capacidade de um átomo, numa ligação, de atrair os elétrons para si. Pauling a derivou de energias de ligação e este site usa a escala dele; o Miessler adota a de Allen, em unidades de Pauling.",
+      "definicao": "Capacidade de um átomo, numa ligação, de atrair os elétrons para si. Há várias escalas (Pauling, Allen e outras), com números diferentes; por isso cada figura do site diz qual escala usa.",
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 57–59 (seção 3.2.3, Tabelas 3.3 a 3.5); Pauling: CRC Handbook, 84ª ed., p. 9-74",
       "revisao": "ia",
       "modulo_principal": "estrutura-atomica",
@@ -249,6 +253,10 @@
         },
         {
           "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "blocos-s-e-p",
+          "cena": "grupo-1"
         }
       ]
     },
@@ -708,7 +716,8 @@
       "modulo_principal": "tlv-e-tom",
       "tambem_em": [
         {
-          "modulo": "blocos-s-e-p"
+          "modulo": "blocos-s-e-p",
+          "cena": "diborano"
         },
         {
           "modulo": "vsepr"
@@ -814,6 +823,10 @@
         },
         {
           "modulo": "equilibrio-em-complexos"
+        },
+        {
+          "modulo": "blocos-s-e-p",
+          "cena": "diborano"
         }
       ],
       "cena": "lewis"
@@ -947,7 +960,8 @@
       "modulo_principal": "solidos-ionicos",
       "tambem_em": [
         {
-          "modulo": "coordenacao-e-isomeria"
+          "modulo": "coordenacao-e-isomeria",
+          "cena": "geometrias"
         }
       ],
       "cena": "estruturas"
@@ -1138,6 +1152,231 @@
       "modulo_principal": "redox",
       "tambem_em": [],
       "cena": "agua"
+    },
+    {
+      "id": "anomalia-do-2o-periodo",
+      "nome": "Anomalia do 2º período",
+      "definicao": "Propriedades de um elemento do 2º período (Li a Ne) que diferem bastante das dos demais do mesmo grupo. O livro liga isso ao átomo pequeno e à eletronegatividade alta.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 249",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "grupo-2"
+    },
+    {
+      "id": "relacao-diagonal",
+      "nome": "Relação diagonal",
+      "definicao": "Semelhança de comportamento entre um elemento e o vizinho na diagonal da tabela (Li–Mg, Be–Al, B–Si). O livro nota eletronegatividades semelhantes ao longo das diagonais e explica os paralelos por tamanhos e estruturas eletrônicas parecidos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 249",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "diagonais"
+    },
+    {
+      "id": "peroxido",
+      "nome": "Peróxido",
+      "definicao": "Íon O₂²⁻ (ou composto que o contém), com distância O–O de 149 pm. Aparece, por exemplo, no Na₂O₂, produto principal da combustão do sódio no ar.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 256 (combustão) e p. 287 (Tabela 8.12, distância O–O)",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "superoxido",
+      "nome": "Superóxido",
+      "definicao": "Íon O₂⁻, com distância O–O de 135 pm, entre a do O₂ (120,8 pm) e a do peróxido. KO₂, RbO₂ e CsO₂ são os compostos mais estáveis.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 256 (combustão) e p. 287 (Tabela 8.12)",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "eletron-solvatado",
+      "nome": "Elétron solvatado",
+      "definicao": "Elétron cercado por moléculas de solvente. Metais alcalinos dissolvidos em NH₃ líquida o produzem: a solução é azul, com absorção larga perto de 1500 nm.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 256",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "borano",
+      "nome": "Borano",
+      "definicao": "Hidreto de boro, como B₂H₆, B₄H₁₀ e B₅H₉. Muitos têm pontes de hidrogênio B–H–B, com ligações de três centros e dois elétrons.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 261 e p. 264 (Fig. 8.15)",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "diborano"
+    },
+    {
+      "id": "efeito-do-par-inerte",
+      "nome": "Efeito do par inerte",
+      "definicao": "Tendência de um metal a mostrar estado de oxidação dois abaixo do esperado, como o Tl⁺. Costuma-se atribuir ao subnível s² preenchido, mas o livro avisa que as razões são mais complexas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 265",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "grupo-13"
+    },
+    {
+      "id": "borazina",
+      "nome": "Borazina",
+      "definicao": "Molécula B₃N₃H₆, isoeletrônica do benzeno e por isso chamada de \"benzeno inorgânico\". As ligações B–N são polares e cálculos citados indicam que não é aromática.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 265",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p",
+      "tambem_em": [],
+      "cena": "diborano"
+    },
+    {
+      "id": "ligante",
+      "nome": "Ligante",
+      "definicao": "Molécula ou íon ligado ao metal central de um complexo por um ou mais átomos doadores. Pode ser neutro, como H₂O e NH₃, ou aniônico, como Cl⁻ e CN⁻.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 311–313 (Tabelas 9.2 a 9.4)",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [
+        {
+          "modulo": "acidos-e-bases"
+        },
+        {
+          "modulo": "equilibrio-em-complexos"
+        }
+      ],
+      "cena": "nomes"
+    },
+    {
+      "id": "quelato",
+      "nome": "Quelato",
+      "definicao": "Complexo em que um mesmo ligante prende o metal por dois ou mais pontos, formando anel. Os anéis mais comuns têm cinco ou seis átomos, contando o metal.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 312",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [
+        {
+          "modulo": "equilibrio-em-complexos"
+        }
+      ],
+      "cena": "nomes"
+    },
+    {
+      "id": "denticao",
+      "nome": "Dentição",
+      "definicao": "Número de pontos pelos quais um ligante se prende ao metal: um (monodentado), dois (bidentado, como a etilenodiamina) e assim por diante. O EDTA chega a seis.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 312 (Tabela 9.3)",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "nomes"
+    },
+    {
+      "id": "ligante-ambidentado",
+      "nome": "Ligante ambidentado",
+      "definicao": "Ligante com mais de um átomo capaz de doar o par de elétrons, mas que usa só um de cada vez. Exemplos: NO₂⁻ (por N ou por O) e SCN⁻ (por S ou por N).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 311 (Tabela 9.2) e 326",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "estrutural"
+    },
+    {
+      "id": "esfera-de-coordenacao",
+      "nome": "Esfera de coordenação",
+      "definicao": "Conjunto formado pelo metal e pelos ligantes diretamente ligados a ele. Na fórmula vai entre colchetes; os íons fora dos colchetes são contraíons.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 314",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "nomes"
+    },
+    {
+      "id": "isomeria-geometrica",
+      "nome": "Isomeria geométrica",
+      "definicao": "Mesmos ligantes e mesmas ligações, mas posições relativas diferentes no espaço, como cis (vizinhos) e trans (opostos). São diastereoisômeros, sem relação de imagem especular.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 314 e 316",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "estereo"
+    },
+    {
+      "id": "fac-mer",
+      "nome": "Facial e meridional",
+      "definicao": "Em complexos octaédricos MA₃B₃: no isômero facial (fac) os três ligantes iguais ocupam uma face triangular; no meridional (mer) ficam num plano que divide o octaedro.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 317 (Fig. 9.9)",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "estereo"
+    },
+    {
+      "id": "enantiomero",
+      "nome": "Enantiômero",
+      "definicao": "Cada um de dois estereoisômeros que são imagens especulares não sobreponíveis um do outro. Têm as mesmas propriedades, exceto ao interagir com luz polarizada ou outras moléculas quirais.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 316–317",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [
+        {
+          "modulo": "simetria"
+        }
+      ],
+      "cena": "quiral"
+    },
+    {
+      "id": "delta-lambda",
+      "nome": "Δ e Λ",
+      "definicao": "Rótulos dos dois enantiômeros de um complexo com três anéis quelatos: pela convenção do livro, o giro anti-horário é Λ (lambda) e o horário é Δ (delta).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 321",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "quiral"
+    },
+    {
+      "id": "isomeria-de-ionizacao",
+      "nome": "Isomeria de ionização",
+      "definicao": "Isômeros estruturais de mesma fórmula que trocam um ligante por um contraíon, dando íons diferentes em solução: [Co(NH₃)₅SO₄]NO₃ e [Co(NH₃)₅NO₃]SO₄.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 325",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "estrutural"
+    },
+    {
+      "id": "isomeria-de-hidratacao",
+      "nome": "Isomeria de hidratação",
+      "definicao": "Isômeros estruturais em que a água pode ser ligante ou apenas água de cristalização. Exemplo: [Cr(H₂O)₆]Cl₃ (violeta) e [CrCl₂(H₂O)₄]Cl·2H₂O (verde escuro).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 324–325",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "estrutural"
+    },
+    {
+      "id": "isomeria-de-ligacao",
+      "nome": "Isomeria de ligação",
+      "definicao": "Isômeros estruturais por ligante ambidentado que se liga por átomos diferentes: [Co(NH₃)₅(NO₂)]²⁺ (por N, amarelo) e [Co(NH₃)₅(ONO)]²⁺ (por O, vermelho).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 326–327",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "estrutural"
+    },
+    {
+      "id": "isomeria-de-coordenacao",
+      "nome": "Isomeria de coordenação",
+      "definicao": "Isômeros estruturais de sal com cátion e ânion complexos, em que os ligantes (ou os metais) trocam de lado: [Co(en)₃][Cr(CN)₆] e [Cr(en)₃][Co(CN)₆].",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 325–326",
+      "revisao": "ia",
+      "modulo_principal": "coordenacao-e-isomeria",
+      "tambem_em": [],
+      "cena": "estrutural"
     }
   ]
 }

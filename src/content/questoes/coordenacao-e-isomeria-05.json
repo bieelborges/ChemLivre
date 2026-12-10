@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Dois sais de cobalto(III) têm a mesma fórmula, \\ce{[Co(NH3)5(NO2)]^2+}, mas um é amarelo, com o \\ce{NO2-} ligado ao metal pelo átomo de N (nitro), e o outro é vermelho, com a ligação pelo átomo de O (nitrito, \\ce{ONO-}). Que tipo de isomeria é essa e por que ela ocorre?",
+  "alternativas": [
+    {
+      "texto": "Isomeria de ligação: o ligante é ambidentado e pode se prender ao metal por átomos doadores diferentes (N ou O).",
+      "correta": true,
+      "porque": "O \\ce{NO2-} tem dois átomos com pares livres, N e O, e cada um pode ser o doador. Mesma fórmula, ligação diferente: é a isomeria de ligação, que o livro ilustra com este par (p. 326–327)."
+    },
+    {
+      "texto": "Isomeria cis/trans: o \\ce{NO2-} ocupa posições diferentes do octaedro.",
+      "correta": false,
+      "porque": "Há um só ligante \\ce{NO2-} e cinco \\ce{NH3}, então a posição não muda nada (\\ce{MA5B} tem 1 estereoisômero). A diferença está no átomo ligado."
+    },
+    {
+      "texto": "Isomeria de ionização: o \\ce{NO2-} fica ora dentro, ora fora da esfera de coordenação.",
+      "correta": false,
+      "porque": "Nos dois sais o \\ce{NO2-} está dentro da esfera, e o íon complexo tem a mesma carga e a mesma composição. Ionização exigiria trocar ligante por contra-íon."
+    },
+    {
+      "texto": "Isomeria de hidrato: uma das formas tem água de cristalização.",
+      "correta": false,
+      "porque": "Não há água em nenhuma das duas fórmulas. O hidrato envolve água ligada ou apenas solvato (p. 324–325), o que não é o caso."
+    }
+  ],
+  "dicas": [
+    "Compare as duas estruturas: os átomos ligados ao cobalto são os mesmos nos dois isômeros? Em quê eles diferem?",
+    "O \\ce{NO2-} tem átomos de N e de O com pares de elétrons livres. O que isso permite ao ligante?",
+    "Descarte os tipos que mudam de lugar íons ou água: aqui o íon complexo mantém a mesma composição e a mesma carga."
+  ],
+  "resolucao": "O \\ce{NO2-} é um ligante ambidentado: tanto o N quanto o O podem doar um par de elétrons ao cobalto. Quando liga pelo N temos o nitro (amarelo); pelo O, o nitrito (vermelho). A fórmula é a mesma e só muda o átomo doador: isomeria de ligação. O livro cita o par como exemplo e relata a isomerização intramolecular de um para o outro. Erro comum: ver a diferença de cor e concluir que o arranjo espacial mudou (cis/trans), quando o que muda é o átomo ligado.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 326–327 (isomeria de ligação, Jørgensen e Werner) e p. 311 (Tab. 9.2: NO2−, ONO−)",
+    "dados": "ligantes NO2-N e NO2-O (nitro/nitrito, átomo doador N ou O) e tipo 'ligacao' com exemplo [Co(NH3)5(NO2)]2+/[Co(NH3)5(ONO)]2+: src/data/coordenacao.json"
+  },
+  "modulo": "coordenacao-e-isomeria",
+  "revisao": "ia"
+}

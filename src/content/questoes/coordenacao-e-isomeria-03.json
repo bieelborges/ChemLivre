@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O complexo octaédrico \\ce{[Co(NH3)3Cl3]} existe em duas formas, fac e mer. Qual afirmação descreve corretamente a diferença entre elas?",
+  "alternativas": [
+    {
+      "texto": "No fac, os três \\ce{NH3} ocupam os vértices de uma face triangular do octaedro; no mer, os três estão num plano que passa pelo metal, com dois deles trans entre si.",
+      "correta": true,
+      "porque": "Esta é a definição de facial e meridional (Fig. 9.9). Em \\ce{MA3B3} só há essas duas formas: 2 estereoisômeros (Tabela 9.6)."
+    },
+    {
+      "texto": "Fac e mer são enantiômeros, porque um é a imagem especular do outro.",
+      "correta": false,
+      "porque": "Nenhuma das duas formas é quiral (cada uma tem plano de simetria), e a Tabela 9.6 dá 0 pares enantioméricos para \\ce{MA3B3}. Elas diferem na geometria, são diastereômeros (isômeros geométricos)."
+    },
+    {
+      "texto": "No fac, os três \\ce{NH3} ficam em linha reta, com o cobalto no meio.",
+      "correta": false,
+      "porque": "Três ligantes em linha reta não cabem num octaedro, onde só há pares trans. No fac, os três estão a 90° entre si."
+    },
+    {
+      "texto": "Fac e mer são isômeros de ligação, pois mudam os átomos doadores.",
+      "correta": false,
+      "porque": "Os átomos ligados ao cobalto (3 N e 3 Cl) são os mesmos nas duas formas. Só muda a disposição espacial, o que caracteriza estereoisomeria, não isomeria de ligação."
+    }
+  ],
+  "dicas": [
+    "Imagine o octaedro com seis vértices e escolha três deles para os \\ce{NH3}. Dois tipos de escolha são possíveis: três vértices que formam uma face, ou três ao longo de um plano que corta o octaedro ao meio.",
+    "Em qual das duas escolhas há dois \\ce{NH3} em lados opostos do cobalto (trans)?",
+    "Para decidir se são enantiômeros, pergunte: cada forma tem plano de simetria? Em \\ce{MA3B3} a tabela dá quantos pares quirais?"
+  ],
+  "resolucao": "Fac (facial): os três ligantes iguais ocupam uma face triangular, todos a 90° uns dos outros. Mer (meridional): os três ficam num plano que divide o complexo, e dois deles são trans. Ambos têm plano de simetria, portanto são aquirais, e o total é 2 estereoisômeros, sem enantiômeros. Erro comum: achar que dois isômeros 'diferentes no espaço' têm de ser imagens no espelho; imagem no espelho só vale quando a forma é quiral.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 316–317 (Fig. 9.9, fac e mer) e p. 319 (Tabela 9.6)",
+    "dados": "MA3B3: 2 estereoisômeros, 0 pares enantioméricos; exemplo [Co(NH3)3Cl3]: src/data/coordenacao.json (isomeria.contagens, isomeria.tipos fac-mer)"
+  },
+  "modulo": "coordenacao-e-isomeria",
+  "revisao": "ia"
+}

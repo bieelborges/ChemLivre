@@ -1,9 +1,175 @@
 ---
 numero: 8
-titulo: "Química dos blocos s e p"
+titulo: "Blocos s e p, parte A: grupos 1, 2 e 13"
 area: elementos
-resumo: "Propriedades, obtenção e compostos dos grupos principais, anomalias do 2º período, relações diagonais, boranos e gases nobres."
+resumo: "Parte A do módulo 8: reatividade dos metais alcalinos e alcalino-terrosos, anomalias do 2º período, relações diagonais e o grupo 13 até a ligação de três centros do diborano. A parte B cobrirá os grupos 14 a 18."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 8a (grupos 1, 2 e 13) no formato "visual primeiro" (10/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação.
+  Escrito com palavras próprias; nada copiado do acervo. O módulo 8b (grupos 14 a 18 e gases nobres) virá depois, no mesmo molde.
+
+  Base bibliográfica:
+  - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 8, p. 245–270; Tab. 2.9, p. 39; Tab. 8.12, p. 287.
+    Página impressa = página do PDF − 15. Números: vêm de src/data/blocos-s-e-p-a.json (fonte e página em cada valor).
+  Decisões de conteúdo (10/12/2026):
+  - A matriz da âncora usa só as colunas que têm dado no livro (O₂, H₂O, ácidos, NH₃ líquida). H₂, N₂ e halogênios ficam fora e a janela diz "o livro não traz".
+  - "Sem dado no livro" NUNCA significa "não reage". Be + H⁺ não entra (o livro diz que o Be é diferente).
+  - O livro não explica por que o Li dá óxido e o Na dá peróxido: o módulo não atribui causa.
+  - Eletronegatividade: escala de Allen (como no Miessler), não Pauling.
+  - Grupo 13 só em tendência, sem reações. Pendentes (sem página): raios de B, Ga, In, Tl; Tabela 8.6 (benzeno × borazina);
+    comprimentos e ângulos do B₂H₆; Hall–Héroult; Solvay; anfoterismo do Al₂O₃.
+  Decisão de estrutura: o contrato previa 7 cenas; "alcalinos + O₂" (2) e "anomalia do 2º período" (4) não têm figura própria,
+  então a primeira virou parte da âncora (a matriz) e a segunda foi para a cena do grupo 2 (o Be) e para termos do glossário.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import MatrizReatividade from '../../components/blocos-s-e-p/MatrizReatividade.svelte';
+import TendenciaDoGrupo from '../../components/blocos-s-e-p/TendenciaDoGrupo.svelte';
+import RelacaoDiagonal from '../../components/blocos-s-e-p/RelacaoDiagonal.svelte';
+import LigacaoTresCentros from '../../components/blocos-s-e-p/LigacaoTresCentros.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Preveja o produto antes de ver a equação" ancora>
+  <MatrizReatividade
+    client:visible
+    descricao="Matriz de reatividade: as linhas são os metais alcalinos (Li, Na, K, Rb, Cs) e alcalino-terrosos (Be, Mg, Ca, Sr, Ba); as colunas são os reagentes O₂ (combustão no ar), H₂O, ácidos e NH₃ líquida. Ao tocar num cruzamento, o aluno escolhe o produto entre botões (óxido, peróxido, superóxido, hidróxido e hidrogênio; cada botão diz por que serve ou não) e só depois aparece a equação balanceada, com a página do livro e, quando for o caso, o selo 'generalizado do exemplo do livro'. Células tracejadas são cruzamentos sem dado no livro, o que não quer dizer que não haja reação. O Li e o Be, do 2º período, têm contorno de destaque. No celular, a matriz vira duas listas: primeiro o elemento, depois o reagente. Teclado: setas, Enter e Tab."
+  />
+  <Legenda>
+    Toque num cruzamento e escolha o produto antes de ver a equação. Células tracejadas: o livro não traz (não é "não reage"). A coluna O₂ é a combustão <em>no ar</em>; os selos dizem se a equação foi generalizada ou balanceada por nós.
+  </Legenda>
+  <EntendaMelhor titulo="O que a matriz mostra, de onde vem e o que ficou de fora">
+    **Alcalinos + O₂.** Na combustão no ar, o Li dá sobretudo o óxido Li₂O (o <Termo id="peroxido">peróxido</Termo> só em menor quantidade); o Na dá o peróxido Na₂O₂ (e um pouco de óxido); K, Rb e Cs dão o <Termo id="superoxido">superóxido</Termo> *(Miessler, 5ª ed., p. 256)*. O livro **não explica** por que o Li dá óxido e o Na, peróxido; o módulo não atribui causa. A distância O–O cresce de 120,8 pm no O₂ para 135 pm no superóxido e 149 pm no peróxido *(p. 287, Tab. 8.12)*. O livro dá só os produtos, não as equações: elas foram balanceadas por nós a partir dos produtos da tabela, com átomos e carga conferidos, e levam o selo "balanceada".
+
+    **Alcalinos + H₂O.** A reação é vigorosa e a violência cresce descendo no grupo; o livro escreve a equação só para o Na, 2 Na + 2 H₂O → 2 NaOH + H₂ *(p. 255)*. Li, K, Rb e Cs levam o selo "generalizado do exemplo do livro": o livro afirma o comportamento do grupo, mas o hidróxido é por analogia.
+
+    **Alcalino-terrosos.** Ca e os mais pesados reagem com a água; o livro escreve Ca + 2 H₂O → Ca(OH)₂ + H₂ *(p. 260)*; Sr e Ba levam o selo. Com ácidos, o livro escreve Mg + 2 H⁺ → Mg²⁺ + H₂ e diz que os alcalino-terrosos reagem com ácidos; Ca, Sr e Ba levam o selo *(p. 260)*. **O Be fica de fora desta coluna:** o livro diz que ele é diferente dos demais (p. 260), e o módulo não generaliza. O Mg com água também não é descrito pelo livro.
+
+    **NH₃ líquida.** Metais alcalinos dissolvem-se dando uma solução azul com <Termo id="eletron-solvatado">elétrons solvatados</Termo>, com absorção larga perto de 1500 nm; a solução se decompõe devagar na amida MNH₂ e H₂ *(p. 256)*. Com o criptando [2.2.2] e etilamina, o Na chega a formar Na⁻, o primeiro alcaleto *(p. 258)*. Ca, Sr e Ba também se dissolvem em NH₃ líquida dando elétrons solvatados *(p. 256)*, mas a matriz não mostra equação para eles.
+
+    **O que o livro não traz (e por isso não está na matriz).** Reações com H₂, N₂ e halogênios; os alcalinos com ácidos; e **todo o grupo 13** (o livro cita BX₃, Al₂X₆, BeX₂ e BeH₂ como compostos, não como reação do elemento). "Sem dado no livro" quer dizer só isso. Condições: combustão no ar; as demais, as do texto.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="grupo-1" titulo="No grupo 1, descer facilita perder o elétron">
+  <TendenciaDoGrupo
+    client:visible
+    grupo={1}
+    descricao="Cinco linhas pequenas, uma por metal alcalino (Li, Na, K, Rb, Cs), com tamanho, cor e valor que se combinam (ligue um ou mais) para o critério escolhido: energia de ionização, raio de cristal do íon, eletronegatividade de Allen ou ponto de fusão. Descendo no grupo, a energia de ionização cai de 520 para 376 kJ/mol e o raio do íon cresce de 90 para 181 pm. Botões trocam o critério; tocar num elemento abre um cartão colado a ele com os valores e a página do livro. Teclado: setas e Enter."
+  />
+  <Legenda>
+    Troque o critério e toque num elemento. Descendo no grupo, a <Termo id="energia-de-ionizacao">energia de ionização</Termo> cai e o íon cresce. <Termo id="eletronegatividade">Eletronegatividade</Termo> aqui é a de Allen, não a de Pauling.
+  </Legenda>
+  <EntendaMelhor titulo="Valores do grupo 1 e as escalas usadas">
+    **Energia de ionização (kJ/mol):** Li 520, Na 496, K 419, Rb 403, Cs 376 *(Miessler, 5ª ed., p. 255, Tab. 8.3)*. **Eletronegatividade, escala de Allen** (Mann, Meek e Allen, 2000, via livro; não é Pauling): 0,912; 0,869; 0,734; 0,706; 0,659 *(p. 255)*. **Ponto de fusão (°C):** 180,5; 97,8; 63,2; 39,0; 28,5 *(p. 255)*.
+
+    **Raio:** o dado é o raio de cristal do **íon** M⁺ (Shannon, NC 6): 90, 116, 152, 166 e 181 pm *(p. 39, Tab. 2.9)*, não o raio do átomo neutro.
+
+    **Produtos industriais.** A Tab. 8.1 do livro lista NaCl, NaOH e Na₂CO₃ entre os compostos industriais importantes *(p. 246)*. Processo Solvay: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="grupo-2" titulo="No grupo 2, o berílio foge do padrão">
+  <TendenciaDoGrupo
+    client:visible
+    grupo={2}
+    descricao="Cinco linhas pequenas, uma por metal alcalino-terroso (Be, Mg, Ca, Sr, Ba), com tamanho, cor e valor que se combinam (ligue um ou mais) para o critério escolhido: energia de ionização, raio de cristal do íon, eletronegatividade de Allen ou ponto de fusão. A energia de ionização cai descendo no grupo (899, 738, 590, 549, 503 kJ/mol); o Be se destaca por ser o menor íon (59 pm) e o mais eletronegativo. O ponto de fusão não segue uma ordem simples. Tocar num elemento abre um cartão colado a ele. Teclado: setas e Enter."
+  />
+  <Legenda>
+    Compare o Be com o Mg em cada critério. O livro liga a diferença do <Termo id="anomalia-do-2o-periodo">2º período</Termo> ao átomo pequeno e à eletronegatividade alta. Escala de Allen, não Pauling.
+  </Legenda>
+  <EntendaMelhor titulo="Grupo 2, o Be e as anomalias do 2º período">
+    **Valores.** Energia de ionização (kJ/mol): Be 899, Mg 738, Ca 590, Sr 549, Ba 503. Allen: 1,576; 1,293; 1,034; 0,963; 0,881. Ponto de fusão (°C): 1287, 649, 839, 768, 727, que **não** cai de forma regular. Raio do íon M²⁺ (Shannon, NC 6): 59, 86, 114, 132, 149 pm *(Miessler, 5ª ed., p. 259, Tab. 8.4; p. 39, Tab. 2.9)*. Comparado ao vizinho do grupo 1, o grupo 2 tem energias de ionização e pontos de fusão maiores, o que o livro atribui à carga nuclear maior e ao átomo menor *(p. 259)*.
+
+    **O Be é diferente.** Forma sobretudo ligações covalentes; Be²⁺ livre é raro, e [Be(H₂O)₄]²⁺ é conhecido. O BeX₂ é linear e monomérico no vapor e forma cadeias com pontes de halogênio, com Be tetraédrico, no cristal; o BeH₂ também é polimérico *(p. 260, Fig. 8.9)*.
+
+    **A anomalia do 2º período.** As propriedades do Li ao Ne muitas vezes diferem bastante das do resto do grupo; o livro as liga ao átomo pequeno e à eletronegatividade alta *(p. 249)*. Exemplos do livro: a ligação F–F (159 kJ/mol) é mais fraca que a extrapolada de Cl₂, Br₂ e I₂, e o HF é ácido fraco enquanto HCl, HBr e HI são fortes *(p. 249)*. O Li também se separa do grupo na combustão no ar: dá o óxido, não o peróxido *(p. 256)*, mas o livro **não explica** o porquê.
+
+    **B < Be não é anomalia do 2º período.** É uma exceção da tendência **ao longo do período**, que o livro mostra em três elementos do grupo 13: cada um tem energia de ionização menor que a do grupo 2 anterior, B 801 < Be 899, Al 578 < Mg 738 e Ga 579 < Ca 590 kJ/mol *(p. 248; valores nas p. 259 e 261)*. O livro explica com o boro: o elétron que sai é 2p, de energia maior que o 2s do Be *(p. 248)*; o mesmo padrão se repete nos períodos seguintes, com o elétron saindo de 3p e 4p *(p. 36–37)*.
+
+    **Produto industrial.** A Tab. 8.1 lista o CaO *(p. 246)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="diagonais" titulo="Vizinhos na diagonal se parecem">
+  <RelacaoDiagonal
+    client:visible
+    descricao="Três cartões, um por par diagonal: Li e Mg, Be e Al, B e Si. Cada cartão põe lado a lado duas ou três propriedades dos dois elementos (raio do íon e eletronegatividade de Allen, quando o livro traz) e a semelhança de comportamento que o livro descreve: LiF e MgF₂ pouco solúveis; carbonatos e hidróxidos de Be e Al de solubilidade parecida; B e Si formando estruturas com tetraedros BO₄ e SiO₄. Teclado: Tab e Enter."
+  />
+  <Legenda>
+    Compare as propriedades lado a lado em cada par. Tamanhos e estruturas eletrônicas parecidas dão comportamento parecido: é a <Termo id="relacao-diagonal">relação diagonal</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Os três pares, com os números do livro">
+    O livro reconhece semelhanças entre elementos em diagonal: nota que as eletronegatividades ao longo das diagonais são semelhantes (a de B a Te vai de 1,9 a 2,2) e explica os paralelos por tamanhos e estruturas eletrônicas parecidos *(Miessler, 5ª ed., p. 249)*. Semelhantes não quer dizer iguais: no par Li–Mg, o exemplo do livro é o tamanho dos íons.
+
+    **Li–Mg.** LiF e MgF₂ têm solubilidade anormalmente baixa, consequência dos íons pequenos e das energias de rede altas *(p. 249)*. Raio de cristal (NC 6): Li⁺ 90 pm, Mg²⁺ 86 pm *(p. 39)*. Allen: 0,912 e 1,293 *(p. 255 e 259)*.
+
+    **Be–Al.** Carbonatos e hidróxidos de solubilidade parecida *(p. 249)*. Be²⁺ 59 pm, Al³⁺ 68 pm; Allen 1,576 e 1,613 *(p. 39, 259 e 261)*. As cargas dos íons são diferentes (2+ e 3+).
+
+    **B–Si.** Ambos formam estruturas tridimensionais complexas com os tetraedros BO₄ e SiO₄ *(p. 249)*; o livro diz que, em ligações covalentes, o B se parece mais com C e Si que com o Al *(p. 261)*. Allen: B 2,051 e Si 1,916 *(p. 261 e 267, Tab. 8.7)*. Raio do B: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="grupo-13" titulo="No grupo 13, o caráter metálico cresce descendo">
+  <TendenciaDoGrupo
+    client:visible
+    grupo={13}
+    descricao="Cinco linhas pequenas, uma por elemento do grupo 13 (B, Al, Ga, In, Tl), com tamanho, cor e valor que se combinam (ligue um ou mais) para o critério escolhido: energia de ionização, eletronegatividade de Allen, ponto de fusão ou o raio do íon (só o Al tem valor no livro; os demais ficam pendentes de fonte). Nenhuma das propriedades varia de forma regular ao longo do grupo: a energia de ionização vai de 801 (B) a 578, 579, 558 e 589 kJ/mol. Tocar num elemento abre um cartão colado a ele. Teclado: setas e Enter."
+  />
+  <Legenda>
+    Toque nos elementos de cima para baixo. O B é não metal; Al, Ga, In e Tl são sobretudo metálicos. O Tl também forma 1+ (<Termo id="efeito-do-par-inerte">efeito do par inerte</Termo>).
+  </Legenda>
+  <EntendaMelhor titulo="Grupo 13: valores, pendências e o par inerte">
+    **Valores.** Energia de ionização (kJ/mol): B 801, Al 578, Ga 579, In 558, Tl 589. Allen: 2,051; 1,613; 1,756; 1,656; 1,789. Ponto de fusão (°C): 2180, 660, 29,8, 157, 304 *(Miessler, 5ª ed., p. 261, Tab. 8.5)*. Nenhuma sequência é regular, e o módulo não diz mais do que a tabela mostra. Al < Mg e Ga < Ca na energia de ionização são a mesma exceção de período que B < Be *(p. 248)*.
+
+    **Estados de oxidação.** Al, Ga, In e Tl formam íons 3+; o Tl também forma 1+ *(p. 261 e 265)*. O livro define o efeito do par inerte como um metal com estado de oxidação dois abaixo do esperado, comumente atribuído à estabilidade do subnível s² preenchido, e **avisa que as razões reais são mais complexas** *(p. 265)*.
+
+    **Raio.** Só o Al³⁺ (68 pm, Shannon, NC 6) tem valor no livro local *(p. 39)*. Raios de B, Ga, In e Tl: *[PENDENTE_FONTE]*.
+
+    **Fora desta página (sem fonte com página):** a obtenção do alumínio pelo processo Hall–Héroult e o caráter anfótero do Al₂O₃ *[PENDENTE_FONTE]*. As reações do grupo 13 não foram tratadas aqui.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="diborano" titulo="Duas pontes, três centros: o diborano">
+  <LigacaoTresCentros
+    client:visible
+    descricao="Esquema do diborano, B₂H₆: dois átomos de boro ligados a dois hidrogênios terminais cada um, e dois hidrogênios em ponte entre os boros (B–H–B). A contagem de elétrons está ao lado: 12 elétrons de valência no total, 8 nas quatro ligações terminais B–H e 4 nas duas pontes, 2 por ponte. Cada ponte é uma ligação de três centros e dois elétrons. O aluno conta os elétrons em três etapas, prevendo antes de cada uma (total, terminais, pontes). Teclado: Tab e Enter. Sem comprimentos nem ângulos, que não constam do livro local."
+  />
+  <Legenda>
+    Conte os elétrons: 12 de valência, 8 nas quatro ligações B–H terminais, sobram 4 para as duas pontes. Cada ponte B–H–B é uma <Termo id="ligacao-de-3-centros">ligação de 3 centros e 2 elétrons</Termo>, típica dos <Termo id="borano">boranos</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Do diborano à borazina">
+    **Contagem.** O B₂H₆ tem 12 elétrons de valência; as quatro ligações terminais B–H usam 8 (2 cada), restam 4 para duas pontes, 2 por ponte, cada uma com três centros *(Miessler, 5ª ed., p. 261)*. Pelo tratamento de grupos de orbitais, três orbitais ligantes (dois ag e um b3u) mantêm os B unidos pelas pontes; o b3u, com lóbulos nas duas pontes, é o principal responsável pela estabilidade delas *(p. 262–263, Fig. 8.11 a 8.14)*. Comprimentos e ângulos de ligação do B₂H₆: *[PENDENTE_FONTE]* (não constam do texto do capítulo).
+
+    **Outros boranos e ácidos de Lewis.** B₄H₁₀ e B₅H₉ trazem pontes de H *(p. 264, Fig. 8.15)*; pontes de H e de grupos alquila aparecem também na química do alumínio *(p. 264)*. Os trialetos de boro BX₃ são monoméricos, planares e <Termo id="acido-lewis">ácidos de Lewis</Termo> (aceitam X⁻ e dão BX₄⁻); o diborano e os haletos Al₂X₆ são diméricos *(p. 264–265)*.
+
+    **Isótopos do boro.** ¹¹B 80,4 % e ¹⁰B 19,6 %; o ¹⁰B absorve bem nêutrons *(p. 264)*.
+
+    **Nitreto de boro e borazina.** O BN existe em forma cúbica (como o diamante, duro) e hexagonal (como o grafite, mau condutor) *(p. 265–266)*. A <Termo id="borazina">borazina</Termo>, B₃N₃H₆, é o "benzeno inorgânico", isoeletrônica do benzeno; a diferença de eletronegatividade B–N (Allen: B 2,051 e N 3,066) dá ligações polares, e a molécula é bem mais sujeita a ataque nucleofílico (no B) e eletrofílico (no N) que o benzeno; cálculos citados indicam que ela não é aromática *(p. 265)*. A Tabela 8.6 (benzeno × borazina): *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Grupos 14 a 18 e gases nobres: parte B do módulo 8 (em preparação).
+- Reações dos alcalinos e alcalino-terrosos com H₂, N₂ e halogênios, e a química do grupo 13 como reação: não estão no capítulo local; ficam como pendência de fonte.
+- Orbitais do diborano (Fig. 8.11 a 8.14) e boranos maiores (Fig. 8.15): Miessler, 5ª ed., p. 262–264.
+- Processos industriais (Hall–Héroult, Solvay): *[PENDENTE_FONTE]*.
+
+## Pratique
+
+Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho antes de pedir uma dica.
+
+<Questao id="blocos-s-e-p-01" numero={1} />
+<Questao id="blocos-s-e-p-02" numero={2} />
+<Questao id="blocos-s-e-p-03" numero={3} />
+<Questao id="blocos-s-e-p-04" numero={4} />
+<Questao id="blocos-s-e-p-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 8, p. 245–270; Tab. 2.9, p. 39; Tab. 8.12, p. 287.
+- Eletronegatividade de Allen: Mann, Meek e Allen, *J. Am. Chem. Soc.* 2000, 122, 2780; afinidades eletrônicas: Hotop e Lineberger, *J. Phys. Chem. Ref. Data* 1985, 14, 731; raios de cristal: Shannon, *Acta Cryst.* 1976, A32, 751 (as três, via Miessler).

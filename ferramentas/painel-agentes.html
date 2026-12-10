@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemLivre — Painel de Agentes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, input[type="text"], textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover { background: #334155; }
+
+    button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    button.primary:hover { background: var(--accent-hover); }
+
+    button.danger {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    button.danger:hover { background: rgba(248, 113, 113, 0.12); }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      padding: 10px 20px;
+      background: rgba(30, 41, 59, 0.5);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .stats strong { color: var(--text); }
+
+    .board {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(260px, 1fr));
+      gap: 14px;
+      padding: 16px 20px;
+      overflow-x: auto;
+    }
+
+    .column {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 150px);
+    }
+
+    .column.drag-over {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .col-header {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .col-count {
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .col-body {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: grab;
+    }
+
+    .card:active { cursor: grabbing; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      white-space: nowrap;
+      background: rgba(167, 139, 250, 0.15);
+      color: var(--purple);
+      border: 1px solid rgba(167, 139, 250, 0.3);
+    }
+
+    .badge[data-agent="Claude Code"] { background: rgba(251, 191, 36, 0.14); color: var(--warn); border-color: rgba(251, 191, 36, 0.3); }
+    .badge[data-agent="Antigravity"] { background: rgba(56, 189, 248, 0.14); color: var(--accent); border-color: rgba(56, 189, 248, 0.3); }
+    .badge[data-agent="DeepSeek"] { background: rgba(52, 211, 153, 0.14); color: var(--success); border-color: rgba(52, 211, 153, 0.3); }
+
+    .card-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+      background: rgba(15, 23, 42, 0.55);
+      padding: 6px 8px;
+      border-radius: 6px;
+      border-left: 2px solid var(--accent);
+    }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .card-actions button {
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+
+    dialog {
+      margin: auto;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      width: min(520px, 94vw);
+    }
+
+    dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--success);
+      color: #0f172a;
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>ChemLivre — Painel de Agentes</h1>
+      <span>CRM Local</span>
+    </div>
+    <div class="toolbar">
+      <input type="text" id="searchInput" placeholder="Buscar tarefa ou arquivo..." />
+      <select id="agentFilter">
+        <option value="ALL">Todos os agentes</option>
+        <option value="Claude Code">Claude Code</option>
+        <option value="Antigravity">Antigravity</option>
+        <option value="DeepSeek">DeepSeek</option>
+        <option value="Google AI Studio">Google AI Studio</option>
+        <option value="Qwen">Qwen</option>
+        <option value="Grok">Grok</option>
+        <option value="ChatGPT">ChatGPT</option>
+        <option value="Ollama (Local)">Ollama (Local)</option>
+      </select>
+      <button onclick="exportJSON()">Exportar JSON</button>
+      <button onclick="document.getElementById('importFile').click()">Importar JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      <button class="primary" onclick="openModal()">+ Nova Tarefa</button>
+    </div>
+  </header>
+
+  <div class="stats" id="statsBar"></div>
+  <main class="board" id="board"></main>
+
+  <dialog id="taskModal">
+    <h2 id="modalTitle" style="font-size:1.05rem;">Nova Tarefa</h2>
+    <form class="form-grid" onsubmit="saveTask(event)">
+      <input type="hidden" id="taskId" />
+      <div class="field">
+        <label>Título / Módulo</label>
+        <input type="text" id="taskTitle" required placeholder="Ex.: Simulador de Titulação Ácido-Base" />
+      </div>
+      <div class="field" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="field">
+          <label>Agente / Modelo</label>
+          <select id="taskAgent">
+            <option value="Claude Code">Claude Code</option>
+            <option value="Antigravity">Antigravity</option>
+            <option value="DeepSeek">DeepSeek</option>
+            <option value="Google AI Studio">Google AI Studio</option>
+            <option value="Qwen">Qwen</option>
+            <option value="Grok">Grok</option>
+            <option value="ChatGPT">ChatGPT</option>
+            <option value="Ollama (Local)">Ollama (Local)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Status</label>
+          <select id="taskStatus">
+            <option value="backlog">Backlog</option>
+            <option value="doing">Em andamento</option>
+            <option value="review">Para revisar</option>
+            <option value="fixes">Ajustes</option>
+            <option value="done">Concluído</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Onde parei / Próximo passo</label>
+        <textarea id="taskNote" rows="3" placeholder="Ex.: Falta conectar o gráfico de pH ao slider de volume e validar casos extremos."></textarea>
+      </div>
+      <div class="field">
+        <label>Arquivos relacionados</label>
+        <input type="text" id="taskFiles" placeholder="Ex.: src/components/Titulacao.svelte, testes/titulacao.test.ts" />
+      </div>
+      <div class="field">
+        <label>Critério de aceite</label>
+        <input type="text" id="taskCriteria" placeholder="Ex.: npm test passando + astro build sem erros" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" onclick="closeModal()">Cancelar</button>
+        <button type="submit" class="primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast">Copiado!</div>
+
+  <script>
+    const STORAGE_KEY = "chemlivre_painel_agentes_v1";
+
+    const COLUMNS = [
+      { id: "backlog", title: "Backlog" },
+      { id: "doing", title: "Em andamento" },
+      { id: "review", title: "Para revisar" },
+      { id: "fixes", title: "Ajustes" },
+      { id: "done", title: "Concluído" }
+    ];
+
+    const DEFAULT_TASKS = [
+      {
+        id: "t1",
+        title: "Revisar arquitetura e rotas dos módulos",
+        agent: "Claude Code",
+        status: "doing",
+        note: "Validar estrutura de pastas em src/ conforme PLANO_MODULOS.md.",
+        files: "PLANO_MODULOS.md, src/",
+        criteria: "astro build sem erros"
+      },
+      {
+        id: "t2",
+        title: "Testes unitários de cálculos químicos (Vitest)",
+        agent: "DeepSeek",
+        status: "backlog",
+        note: "Criar bateria de testes para funções puras de estequiometria e pH.",
+        files: "testes/, vitest.config.ts",
+        criteria: "npm test 100% passando"
+      },
+      {
+        id: "t3",
+        title: "Validar laboratório virtual no navegador",
+        agent: "Antigravity",
+        status: "review",
+        note: "Testar interações e responsividade com subagente browser.",
+        files: "PROMPT_LABORATORIO_VIRTUAL.md",
+        criteria: "Sem erros no console e layout íntegro"
+      }
+    ];
+
+    let tasks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || DEFAULT_TASKS;
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      render();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function copyPrompt(id) {
+      const t = tasks.find(x => x.id === id);
+      if (!t) return;
+      const prompt = [
+        `Projeto: ChemLivre (Astro + Svelte + Vitest)`,
+        `Tarefa: ${t.title}`,
+        `Agente alvo: ${t.agent}`,
+        t.files ? `Arquivos: ${t.files}` : null,
+        t.note ? `Contexto / Onde parei: ${t.note}` : null,
+        t.criteria ? `Critério de aceite: ${t.criteria}` : null,
+        `Instrução: Execute apenas o escopo acima seguindo o padrão do projeto.`
+      ].filter(Boolean).join("\n");
+
+      navigator.clipboard.writeText(prompt).then(() => showToast("Prompt copiado!"));
+    }
+
+    function moveTask(id, status) {
+      const t = tasks.find(x => x.id === id);
+      if (t) {
+        t.status = status;
+        persist();
+      }
+    }
+
+    function deleteTask(id) {
+      tasks = tasks.filter(x => x.id !== id);
+      persist();
+    }
+
+    function openModal(id = null) {
+      const modal = document.getElementById("taskModal");
+      document.getElementById("modalTitle").textContent = id ? "Editar Tarefa" : "Nova Tarefa";
+      if (id) {
+        const t = tasks.find(x => x.id === id);
+        document.getElementById("taskId").value = t.id;
+        document.getElementById("taskTitle").value = t.title;
+        document.getElementById("taskAgent").value = t.agent;
+        document.getElementById("taskStatus").value = t.status;
+        document.getElementById("taskNote").value = t.note || "";
+        document.getElementById("taskFiles").value = t.files || "";
+        document.getElementById("taskCriteria").value = t.criteria || "";
+      } else {
+        document.getElementById("taskId").value = "";
+        document.getElementById("taskTitle").value = "";
+        document.getElementById("taskAgent").value = "DeepSeek";
+        document.getElementById("taskStatus").value = "backlog";
+        document.getElementById("taskNote").value = "";
+        document.getElementById("taskFiles").value = "";
+        document.getElementById("taskCriteria").value = "";
+      }
+      modal.showModal();
+    }
+
+    function closeModal() {
+      document.getElementById("taskModal").close();
+    }
+
+    function saveTask(e) {
+      e.preventDefault();
+      const id = document.getElementById("taskId").value;
+      const payload = {
+        id: id || "t_" + Date.now(),
+        title: document.getElementById("taskTitle").value.trim(),
+        agent: document.getElementById("taskAgent").value,
+        status: document.getElementById("taskStatus").value,
+        note: document.getElementById("taskNote").value.trim(),
+        files: document.getElementById("taskFiles").value.trim(),
+        criteria: document.getElementById("taskCriteria").value.trim()
+      };
+
+      if (id) {
+        tasks = tasks.map(t => (t.id === id ? payload : t));
+      } else {
+        tasks.unshift(payload);
+      }
+      closeModal();
+      persist();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "chemlivre-painel-agentes.json";
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data)) {
+            tasks = data;
+            persist();
+            showToast("Painel importado!");
+          }
+        } catch {
+          alert("Arquivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function render() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const agentFilter = document.getElementById("agentFilter").value;
+
+      const filtered = tasks.filter(t => {
+        const matchAgent = agentFilter === "ALL" || t.agent === agentFilter;
+        const matchText = !q ||
+          t.title.toLowerCase().includes(q) ||
+          (t.note || "").toLowerCase().includes(q) ||
+          (t.files || "").toLowerCase().includes(q);
+        return matchAgent && matchText;
+      });
+
+      const reviewCount = tasks.filter(t => t.status === "review").length;
+      const doingCount = tasks.filter(t => t.status === "doing").length;
+      document.getElementById("statsBar").innerHTML = `
+        <span>Total: <strong>${tasks.length}</strong></span>
+        <span>Em andamento: <strong>${doingCount}</strong></span>
+        <span>Para revisar: <strong style="color:var(--warn)">${reviewCount}</strong></span>
+        <span>Concluídas: <strong style="color:var(--success)">${tasks.filter(t => t.status === "done").length}</strong></span>
+      `;
+
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+
+      COLUMNS.forEach(col => {
+        const colTasks = filtered.filter(t => t.status === col.id);
+        const colEl = document.createElement("section");
+        colEl.className = "column";
+        colEl.ondragover = e => { e.preventDefault(); colEl.classList.add("drag-over"); };
+        colEl.ondragleave = () => colEl.classList.remove("drag-over");
+        colEl.ondrop = e => {
+          e.preventDefault();
+          colEl.classList.remove("drag-over");
+          const taskId = e.dataTransfer.getData("text/plain");
+          moveTask(taskId, col.id);
+        };
+
+        colEl.innerHTML = `
+          <div class="col-header">
+            <span>${col.title}</span>
+            <span class="col-count">${colTasks.length}</span>
+          </div>
+          <div class="col-body"></div>
+        `;
+
+        const body = colEl.querySelector(".col-body");
+        colTasks.forEach(t => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.draggable = true;
+          card.ondragstart = e => e.dataTransfer.setData("text/plain", t.id);
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="card-title">${escapeHtml(t.title)}</div>
+              <span class="badge" data-agent="${escapeHtml(t.agent)}">${escapeHtml(t.agent)}</span>
+            </div>
+            ${t.note ? `<div class="card-note">${escapeHtml(t.note)}</div>` : ""}
+            <div class="card-meta">
+              ${t.files ? `<div><strong>Arquivos:</strong> ${escapeHtml(t.files)}</div>` : ""}
+              ${t.criteria ? `<div><strong>Aceite:</strong> ${escapeHtml(t.criteria)}</div>` : ""}
+            </div>
+            <div class="card-actions">
+              <button onclick="copyPrompt('${t.id}')">Copiar Prompt</button>
+              <button onclick="openModal('${t.id}')">Editar</button>
+              <button class="danger" onclick="deleteTask('${t.id}')">Excluir</button>
+            </div>
+          `;
+          body.appendChild(card);
+        });
+
+        board.appendChild(colEl);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("agentFilter").addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

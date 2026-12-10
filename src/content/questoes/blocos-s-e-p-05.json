@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "blocos-s-e-p",
+  "enunciado": "No diborano, \\ce{B2H6}, cada B tem 3 elétrons de valência e cada H tem 1. Quatro dos seis H são terminais (dois em cada B), cada um numa ligação B–H comum de dois centros e dois elétrons. Os outros dois H fazem a ponte B–H–B. Quantos elétrons restam para as duas pontes, e quantos há em cada ponte?",
+  "alternativas": [
+    {
+      "texto": "4 elétrons no total, 2 em cada ponte: ligações de três centros e dois elétrons.",
+      "correta": true,
+      "porque": "12 elétrons de valência menos 8 nas quatro ligações terminais deixam 4 para as duas pontes. Cada ponte B–H–B liga três átomos com apenas 2 elétrons (3c-2e)."
+    },
+    {
+      "texto": "8 elétrons no total, 4 em cada ponte.",
+      "correta": false,
+      "porque": "Os 8 elétrons são os das quatro ligações terminais B–H. Contá-los de novo nas pontes ignora que cada elétron só pode ser contado uma vez."
+    },
+    {
+      "texto": "6 elétrons no total, 3 em cada ponte, porque a ponte liga três átomos.",
+      "correta": false,
+      "porque": "Confunde 'três centros' com 'três elétrons'. O número de elétrons vem da contagem de valência (12 − 8 = 4), não do número de átomos na ponte."
+    },
+    {
+      "texto": "12 elétrons: tratar as seis ligações B–H como comuns de dois elétrons, sem nenhuma ponte especial.",
+      "correta": false,
+      "porque": "Usaria todos os 12 elétrons só nas seis ligações B–H (6 × 2), mas aí os dois H centrais ficariam ligados a um só B e nada manteria os dois B unidos pelas pontes. A ligação 3c-2e explica a ponte com menos elétrons."
+    }
+  ],
+  "dicas": [
+    "Conte o total de elétrons de valência: 2 átomos de B com 3 cada, mais 6 átomos de H com 1 cada.",
+    "Cada uma das quatro ligações B–H terminais é uma ligação comum, de dois centros e dois elétrons. Quantos elétrons elas gastam?",
+    "Subtraia: o que sobra do total é o que as duas pontes dividem. Divida igualmente pelas pontes."
+  ],
+  "resolucao": "Elétrons de valência: 2 × 3 + 6 × 1 = 12. As quatro ligações terminais B–H usam 4 × 2 = 8. Sobram 12 − 8 = 4 para as duas pontes, ou seja, 2 elétrons em cada ponte B–H–B. Cada ponte é uma ligação de três centros e dois elétrons (3c-2e): dois elétrons mantêm três átomos juntos. Por isso o B, com 3 elétrons de valência, completa seus vizinhos sem precisar de mais elétrons. Erro comum: contar os elétrons terminais duas vezes ou pensar que 'três centros' pede três elétrons.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 261 (diborano e ligação 3c-2e; Figs. 8.11–8.14, p. 262–263)",
+    "dados": "12 elétrons de valência, 8 nas ligações terminais, 4 nas duas pontes (src/data/blocos-s-e-p-a.json, boranos.B2H6)"
+  },
+  "revisao": "ia"
+}

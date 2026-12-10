@@ -1,0 +1,1192 @@
+{
+ "_leia": "Dados do módulo 9 (Compostos de coordenação e isomeria). Miessler 5ª ed. (pt-BR), cap. 9: página IMPRESSA = página do PDF − 15. IUPAC Brief guide (2015): página impressa = 1038 + página do PDF. O Red Book completo NÃO está no acervo: regra sem página = [PENDENTE_FONTE]. As coordenadas das geometrias são IDEALIZADAS (geometria, não dado de fonte; a tela avisa). As contagens de isômeros (Tabela 9.6) foram conferidas por força bruta (grupo de rotações do octaedro, 24 operações): todas batem. Mapa de fontes: docs/fontes/coordenacao-e-isomeria.md. Estado de revisão: 'ia'.",
+ "convencoes": {
+  "paginas": "Miessler: página impressa = PDF − 15. IUPAC: impressa = 1038 + página do PDF.",
+  "idealizada": "Coordenadas de tetraedro, octaedro etc. são geometria ideal (sítios sobre a esfera unitária), não medida de cristal; os livros mostram distorções (ex.: CuCl4 2−, p. 333).",
+  "delta_lambda": "Lateralidade pelo Miessler (p. 321): olhar um anel quelato 'atrás' e girar o anel da face da frente até a posição real; sentido anti-horário = lambda (Λ), horário = delta (Δ). O texto do PDF traz 'D' e 'L' (OCR/edição); Δ e Λ são os mesmos símbolos.",
+  "contagem": "'estereoisômeros' = total contando enantiômeros; 'pares_enantiomeros' = número de pares quirais (Miessler Tabela 9.6, p. 319).",
+  "nome_de_nh3": "Miessler pt-BR escreve 'amino' (e elide a vogal: 'tetramino'); IUPAC 2005 escreve 'ammine' sem elisão ('tetraammine'). Ver `divergencias`.",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 a 340; IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1042–1043 e 1048",
+  "revisao": "ia"
+ },
+ "geometrias": [
+  {
+   "nc": 2,
+   "nome": "linear",
+   "arranjo": "dois ligantes opostos (180°)",
+   "angulos_ideais": [
+    "180°"
+   ],
+   "grupo_de_ponto_idealizado": "D∞h",
+   "exemplos": [
+    "[Ag(NH₃)₂]⁺",
+    "[CuCl₂]⁻",
+    "Hg(CN)₂",
+    "[Au(CN)₂]⁻"
+   ],
+   "observacao": "Típica de d¹⁰ (Ag⁺); o livro nota que a maioria dos complexos bicoordenados caracterizados hoje é NÃO linear (p. 332).",
+   "coordenadas_idealizadas": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 330 e 332",
+   "revisao": "ia"
+  },
+  {
+   "nc": 3,
+   "nome": "trigonal plana",
+   "arranjo": "três ligantes num plano a 120°",
+   "angulos_ideais": [
+    "120°"
+   ],
+   "grupo_de_ponto_idealizado": "D3h",
+   "exemplos": [
+    "[Au(PPh₃)₃]⁺",
+    "[Cu(SPPh₃)₃]⁺",
+    "Fe{N(SiMe₃)₂}₃"
+   ],
+   "observacao": "Todos os metais da 1ª série de transição formam complexos tricoordenados quase trigonais planos (p. 332). NC 1 é raro e só citado (p. 330).",
+   "coordenadas_idealizadas": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     -0.5,
+     0.866025,
+     0
+    ],
+    [
+     -0.5,
+     -0.866025,
+     0
+    ]
+   ],
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 330 e 332",
+   "revisao": "ia"
+  },
+  {
+   "nc": 4,
+   "nome": "tetraédrica",
+   "arranjo": "quatro ligantes nos vértices alternados de um cubo",
+   "angulos_ideais": [
+    "109,5°"
+   ],
+   "grupo_de_ponto_idealizado": "Td",
+   "exemplos": [
+    "MnO₄⁻",
+    "CrO₄²⁻",
+    "TiCl₄",
+    "Ni(CO)₄",
+    "[Cu(py)₄]⁺",
+    "CoCl₄²⁻",
+    "NiCl₄²⁻"
+   ],
+   "observacao": "Comum em d⁰, d¹⁰ e alguns d⁵, d⁷, d⁸. Cu(II) distorce por Jahn–Teller: em Cs₂[CuCl₄] dois ângulos Cl–Cu–Cl perto de 102° e dois perto de 125° (p. 333). Ângulo ideal 109,5°: Miessler p. 53.",
+   "coordenadas_idealizadas": [
+    [
+     0.5773502691896257,
+     0.5773502691896257,
+     0.5773502691896257
+    ],
+    [
+     0.5773502691896257,
+     -0.5773502691896257,
+     -0.5773502691896257
+    ],
+    [
+     -0.5773502691896257,
+     0.5773502691896257,
+     -0.5773502691896257
+    ],
+    [
+     -0.5773502691896257,
+     -0.5773502691896257,
+     0.5773502691896257
+    ]
+   ],
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 333; ângulo 53",
+   "revisao": "ia"
+  },
+  {
+   "nc": 4,
+   "nome": "quadrada plana",
+   "arranjo": "quatro ligantes num plano a 90°",
+   "angulos_ideais": [
+    "90°"
+   ],
+   "grupo_de_ponto_idealizado": "D4h",
+   "exemplos": [
+    "[PtCl₄]²⁻",
+    "[Ni(CN)₄]²⁻",
+    "cis-[PtCl₂(NH₃)₂] (cisplatina)",
+    "[RhCl(PPh₃)₃]",
+    "[AgF₄]⁻"
+   ],
+   "observacao": "Comum em íons d⁸ (Ni(II), Pd(II), Pt(II), Rh(I)); a diferença de energia para o tetraedro é pequena em Ni(II) e Cu(II) (p. 333).",
+   "coordenadas_idealizadas": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 333–334",
+   "revisao": "ia"
+  },
+  {
+   "nc": 5,
+   "nome": "bipirâmide trigonal",
+   "arranjo": "3 ligantes equatoriais (120°) e 2 axiais (90° do plano)",
+   "angulos_ideais": [
+    "90°",
+    "120°"
+   ],
+   "grupo_de_ponto_idealizado": "D3h",
+   "exemplos": [
+    "Fe(CO)₅ (sólido)",
+    "PF₅ (sólido)"
+   ],
+   "observacao": "Energia quase igual à da pirâmide quadrada; Fe(CO)₅ e PF₅ são fluxionais (RMN mostra um só sinal) (p. 334).",
+   "coordenadas_idealizadas": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     -0.5,
+     0.866025,
+     0
+    ],
+    [
+     -0.5,
+     -0.866025,
+     0
+    ]
+   ],
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 334",
+   "revisao": "ia"
+  },
+  {
+   "nc": 5,
+   "nome": "pirâmide quadrada",
+   "arranjo": "4 ligantes na base quadrada e 1 apical",
+   "angulos_ideais": [
+    "90°"
+   ],
+   "grupo_de_ponto_idealizado": "C4v",
+   "exemplos": [
+    "VO(acac)₂ (O duplo no ápice)",
+    "[Cu(NH₃)₅]²⁺ (em NH₃ líquida)"
+   ],
+   "observacao": "O pentágono plano é raríssimo: só [XeF₅]⁻ e [IF₅]²⁻ (grupo principal) (p. 334). Idealização com metal no plano da base (ângulo ápice–base de 90°).",
+   "coordenadas_idealizadas": [
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ]
+   ],
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 334",
+   "revisao": "ia"
+  },
+  {
+   "nc": 6,
+   "nome": "octaédrica",
+   "arranjo": "seis ligantes sobre os eixos ±x, ±y, ±z",
+   "angulos_ideais": [
+    "90°",
+    "180°"
+   ],
+   "grupo_de_ponto_idealizado": "Oh",
+   "exemplos": [
+    "[Co(en)₃]³⁺",
+    "[Co(NO₂)₆]³⁻",
+    "[Co(NH₃)₆]³⁺"
+   ],
+   "observacao": "É o número de coordenação mais comum (p. 335). Distorções tetragonais (alongada/comprimida), prisma trigonal e antiprisma trigonal também ocorrem; CrF₂ tem 4 ligações Cr–F de 200 pm e 2 de 243 pm (p. 335).",
+   "coordenadas_idealizadas": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 335–336",
+   "revisao": "ia"
+  },
+  {
+   "nc": 6,
+   "nome": "prisma trigonal",
+   "arranjo": "duas faces triangulares eclipsadas",
+   "angulos_ideais": [
+    "[PENDENTE_FONTE]"
+   ],
+   "grupo_de_ponto_idealizado": "D3h",
+   "exemplos": [
+    "Re[S₂C₂(C₆H₅)₂]₃ (1º prisma trigonal por raios X, 1966)"
+   ],
+   "observacao": "O livro compara com o antiprisma trigonal (faces escalonadas de 60°), mas não dá ângulos numéricos.",
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 335–336",
+   "revisao": "ia"
+  },
+  {
+   "nc": 7,
+   "nome": "só citada: bipirâmide pentagonal, prisma trigonal encapuzado, octaedro encapuzado",
+   "arranjo": "três estruturas possíveis",
+   "angulos_ideais": [
+    "[PENDENTE_FONTE]"
+   ],
+   "exemplos": [
+    "IF₇",
+    "[UO₂F₅]³⁻",
+    "[NbOF₆]³⁻ (bipirâmide pentagonal)",
+    "[NiF₇]²⁻, [NbF₇]²⁻ (prisma trigonal encapuzado)",
+    "[W(CO)₄Br₃]⁻ (octaedro encapuzado)"
+   ],
+   "observacao": "Só citada (contrato).",
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 336",
+   "revisao": "ia"
+  },
+  {
+   "nc": 8,
+   "nome": "só citada: antiprisma quadrado e dodecaedro",
+   "arranjo": "o cubo só ocorre em redes iônicas (CsCl), não em espécies moleculares",
+   "angulos_ideais": [
+    "[PENDENTE_FONTE]"
+   ],
+   "exemplos": [
+    "[Yb(NH₃)₈]³⁺ (antiprisma quadrado)",
+    "Na₇Zr₆F₃₁ (unidades ZrF₈)",
+    "Zr(acac)₂(NO₃)₂ (dodecaedro)"
+   ],
+   "observacao": "Só citada (contrato).",
+   "idealizada": true,
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 337–338",
+   "revisao": "ia"
+  }
+ ],
+ "geometrias_nota": "Ângulos ideais e coordenadas são geometria idealizada. O Miessler p. 330 afirma que a estrutura real resulta de vários fatores (RPECV, ocupação d, efeitos estéricos, empacotamento do cristal).",
+ "ligantes": [
+  {
+   "id": "H2O",
+   "nome": "água",
+   "formula": "H₂O",
+   "carga": 0,
+   "dentição": 1,
+   "atomo_doador": "O",
+   "nome_como_ligante": "aqua",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2) e 314 (regra 5)",
+   "revisao": "ia"
+  },
+  {
+   "id": "NH3",
+   "nome": "amônia",
+   "formula": "NH₃",
+   "carga": 0,
+   "dentição": 1,
+   "atomo_doador": "N",
+   "nome_como_ligante": "amino (livro) / ammine (IUPAC 2005)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2) e 314 (regra 5)",
+   "nome_iupac_2005": "ammine",
+   "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1042",
+   "revisao": "ia"
+  },
+  {
+   "id": "Cl",
+   "nome": "cloreto",
+   "formula": "Cl⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "Cl",
+   "nome_como_ligante": "cloro (livro) / chlorido (IUPAC 2005)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "nome_iupac_2005": "chlorido",
+   "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043",
+   "revisao": "ia"
+  },
+  {
+   "id": "Br",
+   "nome": "brometo",
+   "formula": "Br⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "Br",
+   "nome_como_ligante": "bromo",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "revisao": "ia"
+  },
+  {
+   "id": "CN",
+   "nome": "cianeto",
+   "formula": "CN⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "C",
+   "nome_como_ligante": "ciano",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "revisao": "ia"
+  },
+  {
+   "id": "OH",
+   "nome": "hidróxido",
+   "formula": "OH⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "O",
+   "nome_como_ligante": "hidroxo",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "revisao": "ia"
+  },
+  {
+   "id": "CO",
+   "nome": "monóxido de carbono",
+   "formula": "CO",
+   "carga": 0,
+   "dentição": 1,
+   "atomo_doador": "C",
+   "nome_como_ligante": "carbonila",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "revisao": "ia"
+  },
+  {
+   "id": "NO+",
+   "nome": "cátion nitrosônio (nitrosila)",
+   "formula": "NO⁺",
+   "carga": 1,
+   "dentição": 1,
+   "atomo_doador": "N",
+   "nome_como_ligante": "nitrosila",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "revisao": "ia"
+  },
+  {
+   "id": "py",
+   "nome": "piridina",
+   "formula": "C₅H₅N",
+   "carga": 0,
+   "dentição": 1,
+   "atomo_doador": "N",
+   "nome_como_ligante": "piridina (abrev. py)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 312 (Tab. 9.2 cont.)",
+   "revisao": "ia"
+  },
+  {
+   "id": "NO2-N",
+   "nome": "nitrito ligado por N",
+   "formula": "NO₂⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "N",
+   "nome_como_ligante": "nitrito-N (nitro); IUPAC: nitrito-κN",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "ambidentado": true,
+   "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043",
+   "revisao": "ia"
+  },
+  {
+   "id": "NO2-O",
+   "nome": "nitrito ligado por O",
+   "formula": "ONO⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "O",
+   "nome_como_ligante": "nitrito-O; IUPAC: nitrito-κO",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "ambidentado": true,
+   "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043",
+   "revisao": "ia"
+  },
+  {
+   "id": "SCN-S",
+   "nome": "tiocianato ligado por S",
+   "formula": "SCN⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "S",
+   "nome_como_ligante": "tiocianato-S; IUPAC: tiocianato-κS",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "ambidentado": true,
+   "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043",
+   "revisao": "ia"
+  },
+  {
+   "id": "NCS-N",
+   "nome": "tiocianato ligado por N (isotiocianato)",
+   "formula": "NCS⁻",
+   "carga": -1,
+   "dentição": 1,
+   "atomo_doador": "N",
+   "nome_como_ligante": "tiocianato-N; IUPAC: tiocianato-κN",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+   "ambidentado": true,
+   "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043",
+   "revisao": "ia"
+  },
+  {
+   "id": "en",
+   "nome": "etilenodiamina (etano-1,2-diamina)",
+   "formula": "NH₂CH₂CH₂NH₂",
+   "carga": 0,
+   "dentição": 2,
+   "atomo_doador": "N,N",
+   "nome_como_ligante": "etilenodiamina (abrev. en)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 312 (Tab. 9.3)",
+   "revisao": "ia"
+  },
+  {
+   "id": "dien",
+   "nome": "dietilenotriamina",
+   "formula": "NH₂CH₂CH₂NHCH₂CH₂NH₂",
+   "carga": 0,
+   "dentição": 3,
+   "atomo_doador": "N,N,N",
+   "nome_como_ligante": "dietilenotriamina (abrev. dien)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 312 (Tab. 9.3)",
+   "revisao": "ia"
+  },
+  {
+   "id": "trien",
+   "nome": "trietilenotetramina",
+   "formula": "NH₂CH₂CH₂NHCH₂CH₂NHCH₂CH₂NH₂",
+   "carga": 0,
+   "dentição": 4,
+   "atomo_doador": "N,N,N,N",
+   "nome_como_ligante": "trietilenotetramina (abrev. trien)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 312 (Tab. 9.3)",
+   "revisao": "ia"
+  },
+  {
+   "id": "EDTA",
+   "nome": "etilenodiaminotetra-acetato",
+   "formula": "(⁻OOCCH₂)₂NCH₂CH₂N(CH₂COO⁻)₂",
+   "carga": -4,
+   "dentição": 6,
+   "atomo_doador": "N,N,O,O,O,O",
+   "nome_como_ligante": "etilenodiaminotetra-acetato (EDTA)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 312 (Tab. 9.3 e texto: forma cinco anéis)",
+   "carga_nota": "4 grupos carboxilato; carga −4 contada da fórmula do livro (conferir na imagem da p. 312)",
+   "revisao": "ia"
+  },
+  {
+   "id": "acac",
+   "nome": "acetilacetonato (pentano-2,4-dionato)",
+   "formula": "CH₃COCHCOCH₃⁻",
+   "carga": -1,
+   "dentição": 2,
+   "atomo_doador": "O,O",
+   "nome_como_ligante": "acetilacetonato (abrev. acac)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 313 (Tab. 9.4); 'tris(acetilacetonato)ferro(III)' p. 315 (Ex. 9.2a)",
+   "revisao": "ia"
+  },
+  {
+   "id": "bipy",
+   "nome": "2,2'-bipiridina",
+   "formula": "C₁₀H₈N₂",
+   "carga": 0,
+   "dentição": 2,
+   "atomo_doador": "N,N",
+   "nome_como_ligante": "2,2'-bipiridina (abrev. bipi)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 313 (Tab. 9.4); 'tris(2,2'-bipiridina)ferro(II)' p. 314",
+   "revisao": "ia"
+  },
+  {
+   "id": "phen",
+   "nome": "1,10-fenantrolina",
+   "formula": "C₁₂H₈N₂",
+   "carga": 0,
+   "dentição": 2,
+   "atomo_doador": "N,N",
+   "nome_como_ligante": "1,10-fenantrolina (abrev. fen / phen)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 313 (Tab. 9.4)",
+   "revisao": "ia"
+  },
+  {
+   "id": "ox",
+   "nome": "oxalato",
+   "formula": "C₂O₄²⁻",
+   "carga": -2,
+   "dentição": 2,
+   "atomo_doador": "O,O",
+   "nome_como_ligante": "oxalato (abrev. ox)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 313 (Tab. 9.4); [Pt(ox)₂]²⁻ p. 315 (Ex. 9.1c)",
+   "revisao": "ia"
+  }
+ ],
+ "ligantes_nota": "Dentição e fórmulas: Tabelas 9.2–9.4 (p. 311–313). Átomo doador: lido das estruturas desenhadas nas tabelas (o OCR das Tabelas 9.3 e 9.4 está embaralhado: conferir na imagem); a carga do EDTA vem dos quatro grupos -COO⁻ da fórmula. Quelato = ligante com dois ou mais pontos de fixação (p. 312); anéis de 5 ou 6 átomos incluindo o metal são os mais comuns (p. 312).",
+ "nomenclatura": {
+  "regras": [
+   {
+    "n": 1,
+    "regra": "O cátion vem antes do ânion no nome.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314",
+    "exemplos": [
+     {
+      "nome": "cloreto de diaminoprata(I)",
+      "formula": "[Ag(NH₃)₂]Cl"
+     },
+     {
+      "nome": "sulfato de tetraminocobre(II)",
+      "formula": "[Cu(NH₃)₄]SO₄"
+     },
+     {
+      "nome": "cloreto de hexaminocobalto(III)",
+      "formula": "[Co(NH₃)₆]Cl₃"
+     }
+    ],
+    "revisao": "ia"
+   },
+   {
+    "n": 2,
+    "regra": "A esfera de coordenação fica entre colchetes na fórmula; no nome, os ligantes vêm antes do metal.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314",
+    "exemplos": [
+     {
+      "nome": "sulfato de tetraminocobre(II)",
+      "formula": "[Cu(NH₃)₄]SO₄"
+     },
+     {
+      "nome": "cloreto de hexaminocobalto(III)",
+      "formula": "[Co(NH₃)₆]Cl₃"
+     }
+    ],
+    "revisao": "ia"
+   },
+   {
+    "n": 3,
+    "regra": "O número de ligantes de cada tipo vai em prefixos: di, tri, tetra, penta, hexa… Se o nome do ligante já tem prefixo ou é complicado, usa-se parênteses e bis, tris, tetraquis, pentaquis, hexaquis…",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314 (tabela de prefixos e regra 3)",
+    "exemplos": [
+     {
+      "nome": "diclorobis(etilenodiamina)cobalto(III)",
+      "formula": "[Co(NH₂CH₂CH₂NH₂)₂Cl₂]⁺"
+     },
+     {
+      "nome": "tris(2,2'-bipiridina)ferro(II)",
+      "formula": "[Fe(C₁₀H₈N₂)₃]²⁺"
+     }
+    ],
+    "prefixos_simples": {
+     "2": "di",
+     "3": "tri",
+     "4": "tetra",
+     "5": "penta",
+     "6": "hexa",
+     "7": "hepta",
+     "8": "octa",
+     "9": "nona",
+     "10": "deca"
+    },
+    "prefixos_compostos": {
+     "2": "bis",
+     "3": "tris",
+     "4": "tetraquis",
+     "5": "pentaquis",
+     "6": "hexaquis",
+     "7": "heptaquis",
+     "8": "octaquis",
+     "9": "nonaquis",
+     "10": "decaquis"
+    },
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1042 (di/tri/tetra × bis/tris/tetrakis; sem elisão de vogais, ex.: tetraaqua)",
+    "revisao": "ia"
+   },
+   {
+    "n": 4,
+    "regra": "Os ligantes aparecem em ordem alfabética pelo nome do ligante, NÃO pelo prefixo (di, tri… não contam).",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314",
+    "exemplos": [
+     {
+      "nome": "tetraminodiclorocobalto(III)",
+      "formula": "[Co(NH₃)₄Cl₂]⁺",
+      "nota": "amino (a) vem antes de cloro (c), apesar de 'di' e 'tetra'"
+     },
+     {
+      "nome": "aminobromoclorometilaminoplatina(II)",
+      "formula": "Pt(NH₃)BrCl(CH₃NH₂)"
+     }
+    ],
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043 (ordem alfabética, sem considerar a carga do ligante; o prefixo não muda a ordem)",
+    "revisao": "ia"
+   },
+   {
+    "n": 5,
+    "regra": "Ligantes aniônicos recebem o sufixo -o; ligantes neutros mantêm o nome usual; água = aqua, amônia = amino (livro).",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314",
+    "exemplos": [
+     {
+      "nome": "aminobromoclorometilaminoplatina(II)",
+      "formula": "Pt(NH₃)BrCl(CH₃NH₂)",
+      "nota": "ligantes neutros (amino, metilamino) sem -o extra; aniônicos com -o"
+     },
+     {
+      "nome": "tetraminodiclorocobalto(III)",
+      "formula": "[Co(NH₃)₄Cl₂]⁺"
+     }
+    ],
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1042–1043: -ide/-ate/-ite viram -ido/-ato/-ito (chlorido, não 'cloro'); NH₃ = ammine",
+    "divergencia": "Livro: 'cloro', 'amino'. IUPAC 2005: 'chlorido', 'ammine'. Ver `divergencias`.",
+    "revisao": "ia"
+   },
+   {
+    "n": 6,
+    "regra": "O estado de oxidação pode vir pelo sistema de Stock (algarismo romano após o metal) ou de Ewing–Bassett (carga da esfera entre parênteses). Se o complexo é aniônico, o nome do metal ganha -ato.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314",
+    "exemplos": [
+     {
+      "nome": "tetraminoplatina(II) ou tetraminoplatina(2+)",
+      "formula": "[Pt(NH₃)₄]²⁺"
+     },
+     {
+      "nome": "tetracloroplatinato(II) ou tetracloroplatina(2−)",
+      "formula": "[PtCl₄]²⁻"
+     },
+     {
+      "nome": "hexacloroplatinato(IV) ou hexacloroplatinato(2−)",
+      "formula": "[PtCl₆]²⁻"
+     }
+    ],
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043 (número de carga ou de oxidação anexado; -ato para ânions)",
+    "revisao": "ia"
+   },
+   {
+    "n": 7,
+    "regra": "cis- e trans- indicam posições adjacentes e opostas.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314",
+    "exemplos": [
+     {
+      "nome": "cis- e trans-diaminodicloroplatina(II)",
+      "formula": "[PtCl₂(NH₃)₂]"
+     },
+     {
+      "nome": "cis- e trans-tetra-aminodiclorocobalto(III)",
+      "formula": "[CoCl₂(NH₃)₄]⁺"
+     }
+    ],
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1048 (cis/trans, fac/mer; símbolos de poliedro OC-6, SP-4, T-4, SPY-5, TBPY-5)",
+    "revisao": "ia"
+   },
+   {
+    "n": 8,
+    "regra": "Ligantes em ponte entre dois metais levam o prefixo μ.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314",
+    "exemplos": [
+     {
+      "nome": "μ-amido-μ-hidroxobis(tetraminocobalto)(4+)",
+      "formula": "[(NH₃)₄Co(OH)(NH₂)Co(NH₃)₄]⁴⁺"
+     }
+    ],
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1044 (seção 2.5, μ)",
+    "nota": "Fora do escopo do ConstrutorDeNomes (só mononucleares).",
+    "revisao": "ia"
+   },
+   {
+    "n": 9,
+    "regra": "Em complexos aniônicos, alguns metais usam o radical latino do símbolo: ferro → ferrato, prata → argentato, ouro → aurato, chumbo → plumbato, estanho → estanato.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 315",
+    "exemplos": [
+     {
+      "nome": "tetracloroferrato(III) ou tetracloroferrato(1−)",
+      "formula": "[FeCl₄]⁻"
+     },
+     {
+      "nome": "dicianoaurato(I) ou dicianoaurato(1−)",
+      "formula": "[Au(CN)₂]⁻",
+      "nota": "o OCR traz 'dicianourato'; o radical da tabela é 'aurato'"
+     }
+    ],
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043 (ferrate, cuprate, argentate, stannate, aurate, plumbate)",
+    "nota": "O livro cita ferro, prata, ouro, chumbo e estanho; o IUPAC acrescenta cuprato (cobre).",
+    "revisao": "ia"
+   },
+   {
+    "n": 10,
+    "regra": "Ligante ambidentado: indicar o átomo ligado. Livro: nitrito-N/nitrito-O, tiocianato-S/-N. IUPAC: termos κ (nitrito-κN, nitrito-κO, tiocianato-κS, -κN).",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2)",
+    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043 (seção 2.4)",
+    "exemplos": [
+     {
+      "nome": "pentaamina(nitrito-κN)cobalto(2+) [IUPAC: pentaammine(nitrito-κN)cobalt(2+)]",
+      "formula": "[Co(NH₃)₅(NO₂)]²⁺"
+     },
+     {
+      "nome": "pentaamina(nitrito-κO)cobalto(2+)",
+      "formula": "[Co(NH₃)₅(ONO)]²⁺"
+     }
+    ],
+    "revisao": "ia"
+   },
+   {
+    "n": 11,
+    "regra": "Ordem do nome completo de um sal: cátion, depois ânion (compostos de coordenação: ligantes em ordem alfabética, depois metal com estado de oxidação). Posição do estado de oxidação em nomes com 'de': ver `divergencias`.",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314 e 315 (Ex. 9.2c)",
+    "exemplos": [
+     {
+      "nome": "diaminotetrabromocobaltato(III) de potássio",
+      "formula": "K[Co(NH₃)₂Br₄]",
+      "nota": "enunciado do Exercício 9.2c (p. 315)"
+     }
+    ],
+    "revisao": "ia"
+   }
+  ],
+  "regras_sem_fonte_local": [
+   {
+    "regra": "Parênteses/colchetes encaixados e abreviações dentro do nome (ordem () , [()] , {[()]}) ",
+    "fonte": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043 (nesting order)"
+   },
+   {
+    "regra": "Ordem de citação em fórmulas (metal primeiro, ligantes por ordem alfabética do símbolo) e regras do Red Book para casos raros (ligantes em ponte complexos, organometálicos η)",
+    "fonte": "[PENDENTE_FONTE] (Red Book completo ausente; artigo IUPAC só em seção 2.7, p. 1046, não lida em detalhe)"
+   }
+  ],
+  "nota": "Os exemplos do livro foram copiados como NOMES (fatos) e aqui reescritos em lista; o enunciado das regras está em palavras próprias."
+ },
+ "isomeria": {
+  "arvore": {
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 316",
+   "descricao": "Fluxograma da Figura 9.7: mesmas ligações entre os mesmos átomos? Não → isômeros estruturais (constitucionais): hidrato, ionização, coordenação, ligação. Sim → estereoisômeros: cada um idêntico à imagem especular? Sim → diastereômeros (isômeros geométricos; podem ter isômeros conformacionais). Não → enantiômeros (isômeros ópticos, quirais)."
+  },
+  "tipos": [
+   {
+    "id": "cis-trans",
+    "nome": "geométrica cis/trans",
+    "categoria": "estereoisomeria",
+    "exemplos": [
+     {
+      "complexo": "[PtCl₂(NH₃)₂]",
+      "nota": "cis = cisplatina, antitumoral"
+     },
+     {
+      "complexo": "[CoCl₂(NH₃)₄]⁺"
+     },
+     {
+      "complexo": "[Co(en)₂Cl₂]⁺",
+      "nota": "Werner: trans verde, cis violeta"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314–316 e 309",
+    "revisao": "ia"
+   },
+   {
+    "id": "fac-mer",
+    "nome": "facial/meridional",
+    "categoria": "estereoisomeria",
+    "exemplos": [
+     {
+      "complexo": "[Co(NH₃)₃Cl₃]"
+     },
+     {
+      "complexo": "[Co(dien)₂]³⁺"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 317 (Fig. 9.9)",
+    "regra": "Complexos ML₃L'₃: fac = três ligantes iguais numa face triangular; mer = os três num plano que divide a molécula.",
+    "revisao": "ia"
+   },
+   {
+    "id": "optica",
+    "nome": "óptica (enantiômeros) Δ/Λ",
+    "categoria": "estereoisomeria",
+    "exemplos": [
+     {
+      "complexo": "[Co(en)₃]³⁺"
+     },
+     {
+      "complexo": "cis-[Co(en)₂Cl₂]⁺",
+      "nota": "Exemplo 9.3: Δ-cis"
+     },
+     {
+      "complexo": "[Co(EDTA)]⁻",
+      "nota": "ΛΔΛ (Fig. 9.16)"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 317 e 320–322",
+    "regra": "Quiral só se não tem eixo impróprio Sₙ (p. 317). Δ/Λ: p. 321.",
+    "revisao": "ia"
+   },
+   {
+    "id": "conformacao-anel",
+    "nome": "conformação do anel quelato (δ/λ)",
+    "categoria": "estereoisomeria",
+    "exemplos": [
+     {
+      "complexo": "[Co(en)₃]³⁺",
+      "nota": "Δ-lel₃ 7,5 kJ/mol mais estável que Δ-ob₃ (livro: 'Dlll' e 'Dddd')"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 323",
+    "revisao": "ia"
+   },
+   {
+    "id": "hidrato",
+    "nome": "hidrato (solvato)",
+    "categoria": "estrutural",
+    "exemplos": [
+     {
+      "complexo": "[Cr(H₂O)₆]Cl₃ (violeta)"
+     },
+     {
+      "complexo": "[CrCl(H₂O)₅]Cl₂·H₂O (verde azulado)"
+     },
+     {
+      "complexo": "[CrCl₂(H₂O)₄]Cl·2H₂O (verde escuro)"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 324–325",
+    "regra": "A água pode ser ligante ou apenas solvato na rede cristalina.",
+    "revisao": "ia"
+   },
+   {
+    "id": "ionizacao",
+    "nome": "ionização",
+    "categoria": "estrutural",
+    "exemplos": [
+     {
+      "complexo": "[Co(NH₃)₅SO₄]NO₃ e [Co(NH₃)₅NO₃]SO₄"
+     },
+     {
+      "complexo": "[Co(NH₃)₄(NO₂)Cl]Cl e [Co(NH₃)₄Cl₂]NO₂"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 325",
+    "regra": "Mesma fórmula, íons diferentes na dissociação.",
+    "revisao": "ia"
+   },
+   {
+    "id": "coordenacao",
+    "nome": "coordenação",
+    "categoria": "estrutural",
+    "exemplos": [
+     {
+      "complexo": "[Co(en)₃][Cr(CN)₆] e [Cr(en)₃][Co(CN)₆]"
+     },
+     {
+      "complexo": "[Pt(NH₃)₄][PtCl₆] e [Pt(NH₃)₄Cl₂][PtCl₄]",
+      "nota": "Pt(II)/Pt(IV)"
+     },
+     {
+      "complexo": "[Pt(NH₃)₄][PtCl₄] (sal verde de Magnus, 1828)",
+      "nota": "o livro diz que, para esta série de Pt(NH₃)₂Cl₂, [Pt(NH₃)₄][PtCl₄] aparentemente não foi relatado, mas os íons são conhecidos"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 325–326",
+    "revisao": "ia"
+   },
+   {
+    "id": "ligacao",
+    "nome": "ligação (ambidentado)",
+    "categoria": "estrutural",
+    "exemplos": [
+     {
+      "complexo": "[Co(NH₃)₅(NO₂)]²⁺ (nitro, amarelo) e [Co(NH₃)₅(ONO)]²⁺ (nitrito, vermelho)",
+      "nota": "Jørgensen e Werner; isomerização intramolecular"
+     },
+     {
+      "complexo": "[Ru(terpy)(tbbpy)(SCN)]⁺ e [...(NCS)]⁺"
+     }
+    ],
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 326–327",
+    "revisao": "ia"
+   }
+  ],
+  "contagens": {
+   "fonte_tabela": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319 (Tabela 9.6)",
+   "conferencia": "Cada linha monodentada e as de quelantes bidentados foram recontadas por força bruta (24 rotações do octaedro; quelato bidentado só em sítios cis): TODAS batem com o livro. M(AA)₃ e M(AA)(BB)cd conferidos também (abaixo).",
+   "itens": [
+    {
+     "formula": "MA6",
+     "estereoisomeros": 1,
+     "pares_enantiomeros": 0,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA5B",
+     "estereoisomeros": 1,
+     "pares_enantiomeros": 0,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA4B2",
+     "estereoisomeros": 2,
+     "pares_enantiomeros": 0,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "nota": "cis e trans",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA3B3",
+     "estereoisomeros": 2,
+     "pares_enantiomeros": 0,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "nota": "fac e mer",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA4BC",
+     "estereoisomeros": 2,
+     "pares_enantiomeros": 0,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA3BCD",
+     "estereoisomeros": 5,
+     "pares_enantiomeros": 1,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA2BCDE",
+     "estereoisomeros": 15,
+     "pares_enantiomeros": 6,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MABCDEF",
+     "estereoisomeros": 30,
+     "pares_enantiomeros": 15,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 318 (texto: 15 diastereoisômeros, cada um com um enantiômero) e 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA2B2C2",
+     "estereoisomeros": 6,
+     "pares_enantiomeros": 1,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319 e 320 (Exemplo 9.1: 4 aquirais + 1 par quiral)",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA2B2CD",
+     "estereoisomeros": 8,
+     "pares_enantiomeros": 2,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "MA3B2C",
+     "estereoisomeros": 3,
+     "pares_enantiomeros": 0,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(AA)(BC)de",
+     "estereoisomeros": 10,
+     "pares_enantiomeros": 5,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(AB)(AB)cd",
+     "estereoisomeros": 11,
+     "pares_enantiomeros": 5,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(AB)(CD)ef",
+     "estereoisomeros": 20,
+     "pares_enantiomeros": 10,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(AB)3",
+     "estereoisomeros": 4,
+     "pares_enantiomeros": 2,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(ABA)cde",
+     "estereoisomeros": 9,
+     "pares_enantiomeros": 3,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(ABC)2",
+     "estereoisomeros": 11,
+     "pares_enantiomeros": 5,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(ABBA)cd",
+     "estereoisomeros": 7,
+     "pares_enantiomeros": 3,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(ABCBA)d",
+     "estereoisomeros": 7,
+     "pares_enantiomeros": 3,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 319",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(AA)(BB)cd",
+     "estereoisomeros": 5,
+     "pares_enantiomeros": 2,
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 320 (Exemplo 9.2: dois pares quirais + 1 aquiral)",
+     "revisao": "ia"
+    },
+    {
+     "formula": "M(AA)3",
+     "estereoisomeros": 2,
+     "pares_enantiomeros": 1,
+     "tipo": "derivada",
+     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 320–321 (Seção 9.3.5: [Co(en)₃]³⁺ é Δ ou Λ)",
+     "nota": "A Tabela 9.6 NÃO traz M(AA)₃ (traz M(AB)₃ = 4). O 2 é lido do texto sobre hélices e conferido por força bruta; o contrato diz 'M(AA)3 = 2'.",
+     "revisao": "ia"
+    }
+   ]
+  },
+  "estrutural_numeros_werner": {
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 308 (Tabela 9.1)",
+   "nota": "Íons previstos pela teoria de Werner: [Co(NH₃)₆]Cl₃ 4; [Co(NH₃)₅Cl]Cl₂ 3; [Co(NH₃)₄Cl₂]Cl 2; [Co(NH₃)₃Cl₃] 0 (colunas do OCR embaralhadas: conferir na imagem).",
+   "revisao": "ia"
+  }
+ },
+ "divergencias": [
+  {
+   "tema": "nome da amônia como ligante",
+   "livro": "amino (Miessler pt-BR, p. 314), com elisão: 'tetramino'",
+   "iupac": "ammine, sem elisão: 'tetraammine' (IUPAC 2015, p. 1042–1043)",
+   "decisao": "[DECISÃO DO GABRIEL]; forma oficial em português do Red Book/SBQ: [PENDENTE_FONTE]"
+  },
+  {
+   "tema": "sufixo de ligantes aniônicos",
+   "livro": "-o: cloro, bromo, ciano (p. 314)",
+   "iupac": "-ido para haletos e óxido: chlorido, bromido (IUPAC 2015, p. 1043)",
+   "decisao": "[DECISÃO DO GABRIEL]"
+  },
+  {
+   "tema": "posição do estado de oxidação em sais com 'de'",
+   "livro": "p. 314, regra 1: 'hexacianoferrato de potássio(III)'; mas Exercício 9.2c (p. 315): 'diaminotetrabromocobaltato(III) de potássio'",
+   "iupac": "o número vai logo após o nome do metal (IUPAC 2015, p. 1043)",
+   "decisao": "usar a forma do Exercício 9.2c (número junto ao metal); o exemplo da regra 1 parece inconsistente (OCR ou tradução)"
+  },
+  {
+   "tema": "elisão de vogais",
+   "livro": "tetramino, tetra-amino (inconsistente)",
+   "iupac": "nenhuma elisão: 'tetraaqua', 'pentaoxide' (IUPAC 2015, p. 1042)",
+   "decisao": "modelo `nomenclatura.ts` sem elisão (IUPAC)"
+  },
+  {
+   "tema": "cuprato",
+   "livro": "lista ferrato, argentato, aurato, plumbato, estanato (p. 315)",
+   "iupac": "acrescenta cuprate (p. 1043)",
+   "decisao": "usar o do IUPAC, citando"
+  }
+ ],
+ "conceitos_pagina": {
+  "número de coordenação": "330",
+  "ligante / quelato / dentição": "312",
+  "ligante ambidentado": "326",
+  "esfera de coordenação": "314",
+  "isomeria de ionização": "325",
+  "isomeria de hidrato": "324–325",
+  "isomeria de coordenação": "325–326",
+  "isomeria de ligação": "326–327",
+  "isomeria geométrica (cis/trans)": "314 e 316",
+  "fac/mer": "317",
+  "enantiômero / quiralidade": "316–317",
+  "Δ/Λ": "321",
+  "Werner": "307–309"
+ }
+}

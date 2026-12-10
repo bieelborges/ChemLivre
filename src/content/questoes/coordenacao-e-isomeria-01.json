@@ -1,0 +1,68 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Monte o nome do íon complexo \\ce{[Co(NH3)5Cl]^2+} (cada ligante \\ce{NH3} e \\ce{Cl-}; use os nomes de ligante do Miessler, sem elisão de vogais). Arraste cada peça para a sua posição, da esquerda para a direita, no nome final.",
+  "itens": [
+    {
+      "id": "penta",
+      "texto": "penta"
+    },
+    {
+      "id": "amino",
+      "texto": "amino"
+    },
+    {
+      "id": "cloro",
+      "texto": "cloro"
+    },
+    {
+      "id": "cobalto",
+      "texto": "cobalto"
+    },
+    {
+      "id": "iii",
+      "texto": "(III)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "p1",
+      "texto": "1ª peça: prefixo do ligante que vem primeiro"
+    },
+    {
+      "id": "p2",
+      "texto": "2ª peça: o ligante que vem primeiro (ordem alfabética)"
+    },
+    {
+      "id": "p3",
+      "texto": "3ª peça: o outro ligante"
+    },
+    {
+      "id": "p4",
+      "texto": "4ª peça: o metal"
+    },
+    {
+      "id": "p5",
+      "texto": "5ª peça: estado de oxidação, colado ao metal"
+    }
+  ],
+  "resposta": {
+    "penta": "p1",
+    "amino": "p2",
+    "cloro": "p3",
+    "cobalto": "p4",
+    "iii": "p5"
+  },
+  "dicas": [
+    "Os ligantes vêm antes do metal e em ordem alfabética pelo nome do ligante; o prefixo (di, tri, penta...) não conta nessa ordem.",
+    "Escreva os nomes: \\ce{NH3} = amino, \\ce{Cl-} = cloro. Qual começa com letra anterior no alfabeto? Há cinco aminos e um só cloro.",
+    "Para o estado de oxidação: a carga do complexo é +2, \\ce{NH3} é neutro e \\ce{Cl-} vale −1. Então x + 0 + (−1) = +2."
+  ],
+  "resolucao": "Ordem alfabética: amino (a) antes de cloro (c); o prefixo penta fica colado ao amino e não entra na comparação. Estado de oxidação do cobalto: x + 5(0) + (−1) = +2, logo x = +3, escrito (III) junto ao nome do metal. Nome: pentaaminoclorocobalto(III). Erro comum: ordenar pelo prefixo (colocar cloro antes por 'penta' vir depois de 'mono') ou escrever o estado de oxidação como a carga do complexo (2+) sem converter. Nota: o Miessler usa 'amino' e 'cloro'; a IUPAC 2015 usa 'ammine' e 'chlorido' (divergência registrada no módulo).",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314–315 (regras de nomenclatura 1–9, Ex. 9.2); IUPAC Brief guide (Hartshorn et al., Pure Appl. Chem. 2015, 87, 1039), p. 1042–1043 (divergência amino/ammine, cloro/chlorido)",
+    "dados": "nomes de ligante, cargas e regras: src/data/coordenacao.json (ligantes NH3 e Cl; nomenclatura.regras 3, 4, 5 e 6)"
+  },
+  "modulo": "coordenacao-e-isomeria",
+  "revisao": "ia"
+}

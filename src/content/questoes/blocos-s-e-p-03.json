@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "blocos-s-e-p",
+  "enunciado": "Em um período, a primeira energia de ionização costuma subir da esquerda para a direita, mas há exceções. O boro (Z = 5) tem 801 kJ/mol e o berílio (Z = 4), seu vizinho à esquerda, tem 899 kJ/mol. Qual explicação é a coerente com essa inversão?",
+  "alternativas": [
+    {
+      "texto": "O elétron mais externo do B está em um orbital 2p, de energia mais alta que o 2s do Be, e por isso sai com menos energia.",
+      "correta": true,
+      "porque": "É a explicação do livro: no B o elétron removido é 2p, um subnível de energia maior que o 2s do Be, então a energia de ionização do B é menor (801 < 899 kJ/mol), mesmo com um próton a mais."
+    },
+    {
+      "texto": "O B tem mais prótons que o Be, então atrai o elétron mais externo com mais força e a energia deveria ser maior; o dado está errado.",
+      "correta": false,
+      "porque": "Erro comum: olhar só a carga nuclear. A carga cresce, mas o elétron que sai muda de subnível (de 2s para 2p), o que pesa mais aqui. O dado é o da tabela do livro, não um erro."
+    },
+    {
+      "texto": "O Be é um metal e o B é não metal, e não metais perdem elétrons mais facilmente que metais.",
+      "correta": false,
+      "porque": "A afirmação é falsa: não metais tendem a ter energias de ionização altas, não baixas. O livro não usa o caráter metálico para explicar esta inversão."
+    },
+    {
+      "texto": "O B é do 2º período e o Be também, então as duas energias deveriam ser iguais; a diferença vem de erro experimental.",
+      "correta": false,
+      "porque": "Estar no mesmo período não torna as energias iguais. A diferença (98 kJ/mol) é real e tem origem na configuração eletrônica."
+    }
+  ],
+  "dicas": [
+    "Escreva as configurações de valência: Be é 2s² e B é 2s² 2p¹. Qual deles tem o elétron mais externo num subnível diferente?",
+    "Compare a energia de um orbital 2s com a de um 2p no mesmo átomo: qual dos dois está mais alto?",
+    "Se o elétron a ser removido está num subnível de energia mais alta, a energia necessária para tirá-lo é maior ou menor?"
+  ],
+  "resolucao": "Be: 2s² (899 kJ/mol). B: 2s² 2p¹ (801 kJ/mol). O elétron que sai do B é o 2p, que tem energia maior que o 2s e fica menos preso ao átomo, então a ionização exige menos energia, apesar da carga nuclear maior. Não é uma \"anomalia do 2º período\" (essa expressão, no livro, é para o elemento do 2º período que difere do resto do seu grupo): é uma exceção da tendência ao longo do período, e o mesmo acontece com Al < Mg e Ga < Ca (Miessler, p. 248). Erro comum: usar só 'mais prótons, mais difícil'. A tendência geral vale em média, mas a configuração eletrônica pode inverter vizinhos.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 248 (explicação para B < Be e os três elementos do grupo 13 abaixo do grupo 2 anterior); valores na p. 259 (Tabela 8.4) e p. 261 (Tabela 8.5)",
+    "dados": "1ª EI: B 801 e Be 899 kJ/mol, em src/data/blocos-s-e-p-a.json (elementos; excecoes_da_ei_no_periodo)"
+  },
+  "revisao": "ia"
+}

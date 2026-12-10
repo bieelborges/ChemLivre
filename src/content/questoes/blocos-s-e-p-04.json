@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "blocos-s-e-p",
+  "enunciado": "Um colega diz que o lítio se parece mais com o magnésio (diagonal) do que com o sódio (mesmo grupo) em certas propriedades. Dados: raios de cristal, NC 6, Li⁺ 90 pm, Mg²⁺ 86 pm e Na⁺ 116 pm. Qual afirmação do livro sustenta a ideia de relação diagonal entre Li e Mg?",
+  "alternativas": [
+    {
+      "texto": "\\ce{LiF} e \\ce{MgF2} têm solubilidade anormalmente baixa, ligada aos tamanhos pequenos dos íons (90 e 86 pm), que dão energias de rede altas.",
+      "correta": true,
+      "porque": "É o exemplo do livro para o par Li–Mg: tamanhos parecidos e pequenos. A relação diagonal vem de tamanho e estrutura eletrônica semelhantes."
+    },
+    {
+      "texto": "O Li é mais parecido com o Mg porque os dois estão no grupo 2 da tabela periódica.",
+      "correta": false,
+      "porque": "O lítio é do grupo 1 e o magnésio é do grupo 2. O par é diagonal justamente porque eles NÃO estão no mesmo grupo."
+    },
+    {
+      "texto": "A relação diagonal exige eletronegatividades iguais; como Li (0,912) e Mg (1,293), na escala de Allen, diferem, não há relação.",
+      "correta": false,
+      "porque": "O livro cita eletronegatividades semelhantes ao longo das diagonais, não iguais, e explica os paralelos também por tamanhos e estruturas eletrônicas parecidos. Para Li–Mg, o exemplo do livro é o tamanho dos íons (p. 249)."
+    },
+    {
+      "texto": "O \\ce{LiF} é muito solúvel como os fluoretos de Na e K, então o Li se parece com o Na.",
+      "correta": false,
+      "porque": "É o oposto do que o livro diz: LiF tem solubilidade anormalmente baixa, ou seja, foge do comportamento dos outros alcalinos, e se parece com o \\ce{MgF2}."
+    }
+  ],
+  "dicas": [
+    "Relação diagonal: elementos de grupos vizinhos, um período abaixo e um grupo à direita, que lembram um ao outro em algumas propriedades.",
+    "O livro explica a semelhança com dois fatores: tamanho e estrutura eletrônica. Compare os raios fornecidos: 90, 86 e 116 pm.",
+    "Procure a alternativa que usa uma propriedade dos compostos (solubilidade de fluoretos) e o argumento do tamanho, sem trocar o grupo de nenhum elemento."
+  ],
+  "resolucao": "Li⁺ (90 pm) e Mg²⁺ (86 pm) são pequenos e de tamanho parecido; o Na⁺ (116 pm) é maior. Segundo o livro, é essa semelhança de tamanho que sustenta a relação diagonal. O exemplo citado é a solubilidade anormalmente baixa de LiF e \\ce{MgF2}, consequência da alta energia de rede de íons pequenos. Armadilhas comuns: achar que 'diagonal' significa mesmo grupo, ou exigir eletronegatividade idêntica (o livro fala em eletronegatividades semelhantes nas diagonais, não iguais; Li 0,912 e Mg 1,293 na escala de Allen). Os outros pares diagonais do livro são Be–Al e B–Si.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 249 (relações diagonais); raios p. 39 (Tabela 2.9); eletronegatividade de Allen p. 255 e 259 (Tabelas 8.3 e 8.4)",
+    "dados": "raios de cristal NC 6: Li⁺ 90, Na⁺ 116, Mg²⁺ 86 pm; Allen Li 0,912 e Mg 1,293 (src/data/blocos-s-e-p-a.json, relacoes_diagonais e elementos)"
+  },
+  "revisao": "ia"
+}

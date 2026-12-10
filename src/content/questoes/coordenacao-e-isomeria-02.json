@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um complexo octaédrico \\ce{MA2B2C2} tem os ligantes iguais em pares (A, B e C monodentados). Seguindo o método de Bailar, quantos estereoisômeros distintos existem, contando cada enantiômero separadamente?",
+  "alternativas": [
+    {
+      "texto": "6 estereoisômeros: 4 aquirais e 1 par de enantiômeros.",
+      "correta": true,
+      "porque": "Conta-se 4 isômeros sem quiralidade mais 1 par quiral, que são 2 estruturas (a imagem no espelho não se sobrepõe): 4 + 2 = 6 (Tabela 9.6; Ex. 9.1)."
+    },
+    {
+      "texto": "5 estereoisômeros.",
+      "correta": false,
+      "porque": "Erro comum: contar 5 'arranjos' do método de Bailar e esquecer que o arranjo quiral tem um enantiômero próprio, que é outro estereoisômero."
+    },
+    {
+      "texto": "4 estereoisômeros.",
+      "correta": false,
+      "porque": "Conta só os isômeros aquirais e ignora por completo o par quiral."
+    },
+    {
+      "texto": "8 estereoisômeros.",
+      "correta": false,
+      "porque": "8 é o valor de \\ce{MA2B2CD}, outra fórmula da Tabela 9.6. Trocar um ligante por outro muda a contagem; para \\ce{MA2B2C2} o resultado é 6."
+    }
+  ],
+  "dicas": [
+    "Fixe um par de ligantes trans (por exemplo, os dois A) e veja de quantos modos distintos distribuir B e C nas 4 posições restantes, sem repetir arranjos equivalentes por rotação.",
+    "Para cada arranjo, procure um plano ou centro de simetria. Se existe, ele é aquiral; se não, a imagem no espelho é outro isômero.",
+    "Some: isômeros aquirais + 2 por cada par quiral. O livro conta 4 aquirais e 1 par."
+  ],
+  "resolucao": "Pelo método de Bailar, o Ex. 9.1 do Miessler chega a 5 arranjos geométricos: 4 deles têm plano de simetria e 1 é quiral. A quiral aparece como par de enantiômeros, isto é, duas estruturas não sobreponíveis. O total de estereoisômeros é 4 + 2 = 6, com 1 par enantiomérico (Tabela 9.6). O erro típico é parar em 5, por contar diastereômeros e esquecer o espelho do arranjo quiral.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 318–320 (método de Bailar), Tabela 9.6 (p. 319) e Ex. 9.1 (p. 320)",
+    "dados": "contagens (MA2B2C2 = 6 estereoisômeros, 1 par enantiomérico; MA2B2CD = 8): src/data/coordenacao.json, isomeria.contagens"
+  },
+  "modulo": "coordenacao-e-isomeria",
+  "revisao": "ia"
+}

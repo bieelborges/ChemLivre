@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O íon \\ce{[Co(en)3]^3+} tem três ligantes bidentados idênticos (en = etilenodiamina) e forma uma hélice de três anéis, de sentido horário (Δ) ou anti-horário (Λ). Qual é a relação entre os isômeros Δ e Λ?",
+  "alternativas": [
+    {
+      "texto": "São enantiômeros: imagens especulares que não se sobrepõem por nenhuma rotação.",
+      "correta": true,
+      "porque": "A hélice de três anéis não tem eixo impróprio Sₙ, logo é quiral. Δ e Λ são as duas mãos da hélice e formam o único par, total de 2 estereoisômeros para \\ce{M(AA)3}."
+    },
+    {
+      "texto": "São o mesmo composto, pois uma rotação do octaedro leva Δ em Λ.",
+      "correta": false,
+      "porque": "Girar o octaedro mantém o sentido da hélice, como girar um parafuso de rosca direita não o transforma em esquerda. Só a reflexão inverte."
+    },
+    {
+      "texto": "São diastereômeros: um tem os anéis em cis e o outro em trans.",
+      "correta": false,
+      "porque": "Em \\ce{M(AA)3} os três anéis ocupam posições cis obrigatoriamente, pois cada bidentado liga posições adjacentes. A diferença é só o sentido da hélice."
+    },
+    {
+      "texto": "Há 4 estereoisômeros, pois cada um dos três anéis pode ser Δ ou Λ de forma independente.",
+      "correta": false,
+      "porque": "Os anéis não escolhem o sentido sozinhos: a hélice do conjunto é uma só e dá apenas dois arranjos, Δ e Λ."
+    }
+  ],
+  "dicas": [
+    "Pergunte primeiro se o complexo tem alguma operação de simetria imprópria (plano, centro ou Sₙ). Sem ela, a imagem no espelho é outra molécula.",
+    "Compare com um parafuso: de rosca direita ou esquerda. Girar o parafuso muda a sobreposição com o espelho?",
+    "Quantos arranjos de três bidentados idênticos cabem num octaedro, respeitando que cada anel liga posições cis?"
+  ],
+  "resolucao": "Em \\ce{M(AA)3} cada anel liga dois sítios cis e os três juntos formam uma hélice. Sem eixo impróprio, o complexo é quiral, e as duas hélices (Δ, horária; Λ, anti-horária) são enantiômeros: duas estruturas, nenhuma rotação leva uma à outra. A contagem '2' para M(AA)₃ não está na Tabela 9.6: foi deduzida do texto das p. 320–321. Erro comum: tratar 'forma diferente' como 'sobreponível por rotação' ou inventar combinações independentes de sentido para cada anel.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 317 e 320–321 (quiralidade, convenção Δ/Λ); M(AA)3 = 2 estereoisômeros é DEDUZIDO do texto das p. 320–321 (não consta na Tabela 9.6, p. 319)",
+    "dados": "convenção Δ/Λ e contagem derivada de M(AA)3: src/data/coordenacao.json (convencoes.delta_lambda; isomeria.contagens, item marcado como derivada)"
+  },
+  "modulo": "coordenacao-e-isomeria",
+  "revisao": "ia"
+}

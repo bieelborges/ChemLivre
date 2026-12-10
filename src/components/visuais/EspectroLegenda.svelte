@@ -38,7 +38,7 @@
     </div>
     <div class="marcas" aria-hidden="true">
       {#each limites as v, k}
-        <span style={`left: ${(k / faixas.length) * 100}%`}>{formatar(v, casas)}</span>
+        <span class:impar={k % 2 === 1 && k !== limites.length - 1} style={`left: ${(k / faixas.length) * 100}%`}>{formatar(v, casas)}</span>
       {/each}
     </div>
     <span class="unidade" aria-hidden="true">{unidade}</span>
@@ -79,6 +79,12 @@
     top: 0;
     transform: translateX(-50%);
     white-space: nowrap;
+  }
+  /* Celular: com muitas faixas os números se encostam; mostra um limite sim, outro não (as pontas ficam sempre). */
+  @media (max-width: 640px) {
+    .marcas span.impar {
+      visibility: hidden;
+    }
   }
   .unidade {
     grid-area: unidade;
