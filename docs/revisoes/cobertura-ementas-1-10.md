@@ -69,3 +69,12 @@ As práticas de síntese de complexos de Co(III) com isomeria de ligação (nitr
 | C | 6 | Tópicos avançados de estado sólido em "Para ir além" | pequeno |
 
 **Custo estimado** se tudo for aprovado: os itens A ≈ 1 módulo do tamanho do módulo 5 (um agente de construção por item, um revisor no fim); os itens B podem ser feitos pelo Claude principal, sem agentes.
+
+## Reforços B aplicados (10/12/2026, aprovados pelo Gabriel; texto em janelas "Entenda melhor", sem componente novo)
+- **Módulo 5:** dureza muda com o estado de oxidação (Fe³⁺/Co³⁺ duros × Fe²⁺/Co²⁺ fronteira; Cu²⁺ × Cu⁺; EO ≥ 4 duros, EO 0 moles; Tab. 6.15 e Ex. 6.4, p. 202; Fig. 6.14, p. 200) e a ponte "da regra ao complexo" (módulos 9 e 12).
+- **Módulo 4:** HOMO/LUMO e ácido–base: 3σ do CO no carbono (p. 136–137) e o HOMO da NH₃ como o par doado (p. 154).
+- **Módulo 8a:** obtenção dos alcalinos por Davy (eletrólise, p. 255); éteres coroa e criptandos, seletividade por tamanho (p. 256–257, Fig. 8.7); haletos de boro monoméricos, ácidos de Lewis, BX₄⁻ (p. 264–265). Alumínio trivalente e aqua-íons: sem texto no Miessler; segue fora.
+- **Módulo 9:** atividade óptica, efeito Cotton e atribuição da configuração absoluta (p. 328–329) + conceito `atividade-optica` no glossário. A conformação δ/λ já estava na janela de quiralidade (p. 323).
+- **Módulo 10:** fatores de Δo: carga do metal (Tab. 10.6, p. 365; Co²⁺ × Co³⁺ aqua, Fig. 10.26, p. 380), séries 4d/5d (p. 365), d⁵ menor que d⁴/d⁶ (p. 365).
+- **Módulo 6:** dopagem tipo n (P em Si) e tipo p (Al em Si) com a Fig. 7.16 (p. 230). **Não estequiometria** continua `[PENDENTE_FONTE]`: nem o Miessler nem o CRC local a definem.
+Testes 998/998 e build (28 páginas) passam. Para o Gabriel revisar: as páginas citadas acima (conferência por IA contra o texto indexado; página impressa = PDF − 15).
