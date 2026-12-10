@@ -50,12 +50,15 @@ químico (política de 27/11/2026: ver "Revisão e transparência").
    comparar Supabase, Giscus, fórum externo antes; termos e LGPD; chamada oficial e envio de dados reais de experimentos
 Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel administrativo.
 
-## Estado atual (27/11/2026)
+## Estado atual (09/12/2026)
 - **Fases 0–4 concluídas.** Fase 1 (esqueleto, Lighthouse 100×4), Fase 2 (módulo VSEPR, `estado: disponivel` após revisão),
   Fase 3 (bancada [Co(acac)₃] + UV-Vis em `/laboratorio/co-acac3`), Fase 4 (`/equipamentos`: espectrofotômetro por dentro; figura gerada por
-  `ferramentas/gerar-espectrofotometro.mjs`, kit MIT em `ferramentas/anatomia-kit/`, texto em `src/data/equipamentos/`). **Próxima: Fase 5**
-  (demais módulos); antes dela, a tarefa pequena de revisão em público (ver abaixo).
-- Verificação padrão antes de qualquer commit: `npm run testar` (Vitest, 36 testes) e `npm run build` (25 páginas) sem erro,
+  `ferramentas/gerar-espectrofotometro.mjs`, kit MIT em `ferramentas/anatomia-kit/`, texto em `src/data/equipamentos/`). **Fase 5 em andamento, onda A (módulos 1, 3 e 4) refeita no formato "visual primeiro" em 09/12/2026**, ainda sem commit e à espera da conferência do Gabriel:
+  `estado` segue `em-breve` nos três (revisões independentes em `docs/revisoes/*-visual.md`: nenhum pode ir como `disponivel` antes da conferência).
+  Infraestrutura: `Cena`, `Legenda`, `EntendaMelhor`, `Termo`, `CartaoItem` (popover colado ao item, para figuras Svelte), `EspectroLegenda`, `FormulaViva`, `GraficoSVG`,
+  `DistribuicaoRadial`, `DiagramaCaixas`, `conceitos.json` (54 conceitos), `/conceitos`, `visual-integridade`. Agentes: 11 (`curador-de-conceitos`, `curador-de-figuras`, `extrator-de-textos`).
+  **Módulo 5 (ácidos e bases) construído em 09/12/2026** num fluxo enxuto (um módulo por vez, agentes em Sonnet, um revisor): contrato `docs/contratos/acidos-e-bases.md`, revisão `docs/revisoes/acidos-e-bases-visual.md`; `estado: em-breve` até a conferência do Gabriel (677 testes, 28 páginas). **Próximo:** decisões do Gabriel (ver `DIARIO.md`), depois módulo 6 e seguintes, um de cada vez.
+- Verificação padrão antes de qualquer commit: `npm run testar` (Vitest, 593 testes) e `npm run build` (28 páginas) sem erro,
   e `git status` para conferir que nada de `referencias/` entra.
 - Pendências de revisão do Gabriel ficam no fim de cada entrada do `DIARIO.md` ("Para o Gabriel revisar"); ele revisa
   por amostragem (constantes, mecanismos, enunciados). O `revisado: true` dos arquivos de dados segue sendo só dele
@@ -84,11 +87,15 @@ Até lá, tudo fica no nível de partida e o site diz isso com discrição:
 
 ## Fase 5 — equipe de agentes (decisão de 28/11/2026)
 O trabalho repetitivo de cada módulo é dividido por **tipo de tarefa** entre agentes especialistas (`.claude/agents/`), em paralelo quando
-não há dependência. O Claude principal é o coordenador (plano, contrato, build, commit). **Leia `docs/AGENTES.md`** (papéis, dono de arquivos,
+não há dependência. O Claude principal é o coordenador (plano, contrato, build, commit). **Leia `docs/AGENTES.md`** (agora com `curador-de-conceitos`, dono de `conceitos.json`, e `curador-de-figuras`, que planeja a origem de cada figura em `docs/figuras/<modulo>.md`) (papéis, dono de arquivos,
 ordem, ondas de 3 módulos) e **`docs/MODELO_DE_MODULO.md`** (o que o VSEPR e as Fases 3–4 ensinaram, para replicar). Ondas: A (1, 3, 4),
 B (5, 6, 7), C (8, 9, 10), D (11, 12, 13), E (14, 15, 16). Contratos em `docs/contratos/`, mapas de fontes em `docs/fontes/`,
 revisões independentes em `docs/revisoes/`. **Inspirações por âncora** (recursos que já existem, com licença e "lacuna") em
 `src/data/inspiracoes.json`, mostradas em `/creditos`. Livros escaneados: `ferramentas/ocr-pdf.js` (Mac).
+
+**Regras de UX/UI das figuras** (revisão do Gabriel, 09/12/2026): `docs/UX_VISUAL.md` (legenda à direita, sem poluição, controles fixos, tabelas largas, fluxograma de verdade). Agentes leem antes de construir.
+
+**Colaboração com outros modelos de IA** (09/12/2026, para economizar tokens): ver `docs/COLABORACAO_EXTERNA.md` (divisão de tarefas, privacidade, fluxo) e `docs/briefings/`. Só o Claude Code integra, confere fonte e comita.
 
 ## Módulos "visual primeiro" (decisão de 28/11/2026)
 A prioridade do site é a **comunicação visual**. Cada módulo é uma sequência de **cenas** (um conceito = uma figura ou recurso interativo, legenda ≤ ~50 palavras),
@@ -137,6 +144,11 @@ animações com a skill `manim`; sem imagem gerada por IA quando houver alternat
 5. **A lupa molecular fica presa ao objeto que amplia** (cubeta), na própria cena.
 6. **Experimentos têm modos:** tutorial, sozinho (estrelas), livre e demonstração; a demonstração completa é testada
    (R² > 0,99, erro < 5%).
+7. **Informação de um item (elemento, conceito) abre num cartão/popover colado ao item**, como o `Termo` do glossário (Esc e clique fora fecham).
+   Nada de painel fixo grande ocupando a página, nem de janela flutuante arrastável para fichas (rejeitado em 09/12/2026).
+8. **Tabelas e mapas de valores:** os critérios (tamanho, cor, valor) **se combinam**; o tamanho dos cartões varia **muito** (20% a 100% da casa; a tabela pode
+   ficar deformada, como a "tabela periódica da abundância"); a cor usa **toda** a faixa (até 100% da cor da área, com texto invertido) e a legenda é um **espectro
+   contínuo com os valores** nos limites, não uma lista de faixas.
 - **A "mesa de cálculo" (cadeia de fórmulas arrastáveis) foi criada e depois removida** (commits a00abb7 → 0f2ca2c):
   a síntese passou a ser metodologia passo a passo (Bauer & Drinkard) e o preparo dos padrões voltou ao controle deslizante.
   Não recriar sem o Gabriel pedir; a lição é validar a interação cedo, em protótipo pequeno, antes de construir ao redor dela.
@@ -224,6 +236,7 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 - Escrever o conteúdo com palavras próprias; **não publicar** PDFs, trechos longos, figuras ou tabelas copiadas.
   Artigos podem ser citados e linkados.
 - Trabalhos de colegas só com autorização e crédito.
+- **Materiais da UdQ** (curso Universidade da Química, gratuitos na internet; 09/12/2026): citar curso e autoria (`inventario.csv`, "referência citável"; `/creditos`). Gratuito não é licença: imagens só com licença aberta ou autorização escrita (rascunho do pedido em `docs/FONTES.md`).
 - `biblioteca-imagens/` (imagens de terceiros) fica fora do Git, **exceto `selecionadas/`**: as 81 imagens escolhidas pelo
   Gabriel para uso livre no site (conferido em 18/11/2026: 34 CC0, 33 CC BY 3.0 Servier, 7 CC BY 4.0, 7 MIT), com
   `CREDITOS-selecionadas.csv` e os textos das licenças. Grupo 3 (Servier) = só referência para redesenhar.

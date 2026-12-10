@@ -38,6 +38,7 @@
     {
       "id": "H2", "formula": "H₂", "eletrons_de_valencia": 2, "mistura_sp": false,
       "ordem_dos_om": ["σ1s", "σ*1s"],
+      "estado_fundamental_crc": "1Σg+ (singleto)",
       "ordem_de_ligacao_livro": 1, "magnetismo_livro": null, "magnetismo_derivado": "dia",
       "comprimento_de_ligacao_pm": 74.144, "comprimento_de_ligacao_miessler_pm": 74.1,
       "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-82 (r_e = 0,74144 Å); Miessler, 5ª ed., Tabela 5.1, p. 130",
@@ -75,6 +76,7 @@
     {
       "id": "Li2", "formula": "Li₂", "eletrons_de_valencia": 2, "mistura_sp": true,
       "ordem_dos_om": ["σ2s", "σ*2s", "π2p", "σ2p", "π*2p", "σ*2p"],
+      "estado_fundamental_crc": "1Σg+ (singleto)",
       "ordem_de_ligacao_livro": 1, "magnetismo_livro": "dia",
       "comprimento_de_ligacao_pm": 267.29, "comprimento_de_ligacao_miessler_pm": null,
       "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-83 (r_e = 2,6729 Å). Não está na Tabela 5.1 do Miessler.",
@@ -155,7 +157,7 @@
       "comprimento_de_ligacao_pm": 141.19, "comprimento_de_ligacao_miessler_pm": 141.2,
       "estado_fundamental_crc": "1Σg+ (singleto)",
       "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-82 (r_e = 1,41193 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (141,2 pm)",
-      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 1; 0 desemparelhados) e p. 128 (diamagnético, ligação simples; a diferença 2s–2p de 21,5 eV elimina a mistura s–p)",
+      "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 1; 0 desemparelhados) e p. 128 (diamagnético, ligação simples; a diferença 2s–2p de 21,5 eV é grande demais: a interação s–p diminui e não basta para empurrar o σ2p acima dos π2p, de modo que a ordem “normal” volta)",
       "revisao": "ia"
     },
     {
@@ -197,6 +199,7 @@
       "heteronuclear": true,
       "ordem_dos_om": ["σ(2s do F, quase não ligante)", "σ", "π (2px, 2py do F, não ligantes)", "σ*"],
       "ordem_dos_om_nota": "Exemplo 5.3: o 2s do F está mais de 26 eV abaixo do 1s do H (quase sem interação); o 2pz do F (−18,65 eV) combina com o 1s do H (−13,61 eV) em σ e σ*; 2px e 2py do F ficam não ligantes. Sem notação g/u.",
+      "estado_fundamental_crc": "1Σ+ (singleto)",
       "ordem_de_ligacao_livro": 1, "magnetismo_livro": null, "magnetismo_derivado": "dia",
       "comprimento_de_ligacao_pm": 91.681, "comprimento_de_ligacao_miessler_pm": null,
       "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-82 (r_e = 0,91681 Å). HF não consta da Tabela 5.1 do Miessler.",
@@ -236,7 +239,7 @@
         "geometria": "bipirâmide trigonal", "angulo_ideal_graus": [90, 120],
         "nome_no_livro": "dsp³",
         "exemplos": ["PCl₅ (geometria, Fig. 3.8, p. 52)", "PF₅ (Exercício 5.11, p. 162: o livro pede ao leitor para determinar o híbrido, sem dar a resposta)"],
-        "aviso_de_rigor": "O Miessler representa 5 e 6 orbitais como dsp³ e d²sp³ (Fig. 5.34, p. 161), com orbitais d. Regra do projeto: NÃO explicar a 'expansão do octeto' por orbitais d; a hipervalência se explica por VSEPR e pela TOM (ligação de 3 centros e 4 elétrons). Usar este item só como rótulo de geometria, com a ressalva.",
+        "aviso_de_rigor": "O Miessler representa 5 e 6 orbitais como dsp³ e d²sp³ (Fig. 5.34, p. 161), com orbitais d. Regra do projeto: NÃO explicar a 'expansão do octeto' por orbitais d; a hipervalência tem outros modelos em discussão (por exemplo, ligação de 3 centros e 4 elétrons) e, para PCl₅ e SF₆, ainda falta fonte conferida [PENDENTE_FONTE]; a geometria é descrita pelo VSEPR. Usar este item só como rótulo de geometria, com a ressalva.",
         "fonte": "Miessler, 5ª ed., Fig. 5.34, p. 161; ângulos: Fig. 3.8, p. 52 (PCl₅, 90° e 120°)",
         "revisao": "ia"
       },

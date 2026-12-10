@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "enunciado": "No aduto \\ce{H3N-BF3}, formado a partir de \\ce{NH3} e \\ce{BF3}, qual descrição está correta?",
+  "alternativas": [
+    {
+      "texto": "\\ce{NH3} é a base de Lewis (doa um par de elétrons) e \\ce{BF3} é o ácido de Lewis (aceita o par); não há troca de próton.",
+      "correta": true,
+      "porque": "O par isolado do N (HOMO da base) forma uma ligação covalente coordenada com o orbital vazio do B (LUMO do ácido). É uma reação ácido-base de Lewis sem transferência de H⁺."
+    },
+    {
+      "texto": "\\ce{BF3} é um ácido de Brønsted porque doa \\ce{F-} ao \\ce{NH3}.",
+      "correta": false,
+      "porque": "Brønsted descreve transferência de próton, e aqui nenhum H⁺ muda de lugar. O BF₃ atua por ter um orbital vazio, não por doar F⁻."
+    },
+    {
+      "texto": "\\ce{NH3} é o ácido de Lewis, pois tem hidrogênios que podem ser doados.",
+      "correta": false,
+      "porque": "Ser ácido de Lewis é aceitar par de elétrons. Os H não participam da ligação formada: o NH₃ doa o par do nitrogênio."
+    },
+    {
+      "texto": "Não há reação ácido-base, pois nenhum dos dois reagentes tem H⁺ para trocar.",
+      "correta": false,
+      "porque": "Esse é o erro de tratar 'ácido-base' como sinônimo de Brønsted. A definição de Lewis é mais ampla e inclui adutos sem próton."
+    }
+  ],
+  "dicas": [
+    "Desenhe as estruturas de Lewis: qual átomo tem um par isolado e qual tem um orbital vazio?",
+    "Ácido de Lewis aceita par de elétrons; base de Lewis doa.",
+    "Algum próton foi transferido na formação do aduto?"
+  ],
+  "resolucao": "O N do NH₃ tem um par isolado; o B do BF₃ tem só seis elétrons e um orbital p vazio. O par do N é compartilhado com o B (ligação covalente coordenada) e forma o aduto H₃N–BF₃. Nenhum H⁺ muda de lugar, então é uma reação ácido-base de Lewis que não é de Brønsted–Lowry.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Química Inorgânica, 5ª ed., p. 182–183 (ácido e base de Lewis, aduto, orbitais de fronteira)"
+  },
+  "modulo": "acidos-e-bases",
+  "revisao": "ia"
+}

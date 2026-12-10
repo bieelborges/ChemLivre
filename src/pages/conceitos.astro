@@ -1,0 +1,86 @@
+---
+// conceitos.astro — índice de todos os conceitos do glossário e de onde cada um aparece (docs/contratos/visual-infra.md, seção 3).
+// Para que serve: quem chega de outro módulo, ou de um buscador, acha aqui a definição curta, a fonte e o módulo onde o
+// conceito é tratado a fundo. A página é gerada de src/data/conceitos.json: para acrescentar um conceito, mexa só no JSON.
+// Leve e sem JavaScript. Cada conceito tem âncora própria (/conceitos/#zef), usada pelo link "Todos os conceitos" dos cartões.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CONCEITOS, linkDoLugar } from '../components/visuais/conceitos';
+
+const modulos = await getCollection('inorganica');
+const nomeDoModulo = (slug: string) => {
+  const m = modulos.find((x) => x.id === slug);
+  if (!m) throw new Error(`src/data/conceitos.json: o módulo "${slug}" não existe em src/content/inorganica/.`);
+  return `Módulo ${m.data.numero}. ${m.data.titulo}`;
+};
+// ordem alfabética do português (Á junto do A, Ç junto do C)
+const conceitos = CONCEITOS.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+---
+
+<BaseLayout titulo="Conceitos" descricao="Índice dos conceitos do Chem Livre: definição curta, fonte e os módulos onde cada um aparece.">
+  <article class="container texto-corrido">
+    <h1>Conceitos</h1>
+    <p>
+      Cada conceito tem uma definição curta, escrita com palavras próprias, a fonte com página e o módulo onde é tratado a fundo.
+      As mesmas definições abrem quando você toca numa palavra sublinhada nos módulos.
+    </p>
+
+    <ol class="lista">
+      {
+        conceitos.map((c) => (
+          <li id={c.id} class="cartao">
+            <h2>{c.nome}</h2>
+            <p>{c.definicao}</p>
+            <p class="legenda">Fonte: {c.fonte}</p>
+            <p class="legenda">
+              Tratado em: <a href={linkDoLugar({ modulo: c.modulo_principal, cena: c.cena })}>{nomeDoModulo(c.modulo_principal)}</a>
+            </p>
+            {c.tambem_em.length > 0 && (
+              <p class="legenda">
+                Também aparece em:{' '}
+                {c.tambem_em.map((l, i) => (
+                  <>
+                    {i > 0 && ' · '}
+                    <a href={linkDoLugar(l)}>{nomeDoModulo(l.modulo)}</a>
+                  </>
+                ))}
+              </p>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </article>
+</BaseLayout>
+
+<style>
+  .texto-corrido {
+    display: grid;
+    gap: var(--espaco-3);
+    max-width: calc(var(--largura-leitura) + var(--espaco-6) * 2);
+    padding-block: var(--espaco-5);
+  }
+  .lista {
+    display: grid;
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lista li {
+    display: grid;
+    gap: var(--espaco-2);
+    scroll-margin-top: var(--espaco-5);
+  }
+  .lista li:target {
+    border-color: var(--destaque);
+  }
+  .lista h2 {
+    margin: 0;
+    font-size: var(--tamanho-h3);
+    line-height: var(--linha-h3);
+  }
+  .lista p {
+    margin: 0;
+  }
+</style>

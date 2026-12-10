@@ -1,3 +1,19 @@
+<script module lang="ts">
+  /** O que o DiagramaOM avisa pela prop aoAtualizar (contagem do que está montado agora). */
+  export interface EstadoDoDiagrama {
+    especie: string;
+    ligantes: number;
+    antiligantes: number;
+    naoLigantes: number;
+    ordem: number;
+    desemparelhados: number;
+    completo: boolean;
+    /** ids dos níveis de cada tipo (para realçar) */
+    idsLigantes: string[];
+    idsAntiligantes: string[];
+  }
+</script>
+
 <script lang="ts">
   // ============================================================
   // DiagramaOM.svelte — recurso ÂNCORA do módulo 4 (TLV e TOM).
@@ -11,8 +27,20 @@
   //  - guiado: o recurso destaca a próxima vaga e diz a regra.
   // Alternador da mistura s–p: troca π2p e σ2p (Miessler, Fig. 5.7, p. 126).
   // Nenhuma regra química é escrita aqui: a tela só lê o modelo.
+  //
+  // Ajustes "visual primeiro" (09/12/2026):
+  //  - o RÓTULO de cada nível abre um cartão colado ao nível (CartaoItem): tipo, forma em corte, fonte;
+  //  - contadores de ordem de ligação e de desemparelhados sempre à vista (contam o que o aluno montou);
+  //  - HOMO e LUMO marcados quando o diagrama fica completo;
+  //  - a tecla M troca a mistura s–p (quando a espécie tem o alternador) e os níveis deslizam;
+  //  - outras figuras da página podem pedir uma espécie (src/lib/tom-selecao.svelte.ts).
   // ============================================================
   import DiagramaEnergia from '../DiagramaEnergia.svelte';
+  import CartaoItem from '../visuais/CartaoItem.svelte';
+  import CorteOrbital from './CorteOrbital.svelte';
+  import ReguaContribuicao from './ReguaContribuicao.svelte';
+  import { infoDoNivel, homoLumo, contribuicao } from '../../lib/tom-figuras';
+  import { selecaoTOM } from '../../lib/tom-selecao.svelte';
   import {
     ESPECIES,
     especie as buscarEspecie,
@@ -38,8 +66,28 @@
     /** mistura s–p inicial (padrão: a do livro para a espécie) */
     mistura?: boolean;
     descricao: string;
+    /** só estas espécies nos botões (ids do JSON); sem a prop, todas */
+    especies?: string[];
+    /** ids de níveis em realce (ex.: a fórmula da ordem de ligação apontando os ligantes) */
+    realce?: string[] | null;
+    /** título visível do cartão */
+    titulo?: string;
+    /** atende aos pedidos "levar ao diagrama" de outras figuras (padrão: sim; ponha false nas cópias da página) */
+    recebePedidos?: boolean;
+    /** avisa, a cada mudança, a contagem do que está montado (para uma fórmula viva ou um selo ao lado) */
+    aoAtualizar?: (estado: EstadoDoDiagrama) => void;
   }
-  let { especie = 'O2', modo: modoInicial = 'livre', mistura: misturaInicial, descricao }: Props = $props();
+  let {
+    especie = 'O2',
+    modo: modoInicial = 'livre',
+    mistura: misturaInicial,
+    descricao,
+    especies,
+    realce = null,
+    titulo = 'Diagrama de orbitais moleculares',
+    recebePedidos = true,
+    aoAtualizar,
+  }: Props = $props();
 
   const uid = $props.id(); // ids únicos, se a página tiver mais de um diagrama
   // ---------- estado ----------
@@ -98,19 +146,83 @@
     { nome: 'Heteronucleares', ids: ['CO', 'NO', 'HF'] },
   ];
   const formula = (x: string) => ESPECIES.find((e) => e.id === x)?.formula ?? x;
+  const gruposVisiveis = $derived(
+    especies ? grupos.map((g) => ({ ...g, ids: g.ids.filter((x) => especies.includes(x)) })).filter((g) => g.ids.length) : grupos,
+  );
+
+  // ---------- pedidos de outras figuras (ex.: "levar ao diagrama" da grade de diatômicas) ----------
+  let ultimoPedido = 0;
+  $effect(() => {
+    const p = selecaoTOM.pedido;
+    const pedida = selecaoTOM.especie;
+    if (recebePedidos && p !== ultimoPedido && pedida && ESPECIES.some((e) => e.id === pedida)) {
+      ultimoPedido = p;
+      trocarEspecie(pedida);
+    }
+  });
+
+  // avisa quem está ao lado (ex.: a cena da ordem de ligação) a cada mudança
+  $effect(() => {
+    aoAtualizar?.({
+      especie: id,
+      ligantes: contagem.ligantes,
+      antiligantes: contagem.antiligantes,
+      naoLigantes: contagem.naoLigantes,
+      ordem: contagem.ordem,
+      desemparelhados: mag.desemparelhados,
+      completo: conf.completo,
+      idsLigantes: oms.filter((n) => n.tipo === 'ligante').map((n) => n.id),
+      idsAntiligantes: oms.filter((n) => n.tipo === 'antiligante').map((n) => n.id),
+    });
+  });
+
+  // ---------- contadores ao vivo (do que o aluno montou) e HOMO/LUMO (só com o diagrama completo) ----------
+  const hl = $derived(conf.completo ? homoLumo(oms, ocupacao) : { homo: null, lumo: null });
+  const marcas = $derived({
+    ...(hl.homo ? { [hl.homo]: 'HOMO' } : {}),
+    ...(hl.lumo ? { [hl.lumo]: 'LUMO' } : {}),
+  } as Record<string, string>);
+
+  // ---------- cartão colado ao nível ----------
+  let cartao: CartaoItem | undefined = $state();
+  let nivelAberto = $state<string | null>(null);
+  const nivelDoCartao = $derived(oms.find((n) => n.id === nivelAberto) ?? null);
+  const infoCartao = $derived(nivelDoCartao ? infoDoNivel(nivelDoCartao) : null);
+  const contribCartao = $derived(nivelDoCartao && esp.heteronuclear ? contribuicao(esp.id, nivelDoCartao.id) : null);
+  const eletronsNoCartao = $derived(nivelDoCartao ? (ocupacao[nivelDoCartao.id] ?? []).flat().filter((v) => v !== 0).length : 0);
+  function abrirNivel(nivel: string, el: HTMLElement) {
+    nivelAberto = nivel;
+    cartao?.abrir(el);
+  }
+
+  // tecla M: troca a mistura s–p (só quando o foco está dentro do diagrama e a espécie tem o alternador)
+  function teclaGeral(e: KeyboardEvent) {
+    if ((e.key === 'm' || e.key === 'M') && alternavel && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      mistura = !(mistura ?? esp.mistura_sp);
+      e.preventDefault();
+    }
+  }
 </script>
 
 <!-- a descricao (vinda do MDX) vai para o leitor de tela; não fica visível porque o aluno troca de espécie -->
-<section class="diagrama-om cartao" aria-labelledby={`${uid}-titulo`} aria-describedby={`${uid}-descricao`}>
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<section
+  class="diagrama-om cartao"
+  data-diagrama-om={recebePedidos ? 'recebe' : 'copia'}
+  tabindex="-1"
+  aria-labelledby={`${uid}-titulo`}
+  aria-describedby={`${uid}-descricao`}
+  onkeydown={teclaGeral}
+>
   <header class="topo">
-    <h3 id={`${uid}-titulo`}>Diagrama de orbitais moleculares</h3>
+    <h3 id={`${uid}-titulo`}>{titulo}</h3>
     <p id={`${uid}-descricao`} class="so-leitor">{descricao}</p>
-    <p class="legenda">Toque nas vagas para pôr os elétrons (vazia → ↑ → ↓ → vazia). Pelo teclado: setas e Espaço.</p>
+    <p class="legenda">Toque nas vagas (vazia, ↑, ↓) ou use setas e Espaço{alternavel ? '; M troca a mistura s–p' : ''}. Toque num nível para ver o que ele é.</p>
   </header>
 
   <!-- escolha da espécie -->
   <div class="escolhas" role="group" aria-label="Escolha a espécie">
-    {#each grupos as g}
+    {#each gruposVisiveis as g}
       <div class="grupo">
         <span class="rotulo">{g.nome}</span>
         <div class="pilulas">
@@ -125,7 +237,7 @@
   <!-- controles: modo e mistura s–p -->
   <div class="controles">
     <div class="grupo" role="group" aria-label="Modo de preenchimento (teste: livre × guiado)">
-      <span class="rotulo">Modo (teste)</span>
+      <span class="rotulo">Modo</span>
       <div class="pilulas">
         <button type="button" class="pilula" aria-pressed={modo === 'livre'} onclick={() => (modo = 'livre')}>Livre</button>
         <button type="button" class="pilula" aria-pressed={modo === 'guiado'} onclick={() => (modo = 'guiado')}>Guiado</button>
@@ -135,24 +247,14 @@
       <div class="grupo">
         <span class="rotulo">Mistura s–p</span>
         <div class="pilulas">
-          <button type="button" class="pilula" aria-pressed={mistura === true} onclick={() => (mistura = true)}>Com mistura (π2p abaixo)</button>
-          <button type="button" class="pilula" aria-pressed={mistura === false} onclick={() => (mistura = false)}>Sem mistura (σ2p abaixo)</button>
+          <button type="button" class="pilula" aria-pressed={mistura === true} onclick={() => (mistura = true)}>π2p abaixo</button>
+          <button type="button" class="pilula" aria-pressed={mistura === false} onclick={() => (mistura = false)}>σ2p abaixo</button>
         </div>
       </div>
     {/if}
   </div>
-  {#if alternavel}
-    <p class="legenda">
-      Ordem do livro para o {esp.formula}: <strong>{esp.mistura_sp ? 'com mistura s–p (π2p abaixo de σ2p)' : 'sem a inversão (σ2p abaixo de π2p)'}</strong>
-      (Miessler, Fig. 5.7, p. 126).
-      {#if id === 'N2'}No N₂ a ordem é considerada controversa (p. 128); o espectro fotoelétrico mostra π2p abaixo de σ2p (p. 132).{/if}
-      {#if !doLivro}<strong>Você trocou a ordem do livro:</strong> monte de novo e veja o que muda.{#if id === 'B2'}{' '}O livro faz exatamente esta pergunta: sem a mistura, o B₂ seria diamagnético (p. 127).{/if}{/if}
-    </p>
-  {:else if esp.heteronuclear}
-    <p class="legenda">
-      Heteronuclear: os orbitais do átomo mais eletronegativo ficam mais baixos, e os OM são numerados por simetria
-      (2σ, 1π, 3σ…; Miessler, p. 134–136).{#if esp.ordem_dos_om_nota}{' '}{paraOAluno(esp.ordem_dos_om_nota)}{/if}
-    </p>
+  {#if alternavel && !doLivro}
+    <p class="legenda"><strong>Ordem trocada:</strong> monte de novo e veja o que muda.{#if id === 'B2'} Sem a mistura, o B₂ seria diamagnético (p. 127).{/if}</p>
   {/if}
 
   <!-- prever antes de ver -->
@@ -168,22 +270,34 @@
     <p class="legenda">Sua previsão: {nomeMag(previsao)}. Monte o diagrama para conferir.</p>
   {/if}
 
-  <p class="contador" aria-live="polite">
-    Elétrons de valência: <strong>{conf.total}</strong> de {conf.esperado}{nomeCarga ? ` (${nomeCarga})` : ''}
-  </p>
+  <!-- contadores sempre à vista: contam o que está no diagrama agora (alimentam a cena da ordem de ligação) -->
+  <dl class="contadores" aria-live="polite">
+    <div>
+      <dt>Elétrons de valência</dt>
+      <dd><strong>{conf.total}</strong> de {conf.esperado}{nomeCarga ? ` (${nomeCarga})` : ''}</dd>
+    </div>
+    <div>
+      <dt>Ordem de ligação</dt>
+      <dd class="mono">½ ({contagem.ligantes} − {contagem.antiligantes}) = <strong>{virgula(contagem.ordem)}</strong></dd>
+    </div>
+    <div>
+      <dt>Desemparelhados</dt>
+      <dd><strong>{mag.desemparelhados}</strong>{conf.completo ? ` → ${nomeMag(mag.tipo)}` : ''}</dd>
+    </div>
+  </dl>
 
   <DiagramaEnergia
     niveis={todosNiveis}
     ocupacao={todaOcupacao}
     {aoMudar}
     {alertas}
+    {marcas}
+    {realce}
+    aoTocarRotulo={abrirNivel}
     destaque={passo}
     descricao={`Diagrama de energia do ${esp.formula}: orbitais atômicos nas laterais e orbitais moleculares no centro, do mais baixo ao mais alto. Use as setas para andar entre as vagas e Espaço para colocar, trocar ou tirar um elétron.`}
   />
-  <p class="legenda">
-    Diagrama qualitativo: a ORDEM dos níveis vem do Miessler (Fig. 5.7, p. 126; p. 134–136); as distâncias verticais não estão em escala.
-    Energias dos orbitais atômicos: Tabela 5.2, p. 133. Traço cheio e fundo azul = ligante; tracejado = antiligante (*); pontilhado = não ligante.
-  </p>
+  <p class="legenda">Esquema qualitativo, fora de escala. Traço cheio: ligante; tracejado: antiligante (*); pontilhado: não ligante.</p>
 
   <!-- mensagens: o erro explica o porquê -->
   <ul class="mensagens" aria-live="polite">
@@ -197,7 +311,7 @@
   <!-- resultado -->
   {#if conf.completo}
     <div class="resultado" aria-live="polite">
-      <p class="msg certo"><strong>Diagrama completo.</strong> Todos os {conf.esperado} elétrons respeitam Aufbau, Pauli e Hund.</p>
+      <p class="msg certo"><strong>Completo:</strong> {conf.esperado} elétrons, regras respeitadas.</p>
       <dl>
         <dt>Ordem de ligação</dt>
         <dd>
@@ -209,6 +323,10 @@
           {mag.desemparelhados} elétron(s) desemparelhado(s) → <strong>{nomeMag(mag.tipo)}</strong>
           {#if previsao}<span class="legenda">· sua previsão: {nomeMag(previsao)} ({previsao === mag.tipo ? 'acertou' : 'não bateu: veja onde estão os elétrons sozinhos'})</span>{/if}
         </dd>
+      </dl>
+      <details class="fonte">
+        <summary>Comparar com o livro</summary>
+        <dl>
         <dt>Referência</dt>
         <dd>
           {#if !doLivro}
@@ -232,24 +350,48 @@
             Sem valor: {esp.fonte_comprimento ? paraOAluno(esp.fonte_comprimento) : 'nenhuma das fontes consultadas traz este comprimento.'}
           {/if}
         </dd>
-      </dl>
-      {#if id === 'O2' && doLivro}
-        <p class="contraste">
-          <strong>TLV × TOM:</strong> a estrutura de Lewis O=O deixa todos os elétrons emparelhados e prevê uma molécula diamagnética,
-          mas o O₂ líquido fica preso entre os polos de um ímã. A TOM explica: os dois últimos elétrons ficam sozinhos nos dois
-          π*2p de mesma energia (Miessler, p. 122 e 128).
-        </p>
-      {/if}
+        </dl>
+      </details>
     </div>
   {/if}
 
   <div class="acoes">
     <button type="button" class="botao botao-secundario" onclick={recomecar}>Recomeçar</button>
   </div>
+
+  <!-- cartão colado ao nível (abre pelo rótulo do nível; Esc ou clique fora fecha) -->
+  <CartaoItem bind:this={cartao} rotulo={`Orbital ${nivelDoCartao?.rotulo ?? ''} do ${esp.formula}`} titulo={nivelDoCartao ? `${nivelDoCartao.rotulo} · ${nivelDoCartao.nota}` : ''}>
+    {#if nivelDoCartao && infoCartao}
+      <div class="cartao-nivel">
+        {#if infoCartao.corte}
+          <CorteOrbital tipo={infoCartao.corte} tamanho={112} descricao={`Corte do orbital ${nivelDoCartao.rotulo}.`} />
+        {/if}
+        <p>{infoCartao.tipo}</p>
+      </div>
+      {#if infoCartao.detalhe}<p class="legenda">No livro: {infoCartao.detalhe}.</p>{/if}
+      {#if contribCartao}
+        <p class="legenda"><strong>De qual átomo vem mais?</strong> {contribCartao.porque}</p>
+        <ReguaContribuicao peso={contribCartao.peso} a={contribCartao.a} b={contribCartao.b} />
+      {/if}
+      {#if esp.id === 'CO' && nivelDoCartao.simbolo.includes('σ')}
+        <p class="legenda">No CO, separar os σ em "ligante" e "antiligante" é uma simplificação: o livro avisa que aqui não é tão simples quanto no H₂ (nota XI, p. 135).</p>
+      {/if}
+      {#if marcas[nivelDoCartao.id] === 'HOMO'}
+        <p class="legenda"><strong>HOMO</strong>: o orbital ocupado de maior energia. Com o LUMO, forma a "fronteira" entre ocupados e vazios, a região de maior interesse nas reações (Miessler, p. 136).</p>
+      {:else if marcas[nivelDoCartao.id] === 'LUMO'}
+        <p class="legenda"><strong>LUMO</strong>: o orbital vazio de menor energia, na fronteira com os ocupados (Miessler, p. 136).</p>
+      {/if}
+      <p class="legenda">Agora: {eletronsNoCartao} de {nivelDoCartao.degenerescencia * 2} vagas ocupadas{nivelDoCartao.degenerescencia > 1 ? ` (${nivelDoCartao.degenerescencia} orbitais de mesma energia)` : ''}.</p>
+      <p class="legenda">
+        {infoCartao.corte ? 'Forma qualitativa: funções hidrogenoides (Z = 1), cor e sinal = fase de ψ, não carga. ' : ''}Ordem dos níveis: Miessler, Fig. 5.7, p. 126 (p. 134–136 nas heteronucleares).
+      </p>
+    {/if}
+  </CartaoItem>
 </section>
 
 <style>
   .diagrama-om {
+    max-width: 36rem;
     display: grid;
     gap: var(--espaco-3);
     min-width: 0;
@@ -274,8 +416,8 @@
     gap: var(--espaco-1);
   }
   .pilula {
+    min-width: 4.5rem;
     min-height: var(--altura-toque);
-    min-width: var(--altura-toque);
     padding: 0 var(--espaco-3);
     border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-pilula);
@@ -300,8 +442,33 @@
     border-radius: var(--raio-sm);
     background: var(--fundo);
   }
-  .contador {
+  .contadores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2) var(--espaco-4);
     margin: 0;
+    padding: var(--espaco-2) var(--espaco-3);
+    border-radius: var(--raio-sm);
+    background: var(--fundo);
+  }
+  .contadores div {
+    display: grid;
+  }
+  .contadores dt {
+    font-weight: 400;
+    font-size: var(--tamanho-legenda);
+    color: var(--texto-secundario);
+  }
+  .cartao-nivel {
+    display: flex;
+    gap: var(--espaco-3);
+    align-items: center;
+  }
+  .cartao-nivel p {
+    margin: 0;
+  }
+  .diagrama-om:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
   }
   .mensagens {
     list-style: none;
@@ -356,11 +523,10 @@
       margin-bottom: var(--espaco-2);
     }
   }
-  .contraste {
-    margin: 0;
-    padding: var(--espaco-3);
-    border-left: var(--contorno-foco) solid var(--destaque);
-    background: var(--fundo);
+  .fonte summary {
+    cursor: pointer;
+    color: var(--texto-secundario);
+    font-size: var(--tamanho-legenda);
   }
   .acoes {
     display: flex;

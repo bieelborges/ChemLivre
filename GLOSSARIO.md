@@ -278,3 +278,17 @@ OM é uma região de uma molécula, formada pela combinação de orbitais atômi
 Paramagnética é a espécie com elétrons desemparelhados, atraída por um ímã; diamagnética tem todos emparelhados e é levemente repelida.
 *Analogia:* pequenas bússolas soltas (desemparelhados) que se alinham ao campo, contra pares de bússolas que se anulam (emparelhados).
 
+## Fase 5 — visual primeiro (09/12/2026)
+
+**Popover (atributo `popover`)**
+Recurso nativo do navegador que abre uma pequena caixa colada a um botão, sem precisar de código próprio para mostrar e esconder. Fecha com Esc e com clique fora, e o foco volta ao botão que a abriu.
+*Analogia:* a etiqueta presa no frasco do reagente: você a lê sem tirar o frasco da bancada, e ela some quando você a afasta.
+
+**Componente compartilhado**
+Peça de interface escrita uma vez e usada em vários lugares, como o `CartaoItem` (cartão colado ao item). Corrigir a peça corrige todos os usos de uma vez.
+*Analogia:* a tomada padrão do laboratório: você troca o adaptador na tomada, e não em cada aparelho ligado nela.
+
+**Glossário clicável (`Termo`)**
+Palavra do texto que, ao tocar, abre um cartão com a definição curta, a fonte e o link para o módulo onde o conceito é tratado a fundo. Os termos moram em `src/data/conceitos.json`; um termo que não existe nesse arquivo impede a construção do site.
+*Analogia:* o índice remissivo de um livro-texto: a palavra leva você à página certa, e o mesmo conceito pode aparecer em mais de um capítulo.
+

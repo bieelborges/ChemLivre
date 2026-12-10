@@ -4,119 +4,140 @@ titulo: "Estrutura atômica e tendências periódicas"
 area: estrutura
 resumo: "Configuração eletrônica, carga nuclear efetiva pelas regras de Slater e as tendências de raio, energia de ionização, afinidade eletrônica e eletronegatividade."
 estado: em-breve
+formato: visual
 ---
 
 {/*
-  Texto do módulo 1 (28/11/2026), escrito pelo agente redator-de-modulo. Estado: em-breve (o coordenador publica depois da revisão).
+  Módulo 1, formato VISUAL PRIMEIRO (conversão de 09/12/2026). Estado: em-breve (o coordenador publica depois da revisão).
+  Cada cena = um conceito = uma figura + legenda de até 50 palavras. O texto longo (com fonte e página) mora nas janelas
+  <EntendaMelhor>; nenhuma afirmação do texto anterior foi apagada, só movida.
   Base: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), seções 2.2.2 a 2.3.3 (p. 21–40) e 3.2.3 (p. 57–59).
-  Página impressa = página do PDF − 15 (conferido: PDF 45 → "30", PDF 54 → "39"; o texto foi lido na camada de texto do PDF).
-  CRC Handbook, 84ª ed.: página impressa do rodapé (configurações p. 1-19/1-20; eletronegatividade p. 9-74, conferida no PDF;
-  afinidade eletrônica p. 10-147/10-148; energia de ionização p. 10-178/10-179).
-  Números: src/data/estrutura-atomica.json e src/data/slater.json (cada um com fonte). Valores de Cordero, Clementi–Raimondi,
-  Bondi e Mantina foram lidos em tabela secundária e estão "a conferir no artigo": o texto diz isso quando os usa.
+  Página impressa = página do PDF − 15 (conferido: PDF 45 → "30", PDF 54 → "39").
+  CRC Handbook, 84ª ed.: página impressa do rodapé (configurações p. 1-19/1-20; eletronegatividade p. 9-74;
+  afinidade eletrônica p. 10-147/10-148; energia de ionização p. 10-178/10-179; EI sucessivas p. 10-178 e 10-180).
+  Números: src/data/estrutura-atomica.json, slater.json e ionizacao-sucessiva.json (cada um com fonte). Valores de Cordero,
+  Clementi–Raimondi, Bondi e Mantina foram lidos em tabela secundária e estão "a conferir no artigo": a janela da cena diz isso.
   Escrito com palavras próprias; nenhuma frase, tabela ou figura copiada.
 */}
 
-import TabelaPeriodica from '../../components/estrutura-atomica/TabelaPeriodica.svelte';
+import AtomoComCarga from '../../components/estrutura-atomica/AtomoComCarga.svelte';
 import CalculadoraSlater from '../../components/estrutura-atomica/CalculadoraSlater.svelte';
+import CenaZef from '../../components/estrutura-atomica/CenaZef.svelte';
+import DistribuicaoRadial from '../../components/visuais/DistribuicaoRadial.svelte';
+import ExcecoesEI from '../../components/estrutura-atomica/ExcecoesEI.svelte';
+import FormasOrbitais from '../../components/estrutura-atomica/FormasOrbitais.svelte';
+import IonizacaoSucessiva from '../../components/estrutura-atomica/IonizacaoSucessiva.svelte';
+import PreenchimentoCaixas from '../../components/estrutura-atomica/PreenchimentoCaixas.svelte';
+import TabelaPeriodica from '../../components/estrutura-atomica/TabelaPeriodica.svelte';
+import TendenciasPeriodo from '../../components/estrutura-atomica/TendenciasPeriodo.svelte';
+
+
 import Questao from '../../components/questoes/Questao.astro';
 
-## A ideia central
+<Cena id="ancora" titulo="A tabela periódica viva" ancora>
+  <TabelaPeriodica
+    client:visible
+    propriedade="raio"
+    descricao="Tabela periódica dos elementos de Z = 1 a 86 em que o diâmetro do círculo de cada card é proporcional ao raio covalente (Cordero, 2008); um alternador marcado como teste troca para o raio de van der Waals. Outras propriedades (energia de ionização, afinidade eletrônica, eletronegatividade de Pauling e Z efetiva) aparecem em cor com legenda ou como valor. Setas do teclado movem entre os elementos e Enter abre o card com os valores e as fontes."
+  />
+  <Legenda>
+    Por que o raio <em>diminui</em> no período, se cada elemento ganha um elétron? Mude a propriedade e procure tendências e quebras.
+  </Legenda>
+  <EntendaMelhor titulo="A cadeia do módulo e a tabela viva">
 
-Por que o raio diminui ao longo de um período, se cada elemento tem um elétron a mais que o anterior? A resposta deste
-módulo cabe numa cadeia: a **configuração eletrônica** diz onde estão os elétrons; a **blindagem** diz quanto da carga do
-núcleo cada elétron de fato sente (a **carga nuclear efetiva**, Z<sub>ef</sub>); e a Z<sub>ef</sub> explica, em boa parte,
-o raio, a energia de ionização, a afinidade eletrônica e a eletronegatividade.
+A resposta do módulo cabe numa cadeia: a <Termo id="configuracao-eletronica">configuração eletrônica</Termo> diz onde estão os elétrons; a <Termo id="blindagem">blindagem</Termo> diz quanto da carga do núcleo cada elétron de fato sente (a <Termo id="zef">carga nuclear efetiva</Termo>, Z<sub>ef</sub>); e a Z<sub>ef</sub> explica, em boa parte, o raio, a energia de ionização, a afinidade eletrônica e a eletronegatividade.
 
-A posição de um átomo na tabela periódica resume essa cadeia: elementos com configurações parecidas ficam na mesma
-coluna, e por isso a posição já informa sobre as propriedades *(Miessler, 5ª ed., p. 36)*.
+A posição de um átomo na tabela periódica resume essa cadeia: elementos com configurações parecidas ficam na mesma coluna, e por isso a posição já informa sobre as propriedades *(Miessler, 5ª ed., p. 36)*.
 
-> **Convenção de notação.** O Miessler escreve a carga nuclear efetiva como **Z\*** *(p. 30)*. Neste site usamos
-> **Z<sub>ef</sub>**, a mesma grandeza: Z<sub>ef</sub> = Z − S, em que S é a constante de blindagem.
+> **Convenção de notação.** O Miessler escreve a carga nuclear efetiva como **Z\*** *(p. 30)*. Neste site usamos **Z<sub>ef</sub>**, a mesma grandeza: Z<sub>ef</sub> = Z − S, em que S é a constante de blindagem. O livro a chama de S; na cena da fórmula usamos **σ** para a mesma constante (e S na janela e no glossário).
 
-## Configuração eletrônica e o princípio de Aufbau
+Na tabela, o **raio** aparece como o diâmetro do círculo desenhado em cada card; a energia de ionização, a afinidade eletrônica e a eletronegatividade aparecem em cor (com legenda) ou como valor. Pergunte-se: onde a EI quebra a subida no segundo período? Em que grupo o raio salta?
 
-Num átomo com vários elétrons, a ordem em que os orbitais se enchem precisa ser dada por regras, porque a repulsão entre
-os elétrons muda as energias que valem para o hidrogênio *(p. 26)*. O princípio de **Aufbau** ("construção", em alemão)
-monta a configuração somando elétrons um a um, com três regras *(p. 26)*:
+A posição dos lantanídeos segue a Fig. 2.9 do Miessler: o lantânio no grupo 3 e os elementos de Z = 58 a 71 numa série própria, que enche os orbitais 4f *(p. 29)*.
+
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="atomo-com-carga" titulo="O átomo e a carga que ele sente">
+  <AtomoComCarga
+    client:visible
+    modo="carga"
+    descricao="Modelo esquemático de um átomo: o núcleo com Z prótons e os elétrons em camadas desenhadas como nuvens de densidade. Botões de menos e mais trocam o elemento (Z de 1 a 36); tocar numa camada ou no núcleo abre um cartão com n, subníveis e número de elétrons. Não está em escala e as camadas não são órbitas."
+  />
+  <Legenda>
+    O elétron externo não sente a carga inteira do <Termo id="nucleo">núcleo</Termo>: os de dentro a encobrem em parte. Troque o elemento e toque numa camada. Esquema fora de escala.
+  </Legenda>
+  <EntendaMelhor titulo="Por que a carga sentida é menor que Z">
+
+Cada elétron funciona como um escudo parcial para os elétrons mais afastados do núcleo, que passam a sentir uma atração menor que a da carga nuclear inteira *(Miessler, 5ª ed., p. 30)*. A grandeza que mede o que sobra é a Z<sub>ef</sub> (Miessler: Z\*), com Z<sub>ef</sub> = Z − S *(p. 30)*.
+
+As camadas estão desenhadas como nuvens de densidade, e não como anéis, de propósito: a mecânica quântica descreve probabilidades de achar o elétron, não trajetórias *(p. 14; ver também p. 21–23, Fig. 2.7)*. A figura é um esquema, não uma escala.
+
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="formas-dos-orbitais" titulo="Onde estão os elétrons: as formas dos orbitais">
+  <FormasOrbitais
+    client:visible
+    descricao="Miniaturas 2D das formas dos orbitais hidrogenoides 1s, 2s, 2p (três orientações) e 3d (cinco orbitais). Tocar numa miniatura abre um cartão com n, l e o número de nós radiais e angulares; o botão Girar em 3D abre a superfície (z na vertical), troca de orbital por botões e só é baixada ao clicar."
+  />
+  <Legenda>
+    s é esférico, p tem dois lóbulos, d tem quatro. Orbital não é trajetória. Toque numa forma ou gire em 3D.
+  </Legenda>
+  <EntendaMelhor titulo="Orbitais, nós e a convenção da superfície">
+
+Nos átomos com mais de um elétron, a energia de um orbital depende de n **e também de l**; a ordem simples "energia só por n" vale apenas para n pequeno *(Miessler, 5ª ed., p. 30 e Fig. 2.10, p. 32)*. As funções de probabilidade radial dão a chance de achar o elétron a cada distância do núcleo *(p. 21–23, Fig. 2.7)*.
+
+O número de nós radiais é n − l − 1 e o de angulares é l (calculados pelo componente; ver a seção de orbitais, *p. 21–24*). A superfície 3D que se desenha é uma convenção (um contorno de alta probabilidade); o valor exato do limite adotado está **[PENDENTE_FONTE]** (a conferir em Miessler 2.2.2, p. 21–24).
+
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ordem-de-preenchimento" titulo="Preenchendo: Aufbau, Hund e Pauli">
+  <PreenchimentoCaixas
+    client:visible
+    elemento="N"
+    descricao="Caixas de subníveis (1s, 2s, 2p, 3s...) em que o aluno arrasta setas de spin para dentro, ou usa o teclado, e confere. O erro abre num cartão colado ao subnível errado, com a regra violada (Pauli, Hund, Aufbau) e a página do livro. Botões: próximo elétron, conferir, recomeçar e mostrar a resposta. Cr e Cu mostram a exceção."
+  />
+  <Legenda>
+    Preencha do menor ao maior n + ℓ (<Termo id="principio-de-aufbau">Aufbau</Termo>, <Termo id="regra-de-klechkowsky">Klechkowsky</Termo>), dois por caixa (<Termo id="principio-de-exclusao-de-pauli">Pauli</Termo>), espalhando antes de emparelhar (<Termo id="regra-de-hund">Hund</Termo>). Cr e Cu são exceções.
+  </Legenda>
+  <EntendaMelhor titulo="As três regras, a ordem n + l, e as exceções Cr e Cu">
+
+Num átomo com vários elétrons, a ordem em que os orbitais se enchem precisa ser dada por regras, porque a repulsão entre os elétrons muda as energias que valem para o hidrogênio *(Miessler, 5ª ed., p. 26)*. O princípio de **Aufbau** ("construção", em alemão) monta a configuração somando elétrons um a um, com três regras *(p. 26)*:
 
 1. **Menor energia total:** os orbitais de menor n e l se enchem primeiro *(p. 26)*.
-2. **Exclusão de Pauli:** dois elétrons do mesmo átomo nunca têm os quatro números quânticos iguais. Esse princípio vem
-   da observação experimental, não da equação de Schrödinger *(p. 26)*.
-3. **Regra de Hund:** em orbitais de mesma energia, os elétrons se espalham com spins paralelos antes de emparelhar
-   *(p. 26)*.
+2. **Exclusão de Pauli:** dois elétrons do mesmo átomo nunca têm os quatro números quânticos iguais. Esse princípio vem da observação experimental, não da equação de Schrödinger *(p. 26)*.
+3. **Regra de Hund:** em orbitais de mesma energia (<Termo id="degenerescencia">degenerados</Termo>), os elétrons se espalham com spins paralelos antes de emparelhar *(p. 26)*.
 
-A regra de Hund tem duas origens energéticas. Dois elétrons no mesmo orbital se repelem (energia coulombiana,
-Π<sub>c</sub>, que **desestabiliza**); e cada par de elétrons de mesmo spin que pode trocar de lugar entre orbitais
-degenerados **estabiliza** o estado (energia de troca, Π<sub>e</sub>) *(p. 27–28)*. No p⁴ do oxigênio, por exemplo, o
-estado com dois elétrons desemparelhados tem menos repulsão e mais trocas que o estado todo emparelhado, e por isso é o
-de menor energia *(Exemplo 2.2, p. 28)*.
+A regra de Hund tem duas origens energéticas. Dois elétrons no mesmo orbital se repelem (energia coulombiana, Π<sub>c</sub>, que **desestabiliza**); e cada par de elétrons de mesmo spin que pode trocar de lugar entre orbitais degenerados **estabiliza** o estado (energia de troca, Π<sub>e</sub>) *(p. 27–28)*. No p⁴ do oxigênio, o estado com dois elétrons desemparelhados tem menos repulsão e mais trocas que o estado todo emparelhado, e por isso é o de menor energia *(Exemplo 2.2, p. 28)*.
 
-### A ordem de preenchimento
+**A ordem de preenchimento.** A **regra de Klechkowsky** enche primeiro o subnível de menor n + l; no empate, o de menor n. Assim o 4s (4 + 0) vem antes do 3d (3 + 2) *(p. 29)*. A própria tabela periódica serve de guia: os grupos 1 e 2 enchem orbitais s, os grupos 13 a 18 enchem p, os grupos 3 a 12 enchem d, e as séries dos lantanídeos e actinídeos enchem f *(p. 29–30)*. As duas regras são simplificações que funcionam para a maioria dos átomos *(p. 30)*.
 
-A **regra de Klechkowsky** dá a ordem: enche primeiro o subnível de menor n + l; no empate, o de menor n. Assim o 4s
-(4 + 0) vem antes do 3d (3 + 2) *(p. 29)*. A própria tabela periódica serve de guia: os grupos 1 e 2 enchem orbitais s,
-os grupos 13 a 18 enchem p, os grupos 3 a 12 enchem d, e as séries dos lantanídeos e actinídeos enchem f *(p. 29–30)*.
-As duas regras são simplificações que funcionam para a maioria dos átomos *(p. 30)*.
+As configurações usadas neste módulo vêm do CRC *(84ª ed., p. 1-19 e 1-20)* e estão escritas na ordem de preenchimento, como no Miessler (por exemplo, [Ar] 4s² 3d¹⁰ 4p¹ para o gálio) *(Tabela 2.7, p. 31)*.
 
-As configurações usadas neste módulo vêm do CRC *(84ª ed., p. 1-19 e 1-20)* e estão escritas na ordem de preenchimento,
-como no Miessler (por exemplo, [Ar] 4s² 3d¹⁰ 4p¹ para o gálio) *(Tabela 2.7, p. 31)*.
+**As exceções: Cr e Cu.** O cromo é [Ar] 4s¹ 3d⁵, e não 4s² 3d⁴; o cobre é [Ar] 4s¹ 3d¹⁰ *(p. 34–35)*. A Tabela 2.7 marca outras configurações que fogem da ordem simples, sobretudo na segunda e na terceira séries de transição *(p. 31 e 34)*.
 
-### As exceções: Cr e Cu
+A explicação escolar ("estabilidade especial do subnível semipreenchido") é **incompleta**. O Miessler mostra que é preciso somar todas as contribuições à energia: o 3d desce mais depressa que o 4s quando Z aumenta, e a repulsão entre dois elétrons no mesmo orbital (Π<sub>c</sub>) entra na conta. No esquema de Rich, as linhas de energia do 3d e do 4s se cruzam entre o V e o Cr, e preencher os níveis do mais baixo para o mais alto já dá 4s¹ 3d⁵, sem invocar nenhuma "estabilidade especial" *(p. 34–35, Fig. 2.12)*.
 
-O cromo é [Ar] 4s¹ 3d⁵, e não 4s² 3d⁴; o cobre é [Ar] 4s¹ 3d¹⁰ *(p. 34–35)*. A Tabela 2.7 marca outras configurações que
-fogem da ordem simples, sobretudo na segunda e na terceira séries de transição *(p. 31 e 34)*.
+**Cátions de metais de transição perdem primeiro os elétrons s.** Quando um metal de transição forma um cátion, a blindagem diminui, a Z<sub>ef</sub> sobe para todos os elétrons e os orbitais (n − 1)d ficam abaixo do ns. Por isso os cátions de metais de transição não têm elétrons s na camada externa (o efeito é ainda mais forte nos de carga 2+): o Ni²⁺ é [Ar] 3d⁸, e não [Ar] 3d⁶ 4s² *(p. 33 e 36)*.
 
-A explicação escolar ("estabilidade especial do subnível semipreenchido") é **incompleta**. O Miessler mostra que é
-preciso somar todas as contribuições à energia: o 3d desce mais depressa que o 4s quando Z aumenta, e a repulsão entre
-dois elétrons no mesmo orbital (Π<sub>c</sub>) entra na conta. No esquema de Rich, as linhas de energia do 3d e do 4s se
-cruzam entre o V e o Cr, e preencher os níveis do mais baixo para o mais alto já dá 4s¹ 3d⁵, sem invocar nenhuma
-"estabilidade especial" *(p. 34–35, Fig. 2.12)*.
+  </EntendaMelhor>
+</Cena>
 
-### Cátions de metais de transição perdem primeiro os elétrons s
+<Cena id="formula-zef" titulo="A carga que o elétron sente: Z efetiva = Z − σ">
+  <CenaZef
+    client:visible
+    elemento="O"
+    alvo="2p"
+    descricao="A fórmula Z efetivo igual a Z menos sigma como objeto tocável, ligada ao átomo e a uma barra. Tocar em Z acende o núcleo e a barra inteira; em sigma, as nuvens que blindam e as partes cinzentas da barra; em Z efetivo, o elétron estudado e o que sobra. Começa no exemplo do livro: oxigênio, elétron 2p, sigma 3,45 e Z efetivo 4,55."
+  />
+  <Legenda>
+    <Termo id="zef">Carga efetiva</Termo> = Z − <Termo id="blindagem">blindagem</Termo> (σ). No 2p do oxigênio: 8 − 3,45 = 4,55. Toque em cada símbolo.
+  </Legenda>
+  <EntendaMelhor titulo="Exemplos do livro e dois casos calculados por nós">
 
-Quando um metal de transição forma um cátion, a blindagem diminui, a Z<sub>ef</sub> sobe para todos os elétrons e os
-orbitais (n − 1)d ficam abaixo do ns. Por isso os cátions de metais de transição não têm elétrons s na camada externa (o efeito é ainda mais forte nos de carga 2+): o
-Ni²⁺ é [Ar] 3d⁸, e não [Ar] 3d⁶ 4s² *(p. 33 e 36)*.
-
-## Blindagem e penetração
-
-Cada elétron funciona como um escudo parcial para os elétrons mais afastados do núcleo, que passam a sentir uma atração
-menor que a da carga nuclear inteira *(p. 30)*. Nos átomos com mais de um elétron, a energia de um orbital depende de n
-**e também de l**, e a ordem simples "energia só por n" vale apenas para n pequeno *(p. 30 e Fig. 2.10, p. 32)*.
-
-O porquê está nas **funções de probabilidade radial** (4πr²R²), que dão a chance de achar o elétron a cada distância do
-núcleo *(p. 21–23, Fig. 2.7)*. Para o mesmo n, os orbitais s e p têm mais probabilidade perto do núcleo do que os d
-*(p. 33)*. Dizemos que eles **penetram** mais (o livro não usa uma seção com esse nome, mas a ideia é a da Fig. 2.7).
-
-A consequência é direta: um elétron que passa mais tempo perto do núcleo fica menos blindado pelos outros e sente uma
-Z<sub>ef</sub> maior *(p. 35)*. Analogia: quem senta na primeira fila do auditório vê o palestrante sem cabeças na frente;
-quem está no fundo vê através da multidão.
-
-## Regras de Slater: estimar a Z<sub>ef</sub>
-
-Slater propôs regras para estimar S e, com ela, Z<sub>ef</sub> = Z − S *(p. 30; J. C. Slater, Phys. Rev. 1930, 36, 57)*.
-Elas foram criadas de forma **semiempírica**, ajustadas para reproduzir dados de vários átomos, e dão uma aproximação
-útil, não um valor exato *(p. 33)*. O passo a passo, como o Miessler o apresenta *(p. 30 e 32)*:
-
-1. Escreva a configuração em grupos, nesta ordem: (1s) (2s, 2p) (3s, 3p) (3d) (4s, 4p) (4d) (4f) (5s, 5p) (5d)...
-   *(p. 30)*.
-2. Elétrons em grupos **à direita** do elétron escolhido não o blindam *(p. 30)*.
-3. Para um elétron **ns ou np**:
-   - cada outro elétron do mesmo grupo soma 0,35 (no 1s, 0,30) *(p. 30)*;
-   - cada elétron com número quântico n − 1 soma 0,85 *(p. 32)*;
-   - cada elétron com n − 2 ou menos soma 1,00 *(p. 32)*.
-4. Para um elétron **nd ou nf**: cada outro elétron do mesmo grupo soma 0,35, e **todos** os grupos à esquerda somam
-   1,00 *(p. 32)*.
-
-Os fatores 0,85 e 1,00 têm razão física. Os elétrons 3s e 3p chegam perto do núcleo e por isso não ficam inteiramente
-blindados pelos elétrons (2s, 2p): a blindagem é de 85%. Já um elétron 3d tem menos probabilidade perto do núcleo que os
-3s e 3p, e estes o blindam por completo (1,00) *(p. 33)*. Os fatores usados pela calculadora estão em `src/data/slater.json`, com a
-página de cada regra.
-
-### Os exemplos do livro
-
-O Miessler resolve três casos *(Exemplo 2.3, p. 32–33)*:
+Slater propôs regras para estimar S e, com ela, Z<sub>ef</sub> = Z − S *(Miessler, 5ª ed., p. 30; J. C. Slater, Phys. Rev. 1930, 36, 57)*. O Miessler resolve três casos *(Exemplo 2.3, p. 32–33)*:
 
 | Elétron | S | Z<sub>ef</sub> (Slater) |
 |---|---|---|
@@ -124,207 +145,176 @@ O Miessler resolve três casos *(Exemplo 2.3, p. 32–33)*:
 | Ni, 3d | 20,45 | 7,55 |
 | Ni, 4s | 23,95 | 4,05 |
 
-O elétron 2p do oxigênio sente cerca de 57% da carga do núcleo *(p. 33)*. No níquel, o 4s sente uma Z<sub>ef</sub> bem
-menor que o 3d: é o elétron mais fracamente preso e o primeiro a sair na ionização, de acordo com o Ni²⁺ = [Ar] 3d⁸
-*(p. 33)*.
+O elétron 2p do oxigênio sente cerca de 57% da carga do núcleo *(p. 33)*. No níquel, o 4s sente uma Z<sub>ef</sub> bem menor que o 3d: é o elétron mais fracamente preso e o primeiro a sair na ionização, de acordo com o Ni²⁺ = [Ar] 3d⁸ *(p. 33)*.
 
-### Dois casos que calculamos nós
+**Dois casos que calculamos nós.** Os dois exemplos a seguir **não estão impressos no livro**: são contas feitas por nós com as regras de Slater *(p. 30–32)*, guardadas em `src/data/slater.json` como "exemplos derivados".
 
-Os dois exemplos a seguir **não estão impressos no livro**: são contas feitas por nós com as regras acima *(p. 30–32)*,
-guardadas em `src/data/slater.json` como "exemplos derivados".
+- **Na, 3s** (configuração (1s²)(2s², 2p⁶)(3s¹)): não há outro elétron no grupo (3s, 3p); os 8 elétrons do grupo (2s, 2p) somam 8 × 0,85 = 6,80 (esta parcela o livro imprime, *p. 32*), e os 2 elétrons 1s somam 2 × 1,00 = 2,00. S = 8,80 e Z<sub>ef</sub> = 11 − 8,80 = **2,20**.
+- **Cl, 3p** (configuração (1s²)(2s², 2p⁶)(3s², 3p⁵)): 6 × 0,35 + 8 × 0,85 + 2 × 1,00 = 2,10 + 6,80 + 2,00 = 10,90. Z<sub>ef</sub> = 17 − 10,90 = **6,10**.
 
-- **Na, 3s** (configuração (1s²)(2s², 2p⁶)(3s¹)): não há outro elétron no grupo (3s, 3p); os 8 elétrons do grupo
-  (2s, 2p) somam 8 × 0,85 = 6,80 (esta parcela o livro imprime, *p. 32*), e os 2 elétrons 1s somam 2 × 1,00 = 2,00.
-  S = 8,80 e Z<sub>ef</sub> = 11 − 8,80 = **2,20**.
-- **Cl, 3p** (configuração (1s²)(2s², 2p⁶)(3s², 3p⁵)): 6 × 0,35 + 8 × 0,85 + 2 × 1,00 = 2,10 + 6,80 + 2,00 = 10,90.
-  Z<sub>ef</sub> = 17 − 10,90 = **6,10**.
+Do sódio ao cloro, a carga do núcleo aumenta 6 unidades, mas os elétrons que entram no mesmo grupo (3s, 3p) blindam pouco (0,35 cada). A Z<sub>ef</sub> do elétron de valência quase triplica, e é isso que encolhe o átomo ao longo do período.
 
-Do sódio ao cloro, a carga do núcleo aumenta 6 unidades, mas os elétrons que entram no mesmo grupo (3s, 3p) blindam
-pouco (0,35 cada). A Z<sub>ef</sub> do elétron de valência quase triplica, e é isso que encolhe o átomo ao longo do
-período.
+**Aviso sobre a tabela viva:** do Cs ao Rn (Z = 55 a 86), a Z<sub>ef</sub> mostrada usa o grupo (6s, 6p), uma **continuação nossa** dos grupos de Slater: o livro lista os grupos só até (5d) "e assim por diante" *(p. 30)*.
 
-### Experimente: agrupe os elétrons
+  </EntendaMelhor>
+</Cena>
 
-Na calculadora, você agrupa os elétrons do cloro nos grupos de Slater (arrastando ou pelo teclado) e vê a contribuição de
-cada grupo somar até a Z<sub>ef</sub> do elétron 3p. Troque o elemento e o elétron-alvo para conferir os exemplos do
-livro.
+<Cena id="blindagem-e-penetracao" titulo="Blindagem e penetração: por que 2s fica abaixo de 2p">
+  <DistribuicaoRadial
+    client:visible
+    curvas={['1s', '2s', '2p']}
+    prever="2s"
+    camadaInterna="1s"
+    descricao="Gráfico da probabilidade radial P(r) de 1s, 2s e 2p do hidrogenoide. O aluno primeiro escolhe qual curva é o 2s; depois arrasta um marcador de r (ou usa as setas) e lê, num quadro colado ao marcador, a probabilidade de estar dentro de cada distância. Um botão sombreia a região da camada 1s."
+  />
+  <Legenda>
+    O 2s tem um pico pequeno perto do núcleo: ele <Termo id="penetracao">penetra</Termo> a camada interna e fica menos blindado. Qual curva é o 2s?
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem a penetração">
 
-<CalculadoraSlater
-  client:visible
-  elemento="Cl"
-  alvo="3p"
-  descricao="Calculadora das regras de Slater para um elétron 3p do cloro: o aluno distribui os 17 elétrons nos grupos (1s), (2s, 2p) e (3s, 3p) e vê cada contribuição para a constante de blindagem (0,35, 0,85 ou 1,00 por elétron) somar S = 10,90 e Z efetiva = 6,10. Opcional, marcado como teste: comparar com o valor de Clementi e Raimondi."
-/>
+O porquê está nas **funções de probabilidade radial**, que dão a chance de achar o elétron a cada distância do núcleo *(Miessler, 5ª ed., p. 21–23, Fig. 2.7)*. O livro escreve essa função como 4πr²R² na p. 21, mas o eixo da Fig. 2.7 (p. 22) é r²R²; **a figura do site plota r²R²** (área total igual a 1). Para o mesmo n, os orbitais s e p têm mais probabilidade perto do núcleo do que os d *(p. 33)*. Dizemos que eles **penetram** mais (o livro não usa uma seção com esse nome, mas a ideia é a da Fig. 2.7).
 
-### Slater é uma aproximação: compare com Clementi–Raimondi
+A consequência é direta: um elétron que passa mais tempo perto do núcleo fica menos blindado pelos outros e sente uma Z<sub>ef</sub> maior *(ideia da p. 33: a região de probabilidade perto do núcleo escapa da blindagem completa)*. Cuidado com um atalho: na p. 35 o livro relaciona a Z<sub>ef</sub> à "distância mais provável" do elétron (argumento usado para o 3d × 4s), e esse critério sozinho não explica o 2s × 2p; aqui quem decide é o pico pequeno interno do 2s, não a posição do pico principal. Analogia: quem senta na primeira fila do auditório vê o palestrante sem cabeças na frente; quem está no fundo vê através da multidão. Cada elétron blinda parcialmente os mais afastados *(p. 30)*.
 
-As regras de Slater foram refinadas depois, e cálculos mais completos, que incluem as energias de troca e coulombiana,
-concordam melhor com os dados experimentais *(p. 34)*. Uma referência clássica para comparar são os valores de
-Z<sub>ef</sub> de Clementi e Raimondi, ajustados a funções de onda autoconsistentes (SCF) *(E. Clementi e D. L.
-Raimondi, J. Chem. Phys. 1963, 38, 2686)*.
+**Atenção:** as curvas são as do **hidrogênio** (um só elétron), em que 2s e 2p têm a mesma energia; a diferença de energia entre eles só aparece nos átomos com vários elétrons, e vem da penetração (o 2s, com o pico interno, é menos blindado pelo 1s). **Sobre as curvas desta figura.** São **calculadas** pelo site a partir das funções radiais hidrogenoides da Tabela 2.4 do Miessler *(p. 20)* e comparadas com a Fig. 2.7 *(p. 22)*. **Ressalva:** o 2s impresso na Tabela 2.4 parece ter um fator 2 a mais (candidato a errata do livro); a curva do site usa o orbital **normalizado** e confere com a tabela, descontada essa diferença. O ponto-chave não é o 2p estar "mais longe": o 2s tem o pico interno que o 2p não tem.
 
-A calculadora traz essa comparação num alternador marcado "teste". **Atenção:** os valores de Clementi–Raimondi que
-usamos (Z = 1 a 36, em `src/data/slater.json`) foram lidos numa tabela secundária e **ainda estão a conferir no artigo
-original**. Com essa ressalva, a comparação já ensina algo: para os elétrons de valência dos elementos leves (O 2p e
-Cl 3p) as duas estimativas ficam próximas, e no Na 3s a diferença é de cerca de 14% (2,20 × 2,51), mas no níquel elas se afastam muito, sobretudo no 3d, em que a regra "tudo à
-esquerda vale 1,00" dá uma Z<sub>ef</sub> bem menor (7,55 por Slater, cerca de 12,5 na tabela de Clementi–Raimondi)
-*(comparação feita por nós com os dois conjuntos de dados de `slater.json`; os valores de Clementi–Raimondi aguardam
-conferência no artigo)*.
+  </EntendaMelhor>
+</Cena>
 
-## Tendências periódicas
+<Cena id="regras-de-slater" titulo="Calculando a carga efetiva: as regras de Slater">
+  <CalculadoraSlater
+    client:visible
+    elemento="Cl"
+    alvo="3p"
+    descricao="Calculadora das regras de Slater para um elétron 3p do cloro: o aluno distribui os 17 elétrons nos grupos (1s), (2s, 2p) e (3s, 3p) e vê cada contribuição para a constante de blindagem (0,35, 0,85 ou 1,00 por elétron) somar S = 10,90 e Z efetiva = 6,10. Opcional, marcado como teste: comparar com o valor de Clementi e Raimondi."
+  />
+  <Legenda>
+    As <Termo id="regras-de-slater">regras de Slater</Termo> somam 0,35, 0,85 ou 1,00 por elétron. Agrupe os do cloro e veja a Z<sub>ef</sub> do 3p. É aproximação.
+  </Legenda>
+  <EntendaMelhor titulo="O passo a passo e a comparação com Clementi–Raimondi">
 
-### Energia de ionização
+As regras foram criadas de forma **semiempírica**, ajustadas para reproduzir dados de vários átomos, e dão uma aproximação útil, não um valor exato *(Miessler, 5ª ed., p. 33)*. O passo a passo, como o Miessler o apresenta *(p. 30 e 32)*:
 
-A energia de ionização (EI) é a energia necessária para remover um elétron de um átomo ou íon gasoso,
-A<sup>n+</sup>(g) → A<sup>(n+1)+</sup>(g) + e⁻; com n = 0, é a primeira energia de ionização *(p. 36)*.
+1. Escreva a configuração em grupos, nesta ordem: (1s) (2s, 2p) (3s, 3p) (3d) (4s, 4p) (4d) (4f) (5s, 5p) (5d)... *(p. 30)*.
+2. Elétrons em grupos **à direita** do elétron escolhido não o blindam *(p. 30)*.
+3. Para um elétron **ns ou np**:
+   - cada outro elétron do mesmo grupo soma 0,35 (no 1s, 0,30) *(p. 30)*;
+   - cada elétron com número quântico n − 1 soma 0,85 *(p. 32)*;
+   - cada elétron com n − 2 ou menos soma 1,00 *(p. 32)*.
+4. Para um elétron **nd ou nf**: cada outro elétron do mesmo grupo soma 0,35, e **todos** os grupos à esquerda somam 1,00 *(p. 32)*.
 
-Quatro regras ajudam a ler a tabela de EI, da mais forte à mais sutil:
+Os fatores 0,85 e 1,00 têm razão física. Os elétrons 3s e 3p chegam perto do núcleo e por isso não ficam inteiramente blindados pelos elétrons (2s, 2p): a blindagem é de 85%. Já um elétron 3d tem menos probabilidade perto do núcleo que os 3s e 3p, e estes o blindam por completo (1,00) *(p. 33)*. Os fatores usados pela calculadora estão em `src/data/slater.json`, com a página de cada regra.
 
-- **A queda de um período para o seguinte.** O primeiro elétron de um novo período ocupa um nível de n maior e está bem mais
-  acima em energia, então a EI despenca nesse ponto *(p. 37)*.
-- **A subida ao longo do período.** Acompanha a carga nuclear que cresce e é o efeito de maior tamanho *(p. 36–37)*.
-- **A descida ao longo do grupo.** O elétron externo fica cada vez mais longe do núcleo, então sai com mais facilidade; a variação é
-  menor que no período *(p. 37)*.
-- **O achatamento nos metais de transição.** Carga nuclear e blindagem quase se compensam, e os valores variam pouco *(p. 37)*.
+**Slater é uma aproximação: compare com <Termo id="clementi-raimondi">Clementi–Raimondi</Termo>.** As regras de Slater foram refinadas depois, e cálculos mais completos, que incluem as energias de troca e coulombiana, concordam melhor com os dados experimentais *(p. 34)*. Uma referência clássica para comparar são os valores de Z<sub>ef</sub> de Clementi e Raimondi, ajustados a funções de onda autoconsistentes (SCF) *(E. Clementi e D. L. Raimondi, J. Chem. Phys. 1963, 38, 2686)*.
 
-Os valores de EI deste módulo vêm do CRC, em eV *(84ª ed., p. 10-178 e 10-179)*; o gráfico do Miessler usa kJ mol⁻¹
-*(Fig. 2.13, p. 37)*.
+A calculadora traz essa comparação num alternador marcado "teste". **Atenção, a conferir no artigo:** os valores de Clementi–Raimondi que usamos (Z = 1 a 36, em `src/data/slater.json`) foram lidos numa tabela secundária e **ainda não foram conferidos no artigo original**. Com essa ressalva, a comparação já ensina algo: para os elétrons de valência dos elementos leves (O 2p e Cl 3p) as duas estimativas ficam próximas, e no Na 3s a diferença é de cerca de 14% (2,20 × 2,51), mas no níquel elas se afastam muito, sobretudo no 3d, em que a regra "tudo à esquerda vale 1,00" dá uma Z<sub>ef</sub> bem menor (7,55 por Slater, cerca de 12,5 na tabela de Clementi–Raimondi) *(comparação feita por nós com os dois conjuntos de dados de `slater.json`; os valores de Clementi–Raimondi aguardam conferência no artigo)*.
 
-### Afinidade eletrônica
+  </EntendaMelhor>
+</Cena>
 
-O Miessler define a afinidade eletrônica (AE) como a energia necessária para tirar o elétron de um ânion,
-A⁻(g) → A(g) + e⁻ *(p. 37)*. Ela é positiva quando o ânion é estável, o que vale para a maioria dos elementos; as
-exceções que o livro cita são os gases nobres e os alcalinoterrosos *(p. 37)*. Na tabela do CRC, que usamos nos dados, também aparecem
-sem ânion estável o N, o Mn, o Zn, o Cd e o Hg *(84ª ed., p. 10-147/148)*; já o Ca, que o livro põe entre as exceções, tem ali uma AE
-positiva, mas bem pequena. Por isso esses elementos ficam com a casa tracejada na tabela.
-
-> **Convenção de sinal.** Historicamente, a AE foi definida como −ΔU da reação inversa (o átomo neutro recebendo o
-> elétron); a definição do Miessler evita a troca de sinal *(p. 37, nota XVIII)*. O CRC usa o mesmo sentido: valor
-> positivo quando o ânion é estável *(84ª ed., p. 10-147)*. Por isso os números do CRC entram aqui sem mudança de sinal.
-
-Compare três espécies com os mesmos 10 elétrons (1s² 2s² 2p⁶): F⁻, Ne e Na⁺ são **isoeletrônicas**. É a configuração de camada
-completa que explica o desenho das duas curvas *(p. 38, Fig. 2.14)*. A curva da AE lembra a da EI, mas **adiantada de um elemento** e
-em valores bem menores: o ponto alto da EI é o neônio, e o da AE é o flúor, cujo ânion tem essa configuração; os pontos baixos são o
-sódio, na EI, e o neônio, na AE *(p. 37, Fig. 2.13)*. A AE nunca passa da EI, porque é mais fácil tirar um elétron de um ânion, que
-tem mais blindagem, do que de um átomo neutro *(p. 37)*.
-
-Nos dados do CRC há um detalhe que vale observar na tabela: a AE do cloro (3,61 eV) é maior que a do flúor (3,40 eV)
-*(84ª ed., p. 10-147)*. O pico em F na Fig. 2.13 vale para o segundo período, não para o grupo inteiro.
+<Cena id="tendencias-no-periodo" titulo="As tendências, como linha ao longo do período">
+  <TendenciasPeriodo
+    client:visible
+    propriedade="raio"
+    periodos={[2, 3]}
+    descricao="Gráfico de linha da propriedade escolhida (raio covalente, energia de ionização, afinidade eletrônica, eletronegatividade ou Z efetiva) ao longo dos períodos 2 e 3, blocos s e p. Botões escolhem a propriedade e ligam cada período; tocar num ponto abre um cartão com valor, unidade e fonte, ou o motivo de não haver dado."
+  />
+  <Legenda>
+    A tendência da tabela, em linha. No período o raio cai (Z<sub>ef</sub> sobe); no grupo ele cresce (n maior). Troque a propriedade.
+  </Legenda>
+  <EntendaMelhor titulo="Raio, afinidade, eletronegatividade: definições e convenções">
 
 ### Raio atômico: qual raio?
 
 "Raio atômico" **não é uma grandeza única**. O tamanho de um átomo depende de como se mede, e há várias definições:
 
-- **Raio covalente:** obtido das distâncias de ligação entre átomos unidos por ligação covalente. O Miessler mostra raios
-  covalentes **apolares**, tirados de distâncias de ligação em moléculas apolares, com dados de Sanderson (1967) e de Chen, Dojahn e Wentworth
-  (1997) *(Tabela 2.8, p. 38–39)*.
-- **Raio covalente de Cordero e colaboradores (2008):** obtido por estatística de distâncias de ligação em
-  estruturas cristalinas, para os elementos até o cúrio *(B. Cordero et al., Dalton Trans. 2008, 2832; descrição a
-  conferir no artigo)*.
-- **Raio de van der Waals:** definido pelas colisões e contatos com átomos **não ligados**. O Miessler avisa que é
-  difícil obter dados consistentes por essa via, porque a polaridade, a estrutura e o estado físico mudam muito de um
-  composto para outro *(p. 38)*.
+- **Raio covalente:** obtido das distâncias de ligação entre átomos unidos por ligação covalente. O Miessler mostra raios covalentes **apolares**, tirados de distâncias de ligação em moléculas apolares, com dados de Sanderson (1967) e de Chen, Dojahn e Wentworth (1997) *(Tabela 2.8, p. 38–39)*.
+- **<Termo id="raio-covalente">Raio covalente</Termo> de Cordero e colaboradores (2008):** obtido por estatística de distâncias de ligação em estruturas cristalinas, para os elementos até o cúrio *(B. Cordero et al., Dalton Trans. 2008, 2832; descrição a conferir no artigo)*.
+- **Raio de <Termo id="raio-de-van-der-waals">van der Waals</Termo>:** definido pelas colisões e contatos com átomos **não ligados**. O Miessler avisa que é difícil obter dados consistentes por essa via, porque a polaridade, a estrutura e o estado físico mudam muito de um composto para outro *(p. 38)*.
 - **Raio iônico (cristalino):** para íons, com os "raios cristalinos" de Shannon *(Tabela 2.9, p. 39)*.
 
-As definições dão números diferentes para o mesmo átomo. Para o oxigênio, a Tabela 2.8 do Miessler dá **73 pm**
-*(p. 39)*, e a tabela de Cordero dá **66 pm**; para o nitrogênio, 75 × 71 pm. Nenhum dos dois está "errado": são medidas
-diferentes. O raio de van der Waals é bem maior que o covalente (no oxigênio, 152 × 66 pm, nos dados de
-`estrutura-atomica.json`), porque mede o contato entre átomos que **não** estão ligados *(p. 38)*.
+As definições dão números diferentes para o mesmo átomo. Para o oxigênio, a Tabela 2.8 do Miessler dá **73 pm** *(p. 39)*, e a tabela de Cordero dá **66 pm**; para o nitrogênio, 75 × 71 pm. Nenhum dos dois está "errado": são medidas diferentes. O raio de van der Waals é bem maior que o covalente (no oxigênio, 152 × 66 pm, nos dados de `estrutura-atomica.json`), porque mede o contato entre átomos que **não** estão ligados *(p. 38)*.
 
-> **Convenção deste site.** A tabela abaixo mostra, por padrão, o **raio covalente de Cordero (2008)**, que cobre todos
-> os elementos do módulo com um só método. Um alternador marcado "teste" troca para o **raio de van der Waals** (valores
-> de Mantina et al., 2009, ou, na falta, de Bondi, 1964). Os números da tabela, portanto, **não** são os da Tabela 2.8 do
-> Miessler. Os valores de Cordero, Bondi e Mantina foram lidos numa tabela secundária e **ainda estão a conferir nos
-> artigos originais** (fontes em `src/data/estrutura-atomica.json`). Para 35 metais de transição e lantanídeos
-> (Z = 21–27, 39–45 e 57–77) ainda não há raio de van der Waals com fonte: esses cards aparecem sem valor.
+> **Convenção deste site.** A figura e a tabela mostram, por padrão, o **raio covalente de Cordero (2008)**, que cobre todos os elementos do módulo com um só método. Um alternador marcado "teste" troca para o **raio de van der Waals** (valores de Mantina et al., 2009, ou, na falta, de Bondi, 1964). Os números, portanto, **não** são os da Tabela 2.8 do Miessler. **A conferir nos artigos:** os valores de Cordero, Bondi e Mantina foram lidos numa tabela secundária e ainda não foram conferidos nos artigos originais (fontes em `src/data/estrutura-atomica.json`). Para 35 metais de transição e lantanídeos (Z = 21–27, 39–45 e 57–77) ainda não há raio de van der Waals com fonte: esses cards aparecem sem valor.
 
-**Tendências.** Ao longo de um período, dois efeitos competem: a carga nuclear crescente puxa os elétrons para o centro e
-encolhe os orbitais, e os elétrons a mais se repelem e tendem a manter os orbitais externos grandes. O resultado é uma
-**diminuição gradual** do tamanho no período *(p. 38)*. Descendo um grupo, o elétron externo passa a um nível de n maior,
-mais afastado do núcleo *(p. 37)*, e o raio cresce (o livro não afirma isso com esta frase; vem dos dados): nos dados de Cordero, Li 128, Na 166, K 203, Rb 220 e Cs 244 pm
-*(`estrutura-atomica.json`; a conferir no artigo)*.
+**Tendências.** Ao longo de um período, dois efeitos competem: a carga nuclear crescente puxa os elétrons para o centro e encolhe os orbitais, e os elétrons a mais se repelem e tendem a manter os orbitais externos grandes. O resultado é uma **diminuição gradual** do tamanho no período *(p. 38)*. Descendo um grupo, o elétron externo passa a um nível de n maior, mais afastado do núcleo *(p. 37)*, e o raio cresce (o livro não afirma isso com esta frase; vem dos dados): nos dados de Cordero, Li 128, Na 166, K 203, Rb 220 e Cs 244 pm *(`estrutura-atomica.json`; a conferir no artigo)*.
 
-> **Erro comum:** "o raio cresce com Z porque há mais elétrons". Se fosse assim, o cloro (17 elétrons) seria maior que
-> o sódio (11). Não é: no período o raio **diminui**, porque os elétrons que entram no mesmo grupo blindam pouco
-> (0,35 cada, pelas regras de Slater) e a Z<sub>ef</sub> do elétron externo sobe *(p. 30 e 38)*. O número de elétrons
-> só faz o raio crescer quando eles ocupam um **novo nível** n, ao descer no grupo.
+> **Erro comum:** "o raio cresce com Z porque há mais elétrons". Se fosse assim, o cloro (17 elétrons) seria maior que o sódio (11). Não é: no período o raio **diminui**, porque os elétrons que entram no mesmo grupo blindam pouco (0,35 cada, pelas regras de Slater) e a Z<sub>ef</sub> do elétron externo sobe *(p. 30 e 38)*. O número de elétrons só faz o raio crescer quando eles ocupam um **novo nível** n, ao descer no grupo.
 
-Para íons, valem as mesmas ideias. Numa série isoeletrônica (O²⁻, F⁻, Na⁺, Mg²⁺, Al³⁺, todos com 10 elétrons), o raio
-diminui à medida que a carga nuclear aumenta; num grupo, o raio iônico cresce com Z; e, para o mesmo elemento, quanto
-maior a carga do cátion, menor o raio (Ti²⁺, Ti³⁺, Ti⁴⁺) *(p. 40, Tabelas 2.10 a 2.12)*.
+Para íons, valem as mesmas ideias. Numa série isoeletrônica (O²⁻, F⁻, Na⁺, Mg²⁺, Al³⁺, todos com 10 elétrons), o raio diminui à medida que a carga nuclear aumenta; num grupo, o raio iônico cresce com Z; e, para o mesmo elemento, quanto maior a carga do cátion, menor o raio (Ti²⁺, Ti³⁺, Ti⁴⁺) *(p. 40, Tabelas 2.10 a 2.12)*.
+
+### Afinidade eletrônica
+
+O Miessler define a <Termo id="afinidade-eletronica">afinidade eletrônica</Termo> (AE) como a energia necessária para tirar o elétron de um ânion, A⁻(g) → A(g) + e⁻ *(p. 37)*. Ela é positiva quando o ânion é estável, o que vale para a maioria dos elementos; as exceções que o livro cita são os gases nobres e os alcalinoterrosos *(p. 37)*. Na tabela do CRC, que usamos nos dados, também aparecem sem ânion estável o N, o Mn, o Zn, o Cd e o Hg *(84ª ed., p. 10-147/148)*; já o Ca, que o livro põe entre as exceções, tem ali uma AE positiva, mas bem pequena. Por isso esses elementos ficam com a casa tracejada na tabela.
+
+> **Convenção de sinal.** Historicamente, a AE foi definida como −ΔU da reação inversa (o átomo neutro recebendo o elétron); a definição do Miessler evita a troca de sinal *(p. 37, nota XVIII)*. O CRC usa o mesmo sentido: valor positivo quando o ânion é estável *(84ª ed., p. 10-147)*. Por isso os números do CRC entram aqui sem mudança de sinal.
+
+Compare três espécies com os mesmos 10 elétrons (1s² 2s² 2p⁶): F⁻, Ne e Na⁺ são **isoeletrônicas**. É a configuração de camada completa que explica o desenho das duas curvas *(p. 38, Fig. 2.14)*. A curva da AE lembra a da EI, mas **adiantada de um elemento** e em valores bem menores: o ponto alto da EI é o neônio, e o da AE é o flúor, cujo ânion tem essa configuração; os pontos baixos são o sódio, na EI, e o neônio, na AE *(p. 37, Fig. 2.13)*. A AE nunca passa da EI, porque é mais fácil tirar um elétron de um ânion, que tem mais blindagem, do que de um átomo neutro *(p. 37)*.
+
+Nos dados do CRC, a AE do cloro (3,61 eV) é maior que a do flúor (3,40 eV) *(84ª ed., p. 10-147)*. O pico em F na Fig. 2.13 vale para o segundo período, não para o grupo inteiro.
 
 ### Eletronegatividade
 
-A eletronegatividade mede a capacidade de um átomo de atrair os elétrons que ele compartilha com o vizinho ao qual está
-ligado *(p. 57)*. Pauling criou o conceito na década de 1930 a partir das **energias de ligação**: uma ligação polar,
-como a do HCl, tem energia maior que a média das ligações apolares H–H e Cl–Cl, e essa diferença cresce com a diferença
-de eletronegatividade entre os dois átomos *(p. 57)*. Por conveniência, Pauling acertou a escala para que C, N, O e F
-ficassem em 2,5, 3,0, 3,5 e 4,0, passos iguais; o 4,0 do flúor virou ponto de referência para outras escalas *(p. 57)*.
+A <Termo id="eletronegatividade">eletronegatividade</Termo> mede a capacidade de um átomo de atrair os elétrons que ele compartilha com o vizinho ao qual está ligado *(p. 57)*. Pauling criou o conceito na década de 1930 a partir das **energias de ligação**: uma ligação polar, como a do HCl, tem energia maior que a média das ligações apolares H–H e Cl–Cl, e essa diferença cresce com a diferença de eletronegatividade entre os dois átomos *(p. 57)*. Por conveniência, Pauling acertou a escala para que C, N, O e F ficassem em 2,5, 3,0, 3,5 e 4,0, passos iguais; o 4,0 do flúor virou ponto de referência para outras escalas *(p. 57)*.
 
-Existem várias escalas: Mulliken (média da EI e da AE), Allred e Rochow (atração proporcional a Z\*/r²), Sanderson,
-Pearson, Allen (energias de configuração) e outras *(Tabela 3.4, p. 58)*. Na maioria dos casos elas dão valores
-parecidos, com exceções sobretudo entre os metais de transição *(p. 57)*.
+Existem várias escalas: Mulliken (média da EI e da AE), Allred e Rochow (atração proporcional a Z\*/r²), Sanderson, Pearson, Allen (energias de configuração) e outras *(Tabela 3.4, p. 58)*. Na maioria dos casos elas dão valores parecidos, com exceções sobretudo entre os metais de transição *(p. 57)*.
 
-> **Convenção deste site: qual escala.** A tabela mostra a **escala de Pauling**, com os valores do CRC para o estado de
-> oxidação mais comum *(84ª ed., p. 9-74)*. O CRC cita como referências o livro de Pauling (1960) e os trabalhos de Allred
-> (1961) e de Allen (1989) *(p. 9-74)*. **A tabela principal do Miessler não é a de Pauling:** a Tabela 3.5 traz a
-> escala de **Allen** (a Tabela 3.3 traz valores históricos de Pauling) (Mann, Meek e Allen, 2000), baseada nas energias de configuração e multiplicada por uma constante
-> para ficar em "unidades de Pauling" *(p. 57–58)*. Por isso os números do livro e os da tabela abaixo não coincidem
-> exatamente. Na escala de Pauling do CRC, He, Ne, Ar, Kr, Rn e alguns lantanídeos (Pm, Eu, Tb, Yb) não têm valor: os
-> cards aparecem vazios.
+> **Convenção deste site: qual escala.** Mostramos a **escala de Pauling**, com os valores do CRC para o estado de oxidação mais comum *(84ª ed., p. 9-74)*. O CRC cita como referências o livro de Pauling (1960) e os trabalhos de Allred (1961) e de Allen (1989) *(p. 9-74)*. **A tabela principal do Miessler não é a de Pauling:** a Tabela 3.5 traz a escala de **Allen** (a Tabela 3.3 traz valores históricos de Pauling) (Mann, Meek e Allen, 2000), baseada nas energias de configuração e multiplicada por uma constante para ficar em "unidades de Pauling" *(p. 57–58)*. Por isso os números do livro e os do site não coincidem exatamente. Na escala de Pauling do CRC, He, Ne, Ar, Kr, Rn e alguns lantanídeos (Pm, Eu, Tb, Yb) não têm valor: os cards aparecem vazios.
 
-No conjunto, o flúor é o mais eletronegativo, e os valores caem conforme se anda para o canto inferior esquerdo da tabela
-*(p. 59)*. A ressalva é a do hélio e do neônio: na escala de Allen eles têm valores calculados altos, mas não se conhece composto
-estável de nenhum dos dois *(p. 59)*. O hidrogênio fica no grupo 1, mas sua eletronegatividade é bem diferente da dos
-metais alcalinos *(p. 59)*.
+No conjunto, o flúor é o mais eletronegativo, e os valores caem conforme se anda para o canto inferior esquerdo da tabela *(p. 59)*. A ressalva é a do hélio e do neônio: na escala de Allen eles têm valores calculados altos, mas não se conhece composto estável de nenhum dos dois *(p. 59)*. O hidrogênio fica no grupo 1, mas sua eletronegatividade é bem diferente da dos metais alcalinos *(p. 59)*.
 
-A diferença de eletronegatividade entre dois átomos ligados é uma medida útil da **polaridade** e do **caráter iônico** da
-ligação *(CRC, 84ª ed., p. 9-74)*. Lembre que a eletronegatividade de um átomo pode mudar com o ambiente da molécula, e
-nenhuma escala funciona bem em todas as situações *(p. 58)*.
+A diferença de eletronegatividade entre dois átomos ligados é uma medida útil da **polaridade** e do **caráter iônico** da ligação *(CRC, 84ª ed., p. 9-74)*. Lembre que a eletronegatividade de um átomo pode mudar com o ambiente da molécula, e nenhuma escala funciona bem em todas as situações *(p. 58)*.
 
-## A tabela periódica viva
+  </EntendaMelhor>
+</Cena>
 
-Agora junte tudo. Na tabela, o **raio** aparece como o diâmetro do círculo desenhado em cada card; a energia de ionização, a afinidade
-eletrônica e a eletronegatividade aparecem em cor (com legenda) ou como valor. Procure as tendências e as exceções antes
-de ler a próxima seção: onde a EI quebra a subida no segundo período? Em que grupo o raio salta?
+<Cena id="excecoes-da-ionizacao" titulo="As quebras da energia de ionização: B e O">
+  <ExcecoesEI
+    client:visible
+    descricao="Gráfico da primeira energia de ionização do lítio ao neônio. Primeiro o aluno prevê, em cada quebra, se o boro e depois o oxigênio ficam acima ou abaixo do vizinho anterior; depois a curva aparece inteira. Tocar no boro ou no oxigênio abre um cartão colado ao ponto com as caixas de orbitais dos dois vizinhos e a causa de cada quebra."
+  />
+  <Legenda>
+    A <Termo id="energia-de-ionizacao">energia de ionização</Termo> tem duas quebras: B abaixo de Be, O abaixo de N. Preveja antes de ver.
+  </Legenda>
+  <EntendaMelhor titulo="As duas anomalias, explicadas">
 
-<TabelaPeriodica
-  client:visible
-  propriedade="raio"
-  descricao="Tabela periódica dos elementos de Z = 1 a 86 em que o diâmetro do círculo de cada card é proporcional ao raio covalente (Cordero, 2008); um alternador marcado como teste troca para o raio de van der Waals. Outras propriedades (energia de ionização, afinidade eletrônica, eletronegatividade de Pauling e Z efetiva) aparecem em cor com legenda ou como valor. Setas do teclado movem entre os elementos e Enter abre o card com os valores e as fontes."
-/>
+A energia de ionização (EI) é a energia necessária para remover um elétron de um átomo ou íon gasoso, A<sup>n+</sup>(g) → A<sup>(n+1)+</sup>(g) + e⁻; com n = 0, é a primeira energia de ionização *(Miessler, 5ª ed., p. 36)*.
 
-A posição dos lantanídeos segue a Fig. 2.9 do Miessler: o lantânio no grupo 3 e os elementos de Z = 58 a 71 numa série
-própria, que enche os orbitais 4f *(p. 29)*.
+Quatro regras ajudam a ler a tabela de EI, da mais forte à mais sutil:
 
-## As anomalias, explicadas
+- **A queda de um período para o seguinte.** O primeiro elétron de um novo período ocupa um nível de n maior e está bem mais acima em energia, então a EI despenca nesse ponto *(p. 37)*.
+- **A subida ao longo do período.** Acompanha a carga nuclear que cresce e é o efeito de maior tamanho *(p. 36–37)*.
+- **A descida ao longo do grupo.** O elétron externo fica cada vez mais longe do núcleo, então sai com mais facilidade; a variação é menor que no período *(p. 37)*.
+- **O achatamento nos metais de transição.** Carga nuclear e blindagem quase se compensam, e os valores variam pouco *(p. 37)*.
 
-As duas quebras na subida da EI no segundo período são as mais cobradas em prova *(p. 36–37)*. Os valores são do CRC
-*(84ª ed., p. 10-178)*:
+Os valores de EI deste módulo vêm do CRC, em eV *(84ª ed., p. 10-178 e 10-179)*; o gráfico do Miessler usa kJ mol⁻¹ *(Fig. 2.13, p. 37)*.
 
-- **Be (9,32 eV) maior que B (8,30 eV).** O boro é o primeiro elemento com um elétron 2p. O 2p tem energia maior que o 2s
-  e é em parte blindado pelos elétrons 2s; por isso sai com mais facilidade que um elétron 2s do berílio *(p. 36)*.
-- **N (14,53 eV) maior que O (13,62 eV).** No oxigênio, o quarto elétron 2p divide um orbital com outro elétron. A
-  repulsão do par (Π<sub>c</sub>) facilita a saída desse elétron; o nitrogênio, com os três elétrons 2p em orbitais
-  separados, não tem essa repulsão *(p. 36–37)*.
+As duas quebras na subida da EI no segundo período são as mais cobradas em prova *(p. 36–37)*. Os valores são do CRC *(84ª ed., p. 10-178)*:
 
-O mesmo desenho se repete a cada período: no terceiro (Na a Ar) e, se ignorarmos os metais de transição, no quarto (K a Kr) *(p. 37)*. A Fig. 2.14 do
-Miessler mostra por que os mesmos picos e vales aparecem na primeira e na segunda EI e na AE: eles dependem do **número de
-elétrons** da espécie, e não do elemento (máximos em 4 e 10 elétrons, mínimos em 5 e 11) *(p. 38)*.
+- **Be (9,32 eV) maior que B (8,30 eV).** O boro é o primeiro elemento com um elétron 2p. O 2p tem energia maior que o 2s e é em parte blindado pelos elétrons 2s; por isso sai com mais facilidade que um elétron 2s do berílio *(p. 36)*.
+- **N (14,53 eV) maior que O (13,62 eV).** No oxigênio, o quarto elétron 2p divide um orbital com outro elétron. A repulsão do par (Π<sub>c</sub>) facilita a saída desse elétron; o nitrogênio, com os três elétrons 2p em orbitais separados, não tem essa repulsão *(p. 36–37)*.
 
-## Para ir além
+O mesmo desenho se repete a cada período: no terceiro (Na a Ar) e, se ignorarmos os metais de transição, no quarto (K a Kr) *(p. 37)*. A Fig. 2.14 do Miessler mostra por que os mesmos picos e vales aparecem na primeira e na segunda EI e na AE: eles dependem do **número de elétrons** da espécie, e não do elemento (máximos em 4 e 10 elétrons, mínimos em 5 e 11) *(p. 38)*.
 
-- J. C. Slater, *Atomic shielding constants*, Phys. Rev. 1930, 36, 57, https://doi.org/10.1103/PhysRev.36.57 (o artigo
-  original das regras; neste módulo, as regras vêm do Miessler).
-- E. Clementi e D. L. Raimondi, *Atomic screening constants from SCF functions*, J. Chem. Phys. 1963, 38, 2686,
-  https://doi.org/10.1063/1.1733573.
-- B. Cordero et al., *Covalent radii revisited*, Dalton Trans. 2008, 2832, https://doi.org/10.1039/b801115j.
-- J. B. Mann, T. L. Meek e L. C. Allen, J. Am. Chem. Soc. 2000, 122, 2780 (a escala de Allen usada pelo Miessler,
-  *p. 58*).
-- S.-G. Wang e W. H. E. Schwarz, Angew. Chem. Int. Ed. 2009, 48, 3404 (perspectivas recentes sobre configuração
-  eletrônica e o sistema periódico, indicado pelo Miessler, *p. 29, nota XV*).
-- NIST, *Atomic Spectra Database*, https://physics.nist.gov/asd (energias de ionização e níveis atômicos; citado pelo
-  Miessler, *p. 40*).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ionizacao-sucessiva" titulo="Ionizações sucessivas: o salto no fim da valência">
+  <IonizacaoSucessiva
+    client:visible
+    elementos={['Na', 'Mg', 'Al', 'Si']}
+    elemento="Na"
+    descricao="Gráfico em escala logarítmica das energias de ionização sucessivas (EI1, EI2, EI3...) de um átomo, com botões para Na, Mg, Al e Si. Cada camada tem cor, traço e marcador próprios. Tocar num ponto abre um cartão com o valor, o subnível de onde sai o elétron e quantas vezes a energia subiu em relação à anterior."
+  />
+  <Legenda>
+    Cada elétron custa mais que o anterior; o grande salto marca a camada interna. Os pontos antes dele são os elétrons de valência.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vêm os dados e como ler o salto">
+
+Os valores das EI sucessivas vêm do CRC *(84ª ed., p. 10-178 e 10-180; arquivo `src/data/ionizacao-sucessiva.json`)*, em escala logarítmica para que a diferença entre elas caiba num só eixo. Cada elétron que sai deixa o íon mais carregado, e o seguinte é mais difícil de remover; o **salto grande** marca a passagem da camada de valência para o caroço, mais interno e mais preso *(a ideia geral segue a explicação de EI do Miessler, p. 36–37; a leitura "salto = troca de camada" é interpretação nossa, conferida nos dados pelos testes do site)*.
+
+  </EntendaMelhor>
+</Cena>
 
 ## Pratique
 
@@ -336,13 +326,19 @@ Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho a
 <Questao id="estrutura-atomica-04" numero={4} />
 <Questao id="estrutura-atomica-05" numero={5} />
 
+## Para ir além
+
+- J. C. Slater, *Atomic shielding constants*, Phys. Rev. 1930, 36, 57, https://doi.org/10.1103/PhysRev.36.57 (o artigo original das regras; neste módulo, as regras vêm do Miessler).
+- E. Clementi e D. L. Raimondi, *Atomic screening constants from SCF functions*, J. Chem. Phys. 1963, 38, 2686, https://doi.org/10.1063/1.1733573.
+- B. Cordero et al., *Covalent radii revisited*, Dalton Trans. 2008, 2832, https://doi.org/10.1039/b801115j.
+- J. B. Mann, T. L. Meek e L. C. Allen, J. Am. Chem. Soc. 2000, 122, 2780 (a escala de Allen usada pelo Miessler, *p. 58*).
+- S.-G. Wang e W. H. E. Schwarz, Angew. Chem. Int. Ed. 2009, 48, 3404 (perspectivas recentes sobre configuração eletrônica e o sistema periódico, indicado pelo Miessler, *p. 29, nota XV*).
+- NIST, *Atomic Spectra Database*, https://physics.nist.gov/asd (energias de ionização e níveis atômicos; citado pelo Miessler, *p. 40*).
+
 ## Referências
 
-- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, seções 2.2 e 2.3, p. 21–40, e
-  seção 3.2.3, p. 57–59.
-- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press, 2003–2004, p. 1-19 e 1-20 (configurações),
-  9-74 (eletronegatividade), 10-147 e 10-148 (afinidade eletrônica), 10-178 e 10-179 (energia de ionização).
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, seções 2.2 e 2.3, p. 21–40, e seção 3.2.3, p. 57–59.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press, 2003–2004, p. 1-19 e 1-20 (configurações), 9-74 (eletronegatividade), 10-147 e 10-148 (afinidade eletrônica), 10-178 a 10-180 (energia de ionização, inclusive sucessivas).
 - B. Cordero et al., Dalton Trans. 2008, 2832 (raios covalentes; a conferir no artigo).
-- A. Bondi, J. Phys. Chem. 1964, 68, 441, e M. Mantina et al., J. Phys. Chem. A 2009, 113, 5806 (raios de van der Waals;
-  a conferir nos artigos).
+- A. Bondi, J. Phys. Chem. 1964, 68, 441, e M. Mantina et al., J. Phys. Chem. A 2009, 113, 5806 (raios de van der Waals; a conferir nos artigos).
 - E. Clementi e D. L. Raimondi, J. Chem. Phys. 1963, 38, 2686 (Z<sub>ef</sub>; a conferir no artigo).

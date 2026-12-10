@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Em água, \\ce{HClO4}, \\ce{HCl}, \\ce{H2SO4} e \\ce{HNO3} se comportam como igualmente fortes. Para ordenar a força desses ácidos, qual solvente é o mais adequado?",
+  "alternativas": [
+    {
+      "texto": "Ácido acético glacial, um solvente anfótero menos básico que a água.",
+      "correta": true,
+      "porque": "Sendo pouco básico, ele não consegue nivelar esses ácidos: a diferença de força aparece (HClO₄ > HCl > H₂SO₄ > HNO₃, Miessler p. 171)."
+    },
+    {
+      "texto": "Amônia líquida, por ser mais básica que a água.",
+      "correta": false,
+      "porque": "Um solvente mais básico nivela ainda mais: todos esses ácidos doam o próton por completo e viram \\ce{NH4+}."
+    },
+    {
+      "texto": "Água, porque ela dissocia todos igualmente e assim se comparam.",
+      "correta": false,
+      "porque": "Dissociar por igual é exatamente o nivelamento: todos viram \\ce{H3O+}, e a diferença de força desaparece."
+    },
+    {
+      "texto": "Água com um pouco de base adicionada, para neutralizar o excesso de H₃O⁺.",
+      "correta": false,
+      "porque": "A base consumiria o ácido em vez de revelar a sua força, e a água continuaria nivelando todos a H₃O⁺."
+    }
+  ],
+  "dicas": [
+    "O ácido mais forte possível em um solvente é o cátion do próprio solvente (\\ce{H3O+} em água).",
+    "Quanto mais básico o solvente, mais ácidos ele consegue nivelar.",
+    "Para diferenciar, o solvente deve ser pouco básico, mas ainda capaz de receber um próton."
+  ],
+  "resolucao": "Em água, esses ácidos doam o próton por completo e a espécie ácida é \\ce{H3O+}: nivelados. Para vê-los distintos, usa-se um solvente anfótero menos básico, como o ácido acético glacial, em que a ordem é HClO₄ > HCl > H₂SO₄ > HNO₃. Amônia líquida, mais básica, nivelaria ainda mais; um solvente aprótico não ioniza o ácido.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Química Inorgânica, 5ª ed., p. 170–171",
+    "dados": "ordem em ácido acético glacial: Miessler p. 171 (via src/data/acidos-e-bases.json, ORDEM_EM_ACETICO)"
+  },
+  "modulo": "acidos-e-bases",
+  "revisao": "ia"
+}

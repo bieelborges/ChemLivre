@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Em metanol, o ácido mais forte possível é \\ce{CH3OH2+} (pKa = 0 na escala do próprio metanol). Ajuste o pKa mais alto que o metanol ainda consegue distinguir, isto é, o pKíon do metanol a 25 °C.",
+  "min": 0,
+  "max": 30,
+  "passo": 0.1,
+  "unidade": "",
+  "resposta": 16.6,
+  "tolerancia": 0.5,
+  "dicas": [
+    "A janela de um solvente anfótero vai do seu ácido (pKa = 0) até o limite em que o ácido é mais fraco que o próprio solvente.",
+    "Esse limite superior é o pKíon (autoprotólise): \\ce{2 CH3OH <=> CH3OH2+ + CH3O-}.",
+    "Compare com a água: a janela vai até 14. O metanol é um ácido um pouco mais fraco que a água."
+  ],
+  "resolucao": "A janela de acidez de um solvente anfótero vai de 0 até o seu pKíon. No metanol, pKíon = 16,6 a 25 °C (a água tem 14,0). Ácidos mais fortes que \\ce{CH3OH2+} são nivelados; ácidos mais fracos que o próprio metanol não ionizam. Atenção: valores de pKa só se comparam na mesma escala, isto é, no mesmo solvente.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Química Inorgânica, 5ª ed., Tabela 6.2, p. 169; efeito nivelador, p. 170–171",
+    "dados": "pKíon do metanol (16,6): src/data/acidos-e-bases.json, Miessler Tab. 6.2, p. 169; a janela 0 a pKíon é derivada"
+  },
+  "modulo": "acidos-e-bases",
+  "revisao": "ia"
+}

@@ -22,27 +22,25 @@
     molecula as buscar,
     noDoFluxograma,
     nomeDoElemento,
-    tabelaDe,
     type Vec,
   } from '../../lib/simetria';
   import Vista2D from './Vista2D.svelte';
+  import EscolhaMolecula from './EscolhaMolecula.svelte';
+  import { ESCOLHER_MOLECULA, pedidoEhParaMim, type PedidoDeMolecula } from './eventos';
   import { melhorVista } from './vista';
   import type { ElementoDesenho } from './tipos';
 
   interface Props {
     /** id da molécula em src/data/simetria.json (ex.: "NH3") */
     molecula: string;
-    modo?: 'painel' | 'passo-a-passo';
     /** descrição em texto do recurso (obrigatória, para leitor de tela) */
     descricao: string;
   }
-  let { molecula: inicial, modo: modoInicial = 'painel', descricao }: Props = $props();
+  let { molecula: inicial, descricao }: Props = $props();
 
   const subscrito = (f: string) => f.replace(/\d/g, (d) => '₀₁₂₃₄₅₆₇₈₉'[Number(d)]);
   // svelte-ignore state_referenced_locally
   let molId = $state(buscar(inicial) ? inicial : 'NH3');
-  // svelte-ignore state_referenced_locally
-  let modo = $state(modoInicial);
   const mol = $derived(buscar(molId)!);
   const c0 = $derived(centroDe(mol));
   const raioCena = $derived(Math.max(...mol.atomos.map((a) => Math.hypot(a.x - c0[0], a.y - c0[1], a.z - c0[2]))));
@@ -103,7 +101,6 @@
   // ---------- o grupo no fim ----------
   const folha = $derived(fim ? atual : null);
   const grupo = $derived(folha ? grupoDaFolha(folha, nPrincipal) : null);
-  const tabela = $derived(grupo ? tabelaDe(grupo) : undefined);
 
   // ---------- o que a figura realça em cada pergunta ----------
   const paralelo = (a: Vec, b: Vec) => Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b)) > 0.999;
@@ -154,73 +151,110 @@
   // ---------- textos ----------
   const ehIdentificar = (id: string) => noDoFluxograma(id)?.tipo === 'identificar';
   const textoResposta = (r: boolean | number) => (typeof r === 'number' ? `C${r}` : r ? 'Sim' : 'Não');
-  // Para onde leva o "sim" ou o "não" de uma pergunta. Se a próxima pergunta é do MESMO passo, diz "próxima pergunta"
-  // (e não "passo 1" de novo, que parecia um laço de volta ao início).
-  const destino = (v: string | null, de?: { passo: number }) => {
-    if (!v) return '—';
-    const no = noDoFluxograma(v);
-    if (!no) return v;
-    return de && no.passo === de.passo ? 'próxima pergunta' : `passo ${no.passo}`;
-  };
-  const estadoNo = (id: string) => {
-    if (id === atual && !fim) return 'atual';
-    if (passos.some((p) => p.no === id)) return 'feito';
-    return 'outro';
-  };
-  const respostaDada = (id: string) => passos.find((p) => p.no === id);
-  // grupos de nós por passo do livro (para o painel)
-  const porPasso = [1, 2, 3, 4, 5, 6].map((k) => ({ passo: k, nos: FLUXOGRAMA.nos.filter((n) => n.passo === k) }));
-  const TITULO_PASSO: Record<number, string> = {
-    1: 'Passo 1 · grupos de simetria muito baixa ou muito alta',
-    2: 'Passo 2 · eixo principal',
-    3: 'Passo 3 · eixos C₂ perpendiculares',
-    4: 'Passo 4 · plano horizontal',
-    5: 'Passo 5 · planos verticais',
-    6: 'Passo 6 · eixo S₂ₙ',
-  };
-  const fmt = (v: number | string) => (typeof v === 'number' ? String(v).replace('.', ',').replace('-', '−') : v);
   const paginaTabela = (t: { fonte: string }) => t.fonte.match(/p\. \d+/)?.[0] ?? '';
   const paginaMol = $derived(mol.grupo_no_livro.replace(/^.*\(Pearson, 2014\), /, '').replace(/ \(.*\)$/, ''));
+
+  // ---------- o desenho do fluxograma (SVG) ----------
+  // A figura do livro (Fig. 4.7) tem 9 perguntas e os grupos no fim. As perguntas de "complemento" (grupos de simetria baixa e
+  // alta, Tab. 4.2–4.3) viram DUAS caixas ("C1·Cs·Ci" e "Td·Oh·Ih·C∞v·D∞h"): a pergunta aparece na barra, a caixa acende.
+  const BAIXA = ['C1', 'Cs', 'Ci'];
+  const ALTA = ['Td', 'Oh', 'Ih', 'C∞v', 'D∞h'];
+  /** Qual caixa do desenho representa este nó ou este grupo final. */
+  const forma = (id: string) => {
+    if (id === 'baixa_E' || id === 'baixa_plano' || BAIXA.includes(id)) return 'T_baixa';
+    if (id.startsWith('alta_') || ALTA.includes(id)) return 'T_alta';
+    return id;
+  };
+  type Tipo = 'losango' | 'retangulo' | 'caixa' | 'folha';
+  // x, y do centro; meia-largura e meia-altura de cada tipo
+  const MEIA: Record<Tipo, [number, number]> = { losango: [58, 29], retangulo: [46, 22], caixa: [56, 20], folha: [26, 13] };
+  const FORMAS: Record<string, { x: number; y: number; tipo: Tipo; rotulo: string[] }> = {
+    baixa: { x: 66, y: 50, tipo: 'losango', rotulo: ['simetria', 'muito baixa?'] },
+    alta: { x: 216, y: 50, tipo: 'losango', rotulo: ['simetria', 'muito alta?'] },
+    principal: { x: 366, y: 50, tipo: 'retangulo', rotulo: ['eixo principal', 'Cn (maior n)'] },
+    c2perp: { x: 516, y: 50, tipo: 'losango', rotulo: ['n eixos C₂', '⟂ a Cn?'] },
+    sh_D: { x: 666, y: 50, tipo: 'losango', rotulo: ['plano σh?'] },
+    sd_D: { x: 816, y: 50, tipo: 'losango', rotulo: ['planos σd?'] },
+    sh_C: { x: 516, y: 190, tipo: 'losango', rotulo: ['plano σh?'] },
+    sv_C: { x: 666, y: 190, tipo: 'losango', rotulo: ['planos σv?'] },
+    s2n: { x: 816, y: 190, tipo: 'losango', rotulo: ['eixo S₂ₙ', 'colinear?'] },
+    T_baixa: { x: 66, y: 140, tipo: 'caixa', rotulo: ['C1 · Cs · Ci'] },
+    T_alta: { x: 216, y: 140, tipo: 'caixa', rotulo: ['Td · Oh · Ih', 'C∞v · D∞h'] },
+    Dnh: { x: 666, y: 118, tipo: 'folha', rotulo: ['Dnh'] },
+    Dnd: { x: 816, y: 118, tipo: 'folha', rotulo: ['Dnd'] },
+    Dn: { x: 925, y: 50, tipo: 'folha', rotulo: ['Dn'] },
+    Cnh: { x: 516, y: 285, tipo: 'folha', rotulo: ['Cnh'] },
+    Cnv: { x: 666, y: 285, tipo: 'folha', rotulo: ['Cnv'] },
+    S2n: { x: 816, y: 285, tipo: 'folha', rotulo: ['S2n'] },
+    Cn: { x: 925, y: 190, tipo: 'folha', rotulo: ['Cn'] },
+  };
+  const NOS_DESENHADOS = ['baixa', 'alta', 'principal', 'c2perp', 'sh_D', 'sd_D', 'sh_C', 'sv_C', 's2n'];
+  // setas: saem dos dados (sim/não de cada pergunta), nada digitado à mão
+  const setas = NOS_DESENHADOS.flatMap((id) => {
+    const no = noDoFluxograma(id)!;
+    const alvos: { para: string; rot: string }[] = [{ para: forma(no.sim ?? ''), rot: ehIdentificar(id) ? '' : 'sim' }];
+    if (no.nao) alvos.push({ para: forma(no.nao), rot: 'não' });
+    return alvos.map((a) => {
+      const A = FORMAS[id];
+      const B = FORMAS[a.para];
+      const [ah, av] = MEIA[A.tipo];
+      const [bh, bv] = MEIA[B.tipo];
+      const horizontal = Math.abs(B.x - A.x) > Math.abs(B.y - A.y);
+      const sx = Math.sign(B.x - A.x);
+      const sy = Math.sign(B.y - A.y);
+      const x1 = horizontal ? A.x + sx * ah : A.x;
+      const y1 = horizontal ? A.y : A.y + sy * av;
+      const x2 = horizontal ? B.x - sx * bh : B.x;
+      const y2 = horizontal ? B.y : B.y - sy * bv;
+      return { de: id, para: a.para, rot: a.rot, x1, y1, x2, y2, lx: horizontal ? (x1 + x2) / 2 : x1 + 12, ly: horizontal ? y1 - 5 : (y1 + y2) / 2 + 4 };
+    });
+  });
+  const percorrida = (de: string, para: string) =>
+    passos.some((p) => {
+      const no = noDoFluxograma(p.no)!;
+      const dest = p.resposta === false ? no.nao : no.sim;
+      return forma(p.no) === de && forma(dest ?? '') === para;
+    });
+  const formaAtual = $derived(fim ? null : forma(atual));
+  const estadoForma = (id: string) => {
+    if (id === formaAtual) return 'atual';
+    if (fim && folha && forma(folha) === id) return 'chegou';
+    if (passos.some((p) => forma(p.no) === id)) return 'feito';
+    return 'outro';
+  };
+  /** O que está escrito na forma: a resposta já dada (C3) ou, na folha, o grupo de verdade (D3h no lugar de Dnh). */
+  const rotuloDaForma = (id: string): string[] => {
+    const f = FORMAS[id];
+    if (estadoForma(id) === 'chegou' && grupo) return [grupo];
+    if (id === 'principal') {
+      const dado = passos.find((p) => p.no === 'principal');
+      if (dado) return ['eixo principal', textoResposta(dado.resposta)];
+    }
+    return f.rotulo;
+  };
+  const uid = $props.id();
+
+  let raiz: HTMLElement | undefined = $state();
+  // A ficha da galeria pode pedir uma molécula ("ver as operações do XeF₄"): ouvimos o recado na janela.
+  $effect(() => {
+    const ouvir = (e: Event) => {
+      const pedido = (e as CustomEvent<PedidoDeMolecula>).detail;
+      if (pedido.alvo === 'fluxograma' && pedidoEhParaMim(pedido, raiz) && buscar(pedido.molecula)) molId = pedido.molecula;
+    };
+    window.addEventListener(ESCOLHER_MOLECULA, ouvir);
+    return () => window.removeEventListener(ESCOLHER_MOLECULA, ouvir);
+  });
 </script>
 
-{#snippet pergunta(id: string)}
-  {@const no = noDoFluxograma(id)!}
-  <p class="pergunta">{no.pergunta.replace(/\(Cn, o eixo principal\)/, '(o eixo principal)')}</p>
-  {#if ehIdentificar(id)}
-    <div class="respostas" role="group" aria-label="Escolha a ordem do eixo principal">
-      {#each [2, 3, 4, 5, 6] as n}
-        <button type="button" class="botao botao-secundario" onclick={() => responder(n)}>C{subscrito(String(n))}</button>
-      {/each}
-    </div>
-  {:else}
-    <div class="respostas" role="group" aria-label="Responda sim ou não">
-      <button type="button" class="botao botao-secundario" onclick={() => responder(true)}>Sim</button>
-      <button type="button" class="botao botao-secundario" onclick={() => responder(false)}>Não</button>
-    </div>
-  {/if}
-  {#if no.complemento}<p class="legenda">Detalhe que não está na figura do livro (Miessler, Tab. 4.2–4.3, p. 82–83).</p>{/if}
-{/snippet}
-
-<section class="fluxograma cartao" aria-labelledby="titulo-fluxo">
+<section bind:this={raiz} class="fluxograma cartao" aria-labelledby={`${uid}-t`}>
   <header class="topo">
-    <h3 id="titulo-fluxo">Fluxograma: qual é o grupo de ponto?</h3>
-    <label class="rotulo escolha">
-      Molécula
-      <select bind:value={molId}>
-        {#each MOLECULAS as m}<option value={m.id}>{formulaUnicode(m.formula ?? m.id)} · {m.nome.replace(/ \(.*\)$/, '')}</option>{/each}
-      </select>
-    </label>
+    <h3 id={`${uid}-t`}>Qual é o grupo de ponto?</h3>
+    <EscolhaMolecula bind:valor={molId} rotulo="Molécula do fluxograma" />
   </header>
   <p class="so-leitor">{descricao}</p>
 
-  <div class="alternador" role="group" aria-label="Teste: painel inteiro ou uma pergunta por vez">
-    <span class="legenda">Teste:</span>
-    <button type="button" class="opcao" aria-pressed={modo === 'painel'} onclick={() => (modo = 'painel')}>Painel</button>
-    <button type="button" class="opcao" aria-pressed={modo === 'passo-a-passo'} onclick={() => (modo = 'passo-a-passo')}>Uma pergunta por vez</button>
-  </div>
-
-  <div class="corpo" class:painel-largo={modo === 'painel'}>
-    <div class="figura">
+  <div class="alto">
+    <div class="molecula">
       <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions -->
       <div
         class="quadro"
@@ -252,105 +286,78 @@
         <button type="button" class="botao botao-secundario" onclick={() => (az += 15)} aria-label="Girar para a direita">→</button>
         <button type="button" class="botao botao-secundario" onclick={() => (inc = Math.min(85, inc + 15))} aria-label="Olhar mais de cima">↑</button>
         <button type="button" class="botao botao-secundario" onclick={() => (inc = Math.max(-85, inc - 15))} aria-label="Olhar mais de baixo">↓</button>
-        {#if !fim}
-          <button type="button" class="opcao" aria-pressed={dica} onclick={() => (dica = !dica)}>Mostrar o que a pergunta procura</button>
-        {/if}
+        <button type="button" class="opcao" aria-pressed={dica} disabled={fim} onclick={() => (dica = !dica)}>Mostrar o que procuro</button>
       </div>
     </div>
 
-    <div class="perguntas">
-      <div aria-live="polite">
-        {#if aviso}<p class="msg erro">{aviso}</p>{/if}
-      </div>
-
-      {#if modo === 'passo-a-passo'}
-        <!-- UMA PERGUNTA POR VEZ -->
-        {#if passos.length}
-          <ol class="trilha" aria-label="Respostas dadas">
-            {#each passos as p}
-              <li><span class="legenda">passo {noDoFluxograma(p.no)?.passo}</span> {textoResposta(p.resposta)}</li>
-            {/each}
-          </ol>
-        {/if}
-        {#if !fim}
-          <div class="cartao-pergunta atual">
-            <p class="rotulo">Pergunta {passos.length + 1} · passo {noDoFluxograma(atual)?.passo} do livro</p>
-            {@render pergunta(atual)}
-          </div>
-        {/if}
-      {:else}
-        <!-- PAINEL INTEIRO -->
-        {#each porPasso as grupoPasso}
-          <div class="passo">
-            <p class="rotulo">{TITULO_PASSO[grupoPasso.passo]}</p>
-            <div class="nos" class:dois={grupoPasso.nos.length > 1}>
-              {#each grupoPasso.nos as no}
-                {@const est = estadoNo(no.id)}
-                {@const dada = respostaDada(no.id)}
-                <div class={`cartao-pergunta ${est}`} aria-current={est === 'atual' ? 'step' : undefined}>
-                  {#if est === 'atual'}
-                    {@render pergunta(no.id)}
-                  {:else}
-                    <p class="pergunta">{no.pergunta}</p>
-                    {#if dada}
-                      <p class="legenda resposta">Resposta: <strong>{textoResposta(dada.resposta)}</strong>{dada.errosAntes ? ` (depois de ${dada.errosAntes} tentativa${dada.errosAntes > 1 ? 's' : ''})` : ''}</p>
-                    {:else if !ehIdentificar(no.id)}
-                      <p class="legenda">Sim → {destino(no.sim, no)} · Não → {destino(no.nao, no)}</p>
-                    {/if}
-                  {/if}
-                </div>
-              {/each}
-            </div>
-          </div>
-        {/each}
-      {/if}
-
+    <!-- A barra de pergunta tem altura fixa: o que muda é o conteúdo, os botões não saem do lugar -->
+    <div class="barra" aria-live="polite">
       {#if fim && grupo}
-        <div class="resultado" role="status">
-          <p class="rotulo">Grupo de ponto</p>
-          <p class="grupo mono">{grupo}</p>
-          <p>
-            {grupo === certo.grupo ? 'Confere com o modelo (busca numérica dos elementos)' : 'Diferente do modelo: avise-nos'}
-            {grupo === mol.grupo ? ` e com o livro (${paginaMol}).` : '.'}
-            {errosTotal === 0 ? ' Tudo certo de primeira.' : ` Tentativas erradas no caminho: ${errosTotal}.`}
-          </p>
-          {#if tabela}
-            <div class="rolagem">
-              <table class="caracteres">
-                <caption class="legenda">Tabela de caracteres do {grupo} (Miessler, Apêndice C, {paginaTabela(tabela)}){tabela.ordem === null ? '; ordem infinita, lista parcial' : `; ordem ${tabela.ordem}`}</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">{grupo}</th>
-                    {#each tabela.operacoes as o}<th scope="col" class="mono">{o}</th>{/each}
-                    <th scope="col">funções</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {#each tabela.irreps as ir}
-                    <tr>
-                      <th scope="row" class="mono">{ir.nome}</th>
-                      {#each ir.caracteres as c}<td class="mono">{fmt(c)}</td>{/each}
-                      <td class="legenda">{ir.funcoes ?? ''}</td>
-                    </tr>
-                  {/each}
-                </tbody>
-              </table>
-            </div>
-            {#if tabela.nota}<p class="legenda">{tabela.nota}</p>{/if}
-          {/if}
+        <p class="rotulo">Grupo de ponto</p>
+        <p class="grupo mono">{grupo}</p>
+        <p class="resumo">
+          {grupo === certo.grupo ? 'Confere com o modelo' : 'Diferente do modelo: avise-nos'}{grupo === mol.grupo ? ` e com o livro (${paginaMol})` : ''}.
+          {errosTotal === 0 ? 'Sem erros.' : `Erros no caminho: ${errosTotal}.`}
+        </p>
+        <div class="respostas">
           <button type="button" class="botao botao-principal" onclick={recomecar}>Classificar de novo</button>
         </div>
+      {:else}
+        {@const no = noDoFluxograma(atual)!}
+        <p class="rotulo">Pergunta {passos.length + 1}{no.complemento ? ' · detalhe das Tab. 4.2–4.3' : ''}</p>
+        <p class="pergunta">{no.pergunta.replace(/\(Cn, o eixo principal\)/, '(o eixo principal)')}</p>
+        <div class="respostas" role="group" aria-label={ehIdentificar(atual) ? 'Ordem do eixo principal' : 'Responda sim ou não'}>
+          {#if ehIdentificar(atual)}
+            {#each [2, 3, 4, 5, 6] as n}
+              <button type="button" class="botao botao-secundario" onclick={() => responder(n)}>C{subscrito(String(n))}</button>
+            {/each}
+          {:else}
+            <button type="button" class="botao botao-secundario" onclick={() => responder(true)}>Sim</button>
+            <button type="button" class="botao botao-secundario" onclick={() => responder(false)}>Não</button>
+          {/if}
+        </div>
+        {#if aviso}<p class="msg erro">{aviso}</p>{/if}
       {/if}
     </div>
   </div>
-  <p class="legenda fonte">Perguntas: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Fig. 4.7, p. 81 (os detalhes dos grupos de simetria baixa e alta vêm das Tab. 4.2–4.3, p. 82–83).</p>
+
+  <!-- O FLUXOGRAMA: nós, setas, decisões sim/não; o caminho percorrido fica em destaque -->
+  <div class="rolagem" tabindex="0" role="group" aria-label="Fluxograma dos grupos de ponto (role para o lado, se precisar)">
+    <svg viewBox="0 0 960 310" class="desenho" role="img" aria-label="Fluxograma: perguntas em losangos, resposta sim ou não nas setas, grupos de ponto no fim. O caminho já respondido está destacado.">
+      <defs>
+        <marker id={`${uid}-a`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="ponta" /></marker>
+        <marker id={`${uid}-b`} viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="ponta feita" /></marker>
+      </defs>
+      {#each setas as s}
+        {@const feita = percorrida(s.de, s.para)}
+        <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} class="seta" class:feita marker-end={`url(#${uid}-${feita ? 'b' : 'a'})`} />
+        {#if s.rot}<text x={s.lx} y={s.ly} class="rot-seta" class:feita text-anchor="middle">{s.rot}</text>{/if}
+      {/each}
+      {#each Object.entries(FORMAS) as [id, f]}
+        {@const est = estadoForma(id)}
+        {@const [mh, mv] = MEIA[f.tipo]}
+        {@const linhas = rotuloDaForma(id)}
+        <g class={`no ${est} ${f.tipo}`}>
+          {#if f.tipo === 'losango'}
+            <polygon points={`${f.x},${f.y - mv} ${f.x + mh},${f.y} ${f.x},${f.y + mv} ${f.x - mh},${f.y}`} />
+          {:else}
+            <rect x={f.x - mh} y={f.y - mv} width={mh * 2} height={mv * 2} rx={f.tipo === 'folha' ? 13 : 6} />
+          {/if}
+          {#each linhas as l, k}
+            <text x={f.x} y={f.y + (k - (linhas.length - 1) / 2) * 13 + 4} text-anchor="middle">{formulaUnicode(l)}</text>
+          {/each}
+        </g>
+      {/each}
+    </svg>
+  </div>
+  <p class="legenda fonte">Perguntas: Miessler, Fischer e Tarr, 5ª ed., Fig. 4.7, p. 81 (grupos de simetria baixa e alta: Tab. 4.2–4.3, p. 82–83).</p>
 </section>
 
 <style>
   .fluxograma {
     display: grid;
-    gap: var(--espaco-4);
-    min-width: 0; /* não deixa o nome comprido da molécula alargar o cartão no celular */
+    gap: var(--espaco-3);
+    min-width: 0;
   }
   .topo {
     display: flex;
@@ -359,27 +366,30 @@
     justify-content: space-between;
     gap: var(--espaco-3);
   }
-  .escolha {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
+  .topo h3 {
+    margin: 0;
+  }
+  .alto {
+    display: grid;
+    gap: var(--espaco-3);
+    min-width: 0;
+  }
+  @media (min-width: 720px) {
+    .alto {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .molecula {
+    display: grid;
     gap: var(--espaco-2);
-    max-width: 100%;
     min-width: 0;
   }
-  select {
-    min-height: var(--altura-toque);
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    padding: 0 var(--espaco-3);
-    border: var(--borda-fina) solid var(--borda);
+  .quadro {
     border-radius: var(--raio-sm);
-    background: var(--superficie);
-    color: var(--texto);
-    font: inherit;
+    background: var(--fundo);
+    max-width: 15rem;
   }
-  .alternador,
   .controles,
   .respostas {
     display: flex;
@@ -408,123 +418,101 @@
     color: var(--destaque-texto);
     border-color: var(--destaque-texto);
   }
-  .corpo {
+  .barra {
     display: grid;
-    gap: var(--espaco-4);
-  }
-  @media (min-width: 900px) {
-    .corpo {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      align-items: start;
-    }
-    .figura {
-      position: sticky;
-      top: var(--espaco-4);
-    }
-  }
-  .figura,
-  .perguntas,
-  .passo {
-    display: grid;
-    gap: var(--espaco-3);
-    min-width: 0;
-  }
-  .quadro {
-    border-radius: var(--raio-sm);
-    background: var(--fundo);
-  }
-  .nos {
-    display: grid;
+    align-content: start;
     gap: var(--espaco-2);
-  }
-  @media (min-width: 600px) {
-    .nos.dois {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .cartao-pergunta {
-    display: grid;
-    gap: var(--espaco-2);
+    min-height: 13rem; /* altura fixa: os botões não mudam de lugar entre perguntas */
     padding: var(--espaco-3);
-    border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-sm);
-    background: var(--superficie);
-  }
-  .cartao-pergunta.atual {
-    border: var(--contorno-foco) solid var(--destaque-texto);
     background: var(--destaque-suave);
   }
-  .cartao-pergunta.outro {
-    opacity: 0.6;
-  }
-  .cartao-pergunta.feito {
-    border-left: 4px solid var(--destaque-texto);
+  .barra p {
+    margin: 0;
   }
   .pergunta {
-    margin: 0;
     color: var(--texto);
   }
-  .resposta {
-    margin: 0;
-  }
-  .trilha {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espaco-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .trilha li {
-    padding: var(--espaco-1) var(--espaco-3);
-    border-radius: var(--raio-pilula);
-    background: var(--fundo);
-    font-size: var(--tamanho-rotulo);
-  }
-  .msg {
-    margin: 0;
-    padding: var(--espaco-2) var(--espaco-3);
-    border-radius: var(--raio-sm);
-  }
-  .msg.erro {
-    background: var(--erro-suave);
-    color: var(--erro);
-  }
-  .resultado {
-    display: grid;
-    gap: var(--espaco-3);
-    justify-items: start;
-    padding: var(--espaco-4);
-    border-radius: var(--raio-sm);
-    background: var(--destaque-suave);
-  }
   .grupo {
-    margin: 0;
     font-size: var(--tamanho-h2);
     line-height: var(--linha-h2);
     color: var(--destaque-texto);
   }
-  .rolagem {
-    max-width: 100%;
-    overflow-x: auto;
+  .msg.erro {
+    padding: var(--espaco-2) var(--espaco-3);
+    border-radius: var(--raio-sm);
+    background: var(--erro-suave);
+    color: var(--erro);
   }
-  .caracteres {
-    border-collapse: collapse;
+  .rolagem {
+    overflow-x: auto;
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-sm);
     background: var(--superficie);
   }
-  .caracteres caption {
-    text-align: left;
-    padding-bottom: var(--espaco-1);
+  .rolagem:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
   }
-  .caracteres th,
-  .caracteres td {
-    padding: var(--espaco-1) var(--espaco-2);
-    border-bottom: var(--borda-fina) solid var(--borda);
-    text-align: center;
-    white-space: nowrap;
+  .desenho {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+    font-size: 12px;
   }
-  .caracteres td.legenda {
-    text-align: left;
+  .seta {
+    stroke: var(--borda);
+    stroke-width: 1.5;
+  }
+  .seta.feita {
+    stroke: var(--destaque-texto);
+    stroke-width: 3;
+  }
+  .ponta {
+    fill: var(--texto-secundario);
+  }
+  .ponta.feita {
+    fill: var(--destaque-texto);
+  }
+  .rot-seta {
+    font-size: 11px;
+    fill: var(--texto-secundario);
+  }
+  .rot-seta.feita {
+    fill: var(--destaque-texto);
+    font-weight: 700;
+  }
+  .no polygon,
+  .no rect {
+    fill: var(--superficie);
+    stroke: var(--texto-secundario);
+    stroke-width: 1.5;
+  }
+  .no text {
+    fill: var(--texto);
+  }
+  .no.outro {
+    opacity: 0.75;
+  }
+  .no.feito polygon,
+  .no.feito rect {
+    stroke: var(--destaque-texto);
+    stroke-width: 2.5;
+  }
+  .no.atual polygon,
+  .no.atual rect {
+    fill: var(--destaque-suave);
+    stroke: var(--destaque-texto);
+    stroke-width: 3.5;
+  }
+  .no.chegou polygon,
+  .no.chegou rect {
+    fill: var(--destaque-texto);
+    stroke: var(--destaque-texto);
+  }
+  .no.chegou text {
+    fill: var(--superficie);
+    font-weight: 700;
   }
   .fonte {
     margin: 0;

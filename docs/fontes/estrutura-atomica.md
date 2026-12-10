@@ -78,3 +78,18 @@
 - Para o texto sobre penetração use p. 21–24 (funções radiais) e p. 33 (última parte); o livro não tem uma seção própria chamada "penetração".
 - Para o teste do modelo: valores impressos do livro são só os de `exemplos_do_livro` (O 2p, Ni 3d, Ni 4s); o exercício 2.6 (Sn) e o 2.7 (U) não têm resposta no PDF.
 - Anomalia de EI para as questões: B < Be e O < N têm explicação em p. 36–37; valores no JSON: Be 9,3227, B 8,29803, N 14,53414, O 13,61806 eV (CRC p. 10-178).
+
+## Atualização de 09/12/2026 (lacunas apontadas pelo curador de figuras)
+
+### EI sucessivas (cena 8) — FECHADO
+- **Arquivo novo:** `src/data/ionizacao-sucessiva.json` (não toca em `estrutura-atomica.json`). Elementos **Z = 1 a 18** (H a Ar), todas as EI₁…EI_Z, em eV; cada elemento tem exatamente Z valores.
+- **Fonte:** CRC Handbook, 84ª ed., "Ionization Potentials of Atoms and Atomic Ions": **p. 10-178** (estágios I a VIII) e **p. 10-180** (estágios IX a XVIII, "+8 Ions to +15 Ions" e "+16 Ions to +23 Ions"). Conversão desta seção: página do PDF = 1358 + n (10-178 = PDF 1536; conferido na imagem). Valores lidos na imagem, não só no OCR.
+- **Conferências automáticas (feitas ao montar o arquivo):** (a) nº de valores = Z; (b) EI₁ igual ao `ei1_eV` do JSON principal para os 18 elementos; (c) sequência estritamente crescente em cada elemento.
+- Para a cena 8 (Na, Mg, Al, Si): o "salto" está em EI₂/EI₁ de Na (47,29 / 5,14), EI₃/EI₂ de Mg (80,14 / 15,04), EI₄/EI₃ de Al (119,99 / 28,45) e EI₅/EI₄ de Si (166,77 / 45,14). Nota: o CRC traz muitos dígitos (ex.: 4120,8857 eV no Ar⁺¹⁷); manter como impresso, mostrar 3–4 algarismos significativos na tela.
+- Divergência com NIST: **não consultado** (o CRC cita o NIST como fonte, ref. 7 da seção). Para elementos acima de Ar (Z 19–42) o CRC tem só alguns estágios (p. 10-178/179/180), por isso o arquivo para em Z = 18; se quiserem Ca–Zn, é fácil estender (p. 10-178 e 10-180 têm as colunas).
+- Linha para `docs/FONTES.md`: a do CRC já cobre; acrescentar "Ionization Potentials of Atoms and Atomic Ions (p. 10-178 a 10-180)" na lista de seções usadas.
+
+### Funções radiais hidrogenoides (cena 5) — FECHADO, com correção de numeração e um erro de impressão
+- **Não é a Tabela 2.2, p. 21.** A Tabela das funções radiais é a **Tabela 2.4, p. 20** (a 2.3 é a das funções angulares; "Funções angulares/radiais" no texto, p. 21; gráficos R(r) e 4πr²R² para n = 1 a 3 na **Fig. 2.7, p. 22**). Conferido olhando a imagem (PDF 35 = p. 20; 36 = p. 21; 37 = p. 22).
+- **Arquivo novo:** `src/data/funcoes-radiais.json` (1s, 2s, 2p, 3s, 3p, 3d; fórmula em TeX e em expressão numérica, σ = Zr/a₀).
+- **⚠️ Erro de impressão provável no 2s:** a linha R₂ₛ da Tabela 2.4 (edição em português) traz um fator 2 a mais, "2[Z/2a₀]^{3/2}(2 − σ)e^{−σ/2}". Com esse 2 a integral de r²R² dá 4 (não 1) e R(0) passaria de 1,4, fora do eixo da Fig. 2.7, que começa perto de 0,7. As outras cinco funções, integradas numericamente, dão exatamente 1. O JSON usa a forma normalizada (sem o 2) e registra o fato em `erro_de_impressao_2s`. **Decisão do Gabriel:** conferir com a edição em inglês e, se confirmado, registrar em `/correcoes`.

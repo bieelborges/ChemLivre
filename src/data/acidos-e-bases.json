@@ -1,0 +1,184 @@
+{
+  "_leia": "Dados do módulo 5 (Ácidos e bases). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014 (página IMPRESSA = página do PDF − 15). pKa em água: CRC Handbook, tabela 'Dissociation Constants of Inorganic Acids and Bases' (arquivo local, PDF p. 1240–1241; sequência impressa 8-44 e 8-45, o rodapé do texto indexado não traz o número). Classes duro/fronteira/mole: Tabelas 6.14 e 6.15 do Miessler (p. 202), que citam Pearson, J. Chem. Educ. 1968, 45, 581; usamos só espécies sem ambiguidade de coluna no texto indexado. 'intermediario' = coluna 'de fronteira' do livro (a classe é tendência, nunca 'errado'). null = a fonte não traz o dado. Mapa de fontes: docs/fontes/acidos-e-bases.md. Estado de revisão: 'ia'.",
+
+  "convencoes": {
+    "pka": "pKa em água, diluição infinita, na temperatura indicada (25 °C quando não houver outra) (CRC, tabela de constantes de dissociação inorgânicas). Para bases a entrada é o ácido conjugado (ex.: NH4+).",
+    "hsab": "Duro/mole é tendência de polarizabilidade, tamanho e carga (Miessler, p. 199 e 201–202). A coluna 'de fronteira' vira 'intermediario'.",
+    "fonte": "Miessler, 5ª ed., p. 199, 201–202; CRC Handbook, tabelas de constantes de dissociação",
+    "revisao": "ia"
+  },
+
+  "especies": [
+    { "id": "H+",   "formula": "H⁺",   "nome": "próton (hidrogênio)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (Pearson, J. Chem. Educ. 1968, 45, 581)", "revisao": "ia" },
+    { "id": "Li+",  "formula": "Li⁺",  "nome": "lítio(I)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Na+",  "formula": "Na⁺",  "nome": "sódio(I)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "K+",   "formula": "K⁺",   "nome": "potássio(I)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Mg2+", "formula": "Mg²⁺", "nome": "magnésio(II)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Ca2+", "formula": "Ca²⁺", "nome": "cálcio(II)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Al3+", "formula": "Al³⁺", "nome": "alumínio(III)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202; carga 3+ e elétrons d indisponíveis, p. 201", "revisao": "ia" },
+    { "id": "Cr3+", "formula": "Cr³⁺", "nome": "cromo(III)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (o livro nota que não se encaixa na descrição geral de ácido duro, p. 201)", "revisao": "ia" },
+    { "id": "Fe3+", "formula": "Fe³⁺", "nome": "ferro(III)", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (idem, p. 201); Exemplo 6.4/Exercício 6.5, p. 202–203", "revisao": "ia" },
+    { "id": "BF3",  "formula": "BF₃",  "nome": "trifluoreto de boro", "papel": "acido", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Fe2+", "formula": "Fe²⁺", "nome": "ferro(II)", "papel": "acido", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (coluna 'de fronteira')", "revisao": "ia" },
+    { "id": "Co2+", "formula": "Co²⁺", "nome": "cobalto(II)", "papel": "acido", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (coluna 'de fronteira')", "revisao": "ia" },
+    { "id": "Ni2+", "formula": "Ni²⁺", "nome": "níquel(II)", "papel": "acido", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (coluna 'de fronteira'; o texto da p. 201 também o chama mais duro que Hg²⁺ ao discutir SCN⁻)", "revisao": "ia" },
+    { "id": "Cu2+", "formula": "Cu²⁺", "nome": "cobre(II)", "papel": "acido", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (coluna 'de fronteira'); nota: o texto da p. 215 do PDF (p. 200) lista Cu²⁺ entre íons de classe (b) de Ahrland–Chatt–Davies", "revisao": "ia" },
+    { "id": "Zn2+", "formula": "Zn²⁺", "nome": "zinco(II)", "papel": "acido", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202 (coluna 'de fronteira'); p. 201 usa Zn²⁺ como íon pequeno e duro no exemplo do SCN⁻", "revisao": "ia" },
+    { "id": "Cu+",  "formula": "Cu⁺",  "nome": "cobre(I)", "papel": "acido", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Ag+",  "formula": "Ag⁺",  "nome": "prata(I)", "papel": "acido", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202; solubilidade dos haletos, p. 199–200", "revisao": "ia" },
+    { "id": "Au+",  "formula": "Au⁺",  "nome": "ouro(I)", "papel": "acido", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Cd2+", "formula": "Cd²⁺", "nome": "cádmio(II)", "papel": "acido", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202", "revisao": "ia" },
+    { "id": "Hg2+", "formula": "Hg²⁺", "nome": "mercúrio(II)", "papel": "acido", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202; p. 201 (maior e mais polarizável que Zn²⁺)", "revisao": "ia" },
+    { "id": "Pd2+", "formula": "Pd²⁺", "nome": "paládio(II)", "papel": "acido", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202; p. 201", "revisao": "ia" },
+    { "id": "Pt2+", "formula": "Pt²⁺", "nome": "platina(II)", "papel": "acido", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.15, p. 202; p. 201", "revisao": "ia" },
+
+    { "id": "F-",   "formula": "F⁻",   "nome": "fluoreto", "papel": "base", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202 (Pearson, J. Chem. Educ. 1968, 45, 581); 'base muito dura', p. 201", "revisao": "ia" },
+    { "id": "Cl-",  "formula": "Cl⁻",  "nome": "cloreto", "papel": "base", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202 (colocado na coluna das duras junto com F⁻; o texto da p. 201 o descreve como 'menos duro' que F⁻)", "revisao": "ia" },
+    { "id": "Br-",  "formula": "Br⁻",  "nome": "brometo", "papel": "base", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202 (coluna 'de fronteira')", "revisao": "ia" },
+    { "id": "I-",   "formula": "I⁻",   "nome": "iodeto", "papel": "base", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202; 'base mole', p. 201", "revisao": "ia" },
+    { "id": "OH-",  "formula": "OH⁻",  "nome": "hidróxido", "papel": "base", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202; Exemplo 6.4, p. 202", "revisao": "ia" },
+    { "id": "H2O",  "formula": "H₂O",  "nome": "água", "papel": "base", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202", "revisao": "ia" },
+    { "id": "O2-",  "formula": "O²⁻",  "nome": "óxido", "papel": "base", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202; comparação com S²⁻, p. 202", "revisao": "ia" },
+    { "id": "NH3",  "formula": "NH₃",  "nome": "amônia", "papel": "base", "classe_hsab": "duro", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202", "revisao": "ia" },
+    { "id": "py",   "formula": "C₅H₅N", "nome": "piridina", "papel": "base", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202 (coluna 'de fronteira')", "revisao": "ia" },
+    { "id": "NO2-", "formula": "NO₂⁻", "nome": "nitrito", "papel": "base", "classe_hsab": "intermediario", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202 (coluna 'de fronteira')", "revisao": "ia" },
+    { "id": "S2-",  "formula": "S²⁻",  "nome": "sulfeto", "papel": "base", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202; 'mais mole que O²⁻', p. 202", "revisao": "ia" },
+    { "id": "CN-",  "formula": "CN⁻",  "nome": "cianeto", "papel": "base", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202", "revisao": "ia" },
+    { "id": "CO",   "formula": "CO",   "nome": "monóxido de carbono", "papel": "base", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202", "revisao": "ia" },
+    { "id": "PR3",  "formula": "PR₃",  "nome": "fosfina (trialquil)", "papel": "base", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202", "revisao": "ia" },
+    { "id": "R2S",  "formula": "R₂S",  "nome": "sulfeto orgânico (tioéter)", "papel": "base", "classe_hsab": "mole", "fonte": "Miessler, 5ª ed., Tabela 6.14, p. 202", "revisao": "ia" }
+  ],
+
+  "casos_hsab_livro": [
+    { "id": "haletos-de-prata", "ideia": "Solubilidade de AgX em água cai de F⁻ a I⁻ (Ksp 205; 1,8×10⁻¹⁰; 5,2×10⁻¹³; 8,3×10⁻¹⁷); nos haletos de lítio é quase o inverso (LiF o menos solúvel).", "fonte": "Miessler, 5ª ed., p. 199–200", "revisao": "ia" },
+    { "id": "tiocianato", "ideia": "SCN⁻ liga-se por S ao Hg²⁺, Pd²⁺, Pt²⁺ (moles) e por N ao Zn²⁺, Ni²⁺, Cu²⁺; Co(III) forma os dois isômeros de ligação.", "fonte": "Miessler, 5ª ed., p. 201", "revisao": "ia" },
+    { "id": "troca-metilmercurio", "ideia": "Constantes de [CH3Hg(H2O)]+ + HX ⇌ CH3HgX + H3O+ (298 K): HF 4,5×10⁻²; HCl 1,8×10¹²; HBr 4,2×10¹⁵; HI 1×10¹⁸ (as sete reações da tabela: p. 201). Conferir a ordem das 7 constantes na imagem antes de usar H2O/SH⁻/HSCN.", "fonte": "Miessler, 5ª ed., Tabela 6.13, p. 201; HF e HCl também p. 199", "revisao": "ia" }
+  ],
+
+  "solventes": [
+    { "id": "H2SO4", "nome": "ácido sulfúrico", "cation_acido": "H₃SO₄⁺", "anion_basico": "HSO₄⁻", "pK_autoprotolise": 3.4, "temperatura_C": 10, "ponto_ebulicao_C": 330, "classe": "anfotero", "fonte": "Miessler, 5ª ed., Tabela 6.2, p. 169 (pKíon, dados de Jolly 1970, p. 99–101)", "revisao": "ia" },
+    { "id": "HF", "nome": "fluoreto de hidrogênio", "cation_acido": "H₂F⁺", "anion_basico": "HF₂⁻", "pK_autoprotolise": 12, "pK_aproximado": true, "temperatura_C": 0, "ponto_ebulicao_C": 19.5, "classe": "anfotero", "fonte": "Miessler, 5ª ed., Tabela 6.2, p. 169 (valor '~12')", "revisao": "ia" },
+    { "id": "H2O", "nome": "água", "cation_acido": "H₃O⁺", "anion_basico": "OH⁻", "pK_autoprotolise": 14.0, "temperatura_C": 25, "ponto_ebulicao_C": 100, "classe": "anfotero", "fonte": "Miessler, 5ª ed., Tabela 6.2, p. 169; CRC Handbook, constantes de dissociação inorgânicas, p. 8-45: 13,995 é o pKw da água a 25 °C no CRC; o livro usa 14,0 e a figura também", "revisao": "ia" },
+    { "id": "CH3COOH", "nome": "ácido acético glacial", "cation_acido": "CH₃COOH₂⁺", "anion_basico": "CH₃COO⁻", "pK_autoprotolise": 14.45, "temperatura_C": 25, "ponto_ebulicao_C": 118.2, "classe": "anfotero", "fonte": "Miessler, 5ª ed., Tabela 6.2, p. 169; efeito diferenciador (HClO4 > HCl > H2SO4 > HNO3), p. 171", "revisao": "ia" },
+    { "id": "CH3OH", "nome": "metanol", "cation_acido": "CH₃OH₂⁺", "anion_basico": "CH₃O⁻", "pK_autoprotolise": 16.6, "temperatura_C": 25, "ponto_ebulicao_C": 64.7, "classe": "anfotero", "fonte": "Miessler, 5ª ed., Tabela 6.2, p. 169", "revisao": "ia" },
+    { "id": "NH3", "nome": "amônia líquida", "cation_acido": "NH₄⁺", "anion_basico": "NH₂⁻", "pK_autoprotolise": 27, "temperatura_C": 25, "ponto_ebulicao_C": -33.4, "classe": "anfotero", "fonte": "Miessler, 5ª ed., Tabela 6.2, p. 169 (a coluna do livro diz 25 °C; o líquido ferve a −33,4 °C, então o valor é de dados de Jolly, não de medida a 25 °C em recipiente aberto: conferir antes de afirmar temperatura); reação NH4+ + NH2- → 2 NH3, p. 170", "revisao": "ia" },
+    { "id": "CH3CN", "nome": "acetonitrila", "cation_acido": "CH₃CNH⁺", "anion_basico": "CH₂CN⁻", "pK_autoprotolise": 34.4, "temperatura_C": 25, "ponto_ebulicao_C": 81, "classe": "anfotero", "fonte": "Miessler, 5ª ed., Tabela 6.2, p. 169 (Rosés, Anal. Chim. Acta 1993, 276, 223)", "revisao": "ia" },
+    { "id": "THF", "nome": "tetraidrofurano (THF)", "pK_autoprotolise": null, "classe": "aprotico", "nota": "Sem acidez/basicidade de Brønsted que limite o soluto: não há efeito nivelador, nem janela definida por pKíon.", "fonte": "Miessler, 5ª ed., p. 170 (formação de ciclopentadienila com NaH em THF) e p. 171 (solventes não anfotéricos não nivelam)", "revisao": "ia" },
+    { "id": "Et2O", "nome": "éter dietílico", "pK_autoprotolise": null, "classe": "aprotico", "nota": "Citado como solvente orgânico em que LiAlH4 e NaH agem como bases/redutores sem reagir com o solvente.", "fonte": "Miessler, 5ª ed., p. 171", "revisao": "ia" },
+    { "id": "hidrocarbonetos", "nome": "hidrocarbonetos (solvente)", "pK_autoprotolise": null, "classe": "aprotico", "nota": "Idem: não nivelam; as reações costumam ser heterogêneas.", "fonte": "Miessler, 5ª ed., p. 171", "revisao": "ia" }
+  ],
+
+  "superacidos_h0": {
+    "descricao": "Função de acidez de Hammett H0 (mais negativo = mais ácido). Só para a janela 'Entenda melhor' (decisão 2 do contrato).",
+    "itens": [
+      { "id": "HF", "nome": "HF", "H0": -11.0, "nota": "o livro avisa que não é superácido; entra só para comparação", "fonte": "Miessler, 5ª ed., Tabela 6.3, p. 172", "revisao": "ia" },
+      { "id": "H2SO4", "nome": "H2SO4 (100%)", "H0": -11.9, "fonte": "Miessler, 5ª ed., Tabela 6.3, p. 172 (também texto, p. 172)", "revisao": "ia" },
+      { "id": "HClO4", "nome": "HClO4", "H0": -13.0, "fonte": "Miessler, 5ª ed., Tabela 6.3, p. 172", "revisao": "ia" },
+      { "id": "HSO3CF3", "nome": "ácido tríflico", "H0": -14.6, "fonte": "Miessler, 5ª ed., Tabela 6.3, p. 172", "revisao": "ia" },
+      { "id": "HSO3F", "nome": "ácido fluorossulfônico", "H0": -15.6, "fonte": "Miessler, 5ª ed., Tabela 6.3, p. 172", "revisao": "ia" },
+      { "id": "magic-acid", "nome": "Magic Acid (HSO3F–SbF5)", "H0_min": -25, "H0_max": -21, "nota": "depende da quantidade de SbF5", "fonte": "Miessler, 5ª ed., Tabela 6.3, p. 172", "revisao": "ia" },
+      { "id": "HF-SbF5", "nome": "ácido fluoroantimônico (HF–SbF5)", "H0_min": -28, "H0_max": -21, "nota": "depende da concentração", "fonte": "Miessler, 5ª ed., Tabela 6.3, p. 172", "revisao": "ia" }
+    ]
+  },
+
+  "acidos_pka": [
+    { "id": "HClO4", "formula": "HClO₄", "nome": "ácido perclórico", "pKa": -1.6, "temperatura_C": 20, "passo": 1, "fonte": "CRC Handbook, constantes de dissociação de ácidos inorgânicos, p. 8-45 (Perrin 1982)", "outra_fonte": "Miessler, 5ª ed., p. 181: (−10), entre parênteses (valor estimado; ácido nivelado em água). As duas diferem muito: registrar as duas e mostrar o CRC como valor medido", "revisao": "ia" },
+    { "id": "HSCN", "formula": "HSCN", "nome": "ácido tiociânico", "pKa": -1.8, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-45", "revisao": "ia" },
+    { "id": "HClO3", "formula": "HClO₃", "nome": "ácido clórico", "pKa": -1, "passo": 1, "fonte": "Miessler, 5ª ed., p. 181 (298 K)", "revisao": "ia" },
+    { "id": "HBF4", "formula": "HBF₄", "nome": "ácido tetrafluorobórico", "pKa": 0.5, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-45", "revisao": "ia" },
+    { "id": "H2SO4", "formula": "H₂SO₄", "nome": "ácido sulfúrico (1ª ionização)", "pKa": null, "limite": "<0", "passo": 1, "fonte": "Miessler, 5ª ed., p. 181 ('<0'; 298 K). O CRC só traz o passo 2.", "revisao": "ia" },
+    { "id": "HSO4-", "formula": "HSO₄⁻", "nome": "hidrogenossulfato (2ª ionização do H2SO4)", "pKa": 1.99, "temperatura_C": 25, "passo": 2, "fonte": "CRC Handbook, p. 8-45", "outra_fonte": "Miessler, 5ª ed., p. 181: 2", "revisao": "ia" },
+    { "id": "H3PO4", "formula": "H₃PO₄", "nome": "ácido fosfórico", "pKa": 2.16, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-45", "outra_fonte": "Miessler, 5ª ed., p. 181: 2,15 (passos 2 e 3: 7,20 e 12,37; CRC: 7,21 e 12,32)", "revisao": "ia" },
+    { "id": "HClO2", "formula": "HClO₂", "nome": "ácido cloroso", "pKa": 1.94, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-44", "outra_fonte": "Miessler, 5ª ed., p. 181: 2", "revisao": "ia" },
+    { "id": "HF", "formula": "HF", "nome": "ácido fluorídrico", "pKa": 3.2, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-44", "revisao": "ia" },
+    { "id": "HNO2", "formula": "HNO₂", "nome": "ácido nitroso", "pKa": 3.25, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-45", "revisao": "ia" },
+    { "id": "H2S", "formula": "H₂S", "nome": "sulfeto de hidrogênio", "pKa": 7.05, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-44", "revisao": "ia" },
+    { "id": "HClO", "formula": "HClO", "nome": "ácido hipocloroso", "pKa": 7.4, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-45", "outra_fonte": "Miessler, 5ª ed., p. 181: 7,2", "revisao": "ia" },
+    { "id": "HCN", "formula": "HCN", "nome": "ácido cianídrico", "pKa": 9.21, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-44", "revisao": "ia" },
+    { "id": "NH4+", "formula": "NH₄⁺", "nome": "íon amônio (ácido conjugado da NH3)", "pKa": 9.25, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-44 (linha 'Ammonia NH3')", "outra_fonte": "Miessler, 5ª ed., Tabela 6.5, nota, p. 174: 9,25", "revisao": "ia" },
+    { "id": "H2O", "formula": "H₂O", "nome": "água", "pKa": 13.995, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-45", "revisao": "ia" },
+    { "id": "HCl", "formula": "HCl", "nome": "ácido clorídrico", "pKa": "[PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE] (o CRC inorgânico indexado não traz HCl, HBr, HI nem HNO3; o Miessler só diz que são nivelados em água, p. 171 e 180)", "revisao": "ia" },
+    { "id": "HNO3", "formula": "HNO₃", "nome": "ácido nítrico", "pKa": "[PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE] (idem; o Miessler o cita entre os nivelados, p. 171)", "revisao": "ia" }
+  ],
+
+  "oxiacidos_cloro": {
+    "descricao": "Série HClO4 > HClO3 > HClO2 > HOCl (força decrescente) com pKa a 298 K; o primeiro valor vem entre parênteses no livro.",
+    "itens": [
+      { "formula": "HClO₄", "pKa": -10, "entre_parenteses": true },
+      { "formula": "HClO₃", "pKa": -1 },
+      { "formula": "HClO₂", "pKa": 2 },
+      { "formula": "HOCl", "pKa": 7.2 }
+    ],
+    "fonte": "Miessler, 5ª ed., p. 181",
+    "revisao": "ia"
+  },
+
+  "cations_aquosos_ka": {
+    "descricao": "Ka de [M(H2O)m]n+ + H2O ⇌ [M(H2O)m-1(OH)](n-1)+ + H3O+ (298 K).",
+    "itens": [
+      { "ion": "Fe3+", "Ka": 6.7e-3 }, { "ion": "Cr3+", "Ka": 1.6e-4 }, { "ion": "Al3+", "Ka": 1.1e-5 }, { "ion": "Sc3+", "Ka": 1.1e-5 },
+      { "ion": "Fe2+", "Ka": 5e-9 }, { "ion": "Cu2+", "Ka": 5e-10 }, { "ion": "Ni2+", "Ka": 5e-10 }, { "ion": "Zn2+", "Ka": 2.5e-10 }
+    ],
+    "fonte": "Miessler, 5ª ed., Tabela 6.8, p. 182",
+    "revisao": "ia"
+  },
+
+  "dureza_absoluta_ev": {
+    "descricao": "Parâmetros de Pearson (eV): h = (I − A)/2, χ = (I + A)/2. Valores de ânions são aproximados (nota do livro).",
+    "itens": [
+      { "especie": "Al3+", "I": 119.99, "A": 28.45, "chi": 74.22, "h": 45.77 },
+      { "especie": "Li+", "I": 75.64, "A": 5.39, "chi": 40.52, "h": 35.12 },
+      { "especie": "Na+", "I": 47.29, "A": 5.14, "chi": 26.21, "h": 21.08 },
+      { "especie": "K+", "I": 31.63, "A": 4.34, "chi": 17.99, "h": 13.64 },
+      { "especie": "Au+", "I": 20.5, "A": 9.23, "chi": 14.90, "h": 5.6 },
+      { "especie": "BF3", "I": 15.81, "A": -3.5, "chi": 6.2, "h": 9.7 },
+      { "especie": "H2O", "I": 12.6, "A": -6.4, "chi": 3.1, "h": 9.5 },
+      { "especie": "NH3", "I": 10.7, "A": -5.6, "chi": 2.6, "h": 8.2 },
+      { "especie": "PF3", "I": 12.3, "A": -1.0, "chi": 5.7, "h": 6.7 },
+      { "especie": "PH3", "I": 10.0, "A": -1.9, "chi": 4.1, "h": 6.0 },
+      { "especie": "F-", "I": 17.42, "A": 3.40, "chi": 10.41, "h": 7.01 },
+      { "especie": "Cl-", "I": 13.01, "A": 3.62, "chi": 8.31, "h": 4.70 },
+      { "especie": "Br-", "I": 11.84, "A": 3.36, "chi": 7.60, "h": 4.24 },
+      { "especie": "I-", "I": 10.45, "A": 3.06, "chi": 6.76, "h": 3.70 }
+    ],
+    "fonte": "Miessler, 5ª ed., Tabela 6.16, p. 205 (dados de Pearson, Inorg. Chem. 1988, 27, 734). Conferência por IA: I, A, χ e h batem entre si pelas fórmulas; ainda assim confirmar contra a imagem da página (OCR: o livro imprime '4.34' com ponto para K+).",
+    "revisao": "ia"
+  },
+
+  "drago_kcal_mol": {
+    "descricao": "−ΔH = EA·EB + CA·CB (kcal/mol); referências I2 (EA = CA = 1,00) e, para bases, N,N-dimetilacetamida (EB = 1,32) e dietilsulfeto (CB = 7,40).",
+    "acidos": [
+      { "id": "B(CH3)3", "CA": 1.70, "EA": 6.14 }, { "id": "BF3", "CA": 1.62, "EA": 9.88 }, { "id": "Al(CH3)3", "CA": 1.43, "EA": 16.9 },
+      { "id": "I2", "CA": 1.00, "EA": 1.00 }, { "id": "Ga(CH3)3", "CA": 0.881, "EA": 13.3 }, { "id": "ICl", "CA": 0.830, "EA": 5.10 },
+      { "id": "SO2", "CA": 0.808, "EA": 0.920 }
+    ],
+    "bases": [
+      { "id": "quinuclidina", "CB": 13.2, "EB": 0.704 }, { "id": "trimetilamina", "CB": 11.54, "EB": 0.080 }, { "id": "trietilamina", "CB": 11.09, "EB": 0.991 },
+      { "id": "dimetilamina", "CB": 8.73, "EB": 1.09 }, { "id": "dietilsulfeto", "CB": 7.40, "EB": 0.399 }, { "id": "piridina", "CB": 6.40, "EB": 1.17 },
+      { "id": "metilamina", "CB": 5.88, "EB": 1.30 }, { "id": "amonia", "CB": 3.46, "EB": 1.36 }, { "id": "dietil-eter", "CB": 3.25, "EB": 0.963 },
+      { "id": "N,N-dimetilacetamida", "CB": 2.58, "EB": 1.32 }, { "id": "benzeno", "CB": 0.681, "EB": 0.525 }
+    ],
+    "fonte": "Miessler, 5ª ed., Tabela 6.17, p. 206 (Drago, J. Chem. Educ. 1974, 51, 300)",
+    "a_conferir": "EB do dietilsulfeto: a tabela indexada diz 0,399, mas o Exemplo 6.5 (p. 207) usa 0,339 e dá −7,74; a soma com 0,399 daria −7,80, mais perto do experimental −7,8. Conferir na imagem da p. 206 e 207 antes de usar; a figura deve usar um dos dois e dizer qual.",
+    "revisao": "ia"
+  },
+
+  "afinidade_bf3_kj_mol": {
+    "descricao": "Afinidade por BF3 em CH2Cl2 a 298 K (kJ/mol); maior = base de Lewis mais forte frente a BF3.",
+    "itens": [
+      { "base": "4-dimetilaminopiridina", "valor": 151.55 }, { "base": "trimetilamina", "valor": 139.53 }, { "base": "3-metilpiridina", "valor": 130.93 },
+      { "base": "4-fenilpiridina", "valor": 129.50 }, { "base": "piridina", "valor": 128.08 }, { "base": "2-metilpiridina", "valor": 123.44 },
+      { "base": "2-fenilpiridina", "valor": 103.34 }, { "base": "trimetilfosfina", "valor": 97.43 }, { "base": "tetraidrofurano", "valor": 90.40 },
+      { "base": "2-trifluorometilpiridina", "valor": 82.46 }, { "base": "2-tert-butilpiridina", "valor": 80.10 }, { "base": "tetraidrotiofeno", "valor": 51.62 }
+    ],
+    "fonte": "Miessler, 5ª ed., Tabela 6.10, p. 190 (Laurence e Gal, 2010)",
+    "revisao": "ia"
+  },
+
+  "pendente": [
+    "pKa de HCl, HBr, HI e HNO3 em água: o CRC indexado não traz; só o Miessler diz que são nivelados (p. 171, 180).",
+    "Raio iônico dos cátions para a TabelaHsab (tamanho = raio): não buscado nesta entrega; sugerido Shannon/CRC, a pedido do coordenador.",
+    "Janela de acidez de cada solvente em pKa: o livro dá só pKíon; os limites são derivados (0 a pKíon na escala do próprio solvente) e escalas de solventes diferentes não são diretamente comparáveis (Miessler, p. 170–171).",
+    "Classes do livro para H⁻, SCN⁻ e dos ácidos Sn²⁺, Pb²⁺: ambiguidade de coluna no texto indexado; não incluídos."
+  ]
+}

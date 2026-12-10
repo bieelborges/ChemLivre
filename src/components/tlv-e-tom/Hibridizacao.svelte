@@ -8,8 +8,13 @@
   // lóbulo de trás segue a regra qualitativa: quanto mais caráter s, menor ele
   // (sp: 50% s; sp²: 33%; sp³: 25%). As formas exatas, calculadas, estão no Orbital3D.
   // Os dados (geometria, ângulo, exemplos) vêm de src/data/tlv-e-tom.json pelo modelo (src/lib/tom.ts).
+  //
+  // Ajustes "visual primeiro" (09/12/2026): cada lóbulo é clicável (cartão colado ao lóbulo, CartaoItem; pelo
+  // teclado, Tab até o lóbulo e Enter); uma faixa "antes → depois" mostra 1 s + n p virando n + 1 híbridos
+  // iguais; sp³d e sp³d² ficam só como rótulo de geometria, sem lóbulos d (decisão padrão até o Gabriel confirmar).
   // ============================================================
   import { hibrido, composicao, pQueSobram, HIBRIDOS } from '../../lib/tom';
+  import CartaoItem from '../visuais/CartaoItem.svelte';
 
   interface Props {
     tipo?: 'sp' | 'sp2' | 'sp3';
@@ -68,6 +73,39 @@
       .sort((a, b) => a.prof - b.prof),
   );
   const extras = HIBRIDOS.filter((x) => x.id === 'sp3d' || x.id === 'sp3d2');
+  // caráter s e p de cada híbrido: conta da composição (1 s em n + 1 orbitais), não um número digitado
+  const carater = $derived({ s: comp.s / h.numero_de_orbitais, p: comp.p / h.numero_de_orbitais });
+  const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+  // ---------- cartão colado ao lóbulo ----------
+  let cartao: CartaoItem | undefined = $state();
+  let pecaAberta = $state<{ tipo: 'hibrido' | 'p'; k: number } | null>(null);
+  function abrirPeca(tipo: 'hibrido' | 'p', k: number, el: HTMLElement | SVGElement) {
+    pecaAberta = { tipo, k };
+    cartao?.abrir(el as HTMLElement);
+  }
+  function teclaPeca(e: KeyboardEvent, tipo: 'hibrido' | 'p', k: number) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      abrirPeca(tipo, k, e.currentTarget as SVGElement);
+    }
+  }
+  // trocar de híbrido fecha o cartão (a peça aberta deixou de existir)
+  function trocar(x: 'sp' | 'sp2' | 'sp3') {
+    cartao?.fechar();
+    atual = x;
+  }
+
+  // ---------- faixa "antes → depois" (energias qualitativas, sem escala) ----------
+  // antes: 1 caixa 2s embaixo e 3 caixas 2p em cima; depois: n + 1 caixas de híbridos no meio e os p que sobram em cima
+  const CAIXA = 22;
+  const caixasDepois = $derived([
+    ...Array.from({ length: h.numero_de_orbitais }, (_, k) => ({ x: k * (CAIXA + 4), y: 30, tipo: 'hibrido' as const })),
+    ...Array.from({ length: sobram }, (_, k) => ({ x: (h.numero_de_orbitais + k) * (CAIXA + 4) + 10, y: 6, tipo: 'p' as const })),
+  ]);
+  // em que índice das peças desenhadas está cada híbrido/p (para o cartão dizer "1 de 4")
+  const indiceNaPeca = (p: { tipo: 'hibrido' | 'p'; d: V3 }) =>
+    p.tipo === 'hibrido' ? g.hibridos.indexOf(p.d) : g.sobram.indexOf(p.d);
   const virgula = (x: number) => String(x).replace('.', ',');
   const nomeTela = (id: string) => id.replace('2', '²').replace('3', '³');
 </script>
@@ -77,7 +115,7 @@
     <h3 id="titulo-hib">Hibridização</h3>
     <div class="pilulas" role="group" aria-label="Escolha o híbrido">
       {#each ['sp', 'sp2', 'sp3'] as const as x}
-        <button type="button" class="pilula mono" aria-pressed={atual === x} onclick={() => (atual = x)}>{nomeTela(x)}</button>
+        <button type="button" class="pilula mono" aria-pressed={atual === x} onclick={() => trocar(x)}>{nomeTela(x)}</button>
       {/each}
     </div>
   </header>
@@ -89,7 +127,21 @@
       aria-label={`${descricao} ${g.hibridos.length} híbridos ${nomeTela(atual)} em geometria ${h.geometria}, ângulo ideal ${h.angulo_ideal_graus.map(virgula).join(' e ')}°${sobram ? `; ${sobram} orbital(is) p sem hibridizar, tracejado(s)` : ''}.`}
     >
       {#each pecas as p}
-        <g transform={`rotate(${p.angulo}) scale(${p.encurta} 1)`} opacity={p.prof < -0.2 ? 0.55 : 1}>
+        {@const k = indiceNaPeca(p)}
+        {@const nome = p.tipo === 'hibrido' ? `Híbrido ${nomeTela(atual)} ${k + 1} de ${g.hibridos.length}` : `Orbital p que sobrou${sobram > 1 ? ` (${k + 1} de ${sobram})` : ''}`}
+        <!-- cada lóbulo é um botão: clique ou Enter abre o cartão colado a ele -->
+        <g
+          class="peca"
+          class:aberta={pecaAberta?.tipo === p.tipo && pecaAberta.k === k}
+          role="button"
+          tabindex="0"
+          aria-label={`${nome}: abrir detalhes`}
+          aria-haspopup="dialog"
+          transform={`rotate(${p.angulo}) scale(${p.encurta} 1)`}
+          opacity={p.prof < -0.2 ? 0.55 : 1}
+          onclick={(e) => abrirPeca(p.tipo, k, e.currentTarget)}
+          onkeydown={(e) => teclaPeca(e, p.tipo, k)}
+        >
           {#if p.tipo === 'hibrido'}
             <path d={tras(g.n)} class="fase-menos" />
             <path d={FRENTE} class="fase-mais" />
@@ -97,6 +149,11 @@
             <path d={P_SOBRA} class="p-sobra" />
           {/if}
         </g>
+      {/each}
+      <!-- sinal da fase escrito no lóbulo grande (fora do grupo girado, para a letra não sair torta) -->
+      {#each pecas.filter((x) => x.tipo === 'hibrido') as p}
+        {@const a = (p.angulo * Math.PI) / 180}
+        <text x={62 * p.encurta * Math.cos(a)} y={62 * p.encurta * Math.sin(a)} class="sinal" text-anchor="middle" dominant-baseline="central">+</text>
       {/each}
       <circle r="4" class="nucleo" />
     </svg>
@@ -116,8 +173,36 @@
     </dl>
   </div>
 
+  <!-- faixa "antes → depois": os orbitais atômicos se misturam em híbridos IGUAIS (energia qualitativa, sem escala) -->
+  <figure class="antes-depois">
+    <svg viewBox="0 0 330 66" role="img" aria-label={`Antes: 1 orbital 2s e 3 orbitais 2p. Depois: ${h.numero_de_orbitais} híbridos ${nomeTela(atual)} de mesma energia${sobram ? ` e ${sobram} orbital(is) p sem misturar` : ''}.`}>
+      <g transform="translate(4 0)">
+        <text x="0" y="60" class="rotulo-faixa">2s</text>
+        <rect x="18" y="46" width={CAIXA} height="14" class="caixa" class:usada={comp.s > 0} />
+        <text x="0" y="18" class="rotulo-faixa">2p</text>
+        {#each [0, 1, 2] as k}
+          <rect x={18 + k * (CAIXA + 4)} y="6" width={CAIXA} height="14" class="caixa" class:usada={k < comp.p} />
+        {/each}
+      </g>
+      <text x="120" y="38" class="seta" text-anchor="middle">→</text>
+      <g transform="translate(150 0)">
+        {#each caixasDepois as c}
+          <rect x={c.x} y={c.y} width={CAIXA} height="14" class={c.tipo === 'p' ? 'caixa sobra' : 'caixa hib'} />
+        {/each}
+        <text x="0" y="62" class="rotulo-faixa">{h.numero_de_orbitais} × {nomeTela(atual)}</text>
+        {#if sobram}<text x={(h.numero_de_orbitais) * (CAIXA + 4) + 10} y="34" class="rotulo-faixa">{sobram} p</text>{/if}
+      </g>
+    </svg>
+    <figcaption class="legenda">
+      Antes → depois: {comp.s} s + {comp.p} p (caixas cheias) viram {h.numero_de_orbitais} híbridos de mesma energia, cada um com {pct(carater.s)} de caráter s.
+      Alturas qualitativas, sem escala. O número de híbridos costuma ser igual ao número estéreo do VSEPR (Miessler, p. 160).
+    </figcaption>
+  </figure>
+
   <p class="legenda">
-    Azul (+) e cinza (−) são o sinal de ψ. Lóbulos esquemáticos: quanto mais caráter s, menor o lóbulo de trás (sp tem 50% de s; sp³, 25%). Formas calculadas: veja "Formas dos orbitais". Fonte: {h.fonte}.
+    Toque num lóbulo para ver o que ele é.
+    {#if atual === 'sp3'}O lóbulo de cima aponta para cima; os outros três, para baixo e para os lados (um deles vem na sua direção): é o tetraedro, 109,5° entre cada par.{/if}
+    Azul (+) e cinza (−) são o sinal de ψ. Lóbulos esquemáticos: quanto mais caráter s, menor o lóbulo de trás (aqui, {pct(carater.s)} de s em cada híbrido). Fonte: {h.fonte}.
   </p>
   <details>
     <summary class="rotulo">E sp³d e sp³d²?</summary>
@@ -128,6 +213,17 @@
       Para o PCl₅ e o SF₆ ainda falta uma fonte conferida.
     </p>
   </details>
+
+  <CartaoItem bind:this={cartao} rotulo="Detalhe do lóbulo" titulo={pecaAberta?.tipo === 'p' ? 'Orbital p que sobrou' : `Híbrido ${nomeTela(atual)}`}>
+    {#if pecaAberta?.tipo === 'hibrido'}
+      <p>{pecaAberta.k + 1} de {h.numero_de_orbitais} híbridos {nomeTela(atual)} iguais: {pct(carater.s)} de caráter s e {pct(carater.p)} de caráter p (conta: {comp.s} s em {h.numero_de_orbitais} orbitais).</p>
+      <p>Aponta para um vizinho e forma com ele uma ligação σ{h.exemplos[0] ? ` (ex.: ${h.exemplos[0].split(' (')[0]})` : ''}. O lóbulo pequeno, de trás, tem a fase oposta.</p>
+      <p class="legenda">Modelo: o híbrido não é um orbital "real" medido; é uma forma útil de descrever ligações localizadas (Miessler, p. 159).</p>
+    {:else if pecaAberta?.tipo === 'p'}
+      <p>Não entrou na mistura: continua um orbital p puro, perpendicular aos híbridos. É ele que pode formar ligação π (Miessler, p. 160).</p>
+    {/if}
+    <p class="legenda">Fonte: {h.fonte}.</p>
+  </CartaoItem>
 </section>
 
 <style>
@@ -205,6 +301,65 @@
   }
   .nucleo {
     fill: var(--texto);
+  }
+  .peca {
+    cursor: pointer;
+  }
+  .peca:focus-visible {
+    outline: none;
+  }
+  .peca:focus-visible .fase-mais,
+  .peca:focus-visible .p-sobra,
+  .peca.aberta .fase-mais,
+  .peca.aberta .p-sobra {
+    stroke-width: 3;
+    stroke: var(--destaque-texto);
+  }
+  .peca:hover .fase-mais {
+    fill-opacity: 0.5;
+  }
+  .sinal {
+    fill: var(--texto);
+    font-family: var(--fonte-mono);
+    font-size: 16px;
+    font-weight: 700;
+    pointer-events: none;
+  }
+  .antes-depois {
+    margin: 0;
+    display: grid;
+    gap: var(--espaco-1);
+  }
+  .antes-depois svg {
+    max-width: 420px;
+    margin-inline: 0;
+  }
+  .caixa {
+    fill: var(--superficie);
+    stroke: var(--texto);
+    stroke-width: 1.2;
+  }
+  .caixa.usada,
+  .caixa.hib {
+    fill: var(--destaque-suave);
+    stroke: var(--destaque-texto);
+  }
+  .caixa:not(.usada):not(.hib) {
+    stroke-dasharray: 3 2;
+  }
+  .caixa.sobra {
+    stroke-dasharray: 3 2;
+    fill: none;
+    stroke: var(--texto-secundario);
+  }
+  .rotulo-faixa {
+    fill: var(--texto-secundario);
+    font-family: var(--fonte-mono);
+    font-size: 11px;
+  }
+  .seta {
+    fill: var(--texto);
+    font-size: 20px;
   }
   dl {
     display: grid;

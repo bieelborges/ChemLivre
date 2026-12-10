@@ -9,6 +9,12 @@ import { NOME_DA_AREA } from '../../lib/areas';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
 import { estadoDoConjunto } from '../../lib/revisao';
+// Peças do molde "visual primeiro" (docs/contratos/visual-infra.md): entregues ao MDX pela propriedade `components`
+// do <Content />, para que o autor do módulo escreva <Cena>, <Legenda>, <EntendaMelhor> e <Termo> sem importar nada.
+import Cena from '../../components/visuais/Cena.astro';
+import Legenda from '../../components/visuais/Legenda.astro';
+import EntendaMelhor from '../../components/visuais/EntendaMelhor.astro';
+import Termo from '../../components/visuais/Termo.astro';
 
 export async function getStaticPaths() {
   const modulos = (await getCollection('inorganica')).sort((a, b) => a.data.numero - b.data.numero);
@@ -51,7 +57,7 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
     }
 
     <div class="texto">
-      <Content />
+      <Content components={{ Cena, Legenda, EntendaMelhor, Termo }} />
     </div>
 
     <nav class="vizinhos" aria-label="Módulos vizinhos">

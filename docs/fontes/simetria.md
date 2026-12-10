@@ -89,7 +89,7 @@ Valores do CRC conferidos olhando as imagens das páginas 9-19, 9-31 e 9-33; os 
 ## Pendências (`[PENDENTE_FONTE]`)
 - Comprimentos B–B e B–H reais do [B12H12]²⁻ (escala ilustrativa 1,0/2,0 no JSON).
 - Exemplo de grupo **S4** (o livro usa o 1,3,5,7-tetrafluorociclo-octatetraeno, Fig. 4.9–4.12) sem geometria: não incluído.
-- Exemplos para C3h, D5h/D5d (ferroceno), D4d, C3: não montados nesta rodada.
+- Exemplos para C3h, D4d, D5d e C3: sem geometria de fonte (ver atualização de 09/12/2026 ao fim); o ferroceno D5h foi montado depois.
 - O–H do H2O2 (não consta na linha do CRC, p. 9-19) e Br–F axial/equatorial separados do BrF5 (CRC dá só média e diferença).
 - Polaridade ↔ grupo de ponto (quais grupos admitem dipolo): sem página no cap. 4; seção 3.3 (p. 66–67) não relida.
 - NIST CCCBDB não consultado nesta rodada (só CRC).
@@ -99,3 +99,25 @@ Valores do CRC conferidos olhando as imagens das páginas 9-19, 9-31 e 9-33; os 
 |---|---|---|---|
 | G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 4 (p. 75–102) e Apêndice C (p. 625–634) | livro-texto | **salvo:** `referencias/colegas:externo/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.pdf` (página impressa = PDF − 15) | módulo 3: texto, fluxograma (Fig. 4.7, p. 81), tabelas de caracteres: `src/data/simetria.json` |
 | D. R. Lide (ed.), *CRC Handbook*, 84ª ed., seção 9, p. 9-16 a 9-34 ("Bond Lengths and Angles in Gas-Phase Molecules") | livro de referência | **salvo:** `referencias/autorais e UFSC/crc handbook.pdf` (PDF 1349 = 9-16; 1352 = 9-19; 1364 = 9-31; 1366 = 9-33) | `src/data/simetria.json` (geometrias das moléculas) |
+
+## Atualização de 09/12/2026 (lacunas apontadas pelo curador de figuras)
+
+### Polaridade ↔ grupo de ponto — SEGUE `[PENDENTE_FONTE]`
+- Reli o Miessler **3.3, p. 66–67** (PDF 81–82): o texto trata de dipolos de ligação, vetores e do efeito dos pares isolados (NH₃, H₂O, NF₃, SO₂) e diz que moléculas muito simétricas têm dipolo nulo (Fig. 3.25), mas **não enuncia a regra por grupo de ponto**. O capítulo 4 também não. A regra usual (só os grupos Cₙ, Cₙᵥ e Cs, incluindo C₁, admitem momento de dipolo permanente) precisa de outra fonte.
+- **Candidato:** Atkins e de Paula, *Physical Chemistry*, 8ª ed., capítulo de simetria molecular (o arquivo do acervo é `.djvu`, que as ferramentas daqui não leem; não consegui a página). Housecroft/Shriver não estão no acervo. Wikipedia ("Chemical polarity") repete a regra, mas é fonte secundária e a redação dela tem imprecisões, então **não foi usada**.
+- **Pedido ao Gabriel:** se puder abrir o Atkins (ou o Shriver & Atkins) e anotar a página onde se diz que só Cₙ, Cₙᵥ e Cs podem ser polares, a camada "polar?" e o item de polaridade da cena 13 saem do bloqueio.
+
+### Moléculas que faltavam em `simetria.json`
+- **Ferroceno gasoso eclipsado (D₅h) — achado e montado**: CRC 84ª, **p. 9-32** (PDF 1365; conferido na imagem): C–C 1,440 Å; C–H 1,104 Å; Fe–C 2,064 Å; marcado "(D5h)"; método ED. Coordenadas calculadas: anel regular (R = 1,2249 Å), anéis eclipsados em z = ±1,6612 Å, H no plano do anel (idealização, não consta no CRC). **Correção (revisão de 09/12, achado #1):** o Miessler **traz** o exemplo no cap. 4, mas com outro nome e grupo: **Tab. 4.4, p. 87, D₅h = osmoceno Os(C₅H₅)₂ eclipsado**; **p. 88, D₅d = ferroceno Fe(C₅H₅)₂ alternado**. O `grupo_no_livro` do JSON agora diz isso; quem tem o livro aberto vê o ferroceno como D₅d, e o D₅h do site vem do CRC (gás, eclipsado). Já está em `moleculas` (o rótulo S₅³ do modelo foi corrigido pelo construtor).
+- **Tabela de caracteres D₅h acrescentada** em `tabelas_de_caracteres` (Miessler, Apêndice C, **p. 630**, conferida na imagem; ortogonalidade e Σdim² = 20 verificadas). Isto passa a 20 tabelas. (D₄d, D₅d e D₆d também estão no Apêndice C, p. 629–630, e podem ser montadas quando houver molécula.)
+- **S₄, C₃ₕ, D₄d, D₅d, C₃ — SEGUEM `[PENDENTE_FONTE]`**: o CRC 84ª (p. 9-16 a 9-35) não traz S₈ (D₄d), B(OH)₃ (C₃ₕ) nem molécula S₄/C₃ com geometria; CCCBDB e PubChem não foram consultados (o acesso aberto retorna formulário e geometrias calculadas, que exigem decisão de método). D₅d: o CRC dá o ferroceno só como D₅h (eclipsado). Lista atualizada em `pendente` do JSON.
+
+### `funcoes` (x, y, z) em todos os grupos — CONFERIDO, nada falta
+Verifiquei por script os 19 grupos (e agora D₅h): **todos** têm x, y, z e Rx, Ry, Rz distribuídos nas colunas de `funcoes`. As representações sem função (ex.: A₁ᵤ em D₃d, A₂ em Td, vários em Oh e Ih) estão assim no próprio Apêndice C (o livro deixa a coluna em branco), então não são lacuna. Para a cena 12 só falta decidir como mostrar "nenhuma função" nessas linhas.
+
+### Correções de 09/12/2026 (revisão `docs/revisoes/simetria-visual.md`, achados do bibliógrafo)
+- **#1 ferroceno:** ver a linha corrigida acima (osmoceno D₅h p. 87; ferroceno D₅d alternado p. 88; CRC p. 9-32 D₅h). Registrado em `grupo_no_livro` e nas `notas` da molécula. Pedido ao construtor: a ficha da galeria deve mostrar "Grupo: CRC p. 9-32 (o Miessler usa o ferroceno alternado, D₅d, p. 88)" (achado #11).
+- **Aleno girado 45° (nota ao mapa):** o JSON já traz a molécula girada 45° em torno de z para casar com a tabela D₂d do livro (p. 629: C₂′ sobre x e y, σd nas diagonais, B₁ = x²−y², B₂ = xy). Só muda a orientação, não as distâncias. A decisão 1 abaixo ("escolher um C₂ diagonal levaria a D₂") continua valendo como regra do eixo principal; o teste e comentários que dizem "C₂ diagonal" estão desatualizados (achado #24, do construtor).
+- **#10 aviso de idealização:** o JSON ganhou o campo `ressalva_de_idealizacao` em **ferroceno, aleno, benzeno e eteno** (geometria de fonte com idealização declarada). A galeria hoje só avisa quando `geometria: "idealizada"`; **pedido ao construtor:** exibir esse campo no cartão.
+- **#20 eteno:** nota declarada: plano xy, C=C em x; com a tabela D₂h (p. 630) B₁ᵤ = z, B₂ᵤ = y, B₃ᵤ = x; outra escolha de eixos troca B₁/B₂/B₃.
+- **#13 molécula D₃ e S₄: SEGUEM `[PENDENTE_FONTE]`.** O CRC (p. 9-16 a 9-35, busca no OCR) não traz nenhuma; os exemplos do livro ([Co(en)₃]³⁺, [Ru(en)₃]²⁺ D₃; tetrafluorociclo-octatetraeno S₄) só têm desenho. Sem coordenadas de fonte, não montei. Sugestão: se quiserem só para o teste do fluxograma, o construtor pode criar uma molécula marcada "sintética, só para teste", fora do JSON do bibliógrafo.

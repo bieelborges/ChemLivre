@@ -296,11 +296,13 @@ export function preencher(e: string | Especie, ocupacao: Ocupacao, mistura?: boo
     for (const [k, orb] of (ocupacao[n.id] ?? []).entries()) {
       const q = eletronsNoOrbital(orb);
       const qual = n.degenerescencia > 1 ? `um dos orbitais ${n.rotulo} (o ${k + 1}º)` : `o orbital ${n.rotulo}`;
+      // com a preposição: "no orbital σ2s" / "num dos orbitais π2p" (nunca "em o orbital")
+      const noQual = n.degenerescencia > 1 ? `num dos orbitais ${n.rotulo} (o ${k + 1}º)` : `no orbital ${n.rotulo}`;
       if (q > 2) {
         erros.push({ regra: 'pauli', nivel: n.id, texto: `Princípio de exclusão de Pauli: ${qual} tem ${q} elétrons, mas um orbital comporta no máximo dois. Um terceiro elétron teria os quatro números quânticos iguais aos de um dos outros dois.` });
       } else if (q === 2) {
         const [a, b] = orb.filter((v) => v !== 0);
-        if (a === b) erros.push({ regra: 'pauli', nivel: n.id, texto: `Princípio de exclusão de Pauli: em ${qual} os dois elétrons estão com o mesmo spin (${a === 1 ? '↑↑' : '↓↓'}). No mesmo orbital, os spins têm de ser opostos (↑↓).` });
+        if (a === b) erros.push({ regra: 'pauli', nivel: n.id, texto: `Princípio de exclusão de Pauli: ${noQual}, os dois elétrons estão com o mesmo spin (${a === 1 ? '↑↑' : '↓↓'}). No mesmo orbital, os spins têm de ser opostos (↑↓).` });
       }
     }
   }

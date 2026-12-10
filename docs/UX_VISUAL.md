@@ -1,0 +1,15 @@
+# Regras de UX/UI das figuras e cenas (revisão do Gabriel, 09/12/2026)
+
+> Valem para todos os módulos "visual primeiro". Os agentes leem este arquivo antes de construir ou revisar figuras.
+
+1. **Menos página, mais tela.** Legenda e botão "Entenda melhor" ficam **à direita** da figura em telas largas (`Cena.astro`); no celular, em coluna. Figura grande só se o conceito exigir.
+2. **Sem poluição visual.** Cada figura mostra uma ideia. Rótulos, valores e explicações **escondidos até clicar ou passar o mouse** (cartão colado ao item). Se a figura precisa de parágrafo para ser entendida, redesenhe a figura.
+3. **Pouco texto na página.** Texto específico de um conceito vai para janela (`EntendaMelhor`) ou `Termo`. A legenda tem uma frase de ação ("arraste…", "compare…"), não uma aula.
+4. **Sem recurso repetido.** Se a âncora já mostra uma operação/conceito, as cenas seguintes não repetem o mesmo recurso grande: usam tabela, mapa ou cartão enxuto.
+5. **Controles com posição fixa.** Botões e seletores não mudam de lugar conforme o texto (largura mínima ou reserva de espaço); o que muda é o conteúdo.
+6. **Tabelas largas, não compridas.** Preferir mais colunas (grade) a uma lista longa; rolagem vertical longa é sinal de erro de layout.
+7. **Um fluxograma é um fluxograma:** nós, setas, decisões sim/não, caminho percorrido destacado; não uma lista de perguntas.
+8. **Física/geometria coerente na figura.** Elétron dentro da região permitida (ou declarar a incerteza); orbitais com **z na vertical e x na horizontal**; sempre que possível, modelo 3D girável que troque de orbital.
+9. **Ficha de item em popover colado** (nunca painel fixo grande nem janela arrastável para fichas).
+10. **Mapas de valor:** tamanho, cor e valor combináveis; tamanho muito variado; cor em faixa total; legenda em espectro com os valores.
+11. **Aparência "feita à mão pelo código", não de IA:** sem gradientes decorativos, brilhos e emojis; traço limpo, paleta dos tokens, tipografia da marca, espaçamento em escala.

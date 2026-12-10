@@ -4,11 +4,14 @@
 > depende de outra coisa. O Claude principal é o **coordenador**; os agentes são especialistas com **dono de arquivos** e regras fixas.
 > Definições em `.claude/agents/*.md`. Modelo do que cada um entrega: `docs/MODELO_DE_MODULO.md`.
 
-## 1. Quem faz o quê (8 agentes)
+## 1. Quem faz o quê (11 agentes)
 
 | Agente | Entrega | Escreve só em | Depende de |
 |---|---|---|---|
 | `bibliografo` | mapa de fontes com **página impressa** e os **dados** que saem delas (com `fonte` e `revisao`) | `docs/fontes/<modulo>.md`, `src/data/<modulo>*.json` | plano e contrato aprovados |
+| `curador-de-conceitos` (modelo intermediário) | conceitos do glossário clicável, com definição curta, fonte com página e mapa de onde reaparecem | `src/data/conceitos.json` | mapa de fontes, contrato |
+| `curador-de-figuras` (modelo intermediário) | plano de figuras por cena: redesenhar, imagem livre ou animação, com licença conferida | `docs/figuras/<modulo>.md` | mapa de fontes, contrato |
+| `extrator-de-textos` (modelo intermediário) | texto pesquisável (por página) de PDF, DOCX, PPTX etc. de `referencias/` ou de uma pasta do OneDrive que o Gabriel nomear, com índice | `referencias-texto/` (fora do Git), `ferramentas/extrair-texto*` | só quando o Gabriel pedir; lê as origens, nunca altera |
 | `redator-de-modulo` (**roteirista de cenas**, modelo simples) | MDX visual primeiro: cenas de ≤ 50 palavras, janelas "Entenda melhor", termos do glossário | `src/content/inorganica/<modulo>.mdx`, entradas do módulo em `src/data/conceitos.json` | mapa de fontes e dados, contrato |
 | `construtor-de-visuais` (**modelo de maior raciocínio**) | figuras e cenas da biblioteca visual (SVG, gráficos, fórmulas vivas, 3D), redesenhadas a partir de fórmulas e dados | `src/components/visuais/`, `src/components/<modulo>/` | mapa de fontes (figuras de referência), contrato |
 | `construtor-de-ancora` | **modelo puro com testes** (a química fora da tela) e o recurso âncora interativo; confirma as inspirações do módulo | `src/lib/<modulo>*`, `src/lab/modelos/<modulo>*`, `src/components/<modulo>/`, a entrada do módulo em `src/data/inspiracoes.json` | dados do bibliografo, contrato |

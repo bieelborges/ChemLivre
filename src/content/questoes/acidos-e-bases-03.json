@@ -1,0 +1,56 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Em água, \\ce{H3O+} é o ácido mais forte que existe em solução. Classifique cada ácido (pKa em água, 25 °C, do CRC) conforme o efeito nivelador.",
+  "itens": [
+    {
+      "id": "hclo4",
+      "texto": "\\ce{HClO4} (pKa = −1,6)"
+    },
+    {
+      "id": "hscn",
+      "texto": "\\ce{HSCN} (pKa = −1,8)"
+    },
+    {
+      "id": "hf",
+      "texto": "\\ce{HF} (pKa = 3,2)"
+    },
+    {
+      "id": "h2s",
+      "texto": "\\ce{H2S} (pKa = 7,05)"
+    },
+    {
+      "id": "hcn",
+      "texto": "\\ce{HCN} (pKa = 9,21)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "niv",
+      "texto": "nivelado: vira \\ce{H3O+}, a água não o distingue dos vizinhos"
+    },
+    {
+      "id": "dif",
+      "texto": "diferenciado: ácido fraco, a água distingue sua força"
+    }
+  ],
+  "resposta": {
+    "hclo4": "niv",
+    "hscn": "niv",
+    "hf": "dif",
+    "h2s": "dif",
+    "hcn": "dif"
+  },
+  "dicas": [
+    "Em água, a janela de acidez vai de pKa = 0 (o \\ce{H3O+}) até 14.",
+    "Um pKa negativo significa ácido mais forte que \\ce{H3O+}: ele doa o próton à água por completo.",
+    "Ácidos com pKa entre 0 e 14 ficam em equilíbrio e têm força distinguível."
+  ],
+  "resolucao": "HClO₄ e HSCN têm pKa < 0: são mais fortes que H₃O⁺, doam o próton por completo e a espécie ácida em solução é H₃O⁺ (nivelados). HF, H₂S e HCN estão dentro da janela (0 a 14): ionizam parcialmente e a água distingue suas forças. Erro comum: achar que HClO₄ é 'igual' a HSCN na realidade; só parecem iguais em água. (O Miessler estima o pKa do HClO₄ em −10; o CRC dá −1,6; ambos são nivelados.)",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Química Inorgânica, 5ª ed., efeito nivelador, p. 170–171 e Tab. 6.2, p. 169",
+    "dados": "pKa em água: CRC Handbook, constantes de dissociação inorgânicas, p. 8-44 e 8-45 (via src/data/acidos-e-bases.json)"
+  },
+  "modulo": "acidos-e-bases",
+  "revisao": "ia"
+}

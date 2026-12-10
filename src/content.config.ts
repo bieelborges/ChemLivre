@@ -25,6 +25,9 @@ const inorganica = defineCollection({
     estado: z.enum(['disponivel', 'em-breve']).default('em-breve'),
     /** Módulos opcionais aparecem marcados na trilha. */
     opcional: z.boolean().default(false),
+    /** 'texto' = módulo escrito no modelo antigo (texto primeiro); 'visual' = molde de cenas (docs/PLANO_VISUAL.md).
+     *  Só os módulos 'visual' passam pelas regras de src/lib/visual-integridade.ts (toda cena com figura, legenda curta...). */
+    formato: z.enum(['texto', 'visual']).default('texto'),
   }),
 });
 

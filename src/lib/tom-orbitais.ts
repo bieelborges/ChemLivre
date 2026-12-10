@@ -39,6 +39,10 @@ const ao = {
   '3dyz': (x: number, y: number, z: number) => R3d * Math.sqrt(15 / (4 * Math.PI)) * y * z * Math.exp(-raio(x, y, z) / 3),
 };
 
+/** As funções atômicas, para quem monta combinações próprias (ex.: SobreposicaoOA, com a distância variável). */
+export const FUNCOES_ATOMICAS: Readonly<Record<keyof typeof ao, Funcao>> = ao;
+export type { Funcao };
+
 // ---------- orbitais moleculares (CLOA de dois átomos no eixo z) ----------
 /** Meia distância entre os núcleos (a₀), escolhida para o desenho (ilustrativa). */
 // (2,5 a₀: longe do nó radial do 2s hidrogenoide, que fica em r = 2a₀ e zeraria o σ2s no centro)
@@ -102,7 +106,7 @@ export const ORBITAIS: Record<string, TipoOrbital> = {
   '2px': { nome: '2pₓ', f: ao['2px'], L: 9, fracao: 0.25, plano: 'xz', nucleos: ATOMO, nos: 'Um plano nodal (yz): os dois lóbulos têm fases opostas.' },
   '2py': { nome: '2p_y', f: ao['2py'], L: 9, fracao: 0.25, plano: 'yz', nucleos: ATOMO, nos: 'Um plano nodal (xz): os dois lóbulos têm fases opostas.' },
   '2pz': { nome: '2p_z', f: ao['2pz'], L: 9, fracao: 0.25, plano: 'xz', nucleos: ATOMO, nos: 'Um plano nodal (xy): os dois lóbulos têm fases opostas.' },
-  '3dz2': { nome: '3d_z²', f: ao['3dz2'], L: 18, fracao: 0.2, plano: 'xz', nucleos: ATOMO, nos: 'Duas superfícies nodais em forma de cone: dois lóbulos no eixo z e um anel de fase oposta.' },
+  '3dz2': { nome: '3d_z²', f: ao['3dz2'], L: 18, fracao: 0.2, plano: 'xz', nucleos: ATOMO, nos: 'Uma superfície nodal em forma de cone (duplo, com a ponta no núcleo), que conta como dois nós angulares (Miessler, 5ª ed., p. 23): dois lóbulos no eixo z e um anel de fase oposta.' },
   '3dx2-y2': { nome: '3d_x²−y²', f: ao['3dx2-y2'], L: 18, fracao: 0.2, plano: 'xy', nucleos: ATOMO, nos: 'Dois planos nodais (diagonais): quatro lóbulos sobre os eixos x e y.' },
   '3dxy': { nome: '3d_xy', f: ao['3dxy'], L: 18, fracao: 0.2, plano: 'xy', nucleos: ATOMO, nos: 'Dois planos nodais (xz e yz): quatro lóbulos entre os eixos x e y.' },
   '3dxz': { nome: '3d_xz', f: ao['3dxz'], L: 18, fracao: 0.2, plano: 'xz', nucleos: ATOMO, nos: 'Dois planos nodais (xy e yz): quatro lóbulos entre os eixos x e z.' },

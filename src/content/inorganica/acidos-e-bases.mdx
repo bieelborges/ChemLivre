@@ -2,8 +2,203 @@
 numero: 5
 titulo: "Ácidos e bases: Brønsted, Lewis e HSAB"
 area: acidos
-resumo: "Os modelos de Brønsted e de Lewis, força ácida e efeito nivelador, solventes não aquosos e a teoria de ácidos e bases duros e moles."
+resumo: "Do próton ao par de elétrons: Brønsted, pKa e efeito nivelador, solventes, Lewis e a regra duro–mole (HSAB)."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 5 no formato "visual primeiro" (09/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação.
+  Escrito com palavras próprias; nenhuma frase, tabela ou figura copiada do acervo.
+
+  Base bibliográfica:
+  - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 6 (p. 163–209). Página impressa = página do PDF − 15.
+  - CRC Handbook, tabela de constantes de dissociação de ácidos inorgânicos (p. 8-44 e 8-45; Perrin, 1982): pKa em água.
+  - Pearson, J. Am. Chem. Soc. 1963, 85, 3533 (citado pelo Miessler; artigo não aberto).
+  Números: vêm de src/data/acidos-e-bases.json (fonte e página no próprio arquivo).
+  Mapa de fontes: docs/fontes/acidos-e-bases.md. Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+  As questões (Pratique) entram depois, pelo banco de questões.
+*/}
+
+import PareamentoHsab from '../../components/acidos-e-bases/PareamentoHsab.svelte';
+import EscalaPKa from '../../components/acidos-e-bases/EscalaPKa.svelte';
+import SetasLewis from '../../components/acidos-e-bases/SetasLewis.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+import { url as caminho } from '../../lib/caminhos';
+
+<Cena id="ancora" titulo="Duro com duro, mole com mole" ancora>
+  <PareamentoHsab
+    client:visible
+    descricao="Jogo de pareamento: ácidos de um lado (H⁺, Li⁺, Al³⁺, Cu⁺, Ag⁺, Hg²⁺ e outros) e bases do outro (F⁻, OH⁻, NH₃, I⁻, CN⁻, PR₃ e outras). Toque num ácido e depois numa base, ou use as setas e Enter, para formar o par. O jogo diz se o par é favorável pela regra duro–duro e mole–mole; espécies de fronteira (Fe²⁺, Cu²⁺, Zn²⁺, Br⁻, piridina) aparecem como 'depende'. Cada par abre um cartão com tamanho, carga e polarizabilidade."
+  />
+  <Legenda>
+    Forme pares: <Termo id="hsab">duro com duro</Termo>, mole com mole. É tendência, e a fronteira "depende".
+  </Legenda>
+  <EntendaMelhor titulo="HSAB: a regra, os exemplos e a classificação">
+    A ideia central é qualitativa: espécies polarizáveis ("moles") tendem a se ligar a parceiras também moles, e espécies pequenas e pouco polarizáveis ("duras") tendem a se ligar a duras *(Miessler, 5ª ed., p. 199–202)*.
+
+    **O que motivou a regra.** Os haletos de prata ficam menos solúveis em água de AgF a AgI (Ksp 205; 1,8 × 10⁻¹⁰; 5,2 × 10⁻¹³; 8,3 × 10⁻¹⁷), enquanto nos haletos de lítio a tendência é quase a inversa, com LiF o menos solúvel *(p. 199–200)*. O SCN⁻ se liga por S aos metais moles (Hg²⁺, Pd²⁺, Pt²⁺) e por N a Zn²⁺, Ni²⁺ e Cu²⁺ *(p. 201)*.
+
+    **Convenção deste site.** "Duro" e "mole" são **tendências** de tamanho, carga e polarizabilidade, não duas caixas fechadas; o que o livro põe na coluna de fronteira aparece aqui como **"depende"**, nunca como "errado" *(Tab. 6.14 e 6.15, p. 202)*. Pareamentos com intermediários são boa discussão, não resposta de gabarito.
+
+    **Como a figura classifica.** Duros: H⁺, Li⁺, Na⁺, K⁺, Mg²⁺, Ca²⁺, Al³⁺, Cr³⁺, Fe³⁺, BF₃; F⁻, OH⁻, H₂O, O²⁻, NH₃ (e o Cl⁻, que o texto chama de "menos duro" que o F⁻). Moles: Cu⁺, Ag⁺, Au⁺, Cd²⁺, Hg²⁺, Pd²⁺, Pt²⁺; I⁻, S²⁻, CN⁻, CO, PR₃, R₂S. Fronteira: Fe²⁺, Co²⁺, Ni²⁺, Cu²⁺, Zn²⁺; Br⁻, piridina, NO₂⁻ *(Tab. 6.14 e 6.15, p. 202; texto, p. 200–201)*. Classes tiradas só do Miessler, que as retoma de Pearson.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="bronsted" titulo="Brønsted: quem doa o próton">
+  <EscalaPKa
+    client:visible
+    foco="par"
+    descricao="Pares conjugados lado a lado, ligados por uma seta de H⁺: H₃O⁺ e H₂O, NH₄⁺ e NH₃, HF e F⁻. Tocar num par abre um cartão com o ácido, a base conjugada e o pKa do ácido em água. Quanto mais forte o ácido, mais fraca a base conjugada."
+  />
+  <Legenda>
+    Toque num par: o <Termo id="acido-bronsted">ácido</Termo> doa H⁺ e vira a base do <Termo id="par-conjugado">par conjugado</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Ácido, base e par conjugado">
+    No modelo de Brønsted–Lowry, ácido é a espécie que doa H⁺ e base é a que o recebe. Ao perder o próton, o ácido vira a sua base conjugada; ao ganhá-lo, a base vira o seu ácido conjugado *(Miessler, p. 169)*. Exemplos de pares: H₃O⁺/H₂O e NH₄⁺/NH₃ *(p. 169)*.
+
+    O equilíbrio de uma transferência de próton favorece o lado do ácido e da base **mais fracos** *(p. 169)*. É por isso que a força de um ácido e a da sua base conjugada andam em sentidos opostos.
+
+    **Convenção.** O pKa de cada par é o do ácido, em água, na temperatura indicada (25 °C quando não houver outra); para uma base, mostra-se o ácido conjugado (NH₄⁺ para o NH₃) *(CRC Handbook, p. 8-44 e 8-45)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pka" titulo="pKa: a régua da força ácida">
+  <EscalaPKa
+    client:visible
+    foco="pka"
+    descricao="Eixo horizontal de pKa em água, de valores negativos (ácidos muito fortes) a cerca de 14. Os ácidos aparecem em pontos, um por linha, de HClO₄ à esquerda a H₂O à direita, com cor em espectro contínuo. Tocar num ponto abre um cartão com a fórmula, o pKa e a fonte. Ácidos sem pKa medido em água, como HCl e HNO₃, ficam na faixa 'forte, nivelado', sem número."
+  />
+  <Legenda>
+    Menor pKa, ácido mais forte (água, 25 °C). Passe o mouse num ponto para ver o valor.
+  </Legenda>
+  <EntendaMelhor titulo="Os valores, a fonte e a divergência do HClO₄">
+    Valores de pKa em água (CRC Handbook, p. 8-44 e 8-45; Perrin, 1982): HSCN −1,8 (25 °C), HClO₃ −1, HBF₄ 0,5, HSO₄⁻ 1,99, H₃PO₄ 2,16, HClO₂ 1,94, HF 3,2, HNO₂ 3,25, H₂S 7,05, HClO 7,40, HCN 9,21, NH₄⁺ 9,25 e H₂O 13,995.
+
+    **HClO₄: dois valores.** O CRC dá **−1,6** (a 20 °C), um valor medido; o Miessler escreve **−10**, entre parênteses, como valor estimado de um ácido nivelado em água *(Miessler, p. 181)*. A figura usa o do CRC; os dois ficam registrados porque a diferença é grande. Há pequenas diferenças também em outros ácidos: HClO₂ 1,94 (CRC) e 2 (livro); HClO 7,40 e 7,2; H₃PO₄ 2,16 e 2,15.
+
+    **Pendência.** O pKa de HCl, HBr, HI e HNO₃ não está na tabela do CRC indexada: o Miessler diz só que são nivelados em água *(p. 171, 180)*, e por isso entram sem número *[PENDENTE_FONTE]*.
+
+    Água: o livro usa pKíon = 14,0 (p. 169) e o CRC lista 13,995 a 25 °C (p. 8-45), o pKw da água; a figura usa 14,0.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="nivelamento" titulo="Efeito nivelador: a água empata os ácidos fortes">
+  <EscalaPKa
+    client:visible
+    foco="nivelamento"
+    descricao="O mesmo eixo de pKa com um seletor de solvente (água ou ácido acético glacial). Em água, os ácidos mais fortes que H₃O⁺ colapsam num único nível, o do próprio H₃O⁺; no ácido acético glacial a ordem se separa: HClO₄, HCl, H₂SO₄ e HNO₃, do mais forte ao mais fraco. Um botão com teclado alterna os solventes."
+  />
+  <Legenda>
+    Dissolva em água e troque de solvente: o <Termo id="efeito-nivelador">efeito nivelador</Termo> some e a ordem aparece.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o solvente limita a força de um ácido">
+    Num solvente que recebe prótons, um ácido mais forte que o cátion do próprio solvente doa H⁺ ao solvente até o fim. Em água, o resultado é sempre H₃O⁺; por isso HCl, HNO₃ e HClO₄ parecem igualmente fortes *(Miessler, p. 170–171)*. É o efeito nivelador, e o mesmo vale para bases fortes, niveladas pelo ânion do solvente (OH⁻ em água).
+
+    Para distinguir os ácidos, troca-se o solvente por um menos básico. Em ácido acético glacial a ordem aparece: HClO₄ &gt; HCl &gt; H₂SO₄ &gt; HNO₃ *(p. 171)*.
+
+    Solventes não anfóteros, que não reagem com o soluto, não nivelam nada: é o caso do LiAlH₄ e do NaH em éter dietílico *(p. 170–171)*.
+
+    **HClO₄.** O valor −1,6 do CRC é o da medida em água a 20 °C; o −10 do livro (p. 181) é a estimativa de um ácido nivelado. Nenhum dos dois cabe como "número" do nivelamento: a escala usa só o nível H₃O⁺.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="solventes" titulo="Cada solvente tem a sua janela de acidez">
+  <EscalaPKa
+    client:visible
+    foco="solventes"
+    descricao="Barras horizontais, uma por solvente, com a largura proporcional ao pKíon: ácido sulfúrico 3,4; fluoreto de hidrogênio cerca de 12; água 14,0; ácido acético 14,45; metanol 16,6; amônia líquida 27; acetonitrila 34,4. Tocar numa barra abre um cartão com o cátion ácido, o ânion básico e a fonte. Solventes apróticos, como THF, éter dietílico e hidrocarbonetos, aparecem sem barra, marcados como 'não niveladores'."
+  />
+  <Legenda>
+    Cada <Termo id="solvente-anfotero">solvente anfótero</Termo> tem a sua janela: compare as larguras.
+  </Legenda>
+  <EntendaMelhor titulo="Janelas, anfóteros e superácidos">
+    Um solvente anfótero tem o seu próprio par ácido/base: H₃O⁺/OH⁻ na água, NH₄⁺/NH₂⁻ na amônia, H₃SO₄⁺/HSO₄⁻ no ácido sulfúrico *(Miessler, Tab. 6.2, p. 169)*. O pKíon da autoprotólise dá o tamanho da janela: ácido sulfúrico 3,4 (10 °C), HF ≈ 12, água 14,0, ácido acético 14,45, metanol 16,6, amônia líquida 27 e acetonitrila 34,4 *(Tab. 6.2, p. 169)*.
+
+    **Convenções.** O 27 da amônia é o valor do livro, dado sob "25 °C", embora a substância ferva a −33,4 °C; usamos o valor como impresso. Os limites da janela são **derivados** (de 0 até o pKíon, na escala do próprio solvente); e escalas de solventes diferentes não são diretamente comparáveis *(p. 170–171)*.
+
+    **Superácidos.** Alguns meios são mais ácidos que o H₂SO₄ 100% (H₀ = −11,9); a função de acidez de Hammett, H₀, é mais negativa quanto mais ácido o meio. O ácido fluorossulfônico tem H₀ = −15,6 e o ácido mágico (HSO₃F–SbF₅) vai além *(Tab. 6.3, p. 172; texto, p. 171–172)*. Fora desta janela, o <Termo id="superacido">superácido</Termo> serve a protonar até hidrocarbonetos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="lewis" titulo="Lewis: o par de elétrons é que viaja">
+  <SetasLewis
+    client:visible
+    descricao="Esquema do BF₃ e do NH₃: uma seta curva sai do par isolado do nitrogênio (HOMO da base) para o orbital p vazio do boro (LUMO do ácido). À direita, o diagrama de energia mostra o aduto BF₃·NH₃ com um nível ligante abaixo do HOMO da base. Um botão com teclado anima a doação do par e outro alterna entre BF₃·NH₃ e H⁺ com NH₃."
+  />
+  <Legenda>
+    Doe o par: a base entrega elétrons ao <Termo id="acido-lewis">ácido de Lewis</Termo>, entre os <Termo id="orbitais-de-fronteira">orbitais de fronteira</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Aduto, orbitais de fronteira e a escala do BF₃">
+    O ácido de Lewis é o aceitador de um par de elétrons, e a base de Lewis, o doador; a combinação dos dois é um **aduto**, ligado por uma **ligação covalente coordenada**. O H⁺ é um ácido de Lewis, e o BF₃ e os íons metálicos também *(Miessler, p. 182)*.
+
+    No BF₃·NH₃, a doação acontece do HOMO do NH₃ (par isolado) para o LUMO do BF₃ (um orbital p do boro, vazio); o diagrama de energia do aduto mostra os dois elétrons do HOMO doador mais baixos do que estavam, o que estabiliza a ligação *(p. 182–183, Fig. 6.6–6.8)*. Para os conceitos de <Termo id="homo-lumo">HOMO e LUMO</Termo>, veja o termo; o BF₃ foi tratado no <a href={caminho('/inorganica/tlv-e-tom')}>módulo 4</a>.
+
+    **Força de uma base de Lewis.** Uma escala possível ordena as bases pela entalpia de formação do aduto com BF₃ em CH₂Cl₂, a 298 K *(Tab. 6.10, p. 190)*: 4-dimetilaminopiridina 151,55 kJ mol⁻¹, trimetilamina 139,53, 3-metilpiridina 130,93, 4-fenilpiridina 129,5 e piridina 128,08. Valores lidos do texto indexado; recomenda-se conferir na imagem *(Tab. 6.10, p. 190)*.
+
+    Os ácidos de Lewis metálicos voltam nos módulos de coordenação: o aduto é a ligação metal–ligante.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tendencias" titulo="Tendências: hidretos, oxiácidos e aqua-íons">
+  <EscalaPKa
+    client:visible
+    foco="tendencias"
+    descricao="Três painéis lado a lado sobre o mesmo eixo de pKa. Hidretos binários: acidez cresce descendo no grupo (H₂O, H₂S, H₂Se) e cruzando o período para a direita (NH₃, H₂O, HF). Oxiácidos do cloro: HOCl, HClO₂, HClO₃, HClO₄, com o pKa caindo a cada oxigênio terminal. Aqua-íons: Ka cresce com a carga e diminui com o raio do cátion, de Zn²⁺ a Fe³⁺."
+  />
+  <Legenda>
+    Compare os três painéis; passe o mouse para ver os valores.
+  </Legenda>
+  <EntendaMelhor titulo="Os números por trás das tendências">
+    **Hidretos binários.** A acidez cresce ao descer no grupo (H₂Se &gt; H₂S &gt; H₂O) e ao cruzar o período da esquerda para a direita (NH₃ &lt; H₂O &lt; HF) *(Miessler, Fig. 6.4 e 6.5, p. 180)*. As figuras do livro dão a tendência em escala, sem tabela de ΔH.
+
+    **Oxiácidos.** Quanto mais oxigênios terminais, mais forte o ácido: HClO₄ (−10 no livro; −1,6 no CRC), HClO₃ −1, HClO₂ 2 e HOCl 7,2 *(p. 181)*. Com mais átomos de oxigênio, a base conjugada tem a carga mais deslocalizada. Em ácidos poliprótonicos, cada ionização sobe cerca de 5 unidades de pKa: H₃PO₄ 2,15, 7,20 e 12,37 *(p. 181)*.
+
+    **Aqua-íons.** Ka de [M(H₂O)ₘ]ⁿ⁺ + H₂O ⇌ [M(H₂O)ₘ₋₁(OH)](ⁿ⁻¹)⁺ + H₃O⁺, a 298 K: Fe³⁺ 6,7 × 10⁻³; Cr³⁺ 1,6 × 10⁻⁴; Al³⁺ e Sc³⁺ 1,1 × 10⁻⁵; Fe²⁺ 5 × 10⁻⁹; Cu²⁺ e Ni²⁺ 5 × 10⁻¹⁰; Zn²⁺ 2,5 × 10⁻¹⁰ *(Tab. 6.8, p. 182)*. Quanto maior a carga e menor o raio, mais ácido o aqua-íon *(p. 181–182)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pearson" titulo="Pearson: duro × mole e as exceções">
+  <PareamentoHsab
+    client:visible
+    modo="excecoes"
+    descricao="Versão do jogo com os casos que desafiam a regra simples: Cr³⁺ e Fe³⁺ na coluna dura, mas com ressalva do livro; Cl⁻ e Br⁻ entre duro e intermediário; Zn²⁺ e Cu²⁺ em fronteira; LiF pouco solúvel, ao contrário do esperado para um haleto de metal alcalino. Tocar num caso abre um cartão que explica a ressalva e a página."
+  />
+  <Legenda>
+    Teste os casos que desafiam a regra; a <Termo id="dureza-absoluta">dureza absoluta</Termo> está em "Entenda melhor".
+  </Legenda>
+  <EntendaMelhor titulo="Classes, dureza absoluta, Drago e os limites do HSAB">
+    **Classes (a) e (b).** Os íons de classe (b) ficam na parte inferior direita dos metais de transição na tabela periódica *(Miessler, Fig. 6.14, p. 200)*. Cr³⁺ e Fe³⁺ aparecem na coluna dura, mas o texto avisa que não se encaixam bem *(p. 201)*; o Cl⁻ aparece na coluna dura, mas é descrito como "menos duro" que o F⁻ *(p. 201)*. O Zn²⁺ é tratado como duro no texto (p. 200), embora na tabela seja de fronteira *(Tab. 6.15, p. 202)*.
+
+    **Dureza absoluta.** Mede-se por h = (I − A)/2, metade da diferença entre a energia de ionização e a afinidade eletrônica; espécie dura tem uma grande lacuna HOMO–LUMO *(p. 203–205, Tab. 6.16, p. 205)*. Ressalva do livro: o diagrama não mostra o caráter iônico da ligação duro–duro *(p. 203)*.
+
+    **Drago.** A entalpia de formação do aduto se decompõe em duas parcelas, uma eletrostática (E) e uma covalente (C): −ΔH = E<sub>A</sub>E<sub>B</sub> + C<sub>A</sub>C<sub>B</sub> *(p. 205–207, Tab. 6.17, p. 206)*. Há uma divergência no livro para o dietilsulfeto (E<sub>B</sub> 0,399 na tabela, 0,339 no exemplo), registrada como pendente de conferência.
+
+    **Duro–mole não basta.** A força de Brønsted também pesa; o livro mostra isso com n-BuLi e PhBr, e cita pKa ≈ 50 (n-butano) e ≈ 43 (benzeno) *(p. 203)*. Os pKa vêm do livro; a classificação é guia qualitativo, não substituta do cálculo.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Parâmetros de Drago e afinidade por BF₃: Miessler, seção 6.5 e 6.6, p. 187–207.
+- Superácidos e a função de acidez de Hammett: Miessler, p. 171–172 (Tab. 6.3).
+- Classificação original: R. G. Pearson, *J. Am. Chem. Soc.* 1963, 85, 3533, e *Inorg. Chem.* 1988, 27, 734, ambos citados pelo Miessler.
+- O aduto e os íons metálicos como ácidos de Lewis: <a href={caminho('/inorganica/coordenacao-e-isomeria')}>módulo 9</a>.
+
+## Pratique
+
+Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho antes de pedir uma dica.
+
+<Questao id="acidos-e-bases-01" numero={1} />
+<Questao id="acidos-e-bases-02" numero={2} />
+<Questao id="acidos-e-bases-03" numero={3} />
+<Questao id="acidos-e-bases-04" numero={4} />
+<Questao id="acidos-e-bases-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 6, p. 163–209.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, CRC Press: tabela "Dissociation Constants of Inorganic Acids and Bases" (Perrin, 1982), p. 8-44 e 8-45. A edição exata do arquivo local está por confirmar.
+- R. G. Pearson, *J. Am. Chem. Soc.*, 1963, 85, 3533; *J. Chem. Educ.*, 1968, 45, 581 e 643; *Inorg. Chem.*, 1988, 27, 734 (via Miessler; artigos não abertos).
+- R. S. Drago, *J. Chem. Educ.*, 1974, 51, 300 (via Miessler).

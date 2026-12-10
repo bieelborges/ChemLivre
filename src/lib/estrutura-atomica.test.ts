@@ -12,6 +12,8 @@ import {
   blindagemComGrupos,
   blindagemSlater,
   celulasDeEscala,
+  tamanhoDaCasa,
+  TAMANHO_MINIMO_DA_CASA,
   conferirAgrupamento,
   escalaDeCor,
   formatar,
@@ -234,16 +236,36 @@ describe('contraste do texto sobre a escala (≥ 4,5:1 nos dois temas)', () => {
   });
   for (const [nome, t, tema] of [['claro', claro, 'claro'], ['escuro', escuro, 'escuro']] as const) {
     it(`tema ${nome}: todas as classes, com qualquer cor de área`, () => {
-      const pcts = [...MISTURA_SEQUENCIAL[tema], ...MISTURA_DIVERGENTE[tema]];
+      // a classe mais forte (última da sequencial; as duas pontas da divergente) usa o texto INVERTIDO (= superfície)
+      const sequencial = MISTURA_SEQUENCIAL[tema].map((p, k, a) => [p, k === a.length - 1] as const);
+      const divergente = MISTURA_DIVERGENTE[tema].map((p, k, a) => [p, k === 0 || k === a.length - 1] as const);
       for (const area of CORES_DE_AREA) {
-        for (const p of pcts) {
-          expect(contraste(misturar(t[area], t.superficie, p), rgb(t.texto)), `${area} ${p}%`).toBeGreaterThanOrEqual(4.5);
+        for (const [p, invertido] of [...sequencial, ...divergente]) {
+          const texto = invertido ? rgb(t.superficie) : rgb(t.texto);
+          expect(contraste(misturar(t[area], t.superficie, p), texto), `${area} ${p}%${invertido ? ' (texto invertido)' : ''}`).toBeGreaterThanOrEqual(4.5);
         }
       }
     });
   }
-  it('controle plantado: 70% da cor de área no tema escuro NÃO passa (por isso a escada é mais curta)', () => {
+  it('controle plantado: 70% da cor de área no tema escuro NÃO passa com texto comum (por isso o salto de 48% para 100%)', () => {
     expect(contraste(misturar(escuro['destaque-texto'], escuro.superficie, 70), rgb(escuro.texto))).toBeLessThan(4.5);
+    // e na faixa do meio (60%) nenhum dos dois textos passa: é a "zona morta" que a escada pula
+    expect(contraste(misturar(escuro['destaque-texto'], escuro.superficie, 60), rgb(escuro.superficie))).toBeLessThan(4.5);
+    expect(contraste(misturar(escuro['destaque-texto'], escuro.superficie, 60), rgb(escuro.texto))).toBeLessThan(4.5);
+  });
+  it('a escada é bem aberta: da classe mais fraca à mais forte há pelo menos 90 pontos de mistura', () => {
+    for (const tema of ['claro', 'escuro'] as const) {
+      const m = MISTURA_SEQUENCIAL[tema];
+      expect(m[m.length - 1] - m[0]).toBeGreaterThanOrEqual(90);
+    }
+  });
+  it('tamanhoDaCasa: menor valor = mínimo, maior = casa cheia, linear no meio, null segue null', () => {
+    const t = tamanhoDaCasa([10, null, 20, 15]);
+    expect(t[0]).toBeCloseTo(TAMANHO_MINIMO_DA_CASA);
+    expect(t[1]).toBeNull();
+    expect(t[2]).toBe(1);
+    expect(t[3]).toBeCloseTo((TAMANHO_MINIMO_DA_CASA + 1) / 2);
+    expect(tamanhoDaCasa([5, 5])).toEqual([1, 1]); // todos iguais: nada para comparar
   });
   it('as classes ficam em ordem crescente (mais dado = mais cor)', () => {
     for (const tema of ['claro', 'escuro'] as const) {
@@ -264,5 +286,24 @@ describe('navegação pelo teclado e formatação', () => {
   it('vírgula decimal e sinal de menos tipográfico', () => {
     expect(formatar(-0.5, 2)).toBe('−0,50');
     expect(formatar(6.1, 2)).toBe('6,10');
+  });
+});
+
+describe('extensão nossa dos grupos de Slater (revisão de 09/12, achado 19)', () => {
+  it('Cs a Rn (Z 55–86) usam a continuação; até o Xe (Z 54) não', async () => {
+    const { usaExtensaoSlater, porZ: pz } = await import('./estrutura-atomica');
+    const usam = Array.from({ length: 86 }, (_, i) => i + 1).filter((Z) => usaExtensaoSlater(pz(Z)!));
+    expect(usam[0]).toBe(55);
+    expect(usam).toHaveLength(86 - 54);
+  });
+  it('a nota da Z_ef avisa da continuação só quando ela é usada', async () => {
+    const { valorDe, porSimbolo: ps } = await import('./estrutura-atomica');
+    expect(valorDe(ps('Cs')!, 'zef').nota).toContain('continuação NOSSA');
+    expect(valorDe(ps('Xe')!, 'zef').nota).not.toContain('continuação');
+  });
+  it('textoComSubscrito: "Z_ef" vira Z + ef subscrito', async () => {
+    const { textoComSubscrito } = await import('./estrutura-atomica');
+    expect(textoComSubscrito('Z_ef')).toEqual([{ t: 'Z' }, { t: 'ef', sub: true }]);
+    expect(textoComSubscrito('EI₁')).toEqual([{ t: 'EI₁' }]);
   });
 });

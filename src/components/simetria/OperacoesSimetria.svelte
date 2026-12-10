@@ -34,6 +34,11 @@
     type Vec,
   } from '../../lib/simetria';
   import Vista2D from './Vista2D.svelte';
+  import Simbolo from './Simbolo.svelte';
+  import EscolhaMolecula from './EscolhaMolecula.svelte';
+  import { ESCOLHER_MOLECULA, pedidoEhParaMim, type PedidoDeMolecula } from './eventos';
+  import CartaoItem from '../visuais/CartaoItem.svelte';
+  import { operacoesGeradas } from '../../lib/simetria-visual';
   import { melhorVista } from './vista';
   import type { AtomoDesenho, ElementoDesenho } from './tipos';
 
@@ -328,17 +333,35 @@
     inc = Math.max(-85, Math.min(85, arraste.inc + (e.clientY - arraste.y) * 0.5));
   };
   const fimArraste = () => (arraste = null);
+
+  // ---------- cartão colado ao nome do elemento (regra do Gabriel, 09/12/2026: detalhe junto do item) ----------
+  let cartao: CartaoItem | undefined = $state();
+  const geradas = $derived(selecionado && !ausente ? operacoesGeradas(selecionado.op.tipo, selecionado.op.n) : []);
+  const ONDE: Record<TipoOperacao, string> = {
+    E: 'Não tem desenho: é "não fazer nada". Existe em toda molécula (p. 75).',
+    Cn: 'Elemento: uma reta (eixo) que passa pelo centro da molécula. O de maior n é o eixo principal (p. 76–77).',
+    sigma: 'Elemento: um plano que passa pelo centro. σh é perpendicular ao eixo principal; σv e σd o contêm: σv passa pelos átomos (ou eixos C2′) e σd fica entre eles (p. 77 e 89; no C4v do BrF5, p. 627).',
+    i: 'Elemento: um ponto, o centro da molécula (p. 77–78).',
+    Sn: 'Elemento: um eixo com o plano perpendicular a ele; a operação é giro seguido de reflexão (p. 78).',
+  };
+
+  let raiz: HTMLElement | undefined = $state();
+  // A ficha da galeria pode pedir uma molécula ("ver as operações do XeF₄"): ouvimos o recado na janela.
+  $effect(() => {
+    const ouvir = (e: Event) => {
+      const pedido = (e as CustomEvent<PedidoDeMolecula>).detail;
+      if (pedido.alvo === 'operacoes' && pedidoEhParaMim(pedido, raiz) && buscar(pedido.molecula) && fase !== 'animando') molId = pedido.molecula;
+    };
+    window.addEventListener(ESCOLHER_MOLECULA, ouvir);
+    return () => window.removeEventListener(ESCOLHER_MOLECULA, ouvir);
+  });
 </script>
 
-<section class="operacoes cartao" aria-labelledby="titulo-operacoes">
+<section bind:this={raiz} class="operacoes cartao" aria-labelledby="titulo-operacoes">
   <header class="topo">
     <h3 id="titulo-operacoes">Operações de simetria</h3>
-    <label class="rotulo escolha">
-      Molécula
-      <select bind:value={molId} disabled={fase === 'animando'}>
-        {#each MOLECULAS as m}<option value={m.id}>{formulaUnicode(m.formula ?? m.id)} · {m.nome.replace(/ \(.*\)$/, '')}</option>{/each}
-      </select>
-    </label>
+    <!-- molécula: botões ‹ nome › e lista em cartão colado (nada de <select>, regra do Gabriel) -->
+    <EscolhaMolecula bind:valor={molId} desativado={fase === 'animando'} rotulo="Molécula das operações" />
   </header>
   <p class="so-leitor">{descricao}</p>
 
@@ -449,11 +472,15 @@
           {#if lista.length > 1 && !ausente}
             <div class="navegar">
               <button type="button" class="botao botao-secundario" onclick={() => mudarElemento(-1)} aria-label="Elemento anterior">‹</button>
-              <span class="mono">{selecionado.nome} · {idxSel + 1} de {lista.length}</span>
+              <button type="button" class="nome-elemento mono" aria-haspopup="dialog" onclick={(e) => cartao?.abrir(e.currentTarget)}>
+                <Simbolo texto={selecionado.nome} /> <span class="legenda">· {idxSel + 1} de {lista.length} · ⓘ</span>
+              </button>
               <button type="button" class="botao botao-secundario" onclick={() => mudarElemento(1)} aria-label="Próximo elemento">›</button>
             </div>
           {:else}
-            <p class="mono nome">{selecionado.nome}</p>
+            <button type="button" class="nome-elemento mono" aria-haspopup="dialog" onclick={(e) => cartao?.abrir(e.currentTarget)}>
+              <Simbolo texto={selecionado.nome} /> <span class="legenda">ⓘ</span>
+            </button>
           {/if}
           <p>{ausente ? (ausente.tipo === 'i' ? 'Centro de inversão de teste, no centro da molécula: ela não o tem.' : 'Elemento de teste, no eixo z (o vertical da figura): a molécula não o tem.') : explicar(selecionado)}</p>
         </div>
@@ -511,6 +538,27 @@
       {/if}
     </div>
   </div>
+  {#if mol.id === 'H2O'}
+    <p class="legenda fonte">
+      Convenção do livro: C<sub>2</sub> no eixo z e a molécula no plano <strong>xz</strong> (Miessler, p. 92). Quem põe a água no plano yz
+      troca os rótulos B<sub>1</sub> e B<sub>2</sub> da tabela de caracteres.
+    </p>
+  {/if}
+  {#if selecionado}
+    <CartaoItem bind:this={cartao} rotulo={`Elemento ${selecionado.nome}`}>
+      <p class="mono cartao-nome"><Simbolo texto={selecionado.nome} /></p>
+      <p>{ausente ? 'Elemento de teste: a molécula NÃO o tem. Aplicá-lo mostra os átomos caindo em lugares vazios.' : ONDE[selecionado.op.tipo]}</p>
+      {#if geradas.length > 1}
+        <p class="legenda">Operações que este elemento gera (aplicado 1, 2, 3… vezes):</p>
+        <p class="mono geradas">
+          {#each geradas as g, j}{#if j > 0}{', '}{/if}<Simbolo texto={g.k === 1 ? selecionado.nome : g.rotulo} />{#if g.igual && g.k > 1}&nbsp;= <Simbolo texto={g.igual} />{/if}{/each}
+        </p>
+      {:else if selecionado.op.n === Infinity}
+        <p class="legenda">Infinitas operações: qualquer ângulo de giro serve (p. 77 e 83).</p>
+      {/if}
+      <p class="legenda">Fonte: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 75–78.</p>
+    </CartaoItem>
+  {/if}
   <p class="legenda fonte">
     Elementos achados por busca numérica nas coordenadas ({mol.geometria === 'idealizada' ? 'geometria idealizada' : 'geometria do CRC Handbook'}); nomes σv, σd, C2′ como em Miessler, Fischer e Tarr, 5ª ed., p. 77–89.
   </p>
@@ -528,26 +576,6 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--espaco-3);
-  }
-  .escolha {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--espaco-2);
-    max-width: 100%;
-    min-width: 0;
-  }
-  select {
-    min-height: var(--altura-toque);
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    padding: 0 var(--espaco-3);
-    border: var(--borda-fina) solid var(--borda);
-    border-radius: var(--raio-sm);
-    background: var(--superficie);
-    color: var(--texto);
-    font: inherit;
   }
   .alternador {
     display: flex;
@@ -638,8 +666,29 @@
     align-items: center;
     gap: var(--espaco-2);
   }
-  .nome {
+  .nome-elemento {
+    min-height: var(--altura-toque);
+    padding: var(--espaco-1) var(--espaco-3);
+    border: var(--borda-fina) dashed var(--destaque-texto);
+    border-radius: var(--raio-pilula);
+    background: var(--superficie);
+    color: var(--texto);
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-corpo);
+    font-weight: 600;
+    cursor: pointer;
+    justify-self: start;
+  }
+  .nome-elemento:hover,
+  .nome-elemento:focus-visible {
+    background: var(--destaque-suave);
+  }
+  .cartao-nome,
+  .geradas {
     margin: 0;
+  }
+  .cartao-nome {
+    font-size: var(--tamanho-h3);
   }
   .previsao {
     display: grid;

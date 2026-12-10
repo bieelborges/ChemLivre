@@ -18,6 +18,11 @@
 | Revisão independente | `docs/revisoes/<modulo>.md` | `revisor-de-fontes` | Só lê e relata; quem escreveu não é quem confere |
 | Diário e glossário | `DIARIO.md`, `GLOSSARIO.md` | `escriba-do-professor` | Modo professor: o que aprendeu, analogia, tarefa pequena |
 
+> **Atualização de 09/12/2026 (módulos "visual primeiro"):** os módulos novos usam `formato: visual`: âncora no topo e uma `<Cena>` por conceito
+> (figura + `<Legenda>` ≤ 50 palavras + `<EntendaMelhor>`), com termos `<Termo id>` ligados a `src/data/conceitos.json`. Dono do glossário: `curador-de-conceitos`;
+> plano de figuras: `curador-de-figuras` (`docs/figuras/<modulo>.md`). Contrato: `docs/contratos/visual-infra.md`. As regras 7 e 8 de interação do `CLAUDE.md`
+> (cartão junto ao item; tamanho/cor/valor combináveis, espectro como legenda) valem para toda figura nova.
+
 ## 2. Esquema do texto do módulo (como o `vsepr.mdx`)
 
 1. Frontmatter: `numero`, `titulo`, `area`, `resumo`, `estado: disponivel` (só quando publicado).

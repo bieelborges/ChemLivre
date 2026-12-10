@@ -302,6 +302,10 @@ export function operacaoDaMatriz(M: Matriz): { op: Operacao; rotulo: string } {
   if (Math.abs(phi - Math.PI) < 1e-3) return { op: { tipo: 'sigma', normal: u }, rotulo: 'σ' };
   // M = −R(u, φ) = σh·R(−u, π − φ): é um S_n em torno de −u
   const [n, k] = fracao((Math.PI - phi) / (2 * Math.PI)) ?? [0, 0];
+  // n ímpar e k par: Sn^k com k par seria rotação PURA (Sn² = Cn²), então esta matriz imprópria é a mesma
+  // operação escrita com o expoente ímpar n − k em torno do eixo oposto (σh·C5² em +u = σh·C5³ em −u = S5³).
+  // É assim que o livro nomeia a classe (2S5³ na tabela D5h, Miessler, Apêndice C, p. 630).
+  if (n % 2 === 1 && k % 2 === 0) return { op: { tipo: 'Sn', n, k: n - k, eixo: u }, rotulo: `S${n}${expoente(n - k)}` };
   return { op: { tipo: 'Sn', n, k, eixo: esc(u, -1) }, rotulo: `S${n}${expoente(k)}` };
 }
 /** Rótulo de Schoenflies de uma matriz 3×3 ortogonal (C3 vale para C3 e C3², como nas tabelas). */
@@ -443,14 +447,14 @@ export interface Classificacao {
 }
 export interface OpcoesClassificar {
   tol?: number;
-  /** Força o eixo principal (para mostrar o erro do aleno: um C2 diagonal leva a D2). */
+  /** Força o eixo principal (para mostrar o erro do aleno: um C2 perpendicular ao eixo C=C=C leva a D2). */
   eixoPrincipal?: Vec;
 }
 
 /**
  * Escolhe o eixo principal: o de maior n. Se houver vários de mesma ordem, prefere o que também
  * é eixo S2n. REGRA NOSSA, não do livro: o Miessler (p. 84) diz que qualquer um serve quando são
- * equivalentes; no aleno (D2d) os três C2 NÃO são equivalentes, e escolher um diagonal daria D2.
+ * equivalentes; no aleno (D2d) os três C2 NÃO são equivalentes, e escolher um dos perpendiculares daria D2.
  */
 export function escolherEixoPrincipal(m: Molecula, inv: Elementos, tol = TOLERANCIA): Eixo | undefined {
   const rot = inv.eixos.filter((e) => e.cn > 1);
@@ -601,7 +605,9 @@ export function elementoAusente(m: Molecula, tol = TOLERANCIA): Operacao | undef
 /**
  * Nome do elemento como o livro escreve, em relação ao eixo principal (Miessler, p. 77; Tab. 4.5, nota 1, p. 89):
  * σh é perpendicular ao eixo principal; σv e σd o contêm. Quando há C2 perpendiculares, σv contém os C2′
- * (que passam por átomos) e σd fica entre eles (contém os C2″, que passam entre átomos).
+ * (que passam por átomos) e σd fica entre eles (contém os C2″, que passam entre átomos). Sem C2 perpendiculares,
+ * o livro também separa σv (pelos átomos) de σd (entre eles) nos Cnv de n par ≥ 4 (BrF5, C4v, Apêndice C, p. 627):
+ * esse caso é tratado em nomeDoLivro (src/lib/simetria-visual.ts).
  * Nos grupos de alta simetria: Td só tem σd; no Oh, σh é perpendicular a um C4 e os outros são σd; no Ih, só "σ".
  */
 export function nomeDoElemento(m: Molecula, op: Operacao, tol = TOLERANCIA): string {

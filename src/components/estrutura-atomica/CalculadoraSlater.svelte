@@ -8,7 +8,8 @@
   //     para juntar (e para fora, para separar). Tocar num subnível escolhe o ELÉTRON estudado.
   //  2. Escolhe o FATOR de cada grupo (0; 0,35; 0,85; 1,00 — e 0,30 se o elétron é 1s), tocando no fator.
   //  3. Vê a barra: Z (carga do núcleo) menos a blindagem de cada grupo = Z_ef.
-  // Errou? A tela diz POR QUÊ (o texto vem do modelo, com a página do Miessler).
+  // Errou? A tela diz POR QUÊ (o texto vem do modelo, com a página do Miessler): no agrupamento, num CARTÃO colado
+  // à linha dos grupos (CartaoItem, regra do Gabriel de 09/12/2026); nos fatores, na própria linha do grupo errado.
   // Alternador "Teste: comparar com Clementi–Raimondi": mostra o Z_ef de 1963 ao lado do de Slater.
   //
   // Teclado: Tab chega às junções, aos subníveis e aos fatores; Enter ou espaço alterna; nos fatores,
@@ -16,6 +17,7 @@
   // ============================================================
   import { untrack } from 'svelte';
   import './escala.css';
+  import CartaoItem from '../visuais/CartaoItem.svelte';
   import {
     ELEMENTOS,
     Z_MAX_CLEMENTI,
@@ -105,11 +107,18 @@
     if (etapa !== 'agrupar') return;
     juntos[k] = !juntos[k];
     problemas = [];
+    cartaoGrupos?.fechar();
   }
+  // o cartão do erro de agrupamento abre colado à linha dos grupos (o "item" que o aluno montou)
+  let cartaoGrupos: CartaoItem | undefined = $state();
+  let linhaGrupos: HTMLElement | undefined = $state();
   function conferirGrupos() {
     const r = conferirAgrupamento(subs, gruposDoAluno.map((g) => g.map(nomeSubnivel)));
     problemas = r.problemas;
-    if (r.certo) etapa = 'fatores';
+    if (r.certo) {
+      etapa = 'fatores';
+      cartaoGrupos?.fechar();
+    } else if (linhaGrupos) cartaoGrupos?.abrir(linhaGrupos);
   }
   function mostrarGrupos() {
     // junta k e k+1 sempre que o modelo os põe no mesmo grupo
@@ -222,6 +231,16 @@
   // navegação entre elementos
   const indice = $derived(ELEMENTOS.findIndex((e) => e.Z === Z));
   const irPara = (i: number) => reiniciar(ELEMENTOS[(i + ELEMENTOS.length) % ELEMENTOS.length].Z);
+  // Escolha do elemento SEM formulário (regra do Gabriel): ‹ e › andam de um em um; no mostrador, as setas andam de um,
+  // PageUp/PageDown de 10 e Home/End vão ao primeiro e ao último. A Tabela periódica também pode mandar um elemento.
+  function teclaElemento(ev: KeyboardEvent) {
+    const passos: Record<string, number> = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+    if (ev.key in passos) irPara(Math.min(ELEMENTOS.length - 1, Math.max(0, indice + passos[ev.key])));
+    else if (ev.key === 'Home') irPara(0);
+    else if (ev.key === 'End') irPara(ELEMENTOS.length - 1);
+    else return;
+    ev.preventDefault();
+  }
 </script>
 
 <section
@@ -238,12 +257,17 @@
     <p id={`${uid}-descricao`} class="so-leitor">{descricao}</p>
     <div class="escolha-elemento">
       <button type="button" class="botao botao-secundario seta" aria-label="Elemento anterior" onclick={() => irPara(indice - 1)}>‹</button>
-      <label class="rotulo">
-        <span class="so-leitor">Elemento</span>
-        <select value={Z} onchange={(e) => reiniciar(Number((e.currentTarget as HTMLSelectElement).value))}>
-          {#each ELEMENTOS as e}<option value={e.Z}>{e.Z} · {e.simbolo} · {e.nome}</option>{/each}
-        </select>
-      </label>
+      <span
+        class="mostrador"
+        role="spinbutton"
+        tabindex="0"
+        aria-label="Elemento (setas mudam; PageUp e PageDown pulam 10)"
+        aria-valuemin={ELEMENTOS[0].Z}
+        aria-valuemax={ELEMENTOS[ELEMENTOS.length - 1].Z}
+        aria-valuenow={Z}
+        aria-valuetext={`${el.nome}, Z = ${Z}`}
+        onkeydown={teclaElemento}
+      ><span class="mono">{Z}</span> · <strong>{el.simbolo}</strong> · {el.nome}</span>
       <button type="button" class="botao botao-secundario seta" aria-label="Próximo elemento" onclick={() => irPara(indice + 1)}>›</button>
     </div>
   </header>
@@ -260,7 +284,7 @@
       <span class="mono">)(</span> (grupos separados) e <span class="mono">,</span> (mesmo grupo), ou arraste um subnível sobre o
       vizinho. Elétron estudado: <strong class="mono">{nomeAlvo}</strong>.
     </p>
-    <div class="linha-grupos" role="group" aria-label="Subníveis e grupos de Slater">
+    <div class="linha-grupos" role="group" aria-label="Subníveis e grupos de Slater" bind:this={linhaGrupos}>
       <span class="parentese" aria-hidden="true">(</span>
       {#each subs as s, k (nomeSubnivel(s))}
         {@const nome = nomeSubnivel(s)}
@@ -302,9 +326,11 @@
         <button type="button" class="botao botao-principal" onclick={conferirGrupos}>Conferir os grupos</button>
         <button type="button" class="botao botao-secundario" onclick={mostrarGrupos}>Mostrar os grupos de Slater</button>
       </div>
-      <ul class="mensagens" aria-live="polite">
-        {#each problemas as p}<li class="msg aviso"><strong>Atenção:</strong> {p}</li>{/each}
-      </ul>
+      <CartaoItem bind:this={cartaoGrupos} rotulo="Por que o agrupamento não confere" titulo="Confira os grupos">
+        <ul class="mensagens">
+          {#each problemas as p}<li>{p}</li>{/each}
+        </ul>
+      </CartaoItem>
     {:else}
       <p class="msg certo" role="status">
         <strong>Grupos de Slater:</strong>
@@ -370,10 +396,10 @@
       </div>
       <div class="legenda-barra legenda" aria-hidden="true">
         <span><span class="amostra sigma"></span> blindagem σ, grupo a grupo</span>
-        <span><span class="amostra zef"></span> Z_ef</span>
+        <span><span class="amostra zef"></span> Z<sub>ef</sub></span>
       </div>
       <p class="mono equacao">σ = {conta} = {formatar(resposta.sigma, 2)}</p>
-      <p class="mono equacao destaque-final">Z_ef = Z − σ = {el.Z} − {formatar(resposta.sigma, 2)} = <strong>{formatar(resposta.zef, 2)}</strong></p>
+      <p class="mono equacao destaque-final">Z<sub>ef</sub> = Z − σ = {el.Z} − {formatar(resposta.sigma, 2)} = <strong>{formatar(resposta.zef, 2)}</strong></p>
       {#if mostrouResposta}
         <p class="legenda">Você pediu para ver uma parte da resposta. Escolha outro elemento e tente sozinho.</p>
       {:else}
@@ -393,13 +419,13 @@
             </p>
           {:else}
             <p>
-              Clementi e Raimondi (1963), a partir de cálculos de campo autoconsistente: Z_ef do {nomeAlvo} =
+              Clementi e Raimondi (1963), a partir de cálculos de campo autoconsistente: Z<sub>ef</sub> do {nomeAlvo} =
               <strong class="mono">{clementi === null ? 'sem dado' : formatar(clementi, 3)}</strong>
               {#if clementi !== null}(Slater: <span class="mono">{formatar(resposta.zef, 2)}</span>; diferença de
                 <span class="mono">{formatar(Math.abs(clementi - resposta.zef), 2)}</span>).{/if}
             </p>
             <table class="tabela-comparacao">
-              <caption class="legenda">Z_ef de cada subnível do {el.simbolo}: Slater × Clementi–Raimondi</caption>
+              <caption class="legenda">Z<sub>ef</sub> de cada subnível do {el.simbolo}: Slater × Clementi–Raimondi</caption>
               <thead>
                 <tr><th scope="col">Subnível</th><th scope="col">Slater</th><th scope="col">Clementi–Raimondi</th><th scope="col"><span class="so-leitor">Barras</span></th></tr>
               </thead>
@@ -459,15 +485,23 @@
     padding: 0;
     font-size: var(--tamanho-h3);
   }
-  select {
+  .mostrador {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-1);
     min-height: var(--altura-toque);
-    max-width: 14rem;
+    min-width: 10rem;
+    justify-content: center;
     padding: 0 var(--espaco-3);
     border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-sm);
     background: var(--superficie);
     color: var(--texto);
     font: inherit;
+  }
+  .mostrador:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
+    outline-offset: 2px;
   }
   .config {
     margin: 0;
@@ -560,16 +594,11 @@
     display: grid;
     gap: var(--espaco-2);
     margin: 0;
-    padding: 0;
-    list-style: none;
+    padding-left: var(--espaco-3);
   }
   .msg {
     padding: var(--espaco-2) var(--espaco-3);
     border-radius: var(--raio-sm);
-  }
-  .msg.aviso {
-    background: var(--aviso-suave);
-    color: var(--aviso);
   }
   .msg.certo {
     background: var(--destaque-suave);

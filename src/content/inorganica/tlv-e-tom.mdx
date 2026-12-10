@@ -4,28 +4,35 @@ titulo: "TLV e Teoria do Orbital Molecular"
 area: estrutura
 resumo: "Hibridização e ligação de valência contrastadas com os orbitais moleculares, das diatômicas às moléculas poliatômicas."
 estado: em-breve
+formato: visual
 ---
 
 {/*
-  Texto do módulo 4 (28/11/2026), escrito pelo agente redator-de-modulo. Estado: em-breve (o coordenador publica
-  depois da revisão independente). Escrito com palavras próprias; nenhuma frase, tabela ou figura copiada do acervo.
+  Módulo 4 no formato "visual primeiro" (09/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo do módulo (28/11/2026) foi MOVIDO, com as citações de página, para as janelas <EntendaMelhor> de cada cena.
+  Escrito com palavras próprias; nenhuma frase, tabela ou figura copiada do acervo.
 
   Base bibliográfica:
   - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014): seção 3.1.2 (p. 46), Fig. 3.8 (p. 52),
-    cap. 5 (p. 118–163), Exercício 8.43 (p. 305), p. 311.
-    PDF em referencias/ (nunca vai ao Git). Página impressa = página do PDF − 15 (conferido no cabeçalho: PDF 141 = p. 126).
-    Atenção: a tradução chama a mistura s–p de "hibridização" (p. 124–128); aqui escrevemos "mistura s–p".
-  - CRC Handbook, 84ª ed., "Spectroscopic Constants of Diatomic Molecules", p. 9-81 a 9-83 (estados fundamentais).
-  - I. M. Baibich, Quím. Nova 35(7), 1474–1476 (2012); A. R. Johnson, J. Chem. Educ. 90, 56–62 (2013; publicado
-    on-line em 2012), doi:10.1021/ed300115t. Dos dois artigos, só o resumo e o método foram lidos: só isso é citado.
-  Números: as tabelas de energias e de ordens de ligação são geradas direto de src/data/tlv-e-tom.json (com fonte e
-  página no próprio arquivo), para o texto nunca divergir do dado. Mapa de fontes: docs/fontes/tlv-e-tom.md.
-  Valores que o livro NÃO afirma (campos *_derivado do JSON) aparecem marcados como "derivado" e [PENDENTE_FONTE].
+    cap. 5 (p. 118–163), Exercício 8.43 (p. 305), p. 311. Página impressa = página do PDF − 15.
+    A tradução chama a mistura s–p de "hibridização" (p. 124–128); aqui escrevemos "mistura s–p".
+  - CRC Handbook, 84ª ed., "Spectroscopic Constants of Diatomic Molecules", p. 9-81 a 9-83.
+  - I. M. Baibich, Quím. Nova 35(7), 1474–1476 (2012); A. R. Johnson, J. Chem. Educ. 90, 56–62 (2013),
+    doi:10.1021/ed300115t (só resumo e método lidos: só isso é citado).
+  Números: as tabelas são geradas de src/data/tlv-e-tom.json (fonte e página no próprio arquivo).
+  Valores que o livro NÃO afirma (campos *_derivado) aparecem como "derivado" e [PENDENTE_FONTE].
+  Mapa de fontes: docs/fontes/tlv-e-tom.md. Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
 */}
 
 import DiagramaOM from '../../components/tlv-e-tom/DiagramaOM.svelte';
-import Orbital3D from '../../components/tlv-e-tom/Orbital3D.svelte';
 import Hibridizacao from '../../components/tlv-e-tom/Hibridizacao.svelte';
+import ContrasteO2 from '../../components/tlv-e-tom/ContrasteO2.svelte';
+import SobreposicaoOA from '../../components/tlv-e-tom/SobreposicaoOA.svelte';
+import OrdemDosOM from '../../components/tlv-e-tom/OrdemDosOM.svelte';
+import EnergiaOrbitaisAtomicos from '../../components/tlv-e-tom/EnergiaOrbitaisAtomicos.svelte';
+import CenaOrdemDeLigacao from '../../components/tlv-e-tom/CenaOrdemDeLigacao.svelte';
+import GradeDiatomicas from '../../components/tlv-e-tom/GradeDiatomicas.svelte';
+import Heteronucleares from '../../components/tlv-e-tom/Heteronucleares.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 import { url as caminho } from '../../lib/caminhos';
 import dados from '../../data/tlv-e-tom.json';
@@ -35,371 +42,276 @@ export const br = (x) => String(x).replace('.', ',').replace('-', '−');
 export const magnetismo = { para: 'paramagnética', dia: 'diamagnética' };
 export const homonucleares = ['Li2', 'Be2', 'B2', 'C2', 'N2', 'O2', 'F2', 'Ne2'];
 
-## A ideia central
-
-Há dois jeitos de descrever uma ligação química, e cada um enxerga coisas diferentes.
-
-- Na **teoria da ligação de valência (TLV)**, na forma usada neste módulo, os orbitais do átomo central são misturados
-  em **orbitais híbridos** equivalentes, cada um apontando para um átomo vizinho ou para um par isolado; cada ligação
-  fica **localizada** entre dois átomos *(Miessler, 5ª ed., p. 159–160)*.
-- Na **teoria do orbital molecular (TOM)**, os orbitais atômicos de todos os átomos se combinam em **orbitais
-  moleculares** (OM), que podem se espalhar pela molécula inteira; os elétrons são distribuídos nesses orbitais
-  *(p. 118–123)*.
-
-O livro resume bem a relação entre as duas: a literatura inorgânica moderna usa quase só a TOM para entender estrutura
-e ligação, mas os químicos recorrem aos híbridos quando eles ajudam a visualizar uma interação, e os híbridos são úteis
-**desde que seus limites sejam reconhecidos** *(p. 159)*. A TOM ganhou destaque por prever as energias relativas dos
-elétrons nas moléculas com muito mais sucesso *(p. 162)*. Este módulo mostra os dois modelos lado a lado: o que cada um
-explica e onde cada um falha.
-
-## TLV: orbitais híbridos
-
-Um híbrido é **localizado** e **direcional**. Por isso, o conjunto de híbridos de um átomo tem a mesma simetria de um
-conjunto de vetores que saem do núcleo central e apontam para os átomos vizinhos *(p. 159–160)*.
-
-No metano, os quatro vetores apontam para os vértices de um tetraedro. A teoria de grupos mostra que eles pedem um
-orbital de simetria A₁ (o 2s do carbono) e um trio de simetria T₂ (os três 2p). Os orbitais 3d também teriam simetria
-T₂, mas estão altos demais em energia para combinar com o 1s do hidrogênio; o resultado são quatro híbridos **sp³**
-equivalentes, um para cada H *(p. 160)*. Os grupos de ponto (Td, D₃h) são o assunto do
-<a href={caminho('/inorganica/simetria')}>módulo 3</a>.
-
-| Híbrido | Orbitais atômicos | N.º de híbridos | Arranjo | Ângulo ideal | Exemplo no livro |
-|---|---|---|---|---|---|
-| sp | 1 s + 1 p | 2 | linear | 180° | CO₂ |
-| sp² | 1 s + 2 p | 3 | trigonal plano | 120° | SO₃, BF₃ |
-| sp³ | 1 s + 3 p | 4 | tetraédrico | 109,5° | CH₄, NH₃ |
-
-*Fontes: híbridos e exemplos, p. 160–162 e Fig. 5.34 (p. 161); ângulos ideais, Fig. 3.8 (p. 52). Dados em
-`src/data/tlv-e-tom.json`.*
-
-Três regras de uso:
-
-1. **Só as ligações σ decidem o híbrido.** Os orbitais p que sobram ficam livres para formar ligações π. Assim, o CO₂
-   usa híbridos sp e o SO₃ usa sp² *(p. 160)*.
-2. **O número de orbitais nos híbridos costuma ser igual ao número estéreo do VSEPR** *(p. 160)*. A TLV, portanto, não
-   prevê a geometria sozinha: ela a herda do <a href={caminho('/inorganica/vsepr')}>VSEPR</a> e a traduz em orbitais.
-3. **Pares isolados também ocupam híbridos.** Na amônia, os híbridos sp³ dariam 109,5°, mas o par isolado, que ocupa
-   o quarto híbrido, fecha o ângulo H–N–H para o valor real de 106,6° *(p. 160)*. Na água, o ângulo cai para 104,5°
-   *(p. 160)*.
-
-<Hibridizacao
-  client:visible
-  tipo="sp3"
-  descricao="Quatro híbridos sp³ formados por um orbital s e três orbitais p, apontando para os vértices de um tetraedro, a 109,5° um do outro. Troque para sp e sp² para ver os arranjos linear (180°) e trigonal plano (120°)."
-/>
-
-A água mostra que a escolha do híbrido é uma **descrição**, não uma medida. O livro apresenta duas: a de Química Geral,
-com quatro híbridos sp³ (dois pares ligantes e dois isolados), e outra, mais próxima da TOM, em que o oxigênio usa só
-2s, 2p<sub>x</sub> e 2p<sub>z</sub> no plano da molécula. Nesta, os híbridos são sp², um par isolado fica num sp² e o outro num 2p<sub>y</sub> puro,
-que não participa de ligação *(p. 160)*. Nenhuma das duas acerta o ângulo; as duas precisam da repulsão dos pares
-isolados para chegar aos 104,5° *(p. 160)*.
-
-No BF₃, a simetria D₃h permite usar 2s, 2p<sub>x</sub> e 2p<sub>y</sub> do boro (os orbitais d de mesma simetria estão altos demais). O
-2p<sub>z</sub> fica **vazio**, e é ele que faz do BF₃ um aceitador de par de elétrons *(Exemplo 5.4, p. 161–162)*.
-
-### Cinco e seis pares: rótulos, não orbitais d
-
-O <a href={caminho('/inorganica/vsepr')}>módulo 2</a> mostrou os arranjos de 5 pares (bipirâmide trigonal, como no PCl₅) e
-de 6 pares (octaedro, como no SF₆). Na TLV, esses arranjos costumam receber os nomes **sp³d** e **sp³d²** (o Miessler
-escreve dsp³ e d²sp³, Fig. 5.34, p. 161), porque um conjunto de 5 ou 6 híbridos precisaria de orbitais d.
-
-> **Convenção deste site.** Usamos sp³d e sp³d² **só como rótulos de geometria**: bipirâmide trigonal (90° e 120°) e
-> octaedro (90°) *(ângulos: Fig. 3.8, p. 52)*. **Não** dizemos que o enxofre do SF₆ "usa orbitais 3d" para "expandir o
-> octeto". O próprio Miessler avisa que usar orbitais d nessa expansão é só uma opção, e que estudos teóricos sugerem
-> que, para a maioria das moléculas dos elementos representativos, não é preciso ir além dos orbitais s e p
-> *(seção 3.1.2, p. 46; estudos citados na referência 2 do cap. 3, p. 69)*.
-
-Átomos centrais com mais elétrons ao redor do que o habitual são chamados de **hipervalentes** *(p. 46)*. Se não são
-os orbitais d, o que acomoda 10 ou 12 elétrons? A resposta vem da TOM, com orbitais que se espalham por **três
-átomos**; ela aparece na seção sobre poliatômicas, mais abaixo. Para complexos de metais de transição a história é
-outra: lá os orbitais d do metal participam de fato, e a abordagem de ligação de valência de Pauling os usou para
-explicar o magnetismo dos complexos *(p. 311)*; isso fica para os módulos 9 e 10.
-
-## O limite da TLV: o oxigênio é atraído por um ímã
-
-A estrutura de Lewis do O₂, com uma ligação dupla O=O e todos os elétrons em pares, prevê uma molécula
-**diamagnética**. A experiência mostra o contrário: o O₂ tem dois elétrons desemparelhados e é **paramagnético**
-*(p. 122–123)*. O efeito se vê a olho nu: derramado entre os polos de um ímã forte, o O₂ líquido fica preso ali até
-evaporar *(p. 128)*.
-
-Uma descrição por pares localizados não tem onde colocar dois elétrons desemparelhados. As primeiras tentativas de
-explicação foram insatisfatórias; chegou-se a propor uma ligação especial "de três elétrons" *(p. 128)*. A TOM
-resolve o problema sem nenhum ajuste: os dois últimos elétrons do O₂ caem em dois orbitais **π\* degenerados**, um em
-cada, com spins paralelos. O livro chama essa previsão de um triunfo da teoria *(p. 128)*. O B₂, também paramagnético,
-é outro caso que o modelo de Lewis não consegue explicar *(p. 127)*.
-
-Para entender por que a TOM acerta, é preciso construir os orbitais moleculares.
-
-## Como se formam os orbitais moleculares
-
-Dois orbitais atômicos só formam uma ligação apreciável se três condições forem atendidas *(p. 118)*:
-
-1. **simetria compatível**: as regiões de mesmo sinal da função de onda precisam se sobrepor;
-2. **energias próximas**: se as energias forem muito diferentes, quase não há ganho de energia;
-3. **distância adequada**: perto o bastante para haver boa sobreposição, mas não tanto que a repulsão domine.
-
-Os orbitais moleculares são **combinações lineares dos orbitais atômicos** (CLOA). Para dois orbitais 1s, como no H₂,
-a **soma** concentra os elétrons entre os núcleos e dá o orbital **ligante** σ, de energia menor; a **diferença** cria
-um nó entre os núcleos e dá o orbital **antiligante** σ\*, de energia maior *(p. 118–119)*. Um orbital **não ligante**
-tem praticamente a mesma energia do orbital atômico de origem, porque não encontra parceiro de simetria compatível ou
-porque a diferença de energia é grande demais *(p. 119–120)*. E o número de orbitais se conserva: de *n* orbitais
-atômicos saem *n* orbitais moleculares *(p. 120)*.
-
-### σ e π a partir de orbitais p
-
-Escolhendo o eixo z ao longo da ligação, os dois orbitais p<sub>z</sub> formam um par **σ** e **σ\*** (simétricos na rotação em
-torno do eixo da ligação); os pares p<sub>x</sub> e p<sub>y</sub> formam **π** e **π\***, cuja função de onda troca de sinal numa rotação
-de 180° em torno do eixo *(p. 120–121)*. Combinações de simetria incompatível, como um s com um p<sub>x</sub> de outro átomo,
-têm efeitos ligante e antiligante que se cancelam: não formam orbital molecular *(p. 121, Fig. 5.2)*.
-
-<Orbital3D
-  client:visible
-  tipo="p"
-  descricao="Orbital atômico p: dois lóbulos de sinais opostos da função de onda, separados por um plano nodal que passa pelo núcleo. Gire a figura para ver que pz é simétrico em torno do eixo z, a base dos orbitais σ, enquanto px e py, lado a lado, formam os orbitais π."
-/>
-
-A energia também conta: quanto mais parecidas as energias dos orbitais atômicos, mais forte a interação e maior a
-separação entre o ligante e o antiligante; com energias muito diferentes, os orbitais moleculares ficam parecidos com
-os atômicos de origem *(p. 122, Fig. 5.4)*. É por isso que, no N₂, os orbitais 1s não se misturam com os 2s, embora
-tenham a mesma simetria *(p. 122)*.
-
-> **Notação.** Escrevemos σ2s, σ\*2s, π2p, σ2p, π\*2p e σ\*2p, com o asterisco marcando o antiligante. O Miessler
-> também usa os índices **g** (simétrico na inversão) e **u** (antissimétrico), que descrevem simetria e **não**
-> dizem nada sobre a energia *(p. 124)*; aqui eles ficam de fora para não carregar a notação. O livro só usa o
-> asterisco quando o caráter ligante ou antiligante é inequívoco *(p. 120)*.
-
-## Preencher e contar
-
-Os elétrons entram nos orbitais moleculares com as mesmas regras dos orbitais atômicos: do mais baixo para o mais alto
-(Aufbau), com o máximo de spins paralelos em orbitais de mesma energia (Hund) e no máximo dois elétrons por orbital
-(Pauli) *(p. 123)*.
-
-Depois, conta-se:
-
-- **Ordem de ligação (OL)** = ½ × (elétrons em orbitais ligantes − elétrons em orbitais antiligantes). Basta contar os
-  elétrons de valência. No O₂, são 8 ligantes e 4 antiligantes: OL = 2, uma ligação dupla *(p. 124)*.
-- **Magnetismo**: uma espécie com elétrons desemparelhados é **paramagnética** e é atraída por um campo magnético; sem
-  elétrons desemparelhados, é **diamagnética** e levemente repelida *(p. 125)*. O momento magnético, a medida
-  quantitativa, fica para o módulo 11 *(o livro o desenvolve no cap. 10, p. 126)*.
-
-## Diatômicas homonucleares: com e sem mistura s–p
-
-Se só orbitais de **mesma energia** interagissem, todas as diatômicas do segundo período teriam a mesma ordem:
-σ2s, σ\*2s, σ2p, π2p, π\*2p, σ\*2p *(Fig. 5.5 e Fig. 5.6, p. 123–125)*. Mas orbitais moleculares de **mesma simetria**
-e energias próximas também interagem: o de baixo desce e o de cima sobe. O σ2s e o σ2p têm a mesma simetria e se
-afastam; o mesmo acontece com o σ\*2s e o σ\*2p. A mistura é forte nos σ e fraca nos σ\* *(p. 124–125, Fig. 5.6)*.
-
-> **Atenção ao nome.** A tradução brasileira do Miessler chama essa mistura de "hibridização" *(p. 124–128)*. Neste
-> site escrevemos **mistura s–p**, para não confundir com os orbitais híbridos da TLV: aqui quem se mistura são
-> **orbitais moleculares** de mesma simetria, não orbitais atômicos de um só átomo.
-
-De Li₂ a N₂, a mistura empurra o σ2p para **cima** dos dois π2p. A ordem fica σ2s, σ\*2s, π2p, σ2p, π\*2p, σ\*2p
-*(p. 125; Fig. 5.7, p. 126)*. Em O₂, F₂ e Ne₂ a mistura não basta para inverter a ordem, e a sequência "normal" volta
-*(p. 128)*.
-
-O motivo é a distância de energia entre os orbitais 2s e 2p, que cresce ao longo do período: 5,7 eV no boro, 8,8 eV no
-carbono, 12,4 eV no nitrogênio e 21,5 eV no flúor *(p. 128)*. Os elétrons 2s têm mais probabilidade de estar perto do
-núcleo e sentem mais o aumento da carga nuclear; quanto maior a distância 2s–2p, menor a mistura *(p. 128)*.
-
-> **Convenção deste site: a ordem dos OM é a do Miessler.** π2p abaixo de σ2p em B₂, C₂ e N₂; σ2p abaixo de π2p em
-> O₂ e F₂ *(Fig. 5.7, p. 126)*. No N₂ os dois níveis ficam muito próximos, e o livro chama essa ordem de
-> **controversa** *(p. 128)*: cálculos teóricos já discordaram entre si, e Stowasser e Hoffmann mostraram que a ordem
-> dependia do método de cálculo *(p. 132)*. O dado experimental, o **espectro fotoelétrico** do N₂, mostra o π2p abaixo
-> do σ2p *(p. 132, Fig. 5.10)*. No diagrama interativo abaixo você pode ligar e desligar a mistura s–p para ver o que
-> muda.
-
-### Espécie por espécie
-
-- **H₂ e H₂⁺.** O H₂ tem um par num único orbital σ: OL 1. O H₂⁺, com um só elétron, tem OL ½ e ligação mais fraca e
-  mais longa (105,2 pm, contra 74,1 pm no H₂) *(p. 126)*.
-- **He₂.** Dois elétrons ligantes e dois antiligantes dão OL 0. É o que se observa: o hélio existe como átomos livres,
-  e o He₂ só foi detectado em feixes moleculares a pressão e temperatura muito baixas, com energia de ligação de cerca
-  de 0,01 J mol⁻¹ (a do H₂ é 436 kJ mol⁻¹) *(p. 126–127)*. Tirando um elétron do He₂, a mesma regra daria OL ½ para o
-  He₂⁺; esse valor é **derivado** por nós, porque o livro não trata essa espécie *[PENDENTE_FONTE]*.
-- **Li₂ e Be₂.** O Li₂ tem ligação simples, como se observa em fase gasosa; o Be₂ tem OL 0 e é instável *(p. 127)*.
-- **B₂.** É paramagnético. Sem a mistura s–p, o σ2p ficaria abaixo dos π2p e a molécula provavelmente seria
-  diamagnética; com a mistura, os dois últimos elétrons vão, desemparelhados, para os dois π2p degenerados *(p. 127)*.
-  Aqui a mistura muda uma propriedade que se mede.
-- **C₂.** Ligação dupla, todos os elétrons emparelhados, mas com uma particularidade: duas ligações π e **nenhuma** σ
-  *(p. 127)*.
-- **N₂.** Ligação tripla, como no modelo de Lewis, coerente com a distância muito curta (109,8 pm) e a energia de
-  dissociação muito alta (942 kJ mol⁻¹) *(p. 127)*.
-- **O₂.** OL 2 e dois elétrons desemparelhados nos π\* *(p. 128)*.
-- **F₂ e Ne₂.** O F₂ é diamagnético, com ligação simples; o Ne₂ tem OL 0 e é uma espécie transitória, se existir
-  *(p. 128)*.
-
-<table>
-  <caption>Diatômicas homonucleares do segundo período, segundo o Miessler (Fig. 5.7, p. 126; texto p. 127–128). Gerada de src/data/tlv-e-tom.json.</caption>
-  <thead>
-    <tr><th scope="col">Espécie</th><th scope="col">Elétrons de valência</th><th scope="col">Mistura s–p</th><th scope="col">Ordem de ligação</th><th scope="col">Magnetismo</th></tr>
-  </thead>
-  <tbody>
-    {dados.especies.filter((e) => homonucleares.includes(e.id)).map((e) => (
-      <tr>
-        <th scope="row">{e.formula}</th>
-        <td>{e.eletrons_de_valencia}</td>
-        <td>{e.mistura_sp ? 'sim (π2p abaixo de σ2p)' : 'não (σ2p abaixo de π2p)'}</td>
-        <td>{br(e.ordem_de_ligacao_livro)}</td>
-        <td>{magnetismo[e.magnetismo_livro]}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
-
-Uma fonte independente concorda com o magnetismo: o CRC Handbook lista o estado fundamental de B₂ e O₂ como **tripleto**
-(dois elétrons desemparelhados) e o de C₂, N₂ e F₂ como **singleto** *(CRC Handbook, 84ª ed., p. 9-81 a 9-83)*.
-
-### Ordem de ligação e distância
-
-A distância de ligação acompanha a ordem de ligação. Na família do oxigênio, a distância O–O cresce à medida que a
-ordem de ligação cai: O₂⁺ (OL 2,5; 111,6 pm), O₂ (2,0; 120,8 pm), O₂⁻ (1,5; 135 pm) e O₂²⁻ (1,0; 150,4 pm)
-*(tabela da p. 128)*. Os íons O₂⁺ e O₂⁻ têm um elétron desemparelhado num π\* pela contagem do modelo, mas esse
-magnetismo é **derivado** por nós; o livro não o afirma *[PENDENTE_FONTE]*.
-
-De B₂ a N₂, cada elétron a mais entra num orbital ligante e a ligação encurta; a partir do N₂ (10 elétrons de
-valência), os elétrons entram em orbitais antiligantes e a ligação volta a crescer, embora o raio covalente dos átomos
-continue a diminuir de N para F. A ordem de ligação pesa mais que o tamanho dos átomos *(p. 129, Fig. 5.8 e 5.9)*.
-
-A **espectroscopia fotoelétrica** dá a prova direta: a energia dos elétrons arrancados por luz ultravioleta (ou por raios X) mede
-a energia dos orbitais ocupados *(p. 130)*. No N₂ ela mostra o π abaixo do σ, e no O₂ confirma a ordem esperada
-*(p. 132, Fig. 5.10 e 5.11)*.
-
-## Monte o diagrama
-
-Agora é com você. Distribua os 12 elétrons de valência do O₂ nos orbitais moleculares, do mais baixo para o mais alto.
-O diagrama avisa quando uma regra é quebrada e explica por quê, calcula a ordem de ligação e diz se a molécula é para-
-ou diamagnética. Depois troque de espécie e ligue a mistura s–p para comparar B₂, C₂ e N₂ com O₂ e F₂.
-
-<DiagramaOM
-  client:visible
-  especie="O2"
-  descricao="Diagrama de orbitais moleculares do O₂: à esquerda e à direita, os orbitais 2s e 2p de cada átomo de oxigênio; no meio, os orbitais moleculares σ2s, σ*2s, σ2p, os dois π2p, os dois π*2p e σ*2p, do mais baixo para o mais alto. Coloque os elétrons um a um com o mouse ou com o teclado (setas para escolher o nível, Espaço para pôr ou tirar um elétron); com 12 elétrons, a ordem de ligação é 2 e os dois elétrons nos π* ficam desemparelhados."
-/>
-
-## Diatômicas heteronucleares
-
-Quando os dois átomos são diferentes, seus orbitais têm energias diferentes. As energias potenciais dos orbitais de
-valência ficam mais negativas da esquerda para a direita no período, porque a carga nuclear crescente atrai mais os
-elétrons *(p. 133)*:
-
-<table>
-  <caption>Energias potenciais dos orbitais atômicos de valência, em eV (Miessler, Tabela 5.2, p. 133, valores de Mann, Meek e Allen, 2000). Gerada de src/data/tlv-e-tom.json.</caption>
-  <thead>
-    <tr><th scope="col">Elemento</th><th scope="col">1s</th><th scope="col">2s</th><th scope="col">2p</th></tr>
-  </thead>
-  <tbody>
-    {dados.energias_orbitais_atomicos.elementos.map((e) => (
-      <tr>
-        <th scope="row">{e.simbolo}</th>
-        <td>{e.e_1s === null ? '—' : br(e.e_1s)}</td>
-        <td>{e.e_2s === null ? '—' : br(e.e_2s)}</td>
-        <td>{e.e_2p === null ? '—' : br(e.e_2p)}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
-
-São médias sobre todos os estados de energia de cada configuração; por isso não reproduzem as irregularidades das
-energias de ionização *(p. 133)*.
-
-Num OM de molécula heteronuclear, os dois átomos contribuem de forma **desigual**: o orbital atômico mais próximo em
-energia do OM é o que mais contribui *(p. 133)*. Orbitais atômicos separados por mais de cerca de 10 a 14 eV, em geral,
-não interagem de modo significativo *(p. 135)*.
-
-### CO
-
-O diagrama do CO lembra o do N₂, com o lado do oxigênio, mais eletronegativo, puxado para baixo. Como no N₂, o par de
-orbitais π ligantes (1π) fica abaixo do orbital σ que tem grande contribuição dos 2p (3σ) *(p. 135, Fig. 5.13)*. Os
-quatro pares ligantes e o par antiligante dão OL 3 *(p. 135)*; o livro avisa que, no CO, separar os σ ocupados em
-"ligantes" e "antiligantes" não é tão simples quanto no H₂ *(nota XI, p. 135)*. Nenhum elétron fica desemparelhado,
-então o CO é diamagnético: é uma conclusão **derivada** do diagrama, coerente com o estado singleto listado no
-*CRC Handbook, 84ª ed., p. 9-81*.
-
-O detalhe mais importante está nos orbitais de fronteira. O HOMO (3σ) tem um lóbulo grande no **carbono**, e o LUMO
-(1π\*) também se concentra no carbono. Por isso o CO se liga aos metais pelo carbono, na ordem M–C–O, ao contrário do
-que a eletronegatividade sugeriria *(p. 136–137)*. Esse é o ponto de partida dos complexos carbonílicos (módulo 14).
-
-> **Numeração.** No CO, os orbitais são numerados dentro de cada simetria (2σ, 2σ\*, 1π, 3σ, 1π\*, 3σ\*), omitindo os
-> 1σ e 1σ\* que vêm dos orbitais 1s *(nota X, p. 135)*.
-
-### HF
-
-O 2s do flúor fica mais de 26 eV abaixo do 1s do hidrogênio e quase não interage com ele. Já o 2p<sub>z</sub> do flúor
-(−18,65 eV) e o 1s do hidrogênio (−13,61 eV) têm energias próximas e formam um par σ e σ\*. O 2p<sub>x</sub> e o 2p<sub>y</sub> do flúor
-ficam não ligantes, cada um com um par *(Exemplo 5.3, p. 136)*. Resultado: um par ligante (OL 1) e três pares
-isolados, que, ao contrário do que a estrutura de Lewis sugere, **não** são equivalentes. Todos os orbitais ocupados
-pendem para o flúor, que é a extremidade negativa da molécula *(p. 136)*. O diamagnetismo do HF é **derivado** (todos
-os elétrons emparelhados).
-
-### E o NO?
-
-O NO tem 11 elétrons de valência, e as distâncias da família são NO⁺ 106,3 pm, NO 115,1 pm e NO⁻ 126,7 pm
-*(Tabela 5.1, p. 130)*. O capítulo, porém, **não traz o diagrama do NO**. Aplicando a ele a ordem de orbitais do CO,
-com um elétron a mais num π\*, o modelo dá OL 2,5 e um elétron desemparelhado; esses dois valores são **derivados**
-por nós, não afirmações do livro *[PENDENTE_FONTE]*. O CRC lista o estado fundamental do NO como dubleto (²Π), o que
-é compatível com um elétron desemparelhado *(CRC Handbook, 84ª ed., p. 9-83)*.
-
-## Poliatômicas: orbitais de grupo
-
-Para moléculas com mais de dois átomos, o método é o mesmo, mas organizado de outro jeito: primeiro combinam-se os
-orbitais dos átomos externos em **orbitais de grupo**, conjuntos de orbitais correspondentes desses átomos; depois,
-verifica-se quais orbitais do átomo central têm a simetria certa para interagir com cada grupo *(p. 139)*. Nos
-diagramas, os orbitais do átomo central ficam de um lado, os orbitais de grupo do outro e os OM no meio *(p. 140)*.
-
-### FHF⁻: três átomos, quatro elétrons
-
-O íon linear FHF⁻ é o exemplo mais simples *(seção 5.4.1, p. 139–141)*. O hidrogênio central só tem o orbital 1s, e
-por simetria ele só pode interagir com dois dos grupos de orbitais do flúor: o formado pelos 2s e o formado pelos 2p<sub>z</sub>
-com o mesmo sinal apontando para o centro. Como a energia do 1s do H (−13,61 eV) está muito mais perto da do 2p<sub>z</sub> do F
-(−18,65 eV) que da do 2s (−40,17 eV), a interação forte é com o grupo dos 2p<sub>z</sub> *(p. 139)*.
-
-Dessa interação saem um OM **ligante**, espalhado pelos três átomos, e um **antiligante**, vazio. O outro grupo
-formado pelos 2p<sub>z</sub>, com sinais opostos, não encontra parceiro no H e fica praticamente **não ligante**, com seu par
-de elétrons nos dois flúor *(p. 140)*. O par do orbital ligante forma o que o livro chama de ligação de **3 centros e
-2 elétrons** *(p. 140)*. Somando o par desse grupo não ligante, o sistema σ F–H–F tem 4 elétrons (conta nossa, a partir da
-p. 140). A expressão "**três centros e quatro elétrons**" aparece no livro no Exercício 8.43, para o XeF₂ *(p. 305)*.
-
-Uma descrição desse tipo dispensa os orbitais d: **um** orbital p do átomo central sustenta **duas** ligações opostas, porque
-o segundo par fica num orbital não ligante dos átomos externos, e não no átomo central. O Miessler propõe isso para a ligação σ
-do XeF₂ linear *(Exercício 8.43, p. 305)*. Estender a ideia às ligações axiais do PCl₅ e aos três eixos F–S–F do SF₆ é o passo
-natural, mas **ainda não tem página conferida no acervo** *[PENDENTE_FONTE]*: aqui ela é uma hipótese de trabalho, e não um
-mecanismo já estabelecido.
-
-O FHF⁻ ensina também que OM ligantes espalhados por três ou mais átomos são mais estabilizados, porque os elétrons
-sentem vários núcleos e ocupam um espaço maior *(p. 140)*. Mesmo assim, o livro compara: o FHF⁻ tem energia de ligação de
-212 kJ mol⁻¹ e distâncias F–H de 114,5 pm, enquanto o HF tem 574 kJ mol⁻¹ e 91,7 pm *(p. 140)*.
-
-### TLV e TOM no BF₃
-
-No BF₃, a TOM encontra três orbitais σ ligantes e um orbital π fracamente ligante espalhado pelos quatro átomos, coerente
-com o caráter parcial de ligação dupla que as estruturas de ressonância sugerem *(p. 158)*. O LUMO é um orbital π
-vazio, com lóbulos grandes no boro: é ele que recebe o par de elétrons de uma base, como o NH₃ *(p. 159)*. A TLV
-chega à mesma conclusão química por outro caminho, com o 2p<sub>z</sub> vazio do boro sp² *(p. 162)*. A diferença de método é
-que, na TLV, os orbitais do átomo central são combinados em híbridos **antes** de interagir com os vizinhos; a TOM usa
-todos os orbitais de todos os átomos de uma vez, σ e π juntos *(p. 162)*.
-
-Dois artigos didáticos mostram como montar os orbitais de grupo passo a passo. Baibich propõe quatro etapas (grupo de
-ponto da molécula, simetria dos orbitais do átomo central, simetria dos orbitais de grupo e diagrama de energia) e as
-aplica a H₂O, NH₃, BH₃ e SiH₄ *(Baibich, Quím. Nova, 2012, p. 1474–1476)*. Johnson parte do que o aluno já sabe de
-VSEPR e de ligação de valência para gerar os orbitais de grupo por um método gráfico, só com simetria
-*(Johnson, J. Chem. Educ., 2013, p. 56)*.
-
-## Limites dos dois modelos
-
-- A TLV localiza cada par, e por isso não explica o paramagnetismo do O₂ e do B₂ *(p. 127–128)*; também não prevê a
-  geometria: ela a recebe do VSEPR *(p. 160)*.
-- A TOM qualitativa, feita à mão como aqui, põe os orbitais em ordem aproximada, mas não dá energias precisas; os
-  níveis não ligantes de energia intermediária são especialmente difíceis de ordenar. Para moléculas maiores, são
-  necessários métodos computacionais *(p. 159)*.
-- O espectro fotoelétrico é uma evidência forte, mas sua interpretação rigorosa exige comparar a molécula neutra com o
-  íon formado; a leitura direta "pico = energia do orbital" é uma simplificação *(nota VIII, p. 130)*.
-
-## Para ir além
-
-- Os orbitais de grupo de CO₂, H₂O, NH₃ e BF₃, construídos com teoria de grupos: Miessler, seção 5.4, p. 138–159.
-- O debate sobre o valor dos orbitais híbridos, que o Miessler cita na p. 159 (artigos de Grushow, 2011; DeKock e
-  Strikwerda, 2012; Truhlar, 2012; e Landis e Weinhold, 2012, todos no *J. Chem. Educ.*; lista na p. 163).
-- Moléculas hipervalentes sem orbitais d: os estudos teóricos da referência 2 do cap. 3 do Miessler (p. 69).
+<Cena id="ancora" titulo="Monte o diagrama de orbitais moleculares" ancora>
+  <DiagramaOM
+    client:visible
+    especie="O2"
+    descricao="Diagrama de orbitais moleculares do O₂: à esquerda e à direita, os orbitais 2s e 2p de cada átomo de oxigênio; no meio, os orbitais moleculares σ2s, σ*2s, σ2p, os dois π2p, os dois π*2p e σ*2p, do mais baixo para o mais alto. Coloque os elétrons um a um com o mouse ou com o teclado (setas para escolher o nível, Espaço para pôr ou tirar um elétron); com 12 elétrons, a ordem de ligação é 2 e os dois elétrons nos π* ficam desemparelhados."
+  />
+  <Legenda>
+    Coloque os elétrons no <Termo id="diagrama-de-om">diagrama</Termo>, de baixo para cima.
+  </Legenda>
+  <EntendaMelhor titulo="Dois modelos de ligação: o que cada um enxerga">
+    Há dois jeitos de descrever uma ligação química, e cada um enxerga coisas diferentes.
+
+    - Na <Termo id="teoria-da-ligacao-de-valencia">teoria da ligação de valência (TLV)</Termo>, na forma usada neste módulo, os orbitais do átomo central são misturados em **orbitais híbridos** equivalentes, cada um apontando para um vizinho ou para um par isolado; cada ligação fica **localizada** entre dois átomos *(Miessler, 5ª ed., p. 159–160)*.
+    - Na <Termo id="teoria-do-orbital-molecular">teoria do orbital molecular (TOM)</Termo>, os orbitais atômicos de todos os átomos se combinam em orbitais moleculares (OM), que podem se espalhar pela molécula inteira; os elétrons são distribuídos nesses orbitais *(p. 118–123)*.
+
+    O livro resume a relação: a literatura inorgânica moderna usa quase só a TOM para entender estrutura e ligação, mas os químicos recorrem aos híbridos quando eles ajudam a visualizar uma interação, e os híbridos são úteis **desde que seus limites sejam reconhecidos** *(p. 159)*. A TOM ganhou destaque por prever as energias relativas dos elétrons nas moléculas com muito mais sucesso *(p. 162)*.
+
+    **Como usar o diagrama.** Os elétrons entram nos OM com as mesmas regras dos orbitais atômicos: do mais baixo para o mais alto (<Termo id="principio-de-aufbau">Aufbau</Termo>), com o máximo de spins paralelos em orbitais de mesma energia (<Termo id="regra-de-hund">Hund</Termo>) e no máximo dois elétrons por orbital (<Termo id="principio-de-exclusao-de-pauli">Pauli</Termo>) *(p. 123)*. Troque de espécie e ligue a mistura s–p para comparar B₂, C₂ e N₂ com O₂ e F₂.
+
+    > **Convenção deste site: a ordem dos OM é a do Miessler.** π2p abaixo de σ2p em B₂, C₂ e N₂; σ2p abaixo de π2p em O₂ e F₂ *(Fig. 5.7, p. 126)*. No N₂ os dois níveis ficam muito próximos, e o livro chama essa ordem de **controversa** *(p. 128)*; o espectro fotoelétrico mostra o π2p abaixo do σ2p *(p. 132, Fig. 5.10)*.
+
+    > **Notação.** Escrevemos σ2s, σ\*2s, π2p, σ2p, π\*2p e σ\*2p, com o asterisco marcando o antiligante. O Miessler usa também os índices **g** e **u**, que descrevem simetria e **não** dizem nada sobre a energia *(p. 124)*; aqui ficam de fora. O livro só usa o asterisco quando o caráter ligante ou antiligante é inequívoco *(p. 120)*.
+
+    **Limites dos dois modelos.**
+
+    - A descrição por pares localizados (o modelo de pontos de Lewis) não explica o paramagnetismo do O₂ e do B₂ *(p. 127–128)*; a TLV, por sua vez, não prevê a geometria: ela a recebe do VSEPR *(p. 160)*.
+    - A TOM qualitativa, feita à mão como aqui, põe os orbitais em ordem aproximada, mas não dá energias precisas; os níveis não ligantes de energia intermediária são especialmente difíceis de ordenar. Para moléculas maiores, são necessários métodos computacionais *(p. 159)*.
+    - O espectro fotoelétrico é uma evidência forte, mas sua interpretação rigorosa exige comparar a molécula neutra com o íon formado; a leitura direta "pico = energia do orbital" é uma simplificação *(nota VIII, p. 130)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="hibridizacao" titulo="TLV: o átomo central mistura s e p em híbridos">
+  <Hibridizacao
+    client:visible
+    tipo="sp3"
+    descricao="Quatro híbridos sp³ formados por um orbital s e três orbitais p, apontando para os vértices de um tetraedro, a 109,5° um do outro. Troque para sp e sp² para ver os arranjos linear (180°) e trigonal plano (120°)."
+  />
+  <Legenda>
+    Cada <Termo id="orbital-hibrido">híbrido</Termo> aponta para um vizinho ou par isolado. Troque sp, sp² e sp³.
+  </Legenda>
+  <EntendaMelhor titulo="Híbridos, regras de uso e sp³d / sp³d²">
+    Um híbrido é **localizado** e **direcional**. Por isso, o conjunto de híbridos de um átomo tem a mesma simetria de um conjunto de vetores que saem do núcleo central e apontam para os vizinhos *(p. 159–160)*.
+
+    No metano, os quatro vetores apontam para os vértices de um tetraedro. A teoria de grupos mostra que eles pedem um orbital de simetria A₁ (o 2s do carbono) e um trio de simetria T₂ (os três 2p). Os orbitais 3d também teriam simetria T₂, mas estão altos demais em energia para combinar com o 1s do hidrogênio; o resultado são quatro híbridos **sp³** equivalentes *(p. 160)*. Os grupos de ponto (Td, D₃h) são o assunto do <a href={caminho('/inorganica/simetria')}>módulo 3</a>.
+
+    | Híbrido | Orbitais atômicos | N.º de híbridos | Arranjo | Ângulo ideal | Exemplo no livro |
+    |---|---|---|---|---|---|
+    | sp | 1 s + 1 p | 2 | linear | 180° | CO₂ |
+    | sp² | 1 s + 2 p | 3 | trigonal plano | 120° | SO₃, BF₃ |
+    | sp³ | 1 s + 3 p | 4 | tetraédrico | 109,5° | CH₄, NH₃ |
+
+    *Fontes: híbridos e exemplos, p. 160–162 e Fig. 5.34 (p. 161); ângulos ideais, Fig. 3.8 (p. 52). Dados em `src/data/tlv-e-tom.json`.*
+
+    Três regras de uso:
+
+    1. **Só as ligações σ decidem o híbrido.** Os orbitais p que sobram ficam livres para formar ligações π. Assim, o CO₂ usa híbridos sp e o SO₃ usa sp² *(p. 160)*.
+    2. **O número de orbitais nos híbridos costuma ser igual ao número estéreo do VSEPR** *(p. 160)*. A TLV não prevê a geometria sozinha: ela a herda do <a href={caminho('/inorganica/vsepr')}>VSEPR</a> e a traduz em orbitais.
+    3. **Pares isolados também ocupam híbridos.** Na amônia, os híbridos sp³ dariam 109,5°, mas o par isolado fecha o ângulo H–N–H para 106,6° *(p. 160)*; o CRC, usado no módulo 2, dá 106,7°. Na água, o ângulo cai para 104,5° *(p. 160)*.
+
+    A água mostra que a escolha do híbrido é uma **descrição**, não uma medida. O livro apresenta duas: a de Química Geral, com quatro híbridos sp³ (dois pares ligantes e dois isolados), e outra, mais próxima da TOM, em que o oxigênio usa só 2s, 2p<sub>x</sub> e 2p<sub>z</sub> no plano da molécula; os híbridos são sp², um par isolado fica num sp² e o outro num 2p<sub>y</sub> puro *(p. 160)*. Nenhuma das duas acerta o ângulo; as duas precisam da repulsão dos pares isolados para chegar aos 104,5° *(p. 160)*.
+
+    No BF₃, a simetria D₃h permite usar 2s, 2p<sub>x</sub> e 2p<sub>y</sub> do boro. O 2p<sub>z</sub> fica **vazio**, e é ele que faz do BF₃ um aceitador de par de elétrons *(Exemplo 5.4, p. 161–162)*.
+
+    **Cinco e seis pares: rótulos, não orbitais d.** O <a href={caminho('/inorganica/vsepr')}>módulo 2</a> mostrou os arranjos de 5 pares (bipirâmide trigonal, como no PCl₅) e de 6 pares (octaedro, como no SF₆). Na TLV, eles costumam receber os nomes **sp³d** e **sp³d²** (o Miessler escreve dsp³ e d²sp³, Fig. 5.34, p. 161).
+
+    > **Convenção deste site.** Usamos sp³d e sp³d² **só como rótulos de geometria**: bipirâmide trigonal (90° e 120°) e octaedro (90°) *(Fig. 3.8, p. 52)*. **Não** dizemos que o enxofre do SF₆ "usa orbitais 3d" para "expandir o octeto". O Miessler avisa que usar orbitais d nessa expansão é só uma opção, e que estudos teóricos sugerem que, para a maioria das moléculas dos elementos representativos, não é preciso ir além dos orbitais s e p *(seção 3.1.2, p. 46; referência 2 do cap. 3, p. 69)*.
+
+    Átomos centrais com mais elétrons ao redor do que o habitual são chamados de <Termo id="hipervalente">hipervalentes</Termo> *(p. 46)*. Um dos modelos usados para acomodá-los vem da TOM, com orbitais que se espalham por três átomos (cena final). Para complexos de metais de transição a história é outra: lá os orbitais d do metal participam de fato, e a abordagem de ligação de valência de Pauling os usou para explicar o magnetismo dos complexos *(p. 311)*; isso fica para os módulos 9 e 10.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="limite-da-tlv" titulo="O oxigênio líquido é atraído por um ímã">
+  <ContrasteO2
+    client:visible
+    especie="O2"
+    descricao="À esquerda, a estrutura de Lewis do O₂ com ligação dupla e todos os elétrons em pares, que prevê uma molécula diamagnética. À direita, o diagrama de orbitais moleculares do O₂ com dois elétrons de spins paralelos em orbitais π* degenerados, o que dá paramagnetismo. Embaixo, um ímã atrai uma gota de oxigênio líquido. Um botão troca para o N₂, em que os dois modelos concordam."
+  />
+  <Legenda>
+    Lewis prevê <Termo id="diamagnetismo">diamagnético</Termo>; o O₂ é <Termo id="paramagnetismo">paramagnético</Termo>. Ligue o ímã e compare com o N₂.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o modelo de pares localizados falha no O₂">
+    A estrutura de Lewis do O₂, com uma ligação dupla O=O e todos os elétrons em pares, prevê uma molécula **diamagnética**. A experiência mostra o contrário: o O₂ tem dois elétrons desemparelhados e é **paramagnético** *(p. 122–123)*. O efeito se vê a olho nu: derramado entre os polos de um ímã forte, o O₂ líquido fica preso ali até evaporar *(p. 128)*.
+
+    Uma descrição por pares localizados não tem onde colocar dois elétrons desemparelhados. As primeiras tentativas de explicação foram insatisfatórias; chegou-se a propor uma ligação especial "de três elétrons" *(p. 128)*. **Ressalva:** o livro fala da estrutura de Lewis; versões mais elaboradas da ligação de valência (como essa ligação de três elétrons) também descrevem o O₂, e o que a TOM tem de vantagem é fazê-lo sem nenhum ajuste *(p. 128)*. Os dois últimos elétrons do O₂ caem em dois orbitais **π\* degenerados**, um em cada, com spins paralelos; o livro chama essa previsão de um triunfo da teoria *(p. 128)*. O B₂, também paramagnético, é outro caso que o modelo de Lewis não consegue explicar *(p. 127)*.
+
+    O CRC Handbook lista o estado fundamental do O₂ como **tripleto** (dois elétrons desemparelhados) *(CRC, 84ª ed., p. 9-83)*.
+
+    > **Fronteira.** O magnetismo aqui é o de molécula isolada (para ou dia). O ferromagnetismo é propriedade de sólidos e fica para os módulos 6 e 11.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="formacao-de-om" titulo="Dois orbitais se aproximam: σ, π, ligante e antiligante">
+  <SobreposicaoOA
+    client:visible
+    par="ss"
+    descricao="Dois átomos se aproximam ao longo do eixo da ligação. A soma dos orbitais, com a mesma fase, concentra densidade entre os núcleos (orbital ligante); a diferença cria um plano nodal entre eles (antiligante). Quatro abas: s com s e pz com pz formam σ, px com px forma π, e pz com px não combinam por simetria incompatível. Um controle de distância arrastável, com setas do teclado, move os átomos."
+  />
+  <Legenda>
+    Aproxime os átomos: a soma (<Termo id="cloa">CLOA</Termo>) dá o <Termo id="om-ligante">ligante</Termo>; a diferença, o <Termo id="om-antiligante">antiligante</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Condições, σ e π, e o papel da energia">
+    Dois orbitais atômicos só formam uma ligação apreciável se três condições forem atendidas *(p. 118)*:
+
+    1. **simetria compatível**: as regiões de mesmo sinal da função de onda precisam se sobrepor;
+    2. **energias próximas**: se as energias forem muito diferentes, quase não há ganho de energia;
+    3. **distância adequada**: perto o bastante para haver boa sobreposição, mas não tanto que a repulsão domine.
+
+    Os orbitais moleculares são **combinações lineares dos orbitais atômicos**. Para dois orbitais 1s, como no H₂, a **soma** concentra os elétrons entre os núcleos e dá o orbital ligante σ, de energia menor; a **diferença** cria um nó entre os núcleos e dá o antiligante σ\*, de energia maior *(p. 118–119)*. Um orbital <Termo id="om-nao-ligante">não ligante</Termo> tem praticamente a mesma energia do orbital atômico de origem, porque não encontra parceiro de simetria compatível ou porque a diferença de energia é grande demais *(p. 119–120)*. O número de orbitais se conserva: de *n* orbitais atômicos saem *n* orbitais moleculares *(p. 120)*.
+
+    **σ e π.** Escolhendo o eixo z ao longo da ligação, os dois orbitais p<sub>z</sub> formam um par <Termo id="ligacao-sigma">σ</Termo> e σ\* (simétricos na rotação em torno do eixo); os pares p<sub>x</sub> e p<sub>y</sub> formam <Termo id="ligacao-pi">π</Termo> e π\*, cuja função de onda troca de sinal numa rotação de 180° em torno do eixo *(p. 120–121)*. Combinações de simetria incompatível, como um s com um p<sub>x</sub> de outro átomo, têm efeitos ligante e antiligante que se cancelam: não formam orbital molecular *(p. 121, Fig. 5.2)*.
+
+    **Energia.** Quanto mais parecidas as energias dos orbitais atômicos, mais forte a interação e maior a separação entre o ligante e o antiligante; com energias muito diferentes, os OM ficam parecidos com os atômicos de origem *(p. 122, Fig. 5.4)*. Por isso, no N₂, os orbitais 1s não se misturam com os 2s, embora tenham a mesma simetria *(p. 122)*.
+
+    > **Convenção de sinal do p<sub>z</sub>.** Neste site, a soma (+ com +) é o orbital ligante, com o p<sub>z</sub> do segundo átomo desenhado apontando para o primeiro. Essa escolha é **do site**: o Miessler usa a convenção oposta para o sinal dos p<sub>z</sub> *(nota III, p. 120)*. As duas descrevem os mesmos OM; muda só o sinal atribuído a cada lóbulo.
+
+    > **Convenção.** O gráfico energia × distância, quando mostrado, é um **esquema sem unidade**: não há valor numérico com fonte por trás da curva. Os contornos dos orbitais são qualitativos (funções hidrogenoides com Z = 1).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mistura-s-p" titulo="Mistura s–p: por que a ordem muda de N₂ para O₂">
+  <OrdemDosOM
+    client:visible
+    especie="B2"
+    descricao="Diagrama de orbitais moleculares com um botão que liga e desliga a mistura s–p. Ligada (B₂, C₂, N₂), o σ2p sobe e fica acima dos dois π2p; desligada (O₂, F₂), o σ2p fica abaixo. Botões trocam a espécie de B₂ a F₂."
+  />
+  <Legenda>
+    Ligue e desligue a <Termo id="mistura-s-p">mistura s–p</Termo> e veja o σ2p subir acima dos π2p.
+  </Legenda>
+  <EntendaMelhor titulo="Por que a mistura diminui ao longo do período">
+    Se só orbitais de **mesma energia** interagissem, todas as diatômicas do segundo período teriam a mesma ordem: σ2s, σ\*2s, σ2p, π2p, π\*2p, σ\*2p *(Fig. 5.5 e 5.6, p. 123–125)*. Mas OM de **mesma simetria** e energias próximas também interagem: o de baixo desce e o de cima sobe. O σ2s e o σ2p se afastam; o mesmo acontece com o σ\*2s e o σ\*2p. A mistura é forte nos σ e fraca nos σ\* *(p. 124–125, Fig. 5.6)*.
+
+    > **Atenção ao nome.** A tradução brasileira do Miessler chama essa mistura de "hibridização" *(p. 124–128)*. Aqui escrevemos **mistura s–p**, para não confundir com os híbridos da TLV: aqui se misturam **orbitais moleculares** de mesma simetria, não orbitais atômicos de um só átomo.
+
+    De Li₂ a N₂, a mistura empurra o σ2p para **cima** dos dois π2p: σ2s, σ\*2s, π2p, σ2p, π\*2p, σ\*2p *(p. 125; Fig. 5.7, p. 126)*. Em O₂, F₂ e Ne₂ a mistura não basta para inverter a ordem *(p. 128)*.
+
+    **B₂ como teste.** Sem a mistura, o σ2p ficaria abaixo dos π2p e a molécula provavelmente seria diamagnética; com ela, os dois últimos elétrons vão, desemparelhados, para os dois π2p degenerados: a mistura muda uma propriedade que se mede *(p. 127)*.
+
+    > **N₂ é controverso.** Os dois níveis ficam muito próximos, e o livro chama essa ordem de controversa *(p. 128)*: cálculos teóricos já discordaram, e Stowasser e Hoffmann mostraram que a ordem dependia do método *(p. 132)*. O espectro fotoelétrico mostra o π2p abaixo do σ2p *(p. 132, Fig. 5.10)*; a ordem usada aqui é a do Miessler.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="energia-dos-orbitais-atomicos" titulo="A lacuna 2s–2p cresce de Li a Ne">
+  <EnergiaOrbitaisAtomicos
+    client:visible
+    descricao="Gráfico das energias dos orbitais atômicos 2s e 2p do lítio ao neônio, em eV, com três botões combináveis para tamanho, cor e valor. A distância entre 2s e 2p cresce ao longo do período. Clicar num ponto abre um cartão com o valor e a fonte."
+  />
+  <Legenda>
+    A lacuna 2s–2p cresce ao longo do período: menos <Termo id="mistura-s-p">mistura s–p</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Os números: energias dos orbitais atômicos de valência">
+    A distância de energia entre os orbitais 2s e 2p cresce ao longo do período: 5,7 eV no boro, 8,8 eV no carbono, 12,4 eV no nitrogênio e 21,5 eV no flúor *(p. 128)*. Os elétrons 2s têm mais probabilidade de estar perto do núcleo e sentem mais o aumento da carga nuclear; quanto maior a distância 2s–2p, menor a mistura *(p. 128)*.
+
+    As energias potenciais dos orbitais de valência ficam mais negativas da esquerda para a direita no período, porque a carga nuclear crescente atrai mais os elétrons *(p. 133)*:
+
+    <table>
+      <caption>Energias potenciais dos orbitais atômicos de valência, em eV (Miessler, Tabela 5.2, p. 133, valores de Mann, Meek e Allen, 2000). Gerada de src/data/tlv-e-tom.json.</caption>
+      <thead>
+        <tr><th scope="col">Elemento</th><th scope="col">1s</th><th scope="col">2s</th><th scope="col">2p</th></tr>
+      </thead>
+      <tbody>
+        {dados.energias_orbitais_atomicos.elementos.map((e) => (
+          <tr>
+            <th scope="row">{e.simbolo}</th>
+            <td>{e.e_1s === null ? '—' : br(e.e_1s)}</td>
+            <td>{e.e_2s === null ? '—' : br(e.e_2s)}</td>
+            <td>{e.e_2p === null ? '—' : br(e.e_2p)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    São médias sobre todos os estados de energia de cada configuração; por isso não reproduzem as irregularidades das energias de ionização *(p. 133)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ordem-de-ligacao" titulo="Ordem de ligação e magnetismo">
+  <CenaOrdemDeLigacao
+    client:visible
+    especie="O2"
+    descricao="A fórmula da ordem de ligação, metade da diferença entre elétrons ligantes e antiligantes, ao lado do diagrama de orbitais moleculares. Tocar num símbolo da fórmula realça no diagrama os níveis ligantes ou antiligantes. Um selo mostra se a espécie é paramagnética ou diamagnética, segundo os elétrons desemparelhados."
+  />
+  <Legenda>
+    Toque nos símbolos da <Termo id="ordem-de-ligacao">fórmula</Termo> e troque a espécie.
+  </Legenda>
+  <EntendaMelhor titulo="Contar, ligação e distância">
+    **Ordem de ligação (OL)** = ½ × (elétrons em orbitais ligantes − elétrons em orbitais antiligantes). Basta contar os elétrons de valência *(fórmula, p. 124)*. No O₂, são 8 ligantes e 4 antiligantes: OL = 2, uma ligação dupla *(O₂: Fig. 5.7, p. 126, e p. 128)*.
+
+    **Magnetismo.** Uma espécie com elétrons desemparelhados é paramagnética e é atraída por um campo magnético; sem elétrons desemparelhados, é diamagnética e levemente repelida *(p. 125)*. O momento magnético, a medida quantitativa, fica para o módulo 11 *(o livro o desenvolve no cap. 10, p. 126)*. Frase de fronteira: o ferromagnetismo é de sólidos, não de molécula isolada.
+
+    **Ordem de ligação e distância.** Na família do oxigênio, a distância O–O cresce à medida que a OL cai: O₂⁺ (OL 2,5; 111,6 pm), O₂ (2,0; 120,8 pm), O₂⁻ (1,5; 135 pm) e O₂²⁻ (1,0; 150,4 pm) *(tabela da p. 128)*. Para O₂⁻ e O₂²⁻ a distância depende do cátion do sal, e o valor é aproximado *(nota da tabela, p. 128)*. Os íons O₂⁺ e O₂⁻ têm um elétron desemparelhado num π\* pela contagem do modelo, mas esse magnetismo é **derivado** por nós; o livro não o afirma *[PENDENTE_FONTE]*.
+
+    De B₂ a N₂, cada elétron a mais entra num orbital ligante e a ligação encurta; a partir do N₂ (10 elétrons de valência), os elétrons entram em orbitais antiligantes e a ligação volta a crescer, embora o raio covalente dos átomos continue a diminuir de N para F. A ordem de ligação pesa mais que o tamanho dos átomos *(p. 129, Fig. 5.8 e 5.9)*.
+
+    **Prova direta.** A espectroscopia fotoelétrica mede a energia dos elétrons arrancados por luz ultravioleta (ou raios X), que dá a energia dos orbitais ocupados *(p. 130)*. No N₂ ela mostra o π abaixo do σ, e no O₂ confirma a ordem esperada *(p. 132, Fig. 5.10 e 5.11)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="familia-das-diatomicas" titulo="A família Li₂ a Ne₂ numa só olhada">
+  <GradeDiatomicas
+    client:visible
+    descricao="Fileira de diatômicas do segundo período como círculos, com três botões combináveis: tamanho (comprimento de ligação), cor (ordem de ligação ou magnetismo) e valor escrito. Clicar numa espécie abre um cartão com ordem de ligação, elétrons desemparelhados, comprimento e fonte. Espécies sem dado aparecem tracejadas."
+  />
+  <Legenda>
+    Combine tamanho, cor e valor; toque numa espécie.
+  </Legenda>
+  <EntendaMelhor titulo="Espécie por espécie, com a fonte">
+    - **H₂ e H₂⁺.** O H₂ tem um par num único orbital σ: OL 1. O H₂⁺, com um só elétron, tem OL ½ e ligação mais fraca e mais longa (105,2 pm, contra 74,1 pm no H₂) *(p. 126)*.
+    - **He₂.** Dois elétrons ligantes e dois antiligantes dão OL 0. O hélio existe como átomos livres; o He₂ só foi detectado em feixes moleculares a pressão e temperatura muito baixas, com energia de ligação de cerca de 0,01 J mol⁻¹ (a do H₂ é 436 kJ mol⁻¹) *(p. 126–127)*. Para o He₂⁺ a mesma regra daria OL ½; o valor é **derivado** por nós, porque o livro não trata essa espécie *[PENDENTE_FONTE]*.
+    - **Li₂ e Be₂.** O Li₂ tem ligação simples, como se observa em fase gasosa; o Be₂ tem OL 0 e é instável *(p. 127)*.
+    - **B₂.** Paramagnético; a mistura s–p põe os dois últimos elétrons, desemparelhados, nos π2p degenerados *(p. 127)*.
+    - **C₂.** Ligação dupla, todos os elétrons emparelhados, mas com duas ligações π e **nenhuma** σ *(p. 127)*.
+    - **N₂.** Ligação tripla, coerente com a distância muito curta (109,8 pm) e a energia de dissociação muito alta (942 kJ mol⁻¹) *(p. 127)*.
+    - **O₂.** OL 2 e dois elétrons desemparelhados nos π\* *(p. 128)*.
+    - **F₂ e Ne₂.** O F₂ é diamagnético, com ligação simples; o Ne₂ tem OL 0 e é uma espécie transitória, se existir *(p. 128)*.
+
+    <table>
+      <caption>Diatômicas homonucleares do segundo período, segundo o Miessler (Fig. 5.7, p. 126; texto p. 127–128). Gerada de src/data/tlv-e-tom.json.</caption>
+      <thead>
+        <tr><th scope="col">Espécie</th><th scope="col">Elétrons de valência</th><th scope="col">Mistura s–p</th><th scope="col">Ordem de ligação</th><th scope="col">Magnetismo</th></tr>
+      </thead>
+      <tbody>
+        {dados.especies.filter((e) => homonucleares.includes(e.id)).map((e) => (
+          <tr>
+            <th scope="row">{e.formula}</th>
+            <td>{e.eletrons_de_valencia}</td>
+            <td>{e.mistura_sp ? 'sim (π2p abaixo de σ2p)' : 'não (σ2p abaixo de π2p)'}</td>
+            <td>{br(e.ordem_de_ligacao_livro)}</td>
+            <td>{magnetismo[e.magnetismo_livro]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    O CRC Handbook concorda com o magnetismo: lista o estado fundamental de B₂ e O₂ como **tripleto** e o de C₂, N₂ e F₂ como **singleto** *(CRC, 84ª ed., p. 9-81 a 9-83)*. Valores sem dado de livro (por exemplo comprimento de Be₂, Ne₂ e He₂⁺) aparecem como "sem dado" na figura: não foram inventados.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="heteronucleares" titulo="Átomos diferentes: o orbital pende para o mais eletronegativo">
+  <Heteronucleares
+    client:visible
+    especie="CO"
+    descricao="Diagrama de orbitais moleculares de uma diatômica heteronuclear, com os orbitais atômicos dos dois átomos em alturas diferentes. Um botão alterna entre CO e HF. Tocar no nome de um nível abre um cartão com o tipo do orbital, a contribuição relativa de cada átomo (qualitativa) e a página da fonte."
+  />
+  <Legenda>
+    Compare CO e HF: o OM pende para o átomo de energia mais próxima.
+  </Legenda>
+  <EntendaMelhor titulo="CO, HF, NO e as moléculas com mais de dois átomos">
+    Quando os dois átomos são diferentes, seus orbitais têm energias diferentes (valores na cena "A lacuna 2s–2p", Tabela 5.2, p. 133). Num OM heteronuclear, os dois átomos contribuem de forma **desigual**: o orbital atômico mais próximo em energia do OM é o que mais contribui *(p. 133)*. Orbitais atômicos separados por mais de cerca de 10 a 14 eV, em geral, não interagem de modo significativo *(p. 135)*.
+
+    **CO.** O diagrama lembra o do N₂, com o lado do oxigênio, mais eletronegativo, puxado para baixo. Como no N₂, o par de orbitais π ligantes (1π) fica abaixo do σ com grande contribuição dos 2p (3σ) *(p. 135, Fig. 5.13)*. Quatro pares ligantes e o par antiligante dão OL 3 *(p. 135)*; o livro avisa que, no CO, separar os σ ocupados em "ligantes" e "antiligantes" não é tão simples quanto no H₂ *(nota XI, p. 135)*. Nenhum elétron fica desemparelhado, então o CO é diamagnético: conclusão **derivada** do diagrama, coerente com o estado singleto do *CRC, p. 9-81*. O HOMO (3σ) tem um lóbulo grande no **carbono**, e o LUMO (1π\*) também se concentra no carbono. Por isso o CO se liga aos metais pelo carbono, na ordem M–C–O, ao contrário do que a eletronegatividade sugeriria *(p. 136–137)*. É o ponto de partida dos complexos carbonílicos (módulo 14). Sobre o <Termo id="homo-lumo">HOMO e LUMO</Termo>: veja o termo.
+
+    > **Numeração.** No CO, os orbitais são numerados dentro de cada simetria (2σ, 2σ\*, 1π, 3σ, 1π\*, 3σ\*), omitindo os 1σ e 1σ\* que vêm dos orbitais 1s *(nota X, p. 135)*.
+
+    **HF.** O 2s do flúor fica mais de 26 eV abaixo do 1s do hidrogênio e quase não interage com ele. O 2p<sub>z</sub> do flúor (−18,65 eV) e o 1s do hidrogênio (−13,61 eV) têm energias próximas e formam um par σ e σ\*. O 2p<sub>x</sub> e o 2p<sub>y</sub> do flúor ficam não ligantes *(Exemplo 5.3, p. 136)*. Resultado: um par ligante (OL 1) e três pares isolados que, ao contrário do que a estrutura de Lewis sugere, **não** são equivalentes; todos os orbitais ocupados pendem para o flúor, a extremidade negativa *(p. 136)*. O diamagnetismo do HF é **derivado** (todos os elétrons emparelhados).
+
+    **NO: fora do mapa.** O NO tem 11 elétrons de valência, e as distâncias da família são NO⁺ 106,3 pm, NO 115,1 pm e NO⁻ 126,7 pm *(Tabela 5.1, p. 130)*. O capítulo **não traz o diagrama do NO**. Aplicando a ordem do CO com um elétron a mais num π\*, o modelo dá OL 2,5 e um elétron desemparelhado; os dois valores são **derivados** por nós *[PENDENTE_FONTE]*. O CRC lista o estado fundamental do NO como dubleto (²Π), compatível com um elétron desemparelhado *(CRC, p. 9-83)*.
+
+    **Moléculas com mais de dois átomos: <Termo id="orbitais-de-grupo">orbitais de grupo</Termo>.** O método é o mesmo, organizado de outro jeito: primeiro combinam-se os orbitais dos átomos externos em orbitais de grupo; depois, verifica-se quais orbitais do átomo central têm a simetria certa para interagir com cada grupo *(p. 139)*. Nos diagramas, os orbitais do átomo central ficam de um lado, os de grupo do outro e os OM no meio *(p. 140)*. (Esta ideia ainda não tem figura própria no módulo.)
+
+    **FHF⁻: três átomos, quatro elétrons.** No íon linear FHF⁻ *(seção 5.4.1, p. 139–141)*, o hidrogênio central só tem o 1s, e por simetria só interage com dois grupos de orbitais do flúor: o dos 2s e o dos 2p<sub>z</sub> com o mesmo sinal apontando para o centro. Como a energia do 1s do H (−13,61 eV) está muito mais perto da do 2p<sub>z</sub> do F (−18,65 eV) que da do 2s (−40,17 eV), a interação forte é com o grupo dos 2p<sub>z</sub> *(p. 139)*. Saem dela um OM **ligante**, espalhado pelos três átomos, e um **antiligante**, vazio; o outro grupo de 2p<sub>z</sub>, com sinais opostos, fica praticamente **não ligante** *(p. 140)*. O par do OM ligante forma a ligação de <Termo id="ligacao-de-3-centros">3 centros e 2 elétrons</Termo> *(p. 140)*. Somando o par do grupo não ligante, o sistema σ F–H–F tem 4 elétrons (conta nossa, a partir da p. 140; a p. 196, Fig. 6.12, mostra os três OM: ligante, essencialmente não ligante e antiligante). O nome "três centros e quatro elétrons" aparece no livro para o XeF₂ *(Exercício 8.43, p. 305)*.
+
+    Um **orbital p** do átomo central pode sustentar **duas** ligações opostas, porque o segundo par fica num orbital não ligante dos átomos externos; o Miessler propõe isso para o σ do XeF₂ linear *(Exercício 8.43, p. 305)*. Estender a ideia às ligações axiais do PCl₅ e aos eixos F–S–F do SF₆ é o passo natural, mas **não tem página conferida** *[PENDENTE_FONTE]*: é uma hipótese de trabalho, não um mecanismo estabelecido.
+
+    OM ligantes espalhados por três ou mais átomos são mais estabilizados, porque os elétrons sentem vários núcleos *(p. 140)*. Mesmo assim: o FHF⁻ tem energia de ligação de 212 kJ mol⁻¹ e distâncias F–H de 114,5 pm, enquanto o HF tem 574 kJ mol⁻¹ e 91,7 pm *(p. 140)*.
+
+    **TLV e TOM no BF₃.** A TOM encontra três orbitais σ ligantes e um π fracamente ligante espalhado pelos quatro átomos, coerente com o caráter parcial de ligação dupla das estruturas de ressonância *(p. 158)*. O LUMO é um π vazio, com lóbulos grandes no boro: ele recebe o par de elétrons de uma base como o NH₃ *(p. 159)*. A TLV chega à mesma conclusão pelo 2p<sub>z</sub> vazio do boro sp² *(p. 162)*. A diferença: na TLV os orbitais do átomo central são combinados em híbridos **antes** de interagir com os vizinhos; a TOM usa todos os orbitais de todos os átomos de uma vez *(p. 162)*.
+
+    Dois artigos didáticos mostram como montar os orbitais de grupo passo a passo. Baibich propõe quatro etapas (grupo de ponto, simetria dos orbitais do átomo central, simetria dos orbitais de grupo e diagrama de energia) e as aplica a H₂O, NH₃, BH₃ e SiH₄ *(Quím. Nova, 2012, p. 1474–1476)*. Johnson parte do VSEPR e da ligação de valência para gerar os orbitais de grupo por um método gráfico, só com simetria *(J. Chem. Educ., 2013, p. 56)*.
+  </EntendaMelhor>
+</Cena>
 
 ## Pratique
 
@@ -411,15 +323,16 @@ Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho a
 <Questao id="tlv-e-tom-04" numero={4} />
 <Questao id="tlv-e-tom-05" numero={5} />
 
+## Para ir além
+
+- Os orbitais de grupo de CO₂, H₂O, NH₃ e BF₃, construídos com teoria de grupos: Miessler, seção 5.4, p. 138–159.
+- O debate sobre o valor dos orbitais híbridos, que o Miessler cita na p. 159 (artigos de Grushow, 2011; DeKock e Strikwerda, 2012; Truhlar, 2012; e Landis e Weinhold, 2012, todos no *J. Chem. Educ.*; lista na p. 163).
+- Moléculas hipervalentes sem orbitais d: os estudos teóricos da referência 2 do cap. 3 do Miessler (p. 69).
+
 ## Referências
 
-- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: seção 3.1.2 (p. 46),
-  Fig. 3.8 (p. 52), cap. 5 (p. 118–163), p. 305 e p. 311.
-- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press, 2003–2004, "Spectroscopic Constants of
-  Diatomic Molecules", p. 9-81 a 9-83.
-- J. B. Mann, T. L. Meek, L. C. Allen, *J. Am. Chem. Soc.*, 2000, 122, 2780 (energias dos orbitais atômicos, como
-  impressas na Tabela 5.2 do Miessler).
-- I. M. Baibich, "A brief introduction to molecular orbital theory of simple polyatomic molecules for undergraduate
-  chemistry students", *Química Nova*, 2012, 35(7), 1474–1476.
-- A. R. Johnson, "Construction of ligand group orbitals for polyatomics and transition-metal complexes using an
-  intuitive symmetry-based approach", *J. Chem. Educ.*, 2013, 90, 56–62, https://doi.org/10.1021/ed300115t.
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: seção 3.1.2 (p. 46), Fig. 3.8 (p. 52), cap. 5 (p. 118–163), p. 196, p. 305 e p. 311.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press, 2003–2004, "Spectroscopic Constants of Diatomic Molecules", p. 9-81 a 9-83.
+- J. B. Mann, T. L. Meek, L. C. Allen, *J. Am. Chem. Soc.*, 2000, 122, 2780 (energias dos orbitais atômicos, como impressas na Tabela 5.2 do Miessler).
+- I. M. Baibich, "A brief introduction to molecular orbital theory of simple polyatomic molecules for undergraduate chemistry students", *Química Nova*, 2012, 35(7), 1474–1476.
+- A. R. Johnson, "Construction of ligand group orbitals for polyatomics and transition-metal complexes using an intuitive symmetry-based approach", *J. Chem. Educ.*, 2013, 90, 56–62, https://doi.org/10.1021/ed300115t.

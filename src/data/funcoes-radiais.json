@@ -1,0 +1,15 @@
+{
+  "_leia": "Funções de onda radiais do átomo hidrogenoide R(r) para 1s, 2s, 2p, 3s, 3p e 3d, para a cena 5 do módulo 1 (DistribuicaoRadial). Variável: sigma = Z·r/a0 (Z = carga nuclear, a0 = raio de Bohr = 52,9 pm). Cada 'tex' é a fórmula em LaTeX/KaTeX; 'js' é a mesma fórmula em forma de expressão numérica (unidades em que a0 = 1; multiplicar pelo fator de escala só no desenho). A função de probabilidade radial é 4πr²R² (Miessler, p. 21) e, com a normalização, a integral de r²R² dr de 0 a ∞ vale 1 (conferido numericamente por quem montou o arquivo). ATENÇÃO: a Tabela 2.4 impressa traz um fator 2 a mais em R2s; a forma aqui usada é a normalizada (ver 'erro_de_impressao_2s').",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 2.4 'Funções de onda do átomo de hidrogênio: funções radiais', p. 20 (conferida olhando a imagem); gráficos de R(r) e de 4πr²R² para n = 1 a 3 na Figura 2.7, p. 22; definição da função de probabilidade radial no texto da p. 21. (O contrato citava 'Tabela 2.2, p. 21': a tabela das funções radiais é a 2.4, p. 20; a 2.3 é a das funções angulares.)",
+  "revisao": "ia",
+  "variavel": "sigma = Z r / a0",
+  "orbitais": [
+    { "orbital": "1s", "n": 1, "l": 0, "tex": "R_{1s} = 2\\left(\\dfrac{Z}{a_0}\\right)^{3/2} e^{-\\sigma}", "js": "2*Z^1.5*exp(-s)" },
+    { "orbital": "2s", "n": 2, "l": 0, "tex": "R_{2s} = \\left(\\dfrac{Z}{2a_0}\\right)^{3/2} (2-\\sigma)\\, e^{-\\sigma/2}", "js": "(Z/2)^1.5*(2-s)*exp(-s/2)",
+      "erro_de_impressao_2s": "No livro impresso a linha do 2s traz um '2' multiplicando o colchete (2[Z/2a0]^3/2 ...). Com esse 2 a função não está normalizada (a integral de r²R² dá 4, não 1) e R(0) = 1,41 a0^-3/2 passaria do eixo do gráfico da Fig. 2.7 (p. 22), que começa perto de 0,7. Usada a forma sem o 2, que normaliza e coincide com o gráfico. Candidato a erratum; conferir com a edição original em inglês." },
+    { "orbital": "2p", "n": 2, "l": 1, "tex": "R_{2p} = \\dfrac{1}{\\sqrt{3}}\\left(\\dfrac{Z}{2a_0}\\right)^{3/2} \\sigma\\, e^{-\\sigma/2}", "js": "(1/sqrt(3))*(Z/2)^1.5*s*exp(-s/2)" },
+    { "orbital": "3s", "n": 3, "l": 0, "tex": "R_{3s} = \\dfrac{2}{27}\\left(\\dfrac{Z}{3a_0}\\right)^{3/2} (27-18\\sigma+2\\sigma^2)\\, e^{-\\sigma/3}", "js": "(2/27)*(Z/3)^1.5*(27-18*s+2*s^2)*exp(-s/3)" },
+    { "orbital": "3p", "n": 3, "l": 1, "tex": "R_{3p} = \\dfrac{1}{81\\sqrt{3}}\\left(\\dfrac{2Z}{a_0}\\right)^{3/2} (6-\\sigma)\\,\\sigma\\, e^{-\\sigma/3}", "js": "(1/(81*sqrt(3)))*(2*Z)^1.5*(6-s)*s*exp(-s/3)" },
+    { "orbital": "3d", "n": 3, "l": 2, "tex": "R_{3d} = \\dfrac{1}{81\\sqrt{15}}\\left(\\dfrac{2Z}{a_0}\\right)^{3/2} \\sigma^2\\, e^{-\\sigma/3}", "js": "(1/(81*sqrt(15)))*(2*Z)^1.5*s^2*exp(-s/3)" }
+  ]
+}

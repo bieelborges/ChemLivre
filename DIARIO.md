@@ -5,6 +5,60 @@
 
 ---
 
+## Módulo 5, ácidos e bases (09/12/2026)
+**O que fizemos:** fluxo enxuto (contrato aprovado por você, bibliógrafo, roteirista e construtor em paralelo, questões, um revisor). 8 cenas, âncora do pareamento duro/mole, escala de pKa, setas de Lewis, 10 conceitos novos no glossário, 5 questões, 677 testes.
+**O que aprendi:** o revisor pegou uma explicação sem apoio na fonte (13,995 é o pKw da água no CRC, não "convenção de 55,5 mol/L") e uma alternativa de questão defensável (hidrocarboneto). Já corrigi.
+**Para o Gabriel revisar:**
+- [ ] Abrir `/inorganica/acidos-e-bases/` no navegador (âncora, teclado, celular, escuro): ninguém testou no navegador.
+- [ ] Conferir na imagem do Miessler: Tab. 6.13, 6.16, 6.17 (E_B do dietilsulfeto 0,399 × 0,339) e a coluna do Cl⁻ na p. 202.
+- [ ] Confirmar a edição do CRC (cabeçalho 84ª, páginas "© 2000") e o pKa de HCl, HBr, HI, HNO₃ (sem fonte).
+- [ ] Detalhes do revisor: Zn²⁺ p. 200 ou 201; Cr³⁺ como "duro" na Q01.
+- [ ] Autorizar o pedido de reuso de figuras da UdQ (rascunho em `docs/FONTES.md`).
+
+## Fase 5, onda A em formato visual primeiro (09/12/2026)
+
+### O que fizemos
+- **Infraestrutura visual (uma vez, para todos os módulos):** cada módulo é uma sequência de **cenas** (um conceito = uma figura), com o recurso âncora no topo. O texto longo foi para a janela **"Entenda melhor"** e os termos ficaram clicáveis, com o glossário `conceitos.json` (54 conceitos) e a página `/conceitos`. Termo que não existe no glossário derruba o build.
+- **Componentes compartilhados:** `CartaoItem` (cartão colado ao item, aberto pelo atributo nativo `popover`; fecha com Esc e com clique fora, e devolve o foco ao item) e a **legenda em espectro**, em que a escala de cor mostra os valores nas pontas e no meio.
+- **Tabela periódica refeita:** a propriedade, o tamanho da casa, a cor e o valor agora se combinam (ligue um, dois ou os três). O tamanho vai de 20% a 100% da casa, e o contraste da cor é total nos dois temas.
+- **Equipe de 11 agentes em ação** (`docs/AGENTES.md`):
+  - *bibliógrafo*: mapa de fontes e dados de cada módulo;
+  - *curador de conceitos*: os termos do glossário, com definição curta e página;
+  - *curador de figuras*: um plano por módulo (`docs/figuras/`), dizendo o que redesenhar com código e o que não usar;
+  - *redator de módulo*: as cenas, com legendas de até 50 palavras;
+  - *construtor de visuais*: as figuras e as cenas (SVG e Svelte, sem imagem pronta);
+  - *construtor de âncora*: o modelo testado e o recurso interativo principal;
+  - *banco de questões*: questões novas, com dicas e resolução;
+  - *revisor de fontes*: relatório independente, sem editar nada;
+  - *escriba*: este diário e o glossário;
+  - *bancada e equipamentos* e *extrator de textos*: não entraram nesta onda (a bancada tem faixa própria, e o extrator só lê o que o Gabriel nomear).
+- **Figuras novas nos módulos 1, 3 e 4:** átomo com carga (modo nuvem e modo blindagem), orbitais em miniatura (SVG), tabela de caracteres e grade das diatômicas, com cores e valores combinados. Nenhuma imagem de terceiros: tudo é desenho por código a partir dos dados com fonte.
+- **Testes e páginas:** 593 testes passando e 28 páginas no build.
+
+### O que aprendi (resumo do professor)
+1. **Quem escreve não confere (analogia: o revisor cego de um artigo):** o revisor independente achou que a página 35 de um livro não dizia o que o texto atribuía a ela (a página 33 é que diz). Quem escreveu leu a própria frase e não viu o erro.
+2. **Teste que nunca reprova não protege nada (analogia: o branco da análise):** o revisor trocou um dígito do O₂ (120,75 → 112,75 pm) no JSON e nenhum teste de `src/lib/` reclamou. Um branco que nunca acusa nada também não serve, porque não sabemos se o aparelho está funcionando. Por isso o projeto planta erros de propósito e exige que o teste os reprove.
+3. **Convenção não declarada vira contradição (analogia: dois motoristas que chamam "esquerda" de lados opostos):** o site soma os orbitais p<sub>z</sub> de um jeito e o livro subtrai. Os dois estão certos, mas só se cada um disser qual referencial usa. Sem essa frase, o aluno que abre o livro acha que o site errou.
+4. **Peça compartilhada economiza retrabalho (analogia: a tomada padrão do laboratório):** o `CartaoItem` é uma peça só, usada pela galeria, pela tabela de caracteres e pelos orbitais. Corrigir o comportamento uma vez corrige em todos os lugares, como trocar a tomada padrão em vez de cada aparelho.
+
+### Tarefa pequena para o Gabriel
+Em 3 a 5 frases, com as suas palavras: explique por que ligar **tamanho, cor e valor** juntos na mesma tabela mostra mais do que um só desses critérios. Depois diga qual erro um aluno poderia cometer olhando **só a cor** de uma casa (pense no que a cor não mostra e no que uma casa "sem dado" pode parecer). Depois comparamos com a legenda da tabela periódica no módulo 1.
+
+### Para o Gabriel revisar
+- [ ] 1. **Convenção do sinal do p<sub>z</sub> (módulo 4):** o site diz "soma = ligante"; o Miessler (p. 120, nota III) diz "diferença = ligante". Qual convenção você quer ensinar?
+- [ ] 2. **2s impresso (Miessler, Tab. 2.4, p. 20):** o livro traz um fator 2 a mais. Conferir na edição em inglês e, se confirmar, registrar em `/correcoes`.
+- [ ] 3. **Átomo (módulo 1):** camadas como nuvem com anel pontilhado, ou anéis nítidos (mais didático, mas lembra Bohr)?
+- [ ] 4. **Limite dos orbitais 3D (módulo 4):** fração do máximo, ou 90% de probabilidade, como limite da superfície? Vale escrever na legenda.
+- [ ] 5. **Legenda de cor:** 6 degraus (valor em cada limite) ou degradê contínuo? A regra pedia espectro contínuo.
+- [ ] 6. **Seletores (`<select>`) contra a regra "nada de formulário":** nas figuras do módulo 3 eles já viraram botões ‹ › com um cartão (`EscolhaMolecula`). Ainda restam no motor de questões `QuestaoInterativa`, que é compartilhado entre todos os módulos (7 só na Q05 do módulo 3). Trocar por botões ou por arrastar?
+- [ ] 7. **Magnetismo do NO (módulo 4):** dado como paramagnético pelo estado ²Π do CRC. Confirmar; o estado ²Π₁/₂ isolado tem momento quase nulo.
+- [ ] 8. **Leituras qualitativas do CO e do HF (módulo 4, Miessler p. 135–136):** cinco das dez não estão protegidas por teste. Conferir o mapa antes de publicar.
+- [ ] 9. **Penetração (módulo 1):** abrir as p. 33 e 35 do Miessler e escolher qual citar para a frase sobre o 2s e o 2p.
+- [ ] 10. **Fontes lidas só em tabela secundária (Cordero 2008, Bondi/Mantina, Clementi–Raimondi 1963):** conferir nos artigos pela UFSC.
+- [ ] 11. **Polaridade × grupo de ponto (módulo 3):** sem fonte com página. Fica fora até haver uma.
+- [ ] 12. **Ferroceno (módulo 3):** o CRC (p. 9-32) dá D₅h; o Miessler dá D₅d para o ferroceno alternado (p. 88), e o osmoceno é o D₅h da Tab. 4.4 (p. 87). Como o site conta isso?
+- [ ] 13. **sp³d e sp³d² (módulo 4):** ficam só como rótulo de geometria, sem lóbulos d?
+
 ## Fase 5, onda A — módulos 1, 3 e 4 construídos pela equipe de agentes (28/11/2026)
 
 ### O que fizemos

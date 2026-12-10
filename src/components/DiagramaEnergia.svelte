@@ -10,6 +10,13 @@
   // API principal: niveis, ocupacao, aoMudar (+ descricao, obrigatória pela
   // regra de acessibilidade; destaque e alertas são opcionais).
   //
+  // Opcionais da biblioteca visual (09/12/2026), todos sem efeito se ausentes:
+  //  - aoTocarRotulo(id, elemento): o RÓTULO do nível vira botão (abre o cartão colado ao nível, CartaoItem);
+  //  - marcas: etiqueta curta por nível (ex.: { '3σ': 'HOMO' });
+  //  - realce: ids de níveis a realçar (ex.: a fórmula da ordem de ligação aponta os ligantes);
+  //  - quando a ordem dos níveis muda (mistura s–p), eles DESLIZAM até o novo lugar em 400 ms
+  //    (quem pediu menos movimento vê a troca na hora).
+  //
   // Teclado: Tab entra no diagrama; ↑ e ↓ trocam de nível; ← e → trocam de
   // vaga no mesmo nível; Espaço ou Enter coloca/troca/tira o elétron
   // (vazia → ↑ → ↓ → vazia).
@@ -39,8 +46,14 @@
     destaque?: Local | null;
     /** ids dos níveis com problema (ganham contorno e a palavra "confira") */
     alertas?: string[];
+    /** clicar (ou Enter) no rótulo de um nível: recebe o id e o elemento clicado (para ancorar um cartão) */
+    aoTocarRotulo?: (id: string, el: HTMLElement) => void;
+    /** etiqueta curta escrita junto do nível (ex.: HOMO, LUMO) */
+    marcas?: Record<string, string>;
+    /** ids dos níveis em realce (contorno grosso); os outros ficam um pouco apagados */
+    realce?: string[] | null;
   }
-  let { niveis, ocupacao, aoMudar, descricao, destaque = null, alertas = [] }: Props = $props();
+  let { niveis, ocupacao, aoMudar, descricao, destaque = null, alertas = [], aoTocarRotulo, marcas = {}, realce = null }: Props = $props();
 
   // ---------- medidas (em px) ----------
   let largura = $state(0); // largura do quadro, medida pelo navegador
@@ -105,6 +118,29 @@
   }
 
   // ---------- teclado: um só ponto de parada no Tab ("tabindex móvel") ----------
+  // ---------- rótulos-botão: UMA parada no Tab (tabindex móvel) ----------
+  // Com 8 ou 10 níveis, cada rótulo como parada própria obrigava a 10 Tabs para atravessar o diagrama (revisão do
+  // módulo 4, achado 18). Agora só um rótulo fica no Tab; ↑ ↓ andam entre eles (de baixo para cima em energia), Home/End
+  // vão aos extremos. Mesmo padrão das vagas e da grade de diatômicas.
+  const rotulosClicaveis = $derived(visiveis.filter((n) => (n.coluna ?? 1) === 1).sort((a, b) => a.energia - b.energia));
+  let focoRotulo = $state<string | null>(null);
+  const rotuloComTab = $derived(
+    focoRotulo && rotulosClicaveis.some((n) => n.id === focoRotulo) ? focoRotulo : (rotulosClicaveis[0]?.id ?? null),
+  );
+  // (usa o `quadro` declarado abaixo: o mesmo div que contém vagas e rótulos)
+  function teclaRotulo(e: KeyboardEvent, id: string) {
+    const i = rotulosClicaveis.findIndex((n) => n.id === id);
+    let j: number | null = null;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowRight') j = Math.min(rotulosClicaveis.length - 1, i + 1);
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') j = Math.max(0, i - 1);
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = rotulosClicaveis.length - 1;
+    if (j === null) return;
+    e.preventDefault();
+    focoRotulo = rotulosClicaveis[j]!.id;
+    quadro?.querySelector<HTMLButtonElement>(`[data-rotulo="${CSS.escape(focoRotulo)}"]`)?.focus();
+  }
+
   const editaveis = $derived(visiveis.filter((n) => n.editavel !== false).sort((a, b) => a.energia - b.energia));
   let foco = $state<Local | null>(null);
   const focoAtual = $derived(
@@ -163,6 +199,8 @@
           class="nivel"
           class:lateral={col !== 1}
           class:alerta
+          class:realcado={realce?.includes(n.id)}
+          class:apagado={realce !== null && realce.length > 0 && !realce.includes(n.id) && col === 1}
           data-classe={n.classe ?? 'neutro'}
           style:left={`${xColuna(col)}px`}
           style:top={`${y(n.energia)}px`}
@@ -192,11 +230,30 @@
               </div>
             {/each}
           </div>
-          <span class="rotulo-nivel" class:abaixo={col !== 1}>
-            <span class="mono">{n.rotulo}</span>
-            {#if n.nota}<span class="nota">{n.nota}</span>{/if}
-            {#if alerta}<span class="confira">confira</span>{/if}
-          </span>
+          {#if aoTocarRotulo && col === 1}
+            <!-- rótulo clicável: abre o cartão do nível (quem desenha o cartão é o componente que usa este) -->
+            <button
+              type="button"
+              class="rotulo-nivel botao-rotulo"
+              data-rotulo={n.id}
+              tabindex={rotuloComTab === n.id ? 0 : -1}
+              aria-haspopup="dialog"
+              aria-label={`${n.rotulo}${n.nota ? `, ${n.nota}` : ''}${marcas[n.id] ? `, ${marcas[n.id]}` : ''}: o que é este orbital. Setas para cima e para baixo trocam de orbital.`}
+              onclick={(e) => aoTocarRotulo(n.id, e.currentTarget)}
+              onkeydown={(e) => teclaRotulo(e, n.id)}
+              onfocus={() => (focoRotulo = n.id)}
+            >
+              <span class="mono">{n.rotulo}{#if marcas[n.id]}<span class="marca">{marcas[n.id]}</span>{/if}</span>
+              {#if n.nota}<span class="nota">{n.nota}</span>{/if}
+              {#if alerta}<span class="confira">confira</span>{/if}
+            </button>
+          {:else}
+            <span class="rotulo-nivel" class:abaixo={col !== 1}>
+              <span class="mono">{n.rotulo}{#if marcas[n.id]}<span class="marca">{marcas[n.id]}</span>{/if}</span>
+              {#if n.nota}<span class="nota">{n.nota}</span>{/if}
+              {#if alerta}<span class="confira">confira</span>{/if}
+            </span>
+          {/if}
         </div>
       {/each}
     {/if}
@@ -205,7 +262,7 @@
   <!-- para o leitor de tela: o estado inteiro, em texto -->
   <ul class="so-leitor">
     {#each [...niveis].sort((a, b) => b.energia - a.energia) as n}
-      <li>{n.rotulo}{n.nota ? `, ${n.nota}` : ''}: {eletronsNoNivel(ocupacao[n.id])} elétron(s) {resumoNivel(n)}</li>
+      <li>{n.rotulo}{n.nota ? `, ${n.nota}` : ''}{marcas[n.id] ? ` (${marcas[n.id]})` : ''}: {eletronsNoNivel(ocupacao[n.id])} elétron(s) {resumoNivel(n)}</li>
     {/each}
   </ul>
 </div>
@@ -245,6 +302,20 @@
   .nivel {
     position: absolute;
     transform: translate(-50%, -50%);
+  }
+  /* a troca de ordem (mistura s–p) desliza; com "reduzir movimento" a troca é imediata */
+  @media (prefers-reduced-motion: no-preference) {
+    .nivel {
+      transition: top 400ms ease;
+    }
+  }
+  .realcado .caixa {
+    outline: var(--contorno-foco) solid var(--destaque);
+    outline-offset: var(--contorno-foco);
+  }
+  /* só a caixa apaga: o rótulo continua opaco (com fundo), para as linhas de correlação não o atravessarem */
+  .apagado .caixa {
+    opacity: 0.4;
   }
   .orbitais {
     display: flex;
@@ -332,6 +403,34 @@
   }
   .rotulo-nivel .mono {
     color: var(--texto);
+  }
+  /* o rótulo-botão parece o rótulo de sempre, com sublinhado pontilhado (é clicável) e área de toque maior */
+  .botao-rotulo {
+    min-height: var(--altura-toque);
+    align-content: center;
+    border: 0;
+    border-radius: var(--raio-sm);
+    font: inherit;
+    text-align: left;
+    color: inherit;
+    cursor: pointer;
+  }
+  .botao-rotulo .mono {
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+  }
+  .botao-rotulo:hover {
+    background: var(--destaque-suave);
+  }
+  .marca {
+    margin-left: var(--espaco-1);
+    padding: 0 var(--espaco-1);
+    border-radius: var(--raio-pilula);
+    background: var(--destaque-suave);
+    color: var(--destaque-texto);
+    font-family: var(--fonte-texto);
+    font-size: var(--tamanho-legenda);
+    font-weight: 600;
   }
   .lateral .rotulo-nivel .mono {
     font-size: var(--tamanho-legenda);

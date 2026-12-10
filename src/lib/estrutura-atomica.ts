@@ -382,9 +382,14 @@ export function zefClementi(Z: number, alvo: Alvo): number | null {
 // com as cores reais do tokens.css, para TODAS as cores de área (a tabela é reaproveitada nos módulos 8, 14 e 15).
 export const CLASSES_SEQUENCIAIS = 6;
 /** Porcentagem da cor da área em cada classe (0 = mais fraca), por tema. */
-export const MISTURA_SEQUENCIAL = { claro: [6, 19, 32, 45, 58, 70], escuro: [6, 14, 22, 30, 38, 46] } as const;
+// Contraste ampliado (pedido do Gabriel, 09/12/2026): as 5 primeiras classes usam texto escuro (var(--texto)) e a ÚLTIMA vai a
+// 100% da cor da área com o texto INVERTIDO (var(--superficie)). Medido com as cores reais do tokens.css: o texto normal só passa
+// até 72% (claro) e 48% (escuro); o texto invertido passa de 88% (claro) e 74% (escuro) em diante. Daí o "salto" no fim da escada.
+export const MISTURA_SEQUENCIAL = { claro: [3, 16, 32, 50, 72, 100], escuro: [3, 12, 24, 36, 48, 100] } as const;
 /** Divergente: 3 classes para cada lado do centro (centro = superfície). */
-export const MISTURA_DIVERGENTE = { claro: [70, 46, 23, 0, 23, 46, 70], escuro: [46, 30, 15, 0, 15, 30, 46] } as const;
+export const MISTURA_DIVERGENTE = { claro: [100, 72, 36, 0, 36, 72, 100], escuro: [100, 48, 24, 0, 24, 48, 100] } as const;
+/** Texto sobre a classe mais forte (fundo = cor da área pura): o inverso do texto comum, que é a superfície do tema. */
+export const TEXTO_INVERTIDO = 'var(--superficie)';
 export const COR_SEQUENCIAL = '--area';
 export const COR_BAIXA_DIVERGENTE = '--elementos';
 export const COR_ALTA_DIVERGENTE = '--destaque-texto';
@@ -418,11 +423,13 @@ export interface FaixaDaLegenda {
 
 function corDaClasse(classe: number, tipo: 'sequencial' | 'divergente'): { fundo: string; texto: string } {
   if (tipo === 'sequencial') {
-    return { fundo: `color-mix(in srgb, var(${COR_SEQUENCIAL}) var(--escala-${classe}), var(--superficie))`, texto: 'var(--texto)' };
+    const ultima = classe === CLASSES_SEQUENCIAIS - 1;
+    return { fundo: `color-mix(in srgb, var(${COR_SEQUENCIAL}) var(--escala-${classe}), var(--superficie))`, texto: ultima ? TEXTO_INVERTIDO : 'var(--texto)' };
   }
   if (classe === 3) return { fundo: 'var(--superficie)', texto: 'var(--texto)' };
   const cor = classe < 3 ? COR_BAIXA_DIVERGENTE : COR_ALTA_DIVERGENTE;
-  return { fundo: `color-mix(in srgb, var(${cor}) var(--escala-div-${classe}), var(--superficie))`, texto: 'var(--texto)' };
+  const extremo = classe === 0 || classe === 6;
+  return { fundo: `color-mix(in srgb, var(${cor}) var(--escala-div-${classe}), var(--superficie))`, texto: extremo ? TEXTO_INVERTIDO : 'var(--texto)' };
 }
 
 /** Limites (mínimo e máximo) dos valores que existem; null quando nenhum existe. */
@@ -486,6 +493,22 @@ export function tamanhoRelativo(raios: (number | null)[]): (number | null)[] {
   return raios.map((r) => (r === null || !lim || lim.max <= 0 ? null : r / lim.max));
 }
 
+/** Tamanho mínimo do cartão (fração da casa cheia). Bem pequeno de propósito: a diferença precisa saltar aos olhos (1 para 5). */
+export const TAMANHO_MINIMO_DA_CASA = 0.2;
+/**
+ * Tamanho do CARTÃO de cada elemento (de TAMANHO_MINIMO_DA_CASA a 1, em fração da casa), para QUALQUER propriedade:
+ * o menor valor vira o cartão menor e o maior vira o cartão cheio, com escala linear entre os dois (null continua null).
+ * É uma escala de comparação, não uma medida física: o valor real está na ficha. (Para o raio "em escala" use tamanhoRelativo.)
+ */
+export function tamanhoDaCasa(valores: (number | null)[]): (number | null)[] {
+  const lim = limites(valores);
+  return valores.map((v) => {
+    if (v === null || !lim || !Number.isFinite(v)) return null;
+    if (lim.max === lim.min) return 1;
+    return TAMANHO_MINIMO_DA_CASA + (1 - TAMANHO_MINIMO_DA_CASA) * ((v - lim.min) / (lim.max - lim.min));
+  });
+}
+
 // ============================================================
 // 6. PROPRIEDADES DA TABELA: valor, unidade, fonte, "sem dado"
 // ============================================================
@@ -497,8 +520,22 @@ export const PROPRIEDADES: Record<Propriedade, { rotulo: string; curto: string; 
   ei: { rotulo: '1ª energia de ionização', curto: 'EI₁', unidade: 'eV', casas: 2 },
   afinidade: { rotulo: 'Afinidade eletrônica', curto: 'AE', unidade: 'eV', casas: 2 },
   eletronegatividade: { rotulo: 'Eletronegatividade (Pauling)', curto: 'χ', unidade: '', casas: 2 },
-  zef: { rotulo: 'Z_ef do elétron mais externo (Slater)', curto: 'Z_ef', unidade: '', casas: 2 },
+  // curto: "_" marca o subscrito ("Z_ef" → Z com "ef" embaixo); as telas desenham assim (textoComSubscrito)
+  zef: { rotulo: 'Carga nuclear efetiva do elétron mais externo (Slater)', curto: 'Z_ef', unidade: '', casas: 2 },
 };
+
+/** Divide "Z_ef" em pedaços para desenhar o subscrito: [{ t: 'Z' }, { t: 'ef', sub: true }]. Texto sem "_" volta inteiro. */
+export function textoComSubscrito(texto: string): { t: string; sub?: boolean }[] {
+  return texto.split(/_([A-Za-z0-9]+)/).map((t, i) => (i % 2 ? { t, sub: true } : { t })).filter((p) => p.t !== '');
+}
+
+/**
+ * true quando o cálculo de Slater do elemento usa a CONTINUAÇÃO NOSSA da lista de grupos (5f, (6s,6p), 6d, (7s,7p)):
+ * o Miessler para em "(5d) e assim por diante" (p. 30). Na prática, Cs a Rn (Z 55–86). Achado 19 da revisão.
+ */
+export function usaExtensaoSlater(el: Elemento): boolean {
+  return gruposDeSlater(subniveis(el.configuracao)).some((g) => EXTENSAO_SLATER.includes(g.chave));
+}
 
 const CAMPO: Record<Exclude<Propriedade, 'raio' | 'zef'>, keyof Elemento> = {
   ei: 'ei1_eV',
@@ -520,7 +557,10 @@ export interface Leitura {
 export function valorDe(el: Elemento, p: Propriedade, raio: TipoDeRaio = 'covalente'): Leitura {
   if (p === 'zef') {
     const { alvo, zef } = zefDoElemento(el);
-    return { valor: zef, estado: 'ok', nota: `elétron ${nomeSubnivel(alvo)}, calculado pelas regras de Slater` };
+    const extensao = usaExtensaoSlater(el)
+      ? '; atenção: usa uma continuação NOSSA dos grupos de Slater (o livro para em "(5d) e assim por diante", Miessler, p. 30)'
+      : '';
+    return { valor: zef, estado: 'ok', nota: `elétron ${nomeSubnivel(alvo)}, calculado pelas regras de Slater${extensao}` };
   }
   const campo = campoDe(p, raio)!;
   const v = el[campo];

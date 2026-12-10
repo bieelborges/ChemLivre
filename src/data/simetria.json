@@ -522,7 +522,8 @@
       "notas": "Hexágono regular plano (idealização do anel); eixo C6 = z.",
       "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 87 (benzeno é D6h)",
       "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-25: C–C 1,399 e C–H 1,101 Å (ED, IR). Hexágono regular por geometria: raio do anel = C–C.",
-      "revisao": "ia"
+      "revisao": "ia",
+      "ressalva_de_idealizacao": "Geometria de fonte com idealização: hexágono regular com as distâncias C–C e C–H do CRC (p. 9-25); a posição radial dos H é a usual."
     },
     {
       "id": "C2H6",
@@ -611,34 +612,35 @@
         },
         {
           "el": "H",
-          "x": 0.9327,
-          "y": 0.0,
+          "x": 0.6595,
+          "y": 0.6595,
           "z": 1.8666
         },
         {
           "el": "H",
-          "x": -0.9327,
-          "y": 0.0,
+          "x": -0.6595,
+          "y": -0.6595,
           "z": 1.8666
         },
         {
           "el": "H",
-          "x": 0.0,
-          "y": 0.9327,
+          "x": -0.6595,
+          "y": 0.6595,
           "z": -1.8666
         },
         {
           "el": "H",
-          "x": 0.0,
-          "y": -0.9327,
+          "x": 0.6595,
+          "y": -0.6595,
           "z": -1.8666
         }
       ],
       "geometria": "experimental",
-      "notas": "Os dois grupos CH2 ficam em planos perpendiculares entre si; eixo S4 = z.",
+      "notas": "Os dois grupos CH2 ficam em planos perpendiculares entre si; eixo S4 = z. Orientação (09/12/2026): girada 45° em torno de z para seguir a convenção da tabela D2d do livro (Miessler, Apêndice C, p. 629): os eixos C2′ ficam sobre x e y e os planos σd nas diagonais; assim B1 = x²−y² e B2 = xy, como no livro. Só muda a orientação, não as distâncias.",
       "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 88 (aleno é D2d)",
       "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-25: C=C 1,3084; C–H 1,087 Å; ∠HCH 118,2° (IR). Esqueleto C=C=C linear, planos dos dois CH2 perpendiculares (idealização por simetria).",
-      "revisao": "ia"
+      "revisao": "ia",
+      "ressalva_de_idealizacao": "Geometria de fonte com idealização: distâncias e ângulo HCH do CRC (p. 9-25); orientação girada 45° em torno de z só para casar com a convenção da tabela D2d do livro (p. 629)."
     },
     {
       "id": "C2H4",
@@ -684,10 +686,11 @@
         }
       ],
       "geometria": "experimental",
-      "notas": "Planar no plano xy, C=C ao longo de x.",
+      "notas": "Planar no plano xy, C=C ao longo de x. Convenção de eixos (a escolha é nossa, o livro não traz o eteno): com ela, a tabela D2h (Miessler, Apêndice C, p. 630) dá B1u = z, B2u = y, B3u = x; com outra escolha de eixos os rótulos B1/B2/B3 trocam entre si (importa para o rótulo do OM π do eteno no módulo 4).",
       "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), tabela de caracteres do D2h, p. 630 (o livro não traz o eteno como exemplo; o grupo vem do fluxograma, Fig. 4.7, p. 81)",
       "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-31: C–H 1,087; C=C 1,339 Å; ∠CCH 121,3° (MW).",
-      "revisao": "ia"
+      "revisao": "ia",
+      "ressalva_de_idealizacao": "Geometria de fonte com idealização: ângulos HCH e distâncias do CRC, p. 9-31; o grupo D2h sai do fluxograma, não do livro."
     },
     {
       "id": "CH4",
@@ -999,6 +1002,146 @@
       "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), texto p. 83 (CO2 é D∞h)",
       "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-17: C=O (re) 1,1600 Å (IR).",
       "revisao": "ia"
+    },
+    {
+      "id": "ferroceno",
+      "formula": "Fe(C5H5)2",
+      "nome": "ferroceno (conformação eclipsada)",
+      "grupo": "D5h",
+      "atomos": [
+        {
+          "el": "Fe",
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        {
+          "el": "C",
+          "x": 1.2249,
+          "y": 0.0,
+          "z": 1.6612
+        },
+        {
+          "el": "C",
+          "x": 0.3785,
+          "y": 1.165,
+          "z": 1.6612
+        },
+        {
+          "el": "C",
+          "x": -0.991,
+          "y": 0.72,
+          "z": 1.6612
+        },
+        {
+          "el": "C",
+          "x": -0.991,
+          "y": -0.72,
+          "z": 1.6612
+        },
+        {
+          "el": "C",
+          "x": 0.3785,
+          "y": -1.165,
+          "z": 1.6612
+        },
+        {
+          "el": "H",
+          "x": 2.3289,
+          "y": 0.0,
+          "z": 1.6612
+        },
+        {
+          "el": "H",
+          "x": 0.7197,
+          "y": 2.215,
+          "z": 1.6612
+        },
+        {
+          "el": "H",
+          "x": -1.8841,
+          "y": 1.3689,
+          "z": 1.6612
+        },
+        {
+          "el": "H",
+          "x": -1.8841,
+          "y": -1.3689,
+          "z": 1.6612
+        },
+        {
+          "el": "H",
+          "x": 0.7197,
+          "y": -2.215,
+          "z": 1.6612
+        },
+        {
+          "el": "C",
+          "x": 1.2249,
+          "y": 0.0,
+          "z": -1.6612
+        },
+        {
+          "el": "C",
+          "x": 0.3785,
+          "y": 1.165,
+          "z": -1.6612
+        },
+        {
+          "el": "C",
+          "x": -0.991,
+          "y": 0.72,
+          "z": -1.6612
+        },
+        {
+          "el": "C",
+          "x": -0.991,
+          "y": -0.72,
+          "z": -1.6612
+        },
+        {
+          "el": "C",
+          "x": 0.3785,
+          "y": -1.165,
+          "z": -1.6612
+        },
+        {
+          "el": "H",
+          "x": 2.3289,
+          "y": 0.0,
+          "z": -1.6612
+        },
+        {
+          "el": "H",
+          "x": 0.7197,
+          "y": 2.215,
+          "z": -1.6612
+        },
+        {
+          "el": "H",
+          "x": -1.8841,
+          "y": 1.3689,
+          "z": -1.6612
+        },
+        {
+          "el": "H",
+          "x": -1.8841,
+          "y": -1.3689,
+          "z": -1.6612
+        },
+        {
+          "el": "H",
+          "x": 0.7197,
+          "y": -2.215,
+          "z": -1.6612
+        }
+      ],
+      "geometria": "experimental",
+      "notas": "Dois anéis C5H5 planos, eclipsados, em z = ±1,66 Å; eixo C5 = z. Distâncias medidas por difração de elétrons (CRC); a posição dos H no plano do anel (C–H radial) é a idealização usual, não consta no CRC. Anel regular: o raio do pentágono sai de C–C = 1,440 Å (R = C–C / 2 sen 36°), a altura do anel de Fe–C = 2,064 Å. Atenção: no livro o ferroceno é D5d (alternado, p. 88) e o D5h eclipsado é ilustrado pelo osmoceno (p. 87); aqui vale o CRC (gás, eclipsado).",
+      "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 87: o exemplo de D5h é o osmoceno Os(C5H5)2 eclipsado; p. 88: o ferroceno Fe(C5H5)2 aparece como exemplo de D5d (conformação alternada). Esta entrada é o ferroceno GASOSO ECLIPSADO, que o CRC Handbook, 84ª ed., p. 9-32, marca como (D5h); tabela de caracteres D5h: Apêndice C, p. 630",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-32 (conferido na imagem): ferroceno (C5H5)2Fe, C–C 1,440 Å; C–H 1,104 Å; Fe–C 2,064 Å; (D5h); método ED.",
+      "revisao": "ia",
+      "ressalva_de_idealizacao": "Geometria de fonte com idealização: anel pentagonal regular e H no plano do anel (a posição dos H não está no CRC); distâncias C–C, C–H e Fe–C são do CRC, p. 9-32."
     }
   ],
   "fluxograma": {
@@ -2967,14 +3110,160 @@
       "nota": "Grupo de ordem infinita: lista parcial, como no livro. φ é o ângulo da rotação.",
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 632.",
       "revisao": "ia"
+    },
+    {
+      "grupo": "D5h",
+      "ordem": 20,
+      "operacoes": [
+        "E",
+        "2C5",
+        "2C5²",
+        "5C2",
+        "σh",
+        "2S5",
+        "2S5³",
+        "5σv"
+      ],
+      "tamanho_das_classes": [
+        1,
+        2,
+        2,
+        5,
+        1,
+        2,
+        2,
+        5
+      ],
+      "irreps": [
+        {
+          "nome": "A1'",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "funcoes": "x²+y², z²"
+        },
+        {
+          "nome": "A2'",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            1,
+            1,
+            1,
+            -1
+          ],
+          "funcoes": "Rz"
+        },
+        {
+          "nome": "E1'",
+          "caracteres": [
+            2,
+            0.618034,
+            -1.618034,
+            0,
+            2,
+            0.618034,
+            -1.618034,
+            0
+          ],
+          "funcoes": "(x, y)"
+        },
+        {
+          "nome": "E2'",
+          "caracteres": [
+            2,
+            -1.618034,
+            0.618034,
+            0,
+            2,
+            -1.618034,
+            0.618034,
+            0
+          ],
+          "funcoes": "(x²−y², xy)"
+        },
+        {
+          "nome": "A1''",
+          "caracteres": [
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1
+          ]
+        },
+        {
+          "nome": "A2''",
+          "caracteres": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          "funcoes": "z"
+        },
+        {
+          "nome": "E1''",
+          "caracteres": [
+            2,
+            0.618034,
+            -1.618034,
+            0,
+            -2,
+            -0.618034,
+            1.618034,
+            0
+          ],
+          "funcoes": "(Rx, Ry); (xz, yz)"
+        },
+        {
+          "nome": "E2''",
+          "caracteres": [
+            2,
+            -1.618034,
+            0.618034,
+            0,
+            -2,
+            1.618034,
+            -0.618034,
+            0
+          ]
+        }
+      ],
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Apêndice C, p. 630 (conferida olhando a imagem). Dados matemáticos conferidos por ortogonalidade (linhas e colunas) e pela soma dos quadrados das dimensões = ordem.",
+      "revisao": "ia",
+      "nota": "O livro escreve 2 cos 72° (= 0,618034) e 2 cos 144° (= −1,618034); aqui em decimais."
     }
   ],
   "pendente": [
     "[PENDENTE_FONTE] Comprimentos B–B e B–H reais do [B12H12]2− (o desenho usa escala ilustrativa 1,0 / 2,0).",
     "[PENDENTE_FONTE] Molécula de grupo S4 (o livro usa o 1,3,5,7-tetrafluorociclo-octatetraeno, Fig. 4.9–4.12, p. 84–86): sem geometria de fonte, fica de fora.",
-    "[PENDENTE_FONTE] Exemplos de C2, C3h, D5h/D5d (ferroceno), D4d, C3 etc.: coordenadas não montadas nesta rodada.",
     "[PENDENTE_FONTE] O–H do H2O2: não consta na linha do CRC (p. 9-19); usado o O–H da água (0,9575 Å).",
     "[PENDENTE_FONTE] Comprimentos Br–F axial e equatorial separados do BrF5 (o CRC dá só a média e a diferença, p. 9-16).",
-    "Conferir no PDF o grupo D2h do eteno: o Miessler não traz o eteno como exemplo (o grupo vem do fluxograma e do teste numérico)."
-  ]
+    "[PENDENTE_FONTE] Polaridade ↔ grupo de ponto (quais grupos admitem dipolo; regra usual: só Cn, Cnv e Cs, incluindo C1): o Miessler 5ª, seção 3.3 (p. 66–67) trata de dipolos de ligação e simetria só de forma qualitativa e NÃO enuncia a regra por grupo; o cap. 4 não a traz. Fonte candidata: Atkins e de Paula, Physical Chemistry 8e, capítulo de simetria molecular (arquivo .djvu do acervo, ilegível pelas ferramentas disponíveis; o Gabriel pode dar a página). Wikipedia (Chemical polarity) repete a regra, mas é fonte secundária.",
+    "[PENDENTE_FONTE] Exemplos de C3h, D4d, D5d e C3, e uma molécula D3 e uma S4 (para testar as folhas Dn e S2n do fluxograma): sem geometria com fonte. CRC 84ª, p. 9-16 a 9-35, não traz S8 (D4d), B(OH)3 (C3h), complexo D3 nem molécula S4 (busca no OCR feita em 09/12/2026); CCCBDB/PubChem não consultados. O livro dá os exemplos [Co(en)3]3+ e [Ru(en)3]2+ (D3, p. 85–88) e o tetrafluorociclo-octatetraeno (S4, p. 86) só como desenho, sem coordenadas. D5d: o ferroceno do livro é alternado (p. 88), mas o CRC (p. 9-32) dá a geometria eclipsada (D5h).",
+    "O grupo D2h do eteno vem do fluxograma e do teste numérico; o Miessler não traz o eteno como exemplo (p. 630 só tem a tabela D2h)."
+  ],
+  "moleculas_aguardando_modelo": {
+    "_leia": "Moléculas com dado conferido que esperam uma correção do modelo antes de entrar em 'moleculas'. Vazio desde 09/12/2026: o ferroceno (D5h) entrou em 'moleculas' depois da correção do rótulo das Sn de n ímpar em src/lib/simetria.ts (classe 2S5³ do livro, Miessler, Apêndice C, p. 630).",
+    "fonte": "Ver 'fonte' de cada molécula.",
+    "revisao": "ia",
+    "itens": []
+  }
 }

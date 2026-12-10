@@ -144,8 +144,9 @@ describe('aleno (D2d): o eixo principal tem de ser o que também é S4 (regra no
     expect(c.grupo).toBe('D2d');
     expect(Math.abs(c.eixoPrincipal!.eixo[2])).toBeCloseTo(1, 6);
   });
-  it('escolhendo um C2 diagonal como principal, o fluxograma erra e dá D2 (é por isso que a regra existe)', () => {
-    expect(classificar(aleno, { eixoPrincipal: [1, 1, 0] }).grupo).toBe('D2');
+  it('escolhendo um C2 perpendicular como principal, o fluxograma erra e dá D2 (é por isso que a regra existe)', () => {
+    // desde 09/12/2026 o aleno segue a convenção D2d do livro (girado 45° em z): os C2 perpendiculares ficam sobre x e y
+    expect(classificar(aleno, { eixoPrincipal: [1, 0, 0] }).grupo).toBe('D2');
   });
 });
 

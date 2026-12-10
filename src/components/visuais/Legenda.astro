@@ -1,0 +1,25 @@
+---
+// Legenda.astro — o texto curto de uma cena, logo abaixo da figura.
+//
+// Regra do molde "visual primeiro" (docs/PLANO_VISUAL.md, seção 2): no máximo 50 palavras. O resto do que há para
+// dizer vai para o <EntendaMelhor>. Quem confere o limite é o teste src/lib/visual-integridade.test.ts.
+// Aceita <Termo> dentro. É uma <div> (e não <p>) porque o MDX às vezes embrulha o texto num <p> próprio,
+// e <p> dentro de <p> quebra a página.
+---
+
+<div class="legenda-cena"><slot /></div>
+
+<style>
+  .legenda-cena {
+    max-width: var(--largura-leitura);
+    color: var(--texto-corpo);
+    font-size: var(--tamanho-corpo);
+    line-height: var(--linha-corpo);
+  }
+  .legenda-cena :global(p) {
+    margin: 0;
+  }
+  .legenda-cena :global(p + p) {
+    margin-top: var(--espaco-2);
+  }
+</style>

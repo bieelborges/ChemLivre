@@ -1,0 +1,932 @@
+{
+  "_leia": "Glossário clicável e mapa de conceitos entre módulos (contrato: docs/contratos/visual-infra.md, seção 2). Cada conceito: id (minúsculas e hifens), nome, definicao (até 40 palavras, com palavras próprias), fonte (livro, edição e PÁGINA IMPRESSA), revisao ('ia' até alguém revisar), modulo_principal (slug de src/content/inorganica/*.mdx), cena (opcional: id da <Cena> onde o conceito é tratado a fundo) e tambem_em (outros módulos onde ele aparece). No MDX: <Termo id=\"zef\">carga nuclear efetiva</Termo>. Miessler, 5ª ed.: página impressa = página do PDF − 15 (docs/fontes/estrutura-atomica.md). Semeado em 28/11/2026 (5 conceitos do módulo 1); completado na onda A (módulos 1, 3 e 4) pelo curador-de-conceitos. Cena só quando o id está combinado com o roteirista.",
+  "conceitos": [
+    {
+      "id": "nucleo",
+      "nome": "Núcleo atômico",
+      "definicao": "Região central do átomo, muito pequena e onde fica quase toda a massa, cercada sobretudo por espaço vazio. Tem carga positiva; o valor dessa carga é o número atômico Z, que identifica o elemento.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 11 (Tabela 2.1: Rutherford, 1911, e Moseley, 1913)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "tambem_em": [],
+      "cena": "atomo-com-carga"
+    },
+    {
+      "id": "orbital-atomico",
+      "nome": "Orbital atômico",
+      "definicao": "Região que descreve onde é provável encontrar um elétron no átomo, no lugar das órbitas exatas do modelo de Bohr. Matematicamente, é uma função de onda ψ, solução da equação de Schrödinger.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 14",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "simetria"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ],
+      "cena": "formas-dos-orbitais"
+    },
+    {
+      "id": "configuracao-eletronica",
+      "nome": "Configuração eletrônica",
+      "definicao": "Lista de quantos elétrons há em cada subnível (1s, 2s, 2p…) de um átomo ou íon. A do estado fundamental é a de menor energia total e resulta de Aufbau, Pauli e Hund.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 26–29 (seção 2.2.3) e Tabela 2.7, p. 31",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "ordem-de-preenchimento",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "lantanideos-e-actinideos"
+        }
+      ]
+    },
+    {
+      "id": "principio-de-aufbau",
+      "nome": "Princípio de Aufbau",
+      "definicao": "Regra de construção: os elétrons ocupam primeiro os orbitais disponíveis de menor energia, subindo aos poucos, sempre respeitando a exclusão de Pauli e a regra de Hund. Assim se monta a configuração do estado fundamental.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 26–28 (seção 2.2.3)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "ordem-de-preenchimento",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        }
+      ]
+    },
+    {
+      "id": "principio-de-exclusao-de-pauli",
+      "nome": "Princípio de exclusão de Pauli",
+      "definicao": "Dois elétrons de um mesmo átomo não podem ter os quatro números quânticos iguais. Na prática, cada orbital comporta no máximo dois elétrons, e eles têm spins opostos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 26–28 (seção 2.2.3)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        },
+        {
+          "modulo": "tlv-e-tom"
+        }
+      ],
+      "cena": "ordem-de-preenchimento"
+    },
+    {
+      "id": "regra-de-hund",
+      "nome": "Regra de Hund",
+      "definicao": "Em orbitais de mesma energia, os elétrons ocupam orbitais diferentes antes de se emparelhar, com spins paralelos. Esse arranjo tem a maior multiplicidade de spin e a menor energia.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 26–28 (seção 2.2.3; Tabela 2.6, p. 26)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        },
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ],
+      "cena": "ordem-de-preenchimento"
+    },
+    {
+      "id": "degenerescencia",
+      "nome": "Orbitais degenerados",
+      "definicao": "Orbitais com a mesma energia, como os três p de um átomo livre. Uma perturbação que diferencie as direções pode separá-los em energias distintas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 26–28 (regra de Hund, orbitais degenerados)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ],
+      "cena": "ordem-de-preenchimento"
+    },
+    {
+      "id": "regra-de-klechkowsky",
+      "nome": "Regra de Klechkowsky (n + l)",
+      "definicao": "Ordena os subníveis pela soma n + l: menor soma enche primeiro e, em caso de empate, vem o de menor n. Explica por que o 4s é preenchido antes do 3d.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 29 (texto e Figura 2.9)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "ordem-de-preenchimento",
+      "tambem_em": []
+    },
+    {
+      "id": "blindagem",
+      "nome": "Blindagem",
+      "definicao": "Cada elétron funciona como um escudo para os elétrons mais afastados do núcleo e diminui a atração que eles sentem. Com outras interações entre elétrons, isso faz a energia de um orbital depender também de l, não só de n.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 30 (seção 2.2.4)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "blindagem-e-penetracao",
+      "tambem_em": []
+    },
+    {
+      "id": "zef",
+      "nome": "Carga nuclear efetiva (Z_ef)",
+      "definicao": "Medida da atração do núcleo que um elétron específico de fato sente: Z_ef = Z − S, a carga nuclear menos a constante de blindagem dos outros elétrons. O Miessler escreve Z* e estima S pelas regras de Slater.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 30",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "formula-zef",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ]
+    },
+    {
+      "id": "penetracao",
+      "nome": "Penetração",
+      "definicao": "Quanto um orbital tem de probabilidade perto do núcleo, por dentro da região dos elétrons internos. Para o mesmo n, s e p chegam mais perto do núcleo que d e, por isso, são blindados de forma incompleta.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 21–23 (Figura 2.7) e p. 33 (o livro não usa o nome \"penetração\")",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "blindagem-e-penetracao",
+      "tambem_em": [
+        {
+          "modulo": "lantanideos-e-actinideos"
+        }
+      ]
+    },
+    {
+      "id": "regras-de-slater",
+      "nome": "Regras de Slater",
+      "definicao": "Receita semiempírica para estimar a constante de blindagem S: elétrons agrupados como (1s)(2s, 2p)(3s, 3p)(3d)…, cada um contribuindo com 0, 0,85 ou 1,00 (outros grupos) ou 0,35 (mesmo grupo; 0,30 no 1s). Z e S dão a Z_ef.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 30–33 (regras 3a, p. 30; 3b a 4b, p. 32); Slater, Phys. Rev. 1930, 36, 57",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "regras-de-slater",
+      "tambem_em": []
+    },
+    {
+      "id": "clementi-raimondi",
+      "nome": "Z_ef de Clementi e Raimondi",
+      "definicao": "Valores de Z_ef para cada subnível, obtidos em 1963 por cálculos de campo autoconsistente (SCF). Servem de teste para as regras de Slater, que são mais simples e só aproximadas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 34 (refinamentos das regras); Clementi e Raimondi, J. Chem. Phys. 1963, 38, 2686 (lido por tabela secundária; conferir no artigo)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "regras-de-slater",
+      "tambem_em": []
+    },
+    {
+      "id": "energia-de-ionizacao",
+      "nome": "Energia de ionização",
+      "definicao": "Energia mínima para retirar um elétron de um átomo gasoso isolado. Em geral cresce ao longo do período e cai ao descer no grupo, com exceções como B menor que Be e O menor que N.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 36–37 (seção 2.3.1, Figura 2.13); valores: CRC Handbook, 84ª ed., p. 10-178 e 10-179",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "excecoes-da-ionizacao",
+      "tambem_em": [
+        {
+          "modulo": "solidos-ionicos"
+        }
+      ]
+    },
+    {
+      "id": "afinidade-eletronica",
+      "nome": "Afinidade eletrônica",
+      "definicao": "No Miessler, é a energia para retirar o elétron extra de um ânion gasoso (A⁻ → A + e⁻). Quanto maior, mais estável o ânion. Sua variação na tabela periódica lembra a da energia de ionização.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 37–38 (seção 2.3.2); valores: CRC Handbook, 84ª ed., p. 10-147 e 10-148",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "tendencias-no-periodo",
+      "tambem_em": [
+        {
+          "modulo": "solidos-ionicos"
+        }
+      ]
+    },
+    {
+      "id": "raio-covalente",
+      "nome": "Raio covalente",
+      "definicao": "Raio atribuído a cada átomo de modo que a soma de dois raios dê a distância de ligação. Aqui usamos os valores de Cordero e colaboradores (2008); a Tabela 2.8 do Miessler traz outros, então os números divergem.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 38–40 (seção 2.3.3; Tabela 2.8, p. 39); Cordero et al., Dalton Trans. 2008, 2832",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "tendencias-no-periodo",
+      "tambem_em": []
+    },
+    {
+      "id": "raio-de-van-der-waals",
+      "nome": "Raio de van der Waals",
+      "definicao": "Raio de contato entre átomos não ligados, como vizinhos de moléculas diferentes; é maior que o covalente. Há mais de uma tabela, e os valores publicados concordam pouco entre si.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 38–40 (seção 2.3.3); Bondi, J. Phys. Chem. 1964, 68, 441, e Mantina et al., J. Phys. Chem. A 2009, 113, 5806 (lidos por tabela secundária)",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "tambem_em": [],
+      "cena": "tendencias-no-periodo"
+    },
+    {
+      "id": "eletronegatividade",
+      "nome": "Eletronegatividade",
+      "definicao": "Capacidade de um átomo, numa ligação, de atrair os elétrons para si. Pauling a derivou de energias de ligação e este site usa a escala dele; o Miessler adota a de Allen, em unidades de Pauling.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 57–59 (seção 3.2.3, Tabelas 3.3 a 3.5); Pauling: CRC Handbook, 84ª ed., p. 9-74",
+      "revisao": "ia",
+      "modulo_principal": "estrutura-atomica",
+      "cena": "tendencias-no-periodo",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        },
+        {
+          "modulo": "tlv-e-tom"
+        }
+      ]
+    },
+    {
+      "id": "operacao-de-simetria",
+      "nome": "Operação de simetria",
+      "definicao": "Ação sobre a molécula (girar, refletir, inverter) que a deixa com aparência indistinguível da original. Átomos equivalentes podem trocar de lugar, mas o resultado final parece o ponto de partida.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 75 (seção 4.1)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "operacoes-de-simetria",
+      "tambem_em": []
+    },
+    {
+      "id": "elemento-de-simetria",
+      "nome": "Elemento de simetria",
+      "definicao": "Entidade geométrica em relação à qual se faz a operação: o eixo para a rotação, o plano para a reflexão e o ponto (centro) para a inversão. O elemento é o \"onde\"; a operação, o \"o quê\".",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 75 (seção 4.1; Tabela 4.1, p. 79)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "elemento-e-operacao",
+      "tambem_em": []
+    },
+    {
+      "id": "identidade",
+      "nome": "Identidade (E)",
+      "definicao": "Operação que não muda nada. Toda molécula a tem, porque a matemática dos grupos a exige. Moléculas sem nenhuma outra operação pertencem ao grupo C1.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 75; Tabela 4.2, p. 82",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "identidade",
+      "tambem_em": []
+    },
+    {
+      "id": "eixo-de-rotacao",
+      "nome": "Eixo de rotação (Cn)",
+      "definicao": "Eixo em torno do qual girar a molécula de 360°/n a deixa indistinguível. As potências do giro, como C3 e C3², também são operações do grupo. A água tem um C2; a amônia, um C3.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 76–77 (seção 4.1)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "rotacao",
+      "tambem_em": []
+    },
+    {
+      "id": "eixo-principal",
+      "nome": "Eixo principal",
+      "definicao": "O eixo Cn de maior n da molécula, tomado por convenção como o eixo z. Se houver vários eixos equivalentes de mesma ordem, qualquer um serve; os planos σh e σv se definem em relação a ele.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 76–77 e p. 84 (seção 4.2)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "fluxograma-do-grupo",
+      "tambem_em": []
+    },
+    {
+      "id": "plano-de-reflexao",
+      "nome": "Plano de reflexão (σ)",
+      "definicao": "Plano que divide a molécula em duas metades, uma imagem da outra no espelho. σh é perpendicular ao eixo principal; σv e σd o contêm. σd passa entre os eixos C2 perpendiculares (grupos D) ou entre os átomos (C4v).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 77 (seção 4.1), p. 89 (nota 1 da Tabela 4.5) e Apêndice C, p. 627 (C4v, σv e σd)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "reflexao",
+      "tambem_em": []
+    },
+    {
+      "id": "centro-de-inversao",
+      "nome": "Centro de inversão (i)",
+      "definicao": "Ponto no centro da molécula pelo qual cada átomo é levado à posição oposta, à mesma distância. O etano alternado tem i; o metano, que é um tetraedro, não tem.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 77–78 (Figuras 4.4 e 4.5)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "inversao",
+      "tambem_em": []
+    },
+    {
+      "id": "rotacao-reflexao",
+      "nome": "Rotação-reflexão (Sn)",
+      "definicao": "Operação em dois tempos: girar 360°/n e depois refletir no plano perpendicular ao eixo. S1 é o mesmo que σ e S2 é o mesmo que i, por isso o site usa σ e i no lugar deles.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 78 (Figura 4.6)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "rotacao-reflexao",
+      "tambem_em": []
+    },
+    {
+      "id": "grupo-pontual",
+      "nome": "Grupo de ponto",
+      "definicao": "Conjunto de todas as operações de simetria de uma molécula, que cumprem as regras de um grupo (identidade, inverso, produto, associatividade). Recebe um símbolo de Schoenflies, como C2v ou D3h, achado pelo fluxograma.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 80–81 (seção 4.2; Figura 4.7, p. 81) e p. 90 (Tabela 4.6)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "fluxograma-do-grupo",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        },
+        {
+          "modulo": "coordenacao-e-isomeria"
+        }
+      ]
+    },
+    {
+      "id": "grupos-de-alta-simetria",
+      "nome": "Grupos de alta simetria",
+      "definicao": "Td, Oh e Ih, com vários eixos de ordem 3 ou maior, mais os lineares C∞v e D∞h. São testados primeiro no fluxograma. Oh tem 48 operações e Ih, 120.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 83 (Tabela 4.3, seção 4.2)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "fluxograma-do-grupo",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "coordenacao-e-isomeria"
+        }
+      ]
+    },
+    {
+      "id": "ordem-do-grupo",
+      "nome": "Ordem do grupo",
+      "definicao": "Número total de operações de simetria do grupo: C2v tem 4 e Oh tem 48. Também é a soma dos quadrados das dimensões das representações irredutíveis da tabela de caracteres.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 83 (Tabela 4.3) e p. 94–99 (seção 4.3.3)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "tabela-de-caracteres",
+      "tambem_em": []
+    },
+    {
+      "id": "classe-de-operacoes",
+      "nome": "Classe de operações",
+      "definicao": "Conjunto de operações de mesmo tipo que a simetria do grupo torna equivalentes, como as rotações C3 e C3² da amônia. Cada coluna de uma tabela de caracteres corresponde a uma classe.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 94–99 (seção 4.3.3, Tabela 4.7, p. 95)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "tabela-de-caracteres",
+      "tambem_em": []
+    },
+    {
+      "id": "caractere",
+      "nome": "Caractere de uma operação",
+      "definicao": "Traço (soma da diagonal) da matriz que representa a operação: 3×3 para x, y e z; 1×1 ou 2×2 nas linhas da tabela. As tabelas de caracteres reúnem esses números por classe e por representação.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 91–94 (seções 4.3.1 e 4.3.2; dimensões 1, 2 e 3: p. 93 e 98)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "tabela-de-caracteres",
+      "tambem_em": []
+    },
+    {
+      "id": "tabela-de-caracteres",
+      "nome": "Tabela de caracteres",
+      "definicao": "Tabela própria de cada grupo: colunas são classes de operações e linhas são representações irredutíveis, com um caractere em cada célula. Há tantas linhas quanto colunas, e as linhas são ortogonais entre si.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 94–99 (seção 4.3.3; Tabela 4.7, p. 95); tabelas completas no Apêndice C, p. 625–634",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "tabela-de-caracteres",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        }
+      ]
+    },
+    {
+      "id": "representacao-irredutivel",
+      "nome": "Representação irredutível",
+      "definicao": "Cada linha da tabela de caracteres: um padrão básico de como orbitais, vibrações ou movimentos se transformam sob as operações do grupo, que não se decompõe em padrões mais simples.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 94–99 (seção 4.3.3)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "tabela-de-caracteres",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        }
+      ]
+    },
+    {
+      "id": "rotulos-de-simetria",
+      "nome": "Rótulos A, B, E, T, g e u",
+      "definicao": "Letras das representações: A e B têm dimensão 1 (A simétrica, B antissimétrica ao giro do eixo principal), E tem dimensão 2 e T, 3. Os índices g e u indicam simetria ou antissimetria na inversão.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 99–100 (seção 4.3.3)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "cena": "tabela-de-caracteres",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        }
+      ]
+    },
+    {
+      "id": "quiralidade",
+      "nome": "Quiralidade",
+      "definicao": "Propriedade de uma molécula que não se sobrepõe à sua imagem no espelho. Pela simetria, uma molécula quiral só tem rotações próprias, como [Ru(en)3]²⁺, do grupo D3.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 100–101 (seção 4.4.1)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "tambem_em": [
+        {
+          "modulo": "coordenacao-e-isomeria"
+        }
+      ],
+      "cena": "simetria-e-quiralidade"
+    },
+    {
+      "id": "modos-de-vibracao",
+      "nome": "Modos de vibração",
+      "definicao": "Movimentos vibracionais independentes: N átomos têm 3N graus de liberdade e, descontadas translações e rotações, restam 3N − 6 vibrações (3N − 5 se a molécula for linear). A simetria classifica cada modo.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 101 (seção 4.4.2; Tabela 4.10)",
+      "revisao": "ia",
+      "modulo_principal": "simetria",
+      "tambem_em": [
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ],
+      "cena": "funcoes-e-simetria"
+    },
+    {
+      "id": "teoria-da-ligacao-de-valencia",
+      "nome": "Teoria da ligação de valência (TLV)",
+      "definicao": "Descreve cada ligação como um par de elétrons localizado entre dois átomos, formado pela sobreposição de orbitais deles. Para explicar geometrias, usa orbitais híbridos do átomo central.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 159–160 (seção 5.4.7)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "hibridizacao",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        }
+      ]
+    },
+    {
+      "id": "orbital-hibrido",
+      "nome": "Orbital híbrido",
+      "definicao": "Orbital equivalente obtido misturando orbitais s e p do mesmo átomo, orientado para os vizinhos. sp, sp² e sp³ dão 180°, 120° e 109,5°. Só as ligações σ e os pares isolados decidem o híbrido.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 159–161 (Figura 5.34, p. 161; ângulos: Figura 3.8, p. 52)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "hibridizacao",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        }
+      ]
+    },
+    {
+      "id": "ligacao-sigma",
+      "nome": "Ligação σ",
+      "definicao": "Ligação com a densidade eletrônica concentrada ao longo do eixo entre os núcleos, formada por sobreposição frontal: dois s, um s e um p, ou dois p apontados um para o outro (p_z com p_z).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 119–121 (Figura 5.2, p. 119)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "formacao-de-om",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ]
+    },
+    {
+      "id": "ligacao-pi",
+      "nome": "Ligação π",
+      "definicao": "Ligação com densidade eletrônica acima e abaixo do eixo entre os núcleos, com um plano nodal que contém o eixo. Vem da sobreposição lateral de orbitais p paralelos (p_x com p_x, p_y com p_y).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 119–121 (Figura 5.2, p. 119)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "formacao-de-om",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ]
+    },
+    {
+      "id": "teoria-do-orbital-molecular",
+      "nome": "Teoria do orbital molecular (TOM)",
+      "definicao": "Trata os elétrons como espalhados por orbitais que abrangem toda a molécula, obtidos combinando orbitais atômicos. Prevê energias e magnetismo que a TLV simples não prevê, como o paramagnetismo do O₂.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 118–122 e p. 162",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "formacao-de-om",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ]
+    },
+    {
+      "id": "cloa",
+      "nome": "Combinação linear de orbitais atômicos (CLOA)",
+      "definicao": "Método que obtém os orbitais moleculares somando e subtraindo orbitais atômicos. A combinação só é eficaz com simetria compatível, energias próximas e distância adequada entre os átomos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 118–120 (seção 5.1, Figura 5.1)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "formacao-de-om",
+      "tambem_em": []
+    },
+    {
+      "id": "om-ligante",
+      "nome": "Orbital molecular ligante",
+      "definicao": "Orbital molecular da soma dos orbitais atômicos, com densidade acumulada entre os núcleos e energia menor que a de origem. Nos p_z, \"soma = ligante\" é convenção do site; o Miessler usa a oposta (p. 120).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 118–120 (Figura 5.1, p. 118; convenção de sinal dos p_z: nota III, p. 120)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "formacao-de-om",
+      "tambem_em": []
+    },
+    {
+      "id": "om-antiligante",
+      "nome": "Orbital molecular antiligante",
+      "definicao": "Orbital molecular da diferença dos orbitais atômicos, com um nó entre os núcleos e energia maior que a de origem; elétrons nele enfraquecem a ligação. Marca-se com asterisco. Nos p_z, a diferença é convenção do site (Miessler: soma, p. 120).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 118–120 (Figura 5.1, p. 118; convenção de sinal dos p_z: nota III, p. 120)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "formacao-de-om",
+      "tambem_em": []
+    },
+    {
+      "id": "om-nao-ligante",
+      "nome": "Orbital não ligante",
+      "definicao": "Orbital sem par de simetria compatível (ou de energia muito diferente) para combinar, que mantém energia próxima à do orbital atômico de origem e não contribui para a ligação. No HF, os 2p_x e 2p_y do flúor são assim.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 119–122 (seção 5.1.4) e Exemplo 5.3, p. 136",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ]
+    },
+    {
+      "id": "ordem-de-ligacao",
+      "nome": "Ordem de ligação",
+      "definicao": "Metade da diferença entre o número de elétrons em orbitais ligantes e em antiligantes (só os de valência contam). N₂ tem 3 e O₂ tem 2; ordem maior acompanha ligação mais curta.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 124 (seção 5.2); N₂ e O₂: p. 127–128",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "ancora",
+      "tambem_em": []
+    },
+    {
+      "id": "mistura-s-p",
+      "nome": "Mistura s–p",
+      "definicao": "Interação entre orbitais moleculares de mesma simetria e energias próximas, como σ2s e σ2p, que os afasta. Em B₂, C₂ e N₂ o σ2p sobe acima do π2p; em O₂ e F₂ o efeito é pequeno.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 124–125 (seção 5.2.2, Figura 5.6) e p. 128",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "mistura-s-p",
+      "tambem_em": []
+    },
+    {
+      "id": "paramagnetismo",
+      "nome": "Paramagnetismo",
+      "definicao": "Comportamento de espécies com elétrons desemparelhados, que são atraídas por um campo magnético. B₂ e O₂ são paramagnéticos, o que a estrutura de Lewis do O₂ não prevê.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 125 (seção 5.2.3); B₂: p. 127; O₂: p. 128",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "limite-da-tlv",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ]
+    },
+    {
+      "id": "diamagnetismo",
+      "nome": "Diamagnetismo",
+      "definicao": "Comportamento de espécies com todos os elétrons emparelhados, levemente repelidas por um campo magnético. C₂, N₂ e F₂ são diamagnéticos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 125 (seção 5.2.3); C₂: p. 127; F₂: p. 128",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "limite-da-tlv",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ]
+    },
+    {
+      "id": "diagrama-de-om",
+      "nome": "Diagrama de orbitais moleculares",
+      "definicao": "Esquema com os OM em ordem de energia, entre os orbitais atômicos de origem, onde se colocam os elétrons. De Li₂ a N₂ o π2p fica abaixo do σ2p; em O₂, F₂ e Ne₂ a ordem normal retorna.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 126 (Figura 5.7) e p. 127–128",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "cena": "ancora",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ]
+    },
+    {
+      "id": "orbitais-de-grupo",
+      "nome": "Orbitais de grupo",
+      "definicao": "Combinações de orbitais equivalentes dos átomos externos, montadas conforme a simetria da molécula, que interagem com os orbitais do átomo central. Permitem aplicar a TOM a moléculas poliatômicas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 138–140 (seção 5.4)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "tambem_em": [
+        {
+          "modulo": "simetria"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ]
+    },
+    {
+      "id": "ligacao-de-3-centros",
+      "nome": "Ligação de três centros",
+      "definicao": "Ligação em que um só orbital molecular ligante se estende por três átomos, como na unidade F–H–F do FHF⁻, onde recebe 2 elétrons (3c-2e). Os elétrons ficam deslocalizados nos três átomos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 140 (seção 5.4.1)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "tambem_em": [
+        {
+          "modulo": "blocos-s-e-p"
+        },
+        {
+          "modulo": "vsepr"
+        }
+      ]
+    },
+    {
+      "id": "hipervalente",
+      "nome": "Molécula hipervalente",
+      "definicao": "Molécula cujo átomo central tem mais elétrons ao redor do que o octeto habitual, como ClF₃ e SF₆. Estudos teóricos sugerem que orbitais s e p bastam para descrevê-la; os d não são essenciais.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 46 (seção 3.1) e p. 69 (referência 2 do cap. 3)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        },
+        {
+          "modulo": "blocos-s-e-p"
+        }
+      ]
+    },
+    {
+      "id": "homo-lumo",
+      "nome": "HOMO e LUMO",
+      "definicao": "HOMO é o orbital molecular ocupado de maior energia; LUMO, o desocupado de menor energia. No CO, o HOMO (3σ) e o LUMO (1π*) têm lóbulos grandes no carbono, o que ajuda a explicar a ligação a metais.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 134–136 (Figura 5.13; definição de HOMO e LUMO na p. 136)",
+      "revisao": "ia",
+      "modulo_principal": "tlv-e-tom",
+      "tambem_em": [
+        {
+          "modulo": "acidos-e-bases"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ]
+    },
+    {
+      "id": "acido-bronsted",
+      "nome": "Ácido e base de Brønsted–Lowry",
+      "definicao": "Ácido é a espécie que doa H⁺; base é a que o recebe. Cada ácido gera uma base conjugada, e o equilíbrio favorece o ácido e a base mais fracos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 169",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [
+        {
+          "modulo": "equilibrio-em-complexos"
+        }
+      ],
+      "cena": "bronsted"
+    },
+    {
+      "id": "par-conjugado",
+      "nome": "Par ácido–base conjugado",
+      "definicao": "Ácido e base que diferem só de um próton (H₃O⁺/H₂O; NH₄⁺/NH₃). Em cada par, quanto mais forte um, mais fraco o outro.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 169",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [],
+      "cena": "bronsted"
+    },
+    {
+      "id": "efeito-nivelador",
+      "nome": "Efeito nivelador",
+      "definicao": "Em um solvente, nenhum ácido é mais forte que o cátion do próprio solvente (H₃O⁺ em água): HCl, HNO₃ e HClO₄ parecem igualmente fortes. Outro solvente os diferencia.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 170–171",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [],
+      "cena": "nivelamento"
+    },
+    {
+      "id": "solvente-anfotero",
+      "nome": "Solvente anfótero",
+      "definicao": "Solvente que pode ceder e receber H⁺ (água, NH₃, ácido acético). Seu pKíon dá a janela de acidez em que ácidos e bases se distinguem.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 169–170",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [],
+      "cena": "solventes"
+    },
+    {
+      "id": "superacido",
+      "nome": "Superácido",
+      "definicao": "Meio mais ácido que H₂SO₄ 100% (H₀ mais negativo que −11,9); protona até hidrocarbonetos. Exemplo: HSO₃F–SbF₅.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 171–172 (Tab. 6.3, p. 172)",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [],
+      "cena": "solventes"
+    },
+    {
+      "id": "acido-lewis",
+      "nome": "Ácido e base de Lewis",
+      "definicao": "Ácido de Lewis aceita um par de elétrons; a base de Lewis o doa. Os dois formam um aduto, por ligação covalente coordenada. Inclui H⁺, BF₃ e íons metálicos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 182",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [
+        {
+          "modulo": "coordenacao-e-isomeria"
+        },
+        {
+          "modulo": "equilibrio-em-complexos"
+        }
+      ],
+      "cena": "lewis"
+    },
+    {
+      "id": "orbitais-de-fronteira",
+      "nome": "Orbitais de fronteira",
+      "definicao": "HOMO da base e LUMO do ácido: a doação do par ocorre entre eles, e a formação do aduto estabiliza os elétrons do HOMO doador.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 182–183 (Fig. 6.6–6.8)",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ],
+      "cena": "lewis"
+    },
+    {
+      "id": "hsab",
+      "nome": "HSAB (ácidos e bases duros e moles)",
+      "definicao": "Ácidos e bases moles (polarizáveis) preferem parceiros moles; os duros (pequenos, pouco polarizáveis) preferem duros. É guia qualitativo, com casos intermediários.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 199–202",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [
+        {
+          "modulo": "equilibrio-em-complexos"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ],
+      "cena": "ancora"
+    },
+    {
+      "id": "polarizabilidade",
+      "nome": "Polarizabilidade",
+      "definicao": "Facilidade com que a nuvem eletrônica se deforma sob um campo vizinho. Cresce com tamanho e número de elétrons e define a \"maciez\" de uma espécie.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 199, 201–202",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [
+        {
+          "modulo": "solidos-ionicos"
+        }
+      ],
+      "cena": "ancora"
+    },
+    {
+      "id": "dureza-absoluta",
+      "nome": "Dureza absoluta",
+      "definicao": "h = (I − A)/2, metade da diferença entre energia de ionização e afinidade eletrônica; espécie dura tem lacuna HOMO–LUMO grande.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 203 (Tab. 6.16, p. 205)",
+      "revisao": "ia",
+      "modulo_principal": "acidos-e-bases",
+      "tambem_em": [],
+      "cena": "pearson"
+    },
+    {
+      "id": "vsepr",
+      "nome": "VSEPR (RPECV)",
+      "definicao": "Modelo em que os pares de elétrons da camada de valência do átomo central se repelem e se afastam o máximo possível; daí sai a forma da molécula. É aproximado: a estrutura real vem de medidas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 51",
+      "revisao": "ia",
+      "modulo_principal": "vsepr",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        }
+      ],
+      "cena": "repulsao"
+    },
+    {
+      "id": "numero-estereo",
+      "nome": "Número estéreo",
+      "definicao": "Total de posições ocupadas ao redor do átomo central, ligantes mais pares isolados (n + m em AXₙEₘ). Define o arranjo dos pares: 2 linear, 3 trigonal plano, 4 tetraédrico, 5 bipirâmide trigonal, 6 octaédrico.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 51",
+      "revisao": "ia",
+      "modulo_principal": "vsepr",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        }
+      ],
+      "cena": "repulsao"
+    },
+    {
+      "id": "par-isolado",
+      "nome": "Par isolado",
+      "definicao": "Par de elétrons do átomo central que não forma ligação. Sentindo só um núcleo, espalha-se e ocupa mais espaço que um par ligante, por isso fecha os ângulos de ligação vizinhos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 53",
+      "revisao": "ia",
+      "modulo_principal": "vsepr",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        },
+        {
+          "modulo": "acidos-e-bases"
+        }
+      ],
+      "cena": "angulos"
+    },
+    {
+      "id": "posicoes-axial-equatorial",
+      "nome": "Posição axial e equatorial",
+      "definicao": "Na bipirâmide trigonal, as posições axiais ficam acima e abaixo do átomo central; as equatoriais, no triângulo do meio. Não são equivalentes: axial tem três vizinhos a 90°, equatorial só dois.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 51 e 53",
+      "revisao": "ia",
+      "modulo_principal": "vsepr",
+      "tambem_em": [],
+      "cena": "axial-equatorial"
+    }
+  ]
+}

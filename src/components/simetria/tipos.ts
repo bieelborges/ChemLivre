@@ -12,4 +12,6 @@ export interface ElementoDesenho {
   /** nome como o livro escreve: C3, σv, σd, C2′, S4, i… */
   nome: string;
   destaque?: boolean;
+  /** cor do elemento (nome de token, ex.: "--elementos"); sem ela, a cor padrão (destaque/secundário) */
+  cor?: string;
 }

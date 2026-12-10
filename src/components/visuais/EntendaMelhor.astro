@@ -1,0 +1,172 @@
+---
+// EntendaMelhor.astro — o botão "Entenda melhor ▸" de uma cena e a janela com o texto longo.
+//
+// Uso no MDX (dentro de uma <Cena>, sem import):
+//   <EntendaMelhor titulo="Como a blindagem é calculada">
+//     Texto longo em MDX, com fonte e página, fórmulas e <Termo>…
+//   </EntendaMelhor>
+//
+// O texto é desenhado no SERVIDOR (como o resto do módulo) e fica escondido até a pessoa abrir: nada de ilha nem de JS pesado.
+// A janela segue o padrão aprovado da legenda do espectrofotômetro (src/components/equipamentos/EspectrofotometroPorDentro.astro):
+//   · abre dentro da cena, no canto de cima, sem cobrir o botão;
+//   · arrasta pela alça ⠿ com mouse ou dedo, ou com as setas do teclado (Shift = passo maior), sempre presa à cena;
+//   · o texto rola dentro dela; ✕ ou Esc fecham e o foco volta ao botão;
+//   · no celular (até 640 px) vira um painel logo abaixo do botão, sem flutuar.
+// Quem faz tudo isso é o script único da página (visuais-pagina.ts).
+import { proximoId } from './conceitos';
+
+interface Props {
+  /** Título da janela (curto: diz o que a pessoa vai entender melhor). */
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+const pid = proximoId('entenda');
+---
+
+<div class="entenda" data-entenda>
+  <button type="button" class="botao botao-secundario entenda-botao" data-entenda-botao aria-expanded="false" aria-controls={pid}>
+    Entenda melhor <span aria-hidden="true">▸</span>
+  </button>
+  <aside class="janela" id={pid} data-janela hidden role="dialog" aria-labelledby={`${pid}-titulo`} tabindex="-1">
+    <div class="janela-topo">
+      <span class="alca" data-alca tabindex="0" role="button" aria-label="Mover a janela: arraste ou use as setas do teclado">
+        <span class="alca-icone" aria-hidden="true">⠿</span>
+        <span class="janela-titulo" id={`${pid}-titulo`}>{titulo}</span>
+      </span>
+      <button type="button" class="janela-fechar" data-janela-fechar aria-label={`Fechar: ${titulo}`}>✕</button>
+    </div>
+    <div class="janela-texto">
+      <slot />
+    </div>
+  </aside>
+</div>
+
+<script>
+  import './visuais-pagina';
+</script>
+
+<style>
+  /* O invólucro "some" do layout: o botão e a janela viram peças da própria cena (ver Cena.astro). */
+  .entenda {
+    display: contents;
+  }
+  .entenda-botao {
+    white-space: nowrap;
+  }
+  .entenda-botao[aria-expanded='true'] {
+    box-shadow: inset 0 0 0 var(--borda-fina) var(--destaque);
+  }
+
+  .janela {
+    position: absolute;
+    z-index: 3;
+    top: var(--espaco-2);
+    right: var(--espaco-2);
+    width: min(440px, calc(100% - var(--espaco-4)));
+    display: flex;
+    flex-direction: column;
+    background: var(--superficie);
+    border: var(--borda-fina) solid var(--destaque);
+    border-radius: var(--raio-sm);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+    overflow: hidden; /* quem rola é o texto, não o cabeçalho */
+    transition-property: none; /* o script move e mede a janela na hora (ver Cena.astro) */
+  }
+  .janela[hidden] {
+    display: none;
+  }
+  .janela:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
+    outline-offset: 2px;
+  }
+  .janela[data-arrastando] {
+    box-shadow: 0 12px 36px rgb(0 0 0 / 0.3);
+  }
+
+  .janela-topo {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    padding-right: var(--espaco-1);
+    background: var(--destaque-suave);
+  }
+  .alca {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-toque);
+    padding: var(--espaco-2) var(--espaco-3);
+    cursor: grab;
+    touch-action: none; /* o dedo arrasta a janela em vez de rolar a página */
+    user-select: none;
+  }
+  .janela[data-arrastando] .alca {
+    cursor: grabbing;
+  }
+  .alca:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
+    outline-offset: -2px;
+  }
+  .alca-icone {
+    color: var(--destaque-texto);
+  }
+  .janela-titulo {
+    font-size: var(--tamanho-rotulo);
+    line-height: var(--linha-rotulo);
+    font-weight: 600;
+    color: var(--destaque-texto);
+  }
+  .janela-fechar {
+    flex: none;
+    min-width: var(--altura-toque);
+    min-height: var(--altura-toque);
+    font: inherit;
+    color: var(--texto);
+    background: none;
+    border: 0;
+    border-radius: var(--raio-pilula);
+    cursor: pointer;
+  }
+  .janela-fechar:hover {
+    background: var(--superficie);
+  }
+  .janela-fechar:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
+    outline-offset: -2px;
+  }
+
+  .janela-texto {
+    overflow: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    gap: var(--espaco-3);
+    padding: var(--espaco-3);
+    font-size: var(--tamanho-rotulo);
+    line-height: 1.6;
+    color: var(--texto-corpo);
+  }
+  .janela-texto > :global(*) {
+    margin: 0;
+  }
+  .janela-texto :global(.katex-display) {
+    overflow-x: auto;
+  }
+
+  /* celular: a janela vira um painel abaixo do botão, no fluxo da página (não flutua, não arrasta) */
+  @media (max-width: 640px) {
+    .janela {
+      position: static;
+      width: auto;
+      max-height: 70vh;
+    }
+    .alca {
+      cursor: default;
+      touch-action: auto;
+    }
+    .alca-icone {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+// Termo.astro — uma palavra do texto que abre um cartão do glossário.
+//
+// Uso no MDX (sem import: a página do módulo entrega o componente):
+//   <Termo id="zef">carga nuclear efetiva</Termo>
+// O texto entre as tags é o que aparece na frase; o cartão traz nome, definição curta, fonte, "ver em contexto"
+// (o módulo e a cena onde o conceito é tratado a fundo) e "também aparece em". Tudo vem de src/data/conceitos.json.
+//
+// Se o id não existir no JSON, a construção do site PARA (ver conceito() em conceitos.ts): termo quebrado não é publicado.
+// Quem abre e fecha o cartão é o navegador (atributo `popover`): Esc e clique fora fecham, e o cartão fica por cima de tudo.
+// O script da página (visuais-pagina.ts) só posiciona o cartão junto à palavra e atualiza aria-expanded.
+import { getCollection } from 'astro:content';
+import { conceito, linkDoLugar, proximoId } from './conceitos';
+import { url } from '../../lib/caminhos';
+
+interface Props {
+  /** id do conceito em src/data/conceitos.json (minúsculas e hifens, ex.: "orbital-atomico"). */
+  id: string;
+}
+
+const { id } = Astro.props;
+const c = conceito(id, Astro.url.pathname);
+
+// nomes dos módulos, para os links ("Módulo 1. Estrutura atômica...")
+const modulos = await getCollection('inorganica');
+const nomeDoModulo = (slug: string) => {
+  const m = modulos.find((x) => x.id === slug);
+  if (!m) throw new Error(`Conceito "${c.id}" (src/data/conceitos.json): o módulo "${slug}" não existe em src/content/inorganica/.`);
+  return `Módulo ${m.data.numero}. ${m.data.titulo}`;
+};
+const principal = { nome: nomeDoModulo(c.modulo_principal), href: linkDoLugar({ modulo: c.modulo_principal, cena: c.cena }) };
+const tambem = c.tambem_em.map((l) => ({ nome: nomeDoModulo(l.modulo), href: linkDoLugar(l) }));
+const pid = proximoId(`termo-${c.id}`);
+---
+
+{/* Sem espaços entre as tags: o termo fica colado à pontuação da frase ("núcleo:" e não "núcleo :"). */}
+<span class="termo"><button type="button" class="termo-botao" popovertarget={pid} aria-haspopup="dialog" aria-expanded="false" aria-controls={pid}><slot /></button><span class="termo-cartao" id={pid} popover role="dialog" aria-labelledby={`${pid}-nome`} data-termo-cartao>
+    <span class="termo-nome" id={`${pid}-nome`}>{c.nome}</span>
+    <span class="termo-definicao">{c.definicao}</span>
+    <span class="termo-fonte">Fonte: {c.fonte}</span>
+    <span class="termo-lugar">Ver em contexto: <a href={principal.href}>{principal.nome}</a></span>
+    {
+      tambem.length > 0 && (
+        <span class="termo-lugar">
+          Também aparece em:{' '}
+          {tambem.map((t, i) => (
+            <>
+              {i > 0 && ' · '}
+              <a href={t.href}>{t.nome}</a>
+            </>
+          ))}
+        </span>
+      )
+    }
+    <a class="termo-glossario" href={`${url('/conceitos')}#${c.id}`}>Todos os conceitos</a>
+  </span></span>
+
+<script>
+  import './visuais-pagina';
+</script>
+
+<style>
+  .termo-botao {
+    display: inline;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: underline dashed;
+    text-decoration-color: var(--texto-secundario);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .termo-botao:hover,
+  .termo-botao[aria-expanded='true'] {
+    text-decoration-color: var(--destaque);
+  }
+  .termo-botao:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
+    outline-offset: 2px;
+    border-radius: var(--raio-sm);
+  }
+
+  /* O cartão. Sem o script, ele abre preso ao canto de baixo da tela (ainda legível); com o script, junto à palavra. */
+  .termo-cartao {
+    position: fixed;
+    inset: auto auto var(--espaco-3) var(--espaco-3);
+    margin: 0;
+    width: min(340px, calc(100vw - var(--espaco-4)));
+    max-height: min(60vh, 420px);
+    overflow: auto;
+    padding: var(--espaco-3);
+    color: var(--texto-corpo);
+    background: var(--superficie);
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-sm);
+    box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+    font-family: var(--fonte-texto);
+    font-size: var(--tamanho-rotulo);
+    line-height: var(--linha-rotulo);
+    font-weight: 400;
+    text-align: left;
+    transition-property: none; /* o script posiciona e mede o cartão na hora */
+  }
+  .termo-cartao:popover-open {
+    display: grid;
+    gap: var(--espaco-2);
+  }
+  .termo-nome {
+    font-family: var(--fonte-titulo);
+    font-size: var(--tamanho-h3);
+    line-height: var(--linha-h3);
+    color: var(--texto);
+  }
+  .termo-fonte {
+    font-size: var(--tamanho-legenda);
+    line-height: var(--linha-legenda);
+    color: var(--texto-secundario);
+  }
+  .termo-lugar {
+    font-size: var(--tamanho-legenda);
+    line-height: var(--linha-legenda);
+  }
+  .termo-glossario {
+    justify-self: start;
+    font-size: var(--tamanho-legenda);
+  }
+  .termo-cartao a {
+    color: var(--destaque-texto);
+  }
+</style>

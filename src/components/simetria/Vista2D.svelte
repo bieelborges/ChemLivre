@@ -28,8 +28,14 @@
     realce?: number | null;
     descricao: string;
     pequeno?: boolean;
+    /** caminhos percorridos pelos átomos na última operação (3D): desenhados como setas tracejadas = a OPERAÇÃO */
+    trilhas?: Vec[][];
   }
-  let { atomos, ligacoes, centro, raio, az, inc, elementos = [], fantasmas = [], aoTocar, realce = null, descricao, pequeno = false }: Props = $props();
+  let { atomos, ligacoes, centro, raio, az, inc, elementos = [], fantasmas = [], aoTocar, realce = null, descricao, pequeno = false, trilhas = [] }: Props = $props();
+  // id único da ponta de seta (cada figura na página tem a sua)
+  const uid = $props.id();
+  // cor opcional de cada elemento (σh, σv, σd em cores diferentes nas cenas)
+  const corDe = (e: ElementoDesenho) => (e.cor ? `--cor-el: var(${e.cor})` : '');
 
   const L = 320; // largura do quadro (unidades do SVG)
   const A = 280; // altura
@@ -97,13 +103,27 @@
 </script>
 
 <svg viewBox={`0 0 ${L} ${A}`} class:pequeno role={aoTocar ? "group" : "img"} aria-label={descricao}>
+  {#if trilhas.length}
+    <defs>
+      <marker id={`${uid}-seta`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" class="ponta" />
+      </marker>
+    </defs>
+  {/if}
   <!-- planos (atrás de tudo, translúcidos) -->
   {#each elementos as e}
     {#if e.op.tipo === 'sigma' && e.op.normal}
-      <polygon class="plano" class:destaque={e.destaque} points={plano(e.op.normal)} />
+      <polygon class="plano" class:destaque={e.destaque} class:colorido={!!e.cor} style={corDe(e)} points={plano(e.op.normal)} />
     {/if}
     {#if e.op.tipo === 'Sn' && e.op.eixo}
-      <polygon class="plano sn" class:destaque={e.destaque} points={plano(e.op.eixo)} />
+      <polygon class="plano sn" class:destaque={e.destaque} class:colorido={!!e.cor} style={corDe(e)} points={plano(e.op.eixo)} />
+    {/if}
+  {/each}
+
+  <!-- trilhas: o caminho de cada átomo na operação (o MOVIMENTO, que não existe parado na molécula) -->
+  {#each trilhas as t}
+    {#if t.length > 1}
+      <polyline class="trilha" points={t.map((p) => { const q = projetar(p); return `${q.x},${q.y}`; }).join(' ')} marker-end={`url(#${uid}-seta)`} />
     {/if}
   {/each}
 
@@ -150,15 +170,15 @@
   {#each elementos as e}
     {#if (e.op.tipo === 'Cn' || e.op.tipo === 'Sn') && e.op.eixo}
       {@const ln = eixo(e.op.eixo)}
-      <line class="eixo" class:destaque={e.destaque} x1={ln.a.x} y1={ln.a.y} x2={ln.b.x} y2={ln.b.y} />
-      {#if e.destaque}<text class="nome-el" x={ln.a.x + 4} y={ln.a.y - 4}>{e.nome}</text>{/if}
+      <line class="eixo" class:destaque={e.destaque} class:colorido={!!e.cor} style={corDe(e)} x1={ln.a.x} y1={ln.a.y} x2={ln.b.x} y2={ln.b.y} />
+      {#if e.destaque}<text class="nome-el" class:colorido={!!e.cor} style={corDe(e)} x={ln.a.x + 4} y={ln.a.y - 4}>{e.nome}</text>{/if}
     {:else if e.op.tipo === 'i'}
-      <circle class="centro" class:destaque={e.destaque} cx={c0.x} cy={c0.y} r="4" />
-      {#if e.destaque}<text class="nome-el" x={c0.x + 6} y={c0.y - 6}>i</text>{/if}
+      <circle class="centro" class:destaque={e.destaque} class:colorido={!!e.cor} style={corDe(e)} cx={c0.x} cy={c0.y} r={e.destaque ? 5 : 4} />
+      {#if e.destaque}<text class="nome-el" class:colorido={!!e.cor} style={corDe(e)} x={c0.x + 6} y={c0.y - 6}>i</text>{/if}
     {:else if e.op.tipo === 'sigma' && e.destaque}
       {@const [u] = perpBase(norm(e.op.normal!))}
       {@const q = projDir(esc(u, raio * 1.15))}
-      <text class="nome-el" x={q.x + 4} y={q.y}>{e.nome}</text>
+      <text class="nome-el" class:colorido={!!e.cor} style={corDe(e)} x={q.x + 4} y={q.y}>{e.nome}</text>
     {/if}
   {/each}
 </svg>
@@ -246,6 +266,35 @@
     paint-order: stroke;
     stroke: var(--superficie);
     stroke-width: 3px;
+  }
+  /* elementos com cor própria (σh, σv, σd nas cenas) */
+  .plano.colorido {
+    fill: var(--cor-el);
+    fill-opacity: 0.16;
+    stroke: var(--cor-el);
+  }
+  .plano.colorido.destaque {
+    fill-opacity: 0.32;
+  }
+  .eixo.colorido,
+  .eixo.colorido.destaque {
+    stroke: var(--cor-el);
+  }
+  .centro.colorido {
+    fill: var(--cor-el);
+  }
+  .nome-el.colorido {
+    fill: var(--cor-el);
+  }
+  .trilha {
+    fill: none;
+    stroke: var(--destaque-texto);
+    stroke-width: 1.75;
+    stroke-dasharray: 4 3;
+    opacity: 0.9;
+  }
+  .ponta {
+    fill: var(--destaque-texto);
   }
   .alvo {
     cursor: pointer;

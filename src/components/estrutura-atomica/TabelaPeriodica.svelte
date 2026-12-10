@@ -3,11 +3,14 @@
   // TabelaPeriodica.svelte — a "Tabela periódica viva" (recurso âncora do módulo 1).
   // GENÉRICA: os módulos 8, 14 e 15 a reaproveitam (prop `elementos` destaca um conjunto; `area` troca a cor).
   //
-  // O aluno escolhe a PROPRIEDADE (raio, energia de ionização, afinidade, eletronegatividade, Z_ef) e COMO ver:
-  //  - tamanho: o diâmetro do círculo é proporcional ao raio (só para o raio, que é um comprimento);
-  //  - cor: 6 faixas de cor, da mais clara (menor valor) à mais forte (maior), com legenda;
-  //  - valor: o número escrito em cada casa.
-  // Tocar num elemento abre a FICHA (fixa embaixo no celular) com todas as propriedades e as fontes.
+  // O aluno escolhe a PROPRIEDADE (raio, energia de ionização, afinidade, eletronegatividade, Z_ef) e COMO ver.
+  // Os três jeitos de ver se COMBINAM (ligue quantos quiser, ao mesmo tempo):
+  //  - tamanho: o CARTÃO de cada elemento encolhe ou cresce com o valor (de 20% a 100% da casa), em qualquer propriedade;
+  //  - cor: 6 faixas, da mais fraca (menor valor) à mais forte (maior, a cor da área pura), com legenda;
+  //  - valor: o número escrito no cartão.
+  // Tocar num elemento abre a FICHA num CARTÃO (popover) junto dele, igual ao dos termos do glossário (Termo.astro):
+  // Esc ou clique fora fecham e o foco volta ao elemento. A tabela pode ficar "deformada": o tamanho dos cartões
+  // varia muito de propósito (de 20% a 100% da casa), como na "tabela periódica da abundância relativa".
   //
   // Regras que esta tela segue:
   //  - a química mora em src/lib/estrutura-atomica.ts; aqui só se LÊ (valorDe, celulasDeEscala...);
@@ -17,6 +20,8 @@
   //  - a cor nunca é a única pista: o modo "valor" e a ficha dão o número, e a legenda dá as faixas.
   // ============================================================
   import './escala.css';
+  import CartaoItem from '../visuais/CartaoItem.svelte';
+  import EspectroLegenda from '../visuais/EspectroLegenda.svelte';
   import {
     ELEMENTOS,
     PROPRIEDADES,
@@ -29,7 +34,9 @@
     porSimbolo,
     porZ,
     posicaoNaTabela,
-    tamanhoRelativo,
+    tamanhoDaCasa,
+    TAMANHO_MINIMO_DA_CASA,
+    usaExtensaoSlater,
     valorDe,
     variaveisDaEscala,
     vizinhoNaTabela,
@@ -43,11 +50,12 @@
   import { selecaoAtomica } from '../../lib/estrutura-atomica-selecao.svelte';
 
   type Modo = 'tamanho' | 'cor' | 'valor';
+  const TODOS_OS_MODOS: Modo[] = ['tamanho', 'cor', 'valor'];
   interface Props {
     /** propriedade mostrada ao abrir */
     propriedade?: Propriedade;
-    /** como mostrar ao abrir (padrão: tamanho para o raio, cor para as outras) */
-    modo?: Modo;
+    /** como mostrar ao abrir: um modo ou vários juntos (padrão: tamanho e cor para o raio, cor para as outras) */
+    modo?: Modo | Modo[];
     /** raio mostrado ao abrir: covalente (Cordero 2008) ou de van der Waals */
     raio?: TipoDeRaio;
     /** elementos em destaque (símbolos ou Z); os outros ficam apagados. Sem a prop: todos */
@@ -63,9 +71,14 @@
   // Ids únicos (pode haver mais de uma tabela na página).
   const uid = $props.id();
 
-  const modoPadrao = (p: Propriedade): Modo => (p === 'raio' ? 'tamanho' : 'cor');
+  const modosPadrao = (p: Propriedade): Modo[] => (p === 'raio' ? ['tamanho', 'cor'] : ['cor']);
   let prop = $state<Propriedade>(propriedade);
-  let modoAtual = $state<Modo>(modo ?? modoPadrao(propriedade));
+  // Os modos ligados: uma lista, porque podem estar vários juntos.
+  let modosLigados = $state<Modo[]>(modo === undefined ? modosPadrao(propriedade) : Array.isArray(modo) ? modo : [modo]);
+  const ligado = (m: Modo) => modosLigados.includes(m);
+  function alternarModo(m: Modo) {
+    modosLigados = ligado(m) ? modosLigados.filter((x) => x !== m) : TODOS_OS_MODOS.filter((x) => x === m || modosLigados.includes(x));
+  }
   let tipoRaio = $state<TipoDeRaio>(raio);
 
   // Quais elementos estão em destaque (null = todos).
@@ -75,8 +88,8 @@
   const inicial = elementos?.length ? (typeof elementos[0] === 'number' ? elementos[0] : (porSimbolo(elementos[0])?.Z ?? 1)) : 1;
   let selecionado = $state<number>(inicial); // elemento da ficha
   let focado = $state<number>(inicial); // elemento com o foco do teclado
-  let fichaAberta = $state(false); // no celular, a ficha começa resumida
   let grade: HTMLDivElement | undefined = $state(); // a grade dos elementos (para mover o foco pelo teclado)
+  let cartaoFicha: CartaoItem | undefined = $state(); // o cartão (popover) da ficha
   // Há uma Calculadora de Slater nesta página? O HTML dela já existe antes de ela "acordar" (client:visible),
   // então basta procurar o id. Só então a ficha mostra o botão "Calcular a Z_ef passo a passo".
   let temCalculadora = $state(false);
@@ -89,7 +102,7 @@
   const numeros = $derived(leituras.map((l) => l.valor));
   const celulas = $derived(celulasDeEscala(numeros, 'sequencial'));
   const faixas = $derived(legendaDaEscala(numeros));
-  const tamanhos = $derived(tamanhoRelativo(numeros));
+  const tamanhos = $derived(tamanhoDaCasa(numeros));
   const info = $derived(PROPRIEDADES[prop]);
   const semDado = $derived(leituras.filter((l) => l.valor === null).length);
   const maior = $derived.by(() => {
@@ -99,14 +112,12 @@
     });
     return k >= 0 ? ELEMENTOS[k] : null;
   });
-  const modosPossiveis = $derived<Modo[]>(prop === 'raio' ? ['tamanho', 'cor', 'valor'] : ['cor', 'valor']);
-
   function trocarPropriedade(p: Propriedade) {
-    prop = p;
-    modoAtual = modoPadrao(p); // cada propriedade abre no modo que mais ajuda (o aluno pode trocar)
+    prop = p; // os modos que o aluno ligou continuam: assim ele compara propriedades do mesmo jeito
   }
 
   const ROTULO_MODO: Record<Modo, string> = { tamanho: 'Tamanho', cor: 'Cor', valor: 'Valor' };
+  const descricaoDosModos = $derived(modosLigados.length ? TODOS_OS_MODOS.filter(ligado).map((m) => ROTULO_MODO[m].toLowerCase()).join(' + ') : 'só o símbolo');
   const OPCOES: Propriedade[] = ['raio', 'ei', 'afinidade', 'eletronegatividade', 'zef'];
 
   // ---------- texto de um valor ----------
@@ -141,9 +152,14 @@
       grade?.querySelector<HTMLButtonElement>(`[data-z="${novo}"]`)?.focus();
     }
   }
-  function escolher(Z: number) {
+  // ---------- ficha: o cartão colado ao elemento é o componente compartilhado CartaoItem ----------
+  function escolher(Z: number, alvo: HTMLElement) {
     selecionado = Z;
     focado = Z;
+    cartaoFicha?.abrir(alvo);
+  }
+  function fecharFicha() {
+    cartaoFicha?.fechar();
   }
 
   // ---------- ficha ----------
@@ -162,6 +178,7 @@
   }
   function levarACalculadora() {
     selecaoAtomica.Z = el.Z;
+    fecharFicha();
     const alvo = document.getElementById('calculadora-slater');
     const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     alvo?.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' });
@@ -191,18 +208,19 @@
       <div class="pilulas">
         {#each OPCOES as p}
           <button type="button" class="pilula" aria-pressed={prop === p} onclick={() => trocarPropriedade(p)}>
-            {p === 'raio' ? 'Raio' : p === 'ei' ? 'Energia de ionização' : p === 'afinidade' ? 'Afinidade eletrônica' : p === 'eletronegatividade' ? 'Eletronegatividade' : 'Z_ef (Slater)'}
+            {p === 'raio' ? 'Raio' : p === 'ei' ? 'Energia de ionização' : p === 'afinidade' ? 'Afinidade eletrônica' : p === 'eletronegatividade' ? 'Eletronegatividade' : ''}{#if p === 'zef'}Z<sub>ef</sub> (Slater){/if}
           </button>
         {/each}
       </div>
     </div>
-    <div class="linha-controle" role="group" aria-label="Mostrar como">
+    <div class="linha-controle" role="group" aria-label="Mostrar como (pode ligar vários juntos)">
       <span class="rotulo">Mostrar como</span>
       <div class="pilulas">
-        {#each modosPossiveis as m}
-          <button type="button" class="pilula" aria-pressed={modoAtual === m} onclick={() => (modoAtual = m)}>{ROTULO_MODO[m]}</button>
+        {#each TODOS_OS_MODOS as m}
+          <button type="button" class="pilula" aria-pressed={ligado(m)} onclick={() => alternarModo(m)}>{ROTULO_MODO[m]}</button>
         {/each}
       </div>
+      <span class="legenda dica-modos">Ligue quantos quiser ao mesmo tempo.</span>
     </div>
     {#if prop === 'raio'}
       <div class="linha-controle teste" role="group" aria-label="Teste: escolher a versão do raio">
@@ -216,7 +234,9 @@
   </div>
 
   <!-- avisos da propriedade (convenções declaradas na tela) -->
-  <p class="legenda aviso-prop">
+  <details class="aviso-prop">
+    <summary>Sobre esta propriedade (definição, fonte e convenção)</summary>
+    <p class="legenda">
     {#if prop === 'raio'}
       "Raio atômico" tem várias definições. O <strong>covalente</strong> é metade da distância entre dois átomos iguais ligados;
       o de <strong>van der Waals</strong> é o raio de contato entre átomos que não se ligam, e por isso é maior. O Miessler
@@ -234,11 +254,12 @@
     {:else}
       Energia para tirar o primeiro elétron do átomo neutro, em fase gasosa (CRC Handbook, 84ª ed., p. 10-178 e 10-179).
     {/if}
-  </p>
+    </p>
+  </details>
 
   <!-- ===== a tabela ===== -->
   <div class="rolagem">
-      <div class="grade" bind:this={grade} role="group" aria-label={`Tabela periódica: ${rotuloAtual}, modo ${ROTULO_MODO[modoAtual].toLowerCase()}`}>
+      <div class="grade" class:ampla={ligado('tamanho')} bind:this={grade} role="group" aria-label={`Tabela periódica: ${rotuloAtual}, mostrando ${descricaoDosModos}`}>
         <!-- números dos grupos e dos períodos -->
         {#each Array(18) as _, g}
           <span class="cab" aria-hidden="true" style={`grid-column: ${COLUNA_GRADE(g + 1)}; grid-row: 1`}>{g + 1}</span>
@@ -261,23 +282,28 @@
             class:sem-dado={l.valor === null}
             class:apagado
             class:escolhido={e.Z === selecionado}
-            data-modo={modoAtual}
-            style={`grid-column: ${COLUNA_GRADE(pos.coluna)}; grid-row: ${LINHA_GRADE(pos.linha)};${modoAtual === 'cor' ? ` background: ${c.fundo}; color: ${c.texto};` : ''}`}
+            style={`grid-column: ${COLUNA_GRADE(pos.coluna)}; grid-row: ${LINHA_GRADE(pos.linha)};`}
             tabindex={e.Z === focado ? 0 : -1}
             aria-pressed={e.Z === selecionado}
+            aria-haspopup="dialog"
             aria-label={`${e.nome}, ${e.simbolo}, Z ${e.Z}: ${rotuloAtual} ${textoDaLeitura(i)}`}
-            onclick={() => escolher(e.Z)}
+            onclick={(ev) => escolher(e.Z, ev.currentTarget)}
             onkeydown={(ev) => tecla(ev, e.Z)}
             onfocus={() => (focado = e.Z)}
           >
-            {#if modoAtual === 'tamanho' && t !== null}
-              <span class="bola" style={`--d: ${t}`} aria-hidden="true"></span>
-            {/if}
-            <span class="z" aria-hidden="true">{e.Z}</span>
-            <span class="simbolo" aria-hidden="true">{e.simbolo}</span>
-            {#if modoAtual === 'valor' || (l.valor === null && modoAtual === 'tamanho')}
-              <span class="valor" aria-hidden="true">{l.valor === null ? 's/d' : formatar(l.valor, info.casas)}</span>
-            {/if}
+            <!-- a casa é fixa (a área de toque); o CARTÃO dentro dela é que muda de tamanho e de cor -->
+            <span
+              class="card"
+              class:com-cor={ligado('cor') && l.valor !== null}
+              style={`${ligado('tamanho') && t !== null ? `--d: ${t};` : ''}${ligado('cor') && l.valor !== null ? ` background: ${c.fundo}; color: ${t !== null && ligado('tamanho') && t < 0.55 ? 'var(--texto)' : c.texto};` : ''}`}
+              aria-hidden="true"
+            >
+              {#if !ligado('tamanho')}<span class="z">{e.Z}</span>{/if}
+              <span class="simbolo">{e.simbolo}</span>
+              {#if ligado('valor') || (l.valor === null && ligado('tamanho'))}
+                <span class="valor">{l.valor === null ? 's/d' : formatar(l.valor, info.casas)}</span>
+              {/if}
+            </span>
           </button>
         {/each}
       </div>
@@ -285,83 +311,80 @@
 
   <!-- ===== legenda ===== -->
   <div class="legenda-tabela legenda" aria-label="Legenda">
-    {#if modoAtual === 'cor'}
-      <ul class="faixas">
-        {#each faixas as f}
-          <li><span class="amostra" style={`background: ${f.fundo}`}></span>{formatar(f.de, info.casas)} a {formatar(f.ate, info.casas)}{info.unidade ? ` ${info.unidade}` : ''}</li>
-        {/each}
-        <li><span class="amostra tracejada"></span>sem dado</li>
-      </ul>
-    {:else if modoAtual === 'tamanho'}
+    {#if ligado('cor')}
+      <EspectroLegenda {faixas} casas={info.casas} unidade={info.unidade || (prop === 'eletronegatividade' ? 'Pauling' : '')} />
+    {/if}
+    {#if ligado('tamanho')}
       <p>
-        O diâmetro do círculo é proporcional ao {rotuloDoRaio}{#if maior}; o maior é o do {maior.nome} ({comUnidade(numeros[ELEMENTOS.indexOf(maior)] as number, 0, 'pm')}){/if}.
-        Casa tracejada com "s/d" = sem dado.
+        Tamanho: o cartão do menor valor tem {Math.round(TAMANHO_MINIMO_DA_CASA * 100)}% da largura da casa e o do maior tem a casa inteira
+        {#if maior}(o maior é o {maior.nome}: {comUnidade(numeros[ELEMENTOS.indexOf(maior)] as number, info.casas, info.unidade)}){/if};
+        entre eles a variação é linear. É uma escala de comparação, não o tamanho real: o valor exato está na ficha.
       </p>
-    {:else}
+    {/if}
+    {#if ligado('valor')}
       <p>Valores em {info.unidade || 'unidades da escala'}{prop === 'eletronegatividade' ? ' de Pauling' : ''}; "s/d" = sem dado (nunca zero).</p>
     {/if}
+    {#if modosLigados.length === 0}<p>Ligue Tamanho, Cor ou Valor para ver a propriedade na tabela.</p>{/if}
     {#if semDado > 0}<p>{semDado} {semDado === 1 ? 'elemento' : 'elementos'} sem dado para esta propriedade.</p>{/if}
+    <p>Toque num elemento para abrir a ficha dele.</p>
   </div>
 
-  <!-- ===== ficha do elemento (fixa embaixo no celular) ===== -->
-  <div class="ficha" aria-live="polite">
-    <div class="resumo-ficha">
+  <!-- ===== ficha do elemento: cartão (popover) junto do elemento clicado ===== -->
+  <CartaoItem bind:this={cartaoFicha} rotulo={`Ficha: ${el.nome}`}>
+    <div class="ficha-titulo">
       <span class="simbolo-grande" aria-hidden="true">{el.simbolo}</span>
-      <div class="resumo-texto">
-        <strong>{el.nome}</strong> <span class="mono">Z = {el.Z}</span>
-        <span class="atual">
-          {prop === 'raio' ? rotuloDoRaio[0].toUpperCase() + rotuloDoRaio.slice(1) : info.rotulo}:
-          <span class="mono">{textoDaLeitura(ELEMENTOS.indexOf(el))}</span>
-          {#if leituraSel.valor === null && leituraSel.nota}<span class="legenda"> ({leituraSel.nota})</span>{/if}
-        </span>
-      </div>
-      <button type="button" class="botao botao-secundario alternar-ficha" aria-expanded={fichaAberta} onclick={() => (fichaAberta = !fichaAberta)}>
-        {fichaAberta ? 'Resumir' : 'Ficha completa'}
-      </button>
+      <span><strong>{el.nome}</strong> <span class="mono">Z = {el.Z}</span></span>
     </div>
-
-    <div class="detalhes" class:aberta={fichaAberta}>
+      <p class="atual">
+        {prop === 'raio' ? rotuloDoRaio[0].toUpperCase() + rotuloDoRaio.slice(1) : info.rotulo}:
+        <span class="mono">{textoDaLeitura(ELEMENTOS.indexOf(el))}</span>
+        {#if leituraSel.valor === null && leituraSel.nota}<span class="legenda"> ({leituraSel.nota})</span>{/if}
+      </p>
       <dl>
-        <dt>Configuração</dt>
-        <dd class="mono">{comSobrescritos(el.configuracao)}</dd>
-        <dt>Grupo · período · bloco</dt>
-        <dd>{el.grupo ?? `série dos ${el.serie ?? 'lantanídeos'}`} · {el.periodo} · {el.bloco}</dd>
-        <dt>Massa atômica</dt>
+        <div><dt>Configuração</dt>
+        <dd class="mono">{comSobrescritos(el.configuracao)}</dd></div>
+        <div><dt>Grupo · período · bloco</dt>
+        <dd>{el.grupo ?? `série dos ${el.serie ?? 'lantanídeos'}`} · {el.periodo} · {el.bloco}</dd></div>
+        <div><dt>Massa atômica</dt>
         <dd>
           <span class="mono">{el.massa_atomica === null ? 'sem dado' : `${virgula(el.massa_atomica)} u`}</span>
           {#if el.massa_nota}<span class="legenda"> ({el.massa_nota})</span>{/if}
-        </dd>
+        </dd></div>
         {#each [['Raio covalente', linhaDaFicha(el, 'raio', 'covalente')], ['Raio de van der Waals', linhaDaFicha(el, 'raio', 'vdw')], ['1ª energia de ionização', linhaDaFicha(el, 'ei')], ['Afinidade eletrônica', linhaDaFicha(el, 'afinidade')], ['Eletronegatividade (Pauling)', linhaDaFicha(el, 'eletronegatividade')]] as [nome, linha]}
           {@const ln = linha as ReturnType<typeof linhaDaFicha>}
-          <dt>{nome}</dt>
+          <div><dt>{nome}</dt>
           <dd>
             <span class="mono" class:vazio={ln.vazio}>{ln.texto}</span>
             {#if ln.nota}<span class="legenda"> ({ln.nota})</span>{/if}
             {#if nome === 'Raio de van der Waals' && el.raio_vdw_alternativo_pm}
               <span class="legenda"> · {el.raio_vdw_alternativo_pm.origem}: {el.raio_vdw_alternativo_pm.valor} pm</span>
             {/if}
-          </dd>
+          </dd></div>
         {/each}
-        <dt>Z_ef do {nomeSubnivel(zefSel.alvo)} (Slater)</dt>
+        <div class="larga"><dt>Z<sub>ef</sub> do {nomeSubnivel(zefSel.alvo)} (Slater)</dt>
         <dd>
           <span class="mono">{formatar(zefSel.zef, 2)}</span>
           <span class="legenda">
             · Clementi–Raimondi: {clementiSel === null ? 'sem dado (só até Z = 36)' : formatar(clementiSel, 3)}
           </span>
-        </dd>
+          {#if usaExtensaoSlater(el)}
+            <span class="legenda aviso-extensao">
+              Atenção: para este elemento o cálculo usa uma continuação nossa dos grupos de Slater, (6s, 6p) e seguintes; o livro para em
+              "(5d) e assim por diante" (Miessler, 5ª ed., p. 30).
+            </span>
+          {/if}
+        </dd></div>
       </dl>
       <p class="legenda fonte">Fonte ({rotuloAtual}): {fonteDe(prop, tipoRaio)}</p>
       {#if temCalculadora}
-        <button type="button" class="botao botao-secundario" onclick={levarACalculadora}>Calcular a Z_ef do {el.simbolo} passo a passo</button>
+        <button type="button" class="botao botao-secundario" onclick={levarACalculadora}>Calcular a Z<sub>ef</sub> do {el.simbolo} passo a passo</button>
       {/if}
-    </div>
-
-
-  </div>
+  </CartaoItem>
 </section>
 
 <style>
   .tabela-viva {
+    position: relative; /* base de posicionamento do cartão */
     display: grid;
     grid-template-columns: minmax(0, 1fr); /* a grade larga rola dentro do cartão, sem alargá-lo */
     gap: var(--espaco-3);
@@ -382,6 +405,9 @@
   .linha-controle .rotulo {
     min-width: 9rem;
     color: var(--texto-secundario);
+  }
+  .dica-modos {
+    margin: 0;
   }
   .teste .rotulo {
     color: var(--aviso);
@@ -415,15 +441,16 @@
     max-width: var(--largura-leitura);
   }
 
-  /* O cartão da tabela "sangra" para fora da coluna de texto no computador (até a largura do site),
-     e a grade rola na horizontal quando não cabe (celular). */
+  /* O cartão ocupa só a coluna da figura (a cena já tem a legenda à direita e já sai da coluna de leitura);
+     se a grade não couber, ela rola na horizontal DENTRO do cartão, nunca para fora da tela. */
   .sangria {
-    justify-self: start;
-    width: min(calc(100vw - 2 * var(--espaco-3)), calc(var(--largura-maxima) - 2 * var(--espaco-3)));
-    margin-inline: calc(50% - min(calc(50vw - var(--espaco-3)), calc(var(--largura-maxima) / 2 - var(--espaco-3))));
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
   .rolagem {
     overflow-x: auto;
+    max-width: 100%;
     padding-block: var(--espaco-1);
     -webkit-overflow-scrolling: touch;
   }
@@ -433,6 +460,18 @@
     grid-template-rows: auto repeat(6, auto) var(--espaco-2) auto;
     gap: var(--espaco-1);
     min-width: calc(var(--espaco-4) + 18 * var(--altura-toque) + 18 * var(--espaco-1));
+  }
+  /* telas largas: a coluna da figura é mais estreita (legenda à direita); casas um pouco menores bastam */
+  @media (min-width: 960px) {
+    .grade:not(.ampla) {
+      grid-template-columns: var(--espaco-4) repeat(18, minmax(2.1rem, 1fr));
+      min-width: calc(var(--espaco-4) + 18 * 2.1rem + 18 * var(--espaco-1));
+    }
+  }
+  /* com o Tamanho ligado a tabela fica mais larga (e pode ficar "deformada"): os cartões grandes precisam de espaço */
+  .grade.ampla {
+    grid-template-columns: var(--espaco-4) repeat(18, minmax(3.5rem, 1fr));
+    min-width: calc(var(--espaco-4) + 18 * 3.5rem + 18 * var(--espaco-1));
   }
   .cab {
     align-self: end;
@@ -448,6 +487,7 @@
     padding-right: var(--espaco-1);
     font-family: var(--fonte-texto);
   }
+  /* A casa é fixa (área de toque, sem fundo); o CARTÃO dentro dela muda de tamanho (--d) e de cor. */
   .elemento {
     position: relative;
     display: grid;
@@ -455,20 +495,34 @@
     aspect-ratio: 1;
     min-width: var(--altura-toque);
     padding: 0;
+    border: 0;
+    background: none;
+    color: var(--texto);
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 1px;
+    width: calc(var(--d, 1) * 100%);
+    aspect-ratio: 1;
     border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-sm);
     background: var(--superficie);
     color: var(--texto);
-    font: inherit;
-    cursor: pointer;
-    overflow: hidden;
+    transition: width 0.2s ease; /* o cartão cresce e encolhe ao trocar de propósito */
   }
-  .elemento:hover {
+  /* sem cor ligada, mas com tamanho: o cartão leva a cor suave da área, para o tamanho aparecer */
+  .elemento:hover .card {
     border-color: var(--area);
   }
-  .elemento.escolhido {
+  .elemento.escolhido .card {
     outline: var(--contorno-foco) solid var(--area);
-    outline-offset: calc(-1 * var(--contorno-foco));
+    outline-offset: 1px;
   }
   .elemento:focus-visible {
     outline: var(--contorno-foco) solid var(--destaque);
@@ -476,11 +530,11 @@
     z-index: 1;
   }
   /* sem dado: tracejado e fundo neutro hachurado (nunca a cor do "zero") */
-  .elemento.sem-dado {
+  .elemento.sem-dado .card {
     border-style: dashed;
     border-color: var(--texto-secundario);
-    background: repeating-linear-gradient(135deg, var(--fundo) 0 6px, var(--superficie) 6px 12px) !important;
-    color: var(--texto-secundario) !important;
+    background: repeating-linear-gradient(135deg, var(--fundo) 0 6px, var(--superficie) 6px 12px);
+    color: var(--texto-secundario);
   }
   .elemento.apagado {
     opacity: 0.35;
@@ -494,30 +548,19 @@
     line-height: 1;
   }
   .simbolo {
-    position: relative;
     font-weight: 700;
     font-size: var(--tamanho-rotulo);
     line-height: 1;
   }
-  .elemento[data-modo='valor'] .simbolo,
-  .elemento.sem-dado[data-modo='tamanho'] .simbolo {
-    margin-top: var(--espaco-1);
-  }
   .valor {
-    position: absolute;
-    bottom: 2px;
     font-family: var(--fonte-mono);
     font-size: 0.625rem;
     line-height: 1;
   }
-  /* o círculo do modo "tamanho": diâmetro = raio relativo × largura da casa */
-  .bola {
-    position: absolute;
-    width: calc(var(--d) * 92%);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--area) var(--escala-2), var(--superficie));
-    border: var(--borda-fina) solid var(--area);
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
   }
 
   .legenda-tabela {
@@ -526,20 +569,6 @@
   }
   .legenda-tabela p {
     margin: 0;
-  }
-  .faixas {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espaco-1) var(--espaco-3);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .faixas li {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--espaco-1);
-    font-family: var(--fonte-mono);
   }
   .amostra {
     width: var(--espaco-3);
@@ -553,54 +582,45 @@
     background: repeating-linear-gradient(135deg, var(--fundo) 0 3px, var(--superficie) 3px 6px);
   }
 
-  /* ----- ficha ----- */
-  .ficha {
-    display: grid;
-    gap: var(--espaco-2);
-    padding: var(--espaco-3);
-    border: var(--borda-fina) solid var(--borda);
-    border-radius: var(--raio-sm);
-    background: var(--superficie);
-  }
-  .resumo-ficha {
+  /* ----- ficha: o cartão em si é o CartaoItem; aqui só o conteúdo ----- */
+  .ficha-titulo {
     display: flex;
     align-items: center;
-    gap: var(--espaco-3);
+    gap: var(--espaco-2);
+    color: var(--texto);
   }
   .simbolo-grande {
     display: grid;
     place-items: center;
     flex: none;
-    width: var(--espaco-6);
-    height: var(--espaco-6);
+    width: var(--espaco-5);
+    height: var(--espaco-5);
     border-radius: var(--raio-sm);
     background: var(--area-suave);
     color: var(--area);
     font-family: var(--fonte-titulo);
-    font-size: var(--tamanho-h2);
+    font-size: var(--tamanho-h3);
     font-weight: 600;
   }
-  .resumo-texto {
-    display: grid;
-    flex: 1 1 10rem; /* se não couber ao lado do botão, o botão desce para a linha de baixo */
-  }
-  .resumo-texto strong {
-    color: var(--texto);
-  }
-  .detalhes {
-    display: none;
-  }
-  .detalhes.aberta {
-    display: grid;
-    gap: var(--espaco-2);
-  }
+  /* a ficha em GRADE de pares (nome em cima, valor embaixo): mais colunas, menos altura */
   dl {
     display: grid;
-    grid-template-columns: minmax(8rem, auto) 1fr;
-    gap: var(--espaco-1) var(--espaco-3);
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: var(--espaco-2) var(--espaco-3);
     margin: 0;
     font-size: var(--tamanho-rotulo);
     line-height: var(--linha-rotulo);
+  }
+  dl > div.larga {
+    grid-column: 1 / -1;
+  }
+  .aviso-prop summary {
+    cursor: pointer;
+    color: var(--texto-secundario);
+    font-size: var(--tamanho-legenda);
+  }
+  .aviso-prop p {
+    margin: var(--espaco-1) 0 0;
   }
   dt {
     color: var(--texto-secundario);
@@ -616,48 +636,9 @@
     overflow-wrap: anywhere;
   }
 
-  /* Celular: a ficha fica presa embaixo (acima da barra de navegação) enquanto a tabela está na tela. */
   @media (max-width: 767px) {
-    .ficha {
-      position: sticky;
-      bottom: calc(var(--altura-toque) + var(--espaco-3) + env(safe-area-inset-bottom));
-      z-index: 2;
-      max-height: 45vh;
-      overflow-x: hidden;
-      overflow-y: auto;
-      box-shadow: 0 -4px 16px color-mix(in srgb, var(--texto) 12%, transparent);
-    }
-    dl {
-      grid-template-columns: 1fr;
-    }
-    /* no celular o resumo quebra a linha: o botão desce em vez de sair do cartão */
-    .resumo-ficha {
-      flex-wrap: wrap;
-      gap: var(--espaco-2);
-    }
-    .simbolo-grande {
-      width: var(--espaco-5);
-      height: var(--espaco-5);
-      font-size: var(--tamanho-h3);
-    }
-    .alternar-ficha {
-      margin-left: auto;
-    }
-    dd {
-      margin-bottom: var(--espaco-1);
-    }
     .linha-controle .rotulo {
       min-width: 100%;
-    }
-  }
-  /* Computador: a ficha completa fica sempre aberta, sem o botão de alternar. */
-  @media (min-width: 768px) {
-    .detalhes {
-      display: grid;
-      gap: var(--espaco-2);
-    }
-    .alternar-ficha {
-      display: none;
     }
   }
 </style>
