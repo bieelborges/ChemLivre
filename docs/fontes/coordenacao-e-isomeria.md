@@ -1,7 +1,7 @@
 # Mapa de fontes: módulo 9, Compostos de coordenação e isomeria (`coordenacao-e-isomeria`)
 
 Data: 10/12/2026 · Dados: `src/data/coordenacao.json` (tudo `"revisao": "ia"`).
-Conversões: **Miessler 5ª ed. (pt-BR): página impressa = PDF − 15** (cabeçalho "=== p. 330 (PDF)" = p. 315, conferido). **IUPAC Brief guide (Hartshorn et al., Pure Appl. Chem. 2015, 87, 1039–1049): impressa = 1038 + página do PDF** (PDF p. 4 = 1042). Leitura só no texto indexado, sem abrir PDF; tabelas 9.3 e 9.4 do Miessler têm OCR embaralhado (dentição e átomo doador conferidos pelas estruturas e pelo texto; conferir na imagem).
+Conversões: **Miessler 5ª ed. (pt-BR): página impressa = PDF − 15** (cabeçalho "=== p. 330 (PDF)" = p. 315, conferido). **IUPAC Brief guide (Hartshorn et al., Pure Appl. Chem. 2015, 87, 1039–1049): impressa = 1038 + página do PDF** (PDF p. 4 = 1042). Leitura só no texto indexado, sem abrir PDF; tabelas 9.3 e 9.4 do Miessler têm OCR embaralhado (dentição e átomo doador conferidos na imagem das p. 312–313 pela revisão de 10/12/2026).
 **Red Book completo ausente** do acervo: o que não está no Miessler nem no artigo é `[PENDENTE_FONTE]`.
 
 ## Tópicos por cena
@@ -16,14 +16,14 @@ Conversões: **Miessler 5ª ed. (pt-BR): página impressa = PDF − 15** (cabeç
 | 6 | cis/trans, fac/mer | Miessler p. 314, 316–317; IUPAC p. 1048 | Quadrado plano MA₂B₂ e octaedro MA₄B₂: cis/trans; MA₃B₃: fac/mer. | `isomeria.contagens` |
 | 6, 1 | Contagem de estereoisômeros | Miessler p. 318–320 (Tab. 9.5–9.6, Ex. 9.1–9.2) | Método de Bailar: fixar um par trans, variar os outros dois, depois remover duplicatas e testar o espelho. | 21 contagens |
 | 7 | Quiralidade Δ/Λ | Miessler p. 317, 320–322 | Quiral = sem eixo impróprio Sₙ; hélice de três anéis: anti-horário Λ, horário Δ. | convenção em `convencoes.delta_lambda` |
-| Entenda melhor | Werner | Miessler p. 307–309 (Tab. 9.1) | Blomstrand propôs cadeias de NH₃; Werner, seis ligantes diretos ao Co; o número de íons em solução decidiu. | íons: 4, 3, 2, 0 (conferir na imagem) |
+| Entenda melhor | Werner | Miessler p. 307–309 (Tab. 9.1) | Blomstrand propôs cadeias de NH₃; Werner, seis ligantes diretos ao Co; o número de íons em solução decidiu. | íons: 4, 3, 2, 0 (conferido na imagem, Tab. 9.1, p. 308) |
 
 ## Contagens de isômeros do livro (para o teste do modelo)
 Miessler **Tabela 9.6, p. 319** (estereoisômeros / pares enantioméricos): MA₆ 1/0 · MA₅B 1/0 · **MA₄B₂ 2/0** · **MA₃B₃ 2/0** · MA₄BC 2/0 · MA₃BCD 5/1 · MA₂BCDE 15/6 · **MABCDEF 30/15** (texto p. 318: 15 diastereoisômeros, cada um com enantiômero) · **MA₂B₂C₂ 6/1** (Ex. 9.1, p. 320: 4 aquirais + 1 par) · MA₂B₂CD 8/2 · MA₃B₂C 3/0 · M(AA)(BC)de 10/5 · M(AB)(AB)cd 11/5 · M(AB)(CD)ef 20/10 · M(AB)₃ 4/2 · M(ABA)cde 9/3 · M(ABC)₂ 11/5 · M(ABBA)cd 7/3 · M(ABCBA)d 7/3. **M(AA)(BB)cd = 5 (2 pares + 1 aquiral)**: Ex. 9.2, p. 320. **M(AA)₃ = 2 (Δ e Λ) NÃO está na Tabela 9.6**: vem do texto de p. 320–321 (marcado `derivada` no JSON).
 **Conferência por força bruta** (24 rotações do octaedro, bidentado só em sítios cis, espelho testado): as 19 linhas monodentadas e bidentadas acima + M(AA)₃ + M(AA)(BB)cd batem todas com o livro (as de tri/tetra/pentadentados, ABA, ABC, ABBA, ABCBA, não foram recontadas). **Nenhuma inversão de dígitos do OCR.**
 
 ## Divergências entre fontes (também em `divergencias` do JSON)
-1. **NH₃ como ligante**: livro "amino" com elisão ("tetramino", p. 314); IUPAC 2015 "ammine", sem elisão (p. 1042–1043).
+1. **NH₃ como ligante**: livro "amino" (regra 5, p. 314) e "amina" (Tab. 9.2 cont., p. 312); com prefixo alterna "tetramino" (regras 2, 4, 6, 8) e "tetra-amino" (regra 7, p. 314), "penta-aqua" e "tetraidroxi" (p. 616); IUPAC 2015 "ammine", sem elisão e sem hífen ("tetraaqua", p. 1042–1043). Site: hífen entre vogais iguais (regra 7); h cai depois do prefixo (p. 616).
 2. **Aniônicos**: livro "cloro, bromo, ciano" (-o); IUPAC 2015 "chlorido, bromido" (-ido) (p. 1043).
 3. **Estado de oxidação em sais**: regra 1 do livro (p. 314) escreve "hexacianoferrato de potássio(III)"; o Exercício 9.2c (p. 315) e o IUPAC põem o número junto ao metal.
 4. **Radicais latinos**: livro cita Fe, Ag, Au, Pb, Sn; IUPAC acrescenta Cu (cuprato).
@@ -57,5 +57,7 @@ número de coordenação 330 · ligante/quelato/dentição 312 · esfera de coor
 ## Pendências
 - Red Book: ordem de fórmulas (IUPAC seção 2.7, p. 1046, não lida), ligantes em ponte complexos, organometálicos η: `[PENDENTE_FONTE]`.
 - Ângulos do prisma trigonal e das geometrias NC 7–8: `[PENDENTE_FONTE]` (o livro não os dá).
-- Conferir na imagem: carga do EDTA (p. 312), átomos doadores das Tabelas 9.3–9.4, números de íons de Werner (p. 308) e o exemplo "dicianoaurato" (OCR "dicianourato", p. 315).
+- Conferidos na imagem (revisão de 10/12/2026): carga do EDTA (−4, hexadentado, p. 312), átomos doadores das Tabelas 9.3–9.4, íons de Werner 4/3/2/0 (p. 308). "dicianourato" (p. 315) é erro de impressão do livro, corrigido para "aurato" pela tabela da mesma regra.
+- "cromato": exemplo na p. 463 (Problema 12.3). "niquelato": sem exemplo no livro nem no artigo IUPAC `[PENDENTE_FONTE]`.
+- Os termos lel/ob não estão no livro: o site usa a notação da p. 323 (Δλλλ, Δδδδ).
 - Grupos de ponto das geometrias (Oh, Td, D4h…): geometria idealizada; `simetria.json` só tem SF₆ (Oh) entre os octaedros; nenhum complexo ainda.

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Entre os complexos octaédricos abaixo, qual deve apresentar distorção de Jahn–Teller forte (alongamento nítido de duas ligações trans)?",
+  "alternativas": [
+    {
+      "texto": "Um complexo de \\ce{Cu^2+} ($d^9$, $t_{2g}^6e_g^3$).",
+      "correta": true,
+      "porque": "Os três elétrons em $e_g$ ocupam os dois orbitais de forma desigual (um com par, outro com um só). Como os orbitais $e_g$ apontam para os ligantes, a desigualdade mexe direto nas ligações: o efeito é forte, em geral alongamento em z."
+    },
+    {
+      "texto": "Um complexo de \\ce{Fe^2+} de spin alto ($d^6$, $t_{2g}^4e_g^2$).",
+      "correta": false,
+      "porque": "Erro comum: ver ocupação desigual e concluir que a distorção é forte. Aqui a desigualdade está em $t_{2g}$, orbitais que apontam entre os ligantes; o efeito existe, mas é fraco. O $e_g^2$ é simétrico."
+    },
+    {
+      "texto": "Um complexo de \\ce{Cr^3+} ($d^3$, $t_{2g}^3$).",
+      "correta": false,
+      "porque": "Um elétron em cada orbital $t_{2g}$ e $e_g$ vazio: nenhum conjunto degenerado está ocupado de forma desigual. Não há efeito Jahn–Teller."
+    },
+    {
+      "texto": "Um complexo de \\ce{Ni^2+} ($d^8$, $t_{2g}^6e_g^2$).",
+      "correta": false,
+      "porque": "Tem elétrons em $e_g$, mas um em cada orbital: ocupação igual, sem efeito. Ter elétrons em $e_g$ não basta; é preciso que estejam distribuídos de forma desigual."
+    }
+  ],
+  "dicas": [
+    "O efeito Jahn–Teller aparece quando um conjunto de orbitais degenerados ($t_{2g}$ ou $e_g$) está ocupado de forma desigual.",
+    "Escreva a ocupação de cada orbital em $e_g$ e em $t_{2g}$. Onde há um orbital com mais elétrons que seu par degenerado?",
+    "Desigualdade em $e_g$ (que aponta para os ligantes) dá efeito forte; em $t_{2g}$ (entre os ligantes), efeito fraco."
+  ],
+  "resolucao": "A regra do livro: ocupação desigual de $e_g$ → efeito forte; de $t_{2g}$ → efeito fraco; ocupação igual → sem efeito. No \\ce{Cu^2+} $d^9$, $e_g^3$ é desigual: distorção forte, em geral alongamento de duas ligações trans, como o Miessler cita para o Cu(II). O \\ce{Fe^2+} de spin alto tem a desigualdade em $t_{2g}$ (fraco), o \\ce{Cr^3+} $d^3$ e o \\ce{Ni^2+} $d^8$ têm ocupações simétricas (nenhum). O erro comum é tratar qualquer desigualdade como 'forte', ou achar que basta ter elétrons em $e_g$.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 384–385 (efeito Jahn–Teller, Fig. 10.29 e exemplos)",
+    "dados": "classificação forte/fraco/nenhum por dⁿ e spin, e exemplo do Cu(II): src/data/campo-cristalino.json, jahn_teller (p. 384–385)"
+  },
+  "modulo": "campo-cristalino-e-campo-ligante",
+  "revisao": "ia"
+}

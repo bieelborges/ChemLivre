@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Um complexo octaédrico $d^6$ é de spin baixo ($t_{2g}^6e_g^0$). Ajuste o controle para a energia de estabilização do campo cristalino (EECC), em múltiplos de $\\Delta_o$, sem incluir a energia de emparelhamento.",
+  "min": -3,
+  "max": 3,
+  "passo": 0.2,
+  "unidade": "Δo",
+  "resposta": -2.4,
+  "tolerancia": 0.01,
+  "dicas": [
+    "Pelo baricentro, cada elétron em $t_{2g}$ fica $\\frac{2}{5}\\Delta_o$ abaixo da média, e cada elétron em $e_g$ fica $\\frac{3}{5}\\Delta_o$ acima.",
+    "Conte: quantos elétrons estão em $t_{2g}$ e quantos em $e_g$ no spin baixo $d^6$?",
+    "Some $6 \\times (-\\frac{2}{5}\\Delta_o) + 0 \\times (+\\frac{3}{5}\\Delta_o)$. Estabilização é energia mais baixa: o sinal é negativo."
+  ],
+  "resolucao": "No spin baixo $d^6$, os seis elétrons estão em $t_{2g}$ e nenhum em $e_g$. Cada um contribui com $-\\frac{2}{5}\\Delta_o$: EECC $= 6 \\times (-0{,}4\\,\\Delta_o) = -2{,}4\\,\\Delta_o$ ($-\\frac{12}{5}\\Delta_o$, Tabela 10.7). Erros comuns: (1) usar $+2{,}4\\,\\Delta_o$, esquecendo que estabilizar é baixar a energia; (2) responder $-0{,}4\\,\\Delta_o$, que é a EECC do $d^6$ de spin alto ($t_{2g}^4e_g^2$: $4 \\times (-0{,}4) + 2 \\times 0{,}6$); (3) somar os pares de elétrons dentro da EECC. Os custos de emparelhamento ($P_c$) e de troca ($P_e$) entram à parte, na comparação entre os dois arranjos; a EECC mede só o efeito da separação dos orbitais.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 356 (baricentro, Fig. 10.2) e p. 365–366 (Fig. 10.11 e Tabela 10.7)",
+    "dados": "EECC d⁶: campo forte −12/5 Δo, campo fraco −2/5 Δo (Tabela 10.7, p. 366; src/data/campo-cristalino.json, eecc.tabela, recalculada e conferida)"
+  },
+  "modulo": "campo-cristalino-e-campo-ligante",
+  "revisao": "ia"
+}

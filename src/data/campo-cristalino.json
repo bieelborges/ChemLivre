@@ -1,0 +1,860 @@
+{
+ "_leia": "Dados do módulo 10 (Teoria do campo cristalino e do campo ligante). Fonte única de Δo e P: Miessler 5ª ed. (pt-BR), cap. 10, página IMPRESSA = página do PDF − 15. Lever e Shriver NÃO estão no acervo. Lido só no texto OCR (sem abrir PDF): valores que não puderam ser conferidos por consistência levam conferir_na_imagem: true. Valores em kJ/mol são DERIVADOS (cm⁻¹ ÷ 83,5935, NIST/CODATA). Mapa de fontes: docs/fontes/campo-cristalino-e-campo-ligante.md. Estado de revisão: 'ia'.",
+ "convencoes": {
+  "paginas": "Miessler: página impressa = PDF − 15 (cabeçalho '=== p. 380 (PDF)' traz '365', conferido).",
+  "baricentro": "t2g a −0,4 Δo (−2/5) e eg a +0,6 Δo (+3/5) da energia média; 3 × (−0,4) + 2 × (+0,6) = 0 (p. 356, Fig. 10.2; p. 365–366, Fig. 10.11).",
+  "eecc_e_eecl": "O livro chama de EECC na teoria do campo cristalino (p. 356) e de EECL na do campo ligante (p. 365); os números são os mesmos. O site usa EECC.",
+  "sinal_Pe": "Na Tabela 10.7 Pc (repulsão coulombiana por par) é positiva e Pe (troca, por par de elétrons de mesmo spin no MESMO nível) é negativa; por isso spin baixo vence quando Δo > Pc (d⁴, d⁵) ou Δo > Pc + Pe (d⁶, d⁷) (nota da tabela, p. 366). A contagem de trocas segue o Exemplo 10.1 (p. 364).",
+  "spin": "Δo > P → spin baixo; Δo < P → spin alto (p. 365; o texto em português repete 'spin baixo' na segunda frase, erro de tradução: ver mapa).",
+  "unidade": "Δo e P em cm⁻¹ como no livro; kJ/mol derivados com 1 kJ/mol = 83,5935 cm⁻¹.",
+  "dez_dq": "Referências antigas escrevem 10 Dq no lugar de Δo (p. 356).",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 356, 364–366; NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html)",
+  "revisao": "ia"
+ },
+ "delta_o": {
+  "ions_aquosos": [
+   {
+    "ion": "Ti³⁺",
+    "complexo": "[Ti(H₂O)₆]³⁺",
+    "dn": 1,
+    "delta_o_cm": 18800,
+    "delta_o_kJmol": 224.9,
+    "P_cm": null,
+    "P_kJmol": null,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "V³⁺",
+    "complexo": "[V(H₂O)₆]³⁺",
+    "dn": 2,
+    "delta_o_cm": 18400,
+    "delta_o_kJmol": 220.1,
+    "P_cm": null,
+    "P_kJmol": null,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "V²⁺",
+    "complexo": "[V(H₂O)₆]²⁺",
+    "dn": 3,
+    "delta_o_cm": 12300,
+    "delta_o_kJmol": 147.1,
+    "P_cm": null,
+    "P_kJmol": null,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Cr³⁺",
+    "complexo": "[Cr(H₂O)₆]³⁺",
+    "dn": 3,
+    "delta_o_cm": 17400,
+    "delta_o_kJmol": 208.2,
+    "P_cm": null,
+    "P_kJmol": null,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Cr²⁺",
+    "complexo": "[Cr(H₂O)₆]²⁺",
+    "dn": 4,
+    "delta_o_cm": 9250,
+    "delta_o_kJmol": 110.7,
+    "P_cm": 23500,
+    "P_kJmol": 281.1,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Mn³⁺",
+    "complexo": "[Mn(H₂O)₆]³⁺",
+    "dn": 4,
+    "delta_o_cm": 15800,
+    "delta_o_kJmol": 189.0,
+    "P_cm": 28000,
+    "P_kJmol": 335.0,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Mn²⁺",
+    "complexo": "[Mn(H₂O)₆]²⁺",
+    "dn": 5,
+    "delta_o_cm": 7850,
+    "delta_o_kJmol": 93.9,
+    "P_cm": 25500,
+    "P_kJmol": 305.0,
+    "observacao": "valor estimado (nota b da tabela)",
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Fe³⁺",
+    "complexo": "[Fe(H₂O)₆]³⁺",
+    "dn": 5,
+    "delta_o_cm": 14000,
+    "delta_o_kJmol": 167.5,
+    "P_cm": 30000,
+    "P_kJmol": 358.9,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Fe²⁺",
+    "complexo": "[Fe(H₂O)₆]²⁺",
+    "dn": 6,
+    "delta_o_cm": 9350,
+    "delta_o_kJmol": 111.9,
+    "P_cm": 17600,
+    "P_kJmol": 210.5,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Co³⁺",
+    "complexo": "[Co(H₂O)₆]³⁺",
+    "dn": 6,
+    "delta_o_cm": 16750,
+    "delta_o_kJmol": 200.4,
+    "P_cm": 21000,
+    "P_kJmol": 251.2,
+    "observacao": "único aqua complexo de spin baixo da tabela, embora Δo < P: o livro (p. 365) diz que comparar Δo e P é só aproximado",
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Co²⁺",
+    "complexo": "[Co(H₂O)₆]²⁺",
+    "dn": 7,
+    "delta_o_cm": 8400,
+    "delta_o_kJmol": 100.5,
+    "P_cm": 22500,
+    "P_kJmol": 269.2,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Ni³⁺",
+    "complexo": "[Ni(H₂O)₆]³⁺",
+    "dn": 7,
+    "delta_o_cm": null,
+    "delta_o_kJmol": null,
+    "P_cm": 27000,
+    "P_kJmol": 323.0,
+    "observacao": "a tabela só traz P",
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Ni²⁺",
+    "complexo": "[Ni(H₂O)₆]²⁺",
+    "dn": 8,
+    "delta_o_cm": 8600,
+    "delta_o_kJmol": 102.9,
+    "P_cm": null,
+    "P_kJmol": null,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Cu²⁺",
+    "complexo": "[Cu(H₂O)₆]²⁺",
+    "dn": 9,
+    "delta_o_cm": 7850,
+    "delta_o_kJmol": 93.9,
+    "P_cm": null,
+    "P_kJmol": null,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "ion": "Zn²⁺",
+    "complexo": "[Zn(H₂O)₆]²⁺",
+    "dn": 10,
+    "delta_o_cm": 0,
+    "delta_o_kJmol": 0.0,
+    "P_cm": null,
+    "P_kJmol": null,
+    "conferir_na_imagem": true,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 (Tabela 10.6; dados de Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949; McClure 1965)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   }
+  ],
+  "complexos": [
+   {
+    "metal": "Cr³⁺",
+    "ligante": "CN⁻",
+    "complexo": "[Cr(CN)₆]³⁻",
+    "e_sigma_cm": 7530,
+    "e_pi_cm": -930,
+    "delta_o_cm": 26310,
+    "delta_o_kJmol": 314.7,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Cr³⁺",
+    "ligante": "en",
+    "complexo": "[Cr(en)₃]³⁺",
+    "e_sigma_cm": 7260,
+    "e_pi_cm": null,
+    "delta_o_cm": 21780,
+    "delta_o_kJmol": 260.5,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Cr³⁺",
+    "ligante": "NH₃",
+    "complexo": "[Cr(NH₃)₆]³⁺",
+    "e_sigma_cm": 7180,
+    "e_pi_cm": null,
+    "delta_o_cm": 21540,
+    "delta_o_kJmol": 257.7,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Cr³⁺",
+    "ligante": "H₂O",
+    "complexo": "[Cr(H₂O)₆]³⁺",
+    "e_sigma_cm": 7550,
+    "e_pi_cm": 1850,
+    "delta_o_cm": 15250,
+    "delta_o_kJmol": 182.4,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Cr³⁺",
+    "ligante": "F⁻",
+    "complexo": "[CrF₆]³⁻",
+    "e_sigma_cm": 8200,
+    "e_pi_cm": 2000,
+    "delta_o_cm": 16600,
+    "delta_o_kJmol": 198.6,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Cr³⁺",
+    "ligante": "Cl⁻",
+    "complexo": "[CrCl₆]³⁻",
+    "e_sigma_cm": 5700,
+    "e_pi_cm": 980,
+    "delta_o_cm": 13180,
+    "delta_o_kJmol": 157.7,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Cr³⁺",
+    "ligante": "Br⁻",
+    "complexo": "[CrBr₆]³⁻",
+    "e_sigma_cm": 5380,
+    "e_pi_cm": 950,
+    "delta_o_cm": 12340,
+    "delta_o_kJmol": 147.6,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Cr³⁺",
+    "ligante": "I⁻",
+    "complexo": "[CrI₆]³⁻",
+    "e_sigma_cm": 4100,
+    "e_pi_cm": 670,
+    "delta_o_cm": 9620,
+    "delta_o_kJmol": 115.1,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Ni²⁺",
+    "ligante": "en",
+    "complexo": "[Ni(en)₃]²⁺",
+    "e_sigma_cm": 4000,
+    "e_pi_cm": null,
+    "delta_o_cm": 12000,
+    "delta_o_kJmol": 143.6,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   },
+   {
+    "metal": "Ni²⁺",
+    "ligante": "NH₃",
+    "complexo": "[Ni(NH₃)₆]²⁺",
+    "e_sigma_cm": 3600,
+    "e_pi_cm": null,
+    "delta_o_cm": 10800,
+    "delta_o_kJmol": 129.2,
+    "conferencia": "Δo = 3eσ − 4eπ recalculado a partir de eσ e eπ: bate com a coluna do livro",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 382 (Tabela 10.12; dados de Figgis e Hitchman, Ligand Field Theory and Its Applications, Wiley-VCH, 2000, p. 71)",
+    "fonte_kJmol": "derivado: cm⁻¹ ÷ 83,5935 (NIST/CODATA, fatores de conversão de energia: 1 kJ/mol = 83,5935 cm⁻¹ (https://physics.nist.gov/cuu/Constants/energy.html))",
+    "revisao": "ia"
+   }
+  ],
+  "observacao": "Os Δo de [Cr(H₂O)₆]³⁺ na Tab. 10.6 (17 400 cm⁻¹, termodinâmico/espectral de Johnson e Nelson) e na Tab. 10.12 (15 250 cm⁻¹, modelo de sobreposição angular, Figgis e Hitchman) DIVERGEM: são fontes e métodos diferentes; o livro traz os dois. Para o slider, usar a Tab. 10.6 nos aqua íons e a Tab. 10.12 para comparar ligantes no mesmo metal (Cr³⁺).",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 365 e 382",
+  "revisao": "ia"
+ },
+ "eecc": {
+  "tabela": [
+   {
+    "dn": 1,
+    "campo_fraco": {
+     "t2g": 1,
+     "eg": 0,
+     "eecc_delta_o": -0.4,
+     "eecc_texto": "-2/5 Δo",
+     "pares_Pc": 0,
+     "trocas_Pe": 0,
+     "desemparelhados": 1
+    },
+    "campo_forte": {
+     "t2g": 1,
+     "eg": 0,
+     "eecc_delta_o": -0.4,
+     "eecc_texto": "-2/5 Δo",
+     "pares_Pc": 0,
+     "trocas_Pe": 0,
+     "desemparelhados": 1
+    },
+    "forte_menos_fraco": "0",
+    "dois_estados_possiveis": false
+   },
+   {
+    "dn": 2,
+    "campo_fraco": {
+     "t2g": 2,
+     "eg": 0,
+     "eecc_delta_o": -0.8,
+     "eecc_texto": "-4/5 Δo",
+     "pares_Pc": 0,
+     "trocas_Pe": 1,
+     "desemparelhados": 2
+    },
+    "campo_forte": {
+     "t2g": 2,
+     "eg": 0,
+     "eecc_delta_o": -0.8,
+     "eecc_texto": "-4/5 Δo",
+     "pares_Pc": 0,
+     "trocas_Pe": 1,
+     "desemparelhados": 2
+    },
+    "forte_menos_fraco": "0",
+    "dois_estados_possiveis": false
+   },
+   {
+    "dn": 3,
+    "campo_fraco": {
+     "t2g": 3,
+     "eg": 0,
+     "eecc_delta_o": -1.2,
+     "eecc_texto": "-6/5 Δo",
+     "pares_Pc": 0,
+     "trocas_Pe": 3,
+     "desemparelhados": 3
+    },
+    "campo_forte": {
+     "t2g": 3,
+     "eg": 0,
+     "eecc_delta_o": -1.2,
+     "eecc_texto": "-6/5 Δo",
+     "pares_Pc": 0,
+     "trocas_Pe": 3,
+     "desemparelhados": 3
+    },
+    "forte_menos_fraco": "0",
+    "dois_estados_possiveis": false
+   },
+   {
+    "dn": 4,
+    "campo_fraco": {
+     "t2g": 3,
+     "eg": 1,
+     "eecc_delta_o": -0.6,
+     "eecc_texto": "-3/5 Δo",
+     "pares_Pc": 0,
+     "trocas_Pe": 3,
+     "desemparelhados": 4
+    },
+    "campo_forte": {
+     "t2g": 4,
+     "eg": 0,
+     "eecc_delta_o": -1.6,
+     "eecc_texto": "-8/5 Δo",
+     "pares_Pc": 1,
+     "trocas_Pe": 3,
+     "desemparelhados": 2
+    },
+    "forte_menos_fraco": "−Δo + Pc",
+    "dois_estados_possiveis": true
+   },
+   {
+    "dn": 5,
+    "campo_fraco": {
+     "t2g": 3,
+     "eg": 2,
+     "eecc_delta_o": 0.0,
+     "eecc_texto": "0",
+     "pares_Pc": 0,
+     "trocas_Pe": 4,
+     "desemparelhados": 5
+    },
+    "campo_forte": {
+     "t2g": 5,
+     "eg": 0,
+     "eecc_delta_o": -2.0,
+     "eecc_texto": "-10/5 Δo",
+     "pares_Pc": 2,
+     "trocas_Pe": 4,
+     "desemparelhados": 1
+    },
+    "forte_menos_fraco": "−2Δo + 2Pc",
+    "dois_estados_possiveis": true
+   },
+   {
+    "dn": 6,
+    "campo_fraco": {
+     "t2g": 4,
+     "eg": 2,
+     "eecc_delta_o": -0.4,
+     "eecc_texto": "-2/5 Δo",
+     "pares_Pc": 1,
+     "trocas_Pe": 4,
+     "desemparelhados": 4
+    },
+    "campo_forte": {
+     "t2g": 6,
+     "eg": 0,
+     "eecc_delta_o": -2.4,
+     "eecc_texto": "-12/5 Δo",
+     "pares_Pc": 3,
+     "trocas_Pe": 6,
+     "desemparelhados": 0
+    },
+    "forte_menos_fraco": "−2Δo + 2Pc + 2Pe",
+    "dois_estados_possiveis": true
+   },
+   {
+    "dn": 7,
+    "campo_fraco": {
+     "t2g": 5,
+     "eg": 2,
+     "eecc_delta_o": -0.8,
+     "eecc_texto": "-4/5 Δo",
+     "pares_Pc": 2,
+     "trocas_Pe": 5,
+     "desemparelhados": 3
+    },
+    "campo_forte": {
+     "t2g": 6,
+     "eg": 1,
+     "eecc_delta_o": -1.8,
+     "eecc_texto": "-9/5 Δo",
+     "pares_Pc": 3,
+     "trocas_Pe": 6,
+     "desemparelhados": 1
+    },
+    "forte_menos_fraco": "−Δo + Pc + Pe",
+    "dois_estados_possiveis": true
+   },
+   {
+    "dn": 8,
+    "campo_fraco": {
+     "t2g": 6,
+     "eg": 2,
+     "eecc_delta_o": -1.2,
+     "eecc_texto": "-6/5 Δo",
+     "pares_Pc": 3,
+     "trocas_Pe": 7,
+     "desemparelhados": 2
+    },
+    "campo_forte": {
+     "t2g": 6,
+     "eg": 2,
+     "eecc_delta_o": -1.2,
+     "eecc_texto": "-6/5 Δo",
+     "pares_Pc": 3,
+     "trocas_Pe": 7,
+     "desemparelhados": 2
+    },
+    "forte_menos_fraco": "0",
+    "dois_estados_possiveis": false
+   },
+   {
+    "dn": 9,
+    "campo_fraco": {
+     "t2g": 6,
+     "eg": 3,
+     "eecc_delta_o": -0.6,
+     "eecc_texto": "-3/5 Δo",
+     "pares_Pc": 4,
+     "trocas_Pe": 7,
+     "desemparelhados": 1
+    },
+    "campo_forte": {
+     "t2g": 6,
+     "eg": 3,
+     "eecc_delta_o": -0.6,
+     "eecc_texto": "-3/5 Δo",
+     "pares_Pc": 4,
+     "trocas_Pe": 7,
+     "desemparelhados": 1
+    },
+    "forte_menos_fraco": "0",
+    "dois_estados_possiveis": false
+   },
+   {
+    "dn": 10,
+    "campo_fraco": {
+     "t2g": 6,
+     "eg": 4,
+     "eecc_delta_o": 0.0,
+     "eecc_texto": "0",
+     "pares_Pc": 5,
+     "trocas_Pe": 8,
+     "desemparelhados": 0
+    },
+    "campo_forte": {
+     "t2g": 6,
+     "eg": 4,
+     "eecc_delta_o": 0.0,
+     "eecc_texto": "0",
+     "pares_Pc": 5,
+     "trocas_Pe": 8,
+     "desemparelhados": 0
+    },
+    "forte_menos_fraco": "0",
+    "dois_estados_possiveis": false
+   }
+  ],
+  "conferencia": "Todas as linhas (EECC, pares e trocas) foram recalculadas pela regra −2/5 e +3/5 e pela contagem do Exemplo 10.1: batem com o livro.",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 366 (Tabela 10.7, 'Energias de estabilização de campo de ligante'); regra −0,4/+0,6 Δo na p. 356 (Fig. 10.2) e p. 365–366",
+  "revisao": "ia"
+ },
+ "serie_espectroquimica": {
+  "ordem": [
+   {
+    "ligante": "CO",
+    "tipo": "π-receptor",
+    "empate_com": "CN⁻"
+   },
+   {
+    "ligante": "CN⁻",
+    "tipo": "π-receptor",
+    "empate_com": "CO"
+   },
+   {
+    "ligante": "phen (1,10-fenantrolina)",
+    "tipo": "π-receptor"
+   },
+   {
+    "ligante": "NO₂⁻",
+    "tipo": "π-receptor"
+   },
+   {
+    "ligante": "en (etilenodiamina)",
+    "tipo": "σ-doador"
+   },
+   {
+    "ligante": "NH₃",
+    "tipo": "σ-doador"
+   },
+   {
+    "ligante": "NCS⁻",
+    "tipo": "π-receptor",
+    "observacao": "o livro o põe na lista de π-receptores (p. 380), mas na série combinada fica abaixo de en e NH₃"
+   },
+   {
+    "ligante": "H₂O",
+    "tipo": "π-doador"
+   },
+   {
+    "ligante": "F⁻",
+    "tipo": "π-doador"
+   },
+   {
+    "ligante": "RCO₂⁻",
+    "tipo": "π-doador"
+   },
+   {
+    "ligante": "OH⁻",
+    "tipo": "π-doador",
+    "observacao": "abaixo da H₂O porque doa π com mais força (p. 380)"
+   },
+   {
+    "ligante": "Cl⁻",
+    "tipo": "π-doador"
+   },
+   {
+    "ligante": "Br⁻",
+    "tipo": "π-doador"
+   },
+   {
+    "ligante": "I⁻",
+    "tipo": "π-doador"
+   }
+  ],
+  "sentido": "do maior Δo (campo forte, spin baixo, π-receptores) ao menor Δo (campo fraco, spin alto, π-doadores)",
+  "sublistas": {
+   "sigma": "en > NH₃ (p. 379, mesma ordem da basicidade)",
+   "haletos": "F⁻ > Cl⁻ > Br⁻ > I⁻ (p. 380)",
+   "pi_doadores": "H₂O > F⁻ > RCO₂⁻ > OH⁻ > Cl⁻ > Br⁻ > I⁻ (p. 380)",
+   "pi_receptores": "CO, CN⁻ > phen > NO₂⁻ > NCS⁻ (p. 380)"
+  },
+  "historia": "Atribuída a Tsuchida (Bull. Chem. Soc. Jpn. 1938, 13, 388), a partir de espectros de complexos de Co(III) (p. 380, nota XX).",
+  "ressalva": "Trabalhos recentes (Gray, Scheidt) sugerem CN⁻ mais fraco que CO em duas classes de compostos (p. 384); a série magnetoquímica de Reed ordena ligantes mais fracos que o iodeto (p. 383–384).",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 379–380 e 384",
+  "revisao": "ia"
+ },
+ "momentos": {
+  "itens": [
+   {
+    "ion": "V⁴⁺",
+    "n_desemparelhados": 1,
+    "S": 0.5,
+    "L": 2,
+    "mu_spin_only": 1.73,
+    "mu_S_mais_L": 3.0,
+    "mu_observado": "1,7–1,8",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Cu²⁺",
+    "n_desemparelhados": 1,
+    "S": 0.5,
+    "L": 2,
+    "mu_spin_only": 1.73,
+    "mu_S_mais_L": 3.0,
+    "mu_observado": "1,7–2,2",
+    "unidade": "μB"
+   },
+   {
+    "ion": "V³⁺",
+    "n_desemparelhados": 2,
+    "S": 1,
+    "L": 3,
+    "mu_spin_only": 2.83,
+    "mu_S_mais_L": 4.47,
+    "mu_observado": "2,6–2,8",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Ni²⁺",
+    "n_desemparelhados": 2,
+    "S": 1,
+    "L": 3,
+    "mu_spin_only": 2.83,
+    "mu_S_mais_L": 4.47,
+    "mu_observado": "2,8–4,0",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Cr³⁺",
+    "n_desemparelhados": 3,
+    "S": 1.5,
+    "L": 3,
+    "mu_spin_only": 3.87,
+    "mu_S_mais_L": 5.2,
+    "mu_observado": "~3,8",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Co²⁺",
+    "n_desemparelhados": 3,
+    "S": 1.5,
+    "L": 3,
+    "mu_spin_only": 3.87,
+    "mu_S_mais_L": 5.2,
+    "mu_observado": "4,1–5,2",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Fe²⁺",
+    "n_desemparelhados": 4,
+    "S": 2,
+    "L": 2,
+    "mu_spin_only": 4.9,
+    "mu_S_mais_L": 5.48,
+    "mu_observado": "5,1–5,5",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Co³⁺",
+    "n_desemparelhados": 4,
+    "S": 2,
+    "L": 2,
+    "mu_spin_only": 4.9,
+    "mu_S_mais_L": 5.48,
+    "mu_observado": "~5,4",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Mn²⁺",
+    "n_desemparelhados": 5,
+    "S": 2.5,
+    "L": 0,
+    "mu_spin_only": 5.92,
+    "mu_S_mais_L": 5.92,
+    "mu_observado": "~5,9",
+    "unidade": "μB"
+   },
+   {
+    "ion": "Fe³⁺",
+    "n_desemparelhados": 5,
+    "S": 2.5,
+    "L": 0,
+    "mu_spin_only": 5.92,
+    "mu_S_mais_L": 5.92,
+    "mu_observado": "~5,9",
+    "unidade": "μB"
+   }
+  ],
+  "formula": "μ(spin-only) = √(n(n+2)) μB; μ(S+L) = √(4S(S+1) + L(L+1)) μB (p. 352)",
+  "conferencia": "Todas as colunas μS e μS+L foram recalculadas a partir de n, S e L: batem com a tabela.",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 353 (Tabela 10.3; dados de Cotton e Wilkinson, Advanced Inorganic Chemistry, 4ª ed., 1980, p. 627–628)",
+  "revisao": "ia"
+ },
+ "jahn_teller": {
+  "regra": "Ocupação desigual de eg → efeito forte; de t2g → efeito fraco; nenhuma desigualdade → sem efeito (p. 384).",
+  "spin_alto": {
+   "1": "fraco",
+   "2": "fraco",
+   "3": "nenhum",
+   "4": "forte",
+   "5": "nenhum",
+   "6": "fraco",
+   "7": "fraco",
+   "8": "nenhum",
+   "9": "forte",
+   "10": "nenhum"
+  },
+  "spin_baixo": {
+   "1": "fraco",
+   "2": "fraco",
+   "3": "nenhum",
+   "4": "fraco",
+   "5": "fraco",
+   "6": "nenhum",
+   "7": "forte",
+   "8": "nenhum",
+   "9": "forte",
+   "10": "nenhum"
+  },
+  "conferencia": "O OCR perde as lacunas da tabela; a posição de cada F/f foi reconstruída pela regra do próprio livro (eg ou t2g desigual) e bate com a sequência lida (alto: f f F f f F; baixo: f f f f F F).",
+  "distorcao": "Em geral alongamento ao longo de z (com leve encurtamento das outras quatro ligações); compressão também é possível. Os eg se separam mais que os t2g (Fig. 10.29, p. 384): alongamento baixa dz² e sobe dx²−y² (±½δ₁); dxz/dyz descem ⅓δ₂ e dxy sobe ⅔δ₂ (o livro avisa que as diferenças estão exageradas).",
+  "exemplos": [
+   {
+    "caso": "Cr(II) spin alto, d⁴",
+    "efeito": "significativo",
+    "pagina": 385
+   },
+   {
+    "caso": "Mn(III) spin alto, d⁴",
+    "efeito": "significativo; exceção: [Mn(H₂O)₆]³⁺ não distorcido em CsMn(SO₄)₂·12H₂O",
+    "pagina": 385
+   },
+   {
+    "caso": "Cu(II), d⁹",
+    "efeito": "significativo; em geral alongamento de duas ligações trans",
+    "pagina": 385
+   },
+   {
+    "caso": "Ni(III), d⁷ e Co(II), d⁷ spin baixo",
+    "efeito": "significativo",
+    "pagina": 385
+   }
+  ],
+  "cobre_amonia": {
+   "descricao": "Constantes de formação sucessivas de [Cu(NH₃)ₙ(H₂O)₆₋ₙ]²⁺: a 5ª e a 6ª NH₃ entram com dificuldade (Jahn–Teller).",
+   "K": {
+    "K1": 20000,
+    "K2": 4000,
+    "K3": 1000,
+    "K4": 200,
+    "K5": 0.3,
+    "K6": "muito pequeno"
+   },
+   "conferir_na_imagem": true
+  },
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 384–385",
+  "revisao": "ia"
+ },
+ "geometrias": {
+  "octaedrica": {
+   "desdobramento": "Δo = 3eσ (só σ); Δo = 3eσ − 4eπ com π-doadores",
+   "t2g": "0",
+   "eg": "3eσ cada (dz² e dx²−y²)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 375–376 (Fig. 10.21) e 378 (Fig. 10.25)"
+  },
+  "tetraedrica": {
+   "desdobramento": "Δt ≈ 4/9 Δo com os mesmos ligantes; ordem invertida (e embaixo, t2 em cima)",
+   "fator": 0.444,
+   "fator_texto": "4/9",
+   "conferencia": "No modelo de sobreposição angular (só σ) os t2 sobem 4/3 eσ e os e ficam em 0: (4/3)/3 = 4/9, consistente.",
+   "observacao": "Como Δt é pequeno, complexos tetraédricos de spin baixo são raros (primeiro da 1ª série relatado em 1986, Co(1-norbornil)₄, p. 381).",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 372 (Fig. 10.18) e 381"
+  },
+  "quadrado_plana": {
+   "desdobramento": "Só σ, pelos parâmetros de sobreposição angular das posições equatoriais: dx²−y² = 4 × 3/4 = 3eσ; dz² = 4 × 1/4 = 1eσ; dxy, dxz, dyz = 0",
+   "derivado": true,
+   "conferir_na_imagem": true,
+   "observacao": "Valores por ligante (3/4 e 1/4 eσ nas posições 2–5) lidos no texto da p. 375; a linha 'quadrado planar' da Tab. 10.10 tem OCR embaralhado. O livro trata o quadrado plano por OM em 10.3.4 (p. 368–371, [Ni(CN)₄]²⁻) sem fator numérico em Δo.",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 375 (Tabela 10.10 e texto)"
+  },
+  "revisao": "ia"
+ }
+}

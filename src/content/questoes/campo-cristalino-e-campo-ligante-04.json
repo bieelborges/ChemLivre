@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Pelo modelo do campo ligante, onde o \\ce{OH-} fica na série espectroquímica em relação à \\ce{H2O}, e por quê?",
+  "alternativas": [
+    {
+      "texto": "Abaixo da \\ce{H2O} (Δo menor): o \\ce{OH-} é π-doador mais forte, sobe os orbitais $t_{2g}$ e encolhe $\\Delta_o$.",
+      "correta": true,
+      "porque": "Um π-doador cede densidade eletrônica para orbitais de simetria $t_{2g}$ do metal. A interação empurra os $t_{2g}$ para cima, mais perto de $e_g^*$, e $\\Delta_o$ diminui. O \\ce{OH-}, com mais pares livres disponíveis e carga negativa, doa π mais que a água."
+    },
+    {
+      "texto": "Acima da \\ce{H2O} (Δo maior): a carga negativa do \\ce{OH-} repele mais os elétrons d e aumenta a separação.",
+      "correta": false,
+      "porque": "Erro comum de quem usa só o modelo eletrostático (pontual). Se a carga mandasse, os haletos estariam no topo da série, e eles estão na base. O que pesa é a interação π, que o campo cristalino puro não enxerga."
+    },
+    {
+      "texto": "Acima da \\ce{H2O}: o \\ce{OH-} é π-receptor e retira densidade dos orbitais $t_{2g}$.",
+      "correta": false,
+      "porque": "π-receptores (CO, CN⁻, phen) têm orbitais vazios de simetria π, como os π* do CO, que abaixam $t_{2g}$ e aumentam $\\Delta_o$. O \\ce{OH-} não tem orbital vazio de baixa energia: ele só doa."
+    },
+    {
+      "texto": "Junto com a \\ce{H2O}: os dois doam pelo oxigênio, então produzem o mesmo $\\Delta_o$.",
+      "correta": false,
+      "porque": "O átomo doador igual não garante o mesmo $\\Delta_o$. A força da doação σ e, sobretudo, da doação π muda de um ligante para outro; o livro põe o \\ce{OH-} abaixo da água."
+    }
+  ],
+  "dicas": [
+    "Lembre os três tipos de ligante: só σ-doador, π-doador e π-receptor. Qual deles o \\ce{OH-} é?",
+    "Um π-doador interage com os orbitais $t_{2g}$ do metal. Essa interação sobe ou desce $t_{2g}$? O que acontece com a distância até $e_g^*$?",
+    "Compare com a água: quem doa π com mais força encolhe mais o $\\Delta_o$ e fica mais abaixo na série."
+  ],
+  "resolucao": "No campo ligante, $e_g^*$ vem da interação σ e $t_{2g}$ é afetado só pelas interações π. Ligantes π-doadores (H₂O, F⁻, OH⁻, Cl⁻, Br⁻, I⁻) têm pares cheios que se combinam com $t_{2g}$; os orbitais do metal ficam antiligantes e sobem, e $\\Delta_o$ diminui. Quanto mais forte a doação π, menor $\\Delta_o$: por isso a sublista dos π-doadores é H₂O > F⁻ > RCO₂⁻ > OH⁻ > Cl⁻ > Br⁻ > I⁻, com OH⁻ abaixo da água. O erro comum é o raciocínio eletrostático (ânion = campo mais forte), que a própria série desmente: os haletos, aniônicos, ficam na base, e o CO, neutro, no topo.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 362–363 (π-doadores e π-receptores, Fig. 10.10), p. 377–378 e p. 379–380 (série espectroquímica)",
+    "dados": "ordem e tipo de cada ligante (OH⁻ abaixo da H₂O por doar π com mais força): src/data/campo-cristalino.json, serie_espectroquimica (p. 379–380)"
+  },
+  "modulo": "campo-cristalino-e-campo-ligante",
+  "revisao": "ia"
+}

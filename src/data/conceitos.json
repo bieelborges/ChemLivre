@@ -827,6 +827,9 @@
         {
           "modulo": "blocos-s-e-p",
           "cena": "diborano"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
         }
       ],
       "cena": "lewis"
@@ -962,6 +965,9 @@
         {
           "modulo": "coordenacao-e-isomeria",
           "cena": "geometrias"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
         }
       ],
       "cena": "estruturas"
@@ -1246,6 +1252,9 @@
         },
         {
           "modulo": "equilibrio-em-complexos"
+        },
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
         }
       ],
       "cena": "nomes"
@@ -1331,7 +1340,7 @@
     {
       "id": "delta-lambda",
       "nome": "Δ e Λ",
-      "definicao": "Rótulos dos dois enantiômeros de um complexo com três anéis quelatos: pela convenção do livro, o giro anti-horário é Λ (lambda) e o horário é Δ (delta).",
+      "definicao": "Rótulos da hélice de dois anéis quelatos não adjacentes nem coplanares, como em [Co(en)₃]³⁺: olhando pelo eixo, se o anel da frente gira no sentido horário até o de trás, é Δ (delta); no anti-horário, Λ (lambda).",
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 321",
       "revisao": "ia",
       "modulo_principal": "coordenacao-e-isomeria",
@@ -1377,6 +1386,188 @@
       "modulo_principal": "coordenacao-e-isomeria",
       "tambem_em": [],
       "cena": "estrutural"
+    },
+    {
+      "id": "campo-cristalino",
+      "nome": "Teoria do campo cristalino",
+      "definicao": "Modelo eletrostático em que os ligantes são cargas negativas que repelem os elétrons d do metal. Explica a separação dos orbitais d, mas ignora a covalência e não explica a ligação metal–ligante.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 356",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        }
+      ],
+      "cena": "baricentro"
+    },
+    {
+      "id": "campo-ligante",
+      "nome": "Teoria do campo ligante",
+      "definicao": "Descrição dos complexos por orbitais moleculares: orbitais do metal e orbitais de grupo dos ligantes se combinam por simetria. Inclui ligações σ e π e explica por que cada ligante dá um Δo diferente.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 357–363",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ],
+      "cena": "campo-ligante"
+    },
+    {
+      "id": "delta-o",
+      "nome": "Δo (desdobramento octaédrico)",
+      "definicao": "Diferença de energia entre os níveis eg e t2g de um complexo octaédrico; livros antigos escrevem 10 Dq. Depende do metal, do estado de oxidação e do ligante; costuma ser dado em cm⁻¹.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 356 e 365 (Tabela 10.6)",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        }
+      ],
+      "cena": "ancora"
+    },
+    {
+      "id": "t2g-eg",
+      "nome": "t2g e eg",
+      "definicao": "Rótulos de simetria dos orbitais d no octaedro: t2g (dxy, dxz, dyz), que apontam entre os ligantes e ficam 0,4 Δo abaixo da média; eg (dz², dx²−y²), que apontam para eles e ficam 0,6 Δo acima.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 356 (Fig. 10.2)",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        }
+      ],
+      "cena": "baricentro"
+    },
+    {
+      "id": "energia-de-emparelhamento",
+      "nome": "Energia de emparelhamento (P)",
+      "definicao": "Custo de pôr dois elétrons no mesmo orbital. O Miessler a separa em repulsão coulombiana (Pc, positiva) e perda de troca (Pe); comparada com Δo, decide entre spin alto e spin baixo.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 363–366 (Ex. 10.1, Tabelas 10.6 e 10.7)",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [],
+      "cena": "spin"
+    },
+    {
+      "id": "spin-alto-baixo",
+      "nome": "Spin alto e spin baixo",
+      "definicao": "Dois arranjos possíveis de d⁴ a d⁷ no octaedro. Se Δo < P, os elétrons sobem para eg e ficam desemparelhados (spin alto, campo fraco); se Δo > P, emparelham em t2g (spin baixo, campo forte).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 363–365 (Tabela 10.5)",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        },
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ],
+      "cena": "spin"
+    },
+    {
+      "id": "eecc",
+      "nome": "EECC (energia de estabilização do campo cristalino)",
+      "definicao": "Energia dos elétrons d no campo do ligante comparada com a de um campo esférico: −0,4 Δo por elétron em t2g e +0,6 Δo por elétron em eg. O livro também a chama de EECL.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 356 e 365–366 (Tabela 10.7)",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "mecanismos-de-reacao"
+        }
+      ],
+      "cena": "spin"
+    },
+    {
+      "id": "serie-espectroquimica",
+      "nome": "Série espectroquímica",
+      "definicao": "Ordem dos ligantes pelo Δo que produzem, de CO e CN⁻ (campo forte, π-receptores) a I⁻ (campo fraco, π-doador). Proposta por Tsuchida em 1938 a partir de espectros de complexos de Co(III).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 379–380",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        },
+        {
+          "modulo": "coordenacao-e-isomeria"
+        }
+      ],
+      "cena": "campo-ligante"
+    },
+    {
+      "id": "pi-doador",
+      "nome": "Ligante π-doador",
+      "definicao": "Ligante com orbitais π cheios, de energia abaixo de t2g, como haletos, OH⁻ e H₂O. A interação empurra t2g para cima e diminui Δo; esses ligantes ficam no fim da série espectroquímica.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 362–363 e 380",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [],
+      "cena": "campo-ligante"
+    },
+    {
+      "id": "pi-receptor",
+      "nome": "Ligante π-receptor",
+      "definicao": "Ligante com orbitais π* vazios, de energia acima de t2g, como CO e CN⁻. O metal devolve densidade eletrônica a eles (retrodoação π); t2g desce e Δo aumenta.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 362–363 e 380",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "bloco-d-e-organometalica"
+        }
+      ],
+      "cena": "campo-ligante"
+    },
+    {
+      "id": "efeito-jahn-teller",
+      "nome": "Efeito Jahn–Teller",
+      "definicao": "Distorção que tira a degenerescência de orbitais ocupados de forma desigual, em geral alongando o octaedro em z. É forte quando a ocupação desigual está em eg (d⁹, d⁴ de spin alto) e fraca em t2g.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 384–385 (Fig. 10.29)",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        },
+        {
+          "modulo": "coordenacao-e-isomeria"
+        }
+      ],
+      "cena": "jahn-teller"
+    },
+    {
+      "id": "momento-spin-only",
+      "nome": "Momento magnético só de spin",
+      "definicao": "Estimativa do momento magnético que ignora a parte orbital: μ = √(n(n+2)) μB, com n elétrons desemparelhados. Na primeira série de transição fica perto dos valores medidos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 352–353 (Tabela 10.3)",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [
+        {
+          "modulo": "espectroscopia-e-magnetismo"
+        }
+      ],
+      "cena": "magnetismo"
+    },
+    {
+      "id": "delta-t",
+      "nome": "Δt (desdobramento tetraédrico)",
+      "definicao": "Separação dos orbitais d num complexo tetraédrico, com a ordem invertida (e embaixo, t2 em cima). Vale cerca de 4/9 de Δo para os mesmos ligantes, por isso quase todo tetraedro é de spin alto.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 372 (Fig. 10.18) e 381",
+      "revisao": "ia",
+      "modulo_principal": "campo-cristalino-e-campo-ligante",
+      "tambem_em": [],
+      "cena": "geometrias"
     }
   ]
 }

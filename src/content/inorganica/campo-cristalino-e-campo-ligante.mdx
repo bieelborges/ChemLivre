@@ -2,8 +2,277 @@
 numero: 10
 titulo: "Teoria do campo cristalino e do campo ligante"
 area: coordenacao
-resumo: "Desdobramento dos orbitais d, spin alto e baixo, série espectroquímica, efeito Jahn–Teller e a visão de orbitais moleculares do campo ligante."
+resumo: "Por que os cinco orbitais d se separam num complexo, e como esse desdobramento decide spin, magnetismo, cor e forma."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 10 no formato "visual primeiro" (10/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+
+  Base bibliográfica: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 10, p. 349–386.
+  Página impressa = página do PDF − 15. Lever e Shriver NÃO estão no acervo: Δo e P só do Miessler.
+  Números: src/data/campo-cristalino.json (fonte e página em cada item). Mapa de fontes: docs/fontes/campo-cristalino-e-campo-ligante.md.
+
+  Decisões (10/12/2026, do coordenador):
+  - Sigla EECC; o livro também usa EECL (p. 365). Números da EECC: Tabela 10.7 (p. 366).
+  - Δo < P → spin ALTO. A tradução, na p. 365, escreve "spin baixo" numa das frases: erro de tradução, avisado no EntendaMelhor.
+  - A troca (Pe) só aparece no EntendaMelhor; a figura compara Δo com P.
+  - Divergência do Δo do [Cr(H₂O)₆]³⁺: 17 400 cm⁻¹ (Tab. 10.6) × 15 250 cm⁻¹ (Tab. 10.12), declarada na cena do campo ligante.
+  - NCS⁻ e CN⁻/CO como o mapa de fontes registra.
+  - Itens "conferir_na_imagem" (Co²⁺ e Ni²⁺ da Tab. 10.6, K do Cu²⁺/NH₃, linha quadrado-planar da Tab. 10.10) não viram afirmação forte.
+  - Aviso fixo: a energia de uma banda só é Δo para d¹; cor de dⁿ no módulo 11.
+  - Cada componente do módulo aparece UMA vez (a âncora não se repete).
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import SliderDelta from '../../components/campo-cristalino/SliderDelta.svelte';
+import DesdobramentoPorGeometria from '../../components/campo-cristalino/DesdobramentoPorGeometria.svelte';
+import CampoLiganteOM from '../../components/campo-cristalino/CampoLiganteOM.svelte';
+import JahnTeller from '../../components/campo-cristalino/JahnTeller.svelte';
+import GraficoSVG from '../../components/visuais/GraficoSVG.svelte';
+import DiagramaCampoCristalino from '../../components/DiagramaCampoCristalino.astro';
+import Questao from '../../components/questoes/Questao.astro';
+import dados from '../../data/campo-cristalino.json';
+
+{/* ---------- Dados dos dois gráficos, montados do JSON (nenhum número escrito à mão aqui) ---------- */}
+
+export const sobrescrito = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹', '¹⁰'];
+
+{/* Cena "magnetismo": um ponto por número de elétrons desemparelhados (1 a 5), com os íons e as faixas observadas no cartão. */}
+export const gruposMomento = [1, 2, 3, 4, 5].map((n) => dados.momentos.itens.filter((i) => i.n_desemparelhados === n));
+export const textoObservado = (g) => 'Observado (Tab. 10.3): ' + g.map((i) => i.ion + ' ' + i.mu_observado + ' μB').join('; ') + '.';
+export const seriesMomento = [
+  {
+    id: 'spin-only',
+    rotulo: 'só spin, √(n(n+2))',
+    pontos: gruposMomento.map((g, k) => ({ x: k + 1, y: g[0].mu_spin_only, nota: textoObservado(g) })),
+  },
+  {
+    id: 'spin-mais-orbita',
+    rotulo: 'spin + órbita',
+    ligar: false,
+    pontos: gruposMomento.map((g, k) => ({ x: k + 1, y: g[0].mu_S_mais_L, nota: textoObservado(g) })),
+  },
+];
+
+{/* Cena "spin": íons aquosos da Tab. 10.6 que têm Δo E P. Co³⁺ em destaque (spin baixo apesar de Δo < P). */}
+export const ionsDeltaP = dados.delta_o.ions_aquosos.filter((i) => i.P_cm !== null && i.delta_o_cm !== null);
+export const notaIon = (i) =>
+  [i.complexo + ', d' + sobrescrito[i.dn] + '.', i.observacao ? i.observacao + '.' : '', 'Valor lido no texto da Tab. 10.6; a conferir na imagem do livro.']
+    .filter(Boolean)
+    .join(' ');
+export const seriesDeltaP = [
+  {
+    id: 'delta-o',
+    rotulo: 'Δo',
+    ligar: false,
+    pontos: ionsDeltaP.map((i, k) => ({ x: k + 1, y: i.delta_o_cm, nota: notaIon(i), destaque: i.ion === 'Co³⁺', chave: i.ion })),
+  },
+  {
+    id: 'p',
+    rotulo: 'P (emparelhamento)',
+    ligar: false,
+    pontos: ionsDeltaP.map((i, k) => ({ x: k + 1, y: i.P_cm, nota: notaIon(i), chave: i.ion })),
+  },
+];
+export const marcasIons = ionsDeltaP.map((i, k) => ({ valor: k + 1, rotulo: i.ion }));
+
+<Cena id="ancora" titulo="Quanto vale Δo? Mude e veja os elétrons" ancora>
+  <SliderDelta
+    client:visible
+    n={6}
+    descricao="Diagrama de níveis de um complexo octaédrico. A linha do baricentro fica no meio; os três orbitais t2g ficam 0,4 Δo abaixo e os dois eg, 0,6 Δo acima. Botões anterior e próximo mudam Δo em degraus (há também um controle deslizante como alternativa); outros botões escolhem o número de elétrons d, de 1 a 10, e a energia de emparelhamento P do íon. Os elétrons entram um a um; o recurso compara Δo com P, diz se o complexo é de spin alto ou baixo, soma a energia de estabilização do campo cristalino passo a passo e mostra o momento magnético só de spin. Para d1, mostra a cor absorvida e a observada, com o aviso de que esse cálculo só vale para um elétron d."
+  />
+  <Legenda>
+    Mude Δo com ‹ › e escolha dⁿ e o íon: veja os elétrons ocuparem t₂g e e_g, o veredito de spin e a <Termo id="eecc">EECC</Termo>. A cor só sai para d¹: uma banda só dá <Termo id="delta-o">Δo</Termo> em d¹; dⁿ no módulo 11.
+  </Legenda>
+  <EntendaMelhor titulo="O que o recurso calcula, e com que convenções">
+    Num campo octaédrico, os cinco orbitais d deixam de ter a mesma energia: dois sobem e três descem, separados por Δo (em livros antigos, 10 Dq) *(Miessler, 5ª ed., p. 356)*. O recurso preenche os níveis com Aufbau, Pauli e Hund e, a cada elétron, compara o custo de ir para e_g (Δo) com o de emparelhar em t₂g (P).
+
+    **A regra do spin.** Se Δo > P, o elétron emparelha em t₂g: <Termo id="spin-alto-baixo">spin baixo</Termo>. Se Δo < P, ele vai para e_g: spin alto *(p. 363–365)*. Atenção: na tradução, a p. 365 escreve "spin baixo" também no caso Δo < P; é erro de tradução, porque o mesmo parágrafo e a Tabela 10.5 (p. 364) dizem spin alto.
+
+    **A EECC.** Cada elétron em t₂g soma −0,4 Δo e cada um em e_g soma +0,6 Δo; a <Termo id="eecc">EECC</Termo> compara essa soma com a do campo esférico *(p. 356 e 365–366)*. O livro chama a mesma grandeza de EECC na teoria do campo cristalino e de EECL (campo ligante) na p. 365; os números são os mesmos.
+
+    **Momento só de spin.** μ = √(n(n+2)) μB, com n elétrons desemparelhados *(p. 352)*.
+
+    **A cor, só para d¹.** Com um único elétron d, a banda de absorção corresponde à passagem t₂g → e_g, e sua energia é Δo; λ (nm) = 10⁷ / Δo (cm⁻¹). Para dois ou mais elétrons d, as repulsões entre eles criam vários estados, e a energia de uma banda **não** é Δo: isso exige os diagramas de Tanabe–Sugano, no módulo 11 (página do Miessler, cap. 11: *[PENDENTE_FONTE]*).
+
+    **Valores.** Δo e P dos aqua íons vêm da Tabela 10.6 *(p. 365)*, lida no texto do livro e ainda a conferir na imagem (sobretudo Co²⁺ e Ni²⁺). O livro não dá P para Ti³⁺, V³⁺, V²⁺, Cr³⁺, Ni²⁺ e Cu²⁺; nesses casos o recurso não inventa o valor. 1 kJ/mol = 83,5935 cm⁻¹ (NIST/CODATA).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="magnetismo" titulo="O ímã conta os elétrons desemparelhados">
+  <GraficoSVG
+    client:visible
+    area="coordenacao"
+    series={seriesMomento}
+    eixoX={{ rotulo: 'elétrons desemparelhados (n)', min: 0.5, max: 5.5, casas: 0 }}
+    eixoY={{ rotulo: 'μ', unidade: 'μB', casas: 2 }}
+    rotulosNosPontos={false}
+    fonte="Miessler, 5ª ed., p. 353 (Tabela 10.3)"
+    descricao="Gráfico do momento magnético calculado em função do número de elétrons desemparelhados, de 1 a 5, para íons da primeira série de transição. Uma série mostra o valor só de spin, raiz de n vezes n mais 2, que cresce de 1,73 a 5,92 magnétons de Bohr. A outra mostra o valor com spin e órbita, sempre maior ou igual. Tocar num ponto abre um cartão com os íons e as faixas de momento observadas, que ficam perto do valor só de spin."
+  />
+  <Legenda>
+    Toque num ponto e compare: os valores medidos ficam perto da curva "só spin". Por isso o <Termo id="momento-spin-only">momento só de spin</Termo> basta para contar elétrons desemparelhados na 1ª série de transição.
+  </Legenda>
+  <EntendaMelhor titulo="Magnetismo e cor: as evidências que a teoria precisa explicar">
+    Antes de qualquer modelo, há medidas: os complexos têm cores típicas e muitos são <Termo id="paramagnetismo">paramagnéticos</Termo>, com momentos que dependem do metal, do estado de oxidação e do ligante *(Miessler, 5ª ed., p. 349–353)*.
+
+    O momento magnético teria duas parcelas, uma do spin e outra do movimento orbital: μ(S+L) = √(4S(S+1) + L(L+1)) μB. Na primeira série de transição, a parte orbital é pequena e a fórmula só de spin, μ = √(n(n+2)) μB, descreve bem os valores medidos *(p. 352–353)*.
+
+    **Tabela 10.3** *(p. 353; dados de Cotton e Wilkinson)*: μ em μB.
+
+    | Íon | n | só spin | spin + órbita | observado |
+    |---|---|---|---|---|
+    | V⁴⁺ | 1 | 1,73 | 3,00 | 1,7–1,8 |
+    | Cu²⁺ | 1 | 1,73 | 3,00 | 1,7–2,2 |
+    | V³⁺ | 2 | 2,83 | 4,47 | 2,6–2,8 |
+    | Ni²⁺ | 2 | 2,83 | 4,47 | 2,8–4,0 |
+    | Cr³⁺ | 3 | 3,87 | 5,20 | ~3,8 |
+    | Co²⁺ | 3 | 3,87 | 5,20 | 4,1–5,2 |
+    | Fe²⁺ | 4 | 4,90 | 5,48 | 5,1–5,5 |
+    | Co³⁺ | 4 | 4,90 | 5,48 | ~5,4 |
+    | Mn²⁺ | 5 | 5,92 | 5,92 | ~5,9 |
+    | Fe³⁺ | 5 | 5,92 | 5,92 | ~5,9 |
+
+    As colunas calculadas foram refeitas a partir de n, S e L e batem com o livro. Medir μ diz quantos elétrons estão desemparelhados e, portanto, se o complexo é de spin alto ou baixo (próximas cenas). A cor é a outra evidência; aqui ela aparece só no modelo de um elétron d (cena da âncora).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="baricentro" titulo="Cinco orbitais d, dois níveis no octaedro">
+  <DiagramaCampoCristalino descricao="Diagrama de níveis: à esquerda, os cinco orbitais d do íon livre na mesma energia; à direita, no campo octaédrico, dois orbitais eg mais acima e três orbitais t2g mais abaixo, separados por Delta o." />
+  <Legenda>
+    Compare os dois lados: no <Termo id="campo-cristalino">campo cristalino</Termo> octaédrico, os <Termo id="t2g-eg">e_g</Termo> sobem 0,6 Δo e os t₂g descem 0,4 Δo. A energia média (baricentro) não muda: 3 × (−0,4) + 2 × (+0,6) = 0.
+  </Legenda>
+  <EntendaMelhor titulo="Por que e_g sobe e t₂g desce: o modelo eletrostático">
+    A teoria do campo cristalino nasceu para íons metálicos dentro de cristais, cercados por ânions; trata os ligantes como cargas negativas e ignora a covalência *(Miessler, 5ª ed., p. 356)*.
+
+    No octaedro, com os ligantes sobre os eixos x, y e z, os orbitais dx²−y² e dz² (simetria e_g) apontam para os ligantes e são os mais repelidos; dxy, dxz e dyz (simetria t₂g) apontam entre eles *(p. 356)*. O campo esférico já sobe todos os cinco igualmente; a parte octaédrica só **reparte** a energia, conservando a média: três orbitais a −0,4 Δo (total −1,2 Δo) e dois a +0,6 Δo (total +1,2 Δo) *(p. 356, Fig. 10.2)*.
+
+    **O limite.** Esse modelo não explica por que a ligação metal–ligante se forma: sem orbitais moleculares ligantes, nada fica mais estável que o íon livre *(p. 356)*. Por isso o livro passa à teoria do <Termo id="campo-ligante">campo ligante</Termo>, que é a dos orbitais moleculares (cena do campo ligante).
+
+    **Convenção da figura.** É um esquema qualitativo, fora de escala, sem o deslocamento do campo esférico.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="spin" titulo="Emparelhar ou subir? Δo contra P">
+  <GraficoSVG
+    client:visible
+    area="coordenacao"
+    series={seriesDeltaP}
+    eixoX={{ rotulo: 'aqua íon', marcas: marcasIons }}
+    eixoY={{ rotulo: 'energia', unidade: 'cm⁻¹', casas: 0 }}
+    rotulosNosPontos={false}
+    fonte="Miessler, 5ª ed., p. 365 (Tabela 10.6)"
+    descricao="Gráfico de pontos com Delta o e a energia de emparelhamento P de sete aqua íons da primeira série de transição: Cr2+, Mn3+, Mn2+, Fe3+, Fe2+, Co3+ e Co2+. Em todos, o ponto de P fica acima do de Delta o, o que prevê spin alto. O ponto de Delta o do Co3+ está destacado: ele é de spin baixo mesmo com Delta o menor que P. Tocar num ponto abre um cartão com o complexo, a configuração d e observações."
+  />
+  <Legenda>
+    Toque nos pontos e compare Δo com P: com a água, P vence em todos, e prevê-se <Termo id="spin-alto-baixo">spin alto</Termo>. O Co³⁺ em destaque é de spin baixo mesmo assim: a comparação é só aproximada. Valores a conferir na imagem do livro.
+  </Legenda>
+  <EntendaMelhor titulo="A regra, a tabela da EECC e a troca">
+    **A regra.** Do d⁴ ao d⁷, o quarto elétron tem duas saídas: subir para e_g (custa Δo) ou emparelhar em t₂g (custa a <Termo id="energia-de-emparelhamento">energia de emparelhamento</Termo>, P). Se Δo > P, emparelha: spin baixo, campo forte. Se Δo < P, sobe: spin alto, campo fraco *(Miessler, 5ª ed., p. 363–365, Tab. 10.5)*. A tradução, na p. 365, troca "alto" por "baixo" numa das frases do caso Δo < P; o resto do parágrafo e a Tabela 10.5 confirmam que é spin alto. O [Co(H₂O)₆]³⁺ é o único aqua íon de spin baixo da Tabela 10.6, embora tenha Δo menor que P; o livro diz que comparar Δo e P é só um quadro aproximado *(p. 365)*.
+
+    **A <Termo id="eecc">EECC</Termo> de d¹ a d¹⁰** *(Tabela 10.7, p. 366)*, em unidades de Δo, com o número de elétrons desemparelhados entre parênteses:
+
+    | | d¹ | d² | d³ | d⁴ | d⁵ | d⁶ | d⁷ | d⁸ | d⁹ | d¹⁰ |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | campo fraco (spin alto) | −2/5 (1) | −4/5 (2) | −6/5 (3) | −3/5 (4) | 0 (5) | −2/5 (4) | −4/5 (3) | −6/5 (2) | −3/5 (1) | 0 (0) |
+    | campo forte (spin baixo) | −2/5 (1) | −4/5 (2) | −6/5 (3) | −8/5 (2) | −10/5 (1) | −12/5 (0) | −9/5 (1) | −6/5 (2) | −3/5 (1) | 0 (0) |
+
+    Só d⁴ a d⁷ têm dois arranjos diferentes *(p. 365–366)*.
+
+    **A troca (Pe).** O Miessler divide o custo do emparelhamento em duas partes: Pc, a repulsão entre os dois elétrons do mesmo orbital (positiva), e Pe, a energia de troca entre elétrons de mesmo spin no mesmo nível (negativa, estabiliza) *(p. 363–364, Ex. 10.1; nota da Tab. 10.7, p. 366)*. Somando EECC, pares e trocas, o spin baixo menos o spin alto dá: d⁴, −Δo + Pc; d⁵, −2Δo + 2Pc; d⁶, −2Δo + 2Pc + 2Pe; d⁷, −Δo + Pc + Pe *(Tab. 10.7, p. 366)*. Outros livros usam só um P; a figura e o recurso da âncora fazem o mesmo, comparando Δo com o P da Tabela 10.6.
+
+    **Uma consequência medida.** As entalpias de hidratação dos íons M²⁺ da primeira série formam uma curva de "dupla alça": d³ e d⁸ ficam mais abaixo da linha esperada porque têm a maior EECC de campo fraco *(p. 367–368, Fig. 10.12)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="geometrias" titulo="Tetraedro e quadrado plano desdobram de outro jeito">
+  <DesdobramentoPorGeometria
+    client:visible
+    descricao="Três diagramas de níveis lado a lado, com o mesmo tipo de ligante: octaedro (t2g embaixo, eg em cima, separados por Delta o), tetraedro (ordem invertida: e embaixo, t2 em cima, separados por Delta t, cerca de quatro nonos de Delta o) e quadrado plano (o orbital dx2−y2 bem acima dos demais). Tocar num diagrama mostra os fatores que o livro dá."
+  />
+  <Legenda>
+    Compare os três: no tetraedro a ordem se inverte e <Termo id="delta-t">Δt</Termo> ≈ 4/9 Δo, pequeno demais para emparelhar elétrons. No quadrado plano, dx²−y², que aponta para os quatro ligantes, fica sozinho no alto.
+  </Legenda>
+  <EntendaMelhor titulo="Os fatores que o livro traz, e o que não traz">
+    **Tetraedro.** Nenhum ligante aponta diretamente para um orbital d; os orbitais e (dz², dx²−y²) ficam embaixo e os t₂ (dxy, dxz, dyz) em cima, e o desdobramento é Δt ≈ 4/9 Δo para os mesmos ligantes *(Miessler, 5ª ed., p. 372, Fig. 10.18)*. Isso bate com o modelo de sobreposição angular: os t₂ sobem 4/3 eσ e Δo = 3eσ *(p. 375–376)*. Como Δt é pequeno, quase todos os complexos tetraédricos são de spin alto; o primeiro tetraédrico de spin baixo da primeira série, o Co(1-norbornil)₄, só foi relatado em 1986 *(p. 381)*. A Tabela 10.7 é só para o octaedro; a EECC tetraédrica não está no livro *[PENDENTE_FONTE]*.
+
+    **Quadrado plano.** O livro trata esta geometria por orbitais moleculares, com o [Ni(CN)₄]²⁻ de exemplo, e não dá um fator numérico em relação a Δo *(p. 368–371)*. Pela sobreposição angular, só com ligações σ, dx²−y² é o mais alto, seguido de dz², e dxy, dxz e dyz ficam no fundo *(p. 375)*. Os valores dessa linha da Tabela 10.10 foram derivados do texto e ainda devem ser conferidos na imagem do livro; por isso a figura mostra só a ordem dos níveis.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="campo-ligante" titulo="O ligante empurra ou puxa t₂g: a série espectroquímica">
+  <CampoLiganteOM
+    client:visible
+    descricao="Diagrama de orbitais moleculares de um complexo octaédrico: orbitais do metal à esquerda, orbitais de grupo dos ligantes à direita e, no meio, os níveis t2g e eg antiligante separados por Delta o. Uma chave de três posições escolhe o tipo de ligante: só doador sigma (t2g fica não ligante), doador pi (t2g sobe e Delta o encolhe) ou receptor pi (t2g desce e Delta o cresce). Abaixo, a série espectroquímica, do monóxido de carbono e do cianeto ao iodeto, com o tipo de cada ligante marcado."
+  />
+  <Legenda>
+    Troque a chave σ / <Termo id="pi-doador">π-doador</Termo> / <Termo id="pi-receptor">π-receptor</Termo> e veja t₂g se mover: Δo encolhe ou cresce. É a origem da <Termo id="serie-espectroquimica">série espectroquímica</Termo>, de CO e CN⁻ (campo forte) a I⁻ (campo fraco).
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem Δo no campo ligante, e a série completa">
+    Na teoria do <Termo id="campo-ligante">campo ligante</Termo>, os seis ligantes formam <Termo id="orbitais-de-grupo">orbitais de grupo</Termo> que se combinam com os do metal de mesma simetria no grupo Oₕ. Os pares σ dos ligantes ficam nos orbitais ligantes; os elétrons d do metal ocupam t₂g (não ligante, se só há σ) e e_g* (antiligante). Δo é a distância entre esses dois níveis *(Miessler, 5ª ed., p. 357–360, Fig. 10.5)*.
+
+    **π-doador** (haletos, OH⁻, H₂O): orbitais π cheios do ligante, mais baixos que t₂g, empurram t₂g para cima, e Δo diminui *(p. 362–363, Fig. 10.10)*. **π-receptor** (CO, CN⁻): orbitais π* vazios, mais altos que t₂g, puxam t₂g para baixo; o metal devolve densidade eletrônica ao ligante (retrodoação π), e Δo aumenta *(p. 362–363)*.
+
+    **A série** *(p. 379–380)*, do maior ao menor Δo:
+    CO ≈ CN⁻ > phen > NO₂⁻ > en > NH₃ > NCS⁻ > H₂O > F⁻ > RCO₂⁻ > OH⁻ > Cl⁻ > Br⁻ > I⁻.
+    O livro a monta juntando sublistas: σ-doadores (en > NH₃, mesma ordem da basicidade), π-doadores (H₂O > F⁻ > RCO₂⁻ > OH⁻ > Cl⁻ > Br⁻ > I⁻; OH⁻ abaixo da água por doar π com mais força) e π-receptores (CO, CN⁻ > phen > NO₂⁻ > NCS⁻) *(p. 379–380)*. A ordem foi proposta por Tsuchida em 1938, com espectros de complexos de Co(III) *(p. 380)*.
+
+    **Dois cuidados.** (1) O NCS⁻ está na lista dos π-receptores, mas na série combinada fica abaixo de en e NH₃ *(p. 380)*. (2) CO e CN⁻ aparecem empatados; trabalhos de Gray e de Scheidt sugerem CN⁻ mais fraco que CO em duas classes de compostos *(p. 384)*.
+
+    **Um metal, vários ligantes** *(Tabela 10.12, p. 382; sobreposição angular, Δo = 3eσ − 4eπ)*, Δo do Cr³⁺ em cm⁻¹: CN⁻ 26 310; en 21 780; NH₃ 21 540; F⁻ 16 600; H₂O 15 250; Cl⁻ 13 180; Br⁻ 12 340; I⁻ 9 620. O eπ negativo do CN⁻ (−930 cm⁻¹) é o sinal do π-receptor, que aumenta Δo.
+
+    **Divergência declarada.** Para o [Cr(H₂O)₆]³⁺, a Tabela 10.6 dá 17 400 cm⁻¹ *(p. 365; Johnson e Nelson)* e a Tabela 10.12 dá 15 250 cm⁻¹ *(p. 382; Figgis e Hitchman)*. São fontes e métodos diferentes, e o livro traz os dois. A âncora usa a Tabela 10.6; esta comparação entre ligantes usa a 10.12.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="jahn-teller" titulo="Elétron desigual, octaedro esticado">
+  <JahnTeller
+    client:visible
+    descricao="Octaedro com o eixo z na vertical e, ao lado, o diagrama dos orbitais d. Um botão alonga o octaedro ao longo de z; outro escolhe a configuração (d9, ou d4 de spin alto). Ao alongar, o nível eg se separa: dz2 desce e dx2−y2 sobe; o nível t2g também se separa, menos: dxz e dyz descem e dxy sobe. As diferenças de energia estão exageradas para ficarem visíveis."
+  />
+  <Legenda>
+    Alongue o octaedro em z com d⁹ ou d⁴ (spin alto): e_g se separa e o complexo ganha estabilidade. É o <Termo id="efeito-jahn-teller">efeito Jahn–Teller</Termo>; a separação está exagerada na figura.
+  </Legenda>
+  <EntendaMelhor titulo="Quando a distorção é forte, fraca ou não existe">
+    **O teorema.** Orbitais degenerados ocupados de forma desigual não se mantêm: a molécula se distorce e baixa a simetria, para que esses orbitais deixem de ter a mesma energia *(Miessler, 5ª ed., p. 384)*. O mais comum é alongar duas ligações trans (ao longo de z), mas a compressão também é possível. No alongamento, dz² desce e dx²−y² sobe, ½δ₁ cada; dxz e dyz descem ⅓δ₂ e dxy sobe ⅔δ₂; o livro avisa que as diferenças estão exageradas na figura *(p. 384, Fig. 10.29)*.
+
+    **Forte ou fraco.** Ocupação desigual de e_g, que aponta para os ligantes, dá efeito forte; ocupação desigual de t₂g dá efeito fraco, às vezes difícil de medir *(p. 384)*:
+
+    | | d¹ | d² | d³ | d⁴ | d⁵ | d⁶ | d⁷ | d⁸ | d⁹ | d¹⁰ |
+    |---|---|---|---|---|---|---|---|---|---|---|
+    | spin alto | fraco | fraco | — | **forte** | — | fraco | fraco | — | **forte** | — |
+    | spin baixo | fraco | fraco | — | fraco | fraco | — | **forte** | — | **forte** | — |
+
+    Leitura da tabela: o texto do livro perdeu as lacunas na digitalização; as posições foram reconstruídas pela regra acima e coincidem com a sequência lida.
+
+    **Exemplos do livro** *(p. 385)*: Cr(II) e Mn(III) de spin alto (d⁴), Cu(II) (d⁹) e os d⁷ de spin baixo Ni(III) e Co(II) mostram distorção significativa. Exceção citada: o [Mn(H₂O)₆]³⁺ no CsMn(SO₄)₂·12H₂O não se distorce. No sistema Cu²⁺/NH₃, a quinta e a sexta moléculas de amônia entram com muita dificuldade, o que o livro atribui ao efeito Jahn–Teller; as constantes de formação dessa série ainda devem ser conferidas na imagem do livro *(p. 385)*.
+
+    O efeito também alarga e desdobra bandas de absorção, como no [Cu(H₂O)₆]²⁺; isso fica para o módulo 11.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Espectros de complexos dⁿ, termos espectroscópicos e diagramas de Tanabe–Sugano: módulo 11 (espectroscopia eletrônica e magnetismo).
+- Modelo de sobreposição angular completo (eσ e eπ para cada posição, Tabela 10.10) e a série magnetoquímica de Reed *(Miessler, 5ª ed., p. 373–384)*.
+- Efeito nefelauxético *(p. 368)* e valores de Δo e P de mais complexos: o Lever, *Inorganic Electronic Spectroscopy*, ainda não está no acervo *[PENDENTE_FONTE]*.
+
+## Pratique
+
+Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho antes de pedir uma dica.
+
+<Questao id="campo-cristalino-e-campo-ligante-01" numero={1} />
+<Questao id="campo-cristalino-e-campo-ligante-02" numero={2} />
+<Questao id="campo-cristalino-e-campo-ligante-03" numero={3} />
+<Questao id="campo-cristalino-e-campo-ligante-04" numero={4} />
+<Questao id="campo-cristalino-e-campo-ligante-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 10, p. 349–386.
+- NIST/CODATA, fatores de conversão de energia (1 kJ/mol = 83,5935 cm⁻¹): [tabela de conversão de energia do NIST](https://physics.nist.gov/cuu/Constants/energy.html)
+- Fontes originais citadas pelo livro (a obter): Johnson e Nelson, *Inorg. Chem.* 1995, 34, 5666 e 1999, 38, 4949; Figgis e Hitchman, *Ligand Field Theory and Its Applications*, Wiley-VCH, 2000.

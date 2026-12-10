@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "No íon \\ce{[Fe(H2O)6]^2+} (\\ce{Fe^2+}, $d^6$), a separação do campo octaédrico é $\\Delta_o = 9\\,350\\ \\text{cm}^{-1}$ e a energia de emparelhamento é $P = 17\\,600\\ \\text{cm}^{-1}$. Qual configuração o modelo prevê, e quantos elétrons desemparelhados ela tem?",
+  "alternativas": [
+    {
+      "texto": "Spin alto, $t_{2g}^4e_g^2$, com 4 elétrons desemparelhados.",
+      "correta": true,
+      "porque": "Como $\\Delta_o < P$, sai mais barato pôr elétrons em $e_g$ do que emparelhá-los em $t_{2g}$: três elétrons ocupam $t_{2g}$, dois sobem para $e_g$ e só o sexto emparelha. Restam 4 desemparelhados."
+    },
+    {
+      "texto": "Spin baixo, $t_{2g}^6$, com 0 elétrons desemparelhados.",
+      "correta": false,
+      "porque": "Erro comum: inverter a regra. O spin baixo só compensa quando a separação $\\Delta_o$ é maior que o custo de emparelhar, $P$. Aqui $\\Delta_o$ é quase a metade de $P$."
+    },
+    {
+      "texto": "Spin alto, $t_{2g}^4e_g^2$, com 2 elétrons desemparelhados.",
+      "correta": false,
+      "porque": "A configuração está certa, mas a contagem não: dos 4 elétrons em $t_{2g}$ só um par se forma (2 desemparelhados em $t_{2g}$), e os 2 de $e_g$ ficam sozinhos, um em cada orbital. Total: 4."
+    },
+    {
+      "texto": "Spin baixo, $t_{2g}^4e_g^2$, porque o \\ce{Fe^2+} tem carga positiva e atrai bem a água.",
+      "correta": false,
+      "porque": "Mistura dois erros: $t_{2g}^4e_g^2$ é o arranjo de spin alto, e quem decide o spin não é a carga sozinha, mas a comparação entre $\\Delta_o$ e $P$."
+    }
+  ],
+  "dicas": [
+    "Compare os dois números: o que é maior, $\\Delta_o$ (custo de subir para $e_g$) ou $P$ (custo de emparelhar em $t_{2g}$)?",
+    "Se $\\Delta_o < P$, os elétrons preferem subir para $e_g$ antes de emparelhar. Distribua os 6 elétrons: um em cada $t_{2g}$, um em cada $e_g$ e só então emparelhe.",
+    "Conte os elétrons sozinhos em cada orbital: os 3 orbitais $t_{2g}$ (um deles com par) e os 2 orbitais $e_g$."
+  ],
+  "resolucao": "Para um $d^6$ octaédrico há dois arranjos possíveis. No spin baixo ($t_{2g}^6$) se ganha estabilização de campo, mas se pagam pares a mais; no spin alto ($t_{2g}^4e_g^2$) se paga $\\Delta_o$ para subir dois elétrons, mas se evitam pares. Com $\\Delta_o = 9\\,350$ e $P = 17\\,600\\ \\text{cm}^{-1}$, a separação é bem menor que o custo de emparelhar: vence o spin alto, com 4 elétrons desemparelhados, como o Miessler indica para esse íon. Atenção: a tradução brasileira (p. 365) traz uma frase invertida sobre $\\Delta_o < P$; a regra correta, coerente com a Tabela 10.5 do próprio livro, é $\\Delta_o < P$ → spin alto.",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 363–365 (seção 10.3.2, Tabelas 10.5 e 10.6)",
+    "dados": "Δo = 9 350 cm⁻¹ e P = 17 600 cm⁻¹ do [Fe(H2O)6]2+: Tabela 10.6, p. 365 (src/data/campo-cristalino.json, delta_o.ions_aquosos; valor ainda a conferir na imagem da página)"
+  },
+  "modulo": "campo-cristalino-e-campo-ligante",
+  "revisao": "ia"
+}

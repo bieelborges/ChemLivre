@@ -17,8 +17,9 @@ formato: visual
   Números e nomes: vêm de src/data/coordenacao.json (fonte e página em cada item).
 
   Decisões (10/12/2026):
-  - Nomes de ligante como no Miessler em português ("amino", "cloro"), SEM elisão de vogais; a divergência com o IUPAC 2015
-    (ammine, chlorido) é declarada no EntendaMelhor da cena de nomes.
+  - Nomes de ligante como no Miessler em português ("amino", "cloro"), sem elisão e com hífen entre vogais iguais (forma da
+    regra 7 do livro); o livro alterna "tetramino" e "tetra-amino" e o IUPAC 2015 escreve "tetraammine": divergência
+    declarada no EntendaMelhor da cena de nomes.
   - Estado de oxidação entre parênteses logo após o nome do metal (Ex. 9.2c, p. 315), não no fim do nome do sal.
   - Geometrias idealizadas, avisadas nas legendas.
   - Tabela 9.6 (p. 319) só no EntendaMelhor da âncora; M(AA)₃ = 2 é DEDUZIDO do texto (p. 320–321), não da tabela.
@@ -26,7 +27,7 @@ formato: visual
     e texto no EntendaMelhor da cena de nomes. Por isso o módulo tem 6 cenas, não 7.
   - Werner em UMA frase, na cena das geometrias.
   Pendentes (sem página): regras do Red Book fora do Miessler e do artigo IUPAC; ângulos do prisma trigonal e de NC 7 e 8;
-  conferir na imagem a carga do EDTA e os átomos doadores das Tabelas 9.3 e 9.4 (p. 312–313).
+  forma oficial dos nomes adotada no Brasil. Carga do EDTA e átomos doadores (p. 312–313) e Werner (p. 308): conferidos na imagem.
   Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
 */}
 
@@ -79,9 +80,9 @@ import Questao from '../../components/questoes/Questao.astro';
     Toque num cartão e compare ângulos e exemplos. As formas são idealizadas (ângulos perfeitos); nos cristais reais há distorção. NC 7 e 8 só aparecem na janela.
   </Legenda>
   <EntendaMelhor titulo="O que decide a forma, e os casos de cada NC">
-    Para o <Termo id="numero-de-coordenacao">número de coordenação</Termo> (aqui, o de ligantes ao redor do metal, e não de vizinhos no cristal), a forma real resulta de vários fatores: repulsão entre pares (RPECV), ocupação dos orbitais d, efeitos estéricos e empacotamento no cristal *(Miessler, 5ª ed., p. 330)*. Werner concluiu, pelo número de íons que cada sal de cobalto(III) libera em solução, que o metal se liga diretamente a seis ligantes *(p. 307–309)*.
+    Para o <Termo id="numero-de-coordenacao">número de coordenação</Termo> (aqui, o de ligantes ao redor do metal, e não de vizinhos no cristal), a forma real resulta de vários fatores: repulsão entre pares (RPECV), ocupação dos orbitais d, efeitos estéricos e empacotamento no cristal *(Miessler, 5ª ed., p. 330)*. Werner concluiu, pelo número de íons que cada sal de cobalto(III) libera em solução (4, 3, 2 e 0 para [Co(NH₃)₆]Cl₃, [Co(NH₃)₅Cl]Cl₂, [Co(NH₃)₄Cl₂]Cl e [Co(NH₃)₃Cl₃]), que o metal se liga diretamente a seis ligantes *(p. 307–309; Tabela 9.1, p. 308)*.
 
-    **NC 2, linear**: típica de d¹⁰, como [Ag(NH₃)₂]⁺; o livro nota que hoje a maioria dos complexos bicoordenados caracterizados não é linear *(p. 332)*. **NC 3, trigonal plana**: [Au(PPh₃)₃]⁺ *(p. 332)*. **NC 4**: o tetraedro (ângulo ideal 109,5°) é comum em d⁰ e d¹⁰, como MnO₄⁻ e Ni(CO)₄; no Cs₂[CuCl₄] os ângulos Cl–Cu–Cl se distorcem, dois perto de 102° e dois perto de 125° *(p. 333)*. O quadrado plano é comum em d⁸, como [PtCl₄]²⁻ e a cisplatina *(p. 333–334)*. **NC 5**: bipirâmide trigonal e pirâmide quadrada têm energias muito próximas; Fe(CO)₅ e PF₅ são fluxionais *(p. 334)*. **NC 6**, octaédrica: o número mais comum *(p. 335)*; o livro descreve também o alongamento ou compressão tetragonal, o prisma trigonal e o antiprisma, de faces escalonadas em 60° *(p. 335–336)*, sem dar ângulos para o prisma *[PENDENTE_FONTE]*.
+    **NC 2, linear**: típica de d¹⁰, como [Ag(NH₃)₂]⁺ *(p. 330)*; o livro nota que hoje a maioria dos complexos bicoordenados caracterizados não é linear *(p. 332)*. **NC 3, trigonal plana**: [Au(PPh₃)₃]⁺ *(p. 332)*. **NC 4**: o tetraedro (ângulo ideal 109,5°) é comum em d⁰ e d¹⁰, como MnO₄⁻ e Ni(CO)₄; no Cs₂[CuCl₄] os ângulos Cl–Cu–Cl se distorcem, dois perto de 102° e dois perto de 125° *(p. 333)*. O quadrado plano é comum em d⁸, como [PtCl₄]²⁻ e a cisplatina *(p. 333–334)*. **NC 5**: bipirâmide trigonal e pirâmide quadrada têm energias muito próximas; Fe(CO)₅ e PF₅ são fluxionais *(p. 334)*. **NC 6**, octaédrica: o número mais comum *(p. 335)*; o livro descreve também o alongamento ou compressão tetragonal, o prisma trigonal e o antiprisma, de faces escalonadas em 60° *(p. 335–336)*, sem dar ângulos para o prisma *[PENDENTE_FONTE]*.
 
     **NC 7 e 8** (só citados): bipirâmide pentagonal, prisma trigonal encapuzado e octaedro encapuzado para NC 7; antiprisma quadrado e dodecaedro para NC 8; o cubo só ocorre em redes iônicas *(p. 336–338)*. Os ângulos dessas formas não constam do livro *[PENDENTE_FONTE]*.
   </EntendaMelhor>
@@ -93,14 +94,14 @@ import Questao from '../../components/questoes/Questao.astro';
     descricao="Construtor de nomes de complexos mononucleares. O aluno escolhe o metal e o estado de oxidação por botões e os ligantes (com a quantidade de cada) por botões de uma lista; o nome se escreve sozinho, regra por regra, e cada regra destaca a parte do nome que ela produz: ligantes em ordem alfabética sem contar prefixos, prefixos di, tri ou bis, tris, terminação ato para complexos aniônicos, estado de oxidação em algarismos romanos junto ao metal. Sem campo de digitar. Os nomes dos ligantes seguem o Miessler em português, como amino e cloro."
   />
   <Legenda>
-    Monte o complexo com os botões e veja cada regra entrar no nome. Aqui, nomes como no Miessler (amino, cloro, sem elisão); o IUPAC 2015 usa ammine e chlorido.
+    Monte o complexo com os botões e veja cada regra entrar no nome. Aqui, nomes como no Miessler (amino, cloro; tetra-amino, com hífen); o IUPAC 2015 usa ammine e chlorido.
   </Legenda>
   <EntendaMelhor titulo="As regras, a divergência com o IUPAC e os ligantes">
-    **Regras do livro** *(Miessler, 5ª ed., p. 314–315)*: o cátion vem antes do ânion; os ligantes vêm antes do metal; o número de cada ligante usa di, tri, tetra…, e bis, tris, tetraquis… quando o nome do ligante já tem prefixo ou é complicado, como em tris(2,2'-bipiridina)ferro(II); a ordem é **alfabética pelo nome do ligante, ignorando os prefixos**, por isso tetraaminodiclorocobalto(III) tem "amino" antes de "cloro"; ligantes aniônicos terminam em -o; se o complexo é aniônico, o metal ganha -ato, e alguns usam o radical latino: ferrato, argentato, aurato, plumbato, estanato. O estado de oxidação vem em algarismos romanos entre parênteses **logo após o nome do metal**, como no Exercício 9.2c, diaminotetrabromocobaltato(III) de potássio *(p. 315)*; o exemplo da regra 1 do livro (p. 314) põe o número no fim do nome do sal, e aqui seguimos a forma do exercício e do IUPAC *(Hartshorn et al., p. 1043)*. Os prefixos cis- e trans- indicam posições vizinhas e opostas *(p. 314)*. O ligante ambidentado indica o átomo ligado: nitrito-N ou nitrito-O *(p. 311)*.
+    **Regras do livro** *(Miessler, 5ª ed., p. 314–315)*: o cátion vem antes do ânion; os ligantes vêm antes do metal; o número de cada ligante usa di, tri, tetra…, e bis, tris, tetraquis… quando o nome do ligante já tem prefixo ou é complicado, como em tris(2,2'-bipiridina)ferro(II); a ordem é **alfabética pelo nome do ligante, ignorando os prefixos**, por isso tetra-aminodiclorocobalto(III) (grafia da regra 7) tem "amino" antes de "cloro"; ligantes aniônicos terminam em -o; se o complexo é aniônico, o metal ganha -ato, e alguns usam o radical latino: ferrato, argentato, aurato, plumbato, estanato. O estado de oxidação vem em algarismos romanos entre parênteses **logo após o nome do metal**, como no Exercício 9.2c, diaminotetrabromocobaltato(III) de potássio *(p. 315)*; o exemplo da regra 1 do livro (p. 314) põe o número no fim do nome do sal, e aqui seguimos a forma do exercício e do IUPAC *(Hartshorn et al., p. 1043)*. Os prefixos cis- e trans- indicam posições vizinhas e opostas *(p. 314)*. O ligante ambidentado indica o átomo ligado: nitrito-N ou nitrito-O *(p. 311)*.
 
-    **Divergência declarada.** O livro escreve "amino" para NH₃ e "cloro" para Cl⁻ *(p. 314)*, e elide vogais ("tetramino"). O IUPAC 2015 escreve "ammine" e "chlorido", sem elisão, e acrescenta o cuprato à lista de radicais latinos *(p. 1042–1043)*. O site segue o livro em português, **sem elisão**; a forma oficial adotada no Brasil *[PENDENTE_FONTE]*.
+    **Divergência declarada.** O livro escreve "amino" para NH₃ e "cloro" para Cl⁻ *(regra 5, p. 314)*; a Tabela 9.2 traz "amina" *(p. 312)*. Com prefixo, o livro alterna: "tetramino" nas regras 2, 4 e 6 e "tetra-amino" na regra 7 *(p. 314)*, e "penta-aqua" nas respostas *(p. 616)*. O IUPAC 2015 escreve "ammine" e "chlorido", sem elisão e sem hífen ("tetraaqua"), e acrescenta o cuprato à lista de radicais latinos *(p. 1042–1043)*. O site adota a forma da regra 7: **sem elisão, com hífen entre vogais iguais** (tetra-amino, penta-aqua); antes de h, o h cai, como em "tetraidroxi" *(p. 616)*. A forma oficial adotada no Brasil *[PENDENTE_FONTE]*.
 
-    **Ligantes, quelatos e dentição.** <Termo id="ligante">Ligante</Termo> é o que se liga ao metal pelo átomo doador. Se prende por dois ou mais pontos, é <Termo id="quelato">quelante</Termo> e forma anel, em geral de cinco ou seis átomos com o metal *(p. 312)*. A <Termo id="denticao">dentição</Termo> conta os pontos de fixação: etilenodiamina, 2; dietilenotriamina, 3; trietilenotetramina, 4; EDTA, 6 *(Tabela 9.3, p. 312)*. Na fórmula, a <Termo id="esfera-de-coordenacao">esfera de coordenação</Termo> fica entre colchetes *(p. 314)*. Carga do EDTA e átomos doadores das Tabelas 9.3 e 9.4 *(p. 312–313)*: a conferir na imagem do livro *[PENDENTE_FONTE]*.
+    **Ligantes, quelatos e dentição.** <Termo id="ligante">Ligante</Termo> é o que se liga ao metal pelo átomo doador. Se prende por dois ou mais pontos, é <Termo id="quelato">quelante</Termo> e forma anel, em geral de cinco ou seis átomos com o metal *(p. 312)*. A <Termo id="denticao">dentição</Termo> conta os pontos de fixação: etilenodiamina, 2; dietilenotriamina, 3; trietilenotetramina, 4; EDTA, 6 *(Tabela 9.3, p. 312)*. O EDTA tem carga −4 (quatro grupos carboxilato) e se prende pelos dois N e por quatro O, formando cinco anéis *(p. 312)*; os átomos doadores de en, dien e trien (N) e de acac e ox (O) ou bipi e fen (N) estão nas estruturas das Tabelas 9.3 e 9.4 *(p. 312–313)*. Na fórmula, a <Termo id="esfera-de-coordenacao">esfera de coordenação</Termo> fica entre colchetes *(p. 314)*.
 
     **Fora do escopo.** Ligantes em ponte (μ) e organometálicos: o construtor só faz complexos de um metal; as regras do Red Book além do que traz o Miessler e o artigo IUPAC *[PENDENTE_FONTE]*.
   </EntendaMelhor>
@@ -131,13 +132,14 @@ import Questao from '../../components/questoes/Questao.astro';
   <IsomerosLadoALado
     client:visible
     formula="MA3B3"
-    descricao="O mesmo recurso da âncora, aberto em MA3B3: os dois isômeros calculados pelo modelo, facial (os três ligantes iguais numa face do octaedro) e meridional (os três num plano que divide o octaedro). O aluno gira cada um em degraus de 30 graus por botões ou setas, com o eixo z na vertical, e responde se se sobrepõem. Os botões de fórmula permitem voltar a MA4B2 (cis e trans). Geometria octaédrica idealizada."
+    compacto
+    descricao="Versão compacta do recurso da âncora, com um painel só, em MA3B3. Dois botões escolhem o isômero calculado pelo modelo: facial (os três ligantes iguais numa face do octaedro) ou meridional (os três num plano que divide o octaedro). O aluno gira o isômero em degraus de 30 graus pelos botões ou pelas setas do teclado, com o eixo z na vertical. O teste de sobreposição e a troca de fórmula (cis e trans em MA4B2) ficam na âncora, no topo da página. Geometria octaédrica idealizada."
   />
   <Legenda>
-    Gire fac e mer e responda: são o mesmo? Troque a fórmula para MA₄B₂ e compare cis e trans. Octaedro idealizado.
+    Escolha fac ou mer e gire: nos dois, onde ficam os três ligantes iguais? Uma face ou um plano. Cis e trans (MA₄B₂) e o teste de sobreposição estão na âncora. Octaedro idealizado.
   </Legenda>
   <EntendaMelhor titulo="cis/trans, fac/mer e o que não é imagem especular">
-    Os <Termo id="isomeria-geometrica">isômeros geométricos</Termo> diferem na posição relativa dos ligantes: cis (vizinhos, 90°) e trans (opostos, 180°) em MA₂B₂ plano-quadrado e em MA₄B₂ octaédrico *(Miessler, 5ª ed., p. 314 e 316)*. Na cisplatina, cis-[PtCl₂(NH₃)₂], os dois Cl ficam do mesmo lado *(p. 333–334)*. No [Co(en)₂Cl₂]⁺, o trans é verde e o cis é violeta *(p. 309)*.
+    Os <Termo id="isomeria-geometrica">isômeros geométricos</Termo> diferem na posição relativa dos ligantes: cis (vizinhos, 90°) e trans (opostos, 180°) em MA₂B₂ plano-quadrado e em MA₄B₂ octaédrico *(Miessler, 5ª ed., p. 314 e 316)*. Na cisplatina, cis-[PtCl₂(NH₃)₂], os dois Cl ficam do mesmo lado *(p. 333–334)*. No [Co(en)₂Cl₂]⁺, o trans é verde e o cis é violeta *(p. 308)*.
 
     Em MA₃B₃ os três ligantes iguais ocupam uma face triangular (<Termo id="fac-mer">facial, fac</Termo>) ou um plano que corta o octaedro (meridional, mer); exemplo: [Co(NH₃)₃Cl₃] *(p. 317, Fig. 9.9)*. Cada um dos pares (cis/trans e fac/mer) é aquiral, e a Tabela 9.6 dá 2 isômeros para MA₄B₂ e para MA₃B₃, sem enantiômeros *(p. 319)*. São diastereoisômeros: não são imagens especulares um do outro *(p. 316)*.
 
@@ -149,19 +151,20 @@ import Questao from '../../components/questoes/Questao.astro';
   <IsomerosLadoALado
     client:visible
     formula="M(AA)3"
-    descricao="O mesmo recurso da âncora, aberto em M(AA)3, um complexo com três ligantes bidentados, como o tris(etilenodiamina)cobalto(III). O modelo mostra os dois isômeros, imagens especulares um do outro, rotulados Δ e Λ. O aluno gira cada um em degraus de 30 graus por botões ou setas, com o eixo z na vertical, tenta fazê-los coincidir e responde se se sobrepõem; a resposta correta é que não. Geometria octaédrica idealizada; os quelantes ocupam sítios vizinhos."
+    compacto
+    descricao="Versão compacta do recurso da âncora, com um painel só, em M(AA)3, um complexo com três ligantes bidentados, como o tris(etilenodiamina)cobalto(III). Dois botões escolhem o isômero calculado pelo modelo, Δ ou Λ, imagens especulares um do outro. O aluno gira o isômero em degraus de 30 graus pelos botões ou pelas setas do teclado, com o eixo z na vertical, e compara o sentido da hélice. O teste de sobreposição fica na âncora, no topo da página. Geometria octaédrica idealizada; os quelantes ocupam sítios vizinhos."
   />
   <Legenda>
-    Gire os dois e tente fazê-los coincidir: não coincidem. São imagens especulares, os <Termo id="enantiomero">enantiômeros</Termo> Δ e Λ, mesmo sem nenhum átomo assimétrico.
+    Escolha Δ ou Λ e gire: o sentido da hélice não muda com giro nenhum. São imagens especulares, os <Termo id="enantiomero">enantiômeros</Termo>, mesmo sem átomo assimétrico. Teste a sobreposição na âncora.
   </Legenda>
   <EntendaMelhor titulo="Quiralidade, a convenção Δ/Λ e o que o livro afirma">
     Um complexo é <Termo id="quiralidade">quiral</Termo> quando não tem nenhum eixo impróprio Sₙ *(Miessler, 5ª ed., p. 317)*. Os enantiômeros têm as mesmas propriedades, exceto ao interagir com luz polarizada ou outras espécies quirais *(p. 316–317)*. Em [Co(en)₃]³⁺, os três anéis formam uma hélice, e há duas hélices possíveis, imagens especulares uma da outra *(p. 320–321)*.
 
-    **Convenção** *(p. 321)*: olhando o complexo pelo eixo da hélice e girando o anel da frente até a posição do anel de trás, o giro **anti-horário** é <Termo id="delta-lambda">Λ (lambda)</Termo> e o **horário** é Δ (delta). O texto do arquivo traz "D" e "L"; são os mesmos símbolos.
+    **Convenção** *(p. 321)*: olhando o complexo pelo eixo da hélice e girando o anel da frente até a posição do anel de trás, o giro **anti-horário** é <Termo id="delta-lambda">Λ (lambda)</Termo> e o **horário** é Δ (delta).
 
     **A contagem M(AA)₃ = 2.** O livro não a traz na Tabela 9.6; ela vem de se ler o texto de p. 320–321 (só há Δ e Λ) e foi conferida pelo modelo. Outros exemplos do livro: cis-[Co(en)₂Cl₂]⁺ (Exemplo 9.3, Δ-cis, p. 322) e [Co(EDTA)]⁻, de rótulo ΛΔΛ *(Fig. 9.16)*.
 
-    **Conformação do anel.** Os anéis de etilenodiamina também se dobram, rotulados δ e λ; para [Co(en)₃]³⁺, o livro dá o arranjo Δ-lel₃ como 7,5 kJ/mol mais estável que Δ-ob₃ *(p. 323)*.
+    **Conformação do anel.** Cada anel de etilenodiamina também se dobra, com conformação própria rotulada δ ou λ (minúsculas); para [Co(en)₃]³⁺, o livro dá o arranjo Δλλλ como 7,5 kJ/mol mais estável que Δδδδ *(p. 323)*.
   </EntendaMelhor>
 </Cena>
 

@@ -3,9 +3,9 @@
  "convencoes": {
   "paginas": "Miessler: página impressa = PDF − 15. IUPAC: impressa = 1038 + página do PDF.",
   "idealizada": "Coordenadas de tetraedro, octaedro etc. são geometria ideal (sítios sobre a esfera unitária), não medida de cristal; os livros mostram distorções (ex.: CuCl4 2−, p. 333).",
-  "delta_lambda": "Lateralidade pelo Miessler (p. 321): olhar um anel quelato 'atrás' e girar o anel da face da frente até a posição real; sentido anti-horário = lambda (Λ), horário = delta (Δ). O texto do PDF traz 'D' e 'L' (OCR/edição); Δ e Λ são os mesmos símbolos.",
+  "delta_lambda": "Lateralidade pelo Miessler (p. 321): olhar a hélice pelo eixo e girar o anel da face da frente até a posição do anel de trás; sentido anti-horário = lambda (Λ), horário = delta (Δ). Vale para pares de anéis não adjacentes e não coplanares. A conformação de cada anel (δ/λ, minúsculas) é outra coisa (p. 323).",
   "contagem": "'estereoisômeros' = total contando enantiômeros; 'pares_enantiomeros' = número de pares quirais (Miessler Tabela 9.6, p. 319).",
-  "nome_de_nh3": "Miessler pt-BR escreve 'amino' (e elide a vogal: 'tetramino'); IUPAC 2005 escreve 'ammine' sem elisão ('tetraammine'). Ver `divergencias`.",
+  "nome_de_nh3": "Miessler pt-BR: 'amino' na regra 5 (p. 314) e 'amina' na Tab. 9.2 (cont., p. 312). Com prefixo, o livro escreve 'tetramino'/'hexamino' nas regras 2, 4, 6 e 8 e 'tetra-amino' na regra 7 e na Fig. 9.6 (p. 314); 'penta-aqua' na p. 616. IUPAC 2015: 'ammine', sem elisão e sem hífen ('tetraammine', 'tetraaqua', p. 1042). O site usa 'amino' com hífen entre vogais iguais (forma da regra 7). Ver `divergencias`.",
   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 a 340; IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1042–1043 e 1048",
   "revisao": "ia"
  },
@@ -375,8 +375,8 @@
    "carga": 0,
    "dentição": 1,
    "atomo_doador": "N",
-   "nome_como_ligante": "amino (livro) / ammine (IUPAC 2005)",
-   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 311 (Tab. 9.2) e 314 (regra 5)",
+   "nome_como_ligante": "amino (livro, regra 5) / ammine (IUPAC 2005)",
+   "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 312 (Tab. 9.2 cont.: 'amina') e 314 (regra 5: 'amino')",
    "nome_iupac_2005": "ammine",
    "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1042",
    "revisao": "ia"
@@ -554,7 +554,7 @@
    "atomo_doador": "N,N,O,O,O,O",
    "nome_como_ligante": "etilenodiaminotetra-acetato (EDTA)",
    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 312 (Tab. 9.3 e texto: forma cinco anéis)",
-   "carga_nota": "4 grupos carboxilato; carga −4 contada da fórmula do livro (conferir na imagem da p. 312)",
+   "carga_nota": "4 grupos carboxilato desenhados na estrutura da Tab. 9.3 (carga −4); hexadentado, forma cinco anéis pelos dois N e pelos carboxilatos (p. 312, conferido na imagem da página).",
    "revisao": "ia"
   },
   {
@@ -602,7 +602,7 @@
    "revisao": "ia"
   }
  ],
- "ligantes_nota": "Dentição e fórmulas: Tabelas 9.2–9.4 (p. 311–313). Átomo doador: lido das estruturas desenhadas nas tabelas (o OCR das Tabelas 9.3 e 9.4 está embaralhado: conferir na imagem); a carga do EDTA vem dos quatro grupos -COO⁻ da fórmula. Quelato = ligante com dois ou mais pontos de fixação (p. 312); anéis de 5 ou 6 átomos incluindo o metal são os mais comuns (p. 312).",
+ "ligantes_nota": "Dentição e fórmulas: Tabelas 9.2–9.4 (p. 311–313). Átomos doadores lidos nas estruturas desenhadas das Tabelas 9.3 e 9.4 (conferidos na imagem das p. 312–313; o OCR dessas tabelas está embaralhado). Carga do EDTA: quatro –COO⁻ (p. 312). Quelato = ligante com dois ou mais pontos de fixação (p. 312); anéis de 5 ou 6 átomos incluindo o metal são os mais comuns (p. 312).",
  "nomenclatura": {
   "regras": [
    {
@@ -728,7 +728,8 @@
      },
      {
       "nome": "tetracloroplatinato(II) ou tetracloroplatina(2−)",
-      "formula": "[PtCl₄]²⁻"
+      "formula": "[PtCl₄]²⁻",
+      "nota": "o livro imprime 'tetracloroplatina(2−)'; pela própria regra (complexo aniônico → -ato) seria 'tetracloroplatinato(2−)'"
      },
      {
       "nome": "hexacloroplatinato(IV) ou hexacloroplatinato(2−)",
@@ -781,7 +782,7 @@
      {
       "nome": "dicianoaurato(I) ou dicianoaurato(1−)",
       "formula": "[Au(CN)₂]⁻",
-      "nota": "o OCR traz 'dicianourato'; o radical da tabela é 'aurato'"
+      "nota": "erro de impressão do livro: a p. 315 imprime 'dicianourato' (conferido na imagem); corrigido para 'aurato' pela tabela da mesma regra"
      }
     ],
     "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043 (ferrate, cuprate, argentate, stannate, aurate, plumbate)",
@@ -795,11 +796,12 @@
     "fonte_iupac": "IUPAC Technical Report, Hartshorn et al., Pure Appl. Chem. 2015, 87(9-10), 1039–1049, p. 1043 (seção 2.4)",
     "exemplos": [
      {
-      "nome": "pentaamina(nitrito-κN)cobalto(2+) [IUPAC: pentaammine(nitrito-κN)cobalt(2+)]",
-      "formula": "[Co(NH₃)₅(NO₂)]²⁺"
+      "nome": "penta-amino(nitrito-N)cobalto(III) [IUPAC: pentaammine(nitrito-κN)cobalt(2+)]",
+      "formula": "[Co(NH₃)₅(NO₂)]²⁺",
+      "nota": "nome montado pelas regras do site (nomes de ligante do livro, Tab. 9.2); a forma IUPAC vem do artigo, p. 1043"
      },
      {
-      "nome": "pentaamina(nitrito-κO)cobalto(2+)",
+      "nome": "penta-amino(nitrito-O)cobalto(III) [IUPAC: pentaammine(nitrito-κO)cobalt(2+)]",
       "formula": "[Co(NH₃)₅(ONO)]²⁺"
      }
     ],
@@ -851,10 +853,10 @@
      },
      {
       "complexo": "[Co(en)₂Cl₂]⁺",
-      "nota": "Werner: trans verde, cis violeta"
+      "nota": "Werner: trans verde, cis violeta (p. 308)"
      }
     ],
-    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 314–316 e 309",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 308 e 314–316",
     "revisao": "ia"
    },
    {
@@ -901,7 +903,7 @@
     "exemplos": [
      {
       "complexo": "[Co(en)₃]³⁺",
-      "nota": "Δ-lel₃ 7,5 kJ/mol mais estável que Δ-ob₃ (livro: 'Dlll' e 'Dddd')"
+      "nota": "Δλλλ calculado 7,5 kJ/mol mais estável que Δδδδ (p. 323; notação do livro, conferida na imagem)"
      }
     ],
     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 323",
@@ -956,7 +958,7 @@
      },
      {
       "complexo": "[Pt(NH₃)₄][PtCl₄] (sal verde de Magnus, 1828)",
-      "nota": "o livro diz que, para esta série de Pt(NH₃)₂Cl₂, [Pt(NH₃)₄][PtCl₄] aparentemente não foi relatado, mas os íons são conhecidos"
+      "nota": "isômero de coordenação conhecido da série de fórmula Pt(NH₃)₂Cl₂; o livro diz que, nessa série, [Pt(NH₃)₃Cl][Pt(NH₃)Cl₃] aparentemente não foi relatado (p. 326)"
      }
     ],
     "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 325–326",
@@ -1138,15 +1140,33 @@
   },
   "estrutural_numeros_werner": {
    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 308 (Tabela 9.1)",
-   "nota": "Íons previstos pela teoria de Werner: [Co(NH₃)₆]Cl₃ 4; [Co(NH₃)₅Cl]Cl₂ 3; [Co(NH₃)₄Cl₂]Cl 2; [Co(NH₃)₃Cl₃] 0 (colunas do OCR embaralhadas: conferir na imagem).",
-   "revisao": "ia"
+   "nota": "Íons em solução previstos pela teoria de Werner (Tab. 9.1, conferida na imagem da p. 308).",
+   "revisao": "ia",
+   "itens": [
+    {
+     "composto": "[Co(NH₃)₆]Cl₃",
+     "ions": 4
+    },
+    {
+     "composto": "[Co(NH₃)₅Cl]Cl₂",
+     "ions": 3
+    },
+    {
+     "composto": "[Co(NH₃)₄Cl₂]Cl",
+     "ions": 2
+    },
+    {
+     "composto": "[Co(NH₃)₃Cl₃]",
+     "ions": 0
+    }
+   ]
   }
  },
  "divergencias": [
   {
    "tema": "nome da amônia como ligante",
-   "livro": "amino (Miessler pt-BR, p. 314), com elisão: 'tetramino'",
-   "iupac": "ammine, sem elisão: 'tetraammine' (IUPAC 2015, p. 1042–1043)",
+   "livro": "'amino' (regra 5, p. 314) e 'amina' (Tab. 9.2 cont., p. 312); com prefixo, 'tetramino' (regras 2, 4, 6, 8) e 'tetra-amino' (regra 7, p. 314)",
+   "iupac": "ammine, sem elisão e sem hífen: 'tetraammine' (IUPAC 2015, p. 1042–1043)",
    "decisao": "[DECISÃO DO GABRIEL]; forma oficial em português do Red Book/SBQ: [PENDENTE_FONTE]"
   },
   {
@@ -1163,9 +1183,9 @@
   },
   {
    "tema": "elisão de vogais",
-   "livro": "tetramino, tetra-amino (inconsistente)",
-   "iupac": "nenhuma elisão: 'tetraaqua', 'pentaoxide' (IUPAC 2015, p. 1042)",
-   "decisao": "modelo `nomenclatura.ts` sem elisão (IUPAC)"
+   "livro": "alterna: 'tetramino'/'hexamino' nas regras 2, 4, 6 e 8 e 'tetra-amino' na regra 7 e na Fig. 9.6 (p. 314); 'penta-aqua' e 'tetraidroxi' (sem o h) nas respostas (p. 616)",
+   "iupac": "nenhuma elisão e nenhum hífen: 'tetraaqua', 'pentaoxide' (IUPAC 2015, p. 1042)",
+   "decisao": "o site adota a forma da regra 7 do livro: sem elisão, com hífen entre vogais iguais (tetra-amino, penta-aqua). Ligante que começa com h perde o h após o prefixo, como em 'tetraidroxi' (p. 616): tetraidroxo. A forma oficial adotada no Brasil: [PENDENTE_FONTE]"
   },
   {
    "tema": "cuprato",

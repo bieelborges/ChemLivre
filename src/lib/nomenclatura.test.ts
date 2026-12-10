@@ -29,6 +29,10 @@ describe('peças', () => {
     expect(juntar('di', 'amino')).toBe('diamino');
     expect(juntar('tetra', 'cloro')).toBe('tetracloro');
   });
+  it('antes de h, o h cai, sem hífen: tetra + hidroxo = tetraidroxo ("Tetraidroxiferrato(III)", p. 616)', () => {
+    expect(juntar('tetra', 'hidroxo')).toBe('tetraidroxo');
+    expect(nome({ metal: 'Fe', estadoDeOxidacao: 3, ligantes: [{ id: 'OH', quantidade: 4 }] })).toBe('tetraidroxoferrato(III)');
+  });
   it('a ordem alfabética ignora localizadores e acentos', () => {
     expect(chaveAlfabetica("2,2'-bipiridina")).toBe('bipiridina');
     expect(chaveAlfabetica('1,10-fenantrolina')).toBe('fenantrolina');

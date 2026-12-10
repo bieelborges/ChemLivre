@@ -1,0 +1,39 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Complete o raciocínio para o íon \\ce{[Mn(H2O)6]^3+} (\\ce{Mn^3+}, $d^4$), com $\\Delta_o = 15\\,800\\ \\text{cm}^{-1}$ e $P = 28\\,000\\ \\text{cm}^{-1}$. Escolha a opção certa em cada lacuna.",
+  "lacunas": [
+    {
+      "rotulo": "Comparação entre as energias",
+      "opcoes": ["$\\Delta_o < P$", "$\\Delta_o > P$"],
+      "correta": "$\\Delta_o < P$"
+    },
+    {
+      "rotulo": "Estado de spin previsto",
+      "opcoes": ["spin alto", "spin baixo"],
+      "correta": "spin alto"
+    },
+    {
+      "rotulo": "Configuração",
+      "opcoes": ["$t_{2g}^3e_g^1$", "$t_{2g}^4e_g^0$"],
+      "correta": "$t_{2g}^3e_g^1$"
+    },
+    {
+      "rotulo": "Elétrons desemparelhados",
+      "opcoes": ["4", "2"],
+      "correta": "4"
+    }
+  ],
+  "dicas": [
+    "Olhe só os números: $15\\,800$ é maior ou menor que $28\\,000$?",
+    "O quarto elétron tem duas saídas: emparelhar em $t_{2g}$ (custa $P$) ou subir para $e_g$ (custa $\\Delta_o$). Ele escolhe a mais barata.",
+    "Com o quarto elétron sozinho em $e_g$, nenhum elétron está emparelhado: conte os quatro."
+  ],
+  "resolucao": "Os três primeiros elétrons ocupam os três orbitais $t_{2g}$ sem dúvida. O quarto decide o spin: emparelhar custaria $P = 28\\,000\\ \\text{cm}^{-1}$, subir para $e_g$ custa $\\Delta_o = 15\\,800\\ \\text{cm}^{-1}$. Como $\\Delta_o < P$, ele sobe: spin alto, $t_{2g}^3e_g^1$, 4 desemparelhados. O erro comum é achar que a carga 3+ (que aumenta $\\Delta_o$ em relação ao \\ce{Mn^2+}) já basta para o spin baixo; aumentar $\\Delta_o$ só muda o spin se ele passar de $P$. Note também o elétron único em $e_g$: é a ocupação desigual que torna o \\ce{Mn^3+} de spin alto um caso típico de Jahn–Teller (p. 384–385).",
+  "fonte": {
+    "tipo": "inspirada",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 363–365 (seção 10.3.2, Tabelas 10.5 e 10.6) e p. 385 (Mn(III) e Jahn–Teller)",
+    "dados": "Δo = 15 800 cm⁻¹ e P = 28 000 cm⁻¹ do [Mn(H2O)6]3+: Tabela 10.6, p. 365 (src/data/campo-cristalino.json, delta_o.ions_aquosos; valor ainda a conferir na imagem da página)"
+  },
+  "modulo": "campo-cristalino-e-campo-ligante",
+  "revisao": "ia"
+}

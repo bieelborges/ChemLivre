@@ -11,9 +11,11 @@
 // DECISÕES DESTE MODELO (declaradas na tela; ver `divergencias` no JSON):
 //   (i)  nomes de ligante como no Miessler em português ("amino", "cloro", "aqua"); a IUPAC 2005/2015 usa
 //        "ammine" e "chlorido" (p. 1042–1043). E SEM elisão de vogal: o prefixo fica inteiro. Quando o prefixo
-//        termina na mesma vogal com que o ligante começa (ou o ligante começa com h), põe-se hífen, como o
-//        próprio livro faz em "tetra-aminodiclorocobalto(III)" (regra 7, p. 314) e "penta-aquabromocromo(III)"
-//        (respostas, p. 616). Em outros pontos o livro elide ("tetramino", p. 314): é a divergência declarada.
+//        termina na mesma vogal com que o ligante começa, põe-se hífen, como o próprio livro faz em
+//        "tetra-aminodiclorocobalto(III)" (regra 7, p. 314) e "penta-aquabromocromo(III)" (respostas, p. 616).
+//        O livro alterna: nas regras 2, 4, 6 e 8 ele elide ("tetramino", p. 314). O IUPAC 2015 não elide nem
+//        põe hífen ("tetraaqua", p. 1042). Ligante que começa com h perde o h depois do prefixo, como na resposta
+//        "Tetraidroxiferrato(III)" (p. 616): tetra + hidroxo = tetraidroxo (só esse exemplo; generalização a conferir).
 //   (ii) o estado de oxidação vai entre parênteses junto ao NOME DO METAL, como no Exercício 9.2c
 //        ("diaminotetrabromocobaltato(III) de potássio", p. 315) e na IUPAC (p. 1043);
 //        não no fim do nome do sal (forma da regra 1 do livro, "hexacianoferrato de potássio(III)").
@@ -45,7 +47,7 @@ const T94 = 'Miessler, 5ª ed., p. 313 (Tab. 9.4)';
  * aqui só fica o NOME que entra no nome do complexo, com a página de onde ele veio.
  */
 const NOMES: Record<string, { nome: string; composto: boolean; fonte: string }> = {
-  NH3: { nome: 'amino', composto: false, fonte: 'Miessler, 5ª ed., p. 314 (regra 5)' },
+  NH3: { nome: 'amino', composto: false, fonte: 'Miessler, 5ª ed., p. 314 (regra 5; a Tab. 9.2 cont., p. 312, escreve "amina")' },
   H2O: { nome: 'aqua', composto: false, fonte: 'Miessler, 5ª ed., p. 314 (regra 5) e p. 311 (Tab. 9.2)' },
   Cl: { nome: 'cloro', composto: false, fonte: T92 },
   Br: { nome: 'bromo', composto: false, fonte: T92 },
@@ -85,12 +87,12 @@ export interface Metal {
   nomeAniônico: string;
   fonte: string;
 }
-/** Metais do construtor. Os -ato com página; os demais seguem a regra geral do -ato (regra 6, p. 314). */
+/** Metais do construtor. Cada -ato com o exemplo e a página de onde veio; o niquelato não tem exemplo (pendente). */
 export const METAIS: Readonly<Record<string, Metal>> = {
   Co: { simbolo: 'Co', nome: 'cobalto', nomeAniônico: 'cobaltato', fonte: 'cobaltato: Miessler, Exercício 9.2c, p. 315' },
-  Cr: { simbolo: 'Cr', nome: 'cromo', nomeAniônico: 'cromato', fonte: 'regra geral do -ato (Miessler, regra 6, p. 314)' },
+  Cr: { simbolo: 'Cr', nome: 'cromo', nomeAniônico: 'cromato', fonte: 'cromato: "oxopentaclorocromato(V)", Miessler, Problema 12.3, p. 463' },
   Fe: { simbolo: 'Fe', nome: 'ferro', nomeAniônico: 'ferrato', fonte: 'ferrato: Miessler, regra 9, p. 315' },
-  Ni: { simbolo: 'Ni', nome: 'níquel', nomeAniônico: 'niquelato', fonte: 'regra geral do -ato (Miessler, regra 6, p. 314)' },
+  Ni: { simbolo: 'Ni', nome: 'níquel', nomeAniônico: 'niquelato', fonte: 'niquelato: derivado da regra geral do -ato (Miessler, regra 6, p. 314), sem exemplo no livro nem no artigo IUPAC [PENDENTE_FONTE]' },
   Cu: { simbolo: 'Cu', nome: 'cobre', nomeAniônico: 'cuprato', fonte: 'cuprato: IUPAC 2015, p. 1043, e Miessler, respostas, p. 616' },
   Pt: { simbolo: 'Pt', nome: 'platina', nomeAniônico: 'platinato', fonte: 'platinato: Miessler, regra 6, p. 314' },
   Ag: { simbolo: 'Ag', nome: 'prata', nomeAniônico: 'argentato', fonte: 'argentato: Miessler, regra 9, p. 315' },
@@ -118,14 +120,16 @@ export function prefixo(n: number, composto: boolean): string {
   return p;
 }
 /**
- * Junta prefixo e nome SEM elisão. Hífen quando o prefixo acaba na vogal com que o nome começa ou quando o nome
- * começa com h (tetra-amino, penta-aqua, tetra-hidroxo; di-amino não, pois i ≠ a).
+ * Junta prefixo e nome SEM elisão. Hífen quando o prefixo acaba na vogal com que o nome começa
+ * (tetra-amino, regra 7, p. 314; penta-aqua, p. 616; diamino não, pois i ≠ a).
+ * Nome que começa com h perde o h: tetra + hidroxo = tetraidroxo, como "Tetraidroxiferrato(III)" (p. 616).
  */
 export function juntar(pref: string, nome: string): string {
   if (!pref) return nome;
+  if (nome[0].toLowerCase() === 'h') return pref + nome.slice(1);
   const fim = pref.at(-1)!;
   const ini = nome[0].toLowerCase();
-  return fim === ini || ini === 'h' ? `${pref}-${nome}` : pref + nome;
+  return fim === ini ? `${pref}-${nome}` : pref + nome;
 }
 /** Chave da ordem alfabética: o nome do ligante sem localizadores nem acentos ("2,2'-bipiridina" → "bipiridina"). */
 export function chaveAlfabetica(nome: string): string {
