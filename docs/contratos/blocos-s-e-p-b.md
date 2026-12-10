@@ -28,6 +28,10 @@
 
 ## 5. Questões (`banco-de-questoes`, 5): `blocos-s-e-p-b-01..05`: (1) par inerte: estado mais estável do Pb ou Bi (múltipla), (2) ordenar uma propriedade de um grupo (arrastar), (3) alótropos (múltipla), (4) geometria de um fluoreto de Xe pelo VSEPR (múltipla), (5) inter-halogênio ou halogênio mais oxidante (múltipla). Números e equações só do JSON; sem digitar.
 
+## Ementa de referência (planos de ensino de graduação do acervo, 2026.2; **só escopo, nunca citar a disciplina no site**)
+- Carbono: ligação, híbridos sp³/sp²/sp, **alotropia e propriedades**, compostos com ligação **C–O e C–N**; silício e demais. Nitrogênio: ligações simples e múltiplas, **hidretos e óxidos de N**. Fósforo e demais: **haletos, oxoaletos e oxoácidos**. Oxigênio: alotropia, compostos, peróxidos e superóxidos (já no 8a). Enxofre: **hidretos, haletos e oxoácidos**. Halogênios: propriedades, **ácidos e oxoácidos**, inter-halogênios. Gases nobres e **química do xenônio**. Compostos de **N, P, O e S como ligantes de metais de transição**.
+- **Acréscimos a este contrato:** em `compostos_destaque`, incluir óxidos de N e oxoácidos de P, S e dos halogênios (com página; estruturas só do que o livro traz); uma cena "**oxoácidos: a força cresce com o número de O**" que reaproveita as tendências do módulo 5 (link, sem repetir); cartões "**N, P, O e S como ligantes**" ligando ao módulo 9 (NH₃, PR₃, H₂O, R₂S, com a dureza HSAB do módulo 5); organometálicos do grupo principal: um cartão (decidir aqui ou no 14a).
+
 ## 6. Limites e riscos
 Mesmo risco do 8a (reações e produtos): só o que o livro traz; revisor confere todas as equações e os estados de oxidação. Química de grupo 18 além do Xe: só o que o livro diz.
 
