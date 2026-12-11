@@ -99,17 +99,21 @@ function prender(janela: HTMLElement, quadro: HTMLElement) {
 }
 
 /**
- * Ao abrir, a janela ocupa o canto de cima da cena e termina ANTES do botão (para não cobri-lo).
- * Se a figura for baixa demais para caber uma janela legível, a cena ganha um respiro em cima só enquanto a janela está aberta.
+ * Ao abrir, a janela fica logo ABAIXO do botão (que agora mora na linha da legenda, em cima da figura) e cobre a figura,
+ * sem cobrir o botão nem a legenda. Se a figura for baixa demais para caber uma janela legível, a cena ganha um respiro
+ * embaixo só enquanto a janela está aberta.
  */
 function ajustar(botao: HTMLElement, janela: HTMLElement, quadro: HTMLElement) {
-  quadro.style.paddingTop = '';
+  quadro.style.paddingBottom = '';
   janela.style.maxHeight = '';
+  janela.style.top = '';
   if (celular.matches) { janela.style.transform = ''; aplicado.delete(janela); return; }
-  const topoDoBotao = () => botao.getBoundingClientRect().top - quadro.getBoundingClientRect().top;
-  const falta = ALTURA_MINIMA_JANELA - (topoDoBotao() - 2 * MARGEM);
-  if (falta > 0) quadro.style.paddingTop = `${falta}px`;
-  janela.style.maxHeight = `${topoDoBotao() - 2 * MARGEM}px`;
+  const topo = botao.getBoundingClientRect().bottom - quadro.getBoundingClientRect().top + MARGEM;
+  janela.style.top = `${topo}px`;
+  const espaco = () => quadro.getBoundingClientRect().height - topo - MARGEM;
+  const falta = ALTURA_MINIMA_JANELA - espaco();
+  if (falta > 0) quadro.style.paddingBottom = `${falta}px`;
+  janela.style.maxHeight = `${espaco()}px`;
   prender(janela, quadro);
 }
 
@@ -125,7 +129,7 @@ function abrir(raiz: HTMLElement) {
   raiz.dataset.aberta = '';
   ajustar(botao, janela, quadro);
   janela.focus({ preventScroll: true }); // o leitor de tela anuncia o título da janela
-  // se a janela abriu fora da tela (no computador ela fica ACIMA do botão), rola só o necessário para ela aparecer
+  // se a janela abriu fora da tela (no computador ela fica ABAIXO do botão), rola só o necessário para ela aparecer
   janela.scrollIntoView({ block: 'nearest', behavior: semAnimacao.matches ? 'auto' : 'smooth' });
 }
 
@@ -135,7 +139,7 @@ function fechar(raiz: HTMLElement, devolverFoco = true) {
   janela.hidden = true;
   botao.setAttribute('aria-expanded', 'false');
   delete raiz.dataset.aberta;
-  quadro.style.paddingTop = '';
+  quadro.style.paddingBottom = '';
   if (devolverFoco) botao.focus(); // o foco volta para onde a pessoa estava
 }
 

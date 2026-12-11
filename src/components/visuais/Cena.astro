@@ -8,8 +8,8 @@
 //     <EntendaMelhor titulo="Como a blindagem é calculada">Texto longo…</EntendaMelhor>
 //   </Cena>
 //
-// Layout: a figura ocupa a largura toda; embaixo, a legenda à esquerda e o botão "Entenda melhor" à direita
-// (no celular, tudo em coluna). A janela do "Entenda melhor" abre DENTRO desta cena e não sai dela.
+// Layout (11/12/2026): título → legenda à esquerda e botão "Entenda melhor" à direita → figura na largura toda
+// (no celular, tudo em coluna). A janela do "Entenda melhor" abre DENTRO desta cena, abaixo do botão, e não sai dela.
 // O `id` vira âncora (#formula-zef): é para lá que leva o "ver em contexto" dos termos e da página /conceitos.
 // `ancora` marca o recurso âncora do módulo: fica no topo, mais largo que o texto e com destaque.
 // Quem confere as regras (toda cena tem figura, legenda curta, ids únicos) é src/lib/visual-integridade.test.ts.
@@ -55,11 +55,13 @@ const Titulo = nivel === 3 ? 'h3' : 'h2';
     margin: 0 !important; /* a página do módulo dá margem aos h2 do texto; aqui quem espaça é a cena */
   }
 
-  /* Corpo: grade de 2 colunas. Tudo ocupa a largura inteira, menos a legenda (coluna 1) e o botão (coluna 2),
-     que dividem a mesma linha. `dense` deixa o botão subir para a linha da legenda mesmo que venha antes dela. */
+  /* Corpo (decisão do Gabriel, 11/12/2026: a figura não divide mais a largura com o texto):
+       linha de cima = legenda à esquerda + botão(ões) "Entenda melhor" à direita; embaixo, a FIGURA na largura toda.
+     No MDX a figura vem antes da legenda; quem muda a ordem NA TELA é a propriedade `order` (o MDX dos módulos não muda).
+     `dense` deixa o botão subir para a linha da legenda; vários botões se empilham na coluna da direita. */
   .cena-corpo {
     position: relative; /* a janela do "Entenda melhor" se posiciona e se prende aqui */
-    /* sem transição: o script mede a cena logo depois de mudar o respiro de cima (com "menos animação", o global.css
+    /* sem transição: o script mede a cena logo depois de mudar o respiro de baixo (com "menos animação", o global.css
        daria 0,01 ms de transição a TUDO, e a medida sairia com o valor antigo) */
     transition-property: none;
     display: grid;
@@ -68,23 +70,28 @@ const Titulo = nivel === 3 ? 'h3' : 'h2';
     gap: var(--espaco-3);
     align-items: start;
   }
-  /* figura(s): largura toda. As ilhas (<astro-island>) não ocupam caixa própria, então miramos no que está dentro delas. */
+  /* figura(s): largura toda, depois do texto. As ilhas (<astro-island>) não ocupam caixa própria, então miramos no que está dentro delas. */
   .cena-corpo > :global(:not(astro-island)),
   .cena-corpo > :global(astro-island) > :global(*) {
     grid-column: 1 / -1;
     min-width: 0;
+    order: 1;
   }
   .cena-corpo :global(.legenda-cena) {
     grid-column: 1;
+    order: -2;
   }
   .cena-corpo :global(.entenda-botao) {
     grid-column: 2;
-    justify-self: end;
+    justify-self: end; /* alinhado à borda direita da figura */
+    order: -1;
+  }
+  /* no celular a janela é um painel no fluxo: fica logo depois do seu botão (mesma ordem, e a fonte decide o resto) */
+  .cena-corpo :global(.janela) {
+    order: -1;
   }
 
-  /* Telas largas (decisão do Gabriel, 09/12/2026): a LEGENDA e o botão "Entenda melhor" ficam À DIREITA da figura, para
-     aproveitar a largura e encurtar a página. A cena sai da coluna de leitura (até 1160 px); o texto corrido continua estreito.
-     A figura ocupa as duas linhas da coluna 1; a legenda é a linha 1 e o botão a linha 2 da coluna 2. */
+  /* Telas largas: a cena sai da coluna de leitura (até 1160 px) para a figura ganhar largura; o texto corrido continua estreito. */
   @media (min-width: 960px) {
     .cena {
       --largura-cena: min(calc(100vw - var(--espaco-5) * 2), 1160px);
@@ -92,22 +99,7 @@ const Titulo = nivel === 3 ? 'h3' : 'h2';
       margin-inline: calc((100% - var(--largura-cena)) / 2);
     }
     .cena-corpo {
-      grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
       column-gap: var(--espaco-4);
-    }
-    .cena-corpo > :global(:not(astro-island)),
-    .cena-corpo > :global(astro-island) > :global(*) {
-      grid-column: 1;
-      grid-row: span 2;
-    }
-    .cena-corpo :global(.legenda-cena) {
-      grid-column: 2;
-      grid-row: 1;
-    }
-    .cena-corpo :global(.entenda-botao) {
-      grid-column: 2; /* a linha é automática: vários botões numa cena se empilham sem se cobrir */
-      justify-self: start;
-      align-self: start;
     }
   }
 

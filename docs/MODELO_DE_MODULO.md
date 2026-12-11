@@ -11,16 +11,16 @@
 | Contrato (interfaces) | `docs/contratos/<modulo>.md` | Claude (a partir do modelo `_modelo.md`) | Fixa nomes de dados, funções e componentes **antes** de os agentes trabalharem em paralelo |
 | Mapa de fontes | `docs/fontes/<modulo>.md` | `bibliografo` | Tópico → livro, edição, **página impressa**, ideia em uma frase com palavras próprias |
 | Dados | `src/data/<modulo>*.json` | `bibliografo` | Os números vêm dos livros: todo número com `fonte` (livro + página, ou URL) e `revisao`; sem fonte → `[PENDENTE_FONTE]` |
-| Modelo puro e testes | `src/lib/<modulo>*.ts` ou `src/lab/modelos/` + `*.test.ts` | `construtor-de-ancora` | A química fica **fora da tela**; o teste reproduz o livro (valor com página) e tem um controle plantado |
+| Modelo puro e testes | `src/lib/<modulo>*.ts` ou `src/lab/modelos/` + `*.test.ts` | `construtor-de-modulo` | A química fica **fora da tela**; o teste reproduz o livro (valor com página) e tem um controle plantado |
 | Texto | `src/content/inorganica/<modulo>.mdx` | `redator-de-modulo` | Palavras próprias, **página citada em cada afirmação**, nada de memória sem fonte à frente |
-| Recurso âncora | `src/components/<modulo>/*` | `construtor-de-ancora` | Um por módulo, com capricho; versão leve; teclado; `descricao`; adapta e melhora o que já existe, **em português** |
-| Questões | `src/content/questoes/<modulo>-NN.json` | `banco-de-questoes` | 5 questões **novas** (nunca cópia), dicas em passos, resolução comentada, fonte |
+| Recurso âncora | `src/components/<modulo>/*` | `construtor-de-modulo` | Um por módulo, com capricho; versão leve; teclado; `descricao`; adapta e melhora o que já existe, **em português** |
+| Questões | `src/content/questoes/<modulo>-NN.json` | `redator-de-modulo` | 5 questões **novas** (nunca cópia), dicas em passos, resolução comentada, fonte |
 | Revisão independente | `docs/revisoes/<modulo>.md` | `revisor-de-fontes` | Só lê e relata; quem escreveu não é quem confere |
-| Diário e glossário | `DIARIO.md`, `GLOSSARIO.md` | `escriba-do-professor` | Modo professor: o que aprendeu, analogia, tarefa pequena |
+| Diário e glossário | `DIARIO.md`, `GLOSSARIO.md` | coordenador (Claude principal) | Modo professor: o que aprendeu, analogia, tarefa pequena |
 
 > **Atualização de 09/12/2026 (módulos "visual primeiro"):** os módulos novos usam `formato: visual`: âncora no topo e uma `<Cena>` por conceito
-> (figura + `<Legenda>` ≤ 50 palavras + `<EntendaMelhor>`), com termos `<Termo id>` ligados a `src/data/conceitos.json`. Dono do glossário: `curador-de-conceitos`;
-> plano de figuras: `curador-de-figuras` (`docs/figuras/<modulo>.md`). Contrato: `docs/contratos/visual-infra.md`. As regras 7 e 8 de interação do `CLAUDE.md`
+> (figura + `<Legenda>` ≤ 50 palavras + `<EntendaMelhor>`), com termos `<Termo id>` ligados a `src/data/conceitos.json`. Dono do glossário: `redator-de-modulo`;
+> origem de cada figura: `construtor-de-modulo` (relata no fim; desde 11/12/2026 não há mais plano de figuras separado). Contrato: `docs/contratos/visual-infra.md`. As regras 7 e 8 de interação do `CLAUDE.md`
 > (cartão junto ao item; tamanho/cor/valor combináveis, espectro como legenda) valem para toda figura nova.
 
 ## 2. Esquema do texto do módulo (como o `vsepr.mdx`)

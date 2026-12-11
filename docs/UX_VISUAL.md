@@ -2,7 +2,7 @@
 
 > Valem para todos os módulos "visual primeiro". Os agentes leem este arquivo antes de construir ou revisar figuras.
 
-1. **Menos página, mais tela.** Legenda e botão "Entenda melhor" ficam **à direita** da figura em telas largas (`Cena.astro`); no celular, em coluna. Figura grande só se o conceito exigir.
+1. **A figura tem a largura toda.** Ordem da cena (`Cena.astro`, revisto em 11/12/2026): título → legenda à esquerda e botão "Entenda melhor" à direita, na mesma linha → **figura na largura inteira** da cena. A janela abre abaixo do botão, sobre a figura. No celular, tudo em coluna. *(Até 11/12 a legenda ficava à direita da figura e roubava cerca de 1/3 da largura; o Gabriel pediu a mudança.)* Figura grande só se o conceito exigir.
 2. **Sem poluição visual.** Cada figura mostra uma ideia. Rótulos, valores e explicações **escondidos até clicar ou passar o mouse** (cartão colado ao item). Se a figura precisa de parágrafo para ser entendida, redesenhe a figura.
 3. **Pouco texto na página.** Texto específico de um conceito vai para janela (`EntendaMelhor`) ou `Termo`. A legenda tem uma frase de ação ("arraste…", "compare…"), não uma aula.
 4. **Sem recurso repetido.** Se a âncora já mostra uma operação/conceito, as cenas seguintes não repetem o mesmo recurso grande: usam tabela, mapa ou cartão enxuto.

@@ -1,79 +1,61 @@
-# Equipe de agentes do Chem Livre (Fase 5)
+# Equipe de agentes do Chem Livre (Fase 5, enxuta desde 11/12/2026)
 
 > **Para que serve:** dividir o trabalho repetitivo de cada módulo por **tipo de tarefa**, deixando rodar ao mesmo tempo o que não
 > depende de outra coisa. O Claude principal é o **coordenador**; os agentes são especialistas com **dono de arquivos** e regras fixas.
 > Definições em `.claude/agents/*.md`. Modelo do que cada um entrega: `docs/MODELO_DE_MODULO.md`.
 
-## 1. Quem faz o quê (11 agentes)
+## 1. Quem faz o quê (equipe enxuta, decisão de 11/12/2026)
 
-| Agente | Entrega | Escreve só em | Depende de |
+> **Por que mudou:** na onda A (09/12) e nos módulos 5 a 10, cada módulo chegou a 8 ou 9 agentes; cada um começava lendo 4 documentos longos,
+> rodava os 700+ testes, testava no navegador, e a revisão tinha segunda rodada. Construtores e revisores gastaram 250 a 350 mil tokens cada.
+> Agora são **4 agentes por módulo**, cada um lê **só o contrato**, roda **só os próprios testes**, e há **uma** revisão.
+
+| Agente | Modelo | Entrega | Escreve só em |
 |---|---|---|---|
-| `bibliografo` | mapa de fontes com **página impressa** e os **dados** que saem delas (com `fonte` e `revisao`) | `docs/fontes/<modulo>.md`, `src/data/<modulo>*.json` | plano e contrato aprovados |
-| `curador-de-conceitos` (modelo intermediário) | conceitos do glossário clicável, com definição curta, fonte com página e mapa de onde reaparecem | `src/data/conceitos.json` | mapa de fontes, contrato |
-| `curador-de-figuras` (modelo intermediário) | plano de figuras por cena: redesenhar, imagem livre ou animação, com licença conferida | `docs/figuras/<modulo>.md` | mapa de fontes, contrato |
-| `extrator-de-textos` (modelo intermediário) | texto pesquisável (por página) de PDF, DOCX, PPTX etc. de `referencias/` ou de uma pasta do OneDrive que o Gabriel nomear, com índice | `referencias-texto/` (fora do Git), `ferramentas/extrair-texto*` | só quando o Gabriel pedir; lê as origens, nunca altera |
-| `redator-de-modulo` (**roteirista de cenas**, modelo simples) | MDX visual primeiro: cenas de ≤ 50 palavras, janelas "Entenda melhor", termos do glossário | `src/content/inorganica/<modulo>.mdx`, entradas do módulo em `src/data/conceitos.json` | mapa de fontes e dados, contrato |
-| `construtor-de-visuais` (**modelo de maior raciocínio**) | figuras e cenas da biblioteca visual (SVG, gráficos, fórmulas vivas, 3D), redesenhadas a partir de fórmulas e dados | `src/components/visuais/`, `src/components/<modulo>/` | mapa de fontes (figuras de referência), contrato |
-| `construtor-de-ancora` | **modelo puro com testes** (a química fora da tela) e o recurso âncora interativo; confirma as inspirações do módulo | `src/lib/<modulo>*`, `src/lab/modelos/<modulo>*`, `src/components/<modulo>/`, a entrada do módulo em `src/data/inspiracoes.json` | dados do bibliografo, contrato |
-| `banco-de-questoes` | 5 questões novas com dicas e resolução | `src/content/questoes/<modulo>-NN.json` | mapa de fontes e dados (e o modelo, para conferir números, quando pronto) |
-| `bancada-e-equipamentos` | experimentos de bancada e equipamentos 3D | `src/lab/`, `src/components/lab/`, `src/data/lab/`, `src/data/equipamentos/`, páginas de laboratório e equipamentos, `ferramentas/gerar-*` | independe dos módulos (faixa própria) |
-| `revisor-de-fontes` | relatório independente (lê o resto, **não edita**) | `docs/revisoes/<modulo>.md` | tudo acima pronto |
-| `escriba-do-professor` | diário, glossário, tarefa pequena | `DIARIO.md`, `GLOSSARIO.md` | revisão e integração prontas |
+| `bibliografo` | sonnet | mapa de fontes com **página impressa**, **dados** com `fonte` e `revisao`, figuras de referência | `docs/fontes/<modulo>.md`, `src/data/<modulo>*.json` |
+| `construtor-de-modulo` | opus | **modelo puro com testes**, **âncora** e **figuras das cenas** (decide a origem de cada figura) | `src/lib/<modulo>*`, `src/components/<modulo>/` (genéricos novos só se o contrato listar) |
+| `redator-de-modulo` | sonnet | **MDX** visual primeiro, entradas do **glossário** e as **5 questões** | `src/content/inorganica/<modulo>.mdx`, `src/data/conceitos.json`, `src/content/questoes/<modulo>-NN.json` |
+| `revisor-de-fontes` | sonnet | relatório independente: **todo número**, os pontos ⚠️, erro conceitual, cópia (não edita) | `docs/revisoes/<modulo>.md` |
 
-Por que **os dados ficam com o bibliografo**: os números vêm dos livros; quem acha a página é quem transcreve o valor e a sua fonte, num só
-lugar. O **modelo puro** fica com o construtor, que é quem o usa; continua separado da tela (`src/lib`), com testes contra o livro.
-*(A pesquisa de recursos existentes foi feita uma vez, para as 15 âncoras, e não tem mais agente: o construtor só a confirma e atualiza.)*
+**Fora do ciclo do módulo:** `extrator-de-textos` (indexa fontes em `referencias-texto/`, só quando o Gabriel pedir) e `bancada-e-equipamentos`
+(laboratório e equipamentos, faixa própria, caso a caso).
 
-**O Claude principal (coordenador) é o único que:** escreve plano e contrato, resolve conflito entre agentes, mexe nos arquivos compartilhados
-(`CLAUDE.md`, `src/content.config.ts`, páginas da trilha, `package.json`, `docs/FONTES.md`), roda `npm run build`, faz commit e `git push`.
-Agentes **não comitam** e **não rodam o build** (rodam só `npm run testar`).
+**Saíram (absorvidos):** `construtor-de-ancora` + `construtor-de-visuais` + `curador-de-figuras` → `construtor-de-modulo`;
+`curador-de-conceitos` + `banco-de-questoes` → `redator-de-modulo`; `escriba-do-professor` → o coordenador escreve o diário (curto).
+
+**O Claude principal (coordenador) é o único que:** escreve plano e contrato, mexe nos arquivos compartilhados (`CLAUDE.md`, `src/content.config.ts`,
+páginas da trilha, `package.json`, `docs/FONTES.md`), roda a **suíte inteira, o build e a auditoria de UX (uma vez)**, aplica as correções
+da revisão **numa leva só**, escreve o `DIARIO.md` e faz commit.
 
 ## 2. Ordem de execução de um módulo
 
 ```
-0  Claude + Gabriel ── plano (1 página) + contrato ──► aprovação
-1  bibliografo ── mapa de fontes + dados                       (sequencial: tudo depende dele)
-2  roteirista (redator-de-modulo)  ║  construtor-de-visuais  ║  construtor-de-ancora  ║  banco-de-questoes     (em paralelo)
-        (o construtor faz primeiro o modelo testado e avisa; o banco de questões confere seus números com ele)
-3  revisor-de-fontes                                           (depois de tudo; independente de quem escreveu)
-4  Claude ── integra (build, testes), corrige o que o revisor achou, mostra ao Gabriel
-5  escriba-do-professor ── diário, glossário, tarefa pequena
-6  Claude ── commit (+ push, se o Gabriel pedir)
+0  Claude + Gabriel ── contrato (com as decisões de convenção JÁ fechadas) ──► aval do Gabriel para construir
+1  bibliografo ── mapa de fontes + dados
+2  construtor-de-modulo  ║  redator-de-modulo        (em paralelo; o redator usa as funções testadas do construtor para os números das questões)
+3  revisor-de-fontes ── uma rodada
+4  Claude ── suíte + build + auditoria de UX, correções numa leva, diário, commit
 ```
 
-O que **não** dá para paralelizar (interdependente ou em sequência): 0 → 1 → 2 → 3 → 4 → 5 → 6; e o **componente genérico** que um módulo cria e
-outro reaproveita (ver abaixo) tem de existir antes do módulo que o usa.
+**Orçamento por módulo:** 4 agentes, 1 revisão. Sem segunda revisão das correções; se o revisor achar algo crítico, o coordenador
+corrige e confere sozinho aquele ponto.
 
-## 3. Módulos em paralelo (ondas)
+## 3. Um módulo por vez
 
-Módulos diferentes são independentes entre si, **exceto** quando um reaproveita um componente que o outro cria. Para o Gabriel conseguir
-revisar por amostragem, rodamos **3 módulos por vez**:
+As ondas de 3 módulos (A a E) foram **suspensas** em 09/12/2026 para controlar o custo: um módulo por vez, cada um com o aval do Gabriel.
+Ordem e dependências dos módulos restantes: `docs/planos/ondas-b-c.md` e os contratos em `docs/contratos/`.
 
-| Onda | Módulos | Componente genérico criado | Observação |
-|---|---|---|---|
-| A | 1 Estrutura atômica · 3 Simetria · 4 TLV e TOM | `TabelaPeriodica` (1) · `DiagramaEnergia` e `Orbital3D` (4) | os três são independentes |
-| B | 5 Ácidos e bases · 6 Sólidos iônicos · 7 Redox | `Cristal3D` (6) · `GraficoSVG` (7) | independentes |
-| C | 8 Blocos s e p · 9 Coordenação e isomeria · 10 Campo cristalino | — | 8 usa a `TabelaPeriodica` (onda A); 10 usa o `DiagramaEnergia` (onda A) |
-| D | 11 Espectroscopia · 12 Equilíbrio em complexos · 13 Mecanismos | — | 11 usa `DiagramaEnergia` e o espectro do laboratório |
-| E | 14 Bloco d e organometálica · 15 Lantanídeos · 16 Bioinorgânica (opcional) | `Proteina3D` (16) | 14 e 15 reaproveitam `TabelaPeriodica` e `Orbital3D` |
+## 4. Regras que valem para todos os agentes (o bloco "Regras comuns" de cada definição)
 
-**Faixa paralela, independente das ondas:** `bancada-e-equipamentos` (próximos experimentos e equipamentos), aprovada caso a caso.
-**Já feita:** a pesquisa de recursos existentes (37 recursos em 15 âncoras, `src/data/inspiracoes.json`); o construtor confirma links e licenças do seu módulo.
-
-## 4. Regras que valem para todos os agentes
-
-1. Ler antes de começar: `CLAUDE.md`, `docs/MODELO_DE_MODULO.md` e o contrato do módulo. Idioma: português do Brasil.
-2. **Só escrever nos arquivos que são seus** (tabela acima). Se precisar de outro, pedir ao coordenador no relatório.
-3. **Nunca inventar valor.** Sem fonte com página → `[PENDENTE_FONTE]` e avisar. Texto com palavras próprias; nada copiado de livro, apostila ou figura.
-4. `referencias/` **nunca** vai ao Git. Livros escaneados: `ferramentas/ocr-pdf.js` (e conferir a página olhando a imagem).
-5. Código comentado em português, de forma didática (o Gabriel está aprendendo). Nada de formulário; tudo com teclado e `descricao`.
-6. Rodar `npm run testar` antes de entregar; **não** rodar `npm run build` nem comitar.
-7. **Relatório final** (curto), sempre neste formato: **Feito** (arquivos) · **Testes** (resultado) · **Pendências e dúvidas para o Gabriel** · **O que precisa de outro agente ou do coordenador**.
-8. Estado de revisão de tudo o que for novo: `ia`. Nunca marcar `comunidade` nem `autor`.
+1. Ler **só o contrato e o que ele aponta**; nada de reler `CLAUDE.md`, este arquivo ou `MODELO_DE_MODULO.md` inteiros.
+2. Fontes pelo **texto extraído** (`grep` em `referencias-texto/`); imagem de página só para número duvidoso. Não ler a mesma página duas vezes.
+3. Só escrever nos próprios arquivos. **Nunca inventar valor** (`[PENDENTE_FONTE]`). Palavras próprias. `referencias/` fora do Git.
+4. Rodar **só os testes do próprio trabalho**; build, suíte inteira, navegador e commit são do coordenador.
+5. **Uma entrega**, relatório curto: Feito · Testes · Dúvidas para o Gabriel · Para o coordenador. Estado de revisão: `ia`.
 
 ## 5. Como chamar
 
-Na conversa, peça ao Claude principal: *"rode a onda A do plano"* ou *"chame o bibliografo para o módulo 1"*. Ele aciona os agentes (ao
+Na conversa, peça ao Claude principal: *"construa o módulo 11"* ou *"chame o bibliografo para o módulo 11"*. Ele aciona os agentes (ao
 mesmo tempo quando são independentes) e junta os resultados. Você também pode citar um agente pelo nome. **As definições são lidas
 quando a sessão começa:** depois de criar ou mudar um arquivo em `.claude/agents/`, abra uma sessão nova (ou use o comando `/agents`).
 
@@ -84,11 +66,10 @@ quando a sessão começa:** depois de criar ou mudar um arquivo em `.claude/agen
 - **Erro de química que passa em todas as conferências:** a defesa é a **fonte com página** + teste contra o livro + amostragem do Gabriel. IA conferindo IA tem pontos cegos parecidos; por isso o estado fica `ia`.
 - **Custo:** cada agente começa do zero; por isso o contrato e o mapa de fontes são curtos e completos.
 
-## 7. Modelos por agente (decisão de 28/11/2026)
-- **Texto, simples:** `redator-de-modulo` (roteirista), `banco-de-questoes` e `escriba-do-professor` usam o modelo mais simples (`haiku`).
-- **Raciocínio e construção:** `construtor-de-ancora`, `construtor-de-visuais`, `bancada-e-equipamentos` (3D) e `revisor-de-fontes` usam o modelo de maior capacidade (`opus`).
-- `bibliografo` (extrai dados dos livros e confere páginas) fica em `sonnet`: não é texto livre, é leitura e conferência; pode subir ou descer a pedido.
-- O texto simples é compensado pela **revisão independente forte**: quem escreve com modelo simples é conferido pelo revisor de maior capacidade.
+## 7. Modelos por agente (revisto em 11/12/2026)
+- `construtor-de-modulo` e `bancada-e-equipamentos`: **opus** (3D e figuras são onde o raciocínio paga).
+- `bibliografo`, `redator-de-modulo`, `revisor-de-fontes`, `extrator-de-textos`: **sonnet**. O revisor desceu de opus porque agora o escopo é
+  focado (números e ⚠️, com o texto já extraído); a defesa principal continua sendo a **fonte com página** + teste contra o livro + amostragem do Gabriel.
 
 ## 8. Figuras: de onde vêm (decisão de 28/11/2026)
 1. `referencias/` (livros, artigos, slides) serve para **conferir se o recurso visual faz sentido** e como é feito; **não pode ser publicado** (acervo sem permissão): redesenhar com código a partir de fórmulas e dados.

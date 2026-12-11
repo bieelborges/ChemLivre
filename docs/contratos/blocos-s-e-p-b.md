@@ -14,7 +14,7 @@
 - `alotropos`: C (grafite, diamante, fulerenos, grafeno/nanotubos se citados), P (branco, vermelho, preto), O (O₂, O₃), S (S₈ e outros citados), com propriedade e página.
 - `compostos_destaque`: poucos e com página (ex.: óxidos/hidretos do grupo 14, NH₃/N₂ e óxidos de N, inter-halogênios, fluoretos de Xe com geometria pelo VSEPR), equações **só as do livro**; equação que o agente balancear leva `balanceada_por_nos: true`.
 
-## 2. Modelo puro (`construtor-de-ancora`): `src/lib/blocos-s-e-p-b.ts` + `.test.ts`
+## 2. Modelo puro (`construtor-de-modulo`): `src/lib/blocos-s-e-p-b.ts` + `.test.ts`
 `estadoMaisEstavel(elemento)` (do JSON, não deduzido), `parInerte(grupo)` → como o estado mais estável muda descendo o grupo (só com dado), `balanceada(equacao)` (reaproveite a do 8a, sem copiar: importe), `geometriaXe(formula)` pelo VSEPR do módulo 2 (`src/lib/` existente) com teste contra o livro. Testes com constantes do livro escritas no teste (valor e página no nome) e controles plantados que reprovam (trocar o estado mais estável do Pb numa cópia do JSON; equação desbalanceada).
 
 ## 3. Componentes, em `src/components/blocos-s-e-p/` (sufixo para não colidir com o 8a)
@@ -26,7 +26,7 @@
 ## 4. Texto (`redator-de-modulo`): `src/content/inorganica/blocos-s-e-p-b.mdx` (NOVO)
 ≈ 6 cenas, legenda ≤ 50 palavras com frase de ação: (1) âncora par inerte · (2) grupo 14: carbono e silício (catenação, alótropos) · (3) grupo 15: N₂ e fósforo · (4) grupo 16: O₂/O₃ e enxofre · (5) halogênios e inter-halogênios · (6) gases nobres e fluoretos de xenônio. Processos industriais só em `EntendaMelhor`. Conceitos novos (≈ 8): efeito do par inerte, catenação, alótropo, inter-halogênio, poli-haleto, gás nobre, fulereno… (reaproveitar os existentes). `estado: em-breve`; h2 → h3. Atualizar o `resumo` do 8a (hoje diz "A parte B cobrirá…") só para apontar a página nova.
 
-## 5. Questões (`banco-de-questoes`, 5): `blocos-s-e-p-b-01..05`: (1) par inerte: estado mais estável do Pb ou Bi (múltipla), (2) ordenar uma propriedade de um grupo (arrastar), (3) alótropos (múltipla), (4) geometria de um fluoreto de Xe pelo VSEPR (múltipla), (5) inter-halogênio ou halogênio mais oxidante (múltipla). Números e equações só do JSON; sem digitar.
+## 5. Questões (`redator-de-modulo`, 5): `blocos-s-e-p-b-01..05`: (1) par inerte: estado mais estável do Pb ou Bi (múltipla), (2) ordenar uma propriedade de um grupo (arrastar), (3) alótropos (múltipla), (4) geometria de um fluoreto de Xe pelo VSEPR (múltipla), (5) inter-halogênio ou halogênio mais oxidante (múltipla). Números e equações só do JSON; sem digitar.
 
 ## Ementa de referência (planos de ensino de graduação do acervo, 2026.2; **só escopo, nunca citar a disciplina no site**)
 - Carbono: ligação, híbridos sp³/sp²/sp, **alotropia e propriedades**, compostos com ligação **C–O e C–N**; silício e demais. Nitrogênio: ligações simples e múltiplas, **hidretos e óxidos de N**. Fósforo e demais: **haletos, oxoaletos e oxoácidos**. Oxigênio: alotropia, compostos, peróxidos e superóxidos (já no 8a). Enxofre: **hidretos, haletos e oxoácidos**. Halogênios: propriedades, **ácidos e oxoácidos**, inter-halogênios. Gases nobres e **química do xenônio**. Compostos de **N, P, O e S como ligantes de metais de transição**.

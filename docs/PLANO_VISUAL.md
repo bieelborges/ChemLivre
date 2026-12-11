@@ -94,7 +94,7 @@ Uma dúzia de modelos de figura cobre quase toda a trilha. Cada um é um compone
 
 ## 8. Mudança na equipe de agentes
 - **`redator-de-modulo` → "roteirista de cenas"**: escreve o roteiro (cenas, legendas de ≤ 50 palavras, termos) e **move** o texto longo para os "Entenda melhor". Não cria cena sem figura.
-- **Novo: `construtor-de-visuais`**: constrói as figuras da biblioteca (seção 4) e as cenas, a partir do roteiro; o `construtor-de-ancora` continua com a âncora e o modelo puro.
+- **`construtor-de-modulo`** (desde 11/12/2026, junta os antigos construtores de âncora e de visuais): constrói o modelo puro, a âncora e as figuras das cenas.
 - **`bibliografo`**: acrescenta ao mapa de fontes o **conceito → página** (alimenta `conceitos.json`).
 - **`revisor-de-fontes`**: confere também (a) toda cena tem figura, (b) a figura **ensina o conceito certo** (átomo de Bohr × orbitais: a figura do átomo precisa dizer "modelo esquemático"), (c) limite de palavras, (d) termos e links.
 - Contrato por módulo ganha uma tabela **conceito → figura → dados → termos → "entenda melhor"**.
@@ -113,7 +113,7 @@ Custo real: é **bem maior** que escrever texto: cada figura é um componente te
 4. **Commitar antes** a versão atual (texto primeiro) como ponto de partida? Assim nada do que foi gerado se perde, e o redesenho parte dela.
 
 ## 11. Ajustes aprovados junto com o plano (28/11/2026)
-1. **Modelos:** agentes de **texto** (roteirista, questões, escriba) no modelo mais simples; **revisão** e **construção 3D/visual** no de maior raciocínio (`docs/AGENTES.md`, seção 7).
+1. **Modelos:** construção 3D/visual no de maior raciocínio; texto, dados e revisão no intermediário (`docs/AGENTES.md`, seção 7, revisto em 11/12/2026).
 2. **Figuras:** conferir nas referências (`referencias/`: livros, artigos, slides) se o recurso visual faz sentido; imagens de banco livre quando houver; **sem gerar imagem por IA**; se preciso, **desenhar a partir de fórmulas**, com a skill `manim` (estilo 3Blue1Brown) para animações.
    ⚠️ **Direitos:** o acervo `referencias/` não pode ser publicado (regra crítica do `CLAUDE.md`). As figuras dele servem de **modelo** e são **redesenhadas**; só entra no site imagem livre (CC0, CC BY...) com crédito em `/creditos`. Se o Gabriel quiser publicar figura de livro, é preciso autorização do detentor dos direitos, caso a caso.
 3. **Commit** da versão "texto primeiro" antes do redesenho (feito em 28/11/2026).

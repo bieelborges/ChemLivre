@@ -292,3 +292,9 @@ Peça de interface escrita uma vez e usada em vários lugares, como o `CartaoIte
 Palavra do texto que, ao tocar, abre um cartão com a definição curta, a fonte e o link para o módulo onde o conceito é tratado a fundo. Os termos moram em `src/data/conceitos.json`; um termo que não existe nesse arquivo impede a construção do site.
 *Analogia:* o índice remissivo de um livro-texto: a palavra leva você à página certa, e o mesmo conceito pode aparecer em mais de um capítulo.
 
+
+## Fase 5 — layout da cena e equipe enxuta (11/12/2026)
+
+**`order` (CSS)**
+Propriedade que muda a ordem em que os elementos aparecem **na tela** sem mudar a ordem em que estão escritos no arquivo. Foi o que permitiu subir a legenda e o botão "Entenda melhor" para cima da figura nos 10 módulos sem editar nenhum MDX.
+*Analogia:* o roteiro de aula prática lista os reagentes numa ordem, mas na bancada você os arruma na ordem em que vai usar; o roteiro (o arquivo) não muda.

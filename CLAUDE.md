@@ -56,7 +56,7 @@ Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel adminis
   `ferramentas/gerar-espectrofotometro.mjs`, kit MIT em `ferramentas/anatomia-kit/`, texto em `src/data/equipamentos/`). **Fase 5 em andamento, onda A (módulos 1, 3 e 4) refeita no formato "visual primeiro" em 09/12/2026**, commitada (ffe50cc) e à espera da conferência do Gabriel:
   `estado` segue `em-breve` nos três (revisões independentes em `docs/revisoes/*-visual.md`: nenhum pode ir como `disponivel` antes da conferência).
   Infraestrutura: `Cena`, `Legenda`, `EntendaMelhor`, `Termo`, `CartaoItem` (popover colado ao item, para figuras Svelte), `EspectroLegenda`, `FormulaViva`, `GraficoSVG`,
-  `DistribuicaoRadial`, `DiagramaCaixas`, `conceitos.json` (54 conceitos), `/conceitos`, `visual-integridade`. Agentes: 11 (`curador-de-conceitos`, `curador-de-figuras`, `extrator-de-textos`).
+  `DistribuicaoRadial`, `DiagramaCaixas`, `conceitos.json` (54 conceitos), `/conceitos`, `visual-integridade`. Agentes: **equipe enxuta de 4 por módulo desde 11/12/2026** (`bibliografo`, `construtor-de-modulo`, `redator-de-modulo`, `revisor-de-fontes`; mais `extrator-de-textos` e `bancada-e-equipamentos` fora do ciclo).
   **Módulo 5 (ácidos e bases) construído em 09/12/2026** num fluxo enxuto (um módulo por vez, agentes em Sonnet, um revisor): contrato `docs/contratos/acidos-e-bases.md`, revisão `docs/revisoes/acidos-e-bases-visual.md`; `estado: em-breve` até a conferência do Gabriel (677 testes, 28 páginas). **Próximo:** conferência do Gabriel dos módulos 1–5 (ver `DIARIO.md`), depois módulo 6 (contrato em `docs/contratos/solidos-ionicos.md`), 7, 8 (em 8a e 8b), 9, 10, um de cada vez; plano das ondas B e C aprovado em 10/12/2026 em `docs/planos/ondas-b-c.md`.
 - **Módulo 6 (sólidos iônicos e bandas) construído em 10/12/2026** (contrato `docs/contratos/solidos-ionicos.md`, revisão `docs/revisoes/solidos-ionicos-visual.md`, 6 cenas, 5 questões, 731 testes); `estado: em-breve` até a conferência do Gabriel. Plano das ondas B e C (módulos 6 a 10, módulo 8 em 8a e 8b) aprovado em `docs/planos/ondas-b-c.md`.
 - **Módulos 7, 8a, 9 e 10 construídos e comitados em 10/12/2026** (`em-breve`; revisões em `docs/revisoes/`; as correções da revisão do módulo 10 ainda **não** foram aplicadas). **Contratos escritos para todos os módulos restantes** (8b, 11, 12, 13, 14 em 14a/14b, 15, 16) em `docs/contratos/`, com a seção "Ementa de referência" tirada dos planos de ensino de graduação do acervo (só escopo; nunca citar a disciplina). **Construção só com o aval do Gabriel, módulo a módulo** (custo de tokens). Cada contrato termina com "Decisões para o Gabriel antes de construir".
@@ -90,13 +90,13 @@ Até lá, tudo fica no nível de partida e o site diz isso com discrição:
 
 ## Fase 5 — equipe de agentes (decisão de 28/11/2026)
 O trabalho repetitivo de cada módulo é dividido por **tipo de tarefa** entre agentes especialistas (`.claude/agents/`), em paralelo quando
-não há dependência. O Claude principal é o coordenador (plano, contrato, build, commit). **Leia `docs/AGENTES.md`** (agora com `curador-de-conceitos`, dono de `conceitos.json`, e `curador-de-figuras`, que planeja a origem de cada figura em `docs/figuras/<modulo>.md`) (papéis, dono de arquivos,
-ordem, ondas de 3 módulos) e **`docs/MODELO_DE_MODULO.md`** (o que o VSEPR e as Fases 3–4 ensinaram, para replicar). Ondas: A (1, 3, 4),
+não há dependência. O Claude principal é o coordenador (plano, contrato, build, commit). **Leia `docs/AGENTES.md`** (equipe enxuta de 11/12/2026: 4 agentes por módulo, cada um lê só o contrato e roda só os próprios testes; uma revisão; suíte, build, auditoria e diário com o coordenador) (papéis, dono de arquivos,
+ordem; ondas suspensas, um módulo por vez) e **`docs/MODELO_DE_MODULO.md`** (o que o VSEPR e as Fases 3–4 ensinaram, para replicar). Ondas: A (1, 3, 4),
 B (5, 6, 7), C (8, 9, 10), D (11, 12, 13), E (14, 15, 16). Contratos em `docs/contratos/`, mapas de fontes em `docs/fontes/`,
 revisões independentes em `docs/revisoes/`. **Inspirações por âncora** (recursos que já existem, com licença e "lacuna") em
 `src/data/inspiracoes.json`, mostradas em `/creditos`. Livros escaneados: `ferramentas/ocr-pdf.js` (Mac).
 
-**Regras de UX/UI das figuras** (revisão do Gabriel, 09/12/2026): `docs/UX_VISUAL.md` (legenda à direita, sem poluição, controles fixos, tabelas largas, fluxograma de verdade). Agentes leem antes de construir.
+**Regras de UX/UI das figuras** (revisão do Gabriel, 09/12/2026): `docs/UX_VISUAL.md` (legenda e "Entenda melhor" sob o título e figura na largura toda, desde 11/12/2026; sem poluição, controles fixos, tabelas largas, fluxograma de verdade). Agentes leem antes de construir.
 
 **Colaboração com outros modelos de IA** (09/12/2026, para economizar tokens): ver `docs/COLABORACAO_EXTERNA.md` (divisão de tarefas, privacidade, fluxo) e `docs/briefings/`. Só o Claude Code integra, confere fonte e comita.
 
