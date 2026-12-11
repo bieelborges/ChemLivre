@@ -482,7 +482,9 @@
     cursor: pointer;
   }
   .peca:focus-visible {
-    outline: none;
+    /* contorno visível do foco do teclado, além do traço destacado (auditoria de UX, 11/12/2026) */
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
   }
   .peca:focus-visible .fase-mais,
   .peca:focus-visible .p-sobra,

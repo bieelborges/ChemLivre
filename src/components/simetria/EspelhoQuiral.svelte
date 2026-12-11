@@ -206,6 +206,12 @@
     max-width: 100%;
     overflow-x: auto;
   }
+  /* quem rola é a região .rolagem (acessível pelo teclado); anula a regra global da página que faz toda tabela do texto
+     rolar sozinha (seletor mais específico que ".texto table") */
+  div.rolagem table {
+    display: table;
+    overflow: visible;
+  }
   table {
     border-collapse: collapse;
   }

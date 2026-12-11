@@ -384,8 +384,14 @@ describe('campo ligante: GOL pela simetria Oh (Miessler, 10.3.1, p. 357–363)',
     const sigma = deltaNoDiagrama(niveisOM('σ-doador'));
     expect(deltaNoDiagrama(niveisOM('π-doador'))).toBeLessThan(sigma);
     expect(deltaNoDiagrama(niveisOM('π-receptor'))).toBeGreaterThan(sigma);
-    // com π há 18 OM: 15 + 3 do GOL π de simetria T2g (os outros GOL π não entram no desenho)
-    expect(niveisOM('π-receptor').reduce((s, x) => s + x.orbitais, 0)).toBe(18);
+    // com π há 24 OM no desenho: 15 do σ + 3 do GOL π T2g + 6 do T1g + T2u (não ligantes, Fig. 10.7, p. 360–361).
+    // O GOL π de simetria T1u se mistura com o t1u σ e não é desenhado à parte.
+    for (const t of ['π-doador', 'π-receptor'] as const) {
+      const n = niveisOM(t);
+      expect(n.reduce((s, x) => s + x.orbitais, 0), t).toBe(24);
+      expect(n.find((x) => x.id === 't1g-t2u')?.carater, t).toBe('nao-ligante');
+    }
+    expect(niveisOM('σ-doador').some((x) => x.id === 't1g-t2u')).toBe(false);
   });
   it('cada simetria dos OM tem parceiro no metal (p. 358)', () => {
     for (const s of ['A1g', 'Eg', 'T1u', 'T2g']) expect(ORBITAIS_DO_METAL[s], s).toBeTruthy();

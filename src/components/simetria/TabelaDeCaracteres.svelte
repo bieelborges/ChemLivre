@@ -38,8 +38,10 @@
     modo?: 'ler' | 'ortogonalidade';
     /** descrição em texto da figura (obrigatória, para leitor de tela) */
     descricao: string;
+    /** contexto curto que distingue esta tabela de outra igual na mesma página (nome acessível único) */
+    contexto?: string;
   }
-  let { grupo: inicial = 'C2v', grupos, modo: modoInicial = 'ler', descricao }: Props = $props();
+  let { grupo: inicial = 'C2v', grupos, modo: modoInicial = 'ler', descricao, contexto }: Props = $props();
   const uid = $props.id();
 
   // svelte-ignore state_referenced_locally
@@ -202,7 +204,7 @@
     {/if}
   </p>
 
-  <div class="rolagem" role="region" tabindex="0" aria-label="Tabela de caracteres (role para o lado)">
+  <div class="rolagem" role="region" tabindex="0" aria-label={`Tabela de caracteres do grupo ${grupo}${contexto ? `, ${contexto}` : ''} (role para o lado)`}>
     <table>
       <thead>
         <tr>

@@ -97,6 +97,8 @@
     const y = yDe(nv.energia);
     const xe = X_C - larg(nv.orbitais) / 2;
     const xd = X_C + larg(nv.orbitais) / 2;
+    // t1g + t2u (só nos modos π): nenhum orbital do metal tem essa simetria; só a linha do GOL π (Fig. 10.7, p. 360–361)
+    if (nv.id === 't1g-t2u') return [{ x1: X_L, y1: yPi, x2: xd, y2: y }];
     const m = metalDe(nv.simetria);
     const out: { x1: number; y1: number; x2: number; y2: number }[] = [{ x1: X_M + larg(m.n), y1: yDe(m.e), x2: xe, y2: y }];
     if (emSigma(nv.simetria as Sim)) out.push({ x1: X_L, y1: ySigma, x2: xd, y2: y });
@@ -110,9 +112,9 @@
     'σ-doador':
       'Só σ: os 12 elétrons dos ligantes vão para a1g, eg e t1u (ligantes, com caráter de ligante). t2g não tem GOL σ e fica não ligante; Δo vai de t2g a eg*.',
     'π-doador':
-      'π-doador: os GOL π cheios (simetria T2g) ficam abaixo de t2g. O par ligante desce, com caráter de ligante; o t2g* dos elétrons d sobe e Δo encolhe.',
+      'π-doador: os GOL π cheios (simetria T2g) ficam abaixo de t2g. O par ligante desce, com caráter de ligante; o t2g* dos elétrons d sobe e Δo encolhe. Os GOL π de simetria T1g e T2u não têm parceiro no metal e ficam não ligantes, cheios.',
     'π-receptor':
-      'π-receptor: os GOL π* vazios (T2g) ficam acima. O t2g dos elétrons d vira ligante e desce (retrodoação); o t2g* vazio sobe além de eg*. Δo cresce.',
+      'π-receptor: os GOL π* vazios (T2g) ficam acima. O t2g dos elétrons d vira ligante e desce (retrodoação); o t2g* vazio sobe além de eg*. Δo cresce. Os π* de simetria T1g e T2u ficam não ligantes e vazios.',
   };
 
   // ---------- GOL desenhado (um membro de cada conjunto), sinais dos lobos que casam com o orbital do metal ----------
@@ -230,7 +232,11 @@
           {/if}
         {/each}
         <!-- rótulo com índice: "t2g*" vira t + ₂g + * -->
+        {#if nv.id === 't1g-t2u'}
+          <text class="rot" x={X_C + larg(nv.orbitais) / 2 + 4} y={y + 4}>t<tspan class="ind" dy="3">1g</tspan><tspan dy="-3"> + t</tspan><tspan class="ind" dy="3">2u</tspan></text>
+        {:else}
         <text class="rot" x={X_C + larg(3) / 2 + 6} y={y + 4}>{nv.rotulo[0]}<tspan class="ind" dy="3">{nv.rotulo.slice(1).replace('*', '')}</tspan><tspan dy="-3">{nv.rotulo.endsWith('*') ? '*' : ''}{nv.ocupacao === 'eletrons-d' ? ' (e⁻ d)' : ''}</tspan></text>
+        {/if}
       {/each}
 
       <!-- Δo -->

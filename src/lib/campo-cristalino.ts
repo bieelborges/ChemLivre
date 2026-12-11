@@ -398,6 +398,9 @@ export interface NivelOM {
  *   π-doador:    um t2g LIGANTE (cheio, caráter de ligante) aparece embaixo; o t2g dos elétrons d vira t2g* e SOBE
  *   π-receptor:  o t2g dos elétrons d vira LIGANTE e DESCE; um t2g* vazio (caráter de ligante) fica acima de eg*
  */
+/** Energias qualitativas dos π dos ligantes, iguais às de ENERGIAS_DE_PARTIDA (piCheio, piVazio). */
+const ENERGIAS_PI = { cheio: -0.7, vazio: 3.9 } as const;
+
 export function niveisOM(tipo: TipoLigante): NivelOM[] {
   const base: NivelOM[] = [
     { id: 'a1g', rotulo: 'a1g', orbitais: 1, carater: 'ligante', ocupacao: 'pares-dos-ligantes', simetria: 'A1g', energia: -5.5 },
@@ -412,11 +415,16 @@ export function niveisOM(tipo: TipoLigante): NivelOM[] {
     base.push(
       { id: 't2g-lig', rotulo: 't2g', orbitais: 3, carater: 'ligante', ocupacao: 'pares-dos-ligantes', simetria: 'T2g', energia: -2.0 },
       { id: 't2g', rotulo: 't2g*', orbitais: 3, carater: 'antiligante', ocupacao: 'eletrons-d', simetria: 'T2g', energia: 0.9 },
+      // Γπ também tem T1g e T2u, que não encontram orbital do metal com a mesma simetria: ficam NÃO LIGANTES,
+      // na energia dos π dos ligantes (Fig. 10.7, p. 360–361). No doador, cheios (pares dos ligantes).
+      { id: 't1g-t2u', rotulo: 't1g + t2u', orbitais: 6, carater: 'nao-ligante', ocupacao: 'pares-dos-ligantes', simetria: 'T1g+T2u', energia: ENERGIAS_PI.cheio },
     );
   if (tipo === 'π-receptor')
     base.push(
       { id: 't2g', rotulo: 't2g', orbitais: 3, carater: 'ligante', ocupacao: 'eletrons-d', simetria: 'T2g', energia: -0.9 },
       { id: 't2g*', rotulo: 't2g*', orbitais: 3, carater: 'antiligante', ocupacao: 'vazio', simetria: 'T2g', energia: 5.75 },
+      // No receptor, os T1g + T2u vêm dos π* vazios dos ligantes: não ligantes e vazios (Fig. 10.7, p. 360–361).
+      { id: 't1g-t2u', rotulo: 't1g + t2u', orbitais: 6, carater: 'nao-ligante', ocupacao: 'vazio', simetria: 'T1g+T2u', energia: ENERGIAS_PI.vazio },
     );
   return base.sort((a, b) => a.energia - b.energia);
 }
