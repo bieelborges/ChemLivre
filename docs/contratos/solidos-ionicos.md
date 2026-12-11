@@ -9,7 +9,7 @@
   7.1 fórmulas e estruturas (213–222) · 7.2 termodinâmica, **energia de rede e Madelung** (223–227) · 7.3 **orbitais moleculares e bandas** (227–234) ·
   7.5 ligação em cristais iônicos (236) · **7.6 imperfeições** (237) · 7.7 silicatos (238, fora do escopo). Supercondutividade (7.4): fora.
   Busca: `grep -n "7.2.1 Energia de rede\|7.3 Orbitais moleculares\|7.6 Imperfeições" "referencias-texto/<arquivo do Miessler>"`.
-- **CRC 84ª ed.**: "Lattice Energies" (Jenkins e Roobottom, PDF 1965, `referencias-texto/autorais e UFSC__crc handbook.txt`, linha ≈ 159448): valores de U_POT (calculado) e U_BFHC (ciclo de Born–Fajans–Haber), com os dados de entrada. Entalpias de formação, de sublimação, EI e AE: seção 5 do mesmo CRC.
+- **CRC 84ª ed.**: "Lattice Energies" (Jenkins e Roobottom, PDF 1965, `referencias-texto/outros/crc handbook.txt`, linha ≈ 159448): valores de U_POT (calculado) e U_BFHC (ciclo de Born–Fajans–Haber), com os dados de entrada. Entalpias de formação, de sublimação, EI e AE: seção 5 do mesmo CRC.
 - **Não precisa de PDF novo**: nada deste módulo exige OCR. Shriver e West não estão no acervo; fora do contrato.
 - Aulas do Gabriel (`autorais e UFSC__AULAS …`) servem só de **ordem dos tópicos**, nunca de texto.
 

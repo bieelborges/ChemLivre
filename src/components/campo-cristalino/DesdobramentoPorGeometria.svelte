@@ -20,9 +20,6 @@
   }
   let { descricao }: Props = $props();
 
-  const O = GEOMETRIAS.find((g) => g.id === 'octaedrica')!;
-  const DO = desdobramento(O);
-
   const ALT = 170;
   const TOPO = 18;
   const BASE = 22;
@@ -32,8 +29,9 @@
   const VAO = 6;
   const L = 162; // largura do desenho (px; cada cartão tem ≥ 9,5rem)
 
-  const fracao = (g: Geometria) => desdobramento(g) / DO;
-  const textoFracao = (g: Geometria) => (g.id === 'octaedrica' ? 'Δo' : g.id === 'tetraedrica' ? 'Δt = 4/9 Δo' : fracao(g) === 1 ? 'Δ = Δo (derivado)' : `Δ = ${num(fracao(g), 2)} Δo (derivado)`);
+  // Quadrado plano: o livro NÃO compara o Δ dele com Δo (p. 375; Ex. 10.11, p. 379). Igualar os dois só valeria no modelo σ
+  // com o mesmo eσ, e o aluno levaria a igualdade como fato (revisão de 10/12/2026, achado 4). Mostra-se só o nível mais alto.
+  const textoFracao = (g: Geometria) => (g.id === 'octaedrica' ? 'Δo = 3eσ' : g.id === 'tetraedrica' ? 'Δt = 4/9 Δo' : 'mais alto: dx²−y² (3eσ, só σ)');
 
   let cartao: CartaoItem | undefined = $state();
   let aberta = $state<Geometria | null>(null);
@@ -77,7 +75,7 @@
   </ul>
   <p class="nota">
     Mesma escala nos três (só σ, energia em eσ; Miessler, p. 372 e 375). No tetraedro a ordem se inverte e Δt é pequeno: spin baixo é raro (p. 381).
-    Quadrado plano: valores derivados dos parâmetros por ligante; o livro não dá fator em Δo.
+    Quadrado plano: energias somadas dos parâmetros por posição da Tab. 10.10 (p. 375); o livro não compara esse Δ com Δo.
   </p>
 
   <CartaoItem bind:this={cartao} rotulo="Orbitais da geometria" titulo={aberta ? aberta.nome : ''}>

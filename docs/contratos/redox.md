@@ -4,8 +4,8 @@
 > Valem as regras de `docs/UX_VISUAL.md` e as **12 regras de acessibilidade** do módulo 6 (todo botão com nome; sem controle dentro de `svg role="img"`; alvos ≥ 24 px no desktop e ≥ 44 px no celular; texto ≥ 12 px; foco visível; sem `aria-hidden` sobre foco; tabela rolável com `tabindex` e `role="region"`; sem laço de `$effect` (use `untrack`/`$derived`); nada de `-Infinity`/NaN em SVG; sem rolagem lateral em 390 px; sem `<select>` nem campo de digitar; cores só por tokens, contraste ≥ 4,5:1). Depois de pronto: `npm run build && node ferramentas/auditar-ux.mjs redox`.
 
 ## 0. Fontes já localizadas (não procurar de novo)
-- **Miessler 5ª ed., seção "Reações de oxidação-redução" (cap. 8, 8.1), p. 250–253 impressas** (PDF 265–268; página impressa = PDF − 15): diagrama de Latimer, desproporcionamento (H₂O₂ em ácido), **construção do diagrama de Frost** e **Fig. 8.4 (N em ácido)**. Texto: `referencias-texto/colegas:externo__QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt`, linhas ≈ 19325–19560.
-- **CRC (texto local, rodapé © 2000)**: "ELECTROCHEMICAL SERIES", linha ≈ 102349 de `referencias-texto/autorais e UFSC__crc handbook.txt` (três tabelas de E° a 298,15 K; Bard, Parsons e Jordan 1985 é a fonte primária citada pelo CRC, **não está no acervo**). Verificar se há E° em meio ácido **e** básico para as espécies escolhidas.
+- **Miessler 5ª ed., seção "Reações de oxidação-redução" (cap. 8, 8.1), p. 250–253 impressas** (PDF 265–268; página impressa = PDF − 15): diagrama de Latimer, desproporcionamento (H₂O₂ em ácido), **construção do diagrama de Frost** e **Fig. 8.4 (N em ácido)**. Texto: `referencias-texto/outros/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt`, linhas ≈ 19325–19560.
+- **CRC (texto local, rodapé © 2000)**: "ELECTROCHEMICAL SERIES", linha ≈ 102349 de `referencias-texto/outros/crc handbook.txt` (três tabelas de E° a 298,15 K; Bard, Parsons e Jordan 1985 é a fonte primária citada pelo CRC, **não está no acervo**). Verificar se há E° em meio ácido **e** básico para as espécies escolhidas.
 - Aulas do Gabriel (`autorais e UFSC__…`): só ordem de tópicos, nunca texto.
 
 ## 1. Dados (`bibliografo`)

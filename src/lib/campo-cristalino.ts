@@ -25,6 +25,8 @@
 // ============================================================
 
 import dados from '../data/campo-cristalino.json';
+// tabela de caracteres de Oh: a do módulo 3 (só leitura), para não haver duas cópias da mesma tabela
+import dadosSimetria from '../data/simetria.json';
 // funções de cor CIE 1931 e conversão para sRGB: as mesmas do laboratório (src/lab/modelos/cor.ts)
 import { corDaSolucao, corDoComprimentoDeOnda, type PontoEspectro } from '../lab/modelos/cor';
 
@@ -326,6 +328,111 @@ export const desdobramento = (g: Geometria) => Math.max(...g.niveis.map((n) => n
 /** Δo pelo modelo de sobreposição angular: Δo = 3eσ − 4eπ (p. 378; Tab. 10.12, p. 382). eπ > 0 = π-doador; eπ < 0 = π-receptor. */
 export const deltaAOM = (eSigma: number, ePi: number | null) => 3 * eSigma - 4 * (ePi ?? 0);
 
+// ---------- 6. campo ligante: grupos de orbitais dos ligantes (GOL) pela simetria Oh ----------
+// Analogia: a tabela de caracteres é um "molde" de cada forma possível (A1g, Eg, T1u…). A fórmula de redução mede
+// quantas vezes cada molde cabe no conjunto dos seis orbitais σ dos ligantes. Só orbitais de MESMO molde (mesma
+// simetria) do metal e dos ligantes se combinam; quem fica sem par é não ligante (Miessler, p. 357–358).
+
+export interface Irrep {
+  nome: string;
+  caracteres: number[];
+}
+export interface TabelaOh {
+  grupo: string;
+  ordem: number;
+  operacoes: string[];
+  tamanho_das_classes: number[];
+  irreps: Irrep[];
+}
+/** Tabela de caracteres de Oh: a mesma do módulo 3 (src/data/simetria.json; Miessler Tab. 10.4, p. 357, e Apêndice C). */
+export const TABELA_OH = (dadosSimetria.tabelas_de_caracteres as TabelaOh[]).find((t) => t.grupo === 'Oh')!;
+
+/**
+ * Fórmula de redução: n(Γᵢ) = (1/h) Σ (nº de operações da classe) × χ(redutível) × χ(Γᵢ).
+ * Devolve quantas vezes cada representação irredutível aparece em `gamma` (caracteres na ordem das classes da tabela).
+ */
+export function reduzir(gamma: number[], tabela: TabelaOh = TABELA_OH): { nome: string; n: number }[] {
+  if (gamma.length !== tabela.tamanho_das_classes.length) throw new Error('Γ precisa ter um caractere por classe');
+  return tabela.irreps.map((ir) => {
+    const soma = gamma.reduce((s, chi, c) => s + tabela.tamanho_das_classes[c] * chi * ir.caracteres[c], 0);
+    return { nome: ir.nome, n: arred(soma / tabela.ordem, 10) };
+  });
+}
+/** Só as irreps presentes (n > 0), em texto: ex. "A1g + Eg + T1u". */
+export const somaDeIrreps = (r: { nome: string; n: number }[]) =>
+  r
+    .filter((x) => x.n > 0)
+    .map((x) => (x.n === 1 ? x.nome : `${x.n}${x.nome}`))
+    .join(' + ');
+
+/** Γσ dos seis orbitais doadores σ dos ligantes (p. 357, conferido na imagem). */
+export const GAMMA_SIGMA = dados.campo_ligante_om.gamma_sigma as number[];
+/** Γπ dos doze orbitais π (dois por ligante) (p. 360). */
+export const GAMMA_PI = dados.campo_ligante_om.gamma_pi as number[];
+/** Que orbitais do metal têm cada simetria em Oh (p. 358). */
+export const ORBITAIS_DO_METAL = dados.campo_ligante_om.orbitais_do_metal as Record<string, string>;
+
+export type TipoLigante = 'σ-doador' | 'π-doador' | 'π-receptor';
+export type Carater = 'ligante' | 'nao-ligante' | 'antiligante';
+/** Quem ocupa o nível no complexo: os pares doados pelos ligantes, os elétrons d do metal, ou ninguém (vazio). */
+export type Ocupacao = 'pares-dos-ligantes' | 'eletrons-d' | 'vazio';
+
+export interface NivelOM {
+  id: string;
+  /** rótulo de simetria em minúsculas, como no livro (orbitais moleculares; p. 359) */
+  rotulo: string;
+  /** número de orbitais do nível (a1g = 1, eg = 2, t = 3) */
+  orbitais: number;
+  carater: Carater;
+  ocupacao: Ocupacao;
+  /** irrep (maiúscula) que une metal e GOL neste nível */
+  simetria: string;
+  /** energia QUALITATIVA para desenhar (só a ORDEM vem do livro, Fig. 10.5 e 10.10) */
+  energia: number;
+}
+
+/**
+ * Os níveis do diagrama de OM de um complexo octaédrico ML₆, de baixo para cima (Miessler, Fig. 10.5, p. 359; Fig. 10.10,
+ * p. 362; texto p. 358–363). As energias são só para o desenho: d do metal em 0, Δo para cima e para baixo.
+ *   só σ:        a1g < eg < t1u (ligantes, 12 e⁻ dos ligantes) < t2g (não ligante) < eg* < a1g* < t1u*
+ *   π-doador:    um t2g LIGANTE (cheio, caráter de ligante) aparece embaixo; o t2g dos elétrons d vira t2g* e SOBE
+ *   π-receptor:  o t2g dos elétrons d vira LIGANTE e DESCE; um t2g* vazio (caráter de ligante) fica acima de eg*
+ */
+export function niveisOM(tipo: TipoLigante): NivelOM[] {
+  const base: NivelOM[] = [
+    { id: 'a1g', rotulo: 'a1g', orbitais: 1, carater: 'ligante', ocupacao: 'pares-dos-ligantes', simetria: 'A1g', energia: -5.5 },
+    { id: 'eg', rotulo: 'eg', orbitais: 2, carater: 'ligante', ocupacao: 'pares-dos-ligantes', simetria: 'Eg', energia: -4.3 },
+    { id: 't1u', rotulo: 't1u', orbitais: 3, carater: 'ligante', ocupacao: 'pares-dos-ligantes', simetria: 'T1u', energia: -2.9 },
+    { id: 'eg*', rotulo: 'eg*', orbitais: 2, carater: 'antiligante', ocupacao: 'eletrons-d', simetria: 'Eg', energia: 3 },
+    { id: 'a1g*', rotulo: 'a1g*', orbitais: 1, carater: 'antiligante', ocupacao: 'vazio', simetria: 'A1g', energia: 4.9 },
+    { id: 't1u*', rotulo: 't1u*', orbitais: 3, carater: 'antiligante', ocupacao: 'vazio', simetria: 'T1u', energia: 6.6 },
+  ];
+  if (tipo === 'σ-doador') base.push({ id: 't2g', rotulo: 't2g', orbitais: 3, carater: 'nao-ligante', ocupacao: 'eletrons-d', simetria: 'T2g', energia: 0 });
+  if (tipo === 'π-doador')
+    base.push(
+      { id: 't2g-lig', rotulo: 't2g', orbitais: 3, carater: 'ligante', ocupacao: 'pares-dos-ligantes', simetria: 'T2g', energia: -2.0 },
+      { id: 't2g', rotulo: 't2g*', orbitais: 3, carater: 'antiligante', ocupacao: 'eletrons-d', simetria: 'T2g', energia: 0.9 },
+    );
+  if (tipo === 'π-receptor')
+    base.push(
+      { id: 't2g', rotulo: 't2g', orbitais: 3, carater: 'ligante', ocupacao: 'eletrons-d', simetria: 'T2g', energia: -0.9 },
+      { id: 't2g*', rotulo: 't2g*', orbitais: 3, carater: 'antiligante', ocupacao: 'vazio', simetria: 'T2g', energia: 5.75 },
+    );
+  return base.sort((a, b) => a.energia - b.energia);
+}
+
+/** Energias QUALITATIVAS dos orbitais de partida (metal e grupos de ligantes), para o desenho; ordem da Fig. 10.5 (p. 359)
+ * e da Fig. 10.10 (p. 362): σ dos ligantes abaixo dos d; s e p do metal acima dos d; π cheios (doador) abaixo de t2g;
+ * π* vazios (receptor) acima de t2g. */
+export const ENERGIAS_DE_PARTIDA = { d: 0, s: 2, p: 4.4, sigma: -1.9, piCheio: -0.7, piVazio: 3.9 } as const;
+
+/** Δo no diagrama de OM: distância entre o t2g que recebe os elétrons d e o eg* (p. 359 e 361–363). */
+export function deltaNoDiagrama(niveis: NivelOM[]): number {
+  const t2g = niveis.find((n) => n.id === 't2g')!;
+  const eg = niveis.find((n) => n.id === 'eg*')!;
+  return eg.energia - t2g.energia;
+}
+
 // ---------- dados do livro, com tipos ----------
 export interface IonAquoso {
   ion: string;
@@ -334,7 +441,34 @@ export interface IonAquoso {
   delta_o_cm: number | null;
   P_cm: number | null;
   observacao?: string;
+  /** spin MEDIDO, quando o livro registra uma exceção ao critério Δo × P (só o Co³⁺, p. 365) */
+  spin_medido?: Spin;
   fonte: string;
+}
+
+/**
+ * Comentário sobre o palpite do aluno, depois que os elétrons entram (âncora).
+ * Regra (revisão de 10/12/2026): quando o livro MEDE um spin diferente do que Δo × P prevê (o [Co(H₂O)₆]³⁺, p. 365),
+ * quem previu o spin medido NÃO "errou": a tela diz que o critério é aproximado e que a medida manda.
+ * A exceção só vale com o Δo do livro; se o aluno mexer em Δo, vale o critério do modelo.
+ */
+export function comentarPalpite(palpite: Spin, p: Preenchimento, ion: IonAquoso, delta: number): { tipo: 'acertou' | 'errou' | 'excecao'; texto: string } | null {
+  if (p.veredito !== 'alto' && p.veredito !== 'baixo') return null;
+  const P = ion.P_cm!;
+  const comp = p.veredito === 'alto' ? `Δo (${cm(delta)}) < P (${cm(P)})` : `Δo (${cm(delta)}) > P (${cm(P)})`;
+  const comDeltaDoLivro = delta === ion.delta_o_cm;
+  if (comDeltaDoLivro && ion.spin_medido && ion.spin_medido !== p.veredito) {
+    const bate = palpite === ion.spin_medido;
+    return {
+      tipo: 'excecao',
+      texto:
+        `O critério ${comp} prevê spin ${p.veredito}, mas o ${ion.complexo} medido é de spin ${ion.spin_medido} (p. 365): comparar Δo com P é só aproximado, e a medida magnética decide. ` +
+        (bate ? 'Seu palpite coincide com a medida.' : 'Seu palpite segue o critério; a medida diz o contrário.'),
+    };
+  }
+  return palpite === p.veredito
+    ? { tipo: 'acertou', texto: `Você previu spin ${palpite} e acertou: ${comp}.` }
+    : { tipo: 'errou', texto: `Você previu spin ${palpite}, mas sai spin ${p.veredito}: ${comp}. Compare o comprimento das duas barras ao lado dos níveis.` };
 }
 export const IONS_AQUOSOS = dados.delta_o.ions_aquosos as IonAquoso[];
 /** Íons que o slider oferece: só os que têm Δo no livro (o Ni³⁺ só tem P). */

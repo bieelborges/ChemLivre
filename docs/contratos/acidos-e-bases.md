@@ -33,7 +33,7 @@ Cenas (≈ 8), cada uma com legenda ≤ 50 palavras: (1) âncora HSAB; (2) Brøn
 Interativas: (1) pareamento duro/mole; (2) ler no gráfico de pKa qual ácido é nivelado no solvente X; (3) ordenar força ácida de binários HX; (4) múltipla escolha sobre Lewis/Brønsted; (5) escolher o solvente em que um ácido se comporta como forte. Enunciados novos, nunca cópia de prova (a EUQ e livros servem só de modelo).
 
 ## 6. Fontes (`bibliografo`)
-- Miessler 5ª ed., **cap. 6, p. 163–209** (no texto indexado: `grep -n "6.6 Ácidos e bases duros" "referencias-texto/colegas:externo__QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt"`; página impressa = PDF − 15).
+- Miessler 5ª ed., **cap. 6, p. 163–209** (no texto indexado: `grep -n "6.6 Ácidos e bases duros" "referencias-texto/outros/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt"`; página impressa = PDF − 15).
 - CRC Handbook 84ª ed. (pKa, autoprotólise). Shriver & Atkins, Housecroft & Sharpe: **não estão no acervo local**; só entram se o Gabriel os fornecer.
 - Pearson, JACS 1963, 85, 3533 e Inorg. Chem. 1988, 27, 734 (citados pelo Miessler; abrir o artigo só pela UFSC).
 

@@ -30,6 +30,7 @@
     E_T2G,
     IONS_DO_SLIDER,
     cm,
+    comentarPalpite,
     corModeloD1,
     descreverEletron,
     eecc,
@@ -109,13 +110,10 @@
     colocados = 0;
     retorno = '';
   }
+  // o comentário sai do modelo (comentarPalpite): ele sabe da exceção medida do Co³⁺ (p. 365) e não diz "errou" a quem prevê o spin medido
   function comentar() {
-    if (!palpite || (p.veredito !== 'alto' && p.veredito !== 'baixo')) return;
-    const certo = palpite === p.veredito;
-    const comp = p.veredito === 'alto' ? `Δo (${cm(delta)}) < P (${cm(atual.P_cm!)})` : `Δo (${cm(delta)}) > P (${cm(atual.P_cm!)})`;
-    retorno = certo
-      ? `Você previu spin ${palpite} e acertou: ${comp}.`
-      : `Você previu spin ${palpite}, mas sai spin ${p.veredito}: ${comp}. Compare o comprimento das duas barras ao lado dos níveis.`;
+    if (!palpite) return;
+    retorno = comentarPalpite(palpite, p, atual, delta)?.texto ?? '';
   }
 
   // ---------- desenho (em px reais, para o texto não encolher no celular) ----------

@@ -12,9 +12,16 @@
   // Ajustes "visual primeiro" (09/12/2026): cada lóbulo é clicável (cartão colado ao lóbulo, CartaoItem; pelo
   // teclado, Tab até o lóbulo e Enter); uma faixa "antes → depois" mostra 1 s + n p virando n + 1 híbridos
   // iguais; sp³d e sp³d² ficam só como rótulo de geometria, sem lóbulos d (decisão padrão até o Gabriel confirmar).
+  //
+  // Ligações múltiplas (11/12/2026): botões C₂H₄ (eteno) e C₂H₂ (etino) trocam a figura por DOIS carbonos com os
+  // mesmos híbridos (sp² e sp) virados um para o outro: a σ C–C, as σ C–H e, com os p que sobram lado a lado, as
+  // faixas π acima e abaixo do eixo (a π tem um plano nodal que contém o eixo C–C, Miessler p. 121). O Miessler não
+  // desenha essas moléculas na seção de híbridos: o modelo src/lib/tlv-e-tom-multiplas.ts aplica as regras do livro
+  // (p. 159, 160, 162) e os testes conferem a coerência (p que sobram = π da ligação C–C). Os casos sp/sp²/sp³ seguem iguais.
   // ============================================================
   import { hibrido, composicao, pQueSobram, HIBRIDOS } from '../../lib/tom';
   import CartaoItem from '../visuais/CartaoItem.svelte';
+  import { MOLECULAS, REGRAS_FONTE, contagem, molecula as dadosMolecula, type IdMolecula } from '../../lib/tlv-e-tom-multiplas';
 
   interface Props {
     tipo?: 'sp' | 'sp2' | 'sp3';
@@ -23,6 +30,8 @@
   let { tipo = 'sp3', descricao }: Props = $props();
   // svelte-ignore state_referenced_locally
   let atual = $state<'sp' | 'sp2' | 'sp3'>(tipo);
+  // null = um átomo só (sp, sp², sp³); 'C2H4' ou 'C2H2' = a molécula com dois carbonos
+  let molecula = $state<IdMolecula | null>(null);
 
   type V3 = [number, number, number];
   const r3 = Math.sqrt(3) / 2;
@@ -79,12 +88,13 @@
 
   // ---------- cartão colado ao lóbulo ----------
   let cartao: CartaoItem | undefined = $state();
-  let pecaAberta = $state<{ tipo: 'hibrido' | 'p'; k: number } | null>(null);
-  function abrirPeca(tipo: 'hibrido' | 'p', k: number, el: HTMLElement | SVGElement) {
+  type TipoPeca = 'hibrido' | 'p' | 'sigmaCC' | 'sigmaCH' | 'pi';
+  let pecaAberta = $state<{ tipo: TipoPeca; k: number } | null>(null);
+  function abrirPeca(tipo: TipoPeca, k: number, el: HTMLElement | SVGElement) {
     pecaAberta = { tipo, k };
     cartao?.abrir(el as HTMLElement);
   }
-  function teclaPeca(e: KeyboardEvent, tipo: 'hibrido' | 'p', k: number) {
+  function teclaPeca(e: KeyboardEvent, tipo: TipoPeca, k: number) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       abrirPeca(tipo, k, e.currentTarget as SVGElement);
@@ -93,8 +103,53 @@
   // trocar de híbrido fecha o cartão (a peça aberta deixou de existir)
   function trocar(x: 'sp' | 'sp2' | 'sp3') {
     cartao?.fechar();
+    molecula = null;
     atual = x;
   }
+  // trocar para uma molécula: o híbrido do carbono vem do modelo (não é digitado aqui)
+  function trocarMolecula(id: IdMolecula) {
+    cartao?.fechar();
+    molecula = id;
+    atual = contagem(dadosMolecula(id)).hibrido.id as 'sp' | 'sp2';
+  }
+
+  // ---------- molécula com dois carbonos (vista de três quartos, mesma projeção) ----------
+  const mol = $derived(molecula ? dadosMolecula(molecula) : null);
+  const contaMol = $derived(mol ? contagem(mol) : null);
+  const ESC = 50; // unidades do desenho por unidade do modelo
+  const XC = 0.8; // cada carbono a 0,8 unidade do centro (esquema, não é distância medida)
+  const p2 = (v: V3) => {
+    const q = projetar(v, VISTA[atual]);
+    return { x: q.sx * ESC, y: -q.sy * ESC, prof: q.prof };
+  };
+  // ângulo na tela e encurtamento de uma direção (igual às peças do átomo isolado)
+  const direcao = (d: V3) => {
+    const q = projetar(d, VISTA[atual]);
+    return { angulo: (-Math.atan2(q.sy, q.sx) * 180) / Math.PI, encurta: Math.max(Math.hypot(q.sx, q.sy), 0.18) };
+  };
+  const desenhoMol = $derived.by(() => {
+    if (!mol) return null;
+    const carbonos = [-1, 1].map((lado) => {
+      const c: V3 = [lado * XC, 0, 0];
+      // o 1º híbrido da geometria aponta para +x: no C da esquerda ele mira o outro C; no da direita, espelhamos x
+      const dirs = g.hibridos.map(([x, y, z]) => [-lado * x, y, z] as V3);
+      return { c, centro: p2(c), dirs };
+    });
+    const ligacoesCH = carbonos.flatMap((cb) =>
+      cb.dirs.slice(1).map((d) => ({ origem: cb.centro, ...direcao(d), h: p2([cb.c[0] + d[0], cb.c[1] + d[1], cb.c[2] + d[2]]) })),
+    );
+    const sigmaCC = carbonos.map((cb) => ({ origem: cb.centro, ...direcao(cb.dirs[0]) }));
+    const ps = g.sobram.map((d) => ({
+      lobulos: carbonos.map((cb) => ({ origem: cb.centro, ...direcao(d) })),
+      // faixa π: liga o meio do lóbulo de cima de um C ao do outro, e o mesmo embaixo (densidade fora do eixo)
+      faixas: [1, -1].map((s) => {
+        const a = p2([carbonos[0].c[0] + s * 0.6 * d[0], s * 0.6 * d[1], s * 0.6 * d[2]]);
+        const b = p2([carbonos[1].c[0] + s * 0.6 * d[0], s * 0.6 * d[1], s * 0.6 * d[2]]);
+        return { a, b };
+      }),
+    }));
+    return { carbonos, ligacoesCH, sigmaCC, ps };
+  });
 
   // ---------- faixa "antes → depois" (energias qualitativas, sem escala) ----------
   // antes: 1 caixa 2s embaixo e 3 caixas 2p em cima; depois: n + 1 caixas de híbridos no meio e os p que sobram em cima
@@ -115,12 +170,88 @@
     <h3 id="titulo-hib">Hibridização</h3>
     <div class="pilulas" role="group" aria-label="Escolha o híbrido">
       {#each ['sp', 'sp2', 'sp3'] as const as x}
-        <button type="button" class="pilula mono" aria-pressed={atual === x} onclick={() => trocar(x)}>{nomeTela(x)}</button>
+        <button type="button" class="pilula mono" aria-pressed={!molecula && atual === x} onclick={() => trocar(x)}>{nomeTela(x)}</button>
+      {/each}
+    </div>
+    <div class="pilulas" role="group" aria-label="Ligações múltiplas: escolha a molécula">
+      {#each MOLECULAS as m}
+        <button type="button" class="pilula" aria-pressed={molecula === m.id} onclick={() => trocarMolecula(m.id)}>
+          <span class="mono">{m.formula}</span>&nbsp;{m.nome.split(' ')[0]}
+        </button>
       {/each}
     </div>
   </header>
 
   <div class="corpo">
+    {#if desenhoMol && mol && contaMol}
+    <!-- molécula: dois carbonos com σ (lóbulos cheios) e π (faixas acima e abaixo do eixo, dos p que sobraram) -->
+    <svg
+      viewBox="-120 -120 240 240"
+      role="group"
+      aria-label={`${descricao} ${mol.formula}, ${mol.nome}: cada carbono ${nomeTela(atual)}; ${contaMol.sigma} ligações σ e ${contaMol.pi} π. A ligação C–C é 1 σ no eixo e ${contaMol.pi} π fora dele, formada(s) pelos orbitais p que sobraram, lado a lado.`}
+    >
+      {#each desenhoMol.ps as pp}
+        {#each pp.lobulos as l}
+          <path d={P_SOBRA} class="p-sobra" transform={`translate(${l.origem.x} ${l.origem.y}) rotate(${l.angulo}) scale(${l.encurta * 0.7} 0.7)`} />
+        {/each}
+      {/each}
+      {#each desenhoMol.ligacoesCH as l, k}
+        <g
+          class="peca"
+          class:aberta={pecaAberta?.tipo === 'sigmaCH' && pecaAberta.k === k}
+          role="button"
+          tabindex="0"
+          aria-label={`Ligação σ C–H ${k + 1} de ${desenhoMol.ligacoesCH.length}: abrir detalhes`}
+          aria-haspopup="dialog"
+          onclick={(e) => abrirPeca('sigmaCH', k, e.currentTarget)}
+          onkeydown={(e) => teclaPeca(e, 'sigmaCH', k)}
+        >
+          <g transform={`translate(${l.origem.x} ${l.origem.y}) rotate(${l.angulo}) scale(${l.encurta * 0.55} 0.55)`}>
+            <path d={tras(g.n)} class="fase-menos" />
+            <path d={FRENTE} class="fase-mais" />
+          </g>
+          <circle cx={l.h.x} cy={l.h.y} r="7" class="atomo-h" />
+        </g>
+      {/each}
+      <g
+        class="peca"
+        class:aberta={pecaAberta?.tipo === 'sigmaCC'}
+        role="button"
+        tabindex="0"
+        aria-label="Ligação σ C–C: abrir detalhes"
+        aria-haspopup="dialog"
+        onclick={(e) => abrirPeca('sigmaCC', 0, e.currentTarget)}
+        onkeydown={(e) => teclaPeca(e, 'sigmaCC', 0)}
+      >
+        {#each desenhoMol.sigmaCC as l}
+          <g transform={`translate(${l.origem.x} ${l.origem.y}) rotate(${l.angulo}) scale(${l.encurta * 0.55} 0.55)`}>
+            <path d={tras(g.n)} class="fase-menos" />
+            <path d={FRENTE} class="fase-mais" />
+          </g>
+        {/each}
+      </g>
+      {#each desenhoMol.carbonos as cb}
+        <circle cx={cb.centro.x} cy={cb.centro.y} r="5" class="nucleo" />
+      {/each}
+      <!-- faixas π por cima: ficam fora do eixo e precisam ser fáceis de tocar -->
+      {#each desenhoMol.ps as pp, k}
+        <g
+          class="peca"
+          class:aberta={pecaAberta?.tipo === 'pi' && pecaAberta.k === k}
+          role="button"
+          tabindex="0"
+          aria-label={`Ligação π${desenhoMol.ps.length > 1 ? ` ${k + 1} de ${desenhoMol.ps.length}` : ''}: abrir detalhes`}
+          aria-haspopup="dialog"
+          onclick={(e) => abrirPeca('pi', k, e.currentTarget)}
+          onkeydown={(e) => teclaPeca(e, 'pi', k)}
+        >
+          {#each pp.faixas as f}
+            <line x1={f.a.x} y1={f.a.y} x2={f.b.x} y2={f.b.y} class="faixa-pi" class:pi-2={k === 1} />
+          {/each}
+        </g>
+      {/each}
+    </svg>
+    {:else}
     <svg
       viewBox="-120 -120 240 240"
       role="group"
@@ -157,7 +288,20 @@
       {/each}
       <circle r="4" class="nucleo" />
     </svg>
+    {/if}
 
+    {#if mol && contaMol}
+    <dl>
+      <dt>Cada carbono</dt>
+      <dd>{nomeTela(atual)}: {mol.hPorCarbono + 1} vizinhos σ ({mol.hPorCarbono} H e 1 C) pedem {h.numero_de_orbitais} híbridos</dd>
+      <dt>Sobram</dt>
+      <dd>{contaMol.pSobramPorCarbono === 1 ? '1 orbital p em cada C, paralelo ao do vizinho: 1 ligação π' : `${contaMol.pSobramPorCarbono} orbitais p em cada C, paralelos aos do vizinho: ${contaMol.pi} ligações π`}</dd>
+      <dt>Ligações</dt>
+      <dd>{contaMol.sigma} σ e {contaMol.pi} π; C–C = 1 σ + {contaMol.pi} π</dd>
+      <dt>Geometria</dt>
+      <dd>{mol.geometria}; ângulo ideal do híbrido {h.angulo_ideal_graus.map(virgula).join('° e ')}°</dd>
+    </dl>
+    {:else}
     <dl>
       <dt>Orbitais atômicos</dt>
       <dd>{h.orbitais_atomicos} → {h.numero_de_orbitais} híbridos {nomeTela(atual)}</dd>
@@ -171,6 +315,7 @@
       <dt>Exemplos</dt>
       <dd>{h.exemplos.join('; ')}</dd>
     </dl>
+    {/if}
   </div>
 
   <!-- faixa "antes → depois": os orbitais atômicos se misturam em híbridos IGUAIS (energia qualitativa, sem escala) -->
@@ -199,11 +344,19 @@
     </figcaption>
   </figure>
 
+  {#if mol}
+  <p class="legenda">
+    Toque na σ C–C, numa σ C–H ou numa faixa π. Lóbulos cheios: σ, no eixo entre os núcleos. Tracejados: os p que sobraram; as faixas
+    sombreadas acima e abaixo do eixo são a π, que tem um plano nodal contendo o eixo C–C (Miessler, p. 121).
+    Esquema: distâncias fora de escala. Molécula: {mol.fonte}. Regras: {REGRAS_FONTE}.
+  </p>
+  {:else}
   <p class="legenda">
     Toque num lóbulo para ver o que ele é.
     {#if atual === 'sp3'}O lóbulo de cima aponta para cima; os outros três, para baixo e para os lados (um deles vem na sua direção): é o tetraedro, 109,5° entre cada par.{/if}
     Azul (+) e cinza (−) são o sinal de ψ. Lóbulos esquemáticos: quanto mais caráter s, menor o lóbulo de trás (aqui, {pct(carater.s)} de s em cada híbrido). Fonte: {h.fonte}.
   </p>
+  {/if}
   <details>
     <summary class="rotulo">E sp³d e sp³d²?</summary>
     <p class="legenda">
@@ -214,15 +367,38 @@
     </p>
   </details>
 
-  <CartaoItem bind:this={cartao} rotulo="Detalhe do lóbulo" titulo={pecaAberta?.tipo === 'p' ? 'Orbital p que sobrou' : `Híbrido ${nomeTela(atual)}`}>
-    {#if pecaAberta?.tipo === 'hibrido'}
+  <CartaoItem
+    bind:this={cartao}
+    rotulo="Detalhe do lóbulo"
+    titulo={pecaAberta?.tipo === 'p'
+      ? 'Orbital p que sobrou'
+      : pecaAberta?.tipo === 'sigmaCC'
+        ? 'Ligação σ C–C'
+        : pecaAberta?.tipo === 'sigmaCH'
+          ? 'Ligação σ C–H'
+          : pecaAberta?.tipo === 'pi'
+            ? 'Ligação π'
+            : `Híbrido ${nomeTela(atual)}`}
+  >
+    {#if pecaAberta?.tipo === 'sigmaCC'}
+      <p>Um híbrido {nomeTela(atual)} de cada carbono aponta para o outro: a sobreposição fica no eixo C–C. É a primeira ligação entre os dois, a que decide o híbrido (Miessler, p. 160 e 162).</p>
+    {:else if pecaAberta?.tipo === 'sigmaCH'}
+      <p>Híbrido {nomeTela(atual)} do carbono com o orbital 1s do hidrogênio, sobre o eixo C–H: ligação σ.</p>
+    {:else if pecaAberta?.tipo === 'pi'}
+      <p>
+        Os orbitais p que não entraram no híbrido ficam paralelos, um em cada carbono, e se sobrepõem de lado: a densidade fica acima e
+        abaixo do eixo, nunca sobre ele (Miessler, p. 121 e 162).
+        {#if contaMol && contaMol.pi > 1}No etino há dois desses pares, perpendiculares entre si: duas π.{/if}
+      </p>
+      <p>Sobreposição de lado é menor que no eixo: por isso a dupla (σ + π) não tem o dobro da força da simples (Miessler, p. 159).</p>
+    {:else if pecaAberta?.tipo === 'hibrido'}
       <p>{pecaAberta.k + 1} de {h.numero_de_orbitais} híbridos {nomeTela(atual)} iguais: {pct(carater.s)} de caráter s e {pct(carater.p)} de caráter p (conta: {comp.s} s em {h.numero_de_orbitais} orbitais).</p>
       <p>Aponta para um vizinho e forma com ele uma ligação σ{h.exemplos[0] ? ` (ex.: ${h.exemplos[0].split(' (')[0]})` : ''}. O lóbulo pequeno, de trás, tem a fase oposta.</p>
       <p class="legenda">Modelo: o híbrido não é um orbital "real" medido; é uma forma útil de descrever ligações localizadas (Miessler, p. 159).</p>
     {:else if pecaAberta?.tipo === 'p'}
       <p>Não entrou na mistura: continua um orbital p puro, perpendicular aos híbridos. É ele que pode formar ligação π (Miessler, p. 160).</p>
     {/if}
-    <p class="legenda">Fonte: {h.fonte}.</p>
+    <p class="legenda">Fonte: {mol ? `${mol.fonte}. Regras: ${REGRAS_FONTE}` : h.fonte}.</p>
   </CartaoItem>
 </section>
 
@@ -314,6 +490,31 @@
   .peca.aberta .p-sobra {
     stroke-width: 3;
     stroke: var(--destaque-texto);
+  }
+  /* faixa π: traço grosso e translúcido, com pontas redondas, ligando os lóbulos p de um C aos do outro */
+  .faixa-pi {
+    stroke: var(--destaque);
+    stroke-opacity: 0.3;
+    stroke-width: 10;
+    stroke-linecap: round;
+  }
+  .faixa-pi.pi-2 {
+    stroke: var(--solidos);
+  }
+  .peca:focus-visible .faixa-pi,
+  .peca.aberta .faixa-pi,
+  .peca:hover .faixa-pi {
+    stroke-opacity: 0.6;
+  }
+  .atomo-h {
+    fill: var(--superficie);
+    stroke: var(--texto);
+    stroke-width: 1.2;
+  }
+  .peca:focus-visible .atomo-h,
+  .peca.aberta .atomo-h {
+    stroke: var(--destaque-texto);
+    stroke-width: 3;
   }
   .peca:hover .fase-mais {
     fill-opacity: 0.5;

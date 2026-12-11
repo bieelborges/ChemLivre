@@ -78,3 +78,12 @@ As práticas de síntese de complexos de Co(III) com isomeria de ligação (nitr
 - **Módulo 10:** fatores de Δo: carga do metal (Tab. 10.6, p. 365; Co²⁺ × Co³⁺ aqua, Fig. 10.26, p. 380), séries 4d/5d (p. 365), d⁵ menor que d⁴/d⁶ (p. 365).
 - **Módulo 6:** dopagem tipo n (P em Si) e tipo p (Al em Si) com a Fig. 7.16 (p. 230). **Não estequiometria** continua `[PENDENTE_FONTE]`: nem o Miessler nem o CRC local a definem.
 Testes 998/998 e build (28 páginas) passam. Para o Gabriel revisar: as páginas citadas acima (conferência por IA contra o texto indexado; página impressa = PDF − 15).
+
+## Itens A aplicados (11/12/2026, aprovados pelo Gabriel)
+- **Módulo 3:** cena "Reduza a representação" (`ReducaoDeRepresentacao`, `src/lib/simetria-reducao.ts`), com IV/Raman; exemplos do Miessler p. 102–110.
+- **Módulo 10:** as correções da revisão `campo-cristalino-e-campo-ligante-visual.md` + `CampoLiganteOM` com os GOL (Γσ, Γπ, Fig. 10.5) e `Baricentro`.
+- **Módulo 6:** cena "empacotamento" (`EmpacotamentoCompacto`, hcp × ccp, cavidades; p. 216–218).
+- **Módulo 4:** eteno e etino em `Hibridizacao` (regras p. 159–162).
+- Revisão independente: `docs/revisoes/itens-a-ementas.md` (nada a corrigir antes de publicar; D1–D4 corrigidos pelo coordenador; termos novos no glossário: representação redutível, empacotamento compacto, cavidade intersticial). Testes 1052/1052, build 28 páginas, auditoria sem achado novo.
+- **Para o Gabriel:** G1 (p. 385, "Cr(II) de spin baixo" — erro de tradução?), G2 (t1g/t2u não desenhados no modo π), Raman da água deduzido (p. 110 + p. 626), eteno/etino montados pelas regras do livro (sem figura própria no Miessler).
+- Achados antigos que seguem: `landmark-unique` e `scrollable-region-focusable` (provável falso positivo) no módulo 3; foco nos pontos do `GraficoSVG` (falso positivo); foco nos lóbulos sp³ no celular.

@@ -23,6 +23,7 @@ formato: visual
 */}
 
 import CelulaExplodida from '../../components/solidos-ionicos/CelulaExplodida.svelte';
+import EmpacotamentoCompacto from '../../components/solidos-ionicos/EmpacotamentoCompacto.svelte';
 import BornHaber from '../../components/solidos-ionicos/BornHaber.svelte';
 import BandasDeOrbitais from '../../components/solidos-ionicos/BandasDeOrbitais.svelte';
 import DefeitosEmCristal from '../../components/solidos-ionicos/DefeitosEmCristal.svelte';
@@ -44,6 +45,29 @@ import { url as caminho } from '../../lib/caminhos';
     **NaCl.** Dois retículos cúbicos de face centrada, um de Na⁺ e outro de Cl⁻, deslocados de meia aresta. Cada íon tem 6 vizinhos de carga oposta, ou seja, <Termo id="numero-de-coordenacao">número de coordenação</Termo> 6:6 *(p. 219–220)*. Na célula, 8 vértices × ⅛ + 6 faces × ½ dão 4 íons Cl⁻; 12 arestas × ¼ + 1 centro dão 4 íons Na⁺. Z = 4 fórmulas por célula.
 
     **Raios usados nos cartões.** Na⁺ 116 pm (NC 6) e Cl⁻ 167 pm, os valores que o livro usa no Exemplo 7.2 *(p. 223)*. Para Na⁺ com NC 4 o livro usa 113 pm *(p. 222)*. Os raios dependem da coordenação, por isso ela vem sempre ao lado do número.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="empacotamento" titulo="Empilhe esferas: ABA ou ABC?">
+  <EmpacotamentoCompacto
+    client:visible
+    descricao="Camadas de esferas iguais vistas de cima e de lado. A camada A tem cada esfera rodeada por seis; a camada B assenta nas covas de A. A terceira camada pode ficar sobre os átomos de A, repetindo a primeira (ABA, empacotamento compacto hexagonal), ou sobre os buracos C (ABC, empacotamento compacto cúbico). Botões mostram as cavidades tetraédricas e octaédricas, desenhadas com o raio da maior esfera que cabe nelas."
+  />
+  <Legenda>
+    Preveja onde vai a 3ª camada do <Termo id="empacotamento-compacto">empacotamento compacto</Termo> para dar ABC e confira; depois ligue as <Termo id="cavidade-intersticial">cavidades</Termo>. O Cl⁻ do NaCl forma um ABC, e o Na⁺ ocupa as octaédricas.
+  </Legenda>
+  <EntendaMelhor titulo="Duas pilhas, as mesmas cavidades">
+    **Uma camada.** Esferas iguais num plano se arranjam com seis vizinhas em volta de cada uma, o arranjo mais eficiente para uma camada só *(Miessler, 5ª ed., p. 216)*.
+
+    **Três camadas, dois caminhos.** Se a terceira fica exatamente sobre a primeira, a sequência é ABA, o **empacotamento compacto hexagonal** (ech; em inglês, hcp). Se fica sobre os buracos que a primeira deixou livres, a sequência é ABC, o **empacotamento compacto cúbico** (ecc, também chamado cúbico de face centrada, cfc; em inglês, ccp) *(p. 216)*. Nos dois, cada esfera tem <Termo id="numero-de-coordenacao">número de coordenação</Termo> 12: seis na camada, três acima e três abaixo *(p. 216)*, e as esferas ocupam 74% do volume *(p. 217)*.
+
+    **Cavidades.** Uma cavidade **tetraédrica** fica entre três esferas de uma camada e uma da outra (4 vizinhas); uma **octaédrica**, entre três esferas de cada camada (6 vizinhas). Há duas tetraédricas e uma octaédrica por esfera, nos dois empilhamentos *(p. 216–217, Fig. 7.2; Fig. 7.5, p. 218)*. No ech as octaédricas ficam alinhadas umas sobre as outras; no ecc elas se deslocam, e nenhuma atravessa as três camadas *(Fig. 7.2, p. 216)*. Com esferas de raio r em contato, cabe na tetraédrica uma esfera de até 0,225 r e na octaédrica uma de até 0,414 r *(p. 217)*.
+
+    **Ponte com os sais.** Muitos cristais iônicos são descritos assim: os íons maiores (em geral os ânions) num empacotamento compacto, e os menores nas cavidades *(p. 217 e 219)*. No NaCl, o Cl⁻ forma um ecc e o Na⁺ ocupa as cavidades octaédricas; como a razão de raios é 0,695, maior que 0,414, o Na⁺ afasta um pouco os Cl⁻, mas não chega a ter mais de seis vizinhos *(p. 218)*. Na fluorita, o Ca²⁺ forma o ecc e o F⁻ ocupa todas as tetraédricas *(p. 220)*. No NiAs, o As forma um ech e o Ni ocupa todas as octaédricas *(p. 221)*.
+
+    **Ressalva do livro.** Nos metais, as esferas duras são só um ponto de partida: pressão e temperatura podem trocar a estrutura, e a geometria sozinha não prevê qual delas o metal adota *(p. 218)*.
+
+    *Os números da figura são calculados da geometria das esferas (`src/lib/solidos-ionicos-empacotamento.ts`) e conferidos, por testes, com os valores do livro.*
   </EntendaMelhor>
 </Cena>
 

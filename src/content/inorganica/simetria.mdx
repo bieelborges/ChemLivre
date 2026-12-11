@@ -27,6 +27,7 @@ import TabelaDeProduto from '../../components/simetria/TabelaDeProduto.svelte';
 import GaleriaGruposPonto from '../../components/simetria/GaleriaGruposPonto.svelte';
 import TabelaDeCaracteres from '../../components/simetria/TabelaDeCaracteres.svelte';
 import EspelhoQuiral from '../../components/simetria/EspelhoQuiral.svelte';
+import ReducaoDeRepresentacao from '../../components/simetria/ReducaoDeRepresentacao.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
 {/*
@@ -406,6 +407,32 @@ import Questao from '../../components/questoes/Questao.astro';
     diferentes e somando (com o peso do número de operações de cada classe), o resultado é zero; para a mesma linha, a
     soma é igual à ordem do grupo *(Tab. 4.7, itens 5 e 6, p. 95; exemplo A<sub>2</sub> × E no C<sub>3v</sub>, Tab. 4.9, p. 99)*.
     A verificação numérica das tabelas do site foi feita pelo bibliógrafo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="reducao-de-representacao" titulo="Reduza a representação">
+  <ReducaoDeRepresentacao
+    client:visible
+    exemplo="agua"
+    descricao="Tabela de caracteres com uma linha extra, Γ, a representação redutível (para a água em C2v: 9, −1, 3, 1). O aluno escolhe uma linha irredutível, prevê quantas vezes ela cabe em Γ e soma, classe por classe, g vezes χ de Γ vezes χ da linha, com um botão por classe; divide pela ordem do grupo e compara com o palpite. Com todas as linhas feitas, Γ = 3A1 + A2 + 3B1 + 2B2; a tela separa translação, rotação e vibração (2A1 + B1) e o aluno marca quais vibrações espera no infravermelho e no Raman antes de conferir. Há também os estiramentos C–O de duas carbonilas e Xe–O do XeO4."
+  />
+  <Legenda>
+    Toque numa linha, preveja quantas vezes ela cabe na <Termo id="representacao-redutivel">representação redutível</Termo> Γ e some classe a classe: g × χ<sub>Γ</sub> × χ da linha, dividido pela ordem do grupo. No fim, veja quais vibrações aparecem no IV e no Raman.
+  </Legenda>
+  <EntendaMelhor titulo="A fórmula de redução e o que ela diz sobre IV e Raman">
+    Uma representação **redutível** Γ é uma soma de linhas da tabela. Quantas vezes cada irredutível entra é dado por
+    n = (1/h) Σ g · χ<sub>Γ</sub> · χ<sub>irr</sub>, somando sobre as classes, com g o número de operações da classe e h a
+    ordem do grupo *(p. 102–103)*. O resultado tem de ser inteiro; uma fração indica erro de conta *(nota VIII, p. 102)*, e o
+    erro mais comum é esquecer o g *(p. 106)*. Funciona pela ortogonalidade da cena anterior: cada linha "mede" só a sua parte.
+
+    Na água, com x, y e z em cada átomo, Γ = 9, −1, 3, 1 *(p. 102)* reduz a 3A<sub>1</sub> + A<sub>2</sub> + 3B<sub>1</sub> + 2B<sub>2</sub>.
+    Tirando as translações (as linhas de x, y, z) e as rotações (as de R<sub>x</sub>, R<sub>y</sub>, R<sub>z</sub>), sobram as três
+    vibrações, 2A<sub>1</sub> + B<sub>1</sub> *(p. 103, Tab. 4.11)*.
+
+    Um modo é ativo no **infravermelho** se a sua linha tem x, y ou z *(p. 107)*, e no **Raman** se tem uma função de 2º grau
+    (xy, xz, yz, x², y², z² ou combinação) *(p. 110)*. Assim, o cis-ML<sub>2</sub>(CO)<sub>2</sub> mostra duas bandas C–O no IV e o
+    trans, uma só *(p. 108–109)*; no XeO<sub>4</sub>, A<sub>1</sub> + T<sub>2</sub> explica as duas bandas Raman *(Ex. 4.7, p. 110)*.
+    A espectroscopia vibracional volta no módulo 11.
   </EntendaMelhor>
 </Cena>
 

@@ -109,7 +109,7 @@
   </div>
 
   <div class="corpo">
-    <svg viewBox="0 0 330 240" role="img" aria-label={descricaoDesenho}>
+    <svg viewBox="0 0 345 240" role="img" aria-label={descricaoDesenho}>
       <!-- eixos -->
       <text class="eixo" x={CX + 14} y="16">z</text>
       <text class="eixo" x={CX + R + 16} y={CY + 4}>x</text>
@@ -140,7 +140,7 @@
         </g>
       {/each}
       {#if !alongado}
-        <text class="rot" x={X_NIV + 2 * passo + passo / 2 + ORB + 6} y={Y_EG + 4}>e<tspan dy="3">g</tspan></text>
+        <text class="rot" x={X_NIV + passo + passo / 2 + ORB + 6} y={Y_EG + 4}>e<tspan dy="3">g</tspan></text>
         <text class="rot" x={X_NIV + 2 * passo + ORB + 6} y={Y_T2G + 4}>t<tspan dy="3">2g</tspan></text>
       {/if}
     </svg>
@@ -165,7 +165,7 @@
           {verdade === 'nenhum'
             ? 'Nada muda: ocupação igual nos níveis que se separam.'
             : verdade === 'forte'
-              ? 'eg com ocupação desigual: a distorção baixa a energia em δ₁, efeito forte.'
+              ? 'eg com ocupação desigual: a distorção baixa a energia em ½δ₁, efeito forte.'
               : 'Só t2g desigual: ganho pequeno (δ₂), efeito fraco.'}
           {palpite === verdade ? 'Seu palpite confere.' : `Você disse "${NOMES[palpite]}"; o livro classifica como ${NOMES[verdade]}.`}
         {:else}

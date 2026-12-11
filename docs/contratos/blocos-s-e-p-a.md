@@ -4,7 +4,7 @@
 > Valem `docs/UX_VISUAL.md` e as **12 regras de acessibilidade** do módulo 7 (ver `docs/contratos/redox.md`, cabeçalho). Rodar `node ferramentas/auditar-ux.mjs blocos` no fim.
 
 ## 0. Fontes já localizadas
-- **Miessler 5ª ed., cap. 8**: 8.1 tendências gerais (p. 245–253), **8.3 Grupo 1 (p. 254–258)**, **8.4 Grupo 2 (p. 259–260)**, **8.5 Grupo 13 (p. 261–~270, boranos, ligação 3c-2e, borazina)**; página impressa = PDF − 15. Texto indexado: `referencias-texto/colegas:externo__QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt`, linhas ≈ 19675–20700. Reações dos metais alcalinos com O₂ (Li → Li₂O, Na → Na₂O₂, K → KO₂): linhas ≈ 19710–19745.
+- **Miessler 5ª ed., cap. 8**: 8.1 tendências gerais (p. 245–253), **8.3 Grupo 1 (p. 254–258)**, **8.4 Grupo 2 (p. 259–260)**, **8.5 Grupo 13 (p. 261–~270, boranos, ligação 3c-2e, borazina)**; página impressa = PDF − 15. Texto indexado: `referencias-texto/outros/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt`, linhas ≈ 19675–20700. Reações dos metais alcalinos com O₂ (Li → Li₂O, Na → Na₂O₂, K → KO₂): linhas ≈ 19710–19745.
 - **CRC (texto local)** para propriedades (raios, eletronegatividade, energias de ionização) quando o Miessler não trouxer o número.
 - **Greenwood e Earnshaw, Housecroft, Shriver não estão no acervo.** O módulo só afirma o que o Miessler (ou o CRC) traz, com página. Aulas do Gabriel (`autorais e UFSC__AULAS 13 e 14 familia 1A e 2A`, `AULAS 15 e 16 BORO`): só ordem de tópicos.
 
