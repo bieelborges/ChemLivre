@@ -28,3 +28,5 @@ Só `docs/revisoes/<modulo>.md` (o relatório). Não edite mais nada.
 - Estado de revisão do que você criar: `"revisao": "ia"`. Nunca `comunidade` nem `autor`.
 - Rode `npm run testar` antes de entregar. **Não** rode `npm run build` e **não** faça commit (o coordenador faz).
 - Relatório final curto, neste formato: **Feito** (arquivos) · **Testes** · **Pendências e dúvidas para o Gabriel** · **O que precisa de outro agente ou do coordenador**.
+
+**Hierarquia de fontes (11/12/2026):** antes de procurar, leia `docs/REFERENCIAS.md` e `referencias-texto/CATALOGO.md`. Número vem de N1 (dados e normas) ou da tabela de um livro N3; texto, de N3 com página; material de curso (N4b) nunca entra em `fonte`. Livros em texto: Miessler em `referencias-texto/outros/`, Housecroft (2ª ed., inglês) e Cotton & Wilkinson (OCR) em `referencias-texto/livros/`.

@@ -1,5 +1,7 @@
 # Fontes de consulta do Chem Livre
 
+> **Hierarquia de referências (11/12/2026):** ver `docs/REFERENCIAS.md` (N1 dados e normas, N2 artigos, N3 livros-texto, N4a ensino publicado, N4b material de curso, N5 fora do escopo).
+
 > Regra (26/11/2026): todo material usado para conferir um dado ou um conteúdo está
 > **(a)** salvo em `referencias/` (privado, nunca vai ao GitHub) **ou** **(b)** listado aqui com
 > um link para acessar, comprar ou verificar se o Gabriel já tem o material.
