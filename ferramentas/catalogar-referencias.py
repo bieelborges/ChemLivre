@@ -74,7 +74,7 @@ MANUAL = {
     'analise instrumental': ('N3', 'analítica', 'Skoog: Princípios de Análise Instrumental'),
     'miessler': ('N3', 'inorgânica', 'livro-texto principal do site (página impressa = PDF − 15)'),
     'housecroft': ('N3', 'inorgânica', 'Housecroft & Sharpe, 2ª ed. (2005), em inglês'),
-    'cotton': ('N3', 'inorgânica', 'Cotton & Wilkinson, Advanced Inorganic Chemistry (OCR)'),
+    'cotton': ('N3', 'inorgânica', 'Cotton & Wilkinson, 3ª ed. (1972), OCR'),
     'julianaschlee': ('N4a', 'ensino', 'artigo de ensino'),
     '37674-104978': ('N4a', 'ensino', 'artigo de história e filosofia da química'),
     'quimica-cidada': ('N4a', 'ensino', 'livro didático do ensino médio'),

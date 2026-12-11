@@ -15,7 +15,7 @@ Uma fonte pode ser classificada pelo **tipo** (livro, artigo, aula), mas o que i
 |---|---|---|---|
 | **N1 — Dados e normas** | compilações críticas de dados e recomendações oficiais | CRC Handbook (84ª ed.), IUPAC (Brief Guide 2015, Blue Book), tabelas de caracteres, Clementi–Raimondi (Z efetiva), Bondi e Mantina (raios de van der Waals) | **fonte do número**: todo valor numérico tenta vir daqui; citar edição e página (ou URL) |
 | **N2 — Literatura primária** | artigos de pesquisa originais | Bauer & Drinkard (JACS 1960), Barnum (J. Inorg. Nucl. Chem. 1961), Woollins (Indian J. Chem. 2010) | **citar e linkar**; procedimentos e resultados reescritos com palavras próprias |
-| **N3 — Livros-texto de referência** | obras secundárias que organizam o conhecimento | **Miessler, Fischer e Tarr, 5ª ed.** (principal), **Housecroft e Sharpe, 2ª ed.** (inglês), **Cotton e Wilkinson** (em OCR), Skoog (análise instrumental), Atkins, Russel, livro de Inorgânica II (EAD) | **base do texto**: toda afirmação com página impressa |
+| **N3 — Livros-texto de referência** | obras secundárias que organizam o conhecimento | **Miessler, Fischer e Tarr, 5ª ed.** (principal), **Housecroft e Sharpe, 2ª ed.** (inglês), **Cotton e Wilkinson, 3ª ed.** (OCR), Skoog (análise instrumental), Atkins, Russel, livro de Inorgânica II (EAD) | **base do texto**: toda afirmação com página impressa |
 | **N4a — Literatura de ensino publicada** | artigos e livros didáticos publicados | *J. Chem. Educ.* (IV/Raman por simetria; termos por teoria de grupos; GOL), Chemkeys, artigos de revistas de ensino | **leitura de apoio** e ideias de recurso; não é fonte de dado |
 | **N4b — Material de curso não publicado** | aulas, listas, provas, roteiros, relatórios, TCC, planos de ensino | ≈ 600 arquivos da graduação | **só escopo e sequência** (o que ensinar, em que ordem); **nunca citar nem publicar**; questões só como modelo para questões novas |
 | **N5 — Fora do escopo** | outras disciplinas e temas fora do site | cálculo, programação, Libras, pedagogia geral, estágio | não usar no conteúdo (pedagogia pode inspirar o "modo professor") |
@@ -30,7 +30,7 @@ Uma fonte pode ser classificada pelo **tipo** (livro, artigo, aula), mas o que i
 
 ## O que a extração mudou para os próximos módulos
 - **Housecroft e Sharpe (2ª ed., 2005, inglês)**, já em texto: tem capítulos de bloco f, organometálica, espectroscopia, cinética e bioinorgânica. Resolve boa parte das pendências de fonte dos módulos **11, 13, 14, 15 e 16** (ver "Decisões para o Gabriel" de cada contrato em `docs/contratos/`). Também permite **conferir erros de tradução** do Miessler em português (ex.: Cr(II) "de spin baixo", p. 385).
-- **Cotton e Wilkinson**: o PDF é imagem; o OCR local (`ferramentas/ocr-pdf.js`) foi disparado em 11/12/2026. Conferir números e fórmulas sempre na imagem da página.
+- **Cotton e Wilkinson, 3ª ed. (1972, inglês)**: o PDF é imagem; o OCR local (`ferramentas/ocr-pdf.js`) foi concluído em 11/12/2026 (1171 páginas). Edição antiga: bom para química descritiva e para desempatar, mas dados numéricos e nomenclatura devem vir de fonte mais recente (N1 ou Housecroft). O OCR erra números e fórmulas: conferir sempre na imagem da página.
 - **Ainda precisam de OCR** (texto quase vazio): Atkins *Princípios de Química*, Brady e Humiston (vol. 1 e 2), um capítulo de físico-química. O Moore já tem uma cópia completa em texto.
 - **Duplicatas**: 13 pares com o mesmo conteúdo (sufixos "(1)", "(2)"); o catálogo marca qual é a cópia.
 
