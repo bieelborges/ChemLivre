@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na anidrase carbônica, o $\\ce{Zn^2+}$ está preso a três histidinas e a um $\\ce{OH-}$. Qual é o seu papel na catálise de $\\ce{CO2 + H2O <=> HCO3- + H+}$?",
+  "alternativas": [
+    {
+      "texto": "Age como ácido de Lewis, sem mudar de estado de oxidação, e mantém o OH⁻ preso e pronto para atacar o carbono do CO₂.",
+      "correta": true,
+      "porque": "O livro classifica o Zn²⁺ como ácido de Lewis não redox. O Zn–OH⁻ ataca o CO₂ e forma HCO₃⁻ coordenado."
+    },
+    {
+      "texto": "Passa de Zn(II) a Zn(III) para doar um elétron ao CO₂.",
+      "correta": false,
+      "porque": "O zinco só tem o estado Zn(II) nesse ciclo; a reação não é de oxirredução e o metal não muda de estado de oxidação."
+    },
+    {
+      "texto": "Funciona como base de Brønsted que retira diretamente um H⁺ do CO₂.",
+      "correta": false,
+      "porque": "O CO₂ não tem H⁺ para retirar. Quem ataca o carbono é o OH⁻ ligado ao zinco, e o H⁺ do final sai da H₂O por ligações de hidrogênio até uma histidina."
+    },
+    {
+      "texto": "Só serve de apoio estrutural: a reação ocorreria na mesma velocidade sem ele.",
+      "correta": false,
+      "porque": "Sem enzima, $k = 0{,}037\\ \\text{s}^{-1}$ ($t_{1/2} \\approx 19$ s); com ela a reação é cerca de $10^7$ vezes mais rápida. O papel do Zn²⁺ é catalítico."
+    }
+  ],
+  "dicas": [
+    "O ciclo percorre OH⁻, HCO₃⁻, H₂O e volta ao OH⁻. O estado de oxidação do Zn muda em alguma etapa?",
+    "Qual espécie, presa ao zinco, ataca o CO₂: H₂O ou OH⁻?",
+    "O livro dá a constante sem enzima e o fator 10⁷ de aceleração: compare as meias-vidas."
+  ],
+  "resolucao": "O Zn²⁺ (ácido de Lewis duro, não redox) fixa o OH⁻, que ataca o C do CO₂ e forma HCO₃⁻ coordenado; uma H₂O desloca o HCO₃⁻ e, ao perder um H⁺ por uma rede de ligações de hidrogênio, regenera o Zn–OH⁻. Números: $t_{1/2} = \\ln 2/0{,}037 \\approx 18{,}7$ s sem enzima.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 854 (Fig. 28.22) e p. 831 (Tab. 28.1)",
+    "dados": "k = 0,037 s⁻¹ e aceleração 10⁷ de src/data/bioinorganica.json; t½ = ln 2/k conferido com node (18,73 s)"
+  },
+  "modulo": "bioinorganica",
+  "revisao": "ia"
+}

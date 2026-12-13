@@ -1,9 +1,164 @@
 ---
 numero: 14
-titulo: "Química do bloco d e organometálica"
+titulo: "Organometálica: 18 elétrons e ligantes"
 area: elementos
-resumo: "Estados de oxidação ao longo das séries de transição, regra dos 18 elétrons, carbonilas e retrodoação, e ciclos catalíticos."
+resumo: "Como contar os elétrons de um complexo organometálico, o que cada ligante doa, como a retrodoação enfraquece o CO e quando a regra dos 18 falha."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 14a no formato "visual primeiro" (13/12/2026). Seis cenas, na ordem dos componentes de src/components/organometalica/.
+  Texto longo nas janelas <EntendaMelhor>, com página impressa. Palavras próprias.
+  Fonte: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 13. Página impressa = página do PDF - 15.
+  Números: src/data/organometalica.json e src/lib/organometalica.ts.
+
+  Decisões declaradas na tela:
+  - Métodos A (par doador, iônico) e B (ligante neutro) lado a lado, sem destaque: o livro deixa a escolha ao leitor (p. 474).
+  - Totais "calculado aqui": Co2(CO)8, CpNi(NO) e [IrCl(NO)(CO)(PPh3)2]+ (o livro não dá a contagem).
+  - Tab. 13.3 (p. 485): só o ν; as distâncias Ru-C ficam de fora (unidade "nm" suspeita na edição pt-BR).
+  - NC do η7-C7H7 derivado por nós; ordem dos OM do ferroceno qualitativa (conferir Fig. 13.28); carbino sem método A.
+  A parte catalítica (14b) fica em outra página.
+*/}
+
+import ContadorDe18 from '../../components/organometalica/ContadorDe18.svelte';
+import TabelaDeLigantes from '../../components/organometalica/TabelaDeLigantes.svelte';
+import Retrodoacao from '../../components/organometalica/Retrodoacao.svelte';
+import EspectroCO from '../../components/organometalica/EspectroCO.svelte';
+import FerrocenoOM from '../../components/organometalica/FerrocenoOM.svelte';
+import ExcecoesA18 from '../../components/organometalica/ExcecoesA18.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="contador" titulo="Este complexo chega a 18 elétrons? Preveja e confira" ancora>
+  <ContadorDe18
+    client:visible
+    descricao="Contador de elétrons de valência de um complexo organometálico. Fichas carregam complexos do livro; botões escolhem o metal, a carga (menos e mais) e uma ligação metal–metal; botões de ligantes, agrupados por quantos elétrons doam, adicionam ligantes, e as fichas de baixo os retiram. Antes de ver a conta, o aluno prevê por botões se o total fica abaixo de 18, em 18 ou acima. Depois aparecem, lado a lado e com o mesmo peso, os dois métodos de contagem: A (par doador, com o estado de oxidação) e B (ligante neutro), cada um com a conta linha a linha e uma barra até 18. Os exemplos marcados como calculados não têm total no livro. Para o carbino só o método B é mostrado. Tudo opera por botões e por Tab."
+  />
+  <Legenda>
+    Monte um complexo, preveja se ele fica abaixo de 18, em 18 ou acima e só então compare a conta dos dois métodos: o total é o mesmo.
+  </Legenda>
+  <EntendaMelhor titulo="A regra, os dois métodos e as convenções da tela">
+    **A regra.** Um complexo organometálico tende a ser estável quando o metal e os ligantes somam <Termo id="regra-dos-18-eletrons">18 elétrons de valência</Termo>. No Cr(CO)₆ são 6 do metal e 12 dos seis CO; Cr(CO)₅ (16) e Cr(CO)₇ (20) existem só como espécies transitórias, e [Cr(CO)₆]⁺ (17) e [Cr(CO)₆]⁻ (19) são bem menos estáveis *(Miessler, 5ª ed., p. 472)*.
+
+    **Dois métodos, sem favorito.** No método A (par doador) cada ligante entra como íon e o metal fica com o <Termo id="estado-de-oxidacao">estado de oxidação</Termo>. No método B (ligante neutro) tudo é neutro e a carga do complexo entra no fim: ânion soma elétrons, cátion subtrai. O livro diz que escolher é "questão de preferência individual", que o B pode ser mais simples para ligantes π estendidos e que o importante é usar um só método de forma constante *(p. 474)*. Por isso a tela mostra os dois lado a lado, sem destaque. Os elétrons do metal vêm do número do grupo; os doados por cada ligante, da Tab. 13.1 *(p. 473–474)*.
+
+    **Ligação M–M.** Cada ligação simples metal–metal soma 1 elétron a cada metal, nos dois métodos: no Mn₂(CO)₁₀ são 7 + 10 + 1 = 18 por Mn *(p. 473)*. O Co₂(CO)₈ (Ex. 13.1d, p. 474, que informa a ligação Co–Co) aparece como **calculado aqui**: o livro não escreve o total.
+
+    **Limites.** Para o carbino (≡CR) o livro não escreve a carga formal do método A, então a tela conta só pelo B. Exemplos marcados "calculado aqui" (Co₂(CO)₈, CpNi(NO), [IrCl(NO)(CO)(PPh₃)₂]⁺) são totais nossos, a partir da Tab. 13.1.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ligantes" titulo="Quantos elétrons cada ligante doa?">
+  <TabelaDeLigantes
+    client:visible
+    descricao="Grade larga com os ligantes da Tabela 13.1 do livro, organizados em colunas pelo número de elétrons que doam. Um seletor de dois botões troca o método de contagem, A (par doador, ligante como íon) ou B (ligante neutro), sem destaque para nenhum; ao trocar, os ligantes mudam de coluna, como a ciclopentadienila, que doa 6 no A e 5 no B. Um selo marca a hapticidade. Tocar num ligante abre um cartão colado a ele, com as duas doações, a hapticidade, a função L ou X quando o livro a escreve e quantos sítios de coordenação ele ocupa. Opera por botões e por Tab."
+  />
+  <Legenda>
+    Troque o método e veja os ligantes mudarem de coluna: o Cp doa 6 no A e 5 no B, e o total do complexo não muda.
+  </Legenda>
+  <EntendaMelhor titulo="Hapticidade, L e X, número de coordenação e outros ligantes">
+    **Hapticidade.** O símbolo <Termo id="hapticidade">ηⁿ</Termo> conta quantos átomos contíguos do ligante tocam o metal: η⁵-C₅H₅ liga-se pelos cinco carbonos, η²-C₂H₄ pelos dois *(Miessler, 5ª ed., p. 470–471)*. O Cp doa 6 elétrons como C₅H₅⁻ (A) ou 5 como radical neutro (B) *(p. 473–474, Tab. 13.1)*.
+
+    **L e X.** No método de classificação de ligações covalentes, cada ligante vira <Termo id="ligante-l-x">L (doa um par), X (doa um elétron) ou Z (aceita um par)</Termo>: CO e PR₃ são L; Cl, H e alquila são X; η⁶-benzeno é L₃; η⁵-Cp é L₂X *(p. 510–511, Tab. 13.8)*. A tela só mostra a função quando o livro a escreve.
+
+    **Número de coordenação.** A tela segue a convenção do livro de que o Cp ocupa 3 sítios e o ferroceno é hexacoordenado *(p. 512)*. Para o η⁷-C₇H₇ o livro não classifica o ligante: o valor 4 é **derivado por nós** pela mesma regra, e o cartão o marca. O fluoreto não está na Tab. 13.1; entra por analogia com Cl, Br e I.
+
+    **Hidreto e H₂.** O hidreto conta 2 elétrons no A e 1 no B; no H₂ coordenado a distância H–H passa a 82–90 pm, contra 74,14 pm da molécula livre *(p. 487–488)*.
+
+    **Alquilas do grupo principal.** Alquilas de Mg, Li e Zn têm ligação σ M–C, com caráter iônico nos metais muito eletropositivos, e contam como CH₃⁻ (A) ou CH₃· (B) *(p. 469 e 502–503)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="retrodoacao" titulo="O CO doa um par e recebe elétrons de volta">
+  <Retrodoacao
+    client:visible
+    descricao="Dois painéis com o eixo M–C–O na vertical e o metal embaixo. No painel σ, o orbital de fronteira do CO, maior no carbono, doa um par a um orbital vazio do metal; no painel π, um orbital d cheio do metal doa aos orbitais π* vazios do CO. A fase dos lóbulos está escrita com sinais de mais e menos e marcada por preenchimento, nunca só por cor. Tocar num painel abre um cartão colado. Embaixo, um grupo de cinco botões escolhe uma hexacarbonila isoeletrônica, de [Ti(CO)6]2- a [Fe(CO)6]2+, e muda a espessura da seta de retrodoação (qualitativa) e mostra o número de onda do livro; setas do teclado percorrem o grupo."
+  />
+  <Legenda>
+    Toque nos dois painéis e depois escolha uma hexacarbonila: quanto mais carga negativa no metal, mais retrodoação π e menor o <Termo id="nu-co">ν(CO)</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Doação σ, retrodoação π e as cinco hexacarbonilas">
+    **A ligação.** O <Termo id="carbonila-metalica">CO</Termo> doa um par do orbital de fronteira (σ, maior no carbono) a um orbital vazio do metal; o metal devolve densidade de orbitais d cheios aos orbitais π* vazios do CO, também maiores no carbono. As duas partes reforçam uma à outra (efeito sinérgico) *(Miessler, 5ª ed., p. 478–479, Fig. 13.12 e 13.13)*. Como os π* são antiligantes C–O, a <Termo id="retrodoacao">retrodoação</Termo> enfraquece a ligação C–O: o CO livre tem 112,8 pm e ν = 2143 cm⁻¹; nas carbonilas a distância é cerca de 115 pm *(p. 479)*.
+
+    **Os números.** [Ti(CO)₆]²⁻ 1748, [V(CO)₆]⁻ 1859, Cr(CO)₆ 2000, [Mn(CO)₆]⁺ 2100 e [Fe(CO)₆]²⁺ 2204 cm⁻¹ *(p. 480)*. O livro avisa que solvente e contra-íon deslocam os valores. No [Fe(CO)₆]²⁺ o ν passa o do CO livre: quase não há retrodoação, e o cátion polariza o CO *(p. 480)*.
+
+    **O que é esquema.** A espessura da seta π é qualitativa (proporcional à queda do ν em relação ao CO livre); os números de onda são os do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="espectro-co" titulo="O número de onda do CO lê o ambiente do metal">
+  <EspectroCO
+    client:visible
+    descricao="Régua horizontal de número de onda em cm-1, crescente para a direita, com uma linha por complexo e uma linha tracejada no CO livre (2143 cm-1). Quatro botões de série escolhem: fosfinas em Mo(CO)3L3, CO terminal ou em ponte, ordem da ligação Mo–Mo, e CO, CS, CSe e CTe em rutênio. Cada marca é tocável e abre um cartão colado com o valor e a página; as setas do teclado trocam de série e Enter abre o cartão."
+  />
+  <Legenda>
+    Troque a série e leia o ν: ligante que doa mais e aceita menos, ou CO em ponte, baixa a frequência.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vêm as séries e o que a régua não diz">
+    **Fosfinas.** Em fac-Mo(CO)₃L₃ as duas bandas caem de PF₃ (2090 e 2055) a PCl₃ (2040 e 1991), PClPh₂ (1977 e 1885) e PMe₃ (1945 e 1854 cm⁻¹): PF₃ doa pouco e aceita π, PMe₃ faz o contrário e deixa mais densidade para os CO *(Miessler, 5ª ed., p. 516, Tab. 13.11; dados de F. A. Cotton, Inorg. Chem., 1964, 3, 702)*.
+
+    **Modo de ligação.** As faixas aproximadas de neutros: terminal 1850–2120, μ₂-CO 1700–1860, μ₃-CO 1600–1700 e μ₄-CO abaixo de 1700 *(p. 481, Tab. 13.2)*. No Fe₂(CO)₉ aparecem 2082 e 2019 (terminais) e 1829 cm⁻¹ (ponte) *(p. 481, Fig. 13.14)*.
+
+    **Ordem Mo–Mo.** Em [CpMo(CO)₃]₂ (1960 e 1915) a ligação Mo–Mo é simples; em [CpMo(CO)₂]₂ (1889 e 1859) é tripla, e o ν cai *(p. 482)*.
+
+    **CO, CS, CSe, CTe.** Na série em Ru o ν(C–E) cai de 1934 a 1024 cm⁻¹; o livro atribui a queda sobretudo à massa do heteroátomo, não só à retrodoação *(p. 485, Tab. 13.3; Mutoh et al., Organometallics, 2010, 29, 519)*. As distâncias Ru–C da mesma tabela **não** foram usadas: a unidade impressa na edição em português ("nm") não bate com os valores.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ferroceno" titulo="Os seis elétrons d do ferro fecham 18 no ferroceno">
+  <FerrocenoOM
+    client:visible
+    descricao="Diagrama qualitativo de orbitais moleculares do ferroceno em três colunas: orbitais do ferro (3d, 4s e 4p), orbitais moleculares do ferroceno e grupos de orbitais dos dois anéis C5H5 com 0, 1 e 2 nodos. Três botões de rádio destacam um grupo de orbitais dos anéis e mostram com quais orbitais do ferro ele interage e quais orbitais moleculares formam. Os níveis cheios e vazios estão rotulados e os de caráter d são distinguidos por forma e rótulo, não só por cor. Tocar num orbital molecular abre um cartão colado; as setas do teclado trocam o grupo. As alturas respeitam só a ordem descrita no livro."
+  />
+  <Legenda>
+    Escolha um grupo de orbitais dos anéis e veja com quais orbitais do Fe ele se combina; os 6 elétrons d do Fe(II) completam 18.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler o diagrama e o que é qualitativo">
+    **Os grupos.** Os dois anéis Cp formam grupos de orbitais com 0, 1 e 2 nodos. Os de 0 nodo interagem com dz², s e pz do ferro; os de 1 nodo, com dxz, dyz, px e py; os de 2 nodos, com dxy e dx²−y² *(Miessler, 5ª ed., p. 494–496, Fig. 13.27)*. Os doze elétrons dos anéis ocupam os OM de caráter de ligante *(p. 496)*.
+
+    **Os orbitais d.** No Fe(II), d⁶, os seis elétrons ocupam o par (dxy, dx²−y²), levemente ligante, e o dz², essencialmente não ligante; o par (dxz, dyz), com caráter antiligante, fica vazio. Total: 18 *(p. 495–496, Fig. 13.28 e 13.29)*. O ferroceno é um <Termo id="metaloceno">metaloceno</Termo> de 18 elétrons e, por isso, o mais estável da série *(p. 497, Tab. 13.4)*.
+
+    **O que é esquema.** O livro não dá energias: as alturas só respeitam a **ordem qualitativa** descrita. A ordem dos três OM de caráter d mais baixos é controversa (nota XVIII, p. 495); a tela segue a ordem da fotoeletrônica UV mostrada no livro. Conferir a Fig. 13.28 (p. 496).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="excecoes" titulo="Quando o complexo não tem 18 elétrons">
+  <ExcecoesA18
+    client:visible
+    descricao="Grade larga de colunas de 12 a 22 elétrons, com a coluna de 18 destacada por moldura e rótulo. Em cada coluna estão complexos do livro: TiF6 (12), Wilkinson e Vaska (16), V(CO)6 (17), Cr(CO)6 e ferroceno (18), cobaltoceno (19), niqueloceno (20) e Zn(en)3 (22). Tocar num complexo abre um cartão colado com o porquê e a página. Embaixo, dois botões abrem a ficha do NO linear e do NO angular, com ângulo, faixa de ν(NO) e a contagem nos dois métodos; os exemplos de NO têm totais marcados como calculados aqui. Tudo opera por botões; Esc fecha o cartão."
+  />
+  <Legenda>
+    Toque nos complexos fora da coluna de 18 e compare NO linear com NO angular: o mesmo ligante conta 3 ou 1 elétron.
+  </Legenda>
+  <EntendaMelhor titulo="Por que 16, 17, 19 e 20 também existem">
+    **Quadrado plano d⁸.** O orbital dx²−y² é fortemente antiligante e fica vazio, de modo que 16 elétrons é a configuração estável; o complexo aceita um ou dois ligantes axiais e vai a 18, o que o torna reativo. São assim o catalisador de Wilkinson e o complexo de Vaska *(Miessler, 5ª ed., p. 477–478, Fig. 13.10 e 13.11)*.
+
+    **Octaédricos.** Ligante só doador σ fraco ou doador π altera a ocupação de eg* e t2g e permite de 12 a 22 elétrons, como [TiF₆]²⁻ e [Zn(en)₃]²⁺ *(p. 476, Fig. 13.9)*. O V(CO)₆ tem 17 e não dimeriza *(p. 482)*.
+
+    **Metalocenos.** No cobaltoceno (19) e no niqueloceno (20), os elétrons extras ocupam orbitais levemente antiligantes: a distância M–C sobe (206,4; 211,9; 219,6 pm do Fe ao Ni) e o ΔH de dissociação cai *(p. 497, Tab. 13.4)*. Cp₂Co reage com I₂ e vira cobalticínio, de 18 elétrons *(p. 497)*.
+
+    **NO.** O NO linear conta como NO⁺ (2 no A) ou 3 elétrons no B; o angular, como NO⁻ (2 no A) ou 1 no B. As faixas de ν(NO) se sobrepõem, então o ν sozinho não decide a geometria *(p. 485–486, Fig. 13.18 e 13.19)*. As contagens de CpNi(NO) e [IrCl(NO)(CO)(PPh₃)₂]⁺ são **calculadas aqui**, a partir dos desenhos do livro.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Reações dos complexos e ciclos catalíticos (adição oxidativa, inserção, Wilkinson, Monsanto, metátese): <a href={caminho('/inorganica/catalise-organometalica')}>módulo 14b, catálise organometálica</a>.
+- Fragmentos <Termo id="isolobal">isolobais</Termo> e clusters: Miessler, 5ª ed., p. 569–579 (seções 15.2 e 15.3), só localizados, ainda não lidos a fundo.
+- Os orbitais d e o campo ligante por trás do 16 e do 18: <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+
+## Pratique
+
+Questões novas; os números vêm do modelo de contagem do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="bloco-d-e-organometalica-01" numero={1} />
+<Questao id="bloco-d-e-organometalica-02" numero={2} />
+<Questao id="bloco-d-e-organometalica-03" numero={3} />
+<Questao id="bloco-d-e-organometalica-04" numero={4} />
+<Questao id="bloco-d-e-organometalica-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 13, p. 468–520 (regra dos 18, p. 472–478; ligantes, Tab. 13.1, p. 473–474; CO e retrodoação, p. 478–482; NO, p. 485–486; hidreto, p. 487–488; ferroceno, p. 494–497; CLC, p. 510–513; Tab. 13.11, p. 516); cap. 15.2–15.3, p. 569–579 (só localizado).
+- F. A. Cotton, *Inorg. Chem.*, 1964, 3, 702 (via Miessler, p. 516); Mutoh et al., *Organometallics*, 2010, 29, 519 (via Miessler, p. 485).

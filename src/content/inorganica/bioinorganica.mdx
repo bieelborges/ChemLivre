@@ -1,10 +1,130 @@
 ---
 numero: 16
-titulo: "Bioinorgânica"
-area: coordenacao
-resumo: "Metais essenciais à vida, transporte de oxigênio, metaloenzimas e fármacos à base de metais."
+titulo: "Bioinorgânica: metais na vida"
+area: elementos
+resumo: "Como o ferro do heme carrega oxigênio, quais metais o corpo usa, como o zinco acelera uma reação em microssegundos e como um complexo de platina age sobre o DNA."
 estado: em-breve
-opcional: true
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 16 (opcional), versão enxuta, no formato "visual primeiro" (13/12/2026). Quatro cenas, cada uma com figura e legenda <= 50 palavras;
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+
+  Fontes: Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), cap. 28 (p. 830-854) e Box 22.10 (p. 689): impressa = PDF - 37;
+  Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed. (1972), p. 869-871: impressa = PDF - 24;
+  Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 6 e 8: impressa = PDF - 15.
+  Números: src/data/bioinorganica.json e src/lib/bioinorganica.ts. Mapa de fontes: docs/fontes/bioinorganica.md.
+
+  Decisões e limites declarados na tela:
+  - Curvas de Hill ILUSTRATIVAS: n vem do livro (Mb 1; Hb ~2,8), o P50 é de desenho (escala relativa); nenhum P50 medido no acervo.
+  - Fe fora do plano: 40 pm (Housecroft) x 0,7-0,8 A (Cotton); oxi-Hb: Fe(III) + O2(-) no Housecroft, sem estado de oxidação atribuído no Cotton (1972).
+  - t1/2 com enzima (~1,9 us) é estimativa NOSSA (k x 10^7); o livro não dá k_cat.
+  - Cr: papel alegado, não provado. Efeito Bohr: só qualitativo. Sem códigos PDB (nenhum citado pelo acervo).
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import HemeECurva from '../../components/bioinorganica/HemeECurva.svelte';
+import MetaisEssenciais from '../../components/bioinorganica/MetaisEssenciais.svelte';
+import AnidraseCarbonica from '../../components/bioinorganica/AnidraseCarbonica.svelte';
+import CisplatinaNoDNA from '../../components/bioinorganica/CisplatinaNoDNA.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="heme-e-curva" titulo="Por que a hemoglobina solta o O₂ onde ele faz falta?" ancora>
+  <HemeECurva
+    client:visible
+    descricao="Duas figuras lado a lado. À esquerda, o sítio heme em desenho: o ferro no centro de um anel porfirínico com quatro nitrogênios e a histidina proximal por baixo. Dois botões alternam entre desoxi, com o ferro fora do plano do anel, e oxi, com o O2 ligado e o ferro dentro do plano. Tocar no ferro, na histidina ou no O2 abre um cartão colado ao item, com spin, coordenação e a faixa de frequência de estiramento O–O. À direita, o gráfico de saturação por O2 de mioglobina e hemoglobina: primeiro o aluno prevê qual satura primeiro em pO2 baixa, depois as curvas aparecem, a da mioglobina em hipérbole e a da hemoglobina em S. Um cursor de pO2, movido por arraste ou pelas setas do teclado, lê a saturação de cada curva. O gráfico traz a etiqueta curva ilustrativa, sem P50 medido."
+  />
+  <Legenda>
+    Alterne desoxi e oxi e veja o ferro entrar no plano. Depois preveja qual proteína satura primeiro e mova o cursor de pO₂. As curvas são <Termo id="equacao-de-hill">ilustrativas</Termo>: sem P₅₀ medido.
+  </Legenda>
+  <EntendaMelhor titulo="Heme, spin do ferro, cooperatividade e o que é desenho">
+    **O que a figura mostra.** A mioglobina (cerca de 17 000 de massa molecular, 153 resíduos) é um monômero que guarda O₂; a hemoglobina (cerca de 64 500, quatro subunidades) o transporta. Cada cadeia carrega um <Termo id="grupo-heme">grupo heme</Termo>: ferro, protoporfirina IX e uma histidina proximal *(Housecroft e Sharpe, 2ª ed., p. 837–838, Fig. 28.7)*.
+
+    **O ferro muda de posição.** Sem O₂, o ferro é de spin alto e grande demais para caber entre os quatro N: fica fora do plano, pentacoordenado. Ao ligar O₂ passa a spin baixo, encolhe, entra no plano e puxa a histidina *(Housecroft, p. 837; Cotton e Wilkinson, 3ª ed., p. 871)*. Sobre spin alto e baixo, veja o <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a> e <Termo id="spin-alto-baixo">spin alto e baixo</Termo>.
+
+    **Convenção declarada: duas medidas e dois modelos.** A distância do ferro ao plano é 40 pm no Housecroft (p. 837) e 0,7–0,8 Å (70–80 pm) no Cotton, de 1972 (p. 871); a figura usa o Housecroft. Na forma oxi, o Housecroft descreve Fe(III) de spin baixo mais O₂⁻ (superóxido), com os dois elétrons desemparelhados acoplados, o que torna a forma oxi diamagnética *(p. 837–839)*; o Cotton (1972) não atribui estado de oxidação à forma oxi: diz que a estrutura do grupo Fe–O₂ "ainda é desconhecida" e descreve só o spin baixo e o ferro entrando no plano *(p. 870–871)*. O rótulo do estado de oxidação da forma oxi não é consenso entre os livros; a geometria (ferro entrando no plano) é a mesma. O estiramento O–O medido fica em 1107 cm⁻¹ na oxi-hemoglobina e 1103 cm⁻¹ na oximioglobina, perto da referência do superóxido (1140 cm⁻¹), e longe da do O₂ livre (1560) e da do peróxido (800) *(Housecroft, p. 838–839)*.
+
+    **Cooperatividade.** Ligar O₂ em um heme aumenta a afinidade dos demais, por mudança de conformação da proteína; a afinidade do quarto sítio é cerca de 300 vezes a do primeiro *(Housecroft, p. 837)*. É por isso que a curva da hemoglobina tem forma de S, e a da mioglobina, que não tem esse efeito, é uma hipérbole.
+
+    **Equação de Hill.** O Cotton escreve f = KPⁿ / (1 + KPⁿ), com n = 1 para a mioglobina e cerca de 2,8 para a hemoglobina; o valor exato depende do pH *(p. 870–871, Fig. 25-E-2)*. As curvas da figura usam esses dois n. **O P₅₀ é de desenho**: nenhum livro do acervo dá P₅₀ numérico, então o eixo é relativo (P₅₀ da hemoglobina = 1) e a mioglobina foi posta à esquerda, porque o livro mostra que ela tem mais afinidade pelo O₂ *(Cotton, p. 870; Housecroft, p. 837)*. O eixo para antes do ponto em que as duas curvas de Hill se cruzariam, o que seria um artefato do desenho.
+
+    **Efeito Bohr, só qualitativo.** O <Termo id="efeito-bohr">efeito Bohr</Termo>: com pH menor (mais CO₂), a hemoglobina solta mais O₂ e a curva desloca-se para a direita *(Cotton, p. 870–871)*. Não há deslocamento numérico aqui, por falta de fonte. A figura também não usa estruturas do PDB: nenhum código foi citado pelo acervo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metais-essenciais" titulo="Que metais o corpo de 70 kg guarda, e quanto?">
+  <MetaisEssenciais
+    client:visible
+    descricao="Grade de nove cartões, um por metal-traço de um humano de 70 kg (V, Cr, Mn, Fe, Co, Ni, Cu, Zn e Mo), da Tabela 28.1 do livro. O tamanho do cartão e a intensidade da cor seguem a massa do metal no corpo, numa escala logarítmica de 0,1 mg a 10 000 mg, com legenda em espectro contínuo. Tocar num cartão, ou chegar a ele com Tab e apertar Enter, abre uma ficha colada a ele com a massa e as funções biológicas; o cartão do cromo avisa que o papel é alegado e não provado. Um botão à parte abre a ficha dos elementos a granel."
+  />
+  <Legenda>
+    Compare os cartões: tamanho e cor crescem com a massa (escala logarítmica). Toque em cada metal para ver a função e repare no Cr, de papel só alegado.
+  </Legenda>
+  <EntendaMelhor titulo="Os números da tabela e o caso do cromo">
+    **A fonte.** Massas e funções vêm da Tab. 28.1 do Housecroft, para um humano médio de 70 kg *(2ª ed., p. 831)*: o ferro (4200 mg) e o zinco (2300 mg) lideram; o vanádio fica em 0,11 mg. Como a escala cobre mais de quatro ordens de grandeza, o desenho usa escala logarítmica.
+
+    **Elementos a granel.** C, H, N e O, mais Na, K, Mg, Ca, P, S e Cl. Na, K e Cl atuam no controle osmótico e na ação nervosa; o Mg²⁺ na clorofila e em enzimas de hidrólise de fosfato; o Ca²⁺ em ossos, dentes e conchas e como gatilho nos músculos *(Housecroft, p. 830)*.
+
+    **O cromo é um caso à parte.** O livro o descreve como essencial **alegado, não provado**, no metabolismo da glicose de mamíferos superiores *(p. 831)*; por isso o cartão avisa. Os demais têm papel citado na tabela, como o Co na vitamina B12 e o Zn como ácido de Lewis *(p. 831)*. A tabela diz que o ferro total é 4,2 g; uma revisão brasileira dá 4 a 5 g, dos quais cerca de 2,5 g na hemoglobina *(Grotto, Rev. Bras. Hematol. Hemoter. 30(5):390–397, 2008, p. 390)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="anidrase-carbonica" titulo="Como um íon de zinco acelera a reação do CO₂ com a água">
+  <AnidraseCarbonica
+    client:visible
+    descricao="Sítio ativo da anidrase carbônica em quatro quadros, mais um mini-ciclo de quatro etapas ao lado. O Zn2+ aparece preso a três histidinas e a um ligante que muda a cada quadro. Quadro 1: Zn–OH- e o CO2 capturado no bolsão. Quadro 2: o OH- ataca o carbono e forma HCO3- coordenado. Quadro 3: uma H2O entra e desloca o HCO3-. Quadro 4: a H2O perde um H+ por uma rede de ligações de hidrogênio e volta o Zn–OH-. Os botões Anterior e Próxima andam no ciclo; tocar numa etapa do mini-ciclo salta a ela, com as setas do teclado, e tocar no Zn abre uma ficha. Uma faixa mostra a velocidade da hidratação do CO2 sem enzima e com a enzima, em escala logarítmica, avisando que o valor com enzima é estimativa."
+  />
+  <Legenda>
+    Percorra as quatro etapas com <i>Próxima</i> e siga o ligante preso ao zinco: OH⁻, HCO₃⁻, H₂O e de novo OH⁻. Depois compare a velocidade com e sem enzima.
+  </Legenda>
+  <EntendaMelhor titulo="O sítio ativo, o ciclo e a estimativa de velocidade">
+    **A enzima.** A anidrase carbônica tem 260 resíduos. O <Termo id="sitio-ativo">sítio ativo</Termo> fica no fundo de um bolsão de cerca de 15 Å (1500 pm) de profundidade, onde o Zn²⁺ liga-se a três histidinas e a um OH⁻, num arranjo tetraédrico; o OH⁻ faz ligação de hidrogênio com resíduos vizinhos (Glu e Thr). A reação é CO₂ + H₂O ⇌ HCO₃⁻ + H⁺ *(Housecroft e Sharpe, 2ª ed., p. 854, Fig. 28.22)*. É uma <Termo id="metaloenzima">metaloenzima</Termo>.
+
+    **O papel do zinco.** O Zn²⁺ não muda de estado de oxidação: age como <Termo id="acido-lewis">ácido de Lewis</Termo>, que prende o OH⁻ e o deixa pronto para atacar o CO₂ *(Housecroft, p. 854; Tab. 28.1, p. 831)*.
+
+    **O ciclo.** As quatro etapas seguem a Fig. 28.22b do livro, com descrição nossa: o CO₂ chega ao bolsão; o OH⁻ ligado ao Zn²⁺ ataca o carbono, formando HCO₃⁻ coordenado; uma H₂O desloca o HCO₃⁻; a H₂O ligada perde um H⁺ por uma rede de ligações de hidrogênio, e o sítio volta ao Zn–OH⁻ *(p. 854)*.
+
+    **Números e o que é estimativa.** Sem enzima, k = 0,037 s⁻¹; com a enzima a reação é cerca de 10⁷ vezes mais rápida em pH fisiológico *(p. 854)*. Com t½ = ln 2 / k para 1ª ordem, isso dá cerca de 19 s sem enzima. O valor "com enzima" na tela (k ≈ 3,7 × 10⁵ s⁻¹, t½ ≈ 1,9 µs) é **estimativa nossa**, feita multiplicando k por 10⁷: o livro não dá a constante da enzima.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cisplatina-no-dna" titulo="Um complexo de platina que se prende ao DNA">
+  <CisplatinaNoDNA
+    client:visible
+    descricao="Esquema em duas posições, escolhidas por botões: fármaco livre e ligado ao DNA. No estado livre, a cis-[PtCl2(NH3)2] aparece como um quadrado planar com os dois NH3 vizinhos e os dois Cl vizinhos, ao lado de uma dupla hélice em forma de escada. No estado ligado, a platina anda até a fita, os cloretos saem e os dois lugares são ocupados por nitrogênios de duas guaninas vizinhas da mesma fita, a ligação cruzada G–G. Tocar na platina, ou Enter nela, abre um cartão com a fórmula, os usos e os efeitos colaterais. Um link leva ao módulo de mecanismos de reação."
+  />
+  <Legenda>
+    Alterne livre e ligado: a platina troca os cloretos por doadores de duas guaninas vizinhas. Toque na Pt para ver usos e efeitos. A síntese está no <a href={caminho('/inorganica/mecanismos-de-reacao')}>módulo 13</a>.
+  </Legenda>
+  <EntendaMelhor titulo="O que o livro diz sobre a cisplatina, e o que não entra aqui">
+    **O que se sabe.** O <Termo id="metalofarmaco">metalofármaco</Termo> cis-[PtCl₂(NH₃)₂] é um complexo quadrado planar de Pt(II), usado contra câncer de bexiga, colo do útero, testículo e ovário, com náusea e dano renal entre os efeitos colaterais. Liga-se, por átomos doadores de nitrogênio, a bases guanina do DNA e forma ligações cruzadas G–G dentro de uma mesma fita *(Housecroft e Sharpe, 2ª ed., p. 689, Box 22.10)*. Sua atividade antitumoral é conhecida desde a década de 1960 *(Housecroft, p. 689)*, e o Miessler a cita no capítulo 1 *(5ª ed., p. 6 e 8)*.
+
+    **O que o desenho não diz.** O livro fala em "N-doadores da base" sem apontar qual nitrogênio, e o desenho segue isso. Também não mostramos como os cloretos saem, nem comparamos com outros isômeros: não há base para isso nas páginas lidas. O esquema é simplificado: uma escada, não a estrutura real do DNA.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- A mudança de spin do Fe(II) no octaedro, e o que significam spin alto e spin baixo: <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+- Como se prepara a cisplatina e por que a ordem de adição dos ligantes importa: <a href={caminho('/inorganica/mecanismos-de-reacao')}>módulo 13</a>.
+- Estruturas 3D de hemoglobina, anidrase carbônica e DNA com cisplatina: [PENDENTE_FONTE]. Os códigos do RCSB PDB ainda precisam ser escolhidos e conferidos na página oficial.
+- P₅₀ medido de mioglobina e hemoglobina e o deslocamento do efeito Bohr em números: [PENDENTE_FONTE], a obter de um livro de bioquímica ou de bioinorgânica.
+
+## Pratique
+
+Questões novas; os números vêm dos dados do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="bioinorganica-01" numero={1} />
+<Questao id="bioinorganica-02" numero={2} />
+<Questao id="bioinorganica-03" numero={3} />
+<Questao id="bioinorganica-04" numero={4} />
+<Questao id="bioinorganica-05" numero={5} />
+
+## Referências
+
+- C. E. Housecroft, A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: cap. 28, p. 830–854 (metais, heme, anidrase carbônica; Tab. 28.1, p. 831; Fig. 28.7, p. 838; Fig. 28.22, p. 854) e Box 22.10, p. 689 (cisplatina).
+- F. A. Cotton, G. Wilkinson, *Advanced Inorganic Chemistry*, 3ª ed., Interscience, 1972, p. 869–871 (hemoglobina, mioglobina, equação de Hill, efeito Bohr, geometria do ferro). Edição antiga, usada só onde o Housecroft não traz.
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, p. 6 e 8 (cisplatina, citada).
+- H. Z. W. Grotto, Metabolismo do ferro: uma revisão sobre os principais mecanismos envolvidos em sua homeostase, *Rev. Bras. Hematol. Hemoter.* 30(5):390–397, 2008.

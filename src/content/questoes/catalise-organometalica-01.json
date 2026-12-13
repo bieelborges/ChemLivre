@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "No ciclo de Wilkinson, a espécie $\\ce{RhCl(H)2(PPh3)2(alceno)}$ (Rh(III), NC 6, 18 e⁻) vira $\\ce{RhCl(H)(alquila)(PPh3)2}$ (Rh(III), NC 5, 16 e⁻). Que tipo de etapa é essa?",
+  "alternativas": [
+    {
+      "texto": "Inserção 1,2 do alceno na ligação Rh–H.",
+      "correta": true,
+      "porque": "O estado de oxidação não muda (+3), o NC cai de 6 para 5 e os elétrons caem de 18 para 16: é o perfil da inserção 1,2 (ΔNC = −1, ΔEO = 0, Δe⁻ = −2). No livro é o passo determinante da velocidade."
+    },
+    {
+      "texto": "Eliminação redutiva, liberando o alcano.",
+      "correta": false,
+      "porque": "Na eliminação redutiva o EO cairia 2 unidades (de +3 para +1) e o NC também cairia 2; aqui o EO fica em +3. O alcano só sai na etapa seguinte."
+    },
+    {
+      "texto": "Adição oxidativa de H₂.",
+      "correta": false,
+      "porque": "A adição oxidativa soma 2 ao NC, ao EO e aos elétrons; aqui o NC diminui e o EO não muda."
+    },
+    {
+      "texto": "Coordenação de mais um ligante L.",
+      "correta": false,
+      "porque": "Coordenar L aumentaria o NC em 1 e os elétrons em 2 (de 16 para 18); a etapa pedida faz o contrário."
+    }
+  ],
+  "dicas": [
+    "Compare as duas espécies: o que mudou no estado de oxidação, no NC e nos elétrons?",
+    "EO igual (+3), NC −1 e elétrons −2. Quais tipos de etapa têm ΔEO = 0?",
+    "Dos tipos com ΔEO = 0 e NC −1, um é a dissociação de L e outro a inserção; aqui o alceno já estava coordenado e some como ligante separado."
+  ],
+  "resolucao": "Os três números do passo 3 para o passo 4 são NC 6 → 5, EO +3 → +3 e 18 → 16 e⁻. Esse perfil (−1, 0, −2) é o da inserção 1,2 e da migração da alquila; como o ligante que se insere é um alceno e o hidreto já está no metal, é a inserção 1,2. Conferido com conferirCiclo('wilkinson_Rh') de src/lib/organometalica.ts: o passo 4 confere. Os números do Wilkinson são calculados por nós (a figura do livro não traz as caixas).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 535, 544 e 552–553 (Fig. 14.22)",
+    "dados": "passos 3 e 4 de ciclos.wilkinson_Rh em src/data/organometalica.json; Δ de insercao_1_2 e conferência com conferirCiclo()"
+  },
+  "modulo": "catalise-organometalica",
+  "revisao": "ia"
+}

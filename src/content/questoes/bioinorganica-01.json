@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Nas curvas ilustrativas do módulo, o $P_{50}$ da hemoglobina vale 1 (unidade relativa) e $n = 2{,}8$. Mova o cursor do gráfico até $p = 0{,}5$ (metade do $P_{50}$) e leia a saturação da hemoglobina. Qual é ela, em %?",
+  "min": 0,
+  "max": 100,
+  "passo": 1,
+  "unidade": "%",
+  "resposta": 13,
+  "tolerancia": 3,
+  "dicas": [
+    "Em $p = P_{50}$ a saturação é 50%. Aqui $p$ vale a metade disso: espera-se mais ou menos que 50%?",
+    "Com $n$ grande a curva é em S: abaixo do $P_{50}$ ela fica mais baixa do que uma hipérbole ($n = 1$) daria.",
+    "Use $S = 1/(1 + (P_{50}/p)^n)$ com $P_{50}/p = 2$ e $n = 2{,}8$."
+  ],
+  "resolucao": "Com $P_{50}/p = 2$ e $n = 2{,}8$: $S = 1/(1 + 2^{2{,}8}) \\approx 0{,}126$, ou seja, cerca de 13%. Para comparar, uma curva sem cooperatividade ($n = 1$) daria $1/(1+2) \\approx 33\\%$ no mesmo ponto: a forma em S mantém a hemoglobina bem menos saturada em pressão baixa. As curvas são ilustrativas (P₅₀ de desenho), então vale como leitura relativa, não como dado medido.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., 1972, p. 870–871 (equação de Hill, n ≈ 2,8)",
+    "dados": "n de src/data/bioinorganica.json; P₅₀ relativo = 1 (ilustrativo); saturação conferida com saturacao() de src/lib/bioinorganica.ts e com node (0,1256)"
+  },
+  "modulo": "bioinorganica",
+  "revisao": "ia"
+}

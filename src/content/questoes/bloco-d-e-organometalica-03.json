@@ -1,0 +1,26 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Conte os elétrons de valência de cada complexo e arraste-o para a faixa certa em relação à regra dos 18.",
+  "itens": [
+    {"id": "a", "texto": "\\ce{Fe(CO)5}"},
+    {"id": "b", "texto": "\\ce{Ni(CO)3}"},
+    {"id": "c", "texto": "\\ce{[IrCl(CO)(PPh3)2]} (Vaska)"},
+    {"id": "d", "texto": "\\ce{(\\eta^5-C5H5)2Ni}"},
+    {"id": "e", "texto": "\\ce{(\\eta^5-C5H5)Mn(CO)3}"}
+  ],
+  "alvos": [
+    {"id": "menos", "texto": "menos de 18 e⁻"},
+    {"id": "igual", "texto": "18 e⁻"},
+    {"id": "mais", "texto": "mais de 18 e⁻"}
+  ],
+  "resposta": {"a": "igual", "b": "menos", "c": "menos", "d": "mais", "e": "igual"},
+  "dicas": [
+    "Use o número do grupo para o metal: Fe 8, Ni 10, Ir 9, Mn 7.",
+    "No método B: CO e PPh₃ doam 2, Cl doa 1 e Cp doa 5.",
+    "Some e compare com 18."
+  ],
+  "resolucao": "Fe(CO)5: 8 + 10 = 18. Ni(CO)3 (espécie transitória, só para a conta): 10 + 6 = 16. Vaska: 9 + 1 + 2 + 4 = 16 (quadrado plano d⁸, estável com 16). Cp2Ni: 10 + 10 = 20. CpMn(CO)3: 7 + 5 + 6 = 18.",
+  "fonte": {"tipo": "autoral", "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 473–474 (Tab. 13.1), 477–478 e 497", "dados": "doações da Tab. 13.1 de src/data/organometalica.json; totais 18, 16, 16, 20 e 18 conferidos com totalDeEletrons()"},
+  "modulo": "bloco-d-e-organometalica",
+  "revisao": "ia"
+}

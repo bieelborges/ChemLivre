@@ -1,0 +1,369 @@
+{
+ "_leia": "Dados dos módulos 14a (bloco-d-e-organometalica) e 14b (catalise-organometalica). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (pt-BR), Pearson, 2014, cap. 13 a 15; página IMPRESSA = página do PDF − 15. Housecroft & Sharpe, Inorganic Chemistry, 2ª ed., só onde o Miessler não traz (impressa = PDF − 37, conferido: PDF 840 traz '803'). Conferidos NA IMAGEM da página: Tab. 13.1 (p. 473–474), Exemplo 13.2 (p. 474), lista de ν(CO) dos 5 hexacarbonilas (p. 480), Tab. 13.2 (p. 481), Fig. 13.14 (p. 481), Tab. 13.3 (p. 485), Fig. 13.19 (p. 486), Tab. 13.4 (p. 497), Tab. 13.9 (p. 512), Tab. 13.11 (p. 516), Fig. 14.17 (p. 546), Fig. 14.18 (p. 547), Fig. 14.20 (p. 550), Fig. 14.21 (p. 551), Fig. 14.22 (p. 552), Fig. 14.24 (p. 555), Tab. 14.7 (p. 559). Mapa: docs/fontes/organometalica.md. Convenção de campos: 'no_livro' = o livro escreve o valor; 'calculado' = obtido aqui, aplicando as regras da Tab. 13.1 (o valor bate com o texto do livro quando há texto; senão fica marcado).",
+ "convencao": {
+  "metodos_de_contagem": "O livro NÃO privilegia um método: diz que a escolha é 'questão de preferência individual', que o A (par doador, iônico) inclui o estado de oxidação formal e o B (ligante neutro) não, que o B pode ser mais simples para ligantes π estendidos, e que se deve escolher um e usá-lo de forma constante. Na Tab. 13.1 o A vem primeiro. O CLC (13.7) conta com ligantes neutros (CE = m + 2l + x), isto é, equivale ao B.",
+  "metodo_A": "elétrons = (m − estado de oxidação) + Σ doação dos ligantes como íons; o estado de oxidação = carga do complexo − Σ cargas dos ligantes",
+  "metodo_B": "elétrons = m + Σ doação dos ligantes neutros − carga do complexo (ânion soma, cátion subtrai)",
+  "ligacao_metal_metal": "cada ligação simples M–M soma 1 elétron por metal nos dois métodos (livro, p. 473)",
+  "m": "m = elétrons de valência do átomo metálico neutro (número do grupo)",
+  "fonte": "Miessler 5ª ed., p. 472–474 (13.3.1, Tab. 13.1, Exemplos 13.1 e 13.2)",
+  "revisao": "ia"
+ },
+ "eletrons_de_valencia_do_metal": {
+  "descricao": "m (grupo). O livro escreve Ti 4, Cr 6, Mn 7, Fe 8, Re 7 nos exemplos (p. 474) e 'm = 8 para Fe' (p. 512); os demais seguem o número do grupo, mesma convenção.",
+  "fonte": "Miessler 5ª ed., p. 474 (Ex. 13.2) e p. 512 (13.7); demais = número do grupo (convenção do livro)",
+  "revisao": "ia",
+  "itens": {"Ti": 4, "V": 5, "Cr": 6, "Mn": 7, "Fe": 8, "Co": 9, "Ni": 10, "Zn": 12, "Rh": 9, "Ir": 9, "Re": 7, "Ta": 5, "Pd": 10, "Pt": 10}
+ },
+ "ligantes": {
+  "descricao": "Contagem de elétrons por ligante (Tab. 13.1). 'A' = elétrons doados no método do par doador, com a carga formal do íon; 'B' = no método do ligante neutro. Entre parênteses no livro: o íon usado no método A.",
+  "fonte": "Miessler 5ª ed., p. 473–474, Tab. 13.1 (conferida na imagem); NO linear/angular também p. 485–486 e Fig. 13.19",
+  "revisao": "ia",
+  "itens": [
+   {"id": "H", "nome": "hidreto", "A": 2, "carga_A": -1, "B": 1},
+   {"id": "Cl", "nome": "cloreto (e Br, I)", "A": 2, "carga_A": -1, "B": 1},
+   {"id": "F", "nome": "fluoreto (por analogia com Cl, Br, I; F não está na tabela, o livro o trata como doador σ e π na p. 476)", "A": 2, "carga_A": -1, "B": 1},
+   {"id": "OH", "nome": "hidroxo/alcoxo (OH, OR)", "A": 2, "carga_A": -1, "B": 1},
+   {"id": "CN", "nome": "cianeto", "A": 2, "carga_A": -1, "B": 1},
+   {"id": "CH3", "nome": "alquila (CH3, CR3)", "A": 2, "carga_A": -1, "B": 1},
+   {"id": "NO_ang", "nome": "NO angular (M–N–O dobrado)", "A": 2, "carga_A": -1, "B": 1, "nota": "como NO−"},
+   {"id": "NO_lin", "nome": "NO linear (M–N–O em linha reta)", "A": 2, "carga_A": 1, "B": 3, "nota": "como NO+, isoeletrônico com CO"},
+   {"id": "CO", "nome": "carbonila", "A": 2, "carga_A": 0, "B": 2},
+   {"id": "PR3", "nome": "fosfina (PR3, PPh3, PF3)", "A": 2, "carga_A": 0, "B": 2},
+   {"id": "NH3", "nome": "amônia/água (NH3, H2O)", "A": 2, "carga_A": 0, "B": 2},
+   {"id": "carbeno", "nome": "carbeno (=CRR')", "A": 2, "carga_A": 0, "B": 2},
+   {"id": "C2H4", "nome": "etileno", "A": 2, "carga_A": 0, "B": 2},
+   {"id": "CNR", "nome": "isocianeto", "A": 2, "carga_A": 0, "B": 2},
+   {"id": "oxo", "nome": "oxo/tio (=O, =S)", "A": 4, "carga_A": -2, "B": 2},
+   {"id": "alil3", "nome": "η3-alila", "A": 4, "carga_A": -1, "B": 3},
+   {"id": "carbino", "nome": "carbino (≡CR)", "A": 3, "carga_A": null, "B": 3, "nota": "o livro não escreve a carga formal do método A para o carbino; não entra em cálculo automático"},
+   {"id": "nitreto", "nome": "nitreto (≡N)", "A": 6, "carga_A": -3, "B": 3},
+   {"id": "en", "nome": "etilenodiamina", "A": 4, "carga_A": 0, "B": 4, "nota": "2 por nitrogênio"},
+   {"id": "bipy", "nome": "bipiridina", "A": 4, "carga_A": 0, "B": 4, "nota": "2 por nitrogênio"},
+   {"id": "butadieno", "nome": "butadieno", "A": 4, "carga_A": 0, "B": 4},
+   {"id": "Cp5", "nome": "η5-ciclopentadienila (Cp)", "A": 6, "carga_A": -1, "B": 5},
+   {"id": "C6H6", "nome": "η6-benzeno", "A": 6, "carga_A": 0, "B": 6},
+   {"id": "C7H7", "nome": "η7-ciclo-heptatrienila", "A": 6, "carga_A": 1, "B": 7}
+  ]
+ },
+ "complexos": {
+  "descricao": "Complexos para contagem nos dois métodos. 'ligantes' = [id do ligante, quantidade]. 'ligacoes_MM' = ligações M–M por átomo de metal. Os totais A e B e o estado de oxidação são os que as regras da Tab. 13.1 dão (o teste do modelo recalcula). 'no_livro': 'ambos' = o livro mostra a contagem passo a passo nos dois métodos; 'total' = o livro só diz o total de elétrons (ou que é de 16/17/18...); 'calculado' = o livro não dá o total, foi calculado aqui.",
+  "fonte": "Miessler 5ª ed., p. 472–477, 482, 497, 547 (cada item traz a sua página)",
+  "revisao": "ia",
+  "itens": [
+   {"id": "CrCO6", "formula": "Cr(CO)6", "metal": "Cr", "carga": 0, "ligantes": [["CO", 6]], "ligacoes_MM": 0, "ox": 0, "A": 18, "B": 18, "no_livro": "total", "pagina": "472 (Ex. 13.1)", "nota": "Cr(CO)5 (16 e) e Cr(CO)7 (20 e) só existem como espécies transitórias; [Cr(CO)6]+ (17) e [Cr(CO)6]− (19) são bem menos estáveis (p. 472)"},
+   {"id": "CpFeCO2Cl", "formula": "(η5-C5H5)Fe(CO)2Cl", "metal": "Fe", "carga": 0, "ligantes": [["Cp5", 1], ["CO", 2], ["Cl", 1]], "ligacoes_MM": 0, "ox": 2, "A": 18, "B": 18, "no_livro": "ambos", "pagina": "472–473 (Ex. 13.1; métodos A e B)"},
+   {"id": "ClMnCO5", "formula": "ClMn(CO)5", "metal": "Mn", "carga": 0, "ligantes": [["Cl", 1], ["CO", 5]], "ligacoes_MM": 0, "ox": 1, "A": 18, "B": 18, "no_livro": "ambos", "pagina": "474 (Ex. 13.2)"},
+   {"id": "Cp2Fe", "formula": "(η5-C5H5)2Fe (ferroceno)", "metal": "Fe", "carga": 0, "ligantes": [["Cp5", 2]], "ligacoes_MM": 0, "ox": 2, "A": 18, "B": 18, "no_livro": "ambos", "pagina": "474 (Ex. 13.2)"},
+   {"id": "ReCO5PF3", "formula": "[Re(CO)5(PF3)]+", "metal": "Re", "carga": 1, "ligantes": [["CO", 5], ["PR3", 1]], "ligacoes_MM": 0, "ox": 1, "A": 18, "B": 18, "no_livro": "ambos", "pagina": "474 (Ex. 13.2)", "nota": "no B a carga + subtrai 1 e−; no A ela já está no estado de oxidação (Re(I))"},
+   {"id": "TiCO6", "formula": "[Ti(CO)6]2−", "metal": "Ti", "carga": -2, "ligantes": [["CO", 6]], "ligacoes_MM": 0, "ox": -2, "A": 18, "B": 18, "no_livro": "ambos", "pagina": "474 (Ex. 13.2)", "nota": "Ti(2−): estado de oxidação negativo"},
+   {"id": "Mn2CO10", "formula": "(CO)5Mn–Mn(CO)5 (por Mn)", "metal": "Mn", "carga": 0, "ligantes": [["CO", 5]], "ligacoes_MM": 1, "ox": 0, "A": 18, "B": 18, "no_livro": "ambos", "pagina": "473", "nota": "o livro diz 'por qualquer um dos métodos': 7 + 10 + 1"},
+   {"id": "Co2CO8", "formula": "Co2(CO)8 (por Co)", "metal": "Co", "carga": 0, "ligantes": [["CO", 4]], "ligacoes_MM": 1, "ox": 0, "A": 18, "B": 18, "no_livro": "calculado", "pagina": "474 (Ex. 13.1d, enunciado: 'tem uma ligação simples Co–Co')"},
+   {"id": "HCoCO4", "formula": "HCo(CO)4", "metal": "Co", "carga": 0, "ligantes": [["H", 1], ["CO", 4]], "ligacoes_MM": 0, "ox": 1, "A": 18, "B": 18, "no_livro": "total", "pagina": "547 (Fig. 14.18, caixa '18 e−')"},
+   {"id": "VCO6", "formula": "V(CO)6", "metal": "V", "carga": 0, "ligantes": [["CO", 6]], "ligacoes_MM": 0, "ox": 0, "A": 17, "B": 17, "no_livro": "total", "pagina": "482", "nota": "exceção de 17 e−: o livro diz que o V parece pequeno demais para um 7º sítio (dímero); reduz-se facilmente a [V(CO)6]− (18 e−)"},
+   {"id": "Cp2Co", "formula": "(η5-C5H5)2Co (cobaltoceno)", "metal": "Co", "carga": 0, "ligantes": [["Cp5", 2]], "ligacoes_MM": 0, "ox": 2, "A": 19, "B": 19, "no_livro": "total", "pagina": "497 (Tab. 13.4)"},
+   {"id": "Cp2Ni", "formula": "(η5-C5H5)2Ni (niqueloceno)", "metal": "Ni", "carga": 0, "ligantes": [["Cp5", 2]], "ligacoes_MM": 0, "ox": 2, "A": 20, "B": 20, "no_livro": "total", "pagina": "497 (Tab. 13.4)"},
+   {"id": "Znen3", "formula": "[Zn(en)3]2+", "metal": "Zn", "carga": 2, "ligantes": [["en", 3]], "ligacoes_MM": 0, "ox": 2, "A": 22, "B": 22, "no_livro": "total", "pagina": "476", "nota": "exceção de 22 e−: en doa σ, mas não forte como CO; os 4 e− em eg não desestabilizam muito"},
+   {"id": "TiF6", "formula": "[TiF6]2−", "metal": "Ti", "carga": -2, "ligantes": [["F", 6]], "ligacoes_MM": 0, "ox": 4, "A": 12, "B": 12, "no_livro": "total", "pagina": "476", "nota": "exceção de 12 e−: F− é doador π e torna t2g levemente antiligante"},
+   {"id": "Wilkinson", "formula": "RhCl(PPh3)3 (Wilkinson)", "metal": "Rh", "carga": 0, "ligantes": [["Cl", 1], ["PR3", 3]], "ligacoes_MM": 0, "ox": 1, "A": 16, "B": 16, "no_livro": "total", "pagina": "477–478 (Fig. 13.10; 'complexos de 16 elétrons d8')"},
+   {"id": "Vaska", "formula": "trans-IrCl(CO)(PPh3)2 (Vaska)", "metal": "Ir", "carga": 0, "ligantes": [["Cl", 1], ["CO", 1], ["PR3", 2]], "ligacoes_MM": 0, "ox": 1, "A": 16, "B": 16, "no_livro": "total", "pagina": "477–478 (Fig. 13.10)"},
+   {"id": "CpNiNO", "formula": "(η5-C5H5)Ni(NO) com NO linear", "metal": "Ni", "carga": 0, "ligantes": [["Cp5", 1], ["NO_lin", 1]], "ligacoes_MM": 0, "ox": 0, "A": 18, "B": 18, "no_livro": "calculado", "pagina": "486 (Fig. 13.18, desenho 'Linear')", "nota": "a fórmula foi lida do desenho (Cp–Ni–N–O em linha); o livro não escreve a contagem. Mostra que NO+ (A: 2) e NO neutro (B: 3) dão o mesmo total"},
+   {"id": "IrNOang", "formula": "[IrCl(NO)(CO)(PPh3)2]+ com NO angular", "metal": "Ir", "carga": 1, "ligantes": [["Cl", 1], ["NO_ang", 1], ["CO", 1], ["PR3", 2]], "ligacoes_MM": 0, "ox": 3, "A": 16, "B": 16, "no_livro": "calculado", "pagina": "486 (Fig. 13.18, desenho 'Angular')", "nota": "fórmula lida do desenho (Cl, NO angular, CO, 2 PPh3, carga +); o livro não escreve a contagem. Conferir a identificação"}
+  ]
+ },
+ "nu_CO": {
+  "descricao": "Frequências de estiramento C–O (ν(CO), cm⁻¹). CO livre = 2143 cm⁻¹ e distância C–O = 112,8 pm; em carbonilas ≈ 115 pm.",
+  "fonte": "Miessler 5ª ed., p. 479–480 (CO livre e distância C–O)",
+  "revisao": "ia",
+  "co_livre": {"nu": 2143, "d_CO_pm": 112.8, "fonte": "Miessler 5ª ed., p. 479", "revisao": "ia"},
+  "hexacarbonilas_isoeletronicas": {
+   "descricao": "Cinco hexacarbonilas isoeletrônicas (18 e−): quanto mais negativa a carga, maior a retrodoação e menor o ν(CO). O livro avisa que solvente e contra-íon podem deslocar os valores.",
+   "fonte": "Miessler 5ª ed., p. 480 (tabela conferida na imagem)",
+   "revisao": "ia",
+   "itens": [
+    {"complexo": "[Ti(CO)6]2−", "carga_formal_metal": -2, "nu": 1748},
+    {"complexo": "[V(CO)6]−", "carga_formal_metal": -1, "nu": 1859},
+    {"complexo": "Cr(CO)6", "carga_formal_metal": 0, "nu": 2000},
+    {"complexo": "[Mn(CO)6]+", "carga_formal_metal": 1, "nu": 2100},
+    {"complexo": "[Fe(CO)6]2+", "carga_formal_metal": 2, "nu": 2204}
+   ],
+   "explicacao_do_acima_do_CO_livre": "Em [Fe(CO)6]2+ o ν passa o do CO livre porque quase não há retrodoação e o cátion polariza o CO, deixando-o mais igualmente compartilhado (p. 480)."
+  },
+  "modos_de_ponte": {
+   "descricao": "Intervalos aproximados de ν(CO) em complexos neutros por modo de ligação do CO (Tab. 13.2).",
+   "fonte": "Miessler 5ª ed., p. 481, Tab. 13.2 (conferida na imagem)",
+   "revisao": "ia",
+   "itens": [
+    {"modo": "CO livre", "faixa": [2143, 2143]},
+    {"modo": "M–CO terminal", "faixa": [1850, 2120]},
+    {"modo": "μ2-CO simétrico", "faixa": [1700, 1860]},
+    {"modo": "μ3-CO simétrico", "faixa": [1600, 1700]},
+    {"modo": "μ4-CO", "faixa": [null, 1700], "nota": "'< 1700 (poucos exemplos)'"}
+   ],
+   "exemplo_Fe2CO9": {"nu_terminal": [2082, 2019], "nu_ponte": 1829, "fonte": "Miessler 5ª ed., p. 481, Fig. 13.14 (conferida na imagem); o desenho mostra 6 CO terminais e 3 em ponte, sem rotular a fórmula (o texto p. 482 diz que o Fe2(CO)9 tem três pontes)", "revisao": "ia"}
+  },
+  "fosfinas_em_Mo": {
+   "descricao": "fac-Mo(CO)3L3: quanto mais doador σ e pior aceitador π o L, menor o ν(CO). Os ν aqui são as duas bandas de cada complexo.",
+   "fonte": "Miessler 5ª ed., p. 516, Tab. 13.11 (conferida na imagem); dados de F. A. Cotton, Inorg. Chem., 1964, 3, 702",
+   "revisao": "ia",
+   "itens": [
+    {"complexo": "fac-Mo(CO)3(PF3)3", "nu": [2090, 2055]},
+    {"complexo": "fac-Mo(CO)3(PCl3)3", "nu": [2040, 1991]},
+    {"complexo": "fac-Mo(CO)3(PClPh2)3", "nu": [1977, 1885]},
+    {"complexo": "fac-Mo(CO)3(PMe3)3", "nu": [1945, 1854]}
+   ]
+  },
+  "CO_CS_CSe_CTe": {
+   "descricao": "Complexos de Ru com CO, CS, CSe e CTe: o ν(C–E) cai com a massa do heteroátomo; o livro diz que isso é o fator principal, mais que o aumento do caráter aceitador π.",
+   "fonte": "Miessler 5ª ed., p. 485, Tab. 13.3 (conferida na imagem); dados de Mutoh et al., Organometallics, 2010, 29, 519",
+   "revisao": "ia",
+   "itens": [
+    {"E": "CO", "nu": 1934, "d_RuC_nm": 1.829},
+    {"E": "CS", "nu": 1238, "d_RuC_nm": 1.793},
+    {"E": "CSe", "nu": 1129, "d_RuC_nm": 1.766},
+    {"E": "CTe", "nu": 1024, "d_RuC_nm": 1.748}
+   ]
+  },
+  "dimeros_CpMo": {
+   "descricao": "[CpMo(CO)3]2 ⇌ [CpMo(CO)2]2 + 2 CO: a ligação Mo–Mo passa de ordem 1 para 3 e as pontes ficam quase lineares; o ν(CO) cai.",
+   "fonte": "Miessler 5ª ed., p. 482 (texto; valores no esquema da reação)",
+   "revisao": "ia",
+   "itens": [
+    {"complexo": "[(η5-C5H5)Mo(CO)3]2", "nu": [1960, 1915]},
+    {"complexo": "[(η5-C5H5)Mo(CO)2]2", "nu": [1889, 1859]}
+   ]
+  },
+  "NO": {
+   "descricao": "NO linear × angular (resumo do livro). Faixas para moléculas neutras; o livro avisa que há sobreposição entre as faixas.",
+   "fonte": "Miessler 5ª ed., p. 486, Fig. 13.19 (conferida na imagem)",
+   "revisao": "ia",
+   "linear": {"angulo_MNO_graus": [165, 180], "nu_NO": [1610, 1830], "doador_A": "2 (como NO+)", "doador_B": "3 (como NO neutro)"},
+   "angular": {"angulo_MNO_graus": [119, 140], "nu_NO": [1520, 1720], "doador_A": "2 (como NO−)", "doador_B": "1 (como NO neutro)"}
+  },
+  "outros_efeitos_de_ligacao": {
+   "descricao": "Distâncias e frequências que mostram o efeito σ/π.",
+   "fonte": "ver cada item",
+   "revisao": "ia",
+   "itens": [
+    {"grandeza": "C=C no sal de Zeise × etileno livre (pm)", "complexo": 137.5, "livre": 133.7, "fonte": "Miessler 5ª ed., p. 491"},
+    {"grandeza": "ν(C=C) no sal de Zeise × etileno livre (cm⁻¹)", "complexo": 1516, "livre": 1623, "fonte": "Miessler 5ª ed., p. 492"},
+    {"grandeza": "H–H em complexos H2 × H2 livre (pm)", "complexo": [82, 90], "livre": 74.14, "fonte": "Miessler 5ª ed., p. 487"}
+   ]
+  }
+ },
+ "metalocenos": {
+  "descricao": "Metalocenos: o 19º e o 20º elétron ocupam orbitais levemente antiligantes (caráter dyz, dxz); a distância M–C aumenta e ΔH da dissociação diminui.",
+  "fonte": "Miessler 5ª ed., p. 497, Tab. 13.4 (conferida na imagem)",
+  "revisao": "ia",
+  "itens": [
+   {"complexo": "(η5-C5H5)2Fe", "eletrons": 18, "d_MC_pm": 206.4, "dH_dissociacao_kJ_mol": 1470},
+   {"complexo": "(η5-C5H5)2Co", "eletrons": 19, "d_MC_pm": 211.9, "dH_dissociacao_kJ_mol": 1400},
+   {"complexo": "(η5-C5H5)2Ni", "eletrons": 20, "d_MC_pm": 219.6, "dH_dissociacao_kJ_mol": 1320}
+  ],
+  "nota_dH": "ΔH para a dissociação M2+ + 2 C5H5−, segundo o cabeçalho da tabela",
+  "reacoes_para_18": {"fonte": "Miessler 5ª ed., p. 497", "revisao": "ia", "itens": ["2 Cp2Co (19 e−) + I2 → 2 [Cp2Co]+ (18 e−) + 2 I−", "Cp2Ni (20 e−) + 4 PF3 → Ni(PF3)4 (18 e−) + produtos orgânicos"]}
+ },
+ "ferroceno_OM": {
+  "descricao": "Diagrama de OM do ferroceno, só como mapa de leitura (o livro não dá números de energia).",
+  "fonte": "Miessler 5ª ed., p. 494–497 (Fig. 13.27, 13.28, 13.29)",
+  "revisao": "ia",
+  "grupos_de_orbitais_dos_Cp": [
+   {"nodos": 0, "orbitais_Fe_que_interagem": ["dz2", "s", "pz"]},
+   {"nodos": 1, "orbitais_Fe_que_interagem": ["dxz", "dyz", "px", "py"]},
+   {"nodos": 2, "orbitais_Fe_que_interagem": ["dxy", "dx2−y2"]}
+  ],
+  "ocupacao_dos_orbitais_com_caracter_d": "Fe(II) d6: 6 e− ocupam o par (dxy, dx2−y2) levemente ligante e o orbital dz2 essencialmente não ligante; os orbitais (dxz, dyz) com caráter antiligante ficam vazios. Total 18 e−.",
+  "ressalva": "A ordem dos 3 orbitais de caráter d mais baixos é controversa (nota XVIII, p. 495); o livro mostra a ordem da fotoeletrônica UV.",
+  "ressalva_fonte": "Miessler 5ª ed., p. 495, nota XVIII"
+ },
+ "classes_CLC": {
+  "descricao": "Método de classificação de ligações covalentes (CLC) para o ferro: fórmula da classe neutra equivalente [MLlXxZz], CE = m + 2l + x, NV = x + 2z, NLL = l + x + z, dn com n = m − NV.",
+  "fonte": "Miessler 5ª ed., p. 510–513, Tab. 13.8 e 13.9 (Tab. 13.9 conferida na imagem)",
+  "revisao": "ia",
+  "funcoes": {"L": "doa um par (CO, PR3; η4-C4H4 = L2; η6-C6H6 = L3)", "X": "doa 1 e− (Cl, Br, I, H, R)", "Z": "aceita um par (BR3, AlR3, BX3)"},
+  "tabela_13_9_ferro": [
+   {"classe": "ML5", "exemplos": "Fe(CO)5, [Fe(CO)2(η5-C5H5)]−", "CE": 18, "NLL": 5, "NV": 0, "dn": 8},
+   {"classe": "ML4X", "exemplos": "Fe(Ph2PCH2CH2PPh2)(η5-C5H5)", "CE": 17, "NLL": 5, "NV": 1, "dn": 7},
+   {"classe": "ML4X2", "exemplos": "Fe(C5H5)2, Fe(CO)2(PMe3)2(CH3)Br", "CE": 18, "NLL": 6, "NV": 2, "dn": 6},
+   {"classe": "ML3X3", "exemplos": "[Fe(η5-C5H5)2]+", "CE": 17, "NLL": 6, "NV": 3, "dn": 5}
+  ]
+ },
+ "tipos_de_etapa": {
+  "descricao": "Efeito de cada tipo de etapa em NC, estado de oxidação (EO) e contagem de elétrons (CE). Adição oxidativa e eliminação redutiva: tabela do livro. Os demais: pelas legendas das Fig. 14.18 e 14.20 e pelo texto (dissociação, inserção 1,2, migração da alquila e eliminação redutiva reduzem a CE em 2; coordenação de alceno ou CO e adição oxidativa a aumentam em 2). O EO 'não muda' nessas etapas vem do método A (derivado, o livro não o declara por etapa).",
+  "fonte": "Miessler 5ª ed., p. 535 (14.1.2, tabela), p. 547 (14.3.2), p. 544 (14.2.4)",
+  "revisao": "ia",
+  "itens": [
+   {"tipo": "adicao_oxidativa", "nome": "adição oxidativa (AO)", "d_NC": 2, "d_EO": 2, "d_CE": 2, "fonte": "Miessler p. 535 (tabela 'Alteração no NC / estado de oxidação / contagem de elétrons: mais 2')"},
+   {"tipo": "eliminacao_redutiva", "nome": "eliminação redutiva (ER)", "d_NC": -2, "d_EO": -2, "d_CE": -2, "fonte": "Miessler p. 535 (menos 2 nas três colunas)"},
+   {"tipo": "coordenacao_L", "nome": "coordenação de um ligante L (alceno, CO, solvente)", "d_NC": 1, "d_EO": 0, "d_CE": 2, "fonte": "Miessler p. 547 (texto)"},
+   {"tipo": "dissociacao_L", "nome": "dissociação de um ligante L (perda de CO ou fosfina)", "d_NC": -1, "d_EO": 0, "d_CE": -2, "fonte": "Miessler p. 547 (texto); p. 484 (perda de CO dá espécie de 16 e−)"},
+   {"tipo": "insercao_1_2", "nome": "inserção 1,2 de alceno (= reverso da eliminação β)", "d_NC": -1, "d_EO": 0, "d_CE": -2, "fonte": "Miessler p. 547 (Fig. 14.18, passo 3) e p. 544 (14.2.4)"},
+   {"tipo": "migracao_alquila", "nome": "inserção de CO = migração da alquila", "d_NC": -1, "d_EO": 0, "d_CE": -2, "fonte": "Miessler p. 540 (14.2.2), p. 547 (passo 5) e p. 550 (passo 3 do Monsanto)"},
+   {"tipo": "eliminacao_beta", "nome": "eliminação β de hidreto", "d_NC": 1, "d_EO": 0, "d_CE": 2, "fonte": "Miessler p. 544, Fig. 14.15 (alquila 16 e− → hidreto-alceno 18 e−)", "nota": "inverso da inserção 1,2"}
+  ]
+ },
+ "ciclos": {
+  "descricao": "Ciclos do cap. 14.3 como listas de etapas. 'rotulo_livro' = texto da figura. 'CE_no_esquema' = true quando a caixa de elétrons (16e⁻/18e⁻) está desenhada no livro; false = calculada aqui (método A, a partir da fórmula da figura). NC e estado de oxidação nunca estão rotulados no livro (calculados aqui). O 'passo 0' é o catalisador (ou precatalisador) de entrada.",
+  "fonte": "Miessler 5ª ed., p. 545–560 (cada ciclo traz a sua figura)",
+  "revisao": "ia",
+  "itens": [
+   {
+    "id": "hidroformilacao_Co",
+    "nome": "Hidroformilação (processo oxo) com HCo(CO)4",
+    "reacao_global": "R2C=CH2 + CO + H2 → R2CH–CH2–CHO (HCo(CO)4, calor, alta pressão)",
+    "fonte": "Miessler 5ª ed., p. 546–548, Fig. 14.18 (p. 547; conferida na imagem)",
+    "revisao": "ia",
+    "catalisador_ativo": "HCo(CO)3 (16 e−); o HCo(CO)4 é o precatalisador",
+    "observacao_do_livro": "O 1º passo (perda de CO) é inibido pelo excesso de CO, mas o 4º precisa de CO (p. 547–548); o 2º passo (olefina) é de 1ª ordem e determina a velocidade (p. 548).",
+    "passos": [
+     {"n": 0, "especie": "HCo(CO)4", "NC": 5, "EO": 1, "CE": 18, "CE_no_esquema": true, "tipo": null, "rotulo_livro": "precatalisador"},
+     {"n": 1, "especie": "HCo(CO)3", "NC": 4, "EO": 1, "CE": 16, "CE_no_esquema": true, "tipo": "dissociacao_L", "rotulo_livro": "−CO; dissociação do CO; inibida pelo excesso de CO"},
+     {"n": 2, "especie": "HCo(CO)3(R2C=CH2)", "NC": 5, "EO": 1, "CE": 18, "CE_no_esquema": true, "tipo": "coordenacao_L", "rotulo_livro": "+R2C=CH2; coordenação da olefina; primeira ordem em olefinas"},
+     {"n": 3, "especie": "R2CH–CH2–Co(CO)3", "NC": 4, "EO": 1, "CE": 16, "CE_no_esquema": true, "tipo": "insercao_1_2", "rotulo_livro": "inserção 1,2 (= reverso da eliminação β)"},
+     {"n": 4, "especie": "R2CH–CH2–Co(CO)4", "NC": 5, "EO": 1, "CE": 18, "CE_no_esquema": true, "tipo": "coordenacao_L", "rotulo_livro": "+CO; adição de CO"},
+     {"n": 5, "especie": "R2CH–CH2–C(=O)–Co(CO)3", "NC": 4, "EO": 1, "CE": 16, "CE_no_esquema": true, "tipo": "migracao_alquila", "rotulo_livro": "migração da alquila"},
+     {"n": 6, "especie": "R2CH–CH2–C(=O)–Co(H)2(CO)3", "NC": 6, "EO": 3, "CE": 18, "CE_no_esquema": true, "tipo": "adicao_oxidativa", "rotulo_livro": "+H2; adição de H2 (adição oxidativa)"},
+     {"n": 7, "especie": "HCo(CO)3 + R2CH–CH2–CHO", "NC": 4, "EO": 1, "CE": 16, "CE_no_esquema": true, "tipo": "eliminacao_redutiva", "rotulo_livro": "eliminação redutiva (libera o aldeído e volta ao passo 2)"}
+    ],
+    "volta_para": 2,
+    "calculados_aqui": "NC e EO de todas as linhas; CE confere com as caixas do livro"
+   },
+   {
+    "id": "monsanto_Rh",
+    "nome": "Síntese do ácido acético tipo Monsanto (catalisador de Rh)",
+    "reacao_global": "CH3OH + CO → CH3COOH (catalisador de Rh, HI)",
+    "fonte": "Miessler 5ª ed., p. 550–551, Fig. 14.20 (p. 550; conferida na imagem)",
+    "revisao": "ia",
+    "etapa_previa": "CH3OH + HI → CH3I + H2O (passo 1 da figura; não é uma etapa do Rh)",
+    "catalisador_ativo": "[Rh(CO)2I2]−, que pode conter solvente nos sítios vagos",
+    "observacao_do_livro": "A adição oxidativa do CH3I é o passo determinante da velocidade (p. 550). O CH3COI formado reage com H2O e dá CH3CO2H + HI (hidrólise fora do ciclo do Rh).",
+    "passos": [
+     {"n": 0, "especie": "[Rh(CO)2I2]−", "NC": 4, "EO": 1, "CE": 16, "CE_no_esquema": true, "tipo": null, "rotulo_livro": "catalisador (16e⁻)"},
+     {"n": 2, "especie": "[Rh(CH3)(CO)2I3]−", "NC": 6, "EO": 3, "CE": 18, "CE_no_esquema": true, "tipo": "adicao_oxidativa", "rotulo_livro": "+CH3I; adição oxidativa; passo determinante da velocidade"},
+     {"n": 3, "especie": "[Rh(COCH3)(CO)I3]−", "NC": 5, "EO": 3, "CE": 16, "CE_no_esquema": true, "tipo": "migracao_alquila", "rotulo_livro": "inserção de CO = migração da alquila"},
+     {"n": 4, "especie": "[Rh(COCH3)(CO)2I3]−", "NC": 6, "EO": 3, "CE": 18, "CE_no_esquema": true, "tipo": "coordenacao_L", "rotulo_livro": "+CO; coordenação de CO"},
+     {"n": 5, "especie": "[Rh(CO)2I2]− + CH3COI", "NC": 4, "EO": 1, "CE": 16, "CE_no_esquema": true, "tipo": "eliminacao_redutiva", "rotulo_livro": "eliminação redutiva (volta ao catalisador)"}
+    ],
+    "volta_para": 0,
+    "nota_numeracao": "a figura numera 1 a 5, e o 1 é a etapa prévia (CH3OH + HI); por isso aqui os passos do Rh vão de 2 a 5, como no livro",
+    "variante_irido": "O processo Cativa (Ir) segue ciclo semelhante, com adição oxidativa do CH3I a [Ir(CO)2I2]− várias centenas de vezes mais rápida; a migração da alquila é a etapa lenta (p. 551). Sem esquema no livro: só texto.",
+    "calculados_aqui": "NC e EO; as fórmulas dos intermediários foram lidas do desenho; CE confere com as caixas do livro"
+   },
+   {
+    "id": "wilkinson_Rh",
+    "nome": "Hidrogenação de alceno com o catalisador de Wilkinson",
+    "reacao_global": "C=C + H2 → H–C–C–H (ClRh(PPh3)3)",
+    "fonte": "Miessler 5ª ed., p. 552–553, Fig. 14.22 (p. 552; conferida na imagem)",
+    "revisao": "ia",
+    "observacao_do_livro": "As fosfinas volumosas deixam só alcenos pouco impedidos coordenarem (seletividade; Tab. 14.5, p. 553). O livro NÃO desenha caixas de elétrons nesta figura.",
+    "passos": [
+     {"n": 0, "especie": "RhCl(PPh3)3", "NC": 4, "EO": 1, "CE": 16, "CE_no_esquema": false, "tipo": null, "rotulo_livro": "catalisador (precatalisador) de entrada"},
+     {"n": 1, "especie": "RhCl(H)2(PPh3)3", "NC": 6, "EO": 3, "CE": 18, "CE_no_esquema": false, "tipo": "adicao_oxidativa", "rotulo_livro": "+H2; adição oxidativa"},
+     {"n": 2, "especie": "RhCl(H)2(PPh3)2", "NC": 5, "EO": 3, "CE": 16, "CE_no_esquema": false, "tipo": "dissociacao_L", "rotulo_livro": "−PPh3; dissociação do ligante (os dois primeiros passos geram a espécie catalítica de sítio vago, p. 553)"},
+     {"n": 3, "especie": "RhCl(H)2(PPh3)2(alceno)", "NC": 6, "EO": 3, "CE": 18, "CE_no_esquema": false, "tipo": "coordenacao_L", "rotulo_livro": "+alceno; coordenação da olefina"},
+     {"n": 4, "especie": "RhCl(H)(alquila)(PPh3)2", "NC": 5, "EO": 3, "CE": 16, "CE_no_esquema": false, "tipo": "insercao_1_2", "rotulo_livro": "inserção 1,2 (passo determinante da velocidade)"},
+     {"n": 5, "especie": "RhCl(PPh3)2 + alcano", "NC": 3, "EO": 1, "CE": 14, "CE_no_esquema": false, "tipo": "eliminacao_redutiva", "rotulo_livro": "eliminação redutiva"}
+    ],
+    "retorno": {"descricao": "A seta '+H2' liga a espécie do passo 5 (RhCl(PPh3)2) ao topo do passo 3: adição oxidativa de H2 gera RhCl(H)2(PPh3)2 e o ciclo recomeça no passo 3 (os passos 1 e 2 só ocorrem na ativação).", "especie": "RhCl(H)2(PPh3)2", "NC": 5, "EO": 3, "CE": 16, "CE_no_esquema": false, "tipo": "adicao_oxidativa", "volta_para": 3},
+    "calculados_aqui": "NC, EO e CE de todas as linhas (a figura não traz CE); em 4 o livro desenha alquila e H no Rh, contado como alquila (−1) e hidreto (−1)"
+   },
+   {
+    "id": "deuteracao_Ta",
+    "nome": "Deuteração catalítica do benzeno com Cp2TaH3",
+    "reacao_global": "C6H6 + D2 → C6D6 ((η5-C5H5)2TaH3, D2, calor)",
+    "fonte": "Miessler 5ª ed., p. 545–546, Fig. 14.17 (p. 546; conferida na imagem)",
+    "revisao": "ia",
+    "nota_NC": "NC pelo número de ligações do ligante do CLC (p. 512): cada Cp conta 3, logo Cp2Ta = 6 mais os outros ligantes",
+    "passos": [
+     {"n": 0, "especie": "Cp2TaH3", "NC": 9, "EO": 5, "CE": 18, "CE_no_esquema": true, "tipo": null, "rotulo_livro": "entrada (18e⁻)"},
+     {"n": 1, "especie": "Cp2TaH", "NC": 7, "EO": 3, "CE": 16, "CE_no_esquema": true, "tipo": "eliminacao_redutiva", "rotulo_livro": "−H2 (16e⁻)"},
+     {"n": 2, "especie": "Cp2TaH2(C6H5)", "NC": 9, "EO": 5, "CE": 18, "CE_no_esquema": true, "tipo": "adicao_oxidativa", "rotulo_livro": "+C6H6 (ativação da C–H do benzeno)"},
+     {"n": 3, "especie": "Cp2Ta(C6H5)", "NC": 7, "EO": 3, "CE": 16, "CE_no_esquema": true, "tipo": "eliminacao_redutiva", "rotulo_livro": "−H2"},
+     {"n": 4, "especie": "Cp2TaD2(C6H5)", "NC": 9, "EO": 5, "CE": 18, "CE_no_esquema": true, "tipo": "adicao_oxidativa", "rotulo_livro": "+D2"},
+     {"n": 5, "especie": "Cp2TaD + C6H5D", "NC": 7, "EO": 3, "CE": 16, "CE_no_esquema": false, "tipo": "eliminacao_redutiva", "rotulo_livro": "libera C6H5D e regenera o catalisador; o livro manda repetir os passos 2 a 5 até C6D6"}
+    ],
+    "volta_para": 2,
+    "calculados_aqui": "NC, EO; CE da linha 5 (o livro não desenha caixa)"
+   },
+   {
+    "id": "wacker_Pd",
+    "nome": "Processo Wacker (Smidt): etileno → acetaldeído",
+    "reacao_global": "H2C=CH2 → CH3CHO ([PdCl4]2−, H2O; Pd(0) reoxidado por CuCl2)",
+    "fonte": "Miessler 5ª ed., p. 551–552, Fig. 14.21 (p. 551; conferida na imagem)",
+    "revisao": "ia",
+    "observacao_do_livro": "O 4º passo é mais complexo do que o esquema (oxidação total do fragmento orgânico e redução do Pd); a regeneração exige oxidante estequiométrico (CuCl2); o ciclo muda conforme [Cl−] e [CuCl2] (p. 551–552). Pode haver dímero de Pd ('Pode conter', no esquema). O livro NÃO desenha caixas de elétrons.",
+    "passos": [
+     {"n": 0, "especie": "[PdCl4]2−", "NC": 4, "EO": 2, "CE": 16, "CE_no_esquema": false, "tipo": null, "rotulo_livro": "entrada"},
+     {"n": 1, "especie": "[PdCl3(η2-C2H4)]−", "NC": 4, "EO": 2, "CE": 16, "CE_no_esquema": false, "tipo": "substituicao_de_ligante", "rotulo_livro": "+H2C=CH2, −Cl−; 'semelhante ao complexo de Zeise'"},
+     {"n": 2, "especie": "[PdCl2(H2O)(η2-C2H4)]", "NC": 4, "EO": 2, "CE": 16, "CE_no_esquema": false, "tipo": "substituicao_de_ligante", "rotulo_livro": "+H2O, −Cl−"},
+     {"n": 3, "especie": "[PdCl2(H2O)(CH2CH2OH)]−", "NC": 4, "EO": 2, "CE": 16, "CE_no_esquema": false, "tipo": "ataque_de_H2O_ao_etileno_coordenado", "rotulo_livro": "H2O ataca o etileno coordenado, −H+ (o livro não dá nome ao tipo de reação)"},
+     {"n": 4, "especie": "CH3CHO + Pd(0) + 2 Cl−", "NC": null, "EO": 0, "CE": null, "CE_no_esquema": false, "tipo": "nao_nomeado_no_livro", "rotulo_livro": "4: 'Detalhe' (transferência de H e saída do acetaldeído; Pd(II) → Pd(0)); catalisador regenerado pela reação com CuCl2"}
+    ],
+    "volta_para": 0,
+    "calculados_aqui": "NC, EO, CE (o esquema não traz); o passo 4 fica sem NC/CE porque o Pd(0) não é uma espécie desenhada com ligantes",
+    "tipos_sem_delta_no_modelo": "substituicao_de_ligante troca um ligante por outro (NC e CE iguais); ataque_de_H2O_ao_etileno_coordenado não está nos tipos_de_etapa e não deve ser verificado pelo modelo"
+   },
+   {
+    "id": "metatese_Chauvin",
+    "nome": "Metátese de olefina: mecanismo de Chauvin (não emparelhado)",
+    "reacao_global": "troca de fragmentos =CHR entre alcenos; todas as etapas em equilíbrio",
+    "fonte": "Miessler 5ª ed., p. 554–556, Fig. 14.24 (p. 555; conferida na imagem)",
+    "revisao": "ia",
+    "observacao_do_livro": "Hérisson e Chauvin propuseram a catálise por complexos de carbeno (alquilideno) com intermediário metalociclobutano; o livro chama de 'mecanismo de Chauvin' o caminho da maioria das metáteses (p. 556). Catalisadores de Schrock (Mo, muito ativos, sensíveis a O2 e H2O) e de Grubbs (Ru, menos ativos, mais tolerantes) em Fig. 14.30 (p. 557). O livro NÃO dá NC/EO/CE para este ciclo.",
+    "passos": [
+     {"n": 0, "especie": "M=CHR (carbeno/alquilideno)", "NC": null, "EO": null, "CE": null, "CE_no_esquema": false, "tipo": null, "rotulo_livro": "carbeno metálico + alceno"},
+     {"n": 1, "especie": "metalociclobutano", "NC": null, "EO": null, "CE": null, "CE_no_esquema": false, "tipo": "cicloadicao_2_2", "rotulo_livro": "formação do metalociclobutano (Fig. 14.24c; 'o intermediário pode reverter para reagentes ou formar novos produtos')"},
+     {"n": 2, "especie": "M=CHR' + alceno novo", "NC": null, "EO": null, "CE": null, "CE_no_esquema": false, "tipo": "retro_cicloadicao_2_2", "rotulo_livro": "abertura do metalociclobutano para dar novo alceno e novo carbeno"}
+    ],
+    "volta_para": 0,
+    "nota": "A Fig. 14.24 compara três propostas: (a) transferência de grupos alquila (descartada pelo experimento do 2-buteno deuterado, Fig. 14.25), (b) mecanismo emparelhado com quasiciclobutano (descartado pelo experimento de Hérisson e Chauvin, Fig. 14.27) e (c) mecanismo não emparelhado, o aceito (p. 554–556). Tipos 'cicloadicao_2_2' e 'retro_cicloadicao_2_2' são rótulos nossos (o livro escreve 'metalociclobutano')."
+   },
+   {
+    "id": "ziegler_natta_Cossee",
+    "nome": "Polimerização de Ziegler–Natta: mecanismo de Cossee–Arlman",
+    "reacao_global": "n H2C=CH2 → polietileno (TiCl4/TiCl3 + AlR3)",
+    "fonte": "Miessler 5ª ed., p. 559–560, texto de 14.4.1 (o esquema, Fig. 14.36, p. 560, NÃO foi conferido na imagem)",
+    "revisao": "ia",
+    "observacao_do_livro": "TiCl4 + alquil-alumínio → TiCl3 → alquil-titânio; o etileno (ou propileno) se insere na ligação Ti–C e a alquila fica mais longa, apta a nova inserção. Proposta alternativa via metalociclobutano (alquilideno + etileno) também desenhada na Fig. 14.36; experimentos de Grubbs apoiam Cossee–Arlman na maioria dos casos (p. 559–560). O livro NÃO dá NC/EO/CE.",
+    "passos": [
+     {"n": 0, "especie": "Ti–R (alquila na superfície)", "NC": null, "EO": null, "CE": null, "CE_no_esquema": false, "tipo": null, "rotulo_livro": "alquil-titânio formado a partir de TiCl3 + alquil-alumínio"},
+     {"n": 1, "especie": "Ti(alquila)(etileno)", "NC": null, "EO": null, "CE": null, "CE_no_esquema": false, "tipo": "coordenacao_L", "rotulo_livro": "coordenação do etileno em um sítio vago (Housecroft p. 803, Fig. 26.12: sítio vago cis à alquila)"},
+     {"n": 2, "especie": "Ti–CH2CH2–R", "NC": null, "EO": null, "CE": null, "CE_no_esquema": false, "tipo": "insercao_1_2", "rotulo_livro": "inserção do etileno na ligação Ti–C (alquila mais longa)"}
+    ],
+    "volta_para": 1
+   }
+  ]
+ },
+ "catalise_heterogenea": {
+  "descricao": "Cartões de processos (sem animação). Tab. 14.7 lista produtos orgânicos e o catalisador de exemplo; a produção é a dos EUA em 2010.",
+  "fonte": "Miessler 5ª ed., p. 559–561 (Tab. 14.7 conferida na imagem, p. 559)",
+  "revisao": "ia",
+  "tab_14_7": {
+   "unidade_producao": "10^9 kg (EUA, 2010)",
+   "fonte": "Miessler 5ª ed., p. 559, Tab. 14.7",
+   "revisao": "ia",
+   "itens": [
+    {"composto": "Etileno", "producao": 23.97, "catalisador": null},
+    {"composto": "Propileno", "producao": 14.08, "catalisador": "TiCl3 ou TiCl4 + AlR3 (R = alquila)"},
+    {"composto": "1,2-dicloroetano", "producao": 8.81, "catalisador": "FeCl3, AlCl3"},
+    {"composto": "Benzeno", "producao": 6.05, "catalisador": "Pt sobre Al2O3"},
+    {"composto": "Etilbenzeno", "producao": 4.24, "catalisador": "AlCl3"},
+    {"composto": "Estireno", "producao": 4.10, "catalisador": "ZnO, Cr2O3"},
+    {"composto": "Cumeno", "producao": 3.48, "catalisador": null},
+    {"composto": "Óxido de etileno", "producao": 2.66, "catalisador": "Ag"},
+    {"composto": "1,3-butadieno", "producao": 1.58, "catalisador": "Fe2O3 ou outros óxidos metálicos"},
+    {"composto": "Acetato de vinila", "producao": 1.39, "catalisador": "sais de Pd"}
+   ],
+   "nota": "As células do catalisador do etileno e do cumeno estão em branco no livro (conferido na imagem)."
+  },
+  "processos": [
+   {"id": "reforma_a_vapor", "nome": "Reforma a vapor", "equacao": "CH4 + H2O → CO + 3 H2", "condicoes": "catalisador de Ni, 700 a 1000 °C", "fonte": "Miessler 5ª ed., p. 560 (texto; OCR, não conferido na imagem)", "revisao": "ia", "nota": "principal fonte industrial de H2 (p. 561); é o inverso da reação de Fischer–Tropsch catalisada por Ni (p. 560)"},
+   {"id": "deslocamento_agua_gas", "nome": "Deslocamento água–gás", "equacao": "CO + H2O → CO2 + H2", "condicoes": "catalisador de Fe–Cr ou Zn–Cu, 400 °C; ΔG° = −14,0 kJ/mol a 400 °C", "fonte": "Miessler 5ª ed., p. 561 (texto; OCR, não conferido na imagem)", "revisao": "ia"},
+   {"id": "fischer_tropsch", "nome": "Fischer–Tropsch", "descricao": "gás de síntese (CO + H2) → hidrocarbonetos, álcoois, alcenos com catalisadores de metais de transição", "fonte": "Miessler 5ª ed., p. 560 (texto); Housecroft 2ª ed., p. 803 (esquema 26.27: catalisadores Fe e Co, os mais usados; Ru e Ni também)", "revisao": "ia", "nota": "o livro diz que é inviável economicamente na maioria dos casos; a África do Sul faz o maior uso (p. 560)"},
+   {"id": "haber_bosch", "nome": "Haber–Bosch", "descricao": "NH3 a partir dos elementos; ferro finamente dividido com sais de potássio como promotores; > 380 °C e ≈ 200 atm", "fonte": "Miessler 5ª ed., p. 282 (cap. 8, texto); Housecroft 2ª ed., p. 804–805 (26.7)", "revisao": "ia"},
+   {"id": "ziegler_natta", "nome": "Ziegler–Natta", "descricao": "ver ciclo ziegler_natta_Cossee", "fonte": "Miessler 5ª ed., p. 559–560; Housecroft 2ª ed., p. 802–803", "revisao": "ia"},
+   {"id": "craqueamento_zeolita", "nome": "Craqueamento catalítico com zeólitas (USY)", "descricao": "só como cartão", "fonte": "Housecroft 2ª ed., p. 807 (texto: zeólitas Y ultraestáveis são escolhidas para craqueamento catalítico)", "revisao": "ia"},
+   {"id": "metanol_hidrocraqueamento_biodiesel", "nome": "Síntese do metanol, hidrocraqueamento, isomerização, biodiesel", "descricao": "[PENDENTE_FONTE] os itens da ementa não têm página no Miessler nem no Housecroft 2ª ed. (busca por 'methanol synthesis', 'hydrocracking', 'biodiesel' sem resultado); metanol-para-gasolina e metanol-para-olefinas aparecem no Housecroft p. 807, mas isso é outra coisa", "fonte": "[PENDENTE_FONTE]", "revisao": "ia"}
+  ]
+ }
+}

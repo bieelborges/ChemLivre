@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "O $\\ce{Dy^3+}$ é $4f^9$ e seu termo fundamental é $^6H_{15/2}$ (S = 5/2, L = 5, J = 15/2), com $g_J = 4/3$. Use $\\mu = g_J\\sqrt{J(J+1)}$ e ajuste o cursor ao momento magnético esperado. O valor só de spin ($\\sqrt{n(n+2)}$ com 5 desemparelhados) ficaria muito abaixo disso.",
+  "min": 0,
+  "max": 12,
+  "passo": 0.1,
+  "unidade": "μB",
+  "resposta": 10.6,
+  "tolerancia": 0.2,
+  "dicas": [
+    "Calcule J(J+1) com J = 15/2 e tire a raiz quadrada.",
+    "Multiplique o resultado por $g_J = 4/3$.",
+    "Compare com a fórmula só de spin: ela dá cerca de 5,9 μB. Por que o resultado de Landé é quase o dobro?"
+  ],
+  "resolucao": "Com o fator de Landé de 1,333 e J = 15/2, o modelo dá $\\mu = 10{,}65$ μB (10,63 μB no livro; a diferença de 0,02 μB não é explicada pela fonte); o observado a 298 K fica em 10,4–10,5 μB. O valor só de spin, com 5 elétrons desemparelhados, seria 5,92 μB. A diferença vem do momento orbital: nos Ln$^{3+}$ ele não é bloqueado pelo campo ligante, e o que conta é o momento total J. Valores de MAGNETISMO em src/lib/lantanideos.ts.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, Tab. 24.3, p. 745; eq. 20.15 e 20.17, p. 582",
+    "dados": "MAGNETISMO[Dy] de src/lib/lantanideos.ts: termo 6H15/2, gJ 1,333, Landé 10,646, spin-only 5,916, livro 10,63, observado 10,4–10,5 μB"
+  },
+  "modulo": "lantanideos-e-actinideos",
+  "revisao": "ia"
+}

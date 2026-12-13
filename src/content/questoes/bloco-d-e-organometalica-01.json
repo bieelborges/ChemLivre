@@ -1,0 +1,19 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um estudante quer um complexo de cromo(0) de 18 elétrons com um anel $\\eta^6$-benzeno. Qual das fórmulas abaixo satisfaz a regra dos 18 elétrons?",
+  "alternativas": [
+    {"texto": "$\\ce{Cr(\\eta^6-C6H6)(CO)3}$", "correta": true, "porque": "Cr (grupo 6) dá 6, o benzeno η⁶ dá 6 e três CO dão 6: 6 + 6 + 6 = 18, nos dois métodos."},
+    {"texto": "$\\ce{Cr(\\eta^6-C6H6)(CO)4}$", "correta": false, "porque": "Com um CO a mais o total sobe para 6 + 6 + 8 = 20, acima de 18."},
+    {"texto": "$\\ce{Cr(\\eta^6-C6H6)(CO)2}$", "correta": false, "porque": "Faltaria um CO: 6 + 6 + 4 = 16, abaixo de 18."},
+    {"texto": "$\\ce{Cr(\\eta^6-C6H6)2(CO)}$", "correta": false, "porque": "Dois benzenos já dão 6 + 12 = 18; o CO extra leva a 6 + 12 + 2 = 20. Sem o CO, $\\ce{Cr(C6H6)2}$ teria 18."}
+  ],
+  "dicas": [
+    "Cr está no grupo 6: o metal traz 6 elétrons de valência.",
+    "O benzeno η⁶ doa 6 elétrons e cada CO doa 2, tanto no método A quanto no B.",
+    "Some metal + ligantes e compare com 18."
+  ],
+  "resolucao": "Somando metal e ligantes: Cr(C6H6)(CO)3 = 18; Cr(C6H6)(CO)4 = 20; Cr(C6H6)(CO)2 = 16; Cr(C6H6)2(CO) = 20. Totais conferidos com totalDeEletrons() de src/lib/organometalica.ts, nos métodos A e B (iguais).",
+  "fonte": {"tipo": "autoral", "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 472–474 (regra dos 18 e Tab. 13.1)", "dados": "doações da Tab. 13.1 de src/data/organometalica.json; totais conferidos com totalDeEletrons() de src/lib/organometalica.ts"},
+  "modulo": "bloco-d-e-organometalica",
+  "revisao": "ia"
+}

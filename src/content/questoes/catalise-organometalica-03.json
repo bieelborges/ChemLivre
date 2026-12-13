@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "No ciclo de Wilkinson, a eliminação redutiva do alcano deixa a espécie $\\ce{RhCl(PPh3)2}$, saída do passo 4 com 16 e⁻. Ajuste quantos elétrons de valência ela tem em torno do metal.",
+  "min": 10,
+  "max": 20,
+  "passo": 1,
+  "unidade": "elétrons de valência",
+  "resposta": 14,
+  "tolerancia": 0.4,
+  "dicas": [
+    "A eliminação redutiva subtrai 2 do estado de oxidação, do NC e da contagem de elétrons.",
+    "Parta de 16 e⁻ (RhCl(H)(alquila)(PPh3)2) e aplique o Δ da eliminação redutiva.",
+    "Confira pela conta iônica: Rh(I) é d⁸ (8 e⁻); Cl⁻ e duas PPh₃ doam 2 cada: quanto dá?"
+  ],
+  "resolucao": "16 − 2 = 14 e⁻. Pela conta iônica: Rh(I) d⁸ (8) + Cl⁻ (2) + 2 PPh₃ (4) = 14. É uma espécie insaturada, de sítio livre, o que a deixa pronta para a adição oxidativa de H₂ (+2 = 16 e⁻), que fecha o anel no passo 3. O número é calculado por nós: a figura do livro não traz a caixa de elétrons do Wilkinson. Conferido com contaDoPasso('wilkinson_Rh','R') e conferirCiclo().",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 535 e 552–553 (14.3.5, Fig. 14.22)",
+    "dados": "passo 5 de ciclos.wilkinson_Rh em src/data/organometalica.json e etapa() de src/lib/organometalica.ts"
+  },
+  "modulo": "catalise-organometalica",
+  "revisao": "ia"
+}

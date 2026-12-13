@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "A hemoglobina tem quatro hemes e curva de saturação em S; a mioglobina tem um só heme e curva hiperbólica. Qual afirmação explica a diferença?",
+  "alternativas": [
+    {
+      "texto": "Ligar O₂ em um heme da hemoglobina aumenta a afinidade dos demais, por mudança de conformação da proteína; a mioglobina não tem hemes vizinhos para isso.",
+      "correta": true,
+      "porque": "É a cooperatividade: o livro diz que a afinidade do 4º sítio é cerca de 300 vezes a do 1º. Com um só heme, a mioglobina não tem a quem passar o sinal e dá hipérbole ($n = 1$)."
+    },
+    {
+      "texto": "O ferro da hemoglobina é Fe(II) e o da mioglobina é Fe(III), então só o primeiro liga O₂.",
+      "correta": false,
+      "porque": "As duas proteínas ligam O₂ no heme e o livro não atribui a diferença de curva ao estado de oxidação. A curva em S vem do tetrâmero, não de um metal diferente."
+    },
+    {
+      "texto": "Cada molécula de O₂ ligada diminui a afinidade dos hemes vizinhos, o que achata a curva.",
+      "correta": false,
+      "porque": "É o inverso: a ligação aumenta a afinidade (cooperatividade positiva), o que dá subida íngreme no meio da curva."
+    },
+    {
+      "texto": "A curva em S aparece porque a hemoglobina tem $P_{50}$ menor que a mioglobina.",
+      "correta": false,
+      "porque": "$P_{50}$ desloca a curva para a esquerda ou a direita; a forma em S é dada por $n > 1$. Neste módulo o $P_{50}$ nem é dado medido (é de desenho)."
+    }
+  ],
+  "dicas": [
+    "Pense nos hemes como pontos de um mesmo tetrâmero: o que acontece com os outros quando um já ligou O₂?",
+    "O expoente $n$ de Hill vale 1 para a mioglobina e cerca de 2,8 para a hemoglobina. O que $n > 1$ indica?",
+    "Compare a afinidade do 1º e do 4º sítio da hemoglobina."
+  ],
+  "resolucao": "Cooperatividade: a ligação de O₂ em um heme da hemoglobina muda a conformação do tetrâmero e eleva a afinidade dos outros hemes (4º sítio ≈ 300 × o 1º). Isso corresponde a $n \\approx 2{,}8$ e curva em S. A mioglobina, monômero com um heme, não tem esse efeito: $n = 1$, hipérbole.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 837 (cooperatividade, 300×); Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., 1972, p. 870 (n)",
+    "dados": "n = 1 e 2,8 e razão 300 de src/data/bioinorganica.json"
+  },
+  "modulo": "bioinorganica",
+  "revisao": "ia"
+}

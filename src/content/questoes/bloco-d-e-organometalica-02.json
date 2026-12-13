@@ -1,0 +1,19 @@
+{
+  "tipo": "slider",
+  "enunciado": "O cobaltoceno, $\\ce{(\\eta^5-C5H5)2Co}$, tem dois anéis Cp. Ajuste o número de elétrons de valência do complexo (Co no grupo 9; Cp doa 5 no método B).",
+  "min": 12,
+  "max": 22,
+  "passo": 1,
+  "unidade": "elétrons de valência",
+  "resposta": 19,
+  "tolerancia": 0,
+  "dicas": [
+    "O metal traz tantos elétrons quanto o número do grupo.",
+    "No método B cada Cp neutro doa 5; no A, cada Cp⁻ doa 6 e o Co fica Co(II), com 7.",
+    "Compare o total com 18: o que sobra vai para onde? (Ver a cena das exceções.)"
+  ],
+  "resolucao": "Método B: 9 + 2 × 5 = 19. Método A: Co(II) tem 9 − 2 = 7 e dois Cp⁻ dão 12: 7 + 12 = 19. O 19º elétron ocupa um orbital levemente antiligante, e o complexo perde esse elétron com facilidade (forma o cobalticínio, de 18). Conferido com totalDeEletrons() (A e B).",
+  "fonte": {"tipo": "autoral", "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 473–474 (Tab. 13.1) e p. 497 (Tab. 13.4)", "dados": "complexo Cp2Co de src/data/organometalica.json; total 19 conferido com totalDeEletrons() de src/lib/organometalica.ts"},
+  "modulo": "bloco-d-e-organometalica",
+  "revisao": "ia"
+}

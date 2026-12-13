@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "No ciclo de Monsanto, associe cada transformação do ródio ao tipo de etapa.",
+  "itens": [
+    {
+      "id": "a",
+      "texto": "\\ce{[Rh(CO)2I2]-} + \\ce{CH3I} → \\ce{[Rh(CH3)(CO)2I3]-}"
+    },
+    {
+      "id": "b",
+      "texto": "\\ce{[Rh(CH3)(CO)2I3]-} → \\ce{[Rh(COCH3)(CO)I3]-}"
+    },
+    {
+      "id": "c",
+      "texto": "\\ce{[Rh(COCH3)(CO)I3]-} + \\ce{CO} → \\ce{[Rh(COCH3)(CO)2I3]-}"
+    },
+    {
+      "id": "d",
+      "texto": "\\ce{[Rh(COCH3)(CO)2I3]-} → \\ce{[Rh(CO)2I2]-} + \\ce{CH3COI}"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "ao",
+      "texto": "adição oxidativa"
+    },
+    {
+      "id": "ma",
+      "texto": "migração da alquila"
+    },
+    {
+      "id": "co",
+      "texto": "coordenação de CO"
+    },
+    {
+      "id": "er",
+      "texto": "eliminação redutiva"
+    }
+  ],
+  "resposta": {
+    "a": "ao",
+    "b": "ma",
+    "c": "co",
+    "d": "er"
+  },
+  "dicas": [
+    "Veja quem muda o estado de oxidação: na ida e na volta do ciclo, ele vai de +1 a +3 e de +3 a +1.",
+    "A etapa que sobe o EO recebe CH₃I; a que o desce libera CH₃COI.",
+    "Das duas etapas com EO igual a +3, uma só reorganiza ligantes (a alquila vai ao CO) e a outra recebe CO de fora."
+  ],
+  "resolucao": "Pelos dados do ciclo (Rh: NC 4, EO +1, 16 e⁻ → 6, +3, 18 → 5, +3, 16 → 6, +3, 18 → 4, +1, 16), a primeira etapa soma 2 em NC, EO e elétrons (adição oxidativa de CH₃I, a lenta); a segunda tira 1 do NC e 2 dos elétrons sem mexer no EO (a alquila migra para o CO cis); a terceira soma 1 ao NC e 2 aos elétrons (CO entra); a quarta subtrai 2 das três grandezas (eliminação redutiva, que libera CH₃COI e fecha o ciclo). Todos os passos conferem com conferirCiclo('monsanto_Rh').",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 550–551 (14.3.3, Fig. 14.20) e p. 535",
+    "dados": "ciclos.monsanto_Rh de src/data/organometalica.json; passos conferidos com conferirCiclo()"
+  },
+  "modulo": "catalise-organometalica",
+  "revisao": "ia"
+}

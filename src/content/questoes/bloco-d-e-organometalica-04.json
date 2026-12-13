@@ -1,0 +1,19 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Compare $\\ce{[Ti(CO)6]^2-}$ com $\\ce{Cr(CO)6}$ (ambos de 18 elétrons, com ν(CO) de 1748 e 2000 cm⁻¹; CO livre: 2143). Complete o esquema.",
+  "lacunas": [
+    {"rotulo": "A densidade eletrônica no metal do Ti(2−) é, em relação ao Cr(0):", "opcoes": ["maior", "menor", "igual"], "correta": "maior"},
+    {"rotulo": "Por isso a retrodoação M→CO no Ti(2−) é:", "opcoes": ["maior", "menor", "igual"], "correta": "maior"},
+    {"rotulo": "A ligação C–O no Ti(2−), em relação ao Cr(0), fica:", "opcoes": ["mais fraca", "mais forte", "igual"], "correta": "mais fraca"},
+    {"rotulo": "O ν(CO) no Ti(2−) é, portanto:", "opcoes": ["menor", "maior", "igual"], "correta": "menor"}
+  ],
+  "dicas": [
+    "Uma carga formal mais negativa no metal significa mais elétrons disponíveis nos orbitais d.",
+    "A retrodoação põe esses elétrons nos π* do CO, que são antiligantes entre C e O.",
+    "Ligação mais fraca vibra com frequência menor. Confira: a queda é 2143 − 1748 = 395 cm⁻¹, contra 143 no Cr(CO)6."
+  ],
+  "resolucao": "Com carga formal −2 o titânio tem mais densidade nos orbitais d, o que reforça a retrodoação para os π* do CO; isso enfraquece a ligação C–O e baixa o ν(CO). A queda em relação ao CO livre é 395 cm⁻¹ no Ti(2−) e 143 cm⁻¹ no Cr(0) (quedaDoNu() de src/lib/organometalica.ts). O livro avisa que solvente e contra-íon deslocam esses valores.",
+  "fonte": {"tipo": "autoral", "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 479–480 (retrodoação e hexacarbonilas isoeletrônicas)", "dados": "ν(CO) das hexacarbonilas e CO livre (2143) de src/data/organometalica.json; quedas 395 e 143 cm⁻¹ conferidas com quedaDoNu()"},
+  "modulo": "bloco-d-e-organometalica",
+  "revisao": "ia"
+}

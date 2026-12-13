@@ -1,0 +1,55 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Complete o ciclo da hidroformilação com $\\ce{HCo(CO)4}$ (alceno + CO + H₂ → aldeído): dê o tipo de cada etapa que o livro marca no esquema.",
+  "lacunas": [
+    {
+      "rotulo": "HCo(CO)₄ → HCo(CO)₃ (18 → 16 e⁻), perdendo CO:",
+      "opcoes": [
+        "dissociação de L",
+        "coordenação de L",
+        "eliminação redutiva"
+      ],
+      "correta": "dissociação de L"
+    },
+    {
+      "rotulo": "HCo(CO)₃(alceno) → alquil-Co(CO)₃ (18 → 16 e⁻, NC 5 → 4):",
+      "opcoes": [
+        "inserção 1,2",
+        "adição oxidativa",
+        "eliminação redutiva"
+      ],
+      "correta": "inserção 1,2"
+    },
+    {
+      "rotulo": "acil-Co(CO)₃ + H₂ → acil-Co(H)₂(CO)₃ (16 → 18 e⁻, EO +1 → +3):",
+      "opcoes": [
+        "adição oxidativa",
+        "coordenação de L",
+        "migração da alquila"
+      ],
+      "correta": "adição oxidativa"
+    },
+    {
+      "rotulo": "acil-Co(H)₂(CO)₃ → HCo(CO)₃ + aldeído (18 → 16 e⁻, EO +3 → +1):",
+      "opcoes": [
+        "eliminação redutiva",
+        "dissociação de L",
+        "inserção 1,2"
+      ],
+      "correta": "eliminação redutiva"
+    }
+  ],
+  "dicas": [
+    "Para cada etapa, anote os Δ do NC, do EO e dos elétrons.",
+    "Se o EO sobe 2, é adição oxidativa; se desce 2, é eliminação redutiva. Se não muda, olhe o NC.",
+    "Com EO igual, NC −1 é dissociação ou inserção; o que diferencia é quem sai: um L livre ou um alceno que passa a fazer parte da alquila."
+  ],
+  "resolucao": "Passo 1: NC 5 → 4 e 18 → 16 e⁻ com EO +1: perda de CO (dissociação). Passo 3: NC 5 → 4, EO igual, alceno que vira alquila: inserção 1,2. Passo 6: EO +1 → +3, NC 4 → 6 e 16 → 18: adição oxidativa de H₂. Passo 7: EO +3 → +1, NC 6 → 4 e 18 → 16: eliminação redutiva, que libera o aldeído e volta ao passo 2. Todos os passos conferem com conferirCiclo('hidroformilacao_Co'); os números são do livro (caixas 16e⁻/18e⁻ da Fig. 14.18).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 546–547 (14.3.2, Fig. 14.18)",
+    "dados": "ciclos.hidroformilacao_Co de src/data/organometalica.json, passos 1, 3, 6 e 7; conferência com conferirCiclo()"
+  },
+  "modulo": "catalise-organometalica",
+  "revisao": "ia"
+}

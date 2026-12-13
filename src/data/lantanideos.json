@@ -1,0 +1,1181 @@
+{
+ "_leia": "Dados do módulo 15 (lantanideos-e-actinideos). Mapa: docs/fontes/lantanideos-e-actinideos.md. Fonte principal: Housecroft & Sharpe, Inorganic Chemistry, 2ª ed., cap. 24 (página impressa = PDF − 37, conferido no cabeçalho 'Chapter 24 . ...' do PDF 779 = p. 742). Raios: CRC (Shannon 1976 tabulado), p. 12-14 a 12-16. Potenciais: CRC. Cotton & Wilkinson 3ª ed. (1972, OCR; impressa = PDF − 24) como segunda fonte. Miessler 5ª ed. (impressa = PDF − 15) só para menções soltas. Todas as tabelas conferidas NA IMAGEM da página. Campos 'calculado' = obtidos aqui por fórmula do livro (não impressos). Configurações escritas em texto simples: 4f10 = 4f com 10 elétrons.",
+ "convencoes": {
+  "raio_unico": "Raios de Ln3+ com UM NC: NC 8 (Housecroft, Tab. 24.1, todos os 15 elementos, em pm). Conferência cruzada: CRC (Shannon) NC 8 para 14 dos 15 (falta Ho) e NC 6 para 13 dos 15 (faltam Ho e Yb). As duas fontes diferem em até 1 pm por arredondamento (Nd 111 × 112; Lu 98 × 97).",
+  "raios_cotton": "Cotton & Wilkinson (3ª ed., Tab. 27-1, p. 1057) dá raios mais antigos (Templeton e Dauben, 1954), em Å, sem informar o NC; ficam só como segunda fonte e para comparar a contração (0,213 Å de La a Lu).",
+  "raios_actinideos": "Housecroft, Tab. 24.1, p. 742: M3+ com nota de 6-coordenado. A coluna M4+ traz um valor (99) na linha do Ac, onde não existe Ac4+: provável erro de impressão; M4+ não foi usado.",
+  "configuracoes": "Tabela 24.1 de Housecroft. Conferidas contra a tabela 'Electron Configuration of Neutral Atoms' do CRC (p. 1-20, conferida na imagem): iguais para La–Lu e Ac–No; DIVERGE em Lr (Housecroft 5f14 7s2 6d1; CRC/NIST 7s2 7p1).",
+  "mu_livro_x_landé": "Os μ 'calculados' impressos no livro (Tab. 24.3) batem com a fórmula de Landé até 0,02 μB: Sm 0,84 (Landé 0,85), Dy 10,63 (10,65), Ho 10,60 (10,61). Testes devem usar tolerância ≥ 0,03."
+ },
+ "lantanideos": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), Tabela 24.1, p. 742 (página impressa = PDF − 37; conferida na imagem do PDF 779)",
+  "itens": [
+   {
+    "simbolo": "La",
+    "nome": "Lantânio",
+    "Z": 57,
+    "atomo": "[Xe]6s2 5d1",
+    "M2+": "[Xe]5d1",
+    "M3+": "[Xe]4f0",
+    "M4+": null,
+    "n4f_M3+": 0,
+    "raio_metalico_pm": 188,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Ce",
+    "nome": "Cério",
+    "Z": 58,
+    "atomo": "[Xe]4f1 6s2 5d1",
+    "M2+": "[Xe]4f2",
+    "M3+": "[Xe]4f1",
+    "M4+": "[Xe]4f0",
+    "n4f_M3+": 1,
+    "raio_metalico_pm": 183,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pr",
+    "nome": "Praseodímio",
+    "Z": 59,
+    "atomo": "[Xe]4f3 6s2",
+    "M2+": "[Xe]4f3",
+    "M3+": "[Xe]4f2",
+    "M4+": "[Xe]4f1",
+    "n4f_M3+": 2,
+    "raio_metalico_pm": 182,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Nd",
+    "nome": "Neodímio",
+    "Z": 60,
+    "atomo": "[Xe]4f4 6s2",
+    "M2+": "[Xe]4f4",
+    "M3+": "[Xe]4f3",
+    "M4+": null,
+    "n4f_M3+": 3,
+    "raio_metalico_pm": 181,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pm",
+    "nome": "Promécio",
+    "Z": 61,
+    "atomo": "[Xe]4f5 6s2",
+    "M2+": "[Xe]4f5",
+    "M3+": "[Xe]4f4",
+    "M4+": null,
+    "n4f_M3+": 4,
+    "raio_metalico_pm": 181,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Sm",
+    "nome": "Samário",
+    "Z": 62,
+    "atomo": "[Xe]4f6 6s2",
+    "M2+": "[Xe]4f6",
+    "M3+": "[Xe]4f5",
+    "M4+": null,
+    "n4f_M3+": 5,
+    "raio_metalico_pm": 180,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Eu",
+    "nome": "Európio",
+    "Z": 63,
+    "atomo": "[Xe]4f7 6s2",
+    "M2+": "[Xe]4f7",
+    "M3+": "[Xe]4f6",
+    "M4+": null,
+    "n4f_M3+": 6,
+    "raio_metalico_pm": 199,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Gd",
+    "nome": "Gadolínio",
+    "Z": 64,
+    "atomo": "[Xe]4f7 6s2 5d1",
+    "M2+": "[Xe]4f7 5d1",
+    "M3+": "[Xe]4f7",
+    "M4+": null,
+    "n4f_M3+": 7,
+    "raio_metalico_pm": 180,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Tb",
+    "nome": "Térbio",
+    "Z": 65,
+    "atomo": "[Xe]4f9 6s2",
+    "M2+": "[Xe]4f9",
+    "M3+": "[Xe]4f8",
+    "M4+": "[Xe]4f7",
+    "n4f_M3+": 8,
+    "raio_metalico_pm": 178,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Dy",
+    "nome": "Disprósio",
+    "Z": 66,
+    "atomo": "[Xe]4f10 6s2",
+    "M2+": "[Xe]4f10",
+    "M3+": "[Xe]4f9",
+    "M4+": "[Xe]4f8",
+    "n4f_M3+": 9,
+    "raio_metalico_pm": 177,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Ho",
+    "nome": "Hólmio",
+    "Z": 67,
+    "atomo": "[Xe]4f11 6s2",
+    "M2+": "[Xe]4f11",
+    "M3+": "[Xe]4f10",
+    "M4+": null,
+    "n4f_M3+": 10,
+    "raio_metalico_pm": 176,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Er",
+    "nome": "Érbio",
+    "Z": 68,
+    "atomo": "[Xe]4f12 6s2",
+    "M2+": "[Xe]4f12",
+    "M3+": "[Xe]4f11",
+    "M4+": null,
+    "n4f_M3+": 11,
+    "raio_metalico_pm": 175,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Tm",
+    "nome": "Túlio",
+    "Z": 69,
+    "atomo": "[Xe]4f13 6s2",
+    "M2+": "[Xe]4f13",
+    "M3+": "[Xe]4f12",
+    "M4+": null,
+    "n4f_M3+": 12,
+    "raio_metalico_pm": 174,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Yb",
+    "nome": "Itérbio",
+    "Z": 70,
+    "atomo": "[Xe]4f14 6s2",
+    "M2+": "[Xe]4f14",
+    "M3+": "[Xe]4f13",
+    "M4+": null,
+    "n4f_M3+": 13,
+    "raio_metalico_pm": 194,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Lu",
+    "nome": "Lutécio",
+    "Z": 71,
+    "atomo": "[Xe]4f14 6s2 5d1",
+    "M2+": "[Xe]4f14 5d1",
+    "M3+": "[Xe]4f14",
+    "M4+": null,
+    "n4f_M3+": 14,
+    "raio_metalico_pm": 173,
+    "revisao": "ia"
+   }
+  ]
+ },
+ "actinideos": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), Tabela 24.1 (2ª parte), p. 742 (PDF 779)",
+  "itens": [
+   {
+    "simbolo": "Ac",
+    "nome": "Actínio",
+    "Z": 89,
+    "atomo": "[Rn]6d1 7s2",
+    "M3+": "[Rn]5f0",
+    "M4+": null,
+    "raio_M3+_pm_NC6_housecroft": 111,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Th",
+    "nome": "Tório",
+    "Z": 90,
+    "atomo": "[Rn]6d2 7s2",
+    "M3+": "[Rn]5f1",
+    "M4+": "[Rn]5f0",
+    "raio_M3+_pm_NC6_housecroft": null,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pa",
+    "nome": "Protactínio",
+    "Z": 91,
+    "atomo": "[Rn]5f2 7s2 6d1",
+    "M3+": "[Rn]5f2",
+    "M4+": "[Rn]5f1",
+    "raio_M3+_pm_NC6_housecroft": 104,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "U",
+    "nome": "Urânio",
+    "Z": 92,
+    "atomo": "[Rn]5f3 7s2 6d1",
+    "M3+": "[Rn]5f3",
+    "M4+": "[Rn]5f2",
+    "raio_M3+_pm_NC6_housecroft": 103,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Np",
+    "nome": "Neptúnio",
+    "Z": 93,
+    "atomo": "[Rn]5f4 7s2 6d1",
+    "M3+": "[Rn]5f4",
+    "M4+": "[Rn]5f3",
+    "raio_M3+_pm_NC6_housecroft": 101,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pu",
+    "nome": "Plutônio",
+    "Z": 94,
+    "atomo": "[Rn]5f6 7s2",
+    "M3+": "[Rn]5f5",
+    "M4+": "[Rn]5f4",
+    "raio_M3+_pm_NC6_housecroft": 100,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Am",
+    "nome": "Amerício",
+    "Z": 95,
+    "atomo": "[Rn]5f7 7s2",
+    "M3+": "[Rn]5f6",
+    "M4+": "[Rn]5f5",
+    "raio_M3+_pm_NC6_housecroft": 98,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Cm",
+    "nome": "Cúrio",
+    "Z": 96,
+    "atomo": "[Rn]5f7 7s2 6d1",
+    "M3+": "[Rn]5f7",
+    "M4+": "[Rn]5f6",
+    "raio_M3+_pm_NC6_housecroft": 97,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Bk",
+    "nome": "Berquélio",
+    "Z": 97,
+    "atomo": "[Rn]5f9 7s2",
+    "M3+": "[Rn]5f8",
+    "M4+": "[Rn]5f7",
+    "raio_M3+_pm_NC6_housecroft": 96,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Cf",
+    "nome": "Califórnio",
+    "Z": 98,
+    "atomo": "[Rn]5f10 7s2",
+    "M3+": "[Rn]5f9",
+    "M4+": "[Rn]5f8",
+    "raio_M3+_pm_NC6_housecroft": 95,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Es",
+    "nome": "Einstênio",
+    "Z": 99,
+    "atomo": "[Rn]5f11 7s2",
+    "M3+": "[Rn]5f10",
+    "M4+": "[Rn]5f9",
+    "raio_M3+_pm_NC6_housecroft": null,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Fm",
+    "nome": "Férmio",
+    "Z": 100,
+    "atomo": "[Rn]5f12 7s2",
+    "M3+": "[Rn]5f11",
+    "M4+": "[Rn]5f10",
+    "raio_M3+_pm_NC6_housecroft": null,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Md",
+    "nome": "Mendelévio",
+    "Z": 101,
+    "atomo": "[Rn]5f13 7s2",
+    "M3+": "[Rn]5f12",
+    "M4+": "[Rn]5f11",
+    "raio_M3+_pm_NC6_housecroft": null,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "No",
+    "nome": "Nobélio",
+    "Z": 102,
+    "atomo": "[Rn]5f14 7s2",
+    "M3+": "[Rn]5f13",
+    "M4+": "[Rn]5f12",
+    "raio_M3+_pm_NC6_housecroft": null,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Lr",
+    "nome": "Laurêncio",
+    "Z": 103,
+    "atomo": "[Rn]5f14 7s2 6d1",
+    "M3+": "[Rn]5f14",
+    "M4+": "[Rn]5f13",
+    "raio_M3+_pm_NC6_housecroft": null,
+    "revisao": "ia"
+   }
+  ]
+ },
+ "configuracao_lr_divergencia": {
+  "housecroft": "[Rn]5f14 7s2 6d1",
+  "crc": "[Rn]5f14 7s2 7p1",
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), Tab. 24.1, p. 742; CRC Handbook, 'Electron Configuration of Neutral Atoms in the Ground State', p. 1-20 (imagem conferida; referência do CRC: Martin, Musgrove e Kotochigova, NIST, 2002)",
+  "revisao": "ia"
+ },
+ "raios_ln3": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), Tabela 24.1, p. 742 (página impressa = PDF − 37; conferida na imagem do PDF 779) (NC 8, pm); CRC Handbook of Chemistry and Physics, 'Ionic Radii in Crystals' (base: Shannon, Acta Cryst. A32, 751, 1976), p. 12-14 a 12-16 (conferido na imagem) (Å, NC 6 e NC 8; Ho ausente, Yb3+ só NC 8 e 9); Cotton & Wilkinson, 3ª ed., Tabela 27-1, p. 1057 (Å, NC não informado; conferido na imagem do PDF 1081)",
+  "itens": [
+   {
+    "simbolo": "La",
+    "Z": 57,
+    "r_pm_NC8_housecroft": 116,
+    "r_A_NC6_crc": 1.03,
+    "r_A_NC8_crc": 1.16,
+    "r_A_cotton_NC_nao_informado": 1.061,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Ce",
+    "Z": 58,
+    "r_pm_NC8_housecroft": 114,
+    "r_A_NC6_crc": 1.01,
+    "r_A_NC8_crc": 1.14,
+    "r_A_cotton_NC_nao_informado": 1.034,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pr",
+    "Z": 59,
+    "r_pm_NC8_housecroft": 113,
+    "r_A_NC6_crc": 0.99,
+    "r_A_NC8_crc": 1.13,
+    "r_A_cotton_NC_nao_informado": 1.013,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Nd",
+    "Z": 60,
+    "r_pm_NC8_housecroft": 111,
+    "r_A_NC6_crc": 0.98,
+    "r_A_NC8_crc": 1.12,
+    "r_A_cotton_NC_nao_informado": 0.995,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pm",
+    "Z": 61,
+    "r_pm_NC8_housecroft": 109,
+    "r_A_NC6_crc": 0.97,
+    "r_A_NC8_crc": 1.09,
+    "r_A_cotton_NC_nao_informado": 0.979,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Sm",
+    "Z": 62,
+    "r_pm_NC8_housecroft": 108,
+    "r_A_NC6_crc": 0.96,
+    "r_A_NC8_crc": 1.08,
+    "r_A_cotton_NC_nao_informado": 0.964,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Eu",
+    "Z": 63,
+    "r_pm_NC8_housecroft": 107,
+    "r_A_NC6_crc": 0.95,
+    "r_A_NC8_crc": 1.07,
+    "r_A_cotton_NC_nao_informado": 0.95,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Gd",
+    "Z": 64,
+    "r_pm_NC8_housecroft": 105,
+    "r_A_NC6_crc": 0.94,
+    "r_A_NC8_crc": 1.05,
+    "r_A_cotton_NC_nao_informado": 0.938,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Tb",
+    "Z": 65,
+    "r_pm_NC8_housecroft": 104,
+    "r_A_NC6_crc": 0.92,
+    "r_A_NC8_crc": 1.04,
+    "r_A_cotton_NC_nao_informado": 0.923,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Dy",
+    "Z": 66,
+    "r_pm_NC8_housecroft": 103,
+    "r_A_NC6_crc": 0.91,
+    "r_A_NC8_crc": 1.03,
+    "r_A_cotton_NC_nao_informado": 0.908,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Ho",
+    "Z": 67,
+    "r_pm_NC8_housecroft": 102,
+    "r_A_NC6_crc": null,
+    "r_A_NC8_crc": null,
+    "r_A_cotton_NC_nao_informado": 0.894,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Er",
+    "Z": 68,
+    "r_pm_NC8_housecroft": 100,
+    "r_A_NC6_crc": 0.89,
+    "r_A_NC8_crc": 1.0,
+    "r_A_cotton_NC_nao_informado": 0.881,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Tm",
+    "Z": 69,
+    "r_pm_NC8_housecroft": 99,
+    "r_A_NC6_crc": 0.88,
+    "r_A_NC8_crc": 0.99,
+    "r_A_cotton_NC_nao_informado": 0.869,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Yb",
+    "Z": 70,
+    "r_pm_NC8_housecroft": 99,
+    "r_A_NC6_crc": null,
+    "r_A_NC8_crc": 0.99,
+    "r_A_cotton_NC_nao_informado": 0.858,
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Lu",
+    "Z": 71,
+    "r_pm_NC8_housecroft": 98,
+    "r_A_NC6_crc": 0.86,
+    "r_A_NC8_crc": 0.97,
+    "r_A_cotton_NC_nao_informado": 0.848,
+    "revisao": "ia"
+   }
+  ]
+ },
+ "contracao": {
+  "La_menos_Lu_pm_NC8_housecroft": 18,
+  "La_menos_Lu_pm_NC8_crc": 19,
+  "La_menos_Lu_pm_NC6_crc": 17,
+  "La_menos_Lu_A_cotton": 0.213,
+  "nota": "Valores calculados aqui a partir das tabelas acima (116−98; 1,16−0,97; 1,03−0,86; 1,061−0,848). Cotton diz que a contração do Hf4+ em relação ao esperado é 0,21 Å (p. 1058).",
+  "fonte": "Calculado a partir de raios_ln3 (ver fontes ali); texto de Cotton & Wilkinson, 3ª ed., p. 1058",
+  "revisao": "ia"
+ },
+ "zr_hf": {
+  "fonte": "CRC Handbook of Chemistry and Physics, 'Ionic Radii in Crystals' (base: Shannon, Acta Cryst. A32, 751, 1976), p. 12-14 a 12-16 (conferido na imagem); Housecroft, Tab. 22.1, p. 650 (raio metálico NC 12, conferido na imagem do PDF 687)",
+  "itens": [
+   {
+    "simbolo": "Zr",
+    "Z": 40,
+    "r_ion_4+_A_NC6": 0.72,
+    "r_ion_4+_A_NC8": 0.84,
+    "r_metal_pm_NC12": 160
+   },
+   {
+    "simbolo": "Hf",
+    "Z": 72,
+    "r_ion_4+_A_NC6": 0.71,
+    "r_ion_4+_A_NC8": 0.83,
+    "r_metal_pm_NC12": 159
+   }
+  ],
+  "revisao": "ia"
+ },
+ "itrio_referencia": {
+  "simbolo": "Y",
+  "r_ion_3+_A_NC6": 0.9,
+  "r_ion_3+_A_NC8": 1.02,
+  "fonte": "CRC Handbook of Chemistry and Physics, 'Ionic Radii in Crystals' (base: Shannon, Acta Cryst. A32, 751, 1976), p. 12-14 a 12-16 (conferido na imagem) (Y3+: p. 12-15); Cotton diz que o raio do Y3+ cai perto do Tb e do Dy (p. 1057)",
+  "revisao": "ia"
+ },
+ "estados_de_oxidacao": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), p. 741–743 (Tab. 24.1) e p. 749 (texto sobre +4 e +2); Cotton & Wilkinson, 3ª ed., p. 1057–1058",
+  "itens": [
+   {
+    "elemento": "todos (La–Lu)",
+    "estado": "+3",
+    "nota": "o estado característico; os 4f ficam enterrados e a ionização além de M3+ é inviável energeticamente (Housecroft p. 743)",
+    "revisao": "ia"
+   },
+   {
+    "elemento": "Ce",
+    "estado": "+4",
+    "configuracao": "4f0",
+    "nota": "o único +4 estável em solução; E°(Ce4+/Ce3+) = +1,72 V (Housecroft p. 749; CRC dá 1,72)",
+    "revisao": "ia"
+   },
+   {
+    "elemento": "Pr, Tb, Dy",
+    "estado": "+4",
+    "configuracao": "4f1 (Pr), 4f7 (Tb), 4f8 (Dy)",
+    "nota": "listados na Tab. 24.1; Housecroft p. 749 diz que Ce(IV) é o único +4 estável; PrF4 e TbF4 existem (p. 749)",
+    "revisao": "ia"
+   },
+   {
+    "elemento": "Eu",
+    "estado": "+2",
+    "configuracao": "4f7",
+    "nota": "E°(Eu3+/Eu2+) = −0,35 V (Housecroft p. 749) ou −0,36 V (CRC); Eu(II) incolor usável sem ar",
+    "revisao": "ia"
+   },
+   {
+    "elemento": "Yb",
+    "estado": "+2",
+    "configuracao": "4f14",
+    "nota": "E° estimado −1,1 V (Housecroft p. 749); CRC −1,05 V; azul em NH3 líquido junto com Eu (p. 749)",
+    "revisao": "ia"
+   },
+   {
+    "elemento": "Sm",
+    "estado": "+2",
+    "configuracao": "4f6",
+    "nota": "E° estimado −1,5 V (Housecroft p. 749); CRC −1,55 V; oxida até pela água",
+    "revisao": "ia"
+   },
+   {
+    "elemento": "Tm",
+    "estado": "+2",
+    "configuracao": "4f13",
+    "nota": "só organometálico/ sais especiais; Tm(II) organometálico relatado em 2002 (Housecroft p. 754). Cotton lista M2+ para Tm (p. 1058)",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "potenciais": {
+  "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series', Tabela 1, PDF 1218–1222 (conferido na imagem); página impressa [PENDENTE_FONTE] (a imagem traz só '© 2000 by CRC PRESS LLC')",
+  "unidade": "V vs EPH, 298,15 K",
+  "ln3_ln": {
+   "La": -2.379,
+   "Ce": -2.336,
+   "Pr": -2.353,
+   "Nd": -2.323,
+   "Pm": -2.3,
+   "Sm": -2.304,
+   "Eu": -1.991,
+   "Gd": -2.279,
+   "Tb": -2.28,
+   "Dy": -2.295,
+   "Ho": -2.33,
+   "Er": -2.331,
+   "Tm": -2.319,
+   "Yb": -2.19,
+   "Lu": -2.28
+  },
+  "outros_pares": {
+   "Ce4+/Ce3+": 1.72,
+   "Eu3+/Eu2+": -0.36,
+   "Sm3+/Sm2+": -1.55,
+   "Yb3+/Yb2+": -1.05,
+   "Tm3+/Tm2+": -2.2,
+   "Pr4+/Pr3+": 3.2,
+   "Tb4+/Tb3+": 3.1,
+   "Nd3+/Nd2+": -2.7,
+   "Dy3+/Dy2+": -2.6
+  },
+  "actinideos": {
+   "Th4+/Th": -1.899,
+   "U3+/U": -1.798,
+   "U4+/U3+": -0.607,
+   "Np3+/Np": -1.856,
+   "Np4+/Np3+": 0.147,
+   "Pu3+/Pu": -2.031,
+   "Pu4+/Pu3+": 1.006,
+   "Cm3+/Cm": -2.04,
+   "Cf3+/Cf": -1.94,
+   "Lr3+/Lr": -1.96
+  },
+  "nota": "Housecroft p. 749 diz que Ln3+/Ln fica entre −2,0 e −2,4 V (conferido na tabela do CRC: todos caem aí; Eu, −1,99, no limite). Os valores das terras raras com 2 casas (Pm, Tb, Ho, Lu, Tm2+) têm menor confiabilidade segundo o próprio CRC (texto introdutório da seção).",
+  "revisao": "ia"
+ },
+ "actinideos_estados_de_oxidacao": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), Tabela 24.2, p. 743 (conferida na imagem; vermelho = mais estáveis)",
+  "itens": {
+   "Ac": {
+    "estados": [
+     3
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "Th": {
+    "estados": [
+     4
+    ],
+    "mais_estaveis": [
+     4
+    ]
+   },
+   "Pa": {
+    "estados": [
+     4,
+     5
+    ],
+    "mais_estaveis": []
+   },
+   "U": {
+    "estados": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "mais_estaveis": [
+     4,
+     6
+    ]
+   },
+   "Np": {
+    "estados": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "mais_estaveis": [
+     5
+    ]
+   },
+   "Pu": {
+    "estados": [
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "mais_estaveis": [
+     4
+    ]
+   },
+   "Am": {
+    "estados": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "Cm": {
+    "estados": [
+     3,
+     4
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "Bk": {
+    "estados": [
+     3,
+     4
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "Cf": {
+    "estados": [
+     2,
+     3,
+     4
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "Es": {
+    "estados": [
+     2,
+     3
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "Fm": {
+    "estados": [
+     2,
+     3
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "Md": {
+    "estados": [
+     2,
+     3
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   },
+   "No": {
+    "estados": [
+     2,
+     3
+    ],
+    "mais_estaveis": [
+     2
+    ]
+   },
+   "Lr": {
+    "estados": [
+     3
+    ],
+    "mais_estaveis": [
+     3
+    ]
+   }
+  },
+  "nota": "Na tabela impressa nenhum estado de Pa está em vermelho (provável omissão da edição; Cotton, Tab. 28-3, também traz Pa em +4 e +5). Housecroft p. 743: de Cm a Lr os actinídeos lembram os lantanídeos (estado +3).",
+  "revisao": "ia"
+ },
+ "magnetismo_ln3": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), Tabela 24.3, p. 745 (conferida na imagem do PDF 782); equação 20.15 (g_J de Landé e μ_eff = g_J √(J(J+1))), p. 582; exemplos resolvidos 24.1 e 24.2, p. 745–746. Campos 'calculado' = obtidos aqui com a fórmula do livro (g_J não é impresso na tabela). Spin-only: Miessler, 5ª ed., p. 352 (μ_S = g√(S(S+1)), g≈2): aqui √(n(n+2)).",
+  "itens": [
+   {
+    "simbolo": "La",
+    "configuracao": "4f0",
+    "n_eletrons_f": 0,
+    "termo_fundamental": "1S0",
+    "S": "0",
+    "L": 0,
+    "J": "0",
+    "g_J_landé_calculado": null,
+    "mu_landé_calculado_aqui": 0.0,
+    "mu_calculado_no_livro_muB": 0.0,
+    "mu_observado_298K_muB_faixa": "0",
+    "n_desemparelhados": 0,
+    "mu_spin_only_calculado_aqui": 0.0,
+    "cor_aquo_original": "Colourless",
+    "cor_aquo_pt": "incolor",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Ce",
+    "configuracao": "4f1",
+    "n_eletrons_f": 1,
+    "termo_fundamental": "2F5/2",
+    "S": "1/2",
+    "L": 3,
+    "J": "5/2",
+    "g_J_landé_calculado": 0.8571,
+    "mu_landé_calculado_aqui": 2.54,
+    "mu_calculado_no_livro_muB": 2.54,
+    "mu_observado_298K_muB_faixa": "2.3–2.5",
+    "n_desemparelhados": 1,
+    "mu_spin_only_calculado_aqui": 1.73,
+    "cor_aquo_original": "Colourless",
+    "cor_aquo_pt": "incolor",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pr",
+    "configuracao": "4f2",
+    "n_eletrons_f": 2,
+    "termo_fundamental": "3H4",
+    "S": "1",
+    "L": 5,
+    "J": "4",
+    "g_J_landé_calculado": 0.8,
+    "mu_landé_calculado_aqui": 3.58,
+    "mu_calculado_no_livro_muB": 3.58,
+    "mu_observado_298K_muB_faixa": "3.4–3.6",
+    "n_desemparelhados": 2,
+    "mu_spin_only_calculado_aqui": 2.83,
+    "cor_aquo_original": "Green",
+    "cor_aquo_pt": "verde",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Nd",
+    "configuracao": "4f3",
+    "n_eletrons_f": 3,
+    "termo_fundamental": "4I9/2",
+    "S": "3/2",
+    "L": 6,
+    "J": "9/2",
+    "g_J_landé_calculado": 0.7273,
+    "mu_landé_calculado_aqui": 3.62,
+    "mu_calculado_no_livro_muB": 3.62,
+    "mu_observado_298K_muB_faixa": "3.5–3.6",
+    "n_desemparelhados": 3,
+    "mu_spin_only_calculado_aqui": 3.87,
+    "cor_aquo_original": "Lilac",
+    "cor_aquo_pt": "lilás",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Pm",
+    "configuracao": "4f4",
+    "n_eletrons_f": 4,
+    "termo_fundamental": "5I4",
+    "S": "2",
+    "L": 6,
+    "J": "4",
+    "g_J_landé_calculado": 0.6,
+    "mu_landé_calculado_aqui": 2.68,
+    "mu_calculado_no_livro_muB": 2.68,
+    "mu_observado_298K_muB_faixa": "2.7",
+    "n_desemparelhados": 4,
+    "mu_spin_only_calculado_aqui": 4.9,
+    "cor_aquo_original": "Pink",
+    "cor_aquo_pt": "rosa",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Sm",
+    "configuracao": "4f5",
+    "n_eletrons_f": 5,
+    "termo_fundamental": "6H5/2",
+    "S": "5/2",
+    "L": 5,
+    "J": "5/2",
+    "g_J_landé_calculado": 0.2857,
+    "mu_landé_calculado_aqui": 0.85,
+    "mu_calculado_no_livro_muB": 0.84,
+    "mu_observado_298K_muB_faixa": "1.5–1.6",
+    "n_desemparelhados": 5,
+    "mu_spin_only_calculado_aqui": 5.92,
+    "cor_aquo_original": "Yellow",
+    "cor_aquo_pt": "amarelo",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Eu",
+    "configuracao": "4f6",
+    "n_eletrons_f": 6,
+    "termo_fundamental": "7F0",
+    "S": "3",
+    "L": 3,
+    "J": "0",
+    "g_J_landé_calculado": null,
+    "mu_landé_calculado_aqui": 0.0,
+    "mu_calculado_no_livro_muB": 0.0,
+    "mu_observado_298K_muB_faixa": "3.4–3.6",
+    "n_desemparelhados": 6,
+    "mu_spin_only_calculado_aqui": 6.93,
+    "cor_aquo_original": "Pale pink",
+    "cor_aquo_pt": "rosa-pálido",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Gd",
+    "configuracao": "4f7",
+    "n_eletrons_f": 7,
+    "termo_fundamental": "8S7/2",
+    "S": "7/2",
+    "L": 0,
+    "J": "7/2",
+    "g_J_landé_calculado": 2.0,
+    "mu_landé_calculado_aqui": 7.94,
+    "mu_calculado_no_livro_muB": 7.94,
+    "mu_observado_298K_muB_faixa": "7.8–8.0",
+    "n_desemparelhados": 7,
+    "mu_spin_only_calculado_aqui": 7.94,
+    "cor_aquo_original": "Colourless",
+    "cor_aquo_pt": "incolor",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Tb",
+    "configuracao": "4f8",
+    "n_eletrons_f": 8,
+    "termo_fundamental": "7F6",
+    "S": "3",
+    "L": 3,
+    "J": "6",
+    "g_J_landé_calculado": 1.5,
+    "mu_landé_calculado_aqui": 9.72,
+    "mu_calculado_no_livro_muB": 9.72,
+    "mu_observado_298K_muB_faixa": "9.4–9.6",
+    "n_desemparelhados": 6,
+    "mu_spin_only_calculado_aqui": 6.93,
+    "cor_aquo_original": "Pale pink",
+    "cor_aquo_pt": "rosa-pálido",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Dy",
+    "configuracao": "4f9",
+    "n_eletrons_f": 9,
+    "termo_fundamental": "6H15/2",
+    "S": "5/2",
+    "L": 5,
+    "J": "15/2",
+    "g_J_landé_calculado": 1.3333,
+    "mu_landé_calculado_aqui": 10.65,
+    "mu_calculado_no_livro_muB": 10.63,
+    "mu_observado_298K_muB_faixa": "10.4–10.5",
+    "n_desemparelhados": 5,
+    "mu_spin_only_calculado_aqui": 5.92,
+    "cor_aquo_original": "Yellow",
+    "cor_aquo_pt": "amarelo",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Ho",
+    "configuracao": "4f10",
+    "n_eletrons_f": 10,
+    "termo_fundamental": "5I8",
+    "S": "2",
+    "L": 6,
+    "J": "8",
+    "g_J_landé_calculado": 1.25,
+    "mu_landé_calculado_aqui": 10.61,
+    "mu_calculado_no_livro_muB": 10.6,
+    "mu_observado_298K_muB_faixa": "10.3–10.5",
+    "n_desemparelhados": 4,
+    "mu_spin_only_calculado_aqui": 4.9,
+    "cor_aquo_original": "Yellow",
+    "cor_aquo_pt": "amarelo",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Er",
+    "configuracao": "4f11",
+    "n_eletrons_f": 11,
+    "termo_fundamental": "4I15/2",
+    "S": "3/2",
+    "L": 6,
+    "J": "15/2",
+    "g_J_landé_calculado": 1.2,
+    "mu_landé_calculado_aqui": 9.58,
+    "mu_calculado_no_livro_muB": 9.58,
+    "mu_observado_298K_muB_faixa": "9.4–9.6",
+    "n_desemparelhados": 3,
+    "mu_spin_only_calculado_aqui": 3.87,
+    "cor_aquo_original": "Rose pink",
+    "cor_aquo_pt": "rosa-avermelhado",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Tm",
+    "configuracao": "4f12",
+    "n_eletrons_f": 12,
+    "termo_fundamental": "3H6",
+    "S": "1",
+    "L": 5,
+    "J": "6",
+    "g_J_landé_calculado": 1.1667,
+    "mu_landé_calculado_aqui": 7.56,
+    "mu_calculado_no_livro_muB": 7.56,
+    "mu_observado_298K_muB_faixa": "7.1–7.4",
+    "n_desemparelhados": 2,
+    "mu_spin_only_calculado_aqui": 2.83,
+    "cor_aquo_original": "Pale green",
+    "cor_aquo_pt": "verde-pálido",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Yb",
+    "configuracao": "4f13",
+    "n_eletrons_f": 13,
+    "termo_fundamental": "2F7/2",
+    "S": "1/2",
+    "L": 3,
+    "J": "7/2",
+    "g_J_landé_calculado": 1.1429,
+    "mu_landé_calculado_aqui": 4.54,
+    "mu_calculado_no_livro_muB": 4.54,
+    "mu_observado_298K_muB_faixa": "4.4–4.9",
+    "n_desemparelhados": 1,
+    "mu_spin_only_calculado_aqui": 1.73,
+    "cor_aquo_original": "Colourless",
+    "cor_aquo_pt": "incolor",
+    "revisao": "ia"
+   },
+   {
+    "simbolo": "Lu",
+    "configuracao": "4f14",
+    "n_eletrons_f": 14,
+    "termo_fundamental": "1S0",
+    "S": "0",
+    "L": 0,
+    "J": "0",
+    "g_J_landé_calculado": null,
+    "mu_landé_calculado_aqui": 0.0,
+    "mu_calculado_no_livro_muB": 0.0,
+    "mu_observado_298K_muB_faixa": "0",
+    "n_desemparelhados": 0,
+    "mu_spin_only_calculado_aqui": 0.0,
+    "cor_aquo_original": "Colourless",
+    "cor_aquo_pt": "incolor",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "obs_magnetismo": {
+  "eu3": "Eu3+: 7F0 (J=0) dá μ calculado 0, mas o observado é 3,4–3,6 μB porque 7F1 e 7F2 ficam populados (λ ≈ 300 cm-1, perto de kT ≈ 200 cm-1; Housecroft p. 745). Sm3+ também (Cotton p. 1060, Fig. 27-1b).",
+  "fonte": "Housecroft p. 745; Cotton & Wilkinson 3ª ed., p. 1060",
+  "revisao": "ia"
+ },
+ "coordenacao": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), p. 743 e 749–750; Cotton & Wilkinson 3ª ed., p. 1062–1063; Miessler 5ª ed., p. 339",
+  "itens": [
+   {
+    "afirmacao": "NC > 6 é comum; Ln3+ aquoso típico é 9, prisma trigonal tricapeado ([Pr(H2O)9]3+ e [Ho(H2O)9]3+ em sais cristalinos)",
+    "fonte": "Housecroft p. 750",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Em solução: La3+–Nd3+ tendem a NC 9; Gd3+–Lu3+ a NC 8 (indícios de propriedades físicas; o próprio livro ressalva)",
+    "fonte": "Cotton p. 1063",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "LaF3: La3+ com NC 11; LnCl3 de La a Gd: NC 9 (tipo UCl3); de Tb a Lu: AlCl3, octaédrico (NC 6)",
+    "fonte": "Housecroft p. 749; Cotton p. 1062–1063",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Faixa de NC citada: de 12 ([La(NO3)6]3-) a 3 ([Nd{N(SiMe3)2}3]); NC 6 em [Ln(β-cetonato)3]",
+    "fonte": "Housecroft p. 750–751",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Ln3+ é duro: prefere F− e doadores O (EDTA, β-dicetonatos, [Yb(OH)6]3-)",
+    "fonte": "Housecroft p. 750",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "A geometria é governada por fatores estéricos; a configuração 4fn não controla o NC e a estabilização pelo campo cristalino é de pouca importância (desdobramento pequeno; o OCR do texto perdeu o símbolo do valor, não usar o número)",
+    "fonte": "Housecroft p. 743 e 750",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Complexos de Eu muito luminescentes com NC 9 (prisma trigonal tricapeado distorcido) são alvo de pesquisa; [La(NH3)9]3+ é antiprisma quadrado encapuzado",
+    "fonte": "Miessler p. 339 (Fig. 9.35, p. 339–340)",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "luminescencia": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), p. 745–746; Cotton & Wilkinson 3ª ed., p. 1060–1061",
+  "itens": [
+   {
+    "afirmacao": "Bandas f–f dos Ln3+ são estreitas e quase não mudam com o ligante (4f blindados); intensidade baixa (transições proibidas por Laporte). Bandas 4f–5d são largas e sensíveis ao ligante",
+    "fonte": "Housecroft p. 745; Cotton p. 1060–1061",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Emissão importante comercialmente: Eu3+ (vermelho) e Tb3+ (verde); não há transição f–f para f0, f7 (proibida por spin) e f14",
+    "fonte": "Housecroft p. 746",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Efeito antena (ligante absorve, transfere energia ao Ln3+, emissão em linha fina)",
+    "fonte": "[PENDENTE_FONTE]: nenhum livro N3 do acervo traz o termo; sugestão de fonte: Weissman, J. Chem. Phys. 10, 214 (1942) e Bünzli e Piguet, Chem. Soc. Rev. 34, 1048 (2005) (a conferir; não estão no acervo)",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "separacao": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), p. 747–748 (Fig. 24.2, p. 748); Cotton & Wilkinson 3ª ed., p. 1064",
+  "itens": [
+   {
+    "afirmacao": "Resina trocadora de cátions: coeficiente de distribuição grande e quase constante para todos os Ln3+; a separação vem da eluição com agente complexante",
+    "fonte": "Housecroft p. 747",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Constante de formação de [Ln(EDTA)]−: de 10^15,3 (La3+) a 10^19,2 (Lu3+); o menor íon forma o complexo mais forte; Lu eluído primeiro, depois Yb (pH 8, NH3); colunas longas dão 99,9% de pureza",
+    "fonte": "Housecroft p. 747 (conferido na imagem do PDF 784)",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Ordem de eluição Lu → La (a ligação à resina depende do raio hidratado e o menor íon forma os complexos mais fortes); α-hidroxiisobutirato (pH 3,35) é um dos melhores ligantes; Ce e Eu removidos antes (Ce4+, Eu2+)",
+    "fonte": "Cotton p. 1064",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Minérios: monazita (fosfato misto, com Th) e bastnasita (fluoreto-carbonato; lantanídeos leves)",
+    "fonte": "Housecroft p. 747",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "actinideos_texto": {
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), p. 742–743, 746, 748, 755 (Tab. 24.4); Cotton & Wilkinson 3ª ed., p. 1080–1081",
+  "itens": [
+   {
+    "afirmacao": "Os 5f se estendem mais no espaço que os 4f (evidência: estrutura hiperfina no EPR de UF3 em CaF2, ausente em NdF3); por isso há participação covalente e vários estados de oxidação nos primeiros actinídeos",
+    "fonte": "Housecroft p. 743; Cotton p. 1080",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Os níveis 5f, 6d, 7s, 7p têm energias próximas (U–Am); lantanídeos são quase só iônicos",
+    "fonte": "Cotton p. 1080–1081",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Há uma 'contração actinídica' análoga à lantanídica",
+    "fonte": "Cotton p. 1081 (28-3)",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Todos os actinídeos são radioativos; só Th e U ocorrem naturalmente (meias-vidas longas: 232Th 1,4×10^10 anos; 238U 4,5×10^9 anos); transurânicos têm Z > 92",
+    "fonte": "Housecroft p. 741–742 e Tab. 24.4, p. 755",
+    "revisao": "ia"
+   },
+   {
+    "afirmacao": "Espectros 5f–5f: bandas fracas, mas mais largas e mais sensíveis ao ligante que 4f–4f; acoplamento spin-órbita cerca de 2× maior que nos lantanídeos; Russell–Saunders começa a falhar",
+    "fonte": "Housecroft p. 746",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "radiais_qualitativo": {
+  "declaracao": "Funções radiais 4f × 5s5p: SÓ QUALITATIVAS. Nenhum livro do acervo traz tabela de ⟨r⟩ para 4f, 5s e 5p de Ce3+ ou Gd3+. O acervo apoia a afirmação em palavras: 4f 'enterrados' sob 5s2 5p6 (Cotton p. 1059; Housecroft p. 743). O 4f não tem nó radial; o 5f tem um (Housecroft p. 743).",
+  "fonte": "Cotton & Wilkinson 3ª ed., p. 1059; Housecroft p. 743; Miessler 5ª ed., Fig. 2.7 (funções radiais hidrogenoides de n = 1 a 3, p. 22; só como ilustração do conceito de nós)",
+  "revisao": "ia"
+ }
+}

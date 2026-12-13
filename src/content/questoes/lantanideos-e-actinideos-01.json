@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Ordene quatro íons Ln$^{3+}$, todos com número de coordenação 8, do maior ao menor raio iônico. Arraste cada íon para a sua posição.",
+  "itens": [
+    {
+      "id": "er",
+      "texto": "\\ce{Er^3+}"
+    },
+    {
+      "id": "pr",
+      "texto": "\\ce{Pr^3+}"
+    },
+    {
+      "id": "tb",
+      "texto": "\\ce{Tb^3+}"
+    },
+    {
+      "id": "sm",
+      "texto": "\\ce{Sm^3+}"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "1",
+      "texto": "1º (maior raio)"
+    },
+    {
+      "id": "2",
+      "texto": "2º"
+    },
+    {
+      "id": "3",
+      "texto": "3º"
+    },
+    {
+      "id": "4",
+      "texto": "4º (menor raio)"
+    }
+  ],
+  "resposta": {
+    "pr": "1",
+    "sm": "2",
+    "tb": "3",
+    "er": "4"
+  },
+  "dicas": [
+    "Os quatro íons estão na série La–Lu. O raio muda de modo contínuo ao longo dela: em que sentido?",
+    "A cada elemento entram um próton e um elétron 4f, que protege mal. Quem tem maior número atômico encolhe mais.",
+    "Ordene pelo número atômico: Pr (Z = 59), Sm (62), Tb (65), Er (68). O de menor Z é o maior."
+  ],
+  "resolucao": "A contração lantanídica faz o raio cair de La a Lu. Com NC 8 (Housecroft, Tab. 24.1), Pr$^{3+}$ tem 113 pm, Sm$^{3+}$ 108 pm, Tb$^{3+}$ 104 pm e Er$^{3+}$ 100 pm, nessa ordem. A diferença entre dois vizinhos é de 0 a 2 pm (Tm e Yb têm o mesmo raio, 99 pm); entre Pr e Sm são 5 pm; a série toda cai 18 pm (116 pm do La a 98 pm do Lu). Valores conferidos com raio() de src/lib/lantanideos.ts.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, Tab. 24.1, p. 742 e texto da p. 743",
+    "dados": "raios de Ln3+ em NC 8 de src/data/lantanideos.json (raios_ln3), lidos por raio() de src/lib/lantanideos.ts: Pr 113, Sm 108, Tb 104, Er 100 pm"
+  },
+  "modulo": "lantanideos-e-actinideos",
+  "revisao": "ia"
+}

@@ -1,0 +1,49 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Os estados de oxidação incomuns dos lantanídeos aparecem perto de $4f^0$, $4f^7$ e $4f^{14}$. Complete a configuração de cada íon.",
+  "lacunas": [
+    {
+      "rotulo": "Ce⁴⁺ (o único +4 estável em solução)",
+      "opcoes": [
+        "4f⁰",
+        "4f¹",
+        "4f⁷",
+        "4f¹⁴"
+      ],
+      "correta": "4f⁰"
+    },
+    {
+      "rotulo": "Eu²⁺ (E° Eu³⁺/Eu²⁺ ≈ −0,36 V)",
+      "opcoes": [
+        "4f⁰",
+        "4f⁶",
+        "4f⁷",
+        "4f¹⁴"
+      ],
+      "correta": "4f⁷"
+    },
+    {
+      "rotulo": "Yb²⁺ (E° Yb³⁺/Yb²⁺ ≈ −1,05 V)",
+      "opcoes": [
+        "4f⁷",
+        "4f¹³",
+        "4f¹⁴",
+        "4f¹²"
+      ],
+      "correta": "4f¹⁴"
+    }
+  ],
+  "dicas": [
+    "Parta do átomo: o Ce tem 4f¹ 5d¹ 6s²; o Eu, 4f⁷ 6s²; o Yb, 4f¹⁴ 6s². Retire os elétrons na ordem 6s, 5d, 4f.",
+    "Ce⁴⁺ perde quatro elétrons: dois 6s, um 5d e o 4f¹. Quantos 4f sobram?",
+    "Em Eu²⁺ e Yb²⁺ saem só os dois 6s. Os 4f ficam como estavam no átomo."
+  ],
+  "resolucao": "Ce⁴⁺ perde o único 4f e fica 4f⁰ (subcamada vazia). Eu²⁺ perde só os dois 6s e fica 4f⁷ (meio cheia), e Yb²⁺ fica 4f¹⁴ (cheia). Estas três configurações são as que aparecem como estados de oxidação incomuns, mas Cotton e Wilkinson avisam que a estabilidade especial dessas subcamadas não explica tudo. Configurações lidas de LANTANIDEOS em src/lib/lantanideos.ts.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, Tab. 24.1, p. 742 e texto da p. 749; Cotton e Wilkinson, 3ª ed., p. 1057–1058; CRC Handbook, série eletroquímica",
+    "dados": "LANTANIDEOS de src/lib/lantanideos.ts: Ce M4+ 4f0, Eu M2+ 4f7, Yb M2+ 4f14; potenciais do CRC (Eu3+/Eu2+ −0,36 V; Yb3+/Yb2+ −1,05 V)"
+  },
+  "modulo": "lantanideos-e-actinideos",
+  "revisao": "ia"
+}

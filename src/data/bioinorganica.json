@@ -1,0 +1,102 @@
+{
+ "_leia": "Dados do módulo 16 (Bioinorgânica, opcional). Versão enxuta: só o que as fontes do acervo sustentam. Fontes: Housecroft & Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005 (impressa = PDF − 37); Cotton & Wilkinson, Advanced Inorganic Chemistry, 3ª ed., 1972 (impressa = PDF − 24; OCR, números conferidos NA IMAGEM); Miessler 5ª ed. pt-BR (impressa = PDF − 15). Tab. 28.1 do Housecroft (p. 831) conferida NA IMAGEM. Mapa: docs/fontes/bioinorganica.md.",
+ "hill": {
+  "descricao": "Equação de Hill para a saturação f de hemoglobina: f = K·P^n / (1 + K·P^n). Para a mioglobina n = 1 (hipérbole f = K·P/(1 + K·P)).",
+  "mioglobina": {"n": 1, "fonte": "Cotton & Wilkinson 3ª ed., p. 870 (equação da curva hiperbólica 'Mb', conferida na imagem)", "revisao": "ia"},
+  "hemoglobina": {"n": 2.8, "nota": "O livro dá n ≈ 2,8 e diz que o valor exato depende do pH.", "fonte": "Cotton & Wilkinson 3ª ed., p. 870–871 (conferido na imagem)", "revisao": "ia"},
+  "p50_mioglobina_mmHg": "[PENDENTE_FONTE]",
+  "p50_hemoglobina_mmHg": "[PENDENTE_FONTE]",
+  "nota_p50": "Nenhum livro do acervo dá P50 numérico. A Fig. 25-E-2 do Cotton (p. 870) só traz curvas qualitativas (eixo 0–140 mm de O2; Hb a pH 7,6 e 6,8); ler P50 do desenho seria inventar precisão. A cena usa as curvas só de forma qualitativa, ou espera um número com página.",
+  "fonte": "ver itens"
+ },
+ "cooperatividade": {
+  "afinidade_4o_sitio_sobre_1o": 300,
+  "unidade": "razão (vezes)",
+  "nota": "Housecroft: a afinidade do quarto sítio por O2 é cerca de 300 vezes a do primeiro.",
+  "fonte": "Housecroft 2ª ed., p. 837 (texto)",
+  "revisao": "ia"
+ },
+ "ferro_heme": {
+  "desoxi": {
+   "estado": "Fe(II) de spin alto, pentacoordenado (pirâmide de base quadrada: 4 N do porfirínico + His proximal)",
+   "configuracao_eg": "dois elétrons em eg",
+   "fora_do_plano_pm": 40,
+   "fora_do_plano_cotton_angstrom": "0,7 a 0,8 (= 70 a 80 pm)",
+   "distancia_Fe_N_angstrom": 2.2,
+   "fonte": "Housecroft 2ª ed., p. 837 (40 pm); Cotton & Wilkinson 3ª ed., p. 871 (0,7–0,8 Å; Fe–N ≈ 2,2 Å; conferido na imagem)",
+   "revisao": "ia"
+  },
+  "oxi": {
+   "estado_cotton": "Fe de spin baixo, eg vazios, raio menor, o Fe cabe no plano do porfirínico; o Cotton não atribui estado de oxidação nem diz octaédrico para a forma oxi",
+   "estado_housecroft": "descrito como Fe(III) de spin baixo (d5) + [O2]⁻, com acoplamento antiferromagnético (forma oxi diamagnética)",
+   "deslocamento_ao_oxigenar_angstrom": 0.75,
+   "fonte": "Cotton & Wilkinson 3ª ed., p. 871 (0,75 Å; conferido na imagem); Housecroft 2ª ed., p. 837 e 839",
+   "revisao": "ia"
+  },
+  "divergencia": "Os dois livros dão a mesma geometria (Fe sai do plano em spin alto e entra no plano em spin baixo), mas divergem no rótulo da forma oxi: o Cotton (1972) não atribui estado de oxidação (diz que a estrutura do grupo Fe–O₂ é desconhecida); o Housecroft adota o modelo Fe(III) de spin baixo + superóxido. Raio iônico numérico do Fe²⁺ de spin alto × baixo NÃO está nestas páginas: não entra.",
+  "nu_OO_cm1": {"O2": 1560, "superoxo_O2-": 1140, "peroxo_O2_2-": 800, "oxihemoglobina": 1107, "oximioglobina": 1103, "fonte": "Housecroft 2ª ed., p. 838–839", "revisao": "ia"},
+  "fonte": "ver itens"
+ },
+ "proteinas": {
+  "mioglobina": {"massa_molecular": 17000, "residuos": 153, "subunidades": 1, "fonte": "Housecroft 2ª ed., p. 837", "revisao": "ia"},
+  "hemoglobina": {"massa_molecular": 64500, "subunidades": 4, "fonte": "Housecroft 2ª ed., p. 837; Cotton & Wilkinson 3ª ed., p. 869–870", "revisao": "ia"}
+ },
+ "anidrase_carbonica": {
+  "reacao": "H2O + CO2 ⇌ [HCO3]⁻ + H⁺",
+  "k_sem_enzima_s1": 0.037,
+  "aceleracao": 1e7,
+  "residuos": 260,
+  "zn_ligado_por": "três His + OH⁻ (tetraédrico); o OH⁻ faz ligação de hidrogênio com Glu e Thr vizinhos",
+  "profundidade_bolsao_pm": 1500,
+  "fonte": "Housecroft 2ª ed., p. 854 (texto e Fig. 28.22, ciclo catalítico)",
+  "revisao": "ia"
+ },
+ "metais_essenciais": {
+  "descricao": "Metais-traço em um humano médio de 70 kg: massa e funções biológicas (Tab. 28.1).",
+  "unidade_massa": "mg",
+  "fonte": "Housecroft 2ª ed., p. 831, Tab. 28.1 (conferida NA IMAGEM)",
+  "revisao": "ia",
+  "itens": [
+   {"metal": "V",  "massa_mg": 0.11, "funcoes": "Enzimas (nitrogenases, haloperoxidases)"},
+   {"metal": "Cr", "massa_mg": 14,   "funcoes": "Alegado (não provado) como essencial no metabolismo da glicose em mamíferos superiores"},
+   {"metal": "Mn", "massa_mg": 12,   "funcoes": "Enzimas (fosfatase, superóxido dismutase mitocondrial, glicosil-transferase); atividade fotorredox no Fotossistema II"},
+   {"metal": "Fe", "massa_mg": 4200, "funcoes": "Transferência de elétrons (proteínas Fe–S, citocromos); transporte e armazenamento de O2 (hemoglobina, mioglobina, hemeritrina); armazenamento (ferritina, transferrina); transporte (sideróforos); enzimas (nitrogenases, hidrogenases, oxidases, redutases)"},
+   {"metal": "Co", "massa_mg": 3,    "funcoes": "Coenzima da vitamina B12"},
+   {"metal": "Ni", "massa_mg": 15,   "funcoes": "Enzimas (urease, algumas hidrogenases)"},
+   {"metal": "Cu", "massa_mg": 72,   "funcoes": "Transferência de elétrons (proteínas azuis de cobre); transporte e armazenamento de O2 (hemocianina); transporte de Cu (ceruloplasmina)"},
+   {"metal": "Zn", "massa_mg": 2300, "funcoes": "Ácido de Lewis (hidrólise: carboxipeptidase, anidrase carbônica, álcool-desidrogenase); papéis estruturais"},
+   {"metal": "Mo", "massa_mg": 5,    "funcoes": "Enzimas (nitrogenases, redutases, hidroxilases)"}
+  ],
+  "elementos_a_granel": {
+   "lista": "C, H, N, O (os mais abundantes), Na, K, Mg, Ca, P, S, Cl",
+   "funcoes": "Na, K, Cl: controle osmótico e ação nervosa; Mg2+: clorofila e enzimas de hidrólise de fosfato; Ca2+: estrutura (ossos, dentes, conchas) e gatilho (músculos)",
+   "fonte": "Housecroft 2ª ed., p. 830",
+   "revisao": "ia"
+  }
+ },
+ "ferro_no_corpo": {
+  "total_g": "4 a 5",
+  "como_hemoglobina_g": 2.5,
+  "nota": "Divergência de ordem de grandeza com a Tab. 28.1 do Housecroft (Fe = 4200 mg = 4,2 g): coerente, 4,2 g está dentro de 4–5 g.",
+  "fonte": "Grotto, Rev. Bras. Hematol. Hemoter. 2008;30(5):390–397, p. 390 (revisão por pares, artigo do acervo)",
+  "revisao": "ia"
+ },
+ "cisplatina": {
+  "formula": "cis-[PtCl2(NH3)2]",
+  "geometria": "quadrado planar, Pt(II)",
+  "mecanismo": "coordena-se, pelos N-doadores, a bases guanina do DNA; a cisplatina forma ligações cruzadas intrafita G–G",
+  "usos": "câncer de bexiga, colo do útero, testículo e ovário; efeitos colaterais: náusea e dano renal",
+  "historia": "atividade antitumoral conhecida desde a década de 1960 (Rosenberg, final dos anos 1960)",
+  "fonte": "Housecroft 2ª ed., p. 689 (Box 22.10); Miessler 5ª ed. pt-BR, p. 6 e 8 (Fig. 1.11)",
+  "revisao": "ia",
+  "transplatina": "[PENDENTE_FONTE]",
+  "nota_transplatina": "Nenhuma das três páginas lidas diz que a trans é inativa. A questão 'cisplatina × transplatina' precisa de fonte própria (ou do módulo 13, efeito trans) antes de entrar."
+ },
+ "pdb": {
+  "codigos": [],
+  "status": "[PENDENTE_FONTE]",
+  "nota": "Housecroft (cap. 28) diz que as figuras usam coordenadas do PDB, mas a legenda da Fig. 28.7 não traz código; Cotton e Miessler também não. Nenhum código foi citado pelo acervo, então nenhum entra. Sem 3D de PDB: sítio heme em SVG.",
+  "fonte": "Housecroft 2ª ed., p. 830 (nota) e 838 (Fig. 28.7)",
+  "revisao": "ia"
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Complete o esquema do ferro do heme ao ligar O₂, na descrição do Housecroft.",
+  "lacunas": [
+    {
+      "rotulo": "Spin do Fe no heme sem O₂ (desoxi)",
+      "opcoes": [
+        "spin alto",
+        "spin baixo"
+      ],
+      "correta": "spin alto"
+    },
+    {
+      "rotulo": "Posição do Fe em relação ao plano dos 4 N (desoxi)",
+      "opcoes": [
+        "fora do plano",
+        "no plano"
+      ],
+      "correta": "fora do plano"
+    },
+    {
+      "rotulo": "Spin do Fe depois de ligar O₂ (oxi)",
+      "opcoes": [
+        "spin alto",
+        "spin baixo"
+      ],
+      "correta": "spin baixo"
+    },
+    {
+      "rotulo": "Posição do Fe depois de ligar O₂",
+      "opcoes": [
+        "fora do plano",
+        "no plano"
+      ],
+      "correta": "no plano"
+    }
+  ],
+  "dicas": [
+    "Spin alto tem elétrons em $e_g$, orbitais que apontam para os ligantes. O que isso faz com o tamanho do íon?",
+    "Um íon grande demais para o buraco do anel porfirínico fica de que lado do plano?",
+    "Ao ligar O₂, o campo fica mais forte e os elétrons emparelham em $t_{2g}$. Isso encolhe ou aumenta o íon?"
+  ],
+  "resolucao": "Sem O₂, o Fe(II) é de spin alto, com dois elétrons em $e_g$, e é grande demais para caber entre os 4 N: fica fora do plano (40 pm, no Housecroft; 0,7–0,8 Å, no Cotton). Ao ligar O₂ passa a spin baixo, encolhe e entra no plano, puxando a histidina proximal. O rótulo do estado de oxidação da forma oxi varia entre os livros, mas a geometria é a mesma.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 837; Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., 1972, p. 871",
+    "dados": "fora_do_plano_pm = 40 (Housecroft) e 0,7–0,8 Å (Cotton) de src/data/bioinorganica.json"
+  },
+  "modulo": "bioinorganica",
+  "revisao": "ia"
+}

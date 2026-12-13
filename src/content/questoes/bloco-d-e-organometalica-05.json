@@ -1,0 +1,19 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Para $\\ce{(\\eta^5-C5H5)Ni(NO)}$ chegar a 18 elétrons (Ni no grupo 10; Cp doa 5 no método B), como o NO deve estar coordenado?",
+  "alternativas": [
+    {"texto": "Linear, contando 3 elétrons no método B (NO⁺, 2 elétrons, no A).", "correta": true, "porque": "10 + 5 + 3 = 18 no B; no A, Ni(0) tem 10, Cp⁻ dá 6 e NO⁺ dá 2: também 18."},
+    {"texto": "Angular, contando 1 elétron no método B (NO⁻, 2 elétrons, no A).", "correta": false, "porque": "10 + 5 + 1 = 16: o NO angular deixa o complexo em 16, e não em 18."},
+    {"texto": "Tanto faz: o NO sempre doa 3 elétrons, linear ou angular.", "correta": false, "porque": "A geometria muda a contagem: linear conta 3 e angular conta 1 no método B."},
+    {"texto": "Nenhuma: o Ni com Cp e NO só pode ter 20 elétrons.", "correta": false, "porque": "Com NO linear o total é 18, e com NO angular é 16; 20 seria 2 elétrons a mais que o NO linear (18) e 4 a mais que o angular (16)."}
+  ],
+  "dicas": [
+    "O NO linear é isoeletrônico com CO; o angular se comporta como NO⁻.",
+    "No método B, o linear dá 3 e o angular dá 1.",
+    "Some 10 + 5 + (3 ou 1)."
+  ],
+  "resolucao": "Linear: 10 + 5 + 3 = 18; angular: 10 + 5 + 1 = 16. Os totais são calculados aqui a partir da Tab. 13.1 e da Fig. 13.18 (o livro não escreve a contagem deste exemplo); conferidos com totalDeEletrons() de src/lib/organometalica.ts.",
+  "fonte": {"tipo": "autoral", "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 485–486 (13.4.2, Fig. 13.18 e 13.19)", "dados": "ligantes NO_lin e NO_ang de src/data/organometalica.json; totais 18 e 16 conferidos com totalDeEletrons()"},
+  "modulo": "bloco-d-e-organometalica",
+  "revisao": "ia"
+}

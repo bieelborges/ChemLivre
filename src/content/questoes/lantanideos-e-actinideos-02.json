@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O háfnio vem depois dos lantanídeos na tabela periódica, mas o raio do $\\ce{Hf^4+}$ (71 pm em NC 6) é quase igual ao do $\\ce{Zr^4+}$ (72 pm). Qual é a consequência química mais importante disso?",
+  "alternativas": [
+    {
+      "texto": "Zr e Hf têm química muito parecida e são difíceis de separar.",
+      "correta": true,
+      "porque": "A contração lantanídica compensa o aumento de camadas do Hf. Com raios iguais (160 e 159 pm no metal), os dois formam compostos quase iguais, e é por isso que o Hf quase sempre acompanha o Zr nos minérios."
+    },
+    {
+      "texto": "O Hf é muito maior que o Zr e, por isso, forma complexos de coordenação mais altos.",
+      "correta": false,
+      "porque": "Seria a expectativa sem a contração (o Hf tem mais camadas). Mas os raios são praticamente iguais: 71 pm contra 72 pm para o íon 4+."
+    },
+    {
+      "texto": "O Hf tem mais elétrons 4f e por isso é paramagnético, ao contrário do Zr.",
+      "correta": false,
+      "porque": "Os 4f do Hf estão cheios (4f$^{14}$) e o Hf$^{4+}$ não tem elétrons 4f desemparelhados. A relação é com o tamanho, que vem da blindagem fraca dos 4f, e não com o magnetismo."
+    },
+    {
+      "texto": "O raio do Hf$^{4+}$ cai por ter mais carga nuclear efetiva, mas isso não afeta a química.",
+      "correta": false,
+      "porque": "A carga nuclear efetiva maior é parte da causa da semelhança de tamanho, e a semelhança de tamanho afeta, sim, a química: é a consequência mais importante da contração."
+    }
+  ],
+  "dicas": [
+    "Compare os dois raios do íon 4+: 72 e 71 pm. Eles são grandes ou pequenos em relação ao esperado para um elemento de uma linha abaixo?",
+    "Pense no que a contração lantanídica faz com os elementos que vêm depois do bloco f: eles ficam menores do que se esperaria.",
+    "Íons de mesma carga e mesmo tamanho tendem a ter propriedades químicas parecidas. O que isso diz sobre separá-los?"
+  ],
+  "resolucao": "A contração lantanídica (blindagem pobre dos 4f) deixa o Hf do tamanho do Zr: íon 4+ com 71 e 72 pm (NC 6, CRC) e metal com 159 e 160 pm (NC 12, Housecroft). Com tamanho e carga iguais, a química é quase a mesma, e a separação é difícil. Valores de ZR_HF em src/lib/lantanideos.ts.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 649 e Tab. 22.1, p. 650; Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., p. 1058",
+    "dados": "ZR_HF de src/lib/lantanideos.ts: Zr4+ 72 pm e Hf4+ 71 pm (NC 6, CRC p. 12-14 a 12-16); metal 160 e 159 pm (NC 12)"
+  },
+  "modulo": "lantanideos-e-actinideos",
+  "revisao": "ia"
+}

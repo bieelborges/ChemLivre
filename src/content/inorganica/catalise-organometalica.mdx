@@ -1,0 +1,90 @@
+---
+numero: 14
+titulo: "Catálise organometálica"
+area: elementos
+resumo: "Parte B do módulo 14: adição oxidativa, eliminação redutiva e inserção, e os ciclos catalíticos de Wilkinson, Monsanto, hidroformilação, Wacker, metátese e Ziegler–Natta."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 14b no formato "visual primeiro" (13/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica em <EntendaMelhor>, com a página impressa. Palavras próprias; nada copiado.
+
+  Fonte: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 14 (p. 531-565); impressa = PDF - 15.
+  Números: src/data/organometalica.json e src/lib/organometalica.ts.
+
+  Convenções declaradas na tela:
+  - Contagem pelo método iônico (A) nos ciclos: é ele que dá o estado de oxidação (p. 472-474).
+  - Hidroformilação (Co) e Monsanto trazem as caixas 16e/18e NO livro; Wilkinson, Wacker e parte da deuteração são CALCULADOS aqui.
+  - As siglas das etapas (AO, ER, I 1,2, MA, Eβ) são nossas. O "EO não muda" em coordenação, dissociação, inserção e migração é derivado por nós (método A).
+  - Aproximações da conta: I- tratado como Cl-, alceno como etileno, hidroxietila como alquila; acila e fenila sem conta.
+  - Wacker: números só até a etapa 3 (o livro diz que a 4 é mais complexa). Metátese e Ziegler-Natta: só qualitativos.
+  - Sem perfil de energia: o livro não traz dado com fonte para isso.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import CicloCatalitico from '../../components/organometalica/CicloCatalitico.svelte';
+import TiposDeEtapa from '../../components/organometalica/TiposDeEtapa.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ciclo" titulo="Percorra um ciclo catalítico, uma etapa por vez" ancora>
+  <CicloCatalitico
+    client:visible
+    descricao="Ciclo catalítico desenhado como um anel de espécies do metal ligadas por setas de etapa; as etapas de ativação do precatalisador ficam numa coluna à esquerda. Um grupo de opções escolhe o ciclo: Wilkinson, Monsanto, hidroformilação, deuteração com tântalo, Wacker, metátese e Ziegler–Natta. Antes de cada etapa o aluno escolhe o tipo previsto entre sete botões (adição oxidativa, eliminação redutiva, coordenação, dissociação, inserção 1,2, migração da alquila, eliminação beta) ou pede para ver sem prever; a espécie nova aparece com o número de elétrons, o estado de oxidação e o número de coordenação, marcados como do livro ou calculados. Tocar numa espécie já visitada abre um cartão com a conta de elétrons linha a linha. Wacker só tem números até a etapa 3; metátese e Ziegler–Natta são qualitativos. Botões Voltar, Avançar e Recomeçar; setas do teclado sobre o desenho."
+  />
+  <Legenda>
+    Escolha um ciclo e, antes de cada etapa, preveja o tipo. Veja o metal alternar entre 16 e 18 elétrons: o estado de oxidação sobe na <Termo id="adicao-oxidativa">adição oxidativa</Termo> e desce na <Termo id="eliminacao-redutiva">eliminação redutiva</Termo>. Convenção: método iônico.
+  </Legenda>
+  <EntendaMelhor titulo="O que é um ciclo, e de onde vêm os números de cada um">
+    **Ideia geral.** Um <Termo id="ciclo-catalitico">ciclo catalítico</Termo> é uma sequência de etapas elementares em que o metal passa por várias espécies e volta ao ponto de partida; os reagentes entram e o produto sai ao longo do caminho, sem consumir o catalisador *(Miessler, 5ª ed., p. 545)*. As espécies de 16 e⁻ têm sítio livre para receber um ligante; as de 18 e⁻ costumam precisar perder um antes da etapa seguinte (<Termo id="regra-dos-18-eletrons">regra dos 18 elétrons</Termo>, parte A do módulo: <a href={caminho('/inorganica/bloco-d-e-organometalica')}>14a</a>).
+
+    **Do livro × calculado.** Os ciclos da <Termo id="hidroformilacao">hidroformilação</Termo> com cobalto *(Fig. 14.18, p. 547)* e de Monsanto *(Fig. 14.20, p. 550)* trazem as caixas de 16 e⁻ e 18 e⁻ desenhadas; só a caixa de elétrons dessas duas é "do livro"; o número de coordenação e o estado de oxidação são sempre cálculo nosso. O ciclo de Wilkinson *(Fig. 14.22, p. 552)*, o Wacker *(Fig. 14.21, p. 551)* e a última linha da deuteração com tântalo *(Fig. 14.17, p. 546)* não trazem caixas: contagem de elétrons, estado de oxidação e número de coordenação foram **calculados aqui** pelo método iônico e estão marcados "calculado". Toque numa espécie para ver a conta linha a linha.
+
+    **Aproximações da conta.** O iodeto é tratado como o cloreto (mesma linha da Tab. 13.1, p. 473–474); o alceno, como etileno; a hidroxietila do Wacker, como alquila; acila e fenila ficam sem conta. Em Wilkinson, o "+H₂" do retorno fecha o anel no passo 3 *(p. 552–553)*: os passos 1 e 2 só ocorrem na ativação. As **siglas das etapas** (AO, ER, I 1,2, MA, Eβ) são nossas; o livro escreve os nomes.
+
+    **Onde o modelo não confere.** No Wacker, só até a etapa 3 há números; a 4 (saída do acetaldeído e do Pd(0), com CuCl₂ regenerando o catalisador) é um esquema, porque o livro diz que esse quarto passo é mais complexo *(p. 551–552)*. A <Termo id="metatese">metátese</Termo> de Chauvin, em que o carbeno e o alceno formam um metalociclobutano que se abre dando novo alceno e novo carbeno *(Fig. 14.24, p. 555; texto p. 554–558)*, e o mecanismo de Cossee–Arlman da polimerização de <Termo id="ziegler-natta">Ziegler–Natta</Termo> *(p. 559–560)* não têm números no livro: aparecem como "não conferidos pelo modelo". Não mostramos perfil de energia dos ciclos: o livro não traz dado com fonte para isso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="etapas" titulo="O que cada etapa muda no metal">
+  <TiposDeEtapa
+    client:visible
+    descricao="Grade de cartões, um por tipo de etapa elementar: adição oxidativa, eliminação redutiva, coordenação de um ligante, dissociação de um ligante, inserção 1,2 de alceno, migração da alquila (inserção de CO) e eliminação beta. Cada cartão mostra três barras horizontais, para a variação do número de coordenação, do estado de oxidação e da contagem de elétrons, que crescem para a direita se positivas e para a esquerda se negativas, sempre com o número escrito ao lado. Tocar num cartão abre um cartão colado com a fonte e um exemplo tirado dos ciclos. Os cartões são botões operáveis por Tab, Enter e Esc."
+  />
+  <Legenda>
+    Compare as barras: só a adição oxidativa e a eliminação redutiva mudam o estado de oxidação (±2). Nas demais, ele fica igual: conclusão nossa, pelo método iônico. Toque num cartão para ver um exemplo dos ciclos.
+  </Legenda>
+  <EntendaMelhor titulo="Os sete tipos de etapa, com o que o livro diz e o que derivamos">
+    **Adição oxidativa e eliminação redutiva.** O livro tabela as duas: a adição oxidativa soma 2 ao número de coordenação, ao estado de oxidação e à contagem de elétrons; a eliminação redutiva subtrai 2 nas três *(Miessler, 5ª ed., p. 535, seção 14.1.2)*. Exemplo de Monsanto: o complexo de Rh(I) de 16 e⁻ vira Rh(III) de 18 e⁻ ao receber CH₃I, e o caminho inverso libera CH₃COI *(Fig. 14.20, p. 550)*.
+
+    **Coordenação e dissociação.** Um ligante L (alceno, CO, fosfina) entrando soma 1 ao número de coordenação e 2 aos elétrons; saindo, faz o contrário. O livro descreve isso no texto da hidroformilação *(p. 547)*, e uma espécie de 16 e⁻ surge ao perder CO *(p. 484)*. Que o estado de oxidação **não muda** aqui é conclusão nossa, derivada do método iônico: o livro não o declara etapa a etapa.
+
+    **Inserção 1,2, migração da alquila e eliminação β.** Na <Termo id="insercao-migratoria">inserção</Termo> 1,2, o alceno coordenado se insere na ligação metal–hidrogênio ou metal–alquila *(p. 547, passo 3)*. Na "inserção" de CO, em geral é a alquila que migra para um CO vizinho em cis *(p. 540, seção 14.2.2; p. 550)*. A <Termo id="eliminacao-beta">eliminação β</Termo> é o inverso da inserção 1,2 e exige um H na posição β e um sítio livre *(p. 544, seção 14.2.4, Fig. 14.15)*. Os números: inserção e migração reduzem o número de coordenação em 1 e os elétrons em 2; a eliminação β faz o oposto. Para essas etapas, o "EO não muda" também é derivado por nós.
+
+    **Tipos fora do modelo.** Substituição de ligante, o ataque da água ao etileno coordenado (Wacker) e as cicloadições da metátese não têm Δ no modelo; aparecem como "não conferido".
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Contar elétrons, ligantes e retrodoação, que sustentam as espécies de 16 e 18 e⁻ destes ciclos: <a href={caminho('/inorganica/bloco-d-e-organometalica')}>módulo 14a</a>.
+- Mecanismos de substituição de ligantes (dissociativo, associativo), que explicam as etapas de dissociação e coordenação: <a href={caminho('/inorganica/mecanismos-de-reacao')}>módulo 13</a>.
+- Catálise heterogênea e processos industriais (Haber–Bosch, Fischer–Tropsch, reforma a vapor): Miessler, p. 559–561 e p. 282; Housecroft e Sharpe, 2ª ed., p. 803–807. Síntese do metanol, hidrocraqueamento, isomerização e biodiesel: *[PENDENTE_FONTE]*.
+- Hidroformilação com ródio (Fig. 14.19, p. 549) e catalisadores de Grubbs e Schrock (Fig. 14.30 a 14.32): localizados no livro, ainda não incluídos aqui.
+
+## Pratique
+
+Questões novas; os números vêm dos dados do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="catalise-organometalica-01" numero={1} />
+<Questao id="catalise-organometalica-02" numero={2} />
+<Questao id="catalise-organometalica-03" numero={3} />
+<Questao id="catalise-organometalica-04" numero={4} />
+<Questao id="catalise-organometalica-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 14, p. 531–565 (tipos de etapa, p. 535, 540, 544, 547; ciclos, Fig. 14.17 a 14.24, p. 545–558; Ziegler–Natta, p. 559–560); cap. 13, p. 472–474 (contagem de elétrons).
+- C. E. Housecroft, A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005, p. 802–807 (Ziegler–Natta e processos industriais, só cartões).

@@ -1,9 +1,169 @@
 ---
 numero: 15
-titulo: "Lantanídeos e actinídeos"
+titulo: "Lantanídeos e actinídeos (bloco f)"
 area: elementos
-resumo: "Orbitais 4f e 5f, contração lantanídica e suas consequências, química dos íons Ln³⁺, luminescência e radioatividade."
+resumo: "Por que o raio dos íons Ln³⁺ encolhe ao longo da série, onde ficam os orbitais 4f e 5f, e como isso explica o magnetismo, a cor e a luminescência dos lantanídeos."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 15 no formato "visual primeiro" (13/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+
+  Fonte principal: Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), cap. 24 (p. 741-770); apoio: Cotton e Wilkinson,
+  Advanced Inorganic Chemistry, 3ª ed. (1972), cap. 27-28; CRC Handbook (raios, configurações, potenciais); Miessler, 5ª ed. (menções soltas).
+  Páginas impressas: Housecroft = PDF - 37; Cotton = PDF - 24; Miessler = PDF - 15. Números: src/data/lantanideos.json e src/lib/lantanideos.ts.
+
+  Decisões e convenções (todas declaradas na tela):
+  - Raios de Ln3+ com UM NC (8), Housecroft Tab. 24.1, p. 742, cruzados com o CRC (Shannon, 1976).
+  - Lr: configuração do CRC, com a nota de que o Housecroft diverge. Pa: a Tab. 24.2 não destaca nenhum estado.
+  - "+2 bem definido para Eu, Sm e Yb": o livro (p. 749) imprime "Lu" por engano.
+  - Blindagem do 4f: ESQUEMA sem escala (nenhum livro do acervo traz funções radiais tabeladas); cargas efetivas só de desenho.
+  - Orbitais f: conjunto geral (um por m), não o conjunto cúbico do Housecroft (Fig. 24.1).
+  - Landé × livro: Sm, Dy e Ho diferem do mu impresso em até 0,02 μB, causa não explicada pela fonte; a eq. é a 20.15 (p. 582), que o Ex. 24.2 (p. 746) chama de 20.14.
+  - Efeito antena: o termo NÃO está em livro do acervo; é [PENDENTE_FONTE] e o caminho "pelo ligante" aparece como esquema.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import ContracaoLantanidica from '../../components/lantanideos/ContracaoLantanidica.svelte';
+import ConfiguracoesF from '../../components/lantanideos/ConfiguracoesF.svelte';
+import OrbitaisF from '../../components/lantanideos/OrbitaisF.svelte';
+import BlindagemDo4f from '../../components/lantanideos/BlindagemDo4f.svelte';
+import MagnetismoLn from '../../components/lantanideos/MagnetismoLn.svelte';
+import LuminescenciaLn from '../../components/lantanideos/LuminescenciaLn.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="contracao" titulo="O raio cai de La a Lu: sobe, fica ou cai?" ancora>
+  <ContracaoLantanidica
+    client:visible
+    descricao="Gráfico dos raios iônicos de Ln3+ de La a Lu, todos com número de coordenação 8, em picômetros, com um círculo por íon de tamanho proporcional ao raio. Antes de ver os pontos, o aluno escolhe por botão um de três esboços (o raio sobe, fica igual ou cai) e só então os pontos aparecem, com a frase dizendo se a previsão acertou. Tocar num ponto, ou andar com as setas e Enter, abre um cartão colado a ele com o raio, a conferência do CRC, a configuração 4f do íon e quanto já encolheu desde o La3+. Ao lado, Zr4+ e Hf4+ são botões que abrem o cartão de cada um, com o raio do íon em NC 6 e do metal em NC 12, mostrando que ficam quase do mesmo tamanho. Tudo opera por botões e por teclado."
+  />
+  <Legenda>
+    Escolha como o raio muda de La³⁺ a Lu³⁺ e depois toque nos pontos: é a <Termo id="contracao-lantanidica">contração lantanídica</Termo>, de 116 a 98 pm em NC 8. Compare com Zr e Hf, ao lado.
+  </Legenda>
+  <EntendaMelhor titulo="A causa, a convenção dos raios, Zr e Hf e a separação dos lantanídeos">
+    **A causa.** De um lantanídeo ao seguinte entram um próton no núcleo e um elétron em 4f. Um elétron 4f protege mal os outros da carga nuclear, então a atração sobre os elétrons externos cresce e o raio cai de modo contínuo de La a Lu *(Housecroft e Sharpe, 2ª ed., p. 743)*. Cotton e Wilkinson lembram que a queda não é perfeitamente regular *(3ª ed., p. 1058)*.
+
+    **Convenção declarada: um só número de coordenação.** Misturar NC diferentes numa série cria uma "contração" que é só troca de vizinhança. Por isso a figura usa **NC 8 para os 15 íons**, da Tab. 24.1 do Housecroft *(p. 742)*. Cruzei com o CRC, que reproduz os raios de Shannon (1976): ele traz o NC 8 para 14 dos 15 íons (falta o Ho) e as diferenças são de 1 pm, por arredondamento (Nd e Lu) *(CRC Handbook, "Ionic Radii in Crystals", p. 12-14 e 12-15)*. A diferença La–Lu é de 18 pm com o Housecroft (116 − 98) e 19 pm com o CRC. Cotton e Wilkinson dão raios mais antigos, em Å e sem informar o NC *(Tab. 27-1, p. 1057)*; servem só de segunda fonte.
+
+    **A consequência: Zr e Hf.** O Hf vem depois dos lantanídeos e fica do tamanho do Zr (metal, NC 12: 160 e 159 pm; íon 4+, NC 6: 72 e 71 pm), então os dois têm química quase igual e são difíceis de separar *(Housecroft e Sharpe, p. 649 e Tab. 22.1, p. 650; CRC, p. 12-14 e 12-16; Cotton e Wilkinson, p. 1058)*. Os números do íon são do CRC, em Å, convertidos aqui para pm.
+
+    **Obtenção e separação.** Numa resina trocadora de cátions, todos os Ln³⁺ ficam presos com força parecida; quem separa é o agente complexante da eluição. A constante de formação de [Ln(EDTA)]⁻ vai de 10^15,3 (La) a 10^19,2 (Lu): o íon menor forma o complexo mais forte, então o Lu sai primeiro e o La por último. Em colunas longas chega-se a 99,9% de pureza *(Housecroft e Sharpe, p. 747, Fig. 24.2, p. 748; Cotton e Wilkinson, p. 1064)*. A contração é a causa dessa diferença.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="configuracoes-f" titulo="Quantos elétrons f? Compare o átomo neutro com o íon 3+">
+  <ConfiguracoesF
+    client:visible
+    descricao="Grade larga com as duas fileiras do bloco f, La a Lu e Ac a Lr, uma casa por elemento. Cada casa mostra o símbolo, o número de elétrons f escrito e uma régua de 14 tracinhos, e um selo d (ou p, no Lr) marca quem tem um elétron fora do f no átomo neutro. Um seletor de dois botões, operado com as setas, alterna entre átomo neutro e íon M3+, em que o 5d e o 6s desaparecem e sobra 4f elevado a n. Tocar numa casa, por Tab e Enter, abre um cartão colado com as configurações, os estados de oxidação dos actinídeos e as notas de divergência do Lr e do Pa. Esc fecha o cartão."
+  />
+  <Legenda>
+    Alterne entre átomo neutro e íon M³⁺ e conte os elétrons f. Procure os quatro lantanídeos com um elétron d e compare a fileira 4f com a 5f. Toque numa casa para ver as configurações.
+  </Legenda>
+  <EntendaMelhor titulo="Configurações 4f e 5f, estados de oxidação, actinídeos e convenções">
+    **Átomo e íon.** La, Ce, Gd e Lu têm um elétron 5d no átomo neutro; os outros lantanídeos são 4fⁿ6s². No íon M³⁺ saem o 6s e o 5d, e sobra só 4fⁿ *(Housecroft e Sharpe, 2ª ed., Tab. 24.1, p. 742; Miessler, 5ª ed., Tab. 2.7, p. 31–32 e p. 36, sobre o cruzamento de níveis; CRC Handbook, p. 1-20)*. Os <Termo id="terras-raras">terras raras</Termo> são o escândio, o ítrio e os lantanídeos *(Housecroft e Sharpe, p. 742)*.
+
+    **Estados de oxidação.** O +3 é a regra: os 4f ficam enterrados e tirar mais um elétron custa caro demais *(Housecroft e Sharpe, p. 743)*. As exceções aparecem perto de f⁰, f⁷ e f¹⁴: Ce⁴⁺ (4f⁰, E°(Ce⁴⁺/Ce³⁺) = +1,72 V), Eu²⁺ (4f⁷) e Yb²⁺ (4f¹⁴), além do Tb⁴⁺ (4f⁷) *(p. 749; CRC Handbook, série eletroquímica)*. Cotton e Wilkinson avisam que essa "estabilidade especial" das camadas vazia, meia cheia e cheia não explica tudo *(p. 1057–1058)*. **Convenção:** o livro diz "+2 bem definido para Eu, Sm e Lu" *(p. 749)*; é erro de impressão, pois as frases seguintes e a Tab. 24.1 mostram o **Yb**, e a tela usa Eu, Sm e Yb.
+
+    **Actinídeos (só configurações e estados de oxidação).** Todos são radioativos; só Th e U ocorrem naturalmente em quantidade (meias-vidas muito longas), e os <Termo id="transuranico">transurânicos</Termo> têm Z > 92 *(Housecroft e Sharpe, p. 741–742 e Tab. 24.4, p. 755)*. Os 5f se estendem mais que os 4f: o EPR de UF₃ em CaF₂ mostra interação com o fluoreto, o de NdF₃ não *(p. 743; Cotton e Wilkinson, p. 1080)*. Por isso os primeiros <Termo id="actinideo">actinídeos</Termo> têm vários estados de oxidação (o U vai de +3 a +6), e de Cm em diante o +3 domina, como nos lantanídeos *(Tab. 24.2, p. 743)*.
+
+    **Duas notas de convenção.** (1) **Lr:** a tela mostra [Rn]5f¹⁴7s²7p¹, do CRC (dado do NIST, 2002, p. 1-20); o Housecroft dá 5f¹⁴7s²6d¹ *(Tab. 24.1, p. 742)*. (2) **Pa:** na Tab. 24.2 nenhum estado do protactínio aparece em vermelho (mais estável), provável omissão da edição; por isso a tela não destaca nenhum.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="orbital-f" titulo="Sete orbitais f: troque de um para outro e gire">
+  <OrbitaisF
+    client:visible
+    descricao="Os sete orbitais f, um de cada vez, escolhidos por um seletor de sete botões (f z³, f xz², f yz², f z(x²−y²), f xyz, f x(x²−3y²) e f y(3x²−y²)), operado com as setas, Home e End. A versão leve mostra o contorno do orbital num plano escolhido para revelar os lóbulos, em SVG, com z na vertical e x na horizontal quando o plano contém z; os dois orbitais de m igual a mais ou menos 3 aparecem em vista de cima, com z saindo da tela. A fase positiva tem contorno contínuo e a negativa, tracejado, e os sinais também vêm escritos. Um texto abaixo descreve os planos e cones nodais de cada orbital. O botão Ver em 3D carrega, só sob demanda, a superfície girável, e o botão Voltar ao contorno retorna à versão leve."
+  />
+  <Legenda>
+    Percorra os sete <Termo id="orbital-f">orbitais f</Termo> com as setas e compare os lóbulos e os planos nodais de cada um. O botão "Ver em 3D" abre o orbital girável.
+  </Legenda>
+  <EntendaMelhor titulo="Forma angular exata, parte radial só para dar volume e a escolha do conjunto">
+    **O que é exato.** A forma angular de cada orbital é um harmônico esférico real de ℓ = 3 (m = 0, ±1, ±2, ±3), com a normalização conferida por integração numérica na esfera. Cada orbital f tem três nós angulares (planos ou cones) *(expressões como fz³ ∝ z(5z² − 3r²)/r³ e fxyz ∝ xyz/r³: Miessler, 5ª ed., p. 42)*. O 4f não tem nó radial, e o 5f tem um *(Housecroft e Sharpe, 2ª ed., p. 743)*.
+
+    **O que é só desenho.** A parte radial é a do 4f hidrogenoide com Z = 1; serve para dar volume e não representa o tamanho de nenhum íon real.
+
+    **Convenção declarada: conjunto geral, não o cúbico.** Os orbitais f reais podem ser escolhidos de mais de um jeito. A figura usa o **conjunto geral, um orbital por valor de m**. O Housecroft mostra o **conjunto cúbico** *(Fig. 24.1, p. 743)*, que partilha com este o fz³, o fxyz e o fz(x²−y²), mas troca os outros quatro por combinações; por isso as formas não são todas iguais às do livro. Nos desenhos, z fica na vertical e x na horizontal sempre que o plano de corte contém z.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="blindagem-do-4f" titulo="Onde estão os 4f? Por dentro, atrás dos 5s e 5p">
+  <BlindagemDo4f
+    client:visible
+    descricao="Esquema qualitativo, sem escala e sem números nos eixos, da probabilidade radial dos orbitais 4f, 5s e 5p de um íon lantanídeo. Mostra que o máximo do 4f fica mais perto do núcleo que os máximos do 5s e do 5p, o que representa os 4f escondidos dentro das camadas 5s e 5p. Um marcador ligante aparece do lado de fora, onde chega pouco 4f. Tocar numa curva ou no botão dela na legenda destaca a curva e abre um cartão colado com a explicação; os botões da legenda, incluindo o do ligante, funcionam por Tab e Enter. A figura declara que é um esquema, sem escala."
+  />
+  <Legenda>
+    Toque nas três curvas e compare onde cada máximo fica. O ligante chega por fora: o 4f quase não o sente. Esquema, sem escala.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o 4f quase não liga, o que é esquema aqui e os números de coordenação altos">
+    **A ideia, com fonte.** Os 4f ficam por dentro das camadas 5s² e 5p⁶, que os blindam *(Cotton e Wilkinson, 3ª ed., p. 1059)*; são "enterrados" e não têm nó radial, enquanto o 5f tem um *(Housecroft e Sharpe, 2ª ed., p. 743)*. Por isso a ligação com ligantes é quase só iônica e o 4fⁿ pouco muda de composto para composto.
+
+    **Convenção declarada: esquema, sem escala.** Nenhum livro do acervo traz funções radiais tabeladas (como as de Hartree–Fock) para 4f, 5s e 5p de um Ln³⁺. As curvas são formas hidrogenoides com **cargas efetivas escolhidas só para o desenho** (4f com Z = 1; 5s e 5p com Z = 1,6): mostram a ordem dos máximos, nunca distâncias em pm. Quem precisar de números deve consultar funções radiais publicadas.
+
+    **Consequência: coordenação alta e ligantes duros.** Como o 4fⁿ não controla a geometria e a estabilização pelo campo cristalino é pequena, quem decide o número de coordenação é o volume dos ligantes *(Housecroft e Sharpe, p. 743 e 750)*. O NC 9 é típico: [Pr(H₂O)₉]³⁺ e [Ho(H₂O)₉]³⁺ são prismas trigonais tricapeados em sais cristalinos; em solução, La³⁺ a Nd³⁺ tendem a NC 9 e Gd³⁺ a Lu³⁺ a NC 8, com a ressalva do próprio livro *(Housecroft e Sharpe, p. 750; Cotton e Wilkinson, p. 1063)*. Os LnCl₃ de La a Gd têm NC 9; de Tb a Lu, NC 6 *(Housecroft e Sharpe, p. 749)*. O Ln³⁺ é um íon duro: prefere F⁻ e doadores de oxigênio, como EDTA e β-dicetonatos *(p. 750)*. Para a ideia de dureza, veja o <a href={caminho('/inorganica/acidos-e-bases')}>módulo 5</a>; para o número de coordenação nos d, o <a href={caminho('/inorganica/coordenacao-e-isomeria')}>módulo 9</a>.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="magnetismo-ln" titulo="Por que o spin-only não vale para o Dy³⁺?">
+  <MagnetismoLn
+    client:visible
+    descricao="Gráfico do momento magnético em magnetons de Bohr ao longo de La3+ a Lu3+, com três séries: a fórmula de Landé, g_J vezes a raiz de J(J+1), em círculos cheios ligados por linha contínua; o valor só de spin, em quadrados vazios ligados por linha tracejada; e a faixa observada a 298 K, em barras verticais grossas. Botões ligam e desligam cada série. Tocar num íon, ou andar com as setas e Enter, abre um cartão colado com o termo, S, L, J, g_J e os três valores, com a nota de que o Eu3+ e o Sm3+ fogem da fórmula porque estados J excitados ficam populados. A forma do marcador e o tipo de linha distinguem as séries."
+  />
+  <Legenda>
+    Ligue e desligue as séries e compare. Em qual íon o valor só de spin fica mais longe do observado? Toque no Eu³⁺ e no Sm³⁺ para ver por que fogem do modelo.
+  </Legenda>
+  <EntendaMelhor titulo="Landé, spin-only, a diferença para o livro e as exceções Eu e Sm">
+    **Por que o spin-only falha.** A fórmula só de spin, μ = √(n(n+2)), ignora o momento orbital. Nos Ln³⁺ o acoplamento spin-órbita é forte e o momento orbital não é bloqueado pelo campo, então o que vale é o momento total J: μ = g_J √(J(J+1)), com o fator de Landé g_J *(Housecroft e Sharpe, 2ª ed., eq. 20.15, p. 582; spin-only: eq. 20.17, p. 582; Tab. 24.3, p. 745; Cotton e Wilkinson, 3ª ed., p. 1059–1060)*. O termo fundamental sai das regras de Hund para fⁿ, <Termo id="acoplamento-russell-saunders">com acoplamento Russell–Saunders</Termo> *(Housecroft e Sharpe, p. 745–746)*. Para os termos em outros contextos, veja o <a href={caminho('/inorganica/espectroscopia-e-magnetismo')}>módulo 11</a>. No Gd³⁺ (f⁷, L = 0) as duas fórmulas coincidem.
+
+    **Convenção declarada: Landé × livro.** A figura calcula o μ de Landé com o modelo do módulo. Em três íons ele difere em até 0,02 μB (causa não explicada pela fonte) do valor "calculado" impresso na Tab. 24.3 *(p. 745)*: Sm (0,85 contra 0,84), Dy (10,65 contra 10,63) e Ho (10,61 contra 10,60); por isso os testes usam tolerância de 0,03 μB. A fórmula é a eq. 20.15 *(p. 582)*; o Ex. 24.2 *(p. 746)* a chama de 20.14.
+
+    **Exceções.** No Eu³⁺ o fundamental é ⁷F₀ (J = 0), e a fórmula daria zero; o observado é 3,4–3,6 μB porque os estados ⁷F₁ e ⁷F₂ ficam populados (separação de cerca de 300 cm⁻¹, perto de kT, cerca de 200 cm⁻¹ a 298 K) *(Housecroft e Sharpe, p. 745)*. O Sm³⁺ também *(Cotton e Wilkinson, p. 1060, Fig. 27-1b)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="luminescencia" titulo="Eu³⁺ vermelho, Tb³⁺ verde: de onde vem a cor?">
+  <LuminescenciaLn
+    client:visible
+    descricao="Esquema de níveis de energia, sem energias nem comprimentos de onda, só a ordem: estado fundamental embaixo e excitado em cima. Dois botões escolhem o íon, Eu3+ (emissão vermelha) ou Tb3+ (emissão verde), e dois botões escolhem o caminho: excitação direta ou pelo ligante, este último desenhado como esquema e com a nota de fonte pendente. Os botões operam com as setas. Tocar no ligante, no íon ou na seta de emissão, por Tab e Enter, abre um cartão colado. A emissão vem de transições 4f–4f, finas e quase sem efeito do ligante."
+  />
+  <Legenda>
+    Alterne Eu³⁺ e Tb³⁺ e veja a emissão. Compare a excitação direta com a pelo ligante, que é esquema. A <Termo id="luminescencia">luminescência</Termo> vem de transições 4f–4f.
+  </Legenda>
+  <EntendaMelhor titulo="Bandas finas e largas, luminescência e o que não tem fonte">
+    **Bandas f–f e 4f–5d.** As bandas f–f dos Ln³⁺ são finas, de intensidade baixa (transições proibidas por Laporte) e quase não mudam com o ligante, porque os 4f são blindados; as bandas 4f–5d são largas e dependem do ligante *(Housecroft e Sharpe, 2ª ed., p. 745; Cotton e Wilkinson, 3ª ed., p. 1060–1061)*. As cores dos aquoíons estão na Tab. 24.3 *(Housecroft e Sharpe, p. 745)*. Para as bandas d–d, mais largas e sensíveis ao ligante, veja o <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+
+    **Luminescência.** A luz ultravioleta leva o Ln³⁺ a um estado excitado, que volta ao fundamental emitindo luz ou por um caminho sem emissão. Eu³⁺ (vermelho) e Tb³⁺ (verde) são os emissores comerciais, em fósforos e iluminação, e a emissão vem de transições 4f–4f. Não há transição f–f para f⁰, f⁷ e f¹⁴ *(Housecroft e Sharpe, p. 746)*.
+
+    **O que não tem fonte.** O caminho "pelo ligante" (o ligante orgânico absorve e transfere a energia ao Ln³⁺, que emite em linha fina), conhecido como "efeito antena", **não está em livro do acervo**: *[PENDENTE_FONTE]* (sugestões a conferir, fora do acervo: Weissman, *J. Chem. Phys.* 10, 214, 1942; Bünzli e Piguet, *Chem. Soc. Rev.* 34, 1048, 2005). A figura o desenha como esquema e não o atribui a nenhum livro; os níveis não têm energia nem comprimento de onda.
+
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- A teoria do campo cristalino, que aqui é pouco importante porque os 4f ficam enterrados: <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+- Termos espectroscópicos e momento magnético nos metais d: <a href={caminho('/inorganica/espectroscopia-e-magnetismo')}>módulo 11</a>.
+- Número de coordenação e isomeria: <a href={caminho('/inorganica/coordenacao-e-isomeria')}>módulo 9</a>.
+- Laser de Nd:YAG (quatro níveis, 1064 nm): Housecroft e Sharpe, 2ª ed., Box 24.1, p. 744.
+- Funções radiais tabeladas de 4f, 5s e 5p (Hartree–Fock): não estão no acervo; a figura de blindagem é só esquema.
+- Efeito antena: *[PENDENTE_FONTE]*.
+
+## Pratique
+
+Questões novas; os números vêm dos dados do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="lantanideos-e-actinideos-01" numero={1} />
+<Questao id="lantanideos-e-actinideos-02" numero={2} />
+<Questao id="lantanideos-e-actinideos-03" numero={3} />
+<Questao id="lantanideos-e-actinideos-04" numero={4} />
+<Questao id="lantanideos-e-actinideos-05" numero={5} />
+
+## Referências
+
+- C. E. Housecroft, A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: cap. 24, p. 741–770 (Tab. 24.1 e 24.2, p. 742–743; Tab. 24.3, p. 745; luminescência, p. 746; separação, p. 747–748; química do Ln³⁺, p. 749–751; Tab. 24.4, p. 755); p. 582 (eq. 20.15 e 20.17); p. 649–650 (Zr e Hf).
+- F. A. Cotton, G. Wilkinson, *Advanced Inorganic Chemistry*, 3ª ed., Interscience, 1972: cap. 27–28 (p. 1057–1064 e 1080–1081).
+- *CRC Handbook of Chemistry and Physics*: raios iônicos (Shannon, *Acta Cryst.* A32, 751, 1976), p. 12-14 a 12-16; configurações dos átomos, p. 1-20; série eletroquímica (página impressa *[PENDENTE_FONTE]*).
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: p. 31–36 (configurações), p. 42 (orbitais f).

@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada metal-traço à função biológica citada na Tabela 28.1 do livro.",
+  "itens": [
+    {
+      "id": "fe",
+      "texto": "Fe"
+    },
+    {
+      "id": "zn",
+      "texto": "Zn"
+    },
+    {
+      "id": "co",
+      "texto": "Co"
+    },
+    {
+      "id": "cu",
+      "texto": "Cu"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "hb",
+      "texto": "transporte de O₂ (hemoglobina, mioglobina) e transferência de elétrons"
+    },
+    {
+      "id": "lewis",
+      "texto": "ácido de Lewis em hidrólises (anidrase carbônica)"
+    },
+    {
+      "id": "b12",
+      "texto": "coenzima da vitamina B12"
+    },
+    {
+      "id": "hemocianina",
+      "texto": "hemocianina (O₂) e proteínas azuis (elétrons)"
+    }
+  ],
+  "resposta": {
+    "fe": "hb",
+    "zn": "lewis",
+    "co": "b12",
+    "cu": "hemocianina"
+  },
+  "dicas": [
+    "Comece pelo que você já viu no módulo: qual metal está no heme, qual está na anidrase carbônica?",
+    "O cobalto aparece associado a uma vitamina.",
+    "Sobra o metal cujo transporte de O₂ não é feito por heme, e sim por outra proteína."
+  ],
+  "resolucao": "Pela Tab. 28.1: o Fe transporta O₂ nas globinas e transfere elétrons (citocromos, proteínas Fe–S); o Zn atua como ácido de Lewis (anidrase carbônica); o Co é a coenzima da B12; o Cu tem a hemocianina (O₂) e as proteínas azuis de cobre (elétrons).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 831 (Tab. 28.1)",
+    "dados": "funções de metais_essenciais em src/data/bioinorganica.json"
+  },
+  "modulo": "bioinorganica",
+  "revisao": "ia"
+}

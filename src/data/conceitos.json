@@ -1756,14 +1756,15 @@
       "id": "retrodoacao",
       "nome": "Retrodoação π",
       "definicao": "Doação de densidade eletrônica de orbitais d preenchidos do metal para orbitais π* antiligantes vazios de um ligante (como CO), fortalecendo a ligação metal–ligante e enfraquecendo a ligação interna do ligante.",
-      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 13",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 478–479 (13.4.1, Fig. 13.12 e 13.13)",
       "revisao": "ia",
       "modulo_principal": "bloco-d-e-organometalica",
       "tambem_em": [
         {
           "modulo": "campo-cristalino-e-campo-ligante"
         }
-      ]
+      ],
+      "cena": "retrodoacao"
     },
     {
       "id": "adicao-oxidativa",
@@ -1772,7 +1773,11 @@
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 14",
       "revisao": "ia",
       "modulo_principal": "bloco-d-e-organometalica",
-      "tambem_em": []
+      "tambem_em": [
+        {
+          "modulo": "catalise-organometalica"
+        }
+      ]
     },
     {
       "id": "eliminacao-redutiva",
@@ -1781,7 +1786,11 @@
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 14",
       "revisao": "ia",
       "modulo_principal": "bloco-d-e-organometalica",
-      "tambem_em": []
+      "tambem_em": [
+        {
+          "modulo": "catalise-organometalica"
+        }
+      ]
     },
     {
       "id": "insercao-migratoria",
@@ -1790,25 +1799,91 @@
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 14",
       "revisao": "ia",
       "modulo_principal": "bloco-d-e-organometalica",
-      "tambem_em": []
+      "tambem_em": [
+        {
+          "modulo": "catalise-organometalica"
+        }
+      ]
     },
     {
       "id": "contracao-lantanidica",
       "nome": "Contração lantanídica",
       "definicao": "Diminuição contínua do raio atômico e iônico ao longo da série dos lantanídeos (La a Lu), causada pela blindagem ineficiente da carga nuclear pelos elétrons nos orbitais 4f.",
-      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 743; Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., p. 1059",
       "revisao": "ia",
       "modulo_principal": "lantanideos-e-actinideos",
+      "cena": "contracao",
+      "tambem_em": []
+    },
+    {
+      "id": "terras-raras",
+      "nome": "Terras raras",
+      "definicao": "Conjunto formado pelo escândio, pelo ítrio, pelo lantânio e pelos demais lantanídeos. O nome vem da história da descoberta; esses elementos são quimicamente muito parecidos entre si.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 741",
+      "revisao": "ia",
+      "modulo_principal": "lantanideos-e-actinideos",
+      "cena": "configuracoes-f",
+      "tambem_em": []
+    },
+    {
+      "id": "orbital-f",
+      "nome": "Orbital f",
+      "definicao": "Orbital atômico com ℓ = 3, de que existem sete por camada (m de −3 a +3), cada um com três nós angulares. É o que se preenche nos lantanídeos (4f) e nos actinídeos (5f).",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 742–743; formas: Miessler, Fischer e Tarr, 5ª ed., p. 42",
+      "revisao": "ia",
+      "modulo_principal": "lantanideos-e-actinideos",
+      "cena": "orbital-f",
+      "tambem_em": []
+    },
+    {
+      "id": "acoplamento-russell-saunders",
+      "nome": "Acoplamento Russell–Saunders",
+      "definicao": "Modelo em que os spins dos elétrons se somam num S total e os momentos orbitais num L total, e só depois S e L se combinam num J. Dá o termo fundamental, como ⁶H₁₅/₂.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 745–746; Cotton e Wilkinson, 3ª ed., p. 1059",
+      "revisao": "ia",
+      "modulo_principal": "lantanideos-e-actinideos",
+      "cena": "magnetismo-ln",
+      "tambem_em": []
+    },
+    {
+      "id": "luminescencia",
+      "nome": "Luminescência",
+      "definicao": "Emissão de luz por uma espécie que foi levada a um estado excitado e volta ao fundamental. Nos Ln³⁺, a luz vem de transições 4f–4f e tem cor quase fixa, como o vermelho do Eu³⁺.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 746",
+      "revisao": "ia",
+      "modulo_principal": "lantanideos-e-actinideos",
+      "cena": "luminescencia",
+      "tambem_em": []
+    },
+    {
+      "id": "actinideo",
+      "nome": "Actinídeo",
+      "definicao": "Cada um dos 14 elementos que seguem o actínio (de Th a Lr), nos quais se preenche o 5f. Todos são radioativos, e os primeiros têm vários estados de oxidação. A IUPAC prefere \"actinoide\".",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 741–743",
+      "revisao": "ia",
+      "modulo_principal": "lantanideos-e-actinideos",
+      "cena": "configuracoes-f",
+      "tambem_em": []
+    },
+    {
+      "id": "transuranico",
+      "nome": "Transurânico",
+      "definicao": "Elemento de número atômico maior que 92 (o do urânio). Todos são artificiais ou existem só em traços, e seu estudo exige técnicas especiais por causa da radioatividade.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 742",
+      "revisao": "ia",
+      "modulo_principal": "lantanideos-e-actinideos",
+      "cena": "configuracoes-f",
       "tambem_em": []
     },
     {
       "id": "cooperatividade",
       "nome": "Cooperatividade",
-      "definicao": "Efeito alostérico na hemoglobina em que a ligação de uma molécula de O₂ a um grupo heme facilita a ligação das moléculas de O₂ seguintes às demais subunidades da proteína.",
-      "fonte": "Bioinorgânica (introdução)",
+      "definicao": "Na hemoglobina, a ligação de O₂ a um grupo heme aumenta a afinidade dos outros hemes por O₂, por mudança de conformação da proteína. A afinidade do quarto sítio é cerca de 300 vezes a do primeiro.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 837",
       "revisao": "ia",
       "modulo_principal": "bioinorganica",
-      "tambem_em": []
+      "tambem_em": [],
+      "cena": "heme-e-curva"
     },
     {
       "id": "mecanismo-dissociativo",
@@ -1869,6 +1944,199 @@
       "modulo_principal": "mecanismos-de-reacao",
       "tambem_em": [],
       "cena": "taube"
+    },
+    {
+      "id": "grupo-heme",
+      "nome": "Grupo heme",
+      "definicao": "Unidade de ferro presa a um anel porfirínico (protoporfirina IX) e a uma histidina da proteína (a histidina proximal). É o sítio onde a hemoglobina e a mioglobina ligam o O₂.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 837–838",
+      "revisao": "ia",
+      "modulo_principal": "bioinorganica",
+      "tambem_em": [],
+      "cena": "heme-e-curva"
+    },
+    {
+      "id": "equacao-de-hill",
+      "nome": "Equação de Hill",
+      "definicao": "Expressão da fração de sítios ocupados por O₂: f = KPⁿ/(1 + KPⁿ). O expoente n mede o quanto a curva é em S: n = 1 dá hipérbole (mioglobina); n ≈ 2,8, a da hemoglobina.",
+      "fonte": "Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., p. 870–871",
+      "revisao": "ia",
+      "modulo_principal": "bioinorganica",
+      "tambem_em": [],
+      "cena": "heme-e-curva"
+    },
+    {
+      "id": "efeito-bohr",
+      "nome": "Efeito Bohr",
+      "definicao": "Com pH menor (mais CO₂), a hemoglobina libera mais O₂: a curva de saturação se desloca para a direita. Neste módulo aparece só de forma qualitativa, sem número.",
+      "fonte": "Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., p. 871",
+      "revisao": "ia",
+      "modulo_principal": "bioinorganica",
+      "tambem_em": [],
+      "cena": "heme-e-curva"
+    },
+    {
+      "id": "metaloenzima",
+      "nome": "Metaloenzima",
+      "definicao": "Enzima que contém um ou mais íons metálicos ligados à proteína, necessários à sua atividade. A anidrase carbônica, com Zn²⁺, é um exemplo.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 831 (Tab. 28.1) e p. 854",
+      "revisao": "ia",
+      "modulo_principal": "bioinorganica",
+      "tambem_em": [],
+      "cena": "anidrase-carbonica"
+    },
+    {
+      "id": "sitio-ativo",
+      "nome": "Sítio ativo",
+      "definicao": "Região da enzima onde o substrato se liga e a reação ocorre. Na anidrase carbônica, é o Zn²⁺ preso a três histidinas e a um OH⁻, no fundo de um bolsão da proteína.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 854",
+      "revisao": "ia",
+      "modulo_principal": "bioinorganica",
+      "tambem_em": [],
+      "cena": "anidrase-carbonica"
+    },
+    {
+      "id": "metalofarmaco",
+      "nome": "Metalofármaco",
+      "definicao": "Medicamento cujo princípio ativo é um complexo ou composto metálico. A cisplatina, complexo quadrado planar de Pt(II) usado contra alguns tipos de câncer, é o exemplo clássico.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 689 (Box 22.10)",
+      "revisao": "ia",
+      "modulo_principal": "bioinorganica",
+      "tambem_em": [],
+      "cena": "cisplatina-no-dna"
+    },
+    {
+      "id": "regra-dos-18-eletrons",
+      "nome": "Regra dos 18 elétrons",
+      "definicao": "Regra empírica: complexos organometálicos estáveis tendem a ter 18 elétrons de valência, somando os do metal e os doados pelos ligantes. Há exceções, como os quadrado-planos d⁸ de 16 elétrons.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 472–478",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [
+        {
+          "modulo": "catalise-organometalica"
+        }
+      ],
+      "cena": "contador"
+    },
+    {
+      "id": "hapticidade",
+      "nome": "Hapticidade (η)",
+      "definicao": "Número de átomos contíguos de um ligante que se ligam ao metal, escrito como ηⁿ. A ciclopentadienila ligada pelos cinco carbonos é η⁵; o etileno é η². Não se confunde com μ, que marca ligante em ponte.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 470–471",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [],
+      "cena": "ligantes"
+    },
+    {
+      "id": "ligante-l-x",
+      "nome": "Classificação L, X e Z (CLC)",
+      "definicao": "Rótulos pelo que o ligante doa ao metal: L doa um par (CO, PR₃), X doa 1 elétron (Cl, H, alquila) e Z aceita um par. O complexo vira [MLₗXₓZ_z], o que permite comparar complexos de aparência diferente.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 510–511",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [],
+      "cena": "ligantes"
+    },
+    {
+      "id": "carbonila-metalica",
+      "nome": "Carbonila metálica",
+      "definicao": "Complexo com CO ligado ao metal pelo carbono. A ligação soma a doação σ do par do CO ao metal e a retrodoação π de orbitais d do metal para os π* do CO.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 478–480",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [],
+      "cena": "retrodoacao"
+    },
+    {
+      "id": "nu-co",
+      "nome": "Frequência ν(CO)",
+      "definicao": "Frequência da vibração de estiramento C–O no infravermelho (CO livre: 2143 cm⁻¹). Quanto maior a retrodoação, menor o ν(CO); por isso funciona como sonda da densidade eletrônica no metal.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 479–480",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [],
+      "cena": "espectro-co"
+    },
+    {
+      "id": "metaloceno",
+      "nome": "Metaloceno",
+      "definicao": "Complexo em sanduíche, com dois anéis ciclopentadienila η⁵ ligados a um metal. O ferroceno tem 18 elétrons; cobaltoceno (19) e niqueloceno (20) têm elétrons extras em orbitais levemente antiligantes.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 497 (Tab. 13.4)",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [],
+      "cena": "ferroceno"
+    },
+    {
+      "id": "ligacao-metal-metal",
+      "nome": "Ligação metal–metal",
+      "definicao": "Ligação direta entre dois átomos de metal, como em Mn₂(CO)₁₀. Na contagem de elétrons, cada ligação simples soma 1 elétron a cada um dos metais, nos dois métodos de contagem.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 473",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [],
+      "cena": "contador"
+    },
+    {
+      "id": "isolobal",
+      "nome": "Fragmentos isolobais",
+      "definicao": "Fragmentos moleculares cujos orbitais de fronteira se parecem em número, simetria, energia e forma, e que por isso se comportam de modo análogo em ligações e reações.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 569 (seção 15.2, que abre com a definição de Hoffmann)",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": []
+    },
+    {
+      "id": "ciclo-catalitico",
+      "nome": "Ciclo catalítico",
+      "definicao": "Sequência de etapas elementares em que o metal passa por várias espécies e volta ao ponto de partida, enquanto reagentes viram produto. O catalisador não é consumido; as espécies costumam alternar entre 16 e 18 elétrons.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 545",
+      "revisao": "ia",
+      "modulo_principal": "catalise-organometalica",
+      "tambem_em": [],
+      "cena": "ciclo"
+    },
+    {
+      "id": "eliminacao-beta",
+      "nome": "Eliminação β de hidreto",
+      "definicao": "Etapa em que um H da posição β de uma alquila passa ao metal, liberando um alceno e formando um hidreto. É o inverso da inserção 1,2 e exige um sítio vago no metal.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 544",
+      "revisao": "ia",
+      "modulo_principal": "catalise-organometalica",
+      "tambem_em": [],
+      "cena": "etapas"
+    },
+    {
+      "id": "hidroformilacao",
+      "nome": "Hidroformilação",
+      "definicao": "Processo em que um alceno reage com CO e H₂ para dar um aldeído, catalisado por complexos de Co ou Rh. O ciclo alterna dissociação, coordenação, inserção, migração, adição oxidativa e eliminação redutiva.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 546–547",
+      "revisao": "ia",
+      "modulo_principal": "catalise-organometalica",
+      "tambem_em": [],
+      "cena": "ciclo"
+    },
+    {
+      "id": "metatese",
+      "nome": "Metátese de olefinas",
+      "definicao": "Troca de pedaços entre alquenos mediada por um carbeno metálico. Pelo mecanismo de Chauvin, o carbeno e o alceno formam um metalociclobutano, que se abre dando um novo alceno e um novo carbeno.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 554–555",
+      "revisao": "ia",
+      "modulo_principal": "catalise-organometalica",
+      "tambem_em": [],
+      "cena": "ciclo"
+    },
+    {
+      "id": "ziegler-natta",
+      "nome": "Polimerização de Ziegler–Natta",
+      "definicao": "Polimerização de alquenos, como o etileno, com catalisadores de titânio e alquil-alumínio. No mecanismo de Cossee–Arlman, o alceno coordena num sítio vago e insere-se na ligação Ti–alquila, alongando a cadeia.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 559–560",
+      "revisao": "ia",
+      "modulo_principal": "catalise-organometalica",
+      "tambem_em": [],
+      "cena": "ciclo"
     }
   ]
 }

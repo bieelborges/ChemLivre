@@ -1,6 +1,6 @@
 # Auditoria automática de UX e acessibilidade
 
-> Gerada por `ferramentas/auditar-ux.mjs` em 2026-12-13: 15 páginas × 2 telas × 2 temas = 60 execuções. Mede (não opina): axe-core, rolagem lateral, sobreposição, alvos de toque, texto miúdo, foco do teclado, palavras por cena.
+> Gerada por `ferramentas/auditar-ux.mjs` em 2026-12-13: 19 páginas × 2 telas × 2 temas = 76 execuções. Mede (não opina): axe-core, rolagem lateral, sobreposição, alvos de toque, texto miúdo, foco do teclado, palavras por cena.
 
 ## /inorganica/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
@@ -15,6 +15,18 @@
 - **Alvos pequenos** (celular, 67): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "duro com duro" (120×28) | button.termo-botao "ácido" (45×28)
 - **Cenas carregadas** (palavras/controles): ancora 168p/39c, pka 119p/18c, nivelamento 127p/22c, tendencias 102p/18c, pearson 121p/21c
 - _Altura da página: 8728px; 8 cenas._
+
+## /inorganica/bioinorganica/
+- **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 8): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | g "His proximal: abrir ficha" (53×27) | g "Fe, forma desoxi: abrir ficha" (24×24)
+- **Cenas carregadas** (palavras/controles): heme-e-curva 137p/10c, anidrase-carbonica 137p/8c
+- _Altura da página: 7742px; 4 cenas._
+
+## /inorganica/bloco-d-e-organometalica/
+- **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 23): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.botao-mini.svelte-18ylwl3 "Diminuir a carga" (44×44) | button.botao-mini.svelte-18ylwl3 "Aumentar a carga" (42×44)
+- **Cenas carregadas** (palavras/controles): contador 212p/66c, ligantes 108p/27c, retrodoacao 129p/9c, espectro-co 137p/13c, ferroceno 155p/12c
+- _Altura da página: 8760px; 6 cenas._
 
 ## /inorganica/blocos-s-e-p-b/
 - **axe serious** `color-contrast` (16×, desktop/light): Elements must meet minimum color contrast ratio thresholds. Ex.: `.ativo[role="tab"][type="button"]`
@@ -36,6 +48,12 @@
 - **Alvos pequenos** (celular, 39): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "EECC" (49×28) | button.termo-botao "Δo" (21×28)
 - **Cenas carregadas** (palavras/controles): ancora 164p/25c, spin 63p/16c, geometrias 127p/5c, campo-ligante 278p/28c
 - _Altura da página: 9289px; 7 cenas._
+
+## /inorganica/catalise-organometalica/
+- **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 6): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | g "Espécie 0: RhCl(PPh3)3, 16 elé" (39×41) | button.termo-botao "adição oxidativa" (135×28)
+- **Cenas carregadas** (palavras/controles): ciclo 200p/21c, etapas 145p/8c
+- _Altura da página: 6396px; 2 cenas._
 
 ## /inorganica/coordenacao-e-isomeria/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
@@ -64,10 +82,16 @@
 - **Cenas carregadas** (palavras/controles): ancora 328p/98c, formas-dos-orbitais 183p/12c, ordem-de-preenchimento 64p/27c, blindagem-e-penetracao 177p/10c, regras-de-slater 181p/16c, tendencias-no-periodo 128p/25c, ionizacao-sucessiva 147p/18c
 - _Altura da página: 12209px; 10 cenas._
 
+## /inorganica/lantanideos-e-actinideos/
+- **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 22): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "contração lantanídica" (182×28) | button.termo-botao "orbitais f" (75×28)
+- **Cenas carregadas** (palavras/controles): contracao 169p/7c, configuracoes-f 188p/33c, orbital-f 190p/10c, magnetismo-ln 107p/19c
+- _Altura da página: 9871px; 6 cenas._
+
 ## /inorganica/mecanismos-de-reacao/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
 - **Alvos pequenos** (celular, 19): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "trans" (44×28) | g "[Cr(H₂O)₆]³⁺: k 2,4 × 10⁻⁶ s⁻¹" (39×35)
-- **Cenas carregadas** (palavras/controles): labilidade 121p/14c, vias 121p/10c, eigen-wilkins 144p/6c
+- **Cenas carregadas** (palavras/controles): labilidade 121p/14c, vias 121p/10c, eigen-wilkins 138p/6c
 - _Altura da página: 8088px; 5 cenas._
 
 ## /inorganica/redox/

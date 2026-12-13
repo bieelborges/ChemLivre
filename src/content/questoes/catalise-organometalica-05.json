@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Percorrendo o ciclo de Monsanto (catalisador de ródio) de volta ao ponto de partida, em quantas das 4 etapas do anel o estado de oxidação do Rh muda?",
+  "alternativas": [
+    {
+      "texto": "Em 2: sobe na adição oxidativa de CH₃I e desce na eliminação redutiva de CH₃COI.",
+      "correta": true,
+      "porque": "Rh(I) → Rh(III) na adição oxidativa e Rh(III) → Rh(I) na eliminação redutiva; a migração da alquila e a coordenação de CO mantêm +3. O ciclo fecha porque as variações se compensam (+2 e −2)."
+    },
+    {
+      "texto": "Em 4: cada etapa muda o estado de oxidação.",
+      "correta": false,
+      "porque": "Só as etapas de adição oxidativa e de eliminação redutiva mudam o EO. A migração da alquila e a coordenação de CO deixam o Rh em +3."
+    },
+    {
+      "texto": "Em 1: só na adição oxidativa; o Rh volta a +1 por uma etapa que não altera o EO.",
+      "correta": false,
+      "porque": "Se o EO só subisse e nada o fizesse descer, o catalisador não voltaria ao Rh(I) de partida. A eliminação redutiva (−2) é o que o devolve."
+    },
+    {
+      "texto": "Em nenhuma: o catalisador não se oxida, ele só acelera a reação.",
+      "correta": false,
+      "porque": "Catalisador é regenerado ao fim do ciclo, mas passa por estados de oxidação diferentes ao longo dele: aqui +1, +3, +3, +3 e de volta a +1."
+    }
+  ],
+  "dicas": [
+    "Liste o EO do Rh em cada espécie do ciclo, na ordem das etapas.",
+    "O EO é +1 no catalisador e +3 nas três espécies seguintes.",
+    "Conte quantas vezes o número muda ao passar de uma espécie à seguinte, voltando ao início."
+  ],
+  "resolucao": "EO ao longo do anel: +1 (catalisador) → +3 → +3 → +3 → +1. Há duas mudanças (+2 e −2); soma zero, por isso o ciclo fecha. Conferido com percursoDoCiclo('monsanto_Rh') e etapa() de src/lib/organometalica.ts.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 550–551 (Fig. 14.20) e p. 535",
+    "dados": "ciclos.monsanto_Rh de src/data/organometalica.json; EO por etapa conferido com conferirCiclo()"
+  },
+  "modulo": "catalise-organometalica",
+  "revisao": "ia"
+}
