@@ -50,7 +50,10 @@ químico (política de 27/11/2026: ver "Revisão e transparência").
    comparar Supabase, Giscus, fórum externo antes; termos e LGPD; chamada oficial e envio de dados reais de experimentos
 Futuro (não fazer agora): tutor de IA, newsletter, cursos pagos, painel administrativo.
 
-## Estado atual (09/12/2026)
+## Estado atual (13/12/2026)
+- **Os 16 módulos da trilha estão construídos** (todos `estado: em-breve`, nenhum `disponivel` antes da conferência do Gabriel). Em 13/12/2026 foram feitos 8b, 11, 12, 13, 14 (14a `bloco-d-e-organometalica` e 14b `catalise-organometalica`), 15 e 16, com revisão em `docs/revisoes/` e entrada no `DIARIO.md` ("decidi por você", itens para revisar). **Próximo:** conferência do Gabriel por módulo (`docs/revisoes/ROTEIRO_CONFERENCIA.md`), correções, depois Fase 6. O texto desses módulos saiu de um redator reserva (o Antigravity entregou fora do contrato).
+
+## Estado anterior (09/12/2026)
 - **Fases 0–4 concluídas.** Fase 1 (esqueleto, Lighthouse 100×4), Fase 2 (módulo VSEPR, `estado: disponivel` após revisão),
   Fase 3 (bancada [Co(acac)₃] + UV-Vis em `/laboratorio/co-acac3`), Fase 4 (`/equipamentos`: espectrofotômetro por dentro; figura gerada por
   `ferramentas/gerar-espectrofotometro.mjs`, kit MIT em `ferramentas/anatomia-kit/`, texto em `src/data/equipamentos/`). **Fase 5 em andamento, onda A (módulos 1, 3 e 4) refeita no formato "visual primeiro" em 09/12/2026**, commitada (ffe50cc) e à espera da conferência do Gabriel:

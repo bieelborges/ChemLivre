@@ -649,3 +649,28 @@ Operações de simetria (eixos de rotação, planos especulares, ...) seria a mo
 - Cr(II) "de spin baixo" na p. 385: conferir no original em inglês (provável erro de tradução).
 - Eteno/etino montados pelas regras do livro; Raman da água deduzido (p. 110 + 626).
 - Novos níveis t₁g + t₂u no diagrama do campo ligante (modos π).
+
+
+## 13/12/2026 — Módulos 8b, 11, 12, 13, 14 (14a e 14b), 15 e 16 construídos (estado `em-breve`)
+
+**O que fizemos.** Você saiu do computador e me deixou decidir; construí, em ordem, 12 → 13 → 14a/14b → 15 → 16 → 11 → 8b, com a equipe enxuta (bibliógrafo → construtor ║ redator → um revisor), a suíte, o build e a auditoria de UX antes de cada commit (f57fd11, d893810, 2abd811). Nenhum módulo virou `disponivel`; nada foi publicado (sem push). Ao fim: 1370 testes, 30 páginas, auditoria sem achados nesses módulos. Os revisores conferiram os números com as páginas citadas e acharam sobretudo frases sem fonte (corrigidas): ver `docs/revisoes/*.md`.
+
+**Exceção ao combinado.** Você pediu que o Antigravity escrevesse os textos. Os textos dele não estavam no formato do contrato (cenas, legendas ≤ 50 palavras, `Entenda melhor` com página, 5 questões com `porque`), então usei um redator reserva (Sonnet) para o MDX, o glossário e as questões. Os rascunhos dele do 8b e do 11 (que ele começou sem autorização) foram avaliados e refeitos: no 11 o cálculo de d² estava errado; no 8b havia estados "mais estáveis", uma equação e afirmações sem fonte. Os arquivos inválidos dele estão em `docs/entregas-externas/`.
+
+**Decidi por você** (cada contrato tem as "Decisões", ver "Recomendo"):
+- **12:** só Miessler + extras de Housecroft/Cotton, tudo em concentração. **13:** série de Chernyaev nas sínteses; só a Tab. 12.1; Marcus e fotoquímica fora; V²⁺ lábil pelo critério de 1 min × "lento" na grade d³, declarado.
+- **14:** dividido em 14a (18 elétrons, ligantes, ligação) e 14b (catálise, página nova `catalise-organometalica`); os dois métodos de contagem lado a lado, método iônico nos ciclos; números do Wilkinson e do Wacker marcados "calculado"; Wacker só até a etapa 3; metátese e Ziegler–Natta qualitativos; descritiva do bloco d adiada.
+- **15:** raios de Ln³⁺ em NC 8 único (Housecroft); funções radiais só qualitativas (esquema "sem escala"); efeito antena `[PENDENTE_FONTE]`; actinídeos só no `Entenda melhor`. **16:** versão enxuta, sem PDB, curva de Hill **ilustrativa** (P₅₀ de desenho).
+- **11:** Tanabe–Sugano só d² e d⁸ (matriz deduzida, "a conferir"; o acervo não traz as de d³–d⁷). **8b:** "estado máximo" nos grupos 16–18 (as fontes não dizem o mais estável).
+
+**O que aprendi (conceito novo: `display: block` global em tabelas).** Uma regra de estilo da página (`.texto table { display: block; overflow-x: auto }`) servia às tabelas do texto, mas também fazia a tabela de um componente rolar sozinha, e a auditoria acusou "região rolável sem acesso por teclado". Lição: regra global de elemento vaza para dentro dos componentes; o componente que precisa de outro comportamento sobrescreve com seletor mais específico e dá a quem rola o `tabindex` e o foco visível.
+
+**Para o Gabriel revisar** (por módulo, o que o revisor pediu para você olhar primeiro):
+- **11:** a matriz do Tanabe–Sugano d²/d⁸ (fechar com Lever ou Tanabe e Sugano 1954); o ν₂/B = 21,5 impresso × 22,5 calculado em Δo/B = 10; ε d–d (Housecroft 1–10 × Miessler 5–50, 1–20, ≤ 20); contribuição orbital; MnO₄⁻ tetraédrico no esquema octaédrico.
+- **13:** cena Eigen–Wilkins (Problema 12.7, "pergunta aberta"); Q5 e Taube (⁵¹Cr do Miessler × traçador de cloreto do Housecroft); contraste "efeito trans cinético × influência trans termodinâmica" (nosso).
+- **14a/14b:** ferroceno (Fig. 13.28, p. 496); unidade "nm" da Tab. 13.3 (provável erro da tradução); Co₂(CO)₈, CpNi(NO), Ir-NO e RhCl(PPh₃)₂ = 14 e⁻ (cálculo nosso); "EO não muda" nas etapas (derivação nossa); Ni(CO)₃ na Q3 (transitório).
+- **15:** Q5 (banda larga em complexo de Ln³⁺); esquema da blindagem do 4f com cargas de desenho; Landé × livro (Sm, Dy, Ho, até 0,02 μB, causa não explicada); Lr (CRC 7s²7p¹ × Housecroft 6d¹); erro de impressão "Lu" por "Yb" (p. 749).
+- **16:** Fe da oxi-Hb (Housecroft Fe(III)+O₂⁻; o Cotton 1972 não atribui estado de oxidação); 40 pm × 0,7–0,8 Å; t½ com enzima ≈ 1,9 µs é estimativa nossa; P₅₀ de desenho.
+- **8b:** C₆₀ "3,7 Å" (parece a cavidade); catenação (definição do Housecroft p. 343); He ausente da tabela; Pb e Bi "mais estáveis" pelo Housecroft p. 297.
+- Pendente de fonte: Cr(II) spin baixo (Miessler em inglês); efeito antena (Bünzli e Piguet 2005, Weissman 1942); página impressa do CRC (série eletroquímica).
+- Itens abertos dos revisores (detalhes) estão nas tabelas de `docs/revisoes/`.
