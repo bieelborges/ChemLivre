@@ -98,6 +98,9 @@
         },
         {
           "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "espectroscopia-e-magnetismo"
         }
       ],
       "cena": "ordem-de-preenchimento"
@@ -1226,7 +1229,12 @@
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 265",
       "revisao": "ia",
       "modulo_principal": "blocos-s-e-p",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "blocos-s-e-p-b",
+          "cena": "ancora"
+        }
+      ],
       "cena": "grupo-13"
     },
     {
@@ -1698,11 +1706,12 @@
     {
       "id": "catenacao",
       "nome": "Catenação",
-      "definicao": "Capacidade de átomos de um mesmo elemento ligarem-se entre si formando cadeias abertas, ramificadas ou anéis estáveis, muito pronunciada no carbono e presente no enxofre e no fósforo.",
-      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 267–268",
+      "definicao": "Capacidade de átomos de um mesmo elemento ligarem-se entre si formando cadeias abertas, ramificadas ou anéis estáveis, muito pronunciada no carbono e também presente no enxofre.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 343",
       "revisao": "ia",
       "modulo_principal": "blocos-s-e-p-b",
-      "tambem_em": []
+      "tambem_em": [],
+      "cena": "alotropos"
     },
     {
       "id": "alotropo",
@@ -1711,16 +1720,18 @@
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 268",
       "revisao": "ia",
       "modulo_principal": "blocos-s-e-p-b",
-      "tambem_em": []
+      "tambem_em": [],
+      "cena": "alotropos"
     },
     {
       "id": "inter-halogenio",
       "nome": "Inter-halogênio",
-      "definicao": "Composto molecular formado exclusivamente pela combinação de dois halogênios diferentes (fórmula geral XYₙ), no qual o halogênio central X é sempre o menos eletronegativo e mais volumoso.",
-      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 289",
+      "definicao": "Composto que reúne dois ou mais halogênios diferentes (fórmula geral XYₙ); quanto maior o halogênio central, mais átomos de flúor ele comporta.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 293",
       "revisao": "ia",
       "modulo_principal": "blocos-s-e-p-b",
-      "tambem_em": []
+      "tambem_em": [],
+      "cena": "inter-halogenios"
     },
     {
       "id": "efeito-trans",
@@ -2137,6 +2148,121 @@
       "modulo_principal": "catalise-organometalica",
       "tambem_em": [],
       "cena": "ciclo"
+    },
+    {
+      "id": "microestado",
+      "nome": "Microestado",
+      "definicao": "Uma forma específica de distribuir os elétrons de uma subcamada pelos spin-orbitais, sem repetir nenhum (Pauli). Cada microestado tem um ML e um MS; contá-los é o primeiro passo para achar os termos.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 398–399 (nota IV e Tabela 11.2)",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "microestados"
+    },
+    {
+      "id": "termo-espectroscopico",
+      "nome": "Termo espectroscópico",
+      "definicao": "Rótulo de um grupo de microestados com o mesmo L e o mesmo S, escrito como 2S+1 e uma letra (S, P, D, F…). Um íon livre dⁿ tem vários termos, e cada um tem a sua energia.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 397–402 (Tabelas 11.2 a 11.4)",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "microestados"
+    },
+    {
+      "id": "regra-de-laporte",
+      "nome": "Regra de Laporte",
+      "definicao": "Proíbe transições eletrônicas entre estados de mesma paridade. As transições d–d são g → g e, em complexos com centro de inversão, só aparecem fracas, por acoplamento vibrônico.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 405–406",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "selecao"
+    },
+    {
+      "id": "regra-de-spin",
+      "nome": "Regra de seleção de spin",
+      "definicao": "Proíbe transições entre estados de multiplicidade de spin diferente. O acoplamento spin–órbita a relaxa um pouco, e por isso as bandas proibidas pelo spin aparecem muito fracas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 405–406",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "selecao"
+    },
+    {
+      "id": "parametro-de-racah",
+      "nome": "Parâmetro de Racah B",
+      "definicao": "Medida da repulsão entre os elétrons d de um íon. Aparece nas energias dos termos (em d², ³P − ³F = 15B) e, ajustado ao espectro, dá o B do complexo, menor que o do íon livre.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 409; Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 578",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "tanabe-sugano"
+    },
+    {
+      "id": "efeito-nefelauxetico",
+      "nome": "Efeito nefelauxético",
+      "definicao": "Redução do parâmetro de Racah B do íon no complexo em relação ao íon livre, porque os elétrons se espalham pelos orbitais moleculares e se repelem menos. Cresce com o poder do ligante e do metal.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 578–579 (Tabela 20.6, eq. 20.9)",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "tanabe-sugano"
+    },
+    {
+      "id": "diagrama-de-tanabe-sugano",
+      "nome": "Diagrama de Tanabe–Sugano",
+      "definicao": "Gráfico da energia de cada estado de um íon dⁿ em campo octaédrico, em unidades de B, contra Δo/B, tomando o estado fundamental como zero. Serve para atribuir bandas do espectro e obter Δo e B.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 408–409 e 419",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "tanabe-sugano"
+    },
+    {
+      "id": "lmct",
+      "nome": "Transferência de carga ligante → metal (LMCT)",
+      "definicao": "Absorção em que um elétron passa de um orbital de caráter ligante para um orbital de caráter metálico, reduzindo formalmente o metal. É totalmente permitida e muito intensa, como no MnO₄⁻.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 421–422",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "transferencia-de-carga"
+    },
+    {
+      "id": "mlct",
+      "nome": "Transferência de carga metal → ligante (MLCT)",
+      "definicao": "Absorção em que um elétron passa de um orbital do metal para um orbital π* vazio do ligante, oxidando formalmente o metal. É típica de ligantes como CO, CN⁻ e bipiridina.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 421–423",
+      "revisao": "ia",
+      "modulo_principal": "espectroscopia-e-magnetismo",
+      "tambem_em": [],
+      "cena": "transferencia-de-carga"
+    },
+    {
+      "id": "fulereno",
+      "nome": "Fulereno",
+      "definicao": "Alótropo do carbono em forma de gaiola fechada de anéis de cinco e seis átomos fundidos, como o C₆₀. Os pentágonos curvam a folha de grafite; nos hexágonos há ligações C–C mais curtas.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 273–274",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p-b",
+      "tambem_em": [],
+      "cena": "alotropos"
+    },
+    {
+      "id": "oxoacido",
+      "nome": "Oxoácido",
+      "definicao": "Ácido em que o hidrogênio ácido está ligado a um oxigênio que, por sua vez, liga-se a um átomo central, como HNO₃, H₃PO₄, H₂SO₄ e HClO₄. A força costuma crescer com os O terminais.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 181",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p-b",
+      "tambem_em": [
+        {
+          "modulo": "acidos-e-bases",
+          "cena": "pka"
+        }
+      ],
+      "cena": "oxoacidos"
     }
   ]
 }

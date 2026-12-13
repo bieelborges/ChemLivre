@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "blocos-s-e-p-b",
+  "enunciado": "Entre os haletos do grupo 14, qual par descreve o estado de oxidação mais estável do germânio e do chumbo, nessa ordem?",
+  "alternativas": [
+    {
+      "texto": "Ge +4 e Pb +2.",
+      "correta": true,
+      "porque": "É o que o livro afirma: GeX₄ é mais estável que GeX₂, e os haletos mais estáveis do chumbo são PbX₂. O +4 do grupo perde força descendo (efeito do par inerte)."
+    },
+    {
+      "texto": "Ge +4 e Pb +4, porque os dois são do grupo 14.",
+      "correta": false,
+      "porque": "No chumbo, o estado mais estável entre os haletos é +2, não o +4 do grupo."
+    },
+    {
+      "texto": "Ge +2 e Pb +2, porque o par $ns^2$ sempre fica fora das ligações.",
+      "correta": false,
+      "porque": "No germânio o livro diz que GeX₄ é mais estável que GeX₂; o efeito do par inerte cresce descendo o grupo, não é igual em todos os elementos."
+    },
+    {
+      "texto": "Ge +2 e Pb +4, porque o estado mais alto é o mais estável nos elementos pesados.",
+      "correta": false,
+      "porque": "Está invertido: o estado mais alto perde importância nos elementos pesados. É o Pb que prefere +2."
+    }
+  ],
+  "dicas": [
+    "Lembre o que acontece com o estado do grupo (+4) quando se desce de Ge para Pb.",
+    "O livro compara haletos: GeX₄ contra GeX₂, e PbX₄ contra PbX₂.",
+    "No mapa da âncora, procure as casas com contorno grosso do grupo 14 e leia o estado."
+  ],
+  "resolucao": "No mapa, só Ge e Pb têm \"estado mais estável\" afirmado no grupo 14: Ge +4 e Pb +2, ou seja, o Pb fica duas unidades abaixo do estado do grupo (+4). Para o estanho o livro não escolhe um estado.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 279; Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 297 e 364",
+    "dados": "estadoMaisEstavel('Ge') = +4 e estadoMaisEstavel('Pb') = +2 em src/lib/blocos-s-e-p-b.ts (parInerte(14).cai = true)"
+  },
+  "revisao": "ia"
+}

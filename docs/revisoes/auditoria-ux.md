@@ -29,13 +29,10 @@
 - _Altura da página: 8760px; 6 cenas._
 
 ## /inorganica/blocos-s-e-p-b/
-- **axe serious** `color-contrast` (16×, desktop/light): Elements must meet minimum color contrast ratio thresholds. Ex.: `.ativo[role="tab"][type="button"]`
-- **axe moderate** `heading-order` (4×, desktop/light): Heading levels should only increase by one. Ex.: `div[aria-label="Alótropos de C"] > article:nth-child(1) > h4`
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
-- **axe serious** `color-contrast` (6×, desktop/dark): Elements must meet minimum color contrast ratio thresholds. Ex.: `.ativo[role="tab"][type="button"]`
-- **axe moderate** `heading-order` (4×, desktop/dark): Heading levels should only increase by one. Ex.: `div[aria-label="Alótropos de C"] > article:nth-child(1) > h4`
-- **Alvos pequenos** (celular, 17): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.svelte-116cmm7.ativo "Grupo 14" (86×31) | button.svelte-116cmm7 "Grupo 15" (83×31)
-- _Altura da página: 3127px; 6 cenas._
+- **Alvos pequenos** (celular, 25): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.casa.svelte-116cmm7 "N (nitrogênio): estados citado" (24×245) | button.casa.svelte-116cmm7 "F (flúor): estados citados −1" (24×72)
+- **Cenas carregadas** (palavras/controles): ancora 228p/33c, alotropos 173p/13c, inter-halogenios 140p/18c, gases-nobres 134p/24c
+- _Altura da página: 8677px; 6 cenas._
 
 ## /inorganica/blocos-s-e-p/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
@@ -68,9 +65,10 @@
 - _Altura da página: 9221px; 6 cenas._
 
 ## /inorganica/espectroscopia-e-magnetismo/
-- **Alvos pequenos** (desktop, 2): input#dqb-slider.svelte-ynxna9 (1076×16) | button.link-botao "Reportar erro" (91×20)
-- **Alvos pequenos** (celular, 10): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | input#dqb-slider.svelte-ynxna9 (290×16) | button.svelte-gyso3p "0" (33×30)
-- _Altura da página: 1982px; 2 cenas._
+- **Alvos pequenos** (desktop, 2): g "Estado ³A₂g" (92×24) | button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 19): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | g "Estado ³A₂g" (64×22) | g "Estado ³T₁g(P)" (64×22)
+- **Cenas carregadas** (palavras/controles): tanabe-sugano 178p/13c, microestados 142p/6c, selecao 132p/11c
+- _Altura da página: 9804px; 7 cenas._
 
 ## /inorganica/estrutura-atomica/
 - **Alvos pequenos** (desktop, 3): g "Núcleo: 8 prótons, carga +8. E" (22×22) | g "Núcleo: 8 prótons, carga +8. E" (22×22) | button.link-botao "Reportar erro" (91×20)
@@ -85,7 +83,7 @@
 ## /inorganica/lantanideos-e-actinideos/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
 - **Alvos pequenos** (celular, 22): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "contração lantanídica" (182×28) | button.termo-botao "orbitais f" (75×28)
-- **Cenas carregadas** (palavras/controles): contracao 169p/7c, configuracoes-f 188p/33c, orbital-f 190p/10c, magnetismo-ln 107p/19c
+- **Cenas carregadas** (palavras/controles): contracao 169p/7c, configuracoes-f 188p/33c, orbital-f 191p/10c, magnetismo-ln 107p/19c
 - _Altura da página: 9871px; 6 cenas._
 
 ## /inorganica/mecanismos-de-reacao/

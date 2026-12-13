@@ -1,0 +1,55 @@
+{
+  "tipo": "diagrama",
+  "modulo": "blocos-s-e-p-b",
+  "enunciado": "Monte a descrição do XeF₄ pelo VSEPR: complete cada lacuna.",
+  "lacunas": [
+    {
+      "rotulo": "Estado de oxidação do Xe (cada F é −1)",
+      "opcoes": [
+        "+2",
+        "+4",
+        "+6"
+      ],
+      "correta": "+4"
+    },
+    {
+      "rotulo": "Pares isolados no Xe",
+      "opcoes": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correta": "2"
+    },
+    {
+      "rotulo": "Notação AXₙEₘ",
+      "opcoes": [
+        "AX₄E",
+        "AX₄E₂",
+        "AX₄E₃"
+      ],
+      "correta": "AX₄E₂"
+    },
+    {
+      "rotulo": "Geometria",
+      "opcoes": [
+        "tetraédrica",
+        "quadrada plana",
+        "gangorra"
+      ],
+      "correta": "quadrada plana"
+    }
+  ],
+  "dicas": [
+    "Quatro F, cada um −1, dão ao Xe o estado +4.",
+    "Do Xe (8 elétrons de valência) restam 4 elétrons após usar 4 nas ligações: são 2 pares.",
+    "Seis domínios de elétrons formam um octaedro; os dois pares isolados ficam em posições opostas."
+  ],
+  "resolucao": "XeF₄: estado +4, 4 ligantes e 2 pares isolados, AX₄E₂, geometria quadrada plana (os dois pares ficam em lados opostos do octaedro). O livro confirma que XeF₄ é plana quadrada, como o VSEPR prevê.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 297 (Tab. 8.17 e texto)",
+    "dados": "geometriaXe('XeF4'): contagem AX4E2, estado +4, geometria quadrada plana, conferida com a linha do livro em src/lib/blocos-s-e-p-b.ts"
+  },
+  "revisao": "ia"
+}

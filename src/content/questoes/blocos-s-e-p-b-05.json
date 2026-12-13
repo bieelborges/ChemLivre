@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "blocos-s-e-p-b",
+  "enunciado": "Na Tabela 8.15, qual halogênio central forma uma molécula neutra com sete átomos de flúor, e qual a contagem VSEPR da molécula de cinco flúor do mesmo central?",
+  "alternativas": [
+    {
+      "texto": "O iodo (IF₇); IF₅ é AX₅E.",
+      "correta": true,
+      "porque": "Só o iodo aparece com sete F na tabela; o livro atribui isso ao tamanho do átomo central. No IF₅ (+5), restam 1 par isolado: AX₅E, pirâmide de base quadrada."
+    },
+    {
+      "texto": "O cloro (ClF₇); ClF₅ é AX₅.",
+      "correta": false,
+      "porque": "A tabela não traz ClF₇; Cl e Br param em cinco F. E a contagem do pentafluoreto tem um par isolado, AX₅E, não AX₅."
+    },
+    {
+      "texto": "O bromo (BrF₇); BrF₅ é AX₅E₂.",
+      "correta": false,
+      "porque": "A tabela não traz BrF₇. No BrF₅ o Br está em +5: 7 − 5 = 2 elétrons, 1 par isolado, AX₅E (não E₂)."
+    },
+    {
+      "texto": "O iodo (IF₇); IF₅ é AX₅E₂.",
+      "correta": false,
+      "porque": "O iodo está certo, mas o IF₅ tem estado +5 e só 1 par isolado: AX₅E."
+    }
+  ],
+  "dicas": [
+    "Na grade, procure a linha +7 e veja qual coluna tem molécula.",
+    "Para a contagem: o halogênio tem 7 elétrons de valência e cada F usa 1.",
+    "Em +5, restam 7 − 5 = 2 elétrons: quantos pares isolados?"
+  ],
+  "resolucao": "Na linha +7, só o iodo tem espécie neutra: IF₇ (AX₇, zero par isolado). Na linha +5, ClF₅, BrF₅ e IF₅ têm um par isolado: AX₅E, pirâmide de base quadrada. A grade vazia para Cl e Br em +7 diz só que a tabela não traz essas espécies.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 293–294 (Tab. 8.15)",
+    "dados": "gradeInterHalogenios(): linha +7 só com IF₇; linha +5 com ClF₅, BrF₅, IF₅, todos AX₅E (pirâmide de base quadrada), em src/lib/blocos-s-e-p-b.ts"
+  },
+  "revisao": "ia"
+}

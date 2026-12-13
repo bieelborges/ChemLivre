@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O íon $\\ce{Ni^2+}$ livre tem configuração $d^8$. Pelas regras de Hund, qual é o termo espectroscópico do estado fundamental?",
+  "alternativas": [
+    {
+      "texto": "$^3F$",
+      "correta": true,
+      "porque": "Os termos de $d^8$ são os de $d^2$ (elétrons e buracos): ³F, ³P, ¹G, ¹D e ¹S. Dois elétrons desemparelhados dão a maior multiplicidade (3) e, entre os tripletos, o maior L é o F."
+    },
+    {
+      "texto": "$^3P$",
+      "correta": false,
+      "porque": "É um tripleto, como o ³F, mas tem L menor. Pela segunda regra de Hund, com a mesma multiplicidade vale o maior L, então o ³F fica abaixo."
+    },
+    {
+      "texto": "$^1G$",
+      "correta": false,
+      "porque": "Tem o maior L da lista, mas é um singleto. A primeira regra vem antes: vale a maior multiplicidade, e só depois o maior L."
+    },
+    {
+      "texto": "$^5D$",
+      "correta": false,
+      "porque": "Exigiria quatro elétrons desemparelhados, e $d^8$ só tem dois. O ⁵D é o fundamental de $d^4$ spin alto, não de $d^8$."
+    }
+  ],
+  "dicas": [
+    "Termos de dⁿ e de d¹⁰⁻ⁿ são os mesmos: troque elétrons por buracos. Quantos buracos tem $d^8$?",
+    "Liste os termos de $d^2$ e separe os de maior multiplicidade.",
+    "Entre os tripletos, qual tem o maior L?"
+  ],
+  "resolucao": "$d^8$ equivale a $d^2$ (dois buracos): ³F, ³P, ¹G, ¹D, ¹S (conferido com termos(2, 2) de src/lib/espectroscopia-e-magnetismo.ts, e termoFundamental(2, 8) dá ³F). Hund: primeiro o maior S (tripletos), depois o maior L (F > P). O fundamental é ³F; em Oh ele se divide em ³A₂g, ³T₂g e ³T₁g, e o ³A₂g é o fundamental do $[\\ce{Ni(H2O)6}]^{2+}$.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 402–405 (Tabelas 11.4 e 11.5, regras de Hund) e p. 408 (Tabela 11.6)",
+    "dados": "termos e termo fundamental conferidos com termos() e termoFundamental() de src/lib/espectroscopia-e-magnetismo.ts"
+  },
+  "modulo": "espectroscopia-e-magnetismo",
+  "revisao": "ia"
+}

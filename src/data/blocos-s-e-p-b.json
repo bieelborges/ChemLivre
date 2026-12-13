@@ -1,0 +1,694 @@
+{
+  "_leia": "Dados do módulo 8b (Blocos s e p, parte B: grupos 14 a 18). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8 (p. 267–299); página IMPRESSA = página do PDF − 15. Complemento: Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005 (página impressa = PDF − 37), só onde o Miessler não traz o dado. Estados de oxidação: cada estado vem de um composto CITADO na página indicada; o número é calculado por nós pela regra usual (F sempre −1, O −2 exceto peróxidos e OF2), não é transcrito. 'mais_estavel' só existe quando o livro AFIRMA qual estado é o mais estável; null = as fontes do acervo não dizem (NUNCA significa 'não existe'). Elemento sem estados citados: lista vazia e nota. Equações: todas escritas no livro (balanceada_por_nos: false). Substitui um rascunho anterior não conferido. Estado de revisão: 'ia'.",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8, p. 267–299",
+  "revisao": "ia",
+
+  "convencoes": {
+    "eletronegatividade": "Escala de Allen (J. B. Mann, T. L. Meek e L. C. Allen, J. Am. Chem. Soc., 2000, 122, 2780), a mesma de todas as tabelas de propriedades do cap. 8 do Miessler. Não é a escala de Pauling.",
+    "energia_ionizacao": "1ª energia de ionização em kJ/mol (C. E. Moore, NSRDS-NBS 34, 1970), como nas tabelas do Miessler.",
+    "fonte": "Miessler, 5ª ed., p. 267 (rodapé da Tabela 8.7, repetido nas Tabelas 8.9, 8.11, 8.14 e 8.16)"
+  },
+
+  "grupos": [
+    { "grupo": 14, "nome": "Grupo 14", "estado_do_grupo": 4, "carater": "do não metal (C) aos metais Sn e Pb, com Si e Ge semimetálicos", "fonte": "Miessler, 5ª ed., p. 267" },
+    { "grupo": 15, "nome": "Grupo 15", "estado_do_grupo": 5, "carater": "de não metais (N, P) ao metal Bi, com As e Sb intermediários", "fonte": "Miessler, 5ª ed., p. 279" },
+    { "grupo": 16, "nome": "Grupo 16 (calcogênios)", "estado_do_grupo": 6, "carater": "de não metais (O, S, Se) ao metal Po, com Te intermediário", "fonte": "Miessler, 5ª ed., p. 285" },
+    { "grupo": 17, "nome": "Grupo 17 (halogênios)", "estado_do_grupo": 7, "carater": "todos diatômicos e bons oxidantes; F₂ é o oxidante mais forte entre os elementos", "fonte": "Miessler, 5ª ed., p. 290–291" },
+    { "grupo": 18, "nome": "Grupo 18 (gases nobres)", "estado_do_grupo": 8, "carater": "a química conhecida é quase toda do xenônio, com F, O e Cl; um pouco do criptônio", "fonte": "Miessler, 5ª ed., p. 297" }
+  ],
+
+  "elementos": [
+    {
+      "simbolo": "C", "nome": "carbono", "grupo": 14, "periodo": 2,
+      "energia_ionizacao_kJ_mol": { "valor": 1086, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "eletronegatividade_allen": { "valor": 2.544, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_fusao_C": { "valor": 4100, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7) e p. 274 ('4100 °C para o diamante')" },
+      "ponto_ebulicao_C": { "valor": null, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7: nota 'sublima', sem valor)" },
+      "estados": [
+        { "estado": 4, "exemplo": "CO₂", "fonte": "Miessler, 5ª ed., p. 275–276" },
+        { "estado": 2, "exemplo": "CO (o carbono faz formalmente só três ligações)", "fonte": "Miessler, 5ª ed., p. 275" },
+        { "estado": -4, "exemplo": "Al₄C₃ (íon C⁴⁻, carbeto)", "fonte": "Miessler, 5ª ed., p. 276" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Si", "nome": "silício", "grupo": 14, "periodo": 3,
+      "energia_ionizacao_kJ_mol": { "valor": 786, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "eletronegatividade_allen": { "valor": 1.916, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_fusao_C": { "valor": 1420, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_ebulicao_C": { "valor": 3280, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7, valor aproximado)" },
+      "estados": [
+        { "estado": 4, "exemplo": "SiO₂ (quartzo, silicatos)", "fonte": "Miessler, 5ª ed., p. 277" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Ge", "nome": "germânio", "grupo": 14, "periodo": 4,
+      "energia_ionizacao_kJ_mol": { "valor": 762, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "eletronegatividade_allen": { "valor": 1.994, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_fusao_C": { "valor": 945, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_ebulicao_C": { "valor": 2850, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "estados": [
+        { "estado": 4, "exemplo": "GeX₄", "fonte": "Miessler, 5ª ed., p. 279" },
+        { "estado": 2, "exemplo": "GeX₂", "fonte": "Miessler, 5ª ed., p. 279" }
+      ],
+      "mais_estavel": { "estado": 4, "nota": "entre os haletos: GeX₄ é mais estável que GeX₂", "fonte": "Miessler, 5ª ed., p. 279; Housecroft e Sharpe, 2ª ed., p. 364" },
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Sn", "nome": "estanho", "grupo": 14, "periodo": 5,
+      "energia_ionizacao_kJ_mol": { "valor": 709, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "eletronegatividade_allen": { "valor": 1.824, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_fusao_C": { "valor": 232, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_ebulicao_C": { "valor": 2623, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "estados": [
+        { "estado": 4, "exemplo": "SnX₄", "fonte": "Miessler, 5ª ed., p. 279" },
+        { "estado": 2, "exemplo": "SnCl₂ (molécula angular no gás: par isolado ativo)", "fonte": "Miessler, 5ª ed., p. 279" }
+      ],
+      "mais_estavel": null,
+      "nota": "O livro diz só que o +2 ganha importância de Ge para Pb; não escolhe um estado mais estável para o Sn.",
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Pb", "nome": "chumbo", "grupo": 14, "periodo": 6,
+      "energia_ionizacao_kJ_mol": { "valor": 716, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "eletronegatividade_allen": { "valor": 1.854, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_fusao_C": { "valor": 327, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "ponto_ebulicao_C": { "valor": 1751, "fonte": "Miessler, 5ª ed., p. 267 (Tabela 8.7)" },
+      "estados": [
+        { "estado": 4, "exemplo": "PbX₄ (o PbF₄ se decompõe em PbF₂ e F₂ ao aquecer)", "fonte": "Miessler, 5ª ed., p. 279; Housecroft e Sharpe, 2ª ed., p. 364" },
+        { "estado": 2, "exemplo": "PbX₂", "fonte": "Miessler, 5ª ed., p. 279" }
+      ],
+      "mais_estavel": { "estado": 2, "nota": "os haletos mais estáveis do chumbo são PbX₂; é um exemplo do efeito do par inerte", "fonte": "Miessler, 5ª ed., p. 279; Housecroft e Sharpe, 2ª ed., p. 297" },
+      "revisao": "ia"
+    },
+
+    {
+      "simbolo": "N", "nome": "nitrogênio", "grupo": 15, "periodo": 2,
+      "energia_ionizacao_kJ_mol": { "valor": 1402, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "eletronegatividade_allen": { "valor": 3.066, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "ponto_fusao_C": { "valor": -210, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "ponto_ebulicao_C": { "valor": -195.8, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "estados": [
+        { "estado": 5, "exemplo": "N₂O₅, HNO₃, NO₃⁻", "fonte": "Miessler, 5ª ed., p. 284 (Tabela 8.10)" },
+        { "estado": 4, "exemplo": "NO₂ (marrom, paramagnético) ⇌ N₂O₄ (incolor, diamagnético)", "fonte": "Miessler, 5ª ed., p. 283–284" },
+        { "estado": 3, "exemplo": "N₂O₃, HNO₂", "fonte": "Miessler, 5ª ed., p. 284 (Tabela 8.10)" },
+        { "estado": 2, "exemplo": "NO (paramagnético)", "fonte": "Miessler, 5ª ed., p. 284 (Tabela 8.10)" },
+        { "estado": 1, "exemplo": "N₂O", "fonte": "Miessler, 5ª ed., p. 284 (Tabela 8.10)" },
+        { "estado": -1, "exemplo": "NH₂OH", "fonte": "Housecroft e Sharpe, 2ª ed., p. 385" },
+        { "estado": -2, "exemplo": "N₂H₄ (hidrazina)", "fonte": "Miessler, 5ª ed., p. 281" },
+        { "estado": -3, "exemplo": "NH₃", "fonte": "Miessler, 5ª ed., p. 281" }
+      ],
+      "mais_estavel": null,
+      "nota": "Em meio aquoso o nitrogênio aparece em todos os estados de +5 a −3 (Housecroft e Sharpe, 2ª ed., p. 385).",
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "P", "nome": "fósforo", "grupo": 15, "periodo": 3,
+      "energia_ionizacao_kJ_mol": { "valor": 1012, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "eletronegatividade_allen": { "valor": 2.053, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "ponto_fusao_C": { "valor": 44, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9, α-P₄)" },
+      "ponto_ebulicao_C": { "valor": 280.5, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "estados": [
+        { "estado": 5, "exemplo": "PCl₅, POCl₃, P₄O₁₀, H₃PO₄", "fonte": "Miessler, 5ª ed., p. 280 e 283" },
+        { "estado": 3, "exemplo": "PCl₃", "fonte": "Miessler, 5ª ed., p. 280" },
+        { "estado": -3, "exemplo": "PH₃ (fosfina, gás muito tóxico)", "fonte": "Miessler, 5ª ed., p. 282" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "As", "nome": "arsênio", "grupo": 15, "periodo": 4,
+      "energia_ionizacao_kJ_mol": { "valor": 947, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "eletronegatividade_allen": { "valor": 2.211, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "ponto_fusao_C": { "valor": null, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9: sublima a 615 °C)" },
+      "ponto_ebulicao_C": { "valor": null, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9: sublima a 615 °C)" },
+      "estados": [
+        { "estado": 5, "exemplo": "[AsF₆]⁻ (no sal N₅⁺[AsF₆]⁻)", "fonte": "Miessler, 5ª ed., p. 281" },
+        { "estado": 3, "exemplo": "[As(N₃)₄]⁻", "fonte": "Miessler, 5ª ed., p. 281" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Sb", "nome": "antimônio", "grupo": 15, "periodo": 5,
+      "energia_ionizacao_kJ_mol": { "valor": 834, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "eletronegatividade_allen": { "valor": 1.984, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "ponto_fusao_C": { "valor": 631, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "ponto_ebulicao_C": { "valor": 1587, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "estados": [
+        { "estado": 5, "exemplo": "[SbF₆]⁻ (no sal [N₂F][SbF₆])", "fonte": "Miessler, 5ª ed., p. 282" },
+        { "estado": 3, "exemplo": "[Sb(N₃)₄]⁻", "fonte": "Miessler, 5ª ed., p. 281" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Bi", "nome": "bismuto", "grupo": 15, "periodo": 6,
+      "energia_ionizacao_kJ_mol": { "valor": 703, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "eletronegatividade_allen": { "valor": 2.01, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9, valor aproximado)" },
+      "ponto_fusao_C": { "valor": 271, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "ponto_ebulicao_C": { "valor": 1564, "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" },
+      "estados": [
+        { "estado": 5, "exemplo": "BiF₅, o único haleto de Bi(V), um fluorante poderoso", "fonte": "Housecroft e Sharpe, 2ª ed., p. 411" },
+        { "estado": 3, "exemplo": "BiF₃, BiCl₃, BiBr₃, BiI₃", "fonte": "Housecroft e Sharpe, 2ª ed., p. 411" }
+      ],
+      "mais_estavel": { "estado": 3, "nota": "para o Bi o estado mais estável é +3, e não +5 (efeito do par inerte 6s)", "fonte": "Housecroft e Sharpe, 2ª ed., p. 297" },
+      "revisao": "ia"
+    },
+
+    {
+      "simbolo": "O", "nome": "oxigênio", "grupo": 16, "periodo": 2,
+      "energia_ionizacao_kJ_mol": { "valor": 1314, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "eletronegatividade_allen": { "valor": 3.61, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11: 3,610)" },
+      "ponto_fusao_C": { "valor": -218.8, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "ponto_ebulicao_C": { "valor": -183.0, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "estados": [
+        { "estado": 2, "exemplo": "OF₂, o fluoreto mais alto do oxigênio", "fonte": "Housecroft e Sharpe, 2ª ed., p. 436" },
+        { "estado": 0.5, "exemplo": "O₂⁺ (dioxigenil)", "fonte": "Miessler, 5ª ed., p. 287 (Tabela 8.12)" },
+        { "estado": -0.5, "exemplo": "O₂⁻ (superóxido: KO₂, RbO₂, CsO₂)", "fonte": "Miessler, 5ª ed., p. 287 (Tabela 8.12)" },
+        { "estado": -1, "exemplo": "O₂²⁻ (peróxido)", "fonte": "Miessler, 5ª ed., p. 287 (Tabela 8.12)" },
+        { "estado": -2, "exemplo": "CO₂, SiO₂ (óxidos)", "fonte": "Miessler, 5ª ed., p. 276–277" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "S", "nome": "enxofre", "grupo": 16, "periodo": 3,
+      "energia_ionizacao_kJ_mol": { "valor": 1000, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "eletronegatividade_allen": { "valor": 2.589, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "ponto_fusao_C": { "valor": 112.8, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "ponto_ebulicao_C": { "valor": 444.7, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "estados": [
+        { "estado": 6, "exemplo": "SO₃, H₂SO₄, SO₄²⁻; SF₆", "fonte": "Miessler, 5ª ed., p. 290 (Tabela 8.13); Housecroft e Sharpe, 2ª ed., p. 436" },
+        { "estado": 4, "exemplo": "SO₂, SO₃²⁻ (sulfito)", "fonte": "Miessler, 5ª ed., p. 290 (Tabela 8.13)" },
+        { "estado": -2, "exemplo": "H₂S", "fonte": "Housecroft e Sharpe, 2ª ed., p. 445 (Tabela 15.4)" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Se", "nome": "selênio", "grupo": 16, "periodo": 4,
+      "energia_ionizacao_kJ_mol": { "valor": 941, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "eletronegatividade_allen": { "valor": 2.424, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "ponto_fusao_C": { "valor": 217, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "ponto_ebulicao_C": { "valor": 685, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "estados": [
+        { "estado": 6, "exemplo": "SeF₆", "fonte": "Housecroft e Sharpe, 2ª ed., p. 451" },
+        { "estado": 4, "exemplo": "SeF₄, SeO₂", "fonte": "Housecroft e Sharpe, 2ª ed., p. 451" },
+        { "estado": -2, "exemplo": "H₂Se; CdSe", "fonte": "Housecroft e Sharpe, 2ª ed., p. 445 (Tabela 15.4); Miessler, 5ª ed., p. 285" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Te", "nome": "telúrio", "grupo": 16, "periodo": 5,
+      "energia_ionizacao_kJ_mol": { "valor": 869, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "eletronegatividade_allen": { "valor": 2.158, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "ponto_fusao_C": { "valor": 452, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "ponto_ebulicao_C": { "valor": 990, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "estados": [
+        { "estado": 6, "exemplo": "TeF₆", "fonte": "Housecroft e Sharpe, 2ª ed., p. 451" },
+        { "estado": 4, "exemplo": "TeF₄, TeO₂", "fonte": "Housecroft e Sharpe, 2ª ed., p. 451" },
+        { "estado": -2, "exemplo": "H₂Te", "fonte": "Housecroft e Sharpe, 2ª ed., p. 445 (Tabela 15.4)" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Po", "nome": "polônio", "grupo": 16, "periodo": 6,
+      "energia_ionizacao_kJ_mol": { "valor": 812, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "eletronegatividade_allen": { "valor": 2.19, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11, valor aproximado)" },
+      "ponto_fusao_C": { "valor": 250, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11, valor aproximado)" },
+      "ponto_ebulicao_C": { "valor": 962, "fonte": "Miessler, 5ª ed., p. 285 (Tabela 8.11)" },
+      "estados": [
+        { "estado": 4, "exemplo": "PoCl₄, PoBr₄, PoI₄", "fonte": "Housecroft e Sharpe, 2ª ed., p. 432" },
+        { "estado": 2, "exemplo": "PoCl₂, PoBr₂", "fonte": "Housecroft e Sharpe, 2ª ed., p. 432" }
+      ],
+      "mais_estavel": null,
+      "nota": "Todos os isótopos são radioativos, o que dificulta o estudo (Miessler, 5ª ed., p. 285).",
+      "revisao": "ia"
+    },
+
+    {
+      "simbolo": "F", "nome": "flúor", "grupo": 17, "periodo": 2,
+      "energia_ionizacao_kJ_mol": { "valor": 1681, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "eletronegatividade_allen": { "valor": 4.193, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "ponto_fusao_C": { "valor": -218.6, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "ponto_ebulicao_C": { "valor": -188.1, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "estados": [
+        { "estado": -1, "exemplo": "em todos os seus compostos (HF, ClF₃, XeF₂…)", "fonte": "Housecroft e Sharpe, 2ª ed., p. 471 e 479" }
+      ],
+      "mais_estavel": null,
+      "nota": "O F não tem outro estado de oxidação além de −1 nos compostos (Housecroft e Sharpe, 2ª ed., p. 471).",
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Cl", "nome": "cloro", "grupo": 17, "periodo": 3,
+      "energia_ionizacao_kJ_mol": { "valor": 1251, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "eletronegatividade_allen": { "valor": 2.869, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "ponto_fusao_C": { "valor": -101.0, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "ponto_ebulicao_C": { "valor": -34.0, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "estados": [
+        { "estado": 7, "exemplo": "ClO₄⁻ (perclorato, oxidante extremamente forte)", "fonte": "Miessler, 5ª ed., p. 292" },
+        { "estado": 5, "exemplo": "ClO₃⁻; ClF₅", "fonte": "Miessler, 5ª ed., p. 292 (Figura 8.37) e p. 294 (Tabela 8.15)" },
+        { "estado": 4, "exemplo": "ClO₂", "fonte": "Miessler, 5ª ed., p. 292" },
+        { "estado": 3, "exemplo": "HClO₂; ClF₃", "fonte": "Miessler, 5ª ed., p. 292 (Figura 8.37) e p. 294 (Tabela 8.15)" },
+        { "estado": 1, "exemplo": "ClO⁻ (hipoclorito); ClF", "fonte": "Miessler, 5ª ed., p. 292 e 294" },
+        { "estado": -1, "exemplo": "Cl⁻", "fonte": "Miessler, 5ª ed., p. 292" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Br", "nome": "bromo", "grupo": 17, "periodo": 4,
+      "energia_ionizacao_kJ_mol": { "valor": 1140, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "eletronegatividade_allen": { "valor": 2.685, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "ponto_fusao_C": { "valor": -7.25, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "ponto_ebulicao_C": { "valor": 59.5, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "estados": [
+        { "estado": 7, "exemplo": "[BrO₄]⁻ (perbromato)", "fonte": "Housecroft e Sharpe, 2ª ed., p. 487" },
+        { "estado": 5, "exemplo": "BrF₅", "fonte": "Miessler, 5ª ed., p. 294 (Tabela 8.15)" },
+        { "estado": 3, "exemplo": "BrF₃", "fonte": "Miessler, 5ª ed., p. 294 (Tabela 8.15)" },
+        { "estado": 1, "exemplo": "BrF, BrCl", "fonte": "Miessler, 5ª ed., p. 294 (Tabela 8.15)" },
+        { "estado": -1, "exemplo": "HBr", "fonte": "Miessler, 5ª ed., p. 292" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "I", "nome": "iodo", "grupo": 17, "periodo": 5,
+      "energia_ionizacao_kJ_mol": { "valor": 1008, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "eletronegatividade_allen": { "valor": 2.359, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "ponto_fusao_C": { "valor": 113.6, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14; sublima-se prontamente)" },
+      "ponto_ebulicao_C": { "valor": 185.2, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14)" },
+      "estados": [
+        { "estado": 7, "exemplo": "IF₇ (o único halogênio com sete F numa molécula neutra)", "fonte": "Miessler, 5ª ed., p. 293–294 (Tabela 8.15)" },
+        { "estado": 5, "exemplo": "IF₅", "fonte": "Miessler, 5ª ed., p. 294 (Tabela 8.15)" },
+        { "estado": 3, "exemplo": "IF₃, ICl₄⁻", "fonte": "Miessler, 5ª ed., p. 294 (Tabela 8.15)" },
+        { "estado": 1, "exemplo": "IF, ICl, IBr", "fonte": "Miessler, 5ª ed., p. 294 (Tabela 8.15)" },
+        { "estado": -1, "exemplo": "I⁻, I₃⁻ (tri-iodeto)", "fonte": "Miessler, 5ª ed., p. 293" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "At", "nome": "astato", "grupo": 17, "periodo": 6,
+      "energia_ionizacao_kJ_mol": { "valor": 930, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14, valor aproximado)" },
+      "eletronegatividade_allen": { "valor": 2.39, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14, valor aproximado)" },
+      "ponto_fusao_C": { "valor": 302, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14, valor aproximado)" },
+      "ponto_ebulicao_C": { "valor": null, "fonte": "Miessler, 5ª ed., p. 291 (Tabela 8.14: sem valor)" },
+      "estados": [],
+      "mais_estavel": null,
+      "nota": "Todos os isótopos são radioativos (o mais longo dura 8,1 h); a química foi pouco estudada (Miessler, 5ª ed., p. 290). Sem estados citados nas fontes.",
+      "revisao": "ia"
+    },
+
+    {
+      "simbolo": "Ne", "nome": "neônio", "grupo": 18, "periodo": 2,
+      "energia_ionizacao_kJ_mol": { "valor": 2081, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "eletronegatividade_allen": { "valor": 4.787, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_fusao_C": { "valor": -248.61, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_ebulicao_C": { "valor": -246.06, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "estados": [],
+      "mais_estavel": null,
+      "nota": "Só espécies transitórias com neônio, vistas por espectrometria de massa (Miessler, 5ª ed., p. 297).",
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Ar", "nome": "argônio", "grupo": 18, "periodo": 3,
+      "energia_ionizacao_kJ_mol": { "valor": 1521, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "eletronegatividade_allen": { "valor": 3.242, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_fusao_C": { "valor": -189.37, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_ebulicao_C": { "valor": -185.86, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "estados": [],
+      "mais_estavel": null,
+      "nota": "O primeiro composto 'estável' de argônio, HArF (2000), só existe a baixa temperatura (Miessler, 5ª ed., p. 297). O livro não lhe atribui estado de oxidação.",
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Kr", "nome": "criptônio", "grupo": 18, "periodo": 4,
+      "energia_ionizacao_kJ_mol": { "valor": 1351, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "eletronegatividade_allen": { "valor": 2.966, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_fusao_C": { "valor": -157.2, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_ebulicao_C": { "valor": -153.35, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "estados": [
+        { "estado": 2, "exemplo": "KrF₂, KrF⁺", "fonte": "Miessler, 5ª ed., p. 297 (Tabela 8.17)" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Xe", "nome": "xenônio", "grupo": 18, "periodo": 5,
+      "energia_ionizacao_kJ_mol": { "valor": 1170, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "eletronegatividade_allen": { "valor": 2.582, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_fusao_C": { "valor": -111.8, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_ebulicao_C": { "valor": -108.13, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "estados": [
+        { "estado": 8, "exemplo": "XeO₄, XeO₆⁴⁻", "fonte": "Miessler, 5ª ed., p. 297 (Tabela 8.17)" },
+        { "estado": 6, "exemplo": "XeF₆, XeO₃, XeOF₄", "fonte": "Miessler, 5ª ed., p. 297 (Tabela 8.17)" },
+        { "estado": 4, "exemplo": "XeF₄, XeO₂", "fonte": "Miessler, 5ª ed., p. 297 (Tabela 8.17)" },
+        { "estado": 2, "exemplo": "XeF₂, XeF⁺", "fonte": "Miessler, 5ª ed., p. 297 (Tabela 8.17)" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    },
+    {
+      "simbolo": "Rn", "nome": "radônio", "grupo": 18, "periodo": 6,
+      "energia_ionizacao_kJ_mol": { "valor": 1037, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "eletronegatividade_allen": { "valor": 2.6, "aproximado": true, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16, valor aproximado)" },
+      "ponto_fusao_C": { "valor": -71, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "ponto_ebulicao_C": { "valor": -62, "fonte": "Miessler, 5ª ed., p. 296 (Tabela 8.16)" },
+      "estados": [
+        { "estado": 2, "exemplo": "RnF₂ (há evidências; a radioatividade dificulta o estudo)", "fonte": "Miessler, 5ª ed., p. 297" }
+      ],
+      "mais_estavel": null,
+      "revisao": "ia"
+    }
+  ],
+
+  "previsoes": [
+    {
+      "grupo": 14, "tipo": "mais_estavel", "alvos": ["Pb"],
+      "pergunta": "Qual estado é o mais estável para o chumbo?",
+      "opcoes": [4, 2], "resposta": 2,
+      "explicacao": "O +4 do grupo perde força descendo de Ge para Pb: os haletos mais estáveis do Ge são GeX₄, os do Pb são PbX₂. O par 6s² fica fora das ligações (efeito do par inerte).",
+      "fonte": "Miessler, 5ª ed., p. 279; Housecroft e Sharpe, 2ª ed., p. 297",
+      "revisao": "ia"
+    },
+    {
+      "grupo": 15, "tipo": "mais_estavel", "alvos": ["Bi"],
+      "pergunta": "Qual estado é o mais estável para o bismuto?",
+      "opcoes": [5, 3], "resposta": 3,
+      "explicacao": "Mesmo efeito do Pb: o Bi prefere +3; o BiF₅ é o único haleto de Bi(V) e é um fluorante poderoso, isto é, tende a voltar a Bi(III).",
+      "fonte": "Housecroft e Sharpe, 2ª ed., p. 297 e 411",
+      "revisao": "ia"
+    },
+    {
+      "grupo": 16, "tipo": "estado_maximo", "alvos": ["O"],
+      "pergunta": "As fontes não dizem qual estado é o mais estável no grupo 16. Olhe para o topo: até que estado o oxigênio chega nos compostos citados?",
+      "opcoes": [6, 2], "resposta": 2,
+      "explicacao": "O fluoreto mais alto do oxigênio é OF₂ (+2), enquanto S, Se e Te formam SF₆, SeF₆ e TeF₆ (+6). Aqui o elemento que foge do padrão é o de CIMA, pequeno demais.",
+      "fonte": "Housecroft e Sharpe, 2ª ed., p. 436",
+      "revisao": "ia"
+    },
+    {
+      "grupo": 17, "tipo": "estado_maximo", "alvos": ["Cl", "Br", "I"],
+      "pergunta": "Nos inter-halogênios, qual halogênio central consegue sete átomos de F numa molécula neutra (+7)?",
+      "opcoes": ["Cl", "Br", "I"], "resposta": "I",
+      "explicacao": "Só o iodo forma IF₇; cloro e bromo param em cinco F (ClF₅, BrF₅). O livro atribui isso ao tamanho do átomo central: o oposto do par inerte, o pesado é quem chega mais alto.",
+      "fonte": "Miessler, 5ª ed., p. 293–294 (Tabela 8.15)",
+      "revisao": "ia"
+    },
+    {
+      "grupo": 18, "tipo": "estado_maximo", "alvos": ["Kr", "Xe"],
+      "pergunta": "Qual gás nobre chega a +8 nos compostos citados?",
+      "opcoes": ["Kr", "Xe"], "resposta": "Xe",
+      "explicacao": "O xenônio vai de +2 a +8 (XeF₂ … XeO₄); o criptônio aparece só em +2 (KrF₂, KrF⁺).",
+      "fonte": "Miessler, 5ª ed., p. 297 (Tabela 8.17)",
+      "revisao": "ia"
+    }
+  ],
+
+  "alotropos": [
+    {
+      "elemento": "C", "nome": "carbono",
+      "formas": [
+        {
+          "id": "diamante", "nome": "diamante", "desenho": "diamante",
+          "resumo": "cada C cercado por 4 C em tetraedro; a substância natural mais dura",
+          "propriedades": [
+            { "rotulo": "densidade", "valor": "3,513 g/cm³", "fonte": "Miessler, 5ª ed., p. 268 (Tabela 8.8)" },
+            { "rotulo": "resistividade elétrica", "valor": "10¹¹ Ω·m (isolante)", "fonte": "Miessler, 5ª ed., p. 268 (Tabela 8.8)" },
+            { "rotulo": "distância C–C", "valor": "154,4 pm", "fonte": "Miessler, 5ª ed., p. 268 (Tabela 8.8)" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 268"
+        },
+        {
+          "id": "grafite", "nome": "grafite", "desenho": "grafite",
+          "resumo": "camadas de anéis de 6 C (sp²) que deslizam; conduz eletricidade no plano; a forma mais estável à temperatura ambiente",
+          "propriedades": [
+            { "rotulo": "densidade", "valor": "2,260 g/cm³", "fonte": "Miessler, 5ª ed., p. 268 (Tabela 8.8)" },
+            { "rotulo": "resistividade elétrica", "valor": "1,375 × 10⁻⁵ Ω·m", "fonte": "Miessler, 5ª ed., p. 268 (Tabela 8.8)" },
+            { "rotulo": "distância C–C", "valor": "141,5 pm na camada; 335,4 pm entre camadas", "fonte": "Miessler, 5ª ed., p. 268 (Tabela 8.8)" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 268"
+        },
+        {
+          "id": "grafeno", "nome": "grafeno", "desenho": "grafeno",
+          "resumo": "uma única camada do grafite (preparado em 2004); a banda de condução toca a de valência",
+          "propriedades": [
+            { "rotulo": "espessura", "valor": "≈ 340 pm", "fonte": "Miessler, 5ª ed., p. 270" },
+            { "rotulo": "mecânica e calor", "valor": "muito resistente à fratura; alta condutividade térmica", "fonte": "Miessler, 5ª ed., p. 269" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 269–270"
+        },
+        {
+          "id": "nanotubo", "nome": "nanotubo", "desenho": "nanotubo",
+          "resumo": "grafeno enrolado; conforme o diâmetro e a quiralidade, vai de semicondutor a condutor metálico",
+          "propriedades": [
+            { "rotulo": "condutividade", "valor": "até ≈ mil vezes a do cobre", "fonte": "Miessler, 5ª ed., p. 270" },
+            { "rotulo": "mecânica", "valor": "muito elásticos e resistentes", "fonte": "Miessler, 5ª ed., p. 270–271" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 270–271"
+        },
+        {
+          "id": "c60", "nome": "fulereno C₆₀", "desenho": "c60",
+          "resumo": "gaiola de anéis de 5 e 6 C fundidos; cada pentágono cercado por 5 hexágonos curva a folha",
+          "propriedades": [
+            { "rotulo": "C–C entre dois hexágonos (cristal de complexo, 110 K)", "valor": "135,5 pm (mais curta)", "fonte": "Miessler, 5ª ed., p. 273" },
+            { "rotulo": "C–C entre pentágono e hexágono", "valor": "146,7 pm", "fonte": "Miessler, 5ª ed., p. 274" },
+            { "rotulo": "diâmetro", "valor": "3,7 Å (como impresso no livro; parece a cavidade, conferir em outra fonte)", "fonte": "Miessler, 5ª ed., p. 274" },
+            { "rotulo": "RMN de ¹³C", "valor": "um só sinal: os 60 átomos são equivalentes", "fonte": "Miessler, 5ª ed., p. 273" }
+          ],
+          "nota_contagem": "12 pentágonos e 20 hexágonos é a contagem do icosaedro truncado (mesma simetria do icosaedro, nota XV da p. 273); o texto diz só 'anéis de 5 e 6 fundidos'.",
+          "fonte": "Miessler, 5ª ed., p. 273–274"
+        }
+      ],
+      "fonte": "Miessler, 5ª ed., p. 268–274"
+    },
+    {
+      "elemento": "P", "nome": "fósforo",
+      "formas": [
+        {
+          "id": "p-branco", "nome": "fósforo branco (P₄)", "desenho": "p4",
+          "resumo": "moléculas P₄ tetraédricas; brilha ao oxidar no ar e é guardado sob água",
+          "propriedades": [
+            { "rotulo": "formas", "valor": "α-P₄ (cúbica) e β-P₄ (hexagonal)", "fonte": "Miessler, 5ª ed., p. 279" },
+            { "rotulo": "ponto de fusão", "valor": "44 °C (α-P₄)", "fonte": "Miessler, 5ª ed., p. 279 (Tabela 8.9)" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 279"
+        },
+        {
+          "id": "p-vermelho", "nome": "fósforo vermelho", "desenho": "p-vermelho",
+          "resumo": "amorfo e polimérico; sai do branco aquecido sem ar; reatividade intermediária",
+          "propriedades": [
+            { "rotulo": "preparo", "valor": "aquecer o branco em atmosfera inerte (540 K)", "fonte": "Housecroft e Sharpe, 2ª ed., p. 392" },
+            { "rotulo": "no ar", "valor": "inflama acima de 520 K", "fonte": "Housecroft e Sharpe, 2ª ed., p. 393" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 280; Housecroft e Sharpe, 2ª ed., p. 392–393"
+        },
+        {
+          "id": "p-preto", "nome": "fósforo preto", "desenho": "p-preto",
+          "resumo": "a forma mais estável; camadas duplas de anéis de 6 enrugados, aspecto e condução parecidos com o grafite",
+          "propriedades": [
+            { "rotulo": "preparo", "valor": "aquecer o branco sob pressão muito alta", "fonte": "Miessler, 5ª ed., p. 280" },
+            { "rotulo": "distância P–P", "valor": "220 pm na camada; 390 pm entre camadas", "fonte": "Housecroft e Sharpe, 2ª ed., p. 393" },
+            { "rotulo": "no ar", "valor": "não inflama nem a 670 K", "fonte": "Housecroft e Sharpe, 2ª ed., p. 393" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 280; Housecroft e Sharpe, 2ª ed., p. 393"
+        }
+      ],
+      "fonte": "Miessler, 5ª ed., p. 279–280"
+    },
+    {
+      "elemento": "O", "nome": "oxigênio",
+      "formas": [
+        {
+          "id": "o2", "nome": "dioxigênio (O₂)", "desenho": "o2",
+          "resumo": "paramagnético: dois elétrons de spins paralelos nos orbitais π*",
+          "propriedades": [
+            { "rotulo": "distância O–O", "valor": "120,8 pm", "fonte": "Miessler, 5ª ed., p. 287 (Tabela 8.12)" },
+            { "rotulo": "no ar", "valor": "≈ 21% da atmosfera", "fonte": "Miessler, 5ª ed., p. 285" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 286"
+        },
+        {
+          "id": "o3", "nome": "ozônio (O₃)", "desenho": "o3",
+          "resumo": "angular e diamagnético; oxidante mais forte que o O₂ (em meio ácido, só o F₂ supera)",
+          "propriedades": [
+            { "rotulo": "distância O–O", "valor": "127,8 pm", "fonte": "Miessler, 5ª ed., p. 287 (Tabela 8.12)" },
+            { "rotulo": "ângulo", "valor": "116,8°", "fonte": "Miessler, 5ª ed., p. 287 (Tabela 8.12)" },
+            { "rotulo": "absorve", "valor": "UV abaixo de 320 nm", "fonte": "Miessler, 5ª ed., p. 287" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 286–287"
+        },
+        {
+          "id": "o8", "nome": "ε-oxigênio (O₈)", "desenho": "o8",
+          "resumo": "fase vermelho-escura de alta pressão: quatro O₂ paralelos unidos pelos π*; diamagnética",
+          "propriedades": [
+            { "rotulo": "pressão", "valor": "entre 10 e 96 GPa", "fonte": "Miessler, 5ª ed., p. 286" },
+            { "rotulo": "distâncias O–O", "valor": "120 pm dentro de cada O₂; 218 pm entre as unidades", "fonte": "Miessler, 5ª ed., p. 286" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 286"
+        }
+      ],
+      "fonte": "Miessler, 5ª ed., p. 286–287"
+    },
+    {
+      "elemento": "S", "nome": "enxofre",
+      "formas": [
+        {
+          "id": "s8", "nome": "α-S₈ (ortorrômbico)", "desenho": "s8",
+          "resumo": "anel enrugado de 8 átomos; a forma mais estável à temperatura ambiente",
+          "propriedades": [
+            { "rotulo": "fusão", "valor": "≈ 119 °C no texto (líquido amarelo); a Tabela 8.11 dá 112,8 °C", "fonte": "Miessler, 5ª ed., p. 288 e p. 285 (Tabela 8.11): os dois números são do livro" },
+            { "rotulo": "recorde", "valor": "mais alótropos que qualquer outro elemento (S₆, S₇, S₈…)", "fonte": "Miessler, 5ª ed., p. 288" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 288"
+        },
+        {
+          "id": "s-cadeias", "nome": "enxofre em cadeias", "desenho": "s-cadeia",
+          "resumo": "acima de 159 °C os anéis se abrem e se juntam em cadeias longas; o líquido fica viscoso",
+          "propriedades": [
+            { "rotulo": "viscosidade máxima", "valor": "≈ 180 °C, cadeias com mais de 200 000 átomos", "fonte": "Miessler, 5ª ed., p. 288" },
+            { "rotulo": "derramado em água fria", "valor": "sólido elástico que volta, com o tempo, a anéis S₈", "fonte": "Miessler, 5ª ed., p. 288" }
+          ],
+          "fonte": "Miessler, 5ª ed., p. 288"
+        }
+      ],
+      "fonte": "Miessler, 5ª ed., p. 288"
+    }
+  ],
+
+  "inter_halogenios": {
+    "descricao": "Tabela 8.15: espécies inter-halogênicas, organizadas pelo estado de oxidação formal do átomo central e pelo número de pares isolados nele. 'ligantes' = halogênios ligados ao central (cada um conta −1); 'carga' = carga do íon.",
+    "fonte": "Miessler, 5ª ed., p. 294 (Tabela 8.15); efeito do tamanho do átomo central, p. 293",
+    "revisao": "ia",
+    "especies": [
+      { "formula": "IF7", "central": "I", "ligantes": 7, "carga": 0, "estado_livro": 7, "pares_livro": 0 },
+      { "formula": "IF6+", "central": "I", "ligantes": 6, "carga": 1, "estado_livro": 7, "pares_livro": 0 },
+      { "formula": "IF8-", "central": "I", "ligantes": 8, "carga": -1, "estado_livro": 7, "pares_livro": 0 },
+      { "formula": "ClF5", "central": "Cl", "ligantes": 5, "carga": 0, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "BrF5", "central": "Br", "ligantes": 5, "carga": 0, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "IF5", "central": "I", "ligantes": 5, "carga": 0, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "ClF4+", "central": "Cl", "ligantes": 4, "carga": 1, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "BrF4+", "central": "Br", "ligantes": 4, "carga": 1, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "IF4+", "central": "I", "ligantes": 4, "carga": 1, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "BrF6-", "central": "Br", "ligantes": 6, "carga": -1, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "IF6-", "central": "I", "ligantes": 6, "carga": -1, "estado_livro": 5, "pares_livro": 1 },
+      { "formula": "ClF3", "central": "Cl", "ligantes": 3, "carga": 0, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "BrF3", "central": "Br", "ligantes": 3, "carga": 0, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "IF3", "central": "I", "ligantes": 3, "carga": 0, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "I2Cl6", "central": "I", "ligantes": null, "carga": 0, "estado_livro": 3, "pares_livro": 2, "nota": "dímero com Cl em ponte: fora da contagem simples de um central" },
+      { "formula": "ClF2+", "central": "Cl", "ligantes": 2, "carga": 1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "BrF2+", "central": "Br", "ligantes": 2, "carga": 1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "IF2+", "central": "I", "ligantes": 2, "carga": 1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "ICl2+", "central": "I", "ligantes": 2, "carga": 1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "IBr2+", "central": "I", "ligantes": 2, "carga": 1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "IBrCl+", "central": "I", "ligantes": 2, "carga": 1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "ClF4-", "central": "Cl", "ligantes": 4, "carga": -1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "BrF4-", "central": "Br", "ligantes": 4, "carga": -1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "IF4-", "central": "I", "ligantes": 4, "carga": -1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "ICl4-", "central": "I", "ligantes": 4, "carga": -1, "estado_livro": 3, "pares_livro": 2 },
+      { "formula": "ClF", "central": "Cl", "ligantes": 1, "carga": 0, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "BrF", "central": "Br", "ligantes": 1, "carga": 0, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "IF", "central": "I", "ligantes": 1, "carga": 0, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "BrCl", "central": "Br", "ligantes": 1, "carga": 0, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "ICl", "central": "I", "ligantes": 1, "carga": 0, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "IBr", "central": "I", "ligantes": 1, "carga": 0, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "ClF2-", "central": "Cl", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "BrF2-", "central": "Br", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "IF2-", "central": "I", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "BrCl2-", "central": "Br", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "ICl2-", "central": "I", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "IBr2-", "central": "I", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "Br2Cl-", "central": "Br", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "I2Cl-", "central": "I", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "I2Br-", "central": "I", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 },
+      { "formula": "IBrCl-", "central": "I", "ligantes": 2, "carga": -1, "estado_livro": 1, "pares_livro": 3 }
+    ]
+  },
+
+  "gases_nobres": {
+    "descricao": "Tabela 8.17: exemplos de íons e compostos de gases nobres, pelo estado de oxidação formal e pelo número de pares isolados no átomo central. 'fluor' = F (ou Cl) ligados, cada um usa 1 elétron do central; 'oxo' = O ligados, cada um usa 2. Fora da contagem: Xe₃OF₃⁺ (três Xe) e uma espécie ilegível no texto indexado ('X3F7⁻').",
+    "fonte": "Miessler, 5ª ed., p. 297 (Tabela 8.17)",
+    "revisao": "ia",
+    "especies": [
+      { "formula": "KrF+", "central": "Kr", "fluor": 1, "oxo": 0, "carga": 1, "estado_livro": 2, "pares_livro": 3 },
+      { "formula": "XeF+", "central": "Xe", "fluor": 1, "oxo": 0, "carga": 1, "estado_livro": 2, "pares_livro": 3 },
+      { "formula": "KrF2", "central": "Kr", "fluor": 2, "oxo": 0, "carga": 0, "estado_livro": 2, "pares_livro": 3 },
+      { "formula": "XeF2", "central": "Xe", "fluor": 2, "oxo": 0, "carga": 0, "estado_livro": 2, "pares_livro": 3, "geometria_livro": "linear, com três pares isolados no Xe, como o VSEPR prevê", "fonte_geometria": "Miessler, 5ª ed., p. 297" },
+      { "formula": "XeF3+", "central": "Xe", "fluor": 3, "oxo": 0, "carga": 1, "estado_livro": 4, "pares_livro": 2 },
+      { "formula": "XeF4", "central": "Xe", "fluor": 4, "oxo": 0, "carga": 0, "estado_livro": 4, "pares_livro": 2, "geometria_livro": "plana (quadrada), com dois pares isolados, como o VSEPR prevê", "fonte_geometria": "Miessler, 5ª ed., p. 297" },
+      { "formula": "XeOF2", "central": "Xe", "fluor": 2, "oxo": 1, "carga": 0, "estado_livro": 4, "pares_livro": 2 },
+      { "formula": "XeO2", "central": "Xe", "fluor": 0, "oxo": 2, "carga": 0, "estado_livro": 4, "pares_livro": 2, "geometria_livro": "não é molécula isolada: estrutura estendida de unidades XeO₄ quadrado-planares com O em ponte (descrita em 2011)", "fonte_geometria": "Miessler, 5ª ed., p. 298" },
+      { "formula": "XeF5-", "central": "Xe", "fluor": 5, "oxo": 0, "carga": -1, "estado_livro": 4, "pares_livro": 2 },
+      { "formula": "XeF5+", "central": "Xe", "fluor": 5, "oxo": 0, "carga": 1, "estado_livro": 6, "pares_livro": 1, "geometria_livro": "pirâmide de base quadrada (no XeF₆ sólido, ligado por pontes de F)", "fonte_geometria": "Miessler, 5ª ed., p. 298" },
+      { "formula": "XeOF4", "central": "Xe", "fluor": 4, "oxo": 1, "carga": 0, "estado_livro": 6, "pares_livro": 1 },
+      { "formula": "XeO3", "central": "Xe", "fluor": 0, "oxo": 3, "carga": 0, "estado_livro": 6, "pares_livro": 1 },
+      { "formula": "XeF6", "central": "Xe", "fluor": 6, "oxo": 0, "carga": 0, "estado_livro": 6, "pares_livro": 1, "geometria_livro": "octaedro distorcido; no gás, simetria C₃ᵥ e fluxional: o par isolado não fica num lugar fixo", "fonte_geometria": "Miessler, 5ª ed., p. 298" },
+      { "formula": "XeO2F2", "central": "Xe", "fluor": 2, "oxo": 2, "carga": 0, "estado_livro": 6, "pares_livro": 1 },
+      { "formula": "XeO2F+", "central": "Xe", "fluor": 1, "oxo": 2, "carga": 1, "estado_livro": 6, "pares_livro": 1 },
+      { "formula": "XeF8^2-", "central": "Xe", "fluor": 8, "oxo": 0, "carga": -2, "estado_livro": 6, "pares_livro": 1, "geometria_livro": "antiprisma quadrado aproximado (D₄d), um pouco distorcido para C₄ᵥ: uma face maior que a oposta", "fonte_geometria": "Miessler, 5ª ed., p. 298" },
+      { "formula": "XeO3F-", "central": "Xe", "fluor": 1, "oxo": 3, "carga": -1, "estado_livro": 6, "pares_livro": 1 },
+      { "formula": "XeOF5-", "central": "Xe", "fluor": 5, "oxo": 1, "carga": -1, "estado_livro": 6, "pares_livro": 1 },
+      { "formula": "XeO3F2", "central": "Xe", "fluor": 2, "oxo": 3, "carga": 0, "estado_livro": 8, "pares_livro": 0 },
+      { "formula": "XeO4", "central": "Xe", "fluor": 0, "oxo": 4, "carga": 0, "estado_livro": 8, "pares_livro": 0 },
+      { "formula": "XeO6^4-", "central": "Xe", "fluor": 0, "oxo": 6, "carga": -4, "estado_livro": 8, "pares_livro": 0 }
+    ]
+  },
+
+  "oxoacidos": {
+    "descricao": "Oxoácidos dos grupos 15 a 17 citados no livro, com o número de O terminais (O sem H) lido das estruturas desenhadas. A tendência 'mais O, ácido mais forte' é a do Miessler (p. 181), detalhada no módulo 5.",
+    "fonte": "Miessler, 5ª ed., p. 181, 284 e 290; Housecroft e Sharpe, 2ª ed., p. 420",
+    "revisao": "ia",
+    "itens": [
+      { "formula": "HOCl", "central": "Cl", "estado": 1, "o_terminais": 0, "pKa": 7.2, "forca": null, "fonte": "Miessler, 5ª ed., p. 181 (estrutura e pKa a 298 K)" },
+      { "formula": "HClO2", "central": "Cl", "estado": 3, "o_terminais": 1, "pKa": 2, "forca": null, "fonte": "Miessler, 5ª ed., p. 181" },
+      { "formula": "HClO3", "central": "Cl", "estado": 5, "o_terminais": 2, "pKa": -1, "forca": null, "fonte": "Miessler, 5ª ed., p. 181" },
+      { "formula": "HClO4", "central": "Cl", "estado": 7, "o_terminais": 3, "pKa": -10, "pKa_estimado": true, "forca": null, "fonte": "Miessler, 5ª ed., p. 181 (o valor vem entre parênteses)" },
+      { "formula": "HNO2", "central": "N", "estado": 3, "o_terminais": 1, "pKa": 3.3, "forca": "ácido fraco; desproporciona em água", "fonte": "Miessler, 5ª ed., p. 284 (Tabela 8.10)" },
+      { "formula": "HNO3", "central": "N", "estado": 5, "o_terminais": 2, "pKa": null, "forca": "ácido forte em água; concentrado, é forte oxidante", "fonte": "Miessler, 5ª ed., p. 284 (Tabela 8.10)" },
+      { "formula": "H3PO4", "central": "P", "estado": 5, "o_terminais": 1, "pKa": 2.15, "forca": null, "fonte": "Miessler, 5ª ed., p. 181 (pKa); Housecroft e Sharpe, 2ª ed., p. 420 (Tabela 14.7, estrutura O=P(OH)₃)" },
+      { "formula": "H2SO4", "central": "S", "estado": 6, "o_terminais": 2, "pKa": null, "pKa_texto": "< 0", "forca": "ácido forte em água", "fonte": "Miessler, 5ª ed., p. 181 (pKa < 0) e p. 290 (Tabela 8.13)" }
+    ]
+  },
+
+  "ligantes": {
+    "descricao": "Compostos de N, P, O e S (e o CO) que funcionam como ligantes de metais de transição. Classe HSAB: Tabela 6.14 do Miessler, a mesma do módulo 5.",
+    "fonte": "Miessler, 5ª ed., p. 202 (Tabela 6.14), 275, 282–283",
+    "revisao": "ia",
+    "itens": [
+      { "id": "NH3", "formula": "NH₃", "doador": "N", "hsab": "duro", "nota": "Além de ligante, a amônia líquida é um solvente não aquoso ionizante.", "fonte": "Miessler, 5ª ed., p. 202 (Tabela 6.14) e p. 281" },
+      { "id": "H2O", "formula": "H₂O", "doador": "O", "hsab": "duro", "nota": "O ligante dos íons aquosos [M(H₂O)ₙ]ⁿ⁺.", "fonte": "Miessler, 5ª ed., p. 202 (Tabela 6.14)" },
+      { "id": "PR3", "formula": "PR₃", "doador": "P", "hsab": "mole", "nota": "Fosfinas, fosfitos P(OR)₃, arsinas e estibinas são ligantes importantes em coordenação e organometálica.", "fonte": "Miessler, 5ª ed., p. 202 (Tabela 6.14) e p. 282" },
+      { "id": "R2S", "formula": "R₂S", "doador": "S", "hsab": "mole", "nota": "Tioéteres: o S doa o par.", "fonte": "Miessler, 5ª ed., p. 202 (Tabela 6.14)" },
+      { "id": "NO", "formula": "NO", "doador": "N", "hsab": null, "nota": "O óxido nítrico também é ligante (cap. 13 do livro) e tem muitas funções biológicas; o N₂O também se liga a metais.", "fonte": "Miessler, 5ª ed., p. 283" },
+      { "id": "CO", "formula": "CO", "doador": "C", "hsab": null, "nota": "O HOMO do CO fica concentrado no carbono, que doa o par; o metal devolve densidade para os π* vazios do CO (retrodoação, módulo 14a).", "fonte": "Miessler, 5ª ed., p. 275" }
+    ]
+  },
+
+  "equacoes": [
+    { "id": "carbeto-al", "ce": "\\ce{Al4C3 + 12 H2O -> 4 Al(OH)3 + 3 CH4}", "contexto": "carbetos liberam hidrocarbonetos com água", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 276" },
+    { "id": "carbeto-ca", "ce": "\\ce{CaC2 + 2 H2O -> Ca(OH)2 + C2H2}", "contexto": "acetileno a partir do carbeto de cálcio", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 276" },
+    { "id": "haber", "ce": "\\ce{N2 + 3 H2 -> 2 NH3}", "contexto": "Haber-Bosch: Fe com sais de K, acima de 380 °C e ≈ 200 atm", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 282" },
+    { "id": "hidrazina", "ce": "\\ce{N2H4 + O2 -> N2 + 2 H2O}", "contexto": "ΔH° = −622 kJ/mol; combustível de foguete", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 282" },
+    { "id": "ostwald-1", "ce": "\\ce{4 NH3 + 5 O2 -> 4 NO + 6 H2O}", "contexto": "1ª etapa do ácido nítrico, catalisador Pt–Rh", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 283" },
+    { "id": "ostwald-2", "ce": "\\ce{2 NO + O2 -> 2 NO2}", "contexto": "o NO é oxidado pelo ar", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 283" },
+    { "id": "ostwald-3", "ce": "\\ce{3 NO2 + H2O -> 2 HNO3 + NO}", "contexto": "o NO₂ com água dá ácido nítrico", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 283" },
+    { "id": "p4o10", "ce": "\\ce{P4 + 5 O2 -> P4O10}", "contexto": "queima do fósforo", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 283" },
+    { "id": "h3po4", "ce": "\\ce{P4O10 + 6 H2O -> 4 H3PO4}", "contexto": "ácido fosfórico a partir do P₄O₁₀", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 283" },
+    { "id": "h3po4-mineral", "ce": "\\ce{Ca3(PO4)2 + 3 H2SO4 -> 2 H3PO4 + 3 CaSO4}", "contexto": "ácido fosfórico a partir de minerais de fosfato", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 285" },
+    { "id": "contato-1", "ce": "\\ce{2 SO2 + O2 -> 2 SO3}", "contexto": "catalisador V₂O₅", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 289" },
+    { "id": "contato-2", "ce": "\\ce{SO3 + H2O -> H2SO4}", "contexto": "na prática, via H₂S₂O₇ (óleum)", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 289" },
+    { "id": "hipoclorito", "ce": "\\ce{Cl2 + 2 OH- -> Cl- + ClO- + H2O}", "contexto": "alvejante: desproporcionamento do Cl₂ em base", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 292" },
+    { "id": "clf", "ce": "\\ce{Cl2 + F2 -> 2 ClF}", "contexto": "225 °C", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 294" },
+    { "id": "if5", "ce": "\\ce{I2 + 5 F2 -> 2 IF5}", "contexto": "temperatura ambiente", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 294" },
+    { "id": "if3", "ce": "\\ce{I2 + 3 XeF2 -> 2 IF3 + 3 Xe}", "contexto": "abaixo de −30 °C; o XeF₂ como fluorante", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 294" },
+    { "id": "clf3", "ce": "\\ce{ClF + F2 -> ClF3}", "contexto": "200 a 300 °C", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 294" },
+    { "id": "clf5", "ce": "\\ce{ClF3 + F2 -> ClF5}", "contexto": "luz, temperatura ambiente", "balanceada_por_nos": false, "fonte": "Miessler, 5ª ed., p. 294" }
+  ]
+}

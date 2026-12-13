@@ -2,8 +2,174 @@
 numero: 11
 titulo: "Espectroscopia eletrônica e magnetismo"
 area: coordenacao
-resumo: "Termos espectroscópicos, regras de seleção, diagramas de Tanabe–Sugano, transferência de carga e momento magnético de complexos."
+resumo: "Como ler Δo e B no espectro de um complexo, por que certas bandas são fracas, de onde vem a cor e o que o momento magnético conta sobre os elétrons."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 11 no formato "visual primeiro" (13/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+
+  Fontes: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 10 (p. 351-354) e cap. 11 (p. 395-423);
+  Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (2005), cap. 20 (p. 571, 576-579); Cotton e Wilkinson, 3ª ed., p. 605.
+  Miessler: página impressa = página do PDF - 15. Housecroft: impressa = PDF - 37. Números: src/data/espectroscopia-e-magnetismo.json e src/lib/espectroscopia-e-magnetismo.ts.
+
+  Decisões e avisos:
+  - Tanabe-Sugano calculado SÓ para d2 e d8 (matriz 2x2 deduzida do baricentro do termo F e conferida numericamente contra a Fig. 11.14, p. 419;
+    a matriz não está impressa no acervo: a conferir). d3 a d7 ficam de fora: [PENDENTE_FONTE] das matrizes.
+  - Em D_o/B = 10 a Fig. 11.14 imprime nu2/B = 21,5; a curva dá 22,5. Declarado na âncora.
+  - epsilon das bandas d-d: Housecroft 1-10 (Tab. 20.4, p. 571); Miessler cerca de 5-50 (p. 406) e <= 20 (p. 421). Declarado na cena das regras.
+  - O atalho do Miessler para o termo fundamental (p. 404-405) falha em d7 spin baixo. Declarado em EntendaMelhor.
+  - A banda de cor é uma gaussiana ilustrativa, não um espectro medido. A Tab. 11.1 está na p. 396 (o contrato dizia p. 395).
+  - Diagrama de Orgel: página não localizada; fora do módulo.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import TanabeSugano from '../../components/espectroscopia/TanabeSugano.svelte';
+import EspectroECor from '../../components/espectroscopia/EspectroECor.svelte';
+import ContadorDeMicroestados from '../../components/espectroscopia/ContadorDeMicroestados.svelte';
+import RegrasDeSelecao from '../../components/espectroscopia/RegrasDeSelecao.svelte';
+import TransferenciaDeCarga from '../../components/espectroscopia/TransferenciaDeCarga.svelte';
+import MomentoMagnetico from '../../components/espectroscopia/MomentoMagnetico.svelte';
+import LeiDeCurie from '../../components/espectroscopia/LeiDeCurie.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="tanabe-sugano" titulo="Ache o Δo/B em que a razão entre as bandas bate com o espectro" ancora>
+  <TanabeSugano
+    client:visible
+    descricao="Diagrama de Tanabe–Sugano de d² ou d⁸ octaédrico, só dos estados de spin permitido, com a energia de cada estado acima do fundamental em unidades de B no eixo vertical e Δo/B no horizontal. Dois botões escolhem a configuração e outros escolhem um espectro do livro: [V(H2O)6]3+ pelo Miessler ou pelo Housecroft, e [Ni(en)3]2+. Uma linha vertical é o cursor de Δo/B; os botões ◀ e ▶ movem o cursor em passos de 0,5. O aluno prevê onde fica o cursor, toca em Conferir e vê Δo/B, B e Δo calculados. Os rótulos dos estados são tocáveis e abrem um cartão colado a eles. Tudo opera por botões e por Tab, com Enter."
+  />
+  <Legenda>
+    Escolha um espectro, mova a linha vertical até a razão ν₂/ν₁ do diagrama igualar a das bandas e confira: Δo/B vira B e Δo. O cálculo vale só para d² e d⁸.
+  </Legenda>
+  <EntendaMelhor titulo="O que o diagrama calcula, o que ele não calcula e o efeito nefelauxético">
+    **A leitura.** O <Termo id="diagrama-de-tanabe-sugano">diagrama de Tanabe–Sugano</Termo> põe no eixo vertical a energia de cada estado acima do fundamental (em unidades de <Termo id="parametro-de-racah">B</Termo>) e no horizontal Δo/B. Cada banda do espectro é uma viagem do estado fundamental a um estado de mesmo spin. Para d², o Miessler descreve três bandas (ν₁, ν₂, ν₃) e ensina a achar Δo/B pela razão ν₂/ν₁, e depois B e Δo *(Miessler, 5ª ed., p. 417–419, Exemplo 11.7)*. Com as bandas de 17 800 e 25 700 cm⁻¹ do [V(H₂O)₆]³⁺ o livro chega a Δo/B ≈ 31, B ≈ 610 cm⁻¹ e Δo ≈ 19 000 cm⁻¹ *(p. 410 e 418–419)*; o Housecroft, com 17 200 e 25 600 cm⁻¹, dá Δo/B ≈ 29 e B ≈ 640 cm⁻¹ *(Housecroft e Sharpe, 2ª ed., p. 577–578)*. Fontes diferentes dão posições de banda um pouco diferentes *(Miessler, nota XV, p. 419)*.
+
+    **O que é calculado aqui.** Só d² e d⁸, e só os estados de spin permitido, por uma matriz 2×2 entre os dois ³T₁g (o ³F e o ³P se misturam e "se repelem"; a separação ³P − ³F vale 15B em d²) *(Miessler, p. 408–409; Cotton e Wilkinson, 3ª ed., p. 605)*. Os elementos da matriz **não estão impressos** nos livros do acervo (o Miessler diz que o método foge ao escopo, p. 407): foram deduzidos e conferidos numericamente contra a Fig. 11.14 *(p. 419)*, o Exemplo 11.7 e o exemplo resolvido 20.5 do Housecroft *(p. 577–578)*. **A conferir** com a fonte primária, Tanabe e Sugano, J. Phys. Soc. Jpn. 9, 753 (1954), citada na Fig. 11.7 *(Miessler, p. 412)*. Os diagramas de d³ a d⁷ não aparecem porque as matrizes não estão no acervo.
+
+    **Um ponto que não bate.** Em Δo/B = 10 a Fig. 11.14 imprime ν₂/B = 21,5, enquanto a curva calculada dá 22,5 e os pontos vizinhos concordam com a curva; tratamos o 21,5 como imprecisão de leitura ou de impressão *(p. 419)*. Para d², ³A₂g e ³T₁g(P) se cruzam *(p. 418)*, e a razão ν₃/ν₁ fica perto de 2 *(p. 419)*.
+
+    **Efeito nefelauxético.** B de um íon num complexo é menor que o do íon livre: os elétrons se espalham pelos orbitais moleculares e se repelem menos. A redução relativa (B₀ − B)/B₀ é aproximadamente h (do ligante) × k (do metal) *(Housecroft e Sharpe, p. 578–579, Tab. 20.6 e eq. 20.9)*; no [FeF₆]³⁻ dá cerca de 19% (0,8 × 0,24) *(p. 578–579, exemplo resolvido 20.6)*. Em complexos comuns, B′/B e C′/C ficam perto de 0,7 *(Cotton e Wilkinson, p. 605)*. Este é o <Termo id="efeito-nefelauxetico">efeito nefelauxético</Termo>.
+
+    **Onde estamos.** Os conceitos de Δo e do campo ligante estão no <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cor" titulo="Deslize a banda de absorção e veja a cor que sobra">
+  <EspectroECor
+    client:visible
+    descricao="Espectro visível de 400 a 700 nm com uma banda de absorção em forma de sino, movível. O aluno arrasta o máximo da banda, ou o move com as setas do teclado, e vê ao lado a cor observada, calculada com as funções de cor CIE 1931, e a cor complementar da Tabela 11.1 do livro. Dois botões escolhem a banda estreita ou larga, e um botão carrega o exemplo [Cu(H2O)6]2+, com máximo em 800 nm. A tela avisa que a banda é uma curva ilustrativa e que a cor depende da forma da banda."
+  />
+  <Legenda>
+    Arraste o máximo da banda pelo visível e compare a cor calculada com a complementar da Tabela 11.1. Mude a largura: a cor muda. A banda é ilustrativa, não medida.
+  </Legenda>
+  <EntendaMelhor titulo="Cor complementar, e por que ela é só uma primeira aproximação">
+    **A regra básica.** Um complexo absorve uma faixa do visível e mostra o que sobra: a faixa de 580 a 650 nm (laranja) é absorvida e o complexo parece azul, por exemplo. A Tabela 11.1 lista seis faixas e as cores complementares *(Miessler, 5ª ed., p. 396; o contrato do módulo citava a p. 395, mas a tabela está na p. 396)*. O [Cu(H₂O)₆]²⁺ absorve de 600 a 1000 nm, com máximo perto de 800 nm, e é azul *(p. 396)*.
+
+    **Por que não é só complementar.** O livro avisa que nem sempre se prevê a cor direto do espectro: muitos complexos têm duas ou mais bandas, e a cor é a que sobra depois de todas as absorções *(p. 396)*. Por isso a figura usa o cálculo com funções de cor CIE 1931 e uma curva gaussiana **ilustrativa** (largura a meia altura escolhida pelo botão, não medida em laboratório); a tabela de complementares é só a primeira regra.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="microestados" titulo="Conte os microestados e retire os termos, um a um">
+  <ContadorDeMicroestados
+    client:visible
+    descricao="Tabela de microestados de uma configuração (p², d² ou d³): linhas com o spin total MS, colunas com ML. Cada casa mostra quantos microestados há. Três botões escolhem a configuração. O botão Retirar o termo tira, passo a passo, o bloco de casas que corresponde ao próximo termo, em ordem decrescente de L, e o termo vai para uma lista. O botão Desfazer volta um passo e Recomeçar volta ao início. No fim, a lista traz todos os termos e o termo fundamental pelas regras de Hund. Tudo opera por botões e por Tab."
+  />
+  <Legenda>
+    Escolha p², d² ou d³ e retire os termos um a um da tabela de microestados. Confira o total de microestados e o fundamental, que vem das regras de Hund.
+  </Legenda>
+  <EntendaMelhor titulo="Como a tabela vira termos e quantos microestados há">
+    **A contagem.** Com n elétrons numa subcamada que tem 2(2l + 1) spin-orbitais, o número de microestados é i! / [j!(i − j)!], com i = 2(2l + 1) e j = n: p² dá 15 e d² dá 45 *(Miessler, 5ª ed., p. 398, nota IV, e Tab. 11.2, p. 399)*. Cada <Termo id="microestado">microestado</Termo> é uma forma de distribuir os elétrons pelos spin-orbitais sem repetir nenhum (Pauli).
+
+    **Da tabela aos termos.** O método da Tabela 11.4 *(p. 402)*: pega-se o maior ML restante, associa-se a ele o maior MS, e isso fixa um <Termo id="termo-espectroscopico">termo</Termo> (L = ML, S = MS); retira-se um microestado de cada casa com |ML| ≤ L e |MS| ≤ S, e repete-se até a tabela zerar. Para d², sai ³F, ³P, ¹G, ¹D e ¹S; para p², ³P, ¹D e ¹S. A Tabela 11.5 reúne os termos de dⁿ *(p. 404)*, e d⁶ a d⁹ repetem os de d⁴ a d¹ (pares equivalentes de elétron e buraco).
+
+    **O fundamental.** Pelas <Termo id="regra-de-hund">regras de Hund</Termo>: maior multiplicidade e, entre as de mesma multiplicidade, maior L; p² dá ³P *(p. 402)*. Em Oh, o método rápido: contar desemparelhados dá a multiplicidade, e o tipo é o maior ML possível com esses spins sem violar Pauli; d³ dá ⁴F *(p. 404–405)* e d⁴ de spin baixo dá ³H *(Exemplo 11.5, p. 405)*. **Cuidado:** o atalho falha para d⁷ de spin baixo, em que daria ²H, mas o estado fundamental ²E<sub>g</sub> vem de ²G *(Fig. 11.7, p. 412)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="selecao" titulo="Monte a transição e veja quão intensa a banda pode ser">
+  <RegrasDeSelecao
+    client:visible
+    descricao="Gráfico de barras horizontais em escala logarítmica com as quatro faixas típicas de absortividade molar ε, em L mol⁻¹ cm⁻¹: d–d proibida pelo spin, d–d permitida em complexo com centro de simetria, d–d permitida em complexo sem centro e transferência de carga. Três grupos de botões montam a transição: d–d ou transferência de carga; mesmo spin ou spin muda; com centro (Oh) ou sem centro (Td). A faixa da transição escolhida fica realçada e as outras apagadas; cada faixa é tocável e abre um cartão com o exemplo do livro. Tudo opera por botões e por Tab, com Enter."
+  />
+  <Legenda>
+    Escolha o tipo de transição, o spin e a simetria: a faixa realçada mostra o ε esperado. Toque nas faixas para ver o exemplo. Os livros divergem nos valores de d–d; a figura usa o Housecroft.
+  </Legenda>
+  <EntendaMelhor titulo="As duas regras, como elas se relaxam e onde os livros divergem">
+    **As regras.** A <Termo id="regra-de-laporte">regra de Laporte</Termo> proíbe transições entre estados de mesma paridade, e as d–d são g → g; a <Termo id="regra-de-spin">regra do spin</Termo> proíbe transições entre estados de multiplicidades diferentes *(Miessler, 5ª ed., p. 405)*.
+
+    **Como são relaxadas.** O acoplamento vibrônico tira por instantes o centro de simetria, e as bandas d–d aparecem com ε da ordem de 5 a 50; sem centro (Td), a mistura d–p deixa as bandas mais intensas; o acoplamento spin–órbita relaxa a regra do spin, e na primeira série as bandas proibidas pelo spin têm ε < 1 *(p. 406 e 420)*.
+
+    **Onde os livros divergem.** O Housecroft dá ε de 1 a 10 para d–d permitidas em complexos centrossimétricos *(Housecroft e Sharpe, 2ª ed., p. 571, Tab. 20.4)*; o Miessler dá cerca de 5 a 50 *(p. 406)*, 1 a 20 para os [M(H₂O)₆]ⁿ⁺ *(p. 411)* e ≤ 20 *(p. 421)*. A figura mostra as faixas do Housecroft e o cartão cita o Miessler. Transferência de carga é totalmente permitida: o Housecroft dá 1000 a 50 000, e o Miessler diz que ε ≥ 50 000 é comum *(p. 421)*.
+
+    **Em síntese.** No [Mn(H₂O)₆]²⁺ (d⁵ spin alto) as bandas d–d são proibidas pelo spin; o MnO₄⁻ tem cor roxa intensa por transferência de carga *(p. 421)*; o próximo passo é ver essa transferência na figura seguinte.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="transferencia-de-carga" titulo="O elétron vai do ligante ao metal ou do metal ao ligante?">
+  <TransferenciaDeCarga
+    client:visible
+    descricao="Esquema de orbitais de um complexo octaédrico, com os orbitais do ligante embaixo, t2g e eg do metal acima e os π* do ligante no topo. Três botões escolhem o tipo de transição: d–d, LMCT (ligante para metal) ou MLCT (metal para ligante). Setas mostram as transições possíveis com a ocupação escolhida; um t2g cheio, por exemplo, não recebe elétron. Quatro botões de exemplos do livro, [IrBr6]2−, [IrBr6]3−, MnO4− e [Ru(bpy)3]2+, ajustam a ocupação e abrem uma nota com a atribuição. Tudo opera por botões e por Tab."
+  />
+  <Legenda>
+    Compare d–d, <Termo id="lmct">LMCT</Termo> e <Termo id="mlct">MLCT</Termo> e escolha os exemplos: veja para onde o elétron pode ir e por que um t₂g cheio não aceita mais um.
+  </Legenda>
+  <EntendaMelhor titulo="Os exemplos do livro e o que muda no metal">
+    **Os dois sentidos.** LMCT leva o elétron de um orbital de caráter ligante para um de caráter metálico e reduz formalmente o metal (Co(III) → Co(II) no estado excitado); MLCT vai de um orbital do metal para um π* vazio do ligante e oxida formalmente o metal (Fe(III) → Fe(IV)) *(Miessler, 5ª ed., p. 421–423)*. Ligantes que dão MLCT: CO, CN⁻, SCN⁻, bipiridina, ditiocarbamato *(p. 422–423)*.
+
+    **Exemplos.** O [IrBr₆]²⁻ (d⁵) tem LMCT perto de 600 nm, para t₂g, e perto de 270 nm, para e<sub>g</sub>; o [IrBr₆]³⁻ (d⁶), com t₂g cheio, só tem a banda para e<sub>g</sub>, perto de 250 nm *(p. 421)*. O MnO₄⁻ (d⁰) é LMCT de orbitais p do oxigênio para o Mn(VII) *(p. 421)*; no [Ru(bpy)₃]²⁺ o elétron sai de t₂g do metal para o π* da bipiridina *(p. 422–423)*. A série VO₄³⁻, CrO₄²⁻, MnO₄⁻ tem λ crescente *(Exemplo 11.8, p. 422)*. O MnO₄⁻ é tetraédrico: o esquema octaédrico da figura mostra só a ideia *(nota na própria tela)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="magnetismo" titulo="Compare o momento só de spin com o medido">
+  <MomentoMagnetico
+    client:visible
+    descricao="Gráfico de colunas do momento magnético, em magnetons de Bohr, de vários íons da Tabela 10.3 do livro: para cada íon, uma coluna com μ calculado só com o spin, outra com o calculado com spin e órbita, e, por um botão, a faixa medida. Cada coluna é tocável e abre um cartão colado a ela, com n, S, L e os valores; pelo teclado, Tab entre colunas e Enter abre o cartão. A tela diz de onde vem cada fórmula."
+  />
+  <Legenda>
+    Toque nas colunas e compare μ só de spin, μ com spin e órbita e a faixa medida. Em que íons a contribuição orbital precisa entrar?
+  </Legenda>
+  <EntendaMelhor titulo="As fórmulas, a tabela e o que fica de fora">
+    **As fórmulas.** O momento só de spin vale μ<sub>S</sub> = √(n(n + 2)) μ<sub>B</sub>, com n elétrons desemparelhados; com a contribuição orbital, μ<sub>S+L</sub> = √(4S(S + 1) + L(L + 1)), com g = 2 *(Miessler, 5ª ed., p. 352)*. Os valores medidos de cada íon estão na Tabela 10.3 *(p. 353)*, a mesma do <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>. A fórmula só de spin é a do <Termo id="momento-spin-only">spin-only</Termo>, e descreve bem os íons em que a órbita pouco contribui. Atenção: o L da tabela é o do íon livre; o ambiente de ligantes apaga parte da contribuição orbital, e o que decide é o termo fundamental no campo octaédrico, não só o L *(p. 352)*.
+
+    **Ferro e antiferromagnetismo.** Ordem de longo alcance alinha os momentos no mesmo sentido (ferromagnetismo: Fe, Co, Ni) ou em sentidos alternados (antiferromagnetismo: Cr metálico, NiO) *(p. 354)*. Aqui tratamos só do paramagnetismo de íons isolados.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="curie" titulo="Varie a temperatura: χ cai, μ não">
+  <LeiDeCurie
+    client:visible
+    descricao="Gráfico de 1/χ contra a temperatura T para um paramagneto de Curie ideal: retas que passam pela origem, uma para cada número de elétrons desemparelhados n, de 1 a 5, escolhido por botões. Um controle deslizante move a temperatura, de 10 em 10 K com as setas do teclado (Shift dá passos de 50 K), e a tela mostra χ naquela temperatura e o μ calculado de volta pela relação μ = 2,828 √(χT), que fica parado. Tudo opera por botões e por Tab."
+  />
+  <Legenda>
+    Escolha n e mova a temperatura: χ diminui quando T sobe, mas μ = 2,828 √(χT) não muda. É por isso que o magnetismo se informa como μ.
+  </Legenda>
+  <EntendaMelhor titulo="A lei de Curie e a relação entre χ e μ">
+    **A relação.** A suscetibilidade molar χ e o momento μ se ligam por μ = 2,828 √(χT), com χ em cm³ mol⁻¹ e T em K *(Miessler, 5ª ed., p. 351)*. No paramagnetismo de Curie ideal, 1/χ cresce linearmente com T e passa pela origem *(nota V, p. 354)*; a figura traça as retas para n de 1 a 5, usando o μ só de spin. Desvios desse comportamento ideal (acoplamento entre centros, ordem de longo alcance) saem do escopo desta cena; ferro e antiferromagnetismo estão em uma frase na cena anterior.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- O Δo e a EECC que dão o espaçamento das bandas d–d: <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+- Nomenclatura e isomeria dos complexos que absorvem: <a href={caminho('/inorganica/coordenacao-e-isomeria')}>módulo 9</a>.
+- Estabilidade dos complexos e constantes: <a href={caminho('/inorganica/equilibrio-em-complexos')}>módulo 12</a>.
+- Diagramas de Tanabe–Sugano de d³ a d⁷, Orgel e espectros reais: *ainda sem fonte consultada*; as matrizes estão em Tanabe e Sugano (J. Phys. Soc. Jpn. 9, 753 e 766, 1954, partes I e II; o Miessler cita a parte II, 766, na Fig. 11.7, p. 412; não consultado) e em A. B. P. Lever, *Inorganic Electronic Spectroscopy*, 2ª ed., 1984 (não consultado).
+
+## Pratique
+
+Questões novas; os números vêm dos dados do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="espectroscopia-e-magnetismo-01" numero={1} />
+<Questao id="espectroscopia-e-magnetismo-02" numero={2} />
+<Questao id="espectroscopia-e-magnetismo-03" numero={3} />
+<Questao id="espectroscopia-e-magnetismo-04" numero={4} />
+<Questao id="espectroscopia-e-magnetismo-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 10, p. 351–354 (μ e Tab. 10.3); cap. 11, p. 395–423 (cor, p. 396; microestados e termos, p. 397–405; regras de seleção, p. 405–406; Tanabe–Sugano, p. 408–420; transferência de carga, p. 421–423).
+- C. E. Housecroft, A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: cap. 20, p. 571 (Tab. 20.4), p. 576–579 (exemplos resolvidos 20.4 a 20.6, Tab. 20.6).
+- F. A. Cotton, G. Wilkinson, *Advanced Inorganic Chemistry*, 3ª ed., p. 605.

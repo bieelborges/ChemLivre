@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "O $[\\ce{V(H2O)6}]^{3+}$ ($d^2$) tem bandas em 17 200 e 25 600 cm⁻¹ (Housecroft). No diagrama de Tanabe–Sugano de $d^2$, ajuste o $\\Delta_o/B$ em que a razão $\\nu_2/\\nu_1$ da curva iguala a das bandas medidas.",
+  "min": 0,
+  "max": 50,
+  "passo": 0.5,
+  "unidade": "Δo/B",
+  "resposta": 28.5,
+  "tolerancia": 1.5,
+  "dicas": [
+    "Calcule primeiro $\\nu_2/\\nu_1$ das duas bandas medidas.",
+    "No diagrama, ν₂/ν₁ diminui quando $\\Delta_o/B$ aumenta: procure o ponto em que a razão da curva é a que você calculou.",
+    "Use o recurso da âncora: escolha o espectro do Housecroft e mova o cursor até a razão bater."
+  ],
+  "resolucao": "$\\nu_2/\\nu_1 = 25\\,600/17\\,200 \\approx 1{,}49$. O modelo de d² (matriz 2×2) dá essa razão em $\\Delta_o/B \\approx 28{,}6$, e daí $B \\approx 649$ e $\\Delta_o \\approx 18\\,540$ cm⁻¹ (ajustarEspectro('d2', 17200, 25600)). O Housecroft arredonda para $\\Delta_o/B \\approx 29$ e $B \\approx 640$ cm⁻¹. O Miessler, com outras bandas (17 800 e 25 700), obtém cerca de 31, e adverte que as fontes dão posições um pouco diferentes.",
+  "fonte": {
+    "tipo": "adaptada",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 577–578 (exemplo resolvido 20.5); Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 418–419 (Exemplo 11.7)",
+    "dados": "bandas de src/data/espectroscopia-e-magnetismo.json (espectros.V_H2O_6_housecroft); Δo/B = 28,55 de ajustarEspectro() de src/lib/espectroscopia-e-magnetismo.ts"
+  },
+  "modulo": "espectroscopia-e-magnetismo",
+  "revisao": "ia"
+}

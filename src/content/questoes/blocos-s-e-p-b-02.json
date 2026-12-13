@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "modulo": "blocos-s-e-p-b",
+  "enunciado": "Associe cada espécie de xenônio ao número de pares isolados no átomo central (Xe). Use a contagem do VSEPR a partir do estado de oxidação do xenônio.",
+  "itens": [
+    {
+      "id": "xef2",
+      "texto": "XeF₂ (Xe +2)"
+    },
+    {
+      "id": "xef4",
+      "texto": "XeF₄ (Xe +4)"
+    },
+    {
+      "id": "xef6",
+      "texto": "XeF₆ (Xe +6)"
+    },
+    {
+      "id": "xeo4",
+      "texto": "XeO₄ (Xe +8)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "e3",
+      "texto": "3 pares isolados"
+    },
+    {
+      "id": "e2",
+      "texto": "2 pares isolados"
+    },
+    {
+      "id": "e1",
+      "texto": "1 par isolado"
+    },
+    {
+      "id": "e0",
+      "texto": "nenhum par isolado"
+    }
+  ],
+  "resposta": {
+    "xef2": "e3",
+    "xef4": "e2",
+    "xef6": "e1",
+    "xeo4": "e0"
+  },
+  "dicas": [
+    "O Xe tem 8 elétrons de valência. Cada F usa 1 elétron e cada O terminal usa 2.",
+    "Subtraia os elétrons usados dos 8 e divida o que sobra por 2: são os pares isolados.",
+    "Quanto maior o estado de oxidação do Xe, mais elétrons foram usados nas ligações."
+  ],
+  "resolucao": "Pares isolados = (8 − elétrons usados) / 2. XeF₂: (8 − 2)/2 = 3. XeF₄: (8 − 4)/2 = 2. XeF₆: (8 − 6)/2 = 1. XeO₄: (8 − 8)/2 = 0. O número de pares cai de 3 para 0 quando o estado sobe de +2 a +8. Nota: o XeF₆ real é fluxional e foge do modelo simples (p. 298), mas a contagem de pares é a da tabela.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 297 (Tab. 8.17)",
+    "dados": "pares_livro e contagem calculada por geometriaXe() e contar() em src/lib/blocos-s-e-p-b.ts, que coincidem com a tabela do livro: XeF₂ 3, XeF₄ 2, XeF₆ 1, XeO₄ 0"
+  },
+  "revisao": "ia"
+}

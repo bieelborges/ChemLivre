@@ -1,0 +1,51 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Complete o esquema das bandas de transferência de carga, usando os exemplos do módulo.",
+  "lacunas": [
+    {
+      "rotulo": "No [IrBr₆]³⁻ (d⁶, t₂g cheio), a banda de transferência de carga leva o elétron do ligante para o orbital",
+      "opcoes": [
+        "t₂g",
+        "eg"
+      ],
+      "correta": "eg"
+    },
+    {
+      "rotulo": "No MnO₄⁻ (d⁰), a transição é do tipo",
+      "opcoes": [
+        "LMCT",
+        "MLCT"
+      ],
+      "correta": "LMCT"
+    },
+    {
+      "rotulo": "No [Ru(bpy)₃]²⁺, o elétron vai de t₂g do metal para o π* da bipiridina: o tipo é",
+      "opcoes": [
+        "LMCT",
+        "MLCT"
+      ],
+      "correta": "MLCT"
+    },
+    {
+      "rotulo": "No estado excitado de uma MLCT, o metal fica formalmente",
+      "opcoes": [
+        "oxidado",
+        "reduzido"
+      ],
+      "correta": "oxidado"
+    }
+  ],
+  "dicas": [
+    "Em LMCT o elétron chega ao metal; em MLCT ele sai do metal. O que acontece com o estado de oxidação formal?",
+    "Um orbital t₂g com 6 elétrons está cheio: pode receber mais um?",
+    "O MnO₄⁻ tem Mn(VII), sem elétrons d: de onde poderia vir o elétron?"
+  ],
+  "resolucao": "Com t₂g cheio, o único destino é e_g (banda perto de 250 nm no [IrBr₆]³⁻), enquanto o [IrBr₆]²⁻ (d⁵) tem lugar em t₂g e mostra também a banda perto de 600 nm. No MnO₄⁻ (d⁰) o elétron só pode vir do oxigênio: LMCT, que reduz formalmente o metal. No [Ru(bpy)₃]²⁺ o elétron sai do metal para o ligante: MLCT, e o metal fica formalmente oxidado no estado excitado.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 421–423 (seção 11.3.7)",
+    "dados": "exemplos de src/data/espectroscopia-e-magnetismo.json (transferencia_de_carga)"
+  },
+  "modulo": "espectroscopia-e-magnetismo",
+  "revisao": "ia"
+}

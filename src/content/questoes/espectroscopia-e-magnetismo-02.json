@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada espécie à faixa típica de absortividade molar ε (L mol⁻¹ cm⁻¹) de sua banda no visível ou perto dele, usando as faixas do módulo.",
+  "itens": [
+    {
+      "id": "mn",
+      "texto": "\\ce{[Mn(H2O)6]^2+} (d⁵ spin alto, banda d–d)"
+    },
+    {
+      "id": "ti",
+      "texto": "\\ce{[Ti(H2O)6]^3+} (d¹, octaédrico, banda d–d)"
+    },
+    {
+      "id": "ni",
+      "texto": "\\ce{[NiCl4]^2-} (tetraédrico, banda d–d)"
+    },
+    {
+      "id": "mno4",
+      "texto": "\\ce{MnO4-} (banda de transferência de carga)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "prot",
+      "texto": "ε < 1 (proibida pelo spin)"
+    },
+    {
+      "id": "cent",
+      "texto": "ε de 1 a 10 (d–d, com centro de simetria)"
+    },
+    {
+      "id": "sem",
+      "texto": "ε de 10 a 1000 (d–d, sem centro de simetria)"
+    },
+    {
+      "id": "tc",
+      "texto": "ε de 1000 a 50 000 (transferência de carga)"
+    }
+  ],
+  "resposta": {
+    "mn": "prot",
+    "ti": "cent",
+    "ni": "sem",
+    "mno4": "tc"
+  },
+  "dicas": [
+    "Duas perguntas em ordem: o spin muda? Há centro de inversão?",
+    "O d⁵ spin alto tem um elétron em cada orbital d: qualquer transição d–d inverte um spin.",
+    "Td não tem centro de simetria: a mistura d–p aumenta o ε. Transferência de carga é permitida pelas duas regras."
+  ],
+  "resolucao": "Mn(II) d⁵ de spin alto: todas as d–d mudam a multiplicidade (proibidas pelo spin), ε < 1. Ti(III) d¹ em Oh: permitida pelo spin, mas g → g (Laporte), só pelo acoplamento vibrônico: ε de 1 a 10 na faixa do Housecroft (o Miessler dá faixa mais larga, cerca de 5 a 50, p. 406). [NiCl₄]²⁻ tetraédrico: sem centro, d–p misturam e ε é maior. MnO₄⁻: LMCT, totalmente permitida, ε na faixa de 10³ a 10⁴ ou mais. Faixas e exemplos de src/data/espectroscopia-e-magnetismo.json (regras_de_selecao).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 571 (Tabela 20.4); Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 405–406 e 420–421",
+    "dados": "faixas de ε e exemplos de src/data/espectroscopia-e-magnetismo.json (regras_de_selecao.faixas_epsilon), conferidos com faixaDeEpsilon()"
+  },
+  "modulo": "espectroscopia-e-magnetismo",
+  "revisao": "ia"
+}

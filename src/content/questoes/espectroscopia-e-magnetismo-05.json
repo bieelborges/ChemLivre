@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma solução de um complexo tem uma única banda de absorção intensa, com máximo em 520 nm. Pela Tabela 11.1 do livro (cores complementares), qual cor a solução deve ter?",
+  "alternativas": [
+    {
+      "texto": "Vermelha",
+      "correta": true,
+      "porque": "520 nm cai na faixa de 490 a 550 nm, que é verde; a cor que se vê é a complementar, vermelha."
+    },
+    {
+      "texto": "Verde",
+      "correta": false,
+      "porque": "Verde é a cor da luz absorvida, não da observada. O complexo mostra o que sobra depois da absorção."
+    },
+    {
+      "texto": "Azul",
+      "correta": false,
+      "porque": "Azul é a cor observada quando a absorção está no laranja (580 a 650 nm), não no verde."
+    },
+    {
+      "texto": "Violeta",
+      "correta": false,
+      "porque": "Violeta é a cor observada quando a banda está no amarelo (550 a 580 nm); 520 nm está na faixa anterior."
+    }
+  ],
+  "dicas": [
+    "A cor que se vê é a que não foi absorvida.",
+    "Em que faixa da Tabela 11.1 cai 520 nm?",
+    "Procure a cor complementar dessa faixa."
+  ],
+  "resolucao": "Pela tabela, 490 a 550 nm é absorvido como verde e a cor observada é a complementar, vermelha (corPelaTabela(520)). É só a primeira aproximação: o cálculo da cena 'cor' (CIE 1931, banda ilustrativa) dá um tom mais para o rosa-violeta, porque a banda tem largura e a cor depende da forma dela. O livro avisa que, com duas ou mais bandas, a cor é a que sobra depois de todas as absorções.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 396 (Tabela 11.1)",
+    "dados": "faixas de src/data/espectroscopia-e-magnetismo.json (cores_complementares), conferidas com corPelaTabela(520) de src/lib/espectroscopia-e-magnetismo.ts"
+  },
+  "modulo": "espectroscopia-e-magnetismo",
+  "revisao": "ia"
+}

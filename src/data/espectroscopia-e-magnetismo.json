@@ -1,0 +1,210 @@
+{
+  "_sobre": "Dados do módulo 11 (espectroscopia eletrônica e magnetismo). Cada bloco traz a sua fonte com página IMPRESSA (Miessler = PDF − 15; Housecroft = PDF − 37; Cotton & Wilkinson = PDF − 24). Os momentos magnéticos da Tabela 10.3 já estão em src/data/campo-cristalino.json (bloco `momentos`) e são lidos de lá, sem cópia. Refeito em 13/12/2026 a partir de um rascunho de outra ferramenta: os itens sem página do rascunho foram removidos.",
+
+  "microestados": {
+    "formula": "número de microestados = i! / [j! (i − j)!], i = combinações (ml, ms) da subcamada, j = número de elétrons",
+    "p2": 15,
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 398 (nota IV) e p. 399 (Tabela 11.2); redução da tabela aos termos: Tabela 11.4, p. 402",
+    "revisao": "ia"
+  },
+
+  "termos_dn": {
+    "itens": {
+      "d1": ["2D"],
+      "d2": ["1S", "1D", "1G", "3P", "3F"],
+      "d3": ["2D", "4P", "4F", "2P", "2D", "2F", "2G", "2H"],
+      "d4": ["5D", "1S", "1D", "1G", "3P", "3F", "3P", "3D", "3F", "3G", "3H", "1S", "1D", "1F", "1G", "1I"],
+      "d5": ["2D", "4P", "4F", "2P", "2D", "2F", "2G", "2H", "2S", "2D", "2F", "2G", "2I", "4D", "4G", "6S"],
+      "d10": ["1S"]
+    },
+    "equivalencias": { "d6": "d4", "d7": "d3", "d8": "d2", "d9": "d1" },
+    "nota": "Os termos de cada configuração são a soma dos listados (um termo pode aparecer mais de uma vez).",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 404 (Tabela 11.5)",
+    "revisao": "ia"
+  },
+
+  "termo_fundamental_exemplos": {
+    "itens": [
+      { "caso": "p2 (carbono)", "termo": "3P", "pagina": "402" },
+      { "caso": "d3 em Oh", "termo": "4F", "pagina": "404–405" },
+      { "caso": "d4 spin baixo em Oh", "termo": "3H", "pagina": "405 (Exemplo 11.5)" },
+      { "caso": "d4 spin alto em Oh", "termo": "5D", "pagina": "411" }
+    ],
+    "metodo": "Multiplicidade = elétrons desemparelhados + 1; tipo do termo = maior ML possível com esses spins sem violar Pauli (p. 404–405).",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 402, 404–405 e 411",
+    "revisao": "ia"
+  },
+
+  "divisao_Oh": {
+    "itens": {
+      "S": ["A1g"],
+      "P": ["T1g"],
+      "D": ["Eg", "T2g"],
+      "F": ["A2g", "T1g", "T2g"],
+      "G": ["A1g", "Eg", "T1g", "T2g"],
+      "H": ["Eg", "T1g", "T1g", "T2g"],
+      "I": ["A1g", "A2g", "Eg", "T1g", "T2g", "T2g"]
+    },
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 408 (Tabela 11.6); a mesma divisão em Housecroft, Inorganic Chemistry, 2ª ed., p. 576",
+    "revisao": "ia"
+  },
+
+  "cores_complementares": {
+    "itens": [
+      { "faixa_nm": [400, 450], "cor": "violeta", "complementar": "amarelo" },
+      { "faixa_nm": [450, 490], "cor": "azul", "complementar": "laranja" },
+      { "faixa_nm": [490, 550], "cor": "verde", "complementar": "vermelho" },
+      { "faixa_nm": [550, 580], "cor": "amarelo", "complementar": "violeta" },
+      { "faixa_nm": [580, 650], "cor": "laranja", "complementar": "azul" },
+      { "faixa_nm": [650, 700], "cor": "vermelho", "complementar": "verde" }
+    ],
+    "aviso_do_livro": "Nem sempre se prevê a cor direto do espectro: muitos complexos têm duas ou mais bandas; a cor é a que sobra depois de todas as absorções (p. 396).",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 396 (Tabela 11.1). O contrato citava p. 395; a tabela está na p. 396 impressa (PDF 411).",
+    "revisao": "ia"
+  },
+
+  "tanabe_sugano_d2": {
+    "separacao_3P_3F_em_B": 15,
+    "fonte_separacao": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 409 (para d², 3P − 3F = 15B); Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., p. 605 (\"theory expresses (E_P − E_F) as 15B\")",
+    "tabela_fig_11_14": {
+      "delta_sobre_B": [0, 10, 20, 30, 40, 50],
+      "nu1_sobre_B": [0, 8.74, 18.2, 27.9, 37.7, 47.6],
+      "nu2_sobre_B": [15, 21.5, 31.4, 40.8, 50.4, 60.2],
+      "nota": "Valores lidos pelo livro no próprio diagrama. O ν₂/B em Δo/B = 10 (21,5) não bate com os vizinhos nem com o cálculo (22,5): provável leitura/impressão imprecisa; o teste aceita esse ponto com tolerância maior e registra o desvio.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 419 (Figura 11.14)"
+    },
+    "regra_nu3": "ν₃/ν₁ ≈ 2, quase independente do campo (p. 419); 3A2g e 3T1g(P) se cruzam (p. 418).",
+    "matriz_2x2": {
+      "descricao": "Energias (em relação ao baricentro de 3F) usadas no modelo: 3T2g = +2Dq; 3A2g = +12Dq; os dois 3T1g se misturam pela matriz |−6Dq, 4Dq; 4Dq, 15B| (d²). Para d⁸ trocam-se os sinais dos termos em Dq (formalismo de buracos, p. 420–421).",
+      "a_conferir": "Os elementos da matriz não estão impressos em nenhum livro do acervo (o Miessler diz que o método está além do escopo, p. 407). Foram deduzidos do baricentro do termo F e conferidos NUMERICAMENTE contra a Fig. 11.14 (p. 419), o Exemplo 11.7 (p. 418–419) e o Exemplo resolvido 20.5 do Housecroft (p. 577–578). Fonte primária a obter: Tanabe e Sugano, J. Phys. Soc. Jpn. 9, 753 e 766 (1954), partes I e II; o Miessler cita a parte II (766) na Fig. 11.7 (p. 412)."
+    },
+    "revisao": "ia"
+  },
+
+  "matrizes_d3_a_d7": {
+    "estado": "fora do cálculo",
+    "a_conferir": "[PENDENTE_FONTE] As matrizes de campo forte de d³ a d⁷ (até 10 × 10 com C/B) não estão em nenhum livro do acervo; sem a fonte (Tanabe e Sugano 1954, ou Lever 1984, ou Figgis e Hitchman 2000) o site não as calcula. Pelo mesmo motivo os estados de spin diferente (singletos de d², d⁸) não são calculados: dependem também de C/B.",
+    "revisao": "ia"
+  },
+
+  "espectros": {
+    "itens": [
+      {
+        "id": "V_H2O_6",
+        "complexo": "[V(H2O)6]3+",
+        "dn": "d2",
+        "bandas_cm": [17800, 25700],
+        "banda_solido_cm": 38000,
+        "atribuicao": ["3T1g(F) → 3T2g (ν₁)", "3T1g(F) → 3T1g(P) (ν₂)", "3T1g(F) → 3A2g (ν₃, só no sólido; em solução, encoberta por transferência de carga)"],
+        "resultado_do_livro": { "delta_sobre_B": 31, "B_cm": 610, "delta_cm": 19000 },
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 410 (Exemplo 11.6) e p. 418–419 (Exemplo 11.7); o livro avisa que fontes diferentes dão posições um pouco diferentes (nota XV, p. 419)"
+      },
+      {
+        "id": "V_H2O_6_housecroft",
+        "complexo": "[V(H2O)6]3+",
+        "dn": "d2",
+        "bandas_cm": [17200, 25600],
+        "resultado_do_livro": { "delta_sobre_B": 29, "B_cm": 640, "delta_cm": 18600 },
+        "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 577–578 (Worked example 20.5)"
+      },
+      {
+        "id": "Ni_en_3",
+        "complexo": "[Ni(en)3]2+",
+        "dn": "d8",
+        "bandas_nm": [900, 550, 325],
+        "atribuicao": ["3A2g → 3T2g", "3A2g → 3T1g(F)", "3A2g → 3T1g(P)"],
+        "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 576 (Worked example 20.4)"
+      },
+      {
+        "id": "Ni_H2O_6",
+        "complexo": "[Ni(H2O)6]2+",
+        "dn": "d8",
+        "banda_menor_cm": 8500,
+        "nota": "Banda de menor energia, 3A2g → 3T2g, igual a Δo.",
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 417"
+      },
+      {
+        "id": "Cr_H2O_6",
+        "complexo": "[Cr(H2O)6]3+",
+        "dn": "d3",
+        "banda_menor_cm": 17500,
+        "nota": "4A2g → 4T2g, igual a Δo.",
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 417"
+      },
+      {
+        "id": "Cu_H2O_6",
+        "complexo": "[Cu(H2O)6]2+",
+        "dn": "d9",
+        "faixa_nm": [600, 1000],
+        "maximo_nm": 800,
+        "cor": "azul",
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 396"
+      }
+    ],
+    "revisao": "ia"
+  },
+
+  "regras_de_selecao": {
+    "regras": [
+      { "id": "laporte", "nome": "Regra de Laporte", "texto": "Transições entre estados de mesma paridade (g → g) são proibidas; d → d é g → g.", "pagina": "Miessler p. 405" },
+      { "id": "spin", "nome": "Regra do spin", "texto": "Transições entre estados de multiplicidades diferentes são proibidas.", "pagina": "Miessler p. 405" }
+    ],
+    "relaxamentos": [
+      { "id": "vibronico", "texto": "Acoplamento vibrônico: a vibração tira o centro de simetria por instantes; d–d com ε ≈ 5–50.", "pagina": "Miessler p. 406" },
+      { "id": "tetraedrico", "texto": "Sem centro de simetria (Td), a mistura d–p deixa as bandas mais intensas.", "pagina": "Miessler p. 406 e 420" },
+      { "id": "spin_orbita", "texto": "Spin–órbita relaxa a regra do spin; na 1ª fileira essas bandas têm ε < 1.", "pagina": "Miessler p. 406" }
+    ],
+    "faixas_epsilon": [
+      { "id": "spin_proibida", "tipo": "d–d proibida pelo spin", "epsilon": [null, 1], "exemplo": "[Mn(H2O)6]2+ (d5 spin alto)" },
+      { "id": "dd_centrossimetrico", "tipo": "d–d permitida pelo spin, complexo centrossimétrico", "epsilon": [1, 10], "exemplo": "[Ti(H2O)6]3+ (d1)" },
+      { "id": "dd_nao_centrossimetrico", "tipo": "d–d permitida pelo spin, complexo sem centro de simetria", "epsilon": [10, 1000], "exemplo": "[NiCl4]2−" },
+      { "id": "transferencia_de_carga", "tipo": "transferência de carga (totalmente permitida)", "epsilon": [1000, 50000], "exemplo": "MnO4−" }
+    ],
+    "divergencia": "O Housecroft dá 1–10 para d–d em complexos centrossimétricos (Tab. 20.4, p. 571); o Miessler dá ≈ 5–50 (p. 406) e ≤ 20 (p. 421), e diz que ε ≥ 50 000 é comum em transferência de carga (p. 421). A figura mostra a faixa do Housecroft e cita a do Miessler no cartão.",
+    "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 571 (Tabela 20.4); Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 405–406, 411, 420–421",
+    "revisao": "ia"
+  },
+
+  "transferencia_de_carga": {
+    "itens": [
+      { "id": "IrBr6_2", "especie": "[IrBr6]2−", "dn": "d5", "tipo": "LMCT", "bandas_nm": [600, 270], "atribuicao": "~600 nm para t2g; ~270 nm para eg", "pagina": "421" },
+      { "id": "IrBr6_3", "especie": "[IrBr6]3−", "dn": "d6", "tipo": "LMCT", "bandas_nm": [250], "atribuicao": "t2g cheio: só para eg (~250 nm); nada perto de 600 nm", "pagina": "421" },
+      { "id": "MnO4", "especie": "MnO4−", "dn": "d0", "tipo": "LMCT", "atribuicao": "de orbitais p do oxigênio para orbitais vazios do Mn(VII); cor roxa intensa", "pagina": "421" },
+      { "id": "serie_oxoanions", "especie": "VO4 3−, CrO4 2−, MnO4−", "tipo": "LMCT", "atribuicao": "λ da banda de transferência de carga aumenta nesta ordem (Exemplo 11.8)", "pagina": "422" },
+      { "id": "Ru_bpy_3", "especie": "[Ru(bpy)3]2+", "dn": "d6", "tipo": "MLCT", "atribuicao": "de t2g do metal para π* da bipiridina; metal oxidado formalmente no estado excitado", "pagina": "422–423" }
+    ],
+    "ligantes_MLCT": ["CO", "CN−", "SCN−", "bipiridina", "ditiocarbamato"],
+    "regras": {
+      "LMCT": "de orbitais de caráter ligante para orbitais de caráter metálico: reduz formalmente o metal (Co(III) → Co(II) no estado excitado)",
+      "MLCT": "de orbitais do metal para π* vazios do ligante: oxida formalmente o metal (Fe(III) → Fe(IV) no estado excitado)"
+    },
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 421–423 (Seção 11.3.7, Figuras 11.15 e 11.16)",
+    "revisao": "ia"
+  },
+
+  "magnetismo": {
+    "relacao_curie": "μ = 2,828 (χ T)^½, χ em cm³ mol⁻¹ e T em K; μ em magnetons de Bohr",
+    "constante": 2.828,
+    "mu_B_J_por_T": 9.27e-24,
+    "curie_ideal": "Paramagnetismo de Curie ideal: 1/χ cresce linearmente com T e passa pela origem (nota V, p. 354).",
+    "formulas": "μS = √(n(n+2)); μS+L = √(4S(S+1) + L(L+1)), com g = 2 (p. 352)",
+    "dados_tabela_10_3": "src/data/campo-cristalino.json, bloco `momentos` (Tabela 10.3, p. 353)",
+    "ferro_antiferro": "Ferromagnetismo: momentos alinhados no mesmo sentido por ordem de longo alcance (Fe, Ni, Co); antiferromagnetismo: alinhados em sentidos alternados (Cr metálico, NiO) (p. 354).",
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 351–354",
+    "revisao": "ia"
+  },
+
+  "nefelauxetico": {
+    "equacao": "(B0 − B)/B0 ≈ h(ligantes) · k(íon metálico)  (eq. 20.9)",
+    "k_metal": { "Co(III)": 0.35, "Rh(III)": 0.28, "Co(II)": 0.24, "Fe(III)": 0.24, "Cr(III)": 0.21, "Ni(II)": 0.12, "Mn(II)": 0.07 },
+    "h_ligantes": { "6 Br−": 2.3, "6 Cl−": 2.0, "6 CN−": 2.0, "3 en": 1.5, "6 NH3": 1.4, "6 H2O": 1.0, "6 F−": 0.8 },
+    "exemplos": [
+      { "complexo": "[FeF6]3−", "reducao_percentual": 19, "pagina": "578–579 (Worked example 20.6)" },
+      { "complexo": "[NiF6]4−", "reducao_percentual": 10, "pagina": "579 (exercício 1)" },
+      { "complexo": "[Rh(NH3)6]3+", "reducao_percentual": 39, "pagina": "579 (exercício 2)" }
+    ],
+    "regra_geral": "B'/B ≈ C'/C ≈ 0,7 em complexos comuns (Cotton e Wilkinson, 3ª ed., p. 605).",
+    "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 578–579 (Tabela 20.6, eq. 20.9); Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., p. 605",
+    "revisao": "ia"
+  }
+}

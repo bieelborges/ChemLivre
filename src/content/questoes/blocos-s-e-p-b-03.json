@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "modulo": "blocos-s-e-p-b",
+  "enunciado": "O ozônio, $\\ce{O3}$, é angular. Mova o controle até o valor do ângulo O–O–O medido, que fica abaixo de 120° (o valor esperado de um centro AX₂E).",
+  "min": 90,
+  "max": 140,
+  "passo": 1,
+  "unidade": "°",
+  "resposta": 117,
+  "tolerancia": 2,
+  "dicas": [
+    "O ozônio tem três átomos e o central tem um par isolado: é um arranjo AX₂E, de base trigonal plana (120°).",
+    "O par isolado comprime o ângulo para menos de 120°.",
+    "Procure a ficha do O₃ no cartão de alótropos do oxigênio: o ângulo está lá, com a página."
+  ],
+  "resolucao": "A Tab. 8.12 do Miessler dá 116,8° para o O₃, valor próximo de 117°, ligeiramente abaixo dos 120° do arranjo trigonal plano, pela repulsão do par isolado. A distância O–O na mesma tabela é 127,8 pm, entre a do O₂ (120,8 pm) e a de uma ligação simples.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 287 (Tab. 8.12)",
+    "dados": "numeroDe('o3','ângulo') = 116,8 em src/lib/blocos-s-e-p-b.ts; resposta arredondada para 117 com tolerância de 2°"
+  },
+  "revisao": "ia"
+}

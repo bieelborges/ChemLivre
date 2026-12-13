@@ -1,0 +1,148 @@
+---
+numero: 8
+titulo: "Blocos s e p, parte B: grupos 14 a 18"
+area: elementos
+resumo: "Parte B do módulo 8: efeito do par inerte nos grupos 14 a 18, alótropos de C, P, O e S, oxoácidos, inter-halogênios, fluoretos de xenônio e o papel de N, P, O e S como ligantes."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 8b (grupos 14 a 18) no formato "visual primeiro" (13/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+
+  Fontes: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 8, seções 8.6 a 8.10 (p. 267-299), mais p. 181 e 202;
+  Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), só onde o Miessler não traz o dado.
+  Miessler: página impressa = página do PDF - 15. Housecroft: impressa = PDF - 37. Números: src/data/blocos-s-e-p-b.json e src/lib/blocos-s-e-p-b.ts.
+
+  Decisões:
+  - Eletronegatividade na escala de Allen (a das tabelas do Miessler), não Pauling.
+  - Grupos 16 a 18: as fontes não dizem qual estado é o mais estável; a previsão é "estado máximo", não "mais estável".
+  - S: fusão ≈ 119 °C no texto (p. 288) e 112,8 °C na Tab. 8.11 (p. 285); os dois números são do livro e aparecem.
+  - C60: sem contagem de pentágonos e hexágonos (o texto diz só "anéis de 5 e 6 fundidos"). Espécies ilegíveis da Tab. 8.17 ficam fora.
+  - Organometálicos do grupo principal: módulo 14a (link). Alótropos num único componente (seletor C, P, O, S).
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import MapaParInerte from '../../components/blocos-s-e-p/MapaParInerte.svelte';
+import Alotropos from '../../components/blocos-s-e-p/Alotropos.svelte';
+import Oxoacidos from '../../components/blocos-s-e-p/Oxoacidos.svelte';
+import InterHalogenios from '../../components/blocos-s-e-p/InterHalogenios.svelte';
+import GasesNobres from '../../components/blocos-s-e-p/GasesNobres.svelte';
+import LigantesDoBlocoP from '../../components/blocos-s-e-p/LigantesDoBlocoP.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Preveja o estado de oxidação do elemento mais pesado do grupo" ancora>
+  <MapaParInerte
+    client:visible
+    descricao="Mapa dos grupos 14 a 18 (colunas) e períodos 2 a 6 (linhas). Os botões de grupo escolhem a coluna e fazem uma pergunta de previsão: no grupo 14, o estado mais estável do chumbo; no 15, o do bismuto; nos grupos 16, 17 e 18, o estado máximo (do oxigênio, do halogênio central que chega a +7 e do gás nobre que chega a +8). As casas que entregariam a resposta ficam com interrogação até o aluno responder. Cada casa lista os estados de oxidação citados nas fontes; contorno grosso e fundo cheio marcam o estado que o livro afirma ser o mais estável (só Ge, Pb e Bi), e casa tracejada quer dizer que as fontes não citam composto, nunca que o estado não existe. Tocar numa casa abre um cartão colado a ela, com a primeira energia de ionização, a eletronegatividade de Allen e os exemplos com página. Teclado: setas entre grupos e entre casas, Enter abre o cartão, Esc fecha. No celular só a coluna do grupo escolhido aparece."
+  />
+  <Legenda>
+    Escolha um grupo e preveja, antes de revelar, o estado do elemento mais pesado. Nos grupos 14 e 15 o estado do grupo perde para o de duas unidades abaixo (Pb +2, Bi +3). Nos grupos 16 a 18 a pergunta é o estado máximo.
+  </Legenda>
+  <EntendaMelhor titulo="O que o livro afirma e o que o mapa deixa em branco">
+    **O efeito.** O livro mostra que, descendo no grupo 14, o estado +4 perde importância: os haletos mais estáveis do germânio são GeX₄, os do chumbo são PbX₂ *(Miessler, 5ª ed., p. 279; Housecroft e Sharpe, 2ª ed., p. 297 e 364)*. No grupo 15, o bismuto prefere +3 ao +5 do grupo, e o BiF₅ é o único haleto de Bi(V), um fluorante poderoso *(Housecroft e Sharpe, p. 297 e 411)*. A explicação usual é o par *ns²* que fica de fora das ligações (efeito do par inerte). O Miessler avisa, na discussão do grupo 13, que as razões são mais complexas do que esse rótulo sugere *(p. 265; ver o <a href={caminho('/inorganica/blocos-s-e-p')}>módulo 8, parte A</a>)*. Para o estanho o livro diz só que o +2 ganha importância de Ge para Pb; não escolhe um estado mais estável *(p. 279)*.
+
+    **Só o que está escrito.** Entre os elementos do mapa, apenas Ge (+4), Pb (+2) e Bi (+3) têm um estado "mais estável" afirmado nas fontes. Nos grupos 16 a 18 as fontes do módulo não dizem qual é o mais estável, então a previsão é o **estado máximo** citado, e o contorno de destaque não aparece. Casa tracejada significa "as fontes não citam composto", nunca "não existe". Os estados do oxigênio incluem os fracionários: +½ no O₂⁺ (dioxigenil) e −½ no superóxido, calculados pela regra usual a partir da carga e da fórmula *(Miessler, p. 287, Tab. 8.12)*; o +2 é do OF₂ *(Housecroft e Sharpe, p. 436)*.
+
+    **Convenção.** A eletronegatividade nos cartões é a escala de Allen (Mann, Meek e Allen, J. Am. Chem. Soc., 2000, 122, 2780), a das tabelas do capítulo 8 do Miessler *(p. 267, rodapé da Tab. 8.7)*, e **não** a de Pauling: valores como 2,544 para o C e 3,066 para o N só valem nessa escala. A energia de ionização é a primeira, em kJ/mol *(mesma tabela)*. Compostos organometálicos dos elementos do grupo principal são tratados no <a href={caminho('/inorganica/bloco-d-e-organometalica')}>módulo 14a</a>.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="alotropos" titulo="Mesmo elemento, estruturas diferentes: C, P, O e S">
+  <Alotropos
+    client:visible
+    descricao="Cartões de alótropos com um seletor de elemento (C, P, O, S; setas esquerda e direita trocam o elemento). Cada forma é um cartão com um esquema desenhado pelo código e uma frase: para o carbono diamante, grafite, grafeno, nanotubo e C60; para o fósforo as formas branca (P4), vermelha e preta; para o oxigênio O2, O3 e a fase O8 de alta pressão; para o enxofre o anel S8 e as cadeias. Os esquemas de fósforo vermelho e preto e de enxofre em cadeias são qualitativos, e o cartão diz isso. Tocar numa forma abre a ficha colada a ela, com duas a quatro propriedades do livro e a página de cada uma. Teclado: Tab entre as formas, Enter abre a ficha, Esc fecha."
+  />
+  <Legenda>
+    Escolha C, P, O ou S e toque em cada forma: o <Termo id="alotropo">alótropo</Termo> muda a estrutura e as propriedades. O carbono tem alótropos de natureza muito diferente, de diamante a <Termo id="fulereno">fulerenos</Termo>; a <Termo id="catenacao">catenação</Termo> é o que sustenta cadeias e anéis do mesmo elemento.
+  </Legenda>
+  <EntendaMelhor titulo="Propriedades de cada forma, com página">
+    **Carbono.** No diamante, cada C liga-se a quatro em tetraedro (C–C 154,4 pm, densidade 3,513 g/cm³, isolante); no grafite, as camadas de anéis de seis C (sp²) têm C–C de 141,5 pm e ficam a 335,4 pm uma da outra, o que permite deslizar e conduzir no plano; o grafite é a forma mais estável à temperatura ambiente *(Miessler, 5ª ed., p. 268, Tab. 8.8)*. O grafeno é uma camada única de grafite, preparada em 2004 *(p. 269–270)*, e os nanotubos são grafeno enrolado, de semicondutores a condutores metálicos conforme o diâmetro e a quiralidade *(p. 270–271)*. No C₆₀ cada pentágono é cercado por cinco hexágonos, o que curva a folha; em cristais de complexos de C₆₀ (110 K), as ligações C–C medem 135,5 pm entre dois hexágonos e 146,7 pm entre pentágono e hexágono *(p. 273–274)*. A catenação é a capacidade de ligar átomos iguais em cadeias e anéis *(p. 267–268)*; no silício, a química gira em torno do Si–O (quartzo, silicatos) *(p. 277)*.
+
+    **Fósforo.** O fósforo branco é P₄ tetraédrico, existe nas formas α (cúbica) e β (hexagonal) e funde a 44 °C (α) *(Miessler, p. 279, Tab. 8.9)*. O vermelho se obtém aquecendo o branco sem ar (540 K) e o preto sob pressão muito alta; o preto é a forma mais estável, em camadas duplas de anéis enrugados *(Miessler, p. 280; Housecroft e Sharpe, 2ª ed., p. 392–393)*. O vermelho inflama no ar acima de 520 K; o preto não inflama nem a 670 K *(Housecroft e Sharpe, p. 393)*.
+
+    **Oxigênio.** O₂ (O–O 120,8 pm) é paramagnético; o O₃ é angular (127,8 pm, 116,8°) e diamagnético, absorve UV abaixo de 320 nm e é oxidante mais forte que o O₂ *(Miessler, p. 286–287, Tab. 8.12)*. O ε-oxigênio, vermelho-escuro, existe entre 10 e 96 GPa, com quatro O₂ unidos pelos orbitais π* (120 pm dentro de cada O₂, 218 pm entre eles) *(p. 286)*.
+
+    **Enxofre.** O α-S₈ é um anel enrugado de oito átomos, a forma mais estável à temperatura ambiente; o enxofre tem mais alótropos que qualquer outro elemento *(p. 288)*. **Dois valores de fusão, ambos do livro:** o texto dá ≈ 119 °C (líquido amarelo) e a Tabela 8.11 dá 112,8 °C *(p. 288 e p. 285)*; o livro não explica a diferença, e não escolhemos um. Acima de 159 °C os anéis se abrem e formam cadeias longas, e a viscosidade é máxima perto de 180 °C, com mais de 200 000 átomos por cadeia; derramado em água fria, vira um sólido elástico que volta com o tempo a anéis S₈ *(p. 288)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="oxoacidos" titulo="Oxoácidos: mais oxigênios terminais, ácido mais forte">
+  <Oxoacidos
+    client:visible
+    descricao="Grade de oxoácidos dos grupos 15 a 17: as colunas são o átomo central (N, P, S, Cl) e as linhas são o número de oxigênios terminais (O sem H, lidos das estruturas do livro), de 0 a 3. Cada ácido mostra o pKa do livro ou, quando o livro não dá número, a frase de força; HClO4 traz o pKa entre parênteses porque o valor é estimado. Descendo a coluna do cloro, o pKa cai. Tocar num ácido abre a ficha colada a ele, com o estado de oxidação do átomo central e a página. Teclado: Tab entre os ácidos, Enter abre, Esc fecha."
+  />
+  <Legenda>
+    Compare o pKa descendo a coluna do cloro, de HOCl a HClO₄: cada <Termo id="oxoacido">oxoácido</Termo> ganha um O terminal e o pKa cai. A regra geral está no <a href={caminho('/inorganica/acidos-e-bases')}>módulo 5</a>.
+  </Legenda>
+  <EntendaMelhor titulo="Os pKa, os processos industriais e o que a grade não diz">
+    **A série do cloro.** HOCl (pKa 7,2), HClO₂ (2), HClO₃ (−1) e HClO₄ (−10, valor estimado, entre parênteses no livro) *(Miessler, 5ª ed., p. 181)*. Entre os demais, HNO₂ tem pKa 3,3 e desproporciona em água; HNO₃ é ácido forte em água e, concentrado, forte oxidante *(p. 284, Tab. 8.10)*; H₃PO₄ tem pKa 2,15 *(p. 181; estrutura O=P(OH)₃ em Housecroft e Sharpe, 2ª ed., p. 420, Tab. 14.7)*; H₂SO₄ tem pKa < 0 *(Miessler, p. 181 e 290, Tab. 8.13)*. A regra "mais O terminais, ácido mais forte" é tendência, não lei: o H₃PO₄ (um O terminal, pKa 2,15) fica perto do HClO₂ (um O terminal, pKa 2), mas o N e o P não formam uma série completa na grade, por isso há casas vazias.
+
+    **Processos que fazem esses ácidos, como o livro escreve.** Haber–Bosch: N₂ + 3 H₂ → 2 NH₃ (Fe com sais de K, acima de 380 °C e cerca de 200 atm) *(p. 282)*. Ácido nítrico, em três etapas: 4 NH₃ + 5 O₂ → 4 NO + 6 H₂O (Pt–Rh); 2 NO + O₂ → 2 NO₂; 3 NO₂ + H₂O → 2 HNO₃ + NO *(p. 283)*. Ácido fosfórico: P₄ + 5 O₂ → P₄O₁₀ e P₄O₁₀ + 6 H₂O → 4 H₃PO₄ *(p. 283)*, ou Ca₃(PO₄)₂ + 3 H₂SO₄ → 2 H₃PO₄ + 3 CaSO₄ a partir de mineral *(p. 285)*. Ácido sulfúrico: 2 SO₂ + O₂ → 2 SO₃ (V₂O₅) e SO₃ + H₂O → H₂SO₄ (na prática, via H₂S₂O₇, óleum) *(p. 289)*. Alvejante: Cl₂ + 2 OH⁻ → Cl⁻ + ClO⁻ + H₂O *(p. 292)*. Todas as equações são as do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="inter-halogenios" titulo="Halogênios entre si: quem chega a +7?">
+  <InterHalogenios
+    client:visible
+    descricao="Grade das moléculas inter-halogênicas neutras da Tabela 8.15 do livro: as linhas são o estado de oxidação do halogênio central (+7, +5, +3, +1) e as colunas são o central (Cl, Br, I). Escolher uma molécula desenha o arranjo AXnEm calculado pelo VSEPR do módulo 2 e confere o número de pares isolados com a coluna do livro. Casa vazia quer dizer que a tabela não traz a espécie, nunca que ela é impossível. A coluna do iodo é a única cheia até +7 (IF7); cloro e bromo param em cinco flúor. Só o ClF3 tem modelo 3D, que baixa no clique. Teclado: setas andam entre as moléculas, Enter escolhe."
+  />
+  <Legenda>
+    Escolha uma molécula e confira o AXₙEₘ: só o iodo chega a IF₇. Cloro e bromo param em cinco F. O tamanho do átomo central é o fator citado pelo livro. Veja a geometria no <a href={caminho('/inorganica/vsepr')}>módulo 2</a>.
+  </Legenda>
+  <EntendaMelhor titulo="A tabela, o tamanho do átomo central e os íons">
+    O <Termo id="inter-halogenio">inter-halogênio</Termo> reúne dois ou mais halogênios diferentes, e o átomo central maior comporta mais flúores *(Miessler, 5ª ed., p. 293)*. Na Tabela 8.15 *(p. 294)*, os neutros por estado são: +7, IF₇ (zero par isolado); +5, ClF₅, BrF₅ e IF₅ (um par); +3, ClF₃, BrF₃, IF₃ e o dímero I₂Cl₆ (dois pares); +1, as diatômicas (três pares). O livro atribui a coluna cheia do iodo ao tamanho do átomo central *(p. 293)*. Pela contagem do módulo 2: ClF₃ é AX₃E₂ (forma de T) e ClF₅ é AX₅E (pirâmide de base quadrada); IF₇ é AX₇, que a tabela de geometrias do módulo 2 não cobre, e o I₂Cl₆ fica fora da contagem simples (dímero com Cl em ponte). A tabela traz também cátions (como ClF₄⁺, IF₆⁺) e ânions (como ClF₄⁻, IF₈⁻), os poli-haletos; a grade mostra só os neutros. Exemplos de síntese do livro: Cl₂ + F₂ → 2 ClF (225 °C), I₂ + 5 F₂ → 2 IF₅ (temperatura ambiente) e I₂ + 3 XeF₂ → 2 IF₃ + 3 Xe (abaixo de −30 °C) *(p. 294)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="gases-nobres" titulo="Gases nobres: a química do xenônio">
+  <GasesNobres
+    client:visible
+    descricao="Grade das espécies de gases nobres da Tabela 8.17 do livro: as linhas são o estado de oxidação do átomo central (+2, +4, +6, +8) e as colunas são Kr, Xe neutro e íons de Xe. Escolher uma espécie desenha o arranjo AXnEm calculado pelo VSEPR do módulo 2 e, ao lado, o que o livro diz da estrutura real; o número de pares isolados cai de 3 a 0 quando o estado sobe de +2 a +8. A figura mostra que o VSEPR acerta XeF2 (linear) e XeF4 (quadrada plana) e que XeF6 e XeF8²⁻ fogem do modelo simples. Só o XeF4 tem modelo 3D, que baixa no clique. Teclado: setas andam entre as espécies, Enter escolhe."
+  />
+  <Legenda>
+    Escolha um fluoreto de xenônio e compare o AXₙEₘ com a estrutura descrita no livro: o VSEPR acerta XeF₂ e XeF₄, mas XeF₆ já foge do modelo simples. Veja o <a href={caminho('/inorganica/vsepr')}>módulo 2</a>.
+  </Legenda>
+  <EntendaMelhor titulo="O que o livro diz de cada espécie e dos demais gases nobres">
+    O xenônio vai de +2 a +8 (de XeF₂ a XeO₄ e XeO₆⁴⁻), com F, O e Cl; o criptônio aparece só em +2 (KrF₂, KrF⁺) *(Miessler, 5ª ed., p. 297, Tab. 8.17)*. O livro diz que XeF₂ é linear, com três pares isolados no Xe, e XeF₄ é plana quadrada, com dois pares, ambos como o VSEPR prevê *(p. 297)*. O XeF₆ é um octaedro distorcido; no gás tem simetria C₃ᵥ e é fluxional, ou seja, o par isolado não fica num lugar fixo, então a contagem AX₆E é só o ponto de partida; o XeF₅⁺ é pirâmide de base quadrada, e no XeF₆ sólido há pontes de F; o XeF₈²⁻ é um antiprisma quadrado aproximado (D₄d), levemente distorcido para C₄ᵥ *(p. 298)*. O XeO₂ não é molécula isolada, e sim uma estrutura estendida de unidades XeO₄ quadrado-planares ligadas por O em ponte *(p. 298)*. Os gases leves: só espécies transitórias de neônio, vistas por espectrometria de massa; o primeiro composto "estável" de argônio, HArF (2000), só existe a baixa temperatura *(p. 297)*. Esta grade mostra só as espécies com um átomo central. **Convenção:** mantivemos AXₙEₘ (n ligantes, m pares isolados), mesmo quando o Miessler escreve AXₘEₙ em outras seções; para os compostos de Xe, "estado máximo" (+8) é o maior estado citado, não o mais estável.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ligantes" titulo="N, P, O e S como ligantes: duros e moles">
+  <LigantesDoBlocoP
+    client:visible
+    descricao="Cartões de ligantes do bloco p em duas colunas, duro e mole, mais um grupo à parte para o que o livro não classifica. Duros: NH3 (doador N) e H2O (doador O); moles: PR3 (doador P) e R2S (doador S). À parte: NO e CO. A classe HSAB aparece escrita, não só em cor, e vem da Tabela 6.14 do livro, a mesma do módulo 5. Tocar num cartão abre a ficha colada a ele, com a nota, a página e as ligações para os módulos 5, 9 e 14a. Teclado: Tab entre os cartões, Enter abre, Esc fecha."
+  />
+  <Legenda>
+    Compare as duas colunas: o doador N ou O é duro, o P ou S é mole. Toque num ligante para ver a nota e a página. Dureza, no <a href={caminho('/inorganica/acidos-e-bases')}>módulo 5</a>; complexos, no <a href={caminho('/inorganica/coordenacao-e-isomeria')}>módulo 9</a>.
+  </Legenda>
+  <EntendaMelhor titulo="Quem doa o par e como o livro classifica">
+    A classificação duro/mole vem da Tabela 6.14 *(Miessler, 5ª ed., p. 202)*, a mesma do <Termo id="hsab">HSAB</Termo> do módulo 5. NH₃ e H₂O são duros; PR₃ (fosfinas, e também fosfitos, arsinas e estibinas) e R₂S são moles; o livro destaca as fosfinas como ligantes importantes em coordenação e organometálica *(p. 282)*. A amônia líquida é também um solvente ionizante não aquoso *(p. 281)*. O NO e o N₂O também se ligam a metais, e o NO tem muitas funções biológicas *(p. 283)*; o CO doa o par pelo carbono, onde o HOMO está concentrado, e o metal devolve densidade aos π* vazios (<Termo id="retrodoacao">retrodoação</Termo>, módulo 14a) *(p. 275)*. Como o livro não os classifica na Tab. 6.14, NO e CO ficam à parte, e não num lado inventado. Compostos organometálicos dos elementos do grupo principal: <a href={caminho('/inorganica/bloco-d-e-organometalica')}>módulo 14a</a>.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Os grupos 1, 2 e 13 e a ligação de três centros do diborano: <a href={caminho('/inorganica/blocos-s-e-p')}>módulo 8, parte A</a>.
+- As geometrias AXₙEₘ e o VSEPR: <a href={caminho('/inorganica/vsepr')}>módulo 2</a>. HSAB e força de ácidos: <a href={caminho('/inorganica/acidos-e-bases')}>módulo 5</a>.
+- Estados de oxidação em solução (diagramas de Frost e Latimer): <a href={caminho('/inorganica/redox')}>módulo 7</a>.
+- Compostos de coordenação com ligantes N, P, O e S: <a href={caminho('/inorganica/coordenacao-e-isomeria')}>módulo 9</a>; CO, fosfinas e organometálicos: <a href={caminho('/inorganica/bloco-d-e-organometalica')}>módulo 14a</a>.
+- Hidretos e haletos do grupo 15 e 16, estruturas dos oxoácidos além das citadas e o estado mais estável nos grupos 16 a 18: *[PENDENTE_FONTE]* (as fontes do acervo não afirmam).
+
+## Pratique
+
+Questões novas; os números vêm dos dados do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="blocos-s-e-p-b-01" numero={1} />
+<Questao id="blocos-s-e-p-b-02" numero={2} />
+<Questao id="blocos-s-e-p-b-03" numero={3} />
+<Questao id="blocos-s-e-p-b-04" numero={4} />
+<Questao id="blocos-s-e-p-b-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 8, p. 267–298 (grupo 14, p. 267–278; grupo 15, p. 279–284; grupo 16, p. 285–288; grupo 17, p. 289–294, Tab. 8.15; grupo 18, p. 295–298, Tab. 8.17); p. 181 (pKa dos oxoácidos do cloro); p. 202 (Tab. 6.14).
+- C. E. Housecroft, A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: p. 297 e 364 (estado mais estável em Ge, Pb), p. 392–393 (fósforo), p. 411, 420 e 436.
+- J. B. Mann, T. L. Meek, L. C. Allen, *J. Am. Chem. Soc.* **2000**, 122, 2780 (escala de eletronegatividade de Allen, citada pelo Miessler).
