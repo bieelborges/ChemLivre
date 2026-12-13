@@ -1,0 +1,68 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Para o \\ce{Cu^2+} com amônia, as cinco etapas de adição de uma $\\ce{NH3}$, de $\\ce{[Cu(NH3)_{n-1}]^2+}$ a $\\ce{[Cu(NH3)_n]^2+}$, têm constantes $K_1$ a $K_5$ bem diferentes. Arraste cada valor de $K$ para a etapa a que ele pertence.",
+  "itens": [
+    {
+      "id": "k03",
+      "texto": "K = 0,3"
+    },
+    {
+      "id": "k1000",
+      "texto": "K = 1 000"
+    },
+    {
+      "id": "k20000",
+      "texto": "K = 20 000"
+    },
+    {
+      "id": "k200",
+      "texto": "K = 200"
+    },
+    {
+      "id": "k4000",
+      "texto": "K = 4 000"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "n1",
+      "texto": "etapa 1: Cu²⁺ → 1 NH₃"
+    },
+    {
+      "id": "n2",
+      "texto": "etapa 2: 1 → 2 NH₃"
+    },
+    {
+      "id": "n3",
+      "texto": "etapa 3: 2 → 3 NH₃"
+    },
+    {
+      "id": "n4",
+      "texto": "etapa 4: 3 → 4 NH₃"
+    },
+    {
+      "id": "n5",
+      "texto": "etapa 5: 4 → 5 NH₃"
+    }
+  ],
+  "resposta": {
+    "k20000": "n1",
+    "k4000": "n2",
+    "k1000": "n3",
+    "k200": "n4",
+    "k03": "n5"
+  },
+  "dicas": [
+    "Pense na contagem de posições: com mais ligantes já presentes, restam menos lugares livres para entrar e mais ligantes que podem sair.",
+    "Em geral, $K_1 > K_2 > K_3 > \\dots$. Há também o impedimento estérico e, no cobre(II), o efeito Jahn–Teller, que o livro relaciona ao K₅.",
+    "A quinta amônia é a exceção em grandeza: K₅ cai muito mais que as anteriores e fica abaixo de 1."
+  ],
+  "resolucao": "A ordem é a da numeração, de $K_1 = 20\\,000$ a $K_5 = 0{,}3$ (dados do livro). O fator estatístico, sozinho, prevê razões $K_{n+1}/K_n$ entre 0,4 e 0,6 para seis posições equivalentes; as medidas ($K_2/K_1 = 0{,}20$, $K_3/K_2 = 0{,}25$, $K_4/K_3 = 0{,}20$) são menores, porque entram também outros fatores, como o impedimento estérico (Cotton e Wilkinson, p. 649, citam causas gerais, não deste sistema). O $K_5/K_4$ é de apenas $0{,}0015$: o livro relaciona a dificuldade das duas últimas amônias ao efeito Jahn–Teller do $d^9$ (ressalvando que a causa é incerta). Nota: na Tab. 10.1 o livro dá $K_1 = 17\\,000$, de outra fonte, com a mesma ordem de grandeza.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 385; fator estatístico: Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., 1972, p. 649, Tab. 21-3",
+    "dados": "K₁…K₅ de src/data/equilibrio-complexos.json (cobre_amonia); razões estatísticas de src/lib/equilibrio-complexos.ts (razaoEstatistica)"
+  },
+  "modulo": "equilibrio-em-complexos",
+  "revisao": "ia"
+}

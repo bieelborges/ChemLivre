@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "A formação de $\\ce{[Fe(SCN)(H2O)5]^2+}$ a partir de $\\ce{[Fe(H2O)6]^3+}$ e $\\ce{SCN-}$ tem $K_1 = 9 \\times 10^2$ a 25 °C. Ajuste o valor de $\\Delta G^\\circ$ da reação, em kJ/mol, com $T = 298{,}15$ K e $R = 8{,}314\\ \\text{J mol}^{-1}\\text{K}^{-1}$.",
+  "min": -40,
+  "max": 10,
+  "passo": 0.1,
+  "unidade": "kJ/mol",
+  "resposta": -16.9,
+  "tolerancia": 0.3,
+  "dicas": [
+    "Use $\\Delta G^\\circ = -RT\\ln K$. K é maior que 1: o sinal de ΔG° deve ser negativo.",
+    "$RT = 8{,}314 \\times 298{,}15 \\approx 2\\,479$ J/mol, ou $2{,}479$ kJ/mol. Calcule $\\ln(900)$.",
+    "Uma conferência rápida: cada fator 10 em K vale cerca de $5{,}7$ kJ/mol. $K \\approx 10^3$ dá cerca de $-17$ kJ/mol."
+  ],
+  "resolucao": "$\\Delta G^\\circ = -RT\\ln K = -(8{,}314 \\times 298{,}15)\\,\\ln(900)\\ /1000 \\approx -16{,}9$ kJ/mol. Erros comuns: (1) esquecer o sinal negativo (K > 1 favorece o produto); (2) usar $\\log_{10}$ no lugar de $\\ln$, o que dá um valor 2,3 vezes menor; (3) deixar em J/mol sem converter para kJ/mol. Convenção: constantes em concentração, não em atividade, como no livro.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 349 (K₁ do Fe³⁺/SCN⁻) e p. 350–351 (ΔG, K)",
+    "dados": "K₁ = 9 × 10² de src/data/equilibrio-complexos.json (exemplos_p349); ΔG° = −RT ln K = −16,86 kJ/mol calculado com T = 298,15 K e R = 8,314 J mol⁻¹ K⁻¹ (conferido com node)"
+  },
+  "modulo": "equilibrio-em-complexos",
+  "revisao": "ia"
+}

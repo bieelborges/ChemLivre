@@ -1,0 +1,239 @@
+{
+ "_leia": "Dados do módulo 13 (Mecanismos de reação em complexos). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (pt-BR), Pearson, 2014, cap. 12; página IMPRESSA = página do PDF − 15. Housecroft & Sharpe, Inorganic Chemistry, 2ª ed., só para o que o Miessler não traz (impressa = PDF − 37). Tab. 12.1, Tab. 12.2 (grade lábil/inerte, p. 433), série do efeito trans (p. 452 e 453) e Fig. 12.13 (p. 452) conferidas NA IMAGEM da página. Leis de velocidade: transcritas do texto do livro (p. 434–436, 449). Sem Helm e Merbach (decisão do Gabriel). Mapa: docs/fontes/mecanismos-de-reacao.md.",
+ "convencao": {
+  "texto": "Efeito trans e influência trans são distintos no livro: efeito trans é CINÉTICO (soma da doação σ e da aceitação π do ligante T, abaixa a barreira de ativação); influência trans é TERMODINÂMICA (só o enfraquecimento da ligação Pt–X no estado fundamental, pela doação σ de T). As duas ordens NÃO coincidem (CO e CN⁻ têm efeito trans maior que a influência). Seguimos o livro.",
+  "fonte": "Miessler 5ª ed., p. 452–453 (12.7 e 12.7.1)",
+  "revisao": "ia"
+ },
+ "troca_de_agua": {
+  "descricao": "Constantes de velocidade de troca de água em [M(H2O)6]^n+ a 298 K (Tab. 12.1). O livro dá dados de Jordan (2007) e avisa que as configurações t2g/eg assumem geometria octaédrica, mesmo onde se prevê distorção de Jahn–Teller. 'maior_que' = o livro dá limite inferior (> k).",
+  "unidade": "s^-1",
+  "T_K": 298,
+  "fonte": "Miessler 5ª ed., p. 432, Tab. 12.1 (conferida na imagem); dados de R. B. Jordan, Reaction Mechanisms of Inorganic and Organometallic Systems, 3ª ed., Oxford, 2007, p. 84",
+  "revisao": "ia",
+  "itens": [
+   {"complexo": "[Ti(H2O)6]3+", "metal": "Ti", "ox": 3, "k": 1.8e5, "maior_que": false, "d": 1, "configuracao": "t2g^1"},
+   {"complexo": "[V(H2O)6]3+",  "metal": "V",  "ox": 3, "k": 5.0e2, "maior_que": false, "d": 2, "configuracao": "t2g^2"},
+   {"complexo": "[V(H2O)6]2+",  "metal": "V",  "ox": 2, "k": 8.7e1, "maior_que": false, "d": 3, "configuracao": "t2g^3"},
+   {"complexo": "[Cr(H2O)6]3+", "metal": "Cr", "ox": 3, "k": 2.4e-6, "maior_que": false, "d": 3, "configuracao": "t2g^3"},
+   {"complexo": "[Cr(H2O)6]2+", "metal": "Cr", "ox": 2, "k": 1e8, "maior_que": true, "d": 4, "configuracao": "t2g^3 eg^1"},
+   {"complexo": "[Fe(H2O)6]3+", "metal": "Fe", "ox": 3, "k": 1.6e2, "maior_que": false, "d": 5, "configuracao": "t2g^3 eg^2"},
+   {"complexo": "[Fe(H2O)6]2+", "metal": "Fe", "ox": 2, "k": 4.4e6, "maior_que": false, "d": 6, "configuracao": "t2g^4 eg^2"},
+   {"complexo": "[Co(H2O)6]2+", "metal": "Co", "ox": 2, "k": 3.2e6, "maior_que": false, "d": 7, "configuracao": "t2g^5 eg^2"},
+   {"complexo": "[Ni(H2O)6]2+", "metal": "Ni", "ox": 2, "k": 3.2e4, "maior_que": false, "d": 8, "configuracao": "t2g^6 eg^2"},
+   {"complexo": "[Cu(H2O)6]2+", "metal": "Cu", "ox": 2, "k": 4.4e9, "maior_que": false, "d": 9, "configuracao": "t2g^6 eg^3"},
+   {"complexo": "[Zn(H2O)6]2+", "metal": "Zn", "ox": 2, "k": 1e7, "maior_que": true, "d": 10, "configuracao": "t2g^6 eg^4"}
+  ],
+  "observacoes_do_livro": [
+   "k difere em mais de 13 ordens de grandeza entre [Cr(H2O)6]3+ e [Cr(H2O)6]2+ (p. 432).",
+   "[V(H2O)6]3+ troca água cerca de 6 vezes mais rápido que [V(H2O)6]2+, ao contrário do esperado pelo argumento eletrostático (p. 432)."
+  ],
+  "log_k_derivado": "log10(k), calculado aqui a partir dos valores acima (não é do livro); para os limites '>' vale o log do limite."
+ },
+ "labilidade": {
+  "criterio": "Taube: meia-vida de reação de 1 minuto ou menos caracteriza um complexo lábil; mais lento = inerte. Termos cinéticos, distintos de estável/instável (termodinâmicos).",
+  "t_meia_lábil_max_min": 1,
+  "fonte": "Miessler 5ª ed., p. 432 (12.2.1)",
+  "exemplos_estavel_x_labil": [
+   "[Fe(H2O)5F]2+: muito estável e lábil",
+   "[Co(NH3)6]3+: termodinamicamente instável em ácido (ΔG° < 0) e inerte"
+  ],
+  "grade_por_configuracao": {
+   "fonte": "Miessler 5ª ed., p. 433 (grade logo após a Tab. 12.2, conferida na imagem) e texto p. 432–433",
+   "lentas_inertes": ["d3", "d4, d5 e d6 de spin baixo", "d8 de campo forte (quadrado-planar)"],
+   "velocidade_moderada": ["d8 de campo fraco"],
+   "rapidas_labeis": ["d1", "d2", "d4, d5 e d6 de spin alto", "d7", "d9", "d10"],
+   "justificativa_do_livro": "Octaédricos inertes: altas EECL (d3 e d4 a d6 de spin baixo): sem elétrons em eg e ao menos um em cada t2g. d8 de campo forte forma quadrado-planares inertes.",
+   "revisao": "ia"
+  },
+  "revisao": "ia"
+ },
+ "mecanismos": {
+  "classificacao": {
+   "texto": "Estequiométricos: D (intermediário de NC menor, pentacoordenado), A (intermediário de NC maior, septacoordenado) e I (troca, sem intermediário detectável). Mecanismo íntimo: Id (ligação M–X rompida pesa mais no estado de transição) e Ia (ligação M–Y formada pesa mais). Os extremos D e A têm intermediário; Id e Ia, só estado de transição.",
+   "fonte": "Miessler 5ª ed., p. 433 (Tab. 12.2) e p. 435 (12.3.2)",
+   "revisao": "ia"
+  },
+  "vias": [
+   {
+    "via": "D",
+    "nome": "Dissociativa",
+    "intermediario": "ML5 (NC 5)",
+    "etapas": ["ML5X <-> ML5 + X  (k1, k-1)", "ML5 + Y -> ML5Y  (k2)"],
+    "lei": "d[ML5Y]/dt = k2 k1 [ML5X][Y] / (k-1 [X] + k2 [Y])",
+    "limites": [
+     {"condicao": "k-1[X] >> k2[Y]", "lei": "d[ML5Y]/dt = (k2 k1 / (k-1 [X])) [ML5X][Y]"},
+     {"condicao": "k2[Y] >> k-1[X] ([Y] alto)", "lei": "d[ML5Y]/dt = k1 [ML5X]  (cinética de saturação: independe de Y)"}
+    ],
+    "pista_experimental": "Efeito inverso de [X] sobre a velocidade; saturação em [Y] alto.",
+    "metodo": "aproximação do estado estacionário para ML5",
+    "fonte": "Miessler 5ª ed., p. 434 (12.3.1)",
+    "revisao": "ia"
+   },
+   {
+    "via": "I",
+    "nome": "Troca (intercâmbio)",
+    "intermediario": "nenhum (um só estado de transição)",
+    "etapas": ["ML5X + Y -> ML5Y + X  (k1)"],
+    "lei": "d[ML5Y]/dt = k1 [ML5X][Y]  (irreversível: 2ª ordem, 1ª em cada)",
+    "reversivel": "ML5X + Y <-> ML5Y + X: d[ML5Y]/dt = k1[ML5X] − k-1[ML5Y], com [Y] e [X] grandes (pseudoprimeira ordem)",
+    "diferenca_de_D": "Em I, aumentar [Y] não leva à saturação; em D leva.",
+    "variantes": "Id (dissociativo) e Ia (associativo): o que muda é a força relativa das ligações M–X e M–Y no estado de transição.",
+    "fonte": "Miessler 5ª ed., p. 435 (12.3.2)",
+    "revisao": "ia"
+   },
+   {
+    "via": "A",
+    "nome": "Associativa",
+    "intermediario": "ML5XY (NC 7)",
+    "etapas": ["ML5X + Y <-> ML5XY  (k1, k-1)", "ML5XY -> ML5Y + X  (k2)"],
+    "lei": "d[ML5Y]/dt = k1 k2 [ML5X][Y] / (k-1 + k2) = k [ML5X][Y]",
+    "nota": "2ª ordem independente de saturação; igual à de I irreversível, então só detectar ML5XY distingue A de I.",
+    "metodo": "aproximação do estado estacionário para ML5XY",
+    "fonte": "Miessler 5ª ed., p. 435–436 (12.3.3)",
+    "revisao": "ia"
+   },
+   {
+    "via": "Eigen–Wilkins (pré-associação)",
+    "nome": "Pré-equilíbrio de par iônico + troca",
+    "intermediario": "par iônico / complexo de pré-associação ML5X·Y",
+    "etapas": ["ML5X + Y <-> ML5X·Y  (k1, k-1; K1 = k1/k-1)", "ML5X·Y -> ML5Y + X  (k2)"],
+    "lei": "d[ML5Y]/dt = k2 K1 [M]0 [Y]0 / (1 + K1 [Y]0)   (com [M]0 = [ML5X] + [ML5X·Y]; termo k2/k-1 desprezado)",
+    "limites": [
+     {"condicao": "K1[Y]0 << 1 ([Y] baixo)", "lei": "d[ML5Y]/dt = k2 K1 [M]0 [Y]0  (2ª ordem; k_obs = k2 K1)"},
+     {"condicao": "K1[Y]0 >> 1 ([Y] alto)", "lei": "d[ML5Y]/dt = k2 [M]0  (saturação, parecida com D)"}
+    ],
+    "k_obs_em_funcao_de_Y": "k_obs = k2 K1 [Y]0 / (1 + K1 [Y]0)",
+    "derivada_aqui": "A forma k_obs (dividir a lei por [M]0) é derivada aqui da lei do livro; não aparece escrita assim no Miessler.",
+    "exercicio_do_livro": "Problema 12.7 (p. 463): curvas de k_obs × [X⁻] (X = Cl⁻, NO2⁻, SCN⁻) para [Co(en)2(NO2)(DMSO)]2+ + X⁻ → [Co(en)2(NO2)X]+ + DMSO, troca de DMSO a 30×10⁻⁵ s⁻¹; limites a [X⁻] alto: Cl⁻ 5,0×10⁻⁵ s⁻¹ e NO2⁻ 12,0×10⁻⁵ s⁻¹; SCN⁻ ≈ 1×10⁻⁵ s⁻¹ (estimado). Pergunta se são evidência de Id.",
+    "fonte": "Miessler 5ª ed., p. 436 (12.3.4); exercício p. 463. Nome 'Eigen–Wilkins': Housecroft 2ª ed., p. 772–773 (Eq. 25.29: Rate = k K_E [M]total [Y] / (1 + K_E [Y]))",
+    "revisao": "ia"
+   },
+   {
+    "via": "Quadrado-planar",
+    "nome": "Associativa (Ia), dois termos",
+    "intermediario": "estado/intermediário pentacoordenado (bipirâmide trigonal)",
+    "lei": "velocidade = k1 [Cplx] + k2 [Cplx][Y]",
+    "termos": "k2: ataque direto de Y; k1: via assistida por solvente (solvente entra e depois é trocado por Y; pseudoprimeira ordem).",
+    "estereoquimica": "retenção da configuração (mesma geometria dos reagentes).",
+    "fonte": "Miessler 5ª ed., p. 448–449 (12.6, Fig. 12.12)",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "efeito_trans": {
+  "intro": "Em Pt(II) quadrado-plano, o ligante trans a um ligante forte é substituído mais facilmente (cloreto tem efeito trans maior que amônia). Introduzido por Chernyaev.",
+  "serie_efeito_trans": {
+   "descricao": "Ordem de Chernyaev: cada nível é mais forte que o seguinte; ligantes no mesmo nível estão unidos por '~' no livro.",
+   "niveis": [["CN-", "CO", "C2H4"], ["PH3", "SH2"], ["NO2-"], ["I-"], ["Br-"], ["Cl-"], ["NH3", "py"], ["OH-"], ["H2O"]],
+   "como_no_livro": "CN⁻ ~ CO ~ C2H4 > PH3 ~ SH2 > NO2⁻ > I⁻ > Br⁻ > Cl⁻ > NH3 ~ py > OH⁻ > H2O",
+   "fonte": "Miessler 5ª ed., p. 452 (conferida na imagem)",
+   "revisao": "ia"
+  },
+  "serie_efeito_trans_geral": {
+   "descricao": "Lista 'geral' (resultado da soma de σ e π) dada na explicação 12.7.1.",
+   "niveis": [["CO", "CN-", "C2H4"], ["PR3", "H-"], ["CH3-", "SC(NH2)2"], ["C6H5-"], ["NO2-", "SCN-", "I-"], ["Br-"], ["Cl-"], ["py", "NH3", "OH-", "H2O"]],
+   "como_no_livro": "CO ~ CN⁻ ~ C2H4 > PR3 ~ H⁻ > CH3⁻ ~ SC(NH2)2 > C6H5⁻ > NO2⁻ ~ SCN⁻ ~ I⁻ > Br⁻ > Cl⁻ > py, NH3 ~ OH⁻ ~ H2O",
+   "nota": "As duas séries do livro diferem em detalhes (ex.: PH3 ~ SH2 na de Chernyaev; PR3 ~ H⁻ na geral). A de Chernyaev (p. 452) é a usada nos exercícios de síntese; ambas colocam Cl⁻ acima de NH3 e abaixo de Br⁻.",
+   "fonte": "Miessler 5ª ed., p. 453 (conferida na imagem)",
+   "revisao": "ia"
+  },
+  "influencia_trans": {
+   "definicao_do_livro": "Efeito termodinâmico no estado fundamental: um ligante T doador σ forte usa os mesmos orbitais da Pt que a ligação Pt–X, enfraquece-a e eleva a energia do estado fundamental (reduz a barreira para romper Pt–X).",
+   "serie_sigma": "H⁻ > PR3 > SCN⁻ > I⁻ ~ CH3⁻ ~ CO ~ CN⁻ > Br⁻ > Cl⁻ > NH3 > OH⁻",
+   "niveis": [["H-"], ["PR3"], ["SCN-"], ["I-", "CH3-", "CO", "CN-"], ["Br-"], ["Cl-"], ["NH3"], ["OH-"]],
+   "difere_do_efeito_trans": "Não coincide exatamente com a do efeito trans, principalmente CO e CN⁻, cujos efeitos trans são mais fortes do que a influência indica.",
+   "fonte": "Miessler 5ª ed., p. 453 (conferida na imagem)",
+   "revisao": "ia"
+  },
+  "aceitacao_pi": {
+   "serie": "C2H4 ~ CO > CN⁻ > NO2⁻ > SCN⁻ > I⁻ > Br⁻ > Cl⁻ > NH3 > OH⁻",
+   "papel": "Retroligação π de T esvazia a Pt (mais eletrófila) e estabiliza o intermediário pentacoordenado: abaixa o estado de transição (Fig. 12.14c). É o fator que completa o efeito trans.",
+   "magnitude": "velocidades podem diferir até 10^6 vezes entre ligantes de efeito trans forte e fraco",
+   "fonte": "Miessler 5ª ed., p. 453",
+   "revisao": "ia"
+  },
+  "resumo_do_livro": "Efeito trans = efeito CINÉTICO (σ + π, no estado de transição). Influência trans = efeito termodinâmico/estado fundamental (só σ).",
+  "fonte": "Miessler 5ª ed., p. 451–453 (12.7, 12.7.1, Fig. 12.14 e 12.15)",
+  "revisao": "ia"
+ },
+ "sinteses_de_platina": {
+  "descricao": "Fig. 12.13 (a)–(h): o efeito trans dirige o isômero. Cargas omitidas no livro. A cisplatina é cis-Pt(NH3)2Cl2 (Miessler p. 8, cap. 1, Fig. 1.11); o livro NÃO dá, na Fig. 12.13, o nome 'cisplatina' nem 'transplatina' (os nomes são do contexto, não do cap. 12).",
+  "regra": "A 1ª substituição pode ocorrer em qualquer posição; a 2ª é dirigida pelo efeito trans: sai o ligante trans ao de MAIOR efeito trans já presente (Cl⁻ > NH3). Em (g) e (h) ambas as substituições dependem da maior labilidade do cloreto.",
+  "fonte_regra": "Miessler 5ª ed., p. 451–452",
+  "cisplatina": {
+   "produto": "cis-[PtCl2(NH3)2]",
+   "partida": "[PtCl4]2-",
+   "passos": [
+    {"entra": "NH3", "de": "[PtCl4]2-", "para": "[PtCl3(NH3)]-", "por_que": "primeira substituição, qualquer posição (os 4 Cl⁻ são equivalentes)"},
+    {"entra": "NH3", "de": "[PtCl3(NH3)]-", "para": "cis-[PtCl2(NH3)2]", "por_que": "o Cl⁻ saído é o trans a um Cl⁻ (efeito trans do Cl⁻ > NH3); o NH3 fica cis ao primeiro NH3"}
+   ],
+   "fonte": "Miessler 5ª ed., p. 452, Fig. 12.13 (b) (conferida na imagem); texto p. 451",
+   "revisao": "ia"
+  },
+  "transplatina": {
+   "produto": "trans-[PtCl2(NH3)2]",
+   "partida": "[Pt(NH3)4]2+",
+   "passos": [
+    {"entra": "Cl-", "de": "[Pt(NH3)4]2+", "para": "[PtCl(NH3)3]+", "por_que": "primeira substituição, qualquer posição"},
+    {"entra": "Cl-", "de": "[PtCl(NH3)3]+", "para": "trans-[PtCl2(NH3)2]", "por_que": "o NH3 trans ao Cl⁻ é o substituído (efeito trans do Cl⁻ > NH3)"}
+   ],
+   "fonte": "Miessler 5ª ed., p. 452, Fig. 12.13 (a) (conferida na imagem); texto p. 451",
+   "revisao": "ia"
+  },
+  "outras_reacoes_da_fig": {
+   "fonte": "Miessler 5ª ed., p. 452, Fig. 12.13 (c)–(h) (imagem) e Exercícios 12.3 e 12.4 (p. 452 e 454)",
+   "nota": "(c)–(f): [Pt(NH3)(py)...] com Cl⁻ entrando; (g), (h): [PtCl2(NH3)2] cis + py (cloreto lábil).",
+   "revisao": "ia"
+  },
+  "revisao": "ia"
+ },
+ "taube": {
+  "descricao": "Transferência de elétrons: esfera interna (ligante em ponte; substituição prévia) × esfera externa (esferas de coordenação inalteradas; tunelamento).",
+  "exemplo_esfera_interna": {
+   "reacao_global": "[Co(NH3)5Cl]2+ + [Cr(H2O)6]2+ → ... → [Co(H2O)6]2+ + [CrCl(H2O)5]2+ (Cr(III) inerte isolado como [(Cl)Cr(H2O)5]2+)",
+   "etapas": [
+    {"n": 1, "reacao": "[Co(NH3)5Cl]2+ + [Cr(H2O)6]2+ → [(NH3)5Co(μ-Cl)Cr(H2O)5]4+ + H2O", "descricao": "substituição: forma-se a ponte de Cl⁻ (Co(III) oxidante, Cr(II) redutor)"},
+    {"n": 2, "reacao": "[(NH3)5Co(III)(μ-Cl)Cr(II)(H2O)5]4+ → [(NH3)5Co(II)(μ-Cl)Cr(III)(H2O)5]4+", "descricao": "transferência de elétron pela ponte"},
+    {"n": 3, "reacao": "[(NH3)5Co(μ-Cl)Cr(H2O)5]4+ + H2O → [Co(NH3)5(H2O)]2+ + [(Cl)Cr(H2O)5]2+", "descricao": "separação; o Cl⁻ vai com o Cr(III)"}
+   ],
+   "evolucao_final": "[(NH3)5Co(H2O)]2+ + 5 H2O → [Co(H2O)6]2+ + 5 NH3 (Co(II) é lábil)",
+   "evidencia": "O Cr(III) isolado aparece só como [(Cl)Cr(H2O)5]2+ (separado por troca iônica); a troca Cr(II)/Cr(III) com 51Cr mostra que todo o Cl⁻ vem do [Cr(H2O)5Cl]2+, mesmo com excesso de Cl⁻ em solução.",
+   "fonte": "Miessler 5ª ed., p. 455 (12.8.1)",
+   "revisao": "ia"
+  },
+  "tres_etapas": "(1) substituição que liga oxidante e redutor por uma ponte; (2) transferência de elétron, muitas vezes com transferência do ligante; (3) separação dos produtos.",
+  "exemplo_esfera_externa": "[Ru(NH3)6]2+ (inerte, não faz ponte) e [Co(NH3)6]3+ / [Co(en)3]3+ (sem pares livres acessíveis) reagem por esfera externa; ligantes com orbitais σ ou π usáveis formam boas vias de tunelamento.",
+  "fonte_esfera_externa": "Miessler 5ª ed., p. 454–455",
+  "tab_12_14_parcial": {
+   "descricao": "k de 2ª ordem (M⁻¹ s⁻¹, 25 °C) de transferência de elétrons de esfera externa com [Cr(bipy)3]2+ e [Ru(NH3)6]2+ (valores do OCR da página; NÃO conferidos na imagem). Só para consulta; não usar em cena antes da conferência.",
+   "fonte": "Miessler 5ª ed., p. 454, Tab. 12.14",
+   "a_conferir": "valores da Tab. 12.14 (OCR) ainda não conferidos na imagem",
+   "revisao": "ia"
+  },
+  "fonte": "Miessler 5ª ed., p. 454–455; Housecroft 2ª ed., p. 777 (Taube, 1953, demonstração clássica)",
+  "revisao": "ia"
+ },
+ "estereoquimica": {
+  "torcoes": {
+   "descricao": "Isomerização/racemização de M(LL)3 sem dissociar ligante: torção trigonal (Bailar), por estado de transição prisma trigonal, e torções tetragonais (um anel fixo, dois girando); dissociação de um braço do quelato é a alternativa.",
+   "fonte": "Miessler 5ª ed., p. 448 (12.5.3, Fig. 12.11); Housecroft 2ª ed., p. 776 (Fig. 25.8: torções de Bailar e Ray–Dutt, ambas com estado de transição prismático trigonal, diferindo no par de faces que gira)",
+   "nota": "O Miessler não usa o nome 'Ray–Dutt'; descreve as torções tetragonais (Fig. 12.11b,c). A correspondência com Ray–Dutt é do Housecroft, não do Miessler.",
+   "revisao": "ia"
+  },
+  "fonte_geral": "Miessler 5ª ed., p. 444–448 (12.5)",
+  "revisao": "ia"
+ },
+ "marcus": {
+  "no_miessler": "Não tratada no cap. 12 do Miessler (sem ocorrência de 'Marcus').",
+  "housecroft": "Marcus–Hush: k12 = (k11 k22 K12 f12)^(1/2); forma aproximada log k12 ≈ 0,5 log k11 + 0,5 log k22 + 0,5 log K12 (Eq. 25.58 e 25.60).",
+  "fonte": "Housecroft 2ª ed., p. 780–781 (Eq. 25.58–25.60)",
+  "uso": "só 'Entenda melhor', se o Gabriel quiser",
+  "revisao": "ia"
+ },
+ "fotoquimica": {
+  "fonte": "[PENDENTE_FONTE]",
+  "texto": "[PENDENTE_FONTE] Não localizada no Miessler cap. 12 nem encontrada em seção própria do Housecroft (só menções soltas).",
+  "revisao": "ia"
+ }
+}

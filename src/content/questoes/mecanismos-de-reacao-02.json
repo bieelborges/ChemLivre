@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Os aquaíons $\\ce{[Cr(H2O)6]^3+}$ ($d^3$) e $\\ce{[Fe(H2O)6]^3+}$ ($d^5$, spin alto) têm a mesma carga. Qual troca água mais devagar, e por quê?",
+  "alternativas": [
+    {
+      "texto": "O de cromo: $d^3$ tem os $t_{2g}$ semipreenchidos e nenhum elétron em $e_g$, com EECL alta; $k = 2{,}4 \\times 10^{-6}\\ \\text{s}^{-1}$.",
+      "correta": true,
+      "porque": "Pela grade do livro, $d^3$ é inerte (EECL alta, sem elétrons em $e_g$). Na Tab. 12.1, $k$ do Cr³⁺ é $2{,}4 \\times 10^{-6}$ s⁻¹, cerca de 7 × 10⁷ vezes menor que o do Fe³⁺ ($1{,}6 \\times 10^{2}$ s⁻¹)."
+    },
+    {
+      "texto": "O de ferro: o $d^5$ tem a EECL mais alta, o que trava a troca.",
+      "correta": false,
+      "porque": "É o contrário. O $d^5$ de spin alto tem EECL nula (três elétrons em $t_{2g}$ compensados por dois em $e_g$) e elétrons em $e_g$, que ajudam a romper a ligação: troca rápida ($k = 1{,}6 \\times 10^{2}$ s⁻¹)."
+    },
+    {
+      "texto": "Os dois trocam com a mesma rapidez, pois têm a mesma carga.",
+      "correta": false,
+      "porque": "A carga não decide: o livro mostra que a configuração $d^n$ pesa mais. Os dois valores da Tab. 12.1 diferem em cerca de 8 ordens de grandeza."
+    },
+    {
+      "texto": "O de cromo, porque o Cr³⁺ é termodinamicamente mais estável que o Fe³⁺.",
+      "correta": false,
+      "porque": "Estabilidade (termodinâmica) e labilidade (cinética) são eixos diferentes: um complexo instável pode ser inerte. O argumento correto é a energia de ativação elevada pela EECL do $d^3$."
+    }
+  ],
+  "dicas": [
+    "Lábil e inerte são conceitos de velocidade. Qual configuração tem EECL alta num octaedro: a $d^3$ ou a $d^5$ de spin alto?",
+    "Conte os elétrons em $e_g$: o livro associa inércia a configurações sem elétrons em $e_g$ e com ao menos um em cada $t_{2g}$.",
+    "Confira na escala do módulo: compare o $k$ de troca de água dos dois íons."
+  ],
+  "resolucao": "Pela grade da p. 433, $d^3$ está entre as configurações lentas (inertes), e $d^5$ de spin alto entre as rápidas. Os números da Tab. 12.1 confirmam: $k(\\ce{Cr^3+}) = 2{,}4 \\times 10^{-6}$ s⁻¹ (meia-vida de cerca de 3 dias, se for de 1ª ordem) e $k(\\ce{Fe^3+}) = 1{,}6 \\times 10^{2}$ s⁻¹ (cerca de 4 ms). A razão é de cerca de $6{,}7 \\times 10^{7}$.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 432–433 (Tab. 12.1 e grade por configuração dⁿ)",
+    "dados": "k de troca de água de src/data/mecanismos.json (troca_de_agua, itens Cr³⁺ e Fe³⁺); razão e t½ = ln 2 / k calculados com node"
+  },
+  "modulo": "mecanismos-de-reacao",
+  "revisao": "ia"
+}

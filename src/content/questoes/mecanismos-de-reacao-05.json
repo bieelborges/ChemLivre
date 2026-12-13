@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "No experimento de Taube, $\\ce{[Co(NH3)5Cl]^2+}$ reage com $\\ce{[Cr(H2O)6]^2+}$ e o cromo(III) formado é isolado como $\\ce{[CrCl(H2O)5]^2+}$, mesmo com muito $\\ce{Cl-}$ livre na solução. O que isso mostra?",
+  "alternativas": [
+    {
+      "texto": "O $\\ce{Cl-}$ passou direto do cobalto ao cromo por uma ponte: esfera interna.",
+      "correta": true,
+      "porque": "Se o Cl⁻ viesse da solução, o produto seria misturado e dependeria do excesso. Como o Cr(III) é inerte, o Cl⁻ que ele carrega só pode ter sido levado pela ponte Co–Cl–Cr (o traçador de cloreto confirma que ele vem do complexo, Housecroft p. 777)."
+    },
+    {
+      "texto": "Foi esfera externa: o elétron saltou e o Cr(III) captou o $\\ce{Cl-}$ livre.",
+      "correta": false,
+      "porque": "Na esfera externa as esferas de coordenação ficam intactas: o Cr(III) não teria cloreto nenhum, e Cr(III) é inerte, então não captaria $\\ce{Cl-}$ livre depois. O cloreto no produto prova a ponte."
+    },
+    {
+      "texto": "O cromo(II) é inerte e por isso formou a ponte devagar.",
+      "correta": false,
+      "porque": "Ao contrário: é o Cr(II) que é lábil e deixa a ponte se formar; o inerte é o Cr(III) (Housecroft p. 777), e é essa inércia que impede o cloreto de sair depois."
+    },
+    {
+      "texto": "O elétron passou do cromo ao cobalto sem que ligantes se movessem, só por tunelamento.",
+      "correta": false,
+      "porque": "Isso descreve a esfera externa. Aqui o ligante trocou de metal, o que só se explica se os dois metais estiveram unidos pelo $\\ce{Cl-}$."
+    }
+  ],
+  "dicas": [
+    "Procure no produto: de onde vem o cloreto que está ligado ao cromo(III)?",
+    "Lembre qual estado do cromo é lábil e qual é inerte: o que o Cr(III) faz com um ligante já ligado?",
+    "Esfera externa não troca ligantes entre os metais; esfera interna usa um ligante em ponte."
+  ],
+  "resolucao": "As três etapas de Taube: (1) substituição, formando $\\ce{[(NH3)5Co(\\mu-Cl)Cr(H2O)5]^4+}$; (2) passagem do elétron pela ponte; (3) separação, com o $\\ce{Cl-}$ ficando no cromo. O Cr(III) é inerte e não troca o cloreto depois, e o traçador de cloreto mostra que o $\\ce{Cl-}$ do produto vem do complexo de Co, mesmo com excesso de $\\ce{Cl-}$ livre (Housecroft e Sharpe, 2ª ed., p. 777; o experimento com ⁵¹Cr do Miessler, p. 455, é outro: a troca Cr(II)/[CrCl(H₂O)₅]²⁺). Logo, o mecanismo é de esfera interna.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 454–455 (seção 12.8.1); Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 777",
+    "dados": "etapas e evidência de src/data/mecanismos.json (taube.exemplo_esfera_interna); sem valores numéricos"
+  },
+  "modulo": "mecanismos-de-reacao",
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Pela Tabela 10.2 (25 °C), trocar 2 \\ce{NH3} por 1 etilenodiamina (en) no \\ce{Cu^2+} muda $\\Delta H$ de $-46{,}4$ para $-54{,}4$ kJ/mol, e $\\Delta S$ de $-8$ para $+23$ J mol⁻¹ K⁻¹. Que conclusão sobre o efeito quelato no cobre é a mais fiel a esses números?",
+  "alternativas": [
+    {
+      "texto": "O termo $-T\\Delta S$ e o termo $\\Delta H$ contribuem, o primeiro um pouco mais (cerca de $-9$ contra $-8$ kJ/mol).",
+      "correta": true,
+      "porque": "$-T\\Delta S$ passa de $+2{,}4$ para $-6{,}9$ kJ/mol (diferença de cerca de $-9{,}3$) e $\\Delta H$ cai $8{,}0$ kJ/mol. Somando, a diferença de $\\Delta G$ é cerca de $-17$ kJ/mol, dividida em quase metade para cada termo."
+    },
+    {
+      "texto": "É um efeito só de entropia: o $\\Delta H$ praticamente não muda.",
+      "correta": false,
+      "porque": "Vale para o $\\ce{Cd^2+}$ (ΔH quase igual, +0,8 kJ/mol), mas não para o cobre: aqui $\\Delta H$ fica 8 kJ/mol mais negativo com a en."
+    },
+    {
+      "texto": "É um efeito só de entalpia: $\\Delta S$ é pequeno nos dois casos.",
+      "correta": false,
+      "porque": "$\\Delta S$ muda de $-8$ para $+23$ J mol⁻¹ K⁻¹; multiplicado por $T = 298{,}15$ K, são cerca de $9$ kJ/mol, tão grandes quanto a parte entálpica."
+    },
+    {
+      "texto": "Não há efeito: o $\\Delta G$ com en é igual ao com $\\ce{NH3}$ dentro do erro.",
+      "correta": false,
+      "porque": "$\\Delta G$ vai de $-43{,}9$ para $-61{,}1$ kJ/mol, e $K$ de $4{,}5 \\times 10^7$ para $4{,}4 \\times 10^{10}$, cerca de 3 ordens de grandeza."
+    }
+  ],
+  "dicas": [
+    "Escreva $\\Delta G = \\Delta H - T\\Delta S$ para as duas reações e compare termo a termo, com $T = 298{,}15$ K.",
+    "Calcule $-T\\Delta S$ para cada ΔS (lembre de converter J em kJ): quanto muda de uma reação para a outra?",
+    "Compare a variação de $-T\\Delta S$ com a variação de $\\Delta H$. Uma é muito maior? Ou são parecidas?"
+  ],
+  "resolucao": "Com $T = 298{,}15$ K: para 2 NH₃, $-T\\Delta S = -298{,}15 \\times (-8)/1000 = +2{,}4$ kJ/mol; para en, $-T\\Delta S = -298{,}15 \\times 23/1000 = -6{,}9$ kJ/mol. A diferença é de cerca de $-9{,}3$ kJ/mol. A diferença de $\\Delta H$ é $-54{,}4 - (-46{,}4) = -8{,}0$ kJ/mol. Somadas, as duas dão cerca de $-17{,}3$ kJ/mol, próximo da diferença impressa de $\\Delta G$ ($-61{,}1 - (-43{,}9) = -17{,}2$ kJ/mol). Portanto a entropia responde por pouco mais da metade, e a entalpia por pouco menos. No $\\ce{Cd^2+}$ (metilamina × en) a conta é outra: a entropia explica quase 100% da diferença. Por isso não se deve dizer que o efeito quelato é só entropia. Nota: a tabela impressa traz um erro no reagente da 2ª metade (Cd no lugar de Cu); aqui foi corrigido.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 350–351 (efeito quelato e Tabela 10.2)",
+    "dados": "ΔH, ΔS, ΔG e K de src/data/equilibrio-complexos.json (tabela_10_2, linhas cu_nh3 e cu_en; reagente corrigido); −TΔS calculado com T = 298,15 K (função efeitoQuelato/compararPar de src/lib/equilibrio-complexos.ts)"
+  },
+  "modulo": "equilibrio-em-complexos",
+  "revisao": "ia"
+}

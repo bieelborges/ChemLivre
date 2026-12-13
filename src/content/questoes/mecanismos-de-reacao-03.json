@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na reação $\\ce{ML5X + Y -> ML5Y + X}$, a velocidade cresce com $[\\ce{Y}]$, mas em $[\\ce{Y}]$ alto deixa de depender dele (vira $k_1[\\ce{ML5X}]$), e adicionar $\\ce{X}$ livre a diminui. Qual via o livro associa a esse comportamento?",
+  "alternativas": [
+    {
+      "texto": "Dissociativa (D), com intermediário $\\ce{ML5}$.",
+      "correta": true,
+      "porque": "Em D, a lei é $k_2k_1[\\ce{ML5X}][\\ce{Y}] / (k_{-1}[\\ce{X}] + k_2[\\ce{Y}])$. Com $[\\ce{Y}]$ alto, $k_2[\\ce{Y}]$ domina e a velocidade vira $k_1[\\ce{ML5X}]$ (saturação); o $[\\ce{X}]$ no denominador explica o efeito inverso."
+    },
+    {
+      "texto": "Associativa (A), com intermediário $\\ce{ML5XY}$.",
+      "correta": false,
+      "porque": "A lei de A é $k_1k_2[\\ce{ML5X}][\\ce{Y}] / (k_{-1}+k_2)$: segunda ordem para qualquer $[\\ce{Y}]$, sem saturação e sem efeito inverso de X."
+    },
+    {
+      "texto": "Troca (I) irreversível, sem intermediário.",
+      "correta": false,
+      "porque": "Em I irreversível a velocidade é $k_1[\\ce{ML5X}][\\ce{Y}]$, 1ª ordem em cada reagente, e continua crescendo com $[\\ce{Y}]$: aumentar $[\\ce{Y}]$ não leva à saturação."
+    },
+    {
+      "texto": "Qualquer uma das três, pois a lei de velocidade não distingue as vias.",
+      "correta": false,
+      "porque": "Distingue D de A e de I: a saturação em $[\\ce{Y}]$ e o efeito inverso de $[\\ce{X}]$ são as pistas do D. O que a cinética sozinha não separa é A de I irreversível, que têm a mesma lei de 2ª ordem."
+    }
+  ],
+  "dicas": [
+    "Escreva a lei da via D com o estado estacionário para o intermediário e veja o que acontece quando $[\\ce{Y}]$ é muito grande.",
+    "Se $k_2[\\ce{Y}] \\gg k_{-1}[\\ce{X}]$, o denominador fica só com $k_2[\\ce{Y}]$: $[\\ce{Y}]$ cancela com o do numerador?",
+    "Qual via tem a ordem em $\\ce{Y}$ sempre igual a 1, não importa a concentração?"
+  ],
+  "resolucao": "Para D, $d[\\ce{ML5Y}]/dt = k_2k_1[\\ce{ML5X}][\\ce{Y}] / (k_{-1}[\\ce{X}] + k_2[\\ce{Y}])$. Em $[\\ce{Y}]$ alto, o denominador tende a $k_2[\\ce{Y}]$ e a velocidade a $k_1[\\ce{ML5X}]$: ordem zero em $\\ce{Y}$ (saturação). Em $[\\ce{Y}]$ baixo, $k_{-1}[\\ce{X}]$ domina e a velocidade cai com $[\\ce{X}]$ (efeito inverso). O modelo de Eigen–Wilkins também satura (e imita D), mas não tem o efeito inverso de X.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 434–436 (seções 12.3.1 a 12.3.4)",
+    "dados": "leis de velocidade de D, I e A de src/data/mecanismos.json (mecanismos.vias); limites conferidos com leiDeVelocidade() e ordemEmY() de src/lib/mecanismos.ts"
+  },
+  "modulo": "mecanismos-de-reacao",
+  "revisao": "ia"
+}

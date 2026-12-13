@@ -1,0 +1,96 @@
+{
+ "_leia": "Dados do módulo 12 (Equilíbrio em complexos). Fonte única: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (pt-BR), Pearson, 2014; página IMPRESSA = página do PDF − 15. Tab. 10.1 (p. 350), Tab. 10.2 (p. 351), Fig. 8.7 (p. 257) conferidas NA IMAGEM da página; p. 349 e p. 385 idem (p. 385 já conferida no módulo 10). Tudo em CONCENTRAÇÃO (convenção do livro; a água fica fora das expressões, p. 349 nota I). Valores marcados 'derivado' são calculados aqui a partir dos números do livro, não são do livro. Sem NIST/IUPAC. Mapa: docs/fontes/equilibrio-em-complexos.md.",
+ "convencao": {
+  "texto": "Constantes em concentração (não atividade); moléculas de água dos aquacomplexos omitidas das expressões de K.",
+  "T_K": 298.15,
+  "R_J_mol_K": 8.314462618,
+  "fonte_T": "Miessler 5ª ed., p. 350–351: dados 'a 25 °C' (298 K)",
+  "fonte_R": "constante dos gases, CODATA 2018 (derivado de k_B·N_A exatos do SI 2019): https://physics.nist.gov/cgi-bin/cuu/Value?r",
+  "revisao": "ia"
+ },
+ "tabela_10_1": {
+  "descricao": "Constantes de formação K (1ª etapa, troca de uma H₂O) a 25 °C para [M(H₂O)n]^(z+) + X → [M(H₂O)n−1 X] + H₂O.",
+  "valores": {
+   "Ag+": { "NH3": 2000, "F-": 0.68, "Cl-": 1200, "Br-": 20000 },
+   "Cu2+": { "NH3": 17000, "F-": 8, "Cl-": 1.2, "Br-": 0.9 }
+  },
+  "razoes_do_texto": "Cu²⁺/Ag⁺: NH₃ ~8,5; F⁻ ~12; Cl⁻ 1/1000; Br⁻ 1/22000 (p. 349–350; conferem com os valores acima).",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 350 (Tab. 10.1; dados de Smith e Martell, 1976; conferido na imagem)",
+  "revisao": "ia"
+ },
+ "exemplos_p349": [
+  { "reacao": "[Fe(H₂O)₆]³⁺ + SCN⁻ ⇌ [Fe(SCN)(H₂O)₅]²⁺ + H₂O", "rotulo_livro": "K₁", "K": 900, "nota": "9 × 10²", "fonte": "Miessler 5ª ed., p. 349 (conferido na imagem)", "revisao": "ia" },
+  { "reacao": "[Cu(H₂O)₆]²⁺ + 4 NH₃ ⇌ [Cu(NH₃)₄(H₂O)₂]²⁺ + 4 H₂O", "rotulo_livro": "K₄ (na prática, constante GLOBAL β₄)", "K": 1e13, "nota": "1 × 10¹³; a expressão do livro é [Cu(NH₃)₄²⁺]/([Cu²⁺][NH₃]⁴), isto é, β₄, embora o livro a chame K₄", "fonte": "Miessler 5ª ed., p. 349 (conferido na imagem)", "revisao": "ia" }
+ ],
+ "tabela_10_2": {
+  "descricao": "Substituição de ligantes monodentados por bidentado (25 °C). Três colunas termodinâmicas e K.",
+  "linhas": [
+   { "id": "cd_metilamina", "reagente": "[Cd(H₂O)₆]²⁺ + 4 CH₃NH₂", "produto": "[Cd(CH₃NH₂)₄(H₂O)₂]²⁺", "ligantes_entram": 4, "ligantes_saem_agua": 4, "dH_kJ_mol": -57.3, "dS_J_mol_K": -67.3, "dG_kJ_mol": -37.2, "K": 3.3e6 },
+   { "id": "cd_en", "reagente": "[Cd(H₂O)₆]²⁺ + 2 en", "produto": "[Cd(en)₂(H₂O)₂]²⁺", "ligantes_entram": 2, "ligantes_saem_agua": 4, "dH_kJ_mol": -56.5, "dS_J_mol_K": 14.1, "dG_kJ_mol": -60.7, "K": 4.0e10 },
+   { "id": "cu_nh3", "reagente": "[Cu(H₂O)₆]²⁺ + 2 NH₃", "produto": "[Cu(NH₃)₂(H₂O)₄]²⁺", "ligantes_entram": 2, "ligantes_saem_agua": 2, "dH_kJ_mol": -46.4, "dS_J_mol_K": -8, "dG_kJ_mol": -43.9, "K": 4.5e7 },
+   { "id": "cu_en", "reagente": "[Cu(H₂O)₆]²⁺ + en", "produto": "[Cu(en)(H₂O)₄]²⁺", "ligantes_entram": 1, "ligantes_saem_agua": 2, "dH_kJ_mol": -54.4, "dS_J_mol_K": 23, "dG_kJ_mol": -61.1, "K": 4.4e10 }
+  ],
+  "erratas_do_livro": [
+   "A primeira coluna da 2ª metade da tabela traz '[Cd(H₂O)₆]²⁺', mas produtos e texto (p. 351) são de Cu²⁺: o reagente correto é [Cu(H₂O)₆]²⁺.",
+   "O produto [Cu(NH₃)₂(H₂O)₄] está sem a carga 2+.",
+   "Coerência interna (derivado, T = 298,15 K): ΔH − TΔS dá −37,2; −60,7; −44,0; −61,3 kJ/mol; o livro traz −37,2; −60,7; −43,9; −61,1 (diferença ≤ 0,2: arredondamento). −RT ln K dá −37,2; −60,5; −43,7; −60,8 (corrigido em 13/12/2026 pelo construtor: a 2ª era −60,7 por engano; as diferenças para o ΔG da própria tabela chegam a 0,35 kJ/mol, e os testes usam tolerância de 0,4).",
+   "O texto diz que o K do Cu/en é 'três vezes maior' que o do Cu/NH₃ (p. 351); pelos números da tabela são ~3 ordens de grandeza (≈ 10³ vezes), e o do Cd é 'mais de quatro vezes' (na verdade ~4 ordens). O livro parece falar em ordens de grandeza."
+  ],
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 351 (Tab. 10.2; dados de Cotton e Wilkinson, 6ª ed., p. 28, e Ciampolini et al., J. Chem. Soc. 1960, 4553; conferido na imagem)",
+  "revisao": "ia"
+ },
+ "cobre_amonia": {
+  "descricao": "Sistema completo para o gráfico de distribuição: constantes sucessivas de [Cu(NH₃)ₙ(H₂O)₆₋ₙ]²⁺.",
+  "K": { "K1": 20000, "K2": 4000, "K3": 1000, "K4": 200, "K5": 0.3, "K6": "muito pequeno" },
+  "K6_nota": "O livro não dá número para K₆: não usar no modelo (limitar a n = 5, ou a n = 4 para o gráfico simples).",
+  "beta_derivado": {
+   "beta1": 2e4, "beta2": 8e7, "beta3": 8e10, "beta4": 1.6e13, "beta5": 4.8e12,
+   "nota": "derivado: βₙ = K₁·…·Kₙ. β₅ < β₄ porque K₅ < 1. Para n = 1…4, log β = 4,30; 7,90; 10,90; 13,20."
+  },
+  "divergencias": [
+   "K₁ = 20 000 (p. 385) × 17 000 (Tab. 10.1, p. 350): fontes e condições diferentes (a Tab. 10.1 cita Smith e Martell 1976 e avisa que as forças iônicas variam). Usar 20 000 no gráfico (sistema completo numa fonte só); mostrar 17 000 na comparação Ag⁺/Cu²⁺.",
+   "β₄ = 1 × 10¹³ (p. 349) × 1,6 × 10¹³ do produto K₁…K₄ (p. 385): mesma ordem de grandeza; fontes diferentes.",
+   "β₂ do Cu/NH₃: K₁K₂ = 8 × 10⁷ (p. 385, derivado) × 4,5 × 10⁷ (Tab. 10.2, p. 351): mesma ordem de grandeza, fontes diferentes."
+  ],
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 385 (conferido na imagem da página no módulo 10; idem src/data/campo-cristalino.json, cobre_amonia)",
+  "revisao": "ia"
+ },
+ "criptandos": {
+  "descricao": "log K_c de complexação de cátions alcalinos por criptandos, em metanol:água 95:5. Raios iônicos (pm) e da cavidade (pm) como no livro.",
+  "raios_ion_pm": { "Li+": 79, "Na+": 107, "K+": 138, "Rb+": 164, "Cs+": 173 },
+  "raio_cavidade_pm": { "C211": 80, "C221": 110, "C222": 140, "C322": 180 },
+  "logKc": {
+   "C211": { "Li+": 7.58, "Na+": 6.08, "K+": 2.26, "Rb+": "<2,0", "Cs+": "<2,0" },
+   "C221": { "Li+": 4.18, "Na+": 8.84, "K+": 7.45, "Rb+": 5.80, "Cs+": 3.90 },
+   "C222": { "Li+": 1.8, "Na+": 7.21, "K+": 9.75, "Rb+": 8.40, "Cs+": 3.54 },
+   "C322": { "Li+": "<2,0", "Na+": 4.57, "K+": 7.0, "Rb+": 7.30, "Cs+": 7.0 }
+  },
+  "maximo_por_criptando_negrito_no_livro": { "C211": "Li+", "C221": "Na+", "C222": "K+", "C322": "Rb+" },
+  "notas": [
+   "Cs⁺ em C221 (3,90) traz nota do livro: podem estar presentes complexos 2:1 (cátion:criptando).",
+   "O livro diz no texto que Cs⁺ é mais bem preso pelo maior criptando ([3.2.2]) e Li⁺ pelo menor ([2.1.1]); na tabela, o negrito de C322 está em Rb⁺ (7,30), não em Cs⁺ (7,0). Registrar a discrepância texto × tabela: usar a tabela."
+  ],
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 257 (Fig. 8.7; dados de J. L. Dye, Progr. Inorg. Chem. 1984, 32, 337; conferido na imagem)",
+  "revisao": "ia"
+ },
+ "labil_inerte": {
+  "descricao": "Só texto, sem número novo: estável/instável (termodinâmica, K, ΔG) × lábil/inerte (cinética, energia de ativação, critério de Taube: meia-vida de 1 min ou menos = lábil).",
+  "exemplos_do_livro": [
+   "[Fe(H₂O)₅F]²⁺: muito estável (K grande) e lábil.",
+   "[Co(NH₃)₆]³⁺ em ácido: termodinamicamente instável (ΔG < 0 para a troca por H₂O e NH₄⁺), mas inerte (ativação alta)."
+  ],
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 432 (12.2.1; texto lido, sem número de tabela)",
+  "revisao": "ia"
+ },
+ "quelato_cinetico": {
+  "descricao": "Substituir um ligante quelato costuma ser mais lento: a 1ª dissociação exige dobrar e girar o ligante, e o braço solto, mantido perto, volta a ligar com facilidade.",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 444 (12.4.5; texto lido)",
+  "revisao": "ia"
+ },
+ "efeito_quelato_regras": {
+  "tamanho_do_anel": "O efeito é maior com anéis de cinco ou seis átomos (anéis menores são tensos; maiores obrigam o ligante a se contorcer).",
+  "ni_en_x_metilamina": "[Ni(en)₃]²⁺ é estável em solução diluída; [Ni(CH₃NH₂)₆]²⁺ perde o ligante e precipita Ni(OH)₂.",
+  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 350",
+  "revisao": "ia"
+ }
+}

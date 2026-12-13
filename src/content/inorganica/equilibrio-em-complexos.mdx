@@ -1,9 +1,184 @@
 ---
 numero: 12
-titulo: "Equilíbrio em complexos"
+titulo: "Equilíbrio e estabilidade em complexos"
 area: coordenacao
-resumo: "Constantes de formação por etapas e globais, distribuição de espécies e os efeitos quelato e macrocíclico."
+resumo: "Como um íon metálico troca a água por ligantes etapa por etapa, o que mede a estabilidade do complexo e por que o quelato e o macrociclo seguram melhor o metal."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 12 no formato "visual primeiro" (13/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+
+  Fontes: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 10 (p. 349–351, 385), cap. 8 (p. 256–257), cap. 12 (p. 432, 444);
+  Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (p. 181–182 e 186); Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed. (1972, p. 649, Tab. 21-3).
+  Miessler: página impressa = página do PDF − 15. Números: src/data/equilibrio-complexos.json e src/lib/equilibrio-complexos.ts.
+
+  Decisões:
+  - Tudo em CONCENTRAÇÃO, não em atividade (convenção do livro); a água fica fora das expressões de K. Declarado na âncora.
+  - K por etapa × β global não tem figura própria: vira <EntendaMelhor> da âncora (e os termos do glossário).
+  - O efeito quelato NÃO é "só entropia": ~100% da diferença de ΔG no Cd²⁺, cerca de metade no Cu²⁺ (declarado na cena do quelato).
+  - K₆ do Cu²⁺/NH₃ não tem número no livro: o modelo para em n = 5.
+  - "Função de formação" não entrou no glossário: sem fonte com página nos livros lidos.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import FormacaoPorEtapas from '../../components/equilibrio-complexos/FormacaoPorEtapas.svelte';
+import EscadaDeK from '../../components/equilibrio-complexos/EscadaDeK.svelte';
+import EfeitoQuelatoEmParticulas from '../../components/equilibrio-complexos/EfeitoQuelatoEmParticulas.svelte';
+import EstavelLabil from '../../components/equilibrio-complexos/EstavelLabil.svelte';
+import CriptandosLogK from '../../components/equilibrio-complexos/CriptandosLogK.svelte';
+import DeltaGeK from '../../components/equilibrio-complexos/DeltaGeK.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="formacao" titulo="Quantas amônias o cobre carrega? Mova a concentração e veja" ancora>
+  <FormacaoPorEtapas
+    client:visible
+    descricao="Gráfico de distribuição das espécies de cobre(II) com amônia, de nenhuma a cinco NH3 por cobre, em função do logaritmo da concentração de NH3 livre, e um béquer com 40 íons de cobre, cada um desenhado com seus pontinhos de NH3. Primeiro as curvas ficam escondidas: o aluno leva o cursor, com os botões anterior e próximo (passos de 0,1) ou com um controle deslizante, até onde acha que o complexo com duas NH3 domina e aperta o botão É aqui; também pode mostrar sem prever. Depois, mover o cursor mostra a fração de cada espécie, a espécie dominante e o béquer mudando. Um botão abre a nota sobre os dados."
+  />
+  <Legenda>
+    Preveja antes: leve o cursor até onde [Cu(NH₃)₂]²⁺ domina e toque em "É aqui". Depois mova log[NH₃] e conte os pontinhos de NH₃ em cada cobre do béquer.
+  </Legenda>
+  <EntendaMelhor titulo="K por etapa, β global e o que a figura assume">
+    **Constante de formação.** Num íon aquoso, cada ligante que chega desloca uma água; a medida dessa competição é a <Termo id="constante-de-formacao">constante de formação</Termo> (ou de estabilidade). A água do solvente não aparece na expressão de K. Exemplo do livro: [Fe(H₂O)₆]³⁺ + SCN⁻ ⇌ [Fe(SCN)(H₂O)₅]²⁺ + H₂O tem K₁ = 9 × 10² *(Miessler, 5ª ed., p. 349)*. Para o complexo completo [ML₆] há seis constantes sucessivas, K₁ a K₆, uma para cada troca *(Housecroft e Sharpe, 2ª ed., p. 181–182)*.
+
+    **Por etapa × global.** A <Termo id="constante-global-beta">constante global β</Termo> junta as etapas numa só reação, a formação de MLₙ direto do íon aquoso: βₙ = K₁ · K₂ · … · Kₙ, ou, em logaritmo, log βₙ = soma dos log K *(Housecroft e Sharpe, p. 181–182)*. Cuidado de leitura: o livro de Miessler, na p. 349, chama de "K₄" a constante global do [Cu(NH₃)₄]²⁺ (1 × 10¹³), cuja expressão é [Cu(NH₃)₄²⁺]/([Cu²⁺][NH₃]⁴): na notação de Housecroft, é β₄.
+
+    **O sistema da figura.** Cu²⁺ com NH₃: K₁ = 20 000, K₂ = 4 000, K₃ = 1 000, K₄ = 200 e K₅ = 0,3; a sexta amônia entra com muita dificuldade, e o livro não dá número para K₆ *(Miessler, p. 385)*. Por isso o modelo para em n = 5. Os β vêm do produto (derivado aqui): β₁ = 2 × 10⁴, β₂ = 8 × 10⁷, β₃ = 8 × 10¹⁰ e β₄ = 1,6 × 10¹³. A fração de cada espécie sai de β e da concentração livre: αₙ = βₙ[NH₃]ⁿ dividido por 1 + Σ βⱼ[NH₃]ʲ (derivado da definição de β, com β₀ = 1).
+
+    **O que a figura assume (declarado).** (1) Tudo em **concentração**, não em atividade, como o livro. (2) O K₁ do Cu²⁺/NH₃ vale 20 000 na p. 385 e 17 000 na Tab. 10.1 (p. 350): fontes e condições diferentes (a tabela cita Smith e Martell, 1976, e avisa que a força iônica varia); a figura usa os valores da p. 385 por ser um sistema completo numa fonte só. (3) Para o β₄, a p. 349 dá 1 × 10¹³ e o produto K₁…K₄ dá 1,6 × 10¹³: mesma ordem de grandeza.
+
+    **Mesmo ligante, metal diferente** *(Tab. 10.1, p. 350; K da 1ª etapa, a 25 °C)*:
+
+    | Ligante | Ag⁺ | Cu²⁺ |
+    |---|---|---|
+    | NH₃ | 2 000 | 17 000 |
+    | F⁻ | 0,68 | 8 |
+    | Cl⁻ | 1 200 | 1,2 |
+    | Br⁻ | 20 000 | 0,9 |
+
+    O Ag⁺ (<Termo id="hsab">ácido mole</Termo>) prefere Cl⁻ e Br⁻, e o Cu²⁺ (limítrofe) prefere NH₃ e F⁻: a ordem de afinidade depende do metal *(p. 349–350)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="escada" titulo="Cada amônia entra mais difícil que a anterior">
+  <EscadaDeK
+    client:visible
+    descricao="Gráfico de barras com o logaritmo de cada constante por etapa, K1 a K5, do cobre(II) com amônia, e uma linha em log K igual a zero, onde K vale 1. As barras descem da esquerda para a direita e a de K5 fica abaixo da linha. Um botão Só estatística sobrepõe, em contorno tracejado, a escada que o fator estatístico sozinho daria a partir de K1. Tocar numa barra, ou usar as setas do teclado para andar entre elas e Enter para abrir, mostra o valor de K e a razão medida em relação à estatística."
+  />
+  <Legenda>
+    Toque nas barras de K₁ a K₅ e ligue "Só estatística": a escada medida cai mais depressa que a prevista pelo <Termo id="fator-estatistico">fator estatístico</Termo>, e K₅ fica abaixo de 1.
+  </Legenda>
+  <EntendaMelhor titulo="Fator estatístico, repulsão e Jahn–Teller">
+    **A ideia estatística.** Num centro com N = 6 posições equivalentes, MLₙ tem N − n lugares livres para receber um ligante, e MLₙ₊₁ tem n + 1 ligantes que podem sair. Comparando o equilíbrio de uma etapa com o da anterior, sobra Kₙ₊₁/Kₙ = n(N − n) / [(n + 1)(N − n + 1)]. Para N = 6 isso dá 0,417 (K₂/K₁), 0,533 (K₃/K₂) e 0,562 (K₄/K₃) *(Cotton e Wilkinson, 3ª ed., 1972, p. 649, Tab. 21-3, coluna "estatística", para o Ni²⁺/NH₃)*. A forma (N − n)/(n + 1) sozinha é só a razão entre a chance de entrar e a de sair numa etapa, e não reproduz a tabela: é preciso dividir pela mesma razão da etapa anterior.
+
+    **Medido × estatístico.** As razões medidas do Ni²⁺/NH₃ são menores que as estatísticas *(Cotton e Wilkinson, p. 649)*. Como causas gerais da queda dos K, esses autores citam, além da contagem de posições, o impedimento estérico e fatores coulômbicos (estes, com ligantes carregados), sem atribuí-las a um sistema em particular *(p. 649)*. Na figura, "Só estatística" parte do K₁ = 20 000 do Cu²⁺ e aplica as razões acima (conta nossa, não do livro). As razões medidas do Cu²⁺/NH₃ são K₂/K₁ = 0,20; K₃/K₂ = 0,25; K₄/K₃ = 0,20 (derivadas dos K da p. 385).
+
+    **O caso do K₅.** Aqui a queda é brusca: K₅/K₄ = 0,0015, e K₅ = 0,3 (< 1). O Miessler relaciona a dificuldade da quinta e da sexta amônias ao <Termo id="efeito-jahn-teller">efeito Jahn–Teller</Termo> do d⁹ e ressalva que a relação de causa e efeito ainda é incerta *(Miessler, 5ª ed., p. 385)*; a distorção é tratada no <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>. O fator estatístico sozinho prevê K₅/K₄ ≈ 0,533 para N = 6 (derivado da fórmula), bem acima do medido.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="quelato" titulo="Um ligante de duas garras solta mais águas">
+  <EfeitoQuelatoEmParticulas
+    client:visible
+    descricao="Dois quadros lado a lado, para o mesmo metal: um ligante monodentado (metilamina para o cádmio, amônia para o cobre) e a etilenodiamina, bidentada. Botões escolhem o metal (Cd2+ ou Cu2+) e alternam Antes e Depois da reação; em cada quadro o aluno conta as partículas livres, que aumentam quando a etilenodiamina troca de lugar com mais águas do que ligantes entram. Abaixo, barras de variação de entalpia, menos T vezes a variação de entropia, e energia livre mostram de onde vem a diferença. Todos os controles são botões, operáveis por teclado."
+  />
+  <Legenda>
+    Escolha o metal e alterne Antes e Depois: conte as partículas livres em cada quadro e compare as barras de ΔH e −TΔS. O <Termo id="efeito-quelato">efeito quelato</Termo> não é só entropia.
+  </Legenda>
+  <EntendaMelhor titulo="Os números da Tabela 10.2, e o cuidado com 'só entropia'">
+    **A definição.** O efeito quelato é a estabilidade extra de um complexo com ligante polidentado em relação ao análogo com monodentados; trocar dois ou mais monodentados por um bidentado libera mais moléculas de água do que ligantes entram, e o número de partículas livres aumenta *(Miessler, 5ª ed., p. 350–351)*. Aumentar a desordem favorece ΔS positivo, e ΔG = ΔH − TΔS fica mais negativo.
+
+    **Tabela 10.2** *(p. 351; 25 °C)*:
+
+    | Reação | ΔH (kJ/mol) | ΔS (J/mol·K) | ΔG (kJ/mol) | K |
+    |---|---|---|---|---|
+    | Cd²⁺ + 4 CH₃NH₂ | −57,3 | −67,3 | −37,2 | 3,3 × 10⁶ |
+    | Cd²⁺ + 2 en | −56,5 | +14,1 | −60,7 | 4,0 × 10¹⁰ |
+    | Cu²⁺ + 2 NH₃ | −46,4 | −8 | −43,9 | 4,5 × 10⁷ |
+    | Cu²⁺ + en | −54,4 | +23 | −61,1 | 4,4 × 10¹⁰ |
+
+    **Cuidado: o quelato não é "só entropia".** Pelos números da tabela (derivado, T = 298,15 K), no cádmio a troca de metilamina por en deixa ΔH quase igual (diferença de +0,8 kJ/mol), e o termo −TΔS cai cerca de 24 kJ/mol: praticamente toda a diferença de ΔG (−23,5 kJ/mol) vem da entropia. No cobre, porém, a en também libera mais calor (ΔH 8 kJ/mol mais negativo) e o −TΔS cai cerca de 9 kJ/mol: a diferença de ΔG (−17,2 kJ/mol) se divide, em cerca de metade para cada termo.
+
+    **Correções e leitura da tabela (declaradas).** (1) Na 2ª metade da tabela impressa, o reagente aparece como [Cd(H₂O)₆]²⁺, mas produtos e texto são de Cu²⁺; usamos [Cu(H₂O)₆]²⁺. O produto [Cu(NH₃)₂(H₂O)₄] está sem a carga 2+ na tabela. (2) O texto do livro diz que o K do quelato é "mais de quatro vezes" e "três vezes" maior; pelos números são cerca de 4 e 3 ordens de grandeza (10⁴ e 10³), então lemos o livro como ordens de grandeza. (3) Os ΔG impressos diferem até 0,3 kJ/mol de −RT ln K (arredondamento do livro).
+
+    **Tamanho do anel.** O efeito é maior com anéis de cinco ou seis átomos; anéis menores são tensos e maiores obrigam o ligante a se contorcer. Exemplo: [Ni(en)₃]²⁺ é estável em solução diluída, enquanto [Ni(CH₃NH₂)₆]²⁺ perde ligante e precipita Ni(OH)₂ *(p. 350)*.
+
+    **Cinética.** O efeito quelato também aparece na velocidade: o quelato solta mais devagar *(p. 444, ver a cena seguinte)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="estavel-labil" titulo="Estável não quer dizer lento: dois eixos diferentes">
+  <EstavelLabil
+    client:visible
+    descricao="Quadro de duas linhas e duas colunas: nas linhas, estável e instável (termodinâmica, dada por K e ΔG); nas colunas, lábil e inerte (cinética, rapidez da troca de ligantes). Dois exemplos do livro ocupam casas opostas: [Fe(H2O)5F]2+, estável e lábil, e [Co(NH3)6]3+ em ácido, instável e inerte. As outras duas casas ficam vazias de propósito, escritas como sem exemplo no livro. Cada exemplo é um botão que abre um cartão. Outro botão abre a explicação do efeito quelato cinético, e um link leva ao módulo 13."
+  />
+  <Legenda>
+    Toque nos dois complexos do quadro: K mede a estabilidade, mas a rapidez da troca de ligantes é outro eixo. Um complexo pode ser instável e <Termo id="labil-inerte">inerte</Termo>. Mecanismos: módulo 13.
+  </Legenda>
+  <EntendaMelhor titulo="Termodinâmica × cinética, e o quelato que solta devagar">
+    **Dois eixos.** Estável ou instável fala de equilíbrio (K, ΔG). Lábil ou inerte fala de rapidez, isto é, da energia de ativação da troca de ligantes; pelo critério de Taube, meia-vida de 1 min ou menos é lábil *(Miessler, 5ª ed., p. 432)*. O [Fe(H₂O)₅F]²⁺ é muito estável (K grande) e lábil. O [Co(NH₃)₆]³⁺ em meio ácido é termodinamicamente instável (ΔG < 0 para trocar NH₃ por H₂O e NH₄⁺), mas inerte, porque a ativação é alta *(p. 432)*. Por isso uma constante grande **não** diz que o complexo troca devagar.
+
+    **Quelato, cinética.** Substituir um ligante quelato costuma ser mais lento: a primeira dissociação exige dobrar e girar o ligante, e o braço já solto, mantido perto do metal, volta a ligar com facilidade *(p. 444)*. Os mecanismos de substituição, e como medir essa rapidez, estão no <a href={caminho('/inorganica/mecanismos-de-reacao')}>módulo 13</a>.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="macrociclo" titulo="Quando a cavidade tem o tamanho do íon">
+  <CriptandosLogK
+    client:visible
+    descricao="Gráfico de log K de complexação de cátions alcalinos (Li+, Na+, K+, Rb+, Cs+) por quatro criptandos, em função do raio do cátion em picômetros, uma curva por criptando; cada curva sobe até um máximo e desce. Botões escolhem um criptando e marcam no eixo x a faixa do raio da sua cavidade, que cai perto do pico. O máximo de cada curva leva um anel; valores que o livro dá só como menores que 2,0 aparecem como sem dado, no pé do eixo. Um botão abre as notas da tabela. Abaixo, duas barras comparam o log K1 do cobre(II) com uma tetramina de cadeia aberta (23,9) e com o macrociclo correspondente (28,0)."
+  />
+  <Legenda>
+    Escolha um criptando e veja a faixa da sua cavidade cair perto do pico da curva. Abaixo, compare o <Termo id="efeito-macrociclico">efeito macrocíclico</Termo>: cadeia aberta × anel, os dois com Cu²⁺ e 4 N.
+  </Legenda>
+  <EntendaMelhor titulo="Criptandos, encaixe e efeito macrocíclico">
+    **Criptandos.** Um <Termo id="criptando">criptando</Termo> é um ligante que envolve o cátion numa cavidade; o melhor é aquele cuja cavidade tem o tamanho do íon, e cada criptando tem um cátion preferido *(Miessler, 5ª ed., p. 256–257, Fig. 8.6 e 8.7; dados de Dye, 1984; metanol:água 95:5)*. Máximo de cada um, com log K: [2.1.1] com Li⁺ (7,58); [2.2.1] com Na⁺ (8,84); [2.2.2] com K⁺ (9,75); [3.2.2] com Rb⁺ (7,30) *(p. 257)*. Cavidades: 80, 110, 140 e 180 pm; raios dos íons: Li⁺ 79, Na⁺ 107, K⁺ 138, Rb⁺ 164 e Cs⁺ 173 pm.
+
+    **Discrepância declarada.** O texto do livro diz que o Cs⁺ é mais bem preso pelo maior criptando, mas na tabela o negrito do [3.2.2] está no Rb⁺ (7,30; o Cs⁺ tem 7,0). A figura segue a tabela. Valores dados como "< 2,0" não viram número. O Cs⁺ com [2.2.1] (3,90) traz nota do livro: podem existir complexos 2:1 (cátion:criptando).
+
+    **Efeito macrocíclico.** Ligantes macrocíclicos formam complexos mais estáveis que ligantes abertos comparáveis; no exemplo de Housecroft e Sharpe, o Cu²⁺ com quatro N em cadeia aberta tem log K₁ = 23,9 e com o macrociclo correspondente, 28,0 *(Housecroft e Sharpe, 2ª ed., p. 186)*, isto é, cerca de 10⁴ vezes mais estável (derivado: 10^4,1 ≈ 1,3 × 10⁴). O livro diz que a entropia costuma favorecer o macrociclo, que a entalpia nem sempre o favorece, mas que o ΔG° sempre o favorece *(p. 186)*. A explicação por "pré-organização" (o anel já chega com a forma de encaixe) é a leitura didática usual; o texto lido de Housecroft não a desenvolve, então não a damos como citada.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="energia-livre" titulo="De K para ΔG°: a ponte com a termodinâmica">
+  <DeltaGeK
+    client:visible
+    descricao="Gráfico de ΔG° em quilojoules por mol contra o logaritmo de K, com uma reta, que é a fórmula ΔG° igual a menos R T ln K a 298,15 K, e pontos de constantes do livro: as quatro reações da Tabela 10.2 com o ΔG impresso (ficam um pouco fora da reta por arredondamento), K1 a K5 do cobre(II) com amônia e K1 do ferro(III) com tiocianato, com ΔG° calculado. Uma fileira de botões escolhe a constante; ao escolher, aparece a conta por extenso e, quando o livro traz ΔG, a diferença. Tocar num ponto também escolhe. Operável por teclado."
+  />
+  <Legenda>
+    Escolha uma constante e leia a conta ΔG° = −RT ln K na reta. Cada fator 10 em K vale cerca de 5,7 kJ/mol a 298,15 K; K &lt; 1 dá ΔG° positivo.
+  </Legenda>
+  <EntendaMelhor titulo="ΔG° = −RT ln K, ΔH e ΔS, e as diferenças da tabela">
+    **A ponte.** ΔG° = −RT ln K, com R = 8,314 J mol⁻¹ K⁻¹ e T = 298,15 K (25 °C), e ΔG° = ΔH° − TΔS° *(Miessler, 5ª ed., p. 350–351; um exemplo de cálculo de ΔG° a partir de β está em Housecroft e Sharpe, 2ª ed., p. 182, exemplo resolvido 6.6)*. Como o estado padrão aqui é em concentração, vale a convenção da âncora. Cada fator 10 em K muda ΔG° por RT ln 10 ≈ 5,7 kJ/mol (derivado).
+
+    **Alguns valores (derivados, em kJ/mol).** Fe³⁺/SCN⁻, K₁ = 900: −16,9. Cu²⁺/NH₃: K₁ = 20 000, −24,5; K₂ = 4 000, −20,6; K₃ = 1 000, −17,1; K₄ = 200, −13,1; K₅ = 0,3, +3,0 (K &lt; 1: a etapa não é espontânea nas condições-padrão).
+
+    **Tabela 10.2 contra a fórmula.** −RT ln K dá −37,2; −60,5; −43,7 e −60,8 kJ/mol para as quatro linhas; os ΔG impressos são −37,2; −60,7; −43,9 e −61,1. As diferenças (até 0,35 kJ/mol) são arredondamento dos dados do livro, e a figura mostra o valor impresso junto à reta.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Mecanismos de substituição em complexos (D, I e A), efeito *trans* e transferência de elétrons: <a href={caminho('/inorganica/mecanismos-de-reacao')}>módulo 13</a>.
+- A origem do K₅ do Cu²⁺/NH₃ no octaedro distorcido: <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+- Constantes com atividade (força iônica), titulações de complexação e a função de formação (número médio de ligantes): não há fonte com página nos livros já lidos *[PENDENTE_FONTE]*.
+- Mais constantes de estabilidade: Smith e Martell, *Critical Stability Constants* (citado pelo Miessler, não consultado).
+
+## Pratique
+
+Questões novas; os números vêm dos dados do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="equilibrio-em-complexos-01" numero={1} />
+<Questao id="equilibrio-em-complexos-02" numero={2} />
+<Questao id="equilibrio-em-complexos-03" numero={3} />
+<Questao id="equilibrio-em-complexos-04" numero={4} />
+<Questao id="equilibrio-em-complexos-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 10, p. 349–351 e 385; cap. 8, p. 256–257; cap. 12, p. 432 e 444.
+- C. E. Housecroft, A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: p. 181–182 (K e β) e p. 186 (efeito macrocíclico).
+- F. A. Cotton, G. Wilkinson, *Advanced Inorganic Chemistry*, 3ª ed., Wiley, 1972: p. 649, Tab. 21-3 (fator estatístico).
+- Constante dos gases (CODATA, NIST): [valor de R](https://physics.nist.gov/cgi-bin/cuu/Value?r).

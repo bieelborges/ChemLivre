@@ -1612,6 +1612,263 @@
       "modulo_principal": "solidos-ionicos",
       "tambem_em": [],
       "cena": "empacotamento"
+    },
+    {
+      "id": "constante-de-formacao",
+      "nome": "Constante de formação (de estabilidade)",
+      "definicao": "Constante de equilíbrio da troca de uma água do íon aquoso por um ligante. A água do solvente fica fora da expressão. Valores grandes indicam que o ligante vence a competição com a água.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 349; Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 181–182",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-em-complexos",
+      "tambem_em": [
+        {
+          "modulo": "mecanismos-de-reacao"
+        }
+      ],
+      "cena": "formacao"
+    },
+    {
+      "id": "constante-global-beta",
+      "nome": "Constante global β",
+      "definicao": "Constante da formação de MLₙ direto do íon aquoso, numa só reação. É o produto das constantes por etapa: βₙ = K₁·K₂·…·Kₙ, ou soma dos log K em logaritmo.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 181–182; Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 349 (que chama de K₄ o β₄ do Cu/NH₃)",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-em-complexos",
+      "tambem_em": [],
+      "cena": "formacao"
+    },
+    {
+      "id": "fator-estatistico",
+      "nome": "Fator estatístico",
+      "definicao": "Efeito de contagem sobre K por etapa: com N posições iguais, entrar tem N − n lugares e sair tem n + 1 candidatos. Prevê Kₙ₊₁/Kₙ = n(N − n)/[(n + 1)(N − n + 1)]; o medido costuma ser menor.",
+      "fonte": "Cotton e Wilkinson, Advanced Inorganic Chemistry, 3ª ed., 1972, p. 649 (Tab. 21-3)",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-em-complexos",
+      "tambem_em": [],
+      "cena": "escada"
+    },
+    {
+      "id": "efeito-quelato",
+      "nome": "Efeito quelato",
+      "definicao": "Estabilidade extra de um complexo com ligante polidentado em relação ao análogo com monodentados. Trocar vários monodentados por um bidentado libera mais águas, e a entropia contribui; a entalpia também pode contribuir.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 350–351",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-em-complexos",
+      "tambem_em": [
+        {
+          "modulo": "coordenacao-e-isomeria"
+        }
+      ],
+      "cena": "quelato"
+    },
+    {
+      "id": "efeito-macrociclico",
+      "nome": "Efeito macrocíclico",
+      "definicao": "Estabilidade extra de um complexo com ligante macrocíclico frente a um ligante aberto comparável. Exemplo: Cu²⁺ com 4 N, log K₁ = 23,9 (aberto) contra 28,0 (anel). O ΔG° sempre favorece o anel.",
+      "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 186",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-em-complexos",
+      "tambem_em": [],
+      "cena": "macrociclo"
+    },
+    {
+      "id": "criptando",
+      "nome": "Criptando",
+      "definicao": "Ligante que envolve um cátion numa cavidade tridimensional. Cada criptando prende melhor o íon cujo tamanho encaixa na cavidade.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 256–257",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-em-complexos",
+      "tambem_em": [],
+      "cena": "macrociclo"
+    },
+    {
+      "id": "labil-inerte",
+      "nome": "Complexo lábil e inerte",
+      "definicao": "Lábil é o complexo que troca ligantes depressa (meia-vida de 1 min ou menos, critério de Taube); inerte troca devagar. É questão de cinética, e independe de o complexo ser termodinamicamente estável.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 432",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-em-complexos",
+      "tambem_em": [
+        {
+          "modulo": "mecanismos-de-reacao"
+        }
+      ],
+      "cena": "estavel-labil"
+    },
+    {
+      "id": "catenacao",
+      "nome": "Catenação",
+      "definicao": "Capacidade de átomos de um mesmo elemento ligarem-se entre si formando cadeias abertas, ramificadas ou anéis estáveis, muito pronunciada no carbono e presente no enxofre e no fósforo.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 267–268",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p-b",
+      "tambem_em": []
+    },
+    {
+      "id": "alotropo",
+      "nome": "Alótropo",
+      "definicao": "Cada uma das diferentes formas estruturais em que um mesmo elemento químico pode existir no estado elementar, apresentando propriedades físicas e reatividades distintas (como grafite, diamante e fulereno).",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 268",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p-b",
+      "tambem_em": []
+    },
+    {
+      "id": "inter-halogenio",
+      "nome": "Inter-halogênio",
+      "definicao": "Composto molecular formado exclusivamente pela combinação de dois halogênios diferentes (fórmula geral XYₙ), no qual o halogênio central X é sempre o menos eletronegativo e mais volumoso.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 289",
+      "revisao": "ia",
+      "modulo_principal": "blocos-s-e-p-b",
+      "tambem_em": []
+    },
+    {
+      "id": "efeito-trans",
+      "nome": "Efeito trans",
+      "definicao": "Efeito sobre a velocidade (\"cinético\" é contraste nosso): num quadrado plano de Pt(II), um ligante aumenta a velocidade de substituição do que está trans a ele. Soma a doação σ e a retroligação π do ligante dirigente.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 451–453",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "cisplatina"
+    },
+    {
+      "id": "esfera-interna",
+      "nome": "Transferência de elétrons de esfera interna",
+      "definicao": "O elétron passa por um ligante em ponte que une os dois metais. Primeiro há substituição para formar a ponte; depois o elétron passa e os complexos se separam, às vezes com o ligante trocado de metal.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 454–455",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "taube"
+    },
+    {
+      "id": "esfera-externa",
+      "nome": "Transferência de elétrons de esfera externa",
+      "definicao": "O elétron passa de um complexo ao outro sem que as esferas de coordenação mudem, por tunelamento. Ocorre com complexos inertes ou sem ligante capaz de formar ponte.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 454–455",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "taube"
+    },
+    {
+      "id": "retrodoacao",
+      "nome": "Retrodoação π",
+      "definicao": "Doação de densidade eletrônica de orbitais d preenchidos do metal para orbitais π* antiligantes vazios de um ligante (como CO), fortalecendo a ligação metal–ligante e enfraquecendo a ligação interna do ligante.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 13",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": [
+        {
+          "modulo": "campo-cristalino-e-campo-ligante"
+        }
+      ]
+    },
+    {
+      "id": "adicao-oxidativa",
+      "nome": "Adição oxidativa",
+      "definicao": "Reação organometálica em que uma molécula A–B se adiciona ao centro metálico quebrando a ligação A–B, aumentando em +2 o estado de oxidação e o número de coordenação do metal.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 14",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": []
+    },
+    {
+      "id": "eliminacao-redutiva",
+      "nome": "Eliminação redutiva",
+      "definicao": "Inverso da adição oxidativa: dois ligantes cis no metal unem-se formando uma molécula A–B que deixa o complexo, reduzindo em 2 unidades o estado de oxidação e o número de coordenação.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 14",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": []
+    },
+    {
+      "id": "insercao-migratoria",
+      "nome": "Inserção migratória",
+      "definicao": "Etapa catalítica em que um ligante insaturado (como CO ou alceno) insere-se entre o metal e outro ligante adjacente (como H ou alquila), formando uma nova ligação.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 14",
+      "revisao": "ia",
+      "modulo_principal": "bloco-d-e-organometalica",
+      "tambem_em": []
+    },
+    {
+      "id": "contracao-lantanidica",
+      "nome": "Contração lantanídica",
+      "definicao": "Diminuição contínua do raio atômico e iônico ao longo da série dos lantanídeos (La a Lu), causada pela blindagem ineficiente da carga nuclear pelos elétrons nos orbitais 4f.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed.",
+      "revisao": "ia",
+      "modulo_principal": "lantanideos-e-actinideos",
+      "tambem_em": []
+    },
+    {
+      "id": "cooperatividade",
+      "nome": "Cooperatividade",
+      "definicao": "Efeito alostérico na hemoglobina em que a ligação de uma molécula de O₂ a um grupo heme facilita a ligação das moléculas de O₂ seguintes às demais subunidades da proteína.",
+      "fonte": "Bioinorgânica (introdução)",
+      "revisao": "ia",
+      "modulo_principal": "bioinorganica",
+      "tambem_em": []
+    },
+    {
+      "id": "mecanismo-dissociativo",
+      "nome": "Mecanismo dissociativo (D)",
+      "definicao": "O ligante que sai deixa o complexo antes de o novo entrar, formando um intermediário de número de coordenação menor. Em [Y] alto a velocidade satura, e adicionar o ligante que sai a diminui.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 434",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "vias"
+    },
+    {
+      "id": "mecanismo-associativo",
+      "nome": "Mecanismo associativo (A)",
+      "definicao": "O ligante que entra se liga primeiro, formando um intermediário de número de coordenação maior (sete, num octaedro); só depois o outro sai. A velocidade é de segunda ordem, sem saturação.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 435–436",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "vias"
+    },
+    {
+      "id": "mecanismo-de-troca",
+      "nome": "Mecanismo de troca (I)",
+      "definicao": "Entrada e saída ocorrem juntas, num único estado de transição, sem intermediário detectável. Se pesa mais a ligação que se rompe, é Id; se pesa mais a que se forma, é Ia.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 435",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "vias"
+    },
+    {
+      "id": "complexo-de-pre-associacao",
+      "nome": "Complexo de pré-associação (par iônico)",
+      "definicao": "Par formado entre o complexo e o ligante que vai entrar, antes da troca, em equilíbrio rápido. A troca depois acontece dentro dele; essa sequência explica a saturação do modelo de Eigen–Wilkins.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 436; nome Eigen–Wilkins: Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 772–773",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "eigen-wilkins"
+    },
+    {
+      "id": "influencia-trans",
+      "nome": "Influência trans",
+      "definicao": "Efeito termodinâmico, no estado fundamental: um ligante doador σ forte enfraquece a ligação do ligante trans a ele. Não coincide com a ordem do efeito trans, sobretudo para CO e CN⁻.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 453",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "cisplatina"
+    },
+    {
+      "id": "ligante-em-ponte",
+      "nome": "Ligante em ponte",
+      "definicao": "Ligante ligado a dois centros metálicos ao mesmo tempo. No experimento de Taube, o Cl⁻ une Co e Cr e depois fica com o cromo, o que prova a via de esfera interna.",
+      "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 455",
+      "revisao": "ia",
+      "modulo_principal": "mecanismos-de-reacao",
+      "tambem_em": [],
+      "cena": "taube"
     }
   ]
 }

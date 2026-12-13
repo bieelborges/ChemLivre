@@ -1,6 +1,6 @@
 # Auditoria automática de UX e acessibilidade
 
-> Gerada por `ferramentas/auditar-ux.mjs` em 2026-12-11: 11 páginas × 2 telas × 2 temas = 44 execuções. Mede (não opina): axe-core, rolagem lateral, sobreposição, alvos de toque, texto miúdo, foco do teclado, palavras por cena.
+> Gerada por `ferramentas/auditar-ux.mjs` em 2026-12-13: 15 páginas × 2 telas × 2 temas = 60 execuções. Mede (não opina): axe-core, rolagem lateral, sobreposição, alvos de toque, texto miúdo, foco do teclado, palavras por cena.
 
 ## /inorganica/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
@@ -16,17 +16,24 @@
 - **Cenas carregadas** (palavras/controles): ancora 168p/39c, pka 119p/18c, nivelamento 127p/22c, tendencias 102p/18c, pearson 121p/21c
 - _Altura da página: 8728px; 8 cenas._
 
+## /inorganica/blocos-s-e-p-b/
+- **axe serious** `color-contrast` (16×, desktop/light): Elements must meet minimum color contrast ratio thresholds. Ex.: `.ativo[role="tab"][type="button"]`
+- **axe moderate** `heading-order` (4×, desktop/light): Heading levels should only increase by one. Ex.: `div[aria-label="Alótropos de C"] > article:nth-child(1) > h4`
+- **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
+- **axe serious** `color-contrast` (6×, desktop/dark): Elements must meet minimum color contrast ratio thresholds. Ex.: `.ativo[role="tab"][type="button"]`
+- **axe moderate** `heading-order` (4×, desktop/dark): Heading levels should only increase by one. Ex.: `div[aria-label="Alótropos de C"] > article:nth-child(1) > h4`
+- **Alvos pequenos** (celular, 17): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.svelte-116cmm7.ativo "Grupo 14" (86×31) | button.svelte-116cmm7 "Grupo 15" (83×31)
+- _Altura da página: 3127px; 6 cenas._
+
 ## /inorganica/blocos-s-e-p/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
 - **Alvos pequenos** (celular, 10): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "energia de ionização" (170×28) | button.termo-botao "Eletronegatividade" (157×28)
 - **Cenas carregadas** (palavras/controles): ancora 196p/51c, grupo-1 179p/26c, grupo-2 179p/25c, diagonais 182p/5c, grupo-13 183p/25c
-- _Altura da página: 9531px; 6 cenas._
+- _Altura da página: 9471px; 6 cenas._
 
 ## /inorganica/campo-cristalino-e-campo-ligante/
 - **Alvos pequenos** (desktop, 4): button.termo-botao "Δo" (21×28) | button.termo-botao "eg" (18×33) | button.termo-botao "Δt" (18×28) | button.link-botao "Reportar erro" (91×20)
-- **Foco invisível no Tab** (desktop): g "1 (só spin, √(n(n+2))): 1" | g "1 (Δo): 9250 cm⁻¹"
 - **Alvos pequenos** (celular, 39): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "EECC" (49×28) | button.termo-botao "Δo" (21×28)
-- **Foco invisível no Tab** (celular): g "1 (só spin, √(n(n+2))): 1" | g "1 (Δo): 9250 cm⁻¹"
 - **Cenas carregadas** (palavras/controles): ancora 164p/25c, spin 63p/16c, geometrias 127p/5c, campo-ligante 278p/28c
 - _Altura da página: 9289px; 7 cenas._
 
@@ -35,6 +42,17 @@
 - **Alvos pequenos** (celular, 4): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "enantiômeros" (114×28) | button.link-botao "Reportar erro" (91×20)
 - **Cenas carregadas** (palavras/controles): ancora 163p/34c, geometrias 138p/8c, nomes 261p/42c, estereo 124p/15c, quiral 125p/16c
 - _Altura da página: 10328px; 6 cenas._
+
+## /inorganica/equilibrio-em-complexos/
+- **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 45): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | g "K₁ = 20.000, log K = 4,30" (38×228) | g "K₂ = 4.000, log K = 3,60" (38×228)
+- **Cenas carregadas** (palavras/controles): formacao 131p/6c, quelato 173p/6c, macrociclo 144p/27c, energia-livre 130p/23c
+- _Altura da página: 9221px; 6 cenas._
+
+## /inorganica/espectroscopia-e-magnetismo/
+- **Alvos pequenos** (desktop, 2): input#dqb-slider.svelte-ynxna9 (1076×16) | button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 10): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | input#dqb-slider.svelte-ynxna9 (290×16) | button.svelte-gyso3p "0" (33×30)
+- _Altura da página: 1982px; 2 cenas._
 
 ## /inorganica/estrutura-atomica/
 - **Alvos pequenos** (desktop, 3): g "Núcleo: 8 prótons, carga +8. E" (22×22) | g "Núcleo: 8 prótons, carga +8. E" (22×22) | button.link-botao "Reportar erro" (91×20)
@@ -45,6 +63,12 @@
 - **Foco invisível no Tab** (celular): g "Camada n = 1: 1s². Enter " | g "Camada n = 2: 2s² 2p⁴. En" | g "Núcleo: 8 prótons, carga "
 - **Cenas carregadas** (palavras/controles): ancora 328p/98c, formas-dos-orbitais 183p/12c, ordem-de-preenchimento 64p/27c, blindagem-e-penetracao 177p/10c, regras-de-slater 181p/16c, tendencias-no-periodo 128p/25c, ionizacao-sucessiva 147p/18c
 - _Altura da página: 12209px; 10 cenas._
+
+## /inorganica/mecanismos-de-reacao/
+- **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)
+- **Alvos pequenos** (celular, 19): a.marca "Chem Livre" (152×40) | a "Química Inorgânica" (125×30) | button.termo-botao "trans" (44×28) | g "[Cr(H₂O)₆]³⁺: k 2,4 × 10⁻⁶ s⁻¹" (39×35)
+- **Cenas carregadas** (palavras/controles): labilidade 121p/14c, vias 121p/10c, eigen-wilkins 144p/6c
+- _Altura da página: 8088px; 5 cenas._
 
 ## /inorganica/redox/
 - **Alvos pequenos** (desktop, 1): button.link-botao "Reportar erro" (91×20)

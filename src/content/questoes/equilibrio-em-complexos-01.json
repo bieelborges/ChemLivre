@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Numa solução de \\ce{Cu^2+} com amônia, a concentração de \\ce{NH3} livre é mantida em $10^{-2}\\ \\text{mol/L}$ ($\\log[\\ce{NH3}] = -2$). Usando $K_1 = 20\\,000$, $K_2 = 4\\,000$, $K_3 = 1\\,000$, $K_4 = 200$ e $K_5 = 0{,}3$, qual espécie domina (maior fração)?",
+  "alternativas": [
+    {
+      "texto": "\\ce{[Cu(NH3)4]^2+}, com cerca de 64% do cobre.",
+      "correta": true,
+      "porque": "Com $\\beta_n = K_1\\cdots K_n$ e $\\log[\\ce{NH3}] = -2$, as frações saem de $\\beta_n[\\ce{NH3}]^n$: o complexo com 4 NH₃ chega a cerca de 0,64, e o com 3 NH₃ a cerca de 0,32."
+    },
+    {
+      "texto": "\\ce{[Cu(NH3)2]^2+}, porque $K_1$ e $K_2$ são os maiores.",
+      "correta": false,
+      "porque": "Ter K grande numa etapa não faz a espécie dominar em qualquer concentração: o complexo com 2 NH₃ domina em concentrações bem menores de NH₃ (por volta de $\\log[\\ce{NH3}] \\approx -3{,}6$), e aqui já foi consumido para formar os de 3 e 4."
+    },
+    {
+      "texto": "\\ce{[Cu(NH3)3]^2+}, a espécie vizinha.",
+      "correta": false,
+      "porque": "É a segunda maior fração (cerca de 0,32), mas perde para a de 4 NH₃: $K_4 = 200$ ainda é grande para $[\\ce{NH3}] = 10^{-2}$, pois $K_4[\\ce{NH3}] = 2$ e então a etapa para o complexo com 4 NH₃ ainda avança."
+    },
+    {
+      "texto": "\\ce{[Cu(NH3)5]^2+}, porque a amônia está em excesso.",
+      "correta": false,
+      "porque": "Para a quinta NH₃ entrar é preciso $K_5[\\ce{NH3}] > 1$, e com $K_5 = 0{,}3$ isso exige NH₃ livre acima de cerca de 3 mol/L; a fração do complexo com 5 NH₃ aqui é de apenas cerca de 0,002."
+    }
+  ],
+  "dicas": [
+    "Dominar é ter a maior fração. A fração de MLₙ é $\\beta_n[\\ce{NH3}]^n$ dividida pela soma de todos os termos (incluindo $1$ para o Cu²⁺ livre).",
+    "Calcule os β: $\\beta_1 = K_1$, $\\beta_2 = K_1K_2$, e assim por diante. Depois multiplique cada β por $(10^{-2})^n$.",
+    "Uma regra de bolso: a espécie com n ligantes cresce sobre a de n−1 enquanto $K_n[\\ce{NH3}] > 1$. Teste de n = 1 a 5 com $[\\ce{NH3}] = 10^{-2}$."
+  ],
+  "resolucao": "Com $[\\ce{NH3}] = 10^{-2}$ mol/L, cada etapa avança (a espécie com n ligantes ganha da de n−1) quando $K_n[\\ce{NH3}] > 1$: $K_1[\\ce{NH3}] = 200$, $K_2[\\ce{NH3}] = 40$, $K_3[\\ce{NH3}] = 10$, $K_4[\\ce{NH3}] = 2$ e $K_5[\\ce{NH3}] = 0{,}003$. As quatro primeiras passam de 1 e a quinta não: o máximo está em $n = 4$. Pelas frações calculadas a partir dos β do módulo (função testada do construtor), $\\alpha_4 \\approx 0{,}64$, $\\alpha_3 \\approx 0{,}32$, $\\alpha_5 \\approx 0{,}002$ e $\\alpha_2 \\approx 0{,}03$. Tudo em concentração, como no livro.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 385 (K₁ a K₅ do Cu²⁺/NH₃); definição de β: Housecroft e Sharpe, 2ª ed., p. 181–182",
+    "dados": "K₁…K₅ de src/data/equilibrio-complexos.json (cobre_amonia); frações calculadas com src/lib/equilibrio-complexos.ts (fracoes), conferidas no gráfico da âncora"
+  },
+  "modulo": "equilibrio-em-complexos",
+  "revisao": "ia"
+}

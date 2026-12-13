@@ -412,6 +412,10 @@
     outline: none;
   }
   .ponto:hover .marcador,
+  .ponto:focus-visible {
+    outline: var(--contorno-foco) solid var(--destaque);
+    outline-offset: 2px;
+  }
   .ponto.focado:focus-visible .marcador {
     stroke: var(--texto);
   }

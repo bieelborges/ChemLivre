@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Para o \\ce{Cu^2+} com \\ce{NH3} (em água), o livro dá $K_1 = 20\\,000$, $K_2 = 4\\,000$, $K_3 = 1\\,000$ e $K_4 = 200$. Qual é a constante global $\\beta_4$ da formação de $\\ce{[Cu(NH3)4(H2O)2]^2+}$ a partir de $\\ce{[Cu(H2O)6]^2+}$ e $\\ce{NH3}$ (4 $\\ce{NH3}$ entram e 4 $\\ce{H2O}$ saem)?",
+  "alternativas": [
+    {
+      "texto": "$\\beta_4 = 1{,}6 \\times 10^{13}$",
+      "correta": true,
+      "porque": "Somar as quatro reações por etapa multiplica as constantes: $\\beta_4 = K_1K_2K_3K_4$. Em logaritmo, $4{,}30 + 3{,}60 + 3{,}00 + 2{,}30 = 13{,}20$."
+    },
+    {
+      "texto": "$\\beta_4 = 2{,}5 \\times 10^{4}$",
+      "correta": false,
+      "porque": "É a soma dos quatro K. Somar constantes vale para somar logaritmos, não os próprios K: reações somadas têm constantes multiplicadas."
+    },
+    {
+      "texto": "$\\beta_4 = 200$",
+      "correta": false,
+      "porque": "É só $K_4$, a última etapa ($\\ce{[Cu(NH3)3]^2+ + NH3 <=> [Cu(NH3)4]^2+}$). A constante global começa do íon aquoso e inclui todas as etapas."
+    },
+    {
+      "texto": "$\\beta_4 = 4{,}8 \\times 10^{12}$",
+      "correta": false,
+      "porque": "É o $\\beta_5$, que inclui também $K_5 = 0{,}3$ e por isso fica menor que $\\beta_4$. A pergunta é sobre a reação com 4 NH₃."
+    }
+  ],
+  "dicas": [
+    "A reação global é a soma das reações por etapa. O que acontece com as constantes quando reações são somadas?",
+    "Multiplique: $20\\,000 \\times 4\\,000 \\times 1\\,000 \\times 200$. Ou some os $\\log K$: 4,30, 3,60, 3,00 e 2,30.",
+    "Confira a ordem de grandeza: o livro dá $1 \\times 10^{13}$ para o mesmo equilíbrio (e o chama de $K_4$); a diferença vem de fontes distintas."
+  ],
+  "resolucao": "Somar as reações por etapa dá a reação global, e as constantes se multiplicam: $\\beta_4 = K_1K_2K_3K_4 = 1{,}6 \\times 10^{13}$ ($\\log\\beta_4 = 13{,}20$). O livro cita, na p. 349, $1 \\times 10^{13}$ para o mesmo sistema e o chama de $K_4$: é a constante global, de outra fonte, e a mesma ordem de grandeza. Atenção: $\\beta_5 = \\beta_4 K_5 = 4{,}8\\times 10^{12}$ é menor que $\\beta_4$ porque $K_5 < 1$.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 181–182 (β = produto dos K); Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 349 e p. 385",
+    "dados": "K₁…K₄ de src/data/equilibrio-complexos.json (cobre_amonia, p. 385); β₄ = 1,6 × 10¹³ e β₅ = 4,8 × 10¹² em beta_derivado do mesmo arquivo"
+  },
+  "modulo": "equilibrio-em-complexos",
+  "revisao": "ia"
+}

@@ -233,6 +233,13 @@
   .q :global(select) {
     max-width: 100%;
   }
+  /* equação de reação longa no enunciado (ex.: \ce{[Cu(H2O)6]^2+ + 4 NH3 <=> ...}): rola dentro do cartão em vez de alargar a página */
+  .q :global(.katex-display),
+  .enunciado > div {
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+  }
   .q > :global(*),
   .lacunas > :global(*) {
     min-width: 0; /* filhos da grade podem encolher abaixo do conteúdo (a fórmula rola) */

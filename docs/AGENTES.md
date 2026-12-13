@@ -27,6 +27,12 @@
 páginas da trilha, `package.json`, `docs/FONTES.md`), roda a **suíte inteira, o build e a auditoria de UX (uma vez)**, aplica as correções
 da revisão **numa leva só**, escreve o `DIARIO.md` e faz commit.
 
+## 1b. Divisão com o Antigravity (decisão do Gabriel, 13/12/2026)
+O **texto** de cada módulo (MDX, entradas do glossário, 5 questões) é escrito pelo **Antigravity** a partir de um briefing em `docs/briefings/<modulo>-textos.md`,
+e entregue em `docs/entregas-externas/<modulo>/`. Enquanto isso valer, **o `redator-de-modulo` não é chamado**: o ciclo do Claude é
+`bibliografo` → `construtor-de-modulo` → (textos do Antigravity) → integração e `revisor-de-fontes` (que confere números e páginas dos textos entregues).
+O Claude escreve o briefing (com nomes e props dos componentes), confere fonte e página, ajusta ao esquema e comita; nada de outro modelo entra sem passar por `npm run testar`.
+
 ## 2. Ordem de execução de um módulo
 
 ```

@@ -2,8 +2,151 @@
 numero: 13
 titulo: "Mecanismos de reação em complexos"
 area: coordenacao
-resumo: "Substituição associativa, dissociativa e de intercâmbio, efeito trans, complexos lábeis e inertes e transferência de elétrons."
+resumo: "Por que alguns complexos trocam ligantes em segundos e outros em dias, por quais caminhos a troca acontece e como o efeito trans e a ponte de Taube dirigem o produto."
 estado: em-breve
+formato: visual
 ---
 
-{/* Texto do módulo: a escrever (Fase 5). Plano em PLANO_MODULOS.md, seção 5. */}
+{/*
+  Módulo 13 no formato "visual primeiro" (13/12/2026). Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+
+  Fontes: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 12 (p. 429-463) e cap. 1 (p. 8);
+  Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (p. 772-773, 776, 777 e 780-781).
+  Miessler: página impressa = página do PDF - 15. Housecroft: impressa = PDF - 37. Números: src/data/mecanismos.json e src/lib/mecanismos.ts.
+
+  Decisões:
+  - Efeito trans (cinético, sigma + pi, série de Chernyaev, p. 452) e influência trans (termodinâmica, só sigma, p. 453) ficam SEPARADOS, como o Miessler faz.
+  - Perfis de energia: esquemas qualitativos (energias sem escala). A fronteira lábil/inerte (t1/2 <= 1 min -> k = ln 2 / 60 s) é conversão NOSSA.
+  - V2+: lábil pelo critério de 1 min (k = 87 s-1), mas "lento" na grade dn da p. 433 (d3). As duas classificações não coincidem; declarado na cena.
+  - Curva de Eigen-Wilkins = modelo DERIVADO (o Miessler não escreve k_obs assim); eixo K1[X-] adimensional; limites do Problema 12.7 (p. 463).
+  - Quadrado plano, efeito trans e estereoquímica não têm figura própria: viram <EntendaMelhor> da âncora.
+  - Tab. 12.14 e 12.11 (não conferidas na imagem): nenhum número delas. Fotoquímica: [PENDENTE_FONTE].
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import SintetizeACisplatina from '../../components/mecanismos/SintetizeACisplatina.svelte';
+import EscalaDeLabilidade from '../../components/mecanismos/EscalaDeLabilidade.svelte';
+import PerfilAD from '../../components/mecanismos/PerfilAD.svelte';
+import EigenWilkins from '../../components/mecanismos/EigenWilkins.svelte';
+import EsferaInternaExterna from '../../components/mecanismos/EsferaInternaExterna.svelte';
+import { url as caminho } from '../../lib/caminhos';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="cisplatina" titulo="Qual ordem de adição dá o cis? Escolha e confira" ancora>
+  <SintetizeACisplatina
+    client:visible
+    descricao="Síntese passo a passo de [PtCl2(NH3)2] a partir de [PtCl4]2- ou de [Pt(NH3)4]2+, desenhada como uma faixa de quadrados planos, um por etapa, com setas entre eles. Dois botões escolhem a partida; os botões mais NH3 e mais Cl- adicionam o próximo ligante. Quando os ligantes que podem sair não são equivalentes, o aluno primeiro toca no ligante que acha que sai e só então vê a resposta: sai o ligante trans ao de maior efeito trans, e o cloreto vale mais que a amônia. O produto final é rotulado cis ou trans. Os botões Recomeçar e Série trans (este abre um cartão com a série de Chernyaev e a distinção entre efeito e influência trans) completam a figura. Tudo opera por botões e por Tab, com Enter ou espaço."
+  />
+  <Legenda>
+    Parta de [PtCl₄]²⁻ ou de [Pt(NH₃)₄]²⁺, escolha a ordem de adição e preveja qual ligante sai: o que está <Termo id="efeito-trans">trans</Termo> ao de maior efeito trans. Depois confira se o produto é cis ou trans.
+  </Legenda>
+  <EntendaMelhor titulo="Quadrado plano, efeito trans, influência trans e estereoquímica">
+    **A regra da figura.** Em Pt(II) quadrado plano, a primeira substituição pode ocorrer em qualquer posição; a segunda é dirigida: sai o ligante trans ao de maior efeito trans já presente. A ordem de Chernyaev, no livro, é CN⁻ ~ CO ~ C₂H₄ > PH₃ ~ SH₂ > NO₂⁻ > I⁻ > Br⁻ > Cl⁻ > NH₃ ~ py > OH⁻ > H₂O; para o par da figura, o que importa é Cl⁻ > NH₃ *(Miessler, 5ª ed., p. 451–452, Fig. 12.13)*. Com [PtCl₄]²⁻, a ordem NH₃ e depois NH₃ dá o isômero cis; com [Pt(NH₃)₄]²⁺, a ordem Cl⁻ e depois Cl⁻ dá o trans *(Fig. 12.13 a e b, p. 452)*. O cis-[PtCl₂(NH₃)₂] é a cisplatina do capítulo 1 *(p. 8)*; os nomes "cisplatina" e "transplatina" não aparecem no capítulo 12, só as fórmulas. A relevância biológica está no <a href={caminho('/inorganica/bioinorganica')}>módulo 16</a>.
+
+    **Duas palavras diferentes.** O livro trata o **efeito trans** (a série soma a doação σ e a retroligação π do ligante dirigente, e aparece na velocidade de troca do ligante trans) e a **<Termo id="influencia-trans">influência trans</Termo>**, que ele chama de efeito termodinâmico: enfraquecimento da ligação Pt–X no estado fundamental, só pela doação σ, e que "contribui para a velocidade" *(p. 452–453)*. Chamar o efeito trans de "cinético" e a influência de "termodinâmica" é um contraste didático **nosso**; o efeito trans inclui a influência σ. As duas ordens não coincidem: CO e CN⁻ têm efeito trans maior do que a influência indica, porque a retroligação π estabiliza o intermediário pentacoordenado e abaixa a barreira *(p. 453, Fig. 12.14)*. A diferença de velocidade pode chegar a cerca de 10⁶ vezes entre ligantes de efeito trans forte e fraco *(p. 453)*. Cuidado: o livro tem duas séries de efeito trans, a de Chernyaev (p. 452) e uma "geral" na p. 453 (PR₃ ~ H⁻ no lugar de PH₃ ~ SH₂); ambas põem Cl⁻ acima de NH₃, e a figura usa a de Chernyaev.
+
+    **Por que quadrado plano é assim.** Complexos d⁸ de Pt(II) reagem por via associativa (Ia): a lei de velocidade tem dois termos, velocidade = k₁[complexo] + k₂[complexo][Y]. O termo k₂ vem do ataque direto de Y; o k₁, de uma via assistida pelo solvente, que entra primeiro e depois é trocado por Y. O intermediário é pentacoordenado (bipirâmide trigonal) e a configuração é retida: o ligante que entra ocupa o lugar do que sai *(Miessler, p. 448–449, Fig. 12.12)*.
+
+    **Estereoquímica em outros metais (só descrição).** Em complexos octaédricos de Co(III), os reagentes cis tendem a dar mais produto cis, e os trans dão misturas *(Miessler, p. 447–448, seção 12.5.2)*. Para o M(LL)₃, a isomerização sem soltar um braço do quelato passa por torções: a torção trigonal (de Bailar) tem estado de transição prisma trigonal; nas tetragonais, um anel fica fixo e os outros dois giram *(p. 448, Fig. 12.11)*. O nome "Ray–Dutt" para uma dessas torções é do Housecroft *(Housecroft e Sharpe, 2ª ed., p. 776, Fig. 25.8)*, não do Miessler.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="labilidade" titulo="Uma água sai em dias ou em frações de nanossegundo">
+  <EscalaDeLabilidade
+    client:visible
+    descricao="Régua logarítmica horizontal com o log da constante de velocidade de troca de água k, em s-1 a 298 K, de onze aquaíons [M(H2O)6]n+ da Tabela 12.1 do livro, de Cr3+ (o mais lento) a Cu2+ (o mais rápido). Uma linha vertical marca a fronteira lábil e inerte, k igual a ln 2 dividido por 60 s, que vale cerca de 0,0116 por segundo. A forma de cada marcador indica a classe na grade por configuração dn: quadrado é lenta, losango é moderada e círculo é rápida. Cr2+ e Zn2+ têm uma seta para a direita, porque o livro só dá um limite inferior. Tocar num íon abre um cartão colado a ele, com k, o tempo de meia-vida e a configuração; as setas esquerda e direita andam entre os íons na ordem da régua, Home e End vão aos extremos e Enter abre o cartão."
+  />
+  <Legenda>
+    Toque nos íons: a fronteira de 1 min separa <Termo id="labil-inerte">lábil</Termo> de inerte, e a forma do marcador mostra a classe da grade dⁿ. Compare Cr³⁺ com V²⁺ e V³⁺. Mais sobre o campo cristalino: <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem a escala e o que a fronteira significa">
+    **Os dados.** A régua é a Tabela 12.1 *(Miessler, 5ª ed., p. 432; dados de R. B. Jordan, Oxford, 2007, p. 84)*, constantes de troca de água a 298 K. O livro destaca que Cr³⁺ e Cr²⁺ diferem em mais de 13 ordens de grandeza, e que o V³⁺ troca água cerca de 6 vezes mais rápido que o V²⁺, ao contrário do que o argumento eletrostático (íon menor e mais carregado = mais lento) preveria *(p. 432)*. Para Cr²⁺ e Zn²⁺ o livro dá só um limite inferior (> 10⁸ e > 10⁷ s⁻¹), por isso são setas, nunca pontos. A tabela supõe octaedro regular mesmo onde há distorção de Jahn–Teller (Cr²⁺ e Cu²⁺).
+
+    **A fronteira é conversão nossa.** O critério de Taube diz que lábil é o complexo com meia-vida de reação de 1 min ou menos *(p. 432)*. Para uma troca de primeira ordem, t½ = ln 2 / k, e a fronteira cai em k = ln 2 / 60 s ≈ 0,0116 s⁻¹ (log k ≈ −1,94). Essa conversão para k é derivada aqui; o livro dá só o t½. Lábil e inerte são termos de **cinética**; estável e instável são de termodinâmica, e um complexo pode ser instável e inerte (ver o <a href={caminho('/inorganica/equilibrio-em-complexos')}>módulo 12</a>).
+
+    **A grade por configuração dⁿ.** Pelo livro, os octaédricos inertes têm EECL alta: d³ e d⁴ a d⁶ de spin baixo, sem elétrons em e<sub>g</sub> e com ao menos um em cada t<sub>2g</sub>; d⁸ de campo forte forma quadrado-planares inertes. Rápidos: d¹, d², d⁴ a d⁶ de spin alto, d⁷, d⁹ e d¹⁰; d⁸ de campo fraco fica em velocidade moderada *(p. 432–433)*. A <Termo id="eecc">EECL</Termo> está no módulo 10.
+
+    **Quando as duas classificações discordam.** O V²⁺ é d³, e a grade o põe entre os lentos. Pela régua, porém, k = 87 s⁻¹ (t½ ≈ 8 ms): é lábil pelo critério de 1 min. A grade fala da tendência da configuração, e a fronteira de 1 min é uma convenção; nenhuma das duas é "a resposta certa" para todo íon. Compare com o Cr³⁺ (também d³): k = 2,4 × 10⁻⁶ s⁻¹ e t½ de cerca de 3 dias, de fato inerte. O Ni²⁺ (d⁸ de campo fraco) tem k = 3,2 × 10⁴ s⁻¹, lábil pela fronteira, embora a grade o chame de moderado.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="vias" titulo="Sai primeiro, entra primeiro ou os dois juntos?">
+  <PerfilAD
+    client:visible
+    descricao="Perfil de energia da reação ML5X + Y dando ML5Y + X, um esquema qualitativo com energias sem escala. Quatro botões escolhem a via: D (dissociativa), Id, Ia e A (associativa). Em D e A há um intermediário entre dois estados de transição, com número de coordenação 5 em D e 7 em A; em Id e Ia há um só estado de transição. Abaixo do gráfico aparece a lei de velocidade da via escolhida. Os pontos do perfil (reagentes, estados de transição, intermediário e produtos) são tocáveis e abrem um cartão colado a eles; pelo teclado, as setas esquerda e direita andam entre os pontos e Enter abre o cartão."
+  />
+  <Legenda>
+    Escolha D, Id, Ia ou A e compare o número de coordenação do intermediário e a lei de velocidade. As energias são um esquema, sem escala. Toque nos pontos do perfil.
+  </Legenda>
+  <EntendaMelhor titulo="Como as vias se distinguem e o que é esquema nesta figura">
+    **Os três mecanismos.** No <Termo id="mecanismo-dissociativo">dissociativo (D)</Termo>, o ligante X sai antes da entrada de Y e forma-se um intermediário de número de coordenação menor, ML₅. No <Termo id="mecanismo-associativo">associativo (A)</Termo>, Y entra antes da saída de X e o intermediário tem número de coordenação maior, ML₅XY. No <Termo id="mecanismo-de-troca">de troca (I)</Termo>, não há intermediário detectável: entrada e saída acontecem juntas, num só estado de transição. Id e Ia dizem o que pesa mais nesse estado: a ligação M–X que se rompe (Id) ou a M–Y que se forma (Ia) *(Miessler, 5ª ed., p. 433–435, Tab. 12.2 e seções 12.3.1 a 12.3.3)*.
+
+    **Leis de velocidade (do livro).** Em D, com aproximação do estado estacionário para ML₅: velocidade = k₂k₁[ML₅X][Y] / (k₋₁[X] + k₂[Y]). Se k₋₁[X] ≫ k₂[Y], a velocidade cai com [X] (efeito inverso de X). Se [Y] é alto, vira k₁[ML₅X], sem depender de Y: saturação *(p. 434)*. Em I irreversível, a velocidade é k₁[ML₅X][Y], de segunda ordem, sem saturação *(p. 435)*. Em A, k₁k₂[ML₅X][Y] / (k₋₁ + k₂), também de segunda ordem *(p. 435–436)*.
+
+    **O que a figura não diz.** O livro afirma que os perfis D e A se parecem e que é difícil distingui-los *(p. 433, Fig. 12.3)*; por isso as duas curvas têm as mesmas alturas aqui, e a diferença está no número de coordenação do intermediário e na lei. Para A e I irreversível, a lei é a mesma de segunda ordem, e só detectar o ML₅XY separa os dois *(p. 435–436)*. As alturas são de um esquema, nunca valores medidos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="eigen-wilkins" titulo="Quando o ligante espera na porta antes de entrar">
+  <EigenWilkins
+    client:visible
+    descricao="Gráfico da constante de velocidade observada k_obs em função de K1 vezes a concentração do ligante X, um eixo adimensional, para o modelo de pré-equilíbrio de par iônico e troca. A curva sobe linear para K1[X] pequeno e achata num patamar k2 para K1[X] grande. Botões escolhem o ânion destacado (NO2-, Cl- ou SCN-, cada um com seu k2 do Problema 12.7 do livro e um estilo de traço diferente), e o botão Retas-limite mostra a reta de segunda ordem e o patamar. Uma linha tracejada marca a velocidade de troca do DMSO, acima de todos os patamares. Um controle deslizante move K1[X] de 0 a 20, com as setas do teclado, e a tela diz o regime: segunda ordem, transição ou saturação. A tela avisa: modelo derivado, não são medidas."
+  />
+  <Legenda>
+    Mova K₁[X⁻] e veja a curva passar de reta (2ª ordem) a patamar (saturação). Os patamares diferem entre os ânions (cerca de 12 vezes) e ficam abaixo da troca de DMSO; o que isso diz do mecanismo é a pergunta do Problema 12.7. Modelo derivado, não medida.
+  </Legenda>
+  <EntendaMelhor titulo="O pré-equilíbrio, a forma derivada e o que o eixo assume">
+    **A ideia.** O íon X⁻ primeiro forma um <Termo id="complexo-de-pre-associacao">complexo de pré-associação</Termo> (par iônico) com o complexo, ML₅S·X (notação nossa; o livro escreve ML₅X·Y), em equilíbrio rápido (constante K₁); só depois a troca de fato acontece, com constante k₂. O Miessler descreve esse pré-equilíbrio na seção 12.3.4 *(5ª ed., p. 436)*. Em [X⁻] baixa, a velocidade cresce com [X⁻] (segunda ordem); em [X⁻] alta, todo o complexo já está em par iônico e a velocidade satura em k₂, parecido com o mecanismo D *(p. 436)*. O nome "Eigen–Wilkins" não está no Miessler: vem do Housecroft *(Housecroft e Sharpe, 2ª ed., p. 772–773)*.
+
+    **A forma derivada.** A curva é k_obs = k₂K₁[X⁻] / (1 + K₁[X⁻]): a lei do livro dividida por [M]₀. O Miessler não a escreve assim; a mesma expressão aparece no Housecroft, na p. 773 (forma com [M] total). Por isso a tela diz "modelo derivado, não são medidas".
+
+    **O que vem do livro.** O Problema 12.7 trata de [Co(en)₂(NO₂)(DMSO)]²⁺ + X⁻ → [Co(en)₂(NO₂)X]⁺ + DMSO, com troca de DMSO de 30 × 10⁻⁵ s⁻¹. Os limites de k a [X⁻] alto são 12,0 × 10⁻⁵ s⁻¹ para NO₂⁻, 5,0 × 10⁻⁵ s⁻¹ para Cl⁻ e cerca de 1 × 10⁻⁵ s⁻¹ para SCN⁻ (este último estimado) *(p. 463)*. O livro **não dá K₁**, então o eixo x é o produto adimensional K₁[X⁻], e nenhum ponto intermediário foi inventado: a curva entre o começo e o patamar é só a forma do modelo.
+
+    **A pergunta do exercício.** O Problema 12.7 pergunta se esses dados são evidência de um mecanismo Id *(p. 463)*. O livro não dá a resposta. A figura só mostra os números: os patamares de k₂ diferem de ânion para ânion (cerca de 12 vezes do menor ao maior) e todos ficam abaixo da troca de DMSO. Num D puro, o patamar seria o mesmo para qualquer X⁻, o que não é o caso; pense nisso como pergunta aberta, não como conclusão do livro. Atenção: a saturação sozinha não separa D de Eigen–Wilkins; o efeito inverso de [X] é a pista do D *(p. 434)*.
+
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="taube" titulo="O cloreto viaja de um metal para o outro">
+  <EsferaInternaExterna
+    client:visible
+    descricao="Esquema da transferência de elétrons entre dois complexos em duas abas. Na aba Esfera interna (Taube), o aluno avança por botões Anterior e Próximo por quatro quadros: [Co(NH3)5Cl]2+ e [Cr(H2O)6]2+ separados; a substituição que liga os dois por uma ponte de cloreto; o elétron passando pela ponte, com os estados de oxidação escritos (Co(III) vira Co(II) e Cr(II) vira Cr(III)); e a separação, com o cloreto indo para o cromo. Na aba Esfera externa, as duas esferas de coordenação ficam intactas, sem ponte, e o elétron passa por tunelamento. Os estados de oxidação vêm escritos, não só em cor, e o cloreto tem forma própria. Tudo opera por botões."
+  />
+  <Legenda>
+    Avance pelas três etapas de Taube e siga o cloreto: ele liga os dois metais e vai para o cromo. Compare com a esfera externa, em que nenhum ligante muda de lugar.
+  </Legenda>
+  <EntendaMelhor titulo="As três etapas, a evidência e a esfera externa">
+    **As etapas** *(Miessler, 5ª ed., p. 455, seção 12.8.1)*. (1) Substituição, que liga oxidante e redutor por uma <Termo id="ligante-em-ponte">ponte</Termo>: [Co(NH₃)₅Cl]²⁺ + [Cr(H₂O)₆]²⁺ → [(NH₃)₅Co(μ-Cl)Cr(H₂O)₅]⁴⁺ + H₂O. (2) Transferência do elétron pela ponte, de Cr(II) para Co(III). (3) Separação: o Cl⁻ acompanha o Cr(III), que fica como [CrCl(H₂O)₅]²⁺. O Co(II) formado é lábil e acaba como [Co(H₂O)₆]²⁺ *(p. 455)*. O que torna o experimento convincente é a diferença de labilidade: o Cr(II) é lábil e deixa a ponte se formar, e o Cr(III) é inerte, de modo que o cloreto fica preso a ele *(Housecroft e Sharpe, 2ª ed., p. 777; o Miessler diz que o Cr(III) é inerte e que se presume que o Cr²⁺ reaja por esfera interna, p. 455)*.
+
+    **A evidência.** O cromo(III) isolado aparece só como [CrCl(H₂O)₅]²⁺ *(p. 455)*. O traçador de cloreto mostra que o Cl⁻ do Cr(III) vem do [Co(NH₃)₅Cl]²⁺, mesmo com excesso de Cl⁻ livre na solução *(Housecroft e Sharpe, p. 777)*. O experimento com ⁵¹Cr do Miessler (p. 455) é outro: a troca entre Cr(II) e [Cr(H₂O)₅Cl]²⁺. O Housecroft também trata o experimento como a demonstração clássica de Taube, de 1953 *(Housecroft e Sharpe, 2ª ed., p. 777)*.
+
+    **Esfera interna × externa.** Na <Termo id="esfera-interna">esfera interna</Termo>, há um ligante em ponte e a substituição vem antes do salto do elétron. Na <Termo id="esfera-externa">esfera externa</Termo>, as esferas de coordenação ficam inalteradas e o elétron passa por tunelamento; os exemplos do livro são [Ru(NH₃)₆]²⁺ (inerte, não faz ponte) e [Co(NH₃)₆]³⁺ e [Co(en)₃]³⁺ (sem pares livres acessíveis); ligantes com orbitais utilizáveis formam boas vias de tunelamento *(Miessler, p. 454–455)*. Os números da Tab. 12.14 (p. 454) não entram aqui, por não terem sido conferidos.
+
+    **Marcus (só Housecroft).** O Miessler não trata da teoria de Marcus. No Housecroft, para esfera externa, k₁₂ depende de k₁₁ e k₂₂ (as trocas de cada par consigo mesmo) e da constante de equilíbrio K₁₂; na forma aproximada, log k₁₂ ≈ 0,5 log k₁₁ + 0,5 log k₂₂ + 0,5 log K₁₂ *(Housecroft e Sharpe, 2ª ed., p. 780–781, Eq. 25.58 a 25.60)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Por que os estados "estável" e "lábil" são eixos diferentes, e o quelato que solta devagar: <a href={caminho('/inorganica/equilibrio-em-complexos')}>módulo 12</a>.
+- A EECL e o Jahn–Teller por trás da grade lábil e inerte: <a href={caminho('/inorganica/campo-cristalino-e-campo-ligante')}>módulo 10</a>.
+- O cis-[PtCl₂(NH₃)₂] como fármaco: <a href={caminho('/inorganica/bioinorganica')}>módulo 16</a>.
+- Fotoquímica de complexos (bandas d–d e de transferência de carga): *[PENDENTE_FONTE]*, sem seção própria nos livros já lidos.
+- A teoria de Marcus completa (Eq. 25.58 a 25.60) e a tabela de constantes: Housecroft e Sharpe, p. 780–781, e Jordan, *Reaction Mechanisms of Inorganic and Organometallic Systems*, 3ª ed., Oxford, 2007 (citado pelo Miessler, não consultado).
+
+## Pratique
+
+Questões novas; os números vêm dos dados do módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="mecanismos-de-reacao-01" numero={1} />
+<Questao id="mecanismos-de-reacao-02" numero={2} />
+<Questao id="mecanismos-de-reacao-03" numero={3} />
+<Questao id="mecanismos-de-reacao-04" numero={4} />
+<Questao id="mecanismos-de-reacao-05" numero={5} />
+
+## Referências
+
+- G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 12, p. 429–463 (Tab. 12.1, p. 432; grade dⁿ, p. 433; vias, p. 433–436; quadrado plano e efeito trans, p. 448–453; Taube, p. 454–455; Problema 12.7, p. 463); cap. 1, p. 8.
+- C. E. Housecroft, A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: p. 772–773 (Eigen–Wilkins), p. 776 (torções), p. 777 (Taube) e p. 780–781 (Marcus).
+- R. B. Jordan, *Reaction Mechanisms of Inorganic and Organometallic Systems*, 3ª ed., Oxford, 2007, p. 84 (origem dos dados da Tab. 12.1, citada pelo Miessler).

@@ -1,0 +1,51 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Para obter cada isômero de $\\ce{[PtCl2(NH3)2]}$, a ordem de adição importa. Associe cada reação ao produto que o efeito trans prevê (série: $\\ce{Cl-} > \\ce{NH3}$).",
+  "itens": [
+    {
+      "id": "a",
+      "texto": "\\ce{[PtCl4]^2-} + \\ce{NH3}, depois outra \\ce{NH3}"
+    },
+    {
+      "id": "b",
+      "texto": "\\ce{[Pt(NH3)4]^2+} + \\ce{Cl-}, depois outro \\ce{Cl-}"
+    },
+    {
+      "id": "c",
+      "texto": "\\ce{[PtCl3(NH3)]-} + \\ce{NH3}"
+    },
+    {
+      "id": "d",
+      "texto": "\\ce{[PtCl(NH3)3]+} + \\ce{Cl-}"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "cis",
+      "texto": "cis-\\ce{[PtCl2(NH3)2]}"
+    },
+    {
+      "id": "trans",
+      "texto": "trans-\\ce{[PtCl2(NH3)2]}"
+    }
+  ],
+  "resposta": {
+    "a": "cis",
+    "b": "trans",
+    "c": "cis",
+    "d": "trans"
+  },
+  "dicas": [
+    "Em Pt(II) quadrado plano, quem sai na segunda substituição é o ligante que está trans ao ligante de MAIOR efeito trans.",
+    "Na série, $\\ce{Cl-} > \\ce{NH3}$. Em $\\ce{[PtCl3(NH3)]-}$, qual ligante está trans à $\\ce{NH3}$ e qual está trans a um $\\ce{Cl-}$? O que está trans a um $\\ce{Cl-}$ sai.",
+    "Desenhe o quadrado: depois da troca, onde fica o novo ligante em relação ao já presente (lado a lado = cis; oposto = trans)?"
+  ],
+  "resolucao": "Em $\\ce{[PtCl4]^2-}$ os quatro $\\ce{Cl-}$ são equivalentes, então a 1ª $\\ce{NH3}$ entra em qualquer posição. Na 2ª etapa, em $\\ce{[PtCl3(NH3)]-}$, os $\\ce{Cl-}$ trans a outro $\\ce{Cl-}$ saem (o $\\ce{Cl-}$ trans à $\\ce{NH3}$ fica, porque a $\\ce{NH3}$ tem efeito trans menor): a nova $\\ce{NH3}$ entra ao lado da primeira, e o produto é cis (a e c). Em $\\ce{[Pt(NH3)4]^2+}$ a 1ª troca é livre; na 2ª, sai a $\\ce{NH3}$ trans ao $\\ce{Cl-}$, e os dois $\\ce{Cl-}$ ficam opostos: trans (b e d). Conferido com a função de síntese do módulo (src/lib/mecanismos.ts).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 451–452 (efeito trans, série de Chernyaev e Fig. 12.13 a e b)",
+    "dados": "série e sínteses de src/data/mecanismos.json (sinteses_de_platina, serie_efeito_trans); produtos conferidos com sintese() de src/lib/mecanismos.ts"
+  },
+  "modulo": "mecanismos-de-reacao",
+  "revisao": "ia"
+}
