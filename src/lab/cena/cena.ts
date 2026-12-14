@@ -3,16 +3,15 @@
 // Só desenha e anima; quem decide a química é o motor
 // (src/lab/motor/bancada.svelte.ts). A tela (Bancada3D.svelte) liga
 // os dois: lê o estado do motor e chama os "set..." daqui.
+// Parte genérica (sala, câmera, toque, rótulos): ./fabrica.ts.
 // Unidade: cm. Tampo da bancada em y = 0.
 // ============================================================
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { caixaArred, easeIO, fosco, texAzulejos, texPiso } from './base';
+import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { easeIO } from './base';
+import { criarFabricaDeCena, V } from './fabrica';
 import { espectrofotometro, type DadosCarcaca } from './espectrofotometro';
 import { balaoVolumetrico, bequer, cubeta, estante, type Recipiente } from './vidraria';
-
 export interface DadosCena {
   carcaca: DadosCarcaca;
   bequer: { diametro_mm: number; altura_max_mm: number; parede_min_mm: number };
@@ -25,103 +24,15 @@ export type Alvo = string; // 'aparelho' | 'lambda' | 'zero' | 'cem' | 'mostrado
 const MAX_PADROES = 7;
 
 export function criarCena(container: HTMLElement, d: DadosCena) {
-  // ---------------- renderizadores ----------------
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  const leve = container.clientWidth < 700; // celular: sem sombras e menos pixels
-  renderer.shadowMap.enabled = !leve;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, leve ? 1.25 : 2));
-  renderer.domElement.setAttribute('aria-hidden', 'true');
-  container.appendChild(renderer.domElement);
-  const rotulos = new CSS2DRenderer();
-  rotulos.domElement.className = 'camada-rotulos';
-  container.appendChild(rotulos.domElement);
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#dfe4ea');
-  scene.fog = new THREE.Fog('#dfe4ea', 260, 520);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-
-  const camera = new THREE.PerspectiveCamera(leve ? 55 : 40, 1, 0.5, 1200);
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.minDistance = 4;
-  controls.maxDistance = 190;
-  controls.maxPolarAngle = Math.PI * 0.49;
-  controls.screenSpacePanning = true;
-
-  // luzes
-  scene.add(new THREE.HemisphereLight('#f4f7fb', '#5a5f68', 0.55));
-  const sol = new THREE.DirectionalLight('#ffffff', 2.1);
-  sol.position.set(50, 140, 80);
-  sol.castShadow = !leve;
-  sol.shadow.mapSize.set(2048, 2048);
-  Object.assign(sol.shadow.camera, { left: -95, right: 95, top: 70, bottom: -60, near: 10, far: 400 });
-  sol.shadow.bias = -0.0004;
-  sol.shadow.normalBias = 0.02;
-  scene.add(sol);
-  const preench = new THREE.DirectionalLight('#dce8ff', 0.5);
-  preench.position.set(-80, 60, 40);
-  scene.add(preench);
-
-  const pickaveis: THREE.Object3D[] = [];
-  const objetos: Record<string, THREE.Object3D> = {};
-  const marcar = (obj: THREE.Object3D, nome: string) => {
-    obj.userData.alvo = nome;
-    objetos[nome] = obj;
-    pickaveis.push(obj);
-    return obj;
-  };
-  const sombra = (o: THREE.Object3D) => {
-    o.traverse((m) => {
-      const mesh = m as THREE.Mesh;
-      if (mesh.isMesh && !(mesh.material as THREE.Material).transparent) {
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-      }
-    });
-    return o;
-  };
-
-  // ---------------- sala e bancada ----------------
-  const piso = new THREE.Mesh(new THREE.PlaneGeometry(600, 400), new THREE.MeshStandardMaterial({ map: texPiso(), roughness: 0.8 }));
-  (piso.material as THREE.MeshStandardMaterial).map!.repeat.set(10, 7);
-  piso.rotation.x = -Math.PI / 2;
-  piso.position.y = -90;
-  piso.receiveShadow = true;
-  scene.add(piso);
-  const azulejo = texAzulejos();
-  azulejo.repeat.set(10, 150 / 40);
-  const parede = new THREE.Mesh(new THREE.PlaneGeometry(400, 150), new THREE.MeshStandardMaterial({ map: azulejo, roughness: 0.35 }));
-  parede.position.set(0, -15, -40);
-  parede.receiveShadow = true;
-  scene.add(parede);
-  const paredeSup = new THREE.Mesh(new THREE.PlaneGeometry(400, 160), fosco('#e8ebef', 0.9));
-  paredeSup.position.set(0, 140, -40);
-  scene.add(paredeSup);
-  const tampo = new THREE.Mesh(caixaArred(156, 3.2, 64, 0.6, 0.4), fosco('#2b3038', 0.42));
-  tampo.position.set(0, -3.2, -7);
-  scene.add(sombra(tampo));
-  const corpo = new THREE.Mesh(new THREE.BoxGeometry(150, 80, 56), fosco('#cfd5dc', 0.7));
-  corpo.position.set(0, -45, -10);
-  scene.add(sombra(corpo));
-  for (let i = 0; i < 4; i++) {
-    const porta = new THREE.Mesh(caixaArred(35.5, 72, 1.2, 0.5, 0.3), fosco('#dfe4ea', 0.55));
-    porta.rotation.x = Math.PI / 2;
-    porta.position.set(-55.5 + i * 37, -8, 18.3);
-    scene.add(porta);
-  }
+  const f = criarFabricaDeCena(container);
+  const { scene, rotulo, marcar, sombra, tween } = f;
 
   // ---------------- espectrofotômetro ----------------
   const ap = espectrofotometro(d.carcaca);
   ap.grupo.position.set(0, 0, -14);
-  scene.add(ap.grupo);
-  for (const [nome, o] of Object.entries(ap.alvos)) marcar(o, nome === 'janela' ? 'lambda' : nome);
+  const alvosAp: Record<string, THREE.Object3D> = {};
+  for (const [nome, o] of Object.entries(ap.alvos)) alvosAp[nome === 'janela' ? 'lambda' : nome] = o;
+  f.adicionarPeca({ grupo: ap.grupo, alvos: alvosAp, atualizar: ap.atualizar });
 
   // ---------------- vidraria em escala ----------------
   // estante com os balões dos padrões (à esquerda)
@@ -197,174 +108,43 @@ export function criarCena(container: HTMLElement, d: DadosCena) {
     return o;
   });
 
-  function rotulo(pai: THREE.Object3D, pos: THREE.Vector3, classe: string) {
-    const el = document.createElement('div');
-    el.className = 'rotulo-vivo ' + classe;
-    const o = new CSS2DObject(el);
-    o.position.copy(pos);
-    o.center.set(0.5, 1);
-    pai.add(o);
-    return el;
-  }
-
-  // ---------------- marcador "a etapa é aqui" ----------------
-  const marcador = new THREE.Group();
-  const seta = new THREE.Mesh(new THREE.ConeGeometry(1.3, 2.8, 20).rotateX(Math.PI), new THREE.MeshBasicMaterial({ color: '#7daaf5', transparent: true, opacity: 0.95, depthTest: false }));
-  const anel = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#1f5fd1', transparent: true, opacity: 0.7, depthTest: false, side: THREE.DoubleSide }));
-  seta.renderOrder = 20;
-  anel.renderOrder = 20;
-  marcador.add(seta, anel);
-  marcador.visible = false;
-  scene.add(marcador);
-  const mk = { topo: 0, base: 0, raio: 2 };
-  function destacar(nome: Alvo | null) {
-    const o = nome ? objetos[nome] : null;
-    marcador.visible = !!o && o.visible;
-    if (!o) return;
-    const box = new THREE.Box3().setFromObject(o);
-    const c = box.getCenter(new THREE.Vector3());
-    const s = box.getSize(new THREE.Vector3());
-    mk.topo = box.max.y;
-    mk.base = box.min.y + 0.06;
-    mk.raio = Math.max(2, Math.max(s.x, s.z) * 0.62);
-    if (['lambda', 'zero', 'cem', 'compartimento', 'mostrador'].includes(nome!)) mk.raio = 3;
-    marcador.position.set(c.x, 0, c.z);
-  }
+  f.raioFixo.add('lambda').add('zero').add('cem').add('compartimento').add('mostrador');
 
   // ---------------- câmera ----------------
-  type Visao = { pos: THREE.Vector3; alvo: THREE.Vector3 };
-  const V = (p: [number, number, number], a: [number, number, number]): Visao => ({ pos: new THREE.Vector3(...p), alvo: new THREE.Vector3(...a) });
-  const VISOES: Record<string, () => Visao> = {
-    geral: () => (container.clientWidth < 700 ? V([-4, 64, 70], [-6, 6, -6]) : V([-6, 62, 112], [-16, 8, -6])),
-    aparelho: () => V([16, 44, 44], [0, 14, -14]),
-    dentro: () => V([-2, 78, 4], [-1, 17, -19]), // de cima: o painel inclinado não tampa as peças
-    painel: () => (container.clientWidth < 700 ? V([0, 36, 52], [0, 12, -4]) : V([2, 26, 30], [0, 14, -2])),
-    compartimento: () => V([-4, 38, 6], [-10, 21, -16]),
-    lambda: () => V([20, 36, 8], [13, 21, -16]),
-    estante: () => V([-44, 26, 44], [-50, 6, 8]),
-    bancadaDireita: () => V([34, 22, 40], [32, 4, 10]),
-  };
-  const anims: { t: number; dur: number; update: (k: number) => void; done?: () => void }[] = [];
-  function tween(dur: number, update: (k: number) => void) {
-    return new Promise<void>((res) => anims.push({ t: 0, dur, update, done: res }));
-  }
-  function irPara(v: Visao, dur = 0.8) {
-    const p0 = camera.position.clone();
-    const t0 = controls.target.clone();
-    return tween(dur, (k) => {
-      const kk = easeIO(k);
-      camera.position.lerpVectors(p0, v.pos, kk);
-      controls.target.lerpVectors(t0, v.alvo, kk);
-    });
-  }
-  function focar(nome: string, dur = 0.8) {
-    if (nome === 'cubeta') {
-      const c = cub.grupo.position.clone().add(new THREE.Vector3(0, 2.4, 0));
-      return irPara({ pos: c.clone().add(new THREE.Vector3(1.5, 2.2, 10)), alvo: c.clone().add(new THREE.Vector3(2.2, 0, 0)) }, dur); // de frente: o feixe cruza a tela
-    }
-    return irPara((VISOES[nome] ?? VISOES.geral)(), dur);
-  }
-  const v0 = VISOES.geral();
-  camera.position.copy(v0.pos);
-  controls.target.copy(v0.alvo);
+  const mobile = () => container.clientWidth < 700;
+  f.registrarVisao('geral', () => (mobile() ? V([-4, 64, 70], [-6, 6, -6]) : V([-6, 62, 112], [-16, 8, -6])));
+  f.registrarVisao('aparelho', () => V([16, 44, 44], [0, 14, -14]));
+  f.registrarVisao('dentro', () => V([-2, 78, 4], [-1, 17, -19])); // de cima: o painel inclinado não tampa as peças
+  f.registrarVisao('painel', () => (mobile() ? V([0, 36, 52], [0, 12, -4]) : V([2, 26, 30], [0, 14, -2])));
+  f.registrarVisao('compartimento', () => V([-4, 38, 6], [-10, 21, -16]));
+  f.registrarVisao('lambda', () => V([20, 36, 8], [13, 21, -16]));
+  f.registrarVisao('estante', () => V([-44, 26, 44], [-50, 6, 8]));
+  f.registrarVisao('bancadaDireita', () => V([34, 22, 40], [32, 4, 10]));
+  f.registrarVisao('cubeta', () => {
+    const c = cub.grupo.position.clone().add(new THREE.Vector3(0, 2.4, 0));
+    return { pos: c.clone().add(new THREE.Vector3(1.5, 2.2, 10)), alvo: c.clone().add(new THREE.Vector3(2.2, 0, 0)) }; // de frente: o feixe cruza a tela
+  });
+  f.iniciarCamera();
 
-  // ---------------- toque, clique e arraste do λ ----------------
-  const ray = new THREE.Raycaster();
-  const ptr = new THREE.Vector2();
-  let aoTocar: (a: Alvo) => void = () => {};
+  // ---------------- arraste do λ (gesto do botão, não da câmera) ----------------
   let aoArrastarLambda: (passos: number) => void = () => {};
-  function acharAlvo(ev: PointerEvent): Alvo | null {
-    const r = renderer.domElement.getBoundingClientRect();
-    ptr.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
-    ray.setFromCamera(ptr, camera);
-    for (const h of ray.intersectObjects(pickaveis, true)) {
-      let o: THREE.Object3D | null = h.object;
-      while (o && !o.userData.alvo) o = o.parent;
-      if (o && o.visible) return o.userData.alvo as Alvo;
-    }
-    return null;
-  }
-  let inicio: { x: number; y: number; lambda: boolean; ultimo: number } | null = null;
-  const el = renderer.domElement;
-  el.addEventListener('pointerdown', (e) => {
-    const a = acharAlvo(e);
-    inicio = { x: e.clientX, y: e.clientY, lambda: a === 'lambda', ultimo: 0 };
-    if (a === 'lambda') {
-      controls.enabled = false; // girar o botão, não a câmera
-      el.setPointerCapture(e.pointerId);
-    }
-  });
-  el.addEventListener('pointermove', (e) => {
-    if (inicio?.lambda) {
-      const passos = Math.round((e.clientX - inicio.x) / 14); // 14 px ≈ 5 nm
-      if (passos !== inicio.ultimo) {
-        aoArrastarLambda(passos - inicio.ultimo);
-        inicio.ultimo = passos;
+  let arr = { x: 0, ultimo: 0 };
+  f.definirGancho({
+    down(alvo, e) {
+      arr = { x: e.clientX, ultimo: 0 };
+      return alvo === 'lambda';
+    },
+    move(e) {
+      const passos = Math.round((e.clientX - arr.x) / 14); // 14 px ≈ 5 nm
+      if (passos !== arr.ultimo) {
+        aoArrastarLambda(passos - arr.ultimo);
+        arr.ultimo = passos;
       }
-      return;
-    }
-    if (!e.buttons) el.style.cursor = acharAlvo(e) ? 'pointer' : 'grab';
+    },
+    up(_e, dist) {
+      if (dist >= 6) f.emitirToque('lambda');
+    },
   });
-  el.addEventListener('pointerup', (e) => {
-    if (!inicio) return;
-    const dist = Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y);
-    const eraLambda = inicio.lambda;
-    inicio = null;
-    controls.enabled = true;
-    if (dist < 6) {
-      const a = acharAlvo(e);
-      if (a) aoTocar(a);
-    } else if (eraLambda) aoTocar('lambda');
-  });
-
-  // ---------------- tamanho, laço de desenho e pausa fora da tela ----------------
-  function redimensionar() {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-    renderer.setSize(w, h);
-    rotulos.setSize(w, h);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  const ro = new ResizeObserver(redimensionar);
-  ro.observe(container);
-  redimensionar();
-  let visivel = true;
-  const io = new IntersectionObserver(([en]) => (visivel = en.isIntersecting));
-  io.observe(container);
-  let antes = performance.now();
-  let tempo = 0;
-  let quadro = 0;
-  function laco() {
-    quadro = requestAnimationFrame(laco);
-    const agora = performance.now();
-    const dt = Math.min(0.05, (agora - antes) / 1000);
-    antes = agora;
-    if (!visivel || document.hidden) return;
-    tempo += dt;
-    for (let i = anims.length - 1; i >= 0; i--) {
-      const a = anims[i];
-      a.t += dt;
-      const k = Math.min(1, a.t / a.dur);
-      a.update(k);
-      if (k >= 1) {
-        anims.splice(i, 1);
-        a.done?.();
-      }
-    }
-    ap.atualizar(dt);
-    if (marcador.visible) {
-      seta.position.y = mk.topo + 3 + Math.sin(tempo * 4) * 0.8;
-      anel.position.y = mk.base;
-      const r = mk.raio * (1 + 0.12 * Math.sin(tempo * 4));
-      anel.scale.set(r, 1, r);
-      (anel.material as THREE.MeshBasicMaterial).opacity = 0.45 + 0.3 * Math.sin(tempo * 4);
-    }
-    controls.update();
-    renderer.render(scene, camera);
-    rotulos.render(scene, camera);
-  }
-  laco();
 
   // ---------------- estado vindo da tela ----------------
   let cubetaNoAparelho = false;
@@ -384,18 +164,19 @@ export function criarCena(container: HTMLElement, d: DadosCena) {
     else ap.setTampa(false);
   }
 
+
   return {
     aparelho: ap,
     pecas: ap.pecas.map(({ n, texto }) => ({ n, texto })),
     ancoraLupa,
     aoTocar(cb: (a: Alvo) => void) {
-      aoTocar = cb;
+      f.aoTocar(cb);
     },
     aoArrastarLambda(cb: (passos: number) => void) {
       aoArrastarLambda = cb;
     },
-    destacar,
-    focar,
+    destacar: (nome: Alvo | null) => f.destacar(nome),
+    focar: (nome: string, dur?: number) => f.focar(nome, dur),
     /** padrões preparados: concentração (texto já formatado) e cor calculada */
     setPadroes(lista: { texto: string; cor: string }[]) {
       baloes.forEach((b, k) => {
@@ -430,22 +211,7 @@ export function criarCena(container: HTMLElement, d: DadosCena) {
       objLupa.visible = on;
     },
     destruir() {
-      cancelAnimationFrame(quadro);
-      ro.disconnect();
-      io.disconnect();
-      controls.dispose();
-      scene.traverse((o) => {
-        const m = o as THREE.Mesh;
-        if (m.isMesh) {
-          m.geometry.dispose();
-          const mats = Array.isArray(m.material) ? m.material : [m.material];
-          mats.forEach((x) => x.dispose());
-        }
-      });
-      pmrem.dispose();
-      renderer.dispose();
-      renderer.domElement.remove();
-      rotulos.domElement.remove();
+      f.destruir();
     },
   };
 }
