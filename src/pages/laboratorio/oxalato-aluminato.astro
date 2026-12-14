@@ -1,0 +1,54 @@
+---
+// oxalato-aluminato.astro — Bancada 2 do laboratório virtual:
+// síntese do K3[Al(C2O4)3]·3H2O e análise por permanganometria.
+// As "lousas" (explicações curtas) ficam aqui; a bancada interativa é a
+// ilha BancadaOxalato (carrega ao aparecer na tela; o 3D só ao clicar).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaOxalato from '../../components/lab/bancada/BancadaOxalato.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import { E0MnO4 } from '../../lab/modelos/permanganometria';
+const e0 = E0MnO4().toFixed(2).replace('.', ',');
+---
+
+<BaseLayout titulo="K₃[Al(C₂O₄)₃]: síntese e permanganometria" descricao="Sintetize o trisoxalatoaluminato(III) de potássio na bancada 3D, padronize o KMnO₄ com oxalato de sódio, titule o oxalato do produto, meça a água de hidratação e proponha a fórmula a partir dos seus dados.">
+  <div class="container pagina">
+  <h1>K₃[Al(C₂O₄)₃]: síntese e permanganometria</h1>
+  <p class="texto">Dissolva alumínio em base, forme o complexo com ácido oxálico, cristalize, padronize o permanganato e use duas medidas (oxalato e água) para propor a fórmula do sal.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  <AvisoRevisao />
+
+  <div class="lousas">
+    <section class="cartao">
+      <h2>Lousa 1 · O complexo</h2>
+      <p>O alumínio é anfótero: em KOH vira [Al(OH)₄]⁻ e libera H₂. O ácido oxálico troca as hidroxilas por três oxalatos bidentados e forma o octaedro [Al(C₂O₄)₃]³⁻, com K⁺ de contraíon. Método de origem: Bailar e Jones, <em>Inorganic Syntheses</em>, vol. 1, 1939, p. 36 (quantidades ainda a conferir no artigo).</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 2 · Por que o rosa marca o fim</h2>
+      <p>Em meio ácido, 5 C₂O₄²⁻ + 2 MnO₄⁻ + 16 H⁺ → 10 CO₂ + 2 Mn²⁺ + 8 H₂O. O MnO₄⁻ é roxo e o Mn²⁺ é quase incolor: a primeira gota em excesso deixa o rosa persistente. O Mn²⁺ catalisa a reação, por isso a 1ª gota demora a descorar e se titula a ≈ 60 °C. Com E° ≈ {e0} V para MnO₄⁻/Mn²⁺ (CRC, via módulo de Redox), o par oxida o oxalato com folga.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 3 · Padronizar antes de analisar</h2>
+      <p>O KMnO₄ não é padrão primário: a concentração real se descobre titulando massas pesadas de oxalato de sódio (que é padrão primário). Várias massas dão uma reta V × m, e a inclinação dá c (Skoog, <em>Fundamentos de Química Analítica</em>, 8ª ed., caps. 19–20; página impressa a conferir).</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 4 · Fórmula a partir de dados</h2>
+      <p>A titulação dá a fração de oxalato; a estufa dá a fração de água. Uma fórmula só vale se prever as duas. O alumínio não é medido: a fórmula é uma hipótese que os dados sustentam ou derrubam. A estrutura do ânion (octaedro com três quelatos em hélice, Δ e Λ) está em Chohan e Pritchard, <em>Acta Cryst.</em> C59, m187, 2003.</p>
+    </section>
+  </div>
+
+  <section class="largura" aria-labelledby="t-bancada">
+    <h2 id="t-bancada">Bancada</h2>
+    <BancadaOxalato client:visible />
+  </section>
+
+  <p class="legenda">Valores em <code>src/data/lab/oxalato-aluminato-bancada.json</code>. As quantidades de síntese são <strong>provisórias</strong> e estão marcadas <code>[PENDENTE_FONTE]</code> até a conferência no artigo primário; as constantes da simulação (tempos, concentração "verdadeira" do KMnO₄) são escolhas didáticas do site. Estado de revisão: IA.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .lousas { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espaco-6) * 4)), 1fr)); width: 100%; }
+  .lousas h2 { font-size: var(--tamanho-h3); line-height: var(--linha-h3); margin: 0 0 var(--espaco-2); }
+  .largura { width: 100%; }
+</style>

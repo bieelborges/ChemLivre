@@ -115,6 +115,50 @@
     ],
     "revisao": "ia"
   },
+  "bancada3d": {
+    "_leia": "Parâmetros da bancada 3D (sala, frascos, tempos da simulação). Medidas das peças compartilhadas vêm de pecas-*.json; aqui ficam só as peças próprias desta bancada e as escolhas didáticas. Tudo 'revisao': 'ia'.",
+    "revisao": "ia",
+    "frascos": [
+      { "id": "Al", "nome": "Alumínio (raspas)", "formula": "Al", "forma": "sólido", "cor": "#aeb4bb", "pictogramas": [], "palavra": "Atenção", "ficha": "alumínio (raspas)", "nota": "pictogramas [PENDENTE_FONTE]: conferir na FISPQ do fornecedor" },
+      { "id": "KOH", "nome": "Hidróxido de potássio", "formula": "KOH", "forma": "sólido", "cor": "#f1eee6", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "ficha": "KOH", "nota": "pictogramas provisórios [PENDENTE_FONTE]: o link do PubChem é o que vale" },
+      { "id": "acido", "nome": "Ácido oxálico", "formula": "H2C2O4", "forma": "sólido", "cor": "#fbfbf8", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "ficha": "ácido oxálico", "nota": "pictogramas provisórios [PENDENTE_FONTE]" },
+      { "id": "oxalatoNa", "nome": "Oxalato de sódio (padrão primário)", "formula": "Na2C2O4", "forma": "sólido", "cor": "#fbfbf8", "pictogramas": ["GHS07"], "palavra": "Atenção", "ficha": "oxalato de sódio", "nota": "pictogramas provisórios [PENDENTE_FONTE]" },
+      { "id": "kmno4", "nome": "KMnO4 0,02 mol/L (solução)", "formula": "KMnO4", "forma": "líquido", "cor": "#8a1f8c", "pictogramas": ["GHS03", "GHS05", "GHS09"], "palavra": "Perigo", "ficha": "KMnO4", "nota": "pictogramas provisórios [PENDENTE_FONTE]" },
+      { "id": "h2so4", "nome": "H2SO4 2 mol/L", "formula": "H2SO4", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS05"], "palavra": "Perigo", "ficha": "H2SO4", "nota": "pictogramas provisórios [PENDENTE_FONTE]" }
+    ],
+    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.5, "fonte": "[PENDENTE_FONTE] ISO 3819 forma baixa; proporção aproximada de catálogo genérico", "aproximado": true },
+    "limites": {
+      "_leia": "Escolhas didáticas da simulação (não são dados da literatura).",
+      "T_ambiente_C": 25,
+      "T_fervura_C": 90,
+      "T_filtrar_quente_C": 70,
+      "T_acido_C": 50,
+      "T_etanol_max_C": 35,
+      "T_gelo_C": 10,
+      "T_titulacao_min_C": 55,
+      "estufa_min_C": 110,
+      "dissolver_min": 30,
+      "gelo_min": 45,
+      "tau_chapa_min": 2,
+      "tau_chapa_esfria_min": 14,
+      "tau_bequer_chapa_min": 3,
+      "tau_bequer_mesa_min": 15,
+      "tau_bequer_gelo_min": 6,
+      "tau_erlenmeyer_mesa_min": 600,
+      "tau_estufa_min": 8,
+      "tau_estufa_esfria_min": 20,
+      "ciclo_estufa_min": 30,
+      "volume_bureta_mL": 50,
+      "volume_pre_titulacao_mL": 38
+    },
+    "penalidades": {
+      "_leia": "Fatores multiplicativos do rendimento (escolhas didáticas, sem fonte).",
+      "filtrar_frio": 0.9,
+      "sem_etanol": 0.55,
+      "etanol_quente": 0.85,
+      "gelo_minimo": 0.6
+    }
+  },
   "equipamento": {
     "_leia": "Só nomes genéricos; as peças ficam em /equipamentos.",
     "itens": ["balança analítica", "chapa de aquecimento com agitação", "bureta de 50 mL", "erlenmeyer de 250 mL", "funil de Büchner", "estufa", "banho de gelo"],
