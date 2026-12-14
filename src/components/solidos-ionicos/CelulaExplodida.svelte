@@ -151,7 +151,7 @@
   // raio desenhado: proporcional ao raio iônico do livro, encolhido (esferas que se tocam esconderiam o interior)
   const raioMax = $derived(Math.max(1, ...est.ions.map((i) => i.raio_pm ?? 0)));
   const temRaios = $derived(est.ions.every((i) => typeof i.raio_pm === 'number'));
-  const raioDesenho = (r?: number) => (temRaios && r ? 17 * (r / raioMax) : 13);
+  const raioDesenho = (r?: number) => (temRaios && r ? 14 * (r / raioMax) : 11);
 
   interface Bolinha {
     chave: string;

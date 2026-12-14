@@ -11,7 +11,7 @@
   type Item = { id: string; html: string };
   type Detalhes =
     | { tipo: 'multipla'; alternativas: Alt[] }
-    | { tipo: 'arrastar'; itens: Item[]; alvos: Item[]; resposta: Record<string, string> }
+    | { tipo: 'arrastar'; itens: Item[]; alvos: Item[]; resposta: Record<string, string>; respostasEquivalentes?: Record<string, string>[] }
     | { tipo: 'slider'; min: number; max: number; passo: number; unidade: string; resposta: number; tolerancia: number }
     | { tipo: 'diagrama'; lacunas: { rotulo: string; opcoes: string[]; correta: string }[] };
 
@@ -25,6 +25,7 @@
 
   // ---------- estado comum ----------
   let resultado = $state<'certo' | 'errado' | null>(null);
+  let gabaritoUsado: Record<string, string> = $state({});
   let explicacao = $state(''); // HTML: por que errou (ou acertou)
   let dicasVistas = $state<string[]>([]);
   let verResolucao = $state(false);
@@ -77,7 +78,12 @@
       resultado = a.correta ? 'certo' : 'errado';
       explicacao = a.porque;
     } else if (detalhes.tipo === 'arrastar') {
-      const errados = detalhes.itens.filter((i) => associacao[i.id] !== detalhes.resposta[i.id]);
+      const gabaritos = [detalhes.resposta, ...(detalhes.respostasEquivalentes ?? [])];
+      const errosDe = (g: Record<string, string>) => detalhes.itens.filter((i) => associacao[i.id] !== g[i.id]);
+      // aceita qualquer gabarito válido; para destacar erros usa o mais próximo
+      const maisProximo = [...gabaritos].sort((x, y) => errosDe(x).length - errosDe(y).length)[0];
+      gabaritoUsado = maisProximo;
+      const errados = errosDe(maisProximo);
       resultado = errados.length === 0 ? 'certo' : 'errado';
       explicacao = errados.length === 0 ? '' : `${errados.length} associação(ões) ainda não estão certas. Reveja as destacadas.`;
     } else if (detalhes.tipo === 'slider') {
@@ -159,7 +165,7 @@
             <button
               type="button"
               class="ficha colocada"
-              class:errada={resultado === 'errado' && detalhes.resposta[i.id] !== a.id}
+              class:errada={resultado === 'errado' && gabaritoUsado[i.id] !== a.id}
               onclick={(e) => {
                 e.stopPropagation();
                 const { [i.id]: _, ...resto } = associacao;

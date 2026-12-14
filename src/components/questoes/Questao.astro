@@ -32,6 +32,7 @@ const detalhes =
           itens: d.itens.map((i) => ({ id: i.id, html: comFormulas(i.texto) })),
           alvos: d.alvos.map((a) => ({ id: a.id, html: comFormulas(a.texto) })),
           resposta: d.resposta,
+          respostasEquivalentes: d.respostasEquivalentes,
         }
       : d.tipo === 'slider'
         ? { tipo: d.tipo, min: d.min, max: d.max, passo: d.passo, unidade: d.unidade, resposta: d.resposta, tolerancia: d.tolerancia }

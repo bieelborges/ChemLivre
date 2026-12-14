@@ -80,6 +80,8 @@ const questoes = defineCollection({
       itens: z.array(z.object({ id: z.string(), texto: z.string() })).min(2),
       alvos: z.array(z.object({ id: z.string(), texto: z.string() })).min(2),
       resposta: z.record(z.string(), z.string()),
+      /** Outras associações também corretas (ex.: ordens equivalentes pela lei de Hess). */
+      respostasEquivalentes: z.array(z.record(z.string(), z.string())).optional(),
     }),
     z.object({
       tipo: z.literal('slider'),

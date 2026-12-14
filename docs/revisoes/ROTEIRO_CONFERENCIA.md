@@ -74,10 +74,10 @@
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ajustar levemente o ângulo da câmera/projeção (sair da diagonal isométrica pura) ou reduzir o raio das esferas no modo "rede" para que nenhum íon fique oculto ou sobreposto ] | Célula do NaCl: dois íons se sobrepõem no desenho isométrico. Aceitável? | — | âncora |
-| [ manter a figura e a explicação do par cátion-ânion (Schottky) vs. intersticial (Frenkel), adicionando Shriver & Atkins (ou West) como fonte bibliográfica de estado sólido ] | **Schottky e Frenkel:** o CRC só define "átomo ou íon que sai do lugar"; a figura mostra o par cátion–ânion (sem fonte). Trazer West/Shriver ou deixar? | CRC p. 5-1/5-2 | cena dos defeitos |
-| [ conferir os valores numéricos diretamente nas imagens das páginas do PDF (Miessler p. 223 e 225; CRC p. 5-1/5-2) para corrigir eventuais falhas de OCR ] | Conferir na imagem | Miessler p. 223 e 225; CRC p. 5-1/5-2 | `src/data/solidos-ionicos*.json` |
-| [ aceitar qualquer ordem termodinamicamente válida que feche o ciclo de Hess, exibindo a sequência clássica padrão apenas como exemplo comentado na resolução ] | Q2 (ordem do ciclo de Born–Haber): aceitar só uma ordem ou qualquer ordem válida? | — | `src/content/questoes/solidos-ionicos-02.json` |
+| ✅ [ ajustar levemente o ângulo da câmera/projeção (sair da diagonal isométrica pura) ou reduzir o raio das esferas no modo "rede" para que nenhum íon fique oculto ou sobreposto ] | Célula do NaCl: dois íons se sobrepõem no desenho isométrico. Aceitável? | — | âncora |
+| ✅ [ manter a figura e a explicação do par cátion-ânion (Schottky) vs. intersticial (Frenkel), adicionando Shriver & Atkins (ou West) como fonte bibliográfica de estado sólido ] | **Schottky e Frenkel:** o CRC só define "átomo ou íon que sai do lugar"; a figura mostra o par cátion–ânion (sem fonte). Trazer West/Shriver ou deixar? | CRC p. 5-1/5-2 | cena dos defeitos | **Aplicado:** esferas menores; falta só conferir visualmente.
+| [ conferir os valores numéricos diretamente nas imagens das páginas do PDF (Miessler p. 223 e 225; CRC p. 5-1/5-2) para corrigir eventuais falhas de OCR ] | Conferir na imagem | Miessler p. 223 e 225; CRC p. 5-1/5-2 | `src/data/solidos-ionicos*.json` | **Pendente:** exige olhar as imagens do PDF.
+| ✅ [ aceitar qualquer ordem termodinamicamente válida que feche o ciclo de Hess, exibindo a sequência clássica padrão apenas como exemplo comentado na resolução ] | Q2 (ordem do ciclo de Born–Haber): aceitar só uma ordem ou qualquer ordem válida? | — | `src/content/questoes/solidos-ionicos-02.json` | **Aplicado:** o motor aceita qualquer ordem válida (`respostasEquivalentes`).
 
 ## Módulo 7 — Redox (`redox`) · relatório: `docs/revisoes/redox-visual.md`
 

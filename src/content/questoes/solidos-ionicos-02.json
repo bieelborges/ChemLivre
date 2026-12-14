@@ -1,6 +1,6 @@
 {
   "tipo": "arrastar",
-  "enunciado": "O ciclo de Born–Haber monta a formação de \\ce{NaCl}(s) a partir dos elementos em etapas. Arraste cada etapa para a posição que ela ocupa na sequência, da primeira à última, na ordem usada na escada deste módulo (pela lei de Hess outras ordens também somam o mesmo total; esta é a convenção do desenho).",
+  "enunciado": "O ciclo de Born–Haber monta a formação de \\ce{NaCl}(s) a partir dos elementos em etapas. Arraste cada etapa para a posição que ela ocupa na sequência, da primeira à última, em qualquer ordem que feche o ciclo (pela lei de Hess, o total é o mesmo): a ionização só vem depois da sublimação, a afinidade depois da dissociação, e a rede por último.",
   "itens": [
     {
       "id": "rede",
@@ -57,12 +57,49 @@
     "Só com átomos isolados no gás faz sentido ionizar o Na e dar um elétron ao Cl.",
     "A rede cristalina só se forma quando já existem os dois íons gasosos."
   ],
-  "resolucao": "Ordem do ciclo (convenção da escada do módulo; qualquer ordem das etapas 1 a 4 daria a mesma soma pela lei de Hess): (1) sublimação do Na(s) a Na(g); (2) dissociação de ½ Cl₂ a Cl(g); (3) ionização Na(g) → Na⁺(g); (4) afinidade eletrônica Cl(g) → Cl⁻(g); (5) os íons gasosos se juntam e formam o NaCl(s), liberando a energia de rede. A soma das cinco etapas tem de ser igual à entalpia de formação do NaCl (−411,2 kJ/mol); como as quatro primeiras somam cerca de +376 kJ/mol, a rede libera cerca de −787 kJ/mol, de acordo com o valor do ciclo no CRC (790 kJ/mol em módulo). Erro comum: pôr a ionização antes da sublimação, esquecendo que o ciclo parte do metal sólido, ou achar que a afinidade eletrônica do Cl vem antes da dissociação do Cl₂ (a molécula tem de ser quebrada em átomos antes de receber o elétron).",
+  "resolucao": "Ordem de exemplo (a da escada do módulo; qualquer ordem válida é aceita: qualquer ordem das etapas 1 a 4 daria a mesma soma pela lei de Hess): (1) sublimação do Na(s) a Na(g); (2) dissociação de ½ Cl₂ a Cl(g); (3) ionização Na(g) → Na⁺(g); (4) afinidade eletrônica Cl(g) → Cl⁻(g); (5) os íons gasosos se juntam e formam o NaCl(s), liberando a energia de rede. A soma das cinco etapas tem de ser igual à entalpia de formação do NaCl (−411,2 kJ/mol); como as quatro primeiras somam cerca de +376 kJ/mol, a rede libera cerca de −787 kJ/mol, de acordo com o valor do ciclo no CRC (790 kJ/mol em módulo). Erro comum: pôr a ionização antes da sublimação, esquecendo que o ciclo parte do metal sólido, ou achar que a afinidade eletrônica do Cl vem antes da dissociação do Cl₂ (a molécula tem de ser quebrada em átomos antes de receber o elétron).",
   "fonte": {
     "tipo": "autoral",
     "referencia": "Miessler, Química Inorgânica, 5ª ed., 7.2, p. 223 (ciclo de Born–Haber); etapas do NaCl conforme CRC Handbook, Seção 5 e 10, p. 5-1, 5-3, 5-11, 10-147, 10-178 e 12-24",
     "dados": "etapas, ordem e valores (ΔfH −411,2; rede ≈ −787,27; U_BFHC 790 kJ/mol): src/data/solidos-ionicos.json, born_haber NaCl"
   },
   "modulo": "solidos-ionicos",
-  "revisao": "ia"
+  "revisao": "ia",
+  "respostasEquivalentes": [
+    {
+      "sub": "p1",
+      "diss": "p2",
+      "ae": "p3",
+      "ei": "p4",
+      "rede": "p5"
+    },
+    {
+      "sub": "p1",
+      "ei": "p2",
+      "diss": "p3",
+      "ae": "p4",
+      "rede": "p5"
+    },
+    {
+      "diss": "p1",
+      "sub": "p2",
+      "ei": "p3",
+      "ae": "p4",
+      "rede": "p5"
+    },
+    {
+      "diss": "p1",
+      "sub": "p2",
+      "ae": "p3",
+      "ei": "p4",
+      "rede": "p5"
+    },
+    {
+      "diss": "p1",
+      "ae": "p2",
+      "sub": "p3",
+      "ei": "p4",
+      "rede": "p5"
+    }
+  ]
 }
