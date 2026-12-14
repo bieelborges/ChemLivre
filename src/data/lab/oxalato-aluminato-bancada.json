@@ -5,18 +5,86 @@
     "formula": "K3[Al(C2O4)3]·3H2O",
     "formula_obs": "o grau de hidratação (3 H2O) é o valor provisório de partida; a bancada pede que o aluno o determine pelos dados. [PENDENTE_FONTE: conferir no artigo primário]",
     "reagentes": [
-      { "id": "Al", "nome": "alumínio em raspas", "massa_g": 0.5, "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "KOH", "nome": "KOH", "massa_g": 3.0, "volume_agua_mL": 30, "nota": "provisório; pureza do KOH [PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "H2C2O4", "nome": "ácido oxálico", "massa_g": 7.0, "forma": "di-hidratado (H2C2O4·2H2O) assumido; [PENDENTE_FONTE: anidro ou di-hidratado?]", "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "etanol", "nome": "etanol", "volume_mL": 30, "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+      {
+        "id": "Al",
+        "nome": "alumínio em raspas",
+        "massa_g": 0.5,
+        "nota": "provisório; trocar pelo artigo primário",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "KOH",
+        "nome": "KOH",
+        "massa_g": 3.0,
+        "volume_agua_mL": 30,
+        "nota": "provisório; pureza do KOH [PENDENTE_FONTE]",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "H2C2O4",
+        "nome": "ácido oxálico",
+        "massa_g": 7.0,
+        "forma": "di-hidratado (H2C2O4·2H2O) assumido; [PENDENTE_FONTE: anidro ou di-hidratado?]",
+        "nota": "provisório; trocar pelo artigo primário",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "etanol",
+        "nome": "etanol",
+        "volume_mL": 30,
+        "nota": "provisório; trocar pelo artigo primário",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      }
     ],
     "passos": [
-      { "id": "dissolver", "titulo": "Dissolver o Al em base", "texto": "Junte as raspas de Al à solução de KOH e aqueça até ferver, por cerca de 30 min: o Al (anfótero) vira [Al(OH)4]⁻ e libera H2.", "tempo_min": 30, "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "filtrar_quente", "titulo": "Filtrar a quente", "texto": "Filtre o líquido ainda quente em funil de Büchner para tirar resíduos sólidos.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "oxalico", "titulo": "Adicionar o ácido oxálico", "texto": "Com agitação, junte o ácido aos poucos ao filtrado quente; se aparecer precipitado, aqueça até dissolver. O oxalato troca as hidroxilas e forma o complexo.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "resfriar", "titulo": "Resfriar e adicionar etanol", "texto": "Deixe chegar à temperatura ambiente, junte o etanol (o sal é menos solúvel nele) e leve ao banho de gelo por cerca de 45 min.", "tempo_min": 45, "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "filtrar_lavar", "titulo": "Filtrar e lavar", "texto": "Filtre os cristais e lave com etanol gelado.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "secar", "titulo": "Secar ao ar", "texto": "Deixe o produto secar ao ar e pese para o rendimento.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+      {
+        "id": "dissolver",
+        "titulo": "Dissolver o Al em base",
+        "texto": "Junte as raspas de Al à solução de KOH e aqueça até ferver, por cerca de 30 min: o Al (anfótero) vira [Al(OH)4]⁻ e libera H2.",
+        "tempo_min": 30,
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "filtrar_quente",
+        "titulo": "Filtrar a quente",
+        "texto": "Filtre o líquido ainda quente em funil de Büchner para tirar resíduos sólidos.",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "oxalico",
+        "titulo": "Adicionar o ácido oxálico",
+        "texto": "Com agitação, junte o ácido aos poucos ao filtrado quente; se aparecer precipitado, aqueça até dissolver. O oxalato troca as hidroxilas e forma o complexo.",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "resfriar",
+        "titulo": "Resfriar e adicionar etanol",
+        "texto": "Deixe chegar à temperatura ambiente, junte o etanol (o sal é menos solúvel nele) e leve ao banho de gelo por cerca de 45 min.",
+        "tempo_min": 45,
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "filtrar_lavar",
+        "titulo": "Filtrar e lavar",
+        "texto": "Filtre os cristais e lave com etanol gelado.",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "secar",
+        "titulo": "Secar ao ar",
+        "texto": "Deixe o produto secar ao ar e pese para o rendimento.",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      }
     ],
     "equacoes": {
       "dissolucao": "2 Al + 2 KOH + 6 H2O → 2 K[Al(OH)4] + 3 H2",
@@ -29,7 +97,14 @@
   },
   "massas_atomicas": {
     "_fonte": "Pesos atômicos padrão abreviados, IUPAC/CIAAW: https://ciaaw.org/atomic-weights.htm",
-    "H": 1.008, "C": 12.011, "O": 15.999, "Na": 22.99, "Al": 26.982, "K": 39.098, "Mn": 54.938, "S": 32.06,
+    "H": 1.008,
+    "C": 12.011,
+    "O": 15.999,
+    "Na": 22.99,
+    "Al": 26.982,
+    "K": 39.098,
+    "Mn": 54.938,
+    "S": 32.06,
     "revisao": "ia"
   },
   "padronizacao_kmno4": {
@@ -55,7 +130,10 @@
   },
   "hidratacao": {
     "massa_alvo_g": 1.0,
-    "estufa_C": [120, 140],
+    "estufa_C": [
+      120,
+      140
+    ],
     "criterio": "aquecer e pesar até massa constante (macere antes)",
     "nota": "provisório; trocar pelo artigo primário",
     "fonte": "[PENDENTE_FONTE]",
@@ -64,7 +142,11 @@
   "permanganometria": {
     "equacao": "5 C2O4²⁻ + 2 MnO4⁻ + 16 H⁺ → 10 CO2 + 2 Mn²⁺ + 8 H2O",
     "razao_oxalato_por_permanganato": 2.5,
-    "E0_CO2_H2C2O4_V": { "valor": -0.49, "fonte": "[PENDENTE_FONTE] (valor da série eletroquímica do CRC Handbook, a conferir; não está no redox.json)", "revisao": "ia" },
+    "E0_CO2_H2C2O4_V": {
+      "valor": -0.49,
+      "fonte": "[PENDENTE_FONTE] (valor da série eletroquímica do CRC Handbook, a conferir; não está no redox.json)",
+      "revisao": "ia"
+    },
     "E0_MnO4_Mn2_V": "vem de src/data/redox.json via src/lib/redox.ts (potencialPulando, cadeia do diagrama de Latimer em meio ácido)",
     "autocatalise": "o Mn²⁺ formado catalisa a reação: as primeiras gotas descoram devagar, depois rápido; a cor rósea persistente é o ponto final (o MnO4⁻ é o próprio indicador)",
     "fonte": "estequiometria por balanceamento próprio; texto em palavras próprias; Skoog, Fundamentos de Química Analítica, 8ª ed., caps. 19–20 [PENDENTE_FONTE: página impressa]",
@@ -94,24 +176,80 @@
   "residuos": {
     "_leia": "Tratamento em palavras próprias; conferir com a norma de resíduos da instituição.",
     "itens": [
-      { "id": "acida", "nome": "soluções fortemente ácidas das titulações (H2SO4, Mn²⁺)", "tratamento": "neutralizar com carbonato de sódio e só então descartar na pia", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "kmno4", "nome": "KMnO4 da lavagem das buretas e sobras", "tratamento": "reduzir com solução ácida contendo oxalato até ficar incolor (Mn²⁺), depois descartar", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "oxalato", "nome": "filtrado com oxalato e base da síntese", "tratamento": "juntar ao KMnO4 residual (oxalato é o redutor) e conferir o pH antes do descarte", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "organico", "nome": "etanol de lavagem", "tratamento": "frasco de solvente orgânico não halogenado, nunca na pia", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+      {
+        "id": "acida",
+        "nome": "soluções fortemente ácidas das titulações (H2SO4, Mn²⁺)",
+        "tratamento": "neutralizar com carbonato de sódio e só então descartar na pia",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "kmno4",
+        "nome": "KMnO4 da lavagem das buretas e sobras",
+        "tratamento": "reduzir com solução ácida contendo oxalato até ficar incolor (Mn²⁺), depois descartar",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "oxalato",
+        "nome": "filtrado com oxalato e base da síntese",
+        "tratamento": "juntar ao KMnO4 residual (oxalato é o redutor) e conferir o pH antes do descarte",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      },
+      {
+        "id": "organico",
+        "nome": "etanol de lavagem",
+        "tratamento": "frasco de solvente orgânico não halogenado, nunca na pia",
+        "fonte": "[PENDENTE_FONTE]",
+        "revisao": "ia"
+      }
     ],
     "revisao": "ia"
   },
   "reagentes_seguranca": {
     "_leia": "Links oficiais do PubChem (busca por nome, seção GHS). Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CID só onde já conferido na bancada 1; os demais ficam [PENDENTE_FONTE] até o Gabriel conferir.",
     "lista": [
-      { "nome": "KOH", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/potassium%20hydroxide#section=GHS-Classification" },
-      { "nome": "alumínio (raspas)", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/aluminum#section=GHS-Classification" },
-      { "nome": "ácido oxálico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/oxalic%20acid#section=GHS-Classification" },
-      { "nome": "etanol", "cid": 702, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702#section=GHS-Classification" },
-      { "nome": "oxalato de sódio", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20oxalate#section=GHS-Classification" },
-      { "nome": "KMnO4", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/potassium%20permanganate#section=GHS-Classification" },
-      { "nome": "H2SO4", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sulfuric%20acid#section=GHS-Classification" },
-      { "nome": "Na2CO3", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20carbonate#section=GHS-Classification" }
+      {
+        "nome": "KOH",
+        "cid": "[PENDENTE_FONTE]",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/potassium%20hydroxide#section=GHS-Classification"
+      },
+      {
+        "nome": "alumínio (raspas)",
+        "cid": "[PENDENTE_FONTE]",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/aluminum#section=GHS-Classification"
+      },
+      {
+        "nome": "ácido oxálico",
+        "cid": "[PENDENTE_FONTE]",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/oxalic%20acid#section=GHS-Classification"
+      },
+      {
+        "nome": "etanol",
+        "cid": 702,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702#section=GHS-Classification"
+      },
+      {
+        "nome": "oxalato de sódio",
+        "cid": "[PENDENTE_FONTE]",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20oxalate#section=GHS-Classification"
+      },
+      {
+        "nome": "KMnO4",
+        "cid": "[PENDENTE_FONTE]",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/potassium%20permanganate#section=GHS-Classification"
+      },
+      {
+        "nome": "H2SO4",
+        "cid": "[PENDENTE_FONTE]",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sulfuric%20acid#section=GHS-Classification"
+      },
+      {
+        "nome": "Na2CO3",
+        "cid": "[PENDENTE_FONTE]",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20carbonate#section=GHS-Classification"
+      }
     ],
     "revisao": "ia"
   },
@@ -119,14 +257,94 @@
     "_leia": "Parâmetros da bancada 3D (sala, frascos, tempos da simulação). Medidas das peças compartilhadas vêm de pecas-*.json; aqui ficam só as peças próprias desta bancada e as escolhas didáticas. Tudo 'revisao': 'ia'.",
     "revisao": "ia",
     "frascos": [
-      { "id": "Al", "nome": "Alumínio (raspas)", "formula": "Al", "forma": "sólido", "cor": "#aeb4bb", "pictogramas": [], "palavra": "Atenção", "ficha": "alumínio (raspas)", "nota": "pictogramas [PENDENTE_FONTE]: conferir na FISPQ do fornecedor" },
-      { "id": "KOH", "nome": "Hidróxido de potássio", "formula": "KOH", "forma": "sólido", "cor": "#f1eee6", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "ficha": "KOH", "nota": "pictogramas provisórios [PENDENTE_FONTE]: o link do PubChem é o que vale" },
-      { "id": "acido", "nome": "Ácido oxálico", "formula": "H2C2O4", "forma": "sólido", "cor": "#fbfbf8", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "ficha": "ácido oxálico", "nota": "pictogramas provisórios [PENDENTE_FONTE]" },
-      { "id": "oxalatoNa", "nome": "Oxalato de sódio (padrão primário)", "formula": "Na2C2O4", "forma": "sólido", "cor": "#fbfbf8", "pictogramas": ["GHS07"], "palavra": "Atenção", "ficha": "oxalato de sódio", "nota": "pictogramas provisórios [PENDENTE_FONTE]" },
-      { "id": "kmno4", "nome": "KMnO4 0,02 mol/L (solução)", "formula": "KMnO4", "forma": "líquido", "cor": "#8a1f8c", "pictogramas": ["GHS03", "GHS05", "GHS09"], "palavra": "Perigo", "ficha": "KMnO4", "nota": "pictogramas provisórios [PENDENTE_FONTE]" },
-      { "id": "h2so4", "nome": "H2SO4 2 mol/L", "formula": "H2SO4", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS05"], "palavra": "Perigo", "ficha": "H2SO4", "nota": "pictogramas provisórios [PENDENTE_FONTE]" }
+      {
+        "id": "Al",
+        "nome": "Alumínio (raspas)",
+        "formula": "Al",
+        "forma": "sólido",
+        "cor": "#aeb4bb",
+        "pictogramas": [],
+        "palavra": "Atenção",
+        "ficha": "alumínio (raspas)",
+        "nota": "pictogramas [PENDENTE_FONTE]: conferir na FISPQ do fornecedor"
+      },
+      {
+        "id": "KOH",
+        "nome": "Hidróxido de potássio",
+        "formula": "KOH",
+        "forma": "sólido",
+        "cor": "#f1eee6",
+        "pictogramas": [
+          "GHS05",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "ficha": "KOH",
+        "nota": "pictogramas provisórios [PENDENTE_FONTE]: o link do PubChem é o que vale"
+      },
+      {
+        "id": "acido",
+        "nome": "Ácido oxálico",
+        "formula": "H2C2O4",
+        "forma": "sólido",
+        "cor": "#fbfbf8",
+        "pictogramas": [
+          "GHS05",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "ficha": "ácido oxálico",
+        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+      },
+      {
+        "id": "oxalatoNa",
+        "nome": "Oxalato de sódio (padrão primário)",
+        "formula": "Na2C2O4",
+        "forma": "sólido",
+        "cor": "#fbfbf8",
+        "pictogramas": [
+          "GHS07"
+        ],
+        "palavra": "Atenção",
+        "ficha": "oxalato de sódio",
+        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+      },
+      {
+        "id": "kmno4",
+        "nome": "KMnO4 0,02 mol/L (solução)",
+        "formula": "KMnO4",
+        "forma": "líquido",
+        "cor": "#8a1f8c",
+        "pictogramas": [
+          "GHS03",
+          "GHS05",
+          "GHS09"
+        ],
+        "palavra": "Perigo",
+        "ficha": "KMnO4",
+        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+      },
+      {
+        "id": "h2so4",
+        "nome": "H2SO4 2 mol/L",
+        "formula": "H2SO4",
+        "forma": "líquido",
+        "cor": "#eef2f6",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "ficha": "H2SO4",
+        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+      }
     ],
-    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.5, "fonte": "[PENDENTE_FONTE] ISO 3819 forma baixa; proporção aproximada de catálogo genérico", "aproximado": true },
+    "bequer_100mL": {
+      "diametro_mm": 50,
+      "altura_max_mm": 70,
+      "parede_min_mm": 1.5,
+      "fonte": "[PENDENTE_FONTE] ISO 3819 forma baixa; proporção aproximada de catálogo genérico",
+      "aproximado": true
+    },
     "limites": {
       "_leia": "Escolhas didáticas da simulação (não são dados da literatura).",
       "T_ambiente_C": 25,
@@ -157,11 +375,49 @@
       "sem_etanol": 0.55,
       "etanol_quente": 0.85,
       "gelo_minimo": 0.6
-    }
+    },
+    "quadros": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "O complexo",
+        "curto": "Al + KOH → [Al(OH)₄]⁻ + H₂. O oxalato troca os OH⁻ e fecha o octaedro [Al(C₂O₄)₃]³⁻.",
+        "completo": "O alumínio é anfótero: em KOH vira $\\ce{[Al(OH)4]-}$ e libera $\\ce{H2}$.\nO ácido oxálico troca as hidroxilas por três oxalatos bidentados e forma o octaedro $\\ce{[Al(C2O4)3]^3-}$, com K⁺ de contraíon.\nMétodo de origem: Bailar e Jones, Inorganic Syntheses, vol. 1, 1939, p. 36 (quantidades ainda a conferir no artigo; [PENDENTE_FONTE]).",
+        "fonte": "Bailar e Jones, Inorganic Syntheses, vol. 1, 1939, p. 36 (a conferir)."
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Por que o rosa marca o fim",
+        "curto": "5 C₂O₄²⁻ + 2 MnO₄⁻ + 16 H⁺ → 10 CO₂ + 2 Mn²⁺ + 8 H₂O. O 1º rosa que fica é o excesso.",
+        "completo": "Em meio ácido: $\\ce{5 C2O4^2- + 2 MnO4- + 16 H+ -> 10 CO2 + 2 Mn^2+ + 8 H2O}$.\nO MnO₄⁻ é roxo e o Mn²⁺ é quase incolor: a primeira gota em excesso deixa o rosa persistente.\nO Mn²⁺ catalisa a reação, por isso a 1ª gota demora a descorar e se titula a cerca de 60 °C.\nCom E° ≈ {e0} V para MnO₄⁻/Mn²⁺ (CRC, via módulo de Redox), o par oxida o oxalato com folga.",
+        "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., caps. 19–20 (página impressa a conferir); E° pelo módulo de Redox (CRC)."
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Padronizar antes",
+        "curto": "O KMnO₄ não é padrão primário. Massas de Na₂C₂O₄ dão uma reta V × m; a inclinação dá c.",
+        "completo": "O KMnO₄ não é padrão primário: a concentração real se descobre titulando massas pesadas de oxalato de sódio, que é padrão primário.\nVárias massas dão uma reta V × m, e a inclinação dá a concentração: $c = \\dfrac{m/M}{2{,}5\\,V}$.",
+        "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., caps. 19–20 (página impressa a conferir)."
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Fórmula a partir de dados",
+        "curto": "Titulação dá a fração de oxalato; a estufa dá a de água. A fórmula tem que prever as duas.",
+        "completo": "A titulação dá a fração de oxalato; a estufa dá a fração de água. Uma fórmula só vale se prever as duas.\nO alumínio não é medido: a fórmula é uma hipótese que os dados sustentam ou derrubam.\nA estrutura do ânion (octaedro com três quelatos em hélice, Δ e Λ) está em Chohan e Pritchard, Acta Cryst. C59, m187, 2003.",
+        "fonte": "Chohan e Pritchard, Acta Crystallographica C59, m187 (2003)."
+      }
+    ]
   },
   "equipamento": {
     "_leia": "Só nomes genéricos; as peças ficam em /equipamentos.",
-    "itens": ["balança analítica", "chapa de aquecimento com agitação", "bureta de 50 mL", "erlenmeyer de 250 mL", "funil de Büchner", "estufa", "banho de gelo"],
+    "itens": [
+      "balança analítica",
+      "chapa de aquecimento com agitação",
+      "bureta de 50 mL",
+      "erlenmeyer de 250 mL",
+      "funil de Büchner",
+      "estufa",
+      "banho de gelo"
+    ],
     "fonte": "genérico; detalhes em equipamentos-instrumentacao",
     "revisao": "ia"
   }

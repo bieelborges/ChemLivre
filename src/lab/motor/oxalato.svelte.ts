@@ -476,25 +476,31 @@ export class BancadaOxalato {
     this.moverErlenmeyer('mesa');
   }
   // ---------- modo demonstração ----------
+  /**
+   * Roteiro em passos NARRADOS: cada passo traz a legenda (o que acontece e por quê), o objeto da
+   * bancada que a câmera deve acompanhar e as ações do motor (na ordem). Os valores vêm do próprio motor.
+   */
+  roteiroNarrado(): { legenda: string; objeto: string; acoes: (() => void)[] }[] {
+    const P: { legenda: string; objeto: string; acoes: (() => void)[] }[] = [];
+    const novo = (objeto: string, legenda: string, ...acoes: (() => void)[]) => P.push({ legenda, objeto, acoes });
+    novo('balanca', 'Pesamos 3,0 g de KOH e despejamos no béquer. A base forte é o que vai dissolver o alumínio, que é anfótero.', () => this.pesarReagente('KOH', ALVO_PESO.KOH), () => this.despejarNoBequer('KOH'));
+    novo('balanca', 'Agora 0,5 g de alumínio em raspas. O Al é o reagente do qual vem o íon central do complexo.', () => this.pesarReagente('Al', ALVO_PESO.Al), () => this.despejarNoBequer('Al'));
+    novo('chapa', 'Béquer na chapa, perto da fervura. O Al se dissolve em base e solta bolhas de H₂, formando [Al(OH)₄]⁻. Leva cerca de meia hora; aqui o relógio da simulação corre.', () => { this.moverBequer('chapa'); this.ligarChapa(true, 105); }, () => this.passarTempo(60));
+    novo('funil', 'Filtramos ainda quente: o que sobrou de sólido fica no papel e o aluminato dissolvido passa.', () => this.filtrarQuente());
+    novo('balanca', 'Pesamos o ácido oxálico. Ele neutraliza a base e fornece os oxalatos que vão ocupar as seis posições do alumínio.', () => this.pesarReagente('acido', ALVO_PESO.acido), () => this.despejarNoBequer('acido'));
+    novo('bequer', 'Desligamos a chapa e deixamos esfriar até perto da ambiente. Só então entra o etanol, que diminui a solubilidade do sal na mistura.', () => { this.ligarChapa(false); this.moverBequer('mesa'); }, () => this.passarTempo(90), () => this.adicionarEtanol());
+    novo('banho-gelo', 'Banho de gelo por cerca de 45 min: a baixa temperatura faz os cristais saírem da solução.', () => this.moverBequer('gelo'), () => this.passarTempo(60));
+    novo('funil', 'Filtramos a vácuo, lavamos com etanol gelado (a água dissolveria o produto) e secamos ao ar.', () => this.filtrarFinal(), () => this.secarAoAr());
+    novo('balanca', 'Pesamos o produto seco. O rendimento é a massa obtida dividida pela teórica, calculada a partir do reagente limitante.', () => this.pesarProduto());
+    novo('bureta', 'Padronizamos o KMnO₄ com quatro massas de oxalato de sódio, a quente e em meio ácido. A reta volume × massa dá a concentração verdadeira.', ...[0.08, 0.1, 0.125, 0.15].map((m) => () => this.titularBem('padrao', m)));
+    novo('caderno', 'Antes de titular o produto, prevemos o volume que a fórmula K₃[Al(C₂O₄)₃]·3H₂O exigiria. Prever primeiro é o que dá sentido ao resultado.', () => this.registrarPrevisao(this.veqHipotese));
+    novo('bureta', 'Titulamos duas amostras do produto. O volume gasto dá a fração de oxalato, pela proporção 5 oxalatos : 2 permanganatos.', ...[0.198, 0.205].map((m) => () => this.titularBem('amostra', m)));
+    novo('estufa', 'Na estufa, o produto perde a água de cristalização. Pesamos a cada ciclo até a massa parar de mudar: é a massa constante.', () => this.iniciarSecagem(1.0), () => this.ligarEstufa(true, 130), () => this.passarTempo(40), ...Array.from({ length: 8 }, () => () => this.aquecerCiclo()));
+    novo('caderno', 'Com a fração de oxalato e a de água, testamos a fórmula. O alumínio não é medido: os dois números sustentam (ou derrubam) a hipótese.', () => { this.nOx = 3; this.xAgua = 3; this.conferirFormula(); });
+    novo('pia', 'Por fim, as fichas de segurança e cada resíduo no destino certo: ácido para neutralizar, KMnO₄ para reduzir, etanol no frasco de solvente.', () => this.lerFichas(), ...d.residuos.itens.map((i) => () => this.destinar(i.id, TRATAMENTO_CERTO[i.id])));
+    return P;
+  }
   roteiroDemonstracao(): (() => void)[] {
-    const passos: (() => void)[] = [];
-    // síntese: pesar, dissolver a quente, filtrar, ácido, esfriar, etanol, gelo, filtrar, secar
-    passos.push(() => this.pesarReagente('KOH', ALVO_PESO.KOH), () => this.despejarNoBequer('KOH'));
-    passos.push(() => this.pesarReagente('Al', ALVO_PESO.Al), () => this.despejarNoBequer('Al'));
-    passos.push(() => { this.moverBequer('chapa'); this.ligarChapa(true, 105); }, () => this.passarTempo(60));
-    passos.push(() => this.filtrarQuente());
-    passos.push(() => this.pesarReagente('acido', ALVO_PESO.acido), () => this.despejarNoBequer('acido'));
-    passos.push(() => { this.ligarChapa(false); this.moverBequer('mesa'); }, () => this.passarTempo(90), () => this.adicionarEtanol());
-    passos.push(() => this.moverBequer('gelo'), () => this.passarTempo(60), () => this.filtrarFinal(), () => this.secarAoAr());
-    passos.push(() => this.pesarProduto());
-    for (const m of [0.08, 0.1, 0.125, 0.15]) passos.push(() => this.titularBem('padrao', m));
-    passos.push(() => this.registrarPrevisao(this.veqHipotese));
-    for (const m of [0.198, 0.205]) passos.push(() => this.titularBem('amostra', m));
-    passos.push(() => this.iniciarSecagem(1.0), () => this.ligarEstufa(true, 130), () => this.passarTempo(40));
-    for (let k = 0; k < 8; k++) passos.push(() => this.aquecerCiclo());
-    passos.push(() => { this.nOx = 3; this.xAgua = 3; this.conferirFormula(); });
-    passos.push(() => this.lerFichas());
-    for (const i of d.residuos.itens) passos.push(() => this.destinar(i.id, TRATAMENTO_CERTO[i.id]));
-    return passos;
+    return this.roteiroNarrado().flatMap((p) => p.acoes);
   }
 }

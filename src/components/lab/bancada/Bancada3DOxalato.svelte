@@ -7,7 +7,7 @@
   // Tudo também funciona pela lista de objetos (teclado e leitor de tela).
   // Este arquivo só é baixado quando o aluno entra na bancada 3D.
   // ============================================================
-  import { mount, onMount, unmount, untrack } from 'svelte';
+  import { mount, onMount, tick, unmount, untrack } from 'svelte';
   import dados from '../../../data/lab/oxalato-aluminato-bancada.json';
   import { criarCenaOxalato, DESTINOS, RESIDUOS, type CenaOxalato } from '../../../lab/cena/cenaOxalato';
   import { ALVO_PESO, FICHAS, LIM, SIM, TRATAMENTO_CERTO, type BancadaOxalato } from '../../../lab/motor/oxalato.svelte';
@@ -17,6 +17,9 @@
   import LupaOxalato from './LupaOxalato.svelte';
   import PrevisaoOxalato from './PrevisaoOxalato.svelte';
   import FormulaOxalato from './FormulaOxalato.svelte';
+  import QuadroAmpliado from './QuadroAmpliado.svelte';
+  import ReprodutorDemonstracao, { type PassoDemo } from './ReprodutorDemonstracao.svelte';
+  import { E0MnO4 } from '../../../lab/modelos/permanganometria';
 
   let { b }: { b: BancadaOxalato } = $props();
 
@@ -46,6 +49,17 @@
   let acumGota = 0;
   let acumRelogio = 0;
   let sincTorneira: (a: number) => void = () => {};
+  // janela de ações colada ao objeto (px no palco); null = ancorada embaixo
+  let acoesEl = $state<HTMLDivElement | undefined>();
+  let janela = $state<{ left: number; top: number; w: number; maxH: number } | null>(null);
+  let quadroAberto = $state(false);
+  let quadroSel = $state(0);
+  const QUADROS = dados.bancada3d.quadros;
+  const e0 = E0MnO4().toFixed(2).replace('.', ',');
+  const textoQuadro = $derived.by(() => {
+    const q = QUADROS[quadroSel];
+    return `${q.completo.replace('{e0}', e0)}\nFonte: ${q.fonte}`;
+  });
 
   // ---------- lupas montadas dentro da cena (presas ao Erlenmeyer e ao funil) ----------
   const propsLupaErl = $state({ modo: 'titulacao' as const, consumo: 0, excesso: 0, nOxMol: 0, quente: true });
@@ -67,7 +81,7 @@
     try {
       cena = criarCenaOxalato(palco);
     } catch {
-      erro = 'Este aparelho não conseguiu abrir o 3D (WebGL). Leia a metodologia acima e use um navegador com WebGL.';
+      erro = 'Este aparelho não conseguiu abrir o 3D (WebGL). Use um navegador com WebGL.';
       return;
     }
     const c = cena;
@@ -324,26 +338,44 @@
     { id: 'bureta', nome: 'Bureta' },
     { id: 'erlenmeyer', nome: 'Erlenmeyer' },
     { id: 'caderno', nome: 'Caderno' },
+    ...dados.bancada3d.quadros.map((q) => ({ id: q.alvo, nome: `Quadro: ${q.titulo}` })),
   ];
   const resVisiveis = $derived(RESIDUOS.filter((r) => b.residuos[r.id] !== TRATAMENTO_CERTO[r.id] && ({ acida: b.padroes.length > 0 || b.amostras.length > 0, kmno4: b.buretaCheia, oxalato: b.passosFeitos.length >= 5, organico: b.passosFeitos.length >= 5 }[r.id])));
   const sObj = $derived(sel ? objetoDe(sel) : null);
-  const VISAO: Record<string, string> = { balanca: 'pesagem', bequer: 'reacao', chapa: 'chapa', 'banho-gelo': 'gelo', funil: 'funil', piseta: 'frascos', estufa: 'estufa', bureta: 'bureta', torneira: 'titulacao', caderno: 'caderno', pia: 'residuos' };
 
-  function escolher(a: string | null) {
+  const idFoco = (a: string) => (a.startsWith('residuo-') || a === 'pia' || a.startsWith('res-') || a.startsWith('frasco-') ? a : objetoDe(a));
+  async function posicionarJanela(id: string) {
+    if (!cena) return;
+    const W = palco.clientWidth;
+    const w = Math.min(W < 700 ? W - 16 : 380, W - 16);
+    janela = null;
+    await tick(); // a janela tem de existir para medir a altura
+    const h = Math.min(acoesEl?.offsetHeight ?? 230, palco.clientHeight * 0.6);
+    const p = cena.posicaoJanela(id, { w, h });
+    if (p && !p.cobre) janela = { left: p.left, top: p.top, w, maxH: palco.clientHeight - p.top - 8 };
+  }
+  function abrirQuadro(a: string) {
+    quadroSel = Math.max(0, QUADROS.findIndex((q) => q.alvo === a));
+    quadroAberto = true;
+  }
+  async function escolher(a: string | null) {
     sel = a;
+    janela = null;
+    // a lupa só acompanha o Erlenmeyer e o funil; ao trocar de objeto ela fecha
+    if (lupa && a !== 'erlenmeyer' && a !== 'funil') lupa = null;
     if (!cena || !a) return;
+    if (a.startsWith('quadro-')) { sel = null; abrirQuadro(a); return; }
     if (a === 'torneira') { cena.focar('titulacao'); return; }
     if (a.startsWith('residuo-') || a === 'pia') {
-      cena.focar('residuos');
       const d = DESTINOS.find((x) => x.alvo === a);
       if (d && resSel) despejarResiduo(resSel, d.tratamento);
-      return;
     }
     const o = objetoDe(a);
-    if (o.startsWith('res-')) { resSel = RESIDUOS.find((r) => r.alvo === o)?.id ?? null; cena.focar('residuos'); return; }
-    if (o.startsWith('frasco-')) cena.focar(o === 'frasco-produto' ? 'frascos' : 'frascos');
-    else if (o === 'erlenmeyer') cena.focar(b.erl.local === 'bureta' ? 'titulacao' : b.erl.local === 'chapa' ? 'chapa' : 'reacao');
-    else cena.focar(VISAO[o] ?? 'geral');
+    if (o.startsWith('res-')) resSel = RESIDUOS.find((r) => r.alvo === o)?.id ?? null;
+    const id = idFoco(a);
+    await cena.focarObjeto(id);
+    if (sel !== a) return; // o aluno já tocou noutro objeto
+    await posicionarJanela(id);
   }
   const nomeObjeto = (o: string) => ORDEM.find((x) => x.id === o)?.nome ?? RESIDUOS.find((r) => r.alvo === o)?.nome ?? (o.startsWith('residuo-') ? 'Bombona de resíduo' : o === 'pia' ? 'Pia' : o);
 
@@ -437,7 +469,7 @@
   }
   function verLupa(q: 'erl' | 'cristal') {
     lupa = lupa === q ? null : q;
-    if (lupa) cena?.focar(q === 'erl' ? (b.erl.local === 'bureta' ? 'titulacao' : 'reacao') : 'funil');
+    if (lupa) { const id = q === 'erl' ? 'erlenmeyer' : 'funil'; sel = id; void escolher(id); }
   }
   function despejarResiduo(id: string, tratamento: string) {
     b.destinar(id, tratamento);
@@ -447,15 +479,56 @@
     b.moverErlenmeyer(l);
     abertura = 0;
     sincTorneira(0);
-    if (b.erl.local === l) cena?.focar(l === 'bureta' ? 'titulacao' : l === 'chapa' ? 'chapa' : 'reacao');
+    if (b.erl.local === l) void escolher(l === 'bureta' ? 'bureta' : l === 'chapa' ? 'chapa' : 'erlenmeyer');
   }
   function levarBq(l: 'mesa' | 'chapa' | 'gelo') {
     b.moverBequer(l);
-    if (b.bq.local === l) cena?.focar(l === 'gelo' ? 'gelo' : l === 'chapa' ? 'chapa' : 'reacao');
+    if (b.bq.local === l) void escolher(l === 'gelo' ? 'banho-gelo' : l === 'chapa' ? 'chapa' : 'bequer');
   }
 
+  // ---------- demonstração: passos narrados, câmera acompanhando o objeto da etapa ----------
+  let reprodutor = $state<ReturnType<typeof ReprodutorDemonstracao> | undefined>();
+  const feitos = new Set<number>();
+  const passosDemo = $derived.by<PassoDemo[]>(() => {
+    if (b.modo !== 'demonstracao') return [];
+    return untrack(() =>
+      b.roteiroNarrado().map((p, k) => ({
+        legenda: p.legenda,
+        camera: p.objeto,
+        executar() {
+          if (k === 0 && feitos.size) { feitos.clear(); b.recomecar(); b.trocarModo('demonstracao'); }
+          if (feitos.has(k)) return; // "voltar" só revê a legenda e a câmera; o estado do motor não desfaz
+          feitos.add(k);
+          p.acoes.forEach((f) => f());
+        },
+      })),
+    );
+  });
+  function cameraDemo(obj: string) {
+    sel = obj;
+    janela = null;
+    void cena?.focarObjeto(obj);
+  }
+  $effect(() => { if (b.modo !== 'demonstracao') { feitos.clear(); reprodutor?.parar(); } });
+
+  // ---------- rótulos: só os do objeto escolhido, do da etapa e dos recipientes em uso ----------
+  const ROT = (o: string) => (o === 'banho-gelo' ? 'gelo' : o);
+  $effect(() => {
+    if (!cena) return;
+    const e = b.concluido ? '' : b.atual.id;
+    const lista = new Set<string>();
+    if (sObj) lista.add(ROT(sObj));
+    if (guiado && guia.alvo) lista.add(ROT(objetoDe(guia.alvo)));
+    if (e === 'sintese' || e === 'rendimento') { lista.add('bequer'); lista.add('gelo'); lista.add('funil'); }
+    if (e === 'padronizacao' || e === 'amostra') { lista.add('erlenmeyer'); lista.add('bureta'); }
+    if (e === 'agua') lista.add('estufa');
+    if (e === 'seguranca') { RESIDUOS.forEach((r) => lista.add(r.alvo)); lista.add('pia'); }
+    lista.add('caderno');
+    cena.rotulosRelevantes([...lista], sObj ? [sObj] : []);
+  });
+
   const dicaPassoAtual = $derived(guia.texto);
-  const tutorialAtivo = $derived(!b.concluido && guiado);
+  const tutorialAtivo = $derived(!b.concluido && guiado && b.modo !== 'demonstracao');
 </script>
 
 <div class="bancada3d">
@@ -476,7 +549,7 @@
         <span></span>
       {/if}
       <div class="cantos" role="group" aria-label="Câmera e tempo">
-        <button type="button" class="mini" onclick={() => cena?.focar('geral')}>Visão geral</button>
+        <button type="button" class="mini" onclick={() => { sel = null; janela = null; cena?.liberarTransparencias(); cena?.focar('geral'); }}>Visão geral</button>
         <button type="button" class="mini" aria-pressed={raioX} onclick={() => { raioX = !raioX; if (raioX) cena?.focar('dentro'); }}>{raioX ? 'Fechar a estufa' : 'Por dentro'}</button>
         <button type="button" class="mini" aria-pressed={acel} onclick={() => (acel = !acel)} aria-label={`Relógio da simulação: ${fmt(b.relogioMin, 0)} minutos. ${acel ? 'Acelerado, toque para voltar' : 'Toque para acelerar'}`}>⏱ {fmt(b.relogioMin, 0)} min{acel ? ' ×5' : ''}</button>
       </div>
@@ -487,11 +560,11 @@
     {/if}
 
     <!-- barra de ações do objeto tocado -->
-    {#if sObj}
-      <div class="acoes" role="region" aria-label={`Ações: ${nomeObjeto(sObj)}`}>
+    {#if sObj && b.modo !== 'demonstracao'}
+      <div class="acoes" bind:this={acoesEl} style={janela ? `left:${janela.left}px;top:${janela.top}px;width:${janela.w}px;max-height:${janela.maxH}px;right:auto;bottom:auto` : ''} role="region" aria-label={`Ações: ${nomeObjeto(sObj)}`}>
         <div class="acoes-topo">
           <strong>{nomeObjeto(sObj)}</strong>
-          <button type="button" class="fechar" aria-label="Fechar ações" onclick={() => (sel = null)}>×</button>
+          <button type="button" class="fechar" aria-label="Fechar ações" onclick={() => { sel = null; janela = null; cena?.liberarTransparencias(); }}>×</button>
         </div>
         {#if SOBRE[sObj]}<p class="legenda">{SOBRE[sObj]}</p>{/if}
         <div class="botoes">
@@ -502,7 +575,7 @@
             {:else if id === 'produto'}
               <button type="button" class="botao botao-principal" onclick={() => pegar(b.atual.id === 'agua' ? 'secagem' : 'amostra')}>Pegar uma amostra do produto</button>
             {:else if id === 'kmno4'}
-              <button type="button" class="botao botao-principal" onclick={() => { b.encherBureta(); b.mensagem = { tipo: 'certo', texto: 'Bureta cheia de KMnO₄ 0,02 mol/L e zerada.' }; cena?.focar('bureta'); }}>Encher a bureta e zerar</button>
+              <button type="button" class="botao botao-principal" onclick={() => { b.encherBureta(); b.mensagem = { tipo: 'certo', texto: 'Bureta cheia de KMnO₄ 0,02 mol/L e zerada.' }; void escolher('bureta'); }}>Encher a bureta e zerar</button>
             {:else if id === 'h2so4'}
               <button type="button" class="botao botao-principal" onclick={() => b.adicionarAcidoErlenmeyer()}>Pôr 30 mL de água e 8 mL no Erlenmeyer</button>
             {/if}
@@ -634,6 +707,11 @@
     {/if}
   </div>
 
+  {#if b.modo === 'demonstracao'}
+    <ReprodutorDemonstracao bind:this={reprodutor} passos={passosDemo} aoCamera={cameraDemo} />
+  {/if}
+  <QuadroAmpliado titulo={QUADROS[quadroSel].titulo} texto={textoQuadro} bind:aberto={quadroAberto} />
+
   <!-- lista de objetos: o mesmo que tocar na cena (teclado e leitor de tela) -->
   <div class="lista" role="toolbar" aria-label="Objetos da bancada">
     {#each ORDEM as o}
@@ -685,7 +763,8 @@
   @media (max-width: 700px) {
     .palco { height: 76vh; }
     .balao summary { min-height: var(--altura-toque); }
-    .acoes { max-height: 38%; font-size: 0.85rem; }
+    .acoes { max-height: 34%; font-size: 0.85rem; }
+    .balao { font-size: 0.85rem; max-height: 26%; }
     .acoes :global(.mono) { font-size: 0.8rem; }
     .msg { top: calc(var(--espaco-6) * 2.6); }
   }

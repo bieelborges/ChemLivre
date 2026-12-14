@@ -7,12 +7,15 @@
   // metodologia escrita, o caderno, o gráfico, as perguntas e (sob
   // demanda) a cena 3D.
   // ============================================================
-  import { onDestroy } from 'svelte';
   import dados from '../../../data/lab/oxalato-aluminato-bancada.json';
   import { BancadaOxalato, ETAPAS, FICHAS, LIM, TEORICO, type Modo } from '../../../lab/motor/oxalato.svelte';
   import { MM, massaMolarSal } from '../../../lab/modelos/oxalato-sintese';
   import { RAZAO_OXALATO_POR_MNO4 } from '../../../lab/modelos/permanganometria';
-  import PerguntasOxalato from './PerguntasOxalato.svelte';
+  import FluxogramaMetodo from './FluxogramaMetodo.svelte';
+  import ListaSeguranca from './ListaSeguranca.svelte';
+  import FormulaPopover from './FormulaPopover.svelte';
+  import DiscussaoExperimento from './DiscussaoExperimento.svelte';
+  import { cartoesOxalato } from '../../../lab/modelos/oxalato-discussao';
 
   const b = new BancadaOxalato(2026);
   const fmt = (x: number, casas: number) => x.toFixed(casas).replace('.', ',').replace('-', '−');
@@ -28,29 +31,17 @@
   const mPadrao = dados.padronizacao_kmno4.massa_alvo_g;
   const vEsperadoPadrao = ((mPadrao / MM.oxalatoDeSodio) / RAZAO_OXALATO_POR_MNO4 / cNominal) * 1000;
 
-  // ---------- modo demonstração: executa o roteiro passo a passo ----------
-  let relogio: ReturnType<typeof setInterval> | null = null;
-  function demonstrar() {
-    b.recomecar();
-    b.trocarModo('demonstracao');
-    const passos = b.roteiroDemonstracao();
-    let k = 0;
-    const intervalo = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 200 : 700;
-    relogio = setInterval(() => {
-      if (k >= passos.length || b.modo !== 'demonstracao') return parar();
-      passos[k++]();
-    }, intervalo);
-  }
-  function parar() {
-    if (relogio) clearInterval(relogio);
-    relogio = null;
-  }
+  // ---------- modos: a demonstração (legendas, pausa, passo a passo) mora na bancada 3D ----------
   function escolherModo(m: Modo) {
-    parar();
-    if (m === 'demonstracao') return demonstrar();
+    if (m === 'demonstracao') {
+      b.recomecar();
+      b.trocarModo('demonstracao');
+      if (!cena3D) abrir3D(); // o reprodutor precisa da cena
+      return;
+    }
     b.trocarModo(m);
   }
-  onDestroy(parar);
+  const abrir3D = () => (cena3D = import('./Bancada3DOxalato.svelte'));
 
   // ---------- caderno: exportar CSV ----------
   function exportarCSV() {
@@ -79,105 +70,84 @@
   const gy = (v: number) => G.H - G.b - (v / vMax) * (G.H - G.t - G.b);
   const reta = $derived(b.padronizadoPorReta?.reta ?? null);
 
+  // ---------- fluxograma ligado ao motor ----------
+  const ORDEM_FLUXO = ['pesar', 'ferver', 'filtrar', 'acido', 'cristalizar', 'isolar', 'rendimento', 'padronizar', 'oxalato', 'agua', 'formula', 'residuos'];
+  const etapaFluxo = $derived.by((): string | null => {
+    if (b.concluido) return null;
+    const s = b.passosFeitos.length;
+    switch (b.atual.id) {
+      case 'sintese': return s === 0 ? (b.noBequer.KOH && b.noBequer.Al ? 'ferver' : 'pesar') : s === 1 ? 'filtrar' : s === 2 ? 'acido' : s === 3 ? 'cristalizar' : 'isolar';
+      case 'rendimento': return 'rendimento';
+      case 'padronizacao': return 'padronizar';
+      case 'previsao': case 'amostra': return 'oxalato';
+      case 'agua': return 'agua';
+      case 'formula': return 'formula';
+      default: return 'residuos';
+    }
+  });
+  const feitasFluxo = $derived(etapaFluxo === null ? ORDEM_FLUXO : ORDEM_FLUXO.slice(0, ORDEM_FLUXO.indexOf(etapaFluxo)));
+  const etapasFluxo = $derived([
+    { id: 'pesar', fase: 'Síntese', titulo: 'Pesar KOH e Al', resumo: `${fmt(S[1].massa_g!, 1)} g de KOH em ${S[1].volume_agua_mL} mL de água e ${fmt(S[0].massa_g!, 1)} g de Al em raspas.`, detalhe: `$n(\\text{Al}) = ${fmt(S[0].massa_g! / MM.Al, 4).replace(',', '{,}')}\\ \\text{mol}$, $n(\\text{KOH}) = ${fmt(S[1].massa_g! / MM.KOH, 4).replace(',', '{,}')}\\ \\text{mol}$. Quantidades provisórias [PENDENTE_FONTE]; conferir em Bailar e Jones (1939), p. 36.` },
+    { id: 'ferver', fase: 'Síntese', titulo: 'Dissolver o Al', perigo: true, resumo: `Ferver cerca de ${LIM.dissolver_min} min até o Al sumir: bolhas de H₂, base quente.`, detalhe: String.raw`$\ce{2 Al + 2 OH- + 6 H2O -> 2 [Al(OH)4]- + 3 H2}$ (alumínio anfótero em base).` },
+    { id: 'filtrar', fase: 'Síntese', titulo: 'Filtrar a quente', resumo: 'Büchner, ainda quente: o aluminato dissolvido passa.' },
+    { id: 'acido', fase: 'Síntese', titulo: 'Juntar o ácido oxálico', resumo: `${fmt(S[2].massa_g!, 1)} g, aos poucos, agitando.`, detalhe: String.raw`$\ce{[Al(OH)4]- + 3 H2C2O4 -> [Al(C2O4)3]^3- + 4 H2O + 3 H+}$ (esquema; a proporção Al : KOH : H₂C₂O₄ do roteiro é 1 : 3 : 3).` },
+    { id: 'cristalizar', fase: 'Síntese', titulo: 'Esfriar, etanol e gelo', resumo: `Perto da ambiente, ${S[3].volume_mL} mL de etanol e cerca de ${LIM.gelo_min} min no gelo.` },
+    { id: 'isolar', fase: 'Isolamento', titulo: 'Filtrar, lavar, secar ao ar', resumo: 'Vácuo, etanol gelado na lavagem, depois secar.' },
+    { id: 'rendimento', fase: 'Isolamento', titulo: 'Rendimento', resumo: 'Massa obtida contra a teórica do reagente limitante.', detalhe: `$\\eta = \\dfrac{m_\\text{obtida}}{m_\\text{teórica}} \\times 100$ com $m_\\text{teórica} = ${fmt(TEORICO.teorico_g, 2).replace(',', '{,}')}\\ \\text{g}$ (limitante: ${TEORICO.limitante}).` },
+    { id: 'padronizar', fase: 'Análise', titulo: 'Padronizar o KMnO₄', perigo: true, resumo: `Na₂C₂O₄ (cerca de ${fmt(mPadrao, 3)} g), H₂SO₄ e ≈ ${dados.padronizacao_kmno4.temperatura_C} °C; pelo menos 3 massas.`, detalhe: String.raw`$\ce{5 C2O4^2- + 2 MnO4- + 16 H+ -> 10 CO2 + 2 Mn^2+ + 8 H2O}$ e ` + `$c = \\dfrac{m/M}{2{,}5\\,V}$. Esperado para ${fmt(mPadrao, 3)} g com c ≈ ${fmt(cNominal, 3)} mol/L: $V \\approx ${fmt(vEsperadoPadrao, 1).replace(',', '{,}')}\\ \\text{mL}$.` },
+    { id: 'oxalato', fase: 'Análise', titulo: 'Oxalato do produto', resumo: `Prever o volume e titular cerca de ${fmt(dados.analise_amostra.massa_alvo_g, 3)} g, em duplicata.`, detalhe: String.raw`$w(\text{C}_2\text{O}_4) = \dfrac{2{,}5\,c\,V\,M(\text{C}_2\text{O}_4)}{m}$` },
+    { id: 'agua', fase: 'Análise', titulo: 'Água de hidratação', resumo: `Estufa a ${dados.hidratacao.estufa_C[0]}–${dados.hidratacao.estufa_C[1]} °C, pesar até massa constante.`, detalhe: String.raw`$w(\text{H}_2\text{O}) = \dfrac{m_0 - m_\text{final}}{m_0}$` },
+    { id: 'formula', fase: 'Resultado', titulo: 'Propor a fórmula', resumo: 'Achar n e x que reproduzem as duas frações.', detalhe: String.raw`$\text{K}_{2n-3}[\text{Al}(\text{C}_2\text{O}_4)_n]\cdot x\,\text{H}_2\text{O}$` },
+    { id: 'residuos', fase: 'Resultado', titulo: 'Fichas e resíduos', perigo: true, resumo: 'Ácido para neutralizar, KMnO₄ para reduzir, etanol no frasco de solvente.' },
+  ]);
+
+  // ---------- segurança e discussão ----------
+  const FORMULAS: Record<string, string> = { KOH: 'KOH', 'alumínio (raspas)': 'Al', 'ácido oxálico': 'H2C2O4', etanol: 'C2H6O', 'oxalato de sódio': 'Na2C2O4', KMnO4: 'KMnO4', H2SO4: 'H2SO4', Na2CO3: 'Na2CO3' };
+  // pictogramas GHS: [PENDENTE_FONTE] (conferir na ficha); a lista mostra só o link oficial
+  const reagentes = dados.reagentes_seguranca.lista.map((r) => ({ nome: r.nome, formula: FORMULAS[r.nome] ?? r.nome, ghs: [] as string[], cid: typeof r.cid === 'number' ? String(r.cid) : null, url: r.url }));
+  const cartoes = $derived(
+    cartoesOxalato({
+      rendimentoPct: b.rendimentoPct,
+      avisos: b.avisosProcesso,
+      cMedida: b.cKMnO4,
+      cNominal,
+      wOxalato: b.wOxalatoMedida,
+      wAgua: b.fAguaMedida,
+      pesagens: b.pesagens,
+      formulaOk: b.formulaOk,
+    }),
+  );
+
   const atualId = $derived(b.concluido ? '' : b.atual.id);
   const foco = (id: string) => (b.modo === 'tutorial' || b.modo === 'demonstracao') && atualId === id;
   const nomeParaId: Record<string, string> = { KOH: 'KOH', 'alumínio (raspas)': 'Al', 'ácido oxálico': 'acido', etanol: 'etanol', 'oxalato de sódio': 'oxalatoNa', KMnO4: 'kmno4', H2SO4: 'h2so4' };
 </script>
 
 <div class="bancada">
-  <!-- cabeçalho: modos e progresso -->
-  <div class="topo">
-    <div class="modos" role="group" aria-label="Modo do experimento">
-      {#each modos as m}
-        <button type="button" class="botao botao-secundario" aria-pressed={b.modo === m.id} onclick={() => escolherModo(m.id)}>{m.nome}</button>
-      {/each}
+  <!-- BANCADA 3D: o elemento principal da página (o 3D só carrega quando o aluno entra) -->
+  <section class="principal" aria-labelledby="t-3d">
+    <h2 id="t-3d" class="so-leitor">Bancada 3D</h2>
+    <div class="topo">
+      <div class="modos" role="group" aria-label="Modo do experimento">
+        {#each modos as m}
+          <button type="button" class="botao botao-secundario" aria-pressed={b.modo === m.id} onclick={() => escolherModo(m.id)}>{m.nome}</button>
+        {/each}
+      </div>
+      <p class="mono progresso" aria-live="polite">
+        Etapa {Math.min(b.etapa + 1, ETAPAS.length)}/{ETAPAS.length}{#if b.modo === 'sozinho'} · {'★'.repeat(b.estrelas)}{'☆'.repeat(3 - b.estrelas)}{/if}
+      </p>
     </div>
-    <p class="mono progresso" aria-live="polite">
-      Etapa {Math.min(b.etapa + 1, ETAPAS.length)}/{ETAPAS.length}{#if b.modo === 'sozinho'} · {'★'.repeat(b.estrelas)}{'☆'.repeat(3 - b.estrelas)}{/if}
-    </p>
-  </div>
-
-  <!-- balão do tutorial / objetivo -->
-  <div class="balao" aria-live="polite">
-    {#if b.concluido}
-      <p><strong>Experimento concluído.</strong> Veja o resultado e responda às perguntas no fim da página.</p>
-    {:else if b.modo === 'tutorial' || b.modo === 'demonstracao' || b.ajudaVisivel}
-      <p><strong>{b.atual.titulo}:</strong> {b.atual.instrucao}</p>
-    {:else if b.modo === 'sozinho'}
-      <p><strong>Objetivo:</strong> sintetizar o K₃[Al(C₂O₄)₃]·xH₂O, padronizar o KMnO₄, medir o oxalato e a água do produto e propor a fórmula.</p>
-      <button type="button" class="botao botao-secundario" onclick={() => b.pedirAjuda()}>Pedir ajuda</button>
-    {:else}
-      <p><strong>Bancada livre:</strong> tudo liberado, sem roteiro.</p>
+    {#if b.modo === 'sozinho' && !b.ajudaVisivel}
+      <p class="balao">Objetivo: sintetizar o K₃[Al(C₂O₄)₃]·xH₂O, padronizar o KMnO₄, medir o oxalato e a água do produto e propor a fórmula. <button type="button" class="botao botao-secundario" onclick={() => b.pedirAjuda()}>Pedir ajuda</button></p>
+    {:else if b.modo === 'livre'}
+      <p class="balao">Bancada livre: tudo liberado, sem roteiro.</p>
+    {:else if b.concluido}
+      <p class="balao"><strong>Experimento concluído.</strong> Veja o resultado e a discussão abaixo.</p>
     {/if}
-  </div>
-
-  {#if b.mensagem}
-    <p class={`msg ${b.mensagem.tipo}`} role="status">{b.mensagem.texto}</p>
-  {/if}
-
-  <!-- SEGURANÇA -->
-  <section class="cartao" class:foco={foco('seguranca')} aria-labelledby="t-seg">
-    <h3 id="t-seg">1. Segurança</h3>
-    <ul class="fichas">
-      {#each dados.reagentes_seguranca.lista as r}
-        <li><a href={r.url} target="_blank" rel="noopener" onclick={() => nomeParaId[r.nome] && b.abrirFicha(nomeParaId[r.nome])}>{r.nome}</a> <span class="legenda">(PubChem CID {r.cid})</span></li>
-      {/each}
-    </ul>
-    <p class="legenda">Classificação GHS oficial em cada link; a FISPQ do fornecedor é o documento que vale no laboratório. Na bancada 3D, cada frasco tem a sua ficha. Abertas: {b.fichasAbertas.length}/{FICHAS.length}{b.fichasLidas ? ' ✓' : ''}.</p>
-  </section>
-
-  <!-- METODOLOGIA -->
-  <section class="cartao metodo" aria-labelledby="t-met">
-    <h3 id="t-met">2. Metodologia passo a passo</h3>
-    <p class="legenda">
-      Quantidades <strong>provisórias</strong> ([PENDENTE_FONTE]) para conferir em J. C. Bailar Jr. e E. M. Jones, <em>Inorganic Syntheses</em>, vol. 1, 1939, p. 36;
-      texto em palavras próprias; massas molares pelos pesos atômicos IUPAC/CIAAW. Padronização e estequiometria: Skoog, <em>Fundamentos de Química Analítica</em>, 8ª ed., caps. 19–20 (página a conferir).
-    </p>
-
-    <h4>Etapa 1. Síntese do sal de potássio</h4>
-    <p>O alumínio, anfótero, dissolve no KOH quente e vira [Al(OH)₄]⁻ (com H₂). O ácido oxálico troca as hidroxilas por oxalato e o complexo cristaliza quando o meio esfria e recebe etanol.</p>
-    <ol>
-      <li>Pese <strong>{fmt(S[1].massa_g!, 1)} g de KOH</strong> e dissolva em <strong>{S[1].volume_agua_mL} mL de água</strong> no béquer; junte <strong>{fmt(S[0].massa_g!, 1)} g de Al</strong> em raspas.</li>
-      <li>Ferva na chapa por cerca de <strong>{LIM.dissolver_min} min</strong>, até o Al sumir (bolhas de H₂).</li>
-      <li>Filtre <strong>ainda quente</strong> no funil de Büchner.</li>
-      <li>Junte, aos poucos, <strong>{fmt(S[2].massa_g!, 1)} g de ácido oxálico</strong> (assumido di-hidratado), agitando.</li>
-      <li>Deixe esfriar até perto da ambiente, junte <strong>{S[3].volume_mL} mL de etanol</strong> e leve ao <strong>banho de gelo por cerca de {LIM.gelo_min} min</strong>.</li>
-      <li>Filtre os cristais, lave com etanol gelado e seque ao ar.</li>
-    </ol>
-    <p class="conta mono">n(Al) = {fmt(S[0].massa_g! / MM.Al, 4)} mol · n(KOH) = {fmt(S[1].massa_g! / MM.KOH, 4)} mol · n(H₂C₂O₄·2H₂O) = {fmt(S[2].massa_g! / MM.acidoDiHidratado, 4)} mol<br />
-      Al + 3 KOH + 3 H₂C₂O₄ → K₃[Al(C₂O₄)₃] + 3/2 H₂ + 3 H₂O (1 : 3 : 3)<br />
-      limitante pela proporção: {TEORICO.limitante} → n(sal) = {fmt(TEORICO.nProduto, 4)} mol × {fmt(mmSal3, 2)} g/mol (com 3 H₂O) = {fmt(TEORICO.teorico_g, 2)} g teóricos<br />
-      rendimento = m obtida ÷ m teórica × 100{#if b.rendimentoPct !== null} = {fmt(b.massaProduto ?? 0, 3)} g ÷ {fmt(b.teoricoReal.teorico_g, 3)} g = {fmt(b.rendimentoPct, 1)}%{/if}</p>
-
-    <h4>Etapa 2. Padronizar o KMnO₄ com oxalato de sódio</h4>
-    <p>O permanganato não é padrão primário. O oxalato de sódio é: pesa-se, dissolve-se em água com H₂SO₄ e aquece-se a ≈ {dados.padronizacao_kmno4.temperatura_C} °C (a frio, a reação é lenta). A primeira gota demora a descorar; depois o Mn²⁺ formado catalisa. O ponto final é o rosa que fica por {dados.padronizacao_kmno4.criterio_ponto_final.replace('cor rósea que persiste pelo menos ', '')}.</p>
-    <ol>
-      <li>Pese cerca de <strong>{fmt(mPadrao, 3)} g de Na₂C₂O₄</strong> (faça pelo menos 3 massas diferentes) e ponha no Erlenmeyer com <strong>{dados.padronizacao_kmno4.agua_mL} mL de água</strong> e <strong>{dados.padronizacao_kmno4.h2so4_mL} mL de H₂SO₄ {fmt(dados.padronizacao_kmno4.h2so4_mol_L, 0)} mol/L</strong>.</li>
-      <li>Aqueça na chapa a ≈ 60 °C, leve sob a bureta e titule até o rosa persistir.</li>
-    </ol>
-    <p class="conta mono">5 C₂O₄²⁻ + 2 MnO₄⁻ + 16 H⁺ → 10 CO₂ + 2 Mn²⁺ + 8 H₂O (n(oxalato) = 2,5 · n(MnO₄⁻))<br />
-      esperado para {fmt(mPadrao, 3)} g com c ≈ {fmt(cNominal, 3)} mol/L: V = ({fmt(mPadrao, 3)} g ÷ {fmt(MM.oxalatoDeSodio, 2)} g/mol) ÷ 2,5 ÷ {fmt(cNominal, 3)} mol/L = {fmt(vEsperadoPadrao, 1)} mL<br />
-      c = (m/M) ÷ 2,5 ÷ V{#if b.cKMnO4 !== null} = {fmt(b.cKMnO4, 4)} mol/L (a sua, pela reta V × m){/if}</p>
-
-    <h4>Etapa 3. Oxalato e água no produto</h4>
-    <ol>
-      <li>Antes de titular a amostra, <strong>preveja</strong> o volume (caderno, na bancada 3D).</li>
-      <li>Titule cerca de <strong>{fmt(dados.analise_amostra.massa_alvo_g, 3)} g do produto</strong>, em duplicata, como no padrão.</li>
-      <li>Macere cerca de <strong>{fmt(dados.hidratacao.massa_alvo_g, 3)} g</strong>, aqueça na estufa a {dados.hidratacao.estufa_C[0]}–{dados.hidratacao.estufa_C[1]} °C e pese a cada ciclo até a massa ficar constante.</li>
-    </ol>
-    <p class="conta mono">w(C₂O₄) = 2,5 · c · V · M(C₂O₄) ÷ m{#if b.wOxalatoMedida !== null} = {fmt(100 * b.wOxalatoMedida, 1)}%{/if}<br />
-      w(H₂O) = (m₀ − m_final) ÷ m₀{#if b.fAguaMedida !== null} = {fmt(100 * b.fAguaMedida, 1)}%{/if}<br />
-      K<sub>2n−3</sub>[Al(C₂O₄)<sub>n</sub>]·xH₂O: ache n e x que reproduzem as duas frações (caderno, na bancada 3D).</p>
-  </section>
-
-  <!-- BANCADA 3D: o recurso principal (carrega só quando o aluno entra) -->
-  <section class="cartao principal" aria-labelledby="t-3d">
-    <h3 id="t-3d">3. Bancada 3D</h3>
     {#if !cena3D}
       <div class="poster">
-        <p>Toque nos objetos da bancada: pese os reagentes na balança, ferva o Al com KOH na chapa, filtre a vácuo, esfrie no gelo, seque na estufa,
-          padronize o KMnO₄ girando a torneira da bureta e destine cada resíduo à bombona certa.</p>
-        <button type="button" class="botao botao-principal" onclick={() => (cena3D = import('./Bancada3DOxalato.svelte'))}>Entrar na bancada 3D</button>
+        <p>Toque nos objetos da bancada: pese os reagentes, ferva o Al com KOH na chapa, filtre a vácuo, esfrie no gelo, seque na estufa, padronize o KMnO₄ girando a torneira da bureta e destine cada resíduo à bombona certa. Os quatro quadros nas paredes explicam a ideia por trás.</p>
+        <button type="button" class="botao botao-principal" onclick={abrir3D}>Entrar na bancada 3D</button>
         <p class="legenda">Carrega o 3D só agora (cerca de 700 KB).</p>
       </div>
     {:else}
@@ -186,9 +156,27 @@
       {:then mod}
         <mod.default {b} />
       {:catch}
-        <p class="legenda" role="status">O 3D não carregou neste aparelho (precisa de WebGL). A metodologia acima e as perguntas abaixo continuam valendo.</p>
+        <p class="legenda" role="status">O 3D não carregou neste aparelho (precisa de WebGL). O fluxograma e a discussão abaixo continuam valendo.</p>
       {/await}
     {/if}
+  </section>
+
+  {#if b.mensagem && !cena3D}
+    <p class={`msg ${b.mensagem.tipo}`} role="status">{b.mensagem.texto}</p>
+  {/if}
+
+  <!-- METODOLOGIA: fluxograma ligado ao motor (toque numa caixa para ver a conta) -->
+  <section class="cartao" aria-labelledby="t-met">
+    <h3 id="t-met">Metodologia</h3>
+    <p class="legenda">Toque numa etapa para ver a conta. Quantidades <strong>provisórias</strong> ([PENDENTE_FONTE]); método de origem em J. C. Bailar Jr. e E. M. Jones, <em>Inorganic Syntheses</em>, vol. 1, 1939, p. 36 (a conferir); estequiometria da titulação em Skoog, <em>Fundamentos de Química Analítica</em>, 8ª ed., caps. 19–20 (página a conferir). Texto em palavras próprias.</p>
+    <FluxogramaMetodo etapas={etapasFluxo} atual={etapaFluxo} concluidas={feitasFluxo} />
+  </section>
+
+  <!-- SEGURANÇA -->
+  <section class="cartao" class:foco={foco('seguranca')} aria-labelledby="t-seg">
+    <h3 id="t-seg">Segurança</h3>
+    <ListaSeguranca {reagentes} confirmado={b.fichasLidas} aoConfirmar={() => b.lerFichas()} />
+    <p class="legenda">A FISPQ do fornecedor é o documento que vale no laboratório. Fichas abertas na bancada 3D: {b.fichasAbertas.length}/{FICHAS.length}.</p>
   </section>
 
   <!-- CADERNO, GRÁFICO E RESULTADO -->
@@ -220,6 +208,7 @@
       </svg>
       {#if reta && b.padronizadoPorReta}
         <p class="mono">inclinação {fmt(reta.inclinacao, 1)} mL/g · R² {fmt(reta.r2, 4)} · c(KMnO₄) = {fmt(b.padronizadoPorReta.c, 4)} mol/L</p>
+        <p>Concentração: <FormulaPopover rotulo="c = (m/M) ÷ (2,5 · V)" calculo={String.raw`$c = \dfrac{m/M}{2{,}5\,V}$, com $m$ a massa de Na₂C₂O₄ e $V$ o volume de KMnO₄ (a reta dá a inclinação $V/m$).`} /></p>
         <p><strong>Erro frente ao valor da simulação:</strong> <span class="mono">{fmt(b.erroPadronizacaoPct ?? 0, 2)}%</span>.</p>
       {:else}
         <p class="legenda">Titule o padrão com 3 ou mais massas diferentes para ver a reta.</p>
@@ -231,10 +220,9 @@
     </section>
   </div>
 
-  <!-- PERGUNTAS -->
-  <section class="cartao" aria-labelledby="t-perg">
-    <h3 id="t-perg">Perguntas</h3>
-    <PerguntasOxalato {b} />
+  <!-- DISCUSSÃO DO EXPERIMENTO -->
+  <section class="cartao" aria-label="Discussão do experimento">
+    <DiscussaoExperimento {cartoes} />
   </section>
 
   <button type="button" class="botao botao-secundario recomecar" onclick={() => { parar(); b.recomecar(); }}>Recomeçar o experimento</button>
@@ -261,14 +249,15 @@
   th, td { text-align: left; padding: var(--espaco-1) var(--espaco-2); border-bottom: var(--borda-fina) solid var(--borda); }
   svg { width: 100%; height: auto; }
   .eixo { stroke: var(--texto-secundario); stroke-width: 1.5; }
-  .marca { fill: var(--texto-secundario); font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); }
+  .marca { fill: var(--texto-secundario); font-family: var(--fonte-mono); font-size: 8.5px; }
   .reta { stroke: var(--destaque); stroke-width: 2; }
   .ponto { fill: var(--superficie); stroke: var(--texto); stroke-width: 2; }
   .metodo h4 { margin: var(--espaco-2) 0 0; }
   .metodo ol { margin: 0; padding-left: var(--espaco-4); display: grid; gap: var(--espaco-1); }
   .metodo p { margin: 0; }
   .conta { padding: var(--espaco-2) var(--espaco-3); border-radius: var(--raio-sm); background: var(--fundo); font-size: var(--tamanho-rotulo); }
-  .principal { gap: var(--espaco-3); }
+  .principal { display: grid; gap: var(--espaco-3); }
+  .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .poster { display: grid; gap: var(--espaco-2); justify-items: start; padding: var(--espaco-5) var(--espaco-4); border-radius: var(--raio-md); background: var(--fundo); }
   .poster p { margin: 0; max-width: 60ch; }
   @media (max-width: 700px) { .principal { padding-inline: var(--espaco-1); } }

@@ -16,6 +16,7 @@ import { frascoReagente, vidroDeRelogio } from './frascoReagente';
 import { bombonaResiduo } from './recipienteResiduo';
 import { banhoDeGelo, chapaAgitadora, termometro } from './chapa';
 import { suporteComBureta } from './bureta';
+import { quadroNaParede } from './quadroParede';
 import { alturaParaVolume, erlenmeyer } from './erlenmeyer';
 import { conjuntoBuchner, pissetaEtanol } from './funilBuchner';
 import { estufa, pesaFiltro } from './estufa';
@@ -43,7 +44,7 @@ export const DESTINOS = [
 
 export const POSICOES = {
   bq: { mesa: new THREE.Vector3(-80, 0, 8), chapa: new THREE.Vector3(-90, 9.7, -17.8), gelo: new THREE.Vector3(-50, 2.6, -12) },
-  erl: { mesa: new THREE.Vector3(-68, 0, 3), chapa: new THREE.Vector3(-90, 9.7, -17.8), bureta: new THREE.Vector3(120, 1.2, -14) },
+  erl: { mesa: new THREE.Vector3(-68, 0, 3), chapa: new THREE.Vector3(-90, 9.7, -17.8), bureta: new THREE.Vector3(88, 1.2, -14) },
 };
 
 const mm = (v: number) => v / 10;
@@ -73,16 +74,24 @@ export function criarCenaOxalato(container: HTMLElement) {
     rotulos[nome] = { el, obj };
     return rotulos[nome];
   }
+  // só aparecem os rótulos relevantes à etapa/seleção (a tela informa quais); null = todos
+  let relevantes: Set<string> | null = null;
+  const conteudoRotulo: Record<string, string | null> = {};
   function setRotulo(nome: string, html: string | null) {
     const r = rotulos[nome];
     if (!r) return;
-    r.obj.visible = !!html;
+    conteudoRotulo[nome] = html;
+    r.obj.visible = !!html && (!relevantes || relevantes.has(nome));
     if (html !== null && r.el.innerHTML !== html) r.el.innerHTML = html;
+  }
+  function filtrarRotulos(nomes: string[] | null) {
+    relevantes = nomes ? new Set(nomes) : null;
+    for (const n of Object.keys(rotulos)) rotulos[n].obj.visible = !!conteudoRotulo[n] && (!relevantes || relevantes.has(n));
   }
 
   // ---------------- peças fixas ----------------
   // balança + vidro de relógio no prato
-  const bal = por(balancaAnalitica(pb.balanca as never), -135, -14);
+  const bal = por(balancaAnalitica(pb.balanca as never), -135, -20);
   const vidroR = vidroDeRelogio(pb.vidro_de_relogio as never);
   bal.grupo.add(vidroR.grupo);
   vidroR.grupo.position.copy(bal.pratoPos);
@@ -131,11 +140,16 @@ export function criarCenaOxalato(container: HTMLElement) {
   const funil = por(conjuntoBuchner({ ...pf, buchner: pf.buchner, kitassato: pf.kitassato } as never), -12, -12);
   funil.setPapel('seco');
   novoRotulo('funil', funil.grupo, [0, 28, 0]);
-  const est = por(estufa(pf.estufa as never), 50, -14);
+  const est = por(estufa(pf.estufa as never), 40, -14);
   novoRotulo('estufa', est.grupo, [0, pf.estufa.altura_cm + 4, 0]);
-  const bur = por(suporteComBureta({ volume_mL: 50 }), 120, -14);
+  const bur = por(suporteComBureta({ volume_mL: 50 }), 88, -14);
   bur.setVolume(50);
   novoRotulo('bureta', bur.grupo, [1.6, 30, 0], 'cima');
+
+  // ---------------- quadros nas paredes (um por lousa; o texto ampliado vem da tela) ----------------
+  dados.bancada3d.quadros.forEach((q, i) => {
+    f.adicionarPeca(quadroNaParede({ titulo: q.titulo, texto: q.curto, largura: 62, altura: 40, posicao: [-118 + i * 78, 80], alvo: q.alvo, tipo: 'negro' }));
+  });
 
   // ---------------- vidraria móvel: béquer da síntese e Erlenmeyer ----------------
   const bq = bequer(dados.bancada3d.bequer_100mL);
@@ -196,7 +210,7 @@ export function criarCenaOxalato(container: HTMLElement) {
   ralo.position.y = 4.25;
   const torneiraPia = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, 4, -8), new THREE.Vector3(0, 11, -8), new THREE.Vector3(0, 12, -5), new THREE.Vector3(0, 10.5, -3)]), 12, 0.45, 8), metal('#d8dde3', 0.25));
   pia.add(cuba, bacia, ralo, torneiraPia);
-  por({ grupo: pia, alvos: { pia } }, 157, 10);
+  por({ grupo: pia, alvos: { pia } }, 150, 14);
   novoRotulo('pia', pia, [0, 13, 0]);
   setRotulo('pia', 'pia');
 
@@ -231,9 +245,9 @@ export function criarCenaOxalato(container: HTMLElement) {
     novoRotulo(r.alvo, b.grupo, [0, 9.2, 0], 'cima balao');
   });
   const bombonas: Record<string, ReturnType<typeof bombonaResiduo>> = {};
-  ([['ácidos/bases aquosos', '#2f7bbf', 90], ['metais pesados', '#c9a227', 110], ['orgânico não halogenado', '#e0702b', 130]] as const).forEach(([tipo, cor, x]) => {
+  ([['ácidos/bases aquosos', '#2f7bbf', 122], ['metais pesados', '#c9a227', 140], ['orgânico não halogenado', '#e0702b', 158]] as const).forEach(([tipo, cor, x]) => {
     const b = bombonaResiduo({ tipo, cor });
-    por(b, x, 8);
+    por(b, x, -6);
     b.setNivel(0.1);
     bombonas[tipo] = b;
   });
@@ -280,8 +294,42 @@ export function criarCenaOxalato(container: HTMLElement) {
   prenderTermometro(null);
 
   // ---------------- estado vindo da tela ----------------
+  // ---------------- foco por objeto: nomes que a tela usa → grupo inteiro na cena ----------------
+  const grupoDe: Record<string, THREE.Object3D> = {
+    balanca: bal.grupo, bequer: bq.grupo, chapa: chapa.grupo, 'banho-gelo': gelo.grupo, funil: funil.grupo,
+    estufa: est.grupo, bureta: bur.grupo, erlenmeyer: er.grupo, caderno, pia,
+  };
+  for (const [id, fr] of Object.entries(frascos)) grupoDe[`frasco-${id}`] = fr.grupo;
+  for (const r of RESIDUOS) grupoDe[r.alvo] = resBq[r.id].grupo;
+  for (const [tipo, b] of Object.entries(bombonas)) grupoDe[`residuo-${tipo}`] = b.grupo;
+  const objetoFoco = (id: string) => {
+    const g = grupoDe[id] ?? f.objetos[id];
+    if (!g) return null;
+    const chave = 'foco:' + id;
+    f.objetos[chave] = g;
+    return chave;
+  };
+
   const cena = {
     fabrica: f,
+    /** enquadra o objeto (câmera trata a oclusão); devolve quando a câmera chega */
+    focarObjeto: (id: string, dur?: number) => {
+      const c = objetoFoco(id);
+      // objetos pequenos ficam menores no quadro para sobrar lugar à janela de ações ao lado
+      const grande = ['balanca', 'estufa', 'bureta', 'funil', 'chapa', 'banho-gelo', 'pia'].includes(id) || id.startsWith('residuo-');
+      return c ? f.focarObjeto(c, { dur, margem: (grande ? 1.7 : 2.6) * (container.clientWidth < 700 ? 1.15 : 1) }) : f.focar('geral');
+    },
+    /** posição da janela de ações ao lado do objeto (px no palco); só depois do foco terminar */
+    posicaoJanela: (id: string, janela: { w: number; h: number }) => {
+      const c = objetoFoco(id);
+      return c ? f.posicaoJanelaAcoes(c, janela) : null;
+    },
+    /** rótulos: só os desta lista aparecem; os que se sobrepõem recolhem (o ativo vence) */
+    rotulosRelevantes: (nomes: string[] | null, ativos: string[]) => {
+      filtrarRotulos(nomes);
+      f.anticolisaoRotulos(ativos.map((a) => objetoFoco(a)).filter((x): x is string => !!x));
+    },
+    liberarTransparencias: () => f.liberarTransparencias(),
     ancoraLupaErl: document.createElement('div'),
     ancoraLupaCristal: document.createElement('div'),
     aoTocar: (cb: (a: string) => void) => f.aoTocar(cb),
@@ -494,7 +542,7 @@ export function criarCenaOxalato(container: HTMLElement) {
   objLupaErl.visible = false;
   er.grupo.add(objLupaErl);
   const objLupaCristal = new CSS2DObject(cena.ancoraLupaCristal);
-  objLupaCristal.position.set(8, 24, 0);
+  objLupaCristal.position.set(10, 17, 0);
   objLupaCristal.center.set(0, 0.5);
   objLupaCristal.visible = false;
   funil.grupo.add(objLupaCristal);
@@ -512,18 +560,18 @@ export function criarCenaOxalato(container: HTMLElement) {
 
   // ---------------- câmera ----------------
   const mobile = () => container.clientWidth < 700;
-  f.registrarVisao('geral', () => (mobile() ? V([-85, 70, 205], [-85, 24, -4]) : V([0, 185, 350], [0, 4, -4])));
+  f.registrarVisao('geral', () => (mobile() ? V([-85, 70, 205], [-85, 24, -4]) : V([0, 140, 330], [0, 44, -8])));
   f.registrarVisao('pesagem', () => (mobile() ? V([-135, 44, 78], [-135, 14, -8]) : V([-130, 36, 66], [-132, 14, -8])));
   f.registrarVisao('frascos', () => (mobile() ? V([-125, 30, 70], [-125, 6, 14]) : V([-125, 26, 66], [-122, 6, 14])));
   f.registrarVisao('chapa', () => (mobile() ? V([-86, 44, 40], [-88, 12, -16]) : V([-82, 34, 38], [-88, 12, -16])));
   f.registrarVisao('reacao', () => (mobile() ? V([-60, 62, 74], [-60, 8, -10]) : V([-58, 44, 76], [-56, 8, -10])));
   f.registrarVisao('gelo', () => V([-46, 26, 28], [-50, 5, -12]));
   f.registrarVisao('funil', () => (mobile() ? V([-4, 38, 44], [0, 12, -12]) : V([-4, 28, 42], [2, 12, -12])));
-  f.registrarVisao('estufa', () => (mobile() ? V([50, 44, 66], [50, 28, -12]) : V([50, 38, 66], [50, 28, -12])));
-  f.registrarVisao('dentro', () => V([50, 54, 30], [50, 24, -16]));
-  f.registrarVisao('bureta', () => (mobile() ? V([120, 52, 150], [120, 44, -14]) : V([128, 50, 124], [120, 42, -14])));
-  f.registrarVisao('titulacao', () => (mobile() ? V([118, 26, 52], [120, 14, -14]) : V([124, 24, 44], [120, 14, -14])));
-  f.registrarVisao('residuos', () => (mobile() ? V([100, 50, 90], [98, 8, 12]) : V([98, 36, 80], [100, 8, 12])));
+  f.registrarVisao('estufa', () => (mobile() ? V([40, 44, 66], [40, 28, -12]) : V([40, 38, 66], [40, 28, -12])));
+  f.registrarVisao('dentro', () => V([40, 54, 30], [40, 24, -16]));
+  f.registrarVisao('bureta', () => (mobile() ? V([88, 52, 150], [88, 44, -14]) : V([96, 50, 124], [88, 42, -14])));
+  f.registrarVisao('titulacao', () => (mobile() ? V([90, 40, 70], [88, 14, -14]) : V([92, 34, 46], [88, 12, -14])));
+  f.registrarVisao('residuos', () => (mobile() ? V([140, 50, 90], [140, 14, 4]) : V([140, 40, 74], [140, 14, 4])));
   f.registrarVisao('caderno', () => V([-30, 30, 50], [-30, 0, 16]));
   f.iniciarCamera();
 
