@@ -1,0 +1,50 @@
+---
+// oxalato-aluminato.astro — Bancada 2 do laboratório virtual:
+// síntese do K3[Al(C2O4)3] e análise por permanganometria (fórmula e água de hidratação).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaOxalato from '../../components/lab/bancada/BancadaOxalato.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Trisoxalatoaluminato de potássio: síntese e permanganometria" descricao="Sintetize o K₃[Al(C₂O₄)₃], padronize o KMnO₄, titule o oxalato, meça a água de hidratação e proponha a fórmula a partir dos seus dados.">
+  <div class="container pagina">
+  <h1>K₃[Al(C₂O₄)₃]: síntese e permanganometria</h1>
+  <p class="texto">Sintetize o trisoxalatoaluminato(III) de potássio, padronize o KMnO₄ com oxalato de sódio, titule o oxalato do produto, meça a água de hidratação e proponha a fórmula a partir dos seus dados.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  <AvisoRevisao />
+
+  <div class="lousas">
+    <section class="cartao">
+      <h2>Lousa 1 · O complexo</h2>
+      <p>O alumínio, anfótero, dissolve em base como [Al(OH)₄]⁻. O ácido oxálico entrega três oxalatos bidentados e o octaedro [Al(C₂O₄)₃]³⁻ se forma; é um complexo aniônico, com três K⁺ de contraíon. Método de origem: Bailar e Jones, <em>Inorganic Syntheses</em>, vol. 1, p. 36 (a conferir).</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 2 · Permanganometria</h2>
+      <p>Em meio ácido e a quente, 5 C₂O₄²⁻ reagem com 2 MnO₄⁻. O permanganato é roxo, o Mn²⁺ é incolor: a primeira gota em excesso dá a cor rósea do ponto final. O Mn²⁺ formado catalisa a reação (autocatálise).</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 3 · Fórmula a partir de dados</h2>
+      <p>A titulação dá a fração de oxalato; a estufa dá a fração de água. Uma fórmula só é boa se prever as duas. O Al não é medido: a fórmula é uma hipótese que os dados sustentam ou derrubam.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 4 · Segurança primeiro</h2>
+      <p>KOH corrosivo, ácido oxálico tóxico, KMnO₄ oxidante forte e H₂SO₄ concentrado exigem EPI e capela. A etapa final traz as fichas GHS e o tratamento de cada resíduo.</p>
+    </section>
+  </div>
+
+  <section class="largura" aria-labelledby="t-bancada">
+    <h2 id="t-bancada">Bancada</h2>
+    <BancadaOxalato client:visible />
+  </section>
+
+  <p class="legenda">Valores em <code>src/data/lab/oxalato-aluminato-bancada.json</code>. As quantidades são <strong>provisórias</strong> e estão marcadas <code>[PENDENTE_FONTE]</code> até a conferência no artigo primário. Estado de revisão: IA.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .lousas { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espaco-6) * 4)), 1fr)); width: 100%; }
+  .lousas h2 { font-size: var(--tamanho-h3); line-height: var(--linha-h3); margin: 0 0 var(--espaco-2); }
+  .largura { width: 100%; }
+</style>

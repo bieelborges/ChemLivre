@@ -297,6 +297,15 @@ artifício (espectros atômicos), água dura (precipitação).
 
 Ordem de construção (decisão de 26/11/2026): primeiro a bancada de **síntese do [Co(acac)₃] + UV-Vis**; depois a **Titulação**.
 
+## 14b. Bancada 2 (Inorgânica): K₃[Al(C₂O₄)₃] + permanganometria
+
+- **Rota:** `/laboratorio/oxalato-aluminato` · dados `src/data/lab/oxalato-aluminato-bancada.json` · motor `src/lab/motor/oxalato.svelte.ts` · modelos `src/lab/modelos/{oxalato-sintese,permanganometria,formula-hidratacao}.ts` · tela `src/components/lab/bancada/BancadaOxalato.svelte`.
+- **Etapas:** síntese (passos em ordem) → rendimento (limitante calculado) → padronização do KMnO₄ com Na₂C₂O₄ (3+ massas; reta V × massa) → previsão antes de ver (slider) → titulação do produto (duplicata, curva E × V) → água de hidratação (massa constante) → fórmula proposta (n e x) → segurança GHS e resíduos (obrigatória, ao final).
+- **Química:** 5 C₂O₄²⁻ + 2 MnO₄⁻ + 16 H⁺ → 10 CO₂ + 2 Mn²⁺ + 8 H₂O; E° do MnO₄⁻/Mn²⁺ vem de `src/lib/redox.ts`/`redox.json` (cadeia do Latimer); autocatálise só qualitativa.
+- **Dados provisórios:** quantidades, tempos e temperaturas são `[PENDENTE_FONTE]` (trocar pelo artigo primário, Bailar e Jones, *Inorg. Synth.* 1, 36); E°(CO₂/H₂C₂O₄), CIDs do PubChem e grau de hidratação também. Constantes da simulação (c verdadeira do KMnO₄, rendimento, razão de secagem) ficam no bloco `simulacao` e não são dados da literatura.
+- **Zoom molecular:** versão leve em SVG girável (octaedro, três oxalatos bidentados, Δ/Λ); 3D pesado (3Dmol) ainda não incluído.
+- **Demonstração testada:** `src/lab/motor/oxalato.test.ts` (R² > 0,99 na reta de padronização, erro < 5%, fórmula confere).
+
 ## 15. Requisitos gerais
 
 - Funciona com mouse, toque e teclado; acessibilidade com leituras anunciadas
