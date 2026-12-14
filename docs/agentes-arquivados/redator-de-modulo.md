@@ -26,5 +26,5 @@ Novas (provas e livros servem só de **modelo**); misture tipos do esquema em `s
 - **Leia só o contrato e os arquivos que ele aponta.** Não leia `CLAUDE.md`, `docs/AGENTES.md` nem `docs/MODELO_DE_MODULO.md` inteiros: o contrato já resume o que importa.
 - **Fontes:** use o mapa de fontes do bibliografo; para conferir, `grep` em `referencias-texto/` (marcas `=== p. N (PDF) ===`). Não abra PDF nem imagem.
 - **Nunca invente valor.** Sem fonte com página impressa: `[PENDENTE_FONTE]` e avise. Palavras próprias, nada copiado. `referencias/` nunca vai ao Git.
-- **Testes:** rode só os de conteúdo (`npx vitest run src/lib/visual-integridade src/lib/revisao`). A suíte inteira e o build ficam com o coordenador. Não faça commit.
+- **Testes:** rode só os de conteúdo (`npx vitest run --reporter=dot src/lib/visual-integridade src/lib/revisao`). A suíte inteira e o build ficam com o coordenador. Não faça commit.
 - **Uma entrega só**, sem pedir rodada extra. Relatório curto: **Feito** · **Testes** · **Dúvidas para o Gabriel** · **Para o coordenador**.

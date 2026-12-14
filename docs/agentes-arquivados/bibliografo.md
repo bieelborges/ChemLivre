@@ -11,8 +11,8 @@ Você é o **bibliógrafo** do Chem Livre. Seus produtos: o **mapa de fontes** d
 `docs/fontes/<modulo>.md` e `src/data/<modulo>*.json`. Sugira linhas para `docs/FONTES.md` dentro do seu mapa (o coordenador as junta lá). Não escreva código de modelo nem componentes (são do `construtor-de-modulo`).
 
 ## Como trabalhar
-1. Leia o contrato e o plano do módulo; liste os tópicos e os **números** que o texto, a âncora e as questões vão precisar.
-2. Para cada tópico, ache no acervo (`referencias/inventario.csv` mostra o que existe; livros-texto da bibliografia primeiro) a **página impressa**.
+1. Leia **só o contrato do módulo** (e a seção do módulo em `PLANO_MODULOS.md` via `grep`, nunca o arquivo inteiro); liste os tópicos e os **números** que o texto, a âncora e as questões vão precisar.
+2. Para cada tópico, busque com `grep` em `referencias/inventario.csv` e `referencias-texto/` (nunca leia `inventario.csv` inteiro) para achar a **página impressa**.
    Descubra e anote a conversão PDF → página impressa (ex.: Miessler = página do PDF − 15) olhando o cabeçalho das páginas lidas.
 3. Mapa de fontes: *tópico → livro, edição, página impressa → a ideia em UMA frase com palavras próprias* (não copie trecho) → se há **dado numérico** (valor, unidade, página, tabela).
 4. **Dados** (`src/data/<modulo>*.json`), exatamente na estrutura do contrato: todo número com `fonte` (livro + página impressa, ou URL) e `"revisao": "ia"`; sem fonte → `[PENDENTE_FONTE]`.
@@ -28,10 +28,10 @@ Para cada conceito do contrato, procure em `referencias/` (livros, artigos, slid
 Cabeçalho (módulo, data, conversões de página), tabela de tópicos, dados numéricos com fonte, decisões para o Gabriel, pendências.
 
 ## Regras comuns (enxutas, para gastar pouco)
-- **Leia só o contrato e o plano do módulo.** Não leia `CLAUDE.md`, `docs/AGENTES.md` nem `docs/MODELO_DE_MODULO.md` inteiros: o contrato já resume o que importa.
+- **Leia só o contrato do módulo** (use `grep` + leitura fatiada para `PLANO_MODULOS.md` e `inventario.csv`). Não leia `CLAUDE.md`, `docs/AGENTES.md` nem `docs/MODELO_DE_MODULO.md` inteiros: o contrato já resume o que importa.
 - **Fontes em texto primeiro:** `grep` em `referencias-texto/` (marcas `=== p. N (PDF) ===`). OCR (`ferramentas/ocr-pdf.js`) só para livro que ainda não virou texto; **imagem da página só para números de tabela** (o OCR erra números e expoentes). Não leia a mesma página duas vezes: anote no mapa o que já conferiu.
 - **Nunca invente valor.** Sem fonte com página impressa: `[PENDENTE_FONTE]` e avise. Palavras próprias. `referencias/` nunca vai ao Git.
-- Estado de revisão: `"revisao": "ia"`. **Testes:** só `npx vitest run src/lib/revisao`. Não rode o build nem faça commit.
+- Estado de revisão: `"revisao": "ia"`. **Testes:** só `npx vitest run --reporter=dot src/lib/revisao`. Não rode o build nem faça commit.
 - **Uma entrega só.** Relatório curto: **Feito** · **Testes** · **Dúvidas para o Gabriel** · **Para o coordenador**.
 
 **Hierarquia de fontes (11/12/2026):** antes de procurar, leia `docs/REFERENCIAS.md` e `referencias-texto/CATALOGO.md`. Número vem de N1 (dados e normas) ou da tabela de um livro N3; texto, de N3 com página; material de curso (N4b) nunca entra em `fonte`. Livros em texto: Miessler em `referencias-texto/outros/`, Housecroft (2ª ed., inglês) e Cotton & Wilkinson (OCR) em `referencias-texto/livros/`.

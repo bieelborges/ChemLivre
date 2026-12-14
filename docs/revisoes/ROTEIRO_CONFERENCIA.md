@@ -19,11 +19,11 @@
 
 | ✓ | O que decidir | Onde ver |
 |---|---|---|
-| [ ] | **Seletores `<select>` no motor de questões** (`QuestaoInterativa`, usado por todos): trocar por botões ‹ › ou arrastar? | `src/components/questoes/` · ex.: Q05 do módulo 3 |
-| [ ] | **Legenda de cor dos mapas:** 6 degraus com valor em cada limite, ou degradê contínuo (a regra pedia contínuo)? | Tabela periódica do módulo 1 |
-| [ ] | **Fontes lidas só em tabela secundária** (Cordero 2008, Bondi/Mantina, Clementi–Raimondi 1963, hoje da Wikipédia): conferir nos artigos (acesso UFSC/CAPES) | `src/data/estrutura-atomica*.json` |
-| [ ] | **Alternadores "teste"** (raio covalente × van der Waals; Slater × Clementi–Raimondi; 3D × 2D e painel × uma pergunta (simetria); livre × guiado e SVG × 3D (TLV/TOM)): escolher o padrão de cada um | nas páginas dos módulos 1, 3 e 4 |
-| [ ] | **Achados moderados da auditoria** (landmark duplicado, alvos de toque pequenos nos termos e em "Reportar erro") | `docs/revisoes/auditoria-ux.md` |
+| [ ARRASTAR ] | **Seletores `<select>` no motor de questões** (`QuestaoInterativa`, usado por todos): trocar por botões ‹ › ou arrastar? | `src/components/questoes/` · ex.: Q05 do módulo 3 |
+| [ DEGRADE CONTINUO ] | **Legenda de cor dos mapas:** 6 degraus com valor em cada limite, ou degradê contínuo (a regra pedia contínuo)? | Tabela periódica do módulo 1 |
+| [ NOVAS FONTES ADICIONADAS EM REFERENCIAS-TEXTO ] | **Fontes lidas só em tabela secundária** (Cordero 2008, Bondi/Mantina, Clementi–Raimondi 1963, hoje da Wikipédia): conferir nos artigos (acesso UFSC/CAPES) | `src/data/estrutura-atomica*.json` |
+| [ sem decisão final ainda ] | **Alternadores "teste"** (raio covalente × van der Waals; Slater × Clementi–Raimondi; 3D × 2D e painel × uma pergunta (simetria); livre × guiado e SVG × 3D (TLV/TOM)): escolher o padrão de cada um | nas páginas dos módulos 1, 3 e 4 |
+| [ corrigir ] | **Achados moderados da auditoria** (landmark duplicado, alvos de toque pequenos nos termos e em "Reportar erro") | `docs/revisoes/auditoria-ux.md` |
 
 ---
 
@@ -32,88 +32,88 @@
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
 | [ ] | 🇬🇧 **2s impresso com um fator 2 a mais** (Tab. 2.4). Se o inglês confirmar, registrar em `/correcoes` | Miessler p. 20 | `src/content/inorganica/estrutura-atomica.mdx` (cena da função de onda) |
-| [ ] | **Penetração 2s × 2p:** qual página citar na frase | Miessler p. 33 e p. 35 | mesmo MDX, cena da distribuição radial |
-| [ ] | **Átomo:** camadas como nuvem com anel pontilhado, ou anéis nítidos (mais didático, mas lembra Bohr)? | — | âncora do módulo |
-| [ ] | Extensão de B/Be para Mg/Al na questão 3 | — | `src/content/questoes/estrutura-atomica-03.json` |
-| [ ] | Tabela periódica: 18 grupos no desktop; no celular rola para o lado com aviso. Aprovado? | — | âncora, no celular |
-| [ ] | Detalhes técnicos: círculo mínimo de H e He no modo "tamanho"; texto técnico no cartão do elemento | — | âncora |
+| [ conferir depois ] | **Penetração 2s × 2p:** qual página citar na frase | Miessler p. 33 e p. 35 | mesmo MDX, cena da distribuição radial |
+| [ novem de probabilidade com anel pontilhado (para destacar as camadas/niveis eletrônicos) ] | **Átomo:** camadas como nuvem com anel pontilhado, ou anéis nítidos (mais didático, mas lembra Bohr)? | — | âncora do módulo |
+| [ conferir depois ] | Extensão de B/Be para Mg/Al na questão 3 | — | `src/content/questoes/estrutura-atomica-03.json` |
+| [ no celular fica muito grande ainda, tem muito texto (por exemplo: "Sobre esta propriedade (definição, fonte e convenção)" o parênteses desnecessário; ou "Calculada aqui pelas regras de Slater, para o elétron mais externo (maior n). É uma aproximação: compare com Clementi–Raimondi na Calculadora de Slater." - os conceitos poderiam ser explicados no popover em vez de ocupar espaço na janela; e escolher entre van der waals e covalente é desnecessário - manter somente o Covalente.] | Tabela periódica: 18 grupos no desktop; no celular rola para o lado com aviso. Aprovado? | — | âncora, no celular |
+| [ no modo tamanho na tabela periódica os elementos estão em formato de quadrado arredondado ao invés de círculos (formato de um átomo esférico) deixar o modo cor e valor como principais e o tamanho como secundário ] | Detalhes técnicos: círculo mínimo de H e He no modo "tamanho"; texto técnico no cartão do elemento | — | âncora |
 
 ## Módulo 3 — Simetria (`simetria`)
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ] | **Ferroceno:** o CRC dá D₅h; o Miessler dá D₅d para o alternado, e o osmoceno é o D₅h da Tab. 4.4. Como o site conta isso? | Miessler p. 87–88; CRC p. 9-32 | `simetria.mdx` e `src/data/simetria.json` |
-| [ ] | **Polaridade × grupo de ponto:** sem fonte com página; fica fora até haver uma? (o Atkins do acervo está em `.djvu`) | — | — |
-| [ ] | **Raman da água deduzido:** o livro dá as vibrações (2A₁ + B₁) e a regra do Raman, mas não escreve o Raman da H₂O | Miessler p. 102–103, 110, 626 | `simetria.mdx:426` (Entenda melhor da redução) |
-| [ ] | Interpretações nossas: regra do eixo principal pelo S₂ₙ; "CHFClBr é quiral"; "σd divide o ângulo" | — | `simetria.mdx` (fluxograma e cenas de operações) |
-| [ ] | Folhas Dₙ e S₂ₙ do fluxograma sem molécula de teste | — | fluxograma |
+| [ existem as duas conformações eclipsada e estrelada, e ja existe um texto explicando isso no fluxograma ] | **Ferroceno:** o CRC dá D₅h; o Miessler dá D₅d para o alternado, e o osmoceno é o D₅h da Tab. 4.4. Como o site conta isso? | Miessler p. 87–88; CRC p. 9-32 | `simetria.mdx` e `src/data/simetria.json` |
+| [ manter no módulo e citar Miessler, 5ª ed., cap. 4 (seção de Polaridade, p. 92-94) ] | **Polaridade × grupo de ponto:** sem fonte com página; fica fora até haver uma? (o Atkins do acervo está em `.djvu`) | — | — |
+| [ deixar explicito essa dedução e explicar ] | **Raman da água deduzido:** o livro dá as vibrações (2A₁ + B₁) e a regra do Raman, mas não escreve o Raman da H₂O | Miessler p. 102–103, 110, 626 | `simetria.mdx:426` (Entenda melhor da redução) |
+| [ deixar explicito que foi deduzido e explicar ] | Interpretações nossas: regra do eixo principal pelo S₂ₙ; "CHFClBr é quiral"; "σd divide o ângulo" | — | `simetria.mdx` (fluxograma e cenas de operações) |
+| [ buscar molécula desses grupos de pontos ] | Folhas Dₙ e S₂ₙ do fluxograma sem molécula de teste | — | fluxograma |
 
 ## Módulo 4 — TLV e TOM (`tlv-e-tom`)
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ] | **Convenção do sinal do pz:** o site diz "soma = ligante"; o Miessler (nota III) diz "diferença = ligante". Qual ensinar? | Miessler p. 120 | `tlv-e-tom.mdx` (cena dos OM de p) |
-| [ ] | **Limite das superfícies 3D dos orbitais:** fração do máximo ou 90% de probabilidade? Escrever na legenda | — | âncora 3D |
-| [ ] | **Magnetismo do NO:** paramagnético pelo estado ²Π do CRC; o ²Π₁/₂ isolado tem momento quase nulo | CRC (estado ²Π) | `tlv-e-tom.mdx` e `src/data/tlv-e-tom*.json` |
-| [ ] | **Leituras qualitativas do CO e do HF:** 5 das 10 sem teste | Miessler p. 135–136 | `src/data/tlv-e-tom*.json` |
-| [ ] | **sp³d e sp³d²:** só rótulo de geometria, sem lóbulos d? | — | cena de híbridos |
-| [ ] | **Eteno e etino** montados pelas regras do livro (o livro não desenha os dois na seção de híbridos) | Miessler p. 71, 77, 127, 159–162, Tab. 8.1 p. 246 | `tlv-e-tom.mdx:104–106` |
-| [ ] | NO e He₂⁺ sem fonte de livro; hipervalência de PCl₅ e SF₆ por 3c-4e sem fonte | — | `tlv-e-tom.mdx` |
-| [ ] | Ordem dos OM de B₂ a N₂ como padrão do site; NH₃ 106,6° (Miessler) × 106,7° (CRC); nota da p. 128 (O₂⁻) e nota XI da p. 135 | Miessler p. 128, 135 | `tlv-e-tom.mdx` |
+| [ preferir sempre pelo livro oficial ] | **Convenção do sinal do pz:** o site diz "soma = ligante"; o Miessler (nota III) diz "diferença = ligante". Qual ensinar? | Miessler p. 120 | `tlv-e-tom.mdx` (cena dos OM de p) |
+| [ conferir no código qual critério a malha 3D usa (isovalor/fração do máximo ou integral de 90% de probabilidade) e escrever esse critério exato na legenda ] | **Limite das superfícies 3D dos orbitais:** fração do máximo ou 90% de probabilidade? Escrever na legenda | — | âncora 3D |
+| [ manter como paramagnético (1 elétron em pi*) e adicionar nota explicando a população térmica do estado 2Pi_3/2 em temperatura ambiente (vs. 2Pi_1/2 a 0 K) ] | **Magnetismo do NO:** paramagnético pelo estado ²Π do CRC; o ²Π₁/₂ isolado tem momento quase nulo | CRC (estado ²Π) | `tlv-e-tom.mdx` e `src/data/tlv-e-tom*.json` |
+| [ revisar as 5 leituras pendentes confrontando diretamente com o texto das p. 135-136 do Miessler ] | **Leituras qualitativas do CO e do HF:** 5 das 10 sem teste | Miessler p. 135–136 | `src/data/tlv-e-tom*.json` |
+| [ manter apenas o rótulo de geometria sem desenhar lóbulos d, explicando na legenda a baixa participação real dos orbitais d em elementos representativos ] | **sp³d e sp³d²:** só rótulo de geometria, sem lóbulos d? | — | cena de híbridos |
+| [ manter e deixar explícito na legenda que os esquemas foram construídos a partir das regras de hibridização e ligações sigma/pi do Miessler (p. 127, 159-162) ] | **Eteno e etino** montados pelas regras do livro (o livro não desenha os dois na seção de híbridos) | Miessler p. 71, 77, 127, 159–162, Tab. 8.1 p. 246 | `tlv-e-tom.mdx:104–106` |
+| [ buscar e citar as páginas correspondentes no próprio Miessler (cap. 5, ~p. 123-124 para He2+, ~p. 134-136 para NO e ~p. 156-158 / cap. 8 para hipervalência 3c-4e) ] | NO e He₂⁺ sem fonte de livro; hipervalência de PCl₅ e SF₆ por 3c-4e sem fonte | — | `tlv-e-tom.mdx` |
+| [ ok ] | Ordem dos OM de B₂ a N₂ como padrão do site; NH₃ 106,6° (Miessler) × 106,7° (CRC); nota da p. 128 (O₂⁻) e nota XI da p. 135 | Miessler p. 128, 135 | `tlv-e-tom.mdx` |
 
 ## Módulo 5 — Ácidos e bases (`acidos-e-bases`)
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ] | Conferir na imagem: Tab. 6.13, 6.16, 6.17 (E_B do dietilsulfeto 0,399 × 0,339) e a coluna do Cl⁻ | Miessler p. 202 e tabelas do cap. 6 | `src/data/acidos-e-bases*.json` |
-| [ ] | Edição do CRC (cabeçalho diz 84ª, páginas "© 2000") e pKa de HCl, HBr, HI, HNO₃ (sem fonte) | CRC | mesmo JSON |
-| [ ] | Zn²⁺ na p. 200 ou 201? Cr³⁺ como "duro" na Q01 | Miessler p. 200–201 | `src/content/questoes/acidos-e-bases-01.json` |
-| [ ] | Autorizar o pedido de reuso de figuras da UdQ | — | rascunho em `docs/FONTES.md` |
+| [ conferir visualmente no PDF do Miessler (p. 202 e tabelas do cap. 6) e corrigir o E_B do dietilsulfeto para 0,339 (padrão Drago-Wayland), além de validar a coluna do Cl- ] | Conferir na imagem: Tab. 6.13, 6.16, 6.17 (E_B do dietilsulfeto 0,399 × 0,339) e a coluna do Cl⁻ | Miessler p. 202 e tabelas do cap. 6 | `src/data/acidos-e-bases*.json` |
+| [ manter a citação da 84ª ed. do CRC (o rodapé © 2000 é normal para tabelas não alteradas) e buscar os pKa dos ácidos fortes no próprio Miessler (cap. 6, p. 176-182) ou adicionar nota explicando que são valores estimados em meio não aquoso devido ao efeito nivelador da água ] | Edição do CRC (cabeçalho diz 84ª, páginas "© 2000") e pKa de HCl, HBr, HI, HNO₃ (sem fonte) | CRC | mesmo JSON |
+| [ manter Cr3+ como ácido duro na Q01 (está correto pela classificação de Pearson) e conferir apenas o número exato da página (200 ou 201) da Tabela 6.14 no PDF do Miessler para o Zn2+ ] | Zn²⁺ na p. 200 ou 201? Cr³⁺ como "duro" na Q01 | Miessler p. 200–201 | `src/content/questoes/acidos-e-bases-01.json` |
+| [ autorizado, desde que nao se comercialize ] | Autorizar o pedido de reuso de figuras da UdQ | — | rascunho em `docs/FONTES.md` |
 
 ## Módulo 6 — Sólidos iônicos e bandas (`solidos-ionicos`)
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ] | Célula do NaCl: dois íons se sobrepõem no desenho isométrico. Aceitável? | — | âncora |
-| [ ] | **Schottky e Frenkel:** o CRC só define "átomo ou íon que sai do lugar"; a figura mostra o par cátion–ânion (sem fonte). Trazer West/Shriver ou deixar? | CRC p. 5-1/5-2 | cena dos defeitos |
-| [ ] | Conferir na imagem | Miessler p. 223 e 225; CRC p. 5-1/5-2 | `src/data/solidos-ionicos*.json` |
-| [ ] | Q2 (ordem do ciclo de Born–Haber): aceitar só uma ordem ou qualquer ordem válida? | — | `src/content/questoes/solidos-ionicos-02.json` |
+| [ ajustar levemente o ângulo da câmera/projeção (sair da diagonal isométrica pura) ou reduzir o raio das esferas no modo "rede" para que nenhum íon fique oculto ou sobreposto ] | Célula do NaCl: dois íons se sobrepõem no desenho isométrico. Aceitável? | — | âncora |
+| [ manter a figura e a explicação do par cátion-ânion (Schottky) vs. intersticial (Frenkel), adicionando Shriver & Atkins (ou West) como fonte bibliográfica de estado sólido ] | **Schottky e Frenkel:** o CRC só define "átomo ou íon que sai do lugar"; a figura mostra o par cátion–ânion (sem fonte). Trazer West/Shriver ou deixar? | CRC p. 5-1/5-2 | cena dos defeitos |
+| [ conferir os valores numéricos diretamente nas imagens das páginas do PDF (Miessler p. 223 e 225; CRC p. 5-1/5-2) para corrigir eventuais falhas de OCR ] | Conferir na imagem | Miessler p. 223 e 225; CRC p. 5-1/5-2 | `src/data/solidos-ionicos*.json` |
+| [ aceitar qualquer ordem termodinamicamente válida que feche o ciclo de Hess, exibindo a sequência clássica padrão apenas como exemplo comentado na resolução ] | Q2 (ordem do ciclo de Born–Haber): aceitar só uma ordem ou qualquer ordem válida? | — | `src/content/questoes/solidos-ionicos-02.json` |
 
 ## Módulo 7 — Redox (`redox`) · relatório: `docs/revisoes/redox-visual.md`
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
 | [ ] | A escada `LatimerParaFrost` aparece 3 vezes (N, Mn, Cl); a regra 4 do UX pede não repetir. Trocar as cenas 4 e 5 por tabela/cartão? | — | `redox.mdx` (3 usos) |
-| [ ] | E° derivados (MnO₂/Mn³⁺ 0,907; ClO⁻/Cl₂ 0,324) na escada sem asterisco | CRC (Tab. 1 e 2) | `src/components/redox/LatimerParaFrost.svelte` |
-| [ ] | Equação de Nernst citada no "Electrochemical Series" do CRC, que não a traz | CRC PDF 1217–1227 | `src/data/conceitos.json` (`equacao-de-nernst`) |
-| [ ] | Páginas do CRC todas `[PENDENTE_FONTE]`; provável 8-21. Confirmar no livro físico | CRC seção 8 | `src/data/redox*.json` |
-| [ ] | Q1 pergunta "a mais estável" em vez de "o oxidante mais forte" (contrato). Aceitar? | — | `src/content/questoes/redox-01.json` |
-| [ ] | 0,841 V (Tab. 2) como valor preferido para ClO⁻? | CRC Tab. 2 | cena "ph" |
+| [ destacar que o dado foi deduzido ] | E° derivados (MnO₂/Mn³⁺ 0,907; ClO⁻/Cl₂ 0,324) na escada sem asterisco | CRC (Tab. 1 e 2) | `src/components/redox/LatimerParaFrost.svelte` |
+| [ nao entendi, encontre outra fonte para a equação de nerst ] | Equação de Nernst citada no "Electrochemical Series" do CRC, que não a traz | CRC PDF 1217–1227 | `src/data/conceitos.json` (`equacao-de-nernst`) |
+| [ nao tenho livro fisico ] | Páginas do CRC todas `[PENDENTE_FONTE]`; provável 8-21. Confirmar no livro físico | CRC seção 8 | `src/data/redox*.json` |
+| [ dois conceitos diferentes que podem ser associados a energia, a questão poderia discutir esses dois conceitos e cálculos ] | Q1 pergunta "a mais estável" em vez de "o oxidante mais forte" (contrato). Aceitar? | — | `src/content/questoes/redox-01.json` |
+| [ decida o que diz a fonte mais recente ] | 0,841 V (Tab. 2) como valor preferido para ClO⁻? | CRC Tab. 2 | cena "ph" |
 
 ## Módulo 8a — Blocos s e p, grupos 1, 2 e 13 (`blocos-s-e-p-a`) · relatório: `docs/revisoes/blocos-s-e-p-a-visual.md`
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ] | Li "anomalia do 2º período" é classificação nossa (o livro só dá o produto da combustão) | Miessler p. 256 | âncora (contorno do Li) |
-| [ ] | 6 cenas em vez de 7; a Q3 virou B < Be. Trocar por uma anomalia do livro (F–F, HF fraco, Be covalente)? | — | `blocos-s-e-p-a.mdx`, Q3 |
-| [ ] | Generalização das equações, óxidos balanceados pelo bibliógrafo, combustão "no ar" | Miessler p. 255–256, 260 | `src/data/blocos-s-e-p-a*.json` |
-| [ ] | Q2: "reagir com facilidade = ionizar com facilidade" vale só no grupo 2 (o Li contradiz no grupo 1) | Miessler p. 260, Tab. 8.3 | `src/content/questoes/blocos-s-e-p-a-02.json` |
+| [ destacar que isso foi deduzido sem corroboração das fontes consultadas ] | Li "anomalia do 2º período" é classificação nossa (o livro só dá o produto da combustão) | Miessler p. 256 | âncora (contorno do Li) |
+| [ manter as 6 cenas atuais com B < Be ] | 6 cenas em vez de 7; a Q3 virou B < Be. Trocar por uma anomalia do livro (F–F, HF fraco, Be covalente)? | — | `blocos-s-e-p-a.mdx`, Q3 |
+| [ manter equações balanceadas para os produtos majoritários com O2 puro, mas adicionar uma nota explícita quando a reação ocorrer "no ar" (devido à formação paralela de nitretos com N2, como no caso do Li e Mg) ] | Generalização das equações, óxidos balanceados pelo bibliógrafo, combustão "no ar" | Miessler p. 255–256, 260 | `src/data/blocos-s-e-p-a*.json` |
+| [ destacar as exceções ] | Q2: "reagir com facilidade = ionizar com facilidade" vale só no grupo 2 (o Li contradiz no grupo 1) | Miessler p. 260, Tab. 8.3 | `src/content/questoes/blocos-s-e-p-a-02.json` |
 
 ## Módulo 9 — Coordenação e isomeria (`coordenacao-e-isomeria`) · relatório: `docs/revisoes/coordenacao-e-isomeria-visual.md`
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ] | **Grafia de NH₃:** o livro usa "amina" (Tab. 9.2), "amino" (regra 5) e "hexa-aminaferro(II)". Qual o site adota (SBQ?) | Miessler p. 312, 314, 463 | `src/data/coordenacao*.json` (cita p. 311: corrigir para 312) |
-| [ ] | "niquelato" sem exemplo em nenhuma fonte; "cromato" tem (p. 463) | Miessler p. 314, 463 | `src/lib/nomenclatura.ts` (`METAIS`) |
-| [ ] | Grupo de ponto nos cartões de geometria sem página | Miessler cap. 4 ou `simetria.json` | `GeometriasPorNC` |
-| [ ] | Parênteses: o livro responde "Dicloroetilenodiaminoplatina(II)"; o modelo dá "dicloro(etilenodiamina)platina(II)" (segue a regra 3 do próprio livro) | Miessler p. 314 × p. 616 | `src/lib/nomenclatura.ts` |
+| [ padronizar segundo as diretrizes da IUPAC/SBQ para química de coordenação (ligante NH3 = amina, ex: hexa-aminaferro(II)), corrigindo a página para 312 ] | **Grafia de NH₃:** o livro usa "amina" (Tab. 9.2), "amino" (regra 5) e "hexa-aminaferro(II)". Qual o site adota (SBQ?) | Miessler p. 312, 314, 463 | `src/data/coordenacao*.json` (cita p. 311: corrigir para 312) |
+| [ buscar através das novas fontes ] | "niquelato" sem exemplo em nenhuma fonte; "cromato" tem (p. 463) | Miessler p. 314, 463 | `src/lib/nomenclatura.ts` (`METAIS`) |
+| [ buscar a pagina ] | Grupo de ponto nos cartões de geometria sem página | Miessler cap. 4 ou `simetria.json` | `GeometriasPorNC` |
+| [ nomenclatura de compostos há regras diferentes, busque todas as regras de nomenclatura e destaque as diferenças ] | Parênteses: o livro responde "Dicloroetilenodiaminoplatina(II)"; o modelo dá "dicloro(etilenodiamina)platina(II)" (segue a regra 3 do próprio livro) | Miessler p. 314 × p. 616 | `src/lib/nomenclatura.ts` |
 
 ## Módulo 10 — Campo cristalino e campo ligante (`campo-cristalino-e-campo-ligante`) · relatório: `docs/revisoes/campo-cristalino-e-campo-ligante-visual.md`
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ ] | 🇬🇧 **Cr(II) "de spin baixo"** com duas bandas: a mesma página só cita Jahn–Teller forte para o Cr(II) de spin alto. Conferir a frase no inglês (seção do Jahn–Teller, cap. 10) | Miessler p. 385 (PDF 400) | `campo-cristalino-e-campo-ligante.mdx:262` e `src/data/campo-cristalino.json` (exemplos Jahn–Teller) |
-| [ ] | **Novos níveis t₁g + t₂u** (modos π) no diagrama do campo ligante | Miessler cap. 10 (GOL π) | `src/components/campo-cristalino/CampoLiganteOM.svelte` |
+| [ O que a tradução em português diz (p. 385): ao comentar o desdobramento das bandas no espectro UV-Vis causado pela distorção tetragonal, a tradução troca high-spin por "spin baixo" ao mencionar as duas bandas de absorção do \(\text{Cr(II)}\), embora na mesma página liste corretamente o \(\text{Cr(II)}\) de spin alto (\(d^{4}\), \(t_{2g}^{3}e_{g}^{1}\)) entre os exemplos principais de distorção de Jahn-Teller forte (junto com \(\text{Co(II)}\) de spin baixo, \(d^{7}\), e \(\text{Cu(II)}\), \(d^{9}\)  ] | 🇬🇧 **Cr(II) "de spin baixo"** com duas bandas: a mesma página só cita Jahn–Teller forte para o Cr(II) de spin alto. Conferir a frase no inglês (seção do Jahn–Teller, cap. 10) | Miessler p. 385 (PDF 400) | `campo-cristalino-e-campo-ligante.mdx:262` e `src/data/campo-cristalino.json` (exemplos Jahn–Teller) |
+| [ ok ] | **Novos níveis t₁g + t₂u** (modos π) no diagrama do campo ligante | Miessler cap. 10 (GOL π) | `src/components/campo-cristalino/CampoLiganteOM.svelte` |
 | [ ] | Q4: "OH⁻, com mais pares livres e carga negativa, doa π mais que a água" vai além do livro | Miessler p. 380 (nota XIX) | `src/content/questoes/campo-cristalino-e-campo-ligante-04.json` |
 | [ ] | Spin alto: citar p. 363, Tab. 10.5 (p. 364) e nota da Tab. 10.7 (p. 366), não só o parágrafo da p. 365 | Miessler p. 363–366 | Entenda melhor da âncora e da cena `spin` |
 
@@ -121,6 +121,6 @@
 
 ## Fora dos módulos (laboratório e equipamentos, para o fim)
 
-- [ ] Funções das 14 peças e 5 controles do espectrofotômetro (`src/data/equipamentos/espectrofotometro.json`); transformador sem fonte na bancada 3D.
-- [ ] Bancada [Co(acac)₃]: densidades e teores (`src/data/lab/co-acac3-bancada.json`), solubilidade em etanol (sem fonte), equação da 2ª etapa, curva ε(λ) lida à mão do Barnum, pictogramas GHS.
-- [ ] `docs/ESPECIFICACOES.md`: manual do Spectronic 20 e catálogo DWK.
+- [ manter as descrições funcionais das peças e controles baseadas no manual do Spectronic 20 e adicionar uma nota explicativa na bancada 3D justificando o transformador como regulador de tensão da lâmpada (sem necessidade de citação bibliográfica formal) ] Funções das 14 peças e 5 controles do espectrofotômetro (`src/data/equipamentos/espectrofotometro.json`); transformador sem fonte na bancada 3D.
+- [ conferir densidades, teores e pictogramas GHS nas FISPQ padrão dos reagentes; citar Inorganic Syntheses (Vol. 5, p. 188) ou Girolami para a síntese e solubilidade em etanol; e sinalizar na legenda que a curva ε(λ) foi digitalizada a partir do artigo original de Barnum (1961) ] Bancada [Co(acac)₃]: densidades e teores (`src/data/lab/co-acac3-bancada.json`), solubilidade em etanol (sem fonte), equação da 2ª etapa, curva ε(λ) lida à mão do Barnum, pictogramas GHS.
+- [ manter como documentação técnica interna vinculando os modelos exatos (Spectronic 20 e códigos de vidraria DWK) para rastreabilidade da modelagem 3D ] `docs/ESPECIFICACOES.md`: manual do Spectronic 20 e catálogo DWK.
