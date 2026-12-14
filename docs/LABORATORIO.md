@@ -306,6 +306,15 @@ Ordem de construção (decisão de 26/11/2026): primeiro a bancada de **síntese
 - **Zoom molecular:** versão leve em SVG girável (octaedro, três oxalatos bidentados, Δ/Λ); 3D pesado (3Dmol) ainda não incluído.
 - **Demonstração testada:** `src/lab/motor/oxalato.test.ts` (R² > 0,99 na reta de padronização, erro < 5%, fórmula confere).
 
+## 14c. Bancada I-1 (Inorgânica): [Al(acac)₃]
+
+- **Rota:** `/laboratorio/al-acac3` · dados `src/data/lab/al-acac3-bancada.json` · motor `src/lab/motor/al-acac.svelte.ts` · modelos `src/lab/modelos/al-acac-{sintese,equilibrio,comparacao}.ts` · tela `src/components/lab/bancada/BancadaAlAcac3.svelte`.
+- **Etapas:** prever o pH sem base → síntese em ordem (inclui gotejar NH₃ até pH 7–8 lendo o papel) → volume do salto de pH (3 mol de base por mol de Al) → rendimento (limitante calculado) → pH × fração de complexo (menor pH com 99%) → comparação d⁰ × d⁶ com o [Co(acac)₃] (dados da bancada 1) → segurança GHS e resíduos. Recristalização opcional só no modo livre.
+- **Química:** Al³⁺ + 3 Hacac ⇌ [Al(acac)₃] + 3 H⁺; modelo de duas espécies de Al (livre e ML₃) com balanço de cargas para o pH; ignora hidrólise, Al(OH)₃ e ML/ML₂.
+- **Dados provisórios:** quantidades e passos (`[PENDENTE_FONTE]`, trocar por Boita e Jones, *Inorg. Synth.* 2, 25); pKa do Hacac e log β₃ ainda sem fonte (a simulação usa valores didáticos do bloco `simulacao`); CIDs do PubChem (só o do Hacac e do [Co(acac)₃] conferidos); solvente de recristalização e do teste de pureza.
+- **Zoom molecular:** SVG girável (AlO₆, três quelatos de 6 membros, Δ/Λ, eixos C₃ e C₂ da simetria D₃); 3Dmol não incluído.
+- **Demonstração testada:** `src/lab/motor/al-acac.test.ts` (salto com erro < 5%, rendimento, etapas completas) e `src/lab/modelos/al-acac.test.ts` (reta volume do salto × massa de sal com R² > 0,99).
+
 ## 15. Requisitos gerais
 
 - Funciona com mouse, toque e teclado; acessibilidade com leituras anunciadas

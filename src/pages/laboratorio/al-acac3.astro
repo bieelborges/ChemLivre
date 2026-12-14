@@ -1,0 +1,50 @@
+---
+// al-acac3.astro — Bancada I-1 do laboratório virtual:
+// síntese do [Al(acac)3], efeito do pH na formação do quelato neutro e comparação d⁰ × d⁶ com o [Co(acac)3].
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaAlAcac3 from '../../components/lab/bancada/BancadaAlAcac3.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Acetilacetonato de alumínio(III): síntese e efeito do pH" descricao="Sintetize o [Al(acac)₃], veja por que o pH decide a formação do quelato neutro, calcule o rendimento e compare com o [Co(acac)₃].">
+  <div class="container pagina">
+  <h1>[Al(acac)₃]: um quelato neutro sem elétrons d</h1>
+  <p class="texto">Sintetize o tris(acetilacetonato)alumínio(III), acompanhe o pH durante a adição de base, calcule o rendimento e compare o complexo d⁰ do alumínio com o d⁶ do cobalto.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  <AvisoRevisao />
+
+  <div class="lousas">
+    <section class="cartao">
+      <h2>Lousa 1 · O quelato</h2>
+      <p>O acetilacetonato é um ligante bidentado: dois O ligam ao mesmo metal e fecham um anel de seis membros. Três deles em torno do Al³⁺ dão um complexo octaédrico <strong>neutro</strong>, sem contraíon, que precipita da água. Método de origem: Boita e Jones, <em>Inorganic Syntheses</em>, vol. 2, p. 25 (a conferir).</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 2 · O papel do pH</h2>
+      <p>O Hacac é um ácido fraco: só o acac⁻ se liga ao metal, e cada ligação libera um H⁺. Sem base, o pH cai e o equilíbrio para; a amônia retira o H⁺ e empurra a reação para o complexo.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 3 · d⁰ × d⁶</h2>
+      <p>Al(III) não tem elétrons d: sem transição d–d (incolor) e sem energia de estabilização do campo cristalino. O Co(III) d⁶ de baixo spin ganha −2,4 Δo e é colorido. Mesmo ligante, outro metal.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 4 · Segurança primeiro</h2>
+      <p>Amônia concentrada e acetilacetona exigem EPI e capela; o teste de pureza usa solvente halogenado. A etapa final traz as fichas GHS e o destino de cada resíduo.</p>
+    </section>
+  </div>
+
+  <section class="largura" aria-labelledby="t-bancada">
+    <h2 id="t-bancada">Bancada</h2>
+    <BancadaAlAcac3 client:visible />
+  </section>
+
+  <p class="legenda">Valores em <code>src/data/lab/al-acac3-bancada.json</code>. As quantidades e as constantes de equilíbrio são <strong>provisórias</strong> e estão marcadas <code>[PENDENTE_FONTE]</code> até a conferência no artigo primário. Estado de revisão: IA.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .lousas { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espaco-6) * 4)), 1fr)); width: 100%; }
+  .lousas h2 { font-size: var(--tamanho-h3); line-height: var(--linha-h3); margin: 0 0 var(--espaco-2); }
+  .largura { width: 100%; }
+</style>

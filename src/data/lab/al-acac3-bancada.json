@@ -1,0 +1,108 @@
+{
+  "_leia": "Dados da bancada I-1 (tris(acetilacetonato)alumínio(III), [Al(acac)3]). Quantidades, tempos e condições marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (Boita e Jones, Inorg. Synth. 2, 25, 1946, a conferir ano e volume) quando houver acesso. Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e não são dados da literatura.",
+  "fonte_geral": "Artigo primário a conferir: A. C. Boita, E. M. Jones, 'Aluminum Acetylacetonate', Inorganic Syntheses, vol. 2, p. 25 [PENDENTE_FONTE: conferir ano, volume, quantidades, ponto de fusão e solvente de recristalização]",
+  "sintese": {
+    "formula": "[Al(acac)3] = Al(C5H7O2)3",
+    "reagentes": [
+      { "id": "Al", "nome": "nitrato de alumínio nonahidratado, Al(NO3)3·9H2O", "massa_g": 3.0, "volume_agua_mL": 30, "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "Hacac", "nome": "acetilacetona (Hacac, 2,4-pentanodiona)", "volume_mL": 2.5, "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "NH3", "nome": "solução aquosa de amônia", "c_mol_L": 2.0, "criterio": "gotejar até o meio ficar levemente alcalino, pH entre 7 e 8 (papel indicador)", "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    ],
+    "propriedades_Hacac": {
+      "rho_g_mL": 0.975,
+      "fonte": "Sigma-Aldrich, acetilacetona ReagentPlus ≥ 99% (P7754): 0,975 g/mL a 25 °C (lit.), o mesmo valor já usado na bancada 1 (co-acac3-bancada.json); conferir também no CRC 84ª ed.",
+      "revisao": "ia"
+    },
+    "massa_molar_Hacac_g_mol": "calculada de C5H8O2 com as massas atômicas IUPAC/CIAAW abaixo",
+    "passos": [
+      { "id": "dissolver", "titulo": "Dissolver o sal de Al", "texto": "Dissolva o nitrato de alumínio na água, em béquer de 100 mL. Em água o Al³⁺ está hidratado e é um ácido duro.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "hacac", "titulo": "Juntar a acetilacetona", "texto": "Adicione o Hacac sob agitação. Ainda não há complexo de verdade: o ligante está protonado e a solução continua ácida.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "base", "titulo": "Gotejar a base até pH 7 a 8", "texto": "Pingue a amônia com a bureta. Cada acac⁻ que se liga ao Al libera um H⁺, que a base consome; o complexo neutro sai da solução quando o pH sobe.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "resfriar", "titulo": "Resfriar em banho de gelo", "texto": "Esfrie a mistura para que o sólido se separe melhor.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "filtrar", "titulo": "Filtrar a vácuo", "texto": "Filtre por sucção em funil de placa porosa (ou de Büchner).", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "lavar", "titulo": "Lavar com água gelada", "texto": "Lave uma vez com água gelada para tirar os sais (nitrato de amônio) que ficaram no sólido.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "secar", "titulo": "Secar na estufa", "texto": "Seque em estufa a cerca de 70 °C e pese.", "temperatura_C": 70, "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    ],
+    "teste_pureza": { "texto": "uma alíquota do produto deve dissolver por inteiro num solvente orgânico apolar (o roteiro de origem usa clorofórmio; o solvente final está [PENDENTE_FONTE]); resíduo insolúvel indica sal inorgânico ou hidróxido", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "equacoes": {
+      "complexacao": "Al³⁺ + 3 Hacac ⇌ [Al(acac)3] + 3 H⁺",
+      "global": "Al(NO3)3·9H2O + 3 Hacac + 3 NH3 → [Al(acac)3] + 3 NH4NO3 + 9 H2O",
+      "fonte": "balanceadas por contagem de átomos (escrita própria)",
+      "revisao": "ia"
+    },
+    "revisao": "ia"
+  },
+  "massas_atomicas": {
+    "_fonte": "Pesos atômicos padrão abreviados, IUPAC/CIAAW: https://ciaaw.org/atomic-weights.htm (mesmos valores da bancada 1)",
+    "H": 1.008, "C": 12.011, "N": 14.007, "O": 15.999, "Al": 26.982, "Co": 58.933,
+    "revisao": "ia"
+  },
+  "equilibrio": {
+    "_leia": "Constantes do modelo ácido-base. Hacac: pKa e log β3 são PROVISÓRIOS (não conferidos); a simulação usa os valores de 'simulacao' enquanto não houver fonte.",
+    "pKa_Hacac": { "valor": null, "fonte": "[PENDENTE_FONTE] (CRC 84ª ed., constantes de dissociação de ácidos orgânicos, ou o artigo primário)", "revisao": "ia" },
+    "log_beta3_Al_acac": { "valor": null, "fonte": "[PENDENTE_FONTE] (compilação de constantes de estabilidade, p. ex. NIST SRD 46 ou IUPAC; não estimar)", "revisao": "ia" },
+    "pKa_NH4": { "valor": 9.25, "fonte": "CRC Handbook, p. 8-44, já registrado em src/data/acidos-e-bases.json", "revisao": "ia" },
+    "ceto_enol": "a forma enol do Hacac (ligação de H intramolecular) é a que perde o próton e quela; em água há mistura ceto-enol [PENDENTE_FONTE: proporção]",
+    "limitacoes": "o modelo ignora a hidrólise do Al³⁺, o Al(OH)3 e os complexos com 1 e 2 acac (só Al³⁺ e [Al(acac)3]); serve para a tendência, não para valores finos",
+    "revisao": "ia"
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
+    "pKa_Hacac_didatico": 9,
+    "log_beta3_didatico": 21,
+    "rendimento_didatico": 0.78,
+    "recuperacao_recristalizacao": 0.85,
+    "incerteza_balanca_g": 0.0002,
+    "incerteza_bureta_mL": 0.02,
+    "volume_gota_mL": 0.05,
+    "fonte": "escolhas do site para a simulação (declaradas aqui, sem fonte externa)",
+    "revisao": "ia"
+  },
+  "comparacao": {
+    "_leia": "Comparação [Al(acac)3] × [Co(acac)3]. Os dados do cobalto vêm da bancada 1 (co-acac3-bancada.json).",
+    "itens": [
+      { "id": "Al", "formula": "[Al(acac)3]", "metal": "Al", "estado_oxidacao": 3, "n_d": 0, "spin": "alto/baixo não se aplica (d⁰)", "cor": "incolor a branco (sem transição d–d)", "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 10 [PENDENTE_FONTE: página impressa]", "revisao": "ia" },
+      { "id": "Co", "formula": "[Co(acac)3]", "metal": "Co", "estado_oxidacao": 3, "n_d": 6, "spin": "baixo (campo forte)", "cor": "verde escuro (bancada 1)", "rendimento_lit_pct": 95, "fonte": "bancada 1 (Bauer e Drinkard, J. Am. Chem. Soc. 1960, 82, 5031); regra de spin: Miessler cap. 10 [PENDENTE_FONTE: página impressa]", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "recristalizacao": {
+    "solvente": "[PENDENTE_FONTE]",
+    "nota": "opcional, só no modo livre; o solvente e a proporção virão do artigo primário; a recuperação usada é didática",
+    "revisao": "ia"
+  },
+  "molecula": {
+    "ion": "[Al(acac)3]",
+    "geometria": "octaédrica; três acac⁻ bidentados (κ²O,O′) fazem três anéis quelatos de 6 membros com o Al(III); AlO6",
+    "simetria": "D3 (eixo C3 e três eixos C2 perpendiculares, sem plano de simetria): o complexo é quiral, Δ ou Λ",
+    "fonte": "geometria e simetria D3 conferem com Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., caps. 4 e 9 [PENDENTE_FONTE: página impressa]",
+    "revisao": "ia"
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma de resíduos da instituição.",
+    "itens": [
+      { "id": "filtrado", "nome": "filtrado aquoso (nitrato de amônio, acetilacetona residual, base)", "tratamento": "frasco de resíduo aquoso com orgânicos da instituição; não vai direto à pia por causa do Hacac residual", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "cloroformio", "nome": "solvente halogenado do teste de pureza (clorofórmio)", "tratamento": "frasco de solvente halogenado, nunca na pia", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "recristal", "nome": "solvente orgânico da recristalização (modo livre)", "tratamento": "frasco de solvente orgânico não halogenado, a menos que o solvente do artigo seja halogenado [PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links oficiais do PubChem. Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CID só onde já conferido na bancada 1; os demais ficam [PENDENTE_FONTE] e o link é a busca por nome.",
+    "lista": [
+      { "nome": "nitrato de alumínio nonahidratado", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/aluminum%20nitrate%20nonahydrate#section=GHS-Classification" },
+      { "nome": "acetilacetona", "cid": 31261, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31261#section=GHS-Classification" },
+      { "nome": "amônia em solução aquosa", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ammonia#section=GHS-Classification" },
+      { "nome": "clorofórmio", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/chloroform#section=GHS-Classification" },
+      { "nome": "[Al(acac)3]", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/aluminum%20acetylacetonate#section=GHS-Classification" },
+      { "nome": "[Co(acac)3] (comparação)", "cid": 56840974, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/56840974#section=GHS-Classification" }
+    ],
+    "revisao": "ia"
+  },
+  "equipamento": {
+    "_leia": "Só nomes genéricos; as peças ficam em /equipamentos.",
+    "itens": ["balança analítica", "béquer de 100 mL", "bureta", "banho de gelo", "funil de placa porosa ou de Büchner com vácuo", "estufa", "papel indicador"],
+    "fonte": "genérico; detalhes em equipamentos-instrumentacao",
+    "revisao": "ia"
+  }
+}
