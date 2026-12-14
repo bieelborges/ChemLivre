@@ -113,21 +113,245 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links oficiais do PubChem por nome. Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CIDs não conferidos (sem rede): [PENDENTE_FONTE].",
+    "_leia": "Pictogramas (campo ghs) são ILUSTRATIVOS, escritos de memória: [PENDENTE_FONTE: conferir cada um no PubChem]. Links oficiais do PubChem por nome. Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CIDs não conferidos (sem rede): [PENDENTE_FONTE].",
     "lista": [
-      { "id": "cobre", "nome": "sulfato de cobre(II) penta-hidratado", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%20sulfate%20pentahydrate#section=GHS-Classification" },
-      { "id": "citrico", "nome": "ácido cítrico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/citric%20acid#section=GHS-Classification" },
-      { "id": "naoh", "nome": "hidróxido de sódio", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20hydroxide#section=GHS-Classification" },
-      { "id": "etanol", "nome": "etanol", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ethanol#section=GHS-Classification" },
-      { "id": "eter", "nome": "éter etílico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
-      { "id": "fenolft", "nome": "fenolftaleína", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/phenolphthalein#section=GHS-Classification" },
-      { "id": "cuo", "nome": "óxido de cobre(II)", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
+      { "id": "cobre", "nome": "sulfato de cobre(II) penta-hidratado", "formula": "CuSO4·5H2O", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS07", "GHS09"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%20sulfate%20pentahydrate#section=GHS-Classification" },
+      { "id": "citrico", "nome": "ácido cítrico", "formula": "C6H8O7", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/citric%20acid#section=GHS-Classification" },
+      { "id": "naoh", "nome": "hidróxido de sódio", "formula": "NaOH", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS05"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20hydroxide#section=GHS-Classification" },
+      { "id": "etanol", "nome": "etanol", "formula": "C2H6O", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS02", "GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ethanol#section=GHS-Classification" },
+      { "id": "eter", "nome": "éter etílico", "formula": "C4H10O", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS02", "GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
+      { "id": "fenolft", "nome": "fenolftaleína", "formula": "C20H14O4", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/phenolphthalein#section=GHS-Classification" },
+      { "id": "cuo", "nome": "óxido de cobre(II)", "formula": "CuO", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS07", "GHS09"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
+    ],
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da cena (antigas lousas). 'curto' vai desenhado no quadro; 'texto' aparece ampliado (aceita $...$ e \\ce{...}). Palavras próprias; fontes marcadas a conferir.",
+    "itens": [
+      {
+        "id": "quadro-1",
+        "titulo": "Outro ligante",
+        "curto": "O Cu²⁺ (d⁹) muda de composto conforme o carboxilato: acetato, citrato...",
+        "texto": "O $\\ce{Cu^2+}$ ($d^9$) forma compostos diferentes conforme o carboxilato: acetato, citrato...\nO carboxilato liga por um oxigênio ($\\kappa$O) ou une dois metais em ponte ($\\mu$), como no acetato de cobre(II), um dímero em roda de pás.\nFontes: van Niekerk e Schoening, Acta Cryst. 1953, 6, 227 (a conferir); a síntese segue a linha de Yoder et al., J. Chem. Educ. 1995, 72, 268 (artigo a conferir).",
+        "revisao": "ia"
+      },
+      {
+        "id": "quadro-2",
+        "titulo": "Neutralizar antes",
+        "curto": "Ácido cítrico tem 3 COOH: 3 mol de NaOH por mol. Rosa persistente = ponto final.",
+        "texto": "O ácido cítrico tem três grupos COOH: gasta-se 3 mol de NaOH por mol de ácido, $n(\\text{NaOH}) = 3\\,n(\\text{ácido})$.\nCom a fenolftaleína, o rosa persistente marca o ponto final. Base de menos deixa COOH sem ligar; base demais precipita $\\ce{Cu(OH)2}$ na hora de juntar com o cobre.\nAs quantidades da bancada são provisórias [PENDENTE_FONTE], a trocar pelas do artigo de Yoder et al. (J. Chem. Educ. 1995, 72, 268, a conferir).",
+        "revisao": "ia"
+      },
+      {
+        "id": "quadro-3",
+        "titulo": "Água por massa",
+        "curto": "f = (m₀ − m)/m₀. Pese sempre frio, depois do dessecador.",
+        "texto": "Aquecer na estufa e pesar de novo, ciclo após ciclo, até a massa ficar constante dá a fração de água: $f = \\dfrac{m_0 - m}{m_0}$.\nA pesagem tem de ser a frio, depois do dessecador: um item quente cria uma corrente de convecção sob o prato e a balança lê menos que a massa verdadeira.\nA temperatura de estufa é provisória [PENDENTE_FONTE]: a perda pode incluir algo além da água, e só o artigo ou uma termogravimetria publicada confirma.",
+        "revisao": "ia"
+      },
+      {
+        "id": "quadro-4",
+        "titulo": "Gravimetria: CuO",
+        "curto": "F = M(Cu)/M(CuO). A inclinação de m(CuO) × m(amostra) dá o % Cu.",
+        "texto": "Na mufla o carbono sai como $\\ce{CO2}$ e o cobre fica como $\\ce{CuO}$. O fator gravimétrico $F = M(\\text{Cu})/M(\\text{CuO})$ converte a massa de CuO em massa de Cu.\nVárias massas de amostra dão uma reta $m(\\text{CuO})$ contra $m(\\text{amostra})$ cuja inclinação é a fração de CuO; daí sai o % Cu para comparar com a fórmula proposta.\nMassas atômicas: IUPAC/CIAAW (ciaaw.org/atomic-weights.htm). Fonte do capítulo de gravimetria: [PENDENTE_FONTE].",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões da Discussão do experimento (6–8). Palavras próprias. Onde há número ou fato de literatura, a fonte está no texto; sem fonte = [PENDENTE_FONTE]. O campo 'dado' é montado na tela com os números do aluno.",
+    "cartoes": [
+      {
+        "id": "m-neutralizar",
+        "tipo": "metodologia",
+        "pergunta": "Por que neutralizar o ácido cítrico com NaOH antes de juntá-lo ao cobre?",
+        "cenarios": [
+          {
+            "texto": "Sem a base, os grupos COOH ficam protonados e ligam mal ao $\\ce{Cu^2+}$.",
+            "correto": true,
+            "porque": "É o carboxilato $\\ce{COO-}$ que coordena o metal; o COOH neutro é um ligante fraco."
+          },
+          {
+            "texto": "Para a água não reagir com o sulfato de cobre.",
+            "correto": false,
+            "porque": "O sulfato de cobre simplesmente se dissolve em água; a base não tem papel nisso."
+          },
+          {
+            "texto": "Só para o ácido dissolver mais depressa.",
+            "correto": false,
+            "porque": "Dissolve melhor, sim, mas esse é um efeito secundário: o objetivo é formar o ligante carboxilato."
+          }
+        ],
+        "explicacao": "Cada mol de ácido cítrico tem 3 mol de COOH e, portanto, consome 3 mol de NaOH: $\\ce{H3C6H5O7 + 3 NaOH -> Na3C6H5O7 + 3 H2O}$. Com o ligante pronto, o cobre encontra carboxilatos livres para entrar na sua esfera de coordenação."
+      },
+      {
+        "id": "m-excesso",
+        "tipo": "metodologia",
+        "pergunta": "O que acontece se você passar do ponto final da neutralização?",
+        "cenarios": [
+          {
+            "texto": "Sobra base livre, e ao juntar com o cobre precipita hidróxido de cobre(II) em vez do carboxilato.",
+            "correto": true,
+            "porque": "O excesso de $\\ce{OH-}$ tira o $\\ce{Cu^2+}$ da solução como $\\ce{Cu(OH)2}$, sólido azul-claro."
+          },
+          {
+            "texto": "Nada: só se gasta mais NaOH.",
+            "correto": false,
+            "porque": "A base não é inerte: ela compete com o ligante pelo cobre."
+          },
+          {
+            "texto": "O citrato vira ácido de novo.",
+            "correto": false,
+            "porque": "Mais base empurra o equilíbrio no sentido contrário, mantendo o citrato desprotonado."
+          }
+        ],
+        "explicacao": "Por isso o volume de base é previsto antes e as últimas porções vão gota a gota: o rosa da fenolftaleína só deve aparecer perto do volume calculado."
+      },
+      {
+        "id": "m-gelo",
+        "tipo": "metodologia",
+        "pergunta": "Por que esfriar a mistura num banho de gelo antes de filtrar?",
+        "cenarios": [
+          {
+            "texto": "A solubilidade do produto cai com a temperatura, e mais sólido cristaliza.",
+            "correto": true,
+            "porque": "Menos produto fica dissolvido, então mais massa fica retida no papel de filtro."
+          },
+          {
+            "texto": "Para o vácuo do funil funcionar.",
+            "correto": false,
+            "porque": "O vácuo funciona com o líquido quente ou frio; a razão do banho é outra."
+          },
+          {
+            "texto": "Para o cobre virar CuO.",
+            "correto": false,
+            "porque": "O CuO só se forma na calcinação, a centenas de graus (mufla)."
+          }
+        ],
+        "explicacao": "Filtrar a quente deixaria produto dissolvido no filtrado, e o rendimento cairia. A bancada recusa a filtração sem resfriar para mostrar essa perda."
+      },
+      {
+        "id": "m-quente",
+        "tipo": "metodologia",
+        "pergunta": "Por que o cadinho e o pesa-filtro só são pesados depois de esfriar no dessecador?",
+        "cenarios": [
+          {
+            "texto": "Um item quente cria convecção sob o prato, e a balança lê menos que a massa verdadeira.",
+            "correto": true,
+            "porque": "O ar quente sobe e empurra o prato para cima; além disso, o item recolhe umidade se esfria ao ar livre."
+          },
+          {
+            "texto": "A balança desliga sozinha com itens quentes.",
+            "correto": false,
+            "porque": "A balança não desliga: ela mede errado, o que é pior, porque não avisa."
+          },
+          {
+            "texto": "O cadinho encolhe ao esfriar e a massa diminui.",
+            "correto": false,
+            "porque": "A massa não depende do tamanho do objeto, só da quantidade de matéria."
+          }
+        ],
+        "explicacao": "O dessecador esfria o item sem deixar a umidade do ar voltar a ele. Só assim duas pesagens seguidas podem ser comparadas para decidir se a massa já é constante."
+      },
+      {
+        "id": "t-jt",
+        "tipo": "teoria",
+        "pergunta": "O $\\ce{Cu^2+}$ é d⁹. Que forma tende a ter o complexo octaédrico dele?",
+        "cenarios": [
+          {
+            "texto": "Octaedro regular, com as seis ligações iguais.",
+            "correto": false,
+            "porque": "Em d⁹ o orbital $e_g$ fica com três elétrons, e essa degenerescência desigual favorece a distorção."
+          },
+          {
+            "texto": "Octaedro alongado: quatro ligações curtas no plano e duas longas no eixo.",
+            "correto": true,
+            "porque": "É o efeito Jahn–Teller: a distorção abaixa a energia do conjunto."
+          },
+          {
+            "texto": "Tetraedro, com quatro ligações.",
+            "correto": false,
+            "porque": "Com seis ligantes de campo moderado o octaedro distorcido é o esperado, não o tetraedro."
+          }
+        ],
+        "explicacao": "O efeito Jahn–Teller do Cu(II) está no capítulo de campo cristalino de Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 10, p. 385 (impressa). É por isso que o cobre(II) raramente forma octaedros regulares."
+      },
+      {
+        "id": "t-ponte",
+        "tipo": "teoria",
+        "pergunta": "No acetato de cobre(II), um dímero em roda de pás, como o acetato liga os dois cobres?",
+        "cenarios": [
+          {
+            "texto": "Em ponte: um O para cada cobre, por quatro acetatos.",
+            "correto": true,
+            "porque": "É o modo μ-κO:κO′, que aproxima os dois Cu²⁺ (d⁹)."
+          },
+          {
+            "texto": "Cada acetato prende os dois O no mesmo cobre.",
+            "correto": false,
+            "porque": "Isso seria um quelato κ²O,O′, que não une os dois metais."
+          },
+          {
+            "texto": "Não há acetato entre os cobres: eles estão soltos.",
+            "correto": false,
+            "porque": "Sem as pontes não haveria a estrutura em roda de pás."
+          }
+        ],
+        "explicacao": "Estrutura de van Niekerk e Schoening, Acta Cryst. 1953, 6, 227 (a conferir). A proximidade dos dois Cu²⁺ permite o acoplamento dos spins, assunto do módulo 11 do site. A estrutura real do citrato desta bancada é [PENDENTE_FONTE: artigo primário]."
+      },
+      {
+        "id": "t-agua",
+        "tipo": "teoria",
+        "pergunta": "O que a perda de massa na estufa realmente mede?",
+        "cenarios": [
+          {
+            "texto": "A água de hidratação, desde que as pesagens cheguem a massa constante.",
+            "correto": true,
+            "porque": "Enquanto a massa ainda cai de um ciclo ao outro, ainda há algo a sair; constante indica que acabou."
+          },
+          {
+            "texto": "A massa de cobre da amostra.",
+            "correto": false,
+            "porque": "O cobre não sai da amostra: na estufa ele fica, e na mufla permanece como CuO."
+          },
+          {
+            "texto": "Qualquer perda, sem ressalva, é água.",
+            "correto": false,
+            "porque": "A perda pode incluir algo além da água; a ressalva é [PENDENTE_FONTE: artigo ou termogravimetria publicada]."
+          }
+        ],
+        "explicacao": "A fração de água é $f = (m_0 - m)/m_0$. Comparar $f$ com o previsto para cada número de águas $x$ é o que permite escolher a fórmula."
+      },
+      {
+        "id": "t-reta",
+        "tipo": "teoria",
+        "pergunta": "Na reta $m(\\text{CuO})$ contra $m(\\text{amostra})$, o que diz a inclinação?",
+        "cenarios": [
+          {
+            "texto": "A fração de CuO na amostra.",
+            "correto": true,
+            "porque": "Cada grama de amostra deixa uma fração fixa de CuO; ela é a razão entre as duas massas."
+          },
+          {
+            "texto": "A massa de cobre, direto.",
+            "correto": false,
+            "porque": "A reta dá o CuO; o cobre sai depois, multiplicando pelo fator $F$."
+          },
+          {
+            "texto": "O rendimento da síntese.",
+            "correto": false,
+            "porque": "O rendimento compara a massa obtida com a teórica; é outra grandeza."
+          }
+        ],
+        "explicacao": "Com $F = M(\\text{Cu})/M(\\text{CuO})$, vale $\\%\\text{Cu} = 100\\,F\\,\\times$ inclinação. Várias massas de amostra tornam o resultado mais confiável que uma só pesagem."
+      }
     ],
     "revisao": "ia"
   },
   "cena3d": {
     "_leia": "Dados da cena 3D. As medidas das peças compartilhadas (balança, estufa, mufla, Büchner, dessecador, cadinho, pesa-filtro, chapa, erlenmeyer, gelo) vêm de pecas-*.json e são todas proporção aproximada ([PENDENTE_FONTE]). Os pictogramas dos rótulos são só ilustração: a classificação oficial é a do link do PubChem e da FISPQ do fornecedor.",
-    "tampo": { "largura_cm": 330, "centroX_cm": 10, "fonte": "escolha de layout do site (cabe todas as peças em escala)", "revisao": "ia" },
+    "tampo": { "largura_cm": 372, "centroX_cm": 14, "fonte": "escolha de layout do site (cabe todas as peças em escala, uma zona por fase)", "revisao": "ia" },
     "bequer_50mL": { "diametro_mm": 42, "altura_max_mm": 62, "parede_min_mm": 0.8, "fonte": "ISO 3819, forma baixa de 50 mL (mesmas medidas da bancada 1)", "revisao": "ia" },
     "pia": { "largura_cm": 22, "profundidade_cm": 20, "altura_cm": 8, "fonte": "[PENDENTE_FONTE] cuba genérica de inox, proporção aproximada", "revisao": "ia" },
     "frascos": [

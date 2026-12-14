@@ -87,6 +87,8 @@ const estadoInicial = () => ({
   erros: [] as string[],
 });
 
+export interface PassoNarrado { objeto: string; legenda: string; acoes: (() => void)[] }
+
 export class BancadaCobre {
   modo = $state<Modo>('tutorial');
   etapa = $state(0);
@@ -139,7 +141,8 @@ export class BancadaCobre {
 
   private aleatorio: () => number;
   private mFinalAgua = 0;
-  constructor(semente = 2026) { this.aleatorio = geradorAleatorio(semente); }
+  private semente: number;
+  constructor(semente = 2026) { this.semente = semente; this.aleatorio = geradorAleatorio(semente); }
 
   // ---------- etapas ----------
   get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
@@ -708,7 +711,9 @@ export class BancadaCobre {
     }
   }
 
-  recomecar() {
+  /** `mesmoRuido`: reinicia o gerador de ruído (a demonstração repete o mesmo caminho ao voltar um passo) */
+  recomecar(mesmoRuido = false) {
+    if (mesmoRuido) this.aleatorio = geradorAleatorio(this.semente);
     const e = estadoInicial();
     Object.assign(this, e, { ajudaVisivel: this.modo === 'tutorial' });
     this.mFinalAgua = 0;
@@ -763,39 +768,54 @@ export class BancadaCobre {
     this.tampaDessecador(true);
     this.registrarCadinho();
   }
-  /** Lista de ações da demonstração (cada uma é um passo de ~1,2 s). */
+  /**
+   * Demonstração NARRADA: cada passo tem a legenda (o que acontece e por quê), o objeto da cena que a
+   * câmera acompanha (id da lista de objetos da tela) e as ações do motor. O estado ao fim do passo é
+   * o que o aluno vê durante a legenda; por isso a chapa só é desligada no passo seguinte.
+   */
+  passosNarrados(): PassoNarrado[] {
+    const P: PassoNarrado[] = [];
+    const add = (objeto: string, legenda: string, ...acoes: (() => void)[]) => P.push({ objeto, legenda, acoes });
+    add('frasco-cobre', 'Antes de abrir qualquer frasco, lemos a ficha de segurança de cada reagente. Sulfato de cobre, soda e éter pedem cuidados bem diferentes.',
+      () => { for (const f of FICHAS_OBRIGATORIAS) this.marcarFicha(f); });
+    add('frasco-naoh', 'O ácido cítrico tem três grupos COOH, então cada mol dele consome 3 mol de NaOH. Calculamos o volume de base antes da primeira gota, para saber onde o ponto final deve cair.',
+      () => this.registrarPrevisaoBase(V_NAOH_mL));
+    add('estufa', 'Estufa e mufla demoram a esquentar, então já as ligamos. Enquanto chegam à temperatura, seguimos com a síntese.',
+      () => { this.ajustarForno('estufa', { ligada: true, set: 150 }); this.ajustarForno('mufla', { ligada: true, set: 700 }); });
+    add('balanca', 'Pesamos o ácido cítrico na balança analítica, com a porta fechada para a leitura estabilizar. A massa exata define quanta base e quanto cobre vamos usar.',
+      () => this.pesarReagente('citrico'));
+    add('erlen-citrato', 'Com a fenolftaleína no ácido, pingamos NaOH até surgir o rosa persistente. Os três COOH viram carboxilato, o ligante que vai coordenar o cobre, e o volume gasto bate com a previsão.',
+      () => this.pingarIndicador(), () => this.adicionarNaOH(Math.ceil(V_NAOH_mL * 20) / 20));
+    add('balanca', 'Pesamos o sulfato de cobre penta-hidratado e o dissolvemos no erlenmeyer da chapa. Em água, o Cu²⁺ forma o aquo-íon azul.',
+      () => this.pesarReagente('cobre'));
+    add('erlen-reacao', 'Despejamos o citrato sobre a solução de cobre. A cor muda de azul para azul-esverdeado: o carboxilato entrou na esfera de coordenação do Cu²⁺.',
+      () => this.despejarCitrato());
+    add('chapa', 'Aquecemos a cerca de 60 °C, sob agitação, por pelo menos 10 minutos. Sem agitar a mistura não se homogeneíza, e perto da ebulição o líquido espirra e perde produto.',
+      () => this.ajustarChapa({ ligada: true, setpoint: 60, rpm: 400 }), ...Array.from({ length: 6 }, () => () => this.esperar(3)));
+    add('gelo', 'Desligamos a chapa e levamos o erlenmeyer ao banho de gelo. Com a temperatura baixa a solubilidade cai e o citrato de cobre cristaliza.',
+      () => this.ajustarChapa({ ligada: false, rpm: 0 }), () => this.moverReacao('gelo'), ...Array.from({ length: 3 }, () => () => this.esperar(5)));
+    add('funil', 'Ligamos o vácuo e vertemos a suspensão no funil de Büchner: o líquido azul desce ao kitassato e o sólido fica no papel. Enxaguamos o erlenmeyer com o próprio filtrado para não perder cristais.',
+      () => this.ligarVacuo(true), () => this.despejarNoFunil(), () => this.enxaguarErlen());
+    add('piseta', 'Lavamos o sólido com etanol, que leva a água e os sais solúveis, e depois com éter, que evapora rápido e ajuda a secar. O éter é muito inflamável, por isso a chapa já está desligada.',
+      () => this.lavar('etanol'), () => this.lavar('eter'));
+    add('dessecador', 'Passamos o sólido ao dessecador, onde a sílica-gel retira a umidade. Esperamos cerca de uma hora antes de pesar.',
+      () => this.levarProdutoAoDessecador(), () => this.esperar(30), () => this.esperar(30));
+    add('balanca', 'Com o produto seco, pesamos o sólido. Essa massa é a obtida; para o rendimento ainda falta descobrir a fórmula.',
+      () => { this.abrirBalanca(false); this.pesarProdutoNaBalanca(); });
+    add('estufa', 'Uma amostra de cerca de 0,8 g vai à estufa num pesa-filtro; entre as pesagens ela esfria no dessecador. Quando a massa para de cair, a diferença é a água de hidratação.',
+      () => this.medirAgua(0.8));
+    add('mufla', 'Quatro amostras de massas diferentes vão à mufla: o carbono sai como CO₂ e o cobre fica como CuO preto. A inclinação da reta m(CuO) × m(amostra) dá a fração de CuO, e dela sai o % de Cu.',
+      ...[0.4, 0.5, 0.6, 0.7].map((m) => () => this.calcinarAmostra(m)));
+    add('produto', 'Comparamos o % de Cu e o % de água medidos com o previsto para cada fórmula. Com 2 Cu por citrato e 2 águas, os dois valores fecham dentro da tolerância.',
+      () => { this.nCu = SIM.cu_por_citrato_verdadeiro; this.xAgua = SIM.hidratacao_verdadeira; this.conferirFormula(); });
+    add('produto', 'O reagente limitante dá a massa teórica, e o rendimento é a massa obtida dividida por ela. Ficar abaixo de 100% é normal: parte do produto sobra no filtrado e nas paredes.',
+      () => this.calcularRendimento());
+    add('b-metais', 'Por fim, cada resíduo vai ao recipiente certo: o filtrado (depois de precipitar o cobre) e o CuO, para metais pesados; as lavagens, para orgânicos. Cobre nunca vai para a pia.',
+      () => this.precipitarFiltrado(), () => this.descartar('filtrado', 'metais'), () => this.descartar('lavagem', 'organico'), () => this.descartar('cuo', 'metais'));
+    return P;
+  }
+  /** Todas as ações da demonstração em sequência (o teste roda tudo de uma vez). */
   roteiroDemonstracao(): (() => void)[] {
-    const pas: (() => void)[] = [];
-    pas.push(() => { for (const f of FICHAS_OBRIGATORIAS) this.marcarFicha(f); });
-    pas.push(() => this.registrarPrevisaoBase(V_NAOH_mL));
-    pas.push(() => { this.ajustarForno('estufa', { ligada: true, set: 150 }); this.ajustarForno('mufla', { ligada: true, set: 700 }); });
-    pas.push(() => this.pesarReagente('citrico'));
-    pas.push(() => this.pingarIndicador());
-    pas.push(() => this.adicionarNaOH(Math.ceil(V_NAOH_mL * 20) / 20));
-    pas.push(() => this.pesarReagente('cobre'));
-    pas.push(() => this.despejarCitrato());
-    pas.push(() => this.ajustarChapa({ ligada: true, setpoint: 60, rpm: 400 }));
-    for (let k = 0; k < 6; k++) pas.push(() => this.esperar(3));
-    pas.push(() => this.ajustarChapa({ ligada: false, rpm: 0 }));
-    pas.push(() => this.moverReacao('gelo'));
-    for (let k = 0; k < 3; k++) pas.push(() => this.esperar(5));
-    pas.push(() => this.ligarVacuo(true));
-    pas.push(() => this.despejarNoFunil());
-    pas.push(() => this.enxaguarErlen());
-    pas.push(() => this.lavar('etanol'));
-    pas.push(() => this.lavar('eter'));
-    pas.push(() => this.levarProdutoAoDessecador());
-    pas.push(() => this.esperar(30));
-    pas.push(() => this.esperar(30));
-    pas.push(() => { this.abrirBalanca(false); this.pesarProdutoNaBalanca(); });
-    pas.push(() => this.medirAgua(0.8));
-    for (const m of [0.4, 0.5, 0.6, 0.7]) pas.push(() => this.calcinarAmostra(m));
-    pas.push(() => { this.nCu = SIM.cu_por_citrato_verdadeiro; this.xAgua = SIM.hidratacao_verdadeira; this.conferirFormula(); });
-    pas.push(() => this.calcularRendimento());
-    pas.push(() => this.precipitarFiltrado());
-    pas.push(() => this.descartar('filtrado', 'metais'));
-    pas.push(() => this.descartar('lavagem', 'organico'));
-    pas.push(() => this.descartar('cuo', 'metais'));
-    return pas;
+    return this.passosNarrados().flatMap((p) => p.acoes);
   }
 }

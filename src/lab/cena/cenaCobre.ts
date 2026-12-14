@@ -21,6 +21,7 @@ import { conjuntoBuchner, pissetaEtanol } from './funilBuchner';
 import { cadinho, dessecador, estufa, pesaFiltro } from './estufa';
 import { mufla, pincaDeCadinho } from './mufla';
 import { bequer } from './vidraria';
+import { quadroNaParede } from './quadroParede';
 
 export type Local = 'bancada' | 'balanca' | 'estufa' | 'mufla' | 'dessecador';
 
@@ -52,30 +53,34 @@ const CHAVES_ROTULO = ['balanca', 'citrato', 'reacao', 'chapa', 'estufa', 'mufla
 export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: any; cena: any }) {
   const { a, b, c, cena: dc } = d;
   const f = criarFabricaDeCena(container, { tampo: { largura: dc.tampo.largura_cm, centroX: dc.tampo.centroX_cm, centroZ: -7 } });
+  const nomesQuadros: string[] = (dc.quadros ?? []).map((q: any) => q.id);
   const { scene, rotulo, tween } = f;
   const reduz = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dur = (s: number) => (reduz ? 0.01 : s);
   const fog = scene.fog as THREE.Fog | null;
   if (fog) { fog.near = 700; fog.far = 1800; } // a sala é larga: sem neblina nas peças do fundo
-  f.controls.maxDistance = 700;
-  f.camera.far = 2000;
+  f.controls.maxDistance = 950;
+  f.camera.far = 2500;
   f.camera.updateProjectionMatrix();
 
-  // ---------------- posições (cm) ----------------
+  // ---------------- posições (cm): uma ZONA por fase, da esquerda para a direita ----------------
+  // 1 reagentes + pesagem + neutralização · 2 reação (chapa, gelo) · 3 filtração e secagem
+  // · 4 medição (estufa, mufla, itens) · 5 resíduos (extremo direito). Peças altas atrás,
+  // peças baixas na frente e nunca no mesmo x de um aparelho que fica atrás delas.
   const P = {
-    balanca: new THREE.Vector3(-140, 0, -14),
-    chapa: new THREE.Vector3(-108, 0, -14),
-    gelo: new THREE.Vector3(-80, 0, -10),
-    estufa: new THREE.Vector3(-38, 0, -13),
-    mufla: new THREE.Vector3(17, 0, -14),
-    dessec: new THREE.Vector3(58, 0, -14),
-    buchner: new THREE.Vector3(92, 0, -10),
-    erlCitrato: new THREE.Vector3(-88, 0, 14),
-    erlBancada: new THREE.Vector3(-98, 0, 20),
-    produto: new THREE.Vector3(-125, 0, 16),
-    pesaFiltro: new THREE.Vector3(44, 0, 17),
-    cadinho: new THREE.Vector3(54, 0, 17),
-    pinca: new THREE.Vector3(28, 0.2, 22),
+    balanca: new THREE.Vector3(-112, 0, -6),
+    chapa: new THREE.Vector3(-84, 0, -10),
+    gelo: new THREE.Vector3(-56, 0, -8),
+    estufa: new THREE.Vector3(52, 0, -13),
+    mufla: new THREE.Vector3(99, 0, -14),
+    dessec: new THREE.Vector3(10, 0, -14),
+    buchner: new THREE.Vector3(-30, 0, -8),
+    erlCitrato: new THREE.Vector3(-134, 0, 4),
+    erlBancada: new THREE.Vector3(-84, 0, 20),
+    produto: new THREE.Vector3(-112, 0, 22),
+    pesaFiltro: new THREE.Vector3(32, 0, 20),
+    cadinho: new THREE.Vector3(88, 0, 20),
+    pinca: new THREE.Vector3(66, 0.2, 22),
   };
 
   // ---------------- balança ----------------
@@ -93,7 +98,7 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
 
   // ---------------- frascos (vidro + rótulo com pictogramas ilustrativos) ----------------
   const frascos: Record<string, ReturnType<typeof frascoReagente>> = {};
-  const xFrasco: Record<string, [number, number]> = { cobre: [-146, 16], citrico: [-137, 16], naoh: [-128, 16], fenolft: [-120, 16], eter: [70, 16] };
+  const xFrasco: Record<string, [number, number]> = { cobre: [-166, -20], citrico: [-157, -20], naoh: [-148, -20], fenolft: [-140, -20], eter: [-5, 20] };
   for (const fr of dc.frascos) {
     const forma = fr.forma as 'sólido' | 'líquido' | 'conta-gotas';
     const dados = forma === 'sólido' ? a.frascos.solido : forma === 'líquido' ? a.frascos.liquido : a.frascos.conta_gotas;
@@ -106,7 +111,7 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
     frascos[fr.id] = peca;
   }
   const piseta = pissetaEtanol();
-  f.adicionarPeca(piseta, [79, 0, 16]);
+  f.adicionarPeca(piseta, [-43, 0, 16]);
   rotulo(piseta.grupo, new THREE.Vector3(0, 19.5, 0), 'cima estatico').textContent = 'etanol';
 
   // ---------------- erlenmeyers (dois, com alvos únicos) ----------------
@@ -209,10 +214,10 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
 
   // ---------------- béqueres de resíduo, bombonas e pia ----------------
   const bqL = bequer(dc.bequer_50mL);
-  f.adicionarPeca({ grupo: bqL.grupo, alvos: { 'res-lavagem': bqL.grupo } }, [80, 0, 8]);
+  f.adicionarPeca({ grupo: bqL.grupo, alvos: { 'res-lavagem': bqL.grupo } }, [126, 0, 14]);
   bqL.setCor('#e8f2f8', 0.3);
   const bqC = bequer(dc.bequer_50mL);
-  f.adicionarPeca({ grupo: bqC.grupo, alvos: { 'res-cuo': bqC.grupo } }, [68, 0, 8]);
+  f.adicionarPeca({ grupo: bqC.grupo, alvos: { 'res-cuo': bqC.grupo } }, [140, 0, 14]);
   bqC.setCor(dc.cores.cuo, 0.95);
 
   const bombonas = {
@@ -220,9 +225,9 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
     organico: bombonaResiduo({ tipo: 'orgânico não halogenado', cor: '#e0702b' }),
     aquoso: bombonaResiduo({ tipo: 'ácidos/bases aquosos', cor: '#2f7bbf' }),
   };
-  f.adicionarPeca(bombonas.metais, [106, 0, 14]);
-  f.adicionarPeca(bombonas.organico, [124, 0, 14]);
-  f.adicionarPeca(bombonas.aquoso, [142, 0, 14]);
+  f.adicionarPeca(bombonas.metais, [132, 0, -8]);
+  f.adicionarPeca(bombonas.organico, [150, 0, -8]);
+  f.adicionarPeca(bombonas.aquoso, [168, 0, -8]);
 
   const pia = new THREE.Group();
   const cuba = new THREE.Mesh(caixaArred(dc.pia.largura_cm, dc.pia.altura_cm, dc.pia.profundidade_cm, 1.5, 0.4), metal('#c3cad1', 0.35));
@@ -236,7 +241,7 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
   colunaT.position.set(-2.6, dc.pia.altura_cm + 2.5, -dc.pia.profundidade_cm / 2 + 2);
   pia.add(cuba, fundoPia, ralo, torneira, colunaT);
   // a cuba é uma caixa cheia pelo "fundo" visual; o topo escuro sugere a cavidade
-  f.adicionarPeca({ grupo: pia, alvos: { pia } }, [166, 0, 2]);
+  f.adicionarPeca({ grupo: pia, alvos: { pia } }, [188, 0, 2]);
   rotulo(pia, new THREE.Vector3(0, 11, 0), 'cima estatico').textContent = 'pia (ralo)';
   const rotBomb = {
     metais: rotulo(bombonas.metais.grupo, new THREE.Vector3(0, 29, 0), 'cima estatico'),
@@ -256,28 +261,25 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
     gelo: rotulo(gelo.grupo, new THREE.Vector3(0, 11.5, 0), 'cima'),
   };
 
+  // ---------------- quadros nas paredes (antigas lousas) ----------------
+  const XQ = [-126, -40, 46, 132];
+  (dc.quadros ?? []).forEach((q: any, k: number) => {
+    f.adicionarPeca(quadroNaParede({ titulo: q.titulo, texto: q.curto, largura: 72, altura: 46, posicao: [XQ[k], 94], alvo: q.id, tipo: k % 2 ? 'branco' : 'negro' }));
+  });
+
   // ---------------- câmera ----------------
+  // O foco em cada objeto é feito por f.focarObjeto (enquadra o objeto e trata oclusão);
+  // as visões abaixo servem só para a visão geral, o "por dentro" dos fornos e a lupa.
   const mobile = () => container.clientWidth < 700;
-  f.registrarVisao('geral', () => (mobile() ? V([12, 300, 640], [12, 4, -4]) : V([12, 165, 335], [12, 0, -8])));
-  // no celular a câmera fica mais longe (o palco é estreito e alto)
+  f.registrarVisao('geral', () => (mobile() ? V([14, 300, 640], [14, 24, -8]) : V([14, 125, 350], [14, 40, -8])));
   const vm = (pos: [number, number, number], alvo: [number, number, number]) => {
     const k = mobile() ? 1.7 : 1;
     return V([alvo[0] + (pos[0] - alvo[0]) * k, alvo[1] + (pos[1] - alvo[1]) * k, alvo[2] + (pos[2] - alvo[2]) * k], alvo);
   };
-  f.registrarVisao('balanca', () => vm([-140, 34, 30], [-140, 14, -14]));
-  f.registrarVisao('reagentes', () => vm([-118, 26, 64], [-118, 5, 12]));
-  f.registrarVisao('chapa', () => vm([-100, 32, 30], [-100, 8, -14]));
-  f.registrarVisao('gelo', () => vm([-82, 24, 26], [-82, 4, -8]));
-  f.registrarVisao('estufa', () => vm([-38, 46, 112], [-38, 28, -13]));
-  f.registrarVisao('estufa-dentro', () => vm([-38, 66, 74], [-38, 24, -14]));
-  f.registrarVisao('mufla', () => vm([14, 30, 84], [14, 16, -13]));
-  f.registrarVisao('mufla-dentro', () => vm([14, 52, 44], [14, 8, -14]));
-  f.registrarVisao('dessecador', () => vm([58, 32, 58], [58, 14, -14]));
-  f.registrarVisao('funil', () => vm([96, 38, 52], [96, 13, -10]));
-  f.registrarVisao('residuos', () => vm([128, 28, 100], [128, 10, 6]));
-  f.registrarVisao('itens', () => vm([40, 24, 56], [42, 3, 17]));
-  f.registrarVisao('produto', () => vm([-124, 14, 36], [-125, 1, 16]));
-  f.registrarVisao('lupa', () => vm([-122, 10, 30], [-125, 3, 16]));
+  f.registrarVisao('estufa-dentro', () => vm([P.estufa.x, 66, 74], [P.estufa.x, 24, -14]));
+  f.registrarVisao('mufla-dentro', () => vm([P.mufla.x - 3, 52, 44], [P.mufla.x - 3, 8, -14]));
+  f.registrarVisao('lupa', () => vm([P.produto.x + 3, 10, P.produto.z + 14], [P.produto.x, 3, P.produto.z]));
+  f.registrarVisao('quadros', () => vm([14, 70, 150], [14, 70, -40]));
   f.iniciarCamera();
 
   // ---------------- movimentos (uma fila: uma coisa de cada vez) ----------------
@@ -558,6 +560,19 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
   // cena já nasce sem rótulos de apoio
   Object.values(R).forEach((el) => el.classList.add('vazio'));
 
+  // ---------------- apelidos de foco: a peça INTEIRA de cada objeto da lista da tela ----------------
+  // (f.objetos só guarda o mesh tocável; para enquadrar e para a anticolisão de rótulos
+  // precisamos do grupo que contém o rótulo). Não são tocáveis, só nomes de foco.
+  const grupos: Record<string, THREE.Object3D> = {
+    balanca: bal.grupo, chapa: chapa.grupo, 'erlen-citrato': erC.grupo, 'erlen-reacao': erR.grupo, gelo: gelo.grupo, funil: buch.grupo,
+    kitassato: buch.alvos.kitassato ?? buch.grupo, dessecador: des.grupo, estufa: est.grupo, mufla: muf.grupo, produto: vidroProd.grupo, piseta: piseta.grupo,
+    'b-metais': bombonas.metais.grupo, 'b-organico': bombonas.organico.grupo, 'b-aquoso': bombonas.aquoso.grupo, pia,
+  };
+  for (const [id, fr] of Object.entries(frascos)) grupos['frasco-' + id] = fr.grupo;
+  for (const [k, o] of Object.entries(grupos)) f.objetos['foco:' + k] = o;
+  /** nome de foco da peça inteira (ou o próprio nome, se não houver apelido) */
+  const nome = (id: string) => (f.objetos['foco:' + id] ? 'foco:' + id : id);
+
   return {
     f,
     aplicar,
@@ -565,6 +580,23 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
     aoTocar: (cb: (a: string) => void) => f.aoTocar(cb),
     destacar: (n: string | null) => f.destacar(n),
     focar: (n: string, t?: number) => f.focar(n, t),
+    focarObjeto: (n: string, margem = 1.25) => f.focarObjeto(n, { margem }),
+    anticolisaoRotulos: (n: string[]) => f.anticolisaoRotulos(n),
+    liberarTransparencias: () => f.liberarTransparencias(),
+    retanguloDeTela: (n: string) => (f.objetos[n] ? f.retanguloDeTela(f.objetos[n]) : null),
+    existe: (n: string) => !!f.objetos[n],
+    nome,
+    /** desloca o objeto enquadrado na tela (fx = fração da largura para a esquerda, fy = fração da altura para cima): abre espaço para a janela de ações */
+    deslocar(fx: number, fy: number) {
+      f.camera.updateMatrixWorld();
+      const up = new THREE.Vector3().setFromMatrixColumn(f.camera.matrixWorld, 1);
+      const dir = new THREE.Vector3().setFromMatrixColumn(f.camera.matrixWorld, 0);
+      const d = f.camera.position.distanceTo(f.controls.target);
+      const H = 2 * d * Math.tan((f.camera.fov * Math.PI) / 360);
+      const mov = dir.multiplyScalar(fx * H * f.camera.aspect).addScaledVector(up, -fy * H);
+      return f.irPara({ pos: f.camera.position.clone().add(mov), alvo: f.controls.target.clone().add(mov) }, 0.4);
+    },
+    nomesQuadros,
     mostrarLupa(on: boolean) { objLupa.visible = on; },
     /** alvos que o aluno pode arrastar até uma bombona (id do resíduo + cor do conteúdo) */
     definirArrastaveis(m: Record<string, { id: string; cor: string }>) {

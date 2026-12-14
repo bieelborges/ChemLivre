@@ -1,8 +1,8 @@
 ---
 // carboxilatos-cobre.astro — Bancada 4 do laboratório virtual:
 // síntese de um carboxilato de cobre(II) (citrato), água de hidratação por perda de massa
-// e gravimetria de Cu como CuO. As "lousas" (explicações curtas) ficam aqui; a bancada
-// interativa é a ilha BancadaCarboxilatosCobre (carrega ao aparecer na tela).
+// e gravimetria de Cu como CuO. A bancada 3D vem logo depois do título; as antigas "lousas"
+// agora são quadros nas paredes da cena (texto em src/data/lab/carboxilatos-cobre-bancada.json).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaCarboxilatosCobre from '../../components/lab/bancada/BancadaCarboxilatosCobre.svelte';
 import { url } from '../../lib/caminhos';
@@ -12,41 +12,18 @@ import AvisoRevisao from '../../components/AvisoRevisao.astro';
 <BaseLayout titulo="Carboxilatos de cobre(II): síntese e gravimetria" descricao="Prepare um carboxilato de cobre(II), meça a água de hidratação na estufa e o teor de cobre como CuO na mufla, e proponha a fórmula do produto numa bancada 3D.">
   <div class="container pagina">
   <h1>Carboxilatos de cobre(II): síntese e gravimetria</h1>
-  <p class="texto">Prepare um carboxilato de cobre(II), meça a água de hidratação por perda de massa na estufa e o teor de cobre como CuO na mufla, e proponha a fórmula do produto.</p>
-  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
-  <AvisoRevisao />
+  <p class="texto">Prepare um carboxilato de cobre(II), meça a água de hidratação na estufa e o cobre como CuO na mufla, e proponha a fórmula do produto.</p>
 
-  <div class="lousas">
-    <section class="cartao">
-      <h2>Lousa 1 · O mesmo metal, outro ligante</h2>
-      <p>O Cu²⁺ (d⁹) forma compostos diferentes conforme o carboxilato: acetato, citrato… O carboxilato liga por um oxigênio (κO) ou une dois metais em ponte (μ), como no acetato de cobre(II), dímero em roda de pás (van Niekerk e Schoening, <em>Acta Cryst.</em> 1953, 6, 227; a conferir). A síntese segue a linha de Yoder et al., <em>J. Chem. Educ.</em> 1995, 72, 268 (artigo a conferir).</p>
-    </section>
-    <section class="cartao">
-      <h2>Lousa 2 · Neutralizar antes de juntar</h2>
-      <p>O ácido cítrico tem três COOH: 3 mol de NaOH por mol de ácido. Com a fenolftaleína, o rosa persistente marca o ponto final. Base de menos deixa COOH sem ligar; base demais precipita Cu(OH)₂. As quantidades da bancada são provisórias, a trocar pelas do artigo.</p>
-    </section>
-    <section class="cartao">
-      <h2>Lousa 3 · Água por perda de massa</h2>
-      <p>Aquecer na estufa e pesar de novo até a massa ficar constante dá a fração de água: f = (m₀ − m)/m₀. A pesagem tem de ser a frio, depois do dessecador: um item quente cria convecção e a balança lê menos que a massa verdadeira.</p>
-    </section>
-    <section class="cartao">
-      <h2>Lousa 4 · Gravimetria como CuO</h2>
-      <p>Na mufla o carbono sai como CO₂ e o cobre fica como CuO. O fator gravimétrico F = M(Cu)/M(CuO) converte a massa de CuO em massa de Cu. Várias massas de amostra dão uma reta m(CuO) × m(amostra) cuja inclinação é a fração de CuO; daí sai o % Cu para comparar com a fórmula proposta (fonte do capítulo de gravimetria a conferir).</p>
-    </section>
-  </div>
-
-  <section class="largura" aria-labelledby="t-bancada">
-    <h2 id="t-bancada">Bancada</h2>
-    <BancadaCarboxilatosCobre client:visible />
-  </section>
+  <BancadaCarboxilatosCobre client:visible />
 
   <p class="legenda">Valores provisórios (<code>[PENDENTE_FONTE]</code>) guardados em <code>src/data/lab/</code> no repositório, a trocar pelos do artigo primário depois da conferência. Equipamento genérico, em escala aproximada.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  <AvisoRevisao />
   </div>
 </BaseLayout>
 
 <style>
   .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
-  .lousas { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espaco-6) * 4)), 1fr)); width: 100%; }
-  .lousas h2 { font-size: var(--tamanho-h3); line-height: var(--linha-h3); margin: 0 0 var(--espaco-2); }
-  .largura { width: 100%; }
+  .pagina :global(h1) { margin: 0; }
+  .pagina :global(.texto) { margin: 0; }
 </style>

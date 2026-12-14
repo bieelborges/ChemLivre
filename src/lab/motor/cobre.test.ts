@@ -163,4 +163,24 @@ describe('Motor da bancada de carboxilatos de cobre', () => {
     expect(b.tempoMin).toBe(0);
     expect(b.reacao.onde).toBe('chapa');
   });
+  it('demonstração narrada: cada passo tem legenda e objeto; voltar e refazer dá o mesmo resultado', () => {
+    const b = new BancadaCobre(2026);
+    const passos = b.passosNarrados();
+    expect(passos.length).toBeGreaterThanOrEqual(15);
+    for (const p of passos) {
+      expect(p.legenda.length).toBeGreaterThan(40);
+      expect(p.objeto).toBeTruthy();
+    }
+    const rodar = (x: BancadaCobre, ate: number) => { for (const p of x.passosNarrados().slice(0, ate + 1)) p.acoes.forEach((a) => a()); };
+    rodar(b, 9);
+    const pesagens = [...b.pesagens];
+    const T = b.reacao.T;
+    b.recomecar(true);
+    rodar(b, 9);
+    expect(b.reacao.T).toBeCloseTo(T, 6);
+    expect(b.pesagens).toEqual(pesagens);
+    b.recomecar(true);
+    rodar(b, passos.length - 1);
+    expect(b.etapa).toBe(ETAPAS.length);
+  });
 });
