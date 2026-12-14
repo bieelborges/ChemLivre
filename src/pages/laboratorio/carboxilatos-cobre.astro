@@ -1,0 +1,50 @@
+---
+// carboxilatos-cobre.astro — Bancada I-3 do laboratório virtual:
+// síntese de um carboxilato de cobre(II), água de hidratação e gravimetria de Cu como CuO.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCarboxilatosCobre from '../../components/lab/bancada/BancadaCarboxilatosCobre.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Carboxilatos de cobre(II): síntese e gravimetria como CuO" descricao="Sintetize um carboxilato de cobre(II), meça a água de hidratação pela perda de massa, calcine até CuO para achar o teor de cobre e proponha a fórmula com seus dados.">
+  <div class="container pagina">
+  <h1>Carboxilatos de cobre(II): da síntese à fórmula</h1>
+  <p class="texto">Sintetize um carboxilato de cobre(II), meça a água de hidratação, calcine até CuO para calcular o % de cobre e proponha a fórmula do produto. Método de origem: Yoder et al., <em>J. Chem. Educ.</em> 1995, 72, 268 (a conferir).</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  <AvisoRevisao />
+
+  <div class="lousas">
+    <section class="cartao">
+      <h2>Lousa 1 · Mesmo metal, outro ligante</h2>
+      <p>O Cu²⁺ liga a carboxilatos pelo oxigênio (κO). O citrato tem três grupos COOH e também um OH; o acetato, só um COO⁻, mas faz ponte μ entre dois cobres no dímero.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 2 · Cu²⁺ é d⁹</h2>
+      <p>O elétron a mais na camada eg alonga o octaedro (Jahn–Teller): quatro ligações curtas e duas longas. É essa geometria que o zoom molecular mostra.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 3 · Gravimetria</h2>
+      <p>Calcinar leva o cobre a CuO e tudo o mais embora. Pela massa de CuO e pelo fator gravimétrico, tira-se o % Cu; a água sai antes, na estufa. Os dois números, juntos, testam a fórmula.</p>
+    </section>
+    <section class="cartao">
+      <h2>Lousa 4 · Cobre não vai para a pia</h2>
+      <p>Metal pesado é resíduo: precipita-se como hidróxido ou carbonato e vai para o frasco de metais. A etapa final traz as fichas GHS e o destino de cada resíduo.</p>
+    </section>
+  </div>
+
+  <section class="largura" aria-labelledby="t-bancada">
+    <h2 id="t-bancada">Bancada</h2>
+    <BancadaCarboxilatosCobre client:visible />
+  </section>
+
+  <p class="legenda">Valores em <code>src/data/lab/carboxilatos-cobre-bancada.json</code>. As quantidades, temperaturas e o grau de hidratação são <strong>provisórios</strong> e estão marcados <code>[PENDENTE_FONTE]</code> até a conferência no artigo primário. Estado de revisão: IA.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .lousas { display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espaco-6) * 4)), 1fr)); width: 100%; }
+  .lousas h2 { font-size: var(--tamanho-h3); line-height: var(--linha-h3); margin: 0 0 var(--espaco-2); }
+  .largura { width: 100%; }
+</style>

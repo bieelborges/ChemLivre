@@ -315,6 +315,14 @@ Ordem de construção (decisão de 26/11/2026): primeiro a bancada de **síntese
 - **Zoom molecular:** SVG girável (AlO₆, três quelatos de 6 membros, Δ/Λ, eixos C₃ e C₂ da simetria D₃); 3Dmol não incluído.
 - **Demonstração testada:** `src/lab/motor/al-acac.test.ts` (salto com erro < 5%, rendimento, etapas completas) e `src/lab/modelos/al-acac.test.ts` (reta volume do salto × massa de sal com R² > 0,99).
 
+## 14d. Bancada I-3 (Inorgânica): carboxilatos de cobre(II)
+
+- **Rota:** `/laboratorio/carboxilatos-cobre` · dados `src/data/lab/carboxilatos-cobre-bancada.json` · motor `src/lab/motor/cobre.svelte.ts` · modelos `src/lab/modelos/cobre-carboxilato.ts` · tela `src/components/lab/bancada/BancadaCarboxilatosCobre.svelte`.
+- **Etapas:** síntese em ordem (neutralizar o ácido cítrico, juntar ao Cu²⁺, resfriar, filtrar, lavar, secar) → prever o volume de base (3 H⁺) → pesar o produto → água de hidratação (massa constante) → gravimetria de Cu como CuO (3+ massas, cada cadinho até massa constante; reta m(CuO) × m(amostra), F = M(Cu)/M(CuO), % Cu) → fórmula Cu_n(C₆H₍₈₋₂ₙ₎O₇)·xH₂O contra % Cu e % água → rendimento (limitante com a fórmula confirmada) → segurança GHS e resíduo de cobre (precipitar, segregar como metal pesado; nunca na pia).
+- **Dados provisórios:** quantidades, temperaturas (estufa, mufla) e tempos `[PENDENTE_FONTE]` (trocar por Yoder et al., *J. Chem. Educ.* 1995, 72, 268, fora do acervo); versão com acetato e fórmulas reais dos produtos também. Fórmula escondida (2 Cu por citrato, 2 H₂O) e rendimento ficam no bloco `simulacao`: valores didáticos, não da literatura.
+- **Zoom molecular:** SVG girável (Cu²⁺ tetragonal alongado com carboxilato κO; dímero de acetato com quatro pontes μ). Sem escala; distância Cu–Cu `[PENDENTE_FONTE]`.
+- **Demonstração testada:** `src/lab/motor/cobre.test.ts` (R² > 0,99 na reta do CuO, erro de %Cu < 5%, fórmula confere, rendimento, etapas completas) e `src/lab/modelos/cobre-carboxilato.test.ts`.
+
 ## 15. Requisitos gerais
 
 - Funciona com mouse, toque e teclado; acessibilidade com leituras anunciadas

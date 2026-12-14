@@ -1,0 +1,112 @@
+{
+  "_leia": "Dados da bancada I-3 (carboxilatos de cobre(II): síntese do citrato, água de hidratação e gravimetria de Cu como CuO). Quantidades, tempos e temperaturas marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (Yoder et al., J. Chem. Educ. 1995, 72, 268, não está no acervo). Tudo 'revisao': 'ia'. Constantes didáticas da simulação (inclusive o grau de hidratação do produto) ficam em 'simulacao' e NÃO são dados da literatura.",
+  "fonte_geral": "Artigo primário a conferir: C. H. Yoder et al., 'The synthesis and analysis of copper(II) carboxylates', J. Chem. Educ. 1995, 72, 268 [PENDENTE_FONTE: conferir quantidades, fórmulas e estados de hidratação dos produtos, temperaturas de desidratação e de formação do CuO; versão com acetato]",
+  "sintese": {
+    "produto_de_partida": "citrato de cobre(II) (o preparo do acetato fica [PENDENTE_FONTE] até a leitura do artigo)",
+    "reagentes": [
+      { "id": "citrico", "nome": "ácido cítrico (H3C6H5O7, anidro assumido)", "massa_g": 2.6, "forma": "anidro assumido [PENDENTE_FONTE: anidro ou mono-hidratado?]", "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "NaOH", "nome": "hidróxido de sódio em solução", "c_mol_L": 2.0, "criterio": "gotejar até a fenolftaleína ficar rosa (ácido cítrico triprótico: 3 mol de base por mol)", "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "CuSO4", "nome": "sulfato de cobre(II) penta-hidratado, CuSO4·5H2O", "n_mol": 0.024, "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    ],
+    "tempo_aquecimento_min": { "valor": 10, "nota": "aquecimento brando sob agitação; provisório", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "passos": [
+      { "id": "titular", "titulo": "Neutralizar o ácido cítrico", "texto": "Dissolva o ácido na menor água possível, junte a fenolftaleína e goteje a base até o rosa. Os três grupos COOH viram carboxilatos, prontos para ligar ao cobre.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "dissolver", "titulo": "Dissolver o sal de cobre", "texto": "Dissolva o sulfato de cobre na menor água possível, em outro erlenmeyer. Em água, o Cu²⁺ é o aquo-íon azul.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "misturar", "titulo": "Juntar as soluções e aquecer", "texto": "Despeje o citrato sobre o cobre e mantenha agitação com aquecimento brando por alguns minutos: os carboxilatos entram na esfera de coordenação do Cu²⁺.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "resfriar", "titulo": "Resfriar em banho de gelo", "texto": "A baixa temperatura reduz a solubilidade e o sólido se forma. Se nada aparecer, deixe repousar tampado e espere o precipitado.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "filtrar", "titulo": "Filtrar a vácuo", "texto": "Separe o sólido por sucção em funil de Büchner.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "lavar", "titulo": "Lavar com álcool e depois éter", "texto": "O álcool leva a água e sais solúveis; o éter, que evapora rápido, ajuda a secar. Tudo longe de chama.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "secar", "titulo": "Secar em dessecador", "texto": "Deixe secar em dessecador, por tempo suficiente, antes de pesar e de moer em pó fino.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    ],
+    "equacoes": {
+      "neutralizacao": "H3C6H5O7 + 3 NaOH → Na3C6H5O7 + 3 H2O",
+      "complexacao": "2 Cu²⁺ + C6H5O7³⁻ → Cu2(C6H4O7) + H⁺ (hipótese de partida: dois Cu por citrato, o hidroxilo do citrato também perde H⁺)",
+      "global": "2 CuSO4·5H2O + Na3C6H5O7 → Cu2(C6H4O7) + Na2SO4 + NaHSO4 + 10 H2O (a hidratação do sólido não está incluída)",
+      "fonte": "balanceadas por contagem de átomos (escrita própria); a fórmula real do produto está [PENDENTE_FONTE: artigo primário]",
+      "revisao": "ia"
+    },
+    "revisao": "ia"
+  },
+  "agua_hidratacao": {
+    "massa_alvo_g": 1.0,
+    "temperatura_estufa_C": { "valor": 150, "nota": "provisório; a perda a essa temperatura pode incluir algo além da água, conferir no artigo ou em termogravimetria publicada", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "tempo_h": { "valor": 2, "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "preparo": "pulverizar a amostra seca em pó fino antes de pesar",
+    "revisao": "ia"
+  },
+  "gravimetria": {
+    "massa_alvo_g": 1.0,
+    "forma_pesada": "CuO",
+    "temperatura_mufla_C": { "valor": 700, "nota": "provisório; formação completa do CuO a essa temperatura: conferir no artigo", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "tempo_h": { "valor": 2, "nota": "cada ciclo de calcinar, esfriar em dessecador e pesar; repetir até massa constante", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "equacao": "Cu2(C6H4O7)·xH2O + O2 → 2 CuO + CO2 + H2O (esquemática; o cobre fica todo como CuO, o carbono sai como CO2)",
+    "fator_gravimetrico": "F = M(Cu)/M(CuO), calculado com as massas atômicas abaixo",
+    "revisao": "ia"
+  },
+  "massas_atomicas": {
+    "_fonte": "Pesos atômicos padrão abreviados, IUPAC/CIAAW: https://ciaaw.org/atomic-weights.htm (mesmos valores das bancadas anteriores; Cu, S e Na conferir no mesmo endereço)",
+    "H": 1.008, "C": 12.011, "O": 15.999, "Na": 22.990, "S": 32.06, "Cu": 63.546,
+    "revisao": "ia"
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura. O produto 'verdadeiro' escondido do aluno (2 Cu por citrato, 2 águas) é só uma hipótese de ensino: a fórmula real é [PENDENTE_FONTE].",
+    "cu_por_citrato_verdadeiro": 2,
+    "hidratacao_verdadeira": 2,
+    "rendimento_didatico": 0.75,
+    "razao_secagem_por_ciclo": 0.3,
+    "razao_calcinacao_por_ciclo": 0.25,
+    "tolerancia_massa_constante_g": 0.0005,
+    "incerteza_balanca_g": 0.0002,
+    "incerteza_bureta_mL": 0.02,
+    "volume_gota_mL": 0.05,
+    "tolerancia_formula": 0.03,
+    "fonte": "escolhas do site para a simulação (declaradas aqui, sem fonte externa)",
+    "revisao": "ia"
+  },
+  "molecula": {
+    "_leia": "Zoom molecular esquemático em SVG. Distâncias e ângulos NÃO são desenhados em escala nem citados como dados.",
+    "monomero": {
+      "ion": "Cu²⁺ (d⁹) com seis O",
+      "geometria": "octaedro tetragonal alongado: quatro ligações Cu–O curtas no plano e duas longas, trans, no eixo; efeito Jahn–Teller",
+      "carboxilato": "o carboxilato liga por um único O (modo κO); o outro O do grupo COO⁻ fica livre",
+      "fonte": "Jahn–Teller do Cu(II): Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 10, p. 385 (impressa), conferido em src/data/campo-cristalino.json; modo κO: cap. 9 [PENDENTE_FONTE: página impressa]",
+      "revisao": "ia"
+    },
+    "dimero": {
+      "ion": "[Cu2(μ-O2CCH3)4(H2O)2] (acetato de cobre(II) mono-hidratado, dímero em roda de pás)",
+      "descricao": "quatro acetatos em ponte μ-κO:κO′ unem os dois Cu; cada Cu ainda tem uma água axial; a proximidade dos dois Cu²⁺ (d⁹) permite o acoplamento magnético dos spins (módulo 11)",
+      "distancia_Cu_Cu": "[PENDENTE_FONTE]",
+      "fonte": "estrutura cristalina: van Niekerk e Schoening, Acta Cryst. 1953, 6, 227 [PENDENTE_FONTE: conferir]; acoplamento: módulo 11 do site",
+      "revisao": "ia"
+    },
+    "revisao": "ia"
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma de resíduos da instituição. Regra de ouro: cobre (metal pesado) não vai para a pia.",
+    "itens": [
+      { "id": "filtrado", "nome": "filtrado azul com Cu²⁺ (sulfato, sódio, citrato residual)", "tratamento": "precipitar o cobre como hidróxido ou carbonato (o citrato pode segurar o Cu²⁺ em solução, então confirme que o líquido ficou incolor), separar o sólido e destinar ao frasco de metais pesados; o líquido sem cobre segue a norma da instituição", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "lavagem", "nome": "lavagem com álcool e éter etílico", "tratamento": "frasco de solvente orgânico não halogenado, tampado, longe de chama e de fontes de calor; éter forma peróxidos com o tempo", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "cuo", "nome": "CuO da calcinação e produto que sobrou", "tratamento": "frasco de resíduo sólido de metais pesados, rotulado; nunca no lixo comum", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links oficiais do PubChem por nome. Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CIDs não conferidos (sem rede): [PENDENTE_FONTE].",
+    "lista": [
+      { "nome": "sulfato de cobre(II) penta-hidratado", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%20sulfate%20pentahydrate#section=GHS-Classification" },
+      { "nome": "ácido cítrico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/citric%20acid#section=GHS-Classification" },
+      { "nome": "hidróxido de sódio", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20hydroxide#section=GHS-Classification" },
+      { "nome": "etanol", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ethanol#section=GHS-Classification" },
+      { "nome": "éter etílico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
+      { "nome": "fenolftaleína", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/phenolphthalein#section=GHS-Classification" },
+      { "nome": "óxido de cobre(II)", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
+    ],
+    "revisao": "ia"
+  },
+  "equipamento": {
+    "_leia": "Só nomes genéricos; as peças ficam em /equipamentos.",
+    "itens": ["balança analítica", "erlenmeyer", "bureta", "chapa de aquecimento com agitação", "banho de gelo", "funil de Büchner com vácuo", "dessecador", "estufa", "mufla", "cadinho de porcelana"],
+    "fonte": "genérico; detalhes em equipamentos-instrumentacao",
+    "revisao": "ia"
+  }
+}
