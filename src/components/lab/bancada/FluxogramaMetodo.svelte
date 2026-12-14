@@ -1,9 +1,9 @@
 <script lang="ts">
   // ============================================================
-  // FluxogramaMetodo.svelte — a metodologia como FLUXOGRAMA: uma caixa por etapa, setas entre elas,
+  // FluxogramaMetodo.svelte — a metodologia como FLUXOGRAMA: uma trilha por fase (nós numerados ligados por uma linha),
   // etapa atual em destaque, concluídas marcadas. Tocar numa caixa com `detalhe` abre o cálculo
   // num popover colado à caixa. `detalhe`: texto com $...$ e \ce{...} (sem HTML).
-  // Desktop: caixas lado a lado com quebra de linha; celular: coluna única.
+  // Desktop: uma coluna por fase, lado a lado; celular: uma trilha vertical só.
   // ============================================================
   import 'katex/dist/katex.min.css';
   import CartaoItem from '../../visuais/CartaoItem.svelte';
@@ -49,22 +49,21 @@
     <section class="fase">
       {#if g.fase}<h4 class="rotulo-fase">{g.fase}</h4>{/if}
       <ol class="trilha">
-        {#each g.itens as { e, n }}
+        {#each g.itens as { e, n }, i}
           {@const est = estado(e.id)}
-          <li class:ultimo={n === g.itens[g.itens.length - 1].n}>
+          <li class:ultimo={i === g.itens.length - 1} class:feita={est === 'feita'}>
             <button
               type="button"
-              class="caixa {est}"
-              class:perigo={e.perigo}
+              class="etapa {est}"
               class:semdetalhe={!e.detalhe}
               aria-current={est === 'atual' ? 'step' : undefined}
               aria-haspopup={e.detalhe ? 'dialog' : undefined}
               onclick={(ev) => tocar(e, ev.currentTarget)}
             >
-              <span class="num" aria-hidden="true">{est === 'feita' ? '✓' : n}</span>
+              <span class="no" aria-hidden="true">{est === 'feita' ? '✓' : n}</span>
               <span class="tit">{e.titulo}{#if e.perigo}<span class="aviso" role="img" aria-label="cuidado: etapa com risco">⚠</span>{/if}</span>
               <span class="res">{e.resumo}</span>
-              {#if e.detalhe}<span class="fx" aria-hidden="true">ƒ conta</span>{/if}
+              {#if e.detalhe}<span class="fx" aria-hidden="true">ƒ ver a conta</span>{/if}
               <span class="sr">{est === 'atual' ? ' (etapa atual)' : est === 'feita' ? ' (concluída)' : ''}</span>
             </button>
           </li>
@@ -78,32 +77,30 @@
 </CartaoItem>
 
 <style>
-  .fluxo { display: grid; gap: var(--espaco-3); }
-  .fase { display: grid; gap: var(--espaco-1); }
-  .rotulo-fase { margin: 0; font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-secundario); }
-  .trilha { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: var(--espaco-3) var(--espaco-4); }
-  li { position: relative; display: grid; }
-  /* seta para a próxima caixa */
-  li:not(.ultimo)::after { content: ''; position: absolute; right: calc(-1 * var(--espaco-4) + 3px); top: 50%; width: 12px; height: 12px; border-top: 3px solid var(--texto-secundario); border-right: 3px solid var(--texto-secundario); transform: translateY(-50%) rotate(45deg); opacity: 0.75; pointer-events: none; }
-  .caixa { display: grid; grid-template-columns: auto 1fr; column-gap: var(--espaco-2); row-gap: 2px; align-content: start; text-align: left; padding: var(--espaco-2) var(--espaco-3); font: inherit; color: var(--texto-corpo); background: var(--superficie); border: 2px solid var(--borda); border-radius: var(--raio-sm); cursor: pointer; min-height: var(--altura-toque); }
-  .caixa.semdetalhe { cursor: default; }
-  .caixa:hover:not(.semdetalhe) { border-color: var(--destaque); }
-  .caixa:focus-visible { outline: var(--contorno-foco) solid var(--destaque); outline-offset: 2px; }
-  .num { grid-row: 1; width: 1.5rem; height: 1.5rem; display: grid; place-items: center; border-radius: var(--raio-pilula); background: var(--borda); color: var(--texto); font-size: var(--tamanho-legenda); font-weight: 700; }
-  .tit { grid-column: 2; color: var(--texto); font-weight: 600; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
-  .res { grid-column: 1 / -1; font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
-  .fx { grid-column: 1 / -1; justify-self: start; margin-top: 2px; font-size: var(--tamanho-legenda); color: var(--destaque-texto); font-style: italic; }
-  .aviso { margin-left: var(--espaco-1); color: var(--aviso); }
-  .caixa.atual { border-color: var(--destaque); background: var(--destaque-suave); box-shadow: 0 0 0 3px var(--destaque-suave), 0 0 0 5px var(--destaque); }
-  .caixa.atual .num { background: var(--destaque); color: var(--destaque-contraste); }
-  .caixa.feita .num { background: var(--acidos); color: var(--superficie); }
-  .caixa.feita { background: var(--acidos-suave); border-color: transparent; }
-  .caixa.perigo:not(.atual) { border-color: var(--aviso); }
+  .fluxo { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--espaco-4) var(--espaco-4); align-items: start; }
+  .fase { display: grid; gap: var(--espaco-2); }
+  .rotulo-fase { margin: 0; padding-bottom: var(--espaco-2); border-bottom: var(--borda-fina, 1px) solid var(--borda); font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-secundario); }
+  .trilha { list-style: none; margin: 0; padding: 0; }
+  li { position: relative; }
+  /* linha contínua entre os nós; fica na cor de destaque até a etapa concluída */
+  li:not(.ultimo)::before { content: ''; position: absolute; left: calc(var(--espaco-2) + 0.8rem - 1px); top: calc(var(--espaco-2) + 1.6rem); bottom: calc(var(--espaco-2) * -1 + 0px); width: 2px; background: var(--borda); }
+  li.feita:not(.ultimo)::before { background: var(--destaque); }
+  .etapa { position: relative; display: grid; grid-template-columns: 1.6rem 1fr; column-gap: var(--espaco-3); row-gap: 2px; width: 100%; text-align: left; padding: var(--espaco-2); font: inherit; color: var(--texto-corpo); background: transparent; border: 0; border-radius: var(--raio-sm); cursor: pointer; min-height: var(--altura-toque); }
+  .etapa.semdetalhe { cursor: default; }
+  .etapa:hover:not(.semdetalhe) { background: var(--destaque-suave); }
+  .etapa:focus-visible { outline: var(--contorno-foco) solid var(--destaque); outline-offset: 2px; }
+  .no { grid-row: 1 / span 3; align-self: start; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: var(--raio-pilula); background: var(--superficie); border: 2px solid var(--borda); color: var(--texto-secundario); font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); font-weight: 600; position: relative; z-index: 1; }
+  .tit { grid-column: 2; font-family: var(--fonte-titulo); color: var(--texto); font-weight: 600; font-size: var(--tamanho-corpo); line-height: var(--linha-rotulo); }
+  .res { grid-column: 2; font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
+  .fx { grid-column: 2; justify-self: start; margin-top: 2px; font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--destaque-texto); }
+  .aviso { margin-left: var(--espaco-1); color: var(--aviso); font-size: var(--tamanho-rotulo); }
+  .etapa.feita .no { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+  .etapa.atual { background: var(--destaque-suave); }
+  .etapa.atual .no { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); box-shadow: 0 0 0 4px var(--destaque-suave), 0 0 0 6px var(--destaque); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .conta { margin: 0; font-size: var(--tamanho-formula); line-height: var(--linha-formula); }
   @media (max-width: 640px) {
-    .trilha { grid-template-columns: 1fr; gap: var(--espaco-4); }
-    li:not(.ultimo)::after { right: auto; left: 1.2rem; top: auto; bottom: calc(-1 * var(--espaco-4) + 4px); transform: rotate(135deg); }
+    .fluxo { grid-template-columns: 1fr; gap: var(--espaco-3); }
   }
-  @media (prefers-reduced-motion: no-preference) { .caixa { transition: border-color 0.15s, background 0.15s; } }
+  @media (prefers-reduced-motion: no-preference) { .etapa, .no { transition: background 0.15s, border-color 0.15s, box-shadow 0.15s; } }
 </style>
