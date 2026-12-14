@@ -97,8 +97,8 @@
     { "id": "HCN", "formula": "HCN", "nome": "ácido cianídrico", "pKa": 9.21, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-44", "revisao": "ia" },
     { "id": "NH4+", "formula": "NH₄⁺", "nome": "íon amônio (ácido conjugado da NH3)", "pKa": 9.25, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-44 (linha 'Ammonia NH3')", "outra_fonte": "Miessler, 5ª ed., Tabela 6.5, nota, p. 174: 9,25", "revisao": "ia" },
     { "id": "H2O", "formula": "H₂O", "nome": "água", "pKa": 13.995, "temperatura_C": 25, "passo": 1, "fonte": "CRC Handbook, p. 8-45", "revisao": "ia" },
-    { "id": "HCl", "formula": "HCl", "nome": "ácido clorídrico", "pKa": "[PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE] (o CRC inorgânico indexado não traz HCl, HBr, HI nem HNO3; o Miessler só diz que são nivelados em água, p. 171 e 180)", "revisao": "ia" },
-    { "id": "HNO3", "formula": "HNO₃", "nome": "ácido nítrico", "pKa": "[PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE] (idem; o Miessler o cita entre os nivelados, p. 171)", "revisao": "ia" }
+    { "id": "HCl", "formula": "HCl", "nome": "ácido clorídrico", "pKa": "[PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE] (o CRC inorgânico indexado não traz HCl, HBr, HI nem HNO3; o Miessler só diz que são nivelados em água, p. 171 e 180). Nota: em água o pKa desses ácidos não é mensurável (efeito nivelador); qualquer valor numérico é estimativa em meio não aquoso e só deve entrar com essa ressalva", "revisao": "ia" },
+    { "id": "HNO3", "formula": "HNO₃", "nome": "ácido nítrico", "pKa": "[PENDENTE_FONTE]", "fonte": "[PENDENTE_FONTE] (idem; o Miessler o cita entre os nivelados, p. 171). Nota: valor em água não mensurável (nivelado); estimativas só em meio não aquoso", "revisao": "ia" }
   ],
 
   "oxiacidos_cloro": {
@@ -154,12 +154,12 @@
     ],
     "bases": [
       { "id": "quinuclidina", "CB": 13.2, "EB": 0.704 }, { "id": "trimetilamina", "CB": 11.54, "EB": 0.080 }, { "id": "trietilamina", "CB": 11.09, "EB": 0.991 },
-      { "id": "dimetilamina", "CB": 8.73, "EB": 1.09 }, { "id": "dietilsulfeto", "CB": 7.40, "EB": 0.399 }, { "id": "piridina", "CB": 6.40, "EB": 1.17 },
+      { "id": "dimetilamina", "CB": 8.73, "EB": 1.09 }, { "id": "dietilsulfeto", "CB": 7.40, "EB": 0.339 }, { "id": "piridina", "CB": 6.40, "EB": 1.17 },
       { "id": "metilamina", "CB": 5.88, "EB": 1.30 }, { "id": "amonia", "CB": 3.46, "EB": 1.36 }, { "id": "dietil-eter", "CB": 3.25, "EB": 0.963 },
       { "id": "N,N-dimetilacetamida", "CB": 2.58, "EB": 1.32 }, { "id": "benzeno", "CB": 0.681, "EB": 0.525 }
     ],
     "fonte": "Miessler, 5ª ed., Tabela 6.17, p. 206 (Drago, J. Chem. Educ. 1974, 51, 300)",
-    "a_conferir": "EB do dietilsulfeto: a tabela indexada diz 0,399, mas o Exemplo 6.5 (p. 207) usa 0,339 e dá −7,74; a soma com 0,399 daria −7,80, mais perto do experimental −7,8. Conferir na imagem da p. 206 e 207 antes de usar; a figura deve usar um dos dois e dizer qual.",
+    "a_conferir": "DECIDIDO em 14/12/2026: EB do dietilsulfeto = 0,339 (padrão Drago–Wayland e Exemplo 6.5, p. 207). A tabela indexada dizia 0,399 (provável erro de OCR); confirmar na imagem das p. 206–207. Histórico: a tabela indexada diz 0,399, mas o Exemplo 6.5 (p. 207) usa 0,339 e dá −7,74; a soma com 0,399 daria −7,80, mais perto do experimental −7,8. Conferir na imagem da p. 206 e 207 antes de usar; a figura deve usar um dos dois e dizer qual.",
     "revisao": "ia"
   },
 

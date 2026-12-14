@@ -65,10 +65,10 @@
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ conferir visualmente no PDF do Miessler (p. 202 e tabelas do cap. 6) e corrigir o E_B do dietilsulfeto para 0,339 (padrão Drago-Wayland), além de validar a coluna do Cl- ] | Conferir na imagem: Tab. 6.13, 6.16, 6.17 (E_B do dietilsulfeto 0,399 × 0,339) e a coluna do Cl⁻ | Miessler p. 202 e tabelas do cap. 6 | `src/data/acidos-e-bases*.json` |
-| [ manter a citação da 84ª ed. do CRC (o rodapé © 2000 é normal para tabelas não alteradas) e buscar os pKa dos ácidos fortes no próprio Miessler (cap. 6, p. 176-182) ou adicionar nota explicando que são valores estimados em meio não aquoso devido ao efeito nivelador da água ] | Edição do CRC (cabeçalho diz 84ª, páginas "© 2000") e pKa de HCl, HBr, HI, HNO₃ (sem fonte) | CRC | mesmo JSON |
-| [ manter Cr3+ como ácido duro na Q01 (está correto pela classificação de Pearson) e conferir apenas o número exato da página (200 ou 201) da Tabela 6.14 no PDF do Miessler para o Zn2+ ] | Zn²⁺ na p. 200 ou 201? Cr³⁺ como "duro" na Q01 | Miessler p. 200–201 | `src/content/questoes/acidos-e-bases-01.json` |
-| [ autorizado, desde que nao se comercialize ] | Autorizar o pedido de reuso de figuras da UdQ | — | rascunho em `docs/FONTES.md` |
+| ✅ [ conferir visualmente no PDF do Miessler (p. 202 e tabelas do cap. 6) e corrigir o E_B do dietilsulfeto para 0,339 (padrão Drago-Wayland), além de validar a coluna do Cl- ] | Conferir na imagem: Tab. 6.13, 6.16, 6.17 (E_B do dietilsulfeto 0,399 × 0,339) e a coluna do Cl⁻ | Miessler p. 202 e tabelas do cap. 6 | `src/data/acidos-e-bases*.json` | **Aplicado:** EB = 0,339; conferir a imagem.
+| ✅ [ manter a citação da 84ª ed. do CRC (o rodapé © 2000 é normal para tabelas não alteradas) e buscar os pKa dos ácidos fortes no próprio Miessler (cap. 6, p. 176-182) ou adicionar nota explicando que são valores estimados em meio não aquoso devido ao efeito nivelador da água ] | Edição do CRC (cabeçalho diz 84ª, páginas "© 2000") e pKa de HCl, HBr, HI, HNO₃ (sem fonte) | CRC | mesmo JSON | **Aplicado:** nota do efeito nivelador; pKa de HCl/HBr/HI/HNO₃ seguem `[PENDENTE_FONTE]`.
+| ✅ [ manter Cr3+ como ácido duro na Q01 (está correto pela classificação de Pearson) e conferir apenas o número exato da página (200 ou 201) da Tabela 6.14 no PDF do Miessler para o Zn2+ ] | Zn²⁺ na p. 200 ou 201? Cr³⁺ como "duro" na Q01 | Miessler p. 200–201 | `src/content/questoes/acidos-e-bases-01.json` | **Resolvido:** Zn²⁺ está na Tab. 6.15, p. 202.
+| ✅ [ autorizado, desde que nao se comercialize ] | Autorizar o pedido de reuso de figuras da UdQ | — | rascunho em `docs/FONTES.md` | **O e-mail não foi enviado: envio é com você.**
 
 ## Módulo 6 — Sólidos iônicos e bandas (`solidos-ionicos`)
 
