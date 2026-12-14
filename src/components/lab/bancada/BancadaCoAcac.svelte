@@ -3,18 +3,23 @@
   // BancadaCoAcac.svelte — a bancada 1 do laboratório virtual.
   // Síntese do [Co(acac)3] (Bauer e Drinkard, 1960) e curva de
   // calibração por UV-Vis em etanol. O estado e as regras moram em
-  // src/lab/motor/bancada.svelte.ts; aqui ficam só os controles,
-  // o caderno, a curva, a lupa e (sob demanda) a cena 3D.
+  // src/lab/motor/bancada.svelte.ts; aqui ficam: modos, a bancada 3D
+  // no topo, segurança, fluxograma da metodologia (contas em popovers),
+  // caderno, curva e a discussão. As 4 lousas moram na parede da cena 3D.
   // ============================================================
-  import { onDestroy } from 'svelte';
+  import 'katex/dist/katex.min.css';
   import dadosBancada from '../../../data/lab/co-acac3-bancada.json';
   import co from '../../../data/co-acac3.json';
   import { Bancada, ETAPAS, AMOSTRA, MM, type Modo } from '../../../lab/motor/bancada.svelte';
   import { corDaSolucao, epsilonEm, hex } from '../../../lab/modelos/cor';
-    import Perguntas from './Perguntas.svelte';
+  import FluxogramaMetodo, { type EtapaFluxo } from './FluxogramaMetodo.svelte';
+  import FormulaPopover from './FormulaPopover.svelte';
+  import ListaSeguranca from './ListaSeguranca.svelte';
+  import DiscussaoExperimento, { type CartaoDiscussao } from './DiscussaoExperimento.svelte';
+  import QuadroAmpliado from './QuadroAmpliado.svelte';
 
   const b = new Bancada(2026);
-  // a síntese agora é leitura do procedimento (sem contas a digitar): as etapas de cálculo do roteiro ficam cumpridas
+  // a síntese é leitura do procedimento (sem contas a digitar): as etapas de cálculo do roteiro ficam cumpridas
   $effect(() => {
     if (!b.molsOk || !b.teoricoOk) {
       b.molsOk = true;
@@ -25,8 +30,9 @@
   const curva = co.curva_visivel_etanol.pontos;
   const fmt = (x: number, casas: number) => x.toFixed(casas).replace('.', ',').replace('-', '−');
   const corDe = (cMmol: number) => hex(corDaSolucao(curva, cMmol / 1000, 1));
-
   let novoPadrao = $state('2');
+  const tex = (x: number, casas: number) => x.toFixed(casas).replace('.', '{,}').replace('-', '-');
+
   const modos: { id: Modo; nome: string }[] = [
     { id: 'tutorial', nome: 'Com tutorial' },
     { id: 'sozinho', nome: 'Sozinho' },
@@ -34,29 +40,30 @@
     { id: 'demonstracao', nome: 'Demonstração' },
   ];
 
-  // ---------- modo demonstração: executa o roteiro passo a passo ----------
-  let relogio: ReturnType<typeof setInterval> | null = null;
-  function demonstrar() {
-    b.recomecar();
-    b.trocarModo('demonstracao');
-    const passos = b.roteiroDemonstracao();
-    let k = 0;
-    const intervalo = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 300 : 1200;
-    relogio = setInterval(() => {
-      if (k >= passos.length || b.modo !== 'demonstracao') return parar();
-      passos[k++]();
-    }, intervalo);
-  }
-  function parar() {
-    if (relogio) clearInterval(relogio);
-    relogio = null;
-  }
+  // ---------- bancada 3D (pesada): só carrega quando o aluno entra ----------
+  let cena3D = $state<Promise<typeof import('./Bancada3D.svelte')> | null>(null);
+  const entrar3D = () => (cena3D ??= import('./Bancada3D.svelte'));
+
+  // demonstração: o reprodutor (legendas, pausa, passo a passo) mora dentro da bancada 3D
   function escolherModo(m: Modo) {
-    parar();
-    if (m === 'demonstracao') return demonstrar();
+    if (m === 'demonstracao') {
+      b.recomecar();
+      b.trocarModo('demonstracao');
+      entrar3D();
+      return;
+    }
     b.trocarModo(m);
   }
-  onDestroy(parar);
+
+  // ---------- quadros da parede (texto inteiro) ----------
+  let quadroAberto = $state(false);
+  let quadroAtual = $state(0);
+  const quadros = dadosBancada.quadros.itens;
+  function abrirQuadro(alvo: string) {
+    quadroAtual = Math.max(0, quadros.findIndex((q) => q.alvo === alvo));
+    quadroAberto = true;
+  }
+  const quadroTexto = $derived(`${quadros[quadroAtual].texto}\nFonte: ${quadros[quadroAtual].fonte}`);
 
   // ---------- caderno: exportar CSV ----------
   function exportarCSV() {
@@ -69,16 +76,88 @@
     URL.revokeObjectURL(url);
   }
 
-  // ---------- bancada 3D (pesada): só carrega quando o aluno entra ----------
-  let cena3D = $state<Promise<typeof import('./Bancada3D.svelte')> | null>(null);
+  // ---------- segurança: uma linha por reagente (pictogramas: conferir no link; não copiados) ----------
+  const formulas = ['Co(NO3)2·6H2O', 'H2O2', 'NaHCO3', 'C5H8O2', 'HNO3', 'C2H6O', 'C4H10O', 'C3H6O', 'Co(C5H7O2)3'];
+  const reagentes = dadosBancada.reagentes_seguranca.lista.map((r, k) => ({
+    nome: r.nome,
+    formula: formulas[k] ?? '',
+    ghs: [] as string[],
+    cid: String(r.cid),
+    url: r.url,
+  }));
+
+  // ---------- fluxograma da metodologia (contas nos popovers) ----------
+  const nCo = 29.1 / MM.nitrato;
+  const nInter = 3.6 / MM.intermediario;
+  const mTeor = nInter * MM.produto;
+  const eps = co.escolha_bancada.epsilon_L_mol_cm;
+  const perda = dadosBancada.espectrofotometro.perda_por_reflexao.fracao;
+  const etapasFluxo: EtapaFluxo[] = [
+    { id: 'seguranca', fase: 'Preparo', titulo: 'Segurança', resumo: 'Ler as fichas, EPI e capela.', perigo: true },
+    {
+      id: 'mols', fase: 'Síntese', titulo: 'Intermediário', perigo: true,
+      resumo: '29,1 g de Co(NO₃)₂·6H₂O + H₂O₂, gotejados sobre NaHCO₃ a 0 °C.',
+      detalhe: `Na₃[Co(CO₃)₃]·3H₂O: o H₂O₂ oxida Co(II) a Co(III) em meio de bicarbonato. Solução de cobalto (29,1 g em 50 mL + 10 mL de H₂O₂ 30%) gotejada sobre pasta fria de 42,0 g de NaHCO₃ em 50 mL de água, sob agitação, 1 h a 0 °C; filtrar e lavar (3 × 10 mL de água fria, etanol, éter).\n$n(\\text{Co}) = m/M$\n$= 29{,}1\\ \\text{g} / ${tex(MM.nitrato, 2)}\\ \\text{g/mol}$\n$= ${tex(nCo, 3)}\\ \\text{mol}$ (o artigo: 0,10 mol)\n$n(\\text{NaHCO}_3) = 42{,}0 / 84{,}01 = 0{,}500\\ \\text{mol}$, 5 vezes o cobalto. Artigo: 33,3 g (92%).`,
+    },
+    {
+      id: 'teorico', fase: 'Síntese', titulo: 'Produto [Co(acac)₃]', perigo: true,
+      resumo: '3,6 g do intermediário + Hacac + HNO₃, refluxo de 30 min.',
+      detalhe: `Em meio ácido a acetilacetona desloca os carbonatos (saem como CO₂). Refluxo em acetona e água a 60%; evaporar até precipitado verde; resfriar, filtrar e recristalizar. Equação completa no quadro “A síntese”.\n$n = m/M = 3{,}6\\ \\text{g} / ${tex(MM.intermediario, 2)}\\ \\text{g/mol}$\n$= ${tex(nInter, 5)}\\ \\text{mol}$ (proporção 1 : 1)\n$m_\\text{teórica} = n \\times M_{\\text{produto}}$\n$= ${tex(nInter, 5)} \\times ${tex(MM.produto, 2)} = ${tex(mTeor, 2)}\\ \\text{g}$\n$\\eta = 3{,}4 / ${tex(mTeor, 2)} \\approx ${tex((100 * 3.4) / mTeor, 0)}\\,\\%$ (o artigo informa 95%).`,
+    },
+    {
+      id: 'padroes', fase: 'Medição', titulo: 'Padrões em etanol', resumo: 'Pelo menos 4 balões, A entre 0,1 e 1.',
+      detalhe: `$c = A/(\\varepsilon\\, b)$, com $\\varepsilon \\approx ${eps}\\ \\text{L mol}^{-1}\\text{cm}^{-1}$ e $b = 1\\ \\text{cm}$: $A = 0{,}1$ pede $c \\approx ${tex(100 / eps, 1)}\\ \\text{mmol/L}$ e $A = 1$ pede $c \\approx ${tex(1000 / eps, 1)}\\ \\text{mmol/L}$.`,
+    },
+    { id: 'lambda', fase: 'Medição', titulo: 'Seletor em 595 nm', resumo: 'Máximo da banda d–d.', detalhe: `Barnum (1961, Tabela 2, p. 223): $\\lambda_\\text{máx} = 595\\ \\text{nm}$, $\\log \\varepsilon = 2{,}10$, logo $\\varepsilon = 10^{2{,}10} \\approx ${eps}\\ \\text{L mol}^{-1}\\text{cm}^{-1}$.` },
+    { id: 'zero', fase: 'Medição', titulo: '0% T', resumo: 'Sem cubeta: bloqueador no feixe.' },
+    {
+      id: 'branco', fase: 'Medição', titulo: '100% T com o branco', resumo: 'Cubeta só com etanol.',
+      detalhe: `Perda por reflexão ≈ ${tex(perda * 100, 1)}% (Skoog, cap. 13, pp. 276–277): sem o branco, $\\Delta A = -\\log(1 - ${tex(perda, 3)}) = ${tex(-Math.log10(1 - perda), 3)}$ em toda leitura.`,
+    },
+    { id: 'medir', fase: 'Medição', titulo: 'Medir os padrões', resumo: 'Anotar A de cada um.', detalhe: `$A = -\\log T$ e $T = I/I_0$ (Skoog, cap. 13). Ruído de 0,3% T; a precisão é melhor com A entre 0,1 e 1 (p. 283).` },
+    {
+      id: 'amostra', fase: 'Medição', titulo: 'Medir o produto', resumo: `${fmt(AMOSTRA.massa_mg, 1)} mg em ${fmt(AMOSTRA.volume_mL, 1)} mL de etanol.`,
+      detalhe: `Concentração verdadeira da amostra: $c = (m/M)/V = ${tex(b.cAmostraVerdadeira, 2)}\\ \\text{mmol/L}$ (${tex(AMOSTRA.massa_mg, 1)} mg em ${tex(AMOSTRA.volume_mL, 1)} mL, $M = ${tex(MM.produto, 2)}\\ \\text{g/mol}$) (escolha didática, não do artigo).`,
+    },
+    { id: 'curva', fase: 'Resultado', titulo: 'Curva e resultado', resumo: 'Regressão e concentração do produto.', detalhe: `$A = a\\,c + b_0$; a concentração do produto sai de $c = (A - b_0)/a$. A inclinação $a$ deve valer cerca de $\\varepsilon\\, b$.` },
+  ];
+  const atualId = $derived(b.concluido ? 'curva' : b.atual.id);
+  const concluidas = $derived(ETAPAS.slice(0, Math.min(b.etapa, ETAPAS.length)).map((e) => e.id));
+
+  // ---------- "suas contas": popovers com os SEUS números quando já existem ----------
+  const calcReta = $derived(
+    b.reta
+      ? `$a = ${tex(b.reta.inclinacao, 1)}\\ \\text{L/mol}$, $b_0 = ${tex(b.reta.intercepto, 4)}$, $R^2 = ${tex(b.reta.r2, 4)}$ (esperado: $a \\approx \\varepsilon\\, b = ${eps}$)`
+      : 'Meça pelo menos 2 padrões para a regressão linear de A contra c.',
+  );
+  const calcProduto = $derived(
+    b.cAmostraMedida !== null
+      ? `$c = (A - b_0)/a = ${tex(b.cAmostraMedida, 2)}\\ \\text{mmol/L}$; verdadeira: ${fmt(b.cAmostraVerdadeira, 2)} mmol/L`
+      : 'Meça os padrões e o produto para calcular a concentração pela curva.',
+  );
+
+  // ---------- discussão: cartões do JSON + o dado do aluno ----------
+  const dadoDoAluno = $derived.by((): Record<string, string | undefined> => {
+    const As = b.medicoes.map((m) => m.A);
+    return {
+      'm-branco': b.brancoFeito ? `Você ajustou o 100% T com o etanol; o aparelho descontou a reflexão (≈ ${fmt(-Math.log10(1 - perda), 3)} de A).` : 'Você ainda não ajustou o 100% T: a leitura ainda carrega a perda por reflexão.',
+      'm-zero': b.zeroFeito ? 'Você fez o 0% T sem cubeta.' : undefined,
+      'm-faixa': As.length ? `Seus padrões deram A de ${fmt(Math.min(...As), 3)} a ${fmt(Math.max(...As), 3)}${As.every((a) => a >= 0.1 && a <= 1) ? ': todos dentro da faixa boa.' : ': há pontos fora de 0,1 a 1, onde o ruído pesa mais.'}` : undefined,
+      'm-595': b.reta ? `A inclinação da sua curva: ${fmt(b.reta.inclinacao, 1)} L/mol (o esperado, ε·b, é ${eps}).` : undefined,
+      't-beer': b.reta ? `Sua reta: A = ${fmt(b.reta.inclinacao, 1)}·c ${b.reta.intercepto < 0 ? '−' : '+'} ${fmt(Math.abs(b.reta.intercepto), 4)}, com R² = ${fmt(b.reta.r2, 4)}.` : undefined,
+      't-reflexao': b.reta ? `O intercepto da sua curva é ${fmt(b.reta.intercepto, 4)}${b.brancoFeito ? ' (com o branco, perto de zero).' : ' (sem o branco, deslocado cerca de +0,04).'}` : undefined,
+    };
+  });
+  const cartoes = $derived<CartaoDiscussao[]>(
+    dadosBancada.discussao.cartoes.map((c) => ({ ...(c as unknown as CartaoDiscussao), dado: dadoDoAluno[c.id] })),
+  );
 
   // ---------- gráfico da curva ----------
   const G = { L: 300, H: 200, e: 40, d: 10, t: 10, b: 32, cMax: 10, aMax: 1.3 };
   const gx = (c: number) => G.e + (c / G.cMax) * (G.L - G.e - G.d);
   const gy = (a: number) => G.H - G.b - (a / G.aMax) * (G.H - G.t - G.b);
 
-  const atualId = $derived(b.concluido ? '' : b.atual.id);
-  const foco = (id: string) => (b.modo === 'tutorial' || b.modo === 'demonstracao') && atualId === id;
+  const foco = (id: string) => (b.modo === 'tutorial' || b.modo === 'demonstracao') && !b.concluido && b.atual.id === id;
 </script>
 
 <div class="bancada">
@@ -94,154 +173,122 @@
     </p>
   </div>
 
-  <!-- balão do tutorial / objetivo -->
-  <div class="balao" aria-live="polite">
-    {#if b.concluido}
-      <p><strong>Experimento concluído.</strong> Veja o resultado e responda às perguntas no fim da página.</p>
-    {:else if b.modo === 'tutorial' || b.modo === 'demonstracao' || b.ajudaVisivel}
-      <p><strong>{b.atual.titulo}:</strong> {b.atual.instrucao}</p>
-    {:else if b.modo === 'sozinho'}
-      <p><strong>Objetivo:</strong> sintetizar o [Co(acac)₃] (cálculos) e determinar a concentração do produto por uma curva de calibração em 595 nm.</p>
-      <button type="button" class="botao botao-secundario" onclick={() => b.pedirAjuda()}>Pedir ajuda</button>
-    {:else}
-      <p><strong>Bancada livre:</strong> tudo liberado, sem roteiro.</p>
-    {/if}
-  </div>
+  {#if b.modo !== 'demonstracao'}
+    <div class="balao" aria-live="polite">
+      {#if b.concluido}
+        <p><strong>Experimento concluído.</strong> Veja o resultado e abra a discussão no fim da página.</p>
+      {:else if b.modo === 'tutorial' || b.ajudaVisivel}
+        <p><strong>{b.atual.titulo}:</strong> {b.atual.instrucao}</p>
+        {#if b.atual.id === 'seguranca'}
+          <button type="button" class="botao botao-secundario" onclick={() => b.confirmarSeguranca()}>Li as fichas e vou usar EPI e capela</button>
+        {/if}
+      {:else if b.modo === 'sozinho'}
+        <p><strong>Objetivo:</strong> entender a síntese do [Co(acac)₃] e determinar a concentração do produto por uma curva de calibração em 595 nm.</p>
+        <button type="button" class="botao botao-secundario" onclick={() => b.pedirAjuda()}>Pedir ajuda</button>
+      {:else}
+        <p><strong>Bancada livre:</strong> tudo liberado, sem roteiro.</p>
+      {/if}
+    </div>
+  {/if}
 
-  {#if b.mensagem}
+  {#if b.mensagem && !cena3D}
     <p class={`msg ${b.mensagem.tipo}`} role="status">{b.mensagem.texto}</p>
   {/if}
 
-  <div class="grade">
-    <!-- 1. SEGURANÇA -->
-    <section class="cartao" class:foco={foco('seguranca')} aria-labelledby="t-seg">
-      <h3 id="t-seg">1. Segurança</h3>
-      <ul class="fichas">
-        {#each dadosBancada.reagentes_seguranca.lista as r}
-          <li><a href={r.url} target="_blank" rel="noopener">{r.nome}</a> <span class="legenda">(PubChem CID {r.cid})</span></li>
-        {/each}
-      </ul>
-      <p class="legenda">Classificação GHS oficial em cada link; a FISPQ do fornecedor é o documento que vale no laboratório.</p>
-      <button type="button" class="botao botao-secundario" disabled={b.segurancaOk} onclick={() => b.confirmarSeguranca()}>
-        {b.segurancaOk ? 'Fichas lidas ✓' : 'Li as fichas e vou usar EPI e capela'}
-      </button>
-    </section>
-
-    <!-- 2. SÍNTESE (cálculos) -->
-
-  </div>
-
-  <!-- 2. SÍNTESE: metodologia passo a passo (texto, sem recurso interativo) -->
-  <section class="cartao metodo" aria-labelledby="t-sin">
-    <h3 id="t-sin">2. Síntese: metodologia passo a passo</h3>
-    <p class="legenda">
-      Procedimento de H. F. Bauer e W. C. Drinkard, <em>J. Am. Chem. Soc.</em> <strong>1960</strong>, 82, 5031–5032,
-      descrito com palavras próprias. Massas molares pelos pesos atômicos IUPAC/CIAAW.
-    </p>
-
-    <h4>Etapa 1. Intermediário: Na₃[Co(CO₃)₃]·3H₂O (tris(carbonato)cobaltato(III) de sódio)</h4>
-    <p>O Co(II) é oxidado a Co(III) pelo H₂O₂ num meio com excesso de bicarbonato, que fornece os ligantes carbonato.</p>
-    <ol>
-      <li>Dissolva <strong>29,1 g de Co(NO₃)₂·6H₂O</strong> em água até completar <strong>50 mL</strong> e junte
-        <strong>10 mL de H₂O₂ 30%</strong> (em excesso).</li>
-      <li>Em outro recipiente, prepare uma pasta de <strong>42,0 g de NaHCO₃</strong> em <strong>50 mL de água</strong>
-        e resfrie em banho de gelo.</li>
-      <li>Goteje a solução de cobalto sobre a pasta fria, <strong>sob agitação constante</strong>.</li>
-      <li>Mantenha a mistura a <strong>0 °C por 1 h</strong>, ainda agitando. Forma-se um sólido verde-oliva.</li>
-      <li>Filtre. Lave o sólido no próprio filtro com <strong>3 porções de 10 mL de água fria</strong>, depois bem com
-        <strong>etanol absoluto</strong> e por fim com <strong>éter seco</strong>.</li>
-      <li>Resultado do artigo: <strong>33,3 g (92%)</strong>; o sólido se decompõe a 93 °C.</li>
-    </ol>
-    <p class="conta mono">n(Co(NO₃)₂·6H₂O) = m/M = 29,1 g ÷ {fmt(MM.nitrato, 2)} g/mol = {fmt(29.1 / MM.nitrato, 3)} mol (o artigo: 0,10 mol)<br />
-      n(NaHCO₃) = 42,0 g ÷ 84,01 g/mol = 0,500 mol (o artigo: 0,50 mol), 5 vezes a quantidade de cobalto</p>
-
-    <h4>Etapa 2. Produto: [Co(acac)₃] (tris(acetilacetonato)cobalto(III))</h4>
-    <p>Em meio ácido, a acetilacetona (Hacac) desloca os carbonatos, que saem como CO₂; o HNO₃ fornece os prótons.</p>
-    <ol>
-      <li>Misture <strong>3,6 g do intermediário</strong> (0,01 mol), <strong>3,0 g de acetilacetona</strong> (0,03 mol)
-        e <strong>2,0 mL de HNO₃ 70%</strong> numa mistura de <strong>acetona e água a 60%</strong>.</li>
-      <li>Aqueça em <strong>refluxo por 30 min</strong>.</li>
-      <li>Evapore a solução até aparecer um <strong>precipitado verde</strong>.</li>
-      <li>Resfrie e filtre.</li>
-      <li>Recristalize em <strong>acetona e água</strong>.</li>
-      <li>Resultado do artigo: <strong>3,4 g (95% do teórico)</strong>; decompõe a 220 °C.</li>
-    </ol>
-    <p class="conta mono">Na₃[Co(CO₃)₃]·3H₂O + 3 Hacac + 3 HNO₃ → [Co(acac)₃] + 3 NaNO₃ + 3 CO₂ + 6 H₂O<br />
-      n(intermediário) = 3,6 g ÷ {fmt(MM.intermediario, 2)} g/mol = {fmt(3.6 / MM.intermediario, 5)} mol<br />
-      proporção 1 : 1 → m teórica = {fmt(3.6 / MM.intermediario, 5)} mol × {fmt(MM.produto, 2)} g/mol = {fmt((3.6 / MM.intermediario) * MM.produto, 2)} g<br />
-      rendimento = 3,4 g ÷ {fmt((3.6 / MM.intermediario) * MM.produto, 2)} g = {fmt((100 * 3.4) / ((3.6 / MM.intermediario) * MM.produto), 0)}% (o artigo informa 95%)</p>
-    <p class="legenda">A equação foi balanceada por contagem de átomos (o artigo não a escreve). O artigo não traz espectro
-      UV-Vis; os dados de absorção usados na bancada vêm de Barnum (1961).</p>
-  </section>
-
   <!-- BANCADA 3D: o recurso principal (carrega só quando o aluno entra) -->
-  <section class="cartao principal" aria-labelledby="t-3d">
-    <h3 id="t-3d">3. Bancada: padrões e espectrofotômetro</h3>
+  <section class="principal" aria-label="Bancada 3D">
     {#if !cena3D}
       <div class="poster">
-        <p>Toque nos objetos da bancada: encha a cubeta, coloque no aparelho, gire o seletor de λ, ajuste 0% T e 100% T e
-          abra o espectrofotômetro para ver a luz passar pela rede e pela cubeta.</p>
-        <button type="button" class="botao botao-principal" onclick={() => (cena3D = import('./Bancada3D.svelte'))}>Entrar na bancada 3D</button>
-        <p class="legenda">Carrega cerca de 700 KB. Sem 3D, use a versão leve logo abaixo.</p>
+        <p><strong>A sala do experimento.</strong> Toque nos objetos: encha a cubeta, coloque no aparelho, gire o seletor de λ, ajuste 0% T e 100% T e abra o espectrofotômetro para ver a luz passar pela rede e pela cubeta.</p>
+        <button type="button" class="botao botao-principal" onclick={entrar3D}>Entrar na bancada 3D</button>
+        <p class="legenda">Carrega cerca de 700 KB. As quatro lousas ficam nas paredes da sala; aqui também:</p>
+        <div class="lousas" role="group" aria-label="Lousas da sala">
+          {#each quadros as q}
+            <button type="button" class="botao botao-secundario" onclick={() => abrirQuadro(q.alvo)}>{q.titulo}</button>
+          {/each}
+        </div>
       </div>
     {:else}
       {#await cena3D}
         <p class="legenda" role="status">Carregando a bancada…</p>
       {:then mod}
-        <mod.default {b} />
+        <mod.default {b} aoQuadro={abrirQuadro} />
       {:catch}
         <p class="legenda" role="status">O 3D não carregou neste aparelho; use a versão leve abaixo.</p>
+        <div class="lousas" role="group" aria-label="Lousas">
+          {#each quadros as q}
+            <button type="button" class="botao botao-secundario" onclick={() => abrirQuadro(q.alvo)}>{q.titulo}</button>
+          {/each}
+        </div>
       {/await}
     {/if}
     <details class="leve">
       <summary>Versão leve (sem 3D)</summary>
       <div class="grade">
-    <!-- 3. PADRÕES -->
-    <section class="cartao" class:foco={foco('padroes')} aria-labelledby="t-pad">
-      <h3 id="t-pad">3. Padrões em etanol</h3>
-      <label class="campo">
-        <span>Concentração (mmol/L)</span>
-        <input type="number" min="0.5" max="12" step="0.5" bind:value={novoPadrao} />
-        <button type="button" class="botao botao-secundario" onclick={() => b.prepararPadrao(Number(novoPadrao))}>Preparar balão</button>
-      </label>
-      <ul class="baloes" aria-label="Padrões preparados">
-        {#each b.padroes as c, k}
-          <li>
-            <span class="balao-cor" style={`background: ${corDe(c)}`} aria-hidden="true"></span>
-            <span class="mono">{fmt(c, 1)} mmol/L</span>
-            <button type="button" class="mini" onclick={() => b.colocar({ tipo: 'padrao', k })} aria-label={`Colocar o padrão de ${fmt(c, 1)} mmol/L na cubeta`}>→ cubeta</button>
-          </li>
-        {/each}
-      </ul>
-      <p class="legenda">Cor de cada balão calculada pelo espectro (Beer–Lambert + CIE 1931).</p>
-    </section>
+        <!-- PADRÕES -->
+        <section class="cartao" class:foco={foco('padroes')} aria-labelledby="t-pad">
+          <h3 id="t-pad">Padrões em etanol</h3>
+          <label class="campo">
+            <span>Concentração (mmol/L)</span>
+            <input type="number" min="0.5" max="12" step="0.5" bind:value={novoPadrao} />
+            <button type="button" class="botao botao-secundario" onclick={() => b.prepararPadrao(Number(novoPadrao))}>Preparar balão</button>
+          </label>
+          <ul class="baloes" aria-label="Padrões preparados">
+            {#each b.padroes as c, k}
+              <li>
+                <span class="balao-cor" style={`background: ${corDe(c)}`} aria-hidden="true"></span>
+                <span class="mono">{fmt(c, 1)} mmol/L</span>
+                <button type="button" class="mini" onclick={() => b.colocar({ tipo: 'padrao', k })} aria-label={`Colocar o padrão de ${fmt(c, 1)} mmol/L na cubeta`}>→ cubeta</button>
+              </li>
+            {/each}
+          </ul>
+          <p class="legenda">Cor de cada balão calculada pelo espectro (Beer–Lambert + CIE 1931).</p>
+        </section>
 
-    <!-- 4. ESPECTROFOTÔMETRO -->
-    <section class="cartao" class:foco={foco('lambda') || foco('zero') || foco('branco') || foco('medir') || foco('amostra')} aria-labelledby="t-esp">
-      <h3 id="t-esp">4. Espectrofotômetro (feixe único)</h3>
-      <label class="campo">
-        <span>λ = <span class="mono">{b.lambdaNm} nm</span> (faixa {dadosBancada.espectrofotometro.faixa_nm[0]}–{dadosBancada.espectrofotometro.faixa_nm[1]} nm)</span>
-        <input type="range" min={dadosBancada.espectrofotometro.faixa_nm[0]} max={dadosBancada.espectrofotometro.faixa_nm[1]} step="5" value={b.lambdaNm} oninput={(e) => b.ajustarLambda(Number((e.currentTarget as HTMLInputElement).value))} aria-label="Comprimento de onda" />
-      </label>
-      <p class="legenda mono">ε({b.lambdaNm} nm) ≈ {fmt(epsilonEm(b.lambdaNm, curva), 0)} L mol⁻¹ cm⁻¹</p>
-      <div class="linha-botoes" role="group" aria-label="Cubeta">
-        <button type="button" class="mini" aria-pressed={b.cubeta.tipo === 'vazia'} onclick={() => b.colocar({ tipo: 'vazia' })}>Retirar cubeta</button>
-        <button type="button" class="mini" aria-pressed={b.cubeta.tipo === 'branco'} onclick={() => b.colocar({ tipo: 'branco' })}>Cubeta com etanol (branco)</button>
-        <button type="button" class="mini" aria-pressed={b.cubeta.tipo === 'amostra'} onclick={() => b.colocar({ tipo: 'amostra' })}>Cubeta com o produto</button>
-      </div>
-      <p class="legenda">Na cubeta: <strong>{b.cubeta.tipo === 'vazia' ? 'nada (bloqueador no feixe)' : b.cubeta.tipo === 'branco' ? 'etanol puro' : b.cubeta.tipo === 'amostra' ? `produto (${AMOSTRA.massa_mg} mg em ${AMOSTRA.volume_mL} mL)` : `padrão de ${fmt(b.padroes[b.cubeta.k], 1)} mmol/L`}</strong></p>
-      <div class="linha-botoes">
-        <button type="button" class="botao botao-secundario" onclick={() => b.fazerZero()}>Ajustar 0% T {b.zeroFeito ? '✓' : ''}</button>
-        <button type="button" class="botao botao-secundario" onclick={() => b.fazerBranco()}>Ajustar 100% T {b.brancoFeito ? '✓' : ''}</button>
-        <button type="button" class="botao botao-principal" onclick={() => b.medir()}>Medir</button>
-      </div>
-      <p class="mostrador mono" aria-live="polite">
-        {#if b.ultimaLeitura?.ok}T = {fmt(b.ultimaLeitura.T * 100, 1)}% · A = {fmt(b.ultimaLeitura.A, 3)}{:else}— · —{/if}
-      </p>
-      <p class="legenda">Ruído de 0,3% T, típico de aparelhos de preço moderado (Skoog, cap. 13, p. 283).</p>
-    </section>
+        <!-- ESPECTROFOTÔMETRO -->
+        <section class="cartao" class:foco={foco('lambda') || foco('zero') || foco('branco') || foco('medir') || foco('amostra')} aria-labelledby="t-esp">
+          <h3 id="t-esp">Espectrofotômetro (feixe único)</h3>
+          <label class="campo">
+            <span>λ = <span class="mono">{b.lambdaNm} nm</span> (faixa {dadosBancada.espectrofotometro.faixa_nm[0]}–{dadosBancada.espectrofotometro.faixa_nm[1]} nm)</span>
+            <input type="range" min={dadosBancada.espectrofotometro.faixa_nm[0]} max={dadosBancada.espectrofotometro.faixa_nm[1]} step="5" value={b.lambdaNm} oninput={(e) => b.ajustarLambda(Number((e.currentTarget as HTMLInputElement).value))} aria-label="Comprimento de onda" />
+          </label>
+          <p class="legenda mono">ε({b.lambdaNm} nm) ≈ {fmt(epsilonEm(b.lambdaNm, curva), 0)} L mol⁻¹ cm⁻¹</p>
+          <div class="linha-botoes" role="group" aria-label="Cubeta">
+            <button type="button" class="mini" aria-pressed={b.cubeta.tipo === 'vazia'} onclick={() => b.colocar({ tipo: 'vazia' })}>Retirar cubeta</button>
+            <button type="button" class="mini" aria-pressed={b.cubeta.tipo === 'branco'} onclick={() => b.colocar({ tipo: 'branco' })}>Cubeta com etanol (branco)</button>
+            <button type="button" class="mini" aria-pressed={b.cubeta.tipo === 'amostra'} onclick={() => b.colocar({ tipo: 'amostra' })}>Cubeta com o produto</button>
+          </div>
+          <p class="legenda">Na cubeta: <strong>{b.cubeta.tipo === 'vazia' ? 'nada (bloqueador no feixe)' : b.cubeta.tipo === 'branco' ? 'etanol puro' : b.cubeta.tipo === 'amostra' ? `produto (${AMOSTRA.massa_mg} mg em ${AMOSTRA.volume_mL} mL)` : `padrão de ${fmt(b.padroes[b.cubeta.k], 1)} mmol/L`}</strong></p>
+          <div class="linha-botoes">
+            <button type="button" class="botao botao-secundario" onclick={() => b.fazerZero()}>Ajustar 0% T {b.zeroFeito ? '✓' : ''}</button>
+            <button type="button" class="botao botao-secundario" onclick={() => b.fazerBranco()}>Ajustar 100% T {b.brancoFeito ? '✓' : ''}</button>
+            <button type="button" class="botao botao-principal" onclick={() => b.medir()}>Medir</button>
+          </div>
+          <p class="mostrador mono" aria-live="polite">
+            {#if b.ultimaLeitura?.ok}T = {fmt(b.ultimaLeitura.T * 100, 1)}% · A = {fmt(b.ultimaLeitura.A, 3)}{:else}— · —{/if}
+          </p>
+          <p class="legenda">Ruído de 0,3% T, típico de aparelhos de preço moderado (Skoog, cap. 13, p. 283).</p>
+        </section>
       </div>
     </details>
+  </section>
+
+  <!-- SEGURANÇA: uma linha por reagente -->
+  <ListaSeguranca {reagentes} confirmado={b.segurancaOk} aoConfirmar={() => b.confirmarSeguranca()} />
+
+  <!-- METODOLOGIA: fluxograma; tocar na caixa abre a conta -->
+  <section class="cartao" aria-labelledby="t-sin">
+    <h3 id="t-sin">Metodologia</h3>
+    <p class="legenda">
+      Síntese: H. F. Bauer e W. C. Drinkard, <em>J. Am. Chem. Soc.</em> <strong>1960</strong>, 82, 5031–5032, descrita com palavras próprias.
+      Dados de absorção: Barnum (1961). Massas molares pelos pesos atômicos IUPAC/CIAAW. Toque numa caixa com “ƒ ver a conta”.
+    </p>
+    <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
+    <p class="contas">
+      <span class="legenda">Suas contas:</span>
+      <FormulaPopover rotulo="curva A × c" calculo={calcReta} />
+      <FormulaPopover rotulo="concentração do produto" calculo={calcProduto} />
+    </p>
   </section>
 
   <!-- CADERNO, CURVA E RESULTADO -->
@@ -278,17 +325,18 @@
         <p class="legenda"><strong>Na pesquisa real:</strong> Bauer e Drinkard (J. Am. Chem. Soc. 1960, 82, 5031) obtiveram {fmt(dadosBancada.sintese.produto.rendimento_g, 1)} g de [Co(acac)₃] ({dadosBancada.sintese.produto.rendimento_pct}% do teórico); Barnum (1961) mediu λmáx = 595 nm e log ε = 2,10 em etanol.</p>
       {/if}
     </section>
-
   </div>
 
-  <!-- PERGUNTAS -->
-  <section class="cartao" aria-labelledby="t-perg">
-    <h3 id="t-perg">Perguntas</h3>
-    <Perguntas {b} />
+  <!-- DISCUSSÃO DO EXPERIMENTO -->
+  <section class="cartao" aria-label="Discussão do experimento">
+    <p class="legenda">A explicação de cada cartão usa o que você fez na bancada.</p>
+    <DiscussaoExperimento {cartoes} />
   </section>
 
-  <button type="button" class="botao botao-secundario recomecar" onclick={() => { parar(); b.recomecar(); }}>Recomeçar o experimento</button>
+  <button type="button" class="botao botao-secundario recomecar" onclick={() => b.recomecar()}>Recomeçar o experimento</button>
 </div>
+
+<QuadroAmpliado titulo={quadros[quadroAtual].titulo} texto={quadroTexto} bind:aberto={quadroAberto} />
 
 <style>
   .bancada {
@@ -496,6 +544,21 @@
     .principal {
       padding-inline: var(--espaco-1);
     }
+  }
+  .contas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+    align-items: center;
+    margin: 0;
+  }
+  .lousas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
+  }
+  .cartao > p {
+    margin: 0;
   }
   .recomecar {
     justify-self: start;

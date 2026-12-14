@@ -12,11 +12,14 @@ import { easeIO } from './base';
 import { criarFabricaDeCena, V } from './fabrica';
 import { espectrofotometro, type DadosCarcaca } from './espectrofotometro';
 import { balaoVolumetrico, bequer, cubeta, estante, type Recipiente } from './vidraria';
+import { quadroNaParede } from './quadroParede';
 export interface DadosCena {
   carcaca: DadosCarcaca;
   bequer: { diametro_mm: number; altura_max_mm: number; parede_min_mm: number };
   balao: { diametro_mm: number; altura_mm: number; gargalo_interno_mm: number };
   cubeta: { externo_mm: number[]; caminho_mm: number };
+  /** quadros da parede: alvo ('quadro-1'…), título e texto curto */
+  quadros?: { alvo: string; titulo: string; curto: string }[];
 }
 
 export type Alvo = string; // 'aparelho' | 'lambda' | 'zero' | 'cem' | 'mostrador' | 'compartimento' | 'cubeta' | 'etanol' | 'amostra' | 'descarte' | 'estante' | 'padrao-0'…
@@ -42,7 +45,8 @@ export function criarCena(container: HTMLElement, d: DadosCena) {
   est.position.set(xEst + (MAX_PADROES * PASSO) / 2 - PASSO / 2, 0, 8);
   scene.add(est);
   marcar(est, 'estante');
-  rotulo(est, new THREE.Vector3(0, 16.5, 0), 'cima').textContent = 'padrões (mmol/L)';
+  const rotEstante = rotulo(est, new THREE.Vector3(0, 16.5, 0), 'cima');
+  rotEstante.textContent = 'padrões (mmol/L)';
   const baloes: (Recipiente & { marcaY: number })[] = [];
   const rotBaloes: HTMLDivElement[] = [];
   for (let k = 0; k < MAX_PADROES; k++) {
@@ -67,14 +71,16 @@ export function criarCena(container: HTMLElement, d: DadosCena) {
   etanol.setCor('#eef4ff', 0.25);
   scene.add(etanol.grupo);
   marcar(etanol.grupo, 'etanol');
-  rotulo(etanol.grupo, new THREE.Vector3(0, 8, 0), 'cima').innerHTML = 'etanol <b>(branco)</b>';
+  const rotEtanol = rotulo(etanol.grupo, new THREE.Vector3(0, 8, 0), 'cima');
+  rotEtanol.innerHTML = 'etanol <b>(branco)</b>';
   const descarte = bequer(d.bequer);
   descarte.grupo.position.set(40, 0, 2);
   descarte.setNivel(0.15);
   descarte.setCor('#bcd6b4', 0.4);
   scene.add(descarte.grupo);
   marcar(descarte.grupo, 'descarte');
-  rotulo(descarte.grupo, new THREE.Vector3(0, 8, 0), 'cima').textContent = 'descarte';
+  const rotDescarte = rotulo(descarte.grupo, new THREE.Vector3(0, 8, 0), 'cima');
+  rotDescarte.textContent = 'descarte';
 
   // cubeta (12,5 × 12,5 × 45 mm)
   const cub = cubeta(d.cubeta);
@@ -108,16 +114,23 @@ export function criarCena(container: HTMLElement, d: DadosCena) {
     return o;
   });
 
+  // ---------------- quadros nas paredes (acima do aparelho, que tem 21,6 cm de altura) ----------------
+  // quatro quadros em fileira: x = −55,5 · −18,5 · 18,5 · 55,5; o do meio fica atrás do aparelho, mas bem acima dele
+  (d.quadros ?? []).forEach((q, k) => {
+    f.adicionarPeca(quadroNaParede({ titulo: q.titulo, texto: q.curto, largura: 33, altura: 20, posicao: [-55.5 + 37 * k, 40], alvo: q.alvo, tipo: k % 2 ? 'branco' : 'negro' }));
+  });
+
   f.raioFixo.add('lambda').add('zero').add('cem').add('compartimento').add('mostrador');
 
   // ---------------- câmera ----------------
   const mobile = () => container.clientWidth < 700;
-  f.registrarVisao('geral', () => (mobile() ? V([-4, 64, 70], [-6, 6, -6]) : V([-6, 62, 112], [-16, 8, -6])));
+  f.registrarVisao('geral', () => (mobile() ? V([0, 80, 142], [0, 20, -14]) : V([0, 58, 130], [0, 15, -14])));
   f.registrarVisao('aparelho', () => V([16, 44, 44], [0, 14, -14]));
   f.registrarVisao('dentro', () => V([-2, 78, 4], [-1, 17, -19])); // de cima: o painel inclinado não tampa as peças
   f.registrarVisao('painel', () => (mobile() ? V([0, 36, 52], [0, 12, -4]) : V([2, 26, 30], [0, 14, -2])));
   f.registrarVisao('compartimento', () => V([-4, 38, 6], [-10, 21, -16]));
   f.registrarVisao('lambda', () => V([20, 36, 8], [13, 21, -16]));
+  f.registrarVisao('quadros', () => (mobile() ? V([0, 46, 40], [0, 36, -40]) : V([0, 44, 52], [0, 34, -40])));
   f.registrarVisao('estante', () => V([-44, 26, 44], [-50, 6, 8]));
   f.registrarVisao('bancadaDireita', () => V([34, 22, 40], [32, 4, 10]));
   f.registrarVisao('cubeta', () => {
@@ -177,6 +190,24 @@ export function criarCena(container: HTMLElement, d: DadosCena) {
     },
     destacar: (nome: Alvo | null) => f.destacar(nome),
     focar: (nome: string, dur?: number) => f.focar(nome, dur),
+    /** câmera enquadra ESSE objeto (trata oclusão); margem maior = câmera mais longe */
+    focarObjeto: (nome: string, margem = 1.25) => f.focarObjeto(nome, { margem }),
+    posicaoJanelaAcoes: f.posicaoJanelaAcoes,
+    anticolisaoRotulos: f.anticolisaoRotulos,
+    liberarTransparencias: f.liberarTransparencias,
+    emitirToque: f.emitirToque,
+    /** mostra só os rótulos de `ids` (estante, padroes, amostra, etanol, descarte, cubeta); null = todos */
+    mostrarRotulos(ids: string[] | null) {
+      // classe `rot-off` (display:none na tela): o CSS2DRenderer reescreve style.display a cada quadro
+      const ver = (id: string) => !ids || ids.includes(id);
+      const alt = (el: HTMLElement, id: string) => el.classList.toggle('rot-off', !ver(id));
+      alt(rotEstante, 'estante');
+      rotBaloes.forEach((r) => alt(r, 'padroes'));
+      alt(rotAmostra, 'amostra');
+      alt(rotEtanol, 'etanol');
+      alt(rotDescarte, 'descarte');
+      alt(rotCubeta, 'cubeta');
+    },
     /** padrões preparados: concentração (texto já formatado) e cor calculada */
     setPadroes(lista: { texto: string; cor: string }[]) {
       baloes.forEach((b, k) => {

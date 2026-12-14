@@ -1,6 +1,7 @@
 // Testa o motor da bancada rodando a demonstração do início ao fim (npm run testar).
 import { describe, expect, it } from 'vitest';
 import { Bancada, ETAPAS } from './bancada.svelte';
+import dados from '../../data/lab/co-acac3-bancada.json';
 
 describe('Motor da bancada 1', () => {
   it('a demonstração completa todas as etapas e chega a um resultado coerente', () => {
@@ -55,5 +56,16 @@ describe('Leitura ao vivo (espiar)', () => {
     b.espiar();
     expect(b.medicoes.length).toBe(0);
     expect(b.ultimaLeitura?.ok).toBe(true);
+  });
+  it('cada passo da demonstração tem legenda narrada e câmera (JSON), e os quadros e cartões existem', () => {
+    const passos = new Bancada(1).roteiroDemonstracao();
+    expect(dados.demonstracao.passos).toHaveLength(passos.length);
+    for (const p of dados.demonstracao.passos) {
+      expect(p.legenda.length).toBeGreaterThan(40);
+      expect(p.camera).toBeTruthy();
+    }
+    expect(dados.quadros.itens.map((q) => q.alvo)).toEqual(['quadro-1', 'quadro-2', 'quadro-3', 'quadro-4']);
+    expect(dados.discussao.cartoes.length).toBeGreaterThanOrEqual(6);
+    for (const c of dados.discussao.cartoes) expect(c.cenarios.filter((x) => x.correto)).toHaveLength(1);
   });
 });

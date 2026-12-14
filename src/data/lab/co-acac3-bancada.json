@@ -283,5 +283,303 @@
     "descricao": "estoque de [Co(acac)₃] de referência em etanol (≈ 10,0 mmol/L), diluído com pipeta em balões de 25 mL; escolha didática",
     "a_conferir": "solubilidade do [Co(acac)₃] em etanol nessa concentração: não encontrada no CRC 84ª ed. nem no Barnum (1961)",
     "revisao": "ia"
+  },
+
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro). `curto` é o que cabe no quadro; `texto` aceita $...$ e \\ce{...}. Palavras próprias; números só com fonte.",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "A síntese",
+        "curto": "O Co(II) vira Co(III) com H₂O₂; a acac troca os carbonatos e forma o [Co(acac)₃] verde.",
+        "texto": "O Co(II) é oxidado a Co(III) por H₂O₂ em meio de bicarbonato, formando o intermediário Na₃[Co(CO₃)₃]·3H₂O.\nDepois, em meio ácido, a acetilacetona substitui os carbonatos (que saem como CO₂) e se forma o [Co(acac)₃], verde: Na₃[Co(CO₃)₃]·3H₂O + 3 Hacac + 3 HNO₃ → [Co(acac)₃] + 3 NaNO₃ + 3 CO₂ + 6 H₂O (equação balanceada por contagem de átomos; o artigo não a escreve).",
+        "fonte": "H. F. Bauer, W. C. Drinkard, J. Am. Chem. Soc. 1960, 82, 5031–5032"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Por que é verde",
+        "curto": "Co(III) d⁶: banda d–d em 595 nm (log ε = 2,10). Absorve o laranja e deixa passar o verde.",
+        "texto": "O Co(III) d⁶ de spin baixo tem uma banda d–d em torno de 595 nm em etanol, com $\\log \\varepsilon = 2{,}10$ (isto é, $\\varepsilon \\approx 126\\ \\text{L mol}^{-1}\\text{cm}^{-1}$).\nA solução absorve o laranja e o vermelho e deixa passar o verde. O artigo da síntese não traz espectro; os dados de absorção usados na bancada vêm de Barnum.",
+        "fonte": "R. Barnum, J. Inorg. Nucl. Chem. 1961, 21, 221, Tabela 2, p. 223"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Beer–Lambert",
+        "curto": "A = ε·b·c. Com b = 1 cm fixo, a absorbância é proporcional à concentração.",
+        "texto": "$A = \\varepsilon\\, b\\, c$: com o caminho $b = 1\\ \\text{cm}$ fixo, a absorbância é proporcional à concentração.\nA curva de calibração mede essa reta com padrões e usa a inclinação para achar a concentração de uma amostra desconhecida: $c = (A - \\text{intercepto})/\\text{inclinação}$.",
+        "fonte": "D. A. Skoog, F. J. Holler, T. A. Nieman, Princípios de Análise Instrumental, cap. 13"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "O aparelho",
+        "curto": "0% T sem cubeta; 100% T com o branco. Melhor faixa: A entre 0,1 e 1.",
+        "texto": "No feixe único, o 0% T é ajustado sem cubeta (o bloqueador fica no feixe) e o 100% T com o branco, que desconta a reflexão nas paredes da cubeta, ≈ 8,5% (pp. 276–277).\nCom ruído típico de 0,3% em T, o erro relativo é menor para A entre ≈ 0,1 e 1 (p. 283).",
+        "fonte": "D. A. Skoog, F. J. Holler, T. A. Nieman, Princípios de Análise Instrumental, cap. 13"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões da Discussão do experimento: metodologia e teoria, com 2–3 cenários tocáveis. Números só dos dados já citados nesta bancada (Barnum 1961; Skoog, cap. 13; Bauer e Drinkard 1960).",
+    "fonte": "Barnum, J. Inorg. Nucl. Chem. 1961, 21, 221 (Tabela 2, p. 223); Skoog, Holler e Nieman, Princípios de Análise Instrumental, cap. 13 (pp. 276–277 e 283); Bauer e Drinkard, J. Am. Chem. Soc. 1960, 82, 5031",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-branco",
+        "tipo": "metodologia",
+        "pergunta": "Por que ajustar o 100% T com a cubeta cheia de etanol, e não com ar?",
+        "cenarios": [
+          {
+            "texto": "Para descontar o solvente e a reflexão nas paredes da cubeta; assim só o complexo conta.",
+            "correto": true,
+            "porque": "O branco entra na referência: o que ele absorve ou reflete deixa de ser atribuído à amostra."
+          },
+          {
+            "texto": "Só para lavar a cubeta com etanol antes de medir.",
+            "correto": false,
+            "porque": "Enxaguar é outra etapa; o ajuste de 100% T define a referência de luz transmitida."
+          },
+          {
+            "texto": "Para fixar o comprimento de onda em 595 nm.",
+            "correto": false,
+            "porque": "O λ é ajustado antes, no seletor; o branco não mexe nele."
+          }
+        ],
+        "explicacao": "A luz perde cerca de 8,5% por reflexão numa célula de vidro com água (Skoog, cap. 13, pp. 276–277). Com o branco como 100% T, essa perda e a absorção do solvente entram na referência. Sem ele, cada leitura de A sobe ≈ 0,04."
+      },
+      {
+        "id": "m-zero",
+        "tipo": "metodologia",
+        "pergunta": "Por que o 0% T é ajustado sem cubeta, antes do 100% T?",
+        "cenarios": [
+          {
+            "texto": "Sem cubeta o bloqueador corta o feixe: nenhuma luz chega ao detector, e esse é o zero da escala.",
+            "correto": true,
+            "porque": "O detector marca o que lê no escuro; esse valor vira 0% T."
+          },
+          {
+            "texto": "Para aquecer a lâmpada antes da medida.",
+            "correto": false,
+            "porque": "O ajuste não tem a ver com aquecimento; ele fixa o zero do detector."
+          },
+          {
+            "texto": "A ordem tanto faz: o aparelho aceita os dois ajustes em qualquer sequência.",
+            "correto": false,
+            "porque": "O 100% T é medido em relação ao zero já fixado; na bancada, o 100% T é recusado sem o 0% T."
+          }
+        ],
+        "explicacao": "A escala de T tem dois pontos de ancoragem: 0% (sem luz) e 100% (o branco). Fixados os dois, cada leitura intermediária fica determinada. Trocar o λ desfaz os dois ajustes, por isso o seletor vem primeiro."
+      },
+      {
+        "id": "m-faixa",
+        "tipo": "metodologia",
+        "pergunta": "Por que escolher padrões com absorbância entre 0,1 e 1?",
+        "cenarios": [
+          {
+            "texto": "Porque fora dessa faixa a lei de Beer deixa de existir.",
+            "correto": false,
+            "porque": "A lei não tem esse limite aqui; o problema é a incerteza da leitura."
+          },
+          {
+            "texto": "O ruído de 0,3% T pesa mais, em termos relativos, quando A é muito baixo (pouca luz absorvida) ou muito alto (pouca luz transmitida).",
+            "correto": true,
+            "porque": "A incerteza relativa em c passa por um mínimo no meio da escala e cresce nas pontas."
+          },
+          {
+            "texto": "Porque o mostrador do aparelho só vai de 0,1 a 1.",
+            "correto": false,
+            "porque": "O mostrador lê além disso; o motivo é a precisão."
+          }
+        ],
+        "explicacao": "Pela Eq. 13-13 do Skoog (cap. 13, p. 283), a incerteza relativa na concentração é mínima perto de T ≈ 37% (A ≈ 0,43) e cresce para os dois lados; com ruído de 0,3% T, a precisão de 1–2% só vale com A entre ≈ 0,1 e 1 (Tabela 13-4)."
+      },
+      {
+        "id": "m-595",
+        "tipo": "metodologia",
+        "pergunta": "Por que medir em 595 nm?",
+        "cenarios": [
+          {
+            "texto": "É o máximo da banda d–d: ali ε é maior e a reta de calibração fica mais inclinada.",
+            "correto": true,
+            "porque": "Maior inclinação significa sinal maior para a mesma concentração."
+          },
+          {
+            "texto": "Porque 595 nm é a cor verde do complexo.",
+            "correto": false,
+            "porque": "595 nm é laranja: o complexo parece verde porque absorve essa região e deixa passar o verde."
+          },
+          {
+            "texto": "Porque é o único λ em que o aparelho funciona.",
+            "correto": false,
+            "porque": "O aparelho cobre de 340 a 625 nm."
+          }
+        ],
+        "explicacao": "Barnum (1961, Tabela 2, p. 223) mediu λmáx = 595 nm e log ε = 2,10 em etanol (ε ≈ 126 L mol⁻¹ cm⁻¹). Perto do máximo a curva é plana, então a largura de banda de 20 nm e a exatidão de ±2,5 nm do seletor quase não mudam o ε visto pelo aparelho."
+      },
+      {
+        "id": "m-etanol",
+        "tipo": "metodologia",
+        "pergunta": "Por que preparar os padrões, o branco e a amostra no mesmo solvente (etanol)?",
+        "cenarios": [
+          {
+            "texto": "Para que a curva valha para a amostra e o branco cancele só o que não vem do complexo.",
+            "correto": true,
+            "porque": "Mesmo meio, mesma ε: a comparação entre padrões e amostra é justa."
+          },
+          {
+            "texto": "Porque o etanol absorve em 595 nm e reforça o sinal.",
+            "correto": false,
+            "porque": "Se o solvente absorvesse, o branco é justamente o que descontaria; o ideal é que ele atrapalhe o mínimo."
+          },
+          {
+            "texto": "Tanto faz: a lei de Beer é a mesma em qualquer solvente.",
+            "correto": false,
+            "porque": "A lei tem a mesma forma, mas ε depende do meio; os valores da bancada valem para etanol."
+          }
+        ],
+        "explicacao": "O espectro e o ε do [Co(acac)₃] usados aqui foram medidos em etanol (Barnum, 1961). Na Tabela 2 de Barnum o ε em etanol coincide com o do clorofórmio, e o etanol é bem menos tóxico: é o solvente da bancada. Trocar de solvente exigiria outra curva, e o branco da cubeta é etanol puro."
+      },
+      {
+        "id": "t-beer",
+        "tipo": "teoria",
+        "pergunta": "Se a concentração do produto dobra (b e λ fixos), o que acontece com a absorbância?",
+        "cenarios": [
+          {
+            "texto": "A dobra.",
+            "correto": true,
+            "porque": "A = ε·b·c: com ε e b constantes, A é proporcional a c."
+          },
+          {
+            "texto": "A transmitância cai à metade e A também.",
+            "correto": false,
+            "porque": "T = 10^(−A): dobrar A leva T ao quadrado (de 0,40 para 0,16, não para 0,20); a relação com c é a de A, não a de T."
+          },
+          {
+            "texto": "A não muda; só a cor fica mais escura.",
+            "correto": false,
+            "porque": "A cor mais escura é justamente mais absorção: A aumenta."
+          }
+        ],
+        "explicacao": "A lei de Beer–Lambert, A = ε·b·c, dá uma reta que passa pela origem; a inclinação é ε·b. Com b = 1 cm, a inclinação em L mol⁻¹ é o próprio ε (≈ 126 em 595 nm, segundo Barnum)."
+      },
+      {
+        "id": "t-d6",
+        "tipo": "teoria",
+        "pergunta": "Por que o [Co(acac)₃] absorve em 595 nm e aparece verde?",
+        "cenarios": [
+          {
+            "texto": "O Co(III) d⁶ de spin baixo tem o t₂g cheio; a luz laranja promove um elétron t₂g → e_g (banda d–d) e o verde passa.",
+            "correto": true,
+            "porque": "É uma transição d–d: de intensidade modesta, ε ≈ 126."
+          },
+          {
+            "texto": "Elétrons do ligante saltam para o metal (transferência de carga), muito intensa.",
+            "correto": false,
+            "porque": "Esse tipo de banda costuma ser bem mais intensa que ε ≈ 126; aqui o valor é típico de d–d."
+          },
+          {
+            "texto": "O complexo emite luz verde (fluorescência).",
+            "correto": false,
+            "porque": "Não há emissão: a cor que vemos é a luz que sobra depois da absorção."
+          }
+        ],
+        "explicacao": "Como ε é modesto, os padrões precisam de concentrações de milimol por litro: com A = ε·b·c, A = 0,1 pede c ≈ 0,8 mmol/L e A = 1 pede c ≈ 8 mmol/L. Por isso a faixa dos padrões da bancada é de 0,5 a 12 mmol/L."
+      },
+      {
+        "id": "t-reflexao",
+        "tipo": "teoria",
+        "pergunta": "O que acontece com a curva de calibração se você esquecer o branco?",
+        "cenarios": [
+          {
+            "texto": "Todos os pontos sobem ≈ 0,04 de A: a reta ganha intercepto, com a mesma inclinação.",
+            "correto": true,
+            "porque": "A perda por reflexão é a mesma em todas as soluções: ela desloca a reta sem inclinar."
+          },
+          {
+            "texto": "A inclinação cai, porque a reflexão reduz o ε.",
+            "correto": false,
+            "porque": "A reflexão não muda o ε do complexo; só tira luz do feixe."
+          },
+          {
+            "texto": "Nada: a reflexão só afeta o 0% T.",
+            "correto": false,
+            "porque": "A reflexão atua na luz transmitida, a referência do 100% T."
+          }
+        ],
+        "explicacao": "Com 8,5% de perda por reflexão, T medida = 0,915 × T verdadeira, e ΔA = −log₁₀(0,915) ≈ 0,039, constante em toda a curva (Skoog, cap. 13, pp. 276–277). O intercepto da reta absorve esse valor; o erro aparece quando padrões e amostra são lidos em condições diferentes."
+      }
+    ]
+  },
+  "demonstracao": {
+    "_leia": "Legenda e câmera de cada passo da demonstração (mesma ordem de roteiroDemonstracao() no motor; o teste confere a contagem). `camera` = visão registrada ou nome de objeto da cena.",
+    "passos": [
+      {
+        "camera": "geral",
+        "legenda": "Antes de tocar em qualquer coisa, lemos as fichas de segurança de cada reagente e vestimos óculos, jaleco e luvas, com capela para a síntese."
+      },
+      {
+        "camera": "quadro-1",
+        "legenda": "Quantidade de matéria: 29,1 g de Co(NO₃)₂·6H₂O são 0,100 mol de cobalto, o mesmo valor do artigo. É a base para saber quanto intermediário e quanto produto esperar."
+      },
+      {
+        "camera": "quadro-1",
+        "legenda": "Rendimento teórico: 3,6 g do intermediário (≈ 0,010 mol) reagem 1 : 1 e dariam ≈ 3,5 g de [Co(acac)₃]. O artigo obteve 3,4 g, cerca de 95% do teórico."
+      },
+      {
+        "camera": "estante",
+        "legenda": "Padrão de 1 mmol/L em balão de 25 mL. Com ε ≈ 126 L mol⁻¹ cm⁻¹, A = ε·b·c dá ≈ 0,13: dentro da faixa boa, entre 0,1 e 1."
+      },
+      {
+        "camera": "estante",
+        "legenda": "Padrão de 2 mmol/L: o dobro de concentração, o dobro de absorbância (A ≈ 0,25). A cor do balão já fica mais intensa."
+      },
+      {
+        "camera": "estante",
+        "legenda": "Padrão de 4 mmol/L (A ≈ 0,50), no meio da faixa, onde a incerteza da leitura é menor."
+      },
+      {
+        "camera": "estante",
+        "legenda": "Padrão de 6 mmol/L (A ≈ 0,76). Padrões bem espaçados dão uma reta mais firme."
+      },
+      {
+        "camera": "estante",
+        "legenda": "Padrão de 7 mmol/L (A ≈ 0,88), ainda abaixo de 1: acima disso a luz que chega ao detector é pouca e o ruído pesa mais."
+      },
+      {
+        "camera": "lambda",
+        "legenda": "Giramos o seletor para 595 nm, o máximo da banda d–d do complexo. Ali o ε é maior e a leitura é mais sensível."
+      },
+      {
+        "camera": "zero",
+        "legenda": "Sem cubeta, o bloqueador cai no feixe e nenhuma luz chega ao detector: esse é o 0% T. Sem esse ajuste o aparelho nem lê."
+      },
+      {
+        "camera": "cem",
+        "legenda": "Cubeta com etanol puro (o branco) e ajuste do 100% T. Assim o solvente e a reflexão nas paredes da cubeta deixam de contar nas próximas leituras."
+      },
+      {
+        "camera": "aparelho",
+        "legenda": "Colocamos a cubeta com o padrão de 1 mmol/L no aparelho e anotamos a absorbância no caderno."
+      },
+      {
+        "camera": "aparelho",
+        "legenda": "Padrão de 2 mmol/L: a leitura sobe na mesma proporção. Cada ponto vai para o caderno e para a curva."
+      },
+      {
+        "camera": "aparelho",
+        "legenda": "Padrão de 4 mmol/L. Entre as medidas, o aparelho segue lendo ao vivo; só anotamos quando o mostrador estabiliza."
+      },
+      {
+        "camera": "aparelho",
+        "legenda": "Padrão de 6 mmol/L. Os pontos já desenham uma reta que passa perto da origem, como pede Beer–Lambert."
+      },
+      {
+        "camera": "aparelho",
+        "legenda": "Padrão de 7 mmol/L, o último ponto da curva. Agora a regressão linear dá a inclinação (ε·b) e o R²."
+      },
+      {
+        "camera": "aparelho",
+        "legenda": "Por fim, a cubeta com o produto dissolvido: a absorbância medida, lida na curva, dá a concentração, e dela o quanto de complexo havia no balão."
+      }
+    ]
   }
 }
