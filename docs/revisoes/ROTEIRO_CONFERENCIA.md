@@ -112,10 +112,10 @@
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ O que a tradução em português diz (p. 385): ao comentar o desdobramento das bandas no espectro UV-Vis causado pela distorção tetragonal, a tradução troca high-spin por "spin baixo" ao mencionar as duas bandas de absorção do \(\text{Cr(II)}\), embora na mesma página liste corretamente o \(\text{Cr(II)}\) de spin alto (\(d^{4}\), \(t_{2g}^{3}e_{g}^{1}\)) entre os exemplos principais de distorção de Jahn-Teller forte (junto com \(\text{Co(II)}\) de spin baixo, \(d^{7}\), e \(\text{Cu(II)}\), \(d^{9}\)  ] | 🇬🇧 **Cr(II) "de spin baixo"** com duas bandas: a mesma página só cita Jahn–Teller forte para o Cr(II) de spin alto. Conferir a frase no inglês (seção do Jahn–Teller, cap. 10) | Miessler p. 385 (PDF 400) | `campo-cristalino-e-campo-ligante.mdx:262` e `src/data/campo-cristalino.json` (exemplos Jahn–Teller) |
-| [ ok ] | **Novos níveis t₁g + t₂u** (modos π) no diagrama do campo ligante | Miessler cap. 10 (GOL π) | `src/components/campo-cristalino/CampoLiganteOM.svelte` |
-| [ ] | Q4: "OH⁻, com mais pares livres e carga negativa, doa π mais que a água" vai além do livro | Miessler p. 380 (nota XIX) | `src/content/questoes/campo-cristalino-e-campo-ligante-04.json` |
-| [ ] | Spin alto: citar p. 363, Tab. 10.5 (p. 364) e nota da Tab. 10.7 (p. 366), não só o parágrafo da p. 365 | Miessler p. 363–366 | Entenda melhor da âncora e da cena `spin` |
+| ✅ [ O que a tradução em português diz (p. 385): ao comentar o desdobramento das bandas no espectro UV-Vis causado pela distorção tetragonal, a tradução troca high-spin por "spin baixo" ao mencionar as duas bandas de absorção do \(\text{Cr(II)}\), embora na mesma página liste corretamente o \(\text{Cr(II)}\) de spin alto (\(d^{4}\), \(t_{2g}^{3}e_{g}^{1}\)) entre os exemplos principais de distorção de Jahn-Teller forte (junto com \(\text{Co(II)}\) de spin baixo, \(d^{7}\), e \(\text{Cu(II)}\), \(d^{9}\)  ] | 🇬🇧 **Cr(II) "de spin baixo"** com duas bandas: a mesma página só cita Jahn–Teller forte para o Cr(II) de spin alto. Conferir a frase no inglês (seção do Jahn–Teller, cap. 10) | Miessler p. 385 (PDF 400) | `campo-cristalino-e-campo-ligante.mdx:262` e `src/data/campo-cristalino.json` (exemplos Jahn–Teller) |
+| ✅ [ ok ] | **Novos níveis t₁g + t₂u** (modos π) no diagrama do campo ligante | Miessler cap. 10 (GOL π) | `src/components/campo-cristalino/CampoLiganteOM.svelte` |
+| ✅ [ ] | Q4: "OH⁻, com mais pares livres e carga negativa, doa π mais que a água" vai além do livro | Miessler p. 380 (nota XIX) | `src/content/questoes/campo-cristalino-e-campo-ligante-04.json` |
+| ✅ [ ] | Spin alto: citar p. 363, Tab. 10.5 (p. 364) e nota da Tab. 10.7 (p. 366), não só o parágrafo da p. 365 | Miessler p. 363–366 | Entenda melhor da âncora e da cena `spin` |
 
 ---
 
