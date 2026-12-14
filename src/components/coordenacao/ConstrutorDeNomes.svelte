@@ -198,8 +198,8 @@
     </div>
   </div>
   <p class="nota">
-    Nomes de ligante como no Miessler em português (amino, cloro); a IUPAC 2015 usa ammine e chlorido (p. 1042–1043). Sem cortar vogal:
-    "tetra-amino", como na regra 7 do livro (nas regras 2, 4 e 6 ele escreve "tetramino"; o IUPAC, "tetraammine", sem hífen). Antes de h, o h cai:
+    Nomes de ligante em português (amina para NH₃, cloro); a IUPAC 2015 usa ammine e chlorido (p. 1042–1043). Sem cortar vogal:
+    "tetra-amina", seguindo a regra 7 do livro (nas regras 2, 4 e 6 ele escreve "tetramino"; o IUPAC, "tetraammine", sem hífen). Antes de h, o h cai:
     "tetraidroxo", como o livro na p. 616. Só complexos de um metal; pontes (μ) ficam fora.
   </p>
 </section>

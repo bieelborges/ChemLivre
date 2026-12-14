@@ -47,7 +47,7 @@ const T94 = 'Miessler, 5ª ed., p. 313 (Tab. 9.4)';
  * aqui só fica o NOME que entra no nome do complexo, com a página de onde ele veio.
  */
 const NOMES: Record<string, { nome: string; composto: boolean; fonte: string }> = {
-  NH3: { nome: 'amino', composto: false, fonte: 'Miessler, 5ª ed., p. 314 (regra 5; a Tab. 9.2 cont., p. 312, escreve "amina")' },
+  NH3: { nome: 'amina', composto: false, fonte: 'Miessler, 5ª ed., p. 312 (Tab. 9.2 cont., "amina"); IUPAC/SBQ: ligante NH₃ = amina (a regra 5, p. 314, escreve "amino")' },
   H2O: { nome: 'aqua', composto: false, fonte: 'Miessler, 5ª ed., p. 314 (regra 5) e p. 311 (Tab. 9.2)' },
   Cl: { nome: 'cloro', composto: false, fonte: T92 },
   Br: { nome: 'bromo', composto: false, fonte: T92 },
@@ -92,7 +92,7 @@ export const METAIS: Readonly<Record<string, Metal>> = {
   Co: { simbolo: 'Co', nome: 'cobalto', nomeAniônico: 'cobaltato', fonte: 'cobaltato: Miessler, Exercício 9.2c, p. 315' },
   Cr: { simbolo: 'Cr', nome: 'cromo', nomeAniônico: 'cromato', fonte: 'cromato: "oxopentaclorocromato(V)", Miessler, Problema 12.3, p. 463' },
   Fe: { simbolo: 'Fe', nome: 'ferro', nomeAniônico: 'ferrato', fonte: 'ferrato: Miessler, regra 9, p. 315' },
-  Ni: { simbolo: 'Ni', nome: 'níquel', nomeAniônico: 'niquelato', fonte: 'niquelato: derivado da regra geral do -ato (Miessler, regra 6, p. 314), sem exemplo no livro nem no artigo IUPAC [PENDENTE_FONTE]' },
+  Ni: { simbolo: 'Ni', nome: 'níquel', nomeAniônico: 'niquelato', fonte: 'niquelato: regra geral do -ato (Miessler, regra 6, p. 314); exemplo "tetracianoniquelato(II) de potássio", K₂[Ni(CN)₄], em material de aula de química inorgânica (Aulas 23 e 24, 2021; sem página, a conferir na fonte impressa)' },
   Cu: { simbolo: 'Cu', nome: 'cobre', nomeAniônico: 'cuprato', fonte: 'cuprato: IUPAC 2015, p. 1043, e Miessler, respostas, p. 616' },
   Pt: { simbolo: 'Pt', nome: 'platina', nomeAniônico: 'platinato', fonte: 'platinato: Miessler, regra 6, p. 314' },
   Ag: { simbolo: 'Ag', nome: 'prata', nomeAniônico: 'argentato', fonte: 'argentato: Miessler, regra 9, p. 315' },
@@ -297,8 +297,8 @@ export interface ContraIon {
 }
 /** Os contraíons dos exemplos do livro (regra 1 e Exercício 9.2c). */
 export const CONTRAIONS: Readonly<Record<string, ContraIon>> = {
-  Cl: { id: 'Cl', nome: 'cloreto', formula: 'Cl', carga: -1, fonte: '"cloreto de diaminoprata(I)", Miessler, p. 314' },
-  SO4: { id: 'SO4', nome: 'sulfato', formula: 'SO₄', carga: -2, fonte: '"sulfato de tetraminocobre(II)", Miessler, p. 314' },
+  Cl: { id: 'Cl', nome: 'cloreto', formula: 'Cl', carga: -1, fonte: '"cloreto de diaminaprata(I)" (adaptado de p. 314)' },
+  SO4: { id: 'SO4', nome: 'sulfato', formula: 'SO₄', carga: -2, fonte: '"sulfato de tetra-aminacobre(II)" (adaptado de p. 314)' },
   K: { id: 'K', nome: 'potássio', formula: 'K', carga: 1, fonte: '"…cobaltato(III) de potássio", Miessler, Exercício 9.2c, p. 315' },
 };
 const mdc = (a: number, b: number): number => (b === 0 ? a : mdc(b, a % b));

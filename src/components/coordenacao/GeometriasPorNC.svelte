@@ -96,7 +96,7 @@
   </ul>
   <p class="nota">
     Formas idealizadas (ângulos ideais; grupo de ponto da forma ideal, não do complexo real). A forma real depende de vários fatores e
-    se distorce (Miessler, p. 330). Também ocorrem: {SEM_DESENHO.map((g) => (g.nc === 6 ? `prisma trigonal (NC 6)` : `NC ${g.nc}`)).join(', ')}, citados no texto.
+    se distorce (Miessler, p. 330). Os grupos de ponto vêm do capítulo 4 (octaedro Oh, p. 83; quadrado plano D₄h, Exemplo 4.2, p. 88) e do módulo de simetria; as demais páginas: a conferir. Também ocorrem: {SEM_DESENHO.map((g) => (g.nc === 6 ? `prisma trigonal (NC 6)` : `NC ${g.nc}`)).join(', ')}, citados no texto.
   </p>
 
   <CartaoItem bind:this={cartao} rotulo="Ficha da geometria" titulo={aberta ? `NC ${aberta.nc}: ${aberta.nome}` : ''}>

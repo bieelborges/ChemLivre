@@ -5,7 +5,7 @@
 ## Estado atual
 - **Trilha de Inorgânica:** todos os **16 módulos** (8a/8b, 14a/14b; 30 páginas; 1.370 testes) construídos em `estado: em-breve`, sem `push` ainda.
 - **Agentes Claude Code (3):** `construtor-de-modulo`, `bancada-laboratorio` e `equipamentos-instrumentacao` (todos em `sonnet`).
-- **Mudanças locais pendentes de commit:** enxugamento de `CLAUDE.md`/`DIARIO.md`, novos 3 agentes, `npm run status`, `npm run testar:curto` e marcações do Gabriel em `docs/revisoes/ROTEIRO_CONFERENCIA.md`.
+- **Trilhas 2 e 3 + Mapa Geral preparados em `docs/` (sem alterar `src/`):** `docs/MAPA_TRILHAS.md` (7 trilhas sem nº fixo de módulos), `docs/PLANO_ANALITICA.md` (**Química Analítica** com 9 módulos + **Análise Instrumental** com 12 módulos, separadas; +5 bancadas e +5 equipamentos), `docs/FONTES_ANALITICA.md` e 5 contratos iniciais (`docs/contratos/analitica-*.md`). Acervo `referencias-texto/`: 1.003 arquivos (24 livros N3).
 
 ## Próximo passo exato
 1. Commits feitos em 13/12: fluxo enxuto, rascunhos Antigravity, questões 06–10 de `blocos-s-e-p-b` (1.375 testes, build ok).

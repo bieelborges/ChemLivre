@@ -103,10 +103,10 @@
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ padronizar segundo as diretrizes da IUPAC/SBQ para química de coordenação (ligante NH3 = amina, ex: hexa-aminaferro(II)), corrigindo a página para 312 ] | **Grafia de NH₃:** o livro usa "amina" (Tab. 9.2), "amino" (regra 5) e "hexa-aminaferro(II)". Qual o site adota (SBQ?) | Miessler p. 312, 314, 463 | `src/data/coordenacao*.json` (cita p. 311: corrigir para 312) |
-| [ buscar através das novas fontes ] | "niquelato" sem exemplo em nenhuma fonte; "cromato" tem (p. 463) | Miessler p. 314, 463 | `src/lib/nomenclatura.ts` (`METAIS`) |
-| [ buscar a pagina ] | Grupo de ponto nos cartões de geometria sem página | Miessler cap. 4 ou `simetria.json` | `GeometriasPorNC` |
-| [ nomenclatura de compostos há regras diferentes, busque todas as regras de nomenclatura e destaque as diferenças ] | Parênteses: o livro responde "Dicloroetilenodiaminoplatina(II)"; o modelo dá "dicloro(etilenodiamina)platina(II)" (segue a regra 3 do próprio livro) | Miessler p. 314 × p. 616 | `src/lib/nomenclatura.ts` |
+| ✅ [ padronizar segundo as diretrizes da IUPAC/SBQ para química de coordenação (ligante NH3 = amina, ex: hexa-aminaferro(II)), corrigindo a página para 312 ] | **Grafia de NH₃:** o livro usa "amina" (Tab. 9.2), "amino" (regra 5) e "hexa-aminaferro(II)". Qual o site adota (SBQ?) | Miessler p. 312, 314, 463 | `src/data/coordenacao*.json` (cita p. 311: corrigir para 312) |
+| ✅ [ buscar através das novas fontes ] | "niquelato" sem exemplo em nenhuma fonte; "cromato" tem (p. 463) | Miessler p. 314, 463 | `src/lib/nomenclatura.ts` (`METAIS`) | **Aplicado (14/12):** niquelato com exemplo de material de aula (sem página); falta a página impressa.
+| ✅ [ buscar a pagina ] | Grupo de ponto nos cartões de geometria sem página | Miessler cap. 4 ou `simetria.json` | `GeometriasPorNC` | **Aplicado:** p. 83 e 88 citadas; demais páginas a conferir.
+| ✅ [ nomenclatura de compostos há regras diferentes, busque todas as regras de nomenclatura e destaque as diferenças ] | Parênteses: o livro responde "Dicloroetilenodiaminoplatina(II)"; o modelo dá "dicloro(etilenodiamina)platina(II)" (segue a regra 3 do próprio livro) | Miessler p. 314 × p. 616 | `src/lib/nomenclatura.ts` |
 
 ## Módulo 10 — Campo cristalino e campo ligante (`campo-cristalino-e-campo-ligante`) · relatório: `docs/revisoes/campo-cristalino-e-campo-ligante-visual.md`
 
