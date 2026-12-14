@@ -84,11 +84,11 @@
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
 | [ ] | A escada `LatimerParaFrost` aparece 3 vezes (N, Mn, Cl); a regra 4 do UX pede não repetir. Trocar as cenas 4 e 5 por tabela/cartão? | — | `redox.mdx` (3 usos) |
-| [ destacar que o dado foi deduzido ] | E° derivados (MnO₂/Mn³⁺ 0,907; ClO⁻/Cl₂ 0,324) na escada sem asterisco | CRC (Tab. 1 e 2) | `src/components/redox/LatimerParaFrost.svelte` |
-| [ nao entendi, encontre outra fonte para a equação de nerst ] | Equação de Nernst citada no "Electrochemical Series" do CRC, que não a traz | CRC PDF 1217–1227 | `src/data/conceitos.json` (`equacao-de-nernst`) |
-| [ nao tenho livro fisico ] | Páginas do CRC todas `[PENDENTE_FONTE]`; provável 8-21. Confirmar no livro físico | CRC seção 8 | `src/data/redox*.json` |
-| [ dois conceitos diferentes que podem ser associados a energia, a questão poderia discutir esses dois conceitos e cálculos ] | Q1 pergunta "a mais estável" em vez de "o oxidante mais forte" (contrato). Aceitar? | — | `src/content/questoes/redox-01.json` |
-| [ decida o que diz a fonte mais recente ] | 0,841 V (Tab. 2) como valor preferido para ClO⁻? | CRC Tab. 2 | cena "ph" |
+| ✅ [ destacar que o dado foi deduzido ] | E° derivados (MnO₂/Mn³⁺ 0,907; ClO⁻/Cl₂ 0,324) na escada sem asterisco | CRC (Tab. 1 e 2) | `src/components/redox/LatimerParaFrost.svelte` |
+| ✅ [ nao entendi, encontre outra fonte para a equação de nerst ] | Equação de Nernst citada no "Electrochemical Series" do CRC, que não a traz | CRC PDF 1217–1227 | `src/data/conceitos.json` (`equacao-de-nernst`) |
+| ✅ [ nao tenho livro fisico ] | Páginas do CRC todas `[PENDENTE_FONTE]`; provável 8-21. Confirmar no livro físico | CRC seção 8 | `src/data/redox*.json` | **Nota:** sem livro físico: CRC mantido `[PENDENTE_FONTE]`.
+| ✅ [ dois conceitos diferentes que podem ser associados a energia, a questão poderia discutir esses dois conceitos e cálculos ] | Q1 pergunta "a mais estável" em vez de "o oxidante mais forte" (contrato). Aceitar? | — | `src/content/questoes/redox-01.json` |
+| ✅ [ decida o que diz a fonte mais recente ] | 0,841 V (Tab. 2) como valor preferido para ClO⁻? | CRC Tab. 2 | cena "ph" |
 
 ## Módulo 8a — Blocos s e p, grupos 1, 2 e 13 (`blocos-s-e-p-a`) · relatório: `docs/revisoes/blocos-s-e-p-a-visual.md`
 

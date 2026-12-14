@@ -172,7 +172,7 @@
       {/if}
       <p class="nota">x: estado de oxidação (decresce para a direita, como no Miessler); y: nE° (V). Referência: {f(ref)} em (0; 0).</p>
       {#if lat.etapas.some((e) => e.tipo === 'derivada')}
-        <p class="nota">* calculado: etapa obtida de duas semirreações do CRC, que não traz o par direto (ponto vazado).</p>
+        <p class="nota">* deduzido por nós (não vem direto do CRC): etapa obtida de duas semirreações do CRC, que não traz o par direto (ponto vazado).</p>
       {/if}
     </div>
 
