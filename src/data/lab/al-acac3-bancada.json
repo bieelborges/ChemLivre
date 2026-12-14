@@ -389,5 +389,233 @@
       "pia": "pia (destino errado)"
     },
     "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro). `curto` é o que cabe no quadro; `texto` aceita $...$ e \\ce{...}. Textos com palavras próprias; números só com fonte ou [PENDENTE_FONTE].",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Por que base",
+        "curto": "O Hacac é ácido fraco: só vira acac⁻ se uma base tirar o H⁺. A amônia empurra o equilíbrio para o complexo.",
+        "texto": "A acetilacetona (Hacac) é um ácido fraco e existe sobretudo na forma enol. O quelato só se forma quando ela perde o H⁺ e vira acac⁻: $\\ce{Al^3+ + 3 Hacac <=> [Al(acac)3] + 3 H+}$.\nA amônia consome esse H⁺ e empurra o equilíbrio para o complexo neutro, que é pouco solúvel em água e precipita. Por isso o pH sobe aos poucos durante a titulação.\nFonte do método: A. C. Boita e E. M. Jones, $\\textit{Inorganic Syntheses}$, vol. 2, p. 25 [PENDENTE_FONTE: conferir ano, volume e quantidades].",
+        "fonte": "Boita e Jones, Inorganic Syntheses, vol. 2, p. 25 [PENDENTE_FONTE: conferir]",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Al(III) é d⁰",
+        "curto": "Sem elétrons d não há transição d–d: o [Al(acac)₃] é branco. O Co(III) d⁶ absorve perto de 595 nm.",
+        "texto": "O Al(III) não tem elétrons d: não existe transição d–d nem energia de estabilização do campo cristalino, e o sólido é branco.\nO Co(III) d⁶ de baixo spin tem a banda d–d em torno de 595 nm e o complexo é verde (Barnum, $\\textit{J. Inorg. Nucl. Chem.}$ 1961, 21, 221, Tabela 2, p. 223). O ligante é o mesmo; muda só o metal.\nRegra de spin em octaedro: Miessler, Fischer e Tarr, $\\textit{Química Inorgânica}$, 5ª ed., cap. 10 [PENDENTE_FONTE: página impressa].",
+        "fonte": "Barnum 1961, J. Inorg. Nucl. Chem. 21, 221, Tab. 2, p. 223; Miessler cap. 10 [PENDENTE_FONTE: página]",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "O pHmetro",
+        "curto": "Eletrodo de vidro: ≈ 59 mV por unidade de pH a 25 °C. Calibre com tampões 4,00 e 7,00.",
+        "texto": "O eletrodo combinado de vidro mede a diferença de potencial entre a membrana de vidro e a referência. A resposta ideal é de cerca de 59 mV por unidade de pH a 25 °C (Skoog, $\\textit{Princípios de Análise Instrumental}$, cap. 23 [PENDENTE_FONTE: página impressa]).\nPor isso se calibra com dois tampões, 4,00 e 7,00, que fixam a reta potencial × pH do eletrodo real. Sem calibrar, nesta simulação a leitura sai deslocada em cerca de 0,45 unidade de pH (escolha didática do site).",
+        "fonte": "Skoog, Princípios de Análise Instrumental, cap. 23 [PENDENTE_FONTE: página]",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Rendimento",
+        "curto": "O limitante manda: cada Al pede 3 Hacac e 3 NH₃. Rendimento = m obtida ÷ m teórica × 100.",
+        "texto": "O produto teórico vem do reagente limitante: cada Al pede 3 Hacac e 3 NH₃. O rendimento é $\\eta = \\dfrac{m_\\text{obtida}}{m_\\text{teórica}} \\times 100$.\nQuantidades, tempos e temperaturas desta página são provisórios e estão marcados [PENDENTE_FONTE] até a conferência com o artigo primário. As constantes do equilíbrio (pKa do Hacac, log β₃) são escolhas didáticas da simulação, sem fonte externa; o modelo ignora a hidrólise do Al³⁺ e os complexos ML e ML₂.",
+        "fonte": "[PENDENTE_FONTE] artigo primário",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias. Números só da simulação (declarados em `simulacao`) ou com [PENDENTE_FONTE]. `dado` (ligação ao que o aluno fez) é montado na tela.",
+    "cartoes": [
+      {
+        "id": "m-calibrar",
+        "tipo": "metodologia",
+        "pergunta": "Por que calibrar o pHmetro com dois tampões antes de gotejar?",
+        "cenarios": [
+          {
+            "texto": "Para o eletrodo responder mais depressa.",
+            "correto": false,
+            "porque": "A calibração não muda a velocidade do eletrodo; ela ajusta a conversão de tensão em pH."
+          },
+          {
+            "texto": "Para ajustar a reta tensão × pH deste eletrodo; sem isso o visor sai deslocado.",
+            "correto": true,
+            "porque": "Cada eletrodo envelhece e responde um pouco diferente; dois tampões conhecidos fixam a reta."
+          },
+          {
+            "texto": "Para esterilizar a membrana de vidro.",
+            "correto": false,
+            "porque": "Calibrar não limpa nem esteriliza nada; só compara a leitura com pH conhecidos."
+          }
+        ],
+        "explicacao": "Com dois pontos (4,00 e 7,00) o aparelho refaz a reta de resposta, que na teoria vale cerca de 59 mV por unidade de pH a 25 °C [PENDENTE_FONTE: Skoog, cap. 23, página]. Você vai decidir quando parar a amônia pela leitura do visor; um desvio de meia unidade já muda o ponto de parada."
+      },
+      {
+        "id": "t-hacac",
+        "tipo": "teoria",
+        "pergunta": "Ao juntar o Hacac à solução de Al³⁺ (ainda sem base), o pH sobe, cai ou fica igual?",
+        "cenarios": [
+          {
+            "texto": "Cai: cada acac⁻ que se liga ao Al libera um H⁺.",
+            "correto": true,
+            "porque": "A ligação Al–O com o ligante desprotonado joga H⁺ na solução."
+          },
+          {
+            "texto": "Sobe: o Hacac é uma base.",
+            "correto": false,
+            "porque": "O Hacac é um ácido fraco (forma enol), não uma base."
+          },
+          {
+            "texto": "Fica igual: o Hacac é neutro.",
+            "correto": false,
+            "porque": "Neutro como molécula, mas ao ser desprotonado pelo Al³⁺ o H⁺ aparece de fato."
+          }
+        ],
+        "explicacao": "Al³⁺ + 3 Hacac ⇌ [Al(acac)₃] + 3 H⁺: o próprio equilíbrio acidifica a solução. Por isso a base é necessária para completar a reação."
+      },
+      {
+        "id": "m-devagar",
+        "tipo": "metodologia",
+        "pergunta": "Por que pingar a amônia gota a gota perto do salto de pH, em vez de jorrar?",
+        "cenarios": [
+          {
+            "texto": "Para gastar menos amônia.",
+            "correto": false,
+            "porque": "O volume total necessário é o mesmo; o que muda é onde a base cai."
+          },
+          {
+            "texto": "Onde o jato cai o pH dispara e forma gel de Al(OH)₃, que prende alumínio e não vira complexo.",
+            "correto": true,
+            "porque": "Em regiões localmente básicas o hidróxido compete com o acac⁻; a agitação demora a desfazer isso."
+          },
+          {
+            "texto": "Porque a amônia evapora se cair depressa.",
+            "correto": false,
+            "porque": "A perda por evaporação não é o motivo do cuidado aqui."
+          }
+        ],
+        "explicacao": "Perto do salto, uma pequena quantidade de base muda muito o pH. Gotas pequenas dão tempo para a agitação misturar; o jorro cria zonas de pH alto. Na simulação o gel reduz o produto a cerca de 88% do que sairia sem o erro (escolha didática do site)."
+      },
+      {
+        "id": "t-amonia",
+        "tipo": "teoria",
+        "pergunta": "Qual é o papel da amônia nesta síntese?",
+        "cenarios": [
+          {
+            "texto": "Fornecer o ligante acac⁻.",
+            "correto": false,
+            "porque": "O ligante vem do Hacac; a amônia não entra no complexo."
+          },
+          {
+            "texto": "Consumir o H⁺ liberado e deslocar o equilíbrio para o complexo.",
+            "correto": true,
+            "porque": "Retirando H⁺, o equilíbrio (princípio de Le Chatelier) avança para o [Al(acac)₃]."
+          },
+          {
+            "texto": "Oxidar o alumínio para Al(III).",
+            "correto": false,
+            "porque": "O alumínio já entra como Al(III); não há mudança de oxidação."
+          }
+        ],
+        "explicacao": "Cada Al libera 3 H⁺, então a base precisa de 3 mol de NH₃ por mol de Al: V = 3·n(Al) ÷ c. O salto de pH aparece quando esse volume é atingido, porque acabou o H⁺ a neutralizar."
+      },
+      {
+        "id": "m-gelo",
+        "tipo": "metodologia",
+        "pergunta": "Por que resfriar o béquer em banho de gelo antes de filtrar?",
+        "cenarios": [
+          {
+            "texto": "Menos produto fica dissolvido a frio, então menos se perde no filtrado.",
+            "correto": true,
+            "porque": "Em geral a solubilidade de um sólido molecular cai com a temperatura."
+          },
+          {
+            "texto": "Para o vidro do funil não quebrar.",
+            "correto": false,
+            "porque": "A temperatura da suspensão não é um risco para o funil."
+          },
+          {
+            "texto": "Para parar uma oxidação do complexo.",
+            "correto": false,
+            "porque": "O complexo de Al(III) não é oxidado no ar nesta etapa."
+          }
+        ],
+        "explicacao": "Resfriar tira da solução o pouco de complexo que ainda está dissolvido. Na simulação, filtrar sem resfriar reduz o produto a cerca de 93% (escolha didática; solubilidade real: [PENDENTE_FONTE])."
+      },
+      {
+        "id": "t-cor",
+        "tipo": "teoria",
+        "pergunta": "Por que o [Al(acac)₃] é branco e o [Co(acac)₃], com o mesmo ligante, é verde?",
+        "cenarios": [
+          {
+            "texto": "O Al(III) é d⁰: não há elétron d para fazer transição d–d no visível.",
+            "correto": true,
+            "porque": "Cor de complexo de metal de transição vem de transições d–d; sem elétrons d, ela não existe."
+          },
+          {
+            "texto": "O alumínio é mais leve e por isso reflete tudo.",
+            "correto": false,
+            "porque": "A massa do átomo não define a cor; quem define são as transições eletrônicas."
+          },
+          {
+            "texto": "O ligante muda de cor quando troca o metal.",
+            "correto": false,
+            "porque": "O ligante é o mesmo acac⁻ nos dois complexos."
+          }
+        ],
+        "explicacao": "O Co(III) é d⁶ de baixo spin: t₂g⁶, EECC = −2,4 Δo, e a banda d–d perto de 595 nm explica o verde (Barnum 1961, Tab. 2, p. 223). O Al(III) d⁰ tem EECC = 0 e nenhuma banda no visível."
+      },
+      {
+        "id": "m-secagem",
+        "tipo": "metodologia",
+        "pergunta": "Por que secar a ≈ 70 °C e não a 105 °C, como a estufa vem ajustada?",
+        "cenarios": [
+          {
+            "texto": "É só uma convenção, 70 e 105 dão o mesmo resultado.",
+            "correto": false,
+            "porque": "Se fosse indiferente, o roteiro não pediria uma temperatura."
+          },
+          {
+            "texto": "Perto de 100 °C o complexo começa a sublimar e a massa cai.",
+            "correto": true,
+            "porque": "O [Al(acac)₃] é molecular e volátil; aquecer demais o perde para o ar."
+          },
+          {
+            "texto": "A 105 °C a amônia volta ao sólido.",
+            "correto": false,
+            "porque": "A amônia já foi retirada na lavagem como NH₄NO₃ solúvel."
+          }
+        ],
+        "explicacao": "Secar sem perder produto exige temperatura baixa. Na simulação, secar acima de 100 °C leva a cerca de 90% do produto (limite didático; temperatura de sublimação real: [PENDENTE_FONTE])."
+      },
+      {
+        "id": "t-limitante",
+        "tipo": "teoria",
+        "pergunta": "Com 3,0 g do sal e 2,5 mL de Hacac, quem é o reagente limitante?",
+        "cenarios": [
+          {
+            "texto": "O Al³⁺: cada Al pede 3 Hacac e o Hacac disponível mal chega a isso.",
+            "correto": true,
+            "porque": "Compare mol de Hacac com 3 × mol de Al, não os volumes."
+          },
+          {
+            "texto": "O Hacac, por ser o de menor volume.",
+            "correto": false,
+            "porque": "Volume não decide: é preciso converter em mol e aplicar a proporção 1:3."
+          },
+          {
+            "texto": "A amônia, que é só a base de apoio.",
+            "correto": false,
+            "porque": "A base é adicionada até o pH 7–8, então não limita."
+          }
+        ],
+        "explicacao": "O reagente limitante é o que acaba primeiro segundo a estequiometria 1 Al : 3 Hacac : 3 NH₃. Dele sai a massa teórica, e o rendimento compara o que você pesou com ela."
+      }
+    ],
+    "revisao": "ia"
   }
 }

@@ -433,34 +433,36 @@ export class BancadaAlAcac {
   }
 
   // ---------- modo demonstração ----------
-  roteiroDemonstracao(): (() => void)[] {
-    const p: (() => void)[] = [];
-    p.push(() => this.lerFichas());
-    p.push(() => this.calibrarPhmetro());
-    p.push(() => this.tararBalanca());
-    for (const dm of [1, 1, 1]) p.push(() => this.colherSal(dm));
-    p.push(() => this.transferirSal());
-    p.push(() => this.adicionarAgua());
-    p.push(() => { this.ligarAgitacao(true); this.imergirEletrodo(true); });
-    p.push(() => this.prever('cai'));
-    p.push(() => this.ajustarHacac(0.5));
-    p.push(() => this.juntarHacac());
-    p.push(() => this.encherBureta());
-    for (let k = 0; k < 20; k++) p.push(() => this.adicionarBase(0.5)); // 0 a 10 mL, rápido (sem jorro)
+  /** Roteiro agrupado por etapa (para a demonstração narrada): cada grupo vira um passo com legenda. */
+  roteiroNarrado(): { id: string; executar: () => void }[] {
+    const g: { id: string; executar: () => void }[] = [];
+    const add = (id: string, ...fs: (() => void)[]) => g.push({ id, executar: () => fs.forEach((f) => f()) });
+    add('fichas', () => this.lerFichas());
+    add('calibrar', () => this.calibrarPhmetro());
+    add('pesar', () => this.tararBalanca(), ...[1, 1, 1].map((dm) => () => this.colherSal(dm)), () => this.transferirSal());
+    add('dissolver', () => this.adicionarAgua());
+    add('agitar', () => { this.ligarAgitacao(true); this.imergirEletrodo(true); });
+    add('previsao', () => this.prever('cai'));
+    add('hacac', () => this.ajustarHacac(0.5), () => this.juntarHacac());
+    add('encher', () => this.encherBureta());
+    add('base-rapida', ...Array.from({ length: 20 }, () => () => this.adicionarBase(0.5))); // 0 a 10 mL, rápido (sem jorro)
     // perto do salto, gota a gota (0,1 mL) até o pHmetro passar de 7
-    for (let k = 0; k < 40; k++) p.push(() => { if (!this.passosFeitos.includes('base') && this.phReal < 7) this.adicionarBase(0.1); });
-    p.push(() => this.fazerPasso('base'));
-    p.push(() => this.analisarSalto());
-    p.push(() => this.resfriar());
-    p.push(() => this.filtrar());
-    p.push(() => this.lavar());
-    p.push(() => this.secar(SIM.secagem_C_roteiro));
-    p.push(() => this.pesarProduto());
-    p.push(() => this.marcarPh(PH_99));
-    p.push(() => this.responder('Co'));
-    p.push(() => this.testarPureza());
-    for (const i of RESIDUOS_EXIGIDOS) p.push(() => this.destinar(i.id, TRATAMENTO_CERTO[i.id]));
-    return p;
+    add('base-fina', ...Array.from({ length: 40 }, () => () => { if (!this.passosFeitos.includes('base') && this.phReal < 7) this.adicionarBase(0.1); }), () => this.fazerPasso('base'));
+    add('salto', () => this.analisarSalto());
+    add('resfriar', () => this.resfriar());
+    add('filtrar', () => this.filtrar());
+    add('lavar', () => this.lavar());
+    add('secar', () => this.secar(SIM.secagem_C_roteiro));
+    add('secar-pausa'); // sem ação: dá tempo da estufa e explica a temperatura
+    add('rendimento', () => this.pesarProduto());
+    add('ph', () => this.marcarPh(PH_99));
+    add('comparacao', () => this.responder('Co'));
+    add('pureza', () => this.testarPureza());
+    add('residuos', ...RESIDUOS_EXIGIDOS.map((i) => () => this.destinar(i.id, TRATAMENTO_CERTO[i.id])));
+    return g;
+  }
+  roteiroDemonstracao(): (() => void)[] {
+    return this.roteiroNarrado().map((x) => x.executar);
   }
 }
 void MM;

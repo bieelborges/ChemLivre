@@ -6,13 +6,15 @@
   // ações mostra o que dá para fazer com ele; tudo também funciona pela
   // lista de objetos (teclado e leitor de tela). Só é baixado no clique.
   // ============================================================
-  import { mount, onMount, unmount } from 'svelte';
+  import { mount, onMount, tick, unmount } from 'svelte';
   import dados from '../../../data/lab/al-acac3-bancada.json';
   import { criarCenaAlAcac, type CenaAlAcac, type EstadoCena } from '../../../lab/cena/cenaAlAcac';
-  import { C_NH3, SIM, TRATAMENTOS, V_BURETA_mL, type BancadaAlAcac } from '../../../lab/motor/al-acac.svelte';
+  import { C_NH3, PH_99, SIM, TRATAMENTOS, V_BURETA_mL, type BancadaAlAcac } from '../../../lab/motor/al-acac.svelte';
   import LupaAlAcac from './LupaAlAcac.svelte';
+  import ReprodutorDemonstracao from './ReprodutorDemonstracao.svelte';
 
-  let { b }: { b: BancadaAlAcac } = $props();
+  // aoQuadro: a tela-mãe abre o quadro ampliado (alvo 'quadro-1'…'quadro-4')
+  let { b, aoQuadro }: { b: BancadaAlAcac; aoQuadro: (alvo: string) => void } = $props();
 
   const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',').replace('-', '−');
   const reduz = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,6 +29,10 @@
   let raioX = $state(false);
   let lupa = $state(false);
   let ocupado = $state(false);
+  let phMarca = $state(3);
+  let janelaEl = $state<HTMLDivElement | null>(null);
+  let janela = $state<{ left: number; top: number; maxH: number; maxW: number } | null>(null);
+  let rep: { parar: (reiniciar?: boolean) => void } | undefined = $state();
 
   // ---------- estado local (o que o motor não precisa saber) ----------
   let portaBal = $state(true);
@@ -56,6 +62,7 @@
     }
     const c = cena;
     c.aoTocar((a) => escolher(a));
+    c.anticolisaoRotulos([]);
     c.aoDosar((mL, jorro) => dosar(mL, jorro));
     c.aoGirarTorneira((a) => (abertura = a));
     c.aoSoltarResiduo((item, destino) => soltarResiduo(item, destino));
@@ -214,8 +221,8 @@
     lavar: 'Toque na proveta (água gelada) e lave o sólido no funil.',
     secar: 'Passe o sólido ao vidro de relógio, leve à estufa e ajuste ≈ 70 °C.',
     rendimento: 'Leve o produto à balança e pese.',
-    ph: 'Abra a lupa no béquer; marque o pH na pergunta 1, abaixo da bancada.',
-    comparacao: 'Veja o [Co(acac)₃] e responda a pergunta 4, abaixo da bancada.',
+    ph: 'Abra a lupa no béquer e, na janela do béquer, marque o menor pH em que 99% do Al já é complexo.',
+    comparacao: 'Toque no [Co(acac)₃] e diga qual dos dois complexos ganha energia de estabilização.',
     residuos: 'Teste a pureza no clorofórmio e arraste cada resíduo para a bombona certa.',
   };
 
@@ -241,6 +248,11 @@
     { id: 'bombonas', nome: 'Bombonas', sobre: 'Três bombonas de resíduo: aquoso, orgânico halogenado e orgânico não halogenado. Arraste o resíduo até a certa.' },
     { id: 'pia', nome: 'Pia', sobre: 'Destino ERRADO para os resíduos deste experimento.' },
   ];
+  // os 4 quadros da parede também estão na lista (teclado e leitor de tela); tocar abre o texto inteiro
+  const QUADROS = dados.quadros.itens.map((q) => ({ id: q.alvo, nome: `Quadro: ${q.titulo}` }));
+  // nome do objeto na cena para cada item da lista (o que a câmera enquadra)
+  const CENA_NOME: Record<string, string> = { espatula: 'espatula', balanca: 'balanca', proveta: 'proveta', bequer: 'bequer', chapa: 'chapa', bureta: 'bureta', phmetro: 'phmetro', 'banho-gelo': 'banho-gelo', buchner: 'buchner', estufa: 'estufa', bombonas: 'residuo-orgânico halogenado', pia: 'pia' };
+  const cenaNome = (id: string) => CENA_NOME[id] ?? id;
   const paraObjeto = (a: string): string => {
     if (['display', 'tara', 'porta', 'prato'].includes(a)) return 'balanca';
     if (a.startsWith('chapa')) return 'chapa';
@@ -253,18 +265,127 @@
   };
   const objetoSel = $derived(sel ? (OBJETOS.find((o) => o.id === paraObjeto(sel!)) ?? (['res-filtrado', 'recristal', 'capela'].includes(sel) ? { id: sel, nome: sel === 'res-filtrado' ? 'Filtrado' : sel === 'recristal' ? 'Recristalização' : 'Capela', sobre: sel === 'res-filtrado' ? 'Água-mãe da filtração: nitrato de amônio, Hacac residual e base.' : sel === 'recristal' ? 'Frasco com o solvente da recristalização (solvente do artigo: [PENDENTE_FONTE]); só no modo livre.' : 'Exaustão da capela: ligue antes de abrir solvente orgânico.' } : null)) : null);
 
-  const VISAO: Record<string, string> = {
-    'frasco-sal': 'frascos', 'frasco-hacac': 'frascos', 'frasco-nh3': 'frascos', 'frasco-clf': 'frascos', 'frasco-co': 'frascos', espatula: 'balanca',
-    balanca: 'balanca', 'vidro-sal': 'balanca', proveta: 'frascos', bequer: 'bequer', chapa: 'quimica', bureta: 'bureta', phmetro: 'phmetro',
-    'banho-gelo': 'banho', buchner: 'filtracao', 'vidro-produto': 'produto', estufa: 'estufa', bombonas: 'residuos', pia: 'residuos',
-    'res-filtrado': 'residuos', recristal: 'residuos', capela: 'residuos',
-  };
-  function escolher(a: string | null) {
-    sel = a;
-    if (!cena || !a) return;
-    const id = paraObjeto(a);
-    cena.focar(VISAO[id] ?? 'geral');
+  // ---------- seleção: a câmera enquadra ESSE objeto; a janela de ações fica ao lado dele ----------
+  // quanto "respiro" em volta de cada objeto (maior = câmera mais longe); objetos altos pedem menos
+  const MARGEM: Record<string, number> = { bureta: 1.5, estufa: 1.55, balanca: 2.1, chapa: 2.6, bequer: 3.2, phmetro: 3, proveta: 1.8, pia: 2.2, 'banho-gelo': 2.6, buchner: 2.2, 'residuo-orgânico halogenado': 2.4 };
+  const margemFoco = (nome: string) => (MARGEM[nome] ?? 3) * (palco.clientWidth < 700 ? 1.5 : 1);
+  let fichaSel = 0; // descarta respostas de foco antigas se o aluno tocar em outro objeto no meio do giro
+  async function posicionarJanela(nome: string) {
+    await tick();
+    if (!cena || !janelaEl) return;
+    const nat = { w: Math.min(janelaEl.scrollWidth, palco.clientWidth - 16, 460), h: janelaEl.scrollHeight };
+    for (const f of [1, 0.75, 0.55, 0.4]) {
+      const alt = Math.max(120, Math.round(nat.h * f));
+      const p = cena.posicaoJanelaAcoes(nome, { w: nat.w, h: alt });
+      if (p && (!p.cobre || f === 0.4)) {
+        janela = { left: p.left, top: p.top, maxH: alt, maxW: nat.w };
+        return;
+      }
+    }
   }
+  async function escolher(a: string | null) {
+    if (a?.startsWith('quadro-')) {
+      aoQuadro(a);
+      return;
+    }
+    const minha = ++fichaSel;
+    sel = a;
+    janela = null;
+    if (!cena || !a) {
+      cena?.liberarTransparencias();
+      cena?.anticolisaoRotulos([]);
+      return;
+    }
+    const id = paraObjeto(a);
+    const nome = cenaNome(id);
+    cena.anticolisaoRotulos([nome]);
+    await cena.focarObjeto(nome, margemFoco(nome), palco.clientWidth < 700 ? 'cima' : 'lado');
+    if (minha !== fichaSel || b.modo === 'demonstracao') return;
+    await posicionarJanela(nome);
+  }
+  function fecharJanela() {
+    fichaSel++;
+    sel = null;
+    janela = null;
+    cena?.liberarTransparencias();
+    cena?.anticolisaoRotulos([]);
+  }
+  function visaoGeral() {
+    fecharJanela();
+    cena?.focar('geral');
+  }
+
+  // rótulos vivos só dos objetos da etapa (e do que está selecionado)
+  const ROT_ETAPA: Record<string, string[]> = {
+    calibrar: ['ph'], pesar: ['bal'], dissolver: ['prov', 'bq'], previsao: ['bq', 'ph'], hacac: ['bq', 'ph'], base: ['bur', 'bq', 'ph'], salto: ['ph', 'bur'],
+    resfriar: ['bq'], filtrar: ['bq'], lavar: ['prov'], secar: ['estu', 'prod'], rendimento: ['bal', 'prod'], ph: ['bq', 'ph'],
+  };
+  const ROT_OBJ: Record<string, string> = { balanca: 'bal', 'vidro-sal': 'bal', proveta: 'prov', bequer: 'bq', bureta: 'bur', phmetro: 'ph', 'vidro-produto': 'prod', estufa: 'estu' };
+  $effect(() => {
+    if (!cena) return;
+    if (b.modo === 'livre') return cena.mostrarRotulos(null);
+    const ids = new Set(ROT_ETAPA[b.atual.id] ?? []);
+    if (objetoSel && ROT_OBJ[objetoSel.id]) ids.add(ROT_OBJ[objetoSel.id]);
+    cena.mostrarRotulos([...ids]);
+  });
+
+  // ---------- demonstração narrada: ≥ 6 s por passo, legenda, câmera no objeto da etapa ----------
+  const f1 = (x: number) => fmt(x, 1);
+  const DEMO: Record<string, { legenda: string; cam: string }> = {
+    fichas: { cam: 'frasco-sal', legenda: 'Antes de abrir qualquer frasco, lemos as fichas de segurança: cada rótulo mostra os pictogramas de risco. Óculos, jaleco, luvas e capela são o mínimo.' },
+    calibrar: { cam: 'phmetro', legenda: 'Calibramos o pHmetro com os tampões 4,00 e 7,00. Assim o visor passa a seguir o pH real; sem isso a leitura sairia deslocada.' },
+    pesar: { cam: 'balanca', legenda: `Tara com o vidro de relógio e ≈ ${f1(SIM.massa_alvo_sal_g)} g do sal de alumínio com a espátula. A massa que de fato foi pesada é a que entra nas contas.` },
+    dissolver: { cam: 'proveta', legenda: 'Medimos 30 mL de água na proveta e vertemos no béquer. Em água o Al³⁺ está hidratado e já deixa a solução levemente ácida.' },
+    agitar: { cam: 'chapa', legenda: 'Ligamos a agitação e mergulhamos o eletrodo na solução: o pHmetro vai acompanhar a reação o tempo todo.' },
+    previsao: { cam: 'bequer', legenda: 'Antes de juntar o Hacac, uma previsão: o pH vai cair, porque cada acac⁻ que se liga ao Al libera um H⁺.' },
+    hacac: { cam: 'bequer', legenda: 'Juntamos o Hacac sob agitação. O pH cai no visor: o ligante já começa a se ligar ao Al³⁺, mas sem base o equilíbrio fica longe do complexo.' },
+    encher: { cam: 'frasco-nh3', legenda: `Enchemos a bureta com amônia ${fmt(C_NH3, 1)} mol/L. Ela é a base que vai tirar o H⁺ e entregar o acac⁻ ao alumínio, em doses controladas.` },
+    'base-rapida': { cam: 'bureta', legenda: 'No começo a amônia pode cair mais depressa: o pH sobe devagar, porque a base está neutralizando o H⁺ liberado pelo complexo que se forma.' },
+    'base-fina': { cam: 'bequer', legenda: 'Perto do salto de pH passamos a gota a gota: um jorro criaria zonas de pH alto e gel de Al(OH)₃. Paramos entre pH 7 e 8, com o complexo branco já precipitado.' },
+    salto: { cam: 'phmetro', legenda: 'Na curva anotada pelo pHmetro, o salto aparece perto de 3 mol de base por mol de Al. Comparamos o volume medido com a conta.' },
+    resfriar: { cam: 'banho-gelo', legenda: 'O béquer vai ao banho de gelo: a frio, menos complexo fica dissolvido e menos produto se perde no filtrado.' },
+    filtrar: { cam: 'buchner', legenda: 'Com o vácuo ligado, despejamos a suspensão no funil de Büchner. O sólido fica no papel de filtro; a água-mãe desce ao kitassato.' },
+    lavar: { cam: 'buchner', legenda: 'Lavamos com água gelada para tirar o nitrato de amônio, que é solúvel, sem dissolver muito do produto.' },
+    secar: { cam: 'estufa', legenda: `O sólido passa ao vidro de relógio e vai à estufa, ajustada para ≈ ${SIM.secagem_C_roteiro} °C.` },
+    'secar-pausa': { cam: 'estufa', legenda: `Ficamos abaixo de ${SIM.limite_secagem_C} °C: perto disso o complexo, que é molecular, sublima e a massa cai. Depois de seco, o produto segue para a balança.` },
+    rendimento: { cam: 'balanca', legenda: `Pesamos o produto seco e comparamos com a massa teórica do reagente limitante. No modelo didático o rendimento fica perto de ${fmt(SIM.rendimento_didatico * 100, 0)}%.` },
+    ph: { cam: 'bequer', legenda: `Na lupa do béquer, a fração de complexo cresce com o pH: no modelo simplificado ele domina a partir de pH ≈ ${f1(PH_99)}.` },
+    comparacao: { cam: 'frasco-co', legenda: 'Comparamos com o [Co(acac)₃]: mesmo ligante, outro metal. O Co(III) é d⁶ e colorido; o Al(III), d⁰, não tem transição d–d e é branco.' },
+    pureza: { cam: 'frasco-clf', legenda: 'Teste de pureza: o produto puro dissolve por inteiro em clorofórmio; resíduo insolúvel indicaria impureza.' },
+    residuos: { cam: 'bombonas', legenda: 'Cada resíduo vai à bombona certa: o filtrado na de aquosos com orgânicos, o clorofórmio na de halogenados. Nada disso vai para a pia.' },
+  };
+  let maxFeito = -1;
+  const passosDemo = $derived(
+    b.roteiroNarrado().map((g, k) => ({
+      legenda: DEMO[g.id]?.legenda ?? g.id,
+      camera: DEMO[g.id]?.cam,
+      executar() {
+        // voltar ao passo 1 recomeça o experimento; nos demais, o que já foi feito não se desfaz
+        if (k === 0 && maxFeito > 0) {
+          b.recomecar();
+          b.trocarModo('demonstracao');
+          maxFeito = -1;
+        }
+        if (k > maxFeito) {
+          maxFeito = k;
+          g.executar();
+        }
+      },
+    })),
+  );
+  function cameraDemo(nome: string) {
+    if (!cena) return;
+    sel = null;
+    janela = null;
+    cena.anticolisaoRotulos([nome]);
+    void cena.focarObjeto(nome, 1.9);
+  }
+  $effect(() => {
+    if (b.modo !== 'demonstracao') {
+      maxFeito = -1;
+      rep?.parar();
+    }
+  });
 
   // ---------- ações ----------
   async function rodar(fn: () => Promise<void>) {
@@ -401,12 +522,15 @@
   const idResiduo = $derived(sel === 'res-filtrado' ? 'filtrado' : sel === 'recristal' ? 'recristal' : 'cloroformio');
   const verLupa = () => {
     lupa = !lupa;
-    if (lupa) cena?.focar('bequer');
+    if (lupa) void cena?.focarObjeto('bequer', 2.6);
   };
   function alternarRaioX() {
     raioX = !raioX;
     cena?.setRaioX(raioX);
-    if (raioX) cena?.focar('dentro');
+    if (raioX) {
+      fecharJanela();
+      cena?.focar('dentro');
+    }
   }
 </script>
 
@@ -416,7 +540,7 @@
 
     <!-- faixa de cima: balão do tutorial + câmera -->
     <div class="topo-palco">
-      {#if !b.concluido && guiado}
+      {#if !b.concluido && guiado && !objetoSel}
         <div class="balao" aria-live="polite">
           <p><strong>{b.atual.titulo}.</strong> {DICA_3D[b.atual.id]}</p>
           <details>
@@ -428,7 +552,8 @@
         <span></span>
       {/if}
       <div class="cantos" role="group" aria-label="Câmera e aparelho">
-        <button type="button" class="mini" onclick={() => cena?.focar('geral')}>Visão geral</button>
+        <button type="button" class="mini" onclick={visaoGeral}>Visão geral</button>
+        <button type="button" class="mini" onclick={() => { fecharJanela(); cena?.focar('quadros'); }}>Quadros</button>
         <button type="button" class="mini" aria-pressed={raioX} onclick={alternarRaioX}>{raioX ? 'Fechar a estufa' : 'Por dentro'}</button>
       </div>
     </div>
@@ -438,12 +563,19 @@
     {/if}
 
     <!-- barra de ações do objeto tocado -->
-    {#if objetoSel}
+    {#if objetoSel && b.modo !== 'demonstracao'}
       {@const id = objetoSel.id}
-      <div class="acoes" role="region" aria-label={`Ações: ${objetoSel.nome}`}>
+      <div
+        class="acoes"
+        class:medindo={!janela}
+        bind:this={janelaEl}
+        style={janela ? `left:${janela.left}px; top:${janela.top}px; max-height:${janela.maxH}px; max-width:${janela.maxW}px` : ''}
+        role="region"
+        aria-label={`Ações: ${objetoSel.nome}`}
+      >
         <div class="acoes-topo">
           <strong>{objetoSel.nome}</strong>
-          <button type="button" class="fechar" aria-label="Fechar ações" onclick={() => (sel = null)}>×</button>
+          <button type="button" class="fechar" aria-label="Fechar ações" onclick={fecharJanela}>×</button>
         </div>
         <p class="legenda">{objetoSel.sobre}</p>
         {#if ficha[id] !== undefined}
@@ -463,6 +595,12 @@
             <button type="button" class="botao botao-principal" disabled={b.vHacacAdic !== null} onclick={() => b.juntarHacac()}>{b.vHacacAdic !== null ? 'Hacac junto ✓' : 'Juntar ao béquer'}</button>
           {:else if id === 'frasco-nh3'}
             <button type="button" class="botao botao-principal" disabled={b.buretaCheia} onclick={() => b.encherBureta()}>{b.buretaCheia ? 'Bureta cheia (0,00 mL) ✓' : 'Encher a bureta (25 mL)'}</button>
+          {:else if id === 'frasco-co'}
+            <div class="botoes" role="group" aria-label="Qual complexo ganha energia de estabilização">
+              <span class="legenda">Qual complexo ganha energia de estabilização do campo cristalino?</span>
+              <button type="button" class="mini" aria-pressed={b.respostaComp === 'Al'} onclick={() => b.responder('Al')}>[Al(acac)₃], d⁰</button>
+              <button type="button" class="mini" aria-pressed={b.respostaComp === 'Co'} onclick={() => b.responder('Co')}>[Co(acac)₃], d⁶</button>
+            </div>
           {:else if id === 'frasco-clf'}
             <button type="button" class="botao botao-principal" disabled={b.testePureza !== null} onclick={() => b.testarPureza()}>{b.testePureza === null ? 'Testar a pureza (≈ 50 mg do produto)' : b.testePureza ? 'Pureza: dissolveu por inteiro ✓' : 'Pureza: ficou turvo ✗'}</button>
           {:else if id === 'espatula'}
@@ -498,6 +636,17 @@
               </div>
             {/if}
             <button type="button" class="botao botao-secundario" aria-pressed={lupa} onclick={verLupa}>{lupa ? 'Fechar a lupa' : 'Lupa molecular'}</button>
+            {#if b.passosFeitos.includes('hacac')}
+              <div class="botoes" role="group" aria-label="Marcador de pH do modelo">
+                <span class="legenda">Em que pH 99% do Al é complexo?</span>
+                <button type="button" class="mini" onclick={() => (phMarca = Math.max(0, Math.round((phMarca - 0.5) * 10) / 10))}>−0,5</button>
+                <button type="button" class="mini" onclick={() => (phMarca = Math.max(0, Math.round((phMarca - 0.1) * 10) / 10))}>−0,1</button>
+                <span class="mono">pH {fmt(phMarca, 1)} → {fmt(b.fracaoEmPh(phMarca) * 100, 0)}%</span>
+                <button type="button" class="mini" onclick={() => (phMarca = Math.min(10, Math.round((phMarca + 0.1) * 10) / 10))}>+0,1</button>
+                <button type="button" class="mini" onclick={() => (phMarca = Math.min(10, Math.round((phMarca + 0.5) * 10) / 10))}>+0,5</button>
+                <button type="button" class="botao botao-principal" disabled={b.phOk} onclick={() => b.marcarPh(phMarca)}>{b.phOk ? 'pH marcado ✓' : 'Marcar este pH'}</button>
+              </div>
+            {/if}
             {#if b.vBase > 0 && !b.passosFeitos.includes('base')}
               <button type="button" class="botao botao-secundario" onclick={() => b.refazerBase()}>Refazer a adição de base</button>
             {/if}
@@ -571,10 +720,16 @@
 
   <!-- lista de objetos: o mesmo que tocar na cena (teclado e leitor de tela) -->
   <div class="lista" role="toolbar" aria-label="Objetos da bancada">
+    {#each QUADROS as q}
+      <button type="button" class="mini" onclick={() => escolher(q.id)}>{q.nome}</button>
+    {/each}
     {#each OBJETOS as o}
       <button type="button" class="mini" class:proximo={guiado && proximo !== null && paraObjeto(proximo) === o.id} aria-pressed={objetoSel?.id === o.id} onclick={() => escolher(guiado && proximo !== null && paraObjeto(proximo) === o.id ? proximo : o.id)}>{o.nome}</button>
     {/each}
   </div>
+  {#if b.modo === 'demonstracao'}
+    <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
+  {/if}
   <p class="legenda">
     Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>, várias ainda <code>[PENDENTE_FONTE]</code>).
     Arraste para girar a câmera; arraste a torneira da bureta para abri-la; arraste os resíduos até as bombonas.
@@ -589,7 +744,7 @@
   .palco {
     position: relative;
     width: 100%;
-    height: min(78vh, 720px);
+    height: min(62vh, 560px);
     min-height: calc(var(--espaco-6) * 7);
     border-radius: var(--raio-md);
     overflow: hidden;
@@ -693,9 +848,9 @@
     position: absolute;
     z-index: 3;
     left: var(--espaco-2);
-    right: var(--espaco-2);
-    bottom: var(--espaco-2);
-    max-width: 560px;
+    top: var(--espaco-2);
+    width: max-content;
+    max-width: min(460px, calc(100% - 16px));
     max-height: 62%;
     overflow: auto;
     padding: var(--espaco-2) var(--espaco-3);
@@ -704,6 +859,9 @@
     border: var(--borda-fina) solid var(--borda);
     display: grid;
     gap: var(--espaco-1);
+  }
+  .acoes.medindo {
+    visibility: hidden; /* mede o tamanho natural antes de achar o lugar ao lado do objeto */
   }
   .acoes p {
     margin: 0;
@@ -772,13 +930,10 @@
   }
   @media (max-width: 700px) {
     .palco {
-      height: 72vh;
+      height: 68vh;
     }
     .balao summary {
       min-height: var(--altura-toque);
-    }
-    .acoes {
-      max-height: 50%;
     }
   }
 </style>

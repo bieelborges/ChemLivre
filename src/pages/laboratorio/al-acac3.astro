@@ -1,8 +1,8 @@
 ---
 // al-acac3.astro — Bancada I-1 do laboratório virtual:
 // síntese do [Al(acac)3] com pHmetro e bureta, rendimento e comparação com o [Co(acac)3].
-// As "lousas" (explicações curtas) ficam aqui; a bancada interativa
-// é a ilha BancadaAlAcac (carrega ao aparecer na tela).
+// A bancada 3D vem logo depois do título; as 4 lousas moram nas paredes da cena
+// (ilha BancadaAlAcac, carrega ao aparecer na tela).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaAlAcac from '../../components/lab/bancada/BancadaAlAcac.svelte';
 import { url } from '../../lib/caminhos';
@@ -12,54 +12,26 @@ import AvisoRevisao from '../../components/AvisoRevisao.astro';
 <BaseLayout titulo="[Al(acac)₃]: síntese, pH e rendimento" descricao="Sintetize o tris(acetilacetonato)alumínio(III) gotejando amônia com um pHmetro, filtre, seque, calcule o rendimento e compare com o complexo de cobalto.">
   <div class="container pagina">
   <h1>[Al(acac)₃]: síntese, pH e rendimento</h1>
-  <p class="texto">Sintetize o tris(acetilacetonato)alumínio(III) gotejando amônia com um pHmetro, filtre, seque, calcule o rendimento e compare com o complexo de cobalto.</p>
-  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
-  <AvisoRevisao />
+  <p class="texto">Gotejar amônia com um pHmetro, filtrar, secar, calcular o rendimento e comparar com o complexo de cobalto.</p>
 
-  <div class="lousas">
-    <section class="cartao">
-      <h2>Lousa 1 · Por que precisa de base</h2>
-      <p>A acetilacetona (Hacac) é um ácido fraco que existe sobretudo na forma enol. O quelato só se forma quando ela perde o H⁺ e vira acac⁻: Al³⁺ + 3 Hacac ⇌ [Al(acac)₃] + 3 H⁺. A amônia consome esse H⁺ e empurra o equilíbrio para o complexo neutro, pouco solúvel em água (síntese descrita por Boita e Jones, <em>Inorganic Syntheses</em>, vol. 2, p. 25, a conferir).</p>
-    </section>
-    <section class="cartao">
-      <h2>Lousa 2 · Al(III) é d⁰</h2>
-      <p>O Al(III) não tem elétrons d: não existe transição d–d, nem energia de estabilização do campo cristalino, e o sólido é branco. O Co(III) d⁶ de baixo spin tem a banda d–d em ≈ 595 nm e é verde (Barnum, J. Inorg. Nucl. Chem. 1961, 21, 221, Tabela 2, p. 223). Mesmo ligante, outro metal.</p>
-    </section>
-    <section class="cartao">
-      <h2>Lousa 3 · O pHmetro</h2>
-      <p>O eletrodo combinado de vidro mede a diferença de potencial entre a membrana de vidro e a referência; a resposta é ≈ 59 mV por unidade de pH a 25 °C (Skoog, <em>Princípios de Análise Instrumental</em>, cap. 23 [PENDENTE_FONTE: página impressa]). Por isso se calibra com dois tampões, 4,00 e 7,00; sem isso o valor sai deslocado.</p>
-    </section>
-    <section class="cartao">
-      <h2>Lousa 4 · Rendimento e limitante</h2>
-      <p>O produto teórico vem do reagente limitante: cada Al pede 3 Hacac e 3 NH₃. Rendimento = massa obtida ÷ massa teórica × 100. Quantidades, tempos e temperaturas desta página são provisórios e marcados [PENDENTE_FONTE] até a conferência com o artigo primário.</p>
-    </section>
-  </div>
-
-  <section class="largura" aria-labelledby="t-bancada">
-    <h2 id="t-bancada">Bancada</h2>
+  <section class="largura" aria-label="Bancada">
     <BancadaAlAcac client:visible />
   </section>
 
+  <AvisoRevisao />
   <p class="legenda">Dados em <code>src/data/lab/al-acac3-bancada.json</code> (provisórios, <code>revisao: ia</code>). As constantes do equilíbrio (pKa do Hacac, log β₃) são escolhas didáticas da simulação, sem fonte externa; o modelo ignora a hidrólise do Al³⁺ e os complexos ML e ML₂.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
   </div>
 </BaseLayout>
 
 <style>
   .pagina {
     display: grid;
-    gap: var(--espaco-4);
-    padding-block: var(--espaco-5);
-  }
-  .lousas {
-    display: grid;
     gap: var(--espaco-3);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--espaco-6) * 4)), 1fr));
-    width: 100%;
+    padding-block: var(--espaco-4);
   }
-  .lousas h2 {
-    font-size: var(--tamanho-h3);
-    line-height: var(--linha-h3);
-    margin: 0 0 var(--espaco-2);
+  .pagina h1 {
+    margin: 0;
   }
   .largura {
     width: 100%;
