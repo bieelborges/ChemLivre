@@ -42,11 +42,11 @@
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ existem as duas conformações eclipsada e estrelada, e ja existe um texto explicando isso no fluxograma ] | **Ferroceno:** o CRC dá D₅h; o Miessler dá D₅d para o alternado, e o osmoceno é o D₅h da Tab. 4.4. Como o site conta isso? | Miessler p. 87–88; CRC p. 9-32 | `simetria.mdx` e `src/data/simetria.json` |
-| [ manter no módulo e citar Miessler, 5ª ed., cap. 4 (seção de Polaridade, p. 92-94) ] | **Polaridade × grupo de ponto:** sem fonte com página; fica fora até haver uma? (o Atkins do acervo está em `.djvu`) | — | — |
-| [ deixar explicito essa dedução e explicar ] | **Raman da água deduzido:** o livro dá as vibrações (2A₁ + B₁) e a regra do Raman, mas não escreve o Raman da H₂O | Miessler p. 102–103, 110, 626 | `simetria.mdx:426` (Entenda melhor da redução) |
-| [ deixar explicito que foi deduzido e explicar ] | Interpretações nossas: regra do eixo principal pelo S₂ₙ; "CHFClBr é quiral"; "σd divide o ângulo" | — | `simetria.mdx` (fluxograma e cenas de operações) |
-| [ buscar molécula desses grupos de pontos ] | Folhas Dₙ e S₂ₙ do fluxograma sem molécula de teste | — | fluxograma |
+| ✅ [ existem as duas conformações eclipsada e estrelada, e ja existe um texto explicando isso no fluxograma ] | **Ferroceno:** o CRC dá D₅h; o Miessler dá D₅d para o alternado, e o osmoceno é o D₅h da Tab. 4.4. Como o site conta isso? | Miessler p. 87–88; CRC p. 9-32 | `simetria.mdx` e `src/data/simetria.json` | Já explicado no fluxograma.
+| [ manter no módulo e citar Miessler, 5ª ed., cap. 4 (seção de Polaridade, p. 92-94) ] | **Polaridade × grupo de ponto:** sem fonte com página; fica fora até haver uma? (o Atkins do acervo está em `.djvu`) | — | — | **Atenção:** a seção de polaridade do Miessler está no cap. 3, seção 3.3, p. 66–67 (não achei polaridade nas p. 92–94 do cap. 4). A regra grupo de ponto ↔ dipolo segue `[PENDENTE_FONTE]`; o módulo já traz a explicação com 3.3.
+| ✅ [ deixar explicito essa dedução e explicar ] | **Raman da água deduzido:** o livro dá as vibrações (2A₁ + B₁) e a regra do Raman, mas não escreve o Raman da H₂O | Miessler p. 102–103, 110, 626 | `simetria.mdx:426` (Entenda melhor da redução) | Já escrito como dedução nossa.
+| ✅ [ deixar explicito que foi deduzido e explicar ] | Interpretações nossas: regra do eixo principal pelo S₂ₙ; "CHFClBr é quiral"; "σd divide o ângulo" | — | `simetria.mdx` (fluxograma e cenas de operações) |
+| [ buscar molécula desses grupos de pontos ] | Folhas Dₙ e S₂ₙ do fluxograma sem molécula de teste | — | fluxograma | **Pendente:** exige escolher moléculas e desenhá-las.
 
 ## Módulo 4 — TLV e TOM (`tlv-e-tom`)
 
