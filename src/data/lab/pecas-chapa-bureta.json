@@ -1,0 +1,140 @@
+{
+  "_leia": "Medidas das peças 3D compartilhadas chapa/termômetro/banho de gelo, bureta + suporte, Erlenmeyer e proveta (src/lab/cena/chapa.ts, bureta.ts, erlenmeyer.ts). Unidades no nome do campo. 'fonte' é o que a norma ou o catálogo genérico dá; o que ainda não foi conferido numa fonte publicada está como [PENDENTE_FONTE] e a peça é desenhada com PROPORÇÃO APROXIMADA (a legenda da tela deve avisar). As normas ISO são pagas: os valores de tolerância abaixo seguem as tabelas públicas de fabricantes de vidraria e precisam ser conferidos no texto da norma. Estado de revisão: 'revisao' = 'ia'.",
+  "revisao": "ia",
+  "bureta": {
+    "norma": "ISO 385 (Laboratory glassware — Burettes); classe A; calibrada para escoar (Ex) a 20 °C",
+    "fonte": "ISO 385; tolerâncias classe A conforme tabelas de fabricantes (conferir na norma) — dimensões externas e comprimentos: [PENDENTE_FONTE]",
+    "aproximado": true,
+    "variantes": {
+      "25": {
+        "volume_mL": 25,
+        "divisao_mL": 0.1,
+        "tolerancia_classe_A_mL": 0.03,
+        "diametro_interno_mm": 8.0,
+        "diametro_externo_mm": 10.5,
+        "fonte_dimensoes": "[PENDENTE_FONTE] proporção aproximada"
+      },
+      "50": {
+        "volume_mL": 50,
+        "divisao_mL": 0.1,
+        "tolerancia_classe_A_mL": 0.05,
+        "diametro_interno_mm": 11.0,
+        "diametro_externo_mm": 14.0,
+        "fonte_dimensoes": "[PENDENTE_FONTE] proporção aproximada"
+      }
+    },
+    "comum": {
+      "altura_ponta_ao_tampo_cm": 17,
+      "torneira_acima_da_ponta_cm": 7,
+      "marca_final_acima_da_torneira_cm": 6,
+      "folga_acima_do_zero_cm": 4,
+      "torneira": "chave de PTFE, giro de 90° (fechada = cabo transversal)",
+      "fonte": "[PENDENTE_FONTE] proporção aproximada"
+    },
+    "suporte": {
+      "base_cm": [
+        20,
+        1.2,
+        25
+      ],
+      "haste_diametro_cm": 1.2,
+      "fonte": "[PENDENTE_FONTE] catálogo genérico de suporte universal, sem marca; proporção aproximada"
+    }
+  },
+  "erlenmeyer": {
+    "norma": "DIN 12380 / ISO 1773 (frasco cônico, boca estreita)",
+    "fonte": "[PENDENTE_FONTE] — dimensões típicas de catálogo genérico; proporção aproximada; volumes de graduação calculados pela geometria (± alguns %)",
+    "aproximado": true,
+    "variantes": {
+      "125": {
+        "volume_mL": 125,
+        "diametro_base_mm": 67,
+        "altura_mm": 125,
+        "altura_cone_mm": 90,
+        "diametro_boca_externo_mm": 28,
+        "parede_mm": 1.6,
+        "graduacoes_mL": [
+          25,
+          50,
+          75,
+          100
+        ]
+      },
+      "250": {
+        "volume_mL": 250,
+        "diametro_base_mm": 85,
+        "altura_mm": 145,
+        "altura_cone_mm": 110,
+        "diametro_boca_externo_mm": 34,
+        "parede_mm": 1.8,
+        "graduacoes_mL": [
+          50,
+          100,
+          150,
+          200
+        ]
+      }
+    }
+  },
+  "proveta": {
+    "norma": "ISO 4788 (proveta graduada, forma alta)",
+    "fonte": "[PENDENTE_FONTE] — diâmetros e alturas aproximados de catálogo genérico",
+    "aproximado": true,
+    "variantes": {
+      "25": {
+        "volume_mL": 25,
+        "diametro_externo_mm": 21,
+        "altura_total_mm": 210,
+        "divisao_mL": 0.5,
+        "numerar_a_cada_mL": 5,
+        "parede_mm": 1.3
+      },
+      "50": {
+        "volume_mL": 50,
+        "diametro_externo_mm": 26,
+        "altura_total_mm": 240,
+        "divisao_mL": 1,
+        "numerar_a_cada_mL": 10,
+        "parede_mm": 1.5
+      },
+      "100": {
+        "volume_mL": 100,
+        "diametro_externo_mm": 32,
+        "altura_total_mm": 285,
+        "divisao_mL": 1,
+        "numerar_a_cada_mL": 10,
+        "parede_mm": 2
+      }
+    }
+  },
+  "chapa": {
+    "fonte": "[PENDENTE_FONTE] catálogo genérico de chapa aquecedora/agitadora com placa cerâmica; proporção aproximada",
+    "aproximado": true,
+    "corpo_cm": {
+      "largura": 20,
+      "profundidade": 28,
+      "altura": 9
+    },
+    "placa_diametro_cm": 18,
+    "temperatura_max_C": 300,
+    "agitacao_max_rpm": 1500
+  },
+  "termometro": {
+    "fonte": "[PENDENTE_FONTE] termômetro de líquido em vidro, haste imersa; proporção aproximada",
+    "aproximado": true,
+    "comprimento_cm": 30,
+    "diametro_cm": 0.6,
+    "faixa_C": [
+      -10,
+      110
+    ],
+    "divisao_C": 1
+  },
+  "banho_de_gelo": {
+    "fonte": "[PENDENTE_FONTE] cuba plástica/cristalizador genérico; proporção aproximada",
+    "aproximado": true,
+    "diametro_boca_cm": 24,
+    "altura_cm": 10,
+    "cubos_max": 16
+  }
+}
