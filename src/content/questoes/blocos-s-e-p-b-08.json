@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "modulo": "blocos-s-e-p-b",
+  "enunciado": "Qual é a geometria molecular do tetrafluoreto de xenônio ($\\ce{XeF4}$) prevista pelo modelo VSEPR?",
+  "alternativas": [
+    {
+      "texto": "Quadrática plana (AX₄E₂)",
+      "correta": true,
+      "porque": "Correto: 4 pares ligantes e 2 isolados dão arranjo octaédrico; os pares isolados ficam opostos e a molécula é quadrática plana."
+    },
+    {
+      "texto": "Tetraédrica (AX₄)",
+      "correta": false,
+      "porque": "Tetraédrica (AX₄) ignoraria os 2 pares isolados do Xe."
+    },
+    {
+      "texto": "Gangorra (AX₄E₁)",
+      "correta": false,
+      "porque": "Gangorra (AX₄E) é a geometria com 1 par isolado, como no SF₄, e não com 2."
+    },
+    {
+      "texto": "Bipirâmide trigonal (AX₅)",
+      "correta": false,
+      "porque": "Bipirâmide trigonal (AX₅) exigiria 5 ligações ao Xe, e o XeF₄ tem 4."
+    }
+  ],
+  "dicas": [
+    "O xenônio tem 8 elétrons de valência; 4 formam ligações com o flúor.",
+    "Sobram 4 elétrons não ligantes (2 pares isolados) em posições trans de um octaedro."
+  ],
+  "resolucao": "No XeF₄ há 4 pares ligantes e 2 pares isolados ao redor do Xe (AX₄E₂). Os 6 domínios de elétrons adotam arranjo octaédrico, e os 2 pares isolados ficam em posições opostas, resultando em geometria quadrática plana (Miessler, 5ª ed., p. 297).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 297",
+    "dados": "src/data/blocos-s-e-p-b.json (fluoretos_xenonio, XeF4)"
+  },
+  "revisao": "ia"
+}
