@@ -8,9 +8,9 @@
 - **Mudanças locais pendentes de commit:** enxugamento de `CLAUDE.md`/`DIARIO.md`, novos 3 agentes, `npm run status`, `npm run testar:curto` e marcações do Gabriel em `docs/revisoes/ROTEIRO_CONFERENCIA.md`.
 
 ## Próximo passo exato
-1. Abrir **nova sessão** no Claude Code (para ativar o novo `CLAUDE.md` e os 3 agentes) e rodar `npm run status`.
-2. Commitar as otimizações de fluxo/agentes + `ROTEIRO_CONFERENCIA.md`.
-3. Aplicar em lote as decisões já marcadas em `docs/revisoes/ROTEIRO_CONFERENCIA.md` (módulos 1–10) e rodar `npm run testar:curto` + `npm run build` + `auditar-ux`.
+1. Commits feitos em 13/12: fluxo enxuto, rascunhos Antigravity, questões 06–10 de `blocos-s-e-p-b` (1.375 testes, build ok).
+2. Aplicar o `ROTEIRO_CONFERENCIA.md` **um módulo por vez** (não em lote único): começar pelo M9 (grafia NH₃ "amina" + p. 312 em `nomenclatura.ts`/`coordenacao.json`, com testes) e M10 (Q4, citações do spin alto).
+3. Itens que dependem de você/PDF: E_B do dietilsulfeto (M5), valores OCR (M6), 🇬🇧 inglês (M1, M10), livro físico do CRC (M7).
 
 ## Aguardando conferência do Gabriel (prioritários)
 - **M11:** matriz de Tanabe–Sugano (`d²`/`d⁸`) e `ν₂/B`.
