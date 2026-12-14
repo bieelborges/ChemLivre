@@ -94,9 +94,9 @@
 
 | ✓ | O que conferir ou decidir | Livro (pág. impressa) | No site |
 |---|---|---|---|
-| [ destacar que isso foi deduzido sem corroboração das fontes consultadas ] | Li "anomalia do 2º período" é classificação nossa (o livro só dá o produto da combustão) | Miessler p. 256 | âncora (contorno do Li) |
-| [ manter as 6 cenas atuais com B < Be ] | 6 cenas em vez de 7; a Q3 virou B < Be. Trocar por uma anomalia do livro (F–F, HF fraco, Be covalente)? | — | `blocos-s-e-p-a.mdx`, Q3 |
-| [ manter equações balanceadas para os produtos majoritários com O2 puro, mas adicionar uma nota explícita quando a reação ocorrer "no ar" (devido à formação paralela de nitretos com N2, como no caso do Li e Mg) ] | Generalização das equações, óxidos balanceados pelo bibliógrafo, combustão "no ar" | Miessler p. 255–256, 260 | `src/data/blocos-s-e-p-a*.json` |
+| ✅ [ destacar que isso foi deduzido sem corroboração das fontes consultadas ] | Li "anomalia do 2º período" é classificação nossa (o livro só dá o produto da combustão) | Miessler p. 256 | âncora (contorno do Li) |
+| ✅ [ manter as 6 cenas atuais com B < Be ] | 6 cenas em vez de 7; a Q3 virou B < Be. Trocar por uma anomalia do livro (F–F, HF fraco, Be covalente)? | — | `blocos-s-e-p-a.mdx`, Q3 |
+| ✅ [ manter equações balanceadas para os produtos majoritários com O2 puro, mas adicionar uma nota explícita quando a reação ocorrer "no ar" (devido à formação paralela de nitretos com N2, como no caso do Li e Mg) ] | Generalização das equações, óxidos balanceados pelo bibliógrafo, combustão "no ar" | Miessler p. 255–256, 260 | `src/data/blocos-s-e-p-a*.json` |
 | [ destacar as exceções ] | Q2: "reagir com facilidade = ionizar com facilidade" vale só no grupo 2 (o Li contradiz no grupo 1) | Miessler p. 260, Tab. 8.3 | `src/content/questoes/blocos-s-e-p-a-02.json` |
 
 ## Módulo 9 — Coordenação e isomeria (`coordenacao-e-isomeria`) · relatório: `docs/revisoes/coordenacao-e-isomeria-visual.md`
