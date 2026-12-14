@@ -60,7 +60,29 @@
     "incerteza_bureta_mL": 0.02,
     "volume_gota_mL": 0.05,
     "tolerancia_formula": 0.03,
-    "fonte": "escolhas do site para a simulação (declaradas aqui, sem fonte externa)",
+    "tau_chapa_min": 5,
+    "tau_gelo_min": 6,
+    "T_gelo_C": 2,
+    "T_ambiente_C": 22,
+    "T_resfriado_max_C": 10,
+    "T_agitacao_min_C": 45,
+    "T_fervura_C": 96,
+    "rampa_estufa_C_min": 8,
+    "rampa_mufla_C_min": 30,
+    "tau_forno_desligado_min": 40,
+    "tau_dessecador_min": 12,
+    "tau_bancada_min": 30,
+    "T_quente_C": 50,
+    "T_min_estufa_C": 140,
+    "T_min_mufla_C": 600,
+    "ciclo_forno_min": 120,
+    "tempo_dessecador_secagem_min": 60,
+    "tolerancia_reagente_g": 0.05,
+    "excesso_base_mL": 1.0,
+    "perda_fervura": 0.08,
+    "perda_transferencia": 0.05,
+    "vies_pesagem_quente_g": 0.003,
+    "fonte": "escolhas do site para a simulação (declaradas aqui, sem fonte externa): constantes de tempo, rampas e tolerâncias servem só para a bancada reagir de forma plausível",
     "revisao": "ia"
   },
   "molecula": {
@@ -93,14 +115,39 @@
   "reagentes_seguranca": {
     "_leia": "Links oficiais do PubChem por nome. Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CIDs não conferidos (sem rede): [PENDENTE_FONTE].",
     "lista": [
-      { "nome": "sulfato de cobre(II) penta-hidratado", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%20sulfate%20pentahydrate#section=GHS-Classification" },
-      { "nome": "ácido cítrico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/citric%20acid#section=GHS-Classification" },
-      { "nome": "hidróxido de sódio", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20hydroxide#section=GHS-Classification" },
-      { "nome": "etanol", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ethanol#section=GHS-Classification" },
-      { "nome": "éter etílico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
-      { "nome": "fenolftaleína", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/phenolphthalein#section=GHS-Classification" },
-      { "nome": "óxido de cobre(II)", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
+      { "id": "cobre", "nome": "sulfato de cobre(II) penta-hidratado", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%20sulfate%20pentahydrate#section=GHS-Classification" },
+      { "id": "citrico", "nome": "ácido cítrico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/citric%20acid#section=GHS-Classification" },
+      { "id": "naoh", "nome": "hidróxido de sódio", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20hydroxide#section=GHS-Classification" },
+      { "id": "etanol", "nome": "etanol", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ethanol#section=GHS-Classification" },
+      { "id": "eter", "nome": "éter etílico", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
+      { "id": "fenolft", "nome": "fenolftaleína", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/phenolphthalein#section=GHS-Classification" },
+      { "id": "cuo", "nome": "óxido de cobre(II)", "cid": "[PENDENTE_FONTE]", "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
     ],
+    "revisao": "ia"
+  },
+  "cena3d": {
+    "_leia": "Dados da cena 3D. As medidas das peças compartilhadas (balança, estufa, mufla, Büchner, dessecador, cadinho, pesa-filtro, chapa, erlenmeyer, gelo) vêm de pecas-*.json e são todas proporção aproximada ([PENDENTE_FONTE]). Os pictogramas dos rótulos são só ilustração: a classificação oficial é a do link do PubChem e da FISPQ do fornecedor.",
+    "tampo": { "largura_cm": 330, "centroX_cm": 10, "fonte": "escolha de layout do site (cabe todas as peças em escala)", "revisao": "ia" },
+    "bequer_50mL": { "diametro_mm": 42, "altura_max_mm": 62, "parede_min_mm": 0.8, "fonte": "ISO 3819, forma baixa de 50 mL (mesmas medidas da bancada 1)", "revisao": "ia" },
+    "pia": { "largura_cm": 22, "profundidade_cm": 20, "altura_cm": 8, "fonte": "[PENDENTE_FONTE] cuba genérica de inox, proporção aproximada", "revisao": "ia" },
+    "frascos": [
+      { "id": "cobre", "nome": "Sulfato de cobre(II) penta-hidratado", "formula": "CuSO4·5H2O", "forma": "sólido", "cor": "#2e6fd6", "pictogramas": ["GHS07", "GHS09"], "palavra": "Atenção" },
+      { "id": "citrico", "nome": "Ácido cítrico", "formula": "C6H8O7", "forma": "sólido", "cor": "#fbfbf8", "pictogramas": ["GHS07"], "palavra": "Atenção" },
+      { "id": "naoh", "nome": "Hidróxido de sódio 2 mol/L", "formula": "NaOH", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS05"], "palavra": "Perigo" },
+      { "id": "fenolft", "nome": "Fenolftaleína", "formula": "C20H14O4", "forma": "conta-gotas", "cor": "#eef2f6", "pictogramas": ["GHS08"], "palavra": "Perigo" },
+      { "id": "eter", "nome": "Éter etílico", "formula": "C4H10O", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo" }
+    ],
+    "pictogramas_fonte": "[PENDENTE_FONTE] pictogramas típicos desenhados de memória para ilustrar; conferir cada um no PubChem antes de publicar",
+    "cores": {
+      "cobre_aquoso": "#3da5e6",
+      "citrato_incolor": "#f2f6fa",
+      "rosa_fenolftaleina": "#e34f9c",
+      "mistura": "#2fb4c9",
+      "solido_citrato": "#4fbfae",
+      "cuo": "#15110f",
+      "nota": "cores de ilustração (aquo-íon azul; azul-esverdeado do carboxilato; CuO preto), não medidas espectrais",
+      "revisao": "ia"
+    },
     "revisao": "ia"
   },
   "equipamento": {

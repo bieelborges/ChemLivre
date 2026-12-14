@@ -1,6 +1,6 @@
 // Roda a demonstração do motor da bancada I-3 (carboxilatos de cobre) do início ao fim.
 import { describe, expect, it } from 'vitest';
-import { BancadaCobre, ETAPAS, SIM, TEORICO_VERDADEIRO, V_NAOH_mL } from './cobre.svelte';
+import { BancadaCobre, ETAPAS, M_ACIDO_g, SIM, TEORICO_VERDADEIRO, V_NAOH_mL } from './cobre.svelte';
 import { fracaoCuPrevista } from '../modelos/cobre-carboxilato';
 
 describe('Motor da bancada de carboxilatos de cobre', () => {
@@ -58,5 +58,109 @@ describe('Motor da bancada de carboxilatos de cobre', () => {
     const b = new BancadaCobre(1);
     b.pedirAjuda(); b.pedirAjuda(); b.pedirAjuda();
     expect(b.estrelas).toBe(1);
+  });
+
+  // ---------- erros de bancada da cena 3D ----------
+  const acidoNoErlen = (b: BancadaCobre) => {
+    b.abrirBalanca(true); b.pegarReagente('citrico'); b.ajustarMassa(M_ACIDO_g); b.abrirBalanca(false); b.transferir('citrato');
+  };
+  it('porta aberta: a massa não é transferida (leitura instável)', () => {
+    const b = new BancadaCobre(1);
+    b.abrirBalanca(true); b.pegarReagente('citrico'); b.ajustarMassa(M_ACIDO_g);
+    expect(b.leituraBalanca.estavel).toBe(false);
+    b.transferir('citrato');
+    expect(b.acidoNoErlen).toBe(false);
+    expect(b.mensagem?.tipo).toBe('erro');
+  });
+  it('massa fora da tolerância é recusada; reagente trocado contamina', () => {
+    const b = new BancadaCobre(1);
+    b.abrirBalanca(true); b.pegarReagente('citrico'); b.ajustarMassa(3.4); b.abrirBalanca(false);
+    b.transferir('citrato');
+    expect(b.acidoNoErlen).toBe(false);
+    b.abrirBalanca(true); b.pegarReagente('cobre');
+    expect(b.erros).toContain('contaminacao');
+  });
+  it('passar do ponto final da base marca excesso e exige refazer', () => {
+    const b = new BancadaCobre(1);
+    acidoNoErlen(b);
+    b.pingarIndicador();
+    b.adicionarNaOH(V_NAOH_mL + 2.5);
+    expect(b.excessoBase).toBe(true);
+    expect(b.erros).toContain('excesso-base');
+    expect(b.passosFeitos).toEqual([]);
+    b.refazerCitrato();
+    expect(b.excessoBase).toBe(false);
+    expect(b.acidoNoErlen).toBe(false);
+  });
+  it('éter com a chapa ligada é recusado', () => {
+    const b = new BancadaCobre(1);
+    b.passosFeitos = ['titular', 'dissolver', 'misturar', 'resfriar', 'filtrar'];
+    b.funil.vacuo = true; b.funil.despejado = true; b.enxaguou = true;
+    b.lavar('etanol');
+    b.ajustarChapa({ ligada: true });
+    b.lavar('eter');
+    expect(b.erros).toContain('eter-chama');
+    expect(b.funil.lavagens).toEqual(['etanol']);
+  });
+  it('filtrar sem esfriar é recusado; sem agitação o tempo não conta; ferver perde produto', () => {
+    const b = new BancadaCobre(1);
+    b.passosFeitos = ['titular', 'dissolver'];
+    b.reacao.misturado = true; b.cobreNoErlen = true;
+    b.ligarVacuo(true); b.despejarNoFunil();
+    expect(b.erros).toContain('filtrou-quente');
+    b.ajustarChapa({ ligada: true, setpoint: 60, rpm: 0 });
+    b.esperar(30);
+    expect(b.minAquecido).toBe(0);
+    expect(b.erros).toContain('sem-agitacao');
+    b.ajustarChapa({ setpoint: 200, rpm: 400 });
+    b.esperar(60);
+    expect(b.fervido).toBe(true);
+    expect(b.perda).toBeGreaterThan(0);
+  });
+  it('pesar o item quente é recusado e tirar do forno sem pinça queima', () => {
+    const b = new BancadaCobre(1);
+    b.massaProduto = 3; b.pesagens = [0.8]; b.m0Agua = 0.8;
+    b.item = { tipo: 'agua', local: 'estufa', T: 150, aquecidos: 1, fim: false };
+    b.portaForno('estufa', true);
+    b.levarItem('balanca');
+    expect(b.erros).toContain('queimadura');
+    b.usarPinca(true);
+    b.abrirBalanca(true); b.levarItem('balanca'); b.abrirBalanca(false);
+    b.pesarItem();
+    expect(b.erros).toContain('pesou-quente');
+    expect(b.pesagens).toHaveLength(1);
+    b.esperar(60 * 6); // a bancada esfria devagar; o dessecador, mais rápido
+    expect(b.item!.T).toBeLessThan(SIM.T_quente_C + 5);
+  });
+  it('cadinho de CuO só vai à mufla; vidro não vai à mufla', () => {
+    const b = new BancadaCobre(1);
+    b.item = { tipo: 'agua', local: 'balanca', T: 22, aquecidos: 0, fim: false };
+    b.portaForno('mufla', true); b.usarPinca(true); b.balanca.porta = true;
+    b.levarItem('mufla');
+    expect(b.erros).toContain('vidro-na-mufla');
+    expect(b.item!.local).toBe('balanca');
+  });
+  it('resíduo de cobre na pia marca o erro; bombona certa fecha a etapa', () => {
+    const b = new BancadaCobre(1);
+    b.funil.despejado = true; b.fichasLidas = true;
+    b.descartar('filtrado', 'pia');
+    expect(b.erros).toContain('cobre-na-pia');
+    expect(b.residuos.filtrado).toBe('pia');
+    b.descartar('filtrado', 'metais');
+    expect(b.residuos.filtrado).toBe('metais'); // sem precipitar: ainda não serve
+    b.precipitarFiltrado();
+    b.descartar('filtrado', 'metais');
+    expect(b.residuos.filtrado).toBe('precipitar');
+  });
+  it('recomeçar zera o estado dos objetos', () => {
+    const b = new BancadaCobre(1);
+    acidoNoErlen(b);
+    b.ajustarChapa({ ligada: true });
+    b.esperar(20);
+    b.recomecar();
+    expect(b.acidoNoErlen).toBe(false);
+    expect(b.chapa.ligada).toBe(false);
+    expect(b.tempoMin).toBe(0);
+    expect(b.reacao.onde).toBe('chapa');
   });
 });
