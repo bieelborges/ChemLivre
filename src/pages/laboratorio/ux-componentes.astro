@@ -1,0 +1,11 @@
+---
+// Página PROVISÓRIA de conferência dos componentes de UX do laboratório (Fase C0). Será removida depois da aprovação.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DemoUxComponentes from '../../components/lab/bancada/DemoUxComponentes.svelte';
+---
+<BaseLayout titulo="Componentes de UX do laboratório (conferência)" descricao="Conferência dos componentes compartilhados das bancadas.">
+  <div class="container" style="padding-block: var(--espaco-5)">
+    <h1>Componentes de UX (conferência)</h1>
+    <DemoUxComponentes client:only="svelte" />
+  </div>
+</BaseLayout>

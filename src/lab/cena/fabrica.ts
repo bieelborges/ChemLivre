@@ -9,6 +9,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRenderer.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { caixaArred, easeIO, fosco, texAzulejos, texPiso } from './base';
+import { candidatasDeOrbita, distanciaParaEnquadrar, escolherLadoJanela, prioridadeRotulo, resolverAnticolisao, type PosicaoJanela, type Ret } from './ux3d';
 
 /** Uma peça 3D autônoma (aparelho ou vidraria) que a fábrica sabe colocar na bancada. */
 export interface Peca {
@@ -299,6 +300,159 @@ export function criarFabricaDeCena(container: HTMLElement, opcoes: OpcoesFabrica
     }
   });
 
+  // ---------------- foco com teste de oclusão ----------------
+  const naoRelacionado = (o: THREE.Object3D, raiz: THREE.Object3D) => {
+    for (let x: THREE.Object3D | null = o; x; x = x.parent) if (x === raiz) return false;
+    for (let x: THREE.Object3D | null = raiz; x; x = x.parent) if (x === o) return false;
+    return true;
+  };
+  /** nomes dos pickáveis que ficam entre `de` e algum ponto-amostra do objeto */
+  function bloqueadores(de: THREE.Vector3, alvoObj: THREE.Object3D): Set<string> {
+    const box = new THREE.Box3().setFromObject(alvoObj);
+    const c = box.getCenter(new THREE.Vector3());
+    const s = box.getSize(new THREE.Vector3());
+    const amostras = [c, c.clone().add(new THREE.Vector3(0, s.y * 0.35, 0)), c.clone().add(new THREE.Vector3(s.x * 0.3, 0, 0)), c.clone().add(new THREE.Vector3(-s.x * 0.3, 0, 0))];
+    const out = new Set<string>();
+    const rc = new THREE.Raycaster();
+    const outros = pickaveis.filter((p) => p.visible && naoRelacionado(p, alvoObj));
+    for (const a of amostras) {
+      const dir = a.clone().sub(de);
+      const d = dir.length();
+      rc.set(de, dir.normalize());
+      for (const h of rc.intersectObjects(outros, true)) {
+        if (h.distance >= d - 0.3) break;
+        let o: THREE.Object3D | null = h.object;
+        while (o && !o.userData.alvo) o = o.parent;
+        if (o?.userData.alvo) out.add(o.userData.alvo as string);
+      }
+    }
+    return out;
+  }
+  const transparentes = new Map<string, { mesh: THREE.Mesh; mat: THREE.Material | THREE.Material[] }[]>();
+  /** deixa a peça `nome` translúcida (ou a restaura); usa cópias dos materiais */
+  function setTransparente(nome: string, ligado: boolean) {
+    const o = objetos[nome];
+    if (!o) return;
+    if (!ligado) {
+      for (const r of transparentes.get(nome) ?? []) {
+        (Array.isArray(r.mesh.material) ? r.mesh.material : [r.mesh.material]).forEach((m) => m.dispose());
+        r.mesh.material = r.mat;
+      }
+      transparentes.delete(nome);
+      return;
+    }
+    if (transparentes.has(nome)) return;
+    const guardados: { mesh: THREE.Mesh; mat: THREE.Material | THREE.Material[] }[] = [];
+    o.traverse((m) => {
+      const mesh = m as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      guardados.push({ mesh, mat: mesh.material });
+      const fant = (x: THREE.Material) => {
+        const c = x.clone();
+        c.transparent = true;
+        c.opacity = Math.min(x.opacity, 0.16);
+        c.depthWrite = false;
+        return c;
+      };
+      mesh.material = Array.isArray(mesh.material) ? mesh.material.map(fant) : fant(mesh.material);
+    });
+    transparentes.set(nome, guardados);
+  }
+  const liberarTransparencias = () => [...transparentes.keys()].forEach((n) => setTransparente(n, false));
+
+  /**
+   * Enquadra o objeto `nome` (e só ele) mantendo a direção atual da câmera; se houver peça na frente,
+   * sobe/gira em passos (até ~60°) até a visada ficar livre; se não houver posição livre, deixa a
+   * peça da frente translúcida enquanto o foco durar.
+   */
+  function focarObjeto(nome: string, { margem = 1.25, dur = 0.9 }: { margem?: number; dur?: number } = {}) {
+    const o = objetos[nome];
+    if (!o) return Promise.resolve();
+    liberarTransparencias();
+    const box = new THREE.Box3().setFromObject(o);
+    const c = box.getCenter(new THREE.Vector3());
+    const raio = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 1.5);
+    const dist = Math.max(distanciaParaEnquadrar(raio, camera.fov, camera.aspect, margem), controls.minDistance + 1);
+    const dir = camera.position.clone().sub(controls.target);
+    if (dir.lengthSq() < 1e-6) dir.set(0, 0.5, 1);
+    dir.setLength(dist);
+    if (dir.y / dist < Math.sin(0.35)) dir.y = Math.sin(0.35) * dist; // nunca rasante
+    const base = c.clone().add(dir);
+    let escolhida: THREE.Vector3 | null = null;
+    let melhor: { pos: THREE.Vector3; bloq: Set<string> } | null = null;
+    for (const cand of candidatasDeOrbita(base, c, 60, 10)) {
+      const b = bloqueadores(cand, o);
+      if (b.size === 0) {
+        escolhida = cand;
+        break;
+      }
+      if (!melhor || b.size < melhor.bloq.size) melhor = { pos: cand, bloq: b };
+    }
+    if (!escolhida && melhor) {
+      escolhida = melhor.pos;
+      melhor.bloq.forEach((n) => setTransparente(n, true));
+    }
+    return irPara({ pos: escolhida ?? base, alvo: c }, dur);
+  }
+
+  // ---------------- retângulo de tela e janela de ações ----------------
+  function retanguloDeTela(o: THREE.Object3D): Ret {
+    const box = new THREE.Box3().setFromObject(o);
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const v = new THREE.Vector3();
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      v.set(x, y, z).project(camera);
+      const sx = ((v.x + 1) / 2) * w;
+      const sy = ((1 - v.y) / 2) * h;
+      x0 = Math.min(x0, sx); x1 = Math.max(x1, sx); y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+    }
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+  /** onde pôr a janela de ações (px, relativo ao palco) sem cobrir o objeto `alvo`; chamar depois do foco terminar. */
+  function posicaoJanelaAcoes(alvo: string, janela: { w: number; h: number } = { w: 320, h: 200 }): (PosicaoJanela & { objeto: Ret }) | null {
+    const o = objetos[alvo];
+    if (!o) return null;
+    const objeto = retanguloDeTela(o);
+    return { ...escolherLadoJanela(objeto, { w: container.clientWidth, h: container.clientHeight }, janela), objeto };
+  }
+
+  // ---------------- anticolisão de rótulos vivos ----------------
+  let ativosRotulos: string[] = [];
+  let anticolLigada = false;
+  let acumRotulos = 0;
+  /** liga a anticolisão (reavaliada a cada ~200 ms): o rótulo do objeto ativo/mais próximo vence; o outro é recolhido. */
+  function anticolisaoRotulos(ativos: string[]) {
+    ativosRotulos = ativos;
+    anticolLigada = true;
+    executarAnticolisao();
+  }
+  function executarAnticolisao() {
+    const base = container.getBoundingClientRect();
+    const itens: { id: string; ret: Ret; prioridade: number; el: HTMLElement }[] = [];
+    const ativosObj = ativosRotulos.map((n) => objetos[n]).filter(Boolean);
+    const v = new THREE.Vector3();
+    let i = 0;
+    scene.traverse((o) => {
+      const el = (o as CSS2DObject).element as HTMLElement | undefined;
+      if (!(o instanceof CSS2DObject) || !el) return;
+      el.style.visibility = ''; // zera e recalcula
+      let vis = true;
+      let ativo = false;
+      for (let p: THREE.Object3D | null = o; p; p = p.parent) {
+        if (!p.visible) vis = false;
+        if (ativosObj.includes(p)) ativo = true;
+      }
+      if (!vis || el.style.display === 'none') return;
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return;
+      const d = o.getWorldPosition(v).distanceTo(camera.position);
+      itens.push({ id: String(i++), el, ret: { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }, prioridade: prioridadeRotulo(ativo, d) });
+    });
+    for (const id of resolverAnticolisao(itens)) itens.find((x) => x.id === id)!.el.style.visibility = 'hidden';
+  }
+
   // ---------------- tamanho, laço de desenho e pausa fora da tela ----------------
   function redimensionar() {
     const w = container.clientWidth;
@@ -334,6 +488,11 @@ export function criarFabricaDeCena(container: HTMLElement, opcoes: OpcoesFabrica
       const r = mk.raio * (1 + 0.12 * Math.sin(tempo * 4));
       anel.scale.set(r, 1, r);
       (anel.material as THREE.MeshBasicMaterial).opacity = 0.45 + 0.3 * Math.sin(tempo * 4);
+    }
+    acumRotulos += dt;
+    if (acumRotulos >= 0.2) {
+      acumRotulos = 0;
+      if (anticolLigada) executarAnticolisao();
     }
     controls.update();
     renderer.render(scene, camera);
@@ -392,6 +551,12 @@ export function criarFabricaDeCena(container: HTMLElement, opcoes: OpcoesFabrica
     iniciarCamera,
     irPara,
     focar,
+    focarObjeto,
+    setTransparente,
+    liberarTransparencias,
+    posicaoJanelaAcoes,
+    retanguloDeTela,
+    anticolisaoRotulos,
     tween: tweens.tween,
     destruir,
   };
