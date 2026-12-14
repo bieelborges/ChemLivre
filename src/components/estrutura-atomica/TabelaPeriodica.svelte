@@ -50,11 +50,11 @@
   import { selecaoAtomica } from '../../lib/estrutura-atomica-selecao.svelte';
 
   type Modo = 'tamanho' | 'cor' | 'valor';
-  const TODOS_OS_MODOS: Modo[] = ['tamanho', 'cor', 'valor'];
+  const TODOS_OS_MODOS: Modo[] = ['cor', 'valor', 'tamanho']; // cor e valor são os principais; tamanho é secundário
   interface Props {
     /** propriedade mostrada ao abrir */
     propriedade?: Propriedade;
-    /** como mostrar ao abrir: um modo ou vários juntos (padrão: tamanho e cor para o raio, cor para as outras) */
+    /** como mostrar ao abrir: um modo ou vários juntos (padrão: cor) */
     modo?: Modo | Modo[];
     /** raio mostrado ao abrir: covalente (Cordero 2008) ou de van der Waals */
     raio?: TipoDeRaio;
@@ -71,7 +71,7 @@
   // Ids únicos (pode haver mais de uma tabela na página).
   const uid = $props.id();
 
-  const modosPadrao = (p: Propriedade): Modo[] => (p === 'raio' ? ['tamanho', 'cor'] : ['cor']);
+  const modosPadrao = (p: Propriedade): Modo[] => ['cor'];
   let prop = $state<Propriedade>(propriedade);
   // Os modos ligados: uma lista, porque podem estar vários juntos.
   let modosLigados = $state<Modo[]>(modo === undefined ? modosPadrao(propriedade) : Array.isArray(modo) ? modo : [modo]);
@@ -222,26 +222,14 @@
       </div>
       <span class="legenda dica-modos">Ligue quantos quiser ao mesmo tempo.</span>
     </div>
-    {#if prop === 'raio'}
-      <div class="linha-controle teste" role="group" aria-label="Teste: escolher a versão do raio">
-        <span class="rotulo">Teste: escolher a versão</span>
-        <div class="pilulas">
-          <button type="button" class="pilula" aria-pressed={tipoRaio === 'covalente'} onclick={() => (tipoRaio = 'covalente')}>Covalente (Cordero, 2008)</button>
-          <button type="button" class="pilula" aria-pressed={tipoRaio === 'vdw'} onclick={() => (tipoRaio = 'vdw')}>van der Waals (Bondi; Mantina)</button>
-        </div>
-      </div>
-    {/if}
   </div>
 
   <!-- avisos da propriedade (convenções declaradas na tela) -->
   <details class="aviso-prop">
-    <summary>Sobre esta propriedade (definição, fonte e convenção)</summary>
+    <summary>Sobre esta propriedade</summary>
     <p class="legenda">
     {#if prop === 'raio'}
-      "Raio atômico" tem várias definições. O <strong>covalente</strong> é metade da distância entre dois átomos iguais ligados;
-      o de <strong>van der Waals</strong> é o raio de contato entre átomos que não se ligam, e por isso é maior. O Miessler
-      (Tab. 2.8, p. 39) traz ainda outros números, os raios covalentes "apolares" de Sanderson.
-      {#if tipoRaio === 'vdw'}Há raio de van der Waals para {ELEMENTOS.length - semDado} dos {ELEMENTOS.length} elementos; a maioria dos metais de transição fica sem dado.{/if}
+      Raio covalente (Cordero, 2008): metade da distância entre dois átomos iguais ligados.
     {:else if prop === 'eletronegatividade'}
       Escala de <strong>Pauling</strong>, com os valores do CRC Handbook (84ª ed., p. 9-74). O Miessler (Tab. 3.5, p. 58) usa
       outra escala, a de Allen, em unidades de Pauling: os números não são os mesmos.
@@ -249,8 +237,7 @@
       Afinidade positiva = o ânion é estável (o átomo libera energia ao ganhar o elétron). Quando o ânion não é estável, a fonte
       não dá número: a casa fica tracejada, e não "zero".
     {:else if prop === 'zef'}
-      Calculada aqui pelas regras de Slater, para o elétron mais externo (maior n). É uma aproximação: compare com
-      Clementi–Raimondi na Calculadora de Slater.
+      Regras de Slater, para o elétron mais externo (aproximação).
     {:else}
       Energia para tirar o primeiro elétron do átomo neutro, em fase gasosa (CRC Handbook, 84ª ed., p. 10-178 e 10-179).
     {/if}
@@ -296,6 +283,7 @@
             <span
               class="card"
               class:com-cor={ligado('cor') && l.valor !== null}
+              class:redondo={ligado('tamanho')}
               style={`${ligado('tamanho') && t !== null ? `--d: ${t};` : ''}${ligado('cor') && l.valor !== null ? ` background: ${c.fundo}; color: ${t !== null && ligado('tamanho') && t < 0.55 ? 'var(--texto)' : c.texto};` : ''}`}
               aria-hidden="true"
             >
@@ -351,7 +339,7 @@
           <span class="mono">{el.massa_atomica === null ? 'sem dado' : `${virgula(el.massa_atomica)} u`}</span>
           {#if el.massa_nota}<span class="legenda"> ({el.massa_nota})</span>{/if}
         </dd></div>
-        {#each [['Raio covalente', linhaDaFicha(el, 'raio', 'covalente')], ['Raio de van der Waals', linhaDaFicha(el, 'raio', 'vdw')], ['1ª energia de ionização', linhaDaFicha(el, 'ei')], ['Afinidade eletrônica', linhaDaFicha(el, 'afinidade')], ['Eletronegatividade (Pauling)', linhaDaFicha(el, 'eletronegatividade')]] as [nome, linha]}
+        {#each [['Raio covalente', linhaDaFicha(el, 'raio', 'covalente')], ['1ª energia de ionização', linhaDaFicha(el, 'ei')], ['Afinidade eletrônica', linhaDaFicha(el, 'afinidade')], ['Eletronegatividade (Pauling)', linhaDaFicha(el, 'eletronegatividade')]] as [nome, linha]}
           {@const ln = linha as ReturnType<typeof linhaDaFicha>}
           <div><dt>{nome}</dt>
           <dd>
@@ -536,6 +524,9 @@
     background: var(--superficie);
     color: var(--texto);
     transition: width 0.2s ease; /* o cartão cresce e encolhe ao trocar de propósito */
+  }
+  .card.redondo {
+    border-radius: 50%; /* átomo esférico */
   }
   /* sem cor ligada, mas com tamanho: o cartão leva a cor suave da área, para o tamanho aparecer */
   .elemento:hover .card {

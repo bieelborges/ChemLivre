@@ -3,14 +3,14 @@
 > Atualizado em: 13/12/2026 · Leia este arquivo no início de cada sessão nova e atualize (≤ 30 linhas) ao terminar.
 
 ## Estado atual
-- **Trilha de Inorgânica:** todos os **16 módulos** (8a/8b, 14a/14b; 30 páginas; 1.370 testes) construídos em `estado: em-breve`, sem `push` ainda.
+- **Trilha de Inorgânica:** todos os **16 módulos** (8a/8b, 14a/14b; 30 páginas; 1.375 testes) construídos em `estado: em-breve`, sem `push` ainda.
 - **Agentes Claude Code (3):** `construtor-de-modulo`, `bancada-laboratorio` e `equipamentos-instrumentacao` (todos em `sonnet`).
 - **Trilhas 2 e 3 + Mapa Geral preparados em `docs/` (sem alterar `src/`):** `docs/MAPA_TRILHAS.md` (7 trilhas sem nº fixo de módulos), `docs/PLANO_ANALITICA.md` (**Química Analítica** com 9 módulos + **Análise Instrumental** com 12 módulos, separadas; +5 bancadas e +5 equipamentos), `docs/FONTES_ANALITICA.md` e 5 contratos iniciais (`docs/contratos/analitica-*.md`). Acervo `referencias-texto/`: 1.003 arquivos (24 livros N3).
 
 ## Próximo passo exato
-1. Commits feitos em 13/12: fluxo enxuto, rascunhos Antigravity, questões 06–10 de `blocos-s-e-p-b` (1.375 testes, build ok).
-2. Aplicar o `ROTEIRO_CONFERENCIA.md` **um módulo por vez** (não em lote único): começar pelo M9 (grafia NH₃ "amina" + p. 312 em `nomenclatura.ts`/`coordenacao.json`, com testes) e M10 (Q4, citações do spin alto).
-3. Itens que dependem de você/PDF: E_B do dietilsulfeto (M5), valores OCR (M6), 🇬🇧 inglês (M1, M10), livro físico do CRC (M7).
+1. Roteiro aplicado em 14/12 nos módulos 1, 3–10 (commits por módulo). Ver ✅ em `docs/revisoes/ROTEIRO_CONFERENCIA.md`.
+2. **Ainda abertos:** (a) pz da cena 2D `SobreposicaoOA.svelte` seguir o livro (M4); (b) 5 leituras CO/HF p. 135–136 e páginas He₂⁺/NO/3c-4e (M4); (c) moléculas para folhas Dₙ/S₂ₙ (M3); (d) átomo com anel pontilhado (M1); (e) decisões gerais: `<select>`→arrastar, legenda em degradê contínuo, achados moderados da auditoria; (f) conferir imagens do PDF (M6) e o 🇬🇧.
+3. Rodar `npm run build` e conferir no navegador a tabela do M1 e a cena de células do M6.
 
 ## Aguardando conferência do Gabriel (prioritários)
 - **M11:** matriz de Tanabe–Sugano (`d²`/`d⁸`) e `ν₂/B`.
