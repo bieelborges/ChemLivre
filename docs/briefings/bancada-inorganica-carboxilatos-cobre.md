@@ -1,5 +1,8 @@
 # Briefing de bancada I-3: Carboxilatos de cobre(II) (síntese e gravimetria como CuO)
 
+> **REVISADO em 14/12/2026 — vale o `CONTRATO_BANCADA_3D.md`.** A 1ª entrega (só etapas com botões e sliders) foi rejeitada. A bancada deve ser uma **cena 3D tocável**, como a do [Co(acac)₃]. As seções "Cena 3D" abaixo substituem a descrição de tela anterior; modelos e dados químicos continuam.
+
+
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/carboxilatos-cobre` · **Estado:** briefing (sem código)
 
 ## Objetivo didático
@@ -38,3 +41,11 @@ Mostrar que o **mesmo metal** (Cu²⁺) dá compostos diferentes conforme o liga
 
 ## Perguntas ao Gabriel
 - (respondidas acima)
+
+
+## Cena 3D (contrato revisado)
+**Objetos tocáveis (em escala):** balança · frascos de CuSO₄·5H₂O (ou Cu²⁺ do artigo), ácido cítrico, NaOH/NaHCO₃ · béquer + chapa aquecedora · funil de Büchner + kitassato · estufa · cadinho de porcelana · **mufla** (calcinação até CuO) · dessecador · 3 bombonas de resíduo (cobre!).
+**Ações por objeto:** pesar; misturar e ver a cor azul → azul-esverdeado; cristalizar; filtrar a vácuo; **secar na estufa e pesar de novo (água por perda de massa)**; **calcinar o cadinho na mufla e pesar o CuO** (gravimetria), repetindo até massa constante.
+**Erros de bancada:** pesar o cadinho quente (convecção), não chegar à massa constante, perder cristal na transferência, descartar o cobre no ralo.
+**Por dentro / lupa:** lupa no cristal: dímero com 4 pontes carboxilato (paddlewheel) e Cu···Cu; vista da mufla por dentro com o cadinho.
+**Perguntas (ações):** arrastar x (água) e a razão Cu : citrato sobre o gráfico das massas até fechar o balanço; arrastar o resíduo de cobre ao tratamento (precipitar como hidróxido/carbonato e recolher).

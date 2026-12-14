@@ -1,5 +1,8 @@
 # Briefing de bancada I-1: Tris(acetilacetonato) de alumínio(III), [Al(acac)₃]
 
+> **REVISADO em 14/12/2026 — vale o `CONTRATO_BANCADA_3D.md`.** A 1ª entrega (só etapas com botões e sliders) foi rejeitada. A bancada deve ser uma **cena 3D tocável**, como a do [Co(acac)₃]. As seções "Cena 3D" abaixo substituem a descrição de tela anterior; modelos e dados químicos continuam.
+
+
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/al-acac3` · **Estado:** briefing (sem código)
 
 ## Objetivo didático
@@ -37,3 +40,11 @@ Sintetizar um complexo neutro de um elemento **sem elétrons d** e comparar com 
 
 ## Perguntas ao Gabriel
 - (respondidas acima)
+
+
+## Cena 3D (contrato revisado)
+**Objetos tocáveis (em escala):** balança · frascos de Al³⁺ (sal), acetilacetona, NH₃(aq) · béquer com agitador magnético + chapa · pHmetro/papel indicador com eletrodo · bureta ou conta-gotas de NH₃ · funil de Büchner + kitassato · estufa · frasco de recristalização (solvente a definir pelo artigo) · 3 bombonas de resíduo · (bancada vizinha) amostra de [Co(acac)₃] da bancada 1 para a comparação.
+**Ações por objeto:** pesar; misturar e **ver o pH cair**; **gotejar NH₃ com o pHmetro na solução** até 7–8 e ver o precipitado branco/amarelado surgir (pH alto demais redissolve/hidrolisa; baixo demais, pouco complexo); filtrar, lavar, secar; recristalizar (opcional, só no modo livre); medir o ponto de fusão (aparelho genérico).
+**Erros de bancada:** adicionar NH₃ rápido demais (excesso local), passar do pH, secar quente demais, esquecer o solvente da recristalização na capela.
+**Por dentro / lupa:** lupa no béquer: acac⁻ desprotonando e quelando o Al³⁺ (fração de complexo × pH dirigida por `al-acac-equilibrio`); zoom do AlO₆ com os três quelatos (D₃, Δ/Λ).
+**Perguntas (ações):** arrastar o pH sobre a curva de especiação até a fração de 99%; arrastar os elétrons d⁰ × d⁶ para explicar a cor/ausência de banda; arrastar cada resíduo ao destino.

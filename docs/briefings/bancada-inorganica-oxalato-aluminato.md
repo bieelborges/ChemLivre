@@ -1,5 +1,8 @@
 # Briefing de bancada I-2: Trisoxalatoaluminato(III) de potássio e análise por permanganometria
 
+> **REVISADO em 14/12/2026 — vale o `CONTRATO_BANCADA_3D.md`.** A 1ª entrega (só etapas com botões e sliders) foi rejeitada. A bancada deve ser uma **cena 3D tocável**, como a do [Co(acac)₃]. As seções "Cena 3D" abaixo substituem a descrição de tela anterior; modelos e dados químicos continuam.
+
+
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/oxalato-aluminato` · **Estado:** briefing (sem código)
 
 ## Objetivo didático
@@ -38,3 +41,11 @@ Sintetizar um complexo aniônico de alumínio a partir do metal, **determinar a 
 
 ## Perguntas ao Gabriel
 - (respondidas acima)
+
+
+## Cena 3D (contrato revisado)
+**Objetos tocáveis (em escala):** balança analítica (display vivo, porta) · frascos de Al (folha), KOH, ácido oxálico, oxalato de sódio padrão, KMnO₄, H₂SO₄ (rótulo GHS desenhado) · béquer + chapa aquecedora/agitadora com termômetro · banho de gelo · funil de Büchner + kitassato · estufa (cadinhos/pesa-filtros) · bureta de 25 mL com torneira e suporte · erlenmeyer · 3 bombonas de resíduo.
+**Ações por objeto:** pesar arrastando a massa (erro de pesagem tem consequência); dissolver o Al na chapa vendo o H₂ borbulhar; adicionar o oxalato; resfriar no gelo e ver cristais; filtrar a vácuo e lavar; secar na estufa e pesar de novo (água por diferença); **titular girando a torneira da bureta**, cor rosa persistente = ponto final (autocatálise visível: demora na 1ª gota); padronizar o KMnO₄ antes da amostra.
+**Erros de bancada:** titular a frio (descora lento), pesar o padrão fora da faixa, passar do ponto final, esquecer de padronizar, filtrar sem resfriar (perde rendimento).
+**Por dentro / lupa:** lupa no erlenmeyer: C₂O₄²⁻ reagindo com MnO₄⁻ (roxo → incolor) em proporção 5 : 2; zoom 3D (3Dmol, só no clique) do [Al(C₂O₄)₃]³⁻ com Δ/Λ.
+**Perguntas (ações):** arrastar o ponto final sobre a curva E × V do próprio aluno; arrastar a fórmula (x oxalato, y água) até casar com as duas frações medidas; arrastar cada resíduo ao tratamento certo.
