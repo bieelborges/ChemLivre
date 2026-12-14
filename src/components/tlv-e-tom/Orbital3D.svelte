@@ -92,7 +92,7 @@
   <p><strong class="mono">{o.nome}</strong> · {o.nos}</p>
   <p class="legenda">
     {vista === 'svg' ? `Corte no plano ${c.plano}. ` : 'Arraste para girar; role ou belisque para aproximar. '}
-    Azul (+) e cinza (−) são o SINAL de ψ (a fase), não carga elétrica. Superfície de |ψ| constante, de funções hidrogenoides (Z = 1);
+    Azul (+) e cinza (−) são o SINAL de ψ (a fase), não carga elétrica. Superfície em que |ψ| vale uma fração fixa do seu máximo (4% a 25%, conforme o orbital; não é a região de 90% de probabilidade), de funções hidrogenoides (Z = 1);
     nos orbitais moleculares a distância entre os núcleos foi escolhida para o desenho: forma qualitativa, não cálculo da molécula real.
   </p>
 </section>
