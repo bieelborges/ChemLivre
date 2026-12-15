@@ -1,0 +1,46 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Escolha o indicador redox para a titulação de Fe²⁺ com Ce⁴⁺ em H₂SO₄ 1 M, em que o E do sistema vai de 0,86 V (99,9 % do PE) a 1,26 V (100,1 %) pelo modelo do módulo. Complete o raciocínio.",
+  "lacunas": [
+    {
+      "rotulo": "1. A janela de viragem de um indicador com n = 2 é E_In ±",
+      "opcoes": [
+        "0,030 V",
+        "0,059 V",
+        "0,118 V"
+      ],
+      "correta": "0,030 V"
+    },
+    {
+      "rotulo": "2. Dos três, o que tem a janela inteira dentro do salto é",
+      "opcoes": [
+        "a ferroína (1,11 V)",
+        "a difenilamina (0,76 V)",
+        "a fenosafranina (0,28 V)"
+      ],
+      "correta": "a ferroína (1,11 V)"
+    },
+    {
+      "rotulo": "3. Com o ácido difenilaminossulfônico (0,85 V), a janela fica",
+      "opcoes": [
+        "inteira dentro do salto",
+        "em parte dentro, com a viragem cerca de 0,13 % antes do PE",
+        "longe do salto, com erro de mais de 2 %"
+      ],
+      "correta": "em parte dentro, com a viragem cerca de 0,13 % antes do PE"
+    }
+  ],
+  "dicas": [
+    "A janela é E_In ± 0,0592/n; com n = 2, é ± 0,0296 V.",
+    "Compare 1,11 ± 0,03 com 0,86 a 1,26 V.",
+    "0,85 ± 0,03 vai de 0,82 a 0,88 V; o salto começa em 0,86 V."
+  ],
+  "resolucao": "A janela é E_In ± 0,0592/n = ± 0,030 V para n = 2 (p. 561–562). A ferroína, de 1,08 a 1,14 V, cabe no salto de 0,86 a 1,26 V; a difenilamina (0,76 V) fica abaixo e a fenosafranina (0,28 V), muito abaixo. O ácido difenilaminossulfônico (0,82 a 0,88 V) cobre o início do salto: o modelo dá erro de −0,13 %, aceitável (o livro o recomenda para o dicromato, p. 583). A faixa de ±0,1 % do PE como definição de salto é critério nosso.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 19, Seção 19E.1 e Tab. 19.3 (impressa 19.5), p. 561–562; Seção 20C.2, p. 583",
+    "dados": "E_In da Tab. 19.3; o salto de 0,86 a 1,26 V e o erro de −0,13 % vêm do modelo exato (saltoDePotencial e erroDeViragem, em src/lib/analitica-volumetria-redox.ts); critério de ±0,1 % nosso."
+  },
+  "modulo": "volumetria-redox",
+  "revisao": "ia"
+}

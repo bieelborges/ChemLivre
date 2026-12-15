@@ -1,0 +1,145 @@
+{
+  "_leia": "Dados do módulo 9 da trilha Analítica (equilíbrio eletroquímico e volumetria redox). Fonte principal: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 18 (18C.7), Cap. 19 (19C–19E), Cap. 20 (20A–20C) e Apêndice 5 (cópia local em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia). Potenciais padrão: Apêndice 5 (principal). Potencial formal: só onde o livro dá o valor E o meio; onde não dá, fica null (nunca inventado). A página impressa do CRC (série eletroquímica) é [PENDENTE_FONTE] e o CRC não foi usado para nenhum número deste arquivo. 'a_conferir' marca valor lido de coluna de OCR desalinhada. Todos os registros: revisao = ia.",
+  "temperatura": { "fonte": "Skoog-Fund8 usa 0,0592 V a 25 °C (Eq. 19.10, p. 544); o modelo usa 2,303RT/F = 0,05916 V (INCLINACAO_NERNST de src/lib/redox.ts, CODATA).", "revisao": "ia" },
+  "semirreacoes": {
+    "fonte": "Skoog-Fund8, Apêndice 5 (p. A-13 a A-15) para E° e formais; Seção 18C.7 (p. 523–524) e Seção 20C (p. 575–585) conferem os mesmos números no texto.",
+    "revisao": "ia",
+    "_campos": "n = elétrons; h = expoente de [H⁺] no Q (lado do oxidante); p = quantas unidades do reduzido saem de cada oxidante (Cr₂O₇²⁻ dá 2 Cr³⁺; I₃⁻ dá 3 I⁻; S₄O₆²⁻ dá 2 S₂O₃²⁻); e0 = potencial padrão (null se o livro só dá formal); formais = potencial formal por meio (V vs EPH).",
+    "itens": [
+      { "id": "fe", "ox": "Fe³⁺", "red": "Fe²⁺", "n": 1, "h": 0, "p": 1, "e0": 0.771,
+        "formais": { "HClO4": 0.732, "HCl": 0.7, "H2SO4": 0.68, "H3PO4": 0.46 },
+        "fonte": "E° = Apêndice 5 (p. A-14); formais: H₂SO₄ 1 M 0,68 (Ex. 19.11–19.12 e Seção 19D.2, p. 550); HCl 1 M 0,70 e H₃PO₄ 2 M 0,46 (Seção 18C.7, p. 524); HClO₄ 1 M 0,732 (Ap. 5 p. A-14; texto p. 523 diz ≈ 0,73)",
+        "a_conferir": "HClO₄ 0,732: valor do Apêndice 5, lido de coluna de OCR; o texto da p. 523 confirma apenas ≈ 0,73. A concentração do H₃PO₄ é 2 M (não 1 M)." },
+      { "id": "ce", "ox": "Ce⁴⁺", "red": "Ce³⁺", "n": 1, "h": 0, "p": 1, "e0": null,
+        "formais": { "HClO4": 1.7, "HNO3": 1.61, "H2SO4": 1.44 },
+        "fonte": "Apêndice 5 (p. A-13) e Seção 20C.1 (p. 575): 1,70 V em HClO₄ 1 M, 1,61 V em HNO₃ 1 M, 1,44 V em H₂SO₄ 1 M; o livro não traz E° para este par, nem formal em HCl ou H₃PO₄" },
+      { "id": "mno4", "ox": "MnO₄⁻", "red": "Mn²⁺", "n": 5, "h": 8, "p": 1, "e0": 1.51, "formais": {},
+        "fonte": "Apêndice 5 (p. A-14) e Seção 20C.1 (p. 575): MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O, E° = 1,51 V; vale em ácido forte ≥ 0,1 M (p. 575). O livro não traz formal deste par." },
+      { "id": "cr2o7", "ox": "Cr₂O₇²⁻", "red": "Cr³⁺", "n": 6, "h": 14, "p": 2, "e0": 1.33, "formais": {},
+        "fonte": "Apêndice 5 (p. A-14) e Seção 20C.2 (p. 583): Cr₂O₇²⁻ + 14H⁺ + 6e⁻ ⇌ 2Cr³⁺ + 7H₂O, E° = 1,33 V; o formal em HCl ou H₂SO₄ 1 M é \"1,0 a 1,1 V\" (p. 583), sem valor único: não entra como número" },
+      { "id": "u", "ox": "UO₂²⁺", "red": "U⁴⁺", "n": 2, "h": 4, "p": 1, "e0": 0.334, "formais": {},
+        "fonte": "Ex. 19.11–19.12 (p. 548–549 e 552–554) e Apêndice 5: UO₂²⁺ + 4H⁺ + 2e⁻ ⇌ U⁴⁺ + 2H₂O, E° = 0,334 V" },
+      { "id": "i3", "ox": "I₃⁻", "red": "I⁻", "n": 2, "h": 0, "p": 3, "e0": 0.536, "formais": {},
+        "fonte": "Seção 20C.3 (p. 584) e Apêndice 5: I₃⁻ + 2e⁻ ⇌ 3I⁻, E° = 0,536 V" },
+      { "id": "s4o6", "ox": "S₄O₆²⁻", "red": "S₂O₃²⁻", "n": 2, "h": 0, "p": 2, "e0": 0.08, "formais": {},
+        "fonte": "Apêndice 5 (p. A-13): S₄O₆²⁻ + 2e⁻ ⇌ 2S₂O₃²⁻, E° = +0,08 V; semirreação 2S₂O₃²⁻ ⇌ S₄O₆²⁻ + 2e⁻ na Seção 20B.2 (p. 572)",
+        "a_conferir": "sinal e valor lidos de OCR (\"+0.08\"); confere com o uso do livro, em que o tiosulfato reduz o I₃⁻" }
+    ]
+  },
+  "meios": {
+    "fonte": "Seção 18C.7 (p. 523–524) e 20C.1 (p. 575). [H⁺] ≈ 1,0 M nos ácidos fortes 1 M: simplificação do próprio livro (Ex. 19.12, p. 552). H₃PO₄ 2 M é ácido fraco: o modelo usa só o formal medido, sem corrigir o pH.",
+    "revisao": "ia",
+    "itens": [
+      { "id": "HClO4", "rotulo": "HClO₄ 1 M" },
+      { "id": "H2SO4", "rotulo": "H₂SO₄ 1 M" },
+      { "id": "HCl", "rotulo": "HCl 1 M" },
+      { "id": "H3PO4", "rotulo": "H₃PO₄ 2 M" }
+    ]
+  },
+  "exemplos_do_livro": {
+    "fonte": "Skoog-Fund8, Cap. 19",
+    "revisao": "ia",
+    "tab_19_2": {
+      "fonte": "Tab. 19.2 (p. 551): 50,00 mL de Fe²⁺ 0,0500 M e 50,00 mL de U⁴⁺ 0,02500 M, ambos com Ce⁴⁺ 0,1000 M em H₂SO₄ 1,0 M; [H⁺] = 1,0 durante todo o processo",
+      "formais": { "fe": 0.68, "ce": 1.44, "u_e0": 0.334 },
+      "fe": [[5.0, 0.64], [15.0, 0.69], [20.0, 0.72], [24.0, 0.76], [24.9, 0.82], [25.0, 1.06], [25.1, 1.3], [26.0, 1.36], [30.0, 1.4]],
+      "u": [[5.0, 0.316], [15.0, 0.339], [20.0, 0.352], [24.0, 0.375], [24.9, 0.405], [25.0, 0.703], [25.1, 1.3], [26.0, 1.36], [30.0, 1.4]]
+    },
+    "ex_19_10": { "fonte": "Ex. 19.10 (p. 545–546), Eq. 19.10 do Recuadro 19.2 (p. 544–545)", "reacao": "2MnO₄⁻ + 3Mn²⁺ + 2H₂O → 5MnO₂(s) + 4H⁺", "e_ox": 1.695, "e_red": 1.23, "n": 6, "logK": 47.1 },
+    "ex_20_1": { "fonte": "Ex. 20.1 (p. 574)", "massa_kio3_g": 0.121, "mm_kio3": 214.0, "v_tio_mL": 41.64, "c_tio": 0.08147 },
+    "ex_20_4": { "fonte": "Ex. 20.4 (p. 580)", "massa_oxalato_g": 0.1278, "mm_oxalato": 134.0, "v_mno4_mL": 33.31, "c_mno4": 0.01145 },
+    "ex_20_6": { "fonte": "Ex. 20.6 (p. 583–584)", "v_brandy_mL": 5.0, "diluicao_mL": 1000, "alicota_mL": 25.0, "v_dicromato_mL": 50.0, "c_dicromato": 0.02, "v_fe_mL": 20.0, "c_fe": 0.1253, "v_retorno_mL": 7.46, "mm_etanol": 46.07, "porcento_pv": 40.4 },
+    "tiosulfato_estequiometria": { "fonte": "Seção 20B.2 (p. 574): 1 mol de IO₃⁻ = 3 mol de I₂ = 6 mol de S₂O₃²⁻", "i2_por_io3": 3, "s2o3_por_io3": 6 },
+    "recuadro_19_4": { "fonte": "Recuadro 19.4 (p. 560): As(III) + Ce(IV) em H₂SO₄ diluído, K ≈ 10¹⁰ (OCR ilegível no expoente), mas leva horas sem catalisador", "a_conferir": "expoente de K saiu ilegível no OCR; não entra como número" }
+  },
+  "indicadores_redox": {
+    "fonte": "Skoog-Fund8, Tab. 19.3 (impressa \"19.5\" na cópia em espanhol; as seções 20C a chamam de Tab. 19.2/19.3), p. 562. Colunas lidas de OCR em ordem; faixa = E_In ± 0,0592/n com n = 2 típico (p. 561).",
+    "revisao": "ia",
+    "a_conferir": "as linhas vêm de OCR com colunas separadas; nomes e cores foram alinhados pela ordem da tabela (de + 1,25 V a + 0,28 V). O localizante do ácido difenilaminodicarboxílico (2,2′ ou 2,3′) saiu ambíguo.",
+    "n_tipico": 2,
+    "itens": [
+      { "id": "nitroferroina", "nome": "Complexo de 5-nitro-1,10-fenantrolina com Fe(II)", "oxidado": "azul pálido", "reduzido": "vermelho-violeta", "e_transicao": 1.25, "condicao": "H₂SO₄ 1 M" },
+      { "id": "difenilamina-dicarboxilico", "nome": "Ácido difenilaminodicarboxílico", "oxidado": "azul-violeta", "reduzido": "incolor", "e_transicao": 1.12, "condicao": "H₂SO₄ 7–10 M" },
+      { "id": "ferroina", "nome": "Ferroína (complexo de 1,10-fenantrolina com Fe(II))", "oxidado": "azul pálido", "reduzido": "vermelho", "e_transicao": 1.11, "condicao": "H₂SO₄ 1 M" },
+      { "id": "metilferroina", "nome": "Complexo de 5-metil-1,10-fenantrolina com Fe(II)", "oxidado": "azul pálido", "reduzido": "vermelho", "e_transicao": 1.02, "condicao": "H₂SO₄ 1 M" },
+      { "id": "erioglaucina", "nome": "Erioglaucina A", "oxidado": "azul-avermelhado", "reduzido": "amarelo-esverdeado", "e_transicao": 0.98, "condicao": "H₂SO₄ 0,5 M" },
+      { "id": "difenilamina-sulfonato", "nome": "Ácido difenilaminossulfônico", "oxidado": "vermelho-violeta", "reduzido": "incolor", "e_transicao": 0.85, "condicao": "ácido diluído" },
+      { "id": "difenilamina", "nome": "Difenilamina", "oxidado": "violeta", "reduzido": "incolor", "e_transicao": 0.76, "condicao": "ácido diluído" },
+      { "id": "etoxicrisoidina", "nome": "p-Etoxicrisoidina", "oxidado": "amarelo", "reduzido": "vermelho", "e_transicao": 0.76, "condicao": "ácido diluído" },
+      { "id": "azul-de-metileno", "nome": "Azul de metileno", "oxidado": "azul", "reduzido": "incolor", "e_transicao": 0.53, "condicao": "ácido 1 M" },
+      { "id": "indigo-tetrassulfonato", "nome": "Tetrassulfonato de índigo", "oxidado": "azul", "reduzido": "incolor", "e_transicao": 0.36, "condicao": "ácido 1 M" },
+      { "id": "fenosafranina", "nome": "Fenosafranina", "oxidado": "vermelho", "reduzido": "incolor", "e_transicao": 0.28, "condicao": "ácido 1 M" }
+    ],
+    "ferroina_nota": { "fonte": "Seção 19E.1 (p. 562): a forma oxidada é tão pálida que o ponto final se toma com cerca de 10 % do indicador na forma Fe(II); o potencial de transição fica em ≈ +1,11 V em H₂SO₄ 1 M. Fe-fenantrolina inerte frente a oxidantes fortes e se decompõe acima de 60 °C." },
+    "especificos": [
+      { "id": "amido", "nome": "Amido (amilose)", "papel": "forma complexo azul-escuro com o I₃⁻: indica o fim de titulações que produzem ou consomem iodo", "fonte": "Seção 19E.2 (p. 563) e Seção 20B.2 (p. 573)" },
+      { "id": "tiocianato", "nome": "Tiocianato de potássio", "papel": "na titulação de Fe(III) com Ti(III), o fim é o sumiço do vermelho do complexo Fe(III)/SCN⁻", "fonte": "Seção 19E.2 (p. 563)" },
+      { "id": "permanganato", "nome": "O próprio MnO₄⁻", "papel": "o roxo intenso serve de indicador: 0,01 a 0,02 mL de solução 0,02 M em 100 mL de água já se vê; o ponto final desbota em cerca de 30 s", "fonte": "Seção 20C.1 (p. 576)" }
+    ]
+  },
+  "redutores_tab_20_1": {
+    "fonte": "Skoog-Fund8, Tab. 20.1 (p. 570, impressa na página anterior ao texto que a comenta, p. 571), Figura 20.1 (p. 570). Fonte original da tabela: Kolthoff e Belcher, Volumetric Analysis, vol. 3, 1957.",
+    "revisao": "ia",
+    "a_conferir": "OCR da tabela confuso nas linhas de Ti e Cr: o produto do Ti no Jones saiu como Ti²⁺ no OCR, mas a semirreação de partida é TiO²⁺ → Ti³⁺ (Ap. 5, E° 0,099 V); usamos Ti³⁺. Elétrons por mol = o que o oxidante titulante precisa retirar para voltar ao estado de partida (contagem nossa, a partir das semirreações da tabela).",
+    "reagentes": {
+      "walden": { "rotulo": "Walden (Ag em HCl)", "e0": 0.222, "e0_fonte": "AgCl(s) + e⁻ ⇌ Ag(s) + Cl⁻, Apêndice 5 (p. A-15): +0,222 V", "nota": "A prata só reduz bem se houver Cl⁻ (ou outro ânion que forme sal pouco solúvel); por isso se usa HCl 1 M (p. 571)." },
+      "jones": { "rotulo": "Jones (Zn(Hg))", "e0": -0.763, "e0_fonte": "Zn²⁺ + 2e⁻ ⇌ Zn(s), Apêndice 5 (p. A-15): −0,763 V (o amálgama é quase tão redutor quanto o Zn puro, p. 570)", "nota": "O amálgama inibe a redução do H⁺ pelo zinco (p. 570)." }
+    },
+    "itens": [
+      { "id": "fe", "rotulo": "Fe³⁺", "simbolo": "Fe³⁺", "e0_par": 0.771,
+        "walden": { "produto": "Fe²⁺", "e": 1 }, "jones": { "produto": "Fe²⁺", "e": 1 } },
+      { "id": "ti", "rotulo": "TiO²⁺", "simbolo": "Ti(IV)", "e0_par": 0.099,
+        "walden": { "produto": null, "e": 0 }, "jones": { "produto": "Ti³⁺", "e": 1 } },
+      { "id": "cr", "rotulo": "Cr³⁺", "simbolo": "Cr(III)", "e0_par": -0.408,
+        "walden": { "produto": null, "e": 0 }, "jones": { "produto": "Cr²⁺", "e": 1 } },
+      { "id": "u", "rotulo": "UO₂²⁺", "simbolo": "U(VI)", "e0_par": 0.334,
+        "walden": { "produto": "U⁴⁺", "e": 2 }, "jones": { "produto": "U⁴⁺ (e U³⁺)", "e": 2, "mistura": true } },
+      { "id": "v", "rotulo": "V(OH)₄⁺", "simbolo": "V(V)", "e0_par": 1.0,
+        "walden": { "produto": "VO²⁺", "e": 1 }, "jones": { "produto": "V²⁺", "e": 3 } },
+      { "id": "mo", "rotulo": "H₂MoO₄", "simbolo": "Mo(VI)", "e0_par": null,
+        "walden": { "produto": "MoO₂⁺", "e": 1 }, "jones": { "produto": "Mo³⁺", "e": 3 } },
+      { "id": "cu", "rotulo": "Cu²⁺", "simbolo": "Cu(II)", "e0_par": 0.153,
+        "walden": { "produto": "Cu⁺", "e": 1 }, "jones": { "produto": "Cu(s)", "e": null } }
+    ],
+    "nota_u": "No Jones, parte do U vai a U³⁺; basta agitar com ar por alguns minutos para voltar a U⁴⁺ (nota da tabela, p. 570).",
+    "nota_cu": "E° do Cu²⁺/Cu⁺ (+0,153 V) é menor que o da prata (+0,222 V), mas o livro lista o Cu²⁺ → Cu⁺ no Walden: o meio com Cl⁻ muda o potencial efetivo. Explicação do efeito: [PENDENTE_FONTE]. Mo(VI): sem E° no Apêndice 5 local: [PENDENTE_FONTE]."
+  },
+  "oxidantes_tab_20_3": {
+    "fonte": "Skoog-Fund8, Tab. 20.3 (p. 575) e Seções 20C.1–20C.3 (p. 575–585). Estabilidade: (a) indefinidamente estável, (b) moderadamente estável, (c) algo instável (rodapé da tabela).",
+    "revisao": "ia",
+    "a_conferir": "colunas de OCR separadas; o par reagente/indicador/estabilidade foi alinhado pela ordem das linhas e conferido com o texto das Seções 20C.1–20C.3.",
+    "itens": [
+      { "id": "kmno4", "nome": "Permanganato de potássio (KMnO₄)", "par": "mno4", "produto": "Mn²⁺", "e": 1.51, "tipo_e": "E° (ácido ≥ 0,1 M)", "padrao_primario": "Na₂C₂O₄, Fe, As₂O₃", "indicador": "o próprio MnO₄⁻", "estabilidade": "b",
+        "nota": "Oxida o Cl⁻ lentamente (não serve em HCl sem cuidados); desbota em cerca de 30 s no ponto final (p. 576); a solução decompõe-se lentamente em MnO₂, por isso se ferve, filtra em vidro e guarda no escuro (p. 576–577).", "pagina": "575–577" },
+      { "id": "kbro3", "nome": "Bromato de potássio (KBrO₃)", "par": null, "produto": "Br⁻", "e": 1.44, "tipo_e": "E°", "padrao_primario": "KBrO₃", "indicador": "α-naftoflavona", "estabilidade": "a",
+        "nota": "Fica só na tabela: fonte de bromo (Seção 20C.4, p. 585–586).", "pagina": "575" },
+      { "id": "ce4", "nome": "Cério(IV) (Ce⁴⁺)", "par": "ce", "produto": "Ce³⁺", "e": 1.44, "tipo_e": "E°′ em H₂SO₄ 1 M", "padrao_primario": "Na₂C₂O₄, Fe, As₂O₃", "indicador": "ferroína", "estabilidade": "a",
+        "nota": "Em H₂SO₄ não oxida o Cl⁻ e a solução dura meses; em HClO₄ e HNO₃ o potencial sobe a 1,70 e 1,61 V, mas as soluções são pouco estáveis (p. 575–576); precipita sais básicos abaixo de 0,1 M de ácido forte (p. 576).", "pagina": "575–579" },
+      { "id": "k2cr2o7", "nome": "Dicromato de potássio (K₂Cr₂O₇)", "par": "cr2o7", "produto": "Cr³⁺", "e": 1.33, "tipo_e": "E°", "padrao_primario": "o próprio K₂Cr₂O₇ e Fe", "indicador": "ácido difenilaminossulfônico", "estabilidade": "a",
+        "nota": "Padrão primário estável, pode ferver, não oxida o HCl; potencial baixo e reação lenta com alguns redutores (p. 583). Cr(VI) é carcinógeno conhecido (p. 577 e 583).", "pagina": "575, 583" },
+      { "id": "i2", "nome": "Iodo (I₂, na forma I₃⁻)", "par": "i3", "produto": "I⁻", "e": 0.536, "tipo_e": "E°", "padrao_primario": "BaS₂O₃·H₂O e Na₂S₂O₃", "indicador": "amido", "estabilidade": "c",
+        "nota": "Oxidante fraco, seletivo para redutores fortes; solução volátil e instável, normalizada com frequência (p. 584–585).", "pagina": "575, 584–585" }
+    ]
+  },
+  "seguranca": {
+    "fonte": "Skoog-Fund8: permanganato sólido reage violentamente com matéria orgânica (nota lateral, p. 575); Cr(VI) é carcinógeno conhecido (Recuadro 20.1, p. 577) e o livro manda ler a ficha de segurança antes de usar o dicromato (nota lateral, p. 583); frascos de iodo nunca com rolha de cortiça ou borracha (p. 585).",
+    "revisao": "ia",
+    "pendente": "[PENDENTE_FONTE] tratamento e descarte do resíduo de Cr(VI) e de permanganato; perigo do vapor de iodo; fichas de segurança (FISPQ) institucionais. O módulo não dá receita de destruição de resíduo."
+  },
+  "iodometria": {
+    "fonte": "Skoog-Fund8, Seção 20B.2 (p. 572–574), Eq. 20.1 (p. 572), Tab. 20.2 (p. 574), Tab. 20.6 (p. 585)",
+    "revisao": "ia",
+    "hipoclorito": { "fonte": "Seção 20B.2 (p. 572): ClO⁻ + 2I⁻ + 2H⁺ → Cl⁻ + I₂ + H₂O (KI em excesso); I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻ (Eq. 20.1); requer pH < 7", "mol_s2o3_por_mol_clo": 2 },
+    "oxigenio_dissolvido": { "fonte": "Tab. 20.2 (p. 574): O₂ + 4Mn(OH)₂(s) + 2H₂O → 4Mn(OH)₃(s) (meio básico); Mn(OH)₃ + 3H⁺ + e⁻ → Mn²⁺ + 3H₂O (meio ácido), e o I⁻ do excesso é oxidado a I₂. Proporção 1 O₂ = 4 Mn(III) = 2 I₂ = 4 S₂O₃²⁻ é soma das semirreações (conta nossa). O nome \"Winkler\" não consta do livro local: [PENDENTE_FONTE].", "mol_s2o3_por_mol_o2": 4 },
+    "iodimetria": { "fonte": "Tab. 20.6 (p. 585): ácido ascórbico C₆H₈O₆ → C₆H₆O₆ + 2H⁺ + 2e⁻ titulado com I₂; amido pode entrar no início quando se titula tiosulfato com iodo (p. 573)", "mol_i3_por_mol_ascorbico": 1 },
+    "amido": { "fonte": "Seção 20B.2 (p. 573): o amido se decompõe de modo irreversível em solução com muito iodo; ao titular I₂ com S₂O₃²⁻ adiciona-se o indicador só quando a cor passa de marrom-avermelhado a amarelo", "limite_amarelo_palha": "o texto diz \"amarillo\" (amarelo); \"palha\" é nosso" },
+    "ph": { "fonte": "Seção 20B.2 (p. 572): a conversão quantitativa a S₄O₆²⁻ exige pH menor que 7; tiosulfato decompõe-se em meio ácido forte formando S(s) (p. 573–574)" }
+  },
+  "eletrodos_de_referencia": {
+    "fonte": "Skoog-Fund8, Tab. 21.1 (p. 600) e nota lateral (p. 600–601), a 25 °C frente ao EPH",
+    "revisao": "ia",
+    "ecs_saturado": 0.2444,
+    "ag_agcl_saturado": 0.199,
+    "nota": "O contrato trazia 0,241 V e 0,197 V; no livro estes são os valores de 30 °C. A 25 °C valem 0,244 V e 0,199 V."
+  }
+}

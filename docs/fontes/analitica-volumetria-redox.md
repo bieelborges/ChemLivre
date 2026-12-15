@@ -24,4 +24,4 @@ Fontes no acervo:
 - indicador redox verdadeiro × específico → Skoog-Fund8 p. 560–562
 - redutor de Walden × redutor de Jones → Skoog-Fund8 p. 570–571
 - iodimetria × iodometria → Skoog-Fund8 p. 572 e 585
-- reagente de Karl Fischer (estequiometria $\text{I}_2/\text{SO}_2/\text{H}_2\text{O}$) → Skoog-Fund8 Seção 20C.5, p. 590 (nenhuma cena do M9 o cobre; ver nota no relatório)
+- reagente de Karl Fischer (estequiometria $\text{I}_2/\text{SO}_2/\text{H}_2\text{O}$) → Skoog-Fund8 Seção 20C.5, p. 590 (FORA do M9 por decisão do projeto em 15/12/2026: fica para o M11, coulometria)

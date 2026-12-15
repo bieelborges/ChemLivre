@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada cuidado de bancada à sua função química.",
+  "itens": [
+    {
+      "id": "fosforico",
+      "texto": "Titular o Fe²⁺ com MnO₄⁻ em H₃PO₄ 2 M"
+    },
+    {
+      "id": "amido",
+      "texto": "Adicionar o amido só quando o iodo fica amarelo, na iodometria"
+    },
+    {
+      "id": "filtrar",
+      "texto": "Ferver o KMnO₄ por pouco tempo, esperar e filtrar em vidro sinterizado"
+    },
+    {
+      "id": "walden",
+      "texto": "Passar a amostra pela coluna de Ag(s) em HCl, e não pela de Zn(Hg)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "complexa",
+      "texto": "O fosfato prende mais o Fe(III) que o Fe(II) e abaixa o E°′ do par (de 0,68 para 0,46 V)"
+    },
+    {
+      "id": "decompoe",
+      "texto": "Com muito iodo, o amido se decompõe de forma irreversível"
+    },
+    {
+      "id": "mno2",
+      "texto": "Tirar o MnO₂, que acelera a decomposição do permanganato"
+    },
+    {
+      "id": "seletivo",
+      "texto": "Reduzir o Fe(III) sem reduzir o Ti(IV) nem o Cr(III) (coluna mais seletiva)"
+    }
+  ],
+  "resposta": {
+    "fosforico": "complexa",
+    "amido": "decompoe",
+    "filtrar": "mno2",
+    "walden": "seletivo"
+  },
+  "dicas": [
+    "Pense no que cada cuidado muda: o potencial, o indicador, a pureza do titulante ou a seletividade.",
+    "O MnO₂ é produto e catalisador da decomposição do permanganato.",
+    "A prata é pouco redutora (+0,222 V); o zinco, muito (−0,763 V)."
+  ],
+  "resolucao": "O H₃PO₄ 2 M leva o Fe³⁺/Fe²⁺ a +0,46 V porque o fosfato estabiliza o Fe(III) (p. 524). O amido se decompõe com muito iodo (p. 573). O MnO₂ catalisa a decomposição do MnO₄⁻ e se remove por filtração em vidro (p. 577; Ex. 20.2, p. 578). O Walden reduz o Fe e não o Ti(IV) nem o Cr(III); o Jones reduz os três (Tab. 20.1, p. 570–571).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Seção 18C.7, p. 524; Seção 20A, Tab. 20.1, p. 570–571; Seção 20B.2, p. 573; Seção 20C.1, p. 577 e Ex. 20.2, p. 578",
+    "dados": "pareamento escrito por nós a partir do texto do livro; sem números de enunciado além dos formais do Fe (0,68 e 0,46 V)."
+  },
+  "modulo": "volumetria-redox",
+  "revisao": "ia"
+}

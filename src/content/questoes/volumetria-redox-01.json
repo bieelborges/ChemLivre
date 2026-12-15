@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na titulação de Fe²⁺ com MnO₄⁻ em H₂SO₄ 1 M (pH 0), 5 Fe²⁺ + MnO₄⁻ + 8 H⁺ → 5 Fe³⁺ + Mn²⁺ + 4 H₂O, use E°′(Fe³⁺/Fe²⁺) = 0,68 V e E°(MnO₄⁻/Mn²⁺) = 1,51 V. Por que o potencial no ponto de equivalência fica perto de 1,37 V, e não na média simples de 1,10 V?",
+  "alternativas": [
+    {
+      "texto": "Porque o par do MnO₄⁻ troca 5 elétrons e o do Fe, 1: somando as duas equações de Nernst com esses pesos, E_PE = (0,68 + 5 × 1,51)/6, perto do E° do MnO₄⁻.",
+      "correta": true,
+      "porque": "Multiplicando a equação do MnO₄⁻ por 5 e somando à do Fe, o termo do logaritmo se anula no ponto de equivalência e sobra a média ponderada (Ex. 19.11, p. 548–549). Em pH 0 dá 1,372 V; a média simples (1,095 V) só vale para n iguais."
+    },
+    {
+      "texto": "Porque o MnO₄⁻ é roxo e funciona como autoindicador, o que desloca o potencial para cima.",
+      "correta": false,
+      "porque": "O autoindicador (p. 576) explica a viragem visual, não o valor de E: o E do sistema vem só das duas equações de Nernst."
+    },
+    {
+      "texto": "Porque a diluição da amostra aproxima o potencial do E° do oxidante.",
+      "correta": false,
+      "porque": "A curva independe da diluição (p. 550–552); o deslocamento vem dos coeficientes 1:5, não do volume."
+    },
+    {
+      "texto": "Porque o ponto de equivalência de uma curva assimétrica fica sempre no meio do salto, igual à média simples.",
+      "correta": false,
+      "porque": "É o contrário: quando os n diferem, a curva é assimétrica e o PE se afasta da média simples (p. 552)."
+    }
+  ],
+  "dicas": [
+    "Escreva a equação de Nernst de cada par e multiplique cada uma pelo seu número de elétrons.",
+    "Some as duas: no PE a razão dos logaritmos fica igual a 1 e o log some.",
+    "Os pesos são 1 (Fe) e 5 (Mn): a média sai (E_Fe + 5 E_Mn)/6."
+  ],
+  "resolucao": "Com n(Fe) = 1 e n(Mn) = 5, E_PE = (1 × 0,68 + 5 × 1,51)/6 = 1,37 V em pH 0 (o modelo exato dá 1,372 V). A média simples, 1,095 V, vale só com n iguais (Eq. 19.12, p. 548). Cada unidade de pH desce o PE de 8 × 0,0592/6 = 0,079 V.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 19, Eq. 19.12 e Ex. 19.11, p. 548–549; Seção 20C.1, p. 575 (MnO₄⁻, E° = 1,51 V)",
+    "dados": "E°′ do Fe em H₂SO₄ 1 M (0,68 V, p. 550) e E° do MnO₄⁻ do Apêndice 5; o E_PE com 5 elétrons é conta nossa pelo método do Ex. 19.11, conferida com potencialEquivalencia em src/lib/analitica-volumetria-redox.ts."
+  },
+  "modulo": "volumetria-redox",
+  "revisao": "ia"
+}

@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Para dosar o hipoclorito de uma água sanitária diluída, uma alíquota de 25,00 mL foi tratada com KI em excesso e ácido, e o I₂ liberado gastou 18,40 mL de Na₂S₂O₃ 0,1000 M. Com ClO⁻ + 2 I⁻ + 2 H⁺ → Cl⁻ + I₂ + H₂O e I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻, qual é a concentração de ClO⁻ na alíquota?",
+  "min": 0,
+  "max": 0.1,
+  "passo": 0.001,
+  "unidade": "mol/L",
+  "resposta": 0.0368,
+  "tolerancia": 0.0015,
+  "dicas": [
+    "Quantos mmol de S₂O₃²⁻ foram gastos? 18,40 mL × 0,1000 M.",
+    "Cada ClO⁻ libera 1 I₂, e cada I₂ consome 2 S₂O₃²⁻: 1 ClO⁻ equivale a 2 S₂O₃²⁻.",
+    "Divida os mmol de ClO⁻ pelo volume da alíquota."
+  ],
+  "resolucao": "n(S₂O₃²⁻) = 18,40 mL × 0,1000 M = 1,840 mmol; n(ClO⁻) = 1,840/2 = 0,920 mmol; c = 0,920 mmol ÷ 25,00 mL = 0,0368 mol/L (Eq. 20.1, p. 572).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 20, Seção 20B.2, p. 572 (Eq. 20.1)",
+    "dados": "os números do enunciado são nossos; a razão 1 ClO⁻ = 2 S₂O₃²⁻ vem do livro; resposta conferida com hipocloritoPorTiossulfato, em src/lib/analitica-volumetria-redox.ts."
+  },
+  "modulo": "volumetria-redox",
+  "revisao": "ia"
+}

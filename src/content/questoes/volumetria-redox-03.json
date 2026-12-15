@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma amostra tem Fe(III) e Ti(IV) e você quer só o ferro, titulando com MnO₄⁻. Pela Tab. 20.1, qual estratégia serve?",
+  "alternativas": [
+    {
+      "texto": "Reduzir na coluna de Walden (Ag(s) em HCl) e titular com MnO₄⁻: só o Fe(III) vira Fe²⁺.",
+      "correta": true,
+      "porque": "O Walden reduz Fe(III) e não reduz o TiO²⁺; o MnO₄⁻ só encontra Fe²⁺ (Tab. 20.1, p. 570–571). Para 1 mmol de cada, gasta 0,2 mmol de MnO₄⁻ (só Fe)."
+    },
+    {
+      "texto": "Reduzir na coluna de Jones (Zn(Hg)) e titular com MnO₄⁻: o Jones é mais seletivo.",
+      "correta": false,
+      "porque": "O Jones reduz também o Ti(IV) a Ti³⁺, que o MnO₄⁻ oxida junto: 0,4 mmol de MnO₄⁻ para 1 mmol de cada, o dobro. Quem é mais seletivo é o Walden (p. 571)."
+    },
+    {
+      "texto": "Reduzir na coluna de Jones e descontar o Ti, que o MnO₄⁻ não oxida.",
+      "correta": false,
+      "porque": "O Ti³⁺ é oxidado pelo MnO₄⁻ e entra na conta; não há como descontar sem outra medida."
+    },
+    {
+      "texto": "Não reduzir nada: o MnO₄⁻ já titula o Fe(III).",
+      "correta": false,
+      "porque": "O MnO₄⁻ é oxidante e só titula o Fe(II); o analito precisa estar todo como Fe²⁺ antes (Seção 20A, p. 569–570)."
+    }
+  ],
+  "dicas": [
+    "O oxidante titulante só reage com a forma reduzida.",
+    "Compare o que cada coluna deixa depois de passar Fe³⁺ e TiO²⁺.",
+    "A prata é menos redutora que o zinco: reduz menos coisas."
+  ],
+  "resolucao": "Walden: Fe³⁺ → Fe²⁺ e TiO²⁺ fica como está; só o ferro gasta MnO₄⁻ (1 e⁻ por Fe; 5 e⁻ por MnO₄⁻: 0,2 mmol por mmol). Jones: também TiO²⁺ → Ti³⁺ (1 e⁻), então gasta 0,4 mmol (Tab. 20.1, p. 570–571).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 20, Seção 20A.1 e Tab. 20.1, p. 570–571",
+    "dados": "a contagem de 0,2 e 0,4 mmol de MnO₄⁻ é nossa, a partir das semirreações da tabela, conferida com mmolPermanganato em src/lib/analitica-volumetria-redox.ts."
+  },
+  "modulo": "volumetria-redox",
+  "revisao": "ia"
+}

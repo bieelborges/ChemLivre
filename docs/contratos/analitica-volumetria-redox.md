@@ -2,6 +2,9 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
+> **Decisão do projeto (15/12/2026):** o conceito `reagente-de-karl-fischer` **sai do M9** e fica para o M11 (coulometria). O módulo cria 4 conceitos novos (`potencial-formal`, `indicador-redox`, `redutor-de-jones-e-walden`, `iodimetria-e-iodometria`).
+> **Construção (15/12/2026):** ver as DIVERGÊNCIAS no comentário de `src/content/analitica/volumetria-redox.mdx`. Resumo: a Tab. 19.2 do livro é em H₂SO₄ 1 M (E_PE = 1,06 V; o 1,23 V do texto abaixo não é dela); Tab. 20.1 está na p. 570; ECS 0,244 V e Ag/AgCl 0,199 V (25 °C, p. 600), não 0,241/0,197; formais só existem para Fe e Ce; o CRC não foi usado.
+
 > Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`redox` (roxo)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-redox.md`. Plano: `docs/PLANO_ANALITICA.md`, Trilha 2, módulo 9 (fecha a Trilha de Química Analítica).
 
 ## 0. Fontes já localizadas
@@ -27,7 +30,7 @@
 
 ## 4. Texto (`src/content/analitica/volumetria-redox.mdx`)
 - 6 cenas (≤ 50 palavras): (1) âncora: curva $E \times V$, independência da diluição e assimetria de $n_A \neq n_B$ · (2) potencial formal $E^{\circ\prime}$: como o meio ácido ($\text{H}_2\text{SO}_4/\text{H}_3\text{PO}_4$) redesenha o salto · (3) indicadores redox verdadeiros (ferroína) × específicos ($\text{MnO}_4^-$, amido) · (4) pré-redução seletiva: colunas de Walden e Jones · (5) permanganimetria, cerimetria e dicromatometria (e o tratamento do resíduo de $\text{Cr(VI)}$) · (6) iodimetria × iodometria com tiossulfato e o método de Winkler.
-- Conceitos novos (5): `potencial-formal`, `indicador-redox`, `redutor-de-jones-e-walden`, `iodimetria-e-iodometria`, `reagente-de-karl-fischer`.
+- Conceitos novos (4): `potencial-formal`, `indicador-redox`, `redutor-de-jones-e-walden`, `iodimetria-e-iodometria` (o `reagente-de-karl-fischer` foi para o M11).
 
 ## 5. Questões (5, em `src/content/questoes/volumetria-redox-01..05.json`)
 1. `multipla`: calcular/identificar por que o potencial no ponto de equivalência de $5\text{Fe}^{2+} + \text{MnO}_4^- + 8\text{H}^+$ fica muito mais próximo de $E^\circ(\text{MnO}_4^-/\text{Mn}^{2+})$ do que da média simples dos dois potenciais.
