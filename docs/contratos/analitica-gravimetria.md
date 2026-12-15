@@ -2,6 +2,8 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
+> **Mudanças na construção (15/12/2026):** (1) a âncora `CamaraVonWeimarn` foi RENOMEADA para `CamaraDeSobresaturacao`, e o texto usa só "sobresaturação relativa" (Eq. 12.1), por decisão do projeto. (2) O termograma do oxalato é a Fig. 31-5 do Inst5 (p. 707; a Fig. 31-2 é de carvão): temperaturas 100/226/346/420/660/840/980 °C lidas na figura; os 500 e 900 °C do contrato são pontos DENTRO dos patamares, não limites. (3) A Tab. 12.1 traz H2S e CO3²⁻ (não S²⁻). (4) Construídos 6 componentes: além dos 3 do contrato, `MecanismosCoprecipitacao`, `PrecipitacaoHomogenea` e `QuelantesSeletivos`. (5) Molécula 3D do Ni(DMG)2 NÃO feita (sem SDF conferido); fica o esquema 2D.
+
 > Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`solidos` (âmbar)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-gravimetria.md`. Plano: `docs/PLANO_ANALITICA.md`, módulo 5.
 
 ## 0. Fontes já localizadas
@@ -23,7 +25,7 @@
 - Testes Vitest validando fatores gravimétricos clássicos ($\text{Fe}_3\text{O}_4 / \text{Fe}_2\text{O}_3$, $\text{P} / \text{Mg}_2\text{P}_2\text{O}_7$, $\text{Ni} / \text{Ni(DMG)}_2$) e as perdas percentuais exatas do $\text{CaC}_2\text{O}_4\cdot\text{H}_2\text{O}$.
 
 ## 3. Componentes, em `src/components/analitica-gravimetria/`
-- **Âncora `CamaraVonWeimarn.svelte`**: o aluno controla 3 variáveis práticas — concentração dos reagentes ($Q$), temperatura/pH da solução ($S$) e modo de adição (jato rápido × gotejamento sob agitação × geração homogênea com ureia) — vendo a barra $\text{SSR} = (Q-S)/S$ e o resultado microscópico no béquer SVG (nuvem coloidal turva que atravessa os poros do filtro × poucos cristais grandes bem formados).
+- **Âncora `CamaraDeSobresaturacao.svelte`** (antes `CamaraVonWeimarn`): o aluno controla 3 variáveis práticas — concentração dos reagentes ($Q$), temperatura/pH da solução ($S$) e modo de adição (jato rápido × gotejamento sob agitação × geração homogênea com ureia) — vendo a barra $\text{SSR} = (Q-S)/S$ e o resultado microscópico no béquer SVG (nuvem coloidal turva que atravessa os poros do filtro × poucos cristais grandes bem formados).
 - `DuplaCamadaEPeptizacao.svelte`: zoom na partícula coloidal de $\text{AgCl}\cdot\text{Ag}^+ \mid \text{NO}_3^-$; ao lavar com água pura a camada difusa expande e dispersa o sólido (peptização), enquanto lavar com $\text{HNO}_3$ diluído mantém o coágulo e volatiliza na estufa.
 - `TermogramaEFatorGravimetrico.svelte`: curva termogravimétrica interativa do oxalato de cálcio acoplada à `<FormulaViva>` do fator gravimétrico $\text{FG} = \frac{a}{b}\frac{\text{MM}_A}{\text{MM}_P}$, mostrando como escolher o patamar de $\text{CaCO}_3$ ($500\ ^\circ\text{C}$) ou $\text{CaO}$ ($900\ ^\circ\text{C}$) muda a forma de pesagem e o FG.
 

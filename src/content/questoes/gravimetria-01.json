@@ -1,0 +1,58 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Na rotina gravimétrica, cada cuidado de bancada atua sobre um mecanismo físico-químico específico, que comprometeria a retenção no filtro ou a pureza do sólido. Associe cada prática ao fenômeno que ela corrige ou evita.",
+  "itens": [
+    {
+      "id": "lavar-hno3",
+      "texto": "Lavar o coágulo de AgCl com HNO₃ diluído em vez de água pura"
+    },
+    {
+      "id": "ureia-quente",
+      "texto": "Aquecer uma solução ácida de Fe(III) com ureia, perto de 100 °C, em vez de gotejar NH₃"
+    },
+    {
+      "id": "digestao-baso4",
+      "texto": "Manter o BaSO₄ cristalino quente, em repouso na água-mãe, antes de filtrar"
+    },
+    {
+      "id": "reprecipitar-oxido",
+      "texto": "Filtrar um hidróxido gelatinoso (como o de alumínio), redissolvê-lo em ácido e precipitar de novo"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "peptizacao",
+      "texto": "Peptização: a camada de contra-íons incha e o coloide atravessa o filtro"
+    },
+    {
+      "id": "excesso-local-q",
+      "texto": "Excesso local de reagente: picos de sobresaturação relativa onde o reagente entra"
+    },
+    {
+      "id": "oclusao-atrapamento",
+      "texto": "Oclusão e aprisionamento: íons e solução presos em cristais que cresceram rápido"
+    },
+    {
+      "id": "adsorcao-matriz",
+      "texto": "Adsorção de contaminantes em sólido de enorme área específica"
+    }
+  ],
+  "resposta": {
+    "lavar-hno3": "peptizacao",
+    "ureia-quente": "excesso-local-q",
+    "digestao-baso4": "oclusao-atrapamento",
+    "reprecipitar-oxido": "adsorcao-matriz"
+  },
+  "dicas": [
+    "Pense no papel do eletrólito na camada de contra-íons quando se lava um coloide coagulado como o AgCl.",
+    "Compare um reagente gerado lentamente em todo o frasco (ureia) com um reagente adicionado em um ponto só.",
+    "A digestão a quente promove dissolução e recristalização; a reprecipitação reduz a concentração do contaminante na segunda precipitação."
+  ],
+  "resolucao": "HNO₃ diluído é um eletrólito que mantém a camada de contra-íons fina, evita a peptização e evapora na secagem (p. 323). A ureia gera OH⁻ aos poucos em todo o volume, sem excesso local de reagente (p. 327). A digestão do cristal em água-mãe quente abre os vazios e deixa as impurezas ocluídas ou aprisionadas saírem (p. 324 e 326). A reprecipitação é a medida drástica contra a adsorção em hidróxidos de Fe(III) e Al(III), que têm enorme área específica (p. 324–326).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12, p. 323–327 (cópia em espanhol; páginas dos cabeçalhos)"
+  },
+  "modulo": "gravimetria",
+  "revisao": "ia"
+}

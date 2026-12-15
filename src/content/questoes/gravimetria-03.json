@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma amostra de 0,4820 g de uma liga foi dissolvida em ácido e tratada, em meio levemente amoniacal, com excesso de dimetilglioxima. Após filtrar, lavar e secar a 110 °C até massa constante, obtiveram-se 0,3164 g de Ni(HC₄H₆N₂O₂)₂ (MM = 288,91 g/mol; MM do Ni = 58,6934 g/mol). Ajuste o teor de níquel na liga, em % (m/m).",
+  "min": 0,
+  "max": 50,
+  "passo": 0.1,
+  "unidade": "%",
+  "resposta": 13.3,
+  "tolerancia": 0.2,
+  "dicas": [
+    "Cada mol do quelato contém 1 mol de Ni, então a/b = 1.",
+    "Calcule FG = MM(Ni) ÷ MM(quelato) = 58,6934 ÷ 288,91.",
+    "Multiplique a massa do precipitado pelo FG, divida pela massa da liga e multiplique por 100."
+  ],
+  "resolucao": "Ni²⁺ + 2 H₂DMG → Ni(HC₄H₆N₂O₂)₂ + 2 H⁺: 1 mol de quelato corresponde a 1 mol de Ni. FG = 58,6934 ÷ 288,9146 = 0,20315. m(Ni) = 0,3164 g × 0,20315 = 0,06428 g. % Ni = 0,06428 ÷ 0,4820 × 100 = 13,3%.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12, p. 329–330 (fator gravimétrico) e p. 334 (reação e secagem a 110 °C da dimetilglioxima de níquel)",
+    "dados": "Massas atômicas IUPAC (CRC Handbook, 84ª ed., p. 1-12 a 1-14, via src/data/estrutura-atomica.json); massas da amostra e do precipitado são exemplo nosso"
+  },
+  "modulo": "gravimetria",
+  "revisao": "ia"
+}

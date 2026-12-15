@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um laboratório determina traços de níquel em ligas precipitando Ni(HC₄H₆N₂O₂)₂ (288,91 g/mol) com dimetilglioxima, em vez de pesar o níquel metálico (58,69 g/mol) obtido por redução eletrolítica. Por que o quelato reduz o erro relativo de pesagem quando há pouco metal?",
+  "alternativas": [
+    {
+      "texto": "Porque a dimetilglioxima eleva o fator gravimétrico acima de 1, o que torna o precipitado mais denso e dispensa a secagem.",
+      "correta": false,
+      "porque": "O fator gravimétrico é MM(Ni) ÷ MM(quelato) = 0,2032, bem menor que 1. E o precipitado ainda é seco a 110 °C para ter composição definida (Fund8, p. 334)."
+    },
+    {
+      "texto": "Porque a massa molar alta do quelato dá um fator gravimétrico pequeno (0,2032): para a mesma quantidade de Ni, a balança lê cerca de 4,9 vezes mais massa, e a incerteza fixa de leitura pesa menos.",
+      "correta": true,
+      "porque": "A incerteza absoluta da balança é praticamente constante. Como m(quelato) = m(Ni) ÷ FG ≈ 4,92 · m(Ni), a razão Δm/m diminui na mesma proporção."
+    },
+    {
+      "texto": "Porque o complexo precipita em cristais grandes e densos, livres de qualquer retenção de água.",
+      "correta": false,
+      "porque": "O precipitado de Ni(DMG)₂ é volumoso e tende a subir pelas paredes do recipiente; por isso só se manejam pequenas quantidades de níquel (Fund8, p. 334)."
+    },
+    {
+      "texto": "Porque a quelação muda a massa atômica do níquel e elimina todos os erros de coprecipitação, seja qual for a matriz.",
+      "correta": false,
+      "porque": "A massa atômica do elemento não muda ao coordenar. A seletividade da dimetilglioxima reduz interferentes, mas a vantagem sobre o erro de pesagem vem do FG pequeno."
+    }
+  ],
+  "dicas": [
+    "Compare a massa de sólido no prato da balança com a massa de Ni contida nela: FG = MM(Ni) ÷ MM(quelato).",
+    "O erro relativo de uma pesagem é a incerteza absoluta da balança dividida pela massa pesada."
+  ],
+  "resolucao": "Cada mol de Ni²⁺ (58,6934 g) gera 1 mol de Ni(HC₄H₆N₂O₂)₂ (288,91 g): FG = 0,2032 e a massa lida na balança é cerca de 4,92 vezes a do metal. Para a mesma incerteza de leitura, o erro relativo cai na mesma proporção. A relação é dedução a partir da definição de FG (p. 329–330); o níquel metálico por redução eletrolítica aparece na Tab. 12.3 (p. 333).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12, p. 329–330, 333 e 334",
+    "dados": "Massas atômicas IUPAC (CRC Handbook, 84ª ed., p. 1-12 a 1-14, via src/data/estrutura-atomica.json)"
+  },
+  "modulo": "gravimetria",
+  "revisao": "ia"
+}

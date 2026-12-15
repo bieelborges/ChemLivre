@@ -1,0 +1,102 @@
+{
+  "_leia": "Dados do módulo 5 da trilha Analítica (Análise gravimétrica e coloides). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 12 (a cópia do acervo é a edição em ESPANHOL com OCR; páginas = as dos cabeçalhos da cópia); [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (edição em português), Cap. 31; [Hou] Housecroft e Sharpe, Inorganic Chemistry, 2ª ed.; massas atômicas: src/data/estrutura-atomica.json (IUPAC, CRC Handbook 84ª ed.). DIVERGÊNCIAS DO CONTRATO: (1) a Fig. 31-2 do Inst5 é de carvão betuminoso; o termograma do CaC2O4·H2O é a Fig. 31-5 (p. 707), de onde saem as temperaturas, lidas na imagem da página; (2) o contrato citava 500 °C (CaCO3) e 900 °C (CaO): são pontos dentro dos patamares 420–660 e 840–980 °C da figura, não limites; (3) a Tab. 12.1 do livro traz H2S (não S²⁻) e CO3²⁻ (via ácido tricloroacético); (4) o nome 'von Weimarn' não é usado aqui, por decisão do projeto: a grandeza é a sobresaturação relativa (Eq. 12.1). Valores marcados 'didatico' ou 'exemplo_nosso' são NOSSOS, para o desenho, e não vêm de livro.",
+  "supersaturacao": {
+    "fonte": "Fund8, Eq. 12.1, p. 319; efeito de T, diluição e adição lenta: p. 320; tamanho de partícula inversamente proporcional a (Q−S)/S: p. 319",
+    "didatico": "Valores ESQUEMÁTICOS nossos: o livro só diz 'grande' ou 'pequeno' (p. 319); não dá números nem para S, nem para Q, nem para os limiares.",
+    "limiares": { "cristalino_ate": 1, "coloidal_a_partir_de": 10 },
+    "niveis_q": [
+      { "id": "diluida", "rotulo": "diluída", "valor": 3 },
+      { "id": "media", "rotulo": "média", "valor": 10 },
+      { "id": "concentrada", "rotulo": "concentrada", "valor": 40 }
+    ],
+    "niveis_s": [
+      { "id": "fria", "rotulo": "fria", "valor": 0.6, "nota": "S menor (solubilidade cai com o frio)" },
+      { "id": "ambiente", "rotulo": "ambiente", "valor": 1, "nota": "S de referência" },
+      { "id": "quente", "rotulo": "quente", "valor": 1.8, "nota": "S maior (p. 320: temperatura alta aumenta S)" }
+    ],
+    "modos": [
+      { "id": "jato", "rotulo": "jato rápido", "fracao_do_excesso": 1, "nota": "todo o excesso (Q − S) existe ao mesmo tempo no ponto de mistura" },
+      { "id": "gotejamento", "rotulo": "gotejar com agitação", "fracao_do_excesso": 0.25, "nota": "p. 320: adição lenta e boa agitação reduzem Q no momento" },
+      { "id": "homogenea", "rotulo": "gerar na solução (ureia)", "fracao_do_excesso": 0.05, "nota": "p. 327: sem excesso local de reagente" }
+    ],
+    "revisao": "ia"
+  },
+  "compostos": [
+    { "id": "Ca", "rotulo": "Ca", "comp": { "Ca": 1 } },
+    { "id": "CaO", "rotulo": "CaO", "comp": { "Ca": 1, "O": 1 } },
+    { "id": "CaCO3", "rotulo": "CaCO₃", "comp": { "Ca": 1, "C": 1, "O": 3 } },
+    { "id": "CaC2O4", "rotulo": "CaC₂O₄", "comp": { "Ca": 1, "C": 2, "O": 4 } },
+    { "id": "CaC2O4.H2O", "rotulo": "CaC₂O₄·H₂O", "comp": { "Ca": 1, "C": 2, "O": 5, "H": 2 } },
+    { "id": "H2O", "rotulo": "H₂O", "comp": { "H": 2, "O": 1 } },
+    { "id": "CO", "rotulo": "CO", "comp": { "C": 1, "O": 1 } },
+    { "id": "CO2", "rotulo": "CO₂", "comp": { "C": 1, "O": 2 } },
+    { "id": "Fe", "rotulo": "Fe", "comp": { "Fe": 1 } },
+    { "id": "Fe2O3", "rotulo": "Fe₂O₃", "comp": { "Fe": 2, "O": 3 } },
+    { "id": "Fe3O4", "rotulo": "Fe₃O₄", "comp": { "Fe": 3, "O": 4 } },
+    { "id": "P", "rotulo": "P", "comp": { "P": 1 } },
+    { "id": "Mg", "rotulo": "Mg", "comp": { "Mg": 1 } },
+    { "id": "Mg2P2O7", "rotulo": "Mg₂P₂O₇", "comp": { "Mg": 2, "P": 2, "O": 7 } },
+    { "id": "Ni", "rotulo": "Ni", "comp": { "Ni": 1 } },
+    { "id": "NiDMG2", "rotulo": "Ni(HC₄H₆N₂O₂)₂", "comp": { "Ni": 1, "C": 8, "H": 14, "N": 4, "O": 4 } },
+    { "id": "Ag", "rotulo": "Ag", "comp": { "Ag": 1 } },
+    { "id": "Cl", "rotulo": "Cl", "comp": { "Cl": 1 } },
+    { "id": "AgCl", "rotulo": "AgCl", "comp": { "Ag": 1, "Cl": 1 } },
+    { "id": "Ba", "rotulo": "Ba", "comp": { "Ba": 1 } },
+    { "id": "BaSO4", "rotulo": "BaSO₄", "comp": { "Ba": 1, "S": 1, "O": 4 } },
+    { "id": "Al", "rotulo": "Al", "comp": { "Al": 1 } },
+    { "id": "Al2O3", "rotulo": "Al₂O₃", "comp": { "Al": 2, "O": 3 } }
+  ],
+  "sistemas_gravimetricos": [
+    { "id": "Ca-CaO", "analito": "Ca", "pesada": "CaO", "a": 1, "b": 1, "precipitado": "CaC₂O₄·H₂O", "secagem": "calcinar até CaO: patamar 840–980 °C na Fig. 31-5", "fonte": "Fund8, Tab. 12.2 (Ca como CaO), p. 333; Exemplo 12.1, p. 329; Inst5, Fig. 31-5, p. 707", "revisao": "ia" },
+    { "id": "Ca-CaCO3", "analito": "Ca", "pesada": "CaCO3", "a": 1, "b": 1, "precipitado": "CaC₂O₄·H₂O", "secagem": "patamar de CaCO₃: 420–660 °C na Fig. 31-5", "fonte": "Inst5, Fig. 31-5, p. 706–707 (a figura mostra o CaCO₃ como forma estável; a forma pesada usual do Ca é o CaO, Tab. 12.2)", "revisao": "ia" },
+    { "id": "Fe-Fe2O3", "analito": "Fe", "pesada": "Fe2O3", "a": 2, "b": 1, "precipitado": "Fe₂O₃·xH₂O", "secagem": "calcinar a alta temperatura (valor não dado na p. 330)", "fonte": "Fund8, Exemplo 12.2, p. 330; Tab. 12.2 (Fe como Fe₂O₃), p. 333", "revisao": "ia" },
+    { "id": "Fe3O4-Fe2O3", "analito": "Fe3O4", "pesada": "Fe2O3", "a": 2, "b": 3, "precipitado": "Fe₂O₃·xH₂O", "secagem": "calcinar a alta temperatura", "fonte": "Fund8, Exemplo 12.2(b), p. 330: 3 Fe₂O₃ equivalem a 2 Fe₃O₄", "revisao": "ia" },
+    { "id": "P-Mg2P2O7", "analito": "P", "pesada": "Mg2P2O7", "a": 2, "b": 1, "precipitado": "MgNH₄PO₄", "secagem": "calcinar a Mg₂P₂O₇ (temperatura não dada no livro)", "fonte": "Fund8, Tab. 12.2 (PO₄³⁻ como Mg₂P₂O₇, com MgCl₂ e NH₄Cl), p. 333; MgKPO₄/MgNH₄PO₄ como cristal misto, p. 326", "revisao": "ia" },
+    { "id": "Mg-Mg2P2O7", "analito": "Mg", "pesada": "Mg2P2O7", "a": 2, "b": 1, "precipitado": "MgNH₄PO₄", "secagem": "calcinar a Mg₂P₂O₇ (temperatura não dada no livro)", "fonte": "Fund8, Tab. 12.2 (Mg como Mg₂P₂O₇ com (NH₄)₂HPO₄), p. 333", "revisao": "ia" },
+    { "id": "Ni-NiDMG2", "analito": "Ni", "pesada": "NiDMG2", "a": 1, "b": 1, "precipitado": "Ni(HC₄H₆N₂O₂)₂", "secagem": "secar a 110 °C", "fonte": "Fund8, p. 334 (reação, secagem a 110 °C, composição da fórmula)", "revisao": "ia" },
+    { "id": "Cl-AgCl", "analito": "Cl", "pesada": "AgCl", "a": 1, "b": 1, "precipitado": "AgCl", "secagem": "umidade eliminada acima de 110 °C", "fonte": "Fund8, Tab. 12.2 (Cl⁻ como AgCl), p. 333; Fig. 12.6, p. 328", "revisao": "ia" },
+    { "id": "Ba-BaSO4", "analito": "Ba", "pesada": "BaSO4", "a": 1, "b": 1, "precipitado": "BaSO₄", "secagem": "temperatura não dada em texto (só na curva da Fig. 12.6)", "fonte": "Fund8, Tab. 12.2 (SO₄²⁻ como BaSO₄), p. 333; Fig. 12.6, p. 328", "revisao": "ia" },
+    { "id": "Al-Al2O3", "analito": "Al", "pesada": "Al2O3", "a": 2, "b": 1, "precipitado": "Al₂O₃·xH₂O", "secagem": "acima de 1000 °C; cerca de 650 °C se formado com ureia", "fonte": "Fund8, Tab. 12.2 (Al como Al₂O₃), p. 333; Fig. 12.6 e texto, p. 328", "revisao": "ia" }
+  ],
+  "termograma_oxalato": {
+    "fonte": "Inst5, Fig. 31-5, p. 707 (texto na p. 706): termograma do CaC₂O₄·H₂O puro, 5 °C/min, atmosfera inerte, de Peltier e Duval (1947); temperaturas lidas nos rótulos impressos da figura. Fund8, p. 328: abaixo de 135 °C sai a água não ligada; a 225 °C vira CaC₂O₄; em cerca de 450 °C perde CO e vira CaCO₃; depois CaO + CO₂ (outra termobalança, valores um pouco diferentes: o painel usa só a Fig. 31-5).",
+    "domino_c": [0, 1000],
+    "transicoes": [
+      { "id": "agua", "de": 100, "ate": 226, "antes": "CaC2O4.H2O", "depois": "CaC2O4", "perde": "H2O" },
+      { "id": "co", "de": 346, "ate": 420, "antes": "CaC2O4", "depois": "CaCO3", "perde": "CO" },
+      { "id": "co2", "de": 660, "ate": 840, "antes": "CaCO3", "depois": "CaO", "perde": "CO2" }
+    ],
+    "patamar_final_ate_c": 980,
+    "nota_forma": "A curva entre os patamares é desenhada com forma suave de nossa autoria; só as temperaturas dos rótulos e as massas estequiométricas têm fonte.",
+    "revisao": "ia"
+  },
+  "precipitacao_homogenea_tab_12_1": {
+    "fonte": "Fund8, Tab. 12.1, p. 328 (OCR; reações conferidas linha a linha); ureia: p. 327",
+    "linhas": [
+      { "id": "ureia", "precipitante": "OH⁻", "reagente": "Ureia", "reacao": "(NH₂)₂CO + 3 H₂O → CO₂ + 2 NH₄⁺ + 2 OH⁻", "elementos": "Al, Ga, Th, Bi, Fe, Sn" },
+      { "id": "fosfato-trimetila", "precipitante": "PO₄³⁻", "reagente": "Fosfato de trimetila", "reacao": "(CH₃O)₃PO + 3 H₂O → 3 CH₃OH + H₃PO₄", "elementos": "Zr, Hf" },
+      { "id": "oxalato-etila", "precipitante": "C₂O₄²⁻", "reagente": "Oxalato de etila", "reacao": "(C₂H₅)₂C₂O₄ + 2 H₂O → 2 C₂H₅OH + H₂C₂O₄", "elementos": "Mg, Zn, Ca" },
+      { "id": "sulfato-dimetila", "precipitante": "SO₄²⁻", "reagente": "Sulfato de dimetila", "reacao": "(CH₃O)₂SO₂ + 4 H₂O → 2 CH₃OH + SO₄²⁻ + 2 H₃O⁺", "elementos": "Ba, Ca, Sr, Pb" },
+      { "id": "tricloroacetico", "precipitante": "CO₃²⁻", "reagente": "Ácido tricloroacético", "reacao": "Cl₃CCOOH + 2 OH⁻ → CHCl₃ + CO₃²⁻ + H₂O", "elementos": "La, Ba, Ra" },
+      { "id": "tioacetamida", "precipitante": "H₂S", "reagente": "Tioacetamida", "reacao": "CH₃CSNH₂ + H₂O → CH₃CONH₂ + H₂S", "elementos": "Sb, Mo, Cu, Cd" },
+      { "id": "biacetilo", "precipitante": "DMG", "reagente": "Biacetilo + hidroxilamina", "reacao": "CH₃COCOCH₃ + 2 H₂NOH → DMG + 2 H₂O", "elementos": "Ni" },
+      { "id": "acetoxiquinolina", "precipitante": "HOQ (8-hidroxiquinolina)", "reagente": "8-Acetoxiquinolina", "reacao": "CH₃COOQ + H₂O → CH₃COOH + HOQ", "elementos": "Al, U, Mg, Zn" }
+    ],
+    "revisao": "ia"
+  },
+  "coprecipitacao": {
+    "fonte": "Fund8, Seção 12A.5, p. 324–327; Recuadro 12.1, p. 325",
+    "mecanismos": [
+      { "id": "adsorcao", "rotulo": "Adsorção na superfície", "controle": "equilíbrio", "onde": "sobretudo em coloide coagulado (área específica enorme)", "exemplo": "AgNO₃ preso ao AgCl coagulado", "remedio": "digestão, lavagem com eletrólito volátil e, se preciso, reprecipitação", "digestao": "ajuda", "pagina": "p. 324–326" },
+      { "id": "misto", "rotulo": "Cristal misto", "controle": "equilíbrio", "onde": "coloide ou cristal", "exemplo": "PbSO₄ dentro do BaSO₄; MgKPO₄ no MgNH₄PO₄", "remedio": "separar o íon interferente antes da precipitação final, ou trocar de reagente precipitante", "digestao": "nao-resolve", "pagina": "p. 326" },
+      { "id": "oclusao", "rotulo": "Oclusão", "controle": "cinética", "onde": "só em cristal que cresce rápido", "exemplo": "Ba(NO₃)₂ preso dentro do BaSO₄", "remedio": "crescer devagar (baixa sobresaturação) e digerir", "digestao": "ajuda", "pagina": "p. 326–327" },
+      { "id": "atrapamento", "rotulo": "Aprisionamento mecânico", "controle": "cinética", "onde": "só em cristal; vários cristais crescem juntos", "exemplo": "solução-mãe presa entre cristais que se fundem", "remedio": "crescer devagar (baixa sobresaturação) e digerir", "digestao": "ajuda", "pagina": "p. 326" }
+    ],
+    "revisao": "ia"
+  },
+  "balanca": {
+    "incerteza_mg": 0.1,
+    "didatico": "0,1 mg é um valor de EXEMPLO nosso para a incerteza de leitura de uma balança analítica; não vem do livro.",
+    "analito_mg": 1
+  }
+}

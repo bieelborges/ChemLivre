@@ -1,0 +1,168 @@
+---
+numero: 5
+titulo: "Análise gravimétrica e coloides"
+area: solidos
+resumo: "Sobresaturação relativa e tamanho de partícula, coloides e dupla camada elétrica, coprecipitação e digestão, precipitação homogênea, termograma do oxalato de cálcio, fator gravimétrico e quelantes seletivos."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 5 da trilha Analítica, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Texto-base: entrega externa (docs/entregas-externas/analitica-gravimetria/), conferida afirmação por afirmação contra o livro.
+  Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 12 (cópia local em ESPANHOL, com OCR;
+  as páginas citadas são as dos cabeçalhos dessa cópia: Eq. 12.1 = p. 319, Fig. 12.1 = p. 321, Fig. 12.2 e 12.3 = p. 322, Recuadro 12.1 = p. 325,
+  Fig. 12.5 = p. 327, Tab. 12.1 e Fig. 12.6 = p. 328, Ex. 12.1 = p. 329, Ex. 12.2 = p. 330, Tab. 12.2 = p. 333, DMG = p. 334);
+  [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (em português), Cap. 31, texto p. 706 e Fig. 31-5 p. 707;
+  [Hou] Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 632–633; massas atômicas IUPAC em src/data/estrutura-atomica.json (CRC 84ª ed.).
+  Números: src/data/analitica-gravimetria.json. Modelo: src/lib/analitica-gravimetria.ts.
+  DIVERGÊNCIAS: (1) o contrato citava a Fig. 31-2 do Inst5, mas ela é de carvão; o termograma do CaC2O4·H2O é a Fig. 31-5 (p. 707), e as
+  temperaturas (100, 226, 346, 420, 660, 840 e 980 °C) foram lidas nos rótulos impressos da figura. O Fund8 (p. 328) dá 135, 225 e cerca de 450 °C
+  numa outra termobalança; o painel usa só a Fig. 31-5. (2) A Tab. 12.1 traz H2S e CO3²⁻ (não S²⁻). (3) Por decisão do projeto, o nome
+  do autor da Eq. 12.1 não é usado: a grandeza é a "sobresaturação relativa". (4) Q, S, modos de adição e limiares do painel da cena 1
+  são ESQUEMÁTICOS nossos (o livro só diz "grande" e "pequeno"), assim como a incerteza de 0,1 mg da cena 6 e os 0,25 g da cena 5.
+  Sem TeX no MDX: fórmulas em Unicode.
+*/}
+
+import CamaraDeSobresaturacao from '../../components/analitica-gravimetria/CamaraDeSobresaturacao.svelte';
+import DuplaCamadaEPeptizacao from '../../components/analitica-gravimetria/DuplaCamadaEPeptizacao.svelte';
+import MecanismosCoprecipitacao from '../../components/analitica-gravimetria/MecanismosCoprecipitacao.svelte';
+import PrecipitacaoHomogenea from '../../components/analitica-gravimetria/PrecipitacaoHomogenea.svelte';
+import TermogramaEFatorGravimetrico from '../../components/analitica-gravimetria/TermogramaEFatorGravimetrico.svelte';
+import QuelantesSeletivos from '../../components/analitica-gravimetria/QuelantesSeletivos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="sobresaturacao" titulo="Cristal filtrável ou coloide turvo? Controle a sobresaturação" ancora>
+  <CamaraDeSobresaturacao
+    client:visible
+    descricao="Painel com três controles em passos: concentração dos reagentes (diluída, média, concentrada), temperatura da solução (fria, ambiente, quente) e modo de adição (jato rápido, gotejar com agitação, gerar na solução com ureia). Mostra um béquer com partículas, um filtro e um medidor logarítmico da sobresaturação relativa (Q menos S) dividido por S, com três zonas: cristal, meio e coloide. Sobresaturação alta dá muitas partículas minúsculas que atravessam o filtro; baixa dá poucos cristais grandes retidos."
+  />
+  <Legenda>
+    Concentre, esfrie e despeje de uma vez: a <Termo id="supersaturacao-relativa">sobresaturação relativa</Termo> dispara e a <Termo id="nucleacao-e-crescimento">nucleação</Termo> vence o crescimento. Dilua, aqueça e goteje: poucos cristais grandes, fáceis de filtrar.
+  </Legenda>
+  <EntendaMelhor titulo="Q, S e a disputa entre nucleação e crescimento">
+    **A grandeza.** Em gravimetria preferem-se partículas grandes: filtram e lavam melhor e costumam sair mais puras *(Fund8, p. 319)*. O tamanho se relaciona com a sobresaturação relativa, (Q − S)/S, em que Q é a concentração do soluto num dado instante e S a sua solubilidade no equilíbrio *(Eq. 12.1, p. 319)*. Estudos citados pelo livro mostram que o tamanho de partícula é inversamente proporcional à sobresaturação relativa média durante a adição do reagente: (Q − S)/S grande tende a coloide, pequeno tende a cristal *(p. 319)*.
+
+    **Duas competidoras.** Na nucleação, no máximo quatro ou cinco íons, átomos ou moléculas se agrupam num sólido estável; no crescimento, o soluto se deposita em núcleos que já existem *(p. 319)*. A nucleação acelera muito com a sobresaturação; o crescimento, só moderadamente *(p. 319–320)*. Com (Q − S)/S alto, nascem muitas partículas pequenas; com (Q − S)/S baixo, as poucas existentes crescem *(p. 320)*. Um coloide tem partículas de 10⁻⁷ a 10⁻⁴ cm, que não sedimentam e não filtram bem; os cristais úteis têm décimos de milímetro ou mais *(p. 319)*.
+
+    **Três alavancas.** Temperatura alta aumenta S; diluir as soluções e adicionar o reagente devagar, com boa agitação, diminuem Q *(p. 320)*. Quando S depende do pH, também dá para ajustá-lo: o oxalato de cálcio se forma primeiro em meio levemente ácido, onde é um pouco solúvel, e a precipitação é completada com amônia aos poucos *(p. 320)*. A terceira linha do painel, gerar o reagente dentro da solução, é a cena 4.
+
+    **Limites.** Quando S é desprezível frente a Q, como nos hidróxidos de Fe(III), Al(III) e Cr(III) e nos sulfetos de metais pesados, só se obtêm coloides *(p. 320)*. O próprio livro avisa que o modelo é imperfeito: o AgCl forma coloide, embora sua solubilidade molar seja parecida com a do BaSO₄, que forma cristais *(nota 3, p. 320)*. Os valores de Q, S e a fração do excesso de cada modo de adição, assim como os limiares das zonas, são esquemáticos, nossos: o livro só diz "grande" e "pequeno".
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="coloides-peptizacao" titulo="Por que o AgCl coagulado volta a turvar quando lavado com água pura">
+  <DuplaCamadaEPeptizacao
+    client:visible
+    descricao="Duas partículas de cloreto de prata com íons Ag⁺ adsorvidos na superfície e uma camada de contra-íons NO₃⁻ ao redor. Três botões: coágulo antes de lavar, lavar com água pura e lavar com HNO₃ diluído. Na água pura a camada de contra-íons incha, as partículas se afastam e atravessam o filtro, deixando o filtrado turvo; com HNO₃ diluído a camada fica fina, o coágulo fica retido e o filtrado sai límpido."
+  />
+  <Legenda>
+    Íons adsorvidos e contra-íons formam uma dupla camada que mantém o <Termo id="suspensao-coloidal">coloide</Termo> disperso. Água pura na lavagem a incha e provoca <Termo id="peptizacao">peptização</Termo>; um eletrólito volátil, como HNO₃ diluído, evita a perda.
+  </Legenda>
+  <EntendaMelhor titulo="Dupla camada elétrica, coagulação e peptização">
+    **Por que o coloide é estável.** Todas as partículas têm carga do mesmo sinal, vinda de íons adsorvidos na superfície; por isso se repelem *(Fund8, p. 320–321)*. A carga da partícula é a do íon da rede que está em excesso no fim da precipitação: com excesso de Ag⁺, as de AgCl ficam positivas *(p. 321)*. A camada de Ag⁺ adsorvido (adsorção primária) e uma camada de contra-íons negativos, sobretudo NO₃⁻, na solução ao redor formam a dupla camada elétrica *(Fig. 12.1, p. 321; Fig. 12.3, p. 322)*.
+
+    **Coagular.** Duas partículas só se aglomeram se chegarem perto o bastante para as forças de curto alcance agirem; a carga efetiva as mantém afastadas a pelo menos 2d, em que d é a espessura da camada de contra-íons *(Fig. 12.2 e 12.3, p. 322)*. Aquecer reduz os íons adsorvidos e dá energia para vencer a barreira; agitar ajuda; mais eficaz é aumentar o eletrólito, que afina a camada de contra-íons *(p. 322–323)*.
+
+    **Peptização e a escolha da lavagem.** Ao lavar o coágulo, parte do eletrólito sai do líquido que molha as partículas, a camada de contra-íons volta a crescer, a repulsão reaparece e o coloide se redispersa: o líquido de lavagem sai turvo *(p. 323)*. O livro resolve assim: lavar com solução de um eletrólito que volatilize na secagem e na calcinação, como o AgCl com HNO₃ diluído; o precipitado até se contamina com o ácido, mas ele evapora na estufa *(p. 323)*. O desenho é um esquema fora de escala; as espessuras são de desenho.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="coprecipitacao-digestao" titulo="Impurezas que caem junto: quatro rotas de coprecipitação">
+  <MecanismosCoprecipitacao
+    client:visible
+    descricao="Painel com quatro botões, um para cada mecanismo de coprecipitação (adsorção na superfície, cristal misto, oclusão e aprisionamento mecânico), e um botão que liga a digestão na água-mãe. A figura mostra uma rede de íons com impurezas em losango: na superfície, no lugar de um íon da rede, num bolsão interno ou entre dois cristais. Com a digestão, a adsorção diminui, a oclusão e o aprisionamento saem, e o cristal misto continua. Uma ficha diz onde ocorre, um exemplo e como reduzir."
+  />
+  <Legenda>
+    <Termo id="coprecipitacao">Coprecipitação</Termo> é o arraste de impurezas solúveis durante a formação do sólido: por adsorção, cristal misto, oclusão ou aprisionamento. A <Termo id="digestao-gravimetrica">digestão</Termo> a quente ajuda em três; no cristal misto, separe o interferente antes.
+  </Legenda>
+  <EntendaMelhor titulo="Os quatro tipos de coprecipitação, digestão e reprecipitação">
+    **O que é.** Coprecipitação é a separação de compostos normalmente solúveis junto com o precipitado, durante a sua formação; contaminar o sólido com outra substância cujo produto de solubilidade foi ultrapassado não conta *(Fund8, p. 324)*. Há quatro tipos: adsorção na superfície e cristal misto, que são processos de equilíbrio; oclusão e aprisionamento mecânico, controlados pela cinética de crescimento *(p. 324)*.
+
+    1. **Adsorção na superfície.** Importante em sólidos de grande área específica, como os coloides coagulados; um sólido cristalino tem área de 30 a 300 cm²/g, um coloide chega a cerca de 3 × 10⁶ cm²/g *(p. 324–325, Recuadro 12.1)*. O contaminante é o íon da rede adsorvido mais o contra-íon: AgNO₃ no AgCl *(p. 324)*. Digestão, lavagem com eletrólito volátil e, nos casos graves, reprecipitação reduzem o problema *(p. 324–326)*.
+    2. **Cristal misto.** Um íon estranho ocupa o lugar de um íon da rede; exige mesma carga, tamanhos que não difiram em mais de 5% e sais da mesma classe cristalina, como PbSO₄ no BaSO₄ ou MgKPO₄ no MgNH₄PO₄ *(p. 326)*. O livro diz que há pouco a fazer: separar o interferente antes da precipitação final ou trocar de reagente *(p. 326)*.
+    3. **Oclusão.** Íons estranhos da camada de contra-íons ficam presos dentro de um cristal que cresce depressa *(p. 326)*.
+    4. **Aprisionamento mecânico.** Vários cristais crescem juntos e prendem porções da solução em pequenos vazios *(p. 326)*. Oclusão e aprisionamento ficam mínimos com crescimento lento, isto é, sobresaturação baixa, e a digestão ajuda muito *(p. 326)*.
+
+    **Digestão.** Manter o precipitado por uma hora ou mais na solução quente em que se formou: no coloide expulsa água e dá massa mais densa; nos cristais, dissolução e recristalização contínuas, que melhoram a pureza e a filtração, sem agitação *(p. 323–324)*. A reprecipitação, redissolver e precipitar de novo, serve para coloides como os hidróxidos de Fe(III) e Al(III), que adsorvem hidróxidos de Zn, Cd e Mn *(p. 326)*.
+
+    **Erro de sinal.** Se o contaminante não contém o analito, o erro é sempre positivo; se contém, pode ser positivo ou negativo. No BaSO₄, o Ba(NO₃)₂ ocluído dá erro positivo (massa molar maior) e o BaCl₂ ocluído, negativo *(p. 326–327)*. O que muda com a digestão no desenho é esquemático.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="precipitacao-homogenea" titulo="Gerar o precipitante dentro da solução elimina o excesso local">
+  <PrecipitacaoHomogenea
+    client:visible
+    descricao="Dois béqueres lado a lado. À esquerda, adição direta de amônia: o OH⁻ se concentra onde a gota cai e forma uma massa gelatinosa. À direita, ureia a quase 100 °C: o OH⁻ aparece aos poucos em todo o volume e o sólido fica denso. Um controle em passos avança o tempo, de início a fim. Oito botões escolhem uma linha da Tabela 12.1, com reagente gerador, reação, íon precipitante e elementos que precipitam."
+  />
+  <Legenda>
+    Na <Termo id="precipitacao-homogenea">precipitação homogênea</Termo>, uma reação lenta gera o precipitante em toda a solução: não há excesso local, a sobresaturação fica baixa e o sólido sai denso, puro e fácil de filtrar.
+  </Legenda>
+  <EntendaMelhor titulo="Hidrólise lenta no próprio frasco e a Tabela 12.1">
+    **A ideia.** Em vez de adicionar o reagente de fora, uma reação química lenta gera o agente precipitante dentro da solução do analito. Não pode haver excesso local, porque o agente aparece aos poucos e em todo o volume e reage na hora; a sobresaturação relativa fica baixa durante toda a precipitação *(Fund8, p. 327)*. Os sólidos assim formados, coloidais ou cristalinos, costumam ser mais puros e mais fáceis de filtrar *(p. 327)*.
+
+    **Ureia.** A reação é (NH₂)₂CO + 3 H₂O → CO₂ + 2 NH₄⁺ + 2 OH⁻; é lenta logo abaixo de 100 °C e leva de 1 a 2 horas *(p. 327)*. Os hidróxidos de Fe(III) e de alumínio, formados por adição direta de base, são massas volumosas, gelatinosas, sujas e difíceis de filtrar; com OH⁻ gerado aos poucos, saem massas densas e muito mais puras *(p. 327, Fig. 12.5)*.
+
+    **Outros geradores.** A Tabela 12.1 reúne os métodos do livro *(p. 328)*; os botões da figura trazem as reações e os elementos de cada linha. Atenção: o precipitante gerado nem sempre é um íon simples: a tioacetamida libera H₂S, e o biacetilo com hidroxilamina forma a dimetilglioxima no próprio meio. O desenho é esquemático: o número de pontos e o tamanho dos sólidos são ilustração.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="termogravimetria-fg" titulo="Da balança térmica ao cálculo: escolha o patamar e aplique o fator gravimétrico">
+  <TermogramaEFatorGravimetrico
+    client:visible
+    descricao="Curva termogravimétrica do oxalato de cálcio mono-hidratado: massa em porcentagem da inicial contra a temperatura, de 0 a 1000 graus Celsius, com quatro patamares (CaC₂O₄·H₂O, CaC₂O₄, CaCO₃ e CaO) e as temperaturas lidas na figura do livro. Um controle em passos de 20 graus move um marcador sobre a curva, e dois botões levam ao patamar de CaCO₃ ou de CaO. Abaixo, a fórmula viva do fator gravimétrico mostra, para o cálcio e a forma escolhida, a razão a/b, as duas massas molares e o valor de FG."
+  />
+  <Legenda>
+    O termograma mostra em que temperatura o sólido tem composição definida e vira forma pesável. O <Termo id="fator-gravimetrico">fator gravimétrico</Termo> converte a massa pesada na do analito pela estequiometria; trocar de patamar muda a fórmula e o FG.
+  </Legenda>
+  <EntendaMelhor titulo="Termograma do CaC₂O₄·H₂O e fator gravimétrico">
+    **Secar e calcinar.** Depois de filtrado, o precipitado é aquecido até massa constante: sai o solvente e as espécies voláteis arrastadas, e alguns sólidos são calcinados até um composto de composição conhecida, a forma pesável *(Fund8, p. 327)*. A temperatura necessária varia muito: o AgCl perde a umidade acima de 110 °C; o óxido de alumínio hidratado só fica anidro acima de 1000 °C, ou cerca de 650 °C quando precipitado com ureia *(Fig. 12.6, p. 328)*. Um termograma é o registro da massa contra a temperatura numa termobalança *(p. 328–329)*.
+
+    **O oxalato de cálcio.** Na Fig. 31-5, a 5 °C/min em atmosfera inerte, as regiões horizontais mostram em que faixas cada composto de cálcio é estável *(Inst5, p. 706–707)*. Lendo os rótulos da figura: o CaC₂O₄·H₂O começa a perder água perto de 100 °C e chega ao CaC₂O₄ em 226 °C; o CaC₂O₄ decompõe-se entre 346 e 420 °C em CaCO₃; o CaCO₃ passa a CaO entre 660 e 840 °C, e a figura marca o patamar do CaO até 980 °C *(p. 707)*. As perdas vêm da estequiometria, com as massas atômicas IUPAC: 12,33% de H₂O, 19,17% de CO e 30,12% de CO₂ da massa inicial de 146,11 g/mol, o que deixa 87,67% (CaC₂O₄), 68,50% (CaCO₃) e 38,38% (CaO). O Fund8 descreve as mesmas etapas com 135, 225 e cerca de 450 °C, numa outra termobalança *(p. 328)*; a forma que se pesa depende muito da temperatura de calcinação *(p. 328)*. Entre os degraus, a curva do painel é um S suave desenhado por nós; os pontos de partida dos botões, 540 e 910 °C, são os centros dos patamares de CaCO₃ e de CaO.
+
+    **Fator gravimétrico.** A conta do livro é a estequiometria do elemento que se conserva: no Exemplo 12.1, 1 mol de CaO contém 1 mol de Ca *(p. 329)*; no 12.2, 3 mol de Fe₂O₃ equivalem a 2 mol de Fe₃O₄ *(p. 330)*. Resumindo em FG = (a/b) · MM(analito) ÷ MM(forma pesada), fórmula nossa a partir desses exemplos; o glossário define FG como a proporção estequiométrica entre o analito e o sólido pesado *(p. G-8)*. Para o cálcio, FG = 0,7147 pesando CaO (Ex. 12.1) e 0,4004 pesando CaCO₃; para Fe₃O₄ em Fe₂O₃, a/b = 2/3 e FG = 0,9666. A porcentagem do analito é m(pesada) · FG ÷ m(amostra) × 100. Os 0,2500 g do painel são exemplo nosso. Como os cálculos saem direto de massas e massas molares, não precisam de calibração *(margem da p. 332)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="quelantes-seletivos" titulo="Quelantes orgânicos: seletivos e com menor erro relativo na balança">
+  <QuelantesSeletivos
+    client:visible
+    descricao="Esquema plano do bis(dimetilglioximato)níquel(II): o níquel no centro, ligado a quatro nitrogênios de duas moléculas de dimetilglioxima, com dois anéis de cinco membros e duas ligações de hidrogênio O–H···O, uma acima e outra abaixo. Abaixo, sete botões escolhem um sistema gravimétrico, do analito à forma pesada. Barras comparam 1 mg do analito puro com a massa do sólido lido na balança e o erro relativo para uma incerteza de leitura de 0,1 mg: no níquel, 1 mg vira cerca de 4,92 mg de sólido."
+  />
+  <Legenda>
+    Quelantes neutros, como a dimetilglioxima, dão precipitados seletivos de massa molar alta. O <Termo id="fator-gravimetrico">fator gravimétrico</Termo> pequeno faz a balança ler mais sólido por miligrama de metal e reduz o erro relativo.
+  </Legenda>
+  <EntendaMelhor titulo="Precipitantes orgânicos, pH e o efeito de amplificação de massa">
+    **Reagentes inorgânicos e orgânicos.** A maioria dos agentes inorgânicos da Tabela 12.2 é pouco seletiva; já certos reagentes orgânicos formam compostos de coordenação neutros e pouco solúveis, com anéis de cinco ou seis membros (quelatos) *(Fund8, p. 332–333)*. Os quelatos são pouco polares, de baixa solubilidade em água, costumam ter cor intensa e perdem a umidade em temperaturas baixas *(p. 332–333)*.
+
+    **8-Hidroxiquinolina (oxina).** Cerca de duas dúzias de cátions formam quelatos pouco solúveis com ela; as solubilidades variam muito de um cátion para outro e dependem do pH, porque a oxina está sempre desprotonada na reação, o que permite seletividade alta pelo controle do pH *(p. 333–334)*.
+
+    **Dimetilglioxima (DMG).** Em solução levemente alcalina, precipita o níquel(II) como sólido vermelho vivo, que se seca a 110 °C e tem a composição da fórmula; é tão volumoso que só se manejam pequenas quantidades de níquel, e sobe pelas paredes do recipiente na filtração e na lavagem *(p. 334)*. O complexo é plano, com ligações de hidrogênio intramoleculares O–H···O; a especificidade vem da baixa solubilidade do complexo, não de uma constante de estabilidade excepcional, e o Pd(II) também precipita nessas condições *(Hou, p. 632–633, Fig. 21.28a)*. O desenho é um esquema fora de escala.
+
+    **Amplificação de massa.** Cada mol de Ni²⁺ dá um mol de Ni(HC₄H₆N₂O₂)₂ (288,91 g/mol; Ni = 58,69 g/mol), então FG = 0,2032 e 1 mg de níquel vira cerca de 4,92 mg de sólido. Se a balança tem incerteza fixa, o erro relativo cai na mesma proporção. Essa relação é dedução nossa a partir da definição de FG; a incerteza de 0,1 mg do painel é exemplo nosso. Para o BaSO₄ (1,70 mg de sólido por mg de Ba), o ganho é bem menor.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Gravimetria por volatilização:** determinação de água e de dióxido de carbono por perda ou captura de massa *(Fund8, p. 335–336)*.
+- **Grupos funcionais orgânicos** por precipitação ou volatilização seletiva *(Fund8, Tab. 12.4, p. 335)*.
+- **Termogravimetria de misturas:** o Ca, o Sr e o Ba precipitados como oxalatos podem ser quantificados juntos por um só termograma *(Inst5, Fig. 31-6, p. 706–707)*.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="gravimetria-01" numero={1} />
+<Questao id="gravimetria-02" numero={2} />
+<Questao id="gravimetria-03" numero={3} />
+<Questao id="gravimetria-04" numero={4} />
+<Questao id="gravimetria-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 12, p. 317–336, e Glossário, p. G-8.
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed., Cap. 31, Seção 31A, p. 704–707 (Fig. 31-5, p. 707).
+- C. E. Housecroft e A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Cap. 21, p. 632–633.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., massas atômicas padrão (p. 1-12 a 1-14), via `src/data/estrutura-atomica.json`.
