@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um forno de grafite analisa urina e o fundo vale A ≈ 1. Como a lâmpada contínua de D₂ ajuda a obter só a absorção dos átomos?",
+  "alternativas": [
+    {
+      "texto": "A fenda larga faz a luz contínua ser absorvida pelos átomos só numa fração mínima, então a lâmpada de D₂ mede basicamente o fundo; subtraindo esse valor da leitura da lâmpada de cátodo oco, que mede átomos mais fundo, sobra a absorção dos átomos.",
+      "correta": true,
+      "porque": "A_atômica = A_HCL − A_D₂ (Inst5, Fig. 9-14, p. 205)."
+    },
+    {
+      "texto": "A lâmpada de D₂ aumenta a temperatura do forno e destrói as partículas que espalham a luz.",
+      "correta": false,
+      "porque": "Ela é só uma fonte de luz contínua; não aquece nem destrói a matriz."
+    },
+    {
+      "texto": "A lâmpada de D₂ mede a absorção dos átomos, e a de cátodo oco mede o fundo; a diferença é o analito.",
+      "correta": false,
+      "porque": "É o contrário: a linha estreita da lâmpada de cátodo oco vê átomos mais fundo; a banda larga do D₂ vê quase só o fundo."
+    },
+    {
+      "texto": "A lâmpada de D₂ corrige o fundo em qualquer comprimento de onda, inclusive no visível.",
+      "correta": false,
+      "porque": "A saída do D₂ no visível é baixa; o método não serve acima de cerca de 350 nm (p. 205)."
+    }
+  ],
+  "dicas": [
+    "Quanto da luz de uma fenda larga cabe dentro da linha atômica?",
+    "O que atenua igualmente a linha da lâmpada de cátodo oco e a luz do D₂?",
+    "Releia a cena 5."
+  ],
+  "resolucao": "Fumaça e bandas largas atenuam as duas lâmpadas por igual. Os átomos, porém, só atenuam a linha estreita da lâmpada de cátodo oco, não a luz larga do D₂. A diferença A_HCL − A_D₂ cancela o fundo e deixa os átomos (Inst5, p. 205).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 9, Seção 9C-1, p. 204–206, Fig. 9-14",
+    "dados": "as alternativas erradas são nossas; o fundo A ≈ 1 em urina e sangue é do livro (p. 206)."
+  },
+  "modulo": "absorcao-atomica",
+  "revisao": "ia"
+}

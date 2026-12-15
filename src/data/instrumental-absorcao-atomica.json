@@ -1,0 +1,136 @@
+{
+  "_leia": "Dados do módulo M17 da trilha Instrumental (Espectrometria de Absorção Atômica: chama e forno de grafite). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR); [CRC-84] CRC Handbook of Chemistry and Physics, 84ª ed. 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). [PENDENTE_FONTE] marca valor sem fonte conferida. Todos os registros: revisao = ia.",
+  "revisao": "ia",
+  "linhas_atomicas": {
+    "fonte": "Linhas de ressonância usadas em absorção atômica. Ca, Fe, Pb, Mg e Hg: CRC-84, Seção 10 (NIST Atomic Transition Probability Tables), p. 10-95, 10-104, 10-109, 10-113 e 10-115 (comprimentos em ångström no OCR; a folha do OCR traz dois números de página, então a página exata é a do mapa de fontes). Na: Inst5, p. 185 (fluorescência em 5890 e 5896 Å) e p. 201 (pico em 589,6 nm); as linhas D do Na não saíram no OCR da tabela do CRC-84. Mg: também Inst5, p. 185; Hg: também Inst5, p. 200 (253,7 nm); Pb: também Inst5, Prob. 9-20, p. 213. Massas atômicas: valores padrão arredondados (IUPAC).",
+    "itens": [
+      { "id": "na", "elemento": "Na", "lambda_nm": 589.0, "massa_atomica": 22.99, "fonte": "Inst5, p. 185 e 201 (589,0 e 589,6 nm)", "revisao": "ia" },
+      { "id": "ca", "elemento": "Ca", "lambda_nm": 422.7, "massa_atomica": 40.08, "fonte": "CRC-84, p. 10-95 (4226,7 Å)", "revisao": "ia" },
+      { "id": "mg", "elemento": "Mg", "lambda_nm": 285.2, "massa_atomica": 24.31, "fonte": "CRC-84, p. 10-113 (2852,1 Å); Inst5, p. 185", "revisao": "ia" },
+      { "id": "fe", "elemento": "Fe", "lambda_nm": 248.3, "massa_atomica": 55.85, "fonte": "CRC-84, p. 10-104 (2483,27 Å)", "revisao": "ia" },
+      { "id": "pb", "elemento": "Pb", "lambda_nm": 283.3, "massa_atomica": 207.2, "fonte": "CRC-84, p. 10-109 (2833,09 Å); Inst5, Prob. 9-20, p. 213", "revisao": "ia" },
+      { "id": "hg", "elemento": "Hg", "lambda_nm": 253.7, "massa_atomica": 200.59, "fonte": "CRC-84, p. 10-115 (2536,52 Å); Inst5, p. 200 (vapor frio)", "revisao": "ia" }
+    ]
+  },
+  "larguras_de_linha": {
+    "fonte": "Linha de absorção atômica: 0,002 a 0,005 nm (Inst5, p. 201; Fund8, p. 871). Largura natural da ordem de 10⁻⁴ Å = 10⁻⁵ nm (Inst5, Ex. 8-1, p. 186); alargamento Doppler cerca de duas ordens de grandeza maior e alargamento por pressão de duas a três ordens (p. 187). Banda efetiva de bons monocromadores: da ordem de 1 Å = 0,1 nm (Inst5, p. 202).",
+    "linha_absorcao_min_nm": 0.002,
+    "linha_absorcao_max_nm": 0.005,
+    "linha_atomica_exemplo_nm": 0.003,
+    "fendas_nm": [0.1, 0.2, 1.0],
+    "fendas_fonte": "0,1 nm é a banda de bons monocromadores (Inst5, p. 202); 0,2 e 1,0 nm são exemplos nossos (monocromador comum), como no contrato do módulo.",
+    "linha_hcl_exemplo_nm": 0.001,
+    "linha_hcl_fonte": "Nosso: o livro diz só que a linha da lâmpada é bem mais estreita que a de absorção, porque a lâmpada opera a temperatura menor que o atomizador (Inst5, p. 201). 0,001 nm é exemplo nosso.",
+    "temperaturas_doppler_k": { "chama": 2500, "hcl": 400 },
+    "temperaturas_fonte": "Chama 2500 K: valor do Ex. 8-2 do Inst5, p. 188. Lâmpada 400 K: exemplo nosso (o livro só diz 'abaixo da temperatura do atomizador', p. 201).",
+    "revisao": "ia"
+  },
+  "boltzmann": {
+    "fonte": "Inst5, Eq. 8-1 e Ex. 8-2, p. 188: Na, linha 3p → 3s em 5893 Å, g1/g0 = 6/2 = 3; N1/N0 = 1,72 × 10⁻⁴ a 2500 K e 1,79 × 10⁻⁴ a 2510 K (aumento de 4 %); só cerca de 0,017 % dos átomos estão excitados a 2500 K. O livro usa k arredondado (1,38 × 10⁻²³ J/K; o OCR mostra 1,28 por erro).",
+    "lambda_na_angstrom": 5893,
+    "g1_sobre_g0": 3,
+    "t1_k": 2500,
+    "t2_k": 2510,
+    "n1_sobre_n0_t1": 1.72e-4,
+    "n1_sobre_n0_t2": 1.79e-4,
+    "revisao": "ia"
+  },
+  "chamas_tab_9_1": {
+    "fonte": "Inst5, Tab. 9-1, p. 195. Temperaturas em °C; velocidades máximas de queima em cm/s. O texto da p. 195 diz que com ar as chamas ficam entre 1700 e 2400 °C e só atomizam amostras que se decompõem com facilidade; amostras mais refratárias pedem oxigênio ou óxido nitroso como oxidante.",
+    "itens": [
+      { "id": "gas-ar", "combustivel": "Gás natural", "oxidante": "Ar", "t_min_c": 1700, "t_max_c": 1900, "v_min_cm_s": 39, "v_max_cm_s": 43, "fonte": "Inst5, Tab. 9-1, p. 195", "revisao": "ia" },
+      { "id": "gas-o2", "combustivel": "Gás natural", "oxidante": "O₂", "t_min_c": 2700, "t_max_c": 2800, "v_min_cm_s": 370, "v_max_cm_s": 390, "fonte": "Inst5, Tab. 9-1, p. 195", "revisao": "ia" },
+      { "id": "h2-ar", "combustivel": "H₂", "oxidante": "Ar", "t_min_c": 2000, "t_max_c": 2100, "v_min_cm_s": 300, "v_max_cm_s": 440, "fonte": "Inst5, Tab. 9-1, p. 195", "revisao": "ia" },
+      { "id": "h2-o2", "combustivel": "H₂", "oxidante": "O₂", "t_min_c": 2550, "t_max_c": 2700, "v_min_cm_s": 900, "v_max_cm_s": 1400, "fonte": "Inst5, Tab. 9-1, p. 195", "revisao": "ia" },
+      { "id": "c2h2-ar", "combustivel": "Acetileno", "oxidante": "Ar", "t_min_c": 2100, "t_max_c": 2400, "v_min_cm_s": 158, "v_max_cm_s": 266, "fonte": "Inst5, Tab. 9-1, p. 195", "revisao": "ia" },
+      { "id": "c2h2-o2", "combustivel": "Acetileno", "oxidante": "O₂", "t_min_c": 3050, "t_max_c": 3150, "v_min_cm_s": 1100, "v_max_cm_s": 2480, "fonte": "Inst5, Tab. 9-1, p. 195", "revisao": "ia" },
+      { "id": "c2h2-n2o", "combustivel": "Acetileno", "oxidante": "N₂O", "t_min_c": 2600, "t_max_c": 2800, "v_min_cm_s": 285, "v_max_cm_s": 285, "fonte": "Inst5, Tab. 9-1, p. 195", "revisao": "ia" }
+    ],
+    "refratarios": "O contrato cita Al, Si, Ti e V como casos de N₂O–acetileno; o Inst5 (p. 195) diz só 'amostras mais refratárias': a lista de elementos é [PENDENTE_FONTE] (o Inst5, p. 204, cita Ti, Zr e W como formadores de óxidos refratários no espalhamento).",
+    "queimador": "Queimador de fluxo laminar de pré-mistura: as gotas grandes escorrem para o dreno, a chama tem 5 a 10 cm de comprimento (Inst5, p. 197). Se o fluxo de gás cai abaixo da velocidade de queima, a chama volta ao queimador (flashback) e a câmara de mistura contém mistura potencialmente explosiva (p. 195 e 197)."
+  },
+  "perfis_chama": {
+    "fonte": "Forma qualitativa da Fig. 9-4, Inst5, p. 196: o magnésio passa por um máximo de absorbância aproximadamente no meio da chama (átomos que se formam e depois se oxidam); a prata sobe da base para a periferia (óxido difícil de formar); o cromo, que forma óxidos muito estáveis, só diminui desde a base. A Fig. 9-3 (p. 196) é o perfil de temperatura de uma chama de gás natural e ar: máximo a cerca de 1 cm da zona primária. Os valores numéricos das curvas do painel são NOSSOS (a figura do livro não é tabelada).",
+    "elementos": [
+      { "id": "mg", "rotulo": "Mg", "h1": 0.45, "h2": 0.8, "comportamento": "sobe, passa por um máximo e cai (oxidação na zona secundária)", "fonte": "Inst5, Fig. 9-4, p. 196", "revisao": "ia" },
+      { "id": "ag", "rotulo": "Ag", "h1": 0.3, "h2": 40, "comportamento": "sobe continuamente da base para a periferia", "fonte": "Inst5, Fig. 9-4, p. 196", "revisao": "ia" },
+      { "id": "cr", "rotulo": "Cr", "h1": 0.02, "h2": 0.35, "comportamento": "só diminui desde o início do queimador (óxidos muito estáveis)", "fonte": "Inst5, Fig. 9-4, p. 196", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "forno_grafite": {
+    "fonte": "Inst5, Seção 9A-2, p. 197–199, Fig. 9-6 e 9-7; Fund8, Seção 28B.4, p. 865–866, Fig. 28.13.",
+    "etapas": [
+      { "id": "secagem", "rotulo": "Secagem", "t_min_c": 110, "t_max_c": 110, "duracao_s": 20, "fonte": "Temperatura: Fund8, p. 865 ('generalmente 110 °C'); duração: Inst5, Fig. 9-7, p. 199 (20 s, amostra de 2 µL de suco de laranja).", "revisao": "ia" },
+      { "id": "pirolise", "rotulo": "Pirólise (incineração)", "t_min_c": 300, "t_max_c": 1200, "duracao_s": 60, "fonte": "Temperatura: Fund8, p. 865 (300–1200 °C, a matéria orgânica vira cinzas, H₂O e CO₂); duração: Inst5, Fig. 9-7, p. 199 (60 s).", "revisao": "ia" },
+      { "id": "atomizacao", "rotulo": "Atomização", "t_min_c": 2000, "t_max_c": 3000, "duracao_s": 3, "fonte": "Temperatura: Inst5, p. 198 e Fund8, p. 865 (2000 a 3000 °C; a atomização leva de milissegundos a segundos). Os 3 s do desenho são exemplo nosso, só para dar largura ao degrau.", "revisao": "ia" },
+      { "id": "limpeza", "rotulo": "Limpeza", "t_min_c": null, "t_max_c": null, "duracao_s": 10, "fonte": "[PENDENTE_FONTE]: nenhum dos dois livros do acervo descreve a etapa de limpeza nem lhe dá temperatura; a duração do desenho (10 s) é exemplo nosso.", "revisao": "ia" }
+    ],
+    "gas": "Dois fluxos de gás inerte: o externo impede a entrada de ar e a combustão do tubo; o interno exclui o ar e leva embora os vapores da matriz nos dois primeiros estágios (Inst5, p. 198; Fund8, p. 866). Quando o fluxo interno para na atomização: [PENDENTE_FONTE].",
+    "tubo": "Tubo de grafite com cerca de 5 cm e diâmetro interno um pouco menor que 1 cm; plataforma de L'vov adia a atomização até a temperatura do gás estabilizar; revestimento de carbono pirolítico sela os poros (Inst5, p. 198; Fund8, p. 865–866).",
+    "volume_ul_min": 0.5,
+    "volume_ul_max": 10,
+    "volume_fonte": "Inst5, p. 199 (0,5 a 10 µL).",
+    "residencia_forno_s": 1,
+    "residencia_chama_s": 1e-4,
+    "residencia_fonte": "Forno: 'um segundo ou mais' (Inst5, p. 197; Fund8, p. 865). Chama: cerca de 10⁻⁴ s (Inst5, p. 197).",
+    "limitacoes": "Precisão relativa de 5 a 10 % contra 1 % ou melhor na chama; vários minutos por elemento; faixa analítica quase sempre menor que duas ordens de grandeza (Inst5, p. 199).",
+    "sinal": "O sinal sobe a um máximo poucos segundos após a ignição e cai a zero em geral em menos de 1 s; a análise usa a altura (ou a área) do pico (Inst5, p. 198).",
+    "revisao": "ia"
+  },
+  "comparativo_faas_gfaa": {
+    "fonte": "Inst5, Tab. 9-3, p. 211 (limites de detecção em ng/mL; colunas 2 e 3: AAS de chama e AAS eletrotérmica; valores lidos do OCR). Texto da Seção 9D-5, p. 210: para muitos elementos, 1 a 20 ng/mL na chama e 0,002 a 0,01 ng/mL na atomização eletrotérmica; erro relativo de 1 a 2 % na chama e 5 a 10 vezes maior no forno. As razões FAAS/GFAA são calculadas por nós a partir da tabela e vão de 50 vezes (Ca) a 40 000 vezes (Zn) (o contrato dizia 100 a 1000 vezes: divergência declarada).",
+    "itens": [
+      { "id": "al", "elemento": "Al", "faas": 30, "gfaa": 0.005 },
+      { "id": "as", "elemento": "As", "faas": 100, "gfaa": 0.02 },
+      { "id": "ca", "elemento": "Ca", "faas": 1, "gfaa": 0.02 },
+      { "id": "cd", "elemento": "Cd", "faas": 1, "gfaa": 0.0001 },
+      { "id": "cr", "elemento": "Cr", "faas": 3, "gfaa": 0.01 },
+      { "id": "cu", "elemento": "Cu", "faas": 2, "gfaa": 0.002 },
+      { "id": "fe", "elemento": "Fe", "faas": 5, "gfaa": 0.005 },
+      { "id": "hg", "elemento": "Hg", "faas": 500, "gfaa": 0.1 },
+      { "id": "mg", "elemento": "Mg", "faas": 0.1, "gfaa": 0.00002 },
+      { "id": "mn", "elemento": "Mn", "faas": 2, "gfaa": 0.0002 },
+      { "id": "mo", "elemento": "Mo", "faas": 30, "gfaa": 0.005 },
+      { "id": "na", "elemento": "Na", "faas": 2, "gfaa": 0.0002 },
+      { "id": "ni", "elemento": "Ni", "faas": 5, "gfaa": 0.02 },
+      { "id": "pb", "elemento": "Pb", "faas": 10, "gfaa": 0.002 },
+      { "id": "sn", "elemento": "Sn", "faas": 20, "gfaa": 0.1 },
+      { "id": "v", "elemento": "V", "faas": 20, "gfaa": 0.1 },
+      { "id": "zn", "elemento": "Zn", "faas": 2, "gfaa": 0.00005 }
+    ],
+    "revisao": "ia"
+  },
+  "modulacao": {
+    "fonte": "Inst5, p. 202–204, Fig. 9-13: a emissão da chama no mesmo comprimento de onda do analito chega ao detector junto com a luz da lâmpada; modulando a lâmpada (disco com quadrantes removidos, o chopper, ou alimentação pulsada) o detector recebe um sinal alternado da fonte e um contínuo da chama, e um filtro passa-alta ou amplificador lock-in guarda só o alternado. No feixe duplo temporal o feixe de referência passa por fora da chama e por isso não corrige a perda na própria chama (p. 204). A frequência do chopper não é dada no livro.",
+    "emissoes_relativas": [0, 0.05, 0.2, 0.5],
+    "emissoes_fonte": "Nosso: potência da emissão da chama relativa à da lâmpada sem amostra (exemplos para mostrar o efeito).",
+    "absorbancias_reais": [0.1, 0.3, 0.6],
+    "revisao": "ia"
+  },
+  "fundo": {
+    "fonte": "Inst5, Seção 9C-1, p. 204–206. Correção com lâmpada contínua de deutério (Fig. 9-14, p. 205): a fenda larga faz a fração da luz contínua absorvida pelos átomos ser desprezível, então a queda mede só o fundo de banda larga ou espalhamento; vale até cerca de 350 nm. Efeito Zeeman (Fig. 9-15, p. 205–206): campo de cerca de 10 kG (ímã de 11 kG no instrumento da figura) desdobra a linha em três, separadas por cerca de 0,01 nm; a linha central (p) tem absorbância duas vezes a de cada satélite (s) e a soma é a da linha original; p absorve só luz polarizada paralela ao campo, s só a perpendicular; o fundo atua nos dois meios-ciclos. Smith–Hieftje (Fig. 9-16, p. 206): lâmpada alternando corrente alta e baixa; em corrente alta a banda auto-reverte e tem mínimo no centro. Fundo com A ≈ 1 em urina e sangue (p. 206).",
+    "limite_deuterio_nm": 350,
+    "zeeman_separacao_nm": 0.01,
+    "zeeman_pesos": [0.25, 0.5, 0.25],
+    "fundos": [0, 0.2, 0.5, 1.0],
+    "atomicas": [0.1, 0.3, 0.6],
+    "exemplos_fonte": "Nosso: valores das absorbâncias de fundo e do analito do painel (o livro cita só A ≈ 1 para fundo em urina e sangue, p. 206). Exemplo de sobreposição de linhas: V 3082,11 Å e Al 3082,15 Å (Inst5, p. 204).",
+    "revisao": "ia"
+  },
+  "interferencias": {
+    "fonte": "Inst5, Seção 9C-2, p. 206–209, Eq. 9-1 e Fig. 9-17. Fosfato e sulfato formam com o Ca composto pouco volátil: a absorbância do Ca cai quase linearmente até a razão ânion/Ca ≈ 0,5 e se nivela em 30 a 50 % do valor original (p. 206). Remédios: temperatura mais alta; agente liberador (Sr²⁺ ou La³⁺ em excesso, que prende o fosfato no lugar do Ca); agente protetor (EDTA, 8-hidroxiquinolina, APDC), que forma complexo estável e volátil (p. 206). O livro não nomeia o composto (o contrato citava pirofosfato: não confirmado). Ionização M ⇌ M⁺ + e⁻ (Eq. 9-1): desprezível em chamas com ar, importante com O₂ ou N₂O; um supressor (excesso de K⁺, fonte de elétrons) desloca o equilíbrio para M⁰, como na curva de calibração do Sr (Fig. 9-17, p. 208–209). Tabela 9-2 (frações ionizadas): [PENDENTE_FONTE], não saiu no OCR.",
+    "razao_plato": 0.5,
+    "patamar_min": 0.3,
+    "patamar_max": 0.5,
+    "patamar_ilustracao": 0.4,
+    "patamar_fonte": "O patamar de 30 a 50 % é do livro (p. 206); usamos o meio, 0,4, como ilustração nossa.",
+    "n2o_sem_liberador_ilustracao": 0.9,
+    "n2o_fonte": "Nosso: o livro diz que as interferências de baixa volatilidade são 'eliminadas ou minimizadas' por temperaturas mais altas (p. 206); 0,9 é só um número de ilustração.",
+    "ionizacao_k": { "ar": 0.00093, "n2o": 0.5 },
+    "ionizacao_eletrons_supressor": 10,
+    "ionizacao_fonte": "Nosso: lei de ação das massas para M ⇌ M⁺ + e⁻ (Inst5, Eq. 9-1, p. 208); as constantes k = K/P e o excesso de elétrons do supressor são ilustrações nossas (a Tab. 9-2 é [PENDENTE_FONTE]). Com ar o grau de ionização do exemplo é 3 %; com N₂O, 50 %.",
+    "vapor_frio": "Hg: oxidação a Hg²⁺ com mistura de HNO₃ e H₂SO₄, redução a Hg metálico com SnCl₂ e arraste por gás inerte até um tubo de absorção; medida a 253,7 nm; limites de detecção em partes por bilhão (Inst5, p. 200; Fund8, Recuadro 28.1, p. 878–879). O mercúrio é muito tóxico e o texto pede precauções extremas (Fund8, p. 878). Procedimentos de segurança de laboratório: [PENDENTE_FONTE].",
+    "revisao": "ia"
+  }
+}

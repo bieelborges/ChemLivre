@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Num espectrômetro de absorção atômica com monocromador comum, você troca a lâmpada de cátodo oco por uma lâmpada halógena (luz contínua). Por que a sensibilidade cai quase a zero?",
+  "alternativas": [
+    {
+      "texto": "A linha de absorção atômica (0,002 a 0,005 nm) é muito mais estreita que a banda que o monocromador deixa passar; os átomos absorvem só uma fração mínima dessa luz, P quase não difere de P₀ e a curva de calibração perde a linearidade.",
+      "correta": true,
+      "porque": "É o princípio de Walsh: só uma fonte de linha, mais estreita que a absorção, dá uma fração de luz absorvida mensurável (Inst5, p. 201)."
+    },
+    {
+      "texto": "Porque a lâmpada halógena aquece a chama e destrói os átomos livres do analito.",
+      "correta": false,
+      "porque": "A lâmpada não muda a temperatura da chama; o problema é a largura espectral da fonte."
+    },
+    {
+      "texto": "Porque a lâmpada halógena emite luz demais, e o detector satura.",
+      "correta": false,
+      "porque": "Não é excesso de luz: a absorção atômica é uma razão P/P₀, e o ponto é que quase nenhuma luz da banda larga é absorvida."
+    },
+    {
+      "texto": "Porque a luz contínua não passa pelo atomizador.",
+      "correta": false,
+      "porque": "Ela atravessa o atomizador normalmente; só que a linha atômica é estreita demais para tirar uma fração apreciável dela."
+    }
+  ],
+  "dicas": [
+    "Compare a largura da linha atômica (milésimos de nm) com a da fenda do monocromador (décimos de nm).",
+    "Que fração da luz da fenda cabe dentro da linha de absorção?",
+    "Releia o princípio de Walsh na cena 1."
+  ],
+  "resolucao": "Com fonte contínua, só a parte da luz que coincide com a linha atômica é absorvida: uma fração da ordem de 1 % da luz da fenda. A absorbância aparente fica minúscula e entorta com a concentração. A lâmpada de cátodo oco emite uma linha mais fina que a de absorção e resolve (Inst5, p. 201).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 9, Seção 9B-1, p. 201, Fig. 9-10; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 28D.1, p. 871",
+    "dados": "as alternativas erradas são nossas."
+  },
+  "modulo": "absorcao-atomica",
+  "revisao": "ia"
+}

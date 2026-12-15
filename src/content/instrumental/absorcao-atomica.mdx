@@ -1,0 +1,194 @@
+---
+numero: 8
+titulo: "Absorção atômica: chama e forno de grafite"
+area: elementos
+resumo: "Como medir metais por absorção de átomos livres: por que a linha atômica é tão estreita, a lâmpada de cátodo oco, o chopper que ignora a luz da chama, a chama laminar e a altura de observação, o forno de grafite e seu ganho de sensibilidade, a correção de fundo (D₂ e Zeeman) e as interferências químicas e de ionização."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 8 da trilha Instrumental (M17 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; páginas
+  conferidas nos cabeçalhos): larguras de linha p. 185–187 (Ex. 8-1, p. 186); Boltzmann Eq. 8-1 e Ex. 8-2 = p. 188; chamas Tab. 9-1 = p. 195; Fig. 9-3 e 9-4 = p. 196;
+  queimador e tempo de residência = p. 197; forno = p. 197–199 (Fig. 9-6, p. 198; Fig. 9-7, p. 199); vapor frio = p. 200; fontes de linha, HCL, Fig. 9-10 e 9-11 = p. 201–202;
+  modulação = p. 202; instrumentos, Fig. 9-13 = p. 203–204; interferências espectrais e fundo, Fig. 9-14 a 9-16 = p. 204–206; interferências químicas = p. 206–208;
+  ionização, Eq. 9-1 e Fig. 9-17 = p. 208–209; aplicações, Tab. 9-3 = p. 210–211. [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR):
+  largura de linha = p. 871; HCL = p. 872–873; forno e programa térmico = p. 865–866; vapor frio, Recuadro 28.1 = p. 878–879.
+  Números: src/data/instrumental-absorcao-atomica.json. Modelo: src/lib/instrumental-absorcao-atomica.ts.
+  DIVERGÊNCIAS DO CONTRATO: (1) O contrato diz que, com fenda de 0,2 nm, uma linha de 0,002 nm absorve menos de 1 % da luz; a integral exata dá cerca de 1,3 % com A = 1
+  (e menos de 1 % para A = 0,3): ordem de 1 %, e o painel mostra o número calculado. (2) O contrato diz que o forno ganha 100 a 1000 vezes; a Tab. 9-3 dá razões de 50 (Ca) a
+  40 000 (Zn); usamos a tabela. (3) O contrato e o mapa de fontes davam as temperaturas de secagem e pirólise como [PENDENTE_FONTE]; elas estão no Fund8, p. 865 (110 °C e 300 a 1200 °C), e
+  usamos. Continuam pendentes: a etapa de limpeza do forno, a parada do fluxo interno na atomização, a Tab. 9-2 (frações ionizadas), a lista de elementos refratários que exigem N₂O,
+  o nome do composto de fosfato do Ca (o livro não nomeia; o contrato citava pirofosfato) e a menção ao HR-CS AAS. (4) Corrente da HCL: Inst5 diz 5 a 15 mA; Fund8, 5 a 10 mA.
+  (5) O Inst5 dá a banda de bons monocromadores como 1 Å (0,1 nm, p. 202); 0,2 e 1 nm são exemplos nossos. (6) São NOSSOS: a linha da lâmpada de 0,001 nm, as curvas de altura na chama
+  (só a forma da Fig. 9-4 é do livro), a emissão relativa da chama, os fundos do painel e as constantes do modelo de ionização.
+  O equipamento 3D de absorção atômica é outro item (ainda não construído): aqui só se menciona.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import WalshCatodoOcoEChama from '../../components/instrumental-absorcao-atomica/WalshCatodoOcoEChama.svelte';
+import ChopperEModulacao from '../../components/instrumental-absorcao-atomica/ChopperEModulacao.svelte';
+import ChamaLaminarEAltura from '../../components/instrumental-absorcao-atomica/ChamaLaminarEAltura.svelte';
+import RampaFornoGrafiteVsChama from '../../components/instrumental-absorcao-atomica/RampaFornoGrafiteVsChama.svelte';
+import FundoDeuterioEZeeman from '../../components/instrumental-absorcao-atomica/FundoDeuterioEZeeman.svelte';
+import InterferenciasChamaECorrecaoD2 from '../../components/instrumental-absorcao-atomica/InterferenciasChamaECorrecaoD2.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="linhas-estreitas-e-lampada-de-catodo-oco" titulo="A linha atômica é tão estreita que só uma lâmpada de linha a enxerga" ancora>
+  <WalshCatodoOcoEChama
+    client:visible
+    descricao="Duas figuras lado a lado. À esquerda, o espectro ao redor da linha de absorção atômica: uma curva em forma de sino estreito mostra a fração da luz absorvida em cada comprimento de onda, com largura de 0,003 nanômetro. Com a lâmpada contínua e o monocromador, uma faixa retangular, a luz que passa pela fenda, é muito mais larga que a linha; com a lâmpada de cátodo oco aparece uma linha de emissão ainda mais fina que a de absorção. Três botões mudam a escala do eixo, de mais ou menos 0,6 até mais ou menos 0,006 nanômetro. À direita, a curva de calibração: absorbância aparente contra absorbância real, de 0 a 1,5, com a reta ideal tracejada; com a lâmpada contínua a curva fica quase deitada sobre o eixo, e com a de cátodo oco acompanha a reta. Dois botões escolhem a fonte; dois passos escolhem a fenda do monocromador, de 0,1 a 1 nanômetro, e a absorbância real do pico. O texto dá a absorbância aparente e a fração da luz absorvida."
+  />
+  <Legenda>
+    Compare as duas lâmpadas e aumente a escala: a <Termo id="alargamento-doppler-e-de-pressao">linha atômica</Termo> mede milésimos de nm, a fenda do monocromador, décimos. Só a <Termo id="lampada-de-catodo-oco">lâmpada de cátodo oco</Termo> emite uma linha mais fina que ela.
+  </Legenda>
+  <EntendaMelhor titulo="Larguras de linha, princípio de Walsh e lâmpada de cátodo oco">
+    **Linhas finíssimas.** Sem as bandas de rotação e vibração das moléculas, uma linha de absorção atômica tem de 0,002 a 0,005 nm *(Inst5, Cap. 9, p. 201; Fund8, p. 871)*. A largura natural, pelo princípio da incerteza, é da ordem de 10⁻⁴ Å (10⁻⁵ nm; Ex. 8-1, p. 186, com o vapor de Hg em 253,7 nm e vida de 2 × 10⁻⁸ s). O <Termo id="alargamento-doppler-e-de-pressao">efeito Doppler</Termo> numa chama deixa a linha cerca de duas ordens de grandeza mais larga, e as colisões, de duas a três *(p. 186–187)*. Os 0,002 a 0,005 nm vêm daí.
+
+    **O problema.** Para a lei de Beer valer, a banda da fonte tem de ser estreita em relação ao pico de absorção. Os melhores monocromadores têm bandas da ordem de 1 Å (0,1 nm) *(p. 202)*, muito acima da linha atômica: com fonte contínua só uma pequena fração da luz da fenda é absorvida, a sensibilidade é pobre e a curva de calibração entorta *(p. 201)*.
+
+    **A solução de Walsh.** Usa-se uma fonte de linha, mais estreita que a de absorção, do mesmo elemento: a emissão de uma lâmpada de sódio serve à análise do sódio. Para a linha da fonte ser mais fina, ela opera a uma temperatura menor que a do atomizador, e o alargamento Doppler é menor *(Fig. 9-10, p. 201; Fund8, Fig. 28.15, p. 871)*. O preço é uma lâmpada por elemento *(p. 201)*.
+
+    **A lâmpada de cátodo oco.** Ânodo de tungstênio e um cátodo cilíndrico feito do metal (ou revestido dele), selados em vidro com Ne ou Ar a 1 a 5 torr. Cerca de 300 V ionizam o gás; os íons arrancam átomos do cátodo (*sputtering*), que emitem a linha característica ao voltar ao fundamental *(Fig. 9-11, p. 201–202; Fund8, p. 872–873)*. A corrente fica em 5 a 15 mA no Inst5 e 5 a 10 mA no Fund8: pequena divergência entre os livros. Corrente alta dá mais luz, mas alarga a linha e cria átomos frios que reabsorvem a emissão *(p. 202)*.
+
+    **Quantos átomos absorvem.** Pela razão de Boltzmann, só cerca de 0,017 % dos átomos de Na estão excitados a 2500 K; os outros 99,98 % estão no fundamental e são eles que absorvem *(Eq. 8-1 e Ex. 8-2, p. 188)*. É por isso que a absorção é menos sensível à temperatura que a emissão.
+
+    **No painel.** A integral da luz absorvida é cálculo nosso. O contrato dizia que a linha de 0,002 nm absorve menos de 1 % da luz de uma fenda de 0,2 nm: a conta dá cerca de 1,3 % para A = 1 e menos de 1 % para A = 0,3; é a ordem de grandeza certa. As fendas de 0,2 e 1 nm e a linha da lâmpada de 0,001 nm são exemplos nossos.
+
+    **Nota moderna.** Existem espectrômetros recentes de fonte contínua e alta resolução (HR-CS AAS). O acervo só traz, na nota 9 da p. 201, um artigo de 1986 sobre o uso de fontes contínuas; a descrição do HR-CS: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="chopper-e-modulacao-da-lampada" titulo="Por que a lâmpada pisca: o chopper separa a luz dela do brilho da chama">
+  <ChopperEModulacao
+    client:visible
+    descricao="Três faixas de sinal no tempo, de cima para baixo: a lâmpada, a emissão da chama e o que o detector soma. Com o chopper ligado, a lâmpada liga e desliga em pulsos regulares, a chama mantém um nível contínuo tracejado e o detector vê os pulsos sobre o patamar da chama; o filtro passa-alta guarda só a parte alternada. Com o chopper desligado, a lâmpada é um nível constante e o detector vê só um nível somado. Dois botões escolhem com ou sem chopper; dois passos escolhem a emissão relativa da chama, de 0 a 0,5, e a absorbância real, de 0,1 a 0,6. O texto dá a absorbância lida, que é a real com o chopper e fica abaixo dela sem ele quando a chama emite."
+  />
+  <Legenda>
+    Ligue o chopper: a lâmpada pulsa e o detector guarda só a parte que pulsa. Sem ele, a emissão da chama, que não pulsa, soma-se à luz transmitida e a absorbância lida cai abaixo da real.
+  </Legenda>
+  <EntendaMelhor titulo="Modulação, chopper e feixe duplo">
+    **A chama também emite.** Na temperatura da chama, átomos do analito excitados emitem no mesmo comprimento de onda que os outros absorvem; o monocromador não separa as duas luzes *(Inst5, Seção 9B-1, p. 202)*. Essa emissão soma-se à luz da lâmpada que atravessou a chama e esconde parte da absorção.
+
+    **A saída.** Modula-se a fonte, de modo que a intensidade dela oscile numa frequência fixa. O detector recebe um sinal alternado da lâmpada e um contínuo da chama; um filtro passa-alta (ou um amplificador *lock-in*) remove o contínuo e guarda o alternado. A modulação se faz com um disco com quadrantes removidos, o *chopper*, ou ligando e desligando a alimentação da lâmpada *(p. 202)*.
+
+    **Feixe simples e duplo.** No instrumento de feixe simples há a fonte, o chopper ou fonte pulsada, o atomizador, um monocromador e uma fotomultiplicadora *(Fig. 9-13a, p. 203)*. No de feixe duplo temporal, o chopper tem espelho: metade da luz passa pela chama e a outra metade por fora; o amplificador *lock-in* sincronizado compara os dois *(Fig. 9-13b, p. 203–204)*. O feixe de referência não passa pela chama e, por isso, não corrige a perda de luz causada pela própria chama *(p. 204)*.
+
+    **No painel.** A emissão relativa da chama e as absorbâncias são exemplos nossos; a conta é A = −log(T + E) sem modulação e A real com modulação. O livro não dá a frequência do chopper.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="chama-laminar-e-altura-de-observacao" titulo="Na chama laminar a altura do feixe decide quantos átomos livres você enxerga">
+  <ChamaLaminarEAltura
+    client:visible
+    descricao="Duas figuras. À esquerda, o esquema de uma chama laminar sobre o queimador, em três regiões de baixo para cima: zona primária, região entre zonas e zona secundária; uma seta horizontal marca a altura do feixe da lâmpada. À direita, um gráfico da absorbância relativa contra a altura na chama, de 0 a 100 por cento, com três curvas: magnésio (linha cheia) sobe, passa por um máximo perto do meio e cai; prata (tracejada) sobe até o topo; cromo (pontilhada) só diminui desde a base. Um marcador acompanha a altura escolhida. Dois botões escolhem a chama, ar-acetileno ou óxido nitroso-acetileno, e um passo escolhe a altura. O texto dá a absorbância de cada elemento nessa altura e a temperatura e a velocidade de queima da chama escolhida."
+  />
+  <Legenda>
+    Suba o feixe: o Mg atomiza e depois oxida, a Ag só atomiza, o Cr oxida logo. Cada elemento tem a sua melhor altura. Troque a chama para ver a faixa de temperatura de cada mistura.
+  </Legenda>
+  <EntendaMelhor titulo="Chama de pré-mistura, zonas e perfil de absorbância">
+    **O queimador.** O queimador de fluxo laminar mistura combustível, oxidante e aerossol numa câmara com defletores; só as gotas menores seguem e o resto escorre para o dreno. A chama sai de uma fenda e tem de 5 a 10 cm *(Inst5, Seção 9A-1, p. 196–197; Fund8, Fig. 28.11, p. 862–863)*. Uma parte pequena da amostra chega à chama e o átomo cruza o feixe em cerca de 10⁻⁴ s, razões da baixa eficiência *(p. 197)*.
+
+    **Que chama usar.** Com ar, as chamas ficam entre 1700 e 2400 °C e atomizam só amostras que se decompõem com facilidade; para as mais refratárias usa-se O₂ ou N₂O *(Tab. 9-1, p. 195)*. Acetileno com ar: 2100 a 2400 °C; acetileno com N₂O: 2600 a 2800 °C; acetileno com O₂: 3050 a 3150 °C. Quais elementos exigem N₂O: *[PENDENTE_FONTE]* (o contrato cita Al, Si, Ti e V, mas o livro diz só "amostras mais refratárias").
+
+    **As zonas.** A zona primária reconhece-se pela luminescência azul de C₂ e CH e raramente serve; a região entre zonas é rica em átomos livres e é a mais usada; na zona secundária os produtos viram óxidos estáveis *(Fig. 9-2, p. 195–196)*. A temperatura máxima fica a cerca de 1 cm da zona primária *(Fig. 9-3, p. 196, para gás natural e ar)*.
+
+    **Perfis de absorbância.** O Mg dá um máximo no meio da chama: o número de átomos cresce com a exposição ao calor e depois o magnésio se oxida e os óxidos não absorvem. A prata, que não se oxida com facilidade, sobe até a periferia. O cromo, que forma óxidos muito estáveis, só diminui desde perto do queimador *(Fig. 9-4, p. 196)*. Por isso o ajuste da posição da chama em relação ao feixe é fundamental.
+
+    **Segurança.** Se o fluxo de gás não excede a velocidade de queima, a chama volta ao queimador (*flashback*); a câmara de mistura contém uma mistura potencialmente explosiva, e por isso o queimador tem orifícios de alívio *(p. 195 e 197)*. As regras de cilindros e de manuseio do acetileno: *[PENDENTE_FONTE]*.
+
+    **No painel.** As curvas são nossas, só com a forma da Fig. 9-4; a altura de cada zona do desenho também.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="forno-de-grafite-rampa-termica" titulo="No forno de grafite o analito fica um segundo inteiro no caminho óptico">
+  <RampaFornoGrafiteVsChama
+    client:visible
+    descricao="Painel com duas abas, escolhidas por dois botões. Na aba da rampa, um gráfico de temperatura contra quatro etapas de largura igual: secagem a cerca de 110 graus Celsius, pirólise de 300 a 1200, atomização de 2000 a 3000 e limpeza, sem valor de temperatura na fonte, desenhada tracejada. Abaixo, o sinal de absorbância aparece como um pico estreito sob a etapa de atomização. Um passo escolhe a etapa e o texto explica o que acontece nela. Na aba de comparação, duas escalas logarítmicas: o tempo de residência, cerca de 10 elevado a menos 4 segundo na chama e 1 segundo ou mais no forno, e o limite de detecção de um elemento escolhido por um passo, bem menor no forno que na chama. O texto dá a razão entre os dois."
+  />
+  <Legenda>
+    Passe pelas quatro etapas e depois compare com a chama: o pico sai na <Termo id="atomizacao-eletrotermica-gfaa">atomização</Termo>, e o átomo passa cerca de 10 000 vezes mais tempo no feixe. Os limites de detecção caem de dezenas a milhares de vezes.
+  </Legenda>
+  <EntendaMelhor titulo="Forno de grafite, rampa e limites de detecção">
+    **O tubo.** Um tubo de grafite de cerca de 5 cm e diâmetro interno um pouco menor que 1 cm é aquecido por corrente elétrica. Dois fluxos de gás inerte: o externo impede a entrada de ar e a queima do tubo; o interno exclui o ar e leva embora os vapores da matriz nos dois primeiros estágios *(Inst5, p. 198; Fund8, p. 865–866)*. A plataforma de L'vov adia a atomização até a temperatura do gás estabilizar e dá picos mais reprodutíveis; o revestimento de carbono pirolítico sela os poros do tubo *(Fig. 9-6, p. 198)*.
+
+    **A rampa.** Poucos microlitros (0,5 a 10 µL) entram pelo orifício *(p. 199)*. Primeiro a amostra seca, em geral a 110 °C; depois a temperatura sobe a 300 a 1200 °C e a matéria orgânica vira cinzas, H₂O e CO₂; por fim sobe depressa, a 2000 a 3000 °C, e a amostra vaporiza e atomiza em milissegundos a segundos *(Fund8, p. 865; Inst5, p. 198)*. A medida é feita na região logo acima da superfície aquecida. No exemplo do suco de laranja, a secagem durou 20 s e a incineração, 60 s *(Fig. 9-7, p. 199)*. Os desenhos das etapas têm largura igual: não estão em escala de tempo.
+
+    **O sinal.** O sinal sobe a um máximo poucos segundos após a ignição e cai a zero em geral em menos de 1 s; a análise usa a altura ou a área do pico *(p. 198)*. A etapa de limpeza e a parada do fluxo interno na atomização não estão descritas nos livros do acervo: *[PENDENTE_FONTE]*.
+
+    **Por que é mais sensível.** Toda a amostra é atomizada num intervalo curto e o átomo fica na zona óptica um segundo ou mais, contra cerca de 10⁻⁴ s na chama *(p. 197; Fund8, p. 865)*. Para muitos elementos o limite de detecção é de 1 a 20 ng/mL na chama e de 0,002 a 0,01 ng/mL no forno *(Tab. 9-3, p. 211, texto da p. 210)*. Pelas linhas da tabela, a razão vai de 50 vezes (Ca) a 40 000 vezes (Zn); o contrato dizia 100 a 1000 vezes. Valores lidos do OCR.
+
+    **O preço.** A precisão relativa é de 5 a 10 %, contra 1 % ou melhor na chama; cada elemento leva vários minutos; a faixa analítica costuma ser menor que duas ordens de grandeza *(p. 199)*. Por isso o forno entra quando a chama não tem sensibilidade suficiente.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fundo-deuterio-e-zeeman" titulo="Fumaça e bandas largas enganam o detector: dois jeitos de descontar o fundo">
+  <FundoDeuterioEZeeman
+    client:visible
+    descricao="Gráfico da absorbância contra o comprimento de onda ao redor da linha atômica, de menos 0,02 a mais 0,02 nanômetro. Um fundo plano tracejado, que representa fumaça ou banda molecular, e a linha atômica estreita por cima. No modo da lâmpada de deutério, uma faixa larga cobre todo o quadro e mede só o fundo, e uma barra estreita no centro é a linha da lâmpada de cátodo oco, que mede átomos mais fundo. No modo Zeeman, o campo magnético desdobra a linha em três: a central com o dobro da altura de cada satélite, separadas por 0,01 nanômetro; o passo de meio-ciclo alterna entre o paralelo, em que só a linha central absorve a luz da lâmpada, e o perpendicular, em que só os satélites absorvem e ficam fora da linha da lâmpada. Passos escolhem o fundo, de 0 a 1, e a absorbância dos átomos, de 0,1 a 0,6. O texto dá as leituras e a absorbância corrigida."
+  />
+  <Legenda>
+    Aumente o fundo: a leitura da lâmpada de cátodo oco sobe, mas a diferença com a de D₂ não muda. A <Termo id="correcao-de-fundo-deuterio-zeeman">correção</Termo> mede o fundo onde os átomos quase não absorvem, ou onde não absorvem de todo.
+  </Legenda>
+  <EntendaMelhor titulo="Correção de fundo por D₂, por Zeeman e por auto-reversão">
+    **O problema.** Produtos da combustão com bandas largas de absorção, ou partículas que espalham a luz, reduzem a potência do feixe e dão um erro positivo na absorbância *(Inst5, Seção 9C-1, p. 204)*. Na chama, o fundo da mistura se corrige com um branco; o problema difícil é o fundo que vem da matriz da amostra. Um exemplo é a banda larga de CaOH no centro da linha do bário; trocar o ar por N₂O, mais quente, decompõe o CaOH *(p. 204)*. Em amostras como urina e sangue no forno, o fundo chega a A ≈ 1 *(p. 206)*.
+
+    **Lâmpada de D₂.** Uma lâmpada de deutério dá radiação contínua no ultravioleta, e um modulador a faz passar pelo atomizador alternando com a luz da lâmpada de cátodo oco. A fenda é larga o bastante para que a fração da luz contínua absorvida pelos átomos seja desprezível: a queda da potência reflete só o fundo de banda larga. A absorbância do D₂ é subtraída da do analito: A atômica = A da HCL − A do D₂ *(Fig. 9-14, p. 205)*. O método falha acima de 350 nm, onde a lâmpada de D₂ é fraca, e o desalinhamento das duas lâmpadas dá correções erradas, para mais ou para menos *(p. 205)*.
+
+    **Efeito Zeeman.** Num campo magnético forte (cerca de 10 kG), a linha atômica se desdobra em três, separadas por cerca de 0,01 nm; a central (p) tem o dobro da absorbância de cada satélite (s), e a soma das três é a da linha original. A linha p absorve só luz polarizada paralelamente ao campo e as linhas s só a perpendicular *(p. 205)*. Com um polarizador giratório, no meio-ciclo paralelo se mede átomos mais fundo; no perpendicular, só o fundo; a diferença é o analito *(Fig. 9-15, p. 205–206)*. É a correção mais exata e serve para o forno com sangue e urina *(p. 206)*.
+
+    **Auto-reversão (Smith–Hieftje).** Em corrente alta, a lâmpada de cátodo oco alarga a linha e a auto-absorção cria um mínimo no centro; alternando corrente alta e baixa, a medida de corrente alta dá o fundo *(Fig. 9-16, p. 206)*.
+
+    **Sobreposição de linhas.** É rara com fontes de linha: ela exige linhas a menos de 0,1 Å, como V em 3082,11 Å e Al em 3082,15 Å, que se resolve usando outra linha do Al *(p. 204)*.
+
+    **No painel.** O fundo plano e as absorbâncias são exemplos nossos. A pequena diferença entre a absorbância corrigida e a real mostra que o D₂ ainda absorve uma fração mínima dos átomos; o Zeeman do painel não tem esse erro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="interferencias-quimicas-ionizacao-e-vapor-frio" titulo="Quando o analito se esconde: fosfato no cálcio, ionização e o mercúrio a frio">
+  <InterferenciasChamaECorrecaoD2
+    client:visible
+    descricao="Duas barras horizontais que somam 100 por cento dos átomos do analito, cada uma dividida em três partes: átomos livres, com fundo suave; átomos ionizados, com pontos; e átomos presos em composto pouco volátil, com listras diagonais. A barra de cima é o caso sem aditivos; a de baixo, com a sua escolha. Botões escolhem o elemento, cálcio com fosfato ou estrôncio com ionização, e a chama, ar-acetileno ou óxido nitroso-acetileno; dois interruptores adicionam lantânio, o agente liberador, e potássio, o supressor de ionização; um passo escolhe a razão fosfato sobre cálcio, de 0 a 0,75. O texto dá as porcentagens."
+  />
+  <Legenda>
+    Ca com fosfato e La³⁺ de um lado; Sr em chama quente e K⁺ do outro. O <Termo id="agente-liberador-e-protetor">liberador</Termo> devolve o Ca preso; o <Termo id="supressor-de-ionizacao">supressor</Termo> devolve o átomo ionizado. Só os átomos livres absorvem.
+  </Legenda>
+  <EntendaMelhor titulo="Compostos pouco voláteis, liberadores, ionização e vapor frio">
+    **Composto pouco volátil.** Ânions como fosfato e sulfato formam com o Ca um composto de baixa volatilidade, que reduz a velocidade de atomização e dá resultados sempre menores. Com a concentração de Ca fixa, a absorbância cai quase linearmente com a razão ânion/Ca até cerca de 0,5, e nivela em 30 a 50 % do valor original *(Inst5, Seção 9C-2, p. 206)*. O livro não diz qual é o composto; o contrato citava pirofosfato, que não está confirmado.
+
+    **Remédios.** Temperatura mais alta; um *agente liberador*, cátion em excesso (Sr²⁺ ou La³⁺) que reage de preferência com o interferente e o tira do caminho do Ca; ou um *agente protetor* (EDTA, 8-hidroxiquinolina, APDC) que forma complexo estável e volátil com o analito *(p. 206)*. O EDTA elimina a interferência de Al, Si, fosfato e sulfato na dosagem do Ca *(p. 206)*. Veja o termo <Termo id="agente-liberador-e-protetor">agente liberador e protetor</Termo>.
+
+    **Ionização.** Em chamas com ar ela é pequena e em geral se despreza; em chamas mais quentes, com O₂ ou N₂O, ela importa: M ⇌ M⁺ + e⁻ *(Eq. 9-1, p. 208)*. Como há elétrons entre os produtos, outro metal ionizável muda o grau de ionização de M, por ação das massas. Um <Termo id="supressor-de-ionizacao">supressor de ionização</Termo> (excesso de K⁺) dá elétrons à chama; a curva de calibração do Sr fica muito mais inclinada com K⁺ e também com N₂O no lugar do ar *(Fig. 9-17, p. 208–209)*. As frações ionizadas de vários metais ficam na Tab. 9-2, que não saiu no OCR: *[PENDENTE_FONTE]*.
+
+    **Vapor frio do mercúrio.** O Hg é o único metal com pressão de vapor apreciável à temperatura ambiente. A amostra é oxidada a Hg²⁺ com HNO₃ e H₂SO₄ e reduzida a Hg metálico com SnCl₂; um gás inerte arrasta o vapor por um tubo de absorção e se mede em 253,7 nm, com limites de detecção em partes por bilhão *(p. 200; Fund8, p. 878–879)*. O mercúrio é muito tóxico; o Fund8 diz que até especialistas devem tomar precauções extremas *(p. 878)*. As rotinas de segurança de laboratório: *[PENDENTE_FONTE]*.
+
+    **No painel.** Só o patamar de 30 a 50 % e o sentido dos efeitos são do livro. Os números de ionização (3 % com ar, 50 % com N₂O) e o excesso de elétrons do supressor são ilustração nossa, com lei de ação das massas.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Analítica:** a curva de calibração aparente é uma regressão linear do módulo de calibração; o método das adições de padrão, comum em absorção atômica, neutraliza interferências da matriz *(Inst5, p. 210)*.
+- **Ponte com a Instrumental:** a lei de Beer e os desvios por banda larga, do módulo de UV-Vis; os monocromadores e o ruído do módulo de sinais e óptica.
+- **Ponte com a Físico-química:** a razão de Boltzmann e o equilíbrio de ionização M ⇌ M⁺ + e⁻ com ação das massas.
+- **Ponte com a Inorgânica:** os óxidos refratários e a volatilidade dos compostos dos metais.
+- **Próximo da trilha:** emissão atômica, que usa os átomos excitados (a fração de Boltzmann da cena 1).
+- **Equipamento:** o desenho 3D de um espectrômetro de absorção atômica ainda será feito na seção de Equipamentos.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="absorcao-atomica-01" numero={1} />
+<Questao id="absorcao-atomica-02" numero={2} />
+<Questao id="absorcao-atomica-03" numero={3} />
+<Questao id="absorcao-atomica-04" numero={4} />
+<Questao id="absorcao-atomica-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 8 (p. 182–193) e Cap. 9 (p. 194–214).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 28 (p. 851–880).
+- *CRC Handbook of Chemistry and Physics*, 84ª ed., Seção 10, tabelas de probabilidades de transição atômica do NIST (p. 10-95 a 10-134).
