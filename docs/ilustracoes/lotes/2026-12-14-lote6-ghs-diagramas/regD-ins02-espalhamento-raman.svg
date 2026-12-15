@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ins02" viewBox="0 0 760 420" role="img" aria-label="Diagrama de níveis vibracionais v=0 e v=1 no estado eletrônico fundamental e dois estados virtuais tracejados comparando absorção direta no Infravermelho, espalhamento elástico Rayleigh intenso, espalhamento Raman Stokes e Raman Anti-Stokes">
+  <style>
+    #ins02 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ins02 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <rect x="1" y="1" width="758" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="26" y="30" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">ANÁLISE INSTRUMENTAL · ESPECTROSCOPIA VIBRACIONAL</text>
+  <text x="26" y="53" font-size="16" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">Absorção no Infravermelho vs. Espalhamento Rayleigh, Raman Stokes e Anti-Stokes</text>
+
+  <!-- ==================== PAINEL ESQUERDO: NÍVEIS DE ENERGIA ==================== -->
+  <rect x="26" y="72" width="486" height="324" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Eixo vertical E -->
+  <line x1="50" y1="340" x2="50" y2="98" stroke="var(--texto, #0E1116)" stroke-width="1.6"/>
+  <polygon points="50.0,93.0 53.8,100.0 46.2,100.0" fill="var(--texto, #0E1116)" stroke="none"/>
+  <text x="50" y="87" text-anchor="middle" font-size="11" font-weight="700" fill="var(--texto, #0E1116)" class="mono">E</text>
+
+  <!-- Dois estados virtuais tracejados acima (x=186..492) e rótulos na área livre à esquerda (x=178) -->
+  <line x1="186" y1="106" x2="492" y2="106" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.4" stroke-dasharray="5 3.5"/>
+  <line x1="186" y1="158" x2="492" y2="158" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.4" stroke-dasharray="5 3.5"/>
+  <text x="178" y="110" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--texto-secundario, #4A5260)">Estado virtual 2</text>
+  <text x="178" y="162" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--texto-secundario, #4A5260)">Estado virtual 1</text>
+
+  <!-- Níveis vibracionais reais no estado eletrônico fundamental S0 -->
+  <line x1="92" y1="282" x2="492" y2="282" stroke="var(--texto, #0E1116)" stroke-width="1.6"/>
+  <line x1="92" y1="334" x2="492" y2="334" stroke="var(--texto, #0E1116)" stroke-width="2.6"/>
+  <text x="84" y="286" text-anchor="end" font-size="11" font-weight="600" fill="var(--texto, #0E1116)" class="mono">v = 1</text>
+  <text x="84" y="338" text-anchor="end" font-size="11" font-weight="700" fill="var(--texto, #0E1116)" class="mono">v = 0</text>
+
+  <!-- 1. INFRAVERMELHO (absorção direta v=0 -> v=1 em x=132) -->
+  <line x1="132" y1="334" x2="132" y2="288" stroke="var(--texto, #0E1116)" stroke-width="2.3"/>
+  <polygon points="132.0,282.0 136.0,289.0 128.0,289.0" fill="var(--texto, #0E1116)" stroke="none"/>
+  <text x="132" y="268" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--texto, #0E1116)" class="mono">hΔν</text>
+  <text x="132" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--texto, #0E1116)">Infravermelho</text>
+  <text x="132" y="373" text-anchor="middle" font-size="10" fill="var(--texto-secundario, #4A5260)">absorção direta</text>
+
+  <!-- 2. RAMAN STOKES (v=0 -> virtual 1 -> v=1; menor energia espalhada nu0 - Delta_nu) -->
+  <line x1="226" y1="334" x2="226" y2="164" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.8"/>
+  <polygon points="226.0,158.0 229.8,165.0 222.2,165.0" fill="var(--texto-secundario, #4A5260)" stroke="none"/>
+  <line x1="250" y1="158" x2="250" y2="276" stroke="var(--coordenacao, #A82A5A)" stroke-width="2.4"/>
+  <polygon points="250.0,282.0 246.0,274.8 254.0,274.8" fill="var(--coordenacao, #A82A5A)" stroke="none"/>
+  <text x="238" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--coordenacao, #A82A5A)">Raman Stokes</text>
+  <text x="238" y="373" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--coordenacao, #A82A5A)" class="mono">ν₀ − Δν</text>
+  <text x="238" y="387" text-anchor="middle" font-size="9.5" fill="var(--texto-secundario, #4A5260)">menor energia</text>
+
+  <!-- 3. ESPALHAMENTO RAYLEIGH (elástico v=0 -> virtual 1 -> v=0; nu0, intenso) -->
+  <line x1="332" y1="334" x2="332" y2="164" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.8"/>
+  <polygon points="332.0,158.0 335.8,165.0 328.2,165.0" fill="var(--texto-secundario, #4A5260)" stroke="none"/>
+  <line x1="356" y1="158" x2="356" y2="327" stroke="var(--destaque, #1F5FD1)" stroke-width="3.4"/>
+  <polygon points="356.0,334.0 351.2,325.8 360.8,325.8" fill="var(--destaque, #1F5FD1)" stroke="none"/>
+  <text x="344" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--destaque, #1F5FD1)">Rayleigh</text>
+  <text x="344" y="373" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--destaque, #1F5FD1)" class="mono">ν₀ (elástico)</text>
+  <text x="344" y="387" text-anchor="middle" font-size="9.5" fill="var(--texto-secundario, #4A5260)">muito intenso</text>
+
+  <!-- 4. RAMAN ANTI-STOKES (parte de v=1 -> virtual 2 -> v=0; nu0 + Delta_nu, menos intenso) -->
+  <line x1="436" y1="282" x2="436" y2="112" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.6"/>
+  <polygon points="436.0,106.0 439.8,113.0 432.2,113.0" fill="var(--texto-secundario, #4A5260)" stroke="none"/>
+  <line x1="460" y1="106" x2="460" y2="328" stroke="var(--destaque, #1F5FD1)" stroke-width="1.6" stroke-dasharray="4 2.5"/>
+  <polygon points="460.0,334.0 456.2,327.0 463.8,327.0" fill="var(--destaque, #1F5FD1)" stroke="none"/>
+  <text x="448" y="357" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--texto, #0E1116)">Anti-Stokes</text>
+  <text x="448" y="373" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--destaque, #1F5FD1)" class="mono">ν₀ + Δν</text>
+  <text x="448" y="387" text-anchor="middle" font-size="9.5" fill="var(--texto-secundario, #4A5260)">parte de v=1 (fraco)</text>
+
+  <!-- ==================== PAINEL DIREITO: ESPECTRO DE INTENSIDADES ==================== -->
+  <rect x="526" y="72" width="208" height="324" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="542" y="96" font-size="12.5" font-weight="600" fill="var(--texto, #0E1116)">Intensidade relativa</text>
+  <text x="542" y="112" font-size="10.5" fill="var(--texto-secundario, #4A5260)">População de Boltzmann em T</text>
+
+  <!-- Eixo horizontal do espectro -->
+  <line x1="544" y1="318.0" x2="718" y2="318.0" stroke="var(--texto, #0E1116)" stroke-width="1.5"/>
+
+  <!-- Bandas Stokes, Rayleigh e Anti-Stokes -->
+  <path d="M 556.0 314.7 L 557.2 314.4 L 558.4 314.0 L 559.5 313.6 L 560.7 313.2 L 561.9 312.6 L 563.1 312.0 L 564.3 311.2 L 565.5 310.3 L 566.6 309.2 L 567.8 307.8 L 569.0 306.1 L 570.2 304.1 L 571.4 301.4 L 572.5 298.0 L 573.7 293.6 L 574.9 287.9 L 576.1 280.5 L 577.3 270.9 L 578.5 259.3 L 579.6 246.7 L 580.8 236.2 L 582.0 232.0 L 583.2 236.2 L 584.4 246.7 L 585.5 259.3 L 586.7 270.9 L 587.9 280.5 L 589.1 287.9 L 590.3 293.6 L 591.5 298.0 L 592.6 301.4 L 593.8 304.1 L 595.0 306.1 L 596.2 307.8 L 597.4 309.2 L 598.5 310.3 L 599.7 311.2 L 600.9 312.0 L 602.1 312.6 L 603.3 313.2 L 604.5 313.6 L 605.6 314.0 L 606.8 314.4 L 608.0 314.7" fill="none" stroke="var(--coordenacao, #A82A5A)" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 612.0 311.8 L 612.9 311.2 L 613.8 310.6 L 614.7 309.8 L 615.6 308.9 L 616.5 307.9 L 617.5 306.6 L 618.4 305.2 L 619.3 303.4 L 620.2 301.3 L 621.1 298.7 L 622.0 295.5 L 622.9 291.5 L 623.8 286.4 L 624.7 279.8 L 625.6 271.2 L 626.5 259.8 L 627.5 244.8 L 628.4 225.1 L 629.3 200.5 L 630.2 173.2 L 631.1 149.6 L 632.0 140.0 L 632.9 149.6 L 633.8 173.2 L 634.7 200.5 L 635.6 225.1 L 636.5 244.8 L 637.5 259.8 L 638.4 271.2 L 639.3 279.8 L 640.2 286.4 L 641.1 291.5 L 642.0 295.5 L 642.9 298.7 L 643.8 301.3 L 644.7 303.4 L 645.6 305.2 L 646.5 306.6 L 647.5 307.9 L 648.4 308.9 L 649.3 309.8 L 650.2 310.6 L 651.1 311.2 L 652.0 311.8" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 656.0 316.7 L 657.2 316.6 L 658.4 316.4 L 659.5 316.3 L 660.7 316.1 L 661.9 315.9 L 663.1 315.6 L 664.3 315.3 L 665.5 314.9 L 666.6 314.5 L 667.8 314.0 L 669.0 313.3 L 670.2 312.5 L 671.4 311.4 L 672.5 310.1 L 673.7 308.4 L 674.9 306.1 L 676.1 303.2 L 677.3 299.4 L 678.5 294.8 L 679.6 289.8 L 680.8 285.7 L 682.0 284.0 L 683.2 285.7 L 684.4 289.8 L 685.5 294.8 L 686.7 299.4 L 687.9 303.2 L 689.1 306.1 L 690.3 308.4 L 691.5 310.1 L 692.6 311.4 L 693.8 312.5 L 695.0 313.3 L 696.2 314.0 L 697.4 314.5 L 698.5 314.9 L 699.7 315.3 L 700.9 315.6 L 702.1 315.9 L 703.3 316.1 L 704.5 316.3 L 705.6 316.4 L 706.8 316.6 L 708.0 316.7" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.8" stroke-dasharray="3.5 2" stroke-linecap="round"/>
+
+  <!-- Rótulos dos picos sem cruzar traços -->
+  <text x="632" y="132" text-anchor="middle" font-size="10" font-weight="700" fill="var(--destaque, #1F5FD1)" class="mono">Rayleigh (10⁴×)</text>
+  <text x="576" y="222" text-anchor="middle" font-size="10" font-weight="700" fill="var(--coordenacao, #A82A5A)" class="mono">Stokes</text>
+  <text x="686" y="274" text-anchor="middle" font-size="10" font-weight="600" fill="var(--destaque, #1F5FD1)" class="mono">Anti-S.</text>
+
+  <text x="582" y="335" text-anchor="middle" font-size="10" font-weight="600" fill="var(--coordenacao, #A82A5A)" class="mono">ν₀−Δν</text>
+  <text x="632" y="335" text-anchor="middle" font-size="10" font-weight="700" fill="var(--destaque, #1F5FD1)" class="mono">ν₀</text>
+  <text x="682" y="335" text-anchor="middle" font-size="10" font-weight="600" fill="var(--destaque, #1F5FD1)" class="mono">ν₀+Δν</text>
+
+  <rect x="540" y="348" width="180" height="36" rx="8" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="630" y="370" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--texto-corpo, #2B313B)" class="mono">I_AS / I_S ∝ e^(−hΔν / kT)</text>
+</svg>

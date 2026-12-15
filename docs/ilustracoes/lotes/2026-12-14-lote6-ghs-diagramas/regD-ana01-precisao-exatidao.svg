@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ana01" viewBox="0 0 760 420" role="img" aria-label="Matriz dois por dois de alvos estatísticos comparando exatidão e precisão: medidas individuais em azul, centroide da média amostral x-barra em carmim contra o valor verdadeiro mu no centro do alvo e círculo tracejado de desvio padrão s">
+  <style>
+    #ana01 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ana01 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <rect x="1" y="1" width="758" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Cabeçalho e legenda de símbolos -->
+  <text x="26" y="30" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">QUÍMICA ANALÍTICA · QUIMIOMETRIA E ERROS</text>
+  <text x="26" y="53" font-size="16" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">Exatidão (viés sistemático x̄ − μ) vs. Precisão (dispersão aleatória s)</text>
+
+  <!-- Legenda compacta no topo direito -->
+  <circle cx="478" cy="26" r="3.8" fill="var(--destaque, #1F5FD1)"/>
+  <text x="487" y="30" font-size="11" fill="var(--texto-secundario, #4A5260)" class="mono">Medida xᵢ</text>
+  <polygon points="564,21 569,26 564,31 559,26" fill="var(--coordenacao, #A82A5A)"/>
+  <text x="574" y="30" font-size="11" fill="var(--texto-secundario, #4A5260)" class="mono">Média x̄</text>
+  <circle cx="642" cy="26" r="4" fill="none" stroke="var(--texto, #0E1116)" stroke-width="1.6"/>
+  <text x="651" y="30" font-size="11" fill="var(--texto-secundario, #4A5260)" class="mono">Verdadeiro μ</text>
+
+  <rect x="26" y="74" width="342" height="156" rx="13" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="104" cy="153" r="54" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1.2"/>
+  <circle cx="104" cy="153" r="36" fill="none" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <circle cx="104" cy="153" r="18" fill="var(--destaque-suave, #E8F0FC)" fill-opacity="0.45" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <line x1="45" y1="153" x2="163" y2="153" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <line x1="104" y1="94" x2="104" y2="212" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="104" cy="153" r="4.2" fill="none" stroke="var(--texto, #0E1116)" stroke-width="1.6"/>
+  <circle cx="104.0" cy="152.9" r="6.2" fill="none" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>
+  <circle cx="104.0" cy="153.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="109.0" cy="149.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="99.0" cy="156.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="108.0" cy="158.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="100.0" cy="148.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="110.0" cy="154.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="98.0" cy="152.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <polygon points="104.0,147.7 109.2,152.9 104.0,158.1 98.8,152.9" fill="var(--coordenacao, #A82A5A)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.2"/>
+  <rect x="172" y="90" width="136" height="20" rx="10" fill="var(--destaque-suave, #E8F0FC)" stroke="none"/>
+  <text x="240" y="104" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">IDEAL ANALÍTICO</text>
+  <text x="172" y="128" font-size="12.5" font-weight="600" fill="var(--texto, #0E1116)">Alta exatidão + Alta precisão</text>
+  <text x="172" y="146" font-size="11" font-weight="400" fill="var(--texto-secundario, #4A5260)">Sem erro sistemático · Baixa dispersão</text>
+  <rect x="172" y="160" width="182" height="52" rx="8" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="182" y="180" font-size="11" font-weight="600" fill="var(--texto-corpo, #2B313B)" class="mono">x̄ ≈ μ  (viés Δ ≈ 0)</text>
+  <text x="182" y="200" font-size="11" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">s pequeno (CV baixo)</text>
+
+  <rect x="392" y="74" width="342" height="156" rx="13" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="470" cy="153" r="54" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1.2"/>
+  <circle cx="470" cy="153" r="36" fill="none" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <circle cx="470" cy="153" r="18" fill="var(--destaque-suave, #E8F0FC)" fill-opacity="0.45" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <line x1="411" y1="153" x2="529" y2="153" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <line x1="470" y1="94" x2="470" y2="212" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="470" cy="153" r="4.2" fill="none" stroke="var(--texto, #0E1116)" stroke-width="1.6"/>
+  <circle cx="497.0" cy="132.1" r="6.1" fill="none" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>
+  <line x1="470" y1="153" x2="497.0" y2="132.1" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.8"/>
+  <circle cx="497.0" cy="132.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="502.0" cy="129.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="493.0" cy="136.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="501.0" cy="137.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="492.0" cy="128.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="503.0" cy="133.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="491.0" cy="130.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <polygon points="497.0,126.9 502.2,132.1 497.0,137.3 491.8,132.1" fill="var(--coordenacao, #A82A5A)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.2"/>
+  <rect x="538" y="90" width="136" height="20" rx="10" fill="var(--coordenacao-suave, #FBE9F0)" stroke="none"/>
+  <text x="606" y="104" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.04em" fill="var(--coordenacao, #A82A5A)" class="mono">ERRO SISTEMÁTICO</text>
+  <text x="538" y="128" font-size="12.5" font-weight="600" fill="var(--texto, #0E1116)">Baixa exatidão + Alta precisão</text>
+  <text x="538" y="146" font-size="11" font-weight="400" fill="var(--texto-secundario, #4A5260)">Erro sistemático (viés) · Repetível</text>
+  <rect x="538" y="160" width="182" height="52" rx="8" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="548" y="180" font-size="11" font-weight="600" fill="var(--texto-corpo, #2B313B)" class="mono">Δ = x̄ − μ ≠ 0 (viés)</text>
+  <text x="548" y="200" font-size="11" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">s pequeno (repetível)</text>
+
+  <rect x="26" y="244" width="342" height="156" rx="13" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="104" cy="323" r="54" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1.2"/>
+  <circle cx="104" cy="323" r="36" fill="none" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <circle cx="104" cy="323" r="18" fill="var(--destaque-suave, #E8F0FC)" fill-opacity="0.45" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <line x1="45" y1="323" x2="163" y2="323" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <line x1="104" y1="264" x2="104" y2="382" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="104" cy="323" r="4.2" fill="none" stroke="var(--texto, #0E1116)" stroke-width="1.6"/>
+  <circle cx="105.0" cy="322.0" r="32.2" fill="none" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>
+  <circle cx="133.0" cy="308.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="79.0" cy="338.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="119.0" cy="351.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="89.0" cy="295.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="136.0" cy="337.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="75.0" cy="310.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="104.0" cy="315.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <polygon points="105.0,316.8 110.2,322.0 105.0,327.2 99.8,322.0" fill="var(--coordenacao, #A82A5A)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.2"/>
+  <rect x="172" y="260" width="136" height="20" rx="10" fill="var(--destaque-suave, #E8F0FC)" stroke="none"/>
+  <text x="240" y="274" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">ERRO ALEATÓRIO ALTO</text>
+  <text x="172" y="298" font-size="12.5" font-weight="600" fill="var(--texto, #0E1116)">Alta exatidão na média + Baixa precisão</text>
+  <text x="172" y="316" font-size="11" font-weight="400" fill="var(--texto-secundario, #4A5260)">Centrado em μ na média · Erro aleatório s alto</text>
+  <rect x="172" y="330" width="182" height="52" rx="8" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="182" y="350" font-size="11" font-weight="600" fill="var(--texto-corpo, #2B313B)" class="mono">x̄ ≈ μ  (média centrada)</text>
+  <text x="182" y="370" font-size="11" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">s elevado (alta dispersão)</text>
+
+  <rect x="392" y="244" width="342" height="156" rx="13" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="470" cy="323" r="54" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1.2"/>
+  <circle cx="470" cy="323" r="36" fill="none" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <circle cx="470" cy="323" r="18" fill="var(--destaque-suave, #E8F0FC)" fill-opacity="0.45" stroke="var(--borda, #E3E6EB)" stroke-width="1.1"/>
+  <line x1="411" y1="323" x2="529" y2="323" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <line x1="470" y1="264" x2="470" y2="382" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <circle cx="470" cy="323" r="4.2" fill="none" stroke="var(--texto, #0E1116)" stroke-width="1.6"/>
+  <circle cx="492.0" cy="340.0" r="24.8" fill="none" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>
+  <line x1="470" y1="323" x2="492.0" y2="340.0" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.8"/>
+  <circle cx="513.0" cy="325.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="470.0" cy="354.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="507.0" cy="361.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="475.0" cy="321.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="515.0" cy="349.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="473.0" cy="333.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <circle cx="491.0" cy="337.0" r="3.6" fill="var(--destaque, #1F5FD1)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.1"/>
+  <polygon points="492.0,334.8 497.2,340.0 492.0,345.2 486.8,340.0" fill="var(--coordenacao, #A82A5A)" stroke="var(--superficie, #FFFFFF)" stroke-width="1.2"/>
+  <rect x="538" y="260" width="136" height="20" rx="10" fill="var(--coordenacao-suave, #FBE9F0)" stroke="none"/>
+  <text x="606" y="274" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="0.04em" fill="var(--coordenacao, #A82A5A)" class="mono">VIÉS + DISPERSÃO</text>
+  <text x="538" y="298" font-size="12.5" font-weight="600" fill="var(--texto, #0E1116)">Baixa exatidão + Baixa precisão</text>
+  <text x="538" y="316" font-size="11" font-weight="400" fill="var(--texto-secundario, #4A5260)">Erro sistemático somado a erro aleatório</text>
+  <rect x="538" y="330" width="182" height="52" rx="8" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="548" y="350" font-size="11" font-weight="600" fill="var(--texto-corpo, #2B313B)" class="mono">Δ = x̄ − μ ≠ 0 (viés)</text>
+  <text x="548" y="370" font-size="11" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">s elevado (disperso)</text>
+</svg>

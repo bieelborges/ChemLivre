@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ghs05" viewBox="0 0 420 420" role="img" aria-label="Pictograma oficial GHS05 Corrosivo: losango branco com borda vermelha regulamentar contendo dois tubos de ensaio vertendo gotas que corroem uma barra metálica e uma mão">
+  <style>
+    #ghs05 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ghs05 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Cartão Chem Livre -->
+  <rect x="1" y="1" width="418" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Cabeçalho -->
+  <text x="24" y="29" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">GHS05 · ABNT NBR 14725</text>
+  <rect x="304" y="14" width="92" height="22" rx="11" fill="var(--destaque-suave, #E8F0FC)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="350" y="29" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">PERIGO</text>
+  <text x="24" y="53" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">GHS05 · Corrosivo</text>
+
+  <!-- Palco -->
+  <rect x="24" y="68" width="372" height="268" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Losango oficial GHS (borda vermelha regulamentar #D92D20 + interior branco normativo #FFFFFF) -->
+  <polygon points="210,88 324,202 210,316 96,202" fill="#D92D20" stroke="none"/>
+  <polygon points="210,104 308,202 210,300 112,202" fill="#FFFFFF" stroke="none"/>
+
+  <!-- Símbolo oficial ONU/GHS em preto #0E1116 -->
+  <g>
+    <!-- Tubo de ensaio esquerdo inclinado vertendo sobre barra metálica -->
+    <g transform="translate(166, 164) rotate(26)">
+      <rect x="-22" y="-6.5" width="44" height="13" rx="6.5" fill="#0E1116"/>
+      <rect x="-19" y="-4" width="24" height="8" rx="4" fill="#FFFFFF"/>
+      <rect x="20" y="-8.2" width="3.5" height="16.4" rx="1.5" fill="#0E1116"/>
+    </g>
+    <!-- Gotas caindo à esquerda -->
+    <path d="M 186 181 C 188.5 186, 189 190, 186 192.5 C 183 190, 183.5 186, 186 181 Z" fill="#0E1116"/>
+    <path d="M 186 200 C 188.5 205, 189 209, 186 211.5 C 183 209, 183.5 205, 186 200 Z" fill="#0E1116"/>
+    <!-- Vapores de corrosão à esquerda -->
+    <path d="M 179 224 C 177 219, 180 215, 178 210 L 180.5 210 C 182.5 215, 179.5 219, 181.5 224 Z" fill="#0E1116"/>
+    <path d="M 192 224 C 190 219, 193 215, 191 210 L 193.5 210 C 195.5 215, 192.5 219, 194.5 224 Z" fill="#0E1116"/>
+    <!-- Barra metálica preta com entalhe corroído -->
+    <path d="M 148 228 L 179 228 A 7 6 0 0 0 193 228 L 201 228 L 201 243 L 148 243 Z" fill="#0E1116"/>
+
+    <!-- Tubo de ensaio direito inclinado vertendo sobre a mão -->
+    <g transform="translate(252, 164) rotate(-26)">
+      <rect x="-22" y="-6.5" width="44" height="13" rx="6.5" fill="#0E1116"/>
+      <rect x="-5" y="-4" width="24" height="8" rx="4" fill="#FFFFFF"/>
+      <rect x="-23.5" y="-8.2" width="3.5" height="16.4" rx="1.5" fill="#0E1116"/>
+    </g>
+    <!-- Gotas caindo à direita -->
+    <path d="M 231 181 C 233.5 186, 234 190, 231 192.5 C 228 190, 228.5 186, 231 181 Z" fill="#0E1116"/>
+    <path d="M 231 199 C 233.5 204, 234 208, 231 210.5 C 228 208, 228.5 204, 231 199 Z" fill="#0E1116"/>
+    <!-- Vapores sobre a mão -->
+    <path d="M 224 218 C 222 213, 225 209, 223 204 L 225.5 204 C 227.5 209, 224.5 213, 226.5 218 Z" fill="#0E1116"/>
+    <path d="M 237 218 C 235 213, 238 209, 236 204 L 238.5 204 C 240.5 209, 237.5 213, 239.5 218 Z" fill="#0E1116"/>
+    <!-- Mão estilizada com entalhe corroído no dorso -->
+    <path d="M 212 226
+             L 224 223
+             A 7 5.5 0 0 0 238 221
+             L 246 220
+             L 268 220 C 271 220, 271 224.5, 268 224.5 L 250 224.5
+             L 272 226 C 275 226, 275 230.5, 272 230.5 L 250 230.5
+             L 270 232 C 273 232, 273 236.5, 270 236.5 L 249 236.5
+             L 264 238 C 267 238, 267 242, 264 242 L 234 242
+             C 226 242, 221 239, 217 235
+             L 211 234 Z" fill="#0E1116"/>
+    <!-- Polegar destacado -->
+    <path d="M 223 223 L 216 215 C 214 213, 217 210, 220 212 L 228 220 Z" fill="#0E1116"/>
+  </g>
+
+  <!-- Legenda normativa e exemplos químicos reais de laboratório -->
+  <text x="24" y="357" font-size="12.5" font-weight="500" fill="var(--texto-corpo, #2B313B)">Corrosivo para os metais; provoca queimaduras graves à pele e lesões oculares</text>
+  <rect x="24" y="368" width="372" height="32" rx="9" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="36" y="388" font-size="11.5" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">Ex.: H₂SO₄, HCl, NaOH, HF</text>
+</svg>

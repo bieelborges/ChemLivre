@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Estrutura sanduíche do ferroceno Fe(η⁵-C₅H₅)₂ de 18 elétrons à esquerda e diagrama dos orbitais moleculares de fronteira de caráter 3d à direita: par e₂g ocupado (4 elétrons), orbital a₁g não ligante ocupado (2 elétrons, HOMO) e par e₁g antiligante vazio (LUMO)">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11.5px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-hal { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.8; }
+    .cl-atom-m { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 2.0; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.0; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-cota { stroke: var(--destaque, #1F5FD1); stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .cl-cota-sec { stroke: var(--coordenacao, #A82A5A); stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .cl-pill-blue { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1; }
+    .cl-pill-coord { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1; }
+    .cl-pill-acid { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1; }
+    .cl-pill-redox { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 1; }
+    .cl-pill-elem { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="418" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag" style="fill:var(--elementos,#A3440B)">Módulo 14a · Organometálica</text>
+  <text x="26" y="54" class="cl-title">Ferroceno Fe(η⁵-C₅H₅)₂: estrutura sanduíche e orbitais de fronteira</text>
+
+  <!-- Painel Esquerdo: Sanduiche -->
+  <rect x="26" y="72" width="320" height="322" rx="14" class="cl-panel"/>
+  <text x="44" y="98" class="cl-h3">Geometria sanduíche (18 e⁻)</text>
+  <text x="44" y="116" class="cl-sub">Fe²⁺ (d⁶) + 2 Cp⁻ (6 e⁻ cada)</text>
+
+  <!-- Anel Cp inferior -->
+  <polygon points="185.0,288.0 249.7,303.2 225.0,327.8 145.0,327.8 120.3,303.2" fill="var(--elementos-suave,#FDEEE4)" stroke="var(--elementos,#A3440B)" stroke-width="2.1"/>
+  <ellipse cx="185" cy="310" rx="34" ry="10.5" fill="none" stroke="var(--elementos,#A3440B)" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+
+  <!-- Linhas tracejadas de hapticity η5 ao centro (param na borda do Fe) -->
+  <line x1="185" y1="162" x2="185" y2="213" class="cl-guide"/>
+  <line x1="185" y1="259" x2="185" y2="310" class="cl-guide"/>
+
+  <!-- Fe(II) central -->
+  <circle cx="185" cy="236" r="22" class="cl-atom-m"/>
+  <text x="185" y="241" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--redox,#6B2FA3)">Fe²⁺</text>
+
+  <!-- Anel Cp superior -->
+  <polygon points="185.0,140.0 249.7,155.2 225.0,179.8 145.0,179.8 120.3,155.2" fill="var(--elementos-suave,#FDEEE4)" stroke="var(--elementos,#A3440B)" stroke-width="2.1"/>
+  <ellipse cx="185" cy="162" rx="34" ry="10.5" fill="none" stroke="var(--elementos,#A3440B)" stroke-width="1.3" stroke-dasharray="3 2.5"/>
+
+  <text x="278" y="166" class="cl-sub cl-mono">η⁵-Cp⁻</text>
+  <text x="278" y="314" class="cl-sub cl-mono">η⁵-Cp⁻</text>
+
+  <rect x="44" y="346" width="284" height="34" rx="8" class="cl-card"/>
+  <text x="186" y="367" text-anchor="middle" class="cl-small cl-mono">6 e⁻ (Fe²⁺) + 2 × 6 e⁻ (Cp⁻) = 18 e⁻</text>
+
+  <!-- Painel Direito: Orbitais de Fronteira (Miessler Fig. 13.28) -->
+  <rect x="364" y="72" width="370" height="322" rx="14" class="cl-panel"/>
+  <text x="382" y="98" class="cl-h3">Orbitais de fronteira (caráter 3d)</text>
+  <text x="382" y="116" class="cl-sub">Diagrama de níveis (Miessler, Fig. 13.28)</text>
+
+  <!-- Eixo vertical de Energia -->
+  <line x1="398" y1="334" x2="398" y2="146" class="cl-bond-thin"/>
+  <polygon points="398,138 394,148 402,148" fill="var(--texto,#0E1116)"/>
+  <text x="398" y="132" text-anchor="middle" class="cl-small cl-mono">E</text>
+
+  <!-- Caixa destacada HOMO-LUMO -->
+  <rect x="424" y="142" width="290" height="202" rx="10" class="cl-card"/>
+
+  <!-- e1g* (LUMO, vazio) y=178 -->
+  <line x1="452" y1="178" x2="504" y2="178" class="cl-bond"/>
+  <line x1="520" y1="178" x2="572" y2="178" class="cl-bond"/>
+  <text x="588" y="175" class="cl-body cl-mono" style="font-weight:700;fill:var(--coordenacao,#A82A5A)">e₁g* (dxz, dyz)</text>
+  <text x="588" y="191" class="cl-small">LUMO · antiligante · vazio</text>
+
+  <!-- Gap HOMO-LUMO -->
+  <line x1="512" y1="184" x2="512" y2="230" class="cl-guide"/>
+
+  <!-- a1g (HOMO, 2 e-) y=250 -->
+  <line x1="486" y1="250" x2="538" y2="250" class="cl-bond"/>
+  <text x="512" y="245" text-anchor="middle" class="cl-body cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">↑↓</text>
+  <text x="588" y="247" class="cl-body cl-mono" style="font-weight:700;fill:var(--destaque,#1F5FD1)">a₁g (dz²)</text>
+  <text x="588" y="263" class="cl-small">HOMO · não ligante · 2 e⁻</text>
+
+  <!-- e2g (4 e-) y=310 -->
+  <line x1="452" y1="310" x2="504" y2="310" class="cl-bond"/>
+  <line x1="520" y1="310" x2="572" y2="310" class="cl-bond"/>
+  <text x="478" y="305" text-anchor="middle" class="cl-body cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">↑↓</text>
+  <text x="546" y="305" text-anchor="middle" class="cl-body cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">↑↓</text>
+  <text x="588" y="307" class="cl-body cl-mono" style="font-weight:700">e₂g (dxy, dx²−y²)</text>
+  <text x="588" y="323" class="cl-small">fracamente ligante · 4 e⁻</text>
+
+  <text x="549" y="368" text-anchor="middle" class="cl-small">Nota: a ordem relativa e₂g / a₁g pode inverter conforme o método.</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" role="img" aria-label="Formas angulares de contorno e superfícies nodais dos orbitais 1s, 2pz, 3dxy, 3dx²-y² e 3dz², com fase positiva em azul e negativa em rosa-carmim e nós tracejados">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="778" height="398" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag">Módulo 1 · Estrutura Atômica</text>
+  <text x="26" y="54" class="cl-title">Geometria angular e superfícies nodais dos orbitais s, p e d</text>
+
+  <!-- 5 Cartoes -->
+  <rect x="26" y="76" width="140" height="296" rx="12" class="cl-panel"/>
+  <rect x="173" y="76" width="140" height="296" rx="12" class="cl-panel"/>
+  <rect x="320" y="76" width="140" height="296" rx="12" class="cl-panel"/>
+  <rect x="467" y="76" width="140" height="296" rx="12" class="cl-panel"/>
+  <rect x="614" y="76" width="140" height="296" rx="12" class="cl-panel"/>
+
+  <!-- Titulos -->
+  <text x="98" y="104" text-anchor="middle" class="cl-h3 cl-mono">1s</text>
+  <text x="98" y="122" text-anchor="middle" class="cl-small">l = 0 · 0 nós ang.</text>
+  <text x="240" y="104" text-anchor="middle" class="cl-h3 cl-mono">2p_z</text>
+  <text x="240" y="122" text-anchor="middle" class="cl-small">l = 1 · 1 plano nodal</text>
+  <text x="382" y="104" text-anchor="middle" class="cl-h3 cl-mono">3d_xy</text>
+  <text x="382" y="122" text-anchor="middle" class="cl-small">l = 2 · 2 planos nodais</text>
+  <text x="524" y="104" text-anchor="middle" class="cl-h3 cl-mono">3d_x²−y²</text>
+  <text x="524" y="122" text-anchor="middle" class="cl-small">l = 2 · 2 planos nodais</text>
+  <text x="666" y="104" text-anchor="middle" class="cl-h3 cl-mono">3d_z²</text>
+  <text x="666" y="122" text-anchor="middle" class="cl-small">l = 2 · 2 cones (54,7°)</text>
+
+  <!-- 1s -->
+  <circle cx="98" cy="228" r="44" class="cl-pos"/>
+  <text x="98" y="232" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--destaque,#1F5FD1)">+</text>
+  <text x="98" y="348" text-anchor="middle" class="cl-small">simetria esférica</text>
+
+  <!-- 2pz -->
+  <line x1="188" y1="228" x2="292" y2="228" class="cl-guide"/>
+  <path d="M 240.0,228.0 L 235.1,227.6 L 230.4,226.3 L 226.0,224.2 L 222.0,221.4 L 218.6,218.0 L 215.8,214.0 L 213.7,209.6 L 212.4,204.9 L 212.0,200.0 L 212.4,195.1 L 213.7,190.4 L 215.8,186.0 L 218.6,182.0 L 222.0,178.6 L 226.0,175.8 L 230.4,173.7 L 235.1,172.4 L 240.0,172.0 L 244.9,172.4 L 249.6,173.7 L 254.0,175.8 L 258.0,178.6 L 261.4,182.0 L 264.2,186.0 L 266.3,190.4 L 267.6,195.1 L 268.0,200.0 L 267.6,204.9 L 266.3,209.6 L 264.2,214.0 L 261.4,218.0 L 258.0,221.4 L 254.0,224.2 L 249.6,226.3 L 244.9,227.6 L 240.0,228.0 Z" class="cl-pos"/>
+  <path d="M 240.0,228.0 L 244.9,228.4 L 249.6,229.7 L 254.0,231.8 L 258.0,234.6 L 261.4,238.0 L 264.2,242.0 L 266.3,246.4 L 267.6,251.1 L 268.0,256.0 L 267.6,260.9 L 266.3,265.6 L 264.2,270.0 L 261.4,274.0 L 258.0,277.4 L 254.0,280.2 L 249.6,282.3 L 244.9,283.6 L 240.0,284.0 L 235.1,283.6 L 230.4,282.3 L 226.0,280.2 L 222.0,277.4 L 218.6,274.0 L 215.8,270.0 L 213.7,265.6 L 212.4,260.9 L 212.0,256.0 L 212.4,251.1 L 213.7,246.4 L 215.8,242.0 L 218.6,238.0 L 222.0,234.6 L 226.0,231.8 L 230.4,229.7 L 235.1,228.4 L 240.0,228.0 Z" class="cl-neg"/>
+  <text x="240" y="202" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--destaque,#1F5FD1)">+</text>
+  <text x="240" y="262" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--coordenacao,#A82A5A)">−</text>
+  <text x="240" y="348" text-anchor="middle" class="cl-small">nó no plano xy</text>
+
+  <!-- 3dxy -->
+  <line x1="330" y1="228" x2="434" y2="228" class="cl-guide"/>
+  <line x1="382" y1="176" x2="382" y2="280" class="cl-guide"/>
+  <path d="M 382.0,228.0 L 382.2,223.1 L 382.8,218.3 L 383.9,213.6 L 385.3,209.1 L 387.1,204.9 L 389.2,201.0 L 391.7,197.4 L 394.3,194.2 L 397.2,191.4 L 400.1,189.1 L 403.2,187.3 L 406.2,186.0 L 409.3,185.2 L 412.2,184.9 L 414.9,185.1 L 417.4,185.8 L 419.7,186.9 L 421.6,188.4 L 423.1,190.3 L 424.2,192.6 L 424.9,195.1 L 425.1,197.8 L 424.8,200.7 L 424.0,203.8 L 422.7,206.8 L 420.9,209.9 L 418.6,212.8 L 415.8,215.7 L 412.6,218.3 L 409.0,220.8 L 405.1,222.9 L 400.9,224.7 L 396.4,226.1 L 391.7,227.2 L 386.9,227.8 L 382.0,228.0 Z" class="cl-pos"/>
+  <path d="M 382.0,228.0 L 386.9,228.2 L 391.7,228.8 L 396.4,229.9 L 400.9,231.3 L 405.1,233.1 L 409.0,235.2 L 412.6,237.7 L 415.8,240.3 L 418.6,243.2 L 420.9,246.1 L 422.7,249.2 L 424.0,252.2 L 424.8,255.3 L 425.1,258.2 L 424.9,260.9 L 424.2,263.4 L 423.1,265.7 L 421.6,267.6 L 419.7,269.1 L 417.4,270.2 L 414.9,270.9 L 412.2,271.1 L 409.3,270.8 L 406.2,270.0 L 403.2,268.7 L 400.1,266.9 L 397.2,264.6 L 394.3,261.8 L 391.7,258.6 L 389.2,255.0 L 387.1,251.1 L 385.3,246.9 L 383.9,242.4 L 382.8,237.7 L 382.2,232.9 L 382.0,228.0 Z" class="cl-neg"/>
+  <path d="M 382.0,228.0 L 381.8,232.9 L 381.2,237.7 L 380.1,242.4 L 378.7,246.9 L 376.9,251.1 L 374.8,255.0 L 372.3,258.6 L 369.7,261.8 L 366.8,264.6 L 363.9,266.9 L 360.8,268.7 L 357.8,270.0 L 354.7,270.8 L 351.8,271.1 L 349.1,270.9 L 346.6,270.2 L 344.3,269.1 L 342.4,267.6 L 340.9,265.7 L 339.8,263.4 L 339.1,260.9 L 338.9,258.2 L 339.2,255.3 L 340.0,252.2 L 341.3,249.2 L 343.1,246.1 L 345.4,243.2 L 348.2,240.3 L 351.4,237.7 L 355.0,235.2 L 358.9,233.1 L 363.1,231.3 L 367.6,229.9 L 372.3,228.8 L 377.1,228.2 L 382.0,228.0 Z" class="cl-pos"/>
+  <path d="M 382.0,228.0 L 377.1,227.8 L 372.3,227.2 L 367.6,226.1 L 363.1,224.7 L 358.9,222.9 L 355.0,220.8 L 351.4,218.3 L 348.2,215.7 L 345.4,212.8 L 343.1,209.9 L 341.3,206.8 L 340.0,203.8 L 339.2,200.7 L 338.9,197.8 L 339.1,195.1 L 339.8,192.6 L 340.9,190.3 L 342.4,188.4 L 344.3,186.9 L 346.6,185.8 L 349.1,185.1 L 351.8,184.9 L 354.7,185.2 L 357.8,186.0 L 360.8,187.3 L 363.9,189.1 L 366.8,191.4 L 369.7,194.2 L 372.3,197.4 L 374.8,201.0 L 376.9,204.9 L 378.7,209.1 L 380.1,213.6 L 381.2,218.3 L 381.8,223.1 L 382.0,228.0 Z" class="cl-neg"/>
+  <text x="382" y="348" text-anchor="middle" class="cl-small">lobos entre x e y</text>
+
+  <!-- 3dx2-y2 -->
+  <line x1="480" y1="184" x2="568" y2="272" class="cl-guide"/>
+  <line x1="480" y1="272" x2="568" y2="184" class="cl-guide"/>
+  <path d="M 524.0,228.0 L 520.7,224.4 L 517.7,220.6 L 515.2,216.5 L 513.0,212.3 L 511.3,208.0 L 510.0,203.8 L 509.2,199.5 L 508.8,195.4 L 508.8,191.4 L 509.3,187.7 L 510.2,184.3 L 511.4,181.2 L 513.0,178.4 L 514.9,176.2 L 516.9,174.4 L 519.2,173.1 L 521.6,172.3 L 524.0,172.0 L 526.4,172.3 L 528.8,173.1 L 531.1,174.4 L 533.1,176.2 L 535.0,178.4 L 536.6,181.2 L 537.8,184.3 L 538.7,187.7 L 539.2,191.4 L 539.2,195.4 L 538.8,199.5 L 538.0,203.8 L 536.7,208.0 L 535.0,212.3 L 532.8,216.5 L 530.3,220.6 L 527.3,224.4 L 524.0,228.0 Z" class="cl-pos"/>
+  <path d="M 524.0,228.0 L 527.6,224.7 L 531.4,221.7 L 535.5,219.2 L 539.7,217.0 L 544.0,215.3 L 548.2,214.0 L 552.5,213.2 L 556.6,212.8 L 560.6,212.8 L 564.3,213.3 L 567.7,214.2 L 570.8,215.4 L 573.6,217.0 L 575.8,218.9 L 577.6,220.9 L 578.9,223.2 L 579.7,225.6 L 580.0,228.0 L 579.7,230.4 L 578.9,232.8 L 577.6,235.1 L 575.8,237.1 L 573.6,239.0 L 570.8,240.6 L 567.7,241.8 L 564.3,242.7 L 560.6,243.2 L 556.6,243.2 L 552.5,242.8 L 548.2,242.0 L 544.0,240.7 L 539.7,239.0 L 535.5,236.8 L 531.4,234.3 L 527.6,231.3 L 524.0,228.0 Z" class="cl-neg"/>
+  <path d="M 524.0,228.0 L 527.3,231.6 L 530.3,235.4 L 532.8,239.5 L 535.0,243.7 L 536.7,248.0 L 538.0,252.2 L 538.8,256.5 L 539.2,260.6 L 539.2,264.6 L 538.7,268.3 L 537.8,271.7 L 536.6,274.8 L 535.0,277.6 L 533.1,279.8 L 531.1,281.6 L 528.8,282.9 L 526.4,283.7 L 524.0,284.0 L 521.6,283.7 L 519.2,282.9 L 516.9,281.6 L 514.9,279.8 L 513.0,277.6 L 511.4,274.8 L 510.2,271.7 L 509.3,268.3 L 508.8,264.6 L 508.8,260.6 L 509.2,256.5 L 510.0,252.2 L 511.3,248.0 L 513.0,243.7 L 515.2,239.5 L 517.7,235.4 L 520.7,231.6 L 524.0,228.0 Z" class="cl-pos"/>
+  <path d="M 524.0,228.0 L 520.4,231.3 L 516.6,234.3 L 512.5,236.8 L 508.3,239.0 L 504.0,240.7 L 499.8,242.0 L 495.5,242.8 L 491.4,243.2 L 487.4,243.2 L 483.7,242.7 L 480.3,241.8 L 477.2,240.6 L 474.4,239.0 L 472.2,237.1 L 470.4,235.1 L 469.1,232.8 L 468.3,230.4 L 468.0,228.0 L 468.3,225.6 L 469.1,223.2 L 470.4,220.9 L 472.2,218.9 L 474.4,217.0 L 477.2,215.4 L 480.3,214.2 L 483.7,213.3 L 487.4,212.8 L 491.4,212.8 L 495.5,213.2 L 499.8,214.0 L 504.0,215.3 L 508.3,217.0 L 512.5,219.2 L 516.6,221.7 L 520.4,224.7 L 524.0,228.0 Z" class="cl-neg"/>
+  <text x="524" y="348" text-anchor="middle" class="cl-small">lobos sobre x e y</text>
+
+  <!-- 3dz2 -->
+  <line x1="620" y1="195" x2="712" y2="261" class="cl-guide"/>
+  <line x1="620" y1="261" x2="712" y2="195" class="cl-guide"/>
+  <path d="M 666.0,228.0 L 662.5,225.3 L 659.3,222.1 L 656.3,218.5 L 653.7,214.6 L 651.5,210.5 L 649.8,206.1 L 648.6,201.7 L 647.9,197.2 L 647.8,192.8 L 648.2,188.6 L 649.1,184.6 L 650.5,181.0 L 652.4,177.8 L 654.6,175.1 L 657.2,172.9 L 660.0,171.3 L 662.9,170.3 L 666.0,170.0 L 669.1,170.3 L 672.0,171.3 L 674.8,172.9 L 677.4,175.1 L 679.6,177.8 L 681.5,181.0 L 682.9,184.6 L 683.8,188.6 L 684.2,192.8 L 684.1,197.2 L 683.4,201.7 L 682.2,206.1 L 680.5,210.5 L 678.3,214.6 L 675.7,218.5 L 672.7,222.1 L 669.5,225.3 L 666.0,228.0 Z" class="cl-pos"/>
+  <path d="M 666.0,228.0 L 669.5,230.7 L 672.7,233.9 L 675.7,237.5 L 678.3,241.4 L 680.5,245.5 L 682.2,249.9 L 683.4,254.3 L 684.1,258.8 L 684.2,263.2 L 683.8,267.4 L 682.9,271.4 L 681.5,275.0 L 679.6,278.2 L 677.4,280.9 L 674.8,283.1 L 672.0,284.7 L 669.1,285.7 L 666.0,286.0 L 662.9,285.7 L 660.0,284.7 L 657.2,283.1 L 654.6,280.9 L 652.4,278.2 L 650.5,275.0 L 649.1,271.4 L 648.2,267.4 L 647.8,263.2 L 647.9,258.8 L 648.6,254.3 L 649.8,249.9 L 651.5,245.5 L 653.7,241.4 L 656.3,237.5 L 659.3,233.9 L 662.5,230.7 L 666.0,228.0 Z" class="cl-pos"/>
+  <path d="M 666.0,228.0 L 668.3,226.5 L 670.7,225.2 L 673.0,224.0 L 675.4,223.1 L 677.7,222.4 L 679.9,222.0 L 682.1,221.7 L 684.1,221.6 L 686.0,221.6 L 687.8,221.9 L 689.4,222.3 L 690.9,222.8 L 692.1,223.5 L 693.1,224.3 L 693.9,225.1 L 694.5,226.0 L 694.9,227.0 L 695.0,228.0 L 694.9,229.0 L 694.5,230.0 L 693.9,230.9 L 693.1,231.7 L 692.1,232.5 L 690.9,233.2 L 689.4,233.7 L 687.8,234.1 L 686.0,234.4 L 684.1,234.4 L 682.1,234.3 L 679.9,234.0 L 677.7,233.6 L 675.4,232.9 L 673.0,232.0 L 670.7,230.8 L 668.3,229.5 L 666.0,228.0 Z" class="cl-neg"/>
+  <path d="M 666.0,228.0 L 663.7,229.5 L 661.3,230.8 L 659.0,232.0 L 656.6,232.9 L 654.3,233.6 L 652.1,234.0 L 649.9,234.3 L 647.9,234.4 L 646.0,234.4 L 644.2,234.1 L 642.6,233.7 L 641.1,233.2 L 639.9,232.5 L 638.9,231.7 L 638.1,230.9 L 637.5,230.0 L 637.1,229.0 L 637.0,228.0 L 637.1,227.0 L 637.5,226.0 L 638.1,225.1 L 638.9,224.3 L 639.9,223.5 L 641.1,222.8 L 642.6,222.3 L 644.2,221.9 L 646.0,221.6 L 647.9,221.6 L 649.9,221.7 L 652.1,222.0 L 654.3,222.4 L 656.6,223.1 L 659.0,224.0 L 661.3,225.2 L 663.7,226.5 L 666.0,228.0 Z" class="cl-neg"/>
+  <text x="666" y="196" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--destaque,#1F5FD1)">+</text>
+  <text x="666" y="268" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--destaque,#1F5FD1)">+</text>
+  <text x="666" y="348" text-anchor="middle" class="cl-small">toro equatorial (−)</text>
+</svg>

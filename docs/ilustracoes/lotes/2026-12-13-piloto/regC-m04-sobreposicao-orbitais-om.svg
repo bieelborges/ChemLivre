@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Formação de orbitais moleculares a partir de dois orbitais 2p: sigma ligante e sigma antiligante na linha superior, pi ligante e pi antiligante na linha inferior, com fases positiva em azul e negativa em rosa-carmim e planos nodais tracejados">
+  <style>
+    svg {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12.5px; font-weight: 400; }
+    .cl-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-edge-back { stroke: var(--borda, #E3E6EB); stroke-width: 1.25; stroke-dasharray: 4 3; fill: none; }
+    .cl-edge-front { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.5; fill: none; }
+    .cl-cation { fill: var(--destaque, #1F5FD1); stroke: var(--superficie, #FFFFFF); stroke-width: 1.5; }
+    .cl-anion { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.75; }
+    .cl-anion-dot { fill: var(--acidos, #17704A); opacity: 0.16; }
+    .cl-cation-hi { fill: #FFFFFF; opacity: 0.28; }
+    .cl-vac { fill: none; stroke: var(--texto-secundario, #4A5260); stroke-width: 1.6; stroke-dasharray: 4 3; }
+    .cl-arrow { fill: none; stroke: var(--solidos, #7A5C00); stroke-width: 1.75; stroke-linecap: round; }
+    .cl-arrow-head { fill: var(--solidos, #7A5C00); }
+    .cl-b-atom { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 2; }
+    .cl-h-atom { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.75; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.2; stroke-linecap: round; }
+    .cl-wedge { fill: var(--texto, #0E1116); }
+    .cl-dash-bond { stroke: var(--texto, #0E1116); stroke-width: 2; stroke-linecap: round; }
+    .cl-banana { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.85; stroke: var(--destaque, #1F5FD1); stroke-width: 1.75; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.85; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.85; }
+    .cl-node { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; stroke-dasharray: 4 4; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; }
+    .cl-nuc { fill: var(--texto, #0E1116); }
+    .cl-sign-pos { fill: var(--destaque, #1F5FD1); font-size: 13px; font-weight: 700; }
+    .cl-sign-neg { fill: var(--coordenacao, #A82A5A); font-size: 13px; font-weight: 700; }
+
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116;
+        --superficie: #171B22;
+        --borda: #2A303A;
+        --texto: #F2F4F7;
+        --texto-corpo: #D5DAE2;
+        --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5;
+        --destaque-suave: #16263F;
+        --coordenacao: #F29BBE;
+        --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C;
+        --solidos-suave: #352B0E;
+        --acidos: #6FD3A3;
+        --acidos-suave: #13301F;
+        --elementos: #F5A26E;
+        --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116;
+      --superficie: #171B22;
+      --borda: #2A303A;
+      --texto: #F2F4F7;
+      --texto-corpo: #D5DAE2;
+      --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5;
+      --destaque-suave: #16263F;
+      --coordenacao: #F29BBE;
+      --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C;
+      --solidos-suave: #352B0E;
+      --acidos: #6FD3A3;
+      --acidos-suave: #13301F;
+      --elementos: #F5A26E;
+      --elementos-suave: #3A2213;
+    }
+</style>
+  <rect x="1" y="1" width="758" height="428" rx="18" class="cl-bg"/>
+
+  <text x="28" y="34" class="cl-tag">Módulo 4 · TLV e TOM</text>
+  <text x="28" y="58" class="cl-title">Sobreposição de orbitais 2p: combinações ligantes e antiligantes</text>
+
+  <!-- 2x2 Editorial cards -->
+  <rect x="28" y="78" width="340" height="154" rx="12" class="cl-panel"/>
+  <text x="44" y="102" class="cl-body" style="font-weight:600">σ ligante (2pz + 2pz)</text>
+  <text x="352" y="102" text-anchor="end" class="cl-sub">sem nó internuclear</text>
+  <line x1="66" y1="155" x2="88" y2="155" class="cl-axis"/><line x1="308" y1="155" x2="330" y2="155" class="cl-axis"/><path d="M 148.0 155.0 C 121.9 128.4, 87.1 134.8, 90.0 155.0 C 87.1 175.2, 121.9 181.6, 148.0 155.0 Z" class="cl-neg"/><text x="116.7" y="159.5" text-anchor="middle" class="cl-sign-neg cl-mono">−</text><path d="M 248.0 155.0 C 274.1 128.4, 308.9 134.8, 306.0 155.0 C 308.9 175.2, 274.1 181.6, 248.0 155.0 Z" class="cl-neg"/><text x="279.3" y="159.5" text-anchor="middle" class="cl-sign-neg cl-mono">−</text><path d="M 150 155 C 150 120, 246 120, 246 155 C 246 190, 150 190, 150 155 Z" class="cl-pos"/><text x="198" y="160" text-anchor="middle" class="cl-sign-pos cl-mono">+</text><circle cx="150" cy="155" r="3" class="cl-nuc"/><circle cx="246" cy="155" r="3" class="cl-nuc"/>
+
+  <rect x="392" y="78" width="340" height="154" rx="12" class="cl-panel"/>
+  <text x="408" y="102" class="cl-body" style="font-weight:600">σ* antiligante (2pz − 2pz)</text>
+  <text x="716" y="102" text-anchor="end" class="cl-sub">1 plano nodal</text>
+  <line x1="430" y1="155" x2="448" y2="155" class="cl-axis"/><line x1="676" y1="155" x2="694" y2="155" class="cl-axis"/><path d="M 512.0 155.0 C 484.1 128.4, 446.9 134.8, 450.0 155.0 C 446.9 175.2, 484.1 181.6, 512.0 155.0 Z" class="cl-neg"/><text x="478.5" y="159.5" text-anchor="middle" class="cl-sign-neg cl-mono">−</text><path d="M 512.0 155.0 C 530.0 134.1, 554.0 139.2, 552.0 155.0 C 554.0 170.8, 530.0 175.9, 512.0 155.0 Z" class="cl-pos"/><text x="533.6" y="159.5" text-anchor="middle" class="cl-sign-pos cl-mono">+</text><path d="M 612.0 155.0 C 594.0 134.1, 570.0 139.2, 572.0 155.0 C 570.0 170.8, 594.0 175.9, 612.0 155.0 Z" class="cl-neg"/><text x="590.4" y="159.5" text-anchor="middle" class="cl-sign-neg cl-mono">−</text><path d="M 612.0 155.0 C 639.9 128.4, 677.1 134.8, 674.0 155.0 C 677.1 175.2, 639.9 181.6, 612.0 155.0 Z" class="cl-pos"/><text x="645.5" y="159.5" text-anchor="middle" class="cl-sign-pos cl-mono">+</text><line x1="562" y1="108" x2="562" y2="202" class="cl-node"/><circle cx="512" cy="155" r="3" class="cl-nuc"/><circle cx="612" cy="155" r="3" class="cl-nuc"/>
+
+  <rect x="28" y="248" width="340" height="154" rx="12" class="cl-panel"/>
+  <text x="44" y="272" class="cl-body" style="font-weight:600">π ligante (2px + 2px)</text>
+  <text x="352" y="272" text-anchor="end" class="cl-sub">plano nodal no eixo</text>
+  <line x1="66" y1="322" x2="330" y2="322" class="cl-node"/><path d="M 134 316 C 134 268, 262 268, 262 316 C 228 318, 168 318, 134 316 Z" class="cl-pos"/><path d="M 134 328 C 134 376, 262 376, 262 328 C 228 326, 168 326, 134 328 Z" class="cl-neg"/><text x="198" y="296" text-anchor="middle" class="cl-sign-pos cl-mono">+</text><text x="198" y="357" text-anchor="middle" class="cl-sign-neg cl-mono">−</text><circle cx="154" cy="322" r="3" class="cl-nuc"/><circle cx="242" cy="322" r="3" class="cl-nuc"/>
+
+  <rect x="392" y="248" width="340" height="154" rx="12" class="cl-panel"/>
+  <text x="408" y="272" class="cl-body" style="font-weight:600">π* antiligante (2px − 2px)</text>
+  <text x="716" y="272" text-anchor="end" class="cl-sub">2 planos nodais</text>
+  <line x1="430" y1="322" x2="694" y2="322" class="cl-node"/><line x1="562" y1="280" x2="562" y2="378" class="cl-node"/><path d="M 518.0 318.0 C 495.2 296.4, 500.7 267.6, 518.0 270.0 C 535.3 267.6, 540.8 296.4, 518.0 318.0 Z" class="cl-pos"/><text x="518.0" y="295.6" text-anchor="middle" class="cl-sign-pos cl-mono">+</text><path d="M 518.0 326.0 C 495.2 347.6, 500.7 376.4, 518.0 374.0 C 535.3 376.4, 540.8 347.6, 518.0 326.0 Z" class="cl-neg"/><text x="518.0" y="357.4" text-anchor="middle" class="cl-sign-neg cl-mono">−</text><path d="M 606.0 318.0 C 583.2 296.4, 588.7 267.6, 606.0 270.0 C 623.3 267.6, 628.8 296.4, 606.0 318.0 Z" class="cl-neg"/><text x="606.0" y="295.6" text-anchor="middle" class="cl-sign-neg cl-mono">−</text><path d="M 606.0 326.0 C 583.2 347.6, 588.7 376.4, 606.0 374.0 C 623.3 376.4, 628.8 347.6, 606.0 326.0 Z" class="cl-pos"/><text x="606.0" y="357.4" text-anchor="middle" class="cl-sign-pos cl-mono">+</text><circle cx="518" cy="322" r="3" class="cl-nuc"/><circle cx="606" cy="322" r="3" class="cl-nuc"/>
+</svg>

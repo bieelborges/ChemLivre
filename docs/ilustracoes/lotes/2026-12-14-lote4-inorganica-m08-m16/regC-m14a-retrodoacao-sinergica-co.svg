@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-label="Modelo sinérgico Dewar-Chatt-Duncanson para a ligação metal-carbonila em dois painéis: à esquerda doação sigma do orbital HOMO centrado no carbono do CO para orbital d sigma vazio do metal; à direita retrodoação pi de orbital d pi preenchido do metal para os lóbulos antiligantes pi estrela do CO, fortalecendo a ligação M-C e reduzindo a frequência de estiramento C-O abaixo de 2143 centímetros recíprocos">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11.5px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Atom palette (CPK adapted to Chem Livre brand tokens) */
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.8; }
+    .cl-atom-c-back { fill: var(--fundo, #F6F7F9); stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.7; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.9; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.9; }
+    .cl-atom-hal { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.9; }
+    .cl-atom-br { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 2.0; }
+    .cl-atom-m { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 2.0; }
+    .cl-atom-s { fill: var(--solidos-suave, #FDF3D0); stroke: var(--solidos, #7A5C00); stroke-width: 1.9; }
+
+    /* Bonds, edges, guides */
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+    .cl-bond-back { stroke: var(--borda, #E3E6EB); stroke-width: 1.25; stroke-linecap: round; fill: none; }
+    .cl-wedge { fill: var(--texto, #0E1116); stroke: none; }
+    .cl-dash-tick { stroke: var(--texto, #0E1116); stroke-width: 1.8; stroke-linecap: round; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-guide-faint { stroke: var(--borda, #E3E6EB); stroke-width: 1.15; stroke-dasharray: 3 3; fill: none; }
+    .cl-cota { stroke: var(--destaque, #1F5FD1); stroke-width: 1.35; fill: none; stroke-linecap: round; }
+    .cl-cota-sec { stroke: var(--coordenacao, #A82A5A); stroke-width: 1.35; fill: none; stroke-linecap: round; }
+    .cl-axis { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; fill: none; stroke-linecap: round; }
+
+    /* Orbitals and lobes */
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.88; stroke: var(--destaque, #1F5FD1); stroke-width: 1.75; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.88; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.75; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.78; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-lp-dot { fill: var(--solidos, #7A5C00); }
+
+    /* Pills and callouts */
+    .cl-pill-blue { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1; }
+    .cl-pill-coord { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1; }
+    .cl-pill-acid { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1; }
+    .cl-pill-redox { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 1; }
+    .cl-pill-sol { fill: var(--solidos-suave, #FDF3D0); stroke: var(--solidos, #7A5C00); stroke-width: 1; }
+    .cl-pill-elem { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1; }
+
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116;
+        --superficie: #171B22;
+        --borda: #2A303A;
+        --texto: #F2F4F7;
+        --texto-corpo: #D5DAE2;
+        --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5;
+        --destaque-contraste: #0E1116;
+        --destaque-suave: #16263F;
+        --destaque-texto: #8FB8F2;
+        --redox: #C7A6EE;
+        --redox-suave: #2A1F3A;
+        --coordenacao: #F29BBE;
+        --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C;
+        --solidos-suave: #352B0E;
+        --acidos: #6FD3A3;
+        --acidos-suave: #13301F;
+        --elementos: #F5A26E;
+        --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116;
+      --superficie: #171B22;
+      --borda: #2A303A;
+      --texto: #F2F4F7;
+      --texto-corpo: #D5DAE2;
+      --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5;
+      --destaque-contraste: #0E1116;
+      --destaque-suave: #16263F;
+      --destaque-texto: #8FB8F2;
+      --redox: #C7A6EE;
+      --redox-suave: #2A1F3A;
+      --coordenacao: #F29BBE;
+      --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C;
+      --solidos-suave: #352B0E;
+      --acidos: #6FD3A3;
+      --acidos-suave: #13301F;
+      --elementos: #F5A26E;
+      --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="408" rx="18" class="cl-bg"/>
+  <text x="26" y="33" class="cl-tag">Módulo 14a · Química Organometálica</text>
+  <text x="26" y="56" class="cl-title">Ligação sinérgica Metal–Carbonila (doação σ e retrodoação π)</text>
+  <rect x="24" y="72" width="344" height="264" rx="14" class="cl-panel"/>
+  <text x="40" y="96" class="cl-h3">1. Doação σ (OC → M)</text>
+  <text x="40" y="113" class="cl-sub">HOMO σ centrado no C → orbital d_σ vazio do metal</text>
+  <rect x="392" y="72" width="344" height="264" rx="14" class="cl-panel"/>
+  <text x="408" y="96" class="cl-h3">2. Retrodoação π (M → CO)</text>
+  <text x="408" y="113" class="cl-sub">Orbital d_π preenchido → lóbulos antiligantes π* do CO</text>
+<path d="M 115.0 210.0 C 140.2 230.0, 169.9 227.0, 171.0 210.0 C 169.9 193.0, 140.2 190.0, 115.0 210.0 Z" fill="var(--destaque-suave, #E8F0FC)" class="cl-pos" stroke-dasharray="4 3" fill-opacity="0.45"/>
+  <path d="M 210.0 210.0 C 182.1 188.0, 149.2 191.3, 148.0 210.0 C 149.2 228.7, 182.1 232.0, 210.0 210.0 Z" fill="var(--destaque-suave, #E8F0FC)" class="cl-pos"/>
+  <text x="166" y="215.0" text-anchor="middle" class="cl-body cl-mono" font-weight="700" fill="var(--destaque, #1F5FD1)">+</text>
+  <line x1="239.0" y1="205.5" x2="291.0" y2="205.5" class="cl-bond-thin"/>
+  <line x1="239.0" y1="210.0" x2="291.0" y2="210.0" class="cl-bond-thin"/>
+  <line x1="239.0" y1="214.5" x2="291.0" y2="214.5" class="cl-bond-thin"/>
+  <circle cx="96.0" cy="210.0" r="19.0" class="cl-atom-m"/><text x="96.0" y="214.2" text-anchor="middle" font-size="13.0" font-weight="600" fill="var(--texto, #0E1116)">M</text>
+  <circle cx="224.0" cy="210.0" r="14.5" class="cl-atom-c"/><text x="224.0" y="214.2" text-anchor="middle" font-size="12.0" font-weight="600" fill="var(--texto, #0E1116)">C</text>
+  <circle cx="306.0" cy="210.0" r="14.5" class="cl-atom-o"/><text x="306.0" y="214.2" text-anchor="middle" font-size="12.0" font-weight="600" fill="var(--texto, #0E1116)">O</text>
+  <path d="M 204.0 178.0 Q 162.0 148.0 126.2 174.8" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.9" stroke-linecap="round"/><polygon points="122.0,178.0 125.4,170.9 129.8,176.7" fill="var(--destaque, #1F5FD1)"/>
+  <text x="164" y="146" text-anchor="middle" class="cl-small cl-mono" font-weight="600" fill="var(--destaque, #1F5FD1)">HOMO σ → d_σ (vazio)</text>
+  <rect x="38" y="280" width="316" height="44" rx="9" class="cl-card"/>
+  <text x="196" y="298" text-anchor="middle" class="cl-body" font-weight="600">Forma a ligação σ M–C</text>
+  <text x="196" y="314" text-anchor="middle" class="cl-small">Acumula densidade eletrônica formal sobre o metal M</text>
+  <path d="M 480.2 193.7 C 509.5 192.8, 531.2 174.0, 523.8 162.0 C 514.7 151.3, 490.1 166.1, 480.2 193.7 Z" fill="var(--destaque-suave, #E8F0FC)" class="cl-pos"/>
+  <path d="M 480.2 214.3 C 490.1 241.9, 514.7 256.7, 523.8 246.0 C 531.2 234.0, 509.5 215.2, 480.2 214.3 Z" fill="var(--coordenacao-suave, #FBE9F0)" class="cl-neg"/>
+  <path d="M 451.8 193.7 C 449.2 171.4, 433.1 162.8, 424.3 173.7 C 416.6 185.5, 429.8 198.1, 451.8 193.7 Z" fill="var(--coordenacao-suave, #FBE9F0)" class="cl-neg"/>
+  <path d="M 451.8 214.3 C 429.8 209.9, 416.6 222.5, 424.3 234.3 C 433.1 245.2, 449.2 236.6, 451.8 214.3 Z" fill="var(--destaque-suave, #E8F0FC)" class="cl-pos"/>
+  <path d="M 580.8 192.6 C 582.9 163.7, 566.1 141.7, 553.3 148.5 C 541.6 157.0, 554.0 181.7, 580.8 192.6 Z" fill="var(--destaque-suave, #E8F0FC)" class="cl-pos"/>
+  <path d="M 580.8 215.4 C 554.0 226.3, 541.6 251.0, 553.3 259.5 C 566.1 266.3, 582.9 244.3, 580.8 215.4 Z" fill="var(--coordenacao-suave, #FBE9F0)" class="cl-neg"/>
+  <path d="M 683.1 191.5 C 700.4 182.0, 705.4 164.6, 695.8 160.0 C 685.7 156.6, 677.2 172.6, 683.1 191.5 Z" fill="var(--coordenacao-suave, #FBE9F0)" class="cl-neg"/>
+  <path d="M 683.1 216.5 C 677.2 235.4, 685.7 251.4, 695.8 248.0 C 705.4 243.4, 700.4 226.0, 683.1 216.5 Z" fill="var(--destaque-suave, #E8F0FC)" class="cl-pos"/>
+  <line x1="633.0" y1="152" x2="633.0" y2="256" class="cl-guide"/>
+  <line x1="485.0" y1="204.0" x2="573.5" y2="204.0" class="cl-bond"/>
+  <line x1="603.0" y1="201.5" x2="663.0" y2="201.5" class="cl-bond-thin"/>
+  <line x1="603.0" y1="206.5" x2="663.0" y2="206.5" class="cl-bond-thin"/>
+  <circle cx="466.0" cy="204.0" r="19.0" class="cl-atom-m"/><text x="466.0" y="208.2" text-anchor="middle" font-size="13.0" font-weight="600" fill="var(--texto, #0E1116)">M</text>
+  <circle cx="588.0" cy="204.0" r="14.5" class="cl-atom-c"/><text x="588.0" y="208.2" text-anchor="middle" font-size="12.0" font-weight="600" fill="var(--texto, #0E1116)">C</text>
+  <circle cx="678.0" cy="204.0" r="14.5" class="cl-atom-o"/><text x="678.0" y="208.2" text-anchor="middle" font-size="12.0" font-weight="600" fill="var(--texto, #0E1116)">O</text>
+  <text x="506" y="176" text-anchor="middle" class="cl-small cl-mono" font-weight="700" fill="var(--destaque, #1F5FD1)">+</text>
+  <text x="556" y="170" text-anchor="middle" class="cl-small cl-mono" font-weight="700" fill="var(--destaque, #1F5FD1)">+</text>
+  <text x="506" y="238" text-anchor="middle" class="cl-small cl-mono" font-weight="700" fill="var(--coordenacao, #A82A5A)">−</text>
+  <text x="556" y="244" text-anchor="middle" class="cl-small cl-mono" font-weight="700" fill="var(--coordenacao, #A82A5A)">−</text>
+  <path d="M 504.0 156.0 Q 532.0 136.0 553.5 149.2" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.8" stroke-linecap="round"/><polygon points="558.0,152.0 550.2,151.4 553.9,145.3" fill="var(--destaque, #1F5FD1)"/>
+  <text x="536" y="135" text-anchor="middle" class="cl-small cl-mono" font-weight="600" fill="var(--destaque, #1F5FD1)">d_π → π*</text>
+  <rect x="406" y="280" width="316" height="44" rx="9" class="cl-card"/>
+  <text x="564" y="298" text-anchor="middle" class="cl-body" font-weight="600">Fortalece M–C · enfraquece C–O</text>
+  <text x="564" y="314" text-anchor="middle" class="cl-small">Popula π* antiligante e reduz a ordem de ligação C–O</text>
+  <rect x="24" y="348" width="712" height="44" rx="10" class="cl-pill-blue"/>
+  <text x="380" y="367" text-anchor="middle" class="cl-body cl-mono" font-weight="600" fill="var(--destaque, #1F5FD1)">Sonda no Infravermelho: ν(CO livre) = 2143 cm⁻¹  →  ν(M–CO terminal) &lt; 2143 cm⁻¹</text>
+  <text x="380" y="383" text-anchor="middle" class="cl-small">Ligação sinérgica (Dewar–Chatt–Duncanson): quanto mais rico em e⁻ o metal, maior a retrodoação π e menor ν(C–O)</text>
+</svg>

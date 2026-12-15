@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" class="il-a10" role="img" aria-label="Funil de separação tipo pera Squibb de 250 mililitros apoiado em anel suporte metálico discreto, com rolha esmerilhada no topo, torneira inferior de PTFE e duas fases líquidas imiscíveis separadas por interface horizontal limpa: fase orgânica superior amarela e fase aquosa inferior clara">
+  <style>
+    .il-a10 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .il-a10 .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a10 .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a10 .tag { fill: var(--solidos, #7A5C00); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .il-a10 .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .il-a10 .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .il-a10 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .il-a10 .haste-sup { stroke: var(--texto-secundario, #4A5260); stroke-width: 3.5; stroke-linecap: round; }
+    .il-a10 .anel-sup { fill: var(--superficie, #FFFFFF); stroke: var(--texto-secundario, #4A5260); stroke-width: 2; }
+    .il-a10 .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.22; }
+    .il-a10 .rolha { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.58; stroke: var(--texto, #0E1116); stroke-width: 2.2; stroke-linejoin: round; }
+    .il-a10 .fase-org { fill: var(--solidos, #7A5C00); fill-opacity: 0.78; }
+    .il-a10 .men-org { fill: var(--solidos-suave, #FDF3D0); stroke: var(--solidos, #7A5C00); stroke-width: 1.4; }
+    .il-a10 .fase-aq { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.78; }
+    .il-a10 .interface { stroke: var(--texto, #0E1116); stroke-opacity: 0.55; stroke-width: 1.6; }
+    .il-a10 .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.42; }
+    .il-a10 .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .il-a10 .torneira-corpo { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 2.2; stroke-linejoin: round; }
+    .il-a10 .torneira-ptfe { fill: var(--destaque, #1F5FD1); stroke: var(--texto, #0E1116); stroke-width: 1.8; }
+    .il-a10 .guia { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+    .il-a10 .rot-tit { fill: var(--texto, #0E1116); font-size: 12px; font-weight: 600; }
+    .il-a10 .rot-org { fill: var(--solidos, #7A5C00); font-size: 12px; font-weight: 700; }
+    .il-a10 .rot-aq { fill: var(--destaque, #1F5FD1); font-size: 12px; font-weight: 700; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Extração Líquido–Líquido</text>
+  <text x="26" y="54" class="titulo">Funil de separação tipo pera (Squibb) · 250 mL</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <!-- Suporte universal e mufa discreta à esquerda -->
+  <line x1="84" y1="94" x2="84" y2="352" class="haste-sup"/>
+  <line x1="64" y1="352" x2="112" y2="352" class="haste-sup"/>
+  <line x1="84" y1="224" x2="158" y2="224" class="haste-sup"/>
+  <rect x="78" y="216" width="12" height="16" rx="2" class="anel-sup"/>
+
+  <!-- Rolha esmerilhada superior (eixo cx = 212) -->
+  <path d="M 192 86 L 232 86 L 228 96 L 221 96 L 220 120 L 204 120 L 203 96 L 196 96 Z" class="rolha"/>
+
+  <!-- Corpo tipo pera Squibb: gargalo x=200..224 (y=104..126), bojo curvo abre até x=140..284 em y=184, cone reto desce de y=188 (x=140..284) até y=286 (x=204..220), haste inferior y=304..350 chanfrada -->
+  <path d="M 198 104 L 226 104 L 224 109 L 224 126 C 258 132 284 156 284 184 L 284 188 L 220 286 L 220 338 L 208 350 L 208 304 L 204 286 L 140 188 L 140 184 C 140 156 166 132 200 126 L 200 109 Z" class="vidro-fundo"/>
+
+  <!-- Fase orgânica superior extraída (de y=160 até interface horizontal y=206)
+       Em y=160 na curva superior: x=147..277; em y=206 no cone (t=18/98): dx = 72 - 11,75 = 60,25 => x=151,8..272,2 -->
+  <path d="M 148 160 C 143 170 141.5 178 141.5 187.5 L 152.2 206 L 271.8 206 L 282.5 187.5 C 282.5 178 281 170 276 160 Z" class="fase-org"/>
+  <ellipse cx="212" cy="160" rx="63.5" ry="5.5" class="men-org"/>
+
+  <!-- Fase aquosa inferior clara (de y=206 até a torneira em y=286) -->
+  <polygon points="152.2,206 271.8,206 219,286 205,286" class="fase-aq"/>
+
+  <!-- Interface líquido-líquido horizontal limpa -->
+  <line x1="152" y1="206" x2="272" y2="206" class="interface"/>
+
+  <!-- Único reflexo plano acompanhando a geratriz esquerda da pera -->
+  <polygon points="152,174 160,174 202,272 196,272" class="reflexo"/>
+
+  <!-- Contorno principal de 2,5 px -->
+  <path d="M 198 104 L 226 104 L 224 109 L 224 126 C 258 132 284 156 284 184 L 284 188 L 220 286 L 220 338 L 208 350 L 208 304 L 204 286 L 140 188 L 140 184 C 140 156 166 132 200 126 L 200 109 Z" class="contorno"/>
+
+  <!-- Anel suporte metálico abraçando o cone em y=224 (largura do cone em y=224: dx=48,5 => x=163,5..260,5) -->
+  <rect x="158" y="220.5" width="108" height="7" rx="3.5" class="anel-sup"/>
+
+  <!-- Torneira inferior de PTFE -->
+  <rect x="195" y="286" width="34" height="14" rx="3" class="torneira-corpo"/>
+  <rect x="183" y="279" width="11" height="28" rx="4" class="torneira-ptfe"/>
+  <rect x="229" y="289" width="8" height="8" rx="2" class="torneira-ptfe"/>
+
+  <!-- Rótulos laterais fora do vidro à direita -->
+  <line x1="288" y1="174" x2="318" y2="174" class="guia"/>
+  <text x="326" y="172" class="rot-org">Fase orgânica superior</text>
+  <text x="326" y="188" class="sub mono">menor ρ · soluto extraído</text>
+
+  <line x1="278" y1="206" x2="318" y2="206" class="guia"/>
+  <text x="326" y="210" class="rot-tit">Interface imiscível nítida</text>
+
+  <line x1="250" y1="252" x2="318" y2="252" class="guia"/>
+  <text x="326" y="250" class="rot-aq">Fase aquosa inferior</text>
+  <text x="326" y="266" class="sub mono">maior ρ · fase refinada</text>
+
+  <line x1="242" y1="293" x2="318" y2="293" class="guia"/>
+  <text x="326" y="297" class="sub mono">Torneira PTFE · escoamento</text>
+
+  <text x="54" y="378" class="sub mono">ISO 4800 · Squibb 250 mL · Partição K_D = [S]_org / [S]_aq</text>
+</svg>

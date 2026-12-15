@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" role="img" aria-label="Dois painéis sobre lantanídeos: à esquerda, perfil radial esquemático sem escala mostrando o orbital 4f localizado internamente às camadas preenchidas 5s2 e 5p6; à direita, mecanismo do efeito antena em complexos de európio(III) com absorção ultravioleta pelo ligante, cruzamento intersistemas para T1 e transferência de energia para o nível 5D0 gerando emissão vermelha estreita por volta de 614 nanômetros">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11.5px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-hal { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.8; }
+    .cl-atom-m { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 2.0; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.0; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-cota { stroke: var(--destaque, #1F5FD1); stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .cl-cota-sec { stroke: var(--coordenacao, #A82A5A); stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .cl-pill-blue { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1; }
+    .cl-pill-coord { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1; }
+    .cl-pill-acid { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1; }
+    .cl-pill-redox { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 1; }
+    .cl-pill-elem { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="778" height="418" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag" style="fill:var(--elementos,#A3440B)">Módulo 15 · Lantanídeos e Actinídeos</text>
+  <text x="26" y="54" class="cl-title">Blindagem do orbital 4f e sensibilização por efeito antena em Eu³⁺</text>
+
+  <!-- Painel Esquerdo: Blindagem 4f -->
+  <rect x="26" y="72" width="340" height="322" rx="14" class="cl-panel"/>
+  <text x="44" y="98" class="cl-h3">Extensão radial (esquema sem escala)</text>
+  <text x="44" y="116" class="cl-sub">Subcamadas 5s²5p⁶ blindam o 4f do ambiente</text>
+
+  <rect x="42" y="130" width="308" height="214" rx="10" class="cl-card"/>
+  <!-- Eixos -->
+  <line x1="58" y1="310" x2="338" y2="310" class="cl-bond-thin"/>
+  <line x1="58" y1="310" x2="58" y2="148" class="cl-bond-thin"/>
+  <text x="334" y="328" text-anchor="end" class="cl-small cl-mono">r (distância ao núcleo)</text>
+
+  <!-- Curvas -->
+  <path d="M 58.0,309.9 L 62.6,309.9 L 67.2,309.8 L 71.8,309.6 L 76.4,309.3 L 81.0,308.8 L 85.6,308.0 L 90.2,306.8 L 94.8,305.1 L 99.4,303.0 L 104.0,300.3 L 108.6,297.4 L 113.2,294.2 L 117.8,291.2 L 122.4,288.4 L 127.0,286.1 L 131.6,284.2 L 136.2,282.7 L 140.8,281.2 L 145.4,279.5 L 150.0,277.3 L 154.6,274.4 L 159.2,270.6 L 163.8,265.9 L 168.4,260.5 L 173.0,254.6 L 177.6,248.4 L 182.2,242.2 L 186.8,236.2 L 191.4,230.7 L 196.0,226.0 L 200.6,222.3 L 205.2,219.6 L 209.8,218.2 L 214.4,218.1 L 219.0,219.3 L 223.6,221.7 L 228.2,225.2 L 232.8,229.8 L 237.4,235.2 L 242.0,241.2 L 246.6,247.6 L 251.2,254.2 L 255.8,260.8 L 260.4,267.3 L 265.0,273.4 L 269.6,279.1 L 274.2,284.2 L 278.8,288.8 L 283.4,292.9 L 288.0,296.3 L 292.6,299.2 L 297.2,301.6 L 301.8,303.6 L 306.4,305.2 L 311.0,306.4 L 315.6,307.4 L 320.2,308.1 L 324.8,308.6 L 329.4,309.0 L 334.0,309.3" fill="none" stroke="var(--texto-secundario,#4A5260)" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <path d="M 58.0,310.0 L 62.6,310.0 L 67.2,309.9 L 71.8,309.9 L 76.4,309.8 L 81.0,309.6 L 85.6,309.3 L 90.2,308.9 L 94.8,308.3 L 99.4,307.4 L 104.0,306.2 L 108.6,304.7 L 113.2,303.0 L 117.8,300.9 L 122.4,298.6 L 127.0,296.2 L 131.6,293.8 L 136.2,291.5 L 140.8,289.3 L 145.4,287.1 L 150.0,284.9 L 154.6,282.5 L 159.2,279.8 L 163.8,276.7 L 168.4,272.8 L 173.0,268.2 L 177.6,262.9 L 182.2,256.8 L 186.8,250.2 L 191.4,243.1 L 196.0,235.7 L 200.6,228.4 L 205.2,221.3 L 209.8,214.7 L 214.4,208.8 L 219.0,203.8 L 223.6,200.0 L 228.2,197.4 L 232.8,196.1 L 237.4,196.3 L 242.0,197.8 L 246.6,200.7 L 251.2,204.8 L 255.8,210.0 L 260.4,216.1 L 265.0,222.9 L 269.6,230.2 L 274.2,237.8 L 278.8,245.5 L 283.4,253.0 L 288.0,260.3 L 292.6,267.2 L 297.2,273.6 L 301.8,279.4 L 306.4,284.6 L 311.0,289.2 L 315.6,293.2 L 320.2,296.5 L 324.8,299.4 L 329.4,301.7 L 334.0,303.6" fill="none" stroke="var(--acidos,#17704A)" stroke-width="2.1"/>
+  <path d="M 58.0,309.7 L 62.6,309.5 L 67.2,309.0 L 71.8,308.2 L 76.4,306.8 L 81.0,304.6 L 85.6,301.3 L 90.2,296.5 L 94.8,289.8 L 99.4,280.9 L 104.0,269.7 L 108.6,256.2 L 113.2,240.9 L 117.8,224.7 L 122.4,208.5 L 127.0,193.9 L 131.6,182.2 L 136.2,174.6 L 140.8,172.0 L 145.4,174.6 L 150.0,182.2 L 154.6,193.9 L 159.2,208.5 L 163.8,224.7 L 168.4,240.9 L 173.0,256.2 L 177.6,269.7 L 182.2,280.9 L 186.8,289.8 L 191.4,296.5 L 196.0,301.3 L 200.6,304.6 L 205.2,306.8 L 209.8,308.2 L 214.4,309.0 L 219.0,309.5 L 223.6,309.7 L 228.2,309.9 L 232.8,309.9 L 237.4,310.0 L 242.0,310.0 L 246.6,310.0 L 251.2,310.0 L 255.8,310.0 L 260.4,310.0 L 265.0,310.0 L 269.6,310.0 L 274.2,310.0 L 278.8,310.0 L 283.4,310.0 L 288.0,310.0 L 292.6,310.0 L 297.2,310.0 L 301.8,310.0 L 306.4,310.0 L 311.0,310.0 L 315.6,310.0 L 320.2,310.0 L 324.8,310.0 L 329.4,310.0 L 334.0,310.0" fill="none" stroke="var(--destaque,#1F5FD1)" stroke-width="2.8"/>
+
+  <!-- Rotulos fora das curvas -->
+  <text x="142" y="162" text-anchor="middle" class="cl-body cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">4f (interno)</text>
+  <text x="242" y="182" text-anchor="middle" class="cl-body cl-mono" style="fill:var(--acidos,#17704A);font-weight:700">5p⁶</text>
+  <text x="278" y="216" text-anchor="middle" class="cl-small cl-mono">5s²</text>
+
+  <text x="196" y="370" text-anchor="middle" class="cl-small">Desdobramento de campo ligante 4f: apenas ~100 cm⁻¹</text>
+
+  <!-- Painel Direito: Efeito Antena -->
+  <rect x="384" y="72" width="370" height="322" rx="14" class="cl-panel"/>
+  <text x="402" y="98" class="cl-h3">Efeito antena em [Eu(ligante)ₙ]³⁺</text>
+  <text x="402" y="116" class="cl-sub">Contorna a baixa absortividade das linhas f–f</text>
+
+  <rect x="400" y="130" width="338" height="248" rx="10" class="cl-card"/>
+  <!-- Coluna Ligante -->
+  <text x="478" y="152" text-anchor="middle" class="cl-small" style="font-weight:700">Ligante orgânico</text>
+  <!-- S0 -->
+  <line x1="432" y1="342" x2="524" y2="342" class="cl-bond"/>
+  <text x="418" y="346" class="cl-small cl-mono">S₀</text>
+  <!-- S1 -->
+  <line x1="432" y1="186" x2="524" y2="186" class="cl-bond"/>
+  <text x="418" y="190" class="cl-small cl-mono">S₁</text>
+  <!-- T1 -->
+  <line x1="490" y1="228" x2="554" y2="228" class="cl-bond" style="stroke:var(--solidos,#7A5C00)"/>
+  <text x="522" y="220" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--solidos,#7A5C00);font-weight:700">T₁</text>
+
+  <!-- Absorcao UV S0 -> S1 -->
+  <line x1="454" y1="338" x2="454" y2="195" stroke="var(--destaque,#1F5FD1)" stroke-width="2.2"/>
+  <polygon points="454,188 450,198 458,198" fill="var(--destaque,#1F5FD1)"/>
+  <text x="444" y="268" text-anchor="end" class="cl-small cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">UV</text>
+
+  <!-- CIS S1 -> T1 -->
+  <line x1="482" y1="190" x2="508" y2="222" class="cl-guide"/>
+  <text x="514" y="198" class="cl-small cl-mono">CIS</text>
+
+  <!-- Transferencia T1 -> 5D0 -->
+  <line x1="558" y1="228" x2="616" y2="246" stroke="var(--texto-secundario,#4A5260)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <polygon points="623,248 613,249 616,241" fill="var(--texto-secundario,#4A5260)"/>
+  <text x="588" y="226" text-anchor="middle" class="cl-small">ET</text>
+
+  <!-- Coluna Eu3+ -->
+  <text x="668" y="152" text-anchor="middle" class="cl-small" style="font-weight:700;fill:var(--coordenacao,#A82A5A)">Íon Eu³⁺ (4f⁶)</text>
+  <!-- 5D0 -->
+  <line x1="628" y1="252" x2="710" y2="252" class="cl-bond" style="stroke:var(--coordenacao,#A82A5A)"/>
+  <text x="669" y="244" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">⁵D₀</text>
+
+  <!-- Emissao 5D0 -> 7FJ -->
+  <line x1="669" y1="256" x2="669" y2="334" stroke="var(--coordenacao,#A82A5A)" stroke-width="2.4"/>
+  <polygon points="669,341 665,331 673,331" fill="var(--coordenacao,#A82A5A)"/>
+  <text x="679" y="294" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">~614 nm</text>
+  <text x="679" y="309" class="cl-small">(vermelho)</text>
+
+  <!-- 7FJ -->
+  <line x1="628" y1="344" x2="710" y2="344" class="cl-bond"/>
+  <text x="669" y="362" text-anchor="middle" class="cl-small cl-mono">⁷F_J (J = 0..4)</text>
+</svg>

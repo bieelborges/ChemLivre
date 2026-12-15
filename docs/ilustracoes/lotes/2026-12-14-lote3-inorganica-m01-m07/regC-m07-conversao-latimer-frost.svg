@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-label="Diagrama de Frost do manganês em meio ácido mostrando nE° em volts contra estado de oxidação N de zero a mais sete, destacando Mn²⁺ como mínimo termodinâmico, Mn³⁺ e MnO₄²⁻ como espécies instáveis ao desproporcionamento e a inclinação da corda como potencial padrão">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="428" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag" style="fill:var(--redox,#6B2FA3)">Módulo 7 · Química Redox</text>
+  <text x="26" y="54" class="cl-title">Leitura geométrica do Diagrama de Frost: Manganês (pH = 0)</text>
+
+  <rect x="26" y="74" width="490" height="328" rx="14" class="cl-panel"/>
+  <rect x="42" y="90" width="458" height="296" rx="10" class="cl-card"/>
+
+  <!-- Eixos -->
+  <line x1="86.0" y1="260.0" x2="509.4" y2="260.0" class="cl-bond-thin"/>
+  <line x1="86.0" y1="354" x2="86.0" y2="102" class="cl-bond-thin"/>
+  <text x="509.4" y="278.0" text-anchor="end" class="cl-small cl-mono">N (estado de oxidação)</text>
+  <text x="94.0" y="114" class="cl-small cl-mono">N · E° / V</text>
+  <text x="144.0" y="275.0" text-anchor="middle" class="cl-small cl-mono">1</text><text x="202.0" y="275.0" text-anchor="middle" class="cl-small cl-mono">2</text><text x="260.0" y="275.0" text-anchor="middle" class="cl-small cl-mono">3</text><text x="318.0" y="275.0" text-anchor="middle" class="cl-small cl-mono">4</text><text x="376.0" y="275.0" text-anchor="middle" class="cl-small cl-mono">5</text><text x="434.0" y="275.0" text-anchor="middle" class="cl-small cl-mono">6</text><text x="492.0" y="275.0" text-anchor="middle" class="cl-small cl-mono">7</text>
+
+  <!-- Corda tracejada Mn2+ -> MnO2 -->
+  <line x1="202.0" y1="328.4" x2="318.0" y2="257.1" class="cl-guide"/>
+  <path d="M 86.0,260.0 L 202.0,328.4 L 260.0,284.6 L 318.0,257.1 L 434.0,126.0 L 492.0,109.8" fill="none" stroke="var(--redox,#6B2FA3)" stroke-width="2.4"/>
+  <circle cx="86.0" cy="260.0" r="5.5" fill="var(--redox,#6B2FA3)" stroke="var(--superficie,#FFFFFF)" stroke-width="1.6"/><text x="110.0" y="246.0" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--redox,#6B2FA3);font-weight:700">Mn(0)</text><circle cx="202.0" cy="328.4" r="5.5" fill="var(--acidos,#17704A)" stroke="var(--superficie,#FFFFFF)" stroke-width="1.6"/><text x="202.0" y="350.4" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--acidos,#17704A);font-weight:700">Mn²⁺</text><circle cx="260.0" cy="284.6" r="5.5" fill="var(--coordenacao,#A82A5A)" stroke="var(--superficie,#FFFFFF)" stroke-width="1.6"/><text x="244.0" y="272.6" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">Mn³⁺</text><circle cx="318.0" cy="257.1" r="5.5" fill="var(--redox,#6B2FA3)" stroke="var(--superficie,#FFFFFF)" stroke-width="1.6"/><text x="336.0" y="273.1" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--redox,#6B2FA3);font-weight:700">MnO₂</text><circle cx="434.0" cy="126.0" r="5.5" fill="var(--coordenacao,#A82A5A)" stroke="var(--superficie,#FFFFFF)" stroke-width="1.6"/><text x="410.0" y="114.0" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">MnO₄²⁻</text><circle cx="492.0" cy="109.8" r="5.5" fill="var(--redox,#6B2FA3)" stroke="var(--superficie,#FFFFFF)" stroke-width="1.6"/><text x="500.0" y="95.8" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--redox,#6B2FA3);font-weight:700">MnO₄⁻</text>
+
+  <!-- Painel Direito: Regras geométricas -->
+  <rect x="532" y="74" width="202" height="328" rx="14" class="cl-panel"/>
+  <text x="548" y="100" class="cl-h3">Regras de leitura</text>
+
+  <rect x="546" y="114" width="174" height="72" rx="10" class="cl-card"/>
+  <text x="558" y="135" class="cl-small" style="font-weight:700;fill:var(--redox,#6B2FA3)">Inclinação da reta</text>
+  <text x="558" y="153" class="cl-small cl-mono">Δ(N·E°) / ΔN = E°(par)</text>
+  <text x="558" y="170" class="cl-small">Mais íngreme = mais oxidante</text>
+
+  <rect x="546" y="198" width="174" height="76" rx="10" class="cl-card"/>
+  <text x="558" y="219" class="cl-small" style="font-weight:700;fill:var(--acidos,#17704A)">Mínimo (vale)</text>
+  <text x="558" y="237" class="cl-small">Mn²⁺ (−2,36 V) é a espécie</text>
+  <text x="558" y="253" class="cl-small">mais estável em meio ácido.</text>
+
+  <rect x="546" y="286" width="174" height="96" rx="10" class="cl-card"/>
+  <text x="558" y="307" class="cl-small" style="font-weight:700;fill:var(--coordenacao,#A82A5A)">Ponto convexo (pico)</text>
+  <text x="558" y="325" class="cl-small">Acima da corda dos vizinhos:</text>
+  <text x="558" y="341" class="cl-small">sofre desproporcionamento</text>
+  <text x="558" y="357" class="cl-small">espontâneo (ex.: Mn³⁺).</text>
+</svg>

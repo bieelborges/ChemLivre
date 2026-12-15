@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Balão volumétrico Classe A de 100,0 mililitros com rolha esmerilhada, contendo solução verde de tris(acetilacetonato) de cobalto(III) aferida exatamente com a base do menisco tangenciando o traço de aferição no gargalo">
+  <style>
+    svg { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .tag { fill: var(--acidos, #17704A); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .bancada { stroke: var(--borda, #E3E6EB); stroke-width: 1.5; stroke-linecap: round; }
+    .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.22; }
+    .rolha { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.55; stroke: var(--texto, #0E1116); stroke-width: 2.2; stroke-linejoin: round; }
+    .liquido { fill: var(--acidos, #17704A); fill-opacity: 0.82; }
+    .menisco { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.5; }
+    .afericao { stroke: var(--destaque, #1F5FD1); stroke-width: 2; stroke-linecap: round; }
+    .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.38; }
+    .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .etiqueta { fill: var(--superficie, #FFFFFF); fill-opacity: 0.94; stroke: var(--borda, #E3E6EB); stroke-width: 1.2; }
+    .etq-formula { fill: var(--texto, #0E1116); font-size: 12.5px; font-weight: 600; }
+    .etq-conc { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .zoom-box { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1.3; }
+    .guia { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-dasharray: 4 3; fill: none; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Vidraria Volumétrica Classe A</text>
+  <text x="26" y="54" class="titulo">Balão volumétrico · 100,00 ± 0,10 mL</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <line x1="80" y1="352" x2="360" y2="352" class="bancada"/>
+
+  <!-- Rolha esmerilhada -->
+  <path d="M 200 94 L 240 94 L 236 106 L 230 106 L 229 124 L 211 124 L 210 106 L 204 106 Z" class="rolha"/>
+
+  <!-- Corpo piriforme + pescoço longo (x=208..232 no gargalo; bulbo abre até x=146..294, base chata x=178..262 y=350) -->
+  <path d="M 206 118 L 234 118 L 232 126 L 232 216 C 232 238 294 254 294 300 C 294 330 274 350 258 350 L 182 350 C 166 350 146 330 146 300 C 146 254 208 238 208 216 L 208 126 Z" class="vidro-fundo"/>
+
+  <!-- Líquido de [Co(acac)3] até o traço de aferição no gargalo (y = 168) -->
+  <path d="M 209 168 L 231 168 L 231 216 C 231 238 292 254 292 300 C 292 329 273 348 257 348 L 183 348 C 167 348 148 329 148 300 C 148 254 209 238 209 216 Z" class="liquido"/>
+  <path d="M 209 164 Q 220 171 231 164 L 231 169 L 209 169 Z" class="menisco"/>
+
+  <!-- Reflexo plano vertical no gargalo e faixa curva limpa no bulbo -->
+  <rect x="213" y="132" width="4" height="80" rx="2" class="reflexo"/>
+  <path d="M 164 278 C 160 298 164 322 176 336 L 186 336 C 175 322 172 298 176 278 Z" class="reflexo"/>
+
+  <!-- Traço de aferição no gargalo -->
+  <line x1="205" y1="168" x2="235" y2="168" class="afericao"/>
+
+  <!-- Etiqueta no bulbo -->
+  <rect x="172" y="280" width="96" height="46" rx="6" class="etiqueta"/>
+  <text x="220" y="299" text-anchor="middle" class="etq-formula mono">[Co(acac)₃]</text>
+  <text x="220" y="316" text-anchor="middle" class="etq-conc mono">100,0 mL · In 20°C</text>
+
+  <!-- Contorno externo 2,5 px -->
+  <path d="M 206 118 L 234 118 L 232 126 L 232 216 C 232 238 294 254 294 300 C 294 330 274 350 258 350 L 182 350 C 166 350 146 330 146 300 C 146 254 208 238 208 216 L 208 126 Z" class="contorno"/>
+
+  <!-- Detalhe ampliado de leitura sem paralaxe à direita -->
+  <line x1="238" y1="168" x2="340" y2="168" class="guia"/>
+  <rect x="342" y="116" width="132" height="106" rx="12" class="zoom-box"/>
+  <text x="408" y="136" text-anchor="middle" class="sub" style="font-weight:600">Leitura do menisco</text>
+  <rect x="382" y="146" width="52" height="58" class="vidro-fundo"/>
+  <rect x="382" y="176" width="52" height="28" class="liquido"/>
+  <path d="M 382 167 Q 408 184 434 167 L 434 176 Q 408 184 382 176 Z" class="menisco"/>
+  <line x1="368" y1="176" x2="448" y2="176" class="afericao"/>
+  <line x1="382" y1="146" x2="382" y2="204" class="contorno"/>
+  <line x1="434" y1="146" x2="434" y2="204" class="contorno"/>
+  <text x="408" y="216" text-anchor="middle" class="etq-conc mono">tangente exata</text>
+
+  <text x="54" y="378" class="sub mono">ISO 1042 · Classe A · Calibrado para conter (In)</text>
+</svg>

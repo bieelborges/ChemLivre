@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" role="img" aria-label="Série isoeletrônica de geometria VSEPR mostrando a redução do ângulo de ligação pela maior repulsão de pares não ligantes: metano 109,5 graus, amônia 107,3 graus e água 104,5 graus">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="778" height="398" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag">Módulo 2 · Teoria VSEPR</text>
+  <text x="26" y="54" class="cl-title">Compressão angular por pares não ligantes na série AX₄ → AX₃E → AX₂E₂</text>
+
+  <!-- 3 Paineis -->
+  <rect x="26" y="76" width="230" height="296" rx="14" class="cl-panel"/>
+  <rect x="275" y="76" width="230" height="296" rx="14" class="cl-panel"/>
+  <rect x="524" y="76" width="230" height="296" rx="14" class="cl-panel"/>
+
+  <!-- CH4 (cx=141) -->
+  <text x="141" y="104" text-anchor="middle" class="cl-h3 cl-mono">CH₄ · AX₄ (Td)</text>
+  <text x="141" y="122" text-anchor="middle" class="cl-small">0 pares isolados</text>
+  <line x1="141" y1="209" x2="141" y2="169" class="cl-bond"/>
+  <line x1="126" y1="234" x2="91" y2="254" class="cl-bond"/>
+  <polygon points="141,226 196,262 186,272" fill="var(--texto,#0E1116)"/>
+  <line x1="154" y1="216" x2="174" y2="202" class="cl-guide"/>
+  <circle cx="141" cy="226" r="16" class="cl-atom-c"/>
+  <text x="141" y="231" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">C</text>
+  <circle cx="141" cy="158" r="10" class="cl-atom-h"/><text x="141" y="162" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <circle cx="82" cy="260" r="10" class="cl-atom-h"/><text x="82" y="264" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <circle cx="195" cy="269" r="10" class="cl-atom-h"/><text x="195" y="273" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <circle cx="182" cy="196" r="9" class="cl-atom-h"/><text x="182" y="200" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <path d="M 118 238 A 26 26 0 0 1 141 200" fill="none" stroke="var(--destaque,#1F5FD1)" stroke-width="1.6"/>
+  <text x="102" y="196" class="cl-small cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">109,5°</text>
+  <text x="141" y="348" text-anchor="middle" class="cl-small">Tetraédrica perfeita</text>
+
+  <!-- NH3 (cx=390) -->
+  <text x="390" y="104" text-anchor="middle" class="cl-h3 cl-mono">NH₃ · AX₃E (C₃v)</text>
+  <text x="390" y="122" text-anchor="middle" class="cl-small">1 par isolado (E)</text>
+  <ellipse cx="390" cy="176" rx="18" ry="26" class="cl-lp"/>
+  <circle cx="385" cy="168" r="2.2" fill="var(--solidos,#7A5C00)"/><circle cx="395" cy="168" r="2.2" fill="var(--solidos,#7A5C00)"/>
+  <line x1="375" y1="235" x2="339" y2="259" class="cl-bond"/>
+  <polygon points="390,226 444,264 434,274" fill="var(--texto,#0E1116)"/>
+  <line x1="402" y1="215" x2="410" y2="208" class="cl-guide"/>
+  <circle cx="390" cy="226" r="16" class="cl-atom-n"/>
+  <text x="390" y="231" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">N</text>
+  <circle cx="330" cy="264" r="10" class="cl-atom-h"/><text x="330" y="268" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <circle cx="443" cy="271" r="10" class="cl-atom-h"/><text x="443" y="275" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <circle cx="418" cy="202" r="9" class="cl-atom-h"/><text x="418" y="206" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <path d="M 366 242 A 28 28 0 0 0 412 244" fill="none" stroke="var(--destaque,#1F5FD1)" stroke-width="1.6"/>
+  <text x="390" y="294" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">107,3°</text>
+  <text x="390" y="348" text-anchor="middle" class="cl-small">Piramidal trigonal</text>
+
+  <!-- H2O (cx=639) -->
+  <text x="639" y="104" text-anchor="middle" class="cl-h3 cl-mono">H₂O · AX₂E₂ (C₂v)</text>
+  <text x="639" y="122" text-anchor="middle" class="cl-small">2 pares isolados (E₂)</text>
+  <ellipse cx="622" cy="182" rx="14" ry="23" transform="rotate(-26 622 182)" class="cl-lp"/>
+  <ellipse cx="656" cy="182" rx="14" ry="23" transform="rotate(26 656 182)" class="cl-lp"/>
+  <line x1="626" y1="236" x2="589" y2="264" class="cl-bond"/>
+  <line x1="652" y1="236" x2="689" y2="264" class="cl-bond"/>
+  <circle cx="639" cy="226" r="16" class="cl-atom-o"/>
+  <text x="639" y="231" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">O</text>
+  <circle cx="580" cy="271" r="10" class="cl-atom-h"/><text x="580" y="275" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <circle cx="698" cy="271" r="10" class="cl-atom-h"/><text x="698" y="275" text-anchor="middle" class="cl-small cl-mono">H</text>
+  <path d="M 615 245 A 30 30 0 0 0 663 245" fill="none" stroke="var(--coordenacao,#A82A5A)" stroke-width="1.6"/>
+  <text x="639" y="294" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">104,5°</text>
+  <text x="639" y="348" text-anchor="middle" class="cl-small">Angular (repulsão E–E &gt; E–L &gt; L–L)</text>
+</svg>

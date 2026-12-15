@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ghs08" viewBox="0 0 420 420" role="img" aria-label="Pictograma oficial GHS08 Perigo à saúde: losango branco com borda vermelha regulamentar contendo silhueta humana preta com estrela branca radiante de seis pontas no tórax">
+  <style>
+    #ghs08 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ghs08 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Cartão Chem Livre -->
+  <rect x="1" y="1" width="418" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Cabeçalho -->
+  <text x="24" y="29" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">GHS08 · ABNT NBR 14725</text>
+  <rect x="304" y="14" width="92" height="22" rx="11" fill="var(--destaque-suave, #E8F0FC)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="350" y="29" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">PERIGO</text>
+  <text x="24" y="53" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">GHS08 · Perigo à saúde (CMR / Órgãos-alvo)</text>
+
+  <!-- Palco -->
+  <rect x="24" y="68" width="372" height="268" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Losango oficial GHS (borda vermelha regulamentar #D92D20 + interior branco normativo #FFFFFF) -->
+  <polygon points="210,88 324,202 210,316 96,202" fill="#D92D20" stroke="none"/>
+  <polygon points="210,104 308,202 210,300 112,202" fill="#FFFFFF" stroke="none"/>
+
+  <!-- Símbolo oficial ONU/GHS em preto #0E1116 -->
+  <g>
+    <!-- Silhueta humana frontal de cabeça e tórax -->
+    <ellipse cx="210" cy="153" rx="17.5" ry="20.5" fill="#0E1116"/>
+    <path d="M 199 170 L 221 170 L 223 179
+             C 242 182, 253 194, 253 213
+             L 253 254 L 167 254 L 167 213
+             C 167 194, 178 182, 197 179 Z" fill="#0E1116" stroke="none"/>
+    <!-- Estrela radiante branca de 6 pontas no centro do tórax -->
+    <polygon points="210.0,183.0 214.1,207.9 234.2,201.0 218.2,215.0 234.2,229.0 214.1,222.1 210.0,247.0 205.9,222.1 185.8,229.0 201.8,215.0 185.8,201.0 205.9,207.9" fill="#FFFFFF" stroke="none"/>
+    <polygon points="216.8,203.3 217.0,199.5 220.2,197.2 219.9,201.2" fill="#FFFFFF"/>
+    <polygon points="223.5,215.0 226.9,213.3 230.5,215.0 226.9,216.7" fill="#FFFFFF"/>
+    <polygon points="216.8,226.7 219.9,228.8 220.2,232.8 217.0,230.5" fill="#FFFFFF"/>
+    <polygon points="203.2,226.7 203.0,230.5 199.8,232.8 200.1,228.8" fill="#FFFFFF"/>
+    <polygon points="196.5,215.0 193.1,216.7 189.5,215.0 193.1,213.3" fill="#FFFFFF"/>
+    <polygon points="203.2,203.3 200.1,201.2 199.8,197.2 203.0,199.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Legenda normativa e exemplos químicos reais de laboratório -->
+  <text x="24" y="357" font-size="12.5" font-weight="500" fill="var(--texto-corpo, #2B313B)">Carcinogênico, mutagênico, tóxico à reprodução (CMR), aspiração ou órgãos-alvo</text>
+  <rect x="24" y="368" width="372" height="32" rx="9" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="36" y="388" font-size="11.5" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">Ex.: benzeno, sais de Cr(VI), cisplatina, formamida</text>
+</svg>

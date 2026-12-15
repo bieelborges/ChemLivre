@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 410" role="img" aria-label="Experimento clássico de esfera interna de Henry Taube em três etapas: reagentes Co(III) pentamincloro inerte t2g6 mais Cr(II) hexaaqua lábil d4 na presença de cloreto-36 marcado livre em solução; complexo precursor binuclear com ponte mu-cloro e seta de tunelamento eletrônico do Cr(II) para o Co(III); e produtos finais Co(II) hexaaqua lábil mais Cr(III) pentaaquacloro inerte d3 contendo zero por cento do cloreto marcado da solução">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11.5px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Atom palette (CPK adapted to Chem Livre brand tokens) */
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.8; }
+    .cl-atom-c-back { fill: var(--fundo, #F6F7F9); stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.7; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.9; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.9; }
+    .cl-atom-hal { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.9; }
+    .cl-atom-br { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 2.0; }
+    .cl-atom-m { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 2.0; }
+    .cl-atom-s { fill: var(--solidos-suave, #FDF3D0); stroke: var(--solidos, #7A5C00); stroke-width: 1.9; }
+
+    /* Bonds, edges, guides */
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+    .cl-bond-back { stroke: var(--borda, #E3E6EB); stroke-width: 1.25; stroke-linecap: round; fill: none; }
+    .cl-wedge { fill: var(--texto, #0E1116); stroke: none; }
+    .cl-dash-tick { stroke: var(--texto, #0E1116); stroke-width: 1.8; stroke-linecap: round; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-guide-faint { stroke: var(--borda, #E3E6EB); stroke-width: 1.15; stroke-dasharray: 3 3; fill: none; }
+    .cl-cota { stroke: var(--destaque, #1F5FD1); stroke-width: 1.35; fill: none; stroke-linecap: round; }
+    .cl-cota-sec { stroke: var(--coordenacao, #A82A5A); stroke-width: 1.35; fill: none; stroke-linecap: round; }
+    .cl-axis { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; fill: none; stroke-linecap: round; }
+
+    /* Orbitals and lobes */
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.88; stroke: var(--destaque, #1F5FD1); stroke-width: 1.75; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.88; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.75; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.78; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-lp-dot { fill: var(--solidos, #7A5C00); }
+
+    /* Pills and callouts */
+    .cl-pill-blue { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1; }
+    .cl-pill-coord { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1; }
+    .cl-pill-acid { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1; }
+    .cl-pill-redox { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 1; }
+    .cl-pill-sol { fill: var(--solidos-suave, #FDF3D0); stroke: var(--solidos, #7A5C00); stroke-width: 1; }
+    .cl-pill-elem { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1; }
+
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116;
+        --superficie: #171B22;
+        --borda: #2A303A;
+        --texto: #F2F4F7;
+        --texto-corpo: #D5DAE2;
+        --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5;
+        --destaque-contraste: #0E1116;
+        --destaque-suave: #16263F;
+        --destaque-texto: #8FB8F2;
+        --redox: #C7A6EE;
+        --redox-suave: #2A1F3A;
+        --coordenacao: #F29BBE;
+        --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C;
+        --solidos-suave: #352B0E;
+        --acidos: #6FD3A3;
+        --acidos-suave: #13301F;
+        --elementos: #F5A26E;
+        --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116;
+      --superficie: #171B22;
+      --borda: #2A303A;
+      --texto: #F2F4F7;
+      --texto-corpo: #D5DAE2;
+      --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5;
+      --destaque-contraste: #0E1116;
+      --destaque-suave: #16263F;
+      --destaque-texto: #8FB8F2;
+      --redox: #C7A6EE;
+      --redox-suave: #2A1F3A;
+      --coordenacao: #F29BBE;
+      --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C;
+      --solidos-suave: #352B0E;
+      --acidos: #6FD3A3;
+      --acidos-suave: #13301F;
+      --elementos: #F5A26E;
+      --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="778" height="408" rx="18" class="cl-bg"/>
+  <text x="26" y="33" class="cl-tag">Módulo 13 · Cinética e Mecanismos Redox</text>
+  <text x="26" y="56" class="cl-title">Mecanismo de esfera interna de Taube (ponte μ-Cl)</text>
+  <rect x="24" y="72" width="224" height="262" rx="13" class="cl-panel"/>
+  <text x="38" y="95" class="cl-h3">1. Reagentes em solução</text>
+  <text x="38" y="111" class="cl-small">Mistura com *Cl⁻ (³⁶Cl⁻) livre</text>
+  <rect x="278" y="72" width="224" height="262" rx="13" class="cl-panel"/>
+  <text x="292" y="95" class="cl-h3">2. Precursor binuclear</text>
+  <text x="292" y="111" class="cl-small">Ponte interna Coᴵᴵᴵ–(μ-Cl)–Crᴵᴵ</text>
+  <rect x="532" y="72" width="224" height="262" rx="13" class="cl-panel"/>
+  <text x="546" y="95" class="cl-h3">3. Produtos pós-clivagem</text>
+  <text x="546" y="111" class="cl-small">Transferência conjunta de e⁻ e Cl</text>
+  <line x1="251.0" y1="204.0" x2="270.0" y2="204.0" class="cl-cota"/><polygon points="275.0,204.0 269.0,207.2 269.0,200.8" fill="var(--destaque, #1F5FD1)"/>
+  <text x="263" y="194" text-anchor="middle" class="cl-small cl-mono">−H₂O</text>
+  <line x1="505.0" y1="204.0" x2="524.0" y2="204.0" class="cl-cota"/><polygon points="529.0,204.0 523.0,207.2 523.0,200.8" fill="var(--destaque, #1F5FD1)"/>
+  <text x="517" y="194" text-anchor="middle" class="cl-small cl-mono">+H₂O</text>
+  <line x1="107.0" y1="158.0" x2="132.0" y2="158.0" class="cl-bond"/>
+  <circle cx="88.0" cy="158.0" r="19.0" class="cl-atom-o"/><text x="88.0" y="161.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--texto, #0E1116)">Coᴵᴵᴵ</text>
+  <circle cx="146.0" cy="158.0" r="14.0" class="cl-atom-hal"/><text x="146.0" y="161.8" text-anchor="middle" font-size="11.0" font-weight="600" fill="var(--texto, #0E1116)">Cl</text>
+  <text x="40" y="162" class="cl-small cl-mono">(NH₃)₅</text>
+  <text x="168" y="154" class="cl-small" font-weight="600" fill="var(--coordenacao, #A82A5A)">Inerte</text>
+  <text x="168" y="168" class="cl-small cl-mono">(t₂g⁶)</text>
+  <circle cx="114.0" cy="228.0" r="19.0" class="cl-atom-n"/><text x="114.0" y="231.8" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--texto, #0E1116)">Crᴵᴵ</text>
+  <text x="50" y="232" class="cl-small cl-mono">(H₂O)₆</text>
+  <text x="144" y="224" class="cl-small" font-weight="600" fill="var(--destaque, #1F5FD1)">Lábil</text>
+  <text x="144" y="238" class="cl-small cl-mono">(d⁴ · t₂g³e_g¹)</text>
+  <rect x="38" y="274" width="196" height="46" rx="9" class="cl-card"/>
+  <circle cx="62.0" cy="297.0" r="13.0" class="cl-atom-s"/><text x="62.0" y="300.4" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--texto, #0E1116)">*Cl⁻</text>
+  <text x="84" y="294" class="cl-small" font-weight="600">³⁶Cl⁻ livre em solução</text>
+  <text x="84" y="308" class="cl-small">(traçador radioisotópico)</text>
+  <line x1="348.5" y1="214.0" x2="375.5" y2="214.0" class="cl-bond"/>
+  <line x1="404.5" y1="214.0" x2="431.5" y2="214.0" class="cl-bond"/>
+  <circle cx="330.0" cy="214.0" r="18.5" class="cl-atom-o"/><text x="330.0" y="217.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--texto, #0E1116)">Coᴵᴵᴵ</text>
+  <circle cx="390.0" cy="214.0" r="14.5" class="cl-atom-hal"/><text x="390.0" y="217.5" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--texto, #0E1116)">μ-Cl</text>
+  <circle cx="450.0" cy="214.0" r="18.5" class="cl-atom-n"/><text x="450.0" y="217.8" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--texto, #0E1116)">Crᴵᴵ</text>
+  <path d="M 446.0 190.0 Q 390.0 146.0 338.1 186.8" fill="none" stroke="var(--redox, #6B2FA3)" stroke-width="2.0" stroke-linecap="round"/><polygon points="334.0,190.0 337.2,182.7 341.9,188.7" fill="var(--redox, #6B2FA3)"/>
+  <text x="390" y="148" text-anchor="middle" class="cl-small cl-mono" font-weight="600" fill="var(--redox, #6B2FA3)">tunelamento e⁻</text>
+  <text x="330" y="250" text-anchor="middle" class="cl-small cl-mono">(NH₃)₅</text>
+  <text x="450" y="250" text-anchor="middle" class="cl-small cl-mono">(H₂O)₅</text>
+  <rect x="290" y="274" width="200" height="46" rx="9" class="cl-card"/>
+  <text x="390" y="294" text-anchor="middle" class="cl-small cl-mono" font-weight="600">[(NH₃)₅Co(μ-Cl)Cr(H₂O)₅]⁴⁺</text>
+  <text x="390" y="309" text-anchor="middle" class="cl-small">Ponte σ conduz o elétron</text>
+  <line x1="621.0" y1="158.0" x2="646.0" y2="158.0" class="cl-bond"/>
+  <circle cx="602.0" cy="158.0" r="19.0" class="cl-atom-m"/><text x="602.0" y="161.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--texto, #0E1116)">Crᴵᴵᴵ</text>
+  <circle cx="660.0" cy="158.0" r="14.0" class="cl-atom-hal"/><text x="660.0" y="161.8" text-anchor="middle" font-size="11.0" font-weight="600" fill="var(--texto, #0E1116)">Cl</text>
+  <text x="546" y="162" class="cl-small cl-mono">(H₂O)₅</text>
+  <text x="682" y="154" class="cl-small" font-weight="600" fill="var(--redox, #6B2FA3)">Inerte</text>
+  <text x="682" y="168" class="cl-small cl-mono">(d³ · t₂g³)</text>
+  <circle cx="614.0" cy="228.0" r="18.5" class="cl-atom-o"/><text x="614.0" y="231.8" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--texto, #0E1116)">Coᴵᴵ</text>
+  <text x="548" y="232" class="cl-small cl-mono">(H₂O)₆</text>
+  <text x="644" y="224" class="cl-small" font-weight="600">Lábil (d⁷)</text>
+  <text x="644" y="238" class="cl-small">+ 5 NH₄⁺ (aq)</text>
+  <rect x="544" y="274" width="200" height="46" rx="9" class="cl-pill-acid"/>
+  <text x="644" y="294" text-anchor="middle" class="cl-body" font-weight="600" fill="var(--acidos, #17704A)">0% de *Cl⁻ no Cr(III)</text>
+  <text x="644" y="309" text-anchor="middle" class="cl-small">Cl vem 100% da ponte Co–Cl</text>
+  <rect x="24" y="348" width="732" height="42" rx="10" class="cl-panel"/>
+  <text x="42" y="373" class="cl-body">Experimento de Henry Taube (1953 · Nobel 1983): prova definitiva da transferência eletrônica por esfera interna</text>
+</svg>

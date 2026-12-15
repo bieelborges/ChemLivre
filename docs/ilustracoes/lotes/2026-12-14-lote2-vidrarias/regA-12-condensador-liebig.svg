@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" class="il-a12" role="img" aria-label="Condensador reto de Liebig vertical com juntas esmerilhadas 24 por 40 nas extremidades, tubo interno reto de condensação de vapor e camisa externa preenchida com água refrigerante em fluxo contra-corrente, com entrada de água fria na oliva inferior e saída de água na oliva superior">
+  <style>
+    .il-a12 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .il-a12 .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a12 .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a12 .tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .il-a12 .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .il-a12 .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .il-a12 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .il-a12 .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.20; }
+    .il-a12 .camisa-agua { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.45; }
+    .il-a12 .camisa-tom { fill: var(--destaque, #1F5FD1); fill-opacity: 0.16; }
+    .il-a12 .esmerilhado { fill: var(--borda, #E3E6EB); fill-opacity: 0.58; stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 3 2; }
+    .il-a12 .tubo-int { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2; stroke-linecap: round; }
+    .il-a12 .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.44; }
+    .il-a12 .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .il-a12 .seta-agua { stroke: var(--destaque, #1F5FD1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .il-a12 .guia { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+    .il-a12 .rot-agua { fill: var(--destaque, #1F5FD1); font-size: 12.5px; font-weight: 700; }
+    .il-a12 .rot-tit { fill: var(--texto, #0E1116); font-size: 12px; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Refluxo e Destilação</text>
+  <text x="26" y="54" class="titulo">Condensador reto de Liebig · Juntas NS 24/40</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <!-- Eixo vertical cx = 198:
+       Junta fêmea superior 24/40: y=88..120 (x=176..220 afunilando a 180..216)
+       Pescoço superior: y=120..142 (x=187..209)
+       Camisa externa: y=142..298 (x=160..236) com olivas à direita em y=156..166 e y=274..284
+       Pescoço inferior: y=298..314 (x=187..209)
+       Junta macho inferior 24/40: y=314..344 (x=180..216 afunilando a 183..213) + ponta gotejadora y=344..354 -->
+  <path d="M 174 88 L 222 88 L 216 120 L 209 124 L 209 142 L 226 142 Q 236 142 236 152 L 236 155 L 264 155 L 270 153 L 275 157 L 275 165 L 270 169 L 264 167 L 236 167 L 236 273 L 264 273 L 270 271 L 275 275 L 275 283 L 270 287 L 264 285 L 236 285 L 236 288 Q 236 298 226 298 L 209 298 L 209 314 L 216 317 L 213 344 L 206 346 L 206 352 L 190 356 L 190 346 L 183 344 L 180 317 L 187 314 L 187 298 L 170 298 Q 160 298 160 288 L 160 152 Q 160 142 170 142 L 187 142 L 187 124 L 180 120 Z" class="vidro-fundo"/>
+
+  <!-- Água refrigerante preenchendo as duas zonas anelares da camisa externa (deixando o tubo interno de vapor livre) -->
+  <rect x="161.5" y="143.5" width="25.5" height="153" rx="8" class="camisa-agua"/>
+  <rect x="209" y="143.5" width="25.5" height="153" rx="8" class="camisa-agua"/>
+  <rect x="235" y="156" width="39" height="10" class="camisa-agua"/>
+  <rect x="235" y="274" width="39" height="10" class="camisa-agua"/>
+
+  <rect x="161.5" y="143.5" width="25.5" height="153" rx="8" class="camisa-tom"/>
+  <rect x="209" y="143.5" width="25.5" height="153" rx="8" class="camisa-tom"/>
+
+  <!-- Juntas esmerilhadas foscas 24/40 (superior fêmea e inferior macho) -->
+  <polygon points="176,90 220,90 216,120 180,120" class="esmerilhado"/>
+  <polygon points="180,317 216,317 213,344 183,344" class="esmerilhado"/>
+
+  <!-- Paredes do tubo interno reto de condensação de vapor (x = 187 e x = 209) -->
+  <line x1="187" y1="124" x2="187" y2="345" class="tubo-int"/>
+  <line x1="209" y1="124" x2="209" y2="345" class="tubo-int"/>
+
+  <!-- Gotículas discretas de condensado no tubo interno -->
+  <circle cx="192" cy="196" r="2" class="camisa-tom"/>
+  <circle cx="204" cy="228" r="2.2" class="camisa-tom"/>
+  <circle cx="193" cy="264" r="2.4" class="camisa-tom"/>
+
+  <!-- Único reflexo vertical plano na camisa externa esquerda -->
+  <rect x="166" y="156" width="5.5" height="128" rx="2.75" class="reflexo"/>
+
+  <!-- Contorno externo 2,5 px -->
+  <path d="M 174 88 L 222 88 L 216 120 L 209 124 L 209 142 L 226 142 Q 236 142 236 152 L 236 155 L 264 155 L 270 153 L 275 157 L 275 165 L 270 169 L 264 167 L 236 167 L 236 273 L 264 273 L 270 271 L 275 275 L 275 283 L 270 287 L 264 285 L 236 285 L 236 288 Q 236 298 226 298 L 209 298 L 209 314 L 216 317 L 213 344 L 206 346 L 206 352 L 190 356 L 190 346 L 183 344 L 180 317 L 187 314 L 187 298 L 170 298 Q 160 298 160 288 L 160 152 Q 160 142 170 142 L 187 142 L 187 124 L 180 120 Z" class="contorno"/>
+
+  <!-- Setas de fluxo contra-corrente da água refrigerante -->
+  <!-- Entrada inferior: seta apontando para a oliva inferior -->
+  <line x1="306" y1="279" x2="282" y2="279" class="seta-agua"/>
+  <polyline points="288,274 281,279 288,284" class="seta-agua"/>
+
+  <!-- Fluxo ascendente na camisa -->
+  <line x1="222" y1="262" x2="222" y2="180" class="seta-agua"/>
+  <polyline points="218,186 222,179 226,186" class="seta-agua"/>
+
+  <!-- Saída superior: seta saindo da oliva superior -->
+  <line x1="282" y1="161" x2="306" y2="161" class="seta-agua"/>
+  <polyline points="300,156 307,161 300,166" class="seta-agua"/>
+
+  <!-- Rótulos técnicos externos (zero cruzamento de linhas) -->
+  <line x1="226" y1="104" x2="306" y2="104" class="guia"/>
+  <text x="314" y="108" class="rot-tit mono">Junta fêmea NS 24/40</text>
+
+  <text x="314" y="158" class="rot-agua mono">Saída H₂O ↑</text>
+  <text x="314" y="174" class="sub mono">camisa 100% preenchida</text>
+
+  <text x="314" y="277" class="rot-agua mono">Entrada H₂O fria ↑</text>
+  <text x="314" y="293" class="sub mono">fluxo contra-corrente</text>
+
+  <line x1="222" y1="330" x2="306" y2="330" class="guia"/>
+  <text x="314" y="334" class="rot-tit mono">Junta macho NS 24/40</text>
+
+  <!-- Chamada esquerda para o tubo interno de vapor -->
+  <line x1="154" y1="220" x2="136" y2="220" class="guia"/>
+  <text x="130" y="216" text-anchor="end" class="rot-tit">Tubo interno</text>
+  <text x="130" y="232" text-anchor="end" class="sub mono">vapor → líquido</text>
+
+  <text x="54" y="378" class="sub mono">DIN 12576 · Liebig reto · Troca térmica máxima em contra-corrente</text>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" role="img" aria-label="Demonstração em três quadros da operação composta de rotação imprópria S4 igual a sigma h após C4 aplicada a um tetraedro inscrito em um cubo auxiliar">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="778" height="398" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag">Módulo 3 · Simetria Molecular</text>
+  <text x="26" y="54" class="cl-title">Rotação imprópria S₄ = σ_h ∘ C₄ em geometria tetraédrica (Td)</text>
+
+  <rect x="26" y="74" width="232" height="298" rx="14" class="cl-panel"/>
+  <rect x="274" y="74" width="232" height="298" rx="14" class="cl-panel"/>
+  <rect x="522" y="74" width="232" height="298" rx="14" class="cl-panel"/>
+  <line x1="144.4" y1="201.8" x2="190.6" y2="191.1" class="cl-axis"/>
+  <line x1="191.6" y1="183.0" x2="166.0" y2="170.0" class="cl-axis"/>
+  <line x1="143.6" y1="167.3" x2="97.4" y2="178.0" class="cl-axis"/>
+  <line x1="96.4" y1="186.1" x2="122.0" y2="199.0" class="cl-axis"/>
+  <line x1="144.4" y1="280.7" x2="190.6" y2="270.0" class="cl-axis"/>
+  <line x1="191.6" y1="261.9" x2="166.0" y2="249.0" class="cl-axis"/>
+  <line x1="143.6" y1="246.2" x2="97.4" y2="256.9" class="cl-axis"/>
+  <line x1="96.4" y1="265.0" x2="122.0" y2="278.0" class="cl-axis"/>
+  <line x1="132.7" y1="271.4" x2="132.7" y2="216.5" class="cl-axis"/>
+  <line x1="202.3" y1="255.3" x2="202.3" y2="200.4" class="cl-axis"/>
+  <line x1="155.3" y1="231.5" x2="155.3" y2="176.6" class="cl-axis"/>
+  <line x1="85.7" y1="247.6" x2="85.7" y2="192.7" class="cl-axis"/>
+  <line x1="137.5" y1="212.8" x2="139.2" y2="215.7" class="cl-bond"/>
+  <line x1="146.4" y1="211.2" x2="152.9" y2="177.4" class="cl-bond"/>
+  <line x1="154.4" y1="231.8" x2="191.9" y2="259.6" class="cl-bond"/>
+  <line x1="132.9" y1="230.8" x2="96.8" y2="252.8" class="cl-bond"/>
+  <circle cx="144.0" cy="224.0" r="12" class="cl-atom-c"/><text x="144.0" y="228.0" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">C</text>
+  <circle cx="132.7" cy="204.5" r="11" class="cl-atom-n"/><text x="132.7" y="208.5" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">1</text>
+  <circle cx="155.3" cy="164.6" r="11" class="cl-atom-n"/><text x="155.3" y="168.6" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">2</text>
+  <circle cx="202.3" cy="267.3" r="11" class="cl-atom-o"/><text x="202.3" y="271.3" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">3</text>
+  <circle cx="85.7" cy="259.6" r="11" class="cl-atom-o"/><text x="85.7" y="263.6" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">4</text>
+  <text x="144" y="102" text-anchor="middle" class="cl-h3 cl-mono">1. Inicial</text><text x="144" y="352" text-anchor="middle" class="cl-small">tetraedro inscrito</text>
+  <line x1="390.4" y1="201.8" x2="436.6" y2="191.1" class="cl-axis"/>
+  <line x1="437.6" y1="183.0" x2="412.0" y2="170.0" class="cl-axis"/>
+  <line x1="389.6" y1="167.3" x2="343.4" y2="178.0" class="cl-axis"/>
+  <line x1="342.4" y1="186.1" x2="368.0" y2="199.0" class="cl-axis"/>
+  <line x1="390.4" y1="280.7" x2="436.6" y2="270.0" class="cl-axis"/>
+  <line x1="437.6" y1="261.9" x2="412.0" y2="249.0" class="cl-axis"/>
+  <line x1="389.6" y1="246.2" x2="343.4" y2="256.9" class="cl-axis"/>
+  <line x1="342.4" y1="265.0" x2="368.0" y2="278.0" class="cl-axis"/>
+  <line x1="378.7" y1="271.4" x2="378.7" y2="216.5" class="cl-axis"/>
+  <line x1="448.3" y1="255.3" x2="448.3" y2="200.4" class="cl-axis"/>
+  <line x1="401.3" y1="231.5" x2="401.3" y2="176.6" class="cl-axis"/>
+  <line x1="331.7" y1="247.6" x2="331.7" y2="192.7" class="cl-axis"/>
+  <line x1="401.1" y1="217.2" x2="437.2" y2="195.2" class="cl-bond"/>
+  <line x1="379.6" y1="216.2" x2="342.1" y2="188.4" class="cl-bond"/>
+  <line x1="396.5" y1="235.2" x2="394.8" y2="232.3" class="cl-bond"/>
+  <line x1="387.6" y1="236.8" x2="381.1" y2="270.6" class="cl-bond"/>
+  <circle cx="390.0" cy="224.0" r="12" class="cl-atom-c"/><text x="390.0" y="228.0" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">C</text>
+  <circle cx="448.3" cy="188.4" r="11" class="cl-atom-n"/><text x="448.3" y="192.4" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">1</text>
+  <circle cx="331.7" cy="180.7" r="11" class="cl-atom-n"/><text x="331.7" y="184.7" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">2</text>
+  <circle cx="401.3" cy="243.5" r="11" class="cl-atom-o"/><text x="401.3" y="247.5" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">3</text>
+  <circle cx="378.7" cy="283.4" r="11" class="cl-atom-o"/><text x="378.7" y="287.4" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">4</text>
+  <text x="390" y="102" text-anchor="middle" class="cl-h3 cl-mono">2. Após C₄ (90° em z)</text><text x="390" y="352" text-anchor="middle" class="cl-small">orientação intermediária</text>
+  <line x1="636.4" y1="201.8" x2="682.6" y2="191.1" class="cl-axis"/>
+  <line x1="683.6" y1="183.0" x2="658.0" y2="170.0" class="cl-axis"/>
+  <line x1="635.6" y1="167.3" x2="589.4" y2="178.0" class="cl-axis"/>
+  <line x1="588.4" y1="186.1" x2="614.0" y2="199.0" class="cl-axis"/>
+  <line x1="636.4" y1="280.7" x2="682.6" y2="270.0" class="cl-axis"/>
+  <line x1="683.6" y1="261.9" x2="658.0" y2="249.0" class="cl-axis"/>
+  <line x1="635.6" y1="246.2" x2="589.4" y2="256.9" class="cl-axis"/>
+  <line x1="588.4" y1="265.0" x2="614.0" y2="278.0" class="cl-axis"/>
+  <line x1="624.7" y1="271.4" x2="624.7" y2="216.5" class="cl-axis"/>
+  <line x1="694.3" y1="255.3" x2="694.3" y2="200.4" class="cl-axis"/>
+  <line x1="647.3" y1="231.5" x2="647.3" y2="176.6" class="cl-axis"/>
+  <line x1="577.7" y1="247.6" x2="577.7" y2="192.7" class="cl-axis"/>
+  <line x1="646.4" y1="231.8" x2="683.9" y2="259.6" class="cl-bond"/>
+  <line x1="624.9" y1="230.8" x2="588.8" y2="252.8" class="cl-bond"/>
+  <line x1="638.4" y1="211.2" x2="644.9" y2="177.4" class="cl-bond"/>
+  <line x1="629.5" y1="212.8" x2="631.2" y2="215.7" class="cl-bond"/>
+  <circle cx="636.0" cy="224.0" r="12" class="cl-atom-c"/><text x="636.0" y="228.0" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">C</text>
+  <circle cx="694.3" cy="267.3" r="11" class="cl-atom-n"/><text x="694.3" y="271.3" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">1</text>
+  <circle cx="577.7" cy="259.6" r="11" class="cl-atom-n"/><text x="577.7" y="263.6" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">2</text>
+  <circle cx="647.3" cy="164.6" r="11" class="cl-atom-o"/><text x="647.3" y="168.6" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">3</text>
+  <circle cx="624.7" cy="204.5" r="11" class="cl-atom-o"/><text x="624.7" y="208.5" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">4</text>
+  <text x="636" y="102" text-anchor="middle" class="cl-h3 cl-mono">3. Após σ_h (plano xy)</text><text x="636" y="352" text-anchor="middle" class="cl-small">restaurado e permutado!</text>
+</svg>

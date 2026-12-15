@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Formação do aduto ácido-base de Lewis entre amônia (doador do par isolado HOMO) e trifluoreto de boro planar (receptor LUMO 2pz vazio), gerando ligação dativa H3N para BF3 com re-hibridização do boro para tetraédrico">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="398" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag" style="fill:var(--acidos,#17704A)">Módulo 5 · Ácidos e Bases</text>
+  <text x="26" y="54" class="cl-title">Aduto de Lewis H₃N → BF₃: doação HOMO (base) → LUMO (ácido)</text>
+
+  <!-- Reagentes -->
+  <rect x="26" y="74" width="388" height="298" rx="14" class="cl-panel"/>
+  <text x="44" y="100" class="cl-h3">1. Base de Lewis (NH₃) + Ácido de Lewis (BF₃)</text>
+  <rect x="42" y="114" width="356" height="240" rx="10" class="cl-card"/>
+
+  <!-- NH3 a esquerda -->
+  <line x1="99" y1="227" x2="72" y2="210" class="cl-bond"/>
+  <line x1="96" y1="236" x2="72" y2="236" class="cl-bond"/>
+  <line x1="99" y1="245" x2="72" y2="262" class="cl-bond"/>
+  <ellipse cx="148" cy="236" rx="22" ry="13" class="cl-lp"/>
+  <circle cx="146" cy="232" r="2.1" fill="var(--solidos,#7A5C00)"/><circle cx="146" cy="240" r="2.1" fill="var(--solidos,#7A5C00)"/>
+  <circle cx="112" cy="236" r="15" class="cl-atom-n"/><text x="112" y="241" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">N</text>
+  <text x="112" y="294" text-anchor="middle" class="cl-small cl-mono">NH₃ (HOMO)</text>
+
+  <!-- BF3 planar (sp2 120 deg) com orbital p vazio -->
+  <ellipse cx="290" cy="236" rx="16" ry="44" fill="none" stroke="var(--destaque,#1F5FD1)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <line x1="319" y1="226" x2="342" y2="210" class="cl-bond"/>
+  <line x1="322" y1="236" x2="347" y2="236" class="cl-bond"/>
+  <line x1="319" y1="246" x2="342" y2="262" class="cl-bond"/>
+  <circle cx="306" cy="236" r="15" class="cl-atom-b"/><text x="306" y="241" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">B</text>
+  <circle cx="350" cy="204" r="10" class="cl-atom-f"/><text x="350" y="208" text-anchor="middle" class="cl-small cl-mono">F</text>
+  <circle cx="358" cy="236" r="10" class="cl-atom-f"/><text x="358" y="240" text-anchor="middle" class="cl-small cl-mono">F</text>
+  <circle cx="350" cy="268" r="10" class="cl-atom-f"/><text x="350" y="272" text-anchor="middle" class="cl-small cl-mono">F</text>
+  <text x="320" y="298" text-anchor="middle" class="cl-small cl-mono">BF₃ (planar, LUMO 2p)</text>
+
+  <!-- Seta curva de doacao de par -->
+  <path d="M 158 220 Q 214 176 270 212" fill="none" stroke="var(--destaque,#1F5FD1)" stroke-width="2.2"/>
+  <polygon points="276,216 266,215 271,207" fill="var(--destaque,#1F5FD1)"/>
+  <text x="214" y="182" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">par n → 2p vazio</text>
+
+  <!-- Seta reacao -->
+  <line x1="422" y1="236" x2="444" y2="236" class="cl-bond"/>
+  <polygon points="452,236 442,231 442,241" fill="var(--texto,#0E1116)"/>
+
+  <!-- Produto Aduto -->
+  <rect x="460" y="74" width="274" height="298" rx="14" class="cl-panel"/>
+  <text x="478" y="100" class="cl-h3">2. Aduto tetraédrico</text>
+  <rect x="476" y="114" width="242" height="240" rx="10" class="cl-card"/>
+
+  <line x1="580" y1="236" x2="610" y2="236" stroke="var(--destaque,#1F5FD1)" stroke-width="2.8"/>
+  <polygon points="604,236 594,231 594,241" fill="var(--destaque,#1F5FD1)"/>
+  <line x1="551" y1="226" x2="524" y2="206" class="cl-bond"/>
+  <line x1="548" y1="236" x2="520" y2="236" class="cl-bond"/>
+  <line x1="551" y1="246" x2="524" y2="266" class="cl-bond"/>
+  <line x1="639" y1="226" x2="663" y2="207" class="cl-bond"/>
+  <line x1="642" y1="236" x2="667" y2="236" class="cl-bond"/>
+  <line x1="639" y1="246" x2="663" y2="265" class="cl-bond"/>
+
+  <circle cx="564" cy="236" r="15" class="cl-atom-n"/><text x="564" y="241" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">N</text>
+  <circle cx="626" cy="236" r="15" class="cl-atom-b"/><text x="626" y="241" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">B</text>
+  <circle cx="672" cy="200" r="10" class="cl-atom-f"/><text x="672" y="204" text-anchor="middle" class="cl-small cl-mono">F</text>
+  <circle cx="678" cy="236" r="10" class="cl-atom-f"/><text x="678" y="240" text-anchor="middle" class="cl-small cl-mono">F</text>
+  <circle cx="672" cy="272" r="10" class="cl-atom-f"/><text x="672" y="276" text-anchor="middle" class="cl-small cl-mono">F</text>
+
+  <text x="597" y="302" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--destaque,#1F5FD1);font-weight:700">H₃N⁺–B⁻F₃</text>
+  <text x="597" y="324" text-anchor="middle" class="cl-small">B passa de 120° para ~107° (sp³)</text>
+</svg>

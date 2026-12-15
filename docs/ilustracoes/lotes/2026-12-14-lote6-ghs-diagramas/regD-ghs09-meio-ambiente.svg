@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ghs09" viewBox="0 0 420 420" role="img" aria-label="Pictograma oficial GHS09 Perigoso ao meio ambiente aquático: losango branco com borda vermelha regulamentar contendo margem costeira com árvore seca sem folhas e peixe morto de ventre para cima na linha d'água">
+  <style>
+    #ghs09 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ghs09 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Cartão Chem Livre -->
+  <rect x="1" y="1" width="418" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Cabeçalho -->
+  <text x="24" y="29" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">GHS09 · ABNT NBR 14725</text>
+  <rect x="304" y="14" width="92" height="22" rx="11" fill="var(--destaque-suave, #E8F0FC)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="350" y="29" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">AMBIENTE</text>
+  <text x="24" y="53" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">GHS09 · Perigoso ao meio ambiente aquático</text>
+
+  <!-- Palco -->
+  <rect x="24" y="68" width="372" height="268" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Losango oficial GHS (borda vermelha regulamentar #D92D20 + interior branco normativo #FFFFFF) -->
+  <polygon points="210,88 324,202 210,316 96,202" fill="#D92D20" stroke="none"/>
+  <polygon points="210,104 308,202 210,300 112,202" fill="#FFFFFF" stroke="none"/>
+
+  <!-- Símbolo oficial ONU/GHS em preto #0E1116 -->
+  <g>
+    <!-- Linha d'água horizontal à direita e margem costeira inclinada à esquerda -->
+    <rect x="194" y="221" width="76" height="2.6" fill="#0E1116"/>
+    <path d="M 148 232 C 164 227, 185 227, 203 233 L 221 241 L 159 241 Z" fill="#0E1116"/>
+
+    <!-- Árvore seca sem folhas à esquerda -->
+    <path d="M 173 231
+             L 174 198
+             L 156 182 L 158.5 179.5 L 174.5 193
+             L 175 174
+             L 161 159 L 163.5 156.8 L 175.5 169
+             L 177 148 L 180 148
+             L 179.5 166
+             L 193 153 L 195.5 155.5 L 179.5 171
+             L 179.5 186
+             L 198 173 L 200 175.8 L 179.5 191
+             L 181 231 Z" fill="#0E1116" stroke="none"/>
+    <!-- Ramificações secundárias secas -->
+    <polygon points="164,187 153,189 153.5,186.5 165,184.5" fill="#0E1116"/>
+    <polygon points="189,179 199,182 198.5,184.5 187,181" fill="#0E1116"/>
+    <polygon points="187,159 195,161 194.5,163.5 185,161" fill="#0E1116"/>
+
+    <!-- Peixe morto de ventre para cima na superfície da água à direita -->
+    <path d="M 205 229
+             C 214 218, 236 217, 250 227
+             L 265 219 L 262 229 L 266 239 L 250 232
+             C 237 240, 215 239, 205 229 Z" fill="#0E1116" stroke="none"/>
+    <!-- Barbatana dorsal voltada para baixo e detalhe branco ocular/branquial -->
+    <polygon points="229,236 237,246 241,237" fill="#0E1116"/>
+    <polygon points="220,234 225,241 228,235" fill="#0E1116"/>
+    <circle cx="215.5" cy="230.5" r="2.2" fill="#FFFFFF"/>
+    <path d="M 221 224 C 223 228, 223 232, 220.5 235" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Legenda normativa e exemplos químicos reais de laboratório -->
+  <text x="24" y="357" font-size="12.5" font-weight="500" fill="var(--texto-corpo, #2B313B)">Toxicidade aguda e/ou crônica elevada para organismos do ambiente aquático</text>
+  <rect x="24" y="368" width="372" height="32" rx="9" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="36" y="388" font-size="11.5" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">Ex.: sais de Cu(II), Ag(I), Pb(II), dicromato</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ghs01" viewBox="0 0 420 420" role="img" aria-label="Pictograma oficial GHS01 Explosivo: losango branco com borda vermelha regulamentar contendo esfera preta detonando com fragmentos e rastros radiais">
+  <style>
+    #ghs01 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ghs01 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Cartão Chem Livre -->
+  <rect x="1" y="1" width="418" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Cabeçalho -->
+  <text x="24" y="29" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">GHS01 · ABNT NBR 14725</text>
+  <rect x="304" y="14" width="92" height="22" rx="11" fill="var(--destaque-suave, #E8F0FC)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="350" y="29" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">PERIGO</text>
+  <text x="24" y="53" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">GHS01 · Explosivo</text>
+
+  <!-- Palco -->
+  <rect x="24" y="68" width="372" height="268" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Losango oficial GHS (borda vermelha regulamentar #D92D20 + interior branco normativo #FFFFFF) -->
+  <polygon points="210,88 324,202 210,316 96,202" fill="#D92D20" stroke="none"/>
+  <polygon points="210,104 308,202 210,300 112,202" fill="#FFFFFF" stroke="none"/>
+
+  <!-- Símbolo oficial ONU/GHS em preto #0E1116 -->
+  <g>
+    <!-- Esfera detonando -->
+    <path d="M 196 187 A 22 22 0 1 0 195 225 L 187 216 L 198 212 L 186 205 L 201 199 L 189 194 Z" fill="#0E1116" stroke="none"/>
+    <!-- Raios e rastros vetoriais de detonação -->
+    <polygon points="193,190 212,150 216,154 198,193" fill="#0E1116"/>
+    <polygon points="198,195 247,156 251,162 201,199" fill="#0E1116"/>
+    <polygon points="202,200 276,184 277,191 203,204" fill="#0E1116"/>
+    <polygon points="203,206 284,207 283,214 202,210" fill="#0E1116"/>
+    <polygon points="200,212 268,236 264,243 197,216" fill="#0E1116"/>
+    <polygon points="195,217 236,257 230,261 191,220" fill="#0E1116"/>
+    <polygon points="187,221 202,262 196,264 183,222" fill="#0E1116"/>
+    <polygon points="183,185 186,154 191,155 187,186" fill="#0E1116"/>
+    <polygon points="170,187 158,167 163,164 174,185" fill="#0E1116"/>
+    <polygon points="169,221 157,241 162,244 174,223" fill="#0E1116"/>
+    <!-- Fragmentos angulares projetados -->
+    <polygon points="223,144 233,138 236,147 226,151" fill="#0E1116"/>
+    <polygon points="256,167 269,165 266,176 254,174" fill="#0E1116"/>
+    <polygon points="244,196 258,194 256,203 243,201" fill="#0E1116"/>
+    <polygon points="254,218 269,221 265,230 251,225" fill="#0E1116"/>
+    <polygon points="218,238 228,245 222,253 213,244" fill="#0E1116"/>
+  </g>
+
+  <!-- Legenda normativa e exemplos químicos reais de laboratório -->
+  <text x="24" y="357" font-size="12.5" font-weight="500" fill="var(--texto-corpo, #2B313B)">Substâncias, misturas e artigos explosivos, autorreativos ou instáveis</text>
+  <rect x="24" y="368" width="372" height="32" rx="9" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="36" y="388" font-size="11.5" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">Ex.: azidas pesadas, peróxidos secos, ácido pícrico seco</text>
+</svg>

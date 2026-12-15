@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Balão de fundo redondo de 250 mililitros apoiado em anel de cortiça, com junta cônica esmerilhada padrão 24 por 40 no gargalo, solução reacional amarela a meio volume e barra magnética agitadora no fundo">
+  <style>
+    svg { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .tag { fill: var(--solidos, #7A5C00); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .bancada { stroke: var(--borda, #E3E6EB); stroke-width: 1.5; stroke-linecap: round; }
+    .cortica { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; stroke-linejoin: round; }
+    .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.22; }
+    .esmerilhado { fill: var(--borda, #E3E6EB); fill-opacity: 0.55; stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 3 2; }
+    .liquido { fill: var(--solidos, #7A5C00); fill-opacity: 0.72; }
+    .menisco { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.90; stroke: var(--solidos, #7A5C00); stroke-width: 1.4; }
+    .barra-ptfe { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.8; }
+    .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.42; }
+    .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .etiqueta { fill: var(--superficie, #FFFFFF); fill-opacity: 0.94; stroke: var(--borda, #E3E6EB); stroke-width: 1.2; }
+    .etq-txt { fill: var(--texto, #0E1116); font-size: 12.5px; font-weight: 600; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Síntese e Refluxo</text>
+  <text x="26" y="54" class="titulo">Balão de fundo redondo · 250 mL (Junta 24/40)</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <line x1="90" y1="354" x2="430" y2="354" class="bancada"/>
+
+  <!-- Anel suporte de cortiça -->
+  <polygon points="188,332 332,332 344,353 176,353" class="cortica"/>
+
+  <!-- Esfera de raio R = 84 centrada em (260, 258); gargalo junta 24/40 em x=236..284, y=106..180 -->
+  <path d="M 233 106 L 287 106 L 283 146 L 283 177 A 84 84 0 1 1 237 177 L 237 146 Z" class="vidro-fundo"/>
+
+  <!-- Junta cônica esmerilhada fosca no topo -->
+  <polygon points="234,108 286,108 283,146 237,146" class="esmerilhado"/>
+
+  <!-- Solução amarela CrO4^2- a meio volume (nível y = 264; corda na esfera R=84: dx = sqrt(84^2 - 6^2) = 83,8 => x=176..344) -->
+  <path d="M 177 264 A 83 83 0 0 0 343 264 Z" class="liquido"/>
+  <ellipse cx="260" cy="264" rx="82.5" ry="7.5" class="menisco"/>
+
+  <!-- Barra magnética agitadora revestida em PTFE no fundo -->
+  <rect x="238" y="325" width="44" height="10" rx="5" class="barra-ptfe"/>
+
+  <!-- Único reflexo plano curvo acompanhando a parede esférica esquerda -->
+  <path d="M 192 224 A 72 72 0 0 0 198 300 L 209 294 A 60 60 0 0 1 204 228 Z" class="reflexo"/>
+
+  <!-- Contorno externo 2,5 px -->
+  <path d="M 233 106 L 287 106 L 283 146 L 283 177 A 84 84 0 1 1 237 177 L 237 146 Z" class="contorno"/>
+
+  <!-- Identificação lateral da junta e capacidade -->
+  <rect x="318" y="114" width="114" height="44" rx="8" class="etiqueta"/>
+  <text x="375" y="133" text-anchor="middle" class="etq-txt mono">NS 24/40</text>
+  <text x="375" y="149" text-anchor="middle" class="sub mono">250 mL · BORO 3.3</text>
+
+  <text x="54" y="378" class="sub mono">ISO 4797 · Parede uniforme para aquecimento e vácuo</text>
+</svg>

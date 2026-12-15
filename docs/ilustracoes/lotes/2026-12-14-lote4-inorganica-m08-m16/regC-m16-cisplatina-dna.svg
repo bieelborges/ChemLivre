@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" role="img" aria-label="Modo de ação da cisplatina: à esquerda contraste entre cis-[Pt(NH₃)₂Cl₂] terapeuticamente ativa e o isômero trans inativo; à direita aquação intracelular em baixa concentração de cloreto e formação do aduto intrafita 1,2-d(GpG) nos nitrogênios N7 de duas guaninas adjacentes, dobrando a hélice do DNA em aproximadamente 35 graus">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11.5px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-hal { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.8; }
+    .cl-atom-m { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 2.0; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.0; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-cota { stroke: var(--destaque, #1F5FD1); stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .cl-cota-sec { stroke: var(--coordenacao, #A82A5A); stroke-width: 1.4; fill: none; stroke-linecap: round; }
+    .cl-pill-blue { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1; }
+    .cl-pill-coord { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1; }
+    .cl-pill-acid { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1; }
+    .cl-pill-redox { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 1; }
+    .cl-pill-elem { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="408" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag" style="fill:var(--coordenacao,#A82A5A)">Módulo 16 · Química Bioinorgânica</text>
+  <text x="26" y="54" class="cl-title">Cisplatina vs transplatina: aquação seletiva e aduto intrafita no DNA</text>
+
+  <!-- Painel Esquerdo: cis vs trans -->
+  <rect x="26" y="72" width="290" height="314" rx="14" class="cl-panel"/>
+  <text x="44" y="98" class="cl-h3">Isômeros quadrado-planares</text>
+
+  <!-- Cisplatina (ativa) -->
+  <rect x="42" y="114" width="258" height="122" rx="10" class="cl-card"/>
+  <text x="56" y="135" class="cl-small cl-mono" style="fill:var(--acidos,#17704A);font-weight:700">cis-[Pt(NH₃)₂Cl₂] · ATIVA</text>
+  <line x1="130" y1="161" x2="141" y2="171" class="cl-bond"/>
+  <line x1="174" y1="161" x2="163" y2="171" class="cl-bond"/>
+  <line x1="130" y1="201" x2="141" y2="189" class="cl-bond"/>
+  <line x1="174" y1="201" x2="163" y2="189" class="cl-bond"/>
+  <circle cx="152" cy="180" r="14" class="cl-atom-m"/>
+  <text x="152" y="184" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">Pt</text>
+  <circle cx="122" cy="154" r="10" class="cl-atom-hal"/>
+  <text x="106" y="158" text-anchor="end" class="cl-small cl-mono">Cl</text>
+  <circle cx="182" cy="154" r="10" class="cl-atom-hal"/>
+  <text x="198" y="158" class="cl-small cl-mono">Cl</text>
+  <circle cx="122" cy="208" r="10" class="cl-atom-n"/>
+  <text x="106" y="213" text-anchor="end" class="cl-small cl-mono">NH₃</text>
+  <circle cx="182" cy="208" r="10" class="cl-atom-n"/>
+  <text x="198" y="213" class="cl-small cl-mono">NH₃</text>
+  <text x="278" y="190" text-anchor="end" class="cl-small cl-mono">Cl···Cl ~3,3 Å</text>
+
+  <!-- Transplatina (inativa) -->
+  <rect x="42" y="248" width="258" height="122" rx="10" class="cl-card"/>
+  <text x="56" y="269" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">trans-[Pt(NH₃)₂Cl₂] · INATIVA</text>
+  <line x1="130" y1="295" x2="141" y2="305" class="cl-bond"/>
+  <line x1="174" y1="295" x2="163" y2="305" class="cl-bond"/>
+  <line x1="130" y1="335" x2="141" y2="323" class="cl-bond"/>
+  <line x1="174" y1="335" x2="163" y2="323" class="cl-bond"/>
+  <circle cx="152" cy="314" r="14" class="cl-atom-m"/>
+  <text x="152" y="318" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">Pt</text>
+  <circle cx="122" cy="288" r="10" class="cl-atom-hal"/>
+  <text x="106" y="292" text-anchor="end" class="cl-small cl-mono">Cl</text>
+  <circle cx="182" cy="342" r="10" class="cl-atom-hal"/>
+  <text x="198" y="346" class="cl-small cl-mono">Cl</text>
+  <circle cx="182" cy="288" r="10" class="cl-atom-n"/>
+  <text x="198" y="292" class="cl-small cl-mono">NH₃</text>
+  <circle cx="122" cy="342" r="10" class="cl-atom-n"/>
+  <text x="106" y="346" text-anchor="end" class="cl-small cl-mono">NH₃</text>
+  <text x="278" y="324" text-anchor="end" class="cl-small">não quela 1,2</text>
+
+  <!-- Painel Direito: Aquacao + Aduto DNA -->
+  <rect x="334" y="72" width="400" height="314" rx="14" class="cl-panel"/>
+  <text x="352" y="98" class="cl-h3">Ativação intracelular e ligação ao DNA</text>
+  <text x="352" y="116" class="cl-sub">[Cl⁻] cai de ~100 mM (sangue) para ~4 mM (célula)</text>
+
+  <!-- Caixa Aquacao -->
+  <rect x="352" y="132" width="364" height="58" rx="10" class="cl-card"/>
+  <text x="534" y="156" text-anchor="middle" class="cl-body cl-mono">cis-[Pt(NH₃)₂Cl₂] + 2 H₂O  →  cis-[Pt(NH₃)₂(H₂O)₂]²⁺ + 2 Cl⁻</text>
+  <text x="534" y="176" text-anchor="middle" class="cl-small">ligantes H₂O são bons grupos abandonadores frente a N7 da guanina</text>
+
+  <!-- Aduto 1,2-d(GpG) -->
+  <rect x="352" y="204" width="364" height="166" rx="10" class="cl-card"/>
+  <text x="368" y="226" class="cl-small" style="font-weight:700;fill:var(--destaque,#1F5FD1)">Aduto intrafita 1,2-d(GpG) — curvatura ~35° (valor aproximado)</text>
+
+  <!-- Fita de DNA dobrada -->
+  <path d="M 378 326 L 520 318 L 690 278" fill="none" stroke="var(--texto-secundario,#4A5260)" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M 378 346 L 524 338 L 694 298" fill="none" stroke="var(--borda,#E3E6EB)" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Duas guaninas adjacentes -->
+  <rect x="486" y="286" width="34" height="24" rx="5" class="cl-pill-blue"/>
+  <text x="503" y="302" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">G₁</text>
+  <rect x="540" y="280" width="34" height="24" rx="5" class="cl-pill-blue"/>
+  <text x="557" y="296" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">G₂</text>
+
+  <!-- Ponte cis-Pt(NH3)2 ligada a N7 de G1 e G2 -->
+  <line x1="503" y1="286" x2="519" y2="265" class="cl-bond"/>
+  <line x1="557" y1="280" x2="537" y2="265" class="cl-bond"/>
+  <circle cx="528" cy="254" r="14" class="cl-atom-m"/>
+  <text x="528" y="258" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">Pt</text>
+  <text x="486" y="268" text-anchor="end" class="cl-small cl-mono">N7</text>
+  <text x="574" y="266" class="cl-small cl-mono">N7</text>
+  <text x="528" y="234" text-anchor="middle" class="cl-small cl-mono">(NH₃)₂</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ins01" viewBox="0 0 760 420" role="img" aria-label="Diagrama de Jablonski mostrando estado fundamental S0, estados singleto excitados S1 e S2, estado tripleto T1 deslocado à direita, subníveis vibracionais v=0 a 3, setas retas de absorção, fluorescência e fosforescência, e transições não-radiativas onduladas de relaxação vibracional, conversão interna e cruzamento intersistemas">
+  <style>
+    #ins01 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ins01 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <rect x="1" y="1" width="758" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="26" y="30" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">ANÁLISE INSTRUMENTAL · LUMINESCÊNCIA MOLECULAR</text>
+  <text x="26" y="53" font-size="16" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">Diagrama de Jablonski: processos fotofísicos radiativos e não-radiativos</text>
+
+  <rect x="26" y="68" width="708" height="332" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Eixo vertical de Energia à esquerda -->
+  <line x1="56" y1="354" x2="56" y2="96" stroke="var(--texto, #0E1116)" stroke-width="1.7"/>
+  <polygon points="56.0,92.0 60.0,99.5 52.0,99.5" fill="var(--texto, #0E1116)" stroke="none"/>
+  <text x="56" y="85" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--texto, #0E1116)" class="mono">E</text>
+
+  <!-- Rótulos dos estados eletrônicos fora das linhas -->
+  <text x="95" y="354" text-anchor="end" font-size="13" font-weight="700" fill="var(--texto, #0E1116)" class="mono">S₀</text>
+  <text x="129" y="224" text-anchor="end" font-size="13" font-weight="700" fill="var(--texto, #0E1116)" class="mono">S₁</text>
+  <text x="129" y="136" text-anchor="end" font-size="13" font-weight="700" fill="var(--texto, #0E1116)" class="mono">S₂</text>
+  <text x="636" y="262" font-size="13" font-weight="700" fill="var(--coordenacao, #A82A5A)" class="mono">T₁ (tripleto)</text>
+  <text x="636" y="354" font-size="12.5" font-weight="700" fill="var(--texto, #0E1116)" class="mono">S₀</text>
+
+  <!-- Índices vibracionais v=0..3 em coluna livre (x=94 para S0) -->
+  <text x="74" y="311" font-size="9.5" fill="var(--texto-secundario, #4A5260)" class="mono">v=3</text>
+  <text x="74" y="325" font-size="9.5" fill="var(--texto-secundario, #4A5260)" class="mono">v=2</text>
+  <text x="74" y="339" font-size="9.5" fill="var(--texto-secundario, #4A5260)" class="mono">v=1</text>
+  <text x="74" y="366" font-size="9.5" font-weight="600" fill="var(--texto-secundario, #4A5260)" class="mono">v=0</text>
+
+  <!-- Subníveis eletrônicos e vibracionais -->
+  <line x1="104" y1="350" x2="366" y2="350" stroke="var(--texto, #0E1116)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="104" y1="336" x2="366" y2="336" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="104" y1="322" x2="366" y2="322" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="104" y1="308" x2="366" y2="308" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="138" y1="220" x2="428" y2="220" stroke="var(--texto, #0E1116)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="138" y1="206" x2="332" y2="206" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="138" y1="192" x2="332" y2="192" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="138" y1="178" x2="332" y2="178" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="138" y1="132" x2="288" y2="132" stroke="var(--texto, #0E1116)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="138" y1="119" x2="288" y2="119" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="138" y1="106" x2="288" y2="106" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="138" y1="93" x2="288" y2="93" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="504" y1="258" x2="626" y2="258" stroke="var(--coordenacao, #A82A5A)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="504" y1="244" x2="626" y2="244" stroke="var(--coordenacao, #A82A5A)" stroke-opacity="0.65" stroke-width="1.1"/>
+  <line x1="504" y1="230" x2="626" y2="230" stroke="var(--coordenacao, #A82A5A)" stroke-opacity="0.65" stroke-width="1.1"/>
+  <line x1="504" y1="216" x2="626" y2="216" stroke="var(--coordenacao, #A82A5A)" stroke-opacity="0.65" stroke-width="1.1"/>
+  <line x1="370" y1="350" x2="500" y2="350" stroke="var(--borda, #E3E6EB)" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <line x1="504" y1="350" x2="626" y2="350" stroke="var(--texto, #0E1116)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="504" y1="336" x2="626" y2="336" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+  <line x1="504" y1="322" x2="626" y2="322" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.1"/>
+
+  <!-- 1. ABSORÇÃO (setas retas verticais ascendentes a partir de S0, v=0) -->
+  <line x1="156" y1="350" x2="156" y2="112" stroke="var(--texto, #0E1116)" stroke-width="2.1"/>
+  <polygon points="156.0,106.0 160.0,113.5 152.0,113.5" fill="var(--texto, #0E1116)" stroke="none"/>
+  <line x1="180" y1="350" x2="180" y2="198" stroke="var(--texto, #0E1116)" stroke-width="2.1"/>
+  <polygon points="180.0,192.0 184.0,199.5 176.0,199.5" fill="var(--texto, #0E1116)" stroke="none"/>
+  <!-- Rótulo de Absorção na faixa livre entre S1(220) e S0(308), à esquerda de x=156 -->
+  <text x="147" y="262" text-anchor="end" font-size="12" font-weight="700" fill="var(--texto, #0E1116)">Absorção</text>
+  <text x="147" y="277" text-anchor="end" font-size="10.5" fill="var(--texto-secundario, #4A5260)" class="mono">10⁻¹⁵ s</text>
+
+  <!-- 2. RELAXAÇÃO VIBRACIONAL E CONVERSÃO INTERNA (setas senoidais) -->
+  <path d="M 206.0 106.0 L 205.7 106.7 L 205.1 107.4 L 204.4 108.1 L 204.2 108.8 L 204.7 109.5 L 206.0 110.2 L 207.3 110.9 L 208.3 111.6 L 208.6 112.3 L 208.3 113.0 L 207.3 113.7 L 206.0 114.4 L 204.7 115.1 L 203.7 115.8 L 203.4 116.5 L 203.7 117.2 L 204.7 117.9 L 206.0 118.6 L 207.3 119.3 L 208.3 120.0 L 208.6 120.7 L 208.3 121.4 L 207.3 122.1 L 206.0 122.8 L 204.7 123.5 L 204.2 124.2 L 204.4 124.9 L 205.1 125.6 L 205.7 126.3 L 206.0 127.0" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.6"/>
+  <polygon points="206.0,132.0 202.6,126.0 209.4,126.0" fill="var(--texto-secundario, #4A5260)" stroke="none"/>
+
+  <path d="M 256.0 132.0 L 255.8 133.0 L 255.3 134.0 L 254.7 134.9 L 254.5 135.9 L 254.9 136.9 L 256.0 137.9 L 257.5 138.8 L 258.6 139.8 L 259.0 140.8 L 258.6 141.8 L 257.5 142.7 L 256.0 143.7 L 254.5 144.7 L 253.4 145.7 L 253.0 146.6 L 253.4 147.6 L 254.5 148.6 L 256.0 149.6 L 257.5 150.5 L 258.6 151.5 L 259.0 152.5 L 258.6 153.5 L 257.5 154.5 L 256.0 155.4 L 254.5 156.4 L 253.4 157.4 L 253.0 158.4 L 253.4 159.3 L 254.5 160.3 L 256.0 161.3 L 257.5 162.3 L 258.6 163.2 L 259.0 164.2 L 258.6 165.2 L 257.5 166.2 L 256.0 167.1 L 254.9 168.1 L 254.5 169.1 L 254.7 170.1 L 255.3 171.0 L 255.8 172.0 L 256.0 173.0" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.7" stroke-dasharray="3 2"/>
+  <polygon points="256.0,178.0 252.5,171.8 259.5,171.8" fill="var(--texto-secundario, #4A5260)" stroke="none"/>
+  <text x="298" y="154" font-size="11.5" font-weight="600" fill="var(--texto-corpo, #2B313B)">Conversão interna (CI)</text>
+  <text x="298" y="168" font-size="10" fill="var(--texto-secundario, #4A5260)" class="mono">S₂ → S₁ · 10⁻¹⁴–10⁻¹¹ s</text>
+
+  <path d="M 286.0 178.0 L 285.8 178.9 L 285.3 179.8 L 284.8 180.6 L 284.6 181.5 L 285.0 182.4 L 286.0 183.3 L 287.4 184.2 L 288.4 185.0 L 288.8 185.9 L 288.4 186.8 L 287.4 187.7 L 286.0 188.6 L 284.6 189.5 L 283.6 190.3 L 283.2 191.2 L 283.6 192.1 L 284.6 193.0 L 286.0 193.9 L 287.4 194.7 L 288.4 195.6 L 288.8 196.5 L 288.4 197.4 L 287.4 198.3 L 286.0 199.1 L 284.6 200.0 L 283.6 200.9 L 283.2 201.8 L 283.6 202.7 L 284.6 203.5 L 286.0 204.4 L 287.4 205.3 L 288.4 206.2 L 288.8 207.1 L 288.4 208.0 L 287.4 208.8 L 286.0 209.7 L 285.0 210.6 L 284.6 211.5 L 284.8 212.4 L 285.3 213.2 L 285.8 214.1 L 286.0 215.0" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.6"/>
+  <polygon points="286.0,220.0 282.6,214.0 289.4,214.0" fill="var(--texto-secundario, #4A5260)" stroke="none"/>
+  <text x="342" y="196" font-size="11" font-weight="600" fill="var(--texto-secundario, #4A5260)">Relax. vibracional</text>
+  <text x="342" y="210" font-size="10" fill="var(--texto-secundario, #4A5260)" class="mono">10⁻¹²–10⁻¹⁰ s</text>
+
+  <!-- 3. FLUORESCÊNCIA (setas retas verticais S1,v=0 -> S0 em token destaque) -->
+  <line x1="316" y1="220" x2="316" y2="344" stroke="var(--destaque, #1F5FD1)" stroke-width="2.4"/>
+  <polygon points="316.0,350.0 311.8,342.5 320.2,342.5" fill="var(--destaque, #1F5FD1)" stroke="none"/>
+  <line x1="340" y1="220" x2="340" y2="330" stroke="var(--destaque, #1F5FD1)" stroke-width="2.4"/>
+  <polygon points="340.0,336.0 335.8,328.5 344.2,328.5" fill="var(--destaque, #1F5FD1)" stroke="none"/>
+  <!-- Rótulo de Fluorescência na faixa livre y=252..294, x=352..490 -->
+  <text x="352" y="260" font-size="12.5" font-weight="700" fill="var(--destaque, #1F5FD1)">Fluorescência</text>
+  <text x="352" y="276" font-size="10.5" font-weight="600" fill="var(--texto-corpo, #2B313B)" class="mono">S₁ → S₀ + hν_F</text>
+  <text x="352" y="291" font-size="10.5" fill="var(--texto-secundario, #4A5260)" class="mono">10⁻⁹–10⁻⁷ s</text>
+
+  <!-- 4. CRUZAMENTO INTERSISTEMAS (CIS: S1,v=0 -> T1,v=2) -->
+  <path d="M 430.0 220.0 L 431.2 220.3 L 432.4 220.9 L 433.5 221.5 L 434.7 221.8 L 436.0 221.7 L 437.3 221.0 L 438.7 220.0 L 440.1 219.0 L 441.4 218.5 L 442.6 219.1 L 443.6 220.3 L 444.7 222.0 L 445.7 223.7 L 446.8 224.9 L 447.9 225.5 L 449.2 225.2 L 450.6 224.3 L 452.0 223.0 L 453.4 221.7 L 454.8 220.8 L 456.1 220.5 L 457.2 221.1 L 458.3 222.3 L 459.3 224.0 L 460.4 225.7 L 461.4 226.9 L 462.6 227.5 L 463.9 227.2 L 465.2 226.3 L 466.7 225.0 L 468.1 223.7 L 469.5 222.8 L 470.7 222.5 L 471.9 223.1 L 473.0 224.3 L 474.0 226.0 L 475.0 227.7 L 476.1 228.9 L 477.3 229.5 L 478.5 229.2 L 479.9 228.3 L 481.3 227.0 L 482.8 225.7 L 484.1 224.8 L 485.4 224.5 L 486.5 225.4 L 487.6 226.7 L 488.7 228.0 L 489.8 229.0 L 491.0 229.5 L 492.2 229.5 L 493.5 229.2 L 494.8 229.0 L 496.0 229.0" fill="none" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.8" stroke-dasharray="3.5 2"/>
+  <polygon points="503.0,230.0 495.7,232.7 496.9,225.2" fill="var(--coordenacao, #A82A5A)" stroke="none"/>
+  <!-- Rótulo CIS posicionado ACIMA da seta (y=184..200, onde S1 subníveis terminaram em x=332 e T1 começa em y=216) -->
+  <text x="488" y="185" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--coordenacao, #A82A5A)">Cruzamento intersistemas (CIS)</text>
+  <text x="488" y="200" text-anchor="middle" font-size="10" fill="var(--texto-secundario, #4A5260)" class="mono">S₁ → T₁ (inversão de spin)</text>
+
+  <!-- Relaxação vibracional em T1 -->
+  <path d="M 528.0 230.0 L 527.7 230.8 L 527.1 231.5 L 526.4 232.3 L 526.2 233.1 L 526.7 233.8 L 528.0 234.6 L 529.3 235.4 L 530.3 236.1 L 530.6 236.9 L 530.3 237.7 L 529.3 238.4 L 528.0 239.2 L 526.7 240.0 L 525.7 240.7 L 525.4 241.5 L 525.7 242.3 L 526.7 243.0 L 528.0 243.8 L 529.3 244.6 L 530.3 245.3 L 530.6 246.1 L 530.3 246.9 L 529.3 247.6 L 528.0 248.4 L 526.7 249.2 L 526.2 249.9 L 526.4 250.7 L 527.1 251.5 L 527.7 252.2 L 528.0 253.0" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.6"/>
+  <polygon points="528.0,258.0 524.6,252.0 531.4,252.0" fill="var(--texto-secundario, #4A5260)" stroke="none"/>
+
+  <!-- 5. FOSFORESCÊNCIA (setas retas verticais T1,v=0 -> S0 em token coordenacao) -->
+  <line x1="566" y1="258" x2="566" y2="344" stroke="var(--coordenacao, #A82A5A)" stroke-width="2.4"/>
+  <polygon points="566.0,350.0 561.8,342.5 570.2,342.5" fill="var(--coordenacao, #A82A5A)" stroke="none"/>
+  <line x1="590" y1="258" x2="590" y2="330" stroke="var(--coordenacao, #A82A5A)" stroke-width="2.4"/>
+  <polygon points="590.0,336.0 585.8,328.5 594.2,328.5" fill="var(--coordenacao, #A82A5A)" stroke="none"/>
+  <!-- Rótulo de Fosforescência à direita de x=626 (x=634..728, faixa livre y=286..322) -->
+  <text x="634" y="292" font-size="12" font-weight="700" fill="var(--coordenacao, #A82A5A)">Fosforescência</text>
+  <text x="634" y="307" font-size="10.5" font-weight="600" fill="var(--texto-corpo, #2B313B)" class="mono">T₁ → S₀ + hν_P</text>
+  <text x="634" y="322" font-size="10.5" fill="var(--texto-secundario, #4A5260)" class="mono">10⁻⁴–10 s</text>
+
+  <!-- Legenda inferior limpa dentro do palco (y=384) -->
+  <text x="104" y="384" font-size="11" fill="var(--texto-secundario, #4A5260)">Setas contínuas: transições radiativas (fótons) · Setas senoidais/tracejadas: desativação não-radiativa · Regra de Kasha: emissão parte de v = 0</text>
+</svg>

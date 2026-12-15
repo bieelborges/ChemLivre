@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Teorema de Jahn-Teller no íon hexaaquacobre(II) d9: à esquerda o octaedro alongado tetragonalmente no eixo z com quatro ligações equatoriais curtas de cerca de 196 picômetros e duas ligações axiais longas de cerca de 238 picômetros; à direita o subdesdobramento energético de t2g6 eg3 mostrando dois elétrons estabilizados em dz2 frente a um elétron em dx2-y2">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11.5px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+    /* Atom palette (CPK adapted to Chem Livre brand tokens) */
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.8; }
+    .cl-atom-c-back { fill: var(--fundo, #F6F7F9); stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.7; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.9; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.9; }
+    .cl-atom-hal { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.9; }
+    .cl-atom-br { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 2.0; }
+    .cl-atom-m { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 2.0; }
+    .cl-atom-s { fill: var(--solidos-suave, #FDF3D0); stroke: var(--solidos, #7A5C00); stroke-width: 1.9; }
+
+    /* Bonds, edges, guides */
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+    .cl-bond-back { stroke: var(--borda, #E3E6EB); stroke-width: 1.25; stroke-linecap: round; fill: none; }
+    .cl-wedge { fill: var(--texto, #0E1116); stroke: none; }
+    .cl-dash-tick { stroke: var(--texto, #0E1116); stroke-width: 1.8; stroke-linecap: round; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-guide-faint { stroke: var(--borda, #E3E6EB); stroke-width: 1.15; stroke-dasharray: 3 3; fill: none; }
+    .cl-cota { stroke: var(--destaque, #1F5FD1); stroke-width: 1.35; fill: none; stroke-linecap: round; }
+    .cl-cota-sec { stroke: var(--coordenacao, #A82A5A); stroke-width: 1.35; fill: none; stroke-linecap: round; }
+    .cl-axis { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; fill: none; stroke-linecap: round; }
+
+    /* Orbitals and lobes */
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.88; stroke: var(--destaque, #1F5FD1); stroke-width: 1.75; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.88; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.75; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.78; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-lp-dot { fill: var(--solidos, #7A5C00); }
+
+    /* Pills and callouts */
+    .cl-pill-blue { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1; }
+    .cl-pill-coord { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1; }
+    .cl-pill-acid { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1; }
+    .cl-pill-redox { fill: var(--redox-suave, #F1EAF8); stroke: var(--redox, #6B2FA3); stroke-width: 1; }
+    .cl-pill-sol { fill: var(--solidos-suave, #FDF3D0); stroke: var(--solidos, #7A5C00); stroke-width: 1; }
+    .cl-pill-elem { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1; }
+
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116;
+        --superficie: #171B22;
+        --borda: #2A303A;
+        --texto: #F2F4F7;
+        --texto-corpo: #D5DAE2;
+        --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5;
+        --destaque-contraste: #0E1116;
+        --destaque-suave: #16263F;
+        --destaque-texto: #8FB8F2;
+        --redox: #C7A6EE;
+        --redox-suave: #2A1F3A;
+        --coordenacao: #F29BBE;
+        --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C;
+        --solidos-suave: #352B0E;
+        --acidos: #6FD3A3;
+        --acidos-suave: #13301F;
+        --elementos: #F5A26E;
+        --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116;
+      --superficie: #171B22;
+      --borda: #2A303A;
+      --texto: #F2F4F7;
+      --texto-corpo: #D5DAE2;
+      --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5;
+      --destaque-contraste: #0E1116;
+      --destaque-suave: #16263F;
+      --destaque-texto: #8FB8F2;
+      --redox: #C7A6EE;
+      --redox-suave: #2A1F3A;
+      --coordenacao: #F29BBE;
+      --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C;
+      --solidos-suave: #352B0E;
+      --acidos: #6FD3A3;
+      --acidos-suave: #13301F;
+      --elementos: #F5A26E;
+      --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="418" rx="18" class="cl-bg"/>
+  <text x="26" y="33" class="cl-tag">Módulo 10 · Distorção de Jahn–Teller</text>
+  <text x="26" y="56" class="cl-title">Teorema de Jahn–Teller em [Cu(H₂O)₆]²⁺ (d⁹)</text>
+  <rect x="24" y="72" width="318" height="326" rx="14" class="cl-panel"/>
+  <text x="40" y="96" class="cl-h3">Octaedro alongado [Cu(H₂O)₆]²⁺</text>
+  <text x="40" y="113" class="cl-sub">Distorção tetragonal no eixo z (O_h → D₄h)</text>
+  <rect x="358" y="72" width="378" height="326" rx="14" class="cl-panel"/>
+  <text x="374" y="96" class="cl-h3">Subdesdobramento energético (t₂g⁶ e_g³)</text>
+  <text x="374" y="113" class="cl-sub">Estabilização líquida de (d_z²)² frente a (d_x²−y²)¹</text>
+  <polygon points="196.5,234.5 171.7,208.6 99.5,217.5 124.3,243.4" fill="var(--destaque-suave, #E8F0FC)" fill-opacity="0.28" stroke="var(--borda, #E3E6EB)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <g><line x1="128.1" y1="223.9" x2="128.5" y2="221.2" class="cl-dash-tick"/><line x1="123.3" y1="224.3" x2="124.2" y2="219.3" class="cl-dash-tick"/><line x1="118.6" y1="224.6" x2="119.9" y2="217.4" class="cl-dash-tick"/><line x1="113.9" y1="224.9" x2="115.6" y2="215.5" class="cl-dash-tick"/></g>
+  <circle cx="99.5" cy="217.5" r="13.5" class="cl-atom-o"/><text x="99.5" y="220.9" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--texto, #0E1116)">OH₂</text>
+  
+  <circle cx="124.3" cy="243.4" r="13.5" class="cl-atom-o"/><text x="124.3" y="246.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--texto, #0E1116)">OH₂</text>
+  <line x1="148.0" y1="208.0" x2="148.0" y2="152.0" class="cl-cota-sec" style="stroke-width:2.3"/>
+  <line x1="148.0" y1="244.0" x2="148.0" y2="300.0" class="cl-cota-sec" style="stroke-width:2.3"/>
+  <circle cx="148.0" cy="226.0" r="18.0" class="cl-atom-n"/><text x="148.0" y="230.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--texto, #0E1116)">Cu²⁺</text>
+  <circle cx="148.0" cy="138.0" r="14.0" class="cl-atom-o"/><text x="148.0" y="141.5" text-anchor="middle" font-size="10.0" font-weight="600" fill="var(--texto, #0E1116)">OH₂</text>
+  <circle cx="148.0" cy="314.0" r="14.0" class="cl-atom-o"/><text x="148.0" y="317.5" text-anchor="middle" font-size="10.0" font-weight="600" fill="var(--texto, #0E1116)">OH₂</text>
+  <polygon points="165.5,230.5 166.0,227.7 184.1,227.0 182.3,237.3" class="cl-wedge"/>
+  <circle cx="196.5" cy="234.5" r="13.5" class="cl-atom-o"/><text x="196.5" y="237.9" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--texto, #0E1116)">OH₂</text>
+  
+  <circle cx="171.7" cy="208.6" r="13.5" class="cl-atom-o"/><text x="171.7" y="212.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--texto, #0E1116)">OH₂</text>
+  <line x1="164.0" y1="138.0" x2="232.0" y2="138.0" class="cl-guide-faint"/>
+  <line x1="168.0" y1="226.0" x2="232.0" y2="226.0" class="cl-guide-faint"/>
+  <line x1="235.0" y1="138.0" x2="229.0" y2="138.0" class="cl-cota-sec"/><line x1="235.0" y1="226.0" x2="229.0" y2="226.0" class="cl-cota-sec"/><line x1="232.0" y1="142.5" x2="232.0" y2="221.5" class="cl-cota-sec"/><polygon points="232.0,138.0 229.2,143.5 234.8,143.5" fill="var(--coordenacao, #A82A5A)"/><polygon points="232.0,226.0 229.2,220.5 234.8,220.5" fill="var(--coordenacao, #A82A5A)"/>
+  <text x="239.0" y="176" class="cl-body cl-mono" font-weight="600" fill="var(--coordenacao, #A82A5A)">~238 pm</text>
+  <text x="239.0" y="191" class="cl-small">2 axiais (z)</text>
+  <text x="239" y="274" class="cl-body cl-mono" font-weight="600" fill="var(--destaque, #1F5FD1)">~196 pm</text>
+  <text x="239" y="289" class="cl-small">4 equatoriais</text>
+  <line x1="236.0" y1="272.0" x2="214.4" y2="245.9" class="cl-cota"/><polygon points="211.5,242.5 217.2,244.9 212.9,248.5" fill="var(--destaque, #1F5FD1)"/>
+  <rect x="36" y="340" width="294" height="46" rx="9" class="cl-card"/>
+  <text x="183" y="359" text-anchor="middle" class="cl-body" font-weight="600">4 ligações curtas (xy) + 2 longas (z)</text>
+  <text x="183" y="376" text-anchor="middle" class="cl-small">Menor repulsão ligante–eletrodo ao longo do eixo z</text>
+  <text x="418" y="136" text-anchor="middle" class="cl-small" font-weight="600">O_h regular</text>
+  <line x1="388" y1="176.0" x2="415" y2="176.0" stroke="var(--texto, #0E1116)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="421" y1="176.0" x2="448" y2="176.0" stroke="var(--texto, #0E1116)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 398.9 183.5 L 398.9 168.5 L 395.5 172.9" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 404.1 168.5 L 404.1 183.5 L 407.5 179.1" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 434.5 183.5 L 434.5 168.5 L 431.1 172.9" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="418" y="197.0" text-anchor="middle" class="cl-body cl-mono" font-weight="600">e_g³</text>
+  <line x1="386" y1="290.0" x2="404" y2="290.0" stroke="var(--texto, #0E1116)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 392.4 297.0 L 392.4 283.0 L 389.0 287.4" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 397.6 283.0 L 397.6 297.0 L 401.0 292.6" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="408" y1="290.0" x2="426" y2="290.0" stroke="var(--texto, #0E1116)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 414.4 297.0 L 414.4 283.0 L 411.0 287.4" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 419.6 283.0 L 419.6 297.0 L 423.0 292.6" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="430" y1="290.0" x2="448" y2="290.0" stroke="var(--texto, #0E1116)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 436.4 297.0 L 436.4 283.0 L 433.0 287.4" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 441.6 283.0 L 441.6 297.0 L 445.0 292.6" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="418" y="311.0" text-anchor="middle" class="cl-body cl-mono" font-weight="600">t₂g⁶</text>
+  <text x="550" y="128" text-anchor="middle" class="cl-small" font-weight="600">D₄h alongado</text>
+  <line x1="454" y1="176.0" x2="518" y2="144.0" class="cl-guide"/>
+  <line x1="454" y1="176.0" x2="518" y2="208.0" class="cl-guide"/>
+  <line x1="454" y1="290.0" x2="518" y2="270.0" class="cl-guide"/>
+  <line x1="454" y1="290.0" x2="518" y2="300.0" class="cl-guide"/>
+  <line x1="524" y1="144.0" x2="574" y2="144.0" stroke="var(--coordenacao, #A82A5A)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 549.0 151.5 L 549.0 136.5 L 545.6 140.9" fill="none" stroke="var(--coordenacao, #A82A5A)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="586" y="148.0" class="cl-body cl-mono" font-weight="600" fill="var(--coordenacao, #A82A5A)">(d_x²−y²)¹  +½δ₁</text>
+  <line x1="524" y1="208.0" x2="574" y2="208.0" stroke="var(--destaque, #1F5FD1)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M 546.4 215.5 L 546.4 200.5 L 543.0 204.9" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 551.6 200.5 L 551.6 215.5 L 555.0 211.1" fill="none" stroke="var(--destaque, #1F5FD1)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="586" y="212.0" class="cl-body cl-mono" font-weight="600" fill="var(--destaque, #1F5FD1)">(d_z²)²    −½δ₁</text>
+  <line x1="580.0" y1="150.8" x2="580.0" y2="201.2" class="cl-cota"/><polygon points="580.0,147.0 577.6,151.8 582.4,151.8" fill="var(--destaque, #1F5FD1)"/><polygon points="580.0,205.0 577.6,200.2 582.4,200.2" fill="var(--destaque, #1F5FD1)"/>
+  <line x1="524" y1="270.0" x2="574" y2="270.0" stroke="var(--texto-corpo, #2B313B)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 546.4 277.0 L 546.4 263.0 L 543.0 267.4" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 551.6 263.0 L 551.6 277.0 L 555.0 272.6" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="586" y="274.0" class="cl-small cl-mono">(d_xy)²     +⅔δ₂</text>
+  <line x1="524" y1="300.0" x2="546" y2="300.0" stroke="var(--texto-corpo, #2B313B)" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="552" y1="300.0" x2="574" y2="300.0" stroke="var(--texto-corpo, #2B313B)" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M 532.4 307.0 L 532.4 293.0 L 529.0 297.4" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 537.6 293.0 L 537.6 307.0 L 541.0 302.6" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 560.4 307.0 L 560.4 293.0 L 557.0 297.4" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/><path d="M 565.6 293.0 L 565.6 307.0 L 569.0 302.6" fill="none" stroke="var(--texto-secundario, #4A5260)" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="586" y="304.0" class="cl-small cl-mono">(d_xz,d_yz)⁴ −⅓δ₂</text>
+  <rect x="372" y="340" width="350" height="46" rx="9" class="cl-pill-blue"/>
+  <text x="547" y="359" text-anchor="middle" class="cl-body cl-mono" font-weight="600" fill="var(--destaque, #1F5FD1)">ΔE_JT = 2(−½δ₁) + 1(+½δ₁) = −½δ₁ &lt; 0</text>
+  <text x="547" y="376" text-anchor="middle" class="cl-small">t₂g⁶ preenchido soma zero · ganho energético vem de e_g³</text>
+</svg>

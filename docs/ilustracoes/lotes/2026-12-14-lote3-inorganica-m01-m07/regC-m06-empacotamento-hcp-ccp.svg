@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" role="img" aria-label="Empacotamento compacto de esferas rígidas com 74 por cento de ocupação: à esquerda vista superior da camada A mostrando dois conjuntos de vazios triangulares B e C; à direita empilhamento lateral comparando sequência ABAB hexagonal compacta e ABCABC cúbica de face centrada">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="778" height="418" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag" style="fill:var(--solidos,#7A5C00)">Módulo 6 · Sólidos Iônicos e Metálicos</text>
+  <text x="26" y="54" class="cl-title">Empacotamento compacto (74%): HCP (ABAB) vs CCP / CFC (ABCABC)</text>
+
+  <!-- Esquerda: Vista superior camada A -->
+  <rect x="26" y="74" width="330" height="320" rx="14" class="cl-panel"/>
+  <text x="44" y="100" class="cl-h3">Vista superior da camada A</text>
+  <text x="44" y="118" class="cl-sub">Dois conjuntos alternados de vazios (B e C)</text>
+  <rect x="42" y="132" width="298" height="244" rx="10" class="cl-card"/>
+  <circle cx="122.0" cy="186.0" r="21.0" class="cl-pos"/><circle cx="166.0" cy="186.0" r="21.0" class="cl-pos"/><circle cx="210.0" cy="186.0" r="21.0" class="cl-pos"/><circle cx="144.0" cy="224.1" r="21.0" class="cl-pos"/><circle cx="188.0" cy="224.1" r="21.0" class="cl-pos"/><circle cx="232.0" cy="224.1" r="21.0" class="cl-pos"/><circle cx="122.0" cy="262.2" r="21.0" class="cl-pos"/><circle cx="166.0" cy="262.2" r="21.0" class="cl-pos"/><circle cx="210.0" cy="262.2" r="21.0" class="cl-pos"/>
+  <text x="144" y="216" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">B</text>
+  <text x="166" y="206" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--acidos,#17704A);font-weight:700">C</text>
+  <text x="188" y="216" text-anchor="middle" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">B</text>
+  <text x="191" y="356" text-anchor="middle" class="cl-small">Cada esfera tem 12 vizinhos (6 no plano + 3 acima + 3 abaixo)</text>
+
+  <!-- Direita: ABAB vs ABCABC -->
+  <rect x="374" y="74" width="380" height="320" rx="14" class="cl-panel"/>
+  <text x="392" y="100" class="cl-h3">Sequências de empilhamento lateral</text>
+  <text x="392" y="118" class="cl-sub">Sítios tetraédricos (T_d) e octaédricos (O_h)</text>
+
+  <rect x="390" y="132" width="166" height="244" rx="10" class="cl-card"/>
+  <text x="473" y="156" text-anchor="middle" class="cl-h3 cl-mono">HCP · ABAB</text>
+  <circle cx="435" cy="316" r="13" class="cl-pos"/><circle cx="463" cy="316" r="13" class="cl-pos"/><circle cx="491" cy="316" r="13" class="cl-pos"/>
+  <circle cx="449" cy="274" r="13" class="cl-neg"/><circle cx="477" cy="274" r="13" class="cl-neg"/><circle cx="505" cy="274" r="13" class="cl-neg"/>
+  <circle cx="435" cy="232" r="13" class="cl-pos"/><circle cx="463" cy="232" r="13" class="cl-pos"/><circle cx="491" cy="232" r="13" class="cl-pos"/>
+  <circle cx="449" cy="190" r="13" class="cl-neg"/><circle cx="477" cy="190" r="13" class="cl-neg"/><circle cx="505" cy="190" r="13" class="cl-neg"/>
+  <text x="410" y="320" class="cl-small cl-mono">A</text>
+  <text x="410" y="278" class="cl-small cl-mono">B</text>
+  <text x="410" y="236" class="cl-small cl-mono">A</text>
+  <text x="410" y="194" class="cl-small cl-mono">B</text>
+  <text x="473" y="358" text-anchor="middle" class="cl-small">Hexagonal compacto</text>
+
+  <rect x="570" y="132" width="168" height="244" rx="10" class="cl-card"/>
+  <text x="654" y="156" text-anchor="middle" class="cl-h3 cl-mono">CCP · ABCABC</text>
+  <circle cx="616" cy="316" r="13" class="cl-pos"/><circle cx="644" cy="316" r="13" class="cl-pos"/><circle cx="672" cy="316" r="13" class="cl-pos"/>
+  <circle cx="630" cy="274" r="13" class="cl-neg"/><circle cx="658" cy="274" r="13" class="cl-neg"/><circle cx="686" cy="274" r="13" class="cl-neg"/>
+  <circle cx="644" cy="232" r="13" class="cl-atom-f"/><circle cx="672" cy="232" r="13" class="cl-atom-f"/><circle cx="700" cy="232" r="13" class="cl-atom-f"/>
+  <circle cx="616" cy="190" r="13" class="cl-pos"/><circle cx="644" cy="190" r="13" class="cl-pos"/><circle cx="672" cy="190" r="13" class="cl-pos"/>
+  <text x="590" y="320" class="cl-small cl-mono">A</text>
+  <text x="590" y="278" class="cl-small cl-mono">B</text>
+  <text x="590" y="236" class="cl-small cl-mono">C</text>
+  <text x="590" y="194" class="cl-small cl-mono">A</text>
+  <text x="654" y="358" text-anchor="middle" class="cl-small">Cúbico (CFC)</text>
+</svg>

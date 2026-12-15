@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Béquer de vidro borossilicato de 250 mililitros em vista frontal contendo 150 mililitros de solução aquosa azul de sulfato de cobre(II) 0,10 mol por litro, com menisco côncavo, bico vertedor e graduações de 50 a 200 mililitros">
+  <style>
+    svg { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .bancada { stroke: var(--borda, #E3E6EB); stroke-width: 1.5; stroke-linecap: round; }
+    .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.22; }
+    .liquido { fill: var(--destaque, #1F5FD1); fill-opacity: 0.80; }
+    .menisco { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.72; stroke: var(--destaque, #1F5FD1); stroke-width: 1.4; }
+    .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.42; }
+    .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .borda-topo { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2; }
+    .grad { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-linecap: round; }
+    .grad-txt { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .etiqueta { fill: var(--superficie, #FFFFFF); fill-opacity: 0.92; stroke: var(--borda, #E3E6EB); stroke-width: 1.2; }
+    .etq-formula { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; }
+    .etq-conc { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Vidraria e Soluções</text>
+  <text x="26" y="54" class="titulo">Béquer forma baixa (Griffin) · 250 mL</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <!-- Linha de apoio da bancada -->
+  <line x1="90" y1="352" x2="430" y2="352" class="bancada"/>
+
+  <!-- Corpo translúcido do vidro -->
+  <path d="M 152 126 L 166 136 L 166 334 Q 166 350 182 350 L 338 350 Q 354 350 354 334 L 354 132 Q 354 126 346 126 Z" class="vidro-fundo"/>
+
+  <!-- Solução de CuSO4(aq) até a marca de 150 mL (y = 212) -->
+  <path d="M 168 212 L 168 333 Q 168 348 183 348 L 337 348 Q 352 348 352 333 L 352 212 Z" class="liquido"/>
+  <ellipse cx="260" cy="212" rx="91" ry="8.5" class="menisco"/>
+
+  <!-- Único reflexo vertical plano (sem degradê) -->
+  <rect x="180" y="142" width="12" height="192" rx="6" class="reflexo"/>
+
+  <!-- Etiqueta limpa de bancada -->
+  <rect x="200" y="256" width="104" height="48" rx="6" class="etiqueta"/>
+  <text x="252" y="276" text-anchor="middle" class="etq-formula mono">CuSO₄(aq)</text>
+  <text x="252" y="294" text-anchor="middle" class="etq-conc mono">0,10 mol·L⁻¹</text>
+
+  <!-- Graduações à direita (50, 100, 150, 200 mL) -->
+  <line x1="316" y1="304" x2="338" y2="304" class="grad"/>
+  <line x1="324" y1="281" x2="338" y2="281" class="grad"/>
+  <line x1="316" y1="258" x2="338" y2="258" class="grad"/>
+  <line x1="324" y1="235" x2="338" y2="235" class="grad"/>
+  <line x1="316" y1="212" x2="338" y2="212" class="grad"/>
+  <line x1="324" y1="189" x2="338" y2="189" class="grad"/>
+  <line x1="316" y1="166" x2="338" y2="166" class="grad"/>
+
+  <text x="366" y="308" class="grad-txt mono">50 mL</text>
+  <text x="366" y="262" class="grad-txt mono">100</text>
+  <text x="366" y="216" class="grad-txt mono">150</text>
+  <text x="366" y="170" class="grad-txt mono">200</text>
+
+  <!-- Contorno principal de 2,5 px com bico vertedor à esquerda -->
+  <path d="M 150 125 L 166 137 L 166 334 Q 166 350 182 350 L 338 350 Q 354 350 354 334 L 354 131 Q 354 125 347 125 L 150 125" class="contorno"/>
+  <path d="M 166 135 Q 260 144 354 131" class="borda-topo"/>
+
+  <text x="54" y="378" class="sub mono">BORO 3.3 · ±5% · [Cu(H₂O)₆]²⁺ (d⁹)</text>
+</svg>

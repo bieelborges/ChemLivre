@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Elementos de simetria comparados entre água (grupo pontual C2v com eixo C2 e dois planos verticais ortogonais) e amônia (grupo pontual C3v com eixo C3 e três planos verticais a 120 graus)">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="398" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag">Módulo 3 · Simetria Molecular</text>
+  <text x="26" y="54" class="cl-title">Eixos principais e planos verticais em H₂O (C₂v) e NH₃ (C₃v)</text>
+
+  <!-- H2O C2v -->
+  <rect x="26" y="72" width="344" height="302" rx="14" class="cl-panel"/>
+  <text x="44" y="98" class="cl-h3 cl-mono">H₂O · Grupo C₂v</text>
+  <text x="44" y="116" class="cl-sub">Elementos: E, C₂, σ_v(xz), σ_v'(yz)</text>
+
+  <rect x="42" y="130" width="312" height="226" rx="10" class="cl-card"/>
+  <!-- Plano sigma_v' -->
+  <polygon points="150,152 246,168 246,322 150,306" fill="var(--destaque-suave,#E8F0FC)" fill-opacity="0.45" stroke="var(--destaque,#1F5FD1)" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <!-- Eixo C2 -->
+  <line x1="198" y1="146" x2="198" y2="204" stroke="var(--coordenacao,#A82A5A)" stroke-width="1.9" stroke-dasharray="6 3"/><line x1="198" y1="240" x2="198" y2="332" stroke="var(--coordenacao,#A82A5A)" stroke-width="1.9" stroke-dasharray="6 3"/>
+  <text x="210" y="156" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">C₂</text>
+  <!-- Molecula -->
+  <line x1="185" y1="233" x2="142" y2="269" class="cl-bond"/>
+  <line x1="211" y1="233" x2="254" y2="269" class="cl-bond"/>
+  <circle cx="198" cy="222" r="16" class="cl-atom-o"/>
+  <text x="198" y="227" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">O</text>
+  <circle cx="132" cy="278" r="11" class="cl-atom-h"/><text x="132" y="282" text-anchor="middle" class="cl-small cl-mono">H₁</text>
+  <circle cx="264" cy="278" r="11" class="cl-atom-h"/><text x="264" y="282" text-anchor="middle" class="cl-small cl-mono">H₂</text>
+  <text x="292" y="178" class="cl-small cl-mono" style="fill:var(--destaque,#1F5FD1)">σ_v (plano)</text>
+  <text x="198" y="346" text-anchor="middle" class="cl-small">Ordem h = 4</text>
+
+  <!-- NH3 C3v -->
+  <rect x="390" y="72" width="344" height="302" rx="14" class="cl-panel"/>
+  <text x="408" y="98" class="cl-h3 cl-mono">NH₃ · Grupo C₃v</text>
+  <text x="408" y="116" class="cl-sub">Elementos: E, 2 C₃, 3 σ_v (a 120°)</text>
+
+  <rect x="406" y="130" width="312" height="226" rx="10" class="cl-card"/>
+  <!-- 3 planos verticais em perspectiva (linhas de corte na base) -->
+  <line x1="562" y1="146" x2="562" y2="196" stroke="var(--coordenacao,#A82A5A)" stroke-width="1.9" stroke-dasharray="6 3"/><line x1="562" y1="232" x2="562" y2="330" stroke="var(--coordenacao,#A82A5A)" stroke-width="1.9" stroke-dasharray="6 3"/>
+  <text x="574" y="156" class="cl-small cl-mono" style="fill:var(--coordenacao,#A82A5A);font-weight:700">C₃</text>
+  <ellipse cx="562" cy="276" rx="76" ry="22" fill="none" stroke="var(--destaque,#1F5FD1)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Ligacoes N-H -->
+  <line x1="549" y1="225" x2="501" y2="269" class="cl-bond"/>
+  <line x1="575" y1="225" x2="623" y2="269" class="cl-bond"/>
+  <line x1="568" y1="230" x2="578" y2="244" class="cl-guide"/>
+  <circle cx="562" cy="214" r="16" class="cl-atom-n"/>
+  <text x="562" y="219" text-anchor="middle" class="cl-small cl-mono" style="font-weight:700">N</text>
+  <circle cx="492" cy="278" r="11" class="cl-atom-h"/><text x="492" y="282" text-anchor="middle" class="cl-small cl-mono">H₁</text>
+  <circle cx="632" cy="278" r="11" class="cl-atom-h"/><text x="632" y="282" text-anchor="middle" class="cl-small cl-mono">H₂</text>
+  <circle cx="582" cy="254" r="10" class="cl-atom-h"/><text x="582" y="258" text-anchor="middle" class="cl-small cl-mono">H₃</text>
+  <text x="668" y="220" class="cl-small cl-mono" style="fill:var(--destaque,#1F5FD1)">3 σ_v</text>
+  <text x="562" y="346" text-anchor="middle" class="cl-small">Ordem h = 6 (sem σ_h nem i)</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Bureta graduada Classe A de 50,00 mililitros com zero no topo, torneira lateral de PTFE, ponta capilar com gota pendente e quadro ampliado mostrando leitura precisa do menisco em 12,40 mililitros">
+  <style>
+    svg { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.24; }
+    .liquido { fill: var(--destaque, #1F5FD1); fill-opacity: 0.76; }
+    .menisco { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.5; }
+    .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.45; }
+    .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .torneira-corpo { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 2.2; stroke-linejoin: round; }
+    .torneira-manipulo { fill: var(--destaque, #1F5FD1); stroke: var(--texto, #0E1116); stroke-width: 1.8; }
+    .grad { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-linecap: round; }
+    .grad-txt { fill: var(--texto-secundario, #4A5260); font-size: 10px; font-weight: 500; }
+    .zoom-box { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1.3; }
+    .guia { stroke: var(--destaque, #1F5FD1); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .leitura-destaque { fill: var(--destaque, #1F5FD1); font-size: 13px; font-weight: 700; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Volumetria de Precisão</text>
+  <text x="26" y="54" class="titulo">Bureta Classe A com torneira PTFE · 50,00 ± 0,05 mL</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <!-- Tubo cilíndrico estreito x=174..198, y=88..292, afunila até ponta capilar y=346 -->
+  <path d="M 172 88 L 200 88 L 198 93 L 198 292 L 190 306 L 190 334 L 187 346 L 185 346 L 182 334 L 182 306 L 174 292 L 174 93 Z" class="vidro-fundo"/>
+
+  <!-- Coluna de titulante a partir de 12,40 mL (escala: 0 mL em y=104, 50 mL em y=279 => 3,5 px/mL; 12,40 mL => y=147,4) -->
+  <path d="M 175.2 147.4 L 196.8 147.4 L 196.8 291.5 L 189 306 L 189 334 L 186.8 345 L 185.2 345 L 183 334 L 183 306 L 175.2 291.5 Z" class="liquido"/>
+  <path d="M 175.2 144.5 Q 186 150.3 196.8 144.5 L 196.8 148 L 175.2 148 Z" class="menisco"/>
+
+  <!-- Gota pendente na ponta capilar -->
+  <path d="M 186 349 C 190 355 191 360 186 363 C 181 360 182 355 186 349 Z" class="liquido" style="stroke:var(--destaque,#1F5FD1);stroke-width:1.2"/>
+
+  <!-- Reflexo vertical plano -->
+  <rect x="178" y="96" width="3.5" height="190" rx="1.7" class="reflexo"/>
+
+  <!-- Escala 0 a 50 mL (zero no topo!) -->
+  <line x1="188" y1="104.0" x2="197" y2="104.0" class="grad"/>
+  <line x1="188" y1="139.0" x2="197" y2="139.0" class="grad"/>
+  <line x1="188" y1="174.0" x2="197" y2="174.0" class="grad"/>
+  <line x1="188" y1="209.0" x2="197" y2="209.0" class="grad"/>
+  <line x1="188" y1="244.0" x2="197" y2="244.0" class="grad"/>
+  <line x1="188" y1="279.0" x2="197" y2="279.0" class="grad"/>
+
+  <text x="164" y="107" text-anchor="end" class="grad-txt mono">0</text>
+  <text x="164" y="142" text-anchor="end" class="grad-txt mono">10</text>
+  <text x="164" y="177" text-anchor="end" class="grad-txt mono">20</text>
+  <text x="164" y="212" text-anchor="end" class="grad-txt mono">30</text>
+  <text x="164" y="247" text-anchor="end" class="grad-txt mono">40</text>
+  <text x="164" y="282" text-anchor="end" class="grad-txt mono">50</text>
+
+  <!-- Contorno de vidro da bureta -->
+  <path d="M 172 88 L 200 88 L 198 93 L 198 292 L 190 306 L 190 334 L 187 346 L 185 346 L 182 334 L 182 306 L 174 292 L 174 93 Z" class="contorno"/>
+
+  <!-- Torneira transversal de PTFE em y = 312 -->
+  <rect x="169" y="306" width="34" height="13" rx="3" class="torneira-corpo"/>
+  <rect x="203" y="298" width="11" height="29" rx="4" class="torneira-manipulo"/>
+  <rect x="161" y="309" width="8" height="7" rx="2" class="torneira-manipulo"/>
+
+  <!-- Lupa de leitura centesimal à direita (12,40 mL entre 12,0 e 13,0 mL) -->
+  <line x1="201" y1="147.4" x2="278" y2="147.4" class="guia"/>
+  <rect x="280" y="102" width="186" height="184" rx="14" class="zoom-box"/>
+  <text x="373" y="125" text-anchor="middle" class="sub" style="font-weight:600">Subdivisão 0,10 mL</text>
+
+  <!-- Tubo ampliado no quadro (x=330..386, y=138..248) -->
+  <rect x="330" y="138" width="56" height="110" class="vidro-fundo"/>
+  <!-- 12,0 mL em y=156; cada 0,1 mL = 7 px => 12,40 mL em y=184; 13,0 mL em y=226 -->
+  <rect x="330" y="184" width="56" height="64" class="liquido"/>
+  <path d="M 330 174 Q 358 193 386 174 L 386 184 Q 358 193 330 184 Z" class="menisco"/>
+
+  <!-- Traços de 12,0 a 13,0 mL -->
+  <line x1="358" y1="156" x2="385" y2="156" class="grad" style="stroke-width:1.6"/>
+  <line x1="368" y1="163" x2="385" y2="163" class="grad"/>
+  <line x1="368" y1="170" x2="385" y2="170" class="grad"/>
+  <line x1="368" y1="177" x2="385" y2="177" class="grad"/>
+  <line x1="364" y1="184" x2="385" y2="184" class="grad" style="stroke:var(--destaque,#1F5FD1);stroke-width:1.6"/>
+  <line x1="362" y1="191" x2="385" y2="191" class="grad" style="stroke-width:1.4"/>
+  <line x1="368" y1="198" x2="385" y2="198" class="grad"/>
+  <line x1="368" y1="205" x2="385" y2="205" class="grad"/>
+  <line x1="368" y1="212" x2="385" y2="212" class="grad"/>
+  <line x1="368" y1="219" x2="385" y2="219" class="grad"/>
+  <line x1="358" y1="226" x2="385" y2="226" class="grad" style="stroke-width:1.6"/>
+
+  <text x="394" y="160" class="grad-txt mono">12,0</text>
+  <text x="394" y="188" class="leitura-destaque mono">12,40</text>
+  <text x="394" y="230" class="grad-txt mono">13,0</text>
+
+  <line x1="330" y1="138" x2="330" y2="248" class="contorno"/>
+  <line x1="386" y1="138" x2="386" y2="248" class="contorno"/>
+  <text x="373" y="271" text-anchor="middle" class="leitura-destaque mono">V = 12,40 mL</text>
+
+  <text x="54" y="378" class="sub mono">ISO 385 · Ex (TD) 20 °C · Estimativa a 0,01 mL</text>
+</svg>

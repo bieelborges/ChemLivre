@@ -15,12 +15,12 @@ Com os **24 livros N3** e **11 compilações N1** já extraídos em `referencias
 | Ordem sugerida | Trilha (`coleção Astro`) | Papel formativo e extensão natural | Acervo N1–N3 já pronto em `referencias-texto/` | Estado atual |
 |---|---|---|---|---|
 | **Trilha 1** | **Química Inorgânica** (`inorganica`) | Piloto da plataforma (estrutura → simetria/OM → ácidos/redox/sólidos → coordenação → blocos s/p/d/f → bioinorgânica) · **18 páginas construídas** (`8a/8b` e `14a/14b`) | Miessler 5ª ed., Housecroft 2ª ed., Cotton & Wilkinson 3ª ed., IUPAC Brief Guide 2015, CRC 84ª ed., tabelas de caracteres, Bondi/Mantina/Clementi | **Construída** (`em-breve`, em revisão no `ROTEIRO_CONFERENCIA.md`) |
-| **Trilha 2** | **Química Analítica** (`analitica`) | Quimiometria/estatística, calibração e validação, atividade e equilíbrios simultâneos, marcha qualitativa de cátions/ânions, gravimetria e as 4 volumetrias · **9 módulos** | Skoog *Fundamentos* 8ª ed. (Partes I–III e Cap. 18–20), CRC 84ª ed. (Seção 8) | **Planejada (9 módulos)** + **5 contratos iniciais já prontos** (M1–M5) em `docs/contratos/` |
-| **Trilha 3** | **Análise Instrumental** (`instrumental`) | Eletroanalítica (potenciometria, condutimetria/coulometria, voltametria), sinais/óptica, UV-Vis, luminescência, FTIR/Raman, atômica (AAS, ICP-OES/MS e abertura), preparo (ELL/SPE/SPME), CG, CLAE e eletroforese capilar · **12 módulos** | Skoog *Análise Instrumental* 5ª ed., Skoog *Fundamentos* 8ª ed. (Partes IV–VII), Atkins 8ª ed., NIST ASD | **Planejada (12 módulos)** + 5 equipamentos e 3 bancadas mapeados em `docs/PLANO_ANALITICA.md` |
-| **Trilha 4** | **Química Orgânica e Análise Estrutural** (`organica`) | Ligação/estereoquímica, mecanismos polares, aromáticos, carbonila/enolatos, acoplamentos de Pd/pericíclicas, retrossíntese e elucidação estrutural (UV/IV/RMN/EM) · **~19 a 22 módulos naturais** | Solomons Vol. 1 (pt-BR), Bruice, McMurry 7ª ed., IUPAC Blue Book, CRC Organic Properties, Skoog *Instrumental* (Caps. 16–20) | Acervo pronto; aguarda plano por conteúdo |
-| **Trilha 5** | **Físico-Química** (`fisico-quimica`) | Gases/Termodinâmica, Potencial Químico/Fases/Soluções, Química Quântica, Cinética e Catálise, Eletroquímica/Corrosão, Coloides (DLVO) e Polímeros · **~18 a 20 módulos naturais** | Atkins & de Paula 8ª ed. (1.093 p.), Moore (OCR completo), Atkins *Mundo Quântico*, Solutions Manual 8e, CRC 84ª ed. | Acervo pronto; aguarda plano por conteúdo |
-| **Trilha 6** | **Química Geral** (`quimica-geral`) | Porta de entrada para ingressantes: matéria/estequiometria, gases, átomo, forças intermoleculares, soluções, termoquímica, cinética e equilíbrio introdutórios · **~10 a 12 módulos naturais** | Atkins *Princípios da Química* (OCR completo), Russell Vol. 1, Brady & Humiston Vol. 1 e Vol. 2 (OCR completo) | Acervo pronto; reaproveitará >50% dos componentes visuais |
-| **Trilha 7** | **Bioquímica / Química Biológica** (`bioquimica`) | Estrutura 3D e reatividade de biomoléculas (aminoácidos, proteínas, enzimas, carboidratos, lipídeos, ácidos nucleicos), catálise enzimática e metabolismo central · **~10 a 11 módulos naturais** | Lehninger 7ª ed. (5,58 MB), Bruice / McMurry (capítulos bio-orgânicos), PDB (estruturas CC0) | Acervo pronto; aguarda plano por conteúdo |
+| **Trilha 2** | **Química Analítica** (`analitica`) | Quimiometria/estatística, calibração e validação, atividade e equilíbrios simultâneos, marcha qualitativa de cátions/ânions, gravimetria e as 4 volumetrias · **9 módulos** (`docs/PLANO_ANALITICA.md`) | Skoog *Fundamentos* 8ª ed. (Partes I–III e Caps. 18–20), CRC 84ª ed. (Seção 8) | **9/9 contratos prontos** em `docs/contratos/analitica-*.md` + `docs/fontes/analitica-*.md` |
+| **Trilha 3** | **Análise Instrumental** (`instrumental`) | Eletroanalítica (potenciometria, condutimetria/coulometria, voltametria), sinais/óptica, UV-Vis, luminescência, FTIR/Raman, atômica (AAS, ICP-OES/MS e abertura), preparo (ELL/SPE/SPME), CG, CLAE e eletroforese capilar · **12 módulos** (`docs/PLANO_ANALITICA.md`) | Skoog *Análise Instrumental* 5ª ed., Skoog *Fundamentos* 8ª ed. (Partes IV–VII), Atkins 8ª ed., NIST ASD | **12/12 contratos prontos** em `docs/contratos/instrumental-*.md` |
+| **Trilha 4** | **Química Orgânica e Análise Estrutural** (`organica`) | Ligação/estereoquímica, mecanismos polares, aromáticos, carbonila/enolatos, acoplamentos de Pd/pericíclicas, retrossíntese e elucidação estrutural (UV/IV/RMN/EM) · **20 módulos** (`docs/PLANO_ORGANICA.md`) | Solomons Vol. 1 (pt-BR), Bruice, McMurry 7ª ed., IUPAC Blue Book, CRC Organic Properties, Skoog *Instrumental* (Caps. 16–20) | **Plano completo** em `docs/PLANO_ORGANICA.md` (+3 bancadas e +2 equipamentos) |
+| **Trilha 5** | **Físico-Química** (`fisico-quimica`) | Gases/Termodinâmica, Potencial Químico/Fases/Soluções, Química Quântica, Cinética e Catálise, Eletroquímica/Corrosão, Coloides (DLVO) e Polímeros · **17 módulos** (`docs/PLANO_FISICO_QUIMICA.md`) | Atkins & de Paula 8ª ed. (1.093 p.), Moore (OCR completo), Atkins *Mundo Quântico*, Solutions Manual 8e, CRC 84ª ed. | **Plano completo** em `docs/PLANO_FISICO_QUIMICA.md` (+3 bancadas) |
+| **Trilha 6** | **Química Geral** (`quimica-geral`) | Porta de entrada para ingressantes: matéria/estequiometria, gases, átomo, forças intermoleculares, soluções, termoquímica, cinética e equilíbrio introdutórios · **11 módulos** (`docs/PLANO_QUIMICA_GERAL.md`) | Atkins *Princípios da Química* (OCR completo), Russell Vol. 1, Brady & Humiston Vol. 1 e Vol. 2 (OCR completo) | **Plano completo** em `docs/PLANO_QUIMICA_GERAL.md` |
+| **Trilha 7** | **Bioquímica / Química Biológica** (`bioquimica`) | Estrutura 3D e reatividade de biomoléculas (aminoácidos, proteínas, enzimas, carboidratos, lipídeos, ácidos nucleicos), catálise enzimática e metabolismo central · **12 módulos** (`docs/PLANO_BIOQUIMICA.md`) | Lehninger 7ª ed. (5,58 MB), McMurry (Caps. 25–29), PDB (estruturas CC0) | **Plano completo** em `docs/PLANO_BIOQUIMICA.md` (+1 bancada) |
 | **Transversal** | **Laboratório Virtual (`/laboratorio`) & Equipamentos (`/equipamentos`)** | Segurança GHS, tratamento de resíduos, bancadas experimentais 3D/2D com zoom molecular e vistas explodidas de instrumentos | Artigos primários N2 (*JACS*, *J. Inorg. Nucl. Chem.*, *J. Chem. Educ.*), Skoog *Instrumental* 5ª ed., normas ISO e manuais técnicos | Bancada 1 e Espectrofotômetro prontos; +5 bancadas e +5 equipamentos planejados |
 
 ---
@@ -31,7 +31,7 @@ Este grafo traduz as dependências conceituais reais de um curso superior de Qu�
 
 ```mermaid
 flowchart TD
-  QG["Trilha 5: Química Geral + Segurança e Resíduos no Lab"]
+  QG["Trilha 6: Química Geral + Segurança e Resíduos no Lab"]
 
   subgraph T1["Trilha 1: Inorgânica"]
     I_BAS["M1–M4: Átomo, VSEPR, Simetria e TOM"]
@@ -40,16 +40,19 @@ flowchart TD
     I_AV["M14–M16: Organometálica, Bloco f e Bioinorgânica"]
   end
 
-  subgraph T2["Trilha 2: Analítica e Instrumental"]
+  subgraph T2["Trilha 2: Química Analítica (M1–M9)"]
     A_QUIM["M1–M2: Estatística, Calibração e Validação"]
-    A_QUAL["M3: Atividade, Equilíbrios Simultâneos e Qualitativa (Cátions/Ânions)"]
-    A_CLAS["M4–M7: Gravimetria e Volumetrias (Ácido-Base, EDTA, Redox)"]
-    A_ELET["M8–M9: Eletroanalítica (Potenciometria, Coulometria, Voltametria, Condutimetria)"]
-    A_ESP["M10–M13: Sinais/Óptica, UV-Vis, FTIR/Raman/Fluorescência e Atômica (AAS/ICP)"]
-    A_SEP["M14–M16: Preparo (ELL/SPE/SPME), Cromatografia (CG/CLAE/EC) e Hifenados (EM/qNMR)"]
+    A_QUAL["M3–M4: Atividade/Equilíbrios Simultâneos e Qualitativa (Cátions/Ânions)"]
+    A_CLAS["M5–M9: Gravimetria e Volumetrias (Precipitação, Ácido-Base, EDTA, Redox)"]
   end
 
-  subgraph T4["Trilha 4: Físico-Química"]
+  subgraph T3I["Trilha 3: Análise Instrumental (M10–M21)"]
+    A_ELET["M10–M12: Eletroanalítica (Potenciometria, Condutimetria/Coulometria, Voltametria)"]
+    A_ESP["M13–M18: Sinais/Óptica, UV-Vis, Luminescência, FTIR/Raman e Atômica (AAS, ICP/Abertura)"]
+    A_SEP["M19–M21: Preparo e Teoria Cromatográfica, CG e CLAE/Eletroforese/Hifenados (EM)"]
+  end
+
+  subgraph T4["Trilha 5: Físico-Química"]
     FQ_TERMO["Termodinâmica Química"]
     FQ_FASES["Potencial Químico, Soluções, Debye–Hückel e Diagramas de Fase"]
     FQ_QUANT["Química Quântica e Espectroscopia Teórica"]
@@ -57,14 +60,14 @@ flowchart TD
     FQ_ESP["Eletroquímica/Corrosão, Coloides (DLVO) e Polímeros"]
   end
 
-  subgraph T3["Trilha 3: Orgânica e Análise Estrutural"]
+  subgraph T3["Trilha 4: Orgânica e Análise Estrutural"]
     O_FUND["Orgânica A: Estrutura, Estereoquímica, Hidrocarbonetos e Aromaticidade"]
     O_MEC["Orgânica B: SN1/SN2/E1/E2, Álcoois, Carbonila e Derivados de Ácidos"]
     O_ELUC["Elucidação Estrutural Orgânica (UV, IV, RMN 1H/13C e EM)"]
     O_SINT["Orgânica C: Enolatos, Acoplamentos Pd, Pericíclicas e Retrossíntese"]
   end
 
-  subgraph T6["Trilha 6: Bioquímica"]
+  subgraph T6["Trilha 7: Bioquímica"]
     BIO["Biomoléculas, Cinética Enzimática e Metabolismo"]
   end
 
@@ -118,9 +121,9 @@ Uma das maiores vantagens do formato visual com `<Termo>` (`src/data/conceitos.j
    - *Físico-Química (Soluções e Coloides)* deduz o potencial químico $\mu_i = \mu_i^\circ + RT \ln a_i$, a lei limite de Debye–Hückel e o potencial $\zeta$ / teoria DLVO.
 3. **Equilíbrios Ácido-Base, Complexos e Redox:**
    - *Inorgânica M5, M7 e M12* tratam tendências estruturais (Brønsted/Lewis/HSAB, diagramas de Latimer/Frost, efeito quelato/macrocíclico).
-   - *Analítica M5, M6 e M7* tratam **curvas de titulação, derivadas, constantes condicionais ($K'_{MY}$), tampões, indicadores e erro de ponto final**.
+   - *Analítica M7, M8 e M9* tratam **curvas de titulação, derivadas, constantes condicionais ($K'_{MY}$), tampões, indicadores e erro de ponto final**.
 4. **FTIR, RMN e Espectrometria de Massas:**
-   - *Analítica M12 e M16* ensinam **como o instrumento gera o sinal e quantifica** (interferômetro de Michelson e FFT, fontes EI/ESI, quadrupolo/TOF, qNMR com padrão interno).
+   - *Instrumental M16 e M21* ensinam **como o instrumento gera o sinal e quantifica** (interferômetro de Michelson e FFT, fontes EI/ESI, quadrupolo/TOF).
    - *Orgânica (Elucidação Estrutural)* ensina **a resolver a estrutura desconhecida** a partir das bandas de grupo funcional no IV, deslocamentos $\delta$, multiplicidade $J$ ($^1\text{H}$ e $^{13}\text{C}$/DEPT) e rearranjos de fragmentação (McLafferty, tropylium).
 5. **Catálise Organometálica e Acoplamentos C–C:**
    - *Inorgânica M14b* apresenta adição oxidativa, eliminação redutiva e ciclos de Wilkinson/Wacker/Monsanto.

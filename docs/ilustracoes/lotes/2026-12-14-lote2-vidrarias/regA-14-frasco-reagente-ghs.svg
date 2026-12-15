@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" class="il-a14" role="img" aria-label="Frasco reagente graduado tipo Schott de 500 mililitros em vista frontal com tampa rosqueada azul GL 45, anel antigotejamento, solução aquosa clara de ácido clorídrico 1,00 mol por litro, escala graduada de 100 a 400 mililitros e etiqueta retangular com fórmula em Geist Mono e losango oficial vermelho GHS05 Corrosivo">
+  <style>
+    .il-a14 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .il-a14 .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a14 .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a14 .tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .il-a14 .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .il-a14 .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .il-a14 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .il-a14 .bancada { stroke: var(--borda, #E3E6EB); stroke-width: 1.5; stroke-linecap: round; }
+    .il-a14 .tampa { fill: var(--destaque, #1F5FD1); stroke: var(--texto, #0E1116); stroke-width: 2.3; stroke-linejoin: round; }
+    .il-a14 .friso-tampa { stroke: var(--destaque-contraste, #FFFFFF); stroke-opacity: 0.45; stroke-width: 1.6; stroke-linecap: round; }
+    .il-a14 .anel-gota { fill: var(--destaque, #1F5FD1); stroke: var(--texto, #0E1116); stroke-width: 2; stroke-linejoin: round; }
+    .il-a14 .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.22; }
+    .il-a14 .solucao-hcl { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.72; }
+    .il-a14 .solucao-tom { fill: var(--destaque, #1F5FD1); fill-opacity: 0.12; }
+    .il-a14 .menisco { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.3; }
+    .il-a14 .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.44; }
+    .il-a14 .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .il-a14 .grad { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-linecap: round; }
+    .il-a14 .grad-txt { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .il-a14 .etiqueta { fill: var(--superficie, #FFFFFF); fill-opacity: 0.96; stroke: var(--borda, #E3E6EB); stroke-width: 1.3; }
+    .il-a14 .etq-formula { fill: var(--texto, #0E1116); font-size: 12.5px; font-weight: 700; }
+    .il-a14 .etq-conc { fill: var(--texto-corpo, #2B313B); font-size: 9.8px; font-weight: 500; }
+    .il-a14 .etq-ghs-txt { fill: var(--texto-secundario, #4A5260); font-size: 9.2px; font-weight: 600; }
+    .il-a14 .ghs-losango { fill: var(--ghs-fundo, #FFFFFF); stroke: var(--ghs-vermelho, #D92D20); stroke-width: 2.3; stroke-linejoin: miter; }
+    .il-a14 .ghs-simbolo { fill: var(--ghs-preto, #0E1116); stroke: var(--ghs-preto, #0E1116); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+    .il-a14 .guia { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Armazenamento e Segurança GHS</text>
+  <text x="26" y="54" class="titulo">Frasco reagente graduado tipo Schott · 500 mL (GL 45)</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <line x1="90" y1="352" x2="430" y2="352" class="bancada"/>
+
+  <!-- Corpo de vidro tipo Schott (eixo cx = 252; gargalo x=218..286, ombro curvo abre para cilindro x=174..330 de y=196 a y=334, base y=350) -->
+  <path d="M 218 136 L 286 136 L 286 150 C 286 166 330 174 330 202 L 330 334 Q 330 350 314 350 L 190 350 Q 174 350 174 334 L 174 202 C 174 174 218 166 218 150 Z" class="vidro-fundo"/>
+
+  <!-- Solução aquosa clara/azulada de HCl até ~350 mL (y = 208) -->
+  <path d="M 176 208 L 176 333 Q 176 348 191 348 L 313 348 Q 328 348 328 333 L 328 208 Z" class="solucao-hcl"/>
+  <path d="M 176 208 L 176 333 Q 176 348 191 348 L 313 348 Q 328 348 328 333 L 328 208 Z" class="solucao-tom"/>
+  <ellipse cx="252" cy="208" rx="75" ry="6.5" class="menisco"/>
+
+  <!-- Único reflexo vertical plano à esquerda da etiqueta -->
+  <rect x="181" y="198" width="7" height="136" rx="3.5" class="reflexo"/>
+
+  <!-- Etiqueta retangular limpa com fórmula e pictograma oficial GHS05 (Corrosivo) -->
+  <rect x="193" y="232" width="116" height="68" rx="6" class="etiqueta"/>
+
+  <!-- Losango oficial GHS05 com borda vermelha regulamentar (centro 215, 266; raio 17) -->
+  <polygon points="215,249 232,266 215,283 198,266" class="ghs-losango"/>
+  <!-- Símbolo GHS05 Corrosivo estilizado em preto dentro do losango -->
+  <line x1="207" y1="258" x2="212" y2="262" class="ghs-simbolo"/>
+  <line x1="223" y1="258" x2="218" y2="262" class="ghs-simbolo"/>
+  <circle cx="212" cy="266" r="0.8" class="ghs-simbolo"/>
+  <circle cx="218" cy="266" r="0.8" class="ghs-simbolo"/>
+  <rect x="205" y="270" width="8" height="2.2" class="ghs-simbolo"/>
+  <path d="M 216 270 L 224 270 L 222 272.2 L 216 272.2 Z" class="ghs-simbolo"/>
+
+  <!-- Texto da etiqueta à direita do vértice x=232 do losango -->
+  <text x="238" y="255" font-size="12.5" class="etq-formula mono">HCl(aq)</text>
+  <text x="238" y="271" font-size="9.8" class="etq-conc mono">1,00 mol·L⁻¹</text>
+  <text x="238" y="286" font-size="9.2" class="etq-ghs-txt">Corrosivo (GHS05)</text>
+
+  <!-- Graduações de 100 a 400 mL à direita -->
+  <line x1="313" y1="314" x2="326" y2="314" class="grad"/>
+  <line x1="318" y1="293" x2="326" y2="293" class="grad"/>
+  <line x1="313" y1="272" x2="326" y2="272" class="grad"/>
+  <line x1="318" y1="251" x2="326" y2="251" class="grad"/>
+  <line x1="313" y1="230" x2="326" y2="230" class="grad"/>
+  <line x1="318" y1="209" x2="326" y2="209" class="grad"/>
+  <line x1="308" y1="188" x2="322" y2="188" class="grad"/>
+
+  <text x="340" y="192" class="grad-txt mono">400</text>
+  <text x="340" y="234" class="grad-txt mono">300</text>
+  <text x="340" y="276" class="grad-txt mono">200</text>
+  <text x="340" y="318" class="grad-txt mono">100 mL</text>
+
+  <!-- Contorno principal 2,5 px do frasco -->
+  <path d="M 218 136 L 286 136 L 286 150 C 286 166 330 174 330 202 L 330 334 Q 330 350 314 350 L 190 350 Q 174 350 174 334 L 174 202 C 174 174 218 166 218 150 Z" class="contorno"/>
+
+  <!-- Anel antigotejamento azul e tampa rosqueada PP azul GL 45 -->
+  <rect x="211" y="129" width="82" height="7" rx="3" class="anel-gota"/>
+  <rect x="214" y="95" width="76" height="34" rx="6" class="tampa"/>
+  <line x1="224" y1="101" x2="224" y2="123" class="friso-tampa"/>
+  <line x1="233" y1="101" x2="233" y2="123" class="friso-tampa"/>
+  <line x1="242" y1="101" x2="242" y2="123" class="friso-tampa"/>
+  <line x1="252" y1="101" x2="252" y2="123" class="friso-tampa"/>
+  <line x1="262" y1="101" x2="262" y2="123" class="friso-tampa"/>
+  <line x1="271" y1="101" x2="271" y2="123" class="friso-tampa"/>
+  <line x1="280" y1="101" x2="280" y2="123" class="friso-tampa"/>
+
+  <!-- Chamadas discretas à esquerda para tampa e anel antigotejamento -->
+  <line x1="208" y1="112" x2="180" y2="112" class="guia"/>
+  <text x="174" y="116" text-anchor="end" class="sub">Tampa PP azul GL 45</text>
+
+  <line x1="206" y1="133" x2="180" y2="133" class="guia"/>
+  <text x="174" y="140" text-anchor="end" class="sub">Anel antigotejamento</text>
+
+  <text x="54" y="378" class="sub mono">ISO 4796-1 · BORO 3.3 · Rotulagem ABNT NBR 14725 (GHS)</text>
+</svg>

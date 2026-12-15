@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" class="il-a11" role="img" aria-label="Conjunto de filtração a vácuo em vista frontal: funil de Büchner de porcelana opaca com placa interna perfurada pontilhada e torta cristalina verde retida, anel cônico escuro de vedação de borracha e kitassato cônico de parede espessa com oliva lateral direita conectada a mangueira de vácuo e filtrado límpido no fundo">
+  <style>
+    .il-a11 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .il-a11 .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a11 .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a11 .tag { fill: var(--acidos, #17704A); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .il-a11 .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .il-a11 .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .il-a11 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .il-a11 .bancada { stroke: var(--borda, #E3E6EB); stroke-width: 1.5; stroke-linecap: round; }
+    .il-a11 .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.22; }
+    .il-a11 .parede-espessa { fill: none; stroke: var(--texto-secundario, #4A5260); stroke-opacity: 0.35; stroke-width: 1.3; stroke-linejoin: round; }
+    .il-a11 .filtrado { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.72; }
+    .il-a11 .menisco-filt { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.3; }
+    .il-a11 .porcelana { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linejoin: round; }
+    .il-a11 .haste-int { fill: var(--superficie, #FFFFFF); fill-opacity: 0.85; stroke: var(--texto-secundario, #4A5260); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .il-a11 .placa-perf { stroke: var(--texto-secundario, #4A5260); stroke-width: 2; stroke-dasharray: 3 4; stroke-linecap: round; }
+    .il-a11 .torta { fill: var(--acidos, #17704A); fill-opacity: 0.86; stroke: var(--acidos, #17704A); stroke-width: 1.2; }
+    .il-a11 .cristal { fill: var(--acidos-suave, #E6F4EC); }
+    .il-a11 .borracha { fill: var(--texto-corpo, #2B313B); stroke: var(--texto, #0E1116); stroke-width: 2.2; stroke-linejoin: round; }
+    .il-a11 .mangueira { fill: var(--texto-secundario, #4A5260); fill-opacity: 0.32; stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linejoin: round; }
+    .il-a11 .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.42; }
+    .il-a11 .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    .il-a11 .guia { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+    .il-a11 .rot-tit { fill: var(--texto, #0E1116); font-size: 12px; font-weight: 600; }
+    .il-a11 .vacuo-txt { fill: var(--destaque, #1F5FD1); font-size: 13px; font-weight: 700; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Filtração sob Pressão Reduzida</text>
+  <text x="26" y="54" class="titulo">Funil de Büchner e kitassato de parede espessa</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <line x1="76" y1="352" x2="348" y2="352" class="bancada"/>
+
+  <!-- Corpo translúcido do kitassato (eixo cx = 206; gargalo x=180..232, base cônica x=122..290 em y=330..350) + oliva lateral direita em y=208..220 -->
+  <path d="M 176 186 L 236 186 L 232 192 L 232 207 L 252 207 L 257 205 L 263 209 L 268 206 L 274 211 L 274 217 L 268 222 L 263 219 L 257 223 L 252 221 L 232 221 L 232 228 L 290 330 Q 294 350 272 350 L 140 350 Q 118 350 122 330 L 180 228 L 180 192 Z" class="vidro-fundo"/>
+
+  <!-- Filtrado límpido no fundo do kitassato (y = 314..347) -->
+  <path d="M 136 314 L 125 331 Q 122 346 141 346 L 271 346 Q 290 346 287 331 L 276 314 Z" class="filtrado"/>
+  <ellipse cx="206" cy="314" rx="70" ry="5.8" class="menisco-filt"/>
+
+  <!-- Indicação interna de parede espessa resistente ao vácuo -->
+  <path d="M 185 194 L 185 229 L 128 329 Q 126 344 143 344 L 269 344 Q 286 344 284 329 L 227 229 L 227 194" class="parede-espessa"/>
+
+  <!-- Haste interna tracejada do Büchner penetrando o gargalo + gota límpida -->
+  <polygon points="199,198 213,198 213,230 199,240" class="haste-int"/>
+  <circle cx="203" cy="252" r="3.2" class="filtrado" style="stroke:var(--destaque,#1F5FD1);stroke-width:1.2"/>
+
+  <!-- Único reflexo plano na parede cônica esquerda do kitassato -->
+  <polygon points="184,238 192,238 148,324 139,324" class="reflexo"/>
+
+  <!-- Mangueira espessa de vácuo acoplada à oliva lateral direita -->
+  <rect x="267" y="209" width="76" height="10" rx="3" class="mangueira"/>
+
+  <!-- Contorno principal 2,6 px do kitassato -->
+  <path d="M 176 186 L 236 186 L 232 192 L 232 207 L 252 207 L 257 205 L 263 209 L 268 206 L 274 211 L 274 217 L 268 222 L 263 219 L 257 223 L 252 221 L 232 221 L 232 228 L 290 330 Q 294 350 272 350 L 140 350 Q 118 350 122 330 L 180 228 L 180 192 Z" class="contorno"/>
+
+  <!-- Anel cônico escuro de vedação de borracha (cone Guko) no gargalo -->
+  <polygon points="178,172 234,172 226,196 186,196" class="borracha"/>
+
+  <!-- Funil de Büchner de porcelana opaca no topo (x=150..262, y=90..172) -->
+  <path d="M 147 90 L 265 90 Q 268 90 268 93 L 262 96 L 262 142 L 213 172 L 199 172 L 150 142 L 150 96 L 144 93 Q 144 90 147 90 Z" class="porcelana"/>
+
+  <!-- Placa interna perfurada pontilhada e torta cristalina verde em corte esquemático -->
+  <line x1="155" y1="135" x2="257" y2="135" class="placa-perf"/>
+  <rect x="156" y="118" width="100" height="14" rx="2" class="torta"/>
+  <circle cx="170" cy="125" r="1.8" class="cristal"/>
+  <circle cx="186" cy="123" r="1.6" class="cristal"/>
+  <circle cx="204" cy="126" r="1.9" class="cristal"/>
+  <circle cx="222" cy="123" r="1.7" class="cristal"/>
+  <circle cx="240" cy="125" r="1.8" class="cristal"/>
+
+  <!-- Chamadas laterais limpas à direita -->
+  <line x1="268" y1="118" x2="312" y2="118" class="guia"/>
+  <text x="320" y="116" class="rot-tit">Büchner de porcelana</text>
+  <text x="320" y="132" class="sub mono">placa perfurada + torta</text>
+
+  <line x1="238" y1="180" x2="312" y2="180" class="guia"/>
+  <text x="320" y="184" class="sub">Anel cônico de borracha</text>
+
+  <text x="352" y="218" class="vacuo-txt mono">→ vácuo</text>
+  <text x="352" y="234" class="sub mono">ΔP (trompa / bomba)</text>
+
+  <line x1="278" y1="296" x2="312" y2="296" class="guia"/>
+  <text x="320" y="294" class="rot-tit">Kitassato · parede espessa</text>
+  <text x="320" y="310" class="sub mono">filtrado límpido na base</text>
+
+  <text x="54" y="378" class="sub mono">ISO 6556 · Porcelana esmaltada + borossilicato resistente a vácuo</text>
+</svg>

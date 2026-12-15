@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ghs04" viewBox="0 0 420 420" role="img" aria-label="Pictograma oficial GHS04 Gás sob pressão: losango branco com borda vermelha regulamentar contendo silhueta preta inclinada de cilindro de gás comprimido com ogiva e válvula">
+  <style>
+    #ghs04 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ghs04 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Cartão Chem Livre -->
+  <rect x="1" y="1" width="418" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Cabeçalho -->
+  <text x="24" y="29" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">GHS04 · ABNT NBR 14725</text>
+  <rect x="304" y="14" width="92" height="22" rx="11" fill="var(--destaque-suave, #E8F0FC)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="350" y="29" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">ATENÇÃO</text>
+  <text x="24" y="53" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">GHS04 · Gás sob pressão</text>
+
+  <!-- Palco -->
+  <rect x="24" y="68" width="372" height="268" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Losango oficial GHS (borda vermelha regulamentar #D92D20 + interior branco normativo #FFFFFF) -->
+  <polygon points="210,88 324,202 210,316 96,202" fill="#D92D20" stroke="none"/>
+  <polygon points="210,104 308,202 210,300 112,202" fill="#FFFFFF" stroke="none"/>
+
+  <!-- Símbolo oficial ONU/GHS em preto #0E1116 -->
+  <g>
+    <g transform="translate(207, 205) rotate(-34)">
+      <!-- Corpo cilíndrico + ogiva parabólica à direita -->
+      <path d="M -58 -17
+               L 18 -17
+               C 34 -17, 46 -10, 49 -4
+               L 55 -4
+               L 55 4
+               L 49 4
+               C 46 10, 34 17, 18 17
+               L -58 17
+               C -61 17, -63 15, -63 12
+               L -63 -12
+               C -63 -15, -61 -17, -58 -17 Z" fill="#0E1116" stroke="none"/>
+      <!-- Haste e volante da válvula de alta pressão -->
+      <rect x="55" y="-2.4" width="8" height="4.8" fill="#0E1116"/>
+      <rect x="58" y="-8.5" width="3.5" height="6.5" rx="1" fill="#0E1116"/>
+      <rect x="55.5" y="-10" width="8.5" height="2.6" rx="1.2" fill="#0E1116"/>
+      <rect x="63" y="-4.2" width="4.5" height="8.4" rx="1.5" fill="#0E1116"/>
+    </g>
+  </g>
+
+  <!-- Legenda normativa e exemplos químicos reais de laboratório -->
+  <text x="24" y="357" font-size="12.5" font-weight="500" fill="var(--texto-corpo, #2B313B)">Gases comprimidos, liquefeitos, liquefeitos refrigerados ou dissolvidos</text>
+  <rect x="24" y="368" width="372" height="32" rx="9" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="36" y="388" font-size="11.5" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">Ex.: cilindros de Ar, N₂, H₂ e C₂H₂</text>
+</svg>

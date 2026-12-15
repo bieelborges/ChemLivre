@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="Comparação lado a lado dos defeitos pontuais em cristais iônicos: defeito Schottky com par de vazios e íons na superfície, e defeito Frenkel com cátion deslocado para um interstício">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 1 2 L 8 5 L 1 8 z" class="cl-arrow-head"/>
+    </marker>
+  </defs>
+  <style>
+    svg {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12.5px; font-weight: 400; }
+    .cl-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-edge-back { stroke: var(--borda, #E3E6EB); stroke-width: 1.25; stroke-dasharray: 4 3; fill: none; }
+    .cl-edge-front { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.5; fill: none; }
+    .cl-cation { fill: var(--destaque, #1F5FD1); stroke: var(--superficie, #FFFFFF); stroke-width: 1.5; }
+    .cl-anion { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.75; }
+    .cl-anion-dot { fill: var(--acidos, #17704A); opacity: 0.16; }
+    .cl-cation-hi { fill: #FFFFFF; opacity: 0.28; }
+    .cl-vac { fill: none; stroke: var(--texto-secundario, #4A5260); stroke-width: 1.6; stroke-dasharray: 4 3; }
+    .cl-arrow { fill: none; stroke: var(--solidos, #7A5C00); stroke-width: 1.75; stroke-linecap: round; }
+    .cl-arrow-head { fill: var(--solidos, #7A5C00); }
+    .cl-b-atom { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 2; }
+    .cl-h-atom { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.75; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.2; stroke-linecap: round; }
+    .cl-wedge { fill: var(--texto, #0E1116); }
+    .cl-dash-bond { stroke: var(--texto, #0E1116); stroke-width: 2; stroke-linecap: round; }
+    .cl-banana { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.85; stroke: var(--destaque, #1F5FD1); stroke-width: 1.75; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.85; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.85; }
+    .cl-node { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.3; stroke-dasharray: 4 4; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; }
+    .cl-nuc { fill: var(--texto, #0E1116); }
+    .cl-sign-pos { fill: var(--destaque, #1F5FD1); font-size: 13px; font-weight: 700; }
+    .cl-sign-neg { fill: var(--coordenacao, #A82A5A); font-size: 13px; font-weight: 700; }
+
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116;
+        --superficie: #171B22;
+        --borda: #2A303A;
+        --texto: #F2F4F7;
+        --texto-corpo: #D5DAE2;
+        --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5;
+        --destaque-suave: #16263F;
+        --coordenacao: #F29BBE;
+        --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C;
+        --solidos-suave: #352B0E;
+        --acidos: #6FD3A3;
+        --acidos-suave: #13301F;
+        --elementos: #F5A26E;
+        --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116;
+      --superficie: #171B22;
+      --borda: #2A303A;
+      --texto: #F2F4F7;
+      --texto-corpo: #D5DAE2;
+      --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5;
+      --destaque-suave: #16263F;
+      --coordenacao: #F29BBE;
+      --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C;
+      --solidos-suave: #352B0E;
+      --acidos: #6FD3A3;
+      --acidos-suave: #13301F;
+      --elementos: #F5A26E;
+      --elementos-suave: #3A2213;
+    }
+</style>
+  <rect x="1" y="1" width="758" height="358" rx="18" class="cl-bg"/>
+
+  <text x="28" y="34" class="cl-tag">Módulo 6 · Sólidos Iônicos</text>
+  <text x="28" y="58" class="cl-title">Defeitos pontuais estequiométricos</text>
+
+  <!-- Panel 1: Schottky -->
+  <text x="38" y="92" class="cl-title" style="font-size:14.5px">Defeito Schottky</text>
+  <rect x="38" y="104" width="216" height="174" rx="12" class="cl-panel"/>
+<circle cx="62" cy="128" r="12.5" class="cl-anion"/>
+<circle cx="104" cy="128" r="7.8" class="cl-cation"/>
+<circle cx="146" cy="128" r="12.5" class="cl-anion"/>
+<circle cx="188" cy="128" r="7.8" class="cl-cation"/>
+<circle cx="230" cy="128" r="12.5" class="cl-anion"/>
+<circle cx="62" cy="170" r="7.8" class="cl-cation"/>
+<circle cx="104" cy="170" r="12.5" class="cl-anion"/>
+<circle cx="146" cy="170" r="7.8" class="cl-vac"/>
+<circle cx="188" cy="170" r="12.5" class="cl-anion"/>
+<circle cx="230" cy="170" r="7.8" class="cl-cation"/>
+<circle cx="62" cy="212" r="12.5" class="cl-anion"/>
+<circle cx="104" cy="212" r="7.8" class="cl-cation"/>
+<circle cx="146" cy="212" r="12.5" class="cl-vac"/>
+<circle cx="188" cy="212" r="7.8" class="cl-cation"/>
+<circle cx="230" cy="212" r="12.5" class="cl-anion"/>
+<circle cx="62" cy="254" r="7.8" class="cl-cation"/>
+<circle cx="104" cy="254" r="12.5" class="cl-anion"/>
+<circle cx="146" cy="254" r="7.8" class="cl-cation"/>
+<circle cx="188" cy="254" r="12.5" class="cl-anion"/>
+<circle cx="230" cy="254" r="7.8" class="cl-cation"/>
+<circle cx="264" cy="170" r="7.8" class="cl-cation"/>
+<circle cx="264" cy="212" r="12.5" class="cl-anion"/>
+<path d="M 156 166 Q 205.0 146 252 167" class="cl-arrow" marker-end="url(#arr)"/>
+<path d="M 160 216 Q 205.0 236 248 215" class="cl-arrow" marker-end="url(#arr)"/>
+  <text x="38" y="302" class="cl-body" style="font-weight:600">Par cátion–ânion → superfície</text>
+  <text x="38" y="320" class="cl-sub">Dois vazios de cargas opostas · cristal neutro</text>
+
+  <!-- Divider -->
+  <line x1="380" y1="78" x2="380" y2="332" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Panel 2: Frenkel -->
+  <text x="406" y="92" class="cl-title" style="font-size:14.5px">Defeito Frenkel</text>
+  <rect x="406" y="104" width="216" height="174" rx="12" class="cl-panel"/>
+<circle cx="430" cy="128" r="12.5" class="cl-anion"/>
+<circle cx="472" cy="128" r="7.8" class="cl-cation"/>
+<circle cx="514" cy="128" r="12.5" class="cl-anion"/>
+<circle cx="556" cy="128" r="7.8" class="cl-cation"/>
+<circle cx="598" cy="128" r="12.5" class="cl-anion"/>
+<circle cx="430" cy="170" r="7.8" class="cl-cation"/>
+<circle cx="472" cy="170" r="12.5" class="cl-anion"/>
+<circle cx="514" cy="170" r="7.8" class="cl-vac"/>
+<circle cx="556" cy="170" r="12.5" class="cl-anion"/>
+<circle cx="598" cy="170" r="7.8" class="cl-cation"/>
+<circle cx="430" cy="212" r="12.5" class="cl-anion"/>
+<circle cx="472" cy="212" r="7.8" class="cl-cation"/>
+<circle cx="514" cy="212" r="12.5" class="cl-anion"/>
+<circle cx="556" cy="212" r="7.8" class="cl-cation"/>
+<circle cx="598" cy="212" r="12.5" class="cl-anion"/>
+<circle cx="430" cy="254" r="7.8" class="cl-cation"/>
+<circle cx="472" cy="254" r="12.5" class="cl-anion"/>
+<circle cx="514" cy="254" r="7.8" class="cl-cation"/>
+<circle cx="556" cy="254" r="12.5" class="cl-anion"/>
+<circle cx="598" cy="254" r="7.8" class="cl-cation"/>
+<circle cx="535.0" cy="191.0" r="7.8" class="cl-cation"/>
+<path d="M 521 175 Q 536 172 529.0 183.0" class="cl-arrow" marker-end="url(#arr)"/>
+  <text x="406" y="302" class="cl-body" style="font-weight:600">Cátion → sítio intersticial</text>
+  <text x="406" y="320" class="cl-sub">Um vazio + um íon intersticial · cristal neutro</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="ghs03" viewBox="0 0 420 420" role="img" aria-label="Pictograma oficial GHS03 Comburente e Oxidante: losango branco com borda vermelha regulamentar contendo chama preta sobre círculo oco e barra horizontal">
+  <style>
+    #ghs03 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    #ghs03 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+
+  <!-- Cartão Chem Livre -->
+  <rect x="1" y="1" width="418" height="418" rx="18" fill="var(--superficie, #FFFFFF)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Cabeçalho -->
+  <text x="24" y="29" font-size="11" font-weight="600" letter-spacing="0.05em" fill="var(--destaque, #1F5FD1)" class="mono">GHS03 · ABNT NBR 14725</text>
+  <rect x="304" y="14" width="92" height="22" rx="11" fill="var(--destaque-suave, #E8F0FC)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="350" y="29" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="var(--destaque-texto, #1F5FD1)" class="mono">PERIGO</text>
+  <text x="24" y="53" font-size="16.5" font-weight="600" letter-spacing="-0.015em" fill="var(--texto, #0E1116)">GHS03 · Comburente / Oxidante</text>
+
+  <!-- Palco -->
+  <rect x="24" y="68" width="372" height="268" rx="14" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+
+  <!-- Losango oficial GHS (borda vermelha regulamentar #D92D20 + interior branco normativo #FFFFFF) -->
+  <polygon points="210,88 324,202 210,316 96,202" fill="#D92D20" stroke="none"/>
+  <polygon points="210,104 308,202 210,300 112,202" fill="#FFFFFF" stroke="none"/>
+
+  <!-- Símbolo oficial ONU/GHS em preto #0E1116 -->
+  <g>
+    <!-- Barra horizontal de base -->
+    <rect x="174" y="257" width="72" height="7" rx="1.5" fill="#0E1116" stroke="none"/>
+    <!-- Chama erguendo-se do topo do círculo oxidante -->
+    <path d="M 189 212
+             C 183 199, 184 182, 193 170
+             C 191 178, 193 184, 197 187
+             C 195 168, 203 146, 213 131
+             C 211 145, 215 156, 221 163
+             C 223 154, 228 147, 234 143
+             C 231 155, 235 168, 238 179
+             C 240 174, 243 171, 246 169
+             C 244 182, 245 198, 231 212 Z" fill="#0E1116" stroke="none"/>
+    <!-- Recorte interno branco na base da chama -->
+    <path d="M 201 206
+             C 198 197, 202 186, 211 177
+             C 210 185, 213 191, 217 194
+             C 218 189, 221 185, 224 184
+             C 223 192, 224 200, 219 206 Z" fill="#FFFFFF" stroke="none"/>
+    <!-- Círculo preto (O) com vazio interno branco -->
+    <circle cx="210" cy="227" r="25.5" fill="#0E1116" stroke="none"/>
+    <circle cx="210" cy="227" r="14.5" fill="#FFFFFF" stroke="none"/>
+  </g>
+
+  <!-- Legenda normativa e exemplos químicos reais de laboratório -->
+  <text x="24" y="357" font-size="12.5" font-weight="500" fill="var(--texto-corpo, #2B313B)">Gases, líquidos e sólidos oxidantes que podem causar ou intensificar incêndios</text>
+  <rect x="24" y="368" width="372" height="32" rx="9" fill="var(--fundo, #F6F7F9)" stroke="var(--borda, #E3E6EB)" stroke-width="1"/>
+  <text x="36" y="388" font-size="11.5" font-weight="500" fill="var(--texto-secundario, #4A5260)" class="mono">Ex.: KMnO₄, HNO₃ conc., H₂O₂ conc., K₂Cr₂O₇</text>
+</svg>

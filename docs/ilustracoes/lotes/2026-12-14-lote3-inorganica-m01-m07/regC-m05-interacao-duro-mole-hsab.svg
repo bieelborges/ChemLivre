@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Contraste da teoria HSAB de Pearson: interação duro-duro eletrostática entre íons pequenos e rígidos Li+ e F- contra interação mole-mole covalente entre íons grandes e polarizáveis Ag+ e I-">
+  <style>
+    svg {
+      font-family: "Hubot Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color-scheme: light dark;
+    }
+    .cl-bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-panel { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-card { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .cl-title { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .cl-h3 { fill: var(--texto, #0E1116); font-size: 13px; font-weight: 600; letter-spacing: -0.01em; }
+    .cl-sub { fill: var(--texto-secundario, #4A5260); font-size: 11px; font-weight: 500; }
+    .cl-body { fill: var(--texto-corpo, #2B313B); font-size: 12px; font-weight: 400; }
+    .cl-small { fill: var(--texto-secundario, #4A5260); font-size: 10.5px; font-weight: 500; }
+    .cl-mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .cl-tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .cl-pos { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.90; stroke: var(--destaque, #1F5FD1); stroke-width: 1.7; }
+    .cl-neg { fill: var(--coordenacao-suave, #FBE9F0); fill-opacity: 0.90; stroke: var(--coordenacao, #A82A5A); stroke-width: 1.7; }
+    .cl-lp { fill: var(--solidos-suave, #FDF3D0); fill-opacity: 0.80; stroke: var(--solidos, #7A5C00); stroke-width: 1.5; }
+    .cl-bond { stroke: var(--texto, #0E1116); stroke-width: 2.1; stroke-linecap: round; fill: none; }
+    .cl-bond-thin { stroke: var(--texto-corpo, #2B313B); stroke-width: 1.4; stroke-linecap: round; fill: none; }
+    .cl-guide { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
+    .cl-axis { stroke: var(--borda, #E3E6EB); stroke-width: 1.1; fill: none; }
+    .cl-atom-c { fill: var(--borda, #E3E6EB); stroke: var(--texto-corpo, #2B313B); stroke-width: 1.7; }
+    .cl-atom-h { fill: var(--superficie, #FFFFFF); stroke: var(--texto, #0E1116); stroke-width: 1.6; }
+    .cl-atom-n { fill: var(--destaque-suave, #E8F0FC); stroke: var(--destaque, #1F5FD1); stroke-width: 1.8; }
+    .cl-atom-o { fill: var(--coordenacao-suave, #FBE9F0); stroke: var(--coordenacao, #A82A5A); stroke-width: 1.8; }
+    .cl-atom-b { fill: var(--elementos-suave, #FDEEE4); stroke: var(--elementos, #A3440B); stroke-width: 1.8; }
+    .cl-atom-f { fill: var(--acidos-suave, #E6F4EC); stroke: var(--acidos, #17704A); stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      svg:not(.forcar-claro) {
+        --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+        --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+        --destaque: #7DAAF5; --destaque-suave: #16263F;
+        --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+        --solidos: #F2C94C; --solidos-suave: #352B0E;
+        --acidos: #6FD3A3; --acidos-suave: #13301F;
+        --redox: #C7A6EE; --redox-suave: #2A1F3A;
+        --elementos: #F5A26E; --elementos-suave: #3A2213;
+      }
+    }
+    svg.escuro {
+      --fundo: #0E1116; --superficie: #171B22; --borda: #2A303A;
+      --texto: #F2F4F7; --texto-corpo: #D5DAE2; --texto-secundario: #A3ACBA;
+      --destaque: #7DAAF5; --destaque-suave: #16263F;
+      --coordenacao: #F29BBE; --coordenacao-suave: #3A1B28;
+      --solidos: #F2C94C; --solidos-suave: #352B0E;
+      --acidos: #6FD3A3; --acidos-suave: #13301F;
+      --redox: #C7A6EE; --redox-suave: #2A1F3A;
+      --elementos: #F5A26E; --elementos-suave: #3A2213;
+    }
+  </style>
+  <rect x="1" y="1" width="758" height="398" rx="18" class="cl-bg"/>
+  <text x="26" y="32" class="cl-tag" style="fill:var(--acidos,#17704A)">Módulo 5 · Ácidos e Bases (HSAB)</text>
+  <text x="26" y="54" class="cl-title">Interação duro–duro (eletrostática) vs mole–mole (polarizável/covalente)</text>
+
+  <!-- Duro-Duro -->
+  <rect x="26" y="74" width="344" height="298" rx="14" class="cl-panel"/>
+  <text x="44" y="100" class="cl-h3" style="fill:var(--destaque,#1F5FD1)">Duro – Duro: Li⁺ ··· F⁻</text>
+  <text x="44" y="118" class="cl-sub">Baixa polarizabilidade · carga concentrada</text>
+  <rect x="42" y="132" width="312" height="222" rx="10" class="cl-card"/>
+
+  <circle cx="144" cy="236" r="34" fill="none" stroke="var(--destaque,#1F5FD1)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="144" cy="236" r="24" class="cl-pos"/>
+  <text x="144" y="241" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--destaque,#1F5FD1)">Li⁺</text>
+
+  <line x1="176" y1="236" x2="212" y2="236" class="cl-guide"/>
+
+  <circle cx="252" cy="236" r="40" fill="none" stroke="var(--acidos,#17704A)" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="252" cy="236" r="30" class="cl-atom-f"/>
+  <text x="252" y="241" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--acidos,#17704A)">F⁻</text>
+  <text x="198" y="326" text-anchor="middle" class="cl-small">Interação predominantemente iônica (ΔH°)</text>
+
+  <!-- Mole-Mole -->
+  <rect x="390" y="74" width="344" height="298" rx="14" class="cl-panel"/>
+  <text x="408" y="100" class="cl-h3" style="fill:var(--coordenacao,#A82A5A)">Mole – Mole: Ag⁺ — I⁻</text>
+  <text x="408" y="118" class="cl-sub">Alta polarizabilidade · nuvens difusas</text>
+  <rect x="406" y="132" width="312" height="222" rx="10" class="cl-card"/>
+
+  <!-- Contornos concentricos polarizados -->
+  <ellipse cx="508" cy="236" rx="52" ry="42" fill="var(--coordenacao-suave,#FBE9F0)" fill-opacity="0.55" stroke="var(--coordenacao,#A82A5A)" stroke-width="1.3"/>
+  <ellipse cx="514" cy="236" rx="38" ry="32" fill="none" stroke="var(--coordenacao,#A82A5A)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <ellipse cx="604" cy="236" rx="68" ry="52" fill="var(--solidos-suave,#FDF3D0)" fill-opacity="0.62" stroke="var(--solidos,#7A5C00)" stroke-width="1.4"/>
+  <ellipse cx="592" cy="236" rx="48" ry="38" fill="none" stroke="var(--solidos,#7A5C00)" stroke-width="1.1" stroke-dasharray="4 3"/>
+  <text x="496" y="241" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--coordenacao,#A82A5A)">Ag⁺</text>
+  <text x="614" y="241" text-anchor="middle" class="cl-h3 cl-mono" style="fill:var(--solidos,#7A5C00)">I⁻</text>
+  <text x="562" y="326" text-anchor="middle" class="cl-small">Sobreposição covalente HOMO–LUMO próxima</text>
+</svg>

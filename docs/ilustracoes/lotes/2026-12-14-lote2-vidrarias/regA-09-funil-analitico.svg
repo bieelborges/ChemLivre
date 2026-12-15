@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" class="il-a09" role="img" aria-label="Funil analítico de vidro borossilicato com cone superior de 60 graus exatos, cone interno tracejado de papel de filtro pregueado com precipitado retido no vértice e haste longa estreita chanfrada a 45 graus na saída">
+  <style>
+    .il-a09 { font-family: "Hubot Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color-scheme: light dark; }
+    .il-a09 .bg { fill: var(--superficie, #FFFFFF); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a09 .palco { fill: var(--fundo, #F6F7F9); stroke: var(--borda, #E3E6EB); stroke-width: 1; }
+    .il-a09 .tag { fill: var(--destaque, #1F5FD1); font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .il-a09 .titulo { fill: var(--texto, #0E1116); font-size: 16px; font-weight: 600; letter-spacing: -0.015em; }
+    .il-a09 .sub { fill: var(--texto-secundario, #4A5260); font-size: 12px; font-weight: 500; }
+    .il-a09 .mono { font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .il-a09 .vidro-fundo { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.22; }
+    .il-a09 .coluna-liq { fill: var(--destaque-suave, #E8F0FC); fill-opacity: 0.65; }
+    .il-a09 .papel { fill: var(--superficie, #FFFFFF); fill-opacity: 0.76; stroke: var(--texto-secundario, #4A5260); stroke-width: 1.5; stroke-dasharray: 5 3; stroke-linejoin: round; }
+    .il-a09 .vinco { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-dasharray: 4 3; stroke-linecap: round; fill: none; }
+    .il-a09 .precipitado { fill: var(--solidos, #7A5C00); fill-opacity: 0.86; stroke: var(--solidos, #7A5C00); stroke-width: 1.2; stroke-linejoin: round; }
+    .il-a09 .grao { fill: var(--solidos-suave, #FDF3D0); }
+    .il-a09 .reflexo { fill: var(--superficie, #FFFFFF); fill-opacity: 0.44; }
+    .il-a09 .contorno { fill: none; stroke: var(--texto, #0E1116); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .il-a09 .guia { stroke: var(--texto-secundario, #4A5260); stroke-width: 1.1; stroke-dasharray: 3 3; fill: none; }
+    .il-a09 .arco-ang { fill: none; stroke: var(--destaque, #1F5FD1); stroke-width: 1.5; }
+    .il-a09 .rot-tit { fill: var(--texto, #0E1116); font-size: 12px; font-weight: 600; }
+    .il-a09 .rot-dest { fill: var(--destaque, #1F5FD1); font-size: 12px; font-weight: 700; }
+  </style>
+
+  <rect x="1" y="1" width="518" height="418" rx="18" class="bg"/>
+  <text x="26" y="32" class="tag">Registro A · Análise Gravimétrica</text>
+  <text x="26" y="54" class="titulo">Funil analítico de haste longa · Cone 60° e ponta 45°</text>
+  <rect x="26" y="70" width="468" height="324" rx="14" class="palco"/>
+
+  <!-- Geometria exata de 60°: eixo cx=210, borda y=108 com dx=74 (x=136..284); encontra haste dx=8 (x=202..218) em dy = 66*sqrt(3) = 114,3 => y=222,3. Haste desce até chanfro 45° (x=202,y=354 a x=218,y=338; dx=16, dy=16) -->
+  <path d="M 134 106 L 286 106 L 284 109 L 218 223.3 L 218 338 L 202 354 L 202 223.3 L 136 109 Z" class="vidro-fundo"/>
+
+  <!-- Filete contínuo de filtrado preenchendo a haste longa -->
+  <polygon points="204,225 216,225 216,338.5 204,350.5" class="coluna-liq"/>
+
+  <!-- Cone interno de papel de filtro pregueado/dobrado (borda 10 px abaixo do vidro: y=118, dx=64 => x=146..274, vértice y = 118 + 64*1,732 = 228,8) -->
+  <path d="M 146 118 L 159 122 L 172 117 L 185 122 L 198 117 L 210 122 L 222 117 L 235 122 L 248 117 L 261 122 L 274 118 L 210 228.8 Z" class="papel"/>
+
+  <!-- Vincos radiais tracejados do papel pregueado -->
+  <line x1="172" y1="118" x2="210" y2="226" class="vinco"/>
+  <line x1="198" y1="118" x2="210" y2="226" class="vinco"/>
+  <line x1="222" y1="118" x2="210" y2="226" class="vinco"/>
+  <line x1="248" y1="118" x2="210" y2="226" class="vinco"/>
+
+  <!-- Precipitado sólido retido no vértice do cone (y=198 até y=228,5; em y=198 dx = 30,8/1,732 = 17,8 => x=192,2..227,8) -->
+  <path d="M 192.5 198 Q 210 203 227.5 198 L 210 228.5 Z" class="precipitado"/>
+  <circle cx="204" cy="206" r="1.7" class="grao"/>
+  <circle cx="214" cy="207" r="1.6" class="grao"/>
+  <circle cx="209" cy="213" r="1.8" class="grao"/>
+  <circle cx="206" cy="219" r="1.4" class="grao"/>
+  <circle cx="213" cy="217" r="1.5" class="grao"/>
+
+  <!-- Único reflexo plano acompanhando a parede de 60° à esquerda -->
+  <polygon points="141,113 147,113 203,210 198,210" class="reflexo"/>
+
+  <!-- Contorno externo 2,5 px -->
+  <path d="M 134 106 L 286 106 L 284 109 L 218 223.3 L 218 338 L 202 354 L 202 223.3 L 136 109 Z" class="contorno"/>
+
+  <!-- Arco discreto de indicação angular 60° próximo à base externa do cone -->
+  <path d="M 192 206 A 36 36 0 0 0 228 206" class="arco-ang"/>
+
+  <!-- Chamadas técnicas alinhadas à direita (fora da vidraria, zero cruzamentos) -->
+  <line x1="278" y1="120" x2="314" y2="120" class="guia"/>
+  <text x="322" y="118" class="rot-tit">Papel de filtro pregueado</text>
+  <text x="322" y="134" class="sub mono">borda 5–10 mm abaixo do vidro</text>
+
+  <line x1="252" y1="172" x2="314" y2="172" class="guia"/>
+  <text x="322" y="176" class="rot-dest mono">Ângulo do cone: 60,0°</text>
+
+  <line x1="232" y1="212" x2="314" y2="212" class="guia"/>
+  <text x="322" y="210" class="rot-tit">Precipitado retido</text>
+  <text x="322" y="226" class="sub mono">fase sólida no vértice</text>
+
+  <line x1="224" y1="342" x2="314" y2="342" class="guia"/>
+  <text x="322" y="338" class="rot-dest mono">Saída chanfrada a 45°</text>
+  <text x="322" y="354" class="sub">encosta na parede do béquer</text>
+
+  <text x="54" y="378" class="sub mono">ISO 4798 · Haste longa (150 mm) acelera a filtração por coluna líquida</text>
+</svg>
