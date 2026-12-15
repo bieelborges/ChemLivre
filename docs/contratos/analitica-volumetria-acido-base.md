@@ -7,7 +7,7 @@
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Caps. 14, 15 e 16 (p. 373–456) e Seção 9C (p. 254–262: capacidade tamponante $\beta$).
 - **CRC-84** (*CRC Handbook*, 84ª ed.): Indicadores ácido-base (p. 8-15) e $pK_a$ (p. 8-44 a 8-56).
-- Reaproveita: `GraficoSVG` e `FormulaViva`. **Atenção:** `src/lib/acidos-e-bases.ts` NÃO tem frações $lpha_i$ de protonação (é HSAB/nivelamento). Para $lpha_i(	ext{pH})$ use `fracoes(betas, L)` de `src/lib/equilibrio-complexos.ts` com $L=[	ext{H}^+]$ e $eta$ de protonação (α₀ = base totalmente desprotonada), ou escreva uma função nova no modelo do módulo.
+- Reaproveita: `GraficoSVG` e `FormulaViva`. **Atenção:** `src/lib/acidos-e-bases.ts` NÃO tem frações $\alpha_i$ de protonação (é HSAB/nivelamento). Para $\alpha_i(\text{pH})$ use `fracoes(betas, L)` de `src/lib/equilibrio-complexos.ts` com $L=[\text{H}^+]$ e $\beta$ de protonação (α₀ = base totalmente desprotonada), ou escreva uma função nova no modelo do módulo.
 
 ## 1. Dados: `src/data/analitica-volumetria-acido-base.json`
 - `acidos_e_bases`: $\text{HCl}$, ácido acético, ácido cloroacético, biftalato de potássio (KHP), ácido oxálico, ácido maleico, $\text{H}_3\text{PO}_4$, $\text{Na}_2\text{CO}_3$ e TRIS com seus $pK_a$ (**CRC-84** p. 8-44/8-45).

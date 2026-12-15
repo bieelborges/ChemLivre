@@ -9,7 +9,7 @@
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002): Apêndice 2 (p. 769–771).
 - **CRC-84** (*CRC Handbook*, 84ª ed.): $pK_a$ inorgânicos e orgânicos (p. 8-44 a 8-56) e $K_{sp}$ (p. 8-117 a 8-119).
 - Escopo curricular (só escopo, nunca citar): ementa de disciplina de graduação; sem código nem título interno.
-- Reaproveita: `GraficoSVG` e `FormulaViva`. **Atenção:** `src/lib/acidos-e-bases.ts` NÃO tem frações $lpha_i$ de protonação (é HSAB/nivelamento). Para $lpha_i(	ext{pH})$ use `fracoes(betas, L)` de `src/lib/equilibrio-complexos.ts` com $L=[	ext{H}^+]$ e $eta$ de protonação (α₀ = base totalmente desprotonada), ou escreva uma função nova no modelo do módulo.
+- Reaproveita: `GraficoSVG` e `FormulaViva`. **Atenção:** `src/lib/acidos-e-bases.ts` NÃO tem frações $\alpha_i$ de protonação (é HSAB/nivelamento). Para $\alpha_i(\text{pH})$ use `fracoes(betas, L)` de `src/lib/equilibrio-complexos.ts` com $L=[\text{H}^+]$ e $\beta$ de protonação (α₀ = base totalmente desprotonada), ou escreva uma função nova no modelo do módulo.
 
 ## 1. Dados: `src/data/analitica-atividade.json`
 - `ions_debye_huckel`: carga $Z_X$, diâmetro hidratado efetivo $\alpha_X$ (nm) e valores tabulados de $\gamma_X$ em $\mu \in \{0{,}001; 0{,}005; 0{,}01; 0{,}05; 0{,}1\text{ M}\}$ (Skoog-Fund8 Tab. 10.2, p. 278).
