@@ -2824,6 +2824,72 @@
       "trilha": "analitica",
       "tambem_em": [],
       "cena": "iodimetria-iodometria"
+    },
+    {
+      "id": "potencial-de-juncao-liquida",
+      "nome": "Potencial de junção líquida",
+      "definicao": "Diferença de potencial na fronteira entre duas soluções de eletrólitos diferentes: íons de mobilidades distintas difundem em ritmos diferentes e separam cargas. Uma ponte de KCl concentrado, de íons quase igualmente móveis, o reduz a poucos milivolts.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 22B-2, p. 507–508; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 21C, p. 601–602",
+      "revisao": "ia",
+      "modulo_principal": "potenciometria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "referencia-e-juncao"
+    },
+    {
+      "id": "potencial-de-contorno-membrana",
+      "nome": "Potencial de contorno de membrana",
+      "definicao": "Diferença de potencial entre as duas faces de uma membrana, criada por equilíbrios de troca ou de dissolução em cada interface, sem reação redox. Depende da razão das atividades do íon nas duas soluções.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 530 e 532–534 (Eq. 23-8 a 23-12)",
+      "revisao": "ia",
+      "modulo_principal": "potenciometria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "vidro-hidratado"
+    },
+    {
+      "id": "equacao-de-nikolsky-eisenman",
+      "nome": "Equação de Nikolsky–Eisenman",
+      "definicao": "Equação do eletrodo de membrana com interferente: o potencial segue o logaritmo da atividade do analito somada à de cada interferente, ponderada pelo coeficiente de seletividade (e por um expoente z_A/z_B quando as cargas diferem).",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Eq. 23-15, p. 534–535 (o livro a imprime sem esse nome e só para cargas unitárias; o nome e o expoente geral vêm do contrato do módulo)",
+      "revisao": "ia",
+      "modulo_principal": "potenciometria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "nikolsky-eisenman"
+    },
+    {
+      "id": "erro-alcalino",
+      "nome": "Erro alcalino",
+      "definicao": "Leitura de pH abaixo do valor verdadeiro em meio muito básico, porque o vidro passa a responder também a cátions monovalentes como o Na⁺. Com Corning 015 e Na⁺ 1 M, pH 12 lê 11,3.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 533–535 (Fig. 23-7)",
+      "revisao": "ia",
+      "modulo_principal": "potenciometria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "vidro-hidratado"
+    },
+    {
+      "id": "coeficiente-de-seletividade-potenciometrico",
+      "nome": "Coeficiente de seletividade potenciométrico",
+      "definicao": "Número k(A,B) que diz quanto o eletrodo do íon A responde ao interferente B: 1 é resposta igual, 20 é vinte vezes mais forte ao B, 0,001 é mil vezes mais fraca. Quanto menor, mais seletivo.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 534–535",
+      "revisao": "ia",
+      "modulo_principal": "potenciometria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "nikolsky-eisenman"
+    },
+    {
+      "id": "tampao-tisab",
+      "nome": "Tampão TISAB",
+      "definicao": "Tampão de ajuste da força iônica total: diluído 1:1 na amostra e nos padrões, iguala a força iônica e fixa o pH. Na dosagem de fluoreto, o livro o descreve com NaCl, citrato e acetato.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 23G-3, p. 546",
+      "revisao": "ia",
+      "modulo_principal": "potenciometria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "direta-e-tisab"
     }
   ]
 }

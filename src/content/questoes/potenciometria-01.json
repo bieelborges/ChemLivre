@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Para ligar o eletrodo de referência à amostra, usa-se uma ponte de KCl concentrado. Por que o KCl é o eletrólito ideal para reduzir o potencial de junção líquida?",
+  "alternativas": [
+    {
+      "texto": "Porque K⁺ e Cl⁻ têm mobilidades quase iguais (diferem em cerca de 4%) e o sal está concentrado: os dois íons difundem juntos e quase não separam cargas.",
+      "correta": true,
+      "porque": "A eficiência da ponte melhora com a concentração do sal e com a aproximação das mobilidades dos seus íons; o KCl saturado (pouco acima de 4 M) reúne as duas coisas e deixa o potencial na ordem de poucos mV ou menos (p. 508)."
+    },
+    {
+      "texto": "Porque o KCl não conduz corrente elétrica e assim isola as duas soluções uma da outra.",
+      "correta": false,
+      "porque": "A ponte precisa conduzir: ela fecha o circuito. O que importa é que a condução seja feita por íons de velocidades parecidas (p. 508)."
+    },
+    {
+      "texto": "Porque o Cl⁻ é bem mais veloz que o K⁺, o que compensa o H⁺ veloz da amostra ácida.",
+      "correta": false,
+      "porque": "É o contrário do critério: o ideal é que os dois íons do sal se movam com a mesma velocidade; compensar um íon rápido da amostra com outro assimétrico não anula a separação de cargas (p. 507–508)."
+    },
+    {
+      "texto": "Porque o potencial de junção com KCl é exatamente zero.",
+      "correta": false,
+      "porque": "Ele fica apenas pequeno, da ordem de poucos milivolts ou menos, desprezível em muitos casos, mas não em todas as medidas analíticas (p. 508)."
+    }
+  ],
+  "dicas": [
+    "Pense no que gera o potencial de junção: íons que difundem em velocidades diferentes.",
+    "O que torna a separação de cargas pequena é escolher um sal cujos dois íons tenham velocidades parecidas.",
+    "O livro cita que as mobilidades de K⁺ e Cl⁻ diferem em apenas 4%."
+  ],
+  "resolucao": "Sem ponte, em HCl 1 M | HCl 0,01 M, o H⁺ é várias vezes mais móvel que o Cl⁻ e surge um potencial de 30 mV ou mais (p. 507). Uma ponte de KCl concentrado (um pouco acima de 4 M, íons que diferem em 4% na mobilidade) leva esse potencial à ordem de poucos mV ou menos (p. 508).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 22B-2, p. 507–508 e Fig. 22-4; Skoog et al., Fundamentos, 8ª ed. (cópia em espanhol), Seção 21C, p. 601–602",
+    "dados": "as três alternativas erradas são nossas; os 4% e o 'poucos mV ou menos' são do livro."
+  },
+  "modulo": "potenciometria",
+  "revisao": "ia"
+}

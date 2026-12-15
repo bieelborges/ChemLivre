@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Um eletrodo de potássio com membrana de valinomicina tem k(K,Na) = 1,0 × 10⁻⁴ (responde 10⁴ vezes mais ao K⁺ que ao Na⁺). Medem-se soluções com atividade de K⁺ de 1,0 × 10⁻³ M. Qual a atividade máxima de Na⁺, em mol/L, para que o interferente cause no máximo 5% de erro na atividade medida?",
+  "min": 0,
+  "max": 1,
+  "passo": 0.01,
+  "unidade": "M",
+  "resposta": 0.5,
+  "tolerancia": 0.03,
+  "dicas": [
+    "O erro relativo por um interferente de mesma carga é k · a(Na⁺) ÷ a(K⁺).",
+    "Iguale esse erro a 0,05 e isole a(Na⁺).",
+    "a(Na⁺) = 0,05 × 1,0 × 10⁻³ ÷ 1,0 × 10⁻⁴."
+  ],
+  "resolucao": "Com cargas iguais, a atividade aparente é a(K⁺) + k · a(Na⁺) (Eq. 23-15, p. 534–535). O erro é k · a(Na⁺)/a(K⁺) = 0,05, logo a(Na⁺) = 0,05 × 1,0 × 10⁻³ ÷ 1,0 × 10⁻⁴ = 0,50 M. O painel âncora do módulo reproduz a conta.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Eq. 23-15 e definição de k, p. 534–535; valinomicina, p. 538",
+    "dados": "o valor de k = 10⁻⁴ vem da razão de 10⁴ do texto (p. 538); a atividade de K⁺ de 10⁻³ M e o critério de 5% são exemplo nosso, conferidos com atividadeMaximaInterferente em src/lib/instrumental-potenciometria.ts."
+  },
+  "modulo": "potenciometria",
+  "revisao": "ia"
+}

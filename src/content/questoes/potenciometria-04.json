@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um eletrodo de vidro tem resistência de 100 MΩ (10⁸ Ω). Ligado a um multímetro comum de 10 MΩ de entrada, qual o erro de carga da leitura de tensão da célula?",
+  "alternativas": [
+    {
+      "texto": "Cerca de −91%: só uns 9% da tensão da célula chegam ao medidor.",
+      "correta": true,
+      "porque": "E_r = −R_s/(R_M + R_s) = −100/(10 + 100) = −90,9%. A entrada de 10 MΩ do multímetro é valor típico nosso; a fórmula é a do Exemplo 23-1 (p. 542–543)."
+    },
+    {
+      "texto": "Cerca de −9%: o medidor perde um décimo do sinal.",
+      "correta": false,
+      "porque": "Esse é o erro de quem trocou os papéis das resistências (R_M = 10 R_s), isto é, um medidor de 1 GΩ para o mesmo vidro. Aqui o medidor é 10 vezes MENOR que o vidro."
+    },
+    {
+      "texto": "Cerca de −50%: as duas resistências dividem a tensão por igual.",
+      "correta": false,
+      "porque": "A divisão só seria igual se R_M fosse igual a R_s (100 MΩ). Com R_M = 10 MΩ, o medidor recebe só 10/110 da tensão."
+    },
+    {
+      "texto": "Nenhum erro: um multímetro tem resistência de entrada alta o bastante.",
+      "correta": false,
+      "porque": "Para 1% de erro o medidor precisa ter 100 vezes a resistência da célula, ou seja, 10 GΩ aqui; para 0,1%, 100 GΩ. Medidores de pH têm 10¹² Ω ou mais (p. 543)."
+    }
+  ],
+  "dicas": [
+    "Célula e medidor formam um divisor de tensão em série.",
+    "O medidor lê a queda sobre a sua própria resistência: R_M ÷ (R_M + R_s) da tensão da célula.",
+    "Use R_s = 100 MΩ e R_M = 10 MΩ."
+  ],
+  "resolucao": "A corrente é I = E/(R_s + R_M); o medidor lê E·R_M/(R_s + R_M) = E · 10/110 = 9,1% de E. O erro é −R_s/(R_M + R_s) = −90,9%. Para o Exemplo 23-1 (20 MΩ contra 100 MΩ) o mesmo cálculo dá −17% (p. 542–543).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 23F e Exemplo 23-1, p. 542–543; Skoog et al., Fundamentos, 8ª ed. (cópia em espanhol), Recuadro 21.4 e Tab. 21R.1, p. 623–624",
+    "dados": "o multímetro de 10 MΩ e o vidro de 100 MΩ são exemplo nosso (o livro diz que células com eletrodo íon-seletivo chegam a 100 MΩ ou mais); a conta foi conferida com erroDeCargaMedidor em src/lib/instrumental-potenciometria.ts."
+  },
+  "modulo": "potenciometria",
+  "revisao": "ia"
+}

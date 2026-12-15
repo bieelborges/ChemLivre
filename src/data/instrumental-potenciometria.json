@@ -1,0 +1,208 @@
+{
+  "_leia": "Dados do módulo M10 da trilha Instrumental (Potenciometria e eletrodos íon-seletivos). Fonte principal: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; as páginas aqui são as IMPRESSAS, lidas nos cabeçalhos 'Capítulo 23 Potenciometria N' e 'N Princípios de Análise Instrumental'). Apoio: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR; páginas dos cabeçalhos). Campos '_conferir' marcam leitura incerta de OCR; 'nosso' marca conta ou exemplo do projeto (não do livro). Todos os registros: revisao = ia.",
+  "temperatura": {
+    "T_K": 298.15,
+    "fonte": "o livro usa 0,0592 V a 25 °C (Eq. 23-12, p. 534); o modelo usa 2,303RT/F = 0,05916 V (INCLINACAO_NERNST de src/lib/redox.ts) e a escala com T/298,15.",
+    "revisao": "ia"
+  },
+  "eletrodos_referencia": {
+    "fonte": "Skoog-Inst5, Tab. 23-1, p. 527 (dados de Bates, 1978); Skoog-Fund8, Tab. 21.1, p. 600. Os valores vão frente ao eletrodo padrão de hidrogênio (EPH = 0,000 V por definição). Linhas de 10, 12, 38 e 40 °C vêm incompletas no OCR e não são usadas.",
+    "revisao": "ia",
+    "eph_v": 0,
+    "temperaturas_c": [15, 20, 25, 30, 35],
+    "itens": [
+      { "id": "calomelano-0-1m", "rotulo": "Calomelano 0,1 M KCl", "v": [0.3362, 0.3359, 0.3356, 0.3351, 0.3344] },
+      { "id": "calomelano-3-5m", "rotulo": "Calomelano 3,5 M KCl", "v": [0.254, 0.252, 0.250, 0.248, 0.246] },
+      { "id": "ecs", "rotulo": "Calomelano saturado (ECS)", "v": [0.2511, 0.2479, 0.2444, 0.2411, 0.2376] },
+      { "id": "agcl-3-5m", "rotulo": "Ag/AgCl 3,5 M KCl", "v": [0.212, 0.208, 0.205, 0.201, 0.197] },
+      { "id": "agcl-sat", "rotulo": "Ag/AgCl saturado", "v": [0.209, 0.204, 0.199, 0.194, 0.189] }
+    ],
+    "nota": "A 25 °C: ECS 0,2444 V e Ag/AgCl saturado 0,199 V. Os 0,241 V (ECS) e 0,197 V (Ag/AgCl 3,5 M) citados em rascunhos são os de 30 e 35 °C."
+  },
+  "juncao_liquida": {
+    "fonte": "Skoog-Inst5, Seção 22B-2, p. 507–508 e Fig. 22-4; Skoog-Fund8, Seção 21C, p. 601–602.",
+    "revisao": "ia",
+    "exemplo": "HCl 1 M | HCl 0,01 M",
+    "juncao_hcl_mv_ou_mais": 30,
+    "ponte_kcl": { "diferenca_mobilidade_pct": 4, "kcl_saturado_m_aprox": 4, "resultado": "alguns poucos milivolts ou menos", "alternativa_se_cloreto_interfere": "nitrato de potássio concentrado" },
+    "nota_visual": "O livro diz que o H⁺ é 'várias vezes' mais móvel que o Cl⁻; o desenho usa setas de comprimento ilustrativo (nosso), sem número de mobilidade."
+  },
+  "vidro_ph": {
+    "fonte": "Skoog-Inst5, Seção 23C-3, p. 531–535, Eq. 23-5 a 23-15 e Fig. 23-7.",
+    "revisao": "ia",
+    "composicao_corning_015_pct": { "Na2O": 22, "CaO": 6, "SiO2": 72 },
+    "resposta_ao_ph_ate": 9,
+    "alcalino": {
+      "ph_verdadeiro": 12,
+      "a_sodio_m": 1,
+      "ph_lido": 11.3,
+      "fonte": "Skoog-Inst5, p. 534 (Fig. 23-7, curva C: Corning 015 em Na⁺ 1 M registra pH 11,3 quando o real é 12)."
+    },
+    "alcalino_outro_ponto": {
+      "a_sodio_m": 0.1,
+      "ph_lido": 11.7,
+      "_conferir": "o OCR separa a frase; a leitura é 'pH 11,7 em solução 0,1 M do mesmo íon'. O modelo com um só k dá 11,85 (diferença de 0,15 pH); o livro lê o gráfico, nós usamos um k constante."
+    },
+    "k_h_na_derivado": {
+      "valor": 4.011872336e-12,
+      "origem": "nosso: k = 10^-11,3 − 10^-12 (atividade aparente menos a verdadeira, com a(Na⁺) = 1), a partir do ponto do livro acima; não é tabela do livro."
+    },
+    "acido_abaixo_de_ph": 0.5,
+    "acido_nota": "Em pH abaixo de 0,5 a leitura tende a ser alta; o livro diz que a magnitude não é muito reprodutível e as causas não são bem compreendidas (p. 535).",
+    "vidros_de_litio_e_bario": "O livro diz que existem vidros em que o Na⁺ e o Ca²⁺ são trocados por Li⁺ e Ba²⁺, com seletividade superior em pH alto (p. 531); para eletrodos projetados para meios fortemente alcalinos (curva E da Fig. 23-7) o k é apreciavelmente menor (p. 535). Não há tabela de k deles no texto local.",
+    "hidratacao": "A superfície precisa ser hidratada (cerca de 50 mg de água por cm³ de vidro); vidros não higroscópicos não respondem ao pH e o efeito da desidratação é reversível (p. 532).",
+    "conducao": "Dentro do gel hidratado, o H⁺ se move; no interior seco da membrana, os cátions monovalentes (Na⁺) carregam a corrente (p. 532–533).",
+    "erro_1mv_conc_h_pct": 4,
+    "erro_1mv_fonte": "Skoog-Inst5, p. 543: uma incerteza de 0,001 V leva a erro de cerca de 4% na concentração de H⁺ medida com eletrodo de vidro."
+  },
+  "sistemas_ancora": {
+    "fonte": "Veja cada item. Todos usam K (constante da célula) = 0 e mostram E relativo, em mV; o livro dá a forma da Eq. 23-15 (p. 534) e o significado de k (p. 535).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "vidro",
+        "rotulo": "Vidro de pH (Corning 015)",
+        "analito": "H⁺",
+        "interferente": "Na⁺",
+        "z_a": 1,
+        "z_b": 1,
+        "k_ab": 4.011872336e-12,
+        "k_origem": "derivado do ponto pH 12 → 11,3 em Na⁺ 1 M (p. 534); nosso",
+        "eixo": "pH",
+        "p_min": 0,
+        "p_max": 14,
+        "interferente_m": [0, 0.01, 0.1, 1],
+        "fonte": "Skoog-Inst5, p. 531 e 534 (Eq. 23-15)"
+      },
+      {
+        "id": "fluoreto",
+        "rotulo": "Fluoreto (cristal de LaF₃)",
+        "analito": "F⁻",
+        "interferente": "OH⁻",
+        "z_a": -1,
+        "z_b": -1,
+        "k_ab": 0.001,
+        "k_origem": "limite superior nosso, lido da Tab. 23-3 (p. 537): OH⁻ 0,1 M dá menos de 10% de interferência com F⁻ 10⁻³ M, isto é, k ≲ 0,1 × 10⁻³ ÷ 0,1. _conferir: o OCR da tabela é ruim e o texto da p. 536 diz que a interferência já é séria acima de pH 8.",
+        "eixo": "pF",
+        "p_min": 0,
+        "p_max": 6,
+        "interferente_m": [0, 0.0001, 0.01, 0.1],
+        "fonte": "Skoog-Inst5, Seção 23C-5, p. 536 (faixa linear até 10⁻⁶ M, 0,02 ppm; OH⁻ interfere acima de pH 8) e Tab. 23-3, p. 537"
+      },
+      {
+        "id": "potassio",
+        "rotulo": "Potássio (valinomicina em membrana líquida)",
+        "analito": "K⁺",
+        "interferente": "Na⁺",
+        "z_a": 1,
+        "z_b": 1,
+        "k_ab": 0.0001,
+        "k_origem": "p. 538: a membrana responde 10⁴ vezes mais ao K⁺ que ao Na⁺; pela definição de k (p. 535: resposta de 0,001 vale k = 0,001), k(K,Na) ≈ 10⁻⁴",
+        "eixo": "pK",
+        "p_min": 0,
+        "p_max": 6,
+        "interferente_m": [0, 0.01, 0.1, 1],
+        "fonte": "Skoog-Inst5, Seção 23C-6, p. 538; definição de k, p. 535"
+      }
+    ]
+  },
+  "membranas": {
+    "fonte": "Skoog-Inst5, Seções 23C-5 a 23E-1, p. 536–541, Tab. 23-2 (p. 530–531), Tab. 23-3 (p. 537) e Tab. 23-4 (p. 539).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "lafs",
+        "rotulo": "Cristal de LaF₃",
+        "alvo": "F⁻",
+        "mecanismo": "Monocristal de LaF₃ dopado com EuF₂, que aumenta a condutividade do cristal. Em cada face, LaF₃ ⇌ LaF₂⁺ + F⁻ cria uma carga que depende da concentração de F⁻ da solução (Eq. 23-16); o lado em contato com menos F⁻ fica positivo. O livro local não explica a condução por vagas: [PENDENTE_FONTE].",
+        "faixa": "linear da solução saturada até 10⁻⁶ M (0,02 ppm); abaixo disso a solubilidade do LaF₃ contribui",
+        "interferencia": "o único interferente direto é o OH⁻ (sério em pH acima de 8); em pH abaixo de 5 forma-se HF não dissociado, que o eletrodo não vê",
+        "fonte": "Skoog-Inst5, p. 535–536"
+      },
+      {
+        "id": "valinomicina",
+        "rotulo": "Valinomicina (membrana líquida)",
+        "alvo": "K⁺",
+        "mecanismo": "A valinomicina é um éter macrocíclico neutro que se liga ao K⁺ como uma gaiola; a membrana líquida (difenil-éter) separa as duas soluções e responde 10⁴ vezes mais ao K⁺ que ao Na⁺.",
+        "faixa": "10⁰ a cerca de 10⁻⁶ M (Tab. 23-4; _conferir: a coluna do OCR está desalinhada)",
+        "interferencia": "k(K,Na) ≈ 10⁻⁴ (p. 538)",
+        "fonte": "Skoog-Inst5, p. 538–539"
+      },
+      {
+        "id": "calcio",
+        "rotulo": "Trocador de cálcio (dialquilfosfato)",
+        "alvo": "Ca²⁺",
+        "mecanismo": "Um diéster do ácido fosfórico, dissolvido num solvente polar (ou imobilizado em PVC), tem um próton ácido; duas moléculas ligam um Ca²⁺ e formam dialquilfosfato de cálcio, e o equilíbrio de troca nas duas faces gera o potencial.",
+        "faixa": "10⁰ a 5 × 10⁻⁷ M (Tab. 23-4)",
+        "interferencia": "a tabela lista vários íons que dão 10% de erro; os números saíram do OCR em ordem bagunçada e não são usados aqui",
+        "fonte": "Skoog-Inst5, p. 537–539"
+      },
+      {
+        "id": "gas",
+        "rotulo": "Sonda de gás (CO₂)",
+        "alvo": "CO₂ dissolvido",
+        "mecanismo": "O gás atravessa uma membrana microporosa e muda o pH de um filme de solução interna (CO₂ + H₂O ⇌ H⁺ + HCO₃⁻); um eletrodo de vidro dentro do filme lê essa mudança. Nenhum eletrodo toca a amostra (Eq. 23-20).",
+        "faixa": "o sinal segue log [CO₂] da amostra",
+        "interferencia": "só gases dissolvidos que atravessam a membrana e alteram o pH da solução interna",
+        "fonte": "Skoog-Inst5, Seção 23E-1, p. 540–541"
+      },
+      {
+        "id": "isfet",
+        "rotulo": "ISFET (transistor de efeito de campo)",
+        "alvo": "H⁺ (e outros, com polímero)",
+        "mecanismo": "A porta isolante de Si₃N₄ adsorve H⁺ de modo parecido com a superfície do vidro; a variação de prótons adsorvidos muda a voltagem da porta e a condutividade do canal, que se mede eletronicamente.",
+        "faixa": "o sinal é proporcional ao logaritmo da concentração de H⁺",
+        "interferencia": "com um polímero que complexa outra espécie, o dispositivo responde a ela",
+        "fonte": "Skoog-Inst5, Seção 23D, p. 538–540"
+      }
+    ]
+  },
+  "medidor": {
+    "fonte": "Skoog-Inst5, Seção 23F, Exemplo 23-1 e Fig. 23-13, p. 542–543; Skoog-Fund8, Recuadro 21.4 e Tab. 21R.1, p. 623–624.",
+    "revisao": "ia",
+    "exemplo_23_1": { "e_v": 0.8, "r_celula_ohm": 20000000, "r_medidor_ohm": 100000000, "erro_pct_livro": -17, "e_lido_v_livro": 0.667, "pagina": "542–543" },
+    "regra_do_livro": "para 1% de erro a resistência do medidor deve ser 100 vezes a da célula; para 0,1%, 1000 vezes (p. 543). Células com eletrodos íon-seletivos chegam a 100 MΩ ou mais; os medidores têm 10¹² Ω ou mais (p. 543).",
+    "tab_21r1": {
+      "_conferir": "As colunas vieram do OCR com R_M e R_s separados; as razões e os erros foram conferidos com a fórmula E_r = −R_s ÷ (R_M + R_s).",
+      "linhas": [
+        { "rm_sobre_rs": 0.5, "erro_pct": -67 },
+        { "rm_sobre_rs": 2.5, "erro_pct": -29 },
+        { "rm_sobre_rs": 25, "erro_pct": -3.8 },
+        { "rm_sobre_rs": 50, "erro_pct": -2.0 },
+        { "rm_sobre_rs": 500, "erro_pct": -0.2 }
+      ]
+    },
+    "r_vidro_ohm_contrato": 100000000,
+    "r_vidro_nota": "100 MΩ = 10⁸ Ω é a ordem de grandeza do livro (p. 543: 'pode ser de 100 MΩ ou maior').",
+    "voltimetro_digital_ohm": [100000000000, 1000000000000],
+    "voltimetro_digital_fonte": "Skoog-Fund8, p. 624: voltímetros digitais de 10¹¹ a 10¹² Ω",
+    "multimetro_comum_ohm": 10000000,
+    "multimetro_nota": "nosso: 10 MΩ é a entrada típica de um multímetro comum; o livro não cita esse valor. A conta (9% do sinal chega) é aritmética sobre o divisor de tensão."
+  },
+  "tisab": {
+    "fonte": "Skoog-Inst5, Seção 23G-3, p. 546 (NaCl + tampão de citrato + tampão de acetato; diluição 1:1; fixa a força iônica e o pH; fluoreto em água potável, cerca de 1 ppm, precisão relativa de cerca de 5%); janela de pH do fluoreto, p. 536.",
+    "revisao": "ia",
+    "componentes_do_livro": ["cloreto de sódio", "tampão de citrato", "tampão de acetato"],
+    "diluicao": "1:1 (amostra ou padrão : diluente)",
+    "janela_ph": { "hf_abaixo_de": 5, "oh_interfere_acima_de": 8, "fonte": "p. 536" },
+    "funcoes_com_fonte": [
+      "igualar a força iônica de amostra e padrões, e com ela o coeficiente de atividade do F⁻ (p. 546)",
+      "fixar o pH numa janela em que não há HF nem OH⁻ interferindo (p. 546 e 536)"
+    ],
+    "funcao_sem_fonte": "Liberar o F⁻ preso a Al³⁺ ou Fe³⁺ por um complexante é descrito em manuais de eletrodos, mas o texto de Skoog local NÃO diz que o citrato faz isso. [PENDENTE_FONTE]",
+    "pendente": "Concentrações do TISAB, nome e papel do CDTA e o valor exato do pH do tampão: [PENDENTE_FONTE].",
+    "ilustracao": {
+      "mu_padroes": 0.001,
+      "mu_amostras": [0.001, 0.01, 0.05, 0.1],
+      "mu_diluente": 0.1,
+      "alfa_f_nm": 0.35,
+      "origem": "nosso: μ dos padrões, das amostras e do diluente são exemplos; o diluente de 0,1 M fica dentro do limite de Debye–Hückel (μ ≤ 0,1) e NÃO é a concentração real do TISAB. O α do F⁻ é o da linha de 0,35 nm de Kielland (a de OH⁻ no módulo de atividade); _conferir o F⁻ na Tab. 10.2 de Fund8, p. 278."
+    }
+  },
+  "ph_operacional": {
+    "fonte": "Skoog-Inst5, Eq. 23-30 e texto, p. 548; erros que afetam o pH, p. 546–547 (item 5: valores absolutos mais confiáveis que 0,01 unidade de pH geralmente não se obtêm); tampões NIST, Tab. 23-6.",
+    "revisao": "ia",
+    "equacao": "pH_D = pH_S − (E_D − E_S) ÷ 0,0592 (a 25 °C)",
+    "incerteza_ph": 0.01
+  }
+}

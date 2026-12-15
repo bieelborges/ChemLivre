@@ -1,0 +1,46 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Na dosagem direta de fluoreto em água potável com o eletrodo de LaF₃, a amostra e os padrões são diluídos 1:1 com TISAB. Complete o que a mistura faz e do que ela é feita, segundo o livro.",
+  "lacunas": [
+    {
+      "rotulo": "O que o TISAB iguala em amostra e padrões, para que o coeficiente de atividade do F⁻ seja o mesmo",
+      "opcoes": [
+        "a força iônica",
+        "a temperatura",
+        "a resistência do eletrodo"
+      ],
+      "correta": "a força iônica"
+    },
+    {
+      "rotulo": "A janela de pH em que o eletrodo mede o F⁻ total (abaixo, forma-se HF; acima, o OH⁻ interfere)",
+      "opcoes": [
+        "pH 5 a 8",
+        "pH 0 a 5",
+        "pH 8 a 14"
+      ],
+      "correta": "pH 5 a 8"
+    },
+    {
+      "rotulo": "De que é feita a mistura descrita pelo livro",
+      "opcoes": [
+        "NaCl, tampão de citrato e tampão de acetato",
+        "HCl e NaOH",
+        "KCl saturado e AgCl"
+      ],
+      "correta": "NaCl, tampão de citrato e tampão de acetato"
+    }
+  ],
+  "dicas": [
+    "O eletrodo lê atividade (γ vezes concentração): para ler concentração, γ precisa ser igual nos padrões e na amostra.",
+    "Abaixo de pH 5 parte do F⁻ vira HF, que o eletrodo não vê; acima de pH 8 o OH⁻ interfere.",
+    "O livro cita o sal e dois tampões."
+  ],
+  "resolucao": "O TISAB fixa a força iônica, e com ela o γ do F⁻, nas duas soluções, e fixa o pH (p. 546); a janela vem do comportamento do eletrodo, com HF abaixo de pH 5 e OH⁻ acima de pH 8 (p. 536). O texto local descreve NaCl, tampão de citrato e tampão de acetato (p. 546). A terceira função citada em manuais, complexar Al³⁺ e Fe³⁺, não consta do livro local e por isso não é cobrada aqui.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 23G-3, p. 546; Seção 23C-5, p. 536",
+    "dados": "as opções erradas são nossas; a função complexante e o CDTA ficam [PENDENTE_FONTE] e foram deixados fora da questão."
+  },
+  "modulo": "potenciometria",
+  "revisao": "ia"
+}

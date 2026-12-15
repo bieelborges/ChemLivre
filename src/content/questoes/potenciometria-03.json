@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada tipo de eletrodo ao mecanismo físico pelo qual o sinal aparece.",
+  "itens": [
+    {
+      "id": "vidro",
+      "texto": "Vidro de silicato (eletrodo de pH)"
+    },
+    {
+      "id": "lafs",
+      "texto": "Cristal de LaF₃ dopado com EuF₂ (fluoreto)"
+    },
+    {
+      "id": "valinomicina",
+      "texto": "Membrana líquida com valinomicina (potássio)"
+    },
+    {
+      "id": "gas",
+      "texto": "Sonda de gás para CO₂"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "troca-gel",
+      "texto": "Troca de H⁺ com cátions num gel hidratado; Na⁺ carrega a corrente no interior seco"
+    },
+    {
+      "id": "ionizacao",
+      "texto": "Ionização da superfície do cristal (LaF₃ ⇌ LaF₂⁺ + F⁻) que depende do F⁻ da solução"
+    },
+    {
+      "id": "macrociclo",
+      "texto": "Éter macrocíclico neutro que se liga ao K⁺ e responde 10⁴ vezes mais a ele que ao Na⁺"
+    },
+    {
+      "id": "filme",
+      "texto": "O gás atravessa uma membrana microporosa e muda o pH de um filme lido por um eletrodo de vidro"
+    }
+  ],
+  "resposta": {
+    "vidro": "troca-gel",
+    "lafs": "ionizacao",
+    "valinomicina": "macrociclo",
+    "gas": "filme"
+  },
+  "dicas": [
+    "Quatro mecanismos: troca iônica, ionização de cristal, complexação por macrociclo e difusão de gás.",
+    "Só a sonda não toca o analito com o eletrodo: ela lê o pH de um filme interno.",
+    "A valinomicina é o éter macrocíclico neutro; o LaF₃ é o cristal dopado."
+  ],
+  "resolucao": "Vidro: H⁺ + Na⁺Gl⁻ ⇌ Na⁺ + H⁺Gl⁻ no gel e condução por Na⁺ no interior (p. 532–533). LaF₃: LaF₃ ⇌ LaF₂⁺ + F⁻ nas duas faces, com o EuF₂ aumentando a condutividade (p. 536). Valinomicina: éter macrocíclico neutro com forte afinidade pelo K⁺ (p. 538). Sonda de CO₂: o gás passa pela membrana e muda o pH do filme interno (p. 540–541).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seções 23C-3, 23C-5, 23C-6 e 23E-1, p. 532–533, 536, 538 e 540–541",
+    "dados": "os rótulos dos mecanismos são nossos, a partir do texto do livro."
+  },
+  "modulo": "potenciometria",
+  "revisao": "ia"
+}

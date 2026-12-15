@@ -1,0 +1,189 @@
+---
+numero: 1
+titulo: "Potenciometria e eletrodos íon-seletivos"
+area: redox
+resumo: "Como uma membrana lê um íon: equação de Nikolsky–Eisenman e seletividade, eletrodos de referência e potencial de junção, vidro hidratado e erro alcalino, cristais, líquidos, gás e ISFET, o medidor de alta impedância e o TISAB."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 1 da trilha Instrumental (M10 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF).
+  As páginas citadas são as IMPRESSAS, conferidas nos cabeçalhos dessa cópia: Seção 22B-2 = p. 507–508; Tab. 23-1 = p. 527; Tab. 23-2 = p. 530–531;
+  vidro Corning 015 = p. 531; hidratação = p. 532; Eq. 23-5 a 23-8 = p. 532–533; Eq. 23-11 a 23-15 e o pH lido de 11,3 = p. 534; coeficientes de seletividade e erro ácido = p. 535;
+  LaF3 = p. 536; Tab. 23-3 = p. 537; valinomicina = p. 538; Tab. 23-4 = p. 539; ISFET = p. 538–540; sondas de gás = p. 540–541; Exemplo 23-1 e Fig. 23-13 = p. 542–543;
+  Fig. 23-14, TISAB e uso de eletrodo de vidro = p. 546; erros do eletrodo de vidro = p. 546–547; definição operacional do pH (Eq. 23-30) = p. 548.
+  [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR; páginas dos cabeçalhos): Tab. 21.1 = p. 600; Seção 21C = p. 601–602;
+  Recuadro 21.4 = p. 623–624; Tab. 21R.1 = p. 624. Números: src/data/instrumental-potenciometria.json. Modelo: src/lib/instrumental-potenciometria.ts.
+  DIVERGÊNCIAS DO CONTRATO: (1) Tab. 23-3 está na p. 537 e Tab. 23-4 na p. 539 (o contrato revisado dizia 536 e 538); a valinomicina (10⁴ vezes mais sensível ao K⁺ que ao Na⁺) está no texto da p. 538;
+  (2) o texto local do TISAB (p. 546) lista NaCl, tampão de citrato e tampão de acetato e diz que a mistura fixa a força iônica e o pH; NÃO diz que o citrato complexa Al³⁺ ou Fe³⁺,
+  então essa terceira função, o CDTA, as concentrações e o pH exato do tampão ficam [PENDENTE_FONTE]; (3) o nome "sonda de Severinghaus" e o nome "Nikolsky" não aparecem nos textos locais
+  (o livro imprime a Eq. 23-15 sem nome e cita Eisenman, 1962, na nota da p. 533): usamos "sonda de gás" e mantemos "Nikolsky–Eisenman" por decisão do contrato; (4) o livro imprime a Eq. 23-15 só para
+  cargas unitárias; a forma com o expoente z_A/z_B é a do modelo (contrato); (5) o k(H,Na) do vidro não é tabelado: foi derivado por nós do ponto pH 12 → 11,3 em Na⁺ 1 M (p. 534); com Na⁺ 0,1 M o modelo dá 11,85 e o livro
+  lê 11,7 no gráfico; (6) o k(F,OH) vem de uma leitura de OCR ruim da Tab. 23-3 (OH⁻ 0,1 M dá menos de 10% com F⁻ 10⁻³ M) e é limite superior nosso; (7) a faixa linear da valinomicina (Tab. 23-4) e os interferentes do Ca²⁺ saíram
+  desalinhados no OCR e não são usados como número; (8) o livro diz que o EuF₂ aumenta a condutividade do LaF3, mas não explica por vagas; (9) exemplos NOSSOS: multímetro de 10 MΩ, μ do TISAB ilustrativo (0,1 M), setas de
+  mobilidade, E = 0,800 V do Exemplo 23-1 reaproveitado; (10) as páginas Equipamento 2 (pHmetro e eletrodo de vidro) e Bancada A-6 ainda não existem: ficam citadas sem link; (11) a escala dupla (vs EPH / vs Ag/AgCl) é a decisão 1 do contrato.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import SimuladorMembranaNikolsky from '../../components/instrumental-potenciometria/SimuladorMembranaNikolsky.svelte';
+import PotencialJuncaoEImpedancia from '../../components/instrumental-potenciometria/PotencialJuncaoEImpedancia.svelte';
+import EletrodosDeReferencia from '../../components/instrumental-potenciometria/EletrodosDeReferencia.svelte';
+import VidroHidratadoEErros from '../../components/instrumental-potenciometria/VidroHidratadoEErros.svelte';
+import FamiliaDeMembranas from '../../components/instrumental-potenciometria/FamiliaDeMembranas.svelte';
+import PapelDoTisab from '../../components/instrumental-potenciometria/PapelDoTisab.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="nikolsky-eisenman" titulo="Seletividade de membrana: o interferente que achata a curva" ancora>
+  <SimuladorMembranaNikolsky
+    client:visible
+    descricao="Corte esquemático de um eletrodo íon-seletivo com a solução do analito à esquerda, a membrana ao centro, com dez sítios na face externa, e a solução interna fixa à direita. Três botões escolhem o eletrodo: vidro de pH, fluoreto ou potássio. Passos mudam a atividade do interferente e o valor de pH, pF ou pK da amostra. Abaixo, um gráfico do potencial relativo em milivolts contra pH, pF ou pK mostra a resposta ideal tracejada e a resposta real, que se achata no extremo diluído. A leitura diz o valor lido, o erro e a parte do sinal que vem do interferente."
+  />
+  <Legenda>
+    Escolha o eletrodo e suba o interferente: a curva de Nernst se achata no extremo diluído. Ali o <Termo id="coeficiente-de-seletividade-potenciometrico">coeficiente de seletividade</Termo> k decide o sinal, como prevê a <Termo id="equacao-de-nikolsky-eisenman">equação de Nikolsky–Eisenman</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A equação, o k e os três sistemas do painel">
+    **Sem reação redox.** Num eletrodo de membrana o potencial observado é um tipo de potencial de junção que se desenvolve através de uma membrana entre a solução do analito e a de referência; nada se oxida nem se reduz na superfície *(Inst5, p. 530 e 534)*. Cada face troca ou dissolve íons com a solução, e a diferença entre as duas faces vira o sinal.
+
+    **A equação.** Com interferente B, o potencial passa a seguir o logaritmo de a_A + k·a_B, em vez de só a_A *(Eq. 23-15, p. 534–535)*. O painel usa a forma geral E = K + (RT/z_A F) ln(a_A + k·a_B^(z_A/z_B)), cujo expoente z_A/z_B o livro não imprime (ele só mostra cargas unitárias): é a forma do modelo, conferida com a Eq. 23-15 para z = 1. K reúne os termos constantes (referências, solução interna e potencial de assimetria, p. 534), por isso o gráfico mostra E relativo, com K = 0.
+
+    **O que k diz.** k = 1: o eletrodo responde igual aos dois íons; k = 20: responde 20 vezes mais forte ao B; k = 0,001: o B pesa mil vezes menos *(p. 534–535)*. O erro por interferente é 100·k·a_B^(z_A/z_B)/a_A; o painel chama de "patamar" o ponto em que ele chega a 5% (critério nosso).
+
+    **Os três sistemas.** Vidro de pH com Na⁺: o k não vem de tabela; foi tirado do ponto do livro, pH 12 lido como 11,3 em Na⁺ 1 M *(p. 534)*, e dá k ≈ 4 × 10⁻¹². Fluoreto com OH⁻: o livro diz que o OH⁻ é o único interferente direto e que a interferência é séria acima de pH 8 *(p. 536)*; o k = 10⁻³ do painel é um limite superior lido da Tab. 23-3 *(p. 537; OCR ruim, a conferir)*. Potássio com Na⁺: a membrana de valinomicina responde 10⁴ vezes mais ao K⁺, logo k ≈ 10⁻⁴ *(p. 538 e definição de k, p. 535)*.
+
+    **Os sítios.** Os dez quadradinhos da face externa mostram o peso do interferente no sinal, k·a_B/(a_A + k·a_B). No vidro isso é a troca iônica do H⁺ do gel pelo cátion da solução *(p. 533)*; nas outras membranas é a mesma razão da equação, sem desenho de sítios no livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="referencia-e-juncao" titulo="Eletrodos de referência e o potencial de junção líquida">
+  <PotencialJuncaoEImpedancia
+    client:visible
+    modo="juncao"
+    descricao="Duas soluções lado a lado, separadas por uma fronteira tracejada, a concentrada à esquerda e a diluída à direita. Dois botões alternam entre sem ponte, com ácido clorídrico 1 M contra 0,01 M, e com ponte de cloreto de potássio concentrado. Setas mostram a velocidade de difusão do cátion e do ânion; sem ponte a seta do hidrogênio é bem mais longa e a fronteira acumula sinais de mais e de menos."
+  />
+  <EletrodosDeReferencia
+    client:visible
+    descricao="Régua com cinco eletrodos de referência, do calomelano 0,1 M ao Ag/AgCl saturado, com o potencial de cada um. Um botão troca a escala entre milivolts contra o eletrodo padrão de hidrogênio e contra o Ag/AgCl saturado, e um passo muda a temperatura de 15 a 35 graus."
+  />
+  <Legenda>
+    Sem ponte, o H⁺ corre à frente do Cl⁻, as cargas se separam e surge um <Termo id="potencial-de-juncao-liquida">potencial de junção</Termo> de 30 mV ou mais. Com KCl concentrado, K⁺ e Cl⁻ andam juntos e ele cai a poucos mV. Cada referência tem o seu valor.
+  </Legenda>
+  <EntendaMelhor titulo="Tab. 23-1 e a ponte de KCl">
+    **A junção.** Quando duas soluções de composições diferentes se tocam, os íons difundem para o lado diluído com velocidades diferentes; o lado diluído fica positivo se o cátion for mais rápido, e a carga que aparece freia a diferença até um equilíbrio *(Inst5, Seção 22B-2, p. 507–508, Fig. 22-4)*. Em HCl 1 M | HCl 0,01 M o H⁺ é várias vezes mais móvel que o Cl⁻ e o potencial chega a 30 mV ou mais *(p. 507)*. O comprimento das setas do painel é ilustrativo: o livro não dá a razão.
+
+    **A ponte.** O potencial diminui quando entre as soluções entra um eletrólito concentrado cujos íons têm mobilidades parecidas. O KCl saturado (pouco acima de 4 M) é ideal porque as mobilidades de K⁺ e Cl⁻ diferem em só 4%; deixa o potencial da ordem de poucos mV ou menos. Se o cloreto interfere, serve nitrato de potássio concentrado *(p. 508; Fund8, Seção 21C, p. 601–602)*.
+
+    **Os potenciais.** A 25 °C, frente ao eletrodo padrão de hidrogênio: calomelano 0,1 M +0,3356 V; calomelano 3,5 M +0,250 V; calomelano saturado (ECS) +0,2444 V; Ag/AgCl 3,5 M +0,205 V; Ag/AgCl saturado +0,199 V *(Inst5, Tab. 23-1, p. 527; Fund8, Tab. 21.1, p. 600)*. O 0,2411 V do ECS é o valor a 30 °C e o 0,197 V do Ag/AgCl 3,5 M é o de 35 °C. Todos caem com a temperatura. O botão de escala só desloca o zero: 1,06 V frente ao EPH (ponto de equivalência do Fe²⁺ com Ce⁴⁺, no módulo de volumetria redox) vira 0,816 V frente ao ECS.
+
+    **Na prática.** O calomelano costuma substituir o Ag/AgCl em amostras com proteínas, porque o Ag⁺ reage com elas *(p. 546)*. A variação do potencial de junção entre o padrão e a amostra é uma incerteza fundamental do pH que não se corrige: valores absolutos mais confiáveis que 0,01 unidade de pH geralmente não se obtêm *(p. 547)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="vidro-hidratado" titulo="Vidro hidratado: como o H⁺ vira sinal e onde o erro entra">
+  <VidroHidratadoEErros
+    client:visible
+    descricao="Corte da membrana de vidro: solução do analito, camada de gel hidratado, vidro seco no meio, gel interno e solução interna. Vinte pontos na face do gel mostram o que ocupa os sítios, hidrogênio em círculos e sódio em quadrados. Uma faixa de pH de 0 a 14 marca o erro ácido abaixo de 0,5, a faixa linear até 9 e o erro alcalino acima. Passos mudam o pH e o sódio da amostra, e um botão seca o eletrodo."
+  />
+  <Legenda>
+    O gel hidratado troca H⁺ com o vidro e cria o <Termo id="potencial-de-contorno-membrana">potencial de contorno</Termo>. Em pH alto o Na⁺ passa a ocupar sítios e a leitura cai: <Termo id="erro-alcalino">erro alcalino</Termo>. Abaixo de pH 0,5 a leitura sobe. Seque o eletrodo e a resposta some.
+  </Legenda>
+  <EntendaMelhor titulo="Hidratação, condução e os erros do vidro">
+    **Hidratação.** A superfície precisa estar hidratada, com cerca de 50 mg de água por cm³ de vidro; vidros sem esse gel não respondem ao pH, e um eletrodo seco em dessecador perde a sensibilidade, que volta ao mergulhá-lo em água *(Inst5, Seção 23C-3, p. 532)*. A hidratação é uma troca de cátions monovalentes do retículo por prótons, H⁺ + Na⁺Gl⁻ ⇌ Na⁺ + H⁺Gl⁻ *(Eq. 23-5)*. Cátions di e trivalentes ficam presos demais para trocar. O equilíbrio é tão deslocado que o gel é quase todo ácido silícico, exceto em meio muito alcalino *(p. 532)*.
+
+    **Condução.** No gel, o H⁺ se move; no interior seco, o Na⁺ carrega a carga; nas interfaces, o H⁺ entra e sai do vidro *(Eq. 23-6 e 23-7, p. 532)*. A face onde há mais dissociação fica negativa e a razão das atividades de H⁺ dos dois lados define o potencial de contorno, E = L′ + 0,0592 log a₁ = L′ − 0,0592 pH *(Eq. 23-8 a 23-12, p. 533–534)*. Aqui o potencial é de contorno, sem reação redox.
+
+    **O vidro.** O Corning 015 tem cerca de 22% de Na₂O, 6% de CaO e 72% de SiO₂ e responde ao pH até cerca de 9; acima disso começa a responder ao sódio e a outros cátions monovalentes. Há vidros em que Na⁺ e Ca²⁺ são trocados por Li⁺ e Ba²⁺, com seletividade melhor em pH alto *(p. 531)*.
+
+    **Erro alcalino.** Em pH 12, o Corning 015 registrou pH 11,3 numa solução de Na⁺ 1 M, e o livro lê 11,7 numa de 0,1 M *(Fig. 23-7, p. 534)*; o erro é sempre negativo, porque o eletrodo responde também ao sódio. O painel usa um k só, tirado do ponto de Na⁺ 1 M, e por isso dá 11,85 para 0,1 M: a diferença de 0,15 mostra que o k constante é aproximação. Eletrodos projetados para meios fortemente alcalinos (curva E da Fig. 23-7) têm um k bem menor *(p. 535)*.
+
+    **Erro ácido.** Abaixo de pH 0,5, o vidro típico lê pH alto; o tamanho depende de vários fatores, não é muito reprodutível e as causas não são bem compreendidas *(p. 535)*: o painel não traz número.
+
+    **Outros erros.** Desidratação; amostras de baixa força iônica, com erros de 1 ou 2 unidades de pH por junções de potencial não reprodutíveis; erro no pH do tampão-padrão *(p. 546–547)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="outras-membranas" titulo="Cristais, líquidos, gás e transistor: outras formas de reconhecer um íon">
+  <FamiliaDeMembranas
+    client:visible
+    descricao="Cinco botões escolhem o tipo de membrana: cristal de fluoreto de lantânio, valinomicina, trocador de cálcio, sonda de gás de dióxido de carbono e transistor ISFET. Para cada um, um esquema simples e uma ficha dizem como o íon é reconhecido, a faixa de resposta e o que interfere."
+  />
+  <Legenda>
+    Cada membrana reconhece o íon de um jeito: troca de F⁻ no cristal de LaF₃, gaiola de valinomicina para o K⁺, éster de fósforo para o Ca²⁺, pH de um filme atrás de uma membrana de gás, ou H⁺ adsorvido na porta de um transistor.
+  </Legenda>
+  <EntendaMelhor titulo="Tab. 23-2: o que as membranas têm em comum">
+    **Três propriedades.** Solubilidade quase nula na amostra, alguma condutividade elétrica (em geral por migração de íons de carga unitária) e reatividade seletiva ao analito, por troca iônica, cristalização ou complexação *(Inst5, Seção 23C-2, p. 530)*. A Tab. 23-2 separa cristalinas (monocristal e policristalinas) de não cristalinas (vidro, líquido e líquido imobilizado em polímero) *(p. 530–531)*.
+
+    **LaF₃.** Monocristal dopado com EuF₂, que aumenta a condutividade; em cada face LaF₃ ⇌ LaF₂⁺ + F⁻ cria uma carga que depende do F⁻ da solução, e o potencial segue E = L + 0,0592 pF *(Eq. 23-16, p. 536)*. A resposta é linear até 10⁻⁶ M (0,02 ppm), abaixo da qual a solubilidade do cristal contribui. O único interferente direto é o OH⁻, sério acima de pH 8; abaixo de pH 5 o F⁻ vira HF, que o eletrodo não vê *(p. 536)*. O livro não explica a condução por vagas: o lugar vazio do desenho é a explicação usual *[PENDENTE_FONTE]*. Os cristais de haletos de prata misturados com Ag₂S fazem eletrodos de haleto, prata e sulfeto *(p. 536; Tab. 23-3, p. 537)*.
+
+    **Líquidas.** Um trocador ou um macrociclo neutro dissolvido num líquido imiscível, hoje quase sempre imobilizado em PVC. O trocador de cálcio é um diéster do ácido fosfórico (R de 8 a 16 carbonos): duas moléculas ligam um Ca²⁺ e formam dialquilfosfato de cálcio; a faixa vai de 10⁰ a 5 × 10⁻⁷ M *(p. 537–539; Tab. 23-4)*. Uma membrana de valinomicina, éter macrocíclico neutro, responde 10⁴ vezes mais ao K⁺ que ao Na⁺ *(p. 538)*. Esses eletrodos medem atividade, não concentração *(p. 538)*.
+
+    **Sonda de gás.** O gás atravessa uma membrana microporosa e muda o pH de um filme de solução interna (CO₂ + H₂O ⇌ H⁺ + HCO₃⁻); um eletrodo de vidro dentro do filme lê essa mudança, e E = L″ + 0,0592 log [CO₂] *(Seção 23E-1, Eq. 23-20, p. 540–541)*. Só gases que passam e mexem no pH interferem.
+
+    **ISFET.** Num transistor de efeito de campo a porta é coberta com nitreto de silício; o H⁺ adsorvido muda a voltagem da porta e a condutividade do canal, proporcional ao logaritmo da concentração de H⁺. Tem 1 a 2 mm² e resposta rápida, e só chegou ao mercado no início dos anos 1990 *(Seção 23D, p. 538–540)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="impedancia-do-medidor" titulo="Por que um multímetro comum não mede pH">
+  <PotencialJuncaoEImpedancia
+    client:visible
+    modo="impedancia"
+    descricao="Desenho de um circuito em série: a célula de 0,800 volt, o resistor do eletrodo de vidro e o medidor. Uma barra mostra a parte da tensão lida pelo medidor e a parte perdida na célula. Dois passos escolhem a resistência de entrada do medidor, de 10 megaohms a 10 elevado a 12 ohms, e a do vidro, 20 ou 100 megaohms."
+  />
+  <Legenda>
+    O vidro tem cerca de 10⁸ Ω e o medidor fica em série com ele. Com um multímetro de 10 MΩ só 9% do sinal chega; com 10¹² Ω o erro some. Por isso o pHmetro usa amplificador de entrada de impedância altíssima.
+  </Legenda>
+  <EntendaMelhor titulo="Exemplo 23-1 e a regra de 100 e 1000 vezes">
+    **O divisor.** Célula e medidor formam duas resistências em série: o medidor lê só a queda sobre a sua própria resistência, I·R_M, com I = E/(R_s + R_M). O erro relativo é −R_s/(R_M + R_s) *(Inst5, Seção 23F, p. 542; Fund8, Recuadro 21.4, p. 623–624)*.
+
+    **O exemplo do livro.** Sistema vidro/calomelano de 0,800 V e 20 MΩ lido com um aparelho de 100 MΩ: passam 6,67 nA, o medidor lê 0,667 V e o erro é −17% *(Exemplo 23-1, p. 542–543)*. Para um erro de 1% o medidor precisa ter 100 vezes a resistência da célula; para 0,1%, 1000 vezes. Como células com eletrodos íon-seletivos chegam a 100 MΩ ou mais, os medidores têm 10¹² Ω ou mais *(p. 543)*. A Tab. 21R.1 de Fund8 confere a fórmula: razões R_M/R_s de 0,5, 2,5, 25, 50 e 500 dão −67%, −29%, −3,8%, −2,0% e −0,2% *(p. 624; colunas lidas de OCR e conferidas pela fórmula)*. Voltímetros digitais têm 10¹¹ a 10¹² Ω *(p. 624)*.
+
+    **A conta nossa.** O multímetro comum de 10 MΩ é um valor típico nosso, não do livro. Em série com um vidro de 100 MΩ, só 10/110 = 9,1% da tensão chega ao medidor, e 91% se perde. Mesmo um erro pequeno pesa: 1 mV de incerteza no potencial dá cerca de 4% de erro na concentração de H⁺ *(p. 543)*.
+
+    **O instrumento.** Medidores de leitura direta usam um transistor de efeito de campo ou um seguidor de voltagem como primeiro estágio para conseguir a resistência alta *(Seção 23F-1, Fig. 23-13, p. 543)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="direta-e-tisab" titulo="Medida direta: atividade, TISAB e a definição operacional de pH">
+  <PapelDoTisab
+    client:visible
+    descricao="Duas barras comparam o coeficiente de atividade do fluoreto nos padrões e na amostra, com um número de erro na concentração lida. Embaixo, uma faixa de pH de 0 a 14 mostra HF abaixo de 5, a janela de 5 a 8 e OH⁻ acima de 8. Dois botões alternam sem e com TISAB e dois passos mudam a força iônica e o pH da amostra."
+  />
+  <Legenda>
+    O eletrodo lê atividade, não concentração. O <Termo id="tampao-tisab">TISAB</Termo> iguala a força iônica de padrões e amostra e prende o pH na janela do fluoreto (5 a 8). Sem ele, o γ diferente vira erro na concentração.
+  </Legenda>
+  <EntendaMelhor titulo="Atividade, TISAB e pH operacional">
+    **Atividade.** O eletrodo responde a a = γ[X]; com íons divalentes a inclinação em atividade é 0,0296 V por década, e a curva em concentração se afasta da reta quando a força iônica muda *(Inst5, Fig. 23-14, p. 546)*. Íons de carga unitária são menos afetados *(p. 546)*. Dois remédios: curva de calibração empírica com padrões de composição parecida, ou excesso de eletrólito inerte em tudo *(Seção 23G-3, p. 546)*.
+
+    **TISAB.** Na dosagem de fluoreto em água de abastecimento, amostra e padrões são diluídos 1:1 com NaCl, tampão de citrato e tampão de acetato; a mistura fixa a força iônica e o pH. Faixa de 1 ppm, precisão relativa de cerca de 5% *(p. 546)*. A janela de pH vem do eletrodo: acima de pH 8 o OH⁻ interfere e abaixo de 5 o F⁻ vira HF *(p. 536)*. O painel usa o γ de Debye–Hückel estendida (como na Analítica); μ dos padrões (0,001 M), das amostras e do diluente (0,1 M) são exemplos nossos: não são a composição do TISAB real. O α do F⁻ é o da linha de 0,35 nm de Kielland, a conferir na Tab. 10.2 de Fund8.
+
+    **O que falta.** Manuais citam uma terceira função, a de um complexante que libera o F⁻ preso a Al³⁺ e Fe³⁺. O texto local não diz isso do citrato, e o CDTA, as concentrações e o pH exato do tampão não constam: *[PENDENTE_FONTE]*.
+
+    **pH operacional.** Mede-se o potencial no tampão-padrão (E_S) e na amostra (E_D) com o mesmo sistema e calcula-se pH_D = pH_S + (E_S − E_D)/0,0592 a 25 °C *(Eq. 23-30, p. 548)*; o livro chama isso de definição operacional do pH. Tampões primários do NIST são os padrões *(Tab. 23-6, p. 548–549)*. A incerteza das junções limita o valor absoluto a cerca de 0,01 unidade de pH *(p. 547)*.
+
+    **Adição de padrão.** Também serve na potenciometria, supondo que a adição não mude a força iônica, o γ nem o potencial de junção *(Seção 23G-4, p. 546)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Analítica:** a escala de potenciais e Nernst vêm do módulo de volumetria redox; atividade e pH, do módulo de atividade e do de ácidos e bases.
+- **Na bancada:** o pHmetro e o eletrodo de vidro (Equipamento 2) e a calibração (Bancada A-6) ainda estão em construção.
+- **Seguinte:** a coulometria, com a eletrólise como "reagente" (módulo 11).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="potenciometria-01" numero={1} />
+<Questao id="potenciometria-02" numero={2} />
+<Questao id="potenciometria-03" numero={3} />
+<Questao id="potenciometria-04" numero={4} />
+<Questao id="potenciometria-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 22 (Seção 22B, p. 507–508) e Cap. 23 (p. 526–549).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Tab. 21.1 (p. 600), Seção 21C (p. 601–602), Recuadro 21.4 e Tab. 21R.1 (p. 623–624).
+- G. Eisenman, *Biophysical Journal* 2 (parte 2), 259 (1962), citado pelo livro (p. 533): não consultado.
