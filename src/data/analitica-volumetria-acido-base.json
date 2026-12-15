@@ -1,0 +1,83 @@
+{
+  "_leia": "Dados do módulo 7 da trilha Analítica (Volumetria ácido-base e sistemas polipróticos). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005): Caps. 9, 14, 15 e 16 e Apêndices 3 e 8 (a cópia do acervo é a edição em ESPANHOL, com OCR; as páginas são as dos cabeçalhos dessa cópia); [CRC84] Lide (ed.), CRC Handbook of Chemistry and Physics, 84ª ed. (texto local; só para COMPARAÇÃO: a página IMPRESSA não foi conferida, por isso citamos a página do PDF e marcamos [PENDENTE_FONTE]). DIVERGÊNCIAS DO CONTRATO: (1) pKa e Ka vêm do Apêndice 3 do Skoog (p. A-9 e A-10), com o CRC só em comparação; (2) o contrato dizia 'CRC p. 8-15' para os indicadores e 'p. 8-44 a 8-56' para os pKa: o rodapé '8-15' do texto local pertence à página ANTERIOR à tabela de indicadores (PDF p. 1211–1213), então a página impressa fica [PENDENTE_FONTE]; (3) o contrato dizia que 'não existe Recuadro 15.4': na cópia, os diagramas logarítmicos estão no RECUADRO 15.4 (p. 428–430, Fig. 15R.1); (4) o 'amarelo de alizarina' do livro é o GG (Tab. 14.1, p. 377: 10–12, incolor→amarelo), enquanto o CRC lista o 'Alizarin Yellow R' (10,1–12,0, amarelo→vermelho): são compostos diferentes; (5) as cores em hexadecimal dos indicadores são ILUSTRAÇÃO NOSSA a partir do nome da cor tabelado (R, Am, Az...): não há espectro conferido, então a cor real por CIE fica [PENDENTE_FONTE]; (6) pKIn de fenolftaleína, timolftaleína e amarelo de alizarina GG não consta da Tab. 14.1: a figura usa o meio da faixa do livro (nosso) e o CRC (9,5 para a fenolftaleína) só em comparação; (7) TRIS: o Skoog não traz pKa; o CRC (PDF p. 1187, tabela de tampões) dá 8,1 só em comparação. Valores marcados 'exemplo_nosso' são NOSSOS, para o desenho.",
+  "constantes": {
+    "kw": 1.0e-14,
+    "kw_fonte": "Fund8, Ex. 14.1 e Recuadro 14.1, p. 379–380 (Kw = 1,00 × 10⁻¹⁴ a 25 °C)"
+  },
+  "familias": [
+    { "id": "acetico", "rotulo": "ácido acético", "formula": "CH₃COOH", "n": 1, "z": 0, "kas": [1.75e-5], "ka_fonte": "Fund8, Apêndice 3, p. A-9", "pka_crc": [4.756], "pka_crc_fonte": "CRC84, Dissociation Constants of Organic Acids, PDF p. 1242 (página impressa [PENDENTE_FONTE])" },
+    { "id": "cloroacetico", "rotulo": "ácido cloroacético", "formula": "ClCH₂COOH", "n": 1, "z": 0, "kas": [1.36e-3], "ka_fonte": "Fund8, Apêndice 3, p. A-9", "pka_crc": [2.87], "pka_crc_fonte": "CRC84, PDF p. 1242 (página impressa [PENDENTE_FONTE])" },
+    { "id": "biftalato", "rotulo": "ácido o-ftálico (do biftalato de potássio, KHP)", "formula": "H₂P", "n": 2, "z": 0, "kas": [1.12e-3, 3.91e-6], "ka_fonte": "Fund8, Apêndice 3, p. A-9", "pka_crc": [], "pka_crc_fonte": "[PENDENTE_FONTE]" },
+    { "id": "oxalico", "rotulo": "ácido oxálico", "formula": "H₂C₂O₄", "n": 2, "z": 0, "kas": [5.60e-2, 5.42e-5], "ka_fonte": "Fund8, Apêndice 3, p. A-9", "pka_crc": [1.25, 3.81], "pka_crc_fonte": "CRC84, PDF p. 1242 (página impressa [PENDENTE_FONTE])" },
+    { "id": "maleico", "rotulo": "ácido maleico", "formula": "H₂M", "n": 2, "z": 0, "kas": [1.3e-2, 5.9e-7], "ka_fonte": "Fund8, Apêndice 3, p. A-9; Ex. 15.9, p. 415–420", "pka_crc": [1.92, 6.23], "pka_crc_fonte": "CRC84, PDF p. 1243 (página impressa [PENDENTE_FONTE])" },
+    { "id": "fosforico", "rotulo": "ácido fosfórico", "formula": "H₃PO₄", "n": 3, "z": 0, "kas": [7.11e-3, 6.32e-8, 4.5e-13], "ka_fonte": "Fund8, Apêndice 3, p. A-9", "pka_crc": [2.16, 7.21, 12.32], "pka_crc_fonte": "CRC84, PDF p. 1241 (página impressa [PENDENTE_FONTE])" },
+    { "id": "carbonico", "rotulo": "ácido carbônico (carbonato de sódio)", "formula": "H₂CO₃", "n": 2, "z": 0, "kas": [4.45e-7, 4.69e-11], "ka_fonte": "Fund8, Apêndice 3, p. A-9", "pka_crc": [6.35], "pka_crc_fonte": "CRC84, PDF p. 1240 (página impressa [PENDENTE_FONTE])" },
+    { "id": "cianidrico", "rotulo": "cianeto de hidrogênio (cianeto de sódio)", "formula": "HCN", "n": 1, "z": 0, "kas": [6.2e-10], "ka_fonte": "Fund8, Apêndice 3, p. A-9; Ex. 14.4, p. 388–389", "pka_crc": [], "pka_crc_fonte": "[PENDENTE_FONTE]" },
+    { "id": "amonio", "rotulo": "íon amônio (amônia)", "formula": "NH₄⁺", "n": 1, "z": 1, "kas": [5.70e-10], "ka_fonte": "Fund8, Apêndice 3, p. A-9", "pka_crc": [9.25], "pka_crc_fonte": "CRC84, PDF p. 1240 (página impressa [PENDENTE_FONTE])" },
+    { "id": "bissulfato", "protons_fortes": 1, "rotulo": "íon hidrogenossulfato (2º próton do ácido sulfúrico; o 1º é forte)", "formula": "HSO₄⁻", "n": 1, "z": -1, "kas": [1.02e-2], "ka_fonte": "Fund8, Apêndice 3, p. A-10; Recuadro 15.1, p. 421 e Fig. 15.4, p. 420–421", "pka_crc": [], "pka_crc_fonte": "[PENDENTE_FONTE]" }
+  ],
+  "indicadores": [
+    { "id": "alaranjado-de-metila", "nome": "alaranjado de metila", "faixa": [3.1, 4.4], "pk_in": 3.46, "pk_in_origem": "Fund8, Tab. 14.1, p. 377", "faixa_crc": [3.2, 4.4], "mudanca": "vermelho → alaranjado", "mudanca_crc": "R–Y (vermelho → amarelo)", "cor_acida": { "hex": "#d62d20", "rotulo": "vermelho" }, "cor_basica": { "hex": "#f28c28", "rotulo": "alaranjado" } },
+    { "id": "verde-de-bromocresol", "nome": "verde de bromocresol", "faixa": [3.8, 5.4], "pk_in": 4.66, "pk_in_origem": "Fund8, Tab. 14.1, p. 377 (CRC: 4,90)", "faixa_crc": [3.8, 5.4], "mudanca": "amarelo → azul", "mudanca_crc": "Y–B", "cor_acida": { "hex": "#f2d230", "rotulo": "amarelo" }, "cor_basica": { "hex": "#2a62c9", "rotulo": "azul" } },
+    { "id": "vermelho-de-metila", "nome": "vermelho de metila", "faixa": [4.2, 6.3], "pk_in": 5.0, "pk_in_origem": "Fund8, Tab. 14.1, p. 377 (CRC: 5,00; faixa 4,8–6,0)", "faixa_crc": [4.8, 6.0], "mudanca": "vermelho → amarelo", "mudanca_crc": "R–Y", "cor_acida": { "hex": "#d62d20", "rotulo": "vermelho" }, "cor_basica": { "hex": "#f2d230", "rotulo": "amarelo" } },
+    { "id": "azul-de-bromotimol", "nome": "azul de bromotimol", "faixa": [6.2, 7.6], "pk_in": 7.1, "pk_in_origem": "Fund8, Tab. 14.1, p. 377 (CRC: 7,30; faixa 6,0–7,6)", "faixa_crc": [6.0, 7.6], "mudanca": "amarelo → azul", "mudanca_crc": "Y–B", "cor_acida": { "hex": "#f2d230", "rotulo": "amarelo" }, "cor_basica": { "hex": "#2a62c9", "rotulo": "azul" } },
+    { "id": "vermelho-de-fenol", "nome": "vermelho de fenol", "faixa": [6.8, 8.4], "pk_in": 7.81, "pk_in_origem": "Fund8, Tab. 14.1, p. 377 (CRC: 8,00; faixa 6,6–8,0)", "faixa_crc": [6.6, 8.0], "mudanca": "amarelo → vermelho", "mudanca_crc": "Y–R", "cor_acida": { "hex": "#f2d230", "rotulo": "amarelo" }, "cor_basica": { "hex": "#d62d20", "rotulo": "vermelho" } },
+    { "id": "fenolftaleina", "nome": "fenolftaleína", "faixa": [8.3, 10.0], "pk_in": 9.15, "pk_in_origem": "exemplo_nosso: meio da faixa do livro (Tab. 14.1, p. 377 não traz pKIn; CRC: 9,5, PDF p. 1213)", "faixa_crc": [8.2, 10.0], "mudanca": "incolor → vermelho", "mudanca_crc": "C–Pk (incolor → rosa)", "cor_acida": { "hex": null, "rotulo": "incolor" }, "cor_basica": { "hex": "#d6336c", "rotulo": "vermelho-rosado" } },
+    { "id": "timolftaleina", "nome": "timolftaleína", "faixa": [9.3, 10.5], "pk_in": 9.9, "pk_in_origem": "exemplo_nosso: meio da faixa do livro (Tab. 14.1, p. 377)", "faixa_crc": [9.4, 10.6], "mudanca": "incolor → azul", "mudanca_crc": "C–B", "cor_acida": { "hex": null, "rotulo": "incolor" }, "cor_basica": { "hex": "#2a62c9", "rotulo": "azul" } },
+    { "id": "amarelo-de-alizarina", "nome": "amarelo de alizarina GG", "faixa": [10.0, 12.0], "pk_in": 11.0, "pk_in_origem": "exemplo_nosso: meio da faixa do livro (Tab. 14.1, p. 377); o CRC lista o Alizarin Yellow R, outro composto", "faixa_crc": [10.1, 12.0], "mudanca": "incolor → amarelo", "mudanca_crc": "Alizarin Yellow R: Y–R", "cor_acida": { "hex": null, "rotulo": "incolor" }, "cor_basica": { "hex": "#f2d230", "rotulo": "amarelo" } }
+  ],
+  "indicadores_fonte": "Faixas, pKIn e mudança de cor: Fund8, Tab. 14.1, p. 377 (OCR; faixas lidas como 6,2–7,6, 6,8–8,4 e 4,2–6,3 por conferência com o CRC e com os pK). CRC84, Acid-Base Indicators, PDF p. 1211–1213 (página impressa [PENDENTE_FONTE]). Cores hexadecimais: ilustração nossa, sem espectro conferido ([PENDENTE_FONTE] para a cor real por CIE).",
+  "conferencias": {
+    "tab_14_2": {
+      "fonte": "Fund8, Tab. 14.2, p. 379 (50,00 mL de HCl com NaOH 0,100 M ou 0,00100 M)",
+      "a": { "cHCl": 0.05, "cNaOH": 0.1, "pontos": [[0, 1.30], [10, 1.60], [20, 2.15], [24, 2.87], [24.9, 3.87], [25, 7.00], [25.1, 10.12], [26, 11.12], [30, 11.80]] },
+      "b": { "cHCl": 0.0005, "cNaOH": 0.001, "pontos": [[0, 3.30], [10, 3.60], [20, 4.15], [24, 4.87], [24.9, 5.87], [25, 7.00], [25.1, 8.12], [26, 9.12], [30, 9.80]] }
+    },
+    "tab_14_3": {
+      "fonte": "Fund8, Tab. 14.3, p. 384 (50,00 mL de ácido acético com NaOH de mesma concentração)",
+      "duvida_ocr": "A célula de 10,00 mL da coluna 0,001000 M sai como '4 50' na OCR; o cálculo exato dá 4,30 (e 4,15 pelo tampão simples), então é provável erro de OCR; o ponto ficou FORA dos testes até conferir a página impressa [PENDENTE_FONTE]. O ponto de 49,90 mL da mesma coluna (livro: 7,47; exato: 7,38, o mesmo valor aproximado da coluna 0,1000 M) também ficou fora: o tampão simples já falha ali.",
+      "a": { "c": 0.1, "pontos": [[0, 2.88], [10, 4.16], [25, 4.76], [40, 5.36], [49, 6.45], [49.9, 7.46], [50, 8.73], [50.1, 10.0], [51, 11.0], [60, 11.96], [70, 12.22]] },
+      "b": { "c": 0.001, "pontos": [[0, 3.91], [25, 4.8], [40, 5.38], [49, 6.46], [50, 7.73], [50.1, 8.09], [51, 9.0], [60, 9.96], [70, 10.25]] }
+    },
+    "ex_14_4": {
+      "fonte": "Fund8, Ex. 14.4, p. 388–389: 50,00 mL de NaCN 0,0500 M com HCl 0,1000 M",
+      "pontos": [[0, 10.95], [10, 9.38], [25, 5.34], [26, 2.88]]
+    },
+    "ex_15_9": {
+      "fonte": "Fund8, Ex. 15.9, p. 415–420: 25,00 mL de ácido maleico 0,1000 M com NaOH 0,1000 M (paginação: 5,00 mL p. 415; 24,90 e 24,99 mL e PE1 p. 416; 25,01 mL p. 417; 25,50 e 49,90 mL p. 418; 49,99 e 50,00 mL p. 419; 50,01, 50,10 e 51,00 mL p. 420)",
+      "pontos": [[5, 1.74], [24.9, 3.99], [24.99, 4.1], [25, 4.11], [25.01, 4.13], [25.5, 4.54], [49.9, 8.61], [49.99, 9.26], [50, 9.38], [50.01, 9.5], [50.1, 10.14], [51, 11.12]]
+    },
+    "ex_15_6_a_15_8": {
+      "fonte": "Fund8, Ex. 15.6 e 15.7, p. 412",
+      "na2hpo4_1mM_h": 8.1e-10,
+      "nah2po4_10mM_h": 1.62e-5
+    },
+    "recuadro_15_4": {
+      "fonte": "Fund8, Recuadro 15.4, p. 428–430 (ácido maleico 0,10 M)",
+      "ph_acido_puro": 1.52,
+      "ph_nahm": 4.08,
+      "ph_na2m": 9.61,
+      "leitura_grafica": { "acido_puro": 1.5, "nahm": 4.1, "na2m": 9.7 },
+      "ph_5_7": { "h2m": 1.18e-5, "hm": 0.077, "m": 0.023 }
+    },
+    "alfa_maleico_inicial": { "fonte": "Fund8, p. 427: antes de adicionar base, α0 ≈ 0,7 (H₂M) e α1 ≈ 0,3 (HM⁻); PE1 em pH 4,11 e PE2 em pH 9,38", "alfa0": 0.7, "alfa1": 0.3 },
+    "carbonato": { "fonte": "Fund8, Seção 16A.2, p. 437: 1º ponto final do Na₂CO₃ em pH ≈ 8,3 e 2º em pH ≈ 3,8", "ph1": 8.3, "ph2": 3.8 }
+  },
+  "padroes": {
+    "fonte": "Fund8, Seção 16A.2 e Ex. 16.1, p. 437–439; Seção 16A.4, p. 441 (KHP 204,2 g/mol); Cap. 16B.1, p. 442 (fatores de proteína)",
+    "itens": [
+      { "id": "na2co3", "rotulo": "Na₂CO₃", "massa_molar": 106, "protons": 2, "massa_por_proton": 53.0, "fonte": "Fund8, p. 437 (106 g/mol; 53,0 g por mol de H⁺)" },
+      { "id": "tris", "rotulo": "TRIS", "massa_molar": 121.1, "protons": 1, "massa_por_proton": 121.1, "fonte": "Fund8, p. 437 (121,1 g/mol por mol de prótons consumidos)", "pka_crc": 8.1, "pka_crc_fonte": "CRC84, tabela de tampões 'TRIZMA', PDF p. 1187 (página impressa [PENDENTE_FONTE])" },
+      { "id": "khp", "rotulo": "KHP", "massa_molar": 204.2, "protons": 1, "massa_por_proton": 204.2, "fonte": "Fund8, p. 441 (204,2 g/mol; a prova do Prob. 16.18, p. 447, usa 204,22)" }
+    ],
+    "fatores_de_proteina": { "carnes": 6.25, "lacteos": 6.38, "cereais": 5.7, "fonte": "Fund8, p. 442" },
+    "massa_molar_n": 14.007,
+    "massa_molar_n_fonte": "Fund8, Ex. 16.3, p. 444 (0,014007 g de N por mmol)",
+    "massa_molar_co2": 44.01,
+    "massa_molar_co2_fonte": "Fund8, Ex. 16.2, p. 440",
+    "ex_16_2": { "fonte": "Fund8, Ex. 16.2, p. 440", "c_naoh": 0.05118, "m_co2_g": 0.1962, "v_l": 1.0, "c_efetiva": 0.04672, "erro_percentual_livro": -8.75 },
+    "ex_16_3": { "fonte": "Fund8, Ex. 16.3, p. 444", "massa_g": 0.7121, "v_hcl_ml": 25.0, "c_hcl": 0.04977, "v_naoh_ml": 3.97, "c_naoh": 0.04012, "mmol_n": 1.085, "pct_n": 2.1341, "pct_proteina": 12.16, "fator": 5.7 }
+  },
+  "exemplos_nossos": "Concentrações e volumes das cenas (50,00 mL, 0,1000 M, 0,0100 M, 0,00100 M etc.), pKa hipotéticos do ácido fraco ajustável, mistura HCl + ácido acético em partes iguais, NaOH com 0 a 8,7 % de carbonato e o critério de 0,1 % do volume para o 'salto' são exemplos NOSSOS, para o desenho.",
+  "revisao": "ia"
+}

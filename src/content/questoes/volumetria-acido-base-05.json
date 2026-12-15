@@ -1,0 +1,55 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "No diagrama log C–pH do ácido maleico 0,10 M (H₂M, HM⁻, M²⁻; Ka1 = 1,3 × 10⁻², Ka2 = 5,9 × 10⁻⁷), complete as leituras sobre os cruzamentos e as inclinações.",
+  "lacunas": [
+    {
+      "rotulo": "pH do cruzamento em que [H₂M] = [HM⁻]",
+      "opcoes": [
+        "1,89 (igual a pKa1)",
+        "6,23 (igual a pKa2)",
+        "4,06 (média dos pKa)"
+      ],
+      "correta": "1,89 (igual a pKa1)"
+    },
+    {
+      "rotulo": "pH do cruzamento em que [HM⁻] = [M²⁻]",
+      "opcoes": [
+        "6,23 (igual a pKa2)",
+        "1,89 (igual a pKa1)",
+        "7,00 (neutralidade)"
+      ],
+      "correta": "6,23 (igual a pKa2)"
+    },
+    {
+      "rotulo": "Inclinação de log[HM⁻] à esquerda do 1º ponto do sistema (pH < 1,89)",
+      "opcoes": [
+        "+1",
+        "−1",
+        "0"
+      ],
+      "correta": "+1"
+    },
+    {
+      "rotulo": "Cruzamento que lê o pH ≈ 4,1 de uma solução de NaHM 0,100 M",
+      "opcoes": [
+        "[H₂M] = [M²⁻]",
+        "[H₃O⁺] = [HM⁻]",
+        "[HM⁻] = [OH⁻]"
+      ],
+      "correta": "[H₂M] = [M²⁻]"
+    }
+  ],
+  "dicas": [
+    "Duas espécies vizinhas têm a mesma concentração quando pH = pKa do par.",
+    "À esquerda do 1º ponto o H₂M domina (inclinação 0) e o HM⁻ se forma a partir dele; escreva log[HM⁻] com Ka1.",
+    "No NaHM, o balanço de carga com o de massa deixa [H₃O⁺] + [H₂M] = [M²⁻] + [OH⁻]."
+  ],
+  "resolucao": "Em pH = pKa1 = 1,89, [H₂M] = [HM⁻]; em pH = pKa2 = 6,23, [HM⁻] = [M²⁻] (p. 428). À esquerda de pKa1, [H₂M] ≈ cT e log[HM⁻] = log cT + log Ka1 + pH: inclinação +1 (p. 429). Para NaHM 0,100 M o balanço de carga e o de massa dão [H₃O⁺] + [H₂M] = [M²⁻] + [OH⁻]; o cruzamento [H₂M] = [M²⁻] lê pH ≈ 4,1 (exato: 4,08, p. 429–430).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Recuadro 15.4 e Fig. 15R.1, p. 428–430; Ka do Apêndice 3, p. A-9",
+    "dados": "as opções erradas são nossas; os pKa, o cT = 0,10 M e as leituras 1,5, 4,1 e 9,7 são os do livro, conferidos pelo modelo do módulo (cruzamentos e pH exato)."
+  },
+  "modulo": "volumetria-acido-base",
+  "revisao": "ia"
+}

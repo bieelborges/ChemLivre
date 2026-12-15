@@ -2648,6 +2648,83 @@
       "trilha": "analitica",
       "tambem_em": [],
       "cena": "metodo-de-volhard"
+    },
+    {
+      "id": "faixa-de-viragem",
+      "nome": "Faixa de viragem do indicador",
+      "definicao": "Intervalo de pH em que um indicador ácido-base muda de cor. O olho percebe razões de cerca de 10:1 a 1:10 entre as duas formas, então a faixa vale aproximadamente pKIn ± 1, com largura de 1,1 a 2,2 unidades.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Seção 14A, Eq. 14.2, p. 374 e Eq. 14.3, p. 376; Tab. 14.1, p. 377",
+      "revisao": "ia",
+      "modulo_principal": "volumetria-acido-base",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "escolha-do-indicador"
+    },
+    {
+      "id": "capacidade-tamponante",
+      "nome": "Capacidade tamponante (β)",
+      "definicao": "Moles por litro de ácido ou base forte que mudam o pH em 1,00 unidade (β = dCb/dpH). Cresce com a concentração total do tampão e é máxima quando ácido e base conjugada têm concentrações iguais.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 9, Seção 9C.2, p. 260–261 (Fig. 9.6, p. 261)",
+      "revisao": "ia",
+      "modulo_principal": "volumetria-acido-base",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "tampao-e-capacidade"
+    },
+    {
+      "id": "meia-equivalencia",
+      "nome": "Meia-equivalência (semineutralização)",
+      "definicao": "Ponto em que metade de um ácido fraco foi neutralizado: [HA] = [A⁻] e pH = pKa (numa base fraca, pOH = pKb). Aí a capacidade tamponante é máxima.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 14, Seção 14C e Recuadro 14.3, p. 386",
+      "revisao": "ia",
+      "modulo_principal": "volumetria-acido-base",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "tampao-e-capacidade"
+    },
+    {
+      "id": "especie-anfiprotica",
+      "nome": "Espécie anfiprótica",
+      "definicao": "Espécie que doa e recebe prótons, como o HA⁻ de um sal NaHA. Quando c/Ka1 ≫ 1 e Ka2·c ≫ Kw, o pH da solução é cerca de ½(pKa1 + pKa2), sem depender da concentração.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 15, Seção 15D, Eqs. 15.15 e 15.16, p. 410–412",
+      "revisao": "ia",
+      "modulo_principal": "volumetria-acido-base",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "poliproticos-e-anfiproticos"
+    },
+    {
+      "id": "diagrama-log-c-ph",
+      "nome": "Diagrama log C–pH",
+      "definicao": "Gráfico do log da concentração de cada espécie de um ácido, mais H₃O⁺ e OH⁻, contra o pH, para uma concentração total fixa. Sobrepondo o balanço de carga, lê-se o pH nos cruzamentos.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 15, Recuadro 15.4 e Fig. 15R.1, p. 428–430",
+      "revisao": "ia",
+      "modulo_principal": "volumetria-acido-base",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "diagramas-alfa-e-log-c"
+    },
+    {
+      "id": "erro-de-carbonato",
+      "nome": "Erro de carbonato",
+      "definicao": "Erro sistemático negativo de uma base padrão que absorveu CO₂: com indicador de faixa alcalina cada CO₃²⁻ consome só 1 H⁺ em vez de 2. Com indicador de faixa ácida o erro não ocorre.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 16, Seção 16A.3 e Ex. 16.2, p. 439–440",
+      "revisao": "ia",
+      "modulo_principal": "volumetria-acido-base",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "padroes-e-aplicacoes"
+    },
+    {
+      "id": "metodo-de-kjeldahl",
+      "nome": "Método de Kjeldahl",
+      "definicao": "Método volumétrico para nitrogênio orgânico: digestão em H₂SO₄ concentrado quente (N vira NH₄⁺), alcalinização, destilação da NH₃ em ácido padrão e retrotitulação. O %N vezes um fator dá o % de proteína.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 16, Seção 16B.1 e Ex. 16.3, p. 442–444",
+      "revisao": "ia",
+      "modulo_principal": "volumetria-acido-base",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "padroes-e-aplicacoes"
     }
   ]
 }

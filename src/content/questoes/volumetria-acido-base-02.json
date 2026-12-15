@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Titulam-se 25,00 mL de um ácido monoprótico fraco, de concentração desconhecida, com NaOH 0,1000 M. Perto do salto foram calculados os valores de Δ²pH/ΔV² (em mL⁻²) nos volumes médios: +7,6 em 19,75 mL, +25,5 em 19,85 mL, +221,0 em 19,95 mL, −221,4 em 20,05 mL, −25,5 em 20,15 mL e −7,6 em 20,25 mL. Use o cruzamento da 2ª derivada por zero (interpolação linear entre os dois valores de sinais opostos) para achar o volume do ponto final.",
+  "min": 19.5,
+  "max": 20.5,
+  "passo": 0.01,
+  "unidade": "mL",
+  "resposta": 20.0,
+  "tolerancia": 0.03,
+  "dicas": [
+    "A 1ª derivada é máxima no ponto de inflexão; ali a 2ª derivada passa de positiva a negativa.",
+    "Os dois valores de sinais opostos são +221,0 (19,95 mL) e −221,4 (20,05 mL).",
+    "Interpole: V = 19,95 + 0,10 × 221,0 ÷ (221,0 + 221,4)."
+  ],
+  "resolucao": "A 2ª derivada troca de sinal entre 19,95 mL (+221,0) e 20,05 mL (−221,4). A interpolação linear dá V = 19,95 + 0,10 × 221,0 ÷ 442,4 ≈ 20,00 mL (Recuadro 14.5, p. 393–394). Como o ácido é monoprótico e a reação é 1:1, c = 20,00 × 0,1000 ÷ 25,00 = 0,0800 M. Os números vieram do modelo exato do módulo (ácido acético 0,0800 M).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Recuadro 14.5, p. 393–394 (1ª e 2ª derivadas para localizar o ponto final)",
+    "dados": "ácido acético 0,0800 M, 25,00 mL e NaOH 0,1000 M são exemplo nosso; a tabela de Δ²pH/ΔV² foi calculada pelo modelo exato do módulo (balanço de carga, Recuadro 14.1, p. 380)."
+  },
+  "modulo": "volumetria-acido-base",
+  "revisao": "ia"
+}

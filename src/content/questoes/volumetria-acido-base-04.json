@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma alíquota de 25,00 mL contém 1,20 mmol de H₃PO₄ e 0,90 mmol de NaH₂PO₄ e é titulada em água com NaOH 0,1000 M (Ka1 = 7,11 × 10⁻³, Ka2 = 6,32 × 10⁻⁸, Ka3 = 4,5 × 10⁻¹³). Quantos saltos nítidos aparecem e o que cada um mede?",
+  "alternativas": [
+    {
+      "texto": "Dois saltos: em 12,00 mL (o H₃PO₄ vira H₂PO₄⁻) e em 33,00 mL (todo o H₂PO₄⁻, 2,10 mmol, vira HPO₄²⁻). Não há terceiro salto.",
+      "correta": true,
+      "porque": "1,20 mmol de H₃PO₄ gastam 12,00 mL. Depois restam 1,20 + 0,90 = 2,10 mmol de H₂PO₄⁻, que gastam mais 21,00 mL, até 33,00 mL. O 3º próton (Ka3 = 4,5 × 10⁻¹³) é fraco demais: sem salto útil em água (p. 420–421)."
+    },
+    {
+      "texto": "Três saltos, em 12,00, 24,00 e 45,00 mL, porque Ka2/Ka3 passa de 10⁴.",
+      "correta": false,
+      "porque": "A razão Ka2/Ka3 ≈ 1,4 × 10⁵ é necessária, mas o Ka do passo mais fraco precisa ser maior que cerca de 10⁻⁸; com Ka3 = 4,5 × 10⁻¹³ a água atrapalha."
+    },
+    {
+      "texto": "Dois saltos, em 12,00 e 21,00 mL, porque o segundo mede só o H₂PO₄⁻ formado.",
+      "correta": false,
+      "porque": "O NaH₂PO₄ que já estava na amostra também é titulado no 2º salto: o volume acumulado é 12,00 + 21,00 = 33,00 mL, não 21,00."
+    },
+    {
+      "texto": "Um só salto, porque H₃PO₄ e NaH₂PO₄ são espécies da mesma família.",
+      "correta": false,
+      "porque": "Ka1/Ka2 ≈ 1,1 × 10⁵ separa bem os dois primeiros passos; o primeiro mede só o H₃PO₄, o segundo, o total de H₂PO₄⁻."
+    }
+  ],
+  "dicas": [
+    "No 1º salto só o H₃PO₄ é neutralizado: quantos mL de NaOH 0,1000 M gastam 1,20 mmol?",
+    "No 2º salto soma-se o H₂PO₄⁻ formado ao que já havia na amostra.",
+    "Compare Ka3 com o limite prático de cerca de 10⁻⁸."
+  ],
+  "resolucao": "1º salto: 1,20 mmol ÷ 0,1000 M = 12,00 mL. 2º salto: 12,00 mL + (1,20 + 0,90) mmol ÷ 0,1000 M = 33,00 mL. O modelo do módulo confirma os dois saltos e a ausência do terceiro (a 54 mL o pH quase não muda). A regra de Ka1/Ka2 > 10⁴ e Ka mais fraco > 10⁻⁸ é a do livro (p. 420).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Seção 15E, Fig. 15.4 e p. 420–421; Ka do Apêndice 3, p. A-9",
+    "dados": "a mistura de 1,20 mmol de H₃PO₄ com 0,90 mmol de NaH₂PO₄ é exemplo nosso; os volumes foram conferidos com o modelo exato do módulo."
+  },
+  "modulo": "volumetria-acido-base",
+  "revisao": "ia"
+}

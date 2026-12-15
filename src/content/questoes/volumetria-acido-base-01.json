@@ -1,0 +1,50 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "A faixa de viragem do indicador precisa caber no salto de pH da titulação. Associe cada titulação ao indicador que dá o menor erro: verde de bromocresol (3,8–5,4), azul de bromotimol (6,2–7,6) ou fenolftaleína (8,3–10,0).",
+  "itens": [
+    {
+      "id": "nh3",
+      "texto": "25,00 mL de NH₃ 0,100 M titulados com HCl 0,100 M (o ponto de equivalência é ácido)"
+    },
+    {
+      "id": "hcl-dil",
+      "texto": "50,00 mL de HCl 0,000500 M titulados com NaOH 0,00100 M"
+    },
+    {
+      "id": "acetico",
+      "texto": "50,00 mL de ácido acético 0,1000 M titulados com NaOH 0,1000 M (o ponto de equivalência é alcalino, pH 8,73)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "verde-de-bromocresol",
+      "texto": "Verde de bromocresol (3,8–5,4)"
+    },
+    {
+      "id": "azul-de-bromotimol",
+      "texto": "Azul de bromotimol (6,2–7,6)"
+    },
+    {
+      "id": "fenolftaleina",
+      "texto": "Fenolftaleína (8,3–10,0)"
+    }
+  ],
+  "resposta": {
+    "nh3": "verde-de-bromocresol",
+    "hcl-dil": "azul-de-bromotimol",
+    "acetico": "fenolftaleina"
+  },
+  "dicas": [
+    "Descubra qual espécie domina no ponto de equivalência: ácido conjugado (pH ácido), sal neutro (pH 7,00) ou base conjugada (pH alcalino).",
+    "No HCl muito diluído o salto encolhe e fica centrado em pH 7: só um indicador de faixa neutra cabe nele.",
+    "Base fraca pede indicador de faixa ácida; ácido fraco pede indicador de faixa alcalina."
+  ],
+  "resolucao": "No NH₃ com HCl o ponto de equivalência é ácido (NH₄⁺ 0,0500 M, pH ≈ 5,27), e só a faixa ácida do verde de bromocresol cabe no salto (p. 389, e o modelo do módulo). No HCl 0,000500 M o salto é curto e centrado em pH 7,00; o verde de bromocresol vira vários mL antes do ponto de equivalência e a fenolftaleína sofre o mesmo problema, restando o azul de bromotimol (p. 381). No ácido acético 0,1000 M o ponto de equivalência é pH 8,73; o azul de bromotimol vira entre cerca de 47 e 50 mL e a fenolftaleína dá o ponto final com erro mínimo (Tab. 14.3, p. 384; p. 387–388).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 14, p. 381, 384 e 387–389",
+    "dados": "NH₃ 0,100 M e o par de volumes são exemplos nossos; HCl diluído e ácido acético são os sistemas da Tab. 14.2 e da Tab. 14.3. A escolha foi conferida com o modelo do módulo (src/lib/analitica-volumetria-acido-base.ts)."
+  },
+  "modulo": "volumetria-acido-base",
+  "revisao": "ia"
+}

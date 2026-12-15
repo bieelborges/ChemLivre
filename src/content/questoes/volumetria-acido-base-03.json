@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um litro de NaOH 0,05118 M, antes livre de carbonato, absorve 0,1962 g de CO₂ do ar (44,01 g/mol): 2 OH⁻ + CO₂ → CO₃²⁻ + H₂O. Essa solução é usada para titular ácido acético com fenolftaleína, e depois HCl com verde de bromocresol (com a solução fervida perto da viragem). O que acontece?",
+  "alternativas": [
+    {
+      "texto": "Com fenolftaleína a concentração efetiva cai para cerca de 0,04672 M, erro de aproximadamente −8,7 %; com verde de bromocresol não há erro de carbonato.",
+      "correta": true,
+      "porque": "Absorveram-se 0,1962 ÷ 44,01 = 4,458 × 10⁻³ mol de CO₂, que viram 4,458 × 10⁻³ mol/L de CO₃²⁻. Até o rosa da fenolftaleína cada CO₃²⁻ só recebe 1 H⁺, então a base efetiva é 0,05118 − 0,004458 = 0,04672 M. Na faixa ácida cada CO₃²⁻ recebe 2 H⁺ e devolve o que o CO₂ tirou (p. 439–440)."
+    },
+    {
+      "texto": "O erro é de cerca de −17 % com qualquer indicador, porque o CO₂ destruiu 2 OH⁻ por CO₃²⁻ e o carbonato não reage mais com ácido.",
+      "correta": false,
+      "porque": "O carbonato é uma base que reage com ácido: recebe 1 H⁺ até HCO₃⁻ (fenolftaleína) ou 2 H⁺ até H₂CO₃ (faixa ácida). Contar os 2 OH⁻ como perdidos para sempre ignora isso."
+    },
+    {
+      "texto": "Não há erro com nenhum dos dois indicadores, porque o carbonato de sódio é um padrão primário.",
+      "correta": false,
+      "porque": "O Na₂CO₃ é padrão primário para ácidos, mas aqui o problema é a perda de OH⁻ equivalentes quando o indicador vira antes de o carbonato ser todo protonado (p. 440)."
+    },
+    {
+      "texto": "O erro aparece só com o verde de bromocresol, porque sua faixa é ácida e o CO₂ escapa.",
+      "correta": false,
+      "porque": "É o inverso: na faixa ácida o carbonato recebe 2 H⁺ e a soma dos equivalentes se recompõe. O erro sistemático negativo é o do indicador de faixa alcalina (p. 439–440)."
+    }
+  ],
+  "dicas": [
+    "Conte quantos H⁺ cada CO₃²⁻ consome até a viragem de cada indicador.",
+    "Na viragem da fenolftaleína (pH ≈ 9) a espécie dominante do carbonato é o HCO₃⁻.",
+    "Concentração efetiva = 0,05118 − [CO₃²⁻] para a fenolftaleína."
+  ],
+  "resolucao": "4,458 × 10⁻³ mol/L de CO₃²⁻ consumiram 8,916 × 10⁻³ mol/L de OH⁻. Com fenolftaleína cada CO₃²⁻ recupera só 1 H⁺: a base efetiva é 0,05118 − 0,004458 = 0,04672 M, ou −8,7 % (o livro, Ex. 16.2, p. 440, imprime −8,75 %, e a diferença é de arredondamento). Com indicador de faixa ácida cada CO₃²⁻ recupera 2 H⁺, igual ao que o CO₂ tirou: sem erro (p. 439).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Seção 16A.3 e Ex. 16.2, p. 439–440",
+    "dados": "as quatro alternativas são nossas; os números do enunciado são os do Ex. 16.2 do livro."
+  },
+  "modulo": "volumetria-acido-base",
+  "revisao": "ia"
+}
