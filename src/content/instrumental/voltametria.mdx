@@ -1,0 +1,176 @@
+---
+numero: 3
+titulo: "Voltametria e polarografia"
+area: redox
+resumo: "Como a corrente de um microeletrodo vira informação: o voltamograma cíclico e a camada de difusão que o explica, a célula de três eletrodos e o eletrólito de suporte, a onda e o potencial de meia-onda, a corrente capacitiva contra a faradaica (DPV e SWV), a redissolução anódica em ppb e o oxigênio dissolvido."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 3 da trilha Instrumental (M12 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; páginas
+  conferidas nos cabeçalhos): sinais de excitação, células de 3 eletrodos e Fig. 25-1 a 25-3 = p. 567–569; janelas de potencial Fig. 25-4 = p. 570; migração e eletrólito de suporte = p. 571;
+  voltamograma, corrente limite, E½ e Fig. 25-5 = p. 569–570; camada de Nernst e Eq. 25-11 a 25-13 = p. 571–575; ondas do O₂ e Fig. 25-13 = p. 576; voltametria cíclica, Fig. 25-19 e 25-20 e ΔEp = p. 579–581;
+  polarografia e corrente de carga = p. 580–583; Tab. 25-1 = p. 584; amostragem, pulso diferencial e onda quadrada = p. 585–588; redissolução e Fig. 25-32 = p. 590; Fig. 25-33 = p. 591;
+  ultramicroeletrodos = p. 592–593. [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Seção 23D, p. 704–707 (Eq. 23.15 e 23.16 = p. 706).
+  Números: src/data/instrumental-voltametria.json. Modelo: src/lib/instrumental-voltametria.ts.
+  DIVERGÊNCIAS DO CONTRATO: (1) Eq. 25-13 (p. 575) no lugar da Eq. 25-8; Randles–Ševčík só no Fund8 (p. 706); o OCR da Eq. 25-13 está sujo e o número da equação fica [conferir na imagem].
+  (2) Contrato diz que o livro não dá potenciais de pico de ASV: o texto da p. 590 diz que o Cd começa a oxidar perto de −0,6 V e o Cu tem pico perto de −0,1 V (meio do exemplo, referência
+  não legível no OCR); o do Pb é [PENDENTE_FONTE]; o desenho usa o E½ da Tab. 25-1 como APROXIMAÇÃO e diz isso. (3) A Fig. 25-35 está na p. 592 no texto extraído (o revisor anotou 591). (4) O livro
+  não traz valor de k⁰, de E°′, de A, D, R, C, nem de δ exato: são exemplos NOSSOS declarados nos painéis. A razão ΔEp: o modelo dá ~57,7 mV (janela finita), contra 59,2 mV do livro.
+  (5) Os potenciais das duas ondas do O₂ (Fig. 25-13) não estão no texto: o eixo do painel é esquemático. (6) Segurança do mercúrio (eletrodos gotejante e de gota pendente): [PENDENTE_FONTE].
+  (7) A lei i_f ∝ t^(−1/2) e a corrente de carga i_c = (ΔE/R)e^(−t/RC) são relações padrão, não impressas nos trechos lidos; o livro só descreve o decaimento (p. 586–587).
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import VoltamogramaCiclicoEDifusao from '../../components/instrumental-voltametria/VoltamogramaCiclicoEDifusao.svelte';
+import CelulaTresEletrodosECapacitancia from '../../components/instrumental-voltametria/CelulaTresEletrodosECapacitancia.svelte';
+import OndaVoltametricaEstacionaria from '../../components/instrumental-voltametria/OndaVoltametricaEstacionaria.svelte';
+import EtapasRedissolucaoASV from '../../components/instrumental-voltametria/EtapasRedissolucaoASV.svelte';
+import OxigenioEUltramicroeletrodos from '../../components/instrumental-voltametria/OxigenioEUltramicroeletrodos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="voltametria-ciclica-e-difusao" titulo="Voltametria cíclica: o bico de pato e a camada que esgota" ancora>
+  <VoltamogramaCiclicoEDifusao
+    client:visible
+    descricao="Dois gráficos lado a lado, sincronizados. À esquerda, o voltamograma cíclico do ferricianeto, com corrente anódica para cima e potencial crescente para a direita: a varredura começa à direita, desce até o pico catódico, inverte e sobe até o pico anódico. À direita, as concentrações do ferricianeto e do ferrocianeto em função da distância ao eletrodo no ponto marcado. Um passo escolhe a velocidade de varredura, de 10 a 400 milivolts por segundo, outro anda pelo ciclo; três botões escolhem a velocidade da transferência de elétrons, cinco botões saltam para pontos notáveis e um botão traça o ciclo em animação, que some para quem pede movimento reduzido. O texto dá a corrente no ponto, a separação entre picos, a razão entre as correntes de pico e a corrente de pico prevista por Randles e Ševčík."
+  />
+  <Legenda>
+    A corrente sobe até um pico e cai porque a camada junto ao eletrodo vai se esgotando; na volta, o produto acumulado se reoxida. Dois sinais da <Termo id="voltametria-ciclica">voltametria cíclica</Termo> reversível: ΔEp ≈ 59/n mV e i_p proporcional à raiz de v.
+  </Legenda>
+  <EntendaMelhor titulo="O ciclo, o pico, ΔEp, Randles–Ševčík e como o painel calcula">
+    **O experimento do livro.** Em voltametria cíclica um microeletrodo estacionário numa solução sem agitação recebe um potencial em onda triangular; no exemplo, de +0,8 V a −0,15 V contra o ECS a 50 mV/s, repetido várias vezes, com tempo de ciclo de 40 s *(Inst5, p. 579, Fig. 25-19)*. A solução é K₃Fe(CN)₆ 6,0 mM em KNO₃ 1,0 M, com eletrodo de trabalho de platina *(p. 579–580, Fig. 25-20)*. Os potenciais de inversão são escolhidos na região em que a oxidação ou redução é controlada por difusão *(p. 579)*.
+
+    **Por que há um pico.** Quando o potencial fica negativo o bastante, Fe(CN)₆³⁻ passa a Fe(CN)₆⁴⁻ e a corrente catódica dispara; ela tem um componente que ajusta a concentração superficial ao valor de Nernst e outro, normal, de difusão. O primeiro decai rápido conforme a camada de difusão se estende para longe da superfície *(p. 580, ver também Fig. 25-7a)*. Passado o ponto de inversão a corrente ainda é catódica por um tempo, pois o potencial ainda reduz; depois ela passa a anódica, da reoxidação do produto acumulado perto do eletrodo, e também tem um máximo e decai *(p. 580)*. É isso que o painel da direita mostra: o ferricianeto sendo consumido junto ao eletrodo e a camada que cresce com a raiz do tempo.
+
+    **O que se mede.** O livro define E_pc, E_pa, i_pc e i_pa; para uma reação reversível as correntes de pico são aproximadamente iguais em módulo e de sinais opostos, e a diferença entre os potenciais de pico é 0,0592/n *(Inst5, p. 580)*. O Fund8 imprime 0,059/n e acrescenta que a cinética lenta faz ΔEp exceder esse valor, e que um sistema que parece reversível a baixa velocidade mostra ΔEp crescente ao aumentar v: sinal claro de irreversibilidade *(Fund8, Eq. 23.15, p. 706)*. Teste no painel: com "Rápida" a separação não muda com v; com "Intermediária" ela cresce.
+
+    **Randles–Ševčík.** A 25 °C, i_p = 2,686 × 10⁵ · n^(3/2) · A · c · D^(1/2) · v^(1/2), com i_p em A, A em cm², D em cm²/s, c em mol/cm³ e v em V/s *(Fund8, Eq. 23.16, p. 706)*. O Inst5 não imprime a fórmula; o OCR do Fund8 vem sujo nos expoentes, e conferimos pelo número e pelas unidades dadas logo abaixo. A consequência para o aluno: quadruplicar v dobra i_p. O painel mostra i_p/√v, que fica constante no caso reversível.
+
+    **Como o painel calcula.** Resolvemos numericamente a difusão semi-infinita (segunda lei de Fick) por diferenças finitas, com a condição de Nernst na superfície; para a cinética finita usamos Butler–Volmer com α = 0,5. No caso reversível o pico simulado coincide com Randles–Ševčík a menos de 0,1% (verificado nos testes), e a simulação dá ΔEp ≈ 57,7 mV, um pouco abaixo dos 59,2 mV do livro por causa da janela finita. O livro não dá valores de k⁰, de E°′, da área nem de D: os do painel (E°′ = +0,20 V, A = 0,020 cm², D = 10⁻⁵ cm²/s, k⁰ = 10⁻² e 10⁻³ cm/s) são exemplo nosso, e a janela de ±0,30 V é mais estreita que a do livro (0,95 V).
+
+    **Convenção.** O site usa a convenção moderna da IUPAC: potencial crescente para a direita e corrente anódica positiva, para cima. O Skoog usa a convenção americana, com potencial negativo à direita e corrente catódica para cima *(Fig. 25-5, 25-20 e 25-32; p. 569–570)*; por isso o "bico de pato" do livro aparece espelhado.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tres-eletrodos-e-suporte" titulo="Três eletrodos e eletrólito de suporte">
+  <CelulaTresEletrodosECapacitancia
+    client:visible
+    modo="celula"
+    descricao="Esquema de uma célula voltamétrica: um potenciostato no alto, ligado por fios a um eletrodo de trabalho, a um de referência e a um contra-eletrodo mergulhados numa solução com íons positivos e negativos. Quatro botões escolhem a peça a explicar, entre eletrodo de trabalho, de referência, contra-eletrodo e eletrólito de suporte. Outros quatro botões alternam entre três e dois eletrodos e entre com e sem eletrólito de suporte. O texto explica a função da peça e, com dois eletrodos, a queda iR que desloca o potencial."
+  />
+  <Legenda>
+    O <Termo id="potenciostato-tres-eletrodos">potenciostato</Termo> fixa o potencial do eletrodo de trabalho em relação a uma referência que quase não conduz corrente; o contra-eletrodo leva a corrente. O <Termo id="eletrolito-de-suporte">eletrólito de suporte</Termo> em excesso cala a migração do analito.
+  </Legenda>
+  <EntendaMelhor titulo="A célula, a queda iR e o eletrólito de suporte">
+    **O circuito.** Na célula de três eletrodos o circuito de controle do eletrodo de referência tem resistência maior que 10¹¹ Ω, então essencialmente não passa corrente por ele: toda a corrente da fonte vai do contra-eletrodo ao microeletrodo, e o circuito ajusta essa corrente para que o potencial entre microeletrodo e referência seja o do gerador de varredura *(Inst5, Seção 25B, p. 567–568, Fig. 25-2)*. A variável independente é o potencial do microeletrodo contra a referência, não o potencial entre microeletrodo e contra-eletrodo *(p. 568)*.
+
+    **Por que não dois eletrodos.** No início a voltametria se fazia com dois eletrodos, e o segundo juntava as funções de referência e contra-eletrodo. Em soluções de alta resistência a queda ôhmica iR passa a pesar e cresce com a corrente, o que distorce os voltamogramas; hoje quase tudo se faz com três eletrodos *(nota 4, p. 568)*. O painel mostra o caso: 10 µA em 200 Ω ou 50 000 Ω são valores nossos, só para dar ordem de grandeza.
+
+    **Eletrólito de suporte.** O analito chega à superfície por migração, convecção e difusão *(p. 571; Seção 22E-3)*. Em voltametria faz-se de tudo para suprimir a migração, com um excesso de eletrólito suporte inativo: quando ele excede o analito em 50 a 100 vezes, a fração da corrente conduzida pelo analito tende a zero e a velocidade de migração do analito deixa de depender do potencial aplicado *(p. 571)*. Sobra a difusão, que é o que a teoria do módulo descreve.
+
+    **Janelas e eletrodos.** Cada material de eletrodo tem uma faixa de potenciais utilizável antes que o solvente ou o próprio eletrodo reaja *(Fig. 25-4, p. 570)*; o painel não as desenha porque os valores dependem do meio.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="onda-e-meia-onda" titulo="A onda: corrente limite e potencial de meia-onda">
+  <OndaVoltametricaEstacionaria
+    client:visible
+    descricao="Dois gráficos. À esquerda, uma onda voltamétrica em forma de degrau suave, com a corrente catódica desenhada para baixo e o potencial crescente para a direita, para um dos três metais, cádmio, chumbo ou cobre, que se escolhem por botões; as ondas dos outros dois aparecem tracejadas, em outras posições. Marcam-se a corrente limite e o potencial em que a corrente é a metade. À direita, a concentração do analito entre a superfície do eletrodo e o fim da camada de Nernst, que sobe em linha reta. Um passo escolhe a concentração, de 0,1 a 1 milimolar, outro o potencial aplicado. O texto dá a corrente e a fração da concentração que resta na superfície."
+  />
+  <Legenda>
+    O patamar da onda, a corrente limite, é proporcional à concentração; o meio do degrau, o <Termo id="potencial-de-meia-onda">potencial de meia-onda</Termo>, identifica a espécie. Na camada de Nernst a concentração vai a zero na superfície quando a corrente é a limite.
+  </Legenda>
+  <EntendaMelhor titulo="Camada de Nernst, Eq. 25-13 e a Tab. 25-1">
+    **A onda.** Um voltamograma de varredura linear tem a forma de S; o patamar é a corrente limite, limitada pela chegada do reagente à superfície, e é proporcional à concentração: i_l = k·c_A. O potencial em que a corrente é a metade da limite é o potencial de meia-onda E½, relacionado ao potencial-padrão mas em geral diferente dele; às vezes serve para identificar componentes *(Inst5, Seção 25B-2, p. 569–570, Fig. 25-5)*. Voltametria com solução ou eletrodo em movimento se chama hidrodinâmica; com eletrodo gotejante, polarografia *(p. 570)*.
+
+    **A camada.** Perto do eletrodo há uma camada estagnada de espessura δ, de 10⁻² a 10⁻³ cm, em que a convecção cessa e o transporte é por difusão; a corrente é proporcional ao gradiente (c_A − c₀)/δ *(p. 571–574)*. Quando c₀ → 0, o gradiente é máximo e a corrente atinge o patamar i_l = nFADc/δ. O livro adverte que esse modelo é uma simplificação, mas dá uma boa ideia de como a corrente depende das variáveis *(p. 574)*. O painel da direita usa δ = 20 µm, valor nosso dentro da faixa do livro.
+
+    **A equação.** Para a reação reversível, E = E½ − (0,0592/n) log[i/(i_l − i)] *(Eq. 25-13, p. 575; o OCR da equação vem sujo e o número da equação fica para conferir na imagem; o contrato citava a Eq. 25-8, passo intermediário)*. Em i = i_l/2 o logaritmo é zero e E = E½ *(Eq. 25-12)*. Uma década de i/(i_l − i) corresponde a 59,2/n mV: o painel usa 0,05916 V (valor exato a 25 °C, de INCLINACAO_NERNST).
+
+    **Qual metal.** Os E½ polarográficos contra o ECS em meio não complexante são Cd²⁺ −0,59 V, Pb²⁺ −0,40 V e Cu²⁺ +0,02 V *(Tab. 25-1, p. 584)*; complexantes deslocam o E½ para potenciais mais negativos (Cd²⁺ −0,64 V em KCl 1 M e −0,81 V em NH₃/NH₄Cl; Pb²⁺ −0,44 V e −0,67 V) *(p. 584)*. Numa mistura as espécies se comportam de forma independente e o voltamograma é a soma das ondas *(p. 575–576)*; para separar duas ondas na polarografia clássica as meias-ondas precisam diferir por uns 0,2 V *(p. 586)*. A área, D e as concentrações do painel são exemplo nosso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="capacitiva-pulso" titulo="O inimigo da sensibilidade: corrente capacitiva e métodos de pulso">
+  <CelulaTresEletrodosECapacitancia
+    client:visible
+    modo="pulso"
+    descricao="Gráfico em escala logarítmica da corrente contra o tempo depois de um degrau de potencial de 50 milivolts. Uma linha tracejada, a corrente capacitiva, cai de forma exponencial e desaparece em poucos milissegundos; uma linha cheia, a faradaica, cai devagar, como o inverso da raiz do tempo. Uma linha horizontal pontilhada marca o fundo capacitivo da varredura linear. Um traço vertical marca o instante de amostragem. Dois passos escolhem a concentração do analito, de 1 a 1000 micromolar, e o tempo de amostragem, de 1 a 50 milissegundos. O texto dá as duas correntes e diz se o sinal supera o fundo da varredura linear."
+  />
+  <Legenda>
+    Carregar a dupla camada gasta <Termo id="corrente-capacitiva-vs-faradaica">corrente capacitiva</Termo> que não vem da reação. Em pulso diferencial e onda quadrada mede-se no fim do pulso, quando ela já decaiu e a faradaica ainda resta: limite de detecção de 10⁻⁵ para 10⁻⁷–10⁻⁸ M.
+  </Legenda>
+  <EntendaMelhor titulo="Corrente de carga, DPV, SWV e limites de detecção">
+    **O problema.** Além da faradaica, há a corrente de carga da interface eletrodo/solução, que não envolve oxirredução (corrente não faradaica) *(Inst5, p. 583, Seção 22A-3)*. A precisão e a sensibilidade da polarografia dependem da corrente residual não faradaica e da exatidão com que se corrige o efeito dela *(p. 583)*. Por isso a polarografia clássica tem limite de detecção perto de 10⁻⁵ M *(p. 585)*.
+
+    **A ideia dos pulsos.** Medir a corrente no instante em que a diferença entre a curva faradaica desejada e a corrente de carga é grande *(p. 586)*. Num pulso de potencial, a corrente de carga decai exponencialmente e fica perto de zero no fim do pulso; a faradaica, controlada por difusão, decai muito mais devagar. No painel a capacitiva tem constante de tempo R·C e a faradaica cai com t^(−1/2): essas duas leis são o modelo padrão e não estão impressas nos trechos lidos; o livro descreve o decaimento *(p. 586–587)*. R = 500 Ω e C = 20 µF/cm² são valores nossos.
+
+    **Pulso diferencial (DPV).** Um pulso de 50 mV nos últimos 50 ms da vida da gota; mede-se a corrente 16,7 ms antes do pulso e no fim dele, e registra-se a diferença, o que dá um pico cuja altura é proporcional à concentração *(p. 586)*. Picos de espécies com E½ próximos, de 0,04 a 0,05 V, ficam separados, enquanto na polarografia clássica pede-se cerca de 0,2 V *(p. 586)*. No exemplo da tetraciclina, 0,36 ppm por DPV dá picos bem definidos, contra 180 ppm necessários no clássico *(Fig. 25-29, p. 587)*; os limites ficam em 10⁻⁷ a 10⁻⁸ M *(p. 587)*.
+
+    **Onda quadrada (SWV).** Degraus com pulsos de ida e volta, de uns 5 ms, com passo de 10 mV e pulso de 50 mV, o que dá 200 Hz; um voltamograma inteiro leva uma fração de segundo *(p. 588)*. A resposta é a diferença das correntes nos dois pulsos; limites de 10⁻⁷ a 10⁻⁸ M *(p. 588)*.
+
+    **Varredura linear.** Nela a capacitiva é um fundo, C·A·v, que cresce com v e está presente em todo o traçado: o painel mostra esse fundo em linha pontilhada para 50 mV/s.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="redissolucao-asv" titulo="Redissolução anódica: juntar traços no eletrodo antes de medir">
+  <EtapasRedissolucaoASV
+    client:visible
+    descricao="Programa de potencial no tempo em três faixas: deposição em menos 1,0 volt sob agitação, repouso de 30 segundos e varredura anódica. Três botões escolhem o ato em destaque. Dois passos escolhem o tempo de deposição, de 30 a 600 segundos, e a concentração de cada metal, de 1 a 25 ppb. Na deposição e no repouso, barras mostram a quantidade de cádmio, chumbo e cobre depositada no eletrodo; na varredura, três picos de corrente anódica para cádmio, chumbo e cobre, com alturas proporcionais à quantidade depositada. O texto dá as massas depositadas e a fração do analito removida da solução."
+  />
+  <Legenda>
+    Na <Termo id="voltametria-de-redissolucao">redissolução anódica</Termo> o metal é primeiro depositado no eletrodo sob agitação e depois reoxidado numa varredura. O pico cresce em proporção à quantidade acumulada: dobrar o tempo de deposição dobra o sinal.
+  </Legenda>
+  <EntendaMelhor titulo="Pré-concentração, picos e quantificação">
+    **O que é.** Em todos os métodos de redissolução o analito é depositado num microeletrodo, em geral a partir de solução sob agitação; depois de um período medido a eletrólise para, a agitação cessa e o depósito é determinado por um procedimento voltamétrico *(Inst5, Seção 25F, p. 590)*. Na redissolução anódica o eletrodo é cátodo na deposição e ânodo na redissolução; a deposição é uma pré-concentração eletroquímica, e por isso os limites de detecção ficam muito abaixo dos outros métodos voltamétricos *(p. 590)*.
+
+    **O programa.** No exemplo do livro aplica-se cerca de −1 V por alguns minutos, a agitação para por talvez 30 s e então o potencial é varrido para valores menos negativos; o Cd começa a oxidar perto de −0,6 V e o Cu tem pico perto de −0,1 V; as alturas dos picos são proporcionais às massas depositadas *(p. 590, Fig. 25-32)*. O texto não deixa claro o eletrodo de referência dessa figura [conferir na imagem]. Para o desenho o painel coloca os picos no E½ polarográfico da Tab. 25-1 (p. 584): é aproximação, e o livro não dá o pico de ASV do Pb²⁺ *[PENDENTE_FONTE]*.
+
+    **Só uma fração.** Normalmente só uma fração do analito é depositada; o resultado depende do potencial, do tamanho do eletrodo, da duração da deposição e da agitação, que precisam ser iguais na amostra e nos padrões *(p. 590)*. Os tempos vão de um minuto ou menos para soluções 10⁻⁷ M até 30 minutos ou mais para 10⁻⁹ M, e quase nunca removem os íons por completo *(p. 590)*. No painel, a quantidade depositada vem de n = D·A·c·t/δ, o fluxo estacionário da camada de Nernst: cresce linearmente com t e com c. A área, o volume de 50 mL, D e δ são nossos.
+
+    **Os números.** A faixa de 10⁻⁶ a 10⁻⁹ M fica ao alcance, e com pulso diferencial anódico chega-se a nanomolar para Pb²⁺ *(p. 590)*; a mistura de Zn, Cd, Pb e Cu a 25 ppb aparece resolvida na Fig. 25-33 *(p. 591)*. As massas atômicas usadas (Cd 112,411; Pb 207,2; Cu 63,546) são as da tabela do próprio Inst5.
+
+    **Eletrodos.** O mais popular é o eletrodo de gota pendente de mercúrio; um filme fino de mercúrio sobre carbono vítreo dá picos maiores e mais estreitos, enquanto a gota pendente dá resultados mais reprodutíveis *(p. 590–591)*. Os métodos adsortivos acumulam por adsorção, sem eletrólise *(p. 592)*. Cuidados de segurança e de descarte com o mercúrio: *[PENDENTE_FONTE]*, o livro lido não traz orientação.
+
+    **Quantificar.** A calibração usa padrões tratados exatamente como a amostra *(p. 590–591)*; a adição de padrão, a mesma conta da Analítica (calibração), dá o Pb²⁺ em ppb a partir da altura do pico antes e depois da adição: é a questão 4 deste módulo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="oxigenio-e-ume" titulo="Oxigênio dissolvido e ultramicroeletrodos">
+  <OxigenioEUltramicroeletrodos
+    client:visible
+    descricao="Duas partes. Na primeira, um gráfico esquemático, sem valores de potencial, do voltamograma de um analito catódico: com ar, aparecem duas ondas de mesma altura do oxigênio, uma de oxigênio a peróxido de hidrogênio e outra de peróxido a água, e a onda do analito cai sobre a segunda; dois botões alternam entre solução saturada de ar e desareada com nitrogênio, em que só resta a onda do analito. Na segunda, dois botões comparam o microeletrodo clássico e o ultramicroeletrodo, numa escala logarítmica de corrente, de picoampères a microampères, e o texto dá a queda iR de cada um."
+  />
+  <Legenda>
+    O O₂ se reduz em duas ondas e mascara analitos catódicos: borbulha-se N₂ antes da medida. Ultramicroeletrodos, menores que cerca de 20 µm, geram correntes de pA a nA; a queda iR some e o sistema de três eletrodos deixa de ser necessário.
+  </Legenda>
+  <EntendaMelhor titulo="As duas ondas do O₂ e os ultramicroeletrodos">
+    **Duas ondas.** O oxigênio dissolvido é facilmente reduzido num microeletrodo: uma solução de KCl 0,1 M saturada de ar mostra duas ondas distintas, O₂ + 2H⁺ + 2e⁻ → H₂O₂ e H₂O₂ + 2H⁺ + 2e⁻ → 2H₂O, de alturas iguais, como pede a estequiometria *(Inst5, Seção 25C-3, p. 576, Fig. 25-13)*. Por isso a remoção do O₂ costuma ser o primeiro passo dos procedimentos: desarear por vários minutos com borbulhamento de um gás inerte, em geral nitrogênio, e manter uma corrente do gás sobre a superfície durante a análise, para impedir a reabsorção *(p. 576)*. O livro mostra que a medida de O₂ é também um método conveniente para determinar o próprio oxigênio dissolvido *(p. 576)*. Os potenciais das ondas não estão no texto lido; o eixo do painel é esquemático e as posições são nossas.
+
+    **Ultramicroeletrodos.** São eletrodos de dimensões menores que cerca de 20 µm, até uns décimos de micrômetro; a forma mais comum é um disco de fibra de carbono de 5 µm de raio ou fio de ouro ou platina de 0,3 a 20 µm, selado em capilar fino, mas há cilíndricos, em anel e retangulares *(p. 592, Fig. 25-35)*. Como as correntes vão de picoampère a nanoampère, a queda ôhmica não distorce as ondas, em geral não é preciso o sistema de três eletrodos, e se pode medir em solventes não aquosos de alta resistência, como os da cromatografia líquida *(p. 592–593)*. No painel, 100 kΩ e as correntes de 1 µA e 1 nA são nossas.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Analítica:** a adição de padrão da questão 4 é a conta do módulo de calibração; a escala de potenciais e Nernst vêm da volumetria redox.
+- **Anterior:** condutimetria e coulometria (módulo 2), em que o potenciostato aparece como eletrólise a potencial controlado.
+- **Na bancada:** a potenciometria de fluoreto e a redissolução de metais-traço ainda não têm página de equipamento.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="voltametria-01" numero={1} />
+<Questao id="voltametria-02" numero={2} />
+<Questao id="voltametria-03" numero={3} />
+<Questao id="voltametria-04" numero={4} />
+<Questao id="voltametria-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 25 (p. 566–596), em especial Seções 25B a 25G.
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 23, Seções 23D e 23E (p. 704–713), Eq. 23.15 e 23.16 (p. 706).

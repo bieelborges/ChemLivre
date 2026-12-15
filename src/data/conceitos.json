@@ -2967,6 +2967,72 @@
       "trilha": "instrumental",
       "tambem_em": [],
       "cena": "titulacao-coulometrica-karl-fischer"
+    },
+    {
+      "id": "potenciostato-tres-eletrodos",
+      "nome": "Potenciostato de três eletrodos",
+      "definicao": "Circuito que fixa o potencial do eletrodo de trabalho em relação a uma referência de impedância altíssima, sem corrente nela, enquanto o contra-eletrodo carrega toda a corrente. Evita a distorção por queda iR dos sistemas de dois eletrodos.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25B, p. 567–568, Fig. 25-2 e nota 4 da p. 568",
+      "revisao": "ia",
+      "modulo_principal": "voltametria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "tres-eletrodos-e-suporte"
+    },
+    {
+      "id": "eletrolito-de-suporte",
+      "nome": "Eletrólito de suporte",
+      "definicao": "Sal inerte em grande excesso (50 a 100 vezes o analito) que conduz a corrente na solução e faz o analito praticamente não migrar no campo elétrico, deixando a difusão como transporte que importa.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25C, p. 571",
+      "revisao": "ia",
+      "modulo_principal": "voltametria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "tres-eletrodos-e-suporte"
+    },
+    {
+      "id": "potencial-de-meia-onda",
+      "nome": "Potencial de meia-onda",
+      "definicao": "Potencial em que a corrente de uma onda voltamétrica vale metade da corrente limite. Está ligado ao potencial-padrão da semirreação, mas em geral não é igual a ele, e ajuda a identificar a espécie.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 569 e 575 (Eq. 25-12 e 25-13) e Tab. 25-1, p. 584",
+      "revisao": "ia",
+      "modulo_principal": "voltametria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "onda-e-meia-onda"
+    },
+    {
+      "id": "corrente-capacitiva-vs-faradaica",
+      "nome": "Corrente capacitiva e faradaica",
+      "definicao": "A faradaica vem da reação redox e carrega a informação do analito; a capacitiva só carrega a dupla camada elétrica, sem reação, e vira ruído de fundo. Os métodos de pulso medem quando a capacitiva já decaiu.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25E, p. 582–583 e 586–587",
+      "revisao": "ia",
+      "modulo_principal": "voltametria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "capacitiva-pulso"
+    },
+    {
+      "id": "voltametria-ciclica",
+      "nome": "Voltametria cíclica",
+      "definicao": "Varredura triangular do potencial em solução sem agitação: o pico de ida e o de volta dão ΔEp e a razão das correntes, que dizem se a transferência de elétrons é rápida e se o produto é estável.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25D, p. 579–581; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Seção 23D, p. 704–707 (Eq. 23.15 e 23.16, p. 706)",
+      "revisao": "ia",
+      "modulo_principal": "voltametria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "voltametria-ciclica-e-difusao"
+    },
+    {
+      "id": "voltametria-de-redissolucao",
+      "nome": "Voltametria de redissolução",
+      "definicao": "Primeiro o analito é pré-concentrado no eletrodo por uma eletrólise sob agitação; depois, com a agitação parada, uma varredura o devolve à solução e o pico medido, proporcional ao depositado, dá traços em ppb.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25F, p. 590–592; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Seção 23E, p. 709–711",
+      "revisao": "ia",
+      "modulo_principal": "voltametria",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "redissolucao-asv"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Pb²⁺ numa amostra de 20,0 mL é determinado por redissolução anódica, com tempo de deposição e agitação sempre iguais. O pico da amostra é 0,80 µA. Adicionam-se 0,100 mL de padrão de Pb²⁺ a 1000 ppb e o pico passa a 1,60 µA. Qual a concentração de Pb²⁺ na amostra, em ppb? Use c = A₁·c_s·V_s / (A₂·V_t − A₁·V_u).",
+  "min": 0,
+  "max": 20,
+  "passo": 0.05,
+  "unidade": "ppb",
+  "resposta": 4.95,
+  "tolerancia": 0.15,
+  "dicas": [
+    "V_t = V_u + V_s = 20,1 mL.",
+    "A₁ é o pico antes da adição e A₂ depois, ambos com o mesmo tempo de deposição.",
+    "Substitua: 0,80·1000·0,100 no numerador e 1,60·20,1 − 0,80·20,0 no denominador."
+  ],
+  "resolucao": "c = 0,80 × 1000 × 0,100 / (1,60 × 20,1 − 0,80 × 20,0) = 80 / 16,16 ≈ 4,95 ppb. Ignorar a diluição do padrão daria 5,00 ppb. A conta é a mesma de adição de padrão da Analítica; o livro (Inst5, p. 590) diz que o pico é proporcional à massa depositada e que as condições de deposição têm de ser iguais.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25F, p. 590–591; adição de um ponto como na Analítica (Skoog, Fundamentos, 8ª ed., Ex. 8.8)",
+    "dados": "todos os números do enunciado são nossos."
+  },
+  "modulo": "voltametria",
+  "revisao": "ia"
+}

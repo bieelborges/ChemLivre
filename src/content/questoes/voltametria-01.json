@@ -1,0 +1,68 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Uma célula voltamétrica tem cinco elementos. Associe cada função ao elemento correto.",
+  "itens": [
+    {
+      "id": "w",
+      "texto": "Pequeno e polarizável: é nele que o analito se reduz ou se oxida"
+    },
+    {
+      "id": "r",
+      "texto": "Tem potencial conhecido e quase não conduz corrente: o potencial aplicado é fixado em relação a ele"
+    },
+    {
+      "id": "c",
+      "texto": "Fecha o circuito e carrega toda a corrente da fonte"
+    },
+    {
+      "id": "s",
+      "texto": "Sal inerte em grande excesso: conduz a corrente na solução e faz o analito deixar de migrar"
+    },
+    {
+      "id": "p",
+      "texto": "Tira o oxigênio dissolvido, que daria duas ondas de redução e mascararia o analito"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "trabalho",
+      "texto": "Eletrodo de trabalho"
+    },
+    {
+      "id": "referencia",
+      "texto": "Eletrodo de referência"
+    },
+    {
+      "id": "contra",
+      "texto": "Contra-eletrodo"
+    },
+    {
+      "id": "suporte",
+      "texto": "Eletrólito de suporte"
+    },
+    {
+      "id": "purga",
+      "texto": "Purga com N₂"
+    }
+  ],
+  "resposta": {
+    "w": "trabalho",
+    "r": "referencia",
+    "c": "contra",
+    "s": "suporte",
+    "p": "purga"
+  },
+  "dicas": [
+    "Só um dos eletrodos conduz toda a corrente; outro quase não conduz nenhuma.",
+    "O eletrólito de suporte atua sobre o transporte do analito, e a purga atua sobre outra espécie, que não é o analito.",
+    "O eletrodo de trabalho é o menor e o único cuja reação é a medida."
+  ],
+  "resolucao": "O trabalho é o microeletrodo onde ocorre a reação medida; a referência tem resistência maior que 10¹¹ Ω e não conduz corrente, então não sofre queda iR; o contra-eletrodo leva toda a corrente (p. 567–568). O eletrólito de suporte, 50 a 100 vezes mais concentrado que o analito, tira a migração (p. 571). A purga com N₂ remove o O₂, que se reduz em duas ondas (p. 576).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25B, p. 567–568; Seção 25C, p. 571 e 576",
+    "dados": "as frases das funções são nossas, a partir do texto do livro."
+  },
+  "modulo": "voltametria",
+  "revisao": "ia"
+}

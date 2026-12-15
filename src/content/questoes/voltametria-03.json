@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Por que a voltametria de pulso diferencial (DPV) detecta concentrações da ordem de 10⁻⁷ a 10⁻⁸ M, enquanto a polarografia clássica chega só a cerca de 10⁻⁵ M?",
+  "alternativas": [
+    {
+      "texto": "Porque a corrente é amostrada no fim de cada pulso, quando a corrente de carga da dupla camada já decaiu exponencialmente e a faradaica ainda é mensurável.",
+      "correta": true,
+      "porque": "O livro atribui a maior sensibilidade a um aumento da corrente faradaica e a uma queda da corrente de carga capacitiva, que decai exponencialmente e chega perto de zero no fim da vida da gota (p. 586–587)."
+    },
+    {
+      "texto": "Porque o pulso elimina a necessidade do eletrodo de referência e do eletrólito de suporte.",
+      "correta": false,
+      "porque": "A DPV também usa referência e eletrólito de suporte; o que muda é quando a corrente é lida."
+    },
+    {
+      "texto": "Porque o pulso aumenta a corrente capacitiva e isso amplifica o sinal do analito.",
+      "correta": false,
+      "porque": "É o contrário: o ganho vem de reduzir a contribuição capacitiva relativa à faradaica."
+    },
+    {
+      "texto": "Porque o pulso leva o analito a reagir por completo, esgotando-o na solução.",
+      "correta": false,
+      "porque": "A eletrólise é mínima; só a camada junto ao eletrodo é perturbada."
+    }
+  ],
+  "dicas": [
+    "Pense em duas correntes que decaem com tempos diferentes depois de um degrau de potencial.",
+    "Em que instante do pulso a corrente é lida?",
+    "O que é a corrente de carga: ela vem da reação do analito?"
+  ],
+  "resolucao": "A corrente de carga da dupla camada decai exponencialmente depois do degrau e fica perto de zero no fim do pulso; a faradaica decai muito mais devagar. Medir só ali, e tomar a diferença das correntes antes e no fim do pulso, melhora a relação sinal-ruído (Inst5, p. 586–587). Os limites de DPV caem no intervalo de 10⁻⁷ a 10⁻⁸ M.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25E-2, p. 586–588",
+    "dados": "as alternativas são nossas; os fatos vêm do livro."
+  },
+  "modulo": "voltametria",
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um voltamograma cíclico de um analito em solução sem agitação tem ΔEp = 59 mV e, ao quadruplicar a velocidade de varredura, a corrente de pico dobra. Qual leitura é a correta?",
+  "alternativas": [
+    {
+      "texto": "Corrente controlada por difusão e transferência de elétrons rápida (sistema reversível), com n = 1.",
+      "correta": true,
+      "porque": "i_p proporcional à raiz de v (Randles–Ševčík, Fund8 Eq. 23.16, p. 706): 4× em v dá 2× em i_p. E ΔEp = 0,0592/n (p. 580) vale 59 mV para n = 1."
+    },
+    {
+      "texto": "Transferência de 2 elétrons, porque ΔEp de 59 mV é o valor para n = 2.",
+      "correta": false,
+      "porque": "Para n = 2 o valor reversível é 0,0592/2, cerca de 29,6 mV; 59 mV corresponde a n = 1."
+    },
+    {
+      "texto": "Cinética lenta (quase irreversível), pois a corrente não quadruplica junto com v.",
+      "correta": false,
+      "porque": "A cinética lenta alarga ΔEp para valores maiores que 59/n mV e ainda faz ΔEp crescer com v (Fund8, p. 706). Que i_p cresça com a raiz de v é o comportamento difusional normal."
+    },
+    {
+      "texto": "A corrente é limitada só pela velocidade de varredura, sem papel da difusão: o pico dobraria porque v dobrou.",
+      "correta": false,
+      "porque": "v quadruplicou, não dobrou, e a corrente que dobra quando v quadruplica é a assinatura da raiz quadrada, ligada à camada de difusão."
+    }
+  ],
+  "dicas": [
+    "Qual função de v faz o quádruplo virar o dobro?",
+    "Compare 59 mV com 0,0592/n para n = 1 e n = 2.",
+    "Cinética lenta mudaria o ΔEp, não só o crescimento da corrente."
+  ],
+  "resolucao": "Quadruplicar v e ver i_p dobrar é i_p ∝ √v: transporte por difusão semi-infinita. ΔEp = 0,0592/n a 25 °C (Inst5, p. 580; Fund8, Eq. 23.15, p. 706) com ΔEp medido de 59 mV resulta em n = 1 e transferência rápida.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 25D, p. 579–581; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Eq. 23.15 e 23.16, p. 706",
+    "dados": "os números do enunciado são nossos; as relações vêm do livro."
+  },
+  "modulo": "voltametria",
+  "revisao": "ia"
+}

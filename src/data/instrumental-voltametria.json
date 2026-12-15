@@ -1,0 +1,111 @@
+{
+  "_leia": "Dados do módulo M12 da trilha Instrumental (Voltametria e polarografia). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR). 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). Campos '_conferir' marcam leitura incerta de OCR. Convenção do site: IUPAC (E cresce para a direita; corrente anódica positiva, para cima); o Skoog usa a americana (Fig. 25-5, 25-20, 25-32). Todos os registros: revisao = ia.",
+  "temperatura": { "T_C": 25, "fonte": "Equações do livro escritas a 25 °C (Inst5, p. 575 e 580; Fund8, p. 706).", "revisao": "ia" },
+  "constantes": {
+    "fonte": "Fund8, Eq. 23.15 e 23.16, p. 706; Inst5, p. 575 (Eq. 25-13) e p. 580; detalhes nos campos abaixo.",
+    "randles_sevcik": 2.686e5,
+    "randles_sevcik_fonte": "Fund8, Eq. 23.16, p. 706: i_p = 2,686 × 10⁵ n^(3/2) A c D^(1/2) v^(1/2) a 25 °C, com i_p em A, A em cm², c em mol/cm³, D em cm²/s e v em V/s. O Inst5 (p. 579–581) NÃO imprime a fórmula; o OCR do Fund8 está sujo (expoentes), conferido pelo número 2,686 × 10⁵ e pelas unidades que o próprio livro dá logo abaixo.",
+    "delta_ep_V_por_n": 0.0592,
+    "delta_ep_fonte": "Inst5, p. 580: a diferença entre os potenciais de pico é 0,0592/n; Fund8, Eq. 23.15, p. 706, imprime 0,059/n e diz que a cinética lenta faz ΔEp exceder o valor e que ΔEp cresce com a velocidade de varredura.",
+    "onda_reversivel_fonte": "Inst5, Eq. 25-11 a 25-13, p. 574–575: E = E½ − (0,0592/n) log[i/(i_l − i)]. O OCR da equação está sujo; a forma é a da conta de Nernst na camada de difusão e dá E = E½ quando i = i_l/2 (Eq. 25-12). O contrato citava a Eq. 25-8, que é só um passo intermediário. _conferir: número da equação na imagem da p. 575.",
+    "alfa_transferencia": 0.5,
+    "alfa_fonte": "Valor didático NOSSO (coeficiente de transferência simétrico); o livro não o usa nesse trecho.",
+    "revisao": "ia"
+  },
+  "sinais_excitacao": {
+    "fonte": "Inst5, Fig. 25-1, p. 568–569 (a figura lista os sinais de excitação); texto da seção 25A, p. 567–568.",
+    "revisao": "ia",
+    "itens": [
+      { "id": "varredura-linear", "rotulo": "Varredura linear", "descricao": "O potencial muda de forma linear com o tempo, em um só sentido (Fig. 25-1a). Dá a onda em forma de S da voltametria hidrodinâmica ou o pico, sem agitação." },
+      { "id": "pulso-diferencial", "rotulo": "Pulso diferencial (DPV)", "descricao": "Um pulso fixo, de uns 50 mV, sobre uma rampa; mede-se a diferença de corrente antes e no fim do pulso (Fig. 25-1b e 25-27)." },
+      { "id": "onda-quadrada", "rotulo": "Onda quadrada (SWV)", "descricao": "Degraus com pulsos de ida e volta, de uns 5 ms, medindo a diferença de corrente (Fig. 25-1c e 25-30)." },
+      { "id": "triangular", "rotulo": "Onda triangular (voltametria cíclica)", "descricao": "O potencial vai e volta entre dois potenciais de inversão (Fig. 25-1d e 25-19)." }
+    ]
+  },
+  "ferricianeto": {
+    "fonte": "Inst5, Seção 25D, p. 579–580, Fig. 25-19 e 25-20: K₃Fe(CN)₆ 6,0 mM em KNO₃ 1,0 M, varredura de +0,8 V a −0,15 V contra o ECS, a 50 mV/s, microeletrodo estacionário de platina; Fund8, p. 704–706 (Fig. 23.24).",
+    "reacao": "Fe(CN)₆³⁻ + e⁻ ⇌ Fe(CN)₆⁴⁻",
+    "n": 1,
+    "c_mM": 6.0,
+    "v_livro_mV_s": 50,
+    "janela_livro_V": { "inicio": 0.8, "inversao": -0.15 },
+    "e_formal_V_ecs": 0.20,
+    "e_formal_fonte": "Valor NOSSO, só para posicionar o desenho: o livro diz apenas que a corrente catódica surge perto de +0,4 V (p. 580) e não dá o potencial formal. _conferir antes de tratar como dado.",
+    "area_cm2": 0.020,
+    "difusao_cm2_s": 1.0e-5,
+    "area_difusao_fonte": "Área e D de exemplo NOSSOS (D da ordem do exemplo do livro, p. 553 do mesmo Inst5; o Fe(CN)₆³⁻ real tem D diferente). Servem só à conta de Randles–Ševčík do painel.",
+    "janela_simulada_V": 0.30,
+    "janela_simulada_fonte": "Janela NOSSA: ±0,30 V ao redor de E°′ (o livro varre 0,95 V; mais estreita basta para ver os dois picos e custa menos cálculo).",
+    "revisao": "ia"
+  },
+  "cinetica": {
+    "fonte": "Os três casos são NOSSOS: reversível (equilíbrio de Nernst na superfície) e dois com constante de velocidade k⁰ finita (Butler–Volmer, α = 0,5). O livro (Fund8, p. 706) só diz que a cinética lenta faz ΔEp crescer e que ΔEp aumenta com v; não dá valores de k⁰ para o Fe(CN)₆³⁻/⁴⁻.",
+    "revisao": "ia",
+    "itens": [
+      { "id": "reversivel", "rotulo": "Rápida (reversível)", "k0_cm_s": null },
+      { "id": "quase-reversivel", "rotulo": "Intermediária (quase reversível)", "k0_cm_s": 0.01 },
+      { "id": "irreversivel", "rotulo": "Lenta (quase irreversível)", "k0_cm_s": 0.001 }
+    ]
+  },
+  "velocidades_mV_s": [10, 25, 50, 100, 200, 400],
+  "tab_25_1": {
+    "fonte": "Inst5, Tab. 25-1, p. 584: potenciais de meia-onda polarográficos contra o ECS.",
+    "revisao": "ia",
+    "itens": [
+      { "id": "cd", "rotulo": "Cd²⁺", "n": 2, "e_meia_onda_V": -0.59, "meio": "não complexante", "massa_molar": 112.411, "massa_molar_fonte": "Tabela de massas atômicas do Inst5 (guarda do livro): Cd 112,411." },
+      { "id": "pb", "rotulo": "Pb²⁺", "n": 2, "e_meia_onda_V": -0.40, "meio": "não complexante", "massa_molar": 207.2, "massa_molar_fonte": "Mesma tabela: Pb 207,2." },
+      { "id": "cu", "rotulo": "Cu²⁺", "n": 2, "e_meia_onda_V": 0.02, "meio": "não complexante", "massa_molar": 63.546, "massa_molar_fonte": "Mesma tabela: Cu 63,546." }
+    ],
+    "complexantes": "Cd²⁺: −0,64 V (KCl 1 M) e −0,81 V (NH₃ 1 M/NH₄Cl 1 M); Pb²⁺: −0,44 V (KCl 1 M) e −0,67 V (NH₃/NH₄Cl); o complexo se reduz em potencial mais negativo que o íon livre (p. 584)."
+  },
+  "onda_estacionaria": {
+    "fonte": "Inst5, Seção 25B-2 e 25C-1, p. 569–575, Fig. 25-5 a 25-12: corrente limite i_l = k·c e E½ no ponto i = i_l/2; camada de Nernst com δ de 10⁻² a 10⁻³ cm (p. 571).",
+    "delta_cm": 0.002,
+    "delta_fonte": "δ = 2 × 10⁻³ cm: valor NOSSO dentro da faixa 10⁻² a 10⁻³ cm do livro.",
+    "area_cm2": 0.020,
+    "difusao_cm2_s": 1.0e-5,
+    "n": 2,
+    "concentracoes_mM": [0.1, 0.2, 0.5, 1.0],
+    "exemplo_fonte": "Concentrações e área NOSSAS; os E½ de cada metal são os da Tab. 25-1 (p. 584) e n = 2 para os três; D e δ iguais para os três por simplicidade (nossa).",
+    "revisao": "ia"
+  },
+  "capacitiva": {
+    "fonte": "Inst5, Seção 22A-3 (corrente não faradaica) e 25E-1/25E-2, p. 582–588: a corrente de carga da dupla camada limita a polarografia clássica a cerca de 10⁻⁵ M; em DPV e SWV a corrente é medida no fim do pulso, quando o transiente capacitivo já decaiu exponencialmente (p. 586–587); DPV e SWV chegam a 10⁻⁷–10⁻⁸ M (p. 587–588). Tetraciclina: 0,36 ppm por DPV contra 180 ppm na polarografia clássica (Fig. 25-29, p. 587).",
+    "resistencia_ohm": 500,
+    "capacitancia_uF_cm2": 20,
+    "area_cm2": 0.020,
+    "difusao_cm2_s": 1.0e-5,
+    "amplitude_pulso_mV": 50,
+    "tempos_amostragem_ms": [1, 5, 20, 50],
+    "concentracoes_uM": [1, 10, 100, 1000],
+    "pulso_livro": "Pulso de 50 mV nos últimos 50 ms da vida da gota; correntes lidas 16,7 ms antes e no fim do pulso (Inst5, p. 586). Onda quadrada: degrau de 10 mV, pulso de 50 mV, ~5 ms por degrau, 200 Hz (p. 588).",
+    "exemplo_fonte": "R de 500 Ω, C de 20 µF/cm², A, D e as concentrações são exemplo NOSSO (ordem de grandeza didática). O livro não dá valores de R e C. A lei i_f ∝ t^(−1/2) é a relação padrão da difusão semi-infinita; o trecho lido do livro só descreve o decaimento (p. 586–587).",
+    "revisao": "ia"
+  },
+  "redissolucao": {
+    "fonte": "Inst5, Seção 25F, p. 590–592, Fig. 25-32 e 25-33; Fund8, Seção 23E, p. 709–711. Programa: potencial catódico constante de cerca de −1 V por alguns minutos sob agitação, repouso de ~30 s, varredura anódica; Cd começa a oxidar perto de −0,6 V e o Cu tem pico perto de −0,1 V (texto da p. 590, meio do exemplo; a figura não traz o eletrodo de referência no texto OCR: _conferir). Só uma fração do analito é depositada (p. 590); tempos de um minuto ou menos (10⁻⁷ M) a 30 minutos ou mais (10⁻⁹ M) (p. 590); faixa 10⁻⁶ a 10⁻⁹ M (p. 590); nanomolar para Pb²⁺ (p. 590); mistura de Zn, Cd, Pb e Cu a 25 ppb por pulso diferencial anódico (Fig. 25-33, p. 591).",
+    "potencial_deposicao_V": -1.0,
+    "repouso_s": 30,
+    "tempos_deposicao_s": [30, 60, 120, 300, 600],
+    "concentracoes_ppb": [1, 5, 25],
+    "metais": ["cd", "pb", "cu"],
+    "pico_aproximado": "Para o desenho, os picos ficam no E½ polarográfico não complexante da Tab. 25-1 (Cd −0,59 V; Pb −0,40 V; Cu +0,02 V), como APROXIMAÇÃO. O livro dá potenciais de pico de ASV só em texto e só para Cd (~−0,6 V) e Cu (~−0,1 V); o do Pb é [PENDENTE_FONTE].",
+    "area_cm2": 0.020,
+    "difusao_cm2_s": 1.0e-5,
+    "delta_cm": 0.002,
+    "volume_solucao_mL": 50,
+    "tempo_referencia_s": 60,
+    "exemplo_fonte": "A, D, δ, volume de 50 mL e o modelo n_dep = D·A·c·t/δ (fluxo estacionário da camada de Nernst, com i = nFAD·c/δ, Inst5 p. 571–575) são exemplo NOSSO; o livro só afirma que a altura do pico é proporcional à massa depositada e que a fração depositada é pequena (p. 590).",
+    "revisao": "ia"
+  },
+  "interferencias": {
+    "fonte": "Inst5, Seção 25C-3, p. 576, Fig. 25-13: solução saturada de ar em KCl 0,1 M mostra duas ondas distintas, O₂ + 2H⁺ + 2e⁻ ⇌ H₂O₂ e H₂O₂ + 2H⁺ + 2e⁻ ⇌ 2H₂O, de alturas iguais; remove-se o O₂ borbulhando um gás inerte (em geral N₂) por vários minutos e mantendo uma corrente do gás sobre a solução. A figura vai até −2,0 V contra o ECS; os potenciais das duas ondas não estão no texto (_conferir na imagem) e o painel não os inventa.",
+    "ultramicroeletrodos": "Inst5, Seção 25G, p. 592–593 e Fig. 25-35 (p. 592): dimensões menores que ~20 µm, de décimos de µm até 20 µm (fibra de carbono de 5 µm de raio; fios de Au ou Pt de 0,3 a 20 µm); correntes de picoampère a nanoampère; a queda ôhmica não distorce as ondas, então dispensam o sistema de três eletrodos e funcionam em solventes não aquosos de alta resistência.",
+    "revisao": "ia"
+  },
+  "limites_de_deteccao": {
+    "fonte": "Inst5, p. 585–591: polarografia clássica ~10⁻⁵ M (p. 585); amostragem de corrente reduz Cu²⁺ de 3 × 10⁻⁶ M para 1 × 10⁻⁶ M (p. 585–586); DPV e SWV, 10⁻⁷ a 10⁻⁸ M (p. 587–588); redissolução, 10⁻⁶ a 10⁻⁹ M e nanomolar (p. 590).",
+    "revisao": "ia"
+  },
+  "seguranca_mercurio": "[PENDENTE_FONTE]: o livro descreve o eletrodo gotejante e o de gota pendente de mercúrio, mas o trecho lido não traz orientação de segurança nem de descarte; o módulo não inventa nenhuma."
+}
