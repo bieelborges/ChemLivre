@@ -19,14 +19,14 @@
 - **Nada de copiar** livro, apostila, figura ou questão de prova: escreva com **palavras próprias** e **cite livro, edição e página impressa** (ou URL oficial). Valor sem fonte → `[PENDENTE_FONTE]`, nunca invente.
 - **Estado de revisão:** tudo criado por IA recebe `"revisao": "ia"` (nunca `comunidade` nem `autor`). O teste `src/lib/revisao.test.ts` reprova dado sem fonte.
 - **Commits:** sem `Co-Authored-By`, sem rodapé de IA e usando e-mail *noreply* do GitHub.
-- **Áreas protegidas:** `/sobre` é texto do Gabriel (não reescreva sem pedido); **"Reportar erro"** fica **só no rodapé**; módulo 1–10 segue `estado: em-breve` até conferência em `docs/revisoes/ROTEIRO_CONFERENCIA.md`.
+- **Áreas protegidas:** `/sobre` é texto do Gabriel (não reescreva sem pedido); **"Reportar erro"** fica **só no rodapé**; módulos novos entram `estado: em-breve` até conferência em `docs/revisoes/ROTEIRO_CONFERENCIA.md`.
 
 ## 4. Interface e módulos "visual primeiro"
 - **Tokens oficiais:** use só `chem-livre-marca/tokens.css` (claro e escuro com contraste ≥ 4,5:1; `--destaque` é a única cor de ação; cores de área só em etiquetas/ícones/botões da área).
 - **Interação:** **nada de formulário** (sem caixas de texto ou `<select>` para respostas); interagir é montar, arrastar, tocar, prever antes de ver. Tudo acessível por teclado e `descricao`.
 - **Desempenho e 3D:** ilhas com `client:visible`; 3D pesado (3Dmol/Three) só carrega no clique, com versão leve 2D/SVG. Respeitar `prefers-reduced-motion`.
 - **Regras visuais e ilustrações:** seguir `docs/UX_VISUAL.md` e `docs/ESTILO_ILUSTRACAO.md`; imagens de terceiros só CC0, CC BY, MIT ou ISC (registrar em `/creditos`).
-- **Fase 5 (inorgânica):** todos os 16 módulos (8a/8b, 14a/14b; 30 páginas; 1.370 testes) construídos em `estado: em-breve`, aguardando revisão (`docs/revisoes/ROTEIRO_CONFERENCIA.md` e `docs/revisoes/*.md`). Divisão multi-IA em `docs/AGENTES.md` e `docs/COLABORACAO_EXTERNA.md`.
+- **Fase 5 (inorgânica):** todos os 16 módulos (8a/8b, 14a/14b; 30 páginas; 1.370 testes) conferidos no navegador e publicados com `estado: disponivel` (14/12/2026; ajuste visual/design fica para depois). Divisão multi-IA em `docs/AGENTES.md` e `docs/COLABORACAO_EXTERNA.md`.
 
 ## 5. Verificação padrão antes de commit
 - `npm run testar:curto` · `ASTRO_TELEMETRY_DISABLED=1 npm run build` · `node ferramentas/auditar-ux.mjs [slug]` · `git status`.
