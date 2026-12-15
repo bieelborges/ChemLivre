@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Num titulador de Karl Fischer coulométrico o iodo é gerado em 2 I⁻ → I₂ + 2 e⁻ e cada mol de I₂ consome 1 mol de H₂O (2 mol de e⁻ para 1 mol de H₂O). Uma amostra consumiu corrente constante de 20 mA durante 45 s até o ponto final. Quantos microgramas de água ela continha? Use F = 96 485 C/mol e M(H₂O) = 18,015 g/mol.",
+  "min": 0,
+  "max": 200,
+  "passo": 1,
+  "unidade": "µg",
+  "resposta": 84,
+  "tolerancia": 2,
+  "dicas": [
+    "Q = i · t, com i em ampères.",
+    "Mols de água = Q ÷ (2 · F).",
+    "Massa = mols × 18,015 g/mol; converta para µg."
+  ],
+  "resolucao": "Q = 0,020 A × 45 s = 0,90 C. Mols de H₂O = 0,90 ÷ (2 × 96 485) = 4,66 × 10⁻⁶ mol; massa = 4,66 × 10⁻⁶ × 18,015 = 8,4 × 10⁻⁵ g = 84 µg. A estequiometria 1 I₂ : 1 H₂O vale em excesso de metanol (p. 589).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 20C.5, p. 589 e Eq. 22.8, p. 660; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 564",
+    "dados": "a contagem de 2 e⁻ por H₂O e os valores de corrente e tempo são exemplo nosso, conferidos com aguaKarlFischerMicrogramas em src/lib/instrumental-condutimetria-coulometria.ts."
+  },
+  "modulo": "condutimetria-e-coulometria",
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Numa titulação condutimétrica a célula é alimentada com tensão alternada, e o analito é titulado sem excesso de eletrólito inerte. Qual explicação junta os dois cuidados?",
+  "alternativas": [
+    {
+      "texto": "Com corrente contínua os íons se acumulariam nos eletrodos e a eletrólise mudaria a solução; com a alternada a leitura reflete a condução na solução. Um excesso de eletrólito inerte conduz por conta própria e esconde a variação que a titulação provoca.",
+      "correta": true,
+      "porque": "O circuito do livro usa fonte alternada na célula (p. 69); a razão de evitar eletrólise e acúmulo nos eletrodos é nossa interpretação, apoiada na polarização de concentração (p. 520–521). O eletrólito de suporte soma sua própria condutância e achata as retas."
+    },
+    {
+      "texto": "A corrente alternada gera mais calor, o que acelera a reação de neutralização; o eletrólito inerte atrasa essa reação.",
+      "correta": false,
+      "porque": "O aquecimento não é a função da corrente alternada, e o eletrólito inerte não atrasa a neutralização: o problema dele é elétrico, pois soma condutância."
+    },
+    {
+      "texto": "A corrente contínua não passa pelas soluções aquosas; por isso só a alternada serve, e o eletrólito inerte é necessário para que ela passe.",
+      "correta": false,
+      "porque": "A corrente contínua passa, mas com eletrólise e acúmulo de íons nos eletrodos. O eletrólito inerte não é necessário: ele atrapalha a medida."
+    },
+    {
+      "texto": "A corrente alternada mede a atividade do H⁺, como o eletrodo de vidro; o eletrólito inerte fixa o pH.",
+      "correta": false,
+      "porque": "A condutimetria mede a soma das contribuições de todos os íons (κ = Σ λc), não a atividade de um só."
+    }
+  ],
+  "dicas": [
+    "O que acontece com os íons perto dos eletrodos quando a corrente tem sempre o mesmo sentido?",
+    "A condutância total é a soma das contribuições de todos os íons presentes.",
+    "Um sal inerte em grande excesso contribui muito mais para κ do que a mudança causada pela titulação."
+  ],
+  "resolucao": "A fonte alternada evita que a eletrólise e o acúmulo de íons nos eletrodos (polarização) alterem a solução durante a leitura. Como κ é a soma das contribuições de todos os íons, um eletrólito inerte em excesso cria um fundo alto e a variação da titulação passa a ser pequena diante dele: as retas ficam quase horizontais.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Fig. 3-10a e texto, p. 69; Seção 22E, p. 520–521",
+    "dados": "o circuito com fonte alternada é do livro; a justificativa (eletrólise e acúmulo nos eletrodos) e o efeito do eletrólito inerte são conclusões nossas; as alternativas erradas são nossas."
+  },
+  "modulo": "condutimetria-e-coulometria",
+  "revisao": "ia"
+}

@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Quatro titulações de 50,0 mL, 0,100 M, com titulante de mesma concentração, foram acompanhadas pela condutância corrigida da diluição. Associe cada formato de curva ao sistema.",
+  "itens": [
+    {
+      "id": "v",
+      "texto": "Forma de V profundo: desce íngreme até o ponto de equivalência e sobe íngreme depois"
+    },
+    {
+      "id": "sobe",
+      "texto": "Sobe devagar até o ponto de equivalência e sobe mais íngreme depois"
+    },
+    {
+      "id": "patamar",
+      "texto": "Desce íngreme até o ponto de equivalência e fica quase horizontal depois"
+    },
+    {
+      "id": "suave",
+      "texto": "Desce suavemente até o ponto de equivalência e sobe depois"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "hcl-naoh",
+      "texto": "HCl titulado com NaOH"
+    },
+    {
+      "id": "hac-naoh",
+      "texto": "CH₃COOH titulado com NaOH"
+    },
+    {
+      "id": "hcl-nh3",
+      "texto": "HCl titulado com NH₃"
+    },
+    {
+      "id": "ag-nacl",
+      "texto": "AgNO₃ titulado com NaCl"
+    }
+  ],
+  "resposta": {
+    "v": "hcl-naoh",
+    "sobe": "hac-naoh",
+    "patamar": "hcl-nh3",
+    "suave": "ag-nacl"
+  },
+  "dicas": [
+    "Veja qual íon sai e qual entra: H⁺ (349,6) é trocado por Na⁺ (50,1) ou por NH₄⁺ (73,5); Ag⁺ (61,9) por Na⁺.",
+    "O que sobra depois do ponto de equivalência é o excesso do titulante: OH⁻ conduz muito; NH₃ é base fraca e quase não gera íons.",
+    "O ácido acético fraco quase não conduz no início; o acetato de sódio formado conduz um pouco."
+  ],
+  "resolucao": "HCl + NaOH: o H⁺ (349,6) vira Na⁺ (50,1) e depois sobra OH⁻ (199,1): V agudo. CH₃COOH + NaOH: o ácido fraco quase não conduz, o acetato de sódio formado conduz pouco, e o excesso de NaOH conduz muito. HCl + NH₃: o H⁺ vira NH₄⁺ (73,5) e depois o NH₃ em excesso, base fraca, quase não gera íons. AgNO₃ + NaCl: Ag⁺ (61,9) vira Na⁺ (50,1), uma queda suave, e o excesso de NaCl faz subir. Os λ° vêm de Atkins, Tab. 21.5 (p. 1019); a curva é calculada, não impressa nos livros do acervo.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins e de Paula, Physical Chemistry, 8ª ed. (2006), Eq. 21.30, p. 763 e Tab. 21.5, p. 1019; Ag⁺ do CRC Handbook, 84ª ed., Seção 5",
+    "dados": "os quatro formatos são calculados por nós (κ = Σ λ°c) e conferidos em src/lib/instrumental-condutimetria-coulometria.ts; os livros do acervo não imprimem curva condutimétrica."
+  },
+  "modulo": "condutimetria-e-coulometria",
+  "revisao": "ia"
+}

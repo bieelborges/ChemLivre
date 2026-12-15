@@ -1,0 +1,71 @@
+{
+  "_leia": "Dados do módulo M11 da trilha Instrumental (Condutimetria, eletrogravimetria e coulometria). Fontes: [Atkins-FQ8] Atkins e de Paula, Physical Chemistry, 8ª ed. (2006; páginas impressas dos cabeçalhos da cópia); [CRC84] Lide (ed.), CRC Handbook, 84ª ed., Seção 5; [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas impressas); [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR). Os livros do acervo NÃO trazem curva de titulação condutimétrica impressa: as curvas daqui são CALCULADAS (κ = Σ λ·c) e dizemos isso. 'nosso' marca exemplo do projeto. Campos '_conferir' marcam leitura incerta de OCR. Todos os registros: revisao = ia.",
+  "temperatura": { "T_C": 25, "fonte": "Todos os valores de λ° valem para água a 25 °C (Atkins-FQ8, Tab. 21.5, p. 1019).", "revisao": "ia" },
+  "condutividades_ionicas_limite": {
+    "unidade": "S cm² mol⁻¹ (por mol de íon)",
+    "fonte": "Atkins-FQ8, Tab. 21.5, Data Section p. 1019 (e tabela sinóptica p. 763), lida em mS m² mol⁻¹ e convertida por ×10 para S cm² mol⁻¹; Ag⁺ não consta de Atkins: valor do CRC-84, Seção 5, 'Ionic Conductivity and Diffusion at Infinite Dilution' (61,9 ×10⁻⁴ m² S mol⁻¹ = 61,9 S cm² mol⁻¹; página 5-93, a conferir). Quando Atkins e CRC diferem (OH⁻ 199,1 contra 198; H⁺ 349,6 contra 349,65), adotamos Atkins. Ca²⁺ e SO₄²⁻ são por MOL DE ÍON (119,0 e 160,0); o CRC os dá por equivalente (59,47 e 80,0).",
+    "revisao": "ia",
+    "itens": [
+      { "id": "H", "rotulo": "H⁺", "z": 1, "lambda0": 349.6, "grotthuss": true },
+      { "id": "Li", "rotulo": "Li⁺", "z": 1, "lambda0": 38.7 },
+      { "id": "Na", "rotulo": "Na⁺", "z": 1, "lambda0": 50.1 },
+      { "id": "K", "rotulo": "K⁺", "z": 1, "lambda0": 73.5 },
+      { "id": "NH4", "rotulo": "NH₄⁺", "z": 1, "lambda0": 73.5 },
+      { "id": "Ag", "rotulo": "Ag⁺", "z": 1, "lambda0": 61.9, "origem": "CRC-84" },
+      { "id": "Ca", "rotulo": "Ca²⁺", "z": 2, "lambda0": 119.0 },
+      { "id": "OH", "rotulo": "OH⁻", "z": -1, "lambda0": 199.1, "grotthuss": true },
+      { "id": "Cl", "rotulo": "Cl⁻", "z": -1, "lambda0": 76.35 },
+      { "id": "Br", "rotulo": "Br⁻", "z": -1, "lambda0": 78.1 },
+      { "id": "NO3", "rotulo": "NO₃⁻", "z": -1, "lambda0": 71.46 },
+      { "id": "Ac", "rotulo": "CH₃COO⁻", "z": -1, "lambda0": 40.9 },
+      { "id": "SO4", "rotulo": "SO₄²⁻", "z": -2, "lambda0": 160.0 }
+    ],
+    "grotthuss": "Atkins-FQ8, p. 766: os saltos de próton entre moléculas de água levam cerca de 1,5 ps; pelo mecanismo de Grotthuss há um movimento efetivo do próton, por rearranjo de ligações num grupo de moléculas, mas o livro diz que o mecanismo real ainda é muito discutido. O livro diz, no fim do trecho (OCR sujo), que a mobilidade de um segundo íon (lido como 'NH' no OCR; pela Tab. 21.5 só o OH⁻ é anômalo, então é quase certamente o OH⁻: conferir na imagem) também é anômala, 'presumivelmente por mecanismo análogo': não usamos isso.",
+    "exemplo_atkins": { "descricao": "Ilustração 21.3, p. 764: CH₃COOH 0,0100 M tem Λm = 1,65 mS m² mol⁻¹ (16,5 S cm² mol⁻¹); Λ° = 39,05 mS m² mol⁻¹ (390,5 S cm² mol⁻¹); α = 0,0423 e Ka = 1,9 × 10⁻⁵.", "lambda_m_s_cm2_mol": 16.5, "alfa": 0.0423, "ka": 1.9e-5, "revisao": "ia" }
+  },
+  "constantes_titulacao": {
+    "fonte": "Kw: Fund8, Ex. 14.1 e Recuadro 14.1, p. 379–380; Ka do ácido acético 1,75 × 10⁻⁵ e Ka do NH₄⁺ 5,70 × 10⁻¹⁰: Fund8, Apêndice 3, p. A-9; Kps do AgCl 1,82 × 10⁻¹⁰: Fund8, Apêndice 2, p. A-7 (mesmos valores dos módulos 4 e 6 da Analítica).",
+    "kw": 1.0e-14, "ka_acetico": 1.75e-5, "ka_amonio": 5.70e-10, "ksp_agcl": 1.82e-10,
+    "revisao": "ia"
+  },
+  "titulacoes_condutimetricas": {
+    "fonte": "Perfis CALCULADOS por κ = Σ λ°_i·c_i com λ° limite (Atkins-FQ8, Eq. 21.30, p. 763), correção de diluição G·(V₀+V)/V₀ e equilíbrio de cada sistema. Nenhum dos livros do acervo imprime uma curva condutimétrica para conferir; a forma em 'V' e as retas são consequência da conta. Sem correção de atividade: λ° vale só em diluição extrema, então a escala de mS é aproximada (nosso).",
+    "revisao": "ia",
+    "concentracoes_mol_l": [0.1, 0.01, 0.001],
+    "v_analito_ml": 50,
+    "itens": [
+      { "id": "hcl-naoh", "rotulo": "HCl + NaOH", "tipo": "forte-forte", "analito": "HCl", "titulante": "NaOH", "forma": "V profundo: descida íngreme até o PE e subida íngreme depois" },
+      { "id": "hac-naoh", "rotulo": "CH₃COOH + NaOH", "tipo": "acido-fraco", "analito": "CH₃COOH", "titulante": "NaOH", "forma": "subida lenta até o PE e subida mais íngreme depois" },
+      { "id": "hcl-nh3", "rotulo": "HCl + NH₃", "tipo": "base-fraca", "analito": "HCl", "titulante": "NH₃", "forma": "descida íngreme até o PE e patamar quase horizontal depois" },
+      { "id": "agno3-nacl", "rotulo": "AgNO₃ + NaCl", "tipo": "precipitacao", "analito": "AgNO₃", "titulante": "NaCl", "forma": "descida suave até o PE e subida depois" }
+    ]
+  },
+  "eletrolise_cobre": {
+    "fonte": "Skoog-Inst5, Seção 24A-1, p. 552–554 (Eq. 24-1 e 24-2, Fig. 24-1): dois eletrodos de Pt de 150 cm² em 200 mL de Cu²⁺ 0,0220 M e H⁺ 1,00 M, resistência da célula 0,50 Ω; E°(Cu²⁺/Cu) = 0,34 V; E°(O₂/H₂O) = 1,23 V; corrente inicial 1,5 A (0,010 A/cm²); sobrevoltagem do O₂ cerca de −0,85 V (tabela da literatura); E_apl ≈ −2,54 V; k = 25,8·D·A/(V·δ) em min⁻¹, com D = 10⁻⁵ cm²/s e δ = 2 × 10⁻³ cm (p. 553); depois de 30 min a corrente caiu de 1,5 para 0,08 A. O OCR da expressão de k está sujo ('2S,8PA'): a forma 25,8·D·A/(V·δ) é a do texto ('a constante 25,8 inclui o fator 60') e foi CONFERIDA pelo ponto 1,5 → 0,08 A em 30 min (dá 0,0968 min⁻¹ e 0,0825 A).",
+    "revisao": "ia",
+    "area_cm2": 150, "volume_ml": 200, "c0_mol_l": 0.0220, "h_mol_l": 1.00, "resistencia_ohm": 0.50,
+    "e0_cu_v": 0.34, "e0_o2_v": 1.23, "eta_o2_v": -0.85, "i0_a": 1.5, "difusao_cm2_s": 1.0e-5, "delta_cm": 2.0e-3, "constante_lingane": 25.8,
+    "corrente_30_min_livro_a": 0.08, "eapl_livro_v": -2.54,
+    "e0_h_v": 0.0,
+    "nota_h2": "O livro marca o ponto C (início do H₂) na Fig. 24-1b, mas não dá o sobrepotencial do H₂ no cátodo: o valor numérico é [PENDENTE_FONTE]. A linha de 0 V no gráfico é só o potencial reversível (limite inferior de quando o H₂ pode começar).",
+    "corrente_constante_nosso_a": 1.0
+  },
+  "sistemas_coulometricos": {
+    "fonte": "Skoog-Inst5, Tab. 24-1 (neutralização, precipitação e complexação) e Tab. 24-2 (oxirredução), ambas na p. 563; reagentes gerados in situ com 100% de eficiência de corrente (Seção 24B, p. 557). Aplicações abreviadas do OCR; 'e_por_mol' é a contagem de elétrons por mol de reagente, lida da semirreação gerada.",
+    "revisao": "ia",
+    "itens": [
+      { "id": "OH", "reagente": "OH⁻", "semirreacao": "2 H₂O + 2 e⁻ → 2 OH⁻ + H₂ (cátodo)", "e_por_mol": 1, "tabela": "24-1", "analitos": "ácidos" },
+      { "id": "H", "reagente": "H⁺", "semirreacao": "H₂O → 2 H⁺ + ½ O₂ + 2 e⁻ (ânodo de Pt)", "e_por_mol": 1, "tabela": "24-1", "analitos": "bases" },
+      { "id": "Ag", "reagente": "Ag⁺", "semirreacao": "Ag → Ag⁺ + e⁻ (ânodo de prata)", "e_por_mol": 1, "tabela": "24-1", "analitos": "Cl⁻, Br⁻, I⁻ e mercaptanos" },
+      { "id": "Br2", "reagente": "Br₂", "semirreacao": "2 Br⁻ → Br₂ + 2 e⁻", "e_por_mol": 2, "tabela": "24-2", "analitos": "As(III), Sb(III), fenol, anilina" },
+      { "id": "I2", "reagente": "I₂", "semirreacao": "2 I⁻ → I₂ + 2 e⁻", "e_por_mol": 2, "tabela": "24-2", "analitos": "As(III), Sb(III), S₂O₃²⁻, H₂S" },
+      { "id": "Ce4", "reagente": "Ce⁴⁺", "semirreacao": "Ce³⁺ → Ce⁴⁺ + e⁻", "e_por_mol": 1, "tabela": "24-2", "analitos": "Fe(II), Ti(III), U(IV), As(III), I⁻" }
+    ],
+    "karl_fischer": {
+      "fonte": "Fund8, Seção 20C.5, p. 589: com excesso de metanol 'a estequiometria é de um mol de I₂ por mol de H₂O' (Eq. 20.2 e 20.3); a estequiometria pode variar de 2:1 a 1:1 (H₂O:I₂) conforme ácidos e bases presentes (equação em meio aprótico: I₂ + SO₂ + 2 H₂O → 2 HI + H₂SO₄, OCR); no método culombimétrico o reagente tem KI em vez de I₂, porque o I₂ é gerado eletroquimicamente (p. 589). Inst5, p. 564: titulador de água em que o reagente de Karl Fischer é gerado eletroliticamente. A conta 2 mol e⁻ ≡ 1 mol H₂O é nossa: 2 I⁻ → I₂ + 2 e⁻ com 1 I₂ : 1 H₂O.",
+      "revisao": "ia",
+      "e_por_h2o": 2, "massa_molar_h2o": 18.015,
+      "piridina": "O livro diz que a piridina foi trocada por outras aminas, em especial a imidazola, por causa do cheiro desagradável (Fund8, p. 589). Cuidados de segurança com os reagentes (toxicidade, ventilação, descarte): [PENDENTE_FONTE]."
+    }
+  }
+}

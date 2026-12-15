@@ -1,0 +1,179 @@
+---
+numero: 2
+titulo: "Condutimetria, eletrogravimetria e coulometria"
+area: redox
+resumo: "Como somar íons vira uma curva de titulação, por que o H⁺ e o OH⁻ correm tanto, o que a queda ôhmica e o sobrepotencial exigem de uma eletrólise e como a carga elétrica, medida como corrente × tempo, vira massa: Faraday, titulações coulométricas e a água por Karl Fischer."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 2 da trilha Instrumental (M11 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Atk8] Atkins e de Paula, Physical Chemistry, 8ª ed. (2006): Seção 21.6, Eq. 21.27 = p. 762, Eq. 21.30 e Tab. 21.5 sinóptica = p. 763, Ilustração 21.3 = p. 764,
+  Grotthuss = p. 766, Tab. 21.5 completa (Data Section) = p. 1019. [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR,
+  duas páginas impressas por folha de PDF; páginas conferidas nos cabeçalhos e marcas "Capítulo N ... pág."): circuito de condutância Fig. 3-10 = p. 69; queda ôhmica e Eq. 22-16 = p. 518–519;
+  sobrevoltagem e polarização de concentração = p. 520–521; Eq. 24-1 = p. 552; Eq. 24-2, exemplo do Cu e k de Lingane = p. 552–553; Fig. 24-1 = p. 554; corrente constante e Fig. 24-2 = p. 555;
+  potencial controlado = p. 555–556; 100% de eficiência de corrente = p. 557; Tab. 24-1 e 24-2 = p. 563; Karl Fischer coulométrico, erros e vantagens = p. 563–564.
+  [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Karl Fischer = p. 589 (Seção 20C.5); Eq. 22.7 e 22.8 e F = p. 660. [CRC84] Ag⁺ λ° (Seção 5).
+  Números: src/data/instrumental-condutimetria-coulometria.json. Modelo: src/lib/instrumental-condutimetria-coulometria.ts.
+  DIVERGÊNCIAS DO CONTRATO: (1) Os livros do acervo não têm curva de titulação condutimétrica impressa: as quatro curvas são CALCULADAS (κ = Σ λ°c) e a legenda diz isso.
+  (2) A frequência de ~1 kHz da célula é [PENDENTE_FONTE] e não aparece na tela; o livro só mostra o circuito com fonte ca (p. 69), sem explicar o porquê: a razão (evitar eletrólise e acúmulo
+  nos eletrodos) é interpretação NOSSA, apoiada na polarização de concentração (p. 520–521). (3) A expressão k = 25,8·D·A/(V·δ) de Lingane (p. 553) vem com OCR sujo ('2S,8PA'): foi conferida pelo ponto do livro
+  (1,5 A → 0,08 A em 30 min dá 0,0968 min⁻¹ e 0,0825 A), então a usamos, mas marcamos para conferência na imagem; o contrato a dava como [PENDENTE_FONTE]. (4) O sobrepotencial do H₂ no cátodo
+  e a curva de η(O₂) ao longo do tempo não estão no livro: o gráfico usa η(O₂) fixo (nosso) e mostra só o potencial reversível do H⁺/H₂ (0 V). (5) Karl Fischer: o livro diz 1 I₂ : 1 H₂O em excesso de metanol,
+  mas ainda registra variação de 2:1 a 1:1; a conta 2 e⁻ ≡ 1 H₂O é nossa. Segurança dos reagentes: [PENDENTE_FONTE]. (6) Ag⁺ não consta de Atkins: valor do CRC (61,9), página 5-93 a conferir; o contrato
+  trazia Ag⁺ nos dados sem fonte. (7) O NH₄⁺ de Atkins (73,5) não é anômalo; o livro cita o salto só para o próton. (8) Exemplos NOSSOS: 50,0 mL e titulante de mesma concentração, K da célula = 1 cm⁻¹, corrente constante de
+  1,0 A, correntes e tempos da coulometria. (9) O botão "Corrigir diluição" é a decisão 1 do contrato.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import TituladorCondutimetricoDecomposto from '../../components/instrumental-condutimetria-coulometria/TituladorCondutimetricoDecomposto.svelte';
+import SaltoProtonicoECelulaCA from '../../components/instrumental-condutimetria-coulometria/SaltoProtonicoECelulaCA.svelte';
+import CelulaPotencialAplicado from '../../components/instrumental-condutimetria-coulometria/CelulaPotencialAplicado.svelte';
+import CoulometroFaradayVivo from '../../components/instrumental-condutimetria-coulometria/CoulometroFaradayVivo.svelte';
+import KarlFischerCoulometrico from '../../components/instrumental-condutimetria-coulometria/KarlFischerCoulometrico.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="kohlrausch-retas" titulo="Somar íons: a curva de titulação vira duas retas" ancora>
+  <TituladorCondutimetricoDecomposto
+    client:visible
+    descricao="Gráfico da condutância contra o volume de titulante para quatro sistemas, que se escolhem por botões: ácido clorídrico com hidróxido de sódio, ácido acético com hidróxido de sódio, ácido clorídrico com amônia e nitrato de prata com cloreto de sódio. Uma linha cheia é a soma e quatro linhas tracejadas ou pontilhadas são a contribuição de cada íon. Um botão liga a correção de diluição, que transforma a curva arqueada em duas retas. Passos mudam a concentração, de 0,1 a 0,001 molar, e o volume; o texto abaixo lê a contribuição de cada íon no volume escolhido."
+  />
+  <Legenda>
+    A condutância é a soma de λ°·c de cada íon. Quando um íon veloz sai e um lento entra, a soma muda de inclinação no ponto de equivalência. Curvas calculadas: os livros do acervo não imprimem curva condutimétrica.
+  </Legenda>
+  <EntendaMelhor titulo="A soma, a correção de diluição e os quatro sistemas">
+    **A soma.** Na diluição infinita cada íon conduz de forma independente, e a condutividade molar limite do eletrólito é a soma das contribuições do cátion e do ânion, Λ° = ν₊λ₊° + ν₋λ₋° *(Atkins, Seção 21.6, Eq. 21.30, p. 763)*. Os λ° em água a 25 °C vêm da Tab. 21.5 *(p. 1019; lida em mS m² mol⁻¹ e convertida por ×10 para S cm² mol⁻¹)*: H⁺ 349,6; OH⁻ 199,1; K⁺ e NH₄⁺ 73,5; Na⁺ 50,1; Cl⁻ 76,35; CH₃COO⁻ 40,9. O Ag⁺ (61,9) é do CRC Handbook, Seção 5. Onde Atkins e CRC diferem um pouco, usamos Atkins.
+
+    **A conta do painel.** κ = Σ λ°·c com a concentração já diluída pelo titulante, e a condutância é G = κ/K *(Eq. 21.27, p. 762)*. O "Corrigir diluição" multiplica G por (V₀+V)/V₀ e tira o efeito do volume: o que restou é só a troca de íons, em retas. É a decisão 1 do contrato. Os λ° valem para diluição extrema e ignoram a atividade, então os mS são aproximados.
+
+    **Por que o V.** HCl + NaOH: antes do ponto de equivalência o H⁺ (349,6) é trocado por Na⁺ (50,1) e a condutância cai; depois, sobra OH⁻ (199,1) e ela sobe. O mínimo cai exatamente no ponto de equivalência. CH₃COOH + NaOH: o ácido fraco quase não conduz, o acetato de sódio formado conduz pouco e o excesso de NaOH conduz muito: subida lenta e depois íngreme. HCl + NH₃: o H⁺ vira NH₄⁺ (73,5) e o NH₃ em excesso, base fraca, quase não gera íons: patamar. AgNO₃ + NaCl: Ag⁺ (61,9) vira Na⁺ (50,1), queda suave, e o NaCl em excesso faz subir.
+
+    **Ácidos fracos e muito diluídos.** A curva potenciométrica perde o salto; a condutimétrica continua com dois ramos de inclinação diferente e uma interseção. Troque a concentração para 0,001 M e veja.
+
+    **De onde vêm as constantes.** Kw, Ka do ácido acético (1,75 × 10⁻⁵) e do NH₄⁺ (5,70 × 10⁻¹⁰) e Kps do AgCl (1,82 × 10⁻¹⁰) são as da Analítica *(Fund8, p. 379–380, A-9 e A-7)*. Os 50,0 mL e a mesma concentração para analito e titulante são exemplo nosso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="salto-proton-celula-ca" titulo="O salto do próton e a célula em corrente alternada">
+  <SaltoProtonicoECelulaCA
+    client:visible
+    descricao="Lista de treze íons ordenados pela condutividade molar limite, com barras: o H⁺ e o OH⁻, marcados como salto, são os maiores. Tocar numa barra compara o íon com o Na⁺. Abaixo, cinco moléculas de água em fila com um passo que move o próton extra de uma para a seguinte; depois, dois botões mostram a célula em corrente contínua, com íons acumulados nos eletrodos e bolhas, e em corrente alternada, com íons espalhados. No fim, dois passos escolhem a distância e a área dos eletrodos e o texto dá a constante da célula e a condutância medida."
+  />
+  <Legenda>
+    H⁺ e OH⁻ conduzem muito mais que os outros íons porque a carga salta entre moléculas de água. A célula usa corrente alternada para a eletrólise e o acúmulo nos eletrodos não alterarem a leitura. O aparelho lê G; K = l/A converte em κ.
+  </Legenda>
+  <EntendaMelhor titulo="Grotthuss, a constante de célula e a corrente alternada">
+    **Íons pequenos, mas lentos.** Os íons alcalinos menores arrastam mais água e andam menos: o raio que vale é o hidrodinâmico, com a esfera de hidratação *(Atkins, p. 766)*. O próton, mesmo minúsculo, tem condutividade altíssima *(p. 766)*.
+
+    **Salto.** Os saltos de próton levam cerca de 1,5 ps, comparável ao tempo de reorientação de uma molécula de água. Pelo mecanismo de Grotthuss há um movimento efetivo do próton por rearranjo de ligações num grupo de moléculas: sem um próton viajando sozinho, só saltos rápidos entre sítios vizinhos, com baixa energia de ativação. O próprio livro diz que o mecanismo ainda é muito discutido *(p. 766)*. O livro diz ainda que a mobilidade de um segundo íon também é anômala, 'presumivelmente por mecanismo análogo'; o OCR dessa palavra está sujo, e pela Tab. 21.5 só o OH⁻ (199,1) justifica a frase: *[conferir na imagem]*.
+
+    **Constante de célula.** A condutância de uma amostra é G = κA/l *(Eq. 21.27, p. 762)*, então K = l/A (cm⁻¹) e κ = K·G. Cada célula tem a sua K, determinada com uma solução de condutividade conhecida.
+
+    **Corrente alternada.** No circuito do livro a célula de titulação condutimétrica recebe um sinal ca de uns 5 ou 10 V, que depois é retificado, filtrado e medido como tensão cc; a calibração troca a célula por um resistor-padrão *(Inst5, Fig. 3-10a, p. 69)*. O livro não explica o porquê. A razão usual é evitar que a eletrólise e a polarização nos eletrodos (Seção 22E, p. 520–521) alterem a solução: é interpretação nossa. A frequência típica da fonte é *[PENDENTE_FONTE]*.
+
+    **Eletrólito inerte.** Um sal em grande excesso soma sua própria condutância e esmaga a variação da titulação: o contrário do que se faz na potenciometria, em que se ajusta a força iônica.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="queda-ohmica-sobrepotencial" titulo="Queda ôhmica, polarização e sobrepotencial: o que a eletrólise cobra">
+  <CelulaPotencialAplicado
+    client:visible
+    modo="decomposicao"
+    descricao="Cascata de cinco barras horizontais que somam o potencial aplicado na eletrólise do cobre: o potencial do cátodo de cobre, menos o do ânodo de oxigênio, o sobrepotencial cinético do oxigênio, o sobrepotencial de concentração do cátodo e menos a queda ôhmica. Um passo escolhe o tempo, de 0 a 40 minutos. O potencial aplicado total, fixo em cerca de menos 2,54 volts, aparece na última barra."
+  />
+  <Legenda>
+    Para fazer passar corrente é preciso vencer o potencial de equilíbrio, a resistência da solução (iR) e dois <Termo id="sobrepotencial">sobrepotenciais</Termo>. Se a <Termo id="polarizacao-de-concentracao">polarização de concentração</Termo> cresce, o potencial do cátodo se desloca.
+  </Legenda>
+  <EntendaMelhor titulo="A Eq. 24-1 e o exemplo do cobre">
+    **A equação.** E_apl = E_c − E_a + (η_c,con + η_c,cin) + (η_a,con + η_a,cin) − iR *(Inst5, Eq. 24-1, p. 552)*. E_c e E_a são os potenciais reversíveis da equação de Nernst; as sobrevoltagens têm sinal negativo porque são potenciais que precisam ser excedidos; iR é a queda ôhmica, sempre subtraída *(p. 518–519 e 552)*. Só E_c e E_a se calculam; os outros termos se estimam.
+
+    **Polarização de concentração.** Aparece quando difusão, migração e convecção não trazem reagente à superfície na velocidade que a corrente pede; a corrente cai a um nível constante ditado pelo transporte *(p. 520–521)*. Agitar diminui a polarização.
+
+    **O exemplo.** Dois eletrodos de Pt de 150 cm² em 200 mL de Cu²⁺ 0,0220 M e H⁺ 1,00 M, resistência 0,50 Ω *(p. 552)*. E_c = 0,34 + (0,0592/2) log 0,0220 = 0,29 V; E_a = 1,23 V; sobrevoltagem do O₂ cerca de −0,85 V a 1,5 A (0,010 A/cm²), tirada de tabela da literatura; iR = 1,5 × 0,5 = 0,75 V. Então E_apl = 0,29 − 1,23 − 0,85 − 0,75 = −2,54 V *(p. 553)*.
+
+    **No painel.** O potencial de célula fica fixo em −2,54 V. A corrente e [Cu²⁺] caem como e^(−kt), com k = 25,8·D·A/(V·δ) = 0,0968 min⁻¹ *(Lingane; p. 553; D = 10⁻⁵ cm²/s e δ = 2 × 10⁻³ cm)*: a 30 min a corrente é 0,08 A, como no livro. Conforme iR cai, o potencial total do cátodo (E_c + η_con) tem de ir para o negativo, e o painel o calcula pela Eq. 24-2. O η(O₂) fica fixo (simplificação nossa: o livro diz que ele fica menos negativo). Com E_apl fixo, o η_con cresce em módulo conforme iR some, porque a soma é constante.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="eletrogravimetria-controle" titulo="Eletrogravimetria: com e sem controle do potencial do cátodo">
+  <CelulaPotencialAplicado
+    client:visible
+    modo="controle"
+    descricao="Gráfico de linhas com três botões de modo. No de potencial de célula constante, mostra o potencial do cátodo caindo para valores negativos, cruzando a linha tracejada do H⁺ e H₂ a 0 volt. No de corrente constante, mostra a parte da corrente que deposita cobre caindo e a que forma H₂ crescendo. No de potencial do cátodo controlado, mostra o cátodo numa linha horizontal e o potencial aplicado se ajustando. Passos escolhem o tempo e o potencial do cátodo."
+  />
+  <Legenda>
+    Com potencial de célula ou corrente fixos, o cátodo desce até outras reações (H₂, metais interferentes). Com um terceiro eletrodo, de referência, um potenciostato mantém o cátodo onde se quer e ajusta a tensão aplicada.
+  </Legenda>
+  <EntendaMelhor titulo="Os três modos de operar a eletrólise">
+    **Potencial de célula constante.** A corrente cai e iR diminui; o cátodo vai ficando mais negativo (p. 554, Fig. 24-1b). Pb e Cd co-depositariam em dois pontos da curva e o H₂ se formaria perto do fim; o livro marca isso como pontos A, B e C da figura *(p. 554)*. Pode-se fugir da interferência baixando o potencial aplicado de uns décimos de volt, ao custo de uma eletrólise mais lenta. No melhor caso só se separam cátions que se reduzem dos que se reduzem mais difícil que o H⁺, como o Al(III) *(p. 554)*. O livro não dá o sobrepotencial do H₂: o gráfico mostra só o potencial reversível do H⁺/H₂ (0 V); o ponto real do H₂ é mais negativo *[PENDENTE_FONTE]*.
+
+    **Corrente constante.** O potencial aplicado precisa subir de tempos em tempos; quando o Cu²⁺ não sustenta mais a corrente, o potencial do cátodo vai a outra reação (H₂ ou nitrato) e se estabiliza num patamar fixado pelo E° da nova reação e seu sobrepotencial *(p. 555, Fig. 24-2)*. O painel usa 1,0 A (exemplo nosso): o Cu²⁺ leva toda a corrente até o limite de transporte i = 2FVkc e depois o H₂ assume o resto.
+
+    **Potencial do cátodo controlado.** Diminuir 0,0592/n V na equação de Nernst corresponde a uma queda de dez vezes na concentração; íons divalentes de E° que diferem uns 0,15 V ou mais podem, em teoria, ser separados *(p. 554–555)*. Um terceiro eletrodo (referência) permite mudar a tensão aplicada de modo que o cátodo fique no potencial desejado; é a eletrólise de potencial catódico controlado, ou potenciostática *(p. 555–556)*. No painel a corrente segue o mesmo decaimento: é uma ilustração nossa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="faraday-potenciostatica" titulo="Lei de Faraday: a carga é a área sob a corrente">
+  <CoulometroFaradayVivo
+    client:visible
+    inicial="potenciostatica"
+    descricao="Gráfico da corrente contra o tempo, em 90 minutos, de uma exponencial decrescente; a área sombreada até o tempo escolhido é a carga em coulombs. Dois botões trocam para o método de corrente constante, em que a área é um retângulo. Um passo muda o tempo. O texto mostra a corrente, a carga, os mols e a massa de cobre depositada, calculados pela lei de Faraday."
+  />
+  <Legenda>
+    Com o potencial do cátodo fixo, a corrente cai até quase zero ao acabar o analito. A área sob i(t) é a carga Q, e a <Termo id="coulometria-potenciostatica">coulometria potenciostática</Termo> a converte em mol por Q/(nF). Dispensa pesar o depósito.
+  </Legenda>
+  <EntendaMelhor titulo="Faraday, a integral e o exemplo do cobre">
+    **A lei.** Para corrente variável, Q = ∫ i dt; o faraday é a carga de 1 mol de elétrons e n_A = Q/(nF), com n o número de mols de elétrons na semirreação *(Fund8, Eq. 22.7 e 22.8, p. 660)*. O livro de Skoog imprime F = 96 485,3415 C/mol; o módulo usa o valor CODATA exato, 96 485,33212 *(redox.ts)*: a diferença é menor que 10⁻⁶ em termos relativos.
+
+    **Potencial controlado.** Um integrador eletrônico mede a carga enquanto a corrente decai; a eficiência de corrente tem de ser de 100% *(Inst5, p. 556–557, Fig. 24-4)*. Quando o analito não participa direto, uma espécie mediadora, como Ce³⁺ para oxidar Fe²⁺, mantém a eficiência *(p. 557)*.
+
+    **O exemplo.** O Cu²⁺ da eletrólise anterior (4,40 mmol) pede Q = 2 × 96 485 × 0,00440 = 849 C. Com k de Lingane, a corrente inicial seria i₀ = kQ = 1,37 A (o livro usa 1,5 A, um valor aproximado). O painel mostra a área até cada tempo: ela chega a 99,9% em cerca de 71 min. A expressão de k é a do livro *(p. 553)*, conferida pelo ponto 1,5 → 0,08 A em 30 min; o livro mostra só a curva de i(t) para a coulometria *(Fig. 24-4)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="titulacao-coulometrica-karl-fischer" titulo="Titulação coulométrica e a água por Karl Fischer">
+  <CoulometroFaradayVivo
+    client:visible
+    inicial="amperostatica"
+    descricao="Gráfico de corrente constante contra tempo, com um retângulo cuja área é a carga. Seis botões escolhem o reagente gerado, entre hidróxido, hidrogênio, prata, bromo, iodo e cério quatro; dois passos escolhem corrente e tempo. O texto dá a carga, os micromols do reagente e o volume equivalente de uma solução 0,1 molar."
+  />
+  <KarlFischerCoulometrico
+    client:visible
+    descricao="Esquema da célula de Karl Fischer coulométrico, com o ânodo onde o iodeto vira iodo e a reação do iodo com a água. Dois passos escolhem a corrente e o tempo até o ponto final; o texto dá a carga e os microgramas de água, em que 2 mols de elétrons correspondem a 1 mol de água."
+  />
+  <Legenda>
+    Na <Termo id="titulacao-coulometrica">titulação coulométrica</Termo> o titulante é gerado no meio por corrente constante: Q = i·t, sem solução-padrão. No <Termo id="reagente-de-karl-fischer">Karl Fischer</Termo> coulométrico, 2 mol de e⁻ correspondem a 1 mol de água.
+  </Legenda>
+  <EntendaMelhor titulo="Reagentes gerados, vantagens e a água">
+    **Gerar o titulante.** Com 100% de eficiência de corrente, a fonte de corrente constante faz o papel da solução-padrão, o relógio o da bureta e a chave o da torneira *(Inst5, p. 557 e 563)*. Os reagentes e os analitos estão nas Tab. 24-1 (OH⁻, H⁺, Ag⁺, Hg₂²⁺, HY³⁻) e 24-2 (Br₂, Cl₂, I₂, Ce⁴⁺, Mn³⁺, Ag²⁺, Fe²⁺, Ti³⁺, CuCl₃²⁻, U⁴⁺) *(p. 563)*: o painel traz seis deles, com 1 e⁻ (OH⁻, H⁺, Ag⁺, Ce⁴⁺) ou 2 e⁻ (Br₂, I₂) por mol.
+
+    **Vantagens.** Eliminar preparo, padronização e armazenamento de soluções-padrão, sobretudo de reagentes lábeis como cloro, bromo e titânio(III) *(p. 563)*; microquantidades de reagente com facilidade; uma única fonte de corrente para precipitação, complexação, redox e neutralização. Eficiências de 99,5% a mais de 99,9% são comuns, e a corrente se mede com ±0,1% *(p. 563–564)*. As cinco fontes de erro: variação da corrente, eficiência abaixo de 100%, medida de corrente, medida de tempo e erro da titulação (o ponto final) *(p. 564)*.
+
+    **Karl Fischer.** O reagente clássico tem I₂, SO₂, piridina e metanol; com excesso de metanol, a estequiometria é de 1 mol de I₂ por mol de H₂O, embora varie de 2:1 a 1:1 conforme ácidos e bases presentes *(Fund8, Seção 20C.5, p. 589)*. No método coulométrico o reagente leva KI em vez de I₂, porque o I₂ é gerado eletroquimicamente *(p. 589)*, e há titulador de água em que o reagente é gerado eletroliticamente *(Inst5, p. 564)*. Como 2 I⁻ → I₂ + 2 e⁻, são 2 mol de e⁻ por mol de água: m = Q × 18,015/(2F), cerca de 93,4 µg por coulomb. Essa conta é nossa. Hoje a piridina, de cheiro desagradável, foi trocada por outras aminas, como a imidazola *(p. 589)*. Cuidados de segurança com os reagentes: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Analítica:** a escala de potenciais e Nernst vêm do módulo de volumetria redox; a condutividade dos íons aparece de novo na atividade e na força iônica.
+- **Anterior:** a potenciometria, com a membrana como sensor (módulo 1).
+- **Na bancada:** o condutivímetro e o coulômetro ainda não têm página de equipamento.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="condutimetria-e-coulometria-01" numero={1} />
+<Questao id="condutimetria-e-coulometria-02" numero={2} />
+<Questao id="condutimetria-e-coulometria-03" numero={3} />
+<Questao id="condutimetria-e-coulometria-04" numero={4} />
+<Questao id="condutimetria-e-coulometria-05" numero={5} />
+
+## Referências
+
+- P. Atkins e J. de Paula, *Physical Chemistry*, 8ª ed. (Oxford, 2006), Seção 21.6 (p. 761–766) e Tab. 21.5 (p. 763 e 1019).
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 3 (p. 68–69), Cap. 22 (Seção 22E, p. 518–522) e Cap. 24 (p. 552–565).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Seção 20C.5 (p. 589) e Cap. 22 (p. 660).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., Seção 5, condutividade iônica a diluição infinita (Ag⁺).
