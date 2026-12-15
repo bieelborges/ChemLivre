@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Titulam-se 50,0 mL de Zn²⁺ 0,00500 M com EDTA 0,0100 M em tampão de pH 9,00 (α4 = 5,21 × 10⁻²; K = 3,2 × 10¹⁶). Elevar o NH₃ livre de 0,010 M (αM = 4,81 × 10⁻²) para 0,500 M (αM = 2,02 × 10⁻⁸) muda a curva de pZn × V de que modo?",
+  "alternativas": [
+    {
+      "texto": "Antes da equivalência o pZn sobe muito (de 4,46 para 10,84 com 20,0 mL); depois dela quase não muda (14,52 com 30,0 mL nos dois casos): o salto encolhe.",
+      "correta": true,
+      "porque": "Antes do PE, [Zn²⁺] = c_M·αM, e αM menor dá pZn maior. Depois, αM se cancela em [Zn²⁺] = [ZnY²⁻]/(c_T·α4·K) e o pZn não depende do NH₃ (Fig. 17.10, p. 480–481). Valores calculados com o modelo do módulo."
+    },
+    {
+      "texto": "Todos os pontos sobem o mesmo tanto, e o salto fica igual, só deslocado para cima.",
+      "correta": false,
+      "porque": "Depois do PE o NH₃ não afeta o pZn (p. 481); só o ramo anterior sobe."
+    },
+    {
+      "texto": "O volume de equivalência cai, porque parte do Zn²⁺ vira Zn(NH₃)₄²⁺ e não reage com o EDTA.",
+      "correta": false,
+      "porque": "A estequiometria 1:1 não muda: mesmo com 0,500 M de NH₃ o K'' vale 3,3 × 10⁷, e o EDTA converte todo o zinco em ZnY²⁻ no mesmo volume, 25,0 mL."
+    },
+    {
+      "texto": "O salto aumenta, porque o NH₃ impede o Zn(OH)₂ e deixa a reação mais completa.",
+      "correta": false,
+      "porque": "O NH₃ evita o precipitado, mas compete com o EDTA e diminui K''; por isso o livro manda usar a concentração mínima que impeça o precipitado (p. 481)."
+    }
+  ],
+  "dicas": [
+    "Escreva [Zn²⁺] antes e depois do PE em função de αM.",
+    "Depois do PE, αM aparece no numerador e no denominador.",
+    "O que acontece com K'' quando αM cai?"
+  ],
+  "resolucao": "Antes do ponto de equivalência, [Zn²⁺] = c_M·αM; com αM 2,4 milhões de vezes menor, o pZn sobe cerca de 6,4 unidades (4,46 → 10,84 com 20,0 mL). Depois, [Zn²⁺] = [ZnY²⁻]/(c_T·α4·K), sem αM, e o pZn fica em 14,52. O salto encolhe (Recuadro 17.5, p. 481–483; Fig. 17.10, p. 480–481).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 17, Seção 17D.5, Recuadro 17.5 e Fig. 17.10, p. 480–483",
+    "dados": "α4 (Fig. 17.4, p. 472), K do ZnY²⁻ (Tab. 17.3), log K₁ a K₄ do Zn/NH₃ (Apêndice 4, p. A-11); os pZn de 0,010 e 0,500 M são do modelo do módulo (src/lib/analitica-volumetria-complexacao.ts); só o caso 0,100 M tem números impressos no livro."
+  },
+  "modulo": "volumetria-complexacao",
+  "revisao": "ia"
+}

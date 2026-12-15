@@ -1,0 +1,131 @@
+{
+  "_leia": "Dados do módulo 8 da trilha Analítica (Volumetria de complexação com EDTA). Fonte principal: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 17 e Apêndices 2 e 4 (a cópia do acervo é a edição em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia). DIVERGÊNCIAS DO CONTRATO: (1) não existe 'Tab. 17.4'; α4 sai da Eq. 17.26–17.27 (p. 471) e da planilha da Fig. 17.4 (p. 472); (2) a Tab. 17.3 (p. 470) NÃO tem Bi³⁺ (traz 18 cátions: Ag⁺, Mg²⁺, Ca²⁺, Sr²⁺, Ba²⁺, Mn²⁺, Fe²⁺, Co²⁺, Ni²⁺, Cu²⁺, Zn²⁺, Cd²⁺, Hg²⁺, Pb²⁺, Al³⁺, Fe³⁺, V³⁺, Th⁴⁺); (3) o mapa de pH mínimo é a Fig. 17.9 (p. 479) e o efeito do NH3 é a Fig. 17.10 (p. 480); (4) o texto do livro NÃO traz as espécies H6Y²⁺/H5Y⁺ (só as quatro constantes da p. 466): [PENDENTE_FONTE]; (5) o limiar K'MY ≥ 10⁶ do contrato não aparece no texto do livro, e com ele o Ca²⁺ (0,0100 M) iria a pH 6, enquanto a p. 478 (Fig. 17.7) diz que o ponto final pede pH perto de 8 ou mais, o que combina com K' ≥ 10⁸: o módulo usa 10⁸ como critério didático NOSSO e deixa 10⁶ como alternativa; o valor exato da Fig. 17.9 é [PENDENTE_FONTE]; (6) fluoreto, trietanolamina, tioglicolato, murexida e alaranjado de xilenol NÃO constam do Cap. 17 local: [PENDENTE_FONTE]; (7) V³⁺: o log K impresso (25,9) corresponde a 7,9 × 10²⁵, mas o OCR do expoente de K saiu 10²³: vale o log K (conferir na página). Valores marcados 'exemplo_nosso' são NOSSOS, para o desenho.",
+  "edta": {
+    "fonte": "Skoog-Fund8, Seção 17D.1 (p. 466): K1…K4 do EDTA; Eq. 17.26–17.27 (p. 471): α4",
+    "revisao": "ia",
+    "ka": [0.0102, 0.00214, 6.92e-7, 5.5e-11],
+    "ka_rotulos": ["K1 (carboxila)", "K2 (carboxila)", "K3 (amônio)", "K4 (amônio)"],
+    "alfa4_fig_17_4": {
+      "fonte": "Skoog-Fund8, Fig. 17.4 (planilha), p. 472",
+      "revisao": "ia",
+      "pontos": [[1, 7.52e-18], [2, 3.71e-14], [3, 2.51e-11], [4, 3.61e-9], [5, 3.54e-7], [6, 2.25e-5], [7, 0.00048], [8, 0.00539], [9, 0.0521], [10, 0.35], [11, 0.85], [12, 0.98], [13, 1.0], [14, 1.0]]
+    },
+    "especies_extra": "[PENDENTE_FONTE] H6Y2+ e H5Y+ (muito ácido): o contrato cita o Recuadro 17.3, p. 467, mas o texto local não as traz"
+  },
+  "constantes_kmy_tab_17_3": {
+    "fonte": "Skoog-Fund8, Tab. 17.3, p. 470 (20 °C, força iônica 0,1; Schwarzenbach, 1957)",
+    "revisao": "ia",
+    "itens": [
+      { "id": "Ag", "simbolo": "Ag⁺", "carga": 1, "logK": 7.32 },
+      { "id": "Mg", "simbolo": "Mg²⁺", "carga": 2, "logK": 8.69 },
+      { "id": "Ca", "simbolo": "Ca²⁺", "carga": 2, "logK": 10.7 },
+      { "id": "Sr", "simbolo": "Sr²⁺", "carga": 2, "logK": 8.63 },
+      { "id": "Ba", "simbolo": "Ba²⁺", "carga": 2, "logK": 7.76 },
+      { "id": "Mn", "simbolo": "Mn²⁺", "carga": 2, "logK": 13.79 },
+      { "id": "Fe2", "simbolo": "Fe²⁺", "carga": 2, "logK": 14.33 },
+      { "id": "Co", "simbolo": "Co²⁺", "carga": 2, "logK": 16.31 },
+      { "id": "Ni", "simbolo": "Ni²⁺", "carga": 2, "logK": 18.62 },
+      { "id": "Cu", "simbolo": "Cu²⁺", "carga": 2, "logK": 18.8 },
+      { "id": "Zn", "simbolo": "Zn²⁺", "carga": 2, "logK": 16.5 },
+      { "id": "Cd", "simbolo": "Cd²⁺", "carga": 2, "logK": 16.46 },
+      { "id": "Hg", "simbolo": "Hg²⁺", "carga": 2, "logK": 21.8 },
+      { "id": "Pb", "simbolo": "Pb²⁺", "carga": 2, "logK": 18.04 },
+      { "id": "Al", "simbolo": "Al³⁺", "carga": 3, "logK": 16.13 },
+      { "id": "Fe3", "simbolo": "Fe³⁺", "carga": 3, "logK": 25.1 },
+      { "id": "V3", "simbolo": "V³⁺", "carga": 3, "logK": 25.9, "a_conferir": "OCR do expoente de K saiu 10²³; o log K impresso (25,9) dá 7,9 × 10²⁵" },
+      { "id": "Th", "simbolo": "Th⁴⁺", "carga": 4, "logK": 23.2 }
+    ],
+    "confere_com_texto": {
+      "fonte": "Skoog-Fund8, p. 470 (Tab. 17.3) e p. 478–479 (Fig. 17.6 e 17.8: K' do CaY 1,75 × 10¹⁰ e do MgY 1,72 × 10⁸ a pH 10; KFeY⁻ 1,3 × 10²⁵, KHgY²⁻ 6,3 × 10²¹, KZnY²⁻ 3,2 × 10¹⁶, KFeY²⁻ 2,1 × 10¹⁴)",
+      "revisao": "ia"
+    }
+  },
+  "criterio_didatico": {
+    "fonte": "exemplo_nosso: o livro (p. 478, Fig. 17.7) diz que o Ca²⁺ 0,0100 M pede pH perto de 8 ou mais; K' ≥ 10⁸ reproduz isso (pH ≈ 7,5 pelo modelo). O 10⁶ do contrato fica como alternativa. Valor exato da Fig. 17.9: [PENDENTE_FONTE].",
+    "revisao": "ia",
+    "kMin": 100000000,
+    "kMinAlternativo": 1000000
+  },
+  "zinco_amonia": {
+    "fonte": "Skoog-Fund8, Apêndice 4 (p. A-11), citado no Recuadro 17.5 (p. 482); força iônica 0,0",
+    "revisao": "ia",
+    "logK": [2.21, 2.29, 2.36, 2.03]
+  },
+  "hidroxidos": {
+    "fonte": "Skoog-Fund8, Apêndice 2, Kps a 25 °C (p. A-7 e A-8)",
+    "revisao": "ia",
+    "itens": [
+      { "id": "Ca", "formula": "Ca(OH)₂", "n": 2, "kps": 6.5e-6 },
+      { "id": "Mg", "formula": "Mg(OH)₂", "n": 2, "kps": 7.1e-12 },
+      { "id": "Zn", "formula": "Zn(OH)₂", "n": 2, "kps": 3e-16, "nota": "amorfo" },
+      { "id": "Fe3", "formula": "Fe(OH)₃", "n": 3, "kps": 2e-39 }
+    ]
+  },
+  "exemplos_do_livro": {
+    "fonte": "Skoog-Fund8, Cap. 17 (páginas indicadas em cada item)",
+    "revisao": "ia",
+    "ex_17_1": { "pagina": "472", "pH": 10, "cEdta": 0.02, "Y4": 0.007 },
+    "ex_17_2": { "pagina": "473", "cNiY": 0.015, "logKNiY": 18.62, "KNiY": 4.2e18, "pH3": { "alfa4": 2.5e-11, "Kcond": 1.05e8, "Ni": 1.2e-5 }, "pH8": { "alfa4": 0.0054, "Kcond": 2.27e16, "Ni": 8.1e-10 } },
+    "ex_17_3": { "pagina": "474", "vNi": 50, "cNi": 0.03, "vEdta": 50, "cEdta": 0.05, "pH": 3, "Ni": 1.4e-8 },
+    "ex_17_4": { "pagina": "475–478", "cCa": 0.005, "vCa": 50, "cEdta": 0.01, "pH": 10, "Kcond": 1.75e10, "pCaEq": 6.36, "nota": "os pCa da planilha (Fig. 17.5) não saíram legíveis no OCR; as contas do texto (5,00 mL: [Ca²⁺] = 3,64 × 10⁻³ M; 25,00 mL: raiz de c/K'; 26,00 mL: c/(c_EDTA K')) são refeitas nos testes", "KcondMg": 1.72e8 },
+    "recuadro_17_5": { "pagina": "481–483", "cZn": 0.005, "vZn": 50, "cEdta": 0.01, "pH": 9, "NH3": 0.1, "alfa4": 0.0521, "alfaM": 1.17e-5, "Kcond2": 1.9e10, "pZn": { "20": 8.08, "25": 11.31, "30": 14.51 }, "betas": [162, 31600, 7240000, 776000000] },
+    "fig_17_1": { "pagina": "463–464", "vM": 60, "cM": 0.02, "A": { "cL": 0.02, "betas": [1e20], "rotulo": "tetradentado D (1 etapa)" }, "B": { "cL": 0.04, "betas": [1e12, 1e20], "rotulo": "bidentado B (2 etapas, K = 10¹² e 10⁸)" }, "C": { "cL": 0.08, "betas": [1e8, 1e14, 1e18, 1e20], "rotulo": "monodentado A (4 etapas, K = 10⁸, 10⁶, 10⁴ e 10²)" } }
+  },
+  "indicadores_metalocromicos": {
+    "fonte": "Skoog-Fund8, Seção 17D.6, p. 483–486 (Fig. 17.11–17.12; Ex. 17.5)",
+    "revisao": "ia",
+    "eriocromo_t": {
+      "nome": "Negro de Eriocromo T",
+      "K1": 5e-7,
+      "K2": 2.8e-12,
+      "cores": { "H2In-": "vermelho", "HIn2-": "azul", "In3-": "alaranjado", "MIn-": "vermelho" },
+      "kfMg": 1e7,
+      "kfCa": 2.5e5,
+      "phMinimoDeUso": 7,
+      "pagina_ka": "484",
+      "pagina_exemplo": "485",
+      "faixa_transicao": { "pMg": [5.4, 1], "pCa": [3.8, 1], "pH": 10 },
+      "limitacao": "soluções se decompõem lentamente em repouso (p. 485)"
+    },
+    "calmagita": {
+      "nome": "Calmagita",
+      "nota": "comportamento praticamente igual ao do Negro de Eriocromo T; afirma-se que as soluções não se decompõem (p. 485–486, Fig. 17.12)"
+    },
+    "outros": {
+      "fonte": "[PENDENTE_FONTE] murexida e alaranjado de xilenol não são nomeados no Cap. 17 local; o livro só diz (p. 486) que há indicadores usáveis em meio muito ácido",
+      "itens": ["Murexida", "Alaranjado de xilenol"]
+    }
+  },
+  "mascaramento": {
+    "fonte": "Skoog-Fund8, Seção 17D.8 (p. 487–488) e Recuadro 17.6 (p. 488–489)",
+    "revisao": "ia",
+    "cianeto": {
+      "mascara": ["Cd²⁺", "Co²⁺", "Cu²⁺", "Ni²⁺", "Zn²⁺", "Pd²⁺"],
+      "nao_mascara": ["Ca²⁺", "Mg²⁺"],
+      "pagina": "488",
+      "seguranca": "O cianeto é muito tóxico; solução com CN⁻ nunca é acidificada (liberaria HCN) e todo resíduo é segregado. O procedimento de destinação não está nos textos locais: [PENDENTE_FONTE]."
+    },
+    "bal": { "papel": "sequestra o Pb²⁺ do PbY²⁻ e libera Y⁴⁻", "pagina": "488" },
+    "formaldeido": { "papel": "desmascara o Zn²⁺ do Zn(CN)₄²⁻ (forma HOCH₂CN)", "pagina": "488" },
+    "outros": {
+      "fonte": "[PENDENTE_FONTE] fluoreto, trietanolamina e tioglicolato (Al³⁺, Fe³⁺ etc.) não constam do Cap. 17 local",
+      "itens": ["F⁻", "trietanolamina", "tioglicolato"]
+    },
+    "recuadro_17_6": {
+      "pagina": "488–489",
+      "massa_amostra_g": 0.4085,
+      "titulacao1": { "vEdta_mL": 42.22, "cEdta": 0.02064 },
+      "titulacao2": { "vMg_mL": 19.35, "cMg": 0.007657 },
+      "titulacao3": { "vEdta_mL": 28.63, "cEdta": 0.02064 },
+      "massas_molares_do_exemplo": { "Pb": 207.2, "Mg": 24.305, "Zn": 65.39 },
+      "resultado_percent": { "Pb": 7.515, "Mg": 4.303, "Zn": 9.459 },
+      "nota": "o OCR traz 0,2075 para a massa do Pb e 0,59095 mmol de Zn (erros de impressão ou de OCR); valem 207,2 g/mol (CRC) e 0,59092 mmol, que reproduzem 7,515 % e 9,459 %"
+    }
+  },
+  "dureza": {
+    "fonte": "Skoog-Fund8, Seção 17D.9 e Recuadro 17.7, p. 489–490; massas atômicas: CRC84 p. 1-12 a 1-14, via src/data/estrutura-atomica.json",
+    "revisao": "ia",
+    "exemplo_nosso": { "vAmostra_mL": 100, "cEdta": 0.0124, "vEdta_mL": 18.65, "resultado_mg_L": 231.5 },
+    "grao_por_galao": "uma gota do padrão dos kits caseiros corresponde a cerca de 0,065 g de CaCO₃ por galão de 3,785 L (p. 490)"
+  }
+}

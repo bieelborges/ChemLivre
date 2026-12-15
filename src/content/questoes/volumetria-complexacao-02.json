@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na titulação de Ca²⁺ puro com EDTA em pH 10 e Negro de Eriocromo T, a viragem é arrastada. Junta-se ao EDTA um pouco de MgY²⁻ e o ponto final fica nítido. Com Kf(CaIn⁻) = 2,5 × 10⁵ e Kf(MgIn⁻) = 1,0 × 10⁷, qual explicação está certa?",
+  "alternativas": [
+    {
+      "texto": "O Ca²⁺ desloca o Mg²⁺ do MgY²⁻ (o CaY²⁻ é mais estável) e o Mg²⁺ liberado mantém o indicador vermelho até o fim do Ca²⁺; depois o EDTA toma esse Mg²⁺ e o indicador vira na faixa do Mg²⁺, no salto.",
+      "correta": true,
+      "porque": "É o mecanismo descrito na p. 486–487. O Mg²⁺ liga-se ao indicador 40 vezes mais forte que o Ca²⁺ (pMg 5,4 ± 1,0, no salto, contra pCa 3,8 ± 1,0, antes do salto, Ex. 17.5, p. 485), e o Mg²⁺ que o EDTA consome no fim foi trazido pelo MgY²⁻, sem alterar a contagem do cálcio."
+    },
+    {
+      "texto": "O MgY²⁻ aumenta o α4 do EDTA em pH 10 e, com isso, a constante condicional do CaY²⁻.",
+      "correta": false,
+      "porque": "α4 depende só do pH (K₁ a K₄ do EDTA, p. 471); em pH 10 vale 0,35 com ou sem Mg²⁺."
+    },
+    {
+      "texto": "O MgY²⁻ forma com o indicador um complexo ternário azul que evita a oxidação do corante.",
+      "correta": false,
+      "porque": "O livro não descreve nenhum complexo ternário; a melhora vem da troca de metais entre o EDTA, o Ca²⁺, o Mg²⁺ e o indicador."
+    },
+    {
+      "texto": "O MgY²⁻ torna o Eriocromo T sensível ao Ca²⁺ por fazer o CaIn⁻ ficar mais estável que o MgIn⁻.",
+      "correta": false,
+      "porque": "É o contrário: o CaIn⁻ é o menos estável (Kf 40 vezes menor), e por isso o Ca²⁺ puro dá viragem ruim (Ex. 17.5, p. 485)."
+    }
+  ],
+  "dicas": [
+    "Compare Kf(CaIn⁻) e Kf(MgIn⁻) com K(CaY²⁻) e K(MgY²⁻).",
+    "Quem fica livre no começo, depois que o Ca²⁺ desloca o Mg²⁺ do MgY²⁻?",
+    "A viragem acontece quando o EDTA toma o metal do indicador: qual metal é esse no fim?"
+  ],
+  "resolucao": "A razão K(CaY²⁻)/K(MgY²⁻) é cerca de 100, então o Ca²⁺ desloca o Mg²⁺. O Mg²⁺ liberado forma MgIn⁻ (vermelho) até acabar o Ca²⁺, e o primeiro excesso de EDTA o toma, deixando HIn²⁻ azul. A viragem passa a ser a do Mg²⁺ (p. 486–487; Ex. 17.5, p. 485). O livro lembra que isso exige padronizar o EDTA com CaCO₃.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 17, Seção 17D.6–17D.7 e Ex. 17.5, p. 485–487",
+    "dados": "Kf do MgIn⁻ e do CaIn⁻ do Ex. 17.5 (p. 485); K(CaY²⁻) e K(MgY²⁻) da Tab. 17.3 (p. 470); razão ≈ 100 é conta nossa."
+  },
+  "modulo": "volumetria-complexacao",
+  "revisao": "ia"
+}

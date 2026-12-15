@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada modalidade de titulação com EDTA ao problema que ela resolve (Seção 17D.7–17D.8).",
+  "itens": [
+    {
+      "id": "retorno",
+      "texto": "Titulação por retorno (excesso medido de EDTA e retrotitulação com Mg²⁺ ou Zn²⁺)"
+    },
+    {
+      "id": "deslocamento",
+      "texto": "Titulação de deslocamento (excesso não medido de MgY²⁻ ou ZnY²⁻)"
+    },
+    {
+      "id": "mascaramento",
+      "texto": "Mascaramento com CN⁻"
+    },
+    {
+      "id": "ion-adicionado",
+      "texto": "Íon adicionado (um pouco de MgY²⁻ no titulante)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "lento",
+      "texto": "Analito que reage devagar com o EDTA, como o Cr(III), ou que precipitaria no pH da titulação"
+    },
+    {
+      "id": "sem-indicador",
+      "texto": "Analito sem indicador adequado: o Mg²⁺ ou Zn²⁺ liberado é que se titula"
+    },
+    {
+      "id": "interferentes",
+      "texto": "Dosar Ca²⁺ e Mg²⁺ na presença de Zn²⁺, Cu²⁺ ou Ni²⁺"
+    },
+    {
+      "id": "viragem-ruim",
+      "texto": "Indicador do Mg²⁺ bom, mas ruim para o Ca²⁺ puro"
+    }
+  ],
+  "resposta": {
+    "retorno": "lento",
+    "deslocamento": "sem-indicador",
+    "mascaramento": "interferentes",
+    "ion-adicionado": "viragem-ruim"
+  },
+  "dicas": [
+    "Qual modalidade começa com um excesso medido de EDTA?",
+    "Na de deslocamento, o que se titula não é o analito, e sim o metal que ele solta.",
+    "O cianeto prende Zn, Cu, Ni e outros, mas não Ca nem Mg."
+  ],
+  "resolucao": "O retorno serve a cátions lentos, como Cr(III) e Co(III), ou que precipitam no pH da titulação (p. 487). No deslocamento o analito, de complexo mais estável, solta Mg²⁺ ou Zn²⁺ do MgY²⁻ ou ZnY²⁻, e este é titulado com EDTA; usa-se quando falta indicador (p. 487). O CN⁻ mascara Cd, Co, Cu, Ni, Zn e Pd sem prender Ca²⁺ e Mg²⁺ (p. 488). Um pouco de Mg²⁺ ou MgY²⁻ resolve o indicador fraco do Ca²⁺ (p. 486–487). Fluoreto e trietanolamina não entram: não constam do Cap. 17 local.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 17, Seções 17D.7–17D.8, p. 486–488",
+    "dados": "pareamento escrito por nós a partir do texto do livro."
+  },
+  "modulo": "volumetria-complexacao",
+  "revisao": "ia"
+}

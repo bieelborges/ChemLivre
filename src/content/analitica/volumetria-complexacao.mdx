@@ -1,0 +1,174 @@
+---
+numero: 8
+titulo: "Volumetria de complexação: EDTA"
+area: coordenacao
+resumo: "Estequiometria 1:1 do EDTA, constante condicional com α4 e αM, seletividade por pH mínimo, indicador de Eriocromo T, mascaramento com cianeto e dureza da água."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 8 da trilha Analítica, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Texto-base: entrega externa (docs/entregas-externas/analitica-volumetria-complexacao/), conferida afirmação por afirmação contra o livro.
+  Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 17 e Apêndices 2 e 4
+  (cópia local em ESPANHOL, com OCR; as páginas citadas são as dos cabeçalhos dessa cópia: Fig. 17.1 = p. 463–464, Seção 17D.1 = p. 466,
+  Recuadro 17.3 = p. 467, Seção 17D.2 e Tab. 17.3 = p. 469–470, Eq. 17.23–17.27 = p. 471, Fig. 17.4 e Ex. 17.1 = p. 472, Ex. 17.2 = p. 473, Ex. 17.3 = p. 474,
+  Ex. 17.4 = p. 475–477, Fig. 17.6–17.7 = p. 478, Fig. 17.8–17.9 = p. 479, Seção 17D.5 e Fig. 17.10 = p. 480, Recuadro 17.5 = p. 481–483,
+  Seção 17D.6 = p. 483–486, Ex. 17.5 = p. 485, Seção 17D.7 = p. 486–487, Seção 17D.8 = p. 487–488, Recuadro 17.6 = p. 488–489,
+  Seção 17D.9 = p. 489–490, Recuadro 17.7 = p. 490; Kps do Apêndice 2 = p. A-7 e A-8; constantes Zn/NH3 do Apêndice 4 = p. A-11);
+  [Miessler5] Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 349–351 (efeito quelato). Números: src/data/analitica-volumetria-complexacao.json.
+  Modelo: src/lib/analitica-volumetria-complexacao.ts.
+  DIVERGÊNCIAS: (1) não existe "Tab. 17.4" (α4 vem da Eq. 17.26–17.27 e da planilha da Fig. 17.4); (2) a Tab. 17.3 não traz Bi³⁺ (traz 18 cátions);
+  (3) o pH mínimo é a Fig. 17.9 (p. 479) e o efeito do NH3 é a Fig. 17.10 (p. 480), não 17.7/17.8 como na entrega externa; (4) o limiar K' >= 10⁶
+  do contrato não aparece no texto: pelo livro (p. 478) o Ca²⁺ pede pH perto de 8, o que bate com 10⁸, usado como critério didático NOSSO (10⁶ é a alternativa
+  no mapa); (5) as espécies H6Y²⁺/H5Y⁺, fluoreto, trietanolamina, tioglicolato, murexida e alaranjado de xilenol não constam do Cap. 17 local: [PENDENTE_FONTE];
+  (6) o contrato fala em Ag⁺ deslocando Ni(CN)4²⁻ (sem fonte local): fora do texto; (7) a entrega externa e o contrato citavam um só componente para as cenas 5 e 6:
+  aqui são dois, para não repetir recurso. Sem TeX no MDX: fórmulas em Unicode.
+*/}
+
+import TituladorCondicionalEdta from '../../components/analitica-volumetria-complexacao/TituladorCondicionalEdta.svelte';
+import ComparadorEtapas from '../../components/analitica-volumetria-complexacao/ComparadorEtapas.svelte';
+import LiganteAuxiliarZinco from '../../components/analitica-volumetria-complexacao/LiganteAuxiliarZinco.svelte';
+import MapaPhMinimoSeletividade from '../../components/analitica-volumetria-complexacao/MapaPhMinimoSeletividade.svelte';
+import TrocaNoEriocromo from '../../components/analitica-volumetria-complexacao/TrocaNoEriocromo.svelte';
+import MascaramentoEDureza from '../../components/analitica-volumetria-complexacao/MascaramentoEDureza.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="constante-condicional" titulo="O EDTA sempre reage 1:1, mas o pH decide se a curva salta" ancora>
+  <TituladorCondicionalEdta
+    client:visible
+    descricao="Titulador de 50,0 mL de um cátion 0,00500 M com EDTA 0,0100 M. Botões escolhem o cátion (ferro III, zinco, cálcio ou magnésio); controles em passos mudam o pH de 1 a 12, o NH₃ livre do tampão (só para o zinco) e o volume de EDTA. Duas barras mostram α4 e a constante condicional em escala logarítmica, com um traço em 10⁶, e o gráfico traz pM contra o volume. Em pH baixo α4 despenca e o salto some; alertas avisam quando K' fica abaixo de 10⁶ ou quando o hidróxido precipitaria."
+  />
+  <Legenda>
+    O EDTA liga qualquer cátion em 1:1, mas só o Y⁴⁻ reage, e sua fração α4 sobe com o pH. Ela define a <Termo id="constante-de-formacao-condicional">constante condicional</Termo> K' = α4·K. Baixe o pH do Ca²⁺ e o salto desaparece.
+  </Legenda>
+  <EntendaMelhor titulo="Fração α4, constante condicional K' e a curva pM">
+    **O reagente.** O EDTA tem seis sítios de ligação (quatro carboxilas e dois nitrogênios), por isso é hexadentado *(Fund8, Seção 17D.1, p. 466)*. Suas quatro constantes de dissociação são K₁ = 1,02 × 10⁻², K₂ = 2,14 × 10⁻³, K₃ = 6,92 × 10⁻⁷ e K₄ = 5,50 × 10⁻¹¹ *(p. 466)*; os dois primeiros prótons saem das carboxilas e os dois últimos dos grupos amônio *(Recuadro 17.3, p. 467)*. Duas espécies ainda mais protonadas, que o contrato citava, não constam do texto local *[PENDENTE_FONTE]*.
+
+    **Sempre 1:1.** O EDTA reage na proporção 1:1 qualquer que seja a carga do cátion (AgY³⁻, AlY⁻) e envolve o metal como uma gaiola *(Seção 17D.2, p. 469)*. As constantes K_MY a 20 °C e força iônica 0,1 vão de 2,1 × 10⁷ (Ag⁺) a 1,3 × 10²⁵ (Fe³⁺) *(Tab. 17.3, p. 470)*. A tabela local tem 18 cátions e não inclui Bi³⁺.
+
+    **O pH entra por α4.** Só o Y⁴⁻ liga o metal; ele é a fração α4 = [Y⁴⁻]/c_T do EDTA livre *(Eq. 17.23–17.27, p. 471)*. O painel calcula α4 pelas quatro constantes e reproduz a planilha do livro *(Fig. 17.4, p. 472)*: 7,5 × 10⁻¹⁸ em pH 1, 2,25 × 10⁻⁵ em pH 6, 0,35 em pH 10 e 0,98 em pH 12. Com [Y⁴⁻] = α4·c_T, a constante condicional é K' = α4·K_MY, válida num pH fixo *(Eq. 17.25, p. 471)*. Exemplo: Ca²⁺ em pH 10, K' = 0,35 × 5,0 × 10¹⁰ = 1,75 × 10¹⁰ *(Ex. 17.4, p. 475)*.
+
+    **A curva.** O painel resolve o balanço de massa exato, sem as aproximações do livro: com c_M (metal não ligado) e c_T (EDTA não ligado), K' = [MY]/(c_M·c_T). Reproduz as contas dos Ex. 17.2 e 17.3 *(p. 473–474)* e as da planilha do Ex. 17.4 *(p. 475–477)*. A concentração de 0,00500 M e os 50,0 mL são os do livro.
+
+    **Limiar e alertas.** O limiar K' ≥ 10⁶ do alerta é do contrato; o livro não o enuncia, só mostra que o ponto final do Ca²⁺ 0,0100 M pede pH perto de 8 ou mais *(Fig. 17.7, p. 478)*. O alerta de hidróxido usa os Kps do Apêndice 2 *(p. A-7 e A-8)* com a concentração inicial; para o Mg²⁺ em pH 10 a conta indica supersaturação, e o livro titula o Mg²⁺ assim *(Fig. 17.6, p. 478)* sem comentar o ponto. Os limiares de "salto nítido" (1,5 unidade de pM em ±0,1 % do ponto de equivalência) são nossos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="etapa-unica" titulo="Por que o EDTA dá um degrau só">
+  <ComparadorEtapas
+    client:visible
+    descricao="Três curvas de pM contra o volume de ligante, todas com 60,0 mL de metal 0,020 M e constante global 10²⁰. A curva A, de um ligante tetradentado em uma etapa, tem um degrau vertical em 60,0 mL. A curva B, de um bidentado em duas etapas, tem degrau menor. A curva C, de um monodentado em quatro etapas, quase não tem degrau. Um controle em passos move um marcador e a leitura mostra o pM de cada curva."
+  />
+  <Legenda>
+    Com a mesma constante global, um ligante que fecha o complexo em uma etapa dá degrau vertical; em quatro etapas sobrepostas o degrau some. Por isso o EDTA, <Termo id="quelato">quelato</Termo> hexadentado, serve de titulante.
+  </Legenda>
+  <EntendaMelhor titulo="Uma etapa, duas ou quatro: a Fig. 17.1">
+    **O experimento do livro.** Titulam-se 60,0 mL de metal 0,020 M com (A) o ligante tetradentado D 0,020 M, (B) o bidentado B 0,040 M e (C) o monodentado A 0,080 M, todos com constante global 10²⁰ *(Fund8, Fig. 17.1, p. 463–464)*. Em B as etapas valem 10¹² e 10⁸; em C valem 10⁸, 10⁶, 10⁴ e 10² *(p. 464)*. A equivalência fica em 60,0 mL nos três casos.
+
+    **O que se vê.** O ponto final é muito mais nítido quando a reação ocorre em uma etapa só; por isso se preferem os ligantes multidentados *(p. 464)*. Os ligantes tetradentados e hexadentados são melhores titulantes: reagem de forma mais completa e dão complexos 1:1 *(p. 463)*. O painel calcula as três curvas pelo balanço de massa exato; a leitura é nossa, o livro mostra só o gráfico.
+
+    **Por que o quelato é estável.** O livro atribui a estabilidade à estrutura em gaiola, que isola o cátion do solvente *(p. 469)*. A origem entrópica do efeito quelato é discutida em outro módulo *(Miessler, 5ª ed., p. 349–351)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ligante-auxiliar" titulo="O dilema do tampão amoniacal: evita o precipitado, mas achata o salto">
+  <LiganteAuxiliarZinco
+    client:visible
+    descricao="Quatro linhas, uma para cada concentração de NH₃ (ausente, 0,010, 0,100 e 0,500 mol por litro), no eixo de pZn de 0 a 16. Em cada uma, um círculo marca o pZn com 20,0 mL de EDTA e um quadrado, com 30,0 mL; o fio entre eles é o salto. O círculo sobe com mais NH₃ e o quadrado fica no mesmo lugar, então o fio encurta. Botões escolhem a linha e uma leitura traz αM, K'' e os pZn."
+  />
+  <Legenda>
+    O NH₃ evita o Zn(OH)₂, mas prende o zinco: αM cai e K'' = α4·αM·K diminui. Antes da equivalência o pZn sobe, depois dela não muda, e o salto encolhe. Compare as quatro linhas.
+  </Legenda>
+  <EntendaMelhor titulo="A fração αM e a constante K'' (Recuadro 17.5)">
+    **Por que um ligante auxiliar.** Muitos cátions precipitam como hidróxido no pH que a titulação pede; o zinco, por exemplo, se titula em tampão de NH₃ e NH₄Cl, que o mantém dissolvido *(Fund8, Seção 17D.5, p. 480)*. Pelo Kps do Zn(OH)₂ (3,0 × 10⁻¹⁶, *Apêndice 2, p. A-8*), em pH 9 e 0,00500 M ele precipitaria sem amônia; com 0,100 M de NH₃ não *(conta nossa)*.
+
+    **αM.** Define-se αM = [M]/c_M, com c_M a soma das espécies do metal não ligadas ao EDTA *(Eq. 17.28–17.30, p. 481)*. Para o zinco, usam-se log K₁ a log K₄ = 2,21; 2,29; 2,36 e 2,03 *(Apêndice 4, p. A-11)*. Com NH₃ 0,100 M: αM = 1,17 × 10⁻⁵ e K'' = α4·αM·K = 5,21 × 10⁻² × 1,17 × 10⁻⁵ × 3,2 × 10¹⁶ = 1,9 × 10¹⁰ *(Eq. 17.31, p. 481–482)*. Com 50,0 mL de Zn²⁺ 0,00500 M e EDTA 0,0100 M, o livro calcula pZn = 8,08 com 20,0 mL, 11,31 com 25,0 mL e 14,51 com 30,0 mL *(p. 482–483)*; o painel reproduz esses valores.
+
+    **O salto encolhe.** Antes da equivalência [Zn²⁺] = c_M·αM, e mais NH₃ significa αM menor e pZn maior. Depois, αM se cancela e o pZn não depende do NH₃ *(Fig. 17.10, p. 480–481)*: por isso a concentração do auxiliar deve ser a mínima que evita o precipitado *(p. 481)*. A curva de 0,010 M é a outra da Fig. 17.10; as linhas sem NH₃ e com 0,500 M são nossas.
+
+    **Outros cátions.** O livro só traz constantes de NH₃ para o zinco neste capítulo; nos outros cátions do painel âncora, αM = 1 *(modelo)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ph-minimo" titulo="Seletividade pelo pH: quem reage em cada acidez">
+  <MapaPhMinimoSeletividade
+    client:visible
+    descricao="Gráfico de pontos: no eixo horizontal, o pH mínimo em que cada um dos 18 cátions da Tabela 17.3 atinge a constante condicional necessária; no vertical, o log da constante K do complexo com EDTA. Quanto maior o log K, menor o pH mínimo. Uma linha vertical marca o pH escolhido por um controle em passos: pontos cheios à esquerda reagem, quadrados vazados à direita não. Botões alternam o critério (10⁸ ou 10⁶) e escolhem o cátion, com leitura do pH mínimo e da lista dos que reagem."
+  />
+  <Legenda>
+    Quanto maior o K do complexo, menor o pH em que o cátion já titula: Fe³⁺ perto de pH 1, Zn²⁺ em meio pouco ácido, Ca²⁺ e Mg²⁺ só em meio básico. Suba o pH e veja quem entra.
+  </Legenda>
+  <EntendaMelhor titulo="pH mínimo e titulação seletiva">
+    **A ideia do livro.** A Fig. 17.9 mostra o pH mínimo para um ponto final satisfatório de vários cátions sem agentes complexantes competidores: muitos bivalentes de metais pesados aceitam meio moderadamente ácido, e Fe(III) e In(III) toleram meio muito ácido *(Fund8, p. 479)*. Cátions trivalentes se titulam sem os bivalentes perto de pH 1, e Cd²⁺ e Zn²⁺ em pH 7 sem interferência do Mg²⁺ *(Seção 17D.8, p. 487–488)*.
+
+    **O que o painel faz.** O gráfico da Fig. 17.9 é uma imagem; o painel recalcula a ideia: para cada cátion da Tab. 17.3 *(p. 470)*, acha o pH em que K' = α4·K atinge um limiar. O livro não diz qual limiar a figura usa *[PENDENTE_FONTE]*. O padrão é 10⁸, critério nosso que reproduz a p. 478 (Ca²⁺ 0,0100 M pede pH perto de 8); o 10⁶ do contrato dá cerca de 6 para o Ca²⁺ e fica como alternativa.
+
+    **Atenção.** O modelo ignora ligantes competidores e a concentração do metal (o limiar muda com ela, Fig. 17.7, p. 478). O pH mínimo é uma condição necessária, não uma receita. Bi³⁺, citado no contrato, não consta da Tab. 17.3 local.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="indicador-metalocromico" titulo="O indicador de Eriocromo T: por que o Mg²⁺ vira bem e o Ca²⁺ não">
+  <TrocaNoEriocromo
+    client:visible
+    descricao="Titulação de 50,0 mL de cátion 0,00500 M com EDTA 0,0100 M em pH 10. Botões escolhem Mg²⁺, Ca²⁺ ou Ca²⁺ com um pouco de MgY²⁻ no titulante. O gráfico traz o pM contra o volume, o ponto de equivalência, a faixa de transição do indicador e o volume em que ele vira. Um controle em passos avança o volume, e um frasco mostra a cor, vinho ou azul, escrita no desenho. Para o Mg²⁺ o indicador vira junto do ponto de equivalência; para o Ca²⁺ vira antes; com MgY²⁻ vira de novo no ponto certo."
+  />
+  <Legenda>
+    O <Termo id="indicador-metalocromico">indicador metalocrômico</Termo> é vinho com o metal e azul sem ele. No ponto final o EDTA toma o metal do indicador. Compare o Mg²⁺, o Ca²⁺ e o Ca²⁺ com um traço de MgY²⁻.
+  </Legenda>
+  <EntendaMelhor titulo="Eriocromo T, Calmagita e as modalidades de titulação">
+    **O indicador.** Corantes orgânicos que formam quelatos coloridos com o metal, visíveis de 10⁻⁶ a 10⁻⁷ M *(Fund8, Seção 17D.6, p. 483)*. O Negro de Eriocromo T tem K₁ = 5 × 10⁻⁷ (H₂In⁻ vermelho, HIn²⁻ azul) e K₂ = 2,8 × 10⁻¹² (HIn²⁻ azul, In³⁻ alaranjado) *(p. 484)*. Os complexos metálicos são vermelhos; por isso se ajusta o pH a 7 ou mais, para que a forma livre, azul, domine *(p. 484)*. No ponto final: MIn⁻ (vermelho) + HY³⁻ → HIn²⁻ (azul) + MY²⁻ *(p. 484)*.
+
+    **Por que o Mg²⁺ e não o Ca²⁺.** Em pH 10, com Kf(MgIn⁻) = 1,0 × 10⁷, a viragem ocorre em pMg = 5,4 ± 1,0, bem no salto; com Kf(CaIn⁻) = 2,5 × 10⁵, uns 40 vezes menor, em pCa = 3,8 ± 1,0, bem antes *(Ex. 17.5, p. 485)*. O painel usa as mesmas constantes e reproduz esses centros; o erro de volume do frasco (vira em cerca de 100 % do PE para o Mg²⁺, uns 4 % antes para o Ca²⁺) é cálculo nosso.
+
+    **Calmagita.** Comporta-se praticamente como o Eriocromo T, e afirma-se que suas soluções não se decompõem em repouso, ao contrário das daquele *(p. 485–486, Fig. 17.12)*. Murexida e alaranjado de xilenol não aparecem no Cap. 17 local *[PENDENTE_FONTE]*; o livro só diz que há indicadores para meio muito ácido *(p. 486)*.
+
+    **Íon adicionado.** Sem bom indicador para o analito, junta-se um pouco de um metal de complexo menos estável, como o Mg²⁺: é comum acrescentar MgCl₂ ao EDTA usado para o Ca²⁺. O Ca²⁺ desloca o Mg²⁺ do complexo, que mantém o indicador vermelho até o fim. O procedimento exige padronizar o EDTA com CaCO₃ *(p. 486–487)*. A dose de 0,2 mM no painel é exemplo nosso.
+
+    **Retorno e deslocamento.** Na titulação por retorno, junta-se um excesso medido de EDTA e titula-se o que sobrou com Mg²⁺ ou Zn²⁺; serve para Cr(III) e Co(III), de reação lenta, para analitos que precipitam no pH da titulação ou sem indicador *(p. 487)*. Na de <Termo id="titulacao-de-deslocamento">deslocamento</Termo>, um excesso não medido de MgY²⁻ ou ZnY²⁻ é deslocado pelo analito, de complexo mais estável, e o Mg²⁺ ou Zn²⁺ liberado se titula com EDTA *(p. 487)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mascaramento-e-dureza" titulo="Mascarar o que atrapalha e medir a dureza da água">
+  <MascaramentoEDureza
+    client:visible
+    descricao="Painel com duas abas. Na aba de mascaramento, um controle em passos percorre as três titulações do Recuadro 17.6 do Skoog: com cianeto em excesso titulam-se chumbo e magnésio; o BAL libera o EDTA do chumbo; o formaldeído desmascara o zinco. Três cartões mostram o estado de cada metal, com símbolo e texto, e há um aviso de segurança sobre o cianeto. Na aba de dureza, um controle em passos muda o volume de EDTA gasto e uma barra mostra a dureza em miligramas de carbonato de cálcio por litro."
+  />
+  <Legenda>
+    Um <Termo id="agente-mascarante">agente mascarante</Termo> prende o interferente sem separá-lo. A <Termo id="dureza-da-agua">dureza</Termo> sai do EDTA gasto em pH 10. O cianeto é muito tóxico: nunca o acidifique e segregue o resíduo.
+  </Legenda>
+  <EntendaMelhor titulo="Mascaramento (Recuadro 17.6) e dureza da água (Seção 17D.9)">
+    **Mascarar.** A regulação do pH controla boa parte das interferências; o que sobra se elimina com um agente mascarante, um ligante auxiliar que forma complexos muito estáveis com o interferente *(Fund8, Seção 17D.8, p. 488)*. O cianeto permite dosar Mg²⁺ e Ca²⁺ na presença de Cd, Co, Cu, Ni, Zn e Pd, que formam cianocomplexos estáveis demais para reagir com o EDTA; o CN⁻ não prende Ca²⁺ nem Mg²⁺ *(p. 488)*.
+
+    **O exemplo sequencial.** Para Pb, Mg e Zn numa amostra de 0,4085 g *(Recuadro 17.6, p. 488–489)*: (1) com excesso de NaCN, o Zn²⁺ fica mascarado e Pb²⁺ + Mg²⁺ gastam 42,22 mL de EDTA 0,02064 M (0,87142 mmol); (2) o BAL forma com o Pb um complexo mais estável que o PbY²⁻, libera Y⁴⁻, titulado com 19,35 mL de Mg²⁺ 0,007657 M (0,14816 mmol de Pb); (3) o formaldeído desmascara o Zn²⁺ (Zn(CN)₄²⁻ + 4 HCHO + 4 H₂O → Zn²⁺ + 4 HOCH₂CN + 4 OH⁻), titulado com 28,63 mL de EDTA (0,59092 mmol). Resultado: 7,515 % Pb, 4,303 % Mg e 9,459 % Zn; o painel refaz a conta.
+
+    **Segurança e resíduos.** O cianeto é muito tóxico; solução com CN⁻ nunca deve ser acidificada, porque libera HCN, e o resíduo (inclusive o da etapa com formaldeído, que forma HOCH₂CN) é segregado em frasco próprio. O procedimento de tratamento não está nos textos locais *[PENDENTE_FONTE]*. O módulo não dá receita de destruição de cianeto.
+
+    **Outros mascarantes.** Fluoreto, trietanolamina e tioglicolato, usados em literatura complexométrica para Al³⁺ e Fe³⁺, não constam do Cap. 17 local *[PENDENTE_FONTE]*.
+
+    **Dureza.** Tradicionalmente é a capacidade dos cátions da água de formar depósitos com sabões; como Ca²⁺ e Mg²⁺ dominam, expressa-se pela concentração de CaCO₃ equivalente ao total de cátions multivalentes *(Seção 17D.9, p. 489)*. A amostra é tamponada em pH 10 e titulada com EDTA; o Mg²⁺, de complexo menos estável, só reage no fim, e Calmagita ou Eriocromo T serve de indicador, com um pouco de MgY²⁻ para garantir Mg²⁺ *(p. 489–490)*. Como a reação é 1:1, dureza = V·c·M(CaCO₃) ÷ V(amostra), com M = 100,09 g/mol a partir das massas atômicas do CRC (84ª ed., p. 1-12 a 1-14). O exemplo do painel (100,0 mL, EDTA 0,01240 M) é nosso: 18,65 mL dão 231,5 mg/L.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Titulações com ligantes inorgânicos simples:** o método de Liebig (Ag⁺ com CN⁻) e a Tab. 17.1 *(Fund8, p. 464–465)*.
+- **Ponte com a Inorgânica:** a origem entrópica do efeito quelato está no módulo Equilíbrio em complexos *(Miessler, 5ª ed., p. 349–351)*.
+- **Prática:** a dureza da água é a Bancada A-3 da trilha.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="volumetria-complexacao-01" numero={1} />
+<Questao id="volumetria-complexacao-02" numero={2} />
+<Questao id="volumetria-complexacao-03" numero={3} />
+<Questao id="volumetria-complexacao-04" numero={4} />
+<Questao id="volumetria-complexacao-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 17, p. 457–490, e Apêndices 2 e 4 (p. A-7, A-8 e A-11).
+- G. L. Miessler, P. J. Fischer e D. A. Tarr, *Química Inorgânica*, 5ª ed. (Pearson, 2014), p. 349–351.
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., massas atômicas padrão, p. 1-12 a 1-14 (via src/data/estrutura-atomica.json).

@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Para titular Ca²⁺ 0,0100 M com EDTA, adote o critério didático K' = α4·K ≥ 10⁸ (nosso; o livro só diz que o ponto final pede pH perto de 8). Com K(CaY²⁻) = 5,0 × 10¹⁰ e os α4 da planilha do livro (pH 6: 2,25 × 10⁻⁵; pH 7: 4,80 × 10⁻⁴; pH 8: 5,39 × 10⁻³; pH 9: 5,21 × 10⁻²), qual é o pH mínimo, com interpolação do logaritmo de α4 entre pontos vizinhos?",
+  "min": 4,
+  "max": 12,
+  "passo": 0.1,
+  "unidade": "pH",
+  "resposta": 7.6,
+  "tolerancia": 0.2,
+  "dicas": [
+    "Isole α4 na desigualdade: α4 ≥ 10⁸ ÷ K.",
+    "α4 ≥ 10⁸ ÷ (5,0 × 10¹⁰) = 2,0 × 10⁻³.",
+    "Compare 2,0 × 10⁻³ com 4,80 × 10⁻⁴ (pH 7) e 5,39 × 10⁻³ (pH 8) e interpole o log de α4."
+  ],
+  "resolucao": "α4 precisa ser ≥ 10⁸ ÷ 5,0 × 10¹⁰ = 2,0 × 10⁻³. Em pH 7, α4 = 4,80 × 10⁻⁴ (pouco) e em pH 8, 5,39 × 10⁻³ (basta). Interpolando o log: (log 2,0×10⁻³ − log 4,80×10⁻⁴) ÷ (log 5,39×10⁻³ − log 4,80×10⁻⁴) = 0,59, logo pH ≈ 7,6 (o modelo do módulo dá 7,58). Com o limiar 10⁶ do contrato o resultado seria cerca de 6; o livro, porém, diz que o Ca²⁺ 0,0100 M pede pH perto de 8 ou mais (Fig. 17.7, p. 478), o que combina com 10⁸.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol), Cap. 17, Tab. 17.3 (p. 470), Eq. 17.25 (p. 471), Fig. 17.4 (p. 472) e Fig. 17.7 (p. 478)",
+    "dados": "K(CaY²⁻) da Tab. 17.3 e α4 da Fig. 17.4; o critério K' ≥ 10⁸ é nosso (o limiar da Fig. 17.9 é [PENDENTE_FONTE]); resposta conferida com phMinimoSatisfatorio, em src/lib/analitica-volumetria-complexacao.ts."
+  },
+  "modulo": "volumetria-complexacao",
+  "revisao": "ia"
+}
