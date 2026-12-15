@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Num espectrômetro FTIR, o deslocamento máximo do espelho móvel é dobrado. O que acontece com o interferograma e com a resolução espectral?",
+  "alternativas": [
+    {
+      "texto": "A resolução piora, porque um percurso maior mistura mais frequências.",
+      "correta": false,
+      "porque": "É o contrário: Δν̃ = 1/δ, então mais percurso dá linhas mais finas."
+    },
+    {
+      "texto": "O interferograma fica com o dobro do percurso e o espectro ganha o dobro da resolução: Δν̃ cai à metade e os picos ficam mais estreitos.",
+      "correta": true,
+      "porque": "Δν̃ = 1/δ (Eq. 7-33, p. 180): dobrar δ divide Δν̃ por 2."
+    },
+    {
+      "texto": "O interferograma fica igual e só o espectro muda, pois a resolução depende apenas do detector.",
+      "correta": false,
+      "porque": "A resolução vem do comprimento do interferograma registrado, não do detector."
+    },
+    {
+      "texto": "A resolução dobra, mas só se a fonte for um laser; com fonte policromática não muda.",
+      "correta": false,
+      "porque": "A relação Δν̃ = 1/δ vale para qualquer fonte."
+    }
+  ],
+  "dicas": [
+    "Use Δν̃ = 1/δ.",
+    "O que acontece com 1/δ quando δ dobra?",
+    "Linha mais estreita significa resolução melhor ou pior?"
+  ],
+  "resolucao": "Com Δν̃ = 1/δ (Eq. 7-33), dobrar δ divide Δν̃ por 2: o interferograma é o dobro mais longo e as linhas ficam com a metade da largura. Por exemplo, 0,1 cm⁻¹ exigiria δ = 10 cm, espelho de 5 cm (Ex. 7-4, p. 180).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 7, Seção 7I-3, Eq. 7-33 e Ex. 7-4, p. 177–180",
+    "dados": "as alternativas erradas são nossas."
+  },
+  "modulo": "infravermelho-e-raman",
+  "revisao": "ia"
+}

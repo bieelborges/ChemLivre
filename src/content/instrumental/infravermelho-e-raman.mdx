@@ -1,0 +1,168 @@
+---
+numero: 7
+titulo: "Infravermelho (FTIR) e Raman"
+area: elementos
+resumo: "Como o espelho que se move num interferômetro vira um espectro pela transformada de Fourier, o que o FTIR ganha sobre os dispersivos, a lei de Hooke que põe cada ligação num número de onda, a amostragem com KBr e ATR, o espalhamento Raman e por que dipolo e polarizabilidade fazem as duas técnicas se completarem."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 7 da trilha Instrumental (M16 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas por busca no texto):
+  Michelson, retardamento, Eq. 7-24 e 7-33, Ex. 7-4 = p. 176–180; Fellgett = p. 174–175; Hooke Eq. 16-14 e Ex. 16-1 = p. 346–347; FTIR (Fig. 16-6 e 16-8), laser He–Ne,
+  transporte de energia = p. 353–356; pastilha de KBr = p. 366; ATR (Seção 17B-3, Fig. 17-11) = p. 376–378; Raman (Rayleigh, Stokes, Fig. 18-1) = p. 386; Fig. 18-2 = p. 387;
+  polarizabilidade, CO₂ = p. 387–388; lasers (Tab. 18-1) e fluorescência com NIR (Fig. 18-5) = p. 390–391; água = p. 392. [CRC-84] CRC Handbook of Chemistry and Physics, 84ª ed.,
+  Seção 9, p. 9-75 e 9-76 (constantes de força e frequências fundamentais). Números: src/data/instrumental-iv-raman.json. Modelo: src/lib/instrumental-iv-raman.ts.
+  DIVERGÊNCIAS E PENDÊNCIAS: (1) Jacquinot e Connes não aparecem no Inst5: as ideias (p. 354–356) sim; os nomes ficam na aula. (2) CO₂ simétrico = 1333 cm⁻¹ (CRC-84); o 1388 da
+  ressonância de Fermi não está nos livros: [PENDENTE_FONTE]. (3) A fórmula da profundidade de penetração do ATR e os índices de refração dos cristais não estão nos livros do acervo:
+  dedução da óptica geral e valores típicos, [PENDENTE_FONTE]. (4) k do CRC é harmônico: a O–H calculada (≈ 3890) fica acima dos fundamentais da água (3657 e 3756). (5) Números de onda
+  característicos de grupos funcionais (tabela de correlação) ficam para a Orgânica: [PENDENTE_FONTE] aqui. (6) São NOSSOS: percursos, linhas, bandas e a emissão do Globar do painel
+  âncora; σ do FTIR; índices dos cristais; alturas das linhas Raman; o fator de Boltzmann; o modelo geométrico de dipolo e polarizabilidade; a classificação "forte" da fluorescência no visível.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import MichelsonFFTVivo from '../../components/instrumental-iv-raman/MichelsonFFTVivo.svelte';
+import VantagensDoFTIR from '../../components/instrumental-iv-raman/VantagensDoFTIR.svelte';
+import MolaDeHookeIsotopica from '../../components/instrumental-iv-raman/MolaDeHookeIsotopica.svelte';
+import AtrOndaEvanescente from '../../components/instrumental-iv-raman/AtrOndaEvanescente.svelte';
+import EspalhamentoRamanELaser from '../../components/instrumental-iv-raman/EspalhamentoRamanELaser.svelte';
+import DueloIVvsRaman from '../../components/instrumental-iv-raman/DueloIVvsRaman.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="michelson-fft-do-interferograma-ao-espectro" titulo="Mexa o espelho: o interferograma vira espectro pela transformada de Fourier" ancora>
+  <MichelsonFFTVivo
+    client:visible
+    descricao="Painel com o esquema de um interferômetro de Michelson, o interferograma e o espectro calculado. No esquema, a fonte envia luz ao divisor de feixe, que a reparte entre um espelho fixo, em cima, e um espelho móvel, à direita, cuja posição muda; os feixes voltam, interferem e chegam ao detector, embaixo, depois de passar por uma amostra quando a fonte é a policromática. Ao lado, o interferograma: uma faixa com o percurso inteiro, desenhada até a posição do espelho, e um zoom nas amostras em torno dessa posição. Embaixo, o espectro obtido pela transformada de Fourier até a posição atual, de 4000 a 400 centímetros recíprocos, da esquerda para a direita, com as linhas ou a transmitância verdadeiras tracejadas. Três botões escolhem a fonte: uma linha monocromática, que dá um cosseno puro; duas linhas, que dão batimento; ou fonte policromática com amostra, que dá o pico central em atraso zero. Dois passos escolhem o percurso máximo do espelho, de 0,005 a 0,08 centímetro, e a posição do espelho, de 1 a 20; um botão percorre o espelho sozinho. O texto dá o atraso, a resolução e se as duas linhas aparecem separadas."
+  />
+  <Legenda>
+    Mova o espelho: cada posição soma mais um pedaço do <Termo id="interferometro-de-michelson">interferograma</Termo>, e a transformada de Fourier o converte em espectro. Dobre o percurso: a resolução 1/δ dobra e os picos afinam.
+  </Legenda>
+  <EntendaMelhor titulo="Do espelho móvel ao espectro, e a resolução 1/δ">
+    **O que o espelho faz.** O divisor de feixe reparte a radiação entre um espelho fixo (F) e um móvel (M); ao voltar, os dois feixes interferem. A diferença de percurso, o atraso óptico, é δ = 2(M − F) *(Inst5, Cap. 7, Seção 7I-3, p. 177–178; Fig. 7-42)*. Com o espelho a velocidade v, cada número de onda é modulado numa frequência f = 2·v·ν̃, que cai na faixa de áudio e pode ser tratada eletronicamente *(Eq. 7-24, p. 178)*.
+
+    **O interferograma.** Com uma só linha, o sinal contra δ é um cosseno puro, P(δ) = B·cos(2π·ν̃·δ). Com duas linhas aparece um batimento: as ondas ora se somam, ora se anulam. Com uma fonte contínua, todas as ondas estão em fase em δ = 0 e somam-se num pico central (*centerburst*), que morre depressa quando δ cresce. O que se registra é a soma de todos esses cossenos, um para cada número de onda da fonte.
+
+    **A transformada.** A transformada de Fourier faz o caminho de volta: do interferograma, que está no domínio do atraso, ao espectro, que está no domínio do número de onda *(Fig. 7-40, p. 175; Fig. 16-6 e 16-8, p. 355)*. No painel, a transformada rápida (FFT) é nossa e roda a cada posição: por isso, no começo do percurso, os picos são largos, e eles afinam conforme o espelho avança.
+
+    **Resolução.** A linha mais fina que o instrumento distingue é Δν̃ = 1/δ, com δ o atraso máximo *(Eq. 7-33, p. 180)*. O Exemplo 7-4 mostra que 0,1 cm⁻¹ exige δ = 10 cm, isto é, um espelho que anda 5 cm. Dobrar o percurso divide Δν̃ por 2.
+
+    **No painel.** Os percursos (0,005 a 0,08 cm), as linhas (1700 e 1740 cm⁻¹), a emissão do Globar e as três bandas da amostra são exemplo nosso, em escala reduzida para caber na tela; as bandas não são de nenhum composto real. A razão entre o espectro da amostra e o do fundo dá a transmitância. O eixo vai de 4000 a 400 cm⁻¹, como nas Fig. 16-1 (p. 344) e 17-4 (p. 367). Um equipamento 3D do FTIR com o interferômetro completo está planejado para a seção de equipamentos, ainda não construído.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fellgett-jacquinot-e-connes" titulo="Por que quase todo espectrômetro de IV é de transformada de Fourier">
+  <VantagensDoFTIR
+    client:visible
+    descricao="Painel com três abas, escolhidas por três botões: Fellgett, Jacquinot e Connes. Na aba de Fellgett, dois espectros do mesmo sinal, com três picos: o do espectrômetro dispersivo, com ruído grande, e o do FTIR, com ruído pequeno; um passo escolhe o número de elementos de resolução, de 100 a 4000, e o texto dá o tempo por elemento e o ganho de sinal sobre ruído, raiz do número de elementos. Na aba de Jacquinot, barras em escala logarítmica da energia que chega ao detector: o dispersivo vale 1 e o FTIR de 10 a 100. Na aba de Connes, o cosseno do laser de hélio e neônio e o interferograma de infravermelho lido nos pontos em que o cosseno do laser cruza o zero."
+  />
+  <Legenda>
+    Três abas, três vantagens: medir todos os elementos <Termo id="vantagens-de-fellgett-e-jacquinot">de uma vez</Termo>, deixar passar mais luz sem fendas e usar um laser como régua. Mude o número de elementos: o ruído do dispersivo cresce com √M.
+  </Legenda>
+  <EntendaMelhor titulo="Fellgett, Jacquinot e Connes">
+    **Fellgett (multiplex).** Num instrumento por varredura, cada elemento de resolução é medido por vez. No exemplo do livro, 1500 elementos de 0,5 s cada levam 750 s; com transformada de Fourier todos são medidos ao mesmo tempo, e em 750 s é possível registrar e promediar 1500 espectros, o que melhora a relação sinal/ruído por √1500 ≈ 39 *(Inst5, p. 174–175; Eq. 7-20)*. O livro avisa que o ganho teórico raramente é atingido por inteiro, mas que a vantagem é grande a ponto de quase todos os espectrômetros de IV serem de transformada de Fourier. No painel, o ruído do FTIR (σ = 0,02) é exemplo nosso e o do dispersivo vale σ·√M.
+
+    **Jacquinot (sem fendas).** A óptica do interferômetro permite um transporte de energia de uma a duas ordens de grandeza maior que a dos dispersivos, limitados pelas fendas estreitas; o ganho pode ser reduzido em parte pelo detector rápido, menos sensível, que a medida exige. O interferômetro também não tem o problema da luz espúria *(p. 356)*. O epônimo Jacquinot não aparece no livro; mantemos o nome só porque é o usual.
+
+    **Connes (laser como régua).** Um segundo interferômetro, com um laser de He–Ne, produz um cosseno; cada cruzamento por zero marca uma amostragem regular do interferograma de infravermelho, e o mesmo sinal controla a velocidade do espelho *(p. 354–355; Fig. 16-6 e 16-8)*. No painel, o intervalo λ/2 = 316,4 nm entre dois cruzamentos é dedução nossa a partir do cosseno. O epônimo Connes também não aparece no livro.
+
+    **Fontes e detectores.** Os instrumentos usam Globar ou Nernst como fontes e transdutores rápidos, piroelétricos (DTGS) ou de MCT *(p. 349–352)*; o detalhe de cada um fica fora desta aula.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="lei-de-hooke-molecular-e-isotopos" titulo="A ligação como mola: força, massa e a posição da banda">
+  <MolaDeHookeIsotopica
+    client:visible
+    descricao="Painel com a fórmula do número de onda de Hooke, nu til igual a um sobre dois pi c, vezes a raiz de k sobre mu, cujos símbolos são tocáveis e mostram valor e explicação; um desenho de dois átomos ligados por uma mola que vibra, com a espessura da mola proporcional a k e o tamanho dos átomos proporcional à massa; e uma escala de 4000 a 400 centímetros recíprocos com uma marca na banda calculada e traços cinzas nas outras ligações. Um passo escolhe a ligação entre C–C, C=C, C≡C, C–O, C=O, C–H e O–H. Dois botões trocam o hidrogênio leve por deutério nas ligações com hidrogênio, e um botão liga ou desliga a vibração. O texto dá o número de onda, k, a massa reduzida e a razão isotópica."
+  />
+  <Legenda>
+    Ligação mais rígida (k maior) sobe a banda; massa maior desce. Troque C–C por C=C e C≡C, ou H por D: o deslocamento sai direto da fórmula, e C–H/C–D dá ≈ 1,36.
+  </Legenda>
+  <EntendaMelhor titulo="Lei de Hooke molecular e o efeito isotópico">
+    **A fórmula.** Tratando a ligação como uma mola com duas massas, a absorção da radiação infravermelha acontece no número de onda ν̃ = (1/2πc)·√(k/μ), com k a constante de força em N/m, c a velocidade da luz em cm/s e μ a massa reduzida, μ = m₁·m₂/(m₁ + m₂) *(Inst5, Eq. 16-14, p. 346; Eq. 16-8, p. 345–346)*. A absorção exige que a vibração mude o dipolo; a regra de seleção do oscilador harmônico é Δv = ±1, e a anarmonicidade permite harmônicos fracos *(p. 347–348)*.
+
+    **Força da ligação.** Para ligações simples, k fica entre 3 e 8 × 10² N/m (média 5 × 10²); as duplas e triplas têm cerca de 1 × 10³ e 1,5 × 10³ N/m *(p. 347)*. Exemplo 16-1: C=O com k = 1 × 10³ N/m e μ ≈ 1,1 × 10⁻²⁶ kg dá ≈ 1,6 × 10³ cm⁻¹, dentro da faixa experimental de 1600 a 1800 cm⁻¹ *(p. 347)*. Com as massas exatas o painel dá 1573 cm⁻¹.
+
+    **Massa reduzida e isótopos.** Com hidrogênio, μ é pequena e a banda é alta (C–H perto de 3000 cm⁻¹); trocar H por D quase dobra μ e, com o mesmo k, divide a banda por √(μ_CD/μ_CH) ≈ 1,36. Não há k tabelado para a C–D isolada: usamos o k da C–H. No CRC-84 (p. 9-76), o HCN absorve em 3311 cm⁻¹ e o DCN em 2630 cm⁻¹, razão 1,26: a molécula é triatômica e o modo é acoplado, então a razão não é a da diatômica ideal (interpretação nossa).
+
+    **Constantes usadas.** C–H (4,83 N/cm no C₂H₆), O–H (8,45 N/cm na H₂O) e C–O (5,42 N/cm no CH₃OH) vêm do CRC-84, p. 9-75 (1 N/cm = 100 N/m); C–C, C=C, C≡C e C=O, do Inst5. Os k do CRC são harmônicos: por isso a O–H calculada (≈ 3890 cm⁻¹) fica acima dos fundamentais da água (3657 e 3756 cm⁻¹). Os números de onda característicos de grupos funcionais pertencem à Orgânica (elucidação estrutural): *[PENDENTE_FONTE]* aqui.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="kbr-e-onda-evanescente-do-atr" titulo="Amostrar sem água: pastilha de KBr e a onda do cristal ATR">
+  <AtrOndaEvanescente
+    client:visible
+    descricao="Figura em corte: um cristal de alto índice de refração sobre a amostra. O feixe entra no cristal, quica na face de baixo várias vezes e, em cada reflexão, um campo evanescente penetra na amostra e decai com a profundidade, desenhado como uma forma simétrica sob cada ponto de reflexão, com uma régua de um micrômetro. Três passos escolhem o cristal, entre ZnSe, KRS-5 e germânio, o ângulo de incidência, 30, 45 ou 60 graus, e o número de onda, 3000, 1700 ou 1000 por centímetro. O texto dá a profundidade de penetração em micrômetros, o número de reflexões e o ângulo crítico; se o ângulo for menor que o crítico, o feixe atravessa a amostra e não há ATR."
+  />
+  <Legenda>
+    Sólidos, líquidos e soluções aquosas entram no <Termo id="reflexao-total-atenuada-atr">ATR</Termo> sem diluição: só alguns micrômetros da amostra são vistos. Mude ângulo, cristal e número de onda: abaixo do ângulo crítico, nada de reflexão total.
+  </Legenda>
+  <EntendaMelhor titulo="KBr, Nujol e reflexão total atenuada">
+    **Janelas e pastilhas.** Vidro e muitos solventes bloqueiam trechos do infravermelho médio, por isso se usam janelas de sais e se dispersa o sólido em Nujol ou em KBr. A pastilha típica leva cerca de 1 mg de amostra para 100 mg de KBr, prensados a 10 000–15 000 psi, e o KBr é transparente até perto de 400 cm⁻¹ *(Inst5, Seção 17A-1, p. 363–366)*.
+
+    **ATR.** Quando a radiação passa de um meio mais denso para um menos denso, a reflexão é total além do ângulo crítico, mas o feixe se comporta como se penetrasse um pouco no meio menos denso: é a onda evanescente. Se a amostra absorve nesses números de onda, o feixe é atenuado *(Seção 17B-3, p. 376–377)*. Os cristais são de alto índice (mistura de TlBr e TlI, germânio, seleneto de zinco), o ângulo pode ser de 30°, 45° ou 60°, e várias reflexões somam a atenuação *(p. 377–378; Fig. 17-11)*. A profundidade depende de λ, dos dois índices e do ângulo, e é de poucos micrômetros; por isso a absorbância independe da espessura da amostra e soluções aquosas podem ser usadas, se o cristal não se dissolver em água.
+
+    **No painel.** O livro só descreve esses fatores, sem equação. A fórmula do painel, dp = λ/(2π·√(n₁²·sen²θ − n₂²)), é da óptica geral (dedução nossa), e os índices dos cristais (ZnSe 2,4; KRS-5 2,37; Ge 4,0) e da amostra (1,5) são valores típicos e exemplos nossos: *[PENDENTE_FONTE]*. Com λ maior (número de onda menor) a penetração cresce, e perto do ângulo crítico ela dispara.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="rayleigh-stokes-e-anti-stokes" titulo="Raman: a luz do laser troca energia com a vibração">
+  <EspalhamentoRamanELaser
+    client:visible
+    descricao="Duas figuras. À esquerda, os níveis de energia: v igual a zero e v igual a um embaixo, e um estado virtual no alto. Três pares de setas: Rayleigh sobe de v zero ao virtual e volta a v zero, com seta grossa; Stokes volta a v um, com seta média; anti-Stokes parte de v um e volta a v zero, com seta fina. À direita, o espectro Raman esquemático do tetracloreto de carbono em função do deslocamento, de mais 650 a menos 650 centímetros recíprocos: o pico central de Rayleigh, muito alto e fora de escala, as linhas Stokes à esquerda em 459, 314 e 218, e as anti-Stokes à direita, espelhadas e mais baixas. Um passo escolhe o laser, de 488 a 1064 nanômetros; um botão liga uma amostra fluorescente, cujo fundo largo cobre o lado Stokes com lasers visíveis, diminui com os de diodo e some com o de 1064. O texto dá os comprimentos de onda das linhas, o fator de intensidade e o tipo de fluorescência."
+  />
+  <Legenda>
+    Escolha o laser e ligue a amostra fluorescente: o fundo cobre o lado <Termo id="espalhamento-stokes-e-anti-stokes">Stokes</Termo> com laser visível e some com 1064 nm. O deslocamento das linhas é o mesmo; só mudam a posição absoluta e a intensidade (∝ ν⁴).
+  </Legenda>
+  <EntendaMelhor titulo="Rayleigh, Stokes, anti-Stokes e a fluorescência">
+    **Os três espalhamentos.** Iluminando CCl₄ com um laser de argônio em 488,0 nm (20 492 cm⁻¹), a luz espalhada traz três tipos: Rayleigh, no comprimento de onda exato da fonte e muito mais intenso; e as linhas Raman, com número de onda deslocado de ±218, ±314 e ±459 cm⁻¹ (além de ±762 e ±790) *(Inst5, Seção 18A-1, p. 386; Fig. 18-1)*. As Stokes saem em λ maior e as anti-Stokes em λ menor; as anti-Stokes são bem menos intensas e por isso normalmente só se usa o lado Stokes *(p. 386)*.
+
+    **Por que a Stokes é mais forte.** Na Fig. 18-2, uma molécula em v = 0 absorve um fóton e vai a um estado virtual; ao voltar a v = 1, deixa uma energia vibracional ΔE e sai um fóton com ΔE a menos (Stokes); a anti-Stokes parte de v = 1, que está pouco povoado. A razão anti-Stokes/Stokes cresce com a temperatura *(p. 387)*. No painel, o fator de Boltzmann exp(−hcν̃/kT) a 25 °C (≈ 0,11 para 459 cm⁻¹) é dedução nossa; as alturas das linhas são ilustrativas.
+
+    **O laser.** A intensidade Raman cresce com a quarta potência da frequência da fonte: o argônio em 488 nm dá linhas cerca de três vezes mais intensas que o He/Ne em 632,8 nm *(p. 390)*. Mas o deslocamento Raman não depende do laser *(p. 387)*. A Tab. 18-1 lista argônio (488,0 e 514,5), criptônio (530,9 e 647,1), He/Ne (632,8), diodo (782 e 830) e Nd:YAG (1064) *(p. 390)*.
+
+    **Fluorescência.** A fluorescência pode atrapalhar muito as linhas Stokes, mas não as anti-Stokes *(p. 386)*. Lasers no infravermelho próximo não têm energia para popular estados eletrônicos fluorescentes na maior parte das moléculas: o Nd:YAG em 1064 nm elimina o fundo (Fig. 18-5, antraceno, p. 391) e os de diodo, em 782 e 830 nm, reduzem bastante *(p. 390–391)*. A classificação "forte" para os lasers visíveis é nossa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="dipolo-contra-polarizabilidade" titulo="Dipolo contra polarizabilidade: por que IV e Raman se completam">
+  <DueloIVvsRaman
+    client:visible
+    descricao="Painel com dois botões, CO₂ e H₂O, e um passo que escolhe o modo vibracional: estiramento simétrico, deformação angular ou estiramento antissimétrico. Três quadros mostram três instantes da vibração, uma ponta, o equilíbrio e a outra ponta: os átomos, uma seta com o dipolo total e uma elipse tracejada com a polarizabilidade. Dois quadros embaixo dizem se o modo é ativo no infravermelho, quando o dipolo varia, e no Raman, quando a polarizabilidade varia. No CO₂, que tem centro de inversão, o simétrico só muda a elipse (só Raman); o antissimétrico e a deformação só mudam a seta (só infravermelho). Na H₂O todos os modos mudam as duas. Um botão percorre os três instantes."
+  />
+  <Legenda>
+    No CO₂, escolha cada modo: o simétrico muda a elipse (Raman), o antissimétrico muda a seta (IV): <Termo id="exclusao-mutua-iv-raman">exclusão mútua</Termo>. Na H₂O, sem centro de inversão, os dois métodos enxergam tudo.
+  </Legenda>
+  <EntendaMelhor titulo="Δμ ≠ 0 no IV, Δα ≠ 0 no Raman">
+    **As duas regras.** A absorção no infravermelho exige que a vibração varie o momento de dipolo da molécula *(Inst5, p. 343 e 348)*. O espalhamento Raman exige que varie a <Termo id="polarizabilidade-raman">polarizabilidade</Termo> da ligação com a distância, ∂α/∂r ≠ 0 *(Seção 18A-3, p. 387)*. O primeiro é um efeito de dipolo, o segundo de deformação da nuvem de elétrons, e por isso as intensidades e até as atividades podem diferir.
+
+    **CO₂.** No modo simétrico (1333 cm⁻¹) os dois O se afastam do C juntos: o dipolo permanece nulo (inativo no IV), mas a polarizabilidade varia em fase com a vibração (ativo no Raman). No antissimétrico (2349 cm⁻¹) o dipolo varia, e a polarizabilidade de uma ligação sobe enquanto a da outra desce, sem variação líquida: ativo só no IV *(p. 348 e 388)*. A deformação (667 cm⁻¹) é só IV pela regra de exclusão do centro de inversão; essa conclusão é dedução e não vem do livro. Frequências: CRC-84, p. 9-75. O 1388 cm⁻¹, parceiro da ressonância de Fermi, não está nos livros do acervo: *[PENDENTE_FONTE]*.
+
+    **H₂O.** Sem centro de inversão, os três modos (3657, 1595 e 3756 cm⁻¹; CRC-84, p. 9-75) são ativos nos dois métodos; a atividade é dedução de simetria. Mas a água é um espalhador Raman fraco e um forte absorvedor no infravermelho: soluções aquosas podem ser estudadas por Raman, não por IV, vantagem importante para sistemas biológicos e inorgânicos *(p. 392)*.
+
+    **O modelo da figura.** O desenho vem do modelo do projeto: o dipolo total é a soma dos dipolos de ligação e a polarizabilidade é a soma de tensores de ligação (elipse). As amplitudes e razões são exagero didático (exemplo nosso). Moléculas homonucleares, como N₂, não têm dipolo, mas a polarizabilidade varia com o estiramento: só Raman *(p. 388)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Inorgânica:** a simetria da molécula (grupo pontual, centro de inversão) decide quais modos são ativos; é a mesma simetria do módulo de simetria e grupos pontuais.
+- **Ponte com a Orgânica:** a tabela de números de onda característicos, com a qual se identificam grupos funcionais, entra na futura trilha de elucidação estrutural.
+- **Anterior:** luminescência molecular (módulo 6), onde a fluorescência aparece como emissão; aqui ela é um estorvo para o Raman.
+- **Equipamento:** um FTIR em 3D, com o interferômetro e o laser, está planejado para a seção de equipamentos; ainda não foi construído.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="infravermelho-e-raman-01" numero={1} />
+<Questao id="infravermelho-e-raman-02" numero={2} />
+<Questao id="infravermelho-e-raman-03" numero={3} />
+<Questao id="infravermelho-e-raman-04" numero={4} />
+<Questao id="infravermelho-e-raman-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 7 (Seção 7I, p. 174–180), Cap. 16 (p. 342–362), Cap. 17 (p. 363–384) e Cap. 18 (p. 385–398).
+- *CRC Handbook of Chemistry and Physics*, 84ª ed. (CRC Press, 2003), Seção 9, p. 9-75 e 9-76.

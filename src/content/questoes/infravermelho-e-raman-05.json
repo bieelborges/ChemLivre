@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um espectro Raman com laser de 532 nm está arruinado por um fundo largo de fluorescência. Por que trocar para 785 nm ou 1064 nm costuma resolver?",
+  "alternativas": [
+    {
+      "texto": "Porque o laser infravermelho aumenta a intensidade Raman, que cresce com λ.",
+      "correta": false,
+      "porque": "A intensidade Raman cresce com ν⁴, isto é, cai com λ; o ganho vem de outro lado."
+    },
+    {
+      "texto": "Porque fótons de menor energia não excitam, na maioria das moléculas, os estados eletrônicos que fluorescem; o espalhamento Raman continua.",
+      "correta": true,
+      "porque": "O livro diz que o NIR não é energético para popular estados eletrônicos fluorescentes (p. 390)."
+    },
+    {
+      "texto": "Porque o deslocamento Raman muda com o laser e as linhas saem do fundo.",
+      "correta": false,
+      "porque": "O deslocamento Raman independe do comprimento de onda da excitação (p. 387)."
+    },
+    {
+      "texto": "Porque a fluorescência só aparece no lado anti-Stokes.",
+      "correta": false,
+      "porque": "É o contrário: a fluorescência atrapalha o lado Stokes, não o anti-Stokes (p. 386)."
+    }
+  ],
+  "dicas": [
+    "Fluorescência pede excitar um estado eletrônico.",
+    "Compare a energia do fóton de 532 nm com a de 1064 nm.",
+    "O deslocamento Raman depende do laser?"
+  ],
+  "resolucao": "Menor energia do fóton significa menos excitação eletrônica e menos fluorescência: o Nd:YAG em 1064 nm elimina o fundo (Fig. 18-5, p. 391) e os diodos de 782 e 830 nm o reduzem muito, enquanto o Raman, um espalhamento, aparece com qualquer laser (p. 390). O preço é a intensidade ∝ ν⁴, menor no NIR.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 18, p. 386–387 e 390–391, Fig. 18-5 e Tab. 18-1",
+    "dados": "o 532 nm do enunciado não está na Tab. 18-1 (que lista 530,9 nm do íon criptônio); é um laser comum de bancada, usado só como cenário nosso."
+  },
+  "modulo": "infravermelho-e-raman",
+  "revisao": "ia"
+}

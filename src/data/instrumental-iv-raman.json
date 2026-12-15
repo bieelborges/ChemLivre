@@ -1,0 +1,119 @@
+{
+  "_leia": "Dados do módulo M16 da trilha Instrumental (Espectrometria vibracional: infravermelho com transformada de Fourier e Raman). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas por busca no texto); [CRC-84] CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), Seção 9, p. 9-75 e 9-76. 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). [PENDENTE_FONTE] marca valor sem fonte conferida. Todos os registros: revisao = ia.",
+  "revisao": "ia",
+  "constantes": {
+    "u_kg": 1.66053907e-27,
+    "c_cm_s": 2.99792458e10,
+    "fonte": "Constantes fundamentais (CODATA); o Inst5 usa valores arredondados (Ex. 16-1, p. 347)."
+  },
+  "massas_u": {
+    "fonte": "Massas atômicas padrão (IUPAC), arredondadas em 3 casas; o Inst5 (Ex. 16-1, p. 347) usa 12 e 16 de modo aproximado.",
+    "C": 12.011,
+    "H": 1.008,
+    "D": 2.014,
+    "O": 15.999
+  },
+  "ligacoes_lei_hooke": {
+    "fonte": "Eq. 16-14, Inst5 p. 346 (ν̃ = (1/2πc)·√(k/μ)); k médios do Inst5 p. 347 (simples 5×10² N/m, dupla 1×10³, tripla 1,5×10³); constantes em N/cm do CRC-84 p. 9-75 (1 N/cm = 100 N/m); Ex. 16-1, p. 347 (C=O, ≈ 1,6×10³ cm⁻¹; faixa experimental 1600 a 1800 cm⁻¹). Não há k tabelado para C–D isolado: usa-se o mesmo k da C–H (mesma ligação eletrônica), só muda a massa.",
+    "faixa_carbonila_cm1": [1600, 1800],
+    "itens": [
+      { "id": "c-c", "rotulo": "C–C", "a": "C", "b": "C", "ordem": 1, "k_N_m": 500, "fonte": "Inst5, p. 347 (valor médio para ligação simples, 3 a 8 × 10² N/m); CRC-84, p. 9-75: 4,50 N/cm no C₂H₆", "revisao": "ia" },
+      { "id": "c=c", "rotulo": "C=C", "a": "C", "b": "C", "ordem": 2, "k_N_m": 1000, "fonte": "Inst5, p. 347 (ligação dupla, cerca de 1 × 10³ N/m)", "revisao": "ia" },
+      { "id": "c≡c", "rotulo": "C≡C", "a": "C", "b": "C", "ordem": 3, "k_N_m": 1500, "fonte": "Inst5, p. 347 (ligação tripla, cerca de 1,5 × 10³ N/m)", "revisao": "ia" },
+      { "id": "c-o", "rotulo": "C–O", "a": "C", "b": "O", "ordem": 1, "k_N_m": 542, "fonte": "CRC-84, p. 9-75: 5,42 N/cm no CH₃OH (derivado da frequência fundamental, sem correção de anarmonicidade)", "revisao": "ia" },
+      { "id": "c=o", "rotulo": "C=O", "a": "C", "b": "O", "ordem": 2, "k_N_m": 1000, "fonte": "Inst5, Ex. 16-1, p. 347 (k = 1 × 10³ N/m para a carbonila)", "revisao": "ia" },
+      { "id": "c-h", "rotulo": "C–H", "a": "C", "b": "H", "ordem": 1, "k_N_m": 483, "fonte": "CRC-84, p. 9-75: 4,83 N/cm no C₂H₆ (derivado da frequência fundamental)", "tem_h": true, "revisao": "ia" },
+      { "id": "o-h", "rotulo": "O–H", "a": "O", "b": "H", "ordem": 1, "k_N_m": 845, "fonte": "CRC-84, p. 9-75: 8,45 N/cm na H₂O", "tem_h": true, "revisao": "ia" }
+    ]
+  },
+  "hcn_dcn": {
+    "fonte": "CRC-84, p. 9-76 (frequências fundamentais): C–H de HCN em 3311 cm⁻¹ e de DCN em 2630 cm⁻¹; razão 3311/2630 ≈ 1,26, menor que o 1,36 da diatômica C–H/C–D ideal (a molécula é triatômica e o modo é acoplado; interpretação nossa).",
+    "nu_hcn_cm1": 3311,
+    "nu_dcn_cm1": 2630,
+    "revisao": "ia"
+  },
+  "complementaridade_iv_raman": {
+    "fonte": "Inst5, p. 348 (modos acoplados do CO₂, Seção 16A-5) e p. 388 (atividade Raman do CO₂, Seção 18A-3); frequências do CRC-84, p. 9-75. A ressonância de Fermi (1388 cm⁻¹) não está nos livros do acervo: [PENDENTE_FONTE]. Atividade da deformação do CO₂ e dos três modos da H₂O: dedução da simetria (CO₂ tem centro de inversão: regra de exclusão mútua; a H₂O não tem), conferida pelo modelo do projeto (instrumental-iv-raman.ts).",
+    "moleculas": [
+      {
+        "id": "co2", "rotulo": "CO₂", "simetria": "D∞h", "centro_inversao": true,
+        "modos": [
+          { "id": "sim", "rotulo": "Estiramento simétrico", "nu_cm1": 1333, "ativo_iv": false, "ativo_raman": true, "fonte": "CRC-84, p. 9-75; atividade: Inst5, p. 388", "revisao": "ia" },
+          { "id": "def", "rotulo": "Deformação angular", "nu_cm1": 667, "ativo_iv": true, "ativo_raman": false, "fonte": "CRC-84, p. 9-75; atividade: regra de exclusão (dedução)", "revisao": "ia" },
+          { "id": "assim", "rotulo": "Estiramento antissimétrico", "nu_cm1": 2349, "ativo_iv": true, "ativo_raman": false, "fonte": "CRC-84, p. 9-75; atividade: Inst5, p. 348 e 388", "revisao": "ia" }
+        ]
+      },
+      {
+        "id": "h2o", "rotulo": "H₂O", "simetria": "C2v", "centro_inversao": false,
+        "modos": [
+          { "id": "sim", "rotulo": "Estiramento simétrico", "nu_cm1": 3657, "ativo_iv": true, "ativo_raman": true, "fonte": "CRC-84, p. 9-75; atividade: dedução (sem centro de inversão)", "revisao": "ia" },
+          { "id": "def", "rotulo": "Deformação angular", "nu_cm1": 1595, "ativo_iv": true, "ativo_raman": true, "fonte": "CRC-84, p. 9-75; atividade: dedução (sem centro de inversão)", "revisao": "ia" },
+          { "id": "assim", "rotulo": "Estiramento antissimétrico", "nu_cm1": 3756, "ativo_iv": true, "ativo_raman": true, "fonte": "CRC-84, p. 9-75; atividade: dedução (sem centro de inversão)", "revisao": "ia" }
+        ]
+      }
+    ],
+    "agua_espalhador_fraco": "Inst5, p. 392: a água é espalhador Raman fraco e absorvedor forte no infravermelho; soluções aquosas podem ser estudadas por Raman, mas não por IV."
+  },
+  "modelo_geometrico": {
+    "fonte": "Modelo NOSSO, só para a figura: cada ligação contribui com um dipolo de módulo proporcional ao comprimento e um tensor de polarizabilidade com eixo ao longo da ligação. As razões abaixo são exemplo nosso, não vêm de medida.",
+    "amplitude_estiramento": 0.18,
+    "amplitude_dobra_rad": 0.5,
+    "alfa_paralelo": 1.0,
+    "alfa_perpendicular": 0.4,
+    "angulo_h2o_graus": 104.5,
+    "angulo_h2o_fonte": "valor geométrico comum da H₂O (aproximado); [PENDENTE_FONTE] no acervo desta trilha; só desenha a figura"
+  },
+  "michelson": {
+    "fonte": "Inst5, Cap. 7 Seção 7I-3, p. 177–180 (retardamento δ = 2(M − F), f = 2·v_M·ν̃ Eq. 7-24, resolução Δν̃ = 1/δ Eq. 7-33 e Ex. 7-4, p. 180: 0,1 cm⁻¹ exige δ = 10 cm); Fig. 16-6 e 16-8, p. 355. Os números do painel são exemplo NOSSO, em escala reduzida para caber na tela.",
+    "janela_cm1": [400, 4000],
+    "passo_delta_cm": 0.000125,
+    "delta_max_cm": [0.005, 0.01, 0.02, 0.04, 0.08],
+    "linha_unica_cm1": 1700,
+    "duas_linhas_cm1": [1700, 1740],
+    "globar": { "centro_cm1": 2000, "sigma_cm1": 1100, "fonte": "Globar: 1300 a 1500 K (Inst5, p. 350); forma gaussiana da emissão: exemplo nosso" },
+    "bandas_amostra": [
+      { "centro_cm1": 1100, "largura_cm1": 80, "profundidade": 0.6 },
+      { "centro_cm1": 1700, "largura_cm1": 50, "profundidade": 0.8 },
+      { "centro_cm1": 2900, "largura_cm1": 120, "profundidade": 0.5 }
+    ],
+    "bandas_fonte": "Três bandas de absorção hipotéticas, exemplo nosso (não são de nenhum composto real; os números de onda característicos de grupos funcionais ficam para a Orgânica: [PENDENTE_FONTE] de tabela conferida)."
+  },
+  "vantagens_ftir": {
+    "fonte": "Fellgett: Inst5, p. 174–175 (1500 elementos de resolução, 0,5 s cada, 750 s; S/N melhora √1500 ≈ 39; ganho teórico raramente atingido por inteiro); transporte de energia 1 a 2 ordens de grandeza maior sem fendas e interferômetro sem luz espúria: p. 356; laser He–Ne como referência de amostragem e de velocidade do espelho: p. 355 (Fig. 16-6 e 16-8). Os epônimos Jacquinot e Connes não aparecem no livro (mantidos na aula).",
+    "elementos_exemplo": [100, 300, 1000, 1500, 4000],
+    "ruido_ftir_exemplo": 0.02,
+    "ruido_fonte": "σ do FTIR = 0,02 (sinal 1): exemplo nosso; o do dispersivo = σ·√M (Fellgett)",
+    "exemplo_livro": { "elementos": 1500, "tempo_por_elemento_s": 0.5, "tempo_total_s": 750, "ganho_sn": 39 }
+  },
+  "atr": {
+    "fonte": "Inst5, Seção 17B-3, p. 376–378 (reflexão total atenuada; profundidade depende de λ, dos índices e do ângulo; penetra 'alguns micrômetros'; cristais de TlBr/TlI, Ge e ZnSe; ângulos de 30°, 45° ou 60°, Fig. 17-11, p. 378). A fórmula fechada de dp NÃO está no livro: usamos a da óptica geral (onda evanescente), declarada como dedução nossa [PENDENTE_FONTE de livro de óptica].",
+    "angulos_graus": [30, 45, 60],
+    "cristais": [
+      { "id": "znse", "rotulo": "ZnSe", "n": 2.4, "fonte": "n típico (valor aproximado): [PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "krs5", "rotulo": "KRS-5 (TlBr/TlI)", "n": 2.37, "fonte": "n típico (valor aproximado): [PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "ge", "rotulo": "Ge", "n": 4.0, "fonte": "n típico (valor aproximado): [PENDENTE_FONTE]", "revisao": "ia" }
+    ],
+    "n_amostra": 1.5,
+    "n_amostra_fonte": "índice típico de orgânico/polímero: exemplo nosso",
+    "numeros_de_onda_cm1": [3000, 1700, 1000],
+    "pastilha_kbr": "Inst5, p. 366: cerca de 1 mg de amostra para 100 mg de KBr, prensa de 10 000 a 15 000 psi; KBr transparente até cerca de 400 cm⁻¹."
+  },
+  "raman": {
+    "fonte": "Inst5, Cap. 18: Rayleigh, Stokes e anti-Stokes e Fig. 18-1 (CCl₄, 488,0 nm = 20 492 cm⁻¹; linhas em 218, 314 e 459 cm⁻¹, além de 762 e 790), p. 386; Fig. 18-2, p. 387; intensidade Raman ∝ ν⁴ da fonte (488 nm ≈ 3× o He/Ne), lasers da Tab. 18-1 e fluorescência com NIR (Nd:YAG elimina; diodo 782/830 reduz), Fig. 18-5 (antraceno), p. 390–391; água espalhador fraco, p. 392.",
+    "lasers_nm": [
+      { "nm": 488.0, "tipo": "íon argônio", "fluorescencia": "forte" },
+      { "nm": 514.5, "tipo": "íon argônio", "fluorescencia": "forte" },
+      { "nm": 530.9, "tipo": "íon criptônio", "fluorescencia": "forte" },
+      { "nm": 632.8, "tipo": "hélio/neônio", "fluorescencia": "forte" },
+      { "nm": 647.1, "tipo": "íon criptônio", "fluorescencia": "forte" },
+      { "nm": 782, "tipo": "laser de diodo", "fluorescencia": "reduzida" },
+      { "nm": 830, "tipo": "laser de diodo", "fluorescencia": "reduzida" },
+      { "nm": 1064, "tipo": "Nd:YAG", "fluorescencia": "ausente" }
+    ],
+    "fluorescencia_nota": "Categorias: 'forte' para o visível (o livro diz que os lasers de comprimento de onda menor excitam estados eletrônicos fluorescentes; p. 390) — a classificação por laser é nossa; 'reduzida' para 782 e 830 nm e 'ausente' para 1064 nm seguem o texto do livro (p. 390–391).",
+    "ccl4_deslocamentos_cm1": [218, 314, 459],
+    "ccl4_outros_cm1": [762, 790],
+    "temperatura_K": 298.15,
+    "temperatura_fonte": "temperatura ambiente: exemplo nosso (o livro diz só que anti-Stokes/Stokes cresce com a temperatura, p. 387)"
+  }
+}

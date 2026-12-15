@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Ordene as ligações do menor para o maior número de onda de estiramento, pensando na constante de força k e na massa reduzida μ.",
+  "itens": [
+    {
+      "id": "ch",
+      "texto": "C–H"
+    },
+    {
+      "id": "co",
+      "texto": "C–O"
+    },
+    {
+      "id": "cd",
+      "texto": "C–D"
+    },
+    {
+      "id": "cdo",
+      "texto": "C=O"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a",
+      "texto": "1º (menor número de onda)"
+    },
+    {
+      "id": "b",
+      "texto": "2º"
+    },
+    {
+      "id": "c",
+      "texto": "3º"
+    },
+    {
+      "id": "d",
+      "texto": "4º (maior número de onda)"
+    }
+  ],
+  "resposta": {
+    "co": "a",
+    "cdo": "b",
+    "cd": "c",
+    "ch": "d"
+  },
+  "dicas": [
+    "ν̃ cresce com √(k/μ).",
+    "Dupla ligação tem k maior que simples; hidrogênio e deutério têm μ muito menor que a do par C–O.",
+    "H leve dá μ menor que D, então a C–H fica acima da C–D."
+  ],
+  "resolucao": "Pela Eq. 16-14, ν̃ ∝ √(k/μ). C–O e C=O têm μ grande (≈ 6,9 u); k dobra de simples para dupla, então C=O > C–O. Com H ou D, μ é cerca de 1 a 2 u e a razão k/μ explode: C–D fica em torno de 2200 cm⁻¹ e C–H, cerca de 1,36 vez mais alto (p. 346–347).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Eq. 16-14 e Ex. 16-1, p. 346–347; CRC Handbook of Chemistry and Physics, 84ª ed., p. 9-75 (constantes de força)",
+    "dados": "a ordem decorre do cálculo do modelo (k do CRC e do livro); sem números de enunciado."
+  },
+  "modulo": "infravermelho-e-raman",
+  "revisao": "ia"
+}
