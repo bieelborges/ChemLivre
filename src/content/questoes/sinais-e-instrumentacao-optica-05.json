@@ -1,0 +1,55 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Na curva de ruído contra a frequência de um instrumento, associe cada região ao ruído que a domina e à estratégia para fugir dele.",
+  "lacunas": [
+    {
+      "rotulo": "Região onde domina o ruído flicker (1/f)",
+      "opcoes": [
+        "Perto de 0 Hz e até uns 100 Hz",
+        "Só em 60 Hz",
+        "Acima de 1 kHz"
+      ],
+      "correta": "Perto de 0 Hz e até uns 100 Hz"
+    },
+    {
+      "rotulo": "Pico estreito de ruído ambiental",
+      "opcoes": [
+        "Em 60 Hz, da rede elétrica",
+        "Em 0 Hz",
+        "Plano em todas as frequências"
+      ],
+      "correta": "Em 60 Hz, da rede elétrica"
+    },
+    {
+      "rotulo": "Patamar plano de ruído branco (térmico e shot)",
+      "opcoes": [
+        "Nas frequências altas, onde o flicker já caiu",
+        "Só perto de 0 Hz",
+        "Só em 60 Hz"
+      ],
+      "correta": "Nas frequências altas, onde o flicker já caiu"
+    },
+    {
+      "rotulo": "Para medir um sinal cc com menos ruído",
+      "opcoes": [
+        "Modular o feixe com um chopper a uns 400 Hz e demodular",
+        "Medir exatamente em 60 Hz",
+        "Aumentar a largura de banda do amplificador"
+      ],
+      "correta": "Modular o feixe com um chopper a uns 400 Hz e demodular"
+    }
+  ],
+  "dicas": [
+    "Flicker é inversamente proporcional à frequência.",
+    "A rede elétrica brasileira oscila em 60 Hz.",
+    "O ruído branco é independente da frequência: o que se pode é reduzir a banda."
+  ],
+  "resolucao": "O ruído flicker cresce para frequências baixas e pesa abaixo de ~100 Hz (p. 102); a rede elétrica dá uma faixa estreita perto de 60 Hz (p. 102–103, Fig. 5-3); térmico e shot são brancos (Eq. 5-3 e 5-5, p. 101–102). Converter o sinal cc a uma frequência mais alta, como 400 Hz, e demodular, evita o 1/f (Fig. 5-6, p. 105).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 5B-2, p. 101–103, e Seção 5C-1, p. 104–106, Fig. 5-3 e 5-6",
+    "dados": "as opções erradas são nossas."
+  },
+  "modulo": "sinais-e-instrumentacao-optica",
+  "revisao": "ia"
+}

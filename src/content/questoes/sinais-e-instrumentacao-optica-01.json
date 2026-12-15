@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Um espectro fraco, registrado numa única varredura, tem relação sinal-ruído S/R = 5 e se quer S/R = 20, quatro vezes maior. O ruído é aleatório e igual em todas as varreduras. Quantas varreduras devem ser somadas e promediadas?",
+  "min": 1,
+  "max": 64,
+  "passo": 1,
+  "unidade": "varreduras",
+  "resposta": 16,
+  "tolerancia": 0.5,
+  "dicas": [
+    "Na média de conjunto o sinal se acumula e o ruído aleatório cresce só com a raiz de N.",
+    "A S/R de N varreduras é (S/R)₁·√N.",
+    "Quanto vale √N quando a S/R precisa ficar 4 vezes maior?"
+  ],
+  "resolucao": "S/R cresce com √N (Eq. 5-7 a 5-10, p. 107–108). Quadruplicar a S/R pede √N = 4, logo N = 16. Para 10 vezes seriam 100 varreduras. Somar apenas 4 varreduras daria só 2 vezes.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 5C-2, p. 106–108, Eq. 5-7 a 5-10, Fig. 5-9 e 5-10",
+    "dados": "os valores de S/R do enunciado são nossos."
+  },
+  "modulo": "sinais-e-instrumentacao-optica",
+  "revisao": "ia"
+}

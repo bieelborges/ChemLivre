@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada medida ao par correto de fonte de radiação e recipiente (ou atomizador) da amostra.",
+  "itens": [
+    {
+      "id": "uv",
+      "texto": "Absorção molecular em 220 nm (UV)"
+    },
+    {
+      "id": "vis",
+      "texto": "Absorção molecular em 520 nm (visível)"
+    },
+    {
+      "id": "cu",
+      "texto": "Absorção atômica do cobre, linha em 324,8 nm"
+    },
+    {
+      "id": "ir",
+      "texto": "Absorção molecular em 1700 cm⁻¹ (IV médio)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "d2",
+      "texto": "Lâmpada de deutério + cubeta de quartzo"
+    },
+    {
+      "id": "w",
+      "texto": "Lâmpada de tungstênio + cubeta de vidro"
+    },
+    {
+      "id": "co",
+      "texto": "Lâmpada de cátodo oco de Cu + chama (atomizador), sem cubeta"
+    },
+    {
+      "id": "gl",
+      "texto": "Globar + janelas de NaCl"
+    }
+  ],
+  "resposta": {
+    "uv": "d2",
+    "vis": "w",
+    "cu": "co",
+    "ir": "gl"
+  },
+  "dicas": [
+    "O vidro absorve abaixo de 350 nm; o tungstênio quase não emite no UV.",
+    "Uma linha atômica estreita pede uma fonte de linha do próprio elemento.",
+    "1700 cm⁻¹ = 10⁷/1700 ≈ 5880 nm."
+  ],
+  "resolucao": "220 nm só é coberto pelo deutério (160–380 nm) e exige quartzo, porque o vidro absorve abaixo de 350 nm. 520 nm: tungstênio (350–2200 nm) e vidro. A linha do Cu pede a lâmpada de cátodo oco do cobre, e a amostra vai para uma chama. 1700 cm⁻¹ = 5882 nm está no Globar (1200–40 000 nm), com janelas de NaCl (Fund8 Tab. 25.1, p. 756; Inst5 p. 141–142, 159, 364).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 7B, p. 140–142, e Seção 7D, p. 159; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Tab. 25.1, p. 756",
+    "dados": "os pares e a escolha das linhas são nossos."
+  },
+  "modulo": "sinais-e-instrumentacao-optica",
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um espectrofotômetro com rede, sem filtro de ordem, registra o espectro de uma amostra que absorve fortemente só em 350 nm e mostra uma banda espúria em 700 nm. Qual é a explicação mais provável?",
+  "alternativas": [
+    {
+      "texto": "Luz de 350 nm em segunda ordem chega à fenda de saída no mesmo ângulo em que a rede seleciona 700 nm em primeira ordem.",
+      "correta": true,
+      "porque": "Pela Eq. 7-6, nλ = d(sen i + sen r): 700 nm em n = 1 e 350 nm em n = 2 caem no mesmo ângulo (p. 153). Um filtro de corte elimina a ordem superior (p. 153–154)."
+    },
+    {
+      "texto": "A amostra absorve também em 700 nm, mas só com a rede girada.",
+      "correta": false,
+      "porque": "A absorção é propriedade da amostra e não depende do ângulo da rede; o pico espúrio vem do instrumento."
+    },
+    {
+      "texto": "O ruído flicker de 60 Hz cria uma banda em 700 nm.",
+      "correta": false,
+      "porque": "O ruído ambiental de 60 Hz está no domínio do tempo, não aparece como banda fixa no eixo de comprimento de onda."
+    },
+    {
+      "texto": "A fenda de entrada está larga demais e funde as linhas de 350 e 700 nm.",
+      "correta": false,
+      "porque": "A largura da fenda alarga a banda em torno de um comprimento de onda; ela não leva 350 nm até 700 nm."
+    }
+  ],
+  "dicas": [
+    "Que relação há entre 700 nm e 350 nm?",
+    "A equação da rede admite mais de um λ para o mesmo ângulo.",
+    "O que removeria as ordens superiores?"
+  ],
+  "resolucao": "700 nm = 2 × 350 nm: a 2ª ordem de 350 nm coincide com a 1ª ordem de 700 nm. Quando a amostra absorve forte em 350 nm, a luz de 2ª ordem que chega com o ajuste em 700 nm também é absorvida, e aparece uma banda falsa onde a amostra não absorve. Um filtro de corte que bloqueie a radiação de 350 nm elimina o fantasma (Inst5, p. 153–154).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 7C-2, p. 152–154, Eq. 7-6",
+    "dados": "a amostra e as alternativas erradas são nossas."
+  },
+  "modulo": "sinais-e-instrumentacao-optica",
+  "revisao": "ia"
+}

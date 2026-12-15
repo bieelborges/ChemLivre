@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Num monocromador de rede, estreitar a fenda melhora a resolução. Por que, a partir de certo ponto, estreitá-la mais deixa de melhorar o espectro e até o piora?",
+  "alternativas": [
+    {
+      "texto": "Porque a potência que chega ao detector cai muito (aqui, como w²) enquanto o ruído do detector não muda: o sinal afunda no piso de ruído e a relação sinal-ruído se perde.",
+      "correta": true,
+      "porque": "O livro diz que o estreitamento das fendas traz queda acentuada da potência radiante (Inst5, p. 159) e que o ruído médio é constante e independe do sinal (p. 100). A lei P ∝ w² é dedução nossa."
+    },
+    {
+      "texto": "Porque a largura de banda efetiva aumenta quando a fenda diminui.",
+      "correta": false,
+      "porque": "É o contrário: Δλ_ef = w·D⁻¹ diminui junto com w (Eq. 7-17, p. 158); a resolução melhora, é o sinal que se perde."
+    },
+    {
+      "texto": "Porque a rede passa a difratar em ordem superior e a segunda ordem sobrepõe o espectro.",
+      "correta": false,
+      "porque": "A sobreposição de ordens depende do ângulo da rede e dos filtros, não da largura da fenda."
+    },
+    {
+      "texto": "Porque a fenda estreita deixa passar luz de todos os comprimentos de onda ao mesmo tempo.",
+      "correta": false,
+      "porque": "A fenda estreita seleciona uma faixa mais estreita, não mais larga."
+    }
+  ],
+  "dicas": [
+    "A fenda controla duas coisas ao mesmo tempo: a largura de banda e a quantidade de luz.",
+    "O ruído do detector depende do sinal ou é constante?",
+    "Se a luz diminui e o ruído fica, o que acontece com a S/R?"
+  ],
+  "resolucao": "Fechar a fenda reduz Δλ_ef = w·D⁻¹ e resolve linhas vizinhas, mas derruba a potência radiante (nossa dedução: P ∝ w²). Como o ruído do detector é constante, a S/R de uma varredura cai e, quando o sinal chega ao piso de ruído, não há mais ganho útil: é preciso fenda maior ou mais varreduras (Inst5, p. 100 e 159).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 7C-3, p. 157–159, Eq. 7-17; Seção 5A, p. 100",
+    "dados": "as alternativas erradas são nossas; P ∝ w² é dedução nossa."
+  },
+  "modulo": "sinais-e-instrumentacao-optica",
+  "revisao": "ia"
+}

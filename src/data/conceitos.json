@@ -3033,6 +3033,72 @@
       "trilha": "instrumental",
       "tambem_em": [],
       "cena": "redissolucao-asv"
+    },
+    {
+      "id": "razao-sinal-ruido",
+      "nome": "Razão sinal-ruído",
+      "definicao": "Média do sinal dividida pelo desvio-padrão do ruído, o inverso do desvio-padrão relativo. Abaixo de cerca de 2 a 3 o sinal não se detecta com segurança; somar N varreduras a multiplica por √N.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 5A e 5C-2, p. 100 e 107–108; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Recuadro 25.5, p. 771–772",
+      "revisao": "ia",
+      "modulo_principal": "sinais-e-instrumentacao-optica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "compromisso-resolucao-e-sinal-ruido"
+    },
+    {
+      "id": "ruido-flicker-e-modulacao",
+      "nome": "Ruído flicker e modulação",
+      "definicao": "Ruído de magnitude proporcional a 1/f, importante abaixo de uns 100 Hz e responsável pela deriva em corrente contínua. Modular o feixe com um chopper leva o sinal a frequências mais altas, onde o ruído é menor.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seções 5B-2 e 5C-1, p. 102–106, Fig. 5-3, 5-6 e 5-8",
+      "revisao": "ia",
+      "modulo_principal": "sinais-e-instrumentacao-optica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "tipos-de-ruido-e-modulacao"
+    },
+    {
+      "id": "monocromador-czerny-turner",
+      "nome": "Monocromador Czerny–Turner",
+      "definicao": "Montagem em que um espelho colima a luz da fenda de entrada, uma rede de reflexão a dispersa e outro espelho a focaliza na fenda de saída. Girar a rede escolhe o comprimento de onda.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 7C-2, p. 150–152, Fig. 7-16",
+      "revisao": "ia",
+      "modulo_principal": "sinais-e-instrumentacao-optica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "compromisso-resolucao-e-sinal-ruido"
+    },
+    {
+      "id": "largura-de-banda-efetiva",
+      "nome": "Largura de banda efetiva",
+      "definicao": "Intervalo de comprimentos de onda que sai do monocromador num dado ajuste: Δλ_ef = w·D⁻¹, fenda vezes dispersão linear recíproca. Duas linhas só se separam por completo se Δλ_ef for metade da diferença entre elas.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 7C-3, p. 158–159, Eq. 7-17, Fig. 7-22 e 7-23",
+      "revisao": "ia",
+      "modulo_principal": "sinais-e-instrumentacao-optica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "compromisso-resolucao-e-sinal-ruido"
+    },
+    {
+      "id": "sobreposicao-de-ordens-difracao",
+      "nome": "Sobreposição de ordens de difração",
+      "definicao": "No mesmo ângulo da rede chegam λ (1ª ordem), λ/2 (2ª) e λ/3 (3ª). Filtros de corte, como o vidro que absorve abaixo de 350 nm, removem as ordens altas e evitam picos falsos.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 7C-2, p. 153–154, Eq. 7-6",
+      "revisao": "ia",
+      "modulo_principal": "sinais-e-instrumentacao-optica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "rede-e-ordens-de-difracao"
+    },
+    {
+      "id": "tubo-fotomultiplicador-e-pda",
+      "nome": "Fotomultiplicadora e arranjo de fotodiodos",
+      "definicao": "A fotomultiplicadora transforma cada fóton em 10⁶ a 10⁷ elétrons numa cascata de dinodos e lê um comprimento de onda por vez. O arranjo de fotodiodos lê o espectro todo junto, com menos sensibilidade.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 7E, p. 162–165, Fig. 7-29 e 7-31",
+      "revisao": "ia",
+      "modulo_principal": "sinais-e-instrumentacao-optica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "detectores-de-fotons"
     }
   ]
 }

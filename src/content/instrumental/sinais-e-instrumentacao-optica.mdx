@@ -1,0 +1,175 @@
+---
+numero: 4
+titulo: "Sinais, ruído e instrumentação óptica"
+area: elementos
+resumo: "O que limita qualquer medida instrumental: a relação sinal-ruído e seus quatro tipos de ruído, a modulação que foge do ruído 1/f, as fontes e janelas ópticas, o monocromador de rede com sua resolução e a sobreposição de ordens, os detectores de fótons e a limpeza digital do espectro."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 4 da trilha Instrumental (M13 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; páginas
+  conferidas nos cabeçalhos): S/N = p. 100; ruído térmico Eq. 5-3 = p. 101; ruído shot Eq. 5-5 e flicker = p. 102; ruído ambiental e Fig. 5-3 = p. 102–103; modulação e chopper
+  Fig. 5-6 = p. 104–105; lock-in = p. 106; média de conjunto Eq. 5-7 a 5-10 e Fig. 5-9 = p. 107; Fig. 5-10 e boxcar = p. 108; FFT Fig. 5-12 e alisamento sem pesos Fig. 5-13 = p. 109–110;
+  Savitzky–Golay Fig. 5-14 = p. 111; fontes e janelas Fig. 7-2 = p. 141; Czerny–Turner Fig. 7-16 = p. 151–152; rede e Eq. 7-6 = p. 152–153; Ex. 7-1 e vidro como filtro = p. 154; dispersão
+  Eq. 7-10 = p. 155; Tab. 7-1 = p. 157; Eq. 7-17, Fig. 7-22 e Ex. 7-2 = p. 158; Fig. 7-23 e cubetas = p. 159; PMT Fig. 7-29 = p. 162–163; PDA Fig. 7-31 = p. 164–165; CCD = p. 166;
+  Globar = p. 350; janelas de NaCl e KBr = p. 364–365. [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Cap. 25, Tab. 25.1 = p. 756; rede = p. 762;
+  Recuadro 25.5 = p. 771–772. Números: src/data/instrumental-sinais-optica.json. Modelo: src/lib/instrumental-sinais-optica.ts.
+  DIVERGÊNCIAS DO CONTRATO: (1) o ZnSe APARECE na Fig. 7-2a (p. 141), sem número impresso; não é desenhado e fica [PENDENTE_FONTE]; KBr: limite inferior [PENDENTE_FONTE]. (2) Recuadro 25.5 do
+  Fund8 começa na p. 771 (o contrato dizia 770). (3) Deutério: a tabela do Fund8 dá 160–380 nm e o texto, 160–375; usamos a tabela. (4) Vidro: o Inst5 corta em 350 nm e o Fund8, em 380 nm; usamos o Inst5.
+  (5) Redes mais comuns: 1200–1440/mm no Inst5 e 1200–1400/mm no Fund8. (6) O CCD do exemplo (p. 166) traz "244 linhas de 383 elementos = 19.672 pixels", que não fecha; não usamos o total.
+  (7) O livro não dá P ∝ w²: é dedução NOSSA de P ∝ w_entrada · Δλ_ef. (8) A forma do espectro de ruído, o ruído do detector, δ dos dinodos, os tempos e o K = 10° do monocromador são exemplo NOSSO.
+  (9) O Fund8 dá o Globar a ~1500 °C e o Inst5 a 1300–1500 K; usamos o Inst5. (10) A linha do Cu: 324,7 nm no Fund8 (p. 749); as questões usam 324,8 nm (valor usual).
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import BancadaSinalRuidoEMonocromador from '../../components/instrumental-sinais-optica/BancadaSinalRuidoEMonocromador.svelte';
+import MapaFrequenciaRuido from '../../components/instrumental-sinais-optica/MapaFrequenciaRuido.svelte';
+import FaixasFontesEJanelas from '../../components/instrumental-sinais-optica/FaixasFontesEJanelas.svelte';
+import OrdensDaRede from '../../components/instrumental-sinais-optica/OrdensDaRede.svelte';
+import TransdutoresFotons from '../../components/instrumental-sinais-optica/TransdutoresFotons.svelte';
+import LimpezaDigitalDeSinal from '../../components/instrumental-sinais-optica/LimpezaDigitalDeSinal.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="compromisso-resolucao-e-sinal-ruido" titulo="Fechar a fenda separa as linhas, mas esconde o sinal no ruído" ancora>
+  <BancadaSinalRuidoEMonocromador
+    client:visible
+    descricao="Três figuras lado a lado, ligadas por quatro passos. A primeira é o esquema de um monocromador Czerny–Turner: fenda de entrada, espelho colimador, rede de reflexão que gira, espelho de foco, fenda de saída e detector. A segunda mostra duas linhas vizinhas, separadas por 0,6 nanômetro, vistas pela fenda: elas aparecem separadas, em parte ou fundidas, conforme a largura de banda efetiva, e o texto dá a razão entre o vale e o pico. A terceira mostra o sinal do detector com ruído e o resultado de somar varreduras. Os passos escolhem o comprimento de onda, a densidade de ranhuras da rede, a largura da fenda e o número de varreduras somadas, de 1 a 64. O texto dá o ângulo da rede, a largura de banda efetiva, a fração de potência que chega ao detector, a relação sinal-ruído medida e a prevista pela raiz de N."
+  />
+  <Legenda>
+    Feche a fenda: a <Termo id="largura-de-banda-efetiva">largura de banda efetiva</Termo> diminui e as duas linhas se separam, mas a luz cai e o ruído do detector aparece. Some varreduras: a <Termo id="razao-sinal-ruido">relação sinal-ruído</Termo> cresce com √N.
+  </Legenda>
+  <EntendaMelhor titulo="O monocromador, Δλ_ef = w·D⁻¹, o piso de ruído e a média de varreduras">
+    **O monocromador.** Um monocromador tem fenda de entrada, espelho colimador, elemento dispersor, elemento de foco e fenda de saída; girar a rede leva um comprimento de onda ou outro até a fenda de saída *(Inst5, Seção 7C-2, p. 150–152, Fig. 7-16, montagem de rede Czerny–Turner)*. A rede de reflexão dispersa linearmente ao longo do plano focal, o que simplifica o projeto *(p. 152)*. O <Termo id="monocromador-czerny-turner">monocromador Czerny–Turner</Termo> do painel é um esquema nosso: o ângulo da rede vem da equação da rede, os caminhos dos feixes são só ilustrativos.
+
+    **Rede e dispersão.** Em redes de reflexão vale nλ = d(sen i + sen r) *(Eq. 7-6, p. 153)*, e a dispersão linear recíproca é D⁻¹ = d·cos r/(n·F), em nm/mm *(Eq. 7-10, p. 155)*; mais ranhuras por milímetro e maior ordem dispersam mais. O monocromador convencional do livro tem 1200 ranhuras/mm, F = 0,5 m e D⁻¹ de cerca de 1,6 nm/mm *(Tab. 7-1, p. 157)*; a conta com a Eq. 7-10 dá 1,64. O painel usa F = 0,5 m e as redes de 300 a 1800 ranhuras/mm, dentro da faixa de 300 a 2000 *(p. 152)*.
+
+    **Largura de banda efetiva.** Com fendas iguais, a largura efetiva da banda é a metade da largura de banda e vale Δλ_ef = w·D⁻¹ *(Eq. 7-17, p. 158, Fig. 7-22)*. Para separar por completo duas linhas, Δλ_ef precisa ser a metade da diferença entre elas *(p. 158, Fig. 7-23, p. 159)*. No Exemplo 7-2, linhas do sódio em 589,0 e 589,6 nm com D⁻¹ = 1,2 nm/mm pedem Δλ_ef = 0,3 nm e fenda de 0,25 mm *(p. 158)*: o painel reproduz essa conta (o par de linhas do painel usa a mesma separação de 0,6 nm, mas em qualquer comprimento de onda que você escolher). O livro avisa que na prática as fendas precisam ser mais estreitas que o valor teórico *(p. 159)*. Para a forma da fenda usamos o triângulo, que é a aproximação do Fund8 *(p. 762, nota)*.
+
+    **A potência cai.** Estreitar a fenda reduz de forma acentuada a potência radiante disponível, e a medida precisa dela fica difícil; por isso fendas mais largas servem à análise quantitativa e as estreitas, à qualitativa *(Inst5, p. 159)*. Os livros não dão a lei. *Dedução nossa:* com fendas iguais e fonte contínua, P é proporcional a w_entrada·Δλ_ef = w²·D⁻¹, ou seja, P ∝ w². Fechar a fenda à metade deixa um quarto da luz.
+
+    **O ruído.** Na maioria das medidas a intensidade média do ruído é constante e independe do sinal; por isso o erro relativo piora quando o sinal diminui *(Inst5, p. 100)*. A <Termo id="razao-sinal-ruido">relação sinal-ruído</Termo> é a média do sinal dividida pelo desvio-padrão, S/N = x̄/s, o inverso do desvio-padrão relativo *(p. 100)*; abaixo de uns 2 ou 3 é impossível detectar o sinal *(p. 100, Fig. 5-2)*. No painel o ruído do detector é fixo (exemplo nosso), então a S/R de uma varredura cai como w²: com a fenda de 0,05 mm o pico fica abaixo do limite de detecção.
+
+    **Somar varreduras.** Na média de conjunto, varreduras sucessivas são somadas ponto a ponto e divididas por N; o sinal se acumula, o ruído aleatório se cancela em parte, e S/N cresce com √N *(Eq. 5-7 a 5-10, p. 107–108, Fig. 5-9 e 5-10)*. Para melhorar a S/R 10 vezes são precisas 100 varreduras; 4 vezes, 16. *Dedução nossa* a partir do enunciado do painel: fechar a fenda à metade derruba a S/R 4 vezes e recuperá-la custa 16 varreduras. O ruído do painel é gerado com uma semente fixa: a figura é sempre a mesma.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tipos-de-ruido-e-modulacao" titulo="Quatro ruídos e a fuga para uma frequência quieta">
+  <MapaFrequenciaRuido
+    client:visible
+    descricao="Gráfico logarítmico da potência do ruído contra a frequência, de 0,1 hertz a 100 mil hertz. Uma linha de ruído flicker desce da esquerda para a direita, uma linha horizontal é o piso do ruído branco, formado pelos ruídos térmico e shot, e há um pico estreito do ruído ambiental em 60 hertz. A linha grossa soma as três. Quatro botões escolhem o tipo de ruído em destaque e um passo escolhe a frequência em que o sinal é medido, de corrente contínua a 5 quilohertz; um marcador mostra o ponto na curva. O texto dá a equação do tipo escolhido, o valor do ruído em múltiplos do piso e quantas vezes a relação sinal-ruído melhora em relação à corrente contínua."
+  />
+  <Legenda>
+    Meça em corrente contínua e o ruído <Termo id="ruido-flicker-e-modulacao">flicker</Termo> manda; meça em 60 Hz e a rede elétrica manda. Interromper o feixe com um chopper, a 400 Hz, leva o sinal para onde só resta o piso branco.
+  </Legenda>
+  <EntendaMelhor titulo="Térmico, shot, flicker, ambiental e a modulação">
+    **Quatro ruídos instrumentais** *(Inst5, Seção 5B-2, p. 101–103)*. O térmico (Johnson) vem da agitação dos portadores de carga e vale v_rms = √(4kTRΔf), com k = 1,38 × 10⁻²³ J/K *(Eq. 5-3, p. 101)*: cai ao estreitar a banda, ao diminuir a resistência e ao resfriar; passar de 298 K a 77 K reduz o ruído térmico à metade *(p. 102)*, e ir de 1 Hz a 10⁶ Hz de banda o aumenta 1000 vezes *(Exemplo 5-1, p. 102)*. O shot vem da passagem aleatória de elétrons por junções e vale i_rms = √(2·I·e·Δf), com e = 1,60 × 10⁻¹⁹ C *(Eq. 5-5, p. 102)*. Ambos são ruído branco: independem da frequência.
+
+    **Flicker e ambiental.** O ruído flicker (1/f) tem magnitude inversamente proporcional à frequência, passa a pesar abaixo de cerca de 100 Hz, é sempre presente, e a deriva de amplificadores e medidores de corrente contínua é uma de suas manifestações *(p. 102)*. O ruído ambiental vem das vizinhanças: cada condutor é uma antena, e as linhas de força de corrente alternada dão ruído em faixa estreita; o espectro de um laboratório universitário tem ainda duas regiões quietas, de cerca de 3 Hz a quase 60 Hz e de cerca de 1 kHz a 500 kHz *(p. 102–103, Fig. 5-3)*. A forma do gráfico do painel é esquemática e nossa; o livro não dá valores para as alturas.
+
+    **Modulação.** Sinais cc ou de baixa frequência sofrem a deriva e o ruído 1/f, que costuma ser várias vezes maior que os ruídos de alta frequência; por isso são convertidos a frequências mais altas *(p. 104–105)*. No exemplo do livro, um sinal cc é modulado em 400 Hz, amplificado 10⁵ vezes, filtrado por um passa-alta e demodulado *(Fig. 5-6, p. 105)*. O amplificador tipo chopper faz isso com um interruptor que corta o sinal em onda quadrada *(p. 105, Fig. 5-7)*; em absorção atômica a fonte de luz é interrompida por um disco com fendas, e só o ruído gerado depois do chopper é removido *(p. 105)*. O amplificador lock-in usa um sinal de referência com a mesma frequência e fase fixa, e rejeita todas as outras frequências; recupera sinais mesmo com relação sinal-ruído unitária ou menor *(p. 106, Fig. 5-8)*.
+
+    **No painel.** Escolha a frequência de medida: perto de cc o ruído vale centenas de vezes o piso; em 60 Hz o pico ambiental tira o ganho; em 400 Hz ou mais sobra o piso branco. O ganho de S/R calculado é a razão das raízes das densidades de ruído, numa banda de 1 Hz: conta nossa sobre a curva esquemática.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fontes-e-janelas" titulo="Cada região do espectro pede sua fonte e sua janela">
+  <FaixasFontesEJanelas
+    client:visible
+    descricao="Gráfico de barras horizontais em escala logarítmica de comprimento de onda, de 100 a 40 mil nanômetros. Na parte de cima, sete barras de fontes contínuas: arco de xenônio, deutério ou hidrogênio, tungstênio-halogênio, tungstênio, Nernst, níquel-cromo e Globar; abaixo, uma marca única para a linha do cobre de uma lâmpada de cátodo oco. Na parte de baixo, três barras de janelas: quartzo, vidro de silicato e cloreto de sódio. Um passo escolhe uma região de interesse entre 220 nanômetros, 520 nanômetros, a linha do cobre e 1700 por centímetro; uma linha vertical marca o ponto e as barras que o cobrem ficam cheias. O texto lista as fontes e as janelas que servem."
+  />
+  <Legenda>
+    Escolha uma região e veja quais barras a cobrem. Fontes contínuas têm bandas largas; a de linha, o cátodo oco, emite linhas estreitas do elemento. A janela precisa ser transparente à mesma região que a fonte.
+  </Legenda>
+  <EntendaMelhor titulo="As faixas da Tab. 25.1 e os materiais de janela">
+    **Fontes contínuas.** Fontes contínuas emitem radiação que varia pouco com o comprimento de onda; fontes de linha emitem poucas linhas ou bandas estreitas *(Inst5, Seção 7B, p. 140–142, Fig. 7-3a)*. As faixas do painel são as da tabela do Fund8: arco de xenônio, 250–600 nm; lâmpadas de H₂ e D₂, 160–380 nm; tungstênio-halogênio, 240–2500 nm; tungstênio, 350–2200 nm; Nernst, 400–20 000 nm; fio de níquel-cromo, 750–20 000 nm; Globar, 1200–40 000 nm *(Fund8, Tab. 25.1, p. 756)*. O texto do Fund8 dá o deutério em 160–375 nm; usamos a tabela. O Globar, uma barra de carbeto de silício aquecida eletricamente, trabalha entre 1300 e 1500 K *(Inst5, Cap. 16, p. 350)*. No visível, lâmpadas de filamento de tungstênio são usadas quase universalmente; as de infravermelho são sólidos inertes aquecidos de 1500 a 2000 K *(Inst5, p. 141)*.
+
+    **Fontes de linha.** Lâmpadas de cátodo oco e de descarga são as fontes mais importantes de absorção e fluorescência atômicas; as de vapor de sódio e de mercúrio dão poucas linhas estreitas no visível e no UV *(Inst5, p. 141–142)*. Uma lâmpada de cátodo oco emite as linhas de um só elemento; a do cobre tem uma linha em 324,7 nm *(Fund8, p. 749)*, e as questões usam 324,8 nm, o valor usual. Como a linha já é estreita, a fonte, não o monocromador, dá a seletividade.
+
+    **Janelas e cubetas.** O recipiente da amostra precisa ser transparente na região de trabalho: quartzo ou sílica fundida abaixo de 350 nm, transparentes também no visível e até 3 µm no infravermelho; vidros de silicato entre 350 e 2000 nm; cloreto de sódio cristalino é o mais usado para janelas no infravermelho *(Inst5, Seção 7D, p. 159; p. 364)*. O Fund8 põe o limite do vidro em 380 nm *(Fig. 25.2, p. 755)*. O KBr transmite na maior parte do infravermelho, com corte inferior em cerca de 400 cm⁻¹, ou 25 µm *(Inst5, p. 365)*.
+
+    **O que fica de fora.** Os limites do quartzo, no ultravioleta, e do NaCl no painel são leituras aproximadas do gráfico de materiais *(Inst5, Fig. 7-2a, p. 141)*, que não traz números impressos. O ZnSe aparece nessa figura, mas sem faixa conferida; o KBr não tem barra legível na cópia. Ficam como *[PENDENTE_FONTE]* e não são desenhados. A conversão 1700 cm⁻¹ = 10⁷/1700 ≈ 5882 nm é exata.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="rede-e-ordens-de-difracao" titulo="A mesma rotação deixa passar λ, λ/2 e λ/3">
+  <OrdensDaRede
+    client:visible
+    descricao="Gráfico do comprimento de onda que passa pela fenda de saída contra o ângulo de rotação da rede, com três curvas crescentes: a da primeira ordem, a da segunda, que sobe pela metade, e a da terceira, por um terço. Uma linha vertical marca o ângulo atual; ela corta as três curvas em três pontos, que são o comprimento de onda ajustado, a sua metade e o seu terço. Um passo escolhe o comprimento de onda ajustado, de 450 a 800 nanômetros; dois botões escolhem entre sem filtro e filtro de vidro, que absorve abaixo de 350 nanômetros e bloqueia os pontos abaixo dessa linha, mostrados com um xis. O texto diz quais ordens chegam ao detector. Abaixo há um botão que leva à página do espectrofotômetro por dentro."
+  />
+  <Legenda>
+    Mova o ajuste da rede: a <Termo id="sobreposicao-de-ordens-difracao">segunda ordem</Termo> chega no mesmo ângulo, com λ/2. O filtro de vidro bloqueia o fantasma só quando λ/2 é menor que 350 nm. O botão abre o espectrofotômetro por dentro.
+  </Legenda>
+  <EntendaMelhor titulo="A equação da rede, o Exemplo 7-1 e o filtro de ordem">
+    **A equação.** Feixes paralelos refletidos nas faces da rede interferem de forma construtiva quando a diferença de caminho é um múltiplo inteiro n do comprimento de onda; com d o espaço entre as ranhuras, nλ = d(sen i + sen r), e n é a ordem de difração *(Inst5, Eq. 7-6, p. 152–153)*. Num monocromador em que o desvio entre o feixe incidente e o difratado é fixo, girar a rede de φ dá i = φ + K e r = φ − K, e então λ = 2d·cos K·sen φ/n: é o que o painel desenha, com K = 10° (valor nosso).
+
+    **Várias ordens.** A Eq. 7-6 admite vários λ para um mesmo ângulo: uma linha de primeira ordem de 900 nm aparece, no mesmo ponto, como 450 nm em segunda e 300 nm em terceira ordem *(p. 153)*. A primeira é a mais intensa e se pode concentrar até 90% da energia nela, mas as ordens superiores podem ser removidas com filtros: o vidro, que absorve abaixo de 350 nm, elimina o espectro de ordens maiores associado à radiação de primeira ordem na maior parte da região visível *(p. 153–154)*.
+
+    **Exemplo 7-1.** Rede de 1450 linhas/mm (d = 689,7 nm) com feixe a 48° da normal: em r = +20°, 10° e 0°, as linhas de primeira, segunda e terceira ordem aparecem em 748, 374 e 249 nm; 632, 316 e 211 nm; e 513, 256 e 171 nm *(p. 154)*. Esses valores são testados no modelo do módulo.
+
+    **O fantasma.** Como o filtro só corta abaixo de 350 nm, ele protege quando λ/2 < 350 nm, isto é, λ < 700 nm. Acima de 700 nm, a segunda ordem cai no visível e passa pelo vidro: <Termo id="sobreposicao-de-ordens-difracao">sobreposição de ordens</Termo> falsifica a medida, e uma amostra que absorve forte em 350 nm também deixa marca em 700 nm. A leitura do que fica acima de 700 nm é conclusão nossa a partir da equação e do corte de 350 nm.
+
+    **Espectrofotômetro por dentro.** A página *Equipamentos* tem a vista isométrica do espectrofotômetro de feixe único, com rede, fendas e detector no caminho da luz; ela já existe e é independente deste módulo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="detectores-de-fotons" titulo="PMT: ganho enorme ponto a ponto. Arranjo: o espectro inteiro de uma vez">
+  <TransdutoresFotons
+    client:visible
+    descricao="Duas figuras. À esquerda, um tubo fotomultiplicador: um fóton arranca um elétron do fotocátodo e a cascata de nove dinodos, desenhados em zigue-zague, o multiplica; o tamanho de cada círculo cresce em escala logarítmica com o número de elétrons, e o ânodo coleta o resultado. À direita, uma fileira de barras lado a lado representa os elementos de um arranjo de fotodiodos, cada um medindo um comprimento de onda ao mesmo tempo. Três passos escolhem quantos elétrons cada impacto libera, 4, 5 ou 6, qual dinodo destacar, de 1 a 9, e quantos pontos tem o espectro, de 64 a 1024. O texto dá o número de elétrons por fóton, o potencial do dinodo e os tempos de registro do espectro pelos dois detectores."
+  />
+  <Legenda>
+    Na <Termo id="tubo-fotomultiplicador-e-pda">fotomultiplicadora</Termo> cada fóton vira 10⁶ a 10⁷ elétrons, mas lê um comprimento de onda por vez. No arranjo de fotodiodos, todos os comprimentos de onda são lidos juntos.
+  </Legenda>
+  <EntendaMelhor titulo="Dinodos, arranjos de fotodiodos e CCD">
+    **A PMT.** O tubo fotomultiplicador tem um fotocátodo e nove dinodos; o dinodo 1 é mantido 90 V mais positivo que o cátodo, e cada dinodo seguinte está 90 V acima do anterior; cada elétron que bate num dinodo libera vários outros, e no fim 10⁶ a 10⁷ elétrons terão sido formados por fóton incidente, coletados no ânodo *(Inst5, Seção 7E-2, p. 162–163, Fig. 7-29)*. Com δ elétrons por impacto, o ganho de nove dinodos é δ⁹: δ = 5 dá cerca de 2 × 10⁶ e δ = 6, cerca de 10⁷; δ = 4 dá só 2,6 × 10⁵, abaixo da faixa do livro. O livro não dá δ; os valores do painel são nossos e só mostram a faixa. A PMT é muito sensível ao UV e ao visível, responde rápido, e a corrente residual térmica, que limita a sensibilidade, pode ser eliminada resfriando o tubo a −30 °C; luz intensa danifica o fotocátodo, e o tubo vive em compartimento escuro; com circuito adequado detecta-se um único fóton *(p. 163)*.
+
+    **Arranjos.** Um arranjo de fotodiodos tem de 64 a 4096 elementos de silício (1024 o mais usado) num único chip, de dimensões típicas 2,5 por 0,025 mm *(p. 164)*. Fotodiodos de silício respondem de cerca de 190 a 1100 nm *(p. 163)*. No espectrofotômetro de arranjo, a fenda é ajustada para a imagem cobrir um diodo; as informações de todo o espectro são acumuladas simultaneamente em elementos discretos, em vez de continuamente *(p. 165, Fig. 7-31)*. O livro avisa que os arranjos de fotodiodos não igualam as fotomultiplicadoras em sensibilidade, faixa dinâmica e relação sinal-ruído *(p. 165)*.
+
+    **CCD e CID.** Os dispositivos de transferência de carga são bidimensionais, com elementos em linhas e colunas, e se aproximam da PMT em desempenho, somando a vantagem do multicanal; cada pixel armazena de 10⁵ a 10⁶ cargas num poço de potencial *(p. 165–166)*. O exemplo do livro (244 linhas de 383 elementos, p. 166) traz um total que não fecha com o produto; por isso o painel só diz que o detector é bidimensional.
+
+    **A conta de tempo.** Registrar n pontos com t segundos cada: a PMT, um comprimento de onda por vez, leva n·t; o arranjo expõe tudo junto e leva t. *Dedução nossa:* com o mesmo tempo total e a mesma sensibilidade por ponto, o ruído de contagem de fótons cresce como √t e o multicanal ganharia √n em S/R, mas a ressalva do livro sobre a sensibilidade dos arranjos vale na prática.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="limpeza-digital" titulo="Limpar uma única varredura: média móvel, polinômio e Fourier">
+  <LimpezaDigitalDeSinal
+    client:visible
+    descricao="Gráfico de um espectro com dois picos, de 128 pontos, desenhado em cinza com o ruído; uma linha tracejada mostra o sinal verdadeiro e uma linha cheia mostra o resultado do filtro escolhido. Quatro botões escolhem entre sem filtro, média móvel, Savitzky–Golay e filtro passa-baixa de Fourier; um passo escolhe a janela, de 5 a 21 pontos, ou, no caso de Fourier, o corte de frequência. O texto dá o erro médio quadrático antes e depois, quantas vezes ele diminuiu e quanto o pico mais alto ficou mais baixo."
+  />
+  <Legenda>
+    Escolha um filtro e aumente a janela: o ruído cai, mas o pico baixa. Compare a média móvel com o Savitzky–Golay na mesma janela.
+  </Legenda>
+  <EntendaMelhor titulo="Boxcar, Savitzky–Golay e filtragem por Fourier">
+    **Média de conjunto × filtros.** A média de conjunto (cena 1) soma várias varreduras e exige que o sinal se repita; os métodos desta cena trabalham sobre uma só *(Inst5, Seção 5C-2, p. 106–111)*. O boxcar ou média móvel supõe que o sinal varia devagar e que a média de pontos vizinhos é melhor que cada ponto; perdem-se detalhes *(p. 108)*. Na janela móvel de cinco pontos sem pesos, os (n − 1)/2 pontos de cada ponta ficam sem alisar *(p. 110, Fig. 5-13)*, como no painel.
+
+    **Savitzky–Golay.** Em vez de dar peso igual a todos os pontos, ajusta-se por mínimos quadrados um polinômio a uma pequena seção e se toma o ponto central do polinômio; Savitzky e Golay mostraram que isso equivale a multiplicar os pontos por inteiros de convolução *(p. 110–111)*. Para a função quadrática de 5 pontos, os inteiros são −3, 12, 17, 12, −3, divididos por 35 *(Fig. 5-14a, p. 111)*. O painel usa a fórmula geral dos pesos para janelas maiores, cuja versão de 5 pontos reproduz esses inteiros exatamente (verificado nos testes). O alisamento reduz o ruído como um passa-baixa e distorce o sinal um pouco; a melhora de S/N é modesta, em torno de 4 vezes para picos de 32 pontos de largura com janela do dobro *(p. 111)*; como as distorções se cancelam entre amostra e padrão alisados do mesmo modo, pesam pouco em análise quantitativa *(p. 111–112)*.
+
+    **Fourier.** O sinal no tempo é convertido ao domínio da frequência, multiplicado por um filtro passa-baixa digital e transformado de volta *(Fig. 5-12, p. 109–110)*. O painel faz isso com a transformada de Fourier discreta; o corte é uma fração da frequência de Nyquist, o limite do teorema da amostragem, que manda amostrar a pelo menos o dobro da frequência mais alta do sinal *(p. 108)*. Cortar baixo demais achata o pico.
+
+    **O espectro do painel.** Dois picos gaussianos e o ruído, gerado com semente fixa, são exemplo nosso. O exemplo do livro com o corante tartrazina, de 501 pontos, usa alisamentos de 5, 13 e 77 pontos *(p. 112, Fig. 5-15)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Analítica:** a média e o desvio-padrão da S/N são os da estatística básica; a calibração (módulo de calibração) depende de uma boa relação sinal-ruído.
+- **Anterior:** voltametria (módulo 3), em que a corrente capacitiva é o "ruído" que os métodos de pulso evitam, e a modulação de potencial tem o mesmo espírito do chopper.
+- **Na bancada:** o espectrofotômetro por dentro, em *Equipamentos*.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="sinais-e-instrumentacao-optica-01" numero={1} />
+<Questao id="sinais-e-instrumentacao-optica-02" numero={2} />
+<Questao id="sinais-e-instrumentacao-optica-03" numero={3} />
+<Questao id="sinais-e-instrumentacao-optica-04" numero={4} />
+<Questao id="sinais-e-instrumentacao-optica-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 5 (p. 100–114), Cap. 7 (p. 139–174) e, para fontes e janelas no infravermelho, Cap. 16 (p. 350) e Cap. 17 (p. 364–365).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 25, Seção 25A (p. 753–774), Tab. 25.1 (p. 756) e Recuadro 25.5 (p. 771–772).

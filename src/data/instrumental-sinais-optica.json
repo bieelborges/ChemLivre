@@ -1,0 +1,128 @@
+{
+  "_leia": "Dados do módulo M13 da trilha Instrumental (Sinais, ruído e instrumentação óptica). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR). 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). Campos '_conferir' marcam leitura incerta (OCR ou gráfico). Todos os registros: revisao = ia.",
+  "constantes": {
+    "fonte": "Inst5, Seção 5B-2: k = 1,38 × 10⁻²³ J/K e carga do elétron 1,60 × 10⁻¹⁹ C (p. 101–102, junto às Eq. 5-3 e 5-5).",
+    "k_boltzmann": 1.38e-23,
+    "carga_eletron": 1.6e-19,
+    "revisao": "ia"
+  },
+  "ruido": {
+    "fonte": "Inst5, Cap. 5, Seção 5B-2, p. 101–103 (Eq. 5-3 e 5-5; Fig. 5-3); Seção 5C-1, p. 104–106 (Fig. 5-6 a 5-8); Fund8, Recuadro 25.5, p. 771–772.",
+    "revisao": "ia",
+    "tipos": [
+      { "id": "termico", "rotulo": "Térmico (Johnson)", "branco": true, "equacao": "v_rms = √(4kTRΔf)", "fonte_eq": "Eq. 5-3, p. 101", "descricao": "Agitação térmica dos portadores de carga em resistores e transdutores; existe até sem corrente e só some no zero absoluto. Cai com a largura de banda, a resistência e a temperatura.", "fonte": "Inst5, p. 101–102" },
+      { "id": "shot", "rotulo": "Shot", "branco": true, "equacao": "i_rms = √(2·I·e·Δf)", "fonte_eq": "Eq. 5-5, p. 102", "descricao": "Os elétrons atravessam uma junção em eventos aleatórios; a corrente flutua. Como o térmico, é ruído branco e só diminui com a largura de banda.", "fonte": "Inst5, p. 102" },
+      { "id": "flicker", "rotulo": "Flicker (1/f)", "branco": false, "equacao": "magnitude ∝ 1/f", "fonte_eq": "p. 102", "descricao": "Magnitude inversamente proporcional à frequência; passa a pesar abaixo de uns 100 Hz. A deriva de amplificadores e medidores de corrente contínua é uma manifestação dele.", "fonte": "Inst5, p. 102" },
+      { "id": "ambiental", "rotulo": "Ambiental (60 Hz)", "branco": false, "equacao": "picos em frequências da vizinhança", "fonte_eq": "Fig. 5-3, p. 103", "descricao": "Cada condutor é uma antena: linhas de força de corrente alternada, rádio, motores. A rede elétrica produz uma faixa estreita perto de 60 Hz.", "fonte": "Inst5, p. 102–103" }
+    ],
+    "espectro": {
+      "fonte": "Forma ESQUEMÁTICA nossa, montada sobre fatos do livro: ruído flicker passa a pesar abaixo de cerca de 100 Hz (Inst5, p. 102); ruído branco é independente da frequência (p. 102); linhas de força de corrente alternada dão ruído de faixa estreita (p. 102–103; 60 Hz, Fig. 5-3); o sinal cc é convertido para uma frequência mais alta, 400 Hz no exemplo do livro (p. 105, Fig. 5-6). As alturas e a largura do pico ambiental não vêm do livro.",
+      "piso_branco": 1,
+      "f_flicker_Hz": 100,
+      "f_rede_Hz": 60,
+      "amplitude_ambiental": 200,
+      "largura_ambiental_Hz": 1.5,
+      "f_cc_efetiva_Hz": 0.1,
+      "frequencias_chopper_Hz": [0.1, 10, 60, 400, 5000],
+      "f_chopper_livro_Hz": 400,
+      "regioes_quietas_Hz": [[3, 60], [1000, 500000]],
+      "regioes_quietas_fonte": "Inst5, p. 103 (texto da Fig. 5-3): regiões quietas do ruído ambiental de cerca de 3 Hz a quase 60 Hz e de cerca de 1 kHz a 500 kHz.",
+      "revisao": "ia"
+    },
+    "regra_deteccao": { "sr_minimo": [2, 3], "fonte": "Inst5, p. 100: é impossível detectar um sinal quando a relação sinal-ruído fica abaixo de cerca de 2 ou 3 (Fig. 5-2: S/N 4,3 contra 43).", "revisao": "ia" }
+  },
+  "fontes_opticas": {
+    "fonte": "Fund8, Tab. 25.1, p. 756 (fontes contínuas); Globar de SiC a 1300–1500 K: Inst5, Cap. 16, p. 350; fontes de linha: Inst5, Seção 7B-2, p. 141–142. Divergências declaradas: (1) o texto do Fund8 diz 160–375 nm para o deutério, a tabela diz 160–380 nm (usamos a tabela); (2) o Fund8 dá o Globar a cerca de 1500 °C (p. 758), o Inst5 dá 1300 a 1500 K (usamos o Inst5, p. 350).",
+    "revisao": "ia",
+    "itens": [
+      { "id": "xenonio", "rotulo": "Arco de xenônio", "tipo": "continua", "faixa_nm": [250, 600], "uso": "fluorescência molecular" },
+      { "id": "deuterio", "rotulo": "Deutério (D₂) ou H₂", "tipo": "continua", "faixa_nm": [160, 380], "uso": "absorção molecular no UV" },
+      { "id": "tungstenio-halogenio", "rotulo": "Tungstênio-halogênio", "tipo": "continua", "faixa_nm": [240, 2500], "uso": "absorção molecular no UV, visível e IV próximo" },
+      { "id": "tungstenio", "rotulo": "Tungstênio", "tipo": "continua", "faixa_nm": [350, 2200], "uso": "absorção molecular no visível e IV próximo" },
+      { "id": "nernst", "rotulo": "Lâmpada de Nernst", "tipo": "continua", "faixa_nm": [400, 20000], "uso": "absorção molecular no IV" },
+      { "id": "nicromo", "rotulo": "Fio de níquel-cromo", "tipo": "continua", "faixa_nm": [750, 20000], "uso": "absorção molecular no IV" },
+      { "id": "globar", "rotulo": "Globar (SiC)", "tipo": "continua", "faixa_nm": [1200, 40000], "uso": "absorção molecular no IV médio", "temperatura_K": [1300, 1500] }
+    ],
+    "linhas": {
+      "id": "catodo-oco", "rotulo": "Cátodo oco (um metal por lâmpada)", "tipo": "linha",
+      "fonte": "Inst5, Seção 7B-2, p. 142: lâmpadas de cátodo oco e de descarga são as fontes de linha mais importantes em absorção e fluorescência atômicas; lâmpadas de vapor de Na e Hg dão poucas linhas estreitas no visível e UV. A linha do Cu em 324,7 nm vem do exercício do Fund8, p. 749; usamos 324,8 nm nas questões, valor usual da literatura (diferença de 0,1 nm sem efeito no conceito).",
+      "exemplo_cu_nm": 324.7,
+      "revisao": "ia"
+    }
+  },
+  "materiais_janelas": {
+    "fonte": "Inst5, Fig. 7-2a, p. 141 (gráfico, sem números impressos), texto da Seção 7D, p. 159 (quartzo ou sílica fundida abaixo de 350 nm, transparentes também no visível e até 3 µm; vidro de silicato de 350 a 2000 nm; NaCl é o mais usado no IV), p. 364–365 (janelas de NaCl; KBr transmite na maior parte do IV, com corte inferior em cerca de 400 cm⁻¹ = 25 µm); Fund8, Fig. 25.2, p. 755. Divergência: o Fund8 diz que abaixo de 380 nm é preciso sílica fundida ou quartzo; o Inst5 diz 350 nm (usamos o Inst5).",
+    "revisao": "ia",
+    "itens": [
+      { "id": "quartzo", "rotulo": "Quartzo / sílica fundida", "faixa_nm": [160, 3000], "limite_inferior_conferir": "o texto só diz 'região UV abaixo de 350 nm'; ≈ 160 nm é leitura aproximada do gráfico da Fig. 7-2a (escala logarítmica, sem número impresso). Limite superior de 3 µm: texto, p. 159." },
+      { "id": "vidro-silicato", "rotulo": "Vidro de silicato", "faixa_nm": [350, 2000], "limite_inferior_conferir": "350 e 2000 nm: texto, p. 159." },
+      { "id": "nacl", "rotulo": "NaCl", "faixa_nm": [200, 15000], "limites_conferir": "leitura aproximada do gráfico da Fig. 7-2a (sem número impresso); o texto só diz que é a janela mais comum no IV (p. 159 e 364)." },
+      { "id": "kbr", "rotulo": "KBr", "faixa_nm": null, "limite_superior_nm": 25000, "faixa_conferir": "[PENDENTE_FONTE] para o limite inferior: o gráfico não mostra a barra de forma legível no OCR. O texto (p. 365) dá o corte inferior em cerca de 400 cm⁻¹ = 25 000 nm." },
+      { "id": "znse", "rotulo": "ZnSe", "faixa_nm": null, "faixa_conferir": "O ZnSe APARECE na Fig. 7-2a, p. 141 (leitura aproximada: de ≈ 1000 a ≈ 18 000 nm), ao contrário do que dizia o contrato; sem número impresso, fica [PENDENTE_FONTE] e não é desenhado." }
+    ]
+  },
+  "redes_difracao": {
+    "fonte": "Inst5, Seção 7C-2, p. 152 (300 a 2000 ranhuras/mm para UV e visível, 1200 a 1440 as mais comuns; 10 a 200 no IV); Fund8, p. 762 (300 a 2000 surcos/mm; 1200 a 1400 os mais comuns); Inst5, Tab. 7-1, p. 157. Divergência: 1440 (Inst5) contra 1400 (Fund8).",
+    "revisao": "ia",
+    "uv_vis_ranhuras_mm": [300, 2000],
+    "comuns_ranhuras_mm": [1200, 1440],
+    "ir_ranhuras_mm": [10, 200],
+    "tab_7_1_convencional": { "focal_m": 0.5, "ranhuras_mm": 1200, "angulo_difracao_graus": 10.366666667, "angulo_difracao_texto": "10°22′", "ordem": 1, "dispersao_reciproca_A_mm": 16, "dispersao_reciproca_nm_mm": 1.6, "poder_de_coleta": 9.8, "fonte": "Inst5, Tab. 7-1, p. 157 (o OCR traz 10=22′ para 10°22′)" },
+    "exemplo_7_1": {
+      "fonte": "Inst5, Exemplo 7-1, p. 154: rede echellette de 1450 linhas/mm com feixe a 48° da normal.",
+      "ranhuras_mm": 1450,
+      "incidencia_graus": 48,
+      "d_nm": 689.7,
+      "linhas": [
+        { "r_graus": 20, "lambda_nm": [748, 374, 249] },
+        { "r_graus": 10, "lambda_nm": [632, 316, 211] },
+        { "r_graus": 0, "lambda_nm": [513, 256, 171] }
+      ]
+    },
+    "exemplo_7_2": { "fonte": "Inst5, Exemplo 7-2, p. 158: dispersão linear recíproca de 1,2 nm/mm, linhas do Na em 589,0 e 589,6 nm.", "dispersao_reciproca_nm_mm": 1.2, "linhas_nm": [589.0, 589.6], "largura_banda_efetiva_nm": 0.3, "fenda_mm": 0.25 },
+    "primeira_ordem_900": { "fonte": "Inst5, p. 153: uma linha de primeira ordem de 900 nm tem, no mesmo ângulo, 450 nm em segunda e 300 nm em terceira ordem.", "lambda_nm": [900, 450, 300] },
+    "filtro_de_corte_vidro_nm": 350,
+    "filtro_de_corte_fonte": "Inst5, p. 153–154: o vidro absorve radiação abaixo de 350 nm e elimina as ordens superiores na maior parte do visível."
+  },
+  "bancada": {
+    "fonte": "Parâmetros do painel NOSSOS, a partir dos dados do livro: distância focal de 0,5 m (Inst5, Tab. 7-1, p. 157); linhas do Na separadas por 0,6 nm (Exemplo 7-2, p. 158); função de fenda triangular, com largura efetiva igual à metade da largura de banda (Inst5, p. 158, Fig. 7-22; Fund8, p. 762, nota de rodapé); o ruído do detector não depende do sinal (Inst5, p. 100). O desvio fixo entre o feixe incidente e o difratado (meio ângulo K) e o ruído de referência do detector são exemplos nossos. P ∝ w² é dedução NOSSA de P ∝ w_entrada · Δλ_ef = w² · D⁻¹ (os livros só descrevem a queda de forma qualitativa, Inst5, p. 159; Fund8, p. 762).",
+    "revisao": "ia",
+    "focal_mm": 500,
+    "ranhuras_mm_opcoes": [300, 600, 1200, 1800],
+    "fendas_mm_opcoes": [0.05, 0.1, 0.2, 0.5, 1, 2],
+    "fenda_referencia_mm": 1,
+    "meio_desvio_K_graus": 10,
+    "lambda_opcoes_nm": [250, 400, 550, 589.3, 700, 800],
+    "separacao_linhas_nm": 0.6,
+    "ruido_detector_relativo": 0.002,
+    "n_varreduras_opcoes": [1, 4, 16, 64],
+    "semente": 13,
+    "pontos_do_espectro": 121
+  },
+  "ordens": {
+    "fonte": "Inst5, p. 153–154 (Eq. 7-6 e sobreposição de ordens). Posições de ajuste do painel: exemplo NOSSO.",
+    "revisao": "ia",
+    "ranhuras_mm": 1200,
+    "meio_desvio_K_graus": 10,
+    "lambda_ajuste_nm": [450, 500, 600, 680, 720, 800]
+  },
+  "transdutores": {
+    "fonte": "Inst5, Seção 7E, p. 161–168: PMT com nove dinodos, cada um 90 V mais positivo que o anterior, 10⁶ a 10⁷ elétrons por fóton (p. 162–163, Fig. 7-29); luz intensa danifica o fotocátodo (p. 163); fotodiodos de silício respondem de 190 a 1100 nm (p. 163); arranjo com 64 a 4096 elementos, 1024 o mais usado (p. 164); o espectro inteiro é acumulado simultaneamente (p. 165, Fig. 7-31); arranjos de fotodiodos não igualam a PMT em sensibilidade, faixa dinâmica e relação sinal-ruído (p. 165); dispositivos de transferência de carga são bidimensionais, com exemplo de 244 × 383 elementos (p. 166). Os valores de δ (elétrons por impacto) e os tempos do painel são exemplo NOSSO.",
+    "revisao": "ia",
+    "pmt": { "n_dinodos": 9, "volts_por_dinodo": 90, "ganho_minimo": 1e6, "ganho_maximo": 1e7, "deltas_exemplo": [4, 5, 6] },
+    "pda": { "elementos_minimo": 64, "elementos_maximo": 4096, "elementos_comum": 1024, "faixa_fotodiodo_nm": [190, 1100] },
+    "ccd_exemplo": { "linhas": 244, "colunas": 383, "pixels": 93452, "pixels_texto_do_livro": 19672, "_conferir": "O livro imprime '244 linhas de 383 elementos, resultando em 19.672 transdutores' (p. 166); 244 × 383 = 93 452, então um dos números do OCR/livro não fecha. Não usamos o total; o painel só diz 'bidimensional'." },
+    "pontos_opcoes": [64, 256, 1024],
+    "tempo_por_ponto_s_opcoes": [0.1, 0.5, 1]
+  },
+  "limpeza": {
+    "fonte": "Inst5, Seção 5C-2, p. 106–112: média de conjunto (Eq. 5-7 a 5-10, p. 107–108); boxcar e alisamento sem pesos (p. 108 e 110, Fig. 5-13); transformada de Fourier e filtro passa-baixa (p. 109–110, Fig. 5-12); alisamento polinomial de Savitzky–Golay (p. 110–111; inteiros de 5 pontos quadráticos −3, 12, 17, 12, −3, normalização 35, Fig. 5-14a); melhora de S/N em torno de 4 vezes e distorção do sinal (p. 111); espectro da tartrazina (p. 112, Fig. 5-15). O espectro, o ruído e as janelas do painel são exemplo NOSSO.",
+    "revisao": "ia",
+    "sg_quadratico_5": { "inteiros": [-3, 12, 17, 12, -3], "normalizacao": 35 },
+    "janelas_opcoes": [5, 9, 15, 21],
+    "n_pontos": 128,
+    "ruido_relativo": 0.12,
+    "semente": 29,
+    "picos": [ { "centro": 0.30, "altura": 1.0, "largura": 0.025 }, { "centro": 0.62, "altura": 0.7, "largura": 0.06 } ]
+  }
+}
