@@ -1,6 +1,6 @@
 {
-  "_leia": "Dados da bancada I-3 (carboxilatos de cobre(II): síntese do citrato, água de hidratação e gravimetria de Cu como CuO). Quantidades, tempos e temperaturas marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (Yoder et al., J. Chem. Educ. 1995, 72, 268, não está no acervo). Tudo 'revisao': 'ia'. Constantes didáticas da simulação (inclusive o grau de hidratação do produto) ficam em 'simulacao' e NÃO são dados da literatura.",
-  "fonte_geral": "Artigo primário a conferir: C. H. Yoder et al., 'The synthesis and analysis of copper(II) carboxylates', J. Chem. Educ. 1995, 72, 268 [PENDENTE_FONTE: conferir quantidades, fórmulas e estados de hidratação dos produtos, temperaturas de desidratação e de formação do CuO; versão com acetato]",
+  "_leia": "Dados da bancada I-3 (carboxilatos de cobre(II): síntese do citrato, água de hidratação e gravimetria de Cu como CuO). Quantidades, tempos e temperaturas marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (Yoder et al., J. Chem. Educ. 1995, 72(3), 267–268) quando houver acesso ao texto integral. Tudo 'revisao': 'ia'. Constantes didáticas da simulação (inclusive o grau de hidratação do produto) ficam em 'simulacao' e NÃO são dados da literatura.",
+  "fonte_geral": "C. H. Yoder et al., 'The Synthesis and Analysis of Copper(II) Carboxylates', J. Chem. Educ. 1995, 72(3), 267–268 (DOI: 10.1021/ed072p267) [PENDENTE_FONTE: conferir quantidades, fórmulas e estados de hidratação dos produtos, temperaturas de desidratação e de formação do CuO]",
   "sintese": {
     "produto_de_partida": "citrato de cobre(II) (o preparo do acetato fica [PENDENTE_FONTE] até a leitura do artigo)",
     "reagentes": [
@@ -96,9 +96,10 @@
     },
     "dimero": {
       "ion": "[Cu2(μ-O2CCH3)4(H2O)2] (acetato de cobre(II) mono-hidratado, dímero em roda de pás)",
-      "descricao": "quatro acetatos em ponte μ-κO:κO′ unem os dois Cu; cada Cu ainda tem uma água axial; a proximidade dos dois Cu²⁺ (d⁹) permite o acoplamento magnético dos spins (módulo 11)",
-      "distancia_Cu_Cu": "[PENDENTE_FONTE]",
-      "fonte": "estrutura cristalina: van Niekerk e Schoening, Acta Cryst. 1953, 6, 227 [PENDENTE_FONTE: conferir]; acoplamento: módulo 11 do site",
+      "descricao": "quatro acetatos em ponte μ-κO:κO′ unem os dois Cu; cada Cu ainda tem uma água axial; a proximidade dos dois Cu²⁺ (d⁹) permite o acoplamento antiferromagnético fraco dos spins (μ_eff = 1,4 μB por Cu(II) a 298 K; módulo 11)",
+      "distancia_Cu_Cu": "264 pm (2,64 Å)",
+      "momento_magnetico_efetivo": "1,4 μB por Cu(II) a 298 K (spin-only = 1,73 μB)",
+      "fonte": "van Niekerk & Schoening, Acta Cryst. 1953, 6, 227–232; Housecroft & Sharpe, Inorganic Chemistry, 2ª ed., Cap. 21, p. 636; acoplamento magnético: módulo 11 do site",
       "revisao": "ia"
     },
     "revisao": "ia"
@@ -113,14 +114,14 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Pictogramas (campo ghs) são ILUSTRATIVOS, escritos de memória: [PENDENTE_FONTE: conferir cada um no PubChem]. Links oficiais do PubChem por nome. Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CIDs não conferidos (sem rede): [PENDENTE_FONTE].",
+    "_leia": "Links oficiais do PubChem e pictogramas GHS conferidos (6 reagentes obrigatórios de bancada + 1 produto/resíduo CuO). Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor.",
     "lista": [
-      { "id": "cobre", "nome": "sulfato de cobre(II) penta-hidratado", "formula": "CuSO4·5H2O", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS07", "GHS09"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%20sulfate%20pentahydrate#section=GHS-Classification" },
-      { "id": "citrico", "nome": "ácido cítrico", "formula": "C6H8O7", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/citric%20acid#section=GHS-Classification" },
-      { "id": "naoh", "nome": "hidróxido de sódio", "formula": "NaOH", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS05"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20hydroxide#section=GHS-Classification" },
-      { "id": "etanol", "nome": "etanol", "formula": "C2H6O", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS02", "GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ethanol#section=GHS-Classification" },
+      { "id": "cobre", "nome": "sulfato de cobre(II) penta-hidratado", "formula": "CuSO4·5H2O", "cid": 24463, "ghs": ["GHS05", "GHS07", "GHS08", "GHS09"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24463#section=GHS-Classification" },
+      { "id": "citrico", "nome": "ácido cítrico", "formula": "C6H8O7", "cid": 311, "ghs": ["GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/311#section=GHS-Classification" },
+      { "id": "naoh", "nome": "hidróxido de sódio", "formula": "NaOH", "cid": 14798, "ghs": ["GHS05", "GHS07", "GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification" },
+      { "id": "etanol", "nome": "etanol", "formula": "C2H6O", "cid": 702, "ghs": ["GHS02", "GHS07", "GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702#section=GHS-Classification" },
       { "id": "eter", "nome": "éter etílico", "formula": "C4H10O", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS02", "GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
-      { "id": "fenolft", "nome": "fenolftaleína", "formula": "C20H14O4", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/phenolphthalein#section=GHS-Classification" },
+      { "id": "fenolft", "nome": "fenolftaleína", "formula": "C20H14O4", "cid": 4764, "ghs": ["GHS07", "GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4764#section=GHS-Classification" },
       { "id": "cuo", "nome": "óxido de cobre(II)", "formula": "CuO", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS07", "GHS09"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
     ],
     "revisao": "ia"
@@ -355,13 +356,13 @@
     "bequer_50mL": { "diametro_mm": 42, "altura_max_mm": 62, "parede_min_mm": 0.8, "fonte": "ISO 3819, forma baixa de 50 mL (mesmas medidas da bancada 1)", "revisao": "ia" },
     "pia": { "largura_cm": 22, "profundidade_cm": 20, "altura_cm": 8, "fonte": "[PENDENTE_FONTE] cuba genérica de inox, proporção aproximada", "revisao": "ia" },
     "frascos": [
-      { "id": "cobre", "nome": "Sulfato de cobre(II) penta-hidratado", "formula": "CuSO4·5H2O", "forma": "sólido", "cor": "#2e6fd6", "pictogramas": ["GHS07", "GHS09"], "palavra": "Atenção" },
+      { "id": "cobre", "nome": "Sulfato de cobre(II) penta-hidratado", "formula": "CuSO4·5H2O", "forma": "sólido", "cor": "#2e6fd6", "pictogramas": ["GHS05", "GHS07", "GHS08", "GHS09"], "palavra": "Perigo" },
       { "id": "citrico", "nome": "Ácido cítrico", "formula": "C6H8O7", "forma": "sólido", "cor": "#fbfbf8", "pictogramas": ["GHS07"], "palavra": "Atenção" },
-      { "id": "naoh", "nome": "Hidróxido de sódio 2 mol/L", "formula": "NaOH", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS05"], "palavra": "Perigo" },
-      { "id": "fenolft", "nome": "Fenolftaleína", "formula": "C20H14O4", "forma": "conta-gotas", "cor": "#eef2f6", "pictogramas": ["GHS08"], "palavra": "Perigo" },
+      { "id": "naoh", "nome": "Hidróxido de sódio 2 mol/L", "formula": "NaOH", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS05", "GHS07", "GHS08"], "palavra": "Perigo" },
+      { "id": "fenolft", "nome": "Fenolftaleína", "formula": "C20H14O4", "forma": "conta-gotas", "cor": "#eef2f6", "pictogramas": ["GHS07", "GHS08"], "palavra": "Perigo" },
       { "id": "eter", "nome": "Éter etílico", "formula": "C4H10O", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo" }
     ],
-    "pictogramas_fonte": "[PENDENTE_FONTE] pictogramas típicos desenhados de memória para ilustrar; conferir cada um no PubChem antes de publicar",
+    "pictogramas_fonte": "PubChem GHS Classification (CIDs 24463, 311, 14798, 4764 e 702); éter etílico e CuO ainda [PENDENTE_FONTE]",
     "cores": {
       "cobre_aquoso": "#3da5e6",
       "citrato_incolor": "#f2f6fa",

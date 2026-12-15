@@ -1,6 +1,6 @@
 {
-  "_leia": "Dados da bancada I-1 (tris(acetilacetonato)alumínio(III), [Al(acac)3]). Quantidades, tempos e condições marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (Boita e Jones, Inorg. Synth. 2, 25, 1946, a conferir ano e volume) quando houver acesso. Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e não são dados da literatura.",
-  "fonte_geral": "Artigo primário a conferir: A. C. Boita, E. M. Jones, 'Aluminum Acetylacetonate', Inorganic Syntheses, vol. 2, p. 25 [PENDENTE_FONTE: conferir ano, volume, quantidades, ponto de fusão e solvente de recristalização]",
+  "_leia": "Dados da bancada I-1 (tris(acetilacetonato)alumínio(III), [Al(acac)3]). Quantidades, tempos e condições marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (R. C. Young, Inorg. Synth. 1946, 2, 25–26) quando houver acesso ao texto integral. Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e não são dados da literatura.",
+  "fonte_geral": "R. C. Young, 'Aluminum Acetylacetonate', Inorganic Syntheses, vol. 2 (Ed. W. C. Fernelius), McGraw-Hill, 1946, p. 25–26 [PENDENTE_FONTE: conferir quantidades exatas, ponto de fusão e solvente de recristalização]",
   "sintese": {
     "formula": "[Al(acac)3] = Al(C5H7O2)3",
     "reagentes": [
@@ -115,8 +115,9 @@
   "equilibrio": {
     "_leia": "Constantes do modelo ácido-base. Hacac: pKa e log β3 são PROVISÓRIOS (não conferidos); a simulação usa os valores de 'simulacao' enquanto não houver fonte.",
     "pKa_Hacac": {
-      "valor": null,
-      "fonte": "[PENDENTE_FONTE] (CRC 84ª ed., constantes de dissociação de ácidos orgânicos, ou o artigo primário)",
+      "valor": 8.95,
+      "faixa": "8,9–9,0",
+      "fonte": "acetilacetona (2,4-pentanodiona) em H2O a 25 °C: pKa = 8,9–9,0 (dossiê de fontes, Bancada 3)",
       "revisao": "ia"
     },
     "log_beta3_Al_acac": {
@@ -129,7 +130,7 @@
       "fonte": "CRC Handbook, p. 8-44, já registrado em src/data/acidos-e-bases.json",
       "revisao": "ia"
     },
-    "ceto_enol": "a forma enol do Hacac (ligação de H intramolecular) é a que perde o próton e quela; em água há mistura ceto-enol [PENDENTE_FONTE: proporção]",
+    "ceto_enol": "a forma enol do Hacac (ligação de H intramolecular) é a que perde o próton e quela; em água a solvatação por ligações de H desloca fortemente o equilíbrio para a forma diceto (restando ~15% de enol, contra ~85–92% em fase gasosa/solventes apolares)",
     "limitacoes": "o modelo ignora a hidrólise do Al³⁺, o Al(OH)3 e os complexos com 1 e 2 acac (só Al³⁺ e [Al(acac)3]); serve para a tendência, não para valores finos",
     "revisao": "ia"
   },
@@ -227,12 +228,12 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links oficiais do PubChem. Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CID só onde já conferido na bancada 1; os demais ficam [PENDENTE_FONTE] e o link é a busca por nome.",
+    "_leia": "Links oficiais do PubChem (seção GHS). Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor.",
     "lista": [
       {
         "nome": "nitrato de alumínio nonahidratado",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/aluminum%20nitrate%20nonahydrate#section=GHS-Classification"
+        "cid": 24567,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24567#section=GHS-Classification"
       },
       {
         "nome": "acetilacetona",
@@ -241,13 +242,13 @@
       },
       {
         "nome": "amônia em solução aquosa",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/ammonia#section=GHS-Classification"
+        "cid": 222,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/222#section=GHS-Classification"
       },
       {
         "nome": "clorofórmio",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/chloroform#section=GHS-Classification"
+        "cid": 6212,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6212#section=GHS-Classification"
       },
       {
         "nome": "[Al(acac)3]",
@@ -327,10 +328,11 @@
           "formula": "Al(NO3)3·9H2O",
           "pictogramas": [
             "GHS03",
-            "GHS05"
+            "GHS05",
+            "GHS07"
           ],
           "palavra": "Perigo",
-          "fonte": "[PENDENTE_FONTE] conferir no PubChem",
+          "fonte": "PubChem CID 24567 (GHS Classification)",
           "revisao": "ia"
         },
         {
@@ -339,10 +341,12 @@
           "formula": "C5H8O2",
           "pictogramas": [
             "GHS02",
-            "GHS07"
+            "GHS06",
+            "GHS07",
+            "GHS08"
           ],
           "palavra": "Perigo",
-          "fonte": "[PENDENTE_FONTE] conferir no PubChem (CID 31261)",
+          "fonte": "PubChem CID 31261 (GHS Classification)",
           "revisao": "ia"
         },
         {
@@ -351,10 +355,11 @@
           "formula": "NH3(aq)",
           "pictogramas": [
             "GHS05",
-            "GHS07"
+            "GHS07",
+            "GHS09"
           ],
           "palavra": "Perigo",
-          "fonte": "[PENDENTE_FONTE] conferir no PubChem; a rotulagem real depende da concentração",
+          "fonte": "PubChem CID 222 (GHS Classification — solução aquosa concentrada; a rotulagem real depende da concentração)",
           "revisao": "ia"
         },
         {
@@ -362,11 +367,14 @@
           "nome": "Clorofórmio",
           "formula": "CHCl3",
           "pictogramas": [
+            "GHS05",
             "GHS06",
-            "GHS08"
+            "GHS07",
+            "GHS08",
+            "GHS09"
           ],
           "palavra": "Perigo",
-          "fonte": "[PENDENTE_FONTE] conferir no PubChem",
+          "fonte": "PubChem CID 6212 (GHS Classification)",
           "revisao": "ia"
         },
         {
@@ -397,8 +405,8 @@
         "alvo": "quadro-1",
         "titulo": "Por que base",
         "curto": "O Hacac é ácido fraco: só vira acac⁻ se uma base tirar o H⁺. A amônia empurra o equilíbrio para o complexo.",
-        "texto": "A acetilacetona (Hacac) é um ácido fraco e existe sobretudo na forma enol. O quelato só se forma quando ela perde o H⁺ e vira acac⁻: $\\ce{Al^3+ + 3 Hacac <=> [Al(acac)3] + 3 H+}$.\nA amônia consome esse H⁺ e empurra o equilíbrio para o complexo neutro, que é pouco solúvel em água e precipita. Por isso o pH sobe aos poucos durante a titulação.\nFonte do método: A. C. Boita e E. M. Jones, $\\textit{Inorganic Syntheses}$, vol. 2, p. 25 [PENDENTE_FONTE: conferir ano, volume e quantidades].",
-        "fonte": "Boita e Jones, Inorganic Syntheses, vol. 2, p. 25 [PENDENTE_FONTE: conferir]",
+        "texto": "A acetilacetona (Hacac) é um ácido fraco e existe sobretudo na forma enol. O quelato só se forma quando ela perde o H⁺ e vira acac⁻: $\\ce{Al^3+ + 3 Hacac <=> [Al(acac)3] + 3 H+}$.\nA amônia consome esse H⁺ e empurra o equilíbrio para o complexo neutro, que é pouco solúvel em água e precipita. Por isso o pH sobe aos poucos durante a titulação.\nFonte do método: R. C. Young, $\\textit{Inorganic Syntheses}$, vol. 2, 1946, p. 25–26.",
+        "fonte": "R. C. Young, Inorganic Syntheses, vol. 2, 1946, p. 25–26",
         "revisao": "ia"
       },
       {

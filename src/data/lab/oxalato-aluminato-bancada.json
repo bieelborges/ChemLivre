@@ -144,7 +144,7 @@
     "razao_oxalato_por_permanganato": 2.5,
     "E0_CO2_H2C2O4_V": {
       "valor": -0.49,
-      "fonte": "[PENDENTE_FONTE] (valor da série eletroquímica do CRC Handbook, a conferir; não está no redox.json)",
+      "fonte": "Latimer / CRC Handbook of Chemistry and Physics, 84ª ed., Internet Version 2003–2004, Electrochemical Series, PDF p. 1217–1227",
       "revisao": "ia"
     },
     "E0_MnO4_Mn2_V": "vem de src/data/redox.json via src/lib/redox.ts (potencialPulando, cadeia do diagrama de Latimer em meio ácido)",
@@ -170,7 +170,7 @@
     "ion": "[Al(C2O4)3]3-",
     "geometria": "octaédrica; três oxalatos bidentados (κ²O,O′) formam três anéis de 5 membros com o Al(III)",
     "quiralidade": "três quelatos em hélice: isômeros Δ e Λ (enantiômeros); o sal racêmico cristaliza como mistura",
-    "fonte": "Chohan e Pritchard, Acta Cryst. C59, m187–m189, 2003 (estrutura cristalina de um sal de K3[Al(C2O4)3]); geometria octaédrica e quiralidade conferem com Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 9 [PENDENTE_FONTE: página impressa]",
+    "fonte": "Chohan e Pritchard, Acta Cryst. C59, m187–m189, 2003 (estrutura cristalina de um sal de K3[Al(C2O4)3]); geometria octaédrica D3 e enantiômeros Δ/Λ: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Seção 9.3.2, p. 315–318 (e Housecroft & Sharpe 2ª ed., p. 97)",
     "revisao": "ia"
   },
   "residuos": {
@@ -208,22 +208,22 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links oficiais do PubChem (busca por nome, seção GHS). Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. CID só onde já conferido na bancada 1; os demais ficam [PENDENTE_FONTE] até o Gabriel conferir.",
+    "_leia": "Links oficiais do PubChem (seção GHS). Classificação NÃO copiada: o aluno consulta o link e a FISPQ do fornecedor. Lista alinhada aos 7 reagentes com ficha na bancada 3D.",
     "lista": [
       {
         "nome": "KOH",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/potassium%20hydroxide#section=GHS-Classification"
+        "cid": 14797,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14797#section=GHS-Classification"
       },
       {
         "nome": "alumínio (raspas)",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/aluminum#section=GHS-Classification"
+        "cid": 5359268,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5359268#section=GHS-Classification"
       },
       {
         "nome": "ácido oxálico",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/oxalic%20acid#section=GHS-Classification"
+        "cid": 61373,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/61373#section=GHS-Classification"
       },
       {
         "nome": "etanol",
@@ -232,23 +232,18 @@
       },
       {
         "nome": "oxalato de sódio",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20oxalate#section=GHS-Classification"
+        "cid": 6125,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6125#section=GHS-Classification"
       },
       {
         "nome": "KMnO4",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/potassium%20permanganate#section=GHS-Classification"
+        "cid": 516875,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/516875#section=GHS-Classification"
       },
       {
         "nome": "H2SO4",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sulfuric%20acid#section=GHS-Classification"
-      },
-      {
-        "nome": "Na2CO3",
-        "cid": "[PENDENTE_FONTE]",
-        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/sodium%20carbonate#section=GHS-Classification"
+        "cid": 1118,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1118#section=GHS-Classification"
       }
     ],
     "revisao": "ia"
@@ -263,10 +258,13 @@
         "formula": "Al",
         "forma": "sólido",
         "cor": "#aeb4bb",
-        "pictogramas": [],
-        "palavra": "Atenção",
+        "pictogramas": [
+          "GHS02",
+          "GHS08"
+        ],
+        "palavra": "Perigo",
         "ficha": "alumínio (raspas)",
-        "nota": "pictogramas [PENDENTE_FONTE]: conferir na FISPQ do fornecedor"
+        "nota": "PubChem CID 5359268 (GHS Classification)"
       },
       {
         "id": "KOH",
@@ -276,25 +274,28 @@
         "cor": "#f1eee6",
         "pictogramas": [
           "GHS05",
-          "GHS07"
+          "GHS06",
+          "GHS07",
+          "GHS08"
         ],
         "palavra": "Perigo",
         "ficha": "KOH",
-        "nota": "pictogramas provisórios [PENDENTE_FONTE]: o link do PubChem é o que vale"
+        "nota": "PubChem CID 14797 (GHS Classification)"
       },
       {
         "id": "acido",
         "nome": "Ácido oxálico",
-        "formula": "H2C2O4",
+        "formula": "H2C2O4·2H2O",
         "forma": "sólido",
         "cor": "#fbfbf8",
         "pictogramas": [
           "GHS05",
-          "GHS07"
+          "GHS07",
+          "GHS08"
         ],
         "palavra": "Perigo",
         "ficha": "ácido oxálico",
-        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+        "nota": "PubChem CID 61373 (GHS Classification)"
       },
       {
         "id": "oxalatoNa",
@@ -303,11 +304,13 @@
         "forma": "sólido",
         "cor": "#fbfbf8",
         "pictogramas": [
-          "GHS07"
+          "GHS05",
+          "GHS07",
+          "GHS08"
         ],
-        "palavra": "Atenção",
+        "palavra": "Perigo",
         "ficha": "oxalato de sódio",
-        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+        "nota": "PubChem CID 6125 (GHS Classification)"
       },
       {
         "id": "kmno4",
@@ -318,11 +321,13 @@
         "pictogramas": [
           "GHS03",
           "GHS05",
+          "GHS07",
+          "GHS08",
           "GHS09"
         ],
         "palavra": "Perigo",
         "ficha": "KMnO4",
-        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+        "nota": "PubChem CID 516875 (GHS Classification)"
       },
       {
         "id": "h2so4",
@@ -331,11 +336,14 @@
         "forma": "líquido",
         "cor": "#eef2f6",
         "pictogramas": [
-          "GHS05"
+          "GHS05",
+          "GHS06",
+          "GHS08",
+          "GHS09"
         ],
         "palavra": "Perigo",
         "ficha": "H2SO4",
-        "nota": "pictogramas provisórios [PENDENTE_FONTE]"
+        "nota": "PubChem CID 1118 (GHS Classification)"
       }
     ],
     "bequer_100mL": {
