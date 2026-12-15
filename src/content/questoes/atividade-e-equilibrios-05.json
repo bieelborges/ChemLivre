@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "atividade-e-equilibrios",
+  "enunciado": "A $25\\ ^\\circ\\text{C}$, o iodato de bário (\\ce{Ba(IO3)2}, $K_{ps}^0 = 1{,}57 \\times 10^{-9}$) apresenta solubilidade molar real de aproximadamente $8{,}15 \\times 10^{-4}\\ \\text{mol L}^{-1}$ em água pura. O que acontece com sua solubilidade molar ao transferir o sólido para uma solução de \\ce{KNO3} $0{,}050\\ \\text{mol L}^{-1}$ em comparação com uma solução de \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$ (ambas com $\\mu \\approx 0{,}050\\ \\text{mol L}^{-1}$, onde $\\gamma_{\\text{Ba}^{2+}} = 0{,}46$ e $\\gamma_{\\text{IO}_3^-} = 0{,}82$)?",
+  "alternativas": [
+    {
+      "texto": "Em \\ce{KNO3} $0{,}050\\ \\text{mol L}^{-1}$, a solubilidade sobe para cerca de $1{,}08 \\times 10^{-3}\\ \\text{mol L}^{-1}$ pelo efeito salino; em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, ela despenca para cerca de $2{,}03 \\times 10^{-6}\\ \\text{mol L}^{-1}$ pelo efeito do íon comum, embora ainda seja ~3,2 vezes maior que o previsto sem considerar $\\gamma$.",
+      "correta": true,
+      "porque": "A μ = 0,050 mol L⁻¹, o produto aparente é $K'_{ps} = 1{,}57\\times 10^{-9}/(0{,}46\\times 0{,}82^2) = 5{,}08\\times 10^{-9}$. Em \\ce{KNO3} (sem íon comum), $S \\approx (K'_{ps}/4)^{1/3} \\approx 1{,}08\\times 10^{-3}\\ \\text{mol L}^{-1}$ (aumento de ~33% sobre a água pura). Em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, o excesso de \\ce{IO3-} impõe $S \\approx K'_{ps}/0{,}050^2 \\approx 2{,}03\\times 10^{-6}\\ \\text{mol L}^{-1}$: o íon comum domina em mais de duas ordens de grandeza, enquanto o efeito salino atenua parcialmente essa queda frente ao valor ideal $K_{ps}^0/0{,}050^2 = 6{,}28\\times 10^{-7}\\ \\text{mol L}^{-1}$."
+    },
+    {
+      "texto": "Como ambos os sais fornecem a mesma força iônica ($\\mu = 0{,}050\\ \\text{mol L}^{-1}$), a solubilidade do \\ce{Ba(IO3)2} cresce na mesma proporção tanto em \\ce{KNO3} quanto em \\ce{KIO3}.",
+      "correta": false,
+      "porque": "Ignora que \\ce{KIO3} libera o ânion \\ce{IO3-}, que participa diretamente da expressão $K'_{ps} = [\\ce{Ba^2+}][\\ce{IO3-}]^2$. A independência quanto à identidade do eletrólito vale apenas para eletrólitos inertes (sem íon em comum e sem reação paralela)."
+    },
+    {
+      "texto": "A solubilidade diminui nas duas soluções: o \\ce{K+} de ambos os sais reduz a fração de dissociação do sólido por efeito de massa.",
+      "correta": false,
+      "porque": "O íon \\ce{K+} não participa do equilíbrio do \\ce{Ba(IO3)2}. Ele apenas contribui para a força iônica, o que reduz $\\gamma_{\\text{Ba}^{2+}}$ e $\\gamma_{\\text{IO}_3^-}$ e aumenta $K'_{ps}$ — elevando a solubilidade em \\ce{KNO3}."
+    },
+    {
+      "texto": "Em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, o efeito do íon comum reduz $S$ exatamente para $K_{ps}^0 / 0{,}050^2 = 6{,}28 \\times 10^{-7}\\ \\text{mol L}^{-1}$, pois o efeito salino só atua quando não há íon comum.",
+      "correta": false,
+      "porque": "Mesmo quando há íon comum, o eletrólito adicionado também eleva a força iônica do meio e reduz os coeficientes de atividade ($\\gamma < 1$). Por isso, o cálculo sem atividade subestima a solubilidade real em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$ por um fator superior a três ($6{,}28\\times 10^{-7}$ vs $2{,}03\\times 10^{-6}\\ \\text{mol L}^{-1}$)."
+    }
+  ],
+  "dicas": [
+    "Calcule primeiro o produto de solubilidade aparente $K'_{ps} = K_{ps}^0 / (\\gamma_{\\text{Ba}^{2+}}\\gamma_{\\text{IO}_3^-}^2)$ para $\\mu = 0{,}050\\ \\text{mol L}^{-1}$.",
+    "Em \\ce{KNO3} (eletrólito inerte), vale $4S^3 = K'_{ps}$. Em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, vale $[\\ce{IO3-}] \\approx 0{,}050\\ \\text{mol L}^{-1}$ e $S = [\\ce{Ba^2+}] = K'_{ps} / 0{,}050^2$.",
+    "Compare o resultado com e sem coeficientes de atividade para ver como o efeito salino compensa parcialmente o efeito do íon comum."
+  ],
+  "resolucao": "A $\\mu = 0{,}050\\ \\text{mol L}^{-1}$ ($\\gamma_{\\text{Ba}^{2+}} = 0{,}46$ e $\\gamma_{\\text{IO}_3^-} = 0{,}82$ na Tabela 10.2 do Skoog), tem-se $K'_{ps} = 1{,}57\\times 10^{-9}/(0{,}46 \\times 0{,}82^2) = 5{,}08\\times 10^{-9}$. Na solução inerte de \\ce{KNO3}, $S \\approx (5{,}08\\times 10^{-9}/4)^{1/3} \\approx 1{,}08\\times 10^{-3}\\ \\text{mol L}^{-1}$, cerca de $33\\%$ maior que em água pura ($8{,}15\\times 10^{-4}\\ \\text{mol L}^{-1}$): é o efeito salino puro. Na solução de \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, o excesso de iodato ($[\\ce{IO3-}] \\approx 0{,}050\\ \\text{mol L}^{-1}$) suprime a dissolução por efeito do íon comum até $S \\approx 5{,}08\\times 10^{-9}/0{,}050^2 = 2{,}03\\times 10^{-6}\\ \\text{mol L}^{-1}$ — cerca de 400 vezes menor que em água pura, mas ainda ~3,2 vezes maior que o valor ideal $6{,}28\\times 10^{-7}\\ \\text{mol L}^{-1}$ obtido ao desprezar a força iônica.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 9 (efeito do íon comum, p. 243–244) e Cap. 10, Seção 10B.3 (p. 279–282)",
+    "dados": "K_ps0[Ba(IO3)2] = 1,57×10⁻⁹ (Skoog Apêndice 2, p. A-8); γ_Ba2+ = 0,46 e γ_IO3- = 0,82 a μ = 0,05 M (Skoog Tabela 10.2, p. 278)"
+  },
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "modulo": "atividade-e-equilibrios",
+  "enunciado": "A $25\\ ^\\circ\\text{C}$, três cátions coexistem numa solução de força iônica $\\mu = 0{,}050\\ \\text{mol L}^{-1}$: \\ce{Ag+} ($\\alpha = 0{,}25\\ \\text{nm}$, $\\gamma = 0{,}80$), \\ce{Ca^2+} ($\\alpha = 0{,}6\\ \\text{nm}$, $\\gamma = 0{,}48$) e \\ce{Fe^3+} ($\\alpha = 0{,}9\\ \\text{nm}$, $\\gamma = 0{,}24$). Com base na equação estendida de Debye–Hückel, $-\\log \\gamma_X = \\frac{0{,}51\\,Z_X^2\\sqrt{\\mu}}{1 + 3{,}3\\,\\alpha_X\\sqrt{\\mu}}$, qual interpretação explica corretamente o comportamento observado?",
+  "alternativas": [
+    {
+      "texto": "O fator $Z_X^2$ no numerador ($1$, $4$ e $9$) domina a queda de $\\gamma_X$ ao passar de $+1$ para $+3$, embora o diâmetro hidratado maior do \\ce{Fe^3+} ($0{,}9\\ \\text{nm}$) amorteça parte desse desvio.",
+      "correta": true,
+      "porque": "Na equação estendida, $-\\log\\gamma_X$ cresce com $Z_X^2$ (9 vezes maior para +3 que para +1), derrubando $\\gamma_{\\text{Fe}^{3+}}$ até 0,24. Ao mesmo tempo, $\\alpha_{\\text{Fe}^{3+}} = 0{,}9\\ \\text{nm}$ eleva o denominador $(1 + 3{,}3\\alpha_X\\sqrt{\\mu})$ para cerca de 1,66 (contra 1,18 no Ag+), impedindo uma queda ainda maior."
+    },
+    {
+      "texto": "O \\ce{Fe^3+} apresenta o menor coeficiente de atividade porque possui o maior diâmetro hidratado $\\alpha_X$, o que aumenta a blindagem no numerador da equação.",
+      "correta": false,
+      "porque": "Inverte o papel de $\\alpha_X$: o diâmetro hidratado está no DENOMINADOR $(1 + 3{,}3\\alpha_X\\sqrt{\\mu})$. Aumentar $\\alpha_X$ diminui $-\\log\\gamma_X$ e aproxima $\\gamma_X$ da unidade, suavizando o desvio em vez de agravá-lo."
+    },
+    {
+      "texto": "A diferença entre $0{,}80$, $0{,}48$ e $0{,}24$ é linear com a carga ($Z_X$) e independe de $\\alpha_X$ em $\\mu = 0{,}050\\ \\text{mol L}^{-1}$, valendo exatamente a lei limite.",
+      "correta": false,
+      "porque": "Duas falhas: a dependência é quadrática em $Z_X$ ($Z_X^2$), não linear; e em $\\mu = 0{,}050\\ \\text{mol L}^{-1}$ já se ultrapassou o limite $\\mu < 0{,}01\\ \\text{mol L}^{-1}$ da lei limite. Pela lei limite pura, $\\gamma_{\\text{Fe}^{3+}}$ cairia para $10^{-1{,}026} \\approx 0{,}094$, bem abaixo do valor real 0,24."
+    },
+    {
+      "texto": "Como $\\gamma_{\\text{Fe}^{3+}} = 0{,}24$, a atividade do ferro(III) fica maior que sua concentração molar, acelerando a precipitação de sais de \\ce{Fe^3+}.",
+      "correta": false,
+      "porque": "Confunde a relação $a_X = \\gamma_X [X]$: como $\\gamma_X < 1$, a atividade (concentração efetiva) é MENOR que a concentração analítica $[X]$, o que dificulta a associação iônica e aumenta a solubilidade de sais pouco solúveis."
+    }
+  ],
+  "dicas": [
+    "Observe onde aparecem $Z_X$ e $\\alpha_X$ na equação de Debye–Hückel: numerador versus denominador.",
+    "Calcule quanto vale $Z_X^2$ para \\ce{Ag+}, \\ce{Ca^2+} e \\ce{Fe^3+}, e compare com o efeito do termo $3{,}3\\,\\alpha_X\\sqrt{\\mu}$ em $\\mu = 0{,}050\\ \\text{mol L}^{-1}$ ($\\sqrt{\\mu} \\approx 0{,}224$).",
+    "Lembre-se de que a lei limite ($-\\log\\gamma_X = 0{,}51 Z_X^2 \\sqrt{\\mu}$) só vale para $\\mu < 0{,}01\\ \\text{mol L}^{-1}$."
+  ],
+  "resolucao": "A carga iônica entra ao quadrado no numerador ($Z_X^2 = 1, 4, 9$), explicando por que $\\gamma_X$ despenca de $0{,}80$ (\\ce{Ag+}) para $0{,}48$ (\\ce{Ca^2+}) e $0{,}24$ (\\ce{Fe^3+}) a $\\mu = 0{,}050\\ \\text{mol L}^{-1}$. O diâmetro efetivo hidratado $\\alpha_X$ cresce com a carga (pois íons mais carregados atraem maior camada de solvatação: $0{,}25\\ \\text{nm} \\to 0{,}6\\ \\text{nm} \\to 0{,}9\\ \\text{nm}$) e atua no denominador $(1 + 3{,}3\\alpha_X\\sqrt{\\mu})$, amortecendo parcialmente a redução de $\\gamma_X$ em relação à lei limite.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 10, Seção 10B.2, Eq. 10.5 (p. 277) e Tabela 10.2 (p. 278)",
+    "dados": "Diâmetros α_X e coeficientes γ_X em μ = 0,05 M de Ag⁺ (0,25 nm; 0,80), Ca²⁺ (0,6 nm; 0,48) e Fe³⁺ (0,9 nm; 0,24): Skoog, Tab. 10.2, p. 278"
+  },
+  "revisao": "ia"
+}

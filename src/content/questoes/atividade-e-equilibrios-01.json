@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "modulo": "atividade-e-equilibrios",
+  "enunciado": "No laboratório, quatro frascos contêm soluções aquosas de eletrólitos fortes a $0{,}050\\ \\text{mol L}^{-1}$ cada: \\ce{KCl}, \\ce{K2SO4}, \\ce{MgSO4} e \\ce{AlCl3}. Calcule a força iônica $\\mu = \\frac{1}{2}\\sum c_i Z_i^2$ de cada solução e associe-as em ordem crescente de $\\mu$.",
+  "itens": [
+    {
+      "id": "kcl",
+      "texto": "\\ce{KCl} $0{,}050\\ \\text{mol L}^{-1}$"
+    },
+    {
+      "id": "k2so4",
+      "texto": "\\ce{K2SO4} $0{,}050\\ \\text{mol L}^{-1}$"
+    },
+    {
+      "id": "mgso4",
+      "texto": "\\ce{MgSO4} $0{,}050\\ \\text{mol L}^{-1}$"
+    },
+    {
+      "id": "alcl3",
+      "texto": "\\ce{AlCl3} $0{,}050\\ \\text{mol L}^{-1}$"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "pos1",
+      "texto": "1º lugar (menor força iônica)"
+    },
+    {
+      "id": "pos2",
+      "texto": "2º lugar"
+    },
+    {
+      "id": "pos3",
+      "texto": "3º lugar"
+    },
+    {
+      "id": "pos4",
+      "texto": "4º lugar (maior força iônica)"
+    }
+  ],
+  "resposta": {
+    "kcl": "pos1",
+    "k2so4": "pos2",
+    "mgso4": "pos3",
+    "alcl3": "pos4"
+  },
+  "dicas": [
+    "Lembre-se de multiplicar a concentração de cada íon pelo quadrado de sua carga ($Z_i^2$), considerando também quantos íons são liberados na dissociação.",
+    "Para um sal 1:2 como \\ce{K2SO4} a concentração $c$, tem-se $[\\ce{K+}] = 2c$ (carga $+1$) e $[\\ce{SO4^2-}] = c$ (carga $-2$).",
+    "Os fatores multiplicadores sobre $c$ seguem a Tabela 10.1 do Skoog: 1:1 dá $1c$; 1:2 dá $3c$; 2:2 dá $4c$; 3:1 dá $6c$."
+  ],
+  "resolucao": "Aplicando $\\mu = \\frac{1}{2}\\sum c_i Z_i^2$ com $c = 0{,}050\\ \\text{mol L}^{-1}$: para \\ce{KCl} (1:1), $\\mu = \\frac{1}{2}(0{,}050\\cdot 1^2 + 0{,}050\\cdot 1^2) = 0{,}050\\ \\text{mol L}^{-1}$; para \\ce{K2SO4} (1:2), $\\mu = \\frac{1}{2}(0{,}100\\cdot 1^2 + 0{,}050\\cdot 2^2) = 0{,}150\\ \\text{mol L}^{-1}$; para \\ce{MgSO4} (2:2), $\\mu = \\frac{1}{2}(0{,}050\\cdot 2^2 + 0{,}050\\cdot 2^2) = 0{,}200\\ \\text{mol L}^{-1}$; e para \\ce{AlCl3} (3:1), $\\mu = \\frac{1}{2}(0{,}050\\cdot 3^2 + 0{,}150\\cdot 1^2) = 0{,}300\\ \\text{mol L}^{-1}$. Erro comum: contar só o número de íons por fórmula (MgSO4 daria 2 e AlCl3 daria 4), sem ponderar pelo quadrado da carga Z²; assim o MgSO4 ficaria abaixo do K2SO4, quando na verdade fica acima.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 10, Seção 10A.2, Eq. 10.1 (p. 273) e Tabela 10.1 (p. 274)",
+    "dados": "Fatores de força iônica 1c, 3c, 4c e 6c da Tabela 10.1 (p. 274) aplicados à concentração original c = 0,050 mol/L"
+  },
+  "revisao": "ia"
+}

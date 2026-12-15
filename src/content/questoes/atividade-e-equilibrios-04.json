@@ -1,0 +1,55 @@
+{
+  "tipo": "diagrama",
+  "modulo": "atividade-e-equilibrios",
+  "enunciado": "Uma solução aquosa preparada pela dissolução conjunta de \\ce{NaHCO3} e \\ce{CaCl2} contém as espécies \\ce{Na+}, \\ce{Ca^2+}, \\ce{H3O+}, \\ce{Cl-}, \\ce{HCO3-}, \\ce{CO3^2-}, \\ce{OH-} e \\ce{H2CO3}. Complete as etapas para montar o balanço de carga correto do sistema.",
+  "lacunas": [
+    {
+      "rotulo": "Coeficiente de [Ca²⁺] no lado das cargas positivas",
+      "opcoes": [
+        "1",
+        "2",
+        "1/2"
+      ],
+      "correta": "2"
+    },
+    {
+      "rotulo": "Espécies do sistema carbonato incluídas no balanço de carga",
+      "opcoes": [
+        "HCO₃⁻ e CO₃²⁻ (com fator 2 em CO₃²⁻)",
+        "H₂CO₃, HCO₃⁻ e CO₃²⁻",
+        "apenas HCO₃⁻"
+      ],
+      "correta": "HCO₃⁻ e CO₃²⁻ (com fator 2 em CO₃²⁻)"
+    },
+    {
+      "rotulo": "Íons provenientes da autoionização da água presentes na igualdade",
+      "opcoes": [
+        "H₃O⁺ (à esquerda) e OH⁻ (à direita)",
+        "nenhum, pois a água é eletricamente neutra",
+        "apenas OH⁻, porque HCO₃⁻ torna o meio básico"
+      ],
+      "correta": "H₃O⁺ (à esquerda) e OH⁻ (à direita)"
+    },
+    {
+      "rotulo": "Equação completa do balanço de carga",
+      "opcoes": [
+        "[Na⁺] + 2[Ca²⁺] + [H₃O⁺] = [Cl⁻] + [HCO₃⁻] + 2[CO₃²⁻] + [OH⁻]",
+        "[Na⁺] + [Ca²⁺] + [H₃O⁺] = 2[Cl⁻] + [HCO₃⁻] + [CO₃²⁻] + [OH⁻]",
+        "[Na⁺] + 2[Ca²⁺] + [H₃O⁺] = [Cl⁻] + [HCO₃⁻] + 2[CO₃²⁻] + [H₂CO₃] + [OH⁻]"
+      ],
+      "correta": "[Na⁺] + 2[Ca²⁺] + [H₃O⁺] = [Cl⁻] + [HCO₃⁻] + 2[CO₃²⁻] + [OH⁻]"
+    }
+  ],
+  "dicas": [
+    "O balanço de carga iguala mol/L de cargas positivas a mol/L de cargas negativas: multiplique a molaridade de cada íon pelo valor absoluto de sua carga.",
+    "Moléculas eletricamente neutras, como \\ce{H2CO3}, têm carga zero e nunca entram no balanço de carga.",
+    "O íon \\ce{Cl-} tem carga $-1$, portanto seu coeficiente no balanço de carga é 1 (não o duplique por causa da fórmula \\ce{CaCl2}; a estequiometria entra no balanço de massa)."
+  ],
+  "resolucao": "A neutralidade elétrica exige que $\\sum z_+ [C^{z+}] = \\sum |z_-| [A^{z-}]$. Cada mol de \\ce{Ca^2+} contribui com 2 mol de carga positiva e cada mol de \\ce{CO3^2-} com 2 mol de carga negativa; \\ce{Na+}, \\ce{H3O+}, \\ce{Cl-}, \\ce{HCO3-} e \\ce{OH-} têm módulo de carga igual a 1, enquanto a molécula neutra \\ce{H2CO3} não contribui. Portanto, a equação exata é $[\\ce{Na+}] + 2[\\ce{Ca^2+}] + [\\ce{H3O+}] = [\\ce{Cl-}] + [\\ce{HCO3-}] + 2[\\ce{CO3^2-}] + [\\ce{OH-}]$. Erros clássicos são multiplicar $[\\ce{Cl-}]$ por 2 (confundindo balanço de carga com estequiometria de \\ce{CaCl2}) ou incluir $[\\ce{H2CO3}]$.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 11, Seção 11A.2, p. 288–289",
+    "dados": "regra de multiplicar cada concentração pela carga, aplicada à mistura NaHCO3 + CaCl2 (exemplo nosso)"
+  },
+  "revisao": "ia"
+}

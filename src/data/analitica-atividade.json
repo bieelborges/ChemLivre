@@ -1,0 +1,86 @@
+{
+  "_leia": "Dados do módulo 3 da trilha Analítica (Força iônica, atividade e equilíbrios simultâneos). Fontes: Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005) [Skoog-Fund8; a cópia do acervo é a edição em ESPANHOL com OCR; as páginas citadas são as dos cabeçalhos dessa cópia] e CRC Handbook (arquivo local com rodapé © 2000; só se conhece a página do PDF, a impressa é [PENDENTE_FONTE]). DIVERGÊNCIA DO CONTRATO: o contrato manda usar o CRC como fonte principal de Kps; aqui o Kps usado é o do Apêndice 2 do Skoog (é o que reproduz o Exemplo 10.4); o CRC fica ao lado em ksp_crc para comparação, e só entra como valor usado onde o OCR do Skoog não permite ler o expoente (La(IO3)3 e Ni(OH)2). Os coeficientes gamma da Tab. 10.2 foram copiados linha a linha do texto extraído e conferidos contra a Eq. 10.5 nos testes. Exemplos de eletrólito, concentrações das soluções da balança e pares de cátions são NOSSOS (declarado em cada bloco).",
+  "constantes_dh": {
+    "A": 0.51,
+    "B": 3.3,
+    "mu_limite": 0.1,
+    "mu_lei_limite": 0.01,
+    "fonte": "Skoog-Fund8, Eq. 10.5 (a 25 °C, 0,51 e 3,3 nm⁻¹), p. 277; faixa μ ≤ 0,1 M: p. 276–277; com μ < 0,01 M o segundo termo do denominador é pequeno (lei limite): p. 277",
+    "revisao": "ia"
+  },
+  "mu_tabela": [0.001, 0.005, 0.01, 0.05, 0.1],
+  "ions": [
+    { "id": "H3O+", "rotulo": "H₃O⁺", "z": 1, "alfa_nm": 0.9, "gamma": [0.967, 0.934, 0.913, 0.85, 0.83] },
+    { "id": "Li+", "rotulo": "Li⁺", "z": 1, "alfa_nm": 0.6, "gamma": [0.966, 0.93, 0.907, 0.83, 0.8] },
+    { "id": "Na+", "rotulo": "Na⁺", "z": 1, "alfa_nm": 0.4, "gamma": [0.965, 0.927, 0.902, 0.82, 0.77], "nota": "linha 0,4–0,45 nm da tabela; a Eq. 10.5 reproduz a linha com 0,4" },
+    { "id": "IO3-", "rotulo": "IO₃⁻", "z": -1, "alfa_nm": 0.4, "gamma": [0.965, 0.927, 0.902, 0.82, 0.77], "nota": "linha 0,4–0,45 nm da tabela; a Eq. 10.5 reproduz a linha com 0,4" },
+    { "id": "OH-", "rotulo": "OH⁻", "z": -1, "alfa_nm": 0.35, "gamma": [0.965, 0.926, 0.9, 0.81, 0.76] },
+    { "id": "K+", "rotulo": "K⁺", "z": 1, "alfa_nm": 0.3, "gamma": [0.965, 0.925, 0.899, 0.81, 0.75] },
+    { "id": "Cl-", "rotulo": "Cl⁻", "z": -1, "alfa_nm": 0.3, "gamma": [0.965, 0.925, 0.899, 0.81, 0.75] },
+    { "id": "NO3-", "rotulo": "NO₃⁻", "z": -1, "alfa_nm": 0.3, "gamma": [0.965, 0.925, 0.899, 0.81, 0.75] },
+    { "id": "Ag+", "rotulo": "Ag⁺", "z": 1, "alfa_nm": 0.25, "gamma": [0.965, 0.925, 0.897, 0.8, 0.75] },
+    { "id": "Mg2+", "rotulo": "Mg²⁺", "z": 2, "alfa_nm": 0.8, "gamma": [0.872, 0.756, 0.69, 0.52, 0.44] },
+    { "id": "Ca2+", "rotulo": "Ca²⁺", "z": 2, "alfa_nm": 0.6, "gamma": [0.87, 0.748, 0.676, 0.48, 0.4] },
+    { "id": "Ni2+", "rotulo": "Ni²⁺", "z": 2, "alfa_nm": 0.6, "gamma": [0.87, 0.748, 0.676, 0.48, 0.4] },
+    { "id": "Ba2+", "rotulo": "Ba²⁺", "z": 2, "alfa_nm": 0.5, "gamma": [0.869, 0.743, 0.668, 0.46, 0.38] },
+    { "id": "Pb2+", "rotulo": "Pb²⁺", "z": 2, "alfa_nm": 0.45, "gamma": [0.868, 0.741, 0.665, 0.45, 0.36] },
+    { "id": "C2O4 2-", "rotulo": "C₂O₄²⁻", "z": -2, "alfa_nm": 0.45, "gamma": [0.868, 0.741, 0.665, 0.45, 0.36] },
+    { "id": "SO4 2-", "rotulo": "SO₄²⁻", "z": -2, "alfa_nm": 0.45, "gamma": [0.868, 0.741, 0.665, 0.45, 0.36], "nota": "o livro lista SO₄²⁻ na linha 0,45 (Pb²⁺, CO₃²⁻, SO₄²⁻, C₂O₄²⁻); a linha 0,40 é Hg₂²⁺, S₂O₃²⁻, CrO₄²⁻, HPO₄²⁻" },
+    { "id": "Al3+", "rotulo": "Al³⁺", "z": 3, "alfa_nm": 0.9, "gamma": [0.737, 0.54, 0.443, 0.24, 0.18] },
+    { "id": "Fe3+", "rotulo": "Fe³⁺", "z": 3, "alfa_nm": 0.9, "gamma": [0.737, 0.54, 0.443, 0.24, 0.18] },
+    { "id": "La3+", "rotulo": "La³⁺", "z": 3, "alfa_nm": 0.9, "gamma": [0.737, 0.54, 0.443, 0.24, 0.18] },
+    { "id": "PO4 3-", "rotulo": "PO₄³⁻", "z": -3, "alfa_nm": 0.4, "gamma": [0.726, 0.505, 0.394, 0.16, 0.095] }
+  ],
+  "fonte_ions": "Skoog-Fund8, Tab. 10.2 (coeficientes de atividade de íons a 25 °C, reproduzida de Kielland, 1937), p. 278. Cada íon herda a linha do livro em que aparece; a leitura de SO₄²⁻ na linha 0,45 foi conferida contra a Eq. 10.5.",
+  "sais": [
+    { "id": "AgCl", "rotulo": "AgCl", "tipo": "1:1", "cation": "Ag+", "anion": "Cl-", "m": 1, "n": 1, "ksp": 1.82e-10, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7", "ksp_crc": null, "revisao": "ia" },
+    { "id": "Ba(IO3)2", "rotulo": "Ba(IO₃)₂", "tipo": "2:1", "cation": "Ba2+", "anion": "IO3-", "m": 1, "n": 2, "ksp": 1.57e-9, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-8 (usado no Exemplo 10.4, p. 279–280)", "ksp_crc": 4.01e-9, "ksp_crc_fonte": "CRC Handbook (© 2000), Solubility Product Constants, PDF p. 1313 (anidro; monoidratado 1,67e-9); página impressa [PENDENTE_FONTE]", "revisao": "ia" },
+    { "id": "La(IO3)3", "rotulo": "La(IO₃)₃", "tipo": "3:1", "cation": "La3+", "anion": "IO3-", "m": 1, "n": 3, "ksp": 7.5e-12, "ksp_fonte": "CRC Handbook (© 2000), Solubility Product Constants, PDF p. 1314; página impressa [PENDENTE_FONTE]. O Skoog (A-8) traz o sal, mas o expoente é ilegível no OCR", "ksp_crc": 7.5e-12, "revisao": "ia" },
+    { "id": "PbSO4", "rotulo": "PbSO₄", "tipo": "2:2", "cation": "Pb2+", "anion": "SO4 2-", "m": 1, "n": 1, "ksp": 1.6e-8, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-8", "ksp_crc": 2.53e-8, "ksp_crc_fonte": "CRC Handbook (© 2000), PDF p. 1314; página impressa [PENDENTE_FONTE]", "revisao": "ia" }
+  ],
+  "eletrolitos_inertes": [
+    { "id": "KNO3", "rotulo": "KNO₃", "tipo": "1:1", "fator_mu": 1, "ions": ["K+", "NO3-"], "fonte": "fator μ = c: Skoog-Fund8, Tab. 10.1, p. 274" },
+    { "id": "MgSO4", "rotulo": "MgSO₄", "tipo": "2:2", "fator_mu": 4, "ions": ["Mg2+", "SO4 2-"], "fonte": "fator μ = 4c: Skoog-Fund8, Tab. 10.1, p. 274" }
+  ],
+  "hidroxidos": [
+    { "id": "Fe(OH)3", "rotulo": "Fe(OH)₃", "cation": "Fe³⁺", "n": 3, "ksp": 2e-39, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7; Exemplo 11.10, p. 304", "ksp_crc": 2.79e-39, "ksp_crc_fonte": "CRC Handbook (© 2000), PDF p. 1314; página impressa [PENDENTE_FONTE]", "revisao": "ia" },
+    { "id": "Mg(OH)2", "rotulo": "Mg(OH)₂", "cation": "Mg²⁺", "n": 2, "ksp": 7.1e-12, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7; Exemplo 11.10, p. 304", "ksp_crc": 5.61e-12, "ksp_crc_fonte": "CRC Handbook (© 2000), PDF p. 1314; página impressa [PENDENTE_FONTE]", "revisao": "ia" },
+    { "id": "Ni(OH)2", "rotulo": "Ni(OH)₂", "cation": "Ni²⁺", "n": 2, "ksp": 5.48e-16, "ksp_fonte": "CRC Handbook (© 2000), Solubility Product Constants, PDF p. 1315; página impressa [PENDENTE_FONTE]. O Skoog (A-7) traz o sal, mas o expoente é ilegível no OCR", "ksp_crc": 5.48e-16, "revisao": "ia" }
+  ],
+  "oxalato_de_calcio": {
+    "ksp": 1.7e-9,
+    "ksp_fonte": "Skoog-Fund8, Apêndice 2 (CaC₂O₄·H₂O), p. A-8; Exemplo 11.7, p. 296",
+    "ksp_crc": 2.32e-9,
+    "ksp_crc_fonte": "CRC Handbook (© 2000), CaC₂O₄·H₂O, PDF p. 1313; página impressa [PENDENTE_FONTE]",
+    "ka1": 0.056,
+    "ka2": 5.42e-5,
+    "ka_fonte": "Skoog-Fund8, Apêndice 3, p. A-9; Exemplo 11.7, p. 296–297 (K₁ = 5,60 × 10⁻², K₂ = 5,42 × 10⁻⁵)",
+    "revisao": "ia"
+  },
+  "agua": { "kw": 1e-14, "fonte": "Skoog-Fund8, Recuadro 11.1, Eq. 11.20, p. 298 (1,00 × 10⁻¹⁴ a 25 °C)" },
+  "acido_acetico": { "ka": 1.75e-5, "fonte": "Skoog-Fund8, Apêndice 3, p. A-9", "revisao": "ia" },
+  "livro": {
+    "ex_10_1": { "descricao": "KNO₃ 0,1 M tem μ = 0,1 M; Na₂SO₄ 0,1 M tem μ = 0,3 M", "mu_kno3": 0.1, "mu_na2so4": 0.3, "fonte": "Skoog-Fund8, Exemplo 10.1, p. 273" },
+    "ex_10_2": { "descricao": "0,05 M KNO₃ + 0,1 M Na₂SO₄: μ = 0,35 M", "mu": 0.35, "fonte": "Skoog-Fund8, Exemplo 10.2, p. 273" },
+    "ex_10_3": { "mu": 0.085, "alfa_nm": 0.5, "z": 2, "gamma_eq": 0.40, "gamma_interp": 0.404, "fonte": "Skoog-Fund8, Exemplo 10.3, p. 278–279 (γ do íon de 0,5 nm e carga 2 em μ = 0,085 M: 0,40 pela Eq. 10.5 e 0,404 por interpolação)" },
+    "ex_10_4": { "descricao": "Ba(IO₃)₂ em Mg(IO₃)₂ 0,033 M", "c_mg_iodato": 0.033, "mu": 0.099, "gamma_ba": 0.38, "gamma_iodato": 0.77, "kps_aparente": 6.97e-9, "s_real": 1.6e-6, "s_sem_atividade": 3.6e-7, "erro_pct": -77, "fonte": "Skoog-Fund8, Exemplo 10.4, p. 279–280" },
+    "ex_11_7": { "descricao": "CaC₂O₄ com pH fixo em 4,00", "ph": 4.0, "fator": 2.85, "s": 7.0e-5, "fonte": "Skoog-Fund8, Exemplo 11.7, p. 296–297" },
+    "ex_11_10": { "descricao": "Fe³⁺ e Mg²⁺ a 0,10 M como hidróxidos; critério: restar 1 parte em 1000", "c0": 0.1, "restante_fe": 1e-4, "oh_min": 3e-12, "oh_max_mg": 8.4e-6, "fonte": "Skoog-Fund8, Exemplo 11.10, p. 304–305" }
+  },
+  "pares_separacao": {
+    "_nota": "Pares de hidróxidos para a cena 6. As concentrações iniciais (0,10 M) são as do Exemplo 11.10; o par Fe/Ni e o par Ni/Mg são NOSSOS (mesmo método, mesma fonte do critério). O critério de precipitação 'quantitativa' é arbitrário e depende do objetivo (Skoog-Fund8, p. 304).",
+    "pares": [
+      { "id": "fe-mg", "primeiro": "Fe(OH)3", "segundo": "Mg(OH)2", "c0": 0.1 },
+      { "id": "fe-ni", "primeiro": "Fe(OH)3", "segundo": "Ni(OH)2", "c0": 0.1 },
+      { "id": "ni-mg", "primeiro": "Ni(OH)2", "segundo": "Mg(OH)2", "c0": 0.1 }
+    ],
+    "criterios": [0.01, 0.001, 0.0001],
+    "revisao": "ia"
+  },
+  "balanca": {
+    "_nota": "Soluções do módulo BalancoMassaECarga: concentrações calculadas pelo modelo (src/lib/analitica-atividade.ts) a partir das constantes acima; as concentrações analíticas (0,010 M, 0,100 M, 0,050 M) são exemplos NOSSOS.",
+    "mgcl2_c": 0.01,
+    "tampao_acetico": { "c_acido": 0.1, "c_acetato_sodio": 0.05 },
+    "revisao": "ia"
+  }
+}
