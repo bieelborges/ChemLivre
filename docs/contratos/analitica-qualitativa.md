@@ -1,11 +1,15 @@
 # Contrato do módulo 4 (Analítica): Análise Qualitativa — Separação Sistemática de Cátions e Ânions (`analise-qualitativa`)
 
+> Revisado em 2026-12-14 (revisor-de-docs).
+
 > Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`acidos` (verde)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-qualitativa.md`. Plano: `docs/PLANO_ANALITICA.md`, módulo 4.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Seção 11C (p. 304–307), Seção 30A (p. 918–921) e Apêndices 2 e 4 (p. A-7 e A-11).
-- **CRC-84** (*CRC Handbook*, 84ª ed.): $K_{sp}$ de cloretos, sulfetos, hidróxidos e carbonatos (p. 8-117 a 8-119) e $pK_a$ de $\text{H}_2\text{S}$, $\text{NH}_4^+$, $\text{H}_2\text{CO}_3$ (p. 8-43).
+- **CRC-84** (*CRC Handbook*, 84ª ed.): $K_{sp}$ de cloretos, sulfetos, hidróxidos e carbonatos (p. 8-117 a 8-119) e $pK_a$ de $\text{H}_2\text{S}$, $\text{NH}_4^+$, $\text{H}_2\text{CO}_3$ (p. 8-44).
 - **NIST ASD** (https://physics.nist.gov/asd) + **Miessler 5ª ed. / Housecroft 2ª ed.**: comprimentos de onda de ensaio de chama e complexos confirmatórios.
+
+- **Aviso de fonte (revisor, 14/12/2026):** Skoog-Fund8 Seção 30A (p. 918–921, conferida) cobre separação por controle de acidez, sulfetos, cloreto/sulfato e precipitantes orgânicos, mas **não** traz o esquema dos 5 grupos (Grupos IV e V, $(\text{NH}_4)_2\text{CO}_3$) nem a marcha de ânions. Esses trechos, as cores dos precipitados e os $K_{ps}$ de cada grupo ficam `[PENDENTE_FONTE]` até haver página de livro de qualitativa no acervo (ou página conferida de Housecroft/Miessler).
 
 ## 1. Dados: `src/data/analitica-qualitativa.json`
 - `grupos_cations`: Grupos I a V com reagente precipitante, condição de pH/tampão, cátions representativos, $K_{ps}$, cor + descrição textual do precipitado e reação confirmatória.

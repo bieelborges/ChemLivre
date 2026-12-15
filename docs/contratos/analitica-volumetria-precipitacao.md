@@ -1,5 +1,7 @@
 # Contrato do módulo 6 (Analítica): Volumetria de Precipitação — Argentometria (`volumetria-precipitacao`)
 
+> Revisado em 2026-12-14 (revisor-de-docs).
+
 > Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`solidos` (âmbar)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-precipitacao.md`. Plano: `docs/PLANO_ANALITICA.md`, Trilha 2, módulo 6.
 
 ## 0. Fontes já localizadas

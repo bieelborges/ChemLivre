@@ -1,10 +1,12 @@
 # Mapa de fontes: Analítica M9, Equilíbrio Eletroquímico e Volumetria Redox (`volumetria-redox`)
 
+> Revisado em 2026-12-14 (revisor-de-docs).
+
 Data: 14/12/2026 · Dados previstos: `src/data/analitica-volumetria-redox.json` (`"revisao": "ia"`).
 Fontes no acervo:
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Caps. 18, 19 e 20 (p. 497–596: potenciais formais $E^{\circ\prime}$ p. 523; construção de curvas redox simétricas e assimétricas p. 546–559; indicadores redox Tab. 19.3/p. 560–563; redutores auxiliares Tab. 20.1 p. 571; oxidantes padrão Tab. 20.3 p. 575 e iodometria p. 572–575, 581–588); Apêndice 5 (p. A-13).
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002): Apêndice 3 (p. 772–774: potenciais-padrão e potenciais formais).
-- **CRC-84** (*CRC Handbook*, 84ª ed.): *Electrochemical Series* (p. 8-20 a 8-29) e CODATA ($R$, $F$).
+- **CRC-84** (*CRC Handbook*, 84ª ed.): *Electrochemical Series* (PDF 1218–1227 do arquivo local; página impressa `[PENDENTE_FONTE]`, ver `docs/fontes/redox.md`) e CODATA ($R$, $F$).
 
 ## Tópicos por cena
 
@@ -22,4 +24,4 @@ Fontes no acervo:
 - indicador redox verdadeiro × específico → Skoog-Fund8 p. 560–562
 - redutor de Walden × redutor de Jones → Skoog-Fund8 p. 570–571
 - iodimetria × iodometria → Skoog-Fund8 p. 572 e 585
-- reagente de Karl Fischer (estequiometria $\text{I}_2/\text{SO}_2/\text{H}_2\text{O}$) → Skoog-Fund8 p. 589
+- reagente de Karl Fischer (estequiometria $\text{I}_2/\text{SO}_2/\text{H}_2\text{O}$) → Skoog-Fund8 Seção 20C.5, p. 590 (nenhuma cena do M9 o cobre; ver nota no relatório)

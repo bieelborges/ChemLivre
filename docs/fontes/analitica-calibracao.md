@@ -1,10 +1,12 @@
 # Mapa de fontes: Analítica M2, Amostragem, Padronização e Calibração (`analitica-02-calibracao`)
 
+> Revisado em 2026-12-14 (revisor-de-docs).
+
 Data: 13/12/2026 · Dados previstos: `src/data/analitica-calibracao.json` (tudo `"revisao": "ia"`).
 Fontes no acervo:
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Cap. 8 (p. 179–228).
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002): Cap. 1 Seções 1D–1E (p. 25–31, Tab. 1-3).
-- Escopo de curso UFSC (só escopo, não citar): `QMC5309` (Aulas 10 e 11: Regressão Linear).
+- Escopo curricular (só escopo, nunca citar): ementa de disciplina de graduação; sem código nem título interno.
 
 ## Tópicos por cena
 

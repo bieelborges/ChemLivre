@@ -1,15 +1,17 @@
 # Contrato do módulo 9 (Analítica): Equilíbrio Eletroquímico e Volumetria Redox (`volumetria-redox`)
 
+> Revisado em 2026-12-14 (revisor-de-docs).
+
 > Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`redox` (roxo)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-redox.md`. Plano: `docs/PLANO_ANALITICA.md`, Trilha 2, módulo 9 (fecha a Trilha de Química Analítica).
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Caps. 18, 19 e 20 (p. 497–596) e Apêndice 5 (p. A-13).
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002): Apêndice 3 (p. 772–774).
-- **CRC-84** (*CRC Handbook*, 84ª ed.): *Electrochemical Series* (p. 8-20 a 8-29).
-- Ponte direta: Módulo 7 da Inorgânica (`src/lib/redox.ts` e `src/data/redox.json`).
+- **CRC-84** (*CRC Handbook*, 84ª ed.): *Electrochemical Series* (PDF 1218–1227 do arquivo local; página impressa `[PENDENTE_FONTE]`, como em `docs/fontes/redox.md`).
+- Ponte direta: Módulo 7 da Inorgânica (`src/lib/redox.ts` e `src/data/redox.json`). Reaproveitável: `FARADAY`, `INCLINACAO_NERNST`; `redox.ts` NÃO tem curva de titulação nem $E_{PE}$ (escrever no modelo novo).
 
 ## 1. Dados: `src/data/analitica-volumetria-redox.json`
-- `pares_redox_formais`: potenciais-padrão $E^\circ$ (**CRC-84** p. 8-20) e potenciais formais $E^{\circ\prime}$ em $\text{HCl } 1\text{ M}$, $\text{H}_2\text{SO}_4\ 1\text{ M}$ e $\text{HClO}_4\ 1\text{ M}$ para $\text{Fe}^{3+}/\text{Fe}^{2+}$, $\text{Ce}^{4+}/\text{Ce}^{3+}$, $\text{MnO}_4^-/\text{Mn}^{2+}$, $\text{Cr}_2\text{O}_7^{2-}/\text{Cr}^{3+}$, $\text{I}_3^-/\text{I}^-$ e $\text{S}_4\text{O}_6^{2-}/\text{S}_2\text{O}_3^{2-}$ (Skoog-Fund8 Ap. 5 p. A-13 / Skoog-Inst5 Ap. 3 p. 772).
+- `pares_redox_formais`: potenciais-padrão $E^\circ$ (**CRC-84**, *Electrochemical Series*; página impressa `[PENDENTE_FONTE]`) e potenciais formais $E^{\circ\prime}$ em $\text{HCl } 1\text{ M}$, $\text{H}_2\text{SO}_4\ 1\text{ M}$ e $\text{HClO}_4\ 1\text{ M}$ para $\text{Fe}^{3+}/\text{Fe}^{2+}$, $\text{Ce}^{4+}/\text{Ce}^{3+}$, $\text{MnO}_4^-/\text{Mn}^{2+}$, $\text{Cr}_2\text{O}_7^{2-}/\text{Cr}^{3+}$, $\text{I}_3^-/\text{I}^-$ e $\text{S}_4\text{O}_6^{2-}/\text{S}_2\text{O}_3^{2-}$ (Skoog-Fund8 Ap. 5 p. A-13 / Skoog-Inst5 Ap. 3 p. 772).
 - `indicadores_redox` (ferroína, difenilamina sulfonato, azul de metileno, amido) e `redutores_auxiliares_tab_20_1` (Walden × Jones, p. 571). Tudo com `fonte` e `"revisao": "ia"`.
 
 ## 2. Modelo puro: `src/lib/analitica-volumetria-redox.ts` + `.test.ts`
@@ -35,7 +37,7 @@
 5. `diagrama`: selecionar o indicador redox cuja faixa $E_{\text{In}}^\circ \pm 0{,}059\text{ V}$ cai integralmente dentro do salto vertical da titulação em meio sulfúrico.
 
 ## 6. Decisões recomendadas para o Gabriel
-1. **Convenção de sinal e referência:** exibir todos os potenciais em Volts versus **EPH** (Eletrodo Padrão de Hidrogênio), com nota de conversão rápida para $\text{Ag/AgCl}$ ($+0{,}197\text{ V}$) e ECS ($+0{,}241\text{ V}$) fazendo a ponte direta para o Módulo 1 da **Trilha 3 (Análise Instrumental)**. **Recomendo aprovar.**
+1. **Convenção de sinal e referência:** exibir todos os potenciais em Volts versus **EPH** (Eletrodo Padrão de Hidrogênio), com nota de conversão rápida para $\text{Ag/AgCl}$ ($+0{,}197\text{ V}$) e ECS ($+0{,}241\text{ V}$) fazendo a ponte direta para o M10 `potenciometria` (1º módulo da Trilha 3, Análise Instrumental). **Recomendo aprovar.**
 
 ## 7. Custo planejado
 ≈ 0,85 de um módulo médio.

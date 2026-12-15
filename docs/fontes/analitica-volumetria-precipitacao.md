@@ -1,5 +1,7 @@
 # Mapa de fontes: Analítica M6, Volumetria de Precipitação — Argentometria (`volumetria-precipitacao`)
 
+> Revisado em 2026-12-14 (revisor-de-docs).
+
 Data: 14/12/2026 · Dados previstos: `src/data/analitica-volumetria-precipitacao.json` (`"revisao": "ia"`).
 Fontes no acervo:
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Cap. 13 (p. 341–372: Tab. 13.1 e Fig. 13.3 derivadas p. 355–357; Tab. 13.2 curva $\text{pAg}$ p. 358; misturas de haletos p. 363–364; métodos de Mohr, Fajans e Volhard p. 365–368).
