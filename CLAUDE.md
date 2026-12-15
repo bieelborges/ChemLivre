@@ -4,7 +4,7 @@
 
 ## 1. Projeto e autor
 - **Chem Livre** (`chemlivre.com.br`, repo público `bieelborges/ChemLivre`): Química de nível superior gratuita, visual e espacial.
-- **Stack:** Astro 7 (`base: '/ChemLivre'`, links via `url()` de `src/lib/caminhos.ts`), Svelte 5, KaTeX + mhchem (`\ce{...}`), 3Dmol.js 2.5.5, Three.js, Vitest.
+- **Stack:** Astro 7 (domínio próprio `chemlivre.com.br`, `base: '/'`, links via `url()` de `src/lib/caminhos.ts`), Svelte 5, KaTeX + mhchem (`\ce{...}`), 3Dmol.js 2.5.5, Three.js, Vitest.
 - **Autor:** Gabriel Borges (licenciado em Química, UFSC), aprendendo programação; idioma **pt-BR**.
 
 ## 2. Economia de tokens (obrigatório)

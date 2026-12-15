@@ -3,14 +3,12 @@
 > Atualizado em: 14/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar.
 
 ## Estado atual
+- **FASE 5 ENCERRADA (14/12/2026).** Site no ar em https://chemlivre.com.br (base '/', CNAME).
 - **Trilha 1 (Inorgânica):** 16 módulos / 18 páginas conferidos no navegador pelo Gabriel e publicados com `estado: disponivel`. Ajuste visual/design fica para depois.
 - **Bancadas 1–4 (`/laboratorio/{co-acac3,oxalato-aluminato,al-acac3,carboxilatos-cobre}`):** aprovadas pelo Gabriel. Bancada 3D no topo, quadros na parede, fluxograma em abas + grade, demonstração narrada lenta, foco de câmera/anticolisão, Discussão do experimento. Molde e regras: `docs/briefings/CONTRATO_BANCADA_3D.md`. Peças compartilhadas e fábrica: `src/lab/cena/`.
 - **Páginas temporárias `/laboratorio/pecas` e `/ux-componentes` removidas.**
-- 1.538 testes, 35 páginas. **Push:** pendente do `estado: disponivel` (último push parou em `1a61435`).
+- 1.538 testes, 35 páginas. Push feito; dossiê das bancadas 2–4 aplicado (`6a54779`).
 - **Agentes Claude Code (3):** `construtor-de-modulo`, `bancada-laboratorio`, `equipamentos-instrumentacao`. Só o Claude principal comita.
-
-## Em andamento (outra IA)
-- **Antigravity aplica o dossiê** `docs/revisoes/DOSSIE_FONTES_BANCADAS_2_A_4.md` nos JSONs das bancadas 2–4 (autor Young em vez de Boita, CIDs, GHS, contagem de reagentes). Não mexer nesses JSONs até ele terminar; depois conferir `git diff`, testes e build.
 
 ## Pendências (depois)
 - Fluxograma: ajuste de design (adendo do Gabriel). Também: equações longas em `QuadroAmpliado`; 4º quadro cortado no celular (≤390 px); `ReprodutorDemonstracao` CSS ausente em chunks lazy; "Voltar" da demo não desfaz motor no Al(acac)₃; `banhoDeGelo` opaco; aviso de segurança duplicado na bancada 1; lupa em SVG (não 3Dmol); `auditar-ux.mjs` não cobre páginas do lab.
