@@ -1,0 +1,144 @@
+---
+numero: 1
+titulo: "Erros, estatística e confiabilidade"
+area: quimiometria
+resumo: "Erro sistemático e aleatório, desvio-padrão, propagação de incertezas, intervalo de confiança com t de Student, testes F e t e o teste Q de Dixon para pontos fora da curva."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 1 da trilha Analítica, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fonte principal: Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), cap. 5, 6 e 7.
+  A cópia local do acervo está em espanhol; as páginas citadas são as dos cabeçalhos dessa cópia (a conferir contra a edição brasileira).
+  Números: src/data/analitica-estatistica.json (cada bloco com fonte). Modelo: src/lib/analitica-estatistica.ts.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+  Fora desta página, por falta de fonte conferida: critério de Grubbs [PENDENTE_FONTE], ANOVA (só mencionada, Skoog p. 163) e teste t pareado.
+*/}
+
+import AlvoEGaussianaViva from '../../components/analitica-estatistica/AlvoEGaussianaViva.svelte';
+import ConvergenciaDoDesvio from '../../components/analitica-estatistica/ConvergenciaDoDesvio.svelte';
+import PropagadorDeIncerteza from '../../components/analitica-estatistica/PropagadorDeIncerteza.svelte';
+import GraficoTStudent from '../../components/analitica-estatistica/GraficoTStudent.svelte';
+import FluxoDeComparacao from '../../components/analitica-estatistica/FluxoDeComparacao.svelte';
+import DetectorOutlierQ from '../../components/analitica-estatistica/DetectorOutlierQ.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Precisão e exatidão: o que cada erro faz com a curva" ancora>
+  <AlvoEGaussianaViva
+    client:visible
+    descricao="Figura de uma pipeta de 10 mL usada várias vezes. No alto, um histograma do volume medido (eixo horizontal de 9,94 a 10,06 mL) com a curva normal da população em linha pontilhada; uma linha cheia vertical marca o valor de referência de 10,000 mL e uma tracejada marca a média das medidas. Abaixo do eixo, um ponto por medida; no fim, uma barra horizontal com o intervalo de confiança de 95% da média. Botões de menos e mais ajustam o viés, a dispersão e o número de réplicas; um botão sorteia nova amostra e outro carrega as 50 pipetagens do livro. Um quadro de previsão pergunta se dobrar N reduz a margem pela metade ou por raiz de dois. Tudo opera por teclado com Tab, Enter e setas."
+  />
+  <Legenda>
+    Aumente o <Termo id="erro-sistematico">viés</Termo> e a média se afasta da linha de referência; aumente a dispersão e a curva alarga; aumente N e a barra de confiança encolhe. Compare <Termo id="exatidao-e-precisao">exatidão e precisão</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quem desloca e quem alarga">
+    **Duas palavras, dois defeitos.** A *precisão* diz quão juntas ficam as réplicas; a *exatidão*, quão perto a média fica do valor aceito *(Skoog et al., 8ª ed., p. 93–94)*. O <Termo id="erro-sistematico">erro sistemático</Termo> tem causa que se pode achar e empurra todos os resultados para o mesmo lado *(p. 95–96)*; o <Termo id="erro-aleatorio">erro aleatório</Termo> vem de variações pequenas e incontroláveis, que ora somam, ora subtraem *(p. 95 e 107)*. Por isso o viés mexe na posição da curva e a dispersão mexe na largura.
+
+    **Os dados do livro.** O botão carrega as 50 calibrações de uma pipeta de 10 mL: média 9,982 mL, desvio-padrão 0,0056 mL, amplitude 0,025 mL *(Tab. 6.2, p. 110)*, repartidas em 9 faixas de 0,003 mL *(Tab. 6.3, p. 110)*. O histograma se aproxima da curva normal que tem a mesma média e o mesmo s *(p. 110–111)*. Nossa figura usa só as 9 faixas impressas: os 50 volumes individuais não foram reproduzidos porque o texto digitalizado deles é duvidoso.
+
+    **A barra de confiança.** É x̄ ± t·s/√N, com o t de Student da Tab. 7.3 *(p. 150)*. Se a barra deixa a linha de referência de fora, a média está deslocada além do que o acaso explicaria. O 10,000 mL é o volume marcado na pipeta; o livro não diz qual é o volume verdadeiro daquela pipeta (leitura nossa). As amostras simuladas usam uma semente fixa: os primeiros pontos não mudam quando N cresce.
+
+    **Dobrar N.** O erro padrão da média cai com 1/√N, então dobrar N divide a margem por cerca de √2 ≈ 1,41, e não por 2 *(Tab. 7.2, p. 147–148)*. Com poucas réplicas a divisão é um pouco maior, porque t também diminui.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="desvio-padrao-gl" titulo="Quanto vale o s de poucas réplicas?">
+  <ConvergenciaDoDesvio
+    client:visible
+    descricao="Gráfico de pontos ligados: eixo horizontal com o número de réplicas N, de 3 a 50, e eixo vertical com o desvio-padrão s calculado com as N primeiras réplicas simuladas, em mL, de 0 a 0,012. Uma linha horizontal marca σ igual a 0,0056 mL. Com poucas réplicas os pontos oscilam bastante em torno dessa linha e, com muitas, ficam perto dela. Tocar num ponto ou usar o passo de N mostra os graus de liberdade, s, o coeficiente de variação e a média com s arredondados no primeiro dígito incerto. Um botão sorteia nova amostra."
+  />
+  <Legenda>
+    Com N réplicas, s tem <Termo id="graus-de-liberdade">N − 1 graus de liberdade</Termo>. Troque N e sorteie amostras novas: com poucas medidas, o s calculado oscila muito em torno do σ verdadeiro.
+  </Legenda>
+  <EntendaMelhor titulo="s, graus de liberdade, CV e algarismos significativos">
+    **Desvio-padrão da amostra.** s = √[Σ(xᵢ − x̄)² ÷ (N − 1)] *(Eq. 6.4, p. 117)*. O divisor N − 1 compensa o fato de a média ter sido calculada com os mesmos dados; sem isso, s sairia menor, em média, que o σ da população. Esse N − 1 é o número de <Termo id="graus-de-liberdade">graus de liberdade</Termo> *(p. 117–118)*. O quadrado de s é a variância.
+
+    **Coeficiente de variação.** CV = 100 · s ÷ x̄, o desvio relativo em porcentagem *(Eq. 6.9, p. 123)*: serve para comparar dispersões de medidas em escalas diferentes.
+
+    **Algarismos significativos.** São os dígitos certos mais o primeiro incerto *(p. 136)*. Na figura, escrevemos s com um algarismo e arredondamos a média na mesma casa decimal; essa convenção de apresentação é nossa, em cima da ideia do livro.
+
+    **A simulação.** Réplicas normais com média 9,982 mL e σ = 0,0056 mL, que são os números do quadro-resumo da Tab. 6.2 *(p. 110)*. Cada ponto usa as N primeiras réplicas de uma série de 50 com semente fixa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="propagacao" titulo="Como as incertezas se somam numa titulação">
+  <PropagadorDeIncerteza
+    client:visible
+    descricao="Duas telas alternáveis por botões. Na primeira, barras horizontais mostram a incerteza relativa de cada medida numa titulação (balança, balão volumétrico de 100 mL, pipeta de 25 mL e bureta de 50 mL) e a incerteza total combinada em quadratura; a barra maior é marcada com a palavra domina. O aluno troca a massa pesada e o volume gasto na bureta com botões de menos e mais. Na segunda tela, uma régua mostra que um desvio de 0,02 no pH vira cerca de 4,6% de incerteza relativa na concentração de H+."
+  />
+  <Legenda>
+    Troque a massa e o volume da bureta e veja quem <Termo id="propagacao-de-incerteza">domina a incerteza</Termo>. Em produtos e quocientes, somam-se os desvios relativos em quadratura, não um a um.
+  </Legenda>
+  <EntendaMelhor titulo="As regras da Tabela 6.4">
+    **Soma e subtração:** o desvio absoluto do resultado é a raiz da soma dos quadrados dos desvios absolutos *(Eq. 6.10, p. 130)*. **Multiplicação e divisão:** vale o mesmo para os desvios relativos *(Eq. 6.12, p. 131)*; num cálculo misto, resolve-se primeiro a soma ou a diferença e depois o quociente. **Potência:** s_y/y = x · s_a/a *(Eq. 6.13, p. 132)*, por isso elevar 4,0 ± 0,2 ao quadrado dá incerteza relativa de 10%, enquanto multiplicar duas medidas independentes de 4,0 ± 0,2 dá cerca de 7% *(p. 133–134)*. **Logaritmo:** s_y = 0,434 · s_a/a *(Eq. 6.14, p. 134)*. **Antilogaritmo:** s_y/y = 2,303 · s_a *(Eq. 6.15, p. 134)*. É daqui que vem o pH: um desvio de 0,02 unidade gera 2,303 × 0,02 ≈ 4,6% em [H⁺], em qualquer pH.
+
+    **A titulação da figura.** c = m · V_bureta ÷ (M · V_balão · V_pipeta): uma solução padrão é preparada pesando m num balão e, com ela, titula-se uma alíquota medida com a pipeta. Como a massa molar M entra sem incerteza, só as quatro medidas contam. Valores de s: balança analítica ±0,1 mg *(p. 22)*; tolerâncias de vidraria classe A: pipeta de 25 mL ±0,03 mL *(p. 40)*, bureta de 50 mL ±0,05 mL e balão de 100 mL ±0,08 mL *(p. 41)*.
+
+    **Duas ressalvas.** A tolerância do fabricante é um limite, não um desvio-padrão medido; aqui ela só faz o papel de estimativa de s para mostrar como as parcelas se combinam. E as massas e os volumes escolhidos na figura são exemplos nossos. A lição vale mesmo assim: pesar pouca massa ou gastar pouco volume torna a balança ou a bureta a parcela dominante.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="intervalo-t" titulo="Por que t e não z quando as réplicas são poucas?">
+  <GraficoTStudent
+    client:visible
+    descricao="Gráfico em escala logarítmica horizontal com os graus de liberdade de 2 a 60 e o valor crítico de t no eixo vertical, de 0 a 10, para os níveis de confiança de 90, 95 e 99%, cada nível com uma linha de marcador e traço próprios. Três linhas horizontais marcam os valores de z (1,64; 1,96; 2,58), para os quais as curvas de t descem e convergem quando os graus de liberdade crescem. Tocar num ponto mostra t, z e quanto o intervalo fica mais largo. Navegação com Tab e setas."
+  />
+  <Legenda>
+    Toque num ponto: com poucos graus de liberdade, o <Termo id="distribuicao-t-student">t de Student</Termo> é bem maior que z e alarga o <Termo id="intervalo-de-confianca">intervalo de confiança</Termo>. Com muitas réplicas, t encosta em z.
+  </Legenda>
+  <EntendaMelhor titulo="O fator t no intervalo de confiança">
+    **Intervalo.** Com a média de N réplicas e o s da própria série, IC = x̄ ± t·s/√N *(Eq. 7.5, p. 150)*. Quando s é só uma estimativa feita com poucos dados, usa-se t no lugar de z; t depende do nível de confiança e dos graus de liberdade, e se aproxima de z quando estes crescem *(p. 149–150, Tab. 7.3; z na Tab. 7.1, p. 147)*. O nome "Student" é o pseudônimo de W. S. Gosset, químico de uma cervejaria *(nota da p. 150)*.
+
+    **Exemplo do livro.** Três determinações de etanol no sangue: 0,084; 0,089 e 0,079 %. Com ν = 2 a 95%, t = 4,30 e o intervalo é 0,084 ± 0,012 % *(Exemplo 7.3, p. 150–151)*. Se se usasse z = 1,96, a margem ficaria com menos da metade da largura correta.
+
+    **Sobre o gráfico.** Os pontos são os valores impressos na Tab. 7.3 para ν = 2 a 60; ν = 1 (t = 6,31 a 63,7) ficou fora do desenho para não esmagar a escala, mas está no modelo. Um dos valores digitalizados (ν = 60 a 99%) foi corrigido para 2,66 por conferência com o cálculo exato; vale conferir na página impressa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="testes-f-t" titulo="Comparando métodos: qual teste, em que ordem?">
+  <FluxoDeComparacao
+    client:visible
+    descricao="Fluxograma com nove elementos. No topo, um losango pergunta se há valor de referência certificado. Se sim, segue-se para um retângulo com o teste t da média contra o valor certificado. Se não, um segundo losango pergunta se as variâncias dos dois conjuntos são iguais pelo teste F: se sim, usa-se o t com desvio-padrão agrupado; se não, o t sem agrupar. Os caminhos convergem num terceiro losango que pergunta se o módulo de t é maior que o t crítico: sim leva a Diferença real, não leva a Sem diferença detectável. O aluno responde sim ou não por botões e o caminho percorrido fica em traço grosso. Dois botões rodam os exemplos 7.8 e 7.6 do livro."
+  />
+  <Legenda>
+    Responda às perguntas do fluxograma e acompanhe o caminho. O teste F compara precisões; o teste t decide se a diferença entre médias vai além do acaso. Rode os dois exemplos do livro.
+  </Legenda>
+  <EntendaMelhor titulo="Teste F, teste t e o que um não rejeita significa">
+    **Média contra um valor certificado.** Calcula-se t = (x̄ − μ₀) ÷ (s/√N), com N − 1 graus de liberdade, e compara-se |t| com o t crítico da tabela *(Seção 7B, p. 155–156)*. É a forma de procurar erro sistemático num método usando uma amostra de composição conhecida.
+
+    **Duas médias.** Com desvios-padrão semelhantes, usa-se o s agrupado: t = (x̄₁ − x̄₂) ÷ [s · √((N₁ + N₂) ÷ (N₁N₂))], com N₁ + N₂ − 2 graus de liberdade *(Eq. 7.7, p. 158)*. No Exemplo 7.6, dois toneis de vinho (12,61% e 12,53% de etanol; 6 e 4 análises; s = 0,070%) dão t = 1,771, abaixo do crítico 2,31 a 95% *(p. 158)*. Se há razão para crer que os desvios diferem, o livro manda o t sem agrupar, com graus de liberdade mais difíceis de calcular e nível de significância só aproximado *(p. 159)*; este módulo não calcula essa variante.
+
+    **Teste F.** F = s₁² ÷ s₂², e rejeita-se a igualdade se F passa do valor crítico da Tab. 7.4 *(p. 162)*. No Exemplo 7.8, o método padrão tem s = 0,21 ppm (graus de liberdade tratados como infinitos) e duas modificações têm 0,15 e 0,12 ppm, com 12 graus de liberdade: F₁ = 1,96 e F₂ = 3,06 contra o crítico 2,30; só a segunda melhora a precisão. Entre as duas modificações, F = 1,56 < 2,69: precisões equivalentes *(p. 162–163)*.
+
+    **Cuidado com a leitura.** Não rejeitar a hipótese nula não prova que as médias são iguais; mostra só que o teste não achou diferença. Achar uma diferença significativa pesa muito mais que não achar *(p. 158–159)*. Para mais de dois conjuntos existe a análise de variância, que o livro apresenta na Seção 7C *(p. 163)*; fica fora deste módulo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="teste-q" titulo="Esse ponto está fora da curva? Teste Q de Dixon">
+  <DetectorOutlierQ
+    client:visible
+    descricao="Régua horizontal com os cinco teores de CaO da calcita (55,95; 56,00; 56,04; 56,08 e 56,23 por cento). Os dois pontos extremos têm um anel pontilhado e são botões: o aluno toca num deles e a figura marca a lacuna até o vizinho e a amplitude total. Embaixo, um medidor de 0 a 1 mostra o valor de Q calculado como um triângulo e uma zona de rejeição a partir de Q crítico. Botões escolhem confiança de 90, 95 ou 99%, e um passo troca o último valor por valores hipotéticos."
+  />
+  <Legenda>
+    Toque no ponto suspeito. O <Termo id="teste-q-dixon">teste Q</Termo> divide a lacuna até o vizinho pela amplitude total e só descarta o ponto se o resultado cair na zona de rejeição.
+  </Legenda>
+  <EntendaMelhor titulo="Como decidir sem viciar a média">
+    **O critério.** Q = |x_suspeito − x_vizinho| ÷ w, em que w é a amplitude de toda a série. Se Q passa do Q crítico da Tab. 7.5 *(Eq. 7.17 e Tab. 7.5, p. 171)*, o ponto pode ser rejeitado com aquela confiança. A tabela vale para 3 a 10 observações.
+
+    **Exemplo do livro.** Calcita com 55,95; 56,00; 56,04; 56,08 e 56,23 % de CaO. A lacuna do 56,23 é 0,15; a amplitude, 0,28; Q = 0,54. O Q crítico para 5 observações a 95% é 0,71, então o ponto se mantém *(Exemplo 7.11, p. 171)*. Troque o último valor na figura (só o 56,23 é do livro; os outros são hipóteses nossas) e veja onde começa a rejeição.
+
+    **Por que critério.** Descartar dados sem razão é considerado inadequado e, às vezes, antiético; mas manter um erro grosseiro distorce a média. Um limite rígido demais preserva valores ruins; um frouxo demais apaga valores legítimos e vicia a precisão aparente. O livro trata o teste Q como método apropriado, sem declará-lo universal *(p. 170–171)*. Outros critérios existem (por exemplo, o de Grubbs), mas não há fonte conferida no acervo para detalhá-los aqui *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+## Pratique
+
+Cinco questões novas, escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="analitica-estatistica-01" numero={1} />
+<Questao id="analitica-estatistica-02" numero={2} />
+<Questao id="analitica-estatistica-03" numero={3} />
+<Questao id="analitica-estatistica-04" numero={4} />
+<Questao id="analitica-estatistica-05" numero={5} />

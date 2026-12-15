@@ -1,0 +1,46 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Você quer saber se um método novo dá o mesmo resultado que o método estabelecido, medindo a mesma amostra com os dois. Complete a sequência lógica do teste.",
+  "lacunas": [
+    {
+      "rotulo": "1. Para comparar as precisões dos dois métodos, usa-se o teste",
+      "opcoes": [
+        "F",
+        "Q de Dixon",
+        "z"
+      ],
+      "correta": "F"
+    },
+    {
+      "rotulo": "2. Se o F não passa do valor crítico (variâncias semelhantes), compara-se as médias com o teste t",
+      "opcoes": [
+        "com desvio-padrão agrupado",
+        "sem agrupar, com graus de liberdade corrigidos",
+        "de uma média contra zero"
+      ],
+      "correta": "com desvio-padrão agrupado"
+    },
+    {
+      "rotulo": "3. Se |t| fica abaixo do t crítico, a conclusão é",
+      "opcoes": [
+        "o método novo é provadamente igual ao estabelecido",
+        "não há diferença detectável entre as médias",
+        "o método novo é mais preciso"
+      ],
+      "correta": "não há diferença detectável entre as médias"
+    }
+  ],
+  "dicas": [
+    "O teste que compara duas variâncias é uma razão entre elas: s₁² ÷ s₂².",
+    "Se as variâncias podem ser consideradas iguais, junta-se os dois s num só (agrupado).",
+    "Não rejeitar a hipótese nula não é o mesmo que provar a igualdade."
+  ],
+  "resolucao": "Primeiro o teste F (F = s₁² ÷ s₂², comparado com o crítico, p. 162) diz se as precisões são equivalentes. Se forem, usa-se o t com s agrupado e N₁ + N₂ − 2 graus de liberdade (Eq. 7.7, p. 158). Se |t| < t crítico, o teste só não achou diferença: isso não prova que as médias são iguais (p. 158–159).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Seção 7B, p. 157–159, e Seção 7C, p. 162–163",
+    "dados": "roteiro derivado dos Exemplos 7.6 e 7.8; sem números de enunciado"
+  },
+  "modulo": "estatistica-analitica",
+  "revisao": "ia"
+}

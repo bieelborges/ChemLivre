@@ -1,0 +1,617 @@
+{
+  "_leia": "Dados do módulo 1 da trilha Analítica (Erros, estatística e confiabilidade). Fonte única: Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005); a cópia local do acervo está em espanhol (Tablas) e a página impressa foi lida nos cabeçalhos de página dessa cópia. A Tab. 6.2 (50 volumes) ficou de fora por OCR duvidoso. As tabelas t, F e Q são os valores impressos; src/lib/analitica-estatistica.test.ts compara t e F com o cálculo exato. Os nomes 'Tab. 7.x' seguem o livro; só o texto indexado traz numeração de tabela com erro de OCR (Tab. 7.3 aparece como 7.5).",
+  "pipetagens_tab_6_3": {
+    "descricao": "Distribuição de frequências das 50 pipetagens (faixas de 0,003 mL).",
+    "faixas": [
+      {
+        "de": 9.969,
+        "ate": 9.971,
+        "frequencia": 3,
+        "percentual": 6
+      },
+      {
+        "de": 9.972,
+        "ate": 9.974,
+        "frequencia": 1,
+        "percentual": 2
+      },
+      {
+        "de": 9.975,
+        "ate": 9.977,
+        "frequencia": 7,
+        "percentual": 14
+      },
+      {
+        "de": 9.978,
+        "ate": 9.98,
+        "frequencia": 9,
+        "percentual": 18
+      },
+      {
+        "de": 9.981,
+        "ate": 9.983,
+        "frequencia": 13,
+        "percentual": 26
+      },
+      {
+        "de": 9.984,
+        "ate": 9.986,
+        "frequencia": 7,
+        "percentual": 14
+      },
+      {
+        "de": 9.987,
+        "ate": 9.989,
+        "frequencia": 5,
+        "percentual": 10
+      },
+      {
+        "de": 9.99,
+        "ate": 9.992,
+        "frequencia": 4,
+        "percentual": 8
+      },
+      {
+        "de": 9.993,
+        "ate": 9.995,
+        "frequencia": 1,
+        "percentual": 2
+      }
+    ],
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Tab. 6.3, p. 110",
+    "revisao": "ia",
+    "resumo_impresso": {
+      "media": 9.982,
+      "mediana": 9.982,
+      "desvio_padrao": 0.0056,
+      "minimo": 9.969,
+      "maximo": 9.994,
+      "dispersao": 0.025,
+      "n": 50,
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Tab. 6.2 (quadro-resumo), p. 110"
+    },
+    "nota": "Os 50 volumes individuais da Tab. 6.2 não foram incluídos: o texto indexado tem 1 a 2 dígitos ilegíveis (a contagem por faixa não fecha com a Tab. 6.3). A âncora usa as 9 faixas impressas."
+  },
+  "tabela_z": {
+    "descricao": "Nível de confiança (%) e z (distribuição normal, bicaudal).",
+    "linhas": [
+      {
+        "confianca": 50,
+        "z": 0.67
+      },
+      {
+        "confianca": 68,
+        "z": 1.0
+      },
+      {
+        "confianca": 80,
+        "z": 1.28
+      },
+      {
+        "confianca": 90,
+        "z": 1.64
+      },
+      {
+        "confianca": 95,
+        "z": 1.96
+      },
+      {
+        "confianca": 95.4,
+        "z": 2.0
+      },
+      {
+        "confianca": 99,
+        "z": 2.58
+      },
+      {
+        "confianca": 99.7,
+        "z": 3.0
+      },
+      {
+        "confianca": 99.9,
+        "z": 3.29
+      }
+    ],
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Tab. 7.1, p. 147 (o valor 3,29 de 99,9% é o da linha infinita da Tab. 7.3, p. 150)",
+    "revisao": "ia"
+  },
+  "tabela_t": {
+    "descricao": "t de Student bicaudal por grau de liberdade (chave) e nível de confiança (%). O livro imprime só estes graus de liberdade; os demais são calculados.",
+    "niveis": [
+      80,
+      90,
+      95,
+      99,
+      99.9
+    ],
+    "linhas": {
+      "1": [
+        3.08,
+        6.31,
+        12.7,
+        63.7,
+        637
+      ],
+      "2": [
+        1.89,
+        2.92,
+        4.3,
+        9.92,
+        31.6
+      ],
+      "3": [
+        1.64,
+        2.35,
+        3.18,
+        5.84,
+        12.9
+      ],
+      "4": [
+        1.53,
+        2.13,
+        2.78,
+        4.6,
+        8.61
+      ],
+      "5": [
+        1.48,
+        2.02,
+        2.57,
+        4.03,
+        6.87
+      ],
+      "6": [
+        1.44,
+        1.94,
+        2.45,
+        3.71,
+        5.96
+      ],
+      "7": [
+        1.42,
+        1.9,
+        2.36,
+        3.5,
+        5.41
+      ],
+      "8": [
+        1.4,
+        1.86,
+        2.31,
+        3.36,
+        5.04
+      ],
+      "9": [
+        1.38,
+        1.83,
+        2.26,
+        3.25,
+        4.78
+      ],
+      "10": [
+        1.37,
+        1.81,
+        2.23,
+        3.17,
+        4.59
+      ],
+      "15": [
+        1.34,
+        1.75,
+        2.13,
+        2.95,
+        4.07
+      ],
+      "20": [
+        1.32,
+        1.73,
+        2.09,
+        2.84,
+        3.85
+      ],
+      "40": [
+        1.3,
+        1.68,
+        2.02,
+        2.7,
+        3.55
+      ],
+      "60": [
+        1.3,
+        1.67,
+        2.0,
+        2.66,
+        3.46
+      ],
+      "inf": [
+        1.28,
+        1.64,
+        1.96,
+        2.58,
+        3.29
+      ]
+    },
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Tab. 7.3, p. 150",
+    "revisao": "ia",
+    "_conferir": "t(60; 99%): o texto indexado traz 2,62, mas o cálculo exato dá 2,660 (e t(40)=2,70 e t(inf)=2,58 deixam 2,62 fora da sequência); adotado 2,66 como correção provável de OCR. Conferir na imagem da p. 150."
+  },
+  "tabela_F_95": {
+    "descricao": "F crítico a 5% numa cauda (confiança de 95%). Linha = graus de liberdade do denominador; coluna = do numerador. 'inf' = infinito.",
+    "gl_numerador": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      10,
+      12,
+      20,
+      "inf"
+    ],
+    "linhas": {
+      "2": [
+        19.0,
+        19.16,
+        19.25,
+        19.3,
+        19.33,
+        19.4,
+        19.41,
+        19.45,
+        19.5
+      ],
+      "3": [
+        9.55,
+        9.28,
+        9.12,
+        9.01,
+        8.94,
+        8.79,
+        8.74,
+        8.66,
+        8.53
+      ],
+      "4": [
+        6.94,
+        6.59,
+        6.39,
+        6.26,
+        6.16,
+        5.96,
+        5.91,
+        5.8,
+        5.63
+      ],
+      "5": [
+        5.79,
+        5.41,
+        5.19,
+        5.05,
+        4.95,
+        4.74,
+        4.68,
+        4.56,
+        4.36
+      ],
+      "6": [
+        5.14,
+        4.76,
+        4.53,
+        4.39,
+        4.28,
+        4.06,
+        4.0,
+        3.87,
+        3.67
+      ],
+      "10": [
+        4.1,
+        3.71,
+        3.48,
+        3.33,
+        3.22,
+        2.98,
+        2.91,
+        2.77,
+        2.54
+      ],
+      "12": [
+        3.89,
+        3.49,
+        3.26,
+        3.11,
+        3.0,
+        2.75,
+        2.69,
+        2.54,
+        2.3
+      ],
+      "20": [
+        3.49,
+        3.1,
+        2.87,
+        2.71,
+        2.6,
+        2.35,
+        2.28,
+        2.12,
+        1.84
+      ],
+      "inf": [
+        3.0,
+        2.6,
+        2.37,
+        2.21,
+        2.1,
+        1.83,
+        1.75,
+        1.57,
+        1.0
+      ]
+    },
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Tab. 7.4, p. 162 (o contrato do módulo dizia p. 158; os cabeçalhos da cópia local indicam 162)",
+    "revisao": "ia"
+  },
+  "tabela_Q": {
+    "descricao": "Q crítico de Dixon por número de observações N e nível de confiança (%). Rejeita-se o ponto se Q calculado > Q crítico.",
+    "niveis": [
+      90,
+      95,
+      99
+    ],
+    "linhas": {
+      "3": [
+        0.941,
+        0.97,
+        0.994
+      ],
+      "4": [
+        0.765,
+        0.829,
+        0.926
+      ],
+      "5": [
+        0.642,
+        0.71,
+        0.821
+      ],
+      "6": [
+        0.56,
+        0.625,
+        0.74
+      ],
+      "7": [
+        0.507,
+        0.568,
+        0.68
+      ],
+      "8": [
+        0.468,
+        0.526,
+        0.634
+      ],
+      "9": [
+        0.437,
+        0.493,
+        0.598
+      ],
+      "10": [
+        0.412,
+        0.466,
+        0.568
+      ]
+    },
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Tab. 7.5, p. 171 (a tabela reproduz D. B. Rorabacher, Anal. Chem. 1991, 63, 139)",
+    "revisao": "ia"
+  },
+  "tabela_propagacao": {
+    "descricao": "Regras de propagação de desvios-padrão (variáveis independentes), Tab. 6.4.",
+    "regras": [
+      {
+        "id": "soma",
+        "operacao": "y = a + b − c",
+        "regra": "s_y = √(s_a² + s_b² + s_c²)",
+        "eq": "6.10",
+        "tipo": "absoluta"
+      },
+      {
+        "id": "produto",
+        "operacao": "y = a × b / c",
+        "regra": "(s_y/y) = √((s_a/a)² + (s_b/b)² + (s_c/c)²)",
+        "eq": "6.12",
+        "tipo": "relativa"
+      },
+      {
+        "id": "potencia",
+        "operacao": "y = aˣ (x sem incerteza)",
+        "regra": "s_y/y = x · s_a/a",
+        "eq": "6.13",
+        "tipo": "relativa"
+      },
+      {
+        "id": "log10",
+        "operacao": "y = log₁₀ a",
+        "regra": "s_y = 0,434 · s_a/a",
+        "eq": "6.14",
+        "tipo": "absoluta"
+      },
+      {
+        "id": "antilog10",
+        "operacao": "y = antilog₁₀ a",
+        "regra": "s_y/y = 2,303 · s_a",
+        "eq": "6.15",
+        "tipo": "relativa"
+      }
+    ],
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Seção 6C, Tab. 6.4, p. 130; Eq. 6.10 a 6.13, p. 130–132; Eq. 6.14 e 6.15, p. 134 (o livro tem 5 regras, não 6)",
+    "revisao": "ia"
+  },
+  "casos_reais": {
+    "calcita": {
+      "descricao": "Teor de CaO (%) numa calcita; o último valor parece discordante.",
+      "valores": [
+        55.95,
+        56.0,
+        56.04,
+        56.08,
+        56.23
+      ],
+      "unidade": "% CaO",
+      "resultado_livro": {
+        "Q": 0.54,
+        "Qcrit_95": 0.71,
+        "rejeitar": false
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Exemplo 7.11, p. 171",
+      "revisao": "ia"
+    },
+    "alcool_no_sangue": {
+      "descricao": "Três determinações de etanol no sangue (% C2H5OH); IC de 95% com s da própria série (gl = 2).",
+      "valores": [
+        0.084,
+        0.089,
+        0.079
+      ],
+      "unidade": "% etanol",
+      "resultado_livro": {
+        "media": 0.084,
+        "s": 0.005,
+        "t_95_gl2": 4.3,
+        "margem": 0.012
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Exemplo 7.3, p. 150–151",
+      "revisao": "ia"
+    },
+    "dois_toneis": {
+      "descricao": "Comparação das médias de etanol de dois toneis de vinho (teste t com desvio-padrão agrupado).",
+      "tonel_1": {
+        "media": 12.61,
+        "n": 6
+      },
+      "tonel_2": {
+        "media": 12.53,
+        "n": 4
+      },
+      "s_agrupado": 0.07,
+      "unidade": "% etanol",
+      "resultado_livro": {
+        "t": 1.771,
+        "gl": 8,
+        "t_crit_95": 2.31,
+        "rejeitar": false
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Exemplo 7.6, p. 158",
+      "revisao": "ia"
+    },
+    "dois_metodos_CO": {
+      "descricao": "Duas modificações de um método padrão para CO em gases: ambas com 12 gl; o padrão tem s = 0,21 ppm (gl tratado como infinito).",
+      "s_padrao": 0.21,
+      "modificacao_1": {
+        "s": 0.15,
+        "gl": 12
+      },
+      "modificacao_2": {
+        "s": 0.12,
+        "gl": 12
+      },
+      "unidade": "ppm CO",
+      "resultado_livro": {
+        "F1": 1.96,
+        "F2": 3.06,
+        "F_crit_gl_inf_12": 2.3,
+        "F_entre_modificacoes": 1.5625,
+        "F_crit_12_12": 2.69
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Exemplo 7.8, p. 162–163 (F1 e F2 recalculados a partir dos s impressos)",
+      "revisao": "ia"
+    },
+    "esfera": {
+      "descricao": "Volume de uma esfera de diâmetro 2,15 cm, com s = 0,02 cm no diâmetro.",
+      "diametro": {
+        "valor": 2.15,
+        "s": 0.02
+      },
+      "resultado_livro": {
+        "V": 5.2,
+        "s_relativo": 0.0279,
+        "sV": 0.145
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Exemplo 6.5, p. 132–133",
+      "revisao": "ia"
+    },
+    "produto_de_solubilidade": {
+      "descricao": "Solubilidade de AgX = (Kps)^(1/2), com Kps = 4,0 (± 0,4) × 10⁻⁸.",
+      "kps": {
+        "valor": 4e-08,
+        "s": 4e-09
+      },
+      "resultado_livro": {
+        "solubilidade": 0.0002,
+        "s_relativo": 0.05,
+        "s": 1e-05
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Exemplo 6.6, p. 133",
+      "revisao": "ia"
+    },
+    "quadrado_x_produto": {
+      "descricao": "Mesmo valor 4,0 (± 0,2): elevar ao quadrado (6,13) dá 10%; multiplicar duas medidas independentes iguais (6,12) dá cerca de 7%.",
+      "valor": {
+        "valor": 4.0,
+        "s": 0.2
+      },
+      "resultado_livro": {
+        "s_relativo_quadrado": 0.1,
+        "s_relativo_produto": 0.07
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., p. 133–134",
+      "revisao": "ia"
+    },
+    "logaritmo": {
+      "descricao": "y = log[2,00 (± 0,02) × 10⁻⁴].",
+      "valor": {
+        "valor": 0.0002,
+        "s": 2e-06
+      },
+      "resultado_livro": {
+        "y": -3.699,
+        "s": 0.004
+      },
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Exemplo 6.7a, p. 134–135",
+      "revisao": "ia"
+    }
+  },
+  "instrumentos_titulacao": {
+    "_nota": "A tolerância de vidraria classe A é um limite do fabricante, não um desvio-padrão medido. Neste módulo ela é usada como estimativa de s só para mostrar como as contribuições se combinam (simplificação didática nossa). A balança tem s = 0,1 mg dado pelo livro.",
+    "balanca_analitica": {
+      "s": 0.0001,
+      "unidade": "g",
+      "descricao": "balança analítica comum (capacidade 160–200 g)",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., Seção 2D, p. 22 (desvio-padrão de ±0,1 mg)",
+      "revisao": "ia"
+    },
+    "pipeta_25_mL": {
+      "capacidade": 25,
+      "tolerancia": 0.03,
+      "unidade": "mL",
+      "descricao": "pipeta de transferência classe A de 25 mL",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., tabela de tolerâncias de pipetas classe A, p. 40",
+      "revisao": "ia"
+    },
+    "bureta_50_mL": {
+      "capacidade": 50,
+      "tolerancia": 0.05,
+      "unidade": "mL",
+      "descricao": "bureta classe A de 50 mL",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., tabela de tolerâncias de buretas classe A, p. 41",
+      "revisao": "ia"
+    },
+    "balao_100_mL": {
+      "capacidade": 100,
+      "tolerancia": 0.08,
+      "unidade": "mL",
+      "descricao": "balão volumétrico classe A de 100 mL",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., tabela de tolerâncias de balões classe A, p. 41 (o texto indexado traz '±0 08' com OCR falho; conferir na imagem da página)",
+      "revisao": "ia"
+    }
+  }
+}

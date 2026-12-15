@@ -3,7 +3,7 @@
 // O valor (ex.: 'redox') é o mesmo usado no CSS: data-area="redox".
 // ============================================================
 
-export const AREAS = ['estrutura', 'acidos', 'solidos', 'redox', 'coordenacao', 'elementos'] as const;
+export const AREAS = ['estrutura', 'acidos', 'solidos', 'redox', 'coordenacao', 'elementos', 'quimiometria'] as const;
 
 export type Area = (typeof AREAS)[number];
 
@@ -15,4 +15,5 @@ export const NOME_DA_AREA: Record<Area, string> = {
   redox: 'Redox',
   coordenacao: 'Coordenação',
   elementos: 'Elementos',
+  quimiometria: 'Quimiometria',
 };

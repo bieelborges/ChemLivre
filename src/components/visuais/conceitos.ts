@@ -9,7 +9,9 @@ import dados from '../../data/conceitos.json';
 import { url } from '../../lib/caminhos';
 
 /** Um lugar do site: o módulo (slug do arquivo .mdx) e, se houver, a cena (id da <Cena>). */
-export type Lugar = { modulo: string; cena?: string };
+/** Trilhas com módulos (cada uma é uma coleção em src/content/). Sem `trilha`, vale a inorgânica. */
+export type Trilha = 'inorganica' | 'analitica' | 'instrumental';
+export type Lugar = { modulo: string; cena?: string; trilha?: Trilha };
 
 /** Um verbete do glossário (o formato está explicado no campo "_leia" do JSON). */
 export type Conceito = {
@@ -19,6 +21,8 @@ export type Conceito = {
   fonte: string;
   revisao: string;
   modulo_principal: string;
+  /** trilha do módulo principal (padrão: inorganica) */
+  trilha?: Trilha;
   cena?: string;
   tambem_em: Lugar[];
 };
@@ -51,7 +55,7 @@ export function proximoId(prefixo: string): string {
   return `${prefixo}-${contador}`;
 }
 
-/** Endereço de um lugar: /ChemLivre/inorganica/<modulo>/#<cena> (a cena vira âncora da página). */
+/** Endereço de um lugar: /<trilha>/<modulo>/#<cena> (a cena vira âncora da página). */
 export function linkDoLugar(l: Lugar): string {
-  return url(`/inorganica/${l.modulo}`) + (l.cena ? `#${l.cena}` : '');
+  return url(`/${l.trilha ?? 'inorganica'}/${l.modulo}`) + (l.cena ? `#${l.cena}` : '');
 }

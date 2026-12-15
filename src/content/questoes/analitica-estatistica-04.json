@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Cinco réplicas da mesma amostra deram 10,12; 10,15; 10,17; 10,19 e 10,41 (%). O último valor parece fora da curva. Com 95% de confiança, aplicando o teste Q de Dixon (Q crítico para N = 5: 0,710), o que se deve fazer?",
+  "alternativas": [
+    {
+      "texto": "Rejeitar o 10,41: Q = 0,22 ÷ 0,29 = 0,76, maior que 0,710",
+      "correta": true,
+      "porque": "A lacuna até o vizinho (10,41 − 10,19) é 0,22 e a amplitude total é 0,29; Q = 0,76 > 0,710, então o ponto pode ser descartado a 95%."
+    },
+    {
+      "texto": "Conservar o 10,41: ele está só 0,22 acima do vizinho",
+      "correta": false,
+      "porque": "A lacuna sozinha não decide: é preciso dividi-la pela amplitude total (0,29). O resultado, 0,76, passa do crítico."
+    },
+    {
+      "texto": "Conservar o 10,41: Q = 0,76 é menor que 0,829",
+      "correta": false,
+      "porque": "0,829 é o Q crítico para N = 4. Aqui N = 5, e o valor tabelado a 95% é 0,710."
+    },
+    {
+      "texto": "Rejeitar o 10,12, porque é o menor valor",
+      "correta": false,
+      "porque": "O suspeito é o extremo com a maior lacuna até o vizinho: 10,41 (0,22), não 10,12 (0,03)."
+    }
+  ],
+  "dicas": [
+    "Q = lacuna até o vizinho ÷ amplitude total.",
+    "A lacuna é medida a partir do ponto suspeito até o valor mais próximo dele.",
+    "Compare Q com o valor crítico da linha N = 5 e da coluna de 95%."
+  ],
+  "resolucao": "Amplitude w = 10,41 − 10,12 = 0,29. Lacuna do suspeito = 10,41 − 10,19 = 0,22. Q = 0,22 ÷ 0,29 = 0,76. Como 0,76 > 0,710, o 10,41 pode ser rejeitado a 95% de confiança. (A 99%, o crítico é 0,821 e o ponto seria mantido: a decisão depende do nível escolhido.)",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Eq. 7.17 e Tab. 7.5, p. 171",
+    "dados": "Q crítico N = 5: 0,710 (95%) e 0,821 (99%), Tab. 7.5; as cinco réplicas são inventadas para o módulo"
+  },
+  "modulo": "estatistica-analitica",
+  "revisao": "ia"
+}

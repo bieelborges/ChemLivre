@@ -10,7 +10,7 @@
 // Quem abre e fecha o cartão é o navegador (atributo `popover`): Esc e clique fora fecham, e o cartão fica por cima de tudo.
 // O script da página (visuais-pagina.ts) só posiciona o cartão junto à palavra e atualiza aria-expanded.
 import { getCollection } from 'astro:content';
-import { conceito, linkDoLugar, proximoId } from './conceitos';
+import { conceito, linkDoLugar, proximoId, type Trilha } from './conceitos';
 import { url } from '../../lib/caminhos';
 
 interface Props {
@@ -22,14 +22,14 @@ const { id } = Astro.props;
 const c = conceito(id, Astro.url.pathname);
 
 // nomes dos módulos, para os links ("Módulo 1. Estrutura atômica...")
-const modulos = await getCollection('inorganica');
-const nomeDoModulo = (slug: string) => {
-  const m = modulos.find((x) => x.id === slug);
-  if (!m) throw new Error(`Conceito "${c.id}" (src/data/conceitos.json): o módulo "${slug}" não existe em src/content/inorganica/.`);
+// só abre a coleção da trilha que o conceito realmente usa (coleção vazia gera aviso no build)
+const nomeDoModulo = async (slug: string, trilha: Trilha = 'inorganica') => {
+  const m = (await getCollection(trilha)).find((x) => x.id === slug);
+  if (!m) throw new Error(`Conceito "${c.id}" (src/data/conceitos.json): o módulo "${slug}" não existe em src/content/${trilha}/.`);
   return `Módulo ${m.data.numero}. ${m.data.titulo}`;
 };
-const principal = { nome: nomeDoModulo(c.modulo_principal), href: linkDoLugar({ modulo: c.modulo_principal, cena: c.cena }) };
-const tambem = c.tambem_em.map((l) => ({ nome: nomeDoModulo(l.modulo), href: linkDoLugar(l) }));
+const principal = { nome: await nomeDoModulo(c.modulo_principal, c.trilha), href: linkDoLugar({ modulo: c.modulo_principal, cena: c.cena, trilha: c.trilha }) };
+const tambem = await Promise.all(c.tambem_em.map(async (l) => ({ nome: await nomeDoModulo(l.modulo, l.trilha), href: linkDoLugar(l) })));
 const pid = proximoId(`termo-${c.id}`);
 ---
 

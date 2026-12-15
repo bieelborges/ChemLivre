@@ -1,0 +1,51 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Quatro situações de bancada. Arraste cada uma para o tipo de erro que ela produz: sistemático (desloca todas as medidas para o mesmo lado) ou aleatório (espalha as réplicas, ora para mais, ora para menos).",
+  "itens": [
+    {
+      "id": "pipeta",
+      "texto": "A pipeta de 25 mL entrega sempre 0,04 mL a menos que o marcado"
+    },
+    {
+      "id": "ruido",
+      "texto": "O ruído térmico do detector faz o sinal tremer a cada leitura"
+    },
+    {
+      "id": "paralaxe",
+      "texto": "O analista lê o menisco sempre de cima, com o mesmo ângulo"
+    },
+    {
+      "id": "drenagem",
+      "texto": "A drenagem da bureta varia um pouco a cada vez, sem padrão"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "sist",
+      "texto": "Erro sistemático"
+    },
+    {
+      "id": "aleat",
+      "texto": "Erro aleatório"
+    }
+  ],
+  "resposta": {
+    "pipeta": "sist",
+    "ruido": "aleat",
+    "paralaxe": "sist",
+    "drenagem": "aleat"
+  },
+  "dicas": [
+    "Pergunte: repetir a medição muda o desvio? Se o erro é sempre o mesmo, a média inteira desloca.",
+    "Um erro com causa que se pode achar e corrigir (calibrar, ajustar a leitura) é sistemático.",
+    "Variações pequenas e sem padrão, que ora somam, ora subtraem, são aleatórias."
+  ],
+  "resolucao": "Pipeta descalibrada e paralaxe constante repetem o mesmo desvio em toda medida: são erros sistemáticos, e só se corrigem calibrando ou mudando o procedimento. Ruído térmico e drenagem irregular mudam a cada repetição, sem direção fixa: são aleatórios, e diminuem com instrumentos melhores e se atenuam com mais réplicas.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Seção 5B, p. 95–96 (erros sistemáticos) e p. 95 e 107 (erros aleatórios)",
+    "dados": "situações criadas para o módulo; só a classificação segue o livro"
+  },
+  "modulo": "estatistica-analitica",
+  "revisao": "ia"
+}

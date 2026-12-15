@@ -30,7 +30,7 @@ const PECAS_DO_MOLDE = ['Cena', 'Legenda', 'EntendaMelhor', 'Termo'];
 const ID_VALIDO = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export type Cena = { id?: string; titulo?: string; ancora: boolean; corpo: string; linha: number };
-export type Conceito = { id: string; definicao?: string; modulo_principal: string; cena?: string; tambem_em?: { modulo: string; cena?: string }[] };
+export type Conceito = { id: string; definicao?: string; modulo_principal: string; trilha?: string; cena?: string; tambem_em?: { modulo: string; cena?: string; trilha?: string }[] };
 export type Modulo = { slug: string; mdx: string };
 
 /** Tira o que o leitor não vê e que poderia enganar a conferência: comentários do MDX e blocos de código. */
@@ -169,7 +169,7 @@ export function verificarConceitos(conceitos: Conceito[], modulos: Modulo[]): st
 
   const conferirLugar = (dono: string, modulo: string, cena?: string) => {
     const m = porSlug.get(modulo);
-    if (!m) return problemas.push(`conceito "${dono}": o módulo "${modulo}" não existe em src/content/inorganica/`);
+    if (!m) return problemas.push(`conceito "${dono}": o módulo "${modulo}" não existe em src/content/ (inorganica, analitica ou instrumental)`);
     if (cena && ehVisual(m.mdx) && !cenas(m.mdx).some((c) => c.id === cena))
       problemas.push(`conceito "${dono}": a cena "${cena}" não existe no módulo "${modulo}" (link quebrado)`);
   };

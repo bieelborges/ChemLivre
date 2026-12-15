@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Um método dá, com N = 4 réplicas, um intervalo de confiança de 95% com margem de ±0,010 g/L. Quantas réplicas, no mínimo, seriam necessárias para a margem cair a ±0,005 g/L? Suponha s e t praticamente iguais (a margem varia com 1/√N).",
+  "min": 2,
+  "max": 40,
+  "passo": 1,
+  "unidade": "réplicas",
+  "resposta": 16,
+  "tolerancia": 0.5,
+  "dicas": [
+    "A margem é t·s/√N: com s e t fixos, ela só depende de 1/√N.",
+    "Reduzir a margem à metade exige √N duas vezes maior.",
+    "Se √N dobra, N quadruplica."
+  ],
+  "resolucao": "Margem ∝ 1/√N. Para cair pela metade, √N precisa dobrar, então N fica 4 vezes maior: 4 × 4 = 16 réplicas. Dobrar N só reduziria a margem por √2 (de 0,010 para cerca de 0,007). Na prática, t também diminui um pouco quando N cresce, então 16 é uma estimativa levemente pessimista.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Eq. 7.5, p. 150, e Tab. 7.2, p. 147–148",
+    "dados": "números de enunciado criados para o módulo; a relação 1/√N vem do livro"
+  },
+  "modulo": "estatistica-analitica",
+  "revisao": "ia"
+}

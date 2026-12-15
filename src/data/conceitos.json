@@ -2263,6 +2263,94 @@
         }
       ],
       "cena": "oxoacidos"
+    },
+    {
+      "id": "erro-sistematico",
+      "nome": "Erro sistemático",
+      "definicao": "Erro com causa identificável e sentido definido: desloca todas as medidas do mesmo lado, e a média se afasta do valor aceito. Repetir a medição não o reduz; só a calibração ou a correção do método.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 95–96",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "erro-aleatorio",
+      "nome": "Erro aleatório",
+      "definicao": "Flutuação imprevisível, ora para mais, ora para menos, que espalha as réplicas em torno da média. Mede-se pelo desvio-padrão; diminui com bons instrumentos e se atenua com mais réplicas.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 95 e 107",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "exatidao-e-precisao",
+      "nome": "Exatidão e precisão",
+      "definicao": "Exatidão é a proximidade da média ao valor aceito; precisão é a proximidade entre as réplicas. Um resultado pode ser muito preciso e inexato (erro sistemático) ou exato por acaso e pouco preciso.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 93–94",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "graus-de-liberdade",
+      "nome": "Graus de liberdade",
+      "definicao": "Número de dados independentes que sobram para estimar a dispersão: N − 1 numa série de N réplicas, porque a média já usou um. É ele que escolhe a linha das tabelas t e F.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 117–118",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "desvio-padrao-gl"
+    },
+    {
+      "id": "intervalo-de-confianca",
+      "nome": "Intervalo de confiança",
+      "definicao": "Faixa em torno da média, x̄ ± t·s/√N, que tem a probabilidade escolhida (90, 95 ou 99%) de conter a média verdadeira, se não houver erro sistemático. Dobrar N só o estreita por √2.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 146 e 150",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "intervalo-t"
+    },
+    {
+      "id": "distribuicao-t-student",
+      "nome": "Distribuição t de Student",
+      "definicao": "Distribuição que corrige a normal quando s vem de poucas réplicas: tem caudas mais pesadas e depende dos graus de liberdade. Com muitos graus, t se aproxima de z; com ν = 2 a 95%, t = 4,30.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 149–150 (Tab. 7.3)",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "intervalo-t"
+    },
+    {
+      "id": "propagacao-de-incerteza",
+      "nome": "Propagação de incerteza",
+      "definicao": "Regra para obter a incerteza de um resultado calculado a partir de medidas com incerteza: em somas combinam-se as incertezas absolutas; em produtos e quocientes, as relativas, sempre em quadratura (raiz da soma dos quadrados).",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 129–135 (Tab. 6.4)",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "propagacao"
+    },
+    {
+      "id": "teste-q-dixon",
+      "nome": "Teste Q de Dixon",
+      "definicao": "Critério para decidir se um valor suspeito de uma série pequena (3 a 10 réplicas) pode ser descartado: calcula-se Q = lacuna até o vizinho ÷ amplitude e rejeita-se se Q superar o valor crítico da tabela.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 171 (Eq. 7.17, Tab. 7.5)",
+      "revisao": "ia",
+      "modulo_principal": "estatistica-analitica",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "teste-q"
     }
   ]
 }

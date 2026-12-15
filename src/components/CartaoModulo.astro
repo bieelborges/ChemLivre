@@ -7,12 +7,14 @@ import { NOME_DA_AREA } from '../lib/areas';
 import { url } from '../lib/caminhos';
 
 interface Props {
-  modulo: CollectionEntry<'inorganica'>;
+  modulo: CollectionEntry<'inorganica' | 'analitica' | 'instrumental'>;
+  /** Rota da trilha (padrão: inorganica). */
+  rota?: string;
   /** Nível do título dentro da página (h2 ou h3), para a hierarquia ficar certa. */
   nivel?: 'h2' | 'h3';
 }
 
-const { modulo, nivel = 'h3' } = Astro.props;
+const { modulo, nivel = 'h3', rota = 'inorganica' } = Astro.props;
 const { numero, titulo, area, resumo, estado, opcional } = modulo.data;
 const Titulo = nivel;
 ---
@@ -24,7 +26,7 @@ const Titulo = nivel;
     {estado === 'em-breve' && <span class="estado legenda">Em breve</span>}
   </div>
   <Titulo class="titulo">
-    <a href={url(`/inorganica/${modulo.id}`)}>
+    <a href={url(`/${rota}/${modulo.id}`)}>
       <span class="so-leitor">Módulo {numero}: </span>{titulo}
     </a>
     {opcional && <span class="legenda"> (opcional)</span>}

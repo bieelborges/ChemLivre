@@ -26,18 +26,23 @@ import { join } from 'node:path';
 const require = createRequire(import.meta.url);
 const axeFonte = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 
-const PORTA = 4399;
-const BASE = `http://localhost:${PORTA}/ChemLivre`;
+const PORTA = Number(process.env.AUDITORIA_PORTA_EXTERNA ?? 4399);
+const BASE = `http://localhost:${PORTA}`; // domínio próprio: site na raiz (base '/')
 const filtro = process.argv.slice(2).find((a) => !a.startsWith('--')) ?? '';
 const comTela = process.argv.includes('--tela');
 const pastaTelas = process.env.AUDITORIA_TELAS ?? join(process.cwd(), 'auditoria-ux-telas');
 
 // Páginas a auditar: as principais + todo módulo que já tem cenas (descobertos sozinhos em src/content/inorganica/*.mdx).
 // Assim um módulo novo entra na auditoria sem ninguém lembrar de editar esta lista.
-const modulosComCenas = readdirSync('src/content/inorganica')
-  .filter((f) => f.endsWith('.mdx'))
-  .filter((f) => readFileSync(join('src/content/inorganica', f), 'utf8').includes('<Cena'))
-  .map((f) => `/inorganica/${f.replace(/\.mdx$/, '')}/`);
+const TRILHAS = ['inorganica', 'analitica', 'instrumental'];
+const modulosComCenas = TRILHAS.flatMap((trilha) =>
+  !existsSync(`src/content/${trilha}`)
+    ? []
+    : readdirSync(`src/content/${trilha}`)
+        .filter((f) => f.endsWith('.mdx'))
+        .filter((f) => readFileSync(join(`src/content/${trilha}`, f), 'utf8').includes('<Cena'))
+        .map((f) => `/${trilha}/${f.replace(/\.mdx$/, '')}/`),
+);
 const PAGINAS = [
   '/', '/inorganica/', '/conceitos/', '/questoes/', '/equipamentos/', '/laboratorio/',
   ...modulosComCenas,
@@ -66,6 +71,8 @@ function acharChromium() {
 
 // Sobe o site já construído (dist/) com o servidor de pré-visualização do Astro.
 async function subirServidor() {
+  // AUDITORIA_PORTA_EXTERNA: usa um servidor estático já ligado (ex.: python3 -m http.server dentro de dist/)
+  if (process.env.AUDITORIA_PORTA_EXTERNA) return { kill() {} };
   const proc = spawn('npx', ['astro', 'preview', '--port', String(PORTA)], { stdio: 'ignore' });
   for (let i = 0; i < 60; i++) {
     try { const r = await fetch(`${BASE}/`); if (r.ok) return proc; } catch {}

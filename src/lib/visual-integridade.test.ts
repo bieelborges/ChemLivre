@@ -127,10 +127,12 @@ describe('controles plantados: cada defeito PRECISA reprovar', () => {
 });
 
 // ---------- os arquivos reais ----------
-const PASTA = 'src/content/inorganica';
-const modulosReais = readdirSync(PASTA)
-  .filter((n: string) => /\.mdx?$/.test(n))
-  .map((n: string) => ({ slug: n.replace(/\.mdx?$/, ''), mdx: readFileSync(join(PASTA, n), 'utf8') }));
+const PASTAS = ['src/content/inorganica', 'src/content/analitica', 'src/content/instrumental'];
+const modulosReais = PASTAS.flatMap((pasta) =>
+  readdirSync(pasta)
+    .filter((n: string) => /\.mdx?$/.test(n))
+    .map((n: string) => ({ slug: n.replace(/\.mdx?$/, ''), mdx: readFileSync(join(pasta, n), 'utf8') })),
+);
 const conceitosReais = dadosConceitos.conceitos as Conceito[];
 
 describe('arquivos reais', () => {

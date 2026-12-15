@@ -5,14 +5,21 @@
 // Leve e sem JavaScript. Cada conceito tem âncora própria (/conceitos/#zef), usada pelo link "Todos os conceitos" dos cartões.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { CONCEITOS, linkDoLugar } from '../components/visuais/conceitos';
+import { CONCEITOS, linkDoLugar, type Trilha } from '../components/visuais/conceitos';
 
-const modulos = await getCollection('inorganica');
-const nomeDoModulo = (slug: string) => {
-  const m = modulos.find((x) => x.id === slug);
-  if (!m) throw new Error(`src/data/conceitos.json: o módulo "${slug}" não existe em src/content/inorganica/.`);
-  return `Módulo ${m.data.numero}. ${m.data.titulo}`;
-};
+// nome de cada módulo citado (só abre a coleção de cada trilha que o glossário usa)
+const nomes = new Map<string, string>();
+for (const c of CONCEITOS) {
+  for (const l of [{ modulo: c.modulo_principal, trilha: c.trilha }, ...c.tambem_em]) {
+    const trilha: Trilha = l.trilha ?? 'inorganica';
+    const chave = `${trilha}/${l.modulo}`;
+    if (nomes.has(chave)) continue;
+    const m = (await getCollection(trilha)).find((x) => x.id === l.modulo);
+    if (!m) throw new Error(`src/data/conceitos.json: o módulo "${l.modulo}" não existe em src/content/${trilha}/.`);
+    nomes.set(chave, `Módulo ${m.data.numero}. ${m.data.titulo}`);
+  }
+}
+const nomeDoModulo = (slug: string, trilha: Trilha = 'inorganica') => nomes.get(`${trilha}/${slug}`)!;
 // ordem alfabética do português (Á junto do A, Ç junto do C)
 const conceitos = CONCEITOS.slice().sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
 ---
@@ -33,7 +40,7 @@ const conceitos = CONCEITOS.slice().sort((a, b) => a.nome.localeCompare(b.nome, 
             <p>{c.definicao}</p>
             <p class="legenda">Fonte: {c.fonte}</p>
             <p class="legenda">
-              Tratado em: <a href={linkDoLugar({ modulo: c.modulo_principal, cena: c.cena })}>{nomeDoModulo(c.modulo_principal)}</a>
+              Tratado em: <a href={linkDoLugar({ modulo: c.modulo_principal, cena: c.cena, trilha: c.trilha })}>{nomeDoModulo(c.modulo_principal, c.trilha)}</a>
             </p>
             {c.tambem_em.length > 0 && (
               <p class="legenda">
@@ -41,7 +48,7 @@ const conceitos = CONCEITOS.slice().sort((a, b) => a.nome.localeCompare(b.nome, 
                 {c.tambem_em.map((l, i) => (
                   <>
                     {i > 0 && ' · '}
-                    <a href={linkDoLugar(l)}>{nomeDoModulo(l.modulo)}</a>
+                    <a href={linkDoLugar(l)}>{nomeDoModulo(l.modulo, l.trilha)}</a>
                   </>
                 ))}
               </p>

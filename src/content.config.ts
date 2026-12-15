@@ -4,36 +4,43 @@
 // cada um precisa ter. Se faltar um campo ou vier um valor errado,
 // a construção do site PARA e mostra onde está o problema.
 // ============================================================
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
-import { AREAS } from './lib/areas';
-import { ESTADOS_DE_REVISAO } from './lib/revisao';
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+import { AREAS } from "./lib/areas";
+import { ESTADOS_DE_REVISAO } from "./lib/revisao";
 
-/** Módulos da trilha de Química Inorgânica (um arquivo .mdx por módulo). */
-const inorganica = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/inorganica' }),
-  schema: z.object({
-    /** Posição na trilha (1 a 16). */
-    numero: z.number().int().min(1),
-    titulo: z.string(),
-    /** Família de cor do módulo (ver PLANO_MODULOS.md, seção 4). */
-    area: z.enum(AREAS),
-    /** Uma frase sobre o que o módulo cobre (aparece no cartão da trilha). */
-    resumo: z.string(),
-    /** 'em-breve' até o módulo ser escrito e publicado. */
-    estado: z.enum(['disponivel', 'em-breve']).default('em-breve'),
-    /** Módulos opcionais aparecem marcados na trilha. */
-    opcional: z.boolean().default(false),
-    /** 'texto' = módulo escrito no modelo antigo (texto primeiro); 'visual' = molde de cenas (docs/PLANO_VISUAL.md).
-     *  Só os módulos 'visual' passam pelas regras de src/lib/visual-integridade.ts (toda cena com figura, legenda curta...). */
-    formato: z.enum(['texto', 'visual']).default('texto'),
-  }),
+/** Molde de módulo, compartilhado pelas trilhas (um arquivo .mdx por módulo). */
+const schemaModulo = z.object({
+  /** Posição na trilha (1 a 16 na Inorgânica; 1 a 9 na Analítica; 1 a 12 na Instrumental). */
+  numero: z.number().int().min(1),
+  titulo: z.string(),
+  /** Família de cor do módulo (ver PLANO_MODULOS.md, seção 4). */
+  area: z.enum(AREAS),
+  /** Uma frase sobre o que o módulo cobre (aparece no cartão da trilha). */
+  resumo: z.string(),
+  /** 'em-breve' até o módulo ser escrito e publicado. */
+  estado: z.enum(["disponivel", "em-breve"]).default("em-breve"),
+  /** Módulos opcionais aparecem marcados na trilha. */
+  opcional: z.boolean().default(false),
+  /** 'texto' = módulo escrito no modelo antigo (texto primeiro); 'visual' = molde de cenas (docs/PLANO_VISUAL.md).
+   *  Só os módulos 'visual' passam pelas regras de src/lib/visual-integridade.ts (toda cena com figura, legenda curta...). */
+  formato: z.enum(["texto", "visual"]).default("texto"),
 });
+
+const colecaoDeModulos = (pasta: string) =>
+  defineCollection({
+    loader: glob({ pattern: "**/*.{md,mdx}", base: `./src/content/${pasta}` }),
+    schema: schemaModulo,
+  });
+
+const inorganica = colecaoDeModulos("inorganica");
+const analitica = colecaoDeModulos("analitica");
+const instrumental = colecaoDeModulos("instrumental");
 
 /** Páginas de texto corrido (Sobre e, no futuro, outras), uma por arquivo .md. */
 const paginas = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/paginas' }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/paginas" }),
   schema: z.object({
     titulo: z.string(),
     /** Uma frase para buscadores e para quando o link é compartilhado. */
@@ -50,7 +57,7 @@ const paginas = defineCollection({
 const fonteQuestao = z.object({
   /** autoral = criada para o Chem Livre; inspirada = modelo de prova/livro, enunciado e dados novos;
    *  adaptada = exercício de livro reescrito (citar livro, edição e nº). exemplo = só para testar o motor. */
-  tipo: z.enum(['autoral', 'inspirada', 'adaptada', 'exemplo']),
+  tipo: z.enum(["autoral", "inspirada", "adaptada", "exemplo"]),
   /** Referência legível: "Russell, Química Geral, vol. 1, p. 410" ou "modelo: EUQ 2026/1". */
   referencia: z.string(),
   /** Dados numéricos usados e de onde vêm (ex.: "ângulo H–O–H: CRC 84ª ed., p. 9-19"). */
@@ -63,28 +70,38 @@ const base = {
   resolucao: z.string(),
   fonte: fonteQuestao,
   /** ia = conferido com a fonte por IA; comunidade = ≥ 2 pessoas, com nome ou usuário público; autor = só o Gabriel. */
-  revisao: z.enum(ESTADOS_DE_REVISAO).default('ia'),
+  revisao: z.enum(ESTADOS_DE_REVISAO).default("ia"),
 };
 const questoes = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/questoes' }),
-  schema: z.discriminatedUnion('tipo', [
+  loader: glob({ pattern: "**/*.json", base: "./src/content/questoes" }),
+  schema: z.discriminatedUnion("tipo", [
     z.object({
-      tipo: z.literal('multipla'),
+      tipo: z.literal("multipla"),
       ...base,
-      alternativas: z.array(z.object({ texto: z.string(), correta: z.boolean(), porque: z.string() })).min(2),
+      alternativas: z
+        .array(
+          z.object({
+            texto: z.string(),
+            correta: z.boolean(),
+            porque: z.string(),
+          }),
+        )
+        .min(2),
     }),
     z.object({
-      tipo: z.literal('arrastar'),
+      tipo: z.literal("arrastar"),
       ...base,
       /** Itens (que o aluno arrasta) e alvos (onde solta); 'resposta' diz o alvo certo de cada item. */
       itens: z.array(z.object({ id: z.string(), texto: z.string() })).min(2),
       alvos: z.array(z.object({ id: z.string(), texto: z.string() })).min(2),
       resposta: z.record(z.string(), z.string()),
       /** Outras associações também corretas (ex.: ordens equivalentes pela lei de Hess). */
-      respostasEquivalentes: z.array(z.record(z.string(), z.string())).optional(),
+      respostasEquivalentes: z
+        .array(z.record(z.string(), z.string()))
+        .optional(),
     }),
     z.object({
-      tipo: z.literal('slider'),
+      tipo: z.literal("slider"),
       ...base,
       min: z.number(),
       max: z.number(),
@@ -95,12 +112,26 @@ const questoes = defineCollection({
       tolerancia: z.number(),
     }),
     z.object({
-      tipo: z.literal('diagrama'),
+      tipo: z.literal("diagrama"),
       ...base,
       /** Lacunas de um esquema: cada uma com as opções e a certa. */
-      lacunas: z.array(z.object({ rotulo: z.string(), opcoes: z.array(z.string()).min(2), correta: z.string() })).min(1),
+      lacunas: z
+        .array(
+          z.object({
+            rotulo: z.string(),
+            opcoes: z.array(z.string()).min(2),
+            correta: z.string(),
+          }),
+        )
+        .min(1),
     }),
   ]),
 });
 
-export const collections = { inorganica, paginas, questoes };
+export const collections = {
+  inorganica,
+  analitica,
+  instrumental,
+  paginas,
+  questoes,
+};

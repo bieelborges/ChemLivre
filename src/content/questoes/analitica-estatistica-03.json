@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Prepara-se uma solução pesando 0,2500 g (balança com s = 0,0001 g) num balão volumétrico de 100 mL (±0,08 mL) e depois se transfere uma alíquota com pipeta de 10 mL (±0,02 mL) para outro balão de 100 mL (±0,08 mL). A concentração final é proporcional a m · V(pipeta) ÷ (V(balão 1) · V(balão 2)). Com tolerâncias usadas como estimativas de s, qual medida domina a incerteza relativa final?",
+  "alternativas": [
+    {
+      "texto": "A pipeta de 10 mL",
+      "correta": true,
+      "porque": "0,02 ÷ 10 = 0,20%, a maior parcela relativa. As outras são menores: massa 0,0001 ÷ 0,2500 = 0,040%; cada balão 0,08 ÷ 100 = 0,080%. Em quadratura o total é cerca de 0,23%."
+    },
+    {
+      "texto": "A balança, por ser o instrumento mais caro",
+      "correta": false,
+      "porque": "O preço não entra na conta. A incerteza relativa da massa é 0,0001 ÷ 0,2500 = 0,040%, a menor das quatro."
+    },
+    {
+      "texto": "Os balões de 100 mL, porque são dois",
+      "correta": false,
+      "porque": "Cada balão contribui com 0,08 ÷ 100 = 0,080%; mesmo somando em quadratura os dois (cerca de 0,11%), ficam abaixo dos 0,20% da pipeta."
+    },
+    {
+      "texto": "Nenhuma: todas contribuem igual",
+      "correta": false,
+      "porque": "As contribuições relativas são 0,040%, 0,080%, 0,080% e 0,20%; a conta é dividir cada desvio absoluto pelo valor da medida, e a pipeta pequena sai pior."
+    }
+  ],
+  "dicas": [
+    "Em produtos e quocientes, o que se compara é o desvio RELATIVO de cada medida.",
+    "Divida cada desvio pelo valor da própria medida: s ÷ valor.",
+    "Some em quadratura só no fim; a maior parcela é a que domina."
+  ],
+  "resolucao": "Pela Tab. 6.4 as incertezas relativas combinam-se em quadratura: √(0,040² + 0,080² + 0,20² + 0,080²)% ≈ 0,23%. A pipeta de 10 mL, com 0,02 mL sobre 10 mL, contribui com 0,20%: é a que domina. Medir pouco volume com vidraria de tolerância fixa encarece a incerteza relativa.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Eq. 6.12, p. 131; tolerâncias de vidraria classe A, p. 40–41; balança analítica, p. 22",
+    "dados": "tolerâncias: pipeta de 10 mL ±0,02 mL (p. 40), balão de 100 mL ±0,08 mL (p. 41), balança s = 0,1 mg (p. 22); massa de 0,2500 g escolhida para o módulo"
+  },
+  "modulo": "estatistica-analitica",
+  "revisao": "ia"
+}
