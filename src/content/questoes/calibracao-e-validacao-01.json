@@ -1,0 +1,30 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Quatro problemas reais de bancada. Arraste cada um para a estratégia que o resolve: curva externa, adição de padrão, padrão interno ou branco de reagentes.",
+  "itens": [
+    { "id": "soro", "texto": "Soro viscoso: a matriz reduz o sinal do analito e não dá para copiá-la nos padrões" },
+    { "id": "injecao", "texto": "Cromatografia gasosa com injeção manual: o volume injetado muda a cada vez" },
+    { "id": "agua", "texto": "Água potável limpa, com a mesma matriz dos padrões em água" },
+    { "id": "reagente", "texto": "Um reagente comercial traz traços do analito e dá sinal mesmo sem amostra" }
+  ],
+  "alvos": [
+    { "id": "adicao", "texto": "Adição de padrão" },
+    { "id": "interno", "texto": "Padrão interno" },
+    { "id": "externa", "texto": "Curva externa" },
+    { "id": "branco", "texto": "Branco de reagentes" }
+  ],
+  "resposta": { "soro": "adicao", "injecao": "interno", "agua": "externa", "reagente": "branco" },
+  "dicas": [
+    "Pergunte primeiro: o problema muda a inclinação da curva, o sinal de todas as medidas por um fator, ou soma um sinal que não é da amostra?",
+    "Se não dá para copiar a matriz, a calibração tem de ser feita dentro da própria amostra.",
+    "Uma oscilação que multiplica analito e referência pelo mesmo fator sai na divisão de um pelo outro."
+  ],
+  "resolucao": "Matriz que muda a inclinação e não pode ser copiada pede adição de padrão (Fund8, p. 214). Oscilação do volume injetado, que atinge analito e referência na mesma proporção, é cancelada pela razão do padrão interno (p. 214). Água limpa, com matriz igual à dos padrões, cabe numa curva externa simples. O sinal que o reagente soma sem amostra é descontado com o branco de reagentes (p. 211).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), cap. 8: branco e efeito de matriz, p. 211; padrão interno e adição de padrão, p. 214",
+    "dados": "situações criadas para o módulo; só a associação estratégia–problema segue o livro"
+  },
+  "modulo": "calibracao-e-validacao",
+  "revisao": "ia"
+}

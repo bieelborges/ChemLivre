@@ -1,0 +1,93 @@
+{
+  "_leia": "Dados do módulo 2 da trilha Analítica (Amostragem, calibração e validação). Fontes: Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), cap. 8 [Skoog-Fund8; a cópia do acervo é a edição em ESPANHOL com OCR; as páginas citadas são as dos cabeçalhos dessa cópia e divergem em 1 a 7 páginas do mapa de fontes]; e Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002), cap. 1 [Skoog-Inst; cópia em português, numeração de equações e figuras diferente do mapa: sensibilidade analítica é a Eq. 1-3 (p. 26) e a faixa dinâmica é a Fig. 1-7 (p. 28)]. Os cinco pares do isooctano foram conferidos por cálculo exato contra as somas impressas (Σx = 5,365; Σy = 12,51; Σx² = 6,90201; Σxy = 15,81992). Números marcados como exemplo são NOSSOS e servem só para ilustrar.",
+  "isooctano_tab_8_1": {
+    "descricao": "Calibração cromatográfica de isooctano numa mistura de hidrocarbonetos: % em mol (x) e área do pico (y), 5 padrões.",
+    "x_mol_pct": [0.352, 0.803, 1.08, 1.38, 1.75],
+    "y_area": [1.09, 1.78, 2.6, 3.03, 4.01],
+    "somas_impressas": { "sx": 5.365, "sy": 12.51, "sxx_bruto": 6.90201, "sxy_bruto": 15.81992 },
+    "resultado_livro": {
+      "m": 2.0925,
+      "b": 0.2567,
+      "sxx": 1.14537,
+      "syy": 5.07748,
+      "sxy": 2.39669,
+      "sr": 0.1442,
+      "sm": 0.13,
+      "sb": 0.16,
+      "r2": 0.9877,
+      "ss_resid": 0.0624
+    },
+    "exemplo_8_5": { "y_amostra": 2.65, "c": 1.144, "sc_M1": 0.076, "sc_M4": 0.046 },
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005): Tab. 8.1 e Exemplo 8.4, p. 202–203; Exemplo 8.5, p. 203; Eq. 8.18, p. 201; R² (Exemplo 8.6), p. 204; Tab. 8.2, p. 205",
+    "revisao": "ia"
+  },
+  "amostragem": {
+    "descricao": "Variância total de uma análise: so² = ss² + sm² (amostragem + método); a regra de Youden diz que, com sm < ss/3, melhorar a medida quase não muda so.",
+    "regra_youden_fator": 3,
+    "exemplo_particulas": { "p": 0.8, "sigma_r": 0.01, "n_particulas": 2500, "n_particulas_sigma_r_0_001": 250000 },
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005): Eq. 8.1 e regra de Youden (sm < ss/3), p. 184–185; Eq. 8.2 a 8.4 e exemplo de 2500 partículas, p. 186",
+    "revisao": "ia"
+  },
+  "cenarios_matriz": {
+    "_nota": "EXEMPLO DIDÁTICO NOSSO: os números (inclinação, fatores de injeção, concentrações) são inventados para ilustrar. O que vem do livro é só a ideia: a curva externa supõe que padrões e amostra respondem do mesmo jeito; a adição de padrão mede a inclinação dentro da amostra; o padrão interno cancela flutuações que afetam analito e referência na mesma proporção. No exemplo, a matriz suprime só o analito (suposição declarada).",
+    "c_real": 5,
+    "unidade": "ppm",
+    "inclinacao_agua": 2,
+    "supressao_matriz": 0.25,
+    "padroes_externos": [1, 2, 4, 6, 8, 10],
+    "adicoes": [0, 2, 4, 6, 8],
+    "fatores_injecao": [1, 1.1, 0.92, 1.06, 0.95, 1.12, 0.9],
+    "fator_injecao_amostra": 1.12,
+    "sinal_pi_base": 100,
+    "c_pi": 10,
+    "ruido_leitura_adicao": [0, 0.12, -0.1, 0.08, -0.06, 0.05],
+    "sistemas": [
+      { "id": "agua-limpa", "rotulo": "Água limpa", "matriz": false, "oscilacao": false, "nota": "padrões e amostra têm a mesma matriz" },
+      { "id": "soro", "rotulo": "Soro (matriz)", "matriz": true, "oscilacao": false, "nota": "a matriz suprime 25% do sinal do analito" },
+      { "id": "injecao-manual", "rotulo": "Injeção manual", "matriz": false, "oscilacao": true, "nota": "o volume injetado varia de injeção em injeção" },
+      { "id": "soro-injecao", "rotulo": "Soro + injeção manual", "matriz": true, "oscilacao": true, "nota": "os dois problemas juntos" }
+    ],
+    "fonte": "Ideia: Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005), efeitos de matriz, p. 211; padrão interno, p. 214; adição de padrão, p. 214–216 (Exemplo 8.8, p. 217). Números: exemplo nosso.",
+    "revisao": "ia"
+  },
+  "adicao_um_ponto_ex_8_8": {
+    "a1": 0.428,
+    "a2": 0.517,
+    "cs_mg_ml": 0.05,
+    "vs_ml": 1,
+    "vu_ml": 25,
+    "resultado_mg_ml": 0.0078,
+    "resultado_urina_mg_ml": 0.39,
+    "_nota": "O texto digitalizado imprime 0,0780 mg/mL para a solução diluída, mas o cálculo exato e o valor de 0,390 mg/mL da urina (×50) dão 0,00780. Usamos 0,00780.",
+    "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005), Exemplo 8.8, p. 217",
+    "revisao": "ia"
+  },
+  "curva_que_satura": {
+    "_nota": "EXEMPLO NOSSO: y = 10x − 0,25x², sinal que perde inclinação em concentração alta. A reta de mínimos quadrados dá R² = 0,996 com resíduos em arco.",
+    "x": [1, 2, 3, 4, 5, 6, 7, 8],
+    "y": [9.75, 19, 27.75, 36, 43.75, 51, 57.75, 64],
+    "fonte": "Exemplo nosso; a leitura do gráfico de resíduos segue Skoog et al., 8ª ed., p. 203–205 (resíduos e R²)",
+    "revisao": "ia"
+  },
+  "figuras_merito": {
+    "_nota": "Os números de ruído e inclinação do exemplo 1-1 são do livro. O LOL (limite de linearidade) é EXEMPLO NOSSO: 100 ppm, com desvio de 5% da reta (critério do Skoog-Fund8, p. 219).",
+    "exemplo_1_1": {
+      "m": 1.12,
+      "unidade_c": "ppm de Pb",
+      "s_sinal_10_ppm": 0.15,
+      "s_sinal_1_ppm": 0.025,
+      "sinal_branco_medio": 0.0296,
+      "s_branco": 0.0082,
+      "gamma_10_ppm": 7.5,
+      "gamma_1_ppm": 45,
+      "sm_sinal_minimo": 0.054,
+      "lod_ppm": 0.022
+    },
+    "criterios": { "k_lod": 3, "k_loq": 10, "desvio_linearidade": 0.05 },
+    "lol_exemplo_ppm": 100,
+    "branco_s_opcoes": [0.0041, 0.0082, 0.0164, 0.0328],
+    "inclinacao_opcoes": [0.56, 1.12, 2.24],
+    "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002): sensibilidade analítica γ = m/ss, Eq. 1-3, p. 26; limite de detecção e Exemplo 1-1, p. 27–28; LOQ = 10·sbr e limite de linearidade (Fig. 1-7), p. 28. Skoog et al., Fundamentos, 8ª ed.: LD = k·sb/m com k = 2 ou 3 (Eq. 8.22) e sensibilidade, p. 218; faixa linear com desvio de 5%, p. 219",
+    "revisao": "ia"
+  }
+}

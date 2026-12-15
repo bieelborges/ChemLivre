@@ -2351,6 +2351,94 @@
       "trilha": "analitica",
       "tambem_em": [],
       "cena": "teste-q"
+    },
+    {
+      "id": "padrao-primario",
+      "nome": "Padrão primário",
+      "definicao": "Composto de pureza muito alta, estável no ar, sem água de hidratação, de massa molar grande e solubilidade razoável, que se pesa para preparar uma solução de concentração conhecida e servir de referência.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Seção 13A.2, p. 344",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "branco-analitico",
+      "nome": "Branco analítico",
+      "definicao": "Medida feita sem o analito, mas com o solvente e os reagentes da amostra, para descontar o sinal que não vem dele. O branco ideal é a amostra sem analito; na prática usa-se o de solvente ou o de reagentes.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 211",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "ancora"
+    },
+    {
+      "id": "minimos-quadrados",
+      "nome": "Mínimos quadrados",
+      "definicao": "Método que escolhe a reta y = mx + b tornando mínima a soma dos quadrados dos resíduos (a distância vertical de cada ponto à reta). Dá também as incertezas de m, de b e da concentração lida na curva.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 198 a 205 (Exemplos 8.4 a 8.6)",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "minimos-quadrados"
+    },
+    {
+      "id": "efeito-de-matriz",
+      "nome": "Efeito de matriz",
+      "definicao": "Mudança no sinal causada pelos outros componentes da amostra: a mesma concentração de analito dá sinal diferente na amostra e no padrão em água. Invalida a curva externa e se corrige com adição de padrão ou ajuste da matriz.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 211 e 213",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "efeito-de-matriz"
+    },
+    {
+      "id": "adicao-de-padrao",
+      "nome": "Adição de padrão",
+      "definicao": "Calibração feita dentro da própria amostra: acrescentam-se quantidades conhecidas do analito e a reta sinal × padrão adicionado corta o eixo horizontal em −cx. A matriz acompanha todas as soluções, mas a extrapolação tem incerteza maior.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 214 a 217 (Exemplo 8.8)",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "efeito-de-matriz"
+    },
+    {
+      "id": "padrao-interno",
+      "nome": "Padrão interno",
+      "definicao": "Espécie de referência adicionada em quantidade fixa a amostras, padrões e brancos. Usa-se a razão entre o sinal do analito e o dela, que cancela variações que atingem os dois na mesma proporção, como temperatura ou volume injetado.",
+      "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 214",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "padrao-interno"
+    },
+    {
+      "id": "sensibilidade-analitica",
+      "nome": "Sensibilidade analítica",
+      "definicao": "Razão γ = m/ss entre a inclinação da curva de calibração e o desvio-padrão do sinal. Diferente da sensibilidade de calibração (só m), leva em conta o ruído e diz quão pequenas diferenças de concentração se distinguem.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., Eq. 1-3, p. 26; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), p. 218",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "faixa-dinamica"
+    },
+    {
+      "id": "limite-de-deteccao-e-quantificacao",
+      "nome": "Limite de detecção e de quantificação",
+      "definicao": "LOD é a menor concentração que se distingue do branco (k·sbr/m, com k = 3); LOQ é a menor concentração medida com confiança (10·sbr/m). Entre o LOQ e o limite de linearidade (LOL) fica a faixa dinâmica útil.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., p. 27 e 28; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Eq. 8.22, p. 218",
+      "revisao": "ia",
+      "modulo_principal": "calibracao-e-validacao",
+      "trilha": "analitica",
+      "tambem_em": [],
+      "cena": "faixa-dinamica"
     }
   ]
 }

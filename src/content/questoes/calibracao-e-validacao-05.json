@@ -1,0 +1,39 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Numa curva de resposta contra concentração, o ruído do branco tem desvio s_bl e a inclinação é m. Complete o diagrama das faixas do método.",
+  "lacunas": [
+    {
+      "rotulo": "1. A menor concentração que se distingue do branco, em 3·s_bl ÷ m, é o",
+      "opcoes": ["LOD", "LOQ", "LOL"],
+      "correta": "LOD"
+    },
+    {
+      "rotulo": "2. O limite inferior da medida quantitativa, em 10·s_bl ÷ m, é o",
+      "opcoes": ["LOD", "LOQ", "LOL"],
+      "correta": "LOQ"
+    },
+    {
+      "rotulo": "3. Acima do LOL, a resposta",
+      "opcoes": ["se afasta da reta e a calibração linear deixa de valer", "fica mais precisa e a faixa útil aumenta", "passa a coincidir com o branco"],
+      "correta": "se afasta da reta e a calibração linear deixa de valer"
+    },
+    {
+      "rotulo": "4. A faixa útil para quantificar vai",
+      "opcoes": ["do LOQ ao LOL", "do LOD ao LOQ", "do zero ao LOD"],
+      "correta": "do LOQ ao LOL"
+    }
+  ],
+  "dicas": [
+    "Detectar é menos exigente que quantificar: o LOD vem antes do LOQ no eixo de concentração.",
+    "O fator multiplicador do ruído do branco é 3 para detectar e 10 para quantificar.",
+    "O limite de linearidade (LOL) é o fim da faixa em que a reta vale."
+  ],
+  "resolucao": "LOD = 3·s_bl ÷ m e LOQ = 10·s_bl ÷ m (Inst, p. 27–28); o LOQ é 10/3 do LOD. A faixa dinâmica vai do LOQ ao limite de linearidade (LOL), onde a resposta se afasta da reta (Inst, p. 28; desvio de 5% em Fund8, p. 219). Entre o LOD e o LOQ o método detecta, mas não quantifica com confiança.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., p. 27–28 (LOD, LOQ, limite de linearidade); Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Eq. 8.22, p. 218, e faixa linear, p. 219",
+    "dados": "roteiro conceitual, sem números de enunciado"
+  },
+  "modulo": "calibracao-e-validacao",
+  "revisao": "ia"
+}

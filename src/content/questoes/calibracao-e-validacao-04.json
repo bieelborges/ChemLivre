@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Dois métodos medem o mesmo analito. O Método A tem inclinação m = 4,0 sinal/ppm e desvio-padrão do sinal s_s = 0,40. O Método B tem m = 2,0 sinal/ppm e s_s = 0,10. Qual tem maior sensibilidade analítica γ = m ÷ s_s, isto é, distingue melhor concentrações vizinhas?",
+  "alternativas": [
+    {
+      "texto": "O Método B (γ = 20 contra 10)",
+      "correta": true,
+      "porque": "γ_A = 4,0 ÷ 0,40 = 10 e γ_B = 2,0 ÷ 0,10 = 20. A inclinação de B é menor, mas o ruído é quatro vezes menor, e o que decide é a razão."
+    },
+    {
+      "texto": "O Método A, porque a inclinação é maior",
+      "correta": false,
+      "porque": "A inclinação sozinha é a sensibilidade de calibração. Ela ignora o ruído: A tem γ = 10, abaixo dos 20 de B."
+    },
+    {
+      "texto": "Os dois igualmente, pois o produto m·s_s é o mesmo",
+      "correta": false,
+      "porque": "A grandeza é a razão m ÷ s_s, não o produto. As razões são 10 e 20."
+    },
+    {
+      "texto": "Não dá para comparar sem o LOD",
+      "correta": false,
+      "porque": "γ já combina inclinação e ruído e se compara direto, ainda que dependa da concentração em que s_s foi medido."
+    }
+  ],
+  "dicas": [
+    "Distinguir concentrações vizinhas depende da inclinação e do ruído, juntos.",
+    "γ = m ÷ s_s: calcule para cada método.",
+    "Aumentar o ganho do instrumento multiplica m e s_s pelo mesmo fator; γ não muda."
+  ],
+  "resolucao": "A sensibilidade de calibração é só a inclinação m; a sensibilidade analítica de Mandel, γ = m ÷ s_s, inclui o ruído (Inst, Eq. 1-3, p. 26). O Método A tem γ = 10 e o B, γ = 20: B discrimina melhor concentrações próximas, apesar da menor inclinação. Como vale a ressalva do livro, γ costuma depender da concentração em que s_s é medido.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., sensibilidade e Eq. 1-3, p. 26; Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., p. 218",
+    "dados": "números criados para o módulo; só a definição de γ segue os livros"
+  },
+  "modulo": "calibracao-e-validacao",
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma curva de calibração com 8 padrões dá R² = 0,996. Ao desenhar os resíduos contra a concentração, os pontos formam um arco: negativos nas duas pontas e positivos no meio. O que isso indica?",
+  "alternativas": [
+    {
+      "texto": "A relação não é bem linear (a resposta perde inclinação em concentração alta): a reta tem falta de ajuste, apesar do R² alto",
+      "correta": true,
+      "porque": "Resíduos com padrão, como um arco, mostram que o modelo está errado de forma sistemática. R² mede a fração da variação explicada, mas não detecta curvatura leve; o gráfico de resíduos detecta."
+    },
+    {
+      "texto": "A calibração é excelente, porque R² está acima de 0,99",
+      "correta": false,
+      "porque": "R² alto não garante linearidade. Com 0,996 ainda pode haver curvatura sistemática, que só o gráfico de resíduos revela."
+    },
+    {
+      "texto": "Há erro aleatório grande: é preciso trocar o detector",
+      "correta": false,
+      "porque": "Erro aleatório daria resíduos espalhados sem padrão, para mais e para menos. Um arco regular indica erro sistemático do modelo."
+    },
+    {
+      "texto": "A amostra tem efeito de matriz",
+      "correta": false,
+      "porque": "O efeito de matriz mexe na inclinação entre padrões e amostra; não cria arco nos resíduos dos padrões em água."
+    }
+  ],
+  "dicas": [
+    "Resíduos de uma boa reta se espalham sem ordem em torno de zero.",
+    "Um arco regular de sinais (− − + + + + − −) é um padrão, não acaso.",
+    "Pense no que acontece com um detector em concentração alta."
+  ],
+  "resolucao": "O gráfico de resíduos mostra o que R² esconde. R² = 1 − SS_resid ÷ SS_tot (Fund8, Eq. 8.21, p. 204) mede quanto da variação a reta explica; uma curva suave que satura ainda dá 0,996. O arco indica que o modelo linear erra de modo sistemático, típico de perda de linearidade acima do limite de linearidade (LOL). A saída é restringir a faixa de calibração ou usar um modelo adequado.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), resíduos e R², p. 203–205 (Eq. 8.19–8.21, Tab. 8.2); faixa linear, p. 219",
+    "dados": "conjunto de 8 padrões com y = 10x − 0,25x² criado para o módulo (R² = 0,996); só a leitura dos resíduos segue o livro"
+  },
+  "modulo": "calibracao-e-validacao",
+  "revisao": "ia"
+}

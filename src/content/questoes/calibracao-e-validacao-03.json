@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Adição de padrão em balões de mesmo volume final. Cada balão leva a mesma alíquota da amostra e quantidades crescentes de padrão: 0, 2, 4 e 6 ppm adicionados dão os sinais 0,45; 0,57; 0,69 e 0,81. Estime a concentração c_x do analito (em ppm, já no balão) pelo ponto em que a reta corta o eixo horizontal.",
+  "min": 0,
+  "max": 15,
+  "passo": 0.1,
+  "unidade": "ppm",
+  "resposta": 7.5,
+  "tolerancia": 0.3,
+  "dicas": [
+    "Os sinais sobem 0,12 a cada 2 ppm adicionados: calcule a inclinação m.",
+    "O sinal sem padrão adicionado (0,45) é o intercepto b da reta sinal × padrão adicionado.",
+    "A reta cruza o eixo horizontal em −c_x; c_x = b ÷ m."
+  ],
+  "resolucao": "A inclinação é m = 0,12 ÷ 2 = 0,060 por ppm e o intercepto, b = 0,45. O sinal se anula quando o padrão adicionado vale −b ÷ m = −7,5 ppm; logo c_x = b ÷ m = 7,5 ppm (Fund8, p. 214–217). A extrapolação até o eixo é mais incerta que uma interpolação.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), adição de padrão, p. 214–217",
+    "dados": "sinais criados para o módulo (reta exata, m = 0,060 e b = 0,45); só o método segue o livro"
+  },
+  "modulo": "calibracao-e-validacao",
+  "revisao": "ia"
+}

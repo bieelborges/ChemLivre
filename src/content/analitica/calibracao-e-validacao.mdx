@@ -1,0 +1,144 @@
+---
+numero: 2
+titulo: "Amostragem, calibração e validação"
+area: quimiometria
+resumo: "Escolher a calibração certa (curva externa, adição de padrão ou padrão interno), ler resíduos e incertezas da reta, ver por que a amostragem pode ser o gargalo e até onde o método enxerga: LOD, LOQ e faixa linear."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 2 da trilha Analítica, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), cap. 8 (cópia local em ESPANHOL, com OCR;
+  as páginas citadas são as dos cabeçalhos dessa cópia e divergem em 1 a 7 páginas do mapa de fontes: Eq. 8.1 = p. 184, adição de padrão e
+  padrão interno = p. 214 a 217, sensibilidade e LD = p. 218). [Inst] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed.,
+  cap. 1 (cópia em português: sensibilidade analítica é a Eq. 1-3, p. 26, e a faixa dinâmica é a Fig. 1-7, p. 28; o contrato citava Eq. 1-7 e Fig. 1-5).
+  Números: src/data/analitica-calibracao.json. Modelo: src/lib/analitica-calibracao.ts.
+  Os números do comparador, da adição e do padrão interno são exemplos nossos (declarado no JSON); só os dados do isooctano e do exemplo 1-1 são do livro.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+  Fora desta página, por falta de fonte conferida: teste de falta de ajuste com ANOVA, curvas não lineares, o dado numérico do Exemplo 8.7 (Na/Li, OCR ilegível)
+  e o desvio relativo "~30% no LOQ" que o Skoog-Inst menciona. [PENDENTE_FONTE]
+*/}
+
+import ComparadorDeCalibracao from '../../components/analitica-calibracao/ComparadorDeCalibracao.svelte';
+import BalancaAmostragemMedicao from '../../components/analitica-calibracao/BalancaAmostragemMedicao.svelte';
+import AjusteMQO from '../../components/analitica-calibracao/AjusteMQO.svelte';
+import AdicaoDePadrao from '../../components/analitica-calibracao/AdicaoDePadrao.svelte';
+import PadraoInternoRazao from '../../components/analitica-calibracao/PadraoInternoRazao.svelte';
+import ReguaFaixaDinamica from '../../components/analitica-calibracao/ReguaFaixaDinamica.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Qual calibração acerta o valor real da amostra?" ancora>
+  <ComparadorDeCalibracao
+    client:visible
+    descricao="Painel com quatro botões de situação da amostra (água limpa, soro com efeito de matriz, injeção manual com volume oscilante, soro mais injeção manual) e três abas de estratégia: curva externa, adição de padrão e padrão interno. Cada aba mostra o valor estimado para a amostra e se acerta ou erra o valor real de 5 ppm. Embaixo, um gráfico de pontos com a reta ajustada, um losango para o valor real e um triângulo para o estimado, e acoplado outro gráfico com os resíduos de cada ponto. Tudo opera por teclado com Tab, Enter e setas esquerda e direita nas abas."
+  />
+  <Legenda>
+    Troque a amostra e compare as três abas. A <Termo id="efeito-de-matriz">matriz</Termo> e a oscilação de injeção derrubam a curva externa; o <Termo id="padrao-interno">padrão interno</Termo> só cancela a segunda. Resíduos pequenos não garantem exatidão.
+  </Legenda>
+  <EntendaMelhor titulo="O que cada estratégia supõe">
+    **Curva externa.** Padrões preparados à parte (de preferência a partir de um <Termo id="padrao-primario">padrão primário</Termo>, de pureza alta, Fund8 p. 344) geram a reta sinal × concentração, e a amostra é lida nela. Isso só vale se padrões e amostra respondem do mesmo jeito, e por isso o <Termo id="branco-analitico">branco</Termo> e a matriz parecida importam *(Fund8, p. 211)*. Se a matriz muda a inclinação, a reta fica limpa e errada: foi o que a aba "Soro" mostra, com resíduos nulos e erro de −25%.
+
+    **Adição de padrão.** Quando é difícil ou impossível copiar a matriz, acrescentam-se quantidades conhecidas do analito à própria amostra *(Fund8, p. 214)*; a reta já nasce com a inclinação da matriz. Ela precisa ser linear nessa matriz e ter um branco bem medido *(p. 216)*. Não corrige oscilação da injeção: aqui o ruído entre soluções vira erro no intercepto.
+
+    **Padrão interno.** Uma espécie de referência, adicionada em quantidade fixa a amostras, padrões e brancos, dá a razão S_A/S_PI, que compensa variações que atingem as duas na mesma proporção, como temperatura *(Fund8, p. 214)*. No exemplo, a matriz suprime só o analito (suposição nossa); se o padrão interno sofresse o mesmo, ele também corrigiria a matriz.
+
+    **Os números.** Inclinação de 2,0 sinal por ppm em água, supressão de 25% no soro, fatores de injeção e a concentração real de 5 ppm são exemplos nossos, não dados do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="amostragem" titulo="Amostragem ou medição: onde mora a incerteza?">
+  <BalancaAmostragemMedicao
+    client:visible
+    descricao="Três barras horizontais de variância com o mesmo eixo. A primeira é a variância da amostragem, cheia; a segunda é a do método de medição, hachurada; a terceira é a variância total, formada pelas duas empilhadas. Botões de menos e mais mudam o desvio da amostragem, o desvio do método e o número de amostras analisadas. Um texto diz se o gargalo é a amostragem, a medição ou ambos, e informa o desvio da média de várias amostras."
+  />
+  <Legenda>
+    Baixe o desvio do método abaixo de um terço do da amostragem: a barra da medição quase some do total. Já analisar mais amostras reduz a <Termo id="propagacao-de-incerteza">incerteza</Termo> da média.
+  </Legenda>
+  <EntendaMelhor titulo="so² = ss² + sm² e a regra de Youden">
+    **Variâncias que se somam.** Para incertezas aleatórias e independentes, a variância total é a soma da do processo de amostragem com a do método: so² = ss² + sm² *(Eq. 8.1, p. 184)*. Erros de amostragem não se corrigem com brancos nem padrões, por isso são tratados à parte.
+
+    **O terço.** Quando sm é menor que ss/3, melhorar a medida deixa de compensar *(Youden, citado na p. 184)*. Se a amostragem é grande e não dá para melhorar, pode valer um método menos preciso e mais rápido, para analisar mais amostras no mesmo tempo: o desvio da média cai com 1/√N *(p. 185)*.
+
+    **Quantas partículas?** Numa mistura de dois tipos com fração p do tipo A, o desvio relativo de tirar N partículas é σr = √[(1 − p) ÷ (N·p)], de modo que N = (1 − p) ÷ (p·σr²) *(Eq. 8.2 a 8.4, p. 186)*. Com p = 0,8 e σr de 1% são necessárias 2500 partículas; para 0,1%, 250 000. Os valores de ss e sm da figura são exemplos nossos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="minimos-quadrados" titulo="A reta, os resíduos e a cintura da incerteza">
+  <AjusteMQO
+    client:visible
+    descricao="Gráfico de pontos com a reta de mínimos quadrados e um segundo gráfico abaixo. Dois botões trocam os dados: os cinco padrões de isooctano do livro, quase em linha reta, e uma curva que satura, com R² de 0,996. Outros dois botões trocam o gráfico de baixo: resíduos, uma haste por ponto, ou a incerteza s_c em função da concentração, uma curva em forma de taça com mínimo no centro dos dados. Na vista de incerteza, botões escolhem o sinal da amostra e o número de réplicas M, e uma barra no eixo mostra c mais ou menos s_c."
+  />
+  <Legenda>
+    Veja os resíduos: na curva que satura formam um arco, mesmo com R² de 0,996. Na outra vista, a <Termo id="minimos-quadrados">reta</Termo> é mais certa perto do centro dos dados e mais incerta nas pontas.
+  </Legenda>
+  <EntendaMelhor titulo="Mínimos quadrados, resíduos, R² e s_c">
+    **A reta.** O método dos mínimos quadrados escolhe m e b que tornam mínima a soma dos quadrados dos resíduos *(Fund8, p. 198 a 201)*. Para os cinco padrões de isooctano (Tab. 8.1, p. 202): m = 2,0925 e b = 0,2567, ou seja, y = 2,09x + 0,26 *(p. 202)*; desvio da regressão s_r = 0,14 (com N − 2 graus de liberdade), s_m = 0,13 e s_b = 0,16 *(p. 202 e 203)*.
+
+    **R² não é prova de linearidade.** R² = 1 − SS_resid ÷ SS_tot *(Eq. 8.21, p. 204)*; para o isooctano, 0,9877 *(p. 204; resíduos na Tab. 8.2, p. 205)*. Mas R² alto convive com resíduos em arco: a curva que satura da figura (y = 10x − 0,25x², exemplo nosso) tem R² = 0,996 e resíduos em padrão ∩. Quando os resíduos têm padrão, a reta está errada, não só ruidosa.
+
+    **A cintura.** A incerteza da concentração lida é s_c = (s_r/m)·√[1/M + 1/N + (y_c − ȳ)² ÷ (m²·S_xx)] *(Eq. 8.18, p. 201; valores aproximados, como o livro adverte)*. Ela é mínima quando o sinal da amostra cai em ȳ e cresce para os dois lados. No Exemplo 8.5 (p. 203), um sinal de 2,65 dá 1,144 % em mol, com s_c = 0,076 numa medida e 0,046 na média de quatro. Mais réplicas M só diminuem o primeiro termo: o piso vem da própria calibração.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="efeito-de-matriz" titulo="Quando a matriz muda a inclinação: adição de padrão">
+  <AdicaoDePadrao
+    client:visible
+    descricao="Gráfico de sinal contra o padrão adicionado, com o eixo horizontal indo de menos 9 a 11 ppm. Pontos cheios mostram soluções da própria amostra com quantidades crescentes de padrão, e uma reta cheia passa por eles até cortar o eixo horizontal à esquerda do zero, no ponto menos c_x. Uma reta tracejada mostra a inclinação em água limpa, maior que a da matriz quando ela suprime o sinal em 25%. Um triângulo marca o c_x estimado com uma barra de incerteza e um losango marca o valor real. Um botão liga a matriz e um passo muda o número de alíquotas de 3 a 6."
+  />
+  <Legenda>
+    Ligue a matriz: a inclinação cai e a curva de água subestima. A reta da <Termo id="adicao-de-padrao">adição</Termo> corta o eixo em −c_x, mas a extrapolação é incerta; mais alíquotas apertam a barra.
+  </Legenda>
+  <EntendaMelhor titulo="Balões de mesmo volume e extrapolação">
+    **A ideia.** Em cada balão entra o mesmo volume da amostra e uma quantidade crescente do padrão do analito, tudo completado ao mesmo volume final. O sinal é então linear em c_s: S = m·(c_x + c_s), e a reta corta o eixo do sinal em m·c_x e o eixo horizontal em −c_x *(variante de volume constante; método na p. 214 a 216 do Fund8)*. Como a matriz é a mesma em todas as soluções, m já inclui o efeito dela.
+
+    **O preço.** Extrapolar é mais incerto que interpolar: usamos s_c(y = 0) sem o termo 1/M, porque nada é medido em y = 0 (derivado da Eq. 8.18, p. 201). O ruído de leitura da figura é fixo e é exemplo nosso. Além disso, o método só funciona se a resposta for linear na matriz da amostra e se o branco for bem medido *(p. 216)*.
+
+    **Um ponto só.** No Exemplo 8.8 *(p. 217)*, 25,00 mL de urina diluída lê 0,428; ao acrescentar 1,00 mL de padrão com 0,0500 mg/mL, o sinal sobe a 0,517 (Vt = 26,00 mL). Então c_u = A₁·c_s·V_s ÷ (A₂·V_t − A₁·V_u) = 0,00780 mg/mL, que na urina original (×50) dá 0,390 mg/mL. O texto digitalizado imprime 0,0780 na etapa intermediária, mas a conta exata e o 0,390 final mostram que é 0,00780.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="padrao-interno" titulo="Padrão interno: a razão cancela a oscilação">
+  <PadraoInternoRazao
+    client:visible
+    descricao="Dois gráficos lado a lado de pontos com hastes, mostrando o desvio relativo, em porcentagem, de cinco injeções do mesmo padrão em relação à média da série, entre menos 20 e mais 20 por cento. À esquerda, o sinal bruto do analito oscila de injeção em injeção; à direita, a razão do sinal do analito pelo sinal do padrão interno. Um passo escolhe a oscilação do volume injetado, de zero a 15 por cento, e um botão diz se o padrão interno oscila junto. Com ele oscilando junto, a razão fica reta em zero; sem isso, ainda oscila. O texto informa os coeficientes de variação."
+  />
+  <Legenda>
+    Aumente a oscilação do volume: o sinal bruto espalha, a razão não. Depois desligue "oscila junto" e veja o <Termo id="padrao-interno">padrão interno</Termo> deixar de ajudar.
+  </Legenda>
+  <EntendaMelhor titulo="Quando o cancelamento funciona">
+    **A razão.** No método do padrão interno adiciona-se a amostras, padrões e brancos a mesma quantidade de uma espécie de referência; a resposta usada é a razão entre o sinal do analito e o dela, que vai no eixo y contra a concentração do analito *(Fund8, p. 214)*. Se a oscilação multiplica os dois sinais pelo mesmo fator, ela sai na divisão: S_A·f ÷ (S_PI·f) = S_A ÷ S_PI.
+
+    **A condição.** O livro pede uma referência com propriedades químicas e físicas semelhantes às do analito e ausente da amostra original *(p. 214 e 215)*; o exemplo da emissão de chama com lítio como padrão do sódio está no Exemplo 8.7 *(p. 215 e 216)*, cujos números não conseguimos ler com segurança no texto digitalizado (omitidos aqui). Se o padrão interno não sofre a mesma oscilação, como no botão "não", a razão herda um ruído que não tinha.
+
+    **Os números.** As cinco oscilações (até ±10%, escaláveis) são exemplo nosso, não do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="faixa-dinamica" titulo="Até onde o método enxerga, mede e confia">
+  <ReguaFaixaDinamica
+    client:visible
+    descricao="Régua horizontal em escala logarítmica de 0,001 a 1000 ppm, dividida em quatro zonas: hachurada abaixo do limite de detecção, LOD; clara entre o LOD e o limite de quantificação, LOQ; cheia, a faixa útil, do LOQ até o limite de linearidade, LOL; e tracejada acima do LOL. Bandeiras marcam LOD, LOQ e LOL com seus valores, e um triângulo marca uma amostra de teste. Passos mudam o ruído do branco, a inclinação da curva e a concentração da amostra. O texto informa em que zona a amostra está e quantas décadas tem a faixa útil."
+  />
+  <Legenda>
+    Aumente o ruído do branco: <Termo id="limite-de-deteccao-e-quantificacao">LOD e LOQ</Termo> sobem. Aumente a inclinação: descem. Mude a amostra de teste e veja em que faixa ela cai.
+  </Legenda>
+  <EntendaMelhor titulo="LOD, LOQ, LOL e sensibilidade">
+    **Limites.** O sinal mínimo distinguível é S_m = S_br + k·s_br, e o limite de detecção é a concentração que o produz: c_m = k·s_br ÷ m, com k = 3 recomendado *(Inst, p. 27)*. O Fund8 diz LD = k·s_b ÷ m com k de 2 ou 3 (Eq. 8.22, p. 218); aqui fixamos k = 3. O limite de quantificação usa 10·s_br *(Inst, p. 28)*. No Exemplo 1-1 (m = 1,12; s_br = 0,0082), o LOD é 0,022 ppm de Pb *(Inst, p. 27 e 28)*.
+
+    **Faixa dinâmica.** Vai do LOQ até o limite de linearidade (LOL), onde a resposta se afasta da reta *(Inst, p. 28)*; o Fund8 usa um desvio de 5% como limite superior *(p. 219)*. Um método útil tem pelo menos duas ordens de grandeza *(Inst, p. 28)*. O LOL de 100 ppm e a saturação da figura são exemplos nossos.
+
+    **Sensibilidade.** A sensibilidade de calibração é a inclinação m; a <Termo id="sensibilidade-analitica">analítica</Termo>, de Mandel, é γ = m ÷ s_s, que já leva em conta o ruído *(Inst, Eq. 1-3, p. 26; Fund8, p. 218)*. No Exemplo 1-1, γ vale cerca de 45 a 1 ppm e 7,5 a 10 ppm: a sensibilidade analítica varia com a concentração. Quem tem maior m pode ter menor γ se o ruído crescer junto.
+  </EntendaMelhor>
+</Cena>
+
+## Pratique
+
+Cinco questões novas, escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="calibracao-e-validacao-01" numero={1} />
+<Questao id="calibracao-e-validacao-02" numero={2} />
+<Questao id="calibracao-e-validacao-03" numero={3} />
+<Questao id="calibracao-e-validacao-04" numero={4} />
+<Questao id="calibracao-e-validacao-05" numero={5} />
