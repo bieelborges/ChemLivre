@@ -17,11 +17,9 @@ import rehypeKatex from 'rehype-katex'; // transforma a matemática em HTML
 import 'katex/contrib/mhchem';
 
 export default defineConfig({
-  // Endereço público. Enquanto não houver domínio próprio, o site mora
-  // em bieelborges.github.io/ChemLivre (o "/ChemLivre" é o "base").
-  // Quando o chemlivre.com.br estiver pronto: site = domínio e base = '/'.
-  site: 'https://bieelborges.github.io',
-  base: '/ChemLivre',
+  // Endereço público: domínio próprio, site na raiz (base '/').
+  site: 'https://chemlivre.com.br',
+  base: '/',
 
   integrations: [svelte(), mdx()],
 
