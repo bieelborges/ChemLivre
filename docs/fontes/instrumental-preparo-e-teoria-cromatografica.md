@@ -1,0 +1,43 @@
+# Mapa de fontes: Instrumental M19, Preparo de Amostras (ELL, SPE e SPME) e Teoria Cromatográfica (`preparo-e-teoria-cromatografica`)
+
+> Revisado em 2026-12-15 (revisor-de-docs).
+
+Data: 14/12/2026 · Dados previstos: `src/data/instrumental-teoria-cromatografica.json` (tudo `"revisao": "ia"`).
+Fontes no acervo:
+- **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002): `referencias-texto/outros/Analise Instrumental.txt` (Cap. 26, p. 598–619).
+- **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., ed. em espanhol): `referencias-texto/livros/Fundamentos de Quimica Analitica 8a Ed - Skoog.txt` (Cap. 30 Seção 30C, p. 922–927, e Seção 30E, p. 931–951).
+
+## Tópicos por cena
+
+| Cena | Tópico | Fonte, página impressa | Ideia (palavras próprias) | Dado |
+|---|---|---|---|---|
+| 1 (âncora) | Alargamento de banda e equação de van Deemter ($H = A + B/u + C u$) | Skoog-Inst5 Cap. 26 Seção 26C-3 p. 605–609, Eq. 26-19, Tab. 26-2/26-3, Fig. 26-7 a 26-10; Skoog-Fund8 Seção 30E.6 p. 943–948 | A altura do prato $H$ soma três efeitos cinéticos independentes: caminhos múltiplos em coluna recheada ($A \approx 2\lambda d_p$), difusão axial ao longo do fluxo ($B/u$, forte em gases e desprezível em líquidos) e atraso de transferência de massa entre fases ($(C_E + C_M)u$, que cresce com a vazão e com $d_p^2$ ou $d_f^2$). | Eq. 26-19 (p. 606), Tab. 26-3 (p. 607), curvas $H(u)$ para CL e CG (Fig. 26-7, p. 606) e efeito de $d_p$ (Fig. 26-10, p. 609) |
+| 2 | Extração líquido-líquido (ELL): partição e múltiplas alíquotas ($q^n$) | Skoog-Fund8 Cap. 30 Seção 30C.1 p. 922–925, Eq. 30.2–30.3, Recuadro 30.1 e Ejemplo 30.1, Fig. 30.2 | Fracionar o mesmo volume total de solvente orgânico em $i$ extrações sucessivas reduz geometricamente o soluto remanescente na fase aquosa segundo $\left(\frac{V_{\text{ac}}}{V_{\text{org}}K + V_{\text{ac}}}\right)^i$, com ganho prático máximo até 5 ou 6 porções. | Ejemplo 30.1 ($K = 85$, $\text{I}_2$, p. 923) e Fig. 30.2 ($K = 2, V_{\text{ac}} = 100\text{ mL}$, p. 924); simulações para $D = 2, 5, 10, 40$ `[PENDENTE_FONTE]` |
+| 3 | Preparo moderno sem emulsão: SPE em cartucho e SPME com fibra | Skoog-Fund8 Cap. 30 Seção 30C.3 p. 926–927, Fig. 30.4 (p. 927) | A extração em fase sólida (SPE) retém analitos hidrofóbicos de grandes volumes aquosos em fase ligada ($\text{C}_{18}$/ODS) para eluí-los concentrados em pequeno volume de metanol; a microextração SPME adsorve analitos da solução ou do *headspace* numa fibra de sílica revestida para dessorção térmica direta. | Cartucho SPE $\text{C}_{18}$ (Fig. 30.4, p. 927) e fibra SPME (p. 927); divisão explícita em 4 passos (com etapa prévia de condicionamento) e revestimento PDMS/poliacrilato `[PENDENTE_FONTE]` |
+| 4 | Parâmetros do cromatograma: $t_M, t_R$, $k$ (ou $k'$), $\alpha$ e pratos $N$ | Skoog-Inst5 Cap. 26 Seções 26B–26C p. 601–605, Fig. 26-4/26-6, Eq. 26-8, 26-10, 26-12, 26-17, 26-18; Tab. 26-4 (p. 615) | O tempo morto $t_M$ mede o trânsito da espécie não retida; $k' = (t_R - t_M)/t_M$ normaliza a retenção (faixa ideal $2\text{ a }10$, ou $1\text{ a }5$ na otimização), $\alpha = k'_B/k'_A$ mede a separação relativa e $N = 16(t_R/W)^2 = L/H$ quantifica a eficiência da coluna. | Fórmulas exatas da Seção 26B–26C e nota IUPAC 1993 para $k$ (p. 602) |
+| 5 | Equação mestra da resolução ($R_s$): eficiência × seletividade × retenção | Skoog-Inst5 Cap. 26 Seção 26D p. 609–613, Eq. 26-20/26-21/26-25, Fig. 26-11/26-12/26-13 e Exemplo 26-1; Skoog-Fund8 p. 948–950 | Como $R_s = \frac{\sqrt{N}}{4}\left(\frac{\alpha-1}{\alpha}\right)\left(\frac{k'_B}{1+k'_B}\right)$, dobrar $N$ via comprimento só melhora $R_s$ por $\sqrt{2}$ dobrando o tempo; quando $k'_B > 10$, $\frac{k'_B}{1+k'_B}$ satura sem ganho útil; se $\alpha = 1{,}00$, apenas alterar a química das fases ou a temperatura separa os picos. | Fig. 26-11 ($R_s = 0{,}75; 1{,}0; 1{,}5$, p. 610), Exemplo 26-1 ($R_s = 1{,}06 \to 1{,}5$, p. 611–612) e anisol/benzeno ($\alpha = 1{,}04 \to 1{,}20$, p. 612–613) |
+| 6 | O problema geral da eluição em misturas de ampla faixa de $K$ | Skoog-Inst5 Cap. 26 Seção 26D-5 p. 614, Fig. 26-14; Skoog-Fund8 p. 950–951 (Fig. 30.20) | Condições fixas otimizam apenas um par de analitos: componentes muito retidos eluem tarde e alargados, enquanto os pouco retidos coeluem no início; a solução é variar a força de eluição durante a corrida (gradiente de solvente em CL ou rampa de temperatura em CG). | Cromatograma de 6 componentes em 3 condições fixas (Fig. 26-14, p. 614) |
+
+## Dados numéricos com fonte
+- **Extração múltipla (Skoog-Fund8 Eq. 30.3 e Ejemplo 30.1, p. 923):** $[A]_i = \left(\frac{V_{\text{ac}}}{V_{\text{org}}K + V_{\text{ac}}}\right)^i [A]_0$. Para $50{,}0\text{ mL}$ de $\text{I}_2$ $1{,}00\times 10^{-3}\text{ M}$ com $K = 85$ e $50{,}0\text{ mL}$ totais de solvente orgânico: $1\times 50\text{ mL} \Rightarrow 1{,}16\times 10^{-5}\text{ M}$; $2\times 25\text{ mL} \Rightarrow 5{,}28\times 10^{-8}\text{ M}$; $5\times 10\text{ mL} \Rightarrow 5{,}29\times 10^{-10}\text{ M}$.
+- **Equação de van Deemter e coeficientes (Skoog-Inst5 Eq. 26-19 e Tab. 26-3, p. 606–607):** $H = A + B/u + (C_E + C_M)u$, com $A \approx 2\lambda d_p$, $B = 2\gamma D_M$ ($\gamma \approx 0{,}6$ em empacotadas e $\gamma = 1$ em capilares abertas), $C_E \propto q d_f^2 / [(1+k')^2 D_E]$ e $C_M \propto f(k') d_p^2 / D_M$.
+- **Resolução e Exemplo 26-1 (Skoog-Inst5 p. 609–612):** superposição de $4\%$ em $R_s = 1{,}0$ e $\sim 0{,}3\%$ em $R_s = 1{,}5$ (Fig. 26-11, p. 610). No Exemplo 26-1 ($L = 30{,}0\text{ cm}$, $t_M = 1{,}30\text{ min}$, $t_R = 16{,}40\text{ e }17{,}63\text{ min}$, $W = 1{,}11\text{ e }1{,}21\text{ min}$): $R_s = 1{,}06$, $N = 3{,}44\times 10^3$ e $H = 8{,}7\times 10^{-3}\text{ cm}$; elevar $R_s$ para $1{,}5$ dobrando $L$ para $60\text{ cm}$ ($N = 6{,}9\times 10^3$) dobra $(t_R)_B$ de $17{,}63$ para $35\text{ min}$.
+- **Seletividade $\alpha$ e janela ótima de $k'$ (Skoog-Inst5 p. 612–613, Fig. 26-12):** mínimo de tempo na faixa ótima $1 \le k'_B \le 5$; para anisol/benzeno, $50\%$ MeOH/$\text{H}_2\text{O}$ dá $k' = 4{,}5\text{ e }4{,}7$ ($\alpha = 1{,}04$), enquanto $37\%$ THF/$\text{H}_2\text{O}$ dá $k' = 3{,}9\text{ e }4{,}7$ ($\alpha = 1{,}20$).
+- **Pendências de fonte (`[PENDENTE_FONTE]`):** citação exata de Arthur & Pawliszyn (*Anal. Chem.*, 1990, 62, 2145), revestimentos específicos PDMS/poliacrilato na SPME, a sequência didática detalhada das 4 etapas de SPE (incluindo condicionamento) e a tabela de cenários $D = 2, 5, 10, 40$ ($5\times 20\text{ mL}$ vs $1\times 100\text{ mL}$).
+
+## ⚠️ Decisões recomendadas para o Gabriel
+> Revisor (15/12): itens 1 a 3 **aplicados** ao contrato (Eq. 26-10/26-11, 26-17, 26-21; Eq. 30.3 e Ejemplo 30.1 no p. 923; SPE de 4 etapas, SPME e Arthur & Pawliszyn como `[PENDENTE_FONTE]`). Conferido: Tab. 26-2 p. 605, Fig. 26-7 p. 606, Tab. 26-3 p. 607, Fig. 26-11 p. 610, Tab. 26-4 p. 615; Fund8 Cap. 30 e seção 30C.3 pelo sumário.
+
+1. **Numeração das equações de Skoog-Inst5 Cap. 26:** o contrato referenciava `Eq. 26-12`, `Eq. 26-16` e `Eq. 26-24` e `Eq. 30.5` de Skoog-Fund8. No texto conferido, as equações corretas são **Eq. 26-10/26-11** ($\alpha$), **Eq. 26-17** ($N = 16(t_R/W)^2$), **Eq. 26-21** (equação mestra de $R_s$) em **Skoog-Inst5** (p. 602–610) e **Eq. 30.3** (extração múltipla) em **Skoog-Fund8** (p. 923). Atualizar as citações internas antes da construção. **Recomendado.**
+2. **Nomenclatura $k$ vs $k'$ e $C_S$ vs $C_E$:** adotar $k$ conforme IUPAC 1993 (nota 6 de Skoog-Inst5 p. 602), mencionando na primeira ocorrência que a edição de Skoog usa $k'$ e $C_E$ (fase estacionária, em inglês $C_S$). **Recomendado.**
+3. **Caso de validação Vitest da extração múltipla:** validar `fracaoRestanteExtracao` contra os três valores do **Ejemplo 30.1** de Skoog-Fund8 (p. 923: $K = 85$, $V_{\text{ac}} = 50{,}0\text{ mL}$), além dos cenários paramétricos do gráfico. **Recomendado.**
+
+## Conceito → página (alimenta `conceitos.json`)
+- extração líquido-líquido (múltiplas alíquotas) → Skoog-Fund8 p. 922–925 (Eq. 30.3, Ejemplo 30.1)
+- extração em fase sólida (SPE) → Skoog-Fund8 p. 926–927 (Fig. 30.4)
+- microextração em fase sólida (SPME) → Skoog-Fund8 p. 927
+- fator de retenção ($k$ / $k'$) → Skoog-Inst5 p. 602 (Eq. 26-8); Skoog-Fund8 p. 937
+- seletividade cromatográfica (fator de separação $\alpha$) → Skoog-Inst5 p. 602–603 (Eq. 26-9 a 26-11)
+- prato teórico e altura de prato ($N, H$) → Skoog-Inst5 p. 604–605 (Eq. 26-12 a 26-18)
+- equação de van Deemter → Skoog-Inst5 p. 606–609 (Eq. 26-19, Tab. 26-3, Fig. 26-7)
+- resolução cromatográfica ($R_s$) → Skoog-Inst5 p. 609–613 (Eq. 26-20 e 26-21, Fig. 26-11)
