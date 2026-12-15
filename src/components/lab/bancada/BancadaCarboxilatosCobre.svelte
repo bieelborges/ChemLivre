@@ -199,7 +199,7 @@
   <section class="cartao" aria-labelledby="t-met">
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
-      Toque numa etapa com <em>ƒ conta</em> para ver o cálculo. Roteiro na linha de C. H. Yoder et al., <em>J. Chem. Educ.</em> <strong>1995</strong>, 72, 268
+      Toque numa etapa com <em>ver a conta</em> para ver o cálculo. Roteiro na linha de C. H. Yoder et al., <em>J. Chem. Educ.</em> <strong>1995</strong>, 72, 268
       (artigo a conferir); quantidades e temperaturas provisórias (<code>[PENDENTE_FONTE]</code>); massas molares IUPAC/CIAAW.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={idAtualFluxo} concluidas={concluidasFluxo} />

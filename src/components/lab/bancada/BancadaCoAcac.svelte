@@ -281,7 +281,7 @@
     <h3 id="t-sin">Metodologia</h3>
     <p class="legenda">
       Síntese: H. F. Bauer e W. C. Drinkard, <em>J. Am. Chem. Soc.</em> <strong>1960</strong>, 82, 5031–5032, descrita com palavras próprias.
-      Dados de absorção: Barnum (1961). Massas molares pelos pesos atômicos IUPAC/CIAAW. Toque numa caixa com “ƒ ver a conta”.
+      Dados de absorção: Barnum (1961). Massas molares pelos pesos atômicos IUPAC/CIAAW. Toque numa caixa com “ver a conta”.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">

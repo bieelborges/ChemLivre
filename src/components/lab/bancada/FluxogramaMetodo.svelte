@@ -84,7 +84,7 @@
               <span class="no" aria-hidden="true">{est === 'feita' ? '✓' : n}</span>
               <span class="tit">{e.titulo}{#if e.perigo}<span class="aviso" role="img" aria-label="cuidado: etapa com risco">⚠</span>{/if}</span>
               <span class="res">{e.resumo}</span>
-              {#if e.detalhe}<span class="fx" aria-hidden="true">ƒ ver a conta</span>{/if}
+              {#if e.detalhe}<span class="fx" aria-hidden="true">ver a conta</span>{/if}
               <span class="sr">{est === 'atual' ? ' (etapa atual)' : est === 'feita' ? ' (concluída)' : ''}</span>
             </button>
           </li>

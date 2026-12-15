@@ -208,7 +208,7 @@
     <h3 id="t-sin">Metodologia</h3>
     <p class="legenda">
       Síntese na linha de A. C. Boita e E. M. Jones, <em>Inorganic Syntheses</em>, vol. 2, p. 25 [PENDENTE_FONTE: conferir ano, volume e quantidades];
-      quantidades provisórias, descritas com palavras próprias. Toque numa caixa com “ƒ conta” para ver o cálculo.
+      quantidades provisórias, descritas com palavras próprias. Toque numa caixa com “ver a conta” para ver o cálculo.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">
