@@ -1,0 +1,390 @@
+{
+ "_leia": "Dados do módulo M14 da trilha Instrumental (Espectrometria de absorção molecular UV-Vis). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR). 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). Campos null marcam leitura incerta do OCR. Todos os registros: revisao = ia.",
+ "revisao": "ia",
+ "modelo_didatico": {
+  "fonte": "Valores NOSSOS (exemplo didático): ε e faixas de concentração dos painéis da cena 1, escolhidos só para a curva caber na tela; o livro dá a forma das curvas (Fig. 13-4 e 13-6, p. 280–282), não estes números.",
+  "caminho_cm": 1.0,
+  "espuria": {
+   "epsilon": 2000,
+   "c_max_mmol_L": 1.5,
+   "fracoes": [
+    0.001,
+    0.01,
+    0.05
+   ]
+  },
+  "policromatico": {
+   "epsilon_1": 2000,
+   "razoes_epsilon_2": [
+    1,
+    0.8,
+    0.5,
+    0.2
+   ],
+   "c_max_mmol_L": 1.5
+  },
+  "revisao": "ia"
+ },
+ "indicador_hin": {
+  "fonte": "Inst5, Exemplo 13-1 e Tab. 13-2, p. 279–280 (Ka e ε); Fund8, Exemplo 24.5 e Tab. 24.4, p. 739–740 (mesmas concentrações; A calculadas).",
+  "Ka": 1.42e-05,
+  "epsilon": {
+   "430": {
+    "HIn": 630,
+    "In": 20600
+   },
+   "570": {
+    "HIn": 7120,
+    "In": 961
+   }
+  },
+  "tampao_pH_igual_pKa": "NOSSO: com tampão em pH = pKa, a fração de In⁻ fica fixa em 0,5 e A volta a ser proporcional a c.",
+  "tabela_24_4": [
+   {
+    "c_total": 2e-05,
+    "HIn": 8.8e-06,
+    "In": 1.12e-05,
+    "A430": 0.236,
+    "A570": 0.073
+   },
+   {
+    "c_total": 4e-05,
+    "HIn": 2.22e-05,
+    "In": 1.78e-05,
+    "A430": 0.381,
+    "A570": 0.175
+   },
+   {
+    "c_total": 8e-05,
+    "HIn": 5.27e-05,
+    "In": 2.73e-05,
+    "A430": 0.596,
+    "A570": 0.401
+   },
+   {
+    "c_total": 0.00012,
+    "HIn": 8.52e-05,
+    "In": 3.48e-05,
+    "A430": 0.771,
+    "A570": 0.64
+   },
+   {
+    "c_total": 0.00016,
+    "HIn": 0.000119,
+    "In": 4.11e-05,
+    "A430": 0.922,
+    "A570": 0.887
+   }
+  ],
+  "revisao": "ia"
+ },
+ "ruido_fotometrico": {
+  "fonte": "Inst5, Seção 13C, Eq. 13-13 a 13-15, Tab. 13-3 e 13-4, p. 282–285 (Fig. 13-7, p. 285).",
+  "k1": 0.003,
+  "k2": 0.003,
+  "k3": 0.013,
+  "casos": [
+   {
+    "id": "I",
+    "rotulo": "Caso I: ruído constante",
+    "equacao": "sT = k1",
+    "origem": "leitura limitada, ruído Johnson do detector térmico (IV, instrumentos baratos)",
+    "fonte": "Inst5, p. 283"
+   },
+   {
+    "id": "II",
+    "rotulo": "Caso II: ruído shot",
+    "equacao": "sT = k2·√(T² + T)",
+    "origem": "ruído shot em fotomultiplicadora (UV-Vis de boa qualidade)",
+    "fonte": "Inst5, p. 284"
+   },
+   {
+    "id": "III",
+    "rotulo": "Caso III: ruído proporcional a T",
+    "equacao": "sT = k3·T",
+    "origem": "flicker da fonte e reposicionamento da cubeta",
+    "fonte": "Inst5, p. 284–285"
+   }
+  ],
+  "tabela_13_4_pct": {
+   "_leia": "±(sc/c)×100 %. null = célula que o OCR não deixa ler com segurança; a fórmula das Eq. 13-13 a 13-15 dá o valor (não usado como dado do livro).",
+   "linhas": [
+    {
+     "T": 0.95,
+     "A": 0.022,
+     "I": 6.2,
+     "II": 8.4,
+     "III": 25.3
+    },
+    {
+     "T": 0.9,
+     "A": 0.046,
+     "I": 3.2,
+     "II": 4.1,
+     "III": 12.3
+    },
+    {
+     "T": 0.8,
+     "A": 0.097,
+     "I": 1.7,
+     "II": 2.0,
+     "III": 5.8
+    },
+    {
+     "T": 0.6,
+     "A": 0.222,
+     "I": 0.98,
+     "II": 0.96,
+     "III": null
+    },
+    {
+     "T": 0.4,
+     "A": 0.398,
+     "I": 0.82,
+     "II": 0.61,
+     "III": 1.4
+    },
+    {
+     "T": 0.2,
+     "A": 0.699,
+     "I": 0.93,
+     "II": 0.46,
+     "III": 0.81
+    },
+    {
+     "T": 0.1,
+     "A": 1.0,
+     "I": 1.3,
+     "II": 0.43,
+     "III": null
+    },
+    {
+     "T": 0.032,
+     "A": 1.5,
+     "I": 2.7,
+     "II": null,
+     "III": 0.38
+    },
+    {
+     "T": 0.01,
+     "A": 2.0,
+     "I": null,
+     "II": 0.65,
+     "III": 0.28
+    },
+    {
+     "T": 0.0032,
+     "A": 2.5,
+     "I": 16.3,
+     "II": 0.92,
+     "III": 0.23
+    },
+    {
+     "T": 0.001,
+     "A": 3.0,
+     "I": 43.4,
+     "II": 1.4,
+     "III": 0.19
+    }
+   ]
+  },
+  "revisao": "ia"
+ },
+ "especies_modelo": {
+  "co_acac3": {
+   "fonte": "src/data/co-acac3.json (Barnum 1961, Tab. 2, p. 223; curva visível lida da Fig. 3, p. 228, só para a cor e para figuras qualitativas)",
+   "nota": "Banda d–d única no visível: 595 nm, ε = 126 L mol⁻¹ cm⁻¹ em etanol."
+  },
+  "fe_phen3": {
+   "rotulo": "[Fe(phen)₃]²⁺",
+   "lambda_max_nm": 510,
+   "epsilon": null,
+   "epsilon_nota": "[PENDENTE_FONTE]: ε = 1,11 × 10⁴ está na Seção 37N-2 do Fund8, que só existe no CD-ROM e não está no acervo. O livro (Inst5, p. 308) só diz que complexos de transferência de carga têm ε máx > 10 000.",
+   "fonte": "Inst5, Prob. 14-1, p. 319 (510 nm); p. 308 (complexo de transferência de carga, ligante como receptor)."
+  },
+  "par_co_ni_8hq": {
+   "fonte": "Inst5, Problema 14-6, p. 320 (só as absortividades molares; concentrações e enunciado novos, NOSSOS).",
+   "lambdas_nm": [
+    365,
+    700
+   ],
+   "epsilon": {
+    "Co": {
+     "365": 3529,
+     "700": 428.9
+    },
+    "Ni": {
+     "365": 3228,
+     "700": 10.2
+    }
+   },
+   "mistura_exemplo_mol_L": {
+    "Co": 6e-05,
+    "Ni": 4e-05,
+    "fonte": "NOSSA"
+   },
+   "espectro_esquematico": "NOSSO: cada espécie é a soma de duas gaussianas (centradas em 365 e 700 nm; larguras de 40 nm no Co e 48 nm no Ni em 365 nm, e 50 nm nas duas em 700 nm), com amplitudes que reproduzem exatamente os quatro ε do livro; fora desses dois comprimentos de onda o formato é ilustração, não dado.",
+   "revisao": "ia"
+  }
+ },
+ "solventes_corte_uv": {
+  "fonte": "Inst5, Tab. 14-6, p. 310 (células de 1 cm; mínimos dependem da pureza do solvente).",
+  "itens": [
+   {
+    "solvente": "água",
+    "nm": 190
+   },
+   {
+    "solvente": "n-hexano",
+    "nm": 195
+   },
+   {
+    "solvente": "etanol",
+    "nm": 210
+   },
+   {
+    "solvente": "ciclo-hexano",
+    "nm": 210
+   },
+   {
+    "solvente": "éter dietílico",
+    "nm": 210
+   },
+   {
+    "solvente": "1,4-dioxano",
+    "nm": 220
+   },
+   {
+    "solvente": "benzeno",
+    "nm": 280
+   },
+   {
+    "solvente": "acetona",
+    "nm": 330
+   }
+  ],
+  "revisao": "ia"
+ },
+ "transicoes": {
+  "fonte": "Inst5, Seção 14A e 14B, p. 300–309.",
+  "itens": [
+   {
+    "id": "n-pi",
+    "rotulo": "n → π*",
+    "eps_min": 10,
+    "eps_max": 100,
+    "fonte": "p. 302",
+    "nota": "Com solvente polar (água, álcoois) o pico vai para comprimentos de onda menores (p. 303)."
+   },
+   {
+    "id": "pi-pi",
+    "rotulo": "π → π*",
+    "eps_min": 1000,
+    "eps_max": 10000,
+    "fonte": "p. 302",
+    "nota": "Costuma ir para comprimentos de onda maiores com o solvente polar, pouco (p. 303)."
+   },
+   {
+    "id": "d-d",
+    "rotulo": "d–d",
+    "eps_min": 126,
+    "eps_max": 126,
+    "fonte": "Barnum 1961, Tab. 2, p. 223",
+    "nota": "[Co(acac)₃] em etanol: um máximo em 595 nm."
+   },
+   {
+    "id": "tc",
+    "rotulo": "transferência de carga",
+    "eps_min": 10000,
+    "eps_max": null,
+    "fonte": "p. 308",
+    "nota": "ε máx > 10 000: método muito sensível; ex.: Fe(III)–tiocianato, Fe(II)–o-fenantrolina."
+   }
+  ],
+  "revisao": "ia"
+ },
+ "arquiteturas": {
+  "fonte": "Inst5, Seção 13D-2, p. 288–290 (Fig. 13-12 e 13-13).",
+  "itens": [
+   {
+    "id": "simples",
+    "rotulo": "Feixe simples",
+    "fonte": "p. 288",
+    "texto": "Branco e amostra entram no feixe um depois do outro; precisa de fonte estabilizada."
+   },
+   {
+    "id": "duplo",
+    "rotulo": "Feixe duplo",
+    "fonte": "p. 289–290",
+    "texto": "Dois feixes (no espaço ou no tempo) comparam amostra e referência ao mesmo tempo; compensa a deriva da fonte e a variação da intensidade com λ."
+   },
+   {
+    "id": "pda",
+    "rotulo": "Arranjo de diodos",
+    "fonte": "p. 290",
+    "texto": "Feixe simples; a rede fixa espalha a luz sobre vários fotodiodos e o ciclo completo de leitura leva poucos milissegundos."
+   }
+  ],
+  "revisao": "ia"
+ },
+ "titulacao_fotometrica": {
+  "fonte": "Inst5, Seção 14E, p. 315–316 (Fig. 14-18; correção por (V + v)/V, p. 315).",
+  "exemplo": {
+   "V0_mL": 50.0,
+   "c_analito_mol_L": 0.01,
+   "c_titulante_mol_L": 0.1,
+   "nota": "NOSSO: titulação 1:1 de 50,0 mL com titulante 0,100 mol/L (equivalência em 5,00 mL)."
+  },
+  "perfis": [
+   {
+    "id": "produto",
+    "rotulo": "Só o produto absorve",
+    "eps": {
+     "S": 0,
+     "P": 1500,
+     "T": 0
+    }
+   },
+   {
+    "id": "titulante",
+    "rotulo": "Só o titulante absorve",
+    "eps": {
+     "S": 0,
+     "P": 0,
+     "T": 1500
+    }
+   },
+   {
+    "id": "analito",
+    "rotulo": "Só o analito absorve",
+    "eps": {
+     "S": 1500,
+     "P": 0,
+     "T": 0
+    }
+   },
+   {
+    "id": "analito-e-titulante",
+    "rotulo": "Analito e titulante absorvem",
+    "eps": {
+     "S": 1500,
+     "P": 0,
+     "T": 800
+    }
+   }
+  ],
+  "perfis_nota": "NOSSOS: os ε (L mol⁻¹ cm⁻¹) são arbitrários; só a forma das curvas (dois segmentos retos que se cruzam no ponto de equivalência) vem da Fig. 14-18.",
+  "revisao": "ia"
+ },
+ "fenda_e_banda": {
+  "fonte": "Inst5, p. 281 (sem desvio apreciável quando a largura de banda efetiva é menor que 1/10 da metade da largura a meia altura do pico) e p. 285 (alturas de pico constantes com largura de banda efetiva ≤ 0,1 da largura do pico); Fig. 13-5, p. 281.",
+  "larguras_nm": [
+   2,
+   10,
+   30,
+   60,
+   100
+  ],
+  "revisao": "ia"
+ }
+}

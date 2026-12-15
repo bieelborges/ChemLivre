@@ -1,0 +1,55 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Classifique cada causa de não linearidade da lei de Beer.",
+  "itens": [
+    {
+      "id": "ind",
+      "texto": "Indicador ácido-base em solução sem tampão, diluído"
+    },
+    {
+      "id": "ref",
+      "texto": "Índice de refração do meio mudando em concentração acima de 0,01 mol/L"
+    },
+    {
+      "id": "fenda",
+      "texto": "Fenda larga demais para uma banda estreita"
+    },
+    {
+      "id": "luz",
+      "texto": "1% de luz espúria no monocromador"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "real",
+      "texto": "Desvio real (limitação da lei)"
+    },
+    {
+      "id": "quim",
+      "texto": "Desvio químico"
+    },
+    {
+      "id": "inst",
+      "texto": "Desvio instrumental"
+    }
+  ],
+  "resposta": {
+    "ind": "quim",
+    "ref": "real",
+    "fenda": "inst",
+    "luz": "inst"
+  },
+  "dicas": [
+    "Desvio químico: a espécie que absorve muda com a diluição.",
+    "Desvio instrumental: vem de como a medida é feita.",
+    "Concentração alta e índice de refração são limites da própria lei."
+  ],
+  "resolucao": "O equilíbrio HIn/In⁻ muda a espécie absorvente com a diluição (químico, Ex. 13-1); o índice de refração e as interações em c > 0,01 M são limitações reais (p. 279); fenda larga (policromático) e luz espúria são instrumentais (p. 280–282).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 13, Seção 13B, p. 278–282",
+    "dados": "a lista de causas é nossa."
+  },
+  "modulo": "espectrofotometria-uv-vis",
+  "revisao": "ia"
+}

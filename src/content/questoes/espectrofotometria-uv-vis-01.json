@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma curva de calibração de um espectrofotômetro sobe em reta e depois achata num patamar em A = 2,0, por maior que seja a concentração. Qual é a causa mais provável?",
+  "alternativas": [
+    {
+      "texto": "Cerca de 1% de luz espúria chega ao detector sem passar pela amostra; o teto é log(1 + P₀/Ps) ≈ 2,0.",
+      "correta": true,
+      "porque": "Com c grande, P cai a zero e A' vai a log[(P₀+Ps)/Ps]; para Ps/P₀ = 1% dá 2,004 (p. 281–282, Fig. 13-6)."
+    },
+    {
+      "texto": "A lei de Beer deixa de valer porque ε passa a depender do comprimento de onda.",
+      "correta": false,
+      "porque": "Isso curvaria a reta, mas não a trava num valor tão exato e independente de ε."
+    },
+    {
+      "texto": "O ruído shot da fotomultiplicadora limita a absorbância a 2,0.",
+      "correta": false,
+      "porque": "Ruído afeta a precisão (Tab. 13-4), não impõe um teto à absorbância média."
+    },
+    {
+      "texto": "A cubeta está suja e reflete 1% da luz.",
+      "correta": false,
+      "porque": "A reflexão é compensada pelo branco; o que cria o teto é a radiação que não atravessa a amostra."
+    }
+  ],
+  "dicas": [
+    "O que acontece com P quando c cresce muito?",
+    "A luz espúria soma-se a P e a P₀.",
+    "Calcule log(1 + 1/0,01)."
+  ],
+  "resolucao": "Em c alto a potência transmitida cai a zero, mas a luz espúria Ps continua chegando: A' tende a log(1 + P₀/Ps). Com 1%, A' = 2,004 (Inst5, p. 281–282).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 13, p. 281–282, Fig. 13-6",
+    "dados": "as alternativas erradas são nossas."
+  },
+  "modulo": "espectrofotometria-uv-vis",
+  "revisao": "ia"
+}

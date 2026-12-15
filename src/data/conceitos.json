@@ -3099,6 +3099,72 @@
       "trilha": "instrumental",
       "tambem_em": [],
       "cena": "detectores-de-fotons"
+    },
+    {
+      "id": "lei-de-beer-lambert",
+      "nome": "Lei de Beer–Lambert",
+      "definicao": "A absorbância é proporcional ao caminho óptico e à concentração do absorvente: A = ε·b·c, com A = −log(P/P₀). É uma lei-limite: vale para luz monocromática e soluções diluídas.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 13, p. 276–279",
+      "revisao": "ia",
+      "modulo_principal": "espectrofotometria-uv-vis",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "beer-e-os-tres-desvios"
+    },
+    {
+      "id": "luz-espuria",
+      "nome": "Luz espúria",
+      "definicao": "Radiação que chega ao detector sem passar pela amostra, por reflexão ou espalhamento no monocromador. Faz a absorbância achatar em log(1 + P₀/Ps), por maior que seja a concentração.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 13, p. 281–282, Fig. 13-6",
+      "revisao": "ia",
+      "modulo_principal": "espectrofotometria-uv-vis",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "topo-da-banda-e-luz-espuria"
+    },
+    {
+      "id": "desvio-quimico-e-policromatico",
+      "nome": "Desvio químico e policromático",
+      "definicao": "Desvios da lei de Beer por equilíbrio que muda com a diluição (dissociação do indicador) ou por feixe com vários comprimentos de onda onde ε varia. Ambos entortam a reta de calibração.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 13, p. 279–281, Ex. 13-1, Fig. 13-3 a 13-5",
+      "revisao": "ia",
+      "modulo_principal": "espectrofotometria-uv-vis",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "beer-e-os-tres-desvios"
+    },
+    {
+      "id": "erro-fotometrico-relativo",
+      "nome": "Erro fotométrico relativo",
+      "definicao": "Incerteza relativa na concentração, σc/c = 0,434·σT/(T·log T), que depende da transmitância lida. Com ruído constante tem mínimo perto de A = 0,434; com ruído shot é baixa de A = 0,4 a 2.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 13, p. 282–285, Eq. 13-13, Tab. 13-3 e 13-4, Fig. 13-7",
+      "revisao": "ia",
+      "modulo_principal": "espectrofotometria-uv-vis",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "janela-otima-de-leitura"
+    },
+    {
+      "id": "feixe-simples-vs-feixe-duplo",
+      "nome": "Feixe simples e feixe duplo",
+      "definicao": "No feixe simples, branco e amostra são lidos em sequência; no duplo, referência e amostra são comparadas ao mesmo tempo, compensando a deriva da lâmpada. O arranjo de diodos é de feixe simples.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 13, p. 288–290, Fig. 13-12 e 13-13",
+      "revisao": "ia",
+      "modulo_principal": "espectrofotometria-uv-vis",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "feixe-simples-duplo-e-diodos"
+    },
+    {
+      "id": "titulacao-fotometrica",
+      "nome": "Titulação fotométrica",
+      "definicao": "Titulação em que o ponto final vem da absorbância contra o volume de titulante. Corrige-se A por (V + v)/V e extrapolam-se dois trechos retos; o cruzamento marca a equivalência.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 14, p. 315–316, Fig. 14-18",
+      "revisao": "ia",
+      "modulo_principal": "espectrofotometria-uv-vis",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "titulacao-fotometrica-ponto-final"
     }
   ]
 }

@@ -1,0 +1,191 @@
+---
+numero: 5
+titulo: "Espectrofotometria UV-Vis"
+area: elementos
+resumo: "Como a luz que atravessa a cubeta vira concentração: a lei de Beer e os três jeitos de a reta entortar, por que medir no topo da banda, a faixa de absorbância em que o erro é mínimo, os tipos de absorção e os solventes, as arquiteturas do espectrofotômetro e as misturas e titulações lidas por absorbância."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 5 da trilha Instrumental (M14 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; páginas
+  conferidas nos cabeçalhos): Eq. 13-9 (aditividade) = p. 278; limitações reais e desvios químicos = p. 279; Ex. 13-1, Tab. 13-2 e Fig. 13-3 = p. 279–280; policromática, Fig. 13-4 e
+  13-5 = p. 280–281; luz espúria = p. 281; Fig. 13-6 = p. 282; Eq. 13-13 = p. 282; Tab. 13-3 e 13-4 = p. 283; Eq. 13-14 = p. 284; Fig. 13-7, Eq. 13-15 e fenda = p. 285; feixe simples,
+  duplo e multicanal = p. 288–290; transições e ε = p. 300–302; solvente = p. 303; transferência de carga = p. 308; Tab. 14-6 = p. 310; Fig. 14-18 e correção (V+v)/V = p. 315;
+  Prob. 14-1 = p. 319; Prob. 14-6 = p. 320. [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Ex. 24.5 e Tab. 24.4 = p. 739–740 (as cinco
+  linhas da tabela são reproduzidas nos testes). [Barnum] D. W. Barnum, J. Inorg. Nucl. Chem. 1961, 21, 221–237, Tab. 2, p. 223 (Co(acac)3, em src/data/co-acac3.json).
+  Números: src/data/instrumental-uv-vis.json. Modelo: src/lib/instrumental-uv-vis.ts.
+  DIVERGÊNCIAS DO CONTRATO: (1) a numeração do rascunho estava trocada: erro fotométrico = Tab. 13-3, 13-4 e Fig. 13-7; mistura = Prob. 14-6; titulação = Fig. 14-18. (2) O desvio
+  químico usa o indicador HIn (Ex. 13-1), não o par CrO4/Cr2O7, que não está tabulado nos livros do acervo. (3) O ε do [Fe(phen)3]2+ (1,11 × 10⁴) está só no CD-ROM do Fund8:
+  [PENDENTE_FONTE]; o painel diz só que o complexo é de transferência de carga (p. 308) e que o λ máx é 510 nm (p. 319). (4) Na Tab. 13-4 três células do OCR não são legíveis
+  (Caso I em T = 0,010; Caso II em T = 0,032; Caso III em T = 0,60 e 0,10): os testes só usam as legíveis e a fórmula. (5) Fig. 13-6: a razão Ps/P0 do livro é o que o painel chama de
+  fração de luz espúria; a combinação de feixe policromático com luz espúria numa só fórmula é dedução NOSSA. (6) A largura de banda: o texto da p. 281 fala em 1/10 da METADE da largura
+  a meia altura; o da p. 285, em 0,1 da largura efetiva do pico (usamos as duas, citando cada página). (7) O ε do Co(acac)3 é o da Tab. 2 de Barnum; a curva lida do gráfico é só
+  qualitativa. (8) Os espectros de Co e Ni com 8-hidroxiquinolina entre 365 e 700 nm são esquemáticos (só quatro ε são do livro). (9) A deriva da lâmpada, a mistura, a titulação (1:1,
+  50,0 mL, 0,0100 e 0,100 mol/L) e os ε dos perfis são exemplos NOSSOS.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import SimuladorBeerEDesvios from '../../components/instrumental-uv-vis/SimuladorBeerEDesvios.svelte';
+import TopoDaBanda from '../../components/instrumental-uv-vis/TopoDaBanda.svelte';
+import CurvaErroFotometrico from '../../components/instrumental-uv-vis/CurvaErroFotometrico.svelte';
+import ClassesDeTransicao from '../../components/instrumental-uv-vis/ClassesDeTransicao.svelte';
+import ArquiteturaDoEspectrofotometro from '../../components/instrumental-uv-vis/ArquiteturaDoEspectrofotometro.svelte';
+import DesconvolucaoDoisComponentes from '../../components/instrumental-uv-vis/DesconvolucaoDoisComponentes.svelte';
+import TitulacaoFotometrica from '../../components/instrumental-uv-vis/TitulacaoFotometrica.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="beer-e-os-tres-desvios" titulo="A luz cai em escala exponencial, a absorbância sobe em linha reta, até a reta entortar" ancora>
+  <SimuladorBeerEDesvios
+    client:visible
+    descricao="Duas figuras lado a lado. A primeira mostra um feixe de luz que entra numa cubeta com 100 por cento da potência e sai mais fino: a espessura do feixe que sai é a transmitância, e o texto dá a absorbância, que é menos o logaritmo dela. A segunda é o gráfico da absorbância contra a concentração: uma linha tracejada é a reta esperada e uma linha cheia é o que o instrumento mede, com um marcador na concentração escolhida. Quatro botões escolhem a situação: reta de Beer sem desvio, luz espúria, banda larga e equilíbrio químico sem tampão do indicador HIn. Passos escolhem a concentração e o parâmetro de cada desvio: porcentagem de luz espúria, razão entre as absortividades nas duas partes da banda, ou o comprimento de onda; no caso químico, um botão liga o tampão. O texto dá a transmitância, a absorbância, a absorbância esperada, o teto imposto pela luz espúria e o erro que uma reta de calibração ajustada com os três primeiros padrões daria."
+  />
+  <Legenda>
+    Aumente a concentração e veja a luz que sai afinar, enquanto A sobe em reta. Depois ligue cada desvio: <Termo id="luz-espuria">luz espúria</Termo> achata a curva num teto; <Termo id="desvio-quimico-e-policromatico">banda larga e equilíbrio</Termo> a curvam.
+  </Legenda>
+  <EntendaMelhor titulo="A lei de Beer, seus limites e os três desvios">
+    **A lei.** A radiação que atravessa uma solução perde potência por absorção; a transmitância é T = P/P₀ e a absorbância é A = −log T = ε·b·c, em que ε é a absortividade molar, b o caminho óptico e c a concentração *(Inst5, Cap. 13, p. 276–278)*. A <Termo id="lei-de-beer-lambert">lei de Beer–Lambert</Termo> é uma lei-limite: descreve bem concentrações baixas, de modo que a reta A × c é só uma boa aproximação. Quando há várias espécies que absorvem sem interagir, as absorbâncias se somam *(Eq. 13-9, p. 278)*; é a base da cena 6.
+
+    **Desvios reais.** Acima de cerca de 0,01 mol/L as moléculas ficam tão próximas que uma altera a absorção da vizinha; eletrólitos em excesso fazem efeito parecido; e o índice de refração do meio também entra em ε *(p. 279)*. São limitações da própria lei, e a diluição as reduz.
+
+    **Desvios químicos.** Se o analito se dissocia, se associa ou reage com o solvente dando algo que absorve diferente, a concentração do absorvente deixa de ser proporcional à total. O exemplo do livro é o indicador HIn ⇌ H⁺ + In⁻ sem tampão, com Ka = 1,42 × 10⁻⁵ e ε (a 430 nm: HIn 630, In⁻ 2,06 × 10⁴; a 570 nm: HIn 7,12 × 10³, In⁻ 961 L mol⁻¹ cm⁻¹) *(Ex. 13-1 e Tab. 13-2, p. 279–280; Fund8, Ex. 24.5 e Tab. 24.4, p. 739–740)*. Com c total = 2,00 × 10⁻⁵ mol/L, [In⁻] = 1,12 × 10⁻⁵ e A₄₃₀ = 0,236; os testes reproduzem as cinco linhas da tabela. A curvatura é oposta nos dois comprimentos de onda *(Fig. 13-3, p. 280)*. O tampão fixa a fração de cada forma e restaura a reta; no painel, o tampão em pH = pKa (fração 0,5) é exemplo nosso.
+
+    **Desvios instrumentais.** Com luz de mais de um comprimento de onda, a potência que sai é a soma das potências de cada um, cada qual atenuado por seu ε; a absorbância medida deixa de ser linear quando ε₁ ≠ ε₂ e, se forem iguais, a lei volta a valer *(p. 280, Fig. 13-4 e 13-5, p. 281)*. Com luz espúria Ps, A' = log[(P₀ + Ps)/(P + Ps)] *(p. 281, Fig. 13-6, p. 282)*; quando c cresce, P cai a zero e A' vai para log(1 + P₀/Ps): 1% de luz espúria trava A perto de 2,00, 0,1% perto de 3,00 e 5% perto de 1,32. Os desvios instrumentais sempre dão absorbância menor que a teórica *(p. 281)*. A combinação dos dois desvios numa só fórmula, no painel, é dedução nossa.
+
+    **No painel.** O ε e as concentrações dos desvios instrumentais são exemplo nosso; a forma das curvas vem das figuras citadas. A leitura final mostra o que uma reta de calibração ajustada nos três primeiros padrões erraria: o R² da reta parece ótimo e a amostra concentrada sai errada.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="topo-da-banda-e-luz-espuria" titulo="Meça no topo da banda; e a luz espúria põe um teto na absorbância">
+  <TopoDaBanda
+    client:visible
+    descricao="Duas figuras. À esquerda, a banda de absorção do acetilacetonato de cobalto entre 400 e 700 nanômetros, com máximo em 595, e um triângulo na base que representa o feixe do monocromador, com o centro e a largura de banda efetiva escolhidos por dois passos. À direita, três barras horizontais que mostram a absorbância máxima possível com 0,1, 1 e 5 por cento de luz espúria: 3,00, 2,00 e 1,32. O texto dá a absortividade no centro do feixe, a absorbância esperada, a lida e a diferença percentual."
+  />
+  <Legenda>
+    Posicione o feixe no topo da banda e alargue-o: quase nada muda. Leve-o ao flanco e a leitura cai. Ao lado, o teto: com 1% de luz espúria, A não passa de 2,00, por maior que seja c.
+  </Legenda>
+  <EntendaMelhor titulo="Topo da banda, largura de banda e o teto da luz espúria">
+    **Por que no topo.** A lei de Beer vale estritamente só com radiação monocromática, o que na prática nunca existe: o monocromador deixa passar uma faixa de comprimentos de onda *(Inst5, p. 280)*. Se o ε quase não muda ao longo dessa faixa, o desvio é pequeno; se muda muito, a banda B da Fig. 13-5 mostra um desvio considerável *(p. 281)*. Por isso se mede no máximo, onde ε é plano e a sensibilidade é a maior.
+
+    **Quanto de fenda.** Para picos estreitos, o livro diz que o desvio não é significativo se a largura de banda efetiva do monocromador for menor que 1/10 da metade da largura do pico a meia altura *(p. 281)*, e, no ajuste da fenda, que as alturas de pico ficam constantes quando ela é 0,1 ou menos da largura efetiva do pico *(p. 285)*. Fechar demais custa luz: a potência cai de forma quadrática com a abertura e o ruído fica pior *(p. 285; cena 1 do módulo anterior)*.
+
+    **O painel.** A banda é a do [Co(acac)₃] em etanol da Bancada 1 (595 nm, ε = 126 L mol⁻¹ cm⁻¹; *Barnum 1961, Tab. 2, p. 223*); a forma da curva foi lida do gráfico do artigo e só serve para a figura. O feixe é um triângulo de largura de banda efetiva Δλ_ef, como no módulo anterior; a concentração é fixa (nossa), de modo que A = 1,0 no máximo. Como a banda é muito larga, só uma fenda larguíssima produz desvio visível.
+
+    **Teto.** Com c → ∞, P → 0 e A' → log(1 + P₀/Ps) *(p. 281–282)*: 0,1% de luz espúria dá 3,00; 1%, 2,00; 5%, 1,32. A curva de calibração achata em vez de seguir a reta, e o instrumento não registra valores acima do teto.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="janela-otima-de-leitura" titulo="Há uma faixa de absorbância em que a medida erra menos">
+  <CurvaErroFotometrico
+    client:visible
+    descricao="Gráfico do erro relativo na concentração, em porcentagem e em escala logarítmica, contra a absorbância de 0 a 3, com uma faixa sombreada entre 0,4 e 2,0. Três curvas, de traços diferentes: o Caso I, de ruído constante, tem um mínimo estreito perto de 0,43 e sobe depressa dos dois lados; o Caso II, de ruído shot, é baixo e largo entre 0,4 e 2; o Caso III, de ruído proporcional à transmitância, cai sempre quando a absorbância cresce. Um passo percorre onze absorbâncias; em cada uma há um marcador de forma diferente em cada curva. O texto dá os três erros e diz se a leitura está na janela boa."
+  />
+  <Legenda>
+    Percorra as absorbâncias: com ruído constante o erro tem um mínimo estreito em 0,43; com ruído <Termo id="erro-fotometrico-relativo">shot</Termo> a faixa boa vai de 0,4 a 2. Fora delas, dilua ou concentre a amostra.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem o erro fotométrico e os três casos de ruído">
+    **A propagação.** Como c é proporcional a −log T, o desvio-padrão de T vira desvio relativo na concentração: σc/c = 0,434·σT/(T·log T) *(Inst5, Eq. 13-13, p. 282)*. O erro depende do T lido, não só do instrumento. O <Termo id="erro-fotometrico-relativo">erro fotométrico relativo</Termo> é infinito em T → 1 (nada absorve) e em T → 0 (nada chega ao detector).
+
+    **Os três casos** *(Tab. 13-3, p. 283)*. Caso I: σT constante, k₁; vem de leitura de resolução limitada e do ruído Johnson de detectores térmicos (IV, instrumentos baratos). Caso II: σT = k₂·√(T² + T); vem do ruído shot da fotomultiplicadora, típico de UV-Vis de boa qualidade *(Eq. 13-14, p. 284)*. Caso III: σT = k₃·T; vem do *flicker* da fonte e, sobretudo, de a cubeta não voltar exatamente à mesma posição *(Eq. 13-15, p. 284–285)*.
+
+    **Os números** *(Tab. 13-4, p. 283; Fig. 13-7, p. 285)*. Com k₁ = k₂ = ±0,0030 e k₃ = ±0,013: no Caso I, T = 0,40 dá ±0,82% e o mínimo exato fica em T = 1/e = 0,368, A = 0,434; no Caso II, T = 0,10 dá ±0,43% e o erro fica em ±0,65% ou menos entre A = 0,4 e 2,0; no Caso III, o erro só cai quando A cresce (T = 0,95, A = 0,022: ±25,3%). Os testes comparam as células legíveis da tabela com as fórmulas; três células do OCR não são legíveis e não entram.
+
+    **A regra de laboratório.** Para espectrofotômetros baratos, o livro diz que só se obtém boa precisão com A entre 0,1 e 1 *(p. 283)*; já com ruído shot a faixa se alarga muito, uma vantagem dos detectores de fótons sobre os térmicos *(p. 284)*. Por isso se dilui a amostra de A alto (leitura de A > 2 é ruim nos Casos I e II) e se evita ler A < 0,1. O livro nota que, nos dois primeiros casos, a precisão cai muito para T > 95% (A < 0,02) *(p. 284)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tipos-de-absorcao-e-solventes" titulo="Cada tipo de absorção rende uma absortividade diferente, e o solvente também absorve">
+  <ClassesDeTransicao
+    client:visible
+    descricao="Duas figuras. À esquerda, quatro barras horizontais em escala logarítmica de absortividade molar, de 10 a 100 mil: n para pi estrela, de 10 a 100; pi para pi estrela, de mil a 10 mil; d d, um ponto em 126, do acetilacetonato de cobalto; e transferência de carga, acima de 10 mil, com uma seta para a direita. Quatro botões escolhem a classe, e a escolhida fica com contorno grosso. À direita, oito barras mostram a partir de que comprimento de onda cada solvente é transparente, entre 190 nanômetros da água e 330 da acetona. Para a banda d d, um passo escolhe a concentração do complexo e uma gota mostra a cor da solução. O texto explica a classe escolhida."
+  />
+  <Legenda>
+    Escolha uma classe: as transições <Termo id="lei-de-beer-lambert">n→π* e d–d</Termo> são fracas; π→π* é média; transferência de carga passa de 10 000. À direita, o solvente precisa ser transparente no λ da medida.
+  </Legenda>
+  <EntendaMelhor titulo="Transições eletrônicas, bandas d–d, transferência de carga e solventes">
+    **Três tipos de transição** *(Inst5, Cap. 14, p. 300–301)*: envolvendo elétrons σ, π e n (moléculas orgânicas); elétrons d e f (íons de metais); e transferência de carga. A transição σ → σ* exige ultravioleta de vácuo (o etano absorve perto de 135 nm), e n → σ* fica entre 150 e 250 nm, em geral abaixo de 200 *(p. 302)*; por isso as aplicações comuns usam n → π* e π → π*, que caem entre 200 e 700 nm e exigem um grupo insaturado, o cromóforo *(p. 302)*.
+
+    **Quanto cada uma absorve** *(p. 302)*. n → π*: ε de 10 a 100; π → π*: de 1000 a 10 000. Em solvente polar (água, álcoois) o pico n → π* vai para comprimentos de onda menores, às vezes mais de 30 nm; para π → π* costuma ir, pouco, para maiores *(p. 303)*.
+
+    **Íons de metais** *(p. 306)*. As bandas d–d de metais de transição são largas e dependem do campo dos ligantes. No [Co(acac)₃] em etanol há um máximo no visível, em 595 nm, com ε = 126 *(Barnum 1961, Tab. 2, p. 223)*: fraco, de modo que a solução precisa estar concentrada para ter cor forte. A cor da gota do painel é calculada da curva da Bancada 1 (aproximação).
+
+    **Transferência de carga** *(p. 308)*. Um componente doa elétron, outro recebe; a absortividade máxima passa de 10 000, o que dá métodos muito sensíveis. Exemplos do livro: Fe(III) com tiocianato e com fenol; Fe(II) com o-fenantrolina, em que o ligante é o receptor; o azul da Prússia. O λ máx do complexo ferro(II)–fenantrolina é 510 nm *(Prob. 14-1, p. 319)*. O ε dele (1,11 × 10⁴, valor da literatura) não está nos livros do acervo: *[PENDENTE_FONTE]*, e por isso o painel não o desenha.
+
+    **Solventes** *(Tab. 14-6, p. 310)*. Cortes de transparência em células de 1 cm: água 190 nm; n-hexano 195; etanol, ciclo-hexano e éter dietílico 210; 1,4-dioxano 220; benzeno 280; acetona 330. Dependem fortemente da pureza do solvente. No visível, qualquer solvente incolor serve.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="feixe-simples-duplo-e-diodos" titulo="Feixe simples, feixe duplo ou arranjo de diodos">
+  <ArquiteturaDoEspectrofotometro
+    client:visible
+    descricao="Esquema de blocos de três arquiteturas, escolhidas por três botões. Feixe simples: lâmpada, monocromador, cubeta que recebe primeiro o branco e depois a amostra, detector. Feixe duplo: lâmpada, monocromador, divisor de feixe que manda a luz por dois caminhos, cubeta de referência e cubeta de amostra, e um bloco que calcula a razão entre os dois sinais. Arranjo de diodos: lâmpada, cubeta, rede fixa e uma fileira de barras que são os diodos, cada um lendo um comprimento de onda. Um passo escolhe quanto a lâmpada deriva entre a leitura do branco e a da amostra, de 0 a 5 por cento. O texto dá a absorbância lida de uma amostra de A igual a 0,5 e o erro que a deriva causa em cada arquitetura. Um botão leva à página do espectrofotômetro por dentro."
+  />
+  <Legenda>
+    Aumente a deriva da lâmpada: no <Termo id="feixe-simples-vs-feixe-duplo">feixe simples</Termo> a leitura erra; no feixe duplo, que compara os dois caminhos juntos, não. O botão abre o espectrofotômetro por dentro.
+  </Legenda>
+  <EntendaMelhor titulo="Os quatro tipos de espectrofotômetro e a deriva da lâmpada">
+    **Feixe simples** *(Inst5, Seção 13D-2, p. 288)*. Fonte, seletor de comprimento de onda (filtro ou monocromador), células casadas interpostas alternadamente, transdutor, amplificador e leitura. Pede fonte de tensão estabilizada, porque a intensidade precisa ficar constante durante o tempo entre o ajuste de 100% T (branco) e a leitura da amostra. Vai do instrumento mais simples (lâmpada de tungstênio a bateria, filtros de vidro) ao sofisticado, de 200 a 1000 nm ou mais, com lâmpadas de tungstênio e deutério, cubetas de sílica, monocromador de rede e fotomultiplicadora.
+
+    **Feixe duplo** *(p. 288–290, Fig. 13-12)*. Os dois feixes podem ser separados no espaço (divisor de feixe em V) ou no tempo (espelho giratório com setores). Compensam tudo, menos as flutuações mais rápidas da fonte, e também as grandes variações da intensidade da lâmpada com o comprimento de onda; por isso se prestam ao registro contínuo de espectros, e a maioria dos registradores UV-Vis é de feixe duplo, em geral temporal *(p. 290)*. Veja o <Termo id="feixe-simples-vs-feixe-duplo">resumo dos dois tipos</Termo>.
+
+    **Multicanal** *(p. 290, Fig. 13-13)*. É de feixe simples: uma lâmpada, a amostra e um monocromador de rede fixa que espalha a luz sobre um arranjo de várias centenas de fotodiodos de silício, com 15 a 50 µm de largura cada; cada diodo lê um comprimento de onda e o ciclo de leitura completa leva poucos milissegundos.
+
+    **O painel.** A deriva de 0 a 5% e a amostra de A = 0,5 são exemplo nosso. Perder uma fração d da potência entre o branco e a amostra soma −log(1 − d) à absorbância lida, no feixe simples e no arranjo; o feixe duplo cancela. O arranjo de diodos, de feixe simples, tem outra vantagem: o espectro todo sai de uma só leitura rápida, mas o livro avisa que não iguala a fotomultiplicadora em sensibilidade (p. 165 do mesmo livro, módulo anterior). O botão leva à vista isométrica do espectrofotômetro de feixe único, que já existe em *Equipamentos* e é independente deste módulo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="misturas-de-dois-componentes" titulo="Duas espécies somam absorbâncias: dois comprimentos de onda resolvem a mistura">
+  <DesconvolucaoDoisComponentes
+    client:visible
+    descricao="Gráfico de absorbância contra comprimento de onda, de 320 a 750 nanômetros, com três curvas de traços diferentes: o cobalto, com banda forte em 365 nanômetros e uma fraca em 700; o níquel, com banda forte em 365 e quase nada em 700; e a soma das duas, que é o espectro da mistura. Duas linhas verticais marcam os comprimentos de onda de leitura, escolhidos por dois passos entre 330 e 750 nanômetros. O texto dá as concentrações de cobalto e níquel obtidas pelo sistema linear de duas equações, o erro delas para uma incerteza de leitura de 0,002 em A, e avisa quando os dois comprimentos de onda são parecidos demais."
+  />
+  <Legenda>
+    Duas espécies somam suas absorbâncias. Leia a mistura em dois λ onde a razão entre os ε muda muito (365 e 700 nm). Aproxime λ₁ de λ₂ e o erro explode.
+  </Legenda>
+  <EntendaMelhor titulo="O sistema 2×2 de Beer e o condicionamento">
+    **Mistura de duas espécies.** Absorbâncias de espécies independentes se somam: A(λ) = b·(ε_X(λ)·c_X + ε_Y(λ)·c_Y) *(Inst5, Eq. 13-9, p. 278)*. Medindo A em dois comprimentos de onda, resolve-se um sistema de duas equações; as colunas da matriz de ε precisam ser bem diferentes. O exemplo do livro é a determinação simultânea de cobalto e níquel com 8-hidroxiquinolina: ε de 3529 (Co) e 3228 (Ni) a 365 nm e de 428,9 (Co) e 10,2 (Ni) a 700 nm *(Prob. 14-6, p. 320)*. Só estes quatro ε são do livro; as concentrações do painel (6,0 e 4,0 × 10⁻⁵ mol/L), o formato dos espectros entre 365 e 700 nm e o erro de leitura de ±0,002 em A são exemplo nosso.
+
+    **O condicionamento.** O painel mostra um número que mede a sobreposição dos espectros: quanto mais parecidas as razões ε_X/ε_Y nos dois λ, maior o número e maior a amplificação do erro de leitura. Ele é calculado com as colunas normalizadas; é conta nossa, não do livro. Com λ₁ = 365 e λ₂ = 700 nm, os erros ficam em poucos por cento; com os dois λ na mesma banda, o sistema quase não tem solução única.
+
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="titulacao-fotometrica-ponto-final" titulo="O ponto final lido na absorbância: dois trechos retos que se cruzam">
+  <TitulacaoFotometrica
+    client:visible
+    descricao="Gráfico da absorbância corrigida contra o volume de titulante, de 0 a 9 mililitros. A curva tem dois trechos retos que se cruzam no ponto de equivalência, em 5 mililitros, e uma linha tracejada mostra a absorbância lida sem a correção da diluição. Quatro botões escolhem quem absorve: só o produto, só o titulante, só o analito, ou o analito e o titulante. Um passo move um marcador ao longo do volume. O texto dá a absorbância lida e a corrigida, o ponto final obtido cruzando as duas retas e o que sairia sem a correção."
+  />
+  <Legenda>
+    Escolha quem absorve: o ponto final é o cruzamento de dois trechos retos. Sem multiplicar A por (V + v)/V, o trecho curva e o ponto final se perde. É a <Termo id="titulacao-fotometrica">titulação fotométrica</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Extrapolação das retas e a correção pela diluição">
+    **Titulação fotométrica** *(Seção 14E, p. 315–316)*. O analito, o reagente ou o produto absorvem; mede-se A em função do volume de titulante e o ponto de equivalência vem do cruzamento de duas retas extrapoladas, longe do ponto de equivalência, onde a reação é completa. Para que as retas existam, os sistemas absorventes precisam obedecer à lei de Beer, e a absorbância tem de ser corrigida pela diluição, multiplicando-se os valores lidos por (V + v)/V, em que V é o volume inicial e v o de titulante *(p. 315)*. A Fig. 14-18 mostra as formas típicas; só o produto absorvendo dá subida e patamar; só o titulante, zero e depois subida.
+
+    **No painel.** Titulação 1:1 de 50,0 mL de analito 0,0100 mol/L com titulante 0,100 mol/L (equivalência em 5,00 mL) e ε arbitrários são exemplo nosso. Os testes confirmam que, com a correção, o cruzamento das retas cai exatamente em 5,00 mL nos quatro perfis; sem ela, erra mais de 0,05 mL.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Analítica:** a curva de calibração e a regressão linear (módulo de calibração) são o que usamos para ler a concentração; aqui vimos por que a reta entorta e onde ler.
+- **Ponte com a Inorgânica:** o espectro e a cor do [Co(acac)₃] vêm da Bancada 1; as bandas d–d têm sua origem no campo ligante (espectroscopia e magnetismo).
+- **Anterior:** sinais, ruído e instrumentação óptica (módulo 4), que explica monocromador, fenda e detectores.
+- **Na bancada:** o espectrofotômetro por dentro, em *Equipamentos*.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="espectrofotometria-uv-vis-01" numero={1} />
+<Questao id="espectrofotometria-uv-vis-02" numero={2} />
+<Questao id="espectrofotometria-uv-vis-03" numero={3} />
+<Questao id="espectrofotometria-uv-vis-04" numero={4} />
+<Questao id="espectrofotometria-uv-vis-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 13 (p. 276–299) e Cap. 14 (p. 300–321).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 24, Exemplo 24.5 e Tabela 24.4 (p. 739–740).
+- D. W. Barnum, *J. Inorg. Nucl. Chem.* **1961**, 21, 221–237 (Tabela 2, p. 223): dados do [Co(acac)₃].

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Para registrar um espectro contínuo de varredura sem refazer o branco a cada comprimento de onda, qual arquitetura serve?",
+  "alternativas": [
+    {
+      "texto": "Feixe duplo, que compara referência e amostra ao mesmo tempo (ou arranjo de diodos com o branco guardado).",
+      "correta": true,
+      "porque": "O feixe duplo compensa a variação da lâmpada com λ e o tempo (p. 290); o arranjo lê todos os λ de uma vez."
+    },
+    {
+      "texto": "Feixe simples, com uma só medida do branco no início.",
+      "correta": false,
+      "porque": "A intensidade da lâmpada varia com λ; o branco de um λ não vale para outro."
+    },
+    {
+      "texto": "Feixe simples com lâmpada de bateria e filtros de vidro.",
+      "correta": false,
+      "porque": "É o instrumento mais simples, sem varredura contínua."
+    },
+    {
+      "texto": "Qualquer um, pois o branco só serve para zerar a absorbância.",
+      "correta": false,
+      "porque": "O branco define 100% T em cada λ."
+    }
+  ],
+  "dicas": [
+    "O que varia com λ na lâmpada?",
+    "Quem mede referência e amostra juntas?",
+    "Veja a p. 290."
+  ],
+  "resolucao": "O feixe duplo compensa grandes variações da intensidade da fonte com λ e é adequado ao registro contínuo; o arranjo de diodos lê todo o espectro de uma vez (Inst5, p. 289–290).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 13D-2, p. 288–290",
+    "dados": "as alternativas erradas são nossas."
+  },
+  "modulo": "espectrofotometria-uv-vis",
+  "revisao": "ia"
+}

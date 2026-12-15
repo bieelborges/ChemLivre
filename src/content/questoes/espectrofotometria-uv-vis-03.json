@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma amostra dá A = 3,0, fora da janela de menor erro fotométrico (A de 0,4 a 1,0). Por quanto vezes deve ser diluída para ler perto de 0,6?",
+  "min": 1,
+  "max": 20,
+  "passo": 1,
+  "unidade": "vezes",
+  "resposta": 5,
+  "tolerancia": 2,
+  "dicas": [
+    "Na faixa linear, A cai na mesma proporção da diluição.",
+    "Fator = A atual ÷ A desejada.",
+    "3,0 ÷ 0,6 = ?"
+  ],
+  "resolucao": "A é proporcional a c (Beer): diluir 5 vezes leva 3,0 a 0,60. Fatores de 3 a 7 mantêm A entre 1,0 e 0,43, dentro da janela (Tab. 13-4, p. 283).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Seção 13C, p. 282–285, Tab. 13-4",
+    "dados": "o valor A = 3,0 é nosso."
+  },
+  "modulo": "espectrofotometria-uv-vis",
+  "revisao": "ia"
+}
