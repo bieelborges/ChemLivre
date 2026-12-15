@@ -3165,6 +3165,72 @@
       "trilha": "instrumental",
       "tambem_em": [],
       "cena": "titulacao-fotometrica-ponto-final"
+    },
+    {
+      "id": "diagrama-de-jablonski",
+      "nome": "Diagrama de Jablonski",
+      "definicao": "Esquema dos níveis eletrônicos e vibracionais de uma molécula (S₀, S₁, S₂ e tripleto T₁) com os processos de absorção, relaxação, conversão, cruzamento intersistemas, fluorescência e fosforescência.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 15, p. 323–325, Fig. 15-1; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), p. 838, Fig. 27.1",
+      "revisao": "ia",
+      "modulo_principal": "luminescencia-molecular",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "jablonski-stokes-e-rendimento-quantico"
+    },
+    {
+      "id": "deslocamento-de-stokes",
+      "nome": "Deslocamento de Stokes",
+      "definicao": "A fluorescência aparece em comprimento de onda maior que a absorção, porque a molécula perde energia vibracional por colisões antes de emitir. Os espectros de excitação e emissão ficam quase em imagem especular.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 15, p. 324 e 330, Fig. 15-1 e 15-2",
+      "revisao": "ia",
+      "modulo_principal": "luminescencia-molecular",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "jablonski-stokes-e-rendimento-quantico"
+    },
+    {
+      "id": "rendimento-quantico-luminescencia",
+      "nome": "Rendimento quântico de luminescência",
+      "definicao": "Razão entre moléculas que emitem e moléculas excitadas. Para a fluorescência é kf dividido pela soma de todas as constantes de desativação do singleto; vale de 0 a 1.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 15, p. 326, Eq. 15-1",
+      "revisao": "ia",
+      "modulo_principal": "luminescencia-molecular",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "jablonski-stokes-e-rendimento-quantico"
+    },
+    {
+      "id": "cruzamento-intersistemas",
+      "nome": "Cruzamento intersistemas",
+      "definicao": "Processo sem emissão em que o spin de um elétron excitado se inverte e a molécula passa do singleto ao tripleto. Átomos pesados e O₂ o favorecem; é a porta de entrada da fosforescência.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 15, p. 326 e 328–329, Fig. 15-1",
+      "revisao": "ia",
+      "modulo_principal": "luminescencia-molecular",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "singleto-tripleto-e-escalas-de-tempo"
+    },
+    {
+      "id": "supressao-de-fluorescencia-quenching",
+      "nome": "Supressão de fluorescência (quenching)",
+      "definicao": "Perda de fluorescência por colisão com outra espécie, que abre um caminho extra de desativação. Em F₀/F = 1 + Ksv·[Q], o gráfico contra [Q] é uma reta de inclinação Ksv = τ₀·kQ.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (2006), Eq. 23.35, p. 849, Fig. 23.14, p. 850; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (cópia em português), p. 325 e 328–329",
+      "revisao": "ia",
+      "modulo_principal": "luminescencia-molecular",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "atomo-pesado-e-supressao"
+    },
+    {
+      "id": "efeito-de-filtro-interno",
+      "nome": "Efeito de filtro interno",
+      "definicao": "Em concentração alta, a amostra absorve o feixe de excitação antes da região observada (absorção primária) e reabsorve a emissão (secundária). A curva F(c) entorta, passa por um máximo e pode cair.",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 27B, p. 841–842, Fig. 27.7; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (cópia em português), p. 329–330",
+      "revisao": "ia",
+      "modulo_principal": "luminescencia-molecular",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "filtro-interno-e-geometria-a-90-graus"
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma solução de fluoróforo dá F₀ = 100 sem supressor. Com 0,020 mol/L de iodeto (supressor por colisão), a leitura cai para F = 40. Qual é a constante de Stern–Volmer, Ksv?",
+  "min": 0,
+  "max": 200,
+  "passo": 1,
+  "unidade": "L/mol",
+  "resposta": 75,
+  "tolerancia": 3,
+  "dicas": [
+    "Use F₀/F = 1 + Ksv·[Q].",
+    "F₀/F = 100/40 = 2,5.",
+    "Ksv = (2,5 − 1)/0,020."
+  ],
+  "resolucao": "F₀/F = 2,5 = 1 + Ksv·0,020, logo Ksv = 1,5/0,020 = 75 L/mol. Como Ksv = τ₀·kQ, um τ₀ de 3 ns daria kQ = 2,5 × 10¹⁰ L mol⁻¹ s⁻¹.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins e de Paula, Physical Chemistry, 8ª ed. (2006), Eq. 23.35, p. 849, Fig. 23.14, p. 850",
+    "dados": "F₀, F, a concentração do supressor e o τ₀ de 3 ns são nossos (dados novos)."
+  },
+  "modulo": "luminescencia-molecular",
+  "revisao": "ia"
+}

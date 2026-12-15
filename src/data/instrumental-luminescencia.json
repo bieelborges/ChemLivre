@@ -1,0 +1,86 @@
+{
+  "_leia": "Dados do módulo M15 da trilha Instrumental (Fluorescência, Fosforescência e Quimiluminescência). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR); [Atkins] Atkins e de Paula, Physical Chemistry, 8ª ed. (2006). 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). [PENDENTE_FONTE] marca valor sem fonte conferida. Todos os registros: revisao = ia.",
+  "revisao": "ia",
+  "processos_jablonski": {
+    "fonte": "Tempos: Inst5, Cap. 15, p. 324 (absorção) e p. 326 (fluorescência π→π* e fosforescência); Fund8, Fig. 27.1, p. 838 (relaxação vibracional e conversão interna). Divergência declarada: o Inst5 (p. 324) dá 10⁻¹⁵ s ou menos para a relaxação vibracional; o Fund8 dá 10⁻¹¹ a 10⁻¹⁰ s. Adotamos o Fund8.",
+    "itens": [
+      { "id": "absorcao", "rotulo": "Absorção", "de": "S0", "para": "S1 ou S2", "muda_spin": false, "emite": false, "tempo_min_s": 1e-15, "tempo_max_s": 1e-14, "fonte": "Inst5, p. 324 (OCR da faixa pouco nítido: 10⁻¹⁴ a 10⁻¹⁵ s); Fund8, Fig. 27.1, p. 838 (10⁻¹⁵ s)", "revisao": "ia" },
+      { "id": "relaxacao-vibracional", "rotulo": "Relaxação vibracional", "de": "S1 (v alto)", "para": "S1 (v = 0)", "muda_spin": false, "emite": false, "tempo_min_s": 1e-11, "tempo_max_s": 1e-10, "fonte": "Fund8, Fig. 27.1, p. 838", "revisao": "ia" },
+      { "id": "conversao-interna", "rotulo": "Conversão interna", "de": "S2", "para": "S1", "muda_spin": false, "emite": false, "tempo_min_s": 1e-12, "tempo_max_s": 1e-12, "fonte": "Fund8, Fig. 27.1, p. 838", "revisao": "ia" },
+      { "id": "fluorescencia", "rotulo": "Fluorescência", "de": "S1", "para": "S0", "muda_spin": false, "emite": true, "tempo_min_s": 1e-9, "tempo_max_s": 1e-7, "fonte": "Inst5, p. 326 (tempo de vida intrínseco da transição π→π*: 10⁻⁹ a 10⁻⁷ s). O Fund8, Fig. 27.1, p. 838, dá a faixa geral de 10⁻¹⁰ a 10⁻⁵ s.", "revisao": "ia" },
+      { "id": "cruzamento-intersistemas", "rotulo": "Cruzamento intersistemas", "de": "S1", "para": "T1", "muda_spin": true, "emite": false, "tempo_min_s": null, "tempo_max_s": null, "fonte": "Inst5, p. 326 (processo e efeito do átomo pesado); o tempo não está tabelado nos livros do acervo: [PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "fosforescencia", "rotulo": "Fosforescência", "de": "T1", "para": "S0", "muda_spin": true, "emite": true, "tempo_min_s": 1e-4, "tempo_max_s": 10, "fonte": "Inst5, p. 326 (10⁻⁴ a 10 s ou mais)", "revisao": "ia" }
+    ]
+  },
+  "moleculas_modelo": {
+    "fonte": "Constantes de velocidade NOSSAS (exemplo didático, em s⁻¹), calibradas só para reproduzir o Φ do livro: fluoreno ≈ 1,0 e bifenila (difenil) ≈ 0,2, em condições de medida semelhantes (Inst5, p. 328). O livro dá a ordem de grandeza de kf só por Atkins, Illustration 23.2, p. 849 (triptofano em água: kf = 7,7 × 10⁷ s⁻¹). Os fatores de átomo pesado, O₂, 77 K e os dados do tripleto também são NOSSOS; o sentido de cada efeito vem do livro (Inst5, p. 325–326 e 328–329).",
+    "itens": [
+      { "id": "bifenila", "rotulo": "Bifenila (flexível)", "kf": 1e8, "kisc": 1e6, "kec": 1e6, "kci": 3.98e8, "nota": "Os dois anéis giram um em relação ao outro: kci alta.", "phi_livro": 0.2 },
+      { "id": "fluoreno", "rotulo": "Fluoreno (rígido)", "kf": 1e8, "kisc": 1e6, "kec": 1e6, "kci": 1e6, "nota": "A ponte –CH₂– trava os anéis: kci baixa.", "phi_livro": 1.0 }
+    ],
+    "fator_atomo_pesado_kisc": 50,
+    "kq_oxigenio_s": 3e7,
+    "fator_frio_kec": 0.01,
+    "tripleto": { "kp_s": 10, "knr_300K_s": 1e5, "knr_77K_s": 1, "kq_oxigenio_300K_s": 1e7 },
+    "espectro": { "nu00_cm1": 29412, "stokes_cm1": 2000, "nu_vib_cm1": 1400, "sigma_cm1": 450, "pesos": [1, 0.75, 0.4, 0.15], "gap_singleto_tripleto_cm1": 5000, "nota": "Esquema NOSSO: só a forma de imagem especular e o sentido do deslocamento (emissão em λ maior) vêm do livro (Inst5, p. 324 e 330)." },
+    "revisao": "ia"
+  },
+  "fluoroforos_exemplo": {
+    "fonte": "Inst5, Cap. 15, p. 325–326 e 328; Atkins, p. 849. Φ da quinina (0,55 em H₂SO₄ 0,05 M) e da fluoresceína (0,9) NÃO constam dos livros do acervo: [PENDENTE_FONTE].",
+    "itens": [
+      { "id": "quinino", "nome": "Quinino (quinina)", "lambda_exc_nm": [250, 350], "lambda_em_nm": 450, "phi": null, "phi_nota": "[PENDENTE_FONTE]", "fonte": "Inst5, p. 325 e Fig. 15-2, p. 326", "revisao": "ia" },
+      { "id": "fluoresceina", "nome": "Fluoresceína", "phi_aprox": 1, "phi_nota": "o livro diz só que Φ 'se aproxima da unidade' em algumas condições; o valor 0,9 é [PENDENTE_FONTE]", "fonte": "Inst5, p. 326", "revisao": "ia" },
+      { "id": "fluoreno-bifenila", "nome": "Fluoreno e difenil", "phi_fluoreno": 1.0, "phi_difenil": 0.2, "fonte": "Inst5, p. 328 (efeito da rigidez estrutural; Fund8, Fig. 27.5)", "revisao": "ia" },
+      { "id": "triptofano", "nome": "Triptofano em água", "phi": 0.2, "tau0_ns": 2.6, "kf_s": 7.7e7, "fonte": "Atkins, Illustration 23.2, p. 849", "revisao": "ia" }
+    ]
+  },
+  "benzenos_substituidos": {
+    "fonte": "Inst5, Tabela 15-1, p. 328 (solução etanólica; intensidade relativa da fluorescência). Valores lidos do OCR; o iodobenzeno aparece como 0 (sem fluorescência).",
+    "itens": [
+      { "id": "benzeno", "rotulo": "Benzeno", "z": null, "intensidade": 10, "faixa_nm": "270–310" },
+      { "id": "fluorobenzeno", "rotulo": "Fluorobenzeno", "z": 9, "intensidade": 10, "faixa_nm": "270–320" },
+      { "id": "clorobenzeno", "rotulo": "Clorobenzeno", "z": 17, "intensidade": 7, "faixa_nm": "275–345" },
+      { "id": "bromobenzeno", "rotulo": "Bromobenzeno", "z": 35, "intensidade": 5, "faixa_nm": "290–380" },
+      { "id": "iodobenzeno", "rotulo": "Iodobenzeno", "z": 53, "intensidade": 0, "faixa_nm": null }
+    ],
+    "revisao": "ia"
+  },
+  "supressao_exemplo": {
+    "fonte": "Equação de Stern–Volmer: Atkins, Eq. 23.35, p. 849, Fig. 23.14, p. 850 (F0/F = 1 + τ0·kQ·[Q]). τ0 = 2,6 ns do triptofano em água: Atkins, p. 849. kQ = 1,0 × 10¹⁰ L mol⁻¹ s⁻¹ e as concentrações de supressor são exemplo NOSSO (ordem de um processo limitado por difusão).",
+    "tau0_s": 2.6e-9,
+    "kq_L_mol_s": 1e10,
+    "concentracoes_mmol_L": [0, 20, 40, 60, 80, 100],
+    "semente_ruido": 15,
+    "ruido_relativo": 0.01,
+    "revisao": "ia"
+  },
+  "filtro_interno": {
+    "fonte": "Inst5, Eq. 15-4 a 15-7, p. 329–330 (F = K′P₀(1 − 10^(−εbc)); auto-supressão e autoabsorção; 'um gráfico de F contra c pode exibir um máximo', p. 330); Fund8, Seção 27B, p. 841–842 e Fig. 27.7, p. 842 (absorção primária e secundária = efeitos de filtro interno; curva do triptofano). A geometria da 'janela central' (detector a 90° vendo só o meio da cubeta) e a razão ε_em/ε_exc são NOSSAS.",
+    "eps_exc_L_mol_cm": 20000,
+    "razao_eps_em": 0.1,
+    "caminho_cm": 1,
+    "absorbancias_do_passo": [0.005, 0.02, 0.05, 0.2, 0.5, 0.87, 1.5, 2.5],
+    "revisao": "ia"
+  },
+  "sensibilidade": {
+    "fonte": "Inst5, Eq. 15-6, p. 331 (a sensibilidade é diretamente proporcional a P₀); Fund8, Seção 27C, p. 842–843 (Eq. 27.5 e 27.7; 'um a três ordens de grandeza' mais sensível, nota de margem: de 10 a 1000 vezes). Ruído de escuro de 1 × 10⁻⁴ de P₀, Φ = 0,5 e ruído de transmitância de 0,0030 (k1, Inst5, Tab. 13-3, p. 283) usados como exemplo NOSSO.",
+    "ganhos_p0": [1, 10, 100, 1000],
+    "absorbancias": [0.002, 0.005, 0.01, 0.02, 0.05],
+    "phi": 0.5,
+    "ruido_escuro_relativo": 1e-4,
+    "sigma_T": 0.003,
+    "revisao": "ia"
+  },
+  "quimiluminescencia": {
+    "fonte": "Inst5, Seção 15D, p. 337–339 (reação A + B → C*; I_QL = Φ_QL · dC/dt; Φ_QL de 0,01 a 0,2, p. 338; sinal sobe até um máximo e decai, Fig. 15-11, p. 338; NO + O₃, p. 338; luminol, p. 338–339). As constantes de tempo do painel são NOSSAS.",
+    "phi_ql": [0.01, 0.05, 0.2],
+    "sistemas": [
+      { "id": "no-o3", "rotulo": "NO + O₃ (ar)", "reacao": "NO + O₃ → NO₂* + O₂; NO₂* → NO₂ + hν", "lambda_nm": "600 a 2800", "faixa": "resposta linear de 1 ppb a 10 000 ppm de NO", "fonte": "Inst5, p. 338", "revisao": "ia" },
+      { "id": "luminol", "rotulo": "Luminol + oxidante (H₂O₂, base, catalisador)", "reacao": "luminol → ânion 3-aminoftalato* → 3-aminoftalato + hν", "lambda_nm": "425 (azul)", "faixa": "H₂O₂ com Co²⁺ como catalisador: Co²⁺ até 0,01 nmol/L", "fonte": "Inst5, p. 338–339", "revisao": "ia" }
+    ],
+    "concentracoes_relativas": [1, 2, 4, 8],
+    "tempo_mistura_s": 0.5,
+    "k_reacao_s": 0.3,
+    "revisao": "ia"
+  }
+}

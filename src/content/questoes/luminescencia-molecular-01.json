@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Para uma amostra muito diluída, por que a fluorimetria costuma detectar concentrações bem menores que a espectrofotometria de absorção?",
+  "alternativas": [
+    {
+      "texto": "Na fluorescência mede-se um sinal pequeno diretamente, sobre um fundo quase escuro, e ele cresce com a potência da fonte; na absorção mede-se a pequena diferença entre dois sinais grandes, P₀ e P.",
+      "correta": true,
+      "porque": "F é proporcional a P₀ (Eq. 15-6), enquanto a absorbância depende só da razão P/P₀ (Fund8, p. 842–843)."
+    },
+    {
+      "texto": "Porque as moléculas fluorescentes têm absortividade molar muito maior que as demais.",
+      "correta": false,
+      "porque": "A absortividade é a mesma propriedade nos dois métodos; a vantagem está em como o sinal é medido."
+    },
+    {
+      "texto": "Porque a fluorescência é medida na mesma direção do feixe, onde chega mais luz.",
+      "correta": false,
+      "porque": "Mede-se a 90° do feixe justamente para evitar a luz transmitida e espalhada (Inst5, p. 330)."
+    },
+    {
+      "texto": "Porque aumentar a potência da lâmpada também aumenta a absorbância medida.",
+      "correta": false,
+      "porque": "A absorbância é uma razão e praticamente não depende da intensidade da fonte."
+    }
+  ],
+  "dicas": [
+    "O que acontece com A = log(P₀/P) se P₀ e P dobram juntos?",
+    "Na fluorescência, o que vale zero quando não há amostra?",
+    "Releia a Eq. 15-6."
+  ],
+  "resolucao": "Em fluorescência F ≈ 2,303·K′·P₀·ε·b·c: mais P₀, mais sinal, lido sobre fundo escuro. Em absorção só a razão P/P₀ importa. O livro estima ganho de 10 a 1000 vezes (Fund8, p. 842–843).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 15, Eq. 15-6, p. 329–331; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 27C, p. 842–843",
+    "dados": "as alternativas erradas são nossas."
+  },
+  "modulo": "luminescencia-molecular",
+  "revisao": "ia"
+}

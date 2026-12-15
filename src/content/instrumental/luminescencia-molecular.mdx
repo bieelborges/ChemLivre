@@ -1,0 +1,170 @@
+---
+numero: 6
+titulo: "Luminescência molecular"
+area: elementos
+resumo: "Como uma molécula devolve a luz que absorveu: o diagrama de Jablonski, o deslocamento de Stokes, o rendimento quântico, a fosforescência do tripleto, o que apaga a fluorescência, por que ela é tão sensível, onde a reta entorta e a quimiluminescência, que dispensa a lâmpada."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 6 da trilha Instrumental (M15 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; páginas
+  conferidas nos cabeçalhos): singleto/tripleto = p. 323; velocidades e relaxação vibracional = p. 324; conversão interna/externa e quinino = p. 324–325; cruzamento intersistemas,
+  fosforescência, Φ e Eq. 15-1 = p. 326; tipos de transição = p. 326–327; rigidez e Tab. 15-1 = p. 328; O₂ = p. 328–329; Eq. 15-2 a 15-7 = p. 329; auto-absorção e espectros = p. 330;
+  instrumentos e P₀ = p. 330–331; quimiluminescência = p. 337–339. [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Fig. 27.1 = p. 838;
+  filtro interno, Seção 27B = p. 841–842; Fig. 27.7 = p. 842; Seção 27C = p. 842–843. [Atkins] Atkins e de Paula, Physical Chemistry, 8ª ed., Seção 23.7: Eq. 23.35 e triptofano = p. 849; Fig. 23.14 = p. 850.
+  Números: src/data/instrumental-luminescencia.json. Modelo: src/lib/instrumental-luminescencia.ts.
+  DIVERGÊNCIAS DO CONTRATO: (1) O Inst5 (p. 329) diz que a reta F ≈ 2,303·K′·P₀·ε·b·c tem erro máximo de 0,13 % para A < 0,05; a conta exata de 1 − 10^(−A) contra 2,303·A dá ≈ 5,9 % em A = 0,05
+  (0,13 % só em A ≈ 0,0011). Os testes e o painel usam a nossa conta; o número do livro fica registrado como divergência. (2) Relaxação vibracional: Inst5 p. 324 diz 10⁻¹⁵ s ou menos; Fund8 Fig. 27.1 diz
+  10⁻¹¹ a 10⁻¹⁰ s; adotamos o Fund8. (3) Φ da quinina (0,55) e da fluoresceína (0,9): [PENDENTE_FONTE]; o livro diz só "próximo da unidade" para a fluoresceína. (4) O tempo do cruzamento intersistemas não
+  está tabelado: [PENDENTE_FONTE]. (5) Tab. 15-1: valores lidos do OCR (iodobenzeno = 0). (6) São NOSSOS: as constantes de velocidade do modelo, os fatores de átomo pesado, O₂ e 77 K, o espectro esquemático,
+  a janela central do detector a 90°, kQ = 10¹⁰ L mol⁻¹ s⁻¹, o ruído de escuro e a curva da quimiluminescência. O triptofano (Φ 0,20; τ₀ 2,6 ns) é de Atkins p. 849.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import JablonskiEEspectroEspelhado from '../../components/instrumental-luminescencia/JablonskiEEspectroEspelhado.svelte';
+import SingletoTripletoETempos from '../../components/instrumental-luminescencia/SingletoTripletoETempos.svelte';
+import AtomoPesadoESupressao from '../../components/instrumental-luminescencia/AtomoPesadoESupressao.svelte';
+import SensibilidadeFundoEscuro from '../../components/instrumental-luminescencia/SensibilidadeFundoEscuro.svelte';
+import Geometria90GrausEFiltroInterno from '../../components/instrumental-luminescencia/Geometria90GrausEFiltroInterno.svelte';
+import QuimiluminescenciaSemLampada from '../../components/instrumental-luminescencia/QuimiluminescenciaSemLampada.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="jablonski-stokes-e-rendimento-quantico" titulo="A molécula absorve, perde energia aos poucos e emite em comprimento de onda maior" ancora>
+  <JablonskiEEspectroEspelhado
+    client:visible
+    descricao="Duas figuras lado a lado. À esquerda, o diagrama de Jablonski: níveis S0, S1 e S2 com spins emparelhados e o tripleto T1 com spins paralelos, setas de absorção subindo de S0, e seis caminhos de desativação numerados, com espessura proporcional à fração de moléculas que os seguem: 1 fluorescência (seta reta), 2 conversão interna e 3 conversão externa (setas onduladas), 4 cruzamento intersistemas até T1, 5 fosforescência (reta) e 6 relaxação sem luz do tripleto. À direita, os espectros de excitação (linha cheia), fluorescência (tracejada) e fosforescência (pontilhada) em função do comprimento de onda; a fluorescência é a imagem especular da excitação, deslocada para o vermelho, e o deslocamento de Stokes é marcado por uma seta. Dois botões escolhem a molécula, bifenila flexível ou fluoreno rígido; três chaves ligam átomo pesado, oxigênio dissolvido e resfriamento a 77 kelvin. O texto dá o rendimento quântico de fluorescência e de fosforescência e os tempos de vida."
+  />
+  <Legenda>
+    Escolha a molécula e ligue as chaves. A ponte rígida do fluoreno devolve quase toda a luz; <Termo id="cruzamento-intersistemas">átomo pesado</Termo> e O₂ roubam a fluorescência; a 77 K a fosforescência acende. A emissão é espelho da excitação, em λ maior.
+  </Legenda>
+  <EntendaMelhor titulo="Jablonski, deslocamento de Stokes e rendimento quântico">
+    **O diagrama.** Ao absorver um fóton, a molécula vai do estado fundamental S₀ para um singleto excitado (S₁ ou S₂), com os spins ainda emparelhados; o tripleto T₁ tem spins paralelos e energia menor que o singleto correspondente. A transição direta S₀ → T₁ é proibida pela multiplicidade e não acontece de modo significativo *(Inst5, Cap. 15, p. 323)*. É o <Termo id="diagrama-de-jablonski">diagrama de Jablonski</Termo> (Fig. 15-1).
+
+    **Por que o Stokes.** Em solução o excesso de energia vibracional se perde por colisões com o solvente; por isso a fluorescência sai do nível vibracional mais baixo de S₁ e fica em λ maior que a absorção: é o <Termo id="deslocamento-de-stokes">deslocamento de Stokes</Termo> *(p. 324)*. Como as diferenças de energia vibracional do estado fundamental e do excitado são quase iguais, os espectros de excitação e de emissão são aproximadamente imagens especulares *(p. 330)*. O quinino ilustra a regra: absorve em 250 e em 350 nm, mas emite sempre em 450 nm *(p. 325, Fig. 15-2, p. 326)*.
+
+    **O rendimento.** O <Termo id="rendimento-quantico-luminescencia">rendimento quântico</Termo> é a razão entre moléculas que emitem e moléculas excitadas: Φ = kf/(kf + ki + kec + kci + kpd + kd), em que ki é o cruzamento intersistemas, kec a conversão externa, kci a interna, kpd a pré-dissociação e kd a dissociação *(Eq. 15-1, p. 326)*. Tudo o que aumenta kf ou diminui os outros termos aumenta a fluorescência. No painel, kpd e kd são zero.
+
+    **Rigidez, átomo pesado, O₂ e temperatura.** Fluoreno e difenil têm Φ perto de 1,0 e 0,2: a ponte –CH₂– trava os anéis, e a moleza do difenil aumenta a conversão interna *(p. 328)*. Átomos pesados (Br, I) e solutos paramagnéticos, como o O₂, favorecem o cruzamento intersistemas *(p. 326 e 328–329)*; menos colisões (baixa temperatura, alta viscosidade) aumentam a fluorescência *(p. 325 e 328)*.
+
+    **No painel.** As constantes de velocidade, os fatores das chaves e o desenho dos espectros são exemplo nosso, calibrados para reproduzir Φ ≈ 0,2 e ≈ 1,0; a ordem de grandeza de kf (7,7 × 10⁷ s⁻¹) vem do triptofano em água *(Atkins, p. 849)*. Os Φ da quinina e da fluoresceína não estão nos livros do acervo: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="singleto-tripleto-e-escalas-de-tempo" titulo="Por que a fosforescência dura de milissegundos a segundos">
+  <SingletoTripletoETempos
+    client:visible
+    descricao="Duas figuras. À esquerda, três caixas, cada uma com dois orbitais, um baixo e um alto, e as setas de spin dos dois elétrons: S0 com ambos no orbital baixo e spins opostos, S1 com um elétron em cada orbital e spins opostos, T1 com um elétron em cada orbital e spins paralelos. O processo escolhido tem a caixa de partida e a de chegada realçadas. À direita, uma escala de tempo em potências de dez, de 10 elevado a menos 15 segundos a 1 segundo, com uma barra para cada um dos seis processos; a absorção é a mais rápida e a fosforescência, de 10 elevado a menos 4 a 10 segundos, a mais lenta. O cruzamento intersistemas aparece sem barra, com a indicação de falta de fonte. Um passo percorre os seis processos e o texto diz se muda o spin, se emite luz e o tempo."
+  />
+  <Legenda>
+    Percorra os processos. Os que mantêm os spins emparelhados são rápidos; os que invertem um spin (cruzamento intersistemas e <Termo id="cruzamento-intersistemas">fosforescência</Termo>) são proibidos e lentos: nanossegundos contra até segundos.
+  </Legenda>
+  <EntendaMelhor titulo="Singleto, tripleto e os tempos dos processos">
+    **Os dois estados.** No singleto excitado o spin do elétron promovido continua emparelhado com o do elétron que ficou; no tripleto os dois spins ficam paralelos. Uma molécula no tripleto é paramagnética, e uma transição singleto ↔ tripleto é muito menos provável que uma singleto ↔ singleto *(Inst5, p. 323)*. Por isso o tempo de vida médio do tripleto vai de 10⁻⁴ a vários segundos, enquanto o do singleto fica em nanossegundos *(p. 323 e 326)*.
+
+    **Quanto dura cada coisa.** A absorção leva 10⁻¹⁵ s *(Fund8, Fig. 27.1, p. 838)*; a relaxação vibracional, 10⁻¹¹ a 10⁻¹⁰ s, e a conversão interna entre estados eletrônicos, cerca de 10⁻¹² s *(p. 838)*. O Inst5 dá 10⁻¹⁵ s ou menos para a relaxação *(p. 324)*: é uma divergência entre os livros e adotamos o Fund8. A fluorescência de uma transição π → π* tem tempo de vida intrínseco de 10⁻⁹ a 10⁻⁷ s *(Inst5, p. 326)*; a fosforescência, de 10⁻⁴ a 10 s ou mais *(p. 326)*.
+
+    **O cruzamento intersistemas.** É o processo em que o spin de um elétron excitado se inverte e a multiplicidade muda; é mais provável quando os níveis vibracionais dos dois estados se interpenetram *(p. 326)*. O livro não dá um tempo para ele: *[PENDENTE_FONTE]*, e o painel não desenha barra.
+
+    **Por que só a frio.** A conversão externa e a interna competem tão bem com a fosforescência que ela costuma ser vista só a baixa temperatura, em meio muito viscoso ou com moléculas adsorvidas num sólido *(p. 326)*. Veja a chave de 77 K na cena 1.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="atomo-pesado-e-supressao" titulo="O que apaga a fluorescência: átomo pesado e colisões">
+  <AtomoPesadoESupressao
+    client:visible
+    descricao="Um painel com duas abas, escolhidas por dois botões. Na aba do átomo pesado, cinco barras horizontais mostram a intensidade relativa de fluorescência de cinco benzenos: benzeno 10, fluorobenzeno 10, clorobenzeno 7, bromobenzeno 5 e iodobenzeno 0; um passo escolhe o composto e o texto comenta. Na aba da supressão por colisão, um gráfico de F0 sobre F contra a concentração do supressor, de 0 a 100 milimol por litro, mostra seis pontos com um por cento de ruído sobre uma reta de Stern–Volmer que parte de 1, e um passo escolhe a concentração; o texto dá F0 sobre F lido e a inclinação da reta ajustada."
+  />
+  <Legenda>
+    Aba 1: do flúor ao iodo a fluorescência cai a zero. Aba 2: cada colisão com o supressor desativa uma molécula excitada, e F₀/F cresce em reta com [Q]. A inclinação é a constante da <Termo id="supressao-de-fluorescencia-quenching">supressão</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Efeito do átomo pesado e a reta de Stern–Volmer">
+    **Átomo pesado.** Na Tab. 15-1 a fluorescência do benzeno substituído cai quando o halogênio é mais pesado, em parte pelo efeito do átomo pesado, que aumenta o cruzamento intersistemas para o tripleto; no iodobenzeno e nos nitroderivados a pré-dissociação também pesa *(Inst5, p. 328)*. Solventes com átomos pesados (CBr₄, iodeto de etila) apagam a fluorescência do soluto do mesmo jeito, e por isso se usam quando se quer mais fosforescência *(p. 328)*. Os valores da tabela foram lidos do OCR do livro.
+
+    **Oxigênio.** O O₂ dissolvido reduz a fluorescência, às vezes por oxidar fotoquimicamente o fluoróforo e, mais comumente, por ser paramagnético e promover o cruzamento intersistemas *(p. 328–329)*; outras espécies paramagnéticas fazem o mesmo.
+
+    **Stern–Volmer.** A <Termo id="supressao-de-fluorescencia-quenching">supressão por colisão</Termo> abre mais um caminho de desativação, kQ[Q]. Com ele, Φ₀/Φ = F₀/F = τ₀/τ = 1 + τ₀·kQ·[Q] *(Atkins, Eq. 23.35, p. 849; Fig. 23.14, p. 850)*; o gráfico de F₀/F contra [Q] é uma reta de inclinação Ksv = τ₀·kQ, que também vale para a fosforescência *(p. 850)*. É a mesma Eq. 15-1 com mais um termo no denominador: o painel confere isso nos testes.
+
+    **No painel.** τ₀ = 2,6 ns é o do triptofano em água *(Atkins, p. 849)*. O kQ (10¹⁰ L mol⁻¹ s⁻¹), as concentrações e o ruído de 1 % são exemplo nosso, e a reta vem do ajuste por mínimos quadrados do módulo de calibração.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="sensibilidade-fluorescencia-vs-absorcao" titulo="Por que a fluorescência enxerga bem menos: sinal pequeno sobre fundo escuro">
+  <SensibilidadeFundoEscuro
+    client:visible
+    descricao="Duas barras horizontais em escala logarítmica mostram a incerteza relativa na concentração, em porcentagem: a da absorção e a da fluorescência. Dois passos escolhem a potência da fonte, de 1 a 1000 vezes, e a absorbância da amostra, de 0,002 a 0,05. Na absorção a barra não muda com a fonte; na fluorescência ela encurta quando a fonte fica mais forte. O texto dá a absorbância lida, o sinal de fluorescência e as duas incertezas."
+  />
+  <Legenda>
+    Absorbância é uma razão, P/P₀: reforçar a lâmpada não ajuda. Na fluorescência o sinal é proporcional a P₀ e é lido sobre um fundo quase escuro: reforçar a fonte melhora a medida.
+  </Legenda>
+  <EntendaMelhor titulo="F proporcional a P₀, fundo escuro e o ângulo reto">
+    **Duas medidas diferentes.** Na absorção se mede a pequena diferença entre dois sinais grandes, P₀ e P, e c = k·log(P₀/P) *(Fund8, Eq. 27.7, p. 842–843)*; a absorbância é praticamente independente da intensidade da fonte. Na fluorescência o sinal é a própria emissão, proporcional a P₀ *(Inst5, Eq. 15-6, p. 329; p. 331)*, e por isso se usam fontes mais intensas que as da absorção. O livro conclui que os métodos de fluorescência são de uma a três ordens de grandeza (10 a 1000 vezes) mais sensíveis *(Fund8, p. 842–843)*.
+
+    **O ângulo reto.** A fluorescência sai em todas as direções, mas observa-se a 90° do feixe de excitação, porque em outros ângulos o espalhamento pela solução e pelas paredes causa erros grandes *(Inst5, p. 330)*. Os espectrofluorímetros usam dois monocromadores, um para a excitação e outro para a emissão *(p. 330–331 e 333)*.
+
+    **No painel.** Para A pequeno, a incerteza na absorção vem da Eq. 13-13 do módulo de sinais, com σT = 0,0030 *(Inst5, p. 282–283)*. Na fluorescência supusemos um ruído de escuro fixo de 1 × 10⁻⁴ de P₀ e Φ = 0,5: é exemplo nosso. Com uma fonte muito forte o ruído do próprio sinal e a luz espalhada passam a limitar, e a melhora deixa de ser proporcional.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="filtro-interno-e-geometria-a-90-graus" titulo="Em concentração alta a curva de calibração entorta, passa por um máximo e cai">
+  <Geometria90GrausEFiltroInterno
+    client:visible
+    descricao="Duas figuras. À esquerda, a cubeta vista de cima: o feixe de excitação entra pela esquerda e fica mais fino ao atravessar a solução, tanto mais quanto maior a absorbância; o detector está embaixo, a 90 graus, e vê só uma janela central tracejada. À direita, um gráfico da fluorescência contra a absorbância de 0 a 3, com três curvas de traços diferentes: a reta da Eq. 15-6, que sobe sem parar, a Eq. 15-4, que satura em 1, e a leitura do detector a 90 graus, que passa por um máximo perto de 0,8 e depois cai. Um passo escolhe a absorbância e move um marcador. O texto dá o erro da reta, a fração do feixe que chega ao fundo da cubeta e, quando existe, a absorbância de outra amostra que daria a mesma leitura."
+  />
+  <Legenda>
+    Aumente a absorbância: a reta deixa de valer cedo, a curva exata satura, e a leitura a 90° passa por um máximo e cai. Por isso duas amostras bem diferentes podem dar a mesma leitura; <Termo id="efeito-de-filtro-interno">dilua</Termo> para descobrir.
+  </Legenda>
+  <EntendaMelhor titulo="Da série de Maclaurin ao efeito de filtro interno">
+    **A equação.** A potência de fluorescência é proporcional à potência absorvida: F = K′(P₀ − P) = K′·P₀·(1 − 10^(−εbc)) *(Inst5, Eq. 15-2 a 15-4, p. 329)*. Expandindo o exponencial, o primeiro termo é 2,303·εbc e F ≈ 2,303·K′·P₀·ε·b·c, linear em c *(Eq. 15-6 e 15-7)*. Acima de certa absorbância os termos seguintes pesam e F fica abaixo da reta *(p. 329)*.
+
+    **Divergência com o livro.** O texto diz que a reta erra no máximo 0,13 % se A < 0,05 *(p. 329)*. Calculando 2,303·A/(1 − 10^(−A)) − 1 sai cerca de 5,9 % em A = 0,05, e só em A ≈ 0,0011 o erro é de 0,13 %. Usamos a nossa conta e avisamos; o painel mostra o erro real. Também vale o aviso do Fund8: acima de A = 0,05 (T < 0,9) a relação perde a linearidade *(p. 841)*.
+
+    **Filtro interno.** Em concentração alta a absorção primária enfraquece o feixe antes de ele chegar à região observada, e a absorção secundária reabsorve a emissão; juntas formam o <Termo id="efeito-de-filtro-interno">efeito de filtro interno</Termo>, e F chega a um máximo e pode cair *(Fund8, Seção 27B, p. 841–842, Fig. 27.7, p. 842; Inst5, auto-supressão e auto-absorção, p. 329–330)*. A auto-supressão, por colisões entre moléculas excitadas, soma-se ao efeito *(p. 329)*.
+
+    **No painel.** A curva a 90° é cálculo nosso: o detector vê só a janela central, a excitação já atravessou metade da cubeta, e a emissão sai por outra metade, com ε_em = 0,1·ε_exc. O máximo cai em A = 2/(2,303·(1 + 0,1)) ≈ 0,79. A forma da curva real depende do aparelho; o livro mostra só a do triptofano *(Fund8, Fig. 27.7, p. 842)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="quimiluminescencia-sem-lampada" titulo="Quimiluminescência: a reação faz a luz, sem lâmpada e sem monocromador">
+  <QuimiluminescenciaSemLampada
+    client:visible
+    descricao="Gráfico da intensidade de emissão contra o tempo após misturar os reagentes, de 0 a 30 segundos: a curva sobe depressa até um máximo, marcado, e depois decai de forma aproximadamente exponencial; a área sob a curva está sombreada e é o sinal integrado. Dois botões escolhem o sistema, óxido nítrico com ozônio ou luminol com oxidante; dois passos escolhem a concentração relativa do analito, de 1 a 8 vezes, e o rendimento quântico de quimiluminescência, 0,01, 0,05 ou 0,2. O texto dá a reação, o comprimento de onda, o instante do máximo e o total de fótons."
+  />
+  <Legenda>
+    Duplique a concentração: a curva toda dobra, e a área também. O sinal é proporcional a Φ_QL·C, sem lâmpada: o detector só vê a reação. Φ_QL de 0,01 a 0,2.
+  </Legenda>
+  <EntendaMelhor titulo="NO + O₃, luminol e o sinal integrado">
+    **O fenômeno.** Uma reação química entrega uma espécie excitada, que emite ao voltar ao estado fundamental ou passa a energia a outra espécie que emite *(Inst5, Seção 15D-1, p. 337–338)*. A intensidade é I_QL = Φ_QL·dC/dt, com Φ_QL de 0,01 a 0,2 nos sistemas úteis *(p. 338)*. Não há fonte nem seletor de comprimento de onda: basta um recipiente de reação e uma fotomultiplicadora *(p. 338)*. O sinal sobe até um máximo quando a mistura se completa e decai de modo mais ou menos exponencial; para análise integra-se por um tempo fixo e compara-se com padrões *(Fig. 15-11, p. 338)*.
+
+    **Sensibilidade.** Níveis baixos de luz são fáceis de medir na ausência de ruído e nada atenua a radiação; os limites de detecção costumam depender da pureza dos reagentes, na faixa de partes por bilhão a por milhão *(p. 338)*.
+
+    **Dois exemplos.** NO + O₃ → NO₂* + O₂, e NO₂* → NO₂ + hν (600 a 2800 nm); resposta linear de 1 ppb a 10 000 ppm de NO, método dominante para o NO atmosférico *(p. 338)*. O luminol, com oxidante forte em meio básico e muitas vezes um catalisador, emite em azul, centrado em 425 nm, a luz do ânion 3-aminoftalato; com H₂O₂, o catalisador Co²⁺ é medido até 0,01 nmol/L *(p. 338–339)*.
+
+    **No painel.** O modelo da curva é nosso: uma espécie intermediária que se forma (mistura, 0,5 s) e se consome (0,3 s⁻¹); a integral dá exatamente Φ_QL·C, e os testes conferem isso e a linearidade.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Analítica:** a reta de Stern–Volmer é uma regressão linear do módulo de calibração; o filtro interno lembra o desvio da lei de Beer.
+- **Ponte com a Inorgânica:** a multiplicidade de spin 2S+1 do singleto e do tripleto é a mesma dos termos espectroscópicos de íons e complexos.
+- **Anterior:** espectrofotometria UV-Vis (módulo 5), de onde vêm a lei de Beer e a absorbância.
+- **Ponte com a Físico-química:** a cinética do estado estacionário que leva à equação de Stern–Volmer.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="luminescencia-molecular-01" numero={1} />
+<Questao id="luminescencia-molecular-02" numero={2} />
+<Questao id="luminescencia-molecular-03" numero={3} />
+<Questao id="luminescencia-molecular-04" numero={4} />
+<Questao id="luminescencia-molecular-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 15 (p. 322–341).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 27 (p. 837–850).
+- P. Atkins e J. de Paula, *Physical Chemistry*, 8ª ed. (Oxford, 2006), Seção 23.7, p. 849–851.

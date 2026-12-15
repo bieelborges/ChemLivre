@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Num fluorímetro, uma solução de um corante a 5 µmol/L e outra a 150 µmol/L deram a mesma leitura, 62 unidades. Ao diluir 10 vezes a mais concentrada, a leitura subiu para 190; ao diluir 10 vezes a mais diluída, caiu para 6. Qual é o diagnóstico?",
+  "alternativas": [
+    {
+      "texto": "A solução concentrada está além do máximo da curva: o efeito de filtro interno (autoabsorção) reduz a leitura. A diluição revela isso.",
+      "correta": true,
+      "porque": "Depois do máximo, F cai quando c sobe (Inst5, p. 330; Fund8, p. 841–842), de modo que duas concentrações dão a mesma leitura."
+    },
+    {
+      "texto": "As duas soluções têm a mesma concentração e o aparelho está medindo com ruído.",
+      "correta": false,
+      "porque": "A diluição mudou as leituras em sentidos opostos, o que não é ruído."
+    },
+    {
+      "texto": "A reta de calibração vale em toda a faixa, e a leitura igual indica concentrações iguais.",
+      "correta": false,
+      "porque": "A reta só vale para absorbância baixa; acima dela F fica abaixo da reta."
+    },
+    {
+      "texto": "O corante concentrado fluoresce mais, e o diluído, menos, e os dois efeitos se cancelam por acaso.",
+      "correta": false,
+      "porque": "Não é acaso: é a forma da curva F(c), que sobe, passa por um máximo e desce."
+    }
+  ],
+  "dicas": [
+    "Diluir a concentrada fez a leitura subir: o que isso diz sobre o lado da curva?",
+    "Pense em absorção primária e secundária.",
+    "Compare com a Fig. 27.7."
+  ],
+  "resolucao": "A leitura sobe ao diluir a amostra concentrada, logo ela está no ramo descendente da curva, depois do máximo, por absorção primária e secundária (filtro interno). A diluída está no ramo ascendente. Diluir é o teste.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 27B, p. 841–842, Fig. 27.7, p. 842; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 15, p. 329–330",
+    "dados": "as concentrações e as leituras são nossas (dados novos); as alternativas erradas também."
+  },
+  "modulo": "luminescencia-molecular",
+  "revisao": "ia"
+}

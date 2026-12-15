@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada transição do diagrama de Jablonski à descrição correta de spin, emissão e escala de tempo.",
+  "itens": [
+    {
+      "id": "rv",
+      "texto": "Relaxação vibracional"
+    },
+    {
+      "id": "fl",
+      "texto": "Fluorescência"
+    },
+    {
+      "id": "isc",
+      "texto": "Cruzamento intersistemas"
+    },
+    {
+      "id": "fo",
+      "texto": "Fosforescência"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a",
+      "texto": "Spin mantido, sem luz, muito rápida (10⁻¹¹ a 10⁻¹⁰ s)"
+    },
+    {
+      "id": "b",
+      "texto": "Spin mantido, emite luz, nanossegundos"
+    },
+    {
+      "id": "c",
+      "texto": "Spin invertido, sem luz"
+    },
+    {
+      "id": "d",
+      "texto": "Spin invertido, emite luz, de 10⁻⁴ a 10 s"
+    }
+  ],
+  "resposta": {
+    "rv": "a",
+    "fl": "b",
+    "isc": "c",
+    "fo": "d"
+  },
+  "dicas": [
+    "Só duas transições emitem luz.",
+    "Mudar a multiplicidade é proibido e lento.",
+    "O cruzamento intersistemas leva S₁ a T₁ sem emitir."
+  ],
+  "resolucao": "A relaxação vibracional (Fund8, Fig. 27.1, p. 838) e a fluorescência S₁ → S₀ mantêm o spin; a fluorescência emite. O cruzamento intersistemas inverte o spin sem emitir, e a fosforescência T₁ → S₀ emite, de 10⁻⁴ a 10 s (Inst5, p. 326).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 15, p. 323–326; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Fig. 27.1, p. 838",
+    "dados": "o agrupamento em quatro categorias é nosso; o tempo do cruzamento intersistemas não está tabelado nos livros e não é pedido."
+  },
+  "modulo": "luminescencia-molecular",
+  "revisao": "ia"
+}
