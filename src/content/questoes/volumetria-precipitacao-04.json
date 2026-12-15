@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Duas alíquotas de uma água com cloreto são tituladas pelo método de Mohr sem o tampão de NaHCO₃: a A está em pH 3 e a B em pH 12. O que dá errado em cada uma?",
+  "alternativas": [
+    {
+      "texto": "Em A, o cromato vira HCrO₄⁻ e quase não há CrO₄²⁻ livre: o Ag₂CrO₄ só aparece com grande excesso de Ag⁺ (erro positivo grande). B está fora da janela de pH 7–10, e a prata pode precipitar como óxido (Ag₂O, marrom-preto), competindo com a titulação.",
+      "correta": true,
+      "porque": "O cromato é a base conjugada de um ácido fraco (pKa₂ = 6,49, CRC), por isso em meio ácido a concentração livre é baixa (p. 363); em pH 3 sobram apenas cerca de 0,03 % como CrO₄²⁻. O livro fixa pH 7–10; que o limite superior se deva ao Ag₂O é a explicação tradicional, sem limiar numérico conferido aqui."
+    },
+    {
+      "texto": "Em A, o Ag₂O precipita antes do AgCl; em B, o cromato vira ácido crômico molecular e bloqueia a viragem.",
+      "correta": false,
+      "porque": "Trocou os extremos: o cromato é protonado em meio ácido (A), e o óxido de prata só é de esperar em meio básico (B)."
+    },
+    {
+      "texto": "Em A, o Ag₂CrO₄ precipita antes do AgCl e o resultado sai baixo; em B, o Cl⁻ escapa como HCl.",
+      "correta": false,
+      "porque": "Em pH 3 há menos CrO₄²⁻ livre, então o Ag₂CrO₄ demora MAIS a precipitar (erro positivo). O HCl não escapa de solução básica."
+    },
+    {
+      "texto": "Nenhuma, porque o cromato é um sal e não responde ao pH.",
+      "correta": false,
+      "porque": "O cromato é base conjugada de ácido fraco; por isso o livro exige pH 7–10 (p. 363)."
+    }
+  ],
+  "dicas": [
+    "O que acontece com o CrO₄²⁻ quando se adiciona ácido? Lembre que ele é base conjugada de um ácido fraco.",
+    "Menos CrO₄²⁻ livre exige mais Ag⁺ para o Kps do Ag₂CrO₄ ser atingido: o ponto final atrasa.",
+    "Em meio fortemente básico, que sólido de prata pode se formar além do haleto?"
+  ],
+  "resolucao": "No Mohr, o ponto final depende de [CrO₄²⁻] livre. Em pH 3, com pKa₂ = 6,49, só cerca de 0,03 % do cromato está como CrO₄²⁻: com 2,5 × 10⁻³ M no frasco, o Ag₂CrO₄ só aparece com cerca de 0,9 mL de excesso de AgNO₃ 0,1000 M, um erro de uns 4 % (cálculo nosso). Em pH 12 a amostra está acima da janela do livro (pH 7–10, p. 363) e o óxido de prata, sólido marrom-preto pouco solúvel (CRC), pode competir com a titulação.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, p. 363",
+    "dados": "pKa₂ do H₂CrO₄ = 6,49: CRC Handbook, 84ª ed., PDF p. 1240 (página impressa não conferida); cálculo do excesso: src/lib/analitica-volumetria-precipitacao.ts; limiar de pH do Ag₂O: [PENDENTE_FONTE]"
+  },
+  "modulo": "volumetria-precipitacao",
+  "revisao": "ia"
+}

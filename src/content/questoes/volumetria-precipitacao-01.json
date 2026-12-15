@@ -1,0 +1,58 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Cada procedimento argentométrico tem uma condição de meio e um mecanismo próprio de ponto final. Associe cada procedimento ao par condição–mecanismo correto.",
+  "itens": [
+    {
+      "id": "mohr",
+      "texto": "Mohr: Cl⁻ titulado direto com AgNO₃ e cromato como indicador"
+    },
+    {
+      "id": "fajans",
+      "texto": "Fajans: Cl⁻ titulado direto com AgNO₃ e fluoresceína"
+    },
+    {
+      "id": "volhard-br",
+      "texto": "Volhard para Br⁻: excesso de AgNO₃ e retrotitulação com KSCN e Fe³⁺"
+    },
+    {
+      "id": "volhard-cl",
+      "texto": "Volhard para Cl⁻: o mesmo procedimento, aplicado ao cloreto"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "alvo-mohr",
+      "texto": "pH 7–10; um segundo precipitado, Ag₂CrO₄ vermelho-tijolo, só aparece com leve excesso de Ag⁺; corrige-se por branco"
+    },
+    {
+      "id": "alvo-fajans",
+      "texto": "Precipitado coloidal; a carga primária do AgCl inverte de negativa para positiva e o corante é adsorvido"
+    },
+    {
+      "id": "alvo-volhard-br",
+      "texto": "Meio ácido; FeSCN²⁺ vermelho solúvel no primeiro excesso de SCN⁻; não precisa filtrar o AgBr"
+    },
+    {
+      "id": "alvo-volhard-cl",
+      "texto": "Meio ácido; FeSCN²⁺ vermelho solúvel; o AgCl precisa ser filtrado antes da retrotitulação"
+    }
+  ],
+  "resposta": {
+    "mohr": "alvo-mohr",
+    "fajans": "alvo-fajans",
+    "volhard-br": "alvo-volhard-br",
+    "volhard-cl": "alvo-volhard-cl"
+  },
+  "dicas": [
+    "Só um dos métodos usa um segundo precipitado colorido; outro usa um complexo solúvel; outro, a superfície do sólido.",
+    "O método que funciona em meio ácido é o que usa Fe³⁺ e SCN⁻.",
+    "Entre os dois casos do Volhard, compare a solubilidade do sal de prata do analito com a do AgSCN."
+  ],
+  "resolucao": "No Mohr, o cromato fica dissolvido até sobrar Ag⁺ o bastante para o Ag₂CrO₄ precipitar; o ponto final sai com leve excesso, corrigido por branco, em pH 7–10 (p. 363). No Fajans, o excesso de Ag⁺ inverte a carga primária do coloide de AgCl, e o fluoresceinato é atraído para a camada de contra-íons: adsorção, não precipitação (p. 364). No Volhard, o primeiro excesso de SCN⁻ forma FeSCN²⁺ vermelho em meio ácido (p. 364–365). Só o AgCl é mais solúvel que o AgSCN e precisa ser filtrado; AgBr e AgI não (p. 366).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, p. 363–366"
+  },
+  "modulo": "volumetria-precipitacao",
+  "revisao": "ia"
+}

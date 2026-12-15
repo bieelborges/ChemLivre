@@ -1,0 +1,175 @@
+---
+numero: 6
+titulo: "Volumetria de precipitação: argentometria"
+area: solidos
+resumo: "Curva de pAg e derivadas, efeito de Kps e da concentração, misturas de haletos, e a viragem dos métodos de Mohr, Fajans e Volhard, com a escolha do método e a destinação dos resíduos de prata."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 6 da trilha Analítica, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Texto-base: entrega externa (docs/entregas-externas/analitica-volumetria-precipitacao/), conferida afirmação por afirmação contra o livro.
+  Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 13 e Apêndices 2 e 3
+  (cópia local em ESPANHOL, com OCR; as páginas citadas são as dos cabeçalhos dessa cópia: Ex. 13.10 = p. 357–358, Tab. 13.2 = p. 358,
+  Fig. 13.4 = p. 359, Fig. 13.5 = p. 360, Seção 13F.2 = p. 360–362, Fig. 13.6 = p. 361, Mohr = p. 363, Fajans = p. 363–364, Volhard = p. 364–366,
+  Recuadro 13.3 = p. 365, Seção 13F.4 e Tab. 13.3 = p. 366; Seção 21G.1 e Fig. 21.21 = p. 633–634; Kps do Apêndice 2 = p. A-7 e A-8);
+  [CRC84] Lide (ed.), CRC Handbook of Chemistry and Physics, 84ª ed., só em comparação e para o pKa2 do H2CrO4: a página IMPRESSA não foi conferida,
+  por isso citamos a página do PDF. Números: src/data/analitica-volumetria-precipitacao.json. Modelo: src/lib/analitica-volumetria-precipitacao.ts.
+  DIVERGÊNCIAS: (1) o contrato citava o Recuadro 13.3 (p. 365) para o Mohr; ele é do VOLHARD, e a conta do Mohr (6,6 × 10⁻³ M) está na p. 363;
+  (2) as páginas do contrato (Mohr p. 365, Tab. 13.2 p. 358 etc.) foram refeitas pelos cabeçalhos; (3) o contrato e a entrega externa citavam a Seção 21C
+  para as derivadas; na cópia são a Seção 21G.1 e a Fig. 21.21 (p. 633–634); (4) o livro NÃO dá faixas de pH da fluoresceína, da diclorofluoresceína
+  nem da eosina, nem explica o teto de pH 10 do Mohr (Ag2O é a explicação tradicional, sem limiar conferido), nem a concentração prática de cromato:
+  ficam [PENDENTE_FONTE] ou exemplo nosso; (5) as cores AgBr "amarelo" e AgI "amarelo" vêm do CRC (o contrato dizia "amarelo-pálido"); (6) no painel
+  âncora a viragem é mostrada só no frasco; o mecanismo de cada método (cromato, dupla camada, FeSCN²⁺) tem cena própria, para não repetir recurso;
+  (7) o procedimento de recuperação da prata não existe nos textos locais: [PENDENTE_FONTE]. Sem TeX no MDX: fórmulas em Unicode.
+*/}
+
+import TituladorArgentometrico from '../../components/analitica-volumetria-precipitacao/TituladorArgentometrico.svelte';
+import MisturaHaletos from '../../components/analitica-volumetria-precipitacao/MisturaHaletos.svelte';
+import JanelaPhArgentometria from '../../components/analitica-volumetria-precipitacao/JanelaPhArgentometria.svelte';
+import DuplaCamadaFajans from '../../components/analitica-volumetria-precipitacao/DuplaCamadaFajans.svelte';
+import VolhardFiltracao from '../../components/analitica-volumetria-precipitacao/VolhardFiltracao.svelte';
+import MatrizMetodosPrata from '../../components/analitica-volumetria-precipitacao/MatrizMetodosPrata.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="curva-argentometrica" titulo="Como a concentração e o Kps moldam o salto da curva pAg?" ancora>
+  <TituladorArgentometrico
+    client:visible
+    descricao="Titulador de 50,00 mL de cloreto, brometo, iodeto ou da mistura iodeto mais cloreto com nitrato de prata. Botões escolhem o analito, o método de ponto final (Mohr, Fajans ou Volhard) e a vista do gráfico: pAg, primeira derivada ou segunda derivada contra o volume de titulante. Dois controles em passos mudam a concentração e o volume; atalhos levam ao ponto de equivalência e ao ponto final. Um frasco mostra o líquido, o sólido e o sinal do indicador. Kps menor e reagentes mais concentrados dão salto maior; as derivadas marcam a equivalência."
+  />
+  <Legenda>
+    Na <Termo id="argentometria">argentometria</Termo>, reagentes mais concentrados e sais de Kps menor dão um salto maior de pAg na equivalência e reduzem o <Termo id="erro-de-titulacao">erro de titulação</Termo>. Dilua dez vezes ou troque Cl⁻ por I⁻ e compare o degrau.
+  </Legenda>
+  <EntendaMelhor titulo="Curva de pAg, efeito de Kps e da concentração, derivadas">
+    **O método.** O nitrato de prata é de longe o reagente precipitante mais usado: determina haletos, pseudo-haletos como SCN⁻, CN⁻ e CNO⁻, mercaptanos, ácidos graxos e vários ânions inorgânicos; as titulações com ele são chamadas, às vezes, argentométricas *(Fund8, Cap. 13, p. 357)*.
+
+    **As três regiões da curva.** Para Ag⁺ + Cl⁻ ⇌ AgCl(s), o livro calcula o pAg por regiões *(Ex. 13.10, p. 357–358)*. Antes da equivalência, o cloreto que sobrou fixa [Cl⁻] e [Ag⁺] = Kps ÷ [Cl⁻]: com 10,00 mL, [Cl⁻] = 0,02500 M e pAg = 8,14 *(p. 358)*. Na equivalência, [Ag⁺] = [Cl⁻] = √Kps = 1,349 × 10⁻⁵ M e pAg = 4,87, isto é, ½ pKps *(p. 358)*. Depois, o excesso de Ag⁺ manda: com 26,00 mL, [Ag⁺] = 1,316 × 10⁻³ M e pAg = 2,88 *(p. 358)*.
+
+    **O que o painel faz.** Em vez de uma conta por região, o modelo resolve o balanço de massa exato (a prata total menos o haleto total é igual a [Ag⁺] − [X⁻], com o produto [Ag⁺][X⁻] = Kps enquanto houver sólido). Ele reproduz a Tabela 13.2 *(p. 358)* com diferença menor que 0,01 em todos os pontos. Atividade desprezada, como no livro; Kps do Apêndice 2 *(p. A-7 e A-8)*.
+
+    **Concentração e Kps.** Com os reagentes dez vezes mais diluídos (0,00500 M e 0,0100 M), o pAg de equivalência continua 4,87, mas em 24,00 e 26,00 mL ele passa de 6,87 e 2,88 para 5,87 e 3,88: o salto é bem menor, embora ainda nítido *(Tab. 13.2, p. 358; Fig. 13.4, p. 359)*. Quanto menor o Kps, mais agudo o salto, e sais com Kps muito acima de cerca de 10⁻¹⁰ não dão pontos finais satisfatórios *(Fig. 13.5, p. 359–360)*. Para o AgI qualquer indicador entre pAg 4,0 e 12,0 serve; para o Cl⁻, só entre cerca de 4,0 e 6,0 *(p. 362)*.
+
+    **Equivalência, ponto final e derivadas.** O ponto de equivalência é o volume teórico; o ponto final é o que o indicador mostra; a diferença entre os dois volumes é o erro de titulação *(p. 342)*. Em curvas simétricas, como as de 1:1, a primeira derivada tem um extremo e a segunda derivada cruza o zero exatamente na inflexão, que localiza o ponto final com precisão *(Seção 21G.1 e Fig. 21.21, p. 633–634)*. O painel calcula as duas derivadas por diferenças finitas. A concentração de 0,0100 M e o volume de 50,00 mL do painel são exemplos nossos, na mesma razão 2:1 do livro.
+
+    **Volhard no painel.** Com o Volhard, a curva é a do Ag⁺ em excesso titulado com SCN⁻ *(p. 364–366)*; o painel usa o espelho da curva do haleto, com Kps do AgSCN.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mistura-de-haletos" titulo="Misturas de haletos: dois saltos em sequência">
+  <MisturaHaletos
+    client:visible
+    descricao="Duas curvas de pAg contra o volume de nitrato de prata: a da mistura de iodeto 0,0500 M e cloreto 0,0800 M, em traço cheio, e a da mistura de brometo 0,0500 M e cloreto 0,0800 M, tracejada, com 50,00 mL de amostra e titulante 0,1000 M. A mistura com iodeto mostra dois saltos nítidos; com brometo, o primeiro degrau é curto. Um controle em passos avança o volume e duas barras mostram a fração de cada haleto já precipitada."
+  />
+  <Legenda>
+    Quando os Kps diferem muito, como no AgI e no AgCl, o menos solúvel precipita quase todo antes do outro e a curva tem dois saltos. Com Br⁻ e Cl⁻ os Kps são próximos e o primeiro degrau fica curto.
+  </Legenda>
+  <EntendaMelhor titulo="Precipitação em sequência e o primeiro degrau">
+    **O exemplo do livro.** Titulam-se 50,00 mL de I⁻ 0,0500 M e Cl⁻ 0,0800 M com AgNO₃ 0,1000 M. No começo, a curva é idêntica à do iodeto sozinho, porque o AgCl, de Kps muito maior, só precipita bem mais tarde *(Fund8, Seção 13F.2, p. 360)*.
+
+    **Quanto iodeto sobra quando o AgCl aparece.** Com os dois sólidos presentes, [I⁻] ÷ [Cl⁻] = Kps(AgI) ÷ Kps(AgCl) = 8,3 × 10⁻¹⁷ ÷ 1,82 × 10⁻¹⁰ = 4,56 × 10⁻⁷ *(p. 360)*. Na prática o AgCl só se forma depois de 25,00 mL, quando [Cl⁻] ≈ 0,0533 M; então [I⁻] = 2,43 × 10⁻⁸ M, ou seja, 7,3 × 10⁻⁵ % do iodeto ainda em solução *(p. 360–361)*. Nesse instante o pAg cai a 8,47 *(p. 361)*; com 30,00 mL, pAg = 8,38 *(p. 362)*. O painel reproduz esses valores com diferença menor que 0,01.
+
+    **Br⁻ no lugar de I⁻.** Na curva B o primeiro ponto de equivalência fica menos nítido à medida que as solubilidades se aproximam; além dele, as duas curvas são idênticas *(Fig. 13.6, p. 361–362)*. Com os Kps do Skoog, o AgCl é cerca de 360 vezes mais solúvel que o AgBr, contra mais de 2 × 10⁶ vezes em relação ao AgI (contas nossas, p. A-7 e A-8). Experimentalmente, curvas assim podem ser obtidas medindo o potencial de um eletrodo de prata *(p. 362)*.
+
+    **Limite do modelo.** O desenho ignora a coprecipitação (adsorção e cristais mistos, Cap. 12, p. 324–326): quanto ela arredonda o primeiro degrau no sistema AgI/AgCl não está nos textos locais *[PENDENTE_FONTE]*. A mistura com Br⁻ é o dado do livro; os volumes e as concentrações são os do exemplo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metodo-de-mohr" titulo="Método de Mohr: o vermelho-tijolo do Ag₂CrO₄ e a janela de pH">
+  <JanelaPhArgentometria
+    client:visible
+    descricao="Barra de pH de 1 a 13 dividida em três zonas: abaixo de pH 7, onde o cromato vira hidrogenocromato; de pH 7 a 10, a janela do método de Mohr; acima de pH 10, onde a explicação tradicional é o óxido de prata marrom. Dois controles em passos escolhem o pH e a concentração de cromato. Duas barras mostram a fração de cromato livre e o erro positivo do ponto final, para 50,00 mL de cloreto 0,0500 M titulados com nitrato de prata 0,1000 M."
+  />
+  <Legenda>
+    No <Termo id="metodo-de-mohr">método de Mohr</Termo>, o cromato só precipita Ag₂CrO₄ vermelho-tijolo depois do cloreto. Com cromato abaixo do teórico o ponto final exige excesso de prata; em pH baixo o cromato vira ácido e o excesso cresce.
+  </Legenda>
+  <EntendaMelhor titulo="Precipitação em sequência, erro de titulação e janela de pH">
+    **O método.** O cromato de sódio serve de indicador para Cl⁻, Br⁻ e CN⁻: perto da equivalência a prata forma Ag₂CrO₄ vermelho-tijolo *(Fund8, Seção 13F.3, p. 363)*. Foi descrito por K. F. Mohr em 1865 *(margem da p. 363)*.
+
+    **Por que o erro é positivo.** No ponto de equivalência do cloreto, [Ag⁺] = √(1,82 × 10⁻¹⁰) = 1,35 × 10⁻⁵ M; para o Ag₂CrO₄ (Kps = 1,2 × 10⁻¹²) começar a precipitar aí, seria preciso [CrO₄²⁻] = 6,6 × 10⁻³ M *(p. 363)*. Essa concentração deixa a solução tão amarela que esconde o sólido vermelho; por isso se usam concentrações menores de cromato e, em consequência, um excesso de AgNO₃ antes de o indicador precipitar *(p. 363)*. É preciso ainda um excesso a mais para que haja sólido visível. O erro sistemático positivo importa abaixo de 0,1 M de reagente e se corrige com um branco (suspensão de CaCO₃ sem cloreto) ou padronizando o AgNO₃ com NaCl nas mesmas condições *(p. 363)*. No painel, o exemplo de 2,5 × 10⁻³ M de cromato é nosso (o livro só diz "menores"): o excesso para o Ag₂CrO₄ começar a precipitar é de cerca de 0,01 mL de AgNO₃ 0,1000 M, ou 0,04 %, sem contar o excesso necessário para ver o sólido, que o livro não quantifica.
+
+    **A janela de pH 7–10.** O cromato é a base conjugada de um ácido crômico fraco: em solução mais ácida, sua concentração é pequena demais para precipitar perto da equivalência; costuma-se obter o pH adequado saturando a amostra com NaHCO₃ *(p. 363)*. Com o pKa₂ = 6,49 do ácido crômico *(CRC, comparação; PDF p. 1240, página impressa [PENDENTE_FONTE])*, o painel mostra que em pH 7 ainda restam cerca de 76 % de CrO₄²⁻ livre e, em pH 3, só 0,03 %: o excesso de AgNO₃ sobe a cerca de 0,9 mL (3,7 %) com o cromato de exemplo. A dimerização a Cr₂O₇²⁻ foi ignorada.
+
+    **Acima de pH 10.** O livro não explica o teto. Que a prata precipite como Ag₂O nesse meio é a explicação tradicional; o CRC confirma só que o Ag₂O é um sólido marrom-preto pouco solúvel (PDF p. 779), sem o limiar de pH *[PENDENTE_FONTE]*. Por isso o painel marca "Ag₂O?" sem número.
+
+    **Segurança.** O Cr(VI) é cancerígeno, e por isso o método é pouco usado hoje *(margem da p. 363)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metodo-de-fajans" titulo="Método de Fajans: a carga do coloide inverte e o corante gruda">
+  <DuplaCamadaFajans
+    client:visible
+    descricao="Esquema fora de escala de uma partícula coloidal de cloreto de prata com o íon adsorvido na superfície, uma camada de contra-íons e três ânions fluoresceinato. Um controle em passos avança o volume de nitrato de prata, de 10,00 a 40,00 mL. Antes dos 25,00 mL a superfície é negativa por cloreto adsorvido e o corante fica livre na solução, verde-amarelada; depois, a superfície é positiva por prata adsorvida e o corante vai para a camada de contra-íons, tingindo o sólido de rosa-avermelhado. Um botão volta com cloreto e dessorve o corante."
+  />
+  <Legenda>
+    No <Termo id="indicador-de-adsorcao-fajans">método de Fajans</Termo>, o primeiro excesso de Ag⁺ inverte a carga do coloide de AgCl, e o ânion do corante é atraído para a superfície. Passe da equivalência e depois volte com Cl⁻.
+  </Legenda>
+  <EntendaMelhor titulo="Dupla camada, adsorção reversível e limites do método">
+    **O indicador.** Indicador de adsorção é um composto orgânico que tende a se adsorver na superfície do sólido; a adsorção (ou dessorção) ocorre perto da equivalência e muda a cor, com transferência da cor da solução para o sólido ou o contrário *(Fund8, Seção 13F.3, p. 363)*. Foi descrito por K. Fajans em 1926 *(margem da p. 363)*. A fluoresceína é um exemplo típico para o cloreto: dissocia-se em parte em fluoresceinato verde-amarelado, cujo sal de prata é vermelho intenso *(p. 363)*.
+
+    **O mecanismo.** No início da titulação, as partículas coloidais de AgCl têm carga negativa por adsorção do Cl⁻ em excesso (Seção 5B.2 do livro); os ânions do corante são repelidos e a solução fica amarelo-esverdeada *(p. 364)*. Depois da equivalência, as partículas adsorvem fortemente Ag⁺ e ficam positivas; o fluoresceinato é atraído para a camada de contra-íons que envolve cada partícula, e a cor vermelha do fluoresceinato de prata aparece na camada superficial *(p. 364)*.
+
+    **Adsorção, não precipitação.** O produto de solubilidade do fluoresceinato de prata nunca é excedido, e o processo é reversível: voltar com Cl⁻ (retrotitulação) dessorve o corante *(p. 364)*. É o que o botão do painel mostra.
+
+    **Alcance e limites.** As titulações com indicador de adsorção são rápidas, precisas e confiáveis, mas só servem às poucas reações em que o precipitado coloidal se forma depressa *(p. 364)*. Os intervalos de pH de fluoresceína, diclorofluoresceína e eosina não estão nos textos locais *[PENDENTE_FONTE]*. O desenho é um esquema fora de escala: o número de íons e as distâncias são ilustração, e a carga "neutra" no ponto de equivalência é só a leitura do modelo ([Ag⁺] = [Cl⁻]); o livro descreve apenas o antes e o depois.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metodo-de-volhard" titulo="Método de Volhard: por que filtrar o AgCl e não o AgBr">
+  <VolhardFiltracao
+    client:visible
+    descricao="Duas colunas. À esquerda, barras do produto de solubilidade em escala logarítmica para AgCl, AgSCN, AgBr e AgI, com uma linha no AgSCN: só o AgCl é mais solúvel que ele. À direita, a dosagem de 3,000 milimol de cloreto com 5,000 de prata em 100 mililitros: dois botões escolhem filtrar ou não o AgCl, um controle em passos escolhe a concentração de ferro(III), e barras mostram o tiocianato gasto e o cloreto achado, com o erro percentual."
+  />
+  <Legenda>
+    No <Termo id="metodo-de-volhard">método de Volhard</Termo>, o excesso de Ag⁺ é retrotitulado em meio ácido com SCN⁻ e Fe³⁺. O AgCl é mais solúvel que o AgSCN: sem filtrá-lo, o cloreto sai baixo. Teste os dois casos.
+  </Legenda>
+  <EntendaMelhor titulo="Retrotitulação, Recuadro 13.3 e o efeito do AgCl">
+    **O método.** Em 1874 Jacob Volhard descreveu a titulação do Ag⁺ com tiocianato padrão, formando AgSCN branco, com Fe³⁺ como indicador: o primeiro excesso de SCN⁻ dá o complexo vermelho FeSCN²⁺, de Kf = 1,05 × 10³ *(Fund8, Seção 13F.3, p. 364)*. Em meio ácido, para o Fe(III) não precipitar como óxido hidratado *(p. 364)*.
+
+    **A concentração de Fe³⁺ (Recuadro 13.3).** O olho detecta o FeSCN²⁺ a partir de 6,4 × 10⁻⁶ M. Para 50,0 mL de Ag⁺ 0,050 M e KSCN 0,100 M, o erro é praticamente zero com [Fe³⁺] = 0,036 M, com [SCN⁻] = 1,7 × 10⁻⁷ M *(p. 365)*. O painel refaz essa conta e dá 1,7 × 10⁻⁷ M e 0,036 M. A concentração não é crítica: de 0,002 a 1,6 M o erro fica em uma parte por mil ou menos; acima de 0,2 M a cor amarela do Fe³⁺ atrapalha, e na prática se usa cerca de 0,01 M *(p. 365)*.
+
+    **A aplicação principal e a vantagem do meio ácido.** É a determinação indireta de haletos: um excesso medido de AgNO₃ e retrotitulação do que sobrou com KSCN. Carbonato, oxalato e arsenato formam sais de prata pouco solúveis em meio neutro, mas não em meio ácido, e por isso não interferem *(p. 366)*. Qual ácido se usa não consta dos textos locais *[PENDENTE_FONTE]*.
+
+    **Por que o cloreto precisa de filtração.** O AgCl é mais solúvel que o AgSCN (Kps de 1,82 × 10⁻¹⁰ e 1,1 × 10⁻¹², uma razão de cerca de 165, conta nossa, p. A-7 e A-8): perto do fim ocorre AgCl(s) + SCN⁻ → AgSCN(s) + Cl⁻, o ponto final se desvanece, gasta-se SCN⁻ em excesso e o cloreto sai com valor baixo; filtrar o AgCl antes evita o erro, e para os outros haletos, que formam sais menos solúveis que o AgSCN, a filtração é desnecessária *(p. 366)*.
+
+    **O cálculo do painel.** Nosso, a partir de Kps e do balanço de massa no equilíbrio da viragem: com [Cl⁻] = (Kps do AgCl ÷ Kps do AgSCN) · [SCN⁻], o SCN⁻ extra gasto na conversão do AgCl é [Cl⁻] × V, e o cloreto calculado sai cerca de 0,35 % abaixo com 0,01 M de Fe³⁺. Em tempo real a conversão continua e a cor desbota, como diz o livro. Os 3,000 mmol de Cl⁻, os 5,000 mmol de Ag⁺ e os 100 mL são exemplo nosso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="escolha-e-residuos" titulo="Qual método escolher e para onde vai a prata">
+  <MatrizMetodosPrata
+    client:visible
+    descricao="Tabela com os métodos de Mohr, Fajans e Volhard nas colunas e, nas linhas, titulante, indicador, meio, analitos, cuidado e página. Quatro botões escolhem a condição da amostra (fortemente ácida, com carbonato, oxalato ou arsenato, cloreto em pH 7 a 10, ou querer evitar cromo hexavalente) e a coluna indicada ganha contorno e o texto indicado. Abaixo, uma trilha de três passos para os resíduos de prata: segregar, separar o cromo(VI) e recuperar."
+  />
+  <Legenda>
+    A acidez da amostra, os interferentes e o uso de cromato decidem o método. Todo resíduo de prata é segregado e vai para recuperação, nunca para a pia; o cromo(VI) do Mohr tem destinação própria.
+  </Legenda>
+  <EntendaMelhor titulo="Escolha pelo meio, padrões e resíduos">
+    **Como decidir.** Amostra fortemente ácida, ou com carbonato, oxalato e arsenato (que não interferem em meio ácido): Volhard *(Fund8, p. 364–366)*. Cloreto em pH 7–10, titulação direta com branco: Mohr, se o laboratório aceitar o Cr(VI) *(p. 363)*. Precipitado coloidal que se forma rápido: Fajans *(p. 364)*. A Tabela 13.3 *(p. 366)* lista aplicações do Volhard direto, indireto e modificado; a grade traz só o que o texto do capítulo afirma.
+
+    **Padrões.** AgNO₃ e KSCN existem como padrões primários; o KSCN é um pouco higroscópico, e suas soluções costumam ser padronizadas contra AgNO₃. Ambas as soluções são estáveis por tempo indefinido *(p. 366)*.
+
+    **Resíduos de prata.** Regra transversal do projeto: toda prática termina na segregação e no tratamento do resíduo, e para a prata isso significa recuperação *(docs/PLANO_ANALITICA.md)*. O cromo(VI) do Mohr tem de ser tratado à parte, por ser cancerígeno *(margem da p. 363)*. O procedimento de recuperação da prata não está nos textos locais e fica *[PENDENTE_FONTE]*; o módulo afirma só a segregação em frasco próprio e a recuperação. A fotossensibilidade das soluções de prata tampouco está no capítulo.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Titulações potenciométricas de haletos:** curva e derivadas medidas com eletrodo de prata *(Fund8, Seção 21G.1, p. 633–634; a Seção 13F.3 cita também a amperometria, p. 362)*.
+- **Aplicações indiretas e Volhard modificado:** a Tabela 13.3 *(p. 366)* reúne o que se determina com AgNO₃ e KSCN.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="volumetria-precipitacao-01" numero={1} />
+<Questao id="volumetria-precipitacao-02" numero={2} />
+<Questao id="volumetria-precipitacao-03" numero={3} />
+<Questao id="volumetria-precipitacao-04" numero={4} />
+<Questao id="volumetria-precipitacao-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 13, p. 342–343 e 354–366, Cap. 21 (Seção 21G.1, p. 633–634) e Apêndice 2 (p. A-7 e A-8).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., produtos de solubilidade, constantes de dissociação de ácidos inorgânicos e constantes físicas de compostos inorgânicos (somente comparação; páginas do PDF, página impressa [PENDENTE_FONTE]).

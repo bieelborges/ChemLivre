@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma amostra de 50,00 mL com I⁻ 0,0400 M e Cl⁻ 0,0600 M é titulada com AgNO₃ 0,1000 M. Leituras de pAg (cálculo nosso, Kps do Skoog): 10,00 mL → 14,30; 19,80 → 12,54; 20,00 → 8,37; 35,00 → 7,99; 49,80 → 6,04; 50,00 → 4,87; 50,20 → 3,70; 55,00 → 2,32. Ajuste o volume de AgNO₃ gasto só pela precipitação do cloreto (V₂ − V₁).",
+  "min": 0,
+  "max": 60,
+  "passo": 0.5,
+  "unidade": "mL",
+  "resposta": 30,
+  "tolerancia": 0.3,
+  "dicas": [
+    "O iodeto, de Kps muito menor, precipita primeiro: procure o primeiro salto grande de pAg.",
+    "O segundo salto é simétrico em torno de pAg = 4,87, que é ½ pKps do AgCl.",
+    "Subtraia o volume do primeiro ponto de equivalência do volume do segundo."
+  ],
+  "resolucao": "O AgI precipita antes (Kps menor): o primeiro salto, de 12,54 para 8,37, marca V₁ = 20,00 mL (0,0400 M × 50,00 mL ÷ 0,1000 M). O segundo salto, centrado em pAg = 4,87 (= ½ pKps do AgCl), marca V₂ = 50,00 mL, que corresponde a iodeto mais cloreto (0,1000 M × 50,00 mL ÷ 0,1000 M). O cloreto gastou V₂ − V₁ = 30,00 mL (0,0600 M × 50,00 mL ÷ 0,1000 M).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, Seção 13F.2, p. 360–362 (mistura de iodeto e cloreto, Fig. 13.6)",
+    "dados": "Concentrações e leituras de pAg são exemplo nosso, calculadas por balanço de massa exato (src/lib/analitica-volumetria-precipitacao.ts) com Kps do Apêndice 2 (p. A-7 e A-8)"
+  },
+  "modulo": "volumetria-precipitacao",
+  "revisao": "ia"
+}

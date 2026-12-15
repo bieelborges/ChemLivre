@@ -1,0 +1,215 @@
+{
+  "_leia": "Dados do módulo 6 da trilha Analítica (Volumetria de precipitação, argentometria). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 13 e Apêndices 2 e 3 (a cópia do acervo é a edição em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia); [CRC84] Lide (ed.), CRC Handbook of Chemistry and Physics, 84ª ed. (texto local; só para COMPARAÇÃO: a página IMPRESSA não foi conferida, por isso citamos a página do PDF e marcamos [PENDENTE_FONTE]). DIVERGÊNCIAS DO CONTRATO: (1) o Kps vem do Skoog (Apêndice 2, p. A-7 e A-8), com o CRC só em comparação; (2) o Recuadro 13.3 (p. 365) é do método de VOLHARD, não do de Mohr; o cálculo do Mohr (6,6 × 10⁻³ M) está no texto da p. 363; (3) as páginas do contrato (Tab. 13.2 na p. 358, Mohr na p. 365) foram refeitas pelos cabeçalhos da cópia: Tab. 13.2 = p. 358, Mohr e Fajans = p. 363–364, Volhard = p. 364–366; (4) o livro NÃO traz faixas de pH de fluoresceína, diclorofluoresceína e eosina, nem o limite quantitativo de pH 10 por Ag2O, nem a concentração prática de cromato de 2,5 × 10⁻³ M: ficam [PENDENTE_FONTE] ou como exemplo nosso. Valores marcados 'exemplo_nosso' são NOSSOS, para o desenho.",
+  "saltos_prata": [
+    {
+      "id": "AgCl",
+      "rotulo": "AgCl",
+      "ion": "Cl-",
+      "ksp": 1.82e-10,
+      "ksp_fonte": "Fund8, Apêndice 2, p. A-7 (também usado no Ex. 13.10, p. 357–358)",
+      "ksp_crc": 1.77e-10,
+      "ksp_crc_fonte": "CRC84, Solubility Product Constants, PDF p. 1315 (página impressa [PENDENTE_FONTE])",
+      "cor": "branco",
+      "cor_fonte": "Fund8, margem da p. 364 (AgCl branco); CRC84, tabela de constantes físicas, PDF p. 778 ('wh'; página impressa [PENDENTE_FONTE])",
+      "revisao": "ia",
+      "fonte": "Kps: Fund8, Apêndice 2, p. A-7 (também usado no Ex. 13.10, p. 357–358); cor: Fund8, margem da p. 364 (AgCl branco); CRC84, tabela de constantes físicas, PDF p. 778 ('wh'; página impressa [PENDENTE_FONTE])"
+    },
+    {
+      "id": "AgBr",
+      "rotulo": "AgBr",
+      "ion": "Br-",
+      "ksp": 5e-13,
+      "ksp_fonte": "Fund8, Apêndice 2, p. A-7",
+      "ksp_crc": 5.35e-13,
+      "ksp_crc_fonte": "CRC84, Solubility Product Constants, PDF p. 1315 (página impressa [PENDENTE_FONTE])",
+      "cor": "amarelo",
+      "cor_fonte": "CRC84, tabela de constantes físicas, PDF p. 778 ('yel'; página impressa [PENDENTE_FONTE]); o contrato dizia 'amarelo-pálido', que o CRC não confirma",
+      "revisao": "ia",
+      "fonte": "Kps: Fund8, Apêndice 2, p. A-7; cor: CRC84, tabela de constantes físicas, PDF p. 778 ('yel'; página impressa [PENDENTE_FONTE]); o contrato dizia 'amarelo-pálido', que o CRC não confirma"
+    },
+    {
+      "id": "AgI",
+      "rotulo": "AgI",
+      "ion": "I-",
+      "ksp": 8.3e-17,
+      "ksp_fonte": "Fund8, Apêndice 2, p. A-8 (também usado na p. 360)",
+      "ksp_crc": 8.52e-17,
+      "ksp_crc_fonte": "CRC84, Solubility Product Constants, PDF p. 1315 (página impressa [PENDENTE_FONTE])",
+      "cor": "amarelo",
+      "cor_fonte": "CRC84, tabela de constantes físicas, PDF p. 779 ('yel'; página impressa [PENDENTE_FONTE])",
+      "revisao": "ia",
+      "fonte": "Kps: Fund8, Apêndice 2, p. A-8 (também usado na p. 360); cor: CRC84, tabela de constantes físicas, PDF p. 779 ('yel'; página impressa [PENDENTE_FONTE])"
+    },
+    {
+      "id": "AgSCN",
+      "rotulo": "AgSCN",
+      "ion": "SCN-",
+      "ksp": 1.1e-12,
+      "ksp_fonte": "Fund8, Apêndice 2, p. A-8 (também no Recuadro 13.3, p. 365)",
+      "ksp_crc": 1.03e-12,
+      "ksp_crc_fonte": "CRC84, Solubility Product Constants, PDF p. 1315 (página impressa [PENDENTE_FONTE])",
+      "cor": "branco",
+      "cor_fonte": "Fund8, margem da p. 364 (AgSCN branco)",
+      "revisao": "ia",
+      "fonte": "Kps: Fund8, Apêndice 2, p. A-8 (também no Recuadro 13.3, p. 365); cor: Fund8, margem da p. 364 (AgSCN branco)"
+    },
+    {
+      "id": "Ag2CrO4",
+      "rotulo": "Ag₂CrO₄",
+      "ion": "CrO4 2-",
+      "ksp": 1.2e-12,
+      "ksp_fonte": "Fund8, Apêndice 2, p. A-7 (também usado na p. 363)",
+      "ksp_crc": 1.12e-12,
+      "ksp_crc_fonte": "CRC84, Solubility Product Constants, PDF p. 1315 (página impressa [PENDENTE_FONTE])",
+      "cor": "vermelho-tijolo",
+      "cor_fonte": "Fund8, p. 363 ('rojo ladrillo')",
+      "revisao": "ia",
+      "fonte": "Kps: Fund8, Apêndice 2, p. A-7 (também usado na p. 363); cor: Fund8, p. 363 ('rojo ladrillo')"
+    }
+  ],
+  "tabela_13_2": {
+    "fonte": "Fund8, Tab. 13.2, p. 358 (Ex. 13.10, p. 357–358; Fig. 13.4, p. 359)",
+    "vHaleto": 50.0,
+    "concentrado": {
+      "cHaleto": 0.05,
+      "cAg": 0.1
+    },
+    "diluido": {
+      "cHaleto": 0.005,
+      "cAg": 0.01
+    },
+    "pontos": [
+      {
+        "v": 10.0,
+        "pAg": 8.14,
+        "pAgDiluido": 7.14
+      },
+      {
+        "v": 20.0,
+        "pAg": 7.59,
+        "pAgDiluido": 6.59
+      },
+      {
+        "v": 24.0,
+        "pAg": 6.87,
+        "pAgDiluido": 5.87
+      },
+      {
+        "v": 25.0,
+        "pAg": 4.87,
+        "pAgDiluido": 4.87
+      },
+      {
+        "v": 26.0,
+        "pAg": 2.88,
+        "pAgDiluido": 3.88
+      },
+      {
+        "v": 30.0,
+        "pAg": 2.2,
+        "pAgDiluido": 3.2
+      },
+      {
+        "v": 40.0,
+        "pAg": 1.78,
+        "pAgDiluido": 2.78
+      }
+    ],
+    "revisao": "ia"
+  },
+  "mistura_13_2": {
+    "fonte": "Fund8, Seção 13F.2, p. 360–362 e Fig. 13.6 (p. 361); curva A: I- 0,0500 M + Cl- 0,0800 M, 50,00 mL, AgNO3 0,1000 M",
+    "vInicial": 50.0,
+    "cAg": 0.1,
+    "cI": 0.05,
+    "cBr": 0.05,
+    "cCl": 0.08,
+    "razao_i_cl": 4.56e-07,
+    "iodeto_no_inicio_do_AgCl": 2.43e-08,
+    "iodeto_nao_precipitado_pct": 7.3e-05,
+    "pAg_inicio_AgCl": 8.47,
+    "pAg_30_mL": 8.38,
+    "paginas": "razão e 2,43e-8 M: p. 360; 7,3e-5 % e pAg 8,47: p. 361; pAg 8,38 em 30,00 mL: p. 362",
+    "revisao": "ia"
+  },
+  "mohr": {
+    "fonte": "Fund8, Seção 13F.3, p. 363 (ânion cromato como indicador; cálculo de 6,6e-3 M; pH 7–10; NaHCO3)",
+    "cromato_teorico_M": 0.0066,
+    "cromato_exemplo_nosso_M": 0.0025,
+    "cromato_exemplo_fonte": "exemplo_nosso: o livro diz só 'concentrações menores' que 6,6e-3 M (p. 363); o contrato citava 2,5e-3 M sem página, por isso é exemplo nosso",
+    "ph_min": 7,
+    "ph_max": 10,
+    "pka2_cromico": 6.49,
+    "pka2_fonte": "CRC84, Dissociation Constants of Inorganic Acids, PDF p. 1240 (H2CrO4, pKa2 = 6,49 a 25 °C; página impressa [PENDENTE_FONTE]); o Skoog não traz esta constante",
+    "limite_superior": "[PENDENTE_FONTE]: o livro não explica o teto de pH 10; que acima dele surja Ag2O marrom é a explicação tradicional, e o CRC (PDF p. 779, tabela de constantes físicas) só confirma que o Ag2O é um sólido marrom-preto pouco solúvel em água; o pH exato não tem fonte conferida",
+    "branco": "Fund8, p. 363: titulação em branco de CaCO3 sem cloreto, ou padronização do AgNO3 com NaCl nas mesmas condições",
+    "toxicidade": "Fund8, margem da p. 363: o Cr(VI) é cancerígeno e por isso o método é pouco usado hoje",
+    "revisao": "ia"
+  },
+  "fajans": {
+    "fonte": "Fund8, Seção 13F.3, p. 363–364",
+    "fluoresceina": "ácido fraco que se dissocia parcialmente em fluoresceinato, verde-amarelado (p. 364); o sal de prata é vermelho intenso, mas nunca precipita, porque a concentração do corante é baixa (p. 364)",
+    "faixas_ph": "[PENDENTE_FONTE]: o livro não dá faixas de pH da fluoresceína, da diclorofluoresceína nem da eosina",
+    "revisao": "ia"
+  },
+  "volhard": {
+    "fonte": "Fund8, Seção 13F.3, p. 364–366; Recuadro 13.3, p. 365",
+    "kf_fescn": 1050.0,
+    "fescn_detectavel_M": 6.4e-06,
+    "ferro_zero_erro_M": 0.036,
+    "ferro_zero_erro_exemplo": "50,0 mL de Ag+ 0,050 M com KSCN 0,100 M (Recuadro 13.3, p. 365)",
+    "ferro_faixa_erro_1_por_mil": [
+      0.002,
+      1.6
+    ],
+    "ferro_acima_do_qual_a_cor_atrapalha_M": 0.2,
+    "ferro_pratica_M": 0.01,
+    "scn_zero_erro_M": 1.7e-07,
+    "meio_acido": "Fund8, p. 365: meio ácido evita a precipitação do Fe(III) como óxido hidratado; p. 366: carbonato, oxalato e arsenato não interferem em meio ácido; o ácido usado ([PENDENTE_FONTE]) o livro não nomeia",
+    "filtrar_agcl": "Fund8, p. 366: o AgCl é mais solúvel que o AgSCN; sem filtrar, a reação AgCl + SCN- → AgSCN + Cl- desvanece o ponto final e dá valores baixos de cloreto; para os demais haletos a filtração é desnecessária",
+    "revisao": "ia"
+  },
+  "escolha": {
+    "fonte": "Fund8, Seção 13F.3–13F.4, p. 363–366 (a Tab. 13.3, p. 366, lista aplicações; aqui só o que o texto diz)",
+    "metodos": [
+      {
+        "id": "mohr",
+        "nome": "Mohr",
+        "titulante": "AgNO₃",
+        "indicador": "CrO₄²⁻ (Ag₂CrO₄ vermelho-tijolo)",
+        "meio": "pH 7–10 (tampão de NaHCO₃)",
+        "analitos": "Cl⁻, Br⁻, CN⁻ por titulação direta",
+        "cuidado": "branco ou padronização; Cr(VI) cancerígeno",
+        "fonte": "Fund8, p. 363"
+      },
+      {
+        "id": "fajans",
+        "nome": "Fajans",
+        "titulante": "AgNO₃",
+        "indicador": "fluoresceína adsorvida no AgCl",
+        "meio": "faixa de pH [PENDENTE_FONTE]",
+        "analitos": "reações que formam coloide depressa",
+        "cuidado": "o coloide precisa ficar disperso; adsorção reversível",
+        "fonte": "Fund8, p. 364"
+      },
+      {
+        "id": "volhard",
+        "nome": "Volhard",
+        "titulante": "KSCN (retrotitulação do excesso de AgNO₃)",
+        "indicador": "Fe³⁺ (FeSCN²⁺ vermelho)",
+        "meio": "ácido",
+        "analitos": "haletos por retrotitulação; carbonato, oxalato e arsenato não interferem",
+        "cuidado": "Cl⁻: filtrar o AgCl antes",
+        "fonte": "Fund8, p. 364–366"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "residuos": {
+    "regra": "Regra transversal do projeto (docs/PLANO_ANALITICA.md): toda prática termina na segregação e no tratamento do resíduo; para a prata, recuperação.",
+    "protocolo": "[PENDENTE_FONTE]: nenhum texto local descreve o procedimento de recuperação da prata; o módulo só afirma a segregação em frasco próprio e a recuperação",
+    "cromo_vi": "Fund8, margem da p. 363: Cr(VI) cancerígeno (resíduo do Mohr também exige destinação própria)",
+    "revisao": "ia",
+    "fonte": "docs/PLANO_ANALITICA.md (regra transversal); Fund8, margem da p. 363 (Cr(VI))"
+  }
+}

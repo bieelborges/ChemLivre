@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Num Volhard de cloreto, um analista adiciona excesso de AgNO₃ à amostra acidificada e retrotitula com KSCN e Fe³⁺ sem filtrar o AgCl. A cor vermelha desbota enquanto ele titula e ele gasta mais KSCN do que o esperado. Por que o teor de Cl⁻ calculado sai baixo?",
+  "alternativas": [
+    {
+      "texto": "O AgCl é mais solúvel que o AgSCN (Kps de 1,82 × 10⁻¹⁰ contra 1,1 × 10⁻¹²), então AgCl + SCN⁻ → AgSCN + Cl⁻ consome SCN⁻ a mais; como n(Cl⁻) = n(Ag⁺ adicionado) − n(SCN⁻ gasto), sobra um valor menor.",
+      "correta": true,
+      "porque": "É o mecanismo da p. 366: a reação desvanece o ponto final, gasta SCN⁻ em excesso e o cloreto sai com valor baixo. O Kps do AgCl é cerca de 165 vezes o do AgSCN."
+    },
+    {
+      "texto": "O AgCl é mais solúvel que o AgSCN e o SCN⁻ extra é gasto; como esse gasto é somado ao cloreto, o teor sai alto.",
+      "correta": false,
+      "porque": "A troca é a certa, mas o sinal do erro não: o SCN⁻ mede a prata que sobrou, então gastar mais SCN⁻ faz o cálculo atribuir MENOS prata ao cloreto."
+    },
+    {
+      "texto": "O AgCl é menos solúvel que o AgSCN e protege o Fe³⁺ da reação com o tiocianato.",
+      "correta": false,
+      "porque": "É o contrário: o AgSCN é o menos solúvel (Kps menor). Por isso o AgCl cede Ag⁺ ao SCN⁻; e o livro não atribui nenhum papel de proteção do Fe³⁺ ao sólido."
+    },
+    {
+      "texto": "O meio ácido faz o Fe³⁺ precipitar como óxido hidratado, e o indicador some.",
+      "correta": false,
+      "porque": "A acidez serve justamente para IMPEDIR a precipitação do Fe(III) como óxido hidratado (p. 365)."
+    }
+  ],
+  "dicas": [
+    "Compare os Kps do AgCl e do AgSCN: qual sal é mais solúvel?",
+    "Escreva a reação que o SCN⁻ faz com o AgCl sólido e diga o que acontece com o SCN⁻ e com a cor do FeSCN²⁺.",
+    "Use n(Cl⁻) = n(Ag⁺ total) − n(SCN⁻ gasto) e pense no que muda se n(SCN⁻) for maior."
+  ],
+  "resolucao": "O AgCl é mais solúvel que o AgSCN, então o SCN⁻ o converte em AgSCN e libera Cl⁻; o FeSCN²⁺ vai desbotando e se gasta SCN⁻ de mais, o que dá valores baixos de cloreto (p. 366). A solução é filtrar o AgCl antes da retrotitulação. Para Br⁻ e I⁻ não é preciso, porque AgBr e AgI são menos solúveis que o AgSCN (p. 366).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, p. 366",
+    "dados": "Kps do Apêndice 2 (p. A-7 e A-8): AgCl 1,82 × 10⁻¹⁰; AgSCN 1,1 × 10⁻¹²"
+  },
+  "modulo": "volumetria-precipitacao",
+  "revisao": "ia"
+}
