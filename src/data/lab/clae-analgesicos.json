@@ -1,0 +1,183 @@
+{
+  "_leia": "Dados da bancada A-5 (cafeína, paracetamol e ácido acetilsalicílico num comprimido: SPE C18 + CLAE-UV isocrática, curva externa de 3 níveis). Retenção, pratos e pKa vêm de src/data/instrumental-clae-ec.json (M21, exemplo nosso); aqui ficam só as escolhas da bancada. O comprimido é FICTÍCIO (não é produto comercial). Balança, frascos e bombonas vêm de pecas-*.json.",
+  "fonte_geral": "Skoog, Holler e Nieman, Princípios de Análise Instrumental (Inst5), cap. 28 (p. 641–677) e cap. 26 (p. 605–614); Skoog et al., Fundamentos de Química Analítica (Fund8), cap. 30 (SPE, p. 926–927) e cap. 32 (p. 985–1005); páginas conforme cada item",
+  "revisao": "ia",
+  "reagentes": {
+    "pka_aas": { "valor": 3.48, "fonte": "CRC-84, p. 8-45+ (conforme briefing); o modelo do M21 usa 3,5 (didático)", "revisao": "ia" },
+    "limite_ph_silica": { "valor": 7.5, "fonte": "Skoog-Inst5 cap. 28, p. 655", "revisao": "ia" },
+    "pressao_trabalho_bar": { "valor": 400, "fonte": "Skoog-Inst5 cap. 28 seção 28C-2, p. 645–646 (até ≈ 6000–10 000 psi; 400 bar é o corte didático da bancada)", "revisao": "ia" },
+    "protocolo_real": { "valor": "[PENDENTE_FONTE]", "nota": "Protocolo farmacopeico/artigo aberto (massa, composição da fase móvel, λ, volume de eluição do SPE) ainda não escolhido. A simulação usa quantidades didáticas e diz só 'condicione, aplique, elua'.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
+    "fonte": "escolhas do site para a simulação (declaradas aqui)",
+    "revisao": "ia",
+    "massa_comprimido_mg": 600,
+    "faixa_massa_mg": [500, 700],
+    "volume_balao_mL": 250,
+    "alicota_spe_mL": 0.5,
+    "volume_eluicao_mL": 5,
+    "volume_injecao_uL": 20,
+    "lambda_nm": 254,
+    "nota_lambda": "λ fixo e único (um canal), escolha didática; o λ real de cada composto e o valor de 254 nm ficam [PENDENTE_FONTE]",
+    "vazao_mL_min": 1.0,
+    "analitos": [
+      { "id": "paracetamol", "nome": "paracetamol", "declarado_mg": 250, "verdadeiro_mg": 238.0, "fator_resposta": 1.0, "cor": "#2f7bbf" },
+      { "id": "cafeina", "nome": "cafeína", "declarado_mg": 65, "verdadeiro_mg": 63.4, "fator_resposta": 1.6, "cor": "#8a6d3b" },
+      { "id": "aas", "nome": "ácido acetilsalicílico", "declarado_mg": 250, "verdadeiro_mg": 247.0, "fator_resposta": 0.7, "cor": "#b5452a" }
+    ],
+    "nota_comprimido": "comprimido fictício com 250 / 65 / 250 mg declarados; o teor verdadeiro é uma escolha da simulação (para dar um erro de medida a conferir)",
+    "niveis_padrao": [0.5, 1.0, 1.5],
+    "nota_niveis": "o padrão misto 100% tem a concentração que a amostra teria se o comprimido tivesse exatamente o declarado",
+    "phi_inicial": 0.3,
+    "phi_min": 0.1,
+    "phi_max": 0.8,
+    "phi_passo": 0.05,
+    "ph_opcoes": [2.5, 3.5, 5.5, 7.0],
+    "ph_ideal": 2.5,
+    "ruido_area_rel": 0.01,
+    "ruido_area_rel_bolhas": 0.06,
+    "n_pratos_filtrado": 5000,
+    "n_pratos_sujo": 2200,
+    "pressao_base_sujo": 1.9,
+    "pressao_sobe_por_injecao": 0.25,
+    "k_minimo_confiavel": 0.5,
+    "vies_frente_solvente": 0.25,
+    "nota_frente": "pico com k < 0,5 sai colado à frente do solvente (volume morto): a integração inclui a perturbação da frente, aqui simulada como +25% na área (escolha didática; [PENDENTE_FONTE])",
+    "recuperacao_spe_sem_condicionar": 0.6,
+    "recuperacao_spe_ok": 0.985,
+    "nota_spe": "SPE de 3 toques (condicionar, aplicar, eluir); sem condicionar a C18 não molha e uma parte do analito passa direto",
+    "erro_aceitavel_pct": 5,
+    "rs_linha_de_base": 1.5,
+    "janela_max_min": 30
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "efluente", "nome": "efluente da fase móvel e sobras do SPE (água/acetonitrila com fármacos)", "tratamento": "bombona A (solventes orgânicos, fase móvel de HPLC); nunca na pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
+      { "id": "cartucho", "nome": "cartucho SPE C18 e filtro de seringa usados", "tratamento": "recipiente C (sólidos contaminados com orgânicos/fármacos)", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "acetonitrila grau HPLC", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=acetonitrile" },
+      { "nome": "tampão fosfato ácido (pH 2,5)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=phosphoric%20acid" },
+      { "nome": "metanol (condicionamento do SPE)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=methanol" },
+      { "nome": "padrão misto (paracetamol, cafeína, AAS)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=acetaminophen" },
+      { "nome": "comprimido (amostra)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=caffeine" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json; o cromatógrafo é desenhado em blocos (sem marca) na mesma ordem do equipamento /equipamentos/clae-hplc.",
+    "balao_250mL": { "diametro_mm": 85, "altura_mm": 190, "gargalo_interno_mm": 16, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "[PENDENTE_FONTE] Ø 85 × 190 mm é medida usual de catálogo; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "cartucho_spe": { "altura_mm": 70, "diametro_mm": 14, "fonte": "[PENDENTE_FONTE] cartucho de 3 mL genérico (Skoog-Fund8 Fig. 30.4, p. 927: desenho esquemático)", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "rotulos_frascos": {
+      "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
+      "itens": [
+        { "alvo": "frasco-acn", "nome": "Acetonitrila HPLC", "formula": "CH3CN", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] códigos H exatos (PubChem)", "revisao": "ia" },
+        { "alvo": "frasco-tampao", "nome": "Tampão H3PO4 pH 2,5", "formula": "H3PO4/KH2PO4", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-metanol", "nome": "Metanol", "formula": "CH3OH", "pictogramas": ["GHS02", "GHS06", "GHS08"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] códigos H exatos (PubChem)", "revisao": "ia" },
+        { "alvo": "frasco-padrao", "nome": "Padrão misto (100%)", "formula": "mistura", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" }
+      ]
+    },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Fase reversa: o polar sai primeiro",
+        "curto": "Coluna C18 (apolar), fase móvel polar. Mais acetonitrila = fase móvel mais forte = k menor = picos mais cedo.",
+        "texto": "Na fase reversa a fase estacionária é apolar (cadeias octadecil ligadas à sílica) e a fase móvel é polar (água tamponada + acetonitrila). Quem é mais polar passa mais tempo na fase móvel e sai primeiro; quem é mais apolar fica preso às cadeias $\\text{C}_{18}$ (Skoog-Inst5, cap. 28, p. 654–655, Fig. 28-14).\nAumentar a fração $\\varphi$ de orgânico torna a fase móvel mais forte: $k$ cai e todos os picos saem mais cedo, mais juntos.\n$k = \\dfrac{t_R - t_M}{t_M}$ (Inst5, Eq. 26-8, p. 605–614).",
+        "fonte": "Skoog-Inst5 cap. 28 p. 654–655 e cap. 26 p. 605–614",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Válvula de 6 vias: LOAD e INJECT",
+        "curto": "Em LOAD a alça de 20 µL enche; em INJECT a bomba empurra o conteúdo da alça para a coluna.",
+        "texto": "A válvula rotativa tem duas posições. Em `LOAD`, a seringa enche a alça (volume fixo, aqui $20\\ \\mu\\text{L}$) e a fase móvel segue direto para a coluna. Girando para `INJECT`, a fase móvel passa pela alça e empurra a amostra até a coluna, num volume reprodutível (Skoog-Inst5, cap. 28, p. 646–647, Fig. 28-7).\nPor isso a área do pico é proporcional à concentração: o volume injetado é sempre o mesmo.",
+        "fonte": "Skoog-Inst5 cap. 28 p. 646–647 (Fig. 28-7)",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "pH e o ácido acetilsalicílico",
+        "curto": "pKa ≈ 3,5: abaixo dele o AAS é neutro e retido; acima, vira ânion e sai quase junto do volume morto.",
+        "texto": "O ácido acetilsalicílico é um ácido fraco ($pK_a \\approx 3{,}48$, CRC-84). Em $\\text{pH} < pK_a$ predomina a forma neutra, mais retida pela $\\text{C}_{18}$; em $\\text{pH} > pK_a$ predomina o ânion, muito mais polar, que sai cedo e pode coeluir com outros picos.\nA fração neutra de um ácido é $\\alpha_0 = \\dfrac{[\\text{H}^+]}{[\\text{H}^+] + K_a}$.\nSílica ligada não aguenta $\\text{pH} > 7{,}5$ (hidrólise dos siloxanos, Inst5 p. 655).",
+        "fonte": "CRC-84 p. 8-45+; Skoog-Inst5 cap. 28 p. 655",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Resolução e quando integrar",
+        "curto": "Rs ≥ 1,5 é linha de base. Abaixo disso a área de um pico inclui um pedaço do vizinho.",
+        "texto": "A resolução entre dois picos é $R_s = \\dfrac{2\\,(t_{R,B} - t_{R,A})}{W_A + W_B}$ (Skoog-Inst5, Eq. 26-20, cap. 26). Com $R_s \\ge 1{,}5$ a sobreposição é desprezível; abaixo disso, a cauda de um entra na área do outro e a quantificação erra.\nA equação mestra mostra as três alavancas: $R_s = \\dfrac{\\sqrt N}{4}\\cdot\\dfrac{\\alpha-1}{\\alpha}\\cdot\\dfrac{k_B}{1+k_B}$ (Eq. 26-21): pratos $N$, seletividade $\\alpha$ e retenção $k$.",
+        "fonte": "Skoog-Inst5 cap. 26 p. 605–614",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias.",
+    "cartoes": [
+      {
+        "id": "t-eluente",
+        "tipo": "teoria",
+        "pergunta": "Em coluna C18, o que acontece com o k da cafeína quando você aumenta a % de acetonitrila?",
+        "cenarios": [
+          { "texto": "k diminui: a fase móvel fica menos polar e compete melhor com a C18 pelo analito.", "correto": true, "porque": "Em fase reversa mais orgânico = fase móvel mais forte; log k cai com φ (Skoog-Inst5 p. 654–656)." },
+          { "texto": "k aumenta, porque há mais solvente para dissolver o siloxano.", "correto": false, "porque": "O siloxano não é dissolvido; o efeito é de polaridade, não de dissolução da fase." },
+          { "texto": "Só a cafeína acelera; o AAS retarda.", "correto": false, "porque": "Todos os solutos neutros respondem no mesmo sentido; a inclinação varia, mas o sinal é o mesmo." }
+        ],
+        "explicacao": "É a mesma conta do quadro 1: mais orgânico, picos mais cedo e mais juntos.",
+        "fonte": "Skoog-Inst5 cap. 28 p. 654–656",
+        "revisao": "ia"
+      },
+      {
+        "id": "m-ph",
+        "tipo": "metodologia",
+        "pergunta": "Por que o tampão da fase móvel está em pH 2,5 e não em 7?",
+        "cenarios": [
+          { "texto": "Em pH 2,5 o AAS fica neutro e retido; em pH 7 vira ânion, sai cedo e pode coeluir.", "correto": true, "porque": "pH ≪ pKa mantém a espécie neutra e o tR reprodutível (Skoog-Inst5 p. 655; pKa do CRC-84)." },
+          { "texto": "Porque pH 7 destrói imediatamente a coluna.", "correto": false, "porque": "O limite da sílica ligada é pH ≈ 7,5 (p. 655); 7 ainda é permitido, só não é útil para o AAS." }
+        ],
+        "explicacao": "O pH não muda a cafeína e o paracetamol (neutros nessa faixa), mas muda o AAS: veja na lupa.",
+        "fonte": "Skoog-Inst5 p. 655; CRC-84",
+        "revisao": "ia"
+      },
+      {
+        "id": "m-detector",
+        "tipo": "metodologia",
+        "pergunta": "Por que um gradiente de acetonitrila funciona com detector UV, mas daria linha de base instável com detector de índice de refração?",
+        "cenarios": [
+          { "texto": "O índice de refração de fundo muda com a composição; o UV não absorve em λ longo.", "correto": true, "porque": "O detector de IR responde a qualquer mudança do eluente; a água e a ACN absorvem pouco acima do corte UV (Skoog-Inst5 Tab. 28-1, p. 649)." },
+          { "texto": "Porque o detector de IR não detecta moléculas aromáticas.", "correto": false, "porque": "Ele detecta quase tudo; o problema é a deriva da linha de base, não a seletividade." }
+        ],
+        "explicacao": "Gradiente é só cartão aqui: a bancada fica em eluição isocrática, com um canal de detecção.",
+        "fonte": "Skoog-Inst5 Tab. 28-1 p. 649",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "demonstracao": {
+    "_leia": "Legenda e câmera de cada passo da demonstração (chaves = ids do roteiro narrado do motor).",
+    "passos": {
+      "fichas": { "camera": "frasco-acn", "legenda": "Antes de abrir qualquer frasco, as fichas: acetonitrila e metanol são inflamáveis e tóxicos; trabalhe sob exaustão, com óculos, jaleco e luvas." },
+      "previsao": { "camera": "monitor", "legenda": "Antes de ligar: se aumentarmos a % de acetonitrila, os picos saem mais cedo ou mais tarde? Apostamos em mais cedo." },
+      "pesar": { "camera": "balanca", "legenda": "Tara da balança e pó do comprimido: pesamos perto de 600 mg, o comprimido inteiro." },
+      "extrair": { "camera": "balao", "legenda": "O pó vai ao balão e é avolumado a 250 mL: concentração conhecida de tudo o que dissolveu." },
+      "spe": { "camera": "cartucho", "legenda": "SPE em três toques: condicionar a C18 para molhar as cadeias, aplicar 0,5 mL do extrato (os analitos ficam presos) e eluir com 5 mL de solvente." },
+      "filtrar": { "camera": "cartucho", "legenda": "O eluato passa pelo filtro de 0,45 µm antes do vial: partículas entopem a coluna." },
+      "fasemovel": { "camera": "bomba", "legenda": "Fase móvel: tampão pH 2,5, desgaseificada para não haver bolhas, bomba ligada e 30% de acetonitrila." },
+      "injetar": { "camera": "valvula", "legenda": "Alça em LOAD recebe 20 µL; giramos para INJECT. Três padrões mistos (50, 100 e 150%) e depois a amostra." },
+      "resultado": { "camera": "monitor", "legenda": "A área de cada pico cresce com a concentração: a reta dos padrões dá o teor do comprimido, que comparamos ao declarado e ao verdadeiro." },
+      "residuos": { "camera": "residuos", "legenda": "O efluente vai à bombona A e o cartucho usado ao recipiente de sólidos. Nada vai à pia." }
+    }
+  }
+}

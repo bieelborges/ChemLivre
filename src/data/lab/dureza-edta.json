@@ -1,0 +1,157 @@
+{
+  "_leia": "Dados da bancada A-3 (padronização do EDTA com CaCO₃ e dureza total da água, EBT em pH 10). Constantes químicas vêm de src/data/analitica-volumetria-complexacao.json (α4, KMY, EBT). Aqui ficam só as escolhas da simulação, os textos e as peças.",
+  "fonte_geral": "Skoog et al., Fundamentos de Química Analítica (Fund8), cap. 17 (seções 17D.1–17D.9, p. 466–490); CRC Handbook 84ª ed. (massas atômicas); páginas conforme cada item",
+  "revisao": "ia",
+  "reagentes": {
+    "caco3": { "massa_molar_g_mol": 100.09, "fonte": "CRC-84 p. 1-12 a 1-14 (via src/data/estrutura-atomica.json); padrão primário: Skoog-Fund8 p. 487", "revisao": "ia" },
+    "alfa4_ph10": { "valor": 0.35, "fonte": "Skoog-Fund8 Tab. p. 472", "revisao": "ia" },
+    "protocolo_37e": { "valor": "[PENDENTE_FONTE]", "nota": "Massas, volumes de tampão e alíquotas da Seção 37E estão só no CD-ROM do livro; conferir APHA Standard Methods 2340 C. A simulação usa quantidades escolhidas para gastar 8–22 mL de EDTA 0,01 mol/L.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "faixas_de_dureza": { "limites_mg_L": [60, 120, 180], "nomes": ["mole", "moderada", "dura", "muito dura"], "fonte": "[PENDENTE_FONTE] classificação usual; conferir na Portaria de potabilidade e na OMS antes de publicar", "revisao": "ia" }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
+    "fonte": "escolhas do site para a simulação (declaradas aqui)",
+    "revisao": "ia",
+    "c_edta_real_mol_L": 0.01043,
+    "volume_balao_mL": 250,
+    "massa_caco3_min_g": 0.2,
+    "massa_caco3_max_g": 0.3,
+    "massa_caco3_alvo_g": 0.25,
+    "massa_vidro_relogio_g": 18.4213,
+    "volume_aliquota_padrao_mL": 20,
+    "mg_edta_mmol": 0.01,
+    "volume_amostra_mL": 50,
+    "volume_tampao_mL": 2,
+    "volume_tampao_excesso_mL": 8,
+    "ph_tampao": 10.0,
+    "ph_excesso": 11.6,
+    "ph_sem_tampao": 4.5,
+    "nota_ph_sem_tampao": "sem tampão a reação libera H⁺ (2 por M²⁺) e o pH cai; usamos 4,5 como valor que a mistura atinge, só para a cor e o α4",
+    "amostra_ca_mmol_L": 1.6,
+    "amostra_mg_mmol_L": 0.55,
+    "volume_bureta_mL": 25,
+    "erro_bolha_mL": 0.2,
+    "erro_paralaxe_mL": 0.1,
+    "volume_gota_mL": 0.05,
+    "jorro_acima_de_abertura": 0.6,
+    "erro_aceitavel_pct": 3,
+    "tolerancia_final_pct": 1.5
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "titulado", "nome": "soluções tituladas (CaY²⁻/MgY²⁻, tampão amoniacal e EBT em traços)", "tratamento": "bombona A (aquosos com sais e quelantes); manter tampada, o tampão cheira a amônia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
+      { "id": "indicadores", "nome": "solução de EBT (trietanolamina/álcool)", "tratamento": "bombona B (orgânicos não halogenados); não vai à pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "carbonato de cálcio (padrão primário)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=calcium%20carbonate" },
+      { "nome": "ácido clorídrico diluído", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=hydrochloric%20acid" },
+      { "nome": "EDTA dissódico (≈ 0,01 mol/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=disodium%20edetate" },
+      { "nome": "tampão NH₃/NH₄Cl (pH 10)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=ammonia" },
+      { "nome": "Negro de Eriocromo T", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=eriochrome%20black%20T" },
+      { "nome": "Mg-EDTA (traço)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=magnesium%20disodium%20edetate" },
+      { "nome": "água da amostra", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=water" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json.",
+    "balao_250mL": { "diametro_mm": 85, "altura_mm": 215, "gargalo_interno_mm": 16, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "[PENDENTE_FONTE] Ø 85 × 215 mm e gargalo de 16 mm são medidas usuais de catálogo; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "bureta": { "volume_mL": 25, "altura_ponta_ao_tampo_cm": 24, "nota": "25 mL, divisão de 0,1 mL; a ponta fica acima da boca do erlenmeyer sobre a chapa", "fonte": "ver pecas-chapa-bureta.json (ISO 385, classe A)", "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "rotulos_frascos": {
+      "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
+      "itens": [
+        { "alvo": "frasco-caco3", "nome": "CaCO₃ (padrão)", "formula": "CaCO3", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação GHS (link PubChem)", "revisao": "ia" },
+        { "alvo": "frasco-hcl", "nome": "HCl 1:1", "formula": "HCl(aq)", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-edta", "nome": "EDTA ≈ 0,01 mol/L", "formula": "Na2H2Y(aq)", "pictogramas": ["GHS07"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-tampao", "nome": "Tampão pH 10", "formula": "NH3/NH4Cl", "pictogramas": ["GHS05", "GHS07", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação do tampão", "revisao": "ia" },
+        { "alvo": "frasco-ebt", "nome": "Negro de Eriocromo T", "formula": "C20H12N3NaO7S", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] solução em trietanolamina/álcool", "revisao": "ia" },
+        { "alvo": "frasco-mgedta", "nome": "Mg-EDTA 0,01 mol/L", "formula": "MgNa2Y", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-amostra", "nome": "Água da torneira", "formula": "H2O", "pictogramas": [], "palavra": "Atenção", "fonte": "amostra didática simulada", "revisao": "ia" }
+      ]
+    },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Por que pH 10?",
+        "curto": "Só Y⁴⁻ complexa bem, e ele cresce com o pH: α4 = 0,35 em pH 10 e 3,5×10⁻⁷ em pH 5.",
+        "texto": "O EDTA tem quatro prótons ácidos e só a forma $\\ce{Y^4-}$ complexa o metal com força. A fração dessa forma, $\\alpha_4$, sobe com o pH: 0,35 em pH 10,0 (Skoog-Fund8, tabela da p. 472).\nA constante que vale na titulação é a condicional, $K' = \\alpha_4 K_{MY}$. Em pH 10: $K'_{CaY} \\approx 1{,}8\\times10^{10}$ e $K'_{MgY} \\approx 1{,}7\\times10^{8}$, boas para um salto nítido.\nA reação libera H⁺ ($\\ce{M^2+ + H2Y^2- -> MY^2- + 2 H+}$), por isso o meio precisa de tampão $\\ce{NH3/NH4+}$ em pH 10.",
+        "fonte": "Skoog-Fund8 p. 466–472 e Tab. 17.3 p. 470",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Vinho → azul",
+        "curto": "O EBT livre é azul em pH 10; ligado ao Mg²⁺ é vinho. O EDTA tira o Mg²⁺ do indicador no fim.",
+        "texto": "Em pH 10 o Negro de Eriocromo T livre é azul ($\\ce{HIn^2-}$) e o complexo com o metal é vinho ($\\ce{MIn-}$).\nO EDTA complexa primeiro o Ca²⁺ (e o Mg²⁺ livre). No primeiro leve excesso ele puxa o Mg²⁺ do indicador: $\\ce{MgIn- + HY^3- -> MgY^2- + HIn^2-}$, e a cor passa de vinho a azul puro.\nA troca é lenta perto do fim: por isso as últimas gotas são devagar, com agitação.",
+        "fonte": "Skoog-Fund8 p. 484–485 e 489–490",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "O papel do magnésio",
+        "curto": "CaIn⁻ é 40× menos estável que MgIn⁻. Sem um traço de Mg²⁺, o EBT vira antes do ponto.",
+        "texto": "As constantes de formação com o EBT são $K_f(\\text{CaIn}^-) = 2{,}5\\times10^{5}$ e $K_f(\\text{MgIn}^-) = 1{,}0\\times10^{7}$. A faixa de viragem fica em pMg $= 5{,}4 \\pm 1$ e pCa $= 3{,}8 \\pm 1$ (pH 10).\nSó com Ca²⁺ o indicador começa a virar com Ca²⁺ ainda alto: a cor arrasta do vinho ao azul antes do ponto de equivalência. Com um traço de Mg-EDTA, o Ca²⁺ desloca o Mg²⁺ e o EDTA só o retira do indicador no fim.\nNa água natural já há Mg²⁺, então a viragem sai nítida.",
+        "fonte": "Skoog-Fund8 Exemplo 17.5 p. 485 e p. 486–487",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "De mL a mg/L",
+        "curto": "n(EDTA) = c·V; dureza = c·V·M(CaCO₃)·1000/V(amostra), em mg/L de CaCO₃.",
+        "texto": "O EDTA reage 1:1 com Ca²⁺ e Mg²⁺. Por convenção, toda a dureza é dita em mg/L de $\\ce{CaCO3}$:\n$$\\text{dureza} = \\dfrac{c_{EDTA}\\,V_{EDTA}\\,M_{CaCO_3}\\,1000}{V_{amostra}}$$\ncom $M = 100{,}09\\ \\text{g/mol}$. Exemplo: 0,01250 mol/L × 18,40 mL em 50,00 mL dá 460,4 mg/L.",
+        "fonte": "Skoog-Fund8 Seção 17D.9 p. 489–490",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias.",
+    "cartoes": [
+      {
+        "id": "t-ph",
+        "tipo": "teoria",
+        "pergunta": "O que acontece se você tentar a titulação em pH 5 em vez de pH 10?",
+        "cenarios": [
+          { "texto": "α4 despenca (≈ 10⁻⁷), K' fica pequena e não há salto nem azul nítido.", "correto": true, "porque": "Em pH 5, α4 ≈ 3,5×10⁻⁷ e K'(MgY) cai a ≈ 10²: abaixo do critério para um ponto final; o EBT ainda fica na forma vermelha H₂In⁻ (Skoog-Fund8 p. 472 e 484)." },
+          { "texto": "A reação fica mais completa, porque há mais H⁺ para ajudar o EDTA.", "correto": false, "porque": "O H⁺ compete com o metal pelo Y⁴⁻: mais H⁺ deixa menos Y⁴⁻ livre." },
+          { "texto": "Só o cálcio precipita como hidróxido.", "correto": false, "porque": "Em pH 5 não há hidróxido de cálcio; o problema é a fração α4 e o indicador." }
+        ],
+        "explicacao": "É o que o tampão de pH 10 resolve: mantém α4 alta e segura o pH enquanto a reação libera H⁺."
+      },
+      {
+        "id": "m-mg",
+        "tipo": "metodologia",
+        "pergunta": "Por que se junta um traço de Mg-EDTA ao padrão de CaCO₃ antes do EBT?",
+        "cenarios": [
+          { "texto": "CaIn⁻ é pouco estável e vira cedo; o Mg²⁺ garante a viragem exatamente no fim.", "correto": true, "porque": "K_f(CaIn⁻) = 2,5×10⁵ é 40 vezes menor que K_f(MgIn⁻): sem Mg²⁺ a cor arrasta antes do ponto (Skoog-Fund8 p. 485–487)." },
+          { "texto": "O magnésio aumenta a solubilidade do CaCO₃.", "correto": false, "porque": "O CaCO₃ já foi dissolvido em HCl; o Mg-EDTA serve ao indicador." },
+          { "texto": "Para o EDTA ficar mais forte.", "correto": false, "porque": "O Mg-EDTA não muda a quantidade de EDTA que o Ca²⁺ consome: o Ca²⁺ desloca o Mg²⁺ e o EDTA devolvido reage depois." }
+        ],
+        "explicacao": "Na água de torneira o Mg²⁺ já existe, e por isso a amostra dispensa o Mg-EDTA."
+      },
+      {
+        "id": "m-rapido",
+        "tipo": "metodologia",
+        "pergunta": "Perto do ponto final, por que titular devagar, sob agitação?",
+        "cenarios": [
+          { "texto": "A troca MgIn⁻ → MgY²⁻ é lenta; com pressa a cor atrasa e você passa do ponto.", "correto": true, "porque": "A troca de ligante no indicador leva alguns segundos; sem esperar, o V anotado sai maior que o verdadeiro (Skoog-Fund8 p. 485)." },
+          { "texto": "Para o EDTA não esquentar.", "correto": false, "porque": "A reação é pouco exotérmica; temperatura não é o motivo." },
+          { "texto": "Para o tampão não se esgotar.", "correto": false, "porque": "O tampão tem muita folga; o que atrasa é a cinética da troca no indicador." }
+        ],
+        "explicacao": "Mesma lógica de pingar perto do fim em qualquer titulação visual: o olho espera a cor, a química nem sempre acompanha."
+      }
+    ],
+    "revisao": "ia"
+  }
+}

@@ -1,0 +1,49 @@
+---
+// clae-analgesicos.astro — Bancada A-5 do laboratório virtual:
+// cafeína, paracetamol e ácido acetilsalicílico num comprimido, por SPE C18 e CLAE-UV isocrática.
+// A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena
+// (ilha BancadaClae, carrega ao aparecer na tela). Estado: em breve (conferência pendente).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaClae from '../../components/lab/bancada/BancadaClae.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Analgésicos por CLAE: SPE e cromatograma" descricao="Limpe o extrato de um comprimido num cartucho C18, injete no cromatógrafo e mexa na porcentagem de acetonitrila para ver paracetamol, cafeína e ácido acetilsalicílico andarem e se juntarem.">
+  <div class="container pagina">
+  <h1>Analgésicos num comprimido: SPE e CLAE-UV</h1>
+  <p class="texto"><span class="etiqueta-em-breve">Em breve: aguardando conferência</span> Quanto de cafeína e de analgésico há num comprimido? Como separar substâncias que saem juntas? Prepare o extrato, limpe no cartucho C18 e mexa na fase móvel para ver os picos andarem.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaClae client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/clae-analgesicos.json</code> (provisórios, <code>revisao: ia</code>). O comprimido é fictício; retenção, pH e pratos vêm do modelo didático do módulo de CLAE (exemplo nosso); protocolo real, λ de cada composto, pKa de paracetamol e cafeína e valores do SPE estão <code>[PENDENTE_FONTE]</code>.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+  .etiqueta-em-breve {
+    display: inline-block;
+    margin-right: var(--espaco-2);
+    padding: 2px var(--espaco-3);
+    border-radius: var(--raio-pilula);
+    background: var(--aviso-suave);
+    color: var(--aviso);
+    font-size: var(--tamanho-legenda);
+    font-weight: 600;
+  }
+</style>

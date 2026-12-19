@@ -1,0 +1,179 @@
+{
+  "_leia": "Dados da bancada A-6b (Cd²⁺, Pb²⁺ e Cu²⁺ em água por voltametria de redissolução anódica de pulso diferencial, DPASV, com adição de padrão). Constantes de literatura têm fonte; as escolhas da simulação estão declaradas em `simulacao`. Béquer, chapa, bombonas e peças comuns vêm de pecas-*.json e titulacao-acido-base.json.",
+  "fonte_geral": "Skoog et al., Princípios de Análise Instrumental (Inst5), cap. 25, p. 568–569, 576 e 590–592; Skoog et al., Fundamentos de Química Analítica (Fund8), cap. 23, p. 709–712; src/lib/instrumental-voltametria.ts (M12)",
+  "revisao": "ia",
+  "reagentes": {
+    "massa_molar_g_mol": {
+      "cd": { "valor": 112.411, "fonte": "src/data/instrumental-voltametria.json (tabela do Inst5)", "revisao": "ia" },
+      "pb": { "valor": 207.2, "fonte": "src/data/instrumental-voltametria.json (tabela do Inst5)", "revisao": "ia" },
+      "cu": { "valor": 63.546, "fonte": "src/data/instrumental-voltametria.json (tabela do Inst5)", "revisao": "ia" }
+    },
+    "potencial_de_pico_V": {
+      "cd": { "valor": -0.6, "fonte": "Inst5 p. 590 (Cd começa a oxidar perto de −0,6 V); referência Ag/AgCl [PENDENTE_FONTE]", "revisao": "ia" },
+      "pb": { "valor": -0.4, "fonte": "[PENDENTE_FONTE] o livro só dá o E½ polarográfico (Inst5 Tab. 25-1, p. 584: −0,40 V vs ECS); usado como aproximação", "revisao": "ia" },
+      "cu": { "valor": -0.1, "fonte": "Inst5 p. 590 (Cu perto de −0,1 V); referência [PENDENTE_FONTE]", "revisao": "ia" }
+    },
+    "ordem_dos_picos": { "valor": "Zn → Cd → Pb → Cu (potencial crescente de oxidação)", "fonte": "Inst5 Fig. 25-33, p. 591", "revisao": "ia" },
+    "potencial_de_deposicao_V": { "valor": -1.0, "fonte": "Inst5 p. 590; Fund8 p. 709–711 (cerca de −1 V)", "revisao": "ia" },
+    "repouso_s": { "valor": 30, "fonte": "Inst5 p. 590; Fund8 p. 710", "revisao": "ia" },
+    "purga_n2": { "valor": "vários minutos de N₂ borbulhado, depois fluxo sobre a solução", "fonte": "Inst5 Seção 25C-3, p. 576", "revisao": "ia" },
+    "protocolo": { "valor": "[PENDENTE_FONTE]", "nota": "Eletrólito suporte exato, massa/volume do filme ou da gota de Hg e parâmetros de DPASV do protocolo real (Seção 37M do Fund8, só no CD-ROM; ou método EPA/APHA).", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
+    "fonte": "escolhas do site para a simulação (declaradas aqui)",
+    "revisao": "ia",
+    "volume_celula_mL": 25,
+    "nota_volume": "o eletrólito suporte entra como sólido (KNO₃), sem mudar o volume",
+    "padrao_misto_ppb": 2000,
+    "volume_adicao_mL": 0.1,
+    "n_adicoes": 2,
+    "verdadeiro_ppb": { "cd": 8, "pb": 15, "cu": 20 },
+    "sensibilidade_uA_por_ppb_60s": { "cd": 0.03, "pb": 0.045, "cu": 0.025 },
+    "nota_sensibilidade": "altura do pico ∝ tempo de deposição × concentração (Inst5 p. 590); as constantes são escolhidas",
+    "tempos_deposicao_s": [60, 120, 240],
+    "tempo_inicial_s": 120,
+    "janela_varredura_V": [-0.8, 0.1],
+    "passo_V": 0.005,
+    "largura_pico_V": 0.035,
+    "base_uA": 0.04,
+    "inclinacao_base_uA_por_V": 0.03,
+    "ruido_uA": 0.004,
+    "tau_purga_s": 100,
+    "o2_limite": 0.1,
+    "o2_apos_adicao": 0.25,
+    "o2_base_uA": 0.9,
+    "o2_ruido_uA": 0.05,
+    "fator_ruido_sem_repouso": 3,
+    "fator_ruido_agitada": 6,
+    "fator_agitacao_ausente": 0.4,
+    "passo_purga_s": 60,
+    "erro_aceitavel_pct": 5
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "medidas", "nome": "solução da célula com Cd²⁺, Pb²⁺ e Cu²⁺", "tratamento": "bombona de metais pesados aquosos; nunca na pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
+      { "id": "mercurio", "nome": "mercúrio do eletrodo e gotas recolhidas", "tratamento": "frasco selado de resíduo de mercúrio, para destinação especial; nunca na pia nem no lixo comum", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "amostra (água com Cd²⁺, Pb²⁺ e Cu²⁺)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=cadmium%20nitrate" },
+      { "nome": "eletrólito suporte (KNO₃)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=potassium%20nitrate" },
+      { "nome": "padrão misto (nitratos de Cd, Pb e Cu, 2 mg/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=lead%20nitrate" },
+      { "nome": "mercúrio (eletrodo de trabalho)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=mercury" },
+      { "nome": "nitrogênio (cilindro)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=nitrogen" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json.",
+    "celula": { "diametro_mm": 32, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "célula de vidro para 25 mL de solução", "fonte": "[PENDENTE_FONTE] célula comercial com tampa de 5 furos; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "potenciostato": { "corpo_cm": [24, 10, 17], "fonte": "[PENDENTE_FONTE] potenciostato genérico de bancada, sem marca", "proporcao_aproximada": true, "revisao": "ia" },
+    "cilindro_n2": { "diametro_cm": 9, "altura_cm": 45, "fonte": "[PENDENTE_FONTE] cilindro de gás de laboratório com regulador; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "rotulos_frascos": {
+      "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
+      "itens": [
+        { "alvo": "frasco-amostra", "nome": "Água contaminada (amostra)", "formula": "Cd²⁺ Pb²⁺ Cu²⁺", "pictogramas": ["GHS06", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] amostra didática simulada; Cd e Pb são tóxicos", "revisao": "ia" },
+        { "alvo": "frasco-eletrolito", "nome": "KNO₃ (eletrólito suporte)", "formula": "KNO3", "pictogramas": ["GHS03"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação do sal", "revisao": "ia" },
+        { "alvo": "frasco-padrao", "nome": "Padrão misto 2 mg/L", "formula": "Cd/Pb/Cu(NO3)2", "pictogramas": ["GHS06", "GHS08", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-hg", "nome": "Mercúrio (eletrodo)", "formula": "Hg", "pictogramas": ["GHS06", "GHS08", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] PubChem", "revisao": "ia" }
+      ]
+    },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Depositar, repousar, redissolver",
+        "curto": "Em −1,0 V o metal se reduz e se acumula no Hg; 30 s de repouso; a varredura anódica o devolve em picos.",
+        "texto": "A redissolução anódica tem três tempos (Skoog-Inst5, p. 590–592; Skoog-Fund8, p. 709–711).\n1) Deposição, em potencial constante de cerca de $-1{,}0\\ \\text{V}$, sob agitação: $\\ce{M^2+ + 2e- -> M(Hg)}$. O metal se concentra no mercúrio, centenas de vezes mais que na solução. Só uma fração pequena do analito é depositada.\n2) Repouso de uns $30\\ \\text{s}$ sem agitar: a concentração no amálgama se uniformiza e a convecção para.\n3) Redissolução: varredura no sentido anódico (pulso diferencial). $\\ce{M(Hg) -> M^2+ + 2e-}$ em potenciais crescentes: Zn, Cd, Pb, Cu. A altura do pico é proporcional ao que foi depositado.",
+        "fonte": "Skoog-Inst5 p. 590–592; Skoog-Fund8 p. 709–711",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Por que chega a ppb",
+        "curto": "Pré-concentração (100–1000×) e pulso diferencial (corrente capacitiva descartada).",
+        "texto": "Uma varredura comum tem limite perto de $10^{-5}\\ \\text{mol L}^{-1}$. Na redissolução entram dois ganhos:\n• A deposição acumula o analito no volume minúsculo do eletrodo: o sinal cresce com o tempo ($i_p \\propto t_{\\text{dep}}$, Skoog-Inst5 p. 590).\n• O pulso diferencial mede a corrente no fim do pulso, quando a corrente de carga da dupla camada já decaiu, e subtrai a de antes dele (Skoog-Inst5 p. 586–588).\nJuntos levam o limite a $10^{-7}$ a $10^{-9}\\ \\text{mol L}^{-1}$ (Skoog-Inst5 p. 590).",
+        "fonte": "Skoog-Inst5 p. 586–590",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "O oxigênio atrapalha",
+        "curto": "O₂ dissolvido se reduz em duas ondas largas; só N₂ por vários minutos deixa o fundo limpo.",
+        "texto": "O oxigênio dissolvido se reduz em duas ondas: $\\ce{O2 + 2H+ + 2e- <=> H2O2}$ e $\\ce{H2O2 + 2H+ + 2e- <=> 2H2O}$ (Skoog-Inst5, p. 576, Fig. 25-13). A corrente de fundo sobe e esconde picos de $\\mu\\text{g L}^{-1}$.\nRemove-se o $\\ce{O2}$ borbulhando $\\ce{N2}$ por vários minutos e, depois, mantendo o gás SÓ sobre a solução (cobertor). Borbulhar durante a varredura agita a solução e enche os picos de ruído.\nAo abrir a célula para adicionar padrão, entra oxigênio de novo: purgue outra vez.",
+        "fonte": "Skoog-Inst5 Seção 25C-3, p. 576",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Três eletrodos",
+        "curto": "Trabalho (Hg), referência (Ag/AgCl) e contra-eletrodo (Pt): a corrente não passa pela referência.",
+        "texto": "O potenciostato controla o potencial do eletrodo de trabalho em relação à referência $\\ce{Ag/AgCl}$, mas a corrente passa pelo contra-eletrodo de platina: assim a referência não se polariza (Skoog-Inst5, Fig. 25-2 e 25-3, p. 568–569).\nO eletrólito suporte em excesso reduz a queda ôhmica e elimina a migração dos cátions, de modo que o transporte é por difusão e convecção.\nA célula desta bancada é genérica (sem marca); o eletrodo de trabalho é uma gota ou filme de mercúrio, por isso o resíduo vai a um frasco selado.",
+        "fonte": "Skoog-Inst5 p. 568–569",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias.",
+    "cartoes": [
+      {
+        "id": "t-ppb",
+        "tipo": "teoria",
+        "pergunta": "Uma varredura comum só vê cerca de 10⁻⁵ mol/L. Por que a DPASV mede 10 ppb?",
+        "cenarios": [
+          { "texto": "A deposição acumula o metal no eletrodo (100–1000×) e o pulso diferencial descarta a corrente capacitiva.", "correto": true, "porque": "Pré-concentração e amostragem de corrente no fim do pulso são os dois ganhos (Skoog-Inst5 p. 586–590)." },
+          { "texto": "A agitação durante a varredura acelera os elétrons no fio.", "correto": false, "porque": "Agitar durante a varredura só cria ruído convectivo; os elétrons não ficam mais rápidos." }
+        ],
+        "explicacao": "Quanto mais tempo de deposição, mais metal no eletrodo e maior o pico, em troca de tempo de análise.",
+        "fonte": "Skoog-Inst5 p. 586–590",
+        "revisao": "ia"
+      },
+      {
+        "id": "m-adicao",
+        "tipo": "metodologia",
+        "pergunta": "Por que o tempo de deposição e a agitação têm de ser idênticos na amostra e nas adições de padrão?",
+        "cenarios": [
+          { "texto": "Só uma fração do analito se deposita; a altura do pico depende do tempo, da área e da agitação, então mudar um deles quebra a proporção com a concentração.", "correto": true, "porque": "A deposição não é exaustiva: a quantidade acumulada vale D·A·c·t/δ (Skoog-Inst5 p. 590)." },
+          { "texto": "Porque o potenciostato só aceita um tempo por sessão.", "correto": false, "porque": "O aparelho aceita qualquer tempo; a restrição vem da química." }
+        ],
+        "explicacao": "Na adição de padrão a inclinação é medida na própria amostra; por isso as condições têm de ficar fixas.",
+        "fonte": "Skoog-Inst5 p. 590",
+        "revisao": "ia"
+      },
+      {
+        "id": "s-hg",
+        "tipo": "seguranca",
+        "pergunta": "Uma gota de mercúrio caiu no tampo. O que fazer?",
+        "cenarios": [
+          { "texto": "Recolher com cuidado (nunca aspirar com aspirador) e guardar no frasco selado de resíduo de mercúrio, avisando o responsável.", "correto": true, "porque": "O vapor de Hg é tóxico e bioacumulativo; o resíduo exige destinação especial [PENDENTE_FONTE: norma da instituição]." },
+          { "texto": "Lavar com água na pia.", "correto": false, "porque": "O mercúrio vai ao esgoto e ao ambiente; nunca vai à pia." }
+        ],
+        "explicacao": "Por isso há variantes com filme de bismuto, bem menos tóxico, e por isso o mercúrio tem frasco próprio.",
+        "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição; PubChem (mercúrio)",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "demonstracao": {
+    "_leia": "Legenda e câmera de cada passo da demonstração (chaves = ids do roteiro narrado do motor).",
+    "passos": {
+      "fichas": { "camera": "frasco-hg", "legenda": "Antes de abrir qualquer frasco, as fichas: Cd²⁺ e Pb²⁺ são tóxicos e o mercúrio é muito tóxico e bioacumulativo. Óculos, jaleco e luvas; nada disso vai à pia." },
+      "previsao": { "camera": "potenciostato", "legenda": "Uma aposta: se eu dobrar o tempo de deposição, o pico dobra? Apostamos que sim: a quantidade depositada cresce com o tempo." },
+      "montar": { "camera": "bequer", "legenda": "25 mL de amostra e o eletrólito suporte na célula, e os três eletrodos mergulhados: trabalho (Hg), referência Ag/AgCl e contra-eletrodo de Pt." },
+      "purgar": { "camera": "cilindro-n2", "legenda": "N₂ borbulhando por vários minutos tira o O₂ dissolvido; depois a válvula passa para o cobertor, com o gás só por cima da solução." },
+      "corridas": { "camera": "potenciostato", "legenda": "Três corridas com a MESMA deposição (120 s a −1,0 V sob agitação), 30 s de repouso e varredura anódica: amostra, +1 adição e +2 adições do padrão misto. Os picos de Cd, Pb e Cu crescem a cada adição." },
+      "resultado": { "camera": "potenciostato", "legenda": "Para cada metal, a reta altura × concentração adicionada corta o eixo x em −c da amostra: c = b/m. Os três teores saem com erro de poucos por cento." },
+      "residuos": { "camera": "bombonas", "legenda": "A solução da célula vai à bombona de metais pesados e o mercúrio ao frasco selado. Nada vai para a pia." }
+    }
+  }
+}

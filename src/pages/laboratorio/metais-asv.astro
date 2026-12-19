@@ -1,0 +1,49 @@
+---
+// metais-asv.astro — Bancada A-6b do laboratório virtual:
+// Cd²⁺, Pb²⁺ e Cu²⁺ em água por DPASV com adição de padrão.
+// A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena
+// (ilha BancadaMetais, carrega ao aparecer na tela). Estado: em breve (conferência pendente).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaMetais from '../../components/lab/bancada/BancadaMetais.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Metais-traço por redissolução anódica" descricao="Purgue a célula com N₂, deposite Cd, Pb e Cu no mercúrio e meça os picos de redissolução por adição de padrão, em partes por bilhão.">
+  <div class="container pagina">
+  <h1>Metais-traço por voltametria de redissolução</h1>
+  <p class="texto"><span class="etiqueta-em-breve">Em breve: aguardando conferência</span> Há metais pesados em partes por bilhão nesta água? Acumule Cd, Pb e Cu no eletrodo de mercúrio, redissolva-os em picos e quantifique por adição de padrão.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaMetais client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/metais-asv.json</code> (provisórios, <code>revisao: ia</code>). Teores da amostra, sensibilidades, ruído, tempo de purga e potenciais de pico do Pb são escolhas didáticas da simulação; o protocolo real (eletrólito, filme de Hg, Seção 37M) e a referência dos potenciais estão <code>[PENDENTE_FONTE]</code>.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+  .etiqueta-em-breve {
+    display: inline-block;
+    margin-right: var(--espaco-2);
+    padding: 2px var(--espaco-3);
+    border-radius: var(--raio-pilula);
+    background: var(--aviso-suave);
+    color: var(--aviso);
+    font-size: var(--tamanho-legenda);
+    font-weight: 600;
+  }
+</style>

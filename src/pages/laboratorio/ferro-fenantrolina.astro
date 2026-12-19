@@ -1,0 +1,49 @@
+---
+// ferro-fenantrolina.astro — Bancada A-4 do laboratório virtual:
+// ferro(II) com 1,10-fenantrolina a 510 nm, curva externa × adição de padrão.
+// A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena
+// (ilha BancadaFerro, carrega ao aparecer na tela). Estado: em breve (conferência pendente).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaFerro from '../../components/lab/bancada/BancadaFerro.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Ferro com fenantrolina: duas curvas" descricao="Meça ferro numa amostra com matriz pelo [Fe(phen)₃]²⁺ em 510 nm e compare a curva externa com a adição de padrão no mesmo gráfico.">
+  <div class="container pagina">
+  <h1>Ferro com fenantrolina: curva externa × adição de padrão</h1>
+  <p class="texto"><span class="etiqueta-em-breve">Em breve: aguardando conferência</span> Quanto ferro há na amostra quando a matriz atrapalha? Meça a cor do [Fe(phen)₃]²⁺ em 510 nm por dois métodos e veja as inclinações das duas retas discordarem.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaFerro client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/ferro-fenantrolina.json</code> (provisórios, <code>revisao: ia</code>). A matriz, o teor da amostra, o traço de ferro dos reagentes e a luz espúria são escolhas didáticas da simulação; ε exato, volumes de reagentes, pH e tempo de reação (Seção 37N-2) estão <code>[PENDENTE_FONTE]</code>.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+  .etiqueta-em-breve {
+    display: inline-block;
+    margin-right: var(--espaco-2);
+    padding: 2px var(--espaco-3);
+    border-radius: var(--raio-pilula);
+    background: var(--aviso-suave);
+    color: var(--aviso);
+    font-size: var(--tamanho-legenda);
+    font-weight: 600;
+  }
+</style>

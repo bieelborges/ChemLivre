@@ -1,0 +1,168 @@
+{
+  "_leia": "Dados da bancada A-4 (ferro(II) com 1,10-fenantrolina a 510 nm: curva externa × adição de padrão). Constantes de literatura têm fonte; as escolhas da simulação estão declaradas em `simulacao`. O espectrofotômetro, a cubeta e o béquer vêm de co-acac3-bancada.json (mesmo aparelho da Bancada 1).",
+  "fonte_geral": "Skoog et al., Fundamentos de Química Analítica (Fund8), cap. 8 (adição de padrão, p. 214–217), cap. 19 (p. 562) e cap. 26 (p. 798–815); Skoog et al., Princípios de Análise Instrumental (Inst5), cap. 13–14; páginas conforme cada item",
+  "revisao": "ia",
+  "reagentes": {
+    "lambda_max_nm": { "valor": 510, "fonte": "Skoog-Fund8 Fig. 26.4 p. 799 e Prob. 26.26 p. 832–833; Skoog-Inst5 Prob. 14-1 p. 319", "revisao": "ia" },
+    "epsilon_510": { "valor": 11100, "unidade": "L mol⁻¹ cm⁻¹", "fonte": "[PENDENTE_FONTE] ordem de 1,1×10⁴ pela Fig. 26.4 (Fund8 p. 799); o valor exato está na Seção 37N-2 (só no CD-ROM)", "revisao": "ia" },
+    "massa_molar_fe_g_mol": { "valor": 55.845, "fonte": "src/data/estrutura-atomica.json (CRC-84)", "revisao": "ia" },
+    "kf_global": { "valor": "2×10²¹", "fonte": "Skoog-Fund8 Seção 26A.5 p. 815", "revisao": "ia" },
+    "protocolo_37n": { "valor": "[PENDENTE_FONTE]", "nota": "Volumes de hidroxilamina, tampão e fenantrolina e o tempo de reação (Seção 37N-2, CD-ROM; ou APHA 3500-Fe B) ainda não conferidos. A simulação usa quantidades escolhidas e só diz 'junte'.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
+    "fonte": "escolhas do site para a simulação (declaradas aqui)",
+    "revisao": "ia",
+    "estoque_padrao_mg_L": 40,
+    "volume_balao_mL": 50,
+    "volume_amostra_mL": 10,
+    "cx_verdadeiro_mg_L": 6.0,
+    "fator_matriz": 0.8,
+    "nota_matriz": "a matriz do efluente apaga 20% da resposta (inclinação) de TODO balão que contém amostra; a água pura não apaga",
+    "fracao_fe2_amostra": 0.4,
+    "nota_fracao": "60% do ferro da amostra está como Fe³⁺ (só vira cor com o redutor); o padrão (sal de Mohr) é Fe²⁺",
+    "a_branco_reagentes": 0.03,
+    "nota_branco": "traço de ferro nos reagentes: dá A = 0,03 em todo balão e só some com o branco de REAGENTES",
+    "luz_espuria": 0.01,
+    "nota_espuria": "1% de luz espúria: a absorbância aparente satura perto de 2,0 (Skoog-Inst5 cap. 13)",
+    "erro_faces_A": 0.045,
+    "passos_mL": [1, 2, 4],
+    "passo_inicial_mL": 2,
+    "n_baloes_externa": 6,
+    "n_baloes_adicao": 5,
+    "caminho_visual_cm": 3,
+    "a_alerta_alta": 1.5,
+    "erro_aceitavel_pct": 5,
+    "banda": { "centro_nm": 510, "sigma_cm": 1700, "base_epsilon": 300, "nota": "forma gaussiana didática em número de onda, só para calcular a COR; a forma real não foi lida de figura" }
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "medidas", "nome": "soluções dos balões e da cubeta (Fe-fenantrolina, hidroxilamina, acetato)", "tratamento": "bombona A (soluções aquosas de metais e complexos); a fenantrolina é muito tóxica para a vida aquática e não vai à pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
+      { "id": "acido", "nome": "sobra do ácido diluído do estoque de ferro", "tratamento": "bombona B (ácidos aquosos)", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "padrão de Fe²⁺ (sal de Mohr, 40 mg/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=ammonium%20iron(II)%20sulfate" },
+      { "nome": "cloridrato de hidroxilamina", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=hydroxylamine%20hydrochloride" },
+      { "nome": "1,10-fenantrolina", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=1%2C10-phenanthroline" },
+      { "nome": "tampão acetato de sódio", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20acetate" },
+      { "nome": "amostra (efluente com matriz)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=water" },
+      { "nome": "ácido diluído do estoque de ferro", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sulfuric%20acid" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json; espectrofotômetro, cubeta e béquer em co-acac3-bancada.json.",
+    "balao_50mL": { "diametro_mm": 50, "altura_mm": 130, "gargalo_interno_mm": 12, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "[PENDENTE_FONTE] Ø 50 × 130 mm é medida usual de catálogo; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "rotulos_frascos": {
+      "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
+      "itens": [
+        { "alvo": "frasco-padrao", "nome": "Padrão Fe²⁺ 40 mg/L", "formula": "Fe(NH4)2(SO4)2", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-redutor", "nome": "Hidroxilamina·HCl", "formula": "NH2OH·HCl", "pictogramas": ["GHS05", "GHS07", "GHS08", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação do sal; conferir a da solução", "revisao": "ia" },
+        { "alvo": "frasco-fen", "nome": "1,10-Fenantrolina", "formula": "C12H8N2", "pictogramas": ["GHS06", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] códigos H exatos (PubChem)", "revisao": "ia" },
+        { "alvo": "frasco-tampao", "nome": "Tampão acetato", "formula": "CH3COONa", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução", "revisao": "ia" },
+        { "alvo": "frasco-amostra", "nome": "Efluente (amostra)", "formula": "matriz", "pictogramas": [], "palavra": "Atenção", "fonte": "amostra didática simulada", "revisao": "ia" },
+        { "alvo": "frasco-acido", "nome": "Ácido diluído", "formula": "H2SO4(aq)", "pictogramas": ["GHS05"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" }
+      ]
+    },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Por que é tão colorido?",
+        "curto": "Fe²⁺ + 3 phen → [Fe(phen)₃]²⁺ (1:3, octaédrico). A banda em 510 nm é de transferência de carga metal → ligante.",
+        "texto": "Três moléculas de 1,10-fenantrolina, cada uma ligada por dois nitrogênios, cercam o $\\ce{Fe^2+}$: $\\ce{Fe^2+ + 3 phen <=> [Fe(phen)3]^2+}$, com $K_f \\approx 2\\times10^{21}$ (Skoog-Fund8, Seção 26A.5, p. 815).\nA cor vermelho-alaranjada vem de uma absorção por transferência de carga: um elétron do metal salta para um orbital $\\pi^*$ do ligante. Essa transição é permitida e por isso $\\varepsilon$ passa de $10^4\\ \\text{L mol}^{-1}\\text{cm}^{-1}$, muito mais que as bandas $d\\text{–}d$ de $\\ce{[Fe(H2O)6]^2+}$ (Skoog-Fund8 p. 798; Skoog-Inst5 p. 308–309).\nO máximo fica em 510 nm: é lá que se mede.",
+        "fonte": "Skoog-Fund8 p. 798–799 e 815; Skoog-Inst5 p. 308–309",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Beer e a janela de A",
+        "curto": "A = ε b c. A incerteza relativa σc/c é mínima perto de A ≈ 0,43 e explode acima de A ≈ 1,5–2.",
+        "texto": "A lei de Beer–Lambert dá $A = \\varepsilon\\, b\\, c$, com $b = 1{,}00\\ \\text{cm}$ na cubeta.\nO ruído do detector em transmitância $s_T$ vira incerteza em $c$: $\\dfrac{s_c}{c} = \\dfrac{0{,}434\\, s_T}{T\\,\\log T}$ (em módulo). Essa função é mínima em $A = 0{,}434$ e cresce muito quando $T$ fica pequeno, isto é, em $A$ alto (Skoog-Fund8 p. 808–809; Skoog-Inst5 p. 282–284).\nLuz espúria agrava: com 1% de luz que não passa pela amostra, a absorbância aparente nunca passa de 2. Se $A > 1{,}5$, dilua e meça de novo.",
+        "fonte": "Skoog-Fund8 p. 808–809; Skoog-Inst5 cap. 13 p. 280–284",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Adição de padrão",
+        "curto": "Mesmo volume de amostra em cada balão, doses crescentes de padrão: A = m·Vs + b e cx = b·cs/(m·Vx).",
+        "texto": "Em balões do mesmo volume final $V_t$, com a mesma alíquota $V_x$ de amostra e volumes $V_s$ crescentes do padrão (concentração $c_s$): $A = m\\,V_s + b$.\nA reta corta o eixo horizontal em $V_s = -b/m$, e daí $c_x = \\dfrac{b\\,c_s}{m\\,V_x}$ (Skoog-Fund8, Eq. 26.2, p. 804). O $V_t$ aparece igual em $m$ e em $b$ e se cancela.\nComo o analito e os incrementos estão na MESMA matriz, ambos sofrem o mesmo efeito sobre a inclinação. O branco de reagentes continua obrigatório.",
+        "fonte": "Skoog-Fund8 Eq. 26.2–26.3 p. 804; cap. 8 p. 214–217",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Duas retas, dois teores",
+        "curto": "Matriz muda a inclinação: a curva externa (água) lê menos; a adição (matriz) acerta.",
+        "texto": "Na curva externa os padrões estão em água; a amostra, não. Se a matriz muda a inclinação ($m_{\\text{matriz}} \\ne m_{\\text{externa}}$), a interpolação na curva externa dá um erro sistemático proporcional.\nNa adição de padrão a inclinação é medida DENTRO da matriz; a extrapolação até $A = 0$ não depende dela.\nNo gráfico da bancada as duas retas estão nos mesmos eixos: compare as inclinações e onde cada uma corta o eixo.",
+        "fonte": "Skoog-Fund8 cap. 8 p. 211 e 214–217",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias.",
+    "cartoes": [
+      {
+        "id": "m-matriz",
+        "tipo": "metodologia",
+        "pergunta": "As inclinações das duas retas são diferentes. Por que a extrapolação da adição de padrão ainda acerta o teor de ferro?",
+        "cenarios": [
+          { "texto": "Porque todos os pontos estão na mesma matriz da amostra: o analito e as doses de padrão sofrem o mesmo efeito na inclinação.", "correto": true, "porque": "A reta da adição é construída dentro da matriz; a inclinação já carrega o efeito dela, e o intercepto em x depende só da razão b/m (Skoog-Fund8 Eq. 26.2, p. 804)." },
+          { "texto": "Porque a matriz não afeta o padrão adicionado, só o ferro que já estava na amostra.", "correto": false, "porque": "Se a matriz poupasse o padrão, a inclinação medida seria a da água e o método erraria como a curva externa." },
+          { "texto": "Porque a adição de padrão dispensa o branco de reagentes.", "correto": false, "porque": "O branco continua obrigatório: o traço de ferro dos reagentes soma A em todos os balões (Skoog-Fund8 cap. 8, p. 216–217)." }
+        ],
+        "explicacao": "A curva externa assume que padrão e amostra respondem igual; a adição de padrão mede a resposta dentro da amostra.",
+        "fonte": "Skoog-Fund8 Eq. 26.2 p. 804; cap. 8 p. 214–217",
+        "revisao": "ia"
+      },
+      {
+        "id": "t-cor",
+        "tipo": "teoria",
+        "pergunta": "Por que o [Fe(phen)₃]²⁺ absorve mais de cem vezes mais que o [Fe(H₂O)₆]²⁺ no visível?",
+        "cenarios": [
+          { "texto": "A banda em 510 nm é de transferência de carga metal → ligante, permitida; no aquocomplexo só há bandas d–d, proibidas por Laporte.", "correto": true, "porque": "Transições permitidas por spin e simetria têm ε da ordem de 10⁴; as d–d de um complexo octaédrico ficam na faixa de 1 a 100 (Skoog-Fund8 p. 798; Skoog-Inst5 p. 308–309)." },
+          { "texto": "Porque a 1,10-fenantrolina sozinha já é laranja intensa.", "correto": false, "porque": "A fenantrolina livre é incolor; a cor só aparece quando o Fe²⁺ se liga." }
+        ],
+        "explicacao": "Por isso o método é tão sensível: uma solução de poucos mg/L já dá A mensurável.",
+        "fonte": "Skoog-Fund8 p. 798; Skoog-Inst5 p. 308–309",
+        "revisao": "ia"
+      },
+      {
+        "id": "m-janela",
+        "tipo": "metodologia",
+        "pergunta": "Uma solução leu A = 2,35 em 510 nm. O que fazer antes de quantificar?",
+        "cenarios": [
+          { "texto": "Diluir quantitativamente uma alíquota em balão e medir de novo, para ficar em A ≈ 0,2–1,0.", "correto": true, "porque": "Em A alto, T é pequeno: σc/c cresce e a luz espúria achata a curva (Skoog-Fund8 p. 808–809; Skoog-Inst5 p. 280–284)." },
+          { "texto": "Medir em 650 nm, onde A é menor, sem diluir.", "correto": false, "porque": "Fora de 510 nm a sensibilidade cai e a banda do monocromador (20 nm) pega a encosta íngreme da banda: desvio da lei de Beer." }
+        ],
+        "explicacao": "Diluir é a saída: mantém o λ no topo da banda e traz a leitura para a janela de menor incerteza.",
+        "fonte": "Skoog-Fund8 p. 808–809; Skoog-Inst5 p. 280–284",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "demonstracao": {
+    "_leia": "Legenda e câmera de cada passo da demonstração (chaves = ids do roteiro narrado do motor).",
+    "passos": {
+      "fichas": { "camera": "frasco-fen", "legenda": "Antes de abrir qualquer frasco, as fichas: a fenantrolina é tóxica e muito tóxica para a vida aquática, e a hidroxilamina é corrosiva e sensibilizante. Óculos, jaleco e luvas." },
+      "previsao": { "camera": "estante-ext", "legenda": "Antes de medir, uma aposta: se a matriz muda a inclinação, a curva externa vai dar menos, mais ou o mesmo teor? Apostamos em menos." },
+      "preparar": { "camera": "estante-ext", "legenda": "Em lote: 6 balões de 50 mL para a curva externa (água) e 5 para a adição (10,00 mL de amostra em cada). Depois, nesta ordem, hidroxilamina (Fe³⁺ vira Fe²⁺), fenantrolina e tampão acetato; avolumar e esperar a cor." },
+      "lambda": { "camera": "lambda", "legenda": "O seletor vai a 510 nm, o topo da banda de transferência de carga, onde o desvio de Beer por banda larga é mínimo." },
+      "zero": { "camera": "zero", "legenda": "Sem cubeta, o bloqueador fica no feixe: ajustamos 0% T." },
+      "branco": { "camera": "compartimento", "legenda": "O 100% T se ajusta com o branco de REAGENTES (balão sem padrão e sem amostra), que cancela o traço de ferro dos reagentes. Água pura, não." },
+      "medir": { "camera": "cubeta", "legenda": "Medimos os 11 balões segurando a cubeta pelas faces foscas. Todas as leituras ficam entre 0 e 1,6, longe do limite de luz espúria." },
+      "resultado": { "camera": "mostrador", "legenda": "No mesmo gráfico: a reta dos padrões em água e a reta da adição na matriz. A segunda é menos inclinada e, extrapolada, acerta o teor; a primeira lê menos." },
+      "residuos": { "camera": "residuo-metais pesados", "legenda": "As soluções com fenantrolina vão à bombona A; a sobra do ácido, à bombona B. Nada disso vai para a pia." }
+    }
+  }
+}

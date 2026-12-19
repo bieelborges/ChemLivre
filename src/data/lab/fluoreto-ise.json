@@ -1,0 +1,173 @@
+{
+  "_leia": "Dados da bancada A-6a (fluoreto com eletrodo íon-seletivo de LaF₃ e TISAB). Constantes de literatura têm fonte; as escolhas da simulação estão declaradas em `simulacao`. Béquer, pHmetro/medidor, chapa e peças comuns vêm de titulacao-acido-base.json e pecas-*.json.",
+  "fonte_geral": "Skoog et al., Princípios de Análise Instrumental (Inst5), cap. 23, p. 534–536 e 546–547; Skoog et al., Fundamentos de Química Analítica (Fund8), cap. 21, p. 616, 623 e 629–630; src/lib/instrumental-potenciometria.ts (M10)",
+  "revisao": "ia",
+  "reagentes": {
+    "massa_molar_F_g_mol": { "valor": 18.9984, "fonte": "src/data/estrutura-atomica.json (CRC-84)", "revisao": "ia" },
+    "inclinacao_nernst_mV": { "valor": 59.16, "fonte": "Skoog-Inst5 Eq. 23-16, p. 536 (a 25 °C; o livro arredonda para 0,0592 V)", "revisao": "ia" },
+    "alfa_F_nm": { "valor": 0.35, "fonte": "[PENDENTE_FONTE] raio efetivo hidratado do F⁻ na tabela de Debye–Hückel (Skoog-Fund8 Tab. 10.1); usado em γ", "revisao": "ia" },
+    "ka_HF": { "valor": 6.8e-4, "fonte": "[PENDENTE_FONTE] Ka do HF (CRC ou Skoog-Fund8 Apêndice 2); só abaixo de pH 5 muda o resultado", "revisao": "ia" },
+    "k_F_OH": { "valor": 0.1, "fonte": "[PENDENTE_FONTE] coeficiente de seletividade do OH⁻ frente ao F⁻ no cristal de LaF₃ (ordem de 0,1; Skoog-Inst5 p. 536 cita só o OH⁻ como interferente)", "revisao": "ia" },
+    "faixa_linear_mol_L": { "valor": "10⁰ a 10⁻⁶", "fonte": "Skoog-Fund8 cap. 21, p. 616; Skoog-Inst5 p. 536", "revisao": "ia" },
+    "protocolo_tisab": { "valor": "[PENDENTE_FONTE]", "nota": "Molaridades exatas de NaCl, acetato e citrato/CDTA do TISAB (Seção 37J do Fund8, só no CD-ROM). A simulação só usa os três efeitos do TISAB (μ fixa, pH 5–6, descomplexação).", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
+    "fonte": "escolhas do site para a simulação (declaradas aqui)",
+    "revisao": "ia",
+    "padroes_mg_L": [0.1, 1, 10],
+    "volume_alicota_mL": 25,
+    "volume_diluente_mL": 25,
+    "cx_verdadeiro_mg_L": 0.8,
+    "nota_cx": "teor didático da água de poço; limite de potabilidade [PENDENTE_FONTE]",
+    "ph_amostra": 7.4,
+    "ph_padrao": 6.0,
+    "ph_tisab": 5.5,
+    "ph_acido": 3.2,
+    "ph_basico": 10,
+    "mu_tisab_celula_mol_L": 0.5,
+    "nota_mu": "μ da célula com TISAB 1:1 (NaCl em excesso); valor escolhido, receita real [PENDENTE_FONTE]",
+    "mu_amostra_mol_L": 0.01,
+    "amostra_tem_al": true,
+    "fracao_F_livre_com_Al_sem_tisab": 0.35,
+    "nota_al": "65% do F⁻ preso a Al³⁺ quando não há citrato/CDTA; valor escolhido (a especiação real depende de pH e [Al])",
+    "L_mV": -280,
+    "nota_L": "constante L da Eq. 23-16 contra Ag/AgCl, escolhida (muda de eletrodo para eletrodo)",
+    "eficiencia_inclinacao": 0.985,
+    "ruido_mV": 0.3,
+    "tau_s": 8,
+    "estavel_apos_tau": 5,
+    "fator_sem_agitacao": 3,
+    "erro_aceitavel_pct": 5
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "medidas", "nome": "soluções dos béqueres (NaF, TISAB, amostra)", "tratamento": "bombona de aquosos com fluoretos (neutro/alcalino): nunca acidificar forte nem guardar em vidro; nada vai à pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
+      { "id": "ajuste", "nome": "sobra do ácido e da base de ajuste de pH", "tratamento": "bombona de ácidos e bases aquosos", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "padrões de NaF (0,1; 1,0; 10 mg/L de F⁻)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20fluoride" },
+      { "nome": "TISAB (NaCl, acetato, citrato/CDTA)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20chloride" },
+      { "nome": "amostra (água de poço com Al³⁺)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=aluminium%20ion" },
+      { "nome": "HNO₃ diluído (ajuste de pH)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=nitric%20acid" },
+      { "nome": "NaOH diluído (ajuste de pH)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20hydroxide" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json.",
+    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819", "fonte": "[PENDENTE_FONTE] na prática o béquer é de polipropileno (F⁻ ataca o vidro); proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "fonte": "[PENDENTE_FONTE] medidor de bancada em modo mV com ISE de LaF₃ genéricos", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "rotulos_frascos": {
+      "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
+      "itens": [
+        { "alvo": "frasco-p01", "nome": "Padrão F⁻ 0,1 mg/L", "formula": "NaF(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída (o sal é tóxico)", "revisao": "ia" },
+        { "alvo": "frasco-p1", "nome": "Padrão F⁻ 1,0 mg/L", "formula": "NaF(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída (o sal é tóxico)", "revisao": "ia" },
+        { "alvo": "frasco-p10", "nome": "Padrão F⁻ 10 mg/L", "formula": "NaF(aq)", "pictogramas": ["GHS06"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução", "revisao": "ia" },
+        { "alvo": "frasco-tisab", "nome": "TISAB", "formula": "NaCl/AcO⁻/citrato", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] depende do quelante", "revisao": "ia" },
+        { "alvo": "frasco-amostra", "nome": "Água de poço (amostra)", "formula": "F⁻ + Al³⁺", "pictogramas": [], "palavra": "Atenção", "fonte": "amostra didática simulada", "revisao": "ia" },
+        { "alvo": "frasco-acido", "nome": "HNO₃ 0,1 mol/L", "formula": "HNO3(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-base", "nome": "NaOH 0,1 mol/L", "formula": "NaOH(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" }
+      ]
+    },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "O cristal que só deixa F⁻ passar",
+        "curto": "LaF₃ dopado com Eu²⁺ tem vacâncias: F⁻ salta de uma para outra. E = L − 0,0592·log a(F⁻).",
+        "texto": "A membrana é um monocristal de $\\ce{LaF3}$ dopado com $\\ce{EuF2}$. O $\\ce{Eu^2+}$ no lugar do $\\ce{La^3+}$ deixa vacâncias de ânion, e o $\\ce{F-}$ salta de vacância em vacância: é a única espécie móvel, por isso o eletrodo é seletivo.\nNa face da solução vale o equilíbrio $\\ce{LaF3 <=> LaF2+ + F-}$. O potencial segue $E = L - \\dfrac{2{,}303\\,RT}{F}\\log a_{\\ce{F-}} = L + 0{,}0592\\,\\text{pF}$ (Skoog-Inst5, Eq. 23-16, p. 536).\nO sinal é o contrário do de um cátion: mais $\\ce{F-}$ deixa $E$ mais NEGATIVO, cerca de $-59\\ \\text{mV}$ por década.",
+        "fonte": "Skoog-Inst5 cap. 23, Eq. 23-16, p. 536",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "As 3 funções do TISAB",
+        "curto": "Fixa a força iônica, tampona em pH 5–6 e solta o F⁻ preso a Al³⁺/Fe³⁺ (citrato/CDTA).",
+        "texto": "O eletrodo responde à ATIVIDADE do $\\ce{F-}$ livre, não à concentração. O TISAB (diluição 1:1) faz três coisas ao mesmo tempo (Skoog-Fund8, p. 630; Skoog-Inst5, p. 546–547):\n1) Excesso de $\\ce{NaCl}$ fixa a força iônica $\\mu$, então $\\gamma_{\\ce{F-}}$ é o mesmo em padrões e amostra e entra na constante $L$: dá para calibrar direto em concentração.\n2) Tampão acetato mantém pH entre 5 e 6.\n3) Citrato ou CDTA prende $\\ce{Al^3+}$ e $\\ce{Fe^3+}$, que sem ele sequestrariam o $\\ce{F-}$ em complexos que o eletrodo não vê.",
+        "fonte": "Skoog-Fund8 p. 630; Skoog-Inst5 p. 546–547",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "A janela de pH 5–8",
+        "curto": "pH < 5: F⁻ vira HF, que o eletrodo não vê. pH > 8: OH⁻ entra no cristal e finge ser F⁻.",
+        "texto": "Em pH baixo, $\\ce{F- + H+ <=> HF}$: o $\\text{HF}$ molecular não é detectado e a leitura subestima o fluoreto total.\nEm pH alto, o $\\ce{OH-}$ compete pelas vacâncias do cristal e soma ao sinal: $a_{\\text{ap}} = a_{\\ce{F-}} + k_{\\ce{F-},\\ce{OH-}}\\,a_{\\ce{OH-}}$ (forma de Nikolsky–Eisenman, Skoog-Inst5 Eq. 23-15, p. 534). O resultado é um patamar falso de fluoreto alto.\nSó entre pH 5 e 8 o eletrodo lê o $\\ce{F-}$ livre. O TISAB segura o pH em torno de 5,5.",
+        "fonte": "Skoog-Inst5 p. 534 e 536; Skoog-Fund8 p. 616",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "O medidor precisa ser quase um circuito aberto",
+        "curto": "A membrana tem resistência alta; o medidor com entrada ≥ 10¹¹–10¹² Ω lê o potencial sem puxar corrente.",
+        "texto": "Uma membrana de cristal tem resistência elevada. O medidor e a célula formam um divisor de tensão: se $R_{\\text{medidor}} = R_{\\text{célula}}$, o erro de carga é de $-50\\%$; com razão 10, $\\approx -9\\%$; com razão $\\ge 1000$, abaixo de $0{,}1\\%$ (Skoog-Fund8, Recuadro 21.4, p. 623).\nPor isso o mesmo medidor do pHmetro (entrada $> 10^{11}\\ \\Omega$), no modo mV, serve ao eletrodo de fluoreto. Por dentro do eletrodo de vidro: veja a página de equipamentos.",
+        "fonte": "Skoog-Fund8 Recuadro 21.4, p. 623",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias.",
+    "cartoes": [
+      {
+        "id": "t-sinal",
+        "tipo": "teoria",
+        "pergunta": "Do padrão de 0,1 mg/L para o de 10 mg/L (100 vezes mais F⁻), o potencial subiu ou caiu, e quantos mV?",
+        "cenarios": [
+          { "texto": "Caiu cerca de 118 mV (−2 × 59 mV), porque o F⁻ é ânion: z = −1.", "correto": true, "porque": "Para ânion, E = L − 0,0592·log a(F⁻) (Skoog-Inst5 Eq. 23-16, p. 536); duas décadas a mais de F⁻ dão ≈ −118 mV." },
+          { "texto": "Subiu cerca de 118 mV, como num cátion.", "correto": false, "porque": "O sinal da inclinação acompanha a carga: cátion sobe, ânion cai." },
+          { "texto": "Caiu só 59 mV, porque o TISAB divide a concentração por 2.", "correto": false, "porque": "A diluição 1:1 vale igual para padrões e amostra: a razão entre eles continua 100× (duas décadas)." }
+        ],
+        "explicacao": "Mais fluoreto, potencial mais negativo: a reta E × log c tem inclinação negativa.",
+        "fonte": "Skoog-Inst5 Eq. 23-16, p. 536",
+        "revisao": "ia"
+      },
+      {
+        "id": "m-tisab",
+        "tipo": "metodologia",
+        "pergunta": "A mesma amostra, medida com água em vez de TISAB, leu menos fluoreto. Por quê?",
+        "cenarios": [
+          { "texto": "O Al³⁺ da amostra prende parte do F⁻ (o eletrodo só vê o livre) e a força iônica, diferente da dos padrões, muda γ.", "correto": true, "porque": "O citrato/CDTA do TISAB solta o F⁻ do Al³⁺ e iguala μ: sem ele, o sinal não corresponde à reta de calibração (Skoog-Inst5 p. 546–547)." },
+          { "texto": "O eletrodo se desgasta mais em água do que em TISAB.", "correto": false, "porque": "O tempo de exposição foi o mesmo; a diferença vem da química da solução, não do desgaste." }
+        ],
+        "explicacao": "O TISAB não é um \"aditivo opcional\": é parte do método, porque padrões e amostra precisam ter o mesmo meio.",
+        "fonte": "Skoog-Inst5 p. 546–547; Skoog-Fund8 p. 630",
+        "revisao": "ia"
+      },
+      {
+        "id": "t-ph",
+        "tipo": "teoria",
+        "pergunta": "Por que o TISAB mantém o pH em 5–6, e não em 2 ou 11?",
+        "cenarios": [
+          { "texto": "Abaixo de 5 o F⁻ vira HF (que o eletrodo não vê); acima de 8 o OH⁻ compete na membrana e finge ser F⁻.", "correto": true, "porque": "As duas interferências de pH do eletrodo de LaF₃ (Skoog-Inst5 p. 536; Skoog-Fund8 p. 616)." },
+          { "texto": "Porque o NaCl precipita fora dessa faixa.", "correto": false, "porque": "O NaCl é muito solúvel em qualquer pH da bancada; o que muda é a especiação do fluoreto." }
+        ],
+        "explicacao": "Tamponar em pH 5–6 deixa quase todo o fluoreto na forma F⁻ e sem OH⁻ suficiente para interferir.",
+        "fonte": "Skoog-Inst5 p. 536; Skoog-Fund8 p. 616",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "demonstracao": {
+    "_leia": "Legenda e câmera de cada passo da demonstração (chaves = ids do roteiro narrado do motor).",
+    "passos": {
+      "fichas": { "camera": "frasco-p10", "legenda": "Antes de abrir qualquer frasco, as fichas: o fluoreto de sódio é tóxico e o ácido nítrico, corrosivo. Óculos, jaleco e luvas; béquer de plástico, porque o F⁻ ataca o vidro." },
+      "previsao": { "camera": "phmetro", "legenda": "Uma aposta antes de medir: 100 vezes mais fluoreto faz o potencial subir ou cair? Apostamos que cai cerca de 118 mV, porque o F⁻ é ânion." },
+      "padroes": { "camera": "bequer", "legenda": "Cada padrão (25 mL) recebe 25 mL de TISAB, agitação e o eletrodo; esperamos a leitura estabilizar (cerca de 5 constantes de tempo) e só então anotamos." },
+      "reta": { "camera": "phmetro", "legenda": "Os três pontos E × log c formam uma reta de inclinação negativa, perto de −58 mV por década. É a curva de calibração do eletrodo." },
+      "sem": { "camera": "bequer", "legenda": "A amostra tem Al³⁺. Diluída 1:1 com água, sem TISAB, ela lê MENOS fluoreto: o Al³⁺ prende parte do F⁻ e a força iônica não bate com a dos padrões." },
+      "com": { "camera": "bequer", "legenda": "Com TISAB 1:1 o citrato solta o F⁻ do alumínio, a força iônica fica igual à dos padrões e o pH, em 5,5. Agora a leitura cai na reta." },
+      "resultado": { "camera": "phmetro", "legenda": "Lemos o teor pela reta nas duas medidas: a sem TISAB subestima, a com TISAB acerta o teor verdadeiro. Adotamos a segunda." },
+      "residuos": { "camera": "bombonas", "legenda": "As soluções com fluoreto vão à bombona de fluoretos (não se acidifica); a sobra de ácido e base, à de aquosos. Nada vai para a pia." }
+    }
+  }
+}

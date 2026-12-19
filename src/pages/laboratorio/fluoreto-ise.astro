@@ -1,0 +1,49 @@
+---
+// fluoreto-ise.astro — Bancada A-6a do laboratório virtual:
+// fluoreto em água com eletrodo íon-seletivo de LaF₃ e TISAB (reta E × log c).
+// A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena
+// (ilha BancadaFluoreto, carrega ao aparecer na tela). Estado: em breve (conferência pendente).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaFluoreto from '../../components/lab/bancada/BancadaFluoreto.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Fluoreto com eletrodo seletivo e TISAB" descricao="Meça fluoreto em água com o eletrodo íon-seletivo de LaF₃, veja a reta potencial × log c e descubra por que o TISAB faz parte do método.">
+  <div class="container pagina">
+  <h1>Fluoreto com eletrodo íon-seletivo e TISAB</h1>
+  <p class="texto"><span class="etiqueta-em-breve">Em breve: aguardando conferência</span> Existe fluoreto na água do poço? Transforme concentração em milivolts, calibre o eletrodo com três padrões e compare a mesma amostra medida com e sem TISAB.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaFluoreto client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/fluoreto-ise.json</code> (provisórios, <code>revisao: ia</code>). A constante L, a eficiência do eletrodo, o teor e o pH da amostra, a fração de F⁻ preso ao Al³⁺ sem TISAB e a constante de tempo são escolhas didáticas da simulação; o Ka do HF, o coeficiente de seletividade do OH⁻ e a receita do TISAB (Seção 37J) estão <code>[PENDENTE_FONTE]</code>.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+  .etiqueta-em-breve {
+    display: inline-block;
+    margin-right: var(--espaco-2);
+    padding: 2px var(--espaco-3);
+    border-radius: var(--raio-pilula);
+    background: var(--aviso-suave);
+    color: var(--aviso);
+    font-size: var(--tamanho-legenda);
+    font-weight: 600;
+  }
+</style>

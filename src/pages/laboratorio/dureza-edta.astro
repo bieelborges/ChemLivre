@@ -1,0 +1,49 @@
+---
+// dureza-edta.astro — Bancada A-3 do laboratório virtual:
+// padronização do EDTA com CaCO₃ e dureza total da água (EBT, pH 10).
+// A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena
+// (ilha BancadaDureza, carrega ao aparecer na tela). Estado: em breve (conferência pendente).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaDureza from '../../components/lab/bancada/BancadaDureza.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Dureza da água com EDTA" descricao="Padronize o EDTA com carbonato de cálcio e meça a dureza da água em mg/L de CaCO₃, vendo o Negro de Eriocromo T passar de vinho a azul.">
+  <div class="container pagina">
+  <h1>Dureza da água com EDTA</h1>
+  <p class="texto"><span class="etiqueta-em-breve">Em breve: aguardando conferência</span> Padronizar o EDTA com CaCO₃ e medir a dureza total da água em mg/L de CaCO₃, pela viragem vinho → azul do Negro de Eriocromo T em pH 10.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaDureza client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/dureza-edta.json</code> (provisórios, <code>revisao: ia</code>). A composição da água, a concentração real do EDTA e os erros de bureta são escolhas didáticas da simulação; as quantidades do protocolo do livro (Seção 37E) e as faixas de classificação da dureza estão <code>[PENDENTE_FONTE]</code>.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+  .etiqueta-em-breve {
+    display: inline-block;
+    margin-right: var(--espaco-2);
+    padding: 2px var(--espaco-3);
+    border-radius: var(--raio-pilula);
+    background: var(--aviso-suave);
+    color: var(--aviso);
+    font-size: var(--tamanho-legenda);
+    font-weight: 600;
+  }
+</style>

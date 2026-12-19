@@ -22,6 +22,8 @@ export interface DadosPhmetro {
 export type PHmetro = Peca & {
   /** pH no visor (null = eletrodo fora da solução) e linha de status */
   setLeitura(pH: number | null, status?: string): void;
+  /** visor com texto livre (ex.: modo mV do eletrodo íon-seletivo) */
+  setTexto(texto: string, status?: string): void;
   /** eletrodo na solução (true) ou erguido (false); anima */
   setImerso(b: boolean): void;
   /** y (local) da ponta do eletrodo quando mergulhado: ajuste para encostar no fundo do béquer */
@@ -30,7 +32,7 @@ export type PHmetro = Peca & {
   corpoPos: THREE.Vector3;
 };
 
-export function phmetro(d: DadosPhmetro, yPontaImersa = 10.3): PHmetro {
+export function phmetro(d: DadosPhmetro, yPontaImersa = 10.3, gravacao = 'pH · CAL · READ'): PHmetro {
   const [W, H, D] = d.corpo_cm;
   const L = d.eletrodo_comprimento_cm;
   const r = d.eletrodo_diametro_mm / 20;
@@ -127,7 +129,7 @@ export function phmetro(d: DadosPhmetro, yPontaImersa = 10.3): PHmetro {
     ctx.font = '700 26px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('pH · CAL · READ', w / 2, h / 2);
+    ctx.fillText(gravacao, w / 2, h / 2);
   });
   const gravura = new THREE.Mesh(new THREE.PlaneGeometry(8, 1.5), new THREE.MeshBasicMaterial({ map: rot.tex, transparent: true }));
   gravura.position.set(0, 0.75, D / 2 + 0.03);
@@ -165,6 +167,12 @@ export function phmetro(d: DadosPhmetro, yPontaImersa = 10.3): PHmetro {
     tela.tex.needsUpdate = true;
   };
   setLeitura(null, 'sem calibração');
+  const setTexto = (texto: string, status = '') => {
+    ultimoTexto = texto;
+    ultimoStatus = status;
+    desenhar(tela.ctx, tela.canvas.width, tela.canvas.height);
+    tela.tex.needsUpdate = true;
+  };
 
   return {
     grupo,
@@ -172,6 +180,7 @@ export function phmetro(d: DadosPhmetro, yPontaImersa = 10.3): PHmetro {
     yPontaImersa,
     corpoPos,
     setLeitura,
+    setTexto,
     setImerso(b) {
       yAlvo = b ? yBracoBaixo : yBracoBaixo + dy;
     },
