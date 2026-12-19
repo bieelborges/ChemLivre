@@ -1,7 +1,7 @@
 # Prompt — Laboratório virtual de Química do Chem Livre (v2)
 
 > Cole no Claude Code depois dos prompts de identidade, estilo de ilustração e
-> recursos interativos. Peça para salvar como `docs/LABORATORIO.md` e citar no
+> recursos interativos. Peça para salvar como `docs/arquivo/LABORATORIO.md` e citar no
 > CLAUDE.md.
 >
 > v2: 3D realista como padrão, experimentos baseados em artigos de acesso aberto,

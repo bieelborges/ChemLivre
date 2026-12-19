@@ -31,7 +31,7 @@ aprendizagem em Química:
 | 6 | Revisão | — |
 | 7 | Comunidade, login e progresso | — |
 
-O plano detalhado da trilha está em [PLANO_MODULOS.md](PLANO_MODULOS.md); o formato visual, em [docs/PLANO_VISUAL.md](docs/PLANO_VISUAL.md).
+O plano detalhado da trilha está em [PLANO_MODULOS.md](PLANO_MODULOS.md); o formato visual, em [docs/arquivo/PLANO_VISUAL.md](docs/arquivo/PLANO_VISUAL.md).
 O site é construído **em público**: todo conteúdo nasce "conferido com a fonte" (por IA) e só depois é revisado pela comunidade e pelo autor (veja `/correcoes` e `/creditos` no site).
 
 ## Como rodar o site no seu computador

@@ -7,7 +7,7 @@
 //   osascript -l JavaScript ferramentas/ocr-pdf.js "referencias/colegas:externo/Analise Instrumental.pdf" 140 150 > saida.txt
 //
 // Atenção: a página IMPRESSA quase nunca é igual à página do PDF. Descubra a conversão olhando o cabeçalho/rodapé do texto lido
-// (ex.: no Skoog, página impressa = 2 × página do PDF − 6 para a esquerda, +1 para a direita; no Miessler, PDF − 15) e anote em docs/FONTES.md.
+// (ex.: no Skoog, página impressa = 2 × página do PDF − 6 para a esquerda, +1 para a direita; no Miessler, PDF − 15) e anote em docs/regras/REFERENCIAS.md.
 // O OCR erra: números, expoentes e fórmulas SEMPRE devem ser conferidos olhando a imagem da página antes de entrar no site.
 ObjC.import('Foundation'); ObjC.import('Quartz'); ObjC.import('Vision'); ObjC.import('AppKit');
 function run(argv) {

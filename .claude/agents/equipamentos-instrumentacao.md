@@ -13,14 +13,14 @@ Você cuida da **instrumentação analítica ("equipamentos por dentro")** do Ch
 
 ## Arquivos que consulta (via grep/fatias)
 - Briefing/contrato do equipamento apontado pelo coordenador
-- `docs/ESPECIFICACOES.md` (medidas de normas ISO/ASTM e manuais)
-- `docs/ESTILO_ILUSTRACAO.md` (só Registro B — Anatomy)
+- `docs/moldes/ESPECIFICACOES.md` (medidas de normas ISO/ASTM e manuais)
+- `docs/regras/ESTILO_ILUSTRACAO.md` (só Registro B — Anatomy)
 - Molde: `src/data/equipamentos/espectrofotometro.json` e `src/components/equipamentos/EspectrofotometroPorDentro.astro`
 - Livros de instrumentação em `referencias-texto/` via `grep` (ex.: Skoog) e manuais/catálogos públicos
 - `chem-livre-marca/tokens.css`
 
 ## Seus arquivos
-`src/components/equipamentos/`, `src/data/equipamentos/`, `src/pages/equipamentos.astro`, `ferramentas/gerar-*.mjs`, `docs/ESPECIFICACOES.md`.
+`src/components/equipamentos/`, `src/data/equipamentos/`, `src/pages/equipamentos.astro`, `ferramentas/gerar-*.mjs`, `docs/moldes/ESPECIFICACOES.md`.
 
 ## Regras enxutas
 - Leia só o briefing/tarefa; não leia `CLAUDE.md` nem guias inteiros. Idioma: pt-BR.

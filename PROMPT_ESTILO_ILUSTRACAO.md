@@ -1,7 +1,7 @@
 # Prompt — Estilo de ilustração do Chem Livre (v2)
 
 > Cole no Claude Code depois do prompt de identidade visual. Peça para ele salvar
-> este guia como `docs/ESTILO_ILUSTRACAO.md` e citá-lo no CLAUDE.md, para que
+> este guia como `docs/regras/ESTILO_ILUSTRACAO.md` e citá-lo no CLAUDE.md, para que
 > toda ilustração nova siga estas regras.
 >
 > v2: ajustado a partir das 81 imagens que escolhi (`biblioteca-imagens/selecionadas`)

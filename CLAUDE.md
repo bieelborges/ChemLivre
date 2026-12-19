@@ -1,6 +1,6 @@
 # CLAUDE.md — Regras ativas do Chem Livre
 
-> Versão enxuta (13/12/2026) para economizar tokens. Histórico completo das Fases 0–5 e decisões antigas: `docs/HISTORICO_DECISOES.md`.
+> Versão enxuta (13/12/2026) para economizar tokens. Histórico completo das Fases 0–5 e decisões antigas: `docs/arquivo/HISTORICO_DECISOES.md`.
 
 ## 1. Projeto e autor
 - **Chem Livre** (`chemlivre.com.br`, repo público `bieelborges/ChemLivre`): Química de nível superior gratuita, visual e espacial.
@@ -11,9 +11,9 @@
 - **Modo professor sob demanda:** não escreva 2–3 frases explicativas antes de cada passo nem cabeçalhos longos em código. Explique didaticamente **só no resumo final da entrega** ou quando o Gabriel pedir (*"me explica"*). Comentários de código apenas onde a química/matemática não for óbvia.
 - **Leitura econômica:** nunca leia `DIARIO.md`, `PLANO_MODULOS.md`, `src/data/conceitos.json` nem arquivos de `referencias-texto/` inteiros — use `grep` e leituras fatiadas (`offset`/`limit`).
 - **Testes enxutos:** prefira `npm run testar:curto` (`vitest run --reporter=dot`) ou filtre pelo módulo (`npx vitest run --reporter=dot src/lib/<modulo>`) para não encher o contexto.
-- **Passagem de bastão:** ao iniciar sessão nova, leia `docs/PONTO_DE_PARADA.md` e rode `npm run status`; ao encerrar, atualize `docs/PONTO_DE_PARADA.md` (≤ 30 linhas).
+- **Passagem de bastão:** ao iniciar sessão nova, leia `docs/PONTO_DE_PARADA.md` (e `docs/LEIA_PRIMEIRO.md` para saber o que abrir) e rode `npm run status`; ao encerrar, atualize `docs/PONTO_DE_PARADA.md` (≤ 30 linhas).
 - **Sessões curtas:** sugira `/clear` ao encerrar ou trocar de módulo; uma sessão por item (equipamento, bancada, módulo).
-- **Bancadas A-3…A-6 (Analítica):** uma bancada por sessão, em ordem (A-3 dureza EDTA → A-4 ferro-fenantrolina → A-5 CLAE → A-6a fluoreto ISE → A-6b metais ASV); só começa a seguinte após `/clear`. Molde de código: A-2; molde didático: `docs/PADRAO_DIDATICO_BANCADAS.md` (Bancada 1); briefing em `docs/briefings/bancada-analitica-*.md` (seção 0 = decisões fechadas).
+- **Equipamentos e bancadas:** um item por sessão, depois `/clear`. Equipamento novo ou refeito segue `docs/moldes/MOLDE_EQUIPAMENTO.md` (seção 6: referência do livro, carcaça real, peças no lugar físico, controles no aparelho) e é conferido no navegador antes de pronto.
 - **Sem subagente por padrão** (só para pesquisa ampla): o item é feito na própria sessão. Verificação (testes + build) **uma vez, no fim do item**.
 - **Fábrica primeiro:** o 1º equipamento/bancada com capricho; os seguintes copiam o padrão e trocam só peças e dados.
 - **Escopo fechado antes de construir** (peças e dados decididos); briefings curtos: decisões, dados com fonte e critério de pronto.
@@ -29,11 +29,11 @@
 - **Tokens oficiais:** use só `chem-livre-marca/tokens.css` (claro e escuro com contraste ≥ 4,5:1; `--destaque` é a única cor de ação; cores de área só em etiquetas/ícones/botões da área).
 - **Interação:** **nada de formulário** (sem caixas de texto ou `<select>` para respostas); interagir é montar, arrastar, tocar, prever antes de ver. Tudo acessível por teclado e `descricao`.
 - **Desempenho e 3D:** ilhas com `client:visible`; 3D pesado (3Dmol/Three) só carrega no clique, com versão leve 2D/SVG. Respeitar `prefers-reduced-motion`.
-- **Regras visuais e ilustrações:** seguir `docs/UX_VISUAL.md` e `docs/ESTILO_ILUSTRACAO.md`; imagens de terceiros só CC0, CC BY, MIT ou ISC (registrar em `/creditos`).
-- **Fase 5 (inorgânica):** todos os 16 módulos (8a/8b, 14a/14b; 30 páginas; 1.370 testes) conferidos no navegador e publicados com `estado: disponivel` (14/12/2026; ajuste visual/design fica para depois). Divisão multi-IA em `docs/AGENTES.md` e `docs/COLABORACAO_EXTERNA.md`.
+- **Regras visuais e ilustrações:** seguir `docs/regras/UX_VISUAL.md` e `docs/regras/ESTILO_ILUSTRACAO.md`; imagens de terceiros só CC0, CC BY, MIT ou ISC (registrar em `/creditos`).
+- **Fase 5 (inorgânica):** todos os 16 módulos (8a/8b, 14a/14b; 30 páginas; 1.370 testes) conferidos no navegador e publicados com `estado: disponivel` (14/12/2026; ajuste visual/design fica para depois). Divisão multi-IA em `docs/regras/AGENTES.md` e `docs/regras/COLABORACAO_EXTERNA.md`.
 
 ## 5. Verificação padrão antes de commit
 - `npm run testar:curto` · `ASTRO_TELEMETRY_DISABLED=1 npm run build` · `node ferramentas/auditar-ux.mjs [slug]` · `git status`.
 
-## 6. Documentação sob demanda (só abra se precisar)
-- `docs/HISTORICO_DECISOES.md` (decisões Fases 0–5) · `docs/DIARIO_ARQUIVO.md` (diário antigo) · `docs/PADRAO_DIDATICO_BANCADAS.md` (bancadas) · `docs/AGENTES.md` · `docs/COLABORACAO_EXTERNA.md` · `docs/MODELO_DE_MODULO.md` · `docs/UX_VISUAL.md` · `docs/ESTILO_ILUSTRACAO.md` · `docs/REFERENCIAS.md` · `PLANO_MODULOS.md`.
+## 6. Documentação sob demanda (índice: `docs/LEIA_PRIMEIRO.md`; `docs/arquivo/` só com pedido)
+- `docs/arquivo/HISTORICO_DECISOES.md` (decisões Fases 0–5) · `docs/arquivo/DIARIO_ARQUIVO.md` (diário antigo) · `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (bancadas) · `docs/regras/AGENTES.md` · `docs/regras/COLABORACAO_EXTERNA.md` · `docs/moldes/MODELO_DE_MODULO.md` · `docs/regras/UX_VISUAL.md` · `docs/regras/ESTILO_ILUSTRACAO.md` · `docs/regras/REFERENCIAS.md` · `PLANO_MODULOS.md`.

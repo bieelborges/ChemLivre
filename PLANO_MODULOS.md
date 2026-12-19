@@ -382,12 +382,12 @@ Estrutura (azul), Ácidos e bases (verde), Sólidos (amarelo), Redox (roxo), Coo
 | 2 | ✅ Primeiro módulo completo (**VSEPR**): texto, **Montador de geometria**, `Molecula3D`, motor de questões (4 tipos), 5 questões comentadas; ilustração **registro C** (moléculas) | Módulo modelo funcionando no celular e no computador |
 | 3 | ✅ Laboratório virtual: 1º experimento dos roteiros de referência + modo demonstração; ilustração **registro A** (vidrarias) e GHS | Bancada jogável |
 | 4 | ✅ Equipamento por dentro: espectrofotômetro UV-Vis **genérico** (sem curva de experimento; decisão de 27/11); ilustração **registro B** | Página com a vista explodida e leitura ao vivo |
-| 5 | Demais módulos no formato **"visual primeiro"** (`docs/PLANO_VISUAL.md`), em **ondas de 3** com a equipe de agentes (`docs/AGENTES.md`) | Uma onda nova a cada subfase (em andamento: onda A) |
+| 5 | Demais módulos no formato **"visual primeiro"** (`docs/arquivo/PLANO_VISUAL.md`), em **ondas de 3** com a equipe de agentes (`docs/regras/AGENTES.md`) | Uma onda nova a cada subfase (em andamento: onda A) |
 | 6 | Revisão: celular, acessibilidade, opinião de alunos, guia "como criar uma nova área" | Relatório de revisão |
 | 7 | Comunidade, login e **progresso** (mapa, XP, sequência, repetição espaçada); comparar Supabase, Giscus e fórum externo; termos e LGPD; **chamada oficial e envio de dados reais de experimentos** (seção 8) | Conta de aluno com progresso salvo |
 | Futuro | Tutor de IA, newsletter, cursos, painel administrativo | — |
 
-Ilustrações: o guia `docs/ESTILO_ILUSTRACAO.md` (4 registros) é aplicado **aos poucos, por fase** (decisão de 18/11/2026).
+Ilustrações: o guia `docs/regras/ESTILO_ILUSTRACAO.md` (4 registros) é aplicado **aos poucos, por fase** (decisão de 18/11/2026).
 
 ---
 

@@ -13,14 +13,14 @@ Você cuida da **bancada virtual de experimentos** do Chem Livre (roteiros e met
 
 ## Arquivos que consulta (via grep/fatias)
 - Briefing/contrato do experimento apontado pelo coordenador
-- Seção relevante de `docs/LABORATORIO.md` e `testes/laboratorio-virtual/ROTEIROS_BANCADA.md`
+- Seção relevante de `docs/arquivo/LABORATORIO.md` e `testes/laboratorio-virtual/ROTEIROS_BANCADA.md`
 - Molde: `src/data/lab/co-acac3-bancada.json`
 - **Roteiros experimentais da UFSC** em `referencias-texto/` via `grep` *(apenas como referência de escopo e etapas — nunca copiar texto nem citar a disciplina no site)*
 - **Artigos originais e metodologias publicadas** *(fonte oficial citada no JSON e na tela)*
-- `docs/UX_VISUAL.md` e `chem-livre-marca/tokens.css`
+- `docs/regras/UX_VISUAL.md` e `chem-livre-marca/tokens.css`
 
 ## Seus arquivos
-`src/lab/`, `src/components/lab/`, `src/data/lab/`, `src/pages/laboratorio/`, `docs/LABORATORIO.md`.
+`src/lab/`, `src/components/lab/`, `src/data/lab/`, `src/pages/laboratorio/`, `docs/arquivo/LABORATORIO.md`.
 
 ## Regras enxutas
 - Leia só o briefing/tarefa; não leia `CLAUDE.md` nem guias inteiros. Idioma: pt-BR.

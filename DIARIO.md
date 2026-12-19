@@ -1,6 +1,6 @@
 # Diário de bordo — Chem Livre
 
-> Registro ativo das entregas mais recentes. Entradas antigas (Fases 0–5 até 09/12/2026) foram arquivadas em `docs/DIARIO_ARQUIVO.md`.
+> Registro ativo das entregas mais recentes. Entradas antigas (Fases 0–5 até 09/12/2026) foram arquivadas em `docs/arquivo/DIARIO_ARQUIVO.md`.
 
 ---
 
@@ -29,11 +29,11 @@
 - Itens abertos dos revisores (detalhes) estão nas tabelas de `docs/revisoes/`.
 
 ## 13/12/2026 — Otimização de tokens e orquestração multi-IA
-**O que fizemos:** enxugamos `CLAUDE.md` (28,8 KB → ~4 KB, histórico movido para `docs/HISTORICO_DECISOES.md`), arquivamos o histórico antigo do `DIARIO.md` em `docs/DIARIO_ARQUIVO.md`, trocamos `construtor-de-modulo` e `bancada-e-equipamentos` de `opus` para `sonnet` (e `extrator-de-textos` para `haiku`), adicionamos `npm run testar:curto` (`--reporter=dot`) e formalizamos a divisão de tarefas com outros modelos em `docs/COLABORACAO_EXTERNA.md`.
+**O que fizemos:** enxugamos `CLAUDE.md` (28,8 KB → ~4 KB, histórico movido para `docs/arquivo/HISTORICO_DECISOES.md`), arquivamos o histórico antigo do `DIARIO.md` em `docs/arquivo/DIARIO_ARQUIVO.md`, trocamos `construtor-de-modulo` e `bancada-e-equipamentos` de `opus` para `sonnet` (e `extrator-de-textos` para `haiku`), adicionamos `npm run testar:curto` (`--reporter=dot`) e formalizamos a divisão de tarefas com outros modelos em `docs/regras/COLABORACAO_EXTERNA.md`.
 **O que aprendi:** o maior gasto de tokens vem de contexto automático grande (`CLAUDE.md` + `DIARIO.md`), leituras repetidas de docs inteiros e uso de Opus em tarefas que Sonnet ou modelos externos resolvem bem.
 
 ## 11/12/2026 — Figura na largura toda, equipe enxuta e roteiro de conferência
-**O que fizemos:** (1) a cena mudou de layout: título → legenda e "Entenda melhor" na mesma linha → **figura na largura inteira**; a janela abre abaixo do botão, sobre a figura (`Cena.astro`, `visuais-pagina.ts`; regra 1 do `docs/UX_VISUAL.md` revista). Vale para os 10 módulos de uma vez, sem editar nenhum MDX. A auditoria de UX não achou sobreposição, rolagem lateral nem erro de console. (2) A **equipe de agentes caiu de 9 para 4 por módulo** (`bibliografo`, `construtor-de-modulo`, `redator-de-modulo`, `revisor-de-fontes`): cada um lê só o contrato, roda só os próprios testes, entrega uma vez; suíte, build, auditoria e diário ficam com o coordenador; o revisor passou para sonnet, com foco em números e pontos ⚠️ (`docs/AGENTES.md`). (3) **Roteiro único de conferência** em `docs/revisoes/ROTEIRO_CONFERENCIA.md`: cada pendência dos módulos 1–10 com livro, página impressa (e como achar a do PDF) e arquivo do site.
+**O que fizemos:** (1) a cena mudou de layout: título → legenda e "Entenda melhor" na mesma linha → **figura na largura inteira**; a janela abre abaixo do botão, sobre a figura (`Cena.astro`, `visuais-pagina.ts`; regra 1 do `docs/regras/UX_VISUAL.md` revista). Vale para os 10 módulos de uma vez, sem editar nenhum MDX. A auditoria de UX não achou sobreposição, rolagem lateral nem erro de console. (2) A **equipe de agentes caiu de 9 para 4 por módulo** (`bibliografo`, `construtor-de-modulo`, `redator-de-modulo`, `revisor-de-fontes`): cada um lê só o contrato, roda só os próprios testes, entrega uma vez; suíte, build, auditoria e diário ficam com o coordenador; o revisor passou para sonnet, com foco em números e pontos ⚠️ (`docs/regras/AGENTES.md`). (3) **Roteiro único de conferência** em `docs/revisoes/ROTEIRO_CONFERENCIA.md`: cada pendência dos módulos 1–10 com livro, página impressa (e como achar a do PDF) e arquivo do site.
 **O que aprendi:** (1) a ordem na tela e a ordem no arquivo podem ser diferentes (`order` no CSS; ver `GLOSSARIO.md`); (2) o custo de um agente está mais no que ele **lê e reconfere** do que no que escreve: cortar leituras e testes repetidos economiza mais do que trocar de modelo; (3) a decisão de 09/12 (legenda à direita) foi boa para encurtar a página, mas custou largura da figura: decisões de layout valem ser revistas depois de ver vários módulos prontos.
 **Para o Gabriel revisar:**
 - [ ] Abrir um módulo no computador e no celular e ver se a figura na largura toda ficou melhor (ex.: `/inorganica/campo-cristalino-e-campo-ligante/`).
@@ -59,4 +59,4 @@
 - [ ] Conferir na imagem do Miessler: Tab. 6.13, 6.16, 6.17 (E_B do dietilsulfeto 0,399 × 0,339) e a coluna do Cl⁻ na p. 202.
 - [ ] Confirmar a edição do CRC (cabeçalho 84ª, páginas "© 2000") e o pKa de HCl, HBr, HI, HNO₃ (sem fonte).
 - [ ] Detalhes do revisor: Zn²⁺ p. 200 ou 201; Cr³⁺ como "duro" na Q01.
-- [ ] Autorizar o pedido de reuso de figuras da UdQ (rascunho em `docs/FONTES.md`).
+- [ ] Autorizar o pedido de reuso de figuras da UdQ (rascunho em `docs/regras/REFERENCIAS.md`).

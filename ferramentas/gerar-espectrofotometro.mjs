@@ -8,7 +8,7 @@
 // Onde se encaixa: as MEDIDAS e as POSIÇÕES são as da bancada 3D (src/lab/cena/espectrofotometro.ts), para o aluno
 // reconhecer o mesmo aparelho nas duas telas: carcaça 41,3 × 34,3 × 21,6 cm, frente vertical até 8,5 cm e painel
 // inclinado com o mostrador (do 20D+), botões 0 % T e 100 % T na frente, botão de λ no tampo, uma lente objetiva.
-// As distâncias INTERNAS não são publicadas (docs/ESPECIFICACOES.md): a ordem é a do diagrama; as posições são aproximadas.
+// As distâncias INTERNAS não são publicadas (docs/moldes/ESPECIFICACOES.md): a ordem é a do diagrama; as posições são aproximadas.
 //
 // Como usar:   node ferramentas/gerar-espectrofotometro.mjs
 // Saída: src/components/ilustracoes/espectrofotometro-por-dentro.svg  e  iso-kit.css

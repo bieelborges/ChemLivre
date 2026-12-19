@@ -3,7 +3,7 @@
 Não move nem altera nada: só LÊ os nomes, tamanhos e o começo de cada arquivo e escreve
 referencias-texto/catalogo.csv (privado, fora do Git) e referencias-texto/CATALOGO.md (resumo, também privado).
 
-A hierarquia tem três eixos (explicados em docs/REFERENCIAS.md):
+A hierarquia tem três eixos (explicados em docs/regras/REFERENCIAS.md):
   nivel  — de onde vem a autoridade da informação (N1 dados e normas … N5 fora do escopo)
   area   — área da Química (inorgânica, físico-química, …)
   uso    — o que o site pode fazer com a fonte (citar com página, só conferir, só escopo, não usar)
@@ -133,7 +133,7 @@ def main():
     areas = sorted({l['area'] for l in linhas})
     out = ['# Catálogo do acervo em texto (gerado; privado)', '',
            f'{len(linhas)} arquivos; {sum(1 for l in linhas if l["duplicata_de"])} duplicatas (mesmo conteúdo). '
-           'Hierarquia explicada em docs/REFERENCIAS.md. Regerar: `python3 -I ferramentas/catalogar-referencias.py`.', '',
+           'Hierarquia explicada em docs/regras/REFERENCIAS.md. Regerar: `python3 -I ferramentas/catalogar-referencias.py`.', '',
            '| nível \\ área | ' + ' | '.join(areas) + ' | total |', '|' + '---|' * (len(areas) + 2)]
     for nv in niveis:
         tot = sum(cont[(nv, a)] for a in areas)
