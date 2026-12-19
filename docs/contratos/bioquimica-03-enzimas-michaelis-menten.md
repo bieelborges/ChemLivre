@@ -1,6 +1,6 @@
 # Contrato do módulo 3 (Bioquímica): Enzimas, Cinética de Michaelis–Menten e Inibição (`enzimas-michaelis-menten`)
 
-> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/PLANO_BIOQUIMICA.md` (Módulo 5 `cinetica-mecanismos-e-inibicao-enzimatica`). Liga diretamente com a bancada [`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`](../briefings/bancada-bioquimica-cinetica-enzimatica.md).
+> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/planos/PLANO_BIOQUIMICA.md` (Módulo 5 `cinetica-mecanismos-e-inibicao-enzimatica`). Liga diretamente com a bancada [`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`](../briefings/bancada-bioquimica-cinetica-enzimatica.md).
 
 ---
 

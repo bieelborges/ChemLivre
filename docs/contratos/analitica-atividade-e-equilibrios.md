@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
-> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`acidos` (verde)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-atividade-e-equilibrios.md`. Plano: `docs/PLANO_ANALITICA.md`, módulo 3.
+> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`acidos` (verde)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-atividade-e-equilibrios.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, módulo 3.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Caps. 9, 10 e 11 (p. 231–314: Tab. 10.1 p. 274 e Tab. 10.2 p. 278; Eq. 10.5 Debye–Hückel; Recuadro 11.1 solubilidade de $\text{CaC}_2\text{O}_4$ com pH p. 298; Seção 11C separação seletiva p. 304).

@@ -1,6 +1,6 @@
 # Contrato do módulo 1 (Orgânica): Estrutura, Hibridização, Ressonância e Acidez Orgânica (`organica-01-estrutura-e-ressonancia`)
 
-> Planejado em 14/12/2026 (Antigravity) — **sem construção em `src/`** até o fechamento da Inorgânica e das trilhas anteriores. Família **`organica` (ou `destaque`, paleta a definir no fechamento da trilha)**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-organica-mapa-mestre.md`. Plano base: `docs/PLANO_ORGANICA.md` (consolida os temas dos módulos 1 e 2 no contrato inaugural do Bloco I).
+> Planejado em 14/12/2026 (Antigravity) — **sem construção em `src/`** até o fechamento da Inorgânica e das trilhas anteriores. Família **`organica` (ou `destaque`, paleta a definir no fechamento da trilha)**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-organica-mapa-mestre.md`. Plano base: `docs/planos/PLANO_ORGANICA.md` (consolida os temas dos módulos 1 e 2 no contrato inaugural do Bloco I).
 
 ---
 
@@ -144,7 +144,7 @@
 ---
 
 ## 6. Pontos que precisam de decisão do Gabriel (⚠️ rigor)
-1. **Unificação de Estrutura + Acidez no Contrato 1:** seguindo o escopo do Bloco I, `organica-01` reúne hibridização, ressonância, setas curvas e acidez orgânica (que estavam divididos em M1 e M2 em `docs/PLANO_ORGANICA.md`). **Recomendo aprovar** mantendo o número ideal de 6 cenas enxutas com 3 interativos complementares.
+1. **Unificação de Estrutura + Acidez no Contrato 1:** seguindo o escopo do Bloco I, `organica-01` reúne hibridização, ressonância, setas curvas e acidez orgânica (que estavam divididos em M1 e M2 em `docs/planos/PLANO_ORGANICA.md`). **Recomendo aprovar** mantendo o número ideal de 6 cenas enxutas com 3 interativos complementares.
 2. **Nomenclatura em pt-BR (`alqueno/alquino` vs `alceno/alcino`):** adotar **alcenos/alcinos** (ou **alquenos/alquinos** em consonância com `Solomons-10` e `PLANO_ORGANICA.md`) de modo uniforme em toda a Trilha 4, explicando na primeira menção que ambas as grafias são usuais em português. **Recomendo padronizar `alqueno/alquino` por coerência com `PLANO_ORGANICA.md` e `Solomons-10`.**
 3. **Valores de $pK_a$ em meio não aquoso:** explicitar no `<EntendaMelhor>` quais valores do `escala_pka` acima de $16$ são medidos em DMSO/extrapolados e não em água pura. **Recomendo aprovar.**
 

@@ -1,6 +1,6 @@
 # Contrato do módulo 11: Espectroscopia eletrônica e magnetismo (`espectroscopia-e-magnetismo`)
 
-> Escrito em 10/12/2026, **sem construção** (o Gabriel pediu só os contratos; cada módulo começa com o aval dele). Família **Coordenação (rosa)**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade (`docs/contratos/redox.md`). Esboço já existe: `src/content/inorganica/espectroscopia-e-magnetismo.mdx`. Plano original: `PLANO_MODULOS.md`, seção 4, módulo 11.
+> Escrito em 10/12/2026, **sem construção** (o Gabriel pediu só os contratos; cada módulo começa com o aval dele). Família **Coordenação (rosa)**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade (`docs/contratos/redox.md`). Esboço já existe: `src/content/inorganica/espectroscopia-e-magnetismo.mdx`. Plano original: `PLANO_MODULOS.md`, seção 4, módulo 11.
 
 ## 0. Fontes já localizadas
 - **Miessler 5ª ed., cap. 11** (página impressa = PDF − 15; texto indexado, linhas ≈ 30449–32700): 11.1 absorção da luz (**Tab. 11.1, cores complementares, p. 395**); 11.2 números quânticos de átomos multieletrônicos, microestados e termos (**Tab. 11.2–11.4, p. 397–403**); 11.3.1 regras de seleção (p. 405); **Tab. 11.5 termos dⁿ**, **Tab. 11.6 divisão dos termos em Oh**; **11.3.3 Tanabe–Sugano (p. 408)**, 11.3.4 Jahn–Teller nos espectros (p. 413), 11.3.5 aplicações (Δo e B a partir do espectro), 11.3.6 tetraédricos (p. 420), **11.3.7 transferência de carga (p. 421)**. Magnetismo: **10.1.2 (p. 351) e Tab. 10.3** (já no `campo-cristalino.json`).

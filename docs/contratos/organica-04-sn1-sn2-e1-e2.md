@@ -1,6 +1,6 @@
 # Contrato do módulo 4 (Orgânica): Substituição Nucleofílica ($S_N1/S_N2$) e Eliminação ($E1/E2$) (`organica-04-sn1-sn2-e1-e2`)
 
-> Planejado em 14/12/2026 (Antigravity) — **sem construção em `src/`** até o fechamento da Inorgânica e das trilhas anteriores. Família **`organica`**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-organica-mapa-mestre.md`. Plano base: `docs/PLANO_ORGANICA.md` (antecipa o módulo 9 para fechar o núcleo mecanístico do Bloco I).
+> Planejado em 14/12/2026 (Antigravity) — **sem construção em `src/`** até o fechamento da Inorgânica e das trilhas anteriores. Família **`organica`**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-organica-mapa-mestre.md`. Plano base: `docs/planos/PLANO_ORGANICA.md` (antecipa o módulo 9 para fechar o núcleo mecanístico do Bloco I).
 
 ---
 

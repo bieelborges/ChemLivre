@@ -1,6 +1,6 @@
 # Contrato do módulo 3 (Físico-Química): Entropia, Segunda e Terceira Leis e Energia de Gibbs (`segunda-lei-entropia-e-gibbs`)
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção** até a abertura da coleção `fisico-quimica`. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-fisico-quimica-mapa-mestre.md`. Plano: `docs/PLANO_FISICO_QUIMICA.md`, módulo 3.
+> Escrito em 14/12/2026 (Antigravity), **sem construção** até a abertura da coleção `fisico-quimica`. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-fisico-quimica-mapa-mestre.md`. Plano: `docs/planos/PLANO_FISICO_QUIMICA.md`, módulo 3.
 
 ---
 

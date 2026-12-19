@@ -3,7 +3,7 @@
 > Revisado em 2026-12-14 (revisor-de-docs).
 > Revisado em 2026-12-15 (revisor-de-docs): §3–§6 (Instrumental M10–M21, bancadas A-2 a A-6, equipamentos e ondas).
 > **Status:** Preparação completa no Antigravity (14/12/2026) — **decisão do Gabriel: duas trilhas separadas no menu do site** (`/analitica` com 9 módulos e `/instrumental` com 12 módulos). Inorgânica encerrada em 14/12/2026; **infra das coleções, rotas e da cor `quimiometria` pronta**; **Analítica M1–M3 e M5–M9 já construídos (`estado: em-breve`); M4 `analise-qualitativa` ainda sem módulo; Instrumental M10–M21: 12 contratos e 12 mapas de fontes revisados, nenhum módulo construído**.
-> **Formato obrigatório:** `visual` ("visual primeiro", conforme `docs/PLANO_VISUAL.md` e `docs/UX_VISUAL.md`: âncora no topo, 5–7 cenas com figura interativa, legenda visível ≤ 50 palavras, texto completo com página impressa em `<EntendaMelhor>`, `<Termo>` ligado a `conceitos.json`, `<FormulaViva>` e 5 questões sem caixa de texto nem `<select>`).
+> **Formato obrigatório:** `visual` ("visual primeiro", conforme `docs/arquivo/PLANO_VISUAL.md` e `docs/regras/UX_VISUAL.md`: âncora no topo, 5–7 cenas com figura interativa, legenda visível ≤ 50 palavras, texto completo com página impressa em `<EntendaMelhor>`, `<Termo>` ligado a `conceitos.json`, `<FormulaViva>` e 5 questões sem caixa de texto nem `<select>`).
 
 ---
 
@@ -33,9 +33,9 @@ Quando a Inorgânica for publicada e o Claude Code iniciar a Fase 6 / Trilha 2, 
 
 ## 3. Os 21 módulos (divididos estritamente por unidade de conteúdo e âncora própria)
 
-> Escopo e sequência validados contra a matriz e os materiais da graduação (`Estatística`, `Analítica Qualitativa`, `Analítica Quantitativa`, `Métodos Eletroanalíticos`, `Técnicas Espectrométricas` e `Técnicas Cromatográficas e Eletroforéticas` — usados **apenas para escopo**, nunca copiados nem citados). Fontes citáveis N1–N3 detalhadas em `docs/FONTES_ANALITICA.md`.
+> Escopo e sequência validados contra a matriz e os materiais da graduação (`Estatística`, `Analítica Qualitativa`, `Analítica Quantitativa`, `Métodos Eletroanalíticos`, `Técnicas Espectrométricas` e `Técnicas Cromatográficas e Eletroforéticas` — usados **apenas para escopo**, nunca copiados nem citados). Fontes citáveis N1–N3 detalhadas em `docs/fontes/analitica-mapa-mestre.md`.
 
-> **Numeração oficial (14/12/2026):** os módulos são citados pela **numeração global M1–M21** (Analítica M1–M9; Instrumental M10–M21), a mesma de `docs/FONTES_ANALITICA.md`, dos contratos e das Ondas A–E. A numeração de 1 a 12 dentro da trilha Instrumental vale só para o menu do site.
+> **Numeração oficial (14/12/2026):** os módulos são citados pela **numeração global M1–M21** (Analítica M1–M9; Instrumental M10–M21), a mesma de `docs/fontes/analitica-mapa-mestre.md`, dos contratos e das Ondas A–E. A numeração de 1 a 12 dentro da trilha Instrumental vale só para o menu do site.
 
 ### Trilha 2 — Química Analítica (`/analitica`, 9 módulos)
 
@@ -76,7 +76,7 @@ Quando a Inorgânica for publicada e o Claude Code iniciar a Fase 6 / Trilha 2, 
 
 > **Numeração (revisor, 14 e 15/12/2026):** as bancadas inorgânicas já construídas são 1–4 (`co-acac3`, `oxalato-aluminato`, `al-acac3`, `carboxilatos-cobre`); as analíticas usam **A-2 a A-6**, como nos briefings `docs/briefings/bancada-analitica-*.md`; as tabelas do Instrumental (§3) e os contratos já foram corrigidos para A-2…A-6. **Capítulo 37 do Skoog-Fund8** ("Métodos selectos de análisis") **só existe no CD-ROM e não está no acervo**: as seções citadas abaixo foram corrigidas pelo sumário da edição (37C neutralização, 37E EDTA, 37J potenciometria, 37M voltametria, 37N absorção), mas seus protocolos (massas, volumes, concentrações) ficam `[PENDENTE_FONTE]`.
 
-Seguindo `docs/LABORATORIO.md` e `.claude/agents/bancada-laboratorio.md` (roteiros de aulas práticas de graduação apenas para escolha de escopo; procedimento, concentrações e constantes extraídos de artigos primários/normas/livros N1–N3):
+Seguindo `docs/arquivo/LABORATORIO.md` e `.claude/agents/bancada-laboratorio.md` (roteiros de aulas práticas de graduação apenas para escolha de escopo; procedimento, concentrações e constantes extraídos de artigos primários/normas/livros N1–N3):
 
 | Bancada | Título e rota prevista | Módulos conectados | Procedimento e fontes primárias N1–N3 | Camada de Zoom Molecular + Rigor 3D |
 |---|---|---|---|---|
@@ -93,7 +93,7 @@ Seguindo `docs/LABORATORIO.md` e `.claude/agents/bancada-laboratorio.md` (roteir
 
 ## 5. Plano paralelo: Equipamentos por Dentro (`equipamentos-instrumentacao`)
 
-Seguindo `docs/ESPECIFICACOES.md`, `ferramentas/anatomia-kit/` (figuras isométricas/explodidas MIT) e `.claude/agents/equipamentos-instrumentacao.md` (Skoog *Instrumental* 5ª ed. + manuais técnicos abertos; proibido inventar peças ou cotas internas não documentadas):
+Seguindo `docs/moldes/ESPECIFICACOES.md`, `ferramentas/anatomia-kit/` (figuras isométricas/explodidas MIT) e `.claude/agents/equipamentos-instrumentacao.md` (Skoog *Instrumental* 5ª ed. + manuais técnicos abertos; proibido inventar peças ou cotas internas não documentadas):
 
 | # | Equipamento (`/equipamentos/<slug>`) | Módulo par | Fonte principal no acervo (páginas impressas conferidas) | Peças-chave da vista explodida (10–14 itens clicáveis) |
 |---|---|---|---|---|

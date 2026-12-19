@@ -13,3 +13,6 @@
 9. **Ficha de item em popover colado** (nunca painel fixo grande nem janela arrastável para fichas).
 10. **Mapas de valor:** tamanho, cor e valor combináveis; tamanho muito variado; cor em faixa total; legenda em espectro com os valores.
 11. **Aparência "feita à mão pelo código", não de IA:** sem gradientes decorativos, brilhos e emojis; traço limpo, paleta dos tokens, tipografia da marca, espaçamento em escala.
+12. **Interagir como na vida real (Gabriel, 19/12/2026).** O controle fica **no próprio objeto**: girar o termostato faz o termômetro subir; pôr mais soluto muda o pH no pHmetro; girar o botão de λ no painel. Evitar sliders soltos e grupos de botões "escolha A/B" fora da figura; nunca caixas de número.
+13. **Página enxuta (19/12/2026).** Títulos sem repetição; ressalvas e explicações longas (ex.: "Aproximado: …") vão para popover ("Sobre este desenho"), com link para módulo, laboratório ou glossário. Listas de cartões: grade compacta agrupada por área, cartão inteiro clicável, uma linha de texto, sem botão grande repetido.
+14. **Estilo:** minimalista, pouco ruído, hierarquia clara, tipografia sóbria, superfície limpa; complexo o suficiente para o trabalho e claro o suficiente para não cansar.

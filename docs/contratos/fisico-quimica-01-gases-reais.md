@@ -1,6 +1,6 @@
 # Contrato do módulo 1 (Físico-Química): Gases Ideais, Reais, Fator de Compressibilidade e van der Waals (`gases-reais-e-estados-correspondentes`)
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção** até a abertura da coleção `fisico-quimica`. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-fisico-quimica-mapa-mestre.md`. Plano: `docs/PLANO_FISICO_QUIMICA.md`, módulo 1.
+> Escrito em 14/12/2026 (Antigravity), **sem construção** até a abertura da coleção `fisico-quimica`. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-fisico-quimica-mapa-mestre.md`. Plano: `docs/planos/PLANO_FISICO_QUIMICA.md`, módulo 1.
 
 ---
 

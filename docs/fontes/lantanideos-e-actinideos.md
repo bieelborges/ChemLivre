@@ -67,7 +67,7 @@ Banco livre: **não procurei** (as figuras acima se refazem de fórmulas e dados
 ## Conceito → página (alimenta `conceitos.json`)
 contração lantanídica: Housecroft p. 743, Cotton p. 1058 · orbital f: Housecroft p. 742–743 · terras raras: Housecroft p. 742 · acoplamento Russell–Saunders / J: Housecroft p. 745–746, Cotton p. 1059 · luminescência: Housecroft p. 746 · actinídeo: Housecroft p. 741–743 · transurânico: Housecroft p. 742 · momento magnético de Ln³⁺ (Landé): Housecroft p. 582 e 745 · troca iônica de Ln: Housecroft p. 747.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Housecroft & Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005, cap. 24 (lantanoides e actinoides), 22 (Tab. 22.1), 20 (eq. 20.15) · módulo 15.
 - Cotton & Wilkinson, *Advanced Inorganic Chemistry*, 3ª ed., Interscience, 1972, cap. 27–28 · módulo 15.
 - Shannon, R. D., *Acta Cryst.* A32, 751 (1976), via CRC Handbook, "Ionic Radii in Crystals" (original não está no acervo).

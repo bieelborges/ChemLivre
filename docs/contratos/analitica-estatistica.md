@@ -1,6 +1,6 @@
 # Contrato do módulo 1 (Analítica): Erros, Estatística e Confiabilidade (`estatistica-analitica`)
 
-> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica e abertura da coleção `analitica` na Fase 6. Família **`destaque` (azul)**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: `docs/fontes/analitica-estatistica.md`. Plano: `docs/PLANO_ANALITICA.md`, módulo 1.
+> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica e abertura da coleção `analitica` na Fase 6. Família **`destaque` (azul)**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: `docs/fontes/analitica-estatistica.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, módulo 1.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Cap. 5 (p. 91–106), Cap. 6 (p. 107–144, Tab. 6.2–6.4), Cap. 7 (p. 145–178, Tab. 7.1–7.5, Exemplo 7.11) e Apêndice 9 (p. A-31).

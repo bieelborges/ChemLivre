@@ -6,7 +6,7 @@
 ## Leia antes
 1. `docs/contratos/mecanismos-de-reacao.md` (seções 4 e 5 e "Acréscimos").
 2. `docs/fontes/mecanismos-de-reacao.md` (mapa **já conferido**, com página impressa) e `src/data/mecanismos.json` (os números).
-3. Um módulo pronto como modelo de formato: `src/content/inorganica/campo-cristalino-e-campo-ligante.mdx` e `src/content/questoes/campo-cristalino-e-campo-ligante-01.json`. Regras de layout: `docs/UX_VISUAL.md`.
+3. Um módulo pronto como modelo de formato: `src/content/inorganica/campo-cristalino-e-campo-ligante.mdx` e `src/content/questoes/campo-cristalino-e-campo-ligante-01.json`. Regras de layout: `docs/regras/UX_VISUAL.md`.
 
 ## Entregue
 `mecanismos-de-reacao.mdx` (cabeçalho `estado: em-breve`, `formato: visual`; legenda ≤ 50 palavras; texto longo em `<EntendaMelhor>` com fonte e página), `conceitos.json` (≈ 8 entradas novas: lábil, inerte, mecanismo associativo, dissociativo, de intercâmbio, efeito trans, influência trans, esfera interna/externa; confira antes com `grep` se o `id` já existe em `src/data/conceitos.json`), `mecanismos-de-reacao-01.json` a `-05.json` (5 questões novas) e `duvidas.md`.

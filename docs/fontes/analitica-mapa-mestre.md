@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
-> **Gerado em:** 13/12/2026 (Antigravity) · Hierarquia conforme `docs/REFERENCIAS.md`.
+> **Gerado em:** 13/12/2026 (Antigravity) · Hierarquia conforme `docs/regras/REFERENCIAS.md`.
 > **Regra inegociável:** todo texto do site é escrito com palavras próprias e cita **livro, edição e página impressa**; todo dado numérico em `src/data/*.json` cita N1 (CRC Handbook / IUPAC / NIST) ou tabela impressa N3 conferida. Materiais N4b da UFSC servem **exclusivamente para escopo e ordem didática** (jamais citados nem copiados).
 
 ---

@@ -1,6 +1,6 @@
 # Contrato do módulo 15: Lantanídeos e actinídeos (`lantanideos-e-actinideos`)
 
-> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Elementos (laranja)**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/lantanideos-e-actinideos.mdx`. Plano: `PLANO_MODULOS.md`, módulo 15.
+> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Elementos (laranja)**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/lantanideos-e-actinideos.mdx`. Plano: `PLANO_MODULOS.md`, módulo 15.
 
 ## 0. Fontes: o problema deste módulo
 - **O Miessler não tem capítulo de lantanídeos e actinídeos**; só menções soltas (configuração 4f, p. ~37–40; NC altos e luminescência do Eu, p. ~326–327; contribuição orbital no magnetismo, p. ~352). Shriver, Housecroft, Greenwood e Cotton **não estão no acervo**.

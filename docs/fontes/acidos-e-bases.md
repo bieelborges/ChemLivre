@@ -59,7 +59,7 @@ hsab 199, classe (a)/(b) 200, dureza absoluta 203, Brønsted–Lowry 169, base c
 9. `polarizabilidade` — Facilidade com que a nuvem eletrônica se deforma sob um campo vizinho. Cresce com tamanho e número de elétrons, e define a "maciez". (p. 199, 201–202)
 10. `dureza-absoluta` — h = (I − A)/2, metade da diferença entre energia de ionização e afinidade eletrônica; espécie dura tem lacuna HOMO–LUMO grande. (p. 203)
 
-## Sugestão de linhas para `docs/FONTES.md`
+## Sugestão de linhas para `docs/regras/REFERENCIAS.md`
 - Miessler et al., Química Inorgânica, 5ª ed., Pearson, 2014, cap. 6 (p. 163–209): acervo local; página = PDF − 15.
 - CRC Handbook of Chemistry and Physics, tabela "Dissociation Constants of Inorganic Acids and Bases" (Perrin, 1982): acervo local; edição a confirmar (decisão 3).
 - Pearson, J. Am. Chem. Soc. 1963, 85, 3533; J. Chem. Educ. 1968, 45, 581 e 643; Inorg. Chem. 1988, 27, 734 (citados pelo Miessler; artigos não abertos).

@@ -7,7 +7,7 @@
 1. `docs/contratos/equilibrio-em-complexos.md` (seções 4 e 5 e "Acréscimos": as cenas e as 5 questões).
 2. `docs/fontes/equilibrio-em-complexos.md` (mapa de fontes **já conferido**, com página impressa) e `src/data/equilibrio-complexos.json` (os números).
 3. Um módulo pronto, só para copiar o formato: `src/content/inorganica/campo-cristalino-e-campo-ligante.mdx` (cabeçalho, imports, `<Cena>`, `<Legenda>`, `<EntendaMelhor>`, `<Termo>`) e `src/content/questoes/campo-cristalino-e-campo-ligante-01.json`.
-4. `docs/UX_VISUAL.md` (11 regras; a legenda fica sob o título e a figura ocupa a largura toda).
+4. `docs/regras/UX_VISUAL.md` (11 regras; a legenda fica sob o título e a figura ocupa a largura toda).
 
 ## Entregue (4 coisas)
 1. **`equilibrio-em-complexos.mdx`** — módulo "visual primeiro": cabeçalho com `estado: em-breve` e `formato: visual`; uma `<Cena>` por conceito, **toda cena com figura**; legenda **≤ 50 palavras** (uma frase de ação: "arraste…", "compare…"); o texto longo vai para `<EntendaMelhor>` **com fonte e página**.

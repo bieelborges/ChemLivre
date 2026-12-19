@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-15 (revisor-de-docs).
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M12 (`numero: 3` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`redox` (roxo)**. Formato `visual`. Plano: `docs/PLANO_ANALITICA.md`. Ponte: **Bancada A-6** (potenciometria de fluoreto e metais-traço por redissolução anódica).
+> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M12 (`numero: 3` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`redox` (roxo)**. Formato `visual`. Plano: `docs/planos/PLANO_ANALITICA.md`. Ponte: **Bancada A-6** (potenciometria de fluoreto e metais-traço por redissolução anódica).
 
 ## 0. Fontes e páginas impressas por cena
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002; cópia do acervo em português, com OCR): Cap. 25 (p. 566–596: sinais de excitação Fig. 25-1 e células de 3 eletrodos Fig. 25-2/25-3, p. 568–569; janelas de potencial Fig. 25-4 p. 570; perfis de concentração de Nernst e corrente limite $i_l$ p. 571–576; *Voltametria Cíclica* Seção 25D p. 579–581; polarografia e *Voltametria de Pulso Diferencial / Onda Quadrada* p. 581–589; *Métodos de Redissolução* ASV p. 590–592; ultramicroeletrodos Fig. 25-35 p. 591–593). **Convenção das figuras do livro:** o Skoog usa a americana (potencial negativo à direita, corrente catódica para cima: Fig. 25-5, 25-20, 25-32); o site adota a IUPAC (ver §6).

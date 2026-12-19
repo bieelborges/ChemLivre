@@ -1,7 +1,7 @@
 # Contrato do módulo 9: Compostos de coordenação e isomeria (`coordenacao-e-isomeria`)
 
 > Escrito em 10/12/2026. Plano: `docs/planos/ondas-b-c.md` (módulo 9 é o mais caro da rodada: 3D/projeção de isômeros). Família de cor **Coordenação (rosa)**. Formato `visual`.
-> Valem `docs/UX_VISUAL.md` e as **12 regras de acessibilidade** (ver `docs/contratos/redox.md`, cabeçalho). Rodar `node ferramentas/auditar-ux.mjs coordenacao` no fim. **Regra de UX das figuras: z na vertical, x na horizontal.**
+> Valem `docs/regras/UX_VISUAL.md` e as **12 regras de acessibilidade** (ver `docs/contratos/redox.md`, cabeçalho). Rodar `node ferramentas/auditar-ux.mjs coordenacao` no fim. **Regra de UX das figuras: z na vertical, x na horizontal.**
 
 ## 0. Fontes já localizadas
 - **Miessler 5ª ed., cap. 9** (página impressa = PDF − 15; texto: `referencias-texto/outros/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt`): 9.1 histórico e Werner; **9.2 Nomenclatura (p. 311–314)**, linhas ≈ 24005–24340; **9.3 Isomerismo (p. 315–330)**: estereoisômeros, tetracoordenados, hexacoordenados, quiralidade Δ/Λ, isomerismo de ligação, de ionização, de hidratação, de coordenação, linhas ≈ 24341–25900; **9.4 números de coordenação e geometrias (p. 330–340)**, 9.4.4 (NC 6) linha ≈ 25904; ligantes comuns (tabela de ligantes, nomes e dentição).

@@ -43,7 +43,7 @@
 | Regras de Slater | Miessler p. 30–33 | completo | `slater.json`; exemplos do livro e dois derivados (Na 3s: Z* = 2,20; Cl 3p: Z* = 6,10, calculados pelas regras, não impressos). |
 | Z_ef de Clementi–Raimondi | artigo de 1963 via Wikipedia (`a conferir`) | Z 1–36 | 1s a 4p conforme o elemento; Z 37–86 estão no artigo de 1967. |
 
-## Sugestão de linhas para `docs/FONTES.md` (o coordenador junta lá)
+## Sugestão de linhas para `docs/regras/REFERENCIAS.md` (o coordenador junta lá)
 | Fonte | Tipo | Onde está / como acessar | Usada em |
 |---|---|---|---|
 | CRC Handbook, 84ª ed., "Electron Configuration" (p. 1-19/1-20), "Standard Atomic Weights" (p. 1-12 a 1-14), "Electronegativity" (p. 9-74), "Electron Affinities" (p. 10-147/148), "Ionization Potentials" (p. 10-178/179) | livro de referência | salvo: `referencias/autorais e UFSC/crc handbook.pdf` | `src/data/estrutura-atomica.json` |
@@ -53,7 +53,7 @@
 | E. Clementi, D. L. Raimondi, W. P. Reinhardt, J. Chem. Phys. 1967, 47, 1300 | artigo | https://doi.org/10.1063/1.1712084 | **pendente** (Z 37–86) |
 | A. Bondi, J. Phys. Chem. 1964, 68, 441 · M. Mantina *et al.*, J. Phys. Chem. A 2009, 113, 5806 | artigos | lidos pela tabela de https://en.wikipedia.org/wiki/Atomic_radii_of_the_elements_(data_page); **conferir nos artigos** | `raio_vdw_pm` |
 | S. Alvarez, *A cartography of the van der Waals territories*, Dalton Trans. 2013, 42, 8617 | artigo | https://doi.org/10.1039/c3dt50599e (RSC bloqueou o acesso automático; **não usado**) | candidato a substituir os vdW acima, se o Gabriel acessar pela UFSC |
-| B. Cordero *et al.*, Dalton Trans. 2008, 2832 | artigo | já listada em `docs/FONTES.md`; agora também em `estrutura-atomica.json` (Z 1–86) | `raio_covalente_pm` |
+| B. Cordero *et al.*, Dalton Trans. 2008, 2832 | artigo | já listada em `docs/regras/REFERENCIAS.md`; agora também em `estrutura-atomica.json` (Z 1–86) | `raio_covalente_pm` |
 
 ## ⚠️ Decisões para o Gabriel
 1. **Raio de van der Waals: Alvarez 2013 não foi usado.** O artigo está atrás de assinatura e a tabela não pôde ser lida; ficaram Bondi (1964) e Mantina (2009), vistos de forma secundária (Wikipedia). Cobrem só o grupo principal e poucos metais (51 de 86). Se você acessar o artigo pela UFSC, Alvarez traz valores para quase todos os elementos e poderia ser a fonte única. Os valores de H, Li e Br diferem entre Bondi e Mantina (guardados os dois).
@@ -87,7 +87,7 @@
 - **Conferências automáticas (feitas ao montar o arquivo):** (a) nº de valores = Z; (b) EI₁ igual ao `ei1_eV` do JSON principal para os 18 elementos; (c) sequência estritamente crescente em cada elemento.
 - Para a cena 8 (Na, Mg, Al, Si): o "salto" está em EI₂/EI₁ de Na (47,29 / 5,14), EI₃/EI₂ de Mg (80,14 / 15,04), EI₄/EI₃ de Al (119,99 / 28,45) e EI₅/EI₄ de Si (166,77 / 45,14). Nota: o CRC traz muitos dígitos (ex.: 4120,8857 eV no Ar⁺¹⁷); manter como impresso, mostrar 3–4 algarismos significativos na tela.
 - Divergência com NIST: **não consultado** (o CRC cita o NIST como fonte, ref. 7 da seção). Para elementos acima de Ar (Z 19–42) o CRC tem só alguns estágios (p. 10-178/179/180), por isso o arquivo para em Z = 18; se quiserem Ca–Zn, é fácil estender (p. 10-178 e 10-180 têm as colunas).
-- Linha para `docs/FONTES.md`: a do CRC já cobre; acrescentar "Ionization Potentials of Atoms and Atomic Ions (p. 10-178 a 10-180)" na lista de seções usadas.
+- Linha para `docs/regras/REFERENCIAS.md`: a do CRC já cobre; acrescentar "Ionization Potentials of Atoms and Atomic Ions (p. 10-178 a 10-180)" na lista de seções usadas.
 
 ### Funções radiais hidrogenoides (cena 5) — FECHADO, com correção de numeração e um erro de impressão
 - **Não é a Tabela 2.2, p. 21.** A Tabela das funções radiais é a **Tabela 2.4, p. 20** (a 2.3 é a das funções angulares; "Funções angulares/radiais" no texto, p. 21; gráficos R(r) e 4πr²R² para n = 1 a 3 na **Fig. 2.7, p. 22**). Conferido olhando a imagem (PDF 35 = p. 20; 36 = p. 21; 37 = p. 22).

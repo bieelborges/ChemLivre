@@ -33,7 +33,7 @@ Data: 13/12/2026. Dados: `src/data/bioinorganica.json` (revisao: ia).
 ## Conceito → página (para `conceitos.json`)
 grupo heme, cooperatividade: Housecroft p. 837 · equação de Hill, efeito Bohr: Cotton p. 870–871 · metaloenzima/sítio ativo/Zn²⁺ ácido de Lewis: Housecroft p. 854 · metalofármaco (cisplatina): Housecroft p. 689.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Housecroft & Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: cap. 28 (p. 830–854), Box 22.10 (p. 689). Acervo (OCR/texto).
 - Cotton & Wilkinson, *Advanced Inorganic Chemistry*, 3ª ed., 1972, p. 869–871.
 - Grotto, H. Z. W., *Rev. Bras. Hematol. Hemoter.* 30(5):390–397, 2008.

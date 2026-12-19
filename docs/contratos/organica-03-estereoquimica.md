@@ -1,6 +1,6 @@
 # Contrato do módulo 3 (Orgânica): Estereoquímica, Quiralidade, R/S e Diastereoisômeros (`organica-03-estereoquimica`)
 
-> Planejado em 14/12/2026 (Antigravity) — **sem construção em `src/`** até o fechamento da Inorgânica e das trilhas anteriores. Família **`organica`**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-organica-mapa-mestre.md`. Plano base: `docs/PLANO_ORGANICA.md`, módulo 4 (ponte com Inorgânica M3 Simetria).
+> Planejado em 14/12/2026 (Antigravity) — **sem construção em `src/`** até o fechamento da Inorgânica e das trilhas anteriores. Família **`organica`**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-organica-mapa-mestre.md`. Plano base: `docs/planos/PLANO_ORGANICA.md`, módulo 4 (ponte com Inorgânica M3 Simetria).
 
 ---
 

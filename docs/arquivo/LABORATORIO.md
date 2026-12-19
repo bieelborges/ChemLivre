@@ -9,7 +9,7 @@
 >   segundo framework). Física com Rapier via `@threlte/rapier`, só quando for necessária.
 > - **Aparelhos e vidraria sem invenção:** cada modelo 3D parte de **normas técnicas** (ISO/ASTM), **catálogos e
 >   manuais de fabricantes** (dimensões publicadas) e **descrições de engenharia** do instrumento (livros de análise
->   instrumental, artigos de hardware aberto). Dimensões e arranjos ficam em `docs/ESPECIFICACOES.md` com a fonte.
+>   instrumental, artigos de hardware aberto). Dimensões e arranjos ficam em `docs/moldes/ESPECIFICACOES.md` com a fonte.
 >   As fotos e vídeos de laboratório (Apêndice A) são complemento, não pré-requisito.
 
 ---

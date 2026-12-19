@@ -64,7 +64,7 @@
 | Rascunho de "Entenda melhor" e lista de reações (módulo 8) | externo | só texto aberto; Claude confere página |
 | SVG simples (gráficos de bandas, escada de Born–Haber) | externo opcional | passa por testes e conferência visual |
 | Contrato, modelos puros, testes, 3D, revisão, commit | **Claude Code** | nunca delegar |
-Fluxo e privacidade: `docs/COLABORACAO_EXTERNA.md`. Briefings novos saem junto com cada contrato (um por módulo).
+Fluxo e privacidade: `docs/regras/COLABORACAO_EXTERNA.md`. Briefings novos saem junto com cada contrato (um por módulo).
 
 ## 6. Decisões (aprovadas em 10/12/2026: "seguir com sugestões" = a primeira opção de cada)
 > Consequência de D: **o módulo 6 só começa depois da sua conferência dos módulos 1 a 5** (lista no `DIARIO.md`).
@@ -78,4 +78,4 @@ Fluxo e privacidade: `docs/COLABORACAO_EXTERNA.md`. Briefings novos saem junto c
 6 ≈ 1 · 7 ≈ 0,7 · 8 ≈ 1,5 (ou 0,8 + 0,8 em duas partes) · 9 ≈ 2 · 10 ≈ 1,2. **Total ≈ 6,5 módulos-5**, sem contar as correções pós-conferência.
 
 ## 8. Pronto para começar
-Com a decisão D e as do módulo 6 (contrato, seção 6), o próximo passo é **entregar ao `bibliografo` as linhas de busca já indicadas** e disparar a ordem de `docs/AGENTES.md` para o módulo 6.
+Com a decisão D e as do módulo 6 (contrato, seção 6), o próximo passo é **entregar ao `bibliografo` as linhas de busca já indicadas** e disparar a ordem de `docs/regras/AGENTES.md` para o módulo 6.

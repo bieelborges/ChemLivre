@@ -58,7 +58,7 @@ Imagem livre (CC0/CC BY): **não pesquisada** (sem acesso à rede neste fluxo); 
 ## Conceito → página (alimenta `conceitos.json`)
 campo cristalino 356 · Δo / 10 Dq 356 · t2g/eg 356 · campo ligante 357 · energia de emparelhamento (Pc, Pe) 363–364 · spin alto/baixo 363–365 · EECC/EECL 356 e 365–366 · série espectroquímica 379–380 · π-doador 362–363 e 380 · π-receptor 363 e 380 · efeito Jahn–Teller 384 · momento spin-only 352–353 · Δt 372 · sobreposição angular 373–378 · efeito nefelauxético 368.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Miessler, Fischer, Tarr. *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 10, p. 349–386 · acervo local · módulo 10.
 - NIST/CODATA, conversão de energia (cm⁻¹ ↔ kJ/mol): https://physics.nist.gov/cuu/Constants/energy.html · módulo 10.
 - A obter: Lever, *Inorganic Electronic Spectroscopy*, 2ª ed., Elsevier, 1984 (Δo de muitos complexos); Johnson e Nelson, Inorg. Chem. 1995, 34, 5666 e 1999, 38, 4949 (origem da Tab. 10.6).

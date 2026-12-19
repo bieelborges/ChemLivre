@@ -1,6 +1,6 @@
 # Contrato do módulo 1 (Bioquímica): Água, Tampões Fisiológicos, Aminoácidos e $\text{pI}$ (`agua-tampoes-aminoacidos`)
 
-> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Família **`acidos` (verde)** ou família própria da Trilha 7 a definir no tema (`docs/PLANO_BIOQUIMICA.md`). Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/PLANO_BIOQUIMICA.md` (consolida M1 `agua-efeito-hidrofobico-e-tamponamento` e M2 `aminoacidos-peptideos-e-ponto-isoeletrico`).
+> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Família **`acidos` (verde)** ou família própria da Trilha 7 a definir no tema (`docs/planos/PLANO_BIOQUIMICA.md`). Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/planos/PLANO_BIOQUIMICA.md` (consolida M1 `agua-efeito-hidrofobico-e-tamponamento` e M2 `aminoacidos-peptideos-e-ponto-isoeletrico`).
 
 ---
 

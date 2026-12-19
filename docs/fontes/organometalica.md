@@ -84,7 +84,7 @@ regra dos 18 elétrons → Miessler 472; método do par doador / ligante neutro 
 - Reforma a vapor e deslocamento água–gás: lidos no OCR, não conferidos na imagem.
 - O NC dos ciclos é contagem de ligantes (η-ligantes: ver nota do ciclo do Ta); o livro não rotula NC nos ciclos.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 | Fonte | Uso | Onde |
 |---|---|---|
 | Miessler, Fischer e Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 13 (p. 467–520), 14 (p. 531–565), 15.2–15.3 (p. 569–579) e cap. 8 (p. 282, Haber–Bosch) | Regra dos 18, ligantes, ν(CO), ciclos catalíticos | `src/data/organometalica.json`, módulos 14a e 14b |

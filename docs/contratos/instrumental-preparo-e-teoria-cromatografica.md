@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-15 (revisor-de-docs).
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M19 (`numero: 10` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`solidos` (âmbar)**. Formato `visual`. Plano: `docs/PLANO_ANALITICA.md`.
+> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M19 (`numero: 10` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`solidos` (âmbar)**. Formato `visual`. Plano: `docs/planos/PLANO_ANALITICA.md`.
 
 ## 0. Fontes e páginas impressas por cena
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002; cópia do acervo em português, com OCR): Cap. 26 (p. 598–619: *Introdução às Separações Cromatográficas* — eluição, constante de distribuição $K_c$, tempo morto $t_M$ e de retenção $t_R$, fator de retenção $k = (t_R - t_M)/t_M$ **Eq. 26-8**, fator de seletividade $\alpha = k_B/k_A$ **Eq. 26-10/26-11**, número de pratos $N = 16(t_R/W)^2 = L/H$ **Eq. 26-17**, equação de van Deemter $H = A + B/u + (C_E + C_M)u$ **Eq. 26-19**, Tab. 26-2 p. 605, **Tab. 26-3 p. 607** e Fig. 26-7 p. 606, equação mestra da resolução $R_s = \frac{\sqrt{N}}{4}\left(\frac{\alpha - 1}{\alpha}\right)\left(\frac{k_B}{1 + k_B}\right)$ **Eq. 26-21**, Fig. 26-11 p. 610, Exemplo 26-1 p. 611–612, problema geral da eluição Fig. 26-14 p. 614; Tab. 26-4 p. 615). O livro usa $k'$ e $C_E$ (fase estacionária); aqui $k$ e $C_S$ (ver §6).

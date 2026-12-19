@@ -1,6 +1,6 @@
 # Plano de figuras: módulo 4, TLV e Teoria do Orbital Molecular (`tlv-e-tom`)
 
-> Curador de figuras · 09/12/2026 · formato "visual primeiro" (`docs/PLANO_VISUAL.md`, seções 4 e 5).
+> Curador de figuras · 09/12/2026 · formato "visual primeiro" (`docs/arquivo/PLANO_VISUAL.md`, seções 4 e 5).
 > Regra geral deste módulo: **tudo é redesenhado com código** (SVG + Svelte + KaTeX) a partir de `src/data/tlv-e-tom.json` e de `src/lib/tom-orbitais.ts`.
 > **Nenhuma imagem de banco é usada** (nada a registrar em `/creditos` além das bibliotecas já listadas): diagramas de OM são esquemas com dados e não há arquivo livre que sirva sem redesenho.
 > Referências em `referencias/` servem só para o construtor se orientar. Nunca publicar. Páginas = impressas (Miessler 5ª ed.; PDF − 15).

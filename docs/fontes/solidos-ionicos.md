@@ -42,7 +42,7 @@ Conversões: **Miessler 5ª ed. (pt-BR): página impressa = página do PDF − 1
 ## Conceito → página (para `conceitos.json`)
 célula unitária (Fig. 7.7) 219–220; número de coordenação 220–222; relação de raio 222; constante de Madelung 224–225; energia de rede 223–224; ciclo de Born–Haber 223; banda de valência e de condução 227; lacuna de banda 227; densidade de estados 228; semicondutor intrínseco 228–229; defeito de Frenkel e de Schottky (CRC, 2-43); vazio e autointersticial 237; fluorita/antifluorita 220–221.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Miessler, Fischer, Tarr. *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 7 (p. 213–244) · acervo local · módulo 6.
 - CRC Handbook of Chemistry and Physics (texto local, rodapé © 2000): "Lattice Energies" 12-22 a 12-26; Seção 5 (ΔfH°); Seção 10 (afinidades e potenciais de ionização); glossário "Defect". NIST CODATA 2018 para eV → kJ/mol: https://physics.nist.gov/cgi-bin/cuu/Value?evjmol
 

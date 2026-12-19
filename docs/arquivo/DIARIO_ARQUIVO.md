@@ -10,7 +10,7 @@
 - **Infraestrutura visual (uma vez, para todos os módulos):** cada módulo é uma sequência de **cenas** (um conceito = uma figura), com o recurso âncora no topo. O texto longo foi para a janela **"Entenda melhor"** e os termos ficaram clicáveis, com o glossário `conceitos.json` (54 conceitos) e a página `/conceitos`. Termo que não existe no glossário derruba o build.
 - **Componentes compartilhados:** `CartaoItem` (cartão colado ao item, aberto pelo atributo nativo `popover`; fecha com Esc e com clique fora, e devolve o foco ao item) e a **legenda em espectro**, em que a escala de cor mostra os valores nas pontas e no meio.
 - **Tabela periódica refeita:** a propriedade, o tamanho da casa, a cor e o valor agora se combinam (ligue um, dois ou os três). O tamanho vai de 20% a 100% da casa, e o contraste da cor é total nos dois temas.
-- **Equipe de 11 agentes em ação** (`docs/AGENTES.md`):
+- **Equipe de 11 agentes em ação** (`docs/regras/AGENTES.md`):
   - *bibliógrafo*: mapa de fontes e dados de cada módulo;
   - *curador de conceitos*: os termos do glossário, com definição curta e página;
   - *curador de figuras*: um plano por módulo (`docs/figuras/`), dizendo o que redesenhar com código e o que não usar;
@@ -99,10 +99,10 @@ Abra a **Calculadora de Slater** (módulo 1) e escolha o Fe 3d. Escreva, com as 
 - **Equipe de 7 agentes** (`.claude/agents/`): bibliógrafo (fontes **e dados**, que saem dos livros), redator de módulo, construtor de âncora
   (modelo puro com testes + recurso interativo), banco de questões, bancada e equipamentos, revisor de fontes (independente: só lê e relata) e
   escriba do professor. Ajustes do Gabriel: dados dentro do bibliógrafo; sem agente de pesquisa (a pesquisa foi feita uma vez). Cada um tem
-  **dono de arquivos** e regras fixas; o Claude principal coordena e é o único que faz build, commit e push (`docs/AGENTES.md`).
+  **dono de arquivos** e regras fixas; o Claude principal coordena e é o único que faz build, commit e push (`docs/regras/AGENTES.md`).
 - **Ordem e paralelismo:** por módulo, bibliógrafo → (redator ∥ construtor ∥ questões) → revisor → integração → escriba. Entre módulos,
   ondas de 3 (A: 1, 3, 4 · B: 5, 6, 7 · C: 8, 9, 10 · D: 11, 12, 13 · E: 14, 15, 16), respeitando quem reaproveita componente de quem.
-- **Modelo de módulo** (`docs/MODELO_DE_MODULO.md`) e **contrato** (`docs/contratos/_modelo.md`): o que o VSEPR e as Fases 3–4 ensinaram, para replicar.
+- **Modelo de módulo** (`docs/moldes/MODELO_DE_MODULO.md`) e **contrato** (`docs/contratos/_modelo.md`): o que o VSEPR e as Fases 3–4 ensinaram, para replicar.
 - **Inspirações das 15 âncoras** (`src/data/inspiracoes.json` → `/creditos`): 37 recursos já existentes, pouco conhecidos na comunidade e
   quase todos em inglês; o papel do Chem Livre é adaptá-los, melhorá-los e oferecê-los **em português**. Licença só quando confirmada e a
   **lacuna** de cada âncora (onde o Chem Livre pode oferecer algo novo: Born–Haber, espectro ↔ cor, distribuição de espécies, efeito trans,
@@ -117,7 +117,7 @@ Abra a **Calculadora de Slater** (módulo 1) e escolha o Fe 3d. Escreva, com as 
 
 ### Para o Gabriel revisar
 - [x] Divisão de papéis aprovada (28/11/2026), com dois ajustes dele: dados dentro do bibliógrafo e sem agente pesquisador.
-- [ ] Aprovar as ondas (`docs/AGENTES.md`).
+- [ ] Aprovar as ondas (`docs/regras/AGENTES.md`).
 - [ ] Conferir se as licenças "a confirmar" em `/creditos` podem esperar até o recurso ser de fato inspirado por elas.
 
 ## Antes da Fase 5 — Revisão em público (28/11/2026)
@@ -290,7 +290,7 @@ a lupa ficava longe da cubeta. Plano aprovado: (1) bancada 3D, (2) cadeia de fó
 2. **Cena separada do motor**: a química não mudou (os mesmos testes passam); só mudou a forma de interagir.
 
 ### Para o Gabriel revisar
-- [ ] Conferir as novas entradas de `docs/ESPECIFICACOES.md` (manual do Spectronic 20 e catálogo DWK).
+- [ ] Conferir as novas entradas de `docs/moldes/ESPECIFICACOES.md` (manual do Spectronic 20 e catálogo DWK).
 - [ ] Partes 2 (cadeia de fórmulas) e 3 (perguntas como ações) ainda por fazer.
 
 ## Fase 3 — Laboratório virtual, bancada 1 (27/11/2026, pronta para revisão)
@@ -323,11 +323,11 @@ reta com o da demonstração e explique, com suas palavras, de onde vem a difere
 ## Fase 3 — Laboratório virtual (preparação, 26/11/2026)
 
 ### O que fizemos
-- `docs/LABORATORIO.md` (guia permanente, a partir do prompt v2). Decisões do Gabriel: **primeira bancada =
+- `docs/arquivo/LABORATORIO.md` (guia permanente, a partir do prompt v2). Decisões do Gabriel: **primeira bancada =
   [Co(acac)₃] + UV-Vis** (vinagre depois); 3D em **Threlte**; **aparelhos sem invenção**, a partir de normas,
   catálogos e livros de instrumentação.
 - Procedimento original lido (Bauer & Drinkard, JACS 1960): quantidades, tempos e rendimentos registrados.
-- `docs/ESPECIFICACOES.md`: o que está conferido (procedimento, cubeta padrão 12,5 × 12,5 × 45 mm) e o que falta
+- `docs/moldes/ESPECIFICACOES.md`: o que está conferido (procedimento, cubeta padrão 12,5 × 12,5 × 45 mm) e o que falta
   (ε do [Co(acac)₃], arranjo do espectrofotômetro, dimensões da vidraria).
 
 - Dados do [Co(acac)₃]: Barnum 1961 (Tabela 2, p. 223), etanol 595 nm, ε ≈ 126 L mol⁻¹ cm⁻¹; **solvente da bancada:
@@ -363,7 +363,7 @@ reta com o da demonstração e explique, com suas palavras, de onde vem a difere
   CRC Handbook, 84ª ed. (principal, com página) e NIST CCCBDB (conferência, com URL). Tudo com `revisado: false`.
 - O CRC confirmou a correção do ClF₃ (par axial com ligações longas) e preencheu o IF₅ (∠Fax–I–Feq 82,1°; 2,18 D).
   O SF₄ não está na tabela de estruturas da 84ª edição: a geometria dele fica só com o NIST.
-- Nova regra: toda fonte de consulta fica salva em `referencias/` ou listada em `docs/FONTES.md` com link.
+- Nova regra: toda fonte de consulta fica salva em `referencias/` ou listada em `docs/regras/REFERENCIAS.md` com link.
 
 - **Registro C (moléculas):** componente `src/components/ilustracoes/Estrutura2D.astro` (átomos, ligações simples,
   dupla e tripla, cunha cheia e tracejada, pares isolados e arcos de ângulo), em SVG gerado na construção (zero
@@ -471,7 +471,7 @@ reta com o da demonstração e explique, com suas palavras, de onde vem a difere
   modelo de página de módulo, Laboratório, Equipamentos, Questões, Meu progresso e Sobre (esqueletos).
 - Celular: menu recolhido que funciona sem JavaScript e barra inferior com 4 itens.
 - Robô de publicação (`.github/workflows/publicar.yml`), pronto para o primeiro envio ao GitHub.
-- Estilo de ilustração: o prompt v2 virou o guia permanente `docs/ESTILO_ILUSTRACAO.md`, aplicado **por fase**
+- Estilo de ilustração: o prompt v2 virou o guia permanente `docs/regras/ESTILO_ILUSTRACAO.md`, aplicado **por fase**
   (moléculas na Fase 2, vidrarias na 3, equipamentos por dentro na 4). Nova página `/estilo` (fora do menu):
   mostruário das cores, tipografia, botões e etiquetas, nos dois temas.
 

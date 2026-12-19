@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`acidos` (verde)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-acido-base.md`. Plano: `docs/PLANO_ANALITICA.md`, Trilha 2, módulo 7.
+> Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`acidos` (verde)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-acido-base.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, Trilha 2, módulo 7.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Caps. 14, 15 e 16 (p. 373–456) e Seção 9C (p. 254–262: capacidade tamponante $\beta$).

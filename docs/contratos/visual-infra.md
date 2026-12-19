@@ -1,6 +1,6 @@
 # Contrato da infraestrutura "visual primeiro" (piloto, 28/11/2026)
 
-> Peças reutilizadas por **todos** os módulos. Plano: `docs/PLANO_VISUAL.md` (seções 2 e 3). Dono: `construtor-de-visuais`.
+> Peças reutilizadas por **todos** os módulos. Plano: `docs/arquivo/PLANO_VISUAL.md` (seções 2 e 3). Dono: `construtor-de-visuais`.
 > Esta etapa entrega **só a infraestrutura**; as figuras (AtomoComCarga, FormulaViva...) e o roteiro do módulo 1 vêm depois da aprovação do Gabriel.
 
 ## 1. Como o autor de um módulo escreve (MDX)

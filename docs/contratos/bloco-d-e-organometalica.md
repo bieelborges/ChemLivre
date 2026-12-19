@@ -1,6 +1,6 @@
 # Contrato do módulo 14: Química do bloco d e organometálica (`bloco-d-e-organometalica`)
 
-> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Elementos (laranja)**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/bloco-d-e-organometalica.mdx`. Plano: `PLANO_MODULOS.md`, módulo 14 ("se ficar longo, dividir em 14a e 14b").
+> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Elementos (laranja)**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/bloco-d-e-organometalica.mdx`. Plano: `PLANO_MODULOS.md`, módulo 14 ("se ficar longo, dividir em 14a e 14b").
 
 ## Proposta de divisão (como o 8): **14a organometálica: 18 elétrons e ligantes** · **14b catálise**
 O Miessler não tem um capítulo de "química descritiva do bloco d" comparável ao cap. 8; o que ele traz em profundidade é organometálica (cap. 13–15). Proponho:

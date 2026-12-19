@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
-> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`quimiometria` (teal; `destaque` é a cor de ação e não é cor de área)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-calibracao.md`. Plano: `docs/PLANO_ANALITICA.md`, módulo 2.
+> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`quimiometria` (teal; `destaque` é a cor de ação e não é cor de área)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-calibracao.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, módulo 2.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Cap. 8 (p. 179–228: Eq. 8.1–8.3 amostragem; Tab. 8.1–8.2 p. 202–205 regressão linear do isooctano; Seção 8C.3–8C.4 adição de padrão e padrão interno; Seção 8D p. 218–224 LOD/LOQ/sensibilidade).

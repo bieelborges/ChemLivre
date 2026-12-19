@@ -49,7 +49,7 @@ Banco livre: não procurado (as figuras acima são redesenháveis a partir de f�
 ## Conceito → página (alimenta `conceitos.json`)
 lábil / inerte: Miessler 432 · estável × instável (termodinâmico): 432 · mecanismo dissociativo (D): 434 · de troca (I, Id, Ia): 435 · associativo (A): 435 · estado estacionário: 434 · complexo de pré-associação / par iônico: 436 · Eigen–Wilkins: Housecroft 772 · efeito quelato cinético: 444 · torção de Bailar: 448 · substituição em quadrado-planar: 448 · efeito trans: 451 · influência trans: 453 · esfera interna / esfera externa: 454 · ponte de ligante (Taube): 455 · Marcus: Housecroft 780.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Miessler, Fischer, Tarr, *Química Inorgânica*, 5ª ed. (pt-BR), cap. 12, p. 429–463: troca de água (Tab. 12.1, p. 432), vias D/I/A (p. 433–436), quadrado-planar e efeito trans (p. 448–453), Taube (p. 454–455).
 - Housecroft & Sharpe, *Inorganic Chemistry*, 2ª ed., cap. 25, p. 772–781: Eigen–Wilkins, torções de Bailar/Ray–Dutt, Taube, Marcus–Hush.
 - Jordan, R. B., *Reaction Mechanisms of Inorganic and Organometallic Systems*, 3ª ed., Oxford, 2007, p. 84 (origem dos dados da Tab. 12.1; citada pelo Miessler).

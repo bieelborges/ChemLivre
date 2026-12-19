@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`coordenacao` (rosa)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-complexacao.md`. Plano: `docs/PLANO_ANALITICA.md`, Trilha 2, módulo 8.
+> Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`coordenacao` (rosa)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-complexacao.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, Trilha 2, módulo 8.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Cap. 17 (p. 457–494: Recuadros 17.3, 17.5, 17.6 e 17.7; Tab. 17.3, p. 470; Fig. 17.1–17.12; o texto não tem "Tab. 17.4": $\alpha_4$ vem do Recuadro 17.3 e da planilha da Fig. 17.4).

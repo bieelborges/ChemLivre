@@ -4,7 +4,7 @@
 
 > **Mudanças na construção (15/12/2026):** (1) a âncora `CamaraVonWeimarn` foi RENOMEADA para `CamaraDeSobresaturacao`, e o texto usa só "sobresaturação relativa" (Eq. 12.1), por decisão do projeto. (2) O termograma do oxalato é a Fig. 31-5 do Inst5 (p. 707; a Fig. 31-2 é de carvão): temperaturas 100/226/346/420/660/840/980 °C lidas na figura; os 500 e 900 °C do contrato são pontos DENTRO dos patamares, não limites. (3) A Tab. 12.1 traz H2S e CO3²⁻ (não S²⁻). (4) Construídos 6 componentes: além dos 3 do contrato, `MecanismosCoprecipitacao`, `PrecipitacaoHomogenea` e `QuelantesSeletivos`. (5) Molécula 3D do Ni(DMG)2 NÃO feita (sem SDF conferido); fica o esquema 2D.
 
-> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`solidos` (âmbar)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-gravimetria.md`. Plano: `docs/PLANO_ANALITICA.md`, módulo 5.
+> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`solidos` (âmbar)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-gravimetria.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, módulo 5.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Cap. 12 (p. 317–340: sobresaturação relativa, Eq. 12.1, p. 319–320; dupla camada, coagulação e peptização Fig. 12.2–12.4 p. 321–326; coprecipitação p. 326–328; precipitação homogênea Tab. 12.1 p. 328; curvas TG Fig. 12.6 p. 328–329; fator gravimétrico e quelantes orgânicos DMG/oxina p. 329–336).

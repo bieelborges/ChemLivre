@@ -47,7 +47,7 @@ Colunas: O₂, H₂O, H₂, N₂, halogênios, ácidos (+ NH₃ líquida, extra 
 ## Conceito → página (para `conceitos.json`)
 anomalia do 2º período 249; relação diagonal 249; peróxido e superóxido 256 e 287; elétron solvatado 256; alcaleto 258; efeito do par inerte 265; ligação 3c-2e 261; borano 261 e 264; diborano 261–263; eletronegatividade (Allen) 248; energia de ionização (tendência, B<Be) 248–249; borazina 265; ácido de Lewis (BX₃) 264–265.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Miessler, Fischer, Tarr. *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 8 (p. 245–270) e Tab. 2.9 (p. 39) e Tab. 8.12 (p. 287) · acervo local · módulo 8a.
 - Mann, Meek, Allen. *J. Am. Chem. Soc.* 2000, 122, 2780 (eletronegatividades de Allen, via Miessler) · Hotop e Lineberger, *J. Phys. Chem. Ref. Data* 1985, 14, 731 (afinidades, via Miessler) · Shannon, *Acta Cryst.* 1976, A32, 751 (raios, via Miessler).
 

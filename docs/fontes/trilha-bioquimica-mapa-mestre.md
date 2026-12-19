@@ -1,7 +1,7 @@
 # Mapa Mestre de Fontes — Trilha 7: Bioquímica e Química Biológica (`bioquimica`)
 
 > Elaborado em 14/12/2026 (`revisao: "ia"`), **sem criação ou edição em `src/`**.
-> Baseado no planejamento de `docs/PLANO_BIOQUIMICA.md` (12 módulos em 3 blocos + 1 bancada espectrofotométrica) e nos arquivos integrais do acervo em `referencias-texto/livros/`. Todas as faixas de páginas impressas abaixo foram conferidas diretamente nos arquivos `.txt` do acervo; itens dependentes de leitura visual de figuras/tabelas degradadas por OCR ou de bases externas (RCSB PDB / PubChem / CRC) estão marcados como `[PENDENTE_FONTE]`.
+> Baseado no planejamento de `docs/planos/PLANO_BIOQUIMICA.md` (12 módulos em 3 blocos + 1 bancada espectrofotométrica) e nos arquivos integrais do acervo em `referencias-texto/livros/`. Todas as faixas de páginas impressas abaixo foram conferidas diretamente nos arquivos `.txt` do acervo; itens dependentes de leitura visual de figuras/tabelas degradadas por OCR ou de bases externas (RCSB PDB / PubChem / CRC) estão marcados como `[PENDENTE_FONTE]`.
 
 ---
 
@@ -21,9 +21,9 @@
 
 ## 2. Organização dos Blocos e Mapeamento dos Contratos do Bloco I
 
-O plano geral (`docs/PLANO_BIOQUIMICA.md`) prevê **12 módulos temáticos** em 3 blocos. Para a fase inicial de contratos detalhados do **Bloco I**, os tópicos fundacionais foram consolidados em **3 contratos estruturantes** (mantendo rastreabilidade integral com os 5 recortes originais do Bloco I e preparando a ponte para o Bloco II):
+O plano geral (`docs/planos/PLANO_BIOQUIMICA.md`) prevê **12 módulos temáticos** em 3 blocos. Para a fase inicial de contratos detalhados do **Bloco I**, os tópicos fundacionais foram consolidados em **3 contratos estruturantes** (mantendo rastreabilidade integral com os 5 recortes originais do Bloco I e preparando a ponte para o Bloco II):
 
-| Contrato detalhado (`docs/contratos/`) | Escopo coberto | Correspondência com `docs/PLANO_BIOQUIMICA.md` |
+| Contrato detalhado (`docs/contratos/`) | Escopo coberto | Correspondência com `docs/planos/PLANO_BIOQUIMICA.md` |
 |---|---|---|
 | [`bioquimica-01-agua-tampoes-aminoacidos.md`](../contratos/bioquimica-01-agua-tampoes-aminoacidos.md) | Água, efeito hidrofóbico, tampões fisiológicos (fosfato, bicarbonato aberto, histidina), aminoácidos, curvas zwitteriônicas, cálculo de $\text{pI}$ e ligação peptídica | Módulos 1 (`agua-efeito-hidrofobico-e-tamponamento`) e 2 (`aminoacidos-peptideos-e-ponto-isoeletrico`) |
 | [`bioquimica-02-estrutura-proteinas.md`](../contratos/bioquimica-02-estrutura-proteinas.md) | Estrutura primária (sequenciamento de Edman e MS/MS), secundária ($\alpha$-hélice, folhas $\beta$, giros $\beta$, mapa de Ramachandran $\phi, \psi$), terciária (proteínas fibrosas/globulares, dobramento de Anfinsen, chaperonas) e quaternária (hemoglobina, transição $T \leftrightarrow R$, Hill, efeito Bohr e 2,3-BPG) | Módulos 3 (`estrutura-3d-e-dobramento-de-proteinas`) e 4 (`funcao-proteica-ligantes-e-alosteria`) |

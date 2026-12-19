@@ -23,7 +23,7 @@ Entra o termo que um aluno de graduação pode não saber **e** que aparece mais
 Novas (provas e livros servem só de **modelo**); misture tipos do esquema em `src/content.config.ts`; cada uma com `dicas` em passos, `resolucao`, o **porquê** de cada alternativa errada, `fonte` e `revisao: "ia"`. Pergunta boa é ação e testa o conceito. **Números:** tire dos dados do módulo ou das funções testadas do construtor; nunca calcule de cabeça.
 
 ## Regras comuns (enxutas, para gastar pouco)
-- **Leia só o contrato e os arquivos que ele aponta.** Não leia `CLAUDE.md`, `docs/AGENTES.md` nem `docs/MODELO_DE_MODULO.md` inteiros: o contrato já resume o que importa.
+- **Leia só o contrato e os arquivos que ele aponta.** Não leia `CLAUDE.md`, `docs/regras/AGENTES.md` nem `docs/moldes/MODELO_DE_MODULO.md` inteiros: o contrato já resume o que importa.
 - **Fontes:** use o mapa de fontes do bibliografo; para conferir, `grep` em `referencias-texto/` (marcas `=== p. N (PDF) ===`). Não abra PDF nem imagem.
 - **Nunca invente valor.** Sem fonte com página impressa: `[PENDENTE_FONTE]` e avise. Palavras próprias, nada copiado. `referencias/` nunca vai ao Git.
 - **Testes:** rode só os de conteúdo (`npx vitest run --reporter=dot src/lib/visual-integridade src/lib/revisao`). A suíte inteira e o build ficam com o coordenador. Não faça commit.

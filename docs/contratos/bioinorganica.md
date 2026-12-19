@@ -1,6 +1,6 @@
 # Contrato do módulo 16: Bioinorgânica, opcional (`bioinorganica`)
 
-> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo; o módulo é **opcional** no plano aprovado). Família **Coordenação (rosa)** (decisão de 17/11/2026). Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/bioinorganica.mdx`. Plano: `PLANO_MODULOS.md`, módulo 16.
+> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo; o módulo é **opcional** no plano aprovado). Família **Coordenação (rosa)** (decisão de 17/11/2026). Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/bioinorganica.mdx`. Plano: `PLANO_MODULOS.md`, módulo 16.
 
 ## 0. Fontes: o problema deste módulo
 - **O Miessler não tem capítulo de bioinorgânica**; só menções (hemoglobina e enzimas, p. ~1 do prefácio/intro; **cisplatina**, cap. 1 e cap. 12, com referência de revisão). Nenhum livro de bioinorgânica no acervo (Lippard & Berg, Kaim, Crichton: **a obter**).

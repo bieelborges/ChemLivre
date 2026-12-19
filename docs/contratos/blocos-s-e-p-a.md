@@ -1,7 +1,7 @@
 # Contrato do módulo 8a: Blocos s e p, parte A: grupos 1, 2 e 13 (`blocos-s-e-p-a`)
 
 > Escrito em 10/12/2026. Decisão aprovada em `docs/planos/ondas-b-c.md` (decisão B): o módulo 8 é dividido em **8a (grupos 1, 2 e 13)** e **8b (grupos 14 a 18 e gases nobres)**, mesmo molde, para o Gabriel revisar por amostragem. Família de cor **Elementos (laranja)**. Formato `visual`.
-> Valem `docs/UX_VISUAL.md` e as **12 regras de acessibilidade** do módulo 7 (ver `docs/contratos/redox.md`, cabeçalho). Rodar `node ferramentas/auditar-ux.mjs blocos` no fim.
+> Valem `docs/regras/UX_VISUAL.md` e as **12 regras de acessibilidade** do módulo 7 (ver `docs/contratos/redox.md`, cabeçalho). Rodar `node ferramentas/auditar-ux.mjs blocos` no fim.
 
 ## 0. Fontes já localizadas
 - **Miessler 5ª ed., cap. 8**: 8.1 tendências gerais (p. 245–253), **8.3 Grupo 1 (p. 254–258)**, **8.4 Grupo 2 (p. 259–260)**, **8.5 Grupo 13 (p. 261–~270, boranos, ligação 3c-2e, borazina)**; página impressa = PDF − 15. Texto indexado: `referencias-texto/outros/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt`, linhas ≈ 19675–20700. Reações dos metais alcalinos com O₂ (Li → Li₂O, Na → Na₂O₂, K → KO₂): linhas ≈ 19710–19745.

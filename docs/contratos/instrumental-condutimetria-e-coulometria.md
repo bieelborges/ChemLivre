@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-15 (revisor-de-docs).
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M11 (`numero: 2` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`redox` (roxo)**. Formato `visual`. Plano: `docs/PLANO_ANALITICA.md`.
+> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M11 (`numero: 2` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`redox` (roxo)**. Formato `visual`. Plano: `docs/planos/PLANO_ANALITICA.md`.
 
 ## 0. Fontes e páginas impressas por cena
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002; cópia do acervo em português, com OCR): Cap. 3 Fig. 3-10 (p. 69: circuito de condutância em CA), Cap. 22 Seção 22E (p. 518–522: polarização de concentração e cinética; Fig. 22-6 a 22-8) e Cap. 24 (p. 552–565: *Coulometria* — eletrólise a potencial controlado × corrente constante, eficiência de corrente de 100%, titulações coulométricas p. 560–564 com Tab. 24-1 e 24-2 na p. 563, e Karl Fischer coulométrico p. 564).

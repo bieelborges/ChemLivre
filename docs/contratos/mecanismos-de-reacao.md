@@ -1,6 +1,6 @@
 # Contrato do módulo 13: Mecanismos de reação em complexos (`mecanismos-de-reacao`)
 
-> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Coordenação (rosa)**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/mecanismos-de-reacao.mdx`. Plano: `PLANO_MODULOS.md`, módulo 13.
+> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Coordenação (rosa)**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/mecanismos-de-reacao.mdx`. Plano: `PLANO_MODULOS.md`, módulo 13.
 
 ## 0. Fontes já localizadas
 - **Miessler 5ª ed., cap. 12** (página impressa = PDF − 15; linhas ≈ 32883–35300): 12.1 fundamentos, **lábil × inerte**; **Tab. 12.1 constantes de troca de água de [M(H₂O)₆]ⁿ⁺** (p. ~431, a conferir na imagem: tabela de OCR); 12.2 substituição; **12.3 vias D, A, I (Iₐ, I_d) e leis de velocidade (p. 433–436)**; 12.4 evidências na substituição octaédrica (p. 437–444, inclui 12.4.5 quelato cinético); 12.5 estereoquímica (**Tab. 12.10**, p. 444–447); **12.6 quadrado-planares (p. 448)**; **12.7 efeito trans (p. 451–453)**; **12.8 oxirredução: esfera interna × externa, Taube (p. 454–458)**; 12.9 reações de ligantes coordenados (p. 459).

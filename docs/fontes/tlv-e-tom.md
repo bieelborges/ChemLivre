@@ -93,7 +93,7 @@
 - **Paramagnetismo do O₂, fonte experimental**: o Miessler diz que o O₂ líquido é mantido entre os polos de um ímã (p. 128). Fonte adicional, aberta e citável: o contraste "estrutura de Lewis × TOM" aparece nos artigos didáticos do acervo (Baibich 2012) mas não os li a fundo; não há dado numérico (suscetibilidade) a citar.
 - **Orbitais 3D (harmônicos esféricos)**: nada a citar do acervo; as funções são matemática pura. Se o texto quiser fonte para as formas dos orbitais atômicos, o Miessler traz Tabela 2.3 e Fig. 2.6 (p. ~14–16; não conferi nesta rodada).
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 
 | Fonte | Tipo | Onde conseguir | Usada em |
 |---|---|---|---|

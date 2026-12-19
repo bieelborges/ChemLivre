@@ -3,7 +3,7 @@
 > **Origem:** feedback do Gabriel sobre a onda A. *"A prioridade do site é a comunicação visual: diagramas, gráficos, representações, desenhos, fórmulas.
 > Cada conceito deve estar associado a uma comunicação visual ou recurso interativo; o recurso âncora fica no topo; textos mais resumidos; os
 > textos longos viram janelas de 'entenda melhor' ou termos de glossário clicáveis; conceitos de várias áreas redirecionam para o módulo específico."*
-> Estado: **APROVADO pelo Gabriel em 28/11/2026** (com os ajustes da seção 11). Substitui a seção 2 de `docs/MODELO_DE_MODULO.md`. Ainda sem código: o piloto (módulo 1) vem depois do commit do ponto de partida.
+> Estado: **APROVADO pelo Gabriel em 28/11/2026** (com os ajustes da seção 11). Substitui a seção 2 de `docs/moldes/MODELO_DE_MODULO.md`. Ainda sem código: o piloto (módulo 1) vem depois do commit do ponto de partida.
 
 ## 1. Diagnóstico (medido)
 | Módulo | Palavras de texto corrido | Recursos interativos | Figuras próprias |
@@ -113,7 +113,7 @@ Custo real: é **bem maior** que escrever texto: cada figura é um componente te
 4. **Commitar antes** a versão atual (texto primeiro) como ponto de partida? Assim nada do que foi gerado se perde, e o redesenho parte dela.
 
 ## 11. Ajustes aprovados junto com o plano (28/11/2026)
-1. **Modelos:** construção 3D/visual no de maior raciocínio; texto, dados e revisão no intermediário (`docs/AGENTES.md`, seção 7, revisto em 11/12/2026).
+1. **Modelos:** construção 3D/visual no de maior raciocínio; texto, dados e revisão no intermediário (`docs/regras/AGENTES.md`, seção 7, revisto em 11/12/2026).
 2. **Figuras:** conferir nas referências (`referencias/`: livros, artigos, slides) se o recurso visual faz sentido; imagens de banco livre quando houver; **sem gerar imagem por IA**; se preciso, **desenhar a partir de fórmulas**, com a skill `manim` (estilo 3Blue1Brown) para animações.
    ⚠️ **Direitos:** o acervo `referencias/` não pode ser publicado (regra crítica do `CLAUDE.md`). As figuras dele servem de **modelo** e são **redesenhadas**; só entra no site imagem livre (CC0, CC BY...) com crédito em `/creditos`. Se o Gabriel quiser publicar figura de livro, é preciso autorização do detentor dos direitos, caso a caso.
 3. **Commit** da versão "texto primeiro" antes do redesenho (feito em 28/11/2026).

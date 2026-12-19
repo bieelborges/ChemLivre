@@ -1,8 +1,8 @@
 # Molde de bancada 3D (Al(acac)₃ = I-1; A-2 = titulação)
 
-> **Leia também:** `docs/PADRAO_DIDATICO_BANCADAS.md` (o que torna a Bancada 1 intuitiva e didática; vale para toda bancada nova).
+> **Leia também:** `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (o que torna a Bancada 1 intuitiva e didática; vale para toda bancada nova).
 
-> Lido em 19/12/2026 de `cenaAlAcac.ts`, `al-acac.svelte.ts`, `BancadaAlAcac.svelte`, `Bancada3DAlAcac.svelte` e dos pares da A-2. Regras de conteúdo: `docs/briefings/CONTRATO_BANCADA_3D.md`.
+> Lido em 19/12/2026 de `cenaAlAcac.ts`, `al-acac.svelte.ts`, `BancadaAlAcac.svelte`, `Bancada3DAlAcac.svelte` e dos pares da A-2. Regras de conteúdo: `docs/moldes/CONTRATO_BANCADA_3D.md`.
 
 ## 1. Arquivos e papel (camadas: dados → modelo → motor → cena → telas → página)
 

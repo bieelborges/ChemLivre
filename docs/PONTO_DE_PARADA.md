@@ -1,35 +1,25 @@
 # Ponto de parada — Chem Livre
 
-> Atualizado em: 14/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar.
+> Atualizado em: 19/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar. Índice das referências: `docs/LEIA_PRIMEIRO.md`.
 
 ## Estado atual
-- **FASE 5 ENCERRADA (14/12/2026).** Site no ar em https://chemlivre.com.br (base '/', CNAME).
-- **Trilha 1 (Inorgânica):** 16 módulos / 18 páginas conferidos no navegador pelo Gabriel e publicados com `estado: disponivel`. Ajuste visual/design fica para depois.
-- **Bancadas 1–4 (`/laboratorio/{co-acac3,oxalato-aluminato,al-acac3,carboxilatos-cobre}`):** aprovadas pelo Gabriel. Bancada 3D no topo, quadros na parede, fluxograma em abas + grade, demonstração narrada lenta, foco de câmera/anticolisão, Discussão do experimento. Molde e regras: `docs/briefings/CONTRATO_BANCADA_3D.md`. Peças compartilhadas e fábrica: `src/lab/cena/`.
-- **Páginas temporárias `/laboratorio/pecas` e `/ux-componentes` removidas.**
-- 1.538 testes, 35 páginas. Push feito; dossiê das bancadas 2–4 aplicado (`6a54779`).
-- **Agentes Claude Code (3):** `construtor-de-modulo`, `bancada-laboratorio`, `equipamentos-instrumentacao`. Só o Claude principal comita.
+- Site no ar em https://chemlivre.com.br (base '/', CNAME). Último commit: `8dffa77` (bancadas A-3…A-6b).
+- **Inorgânica:** 16 módulos e bancadas 1–4 publicados e aprovados.
+- **Analítica/Instrumental (Fase 6):** módulos M1–M3, M5–M21 e bancadas A-2…A-6b commitados, `em-breve`, aguardando conferência do Gabriel. M4 parado (falta livro de qualitativa).
+- **Equipamentos (8):** espectrofotômetro (molde, skill anatomy), pHmetro, AA, FTIR, CLAE, CG, EM, RMN — commitados, `em-breve`.
+- **Docs reorganizados em 19/12/2026** (`regras/`, `moldes/`, `planos/`, `arquivo/`); sem commit.
 
-## Pendências (depois)
-- Fluxograma: ajuste de design (adendo do Gabriel). Também: equações longas em `QuadroAmpliado`; 4º quadro cortado no celular (≤390 px); `ReprodutorDemonstracao` CSS ausente em chunks lazy; "Voltar" da demo não desfaz motor no Al(acac)₃; `banhoDeGelo` opaco; aviso de segurança duplicado na bancada 1; lupa em SVG (não 3Dmol); `auditar-ux.mjs` não cobre páginas do lab.
-- Dados `[PENDENTE_FONTE]` restantes nas bancadas: tolerâncias ISO 385/1773/4788, proporções das peças, valores derivados da bancada 1 (A≈0,43; ΔA≈0,039; "≈3,5 g" vs 3,4 g do artigo), fonte da escrita à mão dos quadros.
-- **Equipamentos por dentro:** `docs/PLANO_EQUIPAMENTOS.md`. Feitos (19/12/2026): motor genérico `EquipamentoPorDentro.astro` + adaptadores em `src/components/equipamentos/modelos/` (espectrofotômetro, phmetro), catálogo `/equipamentos`, **Equipamento 2 pHmetro** (`em-breve`; gerador `ferramentas/gerar-phmetro.mjs`, dados `phmetro-e-eletrodo-vidro.json`; falta o Gabriel conferir e `[PENDENTE_FONTE]`). Próximos: FTIR, CLAE, CG, AA, RMN, EM (copiar o padrão: JSON + gerador + página + adaptador).
-- **FASE 6 (19/12/2026): todos os módulos de texto/SVG construídos e commitados, `em-breve`** (2.444 testes, 55 páginas). Analítica M1–M3, M5–M9 (**M4 parado**: falta livro de qualitativa); Instrumental M10–M21 (12 módulos, `src/content/instrumental/`). Moldes: `src/lib/{analitica,instrumental}-*.ts`, `src/components/{analitica,instrumental}-*/`.
-- **Agentes:** `revisor-de-docs` (rodadas Analítica e Instrumental feitas). Cuidado: Python em docs com strings brutas (já corrompeu \alpha/\text).
-- **Falta na Fase 6:** (1) conferência do Gabriel módulo a módulo (`docs/revisoes/ROTEIRO_CONFERENCIA.md`) e respostas às dúvidas de cada relatório; (2) menu/home com as trilhas Analítica e Instrumental + `/creditos` das figuras próprias; (3) `ferramentas/status-projeto.mjs` só lê Inorgânica; (4) bancadas A-5…A-6 (A-2 `/laboratorio/titulacao-acido-base` e **A-3 `/laboratorio/dureza-edta`** feitas em 19/12/2026, `em-breve`, sem commit; molde: A-2/A-3) e Equipamentos 2–6 (3D pesado, briefings em `docs/briefings/`); (5) M4 Qualitativa; (6) alvos de toque de 28 px nos botões `Termo` (global); (7) conferir fontes `[PENDENTE_FONTE]` (CRC página impressa, OCR do Skoog).
-- **Pendentes do Gabriel:** respostas às dúvidas por módulo (M3: μ≤0,1 M; M7: curva n prótons e critério de indicador; M8: K'≥10⁸; M9: n=2 nos indicadores, 0,05916 V); conferir t(60;99%)=2,66 (Skoog p. 150), tolerância balão 100 mL; Skoog espanhol (OCR) com páginas divergentes; citar ou não "von Weimarn" (nota de margem p. 319). Bancadas A-4…A-6 ainda não construídas.
-- **Preparação documental pronta em `docs/` (sem commit):**
-  - `docs/fontes/`: 12 fontes de Instrumental (`instrumental-*.md`), 9 de Analítica (`analitica-*.md`) e 4 mapas-mestres das Trilhas 4–7 (`trilha-{quimica-geral,organica,fisico-quimica,bioquimica}-mapa-mestre.md`).
-  - `docs/briefings/`: 5 bancadas de Analítica (`bancada-analitica-*.md`) e 7 bancadas das Trilhas 4–7 (`bancada-{organica,fq,bioquimica}-*.md`).
-  - `docs/contratos/` e `docs/entregas-externas/`: 9 contratos de Analítica, 12 de Instrumental e 15 contratos iniciais das Trilhas 4–7 (`{quimica-geral,organica,fisico-quimica,bioquimica}-0*.md`); entregas externas de Analítica M1–M9 (`conceitos.json`, `questoes.json`, `texto.mdx`) em `docs/entregas-externas/analitica-*/`.
-- Possíveis novas bancadas inorgânicas (escopo Experimental II). Nunca citar a disciplina da UFSC no site.
-- UdQ: e-mail de autorização é do Gabriel; depois do push, conferir a linha de crédito no site.
-- **Equipamento 3 (19/12/2026):** absorção atômica em chama (`/equipamentos/absorcao-atomica`, `em-breve`): JSON, `gerar-faas.mjs`, `modelos/faas.ts`, página e cartão prontos; testes e build ok. Falta olhar a figura no navegador (chama/chopper/feixe) e conferir k=0,010 e emissão da chama (`[PENDENTE_FONTE]`). Próximo da lista: CLAE (`docs/briefings/equipamento-clae-hplc.md`).
-- **Equipamento 4 FTIR (19/12/2026):** `/equipamentos/ftir-michelson` (`em-breve`): JSON, `gerar-ftir.mjs`, `modelos/ftir.ts`, página e cartão prontos; testes e build ok. Falta olhar no navegador (carro do espelho móvel, feixes, interferograma) e conferir `[PENDENTE_FONTE]` (diamante, mancal, 800/1200/1700 cm⁻¹ didáticos).
-- **Equipamentos 5–8 (19/12/2026):** CLAE (`clae-hplc`), CG-FID (`cromatografo-gasoso`), EM quadrupolo (`espectrometro-de-massas`), RMN (`rmn-supercondutor`), todos `em-breve`, com JSON, `gerar-{clae,cg,ms,rmn}.mjs`, `modelos/{clae,cg,ms,rmn}.ts` (+ `formato.ts`), página e cartão; 2.465 testes, build ok (65 páginas). **Nenhum foi visto no navegador** (checar camadas/ordem de pintura, quadrupolo, ímã). Parâmetros dos modelos são didáticos (`[PENDENTE_FONTE]` nos JSON). Sem commit.
-- **Bancadas A-3 dureza EDTA e A-4 ferro-fenantrolina (19/12/2026):** `/laboratorio/{dureza-edta,ferro-fenantrolina}`, `em-breve`, sem commit, não vistas pelo Gabriel; molde: A-4.
+## Próxima tarefa
+- **Fila completa e pedidos prontos: `docs/planos/FILA_DE_TAREFAS.md`.** Começar pelo bloco 0 (commit dos docs, ficha de referência por equipamento) e depois 1.1 CG.
 
-- **Bancada A-5 CLAE + SPE (19/12/2026):** `/laboratorio/clae-analgesicos`, `em-breve`, sem commit; 2.523 testes, build ok (68 páginas); vista em navegador headless (demonstração completa sem erros, φ move os picos). Arquivos: `clae-analgesicos.json`, `modelos/clae-analgesicos.ts`, `motor/clae-analgesicos.svelte.ts`, `cena/{pecasClae,cenaClae}.ts`, `Bancada{,3D}Clae.svelte`, `LupaClae.svelte`. Reusa `retencaoFaseReversa` do M21 e o `eta(φ)` do equipamento CLAE. `[PENDENTE_FONTE]`: protocolo real, λ, pKa de paracetamol/cafeína, GHS. Falta o Gabriel olhar; cena não testada no celular. Próxima: A-6a fluoreto ISE (`docs/briefings/bancada-analitica-eletroanalitica-ise-voltametria.md`), após `/clear`.
-- **Bancada A-6a fluoreto ISE (19/12/2026):** `/laboratorio/fluoreto-ise`, `em-breve`, sem commit; 2.536 testes, build ok (69 páginas); demonstração completa vista em navegador headless sem erros (reta ≈ −58 mV/década, com TISAB ≈ 0,81 mg/L, sem TISAB ≈ 0,48). Arquivos: `fluoreto-ise.json`, `modelos/fluoreto-ise.ts`, `motor/fluoreto-ise.svelte.ts`, `cena/cenaFluoreto.ts`, `Bancada{,3D}Fluoreto.svelte`, `LupaFluoreto.svelte`; `phmetro()` ganhou `setTexto` e gravação opcional. `[PENDENTE_FONTE]`: Ka HF, k(F⁻/OH⁻), receita do TISAB, GHS. Falta o Gabriel olhar (lupa, celular). Próxima: A-6b metais ASV (`docs/briefings/bancada-analitica-eletroanalitica-ise-voltametria.md`, Zona 2), após `/clear`.
+## Revisão no navegador (19/12/2026)
+- **Equipamentos:** AA, CG e RMN (e provavelmente os outros feitos no terminal) sem carcaça real e com peças fora do lugar físico. Regras novas: `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6. Refazer um por sessão: CG → AA → RMN → CLAE → FTIR → EM → pHmetro.
+- **Interação:** trocar sliders/botões soltos por controles no aparelho (`docs/regras/UX_VISUAL.md` regras 12–14).
+- **Páginas:** título repetido e bloco "Aproximado" longo nos equipamentos (→ popover); `/laboratorio` com 10 cartões e botões grandes (→ grade por área) e "Prévia" com caixas de número (formulário, remover).
 
-- **Bancada A-6b metais ASV (19/12/2026):** `/laboratorio/metais-asv`, `em-breve`, sem commit; 2.549 testes, build ok (70 páginas); demonstração completa vista em navegador headless (Cd 8,0 · Pb 14,9 · Cu 19,9 µg/L, erros < 1%). Arquivos: `metais-asv.json`, `modelos/metais-asv.ts`, `motor/metais-asv.svelte.ts`, `cena/{cenaMetais,pecasVoltametria}.ts`, `Bancada{,3D}Metais.svelte`, `LupaMetais.svelte`. 4 erros: sem purga, mudar t de deposição, varrer agitado/borbulhando, sem repouso. `[PENDENTE_FONTE]`: E de pico do Pb e referência, protocolo (Hg, eletrólito), GHS. Falta o Gabriel olhar (peças novas: tampa com eletrodos, potenciostato, cilindro de N₂; celular). **Série A-1…A-6 completa.** Próximos: conferência das bancadas e commits; Trilhas 4–7.
+## Pendências
+- Briefings longos (≈ 150–250 linhas) a encurtar no formato da A-2: Analítica A-3…A-6, FQ, Orgânica, Bioquímica.
+- Conferência do Gabriel módulo a módulo e dúvidas por módulo (M3, M7, M8, M9).
+- Menu/home com trilhas Analítica e Instrumental; `/creditos` das figuras próprias; `status-projeto.mjs` só lê Inorgânica.
+- `[PENDENTE_FONTE]` restantes (bancadas, equipamentos, CRC, OCR do Skoog). Alvos de toque de 28 px no `Termo`.
+- Pequenos da Fase 5: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demo no Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada 1.

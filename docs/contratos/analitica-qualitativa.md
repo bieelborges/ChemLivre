@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-14 (revisor-de-docs).
 
-> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`acidos` (verde)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-qualitativa.md`. Plano: `docs/PLANO_ANALITICA.md`, módulo 4.
+> Escrito em 13/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`acidos` (verde)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-qualitativa.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, módulo 4.
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Seção 11C (p. 304–307), Seção 30A (p. 918–921) e Apêndices 2 e 4 (p. A-7 e A-11).

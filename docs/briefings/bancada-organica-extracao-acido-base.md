@@ -1,6 +1,6 @@
 # Briefing de Bancada O-1: Extração Líquido-Líquido Ácido-Base, Recristalização e Ponto de Fusão
 
-> **Contrato obrigatório:** `docs/briefings/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
+> **Contrato obrigatório:** `docs/moldes/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/extracao-acido-base` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 

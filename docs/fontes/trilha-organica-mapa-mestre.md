@@ -1,6 +1,6 @@
 # Mapa Mestre de Fontes N1–N3 — Trilha de Química Orgânica e Análise Estrutural
 
-> **Gerado em:** 14/12/2026 · Planejamento da Trilha 4 (`/organica`) em `docs/PLANO_ORGANICA.md` · **Sem edição em `src/`**.
+> **Gerado em:** 14/12/2026 · Planejamento da Trilha 4 (`/organica`) em `docs/planos/PLANO_ORGANICA.md` · **Sem edição em `src/`**.
 > **Regra inegociável:** todo conteúdo do site deve ser redigido em **pt-BR cientificamente rigoroso**, 100% em palavras próprias (sem copiar frases, enunciados ou tabelas *ipsis litteris*), citando **obra, edição e página impressa** conferida nos textos em `referencias-texto/`. Qualquer valor numérico, faixa ou referência não localizada diretamente recebe a marca explícita `[PENDENTE_FONTE]`.
 
 ---
@@ -20,7 +20,7 @@
 
 ## 2. Alinhamento entre o Plano de 20 Módulos e os Contratos do Bloco I
 
-No planejamento completo de `docs/PLANO_ORGANICA.md`, a Trilha 4 comporta **20 módulos** (M1 a M20). Para a abertura do **Bloco I em contratos detalhados**, o recorte operacional consolida os fundamentos em 4 contratos nucleares:
+No planejamento completo de `docs/planos/PLANO_ORGANICA.md`, a Trilha 4 comporta **20 módulos** (M1 a M20). Para a abertura do **Bloco I em contratos detalhados**, o recorte operacional consolida os fundamentos em 4 contratos nucleares:
 
 1. `organica-01-estrutura-e-ressonancia` — **Estrutura, Hibridização, Ressonância e Acidez Orgânica** (unifica os temas de M1 e M2 do plano geral).
 2. `organica-02-alcanos-e-conformacao` — **Alcanos, Análise Conformacional e Cicloexanos** (corresponde a M3 do plano geral).
@@ -89,7 +89,7 @@ Os módulos restantes (M5–M8, M10–M20) mantêm sua numeração no plano mest
 | **O-2** | `docs/briefings/bancada-organica-sintese-aas.md` | `/laboratorio/sintese-aas` | Orgânica M12 (anidridos e esterificação — McMurry p. 807), M18 (IV de $\text{O–H}$ e $\text{C=O}$), Instrumental M16 (FTIR-ATR). |
 | **O-3** | `docs/briefings/bancada-organica-aldolica-cruzada.md` | `/laboratorio/aldolica-cruzada` | Orgânica M11 (adição à carbonila), M14–M15 (enolatos e aldólica mista — McMurry p. 885; Bruice p. 471–472), M18–M19 (IV/UV/RMN). |
 
-### 4.2. Equipamentos "Por Dentro" já planejados (`docs/PLANO_EQUIPAMENTOS.md`)
+### 4.2. Equipamentos "Por Dentro" já planejados (`docs/planos/PLANO_EQUIPAMENTOS.md`)
 
 - `docs/briefings/equipamento-rmn-supercondutor.md` — fonte conferida: **Skoog-Inst5**, Cap. 19 Seção 19C (p. 419–424).
 - `docs/briefings/equipamento-espectrometro-de-massas.md` — fonte conferida: **Skoog-Inst5**, Cap. 20 Seções 20B–20C (p. 446–465).

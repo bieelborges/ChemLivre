@@ -1,6 +1,6 @@
 # Briefing de Bancada FQ-3: Corrosão Galvânica e Proteção Catódica com Indicador Ferroxil
 
-> **Contrato obrigatório:** `docs/briefings/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" com previsão por toque e sem texto digitado).
+> **Contrato obrigatório:** `docs/moldes/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" com previsão por toque e sem texto digitado).
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/fq-corrosao-galvanica` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 

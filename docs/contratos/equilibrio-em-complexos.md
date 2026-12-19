@@ -1,6 +1,6 @@
 # Contrato do módulo 12: Equilíbrio em complexos (`equilibrio-em-complexos`)
 
-> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Coordenação (rosa)**. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/equilibrio-em-complexos.mdx`. Plano: `PLANO_MODULOS.md`, módulo 12.
+> Escrito em 10/12/2026, **sem construção** (aval do Gabriel por módulo). Família **Coordenação (rosa)**. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Esboço já existe: `src/content/inorganica/equilibrio-em-complexos.mdx`. Plano: `PLANO_MODULOS.md`, módulo 12.
 
 ## 0. Fontes já localizadas
 - **Miessler 5ª ed.**: **10.1.1 dados termodinâmicos (p. 349–351)**: constantes de formação por etapa, **Tab. 10.1** (Ag⁺ e Cu²⁺ hidratados com NH₃) e **Tab. 10.2** (efeito quelato: Cd²⁺ com metilamina × etilenodiamina, ΔH e ΔS); **12.4.5 efeito quelato cinético (p. 444)**; Fig. 8.7 (criptandos, log K, p. ~256) para o efeito macrocíclico/criptato.

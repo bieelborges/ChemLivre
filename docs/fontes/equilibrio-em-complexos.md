@@ -53,7 +53,7 @@ Conversão: **Miessler 5ª ed. (pt-BR): página impressa = página do PDF − 15
 - complexo lábil / inerte → p. 432
 - estável × instável (termodinâmica) → p. 432
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Miessler 5ª ed. (pt-BR), cap. 10 p. 349–351 (Tab. 10.1 e 10.2), p. 385 (Cu²⁺/NH₃); cap. 8 p. 256–257 (Fig. 8.6–8.7); cap. 12 p. 431–432 e 444 · uso: módulo 12.
 - Smith e Martell, *Critical Stability Constants*, v. 4 (1976) e Ciampolini et al., J. Chem. Soc. 1960, 4553 · só como fonte primária citada pelo Miessler (não consultada).
 - CODATA/NIST, constante R: https://physics.nist.gov/cgi-bin/cuu/Value?r

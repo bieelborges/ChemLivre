@@ -2,11 +2,11 @@
 
 > Revisado em 2026-12-15 (revisor-de-docs).
 
-> **Contrato obrigatório:** `docs/briefings/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
+> **Contrato obrigatório:** `docs/moldes/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/eletroanalitica-ise-voltametria` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 
-> **Revisão didática (19/12/2026):** seguir `docs/PADRAO_DIDATICO_BANCADAS.md`. **Sessão própria, sem subagente** (`CLAUDE.md`). **Bancada com duas estações**; é a mais longa da série.
+> **Revisão didática (19/12/2026):** seguir `docs/regras/PADRAO_DIDATICO_BANCADAS.md`. **Sessão própria, sem subagente** (`CLAUDE.md`). **Bancada com duas estações**; é a mais longa da série.
 
 ## 0. Arco didático e reaproveitamento (decisões fechadas)
 
@@ -35,7 +35,7 @@ Integrar os dois grandes eixos da eletroanalítica quantitativa de traços em á
 - **Módulos da Trilha 2 (Química Analítica):** **M2** (`calibracao-e-validacao` — adição de padrão e curva semilog) e **M3** (`atividade-e-equilibrios` — força iônica $\mu$ e atividade $a_X = \gamma_X [X]$).
 - **Módulos da Trilha 3 (Análise Instrumental):** **M10** (`potenciometria` — membrana cristalina de $\text{LaF}_3$, equação de Nikolsky–Eisenman, papel do TISAB e erro de carga) e **M12** (`voltametria` — potenciostato de 3 eletrodos, remoção de $\text{O}_2$ dissolvido, corrente capacitiva × faradaica no pulso diferencial e pré-concentração ASV).
 - **Ligação direta com `/equipamentos`:**
-  - [`/equipamentos/phmetro-e-eletrodo-vidro`](/equipamentos/phmetro-e-eletrodo-vidro): compartilha o mesmo estágio medidor de alta impedância de entrada ($>10^{12}\ \Omega$, Recuadro 21.4, **Skoog-Fund8** p. 623) no modo $\text{mV}$ e a referência interna/externa $\text{Ag/AgCl}$ com junção porosa. Na bancada 3D, tocar no medidor $\text{pH/mV}$ abre link direto para [`/equipamentos/phmetro-e-eletrodo-vidro`](/equipamentos/phmetro-e-eletrodo-vidro). *(Nota: a célula voltamétrica de 3 eletrodos + potenciostato é modelada genericamente na cena 3D a partir de **Skoog-Inst5** Fig. 25-2 e 25-3 p. 568–569 e não possui página dedicada no catálogo de `/equipamentos` previsto em `docs/PLANO_EQUIPAMENTOS.md`.)*
+  - [`/equipamentos/phmetro-e-eletrodo-vidro`](/equipamentos/phmetro-e-eletrodo-vidro): compartilha o mesmo estágio medidor de alta impedância de entrada ($>10^{12}\ \Omega$, Recuadro 21.4, **Skoog-Fund8** p. 623) no modo $\text{mV}$ e a referência interna/externa $\text{Ag/AgCl}$ com junção porosa. Na bancada 3D, tocar no medidor $\text{pH/mV}$ abre link direto para [`/equipamentos/phmetro-e-eletrodo-vidro`](/equipamentos/phmetro-e-eletrodo-vidro). *(Nota: a célula voltamétrica de 3 eletrodos + potenciostato é modelada genericamente na cena 3D a partir de **Skoog-Inst5** Fig. 25-2 e 25-3 p. 568–569 e não possui página dedicada no catálogo de `/equipamentos` previsto em `docs/planos/PLANO_EQUIPAMENTOS.md`.)*
 - **Peças 3D genéricas reutilizadas (código em `src/lab/cena/*.ts`; dimensões e normas em `src/data/lab/pecas-*.json`; já construídas nas bancadas 2–4):** `chapa.ts` (agitador magnético para homogeneização e etapa de deposição), `frascoReagente.ts`, `recipienteResiduo.ts`, `vidraria.ts` (béqueres de polipropileno/PFA para fluoreto — evitando vidro em contato prolongado — e balões volumétricos), medidor $\text{pH/mV}$ genérico com **eletrodo combinado/ISE de $\text{LaF}_3$** e **célula voltamétrica fechada de 3 eletrodos** (eletrodo de trabalho HMDE/filme de Hg em carbono vítreo, referência $\text{Ag/AgCl}$, contra-eletrodo de $\text{Pt}$, capilar de borbulhamento de $\text{N}_2$ e barra magnética) ligada a um potenciostato genérico (sem marca).
 
 ---

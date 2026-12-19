@@ -37,7 +37,7 @@ Mantenha `referencias-texto/indice.csv` com: `origem, caminho_saida, tipo, pagin
 2. **Incremental e retomável:** pule o que já está no índice com o mesmo tamanho e data; grave o índice a cada arquivo (se cair, nada se perde).
 3. Primeiro uma **passada rápida** (camada de texto, DOCX, PPTX etc.); depois relate quantos PDFs `precisam_ocr` e quantas páginas somam, e **pare** aí para o Gabriel escolher.
 4. Faça uma **conferência amostral**: abra 2 ou 3 arquivos extraídos e veja se o texto está legível (acentos, fórmulas, colunas); relate problemas (colunas embaralhadas, `ﬁ` ligaduras, texto vazio).
-5. Atualize `docs/FONTES.md` com 2 linhas: onde fica `referencias-texto/` e como buscar (`grep -rn "termo" referencias-texto/ | head`, e `grep -n "=== p\\." arquivo` para achar páginas).
+5. Atualize `docs/regras/REFERENCIAS.md` com 2 linhas: onde fica `referencias-texto/` e como buscar (`grep -rn "termo" referencias-texto/ | head`, e `grep -n "=== p\\." arquivo` para achar páginas).
 6. Não rode `npm run build` nem faça commit.
 
 ## Relatório final (curto)

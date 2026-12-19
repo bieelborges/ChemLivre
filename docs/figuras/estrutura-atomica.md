@@ -1,6 +1,6 @@
 # Plano de figuras: módulo 1, Estrutura atômica e tendências periódicas (`estrutura-atomica`)
 
-> Curador de figuras · 09/12/2026 · contratos: `docs/contratos/estrutura-atomica.md`, `docs/fontes/estrutura-atomica.md`, `docs/PLANO_VISUAL.md` (seções 4 e 5)
+> Curador de figuras · 09/12/2026 · contratos: `docs/contratos/estrutura-atomica.md`, `docs/fontes/estrutura-atomica.md`, `docs/arquivo/PLANO_VISUAL.md` (seções 4 e 5)
 > Estado: plano para o `construtor-de-visuais`. Nenhuma imagem de terceiros é usada: **todas as figuras são redesenhadas com código** a partir de `src/data/estrutura-atomica.json`, `src/data/slater.json` e fórmulas com fonte.
 
 ## 0. Parâmetros de qualidade (valem para toda figura do módulo; vêm das correções do Gabriel em 09/12/2026)

@@ -1,6 +1,6 @@
 # Mapa Geral de Fontes N1–N3 — Trilha de Físico-Química (17 módulos)
 
-> **Gerado em:** 14/12/2026 (Antigravity) · Hierarquia conforme `docs/REFERENCIAS.md` · Plano: `docs/PLANO_FISICO_QUIMICA.md`.
+> **Gerado em:** 14/12/2026 (Antigravity) · Hierarquia conforme `docs/regras/REFERENCIAS.md` · Plano: `docs/planos/PLANO_FISICO_QUIMICA.md`.
 > **Regra inegociável:** todo texto do site é escrito 100% em palavras próprias em **pt-BR** (padrão ensino superior, terminologia IUPAC/SBQ) e cita **livro, edição e página impressa conferida**; todo dado numérico em `src/data/*.json` cita N1 (CRC Handbook / IUPAC / NIST) ou tabela impressa N3 verificada. Materiais N4b (`referencias-texto/outros/`, `aulas/`, `relatorios-e-tcc/`) servem **exclusivamente como baliza de escopo** (jamais citados nem copiados). Lacunas não localizadas no acervo ficam explicitamente marcadas como `[PENDENTE_FONTE]`.
 
 ---

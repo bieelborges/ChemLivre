@@ -1,7 +1,7 @@
 # Contrato do módulo 10: Teoria do campo cristalino e do campo ligante (`campo-cristalino-e-campo-ligante`)
 
 > Escrito em 10/12/2026. Plano: `docs/planos/ondas-b-c.md` (decisão C: **Lever não está no acervo**; Δo só do Miessler, com página). Família de cor **Coordenação (rosa)**. Formato `visual`.
-> Valem `docs/UX_VISUAL.md` e as **12 regras de acessibilidade** (ver `docs/contratos/redox.md`, cabeçalho). Rodar `node ferramentas/auditar-ux.mjs campo` no fim. Já existe `src/components/DiagramaCampoCristalino.astro` (reaproveitar ou substituir com aviso).
+> Valem `docs/regras/UX_VISUAL.md` e as **12 regras de acessibilidade** (ver `docs/contratos/redox.md`, cabeçalho). Rodar `node ferramentas/auditar-ux.mjs campo` no fim. Já existe `src/components/DiagramaCampoCristalino.astro` (reaproveitar ou substituir com aviso).
 
 ## 0. Fontes já localizadas
 - **Miessler 5ª ed., cap. 10** (página impressa = PDF − 15; texto `referencias-texto/outros/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.txt`): 10.1 evidências (Tab. 10.1–10.3: estabilidade, momentos magnéticos calculados e experimentais, linhas ≈ 27089–27300); **10.2.1 campo cristalino (p. 356)**, linha ≈ 27429; **10.3 campo ligante (p. 357–372)**: OM do octaedro (Tab. 10.4, caracteres Oh), **10.3.2 divisão e spin (Tab. 10.5: diagrama de spin alto e baixo; **Tab. 10.7, p. 366: EECC d¹–d¹⁰**; Tab. 10.6: Δo de íons aquosos)**, linhas ≈ 27972–28100; 10.3.4 quadrado plano, 10.3.5 tetraédrico (p. 372); **10.4 sobreposição angular e série espectroquímica (p. 373–383)**; **10.5 Jahn–Teller (p. 384)**, linha ≈ 29511.

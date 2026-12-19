@@ -1,7 +1,7 @@
 # Mapa Mestre de Fontes e Conceitos — Trilha 6: Química Geral (`quimica-geral`)
 
 > **Documento interno de planejamento (14/12/2026) — sem código em `src/`.**
-> Base arquitetural: `docs/PLANO_QUIMICA_GERAL.md`, `docs/MAPA_TRILHAS.md` e `docs/UX_VISUAL.md`.
+> Base arquitetural: `docs/planos/PLANO_QUIMICA_GERAL.md`, `docs/planos/MAPA_TRILHAS.md` e `docs/regras/UX_VISUAL.md`.
 > Todas as citações de capítulo e página impressa abaixo foram conferidas diretamente nos arquivos extraídos em `referencias-texto/livros/` e `referencias-texto/outros/`. Lacunas de extração ou normas externas fora do acervo estão explicitamente sinalizadas com `[PENDENTE_FONTE]`.
 
 ---
@@ -21,7 +21,7 @@
 
 ## 2. Organização pedagógica em 3 Blocos (11 módulos)
 
-> **Nota de sequenciamento em relação a `docs/PLANO_QUIMICA_GERAL.md`:** o plano original listava Gases como módulo 3 e Soluções como módulo 7. Ao estruturar o **Bloco I (Fundamentos Macroscópicos, Estequiometria e Estados Fluídos)** com foco nos contratos detalhados, adotou-se a progressão clássica **Matéria/Medidas/GHS (M1) → Mol e Estequiometria (M2) → Reações em Solução Aquosa e Concentrações (M3) → Gases e TCM (M4)** (espelhando Brady Vol. 1 Caps. 1, 2 e 6 antes da cinética de gases), mantendo o total de **11 módulos** e preservando todas as âncoras e pontes previstas. **Nenhuma bancada 3D separada em `docs/briefings/` está prevista para esta trilha**; a prática de segurança e o descarte integram a âncora do M1 e as bancadas existentes de `/laboratorio`.
+> **Nota de sequenciamento em relação a `docs/planos/PLANO_QUIMICA_GERAL.md`:** o plano original listava Gases como módulo 3 e Soluções como módulo 7. Ao estruturar o **Bloco I (Fundamentos Macroscópicos, Estequiometria e Estados Fluídos)** com foco nos contratos detalhados, adotou-se a progressão clássica **Matéria/Medidas/GHS (M1) → Mol e Estequiometria (M2) → Reações em Solução Aquosa e Concentrações (M3) → Gases e TCM (M4)** (espelhando Brady Vol. 1 Caps. 1, 2 e 6 antes da cinética de gases), mantendo o total de **11 módulos** e preservando todas as âncoras e pontes previstas. **Nenhuma bancada 3D separada em `docs/briefings/` está prevista para esta trilha**; a prática de segurança e o descarte integram a âncora do M1 e as bancadas existentes de `/laboratorio`.
 
 - **Bloco I — Matéria, Quantificação, Soluções e Gases (M1–M4)** *(contratos detalhados prontos em `docs/contratos/quimica-geral-01..04*.md`)*
 - **Bloco II — Estrutura Atômica, Ligação Química e Estados Condensados (M5–M7)**

@@ -1,6 +1,6 @@
 # Plano de figuras: módulo 3, Simetria e grupos de ponto (`simetria`)
 
-> Curador de figuras · 09/12/2026 · formato "visual primeiro" (`docs/PLANO_VISUAL.md`, seções 4 a 6).
+> Curador de figuras · 09/12/2026 · formato "visual primeiro" (`docs/arquivo/PLANO_VISUAL.md`, seções 4 a 6).
 > Âncora (`PLANO_MODULOS.md`): **operações animadas + fluxograma clicável** (já existe: `OperacoesSimetria`, `FluxogramaGrupoPontual`).
 > Conclusão geral: **todas as figuras saem de código** a partir de `src/data/simetria.json` (19 moléculas, fluxograma da Fig. 4.7, 19 tabelas de caracteres) e do modelo `src/lib/simetria.ts` (`aplicarOperacao`, `posicoesIntermediarias`, `matrizDaOperacao`, `inventario`, `classificar`). Nenhuma imagem pronta é necessária; nenhuma licença externa a conferir.
 

@@ -1,6 +1,6 @@
 # Contrato do módulo 3 (Química Geral): Reações em Solução Aquosa e Concentrações (`reacoes-em-solucao`)
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção** até a abertura da coleção `quimica-geral`. Família de cor: `[definir com o Gabriel na abertura da coleção; não usar destaque como cor de área]`. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-quimica-geral-mapa-mestre.md`. Plano: `docs/PLANO_QUIMICA_GERAL.md` (módulo 7 realocado para M3 no Bloco I).
+> Escrito em 14/12/2026 (Antigravity), **sem construção** até a abertura da coleção `quimica-geral`. Família de cor: `[definir com o Gabriel na abertura da coleção; não usar destaque como cor de área]`. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa mestre: `docs/fontes/trilha-quimica-geral-mapa-mestre.md`. Plano: `docs/planos/PLANO_QUIMICA_GERAL.md` (módulo 7 realocado para M3 no Bloco I).
 
 ## 0. Fontes já localizadas
 - **Russell-Vol1** (*Química Geral*, Vol. 1, trad. D. Guimarães): Seção 2.8 (*A estequiometria de solução*, p. 101–109: soluto e solvente, concentração molar, preparação em balão volumétrico Fig. 2.5 p. 104, diluição com pipeta de transferência Fig. 2.6 p. 105, neutralização ácido-base e titulação Exs. 2.22–2.26 p. 102–108). **Lacuna registrada:** os Caps. 11–12 listados no Sumário (p. 526–650) não estão presentes no `.txt` extraído (`[PENDENTE_FONTE]`).

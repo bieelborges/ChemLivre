@@ -7,10 +7,10 @@
 | Tarefa | Quem faz | O que consulta | Condição |
 |---|---|---|---|
 | Extrair texto de PDF, DOCX, PPTX e OCR pontual | Script local (`pdftotext`/`tesseract`), sem IA paga | Pasta indicada pelo Gabriel (`referencias/` ou OneDrive) | Custo zero. OCR só de páginas pedidas |
-| Leitura de livros locais (`referencias-texto/`), revisão de fontes, textos `.mdx`, glossário e SVGs | **Antigravity (local)** | `docs/contratos/<mod>.md`, `docs/REFERENCIAS.md`, `referencias-texto/` *(localmente, sem vazar)*, `src/data/conceitos.json` *(via `grep`)*, `docs/ESTILO_ILUSTRACAO.md` | Passa por `npm run testar:curto`; número sem página fica `[PENDENTE_FONTE]` |
+| Leitura de livros locais (`referencias-texto/`), revisão de fontes, textos `.mdx`, glossário e SVGs | **Antigravity (local)** | `docs/contratos/<mod>.md`, `docs/regras/REFERENCIAS.md`, `referencias-texto/` *(localmente, sem vazar)*, `src/data/conceitos.json` *(via `grep`)*, `docs/regras/ESTILO_ILUSTRACAO.md` | Passa por `npm run testar:curto`; número sem página fica `[PENDENTE_FONTE]` |
 | Pesquisa em fontes abertas (artigos originais de experimentos, IUPAC, NIST, PubChem, normas) | **Perplexity** ou **Grok** | Apenas fontes públicas na web (nunca enviar `referencias/`) | Cada link e valor é conferido antes de ir para o JSON |
 | Modelo puro TypeScript + Testes Vitest (`src/lib/*.ts` + `.test.ts`) | **DeepSeek**, **GPT** ou **Antigravity** | Apenas o briefing (`docs/briefings/`) + 1 exemplo público do site | Custo quase zero em lógica matemática/química e controles plantados |
-| Contratos curtos, âncoras Svelte 3D/interativas, bancada, equipamentos, build, `auditar-ux` e commit | **Claude Code (`sonnet`)** | Arquivos listados em `docs/AGENTES.md` + `docs/PONTO_DE_PARADA.md` | Coordenador enxuto; Opus só em 3D difícil sob demanda |
+| Contratos curtos, âncoras Svelte 3D/interativas, bancada, equipamentos, build, `auditar-ux` e commit | **Claude Code (`sonnet`)** | Arquivos listados em `docs/regras/AGENTES.md` + `docs/PONTO_DE_PARADA.md` | Coordenador enxuto; Opus só em 3D difícil sob demanda |
 
 ## Regras de ouro
 1. **Página citada por outro modelo não vale**: ele não viu o livro. Só o Claude (ou o Gabriel) confere contra a fonte.

@@ -2,11 +2,11 @@
 
 > Revisado em 2026-12-15 (revisor-de-docs).
 
-> **Contrato obrigatório:** `docs/briefings/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
+> **Contrato obrigatório:** `docs/moldes/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/dureza-edta` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 
-> **Revisão didática (19/12/2026):** seguir `docs/PADRAO_DIDATICO_BANCADAS.md` (padrão da Bancada 1). **Sessão própria, sem subagente** (`CLAUDE.md`). Molde de código: A-2 (`docs/MOLDE_BANCADA.md`). Onde este briefing for mais longo que o necessário, vale o §0 abaixo; as seções 3–5 são dados e fonte, não texto de tela.
+> **Revisão didática (19/12/2026):** seguir `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (padrão da Bancada 1). **Sessão própria, sem subagente** (`CLAUDE.md`). Molde de código: A-2 (`docs/moldes/MOLDE_BANCADA.md`). Onde este briefing for mais longo que o necessário, vale o §0 abaixo; as seções 3–5 são dados e fonte, não texto de tela.
 
 ## 0. Arco didático e reaproveitamento (decisões fechadas)
 

@@ -44,7 +44,7 @@ Imagem livre (CC0/CC BY): **não pesquisada** (sem acesso à rede neste fluxo); 
 ## Conceito → página (alimenta `conceitos.json`)
 número de coordenação 330 · ligante/quelato/dentição 312 · esfera de coordenação 314 · isomeria geométrica 314 e 316 · fac/mer 317 · quiralidade/enantiômero 316–317 · Δ/Λ 321 · hidrato 324–325 · ionização 325 · coordenação 325–326 · ligação (ambidentado) 326–327 · Werner 307–309.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Miessler, Fischer, Tarr. *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 9, p. 307–340 · acervo local · módulo 9.
 - Hartshorn et al. *Brief guide to the nomenclature of inorganic chemistry*. Pure Appl. Chem. 2015, 87, 1039–1049. DOI 10.1515/pac-2014-0718 (acesso aberto) · módulo 9.
 - A obter: IUPAC *Nomenclature of Inorganic Chemistry, Recommendations 2005* (Red Book), RSC, ISBN 0-85404-438-8.

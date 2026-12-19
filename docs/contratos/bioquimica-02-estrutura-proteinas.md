@@ -1,6 +1,6 @@
 # Contrato do módulo 2 (Bioquímica): Estrutura Primária, Secundária, Terciária e Quaternária de Proteínas (`estrutura-proteinas`)
 
-> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Formato `visual`. Valem `docs/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/PLANO_BIOQUIMICA.md` (consolida M3 `estrutura-3d-e-dobramento-de-proteinas`, M4 `funcao-proteica-ligantes-e-alosteria` e Seção 3.4 de estrutura primária).
+> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/planos/PLANO_BIOQUIMICA.md` (consolida M3 `estrutura-3d-e-dobramento-de-proteinas`, M4 `funcao-proteica-ligantes-e-alosteria` e Seção 3.4 de estrutura primária).
 
 ---
 

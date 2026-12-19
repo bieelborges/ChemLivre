@@ -5,7 +5,7 @@
 > **Decisão do projeto (15/12/2026):** o conceito `reagente-de-karl-fischer` **sai do M9** e fica para o M11 (coulometria). O módulo cria 4 conceitos novos (`potencial-formal`, `indicador-redox`, `redutor-de-jones-e-walden`, `iodimetria-e-iodometria`).
 > **Construção (15/12/2026):** ver as DIVERGÊNCIAS no comentário de `src/content/analitica/volumetria-redox.mdx`. Resumo: a Tab. 19.2 do livro é em H₂SO₄ 1 M (E_PE = 1,06 V; o 1,23 V do texto abaixo não é dela); Tab. 20.1 está na p. 570; ECS 0,244 V e Ag/AgCl 0,199 V (25 °C, p. 600), não 0,241/0,197; formais só existem para Fe e Ce; o CRC não foi usado.
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`redox` (roxo)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-redox.md`. Plano: `docs/PLANO_ANALITICA.md`, Trilha 2, módulo 9 (fecha a Trilha de Química Analítica).
+> Escrito em 14/12/2026 (Antigravity), **sem construção** até o fechamento da Inorgânica. Família **`redox` (roxo)**. Formato `visual`. Mapa de fontes: `docs/fontes/analitica-volumetria-redox.md`. Plano: `docs/planos/PLANO_ANALITICA.md`, Trilha 2, módulo 9 (fecha a Trilha de Química Analítica).
 
 ## 0. Fontes já localizadas
 - **Skoog-Fund8** (*Fundamentos de Química Analítica*, 8ª ed., 2005): Caps. 18, 19 e 20 (p. 497–596) e Apêndice 5 (p. A-13).

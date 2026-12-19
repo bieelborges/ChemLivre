@@ -1,6 +1,6 @@
 # Molde de equipamento "por dentro" (espectrofotômetro = base; pHmetro = Equipamento 2)
 
-> Lido em 19/12/2026 de `EquipamentoPorDentro.astro`, `modelos/{tipos,espectrofotometro,phmetro}.ts`, `gerar-{espectrofotometro,phmetro}.mjs`, dos dois JSON e das três páginas. Regras de conteúdo: `docs/PLANO_EQUIPAMENTOS.md` e as notas de memória sobre equipamento genérico.
+> Lido em 19/12/2026 de `EquipamentoPorDentro.astro`, `modelos/{tipos,espectrofotometro,phmetro}.ts`, `gerar-{espectrofotometro,phmetro}.mjs`, dos dois JSON e das três páginas. Regras de conteúdo: `docs/planos/PLANO_EQUIPAMENTOS.md` e as notas de memória sobre equipamento genérico.
 
 ## 1. Arquivos e papel (camadas: dados → gerador → figura → adaptador → motor → página)
 
@@ -53,3 +53,13 @@ Verificação (uma vez, no fim): `npm run testar:curto`, `ASTRO_TELEMETRY_DISABL
 - Páginas do espectrofotômetro e do pHmetro repetem o bloco `.pagina/.texto/.voltar`.
 
 Nada foi movido; esta lista é só inventário.
+
+## 6. Fidelidade física (revisão no navegador, 19/12/2026) — obrigatório antes de codar
+Só o espectrofotômetro (feito com a skill `anatomy`) passou. AA, CG e RMN saíram como "base plana com peças soltas" e com peças fora do lugar.
+1. **Referência primeiro** (imagens e livros: `docs/regras/INSPIRACOES.md` seções 1–2): anotar no briefing a figura do livro (Skoog, fig. + página impressa) e uma foto/desenho de fabricante (genérico, sem marca no site) do aparelho **fechado** e do **corte**.
+2. **Carcaça real:** o aparelho fechado parece o de laboratório (gabinete, painel, portas, mostrador). Proibido "caixa retangular" genérica ou bancada nua.
+3. **Peças no lugar físico:** a desmontagem afasta as peças **ao longo do eixo real** sem quebrar a lógica (o feixe da AA atravessa a chama ao longo da fenda do queimador; a coluna do CG fica **dentro** do forno, injetor e detector em cima dele; o RMN é um criostato sobre pernas, console em móvel separado).
+4. **Controles no aparelho** (ver `docs/regras/UX_VISUAL.md` regra 12): botões e mostradores desenhados são os que o aluno gira/clica.
+5. **Rótulos legíveis** (≥ 12 px na tela) e ressalvas "Aproximado" em popover.
+6. **Conferir no navegador** fechado e aberto, comparando com a referência, antes de dar por pronto.
+Refazer, um por sessão: CG → AA → RMN → CLAE → FTIR → EM → pHmetro.

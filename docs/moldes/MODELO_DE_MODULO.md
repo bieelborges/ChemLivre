@@ -1,6 +1,6 @@
 # Modelo de módulo (o que aprendemos no VSEPR e nas Fases 3 e 4)
 
-> Guia para **replicar** um módulo da trilha. Vale para o Gabriel, para o Claude e para os agentes (`docs/AGENTES.md`).
+> Guia para **replicar** um módulo da trilha. Vale para o Gabriel, para o Claude e para os agentes (`docs/regras/AGENTES.md`).
 > Quando algo aqui contradisser o `CLAUDE.md`, vale o `CLAUDE.md` (e avise o Gabriel para corrigir um dos dois).
 
 ## 1. As peças de um módulo e onde moram
@@ -58,7 +58,7 @@ A comunidade e o autor revisam depois do site pronto. O aviso é único e discre
 
 ## 5b. Como ler livros escaneados
 
-`osascript -l JavaScript ferramentas/ocr-pdf.js "<pdf>" <primeira> <última>` (só no Mac). O OCR erra números, expoentes e fórmulas: **confira olhando a página** antes de entrar no site, e registre a conversão PDF → página impressa em `docs/FONTES.md`. Não ponha trecho longo, figura ou tabela do acervo no site (`referencias/` nunca vai ao GitHub).
+`osascript -l JavaScript ferramentas/ocr-pdf.js "<pdf>" <primeira> <última>` (só no Mac). O OCR erra números, expoentes e fórmulas: **confira olhando a página** antes de entrar no site, e registre a conversão PDF → página impressa em `docs/regras/REFERENCIAS.md`. Não ponha trecho longo, figura ou tabela do acervo no site (`referencias/` nunca vai ao GitHub).
 
 ## 6. Definição de "pronto" de um módulo
 

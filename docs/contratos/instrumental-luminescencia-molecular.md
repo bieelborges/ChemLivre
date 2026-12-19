@@ -2,7 +2,7 @@
 
 > Revisado em 2026-12-15 (revisor-de-docs).
 
-> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M15 (`numero: 6` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`elementos` (laranja)**. Formato `visual`. Plano: `docs/PLANO_ANALITICA.md`.
+> Escrito em 14/12/2026 (Antigravity), **sem construção ainda** (a Inorgânica e a Analítica M1–M3 e M5–M9 já estão construídas). Trilha 3 (`instrumental`), módulo M15 (`numero: 6` no frontmatter; a numeração global M10–M21 vale para textos e planos). Família **`elementos` (laranja)**. Formato `visual`. Plano: `docs/planos/PLANO_ANALITICA.md`.
 
 ## 0. Fontes e páginas impressas por cena
 - **Skoog-Inst5** (*Princípios de Análise Instrumental*, 5ª ed., 2002; cópia do acervo em português, com OCR): Cap. 15 (p. 322–341: diagrama de Jablonski Fig. 15-1 p. 323; rendimento quântico $\Phi$ **Eq. 15-1, p. 326** (com $k_i$ = cruzamento intersistemas, $k_{ec}$, $k_{ci}$, $k_{pd}$, $k_d$); rigidez estrutural, temperatura, oxigênio dissolvido e átomo pesado p. 326–329; $F = K' P_0 (1 - 10^{-\varepsilon b c}) \approx 2{,}303 K' \varepsilon b c P_0$ **Eq. 15-4 a 15-6, p. 329**, linear só para $A < 0{,}05$; a Fig. 15-5 é o espectro do antraceno, p. 331, não a figura do filtro interno; geometria a $90^\circ$ com dois monocromadores Fig. 15-4 e 15-7, p. 330 e 333; quimiluminescência de $\text{NO}/\text{O}_3$ e luminol p. 337–339).

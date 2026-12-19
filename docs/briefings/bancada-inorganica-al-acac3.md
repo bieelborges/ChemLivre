@@ -31,7 +31,7 @@ Sintetizar um complexo neutro de um elemento **sem elétrons d** e comparar com 
 - Equipamento é genérico (balança, chapa, bureta, funil de Büchner, estufa/mufla): nada de marca; peças ficam com `equipamentos-instrumentacao`.
 - Modos: tutorial, sozinho, livre e demonstração; demonstração testada (`R² > 0,99` e `erro < 5%` onde houver curva).
 - Nada de formulário: montar, arrastar, prever antes de ver. Teclado e `descricao` sempre.
-- Molde de dados: `src/data/lab/co-acac3-bancada.json`; guia: `docs/LABORATORIO.md`.
+- Molde de dados: `src/data/lab/co-acac3-bancada.json`; guia: `docs/arquivo/LABORATORIO.md`.
 
 ## Decisões do Gabriel (14/12/2026), valem para a construção
 - **Dados sem artigo primário:** usar as quantidades do roteiro de escopo da UFSC (`referencias-texto/outros/ROTEIROS*QMC 5136*`, ler por `grep`/fatias) **só como valores provisórios**, cada um marcado `[PENDENTE_FONTE]` com `"revisao": "ia"` e a nota "provisório; trocar pelo artigo primário". Copiar **apenas números**; texto, tabela e figura sempre reescritos com palavras próprias. O site não cita a disciplina; cita o artigo primário como fonte a conferir.

@@ -1,7 +1,7 @@
 # Briefing para modelo externo — rascunho de 4 questões — módulo 6 (sólidos iônicos e bandas)
 
 > Cole tudo abaixo da linha em Gemini, GPT, DeepSeek ou outro. Salve a resposta em `docs/entregas-externas/solidos-ionicos/questoes.json`
-> e avise o Claude Code, que confere, ajusta ao esquema e integra. Não envie nada de `referencias/` (ver `docs/COLABORACAO_EXTERNA.md`).
+> e avise o Claude Code, que confere, ajusta ao esquema e integra. Não envie nada de `referencias/` (ver `docs/regras/COLABORACAO_EXTERNA.md`).
 
 ---
 

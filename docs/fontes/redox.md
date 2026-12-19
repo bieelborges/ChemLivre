@@ -40,7 +40,7 @@ Conversões: **Miessler 5ª ed. (pt-BR): página impressa = página do PDF − 1
 ## Conceito → página (para `conceitos.json`)
 diagrama de Latimer 250–251; diagrama de Frost 251–252; potencial padrão de redução 250 (nota III); nE° e ΔG° = −nFE° 251; estado de oxidação (já existente); desproporcionamento 251 (H₂O₂), 292 (Cl₂); comproporcionamento: **`[PENDENTE_FONTE]`** (o livro local não o define; o Miessler usa o termo "comproporcionamento" em outro ponto, não localizado); domínio de estabilidade da água e equação de Nernst: CRC (valores), sem página do Miessler; Ellingham `[PENDENTE_FONTE]`.
 
-## Linhas sugeridas para `docs/FONTES.md`
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md`
 - Miessler, Fischer, Tarr. *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 8, p. 250–253 e 292 · acervo local · módulo 7.
 - CRC Handbook of Chemistry and Physics (texto local, © 2000), "Electrochemical Series" (Vanýsek) · módulo 7. Fonte primária do CRC: Bard, Parsons, Jordan, *Standard Potentials in Aqueous Solutions*, Marcel Dekker, 1985 (comprar/consultar).
 - CODATA 2018: R https://physics.nist.gov/cgi-bin/cuu/Value?r · F https://physics.nist.gov/cgi-bin/cuu/Value?f

@@ -1,6 +1,6 @@
 # Briefing de Bancada B-1: Cinética Enzimática Espectrofotométrica da Fosfatase Alcalina
 
-> **Contrato obrigatório:** `docs/briefings/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
+> **Contrato obrigatório:** `docs/moldes/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/cinetica-enzimatica` · **Estado:** briefing (sem código em `src/`) · **Revisão:** `"revisao": "ia"`
 
@@ -46,7 +46,7 @@ Determinar experimentalmente os parâmetros cinéticos de Michaelis–Menten ($K
 |---|---|---|
 | Constante de Michaelis $K_m$ (fosfatase alcalina + *p*-nitrofenilfosfato) | $0{,}1\text{ mmol L}^{-1}$ | **Skoog-Fund8**, Cap. 29, Tab. 29.1, p. 901 |
 | Perfil de atividade × pH da fosfatase alcalina | Ótimo alcalino (comparado a pepsina $\sim 1{,}5$ e tripsina $\sim 7\text{–}8$) | **Lehninger-7**, Cap. 2, Fig. 2-22, p. 67 *(valor numérico exato da curva do osso/intestino a conferir `[PENDENTE_FONTE]`)* |
-| Comprimento de onda analítico do *p*-nitrofenolato | $405\text{ nm}$ (faixa $340\text{–}599\text{ nm}$ do filtro visível do aparelho) | `docs/PLANO_BIOQUIMICA.md` §3 + `docs/ESPECIFICACOES.md` *(confirmar espectro completo e $\varepsilon_{405}$ exato `[PENDENTE_FONTE]`)* |
+| Comprimento de onda analítico do *p*-nitrofenolato | $405\text{ nm}$ (faixa $340\text{–}599\text{ nm}$ do filtro visível do aparelho) | `docs/planos/PLANO_BIOQUIMICA.md` §3 + `docs/moldes/ESPECIFICACOES.md` *(confirmar espectro completo e $\varepsilon_{405}$ exato `[PENDENTE_FONTE]`)* |
 | Absortividade molar $\varepsilon_{405}$ do *p*-nitrofenolato e $pK_a$ do *p*-nitrofenol | `[PENDENTE_FONTE]` *(ordem clássica $\sim 1{,}8\times 10^4\text{ L mol}^{-1}\text{ cm}^{-1}$ em meio fortemente alcalino e $pK_a \approx 7{,}15$ — **não gravar em JSON sem conferir fonte primária N1/N2**)* | `[PENDENTE_FONTE]` |
 | Composição exata do tampão alcalino (ex.: dietanolamina ou carbonato/bicarbonato + $\text{MgCl}_2$), faixa exata de $[S]$ ($0{,}02\text{ a }1{,}0\text{ mmol L}^{-1}$) e $K_I$ do fosfato ($\text{HPO}_4^{2-}$) | `[PENDENTE_FONTE]` *(conferir protocolo experimental N2 de bioquímica antes de gerar `cinetica-enzimatica-bancada.json`)* | `[PENDENTE_FONTE]` |
 | Alternativa secundária (via $\text{NADH}$ em $340\text{ nm}$ — álcool desidrogenase) | $\varepsilon_{340}(\text{NADH}) = 6\,200\text{ L mol}^{-1}\text{ cm}^{-1}$ | **Lehninger-7**, Cap. 13, p. 523 *(referência para eventual módulo futuro ou variação de bancada)* |

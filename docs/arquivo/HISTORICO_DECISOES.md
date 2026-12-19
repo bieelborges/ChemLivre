@@ -99,20 +99,20 @@ Até lá, tudo fica no nível de partida e o site diz isso com discrição:
 
 ## Fase 5 — equipe de agentes (decisão de 28/11/2026)
 O trabalho repetitivo de cada módulo é dividido por **tipo de tarefa** entre agentes especialistas (`.claude/agents/`), em paralelo quando
-não há dependência. O Claude principal é o coordenador (plano, contrato, build, commit). **Leia `docs/AGENTES.md`** (equipe enxuta de 11/12/2026: 4 agentes por módulo, cada um lê só o contrato e roda só os próprios testes; uma revisão; suíte, build, auditoria e diário com o coordenador) (papéis, dono de arquivos,
-ordem; ondas suspensas, um módulo por vez) e **`docs/MODELO_DE_MODULO.md`** (o que o VSEPR e as Fases 3–4 ensinaram, para replicar). Ondas: A (1, 3, 4),
+não há dependência. O Claude principal é o coordenador (plano, contrato, build, commit). **Leia `docs/regras/AGENTES.md`** (equipe enxuta de 11/12/2026: 4 agentes por módulo, cada um lê só o contrato e roda só os próprios testes; uma revisão; suíte, build, auditoria e diário com o coordenador) (papéis, dono de arquivos,
+ordem; ondas suspensas, um módulo por vez) e **`docs/moldes/MODELO_DE_MODULO.md`** (o que o VSEPR e as Fases 3–4 ensinaram, para replicar). Ondas: A (1, 3, 4),
 B (5, 6, 7), C (8, 9, 10), D (11, 12, 13), E (14, 15, 16). Contratos em `docs/contratos/`, mapas de fontes em `docs/fontes/`,
 revisões independentes em `docs/revisoes/`. **Inspirações por âncora** (recursos que já existem, com licença e "lacuna") em
 `src/data/inspiracoes.json`, mostradas em `/creditos`. Livros escaneados: `ferramentas/ocr-pdf.js` (Mac).
 
-**Regras de UX/UI das figuras** (revisão do Gabriel, 09/12/2026): `docs/UX_VISUAL.md` (legenda e "Entenda melhor" sob o título e figura na largura toda, desde 11/12/2026; sem poluição, controles fixos, tabelas largas, fluxograma de verdade). Agentes leem antes de construir.
+**Regras de UX/UI das figuras** (revisão do Gabriel, 09/12/2026): `docs/regras/UX_VISUAL.md` (legenda e "Entenda melhor" sob o título e figura na largura toda, desde 11/12/2026; sem poluição, controles fixos, tabelas largas, fluxograma de verdade). Agentes leem antes de construir.
 
-**Colaboração com outros modelos de IA** (09/12/2026, para economizar tokens): ver `docs/COLABORACAO_EXTERNA.md` (divisão de tarefas, privacidade, fluxo) e `docs/briefings/`. Só o Claude Code integra, confere fonte e comita.
+**Colaboração com outros modelos de IA** (09/12/2026, para economizar tokens): ver `docs/regras/COLABORACAO_EXTERNA.md` (divisão de tarefas, privacidade, fluxo) e `docs/briefings/`. Só o Claude Code integra, confere fonte e comita.
 
 ## Módulos "visual primeiro" (decisão de 28/11/2026)
 A prioridade do site é a **comunicação visual**. Cada módulo é uma sequência de **cenas** (um conceito = uma figura ou recurso interativo, legenda ≤ ~50 palavras),
 com o **recurso âncora no topo**; o texto longo vai para janelas **"Entenda melhor"** e para **termos de glossário clicáveis** (`conceitos.json`, página `/conceitos`),
-com redirecionamento entre módulos. Plano e biblioteca de figuras: `docs/PLANO_VISUAL.md`. Piloto: módulo 1. **Figuras:** conferir em `referencias/` se o recurso faz sentido,
+com redirecionamento entre módulos. Plano e biblioteca de figuras: `docs/arquivo/PLANO_VISUAL.md`. Piloto: módulo 1. **Figuras:** conferir em `referencias/` se o recurso faz sentido,
 mas **redesenhar** com código a partir de fórmulas e dados (o acervo não pode ser publicado); imagem pronta só de banco livre ou `biblioteca-imagens/selecionadas/`;
 animações com a skill `manim`; sem imagem gerada por IA quando houver alternativa. **Modelos dos agentes:** texto no mais simples; revisão e construção 3D/visual no de maior raciocínio.
 
@@ -143,7 +143,7 @@ animações com a skill `manim`; sem imagem gerada por IA quando houver alternat
    Interagir é **montar, arrastar, ler no gráfico, tocar no objeto**. Tudo com alternativa por teclado (setas).
 2. **O 3D é o recurso principal e tem de ter capricho** (nível do protótipo `testes/laboratorio-titulacao`): sala, vidraria
    **em escala** com perfil real, vidro PBR, rótulos vivos, ações clicando nos objetos. Peças e medidas vêm de norma,
-   catálogo ou manual (`docs/ESPECIFICACOES.md`); o que não é publicado (interior do aparelho) segue o diagrama do livro
+   catálogo ou manual (`docs/moldes/ESPECIFICACOES.md`); o que não é publicado (interior do aparelho) segue o diagrama do livro
    e **a tela avisa que é aproximado**.
    **Equipamentos "por dentro" (Fase 4, regra de 27/11/2026):** o protótipo `testes/equipamentos-por-dentro/` é só ponto de
    partida; referências em ordem: manuais técnicos e livros de instrumentação, normas, hardware aberto. **Sem cota de peças**
@@ -215,7 +215,7 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 ## Identidade visual (recebida em 13/11/2026)
 - **Fonte única da marca: pasta `chem-livre-marca/`** (README com voz e regras, `tokens.css`, `tokens.json`, logos, fontes).
   Regras de interface e mapa do site: `PROMPT_IDENTIDADE_INTERFACE.md` (ajustado em 17/11/2026).
-  **Ilustrações:** seguir `docs/ESTILO_ILUSTRACAO.md` (registros A vidrarias, B equipamentos por dentro com a skill Anatomy,
+  **Ilustrações:** seguir `docs/regras/ESTILO_ILUSTRACAO.md` (registros A vidrarias, B equipamentos por dentro com a skill Anatomy,
   C moléculas, D ícones/GHS), aplicado **por fase** (decisão de 18/11/2026): C na Fase 2, A na 3, B na 4.
   Esboço visual (6 telas): `Chem Livre — Esboço do site.html` (usa a numeração antiga de 12 módulos; vale a nova).
 - Tokens extras: `--texto-corpo`, `--destaque-contraste`, `--destaque-suave`, `--destaque-texto`, pares `<area>`/`<area>-suave`,
@@ -248,7 +248,7 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 - Escrever o conteúdo com palavras próprias; **não publicar** PDFs, trechos longos, figuras ou tabelas copiadas.
   Artigos podem ser citados e linkados.
 - Trabalhos de colegas só com autorização e crédito.
-- **Materiais da UdQ** (curso Universidade da Química, gratuitos na internet; 09/12/2026): citar curso e autoria (`inventario.csv`, "referência citável"; `/creditos`). Gratuito não é licença: imagens só com licença aberta ou autorização escrita (rascunho do pedido em `docs/FONTES.md`).
+- **Materiais da UdQ** (curso Universidade da Química, gratuitos na internet; 09/12/2026): citar curso e autoria (`inventario.csv`, "referência citável"; `/creditos`). Gratuito não é licença: imagens só com licença aberta ou autorização escrita (rascunho do pedido em `docs/regras/REFERENCIAS.md`).
 - `biblioteca-imagens/` (imagens de terceiros) fica fora do Git, **exceto `selecionadas/`**: as 81 imagens escolhidas pelo
   Gabriel para uso livre no site (conferido em 18/11/2026: 34 CC0, 33 CC BY 3.0 Servier, 7 CC BY 4.0, 7 MIT), com
   `CREDITOS-selecionadas.csv` e os textos das licenças. Grupo 3 (Servier) = só referência para redesenhar.
@@ -272,13 +272,13 @@ Detalhe de cada módulo (conteúdo, recurso âncora, fontes de dados): `PLANO_MO
 - Linguagem rigorosa de nível superior, mas clara; citar livros-texto clássicos e IUPAC.
 - **Nunca inventar valores.** Na dúvida sobre constante/dado/mecanismo, sinalizar para o usuário conferir.
 - **Fontes de consulta** (regra de 26/11/2026): todo material usado para conferir dado ou conteúdo fica **salvo em
-  `referencias/`** (e no `inventario.csv`) **ou listado em `docs/FONTES.md`** com link para acessar, comprar ou verificar se o
+  `referencias/`** (e no `inventario.csv`) **ou listado em `docs/regras/REFERENCIAS.md`** com link para acessar, comprar ou verificar se o
   Gabriel tem. Livros: citar edição e página; bases online: URL. Fonte de dados principal hoje: CRC Handbook, 84ª ed. (PDF local).
 - **Texto dos módulos** (regra de 26/11/2026): linguagem baseada nos livros-texto da bibliografia e em artigos de referência,
   **com palavras próprias e página citada** em cada afirmação; nada de memória do modelo sem fonte aberta à frente.
-- **Laboratório virtual:** seguir `docs/LABORATORIO.md`. Primeira bancada: [Co(acac)₃] + UV-Vis (Bauer & Drinkard, JACS 1960).
+- **Laboratório virtual:** seguir `docs/arquivo/LABORATORIO.md`. Primeira bancada: [Co(acac)₃] + UV-Vis (Bauer & Drinkard, JACS 1960).
   **Aparelhos 3D sem invenção** (regra de 26/11/2026): dimensões e arranjos vêm de normas (ISO/ASTM), catálogos e
-  manuais de fabricantes e livros de instrumentação, registrados em `docs/ESPECIFICACOES.md` com fonte.
+  manuais de fabricantes e livros de instrumentação, registrados em `docs/moldes/ESPECIFICACOES.md` com fonte.
 - **Questões** (regra de 26/11/2026): provas (EUQ, concursos, seleções de PPG) e exercícios de livros servem de **modelo**;
   o site publica questões **novas** (enunciado, dados e alternativas próprios), nunca a cópia. Arquivos de prova ficam só em
   `referencias/` (fora do Git).

@@ -2,11 +2,11 @@
 
 > Revisado em 2026-12-15 (revisor-de-docs).
 
-> **Contrato obrigatório:** `docs/briefings/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
+> **Contrato obrigatório:** `docs/moldes/CONTRATO_BANCADA_3D.md` (incluindo a Seção 7: cena 3D no topo, 4 quadros nas paredes, fluxograma com *popovers* de cálculo, lista curta de segurança/GHS, modo demonstração lento com legenda narrada e "Discussão do experimento" sem texto digitado).
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/ferro-fenantrolina` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 
-> **Revisão didática (19/12/2026):** seguir `docs/PADRAO_DIDATICO_BANCADAS.md`. **Sessão própria, sem subagente** (`CLAUDE.md`). **Molde didático = Bancada 1** (mesmo espectrofotômetro, mesma curva de calibração): esta bancada é a mais próxima dela.
+> **Revisão didática (19/12/2026):** seguir `docs/regras/PADRAO_DIDATICO_BANCADAS.md`. **Sessão própria, sem subagente** (`CLAUDE.md`). **Molde didático = Bancada 1** (mesmo espectrofotômetro, mesma curva de calibração): esta bancada é a mais próxima dela.
 
 ## 0. Arco didático e reaproveitamento (decisões fechadas)
 
@@ -33,7 +33,7 @@ Determinar o teor de ferro total em água ou matriz real complexa (por redução
 - **Módulos da Trilha 2 (Química Analítica):** **M2** (`calibracao-e-validacao` — regressão linear por MQO, análise de resíduos, branco de reagentes e método de adição de padrão) e **M9** (`volumetria-redox` — par $[\text{Fe(phen)}_3]^{3+}/[\text{Fe(phen)}_3]^{2+}$).
 - **Módulos da Trilha 3 (Análise Instrumental):** **M14** (`espectrofotometria-uv-vis` — Lei de Beer, transições de transferência de carga metal $\to$ ligante, desvios instrumentais e erro fotométrico relativo $\sigma_c/c$).
 - **Ligação direta com `/equipamentos`:**
-  - [`/equipamentos`](/equipamentos) (hoje a página única; a rota `/equipamentos/espectrofotometro` está prevista em `docs/PLANO_EQUIPAMENTOS.md`): reutiliza o espectrofotômetro genérico de feixe único já construído na Bancada 1 (`src/data/equipamentos/espectrofotometro.json`, baseado em **Skoog-Inst5** Fig. 13-17b/13-18, p. 293–294), com ajustes de $0\%\ T$ (oclusor), $100\%\ T$ (branco de reagentes) e seletor $\lambda = 510\text{ nm}$. Tocar no aparelho exibe o botão *"Abrir vista explodida em /equipamentos"*.
+  - [`/equipamentos`](/equipamentos) (hoje a página única; a rota `/equipamentos/espectrofotometro` está prevista em `docs/planos/PLANO_EQUIPAMENTOS.md`): reutiliza o espectrofotômetro genérico de feixe único já construído na Bancada 1 (`src/data/equipamentos/espectrofotometro.json`, baseado em **Skoog-Inst5** Fig. 13-17b/13-18, p. 293–294), com ajustes de $0\%\ T$ (oclusor), $100\%\ T$ (branco de reagentes) e seletor $\lambda = 510\text{ nm}$. Tocar no aparelho exibe o botão *"Abrir vista explodida em /equipamentos"*.
 - **Peças 3D genéricas reutilizadas (código em `src/lab/cena/*.ts`; dimensões e normas em `src/data/lab/pecas-*.json`; já construídas nas bancadas 2–4):** `balanca.ts` (preparo de padrão de ferro), `chapa.ts` (sem aquecimento ou aquecimento brando apenas se digestão prévia), `frascoReagente.ts`, `recipienteResiduo.ts`, `vidraria.ts` (balões volumétricos de $25\text{ mL}$ / $50\text{ mL}$ ISO 1042, pipetas graduadas/volumétricas, cubetas de vidro óptico $10\text{ mm}$ de caminho óptico) e o **espectrofotômetro de feixe único** da Bancada 1 (`src/lab/cena/`).
 
 ---

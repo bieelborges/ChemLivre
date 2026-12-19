@@ -94,7 +94,7 @@ Valores do CRC conferidos olhando as imagens das páginas 9-19, 9-31 e 9-33; os 
 - Polaridade ↔ grupo de ponto (quais grupos admitem dipolo): sem página no cap. 4; seção 3.3 (p. 66–67) não relida.
 - NIST CCCBDB não consultado nesta rodada (só CRC).
 
-## Linhas sugeridas para `docs/FONTES.md` (o coordenador junta)
+## Linhas sugeridas para `docs/regras/REFERENCIAS.md` (o coordenador junta)
 | Fonte | Tipo | Onde está / como acessar | Usada em |
 |---|---|---|---|
 | G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014, cap. 4 (p. 75–102) e Apêndice C (p. 625–634) | livro-texto | **salvo:** `referencias/colegas:externo/QUIMICA INORGANICA 5ª ed - Gary L. Miessler.pdf` (página impressa = PDF − 15) | módulo 3: texto, fluxograma (Fig. 4.7, p. 81), tabelas de caracteres: `src/data/simetria.json` |

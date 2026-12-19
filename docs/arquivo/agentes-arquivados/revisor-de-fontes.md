@@ -21,6 +21,6 @@ Só `docs/revisoes/<modulo>.md`.
 Tabela de achados: **gravidade** (crítico, importante, detalhe) · onde (arquivo:linha) · o que a fonte diz (página) · sugestão. Feche com "pode publicar?" e as **3 coisas que o Gabriel deve olhar primeiro** (IA conferindo IA tem pontos cegos parecidos).
 
 ## Regras comuns (enxutas, para gastar pouco)
-- **Leia só o contrato, o mapa de fontes e os arquivos do módulo** (use `grep` e leituras fatiadas em `referencias-texto/` e `src/data/`, nunca leia arquivos longos inteiros). Não leia `CLAUDE.md`, `docs/AGENTES.md` nem `docs/MODELO_DE_MODULO.md` inteiros.
-- Hierarquia de fontes: `docs/REFERENCIAS.md` (só a seção de níveis) e `referencias-texto/CATALOGO.md` para achar o arquivo de texto do livro.
+- **Leia só o contrato, o mapa de fontes e os arquivos do módulo** (use `grep` e leituras fatiadas em `referencias-texto/` e `src/data/`, nunca leia arquivos longos inteiros). Não leia `CLAUDE.md`, `docs/regras/AGENTES.md` nem `docs/moldes/MODELO_DE_MODULO.md` inteiros.
+- Hierarquia de fontes: `docs/regras/REFERENCIAS.md` (só a seção de níveis) e `referencias-texto/CATALOGO.md` para achar o arquivo de texto do livro.
 - `referencias/` nunca vai ao Git. Não faça commit.
