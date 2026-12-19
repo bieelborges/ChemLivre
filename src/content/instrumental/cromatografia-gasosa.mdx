@@ -1,0 +1,186 @@
+---
+numero: 11
+titulo: "Cromatografia gasosa (CG)"
+area: solidos
+resumo: "Como o cromatógrafo a gás separa o que evapora: a rampa de temperatura que resolve uma mistura inteira numa só corrida, o gás de arraste e a velocidade ótima, o injetor com divisor, a coluna capilar e a fase estacionária, os detectores FID, TCD e ECD e o índice de retenção de Kovats."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 11 da trilha Instrumental (M20 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; páginas
+  conferidas nos cabeçalhos): Cap. 27, p. 620–640 (gás de arraste p. 621–622; injetor, Fig. 27-3, p. 622; válvula, Fig. 27-4, p. 624; forno e programação, p. 623–624, Fig. 27-5, p. 624;
+  detectores p. 624–628, Fig. 27-6, p. 625, ECD p. 626; colunas p. 628–630, Tab. 27-1, p. 630; fases, Tab. 27-2, p. 632; filme, p. 633; análise qualitativa e Kovats, p. 633–634,
+  Fig. 27-12, p. 634; CG-EM e CG-FTIR, p. 635–637; PLOT, p. 637–638; Problema 27-20, p. 639) e Cap. 26 (k, N, H, van Deemter, Rs). [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed.
+  (cópia em ESPANHOL com OCR): Cap. 31, divisor 1:100 a 1:500, p. 961; programação de temperatura, p. 962–963; Tab. 31.1, p. 964; Tab. 31.4, p. 972; Tab. 31.5, p. 974.
+  Números: src/data/instrumental-cg.json. Modelo: src/lib/instrumental-cg.ts (reaproveita picos, k, N, Rs, van Deemter e eluição com programa do M19).
+  DIVERGÊNCIAS E PENDÊNCIAS: (1) a numeração das figuras e tabelas do rascunho estava deslocada em 1 (valem Fig. 27-5, Tab. 27-1 e Tab. 27-2); (2) Inst5 diz difusão no gás cerca de 10⁴ vezes
+  a do líquido (p. 621) e Fund8 diz cerca de 1 000 (nota 14, p. 945, usada no M19); as contas usam o D_M do M19; (3) o diâmetro interno da FSOT é 0,1–0,53 mm no Inst5 e 0,1–0,3 mm no Fund8;
+  (4) a razão de divisão 1:20 a 1:100 do contrato não está no livro: o Fund8 diz 1:100 a 1:500 (p. 961); (5) splitless, injeção on-column, derivatização, u ótimo por gás (He, N₂, H₂),
+  segurança do H₂ e dos cilindros, mecanismo de íons do FID e compostos polares da mistura da âncora: [PENDENTE_FONTE]; (6) o FID não tem N₂ nem CS₂ citados no livro (só H₂O, CO₂, SO₂ e NOₓ);
+  (7) tempos, k e N do forno, D_M e coeficientes do gás, vazão de 1,0 mL/min e volume de 1 µL do injetor, k = 2 do filme e a ordem esquemática dos picos dos detectores são exemplo nosso;
+  (8) o valor 558 do 1-hexeno é cálculo nosso com os dados do Problema 27-20 (o acervo não traz a resposta). O EQUIPAMENTO 3D do cromatógrafo a gás ainda não existe (outro item): sem rota nem link.
+  Nomenclatura: o livro usa k' e C_E; aqui k e C_S (IUPAC 1993; Inst5, nota 6, p. 602). Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import FornoProgramavelCG from '../../components/instrumental-cg/FornoProgramavelCG.svelte';
+import GasDeArrasteCG from '../../components/instrumental-cg/GasDeArrasteCG.svelte';
+import InjetorSplitSplitless from '../../components/instrumental-cg/InjetorSplitSplitless.svelte';
+import ColunaCapilarCG from '../../components/instrumental-cg/ColunaCapilarCG.svelte';
+import SeletorFaseEDetectorCG from '../../components/instrumental-cg/SeletorFaseEDetectorCG.svelte';
+import IndiceDeKovatsCG from '../../components/instrumental-cg/IndiceDeKovatsCG.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="programacao-de-temperatura-no-forno" titulo="Uma rampa de temperatura resolve numa só corrida o que nenhuma temperatura fixa resolve" ancora>
+  <FornoProgramavelCG
+    client:visible
+    descricao="Painel com três botões de programa do forno, isotérmico frio a 45 graus, isotérmico quente a 145 graus e rampa programada, e dois passos que só valem na rampa: temperatura inicial (30, 40 ou 50 graus) e taxa (5, 10 ou 20 graus por minuto). A figura tem duas partes empilhadas com o mesmo eixo de tempo em minutos. Em cima, o cromatograma de dez n-alcanos, do C6 ao C15, que saem na ordem do número de carbonos, com picos de área igual: os que saem tarde ficam baixos e largos; marcam-se C6, C9, C12 e C15. Embaixo, o programa de temperatura do forno, uma linha tracejada: horizontal nos isotérmicos e crescente até 180 graus na rampa. No isotérmico frio só os primeiros picos cabem na janela de 45 minutos e os demais são listados em texto. Uma fileira de nove etiquetas mostra os pares vizinhos com certo ou errado para resolução de 1,5 ou mais. Um texto resume o último pico, os pares não resolvidos e a largura dos picos."
+  />
+  <Legenda>
+    Alterne os três programas. A isoterma fria resolve os leves, mas os pesados saem largos e muito tarde; a quente amontoa os leves. A <Termo id="programacao-de-temperatura-cg">programação de temperatura</Termo> resolve todos. Mude a taxa e a temperatura inicial.
+  </Legenda>
+  <EntendaMelhor titulo="Programação de temperatura e o problema geral da eluição">
+    **O forno.** A coluna fica num forno com termostato, controlado a poucos décimos de grau em trabalho preciso *(Inst5, p. 623; Fund8, p. 962)*. Uma regra grosseira: temperatura igual ou pouco acima do ponto de ebulição médio da amostra dá eluição em 2 a 30 min; para amostra com larga faixa de ebulição, o melhor é aumentar a temperatura, de forma contínua ou em degraus, durante a separação *(Inst5, p. 623)*.
+
+    **As três corridas da figura do livro.** A resolução ótima costuma estar associada às temperaturas mínimas, ao custo de um tempo de eluição maior *(Inst5, p. 623, Fig. 27-5a e 27-5b)*. Numa isoterma a 45 °C os primeiros picos se resolvem, mas os pesados demoram e saem largos; a 145 °C tudo sai logo, mas os primeiros ficam juntos; com a rampa de 30 a 180 °C toda a faixa sai com picos estreitos e bem espaçados *(Fig. 27-5, p. 624; Fund8, Fig. 31.7, p. 963)*. O livro mostra cromatogramas de Harris e Habgood (1966); usamos só a forma.
+
+    **O que o painel calcula.** Cada n-alcano avança na coluna a 1/(1 + k) por tempo morto, e o k diminui quando o forno esquenta; a posição vem da mesma conta nossa do módulo anterior para gradiente (a ideia está em *Inst5, p. 614*), com k mudando a cada 0,1 min. A largura usa o k do instante em que o pico sai, σ = tM(1 + k)/√N, aproximação nossa que ignora a compressão da banda. Em temperatura fixa, tR = tM(1 + k) *(Eq. 26-8, p. 602)* e o logaritmo do tempo ajustado é linear no número de carbonos *(p. 634)*.
+
+    **Compromisso.** Rampa mais rápida encurta a corrida, mas apertar o começo piora a resolução dos leves; começar mais quente também. Em gás, aumentar a temperatura costuma reduzir k *(p. 612)*.
+
+    **No painel.** A mistura é só de n-alcanos C6 a C15 (os compostos polares citados no rascunho ficam sem dados: *[PENDENTE_FONTE]*). Os valores de k, as temperaturas de 45 e 145 °C (que são as do livro), o tempo morto de 1 min e os 10 000 pratos (limite inferior de uma WCOT de 10 m, Tab. 27-1, p. 630) são exemplo nosso: o painel reproduz a forma, não os tempos do livro. O gás de arraste entra na cena seguinte.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="gas-de-arraste-e-velocidade-otima" titulo="O gás de arraste só transporta, mas decide a velocidade em que a coluna rende mais">
+  <GasDeArrasteCG
+    client:visible
+    descricao="Painel com dois passos: a difusão relativa do gás (metade, igual ou o dobro da de referência) e o diâmetro interno do capilar (0,15, 0,32 ou 0,53 milímetro). O gráfico, em escala logarítmica nos dois eixos, mostra a altura de prato H contra a velocidade linear u do gás, de 3 a 1 000 milímetros por segundo. A linha grossa é o H total, com um mínimo marcado por um círculo e uma vertical tracejada que indica a velocidade ótima. Duas linhas finas mostram as parcelas: B sobre u, tracejada e decrescente, e C vezes u, pontilhada e crescente. Uma linha cinza fina é a curva de referência, para comparar. Um texto dá a velocidade ótima e a altura mínima, e diz qual parcela domina de cada lado do mínimo."
+  />
+  <Legenda>
+    Mude a difusão do gás e o diâmetro do capilar. A curva tem um mínimo: abaixo dele manda a difusão <em>B/u</em>, acima a transferência de massa <em>C·u</em>. Gás que difunde mais empurra o ótimo para vazões maiores.
+  </Legenda>
+  <EntendaMelhor titulo="Gás de arraste: inerte, mas decisivo">
+    **Inerte.** Os gases de arraste precisam ser quimicamente inertes: hélio, nitrogênio e hidrogênio. Na CG o gás só carrega os vapores; quem retém é a fase estacionária *(Inst5, p. 622)*. A escolha costuma ser ditada pelo detector: o TCD pede hélio ou hidrogênio, que conduzem o calor de 6 a 10 vezes melhor que os orgânicos *(p. 626)*; o ECD usa em geral nitrogênio *(p. 626)*. O cilindro leva regulador de dois estágios, e uma peneira molecular remove água e impurezas *(p. 622)*. Segurança do hidrogênio e dos cilindros: *[PENDENTE_FONTE]*.
+
+    **Pressões e vazões.** Pressão de entrada de 10 a 50 psi acima da ambiente, que dá 25 a 150 mL/min em colunas empacotadas e 1 a 25 mL/min em capilares *(Inst5, p. 622)*. A vazão se mede com um medidor de bolha de sabão ou por medidor eletrônico *(p. 622)*.
+
+    **Por que o ótimo muda.** A equação de van Deemter vale para a CG *(Eq. 26-19, p. 606; Inst5, p. 621)*. A difusão longitudinal pesa mais no gás, porque a difusão em gás é muito maior que em líquido (o Inst5 diz cerca de 10⁴ vezes, p. 621; o Fund8, cerca de 1 000 vezes, nota 14, p. 945; o painel usa o do M19, 1 000 vezes), então o mínimo da curva é bem mais largo na CG *(p. 621)*. Num capilar aberto não há caminhos múltiplos (A = 0), B = 2D e C<sub>M</sub> cresce com d²/D *(Tab. 26-3, p. 607; Fund8, Eq. 30.27, p. 944–945)*. Com u<sub>ót</sub> = √(B/C), um gás de D maior tem ótimo maior, e o H mínimo quase não muda (conta nossa): dá para correr mais rápido com a mesma eficiência.
+
+    **No painel.** Os fatores ×0,5, ×1 e ×2 NÃO são de He, N₂ ou H₂, e a escala de u é de exemplo nosso: o acervo não traz valores de u ótimo nem de H mínimo por gás *(a forma qualitativa está na Fig. 26-7, p. 606)*. Os diâmetros de 150, 320 e 530 µm aparecem em Inst5, p. 629. Valores por gás: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="injecao-com-divisor-de-amostra" titulo="Capilar aceita pouquíssima amostra: o divisor deixa entrar só uma fração">
+  <InjetorSplitSplitless
+    client:visible
+    descricao="Painel com um passo, a vazão de ventilação do divisor, em oito valores: 0, 4, 9, 19, 49, 99, 199 e 499 mililitros por minuto, que correspondem às razões 1 para 1, 1 para 5, 1 para 10, 1 para 20, 1 para 50, 1 para 100, 1 para 200 e 1 para 500, com 1,0 mililitro por minuto na coluna. O desenho é um corte esquemático do injetor: uma seringa fura o septo e deposita a amostra numa câmara aquecida; o gás de arraste entra pela esquerda e, depois da câmara, uma seta fina vai para baixo, rumo à coluna, e uma seta que engrossa com a vazão sai pela direita, a ventilação. Abaixo, uma régua logarítmica do volume que chega à coluna, de 0,001 a 1 microlitro, com um triângulo na posição atual, uma faixa sombreada para as razões de 1 para 100 a 1 para 500 e uma marca no volume que um capilar comporta, da ordem de 0,001 microlitro. Um texto traz a fração que entra, o volume na coluna e quantas vezes ele passa do que o capilar aguenta."
+  />
+  <Legenda>
+    Aumente a ventilação e veja a fração que entra: na <Termo id="injecao-split-e-splitless">injeção com divisor</Termo> 1:50, só 2 % da amostra chega à coluna. O livro cita 1:100 a 1:500 para capilares. Sem divisão, 1 µL passa mil vezes o que o capilar comporta.
+  </Legenda>
+  <EntendaMelhor titulo="O injetor: vaporizar de uma vez e dividir">
+    **Como se injeta.** A eficiência pede que a amostra entre como um bolo de vapor; injeção lenta ou de volume grande alarga a banda e piora a resolução *(Inst5, p. 622)*. A microsseringa fura um septo de silicone e deposita a amostra num vaporizador instantâneo no topo da coluna, com a porta cerca de 50 °C acima do ponto de ebulição do componente menos volátil *(Inst5, p. 622, Fig. 27-3; Fund8, p. 961)*.
+
+    **Volumes.** Colunas analíticas comuns recebem de alguns décimos de microlitro até 20 µL; as capilares, volumes muito menores, da ordem de 10⁻³ µL *(Inst5, p. 622; o expoente do OCR da cópia está duvidoso)*. O Fund8 diz que capilares pedem amostras pelo menos 100 vezes menores *(p. 961)*. Por isso se usa um divisor de amostra: só uma fração conhecida entra na coluna e o resto é rejeitado. O Fund8 dá razões de 1:100 a 1:500 *(p. 961)*; o rascunho do contrato falava em 1:20 a 1:100, que o acervo não traz.
+
+    **A conta do painel.** A fração que entra é F<sub>col</sub>/(F<sub>col</sub> + F<sub>split</sub>); 1:50 com 1,0 mL/min na coluna pede 49 mL/min de ventilação, não 50 *(conta nossa, modelo simples que supõe a divisão pela razão dos fluxos; alguns fabricantes definem a razão de outra forma: [PENDENTE_FONTE])*.
+
+    **Outras formas de injetar.** Válvula rotatória de amostragem, para volumes mais reprodutíveis, com erro de 0,5 a 2 % *(Inst5, p. 622, Fig. 27-4, p. 624)*; sólidos entram em solução ou em ampolas de parede fina *(p. 622)*. O modo sem divisão (splitless), com focalização a frio, e a injeção direta na coluna (on-column) não são descritos no acervo: *[PENDENTE_FONTE]*, e por isso o painel não os simula.
+
+    **Volatilidade.** A CG serve à análise de espécies voláteis ou que reagem e formam produtos voláteis *(Inst5, p. 633)*. A derivatização como técnica de preparo não consta do acervo: *[PENDENTE_FONTE]*.
+
+    **No painel.** 1 µL de volume injetado e 1,0 mL/min na coluna são exemplo nosso (a vazão cai na faixa de 1 a 25 mL/min dos capilares).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="coluna-capilar-filme-e-fase" titulo="A coluna é um tubo oco com um filme: espessura e polaridade da fase mandam na retenção">
+  <ColunaCapilarCG
+    client:visible
+    descricao="Painel com seis botões de fase estacionária, da menos para a mais polar, na ordem da Tabela 27-2 do livro (polidimetilsiloxano, 10 por cento de fenila, 50 por cento de fenila, trifluorpropil, polietilenoglicol e dicianoalil), e um passo de espessura do filme: 0,1, 0,26, 1 ou 5 micrômetros. O desenho tem três partes. Em cima, um corte circular de um capilar de sílica fundida, em camadas de fora para dentro: recobrimento de poliimida, parede de sílica, filme da fase estacionária, que engrossa com o passo, e o gás no centro; ao lado, rótulos com a espessura do filme, o nome da fase e sua temperatura máxima, e um aviso de que o desenho não está em escala. No meio, uma barra em escala logarítmica da retenção relativa k, proporcional à espessura. Embaixo, uma régua de polaridade com seis marcas e um triângulo na fase escolhida. Um texto traz os usos citados no livro e o k do exemplo."
+  />
+  <Legenda>
+    Escolha a fase e engrosse o filme. Filme espesso retém mais; fino elui espécies pouco voláteis em tempo razoável. A fase vale pela polaridade: igual dissolve igual. A <Termo id="coluna-capilar-wcot">coluna capilar</Termo> não tem recheio.
+  </Legenda>
+  <EntendaMelhor titulo="Colunas capilares, filme e fase estacionária">
+    **Dois tipos de coluna.** Empacotadas e capilares (tubulares abertas); a tendência é substituir as empacotadas, exceto em usos especiais *(Inst5, p. 623)*. Nas capilares, a fase é um filme de décimos de micrômetro na parede (WCOT) ou sobre uma camada de suporte (SCOT, cerca de 30 µm de suporte); as de sílica fundida (FSOT) são resistentes, pouco reativas, flexíveis e, para a maioria dos usos, substituíram as de vidro *(p. 628–629)*. O recobrimento externo de poliimida dá resistência, e a coluna resultante é flexível *(p. 629)*. Os diâmetros internos mais usados são 320 e 260 µm; 200 e 150 µm dão mais resolução, mas exigem divisor e detector rápido; 530 µm (megadiâmetro) tolera volumes de amostra parecidos com os das empacotadas *(p. 629)*.
+
+    **Tabela 27-1** *(Inst5, p. 630; Fund8, Tab. 31.4, p. 972)*. FSOT: 10 a 100 m, diâmetro interno de 0,1 a 0,53 mm, 2 000 a 4 000 pratos/m, amostra de 10 a 75 ng. WCOT: 1 000 a 4 000 pratos/m, 10 a 1 000 ng. SCOT: 600 a 1 200 pratos/m. Empacotada: 1 a 6 m, 2 a 4 mm, 500 a 1 000 pratos/m, amostra de 10 ng a 10⁶ ng, pressão alta e velocidade lenta. O Fund8 dá o diâmetro da FSOT como 0,1 a 0,3 mm, divergência que mantemos citada. Um recorde: 2 100 m de capilar, com mais de 2 milhões de pratos em 1 300 m *(p. 628, nota 6)*.
+
+    **Colunas para gases (PLOT).** Em cromatografia gás-sólido, o adsorvente fica na parede de um capilar (coluna de camada porosa, PLOT): peneiras moleculares e polímeros porosos separam ar, H₂S, CS₂, óxidos de nitrogênio, CO, CO₂ e gases raros, que a coluna gás-líquido não retém *(Inst5, p. 637–638, Fig. 27-18)*.
+
+    **A fase.** Deve ter baixa volatilidade (ponto de ebulição cerca de 100 °C acima da temperatura máxima de trabalho), estabilidade térmica, inércia química e boa solubilidade dos solutos, para que k fique numa faixa útil *(Inst5, p. 630)*. Vale o "igual dissolve igual": a polaridade da fase deve combinar com a dos componentes e, quando combina, a ordem de eluição segue o ponto de ebulição *(p. 630–631)*. A Tabela 27-2 lista seis líquidos, em ordem crescente de polaridade, que servem a 90 % ou mais das amostras: polidimetilsiloxano (350 °C), poli(fenilmetildimetil)siloxano a 10 % de fenila (350 °C; o texto e a Fig. 27-11 usam 5 %), poli(fenilmetil)siloxano a 50 % (250 °C), poli(trifluorpropildimetil)siloxano (200 °C), polietilenoglicol Carbowax 20M (250 °C) e poli(dicianoalildimetil)siloxano (240 °C) *(p. 631–632; Fund8, Tab. 31.5, p. 974)*. Fases ligadas e com ligações cruzadas sangram menos e aguentam lavagem com solvente *(p. 631–632)*.
+
+    **Espessura do filme.** Há filmes de 0,1 a 5 µm (e até 8 µm); o filme afeta a retenção e a capacidade da coluna; filmes espessos servem a analitos muito voláteis, filmes finos a espécies pouco voláteis; 0,26 µm é o recomendado para colunas de 0,26 ou 0,32 mm, e 1 a 1,5 µm para as de megadiâmetro *(p. 633)*.
+
+    **No painel.** Que k seja proporcional à espessura vem de k = K·V<sub>S</sub>/V<sub>M</sub> *(Eq. 26-5, p. 602)*, com V<sub>S</sub> proporcional à espessura (dedução nossa); k = 2 no filme de 0,26 µm é exemplo nosso. Os rótulos de polaridade só seguem a ordem da tabela. O desenho está fora de escala.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="detectores-fid-tcd-e-ecd" titulo="Três detectores veem a mesma injeção de três jeitos: universal, por carbono e por elétron">
+  <SeletorFaseEDetectorCG
+    client:visible
+    descricao="Painel com três botões de detector, TCD, FID e ECD, e cinco botões de substância: ar, água, metano, hexano e clorofórmio, cada um com o estado da resposta no detector escolhido. A figura é um cromatograma esquemático da injeção de ar úmido com metano, hexano e clorofórmio, com cinco posições em fila e sem escala de tempo. Onde o detector responde, aparece um pico preenchido; o pico do FID para o clorofórmio é baixo e tracejado, porque a resposta é fraca; onde o livro diz que não há resposta, a posição mostra uma linha tracejada e um sinal de errado; onde o livro não diz, mostra um ponto de interrogação. Um texto lista os picos que aparecem, o princípio do detector e o porquê do estado da substância escolhida."
+  />
+  <Legenda>
+    Troque de detector com a mesma injeção. O <Termo id="detector-de-ionizacao-em-chama-fid">detector de ionização em chama</Termo> não vê a água; o TCD vê tudo; o <Termo id="detector-de-captura-de-eletrons-ecd">detector de captura de elétrons</Termo> só vê o halogenado. Toque numa substância para ler o porquê.
+  </Legenda>
+  <EntendaMelhor titulo="FID, TCD e ECD: o que cada um mede">
+    **FID.** O efluente se mistura com hidrogênio e ar e queima; a maior parte dos orgânicos produz íons e elétrons na chama, e a corrente (cerca de 10⁻¹² A) vai a um amplificador de alta impedância. O número de íons é grosseiramente proporcional ao número de átomos de carbono reduzidos que entram por unidade de tempo: o detector é sensível à massa, não à concentração. Carbonila, álcool, halogênio e amina produzem poucos ou nenhum íon, e o FID não responde a gases não combustíveis como H₂O, CO₂, SO₂ e NOₓ, o que o torna útil para poluentes em águas naturais. Faixa linear de cerca de 10⁷ e baixo ruído; destrói a amostra *(Inst5, p. 624–625, Fig. 27-6)*. O livro não nomeia N₂ nem CS₂, e o mecanismo dos íons é pouco compreendido (*[PENDENTE_FONTE]* para qualquer explicação mais detalhada).
+
+    **TCD.** Um elemento aquecido (fio de platina, ouro ou tungstênio, ou termistor) esfria conforme a condutividade térmica do gás; o hélio e o hidrogênio conduzem de 6 a 10 vezes melhor que os orgânicos, e qualquer analito diminui a condutividade e esquenta o elemento. Dois pares de elementos, de amostra e de referência, numa ponte de Wheatstone, cancelam o efeito do gás de arraste. Simples, de resposta geral a orgânicos e inorgânicos, com faixa linear de cerca de 10⁵ e não destrutivo; sensibilidade relativamente baixa, o que costuma impedir o uso com capilares *(p. 625–626, Fig. 27-7)*.
+
+    **ECD.** Um emissor de níquel-63 ioniza o gás de arraste (em geral nitrogênio) e produz uma corrente constante entre dois eletrodos; moléculas com grupos eletronegativos (halogênios, peróxidos, quinonas, nitro) capturam elétrons e a corrente cai. Não responde a aminas, álcoois e hidrocarbonetos; aplicação importante é a de inseticidas clorados; não altera a amostra de modo significativo; linear em cerca de duas ordens, a menos que o potencial seja pulsado *(p. 626)*.
+
+    **Limites de detecção** *(Fund8, Tab. 31.1, p. 964)*: FID, 0,2 pg/s; TCD, 500 pg/mL; ECD, 5 fg/s. As unidades diferem (massa por tempo contra massa por volume): não se comparam diretamente. O OCR do Inst5 deixa a sensibilidade do FID ilegível; usamos o Fund8. Outros detectores citados: termoiônico (fósforo e nitrogênio), fotométrico de chama (enxofre e fósforo), quimiluminescência de enxofre, emissão atômica, fotoionização e espectrômetro de massa *(Inst5, p. 626–628)*.
+
+    **No painel.** O estado "não citado" (?) é honesto: o livro não diz como o ar e a água respondem no ECD, nem nomeia N₂ e O₂ para o FID. O clorofórmio no FID é "fraco" por leitura nossa da frase sobre halogênios (p. 624). A ordem dos picos é esquemática e não prevê tempos. A escolha da fase estacionária para essa mistura está na cena da coluna.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="identificacao-indice-de-kovats-e-cg-ms" titulo="O tempo de retenção sozinho engana: o índice de Kovats põe o soluto numa régua de alcanos">
+  <IndiceDeKovatsCG
+    client:visible
+    descricao="Painel com um passo que percorre três exemplos: o 1-hexeno do Problema 27-20, benzeno e tolueno em esqualano a 60 graus, e o acenafteno em três fases a 140 graus. No primeiro, um gráfico do logaritmo do tempo de retenção ajustado contra o índice, com dois círculos para o n-pentano, índice 500, e o n-hexano, 600, ligados por uma reta; um quadrado marca o 1-hexeno, e tracejados levam do seu tempo à reta e dela ao eixo, onde se lê cerca de 558. No segundo e no terceiro, uma régua horizontal com marcas de n-alcanos a cada 100 unidades, de 500 a 900 ou de 1 400 a 2 200, e quadrados vazados para os solutos: benzeno 644 e tolueno 749; ou acenafteno 1 460, 1 500 e 2 084, um por fase, em três linhas. Um texto explica o que se vê."
+  />
+  <Legenda>
+    Percorra os três exemplos. O n-alcano vale 100 vezes o número de carbonos em qualquer coluna; o <Termo id="indice-de-retencao-de-kovats">índice de Kovats</Termo> dos outros solutos muda com a fase. Para identificar de verdade, a CG se acopla ao espectrômetro de massa.
+  </Legenda>
+  <EntendaMelhor titulo="Índice de retenção, CG-EM e CG-FTIR">
+    **Por que não basta o tempo.** O cromatograma serve de teste de pureza, e o tempo de retenção, em tese, identifica componentes, mas na prática depende de tantas variáveis que a CG é, sobretudo, um bom meio de confirmar a presença de um suspeito com amostra autêntica: nenhum pico novo aparece e o pico existente cresce *(Inst5, p. 633)*.
+
+    **Índice de Kovats.** Proposto em 1958, ele situa o soluto entre dois n-alcanos que o cercam. Por definição o índice de um n-alcano é 100 vezes o número de carbonos, em qualquer fase estacionária e temperatura; heptano é sempre 700. O gráfico do logaritmo do tempo de retenção ajustado (tR − tM) contra o número de carbonos é linear numa série homóloga, excluído o primeiro membro; o índice de qualquer soluto sai por interpolação *(Inst5, p. 634, Fig. 27-12)*. No livro: benzeno 644 e tolueno 749 em esqualano a 60 °C. Já o índice dos demais solutos varia, às vezes em centenas de unidades, com a coluna: acenafteno a 140 °C dá 1 460 em polidimetilsiloxano, 1 500 em 5 % de fenila e 2 084 em polietilenoglicol *(p. 634)*.
+
+    **A conta.** I = 100·[n + (log t'<sub>x</sub> − log t'<sub>n</sub>)/(log t'<sub>n+1</sub> − log t'<sub>n</sub>)]. Com os dados do Problema 27-20 *(p. 639: ar 0,571 min; n-pentano 2,16; n-hexano 4,23; 1-hexeno 3,15)*, o 1-hexeno sai em I ≈ 558, cálculo nosso: o acervo não traz a resposta. Interpolar com os tempos, e não com os logaritmos, daria outro resultado.
+
+    **CG-EM.** Em capilares a vazão é baixa o bastante para ligar a saída direto à câmara de ionização do espectrômetro de massa; com colunas empacotadas ou de megadiâmetro, um separador a jato retira a maior parte do gás de arraste *(Inst5, p. 635, Fig. 27-13 e 27-14)*. A saída é um cromatograma de massa (corrente iônica total contra o tempo) e o espectro de massa de cada pico, que se compara com bibliotecas *(p. 636, Fig. 27-16, p. 637)*. Usos citados: odor e sabor de alimentos, poluentes da água, diagnóstico por ar expirado, metabólitos de medicamentos *(p. 636)*.
+
+    **CG-FTIR.** Um condutor de luz aquecido, de tubo de vidro revestido de ouro, liga a coluna ao espectrômetro de infravermelho; os espectros de gás têm estrutura rotacional fina e não têm bandas de ligações de hidrogênio, o que dificulta a comparação com bibliotecas de sólidos e líquidos *(p. 636–637)*.
+
+    **No painel.** Os três exemplos usam condições diferentes e não se comparam entre si; o livro não imprime os tempos dos alcanos do segundo e do terceiro exemplos, só os índices.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Instrumental:** o módulo anterior (preparo de amostras e teoria cromatográfica) dá o k, o N e a resolução usados aqui; o seguinte, de cromatografia líquida, troca a temperatura pelo solvente como botão de gradiente.
+- **Ponte com a Físico-química:** a queda de k com a temperatura é a de um equilíbrio de partição; o ponto de ebulição ordena a eluição quando a polaridade da fase combina com a da amostra.
+- **Ponte com a Orgânica:** polaridade de grupos funcionais (halogênio, álcool, fenila) e "igual dissolve igual" decidem fase e detector.
+- **Equipamento:** o desenho 3D do cromatógrafo a gás (injetor, forno, coluna e detector) é outro item e ainda não existe na seção de Equipamentos.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="cromatografia-gasosa-01" numero={1} />
+<Questao id="cromatografia-gasosa-02" numero={2} />
+<Questao id="cromatografia-gasosa-03" numero={3} />
+<Questao id="cromatografia-gasosa-04" numero={4} />
+<Questao id="cromatografia-gasosa-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 26 (p. 598–619) e Cap. 27 (p. 620–640).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 31 (p. 959–984).

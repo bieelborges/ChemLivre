@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Por que uma coluna capilar exige um divisor de amostra quando a amostra é concentrada, e o que acontece se o volume injetado passa do que a coluna aguenta?",
+  "alternativas": [
+    {
+      "texto": "O capilar comporta volumes muito pequenos, da ordem de 10⁻³ µL; o divisor deixa entrar só uma fração e rejeita o resto. Sem ele, a banda alarga e a resolução cai.",
+      "correta": true,
+      "porque": "Colunas capilares pedem amostras muito menores que as analíticas comuns, e um divisor libera só uma pequena fração no topo da coluna; injeção lenta ou de amostra grande causa alargamento de banda e baixa resolução (Inst5, p. 622; Fund8, p. 961)."
+    },
+    {
+      "texto": "O capilar é frágil e se quebra com volumes grandes de líquido.",
+      "correta": false,
+      "porque": "O problema é cromatográfico, não mecânico: a banda inicial fica larga demais."
+    },
+    {
+      "texto": "Sem divisor, a amostra concentrada não vaporiza no injetor.",
+      "correta": false,
+      "porque": "O injetor vaporiza a amostra de forma instantânea; o que sobra é volume demais para a coluna."
+    },
+    {
+      "texto": "O divisor aumenta o número de pratos, porque descarta os componentes mais pesados.",
+      "correta": false,
+      "porque": "O divisor rejeita uma fração da amostra inteira, sem selecionar componentes, e não muda N."
+    }
+  ],
+  "dicas": [
+    "Compare o volume que o capilar comporta com o que uma seringa injeta.",
+    "Uma banda que entra larga sai larga.",
+    "Veja a cena 3 e mude a razão de divisão."
+  ],
+  "resolucao": "Capilares aceitam amostras bem menores que as colunas empacotadas, da ordem de 10⁻³ µL (o expoente do OCR da cópia é duvidoso), e por isso se usa um divisor que libera só uma pequena fração e rejeita o restante (Inst5, p. 622; Fund8, p. 961: 1:100 a 1:500). Se o volume ultrapassa o que a coluna aguenta, a banda inicial fica larga e a resolução cai. A versão com modo splitless para traços: [PENDENTE_FONTE].",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 27, Seção 27B-2, p. 622; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 31A.2, p. 961",
+    "dados": "as alternativas erradas são nossas; splitless e on-column não constam do acervo: [PENDENTE_FONTE]."
+  },
+  "modulo": "cromatografia-gasosa",
+  "revisao": "ia"
+}

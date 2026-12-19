@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Você quer que 1/50 da amostra injetada entre no capilar (razão de divisão 1:50), com 1,0 mL/min de gás na coluna. Qual deve ser a vazão da ventilação do divisor?",
+  "min": 0,
+  "max": 200,
+  "passo": 1,
+  "unidade": "mL/min",
+  "resposta": 49,
+  "tolerancia": 0.5,
+  "dicas": [
+    "A fração que entra é Fcol dividida pela soma Fcol + Fsplit.",
+    "Se Fcol = 1,0 e a fração é 1/50, a soma precisa ser 50 mL/min.",
+    "Veja a cena 3 e procure o passo 1:50."
+  ],
+  "resolucao": "Fração = Fcol/(Fcol + Fsplit) = 1/50. Com Fcol = 1,0 mL/min, Fcol + Fsplit = 50 mL/min, logo Fsplit = 49 mL/min. Com 50 mL/min a razão seria 1:51. Leitura da razão como a fração da amostra que entra (Fund8, p. 961: 1:100 a 1:500). Alguns fabricantes definem a razão como Fsplit:Fcol, o que daria 50 mL/min: [PENDENTE_FONTE].",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Seção 31A.2, p. 961; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 27, p. 622",
+    "dados": "a vazão de 1,0 mL/min e a razão 1:50 são nossas (a vazão cai na faixa de 1 a 25 mL/min de capilares, Inst5, p. 622); a conta supõe que a divisão siga a razão dos fluxos, modelo simples nosso."
+  },
+  "modulo": "cromatografia-gasosa",
+  "revisao": "ia"
+}

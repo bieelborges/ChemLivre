@@ -1,0 +1,159 @@
+{
+  "_leia": "Dados do M20 da trilha Instrumental (posição 11): cromatografia gasosa. Fontes (páginas IMPRESSAS): Skoog-Inst5 = Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; duas páginas impressas por folha de PDF, conferidas nos cabeçalhos), Cap. 27, p. 620–640; Skoog-Fund8 = Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR), Cap. 31, p. 959–984. Tudo que a fonte não traz está marcado [PENDENTE_FONTE] ou 'exemplo nosso'. Palavras próprias; nada copiado.",
+  "revisao": "ia",
+
+  "forno": {
+    "fonte": "Programação de temperatura e problema geral da eluição: Inst5, Seção 27B-3, p. 623–624 e Fig. 27-5, p. 624 (cromatogramas de Harris e Habgood, 1966, citados pelo livro: isoterma a 45 °C, isoterma a 145 °C e programação de 30 a 180 °C); Fund8, Seção 31A.3, p. 962–963 e Fig. 31.7, p. 963. Regra do livro: temperatura igual ou pouco acima do ponto de ebulição médio dá eluição de 2 a 30 min (Inst5, p. 623). O livro usa a figura só como forma qualitativa; os TEMPOS, os k e o número de pratos abaixo são exemplo nosso.",
+    "isotermico_baixo_c": 45,
+    "isotermico_alto_c": 145,
+    "rampa": { "t_final_c": 180, "passos_t_inicial_c": [30, 40, 50], "passos_taxa_c_min": [5, 10, 20], "padrao_t_inicial_c": 30, "padrao_taxa_c_min": 10 },
+    "homologos": { "n_min": 6, "n_max": 15 },
+    "tM_min": 1.0,
+    "n_pratos": 10000,
+    "n_pratos_fonte": "N = 10 000 corresponde ao limite inferior de uma coluna WCOT de 10 m a 1 000 pratos/m, (10–400) × 10³ pratos totais (Inst5, Tab. 27-1, p. 630; Fund8, Tab. 31.4, p. 972). Exemplo nosso.",
+    "modelo": {
+      "k6_ref": 0.03,
+      "razao_por_ch2": 1.6,
+      "b6_K": 3000,
+      "db_K": 600,
+      "t_ref_c": 145,
+      "passo_integracao_min": 0.1,
+      "fonte": "EXEMPLO NOSSO, para reproduzir só a FORMA da Fig. 27-5 (Inst5, p. 624). Forma: ln k = ln k6(145 °C) + (n − 6)·ln r + (b6 + (n − 6)·db)·(1/T − 1/T_ref), com T em kelvin: cada CH₂ multiplica k por um fator constante em temperatura fixa (log do tempo ajustado linear no número de carbonos, Inst5, p. 634, Fig. 27-12) e k cai com a temperatura (Inst5, p. 623: mais temperatura, eluição mais rápida). Os números 0,03, 1,6, 3 000 K e 600 K por CH₂ NÃO vêm do livro e não representam nenhuma coluna real. Os 10 hidrocarbonetos (C6 a C15) são a faixa do contrato; compostos polares da mistura do rascunho ficam [PENDENTE_FONTE] (sem dados)."
+    },
+    "limite_resolucao": 1.5,
+    "janela_max_min": 45,
+    "janela_fonte": "O eixo do tempo é cortado em 45 min para a figura caber; picos que saem depois são listados em texto (exemplo nosso)."
+  },
+
+  "gases_arraste": {
+    "fonte": "Inst5, Seção 27B-1, p. 622: gases quimicamente inertes (hélio, nitrogênio, hidrogênio); a escolha é muitas vezes ditada pelo detector; peneira molecular remove água e impurezas; pressões de entrada de 10 a 50 psi, vazões de 25 a 150 mL/min em empacotadas e de 1 a 25 mL/min em capilares. Seção 27A-3, p. 621: a difusão longitudinal B/u pesa mais na CG porque a difusão em gás é cerca de 10⁴ vezes a de líquidos, e o mínimo da curva H × vazão é bem mais largo. DIVERGÊNCIA: Fund8, nota 14, p. 945, fala em cerca de 1 000 vezes (usado pelo M19); mantemos o valor do M19 (1 000×) nas contas e citamos os dois.",
+    "gases": [
+      { "id": "he", "nome": "Hélio", "detector_p626": "Com TCD, o hélio e o hidrogênio dão boa sensibilidade (Inst5, p. 626)." },
+      { "id": "n2", "nome": "Nitrogênio", "detector_p626": "No ECD o gás de arraste é geralmente o nitrogênio (Inst5, p. 626); com TCD dá pouca sensibilidade, porque a condutividade térmica é próxima da dos orgânicos (p. 626)." },
+      { "id": "h2", "nome": "Hidrogênio", "detector_p626": "Com TCD, o hélio e o hidrogênio dão boa sensibilidade (Inst5, p. 626). O mesmo gás serve de combustível no FID (p. 624), mas cuidados de segurança com hidrogênio: [PENDENTE_FONTE]." }
+    ],
+    "condutividade_he_h2_vs_organicos": "6 a 10 vezes maior (Inst5, p. 626)",
+    "u_otimo_numerico": "[PENDENTE_FONTE] os valores de u ótimo e de H mínimo por gás (He, N₂, H₂) NÃO constam do acervo; o livro dá só a forma qualitativa (Inst5, Fig. 26-7, p. 606).",
+    "van_deemter_capilar": {
+      "fonte": "Capilar aberto: A = 0, B = 2D_M (γ = 1), C_M ∝ d²/D_M (Inst5, Tab. 26-3, p. 607; Fund8, Eq. 30.27, p. 944–945). D_M de referência do gás, ω e C_S: os do M19 (exemplo nosso, 'src/data/instrumental-teoria-cromatografica.json'). Os fatores relativos de D_M abaixo NÃO são de He, N₂ ou H₂: são só 'um gás que difunde menos, igual ou mais' (exemplo nosso). Diâmetros internos: 150, 320 e 530 µm aparecem em Inst5, p. 629 (150 e 200 µm de alta resolução; 320 e 260 µm os mais usados; 530 µm megadiâmetro).",
+      "passos_fator_d": [0.5, 1, 2],
+      "passos_d_mm": [0.15, 0.32, 0.53],
+      "padrao_fator_d": 1,
+      "padrao_d_mm": 0.32,
+      "n_pontos": 40
+    }
+  },
+
+  "injetor": {
+    "fonte": "Inst5, Seção 27B-2, p. 622–623 (Fig. 27-3, p. 622): a amostra entra como bolo de vapor num vaporizador instantâneo, com a porta de injeção cerca de 50 °C acima do ponto de ebulição do componente menos volátil; capilares aceitam volumes muito menores (da ordem de 10⁻³ µL; o OCR da cópia está duvidoso nesse expoente) e por isso usam divisor de amostra, que deixa entrar só uma pequena fração e rejeita o resto. Fund8, Seção 31A.2, p. 961: colunas capilares exigem amostras pelo menos 100 vezes menores que as empacotadas (de menos de 1 µL a 20 µL) e o divisor introduz uma fração conhecida de 1:100 a 1:500. A razão de divisão é lida aqui como a fração da amostra que entra na coluna (1:100 = 1/100), a leitura do Fund8. Válvula rotatória: reprodutibilidade de 0,5 a 2 % (Inst5, p. 622 e Fig. 27-4; Fund8, p. 961: melhor que 0,5 %).",
+    "f_coluna_ml_min": 1.0,
+    "f_coluna_fonte": "1,0 mL/min cai na faixa de 1 a 25 mL/min de capilares (Inst5, p. 622); o valor é exemplo nosso e o da questão 4.",
+    "passos_f_split_ml_min": [0, 4, 9, 19, 49, 99, 199, 499],
+    "padrao_indice": 4,
+    "v_injetado_ul": 1.0,
+    "v_injetado_fonte": "1 µL injetado: exemplo nosso (a faixa de empacotadas é de menos de 1 a 20 µL, Fund8, p. 961).",
+    "faixa_livro": { "de": 100, "ate": 500, "fonte": "Fund8, p. 961 (1:100 a 1:500)" },
+    "alvo_capilar_ul": 0.001,
+    "alvo_capilar_fonte": "Inst5, p. 622: ~10⁻³ µL (expoente do OCR duvidoso).",
+    "modos_sem_fonte": "Injeção sem divisão (splitless) com focalização a frio e injeção direta na coluna (on-column): [PENDENTE_FONTE]. O Inst5 só mostra o divisor (Fig. 27-3); o Fund8, p. 961, cita 'inyección sin división' junto de colunas empacotadas, sem explicar o mecanismo. Derivatização pré-coluna como tema: [PENDENTE_FONTE] (o Inst5, p. 633, diz só que a CG serve a espécies voláteis ou que reagem e formam produtos voláteis)."
+  },
+
+  "colunas": {
+    "fonte": "Inst5, Tab. 27-1, p. 630, e texto p. 628–630 (capilares de sílica fundida com recobrimento protetor de poliimida, p. 629); colunas de camada porosa (PLOT) para gases, Seção 27E, p. 637–638 (Fig. 27-18, p. 638); Fund8, Tab. 31.4, p. 972. DIVERGÊNCIAS: o diâmetro interno da FSOT é 0,1–0,53 mm no Inst5 (OCR) e 0,1–0,3 mm no Fund8 (a cópia do Inst5 também fala em capilares de 530 µm, p. 629); usamos o do Inst5. O 'pratos totais' das colunas SCOT e empacotada tem OCR duvidoso no Inst5 e não é usado.",
+    "tipos": [
+      { "id": "fsot", "nome": "FSOT (sílica fundida)", "comprimento_m": [10, 100], "di_mm": [0.1, 0.53], "pratos_por_m": [2000, 4000], "amostra_ng": [10, 75], "flexivel": true, "pressao": "baixa", "velocidade": "rápida" },
+      { "id": "wcot", "nome": "WCOT (parede revestida)", "comprimento_m": [10, 100], "di_mm": [0.25, 0.75], "pratos_por_m": [1000, 4000], "amostra_ng": [10, 1000], "flexivel": false, "pressao": "baixa", "velocidade": "rápida" },
+      { "id": "scot", "nome": "SCOT (suporte revestido)", "comprimento_m": [10, 100], "di_mm": [0.5, 0.5], "pratos_por_m": [600, 1200], "amostra_ng": [10, 1000], "flexivel": false, "pressao": "baixa", "velocidade": "rápida" },
+      { "id": "empacotada", "nome": "Empacotada", "comprimento_m": [1, 6], "di_mm": [2, 4], "pratos_por_m": [500, 1000], "amostra_ng": [10, 1000000], "flexivel": false, "pressao": "alta", "velocidade": "lenta" }
+    ],
+    "filme": {
+      "fonte": "Inst5, p. 633: filmes comerciais de 0,1 a 5 µm (e até 8 µm); filme espesso retém mais e serve a analitos muito voláteis; filme fino serve a espécies pouco voláteis em tempo razoável; 0,26 µm recomendado para colunas de 0,26 ou 0,32 mm; 1 a 1,5 µm em megadiâmetro. Que a retenção seja proporcional à espessura vem de k = K·V_S/V_M (Inst5, Eq. 26-5, p. 602) com V_S proporcional à espessura: dedução nossa.",
+      "passos_um": [0.1, 0.26, 1, 5],
+      "padrao_um": 0.26,
+      "k_ref": 2.0,
+      "k_ref_fonte": "k = 2,0 para o filme de 0,26 µm: exemplo nosso."
+    },
+    "fases": {
+      "fonte": "Inst5, Tab. 27-2, p. 632 (seis fases mais usadas, listadas em ordem CRESCENTE de polaridade, p. 631) e Fig. 27-11, p. 632; Fund8, Tab. 31.5, p. 974. Princípio 'igual dissolve igual'; com polaridades combinadas a ordem de eluição segue o ponto de ebulição (Inst5, p. 630–631). A Tab. 27-2 diz 10 % de fenila para a fase 2; o texto da p. 631 e a Fig. 27-11 usam 5 %.",
+      "lista": [
+        { "id": "pdms", "nome": "Polidimetilsiloxano", "polaridade": "apolar", "t_max_c": 350, "aplicacoes": "Fase apolar de uso geral: hidrocarbonetos, aromáticos polinucleares, fármacos, esteroides, PCBs." },
+        { "id": "fenil10", "nome": "Poli(fenilmetildimetil)siloxano, 10 % de fenila", "polaridade": "pouco polar", "t_max_c": 350, "aplicacoes": "Ésteres metílicos de ácidos graxos, alcaloides, fármacos, compostos halogenados." },
+        { "id": "fenil50", "nome": "Poli(fenilmetil)siloxano, 50 % de fenila", "polaridade": "polaridade média", "t_max_c": 250, "aplicacoes": "Fármacos, esteroides, pesticidas, glicóis." },
+        { "id": "trifluor", "nome": "Poli(trifluorpropildimetil)siloxano", "polaridade": "polar", "t_max_c": 200, "aplicacoes": "Aromáticos clorados, nitroaromáticos, benzenos alquil-substituídos." },
+        { "id": "peg", "nome": "Polietilenoglicol (Carbowax 20M)", "polaridade": "muito polar", "t_max_c": 250, "aplicacoes": "Ácidos livres, álcoois, éteres, óleos essenciais, glicóis." },
+        { "id": "dicianoalil", "nome": "Poli(dicianoalildimetil)siloxano", "polaridade": "muito polar", "t_max_c": 240, "aplicacoes": "Ácidos graxos insaturados, resinas ácidas, ácidos livres, álcoois." }
+      ],
+      "polaridade_nota": "Os rótulos 'apolar', 'pouco polar', 'polaridade média', 'polar' e 'muito polar' são nossos e só seguem a ORDEM da tabela; o livro não dá um número de polaridade por fase."
+    }
+  },
+
+  "detectores": {
+    "fonte": "Inst5, Seção 27B-4, p. 624–626 (Fig. 27-6, p. 625; Fig. 27-7, p. 626; ECD, Fig. 27-8, p. 626–627); Fund8, Tab. 31.1, p. 964.",
+    "lista": [
+      {
+        "id": "fid", "nome": "FID (ionização em chama)", "destrutivo": true, "faixa_linear": "~10⁷",
+        "resumo": "Queima o efluente em chama de hidrogênio e ar; a corrente iônica é proporcional ao número de átomos de carbono reduzidos que entram por unidade de tempo (sensível à massa, não à concentração). Quase cego a H₂O, CO₂, SO₂ e NOₓ, o que o torna útil para poluentes em águas naturais; destrói a amostra.",
+        "limite_deteccao": "0,2 pg/s (Fund8, Tab. 31.1, p. 964)", "fonte": "Inst5, p. 624–625; Fund8, p. 964"
+      },
+      {
+        "id": "tcd", "nome": "TCD (condutividade térmica)", "destrutivo": false, "faixa_linear": "~10⁵",
+        "resumo": "Um filamento aquecido esfria menos quando o gás de arraste (hélio ou hidrogênio, com condutividade 6 a 10 vezes a dos orgânicos) é diluído por analito. Resposta geral a espécies orgânicas e inorgânicas, simples, não destrutivo; sensibilidade relativamente baixa, o que dificulta o uso em capilares.",
+        "limite_deteccao": "500 pg/mL (Fund8, Tab. 31.1, p. 964)", "fonte": "Inst5, p. 625–626; Fund8, p. 964"
+      },
+      {
+        "id": "ecd", "nome": "ECD (captura de elétrons)", "destrutivo": false, "faixa_linear": "~10²",
+        "resumo": "Um emissor de níquel-63 ioniza o gás de arraste (em geral nitrogênio) e produz uma corrente constante; moléculas que capturam elétrons (halogênios, peróxidos, quinonas, grupos nitro) a reduzem. Insensível a aminas, álcoois e hidrocarbonetos; não altera a amostra de modo significativo; resposta linear só em cerca de duas ordens, a menos que o potencial seja pulsado.",
+        "limite_deteccao": "5 fg/s (Fund8, Tab. 31.1, p. 964)", "fonte": "Inst5, p. 626; Fund8, p. 964"
+      }
+    ],
+    "limites_nota": "Os limites de detecção do Fund8 têm UNIDADES diferentes (massa por tempo para FID e ECD; massa por volume para o TCD): não se comparam diretamente. O OCR do Inst5 dá a sensibilidade do FID como ~10⁻¹³ g/s (texto confuso); usamos a tabela do Fund8.",
+    "analitos": [
+      { "id": "ar", "nome": "Ar (N₂ e O₂)" },
+      { "id": "agua", "nome": "Água" },
+      { "id": "metano", "nome": "Metano" },
+      { "id": "hexano", "nome": "Hexano" },
+      { "id": "cloroformio", "nome": "Clorofórmio" }
+    ],
+    "resposta": {
+      "fid": {
+        "ar": { "estado": "nao-citado", "porque": "N₂ e O₂ não são combustíveis, mas o livro só nomeia H₂O, CO₂, SO₂ e NOₓ (Inst5, p. 624): inferência nossa." },
+        "agua": { "estado": "nao", "porque": "O livro diz que o FID não responde a gases não combustíveis como H₂O (Inst5, p. 624)." },
+        "metano": { "estado": "sim", "porque": "Hidrocarboneto: tem carbono reduzido (Inst5, p. 624; Fund8, Tab. 31.1, p. 964)." },
+        "hexano": { "estado": "sim", "porque": "Seis carbonos reduzidos, resposta maior que a do metano por mol (resposta proporcional ao número de carbonos, Inst5, p. 624)." },
+        "cloroformio": { "estado": "fraco", "porque": "Halogênio produz poucos ou nenhum íon na chama (Inst5, p. 624); resposta fraca, não 'nenhuma': leitura nossa do livro." }
+      },
+      "tcd": {
+        "ar": { "estado": "sim", "porque": "Resposta geral a espécies orgânicas e inorgânicas (Inst5, p. 626)." },
+        "agua": { "estado": "sim", "porque": "Resposta geral (Inst5, p. 626); é o detector universal (Fund8, Tab. 31.1, p. 964)." },
+        "metano": { "estado": "sim", "porque": "Resposta geral (Inst5, p. 626)." },
+        "hexano": { "estado": "sim", "porque": "Resposta geral (Inst5, p. 626)." },
+        "cloroformio": { "estado": "sim", "porque": "Resposta geral (Inst5, p. 626)." }
+      },
+      "ecd": {
+        "ar": { "estado": "nao-citado", "porque": "O livro não diz como N₂ e O₂ respondem no ECD (Inst5, p. 626)." },
+        "agua": { "estado": "nao-citado", "porque": "O livro não cita a água para o ECD (Inst5, p. 626)." },
+        "metano": { "estado": "nao", "porque": "O ECD não é sensível a hidrocarbonetos (Inst5, p. 626)." },
+        "hexano": { "estado": "nao", "porque": "O ECD não é sensível a hidrocarbonetos (Inst5, p. 626)." },
+        "cloroformio": { "estado": "sim", "porque": "Composto halogenado: captura elétrons (Inst5, p. 626; Fund8, Tab. 31.1, p. 964)." }
+      }
+    },
+    "ordem_nota": "A ordem em que os picos aparecem na figura é só esquemática (exemplo nosso): o módulo não prevê tempos de retenção desses cinco compostos."
+  },
+
+  "kovats": {
+    "fonte": "Inst5, Seção 27D-1, p. 633–634 (Fig. 27-12, p. 634): índice proposto por Kovats em 1958; por definição o de um n-alcano é 100 vezes o número de carbonos, em qualquer fase e temperatura; o gráfico do log do tempo de retenção ajustado contra o número de carbonos é linear (excluído o primeiro membro); benzeno 644 e tolueno 749 em esqualano a 60 °C; para o acenafteno a 140 °C, 1 460 (polidimetilsiloxano com ligações cruzadas), 1 500 (5 % fenila) e 2 084 (polietilenoglicol). Problema 27-20, p. 639 (dados abaixo); o livro do acervo não traz a resposta: o valor calculado é NOSSO.",
+    "problema_27_20": { "tM_min": 0.571, "n_pentano_min": 2.16, "n_hexano_min": 4.23, "hexeno_min": 3.15, "n": 5 },
+    "alcanos_regua": [4, 5, 6, 7, 8, 9],
+    "fig_27_12": [
+      { "id": "benzeno", "nome": "Benzeno", "indice": 644, "fase": "esqualano, 60 °C" },
+      { "id": "tolueno", "nome": "Tolueno", "indice": 749, "fase": "esqualano, 60 °C" }
+    ],
+    "acenafteno": [
+      { "fase": "Polidimetilsiloxano", "indice": 1460 },
+      { "fase": "5 % fenil-polidimetilsiloxano", "indice": 1500 },
+      { "fase": "Polietilenoglicol", "indice": 2084 }
+    ],
+    "acenafteno_temperatura_c": 140,
+    "cg_ms": "Colunas capilares têm vazão baixa o bastante para ligar a saída direto à câmara de ionização do espectrômetro de massa; colunas empacotadas ou megadiâmetro pedem um separador a jato para retirar o gás de arraste (Inst5, p. 635, Fig. 27-13 e 27-14). A saída é um cromatograma de massa (corrente iônica total contra tempo de retenção) mais o espectro de massa de cada pico (Inst5, p. 636, Fig. 27-16, p. 637). Também se acopla ao infravermelho com transformada de Fourier, por um condutor de luz aquecido (GC/FTIR, p. 636–637, Fig. 27-17)."
+  }
+}

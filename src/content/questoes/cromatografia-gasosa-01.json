@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma mistura de n-alcanos de C6 a C16 é injetada em duas corridas: uma isotérmica a 150 °C e outra com rampa de 40 a 180 °C. O que a rampa traz de novo?",
+  "alternativas": [
+    {
+      "texto": "O forno começa frio e retém e separa os leves; depois o aquecimento traz os pesados em tempo razoável, com picos de largura parecida.",
+      "correta": true,
+      "porque": "É a ideia da programação de temperatura: a retenção cai quando a temperatura sobe, então cada faixa de ebulição sai quando o forno está na temperatura que lhe serve (Inst5, p. 623–624, Fig. 27-5)."
+    },
+    {
+      "texto": "A rampa aumenta o número de pratos da coluna, por isso todos os picos ficam mais estreitos.",
+      "correta": false,
+      "porque": "A rampa não muda a coluna; muda k durante a corrida. N é propriedade da coluna e das condições de vazão."
+    },
+    {
+      "texto": "A 150 °C os leves se separam melhor, porque a temperatura alta aumenta a retenção deles.",
+      "correta": false,
+      "porque": "É o contrário: temperatura alta reduz k e os leves saem quase juntos no início (Inst5, p. 623, Fig. 27-5b)."
+    },
+    {
+      "texto": "Na rampa os pesados não eluem; só na isoterma a 150 °C eles saem.",
+      "correta": false,
+      "porque": "Na rampa o forno chega a 180 °C, mais quente que a isoterma, e os pesados saem sem problema."
+    }
+  ],
+  "dicas": [
+    "Lembre o que a temperatura faz com o fator de retenção k.",
+    "Compare o começo do cromatograma: o forno frio ou o quente retém mais os leves?",
+    "Veja a cena 1 e alterne os três programas."
+  ],
+  "resolucao": "A retenção cai com a temperatura. Isotérmica a 150 °C: os leves, pouco retidos, saem amontoados no início. Rampa de 40 a 180 °C: o forno frio retém e separa os leves e o aquecimento posterior elui os pesados em tempo razoável, com picos de largura parecida (Inst5, p. 623–624, Fig. 27-5; Fund8, p. 962–963).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 27, Seção 27B-3, p. 623–624 e Fig. 27-5, p. 624; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), p. 962–963",
+    "dados": "os números do enunciado (C6 a C16, 150 °C, 40 a 180 °C) são nossos; o livro mostra a forma em 45 °C, 145 °C e 30 a 180 °C. As alternativas erradas são nossas."
+  },
+  "modulo": "cromatografia-gasosa",
+  "revisao": "ia"
+}

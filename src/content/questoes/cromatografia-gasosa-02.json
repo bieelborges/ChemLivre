@@ -1,0 +1,50 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Escolha o detector mais adequado para cada desafio analítico.",
+  "itens": [
+    {
+      "id": "pest",
+      "texto": "Resíduos de pesticidas organoclorados em concentração muito baixa"
+    },
+    {
+      "id": "gases",
+      "texto": "Gases N₂, O₂, CO₂ e H₂O numa mesma amostra"
+    },
+    {
+      "id": "hc",
+      "texto": "Hidrocarbonetos de C6 a C15 numa ampla faixa de concentração"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "fid",
+      "texto": "FID (ionização em chama)"
+    },
+    {
+      "id": "tcd",
+      "texto": "TCD (condutividade térmica)"
+    },
+    {
+      "id": "ecd",
+      "texto": "ECD (captura de elétrons)"
+    }
+  ],
+  "resposta": {
+    "pest": "ecd",
+    "gases": "tcd",
+    "hc": "fid"
+  },
+  "dicas": [
+    "Um detector é seletivo para halogenados; outro é universal; outro responde ao carbono reduzido.",
+    "Quais destes gases o FID não vê?",
+    "Qual detector tem a faixa linear de cerca de 7 ordens?"
+  ],
+  "resolucao": "O ECD é seletivo a halogenados e muito sensível, e o livro cita os inseticidas clorados como aplicação importante (Inst5, p. 626). O TCD tem resposta geral a espécies orgânicas e inorgânicas, inclusive H₂O e CO₂, que o FID não vê (p. 624 e 626). O FID responde aos carbonos reduzidos dos hidrocarbonetos, com faixa linear de cerca de 10⁷ (p. 624–625).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 27, p. 624–626 (FID, TCD e ECD); Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Tab. 31.1, p. 964",
+    "dados": "os três desafios são nossos. O contrato falava em hidrocarbonetos e álcoois; ficou só hidrocarbonetos porque o livro diz que o grupo álcool produz poucos íons na chama (p. 624)."
+  },
+  "modulo": "cromatografia-gasosa",
+  "revisao": "ia"
+}
