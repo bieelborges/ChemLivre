@@ -1,0 +1,118 @@
+[
+  {
+    "id": "bancada-bq1-q01",
+    "tipo": "multipla",
+    "modulo": "enzimas-michaelis-menten",
+    "enunciado": "Em um ensaio espectrofotométrico contínuo da fosfatase alcalina a 405 nm (cubeta de caminho óptico b = 1,00 cm), a fase linear inicial da curva de absorbância pelo tempo apresentou coeficiente angular ΔA₄₀₅/Δt = 0,185 min⁻¹. Considerando para essa condição alcalina uma absortividade molar aparente declarada de ε₄₀₅ = 18.500 L mol⁻¹ cm⁻¹ para o p-nitrofenolato, qual é a velocidade inicial v₀ da reação enzimática?",
+    "alternativas": [
+      {
+        "texto": "10,0 μmol L⁻¹ min⁻¹",
+        "correta": true,
+        "porque": "Correta: pela Lei de Beer, dA/dt = ε · b · (d[P]/dt). Portanto, v₀ = 0,185 min⁻¹ / (18.500 L mol⁻¹ cm⁻¹ × 1,00 cm) = 1,00 × 10⁻⁵ mol L⁻¹ min⁻¹ = 10,0 μmol L⁻¹ min⁻¹."
+      },
+      {
+        "texto": "0,100 μmol L⁻¹ min⁻¹",
+        "correta": false,
+        "porque": "Incorreta: corresponde a erro de fator 10² na conversão de mol L⁻¹ (1,00 × 10⁻⁵) para μmol L⁻¹ (1 mol = 10⁶ μmol, logo 10⁻⁵ × 10⁶ = 10,0 μmol L⁻¹)."
+      },
+      {
+        "texto": "100 μmol L⁻¹ min⁻¹",
+        "correta": false,
+        "porque": "Incorreta: esse valor resulta de usar erroneamente caminho óptico b = 0,10 cm (1 mm) em vez do padrão da cubeta de 10,0 mm (1,00 cm)."
+      },
+      {
+        "texto": "3,42 × 10³ μmol L⁻¹ min⁻¹",
+        "correta": false,
+        "porque": "Incorreta: provém de multiplicar ΔA/Δt por ε₄₀₅ (0,185 × 18.500 = 3.422,5) em vez de dividir pela absortividade molar conforme exige a Lei de Beer."
+      }
+    ],
+    "dicas": [
+      "Escreva a Lei de Beer diferenciada no tempo: dA/dt = ε · b · v₀.",
+      "Isole v₀ em mol L⁻¹ min⁻¹ antes de converter para μmol L⁻¹ min⁻¹ (multiplique por 10⁶).",
+      "Confira as unidades de caminho óptico: 10,0 mm = 1,00 cm."
+    ],
+    "resolucao": "Aplicando v₀ = (dA₄₀₅/dt) / (ε₄₀₅ · b) = 0,185 / (18.500 × 1,00) = 1,00 × 10⁻⁵ mol L⁻¹ min⁻¹ = 10,0 μmol L⁻¹ min⁻¹ (Skoog-Fund8 Cap. 26/29; Lehninger-7 Cap. 6).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog-Fund8 Cap. 29 (p. 898–901); Lehninger-7 Cap. 6 (p. 201–204)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-bq1-q02",
+    "tipo": "multipla",
+    "modulo": "enzimas-michaelis-menten",
+    "enunciado": "Na bancada de cinética da fosfatase alcalina com pNPP, a série sem inibidor forneceu K_m = 0,10 mmol L⁻¹ e V_max = 50,0 μmol L⁻¹ min⁻¹. Ao repetir exatamente o mesmo experimento na presença de 0,80 mmol L⁻¹ de fosfato inorgânico (HPO₄²⁻), observou-se no gráfico de Lineweaver–Burk que o intercepto no eixo 1/v₀ permaneceu idêntico (V_max,ap = 50,0 μmol L⁻¹ min⁻¹), mas K_m,ap subiu para 0,30 mmol L⁻¹. Qual é o mecanismo de inibição e a constante de inibição K_I do fosfato?",
+    "alternativas": [
+      {
+        "texto": "Inibição competitiva com K_I = 0,40 mmol L⁻¹.",
+        "correta": true,
+        "porque": "Correta: V_max invariante e aumento de K_m aparente caracterizam inibição competitiva. Como K_m,ap = α·K_m = 0,30 / 0,10 = 3,0 · K_m, tem-se α = 1 + [I]/K_I = 3,0 ⇒ [I]/K_I = 2,0 ⇒ K_I = 0,80 / 2,0 = 0,40 mmol L⁻¹."
+      },
+      {
+        "texto": "Inibição competitiva com K_I = 0,27 mmol L⁻¹.",
+        "correta": false,
+        "porque": "Incorreta: 0,27 mmol L⁻¹ (0,80 / 3,0) esquece de subtrair 1 na relação α = 1 + [I]/K_I, confundindo α com a razão [I]/K_I."
+      },
+      {
+        "texto": "Inibição competitiva com K_I = 1,60 mmol L⁻¹.",
+        "correta": false,
+        "porque": "Incorreta: resulta de multiplicar [I] por (α − 1) (0,80 × 2,0) em vez de dividir [I] por (α − 1)."
+      },
+      {
+        "texto": "Inibição não competitiva pura com K_I = 0,40 mmol L⁻¹.",
+        "correta": false,
+        "porque": "Incorreta: na inibição não competitiva pura (α = α'), K_m permanece inalterado e V_max diminui pelo fator α; aqui ocorreu exatamente o oposto."
+      }
+    ],
+    "dicas": [
+      "Identifique qual tipo de inibição reversível preserva 1/V_max no gráfico duplo-recíproco.",
+      "Calcule α = K_m,ap / K_m.",
+      "Use α = 1 + [I]/K_I para isolar K_I."
+    ],
+    "resolucao": "Pelo intercepto comum em 1/V_max, a inibição é competitiva (Lehninger-7 Eq. 6-28, p. 210). De α = K_m,ap / K_m = 0,30 / 0,10 = 3,0 = 1 + (0,80 mmol L⁻¹)/K_I, obtém-se K_I = 0,40 mmol L⁻¹.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Lehninger-7 Cap. 6, Eq. 6-28 e Recuadro 6-2 (p. 210–211); Skoog-Fund8 Tab. 29.1 (p. 901)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-bq1-q03",
+    "tipo": "multipla",
+    "modulo": "agua-tampoes-aminoacidos",
+    "enunciado": "Durante o preparo da bancada de fosfatase alcalina com pNPP monitorado continuamente a 405 nm, um estudante trocou acidentalmente o frasco de tampão alcalino por um tampão acetato/fosfato a pH 6,0. Ao iniciar o ensaio contínuo, o sinal de absorbância a 405 nm quase não variou ao longo do tempo. Qual explicação conjunta está correta?",
+    "alternativas": [
+      {
+        "texto": "Em pH 6,0 a fosfatase alcalina está longe de seu pH ótimo (atividade catalítica severamente reduzida) e, adicionalmente, o produto eventualmente formado permanece majoritariamente protonado como p-nitrofenol (incolor), sem a banda intensa do ânion p-nitrofenolato em 405 nm.",
+        "correta": true,
+        "porque": "Correta: conforme a Fig. 2-22 de Lehninger-7 (p. 67), a atividade da fosfatase alcalina despenca fortemente abaixo da faixa alcalina; além disso, a leitura contínua em 405 nm depende da forma aniônica desprotonada (p-nitrofenolato) do produto fenólico."
+      },
+      {
+        "texto": "Em pH 6,0 a enzima atinge velocidade máxima, mas o p-nitrofenolato desloca sua banda de 405 nm para 650 nm fora do filtro azul.",
+        "correta": false,
+        "porque": "Incorreta: a protonação do grupo fenóxi no p-nitrofenol desloca a absorção para comprimentos de onda menores (UV próximo, incolor ao olho humano), não para 650 nm, e a enzima encontra-se fora de seu pH ótimo."
+      },
+      {
+        "texto": "O tampão em pH 6,0 oxida irreversivelmente o substrato pNPP a gás oxigênio antes da adição enzimática.",
+        "correta": false,
+        "porque": "Incorreta: o pNPP é um monoéster fosfórico estável que sofre hidrólise lenta, e não oxidação a O₂ por tampões aquosos brandos em pH 6,0."
+      },
+      {
+        "texto": "A água pura tem pH ótimo maior que o tampão alcalino para a fosfatase alcalina, por isso qualquer tampão reduz a reação a zero.",
+        "correta": false,
+        "porque": "Incorreta: sem tamponamento adequado o pH oscila com a liberação de prótons/espécies fosfato e a enzima não se mantém na janela alcalina ótima."
+      }
+    ],
+    "dicas": [
+      "Consulte o perfil de atividade × pH da fosfatase alcalina na Fig. 2-22 do Lehninger-7.",
+      "Lembre que o p-nitrofenol só desenvolve cor amarela intensa a 405 nm quando desprotonado a p-nitrofenolato em meio alcalino."
+    ],
+    "resolucao": "A falha resulta da combinação de dois efeitos do pH ácido/neutro: perda acentuada da atividade catalítica da fosfatase alcalina fora de seu pH ótimo (Lehninger-7 Fig. 2-22, p. 67) e ausência de desprotonação do produto p-nitrofenol à forma cromófora p-nitrofenolato (405 nm).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Lehninger-7 Cap. 2 Fig. 2-22 (p. 67) e Cap. 6 Fig. 6-15 (p. 208)"
+    },
+    "revisao": "ia"
+  }
+]

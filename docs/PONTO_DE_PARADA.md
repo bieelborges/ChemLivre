@@ -10,7 +10,7 @@
 - **Docs reorganizados em 19/12/2026** (`regras/`, `moldes/`, `planos/`, `arquivo/`); sem commit.
 
 ## Fila autônoma
-- A1 (`cbd4189`), A2–A5 feitas. Próxima: A6 em `docs/planos/FILA_DE_TAREFAS.md`.
+- A1–A7 feitas. Próxima: B1 em `docs/planos/FILA_DE_TAREFAS.md`.
 
 ## Próxima tarefa
 - **Fila completa e pedidos prontos: `docs/planos/FILA_DE_TAREFAS.md`.** Começar pelo bloco 0 (commit dos docs, ficha de referência por equipamento) e depois 1.1 CG.
@@ -21,7 +21,7 @@
 - **Páginas:** título repetido e bloco "Aproximado" longo nos equipamentos (→ popover); `/laboratorio` com 10 cartões e botões grandes (→ grade por área) e "Prévia" com caixas de número (formulário, remover).
 
 ## Pendências
-- Fila autônoma: A1–A6 feitas (briefings encurtados); próxima: A7 (bioquímica), depois B1.
+- Fila autônoma: A1–A7 feitas (briefings encurtados); próxima: B1 (quimica-geral-01).
 - Briefings longos (≈ 150–250 linhas) a encurtar no formato da A-2: Analítica A-3…A-6, FQ, Orgânica, Bioquímica.
 - Conferência do Gabriel módulo a módulo e dúvidas por módulo (M3, M7, M8, M9).
 - Menu/home com trilhas Analítica e Instrumental; `/creditos` das figuras próprias; `status-projeto.mjs` só lê Inorgânica.
