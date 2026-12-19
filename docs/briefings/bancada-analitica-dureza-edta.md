@@ -6,6 +6,19 @@
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/dureza-edta` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 
+> **Revisão didática (19/12/2026):** seguir `docs/PADRAO_DIDATICO_BANCADAS.md` (padrão da Bancada 1). **Sessão própria, sem subagente** (`CLAUDE.md`). Molde de código: A-2 (`docs/MOLDE_BANCADA.md`). Onde este briefing for mais longo que o necessário, vale o §0 abaixo; as seções 3–5 são dados e fonte, não texto de tela.
+
+## 0. Arco didático e reaproveitamento (decisões fechadas)
+
+- **Gancho (quadro 1):** "A água da torneira deixa crosta na chaleira. Quanto de cálcio e magnésio ela tem?" Dureza em mg/L de CaCO₃.
+- **Previsão antes de agir:** antes de titular, tocar na cor esperada no ponto final (vinho → azul) e prever se a dureza da amostra é "mole", "moderada" ou "dura" (faixas da fonte; `[PENDENTE_FONTE]` se não houver). A revelação vem no resultado.
+- **Reaproveitar da A-2 (não reinventar):** `bureta.ts`, `erlenmeyer.ts`, `balanca.ts`, `chapa.ts`, `frascoReagente.ts`, `recipienteResiduo.ts`, `quadroParede.ts`, fluxo de gotas/torneira (`fluxoBureta`), gesto de arrastar resíduo. Química pronta em `src/lib/analitica-volumetria-complexacao.ts` (`alfa4Edta`, `constanteCondicional`, `curvaTitulacaoEdta`, `durezaMgCaCO3PorLitro`): **ligar, não reescrever**. Não há peça 3D nova obrigatória (pipeta volumétrica e balão de 250 mL vêm de `vidraria.ts`; se faltar a pipeta, criar só ela).
+- **Cor é o instrumento:** a viragem vinho → azul precisa ser **visível e lenta** (fundo branco, 1 gota no fim), calculada pelo modelo condicional (`corDoLiquido`), e a lupa mostra Ca²⁺/Mg²⁺ trocando o EBT pelo EDTA.
+- **Escopo da cena (DECIDIDO 19/12/2026):** 3 zonas (preparo/balança, titulação, resíduos). **As duas titulações são reais na bancada** com a mesma bureta: (1) padronizar o EDTA com CaCO₃ (1 réplica), (2) medir a dureza da amostra. A concentração padronizada do aluno é a usada na 2ª; o modo demonstração faz as duas.
+- **Resultado × realidade:** dureza medida × verdadeira (erro %) e classificação da água; "Na vida real": a Portaria de potabilidade e a dureza de águas brasileiras só entram com fonte (`[PENDENTE_FONTE]`).
+- **Erros prioritários (4):** sem tampão pH 10 · padrão de Ca²⁺ sem Mg-EDTA (viragem precoce) · excesso de NH₃/pH alto · passar do ponto final por titular rápido. Cada um altera a curva/cor e a conta.
+- **Tela:** instrução ≤ 1 linha por etapa (`DICA_3D`), contas em popover (`n(EDTA)=c·V`, `mg/L = n·M·1000/V`), nenhum campo de digitar.
+
 ---
 
 ## 1. Objetivo didático

@@ -12,7 +12,11 @@
 - **Leitura econômica:** nunca leia `DIARIO.md`, `PLANO_MODULOS.md`, `src/data/conceitos.json` nem arquivos de `referencias-texto/` inteiros — use `grep` e leituras fatiadas (`offset`/`limit`).
 - **Testes enxutos:** prefira `npm run testar:curto` (`vitest run --reporter=dot`) ou filtre pelo módulo (`npx vitest run --reporter=dot src/lib/<modulo>`) para não encher o contexto.
 - **Passagem de bastão:** ao iniciar sessão nova, leia `docs/PONTO_DE_PARADA.md` e rode `npm run status`; ao encerrar, atualize `docs/PONTO_DE_PARADA.md` (≤ 30 linhas).
-- **Sessões curtas:** sugira `/clear` ao encerrar ou trocar de módulo.
+- **Sessões curtas:** sugira `/clear` ao encerrar ou trocar de módulo; uma sessão por item (equipamento, bancada, módulo).
+- **Bancadas A-3…A-6 (Analítica):** uma bancada por sessão, em ordem (A-3 dureza EDTA → A-4 ferro-fenantrolina → A-5 CLAE → A-6a fluoreto ISE → A-6b metais ASV); só começa a seguinte após `/clear`. Molde de código: A-2; molde didático: `docs/PADRAO_DIDATICO_BANCADAS.md` (Bancada 1); briefing em `docs/briefings/bancada-analitica-*.md` (seção 0 = decisões fechadas).
+- **Sem subagente por padrão** (só para pesquisa ampla): o item é feito na própria sessão. Verificação (testes + build) **uma vez, no fim do item**.
+- **Fábrica primeiro:** o 1º equipamento/bancada com capricho; os seguintes copiam o padrão e trocam só peças e dados.
+- **Escopo fechado antes de construir** (peças e dados decididos); briefings curtos: decisões, dados com fonte e critério de pronto.
 
 ## 3. Rigor químico, acervo e Git (inegociável)
 - **`referencias/` e `referencias-texto/` nunca vão ao Git.** Conferir `git status` antes de qualquer commit.
@@ -32,4 +36,4 @@
 - `npm run testar:curto` · `ASTRO_TELEMETRY_DISABLED=1 npm run build` · `node ferramentas/auditar-ux.mjs [slug]` · `git status`.
 
 ## 6. Documentação sob demanda (só abra se precisar)
-- `docs/HISTORICO_DECISOES.md` (decisões Fases 0–5) · `docs/DIARIO_ARQUIVO.md` (diário antigo) · `docs/AGENTES.md` · `docs/COLABORACAO_EXTERNA.md` · `docs/MODELO_DE_MODULO.md` · `docs/UX_VISUAL.md` · `docs/ESTILO_ILUSTRACAO.md` · `docs/REFERENCIAS.md` · `PLANO_MODULOS.md`.
+- `docs/HISTORICO_DECISOES.md` (decisões Fases 0–5) · `docs/DIARIO_ARQUIVO.md` (diário antigo) · `docs/PADRAO_DIDATICO_BANCADAS.md` (bancadas) · `docs/AGENTES.md` · `docs/COLABORACAO_EXTERNA.md` · `docs/MODELO_DE_MODULO.md` · `docs/UX_VISUAL.md` · `docs/ESTILO_ILUSTRACAO.md` · `docs/REFERENCIAS.md` · `PLANO_MODULOS.md`.

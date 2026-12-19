@@ -1,0 +1,248 @@
+---
+numero: 3
+titulo: "Força iônica, atividade e equilíbrios simultâneos"
+slug: atividade-e-equilibrios
+area: acidos
+resumo: "Efeito salino, força iônica, coeficientes de atividade de Debye–Hückel, balanços de massa e de carga e solubilidade controlada pelo pH."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 3 da trilha de Química Analítica, formato "visual primeiro" (14/12/2026).
+  Entrega externa preparada em docs/entregas-externas/analitica-atividade-e-equilibrios/ para integração pelo Claude Code.
+  Cada <Cena> traz uma figura interativa, uma <Legenda> com até 50 palavras e texto aprofundado em <EntendaMelhor>
+  com páginas conferidas em referencias-texto/.
+  Base bibliográfica conferida:
+  - Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (ed. esp., Thomson/Cengage):
+    Cap. 9 (p. 243–244), Cap. 10 (p. 271–283), Cap. 11 (p. 286–307), Cap. 30 (p. 918–920) e Apêndices 2–3 (p. A-7 a A-10).
+  - CRC Handbook of Chemistry and Physics (texto local, rodapé © 2000 CRC Press LLC):
+    p. 8-43 (ácidos inorgânicos, PDF p. 1240); ácido oxálico (PDF p. 1242, página impressa [PENDENTE_FONTE]);
+    Solubility Product Constants (PDF p. 1313–1316, página impressa [PENDENTE_FONTE]).
+  Escrito 100% em palavras próprias; nada copiado dos livros-texto.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam ao MDX sem import; os componentes de figura
+  em src/components/analitica-atividade/ serão criados na etapa de construção.
+*/}
+
+import ExploradorDebyeHuckel from '../../components/analitica-atividade/ExploradorDebyeHuckel.svelte';
+import BalancoMassaECarga from '../../components/analitica-atividade/BalancoMassaECarga.svelte';
+import SolubilidadePorPh from '../../components/analitica-atividade/SolubilidadePorPh.svelte';
+import FormulaViva from '../../components/visuais/FormulaViva.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Por que um sal inerte aumenta a solubilidade de um precipitado?" ancora>
+  <ExploradorDebyeHuckel
+    client:visible
+    sal="Ba(IO3)2"
+    eletrolito="KNO3"
+    descricao="Simulação interativa da atmosfera iônica em torno dos íons de um precipitado pouco solúvel (AgCl 1:1, Ba(IO₃)₂ 2:1 ou La(IO₃)₃ 3:1) ao adicionar um eletrólito inerte (KNO₃ ou MgSO₄) até força iônica de 0,1 mol/L. Exibe a nuvem de contra-íons, as curvas do coeficiente de atividade em função da raiz da força iônica e barras comparando solubilidade ideal e real."
+  />
+  <Legenda>
+    Adicione KNO₃ ou MgSO₄: mesmo sem íon em comum, o eletrólito forma uma atmosfera de carga oposta ao redor dos íons e eleva a <Termo id="forca-ionica">força iônica</Termo>. Esse <Termo id="efeito-salino">efeito salino</Termo> reduz a atração mútua e aumenta a solubilidade.
+  </Legenda>
+  <EntendaMelhor titulo="Atmosfera iônica, efeito salino e força iônica">
+    Quando um eletrólito forte que não compartilha íons com o precipitado é adicionado ao meio, a solubilidade do sal pouco solúvel cresce de maneira mensurável *(Skoog, 8ª ed., Cap. 10, Seção 10A, p. 271–273)*. Esse fenômeno é o <Termo id="efeito-salino">efeito salino</Termo>: interações eletrostáticas organizam em torno de cada cátion dissolvido uma nuvem difusa com leve excesso de ânions do eletrólito, e em torno de cada ânion uma camada com leve excesso de cátions *(Seção 10A.3, p. 274–275)*.
+
+    Blindados por essa atmosfera iônica, os íons do precipitado passam a se atrair com menor intensidade efetiva, deslocando o equilíbrio no sentido da dissolução. Em NaCl 0,1 mol L⁻¹, por exemplo, o produto iônico aparente da água sobe de 1,00 × 10⁻¹⁴ para cerca de 1,7 × 10⁻¹⁴ (acréscimo próximo de 70%), e o produto de solubilidade em concentração do BaSO₄ mais que dobra em relação ao limite 1,1 × 10⁻¹⁰ *(p. 272, Fig. 10.1)*. Em KNO₃ 0,02 mol L⁻¹, a solubilidade aumenta por um fator próximo de 2 para BaSO₄ (2:2), de 1,25 para Ba(IO₃)₂ (2:1) e de 1,2 para AgCl (1:1) *(p. 273, Fig. 10.2)*.
+
+    Em meios diluídos a moderados (μ ≤ 0,1 mol L⁻¹), a intensidade desse deslocamento independe da identidade química dos íons inertes e responde apenas à <Termo id="forca-ionica">força iônica</Termo> μ *(Seção 10A.2, p. 273–274, Eq. 10.1)*:
+
+    **μ = ½ · Σ c<sub>i</sub> · Z<sub>i</sub>²**
+
+    Como cada concentração molar c<sub>i</sub> é multiplicada pelo quadrado da carga Z<sub>i</sub>², eletrólitos multivalentes elevam μ muito acima de sua molaridade nominal c: para um sal 1:1 (KCl, NaCl), μ = c; para um sal 1:2 ou 2:1 (Na₂SO₄, Ba(NO₃)₂), μ = 3c; para 2:2 (MgSO₄), μ = 4c; e para 1:3 ou 3:1 (Na₃PO₄, Al(NO₃)₃), μ = 6c *(Tabela 10.1, p. 274)*. Acima de μ ≈ 0,1 mol L⁻¹, a resposta volta a depender das espécies específicas presentes.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="equacao-de-debye-huckel" titulo="Equação de Debye–Hückel: o papel de Z² e do diâmetro hidratado">
+  <FormulaViva
+    client:visible
+    area="acidos"
+    descricao="Equação estendida de Debye–Hückel a 25 °C: menos log do coeficiente de atividade de X igual a 0,51 vezes Z_X ao quadrado vezes raiz de mu, dividido por 1 mais 3,3 vezes alfa_X vezes raiz de mu."
+    termos={[
+      '−log',
+      {
+        id: 'gamma',
+        simbolo: 'γ',
+        sub: 'X',
+        nome: 'Coeficiente de atividade',
+        explicacao: 'Fator adimensional que corrige a concentração molar até a atividade: a_X = γ_X [X]. Tende a 1 quando μ → 0.',
+        fonte: 'Skoog, 8ª ed., Eq. 10.2, p. 275',
+      },
+      '=',
+      '(',
+      '0,51',
+      '·',
+      {
+        id: 'carga',
+        simbolo: 'Z',
+        sub: 'X',
+        sup: '2',
+        nome: 'Quadrado da carga do íon',
+        explicacao: 'Para cargas ±1, ±2 e ±3, Z² vale 1, 4 e 9; por isso íons multivalentes sofrem quedas muito maiores de γ_X.',
+        fonte: 'Skoog, 8ª ed., Eq. 10.5, p. 277',
+      },
+      '·',
+      {
+        id: 'mu',
+        simbolo: '√μ',
+        nome: 'Raiz da força iônica',
+        explicacao: 'Controla o espessamento da blindagem eletrostática até cerca de μ = 0,1 mol/L.',
+        fonte: 'Skoog, 8ª ed., p. 277–278',
+      },
+      ') / (1 + 3,3 ·',
+      {
+        id: 'alfa',
+        simbolo: 'α',
+        sub: 'X',
+        nome: 'Diâmetro efetivo hidratado (nm)',
+        explicacao: 'Tamanho do íon com sua camada de hidratação (0,25 a 1,1 nm na Tab. 10.2); amortece a queda de γ_X em μ moderada.',
+        fonte: 'Skoog, 8ª ed., p. 277 e Tab. 10.2, p. 278',
+      },
+      '· √μ)',
+    ]}
+  />
+  <Legenda>
+    Na <Termo id="equacao-de-debye-huckel">equação de Debye–Hückel</Termo>, a carga entra ao quadrado (Z<sub>X</sub>²) e derruba o <Termo id="atividade-e-coeficiente-de-atividade">coeficiente de atividade</Termo> γ<sub>X</sub> em íons multivalentes, enquanto o diâmetro hidratado α<sub>X</sub> amortece essa queda até μ = 0,1 mol L⁻¹.
+  </Legenda>
+  <EntendaMelhor titulo="Atividade, parâmetros de tamanho e limites do modelo">
+    Para preservar constantes de equilíbrio verdadeiramente independentes da composição iônica do meio, a termodinâmica substitui concentrações molares [X] pelas respectivas atividades a<sub>X</sub> = γ<sub>X</sub>[X], onde γ<sub>X</sub> é o <Termo id="atividade-e-coeficiente-de-atividade">coeficiente de atividade</Termo> *(Skoog, 8ª ed., Eq. 10.2, p. 275)*. Em diluição infinita (μ → 0), γ<sub>X</sub> → 1 e a<sub>X</sub> → [X]; moléculas neutras mantêm γ ≈ 1 em soluções diluídas a moderadas, ao passo que íons de carga mais alta sofrem reduções acentuadas de γ<sub>X</sub> *(Seção 10B.1, p. 276)*.
+
+    A partir do modelo de atmosfera iônica, Debye e Hückel deduziram em 1923 a relação estendida válida em água a 25 °C *(Seção 10B.2, Eq. 10.5, p. 277)*:
+
+    **−log γ<sub>X</sub> = (0,51 · Z<sub>X</sub>² · √μ) / (1 + 3,3 · α<sub>X</sub> · √μ)**
+
+    Aqui α<sub>X</sub> é o diâmetro efetivo do íon hidratado em nanômetros (10⁻⁹ m). Quando a solução é muito diluída (μ &lt; 0,01 mol L⁻¹), o termo 3,3 α<sub>X</sub> √μ torna-se pequeno frente à unidade e a expressão reduz-se à **lei limite de Debye–Hückel** (−log γ<sub>X</sub> = 0,51 Z<sub>X</sub>² √μ), na qual α<sub>X</sub> praticamente não altera o resultado *(p. 277)*. Em forças iônicas intermediárias (0,01 a 0,1 mol L⁻¹), o termo do denominador amortece a queda de γ<sub>X</sub>, sobretudo para cátions fortemente hidratados como H₃O⁺ (α = 0,9 nm), Mg²⁺ (α = 0,8 nm) e Fe³⁺/Al³⁺ (α = 0,9 nm) *(Tabela 10.2, p. 278, reproduzida de Kielland, 1937)*:
+
+    | Íon | α<sub>X</sub> (nm) | γ<sub>X</sub> (μ = 0,01 M) | γ<sub>X</sub> (μ = 0,05 M) | γ<sub>X</sub> (μ = 0,1 M) |
+    |---|---|---|---|---|
+    | H₃O⁺ | 0,9 | 0,913 | 0,85 | 0,83 |
+    | K⁺, Cl⁻, NO₃⁻ | 0,3 | 0,899 | 0,81 | 0,75 |
+    | Ag⁺ | 0,25 | 0,897 | 0,80 | 0,75 |
+    | Ca²⁺ | 0,6 | 0,676 | 0,48 | 0,40 |
+    | Ba²⁺ | 0,5 | 0,668 | 0,46 | 0,38 |
+    | C₂O₄²⁻ | 0,45 | 0,665 | 0,45 | 0,36 |
+    | Al³⁺, Fe³⁺ | 0,9 | 0,443 | 0,24 | 0,18 |
+
+    **Ressalva experimental e faixa de validade.** Não é possível medir γ<sub>X</sub> de um íon isolado; experimentos fornecem apenas o coeficiente de atividade iônico médio γ<sub>±</sub> = (γ<sub>A</sub><sup>m</sup> γ<sub>B</sub><sup>n</sup>)<sup>1/(m+n)</sup> *(Recuadro 10.1, p. 278)*. Ainda assim, os valores individuais da Tabela 10.2 reproduzem bem os γ<sub>±</sub> experimentais até μ ≈ 0,1 mol L⁻¹. Acima desse limite, a equação de Debye–Hückel falha (os coeficientes reais costumam voltar a subir) e exige modelos estendidos como Davies ou Pitzer, ou determinação experimental *(p. 276–278)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="constante-termodinamica-e-aparente" titulo="Constante termodinâmica × constante de concentração na solubilidade">
+  <ExploradorDebyeHuckel
+    client:visible
+    modo="solubilidade"
+    sal="Ba(IO3)2"
+    eletrolito="KNO3"
+    descricao="Comparação lado a lado entre a solubilidade molar calculada com concentrações (K_ps termodinâmico tratado como aparente) e a solubilidade real calculada com os coeficientes de atividade (K'_ps = K_ps / produto dos gammas) para sais 1:1, 2:1 e 3:1."
+  />
+  <Legenda>
+    Trocar concentrações por <Termo id="atividade-e-coeficiente-de-atividade">atividade</Termo> transforma K<sub>ps</sub>⁰ em K′<sub>ps</sub> = K<sub>ps</sub>⁰ / (γ<sub>M</sub><sup>m</sup> γ<sub>A</sub><sup>a</sup>): com γ &lt; 1, a constante aparente cresce e o <Termo id="efeito-salino">efeito salino</Termo> eleva a solubilidade muito além do cálculo ideal.
+  </Legenda>
+  <EntendaMelhor titulo="Por que ignorar γ subestima a solubilidade real">
+    As constantes tabeladas em apêndices de química analítica são, em regra, grandezas termodinâmicas expressas em atividades *(Skoog, 8ª ed., Seção 10B.3, p. 279)*. Para um sal pouco solúvel M<sub>m</sub>A<sub>a</sub>(s):
+
+    **K<sub>ps</sub>⁰ = a<sub>M</sub><sup>m</sup> · a<sub>A</sub><sup>a</sup> = [M]<sup>m</sup> [A]<sup>a</sup> · γ<sub>M</sub><sup>m</sup> γ<sub>A</sub><sup>a</sup> = K′<sub>ps</sub> · γ<sub>M</sub><sup>m</sup> γ<sub>A</sub><sup>a</sup>**
+
+    Isolando o produto de solubilidade baseado em concentrações K′<sub>ps</sub>, obtém-se *(Eqs. 10.3–10.4, p. 275; Eq. 10.6, p. 280)*:
+
+    **K′<sub>ps</sub> = [M]<sup>m</sup> [A]<sup>a</sup> = K<sub>ps</sub>⁰ / (γ<sub>M</sub><sup>m</sup> γ<sub>A</sub><sup>a</sup>)**
+
+    Como γ<sub>M</sub> &lt; 1 e γ<sub>A</sub> &lt; 1 em força iônica baixa a moderada, o denominador é menor que a unidade e K′<sub>ps</sub> supera K<sub>ps</sub>⁰. O desvio é pequeno para íons monovalentes em solução muito diluída (μ &lt; 0,01 mol L⁻¹), mas torna-se expressivo assim que μ ≥ 0,01 mol L⁻¹ ou quando há íons multivalentes *(p. 282)*.
+
+    **Exemplo clássico (Ba(IO₃)₂ em Mg(IO₃)₂ 0,033 mol L⁻¹).** Nesse meio, μ = 0,099 ≈ 0,1 mol L⁻¹ e K<sub>ps</sub>⁰ = 1,57 × 10⁻⁹ *(Skoog, Exemplo 10.4, p. 279–280; Apêndice 2, p. A-8)*. Com γ<sub>Ba²⁺</sub> = 0,38 e γ<sub>IO₃⁻</sub> = 0,77 *(Tabela 10.2, p. 278)*, a constante aparente salta para K′<sub>ps</sub> = 1,57 × 10⁻⁹ / (0,38 × 0,77²) = 6,97 × 10⁻⁹ — mais de quatro vezes o valor termodinâmico. A solubilidade real resulta em 1,60 × 10⁻⁶ mol L⁻¹, contra 3,60 × 10⁻⁷ mol L⁻¹ sem correção de atividade: omitir γ gera erro relativo de −77% *(p. 280)*. Além disso, em presença de um eletrólito com íon comum, a redução de solubilidade prevista pelo princípio de Le Chatelier *(Cap. 9, p. 243–244)* é parcialmente compensada pelo aumento de μ *(p. 282)*.
+
+    **Nota sobre valores de referência.** Há pequenas diferenças entre compilações de K<sub>ps</sub>⁰ a 25 °C: por exemplo, para Ba(IO₃)₂, o Skoog traz 1,57 × 10⁻⁹ *(Apêndice 2, p. A-8)*, enquanto o CRC Handbook registra 4,01 × 10⁻⁹ (anidro) e 1,67 × 10⁻⁹ (monoidrato); para AgCl, 1,82 × 10⁻¹⁰ no Skoog *(p. A-7)* contra 1,77 × 10⁻¹⁰ no CRC; para PbSO₄, 1,6 × 10⁻⁸ *(p. A-8)* contra 2,53 × 10⁻⁸ no CRC *(CRC Handbook, © 2000, "Solubility Product Constants", PDF p. 1313–1316; página impressa [PENDENTE_FONTE])*. Em qualquer cálculo, mantenha consistência na fonte escolhida.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metodo-sistematico" titulo="Método sistemático: balanço de massa e balanço de carga">
+  <BalancoMassaECarga
+    client:visible
+    descricao="Balança interativa de cargas positivas e negativas e conservação de átomos em equilíbrios simultâneos. Permite montar a equação de balanço de massa e a equação única de balanço de carga, conferindo o fator z de cada íon e contando N equações independentes para N incógnitas."
+  />
+  <Legenda>
+    Para resolver equilíbrios acoplados sem palpites, conte as N espécies desconhecidas e combine as constantes de equilíbrio com o <Termo id="balanco-de-massa">balanço de massa</Termo> e o <Termo id="balanco-de-carga">balanço de carga</Termo>, multiplicando cada concentração iônica pela sua carga |z<sub>i</sub>|.
+  </Legenda>
+  <EntendaMelhor titulo="As três classes de equações e a regra dos fatores de carga">
+    Quando múltiplos equilíbrios operam ao mesmo tempo (dissolução, hidrólise, dissociação ácida e autoionização da água), aproximações intuitivas falham com facilidade. O método sistemático organiza o problema em três tipos de equações algébricas independentes até igualar o número de incógnitas *(Skoog, 8ª ed., Cap. 11, Seção 11A, p. 286–290)*:
+
+    1. **Expressões das constantes de equilíbrio** para cada reação química envolvida (produto de solubilidade, K<sub>ai</sub>, K<sub>w</sub> e eventuais complexos).
+    2. **Equações de <Termo id="balanco-de-massa">balanço de massa</Termo>** *(Seção 11A.1, p. 286–287)*: expressam a conservação de átomos relacionando as concentrações de equilíbrio de todas as formas de uma espécie à sua concentração analítica ou à estequiometria da fonte sólida. No Exemplo 11.1 *(p. 287)*, ao equilibrar BaSO₄(s) com HCl 0,0100 mol L⁻¹, todo bário dissolvido corresponde ao sulfato total nas formas SO₄²⁻ e HSO₄⁻: **[Ba²⁺] = [SO₄²⁻] + [HSO₄⁻]**, e os prótons provêm do HCl e da água: **[H₃O⁺] + [HSO₄⁻] = 0,0100 + [OH⁻]**.
+    3. **Uma única equação de <Termo id="balanco-de-carga">balanço de carga</Termo>** *(Seção 11A.2, p. 288–289)*: toda solução macroscópica é eletricamente neutra, de modo que a concentração molar total de cargas positivas iguala a de cargas negativas: **Σ z<sub>+,i</sub> [C<sub>i</sub><sup>z+</sup>] = Σ |z<sub>−,j</sub>| [A<sub>j</sub><sup>z−</sup>]**.
+
+    **Armadilha clássica.** Um erro frequente é esquecer o fator multiplicativo |z<sub>i</sub>| ou, inversamente, duplicar o coeficiente de um ânion monovalente por causa da fórmula do sal. Em MgCl₂(aq), cada mol de Mg²⁺ fornece 2 mol de carga positiva, enquanto cada mol de Cl⁻ fornece 1 mol de carga negativa; logo, o balanço correto é **2[Mg²⁺] + [H₃O⁺] = [Cl⁻] + [OH⁻]** *(p. 289)*. Espécies neutras (como H₂CO₃ ou H₂C₂O₄) têm carga nula e **não** entram no balanço de carga.
+
+    Só é legítimo introduzir aproximações numéricas nos balanços de massa ou de carga **depois** de verificar que há N equações independentes para N incógnitas *(p. 290)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="solubilidade-e-ph" titulo="Como o pH puxa a dissolução de sais de ácidos fracos">
+  <SolubilidadePorPh
+    client:visible
+    sistema="CaC2O4"
+    descricao="Gráfico de log S em função do pH para oxalato de cálcio (CaC₂O₄) e hidróxido de magnésio, acoplado às curvas de fração de espécie alfa_i do ácido oxálico. Ao reduzir o pH, o ânion livre oxalato é protonado e a solubilidade S cresce."
+  />
+  <Legenda>
+    Quando o ânion do precipitado é base conjugada de um <Termo id="acido-bronsted">ácido fraco</Termo>, baixar o pH protona esse ânion, reduz sua fração livre α₂ no <Termo id="balanco-de-massa">balanço de massa</Termo> e puxa a dissolução: S = √(K<sub>ps</sub> / α₂).
+  </Legenda>
+  <EntendaMelhor titulo="Solubilidade acoplada às frações αᵢ: o caso do CaC₂O₄">
+    Sais cujo ânion atua como base de Brønsted–Lowry — como oxalatos, carbonatos, fosfatos, sulfetos e hidróxidos — tornam-se mais solúveis em meio ácido *(Skoog, 8ª ed., Seção 11B, p. 296–298)*. No caso do oxalato de cálcio (CaC₂O₄), o Ca²⁺ dissolvido não sofre hidrólise apreciável, mas o C₂O₄²⁻ se distribui entre três espécies em equilíbrio ácido–base: C₂O₄²⁻, HC₂O₄⁻ e H₂C₂O₄.
+
+    Pelo <Termo id="balanco-de-massa">balanço de massa</Termo>, a solubilidade molar S iguala tanto [Ca²⁺] quanto o oxalato analítico total *(Exemplo 11.7, p. 296)*:
+
+    **S = [Ca²⁺] = [C₂O₄²⁻] + [HC₂O₄⁻] + [H₂C₂O₄] = [C₂O₄²⁻] / α₂(pH)**
+
+    em que α₂(pH) = K<sub>a1</sub>K<sub>a2</sub> / ([H₃O⁺]² + K<sub>a1</sub>[H₃O⁺] + K<sub>a1</sub>K<sub>a2</sub>) é a fração de oxalato totalmente desprotonado. Substituindo [C₂O₄²⁻] = S · α₂ no produto de solubilidade K<sub>ps</sub> = [Ca²⁺][C₂O₄²⁻] obtém-se diretamente:
+
+    **S(pH) = √(K<sub>ps</sub> / α₂(pH))**
+
+    **Conferência numérica.** No Exemplo 11.7 do Skoog *(p. 296–297)*, em solução tamponada a pH 4,00, usando K<sub>ps</sub> = 1,7 × 10⁻⁹, K<sub>a1</sub> = 5,60 × 10⁻² e K<sub>a2</sub> = 5,42 × 10⁻⁵ *(Apêndices 2 e 3, p. A-8 e A-9)*, encontra-se [C₂O₄²⁻] = [Ca²⁺] / 2,85 (ou seja, α₂ ≈ 0,351) e S = √(2,85 × 1,7 × 10⁻⁹) ≈ 7,0 × 10⁻⁵ mol L⁻¹. Se o pH não estiver tamponado (dissolução em água pura), H₃O⁺ e OH⁻ tornam-se incógnitas adicionais e o sistema fechado exige 6 equações e 6 incógnitas, incluindo a autoionização da água e o balanço de carga *(Recuadro 11.1, p. 298)*.
+
+    *(Nota de dados: o CRC Handbook registra para o ácido oxálico pK<sub>a1</sub> = 1,25 e pK<sub>a2</sub> = 3,81 a 25 °C, PDF p. 1242, e para CaC₂O₄·H₂O o valor K<sub>ps</sub> = 2,32 × 10⁻⁹, PDF p. 1313; páginas impressas do CRC [PENDENTE_FONTE].)*
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="separacao-seletiva" titulo="Separação seletiva por pH e marcha analítica qualitativa">
+  <SolubilidadePorPh
+    client:visible
+    modo="separacao"
+    descricao="Painel com curvas de solubilidade para dois cátions metálicos mostrando a janela verde de pH onde o primeiro precipita quantitativamente (99,9%) antes de o segundo iniciar precipitação, acompanhado de fluxograma clicável da marcha sistemática de cátions pelos grupos precipitantes."
+  />
+  <Legenda>
+    Controlando [OH⁻] ou [S²⁻] com tampões, precipita-se ≥ 99,9% de um cátion antes de atingir o K<sub>ps</sub> do seguinte. Essa janela de pH fundamenta a marcha qualitativa por grupos de cloretos, sulfetos, hidróxidos e carbonatos.
+  </Legenda>
+  <EntendaMelhor titulo="Critério quantitativo (0,1% restante) e marcha sistemática">
+    Duas espécies podem ser separadas por precipitação fracionada quando existe um intervalo de concentração do agente precipitante em que o sal menos solúvel já removeu quase todo o primeiro íon antes que o produto iônico do segundo ultrapasse seu K<sub>ps</sub> *(Skoog, 8ª ed., Seção 11C.1, p. 304–305)*. Adota-se usualmente como critério de precipitação quantitativa restar no máximo 1 parte em 1000 (0,1%, fração remanescente ≤ 10⁻³) da concentração inicial do íon precipitado *(p. 304)*.
+
+    **Janela de [OH⁻] para hidróxidos.** No Exemplo 11.10 *(p. 304–305)*, para separar Fe³⁺ (K<sub>ps</sub> = 2 × 10⁻³⁹) e Mg²⁺ (K<sub>ps</sub> = 7,1 × 10⁻¹²), ambos a 0,10 mol L⁻¹, a redução de [Fe³⁺] a 1,0 × 10⁻⁴ mol L⁻¹ exige [OH⁻] ≥ 3 × 10⁻¹² mol L⁻¹ (meio ácido), enquanto o Mg(OH)₂ só começa a precipitar quando [OH⁻] &gt; 8,4 × 10⁻⁶ mol L⁻¹ (meio levemente básico). Entre esses dois limites abre-se uma ampla janela de separação.
+
+    **Controle de sulfetos e marcha qualitativa.** Em solução saturada de H₂S (≈ 0,10 mol L⁻¹), a concentração de sulfeto livre varia inversamente com o quadrado de [H₃O⁺]: [S²⁻] = 1,2 × 10⁻²² / [H₃O⁺]² *(Seção 11C.2, Eq. 11.42, p. 306)*, permitindo variar [S²⁻] em mais de 20 ordens de grandeza entre pH 1 e pH 11 *(Fig. 11.3, p. 306)*. Na prática analítica *(Cap. 30, Seção 30A, p. 918–920)*, esse controle organiza a separação sequencial de cátions em grupos:
+    - **Cloreto (HCl):** isola seletivamente Ag⁺ (além de Pb²⁺ e Hg₂²⁺ em meio frio) *(Seção 30A.3, p. 920; K<sub>ps</sub> no Apêndice 2, p. A-7)*.
+    - **Sulfetos em meio ácido (HCl 0,3 mol L⁻¹):** precipita os sulfetos menos solúveis, como Hg²⁺, Cu²⁺, Cd²⁺, Pb²⁺ e Bi³⁺, mantendo Zn²⁺, Co²⁺, Ni²⁺, Fe²⁺ e Mn²⁺ em solução *(Tabela 30.3, p. 920)*.
+    - **Hidróxidos e sulfetos em meio amoniacal (NH₃/NH₄Cl ou tampão NH₃/(NH₄)₂S a pH 9):** precipita hidróxidos trivalentes (Fe(III), Cr(III), Al(III)) e os sulfetos restantes de metais de transição (Zn²⁺, Co²⁺, Ni²⁺, Fe²⁺, Mn²⁺) *(Tabelas 30.2 e 30.3, p. 919–920)*.
+    - **Carbonatos ou oxalatos / grupo solúvel:** após remoção dos metais pesados, carbonato e oxalato separam os alcalino-terrosos, deixando os íons alcalinos e NH₄⁺ em solução *(Seção 30A.3, p. 920)*.
+
+    Mesmo quando o K<sub>ps</sub> prevê separação viável, fatores práticos como **coprecipitação**, formação de coloides e cinética lenta podem contaminar o sólido ou impedir o isolamento limpo em laboratório *(p. 919–920)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Coeficientes de atividade médios e forças iônicas altas:** Skoog, *Fundamentos de Química Analítica*, 8ª ed., Recuadro 10.1 (p. 278) e Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed., Apêndice 2 (p. 769–771).
+- **Efeito de pares iônicos e complexos solúveis sobre a solubilidade:** Skoog, 8ª ed., Seção 11B.3 e 11B.4 (p. 298–303, caso do AgCl(aq) e AgCl₂⁻ com excesso de cloreto).
+- **Aplicação em bancada qualitativa:** a sequência de grupos apresentada na última cena prepara diretamente o módulo seguinte da trilha (*Análise Qualitativa*).
+
+## Pratique
+
+Questões inéditas baseadas nos modelos do Skoog e em constantes do CRC Handbook e do Skoog. Resolva passo a passo antes de consultar as dicas.
+
+<Questao id="analitica-atividade-01" numero={1} />
+<Questao id="analitica-atividade-02" numero={2} />
+<Questao id="analitica-atividade-03" numero={3} />
+<Questao id="analitica-atividade-04" numero={4} />
+<Questao id="analitica-atividade-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. em espanhol, Thomson/Cengage): Cap. 9 (efeito do íon comum, p. 243–244), Cap. 10 (efeito salino, força iônica, atividade e Debye–Hückel, p. 271–283), Cap. 11 (método sistemático, solubilidade vs pH e separação seletiva, p. 286–307), Cap. 30 (separações por precipitação, p. 918–920) e Apêndices 2 e 3 (p. A-7 a A-10).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics* (arquivo local com rodapé © 2000 CRC Press LLC): "Dissociation Constants of Inorganic Acids and Bases" (p. 8-43, PDF p. 1240), "Dissociation Constants of Organic Acids and Bases" (ácido oxálico, PDF p. 1242; página impressa [PENDENTE_FONTE]) e "Solubility Product Constants" (PDF p. 1313–1316; página impressa [PENDENTE_FONTE]).

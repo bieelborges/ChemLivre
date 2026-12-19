@@ -1,0 +1,217 @@
+[
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-redox",
+    "enunciado": "Na titulação de \\ce{Fe^2+} com \\ce{KMnO4} em meio fortemente ácido ($[\\ce{H+}] = 1{,}0\\ \\text{mol L}^{-1}$ de \\ce{H2SO4}), a reação balanceada é $5\\,\\ce{Fe^2+} + \\ce{MnO4-} + 8\\,\\ce{H+} \\rightleftharpoons 5\\,\\ce{Fe^3+} + \\ce{Mn^2+} + 4\\,\\ce{H2O}$. Sabendo que $E^{\\circ\\prime}(\\ce{Fe^3+/Fe^2+}) = +0{,}68\\ \\text{V}$ e $E^\\circ(\\ce{MnO4-/Mn^2+}) = +1{,}51\\ \\text{V}$ (vs. EPH), qual é o potencial no ponto de equivalência ($E_{\\text{PE}}$) e por que ele se afasta da média aritmética simples ($+1{,}10\\ \\text{V}$)?",
+    "alternativas": [
+      {
+        "texto": "$E_{\\text{PE}} = +1{,}37\\ \\text{V}$, pois igualar os elétrons nas equações de Nernst pondera $E^\\circ(\\ce{MnO4-/Mn^2+})$ com peso $5$ e $E^{\\circ\\prime}(\\ce{Fe^3+/Fe^2+})$ com peso $1$, segundo $\\frac{1(0{,}68) + 5(1{,}51)}{6}$.",
+        "correta": true,
+        "porque": "No PE, $[\\ce{Fe^3+}] = 5[\\ce{Mn^2+}]$ e $[\\ce{Fe^2+}] = 5[\\ce{MnO4-}]$. Ao multiplicar a equação de Nernst do par $\\ce{MnO4-/Mn^2+}$ por $n_{\\text{Mn}} = 5$ e somá-la à do par $\\ce{Fe^3+/Fe^2+}$ ($n_{\\text{Fe}} = 1$), os termos logarítmicos dos reagentes redox cancelam (e $[\\ce{H+}] = 1{,}0\\ \\text{mol L}^{-1}$ zera o termo do próton), resultando em $6E_{\\text{PE}} = 0{,}68 + 5(1{,}51) = 8{,}23\\ \\text{V}$, logo $E_{\\text{PE}} = +1{,}372\\ \\text{V} \\approx +1{,}37\\ \\text{V}$."
+      },
+      {
+        "texto": "$E_{\\text{PE}} = +0{,}82\\ \\text{V}$, pois a espécie em maior proporção estequiométrica ($5\\,\\ce{Fe^2+}$) recebe peso $5$ e puxa o ponto de equivalência para perto de $+0{,}68\\ \\text{V}$.",
+        "correta": false,
+        "porque": "Inverte os pesos na combinação das equações de Nernst. O peso de cada potencial padrão ou formal é o número de elétrons da sua própria semirreação ($n_{\\text{Mn}} = 5$ e $n_{\\text{Fe}} = 1$), e não o coeficiente estequiométrico do outro reagente na equação global."
+      },
+      {
+        "texto": "$E_{\\text{PE}} = +1{,}10\\ \\text{V}$, pois no ponto de equivalência a razão $[\\ce{Red}]/[\\ce{Ox}]$ torna-se unitária para ambos os pares, reduzindo $E_{\\text{PE}}$ à média simples $\\frac{0{,}68 + 1{,}51}{2}$.",
+        "correta": false,
+        "porque": "A média simples só vale quando $n_A = n_B$ (estequiometria $1:1$, como em $\\ce{Fe^2+} + \\ce{Ce^4+}$) e sem dependência de $\\ce{H+}$. Em reações assimétricas ($1:5$), a razão $[\\ce{Fe^2+}]/[\\ce{Fe^3+}]$ não anula o termo logarítmico de $\\ce{Mn^2+}/\\ce{MnO4-}$ sem multiplicar a equação do manganês por $5$."
+      },
+      {
+        "texto": "$E_{\\text{PE}} = +1{,}37\\ \\text{V}$, valor válido apenas se as concentrações iniciais de \\ce{Fe^2+} e \\ce{MnO4-} forem exatamente iguais a $0{,}10\\ \\text{mol L}^{-1}$; diluir a amostra deslocaria o $E_{\\text{PE}}$ para baixo.",
+        "correta": false,
+        "porque": "Acerta o valor numérico ($+1{,}37\\ \\text{V}$), mas erra a interpretação: as razões estequiométricas $[\\ce{Fe^3+}]/[\\ce{Mn^2+}] = 5$ e $[\\ce{Fe^2+}]/[\\ce{MnO4-}] = 5$ cancelam completamente as concentrações dos íons metálicos, de modo que $E_{\\text{PE}}$ independe da diluição inicial (dependendo apenas de $[\\ce{H+}]$)."
+      }
+    ],
+    "dicas": [
+      "Escreva a equação de Nernst no ponto de equivalência para $\\ce{Fe^3+/Fe^2+}$ ($n=1$) e para $\\ce{MnO4-/Mn^2+}$ ($n=5$).",
+      "Use as igualdades do ponto de equivalência ($[\\ce{Fe^3+}] = 5[\\ce{Mn^2+}]$ e $[\\ce{Fe^2+}] = 5[\\ce{MnO4-}]$) para eliminar as espécies traço ao somar $E_{\\text{PE}} + 5E_{\\text{PE}}$.",
+      "Lembre-se de que $[\\ce{H+}] = 1{,}0\\ \\text{mol L}^{-1}$ faz $\\log(1/[\\ce{H+}]^8) = 0$."
+    ],
+    "resolucao": "No ponto de equivalência, $E_{\\text{PE}} = 0{,}68 - 0{,}0592\\log\\frac{[\\ce{Fe^2+}]}{[\\ce{Fe^3+}]}$ e $5E_{\\text{PE}} = 5(1{,}51) - 0{,}0592\\log\\frac{[\\ce{Mn^2+}]}{[\\ce{MnO4-}][\\ce{H+}]^8}$. Somando as duas expressões e aplicando $[\\ce{Fe^3+}] = 5[\\ce{Mn^2+}]$ e $[\\ce{Fe^2+}] = 5[\\ce{MnO4-}]$, o quociente $\\frac{[\\ce{Fe^2+}][\\ce{Mn^2+}]}{[\\ce{Fe^3+}][\\ce{MnO4-}]}$ iguala $1$ e seu logaritmo se anula. Como $[\\ce{H+}] = 1{,}0\\ \\text{mol L}^{-1}$, resta $E_{\\text{PE}} = \\frac{1(0{,}68) + 5(1{,}51)}{1 + 5} = \\frac{8{,}23}{6} = +1{,}372\\ \\text{V} \\approx +1{,}37\\ \\text{V}$, deslocado assimetricamente em direção a $E^\\circ(\\ce{MnO4-/Mn^2+})$. Erro comum: aplicar a média simples $(E_1 + E_2)/2 = 1{,}10\\ \\text{V}$ de sistemas $1:1$.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 19, Seção 19D.1, p. 548–549 (dedução do E_PE assimétrico, Exemplo 19.11)",
+      "dados": "E°'(Fe3+/Fe2+ em H2SO4 1 M) = +0,68 V e E°(MnO4-/Mn2+) = +1,51 V: Skoog-Fund8 Apêndice 5 (p. A-14) / Skoog-Inst5 Apêndice 3 (p. 773)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "arrastar",
+    "modulo": "volumetria-redox",
+    "enunciado": "Na prática de volumetria redox, certos aditivos e cuidados operacionais garantem seletividade, nitidez do ponto final e estabilidade do titulante. Associe cada procedimento de bancada à sua função química exata.",
+    "itens": [
+      {
+        "id": "h3po4_zr",
+        "texto": "Adição de \\ce{H3PO4} no reagente de Zimmermann–Reinhardt (titulação de \\ce{Fe^2+} com \\ce{KMnO4} em \\ce{HCl})"
+      },
+      {
+        "id": "amido_fim",
+        "texto": "Adição da suspensão de amido apenas quando a solução iodométrica atinge o amarelo-palha"
+      },
+      {
+        "id": "fervura_kmno4",
+        "texto": "Fervura breve e filtração em cadinho de vidro sinterizado no preparo da solução de \\ce{KMnO4}"
+      },
+      {
+        "id": "coluna_ag_hcl",
+        "texto": "Passagem prévia da amostra em meio clorídrico por coluna de \\ce{Ag(s)} (redutor de Walden)"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "func_zr",
+        "texto": "Complexar \\ce{Fe^3+} em espécie incolor, baixar $E^{\\circ\\prime}(\\ce{Fe^3+/Fe^2+})$ e alargar o salto antes da oxidação de \\ce{Cl-}"
+      },
+      {
+        "id": "func_amido",
+        "texto": "Evitar que altas concentrações de \\ce{I2} decomponham e retenham irreversivelmente o indicador"
+      },
+      {
+        "id": "func_kmno4",
+        "texto": "Oxidizar traços orgânicos da água e remover \\ce{MnO2(s)}, que catalisa a decomposição do permanganato"
+      },
+      {
+        "id": "func_walden",
+        "texto": "Reduzir seletivamente \\ce{Fe^3+} a \\ce{Fe^2+} sem reduzir espécies como \\ce{TiO^2+} ou \\ce{Cr^3+}"
+      }
+    ],
+    "resposta": {
+      "h3po4_zr": "func_zr",
+      "amido_fim": "func_amido",
+      "fervura_kmno4": "func_kmno4",
+      "coluna_ag_hcl": "func_walden"
+    },
+    "dicas": [
+      "Pense em qual etapa cada reagente atua: pré-tratamento da amostra, preparo do titulante, ajuste de potencial formal ou detecção do ponto final.",
+      "Em alta concentração de \\ce{I2}, o complexo com a amilose pode se tornar irreversível e decompor o indicador.",
+      "No reagente de Zimmermann–Reinhardt, o \\ce{Mn^2+} acelera a reação com o analito frente à de \\ce{Cl-}, enquanto o \\ce{H3PO4} complexa fortemente \\ce{Fe^3+} (reduzindo $E^{\\circ\\prime}$ de $+0{,}70\\ \\text{V}$ para $+0{,}46\\ \\text{V}$ em \\ce{H3PO4} 2 M)."
+    ],
+    "resolucao": "1) O \\ce{H3PO4} no reagente de Zimmermann–Reinhardt complexa \\ce{Fe^3+} formando fosfocomplexos incolores, o que reduz $E^{\\circ\\prime}(\\ce{Fe^3+/Fe^2+})$ e torna o salto nítido sem interferência amarela de clorocomplexos de \\ce{Fe(III)} (Skoog-Fund8 p. 524, 576 e Glossário p. G-13). 2) Na iodometria indireta, o amido só entra no amarelo-palha final porque concentrações altas de \\ce{I2} o decompõem irreversivelmente (p. 573). 3) Aquecer e filtrar o \\ce{KMnO4} em vidro sinterizado (nunca papel, que reage com \\ce{MnO4-}) elimina matéria orgânica e \\ce{MnO2(s)}, catalisador da decomposição (p. 576–578). 4) A coluna de \\ce{Ag(s)}/\\ce{HCl} (Walden) reduz \\ce{Fe^3+} a \\ce{Fe^2+} sem tocar em \\ce{TiO^2+} ou \\ce{Cr^3+} (Tab. 20.1, p. 570). Erro comum: confundir filtração em papel com vidro sinterizado no preparo do \\ce{KMnO4} ou adicionar amido logo no início da iodometria indireta.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed.: Cap. 18 (p. 524), Cap. 20 (Tab. 20.1 p. 570; amido p. 573; KMnO4 p. 576–578) e Glossário (p. G-13)",
+      "dados": "Funções químicas conferidas diretamente nas Seções 18C.7, 20A.1, 20B.2, 20C.1 e Glossário do Skoog-Fund8"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-redox",
+    "enunciado": "Após a dissolução ácida de um mineral de ilmenita em \\ce{HCl}, a solução contém uma mistura de \\ce{Fe^3+} e \\ce{TiO^2+}. Deseja-se quantificar seletivamente apenas o teor de ferro por titulação com solução padrão de \\ce{Ce^4+}, sem que o titânio consuma titulante. Qual estratégia de pré-tratamento em coluna resolve o problema segundo a seletividade dos redutores auxiliares?",
+    "alternativas": [
+      {
+        "texto": "Passar a solução em \\ce{HCl} por um redutor de Walden (\\ce{Ag(s)}/\\ce{HCl}), que reduz \\ce{Fe^3+} a \\ce{Fe^2+} mantendo \\ce{TiO^2+} intacto, e titular imediatamente com \\ce{Ce^4+}.",
+        "correta": true,
+        "porque": "Conforme a Tabela 20.1 do Skoog, na coluna de prata metálica em \\ce{HCl} (semirreação $\\ce{Ag(s) + Cl- -> AgCl(s) + e-}$), o \\ce{Fe^3+} é reduzido quantitativamente a \\ce{Fe^2+}, enquanto o \\ce{TiO^2+} permanece não reduzido em seu estado $\\text{Ti(IV)}$. Assim, o \\ce{Ce^4+} titula exclusivamente o \\ce{Fe^2+} (e tolera \\ce{HCl}, ao contrário do \\ce{KMnO4} sem proteção)."
+      },
+      {
+        "texto": "Passar a solução por um redutor de Jones (\\ce{Zn(Hg)}), que reduz \\ce{Fe^3+} a \\ce{Fe^2+} sem alterar o estado de oxidação de \\ce{TiO^2+}.",
+        "correta": false,
+        "porque": "O redutor de Jones é mais enérgico e reduz tanto \\ce{Fe^3+} quanto \\ce{TiO^2+} (convertendo-o a \\ce{Ti^3+}), fazendo com que a titulação seguinte meça a soma $\\text{Fe} + \\text{Ti}$, e não o ferro isoladamente."
+      },
+      {
+        "texto": "Passar uma alíquota pelo redutor de Jones e aerar a solução por alguns minutos antes de titular, oxidando apenas o \\ce{Fe^2+} e preservando o titânio reduzido.",
+        "correta": false,
+        "porque": "Inverte a reatividade frente ao oxigênio do ar: o \\ce{Ti^3+} é muito mais redutor ($E^\\circ(\\ce{TiO^2+/Ti^3+}) = +0{,}099\\ \\text{V}$) que o \\ce{Fe^2+} ($+0{,}771\\ \\text{V}$), oxidando-se rapidamente ao ar; além disso, oxidação pelo ar não deixaria \\ce{Fe^2+} intacto para titulação de ferro."
+      },
+      {
+        "texto": "Usar o redutor de Walden em meio exclusivo de \\ce{H2SO4} diluído (isento de \\ce{Cl-}) para evitar a formação de \\ce{AgCl(s)} na coluna e aumentar o poder redutor da prata.",
+        "correta": false,
+        "porque": "Sem íon cloreto, a prata metálica é um redutor fraco ($E^\\circ(\\ce{Ag+/Ag}) = +0{,}799\\ \\text{V}$) e não consegue reduzir \\ce{Fe^3+} ($+0{,}771\\ \\text{V}$). A coluna de Walden depende justamente da presença de \\ce{HCl} para precipitar \\ce{AgCl(s)} ($E^\\circ = +0{,}222\\ \\text{V}$) e viabilizar a redução."
+      }
+    ],
+    "dicas": [
+      "Compare os produtos do redutor de Walden (\\ce{Ag(s)}/\\ce{HCl}) e do redutor de Jones (\\ce{Zn(Hg)}) para \\ce{Fe^3+} e \\ce{TiO^2+} na Tabela 20.1 do Skoog.",
+      "Verifique por que a prata só reduz espécies como \\ce{Fe^3+} na presença de ácido clorídrico.",
+      "Lembre também que, se quiser dosar o titânio posteriormente, uma segunda alíquota pode passar pelo redutor de Jones (sob atmosfera inerte) para obter a soma $\\text{Fe} + \\text{Ti}$ e achar $\\text{Ti}$ por diferença."
+    ],
+    "resolucao": "Pela Tabela 20.1 do Skoog (p. 570), o redutor de Walden (\\ce{Ag(s)} em \\ce{HCl}) reduz \\ce{Fe^3+} a \\ce{Fe^2+}, mas **não reduz** \\ce{TiO^2+} (nem \\ce{Cr^3+}). O \\ce{Cl-} do meio é essencial para abaixar o potencial do eletrodo de prata de $+0{,}799\\ \\text{V}$ (\\ce{Ag+/Ag}) para $+0{,}222\\ \\text{V}$ (\\ce{AgCl/Ag}), tornando a redução do ferro quantitativa. Já o redutor de Jones (\\ce{Zn(Hg)}) reduz ambas as espécies (\\ce{Fe^3+ -> Fe^2+} e \\ce{TiO^2+ -> Ti^3+}). Além disso, o \\ce{Ce^4+} em \\ce{H2SO4} não oxida o \\ce{Cl-} da alíquota proveniente da coluna de Walden. Erro comum: acreditar que a coluna de Jones poupa o \\ce{TiO^2+} ou que a coluna de Walden funciona sem \\ce{HCl}.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 20, Seção 20A.1, Tabela 20.1 (p. 570–571) e Seção 20C.1 (p. 576)",
+      "dados": "Seletividade Walden vs. Jones para Fe3+ e TiO2+ (Tab. 20.1, p. 570); potenciais Ag+/Ag e AgCl/Ag (Ap. 5, p. A-14–A-15)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "slider",
+    "modulo": "volumetria-redox",
+    "enunciado": "Para determinar o teor de hipoclorito (\\ce{ClO-}) em uma água sanitária comercial, pipetaram-se $25{,}00\\ \\text{mL}$ da amostra para um balão volumétrico de $250{,}0\\ \\text{mL}$, completando o volume com água deionizada. Uma alíquota de $25{,}00\\ \\text{mL}$ dessa solução diluída foi acidificada, tratada com excesso de \\ce{KI} e titulada por iodometria indireta com \\ce{Na2S2O3} padronizado $0{,}0980\\ \\text{mol L}^{-1}$, gastando $17{,}40\\ \\text{mL}$ até o ponto final com amido adicionado próximo à viragem. Considerando $1\\ \\text{mol ClO}^- \\equiv 1\\ \\text{mol I}_3^- \\equiv 2\\ \\text{mol S}_2\\text{O}_3^{2-}$, ajuste o controle deslizante para a concentração molar de \\ce{ClO-} na água sanitária original (em $\\text{mol L}^{-1}$).",
+    "min": 0.1,
+    "max": 0.8,
+    "passo": 0.01,
+    "unidade": "mol/L",
+    "resposta": 0.34,
+    "tolerancia": 0.02,
+    "dicas": [
+      "Calcule primeiro os milimols de tiossulfato consumidos: $n(\\ce{S2O3^2-}) = V_{\\text{gasto}} \\times C_{\\text{S}_2\\text{O}_3^{2-}}$.",
+      "Divida $n(\\ce{S2O3^2-})$ por $2$ para obter os milimols de \\ce{ClO-} presentes na alíquota de $25{,}00\\ \\text{mL}$ da solução diluída ($\\ce{ClO- + 3I- + 2H+ -> Cl- + I3- + H2O}$ e $\\ce{I3- + 2S2O3^2- -> 3I- + S4O6^2-}$).",
+      "Multiplique a concentração encontrada na alíquota pelo fator de diluição ($250{,}0 / 25{,}00 = 10$) para retornar à água sanitária original."
+    ],
+    "resolucao": "1) Quantidade de tiossulfato gasta na alíquota: $n(\\ce{S2O3^2-}) = 17{,}40\\ \\text{mL} \\times 0{,}0980\\ \\text{mmol mL}^{-1} = 1{,}7052\\ \\text{mmol}$. 2) Pela estequiometria iodométrica ($1\\ \\text{mol ClO}^- \\equiv 1\\ \\text{mol I}_3^- \\equiv 2\\ \\text{mol S}_2\\text{O}_3^{2-}$), a alíquota de $25{,}00\\ \\text{mL}$ da solução diluída contém $n(\\ce{ClO-}) = 1{,}7052 / 2 = 0{,}8526\\ \\text{mmol}$, logo $[\\ce{ClO-}]_{\\text{dil}} = 0{,}8526 / 25{,}00 = 0{,}03410\\ \\text{mol L}^{-1}$. 3) Aplicando o fator de diluição $250{,}0 / 25{,}00 = 10{,}00$, a concentração na água sanitária original é $[\\ce{ClO-}] = 0{,}341\\ \\text{mol L}^{-1} \\approx 0{,}34\\ \\text{mol L}^{-1}$. Erro comum: esquecer o fator $1/2$ da estequiometria $\\ce{I3-}/\\ce{S2O3^2-}$ (o que dobraria o resultado para $0{,}68\\ \\text{mol L}^{-1}$) ou omitir o fator de diluição.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 20, Seção 20B.2, p. 572 (Eq. 20.1 e reações do hipoclorito em alvejantes)",
+      "dados": "Dados numéricos inéditos; estequiometria ClO- + 2 I- + 2 H+ -> Cl- + I2 + H2O e I2 + 2 S2O3^2- -> 2 I- + S4O6^2- (Skoog-Fund8 p. 572)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "diagrama",
+    "modulo": "volumetria-redox",
+    "enunciado": "Deseja-se escolher o indicador redox visual mais adequado para titular $50{,}00\\ \\text{mL}$ de \\ce{Fe^2+} $0{,}0500\\ \\text{mol L}^{-1}$ com \\ce{Ce^4+} $0{,}1000\\ \\text{mol L}^{-1}$ em meio constante de \\ce{H2SO4} $1{,}0\\ \\text{mol L}^{-1}$ ($E^{\\circ\\prime}(\\ce{Fe^3+/Fe^2+}) = +0{,}68\\ \\text{V}$; $E^{\\circ\\prime}(\\ce{Ce^4+/Ce^3+}) = +1{,}44\\ \\text{V}$). Preencha as etapas do diagnóstico para selecionar o indicador cuja janela de viragem cai integralmente dentro do salto agudo da titulação.",
+    "lacunas": [
+      {
+        "rotulo": "Potencial no ponto de equivalência (E_PE, vs. EPH) a 25 °C",
+        "opcoes": [
+          "+0,76 V",
+          "+1,06 V",
+          "+1,30 V"
+        ],
+        "correta": "+1,06 V"
+      },
+      {
+        "rotulo": "Intervalo aproximado do salto vertical a ±0,10 mL do PE (24,90 mL a 25,10 mL)",
+        "opcoes": [
+          "+0,64 V a +0,76 V",
+          "+0,82 V a +1,30 V",
+          "+1,36 V a +1,44 V"
+        ],
+        "correta": "+0,82 V a +1,30 V"
+      },
+      {
+        "rotulo": "Diagnóstico do azul de metileno (+0,53 V) e do ácido difenilaminossulfônico (+0,85 V)",
+        "opcoes": [
+          "Azul de metileno vira muito antes do PE; difenilaminossulfônico inicia a transição no pé do salto (≈ +0,82 V), abaixo do centro +1,06 V",
+          "Ambos possuem potenciais altos demais e só mudam de cor muito após 30,0 mL de titulante",
+          "Ambos dependem exclusivamente da presença de I₃⁻ livre para mudar de cor"
+        ],
+        "correta": "Azul de metileno vira muito antes do PE; difenilaminossulfônico inicia a transição no pé do salto (≈ +0,82 V), abaixo do centro +1,06 V"
+      },
+      {
+        "rotulo": "Indicador redox cuja faixa E°_In ± 0,059 V (+1,05 V a +1,17 V) cai integralmente dentro do salto",
+        "opcoes": [
+          "Ferroína (E_trans = +1,11 V em H₂SO₄ 1 M; n = 1)",
+          "Tetrassulfonato de índigo (E_trans = +0,36 V em ácido 1 M)",
+          "5-Nitro-1,10-fenantrolina-Fe(II) (E_trans = +1,25 V; limite superior +1,31 V extrapola o salto em 25,10 mL)"
+        ],
+        "correta": "Ferroína (E_trans = +1,11 V em H₂SO₄ 1 M; n = 1)"
+      }
+    ],
+    "dicas": [
+      "Como a estequiometria entre \\ce{Fe^2+} e \\ce{Ce^4+} é $1:1$, calcule $E_{\\text{PE}}$ pela média $(0{,}68 + 1{,}44)/2$.",
+      "Calcule os potenciais a $24{,}90\\ \\text{mL}$ (via Nernst de \\ce{Fe^3+/Fe^2+}, razão $249:1$) e a $25{,}10\\ \\text{mL}$ (via Nernst de \\ce{Ce^4+/Ce^3+}, razão $250:1$) para delimitar o salto de $\\pm 0{,}10\\ \\text{mL}$.",
+      "Verifique em qual candidato da Tabela 19.3 (p. 562) toda a faixa $E_{\\text{In}}^\\circ \\pm 0{,}059\\ \\text{V}$ fica contida entre $+0{,}82\\ \\text{V}$ e $+1{,}30\\ \\text{V}$."
+    ],
+    "resolucao": "Para $\\ce{Fe^2+} + \\ce{Ce^4+}$ em \\ce{H2SO4} $1{,}0\\ \\text{mol L}^{-1}$, $E_{\\text{PE}} = (0{,}68 + 1{,}44)/2 = +1{,}06\\ \\text{V}$. A $24{,}90\\ \\text{mL}$, $E = 0{,}68 - 0{,}0592\\log(1/249) = +0{,}82\\ \\text{V}$; a $25{,}10\\ \\text{mL}$, $E = 1{,}44 - 0{,}0592\\log(250/1) = +1{,}30\\ \\text{V}$ (Skoog-Fund8 Tabela 19.2, p. 551). O azul de metileno ($+0{,}53\\ \\text{V}$) e o tetrassulfonato de índigo ($+0{,}36\\ \\text{V}$) oxidam antes mesmo do início da titulação, e o ácido difenilaminossulfônico ($+0{,}85\\ \\text{V}$) situa-se na base inferior do salto ($+0{,}82\\ \\text{V}$). Já a **ferroína** ($E_{\\text{trans}} = +1{,}11\\ \\text{V}$, $n=1$, Tabela 19.3 [impressa 19.5], p. 562) exibe faixa $E_{\\text{In}}^\\circ \\pm 0{,}059\\ \\text{V}$ de $+1{,}05\\ \\text{V}$ a $+1{,}17\\ \\text{V}$, inteiramente centrada dentro do salto de $+0{,}82\\ \\text{V}$ a $+1{,}30\\ \\text{V}$, garantindo erro de titulação desprezível. (A 5-nitroferroína a $+1{,}25\\ \\text{V}$ alcançaria $+1{,}31\\ \\text{V}$, já além de $25{,}10\\ \\text{mL}$.)",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 19: Tabela 19.2 (p. 551) e Seção 19E.1, Eq. 19.13 e Tabela 19.3 [impressa 19.5] (p. 561–563)",
+      "dados": "Potenciais da curva Fe2+/Ce4+ em H2SO4 1 M (Tab. 19.2, p. 551); potenciais de transição dos indicadores (Tab. 19.3 [19.5], p. 562)"
+    },
+    "revisao": "ia"
+  }
+]

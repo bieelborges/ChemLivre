@@ -1,0 +1,79 @@
+[
+  {
+    "id": "faixa-de-viragem",
+    "termo": "Faixa de viragem do indicador",
+    "nome": "Faixa de viragem do indicador",
+    "definicao": "Intervalo de pH em que um indicador ácido-base exibe mudança visual contínua entre sua forma ácida (HIn) e sua base conjugada (In⁻). Para o olho humano médio (razão [HIn]/[In⁻] de ~10:1 a 1:10), situa-se em torno de pK_In ± 1.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 14, Seção 14A, Eq. 14.3 e Fig. 14.2, p. 375–376 (Tabela 14.1, p. 377)",
+    "revisao": "ia",
+    "modulo_principal": "analitica/volumetria-acido-base",
+    "cena": "indicadores",
+    "tambem_em": []
+  },
+  {
+    "id": "capacidade-tamponante",
+    "termo": "Capacidade tamponante (β)",
+    "nome": "Capacidade tamponante (β)",
+    "definicao": "Resistência a variações de pH: moles por litro de ácido ou base forte que mudam o pH em 1,00 unidade (β = dc_b/dpH = −dc_a/dpH). Cresce com a concentração total e tem máximo em pH = pK_a.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 9, Seção 9C.2, p. 260–261 (Fig. 9.6, p. 261)",
+    "revisao": "ia",
+    "modulo_principal": "analitica/volumetria-acido-base",
+    "cena": "tampao-e-capacidade",
+    "tambem_em": []
+  },
+  {
+    "id": "meia-equivalencia",
+    "termo": "Ponto de meia-equivalência",
+    "nome": "Ponto de meia-equivalência",
+    "definicao": "Instante da titulação em que metade do ácido ou base fraca foi neutralizada (V = ½ V_eq). Nessa condição, [HA] ≈ [A⁻] (α₀ = α₁ = 0,5), a capacidade tamponante é máxima e pH ≈ pK_a (ou pOH ≈ pK_b).",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 14, Seção 14C e Recuadro 14.3, p. 386 (e Fig. 14.8, p. 392)",
+    "revisao": "ia",
+    "modulo_principal": "analitica/volumetria-acido-base",
+    "cena": "tampao-e-capacidade",
+    "tambem_em": []
+  },
+  {
+    "id": "especie-anfiprotica",
+    "termo": "Espécie anfiprótica",
+    "nome": "Espécie anfiprótica",
+    "definicao": "Espécie capaz de doar (ácido de Brønsted) e aceitar (base de Brønsted) prótons, como o íon HA⁻ de um sal NaHA. Quando c/K_a1 ≫ 1 e K_a2·c ≫ K_w, seu pH aproxima ½(pK_a1 + pK_a2).",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 15, Seção 15D, Eqs. 15.8–15.16, p. 409–413 (e Seção 15G, p. 423–424)",
+    "revisao": "ia",
+    "modulo_principal": "analitica/volumetria-acido-base",
+    "cena": "poliproticos-e-anfiproticos",
+    "tambem_em": []
+  },
+  {
+    "id": "diagrama-log-c-ph",
+    "termo": "Diagrama log C–pH",
+    "nome": "Diagrama log C–pH",
+    "definicao": "Gráfico do logaritmo das concentrações de equilíbrio de todas as espécies ácido-base (mais H₃O⁺ e OH⁻) versus pH a concentração total c_T fixa. Cruzamentos e balanços protônicos permitem ler o pH graficamente.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 15, Seção 15H, Recuadro 15.4 e Fig. 15R.1, p. 428–430",
+    "revisao": "ia",
+    "modulo_principal": "analitica/volumetria-acido-base",
+    "cena": "diagramas-alfa-e-log-c",
+    "tambem_em": []
+  },
+  {
+    "id": "erro-de-carbonato",
+    "termo": "Erro de carbonato",
+    "nome": "Erro de carbonato",
+    "definicao": "Erro sistemático negativo na concentração efetiva de NaOH ou KOH padronizado após absorver CO₂ (2 OH⁻ + CO₂ → CO₃²⁻ + H₂O) usando fenolftaleína, pois cada CO₃²⁻ consome só 1 H₃O⁺ até HCO₃⁻ em vez de 2.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 16, Seção 16A.3 e Exemplo 16.2, p. 439–440",
+    "revisao": "ia",
+    "modulo_principal": "analitica/volumetria-acido-base",
+    "cena": "padroes-e-aplicacoes",
+    "tambem_em": []
+  },
+  {
+    "id": "metodo-de-kjeldahl",
+    "termo": "Método de Kjeldahl",
+    "nome": "Método de Kjeldahl",
+    "definicao": "Procedimento volumétrico clássico para nitrogênio orgânico e proteínas: a amostra é digerida em H₂SO₄ concentrado quente (convertendo N de aminas e amidas em NH₄⁺), alcalinizada para destilar NH₃ em excesso conhecido de ácido padrão e retrotitulada com base padrão.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 16, Seção 16B.1 e Exemplo 16.3, p. 442–444",
+    "revisao": "ia",
+    "modulo_principal": "analitica/volumetria-acido-base",
+    "cena": "padroes-e-aplicacoes",
+    "tambem_em": []
+  }
+]

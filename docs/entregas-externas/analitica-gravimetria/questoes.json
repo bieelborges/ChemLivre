@@ -1,0 +1,198 @@
+[
+  {
+    "tipo": "arrastar",
+    "modulo": "gravimetria",
+    "enunciado": "Na rotina gravimétrica, cada cuidado experimental na bancada atua sobre um mecanismo físico-químico específico que comprometeria a retenção no filtro ou a pureza do sólido. Associe cada prática de laboratório ao fenômeno que ela corrige ou evita.",
+    "itens": [
+      {
+        "id": "lavar-hno3",
+        "texto": "Lavar o coágulo de AgCl com solução diluída de HNO₃ em vez de água pura"
+      },
+      {
+        "id": "ureia-quente",
+        "texto": "Aquecer uma solução ácida de Fe(III) com ureia próximo de 100 °C em vez de gotejar NH₃"
+      },
+      {
+        "id": "digestao-baso4",
+        "texto": "Manter o precipitado cristalino de BaSO₄ aquecido em repouso na água-mãe antes de filtrar"
+      },
+      {
+        "id": "reprecipitar-oxido",
+        "texto": "Filtrar um óxido hidratado gelatinoso (como Al₂O₃·xH₂O), redissolvê-lo em ácido e precipitar novamente"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "peptizacao",
+        "texto": "Peptização: expansão da dupla camada elétrica que dispersaria o coloide através do filtro"
+      },
+      {
+        "id": "excesso-local-q",
+        "texto": "Excesso local de Q: picos momentâneos de supersaturação relativa no ponto de entrada do reagente"
+      },
+      {
+        "id": "oclusao-area",
+        "texto": "Oclusão e defeitos superficiais: cavidades com íons estranhos e solvente presos em cristais em crescimento"
+      },
+      {
+        "id": "adsorcao-matriz",
+        "texto": "Adsorção de cátions estranhos: contaminação superficial intensa em sólidos de enorme área específica"
+      }
+    ],
+    "resposta": {
+      "lavar-hno3": "peptizacao",
+      "ureia-quente": "excesso-local-q",
+      "digestao-baso4": "oclusao-area",
+      "reprecipitar-oxido": "adsorcao-matriz"
+    },
+    "dicas": [
+      "Pense no papel do eletrólito na dupla camada elétrica durante a lavagem de um coloide coagulado como AgCl.",
+      "Compare uma reação homogênea lenta em todo o frasco (ureia) com a adição externa localizada de base.",
+      "A digestão na água-mãe quente promove dissolução e recristalização lentas; já a reprecipitação reduz drasticamente a concentração do interferente em solução."
+    ],
+    "resolucao": "Lavar AgCl coagulado com HNO₃ diluído fornece um eletrólito volátil que mantém a camada difusa comprimida, evitando a peptização sem deixar resíduo após a secagem (Skoog, Fundamentos, 8ª ed., p. 323). Hidrolisar ureia a quente gera OH⁻ de maneira uniforme em todo o volume, eliminando excessos locais de concentração Q (p. 327). Manter BaSO₄ aquecido na água-mãe (digestão) favorece dissolução e recristalização contínuas, fechando bolsões de oclusão e reduzindo a área superficial (p. 323–326). Já a reprecipitação diminui a concentração do interferente na segunda precipitação, abatendo fortemente a adsorção superficial em óxidos hidratados coloidais (p. 326).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12, p. 323–327"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "gravimetria",
+    "enunciado": "Para determinar sulfato em uma amostra aquosa por precipitação como SrSO₄ (sal cristalino pouco solúvel), um analista quer maximizar o tamanho médio dos cristais e facilitar a filtração. Com base na equação de supersaturação relativa de von Weimarn, SSR = (Q − S)/S, qual procedimento atinge melhor esse objetivo?",
+    "alternativas": [
+      {
+        "texto": "Trabalhar com soluções diluídas de analito e precipitante, aquecer o meio e gotejar o reagente lentamente sob agitação vigorosa.",
+        "correta": true,
+        "porque": "Diluir as soluções e gotejar devagar sob agitação reduz a concentração instantânea Q no meio, enquanto o aquecimento eleva a solubilidade de equilíbrio S. Ambos os efeitos diminuem (Q − S)/S, fazendo a velocidade de crescimento de partícula superar a de nucleação e formando cristais maiores."
+      },
+      {
+        "texto": "Concentrar ao máximo a solução da amostra, resfriá-la em banho de gelo e verter rapidamente um grande excesso do precipitante.",
+        "correta": false,
+        "porque": "Concentrar o reagente e adicioná-lo rapidamente eleva Q, enquanto o resfriamento diminui S. Isso dispara a supersaturação relativa (Q − S)/S, fazendo a nucleação dominar e gerando um precipitado finamente dividido ou coloidal difícil de filtrar."
+      },
+      {
+        "texto": "Resfriar a mistura a 0 °C antes de iniciar o gotejamento para reduzir S e forçar a formação imediata de cristais densos.",
+        "correta": false,
+        "porque": "Reduzir S mantendo Q apreciável aumenta a razão (Q − S)/S, pois S está no denominador e no termo subtraído. Em supersaturação relativa alta formam-se muitos núcleos pequenos simultaneamente, prejudicando o crescimento cristalino."
+      },
+      {
+        "texto": "Manter o meio aquecido, porém despejar toda a solução concentrada do precipitante de uma só vez para acelerar a etapa de crescimento.",
+        "correta": false,
+        "porque": "Embora o aquecimento aumente S, o despejo rápido de solução concentrada cria um pico severo de Q na região de mistura, elevando localmente (Q − S)/S e provocando nucleação em massa antes que os cristais cresçam."
+      }
+    ],
+    "dicas": [
+      "Observe na expressão SSR = (Q − S)/S o que precisa diminuir (numerador) e o que precisa aumentar (denominador) para reduzir a supersaturação relativa.",
+      "Partículas grandes surgem quando o crescimento sobre núcleos existentes supera a formação de novos núcleos.",
+      "Pense em como diluição, velocidade de adição, agitação e temperatura alteram Q e S separadamente."
+    ],
+    "resolucao": "Pela equação de von Weimarn, SSR = (Q − S)/S, partículas cristalinas grandes e puras são favorecidas quando a supersaturação relativa permanece baixa durante a precipitação, de modo que o crescimento de partícula domine sobre a nucleação (Skoog, Fundamentos, 8ª ed., p. 319–320). Na bancada, minimiza-se Q usando soluções diluídas e adição lenta com boa agitação, e aumenta-se S aquecendo a solução (p. 320 e 323).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12, Seção 12A.2 e 12A.4, p. 319–320 e 323"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "slider",
+    "modulo": "gravimetria",
+    "enunciado": "Uma amostra de 0,4820 g de uma liga metálica resistente à corrosão foi dissolvida em ácido e tratada em meio levemente amoniacal com excesso de dimetilglioxima (H₂DMG). Após filtração, lavagem e secagem a 110 °C até massa constante, obteve-se 0,3164 g de bis(dimetilglioximato)níquel(II) anidro, Ni(HC₄H₆N₂O₂)₂ (MM = 288,91 g/mol; MM(Ni) = 58,6934 g/mol). Ajuste o teor percentual em massa (% m/m) de níquel na liga.",
+    "min": 0,
+    "max": 50,
+    "passo": 0.1,
+    "unidade": "%",
+    "resposta": 13.3,
+    "tolerancia": 0.2,
+    "dicas": [
+      "Cada mol de Ni(HC₄H₆N₂O₂)₂ contém exatamente 1 mol de átomos de Ni, logo a razão estequiométrica a/b vale 1.",
+      "Calcule primeiro o fator gravimétrico: FG = MM(Ni) / MM(Ni(DMG)₂) = 58,6934 / 288,91.",
+      "Multiplique a massa seca do precipitado (0,3164 g) pelo FG para achar a massa de Ni, divida pela massa da liga (0,4820 g) e multiplique por 100%."
+    ],
+    "resolucao": "Pela estequiometria da reação Ni²⁺ + 2 H₂DMG → Ni(HC₄H₆N₂O₂)₂ + 2 H⁺, 1 mol do quelato pesado corresponde a 1 mol de Ni. O fator gravimétrico é FG = 58,6934 / 288,9146 = 0,203151. A massa de níquel na amostra vale m(Ni) = 0,3164 g × 0,203151 = 0,064277 g. Dividindo pela massa da liga: % Ni = (0,064277 / 0,4820) × 100% = 13,34% (≈ 13,3%).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12, p. 329–330 e 334 (reação e secagem de Ni(DMG)₂)",
+      "dados": "Massas atômicas padrão IUPAC: CRC Handbook, 84ª ed., p. 1-12 a 1-14 (via src/data/estrutura-atomica.json); massa de amostra e precipitado autorais inéditas"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "diagrama",
+    "modulo": "gravimetria",
+    "enunciado": "Durante a análise termogravimétrica (TG) de oxalato de cálcio monoidratado puro (CaC₂O₄·H₂O, 146,11 g/mol) sob aquecimento contínuo até a formação de óxido de cálcio, a curva apresenta três perdas sucessivas de massa entre patamares estáveis. Complete o esquema identificando os compostos liberados e as formas pesáveis obtidas.",
+    "lacunas": [
+      {
+        "rotulo": "1ª decomposição (a ~225 °C), com perda de 12,33% da massa inicial, libera:",
+        "opcoes": ["H₂O", "CO", "CO₂"],
+        "correta": "H₂O"
+      },
+      {
+        "rotulo": "2ª decomposição (em torno de 450 °C), com perda adicional de 19,17% em relação à massa inicial, libera:",
+        "opcoes": ["CO", "CO₂", "H₂O"],
+        "correta": "CO"
+      },
+      {
+        "rotulo": "No patamar intermediário estável logo após a segunda perda, a forma pesável sólida é:",
+        "opcoes": ["CaCO₃", "CaC₂O₄", "CaO"],
+        "correta": "CaCO₃"
+      },
+      {
+        "rotulo": "Na etapa final, a conversão até o patamar de CaO (38,38% da massa inicial) libera:",
+        "opcoes": ["CO₂", "CO", "O₂"],
+        "correta": "CO₂"
+      }
+    ],
+    "dicas": [
+      "A primeira perda térmica de um sal hidratado remove a água de cristalização, formando o sal anidro CaC₂O₄.",
+      "Na segunda etapa, o íon oxalato (C₂O₄²⁻) decompõe-se em carbonato (CO₃²⁻) liberando um gás com razão molar C:O igual a 1:1 (28,01 g/mol ÷ 146,11 g/mol = 19,17%).",
+      "Por fim, a calcinação do carbonato de cálcio em alta temperatura libera dióxido de carbono (44,01 g/mol ÷ 146,11 g/mol = 30,12%) e deixa óxido de cálcio."
+    ],
+    "resolucao": "O aquecimento do CaC₂O₄·H₂O segue três etapas estequiométricas nítidas: (1) desidratação a ~225 °C liberando H₂O (−12,33%) para gerar CaC₂O₄ anidro; (2) decomposição em torno de 450 °C liberando CO (−19,17%) para formar o patamar de CaCO₃ (68,50% da massa inicial); (3) calcinação final liberando CO₂ (−30,12%) para atingir o patamar de CaO (38,38% da massa inicial). As duas últimas fases (CaCO₃ e CaO) funcionam como formas pesáveis gravimétricas, exigindo controle rigoroso da temperatura do forno (Skoog, Fundamentos, 8ª ed., p. 328; Skoog, Princípios de Análise Instrumental, 5ª ed., p. 706–707, Fig. 31-5).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Fig. 12.6, p. 328; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., Seção 31A, p. 706–707 (Fig. 31-5)",
+      "dados": "Perdas percentuais estequiométricas calculadas das massas atômicas IUPAC (CRC 84ª ed., p. 1-12 a 1-14): 12,33% H₂O, 19,17% CO, 30,12% CO₂"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "gravimetria",
+    "enunciado": "Um laboratório analisa traços de níquel em ligas especiais usando dimetilglioxima (DMG) para precipitar Ni(HC₄H₆N₂O₂)₂ (MM = 288,91 g/mol), em vez de pesar o metal após redução eletrolítica como Ni metálico (MM = 58,69 g/mol). Por que o uso desse quelante orgânico reduz o erro relativo de pesagem quando a quantidade em mol de Ni²⁺ é pequena?",
+    "alternativas": [
+      {
+        "texto": "Porque a elevada massa molar do quelato resulta em um fator gravimétrico pequeno (FG = 0,2032), amplificando quase cinco vezes a massa medida na balança para a mesma quantidade de Ni e diluindo a incerteza absoluta da pesagem.",
+        "correta": true,
+        "porque": "A incerteza absoluta de leitura da balança analítica (±Δm) permanece praticamente constante. Como m(Ni(DMG)₂) = m(Ni)/FG ≈ 4,92 × m(Ni), a razão Δm/m_pesada cai na mesma proporção, reduzindo o erro relativo da determinação de pequenas quantidades do metal."
+      },
+      {
+        "texto": "Porque a dimetilglioxima aumenta o fator gravimétrico para valores acima de 1, tornando o precipitado mais denso e eliminando a necessidade de secar em estufa.",
+        "correta": false,
+        "porque": "O fator gravimétrico vale MM(Ni)/MM(Ni(DMG)₂) = 0,2032, ou seja, é bem menor que 1, não maior. Além disso, o precipitado ainda precisa ser seco a 110 °C até massa constante para garantir estequiometria definida."
+      },
+      {
+        "texto": "Porque o complexo orgânico precipita instantaneamente em elevada supersaturação relativa, formando cristais gigantes livres de qualquer retenção de água.",
+        "correta": false,
+        "porque": "O precipitado de Ni(DMG)₂ não é formado de cristais grandes e densos, mas sim como um sólido volumoso com tendência a subir pelas paredes do recipiente, razão pela qual se restringe a pequenas massas de níquel."
+      },
+      {
+        "texto": "Porque a quelação altera a massa atômica do níquel ligado e elimina erros sistemáticos de coprecipitação por completo, independentemente da matriz.",
+        "correta": false,
+        "porque": "A massa molar do elemento níquel não muda na coordenação, e embora a seletividade da DMG reduza interferências de outros cátions em meio levemente alcalino, a vantagem específica sobre o erro relativo de pesagem decorre da amplificação de massa (baixo FG)."
+      }
+    ],
+    "dicas": [
+      "Compare a massa do sólido colocado no prato da balança com a massa de Ni puro contida nele usando FG = MM(Ni)/MM(Ni(DMG)₂).",
+      "Lembre que o erro relativo de uma pesagem é a incerteza absoluta da balança dividida pela massa total pesada."
+    ],
+    "resolucao": "Como cada mol de Ni²⁺ (58,6934 g) gera 1 mol de Ni(HC₄H₆N₂O₂)₂ (288,91 g), o fator gravimétrico é pequeno (FG = 0,2032), multiplicando por cerca de 4,92 a massa física levada à balança analítica (Skoog, Fundamentos, 8ª ed., p. 329–330 e 334). Para uma incerteza fixa da balança, uma massa maior de sólido pesado reduz o erro relativo (Δm/m) em pequenas quantidades de analito.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12, p. 329–330 e 334",
+      "dados": "MM(Ni) = 58,6934 g/mol e MM(Ni(DMG)₂) = 288,9146 g/mol pelas massas atômicas IUPAC (CRC 84ª ed., p. 1-12 a 1-14)"
+    },
+    "revisao": "ia"
+  }
+]

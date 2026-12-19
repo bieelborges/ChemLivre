@@ -1,0 +1,200 @@
+---
+numero: 4
+titulo: "Análise qualitativa: separação sistemática de cátions e ânions"
+slug: analise-qualitativa
+area: acidos
+resumo: "Marcha analítica dos cinco grupos de cátions, controle de pH na precipitação de sulfetos, redissolução seletiva por anfoterismo e complexação, ensaio de chama e matriz lógica de ânions."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 4 de Química Analítica (/analitica/analise-qualitativa) no formato "visual primeiro".
+  Entrega externa preparada para integração pelo Claude Code (sem editar src/).
+  Cada cena tem figura interativa e legenda <= 50 palavras; a fundamentação completa e as páginas
+  conferidas ficam em EntendaMelhor. Texto 100% autoral em pt-BR (padrão ensino superior).
+
+  Base bibliográfica conferida em referencias-texto/:
+  - Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Thomson, 2005:
+    Seção 11A (p. 285–286), Seção 11B (p. 295–297), Seção 11C (p. 304–308), Tab. 12.1 (p. 328),
+    Seção 13F (p. 364–365), Seção 24D (p. 745), Seção 28B (p. 863–864), Seção 30A (p. 918–921),
+    Apêndice 2 (p. A-7 a A-9), Apêndice 3 (p. A-9 a A-10), Apêndice 4 (p. A-11 a A-12).
+  - Atkins e Jones, Princípios de Química, Bookman, reimp. 2002:
+    Seção 10.1 (p. 516), Seções 11.10–11.16 (p. 584–595).
+  - Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005:
+    Seção 6.8 (p. 173), Seção 6.9 (p. 176), Seção 6.12 (p. 179), Seção 10.3 (p. 260–261),
+    Seção 11.3 (p. 279), Seção 14.8 (p. 412), Seções 21.12–21.13 (p. 637, 640), Seção 22.13 (p. 692).
+  - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014:
+    Seção 9.1, p. 307 ([Cu(NH₃)₄(H₂O)₂]²⁺) e Seção 10.1.1, p. 349 ([Fe(SCN)(H₂O)₅]²⁺ e [Cu(NH₃)₄(H₂O)₂]²⁺) — conferido via PDF − 15.
+  - CRC Handbook of Chemistry and Physics (texto local © 2000 / 84ª ed.):
+    pKa inorgânicos p. 8-43 (PDF p. 1240–1241); solubilidade térmica do PbCl₂ p. 8-118 (PDF p. 1311);
+    Solubility Chart p. 8-115 a 8-117 (PDF p. 1317–1319); Solubility Product Constants (PDF p. 1313–1316;
+    numeração impressa da tabela não aparece no texto extraído [PENDENTE_FONTE]).
+  - NIST ASD (comprimentos de onda além de Na 589 nm, K ~404 nm e Ca 423 nm): [PENDENTE_FONTE].
+
+  Integração pelo Claude Code:
+  - Os componentes abaixo correspondem ao contrato docs/contratos/analitica-qualitativa.md.
+  - Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+  - Questões: importar de src/content/questoes/analise-qualitativa-01..05.json.
+*/}
+
+import BancadaMarchaAnalitica from '../../components/analitica-qualitativa/BancadaMarchaAnalitica.svelte';
+import SeletorPhSulfetos from '../../components/analitica-qualitativa/SeletorPhSulfetos.svelte';
+import MatrizAnions from '../../components/analitica-qualitativa/MatrizAnions.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Por que a ordem dos reagentes decide a separação?" ancora>
+  <BancadaMarchaAnalitica
+    client:visible
+    modo="marcha-completa"
+    descricao="Bancada interativa de marcha analítica de cátions: tubos contendo uma mistura desconhecida recebem sequencialmente HCl diluído (Grupo I), H₂S ou tioacetamida em pH 0,5 (Grupo II), H₂S em tampão NH₃/NH₄⁺ pH 9 (Grupo III), (NH₄)₂CO₃ (Grupo IV) e ensaio de chama no sobrenadante final (Grupo V). Após cada adição, o botão Centrifugar separa o precipitado sólido do sobrenadante líquido e ilumina o ramo correspondente da árvore de grupos; inverter a ordem dispara um alerta de coprecipitação simultânea."
+  />
+  <Legenda>
+    Na <Termo id="marcha-analitica">marcha analítica</Termo>, cada <Termo id="reagente-de-grupo">reagente de grupo</Termo> remove uma classe de cátions por ordem crescente de solubilidade; pular etapas provoca coprecipitação em massa.
+  </Legenda>
+  <EntendaMelhor titulo="A lógica termodinâmica e operacional da marcha de cátions">
+    Em uma mistura desconhecida, quase nenhum reagente identifica um único íon isolado sem sofrer interferência dos demais. Por isso, a análise qualitativa clássica organiza os cátions em cinco grupos analíticos, separados em sequência rigorosa do precipitante mais seletivo para o menos seletivo *(Skoog, 8ª ed., Seção 30A, p. 918–921)*.
+
+    **A sequência dos cinco grupos.** Primeiro, $\text{HCl}$ diluído remove exclusivamente os cloretos de baixíssimo $K_{ps}$ (Grupo I: $\text{Ag}^+$, $\text{Pb}^{2+}$, $\text{Hg}_2^{2+}$), já que a maioria dos outros cloretos metálicos é solúvel *(Atkins e Jones, Seção 11.16, p. 593)*. Em seguida, no sobrenadante ácido ($\text{pH } \approx 0{,}5$, ou $0{,}3\text{ M}$ em $\text{HCl}$), o sulfeto precipita apenas os sulfetos ultrainsolúveis do Grupo II ($\text{CuS}$, $\text{CdS}$, $\text{PbS}$, $\text{Bi}_2\text{S}_3$, $\text{HgS}$). Só depois de descartado o precipitado do Grupo II é que o meio passa a básico ($\text{pH } 9$, tampão $\text{NH}_3/\text{NH}_4^+$) para precipitar os sulfetos e hidróxidos do Grupo III ($\text{ZnS}$, $\text{FeS}$, $\text{MnS}$, $\text{NiS}$, $\text{CoS}$, $\text{Al(OH)}_3$, $\text{Cr(OH)}_3$, $\text{Fe(OH)}_3$) *(Skoog, Tab. 30.2 e 30.3, p. 919–920)*.
+
+    **Por que não começar pelos carbonatos?** Como observa Skoog *(Seção 30A.3, p. 920)*, íons como $\text{CO}_3^{2-}$ e $\text{PO}_4^{3-}$ têm baixíssima seletividade e precipitam praticamente todos os metais pesados e de transição além dos alcalino-terrosos. Jogar $(\text{NH}_4)_2\text{CO}_3$ na mistura inicial derruba $\text{Ag}_2\text{CO}_3$ ($K_{ps} = 8{,}1 \times 10^{-12}$), $\text{Fe(OH)}_3$ ($K_{ps} = 2 \times 10^{-39}$) e $\text{BaCO}_3$ ($K_{ps} = 5{,}0 \times 10^{-9}$) no mesmo tubo *(Skoog, Apêndice 2, p. A-7 a A-8)*, destruindo o esquema.
+
+    **Limites reais de bancada.** O cálculo de $K_{ps}$ prevê a viabilidade termodinâmica da separação, mas na prática ocorrem coprecipitação por adsorção/oclusão e lentidão cinética na nucleação de alguns sulfetos *(Skoog, Seção 30A, p. 918–920)*. A centrifugação vigorosa e a lavagem do precipitado antes de avançar ao próximo grupo reduzem o arraste entre etapas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="grupo-i-cloretos" titulo="Grupo I (Cl⁻): temperatura, complexação e desproporcionamento">
+  <BancadaMarchaAnalitica
+    client:visible
+    foco="grupo-1"
+    descricao="Bancada do Grupo I: tubo contendo precipitado branco misto de AgCl, PbCl₂ e Hg₂Cl₂. Ao acionar Água Quente (100 °C), apenas o PbCl₂ se dissolve e segue para o sobrenadante, gerando precipitado amarelo de PbCrO₄ com cromato. Ao adicionar NH₃ aquosa ao sólido restante, o AgCl dissolve como [Ag(NH₃)₂]⁺ (reprecipitando AgCl branco com HNO₃), enquanto o Hg₂Cl₂ escurece formando uma massa cinza de Hg(l) preto e HgNH₂Cl(s) branco."
+  />
+  <Legenda>
+    No Grupo I, água fervente extrai $\text{PbCl}_2$; em seguida, $\text{NH}_3$ aquosa separa $\text{AgCl}$ solúvel como aminocomplexo do calomelano ($\text{Hg}_2\text{Cl}_2$), que escurece por desproporcionamento.
+  </Legenda>
+  <EntendaMelhor titulo="Separando Ag⁺, Pb²⁺ e Hg₂²⁺ dentro do precipitado de cloretos">
+    Ao tratar a amostra original com $\text{HCl}$ diluído frio, apenas $\text{AgCl}$ ($K_{ps} = 1{,}82 \times 10^{-10}$), $\text{Hg}_2\text{Cl}_2$ ($K_{ps} = 1{,}2 \times 10^{-18}$) e $\text{PbCl}_2$ ($K_{ps} = 1{,}7 \times 10^{-5}$) precipitam como sólidos brancos *(Skoog, Apêndice 2, p. A-7; Atkins e Jones, Tab. 11.7, p. 593)*. Convém evitar grande excesso de $\text{HCl}$ concentrado, pois altas concentrações de $\text{Cl}^-$ redissolvem parte dos sólidos formando clorocomplexos solúveis como $\text{[AgCl}_2]^-$ ($\log \beta_2 = 5{,}25$) e $\text{[PbCl}_3]^-$ ($\log \beta_3 = 1{,}8$) *(Skoog, Apêndice 4, p. A-11; Atkins e Jones, p. 593)*.
+
+    **1. Extração térmica do $\text{PbCl}_2$.** A solubilidade do $\text{PbCl}_2$ em água cresce mais de cinco vezes entre $0\ ^\circ\text{C}$ ($0{,}66\%\text{ m/m}$) e $100\ ^\circ\text{C}$ ($3{,}42\%\text{ m/m}$) *(CRC Handbook, p. 8-118)*. Lavar o precipitado misto com água fervente transfere $\text{Pb}^{2+}$ para o sobrenadante quente; ao adicionar $\text{CrO}_4^{2-}$, forma-se um **precipitado amarelo brilhante de $\text{PbCrO}_4$** ($K_{ps} = 3 \times 10^{-13}$, Skoog p. A-7) *(Atkins e Jones, p. 593)*. Como parte do $\text{Pb}^{2+}$ ainda pode permanecer em solução após a etapa fria, traços residuais de chumbo costumam aparecer também no Grupo II como $\text{PbS}$ preto ($K_{ps} = 3 \times 10^{-28}$, Skoog p. A-8).
+
+    **2. $\text{AgCl}$ versus $\text{Hg}_2\text{Cl}_2$ diante de $\text{NH}_3(\text{aq})$.** Sobre o sólido lavado restante ($\text{AgCl} + \text{Hg}_2\text{Cl}_2$), a adição de amônia aquosa produz dois fenômenos opostos *(Atkins e Jones, p. 593–594, Fig. 11.23)*:
+    - O $\text{AgCl}$ dissolve-se porque $\text{Ag}^+$ forma o complexo linear incolor $\text{[Ag(NH}_3)_2]^+$ ($\log \beta_2 = 7{,}22$, Skoog p. A-11; $K_f = 1{,}6 \times 10^7$, Atkins p. 592), reduzindo $[\text{Ag}^+]$ livre abaixo do necessário para sustentar o sólido *(Housecroft, Seção 6.12, p. 179)*. Acidificar o sobrenadante com $\text{HNO}_3$ protona a amônia a $\text{NH}_4^+$ e **reprecipita $\text{AgCl}$ branco** (confirmação da prata).
+    - O $\text{Hg}_2\text{Cl}_2$ (calomelano) não dissolve; em contato com $\text{NH}_3$, sofre desproporcionamento redox produzindo um **sólido branco de $\text{HgNH}_2\text{Cl}$ misturado a $\text{Hg(l)}$ metálico preto** finamente dividido, o que confere cor cinza-escura a preta ao resíduo: $\text{Hg}_2\text{Cl}_2(\text{s}) + 2\,\text{NH}_3(\text{aq}) \to \text{Hg}(\text{l}) + \text{HgNH}_2\text{Cl}(\text{s}) + \text{NH}_4^+(\text{aq}) + \text{Cl}^-(\text{aq})$ *(Atkins e Jones, p. 594)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="interruptor-ph-sulfetos" titulo="O interruptor de pH dos sulfetos: Grupo II × Grupo III">
+  <SeletorPhSulfetos
+    client:visible
+    cH2S={0.10}
+    cMetal={0.01}
+    descricao="Controle deslizante de pH (de 0 a 11) para solução saturada de H₂S 0,10 M contendo íons divalentes a 0,010 M. À medida que o pH sobe, a concentração livre de S²⁻ aumenta 20 ordens de grandeza e cruza em sequência os limiares de Kps de CuS (preto), CdS (amarelo), PbS (preto), ZnS (branco), FeS (preto) e MnS (rosa), acendendo cada tubo no momento da precipitação."
+  />
+  <Legenda>
+    Deslize o pH de 0 a 11: $[\text{S}^{2-}]$ varia mais de 20 ordens de grandeza, separando os sulfetos do Grupo II ($\text{pH } 0{,}5$) dos do Grupo III ($\text{pH } 9$).
+  </Legenda>
+  <EntendaMelhor titulo="Equilíbrio do H₂S, hidrólise da tioacetamida e cálculo do corte ácido/básico">
+    O íon sulfeto ($\text{S}^{2-}$) forma sólidos pouco solúveis cujos $K_{ps}$ abrangem dezenas de ordens de grandeza *(Skoog, Seção 11C.2, p. 305)*. Como o $\text{H}_2\text{S}$ é um ácido diprótico fraco, a fração efetivamente presente como $\text{S}^{2-}$ livre depende do quadrado de $[\text{H}_3\text{O}^+]$ *(Skoog, p. 306, Eq. 11.42)*.
+
+    **A equação mestra do pH.** Em uma solução mantida saturada com $\text{H}_2\text{S}$ ($[\text{H}_2\text{S}] \approx 0{,}10\text{ M}$ a $25\ ^\circ\text{C}$), Skoog adota $K_1 = 9{,}6 \times 10^{-8}$ e $K_2 = 1{,}3 \times 10^{-14}$ ($K_1 K_2 = 1{,}2 \times 10^{-21}$, p. 305–306 e Apêndice 3, p. A-10). Multiplicando as duas dissociações e aproximando $[\text{H}_2\text{S}] \approx 0{,}10\text{ M}$ em meio ácido/neutro, resulta:
+
+    $$[\text{S}^{2-}] = \frac{1{,}2 \times 10^{-22}}{[\text{H}_3\text{O}^+]^2}$$
+
+    Ao variar o pH de $1$ para $11$, $[\text{S}^{2-}]$ salta por um fator superior a $10^{20}$ *(Skoog, Fig. 11.3, p. 306–307)*. (Nota de rigor sobre constantes: o *CRC Handbook*, p. 8-43, lista $pK_{a1} = 7{,}05$ e $pK_{a2} = 19$ para o $\text{H}_2\text{S}$, observando na tabela de solubilidade, PDF p. 1313, que a segunda constante tem alta incerteza e justifica o uso alternativo de $K_{spa}$ para sulfetos; os modelos analíticos clássicos de marcha seguem o conjunto padronizado por Skoog.)
+
+    **Separação Grupo II × Grupo III.** A $\text{pH } 0{,}5$ ($[\text{H}_3\text{O}^+] \approx 0{,}316\text{ M}$), $[\text{S}^{2-}] \approx 1{,}2 \times 10^{-21}\text{ M}$. Para cátions a $0{,}010\text{ M}$, sulfetos extremamente insolúveis como **$\text{CuS}$ preto** ($K_{ps} = 8 \times 10^{-37}$) e **$\text{CdS}$ amarelo** ($K_{ps} = 1 \times 10^{-27}$) precipitam quantitativamente ($\ge 99{,}9\%$), ao passo que **$\beta\text{-ZnS}$ branco** ($K_{ps} = 3 \times 10^{-23}$), **$\text{FeS}$ preto** ($K_{ps} = 8 \times 10^{-19}$) e **$\text{MnS}$ rosa** ($K_{ps} = 3 \times 10^{-11}$) não alcançam seus produtos de solubilidade *(Skoog, Apêndice 2, p. A-8; Tab. 30.3, p. 920)*. Após centrifugar o Grupo II, alcalinizar o sobrenadante a $\text{pH } 9$ com tampão $\text{NH}_3/\text{NH}_4^+$ eleva drasticamente $[\text{S}^{2-}]$ e precipita o Grupo III.
+
+    **Segurança em laboratório: tioacetamida.** O gás $\text{H}_2\text{S}$ é inflamável, satura rapidamente o olfato e apresenta concentração letal em torno de $100\text{ ppm}$ *(Skoog, nota lateral, p. 307)*. Por isso, nos laboratórios didáticos em escala semimicro, substitui-se o borbulhamento do gás pela hidrólise aquosa a quente da **tioacetamida** ($\text{CH}_3\text{CSNH}_2 + \text{H}_2\text{O} \to \text{CH}_3\text{CONH}_2 + \text{H}_2\text{S}$), que gera o sulfeto de maneira homogênea e confinada no próprio tubo *(Skoog, Tab. 12.1, p. 328; Seção 30A.2, p. 920)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="anfoterismo-complexos" titulo="Redissolução seletiva: hidróxidos anfóteros e aminocomplexos">
+  <BancadaMarchaAnalitica
+    client:visible
+    foco="grupo-3-anfoterismo"
+    descricao="Bancada de redissolução seletiva dentro dos Grupos II e III: um tubo com hidróxidos precipitados recebe NaOH em excesso, redissolvendo os sólidos brancos gelatinosos de Al(OH)₃ e Zn(OH)₂ como [Al(OH)₄]⁻ e [Zn(OH)₄]²⁻ incolores, enquanto Fe(OH)₃ marrom-avermelhado permanece sólido e se confirma em ácido com SCN⁻ formando solução vermelho-sangue de [Fe(SCN)(H₂O)₅]²⁺. Outro painel mostra Cu(OH)₂ azul dissolvendo em NH₃ como solução azul-intensa de [Cu(NH₃)₄]²⁺."
+  />
+  <Legenda>
+    Por <Termo id="mascaramento-e-redissolucao">mascaramento e redissolução</Termo>, excesso de $\text{NaOH}$ dissolve o <Termo id="hidroxido-anfotero">hidróxido anfótero</Termo> ($\text{Al}^{3+}, \text{Zn}^{2+}$) separando-o de $\text{Fe(OH)}_3$, enquanto $\text{NH}_3$ solubiliza $\text{Cu}^{2+}$ e $\text{Ni}^{2+}$.
+  </Legenda>
+  <EntendaMelhor titulo="Anfoterismo em excesso de base e força de ligantes amina">
+    Nem sempre basta precipitar: dentro do próprio Grupo III (ou ao isolar interferentes), é preciso separar cátions cujos hidróxidos ou sulfetos caem juntos. Duas ferramentas de equilíbrio resolvem esse gargalo sem alterar o estado de oxidação dos metais *(Skoog, Seção 30A.1 e Tab. 30.2, p. 919; Apêndice 4, p. A-11)*.
+
+    **1. Hidróxidos anfóteros ($\text{Al}^{3+}$ e $\text{Zn}^{2+}$ contra $\text{Fe}^{3+}$).** Em meio levemente básico (como tampão $\text{NH}_3/\text{NH}_4^+$), $\text{Al}^{3+}$ ($K_{ps} = 3 \times 10^{-34}$) e $\text{Fe}^{3+}$ ($K_{ps} = 2 \times 10^{-39}$) precipitam como $\text{Al(OH)}_3$ branco gelatinoso e $\text{Fe(OH)}_3$ marrom-avermelhado *(Skoog, Tab. 30.2, p. 919; Apêndice 2, p. A-7 a A-8)*. Ao tratar os hidróxidos com excesso de base forte ($\text{NaOH}$), apenas os hidróxidos **anfóteros** ($\text{Al(OH)}_3$, $\text{Zn(OH)}_2$, além de $\text{Cr(III)}$ quando oxidado a cromato) aceitam íons $\text{OH}^-$ adicionais, dissolvendo-se como hidroxicomplexos tetraédricos incolores *(Housecroft, Seção 6.8, p. 173, e Seção 21.13, p. 640; Skoog, Tab. 30.2, p. 919)*:
+
+    $$\text{Al(OH)}_3(\text{s}) + \text{OH}^-(\text{aq}) \rightleftharpoons \text{[Al(OH)}_4]^-(\text{aq}) \qquad (\log \beta_4 = 33{,}4)$$
+    $$\text{Zn(OH)}_2(\text{s}) + 2\,\text{OH}^-(\text{aq}) \rightleftharpoons \text{[Zn(OH)}_4]^{2-}(\text{aq}) \qquad (\log \beta_4 = 15{,}5)$$
+
+    Já o **$\text{Fe(OH)}_3$** não tem caráter anfótero em soluções usuais de $\text{NaOH}$ e permanece como sólido marrom-avermelhado *(Skoog, Tab. 30.2, p. 919)*. Após centrifugação e dissolução desse sólido em ácido diluído, a adição de $\text{SCN}^-$ confirma $\text{Fe}^{3+}$ pela formação da **solução vermelho-sangue intensa de $\text{[Fe(SCN)(H}_2\text{O)}_5]^{2+}$** ($K_f = 1{,}05 \times 10^3$, Skoog p. 364; $\log K_1 = 3{,}02$, p. A-12; Miessler, 5ª ed., Seção 10.1.1, p. 349).
+
+    **2. Mascaramento por aminocomplexos ($\text{Cu}^{2+}$, $\text{Ni}^{2+}$, $\text{Zn}^{2+}$).** Em solução de $\text{NH}_3/\text{NH}_4\text{Cl}$, íons como $\text{Cu}^{2+}$ ($\log \beta_4 = 11{,}75$), $\text{Ni}^{2+}$ ($\log \beta_6 = 8{,}61$) e $\text{Zn}^{2+}$ ($\log \beta_4 = 8{,}89$) permanecem mascarados em solução como complexos amoniacais, separando-se dos hidróxidos insolúveis de $\text{Fe}^{3+}$ e $\text{Al}^{3+}$ *(Skoog, Tab. 30.2, p. 919, e Apêndice 4, p. A-11)*. Em particular, $\text{Cu}^{2+}$ produz uma **solução azul-intensa de $\text{[Cu(NH}_3)_4(\text{H}_2\text{O)}_2]^{2+}$** *(Housecroft, p. 637; Miessler, 5ª ed., p. 307 e p. 349)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="grupos-iv-v" titulo="Grupo IV (carbonatos) e Grupo V (solúveis e ensaio de chama)">
+  <BancadaMarchaAnalitica
+    client:visible
+    foco="grupos-4-5"
+    descricao="Bancada dos Grupos IV e V: o sobrenadante livre dos Grupos I–III recebe tampão NH₃/NH₄⁺ e (NH₄)₂CO₃, precipitando carbonatos brancos de BaCO₃, SrCO₃ e CaCO₃ enquanto Mg²⁺ permanece solúvel. No sobrenadante final (Grupo V), um fio metálico umedecido com HCl concentrado é levado à chama não luminosa, exibindo emissões características para Na⁺ (amarelo, 589 nm), K⁺ (lilás), Ca²⁺ (vermelho-alaranjado), Sr²⁺ (carmesim) e Ba²⁺ (verde-maçã)."
+  />
+  <Legenda>
+    Com os grupos anteriores removidos, $(\text{NH}_4)_2\text{CO}_3$ em tampão $\text{NH}_3/\text{NH}_4^+$ precipita $\text{BaCO}_3$, $\text{SrCO}_3$ e $\text{CaCO}_3$ sem derrubar $\text{Mg(OH)}_2$. No Grupo V, $\text{Na}^+$ e $\text{K}^+$ revelam-se no <Termo id="ensaio-de-chama">ensaio de chama</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="O papel do tampão amoniacal no Grupo IV e a emissão atômica na chama">
+    Após a eliminação completa dos Grupos I, II e III, restam em solução apenas os cátions alcalino-terrosos ($\text{Mg}^{2+}$, $\text{Ca}^{2+}$, $\text{Sr}^{2+}$, $\text{Ba}^{2+}$) e os íons solúveis do Grupo V ($\text{Na}^+$, $\text{K}^+$, $\text{NH}_4^+$).
+
+    **1. Precipitação seletiva do Grupo IV sem $\text{Mg}^{2+}$.** Os carbonatos de bário ($K_{ps} = 5{,}0 \times 10^{-9}$), estrôncio ($K_{ps} = 9{,}3 \times 10^{-10}$) e cálcio ($K_{ps} = 4{,}5 \times 10^{-9}$ para calcita) são precipitados brancos formados com $(\text{NH}_4)_2\text{CO}_3$ *(Skoog, Apêndice 2, p. A-7)*. O íon $\text{Mg}^{2+}$ forma $\text{MgCO}_3$ apreciavelmente mais solúvel ($K_{ps} = 3{,}5 \times 10^{-8}$, Skoog p. A-7; $6{,}82 \times 10^{-6}$ no CRC, PDF p. 1314) e pode ficar em solução desde que o pH não suba demais a ponto de precipitar $\text{Mg(OH)}_2$ ($K_{ps} = 7{,}1 \times 10^{-12}$, Skoog p. 304–305 e A-8). O tampão $\text{NH}_3/\text{NH}_4^+$ ($pK_a(\text{NH}_4^+) = 9{,}25$, CRC p. 8-43) controla simultaneamente $[\text{OH}^-]$ e a concentração efetiva de $\text{CO}_3^{2-}$ ($pK_{a2}(\text{H}_2\text{CO}_3) = 10{,}33$, CRC p. 8-43), mantendo $\text{Mg}^{2+}$ no sobrenadante.
+
+    **2. Grupo V e ensaio de chama.** Os íons $\text{Na}^+$, $\text{K}^+$ e $\text{NH}_4^+$ não formam precipitados com nenhum dos reagentes de grupo anteriores (e como sais de amônio foram adicionados durante toda a marcha, $\text{NH}_4^+$ deve ser testado numa alíquota da **amostra original** antes da marcha). Para $\text{Na}^+$ e $\text{K}^+$ (assim como para confirmar $\text{Ca}^{2+}$, $\text{Sr}^{2+}$ e $\text{Ba}^{2+}$ após redissolução dos carbonatos em ácido), umedece-se a amostra com $\text{HCl}$ concentrado — formando cloretos mais voláteis — e aquece-se em chama não luminosa de Bunsen *(Housecroft, Seção 10.3, p. 260–261)*. Na chama, átomos gasosos promovem elétrons externos a níveis excitados e relaxam emitindo fótons discretos *(Skoog, Seção 24D, p. 745; Seção 28B, p. 863–864)*:
+    - **$\text{Na}^+$:** chama **amarela** intensa devido ao dubleto D em $589{,}0$ e $589{,}6\text{ nm}$ *(Skoog, p. 745; Housecroft, p. 261)*.
+    - **$\text{K}^+$:** chama **lilás** *(Housecroft, p. 261)*, com linha azul-violeta em torno de $404\text{ nm}$ *(Skoog, p. 864)* e emissão no vermelho profundo *(linha NIST ASD ~766 nm: [PENDENTE_FONTE])*.
+    - **Alcalino-terrosos:** $\text{Ca}^{2+}$ **vermelho-alaranjado** (linha atômica a $423\text{ nm}$, Skoog p. 864; banda de chama ~622 nm *[PENDENTE_FONTE]*), $\text{Sr}^{2+}$ **carmesim** (banda ~606 nm *[PENDENTE_FONTE]*) e $\text{Ba}^{2+}$ **verde-maçã** (banda ~524 nm *[PENDENTE_FONTE]*) *(cores de chama: Housecroft, Seção 11.3, p. 279)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="estrategia-anions" titulo="Estratégia de eliminação para ânions: gases, Ba²⁺, Ag⁺ e redox">
+  <MatrizAnions
+    client:visible
+    descricao="Grade interativa de eliminação lógica para sete ânions (CO₃²⁻, SO₄²⁻, PO₄³⁻, Cl⁻, Br⁻, I⁻ e NO₃⁻). O aluno seleciona ensaios de triagem — HCl diluído (desprendimento de gás), BaCl₂ em meio neutro vs HNO₃ diluído, AgNO₃ em HNO₃ seguido de NH₃ aquosa, e teste do anel marrom (FeSO₄/H₂SO₄ conc.) — e vê a matriz riscar automaticamente os ânions incompatíveis até restar a espécie única."
+  />
+  <Legenda>
+    Na identificação de ânions, não há marcha única rígida: testes com $\text{H}^+$, $\text{Ba}^{2+}$, $\text{Ag}^+/\text{NH}_3$ e redox eliminam classes inteiras por exclusão lógica.
+  </Legenda>
+  <EntendaMelhor titulo="Como cruzar desprendimento gasoso, solubilidade em ácido e complexação">
+    Ao contrário dos cátions, a análise de ânions costuma operar com **ensaios paralelos em alíquotas separadas** (ou pequenas sequências de triagem), porque o tratamento ácido ou básico altera facilmente a identidade de oxiânions e ânions voláteis. O cruzamento de quatro testes rápidos resolve os sete ânions clássicos:
+
+    **1. Ácido diluído ($\text{HCl}$ ou $\text{HNO}_3$):** ânions de ácidos voláteis ou instáveis desprendem gás. O $\text{CO}_3^{2-}$ reage prontamente liberando bolhas incolores e inodoras de $\text{CO}_2(\text{g})$ *(Atkins e Jones, Seção 11.14, p. 590)*, enquanto $\text{SO}_4^{2-}$, $\text{PO}_4^{3-}$, $\text{Cl}^-$, $\text{Br}^-$, $\text{I}^-$ e $\text{NO}_3^-$ não geram efervescência a frio com $\text{HCl}$ diluído.
+
+    **2. Reagente $\text{BaCl}_2$ em meio neutro versus $\text{HNO}_3$ diluído:** tanto $\text{SO}_4^{2-}$ ($K_{ps}(\text{BaSO}_4) = 1{,}1 \times 10^{-10}$, Skoog p. A-8; $1{,}08 \times 10^{-10}$, CRC PDF p. 1313) quanto $\text{PO}_4^{3-}$ e $\text{CO}_3^{2-}$ ($K_{ps}(\text{BaCO}_3) = 5{,}0 \times 10^{-9}$, Skoog p. A-7) dão precipitados brancos com $\text{Ba}^{2+}$ em meio neutro/alcalino. Contudo, $\text{BaCO}_3$ e $\text{Ba}_3(\text{PO}_4)_2$ **dissolvem-se em $\text{HNO}_3$ diluído** *(CRC Solubility Chart, p. 8-115)* porque $\text{CO}_3^{2-}$ ($pK_{a2} = 10{,}33$) e $\text{PO}_4^{3-}$ ($pK_{a3} = 12{,}32$) são bases conjugadas de ácidos muito fracos *(CRC, p. 8-43)*. Já o **$\text{BaSO}_4$ permanece insolúvel em $\text{HNO}_3$ diluído**, pois $\text{SO}_4^{2-}$ é uma base muito fraca ($pK_{a2}(\text{H}_2\text{SO}_4) = 1{,}99$, CRC p. 8-43) e a protonação a $\text{HSO}_4^-$ não desloca significativamente o equilíbrio *(Skoog, Seção 11A, p. 285)*.
+
+    **3. Haletos com $\text{AgNO}_3$ em $\text{HNO}_3$ + $\text{NH}_3(\text{aq})$:** em meio nítrico ácido (que evita precipitação de $\text{Ag}_2\text{CO}_3$ ou $\text{Ag}_3\text{PO}_4$), $\text{Cl}^-$, $\text{Br}^-$ e $\text{I}^-$ precipitam como **$\text{AgCl}$ branco** ($K_{ps} = 1{,}82 \times 10^{-10}$), **$\text{AgBr}$ amarelo-pálido** ($K_{ps} = 5{,}0 \times 10^{-13}$) e **$\text{AgI}$ amarelo** ($K_{ps} = 8{,}3 \times 10^{-17}$) *(cores: Housecroft, p. 692; $K_{ps}$: Skoog, Apêndice 2, p. A-7 a A-8)*. A amônia aquosa dilui a distinção pelo complexo $\text{[Ag(NH}_3)_2]^+$: $\text{AgCl}$ dissolve-se prontamente em $\text{NH}_3$ diluída *(Housecroft, p. 179)*, $\text{AgBr}$ exige $\text{NH}_3$ concentrada *(comparação detalhada de concentração limiar: [PENDENTE_FONTE])* e $\text{AgI}$ permanece praticamente insolúvel em $\text{NH}_3$ *(Cotton e Wilkinson, 3ª ed., p. 1048)*.
+
+    **4. $\text{NO}_3^-$ (teste do anel marrom):** nitratos são solúveis com $\text{Ba}^{2+}$ ($\text{Ba(NO}_3)_2$, $K_{sp} = 4{,}64 \times 10^{-3}$, CRC PDF p. 1313) e com $\text{Ag}^+$. Confirmam-se misturando a amostra com $\text{FeSO}_4(\text{aq})$ e escorrendo cuidadosamente $\text{H}_2\text{SO}_4$ concentrado frio pelas paredes do tubo: na interface entre as duas fases forma-se um **anel marrom do complexo nitrosilo $\text{[Fe(NO)(H}_2\text{O)}_5]^{2+}$** *(Housecroft, Seção 14.8, p. 412)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Precipitação homogênea e crescimento de cristais:** no Módulo 5 (*Análise Gravimétrica e Coloides*), a hidrólise lenta da tioacetamida e da ureia retorna quantitativamente através da **razão de supersaturação relativa de von Weimarn** para explicar por que gerar o precipitante aos poucos produz cristais maiores e menos contaminados *(Skoog, Cap. 12, p. 320 e 328)*.
+- **Complexometria e mascaramento quantitativo:** no Módulo 8 (*Volumetria de Complexação com EDTA*), você verá como constantes condicionais ($K'_{MY}$) e agentes mascarantes permitem titular um metal seletivamente na presença de interferentes.
+- **Espectroscopia atômica quantitativa:** nos Módulos 17 e 18 da trilha Instrumental (*Absorção Atômica* e *Emissão Atômica/ICP*), o ensaio qualitativo de chama evolui para medidas quantitativas das linhas de emissão e absorção atômicas.
+
+## Pratique
+
+Resolva as cinco questões inéditas abaixo antes de consultar as dicas passo a passo. Elas cobrem o fluxograma dos cinco grupos, o cálculo exato do corte de pH em sulfetos, as reações confirmatórias, o erro de ordem dos reagentes e a identificação lógica de ânions.
+
+<Questao id="analise-qualitativa-01" numero={1} />
+<Questao id="analise-qualitativa-02" numero={2} />
+<Questao id="analise-qualitativa-03" numero={3} />
+<Questao id="analise-qualitativa-04" numero={4} />
+<Questao id="analise-qualitativa-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed., Thomson, 2005: Seção 11A (p. 285–286), Seção 11B (p. 295–297), Seção 11C (p. 304–308), Tabela 12.1 (p. 328), Seção 13F (p. 364–365), Seção 24D (p. 745), Seção 28B (p. 863–864), Seção 30A (p. 918–921), Apêndices 2, 3 e 4 (p. A-7 a A-12).
+- P. Atkins e L. Jones, *Princípios de Química: Questionando a vida moderna e o meio ambiente*, Bookman, reimp. 2002: Seção 10.1 (p. 516) e Seções 11.10–11.16 (p. 584–595).
+- C. E. Housecroft e A. G. Sharpe, *Inorganic Chemistry*, 2ª ed., Pearson, 2005: Seções 6.8–6.12 (p. 173–179), Seção 10.3 (p. 260–261), Seção 11.3 (p. 279), Seção 14.8 (p. 412), Seções 21.12–21.13 (p. 637, 640) e Seção 22.13 (p. 692).
+- G. L. Miessler, P. J. Fischer e D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: Seção 9.1 (p. 307) e Seção 10.1.1 (p. 349) (página impressa = PDF − 15).
+- F. A. Cotton e G. Wilkinson, *Advanced Inorganic Chemistry*, 3ª ed., Wiley, 1972: p. 1048 (solubilidade de haletos de prata em amônia).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics* (versão eletrônica © 2000 / 84ª ed.), CRC Press: *Dissociation Constants of Inorganic Acids and Bases* (p. 8-43, PDF p. 1240–1241), *Aqueous Solubility of Inorganic Compounds at Various Temperatures* (p. 8-118, PDF p. 1311), *Solubility Chart* (p. 8-115 a 8-117, PDF p. 1317–1319) e *Solubility Product Constants* (PDF p. 1313–1316; numeração impressa `8-xxx` `[PENDENTE_FONTE]`).
+- NIST Atomic Spectra Database (linhas de emissão de K, Ca, Sr e Ba complementares ao Skoog): `[PENDENTE_FONTE]`.

@@ -1,0 +1,197 @@
+---
+numero: 6
+slug: volumetria-de-precipitacao
+titulo: "Volumetria de precipitação — argentometria"
+area: solidos
+resumo: "Curvas pAg e derivadas em titulações argentométricas, misturas de haletos e detecção do ponto final pelos métodos de Mohr, Fajans e Volhard."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Entrega externa do módulo 6 de Química Analítica (`volumetria-de-precipitacao`) — formato "visual primeiro".
+  Cada conceito é apresentado em uma <Cena> com figura prevista, <Legenda> curta (<= 50 palavras)
+  e janela <EntendaMelhor> detalhada com páginas impressas conferidas nos arquivos locais.
+  Texto 100% original em pt-BR (padrão ensino superior); nada copiado dos livros.
+
+  Fontes conferidas em referencias-texto/:
+  - Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (espanhol, Thomson):
+    Cap. 12, Seção 12A.3 (p. 321–322, dupla camada elétrica) e 12A.5 (p. 326, cristais mistos);
+    Cap. 13, Seção 13A.1 (p. 342–343, ponto de equivalência, ponto final e erro de titulação),
+    Seção 13E (p. 354–357, Tab. 13.1 e Fig. 13.3),
+    Seção 13F.1 (p. 357–360, Ex. 13.10, Tab. 13.2, Fig. 13.4 e 13.5),
+    Seção 13F.2 (p. 360–362, Fig. 13.6),
+    Seção 13F.3 (p. 362–366, Mohr p. 363, Fajans p. 363–364, Volhard p. 364–366 e Recuadro 13.3 p. 365),
+    Seção 13F.4 (p. 366, Tab. 13.3), Apêndice 2 (p. A-7 a A-8) e Apêndice de respostas (p. A-42);
+    Cap. 21, Seção 21C (p. 634–635, Fig. 21.21, 1ª e 2ª derivadas em titulação potenciométrica de Cl⁻ com AgNO₃).
+  - CRC Handbook of Chemistry and Physics, 84ª ed. (texto local © 2000 CRC Press LLC):
+    p. 8-43 / PDF p. 1240 (pKa do H₂CrO₄); Solubility Product Constants (PDF p. 1315, página impressa [PENDENTE_FONTE]);
+    Solubility Chart (p. 8-115 a 8-117 / PDF p. 1317–1319, insolubilidade de Ag₂O).
+
+  Componentes planejados para integração pelo Claude Code (estado: em-breve):
+  - Contrato (seção 3): TituladorArgentometrico (cenas 1, 2, 4 e 5) e JanelaPhArgentometria (cena 3).
+  - Planejado para completar o molde visual na cena 6: MatrizMetodosPrata.
+  - Os componentes Cena, Legenda, EntendaMelhor e Termo chegam ao MDX sem import via <Content />.
+  - Nota de nomes: slug solicitado = `volumetria-de-precipitacao` (contrato usava `volumetria-precipitacao`);
+    as questões em `questoes.json` usam `"modulo": "volumetria-de-precipitacao"` e podem ser salvas em
+    `src/content/questoes/volumetria-de-precipitacao-01..05.json`.
+*/}
+
+import TituladorArgentometrico from '../../components/analitica-volumetria-precipitacao/TituladorArgentometrico.svelte';
+import JanelaPhArgentometria from '../../components/analitica-volumetria-precipitacao/JanelaPhArgentometria.svelte';
+import MatrizMetodosPrata from '../../components/analitica-volumetria-precipitacao/MatrizMetodosPrata.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Como a concentração e o Kps moldam o salto da curva pAg?" ancora>
+  <TituladorArgentometrico
+    client:visible
+    analito="Cl-"
+    metodo="potenciometrico"
+    descricao="Simulador da curva argentométrica pAg versus volume de AgNO₃ adicionado para haletos individuais (Cl⁻, Br⁻ ou I⁻), exibindo também os painéis de primeira derivada (dpAg/dV) e segunda derivada (d²pAg/dV²). Controles permitem diluir em dez vezes as concentrações de analito e titulante, mostrando a redução da amplitude do salto vertical na equivalência mantendo o mesmo pAg_eq."
+  />
+  <Legenda>
+    Na <Termo id="argentometria">argentometria</Termo>, reagentes mais concentrados e sais de menor $K_{ps}$ ampliam o salto de $\text{pAg}$ no ponto de equivalência, reduzindo o <Termo id="erro-de-titulacao">erro de titulação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Curvas pAg, efeito de Kps, diluição e derivadas">
+    A <Termo id="argentometria">argentometria</Termo> reúne os métodos volumétricos de precipitação que empregam solução padrão de $\text{AgNO}_3$ para determinar haletos ($\text{Cl}^-$, $\text{Br}^-$, $\text{I}^-$), pseudo-haletos ($\text{SCN}^-$, $\text{CN}^-$, $\text{CNO}^-$), mercaptanos, ácidos graxos e diversos ânions inorgânicos *(Skoog, Fundamentos, 8ª ed., Cap. 13, Seção 13F, p. 357)*.
+
+    **As três regiões da curva $\text{pAg} \times V_{\text{AgNO}_3}$.** Ao titular um haleto $\text{X}^-$ com $\text{Ag}^+$ segundo $\text{Ag}^+ + \text{X}^- \rightleftharpoons \text{AgX}(\text{s})$, o valor de $\text{pAg} = -\log[\text{Ag}^+]$ é calculado por três regimes distintos *(Seção 13F.1, Ex. 13.10, p. 357–358)*:
+    1. **Pré-equivalência:** o haleto em excesso fixa $[\text{X}^-]$ pela estequiometria residual e $[\text{Ag}^+] = K_{ps}/[\text{X}^-]$ *(p. 357–358)*.
+    2. **Ponto de equivalência:** as espécies derivam apenas da dissolução do sólido, logo $[\text{Ag}^+] = [\text{X}^-] = \sqrt{K_{ps}}$ e $\text{pAg}_{\text{pe}} = \frac{1}{2}\text{p}K_{ps}$ *(p. 358–359)*. Para $\text{AgCl}$ ($K_{ps} = 1{,}82 \times 10^{-10}$ no Skoog p. 357 e A-7; $1{,}77 \times 10^{-10}$ no CRC 84ª ed., PDF p. 1315, página impressa `[PENDENTE_FONTE]`), resulta $\text{pAg}_{\text{pe}} = 4{,}87$ (ou $4{,}88$ pelo CRC).
+    3. **Pós-equivalência:** o excesso analítico de $\text{AgNO}_3$ governa diretamente $[\text{Ag}^+]$ *(p. 358)*.
+
+    **Efeito da concentração e de $K_{ps}$.** Na Tabela 13.2 e Figura 13.4 *(p. 358–359)*, titular $50{,}00\text{ mL}$ de $\text{NaCl}\ 0{,}0500\text{ M}$ com $\text{AgNO}_3\ 0{,}1000\text{ M}$ faz o $\text{pAg}$ cair de $6{,}87$ ($24{,}00\text{ mL}$) para $2{,}88$ ($26{,}00\text{ mL}$) em torno de $V_{\text{pe}} = 25{,}00\text{ mL}$; ao diluir $10\times$ ambas as soluções, o $\text{pAg}_{\text{pe}}$ segue $4{,}87$, mas a janela nos mesmos $\pm 1{,}00\text{ mL}$ estreita-se de $5{,}87$ para $3{,}88$, exigindo um indicador ainda mais restrito. Quanto menor o $K_{ps}$ — na ordem $\text{AgI}$ ($8{,}52 \times 10^{-17}$ CRC; $8{,}3 \times 10^{-17}$ Skoog p. A-8) $<$ $\text{AgBr}$ ($5{,}35 \times 10^{-13}$ CRC; $5{,}0 \times 10^{-13}$ Skoog p. A-7) $<$ $\text{AgCl}$ — mais completa é a reação e mais íngreme o degrau vertical *(Fig. 13.5, p. 359–360)*; sais com $K_{ps}$ muito superior a $\sim 10^{-10}$ não geram pontos finais utilizáveis *(p. 359)*.
+
+    **Ponto final, derivadas e erro de titulação.** O ponto de equivalência é teórico; o experimento detecta o **ponto final** por sinal químico ou instrumental, gerando o <Termo id="erro-de-titulacao">erro de titulação</Termo> $E_t = V_{\text{pf}} - V_{\text{pe}}$ *(Seção 13A.1, p. 342–343)*. Na Figura 13.3 *(p. 355–357)*, para $\text{Ag}^+/\text{SCN}^-$ $0{,}1000\text{ M}$, variar de $\text{pAg}\ 4{,}0$ a $8{,}0$ consome só $\pm 0{,}01\text{ mL}$ ($\pm 0{,}02\%$). Em titulações potenciométricas simétricas 1:1, a **1ª derivada** ($\Delta\text{pAg}/\Delta V$ ou $\Delta E/\Delta V$) atinge extremo e a **2ª derivada** ($\Delta^2 E/\Delta V^2$) cruza o zero exatamente no ponto de inflexão *(Cap. 21, Seção 21C, Fig. 21.21, p. 634–635)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mistura-de-haletos" titulo="Misturas de haletos: dois saltos sequenciais e o limite da coprecipitação">
+  <TituladorArgentometrico
+    client:visible
+    analito="I-+Cl-"
+    metodo="potenciometrico"
+    descricao="Curva pAg potenciométrica comparando a titulação de uma mistura I⁻ + Cl⁻ com a de uma mistura Br⁻ + Cl⁻ sob adição de AgNO₃ padrão. O sistema I⁻ + Cl⁻ exibe dois degraus verticais nítidos correspondentes à precipitação sequencial de AgI e AgCl, ao passo que em Br⁻ + Cl⁻ a proximidade dos Kps comprime e suaviza o primeiro salto."
+  />
+  <Legenda>
+    Quando os produtos de solubilidade diferem por muitas ordens de grandeza ($\text{AgI}/\text{AgCl}$), o haleto menos solúvel precipita quase totalmente antes do segundo, gerando dois saltos.
+  </Legenda>
+  <EntendaMelhor titulo="Precipitação fracionada de misturas de haletos e coprecipitação">
+    Ao titular uma mistura de dois ânions que formam sais de prata pouco solúveis, a viabilidade de determinar ambos em uma única corrida depende da razão entre seus produtos de solubilidade *(Skoog, Fundamentos, 8ª ed., Cap. 13, Seção 13F.2, p. 360–362, Fig. 13.6)*.
+
+    **Sistema modelo $\text{I}^- + \text{Cl}^-$.** Na análise de $50{,}00\text{ mL}$ contendo $\text{I}^-\ 0{,}0500\text{ M}$ e $\text{Cl}^-\ 0{,}0800\text{ M}$ com $\text{AgNO}_3\ 0{,}1000\text{ M}$ *(p. 360–361, Fig. 13.6 curva A)*, precipita primeiro apenas $\text{AgI}$. No instante em que $\text{AgCl}$ começa a se formar, ambos os equilíbrios coexistem:
+
+    $$\frac{[\text{I}^-]}{[\text{Cl}^-]} = \frac{K_{ps}(\text{AgI})}{K_{ps}(\text{AgCl})} = \frac{8{,}3 \times 10^{-17}}{1{,}82 \times 10^{-10}} = 4{,}56 \times 10^{-7}$$
+
+    Com $25{,}00\text{ mL}$ de $\text{AgNO}_3$ adicionados, resta em solução apenas $7{,}3 \times 10^{-5}\%$ do iodeto inicial ($[\text{I}^-] = 2{,}43 \times 10^{-8}\text{ M}$), e o $\text{AgCl}$ passa a precipitar em $\text{pAg} = 8{,}47$ *(p. 360–361)*. A partir daí a curva segue o perfil do cloreto até o segundo salto de equivalência. Já na mistura $\text{Br}^- + \text{Cl}^-$ *(Fig. 13.6 curva B, p. 361–362)*, como $K_{ps}(\text{AgBr})$ e $K_{ps}(\text{AgCl})$ diferem por apenas ~360 vezes, o primeiro degrau torna-se curto e pouco pronunciado.
+
+    **Limitações experimentais e coprecipitação.** Na prática potenciométrica com eletrodo de prata *(p. 362)*, a troca iônica superficial e a possível incorporação isomórfica na rede cristalina — formação de **cristais mistos**, um mecanismo de coprecipitação em equilíbrio descrito no Capítulo 12 *(Seção 12A.5, p. 326)* — tendem a arredondar o primeiro salto e deslocar ligeiramente o volume aparente do primeiro ponto de equivalência *(quantificação experimental do desvio por cristais mistos no sistema $\text{AgI}/\text{AgCl}$: `[PENDENTE_FONTE]` nos textos locais)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metodo-de-mohr" titulo="Método de Mohr: o vermelho-tijolo do Ag₂CrO₄ e a janela de pH">
+  <JanelaPhArgentometria
+    client:visible
+    descricao="Barra interativa de pH de 1 a 13 acoplada a um béquer microscópico para o método de Mohr na titulação de Cl⁻ com AgNO₃ na presença de CrO₄²⁻. Na faixa de pH 7 a 10 forma-se o precipitado vermelho-tijolo de Ag₂CrO₄ logo após o ponto de equivalência; abaixo de pH 7 o cromato converte-se em HCrO₄⁻ e Cr₂O₇²⁻ impedindo a viragem; acima de pH 10 ocorre precipitação de Ag₂O marrom-escuro."
+  />
+  <Legenda>
+    No <Termo id="metodo-de-mohr">método de Mohr</Termo>, o $\text{CrO}_4^{2-}$ precipita $\text{Ag}_2\text{CrO}_4$ vermelho-tijolo após o cloreto, exigindo $\text{pH } 7\text{–}10$ e prova em branco para descontar o <Termo id="erro-de-titulacao">erro de titulação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Precipitação fracionada no método de Mohr, erro do branco e controle de pH">
+    O <Termo id="metodo-de-mohr">método de Mohr</Termo> (proposto por K. F. Mohr em 1865) determina $\text{Cl}^-$, $\text{Br}^-$ ou $\text{CN}^-$ por titulação direta com $\text{AgNO}_3$, utilizando $\text{Na}_2\text{CrO}_4$ para formar um segundo precipitado — $\text{Ag}_2\text{CrO}_4(\text{s})$ de cor vermelho-tijolo — na região do ponto de equivalência *(Skoog, Fundamentos, 8ª ed., Cap. 13, Seção 13F.3, p. 363)*.
+
+    **Por que a concentração do indicador gera um erro positivo?** No ponto de equivalência estequiométrico do $\text{Cl}^-$, $[\text{Ag}^+] = \sqrt{1{,}82 \times 10^{-10}} = 1{,}35 \times 10^{-5}\text{ M}$ *(p. 363)*. Para que $\text{Ag}_2\text{CrO}_4$ ($K_{ps} = 1{,}2 \times 10^{-12}$ no Skoog p. 363; $1{,}12 \times 10^{-12}$ no CRC 84ª ed., PDF p. 1315, página impressa `[PENDENTE_FONTE]`) iniciasse sua precipitação exatamente ali, seria necessária $[\text{CrO}_4^{2-}] = 1{,}2 \times 10^{-12}/(1{,}35 \times 10^{-5})^2 = 6{,}6 \times 10^{-3}\text{ M}$ *(p. 363)*. Contudo, essa concentração tinge a solução de um amarelo intenso que encobre o surgimento do sólido vermelho *(p. 363)*. Trabalha-se então com $[\text{CrO}_4^{2-}]$ mais baixa *(concentração prática específica $\sim 2{,}5 \times 10^{-3}\text{ M}$ citada no contrato: `[PENDENTE_FONTE]` no Skoog local)*, o que exige excesso de $\text{AgNO}_3$ tanto para atingir o $K_{ps}(\text{Ag}_2\text{CrO}_4)$ quanto para produzir massa visível de precipitado *(p. 363)*. Esse **erro sistemático positivo** torna-se sensível abaixo de $0{,}1\text{ M}$ e é corrigido titulando um **branco** (suspensão de $\text{CaCO}_3$ isenta de $\text{Cl}^-$) ou padronizando o $\text{AgNO}_3$ contra $\text{NaCl}$ padrão primário nas mesmas condições *(p. 363)*.
+
+    **A janela obrigatória de $\text{pH } 7\text{–}10$.** Skoog estabelece a faixa de trabalho em $\text{pH } 7\text{ a }10$, usualmente tamponada saturando o meio com $\text{NaHCO}_3$ *(p. 363)*:
+    - **Abaixo de $\text{pH } 7$:** $\text{CrO}_4^{2-}$ é a base conjugada de um ácido fraco ($pK_{a2} = 6{,}49$ para $\text{HCrO}_4^-$ a $25\ ^\circ\text{C}$, CRC 84ª ed., p. 8-43 / PDF p. 1240), convertendo-se em $\text{HCrO}_4^-$ e $\text{Cr}_2\text{O}_7^{2-}$; a queda de $[\text{CrO}_4^{2-}]$ impede ou atrasa severamente a precipitação do indicador *(p. 363)*.
+    - **Acima de $\text{pH } 10$:** Skoog restringe o teto em $\text{pH } 10$ *(p. 363)* devido à competição pela hidrólise da prata, formando óxido de prata ($\text{Ag}_2\text{O}$, sólido marrom-escuro insolúvel segundo o CRC, PDF p. 1317; *valor numérico de $K_{ps}(\text{Ag}_2\text{O}/\text{AgOH})$ e dedução quantitativa do limite $\text{pH } 10$: `[PENDENTE_FONTE]` nos textos locais*).
+
+    **Ressalva toxicológica:** conforme nota da p. 363 do Skoog, o método de Mohr caiu em desuso rotineiro após a comprovação de que compostos de $\text{Cr(VI)}$ são carcinogênicos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metodo-de-fajans" titulo="Método de Fajans: inversão da dupla camada elétrica no coloide de AgCl">
+  <TituladorArgentometrico
+    client:visible
+    analito="Cl-"
+    metodo="fajans"
+    descricao="Zoom molecular na superfície da partícula coloidal de AgCl durante a titulação de Fajans com fluoresceína. Antes do ponto de equivalência, íons Cl⁻ em excesso formam a camada de adsorção primária negativa e repelem o ânion fluoresceinato (solução verde-amarelada). Logo após o ponto de equivalência, íons Ag⁺ passam a formar a camada primária positiva e atraem o fluoresceinato para a camada de contra-íons, tingindo o precipitado de rosa-avermelhado."
+  />
+  <Legenda>
+    No <Termo id="indicador-de-adsorcao-fajans">método de Fajans</Termo>, após a equivalência o excesso de $\text{Ag}^+$ inverte a carga superficial do coloide de $\text{AgCl}$ para positiva, adsorvendo o ânion corante e mudando sua cor.
+  </Legenda>
+  <EntendaMelhor titulo="Dupla camada elétrica, adsorção reversível e variantes de pH">
+    Descritos por K. Fajans em 1926, os <Termo id="indicador-de-adsorcao-fajans">indicadores de adsorção</Termo> são corantes orgânicos iônicos que mudam de cor ao se adsorverem na superfície de um precipitado coloidal imediatamente na região do ponto de equivalência *(Skoog, Fundamentos, 8ª ed., Cap. 13, Seção 13F.3, p. 363–364)*.
+
+    **Como a dupla camada comanda a viragem.** Partículas coloidais de $\text{AgCl}$ adsorvem preferencialmente o íon da rede em excesso na solução, formando a camada de adsorção primária cercada por contra-íons de carga oposta *(Cap. 12, Seção 12A.3, p. 321–322; Cap. 13, p. 364)*:
+    - **Antes do PE:** há excesso de $\text{Cl}^-$, então a partícula assume carga primária negativa ($\text{AgCl}\cdot\text{Cl}^-$). A fluoresceína — um ácido fraco parcialmente dissociado no ânion fluoresceinato ($\text{Fl}^-$) verde-amarelado — sofre repulsão eletrostática e permanece livre na fase aquosa *(p. 363–364)*.
+    - **Imediatamente após o PE:** o primeiro excesso de $\text{Ag}^+$ inverte a camada primária para positiva ($\text{AgCl}\cdot\text{Ag}^+$). Os ânions fluoresceinato são então atraídos para a camada de contra-íons que envolve o sólido, conferindo à superfície coloidal a coloração vermelho-rosada intensa característica do fluoresceinato de prata superficial *(p. 364)*.
+
+    **Adsorção, não precipitação.** O teor de corante utilizado é tão baixo que o produto de solubilidade do sal de prata do indicador jamais é excedido *(p. 363–364)*. Trata-se de **adsorção superficial reversível**: ao adicionar novamente íons $\text{Cl}^-$, o corante se dessorve e a cor volta à solução *(p. 364)*.
+
+    **Requisitos e faixa de pH.** Como depende de grande área superficial, o método restringe-se a sistemas que formam coloides rapidamente *(p. 364)*, devendo-se evitar excesso de eletrólitos inertes que coagulem o coloide antes do ponto final. Como a fluoresceína precisa estar desprotonada ($\text{Fl}^-$), exige meio neutro a levemente alcalino; derivados mais ácidos — como a diclorofluoresceína (meio levemente ácido) e a eosina (usada para $\text{Br}^-$, $\text{I}^-$ e $\text{SCN}^-$ em meio mais ácido, mas adsorvida cedo demais no $\text{AgCl}$) — ampliam o alcance *(faixas exatas de pH de fluoresceína, diclorofluoresceína e eosina: `[PENDENTE_FONTE]` nos textos N1–N3 locais)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metodo-de-volhard" titulo="Método de Volhard: retrotitulação em meio ácido e o erro de não filtrar o AgCl">
+  <TituladorArgentometrico
+    client:visible
+    analito="Cl-"
+    metodo="volhard"
+    descricao="Simulação do método de Volhard em duas etapas: adição de excesso medido de AgNO₃ padrão sobre a amostra ácida de haleto (Cl⁻ ou Br⁻), opção de filtrar ou manter o precipitado sólido no frasco, e retrotitulação da sobra de Ag⁺ com padrão de KSCN na presença de Fe³⁺ até o surgimento persistente do complexo vermelho solúvel Fe(SCN)²⁺."
+  />
+  <Legenda>
+    No <Termo id="metodo-de-volhard">método de Volhard</Termo>, o excesso de $\text{Ag}^+$ é retrotitulado em meio ácido com $\text{SCN}^-$ e $\text{Fe}^{3+}$. Ao dosar $\text{Cl}^-$, é obrigatório filtrar o $\text{AgCl}$ antes.
+  </Legenda>
+  <EntendaMelhor titulo="Equilíbrios de Volhard, Recuadro 13.3 e por que o AgCl desloca o ponto final">
+    Introduzido por Jacob Volhard em 1874, o <Termo id="metodo-de-volhard">método de Volhard</Termo> consiste na titulação de $\text{Ag}^+$ com solução padrão de tiocianato ($\text{KSCN}$), formando $\text{AgSCN}(\text{s})$ branco, na presença de íons $\text{Fe}^{3+}$ como indicador *(Skoog, Fundamentos, 8ª ed., Cap. 13, Seção 13F.3, p. 364–366)*. No primeiro excesso de $\text{SCN}^-$, forma-se o complexo solúvel vermelho intenso $[\text{Fe(SCN)}]^{2+}$ ($K_f = 1{,}05 \times 10^3$, visível a partir de $6{,}4 \times 10^{-6}\text{ M}$, Recuadro 13.3, p. 365).
+
+    **Condição de acidez e concentração de $\text{Fe}^{3+}$.** O ensaio exige meio fortemente ácido *(usualmente acidificado com $\text{HNO}_3$, detalhe de reagente `[PENDENTE_FONTE]` no Skoog p. 365–366, que refere apenas "disolución ácida")* para impedir a precipitação do $\text{Fe}^{3+}$ como óxido hidratado *(p. 365)*. Essa elevada acidez representa uma vantagem decisiva na **retrotitulação** de haletos (adição de excesso conhecido de $\text{AgNO}_3$ e titulação da sobra com $\text{KSCN}$), pois ânions como $\text{CO}_3^{2-}$, $\text{C}_2\text{O}_4^{2-}$ e $\text{AsO}_4^{3-}$ não precipitam com $\text{Ag}^+$ em meio ácido e deixam de interferir *(p. 366)*. Pelo Recuadro 13.3 *(p. 365)*, usando $K_{ps}(\text{AgSCN}) = 1{,}1 \times 10^{-12}$ ($1{,}03 \times 10^{-12}$ no CRC PDF p. 1315 `[PENDENTE_FONTE]`), o <Termo id="erro-de-titulacao">erro de titulação</Termo> zera em $[\text{Fe}^{3+}] = 0{,}036\text{ M}$ (para $50{,}0\text{ mL}$ de $\text{Ag}^+\ 0{,}050\text{ M}$ com $\text{KSCN}\ 0{,}100\text{ M}$); na bancada trabalha-se em torno de $0{,}01\text{ M}$ porque acima de $0{,}2\text{ M}$ a cor amarela do $\text{Fe}^{3+}$ dificulta enxergar o complexo vermelho *(p. 365)*.
+
+    **O problema específico do cloreto.** Como $K_{ps}(\text{AgSCN}) = 1{,}1 \times 10^{-12}$ ($1{,}03 \times 10^{-12}$ CRC) é mais de cem vezes menor que $K_{ps}(\text{AgCl}) = 1{,}82 \times 10^{-10}$ ($1{,}77 \times 10^{-10}$ CRC), o $\text{AgCl}$ é mais solúvel que o $\text{AgSCN}$. Se o precipitado de $\text{AgCl}$ permanecer no erlenmeyer perto do ponto final, ocorre a reação de deslocamento *(p. 366)*:
+
+    $$\text{AgCl(s)} + \text{SCN}^- \rightleftharpoons \text{AgSCN(s)} + \text{Cl}^-$$
+
+    A cor vermelha de $[\text{Fe(SCN)}]^{2+}$ desbota continuamente, levando o analista a gastar volume excessivo de $\text{KSCN}$ na retrotitulação; na conta $n_{\text{Cl}^-} = n_{\text{Ag}^+,\text{adicionado}} - n_{\text{SCN}^-,\text{gasto}}$, esse excesso produz um resultado sistematicamente **subestimado** para $\text{Cl}^-$ *(p. 366)*. A solução clássica é filtrar o $\text{AgCl}$ antes de titular com $\text{SCN}^-$ — etapa dispensável para $\text{Br}^-$ e $\text{I}^-$, pois $\text{AgBr}$ e $\text{AgI}$ são menos solúveis que $\text{AgSCN}$ *(p. 366 e Apêndice p. A-42)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="escolha-e-residuos" titulo="Qual método escolher na bancada e como recuperar os resíduos de prata">
+  <MatrizMetodosPrata
+    client:visible
+    descricao="Matriz decisória interativa comparando os métodos de Mohr, Fajans e Volhard segundo faixa de pH da amostra, interferentes aniônicos e catiônicos, necessidade de filtração prévia, proteção contra luz e segregação final dos resíduos de prata e cromo(VI) para recuperação química."
+  />
+  <Legenda>
+    A acidez do meio, a presença de interferentes e a solubilidade relativa frente ao $\text{AgSCN}$ definem o método; todo resíduo de prata segue para recuperação, nunca para a pia.
+  </Legenda>
+  <EntendaMelhor titulo="Guia decisório (Tabela 13.3), padrões e gestão de resíduos">
+    A escolha entre Mohr, Fajans e Volhard orienta-se pela química da matriz e pelos requisitos operacionais resumidos na Tabela 13.3 *(Skoog, Fundamentos, 8ª ed., Cap. 13, Seção 13F.4, p. 366)*:
+    - **Meio fortemente ácido ou presença de $\text{CO}_3^{2-}$, $\text{C}_2\text{O}_4^{2-}$ e $\text{AsO}_4^{3-}$:** escolha **Volhard** (filtrando o $\text{AgCl}$ antes da retrotitulação no caso de cloreto; sem filtração para $\text{Br}^-$ e $\text{I}^-$) *(p. 366)*.
+    - **Amostra neutra a levemente alcalina ($\text{pH } 7\text{–}10$) sem cátions que precipitam $\text{CrO}_4^{2-}$ (como $\text{Ba}^{2+}$ ou $\text{Pb}^{2+}$):** **Mohr** funciona por titulação direta com prova em branco, desde que o laboratório aceite o manejo seguro de resíduo de $\text{Cr(VI)}$ *(p. 363)*.
+    - **Titulação direta rápida em baixa força iônica:** **Fajans** evita o $\text{Cr(VI)}$ e a etapa de filtração de Volhard *(p. 364 e Apêndice p. A-42)*, exigindo controle do pH para manter o corante ionizado e cuidado para não coagular o coloide prematuramente nem expô-lo à fotodecomposição *(detalhe de fotossensibilidade em rotina: `[PENDENTE_FONTE]` no Cap. 13 do Skoog)*.
+
+    **Soluções padrão.** Tanto $\text{AgNO}_3$ quanto $\text{KSCN}$ existem como padrões primários, mas o $\text{KSCN}$ é levemente higroscópico e costuma ser padronizado contra solução de $\text{AgNO}_3$; ambas as soluções mantêm título estável indefinidamente quando armazenadas ao abrigo de redutores e luz *(p. 366)*.
+
+    **Segregação e recuperação da prata.** Ao final das práticas argentométricas, misturas contendo $\text{Ag}^+$ solúvel e suspensões de $\text{AgCl}$, $\text{AgBr}$, $\text{AgI}$ ou $\text{AgSCN}$ são recolhidas em frasco próprio de resíduos de prata para recuperação química do metal (e nunca misturadas ao descarte com $\text{Cr(VI)}$ do método de Mohr, que exige destinação específica) *(protocolo experimental detalhado de redução/recuperação da prata metálica: `[PENDENTE_FONTE]` nos textos locais citados)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Aplicações indiretas e Volhard modificado (Tabela 13.3):** determinação de epóxidos por hidro-halogenação, boroidreto, potássio via tetrafenilborato ($\text{AgB(C}_6\text{H}_5)_4$) e zinco via $\text{ZnHg(SCN)}_4$ *(Skoog, Fundamentos, 8ª ed., Cap. 13, Seção 13F.4, p. 366)*.
+- **Titulações potenciométricas e coulométricas de haletos:** acompanhamento instrumental com eletrodo de prata contra referência (Cap. 21, Seção 21C, p. 634–635) e geração anódica de $\text{Ag}^+$ em titulações coulométricas de cloreto (Cap. 22) *(módulo posterior da trilha Instrumental)*.
+
+## Pratique
+
+Questões inéditas sobre curvas $\text{pAg}$, misturas de haletos e mecanismos de Mohr, Fajans e Volhard. Tente resolver antes de abrir as dicas.
+
+<Questao id="volumetria-de-precipitacao-01" numero={1} />
+<Questao id="volumetria-de-precipitacao-02" numero={2} />
+<Questao id="volumetria-de-precipitacao-03" numero={3} />
+<Questao id="volumetria-de-precipitacao-04" numero={4} />
+<Questao id="volumetria-de-precipitacao-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. espanhol, Thomson), Cap. 12 (Seções 12A.3 e 12A.5, p. 321–322 e 326), Cap. 13 (*Valoraciones: valoración por precipitación*, p. 342–343 e 354–366), Cap. 21 (Seção 21C, Fig. 21.21, p. 634–635), Apêndice 2 (p. A-7 a A-8) e Apêndice de respostas (p. A-42).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed. (texto local © 2000 CRC Press LLC), "Dissociation Constants of Inorganic Acids and Bases" (p. 8-43 / PDF p. 1240), "Solubility Product Constants" (PDF p. 1315, página impressa `[PENDENTE_FONTE]`) e "Solubility Chart" (p. 8-115 a 8-117 / PDF p. 1317–1319).

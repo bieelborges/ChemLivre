@@ -1,0 +1,195 @@
+---
+numero: 8
+slug: volumetria-complexacao
+titulo: "Volumetria de complexação — EDTA"
+area: coordenacao
+resumo: "Estequiometria 1:1 do EDTA, constante de formação condicional com α₄ e α_M, seletividade por pH mínimo, indicadores metalocrômicos, mascaramento químico e dureza da água."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Entrega externa completa do módulo 8 de Química Analítica (`volumetria-complexacao`) — formato "visual primeiro".
+  Cada conceito é apresentado em uma <Cena> com figura prevista, <Legenda> curta (<= 50 palavras)
+  e janela <EntendaMelhor> aprofundada com páginas impressas conferidas em referencias-texto/.
+  Texto 100% original em pt-BR (padrão ensino superior); nada copiado dos livros-texto.
+
+  Fontes conferidas em referencias-texto/:
+  - Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (ed. espanhol, Thomson),
+    Cap. 17: Reacciones y valoraciones de formación de complejos, p. 457–492 (Seções 17A, 17B, 17D.1–17D.9;
+    Recuadros 17.1, 17.3, 17.5, 17.6 e 17.7; Tabela 17.3; Figuras 17.1–17.12) e Apêndice 4 (via Recuadro 17.5, p. 482).
+  - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Cap. 9 (p. 306 e 322, Fig. 9.16)
+    e Cap. 10 (p. 349–351, efeito quelato e Tabela 10.2). Página impressa = página do PDF − 15.
+  - CRC Handbook of Chemistry and Physics, 84ª ed.: massas atômicas padrão IUPAC (p. 1-12 a 1-14, via src/data/estrutura-atomica.json).
+
+  Nota sobre numeração de figuras e lacunas conferidas na 8ª ed. espanhola do Skoog:
+  - Na edição local, a série de curvas por pH do Ca²⁺ é a Fig. 17.7 (p. 478), diferentes cátions a pH 6 é a Fig. 17.8 (p. 479),
+    o mapa de pH mínimo é a Fig. 17.9 (p. 479), o efeito da NH₃ sobre Zn²⁺ é a Fig. 17.10 (p. 481),
+    o Negro de Eriocromo T é a Fig. 17.11 (p. 484) e a Calmagita é a Fig. 17.12 (p. 486).
+  - Pontos do contrato não explicitados no texto local da 8ª ed. levam marcador [PENDENTE_FONTE] explícito:
+    espécies H₆Y²⁺/H₅Y⁺ em meio muito ácido; limiar numérico explícito K'_MY >= 10⁶ atribuído à Fig. 17.9;
+    nomes Murexida e Alaranjado de Xilenol; agentes mascarantes F⁻, trietanolamina e tioglicolato em EDTA;
+    e deslocamento de Ag⁺ sobre [Ni(CN)₄]²⁻.
+
+  Componentes planejados para integração pelo Claude Code (estado: em-breve):
+  - Do contrato (Seção 3): TituladorCondicionalEdta (cenas 1 e 3), MapaPhMinimoSeletividade (cena 4),
+    TrocaNoEriocromoEMascaramento (cenas 5 e 6).
+  - Planejado para completar o molde visual na cena 2: ComparadorMonodentadoEdta.
+  - Os componentes Cena, Legenda, EntendaMelhor e Termo chegam ao MDX sem import via <Content />.
+*/}
+
+import TituladorCondicionalEdta from '../../components/analitica-volumetria-complexacao/TituladorCondicionalEdta.svelte';
+import ComparadorMonodentadoEdta from '../../components/analitica-volumetria-complexacao/ComparadorMonodentadoEdta.svelte';
+import MapaPhMinimoSeletividade from '../../components/analitica-volumetria-complexacao/MapaPhMinimoSeletividade.svelte';
+import TrocaNoEriocromoEMascaramento from '../../components/analitica-volumetria-complexacao/TrocaNoEriocromoEMascaramento.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="O EDTA sempre reage 1:1, mas o pH decide se a curva salta" ancora>
+  <TituladorCondicionalEdta
+    client:visible
+    cation="Ca2+"
+    ph={10}
+    cNh3={0}
+    descricao="Simulador interativo de titulação complexométrica com EDTA: seletores para o cátion metálico (Fe³⁺, Zn²⁺, Ca²⁺ ou Mg²⁺), controle deslizante de pH (1 a 12) e concentração de NH₃ livre. Exibe em tempo real a fração α₄ de Y⁴⁻, a constante de formação condicional K'_MY = α₄·K_MY, a estrutura octaédrica em gaiola 1:1 do complexo e a curva pM versus volume de EDTA, destacando o salto no ponto de equivalência."
+  />
+  <Legenda>
+    O EDTA coordena qualquer cátion em proporção 1:1, mas só a forma totalmente desprotonada $\text{Y}^{4-}$ cresce quando o pH sobe. A fração $\alpha_4$ define a <Termo id="constante-de-formacao-condicional">constante de formação condicional</Termo> $K'_{MY} = \alpha_4 K_{MY}$ e controla o salto da curva.
+  </Legenda>
+  <EntendaMelhor titulo="Estrutura do EDTA, fração α₄ e constante condicional K'_MY">
+    O ácido etilenodiaminotetraacético (EDTA, abreviado por $\text{H}_4\text{Y}$) possui seis átomos doadores potenciais — quatro grupos carboxila e dois grupos amino com pares eletrônicos livres —, atuando como ligante hexadentado *(Skoog, Fundamentos, 8ª ed., Seção 17D.1, p. 466)*. Em solução aquosa, a forma neutra comporta-se como um duplo zwitteríon, com os dois nitrogênios e duas carboxilas protonados; os dois primeiros prótons deixam os grupos carboxílicos e os dois últimos saem dos grupos amônio *(Recuadro 17.3 e Fig. 17R.1, p. 467–468)*. As quatro constantes de dissociação na Seção 17D.1 valem $K_1 = 1{,}02 \times 10^{-2}$ ($\text{p}K_1 = 1{,}99$), $K_2 = 2{,}14 \times 10^{-3}$ ($\text{p}K_2 = 2{,}67$), $K_3 = 6{,}92 \times 10^{-7}$ ($\text{p}K_3 = 6{,}16$) e $K_4 = 5{,}50 \times 10^{-11}$ ($\text{p}K_4 = 10{,}26$) *(p. 466)*. A existência de duas protonações adicionais extremamente ácidas ($\text{H}_6\text{Y}^{2+}$ e $\text{H}_5\text{Y}^+$) em pH muito baixo tem referência pendente na edição local *[PENDENTE_FONTE]*.
+
+    **Estequiometria 1:1 universal.** Independentemente da carga do cátion metálico $\text{M}^{n+}$, o EDTA combina-se sempre na razão molar $1:1$, formando $\text{MY}^{(n-4)+}$ (por exemplo, $\text{AgY}^{3-}$, $\text{CaY}^{2-}$ ou $\text{AlY}^-$) em geometria octaédrica fechada com cinco anéis de <Termo id="quelato">quelato</Termo> que envolvem o íon central *(Skoog, p. 469, Fig. 17.3; Miessler, 5ª ed., p. 306 e 322, Fig. 9.16)*. As <Termo id="constante-de-formacao">constantes de formação</Termo> absolutas $K_{MY} = [\text{MY}^{(n-4)+}]/([\text{M}^{n+}][\text{Y}^{4-}])$ a $20\ ^\circ\text{C}$ e força iônica $\mu = 0{,}1$ vão de $2{,}1 \times 10^7$ ($\text{Ag}^+$) e $4{,}9 \times 10^8$ ($\text{Mg}^{2+}$) até $5{,}0 \times 10^{10}$ ($\text{Ca}^{2+}$), $3{,}2 \times 10^{16}$ ($\text{Zn}^{2+}$) e $1{,}3 \times 10^{25}$ ($\text{Fe}^{3+}$) *(Skoog, Tabela 17.3, p. 470)*.
+
+    **Como o pH entra na conta ($\alpha_4$ e $K'_{MY}$).** Como a titulação ocorre em meio tamponado e o EDTA não complexado reparte-se entre cinco espécies ($\text{H}_4\text{Y}$ a $\text{Y}^{4-}$), define-se a fração totalmente desprotonada $\alpha_4 = [\text{Y}^{4-}]/c_T = K_1 K_2 K_3 K_4 / D$, em que $c_T$ é a concentração analítica total de EDTA livre e $D = [\text{H}^+]^4 + K_1[\text{H}^+]^3 + K_1 K_2[\text{H}^+]^2 + K_1 K_2 K_3[\text{H}^+] + K_1 K_2 K_3 K_4$ *(Seção 17D.3, Eq. 17.23–17.27, p. 471–472)*. Em $\text{pH } 2{,}0$, apenas $\alpha_4 = 3{,}71 \times 10^{-14}$ está em $\text{Y}^{4-}$; em $\text{pH } 6{,}0$, $\alpha_4 = 2{,}25 \times 10^{-5}$; em $\text{pH } 10{,}0$, $\alpha_4 = 0{,}35$; e em $\text{pH } 12{,}0$, $\alpha_4 = 0{,}98$ *(Fig. 17.4, p. 472)*. Substituindo $[\text{Y}^{4-}] = \alpha_4 c_T$ na lei de ação das massas obtém-se a <Termo id="constante-de-formacao-condicional">constante de formação condicional</Termo> válida para aquele pH fixo: $K'_{MY} = \alpha_4 K_{MY} = [\text{MY}^{(n-4)+}]/([\text{M}^{n+}]c_T)$ *(Eq. 17.25, p. 471)*. Para $\text{Ca}^{2+}$ a $\text{pH } 10{,}0$, $K'_{\text{CaY}} = 0{,}35 \times 5{,}0 \times 10^{10} = 1{,}75 \times 10^{10}$, gerando uma inflexão acentuada em $\text{pCa}$ *(Exemplo 17.4 e Fig. 17.5–17.7, p. 475–478)*; se o pH cair abaixo de cerca de $8{,}0$, a queda de $K'_{\text{CaY}}$ torna a viragem pouco nítida *(p. 478, Fig. 17.7)*.
+
+    *(Nota de reagentes: como padrão primário, $\text{H}_4\text{Y}$ seco a $130\text{–}145\ ^\circ\text{C}$ é dissolvido em base mínima; na rotina, usa-se $\text{Na}_2\text{H}_2\text{Y}\cdot 2\text{H}_2\text{O}$, que retém cerca de $0{,}3\%$ de umidade em excesso ao ar e pode ser corrigido ou padronizado com $\text{CaCO}_3$, p. 467 e 487.)*
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="monodentado-vs-hexadentado" titulo="Por que monodentados dão degraus suaves e o EDTA gera um salto único">
+  <ComparadorMonodentadoEdta
+    client:visible
+    descricao="Comparação interativa de curvas de titulação complexométrica com mesma constante global β = 10²⁰ (modelo da Fig. 17.1 do Skoog): curva A de um ligante multidentado em etapa única (1:1), curva B de um bidentado em duas etapas e curva C de um monodentado em quatro etapas sucessivas. Ao lado, diagrama molecular contrastando a liberação de múltiplas moléculas de água por um único ligante quelante (aumento de entropia do efeito quelato)."
+  />
+  <Legenda>
+    Ligantes monodentados coordenam-se em etapas sucessivas com espécies intermediárias sobrepostas, apagando o ponto de equivalência. Quelantes multidentados como o EDTA reagem em etapa única e produzem um salto vertical nítido, reforçado pelo <Termo id="efeito-quelato">efeito quelato</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Reação em etapa única versus múltiplas etapas e o efeito quelato">
+    Mesmo quando a <Termo id="constante-global-beta">constante global</Termo> acumulada $\beta_n$ é elevada, ligantes monodentados raramente servem para titulações volumétricas *(Skoog, Fundamentos, 8ª ed., Seção 17B, p. 463–464)*. A Figura 17.1 do Skoog compara três titulações hipotéticas de $60{,}0\text{ mL}$ de um metal $\text{M}$ $0{,}020\text{ mol L}^{-1}$ (número de coordenação $4$) cuja constante global até a saturação é idêntica, $\beta = 10^{20}$ *(p. 463–464)*:
+    - **Ligante tetradentado (curva A):** forma $\text{MD}$ em etapa única ($K = 10^{20}$), exibindo um único degrau vertical abrupto no ponto de equivalência *(p. 463–464)*.
+    - **Ligante bidentado (curva B):** forma $\text{MB}_2$ em duas etapas ($K_1 = 10^{12}$, $K_2 = 10^8$), dividindo a variação de $\text{pM}$ em duas inflexões menores *(p. 464)*.
+    - **Ligante monodentado (curva C):** forma $\text{MA}_4$ em quatro etapas sucessivas ($K_1 = 10^8$, $K_2 = 10^6$, $K_3 = 10^4$, $K_4 = 10^2$); como as etapas se sobrepõem e a última constante é modesta, nenhuma região apresenta salto analiticamente útil *(p. 463–464)*.
+
+    **A base termodinâmica na coordenação.** Além da estequiometria $1:1$ em passo único, o EDTA beneficia-se do <Termo id="efeito-quelato">efeito quelato</Termo>: um ligante multidentado que forma anéis de cinco ou seis membros cria complexos muito mais estáveis que ligantes monodentados quimicamente análogos *(Miessler, 5ª ed., p. 349–351)*. Ao substituir seis moléculas de água coordenadas de $[\text{M(H}_2\text{O)}_6]^{n+}$ por um único íon $\text{Y}^{4-}$, o número total de partículas livres em solução aumenta de $2$ para $7$, tornando $\Delta S^\circ$ fortemente positivo (e $\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ$ muito mais negativo), além de dificultar a dissociação simultânea de múltiplos sítios coordenantes *(Miessler, p. 349–351, Tabela 10.2)*. No modelo da Fig. 17.1 do Skoog, apenas ligantes tetradentados ou hexadentados unem reação completa e salto único definido *(Skoog, p. 463)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ligante-auxiliar" titulo="O dilema do tampão amoniacal: evita o precipitado, mas achata o salto">
+  <TituladorCondicionalEdta
+    client:visible
+    cation="Zn2+"
+    ph={9}
+    cNh3={0.1}
+    descricao="Simulador focado no sistema Zn²⁺ tamponado em pH 9,0 com NH₃/NH₄Cl (modelo do Recuadro 17.5 e Fig. 17.10 do Skoog): ao aumentar a concentração de NH₃ livre de 0,01 mol/L para 0,50 mol/L, α_M despenca de 4,8×10⁻² para 2,0×10⁻⁸, a curva antes do ponto de equivalência sobe em pZn e o salto no ponto de equivalência encolhe de mais de 10 para menos de 4 unidades."
+  />
+  <Legenda>
+    Para evitar a precipitação de hidróxidos como $\text{Zn(OH)}_2$ em meio alcalino, usa-se um ligante auxiliar ($\text{NH}_3$). Porém, a amônia compete com o EDTA por meio da fração $\alpha_M$, reduzindo a <Termo id="constante-de-formacao-condicional">constante condicional</Termo> efetiva $K''_{MY} = \alpha_4 \alpha_M K_{MY}$ e achatando o salto.
+  </Legenda>
+  <EntendaMelhor titulo="Competição metal–ligante auxiliar (α_M) e o balanço de K''_MY">
+    Muitos cátions metálicos precipitam como hidróxidos insolúveis quando o pH é elevado até a faixa exigida para formar o complexo com EDTA *(Skoog, Fundamentos, 8ª ed., Seção 17D.5, p. 480)*. Para manter íons como $\text{Zn}^{2+}$ ou $\text{Cu}^{2+}$ em solução em meio básico, o tampão emprega um **agente complexante auxiliar**, tipicamente amônia/cloreto de amônio ($\text{NH}_3/\text{NH}_4\text{Cl}$), que converte o metal em aminocomplexos solúveis como $[\text{Zn(NH}_3)_4]^{2+}$ *(p. 480)*.
+
+    **A dupla fração e a constante $K''_{MY}$.** Quando $\text{Zn}^{2+}$ forma quatro complexos sucessivos com $\text{NH}_3$ ($\log K_1 = 2{,}21$; $\log K_2 = 2{,}29$; $\log K_3 = 2{,}36$; $\log K_4 = 2{,}03$, conforme Apêndice 4 citado no Recuadro 17.5, p. 482), a fração de metal realmente livre em relação à soma $c_M$ de todas as formas de zinco não ligadas ao EDTA vale:
+    $$\alpha_M = \frac{[\text{Zn}^{2+}]}{c_M} = \frac{1}{1 + \beta_1[\text{NH}_3] + \beta_2[\text{NH}_3]^2 + \beta_3[\text{NH}_3]^3 + \beta_4[\text{NH}_3]^4}$$
+    *(Eq. 17.28–17.30, p. 481)*. Combinando $\alpha_4$ (efeito do pH sobre o EDTA) e $\alpha_M$ (efeito do ligante auxiliar sobre o metal), obtém-se a nova constante condicional:
+    $$K''_{\text{ZnY}} = \alpha_4 \alpha_M K_{\text{ZnY}} = \frac{[\text{ZnY}^{2-}]}{c_M c_T}$$
+    *(Eq. 17.31, p. 481)*.
+
+    **Por que o ramo pós-equivalência não se move, mas o salto encolhe.** No Recuadro 17.5 *(p. 481–483)*, a $\text{pH } 9{,}0$ ($\alpha_4 = 5{,}21 \times 10^{-2}$) e $[\text{NH}_3] = 0{,}100\text{ mol L}^{-1}$, calcula-se $\alpha_M = 1{,}17 \times 10^{-5}$ e $K''_{\text{ZnY}} = 1{,}9 \times 10^{10}$ (para $K_{\text{ZnY}} = 3{,}2 \times 10^{16}$). Antes do ponto de equivalência ($V = 20{,}0\text{ mL}$), $[\text{Zn}^{2+}] = c_M \alpha_M = 8{,}35 \times 10^{-9}\text{ mol L}^{-1}$ ($\text{pZn} = 8{,}08$): quanto maior $[\text{NH}_3]$, menor $\alpha_M$ e **maior** o $\text{pZn}$ inicial *(p. 480 e 482)*. Já após o ponto de equivalência ($V = 30{,}0\text{ mL}$), $[\text{Zn}^{2+}] = \alpha_M [\text{ZnY}^{2-}]/(c_T \alpha_4 \alpha_M K_{\text{ZnY}}) = [\text{ZnY}^{2-}]/(c_T \alpha_4 K_{\text{ZnY}})$, pois $\alpha_M$ cancela-se entre numerador e denominador ($\text{pZn} = 14{,}51$, independente de $[\text{NH}_3]$!). Consequentemente, elevar $[\text{NH}_3]$ puxa para cima a região anterior à equivalência enquanto fixa a região posterior, **reduzindo** a amplitude do salto de $\text{pZn}$ *(Fig. 17.10, p. 481)*; por isso, deve-se manter a concentração do ligante auxiliar no mínimo necessário para impedir a precipitação do hidróxido.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="seletividade-ph" titulo="Seletividade por acidez: o mapa do pH mínimo para cada cátion">
+  <MapaPhMinimoSeletividade
+    client:visible
+    descricao="Diagrama interativo do pH mínimo necessário para titular diferentes cátions metálicos com EDTA em função do log K_MY (baseado na Tabela 17.3 e na Fig. 17.9 de Reilley & Schmid no Skoog). Ao selecionar uma faixa de pH (ex.: pH 1–2, pH 5–6 ou pH 10), o gráfico destaca quais cátions atingem reação quantitativa e quais permanecem livres sem complexação significativa."
+  />
+  <Legenda>
+    Como $\alpha_4$ cai exponencialmente em meio ácido, apenas cátions com $K_{MY}$ altíssimo ($\text{Fe}^{3+}$, $\text{Bi}^{3+}$) titulam em pH $1\text{–}2$; cátions bivalentes de metais pesados exigem pH $4\text{–}6$, e alcalino-terrosos ($\text{Ca}^{2+}$, $\text{Mg}^{2+}$) pedem pH $8\text{–}10$.
+  </Legenda>
+  <EntendaMelhor titulo="Curva de pH mínimo e titulação seletiva controlada pelo tampão">
+    À primeira vista, o EDTA parece pouco seletivo por formar quelatos com quase todos os cátions metálicos, exceto os alcalinos *(Skoog, Fundamentos, 8ª ed., Seções 17D.2 e 17D.8, p. 469 e 487–488)*. Entretanto, a enorme variação de $K_{MY}$ entre cátions (mais de $17$ ordens de grandeza na Tabela 17.3, p. 470) combinada à dependência de $\alpha_4$ com a acidez transforma o **pH do tampão** numa ferramenta poderosa de seletividade *(p. 478–479 e 488)*.
+
+    **Faixas características no mapa de pH mínimo.** A Figura 17.9 do Skoog *(p. 479, adaptada de Reilley & Schmid, 1958)* relaciona o pH mínimo aceitável para obter um ponto final nítido com cada cátion na ausência de ligantes competitivos *(o critério exato da fronteira visual $K'_{MY} \ge 10^6$ usado como limiar didático no simulador tem derivação de limiar específico pendente na edição local: [PENDENTE_FONTE]; na Fig. 17.7, p. 478, vê-se que para $0{,}010\text{ mol L}^{-1}$ de $\text{Ca}^{2+}$ exige-se pH próximo de $8{,}0$ ou maior, pois a nitidez depende também da concentração analítica $c_M$)*:
+    - **Meio fortemente ácido ($\text{pH } 1\text{–}2$):** cátions trivalentes e tetravalentes de altíssima afinidade, como $\text{Fe}^{3+}$ ($\log K = 25{,}1$) ou $\text{Bi}^{3+}$ *(Skoog Fig. 17.9, p. 479; $\text{Fe}^{3+}$ em pH $\approx 1$ na Seção 17D.8, p. 488)*, formam complexos quantitativos enquanto cátions divalentes ($\text{Ca}^{2+}, \text{Mg}^{2+}, \text{Zn}^{2+}$) praticamente não reagem. *(Nota: na Tabela 17.3, p. 470, aparecem também $\text{V}^{3+}$ e $\text{Th}^{4+}$; $\text{Bi}^{3+}$ consta na Fig. 17.9, p. 479, sem linha na Tabela 17.3 local.)*
+    - **Meio moderadamente ácido ($\text{pH } 4\text{–}6$):** metais pesados divalentes ($\text{Cu}^{2+}$, $\text{Ni}^{2+}$, $\text{Pb}^{2+}$, $\text{Zn}^{2+}$, $\text{Cd}^{2+}$, com $\log K$ entre $16{,}4$ e $18{,}8$) titulam satisfatoriamente a $\text{pH } 6{,}0$ sem interferência de $\text{Ca}^{2+}$ ou $\text{Mg}^{2+}$ *(Fig. 17.8 e 17.9, p. 479; Seção 17D.8 cita também $\text{Cd}^{2+}$ e $\text{Zn}^{2+}$ em pH $7$ sem interferência de $\text{Mg}^{2+}$, p. 488)*.
+    - **Meio alcalino ($\text{pH } 8\text{–}10$):** $\text{Ca}^{2+}$ ($\log K = 10{,}70$) e $\text{Mg}^{2+}$ ($\log K = 8{,}69$) exigem $\alpha_4$ elevado ($\alpha_4 = 0{,}35$ em pH $10{,}0$) para garantir salto adequado na titulação *(Fig. 17.6 e 17.7, p. 478)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="indicadores-e-modalidades" titulo="Indicadores metalocrômicos e titulações por retorno ou deslocamento">
+  <TrocaNoEriocromoEMascaramento
+    client:visible
+    modo="indicador"
+    descricao="Esquema interativo da troca de ligantes no ponto final com Negro de Eriocromo T em pH 10: antes do ponto de equivalência, o íon Mg²⁺ forma o quelato MgIn⁻ de cor vermelho-vinho; no ponto de equivalência, o EDTA (HY³⁻) desloca o metal formando MgY²⁻ incolor e liberando o indicador livre HIn²⁻ azul. Abaixo, cartões comparam as faixas de transição de Mg²⁺ (pMg 5,4 ± 1,0) e Ca²⁺ (pCa 3,8 ± 1,0) e as rotas de titulação direta, por retorno e por deslocamento."
+  />
+  <Legenda>
+    Um <Termo id="indicador-metalocromico">indicador metalocrômico</Termo> é um quelante ácido-base colorido que muda de cor quando o EDTA lhe toma o metal no ponto final. Quando não há indicador bom ou a cinética é lenta, recorre-se ao retorno ou à <Termo id="titulacao-de-deslocamento">titulação de deslocamento</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Negro de Eriocromo T, Calmagita e modalidades alternativas com EDTA">
+    Um <Termo id="indicador-metalocromico">indicador metalocrômico</Termo> é um corante orgânico que forma um quelato intensamente colorido com o íon metálico em concentrações baixíssimas ($10^{-6}\text{ a }10^{-7}\text{ mol L}^{-1}$) e exibe cor distinta quando livre *(Skoog, Fundamentos, 8ª ed., Seção 17D.6, p. 483–484)*. Para funcionar sem erro sistemático, o complexo metal–indicador deve ser **menos estável** que o complexo metal–EDTA ($K_{M\text{In}} < K'_{MY}$), permitindo que o primeiro excesso de EDTA desloque o indicador *(p. 484–485)*.
+
+    **Negro de Eriocromo T e Calmagita.** O Negro de Eriocromo T ($\text{H}_3\text{In}$, Fig. 17.11, p. 484) possui um grupo sulfônico totalmente ionizado e dois grupos fenólicos com $K_1 = 5 \times 10^{-7}$ ($\text{H}_2\text{In}^-$ vermelho $\rightleftharpoons \text{HIn}^{2-}$ azul) e $K_2 = 2{,}8 \times 10^{-12}$ ($\text{HIn}^{2-}$ azul $\rightleftharpoons \text{In}^{3-}$ alaranjado). Por isso, ele precisa operar entre pH $7$ e $11$ (tipicamente pH $10$), onde a espécie livre predominante é azul ($\text{HIn}^{2-}$) e o complexo $\text{MIn}^-$ é vermelho *(p. 484)*:
+    $$\text{MgIn}^- \text{ (vermelho)} + \text{HY}^{3-} \rightleftharpoons \text{MgY}^{2-} \text{ (incolor)} + \text{HIn}^{2-} \text{ (azul)}$$
+    No Exemplo 17.5 *(p. 485)*, a pH $10{,}0$, como $K_f(\text{MgIn}^-) = 1{,}0 \times 10^7$, a faixa de transição ocorre em $\text{pMg} = 5{,}4 \pm 1{,}0$, exatamente no centro do salto da curva do $\text{Mg}^{2+}$ *(Fig. 17.6, p. 478)*. Já para $\text{Ca}^{2+}$, $K_f(\text{CaIn}^-) = 2{,}5 \times 10^5$ ($40$ vezes menor), deslocando a viragem para $\text{pCa} = 3{,}8 \pm 1{,}0$ — muito antes do salto, tornando a viragem arrastada e insatisfatória *(p. 485, Fig. 17.6)*. A **Calmagita** *(Fig. 17.12, p. 485–486)* exibe equilíbrio e cores praticamente idênticos aos do Negro de Eriocromo T, porém com soluções aquosas muito mais estáveis ao armazenamento. Outros indicadores como Murexida (seletiva para $\text{Ca}^{2+}$ em pH alto) e Alaranjado de Xilenol (para meio ácido) são clássicos em análise complexométrica, mas não são nomeados nesta seção do Skoog local *[PENDENTE_FONTE]*.
+
+    **Além da titulação direta *(Seção 17D.7, p. 486–487)*:**
+    - **Direta com íon auxiliar ($\text{MgY}^{2-}$):** na dosagem de $\text{Ca}^{2+}$ puro com Eriocromo T, adiciona-se pequena quantidade de $\text{Mg}^{2+}$ ou $\text{MgY}^{2-}$: o cálcio desloca $\text{Mg}^{2+}$, que mantém o indicador vermelho ($\text{MgIn}^-$) até todo o $\text{Ca}^{2+}$ reagir; no ponto final, o EDTA captura esse $\text{Mg}^{2+}$ na faixa nítida $\text{pMg } 5{,}4 \pm 1{,}0$ *(p. 486–487)*.
+    - **Por retorno (*retroceso*):** adiciona-se excesso conhecido de EDTA padrão a cátions que reagem lentamente (como $\text{Cr}^{3+}$ ou $\text{Co}^{3+}$), que precipitam no pH da titulação ou carecem de indicador adequado, retrotitulando o EDTA remanescente com solução padrão de $\text{Mg}^{2+}$ ou $\text{Zn}^{2+}$ *(p. 487)*.
+    - **Por <Termo id="titulacao-de-deslocamento">deslocamento</Termo>:** quando não há indicador apropriado para o analito $\text{M}^{n+}$, adiciona-se excesso não medido de $\text{MgY}^{2-}$ ou $\text{ZnY}^{2-}$ (complexos menos estáveis que $\text{MY}^{(n-4)+}$); o analito desloca quantidade estequiométrica de $\text{Mg}^{2+}$ ou $\text{Zn}^{2+}$, que é então titulada com EDTA padrão *(p. 487; exemplos práticos com $\text{Co}^{2+}/\text{ZnY}^{2-}$ e $\text{Tl}^{3+}/\text{MgY}^{2-}$ nos Probl. 17.16c e 17.19, p. 491–492; o caso clássico de $\text{Ag}^+$ deslocando $\text{Ni}^{2+}$ de $[\text{Ni(CN)}_4]^{2-}$ tem referência específica pendente: [PENDENTE_FONTE])*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mascaramento-e-dureza" titulo="Mascaramento seletivo e a determinação da dureza total da água">
+  <TrocaNoEriocromoEMascaramento
+    client:visible
+    modo="mascaramento-dureza"
+    descricao="Painel de estratégia analítica em duas frentes: à esquerda, uma matriz com interferentes (Zn²⁺, Ni²⁺, Cu²⁺ ou Pb²⁺ junto a Ca²⁺ e Mg²⁺) onde a adição de CN⁻ mascara os metais de transição deixando Ca²⁺/Mg²⁺ livres para o EDTA, enquanto formaldeído desmascara Zn²⁺ para uma segunda etapa; à direita, conversor interativo da titulação em pH 10 com EDTA para dureza total expressa em mg L⁻¹ de CaCO₃."
+  />
+  <Legenda>
+    Um <Termo id="agente-mascarante">agente mascarante</Termo> sequestra interferentes para titular só o analito desejado, sem separação física. Em água potável tamponada a pH 10, o consumo global de EDTA converte-se na <Termo id="dureza-da-agua">dureza da água</Termo> expressa em $\text{mg L}^{-1}$ de $\text{CaCO}_3$.
+  </Legenda>
+  <EntendaMelhor titulo="Mascaramento/desmascaramento (Recuadro 17.6) e dureza da água (Seção 17D.9)">
+    Quando o controle de pH não basta para isolar um cátion, emprega-se um <Termo id="agente-mascarante">agente mascarante</Termo>: um ligante auxiliar que forma um complexo extremamente estável e seletivo com o íon interferente, impedindo que este reaja com o EDTA durante a titulação *(Skoog, Fundamentos, 8ª ed., Seção 17D.8, p. 488)*.
+
+    **Exemplo clássico com cianeto e desmascaramento *(Seção 17D.8 e Recuadro 17.6, p. 488–489)*.** O íon cianeto ($\text{CN}^-$) forma cianocomplexos muito estáveis com $\text{Cd}^{2+}, \text{Co}^{2+}, \text{Cu}^{2+}, \text{Ni}^{2+}, \text{Zn}^{2+}$ e $\text{Pd}^{2+}$, mas **não** complexa $\text{Ca}^{2+}$ nem $\text{Mg}^{2+}$, permitindo dosar os alcalino-terrosos diretamente com EDTA *(p. 488)*. No esquema sequencial do Recuadro 17.6 *(p. 488–489)* para uma mistura de $\text{Pb}^{2+}$, $\text{Mg}^{2+}$ e $\text{Zn}^{2+}$:
+    1. O excesso de $\text{CN}^-$ mascara $\text{Zn}^{2+}$ como $[\text{Zn(CN)}_4]^{2-}$, enquanto $\text{Pb}^{2+}$ e $\text{Mg}^{2+}$ são co-titulados com EDTA;
+    2. A adição de BAL ($2{,}3$-dimercapto-$1$-propanol) sequestra o chumbo seletivamente e libera $\text{Y}^{4-}$ do $\text{PbY}^{2-}$, que é dosado com padrão de $\text{Mg}^{2+}$;
+    3. Por fim, o formaldeído ($\text{HCHO}$) reage com o cianeto livre e coordena o mascarante na forma de cianoidrina ($\text{HOCH}_2\text{CN}$), **desmascarando** o $\text{Zn}^{2+}$ para titulação final com EDTA.
+    *(Outros agentes mascarantes comuns para $\text{Al}^{3+}/\text{Fe}^{3+}$ na literatura complexométrica, como fluoreto $\text{F}^-$, trietanolamina e tioglicolato, não constam no Cap. 17 da edição local: [PENDENTE_FONTE].)*
+
+    **Dureza total da água *(Seção 17D.9 e Recuadro 17.7, p. 489–490)*.** Historicamente associada à capacidade de cátions multivalentes precipitarem sabões e formarem incrustações de $\text{CaCO}_3$ em caldeiras e tubulações, a <Termo id="dureza-da-agua">dureza da água</Termo> é quantificada pela concentração equivalente de carbonato de cálcio ($\text{mg L}^{-1}$ de $\text{CaCO}_3$) correspondente à soma de todos os cátions multivalentes presentes — na prática dominada por $\text{Ca}^{2+}$ e $\text{Mg}^{2+}$ *(p. 489)*. A amostra é tamponada em $\text{pH } 10$ e titulada com EDTA usando Negro de Eriocromo T ou Calmagita; como o $\text{Mg}^{2+}$ forma complexo menos estável com o EDTA que o $\text{Ca}^{2+}$, ele permanece livre por último e sinaliza o ponto final global *(p. 489–490)*. Como o EDTA reage $1:1$ com $\text{Ca}^{2+}$ e $\text{Mg}^{2+}$, cada mol de EDTA gasto equivale a $1\text{ mol}$ de $\text{CaCO}_3$ ($100{,}09\text{ g mol}^{-1}$ pelas massas atômicas IUPAC do CRC 84ª ed., p. 1-12 a 1-14):
+    $$\text{Dureza (mg CaCO}_3\text{ L}^{-1}\text{)} = \frac{V_{\text{EDTA}}\text{ (mL)} \cdot C_{\text{EDTA}}\text{ (mol L}^{-1}\text{)} \cdot 100{,}09\text{ g mol}^{-1}}{V_{\text{amostra}}\text{ (L)}}$$
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Outras reações com ligantes inorgânicos e extração por solventes:** a titulação de Liebig ($\text{Ag}^+$ com $\text{CN}^-$ formando $[\text{Ag(CN)}_2]^-$ e detecção por turbidez de $\text{AgI}$) e o uso de agentes quelantes orgânicos em extrações líquido-líquido estão nas Seções 17B e 17C *(Skoog, Fundamentos, 8ª ed., p. 463–466, Recuadro 17.2 e Tabela 17.2)*.
+- **Aplicação prática na Bancada 3:** a combinação de tampão $\text{NH}_3/\text{NH}_4\text{Cl}$ em $\text{pH } 10$, Negro de Eriocromo T e $\text{MgY}^{2-}$ fundamenta a padronização e a determinação de dureza total na **Bancada 3** da trilha.
+- **Ponte com a Inorgânica:** a origem entrópica e entálpica do efeito quelato e o arranjo de isômeros em complexos metálicos de EDTA são tratados nos Módulos 9 e 12 da trilha de Inorgânica *(Miessler, 5ª ed., p. 322 e 349–351)*.
+
+## Pratique
+
+Questões inéditas baseadas nos equilíbrios condicionais, indicadores, modalidades de titulação e cálculo de dureza da água. Resolva antes de abrir as dicas.
+
+<Questao id="volumetria-complexacao-01" numero={1} />
+<Questao id="volumetria-complexacao-02" numero={2} />
+<Questao id="volumetria-complexacao-03" numero={3} />
+<Questao id="volumetria-complexacao-04" numero={4} />
+<Questao id="volumetria-complexacao-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. espanhol, Thomson), Cap. 17: *Reacciones y valoraciones de formación de complejos*, p. 457–492 (Recuadros 17.1–17.7, Tabela 17.3, Figuras 17.1–17.12) e Apêndice 4 (constantes de $\text{Zn}^{2+}/\text{NH}_3$ via Recuadro 17.5, p. 482).
+- G. L. Miessler, P. J. Fischer e D. A. Tarr, *Química Inorgânica*, 5ª ed. (Pearson, 2014), Cap. 9 (p. 306 e 322, Fig. 9.16) e Cap. 10 (p. 349–351, efeito quelato e Tabela 10.2).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., "Standard Atomic Weights (2001)", p. 1-12 a 1-14 (via `src/data/estrutura-atomica.json`).

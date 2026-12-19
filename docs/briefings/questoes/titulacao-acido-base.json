@@ -1,0 +1,107 @@
+[
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Durante a padronização de uma solução aquosa de NaOH com hidrogenoftalato de potássio (KHP, M = 204,2 g mol⁻¹), um estudante pesou quatro réplicas do padrão e obteve molaridade média de 0,1042 mol L⁻¹ usando fenolftaleína. Se o mesmo frasco de NaOH permanecer mal vedado por duas semanas e absorver CO₂ atmosférico, qual será o impacto sistemático na determinação posterior de ácido acético (CH₃COOH) usando o mesmo indicador (fenolftaleína)?",
+    "alternativas": [
+      {
+        "texto": "Nenhum erro sistemático ocorrerá, pois cada íon carbonato formado neutraliza exatamente dois mols de ácido acético até a viragem da fenolftaleína.",
+        "correta": false,
+        "porque": "Incorreta: a neutralização completa de CO₃²⁻ a H₂CO₃ (2 H₃O⁺) só ocorre em faixa ácida (como verde de bromocresol, pH 3,8–5,4); na faixa alcalina da fenolftaleína (pH 8,3–10,0), a espécie predominante formada é HCO₃⁻."
+      },
+      {
+        "texto": "A concentração calculada do ácido acético será superestimada (erro positivo), porque parte do NaOH converteu-se em CO₃²⁻ e cada CO₃²⁻ consome apenas 1 mol de H₃O⁺ até a faixa da fenolftaleína, exigindo volume maior de titulante.",
+        "correta": true,
+        "porque": "Correta: 2 OH⁻ capturam 1 CO₂ gerando 1 CO₃²⁻; ao titular até pH 8,3–10,0, CO₃²⁻ reage apenas até HCO₃⁻ (1 H⁺), reduzindo pela metade a capacidade titulante da fração carbonatada e aumentando o volume gasto para neutralizar a mesma amostra de ácido."
+      },
+      {
+        "texto": "A concentração calculada do ácido acético será subestimada (erro negativo), pois o carbonato precipita o acetato antes do ponto de equivalência.",
+        "correta": false,
+        "porque": "Incorreta: acetato de sódio e acetato de potássio são altamente solúveis em água; além disso, a perda de capacidade básica efetiva até pH ~9 aumenta o volume gasto de titulante, nunca o diminui."
+      },
+      {
+        "texto": "O volume gasto de titulante cairá à metade porque o íon carbonato é uma base mais forte que o íon hidróxido em água.",
+        "correta": false,
+        "porque": "Incorreta: CO₃²⁻ é uma base conjugada mais fraca que OH⁻ (que é a base mais forte que pode existir em solução aquosa) e reduz a força alcalina efetiva na titulação até pH básico."
+      }
+    ],
+    "dicas": [
+      "Escreva a reação entre 2 OH⁻ e CO₂ formando CO₃²⁻.",
+      "Verifique em qual forma predominante o sistema carbonato está na faixa de transição da fenolftaleína (pH 8,3–10,0).",
+      "Compare quantos prótons 2 OH⁻ originais neutralizariam (2 H⁺) versus quantos 1 CO₃²⁻ neutraliza até HCO₃⁻ (1 H⁺)."
+    ],
+    "resolucao": "Pela absorção de CO₂, 2 mols de OH⁻ transformam-se em 1 mol de CO₃²⁻. Na faixa da fenolftaleína (pH 8,3–10,0), a reação para em HCO₃⁻, consumindo apenas 1 mol de H₃O⁺ em vez de 2. Logo, a concentração efetiva da base cai, exige-se maior volume da bureta para atingir o ponto final e o cálculo com a molaridade antiga superestima o teor de ácido acético (Skoog-Fund8, Cap. 16, p. 439–440).",
+    "fonte": {"tipo": "autoral", "referencia": "Skoog-Fund8, Cap. 16, Seção 16A.3, p. 439–440"},
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Uma alíquota de 20,00 mL de solução aquosa pura de ácido fosfórico (H₃PO₄; pKa1 = 2,16; pKa2 = 7,21; pKa3 = 12,32 a 25 °C) é titulada potenciometricamente com NaOH padronizado 0,1000 mol L⁻¹. Na curva pH × V_NaOH, o primeiro pico da derivada dpH/dV ocorre em V₁ = 16,40 mL. Sobre o comportamento esperado após V₁, assinale a afirmação correta.",
+    "alternativas": [
+      {
+        "texto": "O segundo pico de dpH/dV ocorrerá próximo a 32,80 mL (2 × V₁), onde predomina HPO₄²⁻ e o indicador adequado é a fenolftaleína, não havendo terceiro salto nítido por causa de pKa3 = 12,32.",
+        "correta": true,
+        "porque": "Correta: em solução pura de H₃PO₄, a estequiometria de cada próton neutralizado consome igual volume de NaOH (V₂ = 2 V₁ = 32,80 mL); K_a1/K_a2 ≈ 10⁵ e K_a2/K_a3 ≈ 10⁵ garantem dois saltos nítidos, mas pKa3 = 12,32 é próximo demais do pK_w para haver inflexão no 3º PE."
+      },
+      {
+        "texto": "O segundo pico de dpH/dV ocorrerá em 24,60 mL (1,5 × V₁), pois K_a2 é menor que K_a1.",
+        "correta": false,
+        "porque": "Incorreta: a força ácida (K_a) define o pH e a amplitude do salto na curva, mas a posição estequiométrica do ponto de equivalência depende exclusivamente do número de mols de prótons tituláveis (1:1 por etapa)."
+      },
+      {
+        "texto": "Aparecerão três picos bem definidos em dpH/dV (16,40 mL, 32,80 mL e 49,20 mL), bastando usar verde de bromocresol para o primeiro e timolftaleína para o terceiro.",
+        "correta": false,
+        "porque": "Incorreta: como K_a3 = 4,5 × 10⁻¹³ é extremamente pequeno em água, a hidrólise de PO₄³⁻ tampona a região muito básica e impede a formação de um terceiro salto analítico utilizável."
+      },
+      {
+        "texto": "Em V = 8,20 mL (metade de V₁), a espécie predominante na solução é H₂PO₄⁻ puro, com pH ≈ ½(pKa1 + pKa2).",
+        "correta": false,
+        "porque": "Incorreta: V = 8,20 mL é a primeira meia-equivalência, onde [H₃PO₄] ≈ [H₂PO₄⁻] e pH ≈ pKa1; a espécie anfiprótica H₂PO₄⁻ pura domina apenas no primeiro ponto de equivalência (V₁ = 16,40 mL), onde pH ≈ ½(pKa1 + pKa2)."
+      }
+    ],
+    "dicas": [
+      "Em uma solução contendo apenas H₃PO₄, compare os mols necessários para remover o 1º e o 2º próton.",
+      "Avalie o critério K_a1/K_a2 ≥ 10⁴ e compare K_a3 (4,5 × 10⁻¹³) com K_w (1,0 × 10⁻¹⁴).",
+      "Diferencie o ponto de meia-equivalência (tampão, pH ≈ pKa) do ponto de equivalência (espécie anfiprótica)."
+    ],
+    "resolucao": "Para uma solução pura de H₃PO₄, neutralizar o primeiro próton até H₂PO₄⁻ requer V₁ = 16,40 mL e neutralizar o segundo até HPO₄²⁻ requer mais 16,40 mL (V₂ = 32,80 mL), faixa alcalina compatível com a fenolftaleína (8,3–10,0). O terceiro próton (pKa3 = 12,32) não gera salto nítido em água (Skoog-Fund8, Cap. 15, p. 405, 421; CRC-84, p. 8-43).",
+    "fonte": {"tipo": "autoral", "referencia": "Skoog-Fund8, Cap. 15, p. 405 e 421; CRC-84, p. 8-43 e 8-15"},
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Na leitura de uma bureta Classe A de 25,00 mL (±0,03 mL) preenchida com solução aquosa de NaOH até a marca real de 14,32 mL, um operador posiciona os olhos nitidamente abaixo da linha perpendicular ao menisco inferior e, além disso, esquece uma bolha de ar retida abaixo da torneira que se desprende ao longo da titulação. Qual é o efeito combinado desses dois desvios sobre o volume registrado?",
+    "alternativas": [
+      {
+        "texto": "Ambos os desvios aumentam o volume lido aparente: olhar por baixo desloca a leitura do menisco para um valor maior na escala e a saída da bolha consome leitura de escala sem entregar líquido.",
+        "correta": true,
+        "porque": "Correta: conforme a geometria de paralaxe em bureta graduada de cima para baixo (Skoog Fig. 2.21e–f), observar abaixo da perpendicular projeta o fundo do menisco contra uma marca numérica maior (> 14,32 mL), e a expulsão da bolha faz o nível descer sem que todo o volume deslocado corresponda a titulante na amostra."
+      },
+      {
+        "texto": "Os dois desvios se cancelam parcialmente, pois olhar por baixo gera leitura menor que a real enquanto a bolha gera leitura maior.",
+        "correta": false,
+        "porque": "Incorreta: observar por cima da linha perpendicular é que subestima a leitura numérica (Skoog Fig. 2.21a–b); observar por baixo superestima a leitura."
+      },
+      {
+        "texto": "A bolha de ar diminui o volume lido na escala porque o ar comprimido empurra o menisco para cima durante o escoamento.",
+        "correta": false,
+        "porque": "Incorreta: quando a bolha sai pela ponta da bureta, o espaço antes ocupado por ar é preenchido por solução que desce da coluna graduada, fazendo a leitura final parecer maior."
+      },
+      {
+        "texto": "A tolerância Classe A (±0,03 mL) garante que nenhum dos dois erros ultrapasse 0,03 mL.",
+        "correta": false,
+        "porque": "Incorreta: ±0,03 mL é a tolerância de fabricação/calibração da vidraria a 20 °C (Skoog p. 41); erros operacionais de paralaxe ou bolhas podem facilmente atingir vários décimos de mililitro."
+      }
+    ],
+    "dicas": [
+      "Lembre que a escala da bureta cresce de cima (0,00 mL) para baixo (25,00 mL).",
+      "Trace a linha de visada de baixo para cima passando pela base do menisco até a graduação traseira da bureta.",
+      "Pense no que ocorre na coluna líquida quando uma bolha abaixo da torneira é substituída por líquido que escoa de cima."
+    ],
+    "resolucao": "Como a graduação da bureta cresce para baixo, olhar de um ângulo inferior ao menisco faz o observador ler uma marca mais baixa no tubo — ou seja, um número maior na escala. Somado à liberação da bolha abaixo da torneira (volume registrado sem entrega real ao Erlenmeyer), o erro resultante superestima o volume gasto de titulante (Skoog-Fund8, Cap. 2, p. 41–43).",
+    "fonte": {"tipo": "autoral", "referencia": "Skoog-Fund8, Cap. 2, Tab. p. 41 e Fig. 2.21, p. 43"},
+    "revisao": "ia"
+  }
+]

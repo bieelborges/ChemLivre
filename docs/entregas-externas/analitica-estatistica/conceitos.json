@@ -1,0 +1,90 @@
+[
+  {
+    "id": "erro-sistematico",
+    "termo": "Erro sistemático",
+    "nome": "Erro sistemático",
+    "definicao": "Erro determinado de causa identificável e magnitude constante que desloca todas as replicatas no mesmo sentido em relação ao valor verdadeiro, produzindo viés e reduzindo a exatidão mesmo com muitas repetições.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 5, Seções 5A.4 e 5B, p. 95–96",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "ancora",
+    "tambem_em": []
+  },
+  {
+    "id": "erro-aleatorio",
+    "termo": "Erro aleatório",
+    "nome": "Erro aleatório",
+    "definicao": "Erro indeterminado causado por pequenas flutuações incontroláveis na medição. Dispersa os resultados simetricamente em torno da média, determina a precisão e pode ser atenuado pela média de replicatas.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 5, p. 95; Cap. 6, Seção 6A, p. 107",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "ancora",
+    "tambem_em": []
+  },
+  {
+    "id": "exatidao-e-precisao",
+    "termo": "Exatidão e precisão",
+    "nome": "Exatidão e precisão",
+    "definicao": "Precisão mede a concordância entre medidas repetidas sob mesmas condições (dispersão). Exatidão mede a proximidade do resultado experimental em relação ao valor verdadeiro ou aceito como referência.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 5, Seções 5A.2–5A.3, p. 93–94",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "ancora",
+    "tambem_em": []
+  },
+  {
+    "id": "graus-de-liberdade",
+    "termo": "Graus de liberdade (ν)",
+    "nome": "Graus de liberdade (ν)",
+    "definicao": "Número de desvios independentes disponíveis no cálculo de uma estatística após impor restrições como a média amostral x̄. Para N replicatas de uma série simples, ν = N − 1.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 6, Seção 6B.3 e Recuadro 6.3, p. 117–118",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "desvio-e-graus-de-liberdade",
+    "tambem_em": []
+  },
+  {
+    "id": "propagacao-de-incerteza",
+    "termo": "Propagação de incerteza",
+    "nome": "Propagação de incerteza",
+    "definicao": "Combinação das variâncias de variáveis independentes em cálculos: somas e subtrações adicionam variâncias absolutas; produtos e quocientes adicionam variâncias relativas; logaritmos escalam a incerteza relativa por 0,434.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 6, Tab. 6.4 e Eq. 6.14, p. 129–134; Apêndice 9, p. A-31–A-32",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "propagacao-de-incertezas",
+    "tambem_em": []
+  },
+  {
+    "id": "intervalo-de-confianca",
+    "termo": "Intervalo de confiança",
+    "nome": "Intervalo de confiança",
+    "definicao": "Faixa centrada na média experimental (x̄ ± ts/√N, na ausência de viés) que contém a média populacional verdadeira μ com probabilidade especificada, estreitando-se proporcionalmente a 1/√N.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 7, Seção 7A, Eq. 7.1–7.5, p. 146–149",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "intervalo-de-confianca",
+    "tambem_em": []
+  },
+  {
+    "id": "distribuicao-t-student",
+    "termo": "Distribuição t de Student",
+    "nome": "Distribuição t de Student",
+    "definicao": "Distribuição amostral usada quando σ é desconhecido e substituído por s. Possui caudas mais largas que a normal z para poucos graus de liberdade ν = N − 1, convergindo para z quando ν cresce.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 7, Seção 7A.2 e Tab. 7.3, p. 149–150; Skoog-Inst5, Apêndice 1, p. 757–758",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "intervalo-de-confianca",
+    "tambem_em": []
+  },
+  {
+    "id": "teste-q-dixon",
+    "termo": "Teste Q de Dixon",
+    "nome": "Teste Q de Dixon",
+    "definicao": "Critério estatístico para avaliar um valor suspeito extremo em séries pequenas: calcula-se Q = |x_q − x_n|/w e rejeita-se o ponto apenas se Q superar o Q_crit tabelado.",
+    "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 7, Seção 7D.1, Eq. 7.17 e Tab. 7.5, p. 170–171",
+    "revisao": "ia",
+    "modulo_principal": "estatistica-analitica",
+    "cena": "teste-q-dixon",
+    "tambem_em": []
+  }
+]

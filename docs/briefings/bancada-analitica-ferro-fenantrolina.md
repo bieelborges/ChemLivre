@@ -6,6 +6,20 @@
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/ferro-fenantrolina` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 
+> **Revisão didática (19/12/2026):** seguir `docs/PADRAO_DIDATICO_BANCADAS.md`. **Sessão própria, sem subagente** (`CLAUDE.md`). **Molde didático = Bancada 1** (mesmo espectrofotômetro, mesma curva de calibração): esta bancada é a mais próxima dela.
+
+## 0. Arco didático e reaproveitamento (decisões fechadas)
+
+- **Gancho (quadro 1):** "Dois métodos, uma pergunta: quanto ferro há na amostra quando a matriz atrapalha?" Curva externa × adição de padrão.
+- **Reaproveitar da Bancada 1:** `cena/espectrofotometro.ts` (aparelho "por dentro", seletor λ, 0% T/100% T, mostrador), `modelos/{espectro,instrumento,cor}.ts` (Beer–Lambert, regressão, ruído, cor), `CurvaCalibracao`/gráfico SVG, caderno + CSV, vidraria `vidraria.ts` (balão, cubeta, estante). **Não** criar outro espectrofotômetro. Regressão e adição de padrão: `src/lib/analitica-calibracao.ts` (verificar nomes; ligar, não reescrever).
+- **Novo e essencial: comparar as duas retas no mesmo gráfico.** O visitante vê a curva externa (água pura) e a reta de adição de padrão (matriz), as **inclinações diferentes**, e a extrapolação até o eixo x. É o ponto da bancada; sem ele, é só a Bancada 1 de novo.
+- **Previsão antes de agir:** "se a matriz muda a inclinação, a curva externa vai dar mais, menos ou o mesmo teor?" (toque); revelar com os dados do aluno.
+- **Cor:** o laranja-avermelhado do [Fe(phen)₃]²⁺ nos balões vem do modelo (`corDaSolucao`); balão com Fe³⁺ sem redutor fica quase incolor (erro visível).
+- **Escopo da cena (DECIDIDO 19/12/2026):** 3 zonas (reagentes/vidraria, espectrofotômetro, resíduos). Padrões sem digitar volumes: o aluno escolhe o volume do padrão por botões grandes e usa **"preparo em lote"** (1 toque monta a série de 6 balões da curva externa e a de 5 da adição, mostrando o passo a passo uma vez); os erros (sem redutor, branco errado) se aplicam ao lote. Modo demonstração faz tudo.
+- **Resultado × realidade:** teor verdadeiro × curva externa × adição de padrão (erro % de cada um) e R² das duas retas.
+- **Erros prioritários (4):** sem hidroxilamina (Fe³⁺ não reage) · branco errado · A > 2 sem diluir · cubeta pelas faces/bolha. Mais "usar só a curva externa na matriz".
+- **Tela:** instrução ≤ 1 linha por etapa; contas (`c = (A − b)/m`, `x = −b/m`) em popover; nenhum campo de digitar.
+
 ---
 
 ## 1. Objetivo didático

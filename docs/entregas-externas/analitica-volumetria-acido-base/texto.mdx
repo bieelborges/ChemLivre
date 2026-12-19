@@ -1,0 +1,230 @@
+---
+numero: 7
+titulo: "Volumetria ácido-base e sistemas polipróticos"
+slug: volumetria-acido-base
+area: acidos
+resumo: "Curvas de titulação pelo balanço de carga exato, derivadas, escolha de indicadores, capacidade tamponante, sistemas polipróticos e anfipróticos, diagramas log C–pH, padrões primários, erro de carbonato e método de Kjeldahl."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 7 da trilha de Química Analítica, formato "visual primeiro" (14/12/2026).
+  Entrega externa preparada em docs/entregas-externas/analitica-volumetria-acido-base/ para integração pelo Claude Code.
+  Cada <Cena> traz uma figura interativa, uma <Legenda> curta (<= 50 palavras) e texto aprofundado em <EntendaMelhor>
+  com páginas impressas conferidas em referencias-texto/.
+
+  Fontes conferidas em referencias-texto/:
+  - D. A. Skoog, D. M. West, F. J. Holler, S. R. Crouch, Fundamentos de Química Analítica, 8ª ed. (ed. esp., Thomson):
+    Cap. 9, Seção 9C (tampões, valores alfa e capacidade tamponante β, p. 254–262);
+    Cap. 14 (indicadores, Tab. 14.1 p. 377, Recuadro 14.1 balanço de carga p. 380, curvas fortes/fracas e derivadas, p. 373–396);
+    Cap. 15 (misturas, espécies anfipróticas, polipróticos, frações α_i e diagrama log C–pH Recuadro 15.4, p. 402–430);
+    Cap. 16 (padrões primários, KHP, Na2CO3, TRIS, erro de carbonato e método de Kjeldahl, p. 436–446 e Prob. 16.18 p. 447);
+    Apêndice 3 (p. A-9 a A-10) e Apêndice 8 (p. A-29).
+  - D. R. Lide (ed.), CRC Handbook of Chemistry and Physics (arquivo local com rodapé © 2000 CRC Press LLC):
+    "Acid-Base Indicators" (PDF p. 1211–1213; página impressa [PENDENTE_FONTE], prevista 8-15 no contrato);
+    "Dissociation Constants of Inorganic Acids and Bases" (PDF p. 1240–1241; página impressa [PENDENTE_FONTE], prevista 8-43);
+    "Dissociation Constants of Organic Acids and Bases" (PDF p. 1242–1250+; página impressa [PENDENTE_FONTE], prevista 8-43 a 8-56).
+
+  Escrito 100% em palavras próprias; nada copiado dos livros-texto.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam ao MDX sem import; os componentes de figura
+  em src/components/analitica-volumetria-acido-base/ serão criados na etapa de construção.
+*/}
+
+import TituladorAcidoBaseVivo from '../../components/analitica-volumetria-acido-base/TituladorAcidoBaseVivo.svelte';
+import DiagramaLogCPh from '../../components/analitica-volumetria-acido-base/DiagramaLogCPh.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Da equação mestra às derivadas: anatomia da curva de titulação" ancora>
+  <TituladorAcidoBaseVivo
+    client:visible
+    sistema="acido-acetico"
+    visao="curva-e-derivadas"
+    descricao="Simulador interativo de titulação ácido-base: o usuário escolhe entre ácido forte (HCl), ácido fraco com pK_a variável (ácido acético ou cloroacético), mistura HCl + HA ou sistema poliprótico (H₃PO₄ e Na₂CO₃), ajusta concentrações, sobrepõe faixas coloridas de indicadores e alterna entre a curva pH × V, a primeira derivada (ΔpH/ΔV), a segunda derivada (Δ²pH/ΔV²) e a capacidade tamponante β."
+  />
+  <Legenda>
+    Alterne entre ácido forte, fraco e poliprótico para ver a curva gerada pelo <Termo id="balanco-de-carga">balanço de carga</Termo> exato. Ative as derivadas: o máximo de ΔpH/ΔV e o cruzamento em zero de Δ²pH/ΔV² localizam o ponto de equivalência sem ambiguidade.
+  </Legenda>
+  <EntendaMelhor titulo="Equação inversa V(pH), diluição e derivadas da curva">
+    Em vez de dividir a titulação em quatro fórmulas aproximadas por região — cálculo inicial, tampão, ponto de equivalência (PE) e excesso de titulante *(Skoog, 8ª ed., Cap. 14, Seção 14C, p. 383–385)* —, o tratamento rigoroso parte diretamente do <Termo id="balanco-de-carga">balanço de carga</Termo> e do <Termo id="balanco-de-massa">balanço de massa</Termo> *(Recuadro 14.1, p. 380)*. Para um ácido forte monoprótico $\text{HCl}$ titulado com $\text{NaOH}$, a neutralidade elétrica impõe $[\text{H}_3\text{O}^+] + [\text{Na}^+] = [\text{OH}^-] + [\text{Cl}^-]$. Substituindo as concentrações analíticas diluídas pelo volume total $V_{\text{HCl}} + V_{\text{NaOH}}$ e isolando o volume de titulante, obtém-se uma função contínua $V_{\text{NaOH}}(\text{pH})$ livre de quebras numéricas mesmo nas vizinhanças imediatas do PE ou em soluções muito diluídas *(p. 380)*.
+
+    Para um ácido genérico de $n$ prótons $\text{H}_n\text{A}$ (ou mistura com ácido forte), basta substituir $[\text{Cl}^-]$ ou acrescentar a soma ponderada das espécies aniônicas por suas frações de distribuição $\alpha_i(\text{pH})$ *(Cap. 15, Recuadro 15.3, p. 426)*: o mesmo algoritmo traça curvas exatas para $\text{HCl}$, ácido acético ($pK_a = 4{,}756$ no CRC PDF p. 1242; $K_a = 1{,}75 \times 10^{-5}$ no Skoog Apêndice 3, p. A-9), ácido cloroacético ($pK_a = 2{,}87$ no CRC PDF p. 1242; $K_a = 1{,}36 \times 10^{-3}$ no Skoog p. A-9), $\text{H}_3\text{PO}_4$ e $\text{Na}_2\text{CO}_3$.
+
+    **O que controla o tamanho do salto.** Comparando soluções $0{,}1000\text{ mol L}^{-1}$ e $0{,}001000\text{ mol L}^{-1}$ *(Tabela 14.2 e Fig. 14.3, p. 379–381; Tabela 14.3 e Fig. 14.5, p. 384–387)*, observa-se que diluir analito e titulante encolhe drasticamente a variação vertical de $\text{pH}$ no PE. De modo análogo, quanto mais fraco o ácido (menor $K_a$), mais elevado começa o $\text{pH}$ inicial, menos completa é a reação de neutralização e menor é a amplitude do salto *(Seção 14C.2, Fig. 14.6, p. 387)*.
+
+    **Localização por derivadas.** Quando a curva sigmoidal é obtida potenciometricamente com eletrodo de vidro, o ponto de inflexão — região de máxima inclinação — pode ser determinado numericamente pela primeira e segunda derivadas *(Recuadro 14.5, Fig. 14R.4, p. 393–394)*:
+    - **Primeira derivada ($\Delta\text{pH}/\Delta V$):** permanece próxima de zero antes e depois do salto e exibe um pico agudo no ponto de inflexão.
+    - **Segunda derivada ($\Delta^2\text{pH}/\Delta V^2$):** passa de valores positivos a negativos ao atravessar o máximo da primeira derivada, cruzando o eixo zero exatamente no ponto final *(Fig. 14R.4b, p. 393–394)*. *(Nota: quando há poucos pontos perto do PE ou o salto é pequeno, uma alternativa linear que usa dados distantes da equivalência é o gráfico de Gran, Fig. 14R.5, p. 394–395.)*
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="indicadores" titulo="Como escolher o indicador sem errar o ponto de equivalência">
+  <TituladorAcidoBaseVivo
+    client:visible
+    sistema="hcl-diluido"
+    visao="indicadores"
+    descricao="Comparação visual da curva de titulação com faixas coloridas horizontais para oito indicadores ácido-base clássicos (do alaranjado de metila ao amarelo de alizarina). Permite alternar entre HCl concentrado, HCl diluído (0,0005 mol/L), ácido acético (PE alcalino) e NH₃ (PE ácido), exibindo o erro volumétrico relativo (%) ao parar na faixa do indicador escolhido."
+  />
+  <Legenda>
+    Sobreponha as cores dos indicadores à curva: a troca visual ocorre na <Termo id="faixa-de-viragem">faixa de viragem</Termo> (pK<sub>In</sub> ± 1). Um indicador adequado encerra essa faixa dentro do trecho quase vertical do salto; fora dele, surge erro sistemático de titulação.
+  </Legenda>
+  <EntendaMelhor titulo="Razão 10:1, faixa de transição e escolha do indicador">
+    Um indicador ácido-base é um ácido ou base orgânica fraca cuja forma protonada ($\text{HIn}$) e base conjugada ($\text{In}^-$) possuem cores distintas por alteração estrutural na desprotonação *(Skoog, 8ª ed., Cap. 14, Seção 14A, Fig. 14.1, p. 374–375)*. Para um indicador ácido, $[\text{H}_3\text{O}^+] = K_{\text{In}}[\text{HIn}]/[\text{In}^-]$ *(Eq. 14.2, p. 374)*. Como o olho humano médio só distingue mudança nítida de tonalidade quando a razão $[\text{HIn}]/[\text{In}^-]$ varia entre aproximadamente $10:1$ (cor ácida pura) e $1:10$ (cor básica pura), a <Termo id="faixa-de-viragem">faixa de viragem</Termo> centrada em $pK_{\text{In}}$ cobre cerca de duas unidades de $\text{pH}$ *(Eq. 14.3 e Fig. 14.2, p. 375–376)*:
+
+    $$\text{faixa aproximada} \approx pK_{\text{In}} \pm 1$$
+
+    | Indicador | Faixa Skoog (Tab. 14.1, p. 377) | Faixa CRC (PDF p. 1212–1213) | $pK_{\text{In}}$ | Cor ácida → básica |
+    |---|---|---|---|---|
+    | Alaranjado de metila | 3,1 – 4,4 | 3,2 – 4,4 | 3,46 | Vermelho → alaranjado/amarelo |
+    | Verde de bromocresol | 3,8 – 5,4 | 3,8 – 5,4 | 4,66 (Skoog) / 4,90 (CRC) | Amarelo → azul |
+    | Vermelho de metila | 4,2 – 6,3 | 4,8 – 6,0 | 5,00 | Vermelho → amarelo |
+    | Azul de bromotimol | 6,2 – 7,6 | 6,0 – 7,6 | 7,10 (Skoog) / 7,30 (CRC) | Amarelo → azul |
+    | Vermelho de fenol | 6,8 – 8,4 | 6,6 – 8,0 | 7,81 (Skoog) / 8,00 (CRC) | Amarelo → vermelho |
+    | Fenolftaleína | 8,3 – 10,0 | 8,2 – 10,0 | 9,5 (CRC) | Incolor → rosa/vermelho |
+    | Timolftaleína | 9,3 – 10,5 | 9,4 – 10,6 | — | Incolor → azul |
+    | Amarelo de alizarina R/GG | 10 – 12 | 10,1 – 12,0 | — | Amarelo/incolor → vermelho/amarelo |
+
+    *(Fontes da tabela: Skoog Tab. 14.1, p. 377, a força iônica 0,1; CRC Handbook "Acid-Base Indicators", PDF p. 1212–1213, página impressa `[PENDENTE_FONTE]`.)*
+
+    **Os dois tipos de erro com indicadores.** Um **erro determinado** (sistemático) surge quando a faixa de viragem do indicador não coincide com o $\text{pH}$ do ponto de equivalência; ele é evitado escolhendo o indicador certo ou aplicando ensaio em branco *(p. 376)*. Já o **erro indeterminado** decorre da limitação visual em reproduzir uma tonalidade intermediária (incerteza típica de $\pm 0{,}5$ a $\pm 1$ unidade de $\text{pH}$, reduzível a $\pm 0{,}1$ usando padrão de comparação de cor) *(p. 376)*. Temperatura, força iônica, solventes orgânicos e coloides também deslocam a transição *(p. 376)*.
+
+    **Três cenários práticos de seleção:**
+    1. **Ácido forte diluído ($\text{HCl}\ 0{,}000500\text{ M} + \text{NaOH}\ 0{,}001000\text{ M}$):** embora em $0{,}1\text{ M}$ quase qualquer indicador entre $\text{pH } 4$ e $10$ funcione, na curva diluída o verde de bromocresol muda de cor ao longo de $\sim 5\text{ mL}$ antes do PE e a fenolftaleína erra para cima; apenas o azul de bromotimol ($6{,}2\text{–}7{,}6$) cai no salto vertical em $\text{pH} = 7{,}00$ *(Fig. 14.3, p. 381)*.
+    2. **Ácido fraco com base forte ($\text{CH}_3\text{COOH}\ 0{,}1000\text{ M} + \text{NaOH}\ 0{,}1000\text{ M}$):** no PE predomina acetato, levando o $\text{pH}$ a $8{,}73$ *(Tabela 14.3, p. 384)*. O azul de bromotimol começa a virar já perto de $47\text{ mL}$ (antes de $50{,}00\text{ mL}$), exigindo indicador de região alcalina como a fenolftaleína *(Seção 14C.3, p. 387–388)*.
+    3. **Base fraca com ácido forte ($\text{NH}_3$ ou $\text{NaCN} + \text{HCl}$):** no PE predomina o ácido conjugado ($\text{NH}_4^+$ ou $\text{HCN}$), tornando o $\text{pH}$ ácido; por isso, exige-se indicador de transição ácida como verde de bromocresol ou vermelho de metila *(Seção 14D, p. 389)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tampao-e-capacidade" titulo="Região-tampão, meia-equivalência e capacidade tamponante β">
+  <TituladorAcidoBaseVivo
+    client:visible
+    sistema="acido-acetico"
+    visao="capacidade-tamponante"
+    descricao="Curva de titulação de ácido fraco pareada ao gráfico espelhado da capacidade tamponante β em função do pH e do volume adicionado. Um marcador destaca o ponto de meia-equivalência (V = 0,5 V_eq), onde [HA] = [A⁻], pH = pK_a, a inclinação dpH/dV atinge um mínimo local e β alcança seu pico."
+  />
+  <Legenda>
+    Na região-tampão, a curva de titulação quase se achata e a <Termo id="capacidade-tamponante">capacidade tamponante</Termo> β atinge o pico no ponto de <Termo id="meia-equivalencia">meia-equivalência</Termo>, onde pH = pK<sub>a</sub> e ácido e base conjugada têm concentrações iguais.
+  </Legenda>
+  <EntendaMelhor titulo="Henderson–Hasselbalch, semineutralização e máximo de β">
+    Antes de atingir o ponto de equivalência da titulação de um ácido fraco $\text{HA}$ com base forte (ou de uma base fraca com ácido forte), a solução contém simultaneamente o ácido e sua <Termo id="par-conjugado">base conjugada</Termo> em quantidades apreciáveis, formando uma série contínua de soluções-tampão *(Skoog, 8ª ed., Cap. 14, Seção 14C, p. 383–384)*. Quando $K_a$ não é excessivamente grande ($< 10^{-3}$) nem as concentrações são baixas demais, $[\text{HA}] \approx c_{\text{HA}}$ e $[\text{A}^-] \approx c_{\text{NaA}}$, e o $\text{pH}$ segue a **equação de Henderson–Hasselbalch** *(Cap. 9, Seção 9C.1, Recuadro 9.5, p. 255–256)*:
+
+    $$\text{pH} = pK_a + \log\frac{[\text{A}^-]}{[\text{HA}]}$$
+
+    Como a razão $[\text{A}^-]/[\text{HA}]$ independe do volume total na mesma mistura, o $\text{pH}$ na região-tampão varia pouco mesmo sob diluição moderada *(Cap. 9, Fig. 9.4, p. 257–258; Cap. 14, Fig. 14.5, p. 386–387)*.
+
+    **O ponto de <Termo id="meia-equivalencia">meia-equivalência</Termo>.** Quando exatamente metade do ácido fraco foi neutralizada ($V = \frac{1}{2}V_{\text{eq}}$, ponto de semineutralização), as concentrações analíticas do ácido remanescente e da base conjugada formada se igualam ($[\text{HA}] \approx [\text{A}^-]$, ou frações $\alpha_0 = \alpha_1 = 0{,}5$) *(Cap. 9, p. 260; Cap. 14, p. 386 e Fig. 14.8, p. 392)*. Nesse ponto, $\log(1) = 0$ e obtém-se diretamente $\text{pH} = pK_a$ (para uma base fraca, $\text{pOH} = pK_b$) *(Recuadro 14.3, p. 386)*. Essa propriedade permite determinar experimentalmente valores de $pK_a$ de ácidos, bases e aminoácidos a partir de curvas potenciométricas *(Recuadro 14.4, Fig. 14R.2, p. 390–391)*.
+
+    **O que mede a <Termo id="capacidade-tamponante">capacidade tamponante</Termo> $\beta$.** A resistência de uma solução a variações de $\text{pH}$ quando recebe ácido forte ou base forte é quantificada por $\beta$, definido como o número de moles por litro de base forte ($\text{d}c_b$) ou ácido forte ($\text{d}c_a$) capaz de alterar o $\text{pH}$ em $1{,}00$ unidade *(Cap. 9, Seção 9C.2, p. 260)*:
+
+    $$\beta = \frac{\text{d}c_b}{\text{dpH}} = -\frac{\text{d}c_a}{\text{dpH}}$$
+
+    Pela própria definição diferencial, $\beta$ é sempre positivo e inversamente proporcional à inclinação $\text{dpH}/\text{d}V$ da curva de titulação: onde a curva fica mais horizontal, maior é a capacidade tamponante. Dois fatores governam $\beta$ *(p. 260–261)*:
+    1. **Concentração total do tampão:** diluir o tampão $10$ vezes reduz proporcionalmente o número de moles que ele suporta antes de variar o $\text{pH}$ *(p. 260)*.
+    2. **Razão $[\text{A}^-]/[\text{HA}]$:** $\beta$ cai rapidamente à medida que a razão se afasta de $1:1$, restringindo a faixa tamponante útil a $\text{pH} = pK_a \pm 1$ e atingindo seu **máximo absoluto** exatamente em $\alpha_0 = \alpha_1 = 0{,}5$, isto é, na meia-equivalência ($\text{pH} = pK_a$) *(Fig. 9.6, p. 261; p. 386)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="poliproticos-e-anfiproticos" titulo="Polipróticos e anfipróticos: quando dois saltos se separam?">
+  <TituladorAcidoBaseVivo
+    client:visible
+    sistema="h3po4"
+    visao="poliproticos"
+    descricao="Comparação simultânea das curvas de titulação com NaOH 0,1000 mol/L de sistemas polipróticos com diferentes razões K_a1/K_a2: H₃PO₄ (dois saltos nítidos e terceiro próton sem salto), ácido maleico (dois saltos) e ácido oxálico (primeiro salto pouco pronunciado), além da titulação de Na₂CO₃ com HCl. Destaca as regiões onde predominam espécies anfipróticas como H₂PO₄⁻ e HCO₃⁻."
+  />
+  <Legenda>
+    Num ácido poliprótico, dois saltos só se separam com nitidez quando K<sub>a1</sub>/K<sub>a2</sub> ≥ 10⁴ e a etapa seguinte não é fraca demais. No primeiro ponto de equivalência predomina uma <Termo id="especie-anfiprotica">espécie anfiprótica</Termo>, cujo pH aproxima ½(pK<sub>a1</sub> + pK<sub>a2</sub>).
+  </Legenda>
+  <EntendaMelhor titulo="Razão Ka1/Ka2, ausência do 3º salto do H₃PO₄ e sais NaHA">
+    A curva de neutralização de um ácido poliprótico exibe múltiplos pontos de equivalência apenas quando as etapas sucessivas de ionização são suficientemente separadas e completas *(Skoog, 8ª ed., Cap. 15, Seção 15E, p. 420–421)*. A regra prática estabelece que dois pontos finais distintos só são analiticamente úteis quando **simultaneamente**:
+    - a razão entre as constantes sucessivas atinge $K_{a1}/K_{a2} \ge 10^4$; e
+    - a constante do passo mais fraco não é pequena demais (tipicamente $K_a > 10^{-8}$ em água) *(p. 420–421)*.
+
+    **Comparação entre quatro ácidos clássicos (Fig. 15.3 e 15.4, p. 420–421):**
+    - **Ácido fosfórico ($\text{H}_3\text{PO}_4$):** apresenta $K_{a1} = 7{,}11 \times 10^{-3}$ ($pK_{a1} = 2{,}15$; $2{,}16$ no CRC PDF p. 1241), $K_{a2} = 6{,}32 \times 10^{-8}$ ($pK_{a2} = 7{,}20$; $7{,}21$ no CRC) e $K_{a3} = 4{,}5 \times 10^{-13}$ ($pK_{a3} = 12{,}35$; $12{,}32$ no CRC) *(Skoog p. 421 e Apêndice 3, p. A-9)*. Como $K_{a1}/K_{a2} \approx 10^5$, observam-se **dois saltos bem definidos** ($1\text{ mol}$ de $\text{OH}^-$ com indicador ácido; $2\text{ mol}$ com indicador alcalino). Porém, embora $K_{a2}/K_{a3} \approx 10^5$, o terceiro próton tem $K_{a3} = 4{,}5 \times 10^{-13}$ — fraco demais frente à autoionização da água ($K_w$) —, de modo que o terceiro ponto de equivalência **não gera salto utilizável** (apenas tampona a curva acima do segundo salto, Fig. 15.4 curva A, p. 421).
+    - **Ácido maleico ($\text{H}_2\text{M}$):** com $K_{a1} = 1{,}3 \times 10^{-2}$ e $K_{a2} = 5{,}9 \times 10^{-7}$ ($K_{a1}/K_{a2} \approx 2{,}2 \times 10^4$, $pK_{a1}=1{,}89$, $pK_{a2}=6{,}23$ no Skoog p. 428; $1{,}92$ e $6{,}23$ no CRC PDF p. 1243), exibe dois saltos visíveis, sendo o segundo ($\text{pH} = 9{,}38$) mais acentuado que o primeiro ($\text{pH} = 4{,}11$) *(Exemplo 15.9 e Fig. 15.3, p. 417–420)*.
+    - **Ácido oxálico ($\text{H}_2\text{C}_2\text{O}_4$):** possui $K_{a1}/K_{a2} = 5{,}60\times 10^{-2} / 5{,}42\times 10^{-5} \approx 10^3$ *(Apêndice 3, p. A-9; $pK_{a1}=1{,}25$, $pK_{a2}=3{,}81$ no CRC PDF p. 1242)*; por isso, mostra apenas uma leve inflexão no primeiro PE, imprópria para detecção visual, mas um segundo salto nítido *(Fig. 15.4 curva B, p. 420–421)*.
+    - **Ácido sulfúrico ($\text{H}_2\text{SO}_4$):** o primeiro próton é forte e o segundo tem $K_{a2} = 1{,}02 \times 10^{-2}$ (muito próximo ao primeiro), fundindo os dois prótons em um **único salto** *(Fig. 15.4 curva C, p. 421)*.
+
+    **pH de uma <Termo id="especie-anfiprotica">espécie anfiprótica</Termo> ($\text{NaHA}$).** No primeiro ponto de equivalência de um ácido diprótico — ou em soluções puras de sais como $\text{NaH}_2\text{PO}_4$, $\text{Na}_2\text{HPO}_4$ ou $\text{NaHCO}_3$ —, o soluto $\text{HA}^-$ pode tanto doar próton ($K_{a2}$) quanto recebê-lo ($K_{b2} = K_w/K_{a1}$) *(Seção 15D, p. 409–410)*. Combinando balanço de massa, balanço de carga e equilíbrios de dissociação obtém-se *(Eq. 15.15, p. 411)*:
+
+    $$[\text{H}_3\text{O}^+] \approx \sqrt{\frac{K_{a2}\,c_{\text{NaHA}} + K_w}{1 + c_{\text{NaHA}}/K_{a1}}}$$
+
+    Quando $c_{\text{NaHA}}/K_{a1} \gg 1$ e $K_{a2}c_{\text{NaHA}} \gg K_w$ (caso de $\text{NaHCO}_3\ 0{,}100\text{ M}$, Exemplo 15.8, p. 412–413), a expressão simplifica-se para $[\text{H}_3\text{O}^+] \approx \sqrt{K_{a1}K_{a2}}$ *(Eq. 15.16, p. 411)*, ou seja, $\text{pH} \approx \frac{1}{2}(pK_{a1} + pK_{a2})$, independente da concentração. Mas cuidado com os limites: em $\text{NaH}_2\text{PO}_4\ 0{,}0100\text{ M}$ *(Exemplo 15.7, p. 412)*, $c/K_{a1} = 1{,}41$ não é grande frente a $1$, exigindo a Eq. 15.15 completa ($\text{pH} = 4{,}79$ em vez de $4{,}67$); em $\text{Na}_2\text{HPO}_4\ 1{,}00\times 10^{-3}\text{ M}$ *(Exemplo 15.6, p. 412)*, $K_{a3}\,c$ é comparável a $K_w$. Na titulação de $\text{Na}_2\text{CO}_3$ com $\text{HCl}$, a espécie anfiprótica $\text{HCO}_3^-$ marca o primeiro salto ($\text{pH} \approx 8{,}3$) e o segundo salto ($\text{pH} \approx 3{,}8$) é o mais pronunciado *(Seção 15F, Fig. 15.5, p. 422–423; Seção 16A.2, p. 437)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="diagramas-alfa-e-log-c" titulo="Diagramas de distribuição αᵢ e diagramas log C–pH">
+  <DiagramaLogCPh
+    client:visible
+    sistema="acido-maleico"
+    concentracao={0.1}
+    descricao="Diagrama de Sillén (log C × pH) interativo acoplado às curvas de fração de espécie αᵢ(pH) para sistemas monopróticos e dipróticos (ácido maleico 0,10 mol/L por padrão). Exibe as retas logarítmicas das espécies conjugadas, de H₃O⁺ e de OH⁻; tocar num cruzamento destaca a condição protônica correspondente e lê o pH de soluções puras do ácido, do sal anfiprótico NaHA ou da base totalmente desprotonada."
+  />
+  <Legenda>
+    No <Termo id="diagrama-log-c-ph">diagrama log C–pH</Termo>, retas de inclinação 0 e ±1 cruzam-se nos valores de pK<sub>a</sub>. Percorrendo a equação do balanço protônico ao longo das curvas dominantes, lê-se diretamente o pH de ácidos, bases e sais anfipróticos.
+  </Legenda>
+  <EntendaMelhor titulo="Frações αᵢ, pontos do sistema e leitura gráfica do pH">
+    As **frações de distribuição $\alpha_i$** expressam a proporção de equilíbrio de cada forma protônica em função exclusiva de $[\text{H}_3\text{O}^+]$ e das constantes $K_{ai}$, sendo inteiramente **independentes da concentração total $c_T$** *(Skoog, 8ª ed., Cap. 9, Seção 9C.2, p. 259–260; Cap. 15, Seção 15H, Eqs. 15.22–15.24, p. 425–426)*. Para um ácido geral $\text{H}_n\text{A}$ *(Recuadro 15.3, p. 426)*, todas as frações compartilham o mesmo denominador $D$:
+
+    $$D = [\text{H}_3\text{O}^+]^n + K_{a1}[\text{H}_3\text{O}^+]^{n-1} + K_{a1}K_{a2}[\text{H}_3\text{O}^+]^{n-2} + \dots + K_{a1}K_{a2}\cdots K_{an}$$
+
+    onde o numerador de $\alpha_0$ é o primeiro termo ($[\text{H}_3\text{O}^+]^n$), o de $\alpha_1$ é o segundo termo ($K_{a1}[\text{H}_3\text{O}^+]^{n-1}$), e assim por diante, somando sempre $\sum \alpha_i = 1$. Quando $\text{pH} = pK_{a(i+1)}$, as espécies adjacentes empatam ($\alpha_i = \alpha_{i+1}$).
+
+    **Construção do <Termo id="diagrama-log-c-ph">diagrama log C–pH</Termo>.** Como as concentrações de equilíbrio variam por muitas ordens de grandeza ao longo da titulação, o diagrama logarítmico (de Sillén) traça $\log[\text{espécie}]$ versus $\text{pH}$ para uma concentração analítica total $c_T$ fixada *(Recuadro 15.4, Fig. 15R.1, p. 428–430)*. Para o ácido maleico $0{,}10\text{ mol L}^{-1}$ ($\log c_T = -1{,}0$):
+    - Os **pontos do sistema** ficam em $(pK_{a1}, \log c_T) = (1{,}89;\,-1)$ e $(pK_{a2}, \log c_T) = (6{,}23;\,-1)$ *(p. 428)*. Nos cruzamentos reais das curvas, $[\text{H}_2\text{M}] = [\text{HM}^-] = c_T/2$, isto é, $\log C$ fica $\log 2 \approx 0{,}30$ unidade abaixo de $\log c_T$.
+    - Onde uma espécie domina ($\approx c_T$), sua linha tem **inclinação $0$**; à direita de $pK_{a1}$, $\log[\text{H}_2\text{M}]$ cai com **inclinação $-1$** (e $-2$ após $pK_{a2}$); à esquerda de $pK_{a1}$, $\log[\text{HM}^-]$ sobe com **inclinação $+1$** (e $\log[\text{M}^{2-}]$ sobe com $+2$ à esquerda de $pK_{a1}$) *(p. 429)*.
+    - As retas da água aparecem sempre como $\log[\text{H}_3\text{O}^+] = -\text{pH}$ (inclinação $-1$) e $\log[\text{OH}^-] = \text{pH} - 14$ (inclinação $+1$) *(p. 429)*.
+
+    **Como ler o pH direto no gráfico.** Como o diagrama já contém o balanço de massa e as constantes $K_a$, basta sobrepor graficamente a equação do balanço de carga (ou sua forma de condição protônica) *(p. 429–430)*:
+    - **Ácido puro ($\text{H}_2\text{M}\ 0{,}10\text{ M}$):** $[\text{H}_3\text{O}^+] = [\text{HM}^-] + 2[\text{M}^{2-}] + [\text{OH}^-]$. Seguindo a reta de $\text{H}_3\text{O}^+$ da esquerda para a direita, o primeiro cruzamento com o lado direito ocorre com $\text{HM}^-$ em $\text{pH} \approx 1{,}5$ (exato: $1{,}52$) *(p. 429)*.
+    - **Sal anfiprótico ($\text{NaHM}\ 0{,}100\text{ M}$):** eliminando $[\text{Na}^+] = c_T$ entre balanço de carga e balanço de massa, resta $[\text{H}_3\text{O}^+] + [\text{H}_2\text{M}] = [\text{M}^{2-}] + [\text{OH}^-]$; o cruzamento $[\text{H}_2\text{M}] = [\text{M}^{2-}]$ dá imediatamente $\text{pH} \approx 4{,}1$ (exato: $4{,}08$) *(p. 429–430)*.
+    - **Base totalmente desprotonada ($\text{Na}_2\text{M}\ 0{,}100\text{ M}$):** com $[\text{Na}^+] = 2c_T$, resulta $[\text{H}_3\text{O}^+] + 2[\text{H}_2\text{M}] + [\text{HM}^-] = [\text{OH}^-]$; vindo da direita ao longo de $\text{OH}^-$, o cruzamento com $\text{HM}^-$ lê $\text{pH} \approx 9{,}7$ (exato: $9{,}61$) *(p. 430)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="padroes-e-aplicacoes" titulo="Padrões primários, erro de carbonato e método de Kjeldahl">
+  <TituladorAcidoBaseVivo
+    client:visible
+    sistema="naoh-carbonatado"
+    visao="carbonatacao-e-padroes"
+    descricao="Simulador do efeito da absorção de CO₂ por uma solução padrão de NaOH: compara a curva original sem carbonato com a curva após exposição ao ar (formando Na₂CO₃), mostrando o alargamento da região próxima a pH 8–9 que gera erro sistemático com fenolftaleína, enquanto a titulação até pH ácido com verde de bromocresol e ebulição preserva a estequiometria total."
+  />
+  <Legenda>
+    Bases fortes exigem padronização contra padrões primários como o KHP. Ao absorver CO₂, o NaOH forma carbonato e gera o <Termo id="erro-de-carbonato">erro de carbonato</Termo> com fenolftaleína. Na outra ponta, o <Termo id="metodo-de-kjeldahl">método de Kjeldahl</Termo> converte nitrogênio orgânico em NH₃ titulável.
+  </Legenda>
+  <EntendaMelhor titulo="Padronização (KHP, Na₂CO₃, TRIS), erro de carbonato e Kjeldahl">
+    Diferentemente de soluções diluídas de $\text{HCl}$, $\text{HClO}_4$ ou $\text{H}_2\text{SO}_4$ — estáveis indefinidamente se protegidas contra evaporação *(Skoog, 8ª ed., Cap. 16, Seção 16A.1, p. 436)* —, bases fortes como $\text{NaOH}$ e $\text{KOH}$ não têm pureza de padrão primario e devem ser padronizadas após o preparo *(Seção 16A.3, p. 439)*.
+
+    **Padrões primários clássicos:**
+    - **Para bases — biftalato de potássio (KHP, $\text{KHC}_8\text{H}_4\text{O}_4$):** sólido cristalino não higroscópico de elevada massa molar ($204{,}2\text{ g mol}^{-1}$ na Seção 16A.4, p. 441; $204{,}22\text{ g mol}^{-1}$ no Prob. 16.18, p. 447; $204{,}23\text{ g mol}^{-1}$ no Apêndice 8, p. A-29), o que minimiza o erro relativo de pesagem. Sendo um ácido orgânico fraco ($\text{HP}^-$, $K_{a2} = 3{,}91 \times 10^{-6}$), exige indicador alcalino como fenolftaleína *(p. 441)*. Outras opções incluem ácido benzoico (em etanol, com ensaio em branco) e $\text{KH(IO}_3)_2$ (ácido forte titulável entre $\text{pH } 4$ e $10$) *(p. 441)*.
+    - **Para ácidos — $\text{Na}_2\text{CO}_3$ e TRIS:** o carbonato de sódio ($106{,}0\text{ g mol}^{-1}$, ou $53{,}0\text{ g}$ por mol de $\text{H}^+$) é titulado até o segundo ponto final ($\text{pH} \approx 3{,}8$, com verde de bromocresol ou alaranjado de metila); ferver brevemente perto da viragem elimina $\text{CO}_2/\text{H}_2\text{CO}_3$ dissolvidos e torna o salto final muito mais agudo *(Seção 16A.2, Fig. 16.1, p. 436–437)*. Já o $\text{TRIS}$ ($\text{THAM}$, $121{,}1\text{ g mol}^{-1}$) oferece massa equivalente maior por próton consumido, reduzindo a incerteza relativa da balança *(Exemplo 16.1 e Fig. 16.2, p. 437–439)*.
+
+    **O <Termo id="erro-de-carbonato">erro de carbonato</Termo>.** Tanto sólidas quanto em solução, bases fortes absorvem $\text{CO}_2$ atmosférico: $\text{CO}_2(\text{g}) + 2\,\text{OH}^- \to \text{CO}_3^{2-} + \text{H}_2\text{O}$ *(Seção 16A.3, p. 439)*. Se o $\text{NaOH}$ for usado para titular um ácido forte com indicador ácido (verde de bromocresol, após eventual ebulição), cada $\text{CO}_3^{2-}$ consome $2\,\text{H}_3\text{O}^+$ até $\text{H}_2\text{CO}_3$, devolvendo exatamente os dois moles de $\text{OH}^-$ gastos na formação — **sem erro sistemático** *(p. 439–440)*. Entretanto, ao titular com indicador de viragem alcalina (fenolftaleína), cada $\text{CO}_3^{2-}$ reage apenas até $\text{HCO}_3^-$ ($\text{CO}_3^{2-} + \text{H}_3\text{O}^+ \to \text{HCO}_3^- + \text{H}_2\text{O}$), consumindo só $1\,\text{H}_3\text{O}^+$ em vez de $2$. A concentração efetiva da base cai, provocando um erro sistemático negativo na molaridade aparente da base (e positivo no volume gasto; no Exemplo 16.2, p. 440, a absorção de $0{,}1962\text{ g}$ de $\text{CO}_2$ em $1{,}000\text{ L}$ de $\text{NaOH}\ 0{,}05118\text{ M}$ reduz sua concentração efetiva frente ao ácido acético para $0{,}04672\text{ M}$, erro de $-8{,}75\%$). Além disso, o carbonato borra a nitidez da viragem; por isso prepara-se $\text{NaOH}$ livre de carbonato por decantação de solução a $50\%$ (onde $\text{Na}_2\text{CO}_3$ é insolúvel), usando água fervida e frascos de polietileno — nunca vidro, pois bases atacam silicatos e travam tampas esmerilhadas *(p. 440–441)*.
+
+    **O <Termo id="metodo-de-kjeldahl">método de Kjeldahl</Termo>.** Principal método volumétrico para nitrogênio orgânico e teor de proteínas em alimentos, solos e amostras biológicas *(Seção 16B.1, p. 442–444)*:
+    1. **Digestão:** a amostra é aquecida em $\text{H}_2\text{SO}_4$ concentrado (com $\text{K}_2\text{SO}_4$ para elevar o ponto de ebulição e catalisadores como $\text{Cu}$, $\text{Se}$ ou $\text{Hg}$), oxidando $\text{C}$ e $\text{H}$ a $\text{CO}_2$ e $\text{H}_2\text{O}$ e convertendo o nitrogênio de aminas e amidas quantitativamente em $\text{NH}_4^+$ *(p. 443–444; grupos nitro, azo e azoxi exigem pré-redução, p. 443)*.
+    2. **Destilação e captura:** após resfriar e tornar o meio fortemente alcalino com excesso de $\text{NaOH}$, a $\text{NH}_3$ liberada é destilada para um volume conhecido em excesso de $\text{HCl}$ padrão *(p. 443–444)*. *(Nota: na prática de rotina também se emprega a captura de $\text{NH}_3$ em solução de ácido bórico $\text{H}_3\text{BO}_3$ para titulação direta com ácido forte `[PENDENTE_FONTE]`; o Skoog 8ª ed. descreve e exemplifica a coleta em excesso de $\text{HCl}$ padrão.)*
+    3. **Titulação e conversão:** o excesso de $\text{HCl}$ é retrotitulado com $\text{NaOH}$ padrão *(Exemplo 16.3, p. 444)*, e o teor $\% \text{N}$ encontrado é convertido em porcentagem de proteínas por fatores empíricos: **$6{,}25$** (carnes), **$6{,}38$** (lácteos) e **$5{,}70$** (cereais) *(p. 442)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Determinação diferencial de misturas $\text{NaOH}/\text{Na}_2\text{CO}_3/\text{NaHCO}_3$ (método de Warder / dupla titulação):** Skoog, 8ª ed., Cap. 16, Seção 16B.2, Tabela 16.2 e Fig. 16.3 *(p. 445–446)*, comparando os volumes gastos com fenolftaleína ($V_{\text{phth}}$) e com verde de bromocresol ($V_{\text{bcg}}$).
+- **Titulações em solventes não aquosos** (ácido acético glacial, álcoois, metil-isobutilcetona) para ácidos e bases fracos demais para exibir salto em água: menção em Skoog, Cap. 16 *(nota lateral na p. 436)*.
+- **Ponte com a bancada de laboratório e instrumentação:** este modelo matemático alimenta diretamente a **Bancada 2** (padronização de $\text{NaOH}$ com KHP e titulação potenciométrica/visual de ácido poliprótico) e prepara o estudo do eletrodo de vidro no módulo de **Potenciometria** (`potenciometria`).
+
+## Pratique
+
+Questões inéditas baseadas no tratamento rigoroso do Skoog e nas constantes do CRC Handbook e do Apêndice 3 do Skoog. Resolva passo a passo antes de abrir as dicas.
+
+<Questao id="volumetria-acido-base-01" numero={1} />
+<Questao id="volumetria-acido-base-02" numero={2} />
+<Questao id="volumetria-acido-base-03" numero={3} />
+<Questao id="volumetria-acido-base-04" numero={4} />
+<Questao id="volumetria-acido-base-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. em espanhol, Thomson/Cengage): Cap. 9 (Seção 9C, soluções-tampão, $\alpha_i$ e capacidade tamponante $\beta$, p. 254–262), Cap. 14 (indicadores, curvas de titulação, balanço de carga Recuadro 14.1 e derivadas Recuadro 14.5, p. 373–396), Cap. 15 (espécies anfipróticas, curvas polipróticas, frações $\alpha_i$ e diagrama $\log C\text{–pH}$ Recuadro 15.4, p. 402–430), Cap. 16 (padrões primários, erro de carbonato, método de Kjeldahl e misturas de carbonato, p. 436–447), Apêndice 3 (p. A-9 a A-10) e Apêndice 8 (p. A-29).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics* (arquivo local com rodapé © 2000 CRC Press LLC): "Acid-Base Indicators" de A. K. Covington (PDF p. 1211–1213; página impressa `[PENDENTE_FONTE]`), "Dissociation Constants of Inorganic Acids and Bases" (PDF p. 1240–1241; página impressa `[PENDENTE_FONTE]`) e "Dissociation Constants of Organic Acids and Bases" (PDF p. 1242–1250+; página impressa `[PENDENTE_FONTE]`).

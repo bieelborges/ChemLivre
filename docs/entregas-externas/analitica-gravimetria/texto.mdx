@@ -1,0 +1,165 @@
+---
+numero: 5
+slug: gravimetria
+titulo: "Análise gravimétrica e coloides"
+area: solidos
+resumo: "Supersaturação relativa de von Weimarn, coloides e dupla camada elétrica, coprecipitação e digestão, precipitação homogênea, curvas termogravimétricas, fator gravimétrico e quelantes seletivos."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Entrega externa do módulo 5 de Química Analítica (`gravimetria`) — formato "visual primeiro".
+  Cada conceito é apresentado em uma <Cena> com figura prevista, <Legenda> curta (<= 50 palavras)
+  e janela <EntendaMelhor> detalhada com páginas impressas conferidas nos arquivos locais.
+  Texto 100% original em pt-BR (padrão ensino superior); nada copiado dos livros.
+
+  Fontes conferidas em referencias-texto/:
+  - Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (espanhol), Cap. 12, p. 318–336.
+  - Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., Cap. 31, Seção 31A, p. 704–707 (Fig. 31-5 na p. 707, discutida na p. 706).
+  - CRC Handbook of Chemistry and Physics, 84ª ed.: massas atômicas padrão IUPAC (p. 1-12 a 1-14, também em src/data/estrutura-atomica.json) e constantes Ksp (página impressa [PENDENTE_FONTE] no texto local).
+
+  Componentes planejados para integração pelo Claude Code (estado: em-breve):
+  - Contrato (seção 3): CamaraVonWeimarn (cena 1), DuplaCamadaEPeptizacao (cena 2), TermogramaEFatorGravimetrico (cena 5).
+  - Planejados para completar o molde visual nas cenas 3, 4 e 6: MecanismosCoprecipitacao, PrecipitacaoHomogenea, QuelantesSeletivos.
+  - Os componentes Cena, Legenda, EntendaMelhor e Termo chegam ao MDX sem import via <Content />.
+*/}
+
+import CamaraVonWeimarn from '../../components/analitica-gravimetria/CamaraVonWeimarn.svelte';
+import DuplaCamadaEPeptizacao from '../../components/analitica-gravimetria/DuplaCamadaEPeptizacao.svelte';
+import MecanismosCoprecipitacao from '../../components/analitica-gravimetria/MecanismosCoprecipitacao.svelte';
+import PrecipitacaoHomogenea from '../../components/analitica-gravimetria/PrecipitacaoHomogenea.svelte';
+import TermogramaEFatorGravimetrico from '../../components/analitica-gravimetria/TermogramaEFatorGravimetrico.svelte';
+import QuelantesSeletivos from '../../components/analitica-gravimetria/QuelantesSeletivos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="von-weimarn" titulo="Cristal filtrável ou coloide turvo? Controle a supersaturação relativa" ancora>
+  <CamaraVonWeimarn
+    client:visible
+    descricao="Simulador da câmara de von Weimarn: controles para a concentração instantânea dos reagentes (Q), a solubilidade no equilíbrio (S, ajustada por temperatura e pH) e o modo de adição (jato rápido, gotejamento lento sob agitação ou geração homogênea com ureia). Um medidor exibe a supersaturação relativa SSR = (Q − S)/S e o regime resultante (cristalino, transição ou coloidal), enquanto um béquer microscópico em SVG contrasta muitos núcleos diminutos em suspensão turva com poucos cristais maiores retidos no meio filtrante."
+  />
+  <Legenda>
+    Ajuste concentração, temperatura e gotejamento: quanto menor a <Termo id="supersaturacao-relativa">supersaturação relativa</Termo>, mais o <Termo id="nucleacao-e-crescimento">crescimento de partícula</Termo> supera a nucleação e gera cristais fáceis de filtrar.
+  </Legenda>
+  <EntendaMelhor titulo="A equação de von Weimarn e a competição nucleação × crescimento">
+    Na gravimetria por precipitação, a filtrabilidade e a pureza do sólido dependem diretamente do tamanho médio das partículas obtidas *(Skoog, Fundamentos, 8ª ed., p. 319)*. Para relacionar as condições de bancada à morfologia do precipitado, utiliza-se a **equação de von Weimarn** (Eq. 12.1), que define a <Termo id="supersaturacao-relativa">supersaturação relativa</Termo> ($\text{SSR}$) em função da concentração instantânea do soluto no meio ($Q$) e de sua solubilidade no equilíbrio ($S$): $\text{SSR} = (Q - S)/S$ *(p. 319)*.
+
+    **Dois processos competitivos.** A precipitação ocorre por <Termo id="nucleacao-e-crescimento">nucleação</Termo> — agregação de poucas unidades (cerca de quatro ou cinco íons, átomos ou moléculas) formando um núcleo sólido estável — e por **crescimento de partícula**, isto é, deposição de soluto sobre núcleos preexistentes *(p. 319–320)*. A velocidade de nucleação cresce muito mais rapidamente com $(Q - S)/S$ do que a velocidade de crescimento *(p. 319–320)*. Logo, valores elevados de $\text{SSR}$ disparam a nucleação e produzem uma multidão de partículas diminutas (<Termo id="suspensao-coloidal">suspensão coloidal</Termo>, com diâmetro típico entre $10^{-7}$ e $10^{-4}\text{ cm}$), que não sedimentam e atravessam filtros comuns *(p. 319–320)*.
+
+    **Estratégias experimentais.** Para favorecer cristais grandes (ordem de décimos de milímetro ou maiores, que sedimentam espontaneamente), busca-se manter $(Q - S)/S$ baixo durante toda a adição: trabalha-se com soluções diluídas e adição lenta sob agitação vigorosa (reduzindo picos locais de $Q$) e em meio aquecido ou com pH ajustado quando a solubilidade do sal depende da acidez (elevando $S$), como na precipitação inicial de $\text{CaC}_2\text{O}_4$ em meio levemente ácido seguida de neutralização gradual com amônia *(p. 319–320 e 323)*. Sólidos de solubilidade extremamente baixa, como hidróxidos de $\text{Fe(III)}$, $\text{Al(III)}$ e $\text{Cr(III)}$ ou sulfetos de metais pesados, apresentam $S$ desprezível frente a $Q$ e precipitam invariavelmente como coloides *(p. 320)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="coloides-peptizacao" titulo="Por que o AgCl coagulado volta a turvar quando lavado com água pura">
+  <DuplaCamadaEPeptizacao
+    client:visible
+    descricao="Representação em zoom da partícula coloidal de cloreto de prata (AgCl) com excesso de íons Ag⁺ na superfície formando a camada de adsorção primária positiva, cercada pela camada difusa de contra-íons NO₃⁻. Um controle alterna a lavagem entre água pura e solução diluída de HNO₃: na água pura a remoção de eletrólito expande a espessura da camada difusa, restabelece a repulsão eletrostática e dispersa o sólido através do filtro (peptização); com HNO₃ diluído a dupla camada permanece comprimida, o coágulo fica retido e o ácido volatiliza na secagem."
+  />
+  <Legenda>
+    Íons da rede adsorvidos e contra-íons formam uma dupla camada elétrica que estabiliza a <Termo id="suspensao-coloidal">suspensão coloidal</Termo>. Lavar o coágulo com água pura expande essa camada e provoca <Termo id="peptizacao">peptização</Termo>; usa-se eletrólito volátil.
+  </Legenda>
+  <EntendaMelhor titulo="Dupla camada elétrica, coagulação e peptização">
+    Partículas de uma <Termo id="suspensao-coloidal">suspensão coloidal</Termo> permanecem dispersas porque exibem carga superficial de mesmo sinal e sofrem repulsão eletrostática *(Skoog, Fundamentos, 8ª ed., p. 320–321)*. Na superfície de um sólido iônico como $\text{AgCl}$, íons do retículo com ligações insatisfeitas atraem preferencialmente o íon comum em excesso na solução: havendo excesso de $\text{AgNO}_3$, forma-se uma **camada de adsorção primária** positiva de $\text{Ag}^+$ fortemente retida, rodeada por uma **camada de contra-íons** negativa (rica em $\text{NO}_3^-$) na solução adjacente *(p. 321–322, Fig. 12.1)*. Esse conjunto constitui a **dupla camada elétrica** *(p. 322, Fig. 12.3)*.
+
+    **Como coagular um coloide.** Para aglomerar as partículas em uma massa filtrável, é preciso permitir que se aproximem o bastante para que forças de atração de curto alcance atuem *(p. 322–323)*. Aquecer e agitar reduz a quantidade de íons adsorvidos e fornece energia cinética para vencer a barreira eletrostática; ainda mais eficaz é elevar a concentração de eletrólito no meio, o que encolhe o volume da camada de contra-íons necessária para neutralizar a carga superficial e reduz o alcance da repulsão *(p. 322–323, Fig. 12.2 e 12.3)*.
+
+    **O dilema da lavagem e a peptização.** Ao lavar o coágulo apenas com água pura para remover impurezas, retira-se o eletrólito da solução intersticial; a camada de contra-íons volta a se expandir, a repulsão reaparece e as partículas se soltam novamente no líquido de lavagem, passando pelo filtro — fenômeno chamado <Termo id="peptizacao">peptização</Termo> *(p. 323)*. A saída analítica é lavar com solução diluída de um **eletrólito volátil**, como $\text{HNO}_3$ diluído no caso de $\text{AgCl}$ (ou $\text{HCl}$ quando $\text{Cl}^-$ é o íon primário): o eletrólito mantém a dupla camada comprimida durante a filtração e é totalmente eliminado por volatilização na etapa posterior de secagem *(p. 323 e 325)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="coprecipitacao-digestao" titulo="Impurezas que caem junto: quatro rotas de coprecipitação e como reduzi-las">
+  <MecanismosCoprecipitacao
+    client:visible
+    descricao="Painel comparativo com quatro quadros microscópicos interativos dos mecanismos de coprecipitação: adsorção superficial em coloide coagulado de grande área específica, substituição isomórfica na rede formando cristal misto (ex.: Pb²⁺ substituindo Ba²⁺ em BaSO₄), oclusão de contra-íons e solvente em bolsões internos durante crescimento rápido e aprisionamento mecânico de água-mãe entre cristais agregados. Um botão aplica a digestão térmica na água-mãe, mostrando a dissolução das pontas de maior energia, o fechamento de cavidades e a redução da área superficial."
+  />
+  <Legenda>
+    Espécies solúveis contaminam o sólido por <Termo id="coprecipitacao">coprecipitação</Termo> via adsorção, cristais mistos, oclusão ou aprisionamento mecânico. A <Termo id="digestao-gravimetrica">digestão</Termo> a quente na água-mãe recristaliza o sólido e expulsa impurezas.
+  </Legenda>
+  <EntendaMelhor titulo="Os quatro tipos de coprecipitação, digestão e reprecipitação">
+    Denomina-se <Termo id="coprecipitacao">coprecipitação</Termo> o arraste de compostos normalmente solúveis junto ao precipitado durante sua formação (distinto da precipitação simultânea de outra fase cujo $K_{ps}$ foi ultrapassado) *(Skoog, Fundamentos, 8ª ed., p. 324)*. Há quatro mecanismos principais:
+
+    1. **Adsorção superficial** (equilíbrio): dominante em coloides coagulados, cuja área superficial específica chega à ordem de $3 \times 10^6\text{ cm}^2\text{ g}^{-1}$ contra $30\text{–}300\text{ cm}^2\text{ g}^{-1}$ em precipitados cristalinos *(p. 324–325, Fig. 12.4 e Recuadro 12.1)*. O contaminante é o par formado pelo íon primário da rede e seu contra-íon (ex.: $\text{AgNO}_3$ adsorvido em $\text{AgCl}$) *(p. 324)*.
+    2. **Formação de cristais mistos** (equilíbrio): um íon estranho substitui um íon do retículo cristalino quando ambos possuem mesma carga, raios que diferem em até cerca de $5\%$ e sais pertencentes à mesma classe cristalina (ex.: $\text{PbSO}_4$ em $\text{BaSO}_4$ ou $\text{MgKPO}_4$ em $\text{MgNH}_4\text{PO}_4$) *(p. 326)*.
+    3. **Oclusão** (controle cinético): íons adsorvidos e moléculas de solvente ficam aprisionados em cavidades do interior do cristal quando o crescimento é rápido demais *(p. 326)*.
+    4. **Aprisionamento mecânico** (controle cinético): porções da solução mãe ficam enclausuradas nos vãos entre cristais que crescem muito próximos e coalescem *(p. 326)*.
+
+    **Como minimizar erros.** Impurezas coprecipitadas geram erros positivos quando não contêm o analito, mas podem causar erros positivos ou negativos se o contaminante contém o íon analisado (ex.: $\text{Ba(NO}_3)_2$ ocluído em $\text{BaSO}_4$ eleva a massa pesada; $\text{BaCl}_2$ ocluído a reduz) *(p. 326–327)*. A <Termo id="digestao-gravimetrica">digestão</Termo> — manter o precipitado em contato com a água-mãe quente por uma hora ou mais, sem agitação no caso de cristais — promove dissolução e recristalização contínuas, fechando bolsões de oclusão, unindo partículas por pontes cristalinas e reduzindo a área específica dos coloides *(p. 323–325 e 326)*. Para coloides altamente contaminados como hidróxidos de $\text{Fe(III)}$ e $\text{Al(III)}$, a medida mais eficaz contra adsorção é a **reprecipitação**: filtrar, redissolver em menor volume e precipitar novamente em presença de concentração muito menor do interferente *(p. 326)*. Cristais mistos, por serem um equilíbrio da rede, raramente são corrigidos por digestão e exigem remoção prévia do interferente *(p. 326)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="precipitacao-homogenea" titulo="Gerar o precipitante dentro da solução inteira elimina excessos locais">
+  <PrecipitacaoHomogenea
+    client:visible
+    descricao="Comparação lado a lado de dois béqueres para a precipitação de hidróxido de alumínio ou ferro(III): à esquerda, adição direta de amônia aquosa gerando bolsões concentrados de OH⁻ e um gel volumoso difícil de filtrar; à direita, hidrólise lenta da ureia próxima a 100 °C liberando OH⁻ de maneira uniforme em todo o volume e formando um sólido denso e filtrável. Um seletor consulta os sistemas da Tabela 12.1 (ureia, fosfato de trimetila, oxalato de etila, sulfato de dimetila, ácido tricloroacético e tioacetamida)."
+  />
+  <Legenda>
+    Na <Termo id="precipitacao-homogenea">precipitação homogênea</Termo>, uma reação lenta gera o precipitante uniformemente em todo o frasco. A hidrólise da ureia libera $\text{OH}^-$ sem picos locais de $Q$, formando sólidos densos e puros.
+  </Legenda>
+  <EntendaMelhor titulo="Hidrólise lenta in situ e os reagentes da Tabela 12.1">
+    Mesmo gotejando lentamente um reagente com agitação vigorosa, a região onde a gota toca a amostra experimenta um excesso momentâneo de $Q$ e alta supersaturação relativa *(Skoog, Fundamentos, 8ª ed., p. 319 e 327)*. A <Termo id="precipitacao-homogenea">precipitação homogênea</Termo> contorna esse gargalo ao substituir a adição externa por uma reação química lenta no próprio seio da solução, gerando o íon precipitante de forma gradual e espacialmente uniforme para que reaja à medida que surge *(p. 327)*.
+
+    **Exemplo clássico com ureia.** Próximo de $100\ ^\circ\text{C}$, a ureia hidrolisa lentamente ao longo de $1\text{ a }2\text{ horas}$ conforme $(\text{H}_2\text{N})_2\text{CO} + 3\text{H}_2\text{O} \to \text{CO}_2 + 2\text{NH}_4^+ + 2\text{OH}^-$ *(p. 327)*. Enquanto a adição direta de $\text{NH}_3$ sobre $\text{Al}^{3+}$ ou $\text{Fe}^{3+}$ gera massas gelatinosas volumosas e muito impuras, a geração homogênea de $\text{OH}^-$ produz sólidos compactos, bem mais fáceis de lavar e filtrar *(p. 327, Fig. 12.5)*.
+
+    **Outros geradores homogêneos (Tabela 12.1, p. 328).** O mesmo princípio se aplica a outros ânions e quelantes: fosfato de trimetila gera $\text{PO}_4^{3-}$ (para $\text{Zr}$, $\text{Hf}$); oxalato de etila libera $\text{C}_2\text{O}_4^{2-}$ (para $\text{Mg}$, $\text{Zn}$, $\text{Ca}$); sulfato de dimetilo libera $\text{SO}_4^{2-}$ (para $\text{Ba}$, $\text{Ca}$, $\text{Sr}$, $\text{Pb}$); ácido tricloroacético gera $\text{CO}_3^{2-}$ (para $\text{La}$, $\text{Ba}$, $\text{Ra}$); tioacetamida gera $\text{H}_2\text{S}$ (para $\text{Sb}$, $\text{Mo}$, $\text{Cu}$, $\text{Cd}$); biacetilo com hidroxilamina sintetiza dimetilglioxima *in situ* para $\text{Ni}$; e 8-acetoxiquinolina libera 8-hidroxiquinolina para $\text{Al}$, $\text{U}$, $\text{Mg}$ e $\text{Zn}$ *(p. 328)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="termogravimetria-fg" titulo="Da balança térmica ao cálculo: escolha o patamar e aplique o fator gravimétrico">
+  <TermogramaEFatorGravimetrico
+    client:visible
+    descricao="Curva termogravimétrica interativa de CaC₂O₄·H₂O mostrando os degraus de massa relativa (%) em função da temperatura (°C), comparada às curvas de AgCl, BaSO₄ e Al₂O₃, acoplada à expressão dinâmica do fator gravimétrico FG = (a/b)·(MM_analito / MM_pesada). O aluno escolhe o patamar de pesagem (CaCO₃ intermediário ou CaO calcinado) e observa a alteração simultânea da forma pesável, da razão estequiométrica e do fator gravimétrico resultante."
+  />
+  <Legenda>
+    O termograma indica em que temperatura o sólido atinge composição definida para virar forma pesável. A partir dela, o <Termo id="fator-gravimetrico">fator gravimétrico</Termo> converte a massa pesada na massa do analito pela estequiometria.
+  </Legenda>
+  <EntendaMelhor titulo="Termogramas (TG) e o cálculo pelo fator gravimétrico">
+    Após filtrar e lavar, o sólido é aquecido até massa constante para remover solvente e eletrólitos voláteis ou para decompor-se em uma **forma pesável** de estequiometria conhecida *(Skoog, Fundamentos, 8ª ed., p. 327)*. A **termogravimetria (TG)** registra continuamente a massa em função da temperatura com aquecimento programado em uma termobalança *(Skoog, Fundamentos, p. 328–329, Fig. 12.6 e 12.7; Skoog, Princípios de Análise Instrumental, 5ª ed., Seção 31A, p. 704–707)*.
+
+    **Patamares térmicos comparados.** Na Fig. 12.6 de Skoog *(Fundamentos, p. 328)*, $\text{AgCl}$ perde a umidade acima de $110\ ^\circ\text{C}$, ao passo que o óxido hidratado de alumínio exige temperaturas acima de $1000\ ^\circ\text{C}$ para desidratação total (ou cerca de $650\ ^\circ\text{C}$ quando precipitado homogeneamente com ureia). Já o oxalato de cálcio monoidratado ($\text{CaC}_2\text{O}_4\cdot\text{H}_2\text{O}$, $146{,}11\text{ g mol}^{-1}$ pela IUPAC) exibe degraus estequiométricos distintos *(Skoog, Fundamentos, p. 328; Skoog, Instrumental, Fig. 31-5, p. 706–707)*:
+    - abaixo de $135\ ^\circ\text{C}$ elimina umidade não ligada, restando $\text{CaC}_2\text{O}_4\cdot\text{H}_2\text{O}$ *(p. 328)*;
+    - a $225\ ^\circ\text{C}$ perde a água de hidratação ($12{,}33\%$ da massa inicial pelas massas atômicas IUPAC do CRC 84ª ed., p. 1-12 a 1-14) formando $\text{CaC}_2\text{O}_4$ anidro *(p. 328)*;
+    - em torno de $450\ ^\circ\text{C}$ decompõe-se com perda de $\text{CO}$ ($19{,}17\%$) formando $\text{CaCO}_3$ *(p. 328)*;
+    - na etapa final, converte-se em $\text{CaO}$ pela perda de $\text{CO}_2$ ($30{,}12\%$, restando $38{,}38\%$ da massa inicial) *(p. 328; faixa numérica exata do patamar final de CaO no gráfico: [PENDENTE_FONTE] pois os eixos das Figs. 12.6 e 31-5 não trazem os limites exatos transcritos em texto nos arquivos locais)*.
+
+    **Fator gravimétrico ($\text{FG}$).** É a razão estequiométrica entre a massa molar do analito ($A$) e a da forma pesável ($P$), multiplicada pelos coeficientes $(a/b)$ que igualam o elemento conservado: $\text{FG} = \frac{a}{b}\frac{\text{MM}_A}{\text{MM}_P}$ *(Skoog, Fundamentos, p. 329–330 e Glossário)*. Assim, $\%(\text{m/m})_A = \frac{m_P \cdot \text{FG}}{m_{\text{amostra}}} \times 100$. Na conversão de $\text{Fe}_3\text{O}_4$ em $\text{Fe}_2\text{O}_3$ ($2\ \text{Fe}_3\text{O}_4 + \frac{1}{2}\text{O}_2 \to 3\ \text{Fe}_2\text{O}_3$), $a/b = 2/3$ *(Exemplo 12.2, p. 330)*; para $\text{Ca}$ pesado como $\text{CaO}$, $\text{FG} = \text{MM}_{\text{Ca}}/\text{MM}_{\text{CaO}} \approx 0{,}7147$ *(Exemplo 12.1, p. 329; massas IUPAC CRC 84ª ed.)*. Como não exigem curvas de calibração com padrões externos, os métodos gravimétricos clássicos servem inclusive como referência de alta exatidão para poucos ensaios *(p. 332)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="quelantes-seletivos" titulo="Quelantes orgânicos: alta seletividade e menor erro relativo na balança">
+  <QuelantesSeletivos
+    client:visible
+    descricao="Diagrama estrutural interativo do complexo planar quadrado bis(dimetilglioximato)níquel(II), [Ni(DMG)₂], destacando os dois anéis quelatos de cinco membros e as duas ligações de hidrogênio O–H···O intramoleculares, ao lado do quelato metálico da 8-hidroxiquinolina (oxina). Um comparador mostra as massas obtidas na balança analítica para uma mesma quantidade em mol de Ni²⁺: a massa de precipitado de Ni(DMG)₂ é quase cinco vezes maior que a de Ni metálico (FG = 0,2032), diluindo a incerteza absoluta da pesagem."
+  />
+  <Legenda>
+    Quelantes neutros como a dimetilglioxima formam complexos volumosos e pouco solúveis, altamente seletivos. Sua elevada massa molar gera um <Termo id="fator-gravimetrico">fator gravimétrico</Termo> pequeno, reduzindo o erro relativo para quantidades traço de metal.
+  </Legenda>
+  <EntendaMelhor titulo="Precipitantes orgânicos: seletividade por pH, quelação e efeito de amplificação">
+    Enquanto a maioria dos reagentes inorgânicos (Tabela 12.2) precipita dezenas de íons sem grande discriminação, muitos **agentes quelantes orgânicos** ligam-se a cátions metálicos por dois grupos doadores formando anéis de cinco ou seis membros neutros, hidrofóbicos e pouco solúveis, que secam facilmente em baixas temperaturas *(Skoog, Fundamentos, 8ª ed., p. 332–333)*.
+
+    **8-Hidroxiquinolina (oxina) e controle de pH.** A oxina forma quelatos pouco solúveis com cerca de duas dezenas de cátions, mas sempre na forma desprotonada *(p. 333–334)*. Como a fração de ligante disponível depende da acidez e as constantes de solubilidade variam fortemente entre metais, o ajuste do pH confere elevada seletividade ao método *(p. 334)*.
+
+    **Dimetilglioxima (DMG) e vantagem gravimétrica.** Em meio levemente alcalino, a dimetilglioxima ($\text{H}_2\text{C}_4\text{H}_6\text{O}_2\text{N}_2$) é um reagente praticamente específico para $\text{Ni}^{2+}$, formando o precipitado vermelho-vivo $\text{Ni(HC}_4\text{H}_6\text{N}_2\text{O}_2)_2$, estabilizado por ligações de hidrogênio intramoleculares e seco a composição definida a $110\ ^\circ\text{C}$ *(p. 318 e 334)*. Por ser muito volumoso, limita-se a pequenas quantidades de níquel *(p. 334)*. Em contrapartida, como a massa molar do quelato ($288{,}91\text{ g mol}^{-1}$) é muito superior à do átomo de níquel ($58{,}6934\text{ g mol}^{-1}$, IUPAC CRC 84ª ed.), o <Termo id="fator-gravimetrico">fator gravimétrico</Termo> vale apenas $\text{FG} = 0{,}2032$: cada miligrama de $\text{Ni}$ produz cerca de $4{,}92\text{ mg}$ de sólido na balança, o que reduz drasticamente o erro relativo de pesagem em amostras pobres no analito *(p. 334; análise quantitativa do fator derivada da definição de FG na p. 329–330)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Gravimetria por volatilização:** determinação indireta por perda de massa (umidade) ou direta pela captura de $\text{H}_2\text{O}$ em dessecante ou $\text{CO}_2$ em Ascarita II *(Skoog, Fundamentos, 8ª ed., p. 335–336)*.
+- **Análise de grupos funcionais orgânicos** por precipitação ou volatilização seletiva: carbonila, alcoxila, nitro, azo, fosfato, sulfâmico e sulfínico *(Tabela 12.4, p. 335)*.
+- **Precipitação fracionada e indicadores de ponto final** em titulações argentométricas: tratados no módulo seguinte (`volumetria-precipitacao`).
+
+## Pratique
+
+Questões inéditas sobre controle de precipitação, coloides, termogravimetria e fator gravimétrico. Tente resolver antes de abrir as dicas.
+
+<Questao id="analitica-gravimetria-01" numero={1} />
+<Questao id="analitica-gravimetria-02" numero={2} />
+<Questao id="analitica-gravimetria-03" numero={3} />
+<Questao id="analitica-gravimetria-04" numero={4} />
+<Questao id="analitica-gravimetria-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. espanhol, Thomson), Cap. 12: *Métodos gravimétricos de análisis*, p. 318–336.
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed., Cap. 31, Seção 31A: *Métodos Termogravimétricos (TG)*, p. 704–707 (Fig. 31-5 na p. 707, discutida na p. 706).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., "Standard Atomic Weights (2001)", p. 1-12 a 1-14 (via `src/data/estrutura-atomica.json`), e "Solubility Product Constants" (página impressa [PENDENTE_FONTE] no texto local).

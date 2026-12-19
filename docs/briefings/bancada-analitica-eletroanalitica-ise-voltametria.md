@@ -6,6 +6,20 @@
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/eletroanalitica-ise-voltametria` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 
+> **Revisão didática (19/12/2026):** seguir `docs/PADRAO_DIDATICO_BANCADAS.md`. **Sessão própria, sem subagente** (`CLAUDE.md`). **Bancada com duas estações**; é a mais longa da série.
+
+## 0. Arco didático e reaproveitamento (decisões fechadas)
+
+- **Gancho (quadro 1):** "Existe fluoreto na água da torneira? E metais pesados em partes por bilhão?" Duas técnicas, uma ideia: transformar concentração em um sinal elétrico.
+- **Reaproveitar:** pHmetro/eletrodo de vidro (`/equipamentos/phmetro-e-eletrodo-vidro`, `modelos/phmetro.ts`) como base visual do ISE; `src/lib/instrumental-potenciometria.ts` (Nernst, E × pF) e `src/lib/instrumental-voltametria.ts` (DPASV); peças `balanca`, `frascoReagente`, `recipienteResiduo`, `quadroParede`, `fabrica`; curva de calibração da Bancada 1. **Verificar nomes de funções antes de usar**; ligar, não reescrever.
+- **Divisão (DECIDIDO 19/12/2026):** dividir em **A-6a (fluoreto, eletrodo seletivo + TISAB)** e **A-6b (metais-traço por DPASV)**, uma sessão cada. Rotas: `/laboratorio/fluoreto-ise` e `/laboratorio/metais-asv`. Este briefing serve às duas; cada sessão usa só a sua estação (Zona 1 ou Zona 2).
+- **Recurso didático principal:** (ISE) **a reta E × pF se desenha a cada padrão** e o aluno lê a amostra nela; ligar/desligar o TISAB mostra o sinal "errado" quando há Al³⁺. (ASV) **o voltamograma sobe com o tempo de deposição**; picos de Cd, Pb e Cu aparecem em potenciais característicos e crescem a cada adição de padrão.
+- **Previsão antes de agir:** "100× mais fluoreto muda o potencial para mais ou para menos mV?" (toque) e "se eu dobrar o tempo de deposição, o pico dobra?".
+- **Lupa:** (ISE) vacâncias no cristal LaF₃ e F⁻ saltando; (ASV) íons metálicos reduzindo no eletrodo e sendo redissolvidos. Dirigidas pelo modelo.
+- **Resultado × realidade:** teor de F⁻ medido × verdadeiro; metais por adição de padrão × verdadeiro. Limites de potabilidade só com fonte (`[PENDENTE_FONTE]`).
+- **Erros prioritários (4):** sem TISAB com Al³⁺ · pH fora de 5–8 · sem purga de N₂ · mudar t_dep/agitação entre amostra e adição. Mais mercúrio: **tratar como resíduo especial** (bombona selada) e reforçar a segurança.
+- **Tela:** nenhum campo de digitar; potenciostato por botões grandes (E_dep, t_dep, varredura) em escolhas predefinidas.
+
 ---
 
 ## 1. Objetivo didático

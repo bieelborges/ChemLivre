@@ -6,6 +6,20 @@
 
 **Para:** agente `bancada-laboratorio` · **Rota prevista:** `/laboratorio/clae-analgesicos` · **Estado:** briefing (sem código) · **Revisão:** `"revisao": "ia"`
 
+> **Revisão didática (19/12/2026):** seguir `docs/PADRAO_DIDATICO_BANCADAS.md`. **Sessão própria, sem subagente** (`CLAUDE.md`). **Bancada pesada** (SPE + CLAE + cromatograma): fazer com escopo reduzido e fechado, abaixo.
+
+## 0. Arco didático e reaproveitamento (decisões fechadas)
+
+- **Gancho (quadro 1):** "Quanto de cafeína e de analgésico há num comprimido? Como separar substâncias que saem juntas?" 
+- **Reaproveitar:** equipamento CLAE já construído em `/equipamentos/clae-hplc` (`src/components/equipamentos/modelos/clae.ts`, `ferramentas/gerar-clae.mjs`, `src/data/equipamentos/`): usar **as mesmas dimensões e a mesma ordem de peças** como "Por dentro"; modelo cromatográfico em `src/lib/instrumental-teoria-cromatografica.ts` (verificar nomes: `k`, `α`, `Rs`, `N`); balança, `frascoReagente`, `recipienteResiduo`, `quadroParede`, `fabrica.ts` e a curva de calibração da Bancada 1.
+- **Cortes de escopo (DECIDIDO 19/12/2026):** (1) **SPE como etapa simples de 3 toques** (condicionar → aplicar → eluir), sem simular cada gota; (2) o cromatograma é **o resultado vivo**: aparece e se desenha enquanto o aluno ajusta a fase móvel; (3) um canal de detecção (λ fixo); (4) gradiente só como cartão da Discussão (não como modo da bancada). Isso mantém a bancada concluível numa sessão.
+- **O recurso didático principal é o cromatograma interativo:** o visitante move a **% de orgânico** (botão giratório do reservatório B ou botão do aparelho) e **vê os picos andarem e se juntarem** (`tR` e `Rs` do modelo). A previsão ("com mais acetonitrila, os picos saem mais cedo ou mais tarde?") vem antes.
+- **Lupa:** presa à coluna: moléculas apolares presas na C18 e as polares passando, dirigidas por `k`/φ.
+- **Previsão antes de agir:** direção da força eluente; depois o cromatograma confirma.
+- **Resultado × realidade:** teor por comprimido × declarado na embalagem (`[PENDENTE_FONTE]` para o valor de referência, não inventar).
+- **Erros prioritários (4):** sem desgaseificar (picos fantasmas) · sem filtrar (pressão sobe) · pH inadequado (AAS ionizado, pico largo) · φ alto demais (coeluição). Cada um altera o cromatograma ou a pressão no visor.
+- **Tela:** nenhum campo de digitar; áreas dos picos integradas com marcadores arrastáveis só na Discussão, nunca na bancada.
+
 ---
 
 ## 1. Objetivo didático

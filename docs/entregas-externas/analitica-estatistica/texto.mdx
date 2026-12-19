@@ -1,0 +1,251 @@
+---
+numero: 1
+titulo: "Erros, estatística e confiabilidade analítica"
+slug: estatistica-analitica
+area: estrutura
+resumo: "Erros sistemáticos e aleatórios, curva normal, graus de liberdade, propagação de incertezas, intervalos de confiança com distribuição t de Student, testes F e t e Teste Q de Dixon."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Entrega externa para integração na Fase 6 (Trilha 2: Química Analítica, módulo 1).
+  Formato "visual primeiro": cada cena traz figura interativa com `descricao`, legenda curta (<= 50 palavras)
+  e bloco EntendaMelhor completo com páginas impressas conferidas em referencias-texto/.
+  Nota de integração: `area: estrutura` corresponde à família azul (`--destaque`) em src/lib/areas.ts.
+  Escrito 100% em palavras próprias; nada copiado dos livros-fonte.
+
+  Base bibliográfica conferida em referencias-texto/:
+  - Skoog, West, Holler e Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. em espanhol no acervo):
+    Cap. 5 (p. 93–96), Cap. 6 (p. 107, 111–112, 117–119, 126, 128–134, 136–138), Cap. 7 (p. 146–150, 152–166, 170–172) e Apêndice 9 (p. A-31–A-32).
+  - Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (ed. em português no acervo):
+    Apêndice 1 (p. 749–768; limites de confiança e distribuição t nas p. 757–758).
+  - Critério de Grubbs: citado apenas como nota secundária com [PENDENTE_FONTE], por não constar nos textos locais.
+  Os componentes Cena, Legenda, EntendaMelhor e Termo chegam via propriedade `components` na página Astro.
+*/}
+
+import AlvoEGaussianaViva from '../../components/analitica-estatistica/AlvoEGaussianaViva.svelte';
+import PropagadorDeIncerteza from '../../components/analitica-estatistica/PropagadorDeIncerteza.svelte';
+import DetectorOutlierQ from '../../components/analitica-estatistica/DetectorOutlierQ.svelte';
+import FormulaViva from '../../components/visuais/FormulaViva.svelte';
+import GraficoSVG from '../../components/visuais/GraficoSVG.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Precisão × exatidão e a curva normal" ancora>
+  <AlvoEGaussianaViva
+    client:visible
+    modo="ancora"
+    descricao="Painel duplo sincronizado: à esquerda, um alvo bidimensional de impactos onde o usuário ajusta o viés sistemático (Δμ), a dispersão aleatória (s) e o número de replicatas (N de 3 a 50, ou carrega as 50 calibrações de pipeta de 10 mL da Tabela 6.3 de Skoog); à direita, o histograma das leituras converge para a curva normal de Gauss, acompanhado da barra do intervalo de confiança de 95% (x̄ ± t·s/√N). Navegável por Tab e setas."
+  />
+  <Legenda>
+    Ajuste o viés, a dispersão e o número de replicatas: <Termo id="erro-aleatorio">erros aleatórios</Termo> espalham os pontos em torno da média, comprometendo a precisão; <Termo id="erro-sistematico">erros sistemáticos</Termo> deslocam todo o conjunto do valor verdadeiro, afetando a <Termo id="exatidao-e-precisao">exatidão e a precisão</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Exatidão, precisão e a origem da curva normal">
+    Em química analítica, <Termo id="exatidao-e-precisao">exatidão e precisão</Termo> descrevem atributos distintos de uma série de medidas *(Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 5, Seções 5A.2–5A.3, p. 93–94)*. A **precisão** traduz o grau de concordância entre replicatas obtidas sob as mesmas condições e é avaliada por parâmetros de dispersão, como o desvio-padrão. A **exatidão** expressa a proximidade do resultado experimental em relação ao valor verdadeiro ou aceito como referência, sendo quantificada pelo erro absoluto ou relativo *(p. 94–95)*. É perfeitamente possível obter medidas muito precisas, porém inexatas, quando todas carregam um mesmo desvio direcional.
+
+    **Natureza dos erros experimentais.** Os resultados sofrem dois tipos principais de perturbação contínua *(Cap. 5, Seções 5A.4 e 5B, p. 95–96; Cap. 6, Seção 6A, p. 107)*:
+    - **<Termo id="erro-aleatorio">Erro aleatório</Termo> (ou indeterminado):** resulta do acúmulo de incontáveis flutuações microscópicas e incontroláveis (apreciação visual do menisco, correntes de ar na balança, pequenas variações térmicas ou de drenagem). Produz espalhamento aproximadamente simétrico em torno da média e determina diretamente a precisão; pode ser atenuado pela repetição, mas nunca eliminado por completo *(p. 95, 107, 111)*.
+    - **<Termo id="erro-sistematico">Erro sistemático</Termo> (ou determinado):** possui valor definido e causa identificável (vidraria mal calibrada, reagente impuro, método incompleto ou leitura com paralaxe constante). Ele desloca toda a série no mesmo sentido em relação ao valor verdadeiro, gerando **viés** (*sesgo*) que não desaparece aumentando o número de replicatas *(p. 95–96)*.
+
+    **Do histograma à curva de Gauss.** Quando uma medição livre de erro grosseiro é repetida muitas vezes, as frequências relativas aproximam-se de uma distribuição contínua simétrica em sino — a curva normal de erro ou curva de Gauss *(Cap. 6, Seção 6A, p. 111–112)*. No conjunto clássico de 50 calibrações de uma pipeta de 10 mL agrupadas em 9 intervalos de `0,003 mL` (de `9,969–9,971 mL` até `9,993–9,995 mL`), a média e a mediana coincidem em `9,982 mL`, com desvio-padrão `s = 0,0056 mL` e amplitude `0,025 mL` *(Tabela 6.3 e Figura 6.3, p. 111–112)*. O histograma experimental já esboça a forma gaussiana limite que descreveria uma população infinita de medidas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="desvio-e-graus-de-liberdade" titulo="Desvio-padrão amostral, graus de liberdade e algarismos">
+  <FormulaViva
+    client:visible
+    descricao="Variância amostral s ao quadrado igual ao somatório de (x índice i menos x barra) ao quadrado dividido por (N menos 1), destacando o denominador de graus de liberdade responsável pela estimativa não enviesada da dispersão."
+    mostrarValores={false}
+    termos={[
+      {
+        id: 's2',
+        simbolo: 's',
+        sup: '2',
+        nome: 'variância amostral',
+        explicacao: 'Quadrado do desvio-padrão amostral s; expressa a dispersão quadrática média das replicatas em torno de x̄.',
+        fonte: 'Skoog, 8ª ed., Cap. 6, Seção 6B.5, p. 128',
+      },
+      '=',
+      'Σ',
+      '(',
+      {
+        id: 'xi',
+        simbolo: 'x',
+        sub: 'i',
+        nome: 'valor medido na replicata i',
+        explicacao: 'Cada observação individual obtida no conjunto experimental de N medidas repetidas.',
+        fonte: 'Skoog, 8ª ed., Cap. 6, p. 117',
+      },
+      '−',
+      {
+        id: 'xbar',
+        simbolo: 'x̄',
+        nome: 'média aritmética amostral',
+        explicacao: 'Estimativa central calculada a partir das N replicatas; consome um grau de liberdade da amostra.',
+        fonte: 'Skoog, 8ª ed., Cap. 6, Recuadro 6.3, p. 118',
+      },
+      ')',
+      '²',
+      '÷',
+      '(',
+      {
+        id: 'gl',
+        simbolo: 'N − 1',
+        nome: 'graus de liberdade (ν)',
+        explicacao: 'Número de desvios independentes disponíveis após fixar a média x̄; corrige o viés negativo em amostras pequenas.',
+        fonte: 'Skoog, 8ª ed., Cap. 6, Seção 6B.3 e Recuadro 6.3, p. 117–118',
+      },
+      ')',
+    ]}
+  />
+  <Legenda>
+    Em amostras pequenas, o desvio-padrão amostral divide a soma quadrática dos desvios por $N - 1$ <Termo id="graus-de-liberdade">graus de liberdade</Termo>, evitando subestimar $\sigma$; o primeiro dígito incerto de $s$ governa o arredondamento da média reportada.
+  </Legenda>
+  <EntendaMelhor titulo="Por que dividir por N − 1, o CV e quantos dígitos manter">
+    Para uma população infinita com média verdadeira $\mu$ conhecida, o desvio-padrão populacional $\sigma$ envolve $N$ no denominador. Contudo, na rotina de laboratório dispomos de um conjunto finito de replicatas (frequentemente $N < 20$) e desconhecemos $\mu$, utilizando em seu lugar a média amostral $\bar{x}$ *(Skoog, 8ª ed., Cap. 6, Seção 6B.3, p. 117)*. Como a soma algébrica dos desvios $(x_i - \bar{x})$ é identicamente nula, conhecidos $N - 1$ desvios o último fica automaticamente determinado; logo, restam apenas $\nu = N - 1$ <Termo id="graus-de-liberdade">graus de liberdade</Termo> independentes *(Recuadro 6.3, p. 118)*. Dividir por $N$ em vez de $N - 1$ produziria, em média, uma estimativa sistematicamente menor que $\sigma$; o fator $N - 1$ torna $s^2$ (e corrige $s$) um estimador sem viés negativo *(p. 117–118)*.
+
+    **Outras métricas de precisão e erro-padrão da média.** Além de $s$ e da variância $s^2$, expressam-se os desvios em termos relativos pela **desvio-padrão relativo** ($\text{DER} = s / \bar{x}$, frequentemente dado em partes por mil) e pelo **coeficiente de variação** ($\text{CV} = (s / \bar{x}) \times 100\%$), útil para comparar dispersões entre concentrações de ordens distintas *(Seção 6B.5, p. 128–129)*. Quando várias séries curtas têm mesma origem metodológica, pode-se calcular o desvio-padrão combinado ou agrupado ($s_{\text{combinada}}$) somando os desvios quadráticos de cada série e dividindo pelo total de graus de liberdade *(Recuadro 6.4, p. 126)*. Já a dispersão da própria média de $N$ medidas é dada pelo erro-padrão da média, $s_m = s / \sqrt{N}$: melhorar a precisão da média em um fator de 10 exige 100 vezes mais medidas, razão pela qual reduzir $s$ na bancada costuma ser mais eficaz que multiplicar repetições *(p. 119)*.
+
+    **Algarismos significativos e arredondamento científico.** Algarismos significativos englobam todos os dígitos certos mais o primeiro dígito incerto *(Seção 6D.1, p. 136)*. Ao publicar $\bar{x} \pm s$, a regra prática determina que o desvio-padrão raramente justifica mais de um ou dois algarismos significativos, e a média deve ser arredondada na mesma casa decimal em que termina a incerteza expressa por $s$ *(Seção 6D.3, p. 138)*. Exibir todas as casas da calculadora mascara a precisão real do experimento.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="propagacao-de-incertezas" titulo="Como as incertezas se propagam nos cálculos">
+  <PropagadorDeIncerteza
+    client:visible
+    descricao="Diagrama interativo de barras proporcionais de variância mostrando como as incertezas individuais de balança analítica, balão volumétrico, pipeta e bureta se combinam em somas, produtos/quocientes (ex.: concentração por massa sobre volume) e transformações logarítmicas (como ±0,02 unidades de pH gerando cerca de 4,6% de incerteza relativa em [H⁺]). Operável por Tab e setas."
+  />
+  <Legenda>
+    Na <Termo id="propagacao-de-incerteza">propagação de incerteza</Termo>, somas e subtrações somam variâncias absolutas, enquanto produtos e quocientes somam variâncias relativas ao quadrado; transformações logarítmicas amplificam pequenos erros de pH em variações expressivas de $[\text{H}^+]$.
+  </Legenda>
+  <EntendaMelhor titulo="Regras da Tabela 6.4, dedução das variâncias e o caso do pH">
+    Quando uma grandeza analítica $y$ é calculada a partir de variáveis experimentais independentes $a, b, c, \dots$ afetadas apenas por erros aleatórios, a expansão diferencial mostra que os termos cruzados positivos e negativos tendem a se cancelar, restando a soma das contribuições quadráticas *(Skoog, 8ª ed., Cap. 6, Seção 6C, p. 129–130; Apêndice 9, p. A-31–A-32)*. A regra operacional muda conforme a operação matemática *(Tabela 6.4, p. 130)*:
+
+    1. **Somas e diferenças** ($y = a + b - c$): somam-se as **variâncias absolutas**, $s_y = \sqrt{s_a^2 + s_b^2 + s_c^2}$. Por exemplo, na leitura de uma bureta ($V_{\text{final}} - V_{\text{inicial}}$), a incerteza da diferença é maior que a de cada leitura isolada, porém menor que a soma linear simples.
+    2. **Produtos e quocientes** ($y = a \times b / c$): somam-se as **variâncias relativas**, $(s_y / y) = \sqrt{(s_a/a)^2 + (s_b/b)^2 + (s_c/c)^2}$. Como cada termo entra elevado ao quadrado, o componente com maior incerteza *relativa* (e não necessariamente maior incerteza absoluta) domina a incerteza final do resultado *(p. 131–133)*.
+    3. **Potenciação** ($y = a^x$): a incerteza relativa multiplica-se pelo expoente, $s_y / y = x\,(s_a / a)$ *(Tabela 6.4, p. 130)*.
+    4. **Logaritmo e antilogaritmo** ($y = \log_{10} a$ e $y = 10^a$): para o logaritmo decimal, $s_y = 0{,}434\,(s_a / a)$ *(Equação 6.14, p. 134)*; na operação inversa (antilogaritmo), $s_y / y = 2{,}303\,s_a$ *(Tabela 6.4, p. 130)*.
+
+    **A armadilha do pH.** Como $\text{pH} = -\log_{10}[\text{H}^+]$ e $[\text{H}^+] = 10^{-\text{pH}}$, uma incerteza aparentemente modesta de $s_{\text{pH}} = \pm 0{,}02$ unidades na calibração do pHmetro propaga-se para a concentração hidrogeniônica como $s_{[\text{H}^+]}/[\text{H}^+] = 2{,}303 \times 0{,}02 = 0{,}04606$, isto é, cerca de **4,6% de incerteza relativa** em $[\text{H}^+]$.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="intervalo-de-confianca" titulo="Intervalo de confiança e o fator t de Student">
+  <AlvoEGaussianaViva
+    client:visible
+    modo="intervalo-confianca"
+    descricao="Visualizador interativo do intervalo de confiança da média (x̄ ± t·s/√N) comparando a largura do intervalo para N de 3 a 50 e níveis de confiança de 90%, 95% e 99%. Exibe a distribuição t de Student com caudas mais largas para poucos graus de liberdade convergindo para a curva normal z quando ν cresce."
+  />
+  <Legenda>
+    Sem conhecer $\sigma$, o <Termo id="intervalo-de-confianca">intervalo de confiança</Termo> substitui $z$ pelo fator da <Termo id="distribuicao-t-student">distribuição $t$ de Student</Termo> ($\bar{x} \pm ts/\sqrt{N}$), que se alarga para poucos <Termo id="graus-de-liberdade">graus de liberdade</Termo> e estreita apenas com $\sqrt{N}$.
+  </Legenda>
+  <EntendaMelhor titulo="Da curva z à distribuição t de Student e a lei de √N">
+    Um resultado experimental sem estimativa de faixa de incerteza não permite avaliar onde se situa a média verdadeira $\mu$ da população *(Skoog, 8ª ed., Cap. 7, Seção 7A, p. 146)*. Quando a população é normal, não há erro sistemático e $\sigma$ é conhecido (ou estimado com grande número de replicatas), o <Termo id="intervalo-de-confianca">intervalo de confiança</Termo> (IC) para $\mu$ a partir da média de $N$ medidas é dado por $\text{IC} = \bar{x} \pm z\sigma/\sqrt{N}$ *(Equação 7.2, p. 147)*. Os valores bicaudais de $z$ constam da Tabela 7.1 *(p. 147)*: `1,28` (80%), `1,64` (90%), `1,96` (95%) e `2,58` (99%).
+
+    **Por que dobrar $N$ não reduz a margem pela metade.** Como o erro-padrão da média cai com $1/\sqrt{N}$, passar de 1 para 4 medidas reduz o intervalo à metade (`0,50`), e reduzi-lo a um quarto exige 16 medidas *(Tabela 7.2 e Exemplo 7.2, p. 147–148)*. Dobrar $N$ encurta a margem apenas por um fator de $\sqrt{2} \approx 1{,}41$, impondo rapidamente um limite prático de custo e tempo analítico *(p. 148)*.
+
+    **Quando $\sigma$ é desconhecido: <Termo id="distribuicao-t-student">distribuição $t$ de Student</Termo>.** Em séries pequenas, $s$ também carrega incerteza amostral. Para compensar essa variabilidade adicional, W. S. Gossett (publicando sob o pseudônimo *Student*, 1908) definiu a estatística $t = (\bar{x} - \mu)/(s/\sqrt{N})$, resultando no intervalo $\text{IC} = \bar{x} \pm ts/\sqrt{N}$ *(Seção 7A.2, Equações 7.4–7.5, p. 149; Skoog-Inst5, Apêndice 1, p. 757–758)*. Ao contrário de $z$, o parâmetro $t$ depende dos graus de liberdade $\nu = N - 1$ *(Tabela 7.3, p. 150)*: a 95% de confiança, $t = 4{,}30$ para $\nu = 2$ ($N = 3$) e $t = 2{,}78$ para $\nu = 4$ ($N = 5$), convergindo progressivamente para $z = 1{,}96$ à medida que $\nu \to \infty$. Importante: esses intervalos pressupõem ausência de viés sistemático *(p. 148)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="comparando-metodos" titulo="Comparando métodos e referências: testes F e t">
+  <GraficoSVG
+    client:visible
+    titulo="Comparação de distribuições entre um método novo e um padrão certificado"
+    descricao="Gráfico de duas curvas normais sobrepostas representando resultados hipotéticos de um método de referência (curva tracejada centrada no valor certificado) e de um método novo (curva cheia deslocada). Permite visualizar quando a dispersão relativa muda (teste F) e quando o deslocamento entre médias supera o ruído aleatório esperado (teste t)."
+    eixoX={{ rotulo: "Concentração medida", unidade: "mg L⁻¹", min: 4.0, max: 5.2 }}
+    eixoY={{ rotulo: "Densidade relativa", min: 0, max: 5.0 }}
+    linhasY={[]}
+    faixasX={[]}
+    series={[
+      {
+        id: "referencia",
+        rotulo: "Método oficial (μ₀ = 4,50)",
+        traco: "tracejado",
+        marcador: "circulo",
+        pontos: [
+          { x: 4.25, y: 0.1, rotulo: "4,25" },
+          { x: 4.35, y: 1.1, rotulo: "4,35" },
+          { x: 4.43, y: 3.1, rotulo: "4,43" },
+          { x: 4.50, y: 4.5, rotulo: "4,50", destaque: true, nota: "Média próxima ao valor certificado" },
+          { x: 4.57, y: 3.1, rotulo: "4,57" },
+          { x: 4.65, y: 1.1, rotulo: "4,65" },
+          { x: 4.75, y: 0.1, rotulo: "4,75" },
+        ],
+      },
+      {
+        id: "novo",
+        rotulo: "Método novo (x̄ = 4,78)",
+        traco: "cheio",
+        marcador: "quadrado",
+        pontos: [
+          { x: 4.50, y: 0.1, rotulo: "4,50" },
+          { x: 4.60, y: 1.0, rotulo: "4,60" },
+          { x: 4.69, y: 2.8, rotulo: "4,69" },
+          { x: 4.78, y: 4.2, rotulo: "4,78", destaque: true, nota: "Média deslocada: exige teste t para confirmar viés" },
+          { x: 4.87, y: 2.8, rotulo: "4,87" },
+          { x: 4.96, y: 1.0, rotulo: "4,96" },
+          { x: 5.06, y: 0.1, rotulo: "5,06" },
+        ],
+      },
+    ]}
+    fonte="Ilustração conceitual baseada em Skoog, 8ª ed., Cap. 7, Seção 7B, p. 152–162"
+  />
+  <Legenda>
+    Para testar se dois métodos diferem, compara-se primeiro a precisão pelo quociente de variâncias ($F = s_1^2/s_2^2$) e, em seguida, avalia-se pelo teste $t$ se a distância entre médias supera a flutuação aleatória esperada.
+  </Legenda>
+  <EntendaMelhor titulo="Sequência lógica: teste F, testes t, erros α/β e ANOVA">
+    Os testes de significância confrontam uma **hipótese nula** ($H_0$, ausência de diferença real além do acaso) contra uma **hipótese alternativa** ($H_a$) a um nível de significância $\alpha$ escolhido *(Skoog, 8ª ed., Cap. 7, Seção 7B, p. 152)*.
+
+    **1. Comparação de precisões: Teste $F$.** Antes de aplicar o teste $t$ padrão a duas médias, verifica-se se as variâncias amostrais podem ser consideradas estatisticamente iguais ($H_0: \sigma_1^2 = \sigma_2^2$), calculando $F_{\text{exp}} = s_1^2 / s_2^2$ com $\nu_1 = N_1 - 1$ no numerador e $\nu_2 = N_2 - 1$ no denominador *(Seção 7B.4, p. 161–162)*. No teste bicaudal ($H_a: \sigma_1^2 \neq \sigma_2^2$), coloca-se a maior variância no numerador e observa-se que o nível de incerteza da Tabela 7.4 (p. 162, originalmente 5% unilateral) duplica para 10% *(p. 161–162)*.
+
+    **2. Comparação de médias: Teste $t$.**
+    - **Média experimental $\times$ valor de referência ($\mu_0$):** verifica-se se há evidência de erro sistemático comparando $|\bar{x} - \mu_0|/(s/\sqrt{N})$ com $t_{\text{crit}}$ para $\nu = N - 1$ *(Seção 7B.1, p. 152–155)*.
+    - **Duas médias experimentais independentes:** se o teste $F$ não rejeita igualdade de variâncias, calcula-se o desvio-padrão combinado $s_{\text{combinada}}$ com $\nu = N_1 + N_2 - 2$ graus de liberdade e avalia-se $t_{\text{exp}} = |\bar{x}_1 - \bar{x}_2| / (s_{\text{combinada}}\sqrt{1/N_1 + 1/N_2})$ *(Seção 7B.2, Exemplo 7.6, p. 157–159)*. Para amostras distintas medidas pelos mesmos dois métodos, utiliza-se o **teste $t$ pareado**, analisando as diferenças individuais $d_i$ *(p. 159–160)*.
+
+    **Erros de decisão e múltiplas médias.** Rejeitar $H_0$ quando ela é verdadeira configura o **erro tipo I** (probabilidade $\alpha$); aceitar $H_0$ quando é falsa configura o **erro tipo II** (probabilidade $\beta$), havendo compromisso inverso entre ambos *(Seção 7B.3, p. 161)*. Quando é necessário comparar três ou mais médias simultaneamente sem inflar o erro tipo I por testes $t$ repetidos, emprega-se a análise de variância (**ANOVA**), que compara a variação entre grupos com a variação dentro dos grupos via razão $F$ *(Seção 7C, p. 163–166)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="teste-q-dixon" titulo="Ponto fora da curva: Teste Q de Dixon">
+  <DetectorOutlierQ
+    client:visible
+    descricao="Régua de dispersão unidimensional interativa mostrando os pontos de uma série analítica pequena (como os 5 teores de CaO em calcita do Exemplo 7.11 de Skoog: 55,95; 56,00; 56,04; 56,08 e 56,23%). Ao tocar no valor extremo suspeito, o gráfico destaca a lacuna |x_q − x_n| dividida pela amplitude total w e a compara com a zona crítica Q_crit da Tabela 7.5 para 90%, 95% e 99% de confiança. Operável por Tab e setas."
+  />
+  <Legenda>
+    Um ponto discrepante só deve ser excluído se houver erro bruto comprovado ou se o <Termo id="teste-q-dixon">Teste $Q$ de Dixon</Termo> ($Q = |x_q - x_n|/w$) superar o valor crítico $Q_{\text{crit}}$; descartar dados sem critério enviesa a média e a precisão aparentes.
+  </Legenda>
+  <EntendaMelhor titulo="Erros grosseiros, cálculo de Q e cautela em séries pequenas">
+    Eventualmente surge numa série experimental um resultado atípico (*outlier*) distante dos demais, possivelmente originado por um erro grosseiro (troca de alíquota, perda de precipitado, falha de leitura) *(Skoog, 8ª ed., Cap. 5, p. 95; Cap. 7, Seção 7D, p. 170)*. Excluir valores arbitrariamente é metodologicamente incorreto e pode introduzir viés artificial na média e subestimar a dispersão real; por outro lado, manter um dado corrompido distorce fortemente estimativas de amostras pequenas *(p. 170)*.
+
+    **Como aplicar o <Termo id="teste-q-dixon">Teste $Q$ de Dixon</Termo>.** Ordenam-se as $N$ observações em ordem crescente e calcula-se a razão entre a distância do valor suspeito $x_q$ ao seu vizinho mais próximo $x_n$ e a amplitude total $w = x_{\text{máx}} - x_{\text{mín}}$ do conjunto *(Seção 7D.1, Equação 7.17 e Figura 7.6, p. 170–171)*:
+    $$Q_{\text{exp}} = \frac{|x_q - x_n|}{w}$$
+    Compara-se $Q_{\text{exp}}$ com $Q_{\text{crit}}$ da Tabela 7.5 ($N = 3\text{ a }10$, para níveis de confiança de 90%, 95% e 99%, p. 171): rejeita-se $x_q$ apenas se $Q_{\text{exp}} > Q_{\text{crit}}$.
+
+    **Exemplo clássico da calcita.** Numa determinação com 5 replicatas de `% CaO` em calcita (`55,95; 56,00; 56,04; 56,08; 56,23%`), o extremo `56,23%` tem vizinho `56,08%` (lacuna `0,15%`) e amplitude total `56,23 - 55,95 = 0,28%`, logo $Q_{\text{exp}} = 0{,}15 / 0{,}28 = 0{,}54$ *(Exemplo 7.11, p. 171)*. Como para $N = 5$ e 95% de confiança $Q_{\text{crit}} = 0{,}710$, tem-se $0{,}54 < 0{,}710$: o ponto **deve ser conservado** *(p. 171)*.
+
+    **Cautela e alternativas.** O Teste $Q$ (assim como outros critérios estatísticos de rejeição, como o teste de Grubbs `[PENDENTE_FONTE]`) pressupõe distribuição normal da população — suposição impossível de verificar com poucas replicatas *(Seção 7D.2, p. 172)*. Por isso, Skoog recomenda usar o teste estatístico apenas como apoio ao bom senso: inspecionar o caderno de laboratório em busca de erro bruto registrado, estimar se o desvio é compatível com a precisão histórica do método e, sendo viável, realizar novas replicatas ou usar a mediana enquanto se avalia o conjunto *(Seção 7D.3, p. 172–173)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Dedução formal das equações de propagação de erros via derivadas parciais e soma de quadrados: *Skoog-Fund8*, Apêndice 9 (p. A-31–A-32).
+- Análise de variância (ANOVA) de um fator e comparação múltipla de médias: *Skoog-Fund8*, Cap. 7, Seção 7C (p. 163–167).
+- Regressão linear por mínimos quadrados, limites de detecção (LOD/LOQ) e validação de métodos: próximo módulo da trilha (`calibracao-e-validacao`).
+
+## Pratique
+
+Resolva as cinco questões inéditas abaixo antes de consultar a resolução comentada.
+
+<Questao id="analitica-estatistica-01" numero={1} />
+<Questao id="analitica-estatistica-02" numero={2} />
+<Questao id="analitica-estatistica-03" numero={3} />
+<Questao id="analitica-estatistica-04" numero={4} />
+<Questao id="analitica-estatistica-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. em espanhol no acervo, Thomson, 2005): Cap. 5 (p. 93–96), Cap. 6 (p. 107, 111–112, 117–119, 126, 128–134, 136–138), Cap. 7 (p. 146–150, 152–166, 170–172) e Apêndice 9 (p. A-31–A-32).
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002): Apêndice 1, Avaliação dos Dados Analíticos (p. 749–768; limites de confiança e distribuição $t$, p. 757–758).
+- Critério de Grubbs: `[PENDENTE_FONTE]` (ausente nos textos indexados em `referencias-texto/`).

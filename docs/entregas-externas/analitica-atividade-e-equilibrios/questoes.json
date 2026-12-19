@@ -1,0 +1,217 @@
+[
+  {
+    "tipo": "arrastar",
+    "modulo": "atividade-e-equilibrios",
+    "enunciado": "No laboratório, quatro frascos contêm soluções aquosas de eletrólitos fortes a $0{,}050\\ \\text{mol L}^{-1}$ cada: \\ce{KCl}, \\ce{K2SO4}, \\ce{MgSO4} e \\ce{AlCl3}. Calcule a força iônica $\\mu = \\frac{1}{2}\\sum c_i Z_i^2$ de cada solução e associe-as em ordem crescente de $\\mu$.",
+    "itens": [
+      {
+        "id": "kcl",
+        "texto": "\\ce{KCl} $0{,}050\\ \\text{mol L}^{-1}$"
+      },
+      {
+        "id": "k2so4",
+        "texto": "\\ce{K2SO4} $0{,}050\\ \\text{mol L}^{-1}$"
+      },
+      {
+        "id": "mgso4",
+        "texto": "\\ce{MgSO4} $0{,}050\\ \\text{mol L}^{-1}$"
+      },
+      {
+        "id": "alcl3",
+        "texto": "\\ce{AlCl3} $0{,}050\\ \\text{mol L}^{-1}$"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "pos1",
+        "texto": "1º lugar (menor força iônica)"
+      },
+      {
+        "id": "pos2",
+        "texto": "2º lugar"
+      },
+      {
+        "id": "pos3",
+        "texto": "3º lugar"
+      },
+      {
+        "id": "pos4",
+        "texto": "4º lugar (maior força iônica)"
+      }
+    ],
+    "resposta": {
+      "kcl": "pos1",
+      "k2so4": "pos2",
+      "mgso4": "pos3",
+      "alcl3": "pos4"
+    },
+    "dicas": [
+      "Lembre-se de multiplicar a concentração de cada íon pelo quadrado de sua carga ($Z_i^2$), considerando também quantos íons são liberados na dissociação.",
+      "Para um sal 1:2 como \\ce{K2SO4} a concentração $c$, tem-se $[\\ce{K+}] = 2c$ (carga $+1$) e $[\\ce{SO4^2-}] = c$ (carga $-2$).",
+      "Os fatores multiplicadores sobre $c$ seguem a Tabela 10.1 do Skoog: 1:1 dá $1c$; 1:2 dá $3c$; 2:2 dá $4c$; 3:1 dá $6c$."
+    ],
+    "resolucao": "Aplicando $\\mu = \\frac{1}{2}\\sum c_i Z_i^2$ com $c = 0{,}050\\ \\text{mol L}^{-1}$: para \\ce{KCl} (1:1), $\\mu = \\frac{1}{2}(0{,}050\\cdot 1^2 + 0{,}050\\cdot 1^2) = 0{,}050\\ \\text{mol L}^{-1}$; para \\ce{K2SO4} (1:2), $\\mu = \\frac{1}{2}(0{,}100\\cdot 1^2 + 0{,}050\\cdot 2^2) = 0{,}150\\ \\text{mol L}^{-1}$; para \\ce{MgSO4} (2:2), $\\mu = \\frac{1}{2}(0{,}050\\cdot 2^2 + 0{,}050\\cdot 2^2) = 0{,}200\\ \\text{mol L}^{-1}$; e para \\ce{AlCl3} (3:1), $\\mu = \\frac{1}{2}(0{,}050\\cdot 3^2 + 0{,}150\\cdot 1^2) = 0{,}300\\ \\text{mol L}^{-1}$. Erro comum: contar apenas o número total de íons por fórmula unitária (o que empataria \\ce{K2SO4} com \\ce{MgSO4} ou não distinguiria 1:2 de 3:1 corretamente) em vez de ponderar por $Z_i^2$.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 10, Seção 10A.2, Eq. 10.1 (p. 273) e Tabela 10.1 (p. 274)",
+      "dados": "Fatores de força iônica 1c, 3c, 4c e 6c da Tabela 10.1 (p. 274) aplicados à concentração original c = 0,050 mol/L"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "atividade-e-equilibrios",
+    "enunciado": "A $25\\ ^\\circ\\text{C}$, três cátions coexistem numa solução de força iônica $\\mu = 0{,}050\\ \\text{mol L}^{-1}$: \\ce{Ag+} ($\\alpha = 0{,}25\\ \\text{nm}$, $\\gamma = 0{,}80$), \\ce{Ca^2+} ($\\alpha = 0{,}6\\ \\text{nm}$, $\\gamma = 0{,}48$) e \\ce{Fe^3+} ($\\alpha = 0{,}9\\ \\text{nm}$, $\\gamma = 0{,}24$). Com base na equação estendida de Debye–Hückel, $-\\log \\gamma_X = \\frac{0{,}51\\,Z_X^2\\sqrt{\\mu}}{1 + 3{,}3\\,\\alpha_X\\sqrt{\\mu}}$, qual interpretação explica corretamente o comportamento observado?",
+    "alternativas": [
+      {
+        "texto": "O fator $Z_X^2$ no numerador ($1$, $4$ e $9$) domina a queda de $\\gamma_X$ ao passar de $+1$ para $+3$, embora o diâmetro hidratado maior do \\ce{Fe^3+} ($0{,}9\\ \\text{nm}$) amorteça parte desse desvio.",
+        "correta": true,
+        "porque": "Na equação estendida, $-\\log\\gamma_X$ cresce com $Z_X^2$ (9 vezes maior para +3 que para +1), derrubando $\\gamma_{\\text{Fe}^{3+}}$ até 0,24. Ao mesmo tempo, $\\alpha_{\\text{Fe}^{3+}} = 0{,}9\\ \\text{nm}$ eleva o denominador $(1 + 3{,}3\\alpha_X\\sqrt{\\mu})$ para cerca de 1,66 (contra 1,18 no Ag+), impedindo uma queda ainda maior."
+      },
+      {
+        "texto": "O \\ce{Fe^3+} apresenta o menor coeficiente de atividade porque possui o maior diâmetro hidratado $\\alpha_X$, o que aumenta a blindagem no numerador da equação.",
+        "correta": false,
+        "porque": "Inverte o papel de $\\alpha_X$: o diâmetro hidratado está no DENOMINADOR $(1 + 3{,}3\\alpha_X\\sqrt{\\mu})$. Aumentar $\\alpha_X$ diminui $-\\log\\gamma_X$ e aproxima $\\gamma_X$ da unidade, suavizando o desvio em vez de agravá-lo."
+      },
+      {
+        "texto": "A diferença entre $0{,}80$, $0{,}48$ e $0{,}24$ é linear com a carga ($Z_X$) e independe de $\\alpha_X$ em $\\mu = 0{,}050\\ \\text{mol L}^{-1}$, valendo exatamente a lei limite.",
+        "correta": false,
+        "porque": "Duas falhas: a dependência é quadrática em $Z_X$ ($Z_X^2$), não linear; e em $\\mu = 0{,}050\\ \\text{mol L}^{-1}$ já se ultrapassou o limite $\\mu < 0{,}01\\ \\text{mol L}^{-1}$ da lei limite. Pela lei limite pura, $\\gamma_{\\text{Fe}^{3+}}$ cairia para $10^{-1{,}026} \\approx 0{,}094$, bem abaixo do valor real 0,24."
+      },
+      {
+        "texto": "Como $\\gamma_{\\text{Fe}^{3+}} = 0{,}24$, a atividade do ferro(III) fica maior que sua concentração molar, acelerando a precipitação de sais de \\ce{Fe^3+}.",
+        "correta": false,
+        "porque": "Confunde a relação $a_X = \\gamma_X [X]$: como $\\gamma_X < 1$, a atividade (concentração efetiva) é MENOR que a concentração analítica $[X]$, o que dificulta a associação iônica e aumenta a solubilidade de sais pouco solúveis."
+      }
+    ],
+    "dicas": [
+      "Observe onde aparecem $Z_X$ e $\\alpha_X$ na equação de Debye–Hückel: numerador versus denominador.",
+      "Calcule quanto vale $Z_X^2$ para \\ce{Ag+}, \\ce{Ca^2+} e \\ce{Fe^3+}, e compare com o efeito do termo $3{,}3\\,\\alpha_X\\sqrt{\\mu}$ em $\\mu = 0{,}050\\ \\text{mol L}^{-1}$ ($\\sqrt{\\mu} \\approx 0{,}224$).",
+      "Lembre-se de que a lei limite ($-\\log\\gamma_X = 0{,}51 Z_X^2 \\sqrt{\\mu}$) só vale para $\\mu < 0{,}01\\ \\text{mol L}^{-1}$."
+    ],
+    "resolucao": "A carga iônica entra ao quadrado no numerador ($Z_X^2 = 1, 4, 9$), explicando por que $\\gamma_X$ despenca de $0{,}80$ (\\ce{Ag+}) para $0{,}48$ (\\ce{Ca^2+}) e $0{,}24$ (\\ce{Fe^3+}) a $\\mu = 0{,}050\\ \\text{mol L}^{-1}$. O diâmetro efetivo hidratado $\\alpha_X$ cresce com a carga (pois íons mais carregados atraem maior camada de solvatação: $0{,}25\\ \\text{nm} \\to 0{,}6\\ \\text{nm} \\to 0{,}9\\ \\text{nm}$) e atua no denominador $(1 + 3{,}3\\alpha_X\\sqrt{\\mu})$, amortecendo parcialmente a redução de $\\gamma_X$ em relação à lei limite.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 10, Seção 10B.2, Eq. 10.5 (p. 277) e Tabela 10.2 (p. 278)",
+      "dados": "Diâmetros α_X e coeficientes γ_X a μ = 0,05 M de Ag+ (0,25 nm; 0,80), Ca2+ (0,6 nm; 0,48) e Fe3+ (0,9 nm; 0,24): Skoog Tabela 10.2 (p. 278)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "slider",
+    "modulo": "atividade-e-equilibrios",
+    "enunciado": "Deseja-se separar \\ce{Fe^3+} de \\ce{Ni^2+} por precipitação fracionada de hidróxidos a $25\\ ^\\circ\\text{C}$ a partir de uma solução com $0{,}050\\ \\text{mol L}^{-1}$ de cada cátion ($K_{ps}[\\ce{Fe(OH)3}] = 2{,}79 \\times 10^{-39}$ e $K_{ps}[\\ce{Ni(OH)2}] = 5{,}48 \\times 10^{-16}$, desprezando efeitos de atividade). Ajuste o pH dentro da janela que precipita $\\ge 99{,}9\\%$ do \\ce{Fe^3+} sem iniciar a precipitação de \\ce{Ni(OH)2}.",
+    "min": 0,
+    "max": 14,
+    "passo": 0.1,
+    "unidade": "pH",
+    "resposta": 4.8,
+    "tolerancia": 2.2,
+    "dicas": [
+      "Precipitar 99,9% de \\ce{Fe^3+} significa reduzir sua concentração residual a $0{,}1\\%$ da inicial: $[\\ce{Fe^3+}] = 10^{-3} \\times 0{,}050 = 5{,}0 \\times 10^{-5}\\ \\text{mol L}^{-1}$.",
+      "Use $[\\ce{Fe^3+}][\\ce{OH-}]^3 = 2{,}79 \\times 10^{-39}$ para encontrar o $[\\ce{OH-}]$ mínimo (e o pH mínimo) dessa remoção quantitativa.",
+      "Para não precipitar \\ce{Ni(OH)2}, imponha $[\\ce{Ni^2+}][\\ce{OH-}]^2 < 5{,}48 \\times 10^{-16}$ com $[\\ce{Ni^2+}] = 0{,}050\\ \\text{mol L}^{-1}$ e ache o pH máximo."
+    ],
+    "resolucao": "Para remover $99{,}9\\%$ do \\ce{Fe^3+}, a concentração remanescente cai para $[\\ce{Fe^3+}] = 5{,}0 \\times 10^{-5}\\ \\text{mol L}^{-1}$. Logo, $[\\ce{OH-}]_{\\text{mín}} = (2{,}79 \\times 10^{-39} / 5{,}0 \\times 10^{-5})^{1/3} = 3{,}82 \\times 10^{-12}\\ \\text{mol L}^{-1}$, o que equivale a $\\text{pOH} = 11{,}42$ e $\\text{pH}_{\\text{mín}} = 2{,}58$. Já o \\ce{Ni(OH)2} inicia precipitação quando $[\\ce{OH-}]_{\\text{máx}} = \\sqrt{5{,}48 \\times 10^{-16} / 0{,}050} = 1{,}05 \\times 10^{-7}\\ \\text{mol L}^{-1}$, isto é, $\\text{pOH} = 6{,}98$ e $\\text{pH}_{\\text{máx}} = 7{,}02$. Qualquer pH na faixa de $2{,}6$ a $7{,}0$ (centro em $4{,}8$) satisfaz os dois critérios.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Metodologia de separação quantitativa (fração restante ≤ 10⁻³): Skoog, 8ª ed., Cap. 11, Seção 11C.1, p. 304–305",
+      "dados": "K_ps[Fe(OH)3] = 2,79×10⁻³⁹ e K_ps[Ni(OH)2] = 5,48×10⁻¹⁶: CRC Handbook (© 2000), Solubility Product Constants (PDF p. 1314–1315; página impressa [PENDENTE_FONTE])"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "diagrama",
+    "modulo": "atividade-e-equilibrios",
+    "enunciado": "Uma solução aquosa preparada pela dissolução conjunta de \\ce{NaHCO3} e \\ce{CaCl2} contém as espécies \\ce{Na+}, \\ce{Ca^2+}, \\ce{H3O+}, \\ce{Cl-}, \\ce{HCO3-}, \\ce{CO3^2-}, \\ce{OH-} e \\ce{H2CO3}. Complete as etapas para montar o balanço de carga correto do sistema.",
+    "lacunas": [
+      {
+        "rotulo": "Coeficiente de [Ca²⁺] no lado das cargas positivas",
+        "opcoes": [
+          "1",
+          "2",
+          "1/2"
+        ],
+        "correta": "2"
+      },
+      {
+        "rotulo": "Espécies do sistema carbonato incluídas no balanço de carga",
+        "opcoes": [
+          "HCO₃⁻ e CO₃²⁻ (com fator 2 em CO₃²⁻)",
+          "H₂CO₃, HCO₃⁻ e CO₃²⁻",
+          "apenas HCO₃⁻"
+        ],
+        "correta": "HCO₃⁻ e CO₃²⁻ (com fator 2 em CO₃²⁻)"
+      },
+      {
+        "rotulo": "Íons provenientes da autoionização da água presentes na igualdade",
+        "opcoes": [
+          "H₃O⁺ (à esquerda) e OH⁻ (à direita)",
+          "nenhum, pois a água é eletricamente neutra",
+          "apenas OH⁻, porque HCO₃⁻ torna o meio básico"
+        ],
+        "correta": "H₃O⁺ (à esquerda) e OH⁻ (à direita)"
+      },
+      {
+        "rotulo": "Equação completa do balanço de carga",
+        "opcoes": [
+          "[Na⁺] + 2[Ca²⁺] + [H₃O⁺] = [Cl⁻] + [HCO₃⁻] + 2[CO₃²⁻] + [OH⁻]",
+          "[Na⁺] + [Ca²⁺] + [H₃O⁺] = 2[Cl⁻] + [HCO₃⁻] + [CO₃²⁻] + [OH⁻]",
+          "[Na⁺] + 2[Ca²⁺] + [H₃O⁺] = [Cl⁻] + [HCO₃⁻] + 2[CO₃²⁻] + [H₂CO₃] + [OH⁻]"
+        ],
+        "correta": "[Na⁺] + 2[Ca²⁺] + [H₃O⁺] = [Cl⁻] + [HCO₃⁻] + 2[CO₃²⁻] + [OH⁻]"
+      }
+    ],
+    "dicas": [
+      "O balanço de carga iguala mol/L de cargas positivas a mol/L de cargas negativas: multiplique a molaridade de cada íon pelo valor absoluto de sua carga.",
+      "Moléculas eletricamente neutras, como \\ce{H2CO3}, têm carga zero e nunca entram no balanço de carga.",
+      "O íon \\ce{Cl-} tem carga $-1$, portanto seu coeficiente no balanço de carga é 1 (não o duplique por causa da fórmula \\ce{CaCl2}; a estequiometria entra no balanço de massa)."
+    ],
+    "resolucao": "A neutralidade elétrica exige que $\\sum z_+ [C^{z+}] = \\sum |z_-| [A^{z-}]$. Cada mol de \\ce{Ca^2+} contribui com 2 mol de carga positiva e cada mol de \\ce{CO3^2-} com 2 mol de carga negativa; \\ce{Na+}, \\ce{H3O+}, \\ce{Cl-}, \\ce{HCO3-} e \\ce{OH-} têm módulo de carga igual a 1, enquanto a molécula neutra \\ce{H2CO3} não contribui. Portanto, a equação exata é $[\\ce{Na+}] + 2[\\ce{Ca^2+}] + [\\ce{H3O+}] = [\\ce{Cl-}] + [\\ce{HCO3-}] + 2[\\ce{CO3^2-}] + [\\ce{OH-}]$. Erros clássicos são multiplicar $[\\ce{Cl-}]$ por 2 (confundindo balanço de carga com estequiometria de \\ce{CaCl2}) ou incluir $[\\ce{H2CO3}]$.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 11, Seção 11A.2, p. 288–289 (Exemplos 11.3 e 11.4)",
+      "dados": "Regra de multiplicação pela carga iônica: Skoog p. 288–289 aplicada à mistura original NaHCO3 + CaCl2"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "atividade-e-equilibrios",
+    "enunciado": "A $25\\ ^\\circ\\text{C}$, o iodato de bário (\\ce{Ba(IO3)2}, $K_{ps}^0 = 1{,}57 \\times 10^{-9}$) apresenta solubilidade molar real de aproximadamente $8{,}15 \\times 10^{-4}\\ \\text{mol L}^{-1}$ em água pura. O que acontece com sua solubilidade molar ao transferir o sólido para uma solução de \\ce{KNO3} $0{,}050\\ \\text{mol L}^{-1}$ em comparação com uma solução de \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$ (ambas com $\\mu \\approx 0{,}050\\ \\text{mol L}^{-1}$, onde $\\gamma_{\\text{Ba}^{2+}} = 0{,}46$ e $\\gamma_{\\text{IO}_3^-} = 0{,}82$)?",
+    "alternativas": [
+      {
+        "texto": "Em \\ce{KNO3} $0{,}050\\ \\text{mol L}^{-1}$, a solubilidade sobe para cerca de $1{,}08 \\times 10^{-3}\\ \\text{mol L}^{-1}$ pelo efeito salino; em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, ela despenca para cerca de $2{,}03 \\times 10^{-6}\\ \\text{mol L}^{-1}$ pelo efeito do íon comum, embora ainda seja ~3,2 vezes maior que o previsto sem considerar $\\gamma$.",
+        "correta": true,
+        "porque": "A μ = 0,050 mol L⁻¹, o produto aparente é $K'_{ps} = 1{,}57\\times 10^{-9}/(0{,}46\\times 0{,}82^2) = 5{,}08\\times 10^{-9}$. Em \\ce{KNO3} (sem íon comum), $S \\approx (K'_{ps}/4)^{1/3} \\approx 1{,}08\\times 10^{-3}\\ \\text{mol L}^{-1}$ (aumento de ~33% sobre a água pura). Em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, o excesso de \\ce{IO3-} impõe $S \\approx K'_{ps}/0{,}050^2 \\approx 2{,}03\\times 10^{-6}\\ \\text{mol L}^{-1}$: o íon comum domina em mais de duas ordens de grandeza, enquanto o efeito salino atenua parcialmente essa queda frente ao valor ideal $K_{ps}^0/0{,}050^2 = 6{,}28\\times 10^{-7}\\ \\text{mol L}^{-1}$."
+      },
+      {
+        "texto": "Como ambos os sais fornecem a mesma força iônica ($\\mu = 0{,}050\\ \\text{mol L}^{-1}$), a solubilidade do \\ce{Ba(IO3)2} cresce na mesma proporção tanto em \\ce{KNO3} quanto em \\ce{KIO3}.",
+        "correta": false,
+        "porque": "Ignora que \\ce{KIO3} libera o ânion \\ce{IO3-}, que participa diretamente da expressão $K'_{ps} = [\\ce{Ba^2+}][\\ce{IO3-}]^2$. A independência quanto à identidade do eletrólito vale apenas para eletrólitos inertes (sem íon em comum e sem reação paralela)."
+      },
+      {
+        "texto": "A solubilidade diminui nas duas soluções: o \\ce{K+} de ambos os sais reduz a fração de dissociação do sólido por efeito de massa.",
+        "correta": false,
+        "porque": "O íon \\ce{K+} não participa do equilíbrio do \\ce{Ba(IO3)2}. Ele apenas contribui para a força iônica, o que reduz $\\gamma_{\\text{Ba}^{2+}}$ e $\\gamma_{\\text{IO}_3^-}$ e aumenta $K'_{ps}$ — elevando a solubilidade em \\ce{KNO3}."
+      },
+      {
+        "texto": "Em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, o efeito do íon comum reduz $S$ exatamente para $K_{ps}^0 / 0{,}050^2 = 6{,}28 \\times 10^{-7}\\ \\text{mol L}^{-1}$, pois o efeito salino só atua quando não há íon comum.",
+        "correta": false,
+        "porque": "Mesmo quando há íon comum, o eletrólito adicionado também eleva a força iônica do meio e reduz os coeficientes de atividade ($\\gamma < 1$). Por isso, o cálculo sem atividade subestima a solubilidade real em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$ por um fator superior a três ($6{,}28\\times 10^{-7}$ vs $2{,}03\\times 10^{-6}\\ \\text{mol L}^{-1}$)."
+      }
+    ],
+    "dicas": [
+      "Calcule primeiro o produto de solubilidade aparente $K'_{ps} = K_{ps}^0 / (\\gamma_{\\text{Ba}^{2+}}\\gamma_{\\text{IO}_3^-}^2)$ para $\\mu = 0{,}050\\ \\text{mol L}^{-1}$.",
+      "Em \\ce{KNO3} (eletrólito inerte), vale $4S^3 = K'_{ps}$. Em \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, vale $[\\ce{IO3-}] \\approx 0{,}050\\ \\text{mol L}^{-1}$ e $S = [\\ce{Ba^2+}] = K'_{ps} / 0{,}050^2$.",
+      "Compare o resultado com e sem coeficientes de atividade para ver como o efeito salino compensa parcialmente o efeito do íon comum."
+    ],
+    "resolucao": "A $\\mu = 0{,}050\\ \\text{mol L}^{-1}$ ($\\gamma_{\\text{Ba}^{2+}} = 0{,}46$ e $\\gamma_{\\text{IO}_3^-} = 0{,}82$ na Tabela 10.2 do Skoog), tem-se $K'_{ps} = 1{,}57\\times 10^{-9}/(0{,}46 \\times 0{,}82^2) = 5{,}08\\times 10^{-9}$. Na solução inerte de \\ce{KNO3}, $S \\approx (5{,}08\\times 10^{-9}/4)^{1/3} \\approx 1{,}08\\times 10^{-3}\\ \\text{mol L}^{-1}$, cerca de $33\\%$ maior que em água pura ($8{,}15\\times 10^{-4}\\ \\text{mol L}^{-1}$): é o efeito salino puro. Na solução de \\ce{KIO3} $0{,}050\\ \\text{mol L}^{-1}$, o excesso de iodato ($[\\ce{IO3-}] \\approx 0{,}050\\ \\text{mol L}^{-1}$) suprime a dissolução por efeito do íon comum até $S \\approx 5{,}08\\times 10^{-9}/0{,}050^2 = 2{,}03\\times 10^{-6}\\ \\text{mol L}^{-1}$ — cerca de 400 vezes menor que em água pura, mas ainda ~3,2 vezes maior que o valor ideal $6{,}28\\times 10^{-7}\\ \\text{mol L}^{-1}$ obtido ao desprezar a força iônica.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 9 (efeito do íon comum, p. 243–244) e Cap. 10, Seção 10B.3 (p. 279–282)",
+      "dados": "K_ps0[Ba(IO3)2] = 1,57×10⁻⁹ (Skoog Apêndice 2, p. A-8); γ_Ba2+ = 0,46 e γ_IO3- = 0,82 a μ = 0,05 M (Skoog Tabela 10.2, p. 278)"
+    },
+    "revisao": "ia"
+  }
+]

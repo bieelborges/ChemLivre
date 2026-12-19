@@ -1,0 +1,185 @@
+[
+  {
+    "tipo": "slider",
+    "modulo": "volumetria-complexacao",
+    "enunciado": "Um analista deseja titular uma solução de \\ce{Ca^2+} ($K_{\\text{CaY}} = 5{,}0 \\times 10^{10}$, Tabela 17.3) com EDTA adotando o critério didático de viabilidade $K'_{\\text{CaY}} = \\alpha_4 K_{\\text{CaY}} \\ge 10^6$. Dados os valores da fração $\\alpha_4$ do EDTA na Figura 17.4 ($\\alpha_4 = 3{,}54 \\times 10^{-7}$ em pH 5,0; $2{,}25 \\times 10^{-5}$ em pH 6,0; $4{,}80 \\times 10^{-4}$ em pH 7,0), ajuste o pH mínimo (com passo de 0,1) que satisfaz $K'_{\\text{CaY}} \\ge 10^6$.",
+    "min": 2,
+    "max": 12,
+    "passo": 0.1,
+    "unidade": "pH",
+    "resposta": 6.0,
+    "tolerancia": 0.2,
+    "dicas": [
+      "Isole o valor mínimo necessário de $\\alpha_4$ na expressão da constante condicional: $\\alpha_4 \\ge 10^6 / K_{\\text{CaY}}$.",
+      "Substituindo $K_{\\text{CaY}} = 5{,}0 \\times 10^{10}$, obtém-se $\\alpha_4 \\ge 10^6 / (5{,}0 \\times 10^{10}) = 2{,}0 \\times 10^{-5}$.",
+      "Compare $2{,}0 \\times 10^{-5}$ com os valores de $\\alpha_4$ fornecidos para pH 5,0, 6,0 e 7,0."
+    ],
+    "resolucao": "Para que $K'_{\\text{CaY}} = \\alpha_4 K_{\\text{CaY}} \\ge 10^6$, é preciso que $\\alpha_4 \\ge 10^6 / (5{,}0 \\times 10^{10}) = 2{,}0 \\times 10^{-5}$. Consultando a Figura 17.4 do Skoog (p. 472), em pH 5,0 tem-se $\\alpha_4 = 3{,}54 \\times 10^{-7}$ ($K'_{\\text{CaY}} = 1{,}77 \\times 10^4 < 10^6$), insuficiente; em pH 6,0, $\\alpha_4 = 2{,}25 \\times 10^{-5}$, o que resulta em $K'_{\\text{CaY}} = 1{,}12 \\times 10^6 \\ge 10^6$ (o valor exato pelas constantes $K_{1\\text{–}4}$ da p. 466 ocorre em pH 5,97 $\\approx 6{,}0$). Nota prática: na bancada com \\ce{Ca^2+} $0{,}01\\ \\text{mol L}^{-1}$, trabalha-se tipicamente em pH $\\ge 8$ a $10$ para obter salto bem amplo e compatível com indicadores como Negro de Eriocromo T (Fig. 17.7, p. 478).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 17, p. 466, 470 (Tabela 17.3), 471 (Eq. 17.25) e 472 (Fig. 17.4)",
+      "dados": "K_CaY = 5,0e10 (Tab. 17.3, p. 470) e α₄(pH) da Fig. 17.4 (p. 472); limiar didático K'_MY >= 10^6 [PENDENTE_FONTE para atribuição direta à Fig. 17.9]"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-complexacao",
+    "enunciado": "Na dosagem direta de uma solução contendo apenas \\ce{Ca^2+} tamponada em pH 10,0 com EDTA usando Negro de Eriocromo T, a mudança de cor ocorre de maneira arrastada e prematura. Entretanto, ao adicionar uma pequena quantidade de \\ce{MgY^2-} ao titulante ou ao tampão (sem alterar os mols totais de \\ce{Ca^2+} titulados), o ponto final torna-se abrupto. Sabendo que $K_{\\text{CaY}} = 5{,}0 \\times 10^{10}$, $K_{\\text{MgY}} = 4{,}9 \\times 10^8$, $K_f(\\text{CaIn}^-) = 2{,}5 \\times 10^5$ e $K_f(\\text{MgIn}^-) = 1{,}0 \\times 10^7$, qual explicação justifica corretamente esse ganho de nitidez?",
+    "alternativas": [
+      {
+        "texto": "Como $K_{\\text{CaY}} > K_{\\text{MgY}}$, o \\ce{Ca^2+} desloca \\ce{Mg^2+} do \\ce{MgY^2-} no início da titulação, mantendo \\ce{MgIn^-} vermelho até todo o cálcio ser complexado; no ponto final, o EDTA captura esse \\ce{Mg^2+} na faixa de transição bem mais favorável $\\text{pMg} = 5{,}4 \\pm 1{,}0$.",
+        "correta": true,
+        "porque": "A reação inicial $\\ce{Ca^2+ + MgY^2- -> CaY^2- + Mg^2+}$ é termodinamicamente favorecida ($K_{\\text{CaY}}/K_{\\text{MgY}} \\approx 102$). O \\ce{Mg^2+} liberado liga-se ao indicador com constante $40$ vezes maior que o \\ce{Ca^2+}, deslocando a viragem de $\\text{pCa} = 3{,}8 \\pm 1{,}0$ (antes do salto) para $\\text{pMg} = 5{,}4 \\pm 1{,}0$ (no salto), e cada \\ce{Mg^2+} consumido ao final devolve exatamente o EDTA que o deslocou — sem alterar a estequiometria do cálcio."
+      },
+      {
+        "texto": "O complexo \\ce{MgY^2-} reage diretamente com o indicador formando o ternário \\ce{MgYIn^3-}, que possui cor azul mais intensa em meio ácido e evita a oxidação do corante.",
+        "correta": false,
+        "porque": "Não há formação de complexo ternário \\ce{MgYIn^3-} nem operação em meio ácido: o Negro de Eriocromo T funciona em pH $\\ge 7$ (aqui pH 10,0), e a melhora decorre da troca de ligantes entre \\ce{Ca^2+}, \\ce{Mg^2+}, EDTA e o indicador livre \\ce{HIn^2-}."
+      },
+      {
+        "texto": "O íon \\ce{Mg^2+} proveniente do \\ce{MgY^2-} aumenta o valor de $\\alpha_4$ do EDTA em pH 10,0, ampliando a constante condicional $K'_{\\text{CaY}}$ e dobrando o salto de pCa.",
+        "correta": false,
+        "porque": "A fração $\\alpha_4$ depende exclusivamente do pH (via $K_{1\\text{–}4}$ do EDTA), não da presença de \\ce{Mg^2+}. Em pH 10,0, $\\alpha_4$ permanece $0{,}35$ e $K'_{\\text{CaY}}$ continua $1{,}75 \\times 10^{10}$."
+      },
+      {
+        "texto": "Como $K_f(\\text{CaIn}^-) \\ll K_f(\\text{MgIn}^-)$, o \\ce{Mg^2+} desloca o \\ce{Ca^2+} do complexo \\ce{CaY^2-} após o ponto de equivalência, retardando a viragem para depois de um excesso de 10% de EDTA.",
+        "correta": false,
+        "porque": "Inverte a ordem das estabilidades e causaria erro sistemático positivo: como $K_{\\text{CaY}} = 5{,}0 \\times 10^{10}$ é cerca de cem vezes maior que $K_{\\text{MgY}} = 4{,}9 \\times 10^8$, é o cálcio que desloca o magnésio do EDTA, e não o inverso; além disso, o \\ce{MgY^2-} já traz EDTA ligado 1:1 ao \\ce{Mg^2+}, mantendo o balanço estequiométrico exato no ponto de equivalência."
+      }
+    ],
+    "dicas": [
+      "Compare primeiramente as constantes com EDTA ($K_{\\text{CaY}}$ versus $K_{\\text{MgY}}$): quem desloca quem ao misturar \\ce{Ca^2+} e \\ce{MgY^2-}?",
+      "Em seguida, compare as constantes com o indicador ($K_f(\\text{MgIn}^-)$ versus $K_f(\\text{CaIn}^-)$) e lembre que o Negro de Eriocromo T vira em $\\text{pCa} = 3{,}8 \\pm 1{,}0$ contra $\\text{pMg} = 5{,}4 \\pm 1{,}0$.",
+      "Por que adicionar \\ce{MgY^2-} (em vez de \\ce{MgCl2} puro) não introduz erro sistemático positivo no volume gasto de EDTA?"
+    ],
+    "resolucao": "Como $K_{\\text{CaY}} = 5{,}0 \\times 10^{10} > K_{\\text{MgY}} = 4{,}9 \\times 10^8$, os íons \\ce{Ca^2+} deslocam \\ce{Mg^2+} de \\ce{MgY^2-} no início da titulação, formando \\ce{CaY^2-} e liberando \\ce{Mg^2+}, que se combina com o Negro de Eriocromo T (\\ce{MgIn^-}, vermelho). Apenas depois que todo o \\ce{Ca^2+} livre foi titulado pelo EDTA é que o titulante retira o \\ce{Mg^2+} de \\ce{MgIn^-}, liberando \\ce{HIn^2-} (azul). Como $K_f(\\text{MgIn}^-) = 1{,}0 \\times 10^7$ é 40 vezes maior que $K_f(\\text{CaIn}^-) = 2{,}5 \\times 10^5$, a transição ocorre em $\\text{pMg} = 5{,}4 \\pm 1{,}0$ — dentro do salto acentuado da curva — em vez de ocorrer prematuramente em $\\text{pCa} = 3{,}8 \\pm 1{,}0$ (Skoog, Exemplo 17.5, p. 485; Seção 17D.7, p. 486–487).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 17, p. 470 (Tab. 17.3), 478 (Fig. 17.6), 485 (Exemplo 17.5) e 486–487 (Seção 17D.7)",
+      "dados": "K_CaY = 5,0e10, K_MgY = 4,9e8 (Tab. 17.3, p. 470); K_f(MgIn-) = 1,0e7, K_f(CaIn-) = 2,5e5, pMg = 5,4 ± 1,0 e pCa = 3,8 ± 1,0 (Exemplo 17.5, p. 485)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "arrastar",
+    "modulo": "volumetria-complexacao",
+    "enunciado": "Embora a titulação direta com EDTA seja a mais simples, obstáculos cinéticos, ausência de indicador adequado ou presença de interferentes exigem estratégias específicas na bancada. Associe cada modalidade de titulação ao problema analítico prático que ela resolve.",
+    "itens": [
+      {
+        "id": "direta",
+        "texto": "Titulação direta em pH tamponado (ex.: com Negro de Eriocromo T ou traço de \\ce{MgY^2-})"
+      },
+      {
+        "id": "retorno",
+        "texto": "Titulação por retorno (excesso medido de EDTA seguido de retrotitulação com padrão de \\ce{Mg^2+} ou \\ce{Zn^2+})"
+      },
+      {
+        "id": "deslocamento",
+        "texto": "Titulação por deslocamento (adição de excesso de \\ce{MgY^2-} ou \\ce{[Ni(CN)4]^2-})"
+      },
+      {
+        "id": "mascaramento",
+        "texto": "Mascaramento químico prévio (adição de ligante auxiliar seletivo como \\ce{CN^-} ou \\ce{F^-})"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "prob-direta",
+        "texto": "Determinação rotineira de cátions de reação rápida (como \\ce{Mg^2+} ou dureza total em pH 10) sem interferentes bloqueadores"
+      },
+      {
+        "id": "prob-retorno",
+        "texto": "Analitos que reagem lentamente a frio com EDTA (como \\ce{Cr^3+}), bloqueiam indicadores (como \\ce{Al^3+}) ou precipitariam no pH do tampão"
+      },
+      {
+        "id": "prob-deslocamento",
+        "texto": "Cátions sem indicador direto adequado (ou que não reagem estequiometricamente com corantes, como \\ce{Tl^3+} ou \\ce{Ag^+}), liberando outro cátion titulável em razão definida"
+      },
+      {
+        "id": "prob-mascaramento",
+        "texto": "Dosagem de \\ce{Ca^2+} e \\ce{Mg^2+} em amostra contaminada por interferentes (como \\ce{Zn^2+}/\\ce{Ni^2+} ou \\ce{Al^3+}) sem separação física prévia"
+      }
+    ],
+    "resposta": {
+      "direta": "prob-direta",
+      "retorno": "prob-retorno",
+      "deslocamento": "prob-deslocamento",
+      "mascaramento": "prob-mascaramento"
+    },
+    "dicas": [
+      "Separe os problemas pela causa: lentidão cinética/precipitação do analito pede excesso de EDTA desde o início; falta de indicador pode ser contornada trocando o cátion titulado.",
+      "Na titulação por retorno, o EDTA em excesso garante que o cátion lento ou hidrolisável seja complexado antes de medir o restante com \\ce{Mg^2+} ou \\ce{Zn^2+}.",
+      "Quando o problema envolve um cátion interferente coexistindo com \\ce{Ca^2+}/\\ce{Mg^2+}, imobilizá-lo com um ligante auxiliar altamente seletivo caracteriza o mascaramento."
+    ],
+    "resolucao": "Cada estratégia ataca um gargalo distinto da complexometria com EDTA (Skoog, Cap. 17, Seções 17D.7–17D.9, p. 486–490): (1) A titulação direta aplica-se a cátions rápidos com indicador compatível no pH tamponado, como \\ce{Mg^2+} ou dureza total em pH 10 (p. 486, 489–490). (2) A titulação por retorno resolve reações lentas a frio (como \\ce{Cr^3+} e \\ce{Co^3+}), analitos que precipitariam no pH de trabalho ou que bloqueiam indicadores (caso clássico de \\ce{Al^3+}), garantindo complexação completa com excesso conhecido de EDTA (p. 487). (3) A titulação por deslocamento contorna a falta de indicador apropriado fazendo o analito deslocar quantitativamente \\ce{Mg^2+} ou \\ce{Zn^2+} de \\ce{MgY^2-}/\\ce{ZnY^2-} (p. 487 e p. 491–492; o deslocamento de \\ce{Ni^2+} de \\ce{[Ni(CN)4]^2-} por \\ce{Ag^+} segue o mesmo princípio estequiométrico, com referência específica pendente no acervo local). (4) O mascaramento bloqueia interferentes in situ via complexação auxiliar preferencial, como \\ce{CN^-} para \\ce{Zn^2+}/\\ce{Ni^2+}/\\ce{Cu^2+} na dosagem de \\ce{Ca^2+}+\\ce{Mg^2+} (p. 488) ou \\ce{F^-} para \\ce{Al^3+}.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 17, Seções 17D.7–17D.9, p. 486–490 e Problemas 17.16c/17.19 (p. 491–492)",
+      "dados": "Modalidades direta, retorno (Cr3+/Co3+/precipitação), deslocamento (MgY2-/ZnY2-) e mascaramento com CN- conferidas no Skoog p. 486–492; casos específicos Al3+ bloqueando indicador, mascaramento com F- em EDTA e Ag+/[Ni(CN)4]2- [PENDENTE_FONTE]"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-complexacao",
+    "enunciado": "Uma alíquota de $50{,}0\\ \\text{mL}$ de \\ce{Zn^2+} $0{,}00500\\ \\text{mol L}^{-1}$ é titulada com EDTA $0{,}0100\\ \\text{mol L}^{-1}$ em tampão amoniacal $\\text{NH}_3/\\text{NH}_4\\text{Cl}$ a pH constante $9{,}00$ ($\\alpha_4 = 5{,}21 \\times 10^{-2}$; $K_{\\text{ZnY}} = 3{,}2 \\times 10^{16}$). O procedimento é repetido elevando-se a concentração de \\ce{NH3} livre de $0{,}010\\ \\text{mol L}^{-1}$ ($\\alpha_M = 4{,}81 \\times 10^{-2}$) para $0{,}50\\ \\text{mol L}^{-1}$ ($\\alpha_M = 2{,}02 \\times 10^{-8}$), mantendo o pH em $9{,}00$. O que ocorre com a curva $\\text{pZn} \\times V_{\\text{EDTA}}$?",
+    "alternativas": [
+      {
+        "texto": "Antes do ponto de equivalência, o $\\text{pZn}$ sobe fortemente (de $4{,}46$ para $10{,}84$ em $V = 20{,}0\\ \\text{mL}$), enquanto após o ponto de equivalência o $\\text{pZn}$ permanece inalterado ($14{,}52$ em $V = 30{,}0\\ \\text{mL}$), achatando o salto de titulação.",
+        "correta": true,
+        "porque": "Antes do ponto de equivalência, $[\\ce{Zn^2+}] = \\alpha_M c_M$; ao reduzir $\\alpha_M$ por um fator de $\\sim 2{,}4 \\times 10^6$, a concentração de \\ce{Zn^2+} livre despenca e $\\text{pZn}$ aumenta cerca de $6{,}4$ unidades. Já após a equivalência, $[\\ce{Zn^2+}] = \\alpha_M [\\ce{ZnY^2-}]/(c_T \\alpha_4 \\alpha_M K_{\\text{ZnY}}) = [\\ce{ZnY^2-}]/(c_T \\alpha_4 K_{\\text{ZnY}})$: $\\alpha_M$ cancela-se e a curva pós-equivalência não muda, encolhendo o salto total."
+      },
+      {
+        "texto": "Tanto a região antes quanto a região após o ponto de equivalência sobem exatamente na mesma proporção em $\\text{pZn}$, preservando a mesma altura de salto deslocada para cima.",
+        "correta": false,
+        "porque": "Errado após a equivalência: em excesso de EDTA, o equilíbrio de dissociação de \\ce{ZnY^2-} depende apenas de $c_T$ e $\\alpha_4 K_{\\text{ZnY}}$ para fornecer $[\\ce{Zn^2+}]$, porque $c_M = [\\ce{ZnY^2-}]/(c_T K''_{\\text{ZnY}}) \\propto 1/\\alpha_M$ e depois $[\\ce{Zn^2+}] = \\alpha_M c_M$, cancelando $\\alpha_M$. Logo, apenas o ramo pré-equivalência sobe."
+      },
+      {
+        "texto": "O volume de equivalência reduz-se pela metade porque metade do \\ce{Zn^2+} já foi consumida formando \\ce{[Zn(NH3)4]^2+} e não reage mais com o EDTA.",
+        "correta": false,
+        "porque": "A estequiometria da titulação não muda: como $K''_{\\text{ZnY}}$ em $0{,}50\\ \\text{mol L}^{-1}$ de \\ce{NH3} ainda vale $3{,}4 \\times 10^7$, o EDTA desloca a amônia e converte todo o zinco em \\ce{ZnY^2-} no mesmo volume de equivalência ($25{,}0\\ \\text{mL}$)."
+      },
+      {
+        "texto": "Como $K''_{\\text{ZnY}} = \\alpha_4 \\alpha_M K_{\\text{ZnY}}$ cai, a titulação passa a exigir pH maior que 12 e o ramo pré-equivalência fica com $\\text{pZn}$ menor (mais \\ce{Zn^2+} livre).",
+        "correta": false,
+        "porque": "Inverte o sinal do efeito de \\ce{NH3} sobre $[\\ce{Zn^2+}]$: quanto mais \\ce{NH3} livre, maior a fração de zinco sequestrada como aminocomplexos, logo MENOR é $[\\ce{Zn^2+}]$ livre e MAIOR é $\\text{pZn} = -\\log[\\ce{Zn^2+}]$ antes do ponto de equivalência."
+      }
+    ],
+    "dicas": [
+      "Escreva $[\\ce{Zn^2+}] = \\alpha_M c_M$ antes do ponto de equivalência: se $\\alpha_M$ cai de $4{,}81 \\times 10^{-2}$ para $2{,}02 \\times 10^{-8}$, o que acontece com $\\text{pZn} = -\\log[\\ce{Zn^2+}]$?",
+      "Após o ponto de equivalência, use $K''_{\\text{ZnY}} = \\alpha_4 \\alpha_M K_{\\text{ZnY}} = [\\ce{ZnY^2-}]/(c_M c_T)$ junto com $[\\ce{Zn^2+}] = \\alpha_M c_M$ e observe se $\\alpha_M$ sobrevive na expressão final de $[\\ce{Zn^2+}]$!",
+      "Compare o salto entre $20{,}0\\ \\text{mL}$ e $30{,}0\\ \\text{mL}$ nos dois casos: se o piso sobe e o teto fica parado, a altura do degrau aumenta ou diminui?"
+    ],
+    "resolucao": "Antes do ponto de equivalência (por exemplo, em $V = 20{,}0\\ \\text{mL}$, onde $c_M = 7{,}14 \\times 10^{-4}\\ \\text{mol L}^{-1}$), tem-se $[\\ce{Zn^2+}] = \\alpha_M c_M$. Passando $[\\ce{NH3}]$ de $0{,}010$ para $0{,}50\\ \\text{mol L}^{-1}$, $\\alpha_M$ cai de $4{,}81 \\times 10^{-2}$ para $2{,}02 \\times 10^{-8}$, elevando $\\text{pZn}(20\\ \\text{mL})$ de $4{,}46$ para $10{,}84$. Após o ponto de equivalência (em $V = 30{,}0\\ \\text{mL}$, com $[\\ce{ZnY^2-}] = 3{,}125 \\times 10^{-3}\\ \\text{mol L}^{-1}$ e $c_T = 6{,}25 \\times 10^{-4}\\ \\text{mol L}^{-1}$), obtém-se $[\\ce{Zn^2+}] = \\alpha_M c_M = [\\ce{ZnY^2-}]/(c_T \\alpha_4 K_{\\text{ZnY}}) = 3{,}0 \\times 10^{-15}\\ \\text{mol L}^{-1}$ ($\\text{pZn} = 14{,}52$) nos dois casos, pois $\\alpha_M$ se cancela. Assim, o ramo anterior à equivalência aproxima-se do posterior e o salto entre $20{,}0$ e $30{,}0\\ \\text{mL}$ despenca de $10{,}06$ para $3{,}68$ unidades de $\\text{pZn}$ (Skoog, Seção 17D.5, Fig. 17.10 e Recuadro 17.5, p. 480–483).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 17, Seção 17D.5, Fig. 17.10 (p. 481) e Recuadro 17.5 (p. 481–483)",
+      "dados": "log K₁..K₄ do Zn2+/NH3 (2,21; 2,29; 2,36; 2,03) e α₄(pH 9) = 5,21e-2 do Recuadro 17.5 (p. 482) e Fig. 17.4 (p. 472); pontos calculados para [NH3] = 0,010 e 0,50 mol/L com as Eqs. 17.28–17.31"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "slider",
+    "modulo": "volumetria-complexacao",
+    "enunciado": "Para avaliar a dureza total de uma amostra de água mineral, uma alíquota exata de $100{,}0\\ \\text{mL}$ foi tamponada em pH $10{,}0$ com $\\text{NH}_3/\\text{NH}_4\\text{Cl}$ e titulada com solução padronizada de EDTA $0{,}01240\\ \\text{mol L}^{-1}$ até a viragem do Negro de Eriocromo T do vermelho-vinho ao azul, consumindo $18{,}65\\ \\text{mL}$. Considerando a massa molar $\\text{MM}(\\text{CaCO}_3) = 100{,}09\\ \\text{g mol}^{-1}$, ajuste a dureza total da água em $\\text{mg L}^{-1}$ de $\\text{CaCO}_3$.",
+    "min": 0,
+    "max": 500,
+    "passo": 0.5,
+    "unidade": "mg/L CaCO₃",
+    "resposta": 231.5,
+    "tolerancia": 2,
+    "dicas": [
+      "O EDTA reage 1:1 com todos os cátions multivalentes (sobretudo \\ce{Ca^2+} e \\ce{Mg^2+}); portanto, os milimols de EDTA gastos equivalem diretamente aos milimols equivalentes de \\ce{CaCO3}.",
+      "Calcule os milimols de EDTA consumidos: $n_{\\text{EDTA}} = 18{,}65\\ \\text{mL} \\times 0{,}01240\\ \\text{mmol mL}^{-1}$.",
+      "Multiplique os milimols pela massa molar de \\ce{CaCO3} ($100{,}09\\ \\text{mg mmol}^{-1}$) para achar a massa em miligramas na alíquota de $0{,}1000\\ \\text{L}$ e divida por $0{,}1000\\ \\text{L}$."
+    ],
+    "resolucao": "Como a estequiometria entre EDTA e cátions polivalentes é sempre 1:1, a quantidade de matéria consumida de EDTA vale $n_{\\text{EDTA}} = 18{,}65\\ \\text{mL} \\times 0{,}01240\\ \\text{mmol mL}^{-1} = 0{,}23126\\ \\text{mmol}$, equivalente a $0{,}23126\\ \\text{mmol}$ de \\ce{CaCO3}. Multiplicando pela massa molar ($100{,}09\\ \\text{mg mmol}^{-1}$), obtém-se $m(\\text{CaCO}_3) = 0{,}23126 \\times 100{,}09 = 23{,}15\\ \\text{mg}$ contidos em $100{,}0\\ \\text{mL} = 0{,}1000\\ \\text{L}$ de água. Logo, a dureza total é $23{,}15\\ \\text{mg} / 0{,}1000\\ \\text{L} = 231{,}5\\ \\text{mg L}^{-1}$ de \\ce{CaCO3}.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 17, Seção 17D.9, p. 489–490",
+      "dados": "Massas atômicas IUPAC (Ca = 40,078; C = 12,0107; O = 15,9994; MM(CaCO3) = 100,09 g/mol): CRC Handbook 84ª ed., p. 1-12 a 1-14 (via src/data/estrutura-atomica.json); volume de amostra, molaridade e volume de EDTA autorais inéditos"
+    },
+    "revisao": "ia"
+  }
+]

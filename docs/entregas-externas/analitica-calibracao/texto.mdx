@@ -1,0 +1,154 @@
+---
+numero: 2
+slug: calibracao-e-validacao
+titulo: "Amostragem, padronização, calibração e validação"
+area: estrutura
+resumo: "Da representatividade da amostra à faixa dinâmica linear: mínimos quadrados, incerteza na concentração, adição de padrão, padrão interno, LOD, LOQ e validação."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Entrega externa para o módulo 2 de Química Analítica (calibracao-e-validacao), no formato "visual primeiro".
+  Cada <Cena> traz figura interativa com legenda curta (<= 50 palavras) e janelas <EntendaMelhor> com páginas impressas conferidas.
+  Escrito 100% em palavras próprias (pt-BR), sem copiar frases, tabelas ou enunciados do acervo.
+
+  Nota de integração para o Claude Code:
+  - Frontmatter: `area: estrutura` usa a família azul (`--destaque`, conforme src/styles/global.css e src/lib/areas.ts). Se na Fase 6 a coleção `analitica` mantiver `schemaModulo`, este frontmatter já é compatível (basta verificar se `slug` fica só no nome do arquivo ou também no frontmatter).
+  - Componentes: a âncora `ComparadorDeCalibracao`, `BalancaAmostragemMedicao` (sem cedilha no identificador) e `ReguaFaixaDinamica` constam no contrato; `CinturaDeCalibracao`, `ExtrapolacaoAdicaoPadrao` e `NormalizacaoPadraoInterno` completam as 6 cenas com figuras distintas (regra 4 de docs/UX_VISUAL.md).
+  - Base bibliográfica conferida no acervo local (referencias-texto/):
+    1. Skoog-Fund8: D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson — edição em espanhol no acervo local: `referencias-texto/livros/Fundamentos de Quimica Analitica 8a Ed - Skoog.txt`): Cap. 8, p. 182–222; Cap. 13, p. 344–345; Cap. 26, p. 803–805.
+       *Nota de paginação:* nesta edição do acervo, padrão primário × secundário está na p. 344–345 (não 196–197), $s_c$ (Eq. 8.18) na p. 201, branco na p. 210–211, padrão interno na p. 214–216, adição de padrão na p. 214 e 216–218, e LOD/LOL na p. 218–219.
+    2. Skoog-Inst5: D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002 — edição em português no acervo local: `referencias-texto/outros/Analise Instrumental.txt`): Cap. 1, Seções 1D–1E, p. 26–31 (Fig. 1-7 na p. 28; Fig. 1-8 na p. 29).
+  - Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
+*/}
+
+import ComparadorDeCalibracao from '../../components/analitica-calibracao/ComparadorDeCalibracao.svelte';
+import BalancaAmostragemMedicao from '../../components/analitica-calibracao/BalancaAmostragemMedicao.svelte';
+import CinturaDeCalibracao from '../../components/analitica-calibracao/CinturaDeCalibracao.svelte';
+import ExtrapolacaoAdicaoPadrao from '../../components/analitica-calibracao/ExtrapolacaoAdicaoPadrao.svelte';
+import NormalizacaoPadraoInterno from '../../components/analitica-calibracao/NormalizacaoPadraoInterno.svelte';
+import ReguaFaixaDinamica from '../../components/analitica-calibracao/ReguaFaixaDinamica.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ancora" titulo="Qual estratégia de calibração resolve o problema real?" ancora>
+  <ComparadorDeCalibracao
+    client:visible
+    descricao="Painel interativo com três abas de calibração: Curva Externa, Adição de Padrão e Padrão Interno. Controles alternam a presença de efeito de matriz (supressão ou exaltação da sensibilidade na amostra) e de oscilação multiplicativa na injeção ou atomização, exibindo em tempo real o viés relativo na concentração estimada, a reta ajustada e o gráfico de resíduos logo abaixo. Navegação por teclado com Tab e setas entre as abas."
+  />
+  <Legenda>
+    Ative um <Termo id="efeito-de-matriz">efeito de matriz</Termo> ou uma oscilação de injeção e alterne as abas: veja quando a curva externa falha e como a <Termo id="adicao-de-padrao">adição de padrão</Termo> ou o <Termo id="padrao-interno">padrão interno</Termo> recuperam o valor real.
+  </Legenda>
+  <EntendaMelhor titulo="Calibrar, padronizar e validar o método inteiro">
+    Com exceção de métodos absolutos como a gravimetria e parte da coulometria, toda determinação quantitativa precisa relacionar o sinal instrumental à concentração por meio de padrões químicos *(Skoog-Fund8, Cap. 8, Seção 8C, p. 196; Skoog-Inst5, Cap. 1, Seção 1E, p. 29)*. A escolha da estratégia depende da complexidade química da amostra e da estabilidade do instrumento:
+
+    - **Curva externa:** pressupõe que os padrões em solvente limpo geram a mesma resposta por unidade de concentração que o analito na amostra *(Skoog-Fund8, Seção 8C.2, p. 198 e 210–211)*. Quando há concomitantes interferentes, essa equivalência se rompe.
+    - **Adição de padrão:** mantém a matriz praticamente idêntica em todas as leituras ao fortificar alíquotas da própria amostra, corrigindo desvios multiplicativos de sensibilidade causados pela matriz *(Skoog-Fund8, Seção 8C.3, p. 214 e 216–218; Skoog-Inst5, Seção 1E-2, p. 30)*.
+    - **Padrão interno:** normaliza o sinal do analito pelo de uma espécie de referência em concentração fixa, cancelando flutuações proporcionais de volume injetado, fluxo de nebulização ou temperatura *(Skoog-Fund8, p. 214–216; Skoog-Inst5, Seção 1E-3, p. 31)*.
+
+    **Validação e controle estatístico.** Antes de liberar resultados, o laboratório valida amostras (autenticidade e integridade), métodos — por materiais de referência certificados, comparação com método analítico independente, amostras fortificadas ou matrizes sintéticas — e dados *(Skoog-Fund8, Seção 8D.3, p. 221–222)*. O monitoramento contínuo usa gráficos de controle com limites superior e inferior em $\mu \pm 3\sigma/\sqrt{N}$ (faixa de 99,7% sob controle estatístico), permitindo flagrar desvios sistemáticos assim que surgem *(Skoog-Fund8, p. 220–221, Fig. 8.15–8.16)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="amostragem-medicao" titulo="Amostragem × medição: onde mora a maior variância?">
+  <BalancaAmostragemMedicao
+    client:visible
+    descricao="Comparação em barras da variância total s_o² dividida entre a variância de amostragem s_s² e a variância da etapa de medição s_m². Dois controles deslizantes ajustam s_s e s_m independentemente, destacando o patamar em que s_m fica abaixo de s_s/3 (regra de Youden) e mostrando quando aprimorar o instrumento deixa de reduzir a incerteza global."
+  />
+  <Legenda>
+    Reduza o desvio da medição abaixo de um terço do desvio da amostragem e observe a variância total: o gargalo passa a ser a heterogeneidade da amostra bruta.
+  </Legenda>
+  <EntendaMelhor titulo="A equação de variâncias e o número mínimo de partículas">
+    Quando os erros aleatórios de amostragem e de medição são independentes, suas variâncias se somam diretamente na variância global do resultado: $s_o^2 = s_s^2 + s_m^2$ *(Skoog-Fund8, Seção 8B.2, Eq. 8.1, p. 184)*. Como os termos entram ao quadrado, se a incerteza analítica do laboratório já atende a $s_m < s_s / 3$, a contribuição de $s_m^2$ cai para menos de um décimo de $s_o^2$; nesse regime, investir em um instrumento mais preciso quase não melhora o desvio-padrão final *(critério de Youden, Skoog-Fund8, p. 184–185)*. A saída mais eficiente passa a ser coletar e homogeneizar mais porções representativas (a variância da média cai com $1/N$).
+
+    **Da população à amostra de laboratório.** Uma amostra bruta representativa exige seleção probabilística (por exemplo, via números aleatórios) para evitar viés na média e na variância *(Skoog-Fund8, Seção 8B.1, p. 182–184, Fig. 8.4–8.5)*. Em sólidos particulados heterogêneos, o número mínimo de partículas $N$ cresce com o quadrado da diferença composicional entre fases e com o inverso do quadrado da incerteza relativa tolerada $\sigma_r$ *(Eq. 8.2–8.5, p. 186–187)*. Na prática, relaciona-se à massa mínima pela constante de amostragem de Ingamells, $K_s = m (\sigma_r \times 100\%)^2$, equivalente à massa necessária para manter a incerteza relativa de amostragem em 1% *(Eq. 8.7, p. 187)*. Já em líquidos e gases bem misturados, a heterogeneidade é molecular e pequenas alíquotas bastam, salvo estratificações em grandes volumes como lagos *(p. 188)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="minimos-quadrados-incerteza" titulo="Mínimos quadrados, resíduos e a cintura de incerteza">
+  <CinturaDeCalibracao
+    client:visible
+    descricao="Gráfico da reta de calibração ajustada aos cinco padrões cromatográficos de isooctano com bandas hiperbólicas de confiança e um painel inferior alinhado exibindo os resíduos verticais de cada padrão. Clicar em qualquer ponto ou mover o marcador de sinal medido da amostra desconhecida atualiza M (número de replicatas) e mostra s_c mínimo no centroide da curva."
+  />
+  <Legenda>
+    O <Termo id="minimos-quadrados">método dos mínimos quadrados</Termo> ajusta a reta e estreita a incerteza perto do centroide. Inspecione os resíduos e garanta um <Termo id="padrao-primario">padrão primário</Termo> confiável e o <Termo id="branco-analitico">branco analítico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Regressão linear, resíduos, padrão primário e branco">
+    **Padrões e branco antes da reta.** A exatidão de qualquer curva depende da rastreabilidade dos padrões. Um **padrão primário** reúne pureza elevada confirmada, estabilidade atmosférica, ausência de água de hidratação variável, boa solubilidade e massa molar alta para reduzir o erro relativo de pesagem *(Skoog-Fund8, Cap. 13, Seção 13A.2, p. 344)*. Quando o reagente não atende a esses critérios, usa-se um padrão secundário previamente padronizado *(Seção 13B, p. 344–345)*. Já o **branco analítico** — idealmente com todos os componentes exceto o analito, ou na prática um branco de solvente ou de reagentes — mede contribuições estranhas dos insumos e do equipamento *(Skoog-Fund8, Cap. 8, Seção 8C.2, p. 210–211; Skoog-Inst5, Seção 1E-1, p. 29)*.
+
+    **Ajuste e diagnóstico pelos resíduos.** Assumindo modelo linear $y = mx + b$ e erro desprezível nas concentrações $x_i$, os mínimos quadrados minimizam $SS_{\text{resid}} = \sum [y_i - (b + mx_i)]^2$, fornecendo $m = S_{xy}/S_{xx}$, $b = \bar{y} - m\bar{x}$ e o desvio-padrão da regressão $s_r = \sqrt{SS_{\text{resid}}/(N - 2)}$ *(Skoog-Fund8, Eq. 8.10–8.15, p. 200–201)*. Mesmo quando o coeficiente de determinação $R^2 = 1 - SS_{\text{resid}}/SS_{\text{tot}}$ parece próximo de 1 (como $R^2 = 0{,}9877$ nos 5 padrões de isooctano por cromatografia gasosa, Tab. 8.1–8.2), apenas o gráfico de resíduos $y_i - \hat{y}_i$ revela desvios sistemáticos de curvatura *(Skoog-Fund8, p. 202–205 e 210)*.
+
+    **Por que $s_c$ forma uma cintura hiperbólica.** A incerteza da concentração interpolada a partir da média $y_c$ de $M$ replicatas da amostra é $s_c = \frac{s_r}{m}\sqrt{\frac{1}{M} + \frac{1}{N} + \frac{(y_c - \bar{y})^2}{m^2 S_{xx}}}$ *(Skoog-Fund8, Eq. 8.18, p. 201)*. O último termo anula-se no centroide $(\bar{x}, \bar{y})$ e cresce quadraticamente nos extremos da curva *(Fig. 8.11, p. 211–212)*. No Exemplo 8.5 do isooctano, elevar $M$ de 1 para 4 replicatas reduz $s_c$ de $0{,}076\text{ \% mol}$ para $0{,}046\text{ \% mol}$ *(p. 203)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="efeito-de-matriz" titulo="Quando a amostra altera a inclinação: adição de padrão">
+  <ExtrapolacaoAdicaoPadrao
+    client:visible
+    descricao="Comparação entre a reta de padrões em solvente puro e a reta obtida por adição de padrão na própria matriz da amostra, em balões de volume final fixo. Um seletor alterna a intensidade da supressão ou exaltação de matriz, mostrando a extrapolação da reta da amostra até o eixo horizontal em -c_x e destacando a banda de incerteza alargada na região extrapolada."
+  />
+  <Legenda>
+    Sob <Termo id="efeito-de-matriz">efeito de matriz</Termo>, a inclinação na amostra muda e a curva externa enviesa. Na <Termo id="adicao-de-padrao">adição de padrão</Termo>, a extrapolação até sinal zero revela a concentração desconhecida.
+  </Legenda>
+  <EntendaMelhor titulo="Adição de padrão em volume constante e o custo da extrapolação">
+    Concomitantes da matriz podem suprimir ou exaltar a resposta instrumental do analito, fazendo com que $m_{\text{matriz}} \neq m_{\text{solvente}}$ mesmo após descontar o branco *(Skoog-Fund8, p. 211; Skoog-Inst5, p. 29)*. Quando não é viável separar o interferente ou reproduzir a matriz em um ajuste sintético *(Skoog-Fund8, Seção 8C.3, p. 213–214)*, recorre-se às adições de padrão.
+
+    **Volume final fixo × adições sucessivas.** Na forma mais limpa de múltiplas adições, pipetam-se alíquotas idênticas $V_x$ da amostra (concentração $c_x$) em balões de mesmo volume final $V_t$, juntam-se volumes crescentes $V_s$ de padrão de concentração $c_s$ e completa-se até $V_t$ *(Skoog-Fund8, Cap. 26, Eq. 26.1–26.2, p. 803–804; Skoog-Inst5, Seção 1E-2, p. 30)*. Como o fator de diluição da matriz é idêntico em todos os balões, a resposta segue $S = m V_s + b$, em que $m = k c_s / V_t$ e $b = k V_x c_x / V_t$; logo, $c_x = \frac{b c_s}{m V_x}$, equivalente a ler o intercepto horizontal negativo $-(V_s)_0$ para $S = 0$ *(Skoog-Inst5, Eq. 1-11 e 1-13, Fig. 1-8, p. 29–30)*. Se a quantidade de amostra for escassa, também existem protocolos de adições sucessivas de pequenos volumes sobre um único frasco ou de adição em ponto único *(Skoog-Fund8, p. 216–218, Exemplo 8.8; Skoog-Inst5, p. 30)*.
+
+    **Cuidados críticos.** O método exige resposta estritamente linear dentro da matriz (o que múltiplas adições ajudam a verificar), subtração rigorosa do branco e atenção à incerteza: extrapolar para fora da faixa medida amplia a banda de confiança, combinando as incertezas relativas de $b$ e $m$ *(Skoog-Fund8, p. 216–218 e Eq. 26.3 p. 804; Skoog-Inst5, Eq. 1-12, p. 30)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="padrao-interno" titulo="Oscilação do instrumento? Divida pelo padrão interno">
+  <NormalizacaoPadraoInterno
+    client:visible
+    descricao="Dois gráficos lado a lado para a mesma sequência de padrões e amostra: à esquerda, o sinal bruto do analito disperso por variações aleatórias de injeção ou nebulização; à direita, a razão sinal do analito sobre sinal do padrão interno alinhada em reta limpa. Um botão altera a amplitude das flutuações instrumentais."
+  />
+  <Legenda>
+    Quando o volume injetado ou o ganho da chama oscila na mesma proporção para duas espécies, a razão dos sinais com o <Termo id="padrao-interno">padrão interno</Termo> cancela o ruído multiplicativo.
+  </Legenda>
+  <EntendaMelhor titulo="Critérios de escolha e compensação de flutuações multiplicativas">
+    Em técnicas como cromatografia gasosa com injeção manual ou espectrometria de emissão em chama, pequenas variações no volume introduzido, na vazão do gás ou na temperatura da fonte alteram o sinal bruto de corrida para corrida *(Skoog-Fund8, Seção 8C.3, p. 214–216; Skoog-Inst5, Seção 1E-3, p. 31)*. Ao adicionar uma quantidade idêntica e conhecida de uma substância de referência — o **padrão interno** — a todas as amostras, padrões de calibração e brancos, plota-se a razão $S_A / S_{\text{PI}}$ contra a concentração do analito $c_A$ *(Skoog-Fund8, Fig. 8.12, p. 215)*.
+
+    Se um fator multiplicativo aleatório $\alpha$ perturba igualmente o analito e o padrão interno ($\alpha S_A$ e $\alpha S_{\text{PI}}$), o quociente $(\alpha S_A)/(\alpha S_{\text{PI}}) = S_A / S_{\text{PI}}$ permanece invariante. No Exemplo 8.7 de Skoog-Fund8, adicionar 1000 ppm de Li como padrão interno para dosar sódio por emissão em chama elimina a dispersão devida a oscilações da chama e do nebulizador *(p. 215–216, Fig. 8.13)*.
+
+    **Exigências para funcionar.** O padrão interno precisa estar ausente na amostra original, apresentar comportamento físico-químico próximo ao do analito diante das perturbações do método, gerar sinal claramente resolvido pelo detector e não sofrer interferência da concentração variável do analito *(Skoog-Fund8, p. 214–215; Skoog-Inst5, p. 31)*. Em certos casos, um componente majoritário de concentração praticamente constante na matriz desempenha papel análogo *(Skoog-Inst5, p. 31)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="faixa-dinamica" titulo="Até onde o método enxerga: sensibilidade, LOD, LOQ e LOL">
+  <ReguaFaixaDinamica
+    client:visible
+    descricao="Escala contínua de concentração desde o sinal médio e ruído do branco até a saturação do detector. Controles ajustam o desvio-padrão do branco s_br, o desvio-padrão do sinal s_S e a inclinação m, atualizando na curva a posição do LOD (3 s_br/m), do LOQ (10 s_br/m), da faixa dinâmica útil e do LOL (desvio de 5% da linearidade), além do valor da sensibilidade analítica de Mandel."
+  />
+  <Legenda>
+    A <Termo id="sensibilidade-analitica">sensibilidade analítica</Termo> combina inclinação e ruído ($\gamma = m/s_S$). Entre o ruído do branco e a saturação, o <Termo id="limite-de-deteccao-e-quantificacao">LOD, o LOQ e o LOL</Termo> delimitam a faixa útil de trabalho.
+  </Legenda>
+  <EntendaMelhor titulo="Sensibilidade de calibração × analítica, LOD, LOQ e faixa dinâmica">
+    **Duas sensibilidades.** A **sensibilidade de calibração** é simplesmente a inclinação $m$ da curva linear $S = mc + S_{\text{br}}$ adotada pela IUPAC *(Skoog-Inst5, Cap. 1, Seção 1D-2, Eq. 1-2, p. 26; Skoog-Fund8, Seção 8D.1, p. 218)*. Contudo, $m$ sozinha não diz se duas concentrações vizinhas são distinguíveis, pois amplificar o ganho eletrônico multiplica $m$ sem reduzir o ruído. Mandel e Stiehler propuseram a **sensibilidade analítica** $\gamma = m / s_S$ *(Skoog-Inst5, Eq. 1-3, p. 26)*, razão entre a inclinação e o desvio-padrão do sinal naquela concentração: ela independe das unidades de sinal e de fatores de ganho proporcionais, embora frequentemente varie com a concentração *(p. 26–27)*.
+
+    **Limites de detecção e quantificação.** O sinal mínimo distinguível estatisticamente do branco é $S_m = \bar{S}_{\text{br}} + k s_{\text{br}}$, obtido por 20 a 30 replicatas do branco *(Skoog-Inst5, Eq. 1-4, p. 27)*. Convertido em concentração pela inclinação, resulta no **limite de detecção (LOD)**: $c_m = (S_m - \bar{S}_{\text{br}})/m = k s_{\text{br}}/m$ *(Skoog-Inst5, p. 27; Skoog-Fund8, Eq. 8.22, p. 218)*. Adotando $k = 3$ (recomendação de Kaiser, Long e Winefordner e IUPAC), o nível de confiança típico de detecção supera 95% mesmo sem normalidade estrita *(Skoog-Inst5, p. 27)* — e Skoog-Fund8 aponta 98,3% sob distribuição normal *(p. 218)*. Nesse patamar, o desvio-padrão relativo é da ordem de 100%, servindo apenas para afirmar presença qualitativa *(Skoog-Inst5, p. 28)*.
+
+    **Faixa dinâmica útil.** Medidas quantitativas começam no **limite de quantificação (LOQ)**, convencionado em $10 s_{\text{br}}/m$ (DPR próximo de 30%, caindo rapidamente acima dele), e estendem-se até o **limite de linearidade (LOL)**, ponto em que a curva se afasta em uma fração definida da reta — tipicamente 5% *(Skoog-Inst5, Tab. 1-3 p. 26 e Fig. 1-7 p. 28; Skoog-Fund8, Seção 8D.2, p. 219)*. Um método analítico versátil costuma cobrir ao menos duas ordens de grandeza nessa faixa dinâmica *(Skoog-Inst5, p. 28)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- No Laboratório Virtual (Bancada 4, planejada em `docs/PLANO_ANALITICA.md`), a determinação espectrofotométrica de $\text{Fe}^{2+}$ com 1,10-fenantrolina coloca frente a frente a curva externa e a adição de padrão em matriz real.
+- Regressão não linear, mínimos quadrados ponderados e calibração multivariada (PLS/PCR em quimiometria): Skoog-Fund8, Cap. 8, Seção 8C.2 (p. 200 e 210) e Recuadro 8.3 (p. 212–213).
+
+## Pratique
+
+Questões inéditas baseadas nos critérios de calibração, resíduos e figuras de mérito. Tente resolver usando os controles das cenas antes de abrir as dicas.
+
+<Questao id="analitica-calibracao-01" numero={1} />
+<Questao id="analitica-calibracao-02" numero={2} />
+<Questao id="analitica-calibracao-03" numero={3} />
+<Questao id="analitica-calibracao-04" numero={4} />
+<Questao id="analitica-calibracao-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (edição em espanhol no acervo local, Thomson): Cap. 8, Seções 8B–8D, p. 182–222 (Eq. 8.1–8.22, Tab. 8.1–8.2, Fig. 8.4–8.16); Cap. 13, Seções 13A.2–13B, p. 344–345; Cap. 26, Seção 26A, p. 803–805 (Eq. 26.1–26.3).
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed., Bookman, 2002: Cap. 1, Seções 1D–1E, p. 26–31 (Tab. 1-3, Eq. 1-2 a 1-13, Fig. 1-7 e 1-8).

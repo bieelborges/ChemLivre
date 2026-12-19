@@ -1,0 +1,208 @@
+[
+  {
+    "tipo": "arrastar",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Para minimizar o erro sistemático de titulação, a faixa de viragem do indicador deve cair dentro do salto vertical de pH em torno do ponto de equivalência (PE). Associe cada sistema titulado a 25 °C ao indicador mais adequado: verde de bromocresol (3,8–5,4), azul de bromotimol (6,2–7,6) ou fenolftaleína (8,3–10,0).",
+    "itens": [
+      {
+        "id": "nh3-hcl",
+        "texto": "25,00 mL de \\ce{NH3} $0{,}100\\ \\text{mol L}^{-1}$ ($K_a[\\ce{NH4+}] = 5{,}70 \\times 10^{-10}$) + \\ce{HCl} $0{,}100\\ \\text{mol L}^{-1}$"
+      },
+      {
+        "id": "hcl-diluido",
+        "texto": "50,00 mL de \\ce{HCl} $0{,}000800\\ \\text{mol L}^{-1}$ + \\ce{NaOH} $0{,}00160\\ \\text{mol L}^{-1}$"
+      },
+      {
+        "id": "ch3cooh-naoh",
+        "texto": "25,00 mL de \\ce{CH3COOH} $0{,}0800\\ \\text{mol L}^{-1}$ ($K_a = 1{,}75 \\times 10^{-5}$) + \\ce{NaOH} $0{,}0800\\ \\text{mol L}^{-1}$"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "verde-de-bromocresol",
+        "texto": "Verde de bromocresol (3,8–5,4)"
+      },
+      {
+        "id": "azul-de-bromotimol",
+        "texto": "Azul de bromotimol (6,2–7,6)"
+      },
+      {
+        "id": "fenolftaleina",
+        "texto": "Fenolftaleína (8,3–10,0)"
+      }
+    ],
+    "resposta": {
+      "nh3-hcl": "verde-de-bromocresol",
+      "hcl-diluido": "azul-de-bromotimol",
+      "ch3cooh-naoh": "fenolftaleina"
+    },
+    "dicas": [
+      "Identifique qual espécie domina no ponto de equivalência de cada sistema: ácido conjugado (PE ácido), sal neutro (PE em pH 7,00) ou base conjugada (PE alcalino).",
+      "No caso de \\ce{HCl} $0{,}000800\\ \\text{mol L}^{-1}$, a diluição encurta drasticamente o salto de pH em torno de 7,00, fazendo indicadores ácidos ou básicos virarem mililitros longe do PE.",
+      "Calcule o pH aproximado no PE de \\ce{NH3} ($[\\ce{NH4+}] = 0{,}0500\\ \\text{mol L}^{-1}$) e de \\ce{CH3COOH} ($[\\ce{CH3COO-}] = 0{,}0400\\ \\text{mol L}^{-1}$)."
+    ],
+    "resolucao": "Na titulação de \\ce{NH3} com \\ce{HCl}, o PE contém \\ce{NH4+} $0{,}0500\\ \\text{mol L}^{-1}$, gerando $[\\ce{H3O+}] \\approx \\sqrt{5{,}70\\times 10^{-10} \\times 0{,}0500} = 5{,}34\\times 10^{-6}\\ \\text{mol L}^{-1}$ ($\\text{pH} = 5{,}27$), dentro da faixa do verde de bromocresol (3,8–5,4); azul de bromotimol e fenolftaleína viram antes da equivalência porque o ácido conjugado acidifica o PE. Para \\ce{HCl} $0{,}000800\\ \\text{mol L}^{-1}$ com \\ce{NaOH} $0{,}00160\\ \\text{mol L}^{-1}$ ($V_{\\text{eq}} = 25{,}00\\ \\text{mL}$), o salto é estreito: o verde de bromocresol inicia a viragem já em $18{,}24\\ \\text{mL}$ e a fenolftaleína só termina em $30{,}00\\ \\text{mL}$, restando o azul de bromotimol ($24{,}97\\text{–}25{,}02\\ \\text{mL}$) como única escolha sem erro sistemático grave. Para \\ce{CH3COOH} com \\ce{NaOH}, o PE contém \\ce{CH3COO-} $0{,}0400\\ \\text{mol L}^{-1}$ ($K_b = 5{,}71\\times 10^{-10}$), resultando em $\\text{pH} = 8{,}68$, onde apenas a fenolftaleína (8,3–10,0) cai no trecho vertical (o azul de bromotimol vira prematuramente na região-tampão).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 14, Tabela 14.1 (p. 377), Fig. 14.3 (p. 381), Seção 14C.3 (p. 387–388) e Seção 14D (p. 389)",
+      "dados": "Faixas de viragem da Tab. 14.1 (p. 377) e K_a do Skoog Apêndice 3 (p. A-9) aplicados a concentrações inéditas (0,100 M NH3; 0,000800 M HCl; 0,0800 M CH3COOH)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "slider",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Na titulação potenciométrica de $25{,}00\\ \\text{mL}$ de um ácido monoprótico fraco $\\text{HA}$ ($K_a = 1{,}75 \\times 10^{-5}$) com $\\text{NaOH}\\ 0{,}1000\\ \\text{mol L}^{-1}$, registraram-se os seguintes valores de pH e segunda derivada finita ao redor do salto: $V = 18{,}20\\ \\text{mL}$ ($\\text{pH} = 6{,}655$; $\\Delta^2\\text{pH}/\\Delta V^2 = +9{,}1\\ \\text{mL}^{-2}$), $V = 18{,}30\\ \\text{mL}$ ($\\text{pH} = 6{,}906$; $\\Delta^2\\text{pH}/\\Delta V^2 = +38{,}7\\ \\text{mL}^{-2}$), $V = 18{,}40\\ \\text{mL}$ ($\\text{pH} = 7{,}543$; $\\Delta^2\\text{pH}/\\Delta V^2 = +202{,}7\\ \\text{mL}^{-2}$), $V = 18{,}50\\ \\text{mL}$ ($\\text{pH} = 10{,}207$; $\\Delta^2\\text{pH}/\\Delta V^2 = -228{,}0\\ \\text{mL}^{-2}$) e $V = 18{,}60\\ \\text{mL}$ ($\\text{pH} = 10{,}591$; $\\Delta^2\\text{pH}/\\Delta V^2 = -18{,}4\\ \\text{mL}^{-2}$). Por interpolação linear no cruzamento $\\Delta^2\\text{pH}/\\Delta V^2 = 0$, localize o volume de equivalência.",
+    "min": 18.0,
+    "max": 19.0,
+    "passo": 0.01,
+    "unidade": "mL",
+    "resposta": 18.45,
+    "tolerancia": 0.03,
+    "dicas": [
+      "O ponto de inflexão da curva sigmoidal corresponde ao máximo da primeira derivada e ao ponto onde a segunda derivada muda de sinal (cruza zero).",
+      "Observe entre quais dois volumes consecutivos $\\Delta^2\\text{pH}/\\Delta V^2$ passa de positiva ($+202{,}7$) para negativa ($-228{,}0$).",
+      "Use interpolação linear entre $18{,}40\\ \\text{mL}$ e $18{,}50\\ \\text{mL}$: $V_{\\text{eq}} = 18{,}40 + 0{,}10 \\times \\frac{202{,}7}{202{,}7 + 228{,}0}$."
+    ],
+    "resolucao": "A segunda derivada $\\Delta^2\\text{pH}/\\Delta V^2$ troca de sinal entre $18{,}40\\ \\text{mL}$ ($+202{,}7\\ \\text{mL}^{-2}$) e $18{,}50\\ \\text{mL}$ ($-228{,}0\\ \\text{mL}^{-2}$). Interpolando linearmente até zero: $V_{\\text{eq}} = 18{,}40 + 0{,}10 \\times \\frac{202{,}7}{202{,}7 - (-228{,}0)} = 18{,}40 + 0{,}047 = 18{,}45\\ \\text{mL}$ (muito próximo do volume estequiométrico exato $18{,}43\\ \\text{mL}$ da simulação pelo balanço de carga, com desvio de apenas $0{,}02\\ \\text{mL}$ devido ao passo finito $\\Delta V = 0{,}10\\ \\text{mL}$).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 14, Recuadro 14.5, Fig. 14R.4 (p. 393–394) e Recuadro 14.1 (p. 380)",
+      "dados": "Curva simulada exatamente pelo balanço de carga para 25,00 mL de ácido fraco 0,07372 mol/L (Ka = 1,75e-5) + NaOH 0,1000 mol/L (V_eq = 18,43 mL)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Uma solução padrão de \\ce{NaOH} livre de carbonato ($0{,}1000\\ \\text{mol L}^{-1}$) é deixada em frasco mal vedado: $1{,}000\\ \\text{L}$ absorve $0{,}3301\\ \\text{g}$ de \\ce{CO2} atmosférico ($44{,}01\\ \\text{g mol}^{-1}$), convertendo parte da base em \\ce{CO3^2-}. Qual consequência analítica ocorre ao empregar essa solução contaminada?",
+    "alternativas": [
+      {
+        "texto": "Na titulação de \\ce{CH3COOH} com fenolftaleína, a concentração efetiva da base cai para $0{,}09250\\ \\text{mol L}^{-1}$ (erro sistemático de $-7{,}50\\%$), pois cada \\ce{CO3^2-} consome apenas $1\\ \\ce{H3O+}$; já na titulação de \\ce{HCl} com verde de bromocresol e ebulição, o erro de carbonato anula-se porque cada \\ce{CO3^2-} reage com $2\\ \\ce{H3O+}$.",
+        "correta": true,
+        "porque": "A absorção de 0,00750 mol de CO₂ consome 0,01500 mol de OH⁻ e forma 0,00750 mol L⁻¹ de CO₃²⁻, restando 0,08500 mol L⁻¹ de OH⁻ livre. Na faixa alcalina da fenolftaleína (pH 8,3–10,0), o carbonato só se protona até HCO₃⁻ (1 H₃O⁺ por CO₃²⁻), reduzindo a capacidade titulante para 0,08500 + 0,00750 = 0,09250 mol L⁻¹ (-7,50%). Na faixa ácida do verde de bromocresol (pH 3,8–5,4), com ebulição para expulsar CO₂, cada CO₃²⁻ recebe 2 H₃O⁺ até H₂CO₃, devolvendo os 2 OH⁻ consumidos (0,08500 + 2 × 0,00750 = 0,1000 mol L⁻¹)."
+      },
+      {
+        "texto": "O erro é de $-15{,}0\\%$ com qualquer indicador, pois cada mol de \\ce{CO2} destruiu permanentemente $2\\ \\text{mol}$ de \\ce{OH-} e o íon \\ce{CO3^2-} não reage com ácidos durante a titulação.",
+        "correta": false,
+        "porque": "Trata o carbonato formado como espécie neutra inerte. Na realidade, CO₃²⁻ é uma base dibásica de Brønsted–Lowry que aceita um próton até a viragem da fenolftaleína (HCO₃⁻) e dois prótons até a viragem do verde de bromocresol (H₂CO₃), recuperando parcial ou totalmente a estequiometria original."
+      },
+      {
+        "texto": "Não há erro com fenolftaleína porque a formação de \\ce{CO3^2-} consome $2\\ \\text{OH-}$ e gera $1\\ \\text{CO3^2-}$ que reage duas vezes antes de $\\text{pH} = 8{,}3$; o erro aparece apenas no verde de bromocresol por perda de \\ce{CO2} volátil.",
+        "correta": false,
+        "porque": "Inverte completamente os dois domínios de pH: em pH 8,3 (primeiro PE do sistema carbonato), a espécie predominante é HCO₃⁻, não H₂CO₃, de modo que a segunda protonação ainda não ocorreu. Além disso, a ebulição antes da viragem ácida no verde de bromocresol é um recurso intencional para remover o tampão H₂CO₃/HCO₃⁻ e tornar o salto final nítido, sem alterar a estequiometria total."
+      },
+      {
+        "texto": "Na titulação de \\ce{CH3COOH} com fenolftaleína, a concentração efetiva da base sobe para $0{,}1075\\ \\text{mol L}^{-1}$, pois o \\ce{CO3^2-} formado libera prótons adicionais durante o salto alcalino.",
+        "correta": false,
+        "porque": "Inverte tanto o sinal do erro quanto o caráter ácido-base do íon carbonato. CO₃²⁻ é uma base conjugada (aceita prótons, não os doa) e substitui dois OH⁻ por apenas um equivalente titulável até pH 8,3, reduzindo — e nunca aumentando — a concentração efetiva da base."
+      }
+    ],
+    "dicas": [
+      "Calcule quantos moles de \\ce{CO2} foram absorvidos ($0{,}3301 / 44{,}01$) e lembre que $\\ce{CO2} + 2\\,\\ce{OH-} \\to \\ce{CO3^2-} + \\ce{H2O}$.",
+      "Verifique até qual espécie do sistema carbônico ocorre a protonação na faixa da fenolftaleína ($\\text{pH } 8{,}3\\text{–}10{,}0$) em comparação com a do verde de bromocresol ($\\text{pH } 3{,}8\\text{–}5{,}4$).",
+      "Compare a soma $[\\ce{OH-}]_{\\text{restante}} + n\\,[\\ce{CO3^2-}]$ para $n = 1$ (fenolftaleína) e $n = 2$ (verde de bromocresol)."
+    ],
+    "resolucao": "Os $0{,}3301\\ \\text{g}$ de \\ce{CO2} equivalem a $0{,}007500\\ \\text{mol}$ em $1{,}000\\ \\text{L}$. Como $\\ce{CO2} + 2\\,\\ce{OH-} \\to \\ce{CO3^2-} + \\ce{H2O}$, restam $0{,}1000 - 2(0{,}007500) = 0{,}08500\\ \\text{mol L}^{-1}$ de \\ce{OH-} e formam-se $0{,}007500\\ \\text{mol L}^{-1}$ de \\ce{CO3^2-}. Ao titular com fenolftaleína (viragem alcalina), cada \\ce{CO3^2-} consome somente $1\\ \\text{H3O+}$ até \\ce{HCO3-}, logo $c_{\\text{ef}} = 0{,}08500 + 0{,}007500 = 0{,}09250\\ \\text{mol L}^{-1}$ (erro relativo de $-7{,}50\\%$). Já ao titular \\ce{HCl} com verde de bromocresol (viragem ácida) e breve ebulição, cada \\ce{CO3^2-} consome $2\\ \\text{H3O+}$ até \\ce{H2CO3}/\\ce{CO2}, restaurando $0{,}08500 + 2(0{,}007500) = 0{,}1000\\ \\text{mol L}^{-1}$ sem erro de carbonato.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 16, Seção 16A.3, p. 439–440 (Exemplo 16.2) e Seção 16A.2, Fig. 16.1 (p. 437)",
+      "dados": "Mecanismo de carbonatação e estequiometria por indicador da p. 439–440 aplicados a massa inédita de CO2 (0,3301 g em 1,000 L de NaOH 0,1000 M)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Uma alíquota de $25{,}00\\ \\text{mL}$ contendo simultaneamente $1{,}20\\ \\text{mmol}$ de \\ce{H3PO4} e $0{,}90\\ \\text{mmol}$ de \\ce{NaH2PO4} é titulada potenciometricamente em água a $25\\ ^\\circ\\text{C}$ com \\ce{NaOH}\\ $0{,}1000\\ \\text{mol L}^{-1}$ ($K_{a1} = 7{,}11 \\times 10^{-3}$, $K_{a2} = 6{,}32 \\times 10^{-8}$, $K_{a3} = 4{,}5 \\times 10^{-13}$). Quantos saltos nítidos aparecem na curva e o que é neutralizado até cada salto?",
+    "alternativas": [
+      {
+        "texto": "Surgem dois saltos nítidos: o primeiro em $V_1 = 12{,}00\\ \\text{mL}$ converte o \\ce{H3PO4} inicial em \\ce{H2PO4-}; o segundo em $V_2 = 33{,}00\\ \\text{mL}$ ($\\Delta V = 21{,}00\\ \\text{mL}$) converte todo o \\ce{H2PO4-} total (o formado na 1ª etapa mais o \\ce{NaH2PO4} original) em \\ce{HPO4^2-}. Não há terceiro salto prático.",
+        "correta": true,
+        "porque": "Como K_a1/K_a2 ≈ 1,1 × 10⁵ ≥ 10⁴ e K_a2 = 6,32 × 10⁻⁸ é grande o suficiente, os dois primeiros passos geram saltos nítidos. Até V₁ = 1,20 / 0,1000 = 12,00 mL, titula-se exclusivamente o H₃PO₄ presente (1,20 mmol → H₂PO₄⁻). A partir daí, somam-se 1,20 mmol recém-formados e 0,90 mmol originais de NaH₂PO₄ (2,10 mmol totais de H₂PO₄⁻), exigindo mais 21,00 mL para atingir HPO₄²⁻ em V₂ = 12,00 + 21,00 = 33,00 mL. O terceiro próton (K_a3 = 4,5 × 10⁻¹³) é fraco demais frente à água para gerar salto."
+      },
+      {
+        "texto": "Surgem três saltos nítidos em $12{,}00\\ \\text{mL}$, $24{,}00\\ \\text{mL}$ e $45{,}00\\ \\text{mL}$, pois a razão $K_{a2}/K_{a3} > 10^4$ garante a separação completa da terceira desprotonação até \\ce{PO4^3-}.",
+        "correta": false,
+        "porque": "A razão K_a2/K_a3 ≈ 1,4 × 10⁵ é condição necessária, mas não suficiente: quando a constante da etapa mais fraca cai muito abaixo de 10⁻⁸ (aqui K_a3 = 4,5 × 10⁻¹³), a hidrólise da base conjugada PO₄³⁻ tampona o meio perto do limite da água e suprime o terceiro salto."
+      },
+      {
+        "texto": "Surgem dois saltos nítidos de mesma largura volumétrica: $V_1 = 12{,}00\\ \\text{mL}$ (\\ce{H3PO4} $\\to$ \\ce{H2PO4-}) e $V_2 = 24{,}00\\ \\text{mL}$ ($\\Delta V = 12{,}00\\ \\text{mL}$), porque o \\ce{NaH2PO4} já é um sal e não consome \\ce{NaOH}.",
+        "correta": false,
+        "porque": "Ignora o caráter ácido de H₂PO₄⁻ (K_a2 = 6,32 × 10⁻⁸ > K_b3 = 1,41 × 10⁻¹²). Como H₂PO₄⁻ é titulável com base forte, os 0,90 mmol de NaH₂PO₄ somam-se aos 1,20 mmol provenientes do H₃PO₄ no segundo trecho, tornando V₂ − V₁ = 21,00 mL maior que V₁ = 12,00 mL."
+      },
+      {
+        "texto": "Surge apenas um salto único em $V = 33{,}00\\ \\text{mL}$, porque a presença inicial do íon comum \\ce{H2PO4-} do sal reprime a primeira dissociação do \\ce{H3PO4} e funde os dois primeiros equilíbrios.",
+        "correta": false,
+        "porque": "Confunde deslocamento de equilíbrio inicial com fusão de pontos de equivalência. Embora o NaH₂PO₄ forme de partida um tampão H₃PO₄/H₂PO₄⁻ (elevando o pH inicial em comparação ao H₃PO₄ puro), K_a1 e K_a2 continuam separados por cinco ordens de grandeza, preservando nítido o primeiro salto em V₁ = 12,00 mL."
+      }
+    ],
+    "dicas": [
+      "Verifique o critério de separação de saltos: $K_{a1}/K_{a2} \\ge 10^4$ e magnitude mínima de $K_a$ frente à água.",
+      "Escreva as reações em sequência com \\ce{OH-}: qual espécie sofre neutralização antes de $\\text{pH} \\approx 4{,}7$ e qual conjunto de espécies consome titulante entre o 1º e o 2º salto?",
+      "Some os milimoles de \\ce{H2PO4-} gerados a partir do \\ce{H3PO4} com aqueles já presentes inicialmente como \\ce{NaH2PO4}."
+    ],
+    "resolucao": "Para o sistema fosfato, $K_{a1}/K_{a2} = 7{,}11\\times 10^{-3}/6{,}32\\times 10^{-8} \\approx 1{,}1\\times 10^5 \\ge 10^4$, permitindo dois saltos nítidos; já a terceira etapa ($K_{a3} = 4{,}5\\times 10^{-13}$) é fraca demais frente à água e não produz terceiro salto. No primeiro trecho, apenas o \\ce{H3PO4} é convertido em \\ce{H2PO4-}: $V_1 = 1{,}20\\ \\text{mmol}/0{,}1000\\ \\text{mol L}^{-1} = 12{,}00\\ \\text{mL}$ (1º PE com espécie anfiprótica \\ce{H2PO4-}). No segundo trecho, todo o \\ce{H2PO4-} ($1{,}20 + 0{,}90 = 2{,}10\\ \\text{mmol}$) é neutralizado a \\ce{HPO4^2-}, gastando $\\Delta V = 2{,}10/0{,}1000 = 21{,}00\\ \\text{mL}$ adicionais, logo $V_2 = 33{,}00\\ \\text{mL}$.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 15, Seção 15E, Fig. 15.4 (p. 420–421), Seção 15G (p. 423–424) e Apêndice 3 (p. A-9)",
+      "dados": "Constantes do H3PO4 do Skoog Apêndice 3 (p. A-9) aplicadas à mistura inédita 1,20 mmol H3PO4 + 0,90 mmol NaH2PO4"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "diagrama",
+    "modulo": "volumetria-acido-base",
+    "enunciado": "Considere o diagrama logarítmico de concentração ($\\log C\\text{–pH}$) de uma solução aquosa de ácido ftálico (\\ce{H2P}, $c_T = 0{,}050\\ \\text{mol L}^{-1}$, $\\log c_T = -1{,}30$) a $25\\ ^\\circ\\text{C}$, com $K_{a1} = 1{,}12 \\times 10^{-3}$ ($pK_{a1} = 2{,}95$) e $K_{a2} = 3{,}91 \\times 10^{-6}$ ($pK_{a2} = 5{,}41$). Complete as leituras feitas diretamente sobre os cruzamentos e inclinações do diagrama.",
+    "lacunas": [
+      {
+        "rotulo": "Valor de pH no cruzamento onde [H₂P] = [HP⁻] (e log C ≈ −1,60):",
+        "opcoes": [
+          "2,95 (igual a pK_a1)",
+          "5,41 (igual a pK_a2)",
+          "4,18 (média dos pK_a)"
+        ],
+        "correta": "2,95 (igual a pK_a1)"
+      },
+      {
+        "rotulo": "Valor de pH no cruzamento onde [HP⁻] = [P²⁻]:",
+        "opcoes": [
+          "5,41 (igual a pK_a2)",
+          "2,95 (igual a pK_a1)",
+          "7,00 (neutralidade da água)"
+        ],
+        "correta": "5,41 (igual a pK_a2)"
+      },
+      {
+        "rotulo": "Inclinação do trecho reto de log[P²⁻] na região entre pH 3,5 e 5,0 (onde HP⁻ domina):",
+        "opcoes": [
+          "+1",
+          "−1",
+          "+2"
+        ],
+        "correta": "+1"
+      },
+      {
+        "rotulo": "Cruzamento que lê o pH ≈ 4,18 de uma solução pura de KHP 0,050 mol/L pela condição protônica [H₃O⁺] + [H₂P] = [P²⁻] + [OH⁻]:",
+        "opcoes": [
+          "[H₂P] = [P²⁻]",
+          "[H₃O⁺] = [HP⁻]",
+          "[HP⁻] = [OH⁻]"
+        ],
+        "correta": "[H₂P] = [P²⁻]"
+      }
+    ],
+    "dicas": [
+      "Pelas expressões de $K_{a1}$ e $K_{a2}$, pares conjugados adjacentes igualam suas concentrações exatamente quando $\\text{pH} = pK_{a1}$ ou $\\text{pH} = pK_{a2}$.",
+      "Entre os dois pontos do sistema ($2{,}95 < \\text{pH} < 5{,}41$), $\\text{HP}^-$ vale aproximadamente $c_T$; escreva $\\log[\\text{P}^{2-}]$ usando $K_{a2} = [\\text{H}_3\\text{O}^+][\\text{P}^{2-}]/[\\text{HP}^-]$.",
+      "Em uma solução do sal anfiprótico $\\text{KHP}$, as espécies dominantes que equilibram a condição protônica no entorno de $\\text{pH } 4{,}2$ são $\\text{H}_2\\text{P}$ e $\\text{P}^{2-}$."
+    ],
+    "resolucao": "No diagrama $\\log C\\text{–pH}$ do ácido ftálico $0{,}050\\ \\text{mol L}^{-1}$, as curvas de pares conjugados cruzam-se em $\\text{pH} = pK_{a1} = 2{,}95$ ($[\\ce{H2P}] = [\\ce{HP-}] = c_T/2 = 0{,}025\\ \\text{mol L}^{-1}$, $\\log C = -1{,}60$) e em $\\text{pH} = pK_{a2} = 5{,}41$ ($[\\ce{HP-}] = [\\ce{P^2-}] = 0{,}025\\ \\text{mol L}^{-1}$). Entre $2{,}95$ e $5{,}41$, $[\\ce{HP-}] \\approx c_T$, logo $\\log[\\ce{P^2-}] \\approx \\log c_T + \\log K_{a2} + \\text{pH}$, reta de inclinação $+1$ (a inclinação $-1$ vale para $\\log[\\ce{H2P}]$ nessa mesma faixa, e $+2$ só ocorre à esquerda de $pK_{a1}$). Por fim, para o sal anfiprótico $\\ce{KHP}$, a condição protônica $[\\ce{H3O+}] + [\\ce{H2P}] = [\\ce{P^2-}] + [\\ce{OH-}]$ reduz-se em primeira aproximação ao cruzamento $[\\ce{H2P}] = [\\ce{P^2-}]$, lido em $\\text{pH} = \\frac{1}{2}(2{,}95 + 5{,}41) = 4{,}18$ (conferindo com a Eq. 15.15, que também dá $4{,}18$).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 15, Seção 15H, Recuadro 15.4, Fig. 15R.1 (p. 428–430) e Apêndice 3 (p. A-9)",
+      "dados": "Constantes do ácido o-ftálico do Skoog Apêndice 3 (p. A-9) aplicadas à concentração inédita c_T = 0,050 mol/L; leitura gráfica conferida com a Eq. 15.15 (p. 411)"
+    },
+    "revisao": "ia"
+  }
+]

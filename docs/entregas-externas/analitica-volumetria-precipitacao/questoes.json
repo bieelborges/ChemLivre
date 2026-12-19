@@ -1,0 +1,215 @@
+[
+  {
+    "tipo": "arrastar",
+    "modulo": "volumetria-de-precipitacao",
+    "enunciado": "Na argentometria clássica, a escolha do indicador determina a janela de acidez aceitável e exige atenção ao mecanismo físico-químico da viragem. Associe cada procedimento analítico à sua condição obrigatória de meio e ao mecanismo responsável pela detecção do ponto final.",
+    "itens": [
+      {
+        "id": "mohr",
+        "texto": "Método de Mohr (indicador Na₂CrO₄) para determinação direta de Cl⁻"
+      },
+      {
+        "id": "fajans",
+        "texto": "Método de Fajans (indicador fluoresceína) para determinação direta de Cl⁻"
+      },
+      {
+        "id": "volhard-br",
+        "texto": "Método de Volhard (excesso de AgNO₃ + KSCN/Fe³⁺) para determinação indireta de Br⁻ ou I⁻"
+      },
+      {
+        "id": "volhard-cl",
+        "texto": "Método de Volhard (excesso de AgNO₃ + KSCN/Fe³⁺) para determinação indireta de Cl⁻"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "alvo-mohr",
+        "texto": "Meio neutro a levemente alcalino (pH 7–10); precipitação fracionada de Ag₂CrO₄ vermelho-tijolo logo após o PE, exigindo ensaio em branco."
+      },
+      {
+        "id": "alvo-fajans",
+        "texto": "Meio neutro a levemente alcalino (sem excesso de eletrólitos); inversão de carga na dupla camada coloidal de AgCl com adsorção superficial reversível do corante."
+      },
+      {
+        "id": "alvo-volhard-br",
+        "texto": "Meio fortemente ácido; retrotitulação direta do excesso de Ag⁺ até formar Fe(SCN)²⁺ vermelho solúvel, sem precisar filtrar o haleto de prata."
+      },
+      {
+        "id": "alvo-volhard-cl",
+        "texto": "Meio fortemente ácido; formação de Fe(SCN)²⁺ vermelho solúvel após filtrar obrigatoriamente o haleto de prata sólido antes da retrotitulação."
+      }
+    ],
+    "resposta": {
+      "mohr": "alvo-mohr",
+      "fajans": "alvo-fajans",
+      "volhard-br": "alvo-volhard-br",
+      "volhard-cl": "alvo-volhard-cl"
+    },
+    "dicas": [
+      "Identifique primeiro qual método opera exclusivamente em meio fortemente ácido (para evitar precipitação de Fe³⁺ como óxido hidratado).",
+      "Dentro do método de Volhard, compare o Kps de AgSCN com os de AgCl, AgBr e AgI para decidir quando a filtração prévia do haleto é indispensável.",
+      "Entre os métodos que usam meio neutro a levemente alcalino para Cl⁻, diferencie precipitação de um segundo sólido (Mohr) de adsorção superficial no coloide sem exceder Kps (Fajans)."
+    ],
+    "resolucao": "O método de Mohr opera em pH 7–10 e detecta o ponto final pela precipitação fracionada de Ag₂CrO₄ vermelho-tijolo, exigindo branco para descontar o excesso de Ag⁺ necessário à visualização (Skoog, Fundamentos, 8ª ed., p. 363). O método de Fajans com fluoresceína também usa meio neutro a levemente alcalino para manter o corante na forma aniônica, mas o sinal decorre da inversão da carga superficial de AgCl·Cl⁻ para AgCl·Ag⁺ na dupla camada coloidal, atraindo reversivelmente o fluoresceinato sem precipitar sal de prata (p. 363–364). O método de Volhard requer meio fortemente ácido e forma o complexo solúvel vermelho Fe(SCN)²⁺ no primeiro excesso de SCN⁻ (p. 364–366): para Br⁻ e I⁻ (cujos sais de prata têm Kps menor que o de AgSCN) não é necessário filtrar o precipitado, ao passo que para Cl⁻ (AgCl mais solúvel que AgSCN) a filtração do AgCl é obrigatória antes da retrotitulação (p. 366).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, Seção 13F.3, p. 363–366"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-de-precipitacao",
+    "enunciado": "Na análise de cloreto em uma salmoura industrial pelo método de Volhard, um analista adicionou exatamente 40,00 mL de AgNO₃ 0,1000 M à amostra acidificada, adicionou Fe³⁺ e iniciou imediatamente a retrotitulação com KSCN 0,1000 M sem filtrar o AgCl(s) formado. Ao se aproximar do ponto final, notou que a cor avermelhada desaparecia repetidamente com a agitação, obrigando-o a gastar mais KSCN até estabilizar a viragem. Por que essa falha operacional produz um teor subestimado de cloreto?",
+    "alternativas": [
+      {
+        "texto": "Porque Kps(AgSCN) < Kps(AgCl), fazendo o SCN⁻ deslocar Cl⁻ do precipitado sólido (AgCl(s) + SCN⁻ ⇌ AgSCN(s) + Cl⁻), o que consome KSCN extra na retrotitulação e reduz a fração de Ag⁺ atribuída ao cloreto.",
+        "correta": true,
+        "porque": "Como Kps(AgSCN) = 1,03 × 10⁻¹² (CRC 84ª ed.; 1,1 × 10⁻¹² no Skoog) é cerca de 170 vezes menor que Kps(AgCl) = 1,77 × 10⁻¹⁰ (1,82 × 10⁻¹⁰ no Skoog), o SCN⁻ converte AgCl sólido em AgSCN e libera Cl⁻, desbotando o Fe(SCN)²⁺. No balanço da retrotitulação, n(Cl⁻) = n(Ag⁺ total) − n(SCN⁻ gasto); gastar KSCN em excesso faz n(Cl⁻) calculado ficar menor que o real."
+      },
+      {
+        "texto": "Porque Kps(AgSCN) < Kps(AgCl), fazendo o SCN⁻ deslocar Cl⁻ do sólido e consumir KSCN extra, o que se soma ao volume equivalente e superestima o teor de cloreto.",
+        "correta": false,
+        "porque": "Acerta o sentido termodinâmico da reação de troca, mas erra o sinal do erro no cálculo da retrotitulação. O KSCN mede o excesso de Ag⁺ que sobrou sem reagir com Cl⁻; portanto, um gasto maior de KSCN é subtraído do total de Ag⁺ adicionado e leva à subestimação (erro negativo) de Cl⁻, não à superestimação."
+      },
+      {
+        "texto": "Porque o AgCl(s) é mais insolúvel que o AgSCN(s) e adsorve fortemente os íons Fe³⁺ na superfície, impedindo a formação de Fe(SCN)²⁺ até que todo o sólido seja dissolvido.",
+        "correta": false,
+        "porque": "Inverte a ordem de solubilidade: AgCl (Kps = 1,77 × 10⁻¹⁰) é muito mais solúvel que AgSCN (Kps = 1,03 × 10⁻¹²), não mais insolúvel. Além disso, o desbotamento do ponto final ocorre pelo consumo químico contínuo de SCN⁻ na conversão AgCl(s) → AgSCN(s), não por sequestro do indicador Fe³⁺."
+      },
+      {
+        "texto": "Porque, em meio fortemente ácido, o íon Fe³⁺ oxida o Cl⁻ liberado pelo AgCl a Cl₂ gasoso, diminuindo a quantidade total de cloreto antes do equilíbrio final.",
+        "correta": false,
+        "porque": "Em temperatura ambiente e meio nítrico diluído usado no método de Volhard, o par Fe³⁺/Fe²⁺ (E° = 0,771 V) não possui potencial suficiente para oxidar Cl⁻ a Cl₂ (E° = 1,358 V). A causa documentada do erro negativo é puramente a diferença de solubilidade entre AgCl e AgSCN."
+      }
+    ],
+    "dicas": [
+      "Compare os produtos de solubilidade de AgCl (1,77 × 10⁻¹⁰) e AgSCN (1,03 × 10⁻¹²) para prever o sentido espontâneo da reação AgCl(s) + SCN⁻ ⇌ AgSCN(s) + Cl⁻.",
+      "Escreva o balanço de mols da retrotitulação: n(Cl⁻) = n(Ag⁺ adicionado inicialmente) − n(SCN⁻ gasto na volta).",
+      "Avalie o que acontece com n(Cl⁻) calculado quando n(SCN⁻) gasto aumenta artificialmente por reação paralela com o sólido."
+    ],
+    "resolucao": "Pelo CRC Handbook 84ª ed. (PDF p. 1315), Kps(AgCl) = 1,77 × 10⁻¹⁰ e Kps(AgSCN) = 1,03 × 10⁻¹² (no Skoog, 8ª ed., p. 365–366, 1,82 × 10⁻¹⁰ e 1,1 × 10⁻¹²). Como AgSCN é menos solúvel que AgCl, próximo ao ponto final da retrotitulação os íons SCN⁻ atacam o AgCl(s) segundo AgCl(s) + SCN⁻ ⇌ AgSCN(s) + Cl⁻, desbotando o complexo vermelho Fe(SCN)²⁺ e exigindo adição adicional de KSCN (Skoog, p. 366). Como a quantidade de cloreto é obtida por diferença — n(Cl⁻) = n(Ag⁺ total) − n(SCN⁻) —, o consumo extra de tiocianato superestima a sobra de prata e gera um teor subestimado de cloreto. Filtrar o AgCl antes de retrotitular elimina o problema.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, Seção 13F.3, p. 365–366",
+      "dados": "Kps(AgCl) = 1,77×10⁻¹⁰ e Kps(AgSCN) = 1,03×10⁻¹² (CRC 84ª ed., PDF p. 1315); cenário inédito com 40,00 mL de AgNO₃ 0,1000 M"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "slider",
+    "modulo": "volumetria-de-precipitacao",
+    "enunciado": "Uma alíquota de 40,00 mL contendo uma mistura de KI e NaCl foi titulada potenciometricamente com AgNO₃ 0,0800 M, fornecendo os seguintes valores de pAg em torno dos dois saltos: V = 12,00 mL (pAg 12,96); 12,40 mL (12,25); 12,50 mL (8,18); 12,60 mL (8,17); 15,00 mL (8,09); 25,00 mL (7,54); 29,50 mL (6,51); 29,90 mL (5,82); 30,00 mL (4,88); 30,10 mL (3,94); 32,00 mL (2,65). Identifique o 1º e o 2º pontos de equivalência (Veq,1 e Veq,2) e ajuste o seletor para o volume de AgNO₃ consumido exclusivamente pela precipitação do cloreto (Veq,2 − Veq,1).",
+    "min": 0,
+    "max": 40,
+    "passo": 0.5,
+    "unidade": "mL",
+    "resposta": 17.5,
+    "tolerancia": 0.3,
+    "dicas": [
+      "O iodeto precipita primeiro por ter Kps muito menor (AgI: 8,52 × 10⁻¹⁷ contra AgCl: 1,77 × 10⁻¹⁰). Localize onde ocorre o salto abrupto inicial de pAg (~12,25 para 8,18).",
+      "O segundo salto simétrico de pAg (de 5,82 a 3,94 com ponto médio em pAg = 4,88) marca a equivalência total após precipitar todo o Cl⁻.",
+      "Subtraia o volume do 1º ponto de equivalência (12,50 mL) do volume do 2º ponto de equivalência (30,00 mL) para isolar o volume gasto só com Cl⁻."
+    ],
+    "resolucao": "Como Kps(AgI) = 8,52 × 10⁻¹⁷ ≪ Kps(AgCl) = 1,77 × 10⁻¹⁰ (CRC 84ª ed., PDF p. 1315), o AgI precipita quantitativamente antes do AgCl (Skoog, 8ª ed., Seção 13F.2, p. 360–362). Nos dados da tabela, o primeiro salto ocorre na passagem de 12,40 mL (pAg = 12,25) para 12,50 mL (pAg = 8,18, início da precipitação de AgCl), correspondendo a Veq,1 = 12,50 mL (1,00 mmol de I⁻, ou [I⁻]₀ = 0,0250 M). O segundo salto é simétrico em torno de pAg = 4,88 em Veq,2 = 30,00 mL (2,40 mmol totais de haletos). Portanto, o volume de AgNO₃ 0,0800 M gasto exclusivamente na titulação do cloreto vale Veq,2 − Veq,1 = 30,00 − 12,50 = 17,5 mL (1,40 mmol de Cl⁻, ou [Cl⁻]₀ = 0,0350 M).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Metodologia de titulação potenciométrica de mistura I⁻ + Cl⁻: Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, Seção 13F.2, p. 360–362",
+      "dados": "Curva calculada exatamente com Kps(AgI) = 8,52×10⁻¹⁷ e Kps(AgCl) = 1,77×10⁻¹⁰ (CRC 84ª ed., PDF p. 1315) para amostra inédita de 40,00 mL (I⁻ 0,0250 M + Cl⁻ 0,0350 M) com AgNO₃ 0,0800 M"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "volumetria-de-precipitacao",
+    "enunciado": "Um técnico esqueceu de tamponar duas alíquotas de água mineral com NaHCO₃ antes de titular o cloreto pelo método de Mohr (com K₂CrO₄): a alíquota A estava acidificada a pH 3,0 e a alíquota B estava fortemente alcalinizada a pH 12,0. Quais comportamentos experimentais comprometem os resultados em A e em B, respectivamente?",
+    "alternativas": [
+      {
+        "texto": "Em pH 3,0, o CrO₄²⁻ protona-se a HCrO₄⁻ e Cr₂O₇²⁻, impedindo a precipitação de Ag₂CrO₄ perto da equivalência; em pH 12,0, o excesso de OH⁻ precipita Ag₂O marrom-escuro, consumindo titulante extra e mascarando a viragem.",
+        "correta": true,
+        "porque": "O íon cromato é base conjugada do ácido fraco HCrO₄⁻ (pKa2 = 6,49 a 25 °C, CRC p. 8-43). Em pH 3,0 quase todo o indicador está protonado/dimerizado, derrubando [CrO₄²⁻] e atrasando ou anulando a formação de Ag₂CrO₄ (grande erro positivo). Em pH 12,0, acima do limite superior de pH 10, os íons Ag⁺ reagem com OH⁻ formando Ag₂O marrom insolúvel antes ou junto da titulação, invalidando o ponto final."
+      },
+      {
+        "texto": "Em pH 3,0, o excesso de H⁺ precipita Ag₂O marrom-escuro antes do AgCl; em pH 12,0, o CrO₄²⁻ converte-se integralmente em ácido crômico molecular, bloqueando a viragem.",
+        "correta": false,
+        "porque": "Inverte exatamente os dois extremos de acidez: Ag₂O (óxido básico de prata) só precipita em meio fortemente alcalino (pH > 10), jamais em pH 3,0; já a protonação do cromato a HCrO₄⁻/Cr₂O₇²⁻ ocorre em meio ácido (pH < 7), não em pH 12,0."
+      },
+      {
+        "texto": "Em pH 3,0, o Ag₂CrO₄ precipita mais cedo gerando erro sistemático negativo; em pH 12,0, o íon Cl⁻ é protonado a HCl volátil e escapa da solução.",
+        "correta": false,
+        "porque": "Duas falhas: em pH 3,0 a concentração de CrO₄²⁻ livre cai em ordens de grandeza, o que exige MUITO MAIS Ag⁺ (erro positivo, ou ausência de viragem) em vez de precipitar mais cedo; além disso, HCl é ácido forte e Cl⁻ não é protonado em pH 12,0."
+      },
+      {
+        "texto": "Em pH 3,0, o íon cromato é reduzido a Cr³⁺ verde pelo Cl⁻; em pH 12,0, a prata forma exclusivamente o complexo solúvel [Ag(OH)₂]⁻ e não precipita AgCl.",
+        "correta": false,
+        "porque": "Em solução diluída fria a pH 3, CrO₄²⁻/HCrO₄⁻ não oxida Cl⁻ a Cl₂; o problema é o equilíbrio ácido-base que reduz [CrO₄²⁻]. Em pH 12,0, embora exista algum equilíbrio de hidroxocomplexos em álcali muito concentrado, o efeito determinante que destrói o método de Mohr é a precipitação de Ag₂O marrom insolúvel."
+      }
+    ],
+    "dicas": [
+      "Consulte o pKa2 do HCrO₄⁻ (6,49): em pH 3,0 (mais de três unidades abaixo de pKa2), qual espécie predomina no equilíbrio CrO₄²⁻ + H⁺ ⇌ HCrO₄⁻?",
+      "Lembre por que Skoog limita a titulação de Mohr à janela pH 7–10.",
+      "Em pH 12,0, a concentração de OH⁻ é 0,01 M: avalie o que acontece com os íons Ag⁺ adicionados da bureta nesse meio fortemente básico."
+    ],
+    "resolucao": "O método de Mohr exige obrigatoriamente pH entre 7 e 10 (Skoog, Fundamentos, 8ª ed., p. 363). Em pH 3,0, muito abaixo de pKa2(HCrO₄⁻) = 6,49 (CRC 84ª ed., p. 8-43 / PDF p. 1240), o equilíbrio desloca-se para HCrO₄⁻ e Cr₂O₇²⁻, reduzindo tanto [CrO₄²⁻] livre que não se atinge o Kps do Ag₂CrO₄ na região de equivalência. Em pH 12,0 (acima do teto de pH 10), os íons Ag⁺ reagem com OH⁻ formando Ag₂O sólido marrom-escuro (CRC p. 1317), consumindo titulante e mascarando o ponto final.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 13, Seção 13F.3, p. 363",
+      "dados": "pKa2(H₂CrO₄) = 6,49 a 25 °C (CRC 84ª ed., p. 8-43 / PDF p. 1240); insolubilidade de Ag₂O (CRC Solubility Chart, PDF p. 1317)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "diagrama",
+    "modulo": "volumetria-de-precipitacao",
+    "enunciado": "Na titulação direta de NaCl com AgNO₃ pelo método de Fajans usando fluoresceína (que libera o ânion fluoresceinato, Fl⁻, verde-amarelado), a viragem resulta da reorganização eletrostática da dupla camada elétrica ao redor das partículas coloidais de AgCl. Complete o esquema comparando o sistema antes e imediatamente após o ponto de equivalência (PE).",
+    "lacunas": [
+      {
+        "rotulo": "Antes do PE (com excesso de Cl⁻), a camada de adsorção primária na superfície de AgCl é:",
+        "opcoes": [
+          "negativa (íons Cl⁻ adsorvidos)",
+          "positiva (íons Ag⁺ adsorvidos)",
+          "eletricamente neutra (sem íons adsorvidos)"
+        ],
+        "correta": "negativa (íons Cl⁻ adsorvidos)"
+      },
+      {
+        "rotulo": "Antes do PE, o comportamento e o aspecto visual do ânion fluoresceinato (Fl⁻) são:",
+        "opcoes": [
+          "repelido eletrostaticamente para a solução (meio verde-amarelado)",
+          "adsorvido sobre o precipitado sólido (sólido rosa-avermelhado)",
+          "precipitado como AgFl sólido insolúvel no fundo do frasco"
+        ],
+        "correta": "repelido eletrostaticamente para a solução (meio verde-amarelado)"
+      },
+      {
+        "rotulo": "Imediatamente após o PE (primeiro excesso de Ag⁺), a camada de adsorção primária torna-se:",
+        "opcoes": [
+          "positiva (íons Ag⁺ adsorvidos)",
+          "negativa (íons NO₃⁻ adsorvidos)",
+          "negativa (íons Cl⁻ remanescentes)"
+        ],
+        "correta": "positiva (íons Ag⁺ adsorvidos)"
+      },
+      {
+        "rotulo": "Imediatamente após o PE, a viragem ocorre porque o ânion fluoresceinato (Fl⁻) fica:",
+        "opcoes": [
+          "adsorvido na camada de contra-íons (sólido rosa-avermelhado, sem exceder Kps)",
+          "reduzido eletroquimicamente a fluoresceína neutra incolor",
+          "precipitado em massa após exceder o Kps do fluoresceinato de prata"
+        ],
+        "correta": "adsorvido na camada de contra-íons (sólido rosa-avermelhado, sem exceder Kps)"
+      }
+    ],
+    "dicas": [
+      "Na superfície de um coloide iônico de AgCl, o íon do retículo que está em excesso na solução forma a camada de adsorção primária (Skoog, Cap. 12, p. 321–322).",
+      "O ânion fluoresceinato tem carga negativa: avalie quando ele é repelido e quando é atraído pela superfície da partícula.",
+      "Skoog enfatiza que a concentração de fluoresceína é baixa demais para atingir o Kps do sal de prata: a viragem é adsorção superficial reversível, não precipitação."
+    ],
+    "resolucao": "Antes do ponto de equivalência, o excesso de Cl⁻ forma a camada de adsorção primária negativa (AgCl·Cl⁻), que repele eletrostaticamente os ânions fluoresceinato (Fl⁻), mantendo-os dispersos com cor verde-amarelada na solução (Skoog, Fundamentos, 8ª ed., p. 363–364). Logo após o ponto de equivalência, o primeiro excesso de Ag⁺ inverte a camada primária para positiva (AgCl·Ag⁺), atraindo Fl⁻ para a camada de contra-íons na superfície das partículas e tingindo o sólido de vermelho-rosado. Como nunca se excede o Kps do fluoresceinato de prata, o fenômeno é uma adsorção superficial reversível (p. 364).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 12 (Seção 12A.3, p. 321–322) e Cap. 13 (Seção 13F.3, p. 363–364)"
+    },
+    "revisao": "ia"
+  }
+]

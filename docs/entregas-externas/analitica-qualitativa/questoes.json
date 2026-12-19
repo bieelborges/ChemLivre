@@ -1,0 +1,236 @@
+[
+  {
+    "id": "analise-qualitativa-01",
+    "tipo": "diagrama",
+    "modulo": "analise-qualitativa",
+    "enunciado": "Durante a inspeção qualitativa de um efluente sintético contendo cinco cátions (\\ce{Ag+}, \\ce{Cu^2+}, \\ce{Zn^2+}, \\ce{Ba^2+} e \\ce{Na+}), um analista aplica a marcha sistemática clássica em ordem rigorosa, centrifugando e recolhendo o sobrenadante após cada etapa. Preencha as lacunas do fluxograma com a fase sólida ou o teste diagnóstico esperado em cada ponto.",
+    "lacunas": [
+      {
+        "rotulo": "Etapa 1 — Adição de HCl diluído (Grupo I): sólido branco recolhido na centrífuga",
+        "opcoes": [
+          "AgCl (branco)",
+          "CuCl2 (verde)",
+          "BaCl2 (branco)",
+          "Nenhum precipitado"
+        ],
+        "correta": "AgCl (branco)"
+      },
+      {
+        "rotulo": "Etapa 2 — Sobrenadante 1 ajustado a pH 0,5 com H₂S/tioacetamida (Grupo II): sólido isolado",
+        "opcoes": [
+          "CuS (preto)",
+          "ZnS (branco)",
+          "BaS (branco)",
+          "CuS e ZnS coprecipitados"
+        ],
+        "correta": "CuS (preto)"
+      },
+      {
+        "rotulo": "Etapa 3 — Sobrenadante 2 tamponado com NH₃/NH₄⁺ em pH 9 + H₂S (Grupo III): sólido isolado",
+        "opcoes": [
+          "ZnS (branco)",
+          "BaCO3 (branco)",
+          "Na2S (incolor)",
+          "Nenhum precipitado"
+        ],
+        "correta": "ZnS (branco)"
+      },
+      {
+        "rotulo": "Etapa 4 — Sobrenadante 3 tratado com (NH₄)₂CO₃ em meio amoniacal (Grupo IV): sólido isolado",
+        "opcoes": [
+          "BaCO3 (branco)",
+          "Na2CO3 (branco)",
+          "Ba(OH)2 (branco)",
+          "ZnCO3 (branco)"
+        ],
+        "correta": "BaCO3 (branco)"
+      },
+      {
+        "rotulo": "Etapa 5 — Sobrenadante final (Grupo V): ensaio confirmatório direto para o cátion restante",
+        "opcoes": [
+          "Ensaio de chama amarelo intenso (589 nm)",
+          "Precipitação de NaCl com HCl concentrado",
+          "Precipitação de Na2S em meio básico",
+          "Formação de NaOH insolúvel em excesso de base"
+        ],
+        "correta": "Ensaio de chama amarelo intenso (589 nm)"
+      }
+    ],
+    "dicas": [
+      "Na Etapa 1, apenas cloretos de baixíssimo $K_{ps}$ precipitam com HCl diluído; \\ce{CuCl2} e \\ce{BaCl2} são solúveis em água.",
+      "Em pH 0,5 (Etapa 2), a concentração de \\ce{S^2-} livre é baixa o bastante para precipitar \\ce{CuS} ($K_{ps} = 8 \\times 10^{-37}$), mas insuficiente para atingir o $K_{ps}$ de \\ce{ZnS}.",
+      "Após remover \\ce{Zn^2+} em meio básico de sulfeto (Etapa 3), restam apenas \\ce{Ba^2+} (alcalino-terroso, precipita como carbonato) e \\ce{Na+} (solúvel em todos os grupos)."
+    ],
+    "resolucao": "A sequência correta isola um cátion por grupo: (1) \\ce{HCl} diluído precipita \\ce{AgCl} branco ($K_{ps} = 1{,}82 \\times 10^{-10}$), deixando \\ce{Cu^2+}, \\ce{Zn^2+}, \\ce{Ba^2+} e \\ce{Na+} em solução; (2) em pH 0,5 com \\ce{H2S}, somente \\ce{CuS} ($K_{ps} = 8 \\times 10^{-37}$) ultrapassa o produto de solubilidade e precipita como sólido preto; (3) elevar o pH a 9 com tampão \\ce{NH3/NH4+} eleva $[\\ce{S^2-}]$ em muitas ordens de grandeza e precipita \\ce{ZnS} branco ($K_{ps} = 2 \\times 10^{-25}$ a $3 \\times 10^{-23}$); (4) \\ce{(NH4)2CO3} precipita \\ce{BaCO3} branco ($K_{ps} = 5{,}0 \\times 10^{-9}$); (5) \\ce{Na+} permanece no sobrenadante do Grupo V e é confirmado pela emissão amarela característica do dubleto D em 589,0 e 589,6 nm no ensaio de chama.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 30A, p. 918–921, Tabela 30.3, p. 920; Seção 24D, p. 745; Atkins e Jones, Princípios de Química, 2002, Seção 11.16, p. 593–595",
+      "dados": "Kps (25 °C) de Skoog Apêndice 2, p. A-7 e A-8 (AgCl 1,82×10⁻¹⁰; CuS 8×10⁻³⁷; ZnS 2×10⁻²⁵ α / 3×10⁻²³ β; BaCO₃ 5,0×10⁻⁹); linhas D do Na (589,0 e 589,6 nm): Skoog p. 745"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analise-qualitativa-02",
+    "tipo": "slider",
+    "modulo": "analise-qualitativa",
+    "enunciado": "Uma solução aquosa a 25 °C contém $[\\ce{Cd^2+}] = 0{,}020\\text{ M}$ e $[\\ce{Zn^2+}] = 0{,}020\\text{ M}$ e é mantida saturada com \\ce{H2S} ($0{,}10\\text{ M}$, com $K_1 K_2 = 1{,}2 \\times 10^{-21}$, de modo que $[\\ce{S^2-}] = 1{,}2 \\times 10^{-22} / [\\ce{H3O+}]^2$). Adotando $K_{ps}(\\ce{CdS}) = 1{,}0 \\times 10^{-27}$ e $K_{ps}(\\beta\\text{-ZnS}) = 3{,}0 \\times 10^{-23}$ (Skoog, Apêndice 2), ajuste o pH máximo que permite precipitar \\ce{CdS} sem iniciar a precipitação de \\ce{ZnS}.",
+    "min": 0,
+    "max": 4,
+    "passo": 0.05,
+    "unidade": "pH",
+    "resposta": 0.55,
+    "tolerancia": 0.05,
+    "dicas": [
+      "O limite superior de $[\\ce{S^2-}]$ ocorre exatamente quando o produto iônico $[\\ce{Zn^2+}][\\ce{S^2-}]$ iguala $K_{ps}(\\beta\\text{-ZnS}) = 3{,}0 \\times 10^{-23}$.",
+      "Calcule $[\\ce{S^2-}]_{\\max} = (3{,}0 \\times 10^{-23}) / 0{,}020 = 1{,}5 \\times 10^{-21}\\text{ M}$ e substitua na relação $[\\ce{S^2-}] = 1{,}2 \\times 10^{-22} / [\\ce{H3O+}]^2$.",
+      "Encontre $[\\ce{H3O+}]_{\\min} = \\sqrt{0{,}080} \\approx 0{,}283\\text{ M}$ e converta para $\\text{pH} = -\\log_{10}[\\ce{H3O+}]$. Verifique também se, nesse pH, $[\\ce{Cd^2+}]_{\\text{restante}} \\ll 0{,}020\\text{ M}$."
+    ],
+    "resolucao": "Para não iniciar a precipitação de $\\beta$-ZnS quando $[\\ce{Zn^2+}] = 0{,}020\\text{ M}$, é necessário $[\\ce{S^2-}] \\le K_{ps}(\\beta\\text{-ZnS})/[\\ce{Zn^2+}] = (3{,}0 \\times 10^{-23}) / 0{,}020 = 1{,}5 \\times 10^{-21}\\text{ M}$. Substituindo na equação de equilíbrio do \\ce{H2S} saturado (Skoog, Eq. 11.42, p. 306), tem-se $[\\ce{H3O+}]^2 \\ge (1{,}2 \\times 10^{-22}) / (1{,}5 \\times 10^{-21}) = 0{,}080$, logo $[\\ce{H3O+}] \\ge 0{,}2828\\text{ M}$ e $\\text{pH}_{\\max} = -\\log_{10}(0{,}2828) \\approx 0{,}55$. Nessa condição, o teor residual de cádmio cai para $[\\ce{Cd^2+}] = (1{,}0 \\times 10^{-27})/(1{,}5 \\times 10^{-21}) = 6{,}7 \\times 10^{-7}\\text{ M}$, precipitando mais de $99{,}99\\%$ do \\ce{Cd^2+} enquanto o \\ce{Zn^2+} permanece integralmente dissolvido.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 11C.2, p. 305–307 (Eq. 11.42 e Exemplo 11.11) e Apêndice 2, p. A-8",
+      "dados": "H₂S saturado 0,10 M (K₁K₂ = 1,2×10⁻²¹, Eq. 11.42, p. 306); Kps(CdS) = 1×10⁻²⁷ e Kps(β-ZnS) = 3×10⁻²³ de Skoog Apêndice 2, p. A-8; concentrações 0,020 M inéditas e cálculo conferido via Node.js (pH = 0,548)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analise-qualitativa-03",
+    "tipo": "arrastar",
+    "modulo": "analise-qualitativa",
+    "enunciado": "Após separar os precipitados e sobrenadantes de uma amostra aquosa desconhecida, o laboratório registrou quatro observações confirmatórias. Associe cada comportamento experimental ao cátion correspondente.",
+    "itens": [
+      {
+        "id": "obs_agua_quente",
+        "texto": "O cloreto branco dissolve-se ao aquecer em água fervente e gera precipitado amarelo de cromato ao receber \\ce{CrO4^2-}"
+      },
+      {
+        "id": "obs_nh3_escurece",
+        "texto": "O cloreto branco escurece para massa cinza-escura com \\ce{NH3} aquosa, formando \\ce{Hg(l)} metálico preto e \\ce{HgNH2Cl(s)} branco"
+      },
+      {
+        "id": "obs_naoh_excesso",
+        "texto": "O hidróxido branco gelatinoso redissolve-se em excesso de \\ce{NaOH}, formando o hidroxicomplexo anfótero solúvel \\ce{[M(OH)4]^2-}"
+      },
+      {
+        "id": "obs_scn_vermelho",
+        "texto": "Em meio ácido, produz coloração vermelho-sangue intensa em solução ao reagir com tiocianato (\\ce{SCN-})"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "pb2",
+        "texto": "\\ce{Pb^2+} (Grupo I)"
+      },
+      {
+        "id": "hg22",
+        "texto": "\\ce{Hg2^2+} (Grupo I)"
+      },
+      {
+        "id": "zn2",
+        "texto": "\\ce{Zn^2+} (Grupo III)"
+      },
+      {
+        "id": "fe3",
+        "texto": "\\ce{Fe^3+} (Grupo III)"
+      }
+    ],
+    "resposta": {
+      "obs_agua_quente": "pb2",
+      "obs_nh3_escurece": "hg22",
+      "obs_naoh_excesso": "zn2",
+      "obs_scn_vermelho": "fe3"
+    },
+    "dicas": [
+      "Dos três cloretos do Grupo I (\\ce{AgCl}, \\ce{Hg2Cl2} e \\ce{PbCl2}), apenas um aumenta expressivamente a solubilidade em água a 100 °C.",
+      "Na ação da amônia sobre o calomelano (\\ce{Hg2Cl2}), o mercúrio(I) sofre desproporcionamento redox em mercúrio(0) e mercúrio(II).",
+      "Compare a fórmula do hidroxicomplexo com carga $2-$ (\\ce{[Zn(OH)4]^2-}) com a reação colorimétrica clássica de \\ce{Fe^3+} com \\ce{SCN-}."
+    ],
+    "resolucao": "Cada observação identifica inequivocamente um cátion: \\ce{PbCl2} tem solubilidade sensível à temperatura (0,66% m/m a 0 °C contra 3,42% m/m a 100 °C no CRC) e, uma vez extraído a quente, confirma-se como \\ce{PbCrO4} amarelo ($K_{ps} = 3 \\times 10^{-13}$); \\ce{Hg2Cl2} desproporciona em \\ce{NH3} aquosa gerando \\ce{Hg(l)} preto finamente dividido misturado ao \\ce{HgNH2Cl(s)} branco; \\ce{Zn(OH)2} é um hidróxido anfótero que se dissolve em excesso de \\ce{OH-} formando \\ce{[Zn(OH)4]^2-} ($\\log \\beta_4 = 15{,}5$); e \\ce{Fe^3+} coordena \\ce{SCN-} em meio ácido originando o complexo solúvel vermelho-sangue \\ce{[Fe(SCN)(H2O)5]^2+} ($K_f = 1{,}05 \\times 10^3$), enquanto o hidróxido \\ce{Fe(OH)3} não é anfótero e permanece insolúvel em \\ce{NaOH}.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins e Jones, Princípios de Química, 2002, Seção 11.16, p. 593–594 (Fig. 11.23); Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., 2005, Seção 21.13, p. 640; Miessler, 5ª ed., p. 349 [Fe(SCN)(H₂O)₅]²⁺; Skoog, 8ª ed., Seção 13F, p. 364–365, e Apêndices 2 e 4, p. A-7, A-8 e A-11",
+      "dados": "Solubilidade térmica do PbCl₂: CRC Handbook, p. 8-118; Kps(PbCrO₄) = 3×10⁻¹³ e log β₄([Zn(OH)₄]²⁻) = 15,5: Skoog Ap. 2 e 4, p. A-7 e A-11; Kf([Fe(SCN)]²⁺) = 1,05×10³: Skoog p. 364"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analise-qualitativa-04",
+    "tipo": "multipla",
+    "modulo": "analise-qualitativa",
+    "enunciado": "Ao iniciar a análise qualitativa de uma solução contendo cátions de todos os cinco grupos analíticos (\\ce{Ag+}, \\ce{Cu^2+}, \\ce{Fe^3+}, \\ce{Ba^2+} e \\ce{Na+}), um estudante pula os Grupos I, II e III e adiciona solução de \\ce{(NH4)2CO3} logo na primeira etapa. Qual erro químico inviabiliza a análise nesse procedimento?",
+    "alternativas": [
+      {
+        "texto": "O íon carbonato não é seletivo e precipita simultaneamente cátions dos Grupos I, II, III e IV como carbonatos, carbonatos básicos ou hidróxidos, gerando uma mistura sólida indecifrável.",
+        "correta": true,
+        "porque": "Correto. Como destaca Skoog (Seção 30A.3, p. 920), carbonatos são precipitantes pouco seletivos que exigem separações prévias: além de \\ce{BaCO3} ($K_{ps} = 5{,}0 \\times 10^{-9}$), o meio alcalino de \\ce{CO3^2-} precipita \\ce{Ag2CO3} ($8{,}1 \\times 10^{-12}$), \\ce{Fe(OH)3} ($2 \\times 10^{-39}$) e espécies básicas de cobre, inviabilizando o isolamento por grupos."
+      },
+      {
+        "texto": "O carbonato de amônio torna o meio fortemente ácido e dissolve o \\ce{AgCl} antes mesmo que a prata possa ser precipitada.",
+        "correta": false,
+        "porque": "Incorreto por dois motivos: primeiro, soluções de \\ce{(NH4)2CO3} não são fortemente ácidas (o carbonato é base de Brønsted com $pK_{a2}(\\ce{H2CO3}) = 10{,}33$ e $pK_a(\\ce{NH4+}) = 9{,}25$, mantendo pH básico); segundo, nem sequer foi adicionado cloreto antes, logo não há \\ce{AgCl} formado."
+      },
+      {
+        "texto": "O íon \\ce{CO3^2-} reduz imediatamente o \\ce{Cu^2+} e o \\ce{Fe^3+} a metais elementares, impedindo que precipitem como sulfetos nas etapas seguintes.",
+        "correta": false,
+        "porque": "Incorreto. O íon carbonato não é um agente redutor capaz de reduzir \\ce{Cu^2+} ou \\ce{Fe^3+} a metal zero; o problema real é a precipitação prematura e simultânea de carbonatos e hidróxidos pouco solúveis."
+      },
+      {
+        "texto": "O reagente precipita exclusivamente o \\ce{Na+} como \\ce{Na2CO3}, contaminando o sobrenadante do Grupo V com os cátions alcalino-terrosos.",
+        "correta": false,
+        "porque": "Incorreto. O \\ce{Na2CO3} é altamente solúvel em água (CRC Solubility Chart, p. 8-117), razão pela qual o \\ce{Na+} permanece no sobrenadante até o Grupo V; quem precipita com \\ce{CO3^2-} são os cátions alcalino-terrosos (\\ce{Ba^2+}) e quase todos os metais pesados e de transição dos grupos anteriores."
+      }
+    ],
+    "dicas": [
+      "Consulte os valores de $K_{ps}$ dos carbonatos e hidróxidos de cátions como \\ce{Ag+}, \\ce{Fe^3+}, \\ce{Cu^2+} e \\ce{Ba^2+}: apenas \\ce{BaCO3} tem $K_{ps}$ baixo?",
+      "Lembre-se do efeito do pH de uma solução de carbonato ($\\ce{CO3^2-}$ + \\ce{H2O} <=> \\ce{HCO3-} + \\ce{OH-}$) sobre cátions de carga elevada como \\ce{Fe^3+}.",
+      "A marcha analítica funciona de agentes mais seletivos (como \\ce{Cl-} e \\ce{H2S} em pH controlado) para agentes menos seletivos (como \\ce{CO3^2-})."
+    ],
+    "resolucao": "Na marcha sistemática de cátions, a ordem dos reagentes segue uma hierarquia de seletividade decrescente. O íon carbonato (\\ce{CO3^2-}) forma sais insolúveis ou hidróxidos/carbonatos básicos com praticamente todos os cátions metálicos, exceto os metais alcalinos e o íon amônio (Skoog, Seção 30A.3, p. 920). Se \\ce{(NH4)2CO3} for adicionado à amostra original antes de remover o Grupo I (\\ce{Cl-}), o Grupo II (\\ce{H2S} em meio ácido) e o Grupo III (\\ce{S^2-}/\\ce{OH-} em meio básico), \\ce{Ag+}, \\ce{Cu^2+}, \\ce{Fe^3+} e \\ce{Ba^2+} precipitam juntos no mesmo tubo, destruindo o esquema de separação por grupos.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 30A.3, p. 920, e Apêndice 2, p. A-7 a A-8; CRC Handbook, p. 8-43 e p. 8-117",
+      "dados": "Kps (25 °C) de Skoog Apêndice 2: Ag₂CO₃ 8,1×10⁻¹², BaCO₃ 5,0×10⁻⁹, Fe(OH)₃ 2×10⁻³⁹; pKa₂(H₂CO₃) = 10,33 e pKa(NH₄⁺) = 9,25 de CRC p. 8-43"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analise-qualitativa-05",
+    "tipo": "multipla",
+    "modulo": "analise-qualitativa",
+    "enunciado": "Uma solução aquosa incolor obtida pela dissolução de um único sal de sódio apresenta três respostas experimentais: (i) não libera gás nem efervescência ao receber \\ce{HCl} diluído; (ii) forma um precipitado branco denso quando tratada com \\ce{BaCl2} em meio neutro; e (iii) esse precipitado branco permanece insolúvel após adição de \\ce{HNO3} diluído. Qual ânion está presente na amostra?",
+    "alternativas": [
+      {
+        "texto": "Sulfato (\\ce{SO4^2-})",
+        "correta": true,
+        "porque": "Correto. O íon \\ce{SO4^2-} não gera gás com \\ce{HCl} e forma \\ce{BaSO4} branco ($K_{ps} = 1{,}1 \\times 10^{-10}$ no Skoog; $1{,}08 \\times 10^{-10}$ no CRC). Como o \\ce{HSO4-} é um ácido moderadamente forte ($pK_{a2}(\\ce{H2SO4}) = 1{,}99$ no CRC), a protonação em \\ce{HNO3} diluído é fraca demais para deslocar o equilíbrio de solubilidade de modo apreciável, mantendo o \\ce{BaSO4} insolúvel."
+      },
+      {
+        "texto": "Fosfato (\\ce{PO4^3-})",
+        "correta": false,
+        "porque": "Incorreto. Embora o fosfato também não libere gás com \\ce{HCl} e forme precipitado branco de \\ce{Ba3(PO4)2} em meio neutro/alcalino, o \\ce{PO4^3-} é base conjugada de ácido muito fraco ($pK_{a3} = 12{,}32$ no CRC), de modo que \\ce{HNO3} diluído protona o ânion e redissolve completamente o precipitado."
+      },
+      {
+        "texto": "Carbonato (\\ce{CO3^2-})",
+        "correta": false,
+        "porque": "Incorreto por duas evidências: primeiro, \\ce{CO3^2-} reage imediatamente com \\ce{HCl} diluído liberando bolhas de \\ce{CO2(g)}; segundo, o \\ce{BaCO3} ($K_{ps} = 5{,}0 \\times 10^{-9}$) dissolve-se facilmente em \\ce{HNO3} diluído com efervescência."
+      },
+      {
+        "texto": "Nitrato (\\ce{NO3-})",
+        "correta": false,
+        "porque": "Incorreto. O nitrato de bário, \\ce{Ba(NO3)2}, é um sal solúvel em água ($K_{sp} = 4{,}64 \\times 10^{-3}$ no CRC), portanto a adição de \\ce{BaCl2} não produz nenhum precipitado."
+      }
+    ],
+    "dicas": [
+      "O ensaio (i) com \\ce{HCl} diluído elimina imediatamente ânions de ácidos voláteis ou instáveis que liberam gases (como \\ce{CO2}, \\ce{SO2} ou \\ce{H2S}).",
+      "Tanto \\ce{BaSO4}, quanto \\ce{BaCO3} e \\ce{Ba3(PO4)2} são brancos em meio neutro/alcalino; o que decide o teste (iii) é a força ácida do ácido conjugado do ânion.",
+      "Compare $pK_{a2}(\\ce{H2SO4}) = 1{,}99$ com $pK_{a3}(\\ce{H3PO4}) = 12{,}32$: qual dos dois ânions é facilmente protonado pelo \\ce{HNO3} diluído?"
+    ],
+    "resolucao": "A ausência de desprendimento gasoso com \\ce{HCl} diluído descarta \\ce{CO3^2-} (que liberaria \\ce{CO2(g)}). A precipitação com \\ce{BaCl2} descarta \\ce{NO3-}, cujo sal de bário é solúvel. Entre os sais brancos de bário pouco solúveis, \\ce{Ba3(PO4)2} (e \\ce{BaCO3}) dissolvem-se em \\ce{HNO3} diluído porque \\ce{PO4^3-} ($pK_{a3} = 12{,}32$) e \\ce{CO3^2-} ($pK_{a2} = 10{,}33$) são bases fortes o suficiente para serem protonadas por \\ce{H3O+}. Já \\ce{BaSO4} ($K_{ps} = 1{,}1 \\times 10^{-10}$) resiste ao \\ce{HNO3} diluído porque \\ce{SO4^2-} é uma base muito fraca ($pK_{a2} = 1{,}99$), tornando a dissolução desprezível (CRC Solubility Chart, p. 8-115; Skoog, p. 285 e A-8).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 11A, p. 285–286, e Apêndices 2 e 3, p. A-7 a A-10; CRC Handbook, p. 8-43, 8-115 e PDF p. 1313; Atkins e Jones, Princípios de Química, 2002, Seção 11.14, p. 590",
+      "dados": "pKa₂(H₂SO₄) = 1,99, pKa₃(H₃PO₄) = 12,32 e pKa₂(H₂CO₃) = 10,33: CRC p. 8-43; Kps(BaSO₄) = 1,1×10⁻¹⁰ (Skoog p. A-8) / 1,08×10⁻¹⁰ (CRC PDF p. 1313); Ksp(Ba(NO₃)₂) = 4,64×10⁻³ (CRC PDF p. 1313); solubilidade em ácidos: CRC p. 8-115"
+    },
+    "revisao": "ia"
+  }
+]

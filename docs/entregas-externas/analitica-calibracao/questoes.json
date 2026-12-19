@@ -1,0 +1,217 @@
+[
+  {
+    "tipo": "arrastar",
+    "modulo": "calibracao-e-validacao",
+    "enunciado": "Associe cada situação analítica real à estratégia de calibração ou controle mais adequada para evitar viés sistemático.",
+    "itens": [
+      {
+        "id": "xarope",
+        "texto": "Dosagem de zinco em xarope farmacêutico viscoso, cuja matriz altera a taxa de aspiração no nebulizador em relação à água pura"
+      },
+      {
+        "id": "cg-manual",
+        "texto": "Quantificação de ésteres voláteis por cromatografia gasosa com injeção manual por microsseringa sujeita a variações de volume entre corridas"
+      },
+      {
+        "id": "agua-tratada",
+        "texto": "Determinação de fluoreto em água potável tratada, com baixa carga orgânica e comportamento físico-químico equivalente ao dos padrões aquosos"
+      },
+      {
+        "id": "reagente-impuro",
+        "texto": "Análise de traços de cálcio após digestão ácida usando ácido nítrico comercial que contém pequena contaminação residual desse metal"
+      }
+    ],
+    "alvos": [
+      {
+        "id": "adicao-de-padrao",
+        "texto": "Método da adição de padrão"
+      },
+      {
+        "id": "padrao-interno",
+        "texto": "Método do padrão interno"
+      },
+      {
+        "id": "curva-externa",
+        "texto": "Curva de calibração externa"
+      },
+      {
+        "id": "branco-de-reagentes",
+        "texto": "Branco de reagentes"
+      }
+    ],
+    "resposta": {
+      "xarope": "adicao-de-padrao",
+      "cg-manual": "padrao-interno",
+      "agua-tratada": "curva-externa",
+      "reagente-impuro": "branco-de-reagentes"
+    },
+    "dicas": [
+      "Identifique primeiro qual é a fonte do erro em cada caso: composição da amostra (efeito de matriz), variação instrumental entre injeções ou contaminação vinda dos insumos.",
+      "Quando a matriz modifica a inclinação da curva (como a viscosidade no nebulizador), os padrões precisam experimentar exatamente a mesma matriz da amostra.",
+      "Oscilações multiplicativas de volume injetado afetam igualmente duas substâncias na mesma solução: a razão entre dois sinais cancela a flutuação."
+    ],
+    "resolucao": "Cada cenário exige uma defesa específica contra erro sistemático ou flutuação multiplicativa: (1) no xarope viscoso, a matriz muda a eficiência de nebulização e altera a sensibilidade (efeito de matriz), exigindo o método da adição de padrão sobre alíquotas da própria amostra (Skoog-Fund8, p. 211 e 216–218; Skoog-Inst5, p. 30); (2) na injeção manual em CG, a variação de volume de corrida para corrida multiplica igualmente analito e referência, sendo compensada pela razão com um padrão interno ausente na amostra (Skoog-Fund8, p. 214–216; Skoog-Inst5, p. 31); (3) na água potável limpa, sem interferentes de matriz significativos, padrões externos aquosos são suficientes e mais econômicos (Skoog-Fund8, p. 198 e 210–211); (4) traços de cálcio vindos do ácido nítrico de digestão devem ser medidos e descontados por um branco de reagentes preparado com todos os insumos sem a amostra (Skoog-Fund8, p. 210–211).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 8, p. 198 e 210–218; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., Cap. 1, p. 29–31",
+      "dados": "cenários inéditos elaborados para o Chem Livre a partir dos critérios de seleção de calibração"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "calibracao-e-validacao",
+    "enunciado": "Na calibração espectrofotométrica de um corante alimentar em seis padrões aquosos ($2{,}0; 4{,}0; 6{,}0; 8{,}0; 10{,}0$ e $12{,}0\\text{ mg L}^{-1}$), obtiveram-se absorbâncias de $0{,}164; 0{,}352; 0{,}533; 0{,}703; 0{,}854$ e $0{,}987$. A regressão por mínimos quadrados gerou $A = 0{,}0827\\,c + 0{,}0197$ com $R^2 = 0{,}996$, porém os resíduos ($y_i - \\hat{y}_i$) foram $-0{,}021; +0{,}001; +0{,}017; +0{,}021; +0{,}007$ e $-0{,}026$. O que esse padrão de resíduos indica?",
+    "alternativas": [
+      {
+        "texto": "Falta de ajuste linear com perda de linearidade na faixa superior (acima do LOL), apesar do $R^2$ alto.",
+        "correta": true,
+        "porque": "Os resíduos não se distribuem aleatoriamente em torno de zero: formam um arco parabólico côncavo para baixo (negativos nos extremos e positivos no centro). Isso denuncia curvatura da resposta — típica de desvio negativo acima do limite de linearidade (LOL) — que um R² elevado (0,996) mascara (Skoog-Fund8, p. 204–205, 210 e 219)."
+      },
+      {
+        "texto": "A calibração é plenamente linear, pois $R^2 = 0{,}996$ supera $0{,}99$ e os sinais alternam em torno da reta por ruído aleatório.",
+        "correta": false,
+        "porque": "Erro clássico: confiar apenas em R² próximo de 1. O R² mede a fração da variância total explicada pela regressão, mas não distingue ruído aleatório de curvatura sistemática pequena frente à amplitude total do sinal. Resíduos ordenados em arco (−−++−−) não são aleatórios."
+      },
+      {
+        "texto": "Contaminação constante do branco analítico, cuja correção eliminaria a curvatura dos resíduos.",
+        "correta": false,
+        "porque": "Um erro constante no branco desloca todos os sinais medidos na mesma quantidade, alterando o coeficiente linear b, mas não entorta a reta nem produz resíduos parabólicos."
+      },
+      {
+        "texto": "Efeito de matriz causado pelos concomitantes da amostra desconhecida durante a leitura dos padrões.",
+        "correta": false,
+        "porque": "A curva foi construída apenas com padrões aquosos do corante, sem amostra presente; logo, não há concomitantes de matriz atuando nesses seis pontos. Além disso, um efeito de matriz puramente proporcional altera a inclinação m mantendo a linearidade."
+      }
+    ],
+    "dicas": [
+      "Observe a sequência dos sinais dos resíduos ao longo da concentração crescente: negativo, positivo, positivo, positivo, positivo, negativo.",
+      "Em uma regressão linear adequada, os resíduos devem oscilar sem tendência em torno de zero; um formato em U invertido significa que a resposta física está curvando para baixo nos valores maiores.",
+      "O R² avalia quanto da variação total de y acompanha x, mas pode continuar acima de 0,99 mesmo quando a curva já ultrapassou o limite de linearidade (LOL)."
+    ],
+    "resolucao": "Embora R² = 0,996 pareça excelente, a inspeção dos resíduos (yᵢ − ŷᵢ) expõe um padrão sistemático em arco parabólico: negativos nas extremidades (−0,021 em 2,0 mg L⁻¹ e −0,026 em 12,0 mg L⁻¹) e positivos na região intermediária (+0,017 e +0,021 em 6,0 e 8,0 mg L⁻¹). Isso mostra que a resposta real perde inclinação em concentrações elevadas, ultrapassando o limite de linearidade (LOL) e invalidando o ajuste linear simples em toda a faixa. A conduta correta é restringir a curva à região estritamente linear (ou diluir amostras concentradas) antes de interpolar (Skoog-Fund8, Cap. 8, p. 204–205, 210 e 219).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 8, Seção 8C.2 e 8D.2, p. 204–205, 210 e 219",
+      "dados": "conjunto inédito de 6 pontos (x = 2,0 a 12,0 mg/L; y = 0,164 a 0,987) com ajuste MQO verificado: m = 0,08273, b = 0,01973, R² = 0,9961"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "slider",
+    "modulo": "calibracao-e-validacao",
+    "enunciado": "Para quantificar $\\ce{Cu^{2+}}$ em um efluente industrial com forte efeito de matriz pelo método da adição de padrão a volume final constante, transferiram-se alíquotas idênticas do efluente para cinco balões de mesmo volume, adicionando-se concentrações conhecidas de padrão ($c_{\\text{adic}}$ no volume final de $0{,}0; 2{,}0; 4{,}0; 6{,}0$ e $8{,}0\\text{ mg L}^{-1}$). As leituras corrigidas pelo branco foram $0{,}305; 0{,}478; 0{,}644; 0{,}818$ e $0{,}985$. Ajuste o controle para a concentração $c_x$ na solução do balão sem adição (lida como $|x_{\\text{int}}|$ na extrapolação da reta $S = m\\,c_{\\text{adic}} + b$ até $S = 0$).",
+    "min": 0,
+    "max": 8,
+    "passo": 0.1,
+    "unidade": "mg/L",
+    "resposta": 3.6,
+    "tolerancia": 0.2,
+    "dicas": [
+      "Em volume final fixo, o gráfico do sinal S contra a concentração adicionada c_adic é uma reta S = m·c_adic + b, em que b representa o sinal do analito vindo apenas da amostra.",
+      "Quando S = 0 na extrapolação à esquerda do eixo vertical, tem-se c_adic = −b/m = −c_x, isto é, c_x = b/m.",
+      "Estime a inclinação média entre os pontos: de 0,0 a 8,0 mg/L, o sinal sobe cerca de 0,680 unidades, dando m ≈ 0,085 L/mg; com b ≈ 0,306, divida b por m."
+    ],
+    "resolucao": "Pelo método dos mínimos quadrados aplicado aos cinco pares (c_adic, S) = (0,0; 0,305), (2,0; 0,478), (4,0; 0,644), (6,0; 0,818) e (8,0; 0,985), obtém-se inclinação m = 0,0850 L mg⁻¹ e intercepto vertical b = 0,3060 (R² = 0,99995). Como a matriz é idêntica em todos os balões de mesmo volume final, a resposta obedece a S = m(c_x + c_adic) = m·c_adic + m·c_x, logo o intercepto horizontal em S = 0 ocorre em c_adic = −c_x = −b/m = −0,3060 / 0,0850 = −3,60 mg L⁻¹. Portanto, a concentração desconhecida na solução do balão sem adição é c_x = 3,6 mg L⁻¹ (Skoog-Fund8, p. 216–218 e 803–804; Skoog-Inst5, p. 30).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 8, p. 216–218 e Cap. 26, p. 803–804; Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., Cap. 1, Seção 1E-2, p. 29–30",
+      "dados": "dados inéditos gerados e verificados por regressão MQO: m = 0,08500, b = 0,30600, c_x = b/m = 3,60 mg/L"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "multipla",
+    "modulo": "calibracao-e-validacao",
+    "enunciado": "Dois procedimentos espectrofotométricos lineares foram avaliados para quantificar nitrito na mesma faixa de concentração. O Método A apresentou reta com inclinação $m_A = 0{,}480\\text{ L mg}^{-1}$ e desvio-padrão das leituras de sinal $s_{S,A} = 0{,}024$. O Método B apresentou inclinação menor, $m_B = 0{,}270\\text{ L mg}^{-1}$, porém com $s_{S,B} = 0{,}0060$. Comparando a sensibilidade de calibração ($m$) e a sensibilidade analítica de Mandel ($\\gamma = m/s_S$), qual conclusão é correta?",
+    "alternativas": [
+      {
+        "texto": "O Método A possui maior sensibilidade de calibração ($m$), mas o Método B possui maior sensibilidade analítica ($\\gamma_B = 45\\text{ L mg}^{-1}$ contra $\\gamma_A = 20\\text{ L mg}^{-1}$), discriminando melhor pequenas diferenças de concentração.",
+        "correta": true,
+        "porque": "A sensibilidade de calibração m avalia apenas a inclinação da reta (m_A = 0,480 > m_B = 0,270), ignorando o ruído instrumental. A sensibilidade analítica γ = m/s_S inclui a precisão da medida: γ_A = 0,480/0,024 = 20,0 L mg⁻¹ e γ_B = 0,270/0,0060 = 45,0 L mg⁻¹. Como γ_B é mais que o dobro de γ_A, o Método B separa concentrações próximas com maior confiabilidade (Skoog-Inst5, p. 26–27)."
+      },
+      {
+        "texto": "O Método A é superior para distinguir concentrações vizinhas porque sua inclinação $m_A$ é quase o dobro de $m_B$, independentemente de $s_S$.",
+        "correta": false,
+        "porque": "Desconsidera a incerteza do sinal medido: uma curva mais inclinada com ruído quatro vezes maior (0,024 contra 0,0060) produz mais sobreposição entre leituras de concentrações próximas."
+      },
+      {
+        "texto": "O Método B apresenta $\\gamma_B$ menor porque o desvio-padrão do sinal entra no numerador da definição de sensibilidade analítica.",
+        "correta": false,
+        "porque": "Inverte a definição de Mandel e Stiehler (Eq. 1-3 de Skoog-Inst5, p. 26): γ = m/s_S, com s_S no denominador. Quanto menor o ruído s_S para uma dada inclinação m, maior é γ."
+      },
+      {
+        "texto": "Os dois métodos discriminam concentrações de forma idêntica, pois basta ajustar o ganho eletrônico do detector no Método B para igualar $m_A$.",
+        "correta": false,
+        "porque": "Aumentar o ganho eletrônico multiplica simultaneamente m e s_S pelo mesmo fator, deixando γ = m/s_S praticamente inalterado (Skoog-Inst5, p. 26). Não se cria sensibilidade analítica apenas amplificando o sinal."
+      }
+    ],
+    "dicas": [
+      "Separe as duas definições: a sensibilidade de calibração (IUPAC) é apenas a inclinação m; a sensibilidade analítica de Mandel é γ = m / s_S.",
+      "Calcule γ_A = 0,480 / 0,024 e γ_B = 0,270 / 0,0060 e compare os dois quocientes.",
+      "Lembre por que γ = m / s_S foi proposta: amplificar o sinal eletrônico aumenta m e s_S juntos, sem melhorar a capacidade de distinguir concentrações próximas."
+    ],
+    "resolucao": "Pela definição IUPAC de sensibilidade de calibração, o Método A vence (m_A = 0,480 L mg⁻¹ > m_B = 0,270 L mg⁻¹). Porém, para saber qual método distingue menores variações de concentração, calcula-se a sensibilidade analítica γ = m / s_S (Skoog-Inst5, Eq. 1-3, p. 26–27; Skoog-Fund8, p. 218): γ_A = 0,480 / 0,024 = 20,0 L mg⁻¹ e γ_B = 0,270 / 0,0060 = 45,0 L mg⁻¹. O Método B tem mais que o dobro de sensibilidade analítica porque seu ruído instrumental é quatro vezes menor, compensando com folga a inclinação menor.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., Cap. 1, Seção 1D-2, p. 26–27 (Eq. 1-3); Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 8, Seção 8D.1, p. 218",
+      "dados": "valores inéditos criados para o exercício: Método A (m = 0,480; s_S = 0,024 → γ = 20,0) e Método B (m = 0,270; s_S = 0,0060 → γ = 45,0)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "tipo": "diagrama",
+    "modulo": "calibracao-e-validacao",
+    "enunciado": "Um método fluorimétrico tem inclinação $m = 0{,}10\\text{ L }\\mu\\text{g}^{-1}$, desvio-padrão do branco $s_{\\text{br}} = 0{,}0040$ unidades de sinal e inicia desvio de 5% em relação à reta extrapolada a partir de $100\\ \\mu\\text{g L}^{-1}$. Complete as quatro lacunas da curva resposta × concentração.",
+    "lacunas": [
+      {
+        "rotulo": "Limite de detecção (LOD = 3 s_br / m):",
+        "opcoes": [
+          "0,040 µg/L",
+          "0,12 µg/L",
+          "0,40 µg/L"
+        ],
+        "correta": "0,12 µg/L"
+      },
+      {
+        "rotulo": "Limite de quantificação (LOQ = 10 s_br / m):",
+        "opcoes": [
+          "0,12 µg/L",
+          "0,40 µg/L",
+          "1,2 µg/L"
+        ],
+        "correta": "0,40 µg/L"
+      },
+      {
+        "rotulo": "Intervalo que delimita a faixa dinâmica útil de trabalho:",
+        "opcoes": [
+          "de 0 até o LOD",
+          "do LOD até o LOQ",
+          "do LOQ até o LOL"
+        ],
+        "correta": "do LOQ até o LOL"
+      },
+      {
+        "rotulo": "Critério que marca o limite de linearidade (LOL = 100 µg/L):",
+        "opcoes": [
+          "desvio de 5% da resposta em relação à reta linear",
+          "desvio-padrão relativo das leituras igual a 100%",
+          "sinal do branco iguala o sinal do padrão mais concentrado"
+        ],
+        "correta": "desvio de 5% da resposta em relação à reta linear"
+      }
+    ],
+    "dicas": [
+      "Calcule primeiro s_br / m = 0,0040 / 0,10 = 0,040 µg/L; multiplique por k = 3 para o LOD e por k = 10 para o LOQ.",
+      "No LOD o desvio-padrão relativo ainda é próximo de 100% (detecção qualitativa); a quantificação confiável só começa no LOQ e termina quando a curva perde linearidade no LOL.",
+      "Em Skoog-Fund8 (Seção 8D.2) e Skoog-Inst5 (Fig. 1-7), a faixa dinâmica útil vai do LOQ até o LOL."
+    ],
+    "resolucao": "Com s_br = 0,0040 e m = 0,10 L µg⁻¹: (1) LOD = 3 × 0,0040 / 0,10 = 0,12 µg/L (0,040 µg/L seria apenas 1·s_br/m, sem fator k = 3); (2) LOQ = 10 × 0,0040 / 0,10 = 0,40 µg/L (1,2 µg/L superestima por um fator de 3); (3) a faixa dinâmica útil estende-se do LOQ (0,40 µg/L, DPR ≈ 30%) até o LOL (100 µg/L, pouco mais de duas ordens de grandeza), pois abaixo do LOD não há detecção confiável e entre LOD e LOQ detecta-se presença sem precisão quantitativa adequada; (4) o LOL corresponde tipicamente a um afastamento de 5% da resposta em relação à reta linear (DPR = 100% ocorre no LOD, não no LOL) (Skoog-Inst5, Tab. 1-3 p. 26 e Fig. 1-7 p. 27–28; Skoog-Fund8, p. 218–219).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., Cap. 1, Seção 1D-2, p. 26–28 (Tab. 1-3, Eq. 1-4 e Fig. 1-7); Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 8, Seção 8D.1–8D.2, p. 218–219 (Eq. 8.22)",
+      "dados": "parâmetros inéditos (m = 0,10 L/µg; s_br = 0,0040; LOL = 100 µg/L → LOD = 0,12 µg/L e LOQ = 0,40 µg/L)"
+    },
+    "revisao": "ia"
+  }
+]

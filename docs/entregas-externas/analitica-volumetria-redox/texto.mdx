@@ -1,0 +1,246 @@
+---
+numero: 9
+titulo: "Equilíbrio eletroquímico e volumetria redox"
+slug: volumetria-redox
+area: redox
+resumo: "Curvas de potencial por Nernst (simétricas e assimétricas), potenciais formais, indicadores redox gerais e específicos, redutores de Walden e Jones, oxidantes clássicos e iodometria."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 9 de Química Analítica (/analitica/volumetria-redox) no formato "visual primeiro".
+  Entrega externa preparada em docs/entregas-externas/analitica-volumetria-redox/ para integração pelo Claude Code (sem editar src/).
+  Cada <Cena> tem figura interativa, <Legenda> com até 50 palavras e fundamentação completa em <EntendaMelhor>
+  com páginas impressas conferidas em referencias-texto/. Texto 100% autoral em pt-BR (padrão ensino superior).
+
+  Base bibliográfica conferida em referencias-texto/:
+  - Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (ed. espanhol, Thomson):
+    Cap. 18, Seção 18C.7 (p. 523–525);
+    Cap. 19, Seções 19C–19E (p. 543–563; Recuadro 19.2 p. 544–545; Tab. 19.2 p. 551; Recuadro 19.3 p. 555–558;
+    Recuadro 19.4 p. 560; Tab. 19.3 [impressa como 19.5 na ed. esp.] p. 562);
+    Cap. 20, Seções 20A–20C (p. 569–591; Tab. 20.1 p. 570; Tab. 20.2 p. 574; Tab. 20.3 p. 575; Tab. 20.4 p. 578;
+    Tab. 20.5 p. 581; Tab. 20.6 p. 585; Probl. 20.53 p. 595);
+    Cap. 21, Seções 21B.1–21B.2 (p. 599–601, Tab. 21.1 p. 600);
+    Apêndice 5 (p. A-13 a A-15) e Glossário (p. G-13).
+  - Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (Bookman, 2002): Apêndice 3 (p. 772–774).
+  - CRC Handbook of Chemistry and Physics (texto local © 2000 CRC Press LLC):
+    "Electrochemical Series" (PDF p. 1217–1221; página impressa [PENDENTE_FONTE]).
+
+  Componentes previstos para integração:
+  - Do contrato (Seção 3): CurvaRedoxNernstViva (Cena 1 e Cena 2 com modo="potencial-formal"),
+    ComparadorJonesWalden (Cena 4), CicloIodometricoAmido (Cena 6).
+  - Reaproveitamento existente: FormulaViva (Cena 3).
+  - Complemento planejado para completar as 6 figuras distintas: ComparadorOxidantesPadrao (Cena 5).
+  - Os componentes Cena, Legenda, EntendaMelhor e Termo chegam ao MDX sem import;
+    questões em src/content/questoes/volumetria-redox-01..05.json.
+*/}
+
+import CurvaRedoxNernstViva from '../../components/analitica-volumetria-redox/CurvaRedoxNernstViva.svelte';
+import ComparadorJonesWalden from '../../components/analitica-volumetria-redox/ComparadorJonesWalden.svelte';
+import ComparadorOxidantesPadrao from '../../components/analitica-volumetria-redox/ComparadorOxidantesPadrao.svelte';
+import CicloIodometricoAmido from '../../components/analitica-volumetria-redox/CicloIodometricoAmido.svelte';
+import FormulaViva from '../../components/visuais/FormulaViva.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="curva-redox-nernst" titulo="Curva potencial × volume: simetria, diluição e assimetria estequiométrica" ancora>
+  <CurvaRedoxNernstViva
+    client:visible
+    analito="Fe2+"
+    titulante="Ce4+"
+    meio="H2SO4"
+    descricao="Simulador interativo da curva de potencial do sistema (E versus EPH, em volts) em função do volume de titulante oxidante adicionado. Permite alternar o analito (Fe²⁺ ou U⁴⁺), o oxidante (Ce⁴⁺, MnO₄⁻ ou Cr₂O₇²⁻), o meio ácido (HClO₄, H₂SO₄ ou H₃PO₄) e o fator de diluição, exibindo a independência da curva frente à diluição, o deslocamento assimétrico do ponto de equivalência quando n_A ≠ n_B e as faixas de viragem dos indicadores redox."
+  />
+  <Legenda>
+    Varie a diluição e compare $\text{Fe}^{2+}$ com $\text{U}^{4+}$ ou $\text{MnO}_4^-$: os volumes se cancelam na <Termo id="equacao-de-nernst">equação de Nernst</Termo>, tornando a curva insensível à diluição, mas estequiometrias $n_A \neq n_B$ deslocam o ponto de equivalência para o par que transfere mais elétrons.
+  </Legenda>
+  <EntendaMelhor titulo="Construção por regiões, equilíbrio $K_{\text{eq}}$ e curvas assimétricas">
+    Em uma titulação redox rápida e reversível, todas as semirreações atingem o mesmo potencial de eletrodo a cada gota adicionada: $E_{\text{analito}} = E_{\text{titulante}} = E_{\text{sistema}}$ *(Skoog-Fund8, Cap. 19, Seção 19D.1, p. 547)*. Embora qualquer dos dois pares forneça o mesmo valor, escolher o par cujas concentrações decorrem diretamente da estequiometria evita cálculos iterativos:
+
+    1. **Antes do ponto de equivalência (PE):** utiliza-se a equação de Nernst do **analito** *(p. 547–548, 550)*. Como o volume total $V_{\text{total}}$ cancela na razão $[\text{Red}]/[\text{Ox}]$, o potencial é independente da diluição inicial, exceto em meios extremamente diluídos *(Seção 19D.2–19D.3, p. 550, 552, 559)*. O potencial exato a $V = 0$ não é definido por faltarem traços conhecidos da forma oxidada *(p. 550)*.
+    2. **Após o PE:** utiliza-se a equação de Nernst do **titulante** em excesso; novamente o volume total se cancela *(p. 547, 551)*.
+    3. **No ponto de equivalência ($E_{\text{PE}}$):** combinam-se as duas equações de Nernst multiplicadas pelos respectivos números de elétrons para cancelar as espécies traço *(p. 548–549)*. Para uma reação $1:1$ como $\text{Fe}^{2+} + \text{Ce}^{4+} \rightleftharpoons \text{Fe}^{3+} + \text{Ce}^{3+}$ em $\text{H}_2\text{SO}_4\ 1{,}0\text{ mol L}^{-1}$, tem-se a média simples $E_{\text{PE}} = (E_{\text{Fe}}^{\circ\prime} + E_{\text{Ce}}^{\circ\prime})/2 = (0{,}68 + 1{,}44)/2 = +1{,}06\text{ V}$ *(Eq. 19.12, p. 548; Tabela 19.2, p. 551)* — curva simétrica em torno do PE *(Fig. 19.3, p. 552)*.
+
+    **Curvas assimétricas e dependência do pH.** Quando $n_A \neq n_B$, a curva torna-se assimétrica e o ponto de inflexão desloca-se para o par com maior número de elétrons *(p. 548–549, 552)*. Na titulação de $\text{U}^{4+}$ com $\text{Ce}^{4+}$ em $\text{H}_2\text{SO}_4\ 1{,}0\text{ mol L}^{-1}$ ($\text{U}^{4+} + 2\text{Ce}^{4+} + 2\text{H}_2\text{O} \rightleftharpoons \text{UO}_2^{2+} + 2\text{Ce}^{3+} + 4\text{H}^+$), resulta $E_{\text{PE}} = \frac{2 E_{\text{U}}^{\circ\prime} + E_{\text{Ce}}^{\circ\prime}}{3} - \frac{0{,}0592}{3}\log\frac{1}{[\text{H}^+]^4} = +0{,}703\text{ V}$ para $[\text{H}^+] = 1{,}0\text{ mol L}^{-1}$ *(Exemplos 19.11–19.12, p. 548–549, 552–555; Tabela 19.2, p. 551)*. Analogamente, na reação $5\text{Fe}^{2+} + \text{MnO}_4^- + 8\text{H}^+ \rightleftharpoons 5\text{Fe}^{3+} + \text{Mn}^{2+} + 4\text{H}_2\text{O}$, a semirreação do $\text{MnO}_4^-$ ($n=5$) recebe peso cinco vezes maior que a do $\text{Fe}^{3+}/\text{Fe}^{2+}$ ($n=1$): $E_{\text{PE}} = \frac{E_{\text{Fe}}^{\circ\prime} + 5 E_{\text{Mn}}^\circ}{6} - \frac{8 \times 0{,}0592}{6}\text{pH}$, aproximando $E_{\text{PE}}$ de $+1{,}51\text{ V}$ em meio fortemente ácido. Um tratamento contínuo para sistemas $1:1$ via frações $\alpha_R/\alpha_O$ e equação mestra inversa aparece no *Recuadro 19.3 (p. 555–558)*.
+
+    **Amplitude do salto e limite cinético.** A magnitude do salto vertical cresce com a constante de equilíbrio da reação, dada a $25\ ^\circ\text{C}$ por $\log K_{\text{eq}} = \frac{ab(E_{\text{ox}}^\circ - E_{\text{red}}^\circ)}{0{,}0592}$ *(Recuadro 19.2, Eq. 19.10, p. 544–545; Seção 19D.3, p. 559–560)* — usando a razão física $2{,}303RT/F \approx 0{,}05916\text{ V}$ a $298{,}15\text{ K}$. Contudo, $K_{\text{eq}}$ elevado não basta se a cinética for lenta: a oxidação de $\text{H}_3\text{AsO}_3$ por $\text{Ce}^{4+}$ tem $K_{\text{eq}} \sim 10^{10}$, mas leva horas sem catalisador *(Recuadro 19.4, p. 560)*.
+
+    **Convenção de referência.** Todos os potenciais deste módulo são expressos em volts versus o **Eletrodo Padrão de Hidrogênio (EPH)**. Em medições experimentais com eletrodo de referência secundário a $25\ ^\circ\text{C}$, soma-se $+0{,}244\text{ V}$ ao potencial medido frente ao eletrodo de calomelanos saturado (ECS; $0{,}2412\text{ V}$ no CRC) ou $+0{,}199\text{ V}$ ao medido frente ao eletrodo saturado de $\text{Ag/AgCl}$ *(Skoog-Fund8, Cap. 21, Seções 21B.1–21B.2, p. 599–601; Tabela 21.1, p. 600; CRC, PDF p. 1218, página impressa [PENDENTE_FONTE])*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="potencial-formal" titulo="Por que o mesmo par redox muda de potencial conforme o ácido?">
+  <CurvaRedoxNernstViva
+    client:visible
+    modo="potencial-formal"
+    analito="Fe2+"
+    titulante="Ce4+"
+    meio="HClO4"
+    descricao="Comparação interativa do potencial formal E°' do par Fe³⁺/Fe²⁺ e do par Ce⁴⁺/Ce³⁺ em diferentes ácidos a 1–2 mol/L (HClO₄, HCl, H₂SO₄ e H₃PO₄), mostrando o deslocamento dos platôs da curva de titulação e a variação do salto de potencial."
+  />
+  <Legenda>
+    Troque o meio entre $\text{HClO}_4$, $\text{HCl}$, $\text{H}_2\text{SO}_4$ e $\text{H}_3\text{PO}_4$: alta força iônica e complexação seletiva afastam o <Termo id="potencial-formal">potencial formal</Termo> $E^{\circ\prime}$ do <Termo id="potencial-padrao-de-reducao">potencial padrão</Termo> $E^\circ$ e redesenham o salto da titulação.
+  </Legenda>
+  <EntendaMelhor titulo="Atividades, complexação competitiva e potencial formal $E^{\circ\prime}$">
+    Previsões feitas apenas com potenciais padrão $E^\circ$ frequentemente divergem da bancada por dois motivos principais *(Skoog-Fund8, Cap. 18, Seção 18C.7, p. 523–525)*: (1) titulações redox ocorrem em soluções com força iônica elevada demais para a equação de Debye–Hückel, onde os coeficientes de atividade diferem muito da unidade; e (2) ligantes do meio ($\text{Cl}^-$, $\text{SO}_4^{2-}$, $\text{PO}_4^{3-}$) ou prótons formam complexos e espécies protonadas de estabilidades distintas com as formas oxidada e reduzida.
+
+    O <Termo id="potencial-formal">potencial formal</Termo> $E^{\circ\prime}$ contorna essas limitações de modo empírico: representa o potencial da semicela frente ao EPH quando a razão das **concentrações analíticas** totais das formas oxidada e reduzida na equação de Nernst vale exatamente $1{,}00$, mantendo fixa e especificada a composição de todos os demais eletrólitos *(Skoog-Fund8, p. 524–525; Apêndice 5, p. A-13 a A-15; Skoog-Inst5, Apêndice 3, p. 772–774)*.
+
+    | Par redox | $E^\circ$ (V) | $\text{HClO}_4\ 1\text{ M}$ | $\text{HCl}\ 1\text{ M}$ | $\text{H}_2\text{SO}_4\ 1\text{ M}$ | Outro meio / efeito dominante |
+    |---|---|---|---|---|---|
+    | $\text{Fe}^{3+}/\text{Fe}^{2+}$ | $+0{,}771$ | $+0{,}732$ | $+0{,}700$ | $+0{,}68$ | $+0{,}46\text{ V}$ em $\text{H}_3\text{PO}_4\ 2\text{ M}$ (complexos mais estáveis de $\text{Fe}^{3+}$) |
+    | $\text{Ce}^{4+}/\text{Ce}^{3+}$ | — | $+1{,}70$ | — | $+1{,}44$ | $+1{,}61\text{ V}$ em $\text{HNO}_3\ 1\text{ M}$ (complexação sulfato reduz $\text{Ce}^{4+}$ livre) |
+    | $\text{Fe(CN)}_6^{3-}/\text{Fe(CN)}_6^{4-}$ | $+0{,}36$ | $+0{,}72$ | $+0{,}71$ | $+0{,}72$ | $\text{H}_4\text{Fe(CN)}_6$ é ácido mais fraco que $\text{H}_3\text{Fe(CN)}_6$ (eleva $E^{\circ\prime}$) |
+    | $\text{Ag}^+/\text{Ag}$ | $+0{,}799$ | $+0{,}792$ | $+0{,}228$ | $+0{,}77$ | Em $\text{HCl}\ 1\text{ M}$ precipita $\text{AgCl(s)}$, derrubando $[\text{Ag}^+]$ |
+
+    *(Fontes: Skoog-Fund8, Seção 18C.7, p. 523–524, e Apêndice 5, p. A-13 a A-15; Skoog-Inst5, Apêndice 3, p. 772–773; CRC, PDF p. 1217–1219 para $E^\circ$ de $\text{Ag}^+/\text{Ag} = 0{,}7996\text{ V}$, $\text{Fe}^{3+}/\text{Fe}^{2+} = 0{,}771\text{ V}$ e $[\text{Fe(CN)}_6]^{3-/4-} = 0{,}358\text{ V}$.)*
+
+    **Impacto prático na titulação.** Como $\gamma_{\text{Fe}^{3+}} < \gamma_{\text{Fe}^{2+}}$ em $\text{HClO}_4\ 0{,}1\text{ M}$ ($0{,}18$ contra $0{,}4$), já há queda de $+0{,}771\text{ V}$ para cerca de $+0{,}75\text{ V}$ apenas por força iônica *(p. 523)*. Ao adicionar $\text{H}_3\text{PO}_4$ no método de Zimmermann–Reinhardt *(Glossário, p. G-13)*, a forte complexação do $\text{Fe}^{3+}$ pelos íons fosfato derruba $E^{\circ\prime}(\text{Fe}^{3+}/\text{Fe}^{2+})$ até $+0{,}46\text{ V}$ (em $\text{H}_3\text{PO}_4\ 2\text{ M}$), eliminando a cor amarela de clorocomplexos de $\text{Fe(III)}$ e ampliando o salto vertical junto ao ponto final. Por outro lado, usar um $E^{\circ\prime}$ fora da concentração eletrolítica para a qual foi medido pode gerar desvios maiores que o próprio uso de $E^\circ$ *(p. 525)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="indicadores-redox" titulo="Indicadores redox gerais e específicos: quando a cor vira?">
+  <FormulaViva
+    client:visible
+    area="redox"
+    descricao="Expressão da janela de viragem de um indicador redox geral: E igual a E°_In mais ou menos 0,0592 sobre n, em volts a 25 °C. Cada termo é clicável para inspecionar seu papel termodinâmico e os potenciais de transição da ferroína (+1,11 V), do ácido difenilaminossulfônico (+0,85 V) e do azul de metileno (+0,53 V)."
+    termos={[
+      {
+        id: 'e-sistema',
+        simbolo: 'E',
+        nome: 'Potencial de transição do sistema',
+        explicacao: 'Faixa de potencial em que a mudança de cor do indicador é perceptível ao olho humano.',
+        fonte: 'Skoog-Fund8, Seção 19E.1, Eq. 19.13, p. 561',
+      },
+      '=',
+      {
+        id: 'e-in',
+        simbolo: 'E°',
+        sub: 'In',
+        nome: 'Potencial de transição formal do indicador',
+        explicacao: 'Exemplos em meio ácido: ferroína (+1,11 V em H₂SO₄ 1 M), ácido difenilaminossulfônico (+0,85 V) e azul de metileno (+0,53 V).',
+        fonte: 'Skoog-Fund8, Tab. 19.3 [impressa 19.5], p. 562',
+      },
+      '±',
+      '(',
+      '0,0592',
+      '/',
+      {
+        id: 'n-eletrons',
+        simbolo: 'n',
+        nome: 'Elétrons trocados na semirreação do indicador',
+        explicacao: 'Para variação de 100× na razão [In_red]/[In_ox] (de 1:10 a 10:1), a janela total mede 0,118/n V (≈ 0,059 V quando n = 2).',
+        fonte: 'Skoog-Fund8, p. 561',
+      },
+      ')',
+    ]}
+  />
+  <Legenda>
+    Um <Termo id="indicador-redox">indicador redox</Termo> geral muda de cor quando o potencial atravessa a janela $E_{\text{In}}^\circ \pm 0{,}0592/n$, independentemente do analito; já os específicos respondem diretamente a uma espécie química, como o amido frente ao $\text{I}_3^-$.
+  </Legenda>
+  <EntendaMelhor titulo="Critério de viragem, ferroína, difenilamina e indicadores específicos">
+    Os pontos finais visuais em volumetria redox apoiam-se em duas classes distintas de indicadores *(Skoog-Fund8, Cap. 19, Seção 19E, p. 560–563)*:
+
+    **1. Indicadores redox gerais (verdadeiros).** São substâncias cuja forma oxidada e forma reduzida apresentam cores diferentes e cuja semirreação $\text{In}_{\text{ox}} + ne^- \rightleftharpoons \text{In}_{\text{red}}$ responde apenas ao potencial do sistema *(Seção 19E.1, Eq. 19.13, p. 560–561)*. A transição visual requer que a razão $[\text{In}_{\text{red}}]/[\text{In}_{\text{ox}}]$ passe de cerca de $1/10$ a $10/1$, correspondendo a $E = E_{\text{In}}^\circ \pm 0{,}0592/n$ a $25\ ^\circ\text{C}$ (um intervalo total de $\sim 0{,}059\text{ V}$ quando $n = 2$, ou $\sim 0{,}118\text{ V}$ quando $n = 1$) *(p. 561)*. Quando $\text{H}^+$ participa da semirreação orgânica, o potencial de transição varia com o pH *(nota de margem, p. 561)*.
+
+    A **ferroína**, complexo tris(1,10-fenantrolina)ferro(II) $[\text{(fen)}_3\text{Fe}]^{2+}$, aproxima-se do indicador ideal: sofre oxidação rápida e reversível de vermelho intenso para azul pálido (praticamente incolor na diluição usual), é estável frente a oxidantes fortes (embora se decomponha acima de $60\ ^\circ\text{C}$) e apresenta potencial de transição em $+1{,}11\text{ V}$ em $\text{H}_2\text{SO}_4\ 1\text{ M}$ (virando quando $\sim 10\%$ permanece como $\text{Fe(II)}$) *(p. 561–562)*. Derivados substituídos ajustam essa janela, como 5-nitroferroína ($+1{,}25\text{ V}$) e 5-metilferroína ($+1{,}02\text{ V}$); outros clássicos da *Tabela 19.3 [impressa como 19.5 na ed. esp.] (p. 562)* incluem ácido difenilaminossulfônico ($+0{,}85\text{ V}$, incolor $\to$ vermelho-violeta), difenilamina ($+0{,}76\text{ V}$), azul de metileno ($+0{,}53\text{ V}$) e tetrassulfonato de índigo ($+0{,}36\text{ V}$). Para evitar erro sistemático de titulação, toda a janela de viragem deve cair dentro da região íngreme do salto vertical *(p. 563)*.
+
+    **2. Indicadores específicos.** Reagem seletivamente com um dos participantes da titulação, e não com o potencial genérico *(Seção 19E.2, p. 563)*:
+    - **Amido:** a hélice de $\beta$-amilose aprisiona cadeias poliodeto $\text{I}_3^-$ formando um complexo azul escuro intenso *(p. 563; Fig. 20.2, p. 574)*; com $\text{I}_3^-/\text{I}^-$ em concentração fixa, uma suspensão amido/iodeto pode até atuar como indicador redox verdadeiro *(p. 562–563)*.
+    - **Tiocianato ($\text{KSCN}$):** na titulação de $\text{Fe}^{3+}$ com $\text{Ti}^{3+}$, o desaparecimento do complexo vermelho $[\text{Fe(SCN)}]^{2+}$ marca o consumo de $\text{Fe(III)}$ *(p. 563)*.
+    - **Autoindicação por $\text{MnO}_4^-$:** o próprio titulante violeta funciona como indicador específico ao surgir o primeiro leve excesso róseo permanente por cerca de $30\text{ s}$ *(Seção 20C.1, p. 576)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="redutores-walden-jones" titulo="Pré-tratamento em coluna: seletividade de Walden × força de Jones">
+  <ComparadorJonesWalden
+    client:visible
+    mistura="Fe3+ + TiO2+"
+    descricao="Comparação lado a lado entre a coluna redutora de Walden (grânulos de prata metálica em HCl) e a coluna redutora de Jones (zinco amalgamado Zn(Hg)), mostrando os estados de oxidação resultantes para misturas de Fe³⁺, Cu²⁺, UO₂²⁺, V(OH)₄⁺, H₂MoO₄, TiO²⁺ e Cr³⁺ conforme a Tabela 20.1 de Skoog."
+  />
+  <Legenda>
+    Para que todo o analito inicie num único estado de oxidação sem deixar excesso de redutor, passa-se a amostra por um <Termo id="redutor-de-jones-e-walden">redutor de Walden ou de Jones</Termo>: $\text{Ag(s)}/\text{HCl}$ reduz $\text{Fe}^{3+}$ sem tocar em $\text{TiO}^{2+}$ ou $\text{Cr}^{3+}$; $\text{Zn(Hg)}$ reduz todos eles.
+  </Legenda>
+  <EntendaMelhor titulo="Pré-redução em coluna, Tabela 20.1 e reagentes oxidantes auxiliares">
+    Após a digestão ácida de um minério ou liga, um elemento como o ferro frequentemente coexiste como $\text{Fe}^{2+}$ e $\text{Fe}^{3+}$. Antes de titular com um oxidante padrão, é indispensável convertê-lo quantitativamente a um único <Termo id="estado-de-oxidacao">estado de oxidação</Termo> sem deixar excesso solúvel de agente redutor que consumiria titulante *(Skoog-Fund8, Cap. 20, Seção 20A, p. 569–570)*.
+
+    As colunas recheadas com metal granular resolvem o problema mecanicamente: a solução percola sob vácuo moderado, reage no leito sólido e emerge livre do redutor metálico *(Seção 20A.1, p. 570, Fig. 20.1)*:
+
+    - **Redutor de Jones ($\text{Zn(Hg)}$):** coluna típica de $\sim 2\text{ cm}$ de diâmetro e $40\text{–}50\text{ cm}$ de altura com zinco tratado com $\text{HgCl}_2$ ($2\text{Zn(s)} + \text{Hg}^{2+} \to \text{Zn}^{2+} + \text{Zn(Hg)(s)}$) *(p. 570)*. A amalgamação eleva o sobrepotencial do hidrogênio e inibe o desprendimento de $\text{H}_2(\text{g})$ mesmo em meios fortemente ácidos *(p. 570)*.
+    - **Redutor de Walden ($\text{Ag(s)}/\text{HCl}$):** coluna estreita de prata metálica granular usada em soluções de $\text{HCl}$ *(p. 570–571)*. A prata só atua como redutor eficaz porque o $\text{Cl}^-$ precipita $\text{AgCl(s)}$ insolúvel ($\text{Ag(s)} + \text{Cl}^- \to \text{AgCl(s)} + e^-$, deslocando o potencial do par para $+0{,}222\text{ V}$ frente a $+0{,}799\text{ V}$ para $\text{Ag}^+/\text{Ag}$ no Ap. 5, p. A-14–A-15) *(p. 570–571)*. O filme de $\text{AgCl}$ regenera-se periodicamente imergindo uma haste de zinco no topo da coluna *(p. 571)*.
+
+    | Espécie inicial | Produto no redutor de Walden ($\text{Ag}/\text{HCl}$) | Produto no redutor de Jones ($\text{Zn(Hg)}$) |
+    |---|---|---|
+    | $\text{Fe}^{3+}$ | $\text{Fe}^{2+}$ | $\text{Fe}^{2+}$ |
+    | $\text{Cu}^{2+}$ | $\text{Cu}^+$ | $\text{Cu(s)}$ |
+    | $\text{H}_2\text{MoO}_4$ | $\text{MoO}_2^+$ ($\text{Mo(V)}$) | $\text{Mo}^{3+}$ ($\text{Mo(III)}$) |
+    | $\text{UO}_2^{2+}$ | $\text{U}^{4+}$ | Mistura $\text{U}^{4+} + \text{U}^{3+}$ (aeração converte tudo a $\text{U}^{4+}$) |
+    | $\text{V(OH)}_4^+$ | $\text{VO}^{2+}$ ($\text{V(IV)}$) | $\text{V}^{2+}$ ($\text{V(II)}$) |
+    | $\text{TiO}^{2+}$ | **Não reduzido** | $\text{Ti}^{3+}$ *(nota: Tab. 20.5 p. 581 e Ap. 5 p. A-14; na Tab. 20.1 p. 570 há gralha tipográfica $\text{Ti}^{2+}$ para redução de $1e^-$)* |
+    | $\text{Cr}^{3+}$ | **Não reduzido** | $\text{Cr}^{2+}$ |
+
+    *(Fonte: Skoog-Fund8, Tabela 20.1, p. 570, e notas de rodapé p. 570–571.)* Essa diferença de seletividade permite dosar $\text{Fe}$ seletivamente na presença de $\text{Ti}$ ou $\text{Cr}$ via coluna de Walden e, em outra alíquota sob atmosfera inerte ou coletor oxidante, determinar a soma via coluna de Jones. Quando o método exige oxidação prévia (ex.: $\text{Mn}^{2+} \to \text{MnO}_4^-$), usam-se **oxidantes auxiliares** cujo excesso é removido por filtração ($\text{NaBiO}_3$) ou decomposto por fervura ($(\text{NH}_4)_2\text{S}_2\text{O}_8$ e $\text{H}_2\text{O}_2$) *(Seção 20A.2, p. 571)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="oxidantes-classicos" titulo="Permanganato, cério(IV) e dicromato: força, meio e resíduos">
+  <ComparadorOxidantesPadrao
+    client:visible
+    descricao="Painel comparativo dos oxidantes volumétricos clássicos (KMnO₄, Ce(IV) em H₂SO₄, K₂Cr₂O₇, KBrO₃ e I₂ conforme a Tabela 20.3 de Skoog): exibe potencial formal em ácido 1 M, status de padrão primário, compatibilidade com HCl, indicador empregado, estabilidade e protocolo de segregação/redução do resíduo de Cr(VI)."
+  />
+  <Legenda>
+    $\text{KMnO}_4$ é barato e autoindicador, mas exige fervura, filtração do $\text{MnO}_2$ e cautela com $\text{Cl}^-$; $\text{Ce(IV)}$ em $\text{H}_2\text{SO}_4$ tolera $\text{HCl}$ e calor; $\text{K}_2\text{Cr}_2\text{O}_7$ é padrão primário estável, porém gera resíduo carcinogênico de $\text{Cr(VI)}$.
+  </Legenda>
+  <EntendaMelhor titulo="Permanganimetria, cerimetria, dicromatometria e tratamento de $\text{Cr(VI)}$">
+    A escolha do agente oxidante padrão pondera poder oxidante, estabilidade da solução, compatibilidade com $\text{Cl}^-$, disponibilidade de padrão primário e detecção do ponto final *(Skoog-Fund8, Cap. 20, Seção 20C, p. 575–585; Tabela 20.3, p. 575)*:
+
+    - **Permanganato de potássio ($\text{KMnO}_4$):** em ácido forte ($[\text{H}^+] \ge 0{,}1\text{ mol L}^{-1}$), reduz-se a $\text{Mn}^{2+}$ ($E^\circ = +1{,}51\text{ V}$) *(Seção 20C.1, p. 575)*. Seu violeta intenso serve de autoindicador (basta $0{,}01\text{–}0{,}02\text{ mL}$ de $\text{KMnO}_4\ 0{,}02\text{ mol L}^{-1}$ em $100\text{ mL}$), embora o excesso desbote lentamente em $\sim 30\text{ s}$ pela reação com $\text{Mn}^{2+}$ formando $\text{MnO}_2(\text{s})$ ($K_{\text{eq}} \approx 10^{47}$) *(p. 576; Exemplo 19.10, p. 545–546)*. Como $\text{MnO}_4^-$ oxida a água formando $\text{MnO}_2(\text{s})$ — processo autocatalisado por $\text{MnO}_2$, luz, calor e traços orgânicos —, prepara-se a solução fervendo brevemente ou deixando em repouso por $24\text{ h}$, filtrando em cadinho de vidro sinterizado (nunca papel de filtro!) e armazenando ao abrigo da luz *(p. 576–578, Exemplo 20.2)*. Padroniza-se com $\text{Na}_2\text{C}_2\text{O}_4$ a quente ($60\text{–}90\ ^\circ\text{C}$, reação autocatalisada por $\text{Mn}^{2+}$) *(p. 579–580)*. Em meio clorídrico, $\text{MnO}_4^-$ induz oxidação lenta de $\text{Cl}^-$ durante a titulação de $\text{Fe}^{2+}$, problema contornado pelo **reagente de Zimmermann–Reinhardt** ($\text{Mn(II)}$ em $\text{H}_2\text{SO}_4$ e $\text{H}_3\text{PO}_4$) *(p. 576; Glossário, p. G-13)*.
+    - **Cério(IV) ($\text{Ce}^{4+}/\text{Ce}^{3+}$):** em $\text{H}_2\text{SO}_4\ 1\text{ M}$ ($E^{\circ\prime} = +1{,}44\text{ V}$), possui poder oxidante semelhante ao $\text{MnO}_4^-$, permanece estável indefinidamente mesmo a $100\ ^\circ\text{C}$, não oxida $\text{Cl}^-$, dispõe de sal de padrão primário ($\text{Ce(NO}_3)_4\cdot 2\text{NH}_4\text{NO}_3$, Tab. 20.4, p. 578) e vira nitidamente com ferroína *(p. 575–579)*. Exige $[\text{H}^+] \ge 0{,}1\text{ M}$ para evitar hidrólise/precipitação de sais básicos e custa bem mais que $\text{KMnO}_4$ *(p. 576, 579)*.
+    - **Dicromato de potássio ($\text{K}_2\text{Cr}_2\text{O}_7$):** reduz-se a $\text{Cr}^{3+}$ verde ($E^\circ = +1{,}33\text{ V}$ na Tab. 20.3 e Ap. 5 p. A-14; $+1{,}232\text{ V}$ no CRC PDF p. 1218; $E^{\circ\prime} = 1{,}0\text{ a }1{,}1\text{ V}$ em $\text{HCl}$ ou $\text{H}_2\text{SO}_4\ 1\text{ M}$, p. 583). É padrão primário barato (seco a $150\text{–}200\ ^\circ\text{C}$), estável indefinidamente à fervura e inerte frente a $\text{HCl}$, empregando ácido difenilaminossulfônico como indicador *(Seção 20C.2, p. 583)*.
+    - **Segurança e tratamento de resíduos:** compostos de $\text{Cr(VI)}$ são carcinógenos reconhecidos *(Recuadro 20.1, p. 577; nota lateral, p. 583)*. Em laboratório, todo efluente contendo dicromato nunca deve ser descartado na pia: segrega-se em frasco específico ou reduz-se quimicamente o $\text{Cr(VI)}$ a $\text{Cr(III)}$ em meio ácido com agente redutor adequado (como sulfito/bissulfito ou $\text{Fe(II)}$), seguido de precipitação controlada como $\text{Cr(OH)}_3$ para destinação apropriada.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="iodimetria-iodometria" titulo="Iodimetria direta × iodometria indireta com tiossulfato">
+  <CicloIodometricoAmido
+    client:visible
+    modo="indireta"
+    descricao="Esquema visual do ciclo iodométrico comparando a iodimetria direta (titulação de redutores fortes com solução padrão de I₃⁻) à iodometria indireta (analito oxidante gera I₃⁻ estequiométrico a partir de excesso de KI, titulado por Na₂S₂O₃ padrão). Mostra o encaixe da cadeia de triiodeto na hélice da β-amilose e indica o instante exato de adição do amido quando a cor passa de marrom-avermelhado para amarelo-palha."
+  />
+  <Legenda>
+    Na <Termo id="iodimetria-e-iodometria">iodimetria</Termo>, $\text{I}_3^-$ titula diretamente redutores fortes; na <Termo id="iodimetria-e-iodometria">iodometria</Term>, oxidantes liberam $\text{I}_3^-$ de um excesso de $\text{I}^-$ para titulação com $\text{S}_2\text{O}_3^{2-}$, entrando o amido apenas no amarelo-palha final.
+  </Legenda>
+  <EntendaMelhor titulo="Métodos com iodo, amido no fim, Winkler e reagente de Karl Fischer">
+    O par $\text{I}_3^- + 2e^- \rightleftharpoons 3\text{I}^-$ ($E^\circ = +0{,}536\text{ V}$, p. 584, A-14) sustenta duas estratégias volumétricas complementares *(Skoog-Fund8, Cap. 20, Seções 20B.2, 20C.3 e 20C.5, p. 572–575, 584–591)*:
+
+    - **Iodimetria (método direto):** utiliza solução padronizada de iodo (dissolvido em $\text{KI}$ concentrado como $\text{I}_3^-$, $K = 7{,}1\times 10^2$) como oxidante brando e seletivo para redutores fortes como $\text{H}_3\text{AsO}_3$, $\text{Sn}^{2+}$, $\text{H}_2\text{S}$, $\text{SO}_3^{2-}$ e ácido ascórbico *(Seção 20C.3, Tabela 20.6, p. 584–585)*. Como $\text{I}_2$ volatiliza e $\text{I}^-$ sofre oxidação aérea em ácido ($4\text{I}^- + \text{O}_2 + 4\text{H}^+ \to 2\text{I}_2 + 2\text{H}_2\text{O}$), as soluções exigem padronização frequente e frascos fechados sem borracha ou cortiça *(p. 585)*.
+    - **Iodometria (método indireto):** reduz-se um analito oxidante ($\text{ClO}^-$, $\text{IO}_3^-$, $\text{Cu}^{2+}$, $\text{Cr}_2\text{O}_7^{2-}$) com excesso não medido de $\text{KI}$ em meio ácido, liberando $\text{I}_2/\text{I}_3^-$ equivalente, titulado com $\text{Na}_2\text{S}_2\text{O}_3$ padronizado ($2\text{S}_2\text{O}_3^{2-} \rightleftharpoons \text{S}_4\text{O}_6^{2-} + 2e^-$, Eq. 20.1, p. 572). Por exemplo, $1\text{ mol ClO}^- \equiv 1\text{ mol I}_2 \equiv 2\text{ mol S}_2\text{O}_3^{2-}$, e na padronização com $\text{KIO}_3$, $1\text{ mol IO}_3^- \equiv 3\text{ mol I}_2 \equiv 6\text{ mol S}_2\text{O}_3^{2-}$ *(p. 572, 574, Exemplo 20.1)*. Diferentemente da maioria dos redutores, o $\text{S}_2\text{O}_3^{2-}$ resiste ao $\text{O}_2$ do ar, mas decompõe-se em ácido forte ($\text{S}_2\text{O}_3^{2-} + \text{H}^+ \to \text{HSO}_3^- + \text{S(s)}$) ou por ação bacteriana, conservando-se melhor em pH $9\text{–}10$ *(p. 573)*. A conversão quantitativa a tetrationato requer $\text{pH} < 7$ *(p. 572)*.
+    - **Por que o amido entra apenas no fim:** concentrações elevadas de $\text{I}_2$ decompõem o amido irreversivelmente e aprisionam o iodo na hélice da $\beta$-amilose *(Seção 20B.2, p. 573–574, Fig. 20.2)*; na iodometria indireta, só se acrescenta o indicador quando a solução já clareou de marrom-avermelhado para amarelo-palha *(p. 573)*.
+
+    **Método de Winkler para $\text{O}_2$ dissolvido.** Em meio alcalino, $\text{O}_2$ oxida $\text{Mn(OH)}_2(\text{s})$ a $\text{Mn(OH)}_3(\text{s})$; ao acidificar na presença de excesso de $\text{I}^-$, $\text{Mn(III)}$ oxida $\text{I}^-$ a $\text{I}_2$ ($1\text{ mol O}_2 \equiv 4\text{ mol Mn(OH)}_3 \equiv 2\text{ mol I}_2 \equiv 4\text{ mol S}_2\text{O}_3^{2-}$) *(Tabela 20.2, p. 574; Problema 20.53, p. 595)*.
+
+    **Reagente de Karl Fischer para água.** Amplamente usado em amostras orgânicas e inorgânicas secas em solvente anidro, o <Termo id="reagente-de-karl-fischer">reagente de Karl Fischer</Termo> oxida $\text{SO}_2$ com $\text{I}_2$ na presença de água, um álcool (geralmente metanol) e uma base orgânica (imidazol em formulações modernas livres de piridina): o metanol esterifica o intermediário $\text{SO}_3$/alquilsulfito e garante estequiometria exata de **$1\text{ mol I}_2 : 1\text{ mol H}_2\text{O}$** *(Seção 20C.5, Eqs. 20.2–20.4, p. 588–590)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Outras volumetrias oxidantes (bromatometria):** soluções padrão de $\text{KBrO}_3$ geram $\text{Br}_2$ *in situ* com excesso de $\text{KBr}$ em meio ácido ($\text{BrO}_3^- + 5\text{Br}^- + 6\text{H}^+ \to 3\text{Br}_2 + 3\text{H}_2\text{O}$), permitindo determinar fenóis, aminas aromáticas, 8-hidroxiquinolina e insaturações olefínicas com retorno iodométrico *(Skoog-Fund8, Seção 20C.4, p. 586–588)*.
+- **Titulação coulométrica de Karl Fischer:** em vez de titular volumetricamente com solução padronizada, o $\text{I}_2$ é gerado eletroquimicamente por oxidação anódica de $\text{KI}$ para determinar traços de umidade *(Skoog-Fund8, p. 589–591)*.
+- **Ponte com a Trilha 3 (Análise Instrumental):** os eletrodos de referência ($\text{Ag/AgCl}$ e ECS) e o acompanhamento potenciométrico da curva $E \times V$ são retomados em detalhe no Módulo 1 de Análise Instrumental (`potenciometria`).
+
+## Pratique
+
+Questões inéditas baseadas nos modelos de Skoog e em constantes do CRC Handbook e do Apêndice 5. Resolva cada item passo a passo antes de abrir as dicas.
+
+<Questao id="volumetria-redox-01" numero={1} />
+<Questao id="volumetria-redox-02" numero={2} />
+<Questao id="volumetria-redox-03" numero={3} />
+<Questao id="volumetria-redox-04" numero={4} />
+<Questao id="volumetria-redox-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (ed. em espanhol, Thomson): Cap. 18 (potenciais formais, Seção 18C.7, p. 523–525), Cap. 19 (constantes de equilíbrio, curvas redox e indicadores, Seções 19C–19E, p. 543–563), Cap. 20 (reagentes auxiliares e aplicações de volumetria redox, Seções 20A–20C, p. 569–591; Probl. 20.53, p. 595), Cap. 21 (eletrodos de referência, Seções 21B.1–21B.2, p. 599–601), Apêndice 5 (p. A-13 a A-15) e Glossário (p. G-13).
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002): Apêndice 3 (*Alguns Potenciais-Padrão e Potenciais Formais de Eletrodo*, p. 772–774).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics* (arquivo local com rodapé © 2000 CRC Press LLC): "Electrochemical Series" (PDF p. 1217–1221; página impressa [PENDENTE_FONTE]).

@@ -1,0 +1,214 @@
+[
+  {
+    "id": "analitica-estatistica-01",
+    "tipo": "arrastar",
+    "modulo": "estatistica-analitica",
+    "enunciado": "Classifique cada situação real de bancada analítica segundo o tipo predominante de erro experimental que ela introduz nos resultados.",
+    "itens": [
+      {
+        "id": "pipeta",
+        "texto": "Pipeta volumétrica de 25,00 mL com gravação deslocada que dispensa sistematicamente 24,88 mL em toda transferência."
+      },
+      {
+        "id": "ruido",
+        "texto": "Ruído térmico de fundo no fotodiodo de um espectrofotômetro oscilando aleatoriamente a cada leitura."
+      },
+      {
+        "id": "paralaxe",
+        "texto": "Leitura da bureta feita sempre com os olhos acima do menisco pela mesma altura do operador."
+      },
+      {
+        "id": "drenagem",
+        "texto": "Pequenas variações inevitáveis no tempo de escoamento e no filme líquido residual ao verter alíquotas sucessivas."
+      }
+    ],
+    "alvos": [
+      {
+        "id": "sistematico",
+        "texto": "Erro sistemático (determinado)"
+      },
+      {
+        "id": "aleatorio",
+        "texto": "Erro aleatório (indeterminado)"
+      }
+    ],
+    "resposta": {
+      "pipeta": "sistematico",
+      "ruido": "aleatorio",
+      "paralaxe": "sistematico",
+      "drenagem": "aleatorio"
+    },
+    "dicas": [
+      "Pergunte-se: se você repetir a medição 20 vezes nas mesmas condições, o erro mantém o mesmo sinal e magnitude aproximada ou oscila em torno de zero?",
+      "Defeitos fixos de calibração (pipeta de 24,88 mL) e hábitos constantes de observação (paralaxe sempre de cima) empurram todas as replicatas no mesmo sentido.",
+      "Oscilações térmicas eletrônicas e variações de drenagem não têm sinal fixo e determinam o espalhamento entre replicatas."
+    ],
+    "resolucao": "A pipeta volumétrica descalibrada (24,88 mL em vez de 25,00 mL) e a paralaxe constante no menisco têm causa identificável e deslocam todas as medidas na mesma direção: são erros sistemáticos (determinados), que geram viés e comprometem a exatidão sem desaparecer com mais repetições. Já o ruído térmico no detector e as flutuações de escoamento ao verter alíquotas variam de modo imprevisível para cima e para baixo a cada ensaio: são erros aleatórios (indeterminados), que limitam a precisão.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 5, Seções 5A.4 e 5B, p. 95–96; Cap. 6, Seção 6A, p. 107 e 111",
+      "dados": "4 cenários inéditos de bancada baseados nas categorias de erro instrumental, de método e pessoal"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analitica-estatistica-02",
+    "tipo": "slider",
+    "modulo": "estatistica-analitica",
+    "enunciado": "Na determinação gravimétrica de sulfato em um lote de fertilizante, o histórico extenso do laboratório estabelece que a precisão do método é bem descrita por $\\sigma = 0{,}24\\%$ de $\\text{SO}_4^{2-}$ (livre de viés). Quantas replicatas independentes $N$, no mínimo, devem ser analisadas e promediadas para que a margem de erro do intervalo de confiança de 95% ($z = 1{,}96$) não ultrapasse $\\pm 0{,}15\\%$ de $\\text{SO}_4^{2-}$?",
+    "min": 1,
+    "max": 25,
+    "passo": 1,
+    "unidade": "replicatas",
+    "resposta": 10,
+    "tolerancia": 0,
+    "dicas": [
+      "Quando σ é conhecido, a semilargura (margem de erro) do intervalo de confiança para a média de N medidas vale z·σ / √N.",
+      "Monte a inequação 1,96 × 0,24 / √N ≤ 0,15 e isole √N.",
+      "Como N precisa ser um número inteiro, qualquer fração decimal acima de um inteiro exige arredondar para o inteiro imediatamente superior."
+    ],
+    "resolucao": "Para garantir margem de erro no máximo igual a 0,15% com 95% de confiança (z = 1,96, Tab. 7.1, p. 147), impõe-se z·σ/√N ≤ 0,15. Substituindo os valores: √N ≥ (1,96 × 0,24)/0,15 = 0,4704/0,15 = 3,136, donde N ≥ (3,136)² = 9,83. Com N = 9, a margem seria 0,4704/3 = 0,157% (acima do limite); com N = 10, obtém-se 0,4704/√10 = 0,149% ≤ 0,15%. Logo, são necessárias no mínimo 10 replicatas.",
+    "fonte": {
+      "tipo": "inspirada",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 7, Seção 7A.1, Eq. 7.2 e Tab. 7.1, p. 147–148",
+      "dados": "σ = 0,24%, margem alvo = 0,15%, z(95%) = 1,96; cálculo inédito"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analitica-estatistica-03",
+    "tipo": "multipla",
+    "modulo": "estatistica-analitica",
+    "enunciado": "Para preparar um padrão de carbonato de sódio ($M = 105{,}99\\text{ g mol}^{-1}$, incerteza desprezível), pesou-se $m = 1{,}0599 \\pm 0{,}0002\\text{ g}$ e dissolveu-se em balão volumétrico de $V_1 = 100{,}00 \\pm 0{,}08\\text{ mL}$. Transferiu-se então uma alíquota de $V_2 = 10{,}00 \\pm 0{,}02\\text{ mL}$ (pipeta volumétrica) para um segundo balão de $V_3 = 250{,}00 \\pm 0{,}12\\text{ mL}$, completando ao menisco. Considerando $C = (m / (M \\cdot V_1)) \\cdot (V_2 / V_3)$, qual componente domina a incerteza final e qual é o valor de $C \\pm s_C$?",
+    "alternativas": [
+      {
+        "texto": "A pipeta de $10{,}00\\text{ mL}$ domina o erro ($\\approx 81{,}5\\%$ da variância relativa total), resultando em $C = (4{,}000 \\pm 0{,}009) \\times 10^{-3}\\text{ mol L}^{-1}$.",
+        "correta": true,
+        "porque": "Em multiplicações e divisões, somam-se as variâncias relativas ao quadrado: (s_m/m)² = (1,89×10⁻⁴)² = 3,56×10⁻⁸; (s_V1/V1)² = (8,00×10⁻⁴)² = 6,40×10⁻⁷; (s_V2/V2)² = (2,00×10⁻³)² = 4,00×10⁻⁶; (s_V3/V3)² = (4,80×10⁻⁴)² = 2,30×10⁻⁷. A pipeta de 10 mL contribui com 4,00×10⁻⁶ / 4,91×10⁻⁶ = 81,5% da variância total, levando a s_C/C = √(4,91×10⁻⁶) = 0,221% e s_C = 8,86×10⁻⁶ mol L⁻¹ ≈ 0,009×10⁻³ mol L⁻¹."
+      },
+      {
+        "texto": "O balão de $250{,}00\\text{ mL}$ domina o erro por possuir a maior tolerância absoluta ($\\pm 0{,}12\\text{ mL}$), resultando em $C = (4{,}000 \\pm 0{,}002) \\times 10^{-3}\\text{ mol L}^{-1}$.",
+        "correta": false,
+        "porque": "Confunde incerteza absoluta com incerteza relativa. Como C envolve produtos e quocientes, importa s_i/x_i: 0,12/250,00 = 0,048%, valor quatro vezes menor que os 0,200% da pipeta de 10,00 mL (e dezesseis vezes menor ao elevar ao quadrado). Além disso, 0,002×10⁻³ mol L⁻¹ corresponderia apenas à contribuição isolada de V₃."
+      },
+      {
+        "texto": "A pipeta de $10{,}00\\text{ mL}$ domina o erro, mas as incertezas relativas somam-se linearmente, resultando em $C = (4{,}00 \\pm 0{,}014) \\times 10^{-3}\\text{ mol L}^{-1}$.",
+        "correta": false,
+        "porque": "Acerta o componente dominante, mas soma linearmente os desvios relativos (0,019% + 0,080% + 0,200% + 0,048% = 0,347%, que daria s_C ≈ 0,014×10⁻³ mol L⁻¹). Para erros aleatórios independentes, somam-se os quadrados das incertezas relativas (variâncias relativas), não os módulos lineares."
+      },
+      {
+        "texto": "O balão de $100{,}00\\text{ mL}$ e a balança juntos dominam o erro porque a etapa de diluição $V_2/V_3$ cancela suas incertezas por ser uma razão adimensional.",
+        "correta": false,
+        "porque": "Uma razão adimensional entre duas medidas independentes (V₂/V₃) não cancela erros aleatórios; ao contrário, ambas as variâncias relativas (s_V2/V2)² e (s_V3/V3)² somam-se na propagação, e é justamente V₂ quem introduz a maior contribuição relativa."
+      }
+    ],
+    "dicas": [
+      "Em uma expressão formada apenas por produtos e quocientes, calcule primeiro a incerteza relativa (s_i / x_i) de cada medida em porcentagem ou fração.",
+      "Compare os quadrados das quatro incertezas relativas: (0,0002/1,0599)², (0,08/100,00)², (0,02/10,00)² e (0,12/250,00)².",
+      "Calcule C = 1,0599 / (105,99 × 0,10000) × (10,00 / 250,00) = 4,000×10⁻³ mol L⁻¹ e multiplique pela incerteza relativa combinada √Σ(s_i/x_i)²."
+    ],
+    "resolucao": "Primeiro calcula-se a concentração nominal: n = 1,0599 / 105,99 = 0,010000 mol em 0,10000 L (0,10000 mol L⁻¹); após diluir 10,00 mL para 250,00 mL, C = 0,004000 mol L⁻¹. Como C resulta de produtos e quocientes, usa-se a regra da Tabela 6.4 (p. 130): (s_C/C)² = (0,0002/1,0599)² + (0,08/100,00)² + (0,02/10,00)² + (0,12/250,00)² = 3,56×10⁻⁸ + 6,40×10⁻⁷ + 4,00×10⁻⁶ + 2,30×10⁻⁷ = 4,91×10⁻⁶. A pipeta de 10,00 mL (0,200% relativo) responde por 81,5% da variância total, embora tenha a menor tolerância absoluta em mL. Extraindo a raiz, s_C/C = 2,215×10⁻³, logo s_C = 4,000×10⁻³ × 2,215×10⁻³ = 8,86×10⁻⁶ mol L⁻¹ ≈ 0,009×10⁻³ mol L⁻¹.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 6, Seção 6C, Tab. 6.4, p. 130–133, e Seção 6D.3, p. 138",
+      "dados": "Massa molar Na₂CO₃ (105,99 g mol⁻¹) e tolerâncias nominais de vidraria Classe A; conjunto inédito"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analitica-estatistica-04",
+    "tipo": "multipla",
+    "modulo": "estatistica-analitica",
+    "enunciado": "Na determinação iodométrica do teor mássico de cobre em uma liga de latão, cinco replicatas forneceram os seguintes valores (% m/m de Cu): `28,04`; `28,32`; `28,36`; `28,39` e `28,42`. Aplicando o Teste $Q$ de Dixon com 95% de confiança ($Q_{\\text{crit}} = 0{,}710$ para $N = 5$; $Q_{\\text{crit}} = 0{,}821$ a 99%), qual deve ser a conclusão estatística sobre o valor suspeito `28,04`?",
+    "alternativas": [
+      {
+        "texto": "$Q_{\\text{exp}} = 0{,}74 > Q_{\\text{crit}}(95\\%) = 0{,}710$; o valor `28,04` pode ser descartado a 95% de confiança, recomendando-se checar o caderno de bancada.",
+        "correta": true,
+        "porque": "Ordenando os dados, o valor suspeito x_q = 28,04 tem vizinho mais próximo x_n = 28,32 (lacuna |28,04 − 28,32| = 0,28) e amplitude total w = 28,42 − 28,04 = 0,38. Logo Q_exp = 0,28 / 0,38 = 0,737 ≈ 0,74. Como 0,74 > 0,710 (Tab. 7.5, p. 171), o teste rejeita o ponto a 95% de confiança, embora a boa prática exija verificar se houve erro bruto registrado."
+      },
+      {
+        "texto": "$Q_{\\text{exp}} = 0{,}74 < Q_{\\text{crit}}(99\\%) = 0{,}821$; portanto, também a 95% de confiança o valor deve ser obrigatoriamente conservado.",
+        "correta": false,
+        "porque": "Compara o Q_exp obtido com o valor crítico de 99% (0,821) quando o enunciado pediu decisão com 95% de confiança (0,710). Como 0,710 < 0,737 < 0,821, o ponto é rejeitado a 95%, embora fosse conservado caso se exigisse rigor de 99%."
+      },
+      {
+        "texto": "$Q_{\\text{exp}} = 0{,}08 < 0{,}710$; usando a lacuna superior ($28{,}42 - 28{,}39$), conclui-se que não há nenhum valor discrepante no conjunto.",
+        "correta": false,
+        "porque": "Calculou a razão usando o extremo superior (28,42 e 28,39: 0,03/0,38 = 0,08) em vez do valor suspeito na ponta inferior (28,04 e 28,32). O Teste Q avalia especificamente a razão |x_q − x_n| / w na extremidade onde está o ponto suspeito."
+      },
+      {
+        "texto": "$Q_{\\text{exp}} = 0{,}28 / 0{,}10 = 2{,}80 > 0{,}710$; divide-se a lacuna suspeita pela amplitude dos quatro pontos restantes ($28{,}42 - 28{,}32$).",
+        "correta": false,
+        "porque": "Excluiu o próprio ponto suspeito do denominador w. Na Eq. 7.17 (Skoog, p. 171), a amplitude w abrange todo o conjunto de N observações (x_máx − x_mín = 28,42 − 28,04 = 0,38), garantindo que Q_exp varie sempre entre 0 e 1."
+      }
+    ],
+    "dicas": [
+      "Ordene os 5 valores do menor para o maior e identifique x_q (o extremo suspeito), x_n (o vizinho mais próximo dele) e w = x_máx − x_mín.",
+      "Calcule Q_exp = |x_q − x_n| / w, mantendo x_q incluído no cálculo da amplitude total w.",
+      "Compare o quociente calculado exatamente com Q_crit para N = 5 ao nível de 95% de confiança (0,710)."
+    ],
+    "resolucao": "Os cinco resultados em ordem crescente são 28,04; 28,32; 28,36; 28,39 e 28,42% de Cu. A diferença entre o extremo inferior suspeito (28,04) e o valor mais próximo (28,32) vale |28,04 − 28,32| = 0,28. A amplitude total do conjunto completo é w = 28,42 − 28,04 = 0,38. Portanto, Q_exp = 0,28 / 0,38 = 0,7368 ≈ 0,74. Consultando a Tabela 7.5 (Skoog, p. 171) para N = 5 e 95% de confiança, Q_crit = 0,710. Como 0,74 > 0,710, há base estatística para rejeitar 28,04% a 95% de confiança — sempre lembrando a recomendação da Seção 7D.3 (p. 172) de investigar no caderno de laboratório se ocorreu algum erro operacional.",
+    "fonte": {
+      "tipo": "inspirada",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 7, Seção 7D.1, Eq. 7.17 e Tab. 7.5, p. 170–172",
+      "dados": "Série inédita de 5 replicatas de % Cu em latão; Q_crit da Tab. 7.5 (p. 171)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "analitica-estatistica-05",
+    "tipo": "diagrama",
+    "modulo": "estatistica-analitica",
+    "enunciado": "Um laboratório desenvolveu um método espectrofotométrico rápido para ferro em água e o aplicou a um material de referência certificado ($\\mu_0 = 4{,}50\\text{ mg L}^{-1}$), obtendo $\\bar{x}_1 = 4{,}78\\text{ mg L}^{-1}$ e $s_1 = 0{,}09\\text{ mg L}^{-1}$ ($N_1 = 6$). Paralelamente, o método oficial de referência analisou a mesma amostra, obtendo $\\bar{x}_2 = 4{,}52\\text{ mg L}^{-1}$ e $s_2 = 0{,}07\\text{ mg L}^{-1}$ ($N_2 = 5$). Complete a sequência lógica de decisão a 95% de confiança (dados tabelados: $F_{\\text{crit}}(5,4; 5\\%) = 6{,}26$; $t_{\\text{crit}}(\\nu=9; 95\\%) = 2{,}26$; $t_{\\text{crit}}(\\nu=5; 95\\%) = 2{,}57$).",
+    "lacunas": [
+      {
+        "rotulo": "Etapa 1 — Teste F para comparar precisões ($F_{\\text{exp}} = s_1^2 / s_2^2$)",
+        "opcoes": [
+          "F_exp = 1,65 < F_crit: não há diferença significativa entre as precisões",
+          "F_exp = 1,65 > F_crit: o método novo é significativamente menos preciso",
+          "F_exp = 1,29 < F_crit: os métodos têm exatamente a mesma média"
+        ],
+        "correta": "F_exp = 1,65 < F_crit: não há diferença significativa entre as precisões"
+      },
+      {
+        "rotulo": "Etapa 2 — Escolha do modelo de teste t para comparar as duas médias",
+        "opcoes": [
+          "Teste t com variância combinada (agrupada) e ν = N₁ + N₂ − 2 = 9 graus de liberdade",
+          "Teste t com variância combinada e ν = N₁ + N₂ = 11 graus de liberdade",
+          "Não aplicar teste t, pois só se comparam médias quando F_exp > F_crit"
+        ],
+        "correta": "Teste t com variância combinada (agrupada) e ν = N₁ + N₂ − 2 = 9 graus de liberdade"
+      },
+      {
+        "rotulo": "Etapa 3 — Cálculo de t_exp entre as duas médias ($s_{\\text{comb}} = 0{,}0817\\text{ mg L}^{-1}$)",
+        "opcoes": [
+          "t_exp = 5,25 > 2,26: diferença significativa entre os dois métodos",
+          "t_exp = 5,25 > 2,26: médias estatisticamente equivalentes a 95%",
+          "t_exp = 1,77 < 2,26: diferença explicada apenas por erro aleatório"
+        ],
+        "correta": "t_exp = 5,25 > 2,26: diferença significativa entre os dois métodos"
+      },
+      {
+        "rotulo": "Etapa 4 — Verificação do método novo frente ao valor certificado $\\mu_0 = 4{,}50\\text{ mg L}^{-1}$ ($\\nu = 5$)",
+        "opcoes": [
+          "t_exp = 7,62 > 2,57: evidência de erro sistemático (viés positivo) no método novo",
+          "t_exp = 7,62 > 2,57: comprova que apenas o erro aleatório atuou no método novo",
+          "Não é possível testar μ₀ porque o método oficial já foi comparado antes"
+        ],
+        "correta": "t_exp = 7,62 > 2,57: evidência de erro sistemático (viés positivo) no método novo"
+      }
+    ],
+    "dicas": [
+      "Na Etapa 1, calcule F_exp = (0,09)² / (0,07)² com a maior variância no numerador; lembre-se de que F avalia variâncias, não médias.",
+      "Como as variâncias não diferem significativamente, a Seção 7B.2 usa s_combinada ponderada pelos graus de liberdade e ν = N₁ + N₂ − 2.",
+      "Calcule t_exp = |4,78 − 4,52| / (0,0817 × √(1/6 + 1/5)) e, na Etapa 4, t_ref = |4,78 − 4,50| / (0,09 / √6)."
+    ],
+    "resolucao": "1) Teste F: F_exp = 0,09² / 0,07² = 0,0081 / 0,0049 = 1,65 < 6,26 (Tab. 7.4, p. 162; ainda menor frente ao limite bicaudal), logo aceita-se H₀ de igualdade de variâncias. 2) Com variâncias equivalentes, aplica-se o teste t padrão com desvio-padrão combinado s_comb = √[(5×0,09² + 4×0,07²)/9] = 0,0817 mg L⁻¹ e ν = 6 + 5 − 2 = 9 (Seção 7B.2, p. 157–159). 3) Para duas médias, t_exp = |4,78 − 4,52| / (0,0817 × √(1/6 + 1/5)) = 0,26 / 0,0495 = 5,25 > 2,26 (Tab. 7.3, p. 150), rejeitando H₀. 4) Comparando diretamente o método novo com o material certificado (Seção 7B.1, p. 152–155), t_exp = |4,78 − 4,50| / (0,09/√6) = 7,62 > 2,57 (ν = 5), confirmando viés sistemático positivo no método novo (enquanto o método oficial obteve 4,52 frente a 4,50).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., Cap. 7, Seções 7B.1, 7B.2 e 7B.4, Tab. 7.3 (p. 150) e Tab. 7.4 (p. 162)",
+      "dados": "Conjunto inédito para validação de método espectrofotométrico de Fe frente a material certificado; valores críticos de Skoog p. 150 e p. 162"
+    },
+    "revisao": "ia"
+  }
+]
