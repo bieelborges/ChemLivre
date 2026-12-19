@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "No trans-1-isopropil-3-metilciclo-hexano, qual afirmação sobre as duas cadeiras está certa? Use 3,8 kJ/mol por interação 1,3-diaxial do CH₃ com H e 4,6 do isopropil com H.",
+  "alternativas": [
+    {
+      "texto": "Predomina a cadeira com isopropil equatorial e metil axial, por 1,6 kJ/mol.",
+      "correta": true,
+      "porque": "No trans-1,3 uma cadeira tem um grupo axial e outro equatorial. Metil axial custa 2 × 3,8 = 7,6; isopropil axial custa 2 × 4,6 = 9,2. A diferença é 9,2 − 7,6 = 1,6."
+    },
+    {
+      "texto": "Predomina a cadeira diequatorial, por 16,8 kJ/mol.",
+      "correta": false,
+      "porque": "Em 1,3, só o isômero cis pode ficar diequatorial; no trans sempre há um grupo axial."
+    },
+    {
+      "texto": "Predomina a mesma cadeira, por 0,8 kJ/mol (4,6 − 3,8).",
+      "correta": false,
+      "porque": "Cada grupo axial tem duas interações 1,3-diaxiais; os valores da tabela precisam ser dobrados antes de comparar."
+    },
+    {
+      "texto": "As duas cadeiras têm a mesma energia, porque os dois grupos são alquilas.",
+      "correta": false,
+      "porque": "O isopropil é mais volumoso e custa mais na posição axial (9,2 contra 7,6)."
+    }
+  ],
+  "dicas": [
+    "No trans-1,3, um grupo aponta para cima e outro para baixo.",
+    "Dobre os valores da Tab. 4.1 para obter o custo axial.",
+    "Compare só as duas cadeiras possíveis."
+  ],
+  "resolucao": "Cadeira 1: isopropil equatorial e metil axial, 7,6 kJ/mol. Cadeira 2: isopropil axial e metil equatorial, 9,2 kJ/mol. A primeira vence por 1,6 kJ/mol (a 298 K, K ≈ 1,9: cerca de 66% contra 34%).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "McMurry, Química Orgânica, 7ª ed., Tab. 4.1, p. 124",
+    "dados": "valores 3,8 e 4,6 kJ/mol por interação (conferidos); exemplo escrito por nós"
+  },
+  "modulo": "alcanos-e-conformacao",
+  "revisao": "ia"
+}

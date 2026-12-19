@@ -1,0 +1,96 @@
+{
+  "_leia": "Dados do módulo 2 de Orgânica (alcanos-e-conformacao). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/organica-02-alcanos-e-conformacao.ts. CONFERIDOS por mim no texto do acervo (McMurry 7ª ed., edição em espanhol do acervo, mesma paginação do contrato): barreira do etano 12 kJ/mol e 4,0 por H/H (p. 94), tabela de interações do butano (H/H 4,0; H/CH3 6,0; CH3/CH3 11; gauche 3,8; p. 96), tensões de anel (ciclopropano 115, ciclobutano 110, ciclopentano 26 kJ/mol, texto da seção 4.3; página por faixa do contrato), metilciclo-hexano 7,6 kJ/mol (Fig. 4.13), Tab. 4.1 (p. 124) e trans-1,2-dimetilciclo-hexano 11,4 kJ/mol (Fig. 4.16). O resto vem do contrato, sem conferência própria.",
+  "revisao": "ia",
+  "R_kJ_mol_K": {
+    "valor": 0.008314462618,
+    "fonte": "SI 2019: R = N_A·k_B, exato por definição (BIPM)"
+  },
+  "etano": {
+    "barreira_kJ_mol": 12,
+    "por_interacao_HH_kJ_mol": 4.0,
+    "fonte": "McMurry, Química Orgânica, 7ª ed., Cap. 3, p. 94",
+    "revisao": "ia"
+  },
+  "butano_pontos_criticos": [
+    { "diedro_graus": 0, "nome": "eclipsada CH₃/CH₃", "energia_kJ_mol": 19, "composicao": "11 (CH₃/CH₃) + 2 × 4,0 (H/H)", "tensao": "torsional e estérica" },
+    { "diedro_graus": 60, "nome": "gauche", "energia_kJ_mol": 3.8, "composicao": "3,8 (CH₃/CH₃ gauche)", "tensao": "estérica" },
+    { "diedro_graus": 120, "nome": "eclipsada CH₃/H", "energia_kJ_mol": 16, "composicao": "6,0 + 6,0 (CH₃/H) + 4,0 (H/H)", "tensao": "principalmente torsional" },
+    { "diedro_graus": 180, "nome": "anti", "energia_kJ_mol": 0, "composicao": "referência", "tensao": "nenhuma" }
+  ],
+  "butano_fonte": "McMurry, Química Orgânica, 7ª ed., Cap. 3, p. 96 (gauche 3,8; interações H/H 4,0, H/CH₃ 6,0, CH₃/CH₃ 11 conferidas; somas 16 e 19 calculadas aqui)",
+  "isomeros_alcanos": {
+    "contagem": [1, 1, 1, 2, 3, 5, 9],
+    "fonte": "contagem canônica de alcanos C1–C7 (McMurry, 7ª ed., Cap. 3, p. 79–82, faixa do contrato; página da contagem [PENDENTE_FONTE])"
+  },
+  "aneis": [
+    { "id": "ciclopropano", "n": 3, "texto": "Ciclopropano", "angulo_planar_graus": 60, "tensao_total_kJ_mol": 115, "tensao_predominante": "angular e torsional", "fonte": "McMurry, 7ª ed., Cap. 4 (seção 4.3), p. 113–116 (faixa do contrato; valor conferido no texto)" },
+    { "id": "ciclobutano", "n": 4, "texto": "Ciclobutano", "angulo_planar_graus": 90, "tensao_total_kJ_mol": 110, "tensao_predominante": "angular e torsional", "fonte": "McMurry, 7ª ed., Cap. 4 (seção 4.3), p. 113–116 (faixa do contrato; valor conferido no texto)" },
+    { "id": "ciclopentano", "n": 5, "texto": "Ciclopentano", "angulo_planar_graus": 108, "tensao_total_kJ_mol": 26, "tensao_predominante": "torsional", "fonte": "McMurry, 7ª ed., Cap. 4 (seção 4.3), p. 113–116 (faixa do contrato; valor conferido no texto)" },
+    { "id": "ciclo-hexano", "n": 6, "texto": "Ciclo-hexano (cadeira)", "angulo_planar_graus": 120, "tensao_total_kJ_mol": 0, "tensao_predominante": "praticamente nenhuma", "fonte": "McMurry, 7ª ed., Cap. 4, p. 117 (faixa do contrato). Ângulo real na cadeira 111,5° e tensão exatamente nula: [PENDENTE_FONTE]" }
+  ],
+  "angulo_tetraedrico_graus": 109.5,
+  "tensao_1_3_diaxial_kJ_mol": {
+    "_nota": "Tab. 4.1: tensão por interação Y↔H 1,3-diaxial. O custo do grupo axial (valor-A) é 2 vezes o valor.",
+    "F": 0.5, "Cl": 1.0, "Br": 1.0, "OH": 2.1, "CH3": 3.8, "CH2CH3": 4.0, "CH(CH3)2": 4.6, "C(CH3)3": 11.4, "C6H5": 6.3, "CO2H": 2.9, "CN": 0.4,
+    "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 4.1, p. 124"
+  },
+  "gauche_CH3_CH3_kJ_mol": 3.8,
+  "gauche_fonte": "McMurry, 7ª ed., Fig. 4.16, trans-1,2-dimetilciclo-hexano (gauche 3,8; quatro interações CH₃/H diaxiais 15,2; diferença 11,4)",
+  "grupos": [
+    { "id": "F", "texto": "–F" }, { "id": "Cl", "texto": "–Cl" }, { "id": "OH", "texto": "–OH" },
+    { "id": "CH3", "texto": "–CH₃" }, { "id": "CH2CH3", "texto": "–CH₂CH₃" }, { "id": "CH(CH3)2", "texto": "–CH(CH₃)₂" }, { "id": "C(CH3)3", "texto": "–C(CH₃)₃" }
+  ],
+  "predefinicoes_cicloexano": [
+    { "id": "metil", "texto": "Metilciclo-hexano", "grupo_modo": "mono", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH3" }] },
+    { "id": "cis12", "texto": "cis-1,2-dimetil", "grupo_modo": "di", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH3" }, { "carbono": 2, "face": "acima", "grupo": "CH3" }] },
+    { "id": "trans12", "texto": "trans-1,2-dimetil", "grupo_modo": "di", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH3" }, { "carbono": 2, "face": "abaixo", "grupo": "CH3" }] },
+    { "id": "cis13", "texto": "cis-1,3-dimetil", "grupo_modo": "di", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH3" }, { "carbono": 3, "face": "acima", "grupo": "CH3" }] },
+    { "id": "trans13", "texto": "trans-1,3-dimetil", "grupo_modo": "di", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH3" }, { "carbono": 3, "face": "abaixo", "grupo": "CH3" }] },
+    { "id": "cis14", "texto": "cis-1,4-dimetil", "grupo_modo": "di", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH3" }, { "carbono": 4, "face": "acima", "grupo": "CH3" }] },
+    { "id": "trans14", "texto": "trans-1,4-dimetil", "grupo_modo": "di", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH3" }, { "carbono": 4, "face": "abaixo", "grupo": "CH3" }] },
+    { "id": "iPrMe13t", "texto": "trans-1-isopropil-3-metil", "grupo_modo": "di", "subs": [{ "carbono": 1, "face": "acima", "grupo": "CH(CH3)2" }, { "carbono": 3, "face": "abaixo", "grupo": "CH3" }] }
+  ],
+  "nomenclatura": [
+    {
+      "id": "metilbutano",
+      "estrutura": "CH₃–CH(CH₃)–CH₂–CH₃",
+      "cadeias": [
+        { "texto": "4 carbonos (butano) com um metil", "correta": true, "porque": "A cadeia contínua mais longa tem 4 carbonos; o CH₃ lateral é substituinte." },
+        { "texto": "3 carbonos (propano) com um etil", "correta": false, "porque": "Há uma cadeia contínua de 4 carbonos, e a cadeia principal é a mais longa." }
+      ],
+      "numeracoes": [
+        { "texto": "Da esquerda: localizador do metil = 2", "localizadores": [2], "correta": true, "porque": "Dá o menor localizador ao substituinte (2 < 3)." },
+        { "texto": "Da direita: localizador do metil = 3", "localizadores": [3], "correta": false, "porque": "A numeração começa pela ponta que dá o menor localizador ao primeiro ponto de diferença." }
+      ],
+      "nome": "2-metilbutano"
+    },
+    {
+      "id": "isooctano",
+      "estrutura": "(CH₃)₃C–CH₂–CH(CH₃)–CH₃",
+      "cadeias": [
+        { "texto": "5 carbonos (pentano) com três metilas", "correta": true, "porque": "A cadeia contínua mais longa tem 5 carbonos; os três CH₃ laterais são substituintes." },
+        { "texto": "4 carbonos (butano) com um metil e um isopropil", "correta": false, "porque": "Existe uma cadeia contínua de 5 carbonos; a mais longa vence." }
+      ],
+      "numeracoes": [
+        { "texto": "Da ponta do C quaternário: localizadores 2, 2, 4", "localizadores": [2, 2, 4], "correta": true, "porque": "Comparando 2,2,4 com 2,4,4 no primeiro ponto de diferença, 2,2,4 tem o menor conjunto." },
+        { "texto": "Da outra ponta: localizadores 2, 4, 4", "localizadores": [2, 4, 4], "correta": false, "porque": "No primeiro ponto de diferença (segundo localizador) 4 é maior que 2." }
+      ],
+      "nome": "2,2,4-trimetilpentano"
+    },
+    {
+      "id": "etilmetilhexano",
+      "estrutura": "CH₃–CH(CH₃)–CH(CH₂CH₃)–CH₂–CH₂–CH₃",
+      "cadeias": [
+        { "texto": "6 carbonos (hexano) com um metil e um etil", "correta": true, "porque": "A cadeia contínua mais longa passa pelo CH(CH₃) e tem 6 carbonos; o etil não entra nela." },
+        { "texto": "5 carbonos (pentano) com um metil e um propil", "correta": false, "porque": "Há cadeia com 6 carbonos; contar o etil como parte da cadeia dá uma cadeia mais curta." }
+      ],
+      "numeracoes": [
+        { "texto": "Da ponta do metil: localizadores 2 (metil) e 3 (etil)", "localizadores": [2, 3], "correta": true, "porque": "O conjunto {2,3} é menor que {4,5} no primeiro ponto de diferença." },
+        { "texto": "Da outra ponta: localizadores 4 (etil) e 5 (metil)", "localizadores": [4, 5], "correta": false, "porque": "{4,5} perde para {2,3}: o primeiro localizador já é maior." }
+      ],
+      "nome": "3-etil-2-metil-hexano",
+      "ordem_alfabetica": "etil antes de metil (e vem antes de m), mesmo com o metil tendo o menor localizador."
+    }
+  ],
+  "nomenclatura_fonte": "Regras de cadeia principal, menor conjunto de localizadores e ordem alfabética: IUPAC (Blue Book / Brief Guide, 2020) e McMurry, 7ª ed., Cap. 3, p. 86–90 (faixa do contrato, sem conferência própria). Exemplos escritos por nós."
+}

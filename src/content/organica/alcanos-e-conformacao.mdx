@@ -1,0 +1,154 @@
+---
+numero: 2
+titulo: "Alcanos, conformação e ciclo-hexanos"
+area: estrutura
+resumo: "Ligações simples giram, mas com custo: a barreira do etano, o butano anti e gauche, a tensão dos anéis e a inversão de cadeira do ciclo-hexano, com a energia de cada posição axial e equatorial."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 2 da trilha Química Orgânica, formato "visual primeiro" (contrato: docs/contratos/organica-02-alcanos-e-conformacao.md).
+  Fonte principal: [McM7] McMurry, Química Orgânica, 7ª ed. CONFERIDOS por mim no texto do acervo (edição em espanhol, mesma paginação do contrato):
+  barreira do etano 12 kJ/mol e H/H 4,0 (p. 94); interações do butano H/H 4,0, H/CH3 6,0, CH3/CH3 11 e gauche 3,8 (p. 96); Tab. 4.1 (p. 124);
+  tensões de anel (ciclopropano 115, ciclobutano 110, ciclopentano 26 kJ/mol; texto da seção 4.3, página por faixa do contrato);
+  metilciclo-hexano 7,6 (Fig. 4.13) e trans-1,2-dimetilciclo-hexano 11,4 (Fig. 4.16). Demais páginas: faixa do contrato, sem conferência própria.
+  Números: src/data/organica-02-alcanos-e-conformacao.json. Modelo: src/lib/organica-02-alcanos-e-conformacao.ts.
+  DECISÕES: (1) cor de área "estrutura", emprestada. (2) Sem TeX no MDX: fórmulas em Unicode.
+  (3) Âncora em SVG leve (Newman + curva E(θ)); a cadeira 3D animada do contrato fica para depois (esquema plano da cadeira).
+  (4) Fig. 4.3 do contrato dizia "texto truncado": os valores 115/110/26 aparecem no corpo do texto e foram usados; o ângulo real de 111,5° e a barreira da meia-cadeira ficam [PENDENTE_FONTE].
+  (5) O modelo só soma o gauche de CH3/CH3 (único valor conferido) e ignora a repulsão Y↔Y entre grupos axiais 1,3 (por isso não há exemplo cis-1,3 diaxial nem di-terc-butila).
+  (6) Contagem de isômeros C1–C7: contagem canônica; página [PENDENTE_FONTE]. Hiperconjugação σ→σ* só citada (Solomons-10, faixa do contrato).
+*/}
+
+import NewmanEnergia from '../../components/organica-02-alcanos-e-conformacao/NewmanEnergia.svelte';
+import IsomerosENomes from '../../components/organica-02-alcanos-e-conformacao/IsomerosENomes.svelte';
+import TensaoAnel from '../../components/organica-02-alcanos-e-conformacao/TensaoAnel.svelte';
+import CadeiraInversao from '../../components/organica-02-alcanos-e-conformacao/CadeiraInversao.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="rotacao" titulo="Girar uma ligação simples custa energia" ancora>
+  <NewmanEnergia
+    client:visible
+    modo="etano"
+    descricao="Um desenho de projeção de Newman do etano, olhando ao longo da ligação carbono-carbono, e um gráfico de energia por ângulo. Um controle desliza o ângulo de 0 a 360 graus em passos de 15. Dois botões levam à conformação alternada e à eclipsada. Um quadro diz o nome da conformação e a energia: zero na alternada e 12 quilojoules por mol na eclipsada."
+  />
+  <Legenda>
+    Na <Termo id="projecao-de-newman">projeção de Newman</Termo> olhamos ao longo da ligação C–C. A forma alternada é a mais estável; a eclipsada custa 12 kJ/mol, a <Termo id="tensao-torsional-e-esterica">tensão torsional</Termo>: três interações H/H de 4,0.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem a barreira">
+    **Números.** Barreira de 12 kJ/mol; cerca de 99% das moléculas ficam perto da alternada *(McM7, p. 94)*.
+
+    **Explicação.** O fator principal é uma interação entre orbitais de ligação C–H de um carbono e orbitais de antiligação do vizinho, que estabiliza a alternada (hiperconjugação σ → σ*) *(McM7, p. 94; Solomons-10, p. 161–162, faixa do contrato)*.
+
+    **Cuidado.** A curva do etano na tela é um modelo simples de três barreiras iguais, não um cálculo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="butano" titulo="Butano: anti, gauche e as eclipsadas">
+  <NewmanEnergia
+    client:visible
+    modo="butano"
+    descricao="Mesma projeção de Newman, agora para o butano, olhando a ligação entre os carbonos 2 e 3. Um controle gira o ângulo entre os dois grupos metila de 0 a 360 graus. Quatro botões levam às conformações anti, gauche, eclipsada metila com hidrogênio e eclipsada metila com metila. Um quadro mostra o nome e a energia, de zero na anti a 19 quilojoules por mol na eclipsada metila com metila."
+  />
+  <Legenda>
+    A <Termo id="conformero-anti-e-gauche">anti</Termo> é a referência (0). A gauche sobe 3,8 só por tensão estérica: os CH₃ ficam perto. A eclipsada CH₃/CH₃ chega a 19: 11 de CH₃/CH₃ mais 2 × 4,0 de H/H.
+  </Legenda>
+  <EntendaMelhor titulo="Somando as interações">
+    **Valores.** H/H eclipsada 4,0; H/CH₃ eclipsada 6,0; CH₃/CH₃ eclipsada 11; CH₃/CH₃ gauche 3,8 *(McM7, p. 96)*.
+
+    **Somas.** Eclipsada CH₃/H: 2 × 6,0 + 4,0 = 16. Eclipsada CH₃/CH₃: 11 + 2 × 4,0 = 19 (somas feitas por nós).
+
+    **Cuidado.** A curva entre os quatro pontos é interpolada por uma série de cossenos; só os pontos de 0°, 60°, 120° e 180° vêm da fonte.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="nomenclatura" titulo="Mesma fórmula, nomes sem ambiguidade">
+  <IsomerosENomes
+    client:visible
+    descricao="Primeiro, botões de 1 a 7 escolhem o número de carbonos de um alcano e um quadro diz quantos isômeros constitucionais existem. Depois, três botões escolhem uma molécula para nomear. Você escolhe a cadeia principal entre duas opções, depois a ponta por onde numerar. Cada escolha recebe uma explicação, e no fim aparece o nome sistemático."
+  />
+  <Legenda>
+    <Termo id="isomeria-constitucional">Isômeros constitucionais</Termo> têm a mesma fórmula e ligações em outra ordem: C₄ tem 2, C₅ tem 3, C₇ tem 9. Para nomear: cadeia mais longa, menor conjunto de localizadores, substituintes em ordem alfabética.
+  </Legenda>
+  <EntendaMelhor titulo="As três regras">
+    **Cadeia.** Vale a cadeia contínua mais longa, mesmo que o desenho a esconda *(McM7, p. 86–90, faixa do contrato; IUPAC, 2020)*.
+
+    **Numeração.** Comece pela ponta que dá o menor localizador no primeiro ponto de diferença: o conjunto 2,2,4 vence 2,4,4.
+
+    **Alfabética.** Etil vem antes de metil, e prefixos como di e tri não contam na ordem: 3-etil-2-metil-hexano.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="aneis" titulo="Anéis: por que o plano de Baeyer falhou">
+  <TensaoAnel
+    client:visible
+    descricao="Primeiro você prevê qual anel tem a maior tensão total, entre ciclopropano, ciclobutano, ciclopentano e ciclo-hexano. Depois quatro botões escolhem o anel e a tela mostra o polígono plano com o ângulo interno, o desvio em relação a 109,5 graus e um gráfico de barras com a tensão total medida: 115, 110, 26 e praticamente zero quilojoules por mol."
+  />
+  <Legenda>
+    Pelo ângulo do polígono plano, o ciclo-hexano deveria ter tensão alta, mas é a <Termo id="tensao-angular-de-anel">tensão de anel</Termo> mais baixa. Anéis maiores se dobram, e a cadeira fica quase sem tensão.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Medidos.** Tensão total: ciclopropano 115 kJ/mol; ciclobutano 110; ciclopentano 26 *(McM7, seção 4.3, p. 113–116; páginas por faixa do contrato)*.
+
+    **Ciclopentano.** O ângulo plano quase serve, mas os hidrogênios ficam eclipsados; o anel se torce.
+
+    **Pendente.** O ângulo real da cadeira (111,5°) e o valor exato da tensão do ciclo-hexano `[PENDENTE_FONTE]`.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cadeira" titulo="Cadeira: axial, equatorial e o vira-vira">
+  <CadeiraInversao
+    client:visible
+    modo="mono"
+    descricao="Sete botões escolhem o substituinte do ciclo-hexano: flúor, cloro, hidroxila, metila, etila, isopropila ou terc-butila. Você prevê qual cadeira predomina. Um desenho esquemático mostra o anel com as posições axiais e equatoriais, e um botão inverte a cadeira. Um quadro mostra a energia de cada cadeira, a diferença e a porcentagem a 298 kelvin."
+  />
+  <Legenda>
+    Na <Termo id="conformacao-cadeira-e-barco">cadeira</Termo>, uma <Termo id="ligacao-axial-e-equatorial">posição axial</Termo> sofre duas <Termo id="interacao-1-3-diaxial">interações 1,3-diaxiais</Termo> com H. A <Termo id="inversao-de-anel">inversão de anel</Termo> troca axial por equatorial: o metilciclo-hexano tem 7,6 kJ/mol de diferença e cerca de 95% equatorial.
+  </Legenda>
+  <EntendaMelhor titulo="Tabela 4.1 e a conta">
+    **Tensão por interação (kJ/mol).** F 0,5; Cl e Br 1,0; OH 2,1; CH₃ 3,8; CH₂CH₃ 4,0; CH(CH₃)₂ 4,6; C(CH₃)₃ 11,4; C₆H₅ 6,3; CO₂H 2,9; CN 0,4 *(McM7, Tab. 4.1, p. 124)*.
+
+    **Conta.** Como são duas interações, o custo axial é o dobro: metila 2 × 3,8 = 7,6 *(McM7, Fig. 4.13)*. ΔE = −RT ln K, com R = 8,314 J mol⁻¹ K⁻¹.
+
+    **Cuidado.** O desenho é esquemático, sem perspectiva real. O tempo de inversão e a barreira da meia-cadeira `[PENDENTE_FONTE]`.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="dissubstituidos" titulo="Dois substituintes: cis, trans e quem fica equatorial">
+  <CadeiraInversao
+    client:visible
+    modo="di"
+    descricao="Oito botões escolhem um ciclo-hexano com dois substituintes: cis e trans 1,2, 1,3 e 1,4 dimetil, e o trans 1 isopropil 3 metil. Você prevê qual cadeira predomina, e um botão inverte a cadeira no desenho. O quadro mostra a energia de cada cadeira, incluindo o gauche entre metilas vizinhas, e a diferença de energia."
+  />
+  <Legenda>
+    Inverter não muda cis nem trans. No *trans*-1,2-dimetil, a cadeira diequatorial vence a diaxial por 11,4 kJ/mol; no *cis*-1,2 as duas empatam. O grupo mais volumoso prefere a posição equatorial.
+  </Legenda>
+  <EntendaMelhor titulo="Conferindo o trans-1,2">
+    **Diequatorial.** Uma interação gauche entre as metilas: 3,8 kJ/mol.
+
+    **Diaxial.** Quatro interações CH₃/H: 4 × 3,8 = 15,2 kJ/mol. Diferença: 11,4 *(McM7, Fig. 4.16, conferida)*.
+
+    **Limite do modelo.** Só somamos o gauche CH₃/CH₃ e as interações com H; a repulsão entre dois grupos axiais do mesmo lado (1,3) não está no modelo. Decalinas e sistemas bicíclicos ficam para depois.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Estereoquímica:** módulo 3 de Orgânica. **Substituição e eliminação:** módulo 4, onde a posição axial importa para a eliminação.
+- **Decalinas e anéis fundidos:** versão futura. **Cadeira 3D animada:** versão futura deste módulo.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="alcanos-e-conformacao-01" numero={1} />
+<Questao id="alcanos-e-conformacao-02" numero={2} />
+<Questao id="alcanos-e-conformacao-03" numero={3} />
+<Questao id="alcanos-e-conformacao-04" numero={4} />
+<Questao id="alcanos-e-conformacao-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed.: p. 94 e 96 (etano e butano), Tab. 4.1 (p. 124), Fig. 4.13 e Fig. 4.16, seção 4.3 (tensão de anel; página por faixa do contrato).
+- McMurry, 7ª ed., Caps. 3 e 4, Solomons, *Química Orgânica*, vol. 1, 10ª ed., Cap. 4, e IUPAC, *Blue Book* (2020): faixas de páginas do contrato do módulo, sem conferência própria.
