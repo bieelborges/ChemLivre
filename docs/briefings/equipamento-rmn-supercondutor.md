@@ -34,3 +34,11 @@
 - Equação real exibida ao vivo:
   $$\nu_0 = \frac{\gamma B_0}{2\pi}, \qquad \Delta\nu\ (\text{Hz}) = \delta\ (\text{ppm}) \times \nu_{\text{espectrômetro}}\ (\text{MHz})$$
   (mostrando por que um mesmo pico em $\delta = 7{,}26\text{ ppm}$ permanece na mesma posição em $\text{ppm}$, mas ganha separação em $\text{Hz}$ — de $2178\text{ Hz}$ a $300\text{ MHz}$ para $4356\text{ Hz}$ a $600\text{ MHz}$ — aumentando a resolução de multipletos).
+
+## Referência física (19/12/2026)
+> Fonte das figuras: Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman), `referencias-texto/outros/Analise Instrumental.txt`. Página impressa = 2 × página do PDF − 6 (esquerda) ou − 5 (direita): conferir qual das duas. As medidas vêm dos manuais em `referencias/manuais/`; no site o aparelho é genérico, sem marca.
+
+- **Figuras:** Fig. 19-21, diagrama de blocos do espectrômetro (p. 420–421); texto sobre ímãs supercondutores perto da linha 29.529 do txt.
+- **Carcaça:** dimensões e pesos do ímã e do console em `rmn-bruker-siteplanning-400-700.pdf`, seção "Transport Dimensions and Weights" e Tabela 5.2 (altura do teto). Valores numéricos ainda não extraídos: `[PENDENTE_FONTE]`. Foto de corte para olhar: Commons "Cutaway of NMR magnet".
+- **Posição das peças:** criostato cilíndrico alto sobre **pernas antivibração**; de dentro para fora: bobina supercondutora no **hélio líquido**, escudo de radiação e vácuo, reservatório de **nitrogênio líquido**; a **sonda entra por baixo** no furo central à temperatura ambiente; a **amostra desce por cima** com ar comprimido; as bobinas de shim ficam no furo; o **console fica em outro móvel**, afastado do ímã, ligado por cabos.
+- **Controles no aparelho:** descer e subir a amostra (ar), girar a amostra; no console, o campo e o núcleo.

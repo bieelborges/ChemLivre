@@ -34,3 +34,11 @@
 - Relações reais exibidas ao vivo:
   - Retenção térmica aproximada $\ln k(T) \approx a + \frac{b}{T(\text{K})}$ (elevar $T$ reduz $k$ e $t_R$, encurtando a análise);
   - Altura de prato $H(u) = A + \frac{B}{u} + C\cdot u$ (mostrando velocidade ótima $u_{\text{opt}} = \sqrt{B/C}$ em $\text{cm}\cdot\text{s}^{-1}$ e $H_{\text{mín}}$ em $\text{mm}$).
+
+## Referência física (19/12/2026)
+> Fonte das figuras: Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman), `referencias-texto/outros/Analise Instrumental.txt`. Página impressa = 2 × página do PDF − 6 (esquerda) ou − 5 (direita): conferir qual das duas. As medidas vêm dos manuais em `referencias/manuais/`; no site o aparelho é genérico, sem marca.
+
+- **Figuras:** Fig. 27-1, esquema do CG (p. 622–623); Fig. 27-3, injetor com vaporização (p. 622–623); Fig. 27-6, FID (p. 624–625); Fig. 27-5, efeito da temperatura (p. 624–625).
+- **Carcaça:** corpo principal 515 L × 440 A × 530 P mm, 43,5 kg (modelo SPL/FID) (`referencias/manuais/cg-shimadzu-2030-manual.pdf`, especificações). O amostrador automático tem 280 × 280 × 175 mm.
+- **Posição das peças:** forno grande na frente, com porta frontal, ocupando a maior parte do corpo; a **coluna capilar enrolada em suporte fica dentro do forno**; o **injetor e o detector ficam no tampo, sobre o forno**, com a coluna ligando os dois por dentro; cilindro de gás e reguladores fora do aparelho; painel e teclado na lateral ou no tampo.
+- **Controles no aparelho:** porta do forno (abrir mostra a coluna), botão de temperatura do forno, regulador de vazão do gás.

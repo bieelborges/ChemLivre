@@ -33,3 +33,11 @@
 
 - Controles interativos: **Concentração de $\text{Cu}^{2+}$ aspirada ($0{,}0\text{–}5{,}0\text{ mg}\cdot\text{L}^{-1}$)**, **Comprimento da fenda $b$ ($5{,}0$ ou $10{,}0\text{ cm}$)** e **Chave do *chopper* (`Ligado` / `Desligado`)**.
 - Lei de Beer atômica na chama: $A = \varepsilon_{\text{ef}} \cdot b \cdot c$ (ex.: $1{,}0\text{ mg}\cdot\text{L}^{-1}\text{ Cu}$ em $324{,}8\text{ nm}$ com fenda $10\text{ cm}$ gerando $A \approx 0{,}10$ e $T \approx 79{,}4\%$; desligar o *chopper* mostra interferência aditiva do fundo da chama).
+
+## Referência física (19/12/2026)
+> Fonte das figuras: Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman), `referencias-texto/outros/Analise Instrumental.txt`. Página impressa = 2 × página do PDF − 6 (esquerda) ou − 5 (direita): conferir qual das duas. As medidas vêm dos manuais em `referencias/manuais/`; no site o aparelho é genérico, sem marca.
+
+- **Figuras:** Fig. 9-5, queimador de fluxo laminar com nebulizador (p. 196–197); Fig. 9-11, lâmpada de cátodo oco (p. 202–203); Fig. 9-13a e b, instrumentos de feixe simples e duplo (p. 202–203).
+- **Carcaça:** modelo só de chama (iCE 3300) 575 L × 510 A × 595 P mm, 33 kg; com forno de grafite (iCE 3400/3500) 788 × 527 × 595 mm, 54 kg (`aa-thermo-ice3500-manual.pdf`, especificações). Fenda do queimador de N₂O: largura máx. 0,47 mm (`aa-agilent-240fs-userguide.pdf`).
+- **Posição das peças:** torre de lâmpadas à esquerda; o feixe atravessa o **compartimento de amostra no centro, passando ao comprido pela chama, logo acima da fenda do queimador**; nebulizador e câmara de mistura sob o queimador, com o capilar que vem da amostra e o dreno embaixo; monocromador e detector à direita; chaminé de exaustão sobre a chama; porta de vidro na frente do compartimento.
+- **Controles no aparelho:** altura do queimador, válvulas de gás (acetileno e ar), porta da lâmpada, chopper.

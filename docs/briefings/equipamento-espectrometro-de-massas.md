@@ -30,3 +30,11 @@
 
 - Controles interativos: **Razão $m/z$ sintonizada ($15\text{–}120$)** e **Energia de ionização EI ($15\text{ eV}$ branda vs $70\text{ eV}$ padrão)**.
 - Comportamento real exibido ao vivo: ao varrer $m/z$, apenas os íons com trajetória estável no campo $(U, V)$ cruzam o quadrupolo (ex.: $M^{+\bullet}$ vs fragmento tropílio $m/z = 91$ ou metil $m/z = 15$); reduzir a energia de $70\text{ eV}$ para $15\text{ eV}$ preserva o pico do íon molecular e reduz a fragmentação.
+
+## Referência física (19/12/2026)
+> Fonte das figuras: Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman), `referencias-texto/outros/Analise Instrumental.txt`. Página impressa = 2 × página do PDF − 6 (esquerda) ou − 5 (direita): conferir qual das duas. As medidas vêm dos manuais em `referencias/manuais/`; no site o aparelho é genérico, sem marca.
+
+- **Figuras:** Fig. 11-1, componentes (p. 236–237); Fig. 11-6, quadrupolo como filtro (p. 240–241); Fig. 20-3, fonte de impacto de elétrons (p. 448–449).
+- **Carcaça:** manual de quadrupolo não baixado: `[PENDENTE_FONTE]` (baixar pelo navegador).
+- **Posição das peças:** em linha dentro da **câmara de vácuo**: entrada → fonte EI (filamento, câmara de ionização, lentes) → quatro hastes paralelas → multiplicador de elétrons; bombas de vácuo (turbomolecular presa à câmara e mecânica fora); eletrônica ao lado.
+- **Controles no aparelho:** filamento (liga/desliga, energia), sintonia RF/CC do quadrupolo.

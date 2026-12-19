@@ -36,3 +36,11 @@
 - Equação real (com `pH_iso = 7,00` e potencial isopotencial `0 mV`):
   $$S(T) = \frac{2{,}303\,R\,(T_{\text{C}} + 273{,}15)}{F} \times 1000\ \text{mV/pH}, \qquad E_{\text{mV}} = -S(T)\cdot(\text{pH} - 7{,}00)$$
 - A $25{,}0\,^\circ\text{C}$, $S = 59{,}16\text{ mV/pH}$: em $\text{pH } 4{,}01 \Rightarrow +176{,}9\text{ mV}$; em $\text{pH } 7{,}00 \Rightarrow 0{,}0\text{ mV}$; em $\text{pH } 10{,}01 \Rightarrow -178{,}1\text{ mV}$.
+
+## Referência física (19/12/2026)
+> Fonte das figuras: Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman), `referencias-texto/outros/Analise Instrumental.txt`. Página impressa = 2 × página do PDF − 6 (esquerda) ou − 5 (direita): conferir qual das duas. As medidas vêm dos manuais em `referencias/manuais/`; no site o aparelho é genérico, sem marca.
+
+- **Figuras:** Fig. 23-3, sistema de eletrodo típico (p. 532–533); Fig. 23-4, célula de medida de pH (p. 532–533); Fig. 23-5, estrutura do vidro (p. 532–533); Fig. 23-1, eletrodos de referência (p. 528–529).
+- **Carcaça:** manual de pHmetro de bancada não baixado: `[PENDENTE_FONTE]`.
+- **Posição das peças:** medidor de bancada com mostrador e botões; braço articulado segurando o eletrodo combinado; bulbo de vidro na ponta, com junção porosa acima dele e a referência Ag/AgCl no corpo; sensor de temperatura junto; béquer com agitador embaixo.
+- **Controles no aparelho:** botões CAL e MEDIR, mergulhar o eletrodo, pôr soluto ou ácido no béquer (o mostrador muda), aquecer (a temperatura muda a inclinação).

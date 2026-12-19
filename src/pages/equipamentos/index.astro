@@ -4,120 +4,130 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import CartaoCatalogo from '../../components/CartaoCatalogo.astro';
+import IlustracaoEquipamento from '../../components/IlustracaoEquipamento.astro';
 
 const descricao =
-  'Como funcionam os instrumentos do laboratório, peça por peça: abra o aparelho, clique numa peça e leia o que ela faz, com a fonte.';
+  'Abra o aparelho, toque numa peça e veja o que ela faz.';
 
 const equipamentos = [
   {
     slug: 'espectrofotometro',
+    grupo: 'Espectrometria',
     nome: 'Espectrofotômetro de feixe único',
     tecnica: 'Espectrometria óptica',
-    resumo: 'Do filamento da lâmpada à fotocélula: fendas, rede de difração, cubeta e o caminho da luz, com o comprimento de onda ao seu controle.',
+    resumo: 'Lâmpada, rede de difração, cubeta e fotocélula: o caminho da luz.',
     modelo: 'Lei de Beer–Lambert (λ e feixe)',
     area: 'elementos',
     estado: 'disponivel',
   },
   {
     slug: 'phmetro-e-eletrodo-vidro',
+    grupo: 'Eletroanalítica',
     nome: 'pHmetro e eletrodo de vidro',
     tecnica: 'Potenciometria',
-    resumo: 'O bulbo de vidro, a solução interna, a referência de Ag/AgCl e a junção; veja como o pH e a temperatura viram milivolts.',
+    resumo: 'Bulbo de vidro e referência de Ag/AgCl: como o pH vira milivolts.',
     modelo: 'Equação de Nernst (pH e T)',
     area: 'redox',
     estado: 'em-breve',
   },
   {
     slug: 'absorcao-atomica',
+    grupo: 'Espectrometria',
     nome: 'Espectrômetro de absorção atômica em chama',
     tecnica: 'Espectrometria atômica',
-    resumo: 'Da lâmpada de cátodo oco à fotomultiplicadora: o chopper, a câmara de mistura, o queimador e a chama que transforma a amostra em átomos livres.',
+    resumo: 'Lâmpada de cátodo oco, chama e monocromador: átomos que absorvem luz.',
     modelo: 'Lei de Beer na chama (concentração, fenda e chopper)',
     area: 'elementos',
     estado: 'em-breve',
   },
   {
     slug: 'ftir-michelson',
+    grupo: 'Espectrometria',
     nome: 'Espectrômetro FTIR com interferômetro de Michelson',
     tecnica: 'Espectrometria no infravermelho',
-    resumo: 'Da fonte Globar ao detector: o divisor de feixe, os espelhos fixo e móvel, o laser de referência e o cristal de ATR; mexa o espelho e veja o interferograma.',
+    resumo: 'Divisor de feixe e espelho móvel: do interferograma ao espectro.',
     modelo: 'Interferência de Michelson (Δx e retardo)',
     area: 'elementos',
     estado: 'em-breve',
   },
   {
     slug: 'clae-hplc',
+    grupo: 'Cromatografia',
     nome: 'Cromatógrafo líquido (CLAE/HPLC)',
     tecnica: 'Cromatografia líquida',
-    resumo: 'Do frasco de solvente ao detector: bomba, válvula de injeção com alça, coluna no forno e cela de fluxo; veja a vazão e a composição mudarem pressão e retenção.',
+    resumo: 'Bomba, válvula de injeção, coluna e detector: separar em alta pressão.',
     modelo: 'Retenção e pressão (vazão e % orgânico)',
     area: 'elementos',
     estado: 'em-breve',
   },
   {
     slug: 'cromatografo-gasoso',
+    grupo: 'Cromatografia',
     nome: 'Cromatógrafo a gás com detector de chama (CG-FID)',
     tecnica: 'Cromatografia gasosa',
-    resumo: 'Do cilindro de gás ao eletrômetro: injetor, coluna capilar no forno e a chama que ioniza os compostos orgânicos; mude a temperatura e a velocidade do gás.',
+    resumo: 'Injetor, coluna no forno e chama do FID: separar pela volatilidade.',
     modelo: 'Retenção térmica e van Deemter (T e u)',
     area: 'elementos',
     estado: 'em-breve',
   },
   {
     slug: 'espectrometro-de-massas',
+    grupo: 'Estrutura e massa',
     nome: 'Espectrômetro de massas com quadrupolo',
     tecnica: 'Espectrometria de massas',
-    resumo: 'Da fonte de impacto de elétrons ao multiplicador: o filtro de quatro hastes deixa passar um m/z por vez; mude a sintonia e a energia dos elétrons.',
+    resumo: 'Fonte de elétrons e quatro hastes: um m/z por vez.',
     modelo: 'Filtro quadrupolar (m/z e energia)',
     area: 'elementos',
     estado: 'em-breve',
   },
   {
     slug: 'rmn-supercondutor',
+    grupo: 'Estrutura e massa',
     nome: 'Espectrômetro de RMN com ímã supercondutor',
     tecnica: 'Ressonância magnética nuclear',
-    resumo: 'Do nitrogênio e do hélio líquidos ao tubo de amostra, passando pelas bobinas de homogeneização e pela sonda; mude o campo e o núcleo e veja a frequência de Larmor.',
+    resumo: 'Ímã no hélio líquido, sonda e amostra: núcleos em ressonância.',
     modelo: 'Frequência de Larmor e δ (B₀, núcleo)',
     area: 'elementos',
     estado: 'em-breve',
   },
 ] as const;
+
+const ordem = ['Espectrometria', 'Cromatografia', 'Eletroanalítica', 'Estrutura e massa'];
+const COR: Record<string, string> = { Espectrometria: 'elementos', Cromatografia: 'acidos', 'Eletroanalítica': 'redox', 'Estrutura e massa': 'coordenacao' };
+const FIG: Record<string, string> = { espectrofotometro: 'espectrofotometro', 'phmetro-e-eletrodo-vidro': 'phmetro', 'absorcao-atomica': 'absorcao', 'ftir-michelson': 'ftir', 'clae-hplc': 'clae', 'cromatografo-gasoso': 'cg', 'espectrometro-de-massas': 'massas', 'rmn-supercondutor': 'rmn' };
+const grupos = ordem.map((g) => ({ nome: g, itens: equipamentos.filter((e) => e.grupo === g) }));
 ---
 
 <BaseLayout titulo="Equipamentos por dentro" descricao={descricao}>
   <div class="container pagina">
-    <h1>Equipamentos por dentro</h1>
-    <p class="texto">{descricao}</p>
-    <AvisoRevisao />
-    <ul class="grade">
-      {equipamentos.map((e) => (
-        <li class="cartao" data-area={e.area}>
-          <div class="topo">
-            <span class="etiqueta">{e.tecnica}</span>
-            {e.estado === 'em-breve' && <span class="estado legenda">Em breve</span>}
-          </div>
-          <h2 class="titulo"><a href={url(`/equipamentos/${e.slug}`)}>{e.nome}</a></h2>
-          <p>{e.resumo}</p>
-          <p class="legenda">Modelo ao vivo: {e.modelo}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="legenda">
-      Os aparelhos são genéricos, sem marca, e servem a vários experimentos. A calibração e os dados ficam nas <a href={url('/laboratorio')}>bancadas do laboratório</a>.
-    </p>
+    <header class="cabeca">
+      <h1>Equipamentos por dentro</h1>
+      <p class="intro">{descricao}</p>
+      <AvisoRevisao />
+    </header>
+    {grupos.map((g) => (
+      <section class="grupo" aria-label={g.nome}>
+        <h2 class="rotulo-grupo">{g.nome}</h2>
+        <ul class="grade">
+          {g.itens.map((e) => (
+            <CartaoCatalogo href={url(`/equipamentos/${e.slug}`)} titulo={e.nome} etiqueta={e.tecnica} resumo={e.resumo} rodape={`Ao vivo: ${e.modelo}`} emBreve={e.estado === 'em-breve'} area={COR[g.nome]}>
+              <IlustracaoEquipamento slot="figura" tipo={FIG[e.slug] as any} />
+            </CartaoCatalogo>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="legenda">Aparelhos genéricos, sem marca. A calibração e os dados ficam nas <a href={url('/laboratorio')}>bancadas</a>.</p>
   </div>
 </BaseLayout>
 
 <style>
-  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
-  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
-  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-  .cartao { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-4); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-md); }
-  .topo { display: flex; justify-content: space-between; gap: var(--espaco-2); flex-wrap: wrap; }
-  .etiqueta { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .estado { color: var(--texto-secundario); }
-  .titulo { margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
-  .titulo a { color: var(--texto); text-decoration: none; }
-  .titulo a:hover, .titulo a:focus-visible { color: var(--destaque); text-decoration: underline; }
-  .cartao p { margin: 0; }
+  .pagina { display: grid; gap: var(--espaco-5); padding-block: var(--espaco-5); }
+  .cabeca { display: grid; gap: var(--espaco-2); }
+  .cabeca h1, .intro { margin: 0; }
+  .intro { max-width: var(--largura-leitura); color: var(--texto-secundario); }
+  .grupo { display: grid; gap: var(--espaco-3); }
+  .rotulo-grupo { margin: 0; font-size: var(--tamanho-rotulo); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-secundario); }
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 </style>

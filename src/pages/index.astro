@@ -1,16 +1,25 @@
 ---
 // index.astro — página inicial.
 // Partes: hero (com a prévia do campo cristalino), "Como funciona",
-// alguns módulos da trilha e chamadas para Laboratório e Equipamentos.
+// as três trilhas e a prática (laboratório, equipamentos, questões).
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import CartaoModulo from '../components/CartaoModulo.astro';
+import CartaoCatalogo from '../components/CartaoCatalogo.astro';
+import IlustracaoTrilha from '../components/IlustracaoTrilha.astro';
 import DiagramaCampoCristalino from '../components/DiagramaCampoCristalino.astro';
 import { url } from '../lib/caminhos';
 
-const modulos = (await getCollection('inorganica')).sort((a, b) => a.data.numero - b.data.numero);
-// Na página inicial, uma amostra de cada parte da trilha.
-const destaques = [1, 2, 7, 10].map((n) => modulos.find((m) => m.data.numero === n)!);
+const trilhas = [
+  { rota: 'inorganica', area: 'coordenacao', nome: 'Química Inorgânica', resumo: 'Da estrutura atômica à bioinorgânica.' },
+  { rota: 'analitica', area: 'quimiometria', nome: 'Química Analítica', resumo: 'Estatística, calibração, equilíbrios e volumetrias.' },
+  { rota: 'instrumental', area: 'elementos', nome: 'Análise Instrumental', resumo: 'Eletroanalítica, espectrometria e cromatografia.' },
+] as const;
+const contagens = await Promise.all(
+  trilhas.map(async (t) => {
+    const m = await getCollection(t.rota);
+    return { total: m.length, disponiveis: m.filter((x) => x.data.estado === 'disponivel').length };
+  }),
+);
 
 const passos = [
   { nome: 'Veja', texto: 'Moléculas, orbitais e diagramas que você gira, amplia e compara.' },
@@ -21,7 +30,7 @@ const passos = [
 
 <BaseLayout
   titulo="Chem Livre"
-  descricao="Química de nível superior, visual, aberta e gratuita. Trilha de Química Inorgânica com simulações e questões comentadas."
+  descricao="Química de nível superior, visual, aberta e gratuita. Inorgânica, Analítica e Análise Instrumental com simulações, laboratório 3D e questões."
   barraInferior={false}
 >
   <section class="container hero">
@@ -29,13 +38,11 @@ const passos = [
       <p class="rotulo sobretitulo">Química sem muros</p>
       <h1 class="display">Química de nível superior, para ver e mexer.</h1>
       <p class="chamada">
-        Uma plataforma aberta e gratuita para graduação, pós-graduação e concursos. Começamos pela
-        Química Inorgânica e seguimos para a Analítica e a Análise Instrumental, um módulo de cada vez.
+        Aberta e gratuita, para graduação, pós-graduação e concursos: Inorgânica, Analítica e Análise Instrumental.
       </p>
       <div class="botoes">
-        <a class="botao botao-principal" href={url('/inorganica')}>Começar a trilha</a>
-        <a class="botao botao-secundario" href={url('/trilhas')}>Todas as trilhas</a>
-        <a class="botao botao-secundario" href="#como-funciona">Como funciona</a>
+        <a class="botao botao-principal" href={url('/trilhas')}>Escolher uma trilha</a>
+        <a class="botao botao-secundario" href={url('/laboratorio')}>Abrir o laboratório</a>
       </div>
     </div>
     <div class="cartao hero-visual">
@@ -60,27 +67,30 @@ const passos = [
     </ol>
   </section>
 
-  <section class="container secao" aria-labelledby="titulo-trilha">
-    <div class="cabeca-secao">
-      <h2 id="titulo-trilha">Trilha de Química Inorgânica</h2>
-      <a class="botao botao-secundario" href={url('/inorganica')}>Ver os {modulos.length} módulos</a>
-    </div>
-    <div class="grade-modulos">
-      {destaques.map((modulo) => <CartaoModulo modulo={modulo} />)}
-    </div>
+  <section class="container secao" aria-labelledby="titulo-trilhas">
+    <h2 id="titulo-trilhas">Trilhas</h2>
+    <ul class="grade-cartoes">
+      {trilhas.map((t, i) => (
+        <CartaoCatalogo
+          href={url(`/${t.rota}`)}
+          titulo={t.nome}
+          resumo={t.resumo}
+          rodape={contagens[i].disponiveis === contagens[i].total ? `${contagens[i].total} módulos` : contagens[i].disponiveis === 0 ? `${contagens[i].total} módulos · em preparação` : `${contagens[i].total} módulos · ${contagens[i].disponiveis} disponíveis`}
+        area={t.area}
+        >
+          <IlustracaoTrilha slot="figura" trilha={t.rota} />
+        </CartaoCatalogo>
+      ))}
+    </ul>
   </section>
 
-  <section class="container secao chamadas" aria-label="Outras seções">
-    <article class="cartao">
-      <h2>Laboratório virtual</h2>
-      <p>Experimentos de Química Inorgânica para executar na tela, passo a passo, antes ou depois da aula prática.</p>
-      <a class="botao botao-secundario" href={url('/laboratorio')}>Conhecer o laboratório</a>
-    </article>
-    <article class="cartao">
-      <h2>Equipamentos por dentro</h2>
-      <p>Como funciona um espectrofotômetro e outros instrumentos, peça por peça.</p>
-      <a class="botao botao-secundario" href={url('/equipamentos')}>Ver os equipamentos</a>
-    </article>
+  <section class="container secao" aria-labelledby="titulo-pratica">
+    <h2 id="titulo-pratica">Prática</h2>
+    <ul class="grade-cartoes">
+      <CartaoCatalogo href={url('/laboratorio')} titulo="Laboratório virtual" resumo="Bancadas 3D de Inorgânica e Analítica, passo a passo." rodape="10 bancadas" />
+      <CartaoCatalogo href={url('/equipamentos')} titulo="Equipamentos por dentro" resumo="Abra o aparelho e veja cada peça funcionando." rodape="8 equipamentos" />
+      <CartaoCatalogo href={url('/questoes')} titulo="Questões" resumo="No estilo de provas e concursos, com dicas em passos." />
+    </ul>
   </section>
 </BaseLayout>
 
@@ -134,15 +144,13 @@ const passos = [
   .numero-passo {
     color: var(--destaque-texto);
   }
-  .grade-modulos,
-  .chamadas {
-    display: grid;
-    gap: var(--espaco-4);
-  }
-  .chamadas article {
+  .grade-cartoes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: grid;
     gap: var(--espaco-3);
-    justify-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   }
 
   /* No celular, os botões ocupam a largura toda. */
@@ -156,19 +164,12 @@ const passos = [
     .passos {
       grid-template-columns: repeat(3, 1fr);
     }
-    .grade-modulos,
-    .chamadas {
-      grid-template-columns: repeat(2, 1fr);
-    }
   }
   /* Desktop: hero em duas colunas e 4 módulos lado a lado. */
   @media (min-width: 1024px) {
     .hero {
       grid-template-columns: 1.2fr 1fr;
       padding-block: var(--espaco-6);
-    }
-    .grade-modulos {
-      grid-template-columns: repeat(4, 1fr);
     }
   }
 </style>

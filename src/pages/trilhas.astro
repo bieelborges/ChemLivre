@@ -3,24 +3,26 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
+import CartaoCatalogo from '../components/CartaoCatalogo.astro';
+import IlustracaoTrilha from '../components/IlustracaoTrilha.astro';
 
 const trilhas = [
   {
     rota: 'inorganica',
     nome: 'Química Inorgânica',
-    texto: 'Da estrutura atômica à bioinorgânica: ligação, simetria, coordenação, redox e elementos.',
-    area: 'estrutura',
+    texto: 'Da estrutura atômica à bioinorgânica.',
+    area: 'coordenacao',
   },
   {
     rota: 'analitica',
     nome: 'Química Analítica',
-    texto: 'Erros e estatística, calibração, equilíbrios e as volumetrias (precipitação, ácido-base, EDTA e redox).',
+    texto: 'Estatística, calibração, equilíbrios e volumetrias.',
     area: 'quimiometria',
   },
   {
     rota: 'instrumental',
     nome: 'Análise Instrumental',
-    texto: 'Eletroanalítica, espectrometria óptica e atômica, e as separações cromatográficas e eletroforéticas.',
+    texto: 'Eletroanalítica, espectrometria e cromatografia.',
     area: 'elementos',
   },
 ] as const;
@@ -36,68 +38,58 @@ const contagens = await Promise.all(
 <BaseLayout titulo="Trilhas" descricao="As trilhas do Chem Livre: Química Inorgânica, Química Analítica e Análise Instrumental.">
   <div class="container pagina">
     <header class="cabeca">
-      <p class="rotulo sobretitulo">Trilhas</p>
-      <h1>Escolha por onde começar</h1>
-      <p class="intro">Cada trilha é uma sequência de módulos visuais e interativos, na ordem em que um conceito apoia o próximo.</p>
+      <h1>Trilhas</h1>
+      <p class="intro">Módulos visuais em sequência: cada conceito apoia o próximo.</p>
     </header>
 
-    <ul class="lista">
-      {
-        trilhas.map((t, i) => (
-          <li class="cartao trilha" data-area={t.area}>
-            <h2>
-              <a href={url(`/${t.rota}`)}>{t.nome}</a>
-            </h2>
-            <p>{t.texto}</p>
-            <p class="legenda">
-              {contagens[i].total} {contagens[i].total === 1 ? 'módulo' : 'módulos'}
-              {contagens[i].disponiveis < contagens[i].total
-                ? ` · ${contagens[i].disponiveis} disponíve${contagens[i].disponiveis === 1 ? 'l' : 'is'}, o resto em preparação`
-                : ' · todos disponíveis'}
-            </p>
-          </li>
-        ))
-      }
+    <ul class="grade">
+      {trilhas.map((t, i) => {
+        const c = contagens[i];
+        const estado = c.disponiveis === c.total ? `${c.total} módulos` : c.disponiveis === 0 ? `${c.total} módulos · em preparação` : `${c.total} módulos · ${c.disponiveis} disponíveis`;
+        return (
+          <CartaoCatalogo href={url(`/${t.rota}`)} titulo={t.nome} etiqueta={`Trilha ${i + 1}`} resumo={t.texto} rodape={estado} area={t.area}>
+            <IlustracaoTrilha slot="figura" trilha={t.rota} />
+          </CartaoCatalogo>
+        );
+      })}
     </ul>
+
+    <section class="percurso" aria-labelledby="t-percurso">
+      <h2 id="t-percurso" class="rotulo-grupo">Percurso sugerido</h2>
+      <ol class="etapas">
+        <li><span class="no breve">Química Geral</span></li>
+        <li>
+          <a class="no" data-area="coordenacao" href={url('/inorganica')}>Inorgânica</a>
+          <a class="no" data-area="quimiometria" href={url('/analitica')}>Analítica</a>
+          <span class="no breve">Orgânica</span>
+          <span class="no breve">Físico-Química</span>
+        </li>
+        <li>
+          <a class="no" data-area="elementos" href={url('/instrumental')}>Instrumental</a>
+          <span class="no breve">Bioquímica</span>
+        </li>
+      </ol>
+      <p class="legenda">Tracejado: em preparação. Cada trilha pede a anterior, mas dá para entrar por qualquer uma.</p>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .pagina {
-    display: grid;
-    gap: var(--espaco-5);
-    padding-block: var(--espaco-5);
-  }
-  .cabeca {
-    display: grid;
-    gap: var(--espaco-3);
-  }
-  .sobretitulo {
-    color: var(--destaque-texto);
-  }
-  .intro {
-    max-width: var(--largura-leitura);
-  }
-  .lista {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--espaco-3);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .trilha {
-    display: grid;
-    gap: var(--espaco-2);
-    border-left: 4px solid var(--area);
-  }
-  .trilha h2 a {
-    display: inline-block;
-    padding-block: 6px;
-  }
-  @media (min-width: 900px) {
-    .lista {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+  .pagina { display: grid; gap: var(--espaco-5); padding-block: var(--espaco-5); }
+  .cabeca { display: grid; gap: var(--espaco-2); }
+  .cabeca h1, .intro { margin: 0; }
+  .intro { max-width: var(--largura-leitura); color: var(--texto-secundario); }
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .percurso { display: grid; gap: var(--espaco-3); }
+  .rotulo-grupo { margin: 0; font-size: var(--tamanho-rotulo); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-secundario); }
+  .etapas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-4); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }
+  .etapas li { position: relative; display: grid; gap: var(--espaco-2); }
+  .etapas li + li::before { content: '→'; position: absolute; left: calc(-1 * var(--espaco-4) + 2px); top: 50%; transform: translateY(-50%); color: var(--texto-secundario); }
+  .no { display: block; padding: var(--espaco-2) var(--espaco-3); border-radius: var(--raio-md); border: 1px solid var(--area, var(--borda)); background: var(--area-suave, transparent); color: var(--area, var(--texto)); font-size: var(--tamanho-rotulo); font-weight: 600; text-decoration: none; text-align: center; }
+  a.no:hover, a.no:focus-visible { text-decoration: underline; }
+  .breve { border-style: dashed; color: var(--texto-secundario); font-weight: 400; }
+  @media (max-width: 600px) {
+    .etapas { grid-template-columns: 1fr; }
+    .etapas li + li::before { content: '↓'; left: 50%; top: calc(-1 * var(--espaco-4) + 2px); transform: translateX(-50%); }
   }
 </style>

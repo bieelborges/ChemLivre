@@ -1,93 +1,66 @@
 ---
-// laboratorio.astro — Laboratório virtual (Fase 3, em construção).
-// Por enquanto mostra a prévia da curva de calibração do [Co(acac)3],
-// feita com o modelo químico testado (src/lab/modelos/espectro.ts).
+// laboratorio/index.astro — catálogo das bancadas, em grade por área. O detalhe de cada bancada está na própria página.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CartaoCatalogo from '../../components/CartaoCatalogo.astro';
+import IlustracaoEquipamento from '../../components/IlustracaoEquipamento.astro';
 import { url } from '../../lib/caminhos';
-import CurvaCalibracao from '../../components/lab/CurvaCalibracao.svelte';
+
+const descricao = 'Experimentos para executar na tela, passo a passo, com tutorial e modo demonstração.';
+
+const grupos = [
+  {
+    area: 'Química Inorgânica',
+    cor: 'coordenacao',
+    bancadas: [
+      { slug: 'co-acac3', fig: 'espectrofotometro', titulo: '[Co(acac)₃] + UV-Vis', resumo: 'Sintetize o complexo e meça a curva de calibração no espectrofotômetro.', usa: 'Espectrofotômetro' },
+      { slug: 'oxalato-aluminato', fig: 'bureta', titulo: 'K₃[Al(C₂O₄)₃] + permanganometria', resumo: 'Sintetize, filtre, seque e titule até o rosa persistente.', usa: 'Bureta, chapa, estufa' },
+      { slug: 'al-acac3', fig: 'phmetro', titulo: '[Al(acac)₃] e o efeito do pH', resumo: 'Goteje NH₃ vendo o pH e o precipitado surgirem.', usa: 'pHmetro, bureta' },
+      { slug: 'carboxilatos-cobre', fig: 'mufla', titulo: 'Carboxilatos de cobre(II)', resumo: 'Água por perda de massa e cobre como CuO na mufla.', usa: 'Estufa, mufla, balança' },
+    ],
+  },
+  {
+    area: 'Química Analítica',
+    cor: 'quimiometria',
+    bancadas: [
+      { slug: 'titulacao-acido-base', fig: 'bureta', titulo: 'Titulação ácido-base', resumo: 'Padronize o NaOH e titule o H₃PO₄ vendo V₁ e V₂.', usa: 'Bureta, pHmetro', emBreve: true },
+      { slug: 'dureza-edta', fig: 'sintese', titulo: 'Dureza da água com EDTA', resumo: 'Titule a água de torneira até o EBT virar azul.', usa: 'Bureta', emBreve: true },
+      { slug: 'ferro-fenantrolina', fig: 'espectrofotometro', titulo: 'Ferro com fenantrolina', resumo: 'Curva externa e adição de padrão no mesmo gráfico.', usa: 'Espectrofotômetro', emBreve: true },
+      { slug: 'clae-analgesicos', fig: 'clae', titulo: 'Analgésicos por SPE e CLAE', resumo: 'Mude a % de acetonitrila e veja os picos andarem.', usa: 'CLAE', emBreve: true },
+      { slug: 'fluoreto-ise', fig: 'eletrodo', titulo: 'Fluoreto com eletrodo seletivo', resumo: 'Descubra por que o TISAB faz parte do método.', usa: 'Eletrodo de LaF₃', emBreve: true },
+      { slug: 'metais-asv', fig: 'voltametria', titulo: 'Metais-traço por voltametria', resumo: 'Deposite Cd, Pb e Cu e veja os picos a cada adição.', usa: 'Potenciostato', emBreve: true },
+    ],
+  },
+];
 ---
 
-<BaseLayout titulo="Laboratório virtual" descricao="Experimentos de Química Inorgânica para executar na tela, passo a passo, com modo demonstração. O primeiro é a síntese do [Co(acac)₃], com curva de calibração por espectroscopia UV-Vis.">
+<BaseLayout titulo="Laboratório virtual" descricao={descricao}>
   <div class="container pagina">
-  <h1>Laboratório virtual</h1>
-  <p class="texto">Experimentos de Química Inorgânica para executar na tela, passo a passo, com modo demonstração. O primeiro é a síntese do [Co(acac)₃], com curva de calibração por espectroscopia UV-Vis.</p>
-  <section class="cartao previa">
-    <h2>Bancada 1: [Co(acac)₃] + UV-Vis</h2>
-    <p>Síntese (cálculos), padrões, espectrofotômetro de feixe único, curva de calibração e perguntas. Com tutorial, modo sozinho e demonstração.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/co-acac3')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada 2: K₃[Al(C₂O₄)₃] + permanganometria</h2>
-    <p>Bancada 3D: pese, dissolva na chapa, resfrie, filtre a vácuo, seque na estufa e titule com a bureta até o rosa persistente. Padronização do KMnO₄, fórmula e água de hidratação a partir dos seus dados.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/oxalato-aluminato')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada 3: [Al(acac)₃] e o efeito do pH</h2>
-    <p>Bancada 3D: calibre o pHmetro, goteje NH₃ pela bureta vendo o pH e o precipitado, filtre, seque e compare com o [Co(acac)₃].</p>
-    <a class="botao botao-principal" href={url('/laboratorio/al-acac3')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada 4: carboxilatos de cobre(II)</h2>
-    <p>Bancada 3D: síntese do citrato, água por perda de massa na estufa e gravimetria do cobre como CuO na mufla, com pinça, dessecador e resíduo de cobre.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/carboxilatos-cobre')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada A-2: titulação ácido-base <span class="legenda">(em breve)</span></h2>
-    <p>Bancada 3D: padronize o NaOH com KHP em três réplicas e titule o H₃PO₄ com bromocresol, fenolftaleína e pHmetro, vendo V₁, V₂ e as derivadas da curva.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/titulacao-acido-base')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada A-3: dureza da água com EDTA <span class="legenda">(em breve)</span></h2>
-    <p>Bancada 3D: prepare o padrão de CaCO₃, padronize o EDTA e titule a água de torneira vendo o EBT passar de vinho a azul; erre o tampão ou o Mg²⁺ e veja a cor trair.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/dureza-edta')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada A-4: ferro com fenantrolina <span class="legenda">(em breve)</span></h2>
-    <p>Bancada 3D: meça o [Fe(phen)₃]²⁺ em 510 nm por curva externa e por adição de padrão numa amostra com matriz, e veja as duas retas, com inclinações diferentes, no mesmo gráfico.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/ferro-fenantrolina')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada A-5: analgésicos por SPE e CLAE <span class="legenda">(em breve)</span></h2>
-    <p>Bancada 3D: limpe o extrato de um comprimido num cartucho C18, injete no cromatógrafo e mexa na % de acetonitrila para ver paracetamol, cafeína e ácido acetilsalicílico andarem e se juntarem.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/clae-analgesicos')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada A-6a: fluoreto com eletrodo seletivo <span class="legenda">(em breve)</span></h2>
-    <p>Bancada 3D: calibre o eletrodo de LaF₃ com três padrões, veja a reta potencial × log c e meça uma água com Al³⁺ com e sem TISAB para descobrir por que ele faz parte do método.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/fluoreto-ise')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa">
-    <h2>Bancada A-6b: metais-traço por voltametria <span class="legenda">(em breve)</span></h2>
-    <p>Bancada 3D: purgue a célula com N₂, deposite Cd, Pb e Cu no mercúrio e veja os picos subirem a cada adição de padrão; esquecer a purga ou mudar o tempo de deposição estraga o resultado.</p>
-    <a class="botao botao-principal" href={url('/laboratorio/metais-asv')}>Abrir a bancada</a>
-  </section>
-
-  <section class="cartao previa" aria-labelledby="t-previa">
-    <h2 id="t-previa">Prévia: curva de calibração do [Co(acac)₃]</h2>
-    <p>Mude as concentrações dos padrões e a absorbância de uma amostra: a reta e a concentração se recalculam.</p>
-    <CurvaCalibracao client:visible />
-  </section>
+    <header class="cabeca">
+      <h1>Laboratório virtual</h1>
+      <p class="intro">{descricao}</p>
+    </header>
+    {grupos.map((g) => (
+      <section class="grupo" aria-label={g.area}>
+        <h2 class="rotulo-grupo">{g.area}</h2>
+        <ul class="grade">
+          {g.bancadas.map((b) => (
+            <CartaoCatalogo href={url(`/laboratorio/${b.slug}`)} titulo={b.titulo} resumo={b.resumo} rodape={`Usa: ${b.usa}`} emBreve={'emBreve' in b && b.emBreve} area={g.cor}>
+              <IlustracaoEquipamento slot="figura" tipo={b.fig as any} />
+            </CartaoCatalogo>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="legenda">Quer ver um aparelho por dentro? <a href={url('/equipamentos')}>Equipamentos</a>.</p>
   </div>
 </BaseLayout>
 
 <style>
-  .pagina {
-    display: grid;
-    gap: var(--espaco-4);
-    padding-block: var(--espaco-5);
-  }
-  .previa {
-    display: grid;
-    gap: var(--espaco-3);
-    width: 100%;
-  }
+  .pagina { display: grid; gap: var(--espaco-5); padding-block: var(--espaco-5); }
+  .cabeca { display: grid; gap: var(--espaco-2); }
+  .cabeca h1, .intro { margin: 0; }
+  .intro { max-width: var(--largura-leitura); color: var(--texto-secundario); }
+  .grupo { display: grid; gap: var(--espaco-3); }
+  .rotulo-grupo { margin: 0; font-size: var(--tamanho-rotulo); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-secundario); }
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 </style>

@@ -38,3 +38,11 @@
 - Relações reais exibidas ao vivo:
   $$t_0 = \frac{V_m}{F}, \qquad \log k = \log k_w - S\varphi, \qquad t_R = t_0(1 + k)$$
   (com contrapressão ilustrativa proporcional a $\eta(\varphi)\cdot F$, mostrando que elevar $F$ reduz $t_R$ e aumenta $\Delta P$ em $\text{bar}$, enquanto aumentar $\varphi$ reduz $k$ na fase reversa $\text{C}_{18}$).
+
+## Referência física (19/12/2026)
+> Fonte das figuras: Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman), `referencias-texto/outros/Analise Instrumental.txt`. Página impressa = 2 × página do PDF − 6 (esquerda) ou − 5 (direita): conferir qual das duas. As medidas vêm dos manuais em `referencias/manuais/`; no site o aparelho é genérico, sem marca.
+
+- **Figuras:** Fig. 28-6, bomba recíproca (p. 646–647); Fig. 28-7, alça de amostragem (p. 646–647); Fig. 28-9, cela do detector UV (p. 648–649).
+- **Carcaça:** módulos empilhados de 396 mm de largura; bomba quaternária 180 A × 396 L × 436 P mm, 17,6 kg; amostrador 320 × 396 × 468 mm, 19 kg; módulo menor 205 × 340 × 370 mm (`clae-agilent-1260-especificacoes.pdf`). Faltam o forno e o detector (baixar o manual completo pelo navegador).
+- **Posição das peças:** pilha vertical, de cima para baixo: bandeja de frascos de solvente → desgaseificador e bomba → amostrador ou válvula de injeção → compartimento da coluna (forno, porta frontal) → detector UV; tubos finos entre os módulos pela frente.
+- **Controles no aparelho:** girar a válvula de injeção (carregar/injetar), vazão da bomba, temperatura do forno.

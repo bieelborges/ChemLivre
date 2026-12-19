@@ -4,7 +4,7 @@
 
 ## Bloco 0 — fechar o que está aberto (curto)
 - [ ] **0.1 Commit da reorganização dos docs.** Pedido: *"Confira `git status` (sem `referencias/`) e faça o commit da reorganização de `docs/` (regras/, moldes/, planos/, arquivo/, LEIA_PRIMEIRO, INSPIRACOES, FILA_DE_TAREFAS)."*
-- [ ] **0.2 Ficha de referência por equipamento.** Pedido: *"Sem subagente. Para cada um dos 7 equipamentos em `docs/briefings/equipamento-*.md`, acrescente a seção 'Referência física': figura do Skoog com página impressa (ou `[PENDENTE_FONTE]`), as dimensões da carcaça tiradas de `referencias/manuais/` e a posição real das peças. Não altere código."* Isso deixa o bloco 1 sem pesquisa.
+- [x] **0.2 Ficha de referência por equipamento.** Pedido: *"Sem subagente. Para cada um dos 7 equipamentos em `docs/briefings/equipamento-*.md`, acrescente a seção 'Referência física': figura do Skoog com página impressa (ou `[PENDENTE_FONTE]`), as dimensões da carcaça tiradas de `referencias/manuais/` e a posição real das peças. Não altere código."* Isso deixa o bloco 1 sem pesquisa.
 
 ## Bloco 1 — refazer os equipamentos (um por sessão; regras: `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6)
 Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` seção 6 e a 'Referência física' do briefing: figura recriada do zero no estilo do espectrofotômetro (skill anatomy), carcaça real, peças no lugar físico, controles no próprio aparelho (sem slider solto), ressalvas em popover. Confira no navegador, fechado e aberto."*
@@ -18,9 +18,9 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 - [ ] 1.8 Espectrofotômetro: só tirar o slider de λ e usar o botão do painel; título repetido e "Aproximado" vão para popover.
 
 ## Bloco 2 — páginas e design (`docs/regras/UX_VISUAL.md` 12–14, `INSPIRACOES.md` seção 4)
-- [ ] 2.1 `/laboratorio`: grade compacta por área (Inorgânica e Analítica), cartão inteiro clicável, uma linha de texto; "Prévia" sem caixas de número (arrastar pontos). Rodar `ai-design-check`.
-- [ ] 2.2 `/equipamentos`: mesma grade; cartão com miniatura do aparelho.
-- [ ] 2.3 Home e menu com as trilhas Analítica e Instrumental; `/creditos` com as figuras próprias.
+- [x] 2.1 `/laboratorio`: grade compacta por área (Inorgânica e Analítica), cartão inteiro clicável, uma linha de texto; "Prévia" sem caixas de número (arrastar pontos). Rodar `ai-design-check`.
+- [x] 2.2 `/equipamentos`: mesma grade; cartão com miniatura do aparelho.
+- [x] 2.3 Home e menu com as trilhas Analítica e Instrumental; `/creditos` com as figuras próprias.
 - [ ] 2.4 Busca por linguagem natural: Pagefind + paleta ⌘K (módulo, bancada, equipamento, termo).
 
 ## Bloco 3 — conferência do Gabriel (sem código, ele no navegador)
@@ -34,3 +34,46 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 
 ## Sempre que sobrar tempo (pequenos)
 `[PENDENTE_FONTE]` restantes; alvos de toque de 28 px no `Termo`; pendências da Fase 5 em `PONTO_DE_PARADA.md`; `status-projeto.mjs` ler todas as trilhas.
+
+---
+
+# FILA AUTÔNOMA (19/12/2026) — o Claude trabalha sozinho, nesta ordem
+
+> Decisão do Gabriel (19/12/2026): ele fica fora por um longo período. Uma tarefa agendada (`fila-autonoma-chemlivre`) roda a cada hora e faz **a próxima tarefa `[ ]` desta lista**. Se o limite de tokens acabar, a tarefa fica pela metade e a rodada seguinte, depois que o limite voltar, a retoma. Ajustes visuais finos ficam para quando todas as trilhas estiverem prontas.
+
+## Protocolo de cada rodada (obrigatório)
+1. **Trava:** se `.fila-autonoma.lock` existir com menos de 3 h, encerre sem fazer nada, porque outra rodada está trabalhando. Senão, crie ou atualize a trava com a data e hora.
+2. Leia `CLAUDE.md`, `docs/LEIA_PRIMEIRO.md` e esta seção. Pegue a **primeira linha `[ ]` ou `[~]`**. Se for `[~]`, leia as notas dela e o `git status` para retomar.
+3. Marque `[~]` com uma nota curta do que vai fazer. Trabalhe **sem subagente**, com as regras do `CLAUDE.md`: fontes com página, `[PENDENTE_FONTE]` quando faltar, `"revisao": "ia"`, `estado: em-breve` e nada de formulário.
+4. No fim: `npm run testar:curto` e `ASTRO_TELEMETRY_DISABLED=1 npm run build`. Se algo falhar e você não conseguir corrigir, deixe `[!]` com o motivo e passe à próxima tarefa.
+5. Confira com `git status` que nada de `referencias/` ou `referencias-texto/` entra. Faça **commit local**, sem push e sem `Co-Authored-By` ou rodapé de IA. Marque `[x]` com o hash do commit. Atualize `docs/PONTO_DE_PARADA.md` (≤ 30 linhas) e apague a trava.
+6. Uma tarefa por rodada. **Nunca:** push, apagar arquivos do Gabriel, mexer em `/sobre`, publicar como `disponivel`, baixar arquivos ou usar formulário.
+
+## A. Encurtar briefings (formato da A-2: decisões, dados com fonte, passos e critério de pronto; ≤ 60 linhas; questões em `docs/briefings/questoes/<slug>.json`)
+- [ ] A1 `bancada-organica-extracao-acido-base.md`
+- [ ] A2 `bancada-organica-sintese-aas.md`
+- [ ] A3 `bancada-organica-aldolica-cruzada.md`
+- [ ] A4 `bancada-fq-cinetica-arrhenius.md`
+- [ ] A5 `bancada-fq-diagrama-ternario.md`
+- [ ] A6 `bancada-fq-corrosao-galvanica.md`
+- [ ] A7 `bancada-bioquimica-cinetica-enzimatica.md`
+
+## B. Trilhas 4–7: um módulo por rodada (`em-breve`), a partir de `docs/contratos/<slug>.md`, `docs/fontes/trilha-*-mapa-mestre.md` e `docs/planos/PLANO_*.md`
+Molde: o módulo mais parecido já feito na Analítica ou na Instrumental (conteúdo em `src/content/<trilha>/`, modelo puro `src/lib/<slug>.ts` com testes e componentes em `src/components/<slug>/`). Texto curto, recurso âncora no topo, detalhes em `Termo` ou `EntendaMelhor` (`docs/regras/UX_VISUAL.md`). Base de texto: livros do acervo com página ou LibreTexts com URL.
+**O 1º módulo de cada trilha** também cria a coleção em `src/content.config.ts`, as rotas `src/pages/<trilha>/{index,[modulo]}.astro` (copiar `analitica/`), a entrada em `TRILHAS` de `src/lib/navegacao.ts`, o cartão em `/trilhas` e na home (cor e `IlustracaoTrilha` nova) e o nó do "Percurso sugerido" como link.
+- [ ] B1 `quimica-geral-01-materia-medidas-ghs` (cria a trilha `quimica-geral`)
+- [ ] B2 `quimica-geral-02-mol-e-estequiometria`
+- [ ] B3 `quimica-geral-03-reacoes-em-solucao`
+- [ ] B4 `quimica-geral-04-gases-e-tcm`
+- [ ] B5 `organica-01-estrutura-e-ressonancia` (cria a trilha `organica`)
+- [ ] B6 `organica-02-alcanos-e-conformacao`
+- [ ] B7 `organica-03-estereoquimica`
+- [ ] B8 `organica-04-sn1-sn2-e1-e2`
+- [ ] B9 `fisico-quimica-01-gases-reais` (cria a trilha `fisico-quimica`)
+- [ ] B10 `fisico-quimica-02-primeira-lei`
+- [ ] B11 `fisico-quimica-03-segunda-e-terceira-leis`
+- [ ] B12 `fisico-quimica-04-potencial-quimico-e-fases`
+- [ ] B13 `bioquimica-01-agua-tampoes-aminoacidos` (cria a trilha `bioquimica`)
+- [ ] B14 `bioquimica-02-estrutura-proteinas`
+- [ ] B15 `bioquimica-03-enzimas-michaelis-menten`
+- [ ] FIM: com tudo `[x]` ou `[!]`, escreva em `docs/PONTO_DE_PARADA.md` um resumo para o Gabriel, com a lista de commits e os `[!]`, e não faça mais nada.

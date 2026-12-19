@@ -71,8 +71,11 @@ const Titulo = nivel;
     inset: 0;
     border-radius: var(--raio-md);
   }
+  .cartao-modulo {
+    border-top: 3px solid var(--area, var(--borda));
+  }
   .cartao-modulo:hover {
-    border-color: var(--texto-secundario);
+    border-color: var(--area, var(--texto-secundario));
   }
   .cartao-modulo:has(a:focus-visible) {
     outline: var(--contorno-foco) solid var(--destaque);

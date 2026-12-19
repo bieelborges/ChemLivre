@@ -35,3 +35,11 @@
 - Equação real exibida ao vivo:
   $$\delta = 2\Delta x, \qquad I(\delta) = I_0\left[1 + \cos(2\pi\,\tilde{\nu}\,\delta)\right]$$
 - Mostra em tempo real quando ocorre **interferência construtiva** ($\delta = n\lambda$) ou **destrutiva** ($\delta = (n+\tfrac{1}{2})\lambda$) e a explosão da tampa/divisor $\text{KBr}$ ao abrir o equipamento.
+
+## Referência física (19/12/2026)
+> Fonte das figuras: Skoog, Holler e Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman), `referencias-texto/outros/Analise Instrumental.txt`. Página impressa = 2 × página do PDF − 6 (esquerda) ou − 5 (direita): conferir qual das duas. As medidas vêm dos manuais em `referencias/manuais/`; no site o aparelho é genérico, sem marca.
+
+- **Figuras:** Fig. 16-6, interferômetros do FTIR (p. 354–355); Fig. 16-8, FTIR de feixe simples (p. 354–355); Fig. 16-4, fonte (p. 350–351).
+- **Carcaça:** aparelho de bancada compacto com compartimento de amostra ou ATR em cima (`ftir-thermo-nicolet-is5-userguide.pdf`, `ftir-thermo-nicolet-is50-booklet.pdf`). As dimensões não constam nesses PDFs: `[PENDENTE_FONTE]`.
+- **Posição das peças:** fonte, interferômetro (divisor de feixe, espelho fixo e espelho móvel no carro) e laser de referência num bloco selado; o feixe sai para o compartimento de amostra ou cristal de ATR e volta ao detector; tudo em caixa fechada com dessecante.
+- **Controles no aparelho:** braço de pressão do ATR (girar para apertar), espelho móvel (arrastar = Δx).

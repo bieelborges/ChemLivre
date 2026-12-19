@@ -1,0 +1,99 @@
+---
+// CartaoCatalogo.astro — cartão compacto de catálogo (bancadas e equipamentos): o cartão inteiro é o link.
+interface Props {
+  href: string;
+  titulo: string;
+  resumo: string;
+  etiqueta?: string;
+  rodape?: string;
+  emBreve?: boolean;
+  area?: string;
+}
+const { href, titulo, resumo, etiqueta, rodape, emBreve = false, area } = Astro.props;
+const temFigura = Astro.slots.has('figura');
+---
+
+<li class="cartao-catalogo" data-area={area}>
+  {temFigura && <div class="figura"><slot name="figura" /></div>}
+  {(etiqueta || emBreve) && (
+    <div class="topo">
+      {etiqueta && <span class="etiqueta">{etiqueta}</span>}
+      {emBreve && <span class="estado">Em breve</span>}
+    </div>
+  )}
+  <h3 class="titulo"><a href={href}>{titulo}</a></h3>
+  <p class="resumo">{resumo}</p>
+  {rodape && <p class="rodape">{rodape}</p>}
+</li>
+
+<style>
+  .cartao-catalogo {
+    position: relative;
+    display: grid;
+    gap: var(--espaco-2);
+    align-content: start;
+    padding: var(--espaco-4);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-md);
+    transition: border-color 150ms ease;
+  }
+  .cartao-catalogo:hover,
+  .cartao-catalogo:focus-within {
+    border-color: var(--area, var(--destaque));
+  }
+  .figura {
+    margin: calc(-1 * var(--espaco-4)) calc(-1 * var(--espaco-4)) var(--espaco-2);
+    padding: var(--espaco-4);
+    background: var(--area-suave, var(--fundo));
+    border-radius: var(--raio-md) var(--raio-md) 0 0;
+  }
+  .topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: var(--espaco-2);
+    font-size: var(--tamanho-rotulo);
+    color: var(--texto-secundario);
+  }
+  .estado {
+    white-space: nowrap;
+    margin-inline-start: auto;
+  }
+  .titulo {
+    margin: 0;
+    font-size: var(--tamanho-h3);
+    line-height: var(--linha-h3);
+  }
+  .titulo a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  /* O link cobre o cartão inteiro. */
+  .titulo a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .titulo a:focus-visible {
+    outline: none;
+  }
+  .cartao-catalogo:focus-within {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+  }
+  .resumo,
+  .rodape {
+    margin: 0;
+  }
+  .rodape {
+    font-size: var(--tamanho-rotulo);
+    color: var(--texto-secundario);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cartao-catalogo {
+      transition: none;
+    }
+  }
+</style>
