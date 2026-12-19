@@ -21,6 +21,7 @@
 - **Páginas:** título repetido e bloco "Aproximado" longo nos equipamentos (→ popover); `/laboratorio` com 10 cartões e botões grandes (→ grade por área) e "Prévia" com caixas de número (formulário, remover).
 
 ## Pendências
+- Fila autônoma: A1–A6 feitas (briefings encurtados); próxima: A7 (bioquímica), depois B1.
 - Briefings longos (≈ 150–250 linhas) a encurtar no formato da A-2: Analítica A-3…A-6, FQ, Orgânica, Bioquímica.
 - Conferência do Gabriel módulo a módulo e dúvidas por módulo (M3, M7, M8, M9).
 - Menu/home com trilhas Analítica e Instrumental; `/creditos` das figuras próprias; `status-projeto.mjs` só lê Inorgânica.

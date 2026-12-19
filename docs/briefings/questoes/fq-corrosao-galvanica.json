@@ -1,0 +1,116 @@
+[
+  {
+    "id": "bancada-fq3-q01",
+    "tipo": "multipla",
+    "modulo": "eletroquimica-dinamica-e-corrosao",
+    "enunciado": "Em um ensaio com indicador ferroxil em gel de ágar salino (NaCl), um prego de ferro puro (E°(Fe²⁺/Fe) = −0,447 V) teve metade de sua haste firmemente enrolada com fita de zinco metálico (E°(Zn²⁺/Zn) = −0,762 V), enquanto outro prego idêntico foi enrolado com fio de cobre (E°(Cu²⁺/Cu) = +0,342 V). Após 40 minutos em contato com o ar, quais colorações serão observadas junto à superfície exposta do ferro em cada placa?",
+    "alternativas": [
+      {
+        "texto": "Na placa Fe–Zn, o prego de ferro fica cercado por halo rosa (cátodo protegido) sem formação de azul da Prússia; na placa Fe–Cu, o ferro fica intensamente azul (ânodo corroído) e o cobre fica cercado por halo rosa.",
+        "correta": true,
+        "porque": "Correta: como E°(Zn²⁺/Zn) < E°(Fe²⁺/Fe) < E°(Cu²⁺/Cu), no par Fe–Zn o zinco atua como ânodo de sacrifício oxidando-se preferencialmente e fornecendo elétrons ao ferro, onde O₂ reduz a OH⁻ (rosa com fenolftaleína); no par Fe–Cu, o ferro é o metal menos nobre, oxidando-se a Fe²⁺ (azul da Prússia com ferricianeto) enquanto O₂ reduz sobre o cobre (rosa)."
+      },
+      {
+        "texto": "Em ambas as placas o prego de ferro fica cercado de azul da Prússia, pois tanto Zn quanto Cu apenas catalisam a oxidação do ferro pelo oxigênio.",
+        "correta": false,
+        "porque": "Incorreta: zinco não catalisa a oxidação do ferro; por ter potencial padrão mais negativo (−0,762 V vs −0,447 V), ele polariza catodicamente o ferro e assume a reação anódica."
+      },
+      {
+        "texto": "Na placa Fe–Zn, o ferro fica azul e o zinco fica rosa porque o zinco forma uma película azul de hexacianoferrato.",
+        "correta": false,
+        "porque": "Incorreta: o íon Zn²⁺ não forma azul da Prússia com [Fe(CN)₆]³⁻ (forma precipitado branco/amarelado com ferro/ferricianeto apenas em certas condições, nunca azul da Prússia), e os elétrons saem do zinco para o ferro."
+      },
+      {
+        "texto": "Na placa Fe–Cu, o fio de cobre fica azul pela formação de Cu²⁺ com ferricianeto e o ferro permanece intacto com halo rosa.",
+        "correta": false,
+        "porque": "Incorreta: como E°(Cu²⁺/Cu) = +0,342 V é muito superior a −0,447 V, o cobre é o cátodo termodinamicamente protegido pelo ferro na pilha galvânica Fe–Cu."
+      }
+    ],
+    "dicas": [
+      "Compare os potenciais padrão de redução (CRC-84): o metal de menor E° sofre oxidação (ânodo).",
+      "Lembre o que cada indicador detecta no gel ferroxil: K₃[Fe(CN)₆] revela Fe²⁺ (azul) e fenolftaleína revela OH⁻ gerado no cátodo (rosa)."
+    ],
+    "resolucao": "Pela série eletroquímica (CRC-84 PDF p. 1219, 1222–1223), Zn (−0,762 V) protege catodicamente o Fe (−0,447 V), deslocando a redução de O₂ (+0,401 V em meio neutro/básico) para a superfície do Fe (halo rosa). Já Cu (+0,342 V) acelera a oxidação anódica do Fe, produzindo Fe²⁺ e azul da Prússia no prego e OH⁻ no cobre (Atkins-FQ8 Cap. 25.13, p. 948–950).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 25.13 p. 948–950; CRC-84 PDF p. 1219, 1222, 1223"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq3-q02",
+    "tipo": "multipla",
+    "modulo": "eletroquimica-dinamica-e-corrosao",
+    "enunciado": "Duas chapas idênticas de aço-carbono foram riscadas até expor o metal base e mergulhadas em névoa salina aerada: a chapa X recebeu originalmente revestimento de zinco (galvanização) e a chapa Y recebeu revestimento de estanho (folha-de-flandres). Considerando os potenciais padrão de redução (Zn²⁺/Zn = −0,762 V; Fe²⁺/Fe = −0,447 V; Sn²⁺/Sn = −0,138 V) e a razão de áreas entre ânodo e cátodo, o que ocorre no risco?",
+    "alternativas": [
+      {
+        "texto": "A chapa Y (estanho) sofre corrosão severa e localizada no ferro exposto, pois o aço atua como pequeno ânodo acoplado a uma grande área catódica de estanho; já na chapa X (zinco), o revestimento se oxida ao redor mantendo o ferro do risco catodicamente protegido.",
+        "correta": true,
+        "porque": "Correta: quando a película de Sn (−0,138 V) é rompida, o Fe (−0,447 V) torna-se o ânodo; como toda a superfície extensa de Sn reduz O₂ (alta corrente catódica total I_c), a conservação de carga (I_a = I_c) concentra uma enorme densidade de corrente anódica j_a no pequeno risco de Fe. No caso do Zn (−0,762 V), o próprio Zn permanece como ânodo sacrificial."
+      },
+      {
+        "texto": "A chapa X corrói o ferro mais rápido porque o zinco tem potencial mais negativo e atrai mais oxigênio para o risco.",
+        "correta": false,
+        "porque": "Incorreta: o potencial mais negativo do zinco torna o zinco mais facilmente oxidável que o ferro, convertendo o ferro em cátodo imune enquanto houver zinco eletricamente conectado."
+      },
+      {
+        "texto": "Ambas as chapas sofrem exatamente a mesma taxa de corrosão no ferro porque o risco expôs a mesma área de aço ao oxigênio.",
+        "correta": false,
+        "porque": "Incorreta: a área exposta de ferro não atua isoladamente; o contato elétrico com o revestimento forma uma célula galvânica cuja polaridade e razão de áreas anódica/catódica alteram drasticamente I_corr."
+      },
+      {
+        "texto": "Nenhuma das duas chapas corrói em meio salino porque Zn²⁺ e Sn²⁺ precipitam instantaneamente cloretos insolúveis que selam o risco.",
+        "correta": false,
+        "porque": "Incorreta: ZnCl₂ e SnCl₂ são sais solúveis em água e o íon Cl⁻ na verdade facilita a ruptura de filmes passivantes."
+      }
+    ],
+    "dicas": [
+      "Ordene Zn, Fe e Sn pelo potencial padrão de redução.",
+      "Use o balanço de corrente de corrosão I_corr = j_a·A_a = j_c·A_c (Atkins-FQ8 Eq. 25.67, p. 949) para avaliar o efeito de um ânodo muito pequeno."
+    ],
+    "resolucao": "Como E°(Sn²⁺/Sn) > E°(Fe²⁺/Fe) > E°(Zn²⁺/Zn), um risco no estanho expõe o ferro como ânodo de pequena área acoplado a um cátodo grande de estanho, acelerando a corrosão por pite/fresta do ferro; já o zinco protege o ferro sacrificialmente mesmo após danos mecânicos no revestimento (Atkins-FQ8 Cap. 25.13, p. 949–950; CRC-84 PDF p. 1219, 1221–1222).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 25.13 p. 949–950; CRC-84 PDF p. 1219, 1221–1222"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq3-q03",
+    "tipo": "multipla",
+    "modulo": "eletroquimica-dinamica-e-corrosao",
+    "enunciado": "Num ensaio ferroxil, a mesma solução salina com K₃[Fe(CN)₆] e fenolftaleína é vertida sobre um prego de ferro dobrado, mas sem ágar-ágar. O que se espera ver, comparado ao gel?",
+    "alternativas": [
+      {
+        "texto": "Fe²⁺ e OH⁻ se espalham por convecção e difusão livres e as cores se misturam, de modo que ânodo e cátodo deixam de ser localizados no prego.",
+        "correta": true,
+        "porque": "Correta: o ágar imobiliza o meio e mantém Fe²⁺ (azul com ferricianeto) e OH⁻ (rosa com fenolftaleína) perto de onde se formam; sem ele, o transporte por convecção apaga essa resolução espacial."
+      },
+      {
+        "texto": "A corrosão para, pois sem ágar não há eletrólito.",
+        "correta": false,
+        "porque": "Incorreta: o NaCl dissolvido ainda fornece o eletrólito; o ágar apenas imobiliza o meio."
+      },
+      {
+        "texto": "O prego passa a ter só ânodos, pois o O₂ deixa de ser reduzido.",
+        "correta": false,
+        "porque": "Incorreta: a corrente anódica precisa de uma corrente catódica igual (redução de O₂ a OH⁻); sem a redução, a oxidação do ferro também cessaria."
+      },
+      {
+        "texto": "O azul da Prússia passa a se formar no cátodo.",
+        "correta": false,
+        "porque": "Incorreta: o azul depende de Fe²⁺, produzido no ânodo; a convecção só dispersa o precipitado, sem trocar a reação de cada sítio."
+      }
+    ],
+    "dicas": [
+      "Lembre qual espécie cada indicador detecta e onde ela é formada.",
+      "Pense no que o gel impede que aconteça com os íons."
+    ],
+    "resolucao": "O ágar suprime a convecção e preserva os halos locais de Fe²⁺ e OH⁻ (azul e rosa). Sem ele, as espécies se misturam (Atkins-FQ8 Cap. 25.13, p. 948–950; receita do gel: [PENDENTE_FONTE]).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 25.13 p. 948–950"
+    },
+    "revisao": "ia"
+  }
+]
