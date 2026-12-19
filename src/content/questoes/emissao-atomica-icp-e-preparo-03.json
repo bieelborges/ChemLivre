@@ -1,0 +1,68 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada técnica atômica ao seu perfil típico, segundo o livro.",
+  "itens": [
+    {
+      "id": "chama",
+      "texto": "Fotometria de chama"
+    },
+    {
+      "id": "faas",
+      "texto": "AA de chama (FAAS)"
+    },
+    {
+      "id": "gfaa",
+      "texto": "AA com forno de grafite (GFAA)"
+    },
+    {
+      "id": "icpoes",
+      "texto": "ICP-OES"
+    },
+    {
+      "id": "icpms",
+      "texto": "ICP-MS"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a",
+      "texto": "Na, K e Li em soro e urina, com filtros e padrão interno de lítio"
+    },
+    {
+      "id": "b",
+      "texto": "Um elemento por vez, erro relativo de 1 a 2 %"
+    },
+    {
+      "id": "c",
+      "texto": "Poucos microlitros de amostra, precisão de 5 a 10 %, faixa menor que duas ordens"
+    },
+    {
+      "id": "d",
+      "texto": "Muitos elementos juntos, curva linear por quatro a cinco ordens"
+    },
+    {
+      "id": "e",
+      "texto": "Muitos elementos abaixo de 1 ppb e razões isotópicas"
+    }
+  ],
+  "resposta": {
+    "chama": "a",
+    "faas": "b",
+    "gfaa": "c",
+    "icpoes": "d",
+    "icpms": "e"
+  },
+  "dicas": [
+    "Cada técnica tem um ponto forte e um preço.",
+    "Quem usa 0,5 a 10 µL de amostra?",
+    "Quem mede razões isotópicas?"
+  ],
+  "resolucao": "Fotômetro de chama de três canais com lítio como padrão interno (Inst5, p. 232–233); FAAS com erro de 1 a 2 % (Fund8, p. 877); forno com 0,5 a 10 µL, 5 a 10 % e faixa menor que duas ordens (p. 877); ICP com curva linear de quatro a cinco ordens (p. 868); ICP-MS multielementar e com razões isotópicas (p. 884).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 10, p. 232–233; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Cap. 28, p. 868, 877 e 884",
+    "dados": "o pareamento em cinco pares é nosso."
+  },
+  "modulo": "emissao-atomica-icp-e-preparo",
+  "revisao": "ia"
+}

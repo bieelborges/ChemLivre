@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Num ICP-MS com quadrupolo de resolução unitária, por que o sinal em m/z 56 não serve para medir o ferro sem cuidado?",
+  "alternativas": [
+    {
+      "texto": "O íon ⁴⁰Ar¹⁶O⁺, formado no plasma, tem a mesma massa nominal 56 do ⁵⁶Fe⁺ e o quadrupolo, que separa 1 unidade, não os distingue.",
+      "correta": true,
+      "porque": "⁴⁰Ar¹⁶O⁺ sobre ⁵⁶Fe⁺ está entre as interferências poliatômicas sérias do livro (Inst5, p. 246); a Tab. 11-2 também lista ⁴⁰CaO⁺ em m/z 56."
+    },
+    {
+      "texto": "O ferro não forma íons positivos no plasma de argônio.",
+      "correta": false,
+      "porque": "O ⁵⁶Fe⁺ é o isótopo mais abundante do ferro (91,66 %, Tab. 11-2) e se ioniza no plasma."
+    },
+    {
+      "texto": "O argônio absorve os íons de ferro no cone skimmer.",
+      "correta": false,
+      "porque": "Os cones deixam passar uma fração do gás e dos íons; o problema é a coincidência de massa, não a absorção."
+    },
+    {
+      "texto": "O ⁵⁶Fe⁺ tem carga dupla e aparece em m/z 28.",
+      "correta": false,
+      "porque": "A carga dupla é outra categoria de interferência (p. 245); aqui o problema é um íon de carga 1 com a mesma massa 56."
+    }
+  ],
+  "dicas": [
+    "Some os números de massa do ⁴⁰Ar e do ¹⁶O.",
+    "O quadrupolo separa que diferença de massa?",
+    "Veja a cena 4 e escolha o ⁵⁶Fe⁺."
+  ],
+  "resolucao": "40 + 16 = 56: ⁴⁰Ar¹⁶O⁺ e ⁵⁶Fe⁺ têm a mesma massa nominal, e o quadrupolo de resolução unitária não os separa (Inst5, p. 245–246, Tab. 11-2). Soluções: outro isótopo do analito, branco, ou instrumento de alta resolução. A versão com HCl e ⁷⁵As⁺ não é cobrada: [PENDENTE_FONTE].",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 11, Seção 11C-2, p. 245–246 (Tab. 11-2)",
+    "dados": "as alternativas erradas são nossas; a versão do cloreto sobre o As ficou de fora por falta de fonte."
+  },
+  "modulo": "emissao-atomica-icp-e-preparo",
+  "revisao": "ia"
+}

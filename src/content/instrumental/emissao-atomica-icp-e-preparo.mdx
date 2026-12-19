@@ -1,0 +1,191 @@
+---
+numero: 9
+titulo: "Emissão atômica, ICP-OES, ICP-MS e abertura de amostras"
+area: elementos
+resumo: "Por que a chama basta para Na e K mas o resto da tabela pede um plasma de milhares de kelvin: a razão de Boltzmann, a tocha de ICP e suas zonas, a interface de vácuo do ICP-MS e seus íons fantasma, a abertura de amostras sólidas (chapa, micro-ondas, fusão) e qual técnica atômica escolher."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 9 da trilha Instrumental (M18 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF; páginas
+  conferidas nos cabeçalhos): Boltzmann Eq. 8-1 e Ex. 8-2 = p. 188; plasma e tocha, Fig. 10-1 = p. 216–217; zonas e atomização, Fig. 10-4 = p. 217–219; fotometria de chama,
+  Fig. 10-19 = p. 232–233; ICP-MS, Fig. 11-10 = p. 243–244; interferências = p. 245–246 (Tab. 11-2, p. 246). [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed.
+  (cópia em ESPANHOL com OCR): plasma = p. 859–860; linearidade = p. 868; Tab. 28.4 = p. 877; interface do ICP-MS = p. 881–882; ICP-MS, aplicações = p. 884; Cap. 36 = p. 1056–1065.
+  Números: src/data/instrumental-icp-preparo.json. Modelo: src/lib/instrumental-icp-preparo.ts (o Boltzmann é o do M17).
+  DIVERGÊNCIAS DO CONTRATO: (1) O contrato dá o plasma entre 6000 e 10000 K e cita Fund8 p. 866–869 para o ICP; o ICP está em Fund8 p. 859–860 (p. 866–869 são do
+  espectrômetro de emissão e da linearidade). Temperaturas: Inst5 p. 215, "mais de 10 000 K em algum ponto"; p. 218, 4000 a 8000 K por 2 ms; Fund8 p. 859, 5000 a 6000 K a 15–20 mm
+  e p. 860, 6000 a 8000 K. Mostramos as três. (2) O contrato dá o ⁴⁰Ar⁺ sobre o ⁴⁰Ca⁺ como pendente: está em Inst5 p. 245 e usamos; o ⁴⁰Ar³⁵Cl⁺ sobre o ⁷⁵As⁺ segue [PENDENTE_FONTE].
+  (3) A Tab. 11-2 é de óxidos e hidróxidos de cálcio na região do Ni (m/z 56 a 65); a lista de poliatômicos (N₂⁺, NOH⁺, O₂⁺, ArO⁺, Ar₂⁺) é do texto da p. 246. (4) O contrato
+  fala em lente que "barra fótons"; o livro diz que um potencial negativo separa os íons positivos de elétrons e de espécies moleculares (p. 243–244). (5) O 10⁻⁶ torr do contrato não
+  está no trecho do livro: usamos "menos de 10⁻⁴ torr" e deixamos 10⁻⁶ como [PENDENTE_FONTE]. (6) A Fig. 11-14, a Tab. 10-3 e a "faixa de trabalho" não foram usadas: a cena 6 mostra o
+  limite de detecção da Tab. 28.4 (Fund8, p. 877), cujo OCR perdeu pontos decimais (reconstruídos: 0,01 do Ba e Zn, 0,0001 do Ca). (7) A faixa dinâmica do ICP-MS: Fund8 p. 884 diz quatro
+  ordens; Inst5 p. 243, seis. (8) A "faixa linear de 4–5 ordens" do ICP está em Fund8 p. 868 (e a emissão de chama, duas a três ordens). (9) Os pesos estatísticos do Ca e do Zn
+  são [PENDENTE_FONTE] (o painel usa 1, exemplo nosso) e o 213,9 nm do Zn vem do contrato, sem página. (10) A função de Boltzmann do M17 recebe o comprimento de onda em nm, não a energia
+  em eV como pedia o contrato. (11) Temperatura do vaso fechado de 120 psi e ebulição do HNO₃: [PENDENTE_FONTE]; o livro não nomeia As, Hg e Se na fusão: não os citamos lá.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import TochaIcpEBoltzmannVivo from '../../components/instrumental-icp-preparo/TochaIcpEBoltzmannVivo.svelte';
+import PerfilDoPlasmaEZonas from '../../components/instrumental-icp-preparo/PerfilDoPlasmaEZonas.svelte';
+import InterfaceConesIcpMs from '../../components/instrumental-icp-preparo/InterfaceConesIcpMs.svelte';
+import FantasmasPoliatomicosIcpMs from '../../components/instrumental-icp-preparo/FantasmasPoliatomicosIcpMs.svelte';
+import ComparadorDigestaoAmostra from '../../components/instrumental-icp-preparo/ComparadorDigestaoAmostra.svelte';
+import EscolhaDaTecnicaAtomica from '../../components/instrumental-icp-preparo/EscolhaDaTecnicaAtomica.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="boltzmann-chama-e-plasma" titulo="A chama excita quase nada; o plasma de argônio excita muito mais" ancora>
+  <TochaIcpEBoltzmannVivo
+    client:visible
+    descricao="Painel com três partes. No alto, um passo de temperatura com oito valores, de 2000 a 8000 kelvin. Primeira figura: corte esquemático da tocha de plasma de ICP, com três tubos de quartzo concêntricos, a bobina de radiofrequência em três voltas no topo do tubo externo, setas de argônio entrando por baixo (argônio com amostra no tubo central, de 0,3 a 1,5 litros por minuto, e argônio total de 5 a 20 litros por minuto) e o plasma em forma de gota acima. Duas faixas pontilhadas no plasma marcam a cauda em forma de chama, de cerca de 3000 kelvin, e a zona de observação, de 15 a 20 milímetros acima da bobina; a faixa que corresponde à temperatura escolhida fica com contorno grosso. Segunda figura: gráfico em escala logarítmica da razão Nj sobre N0, de 10 elevado a menos 16 até 1, contra a temperatura, com três curvas: sódio em linha cheia e círculo, cálcio tracejada e quadrado, zinco pontilhada e triângulo; todas sobem com a temperatura e a do zinco está sempre mais baixa. Uma faixa sombreada marca o plasma, de 6000 a 8000 kelvin, e uma linha vertical, a temperatura escolhida. Uma tabela dá, para cada elemento, a razão Nj sobre N0 e quantas vezes ela é maior que a 2500 kelvin. O texto informa a porcentagem de sódio no estado fundamental e o aumento por mais 10 kelvin."
+  />
+  <Legenda>
+    Suba a temperatura de 2500 K, a chama do livro, até 7000 K, o plasma. Na a 2500 K tem só 0,017 % dos átomos excitados; o Zn, de energia alta, quase nenhum até o plasma. Entre os dois pontos, a razão de Boltzmann cresce muitas ordens.
+  </Legenda>
+  <EntendaMelhor titulo="Razão de Boltzmann, chama e tocha de ICP">
+    **A razão.** Num atomizador em equilíbrio térmico, N<sub>j</sub>/N<sub>0</sub> = (P<sub>j</sub>/P<sub>0</sub>) e<sup>−E/kT</sup>, onde P<sub>j</sub>/P<sub>0</sub> conta os estados de mesma energia de cada nível *(Inst5, Eq. 8-1, p. 188)*. Para as linhas D do Na (5893 Å, E = 3,37 × 10⁻¹⁹ J), com seis estados 3p e dois 3s, P<sub>j</sub>/P<sub>0</sub> = 3 e N<sub>j</sub>/N<sub>0</sub> = 1,72 × 10⁻⁴ a 2500 K; a 2510 K, 1,79 × 10⁻⁴ *(Ex. 8-2, p. 188)*. Mais 10 K, mais 4 % de átomos excitados.
+
+    **Emissão × absorção.** Só cerca de 0,017 % dos átomos de Na estão excitados a 2500 K; a emissão se baseia nessa fração e exige controle rígido da temperatura. A absorção e a fluorescência usam os 99,98 % restantes, no estado fundamental *(p. 188)*. É por isso que o módulo de absorção atômica podia ignorar a temperatura e este não pode.
+
+    **Chama de baixa temperatura.** Nas chamas frias só os metais alcalinos e alcalino-terrosos emitem bem; por isso a fotometria de chama de Na, K e Li usa filtros simples *(p. 232–233)*. Os demais elementos exigem uma fonte mais quente.
+
+    **A tocha.** Três tubos de quartzo concêntricos, com argônio total de 5 a 20 L/min e o tubo mais grosso com cerca de 2,5 cm. Uma bobina de indução resfriada a água, ligada a um gerador de radiofrequência de 0,5 a 2 kW a 27 ou 41 MHz, rodeia o topo. Uma centelha de uma bobina Tesla ioniza o argônio; os íons e elétrons seguem o campo magnético da bobina e o atrito os aquece. Um fluxo tangencial de argônio protege a parede e centra o plasma; a amostra vai pelo tubo central, em argônio de 0,3 a 1,5 L/min *(Inst5, p. 216–217, Fig. 10-1)*. O consumo de argônio custa alguns milhares de dólares por ano *(p. 217)*.
+
+    **No painel.** A conta é a do módulo de absorção atômica. O desenho da tocha é esquemático. Para Ca (422,7 nm) e Zn (213,9 nm) a energia é hc/λ (cálculo nosso), mas o peso estatístico P<sub>j</sub>/P<sub>0</sub> não consta dos livros do acervo: o painel usa 1 (exemplo nosso) e o valor real é *[PENDENTE_FONTE]*; ele muda o nível das curvas, não a forma nem a razão entre temperaturas. O 213,9 nm do Zn vem do contrato, sem página. As curvas ignoram a ionização: a 7000 K parte do Ca já está como Ca⁺, e o livro mostra que as linhas mais sensíveis no plasma são muitas vezes de íons (p. 218). A temperatura de 2500 K é a do Exemplo 8-2; os outros valores do passo são nossos, e a faixa de plasma, de 6000 a 8000 K, é a de Fund8, p. 860.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="zonas-do-plasma-de-icp" titulo="No plasma, a análise se faz numa altura certa, onde o fundo é limpo">
+  <PerfilDoPlasmaEZonas
+    client:visible
+    descricao="Painel com um passo que escolhe uma de quatro zonas do plasma, de baixo para cima: núcleo branco, região de transição, zona de observação e cauda em forma de chama. Uma coluna esquemática vista de lado mostra as quatro zonas empilhadas, cada uma com um padrão diferente (pontos, diagonais, linhas horizontais e xadrez), com os nomes ao lado e uma seta de altura acima da bobina; a zona escolhida tem contorno grosso. Abaixo, um cartão dá a altura da zona, o que se vê nela e a temperatura segundo o livro. Um texto final resume as vantagens do plasma: meio inerte, temperatura uniforme e linearidade por várias ordens."
+  />
+  <Legenda>
+    Passe pelas quatro zonas, do núcleo à cauda. O núcleo brilha e não serve; a análise usa a zona de observação, onde o fundo é limpo e o átomo passa cerca de 2 ms.
+  </Legenda>
+  <EntendaMelhor titulo="Zonas, temperatura e vantagens do ICP">
+    **Do núcleo à cauda.** O plasma típico tem um núcleo branco e brilhante, muito intenso, que vai alguns milímetros acima do tubo e dá um contínuo, com o espectro do argônio por cima; vem da recombinação do argônio e de outros íons com elétrons. Entre 10 e 30 mm acima do centro o contínuo some e o plasma fica transparente. As medidas são feitas de 15 a 20 mm acima da bobina, onde o fundo é quase livre de linhas de argônio. Acima fica a cauda em forma de chama *(Inst5, p. 217–218; Fund8, p. 859–860)*.
+
+    **Que linhas.** Muitas das linhas mais sensíveis nessa região vêm de íons, como Ca⁺, Cd⁺, Cr⁺ e Mn⁺ *(p. 218)*. A cauda, perto de 3000 K como uma chama comum, serve a elementos fáceis de excitar como Na ou Cs *(Fund8, p. 860)*.
+
+    **Quão quente.** O livro dá três números que não são os mesmos: temperaturas acima de 10 000 K aparecem no plasma de argônio *(Inst5, p. 215)*; na zona de observação o átomo fica cerca de 2 ms entre 4000 e 8000 K *(Inst5, p. 218)*, ou entre 6000 e 8000 K *(Fund8, p. 860)*, e Fund8 diz que a temperatura a 15–20 mm pode chegar a 5000–6000 K *(p. 859)*. Os dois livros concordam que tempo e temperatura são duas a três vezes maiores que os da chama mais quente (acetileno com N₂O). A altura exata do núcleo e a temperatura da zona de transição: *[PENDENTE_FONTE]*; a Fig. 10-4 (p. 219) é uma imagem sem texto extraído.
+
+    **Por que o ICP vai tão bem.** A atomização é mais completa e há menos interferência química. A ionização do analito quase não interfere, pois o argônio ioniza e enche o plasma de elétrons. O meio é quimicamente inerte, o que impede a formação de óxidos e aumenta a vida do analito. A temperatura é quase uniforme na seção, então não há autoabsorção nem autorreversão, e as curvas de calibração ficam lineares por muitas ordens: de quatro a cinco no ICP, contra duas a três na emissão de chama *(Inst5, p. 218; Fund8, p. 860 e 868)*.
+
+    **Dois espectrômetros.** Os instrumentos simultâneos (policromador) e os sequenciais são o assunto da p. 222–227 do Inst5; esta cena não os desenha.
+
+    **No painel.** As alturas do desenho são esquemáticas; só 10 a 30 mm e 15 a 20 mm vêm do texto.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="interface-de-vacuo-do-icp-ms" titulo="Do plasma ao vácuo: dois cones deixam passar só uma fração do gás">
+  <InterfaceConesIcpMs
+    client:visible
+    descricao="Painel com um passo que percorre seis etapas do caminho dos íons no ICP-MS, da esquerda para a direita: plasma de argônio, cone sampler, região de expansão, cone skimmer, câmara com lentes de íons e quadrupolo com detector. A figura é um corte esquemático com seis caixas em fila, dois cones em forma de funil com um orifício pequeno no vértice, uma linha com bolinhas que são os íons atravessando e uma seta tracejada que desvia elétrons e espécies neutras na câmara de lentes. Abaixo, uma escala logarítmica de pressão em torr, de 10 elevado a menos 4 a 760, com pontos para cada etapa e o ponto da etapa escolhida em destaque: 760 torr no plasma e no sampler, cerca de 1 torr na expansão e no skimmer, menos de 10 elevado a menos 4 torr na câmara das lentes e no analisador. Um cartão descreve a etapa."
+  />
+  <Legenda>
+    Percorra as seis etapas: a pressão cai de 760 torr no plasma a cerca de 1 torr entre os cones e a menos de 10⁻⁴ torr no analisador. Só uma fração do gás atravessa os <Termo id="cones-sampler-e-skimmer">cones</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Interface de vácuo diferencial do ICP-MS">
+    **O problema.** A tocha opera à pressão atmosférica, e o espectrômetro de massas exige menos de 10⁻⁴ torr. A ponte é uma interface com bombeamento diferencial *(Inst5, p. 243, Fig. 11-10)*.
+
+    **Os cones.** O primeiro, de amostragem (*sampler*), é de níquel, resfriado a água, com um orifício menor que 1 mm. O gás quente passa para uma região de cerca de 1 torr, mantida por bomba mecânica; ali se expande depressa e esfria. Uma fração atravessa o orifício do segundo cone, o *skimmer*, e entra na câmara na pressão do espectrômetro *(p. 243; Fund8 p. 882: orifícios de cerca de 1 mm)*.
+
+    **As lentes.** Na câmara, um potencial negativo separa os íons positivos dos elétrons e das espécies moleculares; os íons são acelerados e focalizados e seguem ao analisador quadrupolar *(p. 243–244)*. O contrato falava em lente que barra fótons; o livro não diz isso. A Fig. 11-10 mostra ainda bombas de difusão e um multiplicador de elétrons como detector.
+
+    **Desempenho.** Faixa de massa de 3 a 300, resolução de 1 unidade, intervalo dinâmico de seis ordens *(Inst5, p. 243)*; Fund8 diz quatro ordens *(p. 884)*: divergência entre os livros. Cerca de 90 % dos elementos já foram determinados, com limites de 0,1 a 10 ppb para a maioria *(Inst5, p. 244)*; a Tab. 28.4 mostra valores bem menores para vários elementos *(Fund8, p. 877)*.
+
+    **No painel.** O desenho é esquemático e fora de escala. A pressão de 10⁻⁶ torr citada no contrato não está nesse trecho do livro: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fantasmas-poliatomicos-no-icp-ms" titulo="No ICP-MS, íons do próprio plasma se passam pelo analito">
+  <FantasmasPoliatomicosIcpMs
+    client:visible
+    descricao="Painel com dois grupos de botões. O primeiro escolhe o isótopo do analito entre sete: silício 28, fósforo 31, enxofre 32, cálcio 40, ferro 56, ferro 57 e selênio 80. O segundo escolhe o ácido da digestão, HNO3 ou HCl. A figura é um eixo de massa nominal de 26 a 82. O analito escolhido aparece como um círculo cheio, dentro de uma janela de 1 unidade de largura; os íons de plasma ou da matriz que têm a mesma massa aparecem como quadrados vazados empilhados acima, com a fórmula escrita ao lado, e os outros íons de fundo aparecem como pequenos traços. Um texto diz quais íons coincidem com o analito e se um quadrupolo de resolução unitária os separa; com HCl aparece uma nota dizendo que o efeito do cloro não consta do acervo. Por exemplo, para o ferro 56 coincidem argônio 40 com oxigênio 16 e cálcio 40 com oxigênio 16, ambos de massa 56."
+  />
+  <Legenda>
+    Escolha o ⁵⁶Fe⁺: o ⁴⁰Ar¹⁶O⁺ tem massa 40 + 16 = 56 e cai na mesma janela de 1 unidade. Teste os outros analitos; com HCl, o livro não diz nada.
+  </Legenda>
+  <EntendaMelhor titulo="Interferências isobáricas e poliatômicas">
+    **A vantagem.** Os espectros de massa são bem mais simples que os ópticos, sobretudo para terras raras, que têm milhares de linhas. Isso levou os primeiros usuários a esperar um método sem interferência, e a esperança não se confirmou *(Inst5, p. 244–245)*.
+
+    **Quatro categorias.** Interferências espectroscópicas ocorrem quando um íon do plasma tem a mesma razão m/z do analito: isobáricas, poliatômicas ou adutos, íons de dupla carga e óxidos refratários *(p. 245)*. No quadrupolo, isobáricas são isótopos que diferem em massa por menos de uma unidade; instrumentos de alta resolução toleram diferenças menores.
+
+    **Exemplos do livro.** ⁴⁰Ar⁺ sobre o ⁴⁰Ca⁺ (97 % do cálcio): usa-se o segundo isótopo mais abundante, de 2,1 % *(p. 245)*. Entre as poliatômicas sérias, o livro cita N₂⁺ com ²⁸Si⁺, NOH⁺ com ³¹P⁺, O₂⁺ com ³²S⁺, ⁴⁰ArO⁺ com ⁵⁶Fe⁺ e ⁴⁰Ar₂⁺ com ⁸⁰Se⁺; também ⁴⁰ArH⁺ entre os íons de fundo *(p. 246; Fund8 p. 882)*. A Tab. 11-2 lista os óxidos e hidróxidos de cálcio, ⁴⁰CaO⁺ e ⁴⁰CaOH⁺, e de Ar nas massas 56 a 65, com a abundância de cada isótopo do analito (⁵⁶Fe, 91,66 %; ⁵⁷Fe, 2,19 %) *(p. 246)*. Algumas se corrigem com um branco; com outras, usa-se outro isótopo *(p. 246)*. Essas poliatômicas aparecem sobretudo abaixo de m/z 82.
+
+    **Conferência.** O OCR do livro perdeu os índices superiores dos símbolos; cada massa foi conferida somando os números de massa dos isótopos citados (por exemplo, 14 + 14 = 28 e 14 + 16 + 1 = 31).
+
+    **O que falta.** O ⁴⁰Ar³⁵Cl⁺ sobre o ⁷⁵As⁺, a justificativa clássica para evitar HCl na digestão, **não** consta de nenhum dos dois livros do acervo (busca por "ArCl" sem resultado): *[PENDENTE_FONTE]*. Por isso o botão HCl só mostra essa nota, sem inventar íon.
+
+    **No painel.** O desenho mostra massas nominais; não calcula a pequena diferença de massa exata que a alta resolução usaria. Os analitos sem abundância no livro não mostram a porcentagem.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="abrir-a-amostra-aberta-micro-ondas-fusao" titulo="Antes de medir, é preciso abrir a amostra: chapa, micro-ondas ou fusão">
+  <ComparadorDigestaoAmostra
+    client:visible
+    descricao="Painel com três botões de método (vaso aberto na chapa, micro-ondas em vaso fechado e fusão alcalina) e um passo que escolhe o ácido (HCl, HNO3, H2SO4 ou HClO4), desativado na fusão. A figura muda com o método. No vaso aberto, um béquer sobre uma chapa, com setas pontilhadas de vapor saindo pela boca, que representam os voláteis que escapam. No micro-ondas, um frasco fechado de Teflon com tampa e válvula de alívio dentro do forno, com ondas que aquecem a solução. Na fusão, um cadinho com amostra e fundente sobre chama. Embaixo, uma escala de temperatura de 0 a 1000 graus Celsius com uma barra: no vaso aberto vai até a temperatura de ebulição do ácido (110 para o HCl, 340 para o H2SO4, 203 para o HClO4, e sem valor no livro para o HNO3); no micro-ondas é tracejada até 250, o máximo do reator de alta pressão; na fusão vai de 300 a 1000, com marca em 900. Um cartão dá o texto do método, o tempo, as perdas e a nota do ácido."
+  />
+  <Legenda>
+    Compare os três métodos e troque o ácido. Na chapa, a solução não passa da ebulição do ácido e os voláteis escapam; em vaso fechado, a pressão sobe a temperatura e retém os voláteis, em <Termo id="digestao-assistida-por-micro-ondas">5 a 10 minutos</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Abertura aberta, micro-ondas e fusão">
+    **Fontes de erro.** A abertura limita a exatidão de muitos métodos: dissolução incompleta; perda do analito por volatilização (CO₂, SO₂, H₂S, H₂Se, H₂Te e outros se perdem; cloretos de Sn(IV), Ge(IV), Sb(III) e Hg(II) saem em HCl quente, e os oxicloretos de Se e Te em parte); contaminação do solvente, que é de um a dois níveis de grandeza maior em massa que a amostra; e contaminação pela reação com o vaso, comum em fusões *(Fund8, p. 1056)*.
+
+    **Vaso aberto.** Aquece-se a suspensão da amostra no ácido em chama ou chapa até o sólido desaparecer; a temperatura é a de ebulição do ácido *(p. 1056–1057)*. HCl: solução 6 M de ebulição constante, perto de 110 °C. HNO₃ quente: oxidante forte, passiva Al e Cr; em vaso aberto perdem-se halogênios, enxofre e nitrogênio; a temperatura de ebulição: *[PENDENTE_FONTE]*. H₂SO₄: cerca de 340 °C *(p. 1057)*. HClO₄: mistura de 72,4 % a 203 °C *(p. 1058)*.
+
+    **Micro-ondas.** A energia vai direto às moléculas da solução, sem aquecer o vaso; a ebulição vem em toda a solução depressa. Digestões em geral levam 5 a 10 min, contra várias horas na chapa *(p. 1059)*. Num vaso fechado a pressão deixa a temperatura passar da ebulição atmosférica, evitam-se perdas por evaporação, usa-se muito menos reagente (menos contaminação) e quase não se perdem voláteis. O vaso de Teflon da Fig. 36.1 tem válvula de alívio a 120 ± 10 psi; o reator da Fig. 36.2 chega a 80 atm, com máximo de 250 °C e amostra menor que 1 g. O H₂SO₄ e o H₃PO₄ fervem acima do ponto de fusão do Teflon, que é de cerca de 300 °C. A temperatura que o vaso de 120 psi alcança: *[PENDENTE_FONTE]*.
+
+    **Fusão.** Para silicatos e óxidos que os ácidos quase não atacam, mistura-se a amostra em pó fino com dez vezes sua massa de fundente (sal alcalino) e aquece-se a 300–1000 °C; o metaborato de lítio, só ou com tetraborato, serve a minerais de alumina e silicatos refratários, em cadinho de grafite ou platina a cerca de 900 °C, e o produto se dissolve bem em ácido para AAS e ICP-OES. As desvantagens são a contaminação pelo fundente e pelo cadinho, o risco de perda por volatilização e a solução salgada *(p. 1063–1065, Tab. 36.1)*. O livro não nomeia os elementos voláteis perdidos na fusão: *[PENDENTE_FONTE]*.
+
+    **Segurança (só o que o livro diz).** O HF é muito tóxico: usar sempre sistema bem ventilado, e a lesão na pele pode demorar horas para aparecer; lavar de imediato com muita água *(p. 1058)*. O HClO₄ concentrado quente explode com matéria orgânica ou substâncias inorgânicas oxidáveis, e só se aquece em recipientes próprios *(p. 1057)*; misturas com HNO₃ são menos perigosas, mas é preciso não deixar evaporar todo o HNO₃ antes de acabar a oxidação *(p. 1058)*. Metais e ligas em reator de alta pressão podem gerar H₂ e explodir *(p. 1060)*. Procedimentos de laboratório, equipamentos de proteção e descarte: *[PENDENTE_FONTE]*; siga as normas da sua instituição.
+
+    **No painel.** O desenho é esquemático. Mostrar a pressão e a temperatura do frasco comum de micro-ondas exigiria um valor que o livro não dá.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="qual-tecnica-atomica-escolher" titulo="Qual técnica atômica usar? Depende do elemento e do que se quer medir">
+  <EscolhaDaTecnicaAtomica
+    client:visible
+    descricao="Painel com seis botões de elemento (prata, bário, cálcio, sódio, chumbo e zinco) e um passo que escolhe a técnica (fotometria de chama, AA de chama, AA com forno, ICP-OES ou ICP-MS). O gráfico mostra cinco linhas horizontais, uma por técnica, com o limite de detecção do elemento escolhido em ng por mL, em escala logarítmica de 10 elevado a menos 4 a 100. Cada linha tem uma haste e um ponto com o valor escrito; o menor limite do elemento é um quadrado cheio, os outros são círculos vazados, e a haste da técnica escolhida no passo é mais grossa. Abaixo, um texto compara a técnica escolhida com a AA de chama e um cartão dá o perfil da técnica, com a fonte. Por exemplo, na prata o ICP-MS tem 0,003 e a AA de chama 3, mil vezes mais; no cálcio o melhor é o ICP-OES, com 0,0001, e o ICP-MS, com 2, é pior que a AA de chama."
+  />
+  <Legenda>
+    Troque de elemento: o ICP-MS é o melhor na prata, mas no cálcio o ICP-OES vence por muito. No Na, a <Termo id="fotometria-de-chama">fotometria de chama</Termo> empata com o ICP-OES.
+  </Legenda>
+  <EntendaMelhor titulo="Limites de detecção e perfil de cada técnica">
+    **A tabela.** A Tab. 28.4 de Fund8 (p. 877) dá os limites de detecção, em ng/mL, para a AA de chama, a AA eletrotérmica (com amostra de 10 µL), a emissão de chama, o ICP-OES e o ICP-MS. Os limites da AA de chama costumam ser melhores que os da emissão de chama, exceto para os alcalinos fáceis de excitar. Valores lidos aqui: Ag, 3; 0,02; 20; 0,2; 0,003. Ba, 20; 0,5; 2; 0,01; 0,002. Ca, 1; 0,5; 0,1; 0,0001; 2. Na, 0,2; 0,04; 0,1; 0,1; 0,05. Pb, 5; 0,2; 200; 1; 0,007. Zn, 1; 0,01; 200; 0,1; 0,008. O OCR da cópia perdeu alguns pontos decimais, reconstruídos aqui; confira na página escaneada.
+
+    **Perfis.** Fotometria de chama: fotômetro de três canais com filtros de interferência para Na e K, mais Li como padrão interno, cerca de 100 amostras por hora, para soro, urina e outros fluidos *(Inst5, p. 232–233, Fig. 10-19)*. FAAS: erro relativo de 1 a 2 %, um elemento por vez. Forno de grafite: 0,5 a 10 µL, limites absolutos de picogramas, precisão de 5 a 10 %, vários minutos por elemento e faixa menor que duas ordens *(Fund8, p. 877)*. ICP-OES: muitos elementos ao mesmo tempo e curva linear por quatro a cinco ordens *(p. 868)*. ICP-MS: multielementar, muitos elementos abaixo de 1 ppb, razões isotópicas; em solução, efeitos de matriz crescem acima de 500 a 1000 µg/mL de sólidos dissolvidos *(p. 884)*.
+
+    **Quando o ICP-MS perde.** No Ca o ICP-MS tem 2 ng/mL, pior que a AA de chama (1 ng/mL) e 20 000 vezes pior que o ICP-OES (0,0001). O livro mostra que o ⁴⁰Ar⁺ cai sobre o ⁴⁰Ca⁺ (Inst5, p. 245), mas não liga essa interferência ao valor da tabela.
+
+    **O que o contrato pedia.** Barras de faixa de trabalho segundo a Fig. 11-14 (Inst5, p. 248) e a Tab. 10-3 (p. 228): não foram conferidas aqui; ficaram de fora. O custo de cada técnica também não é tratado nos livros do acervo: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Instrumental:** a absorção atômica do módulo anterior usa os mesmos átomos, mas os do estado fundamental (a razão de Boltzmann da cena 1 explica a diferença); o módulo de espectrometria de massas trata de analisadores e íons.
+- **Ponte com a Analítica:** as curvas de calibração e o método de adição de padrão corrigem efeitos de matriz; a digestão é o passo de preparo da amostra antes da medida.
+- **Ponte com a Físico-química:** a distribuição de Boltzmann e a ionização do argônio no plasma.
+- **Ponte com a Inorgânica:** óxidos refratários, silicatos, boratos e a volatilidade de cloretos, que explicam por que se escolhe o ácido e o método de abertura.
+- **Equipamento:** a tocha de ICP e o ICP-MS ainda não têm desenho 3D na seção de Equipamentos.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="emissao-atomica-icp-e-preparo-01" numero={1} />
+<Questao id="emissao-atomica-icp-e-preparo-02" numero={2} />
+<Questao id="emissao-atomica-icp-e-preparo-03" numero={3} />
+<Questao id="emissao-atomica-icp-e-preparo-04" numero={4} />
+<Questao id="emissao-atomica-icp-e-preparo-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 8 (p. 182–193), Cap. 10 (p. 215–234) e Cap. 11 (p. 235–248).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 28 (p. 851–884) e Cap. 36 (p. 1055–1065).
+- *CRC Handbook of Chemistry and Physics*, 84ª ed., Seção 10 (linha de ressonância do Ca, p. 10-95).

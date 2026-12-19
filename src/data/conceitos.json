@@ -3363,6 +3363,72 @@
       "trilha": "instrumental",
       "tambem_em": [],
       "cena": "interferencias-quimicas-ionizacao-e-vapor-frio"
+    },
+    {
+      "id": "populacao-de-boltzmann-emissao",
+      "nome": "População de Boltzmann (emissão)",
+      "definicao": "Fração de átomos excitados em relação aos do estado fundamental, Nj/N0 = (Pj/P0)·e^(−Ej/kT). É minúscula em chamas e cresce depressa com a temperatura, por isso a emissão pede controle rígido de T.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 188 (Eq. 8-1, Ex. 8-2)",
+      "revisao": "ia",
+      "modulo_principal": "emissao-atomica-icp-e-preparo",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "boltzmann-chama-e-plasma"
+    },
+    {
+      "id": "plasma-indutivamente-acoplado-icp",
+      "nome": "Plasma indutivamente acoplado (ICP)",
+      "definicao": "Argônio ionizado e mantido por uma bobina de radiofrequência em tocha de três tubos de quartzo. Meio inerte e muito quente, de 4000 a 8000 K na zona de observação, que atomiza e excita a amostra.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 215–219 (Fig. 10-1, 10-4); Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), p. 859–860",
+      "revisao": "ia",
+      "modulo_principal": "emissao-atomica-icp-e-preparo",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "zonas-do-plasma-de-icp"
+    },
+    {
+      "id": "cones-sampler-e-skimmer",
+      "nome": "Cones sampler e skimmer",
+      "definicao": "Dois cones metálicos com orifício menor que 1 mm que ligam o plasma, à pressão atmosférica, ao espectrômetro de massas em alto vácuo. O primeiro amostra o gás quente; o segundo deixa passar só uma fração.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 243–244 (Fig. 11-10); Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), p. 881–882",
+      "revisao": "ia",
+      "modulo_principal": "emissao-atomica-icp-e-preparo",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "interface-de-vacuo-do-icp-ms"
+    },
+    {
+      "id": "interferencia-isobarica-e-poliatomica",
+      "nome": "Interferência isobárica e poliatômica",
+      "definicao": "No ICP-MS, um íon de outra espécie com a mesma razão m/z nominal do analito soma-se ao sinal. Pode ser outro isótopo (isobárico) ou um íon molecular do plasma, como ⁴⁰Ar¹⁶O⁺ sobre ⁵⁶Fe⁺.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 245–246 (Tab. 11-2)",
+      "revisao": "ia",
+      "modulo_principal": "emissao-atomica-icp-e-preparo",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "fantasmas-poliatomicos-no-icp-ms"
+    },
+    {
+      "id": "digestao-assistida-por-micro-ondas",
+      "nome": "Digestão assistida por micro-ondas",
+      "definicao": "Abertura da amostra em frasco fechado de Teflon, aquecido por micro-ondas direto na solução. A pressão eleva a temperatura, acelera a oxidação, poupa reagente e retém componentes voláteis; leva de 5 a 10 minutos.",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Cap. 36, p. 1058–1060 (Fig. 36.1 e 36.2)",
+      "revisao": "ia",
+      "modulo_principal": "emissao-atomica-icp-e-preparo",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "abrir-a-amostra-aberta-micro-ondas-fusao"
+    },
+    {
+      "id": "fotometria-de-chama",
+      "nome": "Fotometria de chama",
+      "definicao": "Emissão de Na, K e Li numa chama fria, isolada por filtros de interferência. O lítio entra como padrão interno. Resolve rotinas clínicas de soro e urina, em torno de 100 amostras por hora.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), p. 232–233 (Fig. 10-19)",
+      "revisao": "ia",
+      "modulo_principal": "emissao-atomica-icp-e-preparo",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "qual-tecnica-atomica-escolher"
     }
   ]
 }

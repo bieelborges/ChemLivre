@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na chama de 2500 K, uma flutuação de só 10 K muda a emissão do sódio em cerca de 4 %, mas quase não muda a absorbância do mesmo elemento. Por quê?",
+  "alternativas": [
+    {
+      "texto": "A emissão vem da pequena fração de átomos excitados (cerca de 0,017 % do Na), que cresce depressa com T pela razão de Boltzmann; a absorção usa os cerca de 99,98 % que ficam no estado fundamental, quase insensíveis a T.",
+      "correta": true,
+      "porque": "É o que o Exemplo 8-2 mostra: 1,72 × 10⁻⁴ a 2500 K e 1,79 × 10⁻⁴ a 2510 K (Inst5, p. 188)."
+    },
+    {
+      "texto": "Porque a absorção atômica usa uma lâmpada, e a lâmpada não depende da temperatura da chama.",
+      "correta": false,
+      "porque": "A lâmpada ajuda a seletividade, mas a insensibilidade vem de quase todos os átomos estarem no estado fundamental, em qualquer das duas técnicas."
+    },
+    {
+      "texto": "Porque a 2510 K os átomos de sódio se ionizam por completo e deixam de emitir.",
+      "correta": false,
+      "porque": "O Exemplo 8-2 mostra aumento, não queda, do número de átomos excitados, e a ionização não é o ponto da pergunta."
+    },
+    {
+      "texto": "Porque a razão de Boltzmann vale só para a emissão e não se aplica à absorção.",
+      "correta": false,
+      "porque": "A razão vale para a população de qualquer átomo; a absorção só é menos afetada porque mede os átomos não excitados (p. 188)."
+    }
+  ],
+  "dicas": [
+    "Quantos átomos de Na estão excitados a 2500 K, segundo o livro?",
+    "Qual população cada técnica mede: a excitada ou a do estado fundamental?",
+    "Releia a cena 1 e mude a temperatura em 10 K."
+  ],
+  "resolucao": "A razão de Boltzmann cresce exponencialmente com T. Para o Na a 2500 K só cerca de 0,017 % dos átomos estão excitados, e +10 K dão +4 % nesse número; a emissão acompanha. A absorção usa os cerca de 99,98 % no estado fundamental, que mal mudam (Inst5, p. 188).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 8, Seção 8A-3, p. 188 (Eq. 8-1 e Exemplo 8-2)",
+    "dados": "as alternativas erradas são nossas."
+  },
+  "modulo": "emissao-atomica-icp-e-preparo",
+  "revisao": "ia"
+}

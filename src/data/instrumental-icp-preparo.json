@@ -1,0 +1,127 @@
+{
+  "_leia": "Dados do M18 da trilha Instrumental (posição 9): emissão atômica (chama e ICP-OES), ICP-MS e abertura de amostras. Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR). Tudo 'revisao: ia'. Onde o acervo não traz o dado: [PENDENTE_FONTE]. 'Exemplo nosso' = ilustração sem fonte.",
+  "revisao": "ia",
+  "boltzmann_elementos": {
+    "fonte": "Na: Inst5, Eq. 8-1 e Ex. 8-2, p. 188 (5893 Å, g1/g0 = 6/2 = 3; 1,72 × 10⁻⁴ a 2500 K e 1,79 × 10⁻⁴ a 2510 K, +4 %). A conta usa razaoBoltzmannExcitados do M17 (hc/k = 1,438777 cm·K, CODATA). Ca e Zn: o comprimento de onda é da linha de ressonância; o peso estatístico g1/g0 não está nos livros do acervo [PENDENTE_FONTE] e o painel usa 1 como exemplo nosso (o valor muda o nível das curvas, não a forma nem a razão entre temperaturas).",
+    "itens": [
+      { "id": "na", "elemento": "Na", "lambda_nm": 589.3, "g_razao": 3, "g_fonte": "Inst5, Ex. 8-2, p. 188 (dois estados 3s, seis estados 3p)", "lambda_fonte": "Inst5, Ex. 8-2, p. 188 (5893 Å)", "revisao": "ia" },
+      { "id": "ca", "elemento": "Ca", "lambda_nm": 422.7, "g_razao": 1, "g_fonte": "[PENDENTE_FONTE] (exemplo nosso: g1/g0 = 1)", "lambda_fonte": "CRC-84, Seção 10, p. 10-95 (4226,7 Å), como no M17", "revisao": "ia" },
+      { "id": "zn", "elemento": "Zn", "lambda_nm": 213.9, "g_razao": 1, "g_fonte": "[PENDENTE_FONTE] (exemplo nosso: g1/g0 = 1)", "lambda_fonte": "[PENDENTE_FONTE] (213,9 nm vem do contrato do módulo; falta página no acervo)", "revisao": "ia" }
+    ],
+    "passos_t_k": [2000, 2500, 3000, 4000, 5000, 6000, 7000, 8000],
+    "t_exemplo_chama_k": 2500,
+    "t_exemplo_fonte": "2500 K é a chama do Ex. 8-2 (Inst5, p. 188); os demais valores do passo são exemplos nossos dentro da faixa 2000 a 8000 K.",
+    "plasma_k_min": 6000,
+    "plasma_k_max": 8000,
+    "plasma_fonte": "Fund8, p. 860: 6000 a 8000 K por cerca de 2 ms até o ponto de observação. O Inst5, p. 218, diz 4000 a 8000 K. Divergência declarada no módulo.",
+    "alcalinos_chama": "Fotometria de chama de Na, K e Li: Inst5, p. 232–233 (Fig. 10-19). Na chama de baixa temperatura só os metais alcalinos e alcalino-terrosos emitem bem: p. 232–233.",
+    "revisao": "ia"
+  },
+  "plasma_zonas": {
+    "fonte": "Inst5, Seção 10A-1, p. 215–219 (Fig. 10-1, p. 216; Fig. 10-4, p. 219); Fund8, p. 859–860. As alturas do desenho são esquemáticas; só 10 a 30 mm e 15 a 20 mm vêm do texto.",
+    "itens": [
+      { "id": "nucleo", "nome": "Núcleo branco", "altura": "poucos milímetros acima do tubo", "o_que_se_ve": "Brilho intenso. Espectro contínuo, vindo da recombinação de íons Ar⁺ e elétrons, com o espectro atômico do argônio por cima. Não serve à análise.", "temperatura": "No plasma de argônio aparecem temperaturas acima de 10 000 K (Inst5, p. 215); o livro não diz em que altura exata.", "fonte": "Inst5, p. 217; Fund8, p. 859", "revisao": "ia" },
+      { "id": "transparente", "nome": "Região de transição", "altura": "10 a 30 mm acima do centro da bobina", "o_que_se_ve": "O contínuo desaparece e o plasma fica oticamente transparente.", "temperatura": "[PENDENTE_FONTE] (o texto não dá um número só para esta faixa; a Fig. 10-4, p. 219, é imagem)", "fonte": "Inst5, p. 217; Fund8, p. 859", "revisao": "ia" },
+      { "id": "observacao", "nome": "Zona de observação", "altura": "15 a 20 mm acima da bobina de indução", "o_que_se_ve": "Fundo quase sem linhas de argônio. As linhas mais sensíveis vêm de íons como Ca⁺, Cd⁺, Cr⁺ e Mn⁺. O átomo passa cerca de 2 ms ali, ao menos duas a três vezes mais que na chama mais quente.", "temperatura": "Inst5, p. 218: 4000 a 8000 K por cerca de 2 ms. Fund8, p. 860: 6000 a 8000 K; p. 859: 5000 a 6000 K onde a temperatura pode ser tão alta quanto isso. Três números, uma divergência.", "fonte": "Inst5, p. 217–218; Fund8, p. 859–860", "revisao": "ia" },
+      { "id": "cauda", "nome": "Cauda em forma de chama", "altura": "acima da zona de observação", "o_que_se_ve": "Chama visível ao introduzir elementos fáceis de excitar, como Na ou Cs; serve a metais alcalinos.", "temperatura": "Cerca de 3000 K, como uma chama comum (Fund8, p. 860).", "fonte": "Fund8, p. 860", "revisao": "ia" }
+    ],
+    "vantagens": "Atomização em meio quimicamente inerte (sem óxidos); temperatura uniforme na seção do plasma, sem autoabsorção nem autorreversão; muita ionização do argônio, então a ionização do analito quase não interfere; curvas de calibração lineares por muitas ordens (Inst5, p. 218; Fund8, p. 860 e 868: de quatro a cinco ordens para ICP; duas a três para emissão de chama).",
+    "revisao": "ia"
+  },
+  "tocha": {
+    "fonte": "Inst5, Seção 10A-1, p. 216–217, Fig. 10-1.",
+    "tubos_quartzo": 3,
+    "diametro_tubo_externo_cm": 2.5,
+    "consumo_argonio_l_min": { "min": 5, "max": 20 },
+    "argonio_da_amostra_l_min": { "min": 0.3, "max": 1.5 },
+    "potencia_rf_kw": { "min": 0.5, "max": 2 },
+    "frequencias_rf_mhz": [27, 41],
+    "ignicao": "centelha de uma bobina Tesla (p. 217)",
+    "revisao": "ia"
+  },
+  "interface_icpms": {
+    "fonte": "Inst5, Seção 11C-1, p. 243–244 (Fig. 11-10, p. 243); Fund8, Seção 28E, p. 881–882 (Fig. 28.20, p. 881). O 10⁻⁶ torr do contrato não está nesse trecho: [PENDENTE_FONTE]; o livro diz 'menos de 10⁻⁴ torr' para o espectrômetro de massa.",
+    "escala_torr": { "min": 1e-5, "max": 1000 },
+    "etapas": [
+      { "id": "plasma", "nome": "Plasma de argônio", "pressao_torr": 760, "pressao_rotulo": "pressão atmosférica (760 torr)", "texto": "A tocha de ICP opera à pressão atmosférica. Os átomos da amostra já saem em parte ionizados.", "fonte": "Inst5, p. 243", "revisao": "ia" },
+      { "id": "sampler", "nome": "Cone de amostragem (sampler)", "pressao_torr": 760, "pressao_rotulo": "entrada ainda a 1 atm", "texto": "Cone de níquel resfriado a água, com um orifício menor que 1 mm no centro. O gás quente passa por ali.", "fonte": "Inst5, p. 243; Fund8, p. 882 (orifício de cerca de 1 mm)", "revisao": "ia" },
+      { "id": "expansao", "nome": "Região de expansão", "pressao_torr": 1, "pressao_rotulo": "cerca de 1 torr, bomba mecânica", "texto": "O gás se expande depressa e esfria. Só uma fração segue adiante.", "fonte": "Inst5, p. 243", "revisao": "ia" },
+      { "id": "skimmer", "nome": "Cone skimmer", "pressao_torr": 1, "pressao_rotulo": "ainda cerca de 1 torr", "texto": "Segundo cone, também com orifício pequeno. A fração do gás que passa entra na câmara do espectrômetro.", "fonte": "Inst5, p. 243", "revisao": "ia" },
+      { "id": "lentes", "nome": "Câmara e lentes de íons", "pressao_torr": 1e-4, "pressao_rotulo": "menos de 10⁻⁴ torr", "texto": "Um potencial negativo separa os íons positivos dos elétrons e das espécies moleculares; os íons são acelerados e focalizados. O livro chama de lente magnética de íons; a Fig. 11-10 mostra as bombas de difusão.", "fonte": "Inst5, p. 243–244, Fig. 11-10", "revisao": "ia" },
+      { "id": "analisador", "nome": "Quadrupolo e detector", "pressao_torr": 1e-4, "pressao_rotulo": "menos de 10⁻⁴ torr", "texto": "Analisador de massas quadrupolar: faixa de 3 a 300 de m/z, resolução de 1 unidade. O detector da Fig. 11-10 é um multiplicador de elétrons.", "fonte": "Inst5, p. 243–244, Fig. 11-10", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "ions_icpms": {
+    "fonte": "Inst5, Seção 11C-2, p. 245–246 e Tab. 11-2 (p. 246); Fund8, p. 882 (íons de fundo do ICP-MS). As massas são nominais (inteiras); o OCR perdeu os índices dos símbolos, então cada massa foi conferida pela soma dos isótopos citados.",
+    "ions": [
+      { "id": "ar", "formula": "⁴⁰Ar⁺", "componentes": [{ "simbolo": "Ar", "a": 40 }], "mz": 40, "origem": "plasma", "fonte": "Inst5, p. 245 (superpõe-se ao ⁴⁰Ca⁺)", "revisao": "ia" },
+      { "id": "arh", "formula": "⁴⁰ArH⁺", "componentes": [{ "simbolo": "Ar", "a": 40 }, { "simbolo": "H", "a": 1 }], "mz": 41, "origem": "plasma", "fonte": "Inst5, p. 246 (lista de íons de fundo); Fund8, p. 882", "revisao": "ia" },
+      { "id": "n2", "formula": "¹⁴N₂⁺", "componentes": [{ "simbolo": "N", "a": 14 }, { "simbolo": "N", "a": 14 }], "mz": 28, "origem": "ar", "fonte": "Inst5, p. 246 (com ²⁸Si⁺)", "revisao": "ia" },
+      { "id": "noh", "formula": "¹⁴N¹⁶OH⁺", "componentes": [{ "simbolo": "N", "a": 14 }, { "simbolo": "O", "a": 16 }, { "simbolo": "H", "a": 1 }], "mz": 31, "origem": "ar", "fonte": "Inst5, p. 246 (com ³¹P⁺)", "revisao": "ia" },
+      { "id": "o2", "formula": "¹⁶O₂⁺", "componentes": [{ "simbolo": "O", "a": 16 }, { "simbolo": "O", "a": 16 }], "mz": 32, "origem": "ar", "fonte": "Inst5, p. 246 (com ³²S⁺)", "revisao": "ia" },
+      { "id": "aro", "formula": "⁴⁰Ar¹⁶O⁺", "componentes": [{ "simbolo": "Ar", "a": 40 }, { "simbolo": "O", "a": 16 }], "mz": 56, "origem": "plasma", "fonte": "Inst5, p. 246 e Tab. 11-2 (com ⁵⁶Fe⁺)", "revisao": "ia" },
+      { "id": "cao", "formula": "⁴⁰Ca¹⁶O⁺", "componentes": [{ "simbolo": "Ca", "a": 40 }, { "simbolo": "O", "a": 16 }], "mz": 56, "origem": "matriz com cálcio", "fonte": "Inst5, Tab. 11-2, p. 246 (linha m/z 56: ArO e CaO)", "revisao": "ia" },
+      { "id": "aroh", "formula": "⁴⁰Ar¹⁶OH⁺", "componentes": [{ "simbolo": "Ar", "a": 40 }, { "simbolo": "O", "a": 16 }, { "simbolo": "H", "a": 1 }], "mz": 57, "origem": "plasma", "fonte": "Inst5, Tab. 11-2, p. 246 (linha m/z 57)", "revisao": "ia" },
+      { "id": "caoh", "formula": "⁴⁰Ca¹⁶OH⁺", "componentes": [{ "simbolo": "Ca", "a": 40 }, { "simbolo": "O", "a": 16 }, { "simbolo": "H", "a": 1 }], "mz": 57, "origem": "matriz com cálcio", "fonte": "Inst5, Tab. 11-2, p. 246 (linha m/z 57)", "revisao": "ia" },
+      { "id": "ar2", "formula": "⁴⁰Ar₂⁺", "componentes": [{ "simbolo": "Ar", "a": 40 }, { "simbolo": "Ar", "a": 40 }], "mz": 80, "origem": "plasma", "fonte": "Inst5, p. 246 (com ⁸⁰Se⁺)", "revisao": "ia" }
+    ],
+    "analitos": [
+      { "id": "si28", "isotopo": "²⁸Si⁺", "mz": 28, "abundancia_pct": null, "abundancia_fonte": "[PENDENTE_FONTE]", "fonte": "Inst5, p. 246", "revisao": "ia" },
+      { "id": "p31", "isotopo": "³¹P⁺", "mz": 31, "abundancia_pct": null, "abundancia_fonte": "[PENDENTE_FONTE]", "fonte": "Inst5, p. 246", "revisao": "ia" },
+      { "id": "s32", "isotopo": "³²S⁺", "mz": 32, "abundancia_pct": null, "abundancia_fonte": "[PENDENTE_FONTE]", "fonte": "Inst5, p. 246", "revisao": "ia" },
+      { "id": "ca40", "isotopo": "⁴⁰Ca⁺", "mz": 40, "abundancia_pct": 97, "abundancia_fonte": "Inst5, p. 245 (97 %)", "alternativa": "Segundo isótopo mais abundante do Ca, de 2,1 % (Inst5, p. 245; o OCR perdeu o número de massa).", "fonte": "Inst5, p. 245", "revisao": "ia" },
+      { "id": "fe56", "isotopo": "⁵⁶Fe⁺", "mz": 56, "abundancia_pct": 91.66, "abundancia_fonte": "Inst5, Tab. 11-2, p. 246", "alternativa": "⁵⁷Fe⁺ (2,19 %), mas o m/z 57 também recebe ⁴⁰ArOH⁺ (Tab. 11-2).", "fonte": "Inst5, Tab. 11-2, p. 246", "revisao": "ia" },
+      { "id": "fe57", "isotopo": "⁵⁷Fe⁺", "mz": 57, "abundancia_pct": 2.19, "abundancia_fonte": "Inst5, Tab. 11-2, p. 246", "fonte": "Inst5, Tab. 11-2, p. 246", "revisao": "ia" },
+      { "id": "se80", "isotopo": "⁸⁰Se⁺", "mz": 80, "abundancia_pct": null, "abundancia_fonte": "[PENDENTE_FONTE]", "fonte": "Inst5, p. 246", "revisao": "ia" }
+    ],
+    "pendentes": "⁴⁰Ar³⁵Cl⁺ sobre ⁷⁵As⁺ e o efeito de HCl × HNO₃ na digestão: [PENDENTE_FONTE] (busca por 'ArCl' no acervo sem resultado). Resolução: quadrupolo separa 1 unidade; instrumentos de alta resolução toleram diferenças menores (Inst5, p. 245).",
+    "revisao": "ia"
+  },
+  "digestao": {
+    "fonte": "Fund8, Cap. 36: Seção 36A (p. 1056), 36B (p. 1056–1058), 36C (p. 1058–1061), 36E e Tab. 36.1 (p. 1063–1065).",
+    "acidos": [
+      { "id": "hcl", "nome": "HCl", "ebulicao_c": 110, "ebulicao_fonte": "solução 6 M de ebulição constante, perto de 110 °C (Fund8, p. 1057)", "nota": "Perde HCl gasoso ao ferver. Com HCl quente podem volatilizar cloretos de Sn(IV), Ge(IV), Sb(III) e Hg(II); oxicloretos de Se e Te em parte (p. 1056).", "revisao": "ia" },
+      { "id": "hno3", "nome": "HNO₃", "ebulicao_c": null, "ebulicao_fonte": "[PENDENTE_FONTE] (o livro não dá a temperatura)", "nota": "Oxidante forte quente; passiva Al e Cr. Em vaso aberto perdem-se por volatilização halogênios, enxofre e nitrogênio (p. 1057).", "revisao": "ia" },
+      { "id": "h2so4", "nome": "H₂SO₄", "ebulicao_c": 340, "ebulicao_fonte": "perto de 340 °C (Fund8, p. 1057)", "nota": "Ponto de ebulição acima do ponto de fusão do Teflon (cerca de 300 °C): cuidado nos vasos de Teflon (p. 1059).", "revisao": "ia" },
+      { "id": "hclo4", "nome": "HClO₄", "ebulicao_c": 203, "ebulicao_fonte": "mistura de ebulição constante com 72,4 %, a 203 °C (Fund8, p. 1058)", "nota": "Quente e concentrado, explode com matéria orgânica ou inorgânica oxidável; só em recipientes e capelas próprios (p. 1057).", "revisao": "ia" }
+    ],
+    "metodos": [
+      { "id": "aberta", "nome": "Vaso aberto na chapa", "texto": "Suspensão da amostra no ácido, aquecida em chama ou chapa até sumir o sólido. A temperatura é a de ebulição do ácido, e o aquecimento é por condução: várias horas.", "tempo": "várias horas (p. 1059)", "temperatura": "no máximo o ponto de ebulição do ácido (p. 1056–1057)", "perdas": "perdem-se compostos voláteis do analito e há mais reagente, que traz contaminação (p. 1056)", "fonte": "Fund8, p. 1056–1059", "revisao": "ia" },
+      { "id": "micro", "nome": "Micro-ondas em vaso fechado", "texto": "A energia das micro-ondas chega direto às moléculas da solução, sem aquecer o vaso. O vaso fechado de Teflon segura pressão (válvula de alívio a 120 ± 10 psi) e deixa a temperatura passar do ponto de ebulição atmosférico; reatores de alta pressão chegam a 80 atm e 250 °C, com amostra menor que 1 g.", "tempo": "5 a 10 min (p. 1059)", "temperatura": "acima da ebulição atmosférica, pela pressão; no reator, máximo recomendado de 250 °C (p. 1059); a temperatura do vaso de 120 psi: [PENDENTE_FONTE]", "perdas": "praticamente sem perda de voláteis e com muito menos reagente (p. 1059)", "fonte": "Fund8, p. 1058–1060", "revisao": "ia" },
+      { "id": "fusao", "nome": "Fusão alcalina", "texto": "Para silicatos e minerais que os ácidos quase não atacam: mistura-se a amostra em pó fino com pelo menos dez vezes sua massa de fundente e aquece-se. Metaborato de lítio, sozinho ou com tetraborato, em cadinho de grafite ou platina a cerca de 900 °C, serve a AAS e ICP-OES.", "tempo": "de poucos minutos a horas (p. 1063)", "temperatura": "300 a 1000 °C conforme o fundente; LiBO₂ a cerca de 900 °C (p. 1063 e 1065)", "perdas": "solução com muito sal, contaminação pelo fundente e pelo cadinho, mais risco de perda por volatilização (p. 1063)", "fonte": "Fund8, p. 1063–1065", "revisao": "ia" }
+    ],
+    "seguranca": [
+      { "texto": "HF é muito tóxico: ventilação boa; a pele ferida pode só doer horas depois; lavar com muita água (p. 1058).", "fonte": "Fund8, p. 1058", "revisao": "ia" },
+      { "texto": "HClO₄ quente e concentrado com matéria orgânica explode (p. 1057); misturas com HNO₃ são menos perigosas, mas não se deve deixar evaporar todo o HNO₃ antes de a oxidação acabar (p. 1058).", "fonte": "Fund8, p. 1057–1058", "revisao": "ia" },
+      { "texto": "Em reator de micro-ondas de alta pressão, digerir metais e ligas pode gerar H₂ e risco de explosão (p. 1060).", "fonte": "Fund8, p. 1060", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "limites_tab_28_4": {
+    "fonte": "Fund8, Tab. 28.4, p. 877 (ng/mL; ETAAS com amostra de 10 µL; valores de Fassel e Knisely 1975 e outros, reproduzidos no livro). O OCR perdeu alguns pontos decimais; lidos como 0,01 (Ba e Zn no ICP-OES e GFAA, '001'), 0,06 (Al) e 0,0001 (Ca no ICP-OES): conferir na página escaneada antes de publicar.",
+    "tecnicas": [
+      { "id": "faas", "nome": "AA de chama (FAAS)" },
+      { "id": "gfaa", "nome": "AA eletrotérmica (GFAA)" },
+      { "id": "chama", "nome": "Emissão de chama" },
+      { "id": "icpoes", "nome": "ICP-OES" },
+      { "id": "icpms", "nome": "ICP-MS" }
+    ],
+    "itens": [
+      { "id": "ag", "elemento": "Ag", "ng_ml": { "faas": 3, "gfaa": 0.02, "chama": 20, "icpoes": 0.2, "icpms": 0.003 }, "revisao": "ia" },
+      { "id": "ba", "elemento": "Ba", "ng_ml": { "faas": 20, "gfaa": 0.5, "chama": 2, "icpoes": 0.01, "icpms": 0.002 }, "revisao": "ia" },
+      { "id": "ca", "elemento": "Ca", "ng_ml": { "faas": 1, "gfaa": 0.5, "chama": 0.1, "icpoes": 0.0001, "icpms": 2 }, "revisao": "ia" },
+      { "id": "na", "elemento": "Na", "ng_ml": { "faas": 0.2, "gfaa": 0.04, "chama": 0.1, "icpoes": 0.1, "icpms": 0.05 }, "revisao": "ia" },
+      { "id": "pb", "elemento": "Pb", "ng_ml": { "faas": 5, "gfaa": 0.2, "chama": 200, "icpoes": 1, "icpms": 0.007 }, "revisao": "ia" },
+      { "id": "zn", "elemento": "Zn", "ng_ml": { "faas": 1, "gfaa": 0.01, "chama": 200, "icpoes": 0.1, "icpms": 0.008 }, "revisao": "ia" }
+    ],
+    "perfis": [
+      { "id": "chama", "texto": "Fotômetro de chama com filtros: Na, K e Li (padrão interno) em soro e urina, cerca de 100 amostras por hora.", "fonte": "Inst5, p. 232–233, Fig. 10-19", "revisao": "ia" },
+      { "id": "faas", "texto": "Um elemento por vez; erro relativo de 1 a 2 % nas condições habituais.", "fonte": "Fund8, p. 877", "revisao": "ia" },
+      { "id": "gfaa", "texto": "0,5 a 10 µL de amostra, limites absolutos de picogramas; precisão de 5 a 10 %, vários minutos por elemento, faixa menor que duas ordens.", "fonte": "Fund8, p. 877", "revisao": "ia" },
+      { "id": "icpoes", "texto": "Muitos elementos ao mesmo tempo; curva linear por quatro a cinco ordens de grandeza.", "fonte": "Fund8, p. 868", "revisao": "ia" },
+      { "id": "icpms", "texto": "Multielementar, muitos elementos abaixo de 1 ppb e razões isotópicas. Faixa dinâmica: quatro ordens (Fund8, p. 884) ou seis (Inst5, p. 243): divergência.", "fonte": "Fund8, p. 884; Inst5, p. 243", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  }
+}
