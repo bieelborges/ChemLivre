@@ -1,0 +1,103 @@
+---
+// trilhas.astro — porta de entrada das três trilhas (Inorgânica, Analítica, Instrumental).
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/caminhos';
+
+const trilhas = [
+  {
+    rota: 'inorganica',
+    nome: 'Química Inorgânica',
+    texto: 'Da estrutura atômica à bioinorgânica: ligação, simetria, coordenação, redox e elementos.',
+    area: 'estrutura',
+  },
+  {
+    rota: 'analitica',
+    nome: 'Química Analítica',
+    texto: 'Erros e estatística, calibração, equilíbrios e as volumetrias (precipitação, ácido-base, EDTA e redox).',
+    area: 'quimiometria',
+  },
+  {
+    rota: 'instrumental',
+    nome: 'Análise Instrumental',
+    texto: 'Eletroanalítica, espectrometria óptica e atômica, e as separações cromatográficas e eletroforéticas.',
+    area: 'elementos',
+  },
+] as const;
+
+const contagens = await Promise.all(
+  trilhas.map(async (t) => {
+    const modulos = await getCollection(t.rota);
+    return { total: modulos.length, disponiveis: modulos.filter((m) => m.data.estado === 'disponivel').length };
+  }),
+);
+---
+
+<BaseLayout titulo="Trilhas" descricao="As trilhas do Chem Livre: Química Inorgânica, Química Analítica e Análise Instrumental.">
+  <div class="container pagina">
+    <header class="cabeca">
+      <p class="rotulo sobretitulo">Trilhas</p>
+      <h1>Escolha por onde começar</h1>
+      <p class="intro">Cada trilha é uma sequência de módulos visuais e interativos, na ordem em que um conceito apoia o próximo.</p>
+    </header>
+
+    <ul class="lista">
+      {
+        trilhas.map((t, i) => (
+          <li class="cartao trilha" data-area={t.area}>
+            <h2>
+              <a href={url(`/${t.rota}`)}>{t.nome}</a>
+            </h2>
+            <p>{t.texto}</p>
+            <p class="legenda">
+              {contagens[i].total} {contagens[i].total === 1 ? 'módulo' : 'módulos'}
+              {contagens[i].disponiveis < contagens[i].total
+                ? ` · ${contagens[i].disponiveis} disponíve${contagens[i].disponiveis === 1 ? 'l' : 'is'}, o resto em preparação`
+                : ' · todos disponíveis'}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-5);
+    padding-block: var(--espaco-5);
+  }
+  .cabeca {
+    display: grid;
+    gap: var(--espaco-3);
+  }
+  .sobretitulo {
+    color: var(--destaque-texto);
+  }
+  .intro {
+    max-width: var(--largura-leitura);
+  }
+  .lista {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .trilha {
+    display: grid;
+    gap: var(--espaco-2);
+    border-left: 4px solid var(--area);
+  }
+  .trilha h2 a {
+    display: inline-block;
+    padding-block: 6px;
+  }
+  @media (min-width: 900px) {
+    .lista {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

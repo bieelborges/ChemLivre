@@ -28,16 +28,21 @@ function listarArquivos(dir, ext) {
 const commits = rodar('git log -n 3 --oneline').split('\n').filter(Boolean);
 const alterados = rodar('git status -s').split('\n').filter(Boolean);
 
-// 2. Módulos de Inorgânica
-const mdxFiles = listarArquivos('src/content/inorganica', '.mdx');
-const modulos = { disponivel: [], emBreve: [] };
-for (const file of mdxFiles) {
-  const txt = fs.readFileSync(file, 'utf8');
-  const m = txt.match(/^estado:\s*(\S+)/m);
-  const slug = path.basename(file, '.mdx');
-  if (m && m[1] === 'disponivel') modulos.disponivel.push(slug);
-  else modulos.emBreve.push(slug);
+// 2. Módulos por trilha (Inorgânica, Analítica, Instrumental)
+const TRILHAS = ['inorganica', 'analitica', 'instrumental'];
+const porTrilha = {};
+for (const trilha of TRILHAS) {
+  const lista = { disponivel: [], emBreve: [] };
+  for (const file of listarArquivos(`src/content/${trilha}`, '.mdx')) {
+    const txt = fs.readFileSync(file, 'utf8');
+    const m = txt.match(/^estado:\s*(\S+)/m);
+    const slug = path.basename(file, '.mdx');
+    if (m && m[1] === 'disponivel') lista.disponivel.push(slug);
+    else lista.emBreve.push(slug);
+  }
+  porTrilha[trilha] = lista;
 }
+const modulos = porTrilha.inorganica;
 
 // 3. [PENDENTE_FONTE] nos JSONs de src/data/
 const dataFiles = listarArquivos('src/data', '.json');
@@ -77,7 +82,7 @@ const resumo = {
   alteradosQtd: alterados.length,
   alterados: alterados.slice(0, 15),
   modulos: {
-    total: mdxFiles.length,
+    total: modulos.disponivel.length + modulos.emBreve.length,
     disponivel: modulos.disponivel.length,
     emBreve: modulos.emBreve.length,
   },
@@ -93,6 +98,10 @@ if (emJson) {
 }
 
 console.log('=== Chem Livre — Status do Projeto ===\n');
+for (const t of ['analitica', 'instrumental']) {
+  const l = porTrilha[t];
+  console.log(`Módulos (${t}): ${l.disponivel.length + l.emBreve.length} total (${l.disponivel.length} disponivel · ${l.emBreve.length} em-breve)`);
+}
 console.log(`Módulos (Inorgânica): ${resumo.modulos.total} total (${resumo.modulos.disponivel} disponivel · ${resumo.modulos.emBreve} em-breve)`);
 console.log(`Agentes Claude Code (${agentes.length}): ${agentes.join(', ')}`);
 console.log(`Itens [ ] abertos no ROTEIRO_CONFERENCIA.md: ${roteiroAbertos}`);

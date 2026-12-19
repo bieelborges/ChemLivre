@@ -24,7 +24,7 @@ const atual = Astro.url.pathname;
             <li>
               <a
                 href={url(item.caminho)}
-                aria-current={estaEm(atual, item.caminho) ? 'page' : undefined}
+                aria-current={[item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c)) ? 'page' : undefined}
               >
                 {item.rotulo}
               </a>
@@ -48,7 +48,7 @@ const atual = Astro.url.pathname;
                 <li>
                   <a
                     href={url(item.caminho)}
-                    aria-current={estaEm(atual, item.caminho) ? 'page' : undefined}
+                    aria-current={[item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c)) ? 'page' : undefined}
                   >
                     {item.rotulo}
                   </a>

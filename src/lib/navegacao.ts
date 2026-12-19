@@ -6,11 +6,15 @@
 export interface ItemMenu {
   rotulo: string;
   caminho: string;
+  /** Outras seções que também deixam este item marcado no menu. */
+  tambem?: string[];
 }
+
+const TRILHAS = ['/inorganica', '/analitica', '/instrumental'];
 
 /** Menu principal (cabeçalho). */
 export const menuPrincipal: ItemMenu[] = [
-  { rotulo: 'Trilhas', caminho: '/inorganica' },
+  { rotulo: 'Trilhas', caminho: '/trilhas', tambem: TRILHAS },
   { rotulo: 'Laboratório', caminho: '/laboratorio' },
   { rotulo: 'Equipamentos', caminho: '/equipamentos' },
   { rotulo: 'Questões', caminho: '/questoes' },
@@ -20,7 +24,7 @@ export const menuPrincipal: ItemMenu[] = [
 /** Barra inferior do celular: 4 itens, cada um com o nome do ícone. */
 export const menuCelular: (ItemMenu & { icone: 'inicio' | 'trilhas' | 'lab' | 'perfil' })[] = [
   { rotulo: 'Início', caminho: '/', icone: 'inicio' },
-  { rotulo: 'Trilhas', caminho: '/inorganica', icone: 'trilhas' },
+  { rotulo: 'Trilhas', caminho: '/trilhas', tambem: TRILHAS, icone: 'trilhas' },
   { rotulo: 'Lab', caminho: '/laboratorio', icone: 'lab' },
   { rotulo: 'Perfil', caminho: '/progresso', icone: 'perfil' },
 ];
