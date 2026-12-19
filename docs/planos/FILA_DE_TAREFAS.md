@@ -56,7 +56,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 - [x] A4 `bancada-fq-cinetica-arrhenius.md` — commit `96ee489` (52 linhas; questões em `questoes/fq-cinetica-arrhenius.json`)
 - [x] A5 `bancada-fq-diagrama-ternario.md` — commit `5c60b5f` (50 linhas; questões em `questoes/fq-diagrama-ternario.json`)
 - [x] A6 `bancada-fq-corrosao-galvanica.md` — commit `f85e7c8` (51 linhas; questões em `questoes/fq-corrosao-galvanica.json`)
-- [x] A7 `bancada-bioquimica-cinetica-enzimatica.md` — HASH (53 linhas; questões em `questoes/bioquimica-cinetica-enzimatica.json`)
+- [x] A7 `bancada-bioquimica-cinetica-enzimatica.md` — ced9563 (53 linhas; questões em `questoes/bioquimica-cinetica-enzimatica.json`)
 
 ## B. Trilhas 4–7: um módulo por rodada (`em-breve`), a partir de `docs/contratos/<slug>.md`, `docs/fontes/trilha-*-mapa-mestre.md` e `docs/planos/PLANO_*.md`
 Molde: o módulo mais parecido já feito na Analítica ou na Instrumental (conteúdo em `src/content/<trilha>/`, modelo puro `src/lib/<slug>.ts` com testes e componentes em `src/components/<slug>/`). Texto curto, recurso âncora no topo, detalhes em `Termo` ou `EntendaMelhor` (`docs/regras/UX_VISUAL.md`). Base de texto: livros do acervo com página ou LibreTexts com URL.
