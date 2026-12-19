@@ -1,0 +1,117 @@
+{
+  "_leia": "Dados do módulo 3 de Química Geral (reacoes-em-solucao). Regras de solubilidade e Tabs. 6.1/6.2: Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC), Cap. 6, p. 189–197. Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/quimica-geral-03-reacoes-em-solucao.ts.",
+  "fonte_geral": "Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC), Seção 2.11 (p. 55 em diante) e Cap. 6 (p. 185–199); Russell, Química Geral, vol. 1, Seção 2.8 (p. 101–109, citada pelo contrato; números do Russell não conferidos no acervo).",
+  "revisao": "ia",
+  "ions": [
+    { "id": "Na+", "texto": "Na⁺", "formula": { "Na": 1 }, "carga": 1, "grupo": "alcalino" },
+    { "id": "K+", "texto": "K⁺", "formula": { "K": 1 }, "carga": 1, "grupo": "alcalino" },
+    { "id": "NH4+", "texto": "NH₄⁺", "formula": { "N": 1, "H": 4 }, "carga": 1, "grupo": "amonio", "poliatomico": true, "radical": "NH₄" },
+    { "id": "H+", "texto": "H⁺", "formula": { "H": 1 }, "carga": 1, "grupo": "acido" },
+    { "id": "Ag+", "texto": "Ag⁺", "formula": { "Ag": 1 }, "carga": 1, "grupo": "outro" },
+    { "id": "Pb2+", "texto": "Pb²⁺", "formula": { "Pb": 1 }, "carga": 2, "grupo": "outro" },
+    { "id": "Ba2+", "texto": "Ba²⁺", "formula": { "Ba": 1 }, "carga": 2, "grupo": "alcalino-terroso" },
+    { "id": "Ca2+", "texto": "Ca²⁺", "formula": { "Ca": 1 }, "carga": 2, "grupo": "alcalino-terroso" },
+    { "id": "Cu2+", "texto": "Cu²⁺", "formula": { "Cu": 1 }, "carga": 2, "grupo": "outro" },
+    { "id": "Fe3+", "texto": "Fe³⁺", "formula": { "Fe": 1 }, "carga": 3, "grupo": "outro" },
+    { "id": "NO3-", "texto": "NO₃⁻", "formula": { "N": 1, "O": 3 }, "carga": -1, "poliatomico": true, "radical": "NO₃" },
+    { "id": "Cl-", "texto": "Cl⁻", "formula": { "Cl": 1 }, "carga": -1 },
+    { "id": "I-", "texto": "I⁻", "formula": { "I": 1 }, "carga": -1 },
+    { "id": "SO42-", "texto": "SO₄²⁻", "formula": { "S": 1, "O": 4 }, "carga": -2, "poliatomico": true, "radical": "SO₄" },
+    { "id": "OH-", "texto": "OH⁻", "formula": { "O": 1, "H": 1 }, "carga": -1, "poliatomico": true, "radical": "OH" },
+    { "id": "CO32-", "texto": "CO₃²⁻", "formula": { "C": 1, "O": 3 }, "carga": -2, "poliatomico": true, "radical": "CO₃" },
+    { "id": "PO43-", "texto": "PO₄³⁻", "formula": { "P": 1, "O": 4 }, "carga": -3, "poliatomico": true, "radical": "PO₄" }
+  ],
+  "especies_neutras": [
+    { "id": "AgCl", "texto": "AgCl", "formula": { "Ag": 1, "Cl": 1 } },
+    { "id": "PbI2", "texto": "PbI₂", "formula": { "Pb": 1, "I": 2 } },
+    { "id": "BaSO4", "texto": "BaSO₄", "formula": { "Ba": 1, "S": 1, "O": 4 } },
+    { "id": "H2O", "texto": "H₂O", "formula": { "H": 2, "O": 1 } },
+    { "id": "CO2", "texto": "CO₂", "formula": { "C": 1, "O": 2 } }
+  ],
+  "regras_solubilidade": [
+    { "n": 1, "texto": "Todos os sais de metais alcalinos são solúveis.", "fonte": "Brady vol. 1, p. 194" },
+    { "n": 2, "texto": "Todos os sais de amônio são solúveis.", "fonte": "Brady vol. 1, p. 194" },
+    { "n": 3, "texto": "Nitratos, percloratos, cloratos e acetatos são solúveis (AgC₂H₃O₂ e KClO₃ são pouco solúveis).", "fonte": "Brady vol. 1, p. 194" },
+    { "n": 4, "texto": "Cloretos, brometos e iodetos são solúveis, exceto os de Ag⁺, Pb²⁺ e Hg₂²⁺; o PbCl₂ é pouco solúvel.", "fonte": "Brady vol. 1, p. 194" },
+    { "n": 5, "texto": "Sulfatos são solúveis, exceto os de Pb²⁺, Sr²⁺ e Ba²⁺; os de Ca²⁺ e Ag⁺ são pouco solúveis.", "fonte": "Brady vol. 1, p. 195" },
+    { "n": 6, "texto": "Óxidos metálicos são insolúveis, exceto os de alcalinos, Ca²⁺, Sr²⁺ e Ba²⁺ (que reagem com a água e dão hidróxidos).", "fonte": "Brady vol. 1, p. 195" },
+    { "n": 7, "texto": "Hidróxidos são insolúveis, exceto os de alcalinos, Ba²⁺ e Sr²⁺; o Ca(OH)₂ é pouco solúvel.", "fonte": "Brady vol. 1, p. 195" },
+    { "n": 8, "texto": "Carbonatos, fosfatos, sulfetos e sulfitos são insolúveis, exceto os de amônio e de alcalinos.", "fonte": "Brady vol. 1, p. 195" }
+  ],
+  "solutos_condutividade": [
+    { "id": "NaCl", "nome": "Sal de cozinha (NaCl)", "classe": "forte", "cation": "Na+", "anion": "Cl-", "percentual_ionizado": 100, "fonte": "Brady vol. 1, p. 190 (completamente dissociado, para fins práticos)", "revisao": "ia" },
+    { "id": "HCl", "nome": "Ácido clorídrico (HCl)", "classe": "forte", "cation": "H+", "anion": "Cl-", "percentual_ionizado": 100, "fonte": "Brady vol. 1, p. 190", "revisao": "ia" },
+    { "id": "acetico", "nome": "Ácido acético (CH₃COOH)", "classe": "fraco", "percentual_ionizado": 0.42, "referencia": "solução 1,00 mol L⁻¹", "fonte": "Brady vol. 1, Tab. 6.1, p. 190", "revisao": "ia" },
+    { "id": "amonia", "nome": "Amônia (NH₃)", "classe": "fraco", "percentual_ionizado": 0.42, "referencia": "solução 1,00 mol L⁻¹", "fonte": "Brady vol. 1, Tab. 6.1, p. 190", "revisao": "ia" },
+    { "id": "sacarose", "nome": "Sacarose (C₁₂H₂₂O₁₁)", "classe": "nao-eletrolito", "percentual_ionizado": 0, "fonte": "Classificação nossa: o conceito de não eletrólito está em Brady vol. 1, p. 189; o valor para a sacarose não foi conferido no texto [PENDENTE_FONTE]", "revisao": "ia" }
+  ],
+  "reacoes": [
+    {
+      "id": "agcl", "tipo": "precipitacao", "nome": "Nitrato de prata + cloreto de sódio",
+      "molecular": "AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)",
+      "ionica_completa": "Ag⁺(aq) + NO₃⁻(aq) + Na⁺(aq) + Cl⁻(aq) → AgCl(s) + Na⁺(aq) + NO₃⁻(aq)",
+      "antes": [ { "id": "Ag+", "n": 1 }, { "id": "NO3-", "n": 1 }, { "id": "Na+", "n": 1 }, { "id": "Cl-", "n": 1 } ],
+      "liquida": { "reagentes": [ { "id": "Ag+", "coef": 1 }, { "id": "Cl-", "coef": 1 } ], "produtos": [ { "id": "AgCl", "coef": 1, "estado": "s" } ] },
+      "espectadores": [ "Na+", "NO3-" ],
+      "fonte": "Equação escrita por nós com as regras 3 e 4 (Brady vol. 1, p. 194)", "revisao": "ia"
+    },
+    {
+      "id": "pbi2", "tipo": "precipitacao", "nome": "Nitrato de chumbo(II) + iodeto de potássio",
+      "molecular": "Pb(NO₃)₂(aq) + 2 KI(aq) → PbI₂(s) + 2 KNO₃(aq)",
+      "ionica_completa": "Pb²⁺(aq) + 2 NO₃⁻(aq) + 2 K⁺(aq) + 2 I⁻(aq) → PbI₂(s) + 2 K⁺(aq) + 2 NO₃⁻(aq)",
+      "antes": [ { "id": "Pb2+", "n": 1 }, { "id": "NO3-", "n": 2 }, { "id": "K+", "n": 2 }, { "id": "I-", "n": 2 } ],
+      "liquida": { "reagentes": [ { "id": "Pb2+", "coef": 1 }, { "id": "I-", "coef": 2 } ], "produtos": [ { "id": "PbI2", "coef": 1, "estado": "s" } ] },
+      "espectadores": [ "K+", "NO3-" ],
+      "fonte": "Equação escrita por nós com as regras 3 e 4 (Brady vol. 1, p. 194)", "revisao": "ia"
+    },
+    {
+      "id": "baso4", "tipo": "precipitacao", "nome": "Cloreto de bário + sulfato de sódio",
+      "molecular": "BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2 NaCl(aq)",
+      "ionica_completa": "Ba²⁺(aq) + 2 Cl⁻(aq) + 2 Na⁺(aq) + SO₄²⁻(aq) → BaSO₄(s) + 2 Na⁺(aq) + 2 Cl⁻(aq)",
+      "antes": [ { "id": "Ba2+", "n": 1 }, { "id": "Cl-", "n": 2 }, { "id": "Na+", "n": 2 }, { "id": "SO42-", "n": 1 } ],
+      "liquida": { "reagentes": [ { "id": "Ba2+", "coef": 1 }, { "id": "SO42-", "coef": 1 } ], "produtos": [ { "id": "BaSO4", "coef": 1, "estado": "s" } ] },
+      "espectadores": [ "Na+", "Cl-" ],
+      "fonte": "Equação escrita por nós com as regras 4 e 5 (Brady vol. 1, p. 194–195)", "revisao": "ia"
+    },
+    {
+      "id": "hcl-naoh", "tipo": "neutralizacao", "nome": "Ácido clorídrico + hidróxido de sódio",
+      "molecular": "HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)",
+      "ionica_completa": "H⁺(aq) + Cl⁻(aq) + Na⁺(aq) + OH⁻(aq) → Na⁺(aq) + Cl⁻(aq) + H₂O(l)",
+      "antes": [ { "id": "H+", "n": 1 }, { "id": "Cl-", "n": 1 }, { "id": "Na+", "n": 1 }, { "id": "OH-", "n": 1 } ],
+      "liquida": { "reagentes": [ { "id": "H+", "coef": 1 }, { "id": "OH-", "coef": 1 } ], "produtos": [ { "id": "H2O", "coef": 1, "estado": "l" } ] },
+      "espectadores": [ "Na+", "Cl-" ],
+      "fonte": "Equação escrita por nós; H⁺ representa H₃O⁺ (Brady vol. 1, p. 189–190)", "revisao": "ia"
+    },
+    {
+      "id": "h2so4-naoh", "tipo": "neutralizacao", "nome": "Ácido sulfúrico + hidróxido de sódio",
+      "molecular": "H₂SO₄(aq) + 2 NaOH(aq) → Na₂SO₄(aq) + 2 H₂O(l)",
+      "ionica_completa": "2 H⁺(aq) + SO₄²⁻(aq) + 2 Na⁺(aq) + 2 OH⁻(aq) → 2 Na⁺(aq) + SO₄²⁻(aq) + 2 H₂O(l)",
+      "antes": [ { "id": "H+", "n": 2 }, { "id": "SO42-", "n": 1 }, { "id": "Na+", "n": 2 }, { "id": "OH-", "n": 2 } ],
+      "liquida": { "reagentes": [ { "id": "H+", "coef": 2 }, { "id": "OH-", "coef": 2 } ], "produtos": [ { "id": "H2O", "coef": 2, "estado": "l" } ] },
+      "espectadores": [ "Na+", "SO42-" ],
+      "nota": "Simplificação didática nossa: o H₂SO₄ é tratado como totalmente dissociado em 2 H⁺ e SO₄²⁻.",
+      "fonte": "Equação escrita por nós", "revisao": "ia"
+    },
+    {
+      "id": "na2co3-hcl", "tipo": "gas", "nome": "Carbonato de sódio + ácido clorídrico",
+      "molecular": "Na₂CO₃(aq) + 2 HCl(aq) → 2 NaCl(aq) + H₂O(l) + CO₂(g)",
+      "ionica_completa": "2 Na⁺(aq) + CO₃²⁻(aq) + 2 H⁺(aq) + 2 Cl⁻(aq) → 2 Na⁺(aq) + 2 Cl⁻(aq) + H₂O(l) + CO₂(g)",
+      "antes": [ { "id": "Na+", "n": 2 }, { "id": "CO32-", "n": 1 }, { "id": "H+", "n": 2 }, { "id": "Cl-", "n": 2 } ],
+      "liquida": { "reagentes": [ { "id": "CO32-", "coef": 1 }, { "id": "H+", "coef": 2 } ], "produtos": [ { "id": "H2O", "coef": 1, "estado": "l" }, { "id": "CO2", "coef": 1, "estado": "g" } ] },
+      "espectadores": [ "Na+", "Cl-" ],
+      "fonte": "Brady vol. 1, Tab. 6.2, p. 197 (CO₃²⁻ + 2 H⁺ → CO₂(g) + H₂O)", "revisao": "ia"
+    }
+  ],
+  "diluicao": {
+    "estoque_mol_L": 2.40,
+    "concentracoes_finais_mol_L": [0.050, 0.100, 0.150],
+    "volumes_finais_mL": [100, 250, 500],
+    "fonte": "Valores do exemplo são nossos; relação C₁V₁ = C₂V₂ em Brady vol. 1, Seção 2.11, p. 55 em diante", "revisao": "ia"
+  },
+  "titulacoes": [
+    { "id": "hcl", "nome": "HCl com NaOH", "analito": "HCl", "c_analito_mol_L": 0.0800, "v_analito_mL": 25.00, "coef_analito": 1, "coef_titulante": 1, "fonte": "Exemplo nosso", "revisao": "ia" },
+    { "id": "h2so4", "nome": "H₂SO₄ com NaOH", "analito": "H₂SO₄", "c_analito_mol_L": 0.0500, "v_analito_mL": 25.00, "coef_analito": 1, "coef_titulante": 2, "fonte": "Exemplo nosso; 1 H₂SO₄ : 2 NaOH", "revisao": "ia" },
+    { "id": "oxalico", "nome": "H₂C₂O₄ com NaOH", "analito": "H₂C₂O₄", "c_analito_mol_L": 0.0600, "v_analito_mL": 20.00, "coef_analito": 1, "coef_titulante": 2, "fonte": "Exemplo nosso; 1 H₂C₂O₄ : 2 NaOH", "revisao": "ia" }
+  ],
+  "c_titulante_mol_L": 0.1000
+}

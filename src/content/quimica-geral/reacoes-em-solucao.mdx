@@ -1,0 +1,153 @@
+---
+numero: 3
+titulo: "Reações em solução aquosa e concentrações"
+area: acidos
+resumo: "O que acontece quando algo se dissolve em água: eletrólitos, concentração molar, diluição, equações iônicas, precipitação, formação de gás e titulação."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 3 da trilha Química Geral, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>. Palavras próprias; nada copiado.
+  Fontes: [Bra1] Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC): Seção 2.11 (concentração molar e diluição, p. 55 em diante),
+  Cap. 6: eletrólitos e Tab. 6.1 (p. 189–190), reações iônicas e regras de solubilidade (p. 192–195, Ex. 6.1), gases e Tab. 6.2 (p. 197), ácidos e bases (p. 198–199).
+  [Rus1] Russell, Química Geral, vol. 1, Seção 2.8 (p. 101–109): soluções, diluição e titulação, páginas citadas do contrato do módulo; números do Russell não conferidos no acervo.
+  Números: src/data/quimica-geral-03-reacoes-em-solucao.json. Modelo: src/lib/quimica-geral-03-reacoes-em-solucao.ts.
+  DECISÕES: (1) cor de área (acidos) emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
+  (3) Unidade principal mol L⁻¹, "M" só como sinônimo. (4) Só dupla troca neste módulo; redox fica para outro módulo.
+  (5) H⁺ representa H₃O⁺; H₂SO₄ tratado como totalmente dissociado (simplificação didática nossa).
+  (6) Exemplos numéricos são nossos. Percentual de HCN da Tab. 6.1 não usado: expoente ilegível no texto [PENDENTE_FONTE].
+*/}
+
+import SimuladorSolucaoEEquacaoIonica from '../../components/quimica-geral-03-reacoes-em-solucao/SimuladorSolucaoEEquacaoIonica.svelte';
+import BalaoVolumetricoEDiluicao from '../../components/quimica-geral-03-reacoes-em-solucao/BalaoVolumetricoEDiluicao.svelte';
+import EquacaoIonicaPassos from '../../components/quimica-geral-03-reacoes-em-solucao/EquacaoIonicaPassos.svelte';
+import MatrizDeSolubilidade from '../../components/quimica-geral-03-reacoes-em-solucao/MatrizDeSolubilidade.svelte';
+import TitulacaoEquivalencia from '../../components/quimica-geral-03-reacoes-em-solucao/TitulacaoEquivalencia.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="condutividade" titulo="O que acende a lâmpada: íons livres" ancora>
+  <SimuladorSolucaoEEquacaoIonica
+    client:visible
+    descricao="Dois botões escolhem a vista: condutividade, e mistura com espectadores. Na condutividade, cinco botões escolhem o soluto: sal de cozinha, ácido clorídrico, ácido acético, amônia e sacarose. Um béquer mostra círculos cheios e vazios para íons e quadrados para moléculas neutras; uma lâmpada ao lado brilha conforme os íons livres. Na mistura, botões escolhem a reação, mostram os íons antes e depois, e destacam com contorno tracejado os espectadores. Um quadro diz o que cada escolha mostra."
+  />
+  <Legenda>
+    Na água, o <Termo id="soluto-solvente-e-solvatacao">soluto</Termo> dissolvido pode virar íons. A lâmpada só acende se houver íons livres: <Termo id="eletrolito-forte-e-fraco">eletrólito forte</Termo> acende forte, fraco quase nada, não eletrólito nada.
+  </Legenda>
+  <EntendaMelhor titulo="Forte, fraco e não eletrólito">
+    **Forte.** NaCl e HCl estão, para fins práticos, completamente dissociados em água *(Bra1, Cap. 6, p. 190)*.
+
+    **Fraco.** Só uma fração pequena vira íon: 0,42 % para o ácido acético e para a amônia em 1,00 mol L⁻¹ *(Bra1, Tab. 6.1, p. 190)*. No desenho, 1 par de íons está exagerado para ser visível.
+
+    **Não eletrólito.** A sacarose fica como molécula neutra hidratada, sem íons; a classificação é nossa e o valor não foi conferido no livro `[PENDENTE_FONTE]`. O brilho da lâmpada é só qualitativo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="preparo" titulo="Concentração molar: quanto soluto em cada litro">
+  <BalaoVolumetricoEDiluicao
+    client:visible
+    descricao="Estoque de 2,40 mol por litro. Três botões escolhem a concentração final, 0,050, 0,100 ou 0,150 mol por litro, e três botões escolhem o balão: 100, 250 ou 500 mililitros. Um desenho mostra a pipeta com o estoque e o balão com o menisco. Um quadro diz quantos mililitros pipetar, quanto solvente acrescentar e quantos milimols de soluto há na pipeta e no balão."
+  />
+  <Legenda>
+    A <Termo id="concentracao-molar">concentração molar</Termo> é C = n/V, em mol L⁻¹. Ela não depende do tamanho da amostra. Para preparar, pipeta-se o estoque e completa-se com solvente até o menisco do balão.
+  </Legenda>
+  <EntendaMelhor titulo="Preparar em balão volumétrico">
+    **Definição.** Quantidade de matéria do soluto dividida pelo volume da solução inteira, não do solvente *(Bra1, Seção 2.11, p. 55 em diante; Rus1, Seção 2.8, p. 101–109)*.
+
+    **Unidade.** Usamos mol L⁻¹; "M" é só outro nome para a mesma coisa.
+
+    **Menisco.** O volume final é o da solução; por isso o solvente é acrescentado até a marca, e não medido à parte.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="diluicao" titulo="Diluir muda a concentração, não a quantidade de soluto">
+  <BalaoVolumetricoEDiluicao
+    client:visible
+    descricao="Mesmo painel de diluição da cena anterior, agora para observar a conservação dos mols. Botões de concentração e de volume do balão; o quadro mostra que o número de milimols na pipeta é igual ao do balão e o fator de diluição."
+  />
+  <Legenda>
+    Na <Termo id="diluicao">diluição</Termo> o soluto é o mesmo: C₁V₁ = C₂V₂. Como só se acrescenta solvente, V₂ ≥ V₁ e C₂ ≤ C₁. Um resultado fora disso mostra erro de conta.
+  </Legenda>
+  <EntendaMelhor titulo="Diluir e misturar">
+    **Diluição.** Os mols do soluto não mudam, então n = C₁V₁ = C₂V₂ *(Bra1, Seção 2.11, p. 55 em diante)*.
+
+    **Mistura do mesmo soluto.** Os mols e os volumes se somam: 100 mL a 0,50 mol L⁻¹ com 300 mL a 0,10 mol L⁻¹ dão 0,20 mol L⁻¹ em 400 mL (exemplo nosso, volumes tomados como aditivos).
+
+    **Cuidado.** Isto só vale se não houver reação entre os conteúdos misturados.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="equacao-ionica" titulo="Da equação molecular à iônica líquida">
+  <EquacaoIonicaPassos
+    client:visible
+    tipos={['precipitacao']}
+    descricao="Três botões escolhem a reação de precipitação: nitrato de prata com cloreto de sódio, nitrato de chumbo com iodeto de potássio, ou cloreto de bário com sulfato de sódio. Três botões de passo mostram a equação molecular, a iônica completa e a iônica líquida. Um texto abaixo explica o passo e lista os espectadores."
+  />
+  <Legenda>
+    Escreva a molecular, separe em íons o que é eletrólito forte e corte o que se repete dos dois lados. O que sobra é a <Termo id="equacao-ionica-liquida">equação iônica líquida</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Íons espectadores">
+    **Espectadores.** São os íons que aparecem iguais antes e depois, como Na⁺ e NO₃⁻ na reação do AgNO₃ com NaCl; eles só estão presentes *(Bra1, Cap. 6, p. 192–195)*.
+
+    **Dica.** Mantenha como fórmula inteira o sólido, o gás e a água; só os eletrólitos fortes dissolvidos viram íons.
+
+    **Conferência.** Átomos e cargas devem fechar dos dois lados da líquida (o site confere em todos os exemplos).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="precipitacao-e-gas" titulo="Quando há sólido ou gás: precipitação e dupla troca">
+  <MatrizDeSolubilidade
+    client:visible
+    descricao="Tabela de cátions nas linhas e ânions nas colunas. Cada célula é um botão com a letra S, P ou I para solúvel, pouco solúvel ou insolúvel, e o nome do sal. Ao escolher uma célula, um quadro mostra a fórmula do sal, a regra de solubilidade aplicada e, se for insolúvel, a equação iônica líquida."
+  />
+  <Legenda>
+    Numa <Termo id="reacao-de-precipitacao">reação de precipitação</Termo>, o sal insolúvel formado sai da solução. Consulte a matriz: troque os parceiros e veja se algum par é I. A dupla troca também pode liberar um gás, como CO₂.
+  </Legenda>
+  <EntendaMelhor titulo="As 8 regras e a formação de gás">
+    **Regras.** Alcalinos e amônio: sempre solúveis; nitratos também; cloretos, brometos e iodetos, exceto Ag⁺, Pb²⁺ e Hg₂²⁺; sulfatos, exceto Pb²⁺, Sr²⁺ e Ba²⁺; hidróxidos, carbonatos e fosfatos, quase sempre insolúveis *(Bra1, p. 194–195)*.
+
+    **Gás.** Carbonato com ácido forma H₂CO₃, que se decompõe em H₂O e CO₂(g): CO₃²⁻ + 2 H⁺ → CO₂(g) + H₂O *(Bra1, Tab. 6.2, p. 197)*.
+
+    **Limite.** As regras são um guia qualitativo; a solubilidade quantitativa vem em equilíbrio de solubilidade.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="titulacao" titulo="Neutralização e titulação até o ponto de equivalência">
+  <TitulacaoEquivalencia
+    client:visible
+    descricao="Três botões escolhem o ácido titulado com NaOH: HCl, H₂SO₄ ou ácido oxálico. Cinco botões adicionam ou retiram volume de NaOH: mais 5, mais 1, mais 0,1, menos 0,1 mililitro e zerar. Uma barra mostra a fração dos mols de NaOH necessários já adicionada, e um quadro diz se ainda falta base, se está no ponto de equivalência ou se passou."
+  />
+  <Legenda>
+    Na <Termo id="neutralizacao-acido-base">neutralização</Termo>, H⁺ + OH⁻ → H₂O. Na <Termo id="titulacao-estequiometrica">titulação</Termo>, o ponto de equivalência é quando os mols de base são os que a proporção da equação pede. Compare com o <Termo id="acido-bronsted">ácido de Brønsted–Lowry</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Razão 1 : 1 e 1 : 2">
+    **HCl.** 1 HCl : 1 NaOH. **H₂SO₄ e H₂C₂O₄.** 1 ácido : 2 NaOH, pois cada um doa dois H⁺ (o H₂SO₄ tratado como totalmente dissociado, simplificação nossa).
+
+    **Conta.** C(ácido) = C(base) × V(base) × (coef. ácido / coef. base) ÷ V(ácido) *(Rus1, Seção 2.8, p. 101–109)*.
+
+    **Ponte.** Detecção do ponto final e curvas pH × volume ficam para a Analítica (volumetria ácido–base).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Reações de oxirredução em solução:** módulo posterior.
+- **Equilíbrio de solubilidade e produto de solubilidade:** Química Analítica.
+- **Ácidos e bases em equilíbrio:** Brady, vol. 2, Cap. 14.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="reacoes-em-solucao-01" numero={1} />
+<Questao id="reacoes-em-solucao-02" numero={2} />
+<Questao id="reacoes-em-solucao-03" numero={3} />
+<Questao id="reacoes-em-solucao-04" numero={4} />
+<Questao id="reacoes-em-solucao-05" numero={5} />
+
+## Referências
+
+- Brady e Humiston, *Química Geral*, vol. 1, 2ª ed. (LTC), Seção 2.11 e Cap. 6, p. 187–199.
+- Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Seção 2.8, p. 101–109.
+- Brady e Humiston, *Química Geral*, vol. 2, 2ª ed. (LTC), Cap. 14 (apoio conceitual).

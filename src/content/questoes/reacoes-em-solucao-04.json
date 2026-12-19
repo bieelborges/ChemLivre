@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na titulação, 20,00 mL de ácido oxálico (H₂C₂O₄, diprótico) consomem 32,48 mL de NaOH 0,1250 mol L⁻¹ até a neutralização dos dois H⁺. Qual é a concentração do ácido?",
+  "alternativas": [
+    {
+      "texto": "0,2030 mol L⁻¹",
+      "correta": false,
+      "porque": "Usou razão 1 : 1; mas cada H₂C₂O₄ gasta 2 NaOH, então o resultado ficaria o dobro do certo."
+    },
+    {
+      "texto": "0,1015 mol L⁻¹",
+      "correta": true,
+      "porque": "n(NaOH) = 0,03248 × 0,1250 = 4,060 × 10⁻³ mol; H₂C₂O₄ + 2 NaOH → Na₂C₂O₄ + 2 H₂O, logo n(ácido) = 2,030 × 10⁻³ mol em 0,02000 L: 0,1015 mol L⁻¹."
+    },
+    {
+      "texto": "0,4060 mol L⁻¹",
+      "correta": false,
+      "porque": "Multiplicou os mols de NaOH por 2 em vez de dividir por 2."
+    },
+    {
+      "texto": "0,07697 mol L⁻¹",
+      "correta": false,
+      "porque": "Trocou os volumes (0,1250 × 20,00 / 32,48) e ainda esqueceu a razão 1 : 2; a concentração do ácido usa os mols do ácido dividido pelo volume do ácido, 20,00 mL."
+    }
+  ],
+  "dicas": [
+    "Calcule primeiro os mols de NaOH gastos.",
+    "Escreva a reação balanceada e ache a razão ácido : base.",
+    "Divida os mols do ácido pelo volume do ácido."
+  ],
+  "resolucao": "n(NaOH) = 4,060 × 10⁻³ mol; n(H₂C₂O₄) = n(NaOH)/2 = 2,030 × 10⁻³ mol; C = 2,030 × 10⁻³ / 0,02000 = 0,1015 mol L⁻¹.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 2.8, p. 101–109 (titulação estequiométrica)",
+    "dados": "Volumes e concentrações são exemplo nosso"
+  },
+  "modulo": "reacoes-em-solucao",
+  "revisao": "ia"
+}
