@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na mesma temperatura, um gás nobre desconhecido Y leva 2,55 vezes mais tempo que o Ne (20,18 g mol⁻¹) para efundir o mesmo volume pelo mesmo orifício. Qual é a massa molar de Y?",
+  "alternativas": [
+    {
+      "texto": "51,5 g mol⁻¹",
+      "correta": false,
+      "porque": "Multiplicou 2,55 × 20,18 sem elevar a razão ao quadrado."
+    },
+    {
+      "texto": "131,2 g mol⁻¹ (Xe)",
+      "correta": true,
+      "porque": "t_Y/t_Ne = v_Ne/v_Y = √(M_Y/M_Ne). Logo M_Y = 2,55² × 20,18 = 131,2 g mol⁻¹, compatível com o xenônio."
+    },
+    {
+      "texto": "3,10 g mol⁻¹",
+      "correta": false,
+      "porque": "Inverteu a razão (20,18 / 2,55²) e deu massa menor para o gás mais lento."
+    },
+    {
+      "texto": "7,91 g mol⁻¹",
+      "correta": false,
+      "porque": "Inverteu a razão e ainda esqueceu o quadrado (20,18 / 2,55)."
+    }
+  ],
+  "dicas": [
+    "Tempo e velocidade de efusão são inversamente proporcionais.",
+    "Graham: v ∝ 1/√M.",
+    "Isole M_Y elevando a razão de tempos ao quadrado."
+  ],
+  "resolucao": "Mais tempo significa mais lento, logo mais pesado. M_Y = (2,55)² × 20,18 ≈ 131 g mol⁻¹.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 4.5, p. 192–196 (Lei de Graham, Ex. 4.12, p. 195)",
+    "dados": "Razão de tempos é exemplo nosso"
+  },
+  "modulo": "gases-e-tcm",
+  "revisao": "ia"
+}

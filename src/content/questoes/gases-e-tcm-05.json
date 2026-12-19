@@ -1,0 +1,53 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Três curvas de distribuição de velocidades: He a 300 K, N₂ a 300 K e N₂ a 900 K. Complete a leitura do gráfico.",
+  "lacunas": [
+    {
+      "rotulo": "Entre as duas curvas a 300 K, o pico mais à direita é de:",
+      "opcoes": [
+        "He",
+        "N₂"
+      ],
+      "correta": "He"
+    },
+    {
+      "rotulo": "Entre as duas curvas de N₂, o pico mais à direita e mais baixo é a:",
+      "opcoes": [
+        "300 K",
+        "900 K"
+      ],
+      "correta": "900 K"
+    },
+    {
+      "rotulo": "Têm a mesma energia cinética média de translação:",
+      "opcoes": [
+        "He a 300 K e N₂ a 300 K",
+        "N₂ a 300 K e N₂ a 900 K",
+        "He a 300 K e N₂ a 900 K"
+      ],
+      "correta": "He a 300 K e N₂ a 300 K"
+    },
+    {
+      "rotulo": "A razão u_rms(N₂, 900 K) / u_rms(N₂, 300 K) é:",
+      "opcoes": [
+        "√3 ≈ 1,7",
+        "3",
+        "9"
+      ],
+      "correta": "√3 ≈ 1,7"
+    }
+  ],
+  "dicas": [
+    "A velocidade típica cresce com √(T/M).",
+    "A energia cinética média (3/2)RT só depende de T.",
+    "Triplicar T multiplica u por √3."
+  ],
+  "resolucao": "He é mais leve e tem pico mais à direita na mesma T. Aquecer N₂ desloca e alarga a curva. A energia cinética média depende só de T, logo He e N₂ a 300 K coincidem. u_rms ∝ √T, então a razão é √3.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 4.6, p. 197–203 (Fig. 4.13)",
+    "dados": "Combinação de gases e temperaturas é exemplo nosso"
+  },
+  "modulo": "gases-e-tcm",
+  "revisao": "ia"
+}

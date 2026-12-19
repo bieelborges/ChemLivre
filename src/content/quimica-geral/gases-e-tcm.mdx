@@ -1,0 +1,152 @@
+---
+numero: 4
+titulo: "Gases, misturas de Dalton e teoria cinética"
+area: acidos
+resumo: "Como um gás se comporta e por quê: pressão como impacto de moléculas, leis de Boyle, Charles e Avogadro, pV = nRT, misturas, efusão, volumes em reações e os limites do gás ideal."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 4 da trilha Química Geral, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>. Palavras próprias; nada copiado.
+  Fontes: [Rus1] Russell, Química Geral, vol. 1, Cap. 4 (p. 162–226): Exs. 4.9 (p. 186), 4.11 (p. 190), 4.12 (p. 195) e Tab. 4.4 (23,76 mmHg a 25 °C) conferidos no acervo;
+  páginas das seções seguem o contrato do módulo. [Atk8] Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 1.6 (a e b, p. 18 e 992). [CRC] CRC Handbook 84ª ed., Seção 6 (vapor de água; página impressa [PENDENTE_FONTE]).
+  Números: src/data/quimica-geral-04-gases-e-tcm.json. Modelo: src/lib/quimica-geral-04-gases-e-tcm.ts.
+  DECISÕES: (1) cor de área (acidos) emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
+  (3) R pelo SI 2019 (exato): 8,314462618 J mol⁻¹ K⁻¹. (4) CNTP clássica (0 °C, 1 atm = 22,41 L) com nota do bar (22,71 L).
+  (5) a e b do H₂ não lidos no acervo [PENDENTE_FONTE]; H₂ fica fora do medidor de gás real. (6) Câmara: partículas só ilustram; os números vêm do modelo, não da animação.
+  (7) Cenas 3/5 e 4/6 reusam o mesmo componente em modos diferentes.
+*/}
+
+import CamaraCineticaGases from '../../components/quimica-geral-04-gases-e-tcm/CamaraCineticaGases.svelte';
+import CurvaLeisEmpiricas from '../../components/quimica-geral-04-gases-e-tcm/CurvaLeisEmpiricas.svelte';
+import GasIdealEEstequiometria from '../../components/quimica-geral-04-gases-e-tcm/GasIdealEEstequiometria.svelte';
+import ColetaSobreAguaEIdealidade from '../../components/quimica-geral-04-gases-e-tcm/ColetaSobreAguaEIdealidade.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="camara" titulo="Pressão é o impacto de moléculas em movimento" ancora>
+  <CamaraCineticaGases
+    client:visible
+    descricao="Três botões escolhem o gás: hélio, nitrogênio ou xenônio. Três botões escolhem a temperatura: 200, 300 ou 600 kelvins. Três botões escolhem o volume da câmara com 1 mol de gás: 10, 20 ou 40 litros. Uma caixa com partículas em movimento mostra o efeito, e um quadro diz a pressão, a velocidade quadrática média e a energia cinética média por mol."
+  />
+  <Legenda>
+    A <Termo id="pressao-e-barometro">pressão</Termo> vem das batidas nas paredes. Na <Termo id="teoria-cinetico-molecular">teoria cinético-molecular</Termo>, a temperatura mede a energia cinética média: mais quente, mais rápido. Na mesma T, o leve corre mais que o pesado.
+  </Legenda>
+  <EntendaMelhor titulo="O que a câmara mostra">
+    **Energia.** A energia cinética média de translação por mol é (3/2)RT, igual para qualquer gás à mesma T; já u_rms = √(3RT/M) depende da massa molar *(Rus1, Seção 4.6, p. 197–203)*.
+
+    **Efusão.** Escapando por um furinho, o gás leve sai mais depressa: v₁/v₂ = √(M₂/M₁) (<Termo id="lei-de-graham-efusao">lei de Graham</Termo>). Com hélio e xenônio, a razão é cerca de 5,7 *(Rus1, Seção 4.5, p. 192–196)*.
+
+    **Cuidado.** Os pontos são só ilustração: o tamanho e a velocidade desenhados não estão em escala real.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="leis" titulo="Três leis empíricas e o zero absoluto">
+  <CurvaLeisEmpiricas
+    client:visible
+    descricao="Dois botões escolhem a lei: Boyle, com temperatura fixa, ou Charles, com pressão fixa. Um gráfico mostra a curva, e duas setas movem o ponto marcado. Um quadro diz os valores do ponto e a grandeza que fica constante. Em Charles, uma reta tracejada chega ao volume zero em menos 273,15 graus Celsius."
+  />
+  <Legenda>
+    As <Termo id="leis-empiricas-dos-gases">leis empíricas</Termo> dizem o que muda e o que fica: Boyle, pV constante; Charles, V proporcional a T em kelvin; Avogadro, V proporcional a n. A reta de Charles aponta para 0 K.
+  </Legenda>
+  <EntendaMelhor titulo="Por que kelvin">
+    **Escala absoluta.** A proporção V ∝ T só vale com o zero no zero absoluto, −273,15 °C *(Rus1, Seção 4.3, p. 174–180)*.
+
+    **Extrapolação.** Gases reais liquefazem antes; a reta tracejada é uma projeção, não uma medida.
+
+    **Avogadro.** Volumes iguais de gases, à mesma T e p, têm o mesmo número de moléculas *(Rus1, Seção 4.4, p. 181–187)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ideal" titulo="pV = nRT: uma equação, várias perguntas">
+  <GasIdealEEstequiometria
+    client:visible
+    modo="densidade"
+    descricao="Quatro botões escolhem o gás: hélio, nitrogênio, gás carbônico ou xenônio. Três botões escolhem a temperatura: 0, 25 ou 100 graus Celsius. Três botões escolhem a pressão: 0,5, 1 ou 2 atmosferas. Um quadro diz o volume ocupado por 1 mol, a densidade do gás e a massa molar recuperada a partir da densidade."
+  />
+  <Legenda>
+    A <Termo id="equacao-do-gas-ideal">equação do gás ideal</Termo> junta as três leis. Ela dá o <Termo id="volume-molar-cntp">volume molar</Termo>, a densidade e, ao contrário, a massa molar de um gás desconhecido: M = dRT/p.
+  </Legenda>
+  <EntendaMelhor titulo="R, CNTP e massa molar">
+    **R.** 0,082057 atm L mol⁻¹ K⁻¹ = 8,3145 J mol⁻¹ K⁻¹ (valor exato do SI desde 2019).
+
+    **CNTP.** Usamos 0 °C e 1 atm: 22,41 L mol⁻¹. A IUPAC hoje usa 1 bar, que dá 22,71 L mol⁻¹ *(Rus1, Seção 4.4, p. 181–187)*.
+
+    **Exemplo do livro.** Fosfina de densidade 1,26 g L⁻¹ a 50 °C e 747 mmHg tem M ≈ 34,0 g mol⁻¹ *(Rus1, Ex. 4.9, p. 186)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="dalton" titulo="Misturas e gás coletado sobre água">
+  <ColetaSobreAguaEIdealidade
+    client:visible
+    modo="coleta"
+    descricao="Cinco botões escolhem a temperatura da água: 15, 20, 25, 30 ou 35 graus Celsius. Um desenho mostra um frasco invertido com gás e vapor de água sobre uma cuba. Um quadro diz a pressão de vapor da água, a pressão do gás seco e os milimols de gás seco em 240 mililitros."
+  />
+  <Legenda>
+    Pela <Termo id="lei-de-dalton-pressoes-parciais">lei de Dalton</Termo>, a pressão total é a soma das parciais. Sobre água, o frasco guarda também vapor: p(gás seco) = p(total) − p(H₂O), e o vapor cresce com a temperatura.
+  </Legenda>
+  <EntendaMelhor titulo="Fração molar e vapor de água">
+    **Parcial.** p(i) = x(i) · p(total), em que x(i) é a fração molar *(Rus1, Seção 4.5, p. 189–192)*.
+
+    **Vapor.** A 25 °C, p(H₂O) = 23,76 mmHg *(Rus1, Tab. 4.4, p. 190)*; os demais pontos vêm da tabela do CRC, Seção 6, e subiram de 0,61 kPa a 0 °C para 7,38 kPa a 40 °C.
+
+    **Exemplo do livro.** 745 − 23,76 ≈ 721 mmHg de gás seco *(Rus1, Ex. 4.11, p. 190)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="volumes" titulo="Gases reagem em volumes proporcionais">
+  <GasIdealEEstequiometria
+    client:visible
+    modo="volumes"
+    descricao="Três botões escolhem a reação gasosa: formação de amônia, de água ou combustão do propano. Três botões escolhem o volume do primeiro reagente: 5, 10 ou 20 litros. Barras horizontais mostram os volumes de cada gás consumido ou formado, e um quadro repete a equação."
+  />
+  <Legenda>
+    À mesma T e p, o volume é proporcional ao número de mols. Então os volumes de gases numa reação seguem a razão dos coeficientes: 1 volume de N₂ pede 3 de H₂ e dá 2 de NH₃.
+  </Legenda>
+  <EntendaMelhor titulo="De mols para litros">
+    **Regra.** Se V ∝ n, a razão de volumes é a razão de mols, e não precisa de R nem de T *(Rus1, Seção 4.4, p. 181–187, e Seção 4.7, p. 204–207)*.
+
+    **Cuidado.** Vale só para gases na mesma T e p. Líquidos e sólidos não contam, e a água só é gás acima de 100 °C (a 1 atm).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="real" titulo="Quando o gás ideal falha">
+  <ColetaSobreAguaEIdealidade
+    client:visible
+    modo="real"
+    descricao="Quatro botões escolhem o gás: hélio, nitrogênio, gás carbônico ou xenônio. Quatro botões escolhem o volume ocupado por 1 mol a 300 kelvins: 2, 0,5, 0,2 ou 0,1 litro. Uma barra mostra o fator de compressibilidade Z, com um traço no valor 1 do gás ideal, e um quadro diz a pressão real e a ideal."
+  />
+  <Legenda>
+    Moléculas têm volume e se atraem. A equação de <Termo id="gas-real-e-van-der-waals">van der Waals</Termo> corrige os dois efeitos: b para o volume excluído, a para as atrações. O desvio aparece em Z = pV/nRT.
+  </Legenda>
+  <EntendaMelhor titulo="a, b e Z">
+    **Equação.** p = nRT/(V − nb) − a n²/V² *(Atk8, Seção 1.4, p. 18–19)*.
+
+    **Valores.** CO₂: a = 3,610 atm dm⁶ mol⁻² e b = 4,29 × 10⁻² dm³ mol⁻¹; He: a = 0,0341 e b = 2,38 × 10⁻² *(Atk8, Tab. 1.6)*. O H₂ ficou de fora: `[PENDENTE_FONTE]`.
+
+    **Ponte.** Z, virial e estados correspondentes voltam na trilha de Físico-Química.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Distribuição de Maxwell–Boltzmann completa:** Físico-Química.
+- **Gases reais e fator de compressibilidade:** Físico-Química, módulo 1.
+- **Termoquímica de reações gasosas:** módulos seguintes de Química Geral.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="gases-e-tcm-01" numero={1} />
+<Questao id="gases-e-tcm-02" numero={2} />
+<Questao id="gases-e-tcm-03" numero={3} />
+<Questao id="gases-e-tcm-04" numero={4} />
+<Questao id="gases-e-tcm-05" numero={5} />
+
+## Referências
+
+- Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 4, p. 162–226.
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed., Seção 1.4 e Tab. 1.6.
+- Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., Seção 6 (pressão de vapor da água).

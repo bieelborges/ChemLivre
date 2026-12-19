@@ -1,0 +1,43 @@
+{
+  "_leia": "Dados do módulo 4 de Química Geral (gases-e-tcm). Massas atômicas vêm de src/data/estrutura-atomica.json (CRC 84ª ed., p. 1-12 a 1-14). Constantes a e b: Atkins e de Paula, Physical Chemistry, 8ª ed., Tabela 1.6 (Synoptic Table p. 18; Data section p. 992). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/quimica-geral-04-gases-e-tcm.ts.",
+  "fonte_geral": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 4, p. 162–226 (Exs. 4.9, 4.11, 4.12 e Tab. 4.4); CRC Handbook, 84ª ed., Seção 6 (pressão de vapor da água); Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 1.6.",
+  "revisao": "ia",
+  "constantes": {
+    "R_J_mol_K": { "valor": 8.314462618, "fonte": "SI 2019: R = N_A·k_B, valor exato por definição (BIPM, https://www.bipm.org/en/measurement-units); CRC 84ª ed. traz 8,314 472 (CODATA 2002)" },
+    "atm_em_Pa": { "valor": 101325, "fonte": "Definição de atmosfera padrão; 1 atm = 760 mmHg (Russell, vol. 1, Cap. 4, p. 164–167)" },
+    "mmHg_por_atm": { "valor": 760, "fonte": "Russell, vol. 1, Cap. 4, p. 164–167" },
+    "zero_celsius_K": { "valor": 273.15, "fonte": "Russell, vol. 1, Seção 4.3, p. 174–180" },
+    "R_atm_L_mol_K": { "valor": 0.082057366, "fonte": "Derivado: R (SI 2019) ÷ 101,325 kPa atm⁻¹; confere com 0,0820578 do CRC 84ª ed. (Tab. de R em várias unidades) a 6 algarismos" }
+  },
+  "pressao_vapor_agua": {
+    "fonte": "CRC Handbook, 84ª ed., Seção 6, 'Vapor Pressure of Water from 0 to 370 °C' (Haar, Gallagher e Kell, 1984); página impressa [PENDENTE_FONTE]. Ponto de 25 °C = 23,76 mmHg confere com Russell, vol. 1, Tab. 4.4 e Ex. 4.11 (p. 190)",
+    "pontos_kPa": [
+      { "t_C": 0, "p_kPa": 0.61129 },
+      { "t_C": 10, "p_kPa": 1.2281 },
+      { "t_C": 15, "p_kPa": 1.7056 },
+      { "t_C": 20, "p_kPa": 2.3388 },
+      { "t_C": 25, "p_kPa": 3.1690 },
+      { "t_C": 30, "p_kPa": 4.2455 },
+      { "t_C": 35, "p_kPa": 5.6267 },
+      { "t_C": 40, "p_kPa": 7.3814 }
+    ]
+  },
+  "gases": [
+    { "id": "He", "texto": "He", "formula": { "He": 1 }, "a_atm_dm6_mol2": 0.0341, "b_1e2_dm3_mol": 2.38, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (p. 18 e 992)" },
+    { "id": "Ne", "texto": "Ne", "formula": { "Ne": 1 }, "a_atm_dm6_mol2": 0.205, "b_1e2_dm3_mol": 1.67, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (Data section, p. 992)" },
+    { "id": "Ar", "texto": "Ar", "formula": { "Ar": 1 }, "a_atm_dm6_mol2": 1.337, "b_1e2_dm3_mol": 3.20, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (p. 18 e 992)" },
+    { "id": "Kr", "texto": "Kr", "formula": { "Kr": 1 }, "a_atm_dm6_mol2": 5.125, "b_1e2_dm3_mol": 1.06, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (Data section, p. 992)" },
+    { "id": "Xe", "texto": "Xe", "formula": { "Xe": 1 }, "a_atm_dm6_mol2": 4.137, "b_1e2_dm3_mol": 5.16, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (p. 18 e 992)" },
+    { "id": "N2", "texto": "N₂", "formula": { "N": 2 }, "a_atm_dm6_mol2": 1.352, "b_1e2_dm3_mol": 3.87, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (Data section, p. 992)" },
+    { "id": "O2", "texto": "O₂", "formula": { "O": 2 }, "a_atm_dm6_mol2": 1.364, "b_1e2_dm3_mol": 3.19, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (Data section, p. 992)" },
+    { "id": "CO2", "texto": "CO₂", "formula": { "C": 1, "O": 2 }, "a_atm_dm6_mol2": 3.610, "b_1e2_dm3_mol": 4.29, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (p. 18 e 992)" },
+    { "id": "H2", "texto": "H₂", "formula": { "H": 2 }, "a_atm_dm6_mol2": null, "b_1e2_dm3_mol": null, "fonte_ab": "[PENDENTE_FONTE] (valor não lido no texto extraído)" }
+  ],
+  "reacoes_gasosas": [
+    { "id": "amonia", "texto": "N₂ + 3 H₂ → 2 NH₃", "reagentes": [{ "id": "N₂", "coef": 1 }, { "id": "H₂", "coef": 3 }], "produtos": [{ "id": "NH₃", "coef": 2 }], "fonte": "Equação balanceada por nós; volumes proporcionais aos coeficientes (Gay-Lussac e Avogadro): Russell, vol. 1, Seção 4.4, p. 181–187 e Seção 4.7, p. 204–207" },
+    { "id": "agua", "texto": "2 H₂ + O₂ → 2 H₂O (vapor)", "reagentes": [{ "id": "H₂", "coef": 2 }, { "id": "O₂", "coef": 1 }], "produtos": [{ "id": "H₂O(g)", "coef": 2 }], "fonte": "Equação balanceada por nós; Russell, vol. 1, Seção 4.7, p. 204–207" },
+    { "id": "propano", "texto": "C₃H₈ + 5 O₂ → 3 CO₂ + 4 H₂O (vapor)", "reagentes": [{ "id": "C₃H₈", "coef": 1 }, { "id": "O₂", "coef": 5 }], "produtos": [{ "id": "CO₂", "coef": 3 }, { "id": "H₂O(g)", "coef": 4 }], "fonte": "Equação balanceada por nós; Russell, vol. 1, Seção 4.7, p. 204–207" }
+  ],
+  "densidade_exemplo": { "gas": "fosfina", "d_g_L": 1.26, "t_C": 50.0, "p_mmHg": 747, "M_g_mol": 34.0, "fonte": "Russell, vol. 1, Ex. 4.9, p. 186" },
+  "efusao_exemplo": { "razao_velocidade_X_H2": 0.279, "M_X": 26.0, "fonte": "Russell, vol. 1, Ex. 4.12, p. 195" }
+}

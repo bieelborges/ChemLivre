@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma amostra de gás num recipiente rígido está a 250 K. Em que temperatura, em kelvin, a pressão fica três vezes maior?",
+  "min": 0,
+  "max": 1000,
+  "passo": 10,
+  "unidade": "K",
+  "resposta": 750,
+  "tolerancia": 5,
+  "dicas": [
+    "Volume e quantidade de gás não mudam, então p é proporcional a T.",
+    "Use a escala absoluta, nunca Celsius.",
+    "T₂ = 3 × 250."
+  ],
+  "resolucao": "Com V e n constantes, p/T é constante. Triplicar p exige triplicar T em kelvin: 3 × 250 K = 750 K. Em Celsius (−23 °C → 477 °C) a conta de proporção daria errado, porque o zero Celsius não é o zero absoluto.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 4.3, p. 174–180",
+    "dados": "Temperatura inicial é exemplo nosso"
+  },
+  "modulo": "gases-e-tcm",
+  "revisao": "ia"
+}

@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Quatro situações com gases. Associe cada uma ao princípio que a explica melhor.",
+  "itens": [
+    {
+      "id": "a",
+      "texto": "Dobrar a temperatura absoluta de um gás num frasco rígido"
+    },
+    {
+      "id": "b",
+      "texto": "Empurrar o êmbolo até a metade do volume, a T fixa"
+    },
+    {
+      "id": "c",
+      "texto": "Mistura de He e N₂ escapando por um furinho"
+    },
+    {
+      "id": "d",
+      "texto": "CO₂ a 300 atm medindo menos pressão que a prevista"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "charles",
+      "texto": "Pressão proporcional a T (Charles/Amontons)"
+    },
+    {
+      "id": "boyle",
+      "texto": "pV constante (Boyle)"
+    },
+    {
+      "id": "graham",
+      "texto": "Efusão (Graham): o leve sai mais rápido"
+    },
+    {
+      "id": "vdw",
+      "texto": "Atrações entre moléculas (van der Waals)"
+    }
+  ],
+  "resposta": {
+    "a": "charles",
+    "b": "boyle",
+    "c": "graham",
+    "d": "vdw"
+  },
+  "dicas": [
+    "Pense no que fica constante em cada caso: n, V, T ou p.",
+    "O gás mais leve tem velocidade média maior na mesma T.",
+    "Em pressão muito alta, as moléculas ficam perto o bastante para se atrair."
+  ],
+  "resolucao": "Com V e n fixos, p ∝ T em kelvin. Com T fixa, pV é constante, então metade do volume dobra a pressão. Na efusão, v ∝ 1/√M, e o He escapa antes. Em CO₂ muito comprimido, as atrações (termo a) pesam e a pressão fica abaixo da ideal.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Cap. 4, p. 162–226; Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 1.6",
+    "dados": "Situações são exemplo nosso"
+  },
+  "modulo": "gases-e-tcm",
+  "revisao": "ia"
+}

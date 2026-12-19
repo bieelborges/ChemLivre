@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Recolhem-se 240 mL de H₂ sobre água a 25,0 °C, com pressão atmosférica de 752,0 mmHg e níveis de água igualados dentro e fora do frasco. A 25,0 °C, p(H₂O) = 23,8 mmHg. Qual é a pressão parcial do H₂ e quantos mols de H₂ há no frasco?",
+  "alternativas": [
+    {
+      "texto": "752,0 mmHg e 9,71 × 10⁻³ mol",
+      "correta": false,
+      "porque": "Ignorou o vapor de água que satura o frasco e superestimou o H₂."
+    },
+    {
+      "texto": "728,2 mmHg e 9,40 × 10⁻³ mol",
+      "correta": true,
+      "porque": "Dalton: p(H₂) = 752,0 − 23,8 = 728,2 mmHg = 0,9582 atm. n = pV/RT = 0,9582 × 0,240 / (0,082057 × 298,15) = 9,40 × 10⁻³ mol."
+    },
+    {
+      "texto": "775,8 mmHg e 1,00 × 10⁻² mol",
+      "correta": false,
+      "porque": "Somou a pressão de vapor em vez de subtraí-la."
+    },
+    {
+      "texto": "728,2 mmHg e 1,12 × 10⁻¹ mol",
+      "correta": false,
+      "porque": "Subtraiu certo, mas usou T = 25 em vez de 298,15 K."
+    }
+  ],
+  "dicas": [
+    "A pressão total é a soma das parciais do gás e do vapor.",
+    "Converta mmHg para atm (760 mmHg = 1 atm) e °C para K.",
+    "n = pV/RT."
+  ],
+  "resolucao": "p(H₂) = 728,2 mmHg = 0,9582 atm; n = 0,9582 × 0,240 / (0,082057 × 298,15) = 9,40 × 10⁻³ mol.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 4.5, p. 189–192 (Ex. 4.11, p. 190; Tab. 4.4)",
+    "dados": "Volume, pressão atmosférica e gás são exemplo nosso"
+  },
+  "modulo": "gases-e-tcm",
+  "revisao": "ia"
+}
