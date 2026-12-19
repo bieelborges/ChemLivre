@@ -3429,6 +3429,83 @@
       "trilha": "instrumental",
       "tambem_em": [],
       "cena": "qual-tecnica-atomica-escolher"
+    },
+    {
+      "id": "extracao-em-fase-solida-spe",
+      "nome": "Extração em fase sólida (SPE)",
+      "definicao": "Preparo em que a amostra passa por cartucho, membrana ou disco com fase hidrofóbica ligada à sílica (como C₁₈). Os analitos ficam retidos e depois saem concentrados em pouco solvente, como o metanol.",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Cap. 30, p. 926–927 (Fig. 30.4)",
+      "revisao": "ia",
+      "modulo_principal": "preparo-e-teoria-cromatografica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "preparo-limpo-spe-e-spme"
+    },
+    {
+      "id": "microextracao-em-fase-solida-spme",
+      "nome": "Microextração em fase sólida (SPME)",
+      "definicao": "Fibra de sílica fundida revestida de polímero não volátil, montada num suporte parecido com uma seringa. Retira o analito da amostra aquosa ou do espaço de cabeça e o dessorve com calor no injetor do cromatógrafo a gás.",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Cap. 30, p. 927",
+      "revisao": "ia",
+      "modulo_principal": "preparo-e-teoria-cromatografica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "preparo-limpo-spe-e-spme"
+    },
+    {
+      "id": "fator-de-retencao",
+      "nome": "Fator de retenção (k)",
+      "definicao": "Razão k = (tR − tM)/tM entre o tempo que o soluto passa retido e o tempo morto. O livro escreve k'. Valores de 2 a 10 são ideais; acima de 10 a eluição fica longa sem ganho de resolução.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, p. 602–603 e 612 (Eq. 26-8, Fig. 26-12)",
+      "revisao": "ia",
+      "modulo_principal": "preparo-e-teoria-cromatografica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "lendo-o-cromatograma"
+    },
+    {
+      "id": "seletividade-cromatografica",
+      "nome": "Seletividade cromatográfica (α)",
+      "definicao": "Fator de separação α = kB/kA, razão entre os fatores de retenção do soluto mais retido e do menos retido. Vale 1 ou mais; com α = 1 os picos coeluem, qualquer que seja o número de pratos.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, p. 602–603 e 612–613 (Eq. 26-9 a 26-11)",
+      "revisao": "ia",
+      "modulo_principal": "preparo-e-teoria-cromatografica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "equacao-mestra-da-resolucao"
+    },
+    {
+      "id": "prato-teorico-e-altura-h",
+      "nome": "Prato teórico e altura de prato (N e H)",
+      "definicao": "Medida de eficiência da coluna: H = σ²/L é a variância da banda por comprimento, e N = L/H = 16(tR/W)² é o número de pratos. Quanto menor H e maior N, mais estreitos os picos.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, p. 604–605 (Eq. 26-12, 26-13 e 26-17)",
+      "revisao": "ia",
+      "modulo_principal": "preparo-e-teoria-cromatografica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "coluna-viva-e-van-deemter"
+    },
+    {
+      "id": "equacao-de-van-deemter",
+      "nome": "Equação de van Deemter",
+      "definicao": "Altura de prato em função da vazão: H = A + B/u + (C_S + C_M)u. Soma caminhos múltiplos, difusão longitudinal e atraso de transferência de massa; tem um mínimo na vazão ótima.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, p. 606–608 (Eq. 26-19, Tab. 26-3)",
+      "revisao": "ia",
+      "modulo_principal": "preparo-e-teoria-cromatografica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "coluna-viva-e-van-deemter"
+    },
+    {
+      "id": "resolucao-cromatografica",
+      "nome": "Resolução cromatográfica (Rs)",
+      "definicao": "Rs = 2Δt/(W_A + W_B) mede quão separados estão dois picos. A equação mestra liga Rs a √N, a α e a k. Rs ≥ 1,5 dá separação essencialmente completa; em 1,0 há cerca de 4 % de sobreposição.",
+      "fonte": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, p. 609–610 (Eq. 26-20 e 26-21, Fig. 26-11)",
+      "revisao": "ia",
+      "modulo_principal": "preparo-e-teoria-cromatografica",
+      "trilha": "instrumental",
+      "tambem_em": [],
+      "cena": "equacao-mestra-da-resolucao"
     }
   ]
 }

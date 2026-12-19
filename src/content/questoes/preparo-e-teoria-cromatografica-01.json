@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Você tem 30 mL de água com um analito (K = 4 entre solvente e água) e 60 mL de solvente extrator no total. Em quantas porções iguais, no mínimo, é preciso dividir o solvente para extrair mais de 98 % do analito?",
+  "min": 1,
+  "max": 8,
+  "passo": 1,
+  "unidade": "porções",
+  "resposta": 4,
+  "tolerancia": 0.5,
+  "dicas": [
+    "A fração que resta na água após n porções é (Vaq/(Vorg·K + Vaq))ⁿ, com Vorg = 60/n.",
+    "Teste n = 1, 2, 3 e 4; com 3 porções sobra 2,03 %, ainda acima de 2 %.",
+    "Veja a cena 2 e mude o número de porções."
+  ],
+  "resolucao": "Eq. 30.3: n = 1 deixa 30/(240 + 30) = 11,1 % (extraiu 88,9 %); n = 2 (30 mL cada) deixa 0,2² = 4,0 %; n = 3 (20 mL) deixa 0,2727³ = 2,03 % (extraiu 97,97 %, ainda abaixo de 98 %); n = 4 (15 mL) deixa 0,3333⁴ = 1,23 % (extraiu 98,77 %). Mínimo: 4 porções. (Fund8, p. 923.)",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Cap. 30, Seção 30C.1, Eq. 30.3 e Ejemplo 30.1, p. 923",
+    "dados": "os números do enunciado (30 mL, 60 mL, K = 4, alvo de 98 %) são nossos; a equação vem do livro. O contrato chamava K de D, mas o livro usa K."
+  },
+  "modulo": "preparo-e-teoria-cromatografica",
+  "revisao": "ia"
+}

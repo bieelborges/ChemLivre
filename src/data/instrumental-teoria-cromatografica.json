@@ -1,0 +1,166 @@
+{
+  "_leia": "Dados do M19 da trilha Instrumental (posição 10): preparo de amostras (ELL, SPE, SPME) e teoria cromatográfica (retenção, pratos, van Deemter, resolução, problema geral da eluição). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR). Tudo 'revisao: ia'. Onde o acervo não traz o dado: [PENDENTE_FONTE]. 'Exemplo nosso' = ilustração sem fonte, rotulada na tela. Nomenclatura: o livro Inst5 usa k' e C_E; aqui k e C_S (IUPAC 1993; Inst5, nota 6, p. 602).",
+  "revisao": "ia",
+  "extracao_particao": {
+    "fonte": "Fund8, Seção 30C.1, Eq. 30.2 e 30.3 e Ejemplo 30.1, p. 923; Fig. 30.2, p. 924. O livro chama K de constante de distribuição (não usa D).",
+    "exemplo_livro": {
+      "K": 85,
+      "v_aq_ml": 50.0,
+      "v_org_total_ml": 50.0,
+      "conc_inicial_m": 0.001,
+      "casos": [
+        { "n": 1, "v_porcao_ml": 50.0, "conc_final_m": 1.16e-5 },
+        { "n": 2, "v_porcao_ml": 25.0, "conc_final_m": 5.28e-7 },
+        { "n": 5, "v_porcao_ml": 10.0, "conc_final_m": 5.29e-10 }
+      ],
+      "fonte": "Fund8, Ejemplo 30.1 (I₂, K = 85), p. 923. DIVERGÊNCIA: o contrato e o mapa de fontes escrevem 5,28 × 10⁻⁸ M para 2 × 25 mL; o OCR do livro perdeu o expoente e a conta da Eq. 30.3 dá 5,28 × 10⁻⁷ M (a sequência 1,16 × 10⁻⁵ → 5,28 × 10⁻⁷ → 5,29 × 10⁻¹⁰ é a coerente). Usamos 5,28 × 10⁻⁷."
+    },
+    "fig_30_2": {
+      "K": 2,
+      "v_aq_ml": 100,
+      "v_org_total_ml": 100,
+      "conclusao": "O ganho de dividir o solvente diminui depressa; o livro diz que não vale a pena passar de cinco ou seis porções.",
+      "fonte": "Fund8, Fig. 30.2 e texto, p. 924"
+    },
+    "cenarios_nossos": {
+      "v_aq_ml": 100,
+      "v_org_total_ml": 100,
+      "K": [2, 5, 10, 40],
+      "n_comparados": [1, 5],
+      "fonte": "Cálculo NOSSO da Eq. 30.3 (Fund8, p. 923) com K = 2, 5, 10 e 40, comparando 1 × 100 mL com 5 × 20 mL; não é dado do livro."
+    },
+    "passos_n": [1, 2, 3, 4, 5, 6, 8, 10],
+    "passos_k": [2, 5, 10, 40],
+    "revisao": "ia"
+  },
+  "preparo_moderno": {
+    "fonte": "Fund8, Seção 30C.3, p. 926–927 (Fig. 30.4, p. 927). A divisão em 4 etapas do SPE, o revestimento PDMS/poliacrilato da SPME e a citação Arthur e Pawliszyn (Anal. Chem. 1990, 62, 2145) não constam do acervo: [PENDENTE_FONTE].",
+    "ell_limitacoes": {
+      "itens": [
+        "O solvente precisa ser imiscível com a água e não formar emulsão.",
+        "Gasta volumes relativamente grandes de solvente, o que traz problema de resíduo.",
+        "Costuma ser manual, lenta e tediosa."
+      ],
+      "fonte": "Fund8, p. 926–927"
+    },
+    "spe": {
+      "nome": "Extração em fase sólida (SPE)",
+      "resumo": "Fase hidrofóbica ligada à sílica (por exemplo C₁₈, octadecil-sílice) em cartucho, membrana ou disco. Os compostos hidrofóbicos de um grande volume de água ficam retidos por interações de van der Waals e depois saem concentrados em pouco solvente, como o metanol.",
+      "fonte": "Fund8, p. 927 (Fig. 30.4)",
+      "etapas": [
+        { "id": "condicionamento", "nome": "Condicionar", "texto": "Molhar a fase ligada com solvente antes da amostra, para deixá-la pronta. Prática comum de bancada; o livro não descreve essa etapa.", "fonte": "[PENDENTE_FONTE]" },
+        { "id": "carga", "nome": "Aplicar a amostra", "texto": "A amostra aquosa passa pelo cartucho, empurrada pela seringa, por ar ou nitrogênio, ou puxada por vácuo. Os compostos hidrofóbicos ficam retidos na fase C₁₈.", "fonte": "Fund8, p. 927" },
+        { "id": "lavagem", "nome": "Lavar", "texto": "Passar um solvente fraco para tirar o que ficou preso de forma fraca. O livro só diz que, em alguns procedimentos, são as impurezas que ficam retidas e o composto de interesse passa direto.", "fonte": "[PENDENTE_FONTE] (a lavagem como etapa; o modo inverso está em Fund8, p. 927)" },
+        { "id": "eluicao", "nome": "Eluir", "texto": "Um pequeno volume de solvente, como o metanol, desloca os compostos da fase sólida e os entrega concentrados.", "fonte": "Fund8, p. 927" }
+      ],
+      "preconcentracao_exemplo": { "v_amostra_ml": 100, "v_eluato_ml": 1, "fonte": "Exemplo NOSSO (100 mL de água para 1 mL de eluato, recuperação de 100 %): a divisão dos volumes dá o fator de pré-concentração; o livro só diz que a SPE concentra os analitos." }
+    },
+    "spme": {
+      "nome": "Microextração em fase sólida (SPME)",
+      "resumo": "Fibra de sílica fundida revestida de polímero não volátil, montada num suporte parecido com uma seringa. Extrai os analitos direto da amostra aquosa ou do espaço de cabeça (headspace) e os dessorve com calor no injetor do cromatógrafo a gás; junta coleta e pré-concentração numa só etapa, sem solvente orgânico.",
+      "fonte": "Fund8, p. 927. Revestimentos específicos (PDMS, poliacrilato): [PENDENTE_FONTE].",
+      "etapas": [
+        { "id": "expor", "nome": "Expor a fibra", "texto": "A fibra fica na amostra aquosa ou no espaço de cabeça. O analito se reparte entre a amostra e o revestimento da fibra.", "fonte": "Fund8, p. 927" },
+        { "id": "dessorver", "nome": "Dessorver no injetor", "texto": "A fibra vai ao injetor do cromatógrafo a gás, onde o calor tira o analito do polímero.", "fonte": "Fund8, p. 927" }
+      ]
+    },
+    "revisao": "ia"
+  },
+  "van_deemter": {
+    "fonte": "Equação de van Deemter e Tab. 26-3: Inst5, Eq. 26-19, p. 606 e Tab. 26-3, p. 607 (A ≈ 2λd_p; B = 2γD_M com γ ≈ 0,6 em colunas empacotadas e 1 em capilares abertos; C_M ∝ d_p²/D_M; C_S ∝ d_f²/D_S). Fund8, Eq. 30.27 e 30.28, p. 944–945 (sem o termo A em colunas capilares). Curvas H(u): Inst5, Fig. 26-7, p. 606 e Fig. 26-9, p. 609. Efeito de d_p: Inst5, Fig. 26-10, p. 609 e Fig. 28-2, p. 643 (45 → 6 µm, redução de H de ordem de dez ou mais). D_M do gás cerca de 1000 vezes o do líquido: Fund8, nota 14, p. 945.",
+    "unidades": { "u": "mm/s", "H": "mm" },
+    "coeficientes_nossos": {
+      "lambda": 1.0,
+      "gamma": 0.6,
+      "omega_cm": 0.05,
+      "cs_s": 0.001,
+      "fonte": "Valores ILUSTRATIVOS (exemplo nosso): λ, ω e C_S não constam do acervo; foram escolhidos só para que a curva tenha a forma da Fig. 26-7 e os três termos apareçam. Não são medidas nem valores do livro."
+    },
+    "fases": [
+      { "id": "liquido", "nome": "Líquido (CL)", "dm_mm2_s": 0.001, "u_min": 0.03, "u_max": 30, "fonte": "D_M do líquido: exemplo nosso; relação com o gás: Fund8, p. 945 (cerca de 1000 vezes)" },
+      { "id": "gas", "nome": "Gás (CG)", "dm_mm2_s": 1, "u_min": 3, "u_max": 1000, "fonte": "D_M do gás: exemplo nosso, 1000 vezes o do líquido (Fund8, p. 945)" }
+    ],
+    "passos_u": 9,
+    "diametros_particula_um": [45, 20, 10, 6],
+    "diametros_fonte": "45 e 6 µm: Inst5, Fig. 28-2, p. 643; 20 e 10 µm são intermediários nossos. O diâmetro de 1,7 µm do rascunho não consta do acervo: [PENDENTE_FONTE].",
+    "u_otimo_numerico": "[PENDENTE_FONTE] (valores de u ótimo por gás, He/N₂/H₂, não constam do acervo; a tela não os afirma)",
+    "cromatograma": { "L_mm": 150, "k_a": 2.0, "alfa": 1.15, "fonte": "Exemplo nosso: coluna de 150 mm e dois solutos com k = 2,0 e α = 1,15, só para mostrar a largura da banda mudando com H." },
+    "revisao": "ia"
+  },
+  "resolucao": {
+    "fonte": "Inst5, Seção 26D, Eq. 26-20 (p. 609), Eq. 26-21 e 26-22 (p. 610), Fig. 26-11 (figura p. 610; texto de 4 % e 0,3 % p. 609), Fig. 26-12 (p. 612).",
+    "sobreposicao_livro": [
+      { "rs": 0.75, "texto": "não separa", "fonte": "Inst5, p. 609–610 (Fig. 26-11)" },
+      { "rs": 1.0, "sobreposicao_pct": 4, "texto": "a zona A contém cerca de 4 % de B", "fonte": "Inst5, p. 609–610 (Fig. 26-11)" },
+      { "rs": 1.5, "sobreposicao_pct": 0.3, "texto": "separação essencialmente completa, sobreposição de cerca de 0,3 %", "fonte": "Inst5, p. 609–610 (Fig. 26-11)" }
+    ],
+    "sobreposicao_nota": "Nosso cálculo: para dois picos gaussianos de mesma largura e mesma área, a área comum é 2·Φ(−2·Rs); dá 4,6 % em Rs = 1,0 e 0,27 % em Rs = 1,5, de acordo com os 'cerca de 4 %' e 'cerca de 0,3 %' do livro.",
+    "janela_k": { "ideal_min": 2, "ideal_max": 10, "otimo_min": 1, "otimo_max": 5, "evitar_acima": 10, "fonte": "Inst5, p. 602–603 (faixa ideal de 2 a 10) e p. 612 (Fig. 26-12: evitar k acima de 10; faixa ótima de 1 a 5)" },
+    "exemplo_26_1": {
+      "L_cm": 30.0,
+      "tM_min": 1.30,
+      "tR_min": [16.40, 17.63],
+      "W_min": [1.11, 1.21],
+      "Rs": 1.06,
+      "N": 3.44e3,
+      "H_cm": 8.7e-3,
+      "L_para_1_5_cm": 60,
+      "N_novo": 6.9e3,
+      "tR_B_novo_min": 35,
+      "H_novo_cm": 4.3e-3,
+      "fonte": "Inst5, Exemplo 26-1, p. 611–612. Nota: o livro dá 3,44 × 10³ como média de 3,49 × 10³ (A) e 3,40 × 10³ (B)."
+    },
+    "anisol_benzeno": {
+      "metanol_50": { "k": [4.5, 4.7], "alfa": 1.04 },
+      "thf_37": { "k": [3.9, 4.7], "alfa": 1.2 },
+      "fonte": "Inst5, p. 612–613 (referência: Snyder e Kirkland, Introduction to Modern Liquid Chromatography, 2ª ed., 1979, p. 75)"
+    },
+    "passos_n": [1000, 2000, 4000, 8000, 16000],
+    "passos_alfa": [1.0, 1.02, 1.04, 1.05, 1.1, 1.15, 1.2],
+    "passos_k": [0.5, 1, 2, 5, 10, 25],
+    "padrao": { "n": 4000, "alfa": 1.05, "k": 2 },
+    "padrao_fonte": "Valores de partida do painel: exemplo nosso.",
+    "revisao": "ia"
+  },
+  "problema_geral": {
+    "fonte": "Inst5, Seção 26D-5, p. 614 (Fig. 26-14: seis componentes, três pares, três condições fixas; solução: mudar as condições durante a corrida, gradiente em CL ou programação de temperatura em CG).",
+    "n_pratos": 1600,
+    "componentes": [
+      { "id": 1, "k_base": 3.0 },
+      { "id": 2, "k_base": 3.9 },
+      { "id": 3, "k_base": 9.0 },
+      { "id": 4, "k_base": 11.7 },
+      { "id": 5, "k_base": 22.0 },
+      { "id": 6, "k_base": 28.6 }
+    ],
+    "condicoes": [
+      { "id": "a", "nome": "Condição a", "divisor": 1, "texto": "Boa para os componentes 1 e 2; os outros saem muito tarde e largos." },
+      { "id": "b", "nome": "Condição b", "divisor": 7.33, "texto": "Boa para os componentes 5 e 6; os quatro primeiros ficam juntos." },
+      { "id": "c", "nome": "Condição c", "divisor": 3, "texto": "Boa para os componentes 3 e 4; os dois pares dos extremos ficam mal separados." }
+    ],
+    "gradiente": [
+      { "condicao": "a", "ate_tm": 5.5 },
+      { "condicao": "c", "ate_tm": 9 },
+      { "condicao": "b", "ate_tm": null }
+    ],
+    "limite_resolucao": 1.5,
+    "fonte_numeros": "Exemplo NOSSO: os fatores de retenção dos seis componentes, o divisor de cada condição (quanto o eluente a, b ou c reduz k), os tempos de troca e N = 1600 são inventados para ilustrar a Fig. 26-14; só a ideia (três pares, três condições, gradiente) vem do livro. Aproximação nossa: a largura de um pico no gradiente usa o k do momento em que ele sai.",
+    "revisao": "ia"
+  },
+  "cromatograma_26_4": {
+    "grandezas": [
+      { "id": "tm", "nome": "Tempo morto tM", "texto": "Tempo de uma espécie que não fica retida; é também o tempo médio de uma molécula da fase móvel na coluna.", "fonte": "Inst5, p. 602 (Fig. 26-4)" },
+      { "id": "tr", "nome": "Tempo de retenção tR", "texto": "Tempo, depois da injeção, que o pico leva para chegar ao detector.", "fonte": "Inst5, p. 602" },
+      { "id": "w", "nome": "Largura na base W", "texto": "Base do triângulo traçado com as tangentes nos pontos de inflexão; vale cerca de 4 desvios-padrão (W ≈ 4τ).", "fonte": "Inst5, p. 604 (Fig. 26-6)" },
+      { "id": "k", "nome": "Fator de retenção k", "texto": "k = (tR − tM)/tM. Quanto vale a retenção em unidades de tM.", "fonte": "Inst5, Eq. 26-8, p. 602" },
+      { "id": "alfa", "nome": "Fator de separação α", "texto": "α = kB/kA = (tR,B − tM)/(tR,A − tM); sempre maior ou igual a 1 (B é o mais retido).", "fonte": "Inst5, Eq. 26-10 e 26-11, p. 602–603. A cópia traduzida diz 'menor do que um', erro de OCR/tradução: com KB > KA o α é maior que 1." },
+      { "id": "n", "nome": "Pratos N e altura H", "texto": "N = 16 (tR/W)²; H = L/N.", "fonte": "Inst5, Eq. 26-12 (p. 604) e 26-17 (p. 605)" }
+    ],
+    "revisao": "ia"
+  },
+  "nomenclatura": {
+    "texto": "O livro (Inst5) escreve k' para o fator de retenção e C_E para o coeficiente de transferência de massa da fase estacionária. A IUPAC (1993) recomenda k e C_S. Este módulo usa k e C_S e avisa na primeira vez. A equação de van Deemter na Fund8 já usa C_S (Eq. 30.27, p. 944).",
+    "fonte": "Inst5, nota 6, p. 602; Fund8, p. 944",
+    "revisao": "ia"
+  }
+}

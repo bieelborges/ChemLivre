@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na equação de van Deemter, o termo A (caminhos múltiplos) desaparece numa coluna capilar aberta de cromatografia gasosa (WCOT). Por quê?",
+  "alternativas": [
+    {
+      "texto": "Não há partículas de recheio: sem elas, não existem caminhos de comprimentos diferentes entre as partículas, e o termo A, proporcional ao diâmetro das partículas, deixa de existir.",
+      "correta": true,
+      "porque": "O A vem do recheio (A ≈ 2λdp, Inst5, Tab. 26-3, p. 607); para capilares a descrição usa só B/u + C_S u + C_M u (Fund8, Eq. 30.27, p. 944–945)."
+    },
+    {
+      "texto": "Porque o gás carregador é tão leve que cancela exatamente o termo B/u.",
+      "correta": false,
+      "porque": "O B/u continua existindo e é grande no gás; ele não cancela o A (Inst5, p. 607–608)."
+    },
+    {
+      "texto": "Porque a fase estacionária do capilar é um sólido e não um líquido.",
+      "correta": false,
+      "porque": "A coluna WCOT é um capilar com uma fina camada de fase estacionária na parede (Inst5, p. 628); o motivo é a ausência de recheio, não o estado da fase."
+    },
+    {
+      "texto": "Porque em colunas longas a difusão longitudinal sempre iguala o fluxo.",
+      "correta": false,
+      "porque": "O comprimento não anula o A: em colunas empacotadas ele permanece, qualquer que seja L."
+    }
+  ],
+  "dicas": [
+    "De que depende o termo A, segundo a Tab. 26-3?",
+    "O que é o recheio da coluna empacotada?",
+    "Veja a cena 1: troque o diâmetro da partícula e veja o A."
+  ],
+  "resolucao": "O termo A mede o alargamento por caminhos de comprimentos diferentes entre as partículas do recheio e é proporcional ao diâmetro delas (Inst5, p. 607). Num capilar aberto não há recheio, então A = 0 e a altura de prato é B/u + C_S·u + C_M·u (Fund8, Eq. 30.27, p. 944–945).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, Tab. 26-3, p. 607; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Cap. 30, Eq. 30.27 e 30.28, p. 944–945",
+    "dados": "que a coluna capilar não tem recheio vem da descrição do livro (Inst5, Seção 27C-1, p. 628); as alternativas erradas são nossas."
+  },
+  "modulo": "preparo-e-teoria-cromatografica",
+  "revisao": "ia"
+}

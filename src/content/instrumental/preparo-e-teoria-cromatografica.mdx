@@ -1,0 +1,193 @@
+---
+numero: 10
+titulo: "Preparo de amostras e teoria cromatográfica"
+area: solidos
+resumo: "Antes de injetar: por que cinco porções pequenas extraem mais que uma grande, e como cartuchos (SPE) e fibras (SPME) limpam e concentram. Depois: lendo o cromatograma (tM, tR, k, α, N), por que a banda alarga (van Deemter), a equação mestra da resolução e o problema geral da eluição."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 10 da trilha Instrumental (M19 na numeração global), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF;
+  páginas conferidas nos cabeçalhos): Cap. 26, p. 598–619 (k Eq. 26-8, p. 602; α Eq. 26-9 a 26-11, p. 602–603; N e H Eq. 26-12 a 26-18, p. 604–605; van Deemter
+  Eq. 26-19, p. 606, Tab. 26-3, p. 607, Fig. 26-7, p. 606; Rs Eq. 26-20, p. 609, Eq. 26-21 e 26-22, p. 610, Fig. 26-11, p. 610 (texto de 4 % e 0,3 %, p. 609); Ex. 26-1, p. 611–612; Fig. 26-12, p. 612;
+  problema geral da eluição, Fig. 26-14, p. 614). Cap. 28, Fig. 28-2, p. 643. [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR):
+  Eq. 30.3 e Ejemplo 30.1, p. 923; Fig. 30.2, p. 924; SPE e SPME, p. 926–927 (Fig. 30.4); Eq. 30.27 e 30.28, p. 944–945.
+  Números: src/data/instrumental-teoria-cromatografica.json. Modelo: src/lib/instrumental-teoria-cromatografica.ts (base de M20 e M21).
+  DIVERGÊNCIAS DO CONTRATO E DO MAPA DE FONTES: (1) O 2 × 25 mL do Ejemplo 30.1 dá 5,28 × 10⁻⁷ M (o OCR perdeu o expoente; o contrato dizia 10⁻⁸): a Eq. 30.3
+  confirma 10⁻⁷. (2) O livro chama K de constante de distribuição (não D). (3) A cópia traduzida do Inst5 diz que α é "sempre menor do que um" (p. 602): erro; com KB > KA
+  o α é maior que 1, e usamos a definição. (4) O Inst5 chama de "Eq. 26-12" N = L/H e a Eq. 26-17 é N = 16 (tR/W)²; a Eq. 26-21 vale para larguras iguais e dá 1,02 no Ex. 26-1,
+  contra 1,06 da Eq. 26-20. (5) Etapas de condicionamento e lavagem da SPE, revestimentos PDMS/poliacrilato da SPME, a citação de Arthur e Pawliszyn, u ótimo numérico por gás e
+  partículas de 1,7 µm: [PENDENTE_FONTE]. (6) Os coeficientes λ, ω, C_S e D_M da animação, o cenário K = 2, 5, 10 e 40, os seis componentes da cena 6 e o fator de
+  pré-concentração são exemplo nosso. (7) O contrato falava em "coeluição Rs = 0,75": o livro mostra Rs = 0,75 como separação insuficiente (p. 609–610).
+  Nomenclatura: o livro usa k' e C_E; aqui k e C_S (IUPAC 1993; Inst5, nota 6, p. 602). Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import ColunaVivaEVanDeemter from '../../components/instrumental-teoria-cromatografica/ColunaVivaEVanDeemter.svelte';
+import ExtracaoLiquidoLiquido from '../../components/instrumental-teoria-cromatografica/ExtracaoLiquidoLiquido.svelte';
+import PreparoEllSpeSpme from '../../components/instrumental-teoria-cromatografica/PreparoEllSpeSpme.svelte';
+import LendoOCromatograma from '../../components/instrumental-teoria-cromatografica/LendoOCromatograma.svelte';
+import DecompositorResolucaoMestra from '../../components/instrumental-teoria-cromatografica/DecompositorResolucaoMestra.svelte';
+import ProblemaGeralDaEluicao from '../../components/instrumental-teoria-cromatografica/ProblemaGeralDaEluicao.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="coluna-viva-e-van-deemter" titulo="A banda alarga na coluna por três motivos, e a vazão decide qual pesa mais" ancora>
+  <ColunaVivaEVanDeemter
+    client:visible
+    descricao="Painel com dois botões de fase móvel (líquido ou gás), três passos (vazão u, com nove valores em escala logarítmica; diâmetro da partícula, de 45 a 6 micrômetros; e instante da corrida, de 0 a 100 por cento) e um botão para reproduzir a corrida, que não aparece com movimento reduzido. A figura tem três partes empilhadas. Em cima, um tubo que representa a coluna, com grãos de recheio cinza e duas populações de moléculas: círculos cheios para o soluto A, menos retido, e quadrados vazados para o B, mais retido; elas andam da entrada ao detector e se espalham mais quanto mais longe vão. No meio, o gráfico em escala log-log da altura do prato H contra a vazão, com três linhas finas, a do termo A (pontilhada e horizontal), a de B sobre u (tracejada e decrescente) e a de C vezes u (cheia e crescente), e uma linha grossa que é a soma H; um traço vertical e um círculo marcam a vazão escolhida. Embaixo, o cromatograma dos dois solutos, em unidades do tempo morto, com o pico A em linha cheia e área clara e o B em linha tracejada, e uma linha vertical no instante da corrida. Um texto dá H, as três parcelas, o termo dominante, o número de pratos N e a resolução do par."
+  />
+  <Legenda>
+    Mude a vazão e o tamanho da partícula. Partícula grande aumenta <Termo id="equacao-de-van-deemter">A e C·u</Termo>; no gás, vazão baixa deixa B/u pesar. Menor <Termo id="prato-teorico-e-altura-h">altura de prato</Termo> dá picos mais estreitos.
+  </Legenda>
+  <EntendaMelhor titulo="Van Deemter: A, B/u e C·u">
+    **Duas coisas acontecem na coluna.** Os solutos se afastam porque migram com velocidades diferentes; ao mesmo tempo cada banda se alarga, e isso reduz a eficiência. Dá para separar se o alargamento for mais lento que o afastamento *(Inst5, p. 600 e Fig. 26-1)*. A banda tem forma gaussiana porque cada molécula faz milhares de trocas aleatórias entre as fases; a largura cresce com o tempo na coluna *(p. 603–604)*.
+
+    **A equação.** H = A + B/u + (C<sub>S</sub> + C<sub>M</sub>)u, onde u é a velocidade linear da fase móvel *(Eq. 26-19, p. 606; Tab. 26-3, p. 607)*. O livro escreve C<sub>E</sub> para a fase estacionária; aqui C<sub>S</sub>, como pede a IUPAC *(nota 6, p. 602; Fund8, Eq. 30.27, p. 944)*. O mínimo analítico é u<sub>ót</sub> = √(B/C), com H<sub>mín</sub> = A + 2√(BC) (conta nossa).
+
+    **Caminhos múltiplos (A).** Moléculas do mesmo soluto seguem caminhos de comprimentos diferentes entre as partículas e chegam em tempos diferentes; o efeito é proporcional ao diâmetro da partícula, A ≈ 2λd<sub>p</sub>. Em vazão muito baixa a difusão entre os caminhos compensa em parte *(p. 607)*.
+
+    **Difusão longitudinal (B/u).** O soluto se espalha do centro da banda para frente e para trás, B = 2γD<sub>M</sub>, com γ ≈ 0,6 em colunas empacotadas e 1 em capilares abertos. Quanto mais rápida a vazão, menos tempo há para difundir, por isso o termo cai com u. Os coeficientes de difusão dos gases são cerca de mil vezes os dos líquidos *(Fund8, p. 945, nota 14)*: no gás B/u é grande; no líquido, quase desprezível *(Inst5, p. 607–608)*.
+
+    **Transferência de massa (C·u).** O equilíbrio entre as fases nunca se completa. Na fase estacionária líquida, C<sub>S</sub> cresce com o quadrado da espessura do filme e cai com D<sub>S</sub>; na fase móvel, C<sub>M</sub> cresce com d<sub>p</sub>² e cai com D<sub>M</sub> *(p. 608)*. Quanto mais rápida a fase móvel, menos tempo há para o equilíbrio e a parcela cresce com u.
+
+    **Tamanho da partícula.** Reduzir de 45 para 6 µm baixa H em dez vezes ou mais *(Fig. 28-2, p. 643)*. No líquido o mínimo de H existe, mas em vazão baixa demais para uso prático *(p. 606 e 643)*; gás e líquido diferem também na coluna: capilares de 50 m ou mais no CG, e 25 a 50 cm no CL por causa da queda de pressão *(p. 606)*.
+
+    **Capilares abertos.** Sem recheio, não há caminhos múltiplos e o termo A some; a descrição usa B/u + C<sub>S</sub>u + C<sub>M</sub>u *(Fund8, Eq. 30.27, p. 944–945)*. A equação com A só é apropriada a colunas empacotadas com vazão alta *(p. 945)*.
+
+    **No painel.** λ, ω, C<sub>S</sub> e D<sub>M</sub> são valores ilustrativos nossos; não vêm do livro. Os eixos estão em mm e mm/s só por coerência. O u ótimo de um gás real (He, N₂, H₂) e a partícula de 1,7 µm do rascunho: *[PENDENTE_FONTE]*. O instante da corrida usa σ_x/L = √(f/N) para espalhar as moléculas: dedução nossa da definição H = σ²/L *(Eq. 26-13, p. 604)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="extracao-liquido-liquido-varias-porcoes" titulo="Antes de injetar: cinco porções pequenas extraem mais que uma grande">
+  <ExtracaoLiquidoLiquido
+    client:visible
+    descricao="Painel com dois botões que escolhem a situação (cenário nosso com 100 mL de água e 100 mL de solvente, ou o exemplo do livro com iodo, K igual a 85, 50 mL de água e 50 mL de solvente) e dois passos: a constante K (2, 5, 10 ou 40; fixa em 85 no exemplo do livro) e o número de porções (1, 2, 3, 4, 5, 6, 8 ou 10). O gráfico, em escala logarítmica, mostra a porcentagem de soluto que resta na água depois de 1 a 10 porções com o mesmo volume total de solvente: a curva cai, cada vez mais devagar; uma linha tracejada marca o resultado de uma porção só; um quadrado marca a escolha. Uma faixa embaixo mostra o mesmo volume de solvente cortado em n fatias iguais. Um texto dá as porcentagens que sobram com uma porção e com n porções e quantas vezes menos soluto resta."
+  />
+  <Legenda>
+    Com K = 2 e 100 mL de solvente, uma porção deixa um terço do soluto na água. Cinco porções de 20 mL deixam muito menos. O ganho de dividir cai rápido depois de 5 ou 6 porções (p. 924).
+  </Legenda>
+  <EntendaMelhor titulo="Extração líquido-líquido com várias porções">
+    **A constante.** O soluto A se reparte entre a fase aquosa e a orgânica; a razão das concentrações, K = [A]<sub>org</sub>/[A]<sub>aq</sub>, é a constante de distribuição, quase constante em soluções diluídas *(Fund8, Eq. 30.2, p. 923)*. O livro usa K, não D.
+
+    **A equação.** Depois de i extrações com porções de V<sub>org</sub>, de uma amostra aquosa de volume V<sub>aq</sub>, a concentração que resta é [A]<sub>i</sub> = (V<sub>aq</sub>/(V<sub>org</sub>K + V<sub>aq</sub>))<sup>i</sup> [A]<sub>0</sub> *(Eq. 30.3, p. 923; dedução no Recuadro 30.1, p. 924)*.
+
+    **Exemplo do livro.** Iodo com K = 85, 50,0 mL de I₂ 1,00 × 10⁻³ M e 50,0 mL de solvente no total: uma porção de 50 mL deixa 1,16 × 10⁻⁵ M; duas de 25 mL, 5,28 × 10⁻⁷ M; cinco de 10 mL, 5,29 × 10⁻¹⁰ M *(Ejemplo 30.1, p. 923)*. O OCR da cópia perdeu o expoente do segundo valor e o contrato do módulo trazia 10⁻⁸; a Eq. 30.3 dá 10⁻⁷, que usamos. A regra do livro: use várias porções pequenas, não uma grande *(p. 923)*.
+
+    **Quantas porções.** Com K = 2, 100 mL de água e 100 mL de solvente, a Fig. 30.2 mostra que a melhora decai depressa e que dividir em mais de cinco ou seis porções não compensa *(p. 924)*.
+
+    **Limites da ELL.** O solvente tem de ser imiscível com a água e não formar emulsão; usa volumes grandes e gera resíduo; costuma ser manual, lenta e tediosa *(p. 926–927)*.
+
+    **No painel.** Os cenários com K = 2, 5, 10 e 40 e 100 mL + 100 mL são cálculo nosso com a Eq. 30.3, não dado do livro; só K = 2 com 100 mL é o da Fig. 30.2. Supõe-se que o soluto só muda de fase (sem ionização nem reação), como no modelo simples do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="preparo-limpo-spe-e-spme" titulo="Preparo moderno: o cartucho retém e concentra; a fibra extrai sem solvente">
+  <PreparoEllSpeSpme
+    client:visible
+    descricao="Painel com três botões que escolhem o método de preparo, funil de separação, cartucho de extração em fase sólida ou fibra de microextração, e um passo de etapa, ausente no funil: quatro etapas no cartucho e duas na fibra. O desenho é esquemático. No funil, um funil de separação com duas fases, a orgânica e a aquosa, e a indicação de que pode se formar emulsão na interface. No cartucho, um tubo de seringa com uma camada de fase C18 perto da base: na etapa de condicionamento, gotas de solvente molham a fase; na aplicação, um béquer de 100 mililitros de amostra despeja no cartucho, analitos ficam presos e a água sai sem eles; na lavagem, solvente fraco passa e leva o que estava preso fraco; na eluição, gotas de um pouco de metanol levam os analitos a um frasco pequeno de 1 mililitro, concentrados. Na fibra, um frasco com amostra aquosa e espaço de cabeça e uma agulha com fibra que é exposta, e em seguida o injetor do cromatógrafo a gás, onde o calor tira o analito da fibra. Um cartão dá a etapa e sua fonte, e uma linha compara o uso de solvente orgânico dos três métodos. As etapas de condicionamento e lavagem aparecem marcadas como sem fonte no acervo."
+  />
+  <Legenda>
+    Compare os três. No funil, solvente em grande volume. No <Termo id="extracao-em-fase-solida-spe">cartucho</Termo>, a fase C₁₈ prende o analito e sai concentrado em pouco metanol. Na <Termo id="microextracao-em-fase-solida-spme">fibra</Termo>, coleta e pré-concentração são uma etapa só, sem solvente.
+  </Legenda>
+  <EntendaMelhor titulo="ELL, SPE e SPME: o que o livro diz">
+    **Por que sair da ELL.** O solvente precisa ser imiscível com a água e não formar emulsão; os volumes são grandes, o que dá problema de descarte; e a maior parte das extrações é manual e algumas são lentas e tediosas *(Fund8, p. 926–927)*.
+
+    **Cartucho (SPE).** Usa membranas, pequenas seringas ou cartuchos descartáveis; a fase é um composto orgânico hidrofóbico ligado à sílica em pó, como o octadecil-sílice (C₁₈, ODS). Os grupos ligados atraem os compostos hidrofóbicos por interações de van der Waals e os tiram da solução aquosa. A amostra vai ao cartucho empurrada pela seringa ou por ar ou nitrogênio, ou puxada por vácuo; depois os compostos são deslocados por solvente, como o metanol. Assim se extrai de um grande volume de água e se recolhe em pouco solvente: pré-concentração, necessária na análise de traços *(p. 927, Fig. 30.4)*. Em alguns procedimentos acontece o inverso: as impurezas ficam retidas e o composto de interesse passa. Há também discos e membranas, que reduzem tempo e solvente, e sistemas de fluxo contínuo automatizáveis.
+
+    **Fibra (SPME).** Uma fibra de sílica fundida, recoberta de polímero não volátil, retira os analitos direto da amostra aquosa ou do espaço de cabeça; o analito se reparte entre a fibra e a fase líquida. Depois, o calor do injetor do cromatógrafo a gás o dessorve. A fibra vai num suporte parecido com uma seringa; a técnica junta coleta e pré-concentração numa só etapa *(p. 927)*.
+
+    **O que ficou sem fonte.** O livro não descreve o condicionamento nem a lavagem como etapas da SPE; a divisão em quatro passos do painel é prática comum de bancada: *[PENDENTE_FONTE]*. O revestimento da fibra (PDMS, poliacrilato) e a citação original da SPME (Arthur e Pawliszyn, 1990): *[PENDENTE_FONTE]*, não constam do acervo.
+
+    **No painel.** Os desenhos são esquemáticos e fora de escala. O fator de pré-concentração de 100 vezes (100 mL de amostra para 1 mL de eluato, recuperação de 100 %) é exemplo nosso; o livro só diz que a SPE concentra os analitos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="lendo-o-cromatograma" titulo="Lendo o cromatograma: tempo morto, retenção, seletividade e pratos">
+  <LendoOCromatograma
+    client:visible
+    descricao="Painel com um passo que percorre sete grandezas: tempo morto, tempo de retenção, largura na base, fator de retenção, fator de separação, pratos e altura, e resolução. A figura é o cromatograma do Exemplo 26-1 do livro, com o tempo de 0 a 20 minutos: um pico pequeno e estreito em 1,30 minuto, que é a espécie não retida, e dois picos maiores, A em 16,40 e B em 17,63 minutos, com larguras na base de 1,11 e 1,21 minuto; A tem linha cheia e B, tracejada. Embaixo do eixo aparecem as marcas da grandeza escolhida: uma barra de 0 a 1,30 para o tempo morto; barras até cada tempo de retenção; as tangentes nos pontos de inflexão formando um triângulo e a base W; barras de tM até cada pico para o fator de retenção, cuja razão dá o fator de separação; a mesma largura para os pratos; e a distância entre os picos medida em larguras para a resolução. Um texto dá a conta com os números do exemplo."
+  />
+  <Legenda>
+    No Exemplo 26-1, o pico em 1,30 min é o tempo morto. A e B saem com <Termo id="fator-de-retencao">fator de retenção</Termo> k de 11,6 e 12,6, α = 1,08 e N perto de 3,4 × 10³. Percorra as sete grandezas; a resolução é só 1,06.
+  </Legenda>
+  <EntendaMelhor titulo="tM, tR, k, α, N, H e Rs">
+    **Tempo morto e retenção.** O tempo de retenção tR conta da injeção ao máximo do pico; o tempo morto tM é o da espécie que não fica retida e coincide com o trânsito médio da fase móvel *(Inst5, p. 602, Fig. 26-4)*. A velocidade de migração do soluto é a da fase móvel multiplicada pela fração de tempo que ele passa na fase móvel *(p. 602)*.
+
+    **Fator de retenção.** k = (tR − tM)/tM *(Eq. 26-8, p. 602)*. O livro escreve k'; usamos k, como a IUPAC recomenda desde 1993 *(nota 6, p. 602)*. Se k é muito menor que 1, a eluição é tão rápida que o tempo fica difícil de medir; acima de 20 ou 30, extraordinariamente longa; idealmente, entre 2 e 10 *(p. 602–603)*.
+
+    **Seletividade.** α = K<sub>B</sub>/K<sub>A</sub> = k<sub>B</sub>/k<sub>A</sub> = (tR,B − tM)/(tR,A − tM), com B o soluto mais retido *(Eq. 26-9 a 26-11, p. 602–603)*. Por definição α ≥ 1. A cópia traduzida do livro diz "sempre menor do que um", erro que a definição desmente.
+
+    **Eficiência.** A altura de prato é a variância por comprimento, H = σ²/L; N = L/H *(Eq. 26-12 e 26-13, p. 604)*. Traçando tangentes nos pontos de inflexão, a base W do triângulo vale cerca de 4σ, e N = 16(tR/W)² *(Eq. 26-17, p. 605; Fig. 26-6, p. 604)*. A largura na meia altura serve de alternativa, N = 5,54(tR/W<sub>½</sub>)² *(Eq. 26-18, p. 605)*. Só se comparam N e H de colunas para o mesmo composto *(p. 605)*.
+
+    **Exemplo 26-1.** Coluna de 30,0 cm, tM = 1,30 min, tR = 16,40 e 17,63 min, W = 1,11 e 1,21 min: Rs = 2(17,63 − 16,40)/(1,11 + 1,21) = 1,06; N = 3,44 × 10³ (média de 3,49 × 10³ e 3,40 × 10³); H = 8,7 × 10⁻³ cm *(p. 611–612)*. Para Rs = 1,5, N sobe a 6,9 × 10³, a coluna a 60 cm e tR,B a 35 min: o tempo dobra; ou, no mesmo tempo, H cai para 4,3 × 10⁻³ cm *(p. 612)*.
+
+    **No painel.** A conta de k e α é nossa com as Eq. 26-8 e 26-11; o livro não calcula α neste exemplo. A Eq. 26-21 dá Rs = 1,02 com os mesmos números, não 1,06, porque supõe picos de mesma largura. Os picos do desenho são gaussianas nossas, com a largura do livro, não o cromatograma impresso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="equacao-mestra-da-resolucao" titulo="A equação mestra: eficiência, seletividade e retenção decidem se Rs chega a 1,5">
+  <DecompositorResolucaoMestra
+    client:visible
+    descricao="Painel com a fórmula da resolução, Rs igual à raiz de N sobre 4, vezes alfa menos 1 sobre alfa, vezes k sobre 1 mais k, em que cada fator pode ser tocado para ser realçado, e três passos: número de pratos N (1000, 2000, 4000, 8000 ou 16000), seletividade alfa (de 1,00 a 1,20) e retenção k (0,5, 1, 2, 5, 10 ou 25). A figura mostra dois picos gaussianos, A em linha cheia e B tracejado, com a área somada em tom claro, e abaixo quatro barras horizontais, uma para cada fator da fórmula, cada uma na sua escala, e uma para a resolução Rs, de 0 a 2,5, com marcas em 0,75, 1,0 e 1,5. Um texto dá o produto dos três fatores, a classe da separação, a sobreposição aproximada das áreas e o tempo relativo da eluição."
+  />
+  <Legenda>
+    Dobrar N melhora a <Termo id="resolucao-cromatografica">resolução</Termo> por √2 e dobra o tempo. Acima de k = 10 quase nada se ganha. Com <Termo id="seletividade-cromatografica">seletividade</Termo> α = 1 nenhum N separa. Tente α = 1,05 contra 1,15.
+  </Legenda>
+  <EntendaMelhor titulo="Resolução, tempo e como melhorar a separação">
+    **Definição.** Rs = 2(tR,B − tR,A)/(W<sub>A</sub> + W<sub>B</sub>), a distância entre os picos medida em larguras de base *(Inst5, Eq. 26-20, p. 609)*. Com Rs = 1,5 a separação é essencialmente completa, com cerca de 0,3 % de sobreposição; com Rs = 1,0 a zona A contém cerca de 4 % de B e a B quantidade parecida de A; com 0,75 a separação é insuficiente *(p. 609–610, Fig. 26-11)*. Dois picos gaussianos iguais, separados por Rs, têm área comum 2Φ(−2Rs): 4,6 % em 1,0 e 0,27 % em 1,5, de acordo com o livro (conta nossa).
+
+    **Equação mestra.** Com larguras próximas, Rs = (√N/4)·((α − 1)/α)·(k<sub>B</sub>/(1 + k<sub>B</sub>)) *(Eq. 26-21, p. 610)*. O primeiro fator é cinético (alargamento da banda), o segundo, de seletividade (depende só dos dois solutos), o terceiro, de retenção *(p. 610)*. Rearranjada, dá o N necessário *(Eq. 26-22)*; os três parâmetros α, k e N se ajustam de modo mais ou menos independente *(p. 611)*.
+
+    **Mais pratos.** Dobrar o comprimento dobra N, mas Rs só ganha √2 e o tempo dobra *(Ex. 26-1, p. 611–612)*. Só se ganha sem custo de tempo reduzindo H: partícula menor, menor viscosidade da fase móvel, filme mais fino *(p. 612)*.
+
+    **Retenção.** Valores de k acima de 10 devem ser evitados: ganham pouca resolução e aumentam muito o tempo. O tempo mínimo fica perto de k = 2 e a faixa ótima vai de 1 a 5 *(Fig. 26-12, p. 612)*. Em gás, aumentar a temperatura costuma reduzir k; em líquido, muda-se a composição do solvente *(p. 612)*.
+
+    **Seletividade.** Com α perto de 1, otimizar k e aumentar N não bastam. Opções, da mais usada à menos: mudar a composição da fase móvel (inclusive o pH), a temperatura, a fase estacionária, ou usar efeitos químicos especiais, como prata para olefinas *(p. 612–613)*. Exemplo do livro: anisol e benzeno em 50 % metanol/água têm k = 4,5 e 4,7 (α = 1,04), e em água com 37 % de tetra-hidrofurano, k = 3,9 e 4,7 (α = 1,20), com sobreposição grande no primeiro e desprezível no segundo *(p. 612–613)*.
+
+    **No painel.** Os valores iniciais (N = 4000, α = 1,05, k = 2) são exemplo nosso. O Rs da fórmula supõe larguras iguais; as gaussianas do desenho usam a largura de cada pico, e a diferença é pequena aqui. O tempo relativo supõe H e vazão constantes. Se α = 1,00, qualquer N dá Rs = 0.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="problema-geral-da-eluicao" titulo="Misturas complexas: uma condição fixa só serve a um par; o gradiente muda k durante a corrida">
+  <ProblemaGeralDaEluicao
+    client:visible
+    descricao="Painel com quatro botões: condição a, condição b, condição c e gradiente. A figura é o cromatograma de seis componentes numerados de 1 a 6, em três pares. Na condição a, os pares 1 e 2 estão bem separados e perto do início, mas os outros saem muito tarde e com picos largos e baixos. Na condição b, os seis picos saem cedo, mas os quatro primeiros ficam juntos e se sobrepõem. Na condição c, os componentes 3 e 4 estão bem separados, e os dois pares dos extremos ficam mal resolvidos. No gradiente, dois traços verticais tracejados marcam as trocas de condição, de a para c e de c para b, e todos os seis picos saem separados, em tempo bem menor que o da condição a. Abaixo do eixo há uma barra de tempo total, em relação à condição a, e cinco rótulos, um para cada par de vizinhos, com um sinal de certo para resolução de 1,5 ou mais e um sinal de errado para menos. Um texto resume a condição escolhida."
+  />
+  <Legenda>
+    Compare as três condições fixas: cada uma resolve um par e estraga os outros. Mudar a força do eluente durante a corrida (gradiente em CL, rampa de temperatura em CG) resolve os três, em tempo bem menor que a condição a.
+  </Legenda>
+  <EntendaMelhor titulo="O problema geral da eluição">
+    **O problema.** Numa mistura com constantes de distribuição muito diferentes, os fatores de retenção também são. Ajustadas as condições para que dois componentes caiam na faixa ótima de k (2 a 5), os outros ficam longe dela: os mais retidos saem muito tarde, em picos tão largos que podem ser difíceis de identificar; trocando a condição para eles, os primeiros se agrupam sem resolução *(Inst5, p. 614, Fig. 26-14)*. Cada condição fixa serve a um par.
+
+    **A solução.** Mudar, continuamente ou em degraus, as condições que fixam k durante a separação. Para a mistura da figura, começar nas condições do cromatograma (a), passar às do (c) depois que 1 e 2 eluíram e terminar com as do (b) *(p. 614)*. Em CL, a variação vem da composição da fase móvel (gradiente de eluição ou programação de solvente); em CG, do aumento de temperatura (programação de temperatura) *(p. 614)*.
+
+    **Por que o gradiente estreita os picos tardios.** O livro dá só a ideia. O desenho usa uma conta nossa: em cada instante o soluto avança na coluna uma fração 1/(1 + k) por tM; muda k, muda a taxa. A largura de cada pico usa o k do momento em que ele sai (aproximação nossa, que ignora a compressão de banda).
+
+    **No painel.** Os fatores de retenção dos seis componentes, o quanto cada condição os reduz, os tempos de troca (5,5 e 9 tM) e N = 1600 são exemplo nosso. O livro mostra um cromatograma hipotético, sem números; só a ideia de três pares, três condições e gradiente vem dele. Na prática, a condição inicial e o programa são otimizados por experimentos *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Instrumental:** os módulos seguintes (cromatografia gasosa e líquida) reutilizam k, α, N, H e Rs desta cena; o módulo de emissão atômica trata da digestão da amostra, outro tipo de preparo.
+- **Ponte com a Analítica:** a extração líquido-líquido usa a constante de distribuição K, um equilíbrio; a pré-concentração e a curva de calibração (módulo de calibração) fecham o ciclo de uma análise de traços.
+- **Ponte com a Físico-química:** a difusão (D<sub>M</sub>) e a ideia de equilíbrio local de cada prato.
+- **Ponte com a Orgânica:** a polaridade da fase ligada (C₁₈) e a solubilidade explicam quem fica retido e quem sai.
+- **Equipamento:** o cartucho de SPE, o funil e o injetor do cromatógrafo ainda não têm desenho 3D na seção de Equipamentos.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="preparo-e-teoria-cromatografica-01" numero={1} />
+<Questao id="preparo-e-teoria-cromatografica-02" numero={2} />
+<Questao id="preparo-e-teoria-cromatografica-03" numero={3} />
+<Questao id="preparo-e-teoria-cromatografica-04" numero={4} />
+<Questao id="preparo-e-teoria-cromatografica-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 26 (p. 598–619) e Cap. 28 (Fig. 28-2, p. 643).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 30 (p. 917–958).

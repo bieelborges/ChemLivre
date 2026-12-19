@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Dois picos coeluem com α = 1,00. Qual mudança é a única que pode separá-los?",
+  "alternativas": [
+    {
+      "texto": "Mudar a química do sistema (fase estacionária, composição da fase móvel, pH ou temperatura) para obter α maior que 1.",
+      "correta": true,
+      "porque": "Na equação mestra o fator (α − 1)/α é zero quando α = 1, e nada mais o compensa (Inst5, Eq. 26-21, p. 610; opções para α, p. 612–613)."
+    },
+    {
+      "texto": "Alongar a coluna até N tender ao infinito.",
+      "correta": false,
+      "porque": "Com α = 1, Rs = (√N/4)·0·(k/(1+k)) = 0 qualquer que seja N."
+    },
+    {
+      "texto": "Aumentar k até 25 para os dois picos ficarem muito retidos.",
+      "correta": false,
+      "porque": "O fator k/(1+k) satura perto de 1; com (α − 1)/α = 0 o produto continua zero, e o tempo de eluição só aumenta."
+    },
+    {
+      "texto": "Reduzir H com partículas menores.",
+      "correta": false,
+      "porque": "Reduzir H aumenta N e deixa os picos mais estreitos, mas a distância entre eles continua nula."
+    }
+  ],
+  "dicas": [
+    "Escreva a equação mestra e substitua α = 1.",
+    "Quais fatores dependem das propriedades dos dois solutos?",
+    "Veja a cena 5 e leve α a 1,00."
+  ],
+  "resolucao": "Com α = 1, (α − 1)/α = 0 e Rs = 0 para qualquer N e k. Só se muda α alterando a composição da fase móvel (inclusive o pH), a temperatura, a fase estacionária ou usando efeitos químicos especiais (Inst5, p. 612–613). Os picos ficam mais estreitos com N maior, mas não se afastam.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, Seção 26D-2 e 26D-4, Eq. 26-21, p. 610, e p. 612–613",
+    "dados": "as alternativas erradas são nossas."
+  },
+  "modulo": "preparo-e-teoria-cromatografica",
+  "revisao": "ia"
+}

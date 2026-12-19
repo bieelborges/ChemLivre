@@ -1,0 +1,68 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada valor ao diagnóstico prático do cromatograma, segundo o livro.",
+  "itens": [
+    {
+      "id": "k-baixo",
+      "texto": "k menor que 0,5"
+    },
+    {
+      "id": "k-bom",
+      "texto": "k entre 2 e 5"
+    },
+    {
+      "id": "k-alto",
+      "texto": "k = 25"
+    },
+    {
+      "id": "rs-08",
+      "texto": "Rs = 0,8"
+    },
+    {
+      "id": "rs-15",
+      "texto": "Rs = 1,5"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a",
+      "texto": "O soluto sai quase junto com o não retido: o tempo de retenção fica difícil de medir"
+    },
+    {
+      "id": "b",
+      "texto": "Retenção na faixa ideal: boa resolução em tempo razoável"
+    },
+    {
+      "id": "c",
+      "texto": "Eluição extraordinariamente longa, quase sem ganho de resolução"
+    },
+    {
+      "id": "d",
+      "texto": "Os picos ainda se sobrepõem de forma importante: separação insuficiente"
+    },
+    {
+      "id": "e",
+      "texto": "Separação essencialmente completa, com cerca de 0,3 % de sobreposição"
+    }
+  ],
+  "resposta": {
+    "k-baixo": "a",
+    "k-bom": "b",
+    "k-alto": "c",
+    "rs-08": "d",
+    "rs-15": "e"
+  },
+  "dicas": [
+    "Pense no pico do tempo morto: quem sai logo depois dele?",
+    "A janela ótima de k vai de 1 a 5 (ideal de 2 a 10).",
+    "Rs de 1,5 é a meta de separação completa."
+  ],
+  "resolucao": "Se k é muito menor que 1, a eluição é tão rápida que o tempo fica difícil de medir; acima de 20 ou 30, o tempo é extraordinariamente longo; a faixa ideal é de 2 a 10 e a ótima, de 1 a 5 (Inst5, p. 602–603 e 612, Fig. 26-12). Rs = 0,75 não separa, 1,0 deixa cerca de 4 % de sobreposição e 1,5, cerca de 0,3 % (p. 609–610, Fig. 26-11).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 26, Seção 26B-4, p. 602–603; Seção 26D, p. 609–610 e 612 (Fig. 26-11 e 26-12)",
+    "dados": "o pareamento em cinco pares é nosso; Rs = 0,8 entra entre os valores 0,75 e 1,0 do livro."
+  },
+  "modulo": "preparo-e-teoria-cromatografica",
+  "revisao": "ia"
+}
