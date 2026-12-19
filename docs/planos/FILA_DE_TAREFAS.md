@@ -51,7 +51,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 
 ## A. Encurtar briefings (formato da A-2: decisões, dados com fonte, passos e critério de pronto; ≤ 60 linhas; questões em `docs/briefings/questoes/<slug>.json`)
 - [x] A1 `bancada-organica-extracao-acido-base.md` — commit `cbd4189` (54 linhas; questões em `questoes/organica-extracao-acido-base.json`)
-- [ ] A2 `bancada-organica-sintese-aas.md`
+- [x] A2 `bancada-organica-sintese-aas.md` — (53 linhas; questões em `questoes/organica-sintese-aas.json`)
 - [ ] A3 `bancada-organica-aldolica-cruzada.md`
 - [ ] A4 `bancada-fq-cinetica-arrhenius.md`
 - [ ] A5 `bancada-fq-diagrama-ternario.md`

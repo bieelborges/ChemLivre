@@ -1,0 +1,37 @@
+[
+  {
+    "id": "bancada-o2-q01",
+    "tipo": "multipla",
+    "modulo": "acidos-carboxilicos-e-derivados-acilicos",
+    "enunciado": "Na síntese do ácido acetilsalicílico (M = 180,16 g mol⁻¹), um estudante reagiu 2,76 g de ácido salicílico (M = 138,12 g mol⁻¹) com 5,0 mL de anidrido acético (d = 1,082 g cm⁻³; M = 102,09 g mol⁻¹) na presença de gotas de H₃PO₄. Após recristalização, obteve 2,52 g de produto seco cujo teste com FeCl₃ deu coloração amarelo-pálida. Qual é o reagente limitante e o rendimento percentual aproximado obtido?",
+    "alternativas": [
+      {
+        "texto": "O ácido salicílico (0,0200 mol) é o reagente limitante; o rendimento percentual de AAS puro é de aproximadamente 70%.",
+        "correta": true,
+        "porque": "Correta: n(ácido salicílico) = 2,76 / 138,12 ≈ 0,0200 mol; n(anidrido acético) = (5,0 × 1,082) / 102,09 ≈ 0,0530 mol (em excesso de ~2,65×). A massa teórica de AAS é 0,0200 × 180,16 ≈ 3,60 g, e o rendimento é (2,52 / 3,60) × 100% = 70,0%."
+      },
+      {
+        "texto": "O anidrido acético é o reagente limitante; o rendimento percentual é de aproximadamente 26%.",
+        "correta": false,
+        "porque": "Incorreta: 5,0 mL de anidrido acético correspondem a 5,41 g (0,0530 mol), mais que o dobro da quantidade estequiométrica necessária (0,0200 mol) na razão 1:1."
+      },
+      {
+        "texto": "O ácido salicílico é o reagente limitante, porém o rendimento real é 91%, calculado diretamente pela razão de massas 2,52 / 2,76.",
+        "correta": false,
+        "porque": "Incorreta: rendimentos químicos devem ser calculados em base molar (ou comparando a massa obtida à massa teórica do produto AAS, 3,60 g), nunca dividindo a massa do produto pela massa do reagente de partida."
+      },
+      {
+        "texto": "O rendimento não pode ser superior a 50% porque metade do ácido salicílico se converte em ácido acético como subproduto.",
+        "correta": false,
+        "porque": "Incorreta: quem perde metade de sua estrutura como ácido acético (grupo abandonador) é o anidrido acético em excesso, e não o ácido salicílico, que é integralmente incorporado à molécula do AAS."
+      }
+    ],
+    "dicas": [
+      "Converta 2,76 g de ácido salicílico em mols dividindo por 138,12 g mol⁻¹.",
+      "Calcule a massa de anidrido acético usando m = d × V e depois divida por 102,09 g mol⁻¹."
+    ],
+    "resolucao": "n(ác. salicílico) = 2,76 / 138,12 = 0,0200 mol; n(anidrido) = (5,0 × 1,082) / 102,09 = 0,0530 mol. Logo o ácido salicílico é o limitante. m_teórica(AAS) = 0,0200 × 180,16 = 3,603 g; rendimento = (2,52 / 3,603) × 100% ≈ 70,0% (CRC-Org #23, #86, #5990; McMurry-7 p. 807).",
+    "fonte": {"tipo": "autoral", "referencia": "McMurry-7, p. 807; CRC-Org #23, #86, #5990"},
+    "revisao": "ia"
+  }
+]
