@@ -55,7 +55,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 - [x] A3 `bancada-organica-aldolica-cruzada.md` — commit `24d58ad` (55 linhas; questões em `questoes/organica-aldolica-cruzada.json`)
 - [x] A4 `bancada-fq-cinetica-arrhenius.md` — commit `96ee489` (52 linhas; questões em `questoes/fq-cinetica-arrhenius.json`)
 - [x] A5 `bancada-fq-diagrama-ternario.md` — commit `5c60b5f` (50 linhas; questões em `questoes/fq-diagrama-ternario.json`)
-- [x] A6 `bancada-fq-corrosao-galvanica.md` — commit `HASH` (51 linhas; questões em `questoes/fq-corrosao-galvanica.json`)
+- [x] A6 `bancada-fq-corrosao-galvanica.md` — commit `f85e7c8` (51 linhas; questões em `questoes/fq-corrosao-galvanica.json`)
 - [ ] A7 `bancada-bioquimica-cinetica-enzimatica.md`
 
 ## B. Trilhas 4–7: um módulo por rodada (`em-breve`), a partir de `docs/contratos/<slug>.md`, `docs/fontes/trilha-*-mapa-mestre.md` e `docs/planos/PLANO_*.md`
