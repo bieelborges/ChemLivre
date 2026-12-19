@@ -118,7 +118,7 @@
   };
 
   // ---------- GOL desenhado (um membro de cada conjunto), sinais dos lobos que casam com o orbital do metal ----------
-  // posições: z na vertical, x na horizontal, y em perspectiva (docs/UX_VISUAL.md, regra 8)
+  // posições: z na vertical, x na horizontal, y em perspectiva (docs/regras/UX_VISUAL.md, regra 8)
   const P = { '+z': [60, 14], '-z': [60, 106], '+x': [106, 60], '-x': [14, 60], '+y': [84, 42], '-y': [36, 78] } as const;
   type Pos = keyof typeof P;
   const GOL: Record<Sim, { sinais: Partial<Record<Pos, 1 | -1>>; parceiro: string } | null> = {

@@ -3,7 +3,7 @@
   // OrbitaisF.svelte — cena "orbital f": os sete orbitais f (ℓ = 3), um de cada vez.
   //
   // Versão leve (sempre): o CONTORNO do orbital num plano escolhido para mostrar os lóbulos, em SVG.
-  //   · z na vertical e x na horizontal sempre que o plano contém z (regra 8 de docs/UX_VISUAL.md);
+  //   · z na vertical e x na horizontal sempre que o plano contém z (regra 8 de docs/regras/UX_VISUAL.md);
   //   · os dois orbitais m = ±3 não têm lóbulos fora do plano xy: aí a figura é "vista de cima"
   //     (z sai da tela) e diz isso;
   //   · fase + com contorno contínuo e fase − tracejada, além dos sinais escritos (a cor não é a única pista).

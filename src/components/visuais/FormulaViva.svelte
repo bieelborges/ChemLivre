@@ -1,7 +1,7 @@
 <script module lang="ts">
   // ============================================================
   // FormulaViva.svelte — uma fórmula com NOME em que cada símbolo é um objeto tocável, ligado a uma figura
-  // (docs/PLANO_VISUAL.md, seção 2, regra 5). Biblioteca GENÉRICA: serve a todos os módulos (Z_ef = Z − σ,
+  // (docs/arquivo/PLANO_VISUAL.md, seção 2, regra 5). Biblioteca GENÉRICA: serve a todos os módulos (Z_ef = Z − σ,
   // ordem de ligação, K, ΔG = −nFE°...).
   //
   // ---------- PROPS ----------

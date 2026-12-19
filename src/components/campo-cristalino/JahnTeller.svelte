@@ -6,7 +6,7 @@
   // Ao alongar: dz² desce ½δ₁ e dx²−y² sobe ½δ₁ (eg); dxz e dyz descem ⅓δ₂ e dxy sobe ⅔δ₂ (t2g).
   // O saldo de energia dos elétrons diz se a distorção compensa. δ₁ e δ₂ estão EXAGERADOS no desenho, como o
   // próprio livro avisa; a escala não é a de Δo.
-  // z na VERTICAL e x na horizontal (docs/UX_VISUAL.md, regra 8); y em perspectiva.
+  // z na VERTICAL e x na horizontal (docs/regras/UX_VISUAL.md, regra 8); y em perspectiva.
   // Toda a química (ocupação, saldo, intensidade) vem de src/lib/campo-cristalino.ts.
   //
   // Props:

@@ -1,7 +1,7 @@
 // ============================================================
 // espectrofotometro.ts — espectrofotômetro didático de FEIXE ÚNICO em 3D.
 //
-// De onde vem cada coisa (docs/ESPECIFICACOES.md):
+// De onde vem cada coisa (docs/moldes/ESPECIFICACOES.md):
 //  • carcaça 41,3 × 21,6 × 34,3 cm: manual da linha Spectronic 20, Tab. 1-1
 //    (o modelo do site é genérico, sem marca);
 //  • controles e posições: compartimento com tampa no tampo, λ com janela de

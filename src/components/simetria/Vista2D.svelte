@@ -5,7 +5,7 @@
   // É a "versão leve" das Operações de simetria e a figura do fluxograma.
   // Não sabe nada de simetria: recebe posições prontas do modelo
   // (src/lib/simetria.ts) e só desenha. Estilo do registro C
-  // (docs/ESTILO_ILUSTRACAO.md): cores dos tokens, contorno fino.
+  // (docs/regras/ESTILO_ILUSTRACAO.md): cores dos tokens, contorno fino.
   // ============================================================
   import desenho from '../../data/elementos-desenho.json';
   import type { Vec } from '../../lib/simetria';

@@ -71,7 +71,7 @@
     <li><strong>2. Separar o Cr(VI).</strong> O resíduo do Mohr tem destinação própria: o Cr(VI) é cancerígeno (Skoog, p. 363).</li>
     <li><strong>3. Recuperar.</strong> A prata segue para recuperação química; o protocolo é [PENDENTE_FONTE] (nenhum texto local o descreve).</li>
   </ol>
-  <p class="rodape">Regra transversal do projeto (docs/PLANO_ANALITICA.md): toda prática termina na segregação e no tratamento do resíduo.</p>
+  <p class="rodape">Regra transversal do projeto (docs/planos/PLANO_ANALITICA.md): toda prática termina na segregação e no tratamento do resíduo.</p>
 </section>
 
 <style>

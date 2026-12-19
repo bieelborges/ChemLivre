@@ -2,7 +2,7 @@
 // vista3d.ts — a "câmera" das figuras do módulo 9: gira pontos 3D e os projeta num SVG.
 // Só geometria de desenho (nenhuma química): a química dos isômeros mora em src/lib/isomeria.ts.
 //
-// Convenção de tela (docs/UX_VISUAL.md, regra 8): z na VERTICAL (para cima) e x na HORIZONTAL (para a direita);
+// Convenção de tela (docs/regras/UX_VISUAL.md, regra 8): z na VERTICAL (para cima) e x na HORIZONTAL (para a direita);
 // y aponta para DENTRO da tela. Uma câmera fixa olha um pouco de lado e de cima (sem isso, +y e −y cairiam em cima
 // do metal e o octaedro pareceria um losango plano: erro de conceito induzido pelo desenho).
 // O giro do aluno (botões ‹ › ˄ ˅) é aplicado ANTES da câmera, em degraus de 30° em torno de z e de x do próprio

@@ -116,7 +116,7 @@ export class Bancada {
     this.ajudas++;
     this.ajudaVisivel = true;
   }
-  /** ★★★ sem ajuda, ★★ com até 2 ajudas, ★ com mais (docs/LABORATORIO.md, seção 9). */
+  /** ★★★ sem ajuda, ★★ com até 2 ajudas, ★ com mais (docs/arquivo/LABORATORIO.md, seção 9). */
   get estrelas() {
     return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1;
   }

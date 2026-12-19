@@ -1,6 +1,6 @@
 // ============================================================
 // vidraria.ts — vidraria 3D EM ESCALA, com medidas de normas e catálogos
-// (src/data/lab/co-acac3-bancada.json e docs/ESPECIFICACOES.md):
+// (src/data/lab/co-acac3-bancada.json e docs/moldes/ESPECIFICACOES.md):
 //  • béquer de 50 mL forma baixa: Ø 42 × 62 mm, parede 0,8 mm (ISO 3819)
 //  • balão volumétrico de 25 mL: Ø 40 × 110 mm, gargalo interno 9 mm (DWK)
 //  • cubeta de 10 mm: 12,5 × 12,5 × 45 mm, caminho 10 mm (Mettler-Toledo)

@@ -1,6 +1,6 @@
 <script module lang="ts">
   // ============================================================
-  // GraficoSVG.svelte — gráfico de linhas e pontos GENÉRICO, dirigido por dados (docs/PLANO_VISUAL.md, seção 4).
+  // GraficoSVG.svelte — gráfico de linhas e pontos GENÉRICO, dirigido por dados (docs/arquivo/PLANO_VISUAL.md, seção 4).
   // Serve a: tendências periódicas e EI (módulo 1), diagrama de Frost (7), curvas de espectro (11), distribuição de
   // espécies (12), saturação (16)... Nenhuma química aqui: o componente só desenha o que recebe.
   //
