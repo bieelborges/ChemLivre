@@ -1,0 +1,40 @@
+[
+  {
+    "id": "bancada-o1-q01",
+    "tipo": "multipla",
+    "modulo": "organica-01-estrutura-e-ressonancia",
+    "enunciado": "Uma mistura sólida contendo ácido benzoico (pKa = 4,20), 4-clorofenol (pKa = 9,41, CRC-84) e bifenila (neutro) foi dissolvida em acetato de etila (d = 0,902 g cm⁻³). Para isolar seletivamente apenas o ácido benzoico na primeira extração aquosa, mantendo o 4-clorofenol e a bifenila na fase orgânica, qual solução extratora deve ser empregada e em qual camada do funil estará o benzoato?",
+    "alternativas": [
+      {
+        "texto": "Solução aquosa de NaHCO₃; o benzoato de sódio permanecerá na camada inferior do funil.",
+        "correta": true,
+        "porque": "Correta: o ácido conjugado de HCO₃⁻ é H₂CO₃ (pKa ≈ 6,3), que é mais fraco que o ácido benzoico (pKa = 4,20, ΔpKa > +2), garantindo desprotonação seletiva do ácido carboxílico sem converter significativamente o 4-clorofenol (pKa = 9,41). Como o acetato de etila (d < 1) é menos denso que a água, a fase aquosa contendo o benzoato fica na camada inferior."
+      },
+      {
+        "texto": "Solução aquosa de NaOH 2 mol L⁻¹; o benzoato permanecerá na camada superior do funil.",
+        "correta": false,
+        "porque": "Incorreta: NaOH (pKa da água = 15,74) é forte o bastante para desprotonar simultaneamente o ácido benzoico e o 4-clorofenol, frustrando a separação seletiva; além disso, a solução aquosa tem densidade maior que o acetato de etila e ocupa a camada inferior."
+      },
+      {
+        "texto": "Solução aquosa de HCl 3 mol L⁻¹; o ácido benzoico será protonado e migrará para a camada inferior.",
+        "correta": false,
+        "porque": "Incorreta: ácido benzoico neutro não possui caráter básico suficiente para formar espécie catiônica estável em HCl aquoso e permanece neutro na fase orgânica (camada superior)."
+      },
+      {
+        "texto": "Solução aquosa de NaHCO₃; o benzoato de sódio permanecerá na camada superior porque sais orgânicos são menos densos que ésteres.",
+        "correta": false,
+        "porque": "Incorreta: o benzoato de sódio dissolve-se na fase aquosa, cuja densidade (> 1,0 g cm⁻³) é maior que a do acetato de etila (~0,90 g cm⁻³), posicionando a fase aquosa embaixo."
+      }
+    ],
+    "dicas": [
+      "Compare o pKa do H₂CO₃ (~6,3) com os valores de pKa do ácido benzoico (4,20) e do 4-clorofenol (9,41).",
+      "Compare a densidade do acetato de etila (~0,90 g cm⁻³) com a da água (~1,0 g cm⁻³)."
+    ],
+    "resolucao": "NaHCO₃(aq) desprotona seletivamente o ácido benzoico (pKa = 4,20) sem extrair o 4-clorofenol (pKa = 9,41). Como o acetato de etila é menos denso que a água, a fase aquosa básica com o benzoato de sódio situa-se na camada inferior do funil (McMurry-7, p. 605; CRC-84, PDF p. 1245, 1247).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "McMurry-7, p. 605; CRC-84, PDF p. 1245, 1247"
+    },
+    "revisao": "ia"
+  }
+]

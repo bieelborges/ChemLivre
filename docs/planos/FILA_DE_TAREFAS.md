@@ -50,7 +50,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 6. Uma tarefa por rodada. **Nunca:** push, apagar arquivos do Gabriel, mexer em `/sobre`, publicar como `disponivel`, baixar arquivos ou usar formulário.
 
 ## A. Encurtar briefings (formato da A-2: decisões, dados com fonte, passos e critério de pronto; ≤ 60 linhas; questões em `docs/briefings/questoes/<slug>.json`)
-- [ ] A1 `bancada-organica-extracao-acido-base.md`
+- [~] A1 `bancada-organica-extracao-acido-base.md` — iniciado 19/12: extrair questões para questoes/ e reescrever o briefing em ≤ 60 linhas
 - [ ] A2 `bancada-organica-sintese-aas.md`
 - [ ] A3 `bancada-organica-aldolica-cruzada.md`
 - [ ] A4 `bancada-fq-cinetica-arrhenius.md`
