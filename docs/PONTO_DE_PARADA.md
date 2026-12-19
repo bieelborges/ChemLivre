@@ -9,6 +9,9 @@
 - **Equipamentos (8):** espectrofotômetro (molde, skill anatomy), pHmetro, AA, FTIR, CLAE, CG, EM, RMN — commitados, `em-breve`.
 - **Docs reorganizados em 19/12/2026** (`regras/`, `moldes/`, `planos/`, `arquivo/`); sem commit.
 
+## Fila autônoma
+- A1 feita (`cbd4189`). Próxima: A2 em `docs/planos/FILA_DE_TAREFAS.md`.
+
 ## Próxima tarefa
 - **Fila completa e pedidos prontos: `docs/planos/FILA_DE_TAREFAS.md`.** Começar pelo bloco 0 (commit dos docs, ficha de referência por equipamento) e depois 1.1 CG.
 
