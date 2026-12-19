@@ -1,0 +1,78 @@
+[
+  {
+    "id": "bancada-fq2-q01",
+    "tipo": "multipla",
+    "modulo": "diagramas-de-fases-binarios-e-ternarios",
+    "enunciado": "Num diagrama ternário isotérmico a 25 °C e 1 atm para o sistema água (A) / acetato de etila (B) / ácido acético (C), prepara-se uma mistura global com frações mássicas w_A = 0,45, w_B = 0,40 e w_C = 0,15, localizada dentro da região bifásica. Após separação no funil de decantação, a linha de amarração que passa por esse ponto liga a fase aquosa α (w_A = 0,80; w_B = 0,04; w_C = 0,16) à fase orgânica β (w_A = 0,10; w_B = 0,76; w_C = 0,14). Se a massa total da mistura for 100,0 g, qual afirmação descreve corretamente as massas e composições obtidas?",
+    "alternativas": [
+      {
+        "texto": "Obtêm-se 50,0 g da fase aquosa α e 50,0 g da fase orgânica β, pois o ponto global situa-se exatamente no ponto médio da linha de amarração.",
+        "correta": true,
+        "porque": "Correta: verificando pelo componente A, w_A,global = 0,45 é exatamente a média entre 0,80 e 0,10 (0,80 − 0,45 = 0,35 e 0,45 − 0,10 = 0,35), e igualmente para B (0,40 é o ponto médio entre 0,04 e 0,76) e C (0,15 entre 0,16 e 0,14); pela regra da alavanca m_α / m_β = l_β / l_α = 0,35 / 0,35 = 1, resultando em 50,0 g de cada fase."
+      },
+      {
+        "texto": "A fase aquosa terá massa igual a 45,0 g e a orgânica 40,0 g, correspondendo às frações globais de água e acetato de etila.",
+        "correta": false,
+        "porque": "Incorreta: nenhuma das duas fases é constituída por componente puro; cada fase contém os três componentes em equilíbrio, e os 15,0 g de ácido acético repartem-se entre α e β."
+      },
+      {
+        "texto": "Caso se adicionem mais 10 g de água mantendo o sistema na mesma linha de amarração, a fração de água na fase α subirá para 0,90.",
+        "correta": false,
+        "porque": "Incorreta: por definição da regra das fases a T e p fixos (F' = 1), qualquer composição global sobre a mesma linha de amarração produz exatamente as mesmas composições intensivas nas duas fases terminais α e β, mudando apenas a razão de massas m_α/m_β."
+      },
+      {
+        "texto": "Como a linha de amarração é inclinada (w_C,α ≠ w_C,β), a regra da alavanca deixa de valer para esse sistema.",
+        "correta": false,
+        "porque": "Incorreta: a regra da alavanca decorre diretamente do balanço de massa linear entre dois pontos extremos do segmento retilíneo da linha de amarração, sendo válida independentemente de sua inclinação."
+      }
+    ],
+    "dicas": [
+      "Verifique a conservação de massa por componente: m_α·w_A,α + m_β·w_A,β = m_total·w_A,global.",
+      "Compare as distâncias |w_A,global − w_A,α| e |w_A,β − w_A,global|."
+    ],
+    "resolucao": "Pelo balanço de massa do componente A (equivalente à regra da alavanca sobre o segmento da linha de amarração), m_α/m_total = (w_A,global − w_A,β)/(w_A,α − w_A,β) = (0,45 − 0,10)/(0,80 − 0,10) = 0,35/0,70 = 0,50, dando 50,0 g para α e 50,0 g para β (Atkins-FQ8 Cap. 6, p. 182).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 6, Seções 6.2 e 6.4, Eq. 6.7, p. 175–182"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq2-q02",
+    "tipo": "multipla",
+    "modulo": "diagramas-de-fases-binarios-e-ternarios",
+    "enunciado": "Durante a construção da curva binodal a temperatura e pressão constantes num diagrama ternário líquido–líquido, um estudante titula uma mistura homogênea de composição conhecida dentro do campo de 1 fase até detectar a primeira turvação persistente. À luz da Regra das Fases de Gibbs reduzida (F' = C − P), o que muda nos graus de liberdade ao cruzar a curva binodal?",
+    "alternativas": [
+      {
+        "texto": "Cai de F' = 2 graus de liberdade (duas frações independentes dentro da região homogênea) para F' = 1 ao entrar na região bifásica, onde a composição de equilíbrio de uma fase fixa automaticamente a da outra.",
+        "correta": true,
+        "porque": "Correta: em um sistema de C = 3 componentes a T e p fixos, F' = 3 − P; logo com P = 1 tem-se F' = 2 (plano composicional livre no triângulo) e com P = 2 tem-se F' = 1 (apenas uma variável intensiva independente ao longo da binodal)."
+      },
+      {
+        "texto": "Sobe de F' = 1 para F' = 2 porque surgem duas fases distintas para o experimentador escolher.",
+        "correta": false,
+        "porque": "Incorreta: o aumento no número de fases P impõe igualdade adicional de potenciais químicos (μ_i^α = μ_i^β para cada componente i), restringindo os graus de liberdade em vez de aumentá-los."
+      },
+      {
+        "texto": "Torna-se F' = 0 em toda a região bifásica, impedindo qualquer variação de composição das fases.",
+        "correta": false,
+        "porque": "Incorreta: F' = 0 a T e p fixos só ocorreria em P = 3 fases líquidas coexistentes (triângulo trifásico invariante a T, p fixos), não para P = 2."
+      },
+      {
+        "texto": "A regra das fases de Gibbs não se aplica a líquidos porque não há fase vapor visível no erlenmeyer.",
+        "correta": false,
+        "porque": "Incorreta: a regra das fases é universal para qualquer equilíbrio heterogêneo sob controle de T e p, aplicando-se plenamente a equilíbrios líquido–líquido condensados."
+      }
+    ],
+    "dicas": [
+      "Aplique F = C − P + 2 descontando as 2 variáveis já fixadas (T e p).",
+      "Conte quantas fases P existem antes e depois do ponto de turvação."
+    ],
+    "resolucao": "Fixados T e p, F' = C − P = 3 − P. Na zona límpida (P = 1), F' = 2; após cruzar a curva binodal (P = 2), F' = 1, razão pela qual fixar o teor de um componente em uma das camadas determina o ponto conjugado na outra extremidade da linha de amarração (Atkins-FQ8 Cap. 6.2, p. 175–176).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 6, Seção 6.2, p. 175–176"
+    },
+    "revisao": "ia"
+  }
+]
