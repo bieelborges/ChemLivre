@@ -1,0 +1,153 @@
+---
+numero: 2
+titulo: "Mol, fórmulas e reagente limitante"
+area: acidos
+resumo: "Do átomo à balança: conservação das massas, massa atômica e mol, fórmula empírica e molecular, cálculos estequiométricos, reagente limitante e rendimento."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 2 da trilha Química Geral, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>. Palavras próprias; nada copiado.
+  Fontes: [Rus1] Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 2: Seção 2.3 p. 73–76 (massas atômica, molecular e de fórmula), Seção 2.4 p. 76–81 (mol e N_A),
+  Seção 2.5 p. 81–88 (composição percentual, fórmulas empírica e molecular; Ex. 2.12 p. 83), Seção 2.6 p. 88–90 (equações e balanceamento), Seção 2.7 p. 91–101 (estequiometria, limitante; exemplo de H₂ e O₂ p. 100);
+  [Bra1] Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC), Cap. 2, p. 35–55 (Ex. 2.10, CHCl₃, p. 44).
+  Massas atômicas: CRC Handbook, 84ª ed., p. 1-12 a 1-14 (via src/data/estrutura-atomica.json). N_A = 6,02214076 × 10²³ mol⁻¹, definição exata do SI (BIPM).
+  Densidades de Fe, H₂O, NaCl e sacarose na cena 3: [PENDENTE_FONTE] (CRC); cobre: Bra1 p. 16.
+  Números: src/data/quimica-geral-02-mol-e-estequiometria.json. Modelo: src/lib/quimica-geral-02-mol-e-estequiometria.ts.
+  DECISÕES: (1) cor de área (acidos) emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
+  (3) Na âncora, cada partícula vale 0,1 mol (escala didática); o desenho não está em proporção real. (4) Nomenclatura fica para a trilha Inorgânica.
+  (5) Exemplos numéricos (massas, rendimentos, pureza) são nossos.
+*/}
+
+import BancadaLimitanteParticulas from '../../components/quimica-geral-02-mol-e-estequiometria/BancadaLimitanteParticulas.svelte';
+import BalanceamentoAtomos from '../../components/quimica-geral-02-mol-e-estequiometria/BalanceamentoAtomos.svelte';
+import ComparadorUmMol from '../../components/quimica-geral-02-mol-e-estequiometria/ComparadorUmMol.svelte';
+import DecodificadorFormulaEmpirica from '../../components/quimica-geral-02-mol-e-estequiometria/DecodificadorFormulaEmpirica.svelte';
+import CadeiaDeConversao from '../../components/quimica-geral-02-mol-e-estequiometria/CadeiaDeConversao.svelte';
+import RendimentoReal from '../../components/quimica-geral-02-mol-e-estequiometria/RendimentoReal.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="limitante" titulo="Quem acaba primeiro decide quanto se forma" ancora>
+  <BancadaLimitanteParticulas
+    client:visible
+    descricao="Cinco botões escolhem a reação. Dois pares de botões, mais e menos, mudam o número de partículas dos dois reagentes; cada partícula vale 0,1 mol e a massa em gramas aparece ao lado. Dois painéis mostram as partículas antes e depois da reação: círculo cheio e círculo vazio são os reagentes, quadrado e losango os produtos. Um quadro diz qual reagente limita e o que sobra. Quatro botões de rendimento real comparam as barras de produto teórico e obtido."
+  />
+  <Legenda>
+    O <Termo id="reagente-limitante">reagente limitante</Termo> se esgota primeiro e fixa o produto possível. O que sobra do outro é excesso. Mude as quantidades e veja o painel "depois".
+  </Legenda>
+  <EntendaMelhor titulo="Como achar o limitante e o excesso">
+    **Regra.** Divida a quantidade em mols de cada reagente pelo seu coeficiente; o menor quociente indica o limitante *(Rus1, Seção 2.7, p. 91–101)*. No exemplo de 3,65 g de H₂ com 26,7 g de O₂, o O₂ limita *(p. 100)*.
+
+    **Excesso.** O reagente em excesso é o que sobra depois de gastar o necessário para o limitante. O painel mostra as sobras em partículas inteiras e em gramas.
+
+    **Escala.** Uma partícula vale 0,1 mol só para caber na tela; moléculas reais são incontáveis a olho nu e o desenho não está em proporção.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="leis-ponderais" titulo="Por que toda equação precisa ser balanceada">
+  <BalanceamentoAtomos
+    client:visible
+    descricao="Cinco botões escolhem a reação. Para cada substância há um par de botões, menos e mais, que muda o coeficiente de 1 a 9. A equação aparece escrita e uma tabela conta os átomos de cada elemento nos dois lados, marcando igual ou diferente. Uma frase avisa quando a equação está balanceada."
+  />
+  <Legenda>
+    Na transformação química os átomos só se rearranjam: a <Termo id="lei-da-conservacao-das-massas">conservação das massas</Termo> exige o mesmo número de átomos dos dois lados. Ajuste os coeficientes, nunca as fórmulas.
+  </Legenda>
+  <EntendaMelhor titulo="Conservação, proporções definidas e balanceamento">
+    **Conservação.** A massa total antes e depois é a mesma, pois nenhum átomo se perde *(Rus1, Seção 2.6, p. 88–90)*.
+
+    **Proporção fixa.** Um composto puro tem sempre os mesmos elementos na mesma proporção em massa: é a <Termo id="lei-das-proporcoes-definidas">lei das proporções definidas</Termo> *(Rus1, Seção 2.5, p. 81–88)*.
+
+    **Truque.** Mudar um subscrito troca a substância (H₂O vira H₂O₂); só os coeficientes podem variar. Comece pelo elemento que aparece em menos substâncias.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mol-e-avogadro" titulo="Um mol: sempre a mesma contagem, nunca a mesma massa">
+  <ComparadorUmMol
+    client:visible
+    descricao="Cinco cartões com cubos de tamanhos diferentes: ferro, cobre, água, sal de cozinha e açúcar. A aresta de cada cubo é proporcional ao volume de 1 mol da substância. Ao tocar um cartão, um quadro mostra a massa em gramas, o volume em centímetros cúbicos e a densidade usada. Acima, a nota lembra que todos têm 6,02214076 vezes 10 elevado a 23 entidades."
+  />
+  <Legenda>
+    Um mol tem sempre 6,02214076 × 10²³ entidades, a <Termo id="constante-de-avogadro-e-mol">constante de Avogadro</Termo>. A <Termo id="massa-molar">massa molar</Termo> é o que muda de uma substância para outra.
+  </Legenda>
+  <EntendaMelhor titulo="Massa atômica, massa molar e o valor de N_A">
+    **Em u e em g mol⁻¹.** A <Termo id="unidade-de-massa-atomica">massa atômica</Termo> (u) de um átomo ou molécula tem o mesmo número que a massa molar em g mol⁻¹ *(Rus1, Seções 2.3 e 2.4, p. 73–81)*. As massas atômicas do site vêm do CRC, 84ª ed., p. 1-12 a 1-14.
+
+    **Valor.** Desde 2019 o SI fixa N_A = 6,02214076 × 10²³ mol⁻¹, exato (BIPM). Os livros impressos usam 6,02 × 10²³ ou 6,022 × 10²³ *(Rus1, p. 76–81)*.
+
+    **Volume.** O volume de 1 mol vem da massa molar dividida pela densidade; as densidades de ferro, água, sal e açúcar estão `[PENDENTE_FONTE]` (CRC) e a do cobre vem de Brady *(Bra1, Ex. 1.7, p. 16)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="formula-empirica" titulo="Da análise elementar à fórmula molecular">
+  <DecodificadorFormulaEmpirica
+    client:visible
+    descricao="Quatro botões escolhem o composto: clorofórmio, ácido butírico, glicose e benzeno. Cinco botões de passo mostram, numa tabela por elemento, a porcentagem em massa, os mols em 100 gramas, a razão após dividir pelo menor valor, a fórmula empírica e a fórmula molecular. Uma frase abaixo explica cada passo."
+  />
+  <Legenda>
+    A análise dá porcentagens; os mols relativos dão a proporção dos átomos. A <Termo id="formula-empirica-e-molecular">fórmula empírica</Termo> é a menor razão inteira, e a massa molar medida revela a molecular.
+  </Legenda>
+  <EntendaMelhor titulo="Os cinco passos e o exemplo do ácido butírico">
+    **Passos.** Trate a porcentagem como gramas em 100 g; divida pela massa atômica; divida tudo pelo menor valor; se sobrar razão fracionária (1,5 vira 3 : 2), multiplique até ficar inteira *(Rus1, Seção 2.5, p. 81–88)*.
+
+    **Exemplo.** C₂H₄O tem 44,05 g mol⁻¹; se a massa molar medida é 88,1, o fator é 2 e a fórmula molecular é C₄H₈O₂ *(Rus1, Ex. 2.12, p. 83)*.
+
+    **Conferência.** O clorofórmio (CHCl₃) tem 10,06 % de C, 0,84 % de H e 89,09 % de Cl *(Bra1, Ex. 2.10, p. 44)*; o painel recalcula tudo a partir da fórmula.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cadeia-estequiometrica" titulo="Gramas, mols, mols, gramas: a cadeia do cálculo">
+  <CadeiaDeConversao
+    client:visible
+    descricao="Cinco botões escolhem a reação e quatro botões escolhem a massa do primeiro reagente: 10, 28, 50 ou 100 gramas. Quando a reação tem dois produtos, botões escolhem qual deles. Uma sequência de caixas mostra a massa do reagente, os mols dele, os mols do produto pela razão dos coeficientes e a massa final do produto, com o fator de cada seta."
+  />
+  <Legenda>
+    Equação balanceada: massa do reagente → mols → mols do produto, pela razão dos coeficientes → massa do produto. A balança mede gramas, a equação conta mols.
+  </Legenda>
+  <EntendaMelhor titulo="Por que a razão é entre mols">
+    **Coeficientes contam partículas.** Em N₂ + 3 H₂ → 2 NH₃, cada mol de N₂ pede 3 mols de H₂ e gera 2 mols de NH₃, mas as massas não guardam essa proporção *(Rus1, Seção 2.7, p. 91–101)*.
+
+    **Exemplo.** 28 g de N₂ são cerca de 1,0 mol; formam cerca de 2,0 mol de NH₃, ou 34 g. As massas molares vêm do CRC, 84ª ed.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="rendimento" titulo="Rendimento percentual: o que a fórmula promete e o que o frasco entrega">
+  <RendimentoReal
+    client:visible
+    descricao="Amostra de 28 gramas de nitrogênio com excesso de hidrogênio. Três botões escolhem a pureza do nitrogênio, 100, 95 ou 90 por cento, e quatro botões escolhem o rendimento da reação, de 100 a 60 por cento. Três barras comparam a amônia ideal, a teórica para a pureza dada e a obtida. Uma frase calcula o rendimento percentual."
+  />
+  <Legenda>
+    O <Termo id="rendimento-percentual">rendimento percentual</Termo> compara o obtido com o teórico. Reagente impuro reduz o teórico; perdas e reações paralelas reduzem o obtido.
+  </Legenda>
+  <EntendaMelhor titulo="Teórico, real e pureza">
+    **Definição.** Rendimento percentual = massa obtida ÷ massa teórica × 100 *(Rus1, Seção 2.7, p. 91–101)*. O teórico parte sempre do limitante.
+
+    **Pureza.** Se só 95 % da massa pesada é N₂, só essa parte entra na conta. Os valores de pureza e rendimento do painel são exemplos nossos, sem fonte externa.
+
+    **Por que não 100 %.** Produto que fica no recipiente, reações paralelas e reversíveis, e perdas ao purificar.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Nomenclatura de compostos:** fica para a trilha de Química Inorgânica.
+- **Análise de combustão para achar fórmulas** *(Rus1, Seção 2.7, p. 91–101)*.
+- **Concentração e reações em solução:** próximo módulo desta trilha.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="mol-e-estequiometria-01" numero={1} />
+<Questao id="mol-e-estequiometria-02" numero={2} />
+<Questao id="mol-e-estequiometria-03" numero={3} />
+<Questao id="mol-e-estequiometria-04" numero={4} />
+<Questao id="mol-e-estequiometria-05" numero={5} />
+
+## Referências
+
+- Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 2, p. 67–101 e 110–116.
+- Brady e Humiston, *Química Geral*, vol. 1, 2ª ed. (LTC), Cap. 2, p. 35–55.
+- *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 1-12 a 1-14 (massas atômicas); densidades de Fe, H₂O, NaCl e sacarose: `[PENDENTE_FONTE]`.
+- BIPM, definição do mol e da constante de Avogadro (SI, 2019): https://www.bipm.org/en/measurement-units

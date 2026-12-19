@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Na síntese N₂ + 3 H₂ → 2 NH₃, quantos gramas de H₂ consomem exatamente 42,0 g de N₂ (M = 28,01 g mol⁻¹), sem sobrar nenhum dos dois?",
+  "min": 0,
+  "max": 20,
+  "passo": 0.01,
+  "unidade": "g",
+  "resposta": 9.07,
+  "tolerancia": 0.05,
+  "dicas": [
+    "Primeiro converta 42,0 g de N₂ em mols.",
+    "São 3 mols de H₂ para cada mol de N₂.",
+    "Volte para gramas com M(H₂) = 2,016 g mol⁻¹."
+  ],
+  "resolucao": "n(N₂) = 42,0 / 28,01 = 1,50 mol. n(H₂) = 3 × 1,50 = 4,50 mol. m(H₂) = 4,50 × 2,016 ≈ 9,07 g.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 2.7, p. 91–101",
+    "dados": "Massa de N₂ é exemplo nosso; massas atômicas do CRC 84ª ed., p. 1-12 a 1-14"
+  },
+  "modulo": "mol-e-estequiometria",
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um composto oxigenado usado como intermediário tem 54,53 % de C, 9,15 % de H e 36,32 % de O em massa, e massa molar de 88,11 g mol⁻¹. Quais são as fórmulas empírica e molecular?",
+  "alternativas": [
+    {
+      "texto": "CH₂O e C₃H₆O₃",
+      "correta": false,
+      "porque": "A razão C : O é 4,54 : 2,27 = 2 : 1, e não 1 : 1; além disso C₃H₆O₃ teria cerca de 90 g mol⁻¹."
+    },
+    {
+      "texto": "C₂H₄O e C₄H₈O₂",
+      "correta": true,
+      "porque": "Mols: 4,54 de C, 9,08 de H e 2,27 de O; dividindo pelo menor, 2 : 4 : 1. A massa empírica é 44,05 e 88,11 / 44,05 ≈ 2, logo C₄H₈O₂."
+    },
+    {
+      "texto": "C₂H₄O e C₂H₄O",
+      "correta": false,
+      "porque": "Achou a empírica, mas esqueceu de multiplicar pelo fator 88,11 / 44,05 = 2."
+    },
+    {
+      "texto": "C₄H₈O₂ e C₈H₁₆O₄",
+      "correta": false,
+      "porque": "Tomou a molecular como empírica e dobrou de novo; C₈H₁₆O₄ teria cerca de 176 g mol⁻¹."
+    }
+  ],
+  "dicas": [
+    "Divida cada porcentagem pela massa atômica do elemento.",
+    "Divida todos os mols pelo menor.",
+    "Compare a massa molar dada com a da fórmula empírica."
+  ],
+  "resolucao": "Razões 2 : 4 : 1 dão C₂H₄O (44,05 g mol⁻¹); a massa molar dada é o dobro, então a fórmula molecular é C₄H₈O₂.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 2.5, p. 81–88",
+    "dados": "Composto e dados são exemplo nosso"
+  },
+  "modulo": "mol-e-estequiometria",
+  "revisao": "ia"
+}

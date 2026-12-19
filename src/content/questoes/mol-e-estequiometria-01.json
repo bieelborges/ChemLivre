@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Para achar a massa de produto formada a partir da massa de um reagente sólido, arraste cada etapa para a posição certa da sequência.",
+  "itens": [
+    {
+      "id": "a",
+      "texto": "Multiplicar os mols de A pela razão entre os coeficientes de B e de A"
+    },
+    {
+      "id": "b",
+      "texto": "Converter a massa de A em mols de A, dividindo por M(A)"
+    },
+    {
+      "id": "c",
+      "texto": "Converter os mols de B em massa de B, multiplicando por M(B)"
+    },
+    {
+      "id": "d",
+      "texto": "Partir da massa medida de A e conferir se a equação está balanceada"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "1",
+      "texto": "1ª etapa"
+    },
+    {
+      "id": "2",
+      "texto": "2ª etapa"
+    },
+    {
+      "id": "3",
+      "texto": "3ª etapa"
+    },
+    {
+      "id": "4",
+      "texto": "4ª etapa"
+    }
+  ],
+  "resposta": {
+    "d": "1",
+    "b": "2",
+    "a": "3",
+    "c": "4"
+  },
+  "dicas": [
+    "A balança só mede massa; o mol aparece depois.",
+    "Os coeficientes relacionam mols, não gramas.",
+    "A massa do produto é a última conta."
+  ],
+  "resolucao": "Sem equação balanceada os coeficientes não valem; por isso ela vem primeiro. Depois: massa de A → mol de A (÷ M) → mol de B (× coef B/coef A) → massa de B (× M).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 2.7, p. 91–101",
+    "dados": "Sequência de etapas escrita por nós"
+  },
+  "modulo": "mol-e-estequiometria",
+  "revisao": "ia"
+}

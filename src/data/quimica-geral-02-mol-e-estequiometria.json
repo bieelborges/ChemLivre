@@ -1,0 +1,127 @@
+{
+  "_leia": "Dados do módulo 2 de Química Geral (mol-e-estequiometria). Massas atômicas vêm de src/data/estrutura-atomica.json (CRC 84ª ed., p. 1-12 a 1-14); aqui só ficam fórmulas, coeficientes e exemplos nossos. Valores sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/quimica-geral-02-mol-e-estequiometria.ts.",
+  "fonte_geral": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 2, p. 67–101 e 110–116; Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC), Cap. 2, p. 35–55; CRC Handbook, 84ª ed., p. 1-12 a 1-14 (massas atômicas).",
+  "revisao": "ia",
+  "constante_avogadro": {
+    "valor": 6.02214076e23,
+    "unidade": "mol⁻¹",
+    "fonte": "Definição exata do SI desde 2019 (BIPM, https://www.bipm.org/en/measurement-units); Russell e Brady impressos usam 6,02 × 10²³ ou 6,022 × 10²³",
+    "revisao": "ia"
+  },
+  "reacoes_estequiometricas": [
+    {
+      "id": "propano",
+      "nome": "Combustão do propano",
+      "contexto": "Gás de botijão queimando no fogão.",
+      "reagentes": [
+        { "id": "C3H8", "formula": { "C": 3, "H": 8 }, "coef": 1, "estado": "g" },
+        { "id": "O2", "formula": { "O": 2 }, "coef": 5, "estado": "g" }
+      ],
+      "produtos": [
+        { "id": "CO2", "formula": { "C": 1, "O": 2 }, "coef": 3, "estado": "g" },
+        { "id": "H2O", "formula": { "H": 2, "O": 1 }, "coef": 4, "estado": "g" }
+      ],
+      "fonte": "Equação balanceada por nós (conservação de átomos); conceito em Russell, vol. 1, Seção 2.6, p. 88–90",
+      "revisao": "ia"
+    },
+    {
+      "id": "amonia",
+      "nome": "Síntese da amônia",
+      "contexto": "Base da produção de fertilizantes nitrogenados.",
+      "reagentes": [
+        { "id": "N2", "formula": { "N": 2 }, "coef": 1, "estado": "g" },
+        { "id": "H2", "formula": { "H": 2 }, "coef": 3, "estado": "g" }
+      ],
+      "produtos": [
+        { "id": "NH3", "formula": { "N": 1, "H": 3 }, "coef": 2, "estado": "g" }
+      ],
+      "fonte": "Equação balanceada por nós; conceito em Russell, vol. 1, Seção 2.7, p. 91–101",
+      "revisao": "ia"
+    },
+    {
+      "id": "agua",
+      "nome": "Formação da água",
+      "contexto": "Hidrogênio queimando em oxigênio.",
+      "reagentes": [
+        { "id": "H2", "formula": { "H": 2 }, "coef": 2, "estado": "g" },
+        { "id": "O2", "formula": { "O": 2 }, "coef": 1, "estado": "g" }
+      ],
+      "produtos": [
+        { "id": "H2O", "formula": { "H": 2, "O": 1 }, "coef": 2, "estado": "g" }
+      ],
+      "fonte": "Russell, vol. 1, Seção 2.7, p. 91–101 (exemplo com H₂ e O₂, p. 100)",
+      "revisao": "ia"
+    },
+    {
+      "id": "ferro",
+      "nome": "Redução do óxido de ferro(III)",
+      "contexto": "Etapa da obtenção do ferro em alto-forno.",
+      "reagentes": [
+        { "id": "Fe2O3", "formula": { "Fe": 2, "O": 3 }, "coef": 1, "estado": "s" },
+        { "id": "CO", "formula": { "C": 1, "O": 1 }, "coef": 3, "estado": "g" }
+      ],
+      "produtos": [
+        { "id": "Fe", "formula": { "Fe": 1 }, "coef": 2, "estado": "s" },
+        { "id": "CO2", "formula": { "C": 1, "O": 2 }, "coef": 3, "estado": "g" }
+      ],
+      "fonte": "Equação balanceada por nós; conceito em Brady, vol. 1, Cap. 2, p. 35–55",
+      "revisao": "ia"
+    },
+    {
+      "id": "cloreto-de-prata",
+      "nome": "Precipitação do cloreto de prata",
+      "contexto": "Sal de prata e sal de cozinha em solução formam sólido branco.",
+      "reagentes": [
+        { "id": "AgNO3", "formula": { "Ag": 1, "N": 1, "O": 3 }, "coef": 1, "estado": "aq" },
+        { "id": "NaCl", "formula": { "Na": 1, "Cl": 1 }, "coef": 1, "estado": "aq" }
+      ],
+      "produtos": [
+        { "id": "AgCl", "formula": { "Ag": 1, "Cl": 1 }, "coef": 1, "estado": "s" },
+        { "id": "NaNO3", "formula": { "Na": 1, "N": 1, "O": 3 }, "coef": 1, "estado": "aq" }
+      ],
+      "fonte": "Equação balanceada por nós; conceito em Brady, vol. 1, Cap. 2, p. 35–55",
+      "revisao": "ia"
+    }
+  ],
+  "compostos_analise_elementar": [
+    {
+      "id": "cloroformio",
+      "nome": "Clorofórmio",
+      "empirica": { "C": 1, "H": 1, "Cl": 3 },
+      "molecular": { "C": 1, "H": 1, "Cl": 3 },
+      "fonte": "Brady, vol. 1, 2ª ed., Ex. 2.10, p. 44 (composição percentual do CHCl₃)",
+      "revisao": "ia"
+    },
+    {
+      "id": "acido-butirico",
+      "nome": "Ácido butírico",
+      "empirica": { "C": 2, "H": 4, "O": 1 },
+      "molecular": { "C": 4, "H": 8, "O": 2 },
+      "fonte": "Russell, vol. 1, Ex. 2.12, p. 83 (empírica C₂H₄O); composição calculada por nós",
+      "revisao": "ia"
+    },
+    {
+      "id": "glicose",
+      "nome": "Glicose",
+      "empirica": { "C": 1, "H": 2, "O": 1 },
+      "molecular": { "C": 6, "H": 12, "O": 6 },
+      "fonte": "Russell, vol. 1, Seção 2.5, p. 81–88 (empírica × molecular); composição calculada por nós",
+      "revisao": "ia"
+    },
+    {
+      "id": "benzeno",
+      "nome": "Benzeno",
+      "empirica": { "C": 1, "H": 1 },
+      "molecular": { "C": 6, "H": 6 },
+      "fonte": "Russell, vol. 1, Seção 2.5, p. 81–88; composição calculada por nós",
+      "revisao": "ia"
+    }
+  ],
+  "escalas_de_mol": [
+    { "id": "ferro", "nome": "Ferro", "formula": { "Fe": 1 }, "densidade_g_cm3": 7.87, "fonte_densidade": "[PENDENTE_FONTE] CRC Handbook, 84ª ed.", "revisao": "ia" },
+    { "id": "cobre", "nome": "Cobre", "formula": { "Cu": 1 }, "densidade_g_cm3": 8.96, "fonte_densidade": "Brady, vol. 1, 2ª ed., Ex. 1.7, p. 16", "revisao": "ia" },
+    { "id": "agua", "nome": "Água", "formula": { "H": 2, "O": 1 }, "densidade_g_cm3": 0.998, "fonte_densidade": "[PENDENTE_FONTE] CRC Handbook, 84ª ed. (água a 20 °C)", "revisao": "ia" },
+    { "id": "sal", "nome": "Sal de cozinha", "formula": { "Na": 1, "Cl": 1 }, "densidade_g_cm3": 2.17, "fonte_densidade": "[PENDENTE_FONTE] CRC Handbook, 84ª ed.", "revisao": "ia" },
+    { "id": "sacarose", "nome": "Açúcar (sacarose)", "formula": { "C": 12, "H": 22, "O": 11 }, "densidade_g_cm3": 1.59, "fonte_densidade": "[PENDENTE_FONTE] CRC Handbook, 84ª ed.", "revisao": "ia" }
+  ]
+}

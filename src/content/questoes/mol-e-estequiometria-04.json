@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Em 2 Al(s) + 3 Br₂(l) → 2 AlBr₃(s), misturam-se 10,8 g de Al (26,98 g mol⁻¹) e 79,9 g de Br₂ (159,81 g mol⁻¹). Isolam-se 71,2 g de AlBr₃ (266,69 g mol⁻¹). Qual é o limitante e o rendimento percentual?",
+  "alternativas": [
+    {
+      "texto": "Al é limitante; rendimento de 66,7 %",
+      "correta": false,
+      "porque": "0,400 mol de Al pedem 0,600 mol de Br₂, mas há só 0,500 mol: o Br₂ acaba primeiro."
+    },
+    {
+      "texto": "Br₂ é limitante; rendimento de 80,1 %",
+      "correta": true,
+      "porque": "n(Br₂) = 0,500 mol dá 2/3 × 0,500 = 0,333 mol de AlBr₃, ou 88,9 g teóricos; 71,2 / 88,9 = 80,1 %."
+    },
+    {
+      "texto": "Br₂ é limitante; rendimento de 66,7 %",
+      "correta": false,
+      "porque": "Acertou o limitante, mas calculou o teórico com os 0,400 mol de Al, que estão em excesso (106,7 g)."
+    },
+    {
+      "texto": "Não há limitante; rendimento de 78,5 %",
+      "correta": false,
+      "porque": "Somou as massas dos reagentes (90,7 g) como se tudo reagisse; parte do Al sobra."
+    }
+  ],
+  "dicas": [
+    "Calcule os mols de cada reagente.",
+    "Divida cada quantidade de mols pelo seu coeficiente: o menor resultado limita.",
+    "O teórico se calcula a partir do limitante."
+  ],
+  "resolucao": "Al: 0,400 / 2 = 0,200; Br₂: 0,500 / 3 = 0,167. O Br₂ limita. Teórico: 88,9 g de AlBr₃. Rendimento: 71,2 / 88,9 × 100 = 80,1 %.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Seção 2.7, p. 91–101",
+    "dados": "Massas e reação são exemplo nosso; massas atômicas do CRC 84ª ed., p. 1-12 a 1-14"
+  },
+  "modulo": "mol-e-estequiometria",
+  "revisao": "ia"
+}
