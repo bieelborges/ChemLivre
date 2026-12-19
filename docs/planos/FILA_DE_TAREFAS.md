@@ -62,7 +62,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 Molde: o módulo mais parecido já feito na Analítica ou na Instrumental (conteúdo em `src/content/<trilha>/`, modelo puro `src/lib/<slug>.ts` com testes e componentes em `src/components/<slug>/`). Texto curto, recurso âncora no topo, detalhes em `Termo` ou `EntendaMelhor` (`docs/regras/UX_VISUAL.md`). Base de texto: livros do acervo com página ou LibreTexts com URL.
 **O 1º módulo de cada trilha** também cria a coleção em `src/content.config.ts`, as rotas `src/pages/<trilha>/{index,[modulo]}.astro` (copiar `analitica/`), a entrada em `TRILHAS` de `src/lib/navegacao.ts`, o cartão em `/trilhas` e na home (cor e `IlustracaoTrilha` nova) e o nó do "Percurso sugerido" como link.
 - [x] B1 `quimica-geral-01-materia-medidas-ghs` — commit `adaf923` (cria a trilha `quimica-geral`; 6 cenas, 6 componentes, 25 testes, 5 questões, 8 conceitos; cor de área `acidos` emprestada, a definir; GHS, tolerâncias e segregação `[PENDENTE_FONTE]`; auditar-ux não rodou, sem servidor)
-- [x] B2 `quimica-geral-02-mol-e-estequiometria` — commit HASH (6 cenas, 6 componentes, 21 testes, 5 questões, 8 conceitos; N_A pelo SI 2019; densidades de Fe, H₂O, NaCl e sacarose `[PENDENTE_FONTE]`; auditar-ux não rodou, sem servidor)
+- [x] B2 `quimica-geral-02-mol-e-estequiometria` — commit `388fc9b` (6 cenas, 6 componentes, 21 testes, 5 questões, 8 conceitos; N_A pelo SI 2019; densidades de Fe, H₂O, NaCl e sacarose `[PENDENTE_FONTE]`; auditar-ux não rodou, sem servidor)
 - [ ] B3 `quimica-geral-03-reacoes-em-solucao`
 - [ ] B4 `quimica-geral-04-gases-e-tcm`
 - [ ] B5 `organica-01-estrutura-e-ressonancia` (cria a trilha `organica`)
