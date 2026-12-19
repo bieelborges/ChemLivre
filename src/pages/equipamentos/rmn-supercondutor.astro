@@ -1,0 +1,82 @@
+---
+// rmn-supercondutor.astro — "Equipamentos por dentro": espectrômetro de RMN com ímã supercondutor (Equipamento 8).
+// Equipamento genérico: sem amostra real e sem espectro de experimento (isso fica na bancada).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
+import figuraSvg from '../../components/ilustracoes/rmn-por-dentro.svg?raw';
+import dados from '../../data/equipamentos/rmn-supercondutor.json';
+
+const descricao =
+  'Espectrômetro de RMN peça por peça: do hélio líquido ao tubo de amostra, e como o campo do ímã muda a frequência, mas não a posição em ppm.';
+const m = dados.modelo;
+const h = m.nucleos['1H'];
+---
+
+<BaseLayout titulo="RMN com ímã supercondutor por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <p class="voltar"><a href={url('/equipamentos')}>← Todos os equipamentos</a></p>
+    <h1>RMN com ímã supercondutor por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <AvisoRevisao />
+    <EquipamentoPorDentro
+      dados={dados}
+      figuraSvg={figuraSvg}
+      modelo="rmn"
+      titulo="Espectrômetro de RMN, por dentro"
+      subtitulo="Modelo didático genérico, com as peças da seção 19C do Skoog."
+      cantoTitulo="RMN · ímã supercondutor"
+      leituraInicial="RMN em corte"
+      descricaoFigura="Figura do espectrômetro de RMN em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      caminho={dados.ordem_do_fluxo}
+      nomeCaminho="Caminho do sinal"
+      inicioCaminho="é o recipiente mais externo do ímã"
+      fimCaminho="o sinal acaba aqui, convertido em espectro"
+    >
+      <div slot="controles" class="ctl" role="group" aria-label="Campo magnético do ímã">
+        <span class="ctl-nome">Campo B₀</span>
+        <div class="modos">
+          {m.campos_T.map((b) => <button type="button" data-b0={b} aria-pressed={b === m.campo_inicial_T ? 'true' : 'false'}>{String(b).replace('.', ',')} T</button>)}
+        </div>
+      </div>
+      <div slot="controles" class="ctl" role="group" aria-label="Núcleo observado">
+        <span class="ctl-nome">Núcleo</span>
+        <div class="modos">
+          <button type="button" data-nucleo="1H" aria-pressed="true">¹H</button>
+          <button type="button" data-nucleo="13C" aria-pressed="false">¹³C</button>
+        </div>
+      </div>
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">Deslocamento químico (δ): <output data-delta-saida>7,26 ppm</output></span>
+        <input type="range" data-delta min="0" max={h.delta_max_ppm} step={h.delta_passo} value={h.delta_inicial_ppm} aria-label="Deslocamento químico do hidrogênio, de 0 a 12 ppm" />
+      </label>
+      <div slot="controles" class="ctl">
+        <svg viewBox="0 0 300 44" class="regua" role="img" aria-label="Escala de deslocamento químico em ppm, crescente para a esquerda; a linha marca o δ escolhido">
+          <g data-regua></g>
+        </svg>
+      </div>
+      <Fragment slot="avisos">
+        <strong>Aproximado:</strong> a ordem das peças segue o livro (Skoog, seção 19C); tamanhos e camadas do ímã são esquemáticos, e os campos de 7,05, 9,40 e 14,1 T são valores comuns,
+        não tabelados no livro. Valem ν₀ = γ·B₀/2π (γ da Tabela 19-1 do Skoog) e Δν = δ × ν₀. O pico de exemplo (7,26 ppm para ¹H, 128 ppm para ¹³C) e o dupleto de J = 7 Hz
+        são escolhas didáticas, sem fonte. Ao abrir, o casco externo some e as camadas se separam.
+      </Fragment>
+    </EquipamentoPorDentro>
+    <p class="legenda">
+      O mesmo tipo de aparelho é usado em vários experimentos; a amostra e o espectro medido ficam na bancada, não aqui.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .voltar { margin: 0; }
+  .modos { display: flex; gap: var(--espaco-2); flex-wrap: wrap; }
+  .modos button { padding: 0.35rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .modos button[aria-pressed='true'] { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+  .regua { width: 100%; max-width: 360px; height: auto; }
+  .regua :global(.eixo) { stroke: currentColor; opacity: 0.5; }
+  .regua :global(.num) { fill: currentColor; font-size: 8px; }
+  .regua :global(.marca) { stroke: var(--destaque); stroke-width: 2; }
+</style>

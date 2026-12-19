@@ -1,0 +1,174 @@
+{
+ "_leia": "Peças do espectrômetro de RMN com ímã supercondutor (Equipamento 8). Modelo genérico, sem marca, sem amostra real e sem espectro de experimento (isso fica na bancada). 'base': 'texto' (o livro descreve). Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida no OCR de referencias-texto (pode errar ±1 página). Tudo revisao:'ia'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
+ "revisao": "ia",
+ "fontes": {
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 19 p. 399–413, 420–423)"
+ },
+ "instrumento": {
+  "nome": "Espectrômetro de RMN por transformada de Fourier com ímã supercondutor (modelo didático genérico)",
+  "arranjo": "ímã supercondutor em banho de hélio líquido dentro de um Dewar de nitrogênio líquido, bobinas de homogeneização, tubo de amostra com turbina, sonda de radiofrequência e computador que faz a transformada de Fourier",
+  "fonte": "Skoog seção 19C (p. 420–423); Fig. 19-21 (diagrama simplificado do espectrômetro)",
+  "aviso": "Tamanhos, posições e camadas do ímã são esquemáticos; o ímã real é muito maior em relação ao tubo de amostra."
+ },
+ "ordem_do_fluxo": [
+  "jaqueta_n2_liquido",
+  "vaso_he_liquido",
+  "solenoide_supercondutor",
+  "bobinas_shim",
+  "tubo_5mm_spinner",
+  "sonda_rf_lock",
+  "receptor_fft"
+ ],
+ "grupos": [
+  { "id": "criostato", "nome": "Criostato e ímã" },
+  { "id": "amostra", "nome": "Homogeneização e amostra" },
+  { "id": "sinal", "nome": "Sonda e receptor" }
+ ],
+ "pecas": [
+  {
+   "id": "jaqueta_n2_liquido",
+   "grupo": "criostato",
+   "nome": "Dewar externo de nitrogênio líquido",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "O vaso mais externo do ímã contém nitrogênio líquido, bem mais barato que o hélio. Ele funciona como escudo térmico: absorve o calor que viria de fora e, assim, reduz a quantidade de hélio que evapora.",
+   "dados": { "enchimento": "a cada ≈ 10 dias com nitrogênio líquido" },
+   "fontes": [
+    "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 421 (o Dewar de hélio fica dentro de outro Dewar externo, de nitrogênio líquido; reabastecimento do nitrogênio a cada ≈ 10 dias e do hélio a cada 80 a 130 dias)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] 77 K, isolamento a alto vácuo e função de 'reduzir a evaporação de He' (briefing): o livro cita o Dewar de nitrogênio e o reabastecimento, sem esses detalhes"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "vaso_he_liquido",
+   "grupo": "criostato",
+   "nome": "Dewar interno de hélio líquido",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Banha o fio do ímã em hélio líquido, a cerca de 4 K. Nessa temperatura o fio perde toda a resistência elétrica, e a corrente que o percorre não precisa de fonte de energia para continuar passando.",
+   "dados": { "temperatura_K": 4 },
+   "fontes": [
+    "Skoog p. 421 (enrolamento do solenoide banhado em hélio líquido a ≈ 4 K, dentro de um Dewar)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] 4,2 K e a ideia de 'corrente persistente' (briefing): o livro dá ≈ 4 K; a corrente persistente não foi conferida nestas páginas"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "solenoide_supercondutor",
+   "grupo": "criostato",
+   "nome": "Solenoide supercondutor",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "É o coração do aparelho: uma bobina de fio supercondutor que cria um campo magnético muito forte, muito estável e muito uniforme no centro, onde fica a amostra. Quanto maior o campo, maiores a sensibilidade e a resolução, por isso se usa o campo mais alto possível.",
+   "dados": { "fio": "nióbio/estanho ou nióbio/titânio", "campos_citados": "até ≈ 21 T (≈ 900 MHz para ¹H)", "uniformidade": "algumas partes por bilhão na região da amostra" },
+   "fontes": [
+    "Skoog p. 421 (ímãs supercondutores em quase todos os instrumentos de alta resolução; campos de até ≈ 21 T, correspondendo a ≈ 900 MHz para ¹H; fio de nióbio/estanho ou nióbio/titânio; alta estabilidade, baixo custo operacional, simplicidade e tamanho pequeno frente ao eletroímã)",
+    "Skoog p. 421 (campo homogêneo a algumas partes por bilhão na região da amostra e estável durante a aquisição; o ímã é o componente mais caro)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] campos de 7,05 a 14,1 T (briefing) usados no modelo: são valores comuns, não listados no livro como tais; o livro dá 21 T como máximo",
+    "[PENDENTE_FONTE] corrente persistente: não conferida"
+   ],
+   "discussao": [
+    {
+     "titulo": "Por que um campo maior ajuda",
+     "texto": "Com campo maior, a diferença de energia entre os estados de spin cresce e o sinal fica mais forte. Além disso, as posições dos picos em ppm não mudam, mas em Hz elas se afastam: dois picos próximos ficam mais separados e mais fáceis de distinguir.",
+     "fontes": ["Skoog p. 421 (sensibilidade e resolução crescem com a intensidade do campo)", "Skoog p. 413 (δ em ppm é o mesmo em instrumentos de 200 ou 500 MHz)"]
+    }
+   ]
+  },
+  {
+   "id": "bobinas_shim",
+   "grupo": "amostra",
+   "nome": "Bobinas de homogeneização (shims)",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Pares de bobinas com correntes controladas, cada uma criando um campo pequeno que corrige uma imperfeição do campo principal. O objetivo é deixar o campo igual em toda a amostra: se o campo variar, núcleos iguais ressoam em frequências diferentes e o pico alarga. A homogeneização é refeita a cada amostra nova.",
+   "dados": {},
+   "fontes": [
+    "Skoog p. 422 (bobinas de homogeneização: pares de enrolamentos com correntes cuidadosamente controladas que compensam não-homogeneidades; controle por computador; refeita a cada nova amostra)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] uniformidade de 10⁻⁹ e picos < 0,5 Hz (briefing): não conferidos; o livro fala em algumas partes por bilhão"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "tubo_5mm_spinner",
+   "grupo": "amostra",
+   "nome": "Tubo de amostra e turbina",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "A amostra fica num tubo de 5 mm de diâmetro externo, com cerca de 0,4 mL de líquido. Uma turbina de plástico no topo, empurrada por uma corrente de ar, gira o tubo a 20 a 50 voltas por segundo. Girando rápido, cada núcleo sente o campo médio e as diferenças entre pontos da amostra se apagam.",
+   "dados": { "diametro_mm": 5, "volume_mL": "≈ 0,4", "rotacao_Hz": "20 a 50" },
+   "fontes": [
+    "Skoog p. 422 (rotação da amostra por turbina de plástico e corrente de ar a 20 a 50 rotações por segundo; bandas laterais de rotação como desvantagem)",
+    "Skoog p. 423 (cela usual: tubo de 5 mm de diâmetro externo com cerca de 0,4 mL de líquido)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] tubo de vidro borossilicato e solvente deuterado (CDCl₃, DMSO-d₆) do briefing: o livro cita o deutério do solvente como referência para a trava (p. 422), mas não os solventes nem o vidro"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "sonda_rf_lock",
+   "grupo": "sinal",
+   "nome": "Sonda de radiofrequência e trava",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Segura a amostra no lugar certo do campo. Sua bobina emite o pulso curto de radiofrequência que excita os núcleos e depois, ela mesma, capta o sinal fraco que eles emitem ao voltar ao equilíbrio. Outra bobina da sonda observa o deutério do solvente e corrige a deriva do campo, a trava.",
+   "dados": { "pulso": "curto, de rádio-frequência", "sinal_captado": "decaimento livre de indução (FID)" },
+   "fontes": [
+    "Skoog p. 422–423 (sonda: mantém a amostra em posição fixa, contém a turbina e as bobinas de excitação e detecção; bobinas extras para trava e desacoplamento; controle de temperatura)",
+    "Skoog p. 421–422 (trava ao campo magnético: o sinal do deutério do solvente é monitorado por uma segunda bobina e controla o circuito de correção)",
+    "Skoog p. 407 (decaimento livre de indução, FID, após o pulso)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] pulso de ≈ 10 µs, bobina ¹H/¹³C única e 'perpendicular a B₀' (briefing)"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "receptor_fft",
+   "grupo": "sinal",
+   "nome": "Receptor e transformada de Fourier",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "O sinal captado é amplificado, comparado com a frequência de referência e digitalizado. O computador faz a transformada de Fourier do FID, que mistura todas as frequências no tempo, e o resultado é o espectro: intensidade contra deslocamento químico.",
+   "dados": {},
+   "fontes": [
+    "Skoog p. 420 (o sinal é amplificado, o detector de fase produz diferenças com o oscilador de cristal e o sinal de baixa frequência no domínio do tempo é digitalizado e submetido à transformada de Fourier, gerando o espectro no domínio da frequência)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] amplificador de RF em quadratura (briefing): o livro cita amplificador e detector de fase"
+   ],
+   "discussao": []
+  }
+ ],
+ "modelo": {
+  "tipo": "larmor",
+  "descricao": "ν₀ = γ·B₀/(2π);  Δν (Hz) = δ (ppm) × ν₀ (MHz).",
+  "campos_T": [7.05, 9.4, 14.1],
+  "campo_inicial_T": 7.05,
+  "nucleos": {
+   "1H": { "nome": "¹H", "gamma_rad_s_T": 267520000, "delta_max_ppm": 12, "delta_passo": 0.01, "delta_inicial_ppm": 7.26 },
+   "13C": { "nome": "¹³C", "gamma_rad_s_T": 67283000, "delta_max_ppm": 220, "delta_passo": 0.1, "delta_inicial_ppm": 128 }
+  },
+  "nucleo_inicial": "1H",
+  "J_exemplo_Hz": 7,
+  "fonte": "Skoog p. 399–400 (Tabela 19-1: γ do ¹H = 2,6752 × 10⁸ e do ¹³C = 6,7283 × 10⁷ rad·T⁻¹·s⁻¹); Eq. 19-5 e 19-10 (frequência de Larmor); Eq. 19-19, p. 413 (δ em ppm; 1 a 13 para ¹H, 0 a 220 para ¹³C)",
+  "pendente": [
+   "[PENDENTE_FONTE] δ = 7,26 ppm como exemplo (briefing: pico do CHCl₃ residual): valor típico, não conferido no acervo",
+   "[PENDENTE_FONTE] J = 7 Hz do dupleto de exemplo: escolha didática, não de uma molécula",
+   "[PENDENTE_FONTE] 128 ppm como posição de exemplo para ¹³C: escolha didática dentro do intervalo de 0 a 220 ppm do livro"
+  ]
+ },
+ "pendencias_gerais": [
+  "[PENDENTE_FONTE] tamanhos e camadas do ímã: o desenho é esquemático",
+  "Casco, base e cabo são só estrutura (sem legenda)"
+ ]
+}

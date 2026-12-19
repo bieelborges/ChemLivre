@@ -1,0 +1,80 @@
+---
+// absorcao-atomica.astro — "Equipamentos por dentro": espectrômetro de absorção atômica em chama (Equipamento 3).
+// Aparelho genérico: sem amostra real nem curva de calibração (isso fica na bancada).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
+import figuraSvg from '../../components/ilustracoes/faas-por-dentro.svg?raw';
+import dados from '../../data/equipamentos/absorcao-atomica.json';
+
+const descricao =
+  'Espectrômetro de absorção atômica em chama, peça por peça: abra o aparelho e veja como a chama transforma a amostra em átomos que absorvem a luz da lâmpada.';
+const m = dados.modelo;
+const FEIXE = {
+  id: 'feixe',
+  nome: 'Feixe da lâmpada',
+  funcao: 'A luz da lâmpada de cátodo oco passa pelo chopper, atravessa a chama ao longo da fenda do queimador, entra no monocromador e chega à fotomultiplicadora. Quanto mais átomos do elemento no caminho, mais luz é absorvida e mais fraco chega o feixe.',
+  fontes: ['Skoog p. 203, Fig. 9-13a (instrumento de feixe simples)'],
+};
+---
+
+<BaseLayout titulo="Absorção atômica em chama por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <p class="voltar"><a href={url('/equipamentos')}>← Todos os equipamentos</a></p>
+    <h1>Absorção atômica em chama por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <AvisoRevisao />
+    <EquipamentoPorDentro
+      dados={dados}
+      figuraSvg={figuraSvg}
+      modelo="faas"
+      titulo="Espectrômetro de absorção atômica em chama, por dentro"
+      subtitulo="Modelo didático genérico, na ordem do instrumento de feixe simples do Skoog (Fig. 9-5 e 9-13a)."
+      cantoTitulo="FAAS · A = k·b·c"
+      leituraInicial="Absorção atômica em esquema"
+      descricaoFigura="Figura do espectrômetro de absorção atômica em chama. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      caminho={dados.ordem_do_feixe}
+      nomeCaminho="Caminho da luz"
+      inicioCaminho="é onde a luz nasce"
+      fimCaminho="a luz acaba aqui, já convertida em sinal elétrico"
+      extraPeca={FEIXE}
+    >
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">Concentração do analito: <output data-conc-saida>1,0 mg/L</output></span>
+        <input type="range" data-conc min={m.concentracao_mg_L.min} max={m.concentracao_mg_L.max} step={m.concentracao_mg_L.passo} value={m.concentracao_mg_L.inicial} aria-label="Concentração do analito aspirada, de 0 a 5 miligramas por litro" />
+      </label>
+      <div slot="controles" class="ctl" role="group" aria-label="Comprimento da fenda do queimador">
+        <span class="ctl-nome">Fenda do queimador (b)</span>
+        <span class="par">
+          <button type="button" data-fenda="5" aria-pressed="false">5 cm</button>
+          <button type="button" data-fenda="10" aria-pressed="true">10 cm</button>
+        </span>
+      </div>
+      <div slot="controles" class="ctl" role="group" aria-label="Chopper">
+        <span class="ctl-nome">Chopper</span>
+        <span class="par">
+          <button type="button" data-chopper="on" aria-pressed="true">Ligado</button>
+          <button type="button" data-chopper="off" aria-pressed="false">Desligado</button>
+        </span>
+      </div>
+      <Fragment slot="avisos">
+        <strong>Aproximado:</strong> a ordem das peças segue o livro (Skoog, Fig. 9-5 e 9-13a); as medidas e a forma da chama não têm fonte, então o desenho é esquemático.
+        A = k·b·c com k = 0,010 L·mg⁻¹·cm⁻¹ é um valor didático (≈ 0,10 para 1,0 mg/L e 10 cm), não a sensibilidade de um aparelho real; com o chopper desligado, a
+        emissão da chama (10 % da lâmpada, ilustrativa) é somada ao sinal e a absorbância lida cai. Ao abrir, as peças se separam do lugar de origem.
+      </Fragment>
+    </EquipamentoPorDentro>
+    <p class="legenda">
+      O mesmo tipo de aparelho serve a vários elementos e experimentos; as amostras e a curva de calibração ficam na bancada, não aqui.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .voltar { margin: 0; }
+  .par { display: inline-flex; gap: var(--espaco-2); }
+  .par button { padding: 0.25rem 0.75rem; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; min-height: 2.5rem; }
+  .par button[aria-pressed='true'] { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+</style>

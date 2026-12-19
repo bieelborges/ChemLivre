@@ -1,0 +1,166 @@
+{
+ "_leia": "Peças do espectrômetro de massas com ionização por impacto de elétrons e analisador quadrupolar (Equipamento 7). Modelo genérico, sem marca e sem espectro de experimento (isso fica na bancada). 'base': 'texto' (o livro descreve). Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida no OCR de referencias-texto. Tudo revisao:'ia'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
+ "revisao": "ia",
+ "fontes": {
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 11 p. 237–240; cap. 20 p. 447–451)"
+ },
+ "instrumento": {
+  "nome": "Espectrômetro de massas com ionização por impacto de elétrons e filtro quadrupolar (modelo didático genérico)",
+  "arranjo": "admissão da amostra, fonte de íons por impacto de elétrons, lentes, filtro de massas quadrupolar, multiplicador de elétrons e sistema de vácuo",
+  "fonte": "Skoog Fig. 20-3 (p. 448); Fig. 11-1 (p. 237), Fig. 11-2 (p. 237), Fig. 11-4 a 11-7 (p. 238–240)",
+  "aviso": "Distâncias e tamanhos dentro da caixa não têm fonte: o desenho é esquemático. A substância e as intensidades dos íons do modelo são hipotéticas."
+ },
+ "ordem_do_fluxo": [
+  "sistema_admissao",
+  "fonte_ionizacao_ei",
+  "lentes_foco",
+  "filtro_quadrupolo",
+  "multiplicador_eletrons"
+ ],
+ "grupos": [
+  { "id": "amostra", "nome": "Amostra e ionização" },
+  { "id": "analisador", "nome": "Análise de massas" },
+  { "id": "vacuo", "nome": "Vácuo" },
+  { "id": "deteccao", "nome": "Detecção" }
+ ],
+ "pecas": [
+  {
+   "id": "sistema_admissao",
+   "grupo": "amostra",
+   "nome": "Sistema de admissão da amostra",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Leva a amostra até a fonte de íons já em forma de vapor. Como a fonte de impacto de elétrons precisa de moléculas em fase gasosa, a amostra é aquecida; uma amostra que se decompõe com o calor é uma limitação desse método.",
+   "dados": {},
+   "fontes": [
+    "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 447 (a amostra é levada a uma temperatura suficiente para formar vapor molecular, que é então ionizado)",
+    "Skoog p. 451 (a necessidade de volatilizar a amostra pode causar degradação térmica antes da ionização)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] sonda direta ou interface capilar de CG (briefing): o livro trata dos sistemas de entrada em outras seções, não conferidas aqui"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "fonte_ionizacao_ei",
+   "grupo": "amostra",
+   "nome": "Fonte de íons por impacto de elétrons",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Um filamento aquecido emite elétrons, que são acelerados contra o vapor da amostra. Quando um elétron passa perto de uma molécula, ele pode arrancar um elétron dela e formar um íon positivo, o íon molecular. A molécula ionizada costuma ter energia sobrando e se quebra em fragmentos, e cada fragmento aparece no espectro.",
+   "dados": { "filamento": "tungstênio ou rênio", "potencial_de_aceleracao_V": 70, "eficiencia": "≈ 1 molécula em 1 milhão forma o íon molecular" },
+   "fontes": [
+    "Skoog p. 447–449 (fonte de íons por impacto de elétrons: elétrons emitidos de um filamento de tungstênio ou rênio e acelerados por ≈ 70 V; trajetórias de elétrons e moléculas em ângulo reto; íon molecular M⁺• (Eq. 20-2); apenas ≈ 1 molécula em 1 milhão ioniza; placas repulsoras com ≈ 5 V empurram os íons para a fenda de aceleração); Fig. 20-3, p. 448",
+    "Skoog p. 450–451 (fragmentação pronunciada: muitos picos ajudam a identificar o analito, mas o pico do íon molecular pode desaparecer)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] energia padrão de 70 eV e a comparação com 15 eV (briefing): o livro dá o potencial de ≈ 70 V; que 15 eV preserva o íon molecular não foi conferido no acervo",
+    "[PENDENTE_FONTE] filamento de W/Re e armadilha de elétrons (trap): o livro cita o filamento; a armadilha vem do briefing"
+   ],
+   "discussao": [
+    {
+     "titulo": "Por que há tantos picos",
+     "texto": "O elétron entrega muito mais energia do que o mínimo necessário para ionizar. O excesso quebra o íon molecular em pedaços carregados e neutros, e só os carregados chegam ao detector. A mesma molécula sempre se quebra do mesmo jeito sob as mesmas condições, e isso torna o padrão de picos uma espécie de impressão digital.",
+     "fontes": ["Skoog p. 450–451"]
+    }
+   ]
+  },
+  {
+   "id": "lentes_foco",
+   "grupo": "analisador",
+   "nome": "Placas aceleradoras e lentes",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Placas com uma abertura no centro, com tensões diferentes, empurram os íons para fora da região de ionização e os alinham num feixe que entra no analisador.",
+   "dados": { "tensao_de_extracao_V": "≈ 5" },
+   "fontes": [
+    "Skoog p. 449 (íons atraídos pela fenda da primeira placa aceleradora por ≈ 5 V entre a placa e os repulsores; Fig. 20-3)",
+    "Skoog p. 238 (nos quadrupolos, os íons são acelerados para o espaço entre as hastes por 5 a 10 V)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] número de placas e potenciais 'crescentes' (briefing): o desenho usa três placas por simplicidade"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "filtro_quadrupolo",
+   "grupo": "analisador",
+   "nome": "Filtro de massas quadrupolar",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Quatro hastes paralelas funcionam como um filtro: as hastes opostas ficam ligadas entre si; um par recebe tensão contínua positiva e o outro, negativa, com uma tensão alternada de radiofrequência somada, defasada de 180° entre os pares. Numa dada combinação de tensões, só íons de um valor estreito de m/z têm trajetória estável e atravessam; todos os outros crescem em oscilação, batem numa haste e se neutralizam.",
+   "dados": { "razao_V_U": "ligeiramente menor que 6", "resolucao": "íons que diferem de uma unidade de massa", "varredura": "menos de 100 ms para um espectro" },
+   "fontes": [
+    "Skoog p. 238–239 (analisador quadripolar: quatro hastes cilíndricas, pares opostos ligados entre si, um par ao lado positivo de uma fonte CC e o outro ao negativo, mais potenciais CA defasados de 180°; só íons com m/z dentro de um intervalo estreito chegam ao transdutor; resolve íons que diferem de uma unidade de massa; espectro em menos de 100 ms); Fig. 11-4",
+    "Skoog p. 239–240 (oscilações de amplitude finita ou que crescem sem limite; resolução máxima quando a razão CA/CC é ligeiramente menor que 6; varredura aumenta CA e CC juntos mantendo essa razão; CC de 0 a ≈ ±250 V; Fig. 11-5 a 11-7)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] hastes 'hiperbólicas' e a frequência de RF (briefing): o livro descreve hastes cilíndricas e não dá a frequência",
+    "[PENDENTE_FONTE] a proporção U = 0,125 V por unidade de m/z (ver 'modelo') foi lida da Fig. 11-7: CC de 0 a ≈ 250 V para m/z de 0 a 2000"
+   ],
+   "discussao": [
+    {
+     "titulo": "Um filtro, e não um prisma",
+     "texto": "O quadrupolo não separa todas as massas ao mesmo tempo: a cada instante deixa passar apenas uma. Para obter o espectro, as tensões CA e CC sobem juntas, mantendo a razão, e o filtro varre as massas uma a uma.",
+     "fontes": ["Skoog p. 238–240"]
+    }
+   ]
+  },
+  {
+   "id": "sistema_alto_vacuo",
+   "grupo": "vacuo",
+   "nome": "Sistema de vácuo",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Os íons precisam viajar sem bater em moléculas de ar. Um sistema de bombas tira quase todo o gás do interior, e a pressão do analisador fica muito baixa. Uma bomba mecânica de apoio faz o vácuo inicial, e a bomba turbomolecular leva ao vácuo muito alto.",
+   "dados": { "pressao_no_analisador_torr": "< 10⁻⁵" },
+   "fontes": [
+    "Skoog p. 451 (pressão da região do analisador mantida abaixo de 10⁻⁵ torr; bombeamento adicional na fonte)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] bomba turbomolecular com bomba mecânica de apoio (briefing): o livro fala em 'capacidade de bombeamento de vácuo', sem detalhar os tipos de bomba nessa página"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "multiplicador_eletrons",
+   "grupo": "deteccao",
+   "nome": "Multiplicador de elétrons",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Cada íon que chega bate numa superfície e arranca elétrons; esses elétrons são acelerados contra o próximo dínodo, que arranca mais, e assim por diante. Um único íon vira uma nuvem de elétrons, um pulso de corrente grande o bastante para medir.",
+   "dados": { "ganho_de_corrente": "≈ 10⁷", "dinodos": "até 20" },
+   "fontes": [
+    "Skoog p. 237–238 (multiplicador de elétrons de dínodo discreto: dínodos a potenciais sucessivamente mais altos, superfícies de Cu/Be, ganho de corrente de ≈ 10⁷ e até 20 dínodos; de dínodo contínuo: tubo de vidro em forma de trompa com 1,8 a 2 kV); Fig. 11-2, p. 237"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] 10⁶–10⁷ elétrons por íon (briefing): o livro dá o ganho de 10⁷ para o dínodo discreto"
+   ],
+   "discussao": []
+  }
+ ],
+ "modelo": {
+  "tipo": "quadrupolo",
+  "descricao": "Só passam os íons com |m/z − m/z_sintonizado| ≤ 0,5 (resolução unitária). U = 0,125·(m/z) V e V = 5,9·U (razão CA/CC ligeiramente menor que 6). Substância hipotética com íons e intensidades didáticos, por energia de ionização.",
+  "mz": { "min": 15, "max": 120, "passo": 1, "inicial": 91 },
+  "energias_eV": [70, 15],
+  "energia_inicial_eV": 70,
+  "U_V_por_mz": 0.125,
+  "razao_V_U": 5.9,
+  "janela_mz": 0.5,
+  "analito": { "formula": "C₇H₈", "M": 92 },
+  "ions": {
+   "70": [ { "mz": 92, "rel": 70, "nome": "íon molecular M⁺•" }, { "mz": 91, "rel": 100, "nome": "fragmento C₇H₇⁺" }, { "mz": 65, "rel": 10, "nome": "fragmento C₅H₅⁺" }, { "mz": 39, "rel": 9, "nome": "fragmento C₃H₃⁺" }, { "mz": 15, "rel": 2, "nome": "fragmento CH₃⁺" } ],
+   "15": [ { "mz": 92, "rel": 100, "nome": "íon molecular M⁺•" }, { "mz": 91, "rel": 25, "nome": "fragmento C₇H₇⁺" } ]
+  },
+  "fonte": "Skoog p. 238–240 (varredura com razão CA/CC constante, resolução unitária) e p. 447–451 (EI e fragmentação)",
+  "pendente": [
+   "[PENDENTE_FONTE] a substância C₇H₈, os íons e as intensidades relativas, a 70 eV e a 15 eV, são hipotéticos e didáticos (inspirados no briefing); não vêm de um espectro de referência do acervo",
+   "[PENDENTE_FONTE] U = 0,125 V por unidade de m/z, lido da Fig. 11-7 do Skoog; V = 5,9·U segue 'ligeiramente menor que seis' (p. 240)"
+  ]
+ },
+ "pendencias_gerais": [
+  "[PENDENTE_FONTE] posições, distâncias e tamanhos: o desenho é esquemático; o quadrupolo real tem hastes muito mais finas e longas em relação à caixa",
+  "Carcaça, base, painel e linha do íon são só estrutura (sem legenda)"
+ ]
+}

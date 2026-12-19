@@ -1,0 +1,230 @@
+{
+ "_leia": "Peças do espectrômetro FTIR com interferômetro de Michelson e acessório ATR (Equipamento 4). Modelo genérico, sem marca, sem amostra e sem espectro de experimento (isso fica na bancada). 'base': 'texto' (o livro descreve), 'figura' (só no diagrama) ou 'manual'. Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida no OCR de referencias-texto (pode errar ±1 página onde duas páginas aparecem juntas). Tudo revisao:'ia'; só o Gabriel marca 'autor'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
+ "revisao": "ia",
+ "fontes": {
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 7 p. 177–178; cap. 16 p. 350, 353–356; cap. 17 p. 376–377; cap. 18 p. 398)"
+ },
+ "instrumento": {
+  "nome": "Espectrômetro FTIR de feixe simples com interferômetro de Michelson e ATR (modelo didático genérico)",
+  "arranjo": "fonte térmica, colimador, divisor de feixe, espelho fixo e espelho móvel, laser de referência, cristal ATR, detector piroelétrico e computador que faz a transformada de Fourier",
+  "fonte": "Skoog Fig. 7-42, p. 177; Fig. 16-6 (p. 354–355) e Fig. 16-8 (p. 355–356); Fig. 17-11, p. 377 (ATR)",
+  "aviso": "As distâncias e os tamanhos dentro da caixa não têm fonte: o desenho é esquemático, e o curso do espelho móvel está muito exagerado para ser visto."
+ },
+ "ordem_do_feixe": [
+  "fonte_globar",
+  "espelho_colimador",
+  "divisor_feixe_kbr",
+  "espelho_fixo",
+  "espelho_movel_mancal",
+  "cristal_atr",
+  "detector_dtgs",
+  "processador_fft"
+ ],
+ "grupos": [
+  { "id": "fonte", "nome": "Fonte e óptica de entrada" },
+  { "id": "interferometro", "nome": "Interferômetro de Michelson" },
+  { "id": "amostragem", "nome": "Amostra e detecção" },
+  { "id": "dados", "nome": "Processamento" }
+ ],
+ "pecas": [
+  {
+   "id": "fonte_globar",
+   "grupo": "fonte",
+   "nome": "Fonte Globar (SiC aquecido)",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "É a lâmpada do infravermelho: uma barra de carbeto de silício aquecida por corrente elétrica que brilha como um corpo quente e emite radiação em todos os números de onda do infravermelho médio ao mesmo tempo, sem escolher nenhum. Quem escolhe é o interferômetro, adiante.",
+   "dados": { "material": "carbeto de silício (SiC)", "comprimento_mm": 50, "diametro_mm": 5, "temperatura_K": "1300 a 1500" },
+   "fontes": [
+    "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 350 (Globar: barra de SiC de 50 mm × 5 mm, aquecida a 1300–1500 K; coeficiente de resistência positivo; contatos refrigerados a água; mais intensa que a fonte de Nernst abaixo de 5 µm)",
+    "Skoog p. 355 (fontes dos instrumentos com transformada de Fourier são as mesmas dos dispersivos)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] temperatura de ≈ 1300 K do briefing: o livro dá a faixa 1300–1500 K; a faixa foi usada",
+    "[PENDENTE_FONTE] radiação 'sem janela, ou com purga seca': o livro não trata disso"
+   ],
+   "discussao": [
+    {
+     "titulo": "Por que uma fonte 'branca' no infravermelho",
+     "texto": "Como a fonte emite todos os números de onda juntos, o espectrômetro com transformada de Fourier mede todos de uma vez, em vez de varrer um de cada vez. A barra tem coeficiente de resistência positivo: se esquentar demais, a resistência sobe e a corrente cai, o que a estabiliza.",
+     "fontes": ["Skoog p. 350", "Skoog p. 353 (instrumentos com transformada de Fourier substituíram em grande parte os dispersivos)"]
+    }
+   ]
+  },
+  {
+   "id": "espelho_colimador",
+   "grupo": "fonte",
+   "nome": "Espelho colimador",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "O feixe que sai da fonte se abre. O colimador o transforma num feixe de raios paralelos, que é o que o interferômetro precisa para que todo o feixe tenha a mesma diferença de caminho. Para o infravermelho se usa espelho, porque o vidro comum absorve nessa região.",
+   "dados": {},
+   "fontes": [
+    "Skoog p. 177 (o feixe da fonte é colimado antes de atingir o divisor de feixe, Fig. 7-42)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] espelho parabólico fora de eixo e revestimento de ouro ou alumínio (briefing): o livro só diz que o feixe é colimado; a forma e o revestimento não foram conferidos",
+    "[PENDENTE_FONTE] por que o vidro não serve: afirmação geral não conferida nesta página do livro"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "divisor_feixe_kbr",
+   "grupo": "interferometro",
+   "nome": "Divisor de feixe",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Parte o feixe em dois, de potência aproximadamente igual: metade passa direto até o espelho móvel e metade é refletida até o espelho fixo. Na volta, o mesmo divisor junta os dois feixes de novo. É aí, na recombinação, que nasce a interferência que o detector mede.",
+   "dados": { "reflete_transmite": "≈ 50 % / ≈ 50 %", "material_ir_medio": "filme fino de germânio ou silício sobre KBr (ou CsI, CsBr, NaCl)" },
+   "fontes": [
+    "Skoog p. 177 (divide o feixe em dois de potência aproximadamente igual e os recombina; metade de cada feixe vai para a amostra e o detector, metade volta à fonte)",
+    "Skoog p. 354–355 (divisores de feixe: ≈ 50 % refletido e 50 % transmitido; filmes finos de germânio ou silício sobre iodeto ou brometo de césio, cloreto de sódio ou brometo de potássio)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] KBr higroscópico, que exige dessecante ou purga (briefing): o livro não afirma isso nestas páginas",
+    "[PENDENTE_FONTE] ângulo de 45° do divisor: o livro mostra o esquema, mas não dá o ângulo; o desenho usa 45° por simplicidade"
+   ],
+   "discussao": [
+    {
+     "titulo": "Só metade da luz é aproveitada",
+     "texto": "Na volta, o divisor reparte de novo cada feixe. Duas metades seguem para a amostra e o detector e duas voltam para a fonte. Só as duas que chegam ao detector servem para a análise, e a perda é aceita porque as outras duas carregam a mesma informação.",
+     "fontes": ["Skoog p. 177"]
+    }
+   ]
+  },
+  {
+   "id": "espelho_fixo",
+   "grupo": "interferometro",
+   "nome": "Espelho fixo",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Devolve ao divisor a metade do feixe que foi para ele, depois de percorrer sempre o mesmo caminho. É a régua de referência: o caminho do outro feixe é comparado com este.",
+   "dados": {},
+   "fontes": [
+    "Skoog p. 177 (um dos espelhos é fixo e o outro, móvel; Fig. 7-42)"
+   ],
+   "pendente": [],
+   "discussao": []
+  },
+  {
+   "id": "espelho_movel_mancal",
+   "grupo": "interferometro",
+   "nome": "Espelho móvel",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Anda para a frente e para trás, em velocidade constante. Cada deslocamento Δx alonga ou encurta em 2Δx o caminho da outra metade do feixe (ida e volta). Essa diferença de caminho, o retardo δ, decide se os dois feixes se somam ou se anulam no detector.",
+   "dados": { "retardo": "δ = 2Δx", "frequencia_do_sinal": "f = 2·v·ν̃", "curso_tipico_cm": "10 ou mais" },
+   "fontes": [
+    "Skoog p. 177–178 (movimento horizontal do espelho móvel; retardamento δ = 2(M − F); interferograma; Eq. 7-23 e 7-25: a frequência do sinal é proporcional ao número de onda)",
+    "Skoog p. 353 (velocidade constante e posição conhecida a cada instante; planaridade do espelho mantida em todo o curso de 10 cm ou mais; no IV médio exige mecanismo mais sofisticado que um parafuso micrométrico)",
+    "Skoog p. 354 (alinhamento: resolução de 0,1 a 1 cm⁻¹; para 0,01 cm⁻¹ usam-se três referências de laser)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] mancal pneumático ou linear sem atrito (briefing): o livro não especifica o tipo de mancal",
+    "[PENDENTE_FONTE] ±0,25 mm de curso do controle: valor didático do briefing; o livro cita cursos de 10 cm ou mais para alta resolução, e o desenho exagera o movimento para ele aparecer"
+   ],
+   "discussao": [
+    {
+     "titulo": "Do movimento do espelho ao sinal",
+     "texto": "Um ciclo completo do sinal no detector acontece quando o espelho anda meio comprimento de onda. Por isso o sinal oscila numa frequência f = 2·v·ν̃, muito mais baixa que a da luz: com v = 0,5 cm/s e ν̃ = 800 cm⁻¹ (exemplo calculado aqui), f = 800 Hz, uma frequência que um detector e um amplificador conseguem acompanhar.",
+     "fontes": ["Skoog p. 177–178 (Eq. 7-23 a 7-25)"]
+    },
+    {
+     "titulo": "Construtiva e destrutiva",
+     "texto": "Com os dois espelhos à mesma distância (δ = 0) os dois feixes estão em fase e a potência é máxima. Para uma luz de um só número de onda, δ igual a um número inteiro de comprimentos de onda dá interferência construtiva, e δ igual a meio comprimento de onda a mais dá interferência destrutiva.",
+     "fontes": ["Skoog p. 177"]
+    }
+   ]
+  },
+  {
+   "id": "laser_hene",
+   "grupo": "interferometro",
+   "nome": "Laser de He–Ne de referência",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Um laser de cor conhecida passa pelo mesmo interferômetro. Como seu comprimento de onda é preciso, o sinal que ele produz funciona como uma régua de franjas: a cada cruzamento por zero, o computador registra um ponto do interferograma. Assim os pontos ficam igualmente espaçados e a posição do espelho é conhecida com precisão.",
+   "dados": { "comprimento_de_onda_nm": 632.8, "numero_de_onda_cm-1": 15802 },
+   "fontes": [
+    "Skoog p. 353–354 (sistema de franjas de referência de laser de hélio/neônio: a onda cossenoidal vira onda quadrada e a amostragem ocorre a cada cruzamento por zero; o sinal também controla a velocidade do espelho)",
+    "Skoog p. 354–355 (Fig. 16-8: o feixe de laser é paralelo ao infravermelho e ambos passam por um único interferômetro)",
+    "Skoog p. 398 (laser de hélio-neônio, 632,8 nm); o número de onda 15 802 cm⁻¹ é 1/(632,8 nm), calculado aqui"
+   ],
+   "pendente": [],
+   "discussao": []
+  },
+  {
+   "id": "cristal_atr",
+   "grupo": "amostragem",
+   "nome": "Cristal de ATR",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "A amostra é apertada contra um cristal de índice de refração alto, e o feixe infravermelho reflete por dentro do cristal. Em cada reflexão, uma onda evanescente invade a amostra por alguns micrômetros e é absorvida nos números de onda em que a substância absorve. Quase não há preparo da amostra: nada de pastilha de KBr.",
+   "dados": { "materiais_citados_no_livro": "cristal misto de TlBr/TlI, germânio, seleneto de zinco", "penetracao": "alguns micrômetros" },
+   "fontes": [
+    "Skoog p. 376–377 (reflexão total atenuada; onda evanescente; Fig. 17-11)",
+    "Skoog p. 377 (cristal de índice alto, como TlBr/TlI, germânio ou ZnSe; várias reflexões internas; a radiação penetra só alguns micrômetros; amostra comprimida contra o cristal; espectros obtidos rapidamente com preparo mínimo)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] cristal de diamante, penetração de ≈ 0,5–2 µm e prensa de torque (briefing): o livro diz 'alguns micrômetros' e não cita diamante nem a prensa",
+    "[PENDENTE_FONTE] posição do acessório na frente do detector: o desenho segue a ideia geral do compartimento de amostra do livro"
+   ],
+   "discussao": [
+    {
+     "titulo": "Por que a absorbância não depende da espessura",
+     "texto": "Como a onda evanescente só alcança alguns micrômetros dentro da amostra, a absorbância depende do ângulo de incidência, mas não da espessura da amostra. Os mesmos picos aparecem que num espectro de transmissão, com intensidades relativas um pouco diferentes.",
+     "fontes": ["Skoog p. 377"]
+    }
+   ]
+  },
+  {
+   "id": "detector_dtgs",
+   "grupo": "amostragem",
+   "nome": "Detector piroelétrico",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Transforma a potência do feixe que chega em sinal elétrico. É piroelétrico: o cristal responde a variações de temperatura, e ele é rápido o bastante para seguir as oscilações que o interferômetro produz. Detectores térmicos comuns são lentos demais para isso.",
+   "dados": { "material": "sulfato de triglicina", "regiao": "infravermelho médio" },
+   "fontes": [
+    "Skoog p. 355 (transdutores térmicos são lentos para instrumentos com transformada de Fourier; transdutores piroelétricos de sulfato de triglicina são muito usados no infravermelho médio; fotocondutores de MCT ou InSb, refrigerados com nitrogênio líquido, para mais sensibilidade ou resposta mais rápida)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] 'deuterado' (DTGS) e a faixa de frequência de áudio (briefing): o livro cita o sulfato de triglicina, sem tratar do deutério"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "processador_fft",
+   "grupo": "dados",
+   "nome": "Conversor A/D e transformada de Fourier",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "O detector entrega um interferograma: potência em função do retardo. O computador o digitaliza, a cada marca do laser, e faz a transformada de Fourier para obter o espectro, potência em função do número de onda. Para tirar o efeito do aparelho, mede-se antes um interferograma de referência (em geral o ar), depois o da amostra, e se faz a razão entre os espectros.",
+   "dados": { "faixa_ir_medio_cm-1": "4000 a 400" },
+   "fontes": [
+    "Skoog p. 353 (instrumentos com transformada de Fourier e interferômetro de Michelson)",
+    "Skoog p. 355–356 (procedimento típico: interferograma de referência, soma de 20 ou 30 varreduras, depois a amostra; razão dos espectros dá a transmitância)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] faixa 4000–400 cm⁻¹ como saída deste aparelho: faixa convencional do IV médio, não conferida nestas páginas"
+   ],
+   "discussao": []
+  }
+ ],
+ "modelo": {
+  "tipo": "michelson",
+  "descricao": "Retardo δ = 2Δx e sinal no detector I(δ) = I₀·[1 + cos(2π·ν̃·δ)]/2 (normalizado: I/I₀ vai de 0 a 1). Modo monocromático: um só ν̃. Modo multifrequência: média de três ν̃ (soma de cossenos).",
+  "deslocamento_mm": { "min": -0.25, "max": 0.25, "passo": 0.0005, "inicial": 0 },
+  "numero_onda_mono_cm": 800,
+  "numeros_onda_multi_cm": [800, 1200, 1700],
+  "laser_numero_onda_cm": 15802,
+  "fonte": "Skoog p. 177–178 (δ = 2(M − F), interferograma cossenoidal, f = 2v·ν̃)",
+  "pendente": [
+    "[PENDENTE_FONTE] os números de onda 800, 1200 e 1700 cm⁻¹ são escolhas didáticas, não de um aparelho nem de uma substância",
+    "[PENDENTE_FONTE] a forma I₀[1 + cos(2πν̃δ)] está no briefing; o livro mostra a curva cossenoidal (p. 177) sem esta equação exata"
+  ]
+ },
+ "pendencias_gerais": [
+  "[PENDENTE_FONTE] distâncias internas da bancada óptica: o desenho segue a ordem das peças de Skoog Fig. 7-42 e 16-8, com medidas esquemáticas",
+  "Carcaça, base e painel são só estrutura (sem legenda)"
+ ]
+}

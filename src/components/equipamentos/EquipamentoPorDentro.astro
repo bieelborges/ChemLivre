@@ -122,7 +122,13 @@ const textosCaminho = { nome: nomeCaminho, inicio: inicioCaminho, fim: fimCaminh
   import type { Modelo, ModeloAtivo } from './modelos/tipos';
   import { espectrofotometro } from './modelos/espectrofotometro';
   import { phmetro } from './modelos/phmetro';
-  const MODELOS: Record<string, Modelo> = { espectrofotometro, phmetro };
+  import { faas } from './modelos/faas';
+  import { ftir } from './modelos/ftir';
+  import { clae } from './modelos/clae';
+  import { cg } from './modelos/cg';
+  import { ms } from './modelos/ms';
+  import { rmn } from './modelos/rmn';
+  const MODELOS: Record<string, Modelo> = { espectrofotometro, phmetro, faas, ftir, clae, cg, ms, rmn };
 
   type Info = { nome: string; funcao: string; fontes: string[]; base: string; discussao: Secao[] };
   type Secao = { titulo: string; texto: string; passos?: string[]; fontes: string[] };

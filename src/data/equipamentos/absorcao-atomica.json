@@ -1,0 +1,100 @@
+{
+  "_leia": "Peças do espectrômetro de absorção atômica em chama (FAAS) da página 'Equipamentos por dentro' (Equipamento 3). Modelo genérico, sem marca, sem amostra real nem curva de calibração (isso é da bancada). 'base': 'texto' = o livro descreve. Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida em referencias-texto (OCR). Tudo revisao:'ia'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
+  "revisao": "ia",
+  "fontes": {
+    "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 9, p. 194–204)"
+  },
+  "instrumento": {
+    "nome": "Espectrômetro de absorção atômica em chama, feixe simples (modelo didático genérico)",
+    "arranjo": "lâmpada de cátodo oco, modulador (chopper), atomizador de chama de fluxo laminar, monocromador de rede e fotomultiplicadora",
+    "fonte": "Skoog p. 201–203 e Fig. 9-13a, p. 203 (instrumento de feixe simples); Fig. 9-5, p. 196 (queimador de fluxo laminar)",
+    "aviso": "As medidas, as distâncias entre as peças e a forma da chama não têm fonte: o desenho é esquemático e a página avisa isso."
+  },
+  "ordem_do_feixe": ["lampada_catodo_oco", "chopper_modulador", "chama_atomizadora", "monocromador", "fotomultiplicadora_pmt"],
+  "grupos": [
+    { "id": "fonte", "nome": "Fonte de linha" },
+    { "id": "atomizacao", "nome": "Atomização (amostra → átomos livres)" },
+    { "id": "deteccao", "nome": "Seleção e detecção" }
+  ],
+  "modelo": {
+    "tipo": "beer_atomica",
+    "descricao": "A = k·b·c (lei de Beer na chama); T = 10^−A. Sem chopper, a emissão da chama chega ao detector como sinal contínuo e esconde parte da absorção: T_lida = (T + e)/(1 + e).",
+    "concentracao_mg_L": { "min": 0, "max": 5, "passo": 0.1, "inicial": 1 },
+    "fenda_cm": [5, 10],
+    "fenda_inicial_cm": 10,
+    "k_L_mg_cm": 0.01,
+    "emissao_chama_relativa": 0.1,
+    "fonte": "Forma A = k·b·c: Skoog cap. 9 (lei de Beer na atomização, p. 200–201) e Skoog, Fundamentos de Química Analítica, 8ª ed., cap. 28. Efeito do chopper: Skoog p. 202 (modulação elimina a emissão da chama).",
+    "pendente": [
+      "[PENDENTE_FONTE] k = 0,010 L·mg⁻¹·cm⁻¹ (Cu, 324,8 nm; A ≈ 0,10 para 1,0 mg/L e b = 10 cm): valor didático do briefing; a sensibilidade real depende do aparelho, da chama e da linha",
+      "[PENDENTE_FONTE] e = 0,10 (emissão da chama = 10 % da potência da lâmpada): valor ilustrativo, sem fonte"
+    ]
+  },
+  "pecas": [
+    {
+      "id": "lampada_catodo_oco", "grupo": "fonte", "nome": "Lâmpada de cátodo oco", "base": "texto", "revisao": "ia",
+      "funcao": "Tubo selado com um gás inerte a baixa pressão. Entre o ânodo e um cátodo cilíndrico feito do metal que se quer medir, a descarga arranca átomos do cátodo e os excita; ao voltarem ao estado fundamental eles emitem linhas muito estreitas, que são as mesmas que os átomos do analito absorvem na chama. Por isso cada elemento pede a sua lâmpada (algumas têm vários metais no cátodo).",
+      "dados": { "largura_da_linha_de_absorcao_nm": "0,002 a 0,005", "gas": "inerte (Ne ou Ar), baixa pressão" },
+      "fontes": ["Skoog p. 201 (linhas de absorção de 0,002 a 0,005 nm; fontes de linha)", "Skoog p. 201–202 e Fig. 9-11, p. 202 (lâmpada de cátodo oco: sputtering e emissão)"],
+      "pendente": ["[PENDENTE_FONTE] pressão do gás de enchimento (briefing: 1–5 torr) e tipo de gás (Ne ou Ar) não conferidos nas páginas lidas", "[PENDENTE_FONTE] ânodo de tungstênio e janela de quartzo (briefing): não conferidos"],
+      "discussao": []
+    },
+    {
+      "id": "chopper_modulador", "grupo": "fonte", "nome": "Chopper (modulador)", "base": "texto", "revisao": "ia",
+      "funcao": "Disco metálico com quadrantes retirados, girando a velocidade constante, que liga e desliga o feixe da lâmpada numa frequência conhecida. A chama também emite luz, mas de forma contínua; como só o sinal da lâmpada pisca, o eletrônico consegue separar os dois e descartar a emissão da chama. Tente desligá-lo no controle da página.",
+      "dados": { "efeito": "separa o sinal alternado da lâmpada do sinal contínuo da chama" },
+      "fontes": ["Skoog p. 202 (\"Modulação da Fonte\": disco com quadrantes removidos entre a fonte e a chama)", "Skoog p. 203 (eletrônica que discrimina o sinal modulado do contínuo)"],
+      "pendente": ["[PENDENTE_FONTE] frequência de modulação típica: não conferida"],
+      "discussao": []
+    },
+    {
+      "id": "nebulizador_camara", "grupo": "atomizacao", "nome": "Nebulizador e câmara de mistura", "base": "texto", "revisao": "ia",
+      "funcao": "O fluxo do oxidante puxa a solução da amostra por um tubo fino e a quebra em um aerossol. Na câmara, o aerossol se mistura ao combustível e bate em placas defletoras: as gotas grandes escorrem para o fundo e saem pelo dreno; só as menores seguem para o queimador. Por isso só uma pequena fração da amostra chega à chama.",
+      "dados": { "dreno": "recolhe o excesso de amostra para um recipiente de descarte" },
+      "fontes": ["Skoog p. 196–197 e Fig. 9-5, p. 196 (nebulizador de tubo concêntrico, placas defletoras, dreno)"],
+      "pendente": ["[PENDENTE_FONTE] arranjo do dreno em U sifonado (briefing): não conferido nas páginas lidas", "[PENDENTE_FONTE] fração da amostra que chega à chama: não conferida"],
+      "discussao": [
+        { "titulo": "Risco da câmara", "texto": "A mistura combustível–oxidante dentro da câmara pode ser explosiva e entrar em ignição se os fluxos forem baixos demais (refluxo da chama). Por isso o queimador do livro tem orifícios de segurança.", "fontes": ["Skoog p. 197"] }
+      ]
+    },
+    {
+      "id": "queimador_fenda_laminar", "grupo": "atomizacao", "nome": "Queimador de fluxo laminar", "base": "texto", "revisao": "ia",
+      "funcao": "Cabeça com uma fenda comprida por onde sai a mistura gasosa. A chama fica longa e estática, e o feixe da lâmpada corre ao longo dela: quanto maior o caminho dentro da chama, maior a absorção. A fenda de 5 ou 10 cm é o caminho óptico b da lei de Beer neste aparelho.",
+      "dados": { "comprimento_da_chama_cm": "5 ou 10" },
+      "fontes": ["Skoog p. 196–197 e Fig. 9-5, p. 196 (queimador de fluxo laminar: chama de 5 ou 10 cm; mais sensibilidade e reprodutibilidade)"],
+      "pendente": ["[PENDENTE_FONTE] material da cabeça (titânio, no briefing): não conferido"],
+      "discussao": []
+    },
+    {
+      "id": "chama_atomizadora", "grupo": "atomizacao", "nome": "Chama atomizadora", "base": "texto", "revisao": "ia",
+      "funcao": "Aqui a amostra vira átomos. O solvente evapora, o sólido seco se volatiliza e as moléculas se dissociam em átomos livres neutros no estado fundamental, que absorvem a linha da lâmpada. A região entre as zonas de combustão é a mais rica em átomos livres e a mais usada. Ar–acetileno chega a 2 100–2 400 °C; óxido nitroso–acetileno, a 2 600–2 800 °C, para amostras mais refratárias.",
+      "dados": { "ar_acetileno_C": "2100–2400", "oxido_nitroso_acetileno_C": "2600–2800" },
+      "fontes": ["Skoog p. 194–195 e Fig. 9-1, p. 195 (processos na atomização)", "Skoog p. 195, Tabela 9-1 (temperaturas das chamas); Fig. 9-2, p. 196 (regiões da chama)"],
+      "pendente": ["[PENDENTE_FONTE] formato e altura da chama desenhada: esquemáticos"],
+      "discussao": [
+        { "titulo": "Do íon ao átomo", "texto": "Solução → aerossol → partículas secas → moléculas gasosas → átomos livres (e, em parte, íons). Só os átomos livres do estado fundamental absorvem; por isso a temperatura e a razão combustível/oxidante importam.", "fontes": ["Skoog p. 194–195, Fig. 9-1"] }
+      ]
+    },
+    {
+      "id": "monocromador", "grupo": "deteccao", "nome": "Monocromador de rede", "base": "texto", "revisao": "ia",
+      "funcao": "Fenda, rede de difração e outra fenda isolam a linha escolhida das demais linhas da lâmpada e da luz da chama. A largura de banda do aparelho é bem maior que a largura da linha atômica, mas a especificidade vem da lâmpada: só o elemento certo absorve a linha dela.",
+      "dados": { "tipo": "rede simples" },
+      "fontes": ["Skoog p. 202 (instrumentos capazes de isolar a linha escolhida; monocromadores UV/visível)", "Skoog p. 203 e Fig. 9-13a (espectrofotômetro de rede simples)"],
+      "pendente": ["[PENDENTE_FONTE] disposição interna das fendas e da rede: esquemática"],
+      "discussao": []
+    },
+    {
+      "id": "fotomultiplicadora_pmt", "grupo": "deteccao", "nome": "Fotomultiplicadora", "base": "texto", "revisao": "ia",
+      "funcao": "Transdutor que converte a luz em corrente elétrica, com ganho muito alto. A eletrônica pega só a parte do sinal que pisca na frequência do chopper e a compara com a leitura sem amostra: a razão entre as duas dá a transmitância e, em seguida, a absorbância A = −log T.",
+      "dados": { "saida": "T e A = −log T" },
+      "fontes": ["Skoog p. 203 (fotomultiplicadoras como transdutores; sistema que discrimina o sinal modulado do contínuo)", "Skoog p. 203 e Fig. 9-13a (ajuste de 100 % T com o branco; leitura da amostra)"],
+      "pendente": ["[PENDENTE_FONTE] detalhes do amplificador síncrono (lock-in) no aparelho de feixe simples: o livro o descreve no de feixe duplo (p. 204)"],
+      "discussao": []
+    }
+  ],
+  "pendencias_gerais": [
+    "[PENDENTE_FONTE] medidas do desenho (comprimento das peças, distâncias, tamanho da chama): esquemáticas, sem fonte",
+    "Base, suportes e o recipiente do dreno são só estrutura (sem legenda)",
+    "Sem amostra, curva de calibração nem elemento real: isso fica na bancada"
+  ]
+}

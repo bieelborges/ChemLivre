@@ -1,0 +1,60 @@
+---
+// cromatografo-gasoso.astro — "Equipamentos por dentro": cromatógrafo a gás com FID (Equipamento 6).
+// Equipamento genérico: sem amostra e sem cromatograma de experimento (isso fica na bancada).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
+import figuraSvg from '../../components/ilustracoes/cg-por-dentro.svg?raw';
+import dados from '../../data/equipamentos/cromatografo-gasoso.json';
+
+const descricao =
+  'Cromatógrafo a gás com detector de chama, peça por peça: mude a temperatura do forno e a velocidade do gás e veja o tempo de retenção e a eficiência da coluna.';
+const m = dados.modelo;
+---
+
+<BaseLayout titulo="Cromatógrafo a gás (CG-FID) por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <p class="voltar"><a href={url('/equipamentos')}>← Todos os equipamentos</a></p>
+    <h1>Cromatógrafo a gás (CG-FID) por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <AvisoRevisao />
+    <EquipamentoPorDentro
+      dados={dados}
+      figuraSvg={figuraSvg}
+      modelo="cg"
+      titulo="Cromatógrafo a gás com detector de chama, por dentro"
+      subtitulo="Modelo didático genérico, com a ordem das peças do Skoog (Fig. 27-1, 27-3 e 27-6)."
+      cantoTitulo="CG · FID"
+      leituraInicial="CG em corte"
+      descricaoFigura="Figura do cromatógrafo a gás em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      caminho={dados.ordem_do_fluxo}
+      nomeCaminho="Caminho do gás"
+      inicioCaminho="é onde o gás de arraste começa"
+      fimCaminho="o sinal acaba aqui, já convertido em cromatograma"
+    >
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">Temperatura do forno: <output data-forno-saida>100 °C</output></span>
+        <input type="range" data-forno min={m.temperatura_C.min} max={m.temperatura_C.max} step={m.temperatura_C.passo} value={m.temperatura_C.inicial} aria-label="Temperatura do forno, de 80 a 260 graus Celsius" />
+      </label>
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">Velocidade do gás (u): <output data-velocidade-saida>30 cm/s</output></span>
+        <input type="range" data-velocidade min={m.velocidade_cm_s.min} max={m.velocidade_cm_s.max} step={m.velocidade_cm_s.passo} value={m.velocidade_cm_s.inicial} aria-label="Velocidade linear do gás de arraste, de 10 a 80 centímetros por segundo" />
+      </label>
+      <Fragment slot="avisos">
+        <strong>Aproximado:</strong> a ordem das peças segue o livro (Skoog, Fig. 27-1, 27-3 e 27-6); posições e tamanhos dentro da caixa não têm fonte.
+        O tempo de retenção é de uma substância <em>hipotética</em>: ln k = a + b/T, t₀ = L/u e tR = t₀(1 + k); a altura de prato segue a equação de van Deemter,
+        H = A + B/u + C·u (Skoog, Eq. 26-19), com coeficientes didáticos e A = 0 para coluna aberta. Ao abrir, o tampo, o painel e a parede somem e as peças se separam.
+      </Fragment>
+    </EquipamentoPorDentro>
+    <p class="legenda">
+      O mesmo tipo de aparelho é usado em vários experimentos; a amostra, a coluna escolhida e o cromatograma ficam na bancada, não aqui.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .voltar { margin: 0; }
+</style>

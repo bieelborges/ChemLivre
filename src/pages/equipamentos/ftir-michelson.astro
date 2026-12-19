@@ -1,0 +1,78 @@
+---
+// ftir-michelson.astro — "Equipamentos por dentro": espectrômetro FTIR com interferômetro de Michelson e ATR (Equipamento 4).
+// Equipamento genérico: sem amostra e sem espectro de experimento (isso fica na bancada).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
+import figuraSvg from '../../components/ilustracoes/ftir-por-dentro.svg?raw';
+import dados from '../../data/equipamentos/ftir-michelson.json';
+
+const descricao =
+  'Espectrômetro FTIR peça por peça: mexa o espelho do interferômetro de Michelson e veja o sinal subir e cair antes de virar espectro.';
+const m = dados.modelo;
+---
+
+<BaseLayout titulo="FTIR com interferômetro de Michelson por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <p class="voltar"><a href={url('/equipamentos')}>← Todos os equipamentos</a></p>
+    <h1>FTIR com interferômetro de Michelson por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <AvisoRevisao />
+    <EquipamentoPorDentro
+      dados={dados}
+      figuraSvg={figuraSvg}
+      modelo="ftir"
+      titulo="Espectrômetro FTIR com ATR, por dentro"
+      subtitulo="Modelo didático genérico, com a ordem das peças de Skoog (Fig. 7-42, 16-8 e 17-11)."
+      cantoTitulo="FTIR · IV médio"
+      leituraInicial="FTIR em corte"
+      descricaoFigura="Figura do espectrômetro FTIR em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral. O controle de deslocamento move o espelho do interferômetro."
+      caminho={dados.ordem_do_feixe}
+      nomeCaminho="Caminho do feixe"
+      inicioCaminho="é onde a radiação nasce"
+      fimCaminho="o sinal acaba aqui e é convertido em espectro"
+    >
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">Deslocamento do espelho móvel (Δx): <output data-dx-saida>0,0000 mm</output></span>
+        <input type="range" data-dx min={m.deslocamento_mm.min} max={m.deslocamento_mm.max} step={m.deslocamento_mm.passo} value={m.deslocamento_mm.inicial} aria-label="Deslocamento do espelho móvel, de menos 0,25 a mais 0,25 milímetro" />
+      </label>
+      <div slot="controles" class="ctl" role="group" aria-label="Tipo de radiação na fonte">
+        <span class="ctl-nome">Radiação</span>
+        <div class="modos">
+          <button type="button" data-modo="mono" aria-pressed="true">Um só número de onda</button>
+          <button type="button" data-modo="multi" aria-pressed="false">Vários números de onda</button>
+        </div>
+      </div>
+      <div slot="controles" class="ctl">
+        <span class="ctl-nome">Sinal no detector (interferograma): potência × retardo</span>
+        <svg viewBox="0 0 300 60" class="interf" role="img" aria-label="Curva do interferograma; a linha vertical marca o retardo atual">
+          <line x1="150" y1="0" x2="150" y2="60" class="eixo" />
+          <path data-interf-curva fill="none" />
+          <line data-interf-marca x1="150" y1="0" x2="150" y2="60" class="marca" />
+        </svg>
+      </div>
+      <Fragment slot="avisos">
+        <strong>Aproximado:</strong> a ordem das peças segue o livro (Skoog, Fig. 7-42, 16-8 e 17-11); as distâncias dentro da caixa não têm fonte e o curso do espelho
+        está muito exagerado para aparecer. A curva é a resposta ideal I/I₀ = [1 + cos(2π·ν̃·δ)]/2, com retardo δ = 2Δx; os números de onda do modelo
+        (800, 1200 e 1700 cm⁻¹) são escolhas didáticas, sem fonte. Ao abrir, o tampo, o painel e a parede somem, e o divisor, o ATR e a placa eletrônica se separam.
+      </Fragment>
+    </EquipamentoPorDentro>
+    <p class="legenda">
+      O mesmo tipo de aparelho é usado em vários experimentos; a amostra e o espectro medido ficam na bancada, não aqui.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .voltar { margin: 0; }
+  .modos { display: flex; gap: var(--espaco-2); flex-wrap: wrap; }
+  .modos button { padding: 0.35rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .modos button[aria-pressed='true'] { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+  .interf { width: 100%; max-width: 360px; height: auto; }
+  .interf path { stroke: currentColor; stroke-width: 1; }
+  .interf .eixo { stroke: currentColor; opacity: 0.25; }
+  .interf .marca { stroke: var(--destaque); stroke-width: 1.5; }
+</style>
