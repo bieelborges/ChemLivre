@@ -1,0 +1,153 @@
+{
+  "_leia": "Dados da bancada A-2 (padronização de NaOH com KHP e titulação do H₃PO₄). Constantes químicas vêm de src/data/analitica-volumetria-acido-base.json (famílias 'biftalato' e 'fosforico', indicadores). Aqui ficam só as escolhas da simulação, os textos e as peças.",
+  "fonte_geral": "Skoog et al., Fundamentos de Química Analítica (Fund8), caps. 14–16; Skoog et al., Princípios de Análise Instrumental (Inst5), cap. 23 (eletrodo de vidro); CRC Handbook 84ª ed.; páginas conforme cada item",
+  "revisao": "ia",
+  "reagentes": {
+    "khp": { "massa_molar_g_mol": 204.2, "protons": 1, "fonte": "Skoog-Fund8 p. 441 (padrão primário, 1:1 com OH⁻)", "revisao": "ia" },
+    "h3po4": { "pKa": [2.16, 7.21, 12.32], "ka": [7.11e-3, 6.32e-8, 4.5e-13], "fonte": "Ka: Skoog-Fund8 p. 405; pKa: CRC-84 p. 8-43", "revisao": "ia" },
+    "acido_ftalico": { "pKa": [2.943, 5.432], "fonte": "CRC-84 p. 8-45", "revisao": "ia" },
+    "indicadores": { "bromocresol": "verde de bromocresol, pH 3,8–5,4, amarelo → azul", "fenolftaleina": "fenolftaleína, pH 8,3–10,0, incolor → rosa", "fonte": "Skoog-Fund8 Tab. 14.1 p. 377", "revisao": "ia" },
+    "massas_khp_protocolo": { "valor": "[PENDENTE_FONTE]", "nota": "As massas do protocolo (Seção 37D) estão só no CD-ROM do livro; a simulação usa a massa para gastar 35–45 mL de base 0,1 mol/L.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
+    "fonte": "escolhas do site para a simulação (declaradas aqui)",
+    "revisao": "ia",
+    "c_naoh_real_mol_L": 0.1043,
+    "c_h3po4_mol_L": 0.1,
+    "volume_alicuota_h3po4_mL": 20,
+    "agua_h3po4_mL": 30,
+    "agua_khp_mL": 50,
+    "volume_bureta_mL": 50,
+    "massa_khp_min_g": 0.7,
+    "massa_khp_max_g": 0.95,
+    "massa_khp_alvo_g": 0.82,
+    "massa_vidro_relogio_g": 18.4213,
+    "fracao_naoh_carbonatado": 0.08,
+    "erro_bolha_mL": 0.25,
+    "erro_paralaxe_mL": 0.12,
+    "volume_gota_mL": 0.05,
+    "jorro_acima_de_abertura": 0.6,
+    "desvio_phmetro_sem_calibrar": 0.45,
+    "ruido_phmetro": 0.012,
+    "tampoes_calibracao": [7.0, 4.01],
+    "ph_residuo_min": 6,
+    "ph_residuo_max": 8,
+    "rsd_aceitavel_pct": 1.0,
+    "erro_aceitavel_pct": 5
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "titulado", "nome": "soluções tituladas (KHP/NaOH e H₃PO₄/NaOH, com traços de indicador)", "tratamento": "levar a pH 6–8 e colocar na bombona A (ácidos/bases aquosos)", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
+      { "id": "indicadores", "nome": "solução de indicador em etanol (fenolftaleína)", "tratamento": "bombona B (orgânicos não halogenados); não vai à pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "biftalato de potássio (KHP)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=potassium%20hydrogen%20phthalate" },
+      { "nome": "hidróxido de sódio (solução 0,1 mol/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20hydroxide" },
+      { "nome": "ácido fosfórico (solução 0,1 mol/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=phosphoric%20acid" },
+      { "nome": "verde de bromocresol (solução em etanol)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=bromocresol%20green" },
+      { "nome": "fenolftaleína (solução em etanol)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=phenolphthalein" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json.",
+    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819 (béquer forma baixa)", "fonte": "[PENDENTE_FONTE] 100 mL: Ø 50 × 70 mm é a medida usual; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "tampoes_calibracao": [4.01, 7.0], "fonte": "[PENDENTE_FONTE] pHmetro de bancada e eletrodo combinado genéricos; tampões 7,00 e 4,01", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "bureta": { "volume_mL": 50, "altura_ponta_ao_tampo_cm": 24, "nota": "50 mL, divisão de 0,1 mL; a ponta fica acima da boca do erlenmeyer sobre a chapa", "fonte": "ver pecas-chapa-bureta.json (ISO 385, classe A)", "revisao": "ia" },
+    "rotulos_frascos": {
+      "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
+      "itens": [
+        { "alvo": "frasco-khp", "nome": "Biftalato de potássio (KHP)", "formula": "KHC8H4O4", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação GHS (link PubChem)", "revisao": "ia" },
+        { "alvo": "frasco-naoh", "nome": "NaOH ≈ 0,1 mol/L", "formula": "NaOH(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída; o sólido é corrosivo", "revisao": "ia" },
+        { "alvo": "frasco-h3po4", "nome": "H₃PO₄ 0,1000 mol/L", "formula": "H3PO4(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-bcg", "nome": "Verde de bromocresol", "formula": "C21H14Br4O5S", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] solução em etanol", "revisao": "ia" },
+        { "alvo": "frasco-pp", "nome": "Fenolftaleína", "formula": "C20H14O4", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] solução em etanol", "revisao": "ia" }
+      ]
+    },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "H₃PO₄ em três etapas",
+        "curto": "Três Ka, mas só dois saltos: Ka₁/Ka₂ > 10⁴ e Ka₃ ≈ Kw. Por isso V₂ = 2 V₁.",
+        "texto": "O ácido fosfórico perde um próton por vez: $\\ce{H3PO4 <=> H2PO4- + H+}$, $\\ce{H2PO4- <=> HPO4^2- + H+}$ e $\\ce{HPO4^2- <=> PO4^3- + H+}$, com $K_{a1} = 7{,}11\\times10^{-3}$, $K_{a2} = 6{,}32\\times10^{-8}$ e $K_{a3} = 4{,}5\\times10^{-13}$ (pKa 2,16; 7,21; 12,32).\nDois pontos finais separados pedem $K_{a1}/K_{a2} > 10^4$; aqui a razão passa de $10^5$. O terceiro próton é tão fraco que $K_{a3}$ fica perto de $K_w$: a própria água compete e não aparece salto. Resultado: $V_2 = 2\\,V_1$.",
+        "fonte": "Ka: Skoog-Fund8 p. 405 e regra de separação p. 420; pKa: CRC-84 p. 8-43",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Menisco e paralaxe",
+        "curto": "Olho na altura do menisco. Por baixo o valor lido sobe; por cima, desce. Bolha na ponta: V lido maior.",
+        "texto": "Leia a bureta com o olho na altura do menisco (a parte de baixo da curva). Olhando por baixo, o valor lido sobe; olhando por cima, desce (Fig. 2.21, p. 43).\nUma bolha de ar na ponta faz o nível cair sem sair líquido: o volume lido fica maior que o volume entregue. Solte o ar antes de zerar.\nBureta classe A: ±0,03 mL (25 mL) e ±0,05 mL (50 mL).",
+        "fonte": "Skoog-Fund8 p. 41 e Fig. 2.21 p. 43; ISO 385",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "CO₂ e o NaOH",
+        "curto": "NaOH absorve CO₂ do ar. Com fenolftaleína o carbonato gasta 1 H⁺, não 2: V₁ e V₂ saem da razão 1:2.",
+        "texto": "O NaOH do frasco absorve CO₂ do ar: $\\ce{CO2 + 2 OH- -> CO3^2- + H2O}$.\nCom fenolftaleína (pH 8,3–10,0) o $\\ce{CO3^2-}$ só chega a $\\ce{HCO3-}$ e gasta 1 H⁺ em vez de 2; com verde de bromocresol (pH 3,8–5,4) gasta os 2. Por isso, com base carbonatada, $V_1$ e $V_2$ deixam de ficar na razão 1:2.\nGuarde a solução em frasco de plástico bem fechado: vidro esmerilhado emperra com a base.",
+        "fonte": "Skoog-Fund8 p. 439–441",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "A célula de vidro",
+        "curto": "≈ 59 mV por unidade de pH a 25 °C. Calibrar com 2 tampões fixa a reta deste eletrodo.",
+        "texto": "O eletrodo de vidro gera uma diferença de potencial que varia com o pH: a 25 °C, cerca de $59{,}16\\ \\text{mV}$ por unidade (equação de Nernst).\nCalibrar com dois tampões (7,00 e 4,01) fixa a reta deste eletrodo. Sem calibrar, o visor sai deslocado em pH, embora o volume do salto não mude.",
+        "fonte": "Skoog-Inst5 p. 532–536",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias.",
+    "cartoes": [
+      {
+        "id": "m-padrao",
+        "tipo": "metodologia",
+        "pergunta": "Por que o NaOH é padronizado com KHP em vez de pesar a massa exata de NaOH?",
+        "cenarios": [
+          { "texto": "O NaOH sólido absorve água e CO₂ do ar; a massa pesada não é confiável. O KHP é puro e estável.", "correto": true, "porque": "Padrão primário: pureza alta, estável ao ar, massa molar grande (204,2 g/mol) e reação 1:1 com OH⁻ (Skoog-Fund8 p. 441)." },
+          { "texto": "Porque o KHP é mais barato que o NaOH.", "correto": false, "porque": "Custo não entra na decisão; o que importa é saber exatamente quanto de base há na solução." },
+          { "texto": "Porque o NaOH não reage com ácidos fracos.", "correto": false, "porque": "O NaOH reage bem com ácidos fracos; o problema é a incerteza sobre a quantidade de NaOH na massa pesada." }
+        ],
+        "explicacao": "Por isso a solução de NaOH é preparada aproximada e padronizada depois. Ela também não fica em vidro esmerilhado: a base ataca o vidro e emperra a tampa; use plástico bem fechado (Skoog-Fund8 p. 439–441)."
+      },
+      {
+        "id": "t-saltos",
+        "tipo": "teoria",
+        "pergunta": "O H₃PO₄ tem três prótons. Por que a curva de titulação mostra só dois saltos de pH?",
+        "cenarios": [
+          { "texto": "O terceiro próton é tão fraco (Ka₃ ≈ 10⁻¹³, perto de Kw) que a água compete e não há salto.", "correto": true, "porque": "Para haver ponto final nítido o ácido precisa ser forte o bastante frente à água; com Ka₃ ≈ Kw o pH nem chega a variar de forma abrupta." },
+          { "texto": "O NaOH da bureta acaba antes do terceiro ponto.", "correto": false, "porque": "A bureta de 50 mL ainda teria volume; o limite é químico, não de volume." },
+          { "texto": "Os três prótons são trocados de uma só vez.", "correto": false, "porque": "Os três Ka são muito diferentes (pKa 2,16; 7,21; 12,32): os prótons saem em etapas separadas." }
+        ],
+        "explicacao": "Com só dois saltos, $V_2 = 2\\,V_1$. Um desvio dessa razão denuncia erro de bancada, como base carbonatada (Skoog-Fund8 p. 420 e 439–440)."
+      },
+      {
+        "id": "m-bolha",
+        "tipo": "metodologia",
+        "pergunta": "Ficou uma bolha de ar na ponta da bureta e você anotou V pela diferença de leituras. O que acontece?",
+        "cenarios": [
+          { "texto": "O V lido fica maior que o V realmente entregue.", "correto": true, "porque": "O nível cai quando o ar sai da ponta, mas nenhum líquido foi para o frasco; a diferença de leituras superestima V." },
+          { "texto": "O V lido fica menor que o V entregue.", "correto": false, "porque": "A bolha ocupa espaço da ponta; ao sair, o nível desce sem entregar líquido, o que aumenta a leitura." },
+          { "texto": "Nada muda, porque o ar não pesa.", "correto": false, "porque": "A leitura depende do volume de líquido que sai do tubo, e o ar na ponta muda esse balanço." }
+        ],
+        "explicacao": "O mesmo vale para a paralaxe: olhando por baixo do menisco, a leitura sobe; por cima, desce (Fig. 2.21, p. 43). Em ambos os casos o V superestimado leva a uma concentração calculada errada."
+      }
+    ],
+    "revisao": "ia"
+  }
+}

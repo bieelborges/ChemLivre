@@ -1,0 +1,49 @@
+---
+// titulacao-acido-base.astro — Bancada A-2 do laboratório virtual:
+// padronização do NaOH com KHP e titulação do H₃PO₄ (visual e potenciométrica).
+// A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena
+// (ilha BancadaTitulacao, carrega ao aparecer na tela). Estado: em breve (conferência pendente).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaTitulacao from '../../components/lab/bancada/BancadaTitulacao.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Titulação ácido-base: NaOH padronizado e H₃PO₄" descricao="Padronize o NaOH com biftalato de potássio e titule o ácido fosfórico, visualmente e com pHmetro, vendo os dois saltos da curva.">
+  <div class="container pagina">
+  <h1>Titulação ácido-base: NaOH padronizado e H₃PO₄</h1>
+  <p class="texto"><span class="etiqueta-em-breve">Em breve: aguardando conferência</span> Padronizar o NaOH com KHP e titular o H₃PO₄ com dois indicadores e com o pHmetro, até ver os dois saltos da curva.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaTitulacao client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/titulacao-acido-base.json</code> (provisórios, <code>revisao: ia</code>). A concentração real do NaOH, a fração carbonatada e os erros de bureta são escolhas didáticas da simulação; as massas de KHP do protocolo do livro estão <code>[PENDENTE_FONTE]</code>.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+  .etiqueta-em-breve {
+    display: inline-block;
+    margin-right: var(--espaco-2);
+    padding: 2px var(--espaco-3);
+    border-radius: var(--raio-pilula);
+    background: var(--aviso-suave);
+    color: var(--aviso);
+    font-size: var(--tamanho-legenda);
+    font-weight: 600;
+  }
+</style>
