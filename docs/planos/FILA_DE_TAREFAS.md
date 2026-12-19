@@ -39,7 +39,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 
 # FILA AUTÔNOMA (19/12/2026) — o Claude trabalha sozinho, nesta ordem
 
-> Decisão do Gabriel (19/12/2026): ele fica fora por um longo período. Uma tarefa agendada (`fila-autonoma-chemlivre`) roda a cada hora e faz **a próxima tarefa `[ ]` desta lista**. Se o limite de tokens acabar, a tarefa fica pela metade e a rodada seguinte, depois que o limite voltar, a retoma. Ajustes visuais finos ficam para quando todas as trilhas estiverem prontas.
+> Decisão do Gabriel (19/12/2026): ele fica fora por um longo período. Ele roda no terminal `./ferramentas/rodar-fila.sh` (guia: `docs/planos/COMO_RODAR_A_FILA.md`), que faz **a próxima tarefa `[ ]` desta lista**, uma por vez. Se o limite de tokens acabar, o script espera e tenta de novo, e a rodada retoma a tarefa `[~]`. Ajustes visuais finos ficam para quando todas as trilhas estiverem prontas.
 
 ## Protocolo de cada rodada (obrigatório)
 1. **Trava:** se `.fila-autonoma.lock` existir com menos de 3 h, encerre sem fazer nada, porque outra rodada está trabalhando. Senão, crie ou atualize a trava com a data e hora.

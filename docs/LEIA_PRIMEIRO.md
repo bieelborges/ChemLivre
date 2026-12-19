@@ -4,6 +4,7 @@
 
 | Tarefa | Leia |
 |---|---|
+| Rodar a fila sozinha no terminal | `docs/planos/COMO_RODAR_A_FILA.md` |
 | Começar sessão | `docs/PONTO_DE_PARADA.md` + `npm run status`; próxima tarefa em `docs/planos/FILA_DE_TAREFAS.md` |
 | Qualquer tela ou figura | `docs/regras/UX_VISUAL.md`, `docs/regras/ESTILO_ILUSTRACAO.md` |
 | Planejar visual, interação, motion ou achar livro/imagem que falta | `docs/regras/INSPIRACOES.md` |
