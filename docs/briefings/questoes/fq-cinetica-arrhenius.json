@@ -1,0 +1,78 @@
+[
+  {
+    "id": "bancada-fq1-q01",
+    "tipo": "multipla",
+    "modulo": "cinetica-integrada-e-mecanismos-complexos",
+    "enunciado": "Em um experimento de relógio químico iodeto–persulfato conduzido a 298 K com força iônica constante (mantida com KNO₃) e mesma quantidade fixa de Na₂S₂O₃ limitante, a corrida padrão levou 48,0 s para azular. Numa segunda corrida à mesma temperatura, dobrou-se apenas [I⁻]₀ (reduzindo KNO₃ para manter μ igual) e o tempo até o aparecimento da cor azul caiu para 24,1 s. Que conclusão cinética decorre desse resultado?",
+    "alternativas": [
+      {
+        "texto": "A velocidade inicial dobrou quando [I⁻]₀ dobrou, indicando reação de primeira ordem em relação ao íon iodeto.",
+        "correta": true,
+        "porque": "Correta: como o número de mols de tiossulfato consumidos até a viragem é idêntico nas duas corridas, v₀ ∝ 1/Δt; a queda de 48,0 s para 24,1 s significa aumento de ≈ 2,0 vezes em v₀ ao dobrar [I⁻]₀, logo 2^m ≈ 2 ⇒ ordem parcial m = 1."
+      },
+      {
+        "texto": "A reação é de ordem zero em relação ao iodeto porque o iodeto consumido é regenerado pelo tiossulfato.",
+        "correta": false,
+        "porque": "Incorreta: a regeneração de I⁻ pelo S₂O₃²⁻ mantém [I⁻] praticamente constante ao longo da janela Δt de uma corrida, mas aumentar [I⁻]₀ entre corridas distintas ainda acelera a etapa lenta se I⁻ participar do estado de transição."
+      },
+      {
+        "texto": "A ordem parcial em relação ao iodeto é 2, pois a constante de velocidade k duplicou ao dobrar [I⁻]₀.",
+        "correta": false,
+        "porque": "Incorreta: dobrar a velocidade ao dobrar a concentração corresponde a expoente 1 (2¹ = 2), não 2 (2² = 4); além disso, k depende da temperatura e não da concentração do reagente."
+      },
+      {
+        "texto": "O tempo caiu à metade porque o tiossulfato passou a reagir diretamente com o amido em excesso de iodeto.",
+        "correta": false,
+        "porque": "Incorreta: o amido forma complexo colorido apenas com tri-iodeto/I₂ após o consumo total do tiossulfato; ele não reage diretamente com S₂O₃²⁻."
+      }
+    ],
+    "dicas": [
+      "Lembre que, para uma mesma quantidade de tiossulfato limitante, a velocidade inicial média é inversamente proporcional ao tempo Δt.",
+      "Calcule a razão (1/24,1) / (1/48,0) e compare com a razão das concentrações iniciais de I⁻."
+    ],
+    "resolucao": "Com Δ[S₂O₃²⁻] fixo entre as corridas, v₀ = [S₂O₃²⁻]₀/(2 Δt). Reduzir Δt de 48,0 s para 24,1 s duplica v₀ (fator 1,99) quando [I⁻]₀ duplica, confirmando ordem parcial igual a 1 em I⁻ (Atkins-FQ8 Cap. 22, p. 794–797).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 22, Seção 22.2, p. 794–797"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq1-q02",
+    "tipo": "multipla",
+    "modulo": "dinamica-de-reacao-eyring-e-catalise",
+    "enunciado": "Para uma reação bimolecular estudada em solução entre 288 K e 318 K, a regressão linear de Arrhenius ln(k / L mol⁻¹ s⁻¹) × (10³ K / T) forneceu coeficiente angular igual a −6,25. Em seguida, os mesmos dados foram plotados segundo Eyring como ln(k / T) × (10³ K / T). Qual é a relação correta entre a energia de ativação E_a e a entalpia de ativação Δ‡H° a 298 K?",
+    "alternativas": [
+      {
+        "texto": "E_a ≈ 52,0 kJ mol⁻¹ e Δ‡H° = E_a − RT ≈ 49,5 kJ mol⁻¹, pois em solução a barreira de entalpia de ativação é menor que E_a por uma parcela térmica RT ≈ 2,48 kJ mol⁻¹.",
+        "correta": true,
+        "porque": "Correta: pela equação de Arrhenius, E_a = −(inclinação) × R × 10³ K = 6,25 × 8,3145 × 10³ J mol⁻¹ = 51,97 kJ mol⁻¹; na teoria do estado de transição em fase líquida (Atkins-FQ8 p. 884), E_a = Δ‡H° + RT, logo Δ‡H° = 51,97 − 2,48 = 49,49 kJ mol⁻¹."
+      },
+      {
+        "texto": "E_a e Δ‡H° são numericamente idênticas em qualquer temperatura porque o termo pré-exponencial k_B T/h não depende de T.",
+        "correta": false,
+        "porque": "Incorreta: o fator pré-exponencial da equação de Eyring é diretamente proporcional a T, o que introduz a diferença RT entre E_a e Δ‡H° quando se deriva ln k em relação a 1/T."
+      },
+      {
+        "texto": "Δ‡H° é maior que E_a por 2RT porque duas moléculas reagem para formar o complexo ativado.",
+        "correta": false,
+        "porque": "Incorreta: o termo 2RT só aparece em fase gasosa para reação bimolecular (E_a = Δ‡H° + 2RT, com Δ‡n = −1); em solução condensada a variação de volume é desprezível e E_a = Δ‡H° + RT."
+      },
+      {
+        "texto": "A inclinação negativa −6,25 indica uma reação com barreira de ativação negativa, cuja velocidade diminui quando se aquece o banho.",
+        "correta": false,
+        "porque": "Incorreta: no gráfico de ln k × 1/T, o coeficiente angular vale −E_a/R; portanto, inclinação negativa (−6,25) significa E_a > 0 e crescimento exponencial de k com o aumento de T."
+      }
+    ],
+    "dicas": [
+      "Multiplique o módulo da inclinação (6,25 × 10³ K) por R = 8,3145 J K⁻¹ mol⁻¹.",
+      "Lembre da diferença entre ln k e ln(k/T) ao derivar em relação a 1/T."
+    ],
+    "resolucao": "Da reta ln k × (10³ K/T), E_a = 6,25 × 8,3145 kJ mol⁻¹ = 52,0 kJ mol⁻¹. Pela relação de Eyring em solução, Δ‡H° = E_a − RT = 52,0 − 2,48 = 49,5 kJ mol⁻¹ (Atkins-FQ8 Cap. 22.5 p. 808 e Cap. 24.5 p. 884).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 22 p. 807–808 e Cap. 24 p. 883–884"
+    },
+    "revisao": "ia"
+  }
+]

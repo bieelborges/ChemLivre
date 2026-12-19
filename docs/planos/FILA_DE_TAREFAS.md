@@ -53,7 +53,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 - [x] A1 `bancada-organica-extracao-acido-base.md` — commit `cbd4189` (54 linhas; questões em `questoes/organica-extracao-acido-base.json`)
 - [x] A2 `bancada-organica-sintese-aas.md` — commit `523b275` (53 linhas; questões em `questoes/organica-sintese-aas.json`)
 - [x] A3 `bancada-organica-aldolica-cruzada.md` — commit `24d58ad` (55 linhas; questões em `questoes/organica-aldolica-cruzada.json`)
-- [ ] A4 `bancada-fq-cinetica-arrhenius.md`
+- [~] A4 `bancada-fq-cinetica-arrhenius.md` — em andamento: lendo briefing e reescrevendo no formato A-2
 - [ ] A5 `bancada-fq-diagrama-ternario.md`
 - [ ] A6 `bancada-fq-corrosao-galvanica.md`
 - [ ] A7 `bancada-bioquimica-cinetica-enzimatica.md`

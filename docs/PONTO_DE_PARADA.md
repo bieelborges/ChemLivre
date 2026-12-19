@@ -10,7 +10,7 @@
 - **Docs reorganizados em 19/12/2026** (`regras/`, `moldes/`, `planos/`, `arquivo/`); sem commit.
 
 ## Fila autônoma
-- A1 (`cbd4189`), A2 e A3 feitas. Próxima: A4 em `docs/planos/FILA_DE_TAREFAS.md`.
+- A1 (`cbd4189`), A2, A3 e A4 feitas. Próxima: A5 em `docs/planos/FILA_DE_TAREFAS.md`.
 
 ## Próxima tarefa
 - **Fila completa e pedidos prontos: `docs/planos/FILA_DE_TAREFAS.md`.** Começar pelo bloco 0 (commit dos docs, ficha de referência por equipamento) e depois 1.1 CG.
