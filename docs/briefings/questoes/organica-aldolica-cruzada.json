@@ -1,0 +1,40 @@
+[
+  {
+    "id": "bancada-o3-q01",
+    "tipo": "multipla",
+    "modulo": "condensacoes-carbonilicas-e-michael",
+    "enunciado": "Na preparação da dibenzalacetona (234,29 g mol⁻¹) a partir de benzaldeído (106,12 g mol⁻¹; d = 1,040 g cm⁻³) e propanona (58,08 g mol⁻¹) em meio de NaOH/etanol-água, um estudante empregou exatamente 0,040 mol de benzaldeído e 0,040 mol de propanona (razão molar 1:1) em vez da razão recomendada de 2:1. Qual é a consequência química mais provável observada na CCD e no espectro de ¹H-RMN do material bruto?",
+    "alternativas": [
+      {
+        "texto": "Formação substancial do monoaduto benzalacetona (1:1), detectável por uma segunda mancha na CCD e pelo aparecimento de um singleto de metila (–COCH₃) no ¹H-RMN, além de menor rendimento e depressão no ponto de fusão da dibenzalacetona.",
+        "correta": true,
+        "porque": "Correta: a síntese da dibenzalacetona consome 2 mols de benzaldeído para cada 1 mol de propanona; em razão 1:1, o benzaldeído é o reagente limitante (no máximo 0,020 mol de dibenzalacetona se a reação fosse completa, ou mistura estatística entre propanona remanescente, benzalacetona 1:1 e dibenzalacetona), deixando benzalacetona (que preserva o grupo –COCH₃) como contaminante principal."
+      },
+      {
+        "texto": "Formação exclusiva de produtos de autocondensação do benzaldeído consigo mesmo (benzoína e benzila), pois o NaOH promove dimerização de aldeídos aromáticos.",
+        "correta": false,
+        "porque": "Incorreta: o benzaldeído não possui hidrogênios α para formar enolato; a condensação benzoínica exige catálise específica por íon cianeto (ou carbeno tiazólio) atuando por inversão de polaridade, não ocorrendo com NaOH diluído nas condições da aldólica."
+      },
+      {
+        "texto": "Formação do mesmo rendimento teórico em massa de dibenzalacetona (0,040 mol), pois o etanol do solvente fornece os carbonos faltantes.",
+        "correta": false,
+        "porque": "Incorreta: o etanol atua como cossolvente (e base conjugada minoritária em equilíbrio), não sendo oxidado a acetaldeído nem incorporado ao esqueleto C₁₇H₁₄O da dibenzalacetona."
+      },
+      {
+        "texto": "Nenhuma reação ocorrerá porque o excesso de propanona protona o enolato formado e paralisa o ataque nucleofílico.",
+        "correta": false,
+        "porque": "Incorreta: a propanona (pKa = 19,3) é menos ácida que a água/etanol (pKa ~15,7–16,0), portanto o equilíbrio de enolização continua operando normalmente em presença de NaOH, apenas gerando grande proporção do monoaduto 1:1."
+      }
+    ],
+    "dicas": [
+      "Escreva a estequiometria balanceada entre benzaldeído e propanona para formar dibenzalacetona (C₁₇H₁₄O).",
+      "Compare a estrutura do monoaduto benzalacetona (C₆H₅CH=CHCOCH₃) com a da dibenzalacetona simétrica."
+    ],
+    "resolucao": "Como cada mol de dibenzalacetona exige 2 mols de benzaldeído e 1 mol de propanona, a razão 1:1 torna o benzaldeído insuficiente para converter todos os grupos α-metílicos, acumulando o intermediário monocondensado benzalacetona (C₆H₅CH=CHCOCH₃), identificável na CCD e pelo sinal metílico no ¹H-RMN (McMurry-7, p. 885; Bruice-3, p. 471–472; CRC-Org #585, #4507).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "McMurry-7, p. 885; Bruice-3, p. 471–472; CRC-Org #585, #4507"
+    },
+    "revisao": "ia"
+  }
+]
