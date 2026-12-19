@@ -1,0 +1,69 @@
+---
+// espectrofotometro.astro — "Equipamentos por dentro": espectrofotômetro de feixe único (Fase 4.2).
+// Decisões do Gabriel (27/11/2026): sem rolagem com GSAP (a figura abre sozinha ao aparecer) e sem ligação com curvas de
+// experimento aqui: o equipamento é genérico; curva de calibração e dados ficam na bancada.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
+import figuraSvg from '../../components/ilustracoes/espectrofotometro-por-dentro.svg?raw';
+import dados from '../../data/equipamentos/espectrofotometro.json';
+
+const descricao =
+  'Espectrofotômetro de feixe único, peça por peça: abra o aparelho e veja o caminho da luz, da lâmpada à fotocélula.';
+const grade = dados.grade_lambda;
+const FEIXE = {
+  id: 'feixe',
+  nome: 'Feixe de luz',
+  funcao: 'O caminho da luz, na ordem do diagrama do Skoog (Fig. 13-17b): lâmpada, condensadora, fenda de entrada, objetiva, rede, de volta pela objetiva, fenda de saída, controle de luz, cubeta, bloqueador, filtro e fotocélula. Depois da rede as cores se separam; só a faixa escolhida passa pela fenda de saída.',
+  fontes: ['Skoog Fig. 13-17b, p. 294'],
+};
+// Caminho da LUZ (as 11 primeiras do diagrama do Skoog); o que vem depois (amplificador, medidor) é o caminho do SINAL.
+const caminho = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('amplificador'));
+---
+
+<BaseLayout titulo="Espectrofotômetro por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <p class="voltar"><a href={url('/equipamentos')}>← Todos os equipamentos</a></p>
+    <h1>Espectrofotômetro por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <AvisoRevisao />
+    <EquipamentoPorDentro
+      dados={dados}
+      figuraSvg={figuraSvg}
+      modelo="espectrofotometro"
+      titulo="Espectrofotômetro de feixe único, por dentro"
+      subtitulo="Modelo didático genérico, com a ordem óptica do Spectronic 20 (Skoog, Fig. 13-17b)."
+      cantoTitulo="Feixe único · 340–950 nm"
+      leituraInicial="espectrofotômetro em corte"
+      descricaoFigura="Figura do espectrofotômetro em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      decorativas={['medidor']}
+      caminho={caminho}
+      nomeCaminho="Caminho da luz"
+      inicioCaminho="é onde a luz nasce"
+      fimCaminho="a luz acaba aqui e vira sinal elétrico (segue ao amplificador)"
+      extraPeca={FEIXE}
+    >
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">Comprimento de onda (λ): <output data-lambda-saida>550 nm</output></span>
+        <input type="range" data-lambda min={grade.min_nm} max={grade.max_nm} step={grade.passo_nm} value="550" aria-label="Comprimento de onda em nanômetros" />
+      </label>
+      <Fragment slot="avisos">
+    <strong>Aproximado:</strong> a ordem das peças é a do diagrama do livro; as distâncias entre elas não são publicadas, então as
+    posições no desenho são aproximadas. As ranhuras da rede estão só indicadas (a densidade do Spectronic 20 não tem fonte).
+    O desenho segue o Spectronic 20 original, com fotocélula a vácuo; o 20+ tem detector de estado sólido (Skoog, p. 293).
+    O mostrador desenhado é o digital do 20D+, como na bancada 3D; o 20+ tem medidor analógico.
+    As aberturas das fendas estão exageradas para a banda de 20 nm ficar visível. A rotação da rede é ilustrativa. Ao abrir, a carcaça (tampo, painel e paredes) some para mostrar o interior, e os controles e a cubeta se separam do lugar de origem.
+      </Fragment>
+    </EquipamentoPorDentro>
+    <p class="legenda">
+      O mesmo tipo de aparelho é usado em vários experimentos. Na <a href={url('/laboratorio/co-acac3')}>bancada do [Co(acac)₃]</a> você o opera medindo uma curva de calibração.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .voltar { margin: 0; }
+</style>

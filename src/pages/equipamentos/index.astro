@@ -1,0 +1,69 @@
+---
+// index.astro — catálogo de "Equipamentos por dentro". Cada aparelho tem a sua página (/equipamentos/<slug>), todas montadas
+// pelo mesmo componente EquipamentoPorDentro.astro. Novos aparelhos entram aqui como `em-breve` até o Gabriel conferir.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+
+const descricao =
+  'Como funcionam os instrumentos do laboratório, peça por peça: abra o aparelho, clique numa peça e leia o que ela faz, com a fonte.';
+
+const equipamentos = [
+  {
+    slug: 'espectrofotometro',
+    nome: 'Espectrofotômetro de feixe único',
+    tecnica: 'Espectrometria óptica',
+    resumo: 'Do filamento da lâmpada à fotocélula: fendas, rede de difração, cubeta e o caminho da luz, com o comprimento de onda ao seu controle.',
+    modelo: 'Lei de Beer–Lambert (λ e feixe)',
+    area: 'elementos',
+    estado: 'disponivel',
+  },
+  {
+    slug: 'phmetro-e-eletrodo-vidro',
+    nome: 'pHmetro e eletrodo de vidro',
+    tecnica: 'Potenciometria',
+    resumo: 'O bulbo de vidro, a solução interna, a referência de Ag/AgCl e a junção; veja como o pH e a temperatura viram milivolts.',
+    modelo: 'Equação de Nernst (pH e T)',
+    area: 'redox',
+    estado: 'em-breve',
+  },
+] as const;
+---
+
+<BaseLayout titulo="Equipamentos por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <h1>Equipamentos por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <AvisoRevisao />
+    <ul class="grade">
+      {equipamentos.map((e) => (
+        <li class="cartao" data-area={e.area}>
+          <div class="topo">
+            <span class="etiqueta">{e.tecnica}</span>
+            {e.estado === 'em-breve' && <span class="estado legenda">Em breve</span>}
+          </div>
+          <h2 class="titulo"><a href={url(`/equipamentos/${e.slug}`)}>{e.nome}</a></h2>
+          <p>{e.resumo}</p>
+          <p class="legenda">Modelo ao vivo: {e.modelo}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="legenda">
+      Os aparelhos são genéricos, sem marca, e servem a vários experimentos. A calibração e os dados ficam nas <a href={url('/laboratorio')}>bancadas do laboratório</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .cartao { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-4); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-md); }
+  .topo { display: flex; justify-content: space-between; gap: var(--espaco-2); flex-wrap: wrap; }
+  .etiqueta { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .estado { color: var(--texto-secundario); }
+  .titulo { margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .titulo a { color: var(--texto); text-decoration: none; }
+  .titulo a:hover, .titulo a:focus-visible { color: var(--destaque); text-decoration: underline; }
+  .cartao p { margin: 0; }
+</style>

@@ -1,87 +1,86 @@
 ---
-// EspectrofotometroPorDentro.astro — a figura "por dentro" do espectrofotômetro (Fase 4.2, registro B).
+// EquipamentoPorDentro.astro — motor GENÉRICO da figura "por dentro" (Fase 4.2, registro B): serve a qualquer aparelho.
 //
-// Para que serve: mostra o aparelho em corte, desenhado em SVG isométrico (gerado por
-// ferramentas/gerar-espectrofotometro.mjs). Cada peça do desenho tem um `data-id` igual ao `id` do arquivo
-// src/data/equipamentos/espectrofotometro.json: o NOME, a FUNÇÃO e a FONTE que o aluno lê vêm de lá,
-// nunca do desenho. Se a peça não tem fonte, ela não aparece no desenho como fato.
+// Entrada (props): o JSON do aparelho (src/data/equipamentos/<slug>.json), o SVG gerado por ferramentas/gerar-<slug>.mjs
+// (importado com ?raw pela página) e o nome do `modelo` ao vivo (adaptador em ./modelos/). Cada peça do desenho tem
+// `data-id` igual ao `id` do JSON: NOME, FUNÇÃO e FONTE vêm de lá, nunca do desenho.
+// O que é específico de um aparelho (λ e feixe do espectrofotômetro, Nernst do pHmetro) fica no adaptador e nos
+// controles passados pelo slot "controles"; o resto (desmontar, zoom, legenda arrastável, ‹ ›, teclado) é igual para todos.
 //
 // Como o aluno usa (tudo dentro do quadro):
-//  1. o aparelho nasce FECHADO e ABRE SOZINHO quando a figura entra na tela; ao abrir, a carcaça (paredes, tampo, painel, visor)
-//     some e a câmera se aproxima das peças de dentro; os controles e a cubeta se separam do lugar de origem. O botão pequeno
-//     do canto ("Montar de novo") e o clique/Enter na figura fecham e abrem de novo à vontade;
-//  2. desmontado: clicar numa peça AMPLIA a peça e abre a LEGENDA no próprio quadro (nome, função, fonte);
-//  3. a legenda pode ser ARRASTADA (ou movida com as setas, quando o cabeçalho dela está em foco) e tem ‹ › para
-//     passar à peça vizinha e ✕ para voltar; clicar no fundo ou Esc também volta à vista geral.
-//  4. CONTROLE: o botão de λ (controle deslizante de 5 em 5 nm, ou arrastando o botão do tampo) gira o botão, o came e a rede e
-//     recorta o leque de cores na fenda de saída (banda de 20 nm). O ângulo da rede é ilustrativo (sem fonte para o real).
-//  5. A legenda de cada peça diz em que ETAPA do caminho da luz ela está (de onde a luz vem e para onde segue) e traz as
-//     discussões do JSON (`discussao`): por que tungstênio e as outras fontes (lâmpada), as três leituras (fotocélula) e como o
-//     sinal vira número e gráfico (amplificador). Tudo com fonte e página.
-//  Só as peças que importam à teoria e ao experimento têm legenda; carcaça, tampo, chassi, painel, visor e cabo são só estrutura.
-// Teclado: Enter desmonta/monta; setas ‹ › escolhem a peça seguinte/anterior; Esc volta. A lista completa das peças
-// fica recolhida ("Lista de peças") para leitores de tela e para quem prefere escolher por nome.
-import figuraSvg from '../ilustracoes/espectrofotometro-por-dentro.svg?raw';
+//  1. o aparelho nasce FECHADO e ABRE SOZINHO quando a figura entra na tela; ao abrir, a carcaça some e a câmera se aproxima
+//     das peças de dentro. O botão do canto ("Montar de novo") e o clique/Enter na figura fecham e abrem à vontade;
+//  2. desmontado: clicar numa peça AMPLIA a peça e abre a LEGENDA (nome, função, fonte); a legenda é arrastável (ou setas
+//     com o cabeçalho em foco), tem ‹ › e "Ver tudo"; clicar no fundo ou Esc volta à vista geral;
+//  3. a legenda diz em que ETAPA do caminho principal a peça está e traz as `discussao` do JSON, cada uma com fonte e página.
+//  Só as peças que importam à teoria e ao experimento têm legenda; carcaça, tampo, chassi, braço e visor são só estrutura.
 import '../ilustracoes/iso-kit.css';
-import dados from '../../data/equipamentos/espectrofotometro.json';
 
-// Peças que o desenho tem só como estrutura (sem função didática): não têm legenda nem clique.
-// O feixe de luz é o único "genérico" que fica, porque é o caminho óptico, o centro da teoria.
-const FEIXE = {
-  nome: 'Feixe de luz',
-  funcao: 'O caminho da luz, na ordem do diagrama do Skoog (Fig. 13-17b): lâmpada, condensadora, fenda de entrada, objetiva, rede, de volta pela objetiva, fenda de saída, controle de luz, cubeta, bloqueador, filtro e fotocélula. Depois da rede as cores se separam; só a faixa escolhida passa pela fenda de saída.',
-};
+interface Props {
+  dados: any;
+  figuraSvg: string;
+  titulo: string;
+  subtitulo: string;
+  modelo: string; // chave do adaptador em ./modelos/
+  cantoFig?: string;
+  cantoTitulo: string;
+  leituraInicial: string;
+  descricaoFigura: string;
+  decorativas?: string[]; // têm dado no JSON, mas não são clicáveis
+  caminho: string[]; // ordem do caminho principal (luz, sinal...) usada em "etapa n de N"
+  nomeCaminho?: string; // "Caminho da luz", "Caminho do sinal"
+  fimCaminho?: string; // texto da última etapa
+  inicioCaminho?: string; // texto da primeira etapa
+  extraPeca?: { id: string; nome: string; funcao: string; fontes: string[] }; // peça "genérica" só do diagrama (ex.: feixe)
+  controlesExtra?: string; // chave do JSON com controles externos (opcional)
+}
+const { dados, figuraSvg, titulo, subtitulo, modelo, cantoFig = 'Fig 1', cantoTitulo, leituraInicial, descricaoFigura,
+  decorativas = [], caminho, nomeCaminho = 'Caminho da luz', fimCaminho = '', inicioCaminho = '', extraPeca, controlesExtra = 'controles_externos' } = Astro.props;
 
 type Secao = { titulo: string; texto: string; passos?: string[]; fontes: string[] };
 const mapa: Record<string, { nome: string; funcao: string; fontes: string[]; base: string; discussao: Secao[] }> = {};
-const DECORATIVAS = new Set(['medidor']); // tem dado no JSON, mas o visor não é clicável (decisão do Gabriel, 27/11/2026)
+const DECORATIVAS = new Set(decorativas);
 for (const p of dados.pecas) {
   if (!DECORATIVAS.has(p.id)) mapa[p.id] = { nome: p.nome, funcao: p.funcao, fontes: p.fontes, base: p.base, discussao: (p as { discussao?: Secao[] }).discussao ?? [] };
 }
-for (const c of dados.controles_externos) {
-  mapa[c.id] = { nome: c.nome, funcao: c.funcao, fontes: c.fontes, base: c.base, discussao: [] };
-}
-mapa.feixe = { ...FEIXE, fontes: ['Skoog Fig. 13-17b, p. 294'], base: 'texto', discussao: [] };
+const externos: any[] = dados[controlesExtra] ?? [];
+for (const c of externos) mapa[c.id] = { nome: c.nome, funcao: c.funcao, fontes: c.fontes, base: c.base, discussao: [] };
+if (extraPeca) mapa[extraPeca.id] = { nome: extraPeca.nome, funcao: extraPeca.funcao, fontes: extraPeca.fontes, base: 'texto', discussao: [] };
 
-// Ordem de navegação (‹ › e setas): caminho da luz, depois controles externos, depois o feixe.
+// Ordem de navegação (‹ › e setas): peças, depois controles externos, depois a peça extra.
 const ordem = [
-  ...dados.pecas.map((p) => p.id).filter((id) => !DECORATIVAS.has(id)),
-  ...dados.controles_externos.map((c) => c.id),
-  'feixe',
+  ...dados.pecas.map((p: any) => p.id).filter((id: string) => !DECORATIVAS.has(id)),
+  ...externos.map((c) => c.id),
+  ...(extraPeca ? [extraPeca.id] : []),
 ];
-const grade = dados.grade_lambda;
-// Caminho da LUZ (as 11 primeiras do diagrama do Skoog); o que vem depois (amplificador, medidor) é o caminho do SINAL.
-const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('amplificador'));
+const textosCaminho = { nome: nomeCaminho, inicio: inicioCaminho, fim: fimCaminho };
 ---
 
-<section class="por-dentro" data-por-dentro data-pecas={JSON.stringify(mapa)} data-ordem={JSON.stringify(ordem)} data-luz={JSON.stringify(caminhoLuz)} data-grade={JSON.stringify(grade)} aria-labelledby="t-por-dentro">
+<section class="por-dentro" data-por-dentro data-modelo={modelo} data-pecas={JSON.stringify(mapa)} data-ordem={JSON.stringify(ordem)} data-luz={JSON.stringify(caminho)} data-textos-caminho={JSON.stringify(textosCaminho)} data-dados={JSON.stringify(dados)} data-leitura-inicial={leituraInicial} aria-labelledby="t-por-dentro">
   <div class="cabeca">
     <div>
-      <h2 id="t-por-dentro">Espectrofotômetro de feixe único, por dentro</h2>
-      <p class="sub">Modelo didático genérico, com a ordem óptica do Spectronic 20 (Skoog, Fig. 13-17b).</p>
+      <h2 id="t-por-dentro">{titulo}</h2>
+      <p class="sub">{subtitulo}</p>
     </div>
   </div>
 
   <div class="controles" role="group" aria-label="Controles do aparelho">
-    <label class="ctl">
-      <span class="ctl-nome">Comprimento de onda (λ): <output data-lambda-saida>550 nm</output></span>
-      <input type="range" data-lambda min={grade.min_nm} max={grade.max_nm} step={grade.passo_nm} value="550" aria-label="Comprimento de onda em nanômetros" />
-    </label>
+    <slot name="controles" />
   </div>
 
   <div class="quadro" data-quadro>
     <div class="cantos">
-      <span class="canto c-fig" aria-hidden="true">Fig 1</span>
-      <span class="canto c-titulo" aria-hidden="true">Feixe único · 340–950 nm</span>
+      <span class="canto c-fig" aria-hidden="true">{cantoFig}</span>
+      <span class="canto c-titulo" aria-hidden="true">{cantoTitulo}</span>
       <button type="button" class="canto c-dica" data-alternar data-dica>Desmontar</button>
-      <span class="canto c-leitura" data-leitura aria-hidden="true">espectrofotômetro em corte</span>
+      <span class="canto c-leitura" data-leitura aria-hidden="true">{leituraInicial}</span>
     </div>
     <div
       class="palco"
       data-palco
       tabindex="0"
       role="group"
-      aria-label="Figura do espectrofotômetro em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      aria-label={descricaoFigura}
       set:html={figuraSvg}
     />
 
@@ -115,18 +114,15 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     </ol>
   </details>
 
-  <p class="legenda avisos">
-    <strong>Aproximado:</strong> a ordem das peças é a do diagrama do livro; as distâncias entre elas não são publicadas, então as
-    posições no desenho são aproximadas. As ranhuras da rede estão só indicadas (a densidade do Spectronic 20 não tem fonte).
-    O desenho segue o Spectronic 20 original, com fotocélula a vácuo; o 20+ tem detector de estado sólido (Skoog, p. 293).
-    O mostrador desenhado é o digital do 20D+, como na bancada 3D; o 20+ tem medidor analógico.
-    As aberturas das fendas estão exageradas para a banda de 20 nm ficar visível. A rotação da rede é ilustrativa. Ao abrir, a carcaça (tampo, painel e paredes) some para mostrar o interior, e os controles e a cubeta se separam do lugar de origem.
-  </p>
+  <p class="legenda avisos"><slot name="avisos" /></p>
 </section>
 
 <script>
   // Interação da figura. Sem biblioteca: só eventos, CSS e a animação do viewBox (a rolagem com GSAP vem na Fase 4.3).
-  import { corDoComprimentoDeOnda, hex } from '../../lab/modelos/cor';
+  import type { Modelo, ModeloAtivo } from './modelos/tipos';
+  import { espectrofotometro } from './modelos/espectrofotometro';
+  import { phmetro } from './modelos/phmetro';
+  const MODELOS: Record<string, Modelo> = { espectrofotometro, phmetro };
 
   type Info = { nome: string; funcao: string; fontes: string[]; base: string; discussao: Secao[] };
   type Secao = { titulo: string; texto: string; passos?: string[]; fontes: string[] };
@@ -141,7 +137,13 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     const info: Record<string, Info> = JSON.parse(raiz.dataset.pecas ?? '{}');
     const ordem: string[] = JSON.parse(raiz.dataset.ordem ?? '[]');
     const caminhoLuz: string[] = JSON.parse(raiz.dataset.luz ?? '[]');
-    const grade = JSON.parse(raiz.dataset.grade ?? '{}');
+    const dados = JSON.parse(raiz.dataset.dados ?? '{}');
+    const textosCaminho = JSON.parse(raiz.dataset.textosCaminho ?? '{}');
+    const leituraInicial = raiz.dataset.leituraInicial ?? '';
+    let modeloAtivo: ModeloAtivo = { textoPadrao: () => leituraInicial, extra: () => '' };
+    let ignorarClique = false;
+    const textoPadrao = () => modeloAtivo.textoPadrao();
+    const extra = (id: string) => modeloAtivo.extra(id);
     const quadro = raiz.querySelector<HTMLElement>('[data-quadro]')!;
     const palco = raiz.querySelector<HTMLElement>('[data-palco]')!;
     const svg = palco.querySelector<SVGSVGElement>('svg')!;
@@ -151,8 +153,6 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     const card = raiz.querySelector<HTMLElement>('[data-card]')!;
     const alca = raiz.querySelector<HTMLElement>('[data-alca]')!;
     const q = (s: string) => card.querySelector<HTMLElement>(s)!;
-    const campoLambda = raiz.querySelector<HTMLInputElement>('[data-lambda]')!;
-    const saidaLambda = raiz.querySelector<HTMLOutputElement>('[data-lambda-saida]')!;
     const grupos = [...palco.querySelectorAll<SVGGElement>('.cl-part')];
     const parado = matchMedia('(prefers-reduced-motion: reduce)');
     const nums = (t: string) => t.trim().split(/\s+/).map(Number);
@@ -163,89 +163,7 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     let atual: string | null = null; // peça ampliada
     let quadroAnim = 0;
     let desloc = { x: 0, y: 0 }; // quanto o usuário arrastou a legenda
-    let lam = 550; // comprimento de onda inicial (nm): meio do visível; o equipamento é genérico, serve a vários experimentos
 
-    // ---------- o aparelho: λ → botão, came, rede e feixe ----------
-    const visivel = (nm: number) => nm >= 380 && nm <= 780; // a cor na tela só faz sentido no visível
-    const textoPadrao = () => `λ = ${lam} nm`;
-
-    const { sinA, cosA, sinE, cosE } = (() => {
-      const a = (geo.P.azimuth * Math.PI) / 180, e = (geo.P.elevation * Math.PI) / 180;
-      return { sinA: Math.sin(a), cosA: Math.cos(a), sinE: Math.sin(e), cosE: Math.cos(e) };
-    })();
-    const kP = geo.P.scale * Math.sqrt(1.6);
-    const proj = ([x, y, z]: number[]) => [geo.P.origin[0] + (x * sinA - y * cosA) * kP, geo.P.origin[1] + ((x * cosA + y * sinA) * sinE - z * cosE) * kP];
-    const caminho = (pts: number[][]) => 'M' + pts.map((p) => proj(p).map((v) => v.toFixed(2)).join(' ')).join('L');
-    const noZ = (p: number[]) => [p[0], p[1], geo.z];
-    const linha = (pts: number[][], estilo: string, extra = '') => `<path class="iso-line" d="${caminho(pts)}" style="${estilo}" ${extra}/>`;
-    const ponto = (p: number[], cor: string) => { const [x, y] = proj(p); return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="0.55" style="fill:${cor};stroke:none"/>`; };
-    const feixe = grupos.find((g) => g.dataset.id === 'feixe')!;
-
-    // o leque depois da lente objetiva: cada cor vai a um ponto do plano da fenda; só a do λ escolhido (±10 nm) passa
-    const desenharFeixe = () => {
-      const luz = 1;
-      const vis = visivel(lam);
-      const corLam = vis ? hex(corDoComprimentoDeOnda(lam)) : 'var(--anatomy-mid)';
-      const neutro = 'stroke:var(--anatomy-mid)';
-      const objV = noZ(geo.objVolta), fs = noZ(geo.fsai);
-      let s = '';
-      // luz que entra (da fonte até a rede) e volta à objetiva: sem cor própria (policromática, ou invisível no UV)
-      const entrada = [geo.lamp, geo.cond, geo.fend, geo.objIda, geo.rede].map(noZ);
-      s += linha(entrada, `${neutro};opacity:0.9`, 'data-flow');
-      s += linha([noZ(geo.rede), objV], `${neutro};opacity:0.9`, 'data-flow');
-      // leque: outras cores caem nas lâminas da fenda (param); a faixa ±10 nm passa
-      for (const d of [-40, -20, 20, 40]) {
-        const nm = lam + d;
-        if (nm < grade.min_nm - 60 || nm > grade.max_nm + 60) continue;
-        const cor = visivel(nm) ? hex(corDoComprimentoDeOnda(nm)) : 'var(--anatomy-lo)';
-        const fim = [geo.fsai[0] - 1.2, geo.fsai[1] + d * geo.kk, geo.z];
-        s += linha([objV, fim], `stroke:${cor};opacity:${0.55 * luz + 0.1};stroke-width:0.9`, 'data-dotted');
-        s += ponto(fim, cor);
-      }
-      for (const d of [-10, 10]) {
-        const nm = lam + d;
-        const cor = visivel(nm) ? hex(corDoComprimentoDeOnda(nm)) : 'var(--anatomy-mid)';
-        s += linha([objV, [fs[0], fs[1] + d * geo.kk, geo.z]], `stroke:${cor};opacity:${0.8 * luz};stroke-width:0.8`);
-      }
-      // o feixe escolhido atravessa a fenda, a cubeta e chega à fotocélula
-      const saida = [objV, fs, geo.cluz, geo.cub, geo.bloq, geo.filt, geo.foto].map((p, i) => (i === 0 ? p : noZ(p)));
-      s += linha(saida, `stroke:${corLam};opacity:${luz};stroke-width:1.5`, vis ? 'data-flow' : 'data-dashed');
-      s += ponto(fs, corLam) + ponto(noZ(geo.foto), corLam);
-      feixe.innerHTML = s;
-    };
-
-    const mostrarQuadro = (nome: string, i: number) => {
-      for (const g of palco.querySelectorAll<SVGGElement>(`[data-frames="${nome}"] > [data-frame]`)) g.style.display = Number(g.dataset.frame) === i ? '' : 'none';
-    };
-    const definirLambda = (nm: number, origem?: 'campo') => {
-      lam = Math.min(grade.max_nm, Math.max(grade.min_nm, Math.round(nm / grade.passo_nm) * grade.passo_nm));
-      const i = Math.round(((lam - grade.min_nm) / (grade.max_nm - grade.min_nm)) * (geo.nf - 1));
-      for (const nome of ['rede', 'came', 'botao']) mostrarQuadro(nome, i);
-      saidaLambda.textContent = `${lam} nm`;
-      if (origem !== 'campo') campoLambda.value = String(lam);
-      campoLambda.setAttribute('aria-valuetext', `${lam} nanômetros`);
-      desenharFeixe();
-      if (atual) { preencher(atual); } else leitura.textContent = textoPadrao();
-    };
-    campoLambda.addEventListener('input', () => definirLambda(Number(campoLambda.value), 'campo'));
-
-    // texto que depende do estado atual (λ e fonte), somado à legenda da peça
-    const extra = (id: string): string => {
-      const alcance = `${lam - grade.largura_de_banda_nm / 2} a ${lam + grade.largura_de_banda_nm / 2} nm`;
-      switch (id) {
-        case 'botao_lambda': case 'came_lambda':
-          return `Agora: λ = ${lam} nm. A janela do aparelho tem graduação de ${grade.passo_nm} em ${grade.passo_nm} nm. Gire o botão arrastando-o, ou use o controle de λ acima da figura.`;
-        case 'rede':
-          return `Com λ = ${lam} nm a rede está desenhada numa inclinação ilustrativa: a densidade de ranhuras do Spectronic 20 não tem fonte, então o ângulo real não é calculado.`;
-        case 'fenda_saida':
-          return `Com λ = ${lam} nm passa a faixa de ${alcance} (banda de ${grade.largura_de_banda_nm} nm). As outras cores batem nas lâminas e param. A abertura está exagerada no desenho.`;
-        case 'filtro': case 'alavanca_filtro':
-          return `Para λ = ${lam} nm, a alavanca fica na posição ${lam < grade.filtro_troca_nm ? '340–599' : '600–950'} nm.`;
-        case 'cubeta':
-          return lam < 350 ? 'Abaixo de ≈350 nm a cubeta precisa ser de quartzo ou sílica fundida (Skoog p. 288): o vidro absorve o ultravioleta.' : '';
-        default: return '';
-      }
-    };
 
     // ---------- enquadramento: anima o viewBox (aproxima ao fechar, afasta ao desmontar, amplia a peça) ----------
     const enquadrar = (alvo: number[]) => {
@@ -337,9 +255,9 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       const i = caminhoLuz.indexOf(id);
       if (i < 0) return '';
       const nome = (k: string) => info[k]?.nome ?? '';
-      const antes = i > 0 ? `recebe a luz de: ${nome(caminhoLuz[i - 1])}` : 'é onde a luz nasce';
-      const depois = i < caminhoLuz.length - 1 ? `entrega a: ${nome(caminhoLuz[i + 1])}` : 'a luz acaba aqui e vira sinal elétrico (segue ao amplificador)';
-      return `Caminho da luz, etapa ${i + 1} de ${caminhoLuz.length} · ${antes} · ${depois}`;
+      const antes = i > 0 ? `recebe de: ${nome(caminhoLuz[i - 1])}` : textosCaminho.inicio;
+      const depois = i < caminhoLuz.length - 1 ? `entrega a: ${nome(caminhoLuz[i + 1])}` : textosCaminho.fim;
+      return `${textosCaminho.nome}, etapa ${i + 1} de ${caminhoLuz.length} · ${antes} · ${depois}`;
     };
     function preencher(id: string) {
       const p = info[id];
@@ -404,29 +322,6 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       selecionar(ordem[(i + passo + ordem.length) % ordem.length]);
     };
 
-    // ---------- girar o botão de λ arrastando (o clique simples continua abrindo a legenda) ----------
-    let giro: { cx: number; cy: number; ang: number; lam: number; mexeu: boolean; id: number } | null = null;
-    let ignorarClique = false;
-    const anguloDe = (e: PointerEvent, cx: number, cy: number) => (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
-    for (const g of grupos.filter((g) => g.dataset.id === 'botao_lambda')) {
-      g.addEventListener('pointerdown', (e) => {
-        const r = g.getBoundingClientRect();
-        giro = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, ang: anguloDe(e, r.left + r.width / 2, r.top + r.height / 2), lam, mexeu: false, id: e.pointerId };
-        g.setPointerCapture(e.pointerId);
-      });
-      g.addEventListener('pointermove', (e) => {
-        if (!giro || e.pointerId !== giro.id) return;
-        let d = anguloDe(e, giro.cx, giro.cy) - giro.ang;
-        if (d > 180) d -= 360;
-        if (d < -180) d += 360;
-        if (!giro.mexeu && Math.abs(d) < 4) return;
-        giro.mexeu = true;
-        definirLambda(giro.lam + d * ((grade.max_nm - grade.min_nm) / 300)); // 300° de giro cobrem 340–950 nm
-      });
-      const soltar = () => { if (giro?.mexeu) ignorarClique = true; giro = null; };
-      g.addEventListener('pointerup', soltar);
-      g.addEventListener('pointercancel', soltar);
-    }
 
     // ---------- eventos do quadro ----------
     palco.addEventListener('click', (e) => {
@@ -488,6 +383,17 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
     });
     addEventListener('resize', () => { if (!card.hidden) { prender(); if (atual) enquadrar(alvoZoom(atual)); } });
 
+    // modelo ao vivo do aparelho (controles do slot + efeito no desenho + texto extra da legenda)
+    const fabrica = MODELOS[raiz.dataset.modelo ?? ''];
+    if (fabrica) {
+      modeloAtivo = fabrica({
+        raiz, palco, svg, geo, grupos, dados, leitura,
+        atualizar: () => (atual ? preencher(atual) : (leitura.textContent = textoPadrao())),
+        ignorarProximoClique: () => { ignorarClique = true; },
+        atual: () => atual,
+      });
+    }
+
     // abre sozinho quando a figura aparece (uma vez): dá um instante para ver o aparelho fechado
     if ('IntersectionObserver' in window) {
       const olho = new IntersectionObserver((vistos) => {
@@ -500,8 +406,6 @@ const caminhoLuz = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('a
       olho.observe(quadro);
     }
 
-    // estado inicial: λ = 550 nm
-    definirLambda(lam);
   }
 </script>
 

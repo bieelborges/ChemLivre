@@ -1,0 +1,61 @@
+---
+// phmetro-e-eletrodo-vidro.astro — "Equipamentos por dentro": pHmetro com eletrodo combinado de vidro (Equipamento 2).
+// O equipamento é genérico: sem amostra, sem curva de calibração e sem dados de experimento (isso fica na bancada).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
+import figuraSvg from '../../components/ilustracoes/phmetro-por-dentro.svg?raw';
+import dados from '../../data/equipamentos/phmetro-e-eletrodo-vidro.json';
+
+const descricao =
+  'pHmetro com eletrodo combinado de vidro, peça por peça: abra o aparelho e veja de onde vem a tensão que o medidor transforma em pH.';
+const m = dados.modelo;
+---
+
+<BaseLayout titulo="pHmetro e eletrodo de vidro por dentro" descricao={descricao}>
+  <div class="container pagina">
+    <p class="voltar"><a href={url('/equipamentos')}>← Todos os equipamentos</a></p>
+    <h1>pHmetro e eletrodo de vidro por dentro</h1>
+    <p class="texto">{descricao}</p>
+    <AvisoRevisao />
+    <EquipamentoPorDentro
+      dados={dados}
+      figuraSvg={figuraSvg}
+      modelo="phmetro"
+      titulo="Eletrodo combinado de vidro e medidor de pH, por dentro"
+      subtitulo="Modelo didático genérico, com a ordem das peças da célula de pH do Skoog (Fig. 23-3, 23-4 e 23-15)."
+      cantoTitulo="Eletrodo de vidro · 0–14 pH"
+      leituraInicial="pHmetro em corte"
+      descricaoFigura="Figura do pHmetro com eletrodo combinado, em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      caminho={dados.ordem_do_sinal}
+      nomeCaminho="Caminho do sinal"
+      inicioCaminho="é onde o sinal nasce"
+      fimCaminho="o sinal acaba aqui, já convertido no número que se lê"
+    >
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">pH da solução: <output data-ph-saida>7,00</output></span>
+        <input type="range" data-ph min={m.ph.min} max={m.ph.max} step={m.ph.passo} value={m.ph.inicial} aria-label="pH da solução, de 0 a 14" />
+      </label>
+      <label slot="controles" class="ctl">
+        <span class="ctl-nome">Temperatura: <output data-temp-saida>25,0 °C</output></span>
+        <input type="range" data-temp min={m.temperatura_C.min} max={m.temperatura_C.max} step={m.temperatura_C.passo} value={m.temperatura_C.inicial} aria-label="Temperatura da solução, de 10 a 50 graus Celsius" />
+      </label>
+      <Fragment slot="avisos">
+        <strong>Aproximado:</strong> a ordem das peças segue o livro (Skoog, Fig. 23-3, 23-4 e 23-15); as medidas do corpo, do bulbo, do béquer e do braço
+        não têm fonte, então o desenho é esquemático. O valor mostrado é a resposta <em>ideal</em> de Nernst, E = −S·(pH − 7,00), com S = 2,303·R·T/F;
+        o pH 7,00 como ponto de tensão zero é uma convenção didática, e um eletrodo real tem ainda potencial de assimetria e erros alcalino e ácido.
+        Ao abrir, o tampo, o painel e a parede do medidor somem para mostrar o interior; as peças do eletrodo se separam do lugar de origem.
+      </Fragment>
+    </EquipamentoPorDentro>
+    <p class="legenda">
+      O mesmo tipo de aparelho é usado em vários experimentos; a calibração com tampões e as amostras ficam na bancada, não aqui.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .voltar { margin: 0; }
+</style>

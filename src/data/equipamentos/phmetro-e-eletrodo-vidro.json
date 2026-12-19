@@ -1,0 +1,263 @@
+{
+ "_leia": "Peças do eletrodo combinado de vidro e do medidor de pH da página 'Equipamentos por dentro' (Equipamento 2). Modelo genérico, sem marca, sem dados de experimento (a calibração e as amostras ficam na bancada). Cada peça tem 'base': 'texto' (o livro descreve), 'figura' (só aparece no diagrama) ou 'manual'. Funções escritas com palavras próprias. Páginas do Skoog = numeração impressa conferida em referencias-texto (OCR). Tudo com revisao:'ia'; só o Gabriel marca 'autor'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
+ "revisao": "ia",
+ "fontes": {
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 22 p. 511; cap. 23 p. 530–535, 543–544, 547–548)",
+  "constantes": "BIPM, The International System of Units (SI), 9ª ed., 2019 (R = 8,314 462 618 J mol⁻¹ K⁻¹ e F = 96 485,332 12 C mol⁻¹, valores exatos desde 2019). https://www.bipm.org/en/publications/si-brochure"
+ },
+ "instrumento": {
+  "nome": "pHmetro de bancada com eletrodo combinado de vidro (modelo didático genérico)",
+  "arranjo": "eletrodo indicador de membrana de vidro e referência de Ag/AgCl no mesmo corpo, ligados a um medidor de alta impedância",
+  "fonte": "Skoog p. 530–531 e Fig. 23-4, p. 532 (célula para medida de pH); Fig. 23-15, p. 548 (eletrodo combinado)",
+  "aviso": "As medidas externas (corpo, bulbo, béquer) e as posições internas não têm fonte: o desenho é esquemático e a página avisa isso."
+ },
+ "ordem_do_sinal": [
+  "bulbo_vidro",
+  "solucao_interna_hcl",
+  "eletrodo_interno_agcl",
+  "cabo_bnc_blindado",
+  "amplificador_alta_impedancia",
+  "mostrador_calibracao"
+ ],
+ "grupos": [
+  {
+   "id": "eletrodo",
+   "nome": "Eletrodo indicador (membrana de vidro)"
+  },
+  {
+   "id": "referencia",
+   "nome": "Eletrodo de referência"
+  },
+  {
+   "id": "medidor",
+   "nome": "Medidor"
+  }
+ ],
+ "pecas": [
+  {
+   "id": "bulbo_vidro",
+   "grupo": "eletrodo",
+   "nome": "Bulbo de membrana de vidro",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "É a única parte do eletrodo que responde ao pH. A superfície do vidro, bem hidratada, troca prótons com a solução; como a acidez é diferente nas duas faces da membrana, aparece uma diferença de potencial entre elas (o potencial limite). Esse potencial varia com o pH da amostra, e o resto do sistema só serve para medi-lo.",
+   "dados": {
+    "vidro_exemplo": "Corning 015: ≈ 22 % Na₂O, 6 % CaO e 72 % SiO₂",
+    "agua_no_vidro_mg_por_cm3": 50,
+    "ph_ate_onde_responde_so_a_H": 9
+   },
+   "fontes": [
+    "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 531 (membrana fina de vidro; composição do vidro Corning 015; resposta só ao H⁺ até pH ≈ 9)",
+    "Skoog p. 532 (hidratação da superfície, ≈ 50 mg de água por cm³ de vidro; troca iônica H⁺/Na⁺, Eq. 23-5)",
+    "Skoog p. 532–534 (condução na camada de gel, potencial limite, Eq. 23-8 a 23-12)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] espessura da membrana (≈ 0,05–0,1 mm) e diâmetro do bulbo (≈ 8–10 mm): o livro não dá estas medidas; o desenho é esquemático"
+   ],
+   "discussao": [
+    {
+     "titulo": "De onde vem o sinal",
+     "texto": "Cada face do vidro hidratado troca prótons com a solução ao seu lado. A face que perde mais prótons fica mais negativa que a outra. A diferença entre as duas faces é o potencial limite, e ele depende só da razão entre a atividade de H⁺ de fora e a de dentro. Como a de dentro é fixa, o potencial segue o pH da amostra: E_lim = L′ − 0,0592·pH, a 25 °C.",
+     "fontes": [
+      "Skoog p. 532–534 (Eq. 23-6 a 23-12)"
+     ]
+    },
+    {
+     "titulo": "Por que o vidro precisa estar hidratado",
+     "texto": "Só vidros higroscópicos respondem ao pH, e a resposta some se o eletrodo seca num dessecador. É reversível: mergulhado em água, o eletrodo volta a responder.",
+     "fontes": [
+      "Skoog p. 532"
+     ]
+    },
+    {
+     "titulo": "Erro alcalino e erro ácido",
+     "texto": "Em meio muito básico e rico em Na⁺ o vidro passa a responder também ao sódio e o pH lido fica menor que o verdadeiro (por exemplo, pH 12 lido como 11,3 em Na⁺ 1 M com o vidro Corning 015). Abaixo de pH ≈ 0,5 o erro tem sinal contrário e pouco reprodutível. O desenho e o modelo desta página mostram a resposta ideal, sem esses erros.",
+     "fontes": [
+      "Skoog p. 534–535 (erro alcalino, coeficiente de seletividade, erro ácido)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solucao_interna_hcl",
+   "grupo": "eletrodo",
+   "nome": "Solução interna de HCl",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Dentro do bulbo fica uma solução de ácido clorídrico diluído, saturada com AgCl. Sua atividade de H⁺ é fixa, então a face interna do vidro sempre vê a mesma acidez; assim o potencial limite passa a depender só do que há fora.",
+   "dados": {
+    "HCl_mol_L": 0.1,
+    "saturada_com": "AgCl"
+   },
+   "fontes": [
+    "Skoog p. 530–531 (tubo com HCl diluído saturado com AgCl) e Fig. 23-3, p. 532 (\"HCl 0,1 M saturado com AgCl\")",
+    "Skoog p. 534 (Eq. 23-12: a atividade de H⁺ interna, a₂, é mantida constante)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] o livro diz que em alguns eletrodos a solução interna é um tampão com cloreto; o tipo exato do eletrodo genérico do desenho não tem fonte"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "eletrodo_interno_agcl",
+   "grupo": "eletrodo",
+   "nome": "Eletrodo interno de Ag/AgCl",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Um fio de prata coberto de AgCl, mergulhado na solução interna, leva o potencial do bulbo até o cabo. Ele é uma referência de potencial fixo e não é sensível ao pH: quem responde ao pH é a membrana.",
+   "dados": {},
+   "fontes": [
+    "Skoog p. 531 (fio de prata na solução interna forma o eletrodo de Ag/AgCl; ele não é o elemento sensível ao pH)",
+    "Skoog Fig. 23-4, p. 532 (eletrodo de referência 2)"
+   ],
+   "pendente": [],
+   "discussao": []
+  },
+  {
+   "id": "camara_referencia_kcl",
+   "grupo": "referencia",
+   "nome": "Câmara do eletrodo de referência",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "No eletrodo combinado, a referência externa fica numa câmara em volta do tubo do vidro: um eletrodo de Ag/AgCl em solução de cloreto, que dá o outro terminal do circuito. Seu potencial é fixo e serve só para fechar o circuito elétrico com a amostra.",
+   "dados": {},
+   "fontes": [
+    "Skoog Fig. 23-4, p. 532 (eletrodo de referência 1: Ag | AgCl, [Cl⁻] = 1,0 M, ligado à amostra por uma junção)",
+    "Skoog p. 533 (os dois eletrodos de referência apenas dão contato elétrico com as soluções)",
+    "Skoog Fig. 23-15, p. 548 (eletrodo de pH combinado)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] eletrólito da câmara: KCl saturado ou 3 mol/L (o livro mostra Cl⁻ 1,0 M na Fig. 23-4; a concentração do eletrodo genérico não tem fonte)"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "juncao_porosa",
+   "grupo": "referencia",
+   "nome": "Junção porosa",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "É o ponto onde o eletrólito da referência encosta na amostra, por um meio poroso que deixa passar íons mas quase não deixa passar líquido. Ali nasce o potencial de junção, que precisa ser pequeno e estável para não falsear a leitura.",
+   "dados": {},
+   "fontes": [
+    "Skoog p. 533 (potencial de junção em todas as células potenciométricas)",
+    "Skoog p. 547 (junção de vidro sinterizado ou fibra porosa; entupimento causa erro; junções de difusão livre)",
+    "Skoog Fig. 23-15, p. 548 (eletrodo combinado com junção de difusão livre)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] diafragma cerâmico e mobilidades próximas de K⁺ e Cl⁻ (afirmações do briefing; o texto do Skoog conferido fala de vidro sinterizado ou fibra porosa)"
+   ],
+   "discussao": [
+    {
+     "titulo": "Amostras de baixa força iônica",
+     "texto": "Em águas de rios e lagos, a junção que entope aos poucos gera potenciais de junção que não se repetem, e o erro chega a 1 ou 2 unidades de pH. Por isso existem junções de difusão livre, em que o eletrólito sai por um capilar.",
+     "fontes": [
+      "Skoog p. 547"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sonda_temperatura",
+   "grupo": "medidor",
+   "nome": "Sonda de temperatura",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Mede a temperatura da solução para o medidor corrigir a inclinação da resposta. A tensão por unidade de pH é proporcional a T (RT/F), então 1 pH vale mais milivolts numa solução quente do que numa fria.",
+   "dados": {},
+   "fontes": [
+    "Skoog p. 511 (Eq. de Nernst: RT/F e fator 2,303 para logaritmo decimal)",
+    "Skoog p. 544 (medidores com compensação automática de temperatura)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] tipo do sensor (NTC ou Pt100): o livro só cita a compensação automática"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "cabo_bnc_blindado",
+   "grupo": "medidor",
+   "nome": "Cabo blindado (conector BNC)",
+   "base": "figura",
+   "revisao": "ia",
+   "funcao": "Leva o sinal do eletrodo ao medidor. A membrana de vidro tem resistência altíssima (até 100 MΩ ou mais), e um circuito assim capta ruído com facilidade; por isso o cabo vai protegido.",
+   "dados": {
+    "resistencia_celula_MOhm": "100 ou mais"
+   },
+   "fontes": [
+    "Skoog p. 543 (resistência elétrica das células com eletrodos seletivos de íons: 100 MΩ ou maior)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] cabo coaxial blindado, conector BNC e a razão da blindagem contra ruído de 50/60 Hz (briefing; o livro conferido não descreve o cabo)"
+   ],
+   "discussao": []
+  },
+  {
+   "id": "amplificador_alta_impedancia",
+   "grupo": "medidor",
+   "nome": "Amplificador de alta impedância",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Mede a tensão do eletrodo sem puxar corrente dele. Se o medidor tivesse pouca resistência de entrada, a queda de tensão no vidro (de resistência enorme) mudaria o valor lido. Por isso a entrada é de 10¹² Ω ou mais.",
+   "dados": {
+    "resistencia_de_entrada_ohm": "10¹² ou mais",
+    "erro_1_por_cento": "resistência do medidor 100× a da célula",
+    "erro_0_1_por_cento": "resistência do medidor 1000× a da célula"
+   },
+   "fontes": [
+    "Skoog p. 543 (erro de queda ôhmica; resistência interna de 10¹² Ω ou mais)",
+    "Skoog p. 544 (medidores com transistor de efeito de campo e amplificador operacional)"
+   ],
+   "pendente": [],
+   "discussao": []
+  },
+  {
+   "id": "mostrador_calibracao",
+   "grupo": "medidor",
+   "nome": "Mostrador e calibração",
+   "base": "texto",
+   "revisao": "ia",
+   "funcao": "Mostra o pH (e a tensão em mV, quando o medidor tem escala em milivolts) já com a temperatura aplicada. Para ler o pH certo, o medidor é calibrado com tampões-padrão: a definição operacional de pH adotada por NIST e IUPAC parte dessa calibração.",
+   "dados": {
+    "leitura_uso_geral_pH": 0.05,
+    "leitura_escala_expandida_pH": 0.01,
+    "leitura_pesquisa_pH": 0.001
+   },
+   "fontes": [
+    "Skoog p. 544 (resolução por classe de medidor, escala em mV, compensação automática de temperatura)",
+    "Skoog p. 548 (definição operacional de pH, calibração com tampões-padrão)"
+   ],
+   "pendente": [
+    "[PENDENTE_FONTE] tampões de pH 4,01 / 7,00 / 10,01 e a inclinação percentual da reta de calibração (briefing; valores não conferidos no livro)"
+   ],
+   "discussao": []
+  }
+ ],
+ "modelo": {
+  "tipo": "nernst",
+  "descricao": "Resposta ideal do eletrodo: E = −S(T)·(pH − pH_iso), com S(T) = 2,303·R·T/F.",
+  "R_J_mol_K": 8.314462618,
+  "F_C_mol": 96485.33212,
+  "ph": {
+   "min": 0,
+   "max": 14,
+   "passo": 0.01,
+   "inicial": 7.0
+  },
+  "temperatura_C": {
+   "min": 10,
+   "max": 50,
+   "passo": 0.5,
+   "inicial": 25
+  },
+  "ph_iso": 7.0,
+  "fonte": "Skoog p. 511 (RT/F e 2,303), p. 534 (Eq. 23-12 e 23-13: E = L − 0,0592 pH a 25 °C); R e F: BIPM SI 2019",
+  "pendente": [
+   "[PENDENTE_FONTE] pH_iso = 7,00 e potencial de 0 mV nesse pH: convenção didática do briefing; num eletrodo real a constante L soma o potencial da referência interna e o de assimetria (Skoog p. 534) e não é fixa em 0 mV"
+  ]
+ },
+ "pendencias_gerais": [
+  "[PENDENTE_FONTE] medidas externas: corpo do eletrodo (Ø 12 mm × 120 mm), bulbo (Ø 8–10 mm), béquer de 100 mL (ISO 3819) e braço articulado: não conferidas; o desenho usa proporções esquemáticas",
+  "Carcaça, braço, suporte e béquer são só estrutura (sem legenda)"
+ ]
+}
