@@ -1,0 +1,55 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Num capilar de sílica fundida com tampão em pH 8, o detector fica no cátodo. Complete a ordem de chegada de um cátion orgânico, do benzeno (neutro) e do benzoato (ânion) e explique o perfil do fluxo.",
+  "lacunas": [
+    {
+      "rotulo": "1. Chega primeiro:",
+      "opcoes": [
+        "o cátion, que soma a própria migração à do fluxo eletrosmótico",
+        "o benzeno, por ser pequeno",
+        "o benzoato, por ser atraído pelo ânodo"
+      ],
+      "correta": "o cátion, que soma a própria migração à do fluxo eletrosmótico"
+    },
+    {
+      "rotulo": "2. Em seguida:",
+      "opcoes": [
+        "o benzeno, que só é levado pelo fluxo eletrosmótico, na velocidade dele",
+        "o benzeno, que migra pelo próprio campo elétrico",
+        "o benzeno, que é retido pelas paredes"
+      ],
+      "correta": "o benzeno, que só é levado pelo fluxo eletrosmótico, na velocidade dele"
+    },
+    {
+      "rotulo": "3. Por último o benzoato, porque:",
+      "opcoes": [
+        "o fluxo eletrosmótico é maior que a migração dele rumo ao ânodo, e o resultado é um movimento lento rumo ao cátodo",
+        "ele é repelido pelo fluxo e nunca chega",
+        "ele viaja mais rápido que o benzeno"
+      ],
+      "correta": "o fluxo eletrosmótico é maior que a migração dele rumo ao ânodo, e o resultado é um movimento lento rumo ao cátodo"
+    },
+    {
+      "rotulo": "4. O perfil de velocidade do fluxo eletrosmótico é:",
+      "opcoes": [
+        "plano, porque a força atua na parede e arrasta o líquido todo, sem alargar a banda",
+        "parabólico, como o da bomba, com a velocidade máxima no centro",
+        "triangular, mais lento no centro"
+      ],
+      "correta": "plano, porque a força atua na parede e arrasta o líquido todo, sem alargar a banda"
+    }
+  ],
+  "dicas": [
+    "Some a velocidade eletroforética à do fluxo eletrosmótico (v = (μe + μEOF)E).",
+    "Neutros não sentem o campo: só andam com o fluxo.",
+    "O ânion tem mobilidade negativa. O que acontece se o EOF for maior que ela?"
+  ],
+  "resolucao": "Em pH acima de 3 a parede de sílica fica negativa; a camada difusa de cátions puxada ao cátodo arrasta o solvente com perfil plano, sem o alargamento do fluxo parabólico. A velocidade de cada espécie é a soma da própria com a do fluxo: cátion mais rápido, neutros todos juntos na velocidade do fluxo e ânion por último, se o fluxo for maior que a migração dele ao ânodo (Inst5, p. 689–690, Eq. 30-5, Fig. 30-3 e 30-4).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 30, Seção 30B-3, p. 689–690 (Eq. 30-4 e 30-5, Fig. 30-2 a 30-4); Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), p. 1018–1019",
+    "dados": "os três analitos são exemplos nossos; que o benzoato chegue ao cátodo em pH 8 segue o texto do livro (o EOF costuma vencer a migração dos ânions, p. 690), sem valores numéricos."
+  },
+  "modulo": "clae-eletroforese-e-hifenados",
+  "revisao": "ia"
+}

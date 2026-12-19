@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Uma mistura de benzeno, fenol e catecol (1,2-di-hidroxibenzeno) é injetada numa coluna de fase reversa C18 eluída com água e metanol. Associe cada item à posição em que sai e ao efeito de aumentar a fração de metanol.",
+  "itens": [
+    {
+      "id": "cat",
+      "texto": "Catecol"
+    },
+    {
+      "id": "fen",
+      "texto": "Fenol"
+    },
+    {
+      "id": "ben",
+      "texto": "Benzeno"
+    },
+    {
+      "id": "met",
+      "texto": "Mais metanol na fase móvel"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "p1",
+      "texto": "Sai em 1º lugar"
+    },
+    {
+      "id": "p2",
+      "texto": "Sai em 2º lugar"
+    },
+    {
+      "id": "p3",
+      "texto": "Sai em 3º lugar"
+    },
+    {
+      "id": "ef",
+      "texto": "Reduz os tempos de retenção"
+    }
+  ],
+  "resposta": {
+    "cat": "p1",
+    "fen": "p2",
+    "ben": "p3",
+    "met": "ef"
+  },
+  "dicas": [
+    "Em fase reversa a fase estacionária é apolar. Quem prefere a fase móvel polar?",
+    "Conte os grupos OH de cada molécula: quanto mais polar, mais cedo sai.",
+    "Metanol é menos polar que a água: a fase móvel fica mais forte ou mais fraca?"
+  ],
+  "resolucao": "Em fase reversa o componente mais polar aparece primeiro: catecol (dois OH), fenol (um OH) e benzeno (apolar) por último. Aumentar a fração de metanol torna a fase móvel menos polar (P′ de 10,2 para 5,1) e reduz k e os tempos de retenção; no Exemplo 28-1 k cai de 64 para cerca de 5 ao passar de 30 % para 73 % de metanol (Inst5, p. 654–655 e 657).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 28, p. 654–655 (Fig. 28-14), Eq. 28-2, p. 656 e Exemplo 28-1, p. 657",
+    "dados": "a mistura de benzeno, fenol e catecol e a ordem pela contagem de grupos OH são nossas (o livro usa outros compostos na Fig. 28-15, p. 655); P′ do metanol e da água: Tab. 28-2, p. 657."
+  },
+  "modulo": "clae-eletroforese-e-hifenados",
+  "revisao": "ia"
+}

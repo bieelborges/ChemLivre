@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O detector de índice de refração responde a quase todos os solutos, mas não pode ser usado em eluição por gradiente. Por quê?",
+  "alternativas": [
+    {
+      "texto": "Ele mede uma propriedade da própria fase móvel; no gradiente a composição muda, o índice de refração do eluente muda junto e a linha de base deriva por cima dos picos.",
+      "correta": true,
+      "porque": "O sinal é a diferença de índice de refração entre o eluente e o solvente de referência (p. 651); com a mistura água/acetonitrila variando, n_D vai de 1,333 a 1,341 (Tab. 28-2, p. 657) e a deriva é muito maior que a variação causada por um pico."
+    },
+    {
+      "texto": "Ele só responde a solutos que fluorescem, e a fluorescência some quando o solvente muda.",
+      "correta": false,
+      "porque": "O RI é genérico, não depende de fluorescência (p. 651)."
+    },
+    {
+      "texto": "Ele tem limite de detecção melhor que o UV, e por isso satura com a mistura de solventes.",
+      "correta": false,
+      "porque": "É o contrário: o RI é um dos menos sensíveis, de 100 ng a 1 µg (Tab. 28-1, p. 649)."
+    },
+    {
+      "texto": "Ele é afetado só pela vazão, e o gradiente exige vazões diferentes.",
+      "correta": false,
+      "porque": "O livro diz que o RI não é afetado pela vazão; é muito sensível à temperatura (p. 651)."
+    }
+  ],
+  "dicas": [
+    "O que o detector de índice de refração mede: o soluto ou o líquido que passa pela cela?",
+    "Veja na cena 2 a linha de base do RI no gradiente.",
+    "Compare n_D da água e da acetonitrila na Tab. 28-2."
+  ],
+  "resolucao": "O RI é um detector genérico que mede o índice de refração do eluente contra uma referência. Em gradiente a mistura de solventes muda ao longo da corrida e com ela o índice de refração, de modo que a linha de base sobe ou desce e esconde os picos. Em eluição isocrática, com composição e temperatura constantes, funciona bem (Inst5, p. 651; n_D da Tab. 28-2, p. 657).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 28, Seção 28C-3, p. 651 e Tab. 28-1, p. 649, Tab. 28-2, p. 657",
+    "dados": "a frase final do livro sobre o RI e o gradiente foi cortada no OCR da cópia ([PENDENTE_FONTE] conferir na p. 651 impressa); a explicação usa a consequência física com os n_D da Tab. 28-2. As alternativas erradas são nossas."
+  },
+  "modulo": "clae-eletroforese-e-hifenados",
+  "revisao": "ia"
+}

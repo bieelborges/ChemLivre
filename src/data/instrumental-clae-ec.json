@@ -1,0 +1,227 @@
+{
+  "_leia": "Dados do M21 da trilha Instrumental (posição 12): CLAE (HPLC), eletroforese capilar e métodos acoplados. Fontes (páginas IMPRESSAS): Inst5 = Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; duas páginas impressas por folha de PDF, conferidas nos cabeçalhos): Cap. 20 (p. 454–455 e 470–473), Cap. 28 (p. 641–677) e Cap. 30 (p. 687–702). Fund8 = Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Cap. 32 (p. 985–1005) e Cap. 33 (p. 1016–1026). Tudo que a fonte não traz está marcado [PENDENTE_FONTE] ou 'exemplo nosso'. Os parâmetros logkw, pKa, bandas espectrais, raios hidratados, tempos e massas dos exemplos são DIDÁTICOS e não são dados de literatura. Palavras próprias; nada copiado.",
+  "revisao": "ia",
+
+  "solventes": {
+    "fonte": "Inst5, Tab. 28-2, p. 657 (índice de refração a 25 °C, viscosidade em cP e índice de polaridade P'); a mistura segue a Eq. 28-2, p. 656 (P' da mistura = soma das frações em volume vezes o P' de cada solvente).",
+    "lista": [
+      { "id": "agua", "nome": "Água", "P": 10.2, "nD": 1.333, "viscosidade_cP": 0.89 },
+      { "id": "acn", "nome": "Acetonitrila", "P": 5.8, "nD": 1.341, "viscosidade_cP": 0.34 },
+      { "id": "meoh", "nome": "Metanol", "P": 5.1, "nD": 1.326, "viscosidade_cP": 0.54 },
+      { "id": "thf", "nome": "Tetraidrofurano", "P": 4.0, "nD": 1.405, "viscosidade_cP": 0.46 },
+      { "id": "hexano", "nome": "n-Hexano", "P": 0.1, "nD": 1.372, "viscosidade_cP": 0.30 }
+    ],
+    "regra_dois_por_decada": "Uma mudança de 2 unidades de P' muda k por um fator da ordem de 10 (Inst5, p. 656, Eq. 28-3 e 28-4; o OCR perdeu os símbolos das equações, reconstruídos a partir do Exemplo 28-1: log(k2/k1) = ±(P'2 − P'1)/2, com sinal + em fase reversa e − em fase normal). O livro avisa que vale só de modo aproximado (p. 657)."
+  },
+
+  "exemplo_28_1": {
+    "fonte": "Inst5, Exemplo 28-1, p. 657: coluna de fase reversa, tR = 31,3 min, tM = 0,48 min com 30 % de metanol e 70 % de água em volume.",
+    "tR_min": 31.3,
+    "tM_min": 0.48,
+    "phi_inicial": 0.30,
+    "P_inicial": 8.7,
+    "k_inicial": 64,
+    "phi_novo": 0.73,
+    "P_novo": 6.5,
+    "k_alvo": 5
+  },
+
+  "fase_reversa": {
+    "fonte": "Fase reversa C8/C18, polar elui primeiro e mais solvente orgânico reduz k: Inst5, p. 654–655 e Fig. 28-14, p. 655. Gradiente: Inst5, p. 645 e Fig. 28-5 (início em 40:60 metanol/água, +8 %/min). pH da fase móvel abaixo de 7,5 por causa da hidrólise dos siloxanos: Inst5, p. 655. O livro NÃO traz a regressão log k = log kw − S·φ nem valores de log kw, S ou pKa de analgésicos: [PENDENTE_FONTE]. Aqui S vem da regra de P' (S = (P'água − P'solvente)/2, Inst5, p. 656–657) e log kw, pKa, fator_ion, tM e N são EXEMPLO NOSSO, só para mostrar a ordem qualitativa.",
+    "tM_min": 1.0,
+    "n_pratos": 5000,
+    "n_pratos_fonte": "5 mil pratos: limite inferior de '5 mil a 20 mil pratos típicos na HPLC' (Inst5, p. 689). Exemplo nosso para a coluna.",
+    "solvente": "acn",
+    "passos_phi": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8],
+    "padrao_phi_idx": 2,
+    "gradiente": { "phi_final": 0.9, "taxas_pct_min": [4, 8, 12], "padrao_taxa_idx": 1, "passo_integracao_min": 0.05, "fonte": "A taxa de 8 %/min vem da Fig. 28-5 (Inst5, p. 645); 4 e 12 %/min e o fim em 90 % são nossos." },
+    "passos_ph": [2.5, 3.0, 3.5, 4.5, 5.5, 7.0],
+    "padrao_ph_idx": 0,
+    "limite_ph_silica": 7.5,
+    "fator_ion": 0.03,
+    "fator_ion_nota": "Retenção da forma ionizada como fração da neutra: exemplo nosso (a forma carregada fica quase sem retenção em C18). Valor real [PENDENTE_FONTE].",
+    "janela_max_min": 30,
+    "limite_resolucao": 1.5,
+    "analitos": [
+      { "id": "uracila", "nome": "Uracila (marcador de tM)", "logkw": null, "ionizavel": null },
+      { "id": "paracetamol", "nome": "Paracetamol", "logkw": 0.8, "ionizavel": null },
+      { "id": "cafeina", "nome": "Cafeína", "logkw": 1.2, "ionizavel": null },
+      { "id": "aas", "nome": "Ácido acetilsalicílico", "logkw": 1.6, "ionizavel": { "tipo": "acido", "pka": 3.5 } },
+      { "id": "ibuprofeno", "nome": "Ibuprofeno", "logkw": 2.4, "ionizavel": { "tipo": "acido", "pka": 4.5 } }
+    ],
+    "analitos_nota": "Ordem qualitativa de apolaridade (paracetamol mais polar, ibuprofeno mais apolar) segundo o contrato; todos os logkw e pKa são EXEMPLO NOSSO ([PENDENTE_FONTE] para valores de literatura). O ibuprofeno também é um ácido carboxílico: por isso o modelo o trata como ionizável (pKa didático 4,5) e ele também adianta em pH alto, só que depois do AAS."
+  },
+
+  "dad": {
+    "fonte": "Detector de arranjo de diodos: espectro inteiro em cerca de 1 s e gráfico tridimensional tempo × comprimento de onda × absorbância (Inst5, p. 650, Fig. 28-10, três esteróides em intervalos de 5 s); Fund8, p. 992.",
+    "lambda": { "min": 220, "max": 300, "passo": 10 },
+    "bandas_nota": "Bandas (centro, largura, amplitude) são ILUSTRATIVAS nossas, só para dar a cada composto um espectro diferente. Os λmáx reais de cada analgésico: [PENDENTE_FONTE].",
+    "bandas": {
+      "uracila": [{ "c": 260, "w": 16, "a": 1.0 }],
+      "paracetamol": [{ "c": 248, "w": 16, "a": 1.0 }],
+      "cafeina": [{ "c": 274, "w": 14, "a": 1.0 }],
+      "aas": [{ "c": 228, "w": 14, "a": 1.0 }, { "c": 282, "w": 12, "a": 0.25 }],
+      "ibuprofeno": [{ "c": 222, "w": 10, "a": 0.9 }, { "c": 266, "w": 10, "a": 0.25 }]
+    },
+    "limite_pureza": 0.999
+  },
+
+  "detectores": {
+    "fonte": "Inst5, Tab. 28-1, p. 649 (limite de detecção de massa, detectores comerciais) e p. 649–651; Fund8, Tab. 32.1, p. 991.",
+    "lista": [
+      { "id": "uv", "nome": "Absorbância UV-Vis / DAD", "limite": "100 pg a 1 ng", "gradiente": "sim" },
+      { "id": "fluorescencia", "nome": "Fluorescência", "limite": "1 a 10 pg", "gradiente": "nao-citado" },
+      { "id": "eletroquimico", "nome": "Eletroquímico", "limite": "10 pg a 1 ng", "gradiente": "nao-citado" },
+      { "id": "ri", "nome": "Índice de refração (RI)", "limite": "100 ng a 1 µg", "gradiente": "nao" },
+      { "id": "condutividade", "nome": "Condutividade", "limite": "500 pg a 1 ng", "gradiente": "nao-citado" },
+      { "id": "ems", "nome": "Espectrometria de massa", "limite": "100 pg a 1 ng", "gradiente": "nao-citado" }
+    ],
+    "gradiente_nota": "O RI responde a quase todos os solutos e é muito sensível à temperatura (Inst5, p. 651). A frase final do livro sobre o RI e a eluição por gradiente foi cortada no OCR da cópia: [PENDENTE_FONTE] a conferir na p. 651 impressa. O desenho usa a consequência física: o sinal depende do índice de refração da fase móvel, que muda ao longo do gradiente (n_D da Tab. 28-2).",
+    "ri_pico_dn": 0.001,
+    "ri_pico_nota": "Variação de n que um pico de analito causa: exemplo nosso (só para a escala do desenho; o livro não dá esse valor)."
+  },
+
+  "particula": {
+    "fonte": "Inst5, Fig. 28-2, p. 643 (45 → 6 µm reduz H em dez vezes ou mais); partículas de 3 a 10 µm, p. 641–642; pressões de até 6 000 psi (Inst5, p. 645) e até 10 000 psi nas bombas oscilantes (Fund8, p. 989–990); desgaseificação e filtração dos solventes: Inst5, p. 644–645 e Fund8, p. 988. Partículas de 1,7 µm (UHPLC): [PENDENTE_FONTE].",
+    "diametros_um": [45, 20, 10, 6],
+    "pressao_psi_max": 6000,
+    "pressao_psi_max_fund8": 10000
+  },
+
+  "eletroforese": {
+    "fonte": "Inst5, Cap. 30, p. 687–691: v = μE (Eq. 30-1), N = μV/(2D) (Eq. 30-3, p. 688; o OCR bagunçou a fórmula, que reconstruímos da dedução N = L²/σ² com σ² = 2Dt), EOF Fig. 30-2 a 30-4 (p. 689–690), Eq. 30-4 e 30-5. Fund8, p. 1018–1019 (Fig. 33.7 a 33.9).",
+    "tensao_kV": 25,
+    "comprimento_cm": 50,
+    "campo_V_cm": 500,
+    "eof_referencia": { "ph": 8, "v_cm_min": 5, "fonte": "Inst5, p. 689: tampão 50 mM, pH 8, capilar de 50 cm, 25 kV → ≈ 5 cm/min rumo ao cátodo. Dá μ_EOF ≈ 1,67 × 10⁻⁴ cm² V⁻¹ s⁻¹." },
+    "limiar_silanol_ph": 3,
+    "limiar_fonte": "Inst5, p. 689: acima de pH 3 a parede de sílica fica negativa (Si–O⁻). A rampa de pH 3 a pH 8 do desenho é uma simplificação NOSSA (o livro só dá o limiar e um valor em pH 8; pKa do silanol: [PENDENTE_FONTE]); acima de pH 8 o EOF é mantido igual ao de pH 8.",
+    "passos_ph": [3, 4, 5, 6, 7, 8, 9],
+    "padrao_ph_idx": 5,
+    "raio_capilar_um": 25,
+    "raio_nota": "50 µm de diâmetro interno: dentro da faixa de 10 a 100 µm do livro (Inst5, p. 690); o valor exato é nosso.",
+    "D_cm2_s": 1e-5,
+    "D_nota": "Coeficiente de difusão de uma espécie pequena em água: exemplo nosso.",
+    "viscosidade_cP": 0.89,
+    "viscosidade_fonte": "Água a 25 °C: Inst5, Tab. 28-2, p. 657.",
+    "stokes_nota": "μ = z·e/(6π·η·r) (lei de Stokes, física geral; conta nossa). O livro só diz que μ cresce com a carga e cai com o tamanho e a viscosidade (Inst5, p. 688). Os raios hidratados abaixo são EXEMPLO NOSSO.",
+    "analitos": [
+      { "id": "cation_pequeno", "nome": "Cátion pequeno", "z": 1, "r_nm": 0.3, "tipo": "ion" },
+      { "id": "cation_grande", "nome": "Cátion maior", "z": 1, "r_nm": 0.6, "tipo": "ion" },
+      { "id": "neutro_polar", "nome": "Neutro polar", "z": 0, "r_nm": 0.4, "tipo": "neutro", "k_micela": 0.5 },
+      { "id": "neutro_apolar", "nome": "Neutro apolar", "z": 0, "r_nm": 0.4, "tipo": "neutro", "k_micela": 5 },
+      { "id": "anion", "nome": "Ânion", "z": -1, "r_nm": 0.8, "tipo": "ion" }
+    ],
+    "micelas": {
+      "fonte": "MECC com SDS acima da concentração micelar crítica: a micela aniônica é arrastada pelo EOF, mais devagar que a fase aquosa; solutos apolares preferem a micela (Inst5, p. 701; Fund8, p. 1026).",
+      "mobilidade_relativa": -0.6,
+      "nota": "Mobilidade da micela = −0,6 da do EOF (exemplo nosso; o livro só diz que a velocidade resultante é menor). A velocidade de um neutro é a média ponderada pelo tempo em cada fase, a mesma ideia de Inst5, p. 602 (conta nossa); k_micela 0,5 e 5 são exemplo nosso."
+    },
+    "revestimento": "Trimetilclorossilano elimina os silanóis e o EOF (Inst5, p. 690). Surfactante catiônico inverte o EOF (Inst5, p. 690).",
+    "seguranca": "[PENDENTE_FONTE] riscos da alta tensão (20 a 60 kV) e dos solventes: o acervo conferido não descreve procedimentos de segurança; nada foi afirmado."
+  },
+
+  "modos_clae": {
+    "fonte": "Modos de CLAE: Inst5, Fig. 28-1, p. 642 (aplicação por tipo de analito); partição (fase normal e fase reversa) p. 653–657; troca iônica p. 664–668 (Eq. 28-5 a 28-7, p. 664–665); exclusão por tamanho p. 668–673 (Eq. 28-9 a 28-11 e Fig. 28-27, p. 671); fases quirais: Fund8, p. 1004 (Fig. 32.16).",
+    "cartoes": [
+      {
+        "id": "particao",
+        "nome": "Partição C18",
+        "fase": "cadeias de 18 carbonos, apolares, ligadas à sílica; fase móvel polar (água com acetonitrila)",
+        "mecanismo": "O soluto mais polar prefere a fase móvel e sai primeiro; o apolar fica preso às cadeias e sai depois.",
+        "ordem": ["Soluto polar (círculo)", "Soluto apolar (quadrado)"],
+        "fonte": "Inst5, p. 654–655, Fig. 28-14"
+      },
+      {
+        "id": "troca",
+        "nome": "Troca iônica",
+        "fase": "grupos sulfônicos negativos ligados a um polímero, cada um com um H⁺ trocável",
+        "mecanismo": "O cátion troca de lugar com o H⁺ do sítio; quem é menos atraído pelo sítio desce primeiro, e um eluente ácido desloca os retidos.",
+        "ordem": ["Cátion pouco atraído (círculo)", "Cátion muito atraído (quadrado)"],
+        "fonte": "Inst5, p. 664–665, Eq. 28-5 e 28-6 (a ordem é consequência de K de troca; conta nossa)"
+      },
+      {
+        "id": "exclusao",
+        "nome": "Exclusão por tamanho",
+        "fase": "partículas de sílica ou polímero com poros uniformes; sem interação química com o soluto",
+        "mecanismo": "A molécula grande não cabe nos poros e sai primeiro; a pequena percorre os poros e sai por último.",
+        "ordem": ["Molécula grande (círculo grande)", "Molécula pequena (círculo pequeno)"],
+        "fonte": "Inst5, p. 668–671, Eq. 28-10"
+      },
+      {
+        "id": "quiral",
+        "nome": "Fase quiral",
+        "fase": "um agente quiral imobilizado na superfície do suporte",
+        "mecanismo": "Um enantiômero interage mais com o seletor quiral e sai depois do outro; numa fase sem seletor quiral os dois saem juntos.",
+        "ordem": ["Enantiômero menos retido (círculo)", "Enantiômero mais retido (quadrado)"],
+        "fonte": "Fund8, p. 1004, Fig. 32.16 (que os dois saem juntos numa fase aquiral: dedução nossa)"
+      }
+    ],
+    "sec": {
+      "V0": 1.0,
+      "Vi": 1.0,
+      "volumes_nota": "V0 e Vi na mesma ordem de grandeza (Inst5, p. 671); os valores relativos 1,0 e 1,0 são nossos.",
+      "M_exclusao": 1000000,
+      "M_permeacao": 100,
+      "limites_nota": "Limite de exclusão e limite de permeação definem o que sai junto no início e no fim (Inst5, p. 671). Os valores 10⁶ e 10² Da e a curva reta de log M são exemplo nosso (a Fig. 28-27a é 'hipotética' no livro).",
+      "analitos": [
+        { "id": "polimero", "nome": "Polímero de 200 kDa", "M": 200000 },
+        { "id": "oligomero", "nome": "Oligômero de 2 kDa", "M": 2000 },
+        { "id": "pequena", "nome": "Molécula de 150 Da", "M": 150 }
+      ]
+    }
+  },
+
+  "esi": {
+    "fonte": "Eletronebulização à pressão e temperatura atmosféricas, agulha a vários kV, gotículas que perdem solvente e desorvem íons, pouca fragmentação, íons de carga múltipla cabendo em quadrupolos de até 1 500 de m/z: Inst5, p. 454–455 (Fig. 20-8 e 20-9). MS/MS com quadrupolo triplo (Q1 filtra, Q2 só radiofrequência e colide, Q3 analisa): Inst5, p. 470–472. CL-EM e escolha de uma massa para separar picos não resolvidos: Fund8, Recuadro 32.1, p. 992–993.",
+    "limite_mz_quadrupolo": 1500,
+    "massa_h": 1.008,
+    "massa_h_nota": "Massa do hidrogênio em u, usada para m/z = (M + z·1,008)/z (conta nossa; a massa do próton exata: [PENDENTE_FONTE]).",
+    "proteina_exemplo": { "M": 20000, "cargas": [1, 5, 10, 15, 20], "nota": "Proteína de 20 000 Da: exemplo nosso (o livro mostra quatro proteínas na Fig. 20-9, p. 454, cujos valores não usamos)." },
+    "compostos_nota": "Compostos A, B e C, seus tR, m/z e fragmentos são EXEMPLO NOSSO, sem relação com as massas reais de analgésicos ([PENDENTE_FONTE]). Os termos TIC e XIC (cromatograma de íons totais e de íons extraídos) não constam do acervo: o desenho diz 'todos os íons' e 'uma massa selecionada' (Fund8, p. 992).",
+    "compostos": [
+      { "id": "A", "tR": 3.0, "N": 8000, "mz": 180, "area": 1.0, "fragmentos": [{ "mz": 120, "i": 1.0 }, { "mz": 93, "i": 0.5 }] },
+      { "id": "B", "tR": 3.06, "N": 8000, "mz": 200, "area": 0.8, "fragmentos": [{ "mz": 152, "i": 1.0 }, { "mz": 77, "i": 0.35 }] },
+      { "id": "C", "tR": 5.0, "N": 8000, "mz": 250, "area": 0.6, "fragmentos": [{ "mz": 190, "i": 0.8 }, { "mz": 121, "i": 1.0 }] }
+    ]
+  },
+
+  "mapa_decisorio": {
+    "fonte": "Tab. 32.3, Fund8, p. 1005 (CG × CLAE); Inst5, p. 641–642 (CLAE para espécies não voláteis ou termicamente frágeis; Fig. 28-1); Inst5, p. 688–689 e 701 (eletroforese capilar: íons e macromoléculas, 0,1 a 10 nL, 100 mil a 200 mil pratos; neutros só por MECC).",
+    "pratos": [
+      { "id": "clae", "nome": "CLAE", "min": 5000, "max": 20000, "fonte": "Inst5, p. 689 (5 mil a 20 mil pratos típicos na HPLC)" },
+      { "id": "cg", "nome": "CG capilar", "min": 10000, "max": 400000, "fonte": "(10–400) × 10³ pratos totais: Inst5, Tab. 27-1, p. 630, como citado no módulo de cromatografia gasosa" },
+      { "id": "ec", "nome": "Eletroforese capilar", "min": 100000, "max": 200000, "fonte": "Inst5, p. 689 (100 mil a 200 mil pratos)" }
+    ],
+    "casos": [
+      {
+        "id": "volatil",
+        "nome": "Molécula pequena que evapora sem se decompor",
+        "cg": { "estado": "sim", "porque": "É o caso ideal da CG: rápida, equipamento simples e resolução inigualável com colunas capilares (Fund8, p. 1005)." },
+        "clae": { "estado": "sim", "porque": "Também serve, mas costuma ser mais lenta que a CG; os métodos são complementares (Fund8, p. 1005)." },
+        "ec": { "estado": "adaptado", "porque": "Neutra: só separa com micelas (MECC); em tampão simples ela sai com o EOF (Inst5, p. 690 e 701)." }
+      },
+      {
+        "id": "nao-volatil",
+        "nome": "Molécula pequena não volátil ou termolábil",
+        "cg": { "estado": "nao", "porque": "Precisaria evaporar sem se decompor; a CLAE existe para estes compostos (Inst5, p. 641; Fund8, p. 1005)." },
+        "clae": { "estado": "sim", "porque": "Aplicável a compostos não voláteis e não termoestáveis (Fund8, Tab. 32.3, p. 1005)." },
+        "ec": { "estado": "adaptado", "porque": "Se for neutra, só com micelas (MECC); se for carregada, separa por carga e tamanho (Inst5, p. 688 e 701)." }
+      },
+      {
+        "id": "ion",
+        "nome": "Íon em solução (inorgânico ou orgânico)",
+        "cg": { "estado": "nao", "porque": "Íons não evaporam; a Tab. 32.3 atribui os íons inorgânicos à CLAE (Fund8, p. 1005)." },
+        "clae": { "estado": "sim", "porque": "Troca iônica e cromatografia de íons (Inst5, p. 664–668; Fund8, p. 1005)." },
+        "ec": { "estado": "sim", "porque": "É o que a eletroforese separa melhor: pela razão carga/tamanho, com 100 mil a 200 mil pratos (Inst5, p. 688–689)." }
+      },
+      {
+        "id": "macromolecula",
+        "nome": "Macromolécula (proteína, DNA, polímero)",
+        "cg": { "estado": "nao", "porque": "Não evapora; massas acima de 10 000 vão para a exclusão por tamanho (Inst5, p. 642)." },
+        "clae": { "estado": "sim", "porque": "Exclusão por tamanho acima de 10 000 Da, ou fase reversa (Inst5, p. 642 e 669)." },
+        "ec": { "estado": "sim", "porque": "Proteínas e ácidos nucleicos: resolução sem igual e volumes de nanolitros (Inst5, p. 688)." }
+      }
+    ]
+  }
+}

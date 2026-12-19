@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na cromatografia de exclusão por tamanho (permeação em gel), um polímero de 200 kDa sai antes de um oligômero de 2 kDa. Por quê?",
+  "alternativas": [
+    {
+      "texto": "O polímero é grande demais para os poros: só percorre o volume fora das partículas e sai primeiro; o oligômero entra em parte dos poros e demora mais.",
+      "correta": true,
+      "porque": "V_e = V_0 + K·V_i: para o polímero excluído K = 0 e V_e = V_0; o oligômero tem K entre 0 e 1 (Eq. 28-10, p. 671)."
+    },
+    {
+      "texto": "O polímero interage menos com a fase estacionária porque é apolar, e o oligômero é retido por adsorção.",
+      "correta": false,
+      "porque": "Na exclusão por tamanho não deve haver interação física ou química; a adsorção piora a coluna (p. 669)."
+    },
+    {
+      "texto": "Moléculas maiores têm mais carga e por isso são empurradas mais rápido pelo solvente.",
+      "correta": false,
+      "porque": "A carga não entra: a separação é por volume hidrodinâmico (p. 669)."
+    },
+    {
+      "texto": "O polímero se difunde mais rápido nos poros e, por isso, percorre a coluna em menos tempo.",
+      "correta": false,
+      "porque": "Ele nem entra nos poros; moléculas maiores se difundem mais devagar, não mais rápido."
+    }
+  ],
+  "dicas": [
+    "Onde fica retida uma molécula em exclusão por tamanho: na superfície ou dentro dos poros?",
+    "O que acontece se a molécula é maior que o poro?",
+    "Use V_e = V_0 + K·V_i com K = 0 para a molécula excluída."
+  ],
+  "resolucao": "Moléculas maiores que os poros são excluídas e eluem primeiro, no volume V_0; as que entram nos poros ficam efetivamente fora da fase móvel por um tempo e saem depois, até o limite V_0 + V_i para as que permeiam tudo (Inst5, p. 669 e 671, Eq. 28-10). A ordem é a maior massa primeiro, o inverso do que se espera de uma cromatografia de retenção.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 28, Seção 28G, p. 669–671 (Eq. 28-9 a 28-11, Fig. 28-27); Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), p. 1000–1002",
+    "dados": "as massas de 200 kDa e 2 kDa são nossas; os limites de exclusão e permeação dependem da coluna. As alternativas erradas são nossas."
+  },
+  "modulo": "clae-eletroforese-e-hifenados",
+  "revisao": "ia"
+}

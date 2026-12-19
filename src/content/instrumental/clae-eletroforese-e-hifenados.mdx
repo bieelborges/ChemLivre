@@ -1,0 +1,190 @@
+---
+numero: 12
+titulo: "CLAE, eletroforese capilar e métodos acoplados"
+area: solidos
+resumo: "Como o cromatógrafo líquido separa o que não evapora: a fase reversa C18, a força do solvente, o pH e o gradiente; por que a alta pressão e quais detectores aceitam gradiente; os outros modos (troca iônica, exclusão por tamanho, fase quiral); a eletroforese capilar e seu fluxo plano; a ponte com o espectrômetro de massa por electrospray; e quando escolher CG, CLAE ou eletroforese."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 12 da trilha Instrumental (M21 na numeração global; fecha a trilha), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR, duas páginas impressas por folha de PDF;
+  páginas conferidas nos cabeçalhos): Cap. 20 (ESI p. 454–455, Fig. 20-8 e 20-9; MS/MS p. 470–472), Cap. 28, p. 641–673 (Fig. 28-2, p. 643; gradiente, Fig. 28-5, p. 645;
+  Tab. 28-1, p. 649; DAD, Fig. 28-10, p. 650; RI, p. 651; fase normal e reversa, Fig. 28-14, p. 655; P', Eq. 28-2, p. 656; Tab. 28-2 e Exemplo 28-1, p. 657; troca iônica, p. 664–665;
+  exclusão por tamanho, Eq. 28-9 a 28-11, p. 669–671) e Cap. 30 (p. 688–691 e 701: EOF, Fig. 30-2 a 30-4, Eq. 30-1 a 30-5, MECC). [Fund8] Skoog et al., Fundamentos de Química Analítica,
+  8ª ed. (cópia em ESPANHOL com OCR): Tab. 32.1, p. 991; Recuadro 32.1, p. 992–993; fases quirais, p. 1004; Tab. 32.3, p. 1005; Cap. 33, p. 1018–1019 e 1026.
+  Números: src/data/instrumental-clae-ec.json. Modelo: src/lib/instrumental-clae-ec.ts (reaproveita M19, M20 e a fração de ionização do M7).
+  DIVERGÊNCIAS DO CONTRATO E DO MAPA DE FONTES: (1) O contrato fala de EOF vencendo os ânions "em pH acima de 4": o livro só diz que, acima de pH 3, a parede fica negativa e que o EOF
+  costuma vencer o movimento dos ânions (p. 689–690); o pH em que o ânion do painel passa a chegar ao cátodo depende dos raios hidratados, que são exemplo nosso. (2) O contrato põe só o AAS como
+  ionizável; o ibuprofeno também é ácido carboxílico, então o painel o trata como ionizável (pKa didático 4,5) e ele adianta em pH alto, depois do AAS. (3) A Eq. 28-1 (alargamento extracoluna de tubo
+  aberto) e a Eq. 30-3 (N = μV/2D) vêm com símbolos perdidos no OCR; reconstruídas da dedução e conferidas com o texto. As Eq. 28-3 e 28-4 (regra de P') foram reconstruídas do Exemplo 28-1.
+  (4) A frase final do livro sobre o detector RI e o gradiente foi cortada no OCR (p. 651): usamos a consequência física, com n_D da Tab. 28-2, e marcamos [PENDENTE_FONTE] a conferência no papel.
+  (5) log kw, S, pKa, tM, N, bandas espectrais, raios hidratados, tempos e m/z dos compostos A, B, C são exemplo nosso; partículas de 1,7 µm, TIC/XIC, λmáx e massas reais dos analgésicos
+  e a segurança da alta tensão: [PENDENTE_FONTE]. (6) A numeração de figuras do rascunho estava deslocada: usamos Fig. 28-5 (gradiente), 28-7 (alça), 30-3 e 30-4 (EOF) conforme o texto.
+  Nomenclatura: o livro usa k' e C_E; aqui k e C_S (IUPAC 1993; Inst5, nota 6, p. 602). EI, TOF e RMN estão fora do escopo deste módulo.
+  Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
+*/}
+
+import OtimizadorFaseReversaC18 from '../../components/instrumental-clae-ec/OtimizadorFaseReversaC18.svelte';
+import PressaoEDetectores from '../../components/instrumental-clae-ec/PressaoEDetectores.svelte';
+import ModosClaeComparados from '../../components/instrumental-clae-ec/ModosClaeComparados.svelte';
+import FluxoEmEmboloEletroforese from '../../components/instrumental-clae-ec/FluxoEmEmboloEletroforese.svelte';
+import PonteEsiMsMs from '../../components/instrumental-clae-ec/PonteEsiMsMs.svelte';
+import MapaDecisorioCgClaeEc from '../../components/instrumental-clae-ec/MapaDecisorioCgClaeEc.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="otimizador-fase-reversa-c18" titulo="Em fase reversa, mais solvente orgânico encurta a corrida; o pH decide quem fica ionizado" ancora>
+  <OtimizadorFaseReversaC18
+    client:visible
+    descricao="Painel com dois botões, eluição isocrática ou por gradiente, e três passos: porcentagem de acetonitrila (de 20 a 80 por cento; no gradiente é a porcentagem inicial), taxa do gradiente (4, 8 ou 12 por cento por minuto, ativa só no gradiente) e pH do tampão (2,5; 3,0; 3,5; 4,5; 5,5 ou 7,0). A figura tem três partes empilhadas com o mesmo eixo de tempo em minutos. Em cima, o cromatograma da mistura: um pico estreito da uracila no tempo morto, e depois paracetamol, cafeína, ácido acetilsalicílico e ibuprofeno, cada um com um rótulo curto (tM, PAR, CAF, AAS, IBU); todos têm a mesma área, então os que saem tarde são baixos e largos. No meio, a porcentagem de acetonitrila ao longo da corrida, uma linha horizontal no isocrático e uma rampa no gradiente. Embaixo, o mapa do detector de arranjo de diodos, com o comprimento de onda de 220 a 300 nanômetros na vertical e o tempo na horizontal; quanto mais escuro o ponto, mais forte o sinal. Um texto dá a ordem de saída, o tempo total, os pares que não chegam a resolução 1,5, a fração neutra do AAS e os picos cujo espectro está misturado."
+  />
+  <Legenda>
+    Suba o % de acetonitrila: em <Termo id="fase-reversa-e-fase-normal">fase reversa</Termo> tudo sai antes. Em pH alto o AAS ioniza e salta para a frente. A <Termo id="eluicao-isocratica-e-por-gradiente">eluição por gradiente</Termo> traz o ibuprofeno em poucos minutos.
+  </Legenda>
+  <EntendaMelhor titulo="Fase reversa, força do solvente, pH e gradiente">
+    **Fase reversa.** A fase estacionária é apolar, quase sempre cadeias de 8 ou 18 carbonos ligadas à sílica (C₈ e C₁₈), e a móvel é polar: água, metanol ou acetonitrila. O componente mais polar sai primeiro e aumentar a polaridade da fase móvel aumenta o tempo de eluição; em fase normal tudo se inverte *(Inst5, p. 654–655, Fig. 28-14)*. Perto de três quartos de toda a CLAE é feita assim *(p. 655)*.
+
+    **Força do solvente.** Cada solvente tem um índice de polaridade P′; o da mistura é a soma das frações em volume vezes os P′ de cada um *(Eq. 28-2, p. 656; Tab. 28-2, p. 657: água 10,2, acetonitrila 5,8, metanol 5,1)*. Muito grosseiramente, 2 unidades de P′ mudam k por um fator da ordem de 10 *(p. 656)*. Exemplo 28-1: k = 64 em 30 % de metanol; para chegar a k perto de 5 basta 73 % *(p. 657)*; o painel reproduz a conta. As Eq. 28-3 e 28-4 perderam os símbolos no OCR e foram reconstruídas desse exemplo.
+
+    **pH.** Ácidos e bases fracos mudam de forma com o pH. A forma neutra é a que fica retida na fase apolar; a ionizada, carregada, prefere a fase móvel e sai cedo. No painel o AAS (pKa didático 3,5) e o ibuprofeno (4,5) adiantam quando o pH sobe; paracetamol e cafeína, neutros na faixa, não mudam. O livro pede pH abaixo de 7,5 para não hidrolisar os siloxanos da sílica *(p. 655)*. A fração neutra vem de `fracoesDeProtonacao`, do módulo de equilíbrios.
+
+    **Gradiente.** Numa corrida isocrática a composição é fixa; no gradiente a razão entre os solventes varia de modo programado, contínuo ou em degraus. Na Fig. 28-5 *(p. 645)* o gradiente começa em 40:60 metanol/água e sobe 8 % por minuto: encurta a separação de dez clorobenzenos sem perder a resolução dos primeiros picos, como a programação de temperatura da CG. É a resposta ao problema geral da eluição do módulo anterior.
+
+    **Mapa do detector.** O arranjo de diodos colhe um espectro inteiro em cerca de 1 s e o livro o mostra como curva tridimensional *(p. 650, Fig. 28-10, três esteróides a cada 5 s)*. O painel achata isso num mapa 2D. Se o espectro muda do começo ao fim do pico, há mais de um composto nele; esse critério de pureza é nosso.
+
+    **No painel.** O livro não traz a regressão log k = log kw − S·φ nem valores de log kw, S ou pKa para estes analgésicos: *[PENDENTE_FONTE]*. Aqui S vem da regra de P′ (2,2 para a acetonitrila), e log kw, pKa, tM = 1 min, N = 5 000 (limite inferior de 5 mil a 20 mil pratos da CLAE, *p. 689*), a retenção de 3 % da forma ionizada e as bandas do detector são exemplo nosso. O gradiente ignora o atraso do misturador e a compressão de banda. Os λ máximos reais: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="alta-pressao-e-detectores" titulo="Partícula pequena exige alta pressão; e só alguns detectores aceitam gradiente">
+  <PressaoEDetectores
+    client:visible
+    descricao="Painel com um passo, diâmetro da partícula (45, 20, 10 ou 6 micrômetros), e dois grupos de botões: detector (UV e arranjo de diodos, ou índice de refração) e eluição (isocrática ou gradiente). A figura tem duas partes. Em cima, o gráfico em escala log-log da altura de prato H contra a vazão, com quatro curvas, uma por tamanho de partícula; a escolhida é cheia e grossa, as outras tracejadas; as curvas coincidem na vazão baixa e se separam na alta, onde as partículas menores dão H bem menor; uma linha vertical marca 1 milímetro por segundo. Embaixo, a linha de base de um detector durante dez minutos, com três picos de mesma altura: em gradiente, o detector de índice de refração tem uma rampa que sobe vários picos de altura, enquanto o de UV fica plano; na eluição isocrática os dois ficam planos. Um texto dá H, a razão contra 45 micrômetros e o estado do detector."
+  />
+  <Legenda>
+    Partícula menor, prato mais baixo, mas pressão maior. O <Termo id="detector-de-arranjo-de-diodos-dad">detector de arranjo de diodos</Termo> aceita gradiente; o de índice de refração não, porque a linha de base acompanha a composição da fase móvel.
+  </Legenda>
+  <EntendaMelhor titulo="Alta pressão, desgaseificação e detectores">
+    **Partícula e altura de prato.** O termo de transferência de massa da fase móvel cresce com o quadrado do diâmetro da partícula, então a eficiência sobe quando ela diminui: de 45 para 6 µm a altura de prato cai dez vezes ou mais *(Inst5, p. 642–643, Fig. 28-2)*. A tecnologia de partículas de 3 a 10 µm só surgiu no fim dos anos 1960 *(p. 641)*. O mínimo de H existe, mas em vazão baixa demais para uso prático *(p. 643)*. As partículas de 1,7 µm do rascunho não constam do acervo: *[PENDENTE_FONTE]*.
+
+    **Pressão.** Para vazar um líquido por partículas de 2 a 10 µm são precisos vários milhares de psi, e por isso o equipamento é mais sofisticado e caro *(p. 643)*. As bombas devem gerar até 6 000 psi *(p. 645)*; a bomba oscilante chega a 10 000 psi *(Fund8, p. 989–990)*. Os líquidos pouco se comprimem: uma ruptura gera vazamento, não explosão, mas o solvente pode ser perigo de incêndio *(p. 645)*.
+
+    **Desgaseificação e filtração.** Gases dissolvidos formam bolhas na coluna, alargam a banda e atrapalham o detector; poeira entope e danifica bombas e injetor. Por isso os solventes são desgaseificados (vácuo, borbulhamento de gás inerte, aquecimento) e filtrados *(Inst5, p. 644–645; Fund8, p. 988)*.
+
+    **Detectores.** A Tab. 28-1 compara os limites de detecção de massa: absorbância 100 pg a 1 ng, fluorescência 1 a 10 pg, eletroquímico 10 pg a 1 ng, índice de refração 100 ng a 1 µg, espectrometria de massa 100 pg a 1 ng *(p. 649; Fund8, Tab. 32.1, p. 991)*. Numa revisão de 1982, 71 % dos trabalhos usavam absorção no UV *(p. 648)*. A cela de absorção tem 1 a 10 µL para não alargar a banda *(p. 649)*.
+
+    **Arranjo de diodos e RI.** O arranjo de diodos coleta um espectro inteiro em cerca de 1 s *(p. 650)*. O RI responde a quase todos os solutos, é genérico, e é muito sensível à temperatura, que deve ser constante dentro de milésimos de grau *(p. 651)*. Como mede uma propriedade da própria fase móvel, o sinal acompanha a mistura: com n_D de 1,333 para a água e 1,341 para a acetonitrila *(Tab. 28-2, p. 657)*, subir de 20 % a 90 % de acetonitrila move a linha de base por 0,0056 unidades de n. A frase final do livro sobre o RI foi cortada no OCR da cópia: *[PENDENTE_FONTE]* conferir na p. 651 impressa.
+
+    **No painel.** Os coeficientes de H são os ilustrativos do módulo anterior; a variação de n causada por um pico (0,001) e a taxa de 8 % por minuto, dos 20 % de partida, são exemplo nosso. A mistura é linear em volume (aproximação nossa). O comportamento dos outros detectores em gradiente não é citado nos livros e não é afirmado.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="alem-do-c18-modos-de-clae" titulo="Além do C18: cada modo de CLAE separa por um mecanismo e dá uma ordem de saída diferente">
+  <ModosClaeComparados
+    client:visible
+    descricao="Painel com quatro cartões que funcionam como botões, um por modo: partição C18, troca iônica, exclusão por tamanho e fase quiral. Cada cartão mostra um tubo que representa a coluna, com o recheio desenhado (cadeias zigue-zague no C18, círculos com sinal de menos na troca iônica, grãos porosos na exclusão e pequenos ganchos na fase quiral) e dois solutos que andam da entrada à saída: um círculo, que anda mais, e um quadrado ou círculo menor, que anda menos; o movimento para com movimento reduzido. Ao escolher um cartão, aparece embaixo a fase estacionária, o mecanismo, a ordem de saída (primeiro e segundo) e a fonte."
+  />
+  <Legenda>
+    Quatro mecanismos, quatro ordens de saída. Na <Termo id="cromatografia-de-exclusao-por-tamanho">exclusão por tamanho</Termo> não há retenção química: a molécula que não cabe nos poros sai primeiro. Toque em cada cartão e compare.
+  </Legenda>
+  <EntendaMelhor titulo="Troca iônica, exclusão por tamanho e fase quiral">
+    **Qual modo para qual amostra.** Acima de massa molecular 10 000 a exclusão por tamanho é a escolha usual; íons de massa baixa vão à troca iônica; espécies pequenas, polares e não iônicas à partição; e a adsorção serve a apolares e isômeros *(Inst5, Fig. 28-1, p. 642)*.
+
+    **Partição, normal e reversa.** Em fase normal o menos polar sai primeiro por ser mais solúvel na fase móvel e aumentar a polaridade dela diminui o tempo; em reversa, o mais polar sai primeiro *(p. 654–655, Fig. 28-14)*.
+
+    **Troca iônica.** O trocador de cátions tem grupos sulfônicos ligados a um polímero, RSO₃⁻H⁺; o cátion B⁺ da amostra troca de lugar com o H⁺ do sítio *(Eq. 28-5, p. 664)*. A constante de troca (Eq. 28-6, p. 665) diz o quanto cada íon prefere o sítio; eluir com solução diluída de ácido desloca o equilíbrio e leva os íons coluna abaixo, em sequência de transferências entre as fases. A ordem do painel (menos atraído primeiro) é consequência dessa constante, conta nossa.
+
+    **Exclusão por tamanho.** O recheio tem poros uniformes; sem interação física ou química, moléculas grandes demais para entrar saem juntas no começo, as pequenas permeiam tudo e saem por último, e as intermediárias se fracionam *(p. 668–669)*. O volume de coluna é V_T = V_g + V_i + V_0 e o de eluição, V_e = V_0 + K·V_i *(Eq. 28-9 e 28-10, p. 671)*, com K = 0 para os excluídos e 1 para os que permeiam tudo. Não há retenção além de quem permeia totalmente: o tempo tem um limite superior *(p. 669)*. Também se chama filtração ou permeação em gel *(p. 669)*. O painel usa V_0 = V_i = 1, limites de exclusão e permeação de 10⁶ e 10² Da e curva reta de log M: exemplo nosso, pois a Fig. 28-27 é hipotética.
+
+    **Fase quiral.** Um agente quiral imobilizado discrimina enantiômeros por interações como pontes de hidrogênio, dipolos ou inclusão em cavidades; o livro mostra a separação de um éster racêmico em fase quiral *(Fund8, p. 1004, Fig. 32.16)*. Que numa fase aquiral os dois saiam juntos é dedução nossa.
+
+    **No painel.** Os desenhos são esquemáticos e as velocidades de animação não têm escala.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="eletroforese-capilar-e-fluxo-eletrosmotico" titulo="Sem bomba: o fluxo eletrosmótico é plano, leva tudo ao cátodo e rende 10⁵ pratos">
+  <FluxoEmEmboloEletroforese
+    client:visible
+    descricao="Painel com um passo, pH do tampão (3, 4, 5, 6, 7, 8 ou 9), e dois grupos de botões: meio de separação (tampão simples ou com micelas de SDS) e parede do capilar (sílica nua, com fluxo eletrosmótico, ou capilar revestido, sem ele). A figura tem duas partes. Em cima, dois tubos horizontais, o de cima com setas de velocidade que são longas no centro e curtas perto das paredes, o perfil parabólico da bomba, e o de baixo com setas iguais, o perfil plano do fluxo eletrosmótico. Embaixo, o eletroferograma no detector do cátodo, com o tempo de migração em minutos: picos rotulados C1 e C2 para dois cátions, N para os neutros juntos (ou N1 e N2 separados quando há micelas) e A para o ânion, que só aparece se o fluxo vencer o seu movimento rumo ao ânodo. Um texto dá a ordem de chegada com os tempos, quem não chega ao detector e o número de pratos com perfil plano e parabólico."
+  />
+  <Legenda>
+    Sem bomba: o <Termo id="fluxo-eletrosmotico-eof">fluxo eletrosmótico</Termo> tem perfil plano e arrasta tudo ao cátodo. Saem primeiro os cátions, depois os neutros juntos, por último os ânions, se o fluxo vencer a mobilidade deles. Mude o pH e as micelas.
+  </Legenda>
+  <EntendaMelhor titulo="Mobilidade, fluxo eletrosmótico e micelas">
+    **Mobilidade.** A velocidade de um íon é v = μE, produto da mobilidade eletroforética pelo campo; μ cresce com a carga e cai com o atrito, que depende do tamanho, da forma e da viscosidade. Neutros não se separam por esse mecanismo *(Inst5, Eq. 30-1, p. 688)*. O painel usa a lei de Stokes, μ = z·e/(6π·η·r), com a viscosidade da água da Tab. 28-2 e raios hidratados que são exemplo nosso.
+
+    **Pratos.** Só a difusão longitudinal alarga a banda: N = μV/(2D), que não cresce com o comprimento do capilar *(Eq. 30-3, p. 688; o OCR perdeu a fórmula, reconstruída da dedução N = L²/σ² com σ² = 2Dt)*. Potenciais de 20 000 a 60 000 V, contra cerca de 500 V em placa, são possíveis porque o capilar é fino, comprido e se resfria bem; resultam 100 mil a 200 mil pratos, contra 5 mil a 20 mil na CLAE *(p. 689)*.
+
+    **Fluxo eletrosmótico.** Acima de pH 3 os silanóis da parede ionizam (Si–O⁻); os cátions da camada difusa da dupla camada são puxados ao cátodo e arrastam o solvente. O perfil é plano, em vez do parabólico do fluxo por pressão, e por isso o EOF quase não alarga a banda *(p. 689–690, Fig. 30-2 e 30-3)*. Um tampão 50 mM em pH 8 num capilar de 50 cm a 25 kV flui a cerca de 5 cm/min *(p. 689)*, valor que ancora o painel; abaixo de pH 8 a rampa até zero em pH 3 é simplificação nossa. Na bomba de tubo aberto, a altura extra do perfil parabólico é r²u/(24 D_M) *(Eq. 28-1, p. 643, reconstruída)*; no painel os dois perfis têm a mesma velocidade média.
+
+    **Ordem de migração.** v = (μ_e + μ_EOF)E *(Eq. 30-5, p. 690)*, com μ_e negativo para o ânion. O EOF costuma ser maior que a migração dos íons e varre cátions, neutros e ânions para o cátodo; a ordem é o cátion mais rápido, os cátions mais lentos, todos os neutros em uma só zona e os ânions do mais lento ao mais rápido *(Fig. 30-4, p. 690)*. Se o EOF não vencer, o ânion segue para o ânodo e não chega ao detector. A polaridade da alta tensão pode ser invertida para separar ânions; um surfactante catiônico inverte o fluxo e revestir a parede com trimetilclorossilano o elimina *(p. 690)*. O contrato apontava pH acima de 4 para o ânion chegar; o livro só dá o limiar de pH 3 para a parede, e o pH de chegada do painel depende dos nossos raios.
+
+    **Micelas (MECC).** Com SDS acima da concentração micelar crítica formam-se micelas aniônicas, que o EOF também carrega ao cátodo, porém mais devagar. Solutos polares preferem a solução aquosa; apolares, o interior da micela; o mecanismo é o de uma cromatografia de partição com "fase estacionária" em movimento *(p. 701; Fund8, p. 1026)*. Assim neutros que coeluem no tampão simples se separam. A velocidade média ponderada pelo tempo em cada fase e os valores k = 0,5 e 5 são conta e exemplo nossos.
+
+    **Instrumentação.** Capilar de sílica fundida de 10 a 100 µm de diâmetro interno e 40 a 100 cm, dois reservatórios com eletrodos de platina e injeção de poucos nanolitros *(p. 690–691)*. Os procedimentos de segurança da alta tensão e dos solventes não constam do acervo conferido: *[PENDENTE_FONTE]*, nada é afirmado.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="electrospray-e-cl-em" titulo="Electrospray transforma o líquido da coluna em íons gasosos e o quadrupolo triplo os pesa">
+  <PonteEsiMsMs
+    client:visible
+    descricao="Painel com um passo de quatro posições, gotas carregadas, íons intactos, Q1 filtra uma massa e Q2 fragmenta com Q3 lendo, e três botões de massa do precursor (m/z 180, 200 e 250) que só funcionam a partir da terceira etapa. Em cima, cinco blocos em fila, coluna, ESI, Q1, Q2 e Q3, com setas entre eles; o bloco ativo da etapa fica destacado. Embaixo, o gráfico muda com a etapa. Na primeira, o desenho de uma agulha sob alta tensão que lança um cone de gotas com sinais de mais, que encolhem e liberam íons no gás. Na segunda, o cromatograma de todos os íons de três compostos: A e B quase juntos num pico só e C separado. Na terceira, o sinal só da massa escolhida, com o pico de um composto sozinho e uma linha tracejada com o cromatograma de todos. Na quarta, barras de íons-produto em função de m/z, com uma linha tracejada no precursor. Um texto explica a etapa."
+  />
+  <Legenda>
+    A <Termo id="ionizacao-por-electrospray-esi">ionização por electrospray</Termo> transforma o líquido da coluna em íons gasosos intactos. Percorra as quatro etapas e escolha uma massa: o pico de um composto que coelui com outro aparece sozinho.
+  </Legenda>
+  <EntendaMelhor titulo="ESI, CL-EM e MS/MS">
+    **O problema do acoplamento.** O espectrômetro de massa precisa da amostra em fase gasosa, mas da coluna sai um soluto dissolvido; vaporizar o solvente gera um volume de gás de 10 a 1 000 vezes maior que o do gás de arraste da CG. Hoje domina a ionização à pressão atmosférica com vazão baixa, em geral eletronebulização (ESI) ou ionização química à pressão atmosférica *(Fund8, Recuadro 32.1, p. 992–993)*.
+
+    **ESI.** A solução é bombeada por uma agulha capilar a alguns microlitros por minuto, mantida a vários quilovolts; a nuvem de gotículas carregadas passa por um capilar de dessolvatação, o solvente evapora, as gotas encolhem, a densidade de carga cresce e os íons dessorvem para o gás. Tudo à pressão e temperatura ambientes *(Inst5, p. 454, Fig. 20-8)*. Há pouca fragmentação de biomoléculas grandes e frágeis, e os íons têm carga múltipla; assim os valores de m/z ficam pequenos o bastante para quadrupolos de intervalo de 1 500 ou menos *(p. 455, Fig. 20-9)*. Pelo espaçamento dos picos se obtém a carga e a massa da proteína. No painel, uma proteína de 20 000 Da com 1 carga teria m/z perto de 20 001, e com 14 cargas cai a 1 430 (m/z = (M + z·1,008)/z, conta nossa e exemplo nosso).
+
+    **CL-EM e uma massa só.** A combinação dá alta seletividade, porque picos não resolvidos podem ser isolados monitorando-se só uma massa selecionada, e dá uma impressão digital em vez de se basear só no tempo de retenção *(Fund8, p. 992–993)*. As siglas TIC e XIC não constam do acervo conferido: *[PENDENTE_FONTE]*; o painel diz "todos os íons" e "uma massa selecionada".
+
+    **MS/MS.** Um primeiro espectrômetro isola o íon molecular de cada componente e o segundo o fragmenta por colisão, gerando um espectro de produtos para cada precursor *(Inst5, p. 470–471)*. No quadrupolo triplo, Q1 é o filtro de precursores, Q2 é uma câmara de colisão operada só com radiofrequência e Q3 analisa os produtos *(p. 472, Fig. 20-24)*. O primeiro estágio faz a mesma função da coluna na CG-EM ou na CL-EM: entregar espécies puras uma a uma. A eletroforese capilar também se acopla ao espectrômetro, com eletronebulização *(p. 470)*.
+
+    **No painel.** Os compostos A, B e C, seus tempos, m/z e fragmentos são exemplo nosso, sem relação com as massas reais dos analgésicos (*[PENDENTE_FONTE]*). Ionização por impacto de elétrons e tempo de voo ficam fora deste módulo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mapa-decisorio-cg-clae-ec" titulo="Qual técnica? A amostra decide: CG se evapora, CLAE se não, eletroforese se é íon ou macromolécula">
+  <MapaDecisorioCgClaeEc
+    client:visible
+    descricao="Painel com quatro botões que escolhem o tipo de amostra: molécula pequena que evapora sem se decompor, molécula pequena não volátil ou termolábil, íon em solução e macromolécula. A figura tem três barras horizontais em escala logarítmica de 10 mil a 1 milhão de pratos, uma para cada técnica: CLAE de 5 a 20 mil pratos, CG capilar de 10 a 400 mil e eletroforese capilar de 100 a 200 mil; a barra é cheia se a técnica serve à amostra escolhida, tracejada se só com adaptação e vazada se não serve, e o texto de cada barra repete o símbolo. Embaixo, três cartões, um por técnica, dizem se serve e por quê, com a página do livro."
+  />
+  <Legenda>
+    Escolha a amostra: a CG pede que ela evapore sem se decompor; a CLAE cobre não voláteis e termolábeis; a eletroforese rende mais pratos para íons e macromoléculas. A barra mostra os pratos típicos de cada técnica.
+  </Legenda>
+  <EntendaMelhor titulo="CG, CLAE e eletroforese capilar lado a lado">
+    **CG × CLAE.** Quando as duas se aplicam, a CG tem a vantagem da rapidez e do equipamento simples; a CLAE serve a substâncias não voláteis, inclusive íons inorgânicos, e a compostos que não suportam calor; os métodos costumam ser complementares *(Fund8, Tab. 32.3, p. 1005)*. A CLAE é a técnica de separação mais usada, por sensibilidade, boa quantificação e ampla aplicabilidade *(Inst5, p. 641)*.
+
+    **Eletroforese capilar.** Alta resolução e alta velocidade em volumes de 0,1 a 10 nL, com detectores como os da CLAE na saída do capilar *(p. 688)*; neutros só se separam com micelas *(p. 701)*. Foi desenvolvida e usada a partir dos anos 1980 e aparece em proteínas e DNA, onde a resolução é sem igual *(p. 687–688)*.
+
+    **Pratos.** Eletroforese capilar 100 mil a 200 mil e CLAE 5 mil a 20 mil *(p. 689)*; CG capilar (10 a 400) × 10³ por coluna *(Inst5, Tab. 27-1, p. 630, como citado no módulo de cromatografia gasosa)*. Número de pratos não é o único critério: tempo, custo e a amostra também decidem.
+
+    **No painel.** A classificação "só com adaptação" para a eletroforese de neutros (micelas) e a observação de que íons não evaporam são leitura nossa dos textos citados em cada cartão. Procedimentos de segurança dos solventes e da alta tensão: *[PENDENTE_FONTE]*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Ponte com a Instrumental:** este módulo fecha a trilha. O espectrômetro de massa de electrospray aparece de novo quando o curso passar à elucidação estrutural, com infravermelho, RMN e fragmentações.
+- **Ponte com a Analítica:** o pH, o pKa e a fração ionizada vêm do módulo de equilíbrios ácido-base; a calibração e o preparo de amostra do módulo de teoria cromatográfica fecham o ciclo de uma análise de traços.
+- **Ponte com a Orgânica:** polaridade de grupos funcionais, ácidos carboxílicos e quiralidade decidem quem fica retido e quem sai.
+- **Equipamento:** o desenho 3D do cromatógrafo líquido (bomba, injetor, coluna e detector) ainda não existe na seção de Equipamentos.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="clae-eletroforese-e-hifenados-01" numero={1} />
+<Questao id="clae-eletroforese-e-hifenados-02" numero={2} />
+<Questao id="clae-eletroforese-e-hifenados-03" numero={3} />
+<Questao id="clae-eletroforese-e-hifenados-04" numero={4} />
+<Questao id="clae-eletroforese-e-hifenados-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, F. J. Holler e T. A. Nieman, *Princípios de Análise Instrumental*, 5ª ed. (Bookman, 2002; cópia em português), Cap. 20 (p. 454–455 e 470–472), Cap. 28 (p. 641–677) e Cap. 30 (p. 687–702).
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 32 (p. 985–1005) e Cap. 33 (p. 1016–1026).

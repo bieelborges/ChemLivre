@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Por que uma proteína ou um fármaco polar e termolábil é analisado por CL-ESI-EM e não por CG com ionização por impacto de elétrons?",
+  "alternativas": [
+    {
+      "texto": "Na CG a amostra precisa evaporar sem se decompor, o que essas moléculas não fazem; no electrospray elas passam da solução a íons gasosos à pressão atmosférica, sem aquecimento forte e com pouca fragmentação.",
+      "correta": true,
+      "porque": "A ESI funciona à pressão e temperatura ambientes e quase não fragmenta biomoléculas grandes e frágeis (Inst5, p. 454–455); a CLAE serve a espécies não voláteis e termicamente frágeis (p. 641; Fund8, Tab. 32.3, p. 1005)."
+    },
+    {
+      "texto": "Porque o electrospray é mais barato que qualquer fonte de elétrons.",
+      "correta": false,
+      "porque": "Custo não é o critério do livro; a razão é a natureza térmica e a volatilidade da amostra."
+    },
+    {
+      "texto": "Porque a CL-EM só funciona com compostos sem carga.",
+      "correta": false,
+      "porque": "A ESI forma íons, em proteínas muitas vezes de carga múltipla (p. 454–455)."
+    },
+    {
+      "texto": "Porque o espectrômetro de massa não aceita gases, só líquidos.",
+      "correta": false,
+      "porque": "O espectrômetro precisa de íons em fase gasosa; o electrospray é o que faz a conversão (Fund8, Recuadro 32.1, p. 992)."
+    }
+  ],
+  "dicas": [
+    "O que a CG exige da amostra, antes de qualquer detector?",
+    "O que acontece com uma proteína quando se aquece?",
+    "Leia a etapa 1 da cena 5."
+  ],
+  "resolucao": "A CG pede amostra volátil e termoestável; proteínas e muitos fármacos polares se decompõem antes de evaporar. Na CL-ESI-EM a coluna líquida separa, e o electrospray, à pressão atmosférica, gera íons intactos (frequentemente de carga múltipla), que o espectrômetro mede com pouca fragmentação (Inst5, p. 454–455; Fund8, Recuadro 32.1, p. 992–993).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em português), Cap. 20, p. 454–455 e Cap. 28, p. 641; Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em espanhol), Tab. 32.3, p. 1005 e Recuadro 32.1, p. 992–993",
+    "dados": "a comparação com CG-EI-EM é nossa; ionização por impacto de elétrons está fora do escopo do módulo. As alternativas erradas são nossas."
+  },
+  "modulo": "clae-eletroforese-e-hifenados",
+  "revisao": "ia"
+}
