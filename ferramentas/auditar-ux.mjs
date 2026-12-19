@@ -34,7 +34,7 @@ const pastaTelas = process.env.AUDITORIA_TELAS ?? join(process.cwd(), 'auditoria
 
 // Páginas a auditar: as principais + todo módulo que já tem cenas (descobertos sozinhos em src/content/inorganica/*.mdx).
 // Assim um módulo novo entra na auditoria sem ninguém lembrar de editar esta lista.
-const TRILHAS = ['inorganica', 'analitica', 'instrumental', 'quimica-geral'];
+const TRILHAS = ['inorganica', 'analitica', 'instrumental', 'quimica-geral', 'organica'];
 const modulosComCenas = TRILHAS.flatMap((trilha) =>
   !existsSync(`src/content/${trilha}`)
     ? []

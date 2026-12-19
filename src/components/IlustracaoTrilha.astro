@@ -1,7 +1,7 @@
 ---
 // IlustracaoTrilha.astro — desenho de traço de cada trilha (desenho próprio, cor da área via currentColor).
 interface Props {
-  trilha: 'inorganica' | 'analitica' | 'instrumental' | 'quimica-geral';
+  trilha: 'inorganica' | 'analitica' | 'instrumental' | 'quimica-geral' | 'organica';
 }
 const { trilha } = Astro.props;
 ---
@@ -82,6 +82,18 @@ const { trilha } = Astro.props;
       <!-- losango de perigo -->
       <path d="M194 62 L222 90 L194 118 L166 90 Z" />
       <line x1="194" y1="76" x2="194" y2="94" /><circle cx="194" cy="103" r="2" fill="currentColor" />
+    </g>
+  )}
+  {trilha === 'organica' && (
+    <g>
+      <!-- anel de seis carbonos com ligações duplas alternadas -->
+      <path d="M60 18 L92 36 L92 72 L60 90 L28 72 L28 36 Z" />
+      <path d="M60 28 L83 41 M88 52 L88 66 M72 82 L50 82 M32 66 L32 52 M37 41 L50 28" opacity="0.6" />
+      <!-- seta curva de um par de elétrons -->
+      <path d="M130 84 C142 40 188 40 202 78" />
+      <path d="M194 70 L202 80 L210 68" />
+      <circle cx="130" cy="88" r="3" fill="currentColor" /><circle cx="137" cy="88" r="3" fill="currentColor" />
+      <line x1="206" y1="88" x2="232" y2="88" opacity="0.6" /><line x1="206" y1="96" x2="232" y2="96" opacity="0.6" />
     </g>
   )}
 </svg>

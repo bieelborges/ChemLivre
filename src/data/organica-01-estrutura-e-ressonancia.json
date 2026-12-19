@@ -1,0 +1,837 @@
+{
+  "_leia": "Dados do módulo 1 de Orgânica (estrutura-e-ressonancia). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/organica-01-estrutura-e-ressonancia.ts. Páginas conferidas por mim no texto do acervo (McMurry-7): Tab. 1.2 (p. 19), ângulos de CH3NH2 e CH3OH (p. 19), Tab. 2.3 (p. 51), Probl. 2.15 (p. 54) e Probl. 8.9 (p. 272). As demais páginas citadas nos textos seguem o contrato do módulo e o mapa mestre, sem conferência própria.",
+  "revisao": "ia",
+  "R_kJ_mol_K": {
+    "valor": 0.008314462618,
+    "fonte": "SI 2019: R = N_A·k_B, exato por definição (BIPM)"
+  },
+  "hibridizacoes_referencia": [
+    {
+      "id": "metano",
+      "texto": "CH₄",
+      "hibridizacao": "sp3",
+      "ligacao": "C–H",
+      "comprimento_pm": 109,
+      "forca_kJ_mol": 436,
+      "angulo_graus": 109.5,
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 1.2, p. 19"
+    },
+    {
+      "id": "etano",
+      "texto": "CH₃CH₃",
+      "hibridizacao": "sp3",
+      "ligacao": "C–C",
+      "comprimento_pm": 154,
+      "forca_kJ_mol": 376,
+      "angulo_graus": 109.5,
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 1.2, p. 19"
+    },
+    {
+      "id": "eteno",
+      "texto": "H₂C=CH₂",
+      "hibridizacao": "sp2",
+      "ligacao": "C=C",
+      "comprimento_pm": 134,
+      "forca_kJ_mol": 728,
+      "angulo_graus": 120,
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 1.2, p. 19"
+    },
+    {
+      "id": "etino",
+      "texto": "HC≡CH",
+      "hibridizacao": "sp",
+      "ligacao": "C≡C",
+      "comprimento_pm": 120,
+      "forca_kJ_mol": 965,
+      "angulo_graus": 180,
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 1.2, p. 19"
+    }
+  ],
+  "ligacoes_CH_por_hibridizacao": [
+    {
+      "hibridizacao": "sp3",
+      "comprimento_pm": 109,
+      "forca_kJ_mol": 423,
+      "fonte": "McMurry, 7ª ed., Tab. 1.2, p. 19 (C–H do etano)"
+    },
+    {
+      "hibridizacao": "sp2",
+      "comprimento_pm": 109,
+      "forca_kJ_mol": 465,
+      "fonte": "McMurry, 7ª ed., Tab. 1.2, p. 19 (C–H do eteno)"
+    },
+    {
+      "hibridizacao": "sp",
+      "comprimento_pm": 106,
+      "forca_kJ_mol": 556,
+      "fonte": "McMurry, 7ª ed., Tab. 1.2, p. 19 (C–H do etino)"
+    }
+  ],
+  "angulos_heteroatomos": [
+    {
+      "texto": "CH₃NH₂: H–N–H",
+      "graus": 107.1,
+      "fonte": "McMurry, 7ª ed., Seção 1.10, p. 19"
+    },
+    {
+      "texto": "CH₃NH₂: C–N–H",
+      "graus": 110.3,
+      "fonte": "McMurry, 7ª ed., Seção 1.10, p. 19"
+    },
+    {
+      "texto": "CH₃OH: C–O–H",
+      "graus": 108.5,
+      "fonte": "McMurry, 7ª ed., Seção 1.10, p. 19"
+    }
+  ],
+  "eletronegatividade_pauling": {
+    "H": 2.2,
+    "B": 2.04,
+    "C": 2.55,
+    "N": 3.04,
+    "O": 3.44,
+    "F": 3.98,
+    "fonte": "Escala de Pauling, valores usuais de livro-texto; página impressa [PENDENTE_FONTE] (contrato cita McMurry-7, Seção 2.1, p. 35)"
+  },
+  "eletrons_de_valencia": {
+    "H": 1,
+    "B": 3,
+    "C": 4,
+    "N": 5,
+    "O": 6,
+    "F": 7,
+    "Cl": 7,
+    "fonte": "Tabela periódica (grupo); definição de carga formal em Solomons-10, p. 13–14 (página sem conferência própria)"
+  },
+  "escala_pka": [
+    {
+      "id": "hcl",
+      "texto": "HCl",
+      "pka": -7.0,
+      "meio": "água",
+      "fonte": "McMurry, 7ª ed., Tab. 2.3, p. 51"
+    },
+    {
+      "id": "h3po4",
+      "texto": "H₃PO₄",
+      "pka": 2.16,
+      "meio": "água",
+      "fonte": "McMurry, 7ª ed., Tab. 2.3, p. 51"
+    },
+    {
+      "id": "ch2clco2h",
+      "texto": "ClCH₂CO₂H",
+      "pka": 2.85,
+      "meio": "água",
+      "fonte": "Derivado de Ka = 1,4×10⁻³ (McMurry, 7ª ed., Seção 20.4, p. 759): pKa = −log Ka"
+    },
+    {
+      "id": "acoh",
+      "texto": "CH₃CO₂H",
+      "pka": 4.76,
+      "meio": "água",
+      "fonte": "McMurry, 7ª ed., Tab. 2.3, p. 51"
+    },
+    {
+      "id": "hcn",
+      "texto": "HCN",
+      "pka": 9.31,
+      "meio": "água",
+      "fonte": "McMurry, 7ª ed., Tab. 2.3, p. 51"
+    },
+    {
+      "id": "h2o",
+      "texto": "H₂O",
+      "pka": 15.74,
+      "meio": "água",
+      "fonte": "McMurry, 7ª ed., Tab. 2.3, p. 51"
+    },
+    {
+      "id": "etoh",
+      "texto": "CH₃CH₂OH",
+      "pka": 16.0,
+      "meio": "água",
+      "fonte": "McMurry, 7ª ed., Tab. 2.3, p. 51"
+    },
+    {
+      "id": "acetona",
+      "texto": "CH₃COCH₃",
+      "pka": 19.3,
+      "meio": "valor de referência de livro-texto (acima de 16 não é medido em água pura)",
+      "fonte": "McMurry, 7ª ed., Probl. 8.9, p. 272"
+    },
+    {
+      "id": "etino",
+      "texto": "HC≡CH",
+      "pka": 25,
+      "meio": "valor de referência de livro-texto (acima de 16 não é medido em água pura)",
+      "fonte": "McMurry, 7ª ed., Probl. 8.9, p. 272"
+    },
+    {
+      "id": "nh3",
+      "texto": "NH₃",
+      "pka": 36,
+      "meio": "valor de referência de livro-texto (acima de 16 não é medido em água pura)",
+      "fonte": "McMurry, 7ª ed., Probl. 2.15, p. 54"
+    }
+  ],
+  "pares_ario": [
+    {
+      "criterio": "atomo",
+      "rotulo": "Átomo que carrega a carga",
+      "acido_forte": "h2o",
+      "acido_fraco": "nh3",
+      "explicacao": "O é mais eletronegativo que N: o ânion OH⁻ segura melhor a carga negativa do que NH₂⁻."
+    },
+    {
+      "criterio": "ressonancia",
+      "rotulo": "Ressonância da base conjugada",
+      "acido_forte": "acoh",
+      "acido_fraco": "etoh",
+      "explicacao": "O acetato reparte a carga entre dois oxigênios; o etóxido concentra tudo em um só."
+    },
+    {
+      "criterio": "indutivo",
+      "rotulo": "Efeito indutivo",
+      "acido_forte": "ch2clco2h",
+      "acido_fraco": "acoh",
+      "explicacao": "O cloro retira elétrons pela cadeia e ajuda a estabilizar o carboxilato."
+    },
+    {
+      "criterio": "orbital",
+      "rotulo": "Caráter s do orbital",
+      "acido_forte": "etino",
+      "acido_fraco": null,
+      "explicacao": "No C–H do etino o par isolado da base conjugada fica em orbital sp (50% de caráter s), mais perto do núcleo que em sp² (33%) ou sp³ (25%). O pKa do etino é 25; os valores do eteno e do etano ficam [PENDENTE_FONTE] (só o do etino foi conferido).",
+      "fonte": "McMurry, 7ª ed., Probl. 8.9, p. 272; percentuais de caráter s: contrato do módulo"
+    }
+  ],
+  "estruturas_ressonancia": {
+    "_leia": "Cada átomo: id, el (símbolo), h (hidrogênios ligados), nao (elétrons não ligantes). Cada ligação: [a, b, ordem]. A carga formal de cada átomo é calculada pelo modelo, não digitada. Exemplos escritos por nós.",
+    "casos": [
+      {
+        "id": "enolato",
+        "nome": "Enolato da propanona",
+        "base": {
+          "texto": "CH₃–C(=O)–CH₂⁻",
+          "atomos": [
+            {
+              "id": "c1",
+              "el": "C",
+              "h": 3,
+              "nao": 0
+            },
+            {
+              "id": "c2",
+              "el": "C",
+              "h": 0,
+              "nao": 0
+            },
+            {
+              "id": "o3",
+              "el": "O",
+              "h": 0,
+              "nao": 4
+            },
+            {
+              "id": "c4",
+              "el": "C",
+              "h": 2,
+              "nao": 2
+            }
+          ],
+          "ligacoes": [
+            [
+              "c1",
+              "c2",
+              1
+            ],
+            [
+              "c2",
+              "o3",
+              2
+            ],
+            [
+              "c2",
+              "c4",
+              1
+            ]
+          ]
+        },
+        "candidatas": [
+          {
+            "texto": "CH₃–C(O⁻)=CH₂",
+            "atomos": [
+              {
+                "id": "c1",
+                "el": "C",
+                "h": 3,
+                "nao": 0
+              },
+              {
+                "id": "c2",
+                "el": "C",
+                "h": 0,
+                "nao": 0
+              },
+              {
+                "id": "o3",
+                "el": "O",
+                "h": 0,
+                "nao": 6
+              },
+              {
+                "id": "c4",
+                "el": "C",
+                "h": 2,
+                "nao": 0
+              }
+            ],
+            "ligacoes": [
+              [
+                "c1",
+                "c2",
+                1
+              ],
+              [
+                "c2",
+                "o3",
+                1
+              ],
+              [
+                "c2",
+                "c4",
+                2
+              ]
+            ]
+          },
+          {
+            "texto": "CH₃–C(=O)(=CH₂)  (carbono central com cinco ligações)",
+            "atomos": [
+              {
+                "id": "c1",
+                "el": "C",
+                "h": 3,
+                "nao": 0
+              },
+              {
+                "id": "c2",
+                "el": "C",
+                "h": 0,
+                "nao": 0
+              },
+              {
+                "id": "o3",
+                "el": "O",
+                "h": 0,
+                "nao": 4
+              },
+              {
+                "id": "c4",
+                "el": "C",
+                "h": 2,
+                "nao": 0
+              }
+            ],
+            "ligacoes": [
+              [
+                "c1",
+                "c2",
+                1
+              ],
+              [
+                "c2",
+                "o3",
+                2
+              ],
+              [
+                "c2",
+                "c4",
+                2
+              ]
+            ]
+          },
+          {
+            "texto": "⁻CH₂–C(=O)–CH₃  (um H mudou de carbono)",
+            "atomos": [
+              {
+                "id": "c1",
+                "el": "C",
+                "h": 2,
+                "nao": 2
+              },
+              {
+                "id": "c2",
+                "el": "C",
+                "h": 0,
+                "nao": 0
+              },
+              {
+                "id": "o3",
+                "el": "O",
+                "h": 0,
+                "nao": 4
+              },
+              {
+                "id": "c4",
+                "el": "C",
+                "h": 3,
+                "nao": 0
+              }
+            ],
+            "ligacoes": [
+              [
+                "c1",
+                "c2",
+                1
+              ],
+              [
+                "c2",
+                "o3",
+                2
+              ],
+              [
+                "c2",
+                "c4",
+                1
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "acetato",
+        "nome": "Íon acetato",
+        "base": {
+          "texto": "CH₃–C(=O)–O⁻ (carga no O da direita)",
+          "atomos": [
+            {
+              "id": "c1",
+              "el": "C",
+              "h": 3,
+              "nao": 0
+            },
+            {
+              "id": "c2",
+              "el": "C",
+              "h": 0,
+              "nao": 0
+            },
+            {
+              "id": "oa",
+              "el": "O",
+              "h": 0,
+              "nao": 4
+            },
+            {
+              "id": "ob",
+              "el": "O",
+              "h": 0,
+              "nao": 6
+            }
+          ],
+          "ligacoes": [
+            [
+              "c1",
+              "c2",
+              1
+            ],
+            [
+              "c2",
+              "oa",
+              2
+            ],
+            [
+              "c2",
+              "ob",
+              1
+            ]
+          ]
+        },
+        "candidatas": [
+          {
+            "texto": "CH₃–C(–O⁻)=O (carga no O da esquerda)",
+            "atomos": [
+              {
+                "id": "c1",
+                "el": "C",
+                "h": 3,
+                "nao": 0
+              },
+              {
+                "id": "c2",
+                "el": "C",
+                "h": 0,
+                "nao": 0
+              },
+              {
+                "id": "oa",
+                "el": "O",
+                "h": 0,
+                "nao": 6
+              },
+              {
+                "id": "ob",
+                "el": "O",
+                "h": 0,
+                "nao": 4
+              }
+            ],
+            "ligacoes": [
+              [
+                "c1",
+                "c2",
+                1
+              ],
+              [
+                "c2",
+                "oa",
+                1
+              ],
+              [
+                "c2",
+                "ob",
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alila",
+        "nome": "Cátion alila",
+        "base": {
+          "texto": "H₂C=CH–CH₂⁺",
+          "atomos": [
+            {
+              "id": "c1",
+              "el": "C",
+              "h": 2,
+              "nao": 0
+            },
+            {
+              "id": "c2",
+              "el": "C",
+              "h": 1,
+              "nao": 0
+            },
+            {
+              "id": "c3",
+              "el": "C",
+              "h": 2,
+              "nao": 0
+            }
+          ],
+          "ligacoes": [
+            [
+              "c1",
+              "c2",
+              2
+            ],
+            [
+              "c2",
+              "c3",
+              1
+            ]
+          ]
+        },
+        "candidatas": [
+          {
+            "texto": "⁺CH₂–CH=CH₂",
+            "atomos": [
+              {
+                "id": "c1",
+                "el": "C",
+                "h": 2,
+                "nao": 0
+              },
+              {
+                "id": "c2",
+                "el": "C",
+                "h": 1,
+                "nao": 0
+              },
+              {
+                "id": "c3",
+                "el": "C",
+                "h": 2,
+                "nao": 0
+              }
+            ],
+            "ligacoes": [
+              [
+                "c1",
+                "c2",
+                1
+              ],
+              [
+                "c2",
+                "c3",
+                2
+              ]
+            ]
+          },
+          {
+            "texto": "CH₃–C⁺=CH₂  (um H mudou de carbono)",
+            "atomos": [
+              {
+                "id": "c1",
+                "el": "C",
+                "h": 3,
+                "nao": 0
+              },
+              {
+                "id": "c2",
+                "el": "C",
+                "h": 0,
+                "nao": 0
+              },
+              {
+                "id": "c3",
+                "el": "C",
+                "h": 2,
+                "nao": 0
+              }
+            ],
+            "ligacoes": [
+              [
+                "c1",
+                "c2",
+                1
+              ],
+              [
+                "c2",
+                "c3",
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "nitrometano",
+        "nome": "Nitrometano",
+        "base": {
+          "texto": "CH₃–N⁺(=O)–O⁻",
+          "atomos": [
+            {
+              "id": "c",
+              "el": "C",
+              "h": 3,
+              "nao": 0
+            },
+            {
+              "id": "n",
+              "el": "N",
+              "h": 0,
+              "nao": 0
+            },
+            {
+              "id": "oa",
+              "el": "O",
+              "h": 0,
+              "nao": 4
+            },
+            {
+              "id": "ob",
+              "el": "O",
+              "h": 0,
+              "nao": 6
+            }
+          ],
+          "ligacoes": [
+            [
+              "c",
+              "n",
+              1
+            ],
+            [
+              "n",
+              "oa",
+              2
+            ],
+            [
+              "n",
+              "ob",
+              1
+            ]
+          ]
+        },
+        "candidatas": [
+          {
+            "texto": "CH₃–N⁺(–O⁻)=O (os dois O trocam de papel)",
+            "atomos": [
+              {
+                "id": "c",
+                "el": "C",
+                "h": 3,
+                "nao": 0
+              },
+              {
+                "id": "n",
+                "el": "N",
+                "h": 0,
+                "nao": 0
+              },
+              {
+                "id": "oa",
+                "el": "O",
+                "h": 0,
+                "nao": 6
+              },
+              {
+                "id": "ob",
+                "el": "O",
+                "h": 0,
+                "nao": 4
+              }
+            ],
+            "ligacoes": [
+              [
+                "c",
+                "n",
+                1
+              ],
+              [
+                "n",
+                "oa",
+                1
+              ],
+              [
+                "n",
+                "ob",
+                2
+              ]
+            ]
+          },
+          {
+            "texto": "CH₃–N(=O)=O  (nitrogênio com cinco ligações)",
+            "atomos": [
+              {
+                "id": "c",
+                "el": "C",
+                "h": 3,
+                "nao": 0
+              },
+              {
+                "id": "n",
+                "el": "N",
+                "h": 0,
+                "nao": 0
+              },
+              {
+                "id": "oa",
+                "el": "O",
+                "h": 0,
+                "nao": 4
+              },
+              {
+                "id": "ob",
+                "el": "O",
+                "h": 0,
+                "nao": 4
+              }
+            ],
+            "ligacoes": [
+              [
+                "c",
+                "n",
+                1
+              ],
+              [
+                "n",
+                "oa",
+                2
+              ],
+              [
+                "n",
+                "ob",
+                2
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cargas_formais_exemplos": [
+    {
+      "id": "nitrometano",
+      "texto": "CH₃NO₂",
+      "atomos": [
+        {
+          "rotulo": "N",
+          "el": "N",
+          "nao": 0,
+          "compartilhados": 8
+        },
+        {
+          "rotulo": "O (=)",
+          "el": "O",
+          "nao": 4,
+          "compartilhados": 4
+        },
+        {
+          "rotulo": "O (–)",
+          "el": "O",
+          "nao": 6,
+          "compartilhados": 2
+        }
+      ]
+    },
+    {
+      "id": "bf4",
+      "texto": "BF₄⁻",
+      "atomos": [
+        {
+          "rotulo": "B",
+          "el": "B",
+          "nao": 0,
+          "compartilhados": 8
+        },
+        {
+          "rotulo": "F",
+          "el": "F",
+          "nao": 6,
+          "compartilhados": 2
+        }
+      ]
+    },
+    {
+      "id": "amonio",
+      "texto": "NH₄⁺",
+      "atomos": [
+        {
+          "rotulo": "N",
+          "el": "N",
+          "nao": 0,
+          "compartilhados": 8
+        },
+        {
+          "rotulo": "H",
+          "el": "H",
+          "nao": 0,
+          "compartilhados": 2
+        }
+      ]
+    },
+    {
+      "id": "hidronio",
+      "texto": "H₃O⁺",
+      "atomos": [
+        {
+          "rotulo": "O",
+          "el": "O",
+          "nao": 2,
+          "compartilhados": 6
+        },
+        {
+          "rotulo": "H",
+          "el": "H",
+          "nao": 0,
+          "compartilhados": 2
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export interface ItemMenu {
   tambem?: string[];
 }
 
-const TRILHAS = ['/inorganica', '/analitica', '/instrumental', '/quimica-geral'];
+const TRILHAS = ['/inorganica', '/analitica', '/instrumental', '/quimica-geral', '/organica'];
 
 /** Menu principal (cabeçalho). */
 export const menuPrincipal: ItemMenu[] = [

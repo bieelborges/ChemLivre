@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Para transformar quantitativamente o etino (pKa 25) em ânion acetileto, qual base serve? Dados: pKa da água 15,74; do etanol 16,00; da amônia 36.",
+  "alternativas": [
+    {
+      "texto": "NaNH₂, porque o NH₃ (pKa 36) é muito mais fraco que o etino: ΔpKa = +11 e Keq ≈ 10¹¹.",
+      "correta": true,
+      "porque": "O próton vai para o lado do ácido mais fraco. O orbital sp (50% de caráter s) torna o C–H do etino bem mais ácido que um C–H de alcano."
+    },
+    {
+      "texto": "NaOH em água, porque o OH⁻ é uma base forte.",
+      "correta": false,
+      "porque": "O ácido conjugado do OH⁻ é a água (15,74), bem mais forte que o etino. Keq ≈ 10⁻⁹,³: o equilíbrio fica nos reagentes."
+    },
+    {
+      "texto": "NaOCH₂CH₃, porque o grupo etila doa elétrons e torna a base mais forte que o acetileto.",
+      "correta": false,
+      "porque": "O etanol (16,00) continua sendo um ácido muito mais forte que o etino. Ser mais básico que a água não basta."
+    },
+    {
+      "texto": "Qualquer uma, porque todas têm carga negativa.",
+      "correta": false,
+      "porque": "A carga não basta: o que decide é o pKa do ácido conjugado da base em relação ao do ácido que será desprotonado."
+    }
+  ],
+  "dicas": [
+    "Calcule ΔpKa = pKa(ácido conjugado da base) − pKa(etino).",
+    "O equilíbrio favorece o ácido mais fraco.",
+    "Quem tem ΔpKa positivo e grande desprotona quase por completo."
+  ],
+  "resolucao": "Com NH₂⁻: ΔpKa = 36 − 25 = +11, Keq = 10¹¹. Com OH⁻: 15,74 − 25 = −9,26, Keq ≈ 5,5 × 10⁻¹⁰. Valores de pKa acima de 16 são de referência, fora da água pura.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "McMurry, Química Orgânica, 7ª ed., Tab. 2.3, p. 51; Probl. 8.9, p. 272; Probl. 2.15, p. 54",
+    "dados": "pKa: etino 25 (p. 272), NH₃ 36 (p. 54), H₂O 15,74 e etanol 16,00 (p. 51)"
+  },
+  "modulo": "estrutura-e-ressonancia",
+  "revisao": "ia"
+}

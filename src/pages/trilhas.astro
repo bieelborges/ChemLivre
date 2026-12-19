@@ -14,6 +14,12 @@ const trilhas = [
     area: 'acidos',
   },
   {
+    rota: 'organica',
+    nome: 'Química Orgânica',
+    texto: 'Estrutura, ressonância, acidez e mecanismos.',
+    area: 'estrutura',
+  },
+  {
     rota: 'inorganica',
     nome: 'Química Inorgânica',
     texto: 'Da estrutura atômica à bioinorgânica.',
@@ -67,7 +73,7 @@ const contagens = await Promise.all(
         <li>
           <a class="no" data-area="coordenacao" href={url('/inorganica')}>Inorgânica</a>
           <a class="no" data-area="quimiometria" href={url('/analitica')}>Analítica</a>
-          <span class="no breve">Orgânica</span>
+          <a class="no" data-area="estrutura" href={url('/organica')}>Orgânica</a>
           <span class="no breve">Físico-Química</span>
         </li>
         <li>

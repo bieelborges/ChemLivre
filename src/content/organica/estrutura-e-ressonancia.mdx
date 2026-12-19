@@ -1,0 +1,155 @@
+---
+numero: 1
+titulo: "Estrutura, ressonância e acidez orgânica"
+area: estrutura
+resumo: "Como um carbono se liga e por que a forma da molécula importa: hibridização, cargas formais, ressonância, setas curvas e a escala de pKa para prever quem tira o próton de quem."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 1 da trilha Química Orgânica, formato "visual primeiro" (contrato: docs/contratos/organica-01-estrutura-e-ressonancia.md).
+  Cada conceito é uma <Cena> com figura e legenda curta; o texto longo fica nas janelas <EntendaMelhor>. Palavras próprias; nada copiado.
+  Fonte principal: [McM7] McMurry, Química Orgânica, 7ª ed. Páginas CONFERIDAS por mim no acervo: Tab. 1.2 (p. 19), ângulos de CH₃NH₂ e CH₃OH (p. 19),
+  Tab. 2.3 (p. 51), Probl. 2.15 (p. 54), Probl. 8.9 (p. 272, pKa do etino 25 e da acetona 19,3) e Cap. 20 (p. 759, Ka do ácido cloroacético).
+  As demais faixas de páginas (Cap. 2, p. 35–63; Solomons-10 etc.) vêm do contrato/mapa mestre, SEM conferência própria: marcadas "faixa do contrato".
+  Números: src/data/organica-01-estrutura-e-ressonancia.json. Modelo: src/lib/organica-01-estrutura-e-ressonancia.ts.
+  DECISÕES: (1) cor de área "estrutura", emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
+  (3) Âncora em SVG leve (um plano); a versão 3D com mapa eletrostático fica para depois (exigiria cargas parciais calculadas: [PENDENTE_FONTE]).
+  (4) Grafia "alqueno/alquino", como o PLANO_ORGANICA. (5) O contrato juntava este módulo com acidez; mantidas 6 cenas.
+  (6) Eletronegatividade de Pauling: valores usuais, página [PENDENTE_FONTE]. (7) pKa > 16: referência fora da água pura, dito na tela.
+*/}
+
+import HibridizacaoGeometria from '../../components/organica-01-estrutura-e-ressonancia/HibridizacaoGeometria.svelte';
+import CargaFormalContador from '../../components/organica-01-estrutura-e-ressonancia/CargaFormalContador.svelte';
+import RessonanciaContribuintes from '../../components/organica-01-estrutura-e-ressonancia/RessonanciaContribuintes.svelte';
+import SimuladorSetas from '../../components/organica-01-estrutura-e-ressonancia/SimuladorSetas.svelte';
+import BalancaPka from '../../components/organica-01-estrutura-e-ressonancia/BalancaPka.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="hibridos" titulo="Metano, eteno e etino: três formas de ligar o carbono" ancora>
+  <HibridizacaoGeometria
+    client:visible
+    descricao="Três botões escolhem a molécula: metano, eteno ou etino. Um desenho esquemático mostra o carbono central com seus vizinhos e o ângulo entre eles: 109,5 graus, 120 graus ou 180 graus. Um quadro diz a hibridização, a geometria, o percentual de caráter s, o comprimento e a força da ligação carbono-carbono e da ligação carbono-hidrogênio."
+  />
+  <Legenda>
+    A <Termo id="hibridizacao-carbono">hibridização</Termo> explica a forma: sp³ é tetraédrico, sp² é plano, sp é linear. Com mais caráter s, a ligação C–C encurta e a C–H fica mais forte. Dupla e tripla juntam uma <Termo id="ligacao-sigma-e-pi">ligação π</Termo> à σ.
+  </Legenda>
+  <EntendaMelhor titulo="Números da Tabela 1.2">
+    **Comprimento e força.** C–C: etano 154 pm e 376 kJ/mol; eteno 134 pm e 728 kJ/mol; etino 120 pm e 965 kJ/mol. C–H: 423 (sp³), 465 (sp²) e 556 kJ/mol (sp) *(McM7, Tab. 1.2, p. 19)*.
+
+    **Outros átomos.** Na metilamina o ângulo H–N–H mede 107,1° e C–N–H 110,3°; no metanol, C–O–H mede 108,5°. Perto de 109,5°, por isso N e O também são tratados como sp³, com os pares isolados ocupando um dos orbitais *(McM7, p. 19)*.
+
+    **Cuidado.** O desenho é plano e esquemático; só o etino e o eteno são de fato planos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="carga" titulo="Carga formal: contabilidade de elétrons">
+  <CargaFormalContador
+    client:visible
+    descricao="Quatro botões escolhem a espécie: nitrometano, tetrafluoroborato, amônio ou hidrônio. Outros botões escolhem um átomo da espécie. Um quadro mostra os elétrons de valência, os não ligantes e os compartilhados. Três botões deixam você prever a carga formal, que vale mais um, zero ou menos um, antes de ver a conta."
+  />
+  <Legenda>
+    A <Termo id="carga-formal">carga formal</Termo> compara os elétrons que o átomo tem na molécula com os que tem sozinho. Ela ajuda a ver onde está a carga, mas não é a carga real: o <Termo id="momento-dipolar-molecular">momento dipolar</Termo> vem da polaridade das ligações e da simetria.
+  </Legenda>
+  <EntendaMelhor titulo="A conta e o dipolo">
+    **Fórmula.** F = Z − U − S/2. No CH₃NO₂: N = 5 − 0 − 8/2 = +1; O simples = 6 − 6 − 2/2 = −1; O duplo = 0 *(faixa do contrato: Solomons-10, p. 13–14; McM7, p. 40–42)*.
+
+    **Dipolo.** CCl₄ tem quatro ligações polares que se anulam pela forma tetraédrica: molécula apolar. No CHCl₃ elas não se anulam: molécula polar *(faixa do contrato: McM7, p. 35–39)*.
+
+    **Cuidado.** Eletronegatividade de Pauling: H 2,20; C 2,55; N 3,04; O 3,44; F 3,98 (valores usuais; página `[PENDENTE_FONTE]`).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ressonancia" titulo="Ressonância não é equilíbrio">
+  <RessonanciaContribuintes
+    client:visible
+    descricao="Quatro botões escolhem a espécie: enolato da propanona, acetato, cátion alila ou nitrometano. A tela mostra a estrutura de partida e uma candidata. Dois botões deixam você dizer se a candidata é contribuinte válido. Depois, um quadro mostra o veredito do modelo, o motivo da reprovação e o peso relativo da candidata."
+  />
+  <Legenda>
+    Um <Termo id="hibrido-de-ressonancia">híbrido de ressonância</Termo> é uma só estrutura, descrita por várias formas que diferem apenas na posição de elétrons π e pares isolados. Se um átomo muda de lugar ou o octeto estoura, não é ressonância.
+  </Legenda>
+  <EntendaMelhor titulo="Regras e pesos">
+    **Regras.** (1) Só elétrons se movem, nunca núcleos. (2) Elementos da segunda linha ficam com no máximo oito elétrons. (3) A carga líquida não muda *(faixa do contrato: McM7, p. 43–48; Solomons-10, p. 15–20)*.
+
+    **Peso.** Pesa mais o contribuinte com octetos completos, menos cargas separadas e a carga negativa no átomo mais eletronegativo. No acetato e no cátion alila as duas formas são equivalentes.
+
+    **Armadilha.** Mover um H é tautomeria: as duas espécies são reais e distintas. Neste módulo o modelo calcula as cargas de cada átomo; elas não são digitadas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="setas" titulo="Setas curvas: o idioma dos mecanismos">
+  <SimuladorSetas
+    client:visible
+    descricao="Dois grupos de botões, De e Para, escolhem a origem e o destino de uma seta curva entre seis pontos: par isolado do hidróxido, par isolado do éter dimetílico, ligação pi do eteno, hidrogênio do cloreto de hidrogênio, orbital vazio do boro no trifluoreto de boro e carbono do metano. Um quadro diz se a seta é válida e, se não for, explica por quê. Um botão inverte a seta."
+  />
+  <Legenda>
+    A <Termo id="seta-curva-mecanistica">seta curva</Termo> mostra um par de elétrons indo do doador ao receptor. É a ideia de <Termo id="acido-base-de-lewis">ácido e base de Lewis</Termo>: a base doa o par, o ácido o recebe. Seta que sai do eletrófilo está errada.
+  </Legenda>
+  <EntendaMelhor titulo="Três erros clássicos">
+    **Seta invertida.** Ela nasce em par isolado ou ligação π e termina onde há vaga para elétrons.
+
+    **Carbono com cinco ligações.** Só vale se uma ligação se rompe ao mesmo tempo, com saída de um grupo; é o que veremos nos mecanismos de substituição.
+
+    **Convenção.** Ponta inteira = par de elétrons. A seta ↔ liga contribuintes de ressonância; ⇌ indica equilíbrio.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pka" titulo="pKa: prever quem tira o próton de quem">
+  <BalancaPka
+    client:visible
+    modo="equilibrio"
+    descricao="Duas fileiras de botões. A primeira escolhe o ácido que será desprotonado. A segunda escolhe a base, indicada pelo ácido do qual ela vem. Dez ácidos disponíveis, de HCl com pKa menos 7 a amônia com pKa 36. Você prevê se o equilíbrio favorece os produtos, e depois o quadro mostra a diferença de pKa, a constante de equilíbrio e a energia livre padrão."
+  />
+  <Legenda>
+    Na <Termo id="escala-pka-organica">escala de pKa</Termo>, o equilíbrio ácido-base favorece o lado do ácido mais fraco: Keq = 10^ΔpKa. Cada unidade de pKa vale um fator de dez.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vêm os valores">
+    **Tabela 2.3.** HCl −7,0; H₃PO₄ 2,16; CH₃CO₂H 4,76; HCN 9,31; H₂O 15,74; etanol 16,00 *(McM7, p. 51)*. Etino 25 e acetona 19,3 *(McM7, p. 272)*; amônia 36 *(McM7, p. 54)*.
+
+    **Fora da água.** Acima de 16 os valores são de referência, medidos em outros meios; servem para comparar, não como pKa em água pura.
+
+    **Energia livre.** ΔG° = −RT ln Keq, com R = 8,314 J mol⁻¹ K⁻¹. Exemplo: ácido acético + OH⁻ tem ΔpKa = 10,98 e Keq ≈ 9,5 × 10¹⁰.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ario" titulo="Por que um ácido é mais forte que outro">
+  <BalancaPka
+    client:visible
+    modo="ario"
+    descricao="Quatro botões escolhem um critério: átomo que carrega a carga, ressonância, efeito indutivo ou caráter s do orbital. Para cada um, um quadro compara dois ácidos com seus valores de pKa e explica o motivo. Um controle desliza o pH de 0 a 14 e mostra a fração do ácido mais forte que está na forma de ânion."
+  />
+  <Legenda>
+    A acidez é a estabilidade da base conjugada. Quatro fatores (<Termo id="efeito-indutivo-e-ressonancia-acidez">átomo, ressonância, indutivo, orbital</Termo>) ajudam a comparar: quem segura melhor a carga negativa vem de um ácido mais forte.
+  </Legenda>
+  <EntendaMelhor titulo="Os quatro fatores">
+    **Átomo.** H₂O (15,74) é bem mais ácida que NH₃ (36): O é mais eletronegativo que N.
+
+    **Ressonância.** O ácido acético (4,76) é muito mais ácido que o etanol (16,00): o acetato reparte a carga por dois O.
+
+    **Indutivo.** O ácido cloroacético (Ka = 1,4 × 10⁻³, pKa ≈ 2,85) é cerca de 80 vezes mais forte que o acético *(McM7, Cap. 20, p. 759)*.
+
+    **Orbital.** C–H do etino (sp, 50% de s) é bem mais ácido que C–H de alcano; só o pKa do etino (25) foi conferido: os de eteno e etano `[PENDENTE_FONTE]`.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Conformação e cicloexanos:** módulo 2 de Orgânica.
+- **Estereoquímica:** módulo 3. **Substituição e eliminação:** módulo 4.
+- **Orbitais moleculares e superfícies eletrostáticas em 3D:** versão futura deste módulo.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="estrutura-e-ressonancia-01" numero={1} />
+<Questao id="estrutura-e-ressonancia-02" numero={2} />
+<Questao id="estrutura-e-ressonancia-03" numero={3} />
+<Questao id="estrutura-e-ressonancia-04" numero={4} />
+<Questao id="estrutura-e-ressonancia-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed.: Tab. 1.2 (p. 19), Tab. 2.3 (p. 51), p. 54, p. 272 e p. 759.
+- McMurry, 7ª ed., Cap. 1 e Cap. 2, e Solomons, *Química Orgânica*, vol. 1, 10ª ed., Caps. 1 e 3: faixas de páginas do contrato do módulo, sem conferência própria.

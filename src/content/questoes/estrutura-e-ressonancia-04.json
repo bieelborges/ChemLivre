@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "O HCN (pKa 9,31) reage com OH⁻ (ácido conjugado: água, pKa 15,74). Qual é log₁₀ Keq do equilíbrio?",
+  "min": -10,
+  "max": 10,
+  "passo": 0.1,
+  "unidade": "",
+  "resposta": 6.4,
+  "tolerancia": 0.1,
+  "dicas": [
+    "Keq = 10^ΔpKa, então log Keq = ΔpKa.",
+    "ΔpKa = pKa do ácido conjugado da base − pKa do ácido que reage.",
+    "15,74 − 9,31."
+  ],
+  "resolucao": "ΔpKa = 15,74 − 9,31 = 6,43, logo log Keq ≈ 6,4 e Keq ≈ 2,7 × 10⁶. O equilíbrio favorece fortemente o cianeto e a água.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "McMurry, Química Orgânica, 7ª ed., Tab. 2.3, p. 51",
+    "dados": "pKa do HCN e da água: Tab. 2.3"
+  },
+  "modulo": "estrutura-e-ressonancia",
+  "revisao": "ia"
+}

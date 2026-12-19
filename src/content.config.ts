@@ -38,6 +38,7 @@ const inorganica = colecaoDeModulos("inorganica");
 const analitica = colecaoDeModulos("analitica");
 const instrumental = colecaoDeModulos("instrumental");
 const quimicaGeral = colecaoDeModulos("quimica-geral");
+const organica = colecaoDeModulos("organica");
 
 /** Páginas de texto corrido (Sobre e, no futuro, outras), uma por arquivo .md. */
 const paginas = defineCollection({
@@ -134,6 +135,7 @@ export const collections = {
   analitica,
   instrumental,
   "quimica-geral": quimicaGeral,
+  organica,
   paginas,
   questoes,
 };
