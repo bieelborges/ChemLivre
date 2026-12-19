@@ -1,7 +1,7 @@
 ---
 // IlustracaoTrilha.astro — desenho de traço de cada trilha (desenho próprio, cor da área via currentColor).
 interface Props {
-  trilha: 'inorganica' | 'analitica' | 'instrumental';
+  trilha: 'inorganica' | 'analitica' | 'instrumental' | 'quimica-geral';
 }
 const { trilha } = Astro.props;
 ---
@@ -67,6 +67,21 @@ const { trilha } = Astro.props;
       <line x1="184" y1="58" x2="184" y2="26" /><line x1="196" y1="58" x2="196" y2="44" />
       <line x1="208" y1="58" x2="208" y2="14" /><line x1="220" y1="58" x2="220" y2="48" />
       <line x1="178" y1="58" x2="230" y2="58" opacity="0.6" />
+    </g>
+  )}
+  {trilha === 'quimica-geral' && (
+    <g>
+      <!-- frasco de Erlenmeyer com partículas -->
+      <path d="M52 18 L52 44 L24 100 L96 100 L68 44 L68 18" />
+      <line x1="48" y1="18" x2="72" y2="18" />
+      <path d="M36 80 L84 80 L96 100 L24 100 Z" fill="currentColor" fill-opacity="0.18" stroke="none" />
+      <circle cx="44" cy="90" r="3" fill="currentColor" /><circle cx="60" cy="86" r="3" fill="currentColor" /><circle cx="74" cy="92" r="3" fill="currentColor" />
+      <!-- régua com algarismo duvidoso -->
+      <rect x="116" y="30" width="108" height="16" rx="2" />
+      <line x1="128" y1="30" x2="128" y2="38" /><line x1="144" y1="30" x2="144" y2="38" /><line x1="160" y1="30" x2="160" y2="38" /><line x1="176" y1="30" x2="176" y2="38" /><line x1="192" y1="30" x2="192" y2="38" /><line x1="208" y1="30" x2="208" y2="38" />
+      <!-- losango de perigo -->
+      <path d="M194 62 L222 90 L194 118 L166 90 Z" />
+      <line x1="194" y1="76" x2="194" y2="94" /><circle cx="194" cy="103" r="2" fill="currentColor" />
     </g>
   )}
 </svg>

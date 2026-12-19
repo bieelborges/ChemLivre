@@ -61,7 +61,7 @@ Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` 
 ## B. Trilhas 4–7: um módulo por rodada (`em-breve`), a partir de `docs/contratos/<slug>.md`, `docs/fontes/trilha-*-mapa-mestre.md` e `docs/planos/PLANO_*.md`
 Molde: o módulo mais parecido já feito na Analítica ou na Instrumental (conteúdo em `src/content/<trilha>/`, modelo puro `src/lib/<slug>.ts` com testes e componentes em `src/components/<slug>/`). Texto curto, recurso âncora no topo, detalhes em `Termo` ou `EntendaMelhor` (`docs/regras/UX_VISUAL.md`). Base de texto: livros do acervo com página ou LibreTexts com URL.
 **O 1º módulo de cada trilha** também cria a coleção em `src/content.config.ts`, as rotas `src/pages/<trilha>/{index,[modulo]}.astro` (copiar `analitica/`), a entrada em `TRILHAS` de `src/lib/navegacao.ts`, o cartão em `/trilhas` e na home (cor e `IlustracaoTrilha` nova) e o nó do "Percurso sugerido" como link.
-- [ ] B1 `quimica-geral-01-materia-medidas-ghs` (cria a trilha `quimica-geral`)
+- [~] B1 `quimica-geral-01-materia-medidas-ghs` — commit do módulo feito; falta só registrar o hash
 - [ ] B2 `quimica-geral-02-mol-e-estequiometria`
 - [ ] B3 `quimica-geral-03-reacoes-em-solucao`
 - [ ] B4 `quimica-geral-04-gases-e-tcm`

@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma bureta é graduada a cada 0,1 mL. O fundo do menisco está entre as marcas de 18,3 mL e 18,4 mL, a cerca de um terço do caminho a partir de 18,3. Ajuste a leitura, escrita com o algarismo duvidoso na casa correta (em mL).",
+  "min": 18.0,
+  "max": 19.0,
+  "passo": 0.01,
+  "unidade": "mL",
+  "resposta": 18.33,
+  "tolerancia": 0.005,
+  "dicas": [
+    "Os algarismos certos são os que a graduação permite ler sem estimar.",
+    "Estime um algarismo além da menor divisão: a casa dos centésimos.",
+    "Um terço do intervalo de 0,1 mL é 0,03 mL."
+  ],
+  "resolucao": "A graduação dá 18,3 mL com certeza. O terceiro algarismo, estimado entre as marcas, é o 3 de 0,03 mL: 18,33 mL, com 4 algarismos significativos e o último duvidoso. Escrever 18,3 jogaria fora informação; 18,330 inventaria precisão que a bureta não tem.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, Cap. 1, Seção 1.6, p. 37–43",
+    "dados": "Graduação e posição do menisco são exemplo nosso; incerteza de bureta [PENDENTE_FONTE] (ISO 385)"
+  },
+  "modulo": "materia-medidas-e-seguranca",
+  "revisao": "ia"
+}

@@ -1,0 +1,61 @@
+<script lang="ts">
+  // ConversaoCubica.svelte — cena 3: 1 dm = 10 cm vale 10 na linha, 10² na área e 10³ no volume; prefixos SI.
+  // Prefixos: Russell, vol. 1, Tab. 1.5, p. 46; Brady, vol. 1, Tab. 1.2, p. 9. Desenho esquemático.
+  import dados from '../../data/quimica-geral-01-materia-medidas-ghs.json';
+
+  let { descricao }: { descricao: string } = $props();
+  const DIMS = [
+    { id: 1, rotulo: 'Comprimento', un: '1 dm = 10 cm', fator: '10¹ = 10' },
+    { id: 2, rotulo: 'Área', un: '1 dm² = 10² cm²', fator: '10² = 100' },
+    { id: 3, rotulo: 'Volume', un: '1 dm³ = 10³ cm³', fator: '10³ = 1000' },
+  ] as const;
+  let dim = $state<1 | 2 | 3>(3);
+  let idPref = $state('c');
+  const d = $derived(DIMS.find((x) => x.id === dim)!);
+  const pref = $derived(dados.prefixos_si.find((p) => p.simbolo === idPref)!);
+  const camadas = $derived(dim === 3 ? 10 : 1);
+  const linhas = $derived(dim === 1 ? 1 : 10);
+  const leitura = $derived(`${d.un}: o fator ${d.fator} aparece porque cada dimensão multiplica por 10. 1 L = 1 dm³ = 1000 cm³ = 1000 mL.`);
+  const textoPref = $derived(`${pref.nome} (${pref.simbolo}) = 10${pref.expoente < 0 ? '⁻' : ''}${String(Math.abs(pref.expoente)).replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c])}: ${pref.exemplo}.`);
+</script>
+
+<section class="cub" data-area="acidos" aria-label="Conversão de unidades elevadas ao cubo e prefixos SI">
+  <div class="botoes" role="group" aria-label="Dimensão">
+    {#each DIMS as x (x.id)}
+      <button type="button" class="botao botao-secundario" aria-pressed={dim === x.id} onclick={() => (dim = x.id)}>{x.rotulo}</button>
+    {/each}
+  </div>
+  <svg viewBox="0 0 260 130" width="100%" role="img" aria-label={`Blocos de 1 cm dentro de 1 dm. ${leitura}`} class="fig">
+    {#each Array(camadas) as _, c (c)}
+      <g transform={`translate(${c * 4},${-c * 4 + 36})`} opacity={1 - c * 0.04}>
+        {#each Array(linhas) as __, l (l)}
+          {#each Array(10) as ___, k (k)}
+            <rect x={10 + k * 12} y={l * 12 + (dim === 1 ? 20 : 0)} width="11" height="11" class="bloco" />
+          {/each}
+        {/each}
+      </g>
+    {/each}
+    <text x="10" y="14" class="rot">cada quadradinho = 1 cm; lado do conjunto = 1 dm (10 cm)</text>
+    <text x="170" y="125" class="fator">{d.fator}</text>
+  </svg>
+  <p class="leitura" aria-live="polite">{leitura}</p>
+  <div class="botoes" role="group" aria-label="Prefixo SI">
+    {#each dados.prefixos_si as p (p.simbolo)}
+      <button type="button" class="botao botao-secundario peq" aria-pressed={idPref === p.simbolo} onclick={() => (idPref = p.simbolo)}>{p.simbolo}</button>
+    {/each}
+  </div>
+  <p class="leitura" aria-live="polite">{textoPref}</p>
+</section>
+
+<style>
+  .cub { display: grid; gap: var(--espaco-3); min-width: 0; }
+  .botoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .botao[aria-pressed='true'] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
+  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+  .peq { min-width: 44px; min-height: 44px; }
+  .fig { max-width: 30rem; height: auto; overflow: visible; }
+  .bloco { fill: var(--area-suave); stroke: var(--area); stroke-width: 0.8; }
+  .rot { font-size: 8px; fill: var(--texto-secundario); }
+  .fator { font-size: 14px; font-weight: 700; fill: var(--texto); }
+  .leitura { margin: 0; min-height: 3em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
+</style>

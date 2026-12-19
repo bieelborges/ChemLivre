@@ -1,0 +1,151 @@
+---
+numero: 1
+titulo: "Escalas da matéria, medidas e segurança GHS"
+area: acidos
+resumo: "Os três níveis de descrição da matéria, densidade, unidades SI e conversão ao cubo, algarismos significativos na leitura de vidraria, pictogramas GHS e segregação de resíduos."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 1 da trilha Química Geral (cria a trilha), formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
+  o texto longo fica nas janelas <EntendaMelhor>, com a página impressa de cada afirmação. Palavras próprias; nada copiado.
+  Fontes: [Rus1] Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 1: Seção 1.3 p. 22–28 (matéria, substâncias puras, misturas, fases),
+  Seção 1.4 p. 29–31 (transformações), Seção 1.5 p. 32–35 (temperatura), Seção 1.6 p. 37–43 (exatidão, precisão, algarismos significativos), Seção 1.7 p. 43–46 (SI, prefixos, Tab. 1.5 p. 46),
+  Seção 1.8 p. 46–55 (análise dimensional e densidade); [Bra1] Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC), Cap. 1: SI p. 9–10, densidade p. 15–17 (Ex. 1.6 e 1.7, p. 16).
+  GHS / ABNT NBR 14725, tolerâncias de vidraria (ISO 385/648/4788), densidades da água, do etanol e do diclorometano, e regras de segregação: [PENDENTE_FONTE].
+  Números: src/data/quimica-geral-01-materia-medidas-ghs.json. Modelo: src/lib/quimica-geral-01-materia-medidas-ghs.ts.
+  DECISÕES: (1) a âncora mostra só os três níveis de Johnstone; a leitura de menisco e o GHS ficam nas cenas 4 a 6, cada uma com sua figura (o contrato pedia duas abas na âncora).
+  (2) A cor de área (acidos) é emprestada, a definir pelo Gabriel. (3) Sem TeX no MDX: fórmulas em Unicode.
+  (4) Os valores de leitura (25,3; 18,33; 25,0 mL e 2,7035 g) e o volume de 10 cm³ da cena 2 são exemplos nossos.
+*/}
+
+import ExploradorJohnstone from '../../components/quimica-geral-01-materia-medidas-ghs/ExploradorJohnstone.svelte';
+import DensidadeEmCamadas from '../../components/quimica-geral-01-materia-medidas-ghs/DensidadeEmCamadas.svelte';
+import ConversaoCubica from '../../components/quimica-geral-01-materia-medidas-ghs/ConversaoCubica.svelte';
+import LeituraEAlgarismos from '../../components/quimica-geral-01-materia-medidas-ghs/LeituraEAlgarismos.svelte';
+import MapaPictogramasGhs from '../../components/quimica-geral-01-materia-medidas-ghs/MapaPictogramasGhs.svelte';
+import SegregacaoDeResiduos from '../../components/quimica-geral-01-materia-medidas-ghs/SegregacaoDeResiduos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="johnstone" titulo="Um frasco, três descrições: o que se vê, o que existe e como se escreve" ancora>
+  <ExploradorJohnstone
+    client:visible
+    descricao="Seis sistemas (água pura, latão, solução de NaCl, areia em água, gelo com água e mistura gasosa de N₂ e O₂) e três botões de nível. No nível macroscópico aparece o frasco; no submicroscópico, o arranjo das partículas; no simbólico, a fórmula. Uma ficha mostra número de fases, de componentes e a classificação."
+  />
+  <Legenda>
+    O mesmo sistema se descreve de três modos: o que se observa, o que as partículas fazem e a fórmula. Contar <Termo id="substancia-pura-e-mistura">fases e componentes</Termo> separa substância pura de mistura.
+  </Legenda>
+  <EntendaMelhor titulo="Fases, componentes e classificação">
+    **Três níveis.** Entender a matéria exige ligar o que se vê no frasco ao arranjo das partículas e à linguagem de símbolos e fórmulas; esse é o <Termo id="niveis-de-johnstone">triângulo de Johnstone</Termo>. O desenho submicroscópico do painel é esquemático, fora de escala e sem movimento.
+
+    **Pura ou mistura.** Uma substância pura tem composição fixa; uma mistura tem composição variável e se separa por processos físicos *(Rus1, Seção 1.3, p. 22–28)*. Uma mistura homogênea (solução) tem uma só fase; a heterogênea tem duas ou mais fases visíveis *(p. 22–28)*.
+
+    **Armadilha do gelo.** Gelo com água líquida tem duas fases, mas só uma substância, a água: por isso é substância pura composta e não mistura. Já o latão é uma mistura homogênea de cobre e zinco, de uma só fase.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="densidade" titulo="Densidade: uma razão que não muda com o tamanho da amostra">
+  <DensidadeEmCamadas
+    client:visible
+    descricao="Uma proveta com água e quatro botões de material: alumínio, cobre, etanol e diclorometano. Cada botão mostra a densidade, a massa de 10 cm³ do material e se ele afunda, flutua ou se mistura com a água. O alumínio, o cobre e o diclorometano afundam; o etanol se mistura."
+  />
+  <Legenda>
+    A <Termo id="densidade">densidade</Termo> é massa dividida por volume e não depende da quantidade: é propriedade intensiva. Mais densa que a água e sem se misturar, a amostra afunda.
+  </Legenda>
+  <EntendaMelhor titulo="Propriedades intensivas, extensivas e a conta da densidade">
+    **Intensiva × extensiva.** Massa e volume dependem da quantidade de amostra (extensivas); a razão entre eles, não (intensiva) *(Bra1, p. 15–17)*. Por isso a densidade ajuda a identificar um material.
+
+    **A conta.** Brady mostra uma barra de alumínio de 14,2 g e 5,26 cm³: d = 14,2 / 5,26 = 2,70 g cm⁻³ *(Ex. 1.6, p. 16)*; e o cobre, com 8,96 g cm⁻³, permite achar o volume de 3,14 g do metal *(Ex. 1.7, p. 16)*. Os valores de água, etanol e diclorometano estão `[PENDENTE_FONTE]` (CRC Handbook, 84ª ed.).
+
+    **Posição.** Entre líquidos que não se misturam, o mais denso fica embaixo. O etanol, por ser miscível, não forma camada. O volume de 10 cm³ do painel é exemplo nosso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="si-e-cubo" titulo="1 dm³ não é 10 cm³: cada dimensão multiplica por 10">
+  <ConversaoCubica
+    client:visible
+    descricao="Um conjunto de quadradinhos de 1 cm de lado dentro de 1 dm. Três botões (comprimento, área e volume) mostram o fator 10, 100 e 1000. Abaixo, dez botões de prefixos do SI, de tera a pico, mostram a potência de dez e um exemplo."
+  />
+  <Legenda>
+    No <Termo id="sistema-internacional-unidades">SI</Termo>, os prefixos são potências de dez. Em unidades ao quadrado ou ao cubo, o fator também é elevado: <Termo id="analise-dimensional">a análise dimensional</Termo> evita o erro de trocar 10³ por 10.
+  </Legenda>
+  <EntendaMelhor titulo="Prefixos, litro e conversão cúbica">
+    **Prefixos.** Os múltiplos e submúltiplos do SI estão na Tab. 1.5 *(Rus1, p. 46; Bra1, Tab. 1.2, p. 9)*; o painel mostra os dez mais usados em Química.
+
+    **Cubo.** Como 1 dm = 10 cm, um cubo de 1 dm de aresta tem 10 × 10 × 10 = 10³ cm³. Daí 1 L = 1 dm³ = 1000 cm³ = 1000 mL. O erro comum é multiplicar por 10 em vez de 10³ *(análise dimensional: Rus1, Seção 1.8, p. 46–55)*.
+
+    **Temperatura.** Kelvin e grau Celsius diferem por uma soma (T/K = t/°C + 273,15), não por uma multiplicação *(Rus1, Seção 1.5, p. 32–35)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="leitura-e-algarismos" titulo="Todo número medido termina num algarismo duvidoso">
+  <LeituraEAlgarismos
+    client:visible
+    descricao="Um menisco ampliado num tubo graduado, quatro botões de instrumento (proveta, bureta, pipeta e balança analítica) e três botões de posição do olhar (cima, frente e baixo). O painel escreve a leitura com o último algarismo sublinhado, conta os algarismos significativos e diz como a paralaxe desloca a leitura."
+  />
+  <Legenda>
+    O último algarismo da leitura é estimado e marca a incerteza do instrumento. Olhar de lado causa <Termo id="erro-sistematico">erro sistemático</Termo> de paralaxe; a leitura fica menos <Termo id="exatidao-e-precisao">exata</Termo>, ainda que repetível.
+  </Legenda>
+  <EntendaMelhor titulo="Algarismos significativos e arredondamento">
+    **Quantos contar.** Zeros à esquerda não contam; zeros à direita da vírgula contam: 0,00450 tem 3 algarismos e 2,700 tem 4 *(Rus1, p. 38–40)*. Em 1200, os zeros finais são ambíguos; a notação científica resolve (1,2 × 10³ ou 1,200 × 10³).
+
+    **Operações.** Na soma e na subtração, vale o menor número de casas decimais (12,4 + 0,58 = 13,0). Na multiplicação e na divisão, vale o menor número de algarismos significativos (7,85 × 12,4 = 97,3) *(Rus1, p. 38–43)*. Fatores exatos, como 1 kg = 1000 g, não limitam o resultado.
+
+    **Vidraria.** As incertezas do painel (proveta ± 0,5 mL; bureta ± 0,05 mL; pipeta ± 0,02 mL; balança ± 0,0001 g) vêm do contrato do módulo e estão `[PENDENTE_FONTE]` (ISO 385, 648 e 4788); as leituras são exemplos nossos. O efeito da paralaxe é só qualitativo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pictogramas-ghs" titulo="Nove losangos que dizem o perigo antes de abrir o frasco">
+  <MapaPictogramasGhs
+    client:visible
+    descricao="Grade de três por três com os nove pictogramas do GHS: explosivo, inflamável, oxidante, gás sob pressão, corrosivo, toxicidade aguda, nocivo ou irritante, perigo à saúde e perigo ao ambiente aquático. Ao tocar em um, abre-se logo abaixo uma ficha com a classe de perigo, exemplos e regra de descarte."
+  />
+  <Legenda>
+    Os <Termo id="pictogramas-ghs">pictogramas do GHS</Termo> resumem o perigo do reagente em um símbolo. Eles não dizem tudo: a palavra de advertência e a ficha de segurança completam a leitura antes de usar o frasco.
+  </Legenda>
+  <EntendaMelhor titulo="GHS, rótulo e ficha de segurança">
+    **O sistema.** O GHS padroniza no mundo todo a classificação e a rotulagem de produtos químicos; no Brasil, a ABNT NBR 14725 o adota. A fonte oficial dos pictogramas, das palavras de advertência e dos códigos de perigo e de precaução está `[PENDENTE_FONTE]`: o módulo ainda não traz códigos H e P.
+
+    **Desenhos.** Os glifos do painel são simplificados por nós e não substituem o rótulo oficial. Os exemplos de reagentes e as regras de descarte são ilustrativos e também aguardam fonte.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="residuos" titulo="Cada resíduo no seu frasco: o que não pode se encontrar">
+  <SegregacaoDeResiduos
+    client:visible
+    descricao="Três filas de botões: o primeiro resíduo, o segundo resíduo e o frasco de destino. Resíduos: diclorometano, etanol, solução de cobre, ácido nítrico, ácido clorídrico e hidróxido de sódio. Frascos: orgânicos halogenados, não halogenados, metais pesados, aquosos ácidos, oxidantes, básicos e pia. Um quadro diz se a combinação é permitida e explica o risco."
+  />
+  <Legenda>
+    A <Termo id="segregacao-de-residuos">segregação</Termo> separa o resíduo por classe química: clorado não se mistura com não clorado, oxidante não se encontra com inflamável e nada vai para a pia.
+  </Legenda>
+  <EntendaMelhor titulo="Por que separar e como decidir">
+    **Critério.** Misturar classes diferentes pode causar reação com calor ou gases, e encarece ou impede o tratamento final: o solvente clorado exige incineração específica. Metais pesados são tóxicos ao ambiente aquático e não vão para o esgoto.
+
+    **Exemplo.** Ao fim de uma prática com diclorometano e uma solução de Cu²⁺ em ácido nítrico diluído, o diclorometano vai ao frasco de halogenados (dentro da capela) e a solução de cobre vai ao frasco de metais pesados. Nunca neutralize a mistura num frasco fechado.
+
+    **Fonte.** As classes e incompatibilidades do painel resumem práticas comuns e estão `[PENDENTE_FONTE]`: confirme sempre o procedimento da sua instituição.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Leis ponderais e transformações físicas e químicas** *(Rus1, Seção 1.4, p. 29–31)*.
+- **Energia e escalas de temperatura** *(Rus1, Seção 1.5, p. 32–35)*.
+- **Incerteza e estatística das medidas:** módulo de Estatística Analítica, na trilha de Química Analítica.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="materia-medidas-e-seguranca-01" numero={1} />
+<Questao id="materia-medidas-e-seguranca-02" numero={2} />
+<Questao id="materia-medidas-e-seguranca-03" numero={3} />
+<Questao id="materia-medidas-e-seguranca-04" numero={4} />
+<Questao id="materia-medidas-e-seguranca-05" numero={5} />
+
+## Referências
+
+- Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 1, p. 16–66.
+- Brady e Humiston, *Química Geral*, vol. 1, 2ª ed. (LTC), Cap. 1, p. 1–34.
+- GHS e ABNT NBR 14725; tolerâncias de vidraria (ISO 385, 648, 4788); *CRC Handbook of Chemistry and Physics*, 84ª ed.: `[PENDENTE_FONTE]`.

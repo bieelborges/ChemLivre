@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma liga experimental tem densidade de 7,85 g cm⁻³. Seu volume, medido por deslocamento de líquido, é 12,4 cm³. Qual é a massa da amostra em quilogramas, com os algarismos significativos corretos?",
+  "alternativas": [
+    {
+      "texto": "0,09734 kg",
+      "correta": false,
+      "porque": "Manteve 4 algarismos significativos, mas 7,85 e 12,4 têm só 3, e o resultado não pode ter mais que o dado menos preciso."
+    },
+    {
+      "texto": "0,0973 kg",
+      "correta": true,
+      "porque": "7,85 × 12,4 = 97,34 g, que vira 97,3 g com 3 algarismos significativos; em quilogramas, 0,0973 kg (os zeros à esquerda não contam)."
+    },
+    {
+      "texto": "0,10 kg",
+      "correta": false,
+      "porque": "Arredondou para 2 algarismos significativos e descartou um dígito confiável."
+    },
+    {
+      "texto": "97,3 kg",
+      "correta": false,
+      "porque": "Acertou os algarismos significativos, mas esqueceu a conversão de gramas para quilogramas (1 kg = 10³ g)."
+    }
+  ],
+  "dicas": [
+    "Primeiro calcule a massa em gramas: m = d × V.",
+    "Conte os algarismos significativos de cada fator: o menor número manda.",
+    "Para converter g em kg, divida por 10³ (o fator é exato)."
+  ],
+  "resolucao": "m = 7,85 g cm⁻³ × 12,4 cm³ = 97,34 g. Com 3 algarismos significativos: 97,3 g = 0,0973 kg.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Brady e Humiston, Química Geral, vol. 1, 2ª ed., Cap. 1, p. 15–17 (densidade); Russell, vol. 1, p. 38–43 (algarismos significativos)",
+    "dados": "Densidade e volume são exemplo nosso"
+  },
+  "modulo": "materia-medidas-e-seguranca",
+  "revisao": "ia"
+}

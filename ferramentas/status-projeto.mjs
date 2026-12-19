@@ -29,7 +29,7 @@ const commits = rodar('git log -n 3 --oneline').split('\n').filter(Boolean);
 const alterados = rodar('git status -s').split('\n').filter(Boolean);
 
 // 2. Módulos por trilha (Inorgânica, Analítica, Instrumental)
-const TRILHAS = ['inorganica', 'analitica', 'instrumental'];
+const TRILHAS = ['inorganica', 'analitica', 'instrumental', 'quimica-geral'];
 const porTrilha = {};
 for (const trilha of TRILHAS) {
   const lista = { disponivel: [], emBreve: [] };
@@ -98,7 +98,7 @@ if (emJson) {
 }
 
 console.log('=== Chem Livre — Status do Projeto ===\n');
-for (const t of ['analitica', 'instrumental']) {
+for (const t of ['analitica', 'instrumental', 'quimica-geral']) {
   const l = porTrilha[t];
   console.log(`Módulos (${t}): ${l.disponivel.length + l.emBreve.length} total (${l.disponivel.length} disponivel · ${l.emBreve.length} em-breve)`);
 }

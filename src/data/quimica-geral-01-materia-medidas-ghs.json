@@ -1,0 +1,158 @@
+{
+  "_leia": "Dados do módulo 1 de Química Geral (materia-medidas-e-seguranca). Textos com palavras próprias; valores só com fonte ou [PENDENTE_FONTE]. Modelo: src/lib/quimica-geral-01-materia-medidas-ghs.ts. Tolerâncias, códigos H/P e regras de descarte dependem de norma externa não extraída: ficam marcados.",
+  "fonte_geral": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 1, p. 16–66; Brady, Química Geral, vol. 1, 2ª ed. (LTC), Cap. 1, p. 1–34. Normas GHS e ABNT NBR 14725: [PENDENTE_FONTE].",
+  "revisao": "ia",
+  "niveis_johnstone": [
+    {
+      "id": "agua-pura",
+      "nome": "Água pura",
+      "macroscopico": "Líquido incolor e transparente, de aspecto uniforme.",
+      "submicroscopico": "Só moléculas de H₂O, bem próximas e sem ordem de longo alcance, deslizando umas sobre as outras.",
+      "simbolico": "H₂O(l)",
+      "fases": 1,
+      "componentes": 1,
+      "classificacao": "substancia-composta",
+      "particulas": [{ "arranjo": "desordenado", "n": 40, "regiao": "toda", "padrao": ["H2O"] }],
+      "fonte": "Russell, Química Geral, vol. 1, Seção 1.3, p. 22–28",
+      "revisao": "ia"
+    },
+    {
+      "id": "latao",
+      "nome": "Latão (liga de Cu e Zn)",
+      "macroscopico": "Sólido metálico amarelado, uniforme a olho nu.",
+      "submicroscopico": "Átomos de cobre e de zinco misturados numa mesma rede metálica ordenada: uma só fase sólida.",
+      "simbolico": "Cu/Zn(s)",
+      "fases": 1,
+      "componentes": 2,
+      "classificacao": "mistura-homogenea",
+      "particulas": [{ "arranjo": "ordenado", "n": 30, "regiao": "toda", "padrao": ["Cu", "Cu", "Zn", "Cu", "Cu", "Cu", "Zn"] }],
+      "fonte": "Russell, Química Geral, vol. 1, Seção 1.3, p. 22–28 (mistura homogênea = solução)",
+      "revisao": "ia"
+    },
+    {
+      "id": "salmoura",
+      "nome": "Solução aquosa de NaCl",
+      "macroscopico": "Líquido incolor e transparente, de aspecto uniforme.",
+      "submicroscopico": "Íons Na⁺ e Cl⁻ separados e cercados por moléculas de água, espalhados de modo uniforme.",
+      "simbolico": "Na⁺(aq) + Cl⁻(aq)",
+      "fases": 1,
+      "componentes": 2,
+      "classificacao": "mistura-homogenea",
+      "particulas": [{ "arranjo": "desordenado", "n": 42, "regiao": "toda", "padrao": ["H2O", "H2O", "Na+", "H2O", "H2O", "Cl-", "H2O"] }],
+      "fonte": "Russell, Química Geral, vol. 1, Seção 1.3, p. 22–28",
+      "revisao": "ia"
+    },
+    {
+      "id": "suspensao-areia",
+      "nome": "Areia em água (suspensão)",
+      "macroscopico": "Grãos visíveis que se depositam no fundo; duas regiões distintas.",
+      "submicroscopico": "Região sólida ordenada de areia (principalmente SiO₂) no fundo e região líquida de moléculas de água acima.",
+      "simbolico": "SiO₂(s) + H₂O(l)",
+      "fases": 2,
+      "componentes": 2,
+      "classificacao": "mistura-heterogenea",
+      "particulas": [
+        { "arranjo": "ordenado", "n": 18, "regiao": "base", "padrao": ["SiO2"] },
+        { "arranjo": "desordenado", "n": 26, "regiao": "topo", "padrao": ["H2O"] }
+      ],
+      "fonte": "Russell, Química Geral, vol. 1, Seção 1.3, p. 22–28",
+      "revisao": "ia"
+    },
+    {
+      "id": "gelo-agua",
+      "nome": "Gelo + água líquida (0 °C)",
+      "macroscopico": "Cubos sólidos flutuando em água líquida: duas fases visíveis.",
+      "submicroscopico": "Moléculas de H₂O em arranjo ordenado no gelo e em arranjo desordenado na água; a substância é uma só.",
+      "simbolico": "H₂O(s) ⇌ H₂O(l)",
+      "fases": 2,
+      "componentes": 1,
+      "classificacao": "substancia-composta",
+      "particulas": [
+        { "arranjo": "ordenado", "n": 16, "regiao": "esquerda", "padrao": ["H2O"] },
+        { "arranjo": "desordenado", "n": 20, "regiao": "direita", "padrao": ["H2O"] }
+      ],
+      "fonte": "Russell, Química Geral, vol. 1, Seção 1.3, p. 22–28 (fases e substância pura)",
+      "revisao": "ia"
+    },
+    {
+      "id": "ar-n2-o2",
+      "nome": "Mistura gasosa N₂/O₂",
+      "macroscopico": "Gás incolor que ocupa todo o recipiente.",
+      "submicroscopico": "Moléculas de N₂ e de O₂ muito afastadas, em movimento desordenado, sem agrupamento.",
+      "simbolico": "N₂(g) + O₂(g)",
+      "fases": 1,
+      "componentes": 2,
+      "classificacao": "mistura-homogenea",
+      "particulas": [{ "arranjo": "gas", "n": 14, "regiao": "toda", "padrao": ["N2", "N2", "N2", "N2", "O2"] }],
+      "fonte": "Russell, Química Geral, vol. 1, Seção 1.3, p. 22–28",
+      "revisao": "ia"
+    }
+  ],
+  "classificacoes": {
+    "substancia-simples": "Substância pura simples",
+    "substancia-composta": "Substância pura composta",
+    "mistura-homogenea": "Mistura homogênea",
+    "mistura-heterogenea": "Mistura heterogênea"
+  },
+  "prefixos_si": [
+    { "simbolo": "T", "nome": "tera", "expoente": 12, "exemplo": "um terahertz (THz) mede frequências altíssimas de radiação" },
+    { "simbolo": "G", "nome": "giga", "expoente": 9, "exemplo": "um gigapascal (GPa) mede pressões de materiais sólidos" },
+    { "simbolo": "M", "nome": "mega", "expoente": 6, "exemplo": "um megahertz (MHz) é frequência de espectrômetro de RMN" },
+    { "simbolo": "k", "nome": "quilo", "expoente": 3, "exemplo": "um quilograma (kg) é a unidade SI de massa" },
+    { "simbolo": "d", "nome": "deci", "expoente": -1, "exemplo": "um decímetro cúbico (dm³) equivale a 1 litro" },
+    { "simbolo": "c", "nome": "centi", "expoente": -2, "exemplo": "um centímetro cúbico (cm³) equivale a 1 mililitro" },
+    { "simbolo": "m", "nome": "mili", "expoente": -3, "exemplo": "um miligrama (mg) é a escala de massa de uma balança analítica" },
+    { "simbolo": "µ", "nome": "micro", "expoente": -6, "exemplo": "um micrômetro (µm) é a escala de uma célula" },
+    { "simbolo": "n", "nome": "nano", "expoente": -9, "exemplo": "um nanômetro (nm) é a escala de moléculas grandes" },
+    { "simbolo": "p", "nome": "pico", "expoente": -12, "exemplo": "um picômetro (pm) é a escala de ligações químicas" }
+  ],
+  "prefixos_fonte": "Russell, Química Geral, vol. 1, Tab. 1.5, p. 46; Brady, Química Geral, vol. 1, Tab. 1.2, p. 9",
+  "vidrarias_e_instrumentos": [
+    { "id": "proveta", "nome": "Proveta", "incerteza": 0.5, "unidade": "mL", "leitura_exemplo": 25.3, "fonte": "[PENDENTE_FONTE] tolerância normativa (ISO 4788); valor do contrato do módulo", "revisao": "ia" },
+    { "id": "bureta", "nome": "Bureta", "incerteza": 0.05, "unidade": "mL", "leitura_exemplo": 18.33, "fonte": "[PENDENTE_FONTE] tolerância normativa (ISO 385); valor do contrato do módulo", "revisao": "ia" },
+    { "id": "pipeta", "nome": "Pipeta volumétrica", "incerteza": 0.02, "unidade": "mL", "leitura_exemplo": 25.0, "fonte": "[PENDENTE_FONTE] tolerância normativa (ISO 648); valor do contrato do módulo", "revisao": "ia" },
+    { "id": "balanca", "nome": "Balança analítica", "incerteza": 0.0001, "unidade": "g", "leitura_exemplo": 2.7035, "fonte": "[PENDENTE_FONTE] resolução depende do modelo da balança; valor do contrato do módulo", "revisao": "ia" }
+  ],
+  "densidades_referencia": [
+    { "id": "aluminio", "nome": "Alumínio", "estado": "sólido", "densidade_g_cm3": 2.7, "fonte": "Brady, Química Geral, vol. 1, 2ª ed., Ex. 1.6, p. 16 (14,2 g / 5,26 cm³ = 2,70 g cm⁻³)", "revisao": "ia" },
+    { "id": "cobre", "nome": "Cobre", "estado": "sólido", "densidade_g_cm3": 8.96, "fonte": "Brady, Química Geral, vol. 1, 2ª ed., Ex. 1.7, p. 16", "revisao": "ia" },
+    { "id": "agua", "nome": "Água a 20 °C", "estado": "líquido", "densidade_g_cm3": 0.998, "fonte": "[PENDENTE_FONTE] CRC Handbook, 84ª ed. (conferir tabela de densidade da água)", "revisao": "ia" },
+    { "id": "etanol", "nome": "Etanol a 20 °C", "estado": "líquido", "densidade_g_cm3": 0.789, "miscivel_com_agua": true, "fonte": "[PENDENTE_FONTE] CRC Handbook, 84ª ed.", "revisao": "ia" },
+    { "id": "diclorometano", "nome": "Diclorometano a 20 °C", "estado": "líquido", "densidade_g_cm3": 1.33, "miscivel_com_agua": false, "fonte": "[PENDENTE_FONTE] CRC Handbook, 84ª ed.", "revisao": "ia" }
+  ],
+  "pictogramas_ghs": [
+    { "id": "ghs01", "simbolo": "bomba explodindo", "nome": "Explosivo", "classe": "Explosivos e peróxidos orgânicos instáveis", "exemplos": "nitrato de amônio seco em confinamento", "descarte": "Não misturar com nada; chamar o responsável pelo laboratório.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs02", "simbolo": "chama", "nome": "Inflamável", "classe": "Líquidos, sólidos e gases inflamáveis", "exemplos": "etanol, acetona", "descarte": "Frasco de solventes orgânicos, longe de oxidantes e de chamas.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs03", "simbolo": "chama sobre círculo", "nome": "Oxidante", "classe": "Líquidos, sólidos e gases oxidantes", "exemplos": "permanganato de potássio, ácido nítrico concentrado", "descarte": "Frasco próprio de oxidantes; nunca no frasco de orgânicos.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs04", "simbolo": "cilindro de gás", "nome": "Gás sob pressão", "classe": "Gases comprimidos, liquefeitos e dissolvidos", "exemplos": "nitrogênio e argônio em cilindro", "descarte": "Cilindro não se descarta: devolve-se ao fornecedor.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs05", "simbolo": "corrosão", "nome": "Corrosivo", "classe": "Corrosivo a metais e à pele; lesão grave aos olhos", "exemplos": "ácido clorídrico concentrado, hidróxido de sódio", "descarte": "Frasco de aquosos ácidos ou básicos, separados entre si.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs06", "simbolo": "caveira e ossos cruzados", "nome": "Toxicidade aguda", "classe": "Tóxico por ingestão, contato ou inalação (categorias 1 a 3)", "exemplos": "sais solúveis de metais pesados", "descarte": "Frasco de resíduos tóxicos identificado; nunca na pia.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs07", "simbolo": "ponto de exclamação", "nome": "Nocivo ou irritante", "classe": "Toxicidade aguda leve, irritante, sensibilizante", "exemplos": "soluções diluídas de ácidos e de bases", "descarte": "Segue a classe química do resíduo, não só o pictograma.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs08", "simbolo": "silhueta com estrela no peito", "nome": "Perigo à saúde a longo prazo", "classe": "Carcinogênico, mutagênico, tóxico à reprodução, sensibilizante respiratório", "exemplos": "benzeno", "descarte": "Frasco de orgânicos conforme halogenação; manipular em capela.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" },
+    { "id": "ghs09", "simbolo": "árvore e peixe", "nome": "Perigoso ao ambiente aquático", "classe": "Toxicidade aquática aguda ou crônica", "exemplos": "soluções de Cu²⁺", "descarte": "Frasco de metais pesados aquosos; nunca na rede de esgoto.", "fonte": "[PENDENTE_FONTE] UN GHS / ABNT NBR 14725", "revisao": "ia" }
+  ],
+  "reagentes_residuo": [
+    { "id": "diclorometano", "nome": "Diclorometano (CH₂Cl₂)", "classe": "organico-halogenado", "pictogramas": ["ghs07", "ghs08"], "fonte": "[PENDENTE_FONTE] ficha de segurança do reagente", "revisao": "ia" },
+    { "id": "etanol", "nome": "Etanol", "classe": "organico-nao-halogenado", "pictogramas": ["ghs02"], "fonte": "[PENDENTE_FONTE] ficha de segurança do reagente", "revisao": "ia" },
+    { "id": "cu-aquoso", "nome": "Solução aquosa de Cu²⁺", "classe": "aquoso-metal-pesado", "pictogramas": ["ghs07", "ghs09"], "fonte": "[PENDENTE_FONTE] ficha de segurança do reagente", "revisao": "ia" },
+    { "id": "hno3-diluido", "nome": "Ácido nítrico diluído", "classe": "aquoso-acido-oxidante", "pictogramas": ["ghs03", "ghs05"], "fonte": "[PENDENTE_FONTE] ficha de segurança do reagente", "revisao": "ia" },
+    { "id": "hcl-diluido", "nome": "Ácido clorídrico diluído", "classe": "aquoso-acido", "pictogramas": ["ghs05"], "fonte": "[PENDENTE_FONTE] ficha de segurança do reagente", "revisao": "ia" },
+    { "id": "naoh-diluido", "nome": "Hidróxido de sódio diluído", "classe": "aquoso-base", "pictogramas": ["ghs05"], "fonte": "[PENDENTE_FONTE] ficha de segurança do reagente", "revisao": "ia" }
+  ],
+  "frascos_residuo": [
+    { "id": "organico-halogenado", "nome": "Orgânicos halogenados", "aceita": ["organico-halogenado"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "id": "organico-nao-halogenado", "nome": "Orgânicos não halogenados", "aceita": ["organico-nao-halogenado"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "id": "metais-pesados", "nome": "Aquosos com metais pesados", "aceita": ["aquoso-metal-pesado"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "id": "aquoso-acido", "nome": "Aquosos ácidos", "aceita": ["aquoso-acido"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "id": "aquoso-oxidante", "nome": "Aquosos oxidantes", "aceita": ["aquoso-acido-oxidante"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "id": "aquoso-base", "nome": "Aquosos básicos", "aceita": ["aquoso-base"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "id": "pia", "nome": "Pia (rede de esgoto)", "aceita": [], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" }
+  ],
+  "incompatibilidades": [
+    { "classes": ["organico-halogenado", "organico-nao-halogenado"], "risco": "Solvente clorado exige incineração específica; misturado com não clorado, todo o volume passa a ter o destino mais caro e restrito.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "classes": ["aquoso-acido-oxidante", "organico-nao-halogenado"], "risco": "Oxidante com material inflamável pode reagir com calor e fogo.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "classes": ["aquoso-acido-oxidante", "organico-halogenado"], "risco": "Oxidante com solvente orgânico pode reagir com calor e liberar gases.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "classes": ["aquoso-acido", "aquoso-base"], "risco": "Neutralização libera calor; em frasco fechado pode haver sobrepressão.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
+    { "classes": ["aquoso-acido-oxidante", "aquoso-base"], "risco": "Neutralização libera calor; em frasco fechado pode haver sobrepressão.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" }
+  ]
+}

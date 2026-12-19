@@ -1,5 +1,5 @@
 ---
-// trilhas.astro — porta de entrada das três trilhas (Inorgânica, Analítica, Instrumental).
+// trilhas.astro — porta de entrada das trilhas (Química Geral, Inorgânica, Analítica, Instrumental).
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
@@ -7,6 +7,12 @@ import CartaoCatalogo from '../components/CartaoCatalogo.astro';
 import IlustracaoTrilha from '../components/IlustracaoTrilha.astro';
 
 const trilhas = [
+  {
+    rota: 'quimica-geral',
+    nome: 'Química Geral',
+    texto: 'Matéria, medidas, mol, reações em solução e gases.',
+    area: 'acidos',
+  },
   {
     rota: 'inorganica',
     nome: 'Química Inorgânica',
@@ -35,7 +41,7 @@ const contagens = await Promise.all(
 );
 ---
 
-<BaseLayout titulo="Trilhas" descricao="As trilhas do Chem Livre: Química Inorgânica, Química Analítica e Análise Instrumental.">
+<BaseLayout titulo="Trilhas" descricao="As trilhas do Chem Livre: Química Geral, Química Inorgânica, Química Analítica e Análise Instrumental.">
   <div class="container pagina">
     <header class="cabeca">
       <h1>Trilhas</h1>
@@ -57,7 +63,7 @@ const contagens = await Promise.all(
     <section class="percurso" aria-labelledby="t-percurso">
       <h2 id="t-percurso" class="rotulo-grupo">Percurso sugerido</h2>
       <ol class="etapas">
-        <li><span class="no breve">Química Geral</span></li>
+        <li><a class="no" data-area="acidos" href={url('/quimica-geral')}>Química Geral</a></li>
         <li>
           <a class="no" data-area="coordenacao" href={url('/inorganica')}>Inorgânica</a>
           <a class="no" data-area="quimiometria" href={url('/analitica')}>Analítica</a>
