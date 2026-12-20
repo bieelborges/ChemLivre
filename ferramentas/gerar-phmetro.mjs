@@ -137,11 +137,12 @@ function sobreInclinado(xc, larg, t, lt, esp) {
   // frascos de solução (escolher um troca a solução do béquer) — controle no próprio bancada
   const { texto } = criarControles({ k, G, P, at, S, L, cm });
   let f = '';
-  [['2', 3], ['4', 7], ['7', 11], ['10', 15], ['12', 19]].forEach(([v, x], i) => {
-    const xf = cm(x - 1), yf = cm(5.5), R = cm(1.2);
+  const FR = [['agua', 3, 'H₂O'], ['2', 6.2, '2'], ['4', 9.4, '4'], ['7', 12.6, '7'], ['10', 15.8, '10'], ['12', 19, '12']];
+  FR.forEach(([v, x, rot], i) => {
+    const xf = cm(x - 1), yf = cm(5.5), R = cm(1.0);
     let b = S(k.cylinder(xf, yf, R, 0, cm(3.2), P, 18, 0.5), { tone: 'hi' }) + S(k.cylinder(xf, yf, R * 0.45, cm(3.2), cm(0.8), P, 12), { tone: 'mid' });
-    b += `<g style="opacity:${0.25 + 0.12 * i}">${S(k.cylinder(xf, yf, R - cm(0.15), cm(0.2), cm(1.8), P, 18), { tone: 'lo' })}</g>`;
-    b += texto([xf, yf + cm(2), 0], v, { size: 8, cor: 'var(--anatomy-mid)' });
+    b += `<g style="opacity:${0.25 + 0.1 * i}">${S(k.cylinder(xf, yf, R - cm(0.15), cm(0.2), cm(1.8), P, 18), { tone: 'lo' })}</g>`;
+    b += texto([xf, yf + cm(2), 0], rot, { size: 8, cor: 'var(--anatomy-mid)' });
     b += `<g data-mostra="ph=${v}"${v === '7' ? '' : ' style="display:none"'}>${L(k.ring(xf, yf, R + cm(0.8), 0.5, P, 24), { tone: 'lit', free: true })}</g>`;
     f += `<g data-escolha="ph" data-valor="${v}">${b}</g>`;
   });
@@ -223,13 +224,20 @@ const SAIDAS = { x: 0, y: 0 };
   // mostrador (tela de 9 × 4,5 cm) e três teclas, sobre o painel inclinado; os números são texto vivo (data-saida)
   const xc = cm(-12);
   let m = S(sobreInclinado(xc, cm(9), dIncl.len * 0.58, cm(4.5), 1.2), { tone: 'lo', crease: 'none' });
-  for (let i = 0; i < 3; i++) m += S(sobreInclinado(xc + cm(-3 + i * 3), cm(2), dIncl.len * 0.18, cm(1.3), 1.4), { tone: 'mid' });
-  const [tx, ty] = (() => {
-    const s = dIncl.len * 0.58, h = 1.6;
-    return at([xc, Y1 + dIncl.u[0] * s + dIncl.n[0] * h, YQ + dIncl.u[1] * s + dIncl.n[1] * h]);
-  })();
+  const posIncl = (x, s, h) => at([x, Y1 + dIncl.u[0] * s + dIncl.n[0] * h, YQ + dIncl.u[1] * s + dIncl.n[1] * h]);
+  // quatro teclas: pH · mV · µS/cm escolhem o modo de leitura; CAL registra o tampão que estiver no béquer
+  const TECLAS = [['ph', 'pH'], ['mv', 'mV'], ['cond', 'µS/cm'], ['cal', 'CAL']];
+  TECLAS.forEach(([v, rot], i) => {
+    const xk = xc + cm(-4.5 + i * 3);
+    const tecla = S(sobreInclinado(xk, cm(2.4), dIncl.len * 0.13, cm(1.3), 1.4), { tone: 'mid' });
+    const [kx, ky] = posIncl(xk, dIncl.len * 0.13, 2.6);
+    const marca = `<text class="cl-mono" x="${kx.toFixed(1)}" y="${(ky + 1.6).toFixed(1)}" text-anchor="middle" style="font-size:4.4px;font-weight:600;fill:var(--anatomy-mid);pointer-events:none">${rot}</text>`;
+    const luz = v === 'cal' ? '' : `<g data-mostra="modo=${v}"${v === 'ph' ? '' : ' style="display:none"'}><circle cx="${kx.toFixed(1)}" cy="${(ky - 4.2).toFixed(1)}" r="1" style="fill:var(--anatomy-lit);stroke:none"/></g>`;
+    m += v === 'cal' ? `<g data-escolha="cal" data-ciclo="a,b">${tecla}${marca}</g>` : `<g data-escolha="modo" data-valor="${v}">${tecla}${marca}${luz}</g>`;
+  });
+  const [tx, ty] = posIncl(xc, dIncl.len * 0.58, 1.6);
   const txt = (dx, dy, id, valor, tam) => `<text class="cl-mono" data-saida="${id}" x="${(tx + dx).toFixed(1)}" y="${(ty + dy).toFixed(1)}" text-anchor="middle" style="font-size:${tam}px;font-weight:600;fill:var(--anatomy-lit);pointer-events:none">${valor}</text>`;
-  m += txt(0, -1.2, 'ph', '7,00', 9) + txt(-17, 8, 'mv', '0,0 mV', 5.2) + txt(17, 8, 't', '25,0 °C', 5.2);
+  m += txt(-4, -1.6, 'ph', '7,00', 9) + txt(17, -1.6, 'unid', 'pH', 5.2) + txt(-17, 7, 'mv', '0,0 mV', 5.2) + txt(17, 7, 't', '25,0 °C', 5.2) + txt(0, 13.5, 'estado', 'estável', 4.6);
   peca('mostrador_calibracao', m, { ex: EXP.mostrador, ordem: 53 });
   const { botaoFrontal, texto: textoC } = criarControles({ k, G, P, at, S, L, cm });
   let kb = botaoFrontal('botao_temp', cm(-4), (8 + YQ) / 2 + 1, cm(0.9), Y1 + 0.2);

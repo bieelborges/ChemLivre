@@ -3,7 +3,8 @@
  "revisao": "ia",
  "fontes": {
   "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 22 p. 511; cap. 23 p. 530–535, 543–544, 547–548)",
-  "constantes": "BIPM, The International System of Units (SI), 9ª ed., 2019 (R = 8,314 462 618 J mol⁻¹ K⁻¹ e F = 96 485,332 12 C mol⁻¹, valores exatos desde 2019). https://www.bipm.org/en/publications/si-brochure"
+  "constantes": "BIPM, The International System of Units (SI), 9ª ed., 2019 (R = 8,314 462 618 J mol⁻¹ K⁻¹ e F = 96 485,332 12 C mol⁻¹, valores exatos desde 2019). https://www.bipm.org/en/publications/si-brochure",
+  "moore": "Moore, W. J., Físico-Química, trad. da 4ª ed. americana, vol. 2, Edgard Blücher, p. 398 (Tab. 10.4: condutâncias iônicas molares a diluição infinita, 298,15 K: H⁺ 349,82; Na⁺ 50,11; Cl⁻ 76,34; OH⁻ 198,0, em 10⁻⁴ S m² mol⁻¹)"
  },
  "instrumento": {
   "nome": "pHmetro de bancada com eletrodo combinado de vidro (modelo didático genérico)",
@@ -269,8 +270,12 @@
   "ph_iso": 7.0,
   "fonte": "Skoog p. 511 (RT/F e 2,303), p. 534 (Eq. 23-12 e 23-13: E = L − 0,0592 pH a 25 °C); R e F: BIPM SI 2019",
   "pendente": [
-   "[PENDENTE_FONTE] pH_iso = 7,00 e potencial de 0 mV nesse pH: convenção didática do briefing; num eletrodo real a constante L soma o potencial da referência interna e o de assimetria (Skoog p. 534) e não é fixa em 0 mV"
-  ]
+   "[PENDENTE_FONTE] pH_iso = 7,00 e potencial de 0 mV nesse pH: convenção didática do briefing; num eletrodo real a constante L soma o potencial da referência interna e o de assimetria (Skoog p. 534) e não é fixa em 0 mV",
+   "[PENDENTE_FONTE] condutividade dos tampões 4, 7 e 10: composição e condutâncias dos íons do tampão não estão no acervo; a tela mostra 'sem dado'",
+   "[PENDENTE_FONTE] tempo de resposta da leitura (τ ≈ 1 s) e contagem de íons e sítios na lupa são didáticos, sem fonte",
+   "[PENDENTE_FONTE] faixa aceitável de inclinação na calibração (o modelo ideal dá 100 %)"
+  ],
+  "solucoes": "HCl 0,01 mol/L (pH 2), tampões pH 4, 7 e 10, NaOH 0,01 mol/L (pH 12) e água pura ideal; condutividade κ = c·(λ₊+λ₋) a 25 °C: HCl ≈ 4262 µS/cm, NaOH ≈ 2481 µS/cm, água ideal ≈ 0,055 µS/cm (Moore p. 398)"
  },
  "pendencias_gerais": [
   "[PENDENTE_FONTE] medidas externas: corpo do eletrodo (Ø 12 mm × 120 mm), bulbo (Ø 8–10 mm), béquer de 100 mL (ISO 3819) e braço articulado: não conferidas; o desenho usa proporções esquemáticas",

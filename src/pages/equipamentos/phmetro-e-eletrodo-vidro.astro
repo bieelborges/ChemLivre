@@ -24,7 +24,7 @@ const descricao =
       figuraSvg={figuraSvg}
       modelo="phmetro"
       titulo="Em corte, peça por peça"
-      subtitulo="Toque num frasco para trocar a solução do béquer e gire o botão de temperatura no medidor."
+      subtitulo="Toque num frasco para trocar a solução, escolha pH, mV ou µS/cm nas teclas, calibre com CAL e gire o botão de temperatura. A lupa mostra o vidro do bulbo."
       cantoTitulo="Eletrodo de vidro · 0–14 pH"
       leituraInicial="pHmetro em corte"
       descricaoFigura="Figura do pHmetro com eletrodo combinado, em corte. Os frascos trocam a solução; o botão de temperatura gira arrastando ou com as setas. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
@@ -33,12 +33,28 @@ const descricao =
       inicioCaminho="é onde o sinal nasce"
       fimCaminho="o sinal acaba aqui, já convertido no número que se lê"
     >
+      <figure slot="controles" class="lupa">
+        <figcaption>Lupa: parede de vidro do bulbo, vista de lado</figcaption>
+        <svg viewBox="0 0 300 150" data-lupa role="img" aria-label="Lupa do vidro do bulbo">
+          <rect class="l-sol" x="0" y="0" width="300" height="60" />
+          <rect class="l-gel" x="0" y="60" width="300" height="30" />
+          <rect class="l-vidro" x="0" y="90" width="300" height="60" />
+          <g class="l-sitios">
+            {Array.from({ length: 10 }, (_, i) => <path d={`M${20 + i * 29 - 5} 84 h10`} />)}
+          </g>
+          <text class="l-rot" x="6" y="14">solução</text>
+          <text class="l-rot" x="6" y="104">vidro seco</text>
+          <text class="l-rot" x="294" y="104" text-anchor="end">faixa azul: camada hidratada</text>
+          <g data-lupa-ions></g>
+        </svg>
+        <p class="lupa-leg"><span class="k k-h" aria-hidden="true">●</span> H⁺ <span class="k k-na" aria-hidden="true">◆</span> Na⁺ · desenho didático, sem escala</p>
+      </figure>
       <Fragment slot="avisos">
         <details class="sobre">
           <summary>Sobre este desenho</summary>
           <p>
             A ordem das peças segue o livro (Skoog, Fig. 23-3, 23-4 e 23-15); medidas do corpo, do bulbo, do béquer e do braço não têm fonte, e não há manual de pHmetro de bancada no acervo.
-            O valor mostrado é a resposta <em>ideal</em> de Nernst, E = −S·(pH − 7,00), com S = 2,303·R·T/F; o pH 7,00 como tensão zero é convenção didática, e um eletrodo real tem
+            A leitura chega ao valor aos poucos (tempo de resposta didático, sem fonte); a condutividade vem de κ = c·(λ₊ + λ₋) com as condutâncias iônicas de Moore, <em>Físico-Química</em> (trad. 4ª ed. americana, vol. 2, Blücher), p. 398, Tab. 10.4, a 25 °C, e só vale para HCl e NaOH 0,01 mol/L e água ideal; os tampões ficam sem valor. A lupa tem contagem de íons didática. O valor mostrado é a resposta <em>ideal</em> de Nernst, E = −S·(pH − 7,00), com S = 2,303·R·T/F; o pH 7,00 como tensão zero é convenção didática, e um eletrodo real tem
             potencial de assimetria e erros alcalino e ácido. Ao desmontar, o tampo, a frente e a parede do medidor somem; as peças do eletrodo se separam.
           </p>
         </details>
@@ -59,4 +75,17 @@ const descricao =
   .sobre summary::before { content: '▸'; margin-right: 0.5ch; }
   .sobre[open] summary::before { content: '▾'; }
   .sobre summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
+  .lupa { margin: 0; padding: var(--espaco-2) var(--espaco-3); border: 1px solid var(--borda); border-radius: var(--raio-md); background: var(--superficie); display: grid; gap: var(--espaco-1); max-width: 28rem; }
+  .lupa figcaption, .lupa-leg { margin: 0; line-height: 1.3; font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .lupa svg { width: 100%; height: auto; }
+  .lupa .l-sol { fill: var(--superficie); }
+  .lupa .l-gel { fill: var(--destaque-suave); }
+  .lupa .l-vidro { fill: var(--borda); opacity: 0.55; }
+  .lupa .l-sitios path { stroke: var(--texto-secundario); stroke-width: 1.5; fill: none; }
+  .lupa .l-rot { font-size: 8px; fill: var(--texto-secundario); font-family: var(--fonte-mono); }
+  .lupa :global(.ion-H circle) { fill: var(--destaque); }
+  .lupa :global(.ion-Na rect) { fill: var(--texto-secundario); }
+  .lupa :global(.ion text) { font-size: 8px; font-weight: 700; fill: var(--superficie); font-family: var(--fonte-mono); pointer-events: none; }
+  .lupa .k-h { color: var(--destaque); }
+  .lupa .k-na { color: var(--texto-secundario); }
 </style>
