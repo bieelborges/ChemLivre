@@ -128,13 +128,13 @@ const ZT0 = ZMID - cm(7), ZT1 = Z0 + cm(40);
 }
 /* ============================================================ 7. console: gabinete do receptor, monitor com o espectro e controles no painel */
 const NUCS = ['1H', '13C'];
-const TELA = { x0: XR - cm(5.5), x1: XR + cm(5.5), y: cm(1.6), z0: Z0 + cm(18), z1: Z0 + cm(25) };
+const TELA = { x0: XR - cm(7.5), x1: XR + cm(7.5), y: cm(1.6), z0: Z0 + cm(18), z1: Z0 + cm(25) };
 {
-  const R = { x: XR - cm(6.5), y: cm(-5.5), w: cm(13), d: cm(11), r: 1.5 }, HR = cm(14);
+  const R = { x: XR - cm(9), y: cm(-5.5), w: cm(18), d: cm(11), r: 1.5 }, HR = cm(14);
   let c = S(k.slabOf(R, Z0, HR, P, 3, 0.6), { tone: 'lo' });
   c += S(k.slabOf({ x: R.x - cm(0.4), y: R.y - cm(0.4), w: R.w + cm(0.8), d: R.d + cm(0.8), r: 1.5 }, Z0 + HR, cm(0.6), P, 3, 0.4), { tone: 'hi' }); // tampo
   c += S(k.cylinder(XR, cm(0.8), cm(0.9), Z0 + HR + cm(0.6), cm(2.4), P, 14), { tone: 'mid' }); // haste do monitor
-  c += S(k.slabOf({ x: TELA.x0 - cm(0.5), y: TELA.y - cm(0.5), w: cm(12), d: cm(0.9), r: 0.5 }, TELA.z0 - cm(0.5), TELA.z1 - TELA.z0 + cm(1), P, 2), { tone: 'mid' }); // moldura
+  c += S(k.slabOf({ x: TELA.x0 - cm(0.5), y: TELA.y - cm(0.5), w: cm(16), d: cm(0.9), r: 0.5 }, TELA.z0 - cm(0.5), TELA.z1 - TELA.z0 + cm(1), P, 2), { tone: 'mid' }); // moldura
   c += S(k.slabOf({ x: TELA.x0, y: TELA.y + cm(0.4), w: TELA.x1 - TELA.x0, d: cm(0.2), r: 0.3 }, TELA.z0, TELA.z1 - TELA.z0, P, 2), { tone: 'lo' }); // tela
   const pt = (u, v) => at([TELA.x0 + u * (TELA.x1 - TELA.x0), TELA.y + cm(0.7), TELA.z0 + cm(0.4) + v * (TELA.z1 - TELA.z0 - cm(1.6))]);
   const fid = []; for (let i = 0; i <= 50; i++) { const u = i / 50; fid.push(pt(u, 0.5 + 0.4 * Math.exp(-u * 3.2) * Math.cos(u * 34))); }
@@ -147,7 +147,7 @@ const TELA = { x0: XR - cm(5.5), x1: XR + cm(5.5), y: cm(1.6), z0: Z0 + cm(18), 
   // painel do gabinete: núcleo (chave de duas posições) e ímã (três botões)
   const y = R.y + R.d;
   c += S(k.slabOf({ x: R.x + cm(0.8), y, w: R.w - cm(1.6), d: cm(0.3), r: 0.5 }, Z0 + cm(2), cm(11), P, 2), { tone: 'hi' });
-  [['7.05', -4.2], ['9.4', 0], ['14.1', 4.2]].forEach(([v, dx]) => {
+  [['7.05', -5.8], ['9.4', 0], ['14.1', 5.8]].forEach(([v, dx]) => {
     const xc = XR + cm(dx);
     let b = S(G.disc(0, cm(0.5), cm(1.0), G.frameAlong([xc, y + cm(0.3), Z0 + cm(10)], [0, 1, 0]), P), { tone: 'mid' });
     b += `<g data-mostra="campo=${v}"${v === '9.4' ? '' : ' style="display:none"'}>${S(G.disc(cm(0.5), cm(0.8), cm(0.55), G.frameAlong([xc, y + cm(0.3), Z0 + cm(10)], [0, 1, 0]), P), { tone: 'hi', lit: true })}</g>`;
@@ -162,7 +162,7 @@ const TELA = { x0: XR - cm(5.5), x1: XR + cm(5.5), y: cm(1.6), z0: Z0 + cm(18), 
       const d0 = at([xc, y + cm(0.7), zc0]);
       sw += `<g data-mostra="nucleo=${v}"${v === '1H' ? '' : ' style="display:none"'}><path class="iso-line" d="M${d0.map((n) => n.toFixed(1)).join(' ')}L${q.map((n) => n.toFixed(1)).join(' ')}" style="stroke:var(--anatomy-lit)"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.4" style="fill:var(--anatomy-lit);stroke:none"/></g>`;
     }
-    c += `<g data-escolha="nucleo" data-ciclo="1H,13C">${sw}</g>` + texto([xc + cm(2.6), y + cm(0.9), zc0 + cm(0.5)], '1H', { size: 7.5, saida: 'nuc' }) + texto([xc - cm(2.6), y + cm(0.9), zc0 + cm(0.5)], 'NÚCLEO', { size: 7, cor: 'var(--anatomy-mid)' });
+    c += `<g data-escolha="nucleo" data-ciclo="1H,13C">${sw}</g>` + texto([xc + cm(3.4), y + cm(0.9), zc0 + cm(0.5)], '1H', { size: 7.5, saida: 'nuc' }) + texto([xc - cm(3.6), y + cm(0.9), zc0 + cm(0.5)], 'NÚCLEO', { size: 7, cor: 'var(--anatomy-mid)' });
   }
   peca('receptor_fft', c, { ex: [0, 50, 0], ordem: 20 });
 }
@@ -173,7 +173,7 @@ const rotulo =
   'vaso de hélio líquido, bobina supercondutora, bobinas de homogeneização, tubo de amostra com a turbina, sonda de radiofrequência e o receptor.';
 let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map((p) => p.html).join('') });
 {
-  const tela = [...k.boxCorners({ x: XM - cm(8.5), y: cm(-8.5), w: cm(17), d: cm(17) }, -4, Z0 + cm(43)), ...k.boxCorners({ x: XR - cm(7), y: cm(-6.5), w: cm(14), d: cm(13) }, -4, Z0 + cm(27))].map(at);
+  const tela = [...k.boxCorners({ x: XM - cm(8.5), y: cm(-8.5), w: cm(17), d: cm(17) }, -4, Z0 + cm(43)), ...k.boxCorners({ x: XR - cm(10), y: cm(-6.5), w: cm(20), d: cm(13) }, -4, Z0 + cm(27))].map(at);
   const xs = tela.map((q) => q[0]), ys = tela.map((q) => q[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const larg = Math.max(Math.max(...xs) - Math.min(...xs) + 40, (Math.max(...ys) - Math.min(...ys) + 40) * (LARG / ALT));
