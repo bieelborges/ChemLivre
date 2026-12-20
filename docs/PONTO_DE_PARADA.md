@@ -10,7 +10,7 @@
 - **Docs reorganizados em 19/12/2026** (`regras/`, `moldes/`, `planos/`, `arquivo/`); sem commit.
 
 ## Fila autônoma
-- A1–A7 e B1–B14 feitas (B14 = Bioquímica módulo 2, estrutura de proteínas, `em-breve`). Próxima: B15 (`bioquimica-03-enzimas-michaelis-menten`) em `docs/planos/FILA_DE_TAREFAS.md`.
+- A1–A7 e B1–B15 feitas (B15 = Bioquímica módulo 3, enzimas e Michaelis–Menten, `em-breve`). Fila toda `[x]`: resta só o resumo FIM em `docs/planos/FILA_DE_TAREFAS.md`.
 
 ## Próxima tarefa
 - **Fila completa e pedidos prontos: `docs/planos/FILA_DE_TAREFAS.md`.** Começar pelo bloco 0 (commit dos docs, ficha de referência por equipamento) e depois 1.1 CG.
@@ -21,7 +21,7 @@
 - **Páginas:** título repetido e bloco "Aproximado" longo nos equipamentos (→ popover); `/laboratorio` com 10 cartões e botões grandes (→ grade por área) e "Prévia" com caixas de número (formulário, remover).
 
 ## Pendências
-- Fila autônoma: A1–A7 e B1–B14 feitas; próxima: B15. Gabriel: definir cor de área das trilhas Química Geral (`acidos`), Orgânica (`estrutura`), Físico-Química (`redox`) e Bioquímica (`acidos`), todas emprestadas, e conferir B1, B5, B6, B9–B14 no navegador.
+- Fila autônoma: A1–A7 e B1–B15 feitas; fila concluída. Gabriel: definir cor de área das trilhas Química Geral (`acidos`), Orgânica (`estrutura`), Físico-Química (`redox`) e Bioquímica (`acidos`), todas emprestadas, e conferir B1, B5, B6, B9–B15 no navegador.
 - Briefings longos (≈ 150–250 linhas) a encurtar no formato da A-2: Analítica A-3…A-6, FQ, Orgânica, Bioquímica.
 - Conferência do Gabriel módulo a módulo e dúvidas por módulo (M3, M7, M8, M9).
 - Menu/home com trilhas Analítica e Instrumental; `/creditos` das figuras próprias; `status-projeto.mjs` só lê Inorgânica.
