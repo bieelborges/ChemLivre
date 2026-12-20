@@ -169,7 +169,7 @@ export function verificarConceitos(conceitos: Conceito[], modulos: Modulo[]): st
 
   const conferirLugar = (dono: string, modulo: string, cena?: string) => {
     const m = porSlug.get(modulo);
-    if (!m) return problemas.push(`conceito "${dono}": o módulo "${modulo}" não existe em src/content/ (inorganica, analitica, instrumental, quimica-geral ou organica)`);
+    if (!m) return problemas.push(`conceito "${dono}": o módulo "${modulo}" não existe em src/content/ (inorganica, analitica, instrumental, quimica-geral, organica ou fisico-quimica)`);
     if (cena && ehVisual(m.mdx) && !cenas(m.mdx).some((c) => c.id === cena))
       problemas.push(`conceito "${dono}": a cena "${cena}" não existe no módulo "${modulo}" (link quebrado)`);
   };

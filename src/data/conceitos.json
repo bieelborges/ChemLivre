@@ -4401,6 +4401,94 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "e1"
+    },
+    {
+      "id": "gas-ideal",
+      "nome": "Gás ideal (perfeito)",
+      "definicao": "Gás que obedece a pV = nRT em qualquer condição: moléculas sem volume próprio e sem atração mútua. Serve de referência; os gases reais só se aproximam dele quando a pressão tende a zero.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 1.1–1.2 (p. 4–9, faixa do contrato; R e unidades conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "ideal"
+    },
+    {
+      "id": "fator-de-compressibilidade",
+      "nome": "Fator de compressibilidade (Z)",
+      "definicao": "Razão Z = pV_m/RT entre o volume molar real e o do gás ideal à mesma p e T. Z < 1 indica que a atração domina; Z > 1, que a repulsão (volume das moléculas) domina.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 1.3 (p. 14–17, faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "compressibilidade"
+    },
+    {
+      "id": "equacao-virial",
+      "nome": "Equação virial",
+      "definicao": "Expansão de Z em potências da densidade: Z = 1 + B/V_m + C/V_m² + …. O coeficiente B(T) resume as interações entre pares de moléculas e é tabelado para cada gás e temperatura.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 1.3 (p. 14–17, faixa do contrato); B de Tab. 1.4, p. 991 (conferida)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "virial"
+    },
+    {
+      "id": "temperatura-de-boyle",
+      "nome": "Temperatura de Boyle",
+      "definicao": "Temperatura em que B(T) = 0 e Z tem inclinação nula quando p → 0: ali o gás real imita o ideal numa faixa maior de pressões. Para o hélio, T_B = 22,64 K.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 1.3 (p. 16–17 no texto conferido; valores na Tab. 1.5, p. 991)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "virial"
+    },
+    {
+      "id": "equacao-de-van-der-waals",
+      "nome": "Equação de van der Waals",
+      "definicao": "Equação de estado p = RT/(V_m − b) − a/V_m²: o parâmetro b corrige o volume das moléculas e a corrige a atração entre elas. É empírica e qualitativamente boa, mas de dois parâmetros apenas.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 1.4 (p. 17–19, conferida; coeficientes na Tab. 1.6, p. 992)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "vdw"
+    },
+    {
+      "id": "volume-excluido",
+      "nome": "Volume excluído",
+      "definicao": "Volume que cada molécula veta às outras por não serem penetráveis. Para esferas duras, o volume vetado por molécula vale cerca de quatro vezes o volume da própria molécula, e daí b ≈ 4·V_molécula·N_A.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Justificativa 1.1 (p. 18, conferida)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "vdw"
+    },
+    {
+      "id": "ponto-critico",
+      "nome": "Ponto crítico",
+      "definicao": "Estado (T_c, p_c, V_c) em que líquido e vapor ficam indistinguíveis e a isoterma tem inflexão horizontal. Acima de T_c nenhuma compressão condensa o gás. Em vdW: V_c = 3b, T_c = 8a/27Rb.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 1.3–1.4 (p. 16–21, faixa do contrato; constantes na Tab. 1.5, p. 991, conferida)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "critico"
+    },
+    {
+      "id": "principio-dos-estados-correspondentes",
+      "nome": "Princípio dos estados correspondentes",
+      "definicao": "Gases diferentes, na mesma pressão e temperatura reduzidas (p/p_c e T/T_c), têm quase o mesmo Z. Em vdW isso é exato, porque a forma reduzida da equação não contém a nem b.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 1.5 (p. 21–22, conferida em texto)",
+      "revisao": "ia",
+      "modulo_principal": "gases-reais-e-estados-correspondentes",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "critico"
     }
   ]
 }

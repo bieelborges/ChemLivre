@@ -6,7 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CartaoModulo from '../../components/CartaoModulo.astro';
 import IlustracaoTrilha from '../../components/IlustracaoTrilha.astro';
 
-const COR = { inorganica: 'coordenacao', analitica: 'quimiometria', instrumental: 'elementos', 'quimica-geral': 'acidos', organica: 'estrutura' } as const;
+const COR = { inorganica: 'coordenacao', analitica: 'quimiometria', instrumental: 'elementos', 'quimica-geral': 'acidos', organica: 'estrutura', 'fisico-quimica': 'redox' } as const;
 
 const { colecao, rota, nomeTrilha, descricao } = Astro.props;
 const modulos = (await getCollection(colecao)).sort((a, b) => a.data.numero - b.data.numero);

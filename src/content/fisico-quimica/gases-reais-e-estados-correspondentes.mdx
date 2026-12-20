@@ -1,0 +1,141 @@
+---
+numero: 1
+titulo: "Gases reais: Z, virial, van der Waals e estados correspondentes"
+area: redox
+resumo: "Por que um gás real foge de pV = nRT: o fator de compressibilidade Z, a expansão virial, a equação de van der Waals, o ponto crítico e a lei que faz todos os gases se parecerem em variáveis reduzidas."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 1 da trilha Físico-Química, formato "visual primeiro" (contrato: docs/contratos/fisico-quimica-01-gases-reais.md).
+  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Seção 1.4 (p. 17–19, Justificativa 1.1, Exemplo 1.4, Self-test 1.5), Tab. 1.4 e 1.5 (p. 991), Tab. 1.6 (p. 992), Seção 1.5 (p. 21), R, atm e bar.
+  Seção 1.3 (virial, Boyle): texto conferido, páginas 16–17 por leitura do OCR. Seções 1.1–1.2 (p. 4–9): faixa do contrato.
+  Números: src/data/fisico-quimica-01-gases-reais.json. Modelo: src/lib/fisico-quimica-01-gases-reais.ts (a cúbica e a construção de Maxwell são calculadas, não copiadas).
+  DECISÕES: (1) cria a trilha "fisico-quimica"; cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Adotei a e b da Tab. 1.6 para o CO₂ (3,610 e 4,29); o Exemplo 1.4 usa 3,592 e 4,267, e os dois são testados.
+  (4) O contrato propunha um simulador de partículas 2D; aqui a cena 5 mostra as duas esferas e as barras de pressão, e o simulador fica para depois. (5) p_c da amônia (OCR ilegível) e Moore vol. 1: [PENDENTE_FONTE].
+  (6) Página exata da Seção 1.3 e das constantes críticas por vdW: [PENDENTE_FONTE] (faixa 16–17 do texto lido).
+*/}
+
+import SuperficieVanDerWaals from '../../components/fisico-quimica-01-gases-reais/SuperficieVanDerWaals.svelte';
+import CalculadorVm from '../../components/fisico-quimica-01-gases-reais/CalculadorVm.svelte';
+import CurvaZ from '../../components/fisico-quimica-01-gases-reais/CurvaZ.svelte';
+import AtracaoERepulsao from '../../components/fisico-quimica-01-gases-reais/AtracaoERepulsao.svelte';
+import PontoCriticoMaxwell from '../../components/fisico-quimica-01-gases-reais/PontoCriticoMaxwell.svelte';
+import CompararZc from '../../components/fisico-quimica-01-gases-reais/CompararZc.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="visao" titulo="Isotermas reais e o colapso em variáveis reduzidas" ancora>
+  <SuperficieVanDerWaals
+    client:visible
+    descricao="Gráfico da pressão contra o volume molar numa temperatura escolhida: a curva de van der Waals, com o gás ideal tracejado e o ponto crítico marcado. Ao lado, o fator Z contra a pressão na mesma temperatura. Botões trocam o gás (Ar, N2, CH4, CO2, H2O) e a temperatura reduzida. Antes de ver, você prevê o efeito de aumentar o parâmetro a em 50%. Um botão leva às variáveis reduzidas, onde as curvas dos gases coincidem."
+  />
+  <Legenda>
+    Um gás real segue <Termo id="equacao-de-van-der-waals">van der Waals</Termo> melhor do que o <Termo id="gas-ideal">gás ideal</Termo>. Em variáveis reduzidas (dividir por p<sub>c</sub>, V<sub>c</sub>, T<sub>c</sub>) as curvas se sobrepõem: é o <Termo id="principio-dos-estados-correspondentes">princípio dos estados correspondentes</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler a figura">
+    **Escolhas.** O gás dá a e b (Atkins, Tab. 1.6, p. 992); T = T<sub>r</sub>·T<sub>c</sub> usa a T<sub>c</sub> que o próprio modelo calcula (8a/27Rb), não a experimental.
+
+    **Cuidado.** No modo reduzido os pontos mostram o Z<sub>c</sub> real de cada gás (Tab. 1.5, p. 991): o colapso é exato no modelo e só aproximado na natureza.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ideal" titulo="Do gás ideal ao real: um volume molar">
+  <CalculadorVm
+    client:visible
+    descricao="Duas barras horizontais comparam o volume molar do gás ideal e o de van der Waals, para um gás, uma temperatura e uma pressão escolhidos por botões. A barra de van der Waals fica oculta até você prever se o volume real é menor, igual ou maior que o ideal. Depois aparecem o volume, o fator Z e a equação cúbica resolvida."
+  />
+  <Legenda>
+    Em pressão baixa os dois volumes coincidem. Em pressão alta o real se afasta: menor se a atração vence, maior se o <Termo id="volume-excluido">volume excluído</Termo> vence.
+  </Legenda>
+  <EntendaMelhor titulo="O exemplo do livro">
+    **Exemplo 1.4.** CO₂ a 500 K e 100 atm: V<sub>m</sub> ideal 0,410 dm³/mol e de vdW 0,366 dm³/mol; com a = 3,592 e b = 4,267×10⁻² *(Atkins, p. 19, conferido)*. Com a e b da Tab. 1.6 o resultado muda pouco (a tela usa a tabela).
+
+    **Self-test 1.5.** Argônio a 373,15 K e 100 atm: 0,298 dm³/mol *(p. 19)*. R = 8,31447 J K⁻¹ mol⁻¹ e 1 atm = 101 325 Pa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="compressibilidade" titulo="Z: o placar entre atração e repulsão">
+  <CurvaZ
+    client:visible
+    modo="z"
+    descricao="Gráfico do fator de compressibilidade Z contra a pressão para um gás e uma temperatura escolhidos por botões, com a linha Z igual a 1 tracejada. A curva de van der Waals fica oculta até você prever se, na pressão máxima do gráfico, Z é menor, igual ou maior que 1."
+  />
+  <Legenda>
+    O <Termo id="fator-de-compressibilidade">fator Z</Termo> vale 1 para o ideal. Começa descendo (atração) e, em pressões altas, sobe (repulsão). A temperatura alta apaga o vale.
+  </Legenda>
+  <EntendaMelhor titulo="Convenções e limites">
+    **Definição.** Z = pV<sub>m</sub>/RT. Z &lt; 1: o gás é mais compressível que o ideal; Z &gt; 1, menos *(Atkins, Seção 1.3, p. 14–17, faixa)*.
+
+    **Abaixo de T<sub>c</sub>.** A curva para na pressão de vapor, porque ali o gás condensa; veja a cena 6.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="virial" titulo="Virial e temperatura de Boyle">
+  <CurvaZ
+    client:visible
+    modo="virial"
+    descricao="À esquerda, o fator Z contra a pressão para um gás e uma temperatura tabelada: a curva de van der Waals em linha cheia e a equação virial truncada em B(T) tracejada. À direita, o segundo coeficiente virial B contra a temperatura: pontos tabelados de Atkins, a curva B igual a b menos a sobre RT de van der Waals e a linha vertical da temperatura de Boyle experimental."
+  />
+  <Legenda>
+    A <Termo id="equacao-virial">equação virial</Termo> escreve Z = 1 + B/V<sub>m</sub> + …. B muda de negativo para positivo na <Termo id="temperatura-de-boyle">temperatura de Boyle</Termo>, onde o gás parece ideal por uma faixa maior de pressões.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Tabela 1.4.** Argônio: B = −187,0; −21,7; −4,2 e +11,9 cm³/mol a 100, 273, 373 e 600 K. Hélio: T<sub>B</sub> = 22,64 K *(Atkins, p. 991, conferida)*.
+
+    **Van der Waals.** No limite de baixa densidade, B = b − a/RT, que anula em T = a/Rb ≈ 509 K para o argônio, contra 411,5 K medidos: o modelo acerta a forma, não o valor.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="vdw" titulo="Volume excluído e atração">
+  <AtracaoERepulsao
+    client:visible
+    descricao="Duas esferas representam duas moléculas, com o círculo tracejado do volume que uma veta à outra e o raio efetivo calculado de b. Botões escolhem o gás, o volume molar em múltiplos de b e a temperatura. Antes de ver, você prevê se a pressão de van der Waals fica abaixo, igual ou acima da ideal. Depois aparecem quatro barras: ideal, com volume excluído, atração e van der Waals."
+  />
+  <Legenda>
+    Duas correções ao ideal: o <Termo id="volume-excluido">volume excluído</Termo> (b) aumenta a pressão; a atração (a) a diminui, em proporção a 1/V<sub>m</sub>². Cada uma vence numa condição diferente.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vêm a e b">
+    **Justificativa 1.1.** Esferas duras de raio r vetam cerca de 4 vezes o próprio volume por molécula; daí b ≈ 4·V<sub>molécula</sub>·N<sub>A</sub> *(Atkins, p. 18, conferida)*. Para o argônio isso dá um raio de cerca de 150 pm.
+
+    **Cuidado.** O texto trata a e b como parâmetros empíricos, não como grandezas moleculares exatas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="critico" titulo="Ponto crítico, Maxwell e Z crítico">
+  <PontoCriticoMaxwell
+    client:visible
+    descricao="Isoterma de van der Waals abaixo da temperatura crítica, com um laço. Uma linha horizontal tracejada, o patamar de Maxwell, une o volume do líquido ao do vapor, e as duas regiões do laço acima e abaixo dela estão sombreadas com áreas iguais. Antes de ver, você prevê se o patamar fica mais curto, igual ou mais longo ao subir a temperatura de 0,8 para 0,99 da crítica. Botões depois trocam a temperatura e o gás."
+  />
+  <CompararZc
+    client:visible
+    descricao="Nove barras horizontais mostram o fator Z crítico medido de nove gases, de 0,227 (água) a 0,308 (oxigênio), com uma linha vertical em 0,375, o valor previsto por van der Waals. Tocar uma barra mostra o valor e o desvio."
+  />
+  <Legenda>
+    No <Termo id="ponto-critico">ponto crítico</Termo> o patamar de condensação encolhe a um ponto. Van der Waals dá V<sub>c</sub> = 3b e Z<sub>c</sub> = 3/8 para qualquer gás; a medida fica entre 0,23 e 0,31.
+  </Legenda>
+  <EntendaMelhor titulo="Constantes críticas">
+    **Equações.** V<sub>c</sub> = 3b, T<sub>c</sub> = 8a/27Rb, p<sub>c</sub> = a/27b² *(Atkins, Seção 1.4, p. 20–21, faixa)*; os valores medidos estão na Tab. 1.5 *(p. 991, conferida)*.
+
+    **Maxwell.** A pressão do patamar é a que iguala as duas áreas; o código resolve isso numericamente. Para o CO₂ vdW dá T<sub>c</sub> ≈ 304 K, e p<sub>c</sub> ≈ 72,6 atm, perto dos medidos (304,2 K e 72,85 atm); já V<sub>c</sub> = 3b sai 129 cm³/mol contra 94 medidos.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Química Geral, módulo 4:** gás ideal e teoria cinética, o ponto de partida desta trilha.
+- **Simulador de partículas em caixa 2D** (b como raio, a como halo atrativo) e outras equações de estado (Berthelot, Dieterici; Atkins, Tab. 1.7): versão futura deste módulo.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="gases-reais-e-estados-correspondentes-01" numero={1} />
+<Questao id="gases-reais-e-estados-correspondentes-02" numero={2} />
+<Questao id="gases-reais-e-estados-correspondentes-03" numero={3} />
+<Questao id="gases-reais-e-estados-correspondentes-04" numero={4} />
+<Questao id="gases-reais-e-estados-correspondentes-05" numero={5} />
+
+## Referências
+
+- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Seção 1.4 (p. 17–19, com o Exemplo 1.4 e o Self-test 1.5), Tab. 1.4 e 1.5 (p. 991), Tab. 1.6 (p. 992) e Seção 1.5 (p. 21) conferidos no texto; Seções 1.1–1.3 por faixa de páginas.

@@ -1,6 +1,6 @@
 # Ponto de parada — Chem Livre
 
-> Atualizado em: 19/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar. Índice das referências: `docs/LEIA_PRIMEIRO.md`.
+> Atualizado em: 20/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar. Índice das referências: `docs/LEIA_PRIMEIRO.md`.
 
 ## Estado atual
 - Site no ar em https://chemlivre.com.br (base '/', CNAME). Último commit: `8dffa77` (bancadas A-3…A-6b).
@@ -10,7 +10,7 @@
 - **Docs reorganizados em 19/12/2026** (`regras/`, `moldes/`, `planos/`, `arquivo/`); sem commit.
 
 ## Fila autônoma
-- A1–A7 e B1–B8 feitas (B8 = Orgânica módulo 4, `em-breve`). Próxima: B9 (cria a trilha fisico-quimica) em `docs/planos/FILA_DE_TAREFAS.md`.
+- A1–A7 e B1–B9 feitas (B9 = Físico-Química módulo 1, cria a trilha `fisico-quimica`, `em-breve`). Próxima: B10 (`fisico-quimica-02-primeira-lei`) em `docs/planos/FILA_DE_TAREFAS.md`.
 
 ## Próxima tarefa
 - **Fila completa e pedidos prontos: `docs/planos/FILA_DE_TAREFAS.md`.** Começar pelo bloco 0 (commit dos docs, ficha de referência por equipamento) e depois 1.1 CG.
@@ -21,7 +21,7 @@
 - **Páginas:** título repetido e bloco "Aproximado" longo nos equipamentos (→ popover); `/laboratorio` com 10 cartões e botões grandes (→ grade por área) e "Prévia" com caixas de número (formulário, remover).
 
 ## Pendências
-- Fila autônoma: A1–A7 e B1–B8 feitas; próxima: B9 (fisico-quimica-01). Gabriel: definir cor de área das trilhas Química Geral (`acidos`) e Orgânica (`estrutura`), ambas emprestadas, e conferir B1, B5 e B6 no navegador.
+- Fila autônoma: A1–A7 e B1–B9 feitas; próxima: B10. Gabriel: definir cor de área das trilhas Química Geral (`acidos`), Orgânica (`estrutura`) e Físico-Química (`redox`), todas emprestadas, e conferir B1, B5, B6 e B9 no navegador.
 - Briefings longos (≈ 150–250 linhas) a encurtar no formato da A-2: Analítica A-3…A-6, FQ, Orgânica, Bioquímica.
 - Conferência do Gabriel módulo a módulo e dúvidas por módulo (M3, M7, M8, M9).
 - Menu/home com trilhas Analítica e Instrumental; `/creditos` das figuras próprias; `status-projeto.mjs` só lê Inorgânica.

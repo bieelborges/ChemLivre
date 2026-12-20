@@ -1,0 +1,22 @@
+{
+  "tipo": "slider",
+  "enunciado": "Pela equação de van der Waals, T_B = a/(R·b). Para o argônio (a = 1,337 atm dm⁶ mol⁻², b = 3,20×10⁻² dm³ mol⁻¹, R = 0,082058 atm dm³ K⁻¹ mol⁻¹), qual é a temperatura de Boyle estimada? (O valor experimental é 411,5 K.)",
+  "min": 300,
+  "max": 700,
+  "passo": 1,
+  "unidade": "K",
+  "resposta": 509,
+  "tolerancia": 5,
+  "dicas": [
+    "Divida a por R·b, com R e b na mesma unidade de volume (dm³).",
+    "R·b = 0,082058 × 0,0320 = 2,626×10⁻³ atm dm⁶ K⁻¹ mol⁻¹."
+  ],
+  "resolucao": "T_B = 1,337 / (0,082058 × 0,0320) ≈ 509 K. O modelo de dois parâmetros superestima o valor experimental (411,5 K) em cerca de 24%: é bom para tendências, não para números finos.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Tab. 1.5 (p. 991) e Tab. 1.6 (p. 992), ambas conferidas",
+    "dados": "a e b do argônio da Tab. 1.6; T_B experimental da Tab. 1.5"
+  },
+  "modulo": "gases-reais-e-estados-correspondentes",
+  "revisao": "ia"
+}

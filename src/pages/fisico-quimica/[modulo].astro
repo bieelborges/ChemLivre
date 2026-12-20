@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import PaginaModulo from '../../components/trilha/PaginaModulo.astro';
+
+export async function getStaticPaths() {
+  const modulos = (await getCollection('fisico-quimica')).sort((a, b) => a.data.numero - b.data.numero);
+  return modulos.map((modulo, i) => ({
+    params: { modulo: modulo.id },
+    props: { modulo, anterior: modulos[i - 1], proximo: modulos[i + 1], rota: 'fisico-quimica', nomeTrilha: 'Físico-Química' },
+  }));
+}
+---
+
+<PaginaModulo {...Astro.props} />

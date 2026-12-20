@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O eteno (C₂H₄: T_c = 283,1 K, p_c = 50,50 atm; a = 4,552 atm dm⁶ mol⁻², b = 5,82×10⁻² dm³ mol⁻¹) está a 311,4 K e 90,9 atm (T_r = 1,10 e p_r = 1,80). O modelo ideal dá V_m ≈ 0,281 dm³/mol; o de van der Waals dá ≈ 0,125 dm³/mol (Z ≈ 0,45). Por que Z é tão menor que 1?",
+  "alternativas": [
+    {
+      "texto": "Perto de T_c e em pressão alta, a atração entre moléculas (−a/V_m²) reduz muito a pressão necessária, e o gás fica bem mais denso que o ideal.",
+      "correta": true,
+      "porque": "A 1,10 T_c o gás ainda não condensa, mas as moléculas passam muito tempo próximas: o termo atrativo domina o volume excluído e V_m cai a menos da metade do ideal."
+    },
+    {
+      "texto": "Acima de T_c todo gás tem Z = 1.",
+      "correta": false,
+      "porque": "T > T_c só impede a liquefação. As interações continuam; Z só chega a 1 quando p → 0 ou perto da temperatura de Boyle."
+    },
+    {
+      "texto": "O parâmetro b reduz a pressão no recipiente, o que baixa Z.",
+      "correta": false,
+      "porque": "b é o volume excluído: diminui o espaço livre V_m − b, aumenta as colisões e empurra Z para cima, não para baixo."
+    },
+    {
+      "texto": "A pressão reduzida p_r é a fração molar do eteno na mistura, e vale 1,80.",
+      "correta": false,
+      "porque": "p_r = p/p_c compara a pressão com a crítica; não tem relação com fração molar (que nunca passa de 1)."
+    }
+  ],
+  "dicas": [
+    "Compare T com T_c: o gás está muito acima, ou só um pouco?",
+    "Qual termo da equação diminui a pressão: o de a ou o de b?"
+  ],
+  "resolucao": "Z = pV_m/RT ≈ 0,45 < 1 porque, logo acima de T_c e com p_r = 1,8, o termo −a/V_m² pesa mais que o volume excluído. Valores do eteno: Tab. 1.5 (p. 991) e Tab. 1.6 (p. 992); V_m calculados pelo modelo do módulo.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 1.3–1.5; Tab. 1.5 e 1.6 (p. 991–992, conferidas)"
+  },
+  "modulo": "gases-reais-e-estados-correspondentes",
+  "revisao": "ia"
+}

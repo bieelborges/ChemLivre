@@ -1,0 +1,58 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada situação ao comportamento do fator de compressibilidade Z.",
+  "itens": [
+    {
+      "id": "i1",
+      "texto": "Qualquer gás quando p → 0"
+    },
+    {
+      "id": "i2",
+      "texto": "CO₂ a 300 K e 50 atm"
+    },
+    {
+      "id": "i3",
+      "texto": "H₂ a 298 K e 500 atm"
+    },
+    {
+      "id": "i4",
+      "texto": "Um gás exatamente na temperatura de Boyle, com p → 0"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a1",
+      "texto": "Z → 1"
+    },
+    {
+      "id": "a2",
+      "texto": "Z < 1: a atração entre moléculas domina"
+    },
+    {
+      "id": "a3",
+      "texto": "Z > 1: o volume das moléculas domina"
+    },
+    {
+      "id": "a4",
+      "texto": "Z fica rente a 1, com inclinação nula na origem"
+    }
+  ],
+  "resposta": {
+    "i1": "a1",
+    "i2": "a2",
+    "i3": "a3",
+    "i4": "a4"
+  },
+  "dicas": [
+    "T_B do H₂ é cerca de 110 K: 298 K está bem acima.",
+    "Perto de T_c e abaixo de T_B, o gás é mais atraente do que repulsivo."
+  ],
+  "resolucao": "Quando p → 0 todo gás tende ao ideal (Z → 1). O CO₂ a 300 K está abaixo da sua T_B (714,8 K) e perto de T_c (304,2 K): atração domina, Z < 1 (vdW dá cerca de 0,73). O H₂ a 298 K está muito acima de T_B (110 K): domina o volume excluído, Z > 1 (vdW dá cerca de 1,45). Na T_B, B = 0 e dZ/dp → 0 (Atkins, Seção 1.3; T_B na Tab. 1.5, p. 991).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 1.3 e Tab. 1.5 (p. 991, conferida)",
+    "dados": "Z de vdW calculados com a e b da Tab. 1.6 (p. 992)"
+  },
+  "modulo": "gases-reais-e-estados-correspondentes",
+  "revisao": "ia"
+}
