@@ -110,8 +110,8 @@ for (const m of Object.keys(MOD)) {
   // painel de controle do módulo: botão de % orgânico
   const y = YF;
   let p = placa(CTRL_X0, X0 + cm(W), y, ZM('degas'), ZM('degas') + HM('degas'), cm(0.9), 'hi');
-  p += botaoFrontal('botao_organico', cm(W / 2 - 3.75), ZM('degas') + cm(3.9), cm(1.4), y + cm(0.9));
-  p += texto([cm(W / 2 - 3.75), y + cm(1.4), ZM('degas') + cm(1.0)], '50 %B', { size: 6.5, saida: 'org' });
+  p += botaoFrontal('botao_organico', cm(W / 2 - 3.75), ZM('degas') + cm(4.6), cm(1.3), y + cm(0.9));
+  p += texto([cm(W / 2 - 2.7), y + cm(1.4), ZM('degas') + cm(2.6)], '50 %B', { size: 7, saida: 'org' });
   peca('valvula_gradiente', p, { ex: exv('degas'), ordem: 70 });
 }
 
@@ -125,7 +125,7 @@ const BX = cm(-4);
   const y = YF;
   let p = placa(CTRL_X0, X0 + cm(W), y, ZM('bomba'), ZM('bomba') + HM('bomba'), cm(0.9), 'hi');
   p += botaoFrontal('botao_vazao', cm(W / 2 - 3.75), ZM('bomba') + cm(4.3), cm(1.5), y + cm(0.9));
-  p += texto([cm(W / 2 - 3.75), y + cm(1.4), ZM('bomba') + cm(7)], '120 bar', { size: 6.5, saida: 'dp' });
+  p += texto([cm(W / 2 - 2.7), y + cm(1.4), ZM('bomba') + cm(7)], '120 bar', { size: 7, saida: 'dp' });
   peca('bomba_duplo_pistao', p, { ex: exv('bomba'), ordem: 71 });
 }
 
@@ -145,8 +145,8 @@ const porta = (n) => { const a = ((90 - 60 * (n - 1)) * Math.PI) / 180; return [
   peca('valvula_injetora_6_portas', c, { ex: exv('amostrador'), ordem: 13 });
   const y = YF;
   let p = placa(CTRL_X0, X0 + cm(W), y, ZM('amostrador'), ZM('amostrador') + HM('amostrador'), cm(0.9), 'hi');
-  p += chave('valvula', 'load', 'inject', cm(W / 2 - 3.75), ZM('amostrador') + HM('amostrador') * 0.55, y + cm(0.9));
-  p += texto([cm(W / 2 - 3.75), y + cm(1.4), ZM('amostrador') + cm(1.2)], 'LOAD', { size: 6.5, saida: 'valv' });
+  p += chave('valvula', 'load', 'inject', cm(W / 2 - 3.75), ZM('amostrador') + HM('amostrador') * 0.68, y + cm(0.9));
+  p += texto([cm(W / 2 - 2.7), y + cm(1.4), ZM('amostrador') + cm(2.9)], 'LOAD', { size: 7, saida: 'valv' });
   peca('valvula_injetora_6_portas', p, { ex: exv('amostrador'), ordem: 72 });
 }
 
@@ -167,7 +167,7 @@ const porta = (n) => { const a = ((90 - 60 * (n - 1)) * Math.PI) / 180; return [
   const y = YF;
   let p = placa(CTRL_X0, X0 + cm(W), y, ZM('forno'), ZM('forno') + HM('forno'), cm(0.9), 'hi');
   p += S(k.slabOf({ x: CTRL_X0 + cm(0.8), y: y + cm(0.9), w: cm(4.4), d: cm(0.3), r: 0.5 }, ZM('forno') + cm(2.5), cm(2.2), P, 2), { tone: 'lo' });
-  p += texto([cm(W / 2 - 3.75), y + cm(1.4), ZM('forno') + cm(3.3)], 'FORNO', { size: 6.5, cor: 'var(--anatomy-mid)' });
+  p += texto([cm(W / 2 - 2.7), y + cm(1.4), ZM('forno') + cm(3.3)], 'FORNO', { size: 7, cor: 'var(--anatomy-mid)' });
   peca('forno_coluna', p, { ex: exv('forno'), ordem: 73 });
 }
 
@@ -184,7 +184,7 @@ const porta = (n) => { const a = ((90 - 60 * (n - 1)) * Math.PI) / 180; return [
   const y = YF;
   let p = placa(CTRL_X0, X0 + cm(W), y, ZM('det'), ZM('det') + HM('det'), cm(0.9), 'hi');
   p += S(k.slabOf({ x: CTRL_X0 + cm(0.8), y: y + cm(0.9), w: cm(4.4), d: cm(0.3), r: 0.5 }, ZM('det') + cm(1.6), cm(2.8), P, 2), { tone: 'lo' });
-  p += texto([cm(W / 2 - 3.75), y + cm(1.4), ZM('det') + cm(2.6)], 'tR 8,5', { size: 6.5, saida: 'tr' });
+  p += texto([cm(W / 2 - 2.7), y + cm(1.4), ZM('det') + cm(2.6)], 'tR 8,5', { size: 7, saida: 'tr' });
   peca('detector_dad_cela_z', p, { ex: exv('det'), ordem: 74 });
 }
 
