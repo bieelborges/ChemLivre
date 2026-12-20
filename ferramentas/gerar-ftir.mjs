@@ -175,6 +175,11 @@ const { chave, texto } = criarControles({ k, G, P, at, S, L, cm });
   let t = S(k.slabOf({ ...CAIXA, r: 1 }, H - E, E, P, 2, 0.6), { tone: 'hi' });
   t += L(k.planOutline(k.insetPlan(CAIXA, 5), H, P, 2), { tone: 'faint' });
   t += S(k.slabOf({ x: XS - cm(2.6), y: YATR - cm(2.6), w: cm(5.2), d: cm(5.2), r: 3 }, H, cm(0.3), P, 3), { tone: 'mid' }); // tampa do acessório
+  // cristal do ATR e braço de pressão (a amostra vai sobre o cristal e o braço a aperta)
+  t += S(k.cylinder(XS, YATR, cm(1.1), H + cm(0.3), cm(0.25), P, 24), { tone: 'lo', lit: true });
+  t += S(k.cylinder(XS + cm(5), YATR, cm(0.55), H + cm(0.3), cm(4.2), P, 14), { tone: 'mid' });
+  t += S(k.slabOf({ x: XS - cm(0.8), y: YATR - cm(0.5), w: cm(6.3), d: cm(1), r: 2 }, H + cm(4), cm(0.9), P, 3), { tone: 'hi' });
+  t += S(k.cylinder(XS, YATR, cm(0.35), H + cm(2.2), cm(1.8), P, 12), { tone: 'mid' });
   peca('tampo', t, { generico: true, decorativo: true, some: true, ex: EXP.tampo, ordem: 50 });
 }
 

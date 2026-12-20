@@ -167,6 +167,11 @@ peca('feixe_ions', '', { generico: true, decorativo: true, ordem: 40 });
   peca('painel_frontal', S(k.slabOf({ x: CAIXA.x, y: CAIXA.y + CAIXA.d - E, w: CAIXA.w, d: E, r: 1 }, 8, H - 8, P, 2, 0.6), { tone: 'hi' }), { generico: true, decorativo: true, some: true, ex: EXP.painel, ordem: 50 });
   let t = S(k.slabOf({ ...CAIXA, r: 1 }, H - E, E, P, 2, 0.6), { tone: 'hi' });
   t += L(k.planOutline(k.insetPlan(CAIXA, 5), H, P, 2), { tone: 'faint' });
+  // flange da fonte de íons e medidor de vácuo sobre o tampo: identificam o aparelho com ele fechado
+  t += S(k.cylinder(XS, 0, cm(2.6), H, cm(1.2), P, 24), { tone: 'mid' });
+  t += S(k.cylinder(XS, 0, cm(1.3), H + cm(1.2), cm(1.4), P, 20), { tone: 'hi' });
+  t += S(k.cylinder((XQ0 + XQ1) / 2, cm(5), cm(0.9), H, cm(3.2), P, 16), { tone: 'mid' });
+  t += S(k.cylinder((XQ0 + XQ1) / 2, cm(5), cm(1.3), H + cm(3.2), cm(0.8), P, 16), { tone: 'hi' });
   peca('tampo', t, { generico: true, decorativo: true, some: true, ex: EXP.tampo, ordem: 55 });
 }
 
