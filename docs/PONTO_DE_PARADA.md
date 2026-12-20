@@ -9,11 +9,11 @@
 - **Equipamentos (8):** espectrofotômetro (molde, skill anatomy), pHmetro, AA, FTIR, CLAE, CG, EM, RMN — commitados, `em-breve`.
 - **Docs reorganizados em 19/12/2026** (`regras/`, `moldes/`, `planos/`, `arquivo/`); sem commit.
 
-## Fila autônoma
-- A1–A7 e B1–B15 feitas (B15 = Bioquímica módulo 3, enzimas e Michaelis–Menten, `em-breve`). Fila toda `[x]`: resta só o resumo FIM em `docs/planos/FILA_DE_TAREFAS.md`.
-
-## Próxima tarefa
-- **Fila completa e pedidos prontos: `docs/planos/FILA_DE_TAREFAS.md`.** Começar pelo bloco 0 (commit dos docs, ficha de referência por equipamento) e depois 1.1 CG.
+## Fila autônoma — CONCLUÍDA (resumo FIM, 20/12/2026)
+- Nenhuma tarefa `[!]`. A1–A7 (briefings curtos): cbd4189, 523b275, 24d58ad, 96ee489, 5c60b5f, f85e7c8, ced9563.
+- B1–B15 (módulos novos, todos `em-breve`): adaf923, 388fc9b, b566cd4, 73d6b07, a81ea50, 5c089cb, 11d927d, d321e7a, cf84109, f28a4c5, d4e0f4d, 26d0e77, 15fe94e, e88592b, 0aebb0d.
+- Trilhas novas: Química Geral (B1–B4), Orgânica (B5–B8), Físico-Química (B9–B12), Bioquímica (B13–B15). Detalhes e `[PENDENTE_FONTE]` por item: `docs/planos/FILA_DE_TAREFAS.md`.
+- Próximo: fila de novas tarefas só quando o Gabriel pedir; bloco 0 e equipamentos (CG → AA → RMN…) em `docs/planos/FILA_DE_TAREFAS.md`.
 
 ## Revisão no navegador (19/12/2026)
 - **Equipamentos:** AA, CG e RMN (e provavelmente os outros feitos no terminal) sem carcaça real e com peças fora do lugar físico. Regras novas: `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6. Refazer um por sessão: CG → AA → RMN → CLAE → FTIR → EM → pHmetro.
