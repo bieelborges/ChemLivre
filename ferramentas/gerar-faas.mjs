@@ -117,12 +117,12 @@ function chave(grupo, a, b, xc, zcen, y) {
   let c = placa(x0, x1, y, zc(3), zc(19.5), cm(0.9), 'hi');
   c += S(k.slabOf({ x: x0 + cm(1), y: y + cm(0.9), w: x1 - x0 - cm(2), d: cm(0.3), r: 0.5 }, zc(15.2), cm(3.2), P, 2), { tone: 'lo' });
   c += texto([(x0 + x1) / 2, y + cm(1.4), zc(16.5)], 'A = 0,100', { size: 8, saida: 'abs' });
-  c += chave('chopper', 'on', 'off', cm(16), zc(9.5), y + cm(0.9));
-  c += chave('fenda', '10', '5', cm(21), zc(9.5), y + cm(0.9));
-  c += texto([cm(16), y + cm(1.4), zc(5.4)], 'CHOPPER', { size: 6, cor: 'var(--anatomy-mid)' });
-  c += texto([cm(21), y + cm(1.4), zc(5.4)], 'FENDA', { size: 6, cor: 'var(--anatomy-mid)' });
-  c += texto([cm(16), y + cm(1.4), zc(12.8)], 'lig.', { size: 6, saida: 'chopper' });
-  c += texto([cm(21), y + cm(1.4), zc(12.8)], '10 cm', { size: 6, saida: 'fenda' });
+  c += chave('chopper', 'on', 'off', cm(15), zc(9.5), y + cm(0.9));
+  c += chave('fenda', '10', '5', cm(22), zc(9.5), y + cm(0.9));
+  c += texto([cm(15), y + cm(1.4), zc(5)], 'CHOPPER', { size: 7, cor: 'var(--anatomy-mid)' });
+  c += texto([cm(22), y + cm(1.4), zc(5)], 'FENDA', { size: 7, cor: 'var(--anatomy-mid)' });
+  c += texto([cm(15), y + cm(1.4), zc(12.8)], 'lig.', { size: 7, saida: 'chopper' });
+  c += texto([cm(22), y + cm(1.4), zc(12.8)], '10 cm', { size: 7, saida: 'fenda' });
   peca('chopper_modulador', c, { ex: EXP.painel, ordem: 52 });
 }
 
@@ -213,6 +213,14 @@ const CAM = { x: cm(-8), y: cm(-3), w: cm(12), d: cm(6), r: 2 };
   let c = placa(C.x, C.x + C.w, YF - E, Z0, ZTOPO, E, 'hi');
   c += placa(cm(-12), cm(10.5), YF, zc(2), zc(19.5), cm(0.7), 'hi'); // porta do compartimento da chama
   c += S(k.cylinder(cm(9.3), YF + cm(0.7), cm(0.45), zc(7), cm(6), P, 12), { tone: 'mid' }); // puxador
+  // visor da porta: dá para ver o queimador e a chama com o aparelho fechado
+  c += placa(cm(-9), cm(5), YF + cm(0.7), zc(4.5), zc(14), cm(0.2), 'lo');
+  {
+    const yv = YF + cm(0.95), xs0 = cm(-2), zb = zc(5.2);
+    const pt = (dx, dz) => at([xs0 + cm(dx), yv, zb + cm(dz)]).map((n) => n.toFixed(1)).join(' ');
+    c += `<path d="M${pt(-1.2, 0)}L${pt(1.2, 0)}L${pt(1.2, 0.8)}L${pt(-1.2, 0.8)}Z" style="fill:var(--anatomy-mid);stroke:none"/>`; // cabeça do queimador
+    c += `<path d="M${pt(-1, 0.8)}C${pt(-1.2, 2.2)} ${pt(-0.3, 2.6)} ${pt(0, 4.6)}C${pt(0.3, 2.6)} ${pt(1.2, 2.2)} ${pt(1, 0.8)}Z" style="fill:var(--anatomy-lit);fill-opacity:0.85;stroke:var(--anatomy-lit)"/>`;
+  }
   c += placa(cm(-25), cm(-13.5), YF, zc(3), zc(17), cm(0.5), 'hi'); // tampa do compartimento das lâmpadas
   peca('painel_frontal', c, { generico: true, decorativo: true, some: true, ex: EXP.frente, ordem: 50 });
   let t = S(k.slabOf({ ...C, r: 1 }, ZTOPO, cm(1), P, 2, 0.6), { tone: 'hi' });
@@ -229,7 +237,7 @@ const rotulo =
   'Ao desmontar, a lâmpada, o chopper, a câmara de mistura com o nebulizador, o queimador, a chama, o monocromador e a fotomultiplicadora se separam; o feixe atravessa a chama ao longo da fenda.';
 let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map((p) => p.html).join('') });
 {
-  const tela = [...k.boxCorners({ x: C.x - 6, y: C.y - 4, w: C.w + 12, d: C.d + cm(14) }, -4, ZTOPO + cm(9))].map(at);
+  const tela = [...k.boxCorners({ x: C.x - 6, y: C.y - 4, w: C.w + 12, d: C.d + cm(10) }, -4, ZTOPO + cm(3))].map(at);
   const xs = tela.map((q) => q[0]), ys = tela.map((q) => q[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const larg = Math.max(Math.max(...xs) - Math.min(...xs) + 40, (Math.max(...ys) - Math.min(...ys) + 40) * (LARG / ALT));
