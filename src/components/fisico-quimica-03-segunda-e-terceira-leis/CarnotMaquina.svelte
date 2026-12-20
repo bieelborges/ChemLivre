@@ -4,10 +4,8 @@
   import { cicloCarnot } from '../../lib/fisico-quimica-03-segunda-e-terceira-leis';
   import { polilinha, linear, fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
-  const TH = [450, 600, 900];
-  const TC = [150, 300];
-  let ih = $state(1); let ic = $state(1); let etapa = $state(0); let palpite = $state<string | null>(null);
-  const Th = $derived(TH[ih]); const Tc = $derived(TC[ic]);
+  let Th = $state(600); let Tc = $state(300);
+  let etapa = $state(0); let palpite = $state<string | null>(null);
   const c = $derived(cicloCarnot(Th, Tc, 1, 0.001, 0.003, 5 / 3));
   const NOMES = ['Todo o ciclo', '1→2 isotérmica em T quente', '2→3 adiabática, esfria', '3→4 isotérmica em T fria', '4→1 adiabática, esquenta'];
   const W = 300, H = 190, ML = 38, MR = 8, MT = 10, MB = 28;
@@ -19,12 +17,25 @@
   const gx = $derived(linear(0, Smax * 1.15, ML, W - MR)), gy = linear(0, 950, H - MB, MT);
   const ts = $derived(c.pontosTS.map((p) => ({ x: p.S, y: p.T })));
   const certo = $derived(0.75 > 0.5 ? 'nao' : 'sim');
-  function mudar(f: () => void) { f(); etapa = 0; }
+  // alças arrastáveis nas arestas do retângulo T–S: a de cima é T quente, a de baixo é T fria
+  let svgTS: SVGSVGElement;
+  const lim = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+  function arrastarT(qual: 'q' | 'f', e: PointerEvent) {
+    const r = svgTS.getBoundingClientRect();
+    const py = ((e.clientY - r.top) / r.height) * H;
+    const T = ((H - MB - py) / (H - MB - MT)) * 950;
+    etapa = 0;
+    if (qual === 'q') Th = lim(Math.round(T / 25) * 25, Tc + 100, 900); else Tc = lim(Math.round(T / 25) * 25, 100, Th - 100);
+  }
+  function teclaT(qual: 'q' | 'f', e: KeyboardEvent) {
+    const d = e.key === 'ArrowUp' ? 25 : e.key === 'ArrowDown' ? -25 : 0;
+    if (!d) return;
+    e.preventDefault(); etapa = 0;
+    if (qual === 'q') Th = lim(Th + d, Tc + 100, 900); else Tc = lim(Tc + d, 100, Th - 100);
+  }
 </script>
 
 <section class="bloco fq3" data-area="redox" aria-label="Máquina de Carnot">
-  <div class="grupo" role="group" aria-label="Temperatura do reservatório quente"><span class="et">T quente =</span>{#each TH as t, i}<button type="button" class="botao botao-secundario" aria-pressed={ih === i} onclick={() => mudar(() => (ih = i))}>{t} K</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="Temperatura do reservatório frio"><span class="et">T fria =</span>{#each TC as t, i}<button type="button" class="botao botao-secundario" aria-pressed={ic === i} onclick={() => mudar(() => (ic = i))}>{t} K</button>{/each}</div>
   <div class="grupo" role="group" aria-label="Etapa do ciclo">{#each NOMES as n, i}<button type="button" class="botao botao-secundario" aria-pressed={etapa === i} onclick={() => (etapa = i)}>{n}</button>{/each}</div>
   <div class="duplo">
     <svg viewBox="0 0 {W} {H}" role="img" aria-label="Diagrama de pressão contra volume do ciclo de Carnot">
@@ -32,12 +43,17 @@
       <text x={W / 2} y={H - 6} text-anchor="middle" class="rot">V / dm³</text><text x="4" y={MT + 8} class="rot">p / kPa</text>
       {#each ETAPAS as e}<polyline points={polilinha(trecho(e), fx, fy)} class="curva" class:apagada={etapa !== 0 && etapa !== e} class:iso={e === 1 || e === 3} fill="none" />{/each}
     </svg>
-    <svg viewBox="0 0 {W} {H}" role="img" aria-label="Diagrama de temperatura contra entropia: um retângulo">
+    <svg bind:this={svgTS} viewBox="0 0 {W} {H}" role="img" aria-label="Diagrama de temperatura contra entropia: um retângulo. Arraste a alça de cima para mudar T quente e a de baixo para mudar T fria.">
       <line x1={ML} y1={H - MB} x2={W - MR} y2={H - MB} class="eixo" /><line x1={ML} y1={MT} x2={ML} y2={H - MB} class="eixo" />
       <text x={W / 2} y={H - 6} text-anchor="middle" class="rot">S (qualquer origem)</text><text x="4" y={MT + 8} class="rot">T / K</text>
       <polygon points={polilinha(ts, gx, gy)} class="ret" />
       <text x={(gx(0) + gx(Smax)) / 2} y={gy(Th) - 4} text-anchor="middle" class="rot">q quente</text>
       <text x={(gx(0) + gx(Smax)) / 2} y={gy(Tc) + 12} text-anchor="middle" class="rot">q fria</text>
+      {#each [['q', Th], ['f', Tc]] as [qual, T] (qual)}
+        <circle cx={(gx(0) + gx(Smax)) / 2} cy={gy(T as number)} r="10" class="alca" role="slider" tabindex="0" aria-label={qual === 'q' ? 'T quente' : 'T fria'} aria-valuemin={100} aria-valuemax={900} aria-valuenow={T as number} aria-valuetext={`${T} kelvin`}
+          onpointerdown={(e) => (e.currentTarget as Element).setPointerCapture(e.pointerId)} onpointermove={(e) => { if (e.buttons) arrastarT(qual as 'q' | 'f', e); }} onkeydown={(e) => teclaT(qual as 'q' | 'f', e)} />
+        <text x={gx(Smax) + 2} y={gy(T as number) + 4} class="rot">{T} K</text>
+      {/each}
     </svg>
   </div>
   {#if palpite === null}
@@ -57,5 +73,7 @@
   .curva { stroke: var(--area); stroke-width: 2.5; }
   .curva.iso { stroke: var(--destaque); }
   .curva.apagada { opacity: 0.2; }
+  .alca { fill: var(--area-suave); stroke: var(--destaque); stroke-width: 2.5; cursor: ns-resize; touch-action: none; }
+  .alca:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .ret { fill: var(--area-suave); stroke: var(--area); stroke-width: 2; }
 </style>
