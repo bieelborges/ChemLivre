@@ -45,7 +45,8 @@
   - Âncora da cena 1 do módulo Orgânica 4 trocada por `ReagenteNaMolecula.svelte`: reagente arrastável até a molécula (ou Enter), fichas de substrato/solvente/calor dentro do desenho, produto desenhado (SN2 com inversão, cátion plano SN1/E1, alceno E2). Substrato é uma classe genérica (R–Br), não arrastável; mecanismo segue a regra prática já testada. A matriz antiga continua na cena E1.
 - [x] 4.5 Piloto Química Geral 02: mol e partículas (`jolt-physics` só se justificar); arrastar da bandeja já existe.
   - `BancadaLimitanteParticulas`: botões −/+ removidos; adicionar = arrastar da bandeja (ou Enter na ficha), tirar = tocar/Enter na partícula do quadro "Antes" (o comentário antigo dizia que já existia, mas não estava implementado). `jolt-physics` não usado: sem cena que precise de colisão, e instalar peso extra não se justifica. Seletor de reação e "rendimento real" seguem como fichas.
-- [ ] 4.6 Piloto Analítica (Calibração) e Instrumental (CG): recurso âncora no topo, no padrão da Inorgânica.
+- [x] 4.6 Piloto Analítica (Calibração) e Instrumental (CG): recurso âncora no topo, no padrão da Inorgânica.
+  - CG: `FornoProgramavelCG` sem botões/passos fora do desenho; fichas de modo dentro do SVG e duas alças arrastáveis no perfil de temperatura (inicial e fim da rampa = taxa, com encaixe nos valores do contrato; teclado por setas; eixo do tempo congelado durante o arrasto). Analítica (Calibração): `ComparadorDeCalibracao` já é âncora no topo com situação × estratégia e gráfico de resíduos acoplado; não troquei por arrastar sem ter o que arrastar de forma didática (decisão do Gabriel: ver se quer pontos de padrão arrastáveis).
 - [ ] 4.7 Anotar em `docs/regras/` o que os pilotos ensinaram (molde de módulo novo) para os demais; **não** refazer os outros sem pedido.
 
 ## Fechamento
