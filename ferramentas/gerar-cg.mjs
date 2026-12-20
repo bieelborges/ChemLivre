@@ -177,18 +177,22 @@ function botaoTopo(nome, xc, yc, zt, r) {
   peca('detector_fid', c, { ex: SOBE(90), ordem: 22 });
 }
 
-/* ============================================================ eletrômetro e registrador (unidade ao lado) */
+/* ============================================================ eletrômetro e registrador (unidade ao lado): monitor em pé, como de PC */
 {
-  const ZU = Z0, HU = cm(9);
-  let c = caixa(XU, cm(2), cm(9), cm(13), HU, ZU, 'lo');
-  const tela = { x: XU - cm(3.8), y: cm(2) - cm(5.6), w: cm(7.6), d: cm(11.2), r: 0.5 };
-  c += S(k.slabOf(tela, ZU + HU, cm(0.3), P, 2), { tone: 'mid' });
-  const pt = (u, v) => at([tela.x + u * tela.w, tela.y + (0.15 + 0.7 * (1 - v)) * tela.d, ZU + HU + cm(0.3) + 0.4]);
+  const ZU = Z0, HB = cm(4);
+  let c = caixa(XU, cm(2), cm(9), cm(13), HB, ZU, 'lo'); // eletrômetro (base)
+  c += caixa(XU, cm(2), cm(2.2), cm(2.2), cm(3), ZU + HB, 'mid'); // pescoço
+  c += caixa(XU, cm(2), cm(7), cm(5), cm(0.6), ZU + HB, 'mid'); // pé do monitor
+  const ZS0 = ZU + HB + cm(3), HS = cm(12), WS = cm(11), YS = cm(2) - cm(0.7), DS = cm(1.4);
+  c += S(k.slabOf({ x: XU - WS / 2, y: YS, w: WS, d: DS, r: 0.8 }, ZS0, HS, P, 3, 0.4), { tone: 'mid' }); // moldura vertical, face voltada para a frente
+  const tela = { x: XU - WS / 2 + cm(0.8), y: YS + DS, w: WS - cm(1.6), d: cm(0.3), r: 0.4 };
+  c += S(k.slabOf(tela, ZS0 + cm(0.8), HS - cm(1.6), P, 2), { tone: 'lo' }); // vidro da tela
+  const pt = (u, v) => at([tela.x + u * tela.w, YS + DS + cm(0.3) + 0.4, ZS0 + cm(0.8) + (0.12 + 0.62 * v) * (HS - cm(1.6))]);
   const g = (u, u0, h, w) => h * Math.exp(-((u - u0) ** 2) / (2 * w * w));
-  const curva = []; for (let i = 0; i <= 60; i++) { const u = i / 60; curva.push(pt(u, 0.08 + g(u, 0.25, 0.45, 0.025) + g(u, 0.5, 0.8, 0.03) + g(u, 0.78, 0.35, 0.03))); }
+  const curva = []; for (let i = 0; i <= 60; i++) { const u = i / 60; curva.push(pt(u, 0.06 + g(u, 0.25, 0.45, 0.025) + g(u, 0.5, 0.8, 0.03) + g(u, 0.78, 0.35, 0.03))); }
   c += `<path class="iso-line" d="M${curva.map((q) => q.map((n) => n.toFixed(1)).join(' ')).join('L')}" style="stroke:var(--anatomy-lit)"/>`;
-  c += texto([XU, cm(2) + cm(6.2), ZU + HU + cm(0.4)], 'tR 8,3 min', { size: 7, saida: 'tr' });
-  c += fio([XU - cm(4.5), cm(2), Z0 + cm(3)], [C.x + C.w + 1, cm(2), Z0 + cm(3)], [], { tone: 'lo', size: 1.1 }); // cabo de sinal que entra no gabinete
+  c += texto([XU, YS + DS + cm(0.3) + 0.4, ZS0 + cm(0.8) + 0.9 * (HS - cm(1.6))], 'tR 8,3 min', { size: 6.5, saida: 'tr' });
+  c += fio([XU - cm(4.5), cm(2), Z0 + cm(2)], [C.x + C.w + 1, cm(2), Z0 + cm(3)], [], { tone: 'lo', size: 1.1 }); // cabo de sinal que entra no gabinete
   peca('eletrometro_registrador', c, { ex: SOBE(90), ordem: 62 });
 }
 
