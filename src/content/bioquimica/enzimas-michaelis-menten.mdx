@@ -21,7 +21,7 @@ import Burst from '../../components/bioquimica-03-enzimas-michaelis-menten/Burst
 import Regulacao from '../../components/bioquimica-03-enzimas-michaelis-menten/Regulacao.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
-**Convenção deste módulo:** [S] é a concentração de substrato; v0, a velocidade inicial (com pouco produto, sem reação inversa); Vmax = kcat·[E]total; α = 1 + [I]/KI e α' = 1 + [I]/K'I medem a ligação do inibidor à enzima livre e ao complexo ES.
+**Convenção deste módulo:** [S] é a concentração de substrato; v0, a velocidade inicial (com pouco produto, sem reação inversa); $V_{\max} = k_{cat}[\mathrm{E}]_t$; $\alpha = 1 + [\mathrm{I}]/K_I$ e $\alpha' = 1 + [\mathrm{I}]/K'_I$ medem a ligação do inibidor à enzima livre e ao complexo ES.
 
 <Cena id="energia" titulo="A enzima abraça o estado de transição">
   <DiagramaEnergia
@@ -47,10 +47,10 @@ import Questao from '../../components/questoes/Questao.astro';
     descricao="Dois gráficos lado a lado. À esquerda, a velocidade inicial contra a concentração de substrato, uma hipérbole que se achata em Vmax, com um ponto marcando Km na metade de Vmax. À direita, o gráfico de Lineweaver–Burk, uma reta de 1 sobre v0 contra 1 sobre S, com o ponto de 1 sobre Vmax no eixo vertical. Botões escolhem Km entre 0,5, 2 e 8 micromolar e kcat entre 50, 100 e 200 por segundo, com a enzima fixa em 1 micromolar. O texto mostra Vmax, a eficiência kcat sobre Km e os interceptos da reta."
   />
   <Legenda>
-    A <Termo id="constante-de-michaelis">constante de Michaelis</Termo> (Km) é a [S] em que v0 = Vmax/2; o <Termo id="numero-de-renovacao">número de renovação</Termo> (kcat) dá Vmax = kcat·[E]total. A reta de <Termo id="grafico-lineweaver-burk">Lineweaver–Burk</Termo> lê os dois pelos interceptos.
+    A <Termo id="constante-de-michaelis">constante de Michaelis</Termo> ($K_m$) é a $[\mathrm{S}]$ em que $v_0 = V_{\max}/2$; o <Termo id="numero-de-renovacao">número de renovação</Termo> (kcat) dá $V_{\max} = k_{cat}[\mathrm{E}]_t$. A reta de <Termo id="grafico-lineweaver-burk">Lineweaver–Burk</Termo> lê os dois pelos interceptos.
   </Legenda>
   <EntendaMelhor titulo="Leitura e cuidados">
-    **Dedução.** No estado estacionário o <Termo id="complexo-enzima-substrato">complexo ES</Termo> fica constante e Km = (k−1 + k2)/k1; só se k2 for muito menor que k−1 é a constante de dissociação do ES *(Lehninger, Seção 6.3, p. 202–205)*.
+    **Dedução.** No estado estacionário o <Termo id="complexo-enzima-substrato">complexo ES</Termo> fica constante e $K_m = (k_{-1} + k_2)/k_1$; só se k2 for muito menor que k−1 é a constante de dissociação do ES *(Lehninger, Seção 6.3, p. 202–205)*.
 
     **Números do livro.** kcat da catalase 4 × 10⁷ s⁻¹ e da RecA 0,5 s⁻¹ *(Tab. 6-7, p. 205)*; Km da hexoquinase para a glicose 0,05 mM *(Tab. 6-6, p. 204)*; o limite de difusão de kcat/Km é 10⁸ a 10⁹ M⁻¹ s⁻¹ *(p. 206)*. Exemplo Prático 6-1: kcat = 600 s⁻¹, [E] = 20 nM, [S] = 40 µM e v0 = 9,6 µM/s dão Km = 10 µM *(p. 206)*.
 
@@ -68,7 +68,7 @@ import Questao from '../../components/questoes/Questao.astro';
     Inibidor <Termo id="inibicao-competitiva">competitivo</Termo>: retas cruzam no eixo vertical. <Termo id="inibicao-incompetitiva">Incompetitivo</Termo>: retas paralelas. <Termo id="inibicao-mista">Misto</Termo>: cruzam fora dos eixos.
   </Legenda>
   <EntendaMelhor titulo="A equação única">
-    v0 = Vmax[S]/(αKm + α'[S]). Então Vmax,ap = Vmax/α' e Km,ap = αKm/α'; competitiva é α' = 1, incompetitiva é α = 1 e a não competitiva clássica é α = α' *(Lehninger, Eq. 6-30 e Tab. 6-9, p. 212)*.
+    $v_0 = V_{\max}[\mathrm{S}]/(\alpha K_m + \alpha'[\mathrm{S}])$. Então $V_{\max,ap} = V_{\max}/\alpha'$ e $K_{m,ap} = \alpha K_m/\alpha'$; competitiva é α' = 1, incompetitiva é α = 1 e a não competitiva clássica é α = α' *(Lehninger, Eq. 6-30 e Tab. 6-9, p. 212)*.
 
     **Fora desta cena.** Inibidores irreversíveis e suicidas, como o DIFP na Ser195 (p. 212–213), ficaram só em texto; ibuprofeno e outros exemplos de fármacos: [PENDENTE_FONTE].
 

@@ -19,7 +19,7 @@
   const ang = $derived(m.id === 'metano' ? 109.5 : m.id === 'eteno' ? 120 : 180);
   const pos = (graus: number, rotulo: string) => ({ x: 150 + 80 * Math.cos((graus * Math.PI) / 180), y: 80 - 60 * Math.sin((graus * Math.PI) / 180), rotulo });
   const pontas = $derived(
-    m.id === 'metano' ? [pos(35.25, 'H'), pos(144.75, 'H'), pos(215.25, 'H'), pos(324.75, 'H')]
+    m.id === 'metano' ? [pos(35.25, 'H'), pos(144.75, 'H'), pos(240, 'H'), pos(300, 'H')]
     : m.id === 'eteno' ? [pos(30, 'H'), pos(150, 'H'), pos(270, 'C')]
     : [pos(0, 'C'), pos(180, 'H')]
   );
@@ -33,8 +33,16 @@
     {/each}
   </div>
   <svg viewBox="0 0 300 160" role="img" aria-label={`${m.nome}: carbono ${h.hibridizacao}, geometria ${h.geometria}, ângulo de ${fmt(ang)} graus`}>
-    {#each pontas as p}
-      <line x1="150" y1="80" x2={p.x} y2={p.y} stroke="var(--area)" stroke-width="3" />
+    {#each pontas as p, k}
+      {#if m.id === 'metano' && k === 3}
+        <!-- cunha: ligação que sai do plano, em direção a quem olha -->
+        <polygon points={`150,80 ${p.x - 6},${p.y - 8} ${p.x + 6},${p.y - 7}`} fill="var(--area)" />
+      {:else if m.id === 'metano' && k === 2}
+        <!-- tracejado: ligação que vai para trás do plano -->
+        <line x1="150" y1="80" x2={p.x} y2={p.y} stroke="var(--area)" stroke-width="3" stroke-dasharray="4 4" />
+      {:else}
+        <line x1="150" y1="80" x2={p.x} y2={p.y} stroke="var(--area)" stroke-width="3" />
+      {/if}
       <circle cx={p.x} cy={p.y} r="9" fill="var(--superficie, #fff)" stroke="var(--area)" stroke-width="2" />
       <text x={p.x} y={p.y + 4} font-size="11" text-anchor="middle" fill="var(--texto)">{p.rotulo}</text>
     {/each}
@@ -44,9 +52,13 @@
   </svg>
   <div class="resultado" role="status" aria-live="polite">
     <strong>{ref.texto}: carbono {h.hibridizacao}, {h.geometria}, {fmt(h.percentualCaraterS)}% de caráter s</strong>
-    <span>Ligação {ref.ligacao}: {ref.comprimento_pm} pm e {ref.forca_kJ_mol} kJ/mol. Ligação C–H deste carbono: {ch.comprimento_pm} pm e {ch.forca_kJ_mol} kJ/mol.</span>
+    {#if m.id === 'metano'}
+      <span>Ligação C–H do metano: {ref.comprimento_pm} pm e {ref.forca_kJ_mol} kJ/mol. A C–H do etano, também sp³, tem {ch.forca_kJ_mol} kJ/mol (valores da Tab. 1.2).</span>
+    {:else}
+      <span>Ligação {ref.ligacao}: {ref.comprimento_pm} pm e {ref.forca_kJ_mol} kJ/mol. Ligação C–H deste carbono: {ch.comprimento_pm} pm e {ch.forca_kJ_mol} kJ/mol.</span>
+    {/if}
     <span class="barra" aria-hidden="true"><i style={`width:${barra(ch.forca_kJ_mol, 600)}%`}></i></span>
-    <span>Mais caráter s: ligação C–H mais forte (barra) e ligação carbono–carbono mais curta. O desenho mostra só um plano; o metano é tetraédrico no espaço.</span>
+    <span>Mais caráter s: ligação C–H mais forte (barra) e ligação carbono–carbono mais curta. No metano, a cunha sai do plano para você e o tracejado vai para trás: o arranjo é tetraédrico.</span>
   </div>
 </section>
 
