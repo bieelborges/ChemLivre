@@ -19,6 +19,16 @@
   const txt = (g: string) => GRUPOS.find((x) => x.id === g)?.texto ?? g;
   const reinicia = () => { previu = null; vista = 'A'; };
 
+  const PREV: [string, string][] = [['A', 'Cadeira A'], ['B', 'Cadeira B'], ['iguais', 'Iguais']];
+  const CURTO: Record<string, string> = { 'cis-1,2-dimetil': 'cis-1,2', 'trans-1,2-dimetil': 'trans-1,2', 'cis-1,3-dimetil': 'cis-1,3', 'trans-1,3-dimetil': 'trans-1,3', 'cis-1,4-dimetil': 'cis-1,4', 'trans-1,4-dimetil': 'trans-1,4', 'trans-1-isopropil-3-metil': 'iPr/Me' };
+  const fichas = $derived(
+    mono
+      ? GRUPOS.map((g) => ({ curto: g.texto, rotulo: `Substituinte ${g.texto}`, ativa: grupo === g.id, escolhe: () => { grupo = g.id; reinicia(); } }))
+      : PRE.map((p, k) => ({ curto: CURTO[p.texto] ?? p.texto, rotulo: `Isômero ${p.texto}`, ativa: pre === k, escolhe: () => { pre = k; reinicia(); } })),
+  );
+  const inverte = () => (vista = vista === 'A' ? 'B' : 'A');
+  const tecla = (e: KeyboardEvent, f: () => void) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
+
   const ang = (i: number) => (-90 + 60 * (i - 1)) * (Math.PI / 180);
   const sobe = (i: number) => (i % 2 === 1) === (vista === 'A'); // átomo "alto": axial para cima
   const pos = (i: number) => [100 + 62 * Math.cos(ang(i)), 100 + 24 * Math.sin(ang(i)) + (sobe(i) ? -12 : 12)];
@@ -30,22 +40,7 @@
 </script>
 
 <section class="ci" data-area="estrutura" aria-label="Inversão de cadeira do ciclo-hexano">
-  {#if mono}
-    <div class="grupo" role="group" aria-label="Substituinte">
-      {#each GRUPOS as g}<button type="button" class="botao botao-secundario" aria-pressed={grupo === g.id} onclick={() => { grupo = g.id; reinicia(); }}>{g.texto}</button>{/each}
-    </div>
-  {:else}
-    <div class="grupo" role="group" aria-label="Isômero">
-      {#each PRE as p, k}<button type="button" class="botao botao-secundario" aria-pressed={pre === k} onclick={() => { pre = k; reinicia(); }}>{p.texto}</button>{/each}
-    </div>
-  {/if}
-  <div class="grupo" role="group" aria-label="Prever">
-    <span>Antes de ver: qual cadeira predomina?</span>
-    {#each [['A', 'Cadeira A'], ['B', 'Cadeira B'], ['iguais', 'Iguais']] as [k, t]}
-      <button type="button" class="botao botao-secundario" aria-pressed={previu === k} onclick={() => (previu = k as 'A' | 'B' | 'iguais')}>{t}</button>
-    {/each}
-  </div>
-  <svg viewBox="0 0 200 200" role="img" aria-label={`Cadeira ${vista}: ` + cad.posicoes.map((p) => `${txt(p.grupo)} em C${p.carbono} ${p.posicao}`).join('; ')}>
+  <svg viewBox="0 0 360 252" role="group" aria-label={`Cadeira ${vista}: ` + cad.posicoes.map((p) => `${txt(p.grupo)} em C${p.carbono} ${p.posicao}`).join('; ')}>
     <polygon points={ring} class="anel" />
     {#each ordem as i}
       {@const [ex, ey] = eq(i)}
@@ -63,11 +58,29 @@
         <text x={tx} y={ty + (s.posicao === 'axial' ? (sobe(i) ? -5 : 13) : 4)} class="lab" text-anchor="middle">{txt(s.grupo).replace('–', '')}</text>
       {/if}
     {/each}
+    <text x="100" y="194" class="dica" text-anchor="middle">cadeira {vista} · toque para inverter</text>
+
+    <text x="283" y="16" class="dica" text-anchor="middle">Antes de ver: qual predomina?</text>
+    {#each PREV as [k, t], j}
+      <rect x="215" y={24 + j * 50} width="136" height="44" rx="8" class="ficha" class:marcada={previu === k} />
+      <text x="283" y={51 + j * 50} class="ft" text-anchor="middle">{t}</text>
+    {/each}
+
+    {#each fichas as f, k}
+      <rect x={4 + k * 51} y="204" width="48" height="44" rx="8" class="ficha" class:marcada={f.ativa} />
+      <text x={28 + k * 51} y="230" class="ft peq" text-anchor="middle">{f.curto}</text>
+    {/each}
+
+    <!-- áreas de toque por último, acima das peças visíveis -->
+    <rect x="0" y="0" width="205" height="198" class="toque" role="button" tabindex="0" aria-label={`Inverter a cadeira (agora: ${vista})`} onclick={inverte} onkeydown={(e) => tecla(e, inverte)} />
+    {#each PREV as [k, t], j}
+      <rect x="215" y={24 + j * 50} width="136" height="44" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} aria-pressed={previu === k} onclick={() => (previu = k)} onkeydown={(e) => tecla(e, () => (previu = k))} />
+    {/each}
+    {#each fichas as f, k}
+      <rect x={4 + k * 51} y="204" width="48" height="44" class="toque" role="button" tabindex="0" aria-label={f.rotulo} aria-pressed={f.ativa} onclick={f.escolhe} onkeydown={(e) => tecla(e, f.escolhe)} />
+    {/each}
   </svg>
-  <div class="grupo">
-    <button type="button" class="botao" onclick={() => (vista = vista === 'A' ? 'B' : 'A')}>Inverter a cadeira (agora: {vista})</button>
-    <span class="mini">{cad.posicoes.map((p) => `${txt(p.grupo)} em C${p.carbono}: ${p.posicao}`).join(' · ')}</span>
-  </div>
+  <p class="mini">{cad.posicoes.map((p) => `${txt(p.grupo)} em C${p.carbono}: ${p.posicao}`).join(' · ')}</p>
   <div class="resultado" role="status" aria-live="polite">
     {#if previu === null}
       <span>Escolha uma previsão para ver as energias.</span>
@@ -81,15 +94,19 @@
 
 <style>
   .ci { display: grid; gap: var(--espaco-3); min-width: 0; }
-  svg { width: 100%; height: auto; max-height: 280px; }
+  svg { width: 100%; height: auto; max-height: 420px; }
   .anel { fill: var(--area-suave); stroke: var(--area); stroke-width: 3; stroke-linejoin: round; }
   .h { stroke: var(--texto-secundario); stroke-width: 1.5; opacity: 0.55; }
   .sub { stroke: var(--destaque); stroke-width: 4; stroke-linecap: round; }
   .n { font-size: 9px; fill: var(--texto); }
   .lab { font-size: 12px; font-weight: 700; fill: var(--texto); }
-  .mini { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+  .dica { font-size: 10px; fill: var(--texto-secundario); }
+  .ficha { fill: var(--superficie); stroke: var(--texto-secundario); stroke-width: 1.5; }
+  .ficha.marcada { fill: var(--area-suave); stroke: var(--area); stroke-width: 3; }
+  .ft { font-size: 13px; font-weight: 600; fill: var(--texto); }
+  .ft.peq { font-size: 10px; }
+  .toque { fill: transparent; cursor: pointer; }
+  .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: -2px; }
+  .mini { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>
