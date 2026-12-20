@@ -72,6 +72,13 @@ const pid = proximoId(`termo-${c.id}`);
     text-decoration-color: var(--texto-secundario);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.25em;
+    position: relative;
+  }
+  /* alvo de toque de pelo menos 44 px sem mexer na linha de texto */
+  .termo-botao::after {
+    content: '';
+    position: absolute;
+    inset: -11px -4px;
   }
   .termo-botao:hover,
   .termo-botao[aria-expanded='true'] {
