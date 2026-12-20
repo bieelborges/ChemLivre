@@ -51,7 +51,7 @@
   - Molde em `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`.
 
 ## Fechamento
-- [ ] 5.1 `npm run testar:curto`, `ASTRO_TELEMETRY_DISABLED=1 npm run build`, `node ferramentas/auditar-ux.mjs`, `git status`; atualizar `docs/PONTO_DE_PARADA.md` com o que falta o Gabriel conferir (equipamentos 1.2–1.5, pilotos 4.3–4.6) e sugerir `/clear`.
+- [x] 5.1 `npm run testar:curto`, `ASTRO_TELEMETRY_DISABLED=1 npm run build`, `node ferramentas/auditar-ux.mjs`, `git status`; atualizar `docs/PONTO_DE_PARADA.md` com o que falta o Gabriel conferir (equipamentos 1.2–1.5, pilotos 4.3–4.6) e sugerir `/clear`.
 
 ## Pedido para colar na sessão nova
 > Leia `docs/PONTO_DE_PARADA.md`, `CLAUDE.md` e `docs/planos/SESSAO_UNICA.md`. Faça as tarefas na ordem, uma por vez, sem me perguntar nada (estou ausente): marque cada uma no arquivo, rode testes do módulo, confira no navegador quando for visual, e faça um commit local por tarefa (sem Co-Authored-By, sem push). Se travar, marque `[!]` com o motivo e passe à próxima. Use as skills listadas no arquivo quando ajudarem.
