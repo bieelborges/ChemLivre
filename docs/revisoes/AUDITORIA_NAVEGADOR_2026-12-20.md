@@ -49,3 +49,8 @@ Escopo: 88 páginas (home, catálogos, 7 índices de trilha, 71 módulos/bancada
 
 ## O que está bom
 Catálogos em grade com cor por área e ilustrações próprias; percurso em /trilhas; navegação inferior no celular; "Entenda melhor" em popover; bancada com modos (tutorial/sozinho/livre/demonstração) e caderno com curva de titulação.
+
+## Status das correções (20/12/2026)
+- **Feitos:** 1, 2, 3, 4, 5, 6, 7, 9, 10 (Bioquímica), 11 (MM, Carnot e limitante: alça/arrasto; botões ± ficam para teclado), 12, 13, 14, 15 (Química Geral passa à cor "solidos"), 16, 17, 19 (abertura 20% mais perto), 20, 21, 22, 23 (rótulo "Ainda sem revisão do autor"), 24 (rótulos ≥ 7 e reposicionados; AA, CLAE, RMN), 25, 26 e 27 (visor com chama na AA, braço do ATR no FTIR, flanges no EM), 28 (cabo), 29 (legenda com "Ver mais"), 30, 31.
+- **Conferido sem mudar:** 8 — Δo = 9 350 cm⁻¹ é o valor da Tab. 10.6 de Miessler (p. 365), o que o dado já cita; outras fontes dão ~10 400, mas o módulo segue o livro.
+- **Pendentes:** 10 em Físico-Química e Química Geral (fórmulas em texto puro); 18 (aviso de segurança repetido na titulação: a faixa azul vem do balão do tutorial, a decidir); 11 nos módulos de Química Geral além do limitante; 24 completo (o painel ainda é pequeno no RMN e no EM).

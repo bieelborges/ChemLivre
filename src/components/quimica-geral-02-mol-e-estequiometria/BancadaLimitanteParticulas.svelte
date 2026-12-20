@@ -35,6 +35,23 @@
     ...reacao.produtos.flatMap((p, i) => lista(part.formados[p.id], 2 + i)),
   ]);
   const pos = (i: number) => ({ x: 14 + (i % 10) * 20, y: 14 + Math.floor(i / 10) * 20 });
+  // arrastar da bandeja para o quadro "Antes" acrescenta uma partícula; tocar numa partícula do quadro tira uma
+  let svgs: SVGSVGElement[] = $state([]);
+  let arrasto = $state<{ lado: 'A' | 'B'; x: number; y: number } | null>(null);
+  const emSvg = (e: PointerEvent) => {
+    const r = svgs[0].getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 214, y: ((e.clientY - r.top) / r.height) * 130 };
+  };
+  const iniciar = (lado: 'A' | 'B', e: PointerEvent) => { (e.currentTarget as Element).setPointerCapture(e.pointerId); arrasto = { lado, ...emSvg(e) }; };
+  const mover = (e: PointerEvent) => { if (arrasto) arrasto = { lado: arrasto.lado, ...emSvg(e) }; };
+  const soltar = (e: PointerEvent) => {
+    if (!arrasto) return;
+    const p = emSvg(e);
+    const moveu = Math.hypot(p.x - arrasto.x, p.y - arrasto.y) > 0;
+    // solto na área das partículas (acima da bandeja) ou um simples toque na fonte: soma uma
+    if (p.y < 98 || !moveu) mais(arrasto.lado, 1);
+    arrasto = null;
+  };
   const fmt = (x: number) => x.toFixed(1).replace('.', ',');
 </script>
 
@@ -57,10 +74,10 @@
   </div>
 
   <div class="paineis">
-    {#each [{ titulo: 'Antes', pts: antes }, { titulo: 'Depois', pts: depois }] as { titulo, pts } (titulo)}
+    {#each [{ titulo: 'Antes', pts: antes }, { titulo: 'Depois', pts: depois }] as { titulo, pts }, ix (titulo)}
       <figure>
         <figcaption>{titulo}</figcaption>
-        <svg viewBox="0 0 214 130" role="img" aria-label={`${titulo}: ${pts.length} partículas`}>
+        <svg bind:this={svgs[ix]} viewBox="0 0 214 130" role="img" aria-label={`${titulo}: ${pts.length} partículas`}>
           {#each pts as p, i (i)}
             {@const c = pos(i)}
             {#if p.f === 0}<circle cx={c.x} cy={c.y} r="7" fill="var(--area)" />
@@ -68,6 +85,20 @@
             {:else if p.f === 2}<rect x={c.x - 6} y={c.y - 6} width="12" height="12" fill="var(--texto-primario, currentColor)" />
             {:else}<polygon points={`${c.x},${c.y - 8} ${c.x + 8},${c.y} ${c.x},${c.y + 8} ${c.x - 8},${c.y}`} fill="none" stroke="currentColor" stroke-width="2" />{/if}
           {/each}
+          {#if titulo === 'Antes'}
+            <line x1="0" x2="214" y1="100" y2="100" stroke="var(--borda, currentColor)" stroke-dasharray="3 3" />
+            {#each [{ lado: 'A', cx: 24, f: 0 }, { lado: 'B', cx: 64, f: 1 }] as q (q.lado)}
+              <g class="fonte" role="button" tabindex="-1" aria-label={`Arraste para o quadro para somar uma partícula de ${formulaParaTexto((q.lado === 'A' ? ra : rb).formula)}`}
+                onpointerdown={(e) => iniciar(q.lado as 'A' | 'B', e)} onpointermove={mover} onpointerup={soltar}>
+                <circle cx={q.cx} cy="116" r="12" fill="transparent" />
+                {#if q.f === 0}<circle cx={q.cx} cy="116" r="7" fill="var(--area)" />{:else}<circle cx={q.cx} cy="116" r="6" fill="none" stroke="var(--texto-secundario)" stroke-width="2.5" />{/if}
+              </g>
+            {/each}
+            <text x="86" y="120" font-size="12" fill="var(--texto-secundario)">arraste p/ cima</text>
+            {#if arrasto}
+              <circle cx={arrasto.x} cy={arrasto.y} r="7" fill={arrasto.lado === 'A' ? 'var(--area)' : 'none'} stroke="var(--area)" stroke-width="2" opacity="0.7" pointer-events="none" />
+            {/if}
+          {/if}
         </svg>
       </figure>
     {/each}
@@ -108,6 +139,7 @@
   .paineis { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--espaco-3); }
   figure { margin: 0; border: 1px solid var(--borda, var(--texto-secundario)); border-radius: var(--raio-md); padding: var(--espaco-2); }
   figcaption { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .fonte { cursor: grab; touch-action: none; }
   svg { width: 100%; height: auto; color: var(--texto-primario, inherit); }
   .leg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
