@@ -74,3 +74,14 @@
 > Se você ensina ou estuda Química, eu agradeço se puder testar e apontar erros. Se você trabalha com desenvolvimento, o código está no GitHub.
 >
 > chemlivre.com.br
+
+## 8. Reel — Bancada 1 [Co(acac)₃] (peça pronta em `pecas/reel-bancada-coacac/reel-bancada-coacac.mp4`, 64 s, sem áudio)
+Gravação do modo **Demonstração** da bancada 3D (17 passos, acelerada 2×) + quadro final com CTA. Scripts: `gravar-reel-bancada.mjs` e `montar-reel-bancada.mjs`.
+**Legenda:**
+> Sintetizar o [Co(acac)₃], preparar os padrões, zerar o espectrofotômetro com o branco e montar a curva de calibração, tudo no navegador. 🧪
+>
+> No laboratório virtual do Chem Livre você faz com tutorial, sozinho ou assiste à demonstração com a legenda de cada passo.
+>
+> Síntese: Bauer e Drinkard, J. Am. Chem. Soc. 1960, 82, 5031–5032. Link na bio.
+> #químicainorgânica #laboratório #espectrofotometria #química
+**Versão curta (TikTok/Shorts ≤ 60 s):** cortar o quadro final para 1,5 s ou acelerar 2,2×.

@@ -21,13 +21,14 @@ formato: visual
 import MatrizDecisoriaViva from '../../components/organica-04-sn1-sn2-e1-e2/MatrizDecisoriaViva.svelte';
 import PerfilCinetico from '../../components/organica-04-sn1-sn2-e1-e2/PerfilCinetico.svelte';
 import ComparadorNucleofiloSolvente from '../../components/organica-04-sn1-sn2-e1-e2/ComparadorNucleofiloSolvente.svelte';
+import ReagenteNaMolecula from '../../components/organica-04-sn1-sn2-e1-e2/ReagenteNaMolecula.svelte';
 import E2Cicloexano from '../../components/organica-04-sn1-sn2-e1-e2/E2Cicloexano.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
 <Cena id="visao" titulo="Quatro caminhos, uma disputa" ancora>
-  <MatrizDecisoriaViva
+  <ReagenteNaMolecula
     client:visible
-    descricao="Um gráfico de energia livre contra a coordenada de reação. Para cada combinação de substrato, reagente, solvente e temperatura escolhida por botões, a curva tem um pico (uma etapa) ou dois picos com um vale (duas etapas). Antes de ver, você prevê o mecanismo principal; depois um quadro diz qual é, qual é o secundário e a estereoquímica."
+    descricao="Um haleto de alquila desenhado no centro, com a bandeja de reagentes à esquerda. Você arrasta um reagente até a molécula e, à direita, aparece o produto do mecanismo dominante: substituição com inversão, mistura de configurações via carbocátion, ou alceno. Fichas embaixo trocam o substrato, o solvente e o aquecimento, e o produto some até você soltar o reagente de novo. Cada ficha também funciona com Enter."
   />
   <Legenda>
     O nucleófilo pode atacar o carbono (<Termo id="substituicao-bimolecular-sn2">SN2</Termo>, <Termo id="substituicao-unimolecular-sn1">SN1</Termo>) ou arrancar um H do carbono vizinho (<Termo id="eliminacao-bimolecular-e2">E2</Termo>, E1). Monte as condições, preveja e confira.
