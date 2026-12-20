@@ -1,0 +1,22 @@
+# Próximas tarefas (criado em 20/12/2026, ao fim da Orgânica 2)
+
+Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`; testes + build no fim; commit local, sem push. Conferir no navegador (Playwright, `playwright-core` + Chromium do cache) antes de commitar.
+
+## A. Refazer módulos pelo molde (do pior para o melhor, segundo `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md`)
+- [x] Orgânica 2: Newman (arrasto), anéis, cadeira. Falta `IsomerosENomes`, que depende do desenho de estruturas (`Estrutura.astro`, SMILES) da outra sessão.
+- [ ] Orgânica 3 (slider + input): `PolarimetroVivo` (tubo e luz no desenho, substância e concentração por fichas no aparelho), `CentroQuiral` (girar arrastando o modelo, não setas), `OutrosCentros`, `MatrizEstereoisomeros`.
+- [ ] Orgânica 1 (slider + input), depois de a outra sessão terminar `Estrutura.astro`.
+- [ ] Analítica `estatistica-analitica` (tem `<select>` e gradiente).
+- [ ] Instrumental `condutimetria-e-coulometria` (gradiente).
+- [ ] Química Geral 1, 3, 4; Físico-Química 1–4; Bioquímica 1 e 2: trocar linhas de botões por controle no objeto.
+- [ ] Instrumental: demais módulos com muitos botões (CLAE 13, voltametria 18, AA 16).
+
+## B. Qualidade e conteúdo
+- [ ] Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
+- [ ] Fechar `[PENDENTE_FONTE]` com `grep` em `referencias-texto/` (relatório `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md`), começando pelos 89 de `blocos-s-e-p-a.json` e 49 de `redox.json`.
+- [ ] Rodar `node ferramentas/auditar-ux.mjs` nas páginas refeitas e anotar achados.
+
+## C. Dependem do Gabriel
+- Conferir no navegador os pilotos e equipamentos (lista no `PONTO_DE_PARADA.md`).
+- Decidir o livro da M4 Qualitativa; decidir se a Calibração ganha padrões arrastáveis.
+- Decidir se `docs/divulgacao/` sai do rastreamento (`git rm -r --cached`).
