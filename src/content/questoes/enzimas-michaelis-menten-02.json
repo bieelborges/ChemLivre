@@ -1,0 +1,21 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma enzima tem Km = 0,25 mmol/L. Ajuste a [S] em que a velocidade inicial chega a 75 % de Vmax.",
+  "min": 0.05,
+  "max": 2,
+  "passo": 0.05,
+  "unidade": "mmol/L",
+  "resposta": 0.75,
+  "tolerancia": 0.05,
+  "dicas": [
+    "v0/Vmax = [S]/(Km + [S]).",
+    "Isole [S] com a razão igual a 0,75."
+  ],
+  "resolucao": "0,75 = [S]/(0,25 + [S]) dá [S] = 3·Km = 0,75 mmol/L (Lehninger-7, Eq. 6-9, p. 203).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Cap. 6, Eq. 6-9 (p. 203); conta própria"
+  },
+  "modulo": "enzimas-michaelis-menten",
+  "revisao": "ia"
+}

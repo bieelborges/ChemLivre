@@ -1,0 +1,149 @@
+---
+numero: 3
+titulo: "Enzimas e cinética de Michaelis–Menten"
+area: acidos
+resumo: "Por que uma enzima acelera a reação sem mudar o equilíbrio, como ler Km, Vmax e kcat, como cada tipo de inibidor deixa sua assinatura no gráfico e como a quimotripsina faz química no sítio ativo."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 3 da trilha Bioquímica, formato "visual primeiro" (contrato: docs/contratos/bioquimica-03-enzimas-michaelis-menten.md).
+  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS por mim no texto do acervo: Km = (k−1+k2)/k1 (p. 202–203), Lineweaver–Burk (Recuadro 6-1, p. 204), Tab. 6-6 (Km, p. 204), Tab. 6-7 (kcat, p. 205), limite difusional e Exemplo Prático 6-1 (p. 206), Eq. 6-30 e Tab. 6-9 (p. 212), burst da quimotripsina (p. 216).
+  Números: src/data/bioquimica-03-enzimas-michaelis-menten.json. Modelo: src/lib/bioquimica-03-enzimas-michaelis-menten.ts.
+  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) 6 cenas como no contrato, 5 componentes: cenas 2 e 3 reusam o laboratório em dois modos. (4) Sem 3D (Proteina3D e 7GCH adiados) e sem os dados de Tab. 6-8 (eficiência), não lida no acervo: [PENDENTE_FONTE]. (5) Alturas de energia, k2 e k3 do burst, pKa 6 e 10 do perfil de pH, K0,5 e n da alosteria e K'I = 4·KI do inibidor misto são parametrização minha, só o sentido é do livro. (6) Passos da quimotripsina e numeração dos resíduos: faixa do contrato (p. 216–219), página exata [PENDENTE_FONTE]. (7) Sem campo de texto; tudo por botões e toque. (8) Regressão não linear e a comparação com Lineweaver–Burk ficam no modelo, sem tela própria nesta versão.
+*/}
+
+import DiagramaEnergia from '../../components/bioquimica-03-enzimas-michaelis-menten/DiagramaEnergia.svelte';
+import LaboratorioMM from '../../components/bioquimica-03-enzimas-michaelis-menten/LaboratorioMM.svelte';
+import Triade from '../../components/bioquimica-03-enzimas-michaelis-menten/Triade.svelte';
+import Burst from '../../components/bioquimica-03-enzimas-michaelis-menten/Burst.svelte';
+import Regulacao from '../../components/bioquimica-03-enzimas-michaelis-menten/Regulacao.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+**Convenção deste módulo:** [S] é a concentração de substrato; v0, a velocidade inicial (com pouco produto, sem reação inversa); Vmax = kcat·[E]total; α = 1 + [I]/KI e α' = 1 + [I]/K'I medem a ligação do inibidor à enzima livre e ao complexo ES.
+
+<Cena id="energia" titulo="A enzima abraça o estado de transição">
+  <DiagramaEnergia
+    client:visible
+    descricao="Um gráfico de energia contra progresso da reação. Os níveis do substrato e do produto ficam fixos; muda a altura do estado de transição. Antes de ver, você prevê qual de duas enzimas hipotéticas acelera a reação: a que se encaixa melhor no substrato ou a que se encaixa melhor no estado de transição. Depois botões alternam entre sem enzima e as duas enzimas, com uma linha tracejada para a reação sem enzima e o valor da barreira em quilojoules por mol."
+  />
+  <Legenda>
+    A enzima baixa a barreira de ativação, mas não muda o equilíbrio: S e P ficam nos mesmos níveis. Quem acelera é a energia de ligação gasta no <Termo id="estado-de-transicao-enzimatico">estado de transição</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que não basta abraçar o substrato">
+    **A armadilha.** Uma enzima complementar ao substrato o estabilizaria demais: o complexo ES afunda e a <Termo id="energia-de-ativacao-enzimatica">barreira a partir dele</Termo> fica maior *(Lehninger, Cap. 6, Figs. 6-5 e 6-6, p. 196–197, faixa do contrato)*.
+
+    **O que não muda.** ΔG'° e K'eq são os mesmos com ou sem enzima; reação direta e inversa aceleram igualmente *(Fig. 6-3, p. 193)*.
+
+    **Aviso.** As alturas em kJ/mol são ilustrativas, não valores do livro: [PENDENTE_FONTE]. Catálise ácido-base, covalente e por metais (p. 198–200) ficaram sem figura.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="laboratorio" titulo="Km, Vmax e kcat numa hipérbole" ancora>
+  <LaboratorioMM
+    client:visible
+    modo="basico"
+    descricao="Dois gráficos lado a lado. À esquerda, a velocidade inicial contra a concentração de substrato, uma hipérbole que se achata em Vmax, com um ponto marcando Km na metade de Vmax. À direita, o gráfico de Lineweaver–Burk, uma reta de 1 sobre v0 contra 1 sobre S, com o ponto de 1 sobre Vmax no eixo vertical. Botões escolhem Km entre 0,5, 2 e 8 micromolar e kcat entre 50, 100 e 200 por segundo, com a enzima fixa em 1 micromolar. O texto mostra Vmax, a eficiência kcat sobre Km e os interceptos da reta."
+  />
+  <Legenda>
+    A <Termo id="constante-de-michaelis">constante de Michaelis</Termo> (Km) é a [S] em que v0 = Vmax/2; o <Termo id="numero-de-renovacao">número de renovação</Termo> (kcat) dá Vmax = kcat·[E]total. A reta de <Termo id="grafico-lineweaver-burk">Lineweaver–Burk</Termo> lê os dois pelos interceptos.
+  </Legenda>
+  <EntendaMelhor titulo="Leitura e cuidados">
+    **Dedução.** No estado estacionário o <Termo id="complexo-enzima-substrato">complexo ES</Termo> fica constante e Km = (k−1 + k2)/k1; só se k2 for muito menor que k−1 é a constante de dissociação do ES *(Lehninger, Seção 6.3, p. 202–205)*.
+
+    **Números do livro.** kcat da catalase 4 × 10⁷ s⁻¹ e da RecA 0,5 s⁻¹ *(Tab. 6-7, p. 205)*; Km da hexoquinase para a glicose 0,05 mM *(Tab. 6-6, p. 204)*; o limite de difusão de kcat/Km é 10⁸ a 10⁹ M⁻¹ s⁻¹ *(p. 206)*. Exemplo Prático 6-1: kcat = 600 s⁻¹, [E] = 20 nM, [S] = 40 µM e v0 = 9,6 µM/s dão Km = 10 µM *(p. 206)*.
+
+    **Aviso.** A Tab. 6-8 (enzimas perto do limite de difusão) não foi lida: [PENDENTE_FONTE]. O Lineweaver–Burk dá uma reta, mas pesa demais os pontos de [S] baixa; por isso o ajuste não linear existe no modelo, sem tela nesta versão.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="inibicao" titulo="Cada inibidor deixa uma assinatura">
+  <LaboratorioMM
+    client:visible
+    modo="inibicao"
+    descricao="Os mesmos dois gráficos, hipérbole e Lineweaver–Burk, agora com um inibidor. Antes de ver, você prevê que tipo de inibição ocorre quando o inibidor só atrapalha o encaixe do substrato no sítio ativo, entre competitivo, incompetitivo e misto. Depois botões escolhem sem inibidor, competitivo, incompetitivo ou misto e a razão da concentração do inibidor pela constante de inibição, 1, 2 ou 4. A curva de controle fica tracejada. O texto diz o Vmax e o Km aparentes e o que acontece com as retas."
+  />
+  <Legenda>
+    Inibidor <Termo id="inibicao-competitiva">competitivo</Termo>: retas cruzam no eixo vertical. <Termo id="inibicao-incompetitiva">Incompetitivo</Termo>: retas paralelas. <Termo id="inibicao-mista">Misto</Termo>: cruzam fora dos eixos.
+  </Legenda>
+  <EntendaMelhor titulo="A equação única">
+    v0 = Vmax[S]/(αKm + α'[S]). Então Vmax,ap = Vmax/α' e Km,ap = αKm/α'; competitiva é α' = 1, incompetitiva é α = 1 e a não competitiva clássica é α = α' *(Lehninger, Eq. 6-30 e Tab. 6-9, p. 212)*.
+
+    **Fora desta cena.** Inibidores irreversíveis e suicidas, como o DIFP na Ser195 (p. 212–213), ficaram só em texto; ibuprofeno e outros exemplos de fármacos: [PENDENTE_FONTE].
+
+    **Aviso.** No misto do desenho uso K'I = 4·KI, escolha minha.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="quimotripsina" titulo="Química no sítio ativo: a tríade da quimotripsina">
+  <Triade
+    client:visible
+    descricao="Uma fileira de sete círculos numerados, do primeiro passo à enzima regenerada, com a fase de acilação à esquerda e a de desacilação à direita. Antes de ver, você prevê qual resíduo da tríade ataca o carbono do grupo C=O do substrato, entre Asp102, His57 e Ser195. Depois botões numerados escolhem o passo e um texto descreve o que ocorre: ataque da serina, intermediário tetraédrico, acil-enzima, entrada da água, segundo intermediário e liberação do produto."
+  />
+  <Burst
+    client:visible
+    descricao="Um gráfico do p-nitrofenol liberado contra o tempo, com uma linha horizontal na concentração total de enzima. A curva sobe depressa até perto dessa linha, a explosão, e depois segue em reta mais lenta. Antes de ver, você prevê quantos produtos o primeiro ciclo libera por enzima. Depois botões escolhem a constante de desacilação k3 entre 0,5, 1 e 5 por segundo, e o texto dá a amplitude da explosão e a velocidade estacionária."
+  />
+  <Legenda>
+    A <Termo id="triade-catalitica">tríade</Termo> Asp102–His57–Ser195 faz a Ser atacar o substrato. O primeiro produto sai rápido, um por sítio, e a hidrólise da acil-enzima limita o resto: a explosão.
+  </Legenda>
+  <EntendaMelhor titulo="O que foi lido e o que não foi">
+    **Do livro.** Explosão pré-estacionária: cada sítio converte um substrato rápido e o restante espera a liberação lenta *(Lehninger, Seção 6.3, p. 216, texto conferido)*.
+
+    **Do contrato.** Numeração da tríade, buraco do oxiânion e os sete passos *(Fig. 6-23, p. 217–219, faixa do contrato; página exata [PENDENTE_FONTE])*. O sítio no PDB 7GCH em 3D ficou para depois.
+
+    **Aviso.** k2 = 100 s⁻¹ e k3 de 0,5 a 5 s⁻¹ são valores meus, num modelo de dois passos com substrato em excesso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ph" titulo="O pH liga e desliga o sítio ativo">
+  <Regulacao
+    client:visible
+    modo="ph"
+    descricao="Um gráfico da atividade relativa contra o pH, de 4 a 12. Antes de ver, você prevê se a atividade só sobe com o pH ou sobe e desce. Depois botões de pH de 5 a 11 movem um ponto sobre uma curva em sino, com máximo perto de pH 8, e o texto dá a porcentagem da atividade máxima."
+  />
+  <Legenda>
+    A atividade tem forma de sino: um grupo do sítio precisa estar desprotonado e outro, protonado. A quimotripsina rende mais perto de pH 8.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem o sino">
+    Dois grupos ionizáveis em estados opostos dão duas quedas, uma de cada lado do máximo *(Lehninger, Fig. 6-15, p. 208, e Fig. 6-22, p. 217)*. Metais como cofator, a <Termo id="metaloenzima">metaloenzima</Termo> enolase e o encaixe induzido da hexoquinase ficaram sem figura.
+
+    **Aviso.** Os pKa de 6 e 10 do desenho são ilustrativos: [PENDENTE_FONTE].
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="alosteria" titulo="Enzimas reguladoras fogem da hipérbole">
+  <Regulacao
+    client:visible
+    modo="alosterica"
+    descricao="Um gráfico de v0 sobre Vmax contra a concentração de substrato, em unidades de K meio. A curva tracejada é a hipérbole de Michaelis–Menten. Antes de ver, você prevê o formato da curva de uma enzima alostérica cooperativa. Depois botões escolhem o coeficiente de Hill n entre 1, 2 e 4, e a curva cheia vira uma sigmoide. Uma linha vertical marca K meio, onde a velocidade é 50 por cento de Vmax."
+  />
+  <Legenda>
+    Enzimas alostéricas mudam de conformação ao ligar moduladores e dão curva em S, que não segue Michaelis–Menten. Em vez de Km, usa-se K0,5.
+  </Legenda>
+  <EntendaMelhor titulo="Outros controles">
+    A regulação inclui modificação covalente reversível, como a fosforilação, e a ativação de zimógenos por clivagem *(Lehninger, Seção 6.5, p. 227–238, faixa do contrato; páginas exatas [PENDENTE_FONTE])*. Só a alosteria tem figura aqui.
+
+    **Aviso.** K0,5 = 2 e n = 1, 2 ou 4 são parâmetros ilustrativos meus.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Bancada de cinética enzimática (briefing em `docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`): construir os ensaios em 3D.
+- Sítio ativo da quimotripsina (7GCH) e da lisozima (1LZE) em 3D, catálise por metais, encaixe induzido e dados da Tab. 6-8: versão futura.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="enzimas-michaelis-menten-01" numero={1} />
+<Questao id="enzimas-michaelis-menten-02" numero={2} />
+<Questao id="enzimas-michaelis-menten-03" numero={3} />
+<Questao id="enzimas-michaelis-menten-04" numero={4} />
+<Questao id="enzimas-michaelis-menten-05" numero={5} />
+
+## Referências
+
+- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Seção 6.3 (p. 202–206), Recuadro 6-1 e Tab. 6-6 (p. 204), Tab. 6-7 (p. 205), Eq. 6-30 e Tab. 6-9 (p. 212) e burst (p. 216) conferidos no texto; demais seções por faixa de páginas do contrato.

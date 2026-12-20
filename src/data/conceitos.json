@@ -4962,6 +4962,116 @@
       "trilha": "bioquimica",
       "tambem_em": [],
       "cena": "modulacao"
+    },
+    {
+      "id": "energia-de-ativacao-enzimatica",
+      "nome": "Energia de ativação enzimática",
+      "definicao": "Altura da barreira entre o complexo ES e o estado de transição. A enzima a reduz com a energia de ligação, sem mudar ΔG'° nem K'eq da reação.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.2, Figs. 6-3 e 6-5 (p. 193 e 196; faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "energia"
+    },
+    {
+      "id": "estado-de-transicao-enzimatico",
+      "nome": "Estado de transição enzimático",
+      "definicao": "Arranjo de maior energia no caminho do substrato ao produto. A enzima se encaixa melhor nele do que no substrato, e é isso que o estabiliza e acelera a reação.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.2, Fig. 6-6 (p. 197; faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "energia"
+    },
+    {
+      "id": "complexo-enzima-substrato",
+      "nome": "Complexo enzima–substrato (ES)",
+      "definicao": "Espécie formada quando o substrato se liga ao sítio ativo. No estado estacionário, sua concentração fica constante enquanto o substrato é consumido.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.3 (p. 202–203)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "laboratorio"
+    },
+    {
+      "id": "constante-de-michaelis",
+      "nome": "Constante de Michaelis (Km)",
+      "definicao": "Concentração de substrato em que a velocidade inicial é metade de Vmax. Vale (k−1 + k2)/k1; só é a constante de dissociação do ES quando k2 é muito menor que k−1.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.3 (p. 203–205)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "laboratorio"
+    },
+    {
+      "id": "numero-de-renovacao",
+      "nome": "Número de renovação (kcat)",
+      "definicao": "Quantas moléculas de substrato cada sítio ativo converte por segundo com a enzima saturada. Vmax = kcat·[E]total; a catalase chega a 4 × 10⁷ s⁻¹.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Tab. 6-7 (p. 205)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "laboratorio"
+    },
+    {
+      "id": "grafico-lineweaver-burk",
+      "nome": "Gráfico de Lineweaver–Burk",
+      "definicao": "Gráfico de 1/v0 contra 1/[S], que dá uma reta: corta o eixo vertical em 1/Vmax e o horizontal em −1/Km. Distingue tipos de inibição, mas distorce o erro de [S] baixa.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Recuadro 6-1 (p. 204)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "laboratorio"
+    },
+    {
+      "id": "inibicao-competitiva",
+      "nome": "Inibição competitiva",
+      "definicao": "O inibidor se liga à enzima livre e compete com o substrato. Aumenta o Km aparente e não muda Vmax; o excesso de substrato a reverte.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.3, Fig. 6-17 e Tab. 6-9 (p. 210–212)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "inibicao"
+    },
+    {
+      "id": "inibicao-incompetitiva",
+      "nome": "Inibição incompetitiva",
+      "definicao": "O inibidor se liga só ao complexo ES. Reduz Vmax e Km pelo mesmo fator α', e no Lineweaver–Burk dá retas paralelas.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.3 e Tab. 6-9 (p. 211–212)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "inibicao"
+    },
+    {
+      "id": "inibicao-mista",
+      "nome": "Inibição mista",
+      "definicao": "O inibidor se liga à enzima livre e ao ES com afinidades diferentes (α ≠ α'). Muda Vmax e Km; se α = α', a clássica não competitiva, só Vmax cai.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.3, Eq. 6-30 e Tab. 6-9 (p. 212)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "inibicao"
+    },
+    {
+      "id": "triade-catalitica",
+      "nome": "Tríade catalítica",
+      "definicao": "Ser195, His57 e Asp102 da quimotripsina: a Ser ataca o substrato, a His atua como base e ácido gerais e a Asp orienta e estabiliza a His.",
+      "fonte": "Lehninger-7 (Nelson & Cox, Principios de Bioquímica, 7ª ed.), Cap. 6, Seção 6.4, Fig. 6-23 (p. 217–219; faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "enzimas-michaelis-menten",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "quimotripsina"
     }
   ]
 }

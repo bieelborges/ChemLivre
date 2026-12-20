@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Com excesso de p-nitrofenilacetato, a quimotripsina libera de início um p-nitrofenol por sítio ativo (explosão) e depois segue mais devagar. O que explica o perfil?",
+  "alternativas": [
+    {
+      "texto": "A acilação da Ser195 é rápida e a desacilação (hidrólise da acil-enzima) é o passo lento.",
+      "correta": true,
+      "porque": "O primeiro ciclo libera o primeiro produto rapidamente em cada sítio; os seguintes esperam a desacilação (Lehninger-7, p. 216)."
+    },
+    {
+      "texto": "A Ser195 é fosforilada de modo irreversível após o primeiro ciclo.",
+      "correta": false,
+      "porque": "Isso ocorreria com DIFP; aqui a acil-enzima é hidrolisada e a reação continua."
+    },
+    {
+      "texto": "O buraco do oxiânion desestabiliza o intermediário tetraédrico.",
+      "correta": false,
+      "porque": "Ele o estabiliza com pontes de H do esqueleto."
+    },
+    {
+      "texto": "A Asp102 ataca o carbono do C=O antes da Ser195.",
+      "correta": false,
+      "porque": "O nucleófilo é a Ser195; a Asp102 orienta a His57."
+    }
+  ],
+  "dicas": [
+    "Burst = muitos sítios fazendo um ciclo juntos.",
+    "Qual passo vem depois do primeiro produto?"
+  ],
+  "resolucao": "Acilação rápida (k2) e desacilação lenta (k3) dão amplitude ≈ [E]total e depois uma reta com a velocidade estacionária (Lehninger-7, p. 216).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Cap. 6, p. 216; escrita própria"
+  },
+  "modulo": "enzimas-michaelis-menten",
+  "revisao": "ia"
+}

@@ -1,0 +1,48 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada assinatura no gráfico de Lineweaver–Burk ao tipo de inibição reversível.",
+  "itens": [
+    {
+      "id": "i1",
+      "texto": "Retas que cruzam no eixo 1/v0; Km aparente aumenta e Vmax não muda"
+    },
+    {
+      "id": "i2",
+      "texto": "Retas paralelas; Km e Vmax aparentes caem pelo mesmo fator"
+    },
+    {
+      "id": "i3",
+      "texto": "Retas que cruzam fora dos eixos; Km e Vmax aparentes mudam"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a1",
+      "texto": "Inibição mista"
+    },
+    {
+      "id": "a2",
+      "texto": "Inibição competitiva"
+    },
+    {
+      "id": "a3",
+      "texto": "Inibição incompetitiva"
+    }
+  ],
+  "resposta": {
+    "i1": "a2",
+    "i2": "a3",
+    "i3": "a1"
+  },
+  "dicas": [
+    "Quem cruza no eixo 1/v0 tem o mesmo 1/Vmax.",
+    "Km/Vmax constante dá a mesma inclinação."
+  ],
+  "resolucao": "Com Vmax,ap = Vmax/α' e Km,ap = αKm/α': competitiva (α' = 1) mantém Vmax e aumenta Km; incompetitiva (α = 1) divide os dois por α', mantendo a inclinação; mista muda ambos de modo diferente (Lehninger-7, Cap. 6, Eq. 6-30 e Tab. 6-9, p. 212).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Cap. 6, Tab. 6-9 (p. 212); escrita própria"
+  },
+  "modulo": "enzimas-michaelis-menten",
+  "revisao": "ia"
+}

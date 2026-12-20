@@ -1,0 +1,52 @@
+{
+  "_leia": "Dados do módulo 3 de Bioquímica (enzimas-michaelis-menten). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/bioquimica-03-enzimas-michaelis-menten.ts. CONFERIDOS por mim no texto do acervo (Lehninger-7 = Nelson & Cox, Principios de Bioquímica, 7ª ed., Omega): Km = (k−1+k2)/k1 e dedução de Michaelis–Menten (p. 202–203); Lineweaver–Burk, Recuadro 6-1 (p. 204); Tab. 6-6 (Km, p. 204; linha da treonina desidratase ilegível, fora); Tab. 6-7 (kcat, p. 205); limite difusional 10^8–10^9 M⁻¹ s⁻¹ e Exemplo Prático 6-1 (p. 206); inibição Vmax,ap = Vmax/α' e Km,ap = αKm/α' (Eq. 6-30 e Tab. 6-9, p. 212); explosão pré-estacionária (burst) da quimotripsina (p. 216). Páginas das demais seções: faixa do contrato.",
+  "revisao": "ia",
+  "exemplo_pratico_6_1": {
+    "kcat_s": 600, "enzima_nM": 20, "s_uM": 40, "v0_uM_s": 9.6, "km_uM": 10,
+    "fonte": "Lehninger-7, Cap. 6, Exemplo Prático 6-1 (p. 206): kcat = 600 s⁻¹, [Et] = 20 nM, [S] = 40 µM, v0 = 9,6 µM s⁻¹ → Km = 10 µM."
+  },
+  "km_mM": [
+    { "enzima": "hexoquinase (cérebro)", "substrato": "ATP", "km_mM": 0.4 },
+    { "enzima": "hexoquinase (cérebro)", "substrato": "D-glicose", "km_mM": 0.05 },
+    { "enzima": "hexoquinase (cérebro)", "substrato": "D-frutose", "km_mM": 1.5 },
+    { "enzima": "anidrase carbônica", "substrato": "HCO₃⁻", "km_mM": 26 },
+    { "enzima": "quimotripsina", "substrato": "N-benzoiltirosinamida", "km_mM": 2.5 },
+    { "enzima": "β-galactosidase", "substrato": "D-lactose", "km_mM": 4.0 }
+  ],
+  "km_fonte": "Lehninger-7, Cap. 6, Tab. 6-6 (p. 204). A linha da treonina desidratase e o valor da glicil-tirosinil-glicina da quimotripsina saíram ilegíveis no OCR: [PENDENTE_FONTE].",
+  "kcat_s": [
+    { "enzima": "catalase", "substrato": "H₂O₂", "kcat_s": 40000000 },
+    { "enzima": "anidrase carbônica", "substrato": "HCO₃⁻", "kcat_s": 400000 },
+    { "enzima": "acetilcolinesterase", "substrato": "acetilcolina", "kcat_s": 14000 },
+    { "enzima": "β-lactamase", "substrato": "benzilpenicilina", "kcat_s": 2000 },
+    { "enzima": "fumarase", "substrato": "fumarato", "kcat_s": 800 },
+    { "enzima": "RecA (uma ATPase)", "substrato": "ATP", "kcat_s": 0.5 }
+  ],
+  "kcat_fonte": "Lehninger-7, Cap. 6, Tab. 6-7 (p. 205). Os valores foram lidos do OCR (catalase 40.000.000; anidrase 400.000; acetilcolinesterase 14.000; β-lactamase 2.000; fumarase 800; RecA 0,5).",
+  "limite_difusional_M1s1": { "min": 1e8, "max": 1e9, "fonte": "Lehninger-7, Cap. 6 (p. 206): limite controlado por difusão entre 10^8 e 10^9 M⁻¹ s⁻¹ (expoentes lidos do OCR)." },
+  "inibicao": {
+    "equacao": "v0 = Vmax[S] / (αKm + α'[S]), com α = 1 + [I]/KI e α' = 1 + [I]/KI'",
+    "efeitos": { "competitiva": "α' = 1: Vmax,ap = Vmax e Km,ap = αKm", "incompetitiva": "α = 1: Vmax,ap = Vmax/α' e Km,ap = Km/α'", "mista": "α ≠ α': Vmax,ap = Vmax/α' e Km,ap = αKm/α'", "nao_competitiva": "α = α': Vmax,ap = Vmax/α e Km,ap = Km" },
+    "fonte": "Lehninger-7, Cap. 6, Eq. 6-30 e Tab. 6-9 (p. 212); texto da p. 212 conferido: Vmax,ap = Vmax/α' e Km,ap = αKm/α'."
+  },
+  "quimotripsina": {
+    "triade": "Asp102, His57 e Ser195",
+    "ph_otimo_aprox": 8,
+    "fonte": "Lehninger-7, Cap. 6, Seção 6.4, Figs. 6-21 a 6-23 (p. 216–219; faixa do contrato). Burst: texto da p. 216 conferido (um produto por sítio ativo no primeiro ciclo; depois, o passo lento). Numeração dos resíduos e pH ótimo ≈ 8 são do contrato: [PENDENTE_FONTE] para a página exata.",
+    "passos": [
+      { "id": "livre", "titulo": "Enzima livre e substrato ligado", "texto": "O substrato (éster ou amida) encaixa no sítio; a Asp102 orienta a His57, e a His57 fica perto da hidroxila da Ser195." },
+      { "id": "ataque", "titulo": "Ataque da Ser195", "texto": "A His57 tira o H da Ser195, que fica mais nucleofílica e ataca o carbono do C=O do substrato." },
+      { "id": "tetraedrico1", "titulo": "Intermediário tetraédrico 1", "texto": "O oxigênio do C=O vira O⁻ e é estabilizado por pontes de H do buraco do oxiânion (N–H da cadeia principal)." },
+      { "id": "acilenzima", "titulo": "Acil-enzima", "texto": "A His57, agora ácido, doa o H ao grupo de saída, que sai (p-nitrofenol ou amina). Fica o éster covalente com a Ser195." },
+      { "id": "agua", "titulo": "Entra a água", "texto": "A água ocupa o lugar do grupo de saída; a His57 tira um H dela e o OH⁻ resultante ataca a acil-enzima." },
+      { "id": "tetraedrico2", "titulo": "Intermediário tetraédrico 2", "texto": "Novo intermediário tetraédrico, de novo com o O⁻ no buraco do oxiânion." },
+      { "id": "produto", "titulo": "Produto e enzima regenerada", "texto": "A His57 doa o H à Ser195, que se solta como álcool; o ácido carboxílico sai e a enzima volta ao início." }
+    ]
+  },
+  "energia": {
+    "fonte": "Lehninger-7, Cap. 6, Seção 6.2, Figs. 6-3, 6-5 e 6-6 (p. 193, 196–197; faixa do contrato). A enzima não altera K'eq nem ΔG'°; a energia de ligação ΔG_B paga a redução de ΔG‡. Alturas do desenho são ilustrativas (kJ/mol inventados): [PENDENTE_FONTE]."
+  },
+  "regulacao": {
+    "fonte": "Lehninger-7, Cap. 6, Seção 6.5 (p. 227–238; faixa do contrato): enzimas alostéricas têm curva sigmoide, fora de Michaelis–Menten. K0,5 e n do desenho são parametrização ilustrativa minha: [PENDENTE_FONTE]. Perfil de pH: Fig. 6-15 (p. 208) e Fig. 6-22 (p. 217), curva em sino por duas ionizações; pKa 6,0 e 10,0 do desenho são ilustrativos: [PENDENTE_FONTE]."
+  }
+}
