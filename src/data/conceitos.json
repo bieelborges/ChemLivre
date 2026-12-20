@@ -4599,6 +4599,116 @@
       "trilha": "fisico-quimica",
       "tambem_em": [],
       "cena": "joule-thomson"
+    },
+    {
+      "id": "processo-espontaneo",
+      "nome": "Processo espontâneo",
+      "definicao": "Mudança que ocorre sem trabalho externo, no sentido em que a energia e a matéria se dispersam. Em sistema isolado, ΔS_total ≥ 0; a T e p constantes, ΔG ≤ 0.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.1, faixa p. 76–82",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "entropia",
+      "nome": "Entropia",
+      "definicao": "Medida da dispersão de energia e matéria: dS = dq_rev/T (termodinâmica) e S = k_B ln W (estatística), com W o número de microestados.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 3.1–3.2, p. 78–82; Cap. 16 (Boltzmann), faixa p. 575",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "ciclo-de-carnot",
+      "nome": "Ciclo de Carnot",
+      "definicao": "Ciclo reversível de duas isotermas e duas adiabáticas. Rendimento η = 1 − T_fria/T_quente, e ∮dq_rev/T = 0.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.1, p. 82–86 (faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "desigualdade-de-clausius",
+      "nome": "Desigualdade de Clausius",
+      "definicao": "dS ≥ dq/T: a igualdade vale só em mudanças reversíveis; em processos irreversíveis a entropia total aumenta.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.2, p. 86–87 (faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "regra-de-trouton",
+      "nome": "Regra de Trouton",
+      "definicao": "Muitos líquidos têm ΔvapS ≈ 85 J K⁻¹ mol⁻¹ no ponto de ebulição normal; líquidos associados, como a água (109,1), passam disso.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.3, p. 88–89, Synoptic Tab. 3.2 e Ilustração 3.3 (conferidas)",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "trouton"
+    },
+    {
+      "id": "terceira-lei-da-termodinamica",
+      "nome": "Terceira lei da termodinâmica",
+      "definicao": "A entropia de um cristal perfeito vai a zero quando T → 0. Permite tabelar entropias absolutas por ∫C_p/T dT mais as transições.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.4, p. 92–94; Ilustração 3.4 (N₂, conferida)",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "trouton"
+    },
+    {
+      "id": "energia-de-helmholtz",
+      "nome": "Energia de Helmholtz",
+      "definicao": "A = U − TS. A T e V constantes, o sentido espontâneo é ΔA ≤ 0 e |ΔA| é o trabalho máximo obtível.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.5, p. 94–98; Exemplo 3.4, p. 98 (conferido)",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "trabalho-maximo"
+    },
+    {
+      "id": "energia-de-gibbs",
+      "nome": "Energia de Gibbs",
+      "definicao": "G = H − TS. A T e p constantes, a reação é espontânea se ΔG < 0, e |ΔG| é o trabalho máximo de não expansão.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 3.5–3.6, p. 95–100; Exemplo 3.5 e Tab. 3.4 (conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "gibbs-quadrantes"
+    },
+    {
+      "id": "equacao-de-gibbs-helmholtz",
+      "nome": "Equação de Gibbs–Helmholtz",
+      "definicao": "(∂(G/T)/∂T)_p = −H/T². Com ΔH constante, ΔG/T varia linearmente com 1/T e dá ΔG em outra temperatura.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.8, p. 107–108 (faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "gibbs-quadrantes"
+    },
+    {
+      "id": "fugacidade",
+      "nome": "Fugacidade",
+      "definicao": "Pressão efetiva f = φp que, no lugar de p, mantém G_m = G° + RT ln(f/p°) para um gás real.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.9 e Further information 3.2, p. 111–112 (faixa do contrato); Tab. 3.6 não conferida",
+      "revisao": "ia",
+      "modulo_principal": "segunda-lei-entropia-e-gibbs",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "pressao"
     }
   ]
 }

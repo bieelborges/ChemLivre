@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "A 298 K, 1 mol de N₂(g) e 1 mol de H₂O(l) são comprimidos isotermicamente de 1 bar a 100 bar. Que afirmação está correta?",
+  "alternativas": [
+    {
+      "texto": "G_m cresce nos dois, mas muito mais no gás (≈ RT ln 100 ≈ 11,4 kJ/mol) do que no líquido (< 0,3 kJ/mol).",
+      "correta": true,
+      "porque": "(∂G/∂p)_T = V > 0 sempre; como V_m do gás é ≈ 1000 vezes o do líquido, o aumento do gás é muito maior."
+    },
+    {
+      "texto": "G_m diminui, porque dG = −S dT.",
+      "correta": false,
+      "porque": "−S dT é o termo da temperatura; a T constante, dG = V dp, e V > 0."
+    },
+    {
+      "texto": "No líquido a variação é exatamente zero, porque ele é incompressível.",
+      "correta": false,
+      "porque": "Mesmo com V constante, ΔG ≈ V_mΔp ≠ 0; é só pequena."
+    },
+    {
+      "texto": "ΔG_m = RT ln(p_f/p_i) vale também para a água líquida.",
+      "correta": false,
+      "porque": "Essa expressão vem de V_m = RT/p, que só vale para gás perfeito."
+    }
+  ],
+  "dicas": [
+    "dG = V dp − S dT.",
+    "Compare os volumes molares."
+  ],
+  "resolucao": "Gás perfeito: ΔG_m = RT ln(p_f/p_i) = 8,314 × 298 × ln 100 ≈ 11,4 kJ/mol. Água: V_mΔp ≈ 18×10⁻⁶ × 99×10⁵ ≈ 0,18 kJ/mol (Atkins, Seção 3.9, Eq. 3.56–3.57 e Ilustração 3.10, conferidas).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.9 (Eq. 3.56–3.57 e Ilustração 3.10, conferidas)"
+  },
+  "modulo": "segunda-lei-entropia-e-gibbs",
+  "revisao": "ia"
+}

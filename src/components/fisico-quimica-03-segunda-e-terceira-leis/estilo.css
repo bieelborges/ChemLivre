@@ -1,0 +1,9 @@
+.fq3.bloco { display: grid; gap: var(--espaco-3); min-width: 0; }
+.fq3.bloco svg { width: 100%; height: auto; }
+.fq3 .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
+.fq3 .rot { font-size: 10px; fill: var(--texto); }
+.fq3 .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+.fq3 .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+.fq3 .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
+.fq3 .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+.fq3 .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }

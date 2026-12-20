@@ -1,0 +1,136 @@
+---
+numero: 3
+titulo: "Segunda e terceira leis: entropia e energia de Gibbs"
+area: redox
+resumo: "Do ciclo de Carnot à contagem de microestados, da regra de Trouton ao ΔG = ΔH − TΔS: por que as mudanças têm sentido."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 3 da trilha Físico-Química, formato "visual primeiro" (contrato: docs/contratos/fisico-quimica-03-segunda-e-terceira-leis.md).
+  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Synoptic Tab. 3.2 e Ilustração 3.3 (p. 88–89), Ilustração 3.4 do N₂ (p. 92–93), Exemplos 3.4 e 3.5 (p. 98–99), Self-tests 3.7–3.9, Synoptic Tab. 3.4 (p. 100), Eq. 3.56–3.57 e Ilustração 3.10 (Seção 3.9).
+  Demais seções por faixa do contrato. Números: src/data/fisico-quimica-03-segunda-e-terceira-leis.json. Modelo: src/lib/fisico-quimica-03-segunda-e-terceira-leis.ts.
+  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Aqui entram só 6 dos 12 líquidos da Tab. 3.2 (os da tabela resumida do capítulo); a Tab. 3.6 (fugacidade do N₂) não foi lida: fora. (4) Âncora em 2 painéis (p–V e T–S) e Boltzmann numa cena própria, em vez de abas. (5) A curva C_p/T do contrato virou os degraus da entropia do N₂ (Ilustração 3.4). (6) O diagrama de quadrantes usa valores de exemplo, não de reação real. (7) V_m da água líquida (18 cm³/mol): [PENDENTE_FONTE]. (8) Previsões e controles por botões, sem campo de texto.
+*/}
+
+import CarnotMaquina from '../../components/fisico-quimica-03-segunda-e-terceira-leis/CarnotMaquina.svelte';
+import MicroestadosBoltzmann from '../../components/fisico-quimica-03-segunda-e-terceira-leis/MicroestadosBoltzmann.svelte';
+import TroutonENitrogenio from '../../components/fisico-quimica-03-segunda-e-terceira-leis/TroutonENitrogenio.svelte';
+import TrabalhoMaximo from '../../components/fisico-quimica-03-segunda-e-terceira-leis/TrabalhoMaximo.svelte';
+import GibbsQuadrantes from '../../components/fisico-quimica-03-segunda-e-terceira-leis/GibbsQuadrantes.svelte';
+import GibbsPressao from '../../components/fisico-quimica-03-segunda-e-terceira-leis/GibbsPressao.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+**Convenção deste módulo:** S em J K⁻¹ (molar: J K⁻¹ mol⁻¹); estado padrão 1 bar. Espontâneo: ΔS<sub>total</sub> ≥ 0 num sistema isolado; ΔA ≤ 0 a T e V constantes; ΔG ≤ 0 a T e p constantes (sem trabalho de não expansão).
+
+<Cena id="visao" titulo="Uma máquina ideal e seu limite" ancora>
+  <CarnotMaquina
+    client:visible
+    descricao="Dois diagramas do ciclo de Carnot de um mol de gás perfeito: pressão contra volume, com duas isotermas e duas adiabáticas, e temperatura contra entropia, um retângulo. Botões escolhem as temperaturas dos reservatórios e destacam cada uma das quatro etapas. Antes de ver, você prevê se cortar a temperatura fria pela metade dobra o rendimento. Depois aparecem o calor absorvido e rejeitado, o trabalho líquido, o rendimento e a soma de q sobre T, que vale zero."
+  />
+  <Legenda>
+    No <Termo id="ciclo-de-carnot">ciclo de Carnot</Termo> o rendimento é η = 1 − T<sub>fria</sub>/T<sub>quente</sub>. Como a soma q/T no ciclo é nula, a <Termo id="entropia">entropia</Termo> é função de estado.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler a figura">
+    **Sistema.** 1 mol de gás perfeito monoatômico (γ = 5/3), de 1 a 3 dm³ na isoterma quente. No plano T–S o ciclo é um retângulo: a área é o trabalho líquido.
+
+    **Ideia.** Calor só vira trabalho se parte dele for entregue ao frio. Um <Termo id="processo-espontaneo">processo espontâneo</Termo> dispersa energia; a <Termo id="desigualdade-de-clausius">desigualdade de Clausius</Termo> (dS ≥ dq/T) mostra que a igualdade só vale no limite reversível *(Atkins, Seções 3.1–3.2, faixa p. 76–87)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="microestados" titulo="Por que o gás se espalha: contar arranjos">
+  <MicroestadosBoltzmann
+    client:visible
+    descricao="Duas caixas com vinte partículas e botões para movê-las de uma caixa à outra. Um gráfico de barras mostra a entropia relativa de cada divisão, de zero a vinte partículas na esquerda, com pico em dez. Antes de ver, você prevê o arranjo mais provável. Depois aparecem o número de microestados W e a entropia de Boltzmann."
+  />
+  <Legenda>
+    Na fórmula de Boltzmann, S = k<sub>B</sub> ln W, W conta os microestados. A divisão meio a meio tem o maior W, então o gás se espalha sozinho.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Contagem.** W = N!/[n<sub>A</sub>!(N − n<sub>A</sub>)!]. Com N = 20: W(20, 0) = 1 e W(10, 10) = 184 756.
+
+    **Constante.** k<sub>B</sub> = 1,380649 × 10⁻²³ J K⁻¹ (SI 2019). Em moles de partículas, o fator vira R *(Atkins, Cap. 16, faixa p. 561–576)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="trouton" titulo="Evaporar, congelar e a terceira lei">
+  <TroutonENitrogenio
+    client:visible
+    descricao="Duas figuras escolhidas por botões. A primeira é um gráfico de barras da entropia de vaporização de seis líquidos, com uma linha em 85 joules por kelvin por mol; antes de ver, você prevê se a água fica abaixo, perto ou acima do benzeno. A segunda mostra, em barras cumulativas, as nove contribuições que somam a entropia molar do nitrogênio a 298 kelvin, 192,06 joules por kelvin por mol."
+  />
+  <Legenda>
+    Pela <Termo id="regra-de-trouton">regra de Trouton</Termo>, Δ<sub>vap</sub>S ≈ 85 J K⁻¹ mol⁻¹. Pela <Termo id="terceira-lei-da-termodinamica">terceira lei</Termo>, S parte de zero em 0 K e soma ∫C<sub>p</sub>/T dT e as transições.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vêm os números">
+    **Tab. 3.2.** Benzeno 87,2; CCl₄ 85,8; ciclo-hexano 85,1; H₂S 87,9; metano 73,2; água 109,1 J K⁻¹ mol⁻¹ *(Atkins, p. 88, conferida; os outros 6 líquidos da Data section não foram lidos)*.
+
+    **Uso.** Br₂, T<sub>b</sub> = 332,4 K: Δ<sub>vap</sub>H ≈ 28 kJ/mol, contra 29,45 experimental *(Ilustração 3.3, p. 89)*. Etano (−88,6 °C): ≈ 16 kJ/mol *(Self-test 3.3)*.
+
+    **N₂.** Os nove termos vêm da Ilustração 3.4 (p. 92–93). O OCR trouxe "6043" para a transição a 35,61 K; li 6,43, porque só assim a soma fecha em 192,06.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="trabalho-maximo" titulo="Quanto trabalho uma reação pode render?">
+  <TrabalhoMaximo
+    client:visible
+    descricao="Gráfico de barras com a entalpia, a energia interna, a energia de Helmholtz e a energia de Gibbs de uma reação de combustão, a glicose ou o metano, a 298 ou 310 kelvin. Antes de ver, você prevê se o trabalho máximo é menor, igual ou maior que o calor a volume constante. Depois aparecem as barras e o termo T vezes a variação de entropia."
+  />
+  <Legenda>
+    A <Termo id="energia-de-helmholtz">energia de Helmholtz</Termo> (A = U − TS) dá o trabalho máximo total; a <Termo id="energia-de-gibbs">energia de Gibbs</Termo> (G = H − TS), o trabalho máximo de não expansão.
+  </Legenda>
+  <EntendaMelhor titulo="Os exemplos do livro">
+    **Glicose.** Δ<sub>r</sub>H = −2808 kJ/mol e Δ<sub>r</sub>S = +182,4 J K⁻¹ mol⁻¹. A 298 K, Δ<sub>r</sub>A = −2862 kJ (Ex. 3.4, p. 98); a 310 K, Δ<sub>r</sub>G = −2865 kJ/mol (Ex. 3.5, p. 99).
+
+    **Metano.** Δ<sub>r</sub>S = −243 J K⁻¹ mol⁻¹: |w<sub>máx</sub>| ≈ 813 kJ (A) e 818 kJ (G), menos que o calor de 890 kJ *(Self-tests 3.7 e 3.8)*. Pela Tab. 3.4 (p. 100): −394,4 + 2(−237,1) − (−50,7) = −818 kJ/mol.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="gibbs-quadrantes" titulo="Quatro combinações de sinais">
+  <GibbsQuadrantes
+    client:visible
+    descricao="Gráfico de ΔG contra a temperatura, uma reta, para quatro combinações de sinais de ΔH e ΔS escolhidas por botões. Outros botões escolhem a temperatura. Antes de ver, você prevê se o processo é espontâneo; depois aparecem o ponto sobre a reta, o valor de ΔG, a temperatura de inversão quando existe e o ΔG a 600 kelvin pela equação de Gibbs-Helmholtz."
+  />
+  <Legenda>
+    Em ΔG = ΔH − TΔS, a entalpia manda a baixa temperatura e a entropia manda a alta. A <Termo id="equacao-de-gibbs-helmholtz">equação de Gibbs–Helmholtz</Termo> leva ΔG de uma temperatura a outra.
+  </Legenda>
+  <EntendaMelhor titulo="Quando há inversão">
+    **T<sub>inv</sub>** = ΔH/ΔS só existe se ΔH e ΔS têm o mesmo sinal. Exemplo da questão 2: +96 kJ e +240 J K⁻¹ dão 400 K.
+
+    **Aviso.** Os valores da figura são de exemplo. Com ΔH constante: ΔG(T₂)/T₂ = ΔG(T₁)/T₁ + ΔH(1/T₂ − 1/T₁) *(Atkins, Seções 3.6 e 3.8, p. 100 e 107–108, faixa)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pressao" titulo="Energia de Gibbs e pressão">
+  <GibbsPressao
+    client:visible
+    descricao="Duas barras horizontais comparam o aumento da energia de Gibbs molar de um gás perfeito e o da água líquida quando a pressão sobe de 1 bar para 2, 10 ou 100 bar a 298 kelvin. Antes de ver, você prevê quantas vezes o aumento do gás supera o do líquido. Depois aparecem os valores em quilojoules por mol e a razão."
+  />
+  <Legenda>
+    Como dG = V dp − S dT, a T constante G sobe com p, e muito mais num gás. A <Termo id="fugacidade">fugacidade</Termo> (f = φp) estende a forma do gás perfeito aos gases reais.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Gás perfeito.** ΔG<sub>m</sub> = RT ln(p<sub>f</sub>/p<sub>i</sub>): dez vezes mais pressão somam ≈ 6 kJ/mol; vapor de água de 1,0 a 2,0 bar, +1,7 kJ/mol *(Eq. 3.56–3.57 e Self-test 3.13, Seção 3.9)*.
+
+    **Condensada.** ΔG<sub>m</sub> ≈ V<sub>m</sub>Δp, uns poucos joules por mol a 1 bar de diferença. V<sub>m</sub> = 18 cm³/mol: [PENDENTE_FONTE]. A tabela de fugacidade do N₂ (Tab. 3.6) não foi lida.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Módulo 4:** potencial químico e equilíbrio de fases, onde G de cada componente decide quem vence.
+- Relações de Maxwell, entropias residuais (CO, gelo) e cálculo de fugacidade de misturas: versão futura.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="segunda-lei-entropia-e-gibbs-01" numero={1} />
+<Questao id="segunda-lei-entropia-e-gibbs-02" numero={2} />
+<Questao id="segunda-lei-entropia-e-gibbs-03" numero={3} />
+<Questao id="segunda-lei-entropia-e-gibbs-04" numero={4} />
+<Questao id="segunda-lei-entropia-e-gibbs-05" numero={5} />
+
+## Referências
+
+- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Tab. 3.2, Ilustrações 3.3, 3.4 e 3.10, Exemplos 3.4 e 3.5, Self-tests 3.7–3.9 e 3.13 e Tab. 3.4 conferidos no texto; demais seções do Cap. 3 por faixa de páginas.

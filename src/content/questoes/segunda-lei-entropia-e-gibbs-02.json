@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um composto cristalino decompõe-se de modo endotérmico (Δ_rH° = +96,0 kJ/mol) com ganho de entropia (Δ_rS° = +240 J K⁻¹ mol⁻¹), valores supostos constantes com T. Em que faixa de temperatura a reação passa a ser espontânea a 1 bar?",
+  "alternativas": [
+    {
+      "texto": "Acima de 400 K (≈ 127 °C).",
+      "correta": true,
+      "porque": "T_inv = ΔH/ΔS = 96 000/240 = 400 K. Acima dela, −TΔS (negativo) supera +ΔH e ΔG < 0."
+    },
+    {
+      "texto": "Em qualquer temperatura, porque ΔS > 0.",
+      "correta": false,
+      "porque": "Ignora o termo entálpico: em T baixa, +ΔH domina e ΔG > 0."
+    },
+    {
+      "texto": "Acima de 0,40 K.",
+      "correta": false,
+      "porque": "Esqueceu de converter kJ em J: 96,0/240 dá 0,40 apenas porque as unidades não batem."
+    },
+    {
+      "texto": "Abaixo de 400 K, porque ΔG > 0 ali.",
+      "correta": false,
+      "porque": "ΔG > 0 significa não espontânea no sentido escrito; abaixo de 400 K vale a reação inversa."
+    }
+  ],
+  "dicas": [
+    "Espontânea quando ΔG = ΔH − TΔS < 0.",
+    "Use ΔH em J."
+  ],
+  "resolucao": "ΔG = 96 000 − T·240 < 0 ⇒ T > 400 K (Atkins, Seção 3.6, p. 100: ΔrG° = ΔrH° − TΔrS°).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.6 (p. 100); dados inventados para o exercício"
+  },
+  "modulo": "segunda-lei-entropia-e-gibbs",
+  "revisao": "ia"
+}

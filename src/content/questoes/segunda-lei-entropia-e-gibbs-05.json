@@ -1,0 +1,44 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Complete as lacunas sobre entropia e critérios de equilíbrio.",
+  "lacunas": [
+    {
+      "rotulo": "No ciclo de Carnot reversível, a soma q/T das quatro etapas vale…",
+      "opcoes": [
+        "zero",
+        "positiva",
+        "negativa"
+      ],
+      "correta": "zero"
+    },
+    {
+      "rotulo": "Com N partículas em duas caixas, W é máximo quando…",
+      "opcoes": [
+        "metade em cada caixa",
+        "todas numa caixa",
+        "há uma só na esquerda"
+      ],
+      "correta": "metade em cada caixa"
+    },
+    {
+      "rotulo": "A T e p constantes, o processo é espontâneo quando…",
+      "opcoes": [
+        "ΔG < 0",
+        "ΔA < 0",
+        "ΔS_sistema < 0"
+      ],
+      "correta": "ΔG < 0"
+    }
+  ],
+  "dicas": [
+    "S = k_B ln W.",
+    "G = H − TS."
+  ],
+  "resolucao": "O ciclo reversível tem ∮dq_rev/T = 0 (S é função de estado). W = N!/(n_A!(N−n_A)!) é máximo em n_A = N/2. A T e p constantes o critério é ΔG ≤ 0; a T e V constantes, ΔA ≤ 0 (Atkins, Seções 3.1, 3.5 e 3.6; Cap. 16, faixa p. 575).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 3.1 e 3.5–3.6 (faixas do contrato)"
+  },
+  "modulo": "segunda-lei-entropia-e-gibbs",
+  "revisao": "ia"
+}

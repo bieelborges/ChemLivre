@@ -1,0 +1,21 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma máquina térmica reversível usa um reservatório frio fixo a 300 K e hoje rende 40 % (η = 0,40). Para o rendimento de Carnot chegar a 60 %, qual deve ser a temperatura do reservatório quente?",
+  "min": 300,
+  "max": 1200,
+  "passo": 10,
+  "unidade": "K",
+  "resposta": 750,
+  "tolerancia": 15,
+  "dicas": [
+    "η = 1 − T_fria/T_quente; isole T_quente.",
+    "Para η = 0,60, T_fria/T_quente = 0,40."
+  ],
+  "resolucao": "T_quente = 300/(1 − 0,60) = 750 K (hoje: 300/0,60 = 500 K). O rendimento depende só da razão das temperaturas, e nunca chega a 100 % com T_fria > 0 (Atkins, Seção 3.1, faixa p. 82–86).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 3.1 (faixa p. 82–86)"
+  },
+  "modulo": "segunda-lei-entropia-e-gibbs",
+  "revisao": "ia"
+}

@@ -1,0 +1,43 @@
+{
+  "_leia": "Dados do módulo 3 de Físico-Química (segunda-lei-entropia-e-gibbs). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/fisico-quimica-03-segunda-e-terceira-leis.ts. CONFERIDOS por mim no texto do acervo: Atkins & de Paula, Physical Chemistry, 8ª ed. (2006): Synoptic Tab. 3.2 (p. 88), Ilustração 3.3 (p. 89), Ilustração 3.4 (N₂, p. 92–93), Exemplos 3.4 (p. 98) e 3.5 (p. 99), Synoptic Tab. 3.4 (p. 100), Ilustração 3.7 e Self-tests 3.7–3.9 (p. 98–100), Ilustração 3.10 e Eq. 3.56–3.57 (Seção 3.9). Páginas das demais seções: faixa do contrato. Os 12 líquidos da Tab. 3.2 da Data section e a Tab. 3.6 (fugacidade do N₂) não foram lidos: fora.",
+  "revisao": "ia",
+  "entropias_vaporizacao": {
+    "unidades": "ΔvapH°/(kJ mol⁻¹), θb/°C, ΔvapS°/(J K⁻¹ mol⁻¹), no ponto de ebulição normal",
+    "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Synoptic Tab. 3.2, p. 88 (conferida; 6 dos 12 líquidos da Data section)",
+    "liquidos": {
+      "benzeno": { "nome": "Benzeno", "dH": 30.8, "tb": 80.1, "dS": 87.2, "associado": false },
+      "ccl4": { "nome": "Tetracloreto de carbono", "dH": 30.0, "tb": 76.7, "dS": 85.8, "associado": false },
+      "ciclo_hexano": { "nome": "Ciclo-hexano", "dH": 30.1, "tb": 80.7, "dS": 85.1, "associado": false },
+      "h2s": { "nome": "Sulfeto de hidrogênio", "dH": 18.7, "tb": -60.4, "dS": 87.9, "associado": false },
+      "metano": { "nome": "Metano", "dH": 8.18, "tb": -161.5, "dS": 73.2, "associado": false },
+      "agua": { "nome": "Água", "dH": 40.7, "tb": 100.0, "dS": 109.1, "associado": true }
+    }
+  },
+  "trouton_constante_J_K_mol": 85,
+  "entropia_N2_298K": {
+    "unidades": "S/(J K⁻¹ mol⁻¹): contribuições para a entropia molar do N₂(g) a 298,15 K",
+    "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Ilustração 3.4 (Seção 3.4, p. 92–93, conferida; o OCR traz '6043' para a transição a 35,61 K, lido como 6,43 porque a soma fecha em 192,06)",
+    "etapas": [
+      { "rotulo": "Extrapolação de Debye (0–10 K)", "S": 1.92 },
+      { "rotulo": "Integração de 10 a 35,61 K", "S": 25.25 },
+      { "rotulo": "Transição de fase a 35,61 K", "S": 6.43 },
+      { "rotulo": "Integração de 35,61 a 63,14 K", "S": 23.38 },
+      { "rotulo": "Fusão a 63,14 K", "S": 11.42 },
+      { "rotulo": "Integração de 63,14 a 77,32 K", "S": 11.41 },
+      { "rotulo": "Vaporização a 77,32 K", "S": 72.13 },
+      { "rotulo": "Integração de 77,32 a 298,15 K", "S": 39.20 },
+      { "rotulo": "Correção de gás imperfeito", "S": 0.92 }
+    ],
+    "total": 192.06
+  },
+  "reacoes": {
+    "fonte": "ΔrH° de Atkins & de Paula, 8ª ed., Tab. 2.5 (p. 993–994) e Exemplos 3.4–3.5 (p. 98–99); ΔrS° dos Exemplos 3.4–3.5 e do Self-test 3.8 (p. 99); ΔfG° da Synoptic Tab. 3.4 (p. 100). Todos conferidos.",
+    "glicose": { "nome": "Oxidação da glicose", "equacao": "C₆H₁₂O₆(s) + 6 O₂(g) → 6 CO₂(g) + 6 H₂O(l)", "dH_kJ": -2808, "dS_J_K": 182.4, "deltaNuGas": 0 },
+    "metano": { "nome": "Combustão do metano", "equacao": "CH₄(g) + 2 O₂(g) → CO₂(g) + 2 H₂O(l)", "dH_kJ": -890, "dS_J_K": -243, "deltaNuGas": -2 },
+    "formacao_dG_kJ": { "CH4_g": -50.7, "CO2_g": -394.4, "H2O_l": -237.1, "NH3_g": -16.5, "NaCl_s": -384.1 }
+  },
+  "pressao_e_gibbs": {
+    "nota": "Gás perfeito: G_m(p) = G° + RT ln(p/p°) (Eq. 3.57); p aumentada dez vezes a temperatura ambiente soma RT ln 10 ≈ 6 kJ/mol; Self-test 3.13: vapor de água de 1,0 a 2,0 bar a 298 K, +1,7 kJ/mol. Fase condensada: ΔG ≈ VmΔp (Ilustração 3.10, Seção 3.9). Volumes molares de líquidos e sólidos usados nas figuras: água 18 cm³/mol é valor comum; [PENDENTE_FONTE] para a página.",
+    "Vm_agua_liquida_cm3": 18
+  }
+}
