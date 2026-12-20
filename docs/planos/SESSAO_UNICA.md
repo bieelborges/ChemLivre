@@ -17,7 +17,7 @@
 
 ## Bloco 1 — equipamentos (feedback de 20/12/2026; um por vez, conferir no navegador via `ferramentas/capturar-equipamento.mjs`)
 - [x] 1.1 Transversal: visor com valores (ex.: `A = 0,100`) sobreposto à peça nos equipamentos que tiverem; e **botão no fim da página**: "Ver outros equipamentos" + link para a bancada que usa o aparelho (usar `src/data/equipamentos/` e os dados das bancadas; sem texto longo).
-- [ ] 1.2 FTIR: consertar o arrastar do espelho móvel ao longo do trilho e a chave "um só número de onda / vários". Teste de modelo primeiro.
+- [x] 1.2 FTIR: consertar o arrastar do espelho móvel ao longo do trilho e a chave "um só número de onda / vários". Teste de modelo primeiro.
 - [ ] 1.3 CG-FID: monitor em pé, como monitor de PC (tela vertical sobre base), com o cromatograma.
 - [ ] 1.4 pHmetro, foco no **eletrodo**: variar a solução (tampão, ácido, base, água…) e o visor estabilizar aos poucos; lupa molecular junto ao bulbo de vidro (camada hidratada, H⁺ e Na⁺; `three-quarks` ou SVG animado); botões de calibração e de modo no aparelho (pH, mV, condutividade em µS/cm; atenção: μS = microsiemens); temperatura que altera a inclinação de Nernst (fator 0,05916 V a 25 °C). Dados com fonte (Skoog/Harris, página impressa) ou `[PENDENTE_FONTE]`.
 - [ ] 1.5 Espectrômetro de massas: espectros **reais** de compostos conhecidos para analisar o espectro (pico molecular, M+1, fragmentos). Fonte: NIST Chemistry WebBook e/ou MassBank (verificar licença; registrar em `/creditos`; sem copiar tabela inteira sem licença, usar os picos principais com citação). Interação: tocar no pico e ver o fragmento perdido; escolher o composto no próprio aparelho (frasco/amostrador), sem `<select>`.

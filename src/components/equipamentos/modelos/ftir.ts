@@ -122,7 +122,7 @@ export const ftir: Modelo = (ctx) => {
     const estado = `Agora: Δx = ${fmt(dx, 4)} mm → δ = 2Δx = ${fmt(retardoMm() * 1000, 1)} µm; I/I₀ = ${fmt(intensidade(), 2)}. ${fase()}`;
     switch (id) {
       case 'espelho_movel_mancal': case 'divisor_feixe_kbr': case 'espelho_fixo': case 'detector_dtgs':
-        return estado + (id === 'espelho_movel_mancal' ? ' O curso do espelho está muito exagerado no desenho (1 mm = 6 cm na figura). Arraste o espelho ao longo do trilho.' : '');
+        return estado + (id === 'espelho_movel_mancal' ? ' O curso do espelho está muito exagerado no desenho (1 mm = 24 cm na figura). Arraste o espelho ao longo do trilho.' : '');
       case 'processador_fft':
         return `${estado} O computador registra o valor de I a cada marca do laser (λ = 632,8 nm, ν̃ ≈ ${fmt(m.laser_numero_onda_cm, 0)} cm⁻¹) e calcula o espectro a partir da curva inteira.`;
       case 'laser_hene':

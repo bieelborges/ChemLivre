@@ -25,7 +25,7 @@ const ZB = cm(4.8); // altura do feixe infravermelho
 const ZL = ZB + cm(1.5); // altura do feixe do laser
 const XF = cm(-20), XC = cm(-14.5), XS = cm(-6), XM = cm(8); // fonte, colimador, divisor, face do espelho móvel
 const YF = cm(-8), YATR = cm(5), YDET = cm(9.2); // espelho fixo, ATR, detector
-const MOV_POR_MM = cm(6); // exagero: 1 mm de Δx = 6 cm no desenho (±0,25 mm → ±1,5 cm)
+const MOV_POR_MM = cm(24); // exagero: 1 mm de Δx = 24 cm no desenho (±0,25 mm → ±6 cm, cabe no trilho)
 
 const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], painelCtrl: [0, 55, 0], lateral: [120, 0, 0], divisor: [0, 0, 110], atr: [0, 0, 70], placa: [0, 0, 60] };
 
@@ -164,8 +164,8 @@ const { chave, texto } = criarControles({ k, G, P, at, S, L, cm });
   c += S(k.slabOf({ x: x0 + cm(0.8), y: y + cm(0.9), w: x1 - x0 - cm(1.6), d: cm(0.3), r: 0.5 }, cm(6.2) + 8, cm(2.2), P, 2), { tone: 'lo' });
   c += texto([(x0 + x1) / 2, y + cm(1.4), cm(7.2) + 8], 'δ = 0,0 µm', { size: 6.5, saida: 'delta' });
   c += chave('modo', 'mono', 'multi', (x0 + x1) / 2, cm(4) + 8, y + cm(0.9));
-  c += texto([(x0 + x1) / 2 - cm(3.2), y + cm(1.4), cm(2.4) + 8], '1 ν̃', { size: 6.5, saida: 'modo_a' });
-  c += texto([(x0 + x1) / 2 + cm(3.2), y + cm(1.4), cm(2.4) + 8], '3 ν̃', { size: 6.5, saida: 'modo_b' });
+  c += texto([(x0 + x1) / 2 - cm(3.4), y + cm(1.4), cm(3.7) + 8], '1 ν̃', { size: 6.5, saida: 'modo_a' });
+  c += texto([(x0 + x1) / 2 + cm(3.4), y + cm(1.4), cm(3.7) + 8], '3 ν̃', { size: 6.5, saida: 'modo_b' });
   peca('espelho_movel_mancal', c, { ex: EXP.painelCtrl, ordem: 45 });
 }
 
