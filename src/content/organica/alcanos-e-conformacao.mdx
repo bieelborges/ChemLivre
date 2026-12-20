@@ -31,7 +31,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <NewmanEnergia
     client:visible
     modo="etano"
-    descricao="Um desenho de projeção de Newman do etano, olhando ao longo da ligação carbono-carbono, e um gráfico de energia por ângulo. Um controle desliza o ângulo de 0 a 360 graus em passos de 15. Dois botões levam à conformação alternada e à eclipsada. Um quadro diz o nome da conformação e a energia: zero na alternada e 12 quilojoules por mol na eclipsada."
+    descricao="Um desenho de projeção de Newman do etano, olhando ao longo da ligação carbono-carbono, e um gráfico de energia por ângulo. Arrastando a ligação de trás no próprio desenho, ou com as setas do teclado, o ângulo muda de 0 a 360 graus em passos de 15; tocar num ponto da curva leva à conformação alternada ou à eclipsada. Um quadro diz o nome da conformação e a energia: zero na alternada e 12 quilojoules por mol na eclipsada."
   />
   <Legenda>
     Na <Termo id="projecao-de-newman">projeção de Newman</Termo> olhamos ao longo da ligação C–C. A forma alternada é a mais estável; a eclipsada custa 12 kJ/mol, a <Termo id="tensao-torsional-e-esterica">tensão torsional</Termo>: três interações H/H de 4,0.
@@ -49,7 +49,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <NewmanEnergia
     client:visible
     modo="butano"
-    descricao="Mesma projeção de Newman, agora para o butano, olhando a ligação entre os carbonos 2 e 3. Um controle gira o ângulo entre os dois grupos metila de 0 a 360 graus. Quatro botões levam às conformações anti, gauche, eclipsada metila com hidrogênio e eclipsada metila com metila. Um quadro mostra o nome e a energia, de zero na anti a 19 quilojoules por mol na eclipsada metila com metila."
+    descricao="Mesma projeção de Newman, agora para o butano, olhando a ligação entre os carbonos 2 e 3. Arrastar a ligação de trás (ou usar as setas) gira o ângulo entre os dois grupos metila de 0 a 360 graus; tocar num ponto da curva leva às conformações anti, gauche, eclipsada metila com hidrogênio e eclipsada metila com metila. Um quadro mostra o nome e a energia, de zero na anti a 19 quilojoules por mol na eclipsada metila com metila."
   />
   <Legenda>
     A <Termo id="conformero-anti-e-gauche">anti</Termo> é a referência (0). A gauche sobe 3,8 só por tensão estérica: os CH₃ ficam perto. A eclipsada CH₃/CH₃ chega a 19: 11 de CH₃/CH₃ mais 2 × 4,0 de H/H.

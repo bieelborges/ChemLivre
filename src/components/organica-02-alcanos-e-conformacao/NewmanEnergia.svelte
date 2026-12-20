@@ -1,5 +1,4 @@
 <script lang="ts">
-  import Regua from '../visuais/Regua.svelte';
   // Cenas 1 e 2: projeção de Newman + curva E(θ). modo "etano" ou "butano".
   import dados from '../../data/organica-02-alcanos-e-conformacao.json';
   import { energiaPotencialEtano, energiaPotencialButano, nomeConformacaoButano } from '../../lib/organica-02-alcanos-e-conformacao';
@@ -18,9 +17,36 @@
   const FRENTE = [-90, 30, 150];
   const rot = (i: number) => FRENTE[i] + theta;
   const rotulo = (frente: boolean, i: number) => (butano && i === 0 ? 'CH₃' : 'H');
+  const alcaXY = $derived(pol(rot(0), 64));
   const X = (t: number) => 20 + (t / 360) * 270;
   const Y = (e: number) => 140 - (Math.max(0, e) / EMAX) * 120;
   const curva = Array.from({ length: 73 }, (_, k) => `${k ? 'L' : 'M'}${X(k * 5).toFixed(1)},${Y(E(k * 5)).toFixed(1)}`).join('');
+  const norm = (t: number) => ((t % 360) + 360) % 360;
+  const passo = (t: number) => norm(Math.round(t / 15) * 15);
+  let svgN: SVGSVGElement;
+  let desloc = 0;
+  let preso = $state(false);
+  const anguloPonteiro = (e: PointerEvent) => {
+    const m = svgN.getScreenCTM();
+    if (!m) return 0;
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    return (Math.atan2(p.y - 100, p.x - 100) * 180) / Math.PI;
+  };
+  const baixo = (e: PointerEvent) => {
+    preso = true;
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    desloc = rot(0) - anguloPonteiro(e);
+  };
+  const move = (e: PointerEvent) => {
+    if (preso) theta = passo(anguloPonteiro(e) + desloc - FRENTE[0]);
+  };
+  const solta = () => (preso = false);
+  const tecla = (e: KeyboardEvent) => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 15 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -15 : e.key === 'PageUp' ? 60 : e.key === 'PageDown' ? -60 : 0;
+    if (!d) return;
+    e.preventDefault();
+    theta = norm(theta + d);
+  };
   const SALTOS = butano
     ? [{ t: 180, n: 'anti' }, { t: 60, n: 'gauche' }, { t: 120, n: 'eclipsada CH₃/H' }, { t: 0, n: 'eclipsada CH₃/CH₃' }]
     : [{ t: 60, n: 'alternada' }, { t: 0, n: 'eclipsada' }];
@@ -28,7 +54,7 @@
 
 <section class="ne" data-area="estrutura" aria-label={butano ? 'Rotação em torno da ligação C2–C3 do butano' : 'Rotação em torno da ligação C–C do etano'}>
   <div class="figuras">
-    <svg viewBox="0 0 200 200" role="img" aria-label={`Projeção de Newman, diedro de ${theta} graus: ${nome}`}>
+    <svg bind:this={svgN} viewBox="0 0 200 200" role="group" aria-label="Projeção de Newman">
       {#each [0, 1, 2] as i}
         {@const [x1, y1] = pol(rot(i), 50)}
         {@const [x2, y2] = pol(rot(i), 78)}
@@ -43,6 +69,15 @@
         <line x1="100" y1="100" {x2} {y2} class="frente" />
         <text x={lx} y={ly} class="rot" text-anchor="middle" dominant-baseline="middle">{rotulo(true, i)}</text>
       {/each}
+      <circle cx={alcaXY[0]} cy={alcaXY[1]} r="12" class="alca" class:presa={preso} />
+      <!-- área de toque por último, acima das peças visíveis -->
+      <circle
+        cx="100" cy="100" r="98" class="toque" class:presa={preso}
+        role="slider" tabindex="0" aria-label="Ligações de trás: arraste ou use as setas"
+        aria-valuemin="0" aria-valuemax="360" aria-valuenow={theta}
+        aria-valuetext={`${theta} graus: ${nome}`}
+        onpointerdown={baixo} onpointermove={move} onpointerup={solta} onpointercancel={solta} onkeydown={tecla}
+      />
     </svg>
     <svg viewBox="0 0 300 170" role="img" aria-label={`Energia potencial em função do diedro: ${fmt(energia)} quilojoules por mol`}>
       <line x1="20" y1="140" x2="290" y2="140" class="eixo" />
@@ -53,15 +88,21 @@
       <text x="24" y="16" class="tick">E (kJ/mol)</text>
       <path d={curva} class="curva" />
       <line x1={X(theta)} y1="20" x2={X(theta)} y2="140" class="guia" />
+      {#each SALTOS as s}
+        <circle cx={X(s.t)} cy={Y(E(s.t))} r="4" class="marca" />
+      {/each}
       <circle cx={X(theta)} cy={Y(energia)} r="6" class="ponto" />
+      {#each SALTOS as s}
+        <circle
+          cx={X(s.t)} cy={Y(E(s.t))} r="14" class="toque-pt" role="button" tabindex="0"
+          aria-label={`Ir para ${s.n}`}
+          onclick={() => (theta = s.t)}
+          onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); theta = s.t; } }}
+        />
+      {/each}
     </svg>
   </div>
-  <div class="desliza">Diedro {theta}°
-    <Regua bind:valor={theta} min={0} max={360} passo={15} marcas={[0, 60, 120, 180, 240, 300, 360]} rotulo="Ângulo diedro, de 0 a 360 graus" falado={(v) => `${v} graus`} />
-  </div>
-  <div class="grupo" role="group" aria-label="Ir para uma conformação">
-    {#each SALTOS as s}<button type="button" class="botao botao-secundario" aria-pressed={theta === s.t} onclick={() => (theta = s.t)}>{s.n}</button>{/each}
-  </div>
+  <p class="dica">Arraste a ligação de trás (círculo) ou toque num ponto da curva.</p>
   <div class="resultado" role="status" aria-live="polite">
     <strong>{nome} · θ = {theta}° · E = {fmt(energia)} kJ/mol</strong>
     <span>
@@ -89,10 +130,14 @@
   .curva { fill: none; stroke: var(--area); stroke-width: 3; }
   .guia { stroke: var(--texto-secundario); stroke-dasharray: 3 3; }
   .ponto { fill: var(--destaque); stroke: var(--superficie); stroke-width: 2; }
-  .desliza { display: grid; gap: 4px; font-size: var(--tamanho-rotulo); }
-  .desliza input { width: 100%; accent-color: var(--destaque); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible, input:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+  .alca { fill: none; stroke: var(--destaque); stroke-width: 3; stroke-dasharray: 4 3; pointer-events: none; }
+  .alca.presa { fill: var(--area-suave); }
+  .toque { fill: transparent; cursor: grab; touch-action: none; }
+  .toque.presa { cursor: grabbing; }
+  .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+  .marca { fill: var(--superficie); stroke: var(--area); stroke-width: 2; pointer-events: none; }
+  .toque-pt { fill: transparent; cursor: pointer; touch-action: none; }
+  .toque-pt:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+  .dica { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>
