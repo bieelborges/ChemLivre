@@ -25,7 +25,7 @@
   const nFases = $derived(s.fases);
 </script>
 
-<section class="expl" data-area="acidos" aria-label="Mesmo sistema em três níveis de descrição">
+<section class="expl" data-area="solidos" aria-label="Mesmo sistema em três níveis de descrição">
   <div class="botoes" role="group" aria-label="Sistema">
     {#each SISTEMAS as x (x.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={idSistema === x.id} onclick={() => (idSistema = x.id)}>{x.nome}</button>

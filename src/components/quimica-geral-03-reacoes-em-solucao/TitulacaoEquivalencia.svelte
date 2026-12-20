@@ -18,7 +18,7 @@
   function somar(d: number) { v = Math.max(0, Math.min(60, Math.round((v + d) * 100) / 100)); }
 </script>
 
-<section class="tit" data-area="acidos" aria-label="Titulação até o ponto de equivalência">
+<section class="tit" data-area="solidos" aria-label="Titulação até o ponto de equivalência">
   <div class="grupo" role="group" aria-label="Analito">
     {#each dados.titulacoes as x (x.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={id === x.id} onclick={() => { id = x.id; v = 0; }}>{x.nome}</button>

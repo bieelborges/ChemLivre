@@ -23,7 +23,7 @@
   const mover = (d: number) => (i = Math.max(0, Math.min(7, i + d)));
 </script>
 
-<section class="lei" data-area="acidos" aria-label="Leis empíricas dos gases">
+<section class="lei" data-area="solidos" aria-label="Leis empíricas dos gases">
   <div class="grupo" role="group" aria-label="Lei">
     <button type="button" class="botao botao-secundario" aria-pressed={lei === 'boyle'} onclick={() => (lei = 'boyle')}>Boyle (T fixa, 300 K)</button>
     <button type="button" class="botao botao-secundario" aria-pressed={lei === 'charles'} onclick={() => (lei = 'charles')}>Charles (p fixa, 1 atm)</button>

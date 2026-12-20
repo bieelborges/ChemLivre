@@ -19,7 +19,7 @@
   const leitura = $derived(`${inst.nome}: incerteza de ±${fmt(inst.incerteza)} ${inst.unidade}. Leitura ${leit.texto} ${inst.unidade}: ${leit.significativos} algarismos, os certos "${leit.certos}" e o duvidoso "${leit.duvidoso}". Paralaxe: ${v.efeito}.`);
 </script>
 
-<section class="leit" data-area="acidos" aria-label="Leitura de instrumentos e algarismos significativos">
+<section class="leit" data-area="solidos" aria-label="Leitura de instrumentos e algarismos significativos">
   <div class="botoes" role="group" aria-label="Instrumento">
     {#each dados.vidrarias_e_instrumentos as x (x.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={id === x.id} onclick={() => (id = x.id)}>{x.nome}</button>

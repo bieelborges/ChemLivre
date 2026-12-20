@@ -19,7 +19,7 @@
   const fmt = (x: number) => x.toFixed(1).replace('.', ',');
 </script>
 
-<section class="rend" data-area="acidos" aria-label="Rendimento percentual e pureza">
+<section class="rend" data-area="solidos" aria-label="Rendimento percentual e pureza">
   <p class="dado">Amostra de {fmt(MASSA_AMOSTRA)} g de N₂ com excesso de H₂.</p>
   <div class="grupo" role="group" aria-label="Pureza do N₂">
     <span class="tit">Pureza do reagente</span>

@@ -19,7 +19,7 @@
   const textoPref = $derived(`${pref.nome} (${pref.simbolo}) = 10${pref.expoente < 0 ? '⁻' : ''}${String(Math.abs(pref.expoente)).replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c])}: ${pref.exemplo}.`);
 </script>
 
-<section class="cub" data-area="acidos" aria-label="Conversão de unidades elevadas ao cubo e prefixos SI">
+<section class="cub" data-area="solidos" aria-label="Conversão de unidades elevadas ao cubo e prefixos SI">
   <div class="botoes" role="group" aria-label="Dimensão">
     {#each DIMS as x (x.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={dim === x.id} onclick={() => (dim = x.id)}>{x.rotulo}</button>

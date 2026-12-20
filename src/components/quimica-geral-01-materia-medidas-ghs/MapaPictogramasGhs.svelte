@@ -23,7 +23,7 @@
   };
 </script>
 
-<section class="ghs" data-area="acidos" aria-label="Pictogramas do GHS">
+<section class="ghs" data-area="solidos" aria-label="Pictogramas do GHS">
   {#each linhas as linha, i (i)}
     <ul class="linha">
       {#each linha as p (p.id)}

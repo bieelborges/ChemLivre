@@ -16,7 +16,7 @@
   const texto = $derived(passo === 1 ? reacao.molecular : passo === 2 ? reacao.ionica_completa : liquida);
 </script>
 
-<section class="eq" data-area="acidos" aria-label="Equação molecular, iônica completa e iônica líquida">
+<section class="eq" data-area="solidos" aria-label="Equação molecular, iônica completa e iônica líquida">
   <div class="grupo" role="group" aria-label="Reação">
     {#each lista as r (r.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={reacao.id === r.id} onclick={() => (escolhida = r.id)}>{r.nome}</button>

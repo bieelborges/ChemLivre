@@ -41,7 +41,7 @@
   });
 </script>
 
-<section class="cam" data-area="acidos" aria-label="Câmara cinética de um gás">
+<section class="cam" data-area="solidos" aria-label="Câmara cinética de um gás">
   <div class="grupo" role="group" aria-label="Gás">
     {#each GASES as x (x)}<button type="button" class="botao botao-secundario" aria-pressed={g === x} onclick={() => (g = x)}>{gas(x).texto}</button>{/each}
   </div>

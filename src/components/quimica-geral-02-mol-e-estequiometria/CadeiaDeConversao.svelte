@@ -17,7 +17,7 @@
   const fmt = (x: number, n = 2) => x.toFixed(n).replace('.', ',');
 </script>
 
-<section class="cad" data-area="acidos" aria-label="Cadeia massa, mol, mol, massa">
+<section class="cad" data-area="solidos" aria-label="Cadeia massa, mol, mol, massa">
   <div class="grupo" role="group" aria-label="Reação">
     {#each REACOES as r (r.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={id === r.id} onclick={() => { id = r.id; alvo = 0; }}>{r.nome}</button>

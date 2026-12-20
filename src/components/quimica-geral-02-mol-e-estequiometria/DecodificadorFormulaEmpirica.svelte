@@ -15,7 +15,7 @@
   const NOMES = ['', 'Porcentagem em massa', 'Mols em 100 g', 'Dividir pelo menor', 'Fórmula empírica', 'Fórmula molecular'];
 </script>
 
-<section class="dec" data-area="acidos" aria-label="Da análise elementar à fórmula molecular">
+<section class="dec" data-area="solidos" aria-label="Da análise elementar à fórmula molecular">
   <div class="grupo" role="group" aria-label="Composto">
     {#each dados.compostos_analise_elementar as x (x.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={id === x.id} onclick={() => { id = x.id; passo = 1; }}>{x.nome}</button>

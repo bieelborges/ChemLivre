@@ -12,7 +12,7 @@
   const nomeF = $derived(dados.frascos_residuo.find((f) => f.id === frasco)!.nome);
 </script>
 
-<section class="seg" data-area="acidos" aria-label="Segregação de resíduos">
+<section class="seg" data-area="solidos" aria-label="Segregação de resíduos">
   <div class="grupo" role="group" aria-label="Resíduo 1">
     <span class="tit">Resíduo 1</span>
     {#each dados.reagentes_residuo as x (x.id)}

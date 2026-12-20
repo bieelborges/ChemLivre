@@ -18,7 +18,7 @@
   const largura = $derived(Math.max(4, Math.min(100, (real.z / 1.6) * 100)));
 </script>
 
-<section class="cs" data-area="acidos" aria-label={modo === 'coleta' ? 'Gás coletado sobre água' : 'Gás real e fator de compressibilidade'}>
+<section class="cs" data-area="solidos" aria-label={modo === 'coleta' ? 'Gás coletado sobre água' : 'Gás real e fator de compressibilidade'}>
   {#if modo === 'coleta'}
     <div class="grupo" role="group" aria-label="Temperatura da água">
       {#each [15, 20, 25, 30, 35] as x (x)}<button type="button" class="botao botao-secundario" aria-pressed={tc === x} onclick={() => (tc = x)}>{x} °C</button>{/each}

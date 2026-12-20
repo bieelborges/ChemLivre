@@ -12,7 +12,7 @@
   const na = (AVOGADRO / 1e23).toFixed(5).replace('.', ',');
 </script>
 
-<section class="um" data-area="acidos" aria-label="Um mol de cinco substâncias">
+<section class="um" data-area="solidos" aria-label="Um mol de cinco substâncias">
   <p class="na">Em cada cubo: 1,00 mol = {na} × 10²³ entidades (N<sub>A</sub>).</p>
   <div class="cubos">
     {#each itens as i (i.id)}

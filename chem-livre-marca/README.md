@@ -20,6 +20,7 @@
 - **Base neutra + azul cobre.** O token `destaque` (azul do tetraamincobre) é a ÚNICA cor de ação: botão principal, links, foco e o símbolo. Use `texto` e `texto-secundario` para todo o resto.
 - **Cores de área**, tiradas de complexos e íons reais, marcam as partes da trilha e aparecem só em etiquetas, ícones de módulo e botões da área, sempre no par cor + `-suave`:
   - `redox` (permanganato) · `coordenacao` (cobalto) · `solidos` (cromato) · `acidos` (níquel) · `destaque-suave`/`destaque-texto` para Estrutura atômica e ligação.
+- **Cor de cada trilha** (a mesma em cartões, índice, percurso e módulos): Química Geral `solidos` (cromato) · Orgânica `estrutura` (azul cobre) · Físico-Química `redox` (permanganato) · Bioquímica `acidos` (níquel) · Inorgânica `coordenacao` (cobalto) · Analítica `quimiometria` · Instrumental `elementos`.
 - **Modo escuro** tem valores próprios em cada token, não é a inversão do claro. Todos os pares de texto foram medidos: 5:1 ou mais no claro e 7,4:1 ou mais no escuro.
 - Nunca use as cores de área como fundo de página inteira nem em degradê.
 

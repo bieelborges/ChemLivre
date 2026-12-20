@@ -13,7 +13,7 @@
   const regra = $derived(dados.regras_solubilidade.find((x) => x.n === r.regra)!);
 </script>
 
-<section class="mat" data-area="acidos" aria-label="Matriz de solubilidade em água">
+<section class="mat" data-area="solidos" aria-label="Matriz de solubilidade em água">
   <div class="rolagem">
     <table>
       <caption>S = solúvel · P = pouco solúvel · I = insolúvel (forma precipitado)</caption>

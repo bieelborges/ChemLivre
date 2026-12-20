@@ -28,7 +28,7 @@
   const estadoNome: Record<string, string> = { s: 'sólido', g: 'gás', l: 'líquido' };
 </script>
 
-<section class="sim" data-area="acidos" aria-label="Simulador de solução e equação iônica">
+<section class="sim" data-area="solidos" aria-label="Simulador de solução e equação iônica">
   <div class="grupo" role="group" aria-label="Vista">
     <button type="button" class="botao botao-secundario" aria-pressed={vista === 'condutividade'} onclick={() => (vista = 'condutividade')}>Condutividade</button>
     <button type="button" class="botao botao-secundario" aria-pressed={vista === 'mistura'} onclick={() => (vista = 'mistura')}>Mistura e espectadores</button>

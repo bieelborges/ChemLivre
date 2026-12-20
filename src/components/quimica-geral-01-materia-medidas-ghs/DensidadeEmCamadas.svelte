@@ -16,7 +16,7 @@
   const leitura = $derived(`${x.nome}: d = ${fmt(x.densidade_g_cm3)} g cm⁻³; ${fmt(V)} cm³ têm ${fmt(massa)} g. Em água (0,998 g cm⁻³): ${ROT[pos]}. Com 20 cm³ a massa dobra, mas a densidade continua a mesma.`);
 </script>
 
-<section class="dens" data-area="acidos" aria-label="Densidade e posição na água">
+<section class="dens" data-area="solidos" aria-label="Densidade e posição na água">
   <div class="botoes" role="group" aria-label="Material">
     {#each LISTA as i (i.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={id === i.id} onclick={() => (id = i.id)}>{i.nome}</button>
