@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "enunciado": "No 2-hidroxipropanal, CH₃–CH(OH)–CH=O, o carbono 2 tem quatro grupos diferentes. Qual é a ordem de prioridade CIP, da maior para a menor?",
+  "alternativas": [
+    {
+      "texto": "OH > CH=O > CH₃ > H",
+      "correta": true,
+      "porque": "O oxigênio (Z = 8) vem primeiro. Os dois carbonos empatam no primeiro átomo; no segundo, o CH=O conta como (O, O, H) pela duplicação da dupla, e o CH₃ é (H, H, H). Então CH=O vence CH₃. O H (Z = 1) é o último."
+    },
+    {
+      "texto": "CH=O > OH > CH₃ > H",
+      "correta": false,
+      "porque": "A comparação começa pelos átomos ligados diretamente ao centro: O (Z = 8) vence C (Z = 6), mesmo que o carbono tenha uma dupla ligação."
+    },
+    {
+      "texto": "OH > CH₃ > CH=O > H",
+      "correta": false,
+      "porque": "No desempate entre os dois carbonos, CH=O tem (O, O, H) e CH₃ tem (H, H, H); o primeiro vence, não o segundo."
+    },
+    {
+      "texto": "OH > CH=O > H > CH₃",
+      "correta": false,
+      "porque": "O hidrogênio tem Z = 1 e é sempre o último, abaixo de qualquer carbono."
+    }
+  ],
+  "dicas": [
+    "Compare primeiro os quatro átomos ligados ao carbono 2.",
+    "Dois carbonos empatam: olhe os átomos ligados a cada um deles.",
+    "Uma dupla C=O conta como dois átomos de oxigênio (um é duplicado)."
+  ],
+  "resolucao": "Primeiro átomo: O (8) > C (6) = C (6) > H (1). Desempate dos carbonos: CH=O é (O, O, H) e CH₃ é (H, H, H), logo CH=O > CH₃. Ordem: OH > CH=O > CH₃ > H.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "McMurry, Química Orgânica, 7ª ed., Seção 9.5, p. 297–301 (faixa do contrato; a Fig. 9.8, p. 299, traz o caso do ácido láctico)"
+  },
+  "modulo": "estereoquimica",
+  "revisao": "ia"
+}

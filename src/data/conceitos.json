@@ -1341,6 +1341,10 @@
       "tambem_em": [
         {
           "modulo": "simetria"
+        },
+        {
+          "modulo": "estereoquimica",
+          "trilha": "organica"
         }
       ],
       "cena": "quiral"
@@ -4188,6 +4192,105 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "cadeira"
+    },
+    {
+      "id": "quiralidade-molecular",
+      "nome": "Quiralidade",
+      "definicao": "Propriedade de uma molécula que não se sobrepõe à sua imagem no espelho, como a mão direita e a esquerda. Uma molécula com plano de simetria é aquiral.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Cap. 9, seções 9.1 e 9.2, p. 290–293 (faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "espelho"
+    },
+    {
+      "id": "centro-estereogenico",
+      "nome": "Centro estereogênico",
+      "definicao": "Átomo, em geral um carbono sp³, ligado a quatro grupos diferentes. Trocar dois grupos desse átomo gera o outro estereoisômero.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Cap. 9, p. 291 (faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "espelho"
+    },
+    {
+      "id": "regras-de-prioridade-cip",
+      "nome": "Regras de prioridade CIP",
+      "definicao": "Ordem de Cahn, Ingold e Prelog para os quatro grupos de um centro: maior número atômico primeiro; no empate, olham-se os átomos seguintes; ligações múltiplas contam átomos duplicados. Com o 4 atrás, 1→2→3 horário é R, anti-horário é S.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Seção 9.5, p. 297–301 (Fig. 9.8, p. 299, conferida)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "cip"
+    },
+    {
+      "id": "rotacao-optica-especifica",
+      "nome": "Rotação específica",
+      "definicao": "Rotação da luz polarizada por uma amostra com 1 g/mL em um tubo de 1 dm: [α] = α / (l · c). O sinal (+) ou (−) é medido e não tem relação simples com R ou S.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Seção 9.3, p. 294–296 (Tab. 9.1 e Ex. 9.2, p. 296, conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "optica"
+    },
+    {
+      "id": "excesso-enantiomerico",
+      "nome": "Excesso enantiomérico",
+      "definicao": "Diferença entre as porcentagens dos dois enantiômeros de uma mistura, igual à rotação da amostra dividida pela do puro, vezes 100. Uma mistura 50:50 (racêmica) tem ee = 0.",
+      "fonte": "Solomons, Química Orgânica, vol. 1, 10ª ed., Cap. 5, p. 207–209 (faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "optica"
+    },
+    {
+      "id": "diastereoisomero",
+      "nome": "Diastereoisômero",
+      "definicao": "Estereoisômeros que não são imagens especulares: têm configurações opostas em alguns centros e iguais em outros. Têm propriedades físicas diferentes.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Seção 9.6, p. 302–304 (Fig. 9.10, p. 303, conferida)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "diastereo"
+    },
+    {
+      "id": "composto-meso",
+      "nome": "Composto meso",
+      "definicao": "Molécula com centros estereogênicos mas com plano de simetria interno, portanto aquiral e sem atividade óptica. O ácido meso-tartárico tem [α] = 0.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Seção 9.7, p. 305–307 (Tab. 9.3, p. 306, conferida)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "meso"
+    },
+    {
+      "id": "mistura-racemica-e-resolucao",
+      "nome": "Mistura racêmica e resolução",
+      "definicao": "Mistura 50:50 de enantiômeros, sem rotação. Para separá-los, faz-se reagir com um reagente quiral puro; os produtos diastereoisoméricos se separam por suas propriedades físicas.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., Seção 9.8, p. 307–309 (p. 309 conferida)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "diastereo"
+    },
+    {
+      "id": "projecao-de-fischer",
+      "nome": "Projeção de Fischer",
+      "definicao": "Desenho plano de um estereocentro em cruz: horizontais vêm na direção do observador e verticais se afastam. Girar 180° no plano preserva a configuração; girar 90° ou trocar dois grupos inverte.",
+      "fonte": "Solomons, Química Orgânica, vol. 1, 10ª ed., Cap. 5, p. 218–220 (faixa do contrato)",
+      "revisao": "ia",
+      "modulo_principal": "estereoquimica",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "meso"
     }
   ]
 }

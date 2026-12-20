@@ -1,0 +1,152 @@
+---
+numero: 3
+titulo: "Estereoquímica: quiralidade, R/S e diastereoisômeros"
+area: estrutura
+resumo: "Moléculas que não se sobrepõem ao próprio reflexo: como achar o centro, dar o nome R ou S, medir a rotação da luz, e por que diastereoisômeros e compostos meso se comportam de modo diferente."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 3 da trilha Química Orgânica, formato "visual primeiro" (contrato: docs/contratos/organica-03-estereoquimica.md).
+  Fonte principal: [McM7] McMurry, Química Orgânica, 7ª ed. CONFERIDOS por mim no texto do acervo (edição em espanhol, mesma paginação do contrato):
+  Tab. 9.1 e Ex. resolvido 9.2 (p. 296), Fig. 9.8 (p. 299; (−)-láctico é R), Fig. 9.10 (p. 303; treonina), Tab. 9.3 (p. 306), resolução por sais (p. 309).
+  Demais páginas (297–301 das regras CIP, 314 de N/P/S, Solomons-10): faixas do contrato, sem conferência própria.
+  Números: src/data/organica-03-estereoquimica.json. Modelo: src/lib/organica-03-estereoquimica.ts.
+  DECISÕES: (1) cor de área "estrutura", emprestada. (2) Sem TeX no MDX. (3) O contrato pedia palco 3D com Three.js; aqui o tetraedro é um SVG com rotação própria (setas e botões), 3D pesado fica para depois.
+  (4) A projeção de Fischer só é explicada em texto (sem figura); o conceito aponta para a cena 5. (5) Atribuição (R,R) ao (+)-tartárico e barreiras de inversão de N, P e S: [PENDENTE_FONTE].
+  (6) Os valores de [α] do 2-butanol e da carvona (Solomons-10 p. 207–208) ficaram de fora: o contrato mandava marcar [PENDENTE_FONTE].
+  (7) A ponte com Inorgânica (simetria) está na cena 1 por citação do plano de simetria.
+*/}
+
+import CentroQuiral from '../../components/organica-03-estereoquimica/CentroQuiral.svelte';
+import PolarimetroVivo from '../../components/organica-03-estereoquimica/PolarimetroVivo.svelte';
+import MatrizEstereoisomeros from '../../components/organica-03-estereoquimica/MatrizEstereoisomeros.svelte';
+import OutrosCentros from '../../components/organica-03-estereoquimica/OutrosCentros.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="espelho" titulo="Quiral: a molécula e o seu reflexo" ancora>
+  <CentroQuiral
+    client:visible
+    modo="espelho"
+    descricao="Um desenho de uma molécula e da sua imagem no espelho, cada uma com um carbono central ligado a quatro grupos. Cinco botões escolhem a molécula. Antes você prevê se ela é quiral. Depois as duas imagens giram juntas, por botões ou setas do teclado. Um quadro diz se a molécula e a imagem são diferentes (R e S) ou a mesma molécula."
+  />
+  <Legenda>
+    Uma molécula é <Termo id="quiralidade-molecular">quiral</Termo> quando não se sobrepõe à imagem no espelho. Com quatro grupos diferentes ligados ao carbono (um <Termo id="centro-estereogenico">centro estereogênico</Termo>), as duas imagens são <Termo id="enantiomero">enantiômeros</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Plano de simetria">
+    **Teste.** Se há um plano de simetria, a molécula é aquiral: o 2-propanol tem dois CH₃ iguais e coincide com o reflexo *(McM7, seção 9.2, p. 291–293, faixa do contrato)*.
+
+    **Ponte com a Inorgânica.** O mesmo raciocínio de plano σ e centro de inversão i do módulo de simetria decide se um complexo octaédrico é quiral.
+
+    **Cuidado.** O desenho é um tetraedro esquemático; as ligações tracejadas ficam atrás do carbono.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cip" titulo="R ou S: ordenar os grupos e olhar de longe do 4">
+  <CentroQuiral
+    client:visible
+    modo="cip"
+    descricao="Um tetraedro com um carbono central e quatro grupos. Quatro botões escolhem a molécula. Você clica nos grupos do mais prioritário ao menos prioritário. Se a ordem estiver certa, um botão põe o grupo 4 atrás e o quadro diz se 1, 2 e 3 giram no sentido horário (R) ou anti-horário (S). Um botão troca pelo enantiômero."
+  />
+  <Legenda>
+    As <Termo id="regras-de-prioridade-cip">regras CIP</Termo> ordenam por número atômico, olhando os átomos seguintes no empate. Com o 4 atrás: horário é <strong>R</strong>, anti-horário é <strong>S</strong>. Trocar pelo enantiômero inverte a letra.
+  </Legenda>
+  <EntendaMelhor titulo="Ligação dupla e o ácido láctico">
+    **Dupla duplicada.** Para comparar, C=O conta como dois O: o CH=O é (O, O, H) e vence o CH₃, que é (H, H, H) *(McM7, seção 9.5, p. 297–301, faixa do contrato)*.
+
+    **Exemplo conferido.** No ácido láctico, OH > CO₂H > CH₃ > H; o (−) é R e o (+) é S *(McM7, Fig. 9.8, p. 299)*.
+
+    **Não confunda.** R/S é uma regra de desenho; o sinal (+) ou (−) é medido no laboratório, e não há ligação simples entre os dois.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="optica" titulo="Atividade óptica: a luz gira, e quanto">
+  <PolarimetroVivo
+    client:visible
+    descricao="Um tubo de polarímetro entre dois traços que representam o plano da luz de entrada e de saída. Botões escolhem a substância, o comprimento do tubo e a concentração. Um controle desliza a proporção entre os dois enantiômeros de zero a cem por cento. O plano de saída gira conforme a rotação observada, e um quadro mostra a rotação, a rotação específica da mistura e o excesso enantiomérico."
+  />
+  <Legenda>
+    A <Termo id="rotacao-optica-especifica">rotação específica</Termo> é [α] = α / (l · c). Misture os enantiômeros e a rotação cai até zero em 50:50. O <Termo id="excesso-enantiomerico">excesso enantiomérico</Termo> mede o quanto a mistura se afasta disso.
+  </Legenda>
+  <EntendaMelhor titulo="Números da Tab. 9.1">
+    **Valores.** Láctico (+) +3,82; sacarose +66,47; cânfora +44,26; cocaína −16; morfina −132; penicilina V +233; colesterol −31,5 *(McM7, Tab. 9.1, p. 296)*.
+
+    **Conta conferida.** Cocaína, 1,20 g em 7,50 mL, tubo de 5,00 cm: α = −16 × 0,500 × 0,160 = −1,3° *(McM7, Ex. 9.2, p. 296)*.
+
+    **Cuidado.** Os valores de [α] mudam com temperatura, solvente e comprimento de onda; a tela usa o valor da tabela em qualquer condição, só para ensinar a conta.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="diastereo" titulo="Diastereoisômeros: parecidos, mas diferentes">
+  <MatrizEstereoisomeros
+    client:visible
+    modo="treonina"
+    descricao="Quatro cartões mostram os estereoisômeros da treonina, com as configurações dos dois centros: 2R3R, 2S3S, 2R3S e 2S3R. Você escolhe dois cartões e um quadro diz se são o mesmo composto, enantiômeros ou diastereoisômeros e o que isso muda nas propriedades."
+  />
+  <Legenda>
+    Todos os centros invertidos: <Termo id="enantiomero">enantiômeros</Termo>. Só alguns: <Termo id="diastereoisomero">diastereoisômeros</Termo>, com propriedades físicas diferentes. Por isso uma mistura racêmica se separa fazendo-a reagir com um reagente quiral puro: surgem diastereoisômeros que se separam por cristalização (<Termo id="mistura-racemica-e-resolucao">resolução</Termo>).
+  </Legenda>
+  <EntendaMelhor titulo="Treonina e a resolução">
+    **Treonina.** Dos quatro estereoisômeros, só o 2S,3R, com [α] = −28,3, ocorre na natureza *(McM7, Fig. 9.10 e Tab. 9.2, p. 303–304)*.
+
+    **Resolução.** Uma amina (R) pura com um ácido racêmico dá os sais (R,R) e (S,R), separáveis; a acidificação libera cada enantiômero *(McM7, p. 308–309; a p. 309 foi conferida)*.
+
+    **Cuidado.** Os pares E/Z e cis/trans também são diastereoisômeros; aqui o foco são os centros estereogênicos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="meso" titulo="Dois centros e só três estereoisômeros: o meso">
+  <MatrizEstereoisomeros
+    client:visible
+    modo="tartarico"
+    descricao="Quatro cartões mostram as combinações de configuração dos dois centros do ácido tartárico. Você escolhe dois e vê a relação. Duas combinações, 2R3S e 2S3R, são o mesmo composto meso. Abaixo, uma tabela traz ponto de fusão, rotação, densidade e solubilidade dos três estereoisômeros."
+  />
+  <Legenda>
+    Com dois centros, o máximo é 2² = 4. No ácido tartárico os dois centros têm os mesmos grupos e (R,S) é o mesmo que (S,R): um <Termo id="composto-meso">composto meso</Termo>, com plano de simetria interno e rotação zero.
+  </Legenda>
+  <EntendaMelhor titulo="Tabela 9.3 e a projeção de Fischer">
+    **Dados.** (+) e (−): PF 168–170 °C, densidade 1,7598, solubilidade 139,0; meso: PF 146–148, densidade 1,6660, solubilidade 125,0 *(McM7, Tab. 9.3, p. 306)*. Os números de [α] são +12, −12 e 0.
+
+    **Fischer.** Na <Termo id="projecao-de-fischer">projeção de Fischer</Termo>, linhas horizontais vêm na direção de quem olha e as verticais se afastam. Girar 180° no plano mantém a configuração; girar 90° ou trocar dois grupos inverte *(Solomons-10, p. 218–220, faixa do contrato)*.
+
+    **Pendente.** A atribuição (R,R) ao (+) e (S,S) ao (−) `[PENDENTE_FONTE]` na página impressa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="outros" titulo="Além do carbono: N, P, S e eixos quirais">
+  <OutrosCentros
+    client:visible
+    descricao="Quatro botões escolhem o tipo de centro: amina, fosfina, sulfóxido e aleno. Antes você prevê se dá para isolar um enantiômero. Um desenho mostra duas caixas, enantiômero 1 e 2, ligadas por setas de interconversão rápida (amina) ou por um traço cortado (os demais). Um quadro explica o porquê."
+  />
+  <Legenda>
+    Quiralidade não é só do carbono. A amina inverte rápido e não se isola; fosfinas e sulfóxidos invertem devagar; alenos têm um <em>eixo</em> quiral.
+  </Legenda>
+  <EntendaMelhor titulo="O que está e o que falta">
+    **Texto.** Os comportamentos qualitativos seguem a seção sobre quiralidade em N, P e S *(McM7, seção 9.10, p. 314, faixa do contrato)* e o eixo quiral *(Solomons-10, p. 227, faixa do contrato)*.
+
+    **Pendente.** As barreiras de inversão (kJ/mol) e o tempo de interconversão `[PENDENTE_FONTE]`.
+
+    **Reconhecimento biológico.** Receptores são quirais e distinguem enantiômeros, como no caso da treonina; carvona e fármacos quirais ficam para uma versão futura, com valores conferidos.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Substituição e eliminação:** módulo 4 de Orgânica, em que a estereoquímica define o produto (inversão no SN2).
+- **Projeção de Fischer com figura, polarímetro com luz animada e palco 3D com Three.js:** versão futura deste módulo.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="estereoquimica-01" numero={1} />
+<Questao id="estereoquimica-02" numero={2} />
+<Questao id="estereoquimica-03" numero={3} />
+<Questao id="estereoquimica-04" numero={4} />
+<Questao id="estereoquimica-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed.: Tab. 9.1 e Ex. 9.2 (p. 296), Fig. 9.8 (p. 299), Fig. 9.10 (p. 303), Tab. 9.3 (p. 306) e p. 309 conferidos no texto; seções 9.1–9.2, 9.5, 9.7, 9.8 e 9.10 por faixa de páginas do contrato.
+- Solomons, *Química Orgânica*, vol. 1, 10ª ed., Cap. 5 (p. 207–209, 218–220, 227): faixas do contrato, sem conferência própria.

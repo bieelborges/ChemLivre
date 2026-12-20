@@ -1,0 +1,97 @@
+{
+  "_leia": "Dados do módulo 3 de Orgânica (estereoquimica). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/organica-03-estereoquimica.ts. CONFERIDOS por mim no texto do acervo (McMurry, Química Orgânica, 7ª ed., edição em espanhol, mesma paginação): Tab. 9.1 (p. 296), Exemplo resolvido 9.2 (p. 296), Fig. 9.8 (p. 299), Fig. 9.10 (p. 303) e Tab. 9.3 (p. 306).",
+  "revisao": "ia",
+  "rotacoes_especificas_tab_9_1": {
+    "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 9.1, p. 296 (conferida)",
+    "itens": [
+      { "id": "lactico-mais", "nome": "Ácido (+)-láctico", "alfa_D": 3.82 },
+      { "id": "lactico-menos", "nome": "Ácido (−)-láctico", "alfa_D": -3.82 },
+      { "id": "penicilina-v", "nome": "Penicilina V", "alfa_D": 233 },
+      { "id": "sacarose", "nome": "Sacarose", "alfa_D": 66.47 },
+      { "id": "alcanfor", "nome": "Cânfora (alcanfor)", "alfa_D": 44.26 },
+      { "id": "colesterol", "nome": "Colesterol", "alfa_D": -31.5 },
+      { "id": "morfina", "nome": "Morfina", "alfa_D": -132 },
+      { "id": "cocaina", "nome": "Cocaína", "alfa_D": -16 }
+    ]
+  },
+  "exemplo_9_2_cocaina": {
+    "massa_g": 1.2, "volume_mL": 7.5, "caminho_cm": 5.0, "alfa_D_especifica": -16, "alfa_observada_graus": -1.3,
+    "fonte": "McMurry, 7ª ed., Exemplo resolvido 9.2, p. 296 (conferido)"
+  },
+  "acido_tartarico_tab_9_3": {
+    "fonte": "McMurry, 7ª ed., Tab. 9.3, p. 306 (conferida)",
+    "itens": [
+      { "id": "mais", "nome": "(+)-tartárico", "config": ["R", "R"], "pf_C": "168–170", "alfa_D": 12, "densidade_g_cm3": 1.7598, "solubilidade_g_100mL": 139.0 },
+      { "id": "menos", "nome": "(−)-tartárico", "config": ["S", "S"], "pf_C": "168–170", "alfa_D": -12, "densidade_g_cm3": 1.7598, "solubilidade_g_100mL": 139.0 },
+      { "id": "meso", "nome": "meso-tartárico", "config": ["R", "S"], "pf_C": "146–148", "alfa_D": 0, "densidade_g_cm3": 1.666, "solubilidade_g_100mL": 125.0 }
+    ],
+    "nota_config": "A atribuição (R,R) ao (+) e (S,S) ao (−) é a convenção usual do ácido tartárico; a Tab. 9.3 só traz o sinal da rotação. Atribuição (R,R)/(S,S) [PENDENTE_FONTE] na página impressa."
+  },
+  "treonina_fig_9_10": {
+    "fonte": "McMurry, 7ª ed., Fig. 9.10, p. 303 (conferida); Tab. 9.2, p. 304",
+    "itens": [
+      { "id": "rr", "config": ["R", "R"] },
+      { "id": "ss", "config": ["S", "S"] },
+      { "id": "rs", "config": ["R", "S"] },
+      { "id": "sr", "config": ["S", "R"], "natural": true, "alfa_D": -28.3 }
+    ]
+  },
+  "ligantes_exemplos": [
+    {
+      "id": "lactico", "nome": "Ácido láctico", "formula": "CH₃–CH(OH)–CO₂H", "fonte": "McMurry, 7ª ed., Fig. 9.8, p. 299 (conferida: (−) é R e (+) é S)",
+      "ligantes": [
+        { "rotulo": "OH", "Z": 8, "vizinhos": [1] },
+        { "rotulo": "CO₂H", "Z": 6, "vizinhos": [8, 8, 8] },
+        { "rotulo": "CH₃", "Z": 6, "vizinhos": [1, 1, 1] },
+        { "rotulo": "H", "Z": 1, "vizinhos": [] }
+      ]
+    },
+    {
+      "id": "hidroxipropanal", "nome": "2-hidroxipropanal", "formula": "CH₃–CH(OH)–CH=O", "fonte": "contrato do módulo; regra da dupla duplicada: McMurry, 7ª ed., Seção 9.5 (faixa do contrato, p. 297–301)",
+      "ligantes": [
+        { "rotulo": "OH", "Z": 8, "vizinhos": [1] },
+        { "rotulo": "CH=O", "Z": 6, "vizinhos": [8, 8, 1] },
+        { "rotulo": "CH₃", "Z": 6, "vizinhos": [1, 1, 1] },
+        { "rotulo": "H", "Z": 1, "vizinhos": [] }
+      ]
+    },
+    {
+      "id": "butanol", "nome": "2-butanol", "formula": "CH₃–CH(OH)–CH₂CH₃", "fonte": "regra CIP, McMurry, 7ª ed., Seção 9.5 (faixa do contrato, p. 297–301)",
+      "ligantes": [
+        { "rotulo": "OH", "Z": 8, "vizinhos": [1] },
+        { "rotulo": "CH₂CH₃", "Z": 6, "vizinhos": [6, 1, 1] },
+        { "rotulo": "CH₃", "Z": 6, "vizinhos": [1, 1, 1] },
+        { "rotulo": "H", "Z": 1, "vizinhos": [] }
+      ]
+    },
+    {
+      "id": "isopropanol", "nome": "2-propanol", "formula": "CH₃–CH(OH)–CH₃", "fonte": "exemplo de molécula aquiral (dois grupos iguais): McMurry, 7ª ed., Seção 9.2 (faixa do contrato, p. 291–293)",
+      "ligantes": [
+        { "rotulo": "OH", "Z": 8, "vizinhos": [1] },
+        { "rotulo": "CH₃", "Z": 6, "vizinhos": [1, 1, 1] },
+        { "rotulo": "CH₃", "Z": 6, "vizinhos": [1, 1, 1] },
+        { "rotulo": "H", "Z": 1, "vizinhos": [] }
+      ]
+    },
+    {
+      "id": "clorofluorobromo", "nome": "Bromoclorofluorometano", "formula": "CHBrClF", "fonte": "exemplo clássico de quatro halogênios/H diferentes; Z pela tabela periódica (IUPAC)",
+      "ligantes": [
+        { "rotulo": "Br", "Z": 35, "vizinhos": [] },
+        { "rotulo": "Cl", "Z": 17, "vizinhos": [] },
+        { "rotulo": "F", "Z": 9, "vizinhos": [] },
+        { "rotulo": "H", "Z": 1, "vizinhos": [] }
+      ]
+    }
+  ],
+  "alquinos_alquenos": {
+    "etinil": { "rotulo": "–C≡CH", "Z": 6, "vizinhos": [6, 6, 6] },
+    "vinil": { "rotulo": "–CH=CH₂", "Z": 6, "vizinhos": [6, 6, 1] },
+    "fonte": "Regra da duplicação de ligações múltiplas: McMurry, 7ª ed., Seção 9.5 (faixa do contrato, p. 297–301)"
+  },
+  "outros_centros": [
+    { "id": "amina", "nome": "Amina (N com três grupos diferentes)", "estavel": false, "texto": "O nitrogênio inverte depressa (o par de elétrons faz o vira-vira); em geral os enantiômeros não se separam à temperatura ambiente.", "fonte": "McMurry, 7ª ed., Seção 9.10 (faixa do contrato, p. 314); tempo de inversão [PENDENTE_FONTE]" },
+    { "id": "fosfina", "nome": "Fosfina (P com três grupos diferentes)", "estavel": true, "texto": "O fósforo inverte devagar; fosfinas quirais podem ser isoladas como enantiômeros.", "fonte": "McMurry, 7ª ed., Seção 9.10 (faixa do contrato, p. 314); barreira [PENDENTE_FONTE]" },
+    { "id": "sulfoxido", "nome": "Sulfóxido (S com dois grupos diferentes, O e par)", "estavel": true, "texto": "O enxofre do sulfóxido inverte devagar e é um centro estável.", "fonte": "McMurry, 7ª ed., Seção 9.10 (faixa do contrato, p. 314); barreira [PENDENTE_FONTE]" },
+    { "id": "aleno", "nome": "Aleno substituído (eixo quiral)", "estavel": true, "texto": "Não tem carbono com quatro grupos diferentes, mas o eixo dos dois pares de substituintes em planos perpendiculares dá imagens não superponíveis.", "fonte": "Solomons, 10ª ed., vol. 1, Cap. 5 (p. 227, faixa do contrato)" }
+  ]
+}
