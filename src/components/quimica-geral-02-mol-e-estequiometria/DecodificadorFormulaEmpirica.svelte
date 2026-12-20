@@ -26,7 +26,7 @@
       <li><button type="button" class="botao botao-secundario" aria-current={passo === n ? 'step' : undefined} aria-pressed={passo === n} onclick={() => (passo = n)}>{n}. {NOMES[n]}</button></li>
     {/each}
   </ol>
-  <table>
+  <div class="rola"><table>
     <caption>{NOMES[passo]}</caption>
     <thead><tr><th scope="col">Elemento</th><th scope="col">Valor</th></tr></thead>
     <tbody>
@@ -43,7 +43,7 @@
         </tr>
       {/each}
     </tbody>
-  </table>
+  </table></div>
   <p class="resultado" role="status" aria-live="polite">
     {#if passo <= 3}Os mols relativos dão a proporção entre os átomos, não a quantidade deles.
     {:else if passo === 4}Fórmula empírica: <strong>{formulaParaTexto(r.formulaEmpirica)}</strong> (M = {fmt(r.massaMolarEmpirica)} g mol⁻¹).
@@ -56,6 +56,7 @@
   .grupo, .trilho { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; margin: 0; padding: 0; list-style: none; }
   .botao[aria-pressed='true'] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
   .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+  .rola { max-width: 100%; overflow-x: auto; }
   table { border-collapse: collapse; font-size: var(--tamanho-rotulo); }
   caption { text-align: left; color: var(--texto-secundario); padding-bottom: 4px; }
   th, td { padding: 4px 12px; border-bottom: 1px solid var(--texto-secundario); text-align: left; }

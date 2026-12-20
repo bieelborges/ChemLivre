@@ -380,7 +380,7 @@
         </div>
         <p class="legenda">{objetoSel.sobre}</p>
         {#if ficha[id] !== undefined}
-          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial; CID [PENDENTE_FONTE]); a FISPQ do fornecedor é o documento que vale.</p>
+          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial); a FISPQ do fornecedor é o documento que vale.</p>
         {/if}
         <div class="botoes">
           {#if id === 'frasco-khp'}

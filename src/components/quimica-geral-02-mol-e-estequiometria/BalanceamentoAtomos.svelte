@@ -33,7 +33,7 @@
       </div>
     {/each}
   </div>
-  <table>
+  <div class="rola"><table>
     <caption>Átomos de cada elemento</caption>
     <thead><tr><th scope="col">Elemento</th><th scope="col">Esquerda</th><th scope="col">Direita</th><th scope="col">Situação</th></tr></thead>
     <tbody>
@@ -41,7 +41,7 @@
         <tr class:ok={b.esquerda === b.direita}><th scope="row">{s}</th><td>{b.esquerda}</td><td>{b.direita}</td><td>{b.esquerda === b.direita ? '✓ igual' : '✗ diferente'}</td></tr>
       {/each}
     </tbody>
-  </table>
+  </table></div>
   <p class="estado" class:ok={v.balanceada} role="status" aria-live="polite">{v.balanceada ? 'Balanceada: nenhum átomo some nem aparece.' : 'Ainda não: a conservação das massas exige o mesmo número de átomos dos dois lados.'}</p>
 </section>
 
@@ -52,6 +52,7 @@
   .coef { display: flex; align-items: center; gap: 6px; font-size: var(--tamanho-rotulo); padding: 4px 8px; border: 1px solid var(--texto-secundario); border-radius: var(--raio-md); }
   .botao[aria-pressed='true'] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
   .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+  .rola { max-width: 100%; overflow-x: auto; }
   table { border-collapse: collapse; font-size: var(--tamanho-rotulo); }
   caption { text-align: left; color: var(--texto-secundario); padding-bottom: 4px; }
   th, td { padding: 4px 10px; border-bottom: 1px solid var(--texto-secundario); text-align: left; }
