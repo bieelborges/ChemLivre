@@ -1,0 +1,30 @@
+.bq2.bloco { display: grid; gap: var(--espaco-3); min-width: 0; }
+.bq2.bloco svg { width: 100%; height: auto; }
+.bq2 .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
+.bq2 .rot { font-size: 10px; fill: var(--texto); }
+.bq2 .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+.bq2 .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+.bq2 .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
+.bq2 .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+.bq2 .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
+.bq2 .curva { fill: none; stroke: var(--area); stroke-width: 2; }
+.bq2 .curva.sec { stroke: var(--texto-secundario); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.bq2 .ref { stroke: var(--texto-secundario); stroke-width: 1; stroke-dasharray: 3 3; }
+.bq2 .ponto { fill: var(--destaque); }
+.bq2 .regiao { font-size: 10px; fill: var(--texto-secundario); font-style: italic; }
+.bq2 .painel2 { display: grid; gap: var(--espaco-3); grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .bq2 .painel2 { grid-template-columns: 1fr; } }
+.bq2 .faixa { fill: var(--area-suave); stroke: var(--area); stroke-width: 1; }
+.bq2 .barra { fill: var(--texto-secundario); opacity: 0.5; }
+.bq2 .barra.forte { fill: var(--area); opacity: 1; }
+.bq2 .ilha { fill: var(--area-suave); stroke: var(--area); stroke-width: 1.2; opacity: 0.85; }
+.bq2 .ilha.choque { fill: none; }
+.bq2 .no { fill: var(--superficie, #fff); stroke: var(--texto-secundario); stroke-width: 1.5; }
+.bq2 .no.corte { stroke: var(--destaque); stroke-width: 3; }
+.bq2 .no.sel { fill: var(--area-suave); stroke: var(--area); stroke-width: 2.5; }
+.bq2 .arco { fill: none; stroke: var(--destaque); stroke-width: 2; }
+.bq2 .linhaH { stroke: var(--destaque); stroke-width: 2; stroke-dasharray: 4 3; }
+.bq2 .ss { stroke: var(--area); stroke-width: 2.5; }
+.bq2 .ss.errada { stroke: var(--texto-secundario); stroke-dasharray: 5 3; }
+.bq2 .mapa:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.bq2 .frag { display: inline-block; padding: 2px 8px; margin: 2px 4px 2px 0; border: 1.5px solid var(--area); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); }

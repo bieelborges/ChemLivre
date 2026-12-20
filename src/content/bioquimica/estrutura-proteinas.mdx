@@ -1,0 +1,137 @@
+---
+numero: 2
+titulo: "Estrutura de proteínas"
+area: acidos
+resumo: "Do peptídeo à hemoglobina: o que a sequência diz, quais ângulos o esqueleto permite, como a hélice α se fecha e por que a hemoglobina entrega oxigênio melhor que a mioglobina."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 2 da trilha Bioquímica, formato "visual primeiro" (contrato: docs/contratos/bioquimica-02-estrutura-proteinas.md).
+  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS por mim no texto do acervo: 3,6 resíduos e 5,4 Å por volta (Exemplo resolvido, p. 121–122), Tab. 4-1 (só a folha β antiparalela legível), P50 da Mb = 0,26 kPa (p. 160–161), Hb 96 % e 64 % (p. 163), pH 7,6 e 7,2 (Fig. 5-16), BPG 5 e 8 mM (Fig. 5-17), Anfinsen (p. 144).
+  Números: src/data/bioquimica-02-estrutura-proteinas.json. Modelo: src/lib/bioquimica-02-estrutura-proteinas.ts.
+  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) 6 cenas em vez das 7 do contrato: terciária e quaternária entram como texto nas cenas 4 e 5. (4) Nenhum 3D carregado (Proteina3D adiado). (5) Elipses do Ramachandran esquemáticas; valores de φ, ψ da hélice α, folha β paralela e colágeno [PENDENTE_FONTE]. (6) P50 da Hb (3,5 kPa), pressões 13,3 e 4 kPa e os fatores de Bohr e BPG são parametrização ilustrativa minha, só o sentido é do livro. (7) Regra da Pro na tripsina e páginas de Tab. 3-6 [PENDENTE_FONTE]. (8) Cenas 5 e 6 reusam o mesmo componente em dois modos. (9) Sem campo de texto; tudo por botões, setas e toque.
+*/}
+
+import DigestaoPeptideo from '../../components/bioquimica-02-estrutura-proteinas/DigestaoPeptideo.svelte';
+import MapaRamachandran from '../../components/bioquimica-02-estrutura-proteinas/MapaRamachandran.svelte';
+import HeliceAlfa from '../../components/bioquimica-02-estrutura-proteinas/HeliceAlfa.svelte';
+import Anfinsen from '../../components/bioquimica-02-estrutura-proteinas/Anfinsen.svelte';
+import CurvaOxigenio from '../../components/bioquimica-02-estrutura-proteinas/CurvaOxigenio.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+**Convenção deste módulo:** φ é o ângulo em torno da ligação N–Cα e ψ, em torno de Cα–C; a ligação peptídica (ω) fica em cerca de 180°, quase sempre *trans*. Sequências se leem do N-terminal (esquerda) ao C-terminal (direita).
+
+<Cena id="digestao" titulo="A sequência se lê por pedaços">
+  <DigestaoPeptideo
+    client:visible
+    descricao="Uma fileira de círculos, cada um com o nome abreviado de um aminoácido, do N-terminal à esquerda ao C-terminal à direita. Botões escolhem entre três peptídeos e entre três reagentes: tripsina, quimotripsina e brometo de cianogênio. Antes de ver, você prevê quantos fragmentos saem. Depois aparecem traços verticais nos pontos de corte, os fragmentos listados e os três primeiros ciclos da degradação de Edman."
+  />
+  <Legenda>
+    A <Termo id="estrutura-primaria">estrutura primária</Termo> se lê com a <Termo id="degradacao-de-edman">degradação de Edman</Termo> e com cortes específicos: cada reagente corta depois de certos resíduos. Os fragmentos se sobrepõem e revelam a ordem.
+  </Legenda>
+  <EntendaMelhor titulo="Quem corta onde">
+    **Regras usadas.** Tripsina depois de Lys e Arg; quimotripsina depois de Phe, Trp e Tyr; CNBr depois de Met *(Lehninger, Tab. 3-6, p. 100)*. Se o resíduo seguinte for Pro, a clivagem é bloqueada neste modelo.
+
+    **Avisos.** A exceção da Pro e as clivagens secundárias da quimotripsina (Leu, Met) não foram lidas no acervo: [PENDENTE_FONTE]. Peptídeos inventados para o exercício. O Edman e a espectrometria de massas estão na Seção 3.4 (p. 96–109, faixa do contrato).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ramachandran" titulo="O esqueleto só gira em certos ângulos" ancora>
+  <MapaRamachandran
+    client:visible
+    descricao="Um mapa quadrado com φ na horizontal e ψ na vertical, de menos 180 a mais 180 graus, e um ponto que marca o par escolhido. Botões e as setas do teclado movem o ponto de 5 em 5 graus; um toque no mapa também o leva. Três botões escolhem o resíduo: alanina, glicina ou prolina. Antes de ver, você prevê se o par tem choque estérico. Depois aparecem elipses nas regiões da hélice alfa, da folha beta e do colágeno, e o texto diz em que região o ponto caiu."
+  />
+  <Legenda>
+    Cada resíduo tem dois ângulos livres, φ e ψ. Quase todo par faz átomos colidirem; o <Termo id="diagrama-ramachandran">mapa de Ramachandran</Termo> mostra as regiões livres, onde moram a hélice e a folha.
+  </Legenda>
+  <EntendaMelhor titulo="O que o mapa esconde">
+    **Por que só duas rotações.** A <Termo id="ligacao-peptidica">ligação peptídica</Termo> é plana e rígida; a cadeia gira só em torno de N–Cα (φ) e Cα–C (ψ) *(Lehninger, Cap. 4, Fig. 4-3, p. 119)*.
+
+    **Valores ideais.** Folha β antiparalela: φ = −139°, ψ = +135° *(Tab. 4-1, p. 121)*. Os da hélice α (−57°, −47°), da folha paralela (−119°, +113°) e do colágeno (−51°, +153°) estão ilegíveis no OCR: [PENDENTE_FONTE].
+
+    **Avisos.** As elipses são esquemáticas, não as fronteiras do livro. Gly (sem cadeia lateral) tem mais liberdade e Pro (anel) fica presa a φ perto de −60°; as duas regras são aproximações minhas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="helice" titulo="A hélice α se fecha com pontes i → i+4">
+  <HeliceAlfa
+    client:visible
+    descricao="Uma fileira de catorze círculos numerados, representando resíduos de uma cadeia. Botões numerados escolhem o resíduo cujo grupo C=O vai ser analisado. Antes de ver, você prevê a qual resíduo ele se liga por ponte de hidrogênio, entre quatro opções. Depois um arco liga o resíduo ao seu parceiro, quatro posições adiante, e um texto dá os números da hélice. Outra linha de botões escolhe 10, 20, 80 ou 150 resíduos e mostra o comprimento da hélice."
+  />
+  <Legenda>
+    Na <Termo id="alfa-helice">hélice α</Termo>, o C=O de cada resíduo liga-se por ponte de H ao N–H do resíduo quatro posições adiante. Uma volta tem 3,6 resíduos e 5,4 Å.
+  </Legenda>
+  <EntendaMelhor titulo="A conta do comprimento">
+    5,4 Å por volta ÷ 3,6 resíduos = 1,5 Å por resíduo; 80 resíduos numa hélice contínua dão 120 Å *(Lehninger, Cap. 4, Exemplo resolvido, p. 121–122)*.
+
+    **Fora desta cena.** A folha β e os giros β (p. 123–124), o colágeno e a queratina (p. 126–131) e os domínios globulares (p. 131–141) estão no contrato, mas sem figura nesta versão; páginas exatas [PENDENTE_FONTE]. A <Termo id="estrutura-quaternaria">estrutura quaternária</Termo> aparece na cena 5.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="anfinsen" titulo="A sequência contém o dobramento">
+  <Anfinsen
+    client:visible
+    descricao="Uma linha com oito círculos marcados como cisteínas. Três botões escolhem o procedimento depois de a enzima ser desnaturada: tirar ureia e redutor juntos, tirar só o redutor com a ureia ainda presente, ou só ureia sem redutor. Antes de ver, você prevê se a enzima fica ativa ou inativa. Depois arcos mostram as pontes entre cisteínas, certas ou embaralhadas, e o texto explica o desfecho."
+  />
+  <Legenda>
+    Anfinsen desnaturou a RNase A e viu a enzima se redobrar sozinha. A <Termo id="desnaturacao-proteica">desnaturação</Termo> pode ser reversível: a sequência guarda a informação do dobramento.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o segundo caminho falha">
+    A RNase A tem 4 pontes dissulfeto, ou 8 Cys *(Lehninger, Seção 4.4, p. 144)*. Com a cadeia solta pela ureia, as Cys formam pares ao acaso: 7 × 5 × 3 × 1 = 105 pareamentos, só 1 nativo. Esta contagem é minha.
+
+    **Aviso.** O desenho das pontes é genérico, não o pareamento real da enzima. O funil de energia, as chaperonas GroEL/GroES e os amiloides e príons (p. 145–151, faixa do contrato) ficaram sem figura: [PENDENTE_FONTE].
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cooperatividade" titulo="A hemoglobina entrega, a mioglobina guarda">
+  <CurvaOxigenio
+    client:visible
+    modo="cooperatividade"
+    descricao="Um gráfico de saturação de oxigênio, de zero a um, contra a pressão parcial de oxigênio, de 0 a 16 quilopascals. A curva tracejada da mioglobina sobe rápido e se achata; a curva cheia da hemoglobina é em S. Duas linhas verticais marcam os tecidos, em 4 quilopascals, e os pulmões, em 13,3. Antes de ver, você prevê quem entrega mais oxigênio entre os dois pontos. Depois aparecem as curvas e a porcentagem entregue por cada proteína."
+  />
+  <Legenda>
+    A <Termo id="cooperatividade">cooperatividade</Termo> da hemoglobina dá a curva em S: n_H ≈ 3, contra 1 da mioglobina (<Termo id="equacao-de-hill">equação de Hill</Termo>). Entre pulmões e tecidos, a Hb entrega muito mais O₂.
+  </Legenda>
+  <EntendaMelhor titulo="Os números e o que falta">
+    **Do livro.** Mb: P50 = 0,26 kPa, hipérbole *(Fig. 5-4, p. 160–161)*. Hb: n_H ≈ 3 *(Fig. 5-14, p. 167)*; saturação de 96 % no sangue arterial e 64 % no venoso *(p. 163)*. O <Termo id="grupo-heme">grupo heme</Termo> liga o O₂.
+
+    **Meu.** P50 da Hb = 3,5 kPa e as pressões de 13,3 e 4 kPa são valores usuais de manual, sem página lida: [PENDENTE_FONTE]. A <Termo id="transicao-t-r">transição T ↔ R</Termo> (Figs. 5-9 e 5-10, p. 164–166) e os modelos MWC e KNF (p. 168–170) ficaram sem figura.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="modulacao" titulo="Acidez e BPG empurram a curva">
+  <CurvaOxigenio
+    client:visible
+    modo="modulacao"
+    descricao="O mesmo gráfico de saturação contra pressão de oxigênio, com a curva tracejada da mioglobina e a curva cheia da hemoglobina. Botões escolhem o pH, 7,2, 7,4 ou 7,6, e a concentração de bisfosfoglicerato, 0, 5 ou 8 milimolar. Antes de ver, você prevê se a curva da hemoglobina vai para a esquerda ou para a direita quando o pH dos tecidos cai de 7,4 para 7,2. Depois o texto dá o P50 efetivo e a porcentagem de oxigênio entregue aos tecidos."
+  />
+  <Legenda>
+    Nos tecidos, mais H⁺ (<Termo id="efeito-bohr">efeito Bohr</Termo>) e <Termo id="bisfosfoglicerato">BPG</Termo> estabilizam o estado T: a curva vai para a direita e a hemoglobina solta mais O₂.
+  </Legenda>
+  <EntendaMelhor titulo="Quanto vale o deslocamento">
+    O pH é 7,6 nos pulmões e 7,2 nos tecidos *(Fig. 5-16)*; o BPG é cerca de 5 mM ao nível do mar e cerca de 8 mM a 4.500 m *(Fig. 5-17)*; a protonação da His146 da cadeia β, com o Asp94, favorece o estado T *(p. 170–171)*.
+
+    **Aviso.** O sentido do deslocamento é do livro; os fatores numéricos (expoente de Bohr −0,4 e BPG de 0,4; 1,0; 1,15) são parametrização ilustrativa minha: [PENDENTE_FONTE]. A carbaminoemoglobina e a anemia falciforme (p. 172–173) ficam para uma versão futura.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Enzimas, cinética de Michaelis–Menten e inibição: módulo 3 da trilha.
+- Visualizar 1MBO, 2HHB, 1BBB e 1CGD em 3D, folhas β, giros, colágeno, funil de dobramento e o diagrama da transição T ↔ R: versão futura.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="estrutura-proteinas-01" numero={1} />
+<Questao id="estrutura-proteinas-02" numero={2} />
+<Questao id="estrutura-proteinas-03" numero={3} />
+<Questao id="estrutura-proteinas-04" numero={4} />
+<Questao id="estrutura-proteinas-05" numero={5} />
+
+## Referências
+
+- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Exemplo resolvido da hélice α (p. 121–122), Tab. 4-1 (p. 121), Seção 4.4 (p. 144), Seção 5.1 (p. 160–172) conferidos no texto; demais seções por faixa de páginas do contrato.

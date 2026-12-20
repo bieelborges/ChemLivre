@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um hexapeptídeo teve estes resultados: um ciclo de Edman liberou PTH-Ala; a tripsina deu (Ala, Phe, Gly, Lys) e (Val, Tyr); a quimotripsina deu (Ala, Phe) e (Gly, Lys, Val, Tyr), sem aminoácido livre. Qual é a sequência, do N ao C?",
+  "alternativas": [
+    {
+      "texto": "Ala–Phe–Gly–Lys–Val–Tyr",
+      "correta": true,
+      "porque": "Edman fixa Ala no N-terminal. A quimotripsina corta após Phe, logo Phe é o 2º. A tripsina corta após Lys, que fecha o 1º fragmento, e Val–Tyr é o 2º. Tyr no fim explica a ausência de aminoácido livre."
+    },
+    {
+      "texto": "Ala–Phe–Gly–Lys–Tyr–Val",
+      "correta": false,
+      "porque": "A quimotripsina cortaria Tyr–Val e liberaria Val livre, contra o enunciado."
+    },
+    {
+      "texto": "Ala–Gly–Phe–Lys–Val–Tyr",
+      "correta": false,
+      "porque": "A quimotripsina daria (Ala, Gly, Phe) e (Lys, Val, Tyr), e não o par do enunciado."
+    },
+    {
+      "texto": "Phe–Ala–Gly–Lys–Val–Tyr",
+      "correta": false,
+      "porque": "O Edman identificou Ala, e não Phe, como N-terminal."
+    }
+  ],
+  "dicas": [
+    "Comece pelo N-terminal dado pelo Edman.",
+    "Tripsina corta após Lys ou Arg; quimotripsina, após aromáticos."
+  ],
+  "resolucao": "Ver cada alternativa (Lehninger-7, Seção 3.4 e Tab. 3-6, p. 98–100; peptídeo inventado).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Seção 3.4 e Tab. 3-6 (p. 98–100); peptídeo inventado"
+  },
+  "modulo": "estrutura-proteinas",
+  "revisao": "ia"
+}

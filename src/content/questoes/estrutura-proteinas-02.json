@@ -1,0 +1,21 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma globina monomérica sem cooperatividade (n_H = 1) tem P50 = 0,26 kPa. Ajuste a pO₂ em que ela fica 80 % saturada.",
+  "min": 0.1,
+  "max": 3,
+  "passo": 0.02,
+  "unidade": "kPa",
+  "resposta": 1.04,
+  "tolerancia": 0.05,
+  "dicas": [
+    "Para n_H = 1, θ = pO₂/(pO₂ + P50).",
+    "Isole pO₂ com θ = 0,80."
+  ],
+  "resolucao": "0,80·(pO₂ + 0,26) = pO₂, logo 0,20·pO₂ = 0,208 e pO₂ = 4 × P50 = 1,04 kPa (Lehninger-7, Cap. 5, p. 160–161).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Cap. 5 (p. 160–161); conta própria"
+  },
+  "modulo": "estrutura-proteinas",
+  "revisao": "ia"
+}
