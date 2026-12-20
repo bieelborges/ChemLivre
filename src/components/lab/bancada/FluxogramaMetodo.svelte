@@ -117,7 +117,8 @@
 
 <style>
   .fluxo { display: grid; gap: var(--espaco-3); }
-  .abas { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--espaco-1); border-bottom: var(--borda-fina, 1px) solid var(--borda); overflow-x: auto; }
+  .abas { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--espaco-1); border-bottom: var(--borda-fina, 1px) solid var(--borda); overflow-x: auto; scrollbar-width: thin; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  @media (min-width: 701px) { .abas { mask-image: none; } }
   .aba { display: grid; grid-template-columns: auto auto auto; justify-content: start; align-items: center; gap: var(--espaco-2); min-height: var(--altura-toque); padding: var(--espaco-2) var(--espaco-3); font: inherit; color: var(--texto-secundario); background: transparent; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; text-align: left; }
   .aba:hover { background: var(--destaque-suave); color: var(--texto); }
   .aba:focus-visible { outline: var(--contorno-foco) solid var(--destaque); outline-offset: -2px; }

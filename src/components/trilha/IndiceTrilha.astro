@@ -91,6 +91,8 @@ const disponiveis = modulos.filter((m) => m.data.estado === 'disponivel').length
     margin: 0;
     padding: 0;
   }
+  /* Celular e tablet: o espaço reservado do progresso não ocupa lugar. */
+  .reservado { display: none; }
   /* Desktop: progresso numa coluna lateral, módulos na principal. */
   @media (min-width: 1024px) {
     .pagina {
@@ -101,6 +103,7 @@ const disponiveis = modulos.filter((m) => m.data.estado === 'disponivel').length
       grid-column: 1 / -1;
     }
     .reservado {
+      display: block;
       position: sticky;
       top: var(--espaco-4);
     }

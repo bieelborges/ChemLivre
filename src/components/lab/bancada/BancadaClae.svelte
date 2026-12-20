@@ -317,6 +317,7 @@
 <style>
   .bancada {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--espaco-3);
   }
   .topo {
@@ -356,6 +357,8 @@
   }
   .cartao {
     display: grid;
+    min-width: 0;
+    overflow-x: auto;
     gap: var(--espaco-2);
     align-content: start;
   }

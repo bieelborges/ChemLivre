@@ -103,7 +103,8 @@ const contagens = await Promise.all(
   .cabeca { display: grid; gap: var(--espaco-2); }
   .cabeca h1, .intro { margin: 0; }
   .intro { max-width: var(--largura-leitura); color: var(--texto-secundario); }
-  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  .grade { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--espaco-3); }
+  .grade > :global(li) { flex: 1 1 min(100%, 260px); max-width: calc(25% - var(--espaco-3)); min-width: min(100%, 260px); }
   .percurso { display: grid; gap: var(--espaco-3); }
   .rotulo-grupo { margin: 0; font-size: var(--tamanho-rotulo); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-secundario); }
   .etapas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-4); grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; }

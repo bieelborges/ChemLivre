@@ -152,9 +152,15 @@ const passos = [
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: var(--espaco-3);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  }
+  .grade-cartoes > :global(li) {
+    flex: 1 1 min(100%, 240px);
+    max-width: calc(25% - var(--espaco-3));
+    min-width: min(100%, 240px);
   }
 
   /* No celular, os botões ocupam a largura toda. */
