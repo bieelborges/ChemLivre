@@ -10,34 +10,42 @@
   const anel = $derived(ANEIS[a]);
   const MAX = Math.max(...ANEIS.map((x) => x.tensao_total_kJ_mol));
   const maior = ANEIS.reduce((p, q) => (q.tensao_total_kJ_mol > p.tensao_total_kJ_mol ? q : p));
-  const pontos = (n: number) => Array.from({ length: n }, (_, k) => { const t = (2 * Math.PI * k) / n - Math.PI / 2; return `${(60 + 40 * Math.cos(t)).toFixed(1)},${(60 + 40 * Math.sin(t)).toFixed(1)}`; }).join(' ');
+  const pontos = (n: number, cx: number, cy: number, r: number) => Array.from({ length: n }, (_, k) => { const t = (2 * Math.PI * k) / n - Math.PI / 2; return `${(cx + r * Math.cos(t)).toFixed(1)},${(cy + r * Math.sin(t)).toFixed(1)}`; }).join(' ');
+  const CX = (k: number) => 170 + (k - (ANEIS.length - 1) / 2) * 80;
+  const escolher = (k: number, id: string) => { if (!previu) previu = id; a = k; };
   const d = $derived(desvioAngularPlano(anel.angulo_planar_graus));
   const fmt = (x: number) => String(x).replace('.', ',');
 </script>
 
 <section class="ta" data-area="estrutura" aria-label="Tensão de anel nos cicloalcanos">
-  <div class="grupo" role="group" aria-label="Prever">
-    <span>Antes de ver: qual anel tem a maior tensão total?</span>
-    {#each ANEIS as x}<button type="button" class="botao botao-secundario" aria-pressed={previu === x.id} onclick={() => (previu = x.id)}>{x.texto.split(' ')[0]}</button>{/each}
-  </div>
+  <p class="msg" role="status" aria-live="polite">
+    {#if !previu}Antes de ver: toque no anel que você acha ter a maior tensão total.
+    {:else}{previu === maior.id ? 'Acertou: ' : 'Não: '}o maior valor medido é o do {maior.texto.toLowerCase()} ({maior.tensao_total_kJ_mol} kJ/mol). Toque noutro anel para ver os detalhes.{/if}
+  </p>
+  <svg viewBox="0 0 340 180" role="group" aria-label="Cicloalcanos de 3 a 7 carbonos">
+    {#each ANEIS as x, k}
+      {@const cx = CX(k)}
+      {@const h = (x.tensao_total_kJ_mol / MAX) * 80}
+      <polygon points={pontos(x.n, cx, 30, 20)} class="poli" class:atual={previu && k === a} />
+      {#if previu}
+        <rect x={cx - 24} y={148 - Math.max(2, h)} width="48" height={Math.max(2, h)} class="barra" class:atual={k === a} />
+        <text x={cx} y={144 - Math.max(2, h)} text-anchor="middle" class="val">{x.tensao_total_kJ_mol === 0 ? '≈ 0' : x.tensao_total_kJ_mol}</text>
+      {:else}
+        <rect x={cx - 24} y="68" width="48" height="80" class="oculta" />
+        <text x={cx} y="112" text-anchor="middle" class="val">?</text>
+      {/if}
+      <text x={cx} y="166" text-anchor="middle" class="val">C{x.n}</text>
+    {/each}
+    {#each ANEIS as x, k}
+      <rect
+        x={CX(k) - 36} y="4" width="72" height="170" class="toque" role="button" tabindex="0"
+        aria-label={previu ? `${x.texto}: ver detalhes` : `Prever: ${x.texto} tem a maior tensão`} aria-pressed={previu ? a === k : undefined}
+        onclick={() => escolher(k, x.id)}
+        onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escolher(k, x.id); } }}
+      />
+    {/each}
+  </svg>
   {#if previu}
-    <p class="msg" role="status" aria-live="polite">{previu === maior.id ? 'Acertou: ' : 'Não: '}o maior valor medido é o do {maior.texto.toLowerCase()} ({maior.tensao_total_kJ_mol} kJ/mol). Ciclopropano e ciclobutano ficam bem próximos um do outro.</p>
-    <div class="grupo" role="group" aria-label="Escolher o anel">
-      {#each ANEIS as x, k}<button type="button" class="botao botao-secundario" aria-pressed={a === k} onclick={() => (a = k)}>{x.texto}</button>{/each}
-    </div>
-    <div class="figuras">
-      <svg viewBox="0 0 120 120" role="img" aria-label={`${anel.texto}: polígono plano com ângulo interno de ${anel.angulo_planar_graus} graus`}>
-        <polygon points={pontos(anel.n)} class="poli" />
-        <text x="60" y="64" text-anchor="middle" class="ang">{anel.angulo_planar_graus}°</text>
-      </svg>
-      <svg viewBox="0 0 300 130" role="img" aria-label="Tensão total de cada anel, em quilojoules por mol">
-        {#each ANEIS as x, k}
-          <rect x={20 + k * 70} y={105 - (x.tensao_total_kJ_mol / MAX) * 85} width="50" height={Math.max(2, (x.tensao_total_kJ_mol / MAX) * 85)} class:atual={k === a} class="barra" />
-          <text x={45 + k * 70} y={102 - (x.tensao_total_kJ_mol / MAX) * 85} text-anchor="middle" class="val">{x.tensao_total_kJ_mol === 0 ? '≈ 0' : x.tensao_total_kJ_mol}</text>
-          <text x={45 + k * 70} y="122" text-anchor="middle" class="val">C{x.n}</text>
-        {/each}
-      </svg>
-    </div>
     <div class="resultado" role="status" aria-live="polite">
       <strong>{anel.texto}: tensão {anel.tensao_predominante}.</strong>
       <span>Polígono plano: {anel.angulo_planar_graus}°, {d >= 0 ? `${fmt(Math.abs(d))}° abaixo` : `${fmt(Math.abs(d))}° acima`} dos 109,5° do tetraedro. Tensão total: {anel.tensao_total_kJ_mol === 0 ? 'praticamente nula' : `${anel.tensao_total_kJ_mol} kJ/mol`}.
@@ -48,17 +56,15 @@
 
 <style>
   .ta { display: grid; gap: var(--espaco-3); min-width: 0; }
-  .figuras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--espaco-3); align-items: center; }
-  @media (max-width: 560px) { .figuras { grid-template-columns: minmax(0, 1fr); } }
-  svg { width: 100%; height: auto; max-height: 240px; }
-  .poli { fill: var(--area-suave); stroke: var(--area); stroke-width: 3; }
-  .ang { font-size: 14px; fill: var(--texto); font-weight: 600; }
+  svg { width: 100%; height: auto; max-height: 300px; }
+  .poli { fill: var(--superficie); stroke: var(--texto-secundario); stroke-width: 2.5; }
+  .poli.atual { fill: var(--area-suave); stroke: var(--area); }
   .barra { fill: var(--texto-secundario); }
   .barra.atual { fill: var(--area); }
+  .oculta { fill: none; stroke: var(--texto-secundario); stroke-width: 1.5; stroke-dasharray: 4 3; }
   .val { font-size: 11px; fill: var(--texto); }
+  .toque { fill: transparent; cursor: pointer; }
+  .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: -2px; }
   .msg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>
