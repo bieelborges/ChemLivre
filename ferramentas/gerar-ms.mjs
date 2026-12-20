@@ -29,6 +29,7 @@ const pontos = [
   [CAIXA.x, CAIXA.y + CAIXA.d + 124, 0], [CAIXA.x + CAIXA.w, CAIXA.y + CAIXA.d + 124, H],
   ...k.boxCorners({ ...CAIXA, x: CAIXA.x + EXP.lateral[0] }, 0, H),
   [cm(-8), 0, Z0 + cm(8) + 150], [cm(40), 0, 0], [cm(40), cm(10), Z0 + cm(10) + 70],
+  [cm(-27), CAIXA.y + CAIXA.d + cm(9), 0], [cm(-2), CAIXA.y + CAIXA.d + cm(9), cm(5)],
 ];
 const LARG = 680, ALT = 560;
 const P = k.fitProjection(pontos, LARG, ALT, { pad: 22, azimuth: 30 });
@@ -155,10 +156,24 @@ const eixoX = [1, 0, 0];
   c += texto([(x0 + x1) / 2, y + cm(1.4), Z0 + cm(9.8)], 'm/z 91 · 100 %', { size: 7, saida: 'mzp' });
   c += botaoFrontal('botao_mz', x0 + cm(4.2), Z0 + cm(5), cm(1.9), y + cm(0.9));
   c += texto([x0 + cm(4.2), y + cm(1.4), Z0 + cm(2.4)], 'm/z', { size: 6, cor: 'var(--anatomy-mid)' });
-  c += chave('energia', '70', '15', x1 - cm(4.2), Z0 + cm(5), y + cm(0.9));
-  c += texto([x1 - cm(4.2), y + cm(1.4), Z0 + cm(2.4)], 'eV', { size: 6, cor: 'var(--anatomy-mid)' });
-  c += texto([x1 - cm(4.2), y + cm(1.4), Z0 + cm(7)], '70 eV', { size: 6.5, saida: 'ev' });
+  c += texto([x1 - cm(4.2), y + cm(1.4), Z0 + cm(5)], 'EI', { size: 7, cor: 'var(--anatomy-mid)' });
+  c += texto([x1 - cm(4.2), y + cm(1.4), Z0 + cm(3.4)], '70 eV', { size: 6.5, saida: 'ev' });
   peca('filtro_quadrupolo', c, { ex: EXP.painelCtrl, ordem: 52 });
+}
+/* ============================================================ amostras: frascos na bancada, à frente do aparelho (escolher um injeta o composto) */
+{
+  const { texto: tx } = criarControles({ k, G, P, at, S, L, cm });
+  const yf = CAIXA.y + CAIXA.d + cm(5), R = cm(1.25);
+  let f = '';
+  [['tolueno', 'PhMe'], ['acetona', 'Me₂CO'], ['etanol', 'EtOH'], ['clorobenzeno', 'PhCl'], ['bromobutano', 'BuBr']].forEach(([v, rot], i) => {
+    const xf = cm(-24 + i * 5.2);
+    let b = S(k.cylinder(xf, yf, R, 0, cm(3.6), P, 18, 0.5), { tone: 'hi' }) + S(k.cylinder(xf, yf, R * 0.55, cm(3.6), cm(0.7), P, 12), { tone: 'mid' });
+    b += `<g style="opacity:${0.3 + 0.1 * i}">${S(k.cylinder(xf, yf, R - cm(0.15), cm(0.2), cm(2.0), P, 18), { tone: 'lo' })}</g>`;
+    b += tx([xf, yf + cm(2.7), 0], rot, { size: 6, cor: 'var(--anatomy-mid)' });
+    b += `<g data-mostra="amostra=${v}"${v === 'tolueno' ? '' : ' style="display:none"'}>${L(k.ring(xf, yf, R + cm(0.9), 0.5, P, 24), { tone: 'lit', free: true })}</g>`;
+    f += `<g data-escolha="amostra" data-valor="${v}">${b}</g>`;
+  });
+  peca('sistema_admissao', f, { ordem: 11 });
 }
 /* ============================================================ trajeto do íon (o adaptador desenha) */
 peca('feixe_ions', '', { generico: true, decorativo: true, ordem: 40 });
