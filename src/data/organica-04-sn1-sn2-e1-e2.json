@@ -1,0 +1,73 @@
+{
+  "_leia": "Dados do módulo 4 de Orgânica (substituicao-e-eliminacao). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/organica-04-sn1-sn2-e1-e2.ts. CONFERIDOS por mim no texto do acervo: McMurry, Química Orgânica, 7ª ed. (edição em espanhol, mesma paginação): Tab. 11.1 (p. 368), solventes (p. 371), reatividade SN1 (p. 372), Figs. 11.19–11.20 (p. 390–391); Solomons, Química Orgânica, vol. 1, 2012, Tab. 6.4 (p. 258). A matriz de decisão do modelo é qualitativa e segue o resumo da seção 11.12 (p. 393–395, faixa do contrato, não conferida página a página).",
+  "revisao": "ia",
+  "reatividade_substrato_sn2": {
+    "fonte": "Solomons, Química Orgânica, vol. 1, 10ª ed. (2012), Tab. 6.4, p. 258 (conferida)",
+    "itens": [
+      { "id": "metila", "nome": "Metila, CH₃X", "relativa": 30 },
+      { "id": "1ario", "nome": "Primário, CH₃CH₂X", "relativa": 1 },
+      { "id": "2ario", "nome": "Secundário, (CH₃)₂CHX", "relativa": 0.03 },
+      { "id": "neopentila", "nome": "Neopentila, (CH₃)₃CCH₂X", "relativa": 0.00001 },
+      { "id": "3ario", "nome": "Terciário, (CH₃)₃CX", "relativa": 0 }
+    ],
+    "nota": "Na tabela, o terciário aparece como ≈ 0 (inerte por SN2); usamos 0."
+  },
+  "reatividade_substrato_sn1": {
+    "fonte": "McMurry, Química Orgânica, 7ª ed., p. 372 (conferida): R–Br + H₂O",
+    "itens": [
+      { "id": "metila", "nome": "Metila", "relativa": 0.5, "limite": "< 1" },
+      { "id": "1ario", "nome": "Primário", "relativa": 1 },
+      { "id": "2ario", "nome": "Secundário", "relativa": 12 },
+      { "id": "3ario", "nome": "Terciário", "relativa": 1200000 }
+    ],
+    "nota": "Para metila o texto traz '< 1'; o valor 0,5 serve só para desenhar a barra e não é dado do livro."
+  },
+  "nucleofilicidade_tab_11_1": {
+    "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 11.1, p. 368 (conferida): Nu⁻ + CH₃Br",
+    "itens": [
+      { "id": "h2o", "formula": "H₂O", "nome": "água", "relativa": 1 },
+      { "id": "acetato", "formula": "CH₃CO₂⁻", "nome": "acetato", "relativa": 500 },
+      { "id": "nh3", "formula": "NH₃", "nome": "amônia", "relativa": 700 },
+      { "id": "cloreto", "formula": "Cl⁻", "nome": "cloreto", "relativa": 1000 },
+      { "id": "hidroxido", "formula": "HO⁻", "nome": "hidróxido", "relativa": 10000 },
+      { "id": "metoxido", "formula": "CH₃O⁻", "nome": "metóxido", "relativa": 25000 },
+      { "id": "iodeto", "formula": "I⁻", "nome": "iodeto", "relativa": 100000 },
+      { "id": "cianeto", "formula": "CN⁻", "nome": "cianeto", "relativa": 125000 },
+      { "id": "hs", "formula": "HS⁻", "nome": "hidrossulfeto", "relativa": 125000 }
+    ],
+    "nota": "O texto do acervo traz o iodeto como 'too 000' (erro de OCR); lido como 100 000 pela sequência da tabela. Conferir na página impressa."
+  },
+  "solventes_sn2_p371": {
+    "fonte": "McMurry, Química Orgânica, 7ª ed., p. 371 (conferida): 1-bromobutano + N₃⁻",
+    "itens": [
+      { "id": "metanol", "nome": "CH₃OH (prótico)", "protico": true, "relativa": 1 },
+      { "id": "agua", "nome": "H₂O (prótico)", "protico": true, "relativa": 7 },
+      { "id": "dmso", "nome": "DMSO (aprótico polar)", "protico": false, "relativa": 1300 },
+      { "id": "dmf", "nome": "DMF (aprótico polar)", "protico": false, "relativa": 2800 },
+      { "id": "acn", "nome": "CH₃CN (aprótico polar)", "protico": false, "relativa": 5000 },
+      { "id": "hmpa", "nome": "HMPA (aprótico polar)", "protico": false, "relativa": 200000 }
+    ]
+  },
+  "casos_cicloexano_e2": {
+    "fonte": "McMurry, Química Orgânica, 7ª ed., Figs. 11.19–11.20, p. 390–391 (conferidas); Cl⁻ com etóxido em etanol",
+    "velocidade_neomentila_sobre_mentila": 200,
+    "itens": [
+      { "id": "neomentila", "nome": "Cloreto de neomentila", "clAxialNaMaisEstavel": true, "substituintesBeta": ["isopropila equatorial em C2 (H axial livre)", "CH₂ em C6 (H axial livre)"], "hAntiNaConformacaoEstavel": 2, "produto": "3-menteno (Zaitsev)" },
+      { "id": "mentila", "nome": "Cloreto de mentila", "clAxialNaMaisEstavel": false, "substituintesBeta": ["isopropila axial após inversão (sem H axial em C2)", "CH₂ em C6 (H axial livre)"], "hAntiNaConformacaoEstavel": 0, "hAntiAposInversao": 1, "produto": "2-menteno (anti-Zaitsev)" }
+    ],
+    "nota": "A contagem de H anti-periplanares (2 e 1) é contagem geométrica do modelo a partir do texto da p. 391 ('único hidrogênio diaxial trans disponível' no mentila); não é número impresso."
+  },
+  "tbutil_trava": {
+    "fonte": "McMurry, Problema 11.19, p. 391 (enunciado conferido; sem resposta numérica): cis × trans-1-bromo-4-terc-butilciclo-hexano",
+    "itens": [
+      { "id": "cis", "nome": "cis-1-bromo-4-terc-butilciclo-hexano", "brAxial": true, "hAnti": 2, "reage": "rápido" },
+      { "id": "trans", "nome": "trans-1-bromo-4-terc-butilciclo-hexano", "brAxial": false, "hAnti": 0, "reage": "muito mais devagar" }
+    ],
+    "nota": "A razão de velocidades dos dois isômeros e o valor-A do terc-butila [PENDENTE_FONTE]."
+  },
+  "etapas_perfil": {
+    "fonte": "McMurry, Química Orgânica, 7ª ed., Cap. 11, p. 362–375 (faixa do contrato; Fig. 11.8, p. 373, conferida em texto)",
+    "sn2": ["Reagentes", "Estado de transição (Nu···C···X)", "Produtos"],
+    "sn1": ["Reagentes", "ET 1 (ionização, limitante)", "Carbocátion", "ET 2 (ataque do Nu)", "Produtos"]
+  }
+}

@@ -1,0 +1,146 @@
+---
+numero: 4
+titulo: "Substituição e eliminação: SN2, SN1, E2 e E1"
+area: estrutura
+resumo: "Um haleto de alquila, uma base ou nucleófilo e um solvente: como prever se o nucleófilo substitui o grupo abandonador ou arranca um H vizinho, e por que a geometria do ciclo-hexano decide a velocidade."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 4 da trilha Química Orgânica, formato "visual primeiro" (contrato: docs/contratos/organica-04-sn1-sn2-e1-e2.md).
+  Fonte principal: [McM7] McMurry, Química Orgânica, 7ª ed. CONFERIDOS por mim no texto do acervo (edição em espanhol, mesma paginação do contrato):
+  Tab. 11.1 (p. 368), solventes e HMPA (p. 371), reatividade SN1 (p. 372), lei de velocidade SN1 (p. 373), pares iônicos (p. 375), Figs. 11.19–11.20 (p. 390–391).
+  Solomons-10, vol. 1: Tab. 6.4 (p. 258) conferida. Demais páginas (E2/Zaitsev 383–389, E1cB, resumo 393–395): faixas do contrato, sem conferência própria.
+  Números: src/data/organica-04-sn1-sn2-e1-e2.json. Modelo: src/lib/organica-04-sn1-sn2-e1-e2.ts.
+  DECISÕES: (1) cor de área "estrutura", emprestada. (2) Sem TeX no MDX. (3) O contrato pedia palco 3D com três animações; aqui o mecanismo é um perfil de energia em SVG e o anel é um hexágono esquemático (axial/equatorial), 3D fica para depois.
+  (4) A matriz de decisão é regra prática qualitativa (o contrato citava 64:36 para SN1/E1 do cloreto de terc-butila, p. 392: não conferido, ficou de fora). (5) Razão cis/trans do terc-butil e valor-A: [PENDENTE_FONTE]. (6) Página do E1cB: [PENDENTE_FONTE].
+  (7) O iodeto da Tab. 11.1 vem como "too 000" no OCR; lido como 100 000 pela sequência.
+*/}
+
+import MatrizDecisoriaViva from '../../components/organica-04-sn1-sn2-e1-e2/MatrizDecisoriaViva.svelte';
+import PerfilCinetico from '../../components/organica-04-sn1-sn2-e1-e2/PerfilCinetico.svelte';
+import ComparadorNucleofiloSolvente from '../../components/organica-04-sn1-sn2-e1-e2/ComparadorNucleofiloSolvente.svelte';
+import E2Cicloexano from '../../components/organica-04-sn1-sn2-e1-e2/E2Cicloexano.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="visao" titulo="Quatro caminhos, uma disputa" ancora>
+  <MatrizDecisoriaViva
+    client:visible
+    descricao="Um gráfico de energia livre contra a coordenada de reação. Para cada combinação de substrato, reagente, solvente e temperatura escolhida por botões, a curva tem um pico (uma etapa) ou dois picos com um vale (duas etapas). Antes de ver, você prevê o mecanismo principal; depois um quadro diz qual é, qual é o secundário e a estereoquímica."
+  />
+  <Legenda>
+    O nucleófilo pode atacar o carbono (<Termo id="substituicao-bimolecular-sn2">SN2</Termo>, <Termo id="substituicao-unimolecular-sn1">SN1</Termo>) ou arrancar um H do carbono vizinho (<Termo id="eliminacao-bimolecular-e2">E2</Termo>, E1). Monte as condições, preveja e confira.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler a regra">
+    **Regra prática.** A tela segue o resumo de reatividade do McMurry *(seção 11.12, p. 393–395, faixa do contrato)*. É qualitativa: mostra a tendência, não um rendimento.
+
+    **Cuidado.** Existem exceções reais (rearranjos de carbocátion, mistura de produtos); a tela dá o caminho principal e o secundário.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="sn2" titulo="SN2: um passo só, por trás">
+  <PerfilCinetico
+    client:visible
+    modo="sn2"
+    descricao="Um gráfico de energia com um único pico, o estado de transição com o nucleófilo e o grupo abandonador ligados ao carbono. Botões multiplicam a concentração do haleto e do nucleófilo por 1, 2 ou 3. Você prevê o fator na velocidade e depois confere. Abaixo, barras mostram a rapidez relativa da SN2 de metila a terciário."
+  />
+  <Legenda>
+    O ataque é pelo lado oposto ao grupo abandonador, e a configuração <Termo id="inversao-de-walden">inverte</Termo>. Quanto mais grupos em volta do carbono, mais lenta: a neopentila, mesmo primária, quase não reage.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Tabela 6.4.** Metila 30, primário 1, secundário 0,03, neopentila 0,00001, terciário ≈ 0 *(Solomons-10, Tab. 6.4, p. 258)*.
+
+    **Convenção.** Inversão da geometria nem sempre troca R por S: se as prioridades CIP mudarem, a letra pode ficar igual.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="nucleofilo" titulo="Nucleófilo, grupo abandonador e solvente">
+  <ComparadorNucleofiloSolvente
+    client:visible
+    modo="nucleofilo"
+    descricao="Nove barras horizontais em escala logarítmica mostram a rapidez relativa de nucleófilos reagindo com CH3Br, da água (1) até o cianeto e o hidrossulfeto (125 mil). Tocar uma barra mostra o valor. Um botão mostra todos os valores."
+  />
+  <ComparadorNucleofiloSolvente
+    client:visible
+    modo="solvente"
+    descricao="Seis barras horizontais em escala logarítmica mostram a rapidez relativa de uma SN2 em seis solventes: metanol (1), água (7), DMSO (1300), DMF (2800), acetonitrila (5000) e HMPA (200 mil). As barras dos apróticos polares têm outra cor."
+  />
+  <Legenda>
+    <Termo id="nucleofilicidade-vs-basicidade">Nucleofilicidade não é basicidade</Termo>: I⁻ e HS⁻ superam Cl⁻ e HO⁻. E um <Termo id="solvente-protico-vs-aprotico-polar">solvente aprótico polar</Termo> deixa o ânion exposto e multiplica a rapidez.
+  </Legenda>
+  <EntendaMelhor titulo="Grupo abandonador">
+    **Quem sai.** Um bom <Termo id="grupo-abandonador">grupo abandonador</Termo> é um ânion estável; ele baixa o estado de transição de qualquer um dos quatro mecanismos *(McM7, p. 371, resumo)*.
+
+    **Dados.** Tab. 11.1 (p. 368) e solventes (p. 371), conferidos. O iodeto aparece como 100 000 pela sequência da tabela, porque o OCR estraga o número.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="sn1" titulo="SN1: o carbocátion no meio do caminho">
+  <PerfilCinetico
+    client:visible
+    modo="sn1"
+    descricao="Um gráfico de energia com dois picos e um vale entre eles. O primeiro pico, mais alto, é a ionização lenta; o vale é o carbocátion; o segundo pico é o ataque do nucleófilo. Botões multiplicam as concentrações; você prevê o fator na velocidade. Abaixo, barras logarítmicas mostram a rapidez relativa da SN1 de metila a terciário."
+  />
+  <Legenda>
+    A <Termo id="substituicao-unimolecular-sn1">SN1</Termo> só depende do haleto, e o terciário é mais de um milhão de vezes mais rápido que o metila: o cátion plano é estabilizado pelos grupos alquila. O ataque vem pelas duas faces: racemização, quase sempre incompleta.
+  </Legenda>
+  <EntendaMelhor titulo="Pares iônicos">
+    **Dados.** Metila < 1, primário 1, secundário 12, terciário 1 200 000 *(McM7, p. 372)*.
+
+    **Racemização incompleta.** Em geral 0–20% de inversão a mais: o grupo que saiu ainda protege um lado do cátion *(McM7, p. 375)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="e2" titulo="E2: H e grupo abandonador em lados opostos">
+  <E2Cicloexano
+    client:visible
+    descricao="Um hexágono representa o anel de ciclo-hexano com os carbonos C1 a C6. Os grupos Cl, isopropila e metila ficam em ligações verticais (axiais) ou inclinadas (equatoriais). Dois botões escolhem o cloreto de neomentila ou o de mentila, e um terceiro inverte o anel. Uma linha tracejada liga o Cl axial aos H axiais vizinhos quando eles estão em lados opostos. Antes de ver, você prevê qual elimina mais rápido."
+  />
+  <Legenda>
+    A E2 exige o H e o grupo abandonador em <Termo id="geometria-anti-periplanar">posição anti-periplanar</Termo>; no ciclo-hexano, os dois axiais. A neomentila já tem o Cl axial e elimina cerca de 200 vezes mais rápido. A mentila precisa inverter o anel.
+  </Legenda>
+  <EntendaMelhor titulo="Zaitsev, Hofmann e os produtos">
+    **Produtos.** Neomentila dá 3-menteno, o mais substituído (<Termo id="regra-de-zaitsev-vs-hofmann">Zaitsev</Termo>); mentila dá 2-menteno, anti-Zaitsev, pelo único H axial que sobra *(McM7, Figs. 11.19–11.20, p. 390–391)*.
+
+    **Contagem.** "2 H anti" e "1 H anti" vêm da geometria do desenho, não de um número impresso.
+
+    **Pendente.** A razão cis/trans do 1-bromo-4-terc-butilciclo-hexano `[PENDENTE_FONTE]`.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="e1" titulo="E1, E1cB e a decisão final">
+  <MatrizDecisoriaViva
+    client:visible
+    inicial={{ substrato: '3ario', reagente: 'nu-fraco-protico', solvente: 'protico-polar', temperatura: 'aquecimento' }}
+    descricao="Gráfico de energia livre com um e dois picos conforme as condições. Começa em haleto terciário com nucleófilo fraco em solvente prótico, com aquecimento. Quatro grupos de botões trocam substrato, reagente, solvente e temperatura. Você prevê o mecanismo e confere."
+  />
+  <Legenda>
+    A <Termo id="eliminacao-e1-e-e1cb">E1</Termo> parte do mesmo carbocátion da SN1, e as duas competem; o aquecimento favorece a eliminação. Troque a temperatura e veja. Em E1cB o H sai antes, formando um carbânion.
+  </Legenda>
+  <EntendaMelhor titulo="Resumo de decisão">
+    **Passo a passo.** (1) Metila, vinílico e neopentila: poucas opções. (2) Base forte? Eliminação (E2). (3) Nucleófilo bom e pouco básico? SN2. (4) Nucleófilo fraco em solvente prótico com substrato que ioniza? SN1/E1.
+
+    **Pendente.** A página do E1cB `[PENDENTE_FONTE]`; a razão SN1/E1 do cloreto de terc-butila no etanol (contrato, p. 392) não foi conferida e ficou de fora.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Estereoquímica:** módulo 3 de Orgânica; a inversão da SN2 e a racemização da SN1 usam o R/S.
+- **Palco 3D do ataque dorsal, da ionização e do alinhamento anti-periplanar, e o E1cB com aldólica:** versão futura deste módulo.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="substituicao-e-eliminacao-01" numero={1} />
+<Questao id="substituicao-e-eliminacao-02" numero={2} />
+<Questao id="substituicao-e-eliminacao-03" numero={3} />
+<Questao id="substituicao-e-eliminacao-04" numero={4} />
+<Questao id="substituicao-e-eliminacao-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed.: Tab. 11.1 (p. 368), p. 371, 372, 373, 375 e Figs. 11.19–11.20 (p. 390–391) conferidos no texto; seções 11.1, 11.7–11.8, 11.10 e 11.12 por faixa de páginas do contrato.
+- Solomons, *Química Orgânica*, vol. 1, 10ª ed. (2012): Tab. 6.4 (p. 258) conferida.
