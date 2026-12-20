@@ -8,9 +8,10 @@ import CartaoCatalogo from '../components/CartaoCatalogo.astro';
 import IlustracaoTrilha from '../components/IlustracaoTrilha.astro';
 import DiagramaCampoCristalino from '../components/DiagramaCampoCristalino.astro';
 import { url } from '../lib/caminhos';
+import IlustracaoEquipamento from '../components/IlustracaoEquipamento.astro';
 
 const trilhas = [
-  { rota: 'quimica-geral', area: 'acidos', nome: 'Química Geral', resumo: 'Matéria, medidas, mol, reações em solução e gases.' },
+  { rota: 'quimica-geral', area: 'solidos', nome: 'Química Geral', resumo: 'Matéria, medidas, mol, reações em solução e gases.' },
   { rota: 'organica', area: 'estrutura', nome: 'Química Orgânica', resumo: 'Estrutura, ressonância, acidez e mecanismos.' },
   { rota: 'fisico-quimica', area: 'redox', nome: 'Físico-Química', resumo: 'Gases reais, energia, entropia e equilíbrio de fases.' },
   { rota: 'bioquimica', area: 'acidos', nome: 'Bioquímica', resumo: 'Água, tampões, aminoácidos, proteínas e enzimas.' },
@@ -18,6 +19,7 @@ const trilhas = [
   { rota: 'analitica', area: 'quimiometria', nome: 'Química Analítica', resumo: 'Estatística, calibração, equilíbrios e volumetrias.' },
   { rota: 'instrumental', area: 'elementos', nome: 'Análise Instrumental', resumo: 'Eletroanalítica, espectrometria e cromatografia.' },
 ] as const;
+const totalQuestoes = (await getCollection('questoes')).length;
 const contagens = await Promise.all(
   trilhas.map(async (t) => {
     const m = await getCollection(t.rota);
@@ -91,9 +93,15 @@ const passos = [
   <section class="container secao" aria-labelledby="titulo-pratica">
     <h2 id="titulo-pratica">Prática</h2>
     <ul class="grade-cartoes">
-      <CartaoCatalogo href={url('/laboratorio')} titulo="Laboratório virtual" resumo="Bancadas 3D de Inorgânica e Analítica, passo a passo." rodape="10 bancadas" />
-      <CartaoCatalogo href={url('/equipamentos')} titulo="Equipamentos por dentro" resumo="Abra o aparelho e veja cada peça funcionando." rodape="8 equipamentos" />
-      <CartaoCatalogo href={url('/questoes')} titulo="Questões" resumo="No estilo de provas e concursos, com dicas em passos." />
+      <CartaoCatalogo href={url('/laboratorio')} titulo="Laboratório virtual" resumo="Bancadas 3D de Inorgânica e Analítica, passo a passo." rodape="10 bancadas" area="coordenacao">
+        <IlustracaoEquipamento slot="figura" tipo="bureta" />
+      </CartaoCatalogo>
+      <CartaoCatalogo href={url('/equipamentos')} titulo="Equipamentos por dentro" resumo="Abra o aparelho e veja cada peça funcionando." rodape="8 equipamentos" area="elementos">
+        <IlustracaoEquipamento slot="figura" tipo="espectrofotometro" />
+      </CartaoCatalogo>
+      <CartaoCatalogo href={url('/questoes')} titulo="Questões" resumo="No estilo de provas e concursos, com dicas em passos." rodape={`${totalQuestoes} questões`} area="redox">
+        <IlustracaoEquipamento slot="figura" tipo="voltametria" />
+      </CartaoCatalogo>
     </ul>
   </section>
 </BaseLayout>

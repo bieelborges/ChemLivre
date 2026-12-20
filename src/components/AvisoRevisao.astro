@@ -17,7 +17,7 @@ const { estado = 'ia' } = Astro.props;
 <details class="aviso-revisao" data-estado={estado}>
   <summary>
     <span class="ponto" aria-hidden="true"></span>
-    {estado === 'autor' ? 'Revisado pelo autor' : 'Revisão pendente'}
+    {estado === 'autor' ? 'Revisado pelo autor' : 'Ainda sem revisão do autor'}
   </summary>
   <p>
     Este conteúdo está {ROTULO[estado]}. É um projeto em construção, aberto a sugestões: se notar algo errado ou que possa melhorar,
