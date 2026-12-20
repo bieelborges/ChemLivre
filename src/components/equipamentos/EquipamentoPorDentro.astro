@@ -94,8 +94,11 @@ const textosCaminho = { nome: nomeCaminho, inicio: inicioCaminho, fim: fimCaminh
       <p data-l-funcao></p>
       <p class="card-caminho" data-l-caminho hidden></p>
       <p class="card-extra" data-l-extra hidden></p>
-      <div class="card-mais" data-l-mais></div>
-      <p class="card-fonte" data-l-fonte></p>
+      <details class="card-ver-mais">
+        <summary>Ver mais (discussão e fontes)</summary>
+        <div class="card-mais" data-l-mais></div>
+        <p class="card-fonte" data-l-fonte></p>
+      </details>
       <div class="card-nav">
         <button type="button" data-anterior aria-label="Peça anterior">‹</button>
         <span class="card-pos" data-pos></span>
@@ -296,6 +299,7 @@ const textosCaminho = { nome: nomeCaminho, inicio: inicioCaminho, fim: fimCaminh
         mais.append(sec);
       }
       q('[data-l-fonte]').textContent = p.fontes.length ? 'Fonte: ' + p.fontes.join(' · ') : '';
+      q('.card-ver-mais')?.removeAttribute('open');
       q('[data-pos]').textContent = `${ordem.indexOf(id) + 1} de ${ordem.length}`;
       leitura.textContent = p.nome;
     }
@@ -616,6 +620,8 @@ const textosCaminho = { nome: nomeCaminho, inicio: inicioCaminho, fim: fimCaminh
   .card-mais :global(p.card-fonte) { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
   .card-mais :global(ol) { margin: 0; padding-left: 1.3em; display: grid; gap: var(--espaco-1); font-size: var(--tamanho-rotulo); line-height: 1.5; color: var(--texto-corpo); }
   .card-extra[hidden] { display: none; }
+  .card-ver-mais summary { cursor: pointer; font-size: var(--tamanho-legenda); color: var(--destaque-texto); min-height: 28px; display: flex; align-items: center; }
+  .card-ver-mais[open] { max-height: 40vh; overflow-y: auto; }
   .lista-ac summary::before { content: '▸'; margin-right: 0.5ch; }
   .lista-ac[open] summary::before { content: '▾'; }
   .lista-ac summary { cursor: pointer; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); min-height: 44px; display: flex; align-items: center; }

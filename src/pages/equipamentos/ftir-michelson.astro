@@ -32,14 +32,15 @@ const descricao =
       inicioCaminho="é onde a radiação nasce"
       fimCaminho="o sinal acaba aqui e é convertido em espectro"
     >
-      <div slot="controles" class="ctl">
-        <span class="ctl-nome">Interferograma: sinal × retardo</span>
+      <figure slot="controles" class="mini">
+        <figcaption>Interferograma do aparelho: sinal (vertical) × retardo δ (horizontal)</figcaption>
         <svg viewBox="0 0 300 60" class="interf" role="img" aria-label="Curva do interferograma; a linha vertical marca o retardo atual">
           <line x1="150" y1="0" x2="150" y2="60" class="eixo" />
           <path data-interf-curva fill="none" />
           <line data-interf-marca x1="150" y1="0" x2="150" y2="60" class="marca" />
         </svg>
-      </div>
+        <p class="mini-eixo"><span>−δ</span><span>0</span><span>+δ</span></p>
+      </figure>
       <Fragment slot="avisos">
         <details class="sobre">
           <summary>Sobre este desenho</summary>
@@ -69,4 +70,8 @@ const descricao =
   .interf path { stroke: currentColor; stroke-width: 1; }
   .interf .eixo { stroke: currentColor; opacity: 0.25; }
   .interf .marca { stroke: var(--destaque); stroke-width: 1.5; }
+  .mini { margin: 0; padding: var(--espaco-2) var(--espaco-3); border: 1px solid var(--borda); border-radius: var(--raio-md); background: var(--superficie); display: grid; gap: var(--espaco-1); max-width: 28rem; }
+  .mini figcaption { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .mini svg { width: 100%; height: auto; }
+  .mini-eixo { margin: 0; display: flex; justify-content: space-between; font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
 </style>

@@ -32,12 +32,13 @@ const descricao =
       inicioCaminho="é onde a amostra é ionizada"
       fimCaminho="o íon acaba aqui, convertido em pulso de corrente"
     >
-      <div slot="controles" class="ctl">
-        <span class="ctl-nome">Espectro da substância hipotética (linha azul: m/z sintonizado)</span>
+      <figure slot="controles" class="mini">
+        <figcaption>Espectro do aparelho: intensidade (vertical) × m/z (horizontal); a linha azul é o m/z sintonizado</figcaption>
         <svg viewBox="0 0 300 72" class="espectro" role="img" aria-label="Espectro de massas esquemático; a linha vertical marca o m/z sintonizado">
           <g data-espectro></g>
         </svg>
-      </div>
+        <p class="mini-eixo"><span>m/z 15</span><span>m/z 120</span></p>
+      </figure>
       <Fragment slot="avisos">
         <details class="sobre">
           <summary>Sobre este desenho</summary>
@@ -63,6 +64,9 @@ const descricao =
   .sobre summary::before { content: '▸'; margin-right: 0.5ch; }
   .sobre[open] summary::before { content: '▾'; }
   .sobre summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
+  .mini { margin: 0; padding: var(--espaco-2) var(--espaco-3); border: 1px solid var(--borda); border-radius: var(--raio-md); background: var(--superficie); display: grid; gap: var(--espaco-1); max-width: 28rem; }
+  .mini figcaption { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .mini-eixo { margin: 0; display: flex; justify-content: space-between; font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
   .espectro { width: 100%; max-width: 360px; height: auto; }
   .espectro :global(.eixo) { stroke: currentColor; opacity: 0.35; }
   .espectro :global(.barra) { stroke: currentColor; stroke-width: 3; opacity: 0.6; }
