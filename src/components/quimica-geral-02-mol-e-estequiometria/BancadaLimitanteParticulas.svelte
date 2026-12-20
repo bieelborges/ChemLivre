@@ -63,15 +63,9 @@
   </div>
   <p class="eq" aria-live="polite">{equacaoTexto(reacao)}</p>
 
-  <div class="passo" role="group" aria-label="Quantidade de partículas">
-    {#each [{ x: ra, lado: 'A', n: nA }, { x: rb, lado: 'B', n: nB }] as { x, lado, n } (lado)}
-      <div class="par">
-        <span>{formulaParaTexto(x.formula)}: {n} partículas ({fmt(g[lado === 'A' ? 0 : 1])} g)</span>
-        <button type="button" class="botao botao-secundario" aria-label={`Menos uma partícula de ${formulaParaTexto(x.formula)}`} onclick={() => mais(lado as 'A' | 'B', -1)}>−</button>
-        <button type="button" class="botao botao-secundario" aria-label={`Mais uma partícula de ${formulaParaTexto(x.formula)}`} onclick={() => mais(lado as 'A' | 'B', 1)}>+</button>
-      </div>
-    {/each}
-  </div>
+  <p class="contagem" aria-live="polite">
+    {#each [{ x: ra, n: nA, k: 0 }, { x: rb, n: nB, k: 1 }] as { x, n, k } (k)}<span>{formulaParaTexto(x.formula)}: {n} partículas ({fmt(g[k])} g)</span>{/each}
+  </p>
 
   <div class="paineis">
     {#each [{ titulo: 'Antes', pts: antes }, { titulo: 'Depois', pts: depois }] as { titulo, pts }, ix (titulo)}
@@ -80,21 +74,23 @@
         <svg bind:this={svgs[ix]} viewBox="0 0 214 130" role="img" aria-label={`${titulo}: ${pts.length} partículas`}>
           {#each pts as p, i (i)}
             {@const c = pos(i)}
+            {@const lado = i < nA ? 'A' : 'B'}
             {#if p.f === 0}<circle cx={c.x} cy={c.y} r="7" fill="var(--area)" />
             {:else if p.f === 1}<circle cx={c.x} cy={c.y} r="6" fill="none" stroke="var(--texto-secundario)" stroke-width="2.5" />
             {:else if p.f === 2}<rect x={c.x - 6} y={c.y - 6} width="12" height="12" fill="var(--texto-primario, currentColor)" />
             {:else}<polygon points={`${c.x},${c.y - 8} ${c.x + 8},${c.y} ${c.x},${c.y + 8} ${c.x - 8},${c.y}`} fill="none" stroke="currentColor" stroke-width="2" />{/if}
+            {#if titulo === 'Antes'}<circle cx={c.x} cy={c.y} r="10" fill="transparent" class="tirar" role="button" tabindex="0" aria-label={`Tirar uma partícula de ${formulaParaTexto((lado === 'A' ? ra : rb).formula)}`} onclick={() => mais(lado, -1)} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mais(lado, -1); } }} />{/if}
           {/each}
           {#if titulo === 'Antes'}
             <line x1="0" x2="214" y1="100" y2="100" stroke="var(--borda, currentColor)" stroke-dasharray="3 3" />
             {#each [{ lado: 'A', cx: 24, f: 0 }, { lado: 'B', cx: 64, f: 1 }] as q (q.lado)}
-              <g class="fonte" role="button" tabindex="-1" aria-label={`Arraste para o quadro para somar uma partícula de ${formulaParaTexto((q.lado === 'A' ? ra : rb).formula)}`}
+              <g class="fonte" role="button" tabindex="0" onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); mais(q.lado as 'A' | 'B', 1); } }} aria-label={`Arraste (ou Enter) para o quadro para somar uma partícula de ${formulaParaTexto((q.lado === 'A' ? ra : rb).formula)}`}
                 onpointerdown={(e) => iniciar(q.lado as 'A' | 'B', e)} onpointermove={mover} onpointerup={soltar}>
                 <circle cx={q.cx} cy="116" r="12" fill="transparent" />
                 {#if q.f === 0}<circle cx={q.cx} cy="116" r="7" fill="var(--area)" />{:else}<circle cx={q.cx} cy="116" r="6" fill="none" stroke="var(--texto-secundario)" stroke-width="2.5" />{/if}
               </g>
             {/each}
-            <text x="86" y="120" font-size="12" fill="var(--texto-secundario)">arraste p/ cima</text>
+            <text x="86" y="120" font-size="9" fill="var(--texto-secundario)">arraste p/ cima · toque para tirar</text>
             {#if arrasto}
               <circle cx={arrasto.x} cy={arrasto.y} r="7" fill={arrasto.lado === 'A' ? 'var(--area)' : 'none'} stroke="var(--area)" stroke-width="2" opacity="0.7" pointer-events="none" />
             {/if}
@@ -148,4 +144,9 @@
   .b i { display: block; height: 14px; background: var(--texto-secundario); border-radius: 3px; transition: width 0.3s; }
   .b i.r { background: var(--area); }
   @media (prefers-reduced-motion: reduce) { .b i { transition: none; } }
+  .contagem { display: flex; flex-wrap: wrap; gap: var(--espaco-4); margin: 0; font-size: var(--tamanho-rotulo); }
+  .tirar { cursor: pointer; outline: none; }
+  .tirar:focus-visible { stroke: var(--destaque); stroke-width: 2; }
+  .fonte { cursor: grab; touch-action: none; outline: none; }
+  .fonte:focus-visible circle:first-child { stroke: var(--destaque); stroke-width: 2; }
 </style>

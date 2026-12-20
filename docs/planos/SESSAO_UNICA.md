@@ -43,7 +43,8 @@
   - `Triade.svelte` refeita: o mecanismo acontece no desenho do sítio (Asp102, His57, Ser195, substrato, buraco do oxiânion); tocar numa seta lê para onde vão os elétrons, tocar num grupo lê o papel; os 7 passos ficam na faixa do desenho. Modelo puro e testado em `src/lib/bioquimica-03-sitio.ts` (carga líquida zero em todos os passos). `manim` não usado (peso e instalação sem ganho sobre SVG). Geometria é esquemática; páginas da Fig. 6-23 seguem `[PENDENTE_FONTE]`.
 - [x] 4.4 Piloto Orgânica 04 (SN1/SN2/E1/E2): substrato e nucleófilo arrastáveis; produto muda no desenho.
   - Âncora da cena 1 do módulo Orgânica 4 trocada por `ReagenteNaMolecula.svelte`: reagente arrastável até a molécula (ou Enter), fichas de substrato/solvente/calor dentro do desenho, produto desenhado (SN2 com inversão, cátion plano SN1/E1, alceno E2). Substrato é uma classe genérica (R–Br), não arrastável; mecanismo segue a regra prática já testada. A matriz antiga continua na cena E1.
-- [ ] 4.5 Piloto Química Geral 02: mol e partículas (`jolt-physics` só se justificar); arrastar da bandeja já existe.
+- [x] 4.5 Piloto Química Geral 02: mol e partículas (`jolt-physics` só se justificar); arrastar da bandeja já existe.
+  - `BancadaLimitanteParticulas`: botões −/+ removidos; adicionar = arrastar da bandeja (ou Enter na ficha), tirar = tocar/Enter na partícula do quadro "Antes" (o comentário antigo dizia que já existia, mas não estava implementado). `jolt-physics` não usado: sem cena que precise de colisão, e instalar peso extra não se justifica. Seletor de reação e "rendimento real" seguem como fichas.
 - [ ] 4.6 Piloto Analítica (Calibração) e Instrumental (CG): recurso âncora no topo, no padrão da Inorgânica.
 - [ ] 4.7 Anotar em `docs/regras/` o que os pilotos ensinaram (molde de módulo novo) para os demais; **não** refazer os outros sem pedido.
 
