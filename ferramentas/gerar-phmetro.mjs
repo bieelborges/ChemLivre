@@ -17,6 +17,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const KIT = process.env.ANATOMY_KIT ?? join(AQUI, 'anatomia-kit');
 const k = await import(pathToFileURL(join(KIT, 'iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(KIT, 'lathe.mjs')).href);
+const { criarControles, NQ } = await import(pathToFileURL(join(AQUI, 'botoes-iso.mjs')).href);
 const SAIDA = join(AQUI, '../src/components/ilustracoes');
 mkdirSync(SAIDA, { recursive: true });
 
@@ -132,7 +133,19 @@ function sobreInclinado(xc, larg, t, lt, esp) {
   c += L(k.ring(bx, by, RBEQ - cm(0.15), ZLIQ, P, 40), { tone: 'lo' });
   const lft = [bx + NX * RBEQ, by + NY * RBEQ], rgt = [bx - NX * RBEQ, by - NY * RBEQ];
   c += L(k.rise(lft, cm(0.35), HBEQ, P) + k.rise(rgt, cm(0.35), HBEQ, P) + k.ring(bx, by, RBEQ, HBEQ, P, 40), { tone: 'mid' });
-  peca('bequer', c, { generico: true, decorativo: true, ordem: 20 });
+  peca('bequer_amostra', c, { ordem: 20 });
+  // frascos de solução (escolher um troca a solução do béquer) — controle no próprio bancada
+  const { texto } = criarControles({ k, G, P, at, S, L, cm });
+  let f = '';
+  [['2', 3], ['4', 7], ['7', 11], ['10', 15], ['12', 19]].forEach(([v, x], i) => {
+    const xf = cm(x - 1), yf = cm(5.5), R = cm(1.2);
+    let b = S(k.cylinder(xf, yf, R, 0, cm(3.2), P, 18, 0.5), { tone: 'hi' }) + S(k.cylinder(xf, yf, R * 0.45, cm(3.2), cm(0.8), P, 12), { tone: 'mid' });
+    b += `<g style="opacity:${0.25 + 0.12 * i}">${S(k.cylinder(xf, yf, R - cm(0.15), cm(0.2), cm(1.8), P, 18), { tone: 'lo' })}</g>`;
+    b += texto([xf, yf + cm(2), 0], v, { size: 8, cor: 'var(--anatomy-mid)' });
+    b += `<g data-mostra="ph=${v}"${v === '7' ? '' : ' style="display:none"'}>${L(k.ring(xf, yf, R + cm(0.8), 0.5, P, 24), { tone: 'lit', free: true })}</g>`;
+    f += `<g data-escolha="ph" data-valor="${v}">${b}</g>`;
+  });
+  peca('bequer_amostra', f, { ordem: 21 });
 }
 
 /* ============================================================ eletrodo combinado, de fora para dentro */
@@ -218,6 +231,10 @@ const SAIDAS = { x: 0, y: 0 };
   const txt = (dx, dy, id, valor, tam) => `<text class="cl-mono" data-saida="${id}" x="${(tx + dx).toFixed(1)}" y="${(ty + dy).toFixed(1)}" text-anchor="middle" style="font-size:${tam}px;font-weight:600;fill:var(--anatomy-lit);pointer-events:none">${valor}</text>`;
   m += txt(0, -1.2, 'ph', '7,00', 9) + txt(-17, 8, 'mv', '0,0 mV', 5.2) + txt(17, 8, 't', '25,0 °C', 5.2);
   peca('mostrador_calibracao', m, { ex: EXP.mostrador, ordem: 53 });
+  const { botaoFrontal, texto: textoC } = criarControles({ k, G, P, at, S, L, cm });
+  let kb = botaoFrontal('botao_temp', cm(-4), (8 + YQ) / 2 + 1, cm(0.9), Y1 + 0.2);
+  kb += textoC([cm(-4), Y1 + cm(1.1), 8 + 1.5], '°C', { size: 6.5, cor: 'var(--anatomy-mid)' });
+  peca('sonda_temperatura', kb, { ex: EXP.mostrador, ordem: 54 });
 }
 
 /* ============================================================ saída */
@@ -229,7 +246,7 @@ const rotulo =
 let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map((p) => p.html).join('') });
 {
   // enquadramento do aparelho FECHADO (mesma proporção do quadro)
-  const tela = [...k.boxCorners({ x: CAIXA.x - 4, y: CAIXA.y - 4, w: cm(37), d: cm(17) }, -4, cm(21))].map(at);
+  const tela = [...k.boxCorners({ x: CAIXA.x - 4, y: CAIXA.y - 4, w: cm(37), d: cm(24) }, -4, cm(21))].map(at);
   const xs = tela.map((q) => q[0]), ys = tela.map((q) => q[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const larg = Math.max(Math.max(...xs) - Math.min(...xs) + 40, (Math.max(...ys) - Math.min(...ys) + 40) * (LARG / ALT));
@@ -237,7 +254,7 @@ let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map
   const vb = [cx - larg / 2, cy - alt / 2, larg, alt].map((n) => n.toFixed(1)).join(' ');
   svg = svg.replace(`viewBox="0 0 ${LARG} ${ALT}"`, `viewBox="${vb}"`).replace('<svg ', `<svg data-vb-fechado="${vb}" data-vb-aberto="0 0 ${LARG} ${ALT}" `);
 }
-const geo = { P: { origin: P.origin, scale: P.scale, azimuth: P.azimuth, elevation: P.elevation } };
+const geo = { P: { origin: P.origin, scale: P.scale, azimuth: P.azimuth, elevation: P.elevation }, nq: NQ };
 svg = svg.replace('<svg ', `<svg data-geo="${JSON.stringify(geo).replace(/"/g, '&quot;')}" `);
 writeFileSync(join(SAIDA, 'phmetro-por-dentro.svg'), svg);
 console.log('ok:', pecas.length, 'grupos,', (svg.length / 1024).toFixed(0), 'KB');

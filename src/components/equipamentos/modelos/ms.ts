@@ -2,15 +2,16 @@
 // Passa o íon com |m/z − sintonia| ≤ janela. U = k·(m/z) e V = razão·U. Íons e intensidades são didáticos (JSON, dados.modelo).
 import type { Modelo } from './tipos';
 import { fmt } from './formato';
+import { escolha } from './escolhas';
+import { criarBotao } from './botoes';
 
 type Ion = { mz: number; rel: number; nome: string };
 
 export const ms: Modelo = (ctx) => {
   const { raiz, palco, geo, grupos } = ctx;
   const m = ctx.dados.modelo;
-  const campo = raiz.querySelector<HTMLInputElement>('[data-mz]')!;
-  const saida = raiz.querySelector<HTMLOutputElement>('[data-mz-saida]')!;
-  const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('[data-energia]')];
+  const botao = criarBotao(ctx);
+  const texto2 = (id: string) => palco.querySelector<SVGTextElement>(`[data-saida="${id}"]`);
   const grafico = raiz.querySelector<SVGGElement>('[data-espectro]');
   const feixe = grupos.find((g) => g.dataset.id === 'feixe_ions')!;
   const texto = palco.querySelector<SVGTextElement>('[data-saida="mz"]');
@@ -49,16 +50,17 @@ export const ms: Modelo = (ctx) => {
   };
 
   const atualizar = () => {
-    saida.textContent = `m/z ${fmt(mz, 0)}`;
-    campo.setAttribute('aria-valuetext', `razão massa carga ${fmt(mz, 0)}; ${passa() ? 'o íon passa' : 'nenhum íon passa'}`);
-    for (const b of botoes) b.setAttribute('aria-pressed', String(Number(b.dataset.energia) === eV));
+    botaoMz.mostrar(mz);
     if (texto) texto.textContent = passa() ? `m/z ${fmt(passa()!.mz, 0)} · ${fmt(sinal(), 0)} %` : `m/z ${fmt(mz, 0)} · 0 %`;
+    const p = texto2('mzp'), e = texto2('ev');
+    if (p) p.textContent = `m/z ${fmt(mz, 0)} · ${fmt(sinal(), 0)} %`;
+    if (e) e.textContent = `${eV} eV`;
     desenharFeixe();
     desenharEspectro();
     ctx.atualizar();
   };
-  campo.addEventListener('input', () => { mz = Number(campo.value); atualizar(); });
-  for (const b of botoes) b.addEventListener('click', () => { eV = Number(b.dataset.energia); atualizar(); });
+  const botaoMz = botao('botao_mz', 'Sintonia do quadrupolo, razão massa carga', m.mz, (v) => { mz = v; atualizar(); }, (v) => `razão massa carga ${fmt(v, 0)}; ${ions().some((i) => Math.abs(i.mz - v) <= m.janela_mz) ? 'o íon passa' : 'nenhum íon passa'}`);
+  escolha(palco, 'energia', 'Energia dos elétrons na fonte, em elétron-volts', String(eV), (v) => { eV = Number(v); atualizar(); });
 
   const extra = (id: string): string => {
     const p = passa();

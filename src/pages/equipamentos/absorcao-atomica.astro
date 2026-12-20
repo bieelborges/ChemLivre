@@ -10,7 +10,6 @@ import dados from '../../data/equipamentos/absorcao-atomica.json';
 
 const descricao =
   'Espectrômetro de absorção atômica em chama, peça por peça: abra o aparelho e veja como a chama transforma a amostra em átomos que absorvem a luz da lâmpada.';
-const m = dados.modelo;
 const FEIXE = {
   id: 'feixe',
   nome: 'Feixe da lâmpada',
@@ -29,39 +28,26 @@ const FEIXE = {
       dados={dados}
       figuraSvg={figuraSvg}
       modelo="faas"
-      titulo="Espectrômetro de absorção atômica em chama, por dentro"
-      subtitulo="Modelo didático genérico, na ordem do instrumento de feixe simples do Skoog (Fig. 9-5 e 9-13a)."
+      titulo="Em corte, peça por peça"
+      subtitulo="Toque num béquer para aspirar outra amostra e nas chaves do painel para ligar o chopper ou trocar a cabeça do queimador."
       cantoTitulo="FAAS · A = k·b·c"
       leituraInicial="Absorção atômica em esquema"
-      descricaoFigura="Figura do espectrômetro de absorção atômica em chama. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      descricaoFigura="Figura do espectrômetro de absorção atômica em chama. Béqueres e chaves do painel mudam a leitura. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
       caminho={dados.ordem_do_feixe}
       nomeCaminho="Caminho da luz"
       inicioCaminho="é onde a luz nasce"
       fimCaminho="a luz acaba aqui, já convertida em sinal elétrico"
       extraPeca={FEIXE}
     >
-      <label slot="controles" class="ctl">
-        <span class="ctl-nome">Concentração do analito: <output data-conc-saida>1,0 mg/L</output></span>
-        <input type="range" data-conc min={m.concentracao_mg_L.min} max={m.concentracao_mg_L.max} step={m.concentracao_mg_L.passo} value={m.concentracao_mg_L.inicial} aria-label="Concentração do analito aspirada, de 0 a 5 miligramas por litro" />
-      </label>
-      <div slot="controles" class="ctl" role="group" aria-label="Comprimento da fenda do queimador">
-        <span class="ctl-nome">Fenda do queimador (b)</span>
-        <span class="par">
-          <button type="button" data-fenda="5" aria-pressed="false">5 cm</button>
-          <button type="button" data-fenda="10" aria-pressed="true">10 cm</button>
-        </span>
-      </div>
-      <div slot="controles" class="ctl" role="group" aria-label="Chopper">
-        <span class="ctl-nome">Chopper</span>
-        <span class="par">
-          <button type="button" data-chopper="on" aria-pressed="true">Ligado</button>
-          <button type="button" data-chopper="off" aria-pressed="false">Desligado</button>
-        </span>
-      </div>
       <Fragment slot="avisos">
-        <strong>Aproximado:</strong> a ordem das peças segue o livro (Skoog, Fig. 9-5 e 9-13a); as medidas e a forma da chama não têm fonte, então o desenho é esquemático.
-        A = k·b·c com k = 0,010 L·mg⁻¹·cm⁻¹ é um valor didático (≈ 0,10 para 1,0 mg/L e 10 cm), não a sensibilidade de um aparelho real; com o chopper desligado, a
-        emissão da chama (10 % da lâmpada, ilustrativa) é somada ao sinal e a absorbância lida cai. Ao abrir, as peças se separam do lugar de origem.
+        <details class="sobre">
+          <summary>Sobre este desenho</summary>
+          <p>
+            A ordem das peças segue o livro (Skoog, Fig. 9-5 e 9-13a); medidas e forma da chama não têm fonte. A = k·b·c com k = 0,010 L·mg⁻¹·cm⁻¹ é um valor didático
+            (≈ 0,10 para 1,0 mg/L e 10 cm), não a sensibilidade de um aparelho real. Com o chopper desligado, a emissão da chama (10 % da lâmpada, ilustrativa) soma-se ao sinal e a absorbância lida cai.
+            Os béqueres (0; 1; 2,5 e 5 mg/L) são exemplos; a curva de calibração fica na bancada.
+          </p>
+        </details>
       </Fragment>
     </EquipamentoPorDentro>
     <p class="legenda">
@@ -74,7 +60,6 @@ const FEIXE = {
   .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
   .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
   .voltar { margin: 0; }
-  .par { display: inline-flex; gap: var(--espaco-2); }
-  .par button { padding: 0.25rem 0.75rem; border: 1px solid currentColor; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; min-height: 2.5rem; }
-  .par button[aria-pressed='true'] { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+  .sobre { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .sobre summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
 </style>

@@ -10,6 +10,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const KIT = process.env.ANATOMY_KIT ?? join(AQUI, 'anatomia-kit');
 const k = await import(pathToFileURL(join(KIT, 'iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(KIT, 'lathe.mjs')).href);
+const { criarControles, NQ } = await import(pathToFileURL(join(AQUI, 'botoes-iso.mjs')).href);
 const SAIDA = join(AQUI, '../src/components/ilustracoes');
 mkdirSync(SAIDA, { recursive: true });
 
@@ -17,17 +18,17 @@ const U = 7;
 const cm = (v) => v * U;
 const E = 3;
 const CAIXA = { x: cm(-27), y: cm(-12), w: cm(54), d: cm(24), r: 4 };
-const H = cm(13);
+const H = cm(16);
 const Z0 = 8; // topo da base
 const ZT = Z0 + cm(3); // altura da tubulação e da coluna
-const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], lateral: [120, 0, 0] };
+const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], painelCtrl: [0, 50, 0], lateral: [120, 0, 0] };
 const SOBE = (n) => [0, 0, n];
 
 const pontos = [
   ...k.boxCorners(CAIXA, 0, H), ...k.boxCorners(CAIXA, EXP.tampo[2], H + EXP.tampo[2]),
   [CAIXA.x, CAIXA.y + CAIXA.d + 124, 0], [CAIXA.x + CAIXA.w, CAIXA.y + CAIXA.d + 124, H],
   ...k.boxCorners({ ...CAIXA, x: CAIXA.x + EXP.lateral[0] }, 0, H),
-  [cm(-8), 0, Z0 + cm(8) + 150],
+  [cm(-8), 0, Z0 + cm(8) + 150], [cm(40), 0, 0], [cm(40), cm(10), Z0 + cm(10) + 70],
 ];
 const LARG = 680, ALT = 560;
 const P = k.fitProjection(pontos, LARG, ALT, { pad: 22, azimuth: 30 });
@@ -47,6 +48,7 @@ const FX = G.frameOf([0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
 const prismaX = (poli, x0, x1) => G.prismOf(FX, poli, x0, x1, P);
 const retY = (yc, zc, ry, rz) => [[yc - ry, zc - rz], [yc + ry, zc - rz], [yc + ry, zc + rz], [yc - ry, zc + rz]];
 const caixa = (xc, yc, w, d, h, tone = 'lo', z = Z0) => S(k.slabOf({ x: xc - w / 2, y: yc - d / 2, w, d, r: 1.5 }, z, h, P, 3, 0.5), { tone });
+const { botaoFrontal, chave, texto } = criarControles({ k, G, P, at, S, L, cm });
 const tubo = (a, b, via = [], extra = {}) => k.wireSvg(at(a), at(b), { via: via.map(at), tone: 'lit', flow: true, size: 1, ...extra });
 
 /* ============================================================ estrutura */
@@ -138,6 +140,26 @@ const eixoX = [1, 0, 0];
   c += `<text class="cl-mono" data-saida="mz" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" style="font-size:6px;font-weight:600;fill:var(--anatomy-lit);pointer-events:none">m/z 91 · 100 %</text>`;
   peca('multiplicador_eletrons', c, { ex: SOBE(100), ordem: 22 });
 }
+/* ============================================================ bomba mecânica (fora do gabinete, à direita) e painel de controle */
+{
+  const BX = cm(34);
+  let c = caixa(BX, 0, cm(10), cm(14), cm(9), 'lo');
+  c += S(k.cylinder(BX, 0, cm(3), Z0 + cm(9), cm(1.5), P, 24), { tone: 'mid' });
+  c += tubo([BX - cm(5), 0, Z0 + cm(4)], [cm(24), 0, Z0 + cm(4)]);
+  peca('sistema_alto_vacuo', c, { ex: SOBE(70), ordem: 23 });
+}
+{
+  const x0 = cm(10), x1 = cm(25), y = CAIXA.y + CAIXA.d;
+  let c = S(k.slabOf({ x: x0, y, w: x1 - x0, d: cm(0.9), r: 0.8 }, Z0 + cm(1.5), cm(10.5), P, 2, 0.4), { tone: 'hi' });
+  c += S(k.slabOf({ x: x0 + cm(0.8), y: y + cm(0.9), w: x1 - x0 - cm(1.6), d: cm(0.3), r: 0.5 }, Z0 + cm(8), cm(3.4), P, 2), { tone: 'lo' });
+  c += texto([(x0 + x1) / 2, y + cm(1.4), Z0 + cm(9.8)], 'm/z 91 · 100 %', { size: 7, saida: 'mzp' });
+  c += botaoFrontal('botao_mz', x0 + cm(4.2), Z0 + cm(5), cm(1.9), y + cm(0.9));
+  c += texto([x0 + cm(4.2), y + cm(1.4), Z0 + cm(2.4)], 'm/z', { size: 6, cor: 'var(--anatomy-mid)' });
+  c += chave('energia', '70', '15', x1 - cm(4.2), Z0 + cm(5), y + cm(0.9));
+  c += texto([x1 - cm(4.2), y + cm(1.4), Z0 + cm(2.4)], 'eV', { size: 6, cor: 'var(--anatomy-mid)' });
+  c += texto([x1 - cm(4.2), y + cm(1.4), Z0 + cm(7)], '70 eV', { size: 6.5, saida: 'ev' });
+  peca('filtro_quadrupolo', c, { ex: EXP.painelCtrl, ordem: 52 });
+}
 /* ============================================================ trajeto do íon (o adaptador desenha) */
 peca('feixe_ions', '', { generico: true, decorativo: true, ordem: 40 });
 /* ============================================================ frente e tampo */
@@ -155,7 +177,7 @@ const rotulo =
   'entrada da amostra, fonte de íons, lentes, as quatro hastes do quadrupolo, a bomba de vácuo e o multiplicador de elétrons; a linha mostra o caminho do íon selecionado.';
 let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map((p) => p.html).join('') });
 {
-  const tela = k.boxCorners({ x: CAIXA.x - 4, y: CAIXA.y - 4, w: CAIXA.w + 8, d: CAIXA.d + 8 }, -4, H + cm(1)).map(at);
+  const tela = k.boxCorners({ x: CAIXA.x - 4, y: CAIXA.y - 4, w: CAIXA.w + 8, d: CAIXA.d + 8 }, -4, H + cm(1)).concat(k.boxCorners({ x: CAIXA.x, y: CAIXA.y, w: CAIXA.w + cm(18), d: CAIXA.d }, -4, H)).map(at);
   const xs = tela.map((q) => q[0]), ys = tela.map((q) => q[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const larg = Math.max(Math.max(...xs) - Math.min(...xs) + 40, (Math.max(...ys) - Math.min(...ys) + 40) * (LARG / ALT));
@@ -165,7 +187,7 @@ let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map
 }
 const s3 = (p) => at(p).map((n) => +n.toFixed(2));
 const geo = {
-  P: { origin: P.origin, scale: P.scale, azimuth: P.azimuth, elevation: P.elevation },
+  P: { origin: P.origin, scale: P.scale, azimuth: P.azimuth, elevation: P.elevation }, nq: NQ,
   ion: { fonte: s3([XS, 0, ZB]), lente: s3([XLE, 0, ZB]), quadIni: s3([XQ0, 0, ZB]), quadFim: s3([XQ1, 0, ZB]), mult: s3([XM, 0, ZB]), colisao: s3([(XQ0 + XQ1) / 2, cm(1.4), ZB + cm(1.4)]), colisao2: s3([XQ0 + cm(4), cm(-0.6), ZB + cm(1.4)]) },
 };
 svg = svg.replace('<svg ', `<svg data-geo="${JSON.stringify(geo).replace(/"/g, '&quot;')}" `);

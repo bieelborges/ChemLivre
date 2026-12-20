@@ -3,15 +3,13 @@
 // Os números de onda e o curso vêm do JSON (dados.modelo); são escolhas didáticas ([PENDENTE_FONTE] no JSON).
 import type { Modelo } from './tipos';
 import { fmt } from './formato';
+import { escolha } from './escolhas';
 
 type Modo = 'mono' | 'multi';
 
 export const ftir: Modelo = (ctx) => {
-  const { raiz, palco, geo, grupos } = ctx;
+  const { raiz, palco, geo, grupos, svg } = ctx;
   const m = ctx.dados.modelo;
-  const campo = raiz.querySelector<HTMLInputElement>('[data-dx]')!;
-  const saida = raiz.querySelector<HTMLOutputElement>('[data-dx-saida]')!;
-  const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('[data-modo]')];
   const curva = raiz.querySelector<SVGPathElement>('[data-interf-curva]');
   const marca = raiz.querySelector<SVGLineElement>('[data-interf-marca]');
   const feixe = grupos.find((g) => g.dataset.id === 'feixe')!;
@@ -71,23 +69,60 @@ export const ftir: Modelo = (ctx) => {
     feixe.innerHTML = s;
   };
 
+  const texto = (id: string) => palco.querySelector<SVGTextElement>(`[data-saida="${id}"]`);
   const atualizar = () => {
-    saida.textContent = `${fmt(dx, 4)} mm`;
-    campo.setAttribute('aria-valuetext', `Deslocamento do espelho ${fmt(dx, 4)} milímetros; retardo ${fmt(retardoMm() * 1000, 1)} micrômetros`);
-    for (const b of botoes) b.setAttribute('aria-pressed', String(b.dataset.modo === modo));
-    if (carro) carro.setAttribute('transform', `translate(${((geo.movPorMm[0] as number) * dx).toFixed(2)} ${((geo.movPorMm[1] as number) * dx).toFixed(2)})`);
+    if (carro) {
+      carro.setAttribute('transform', `translate(${((geo.movPorMm[0] as number) * dx).toFixed(2)} ${((geo.movPorMm[1] as number) * dx).toFixed(2)})`);
+      carro.setAttribute('aria-valuenow', String(dx));
+      carro.setAttribute('aria-valuetext', `Deslocamento do espelho ${fmt(dx, 4)} milímetros; retardo ${fmt(retardoMm() * 1000, 1)} micrômetros`);
+    }
     if (marca) { const x = xDe(retardoMm()); marca.setAttribute('x1', String(x)); marca.setAttribute('x2', String(x)); }
+    const t = texto('delta');
+    if (t) t.textContent = `δ = ${fmt(retardoMm() * 1000, 1)} µm`;
     desenharFeixe();
     ctx.atualizar();
   };
-  campo.addEventListener('input', () => { dx = Number(campo.value); atualizar(); });
-  for (const b of botoes) b.addEventListener('click', () => { modo = b.dataset.modo as Modo; desenharCurva(); atualizar(); });
+  escolha(palco, 'modo', 'Radiação na fonte: um só número de onda ou vários', modo, (v) => { modo = v as Modo; desenharCurva(); atualizar(); });
+
+  // arrastar o espelho móvel ao longo do trilho (ou setas): Δx em mm
+  if (carro) {
+    carro.setAttribute('role', 'slider');
+    carro.setAttribute('tabindex', '0');
+    carro.setAttribute('aria-label', 'Espelho móvel, deslocamento em milímetros');
+    carro.setAttribute('aria-valuemin', String(m.deslocamento_mm.min));
+    carro.setAttribute('aria-valuemax', String(m.deslocamento_mm.max));
+    carro.style.cursor = 'ew-resize';
+    carro.style.touchAction = 'none';
+    const limitar = (v: number) => Math.min(m.deslocamento_mm.max, Math.max(m.deslocamento_mm.min, Math.round(v / m.deslocamento_mm.passo) * m.deslocamento_mm.passo));
+    let arr: { x0: number; dx0: number; id: number; mexeu: boolean } | null = null;
+    carro.addEventListener('pointerdown', (e) => { arr = { x0: e.clientX, dx0: dx, id: e.pointerId, mexeu: false }; carro.setPointerCapture(e.pointerId); });
+    carro.addEventListener('pointermove', (e) => {
+      if (!arr || e.pointerId !== arr.id) return;
+      const k = svg.getScreenCTM()?.a ?? 1; // pixels de tela por unidade do desenho
+      const pxPorMm = Math.abs(geo.movPorMm[0] as number) * k;
+      if (!arr.mexeu && Math.abs(e.clientX - arr.x0) < 3) return;
+      arr.mexeu = true;
+      dx = limitar(arr.dx0 + (e.clientX - arr.x0) / pxPorMm * Math.sign(geo.movPorMm[0] as number));
+      atualizar();
+    });
+    const soltar = () => { if (arr?.mexeu) ctx.ignorarProximoClique(); arr = null; };
+    carro.addEventListener('pointerup', soltar);
+    carro.addEventListener('pointercancel', soltar);
+    carro.addEventListener('keydown', (e) => {
+      const passo = (m.deslocamento_mm.max - m.deslocamento_mm.min) / 50;
+      const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? passo : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -passo : 0;
+      if (!d) return;
+      e.preventDefault(); e.stopPropagation();
+      dx = limitar(dx + d);
+      atualizar();
+    });
+  }
 
   const extra = (id: string): string => {
     const estado = `Agora: Δx = ${fmt(dx, 4)} mm → δ = 2Δx = ${fmt(retardoMm() * 1000, 1)} µm; I/I₀ = ${fmt(intensidade(), 2)}. ${fase()}`;
     switch (id) {
       case 'espelho_movel_mancal': case 'divisor_feixe_kbr': case 'espelho_fixo': case 'detector_dtgs':
-        return estado + (id === 'espelho_movel_mancal' ? ' O curso do espelho está muito exagerado no desenho (1 mm = 6 cm na figura).' : '');
+        return estado + (id === 'espelho_movel_mancal' ? ' O curso do espelho está muito exagerado no desenho (1 mm = 6 cm na figura). Arraste o espelho ao longo do trilho.' : '');
       case 'processador_fft':
         return `${estado} O computador registra o valor de I a cada marca do laser (λ = 632,8 nm, ν̃ ≈ ${fmt(m.laser_numero_onda_cm, 0)} cm⁻¹) e calcula o espectro a partir da curva inteira.`;
       case 'laser_hene':

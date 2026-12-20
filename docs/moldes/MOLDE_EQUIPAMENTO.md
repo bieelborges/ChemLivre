@@ -56,6 +56,7 @@ Nada foi movido; esta lista é só inventário.
 
 ## 6. Fidelidade física (revisão no navegador, 19/12/2026) — obrigatório antes de codar
 Só o espectrofotômetro (feito com a skill `anatomy`) passou. AA, CG e RMN saíram como "base plana com peças soltas" e com peças fora do lugar.
+0. **Referência visual é obrigatória (20/12/2026):** antes de desenhar, olhar uma foto do aparelho fechado e uma imagem em corte e anotá-las no briefing. Sem isso, parar e avisar o Gabriel. Detalhes e fila: `docs/planos/REFAZER_EQUIPAMENTOS.md`.
 1. **Referência primeiro** (imagens e livros: `docs/regras/INSPIRACOES.md` seções 1–2): anotar no briefing a figura do livro (Skoog, fig. + página impressa) e uma foto/desenho de fabricante (genérico, sem marca no site) do aparelho **fechado** e do **corte**.
 2. **Carcaça real:** o aparelho fechado parece o de laboratório (gabinete, painel, portas, mostrador). Proibido "caixa retangular" genérica ou bancada nua.
 3. **Peças no lugar físico:** a desmontagem afasta as peças **ao longo do eixo real** sem quebrar a lógica (o feixe da AA atravessa a chama ao longo da fenda do queimador; a coluna do CG fica **dentro** do forno, injetor e detector em cima dele; o RMN é um criostato sobre pernas, console em móvel separado).

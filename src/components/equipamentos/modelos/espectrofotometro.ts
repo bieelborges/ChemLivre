@@ -3,10 +3,8 @@ import { corDoComprimentoDeOnda, hex } from '../../../lab/modelos/cor';
 import type { Modelo } from './tipos';
 
 export const espectrofotometro: Modelo = (ctx) => {
-  const { raiz, palco, geo, grupos, dados } = ctx;
+  const { palco, geo, grupos, dados } = ctx;
   const grade = dados.grade_lambda;
-    const campoLambda = raiz.querySelector<HTMLInputElement>('[data-lambda]')!;
-  const saidaLambda = raiz.querySelector<HTMLOutputElement>('[data-lambda-saida]')!;
   let lam = 550; // comprimento de onda inicial (nm): meio do visível; o equipamento é genérico, serve a vários experimentos
 
     // ---------- o aparelho: λ → botão, came, rede e feixe ----------
@@ -61,24 +59,21 @@ export const espectrofotometro: Modelo = (ctx) => {
     const mostrarQuadro = (nome: string, i: number) => {
       for (const g of palco.querySelectorAll<SVGGElement>(`[data-frames="${nome}"] > [data-frame]`)) g.style.display = Number(g.dataset.frame) === i ? '' : 'none';
     };
-    const definirLambda = (nm: number, origem?: 'campo') => {
+    const definirLambda = (nm: number) => {
       lam = Math.min(grade.max_nm, Math.max(grade.min_nm, Math.round(nm / grade.passo_nm) * grade.passo_nm));
       const i = Math.round(((lam - grade.min_nm) / (grade.max_nm - grade.min_nm)) * (geo.nf - 1));
       for (const nome of ['rede', 'came', 'botao']) mostrarQuadro(nome, i);
-      saidaLambda.textContent = `${lam} nm`;
-      if (origem !== 'campo') campoLambda.value = String(lam);
-      campoLambda.setAttribute('aria-valuetext', `${lam} nanômetros`);
+      for (const g of grupos.filter((g) => g.dataset.id === 'botao_lambda')) { g.setAttribute('aria-valuenow', String(lam)); g.setAttribute('aria-valuetext', `${lam} nanômetros`); }
       desenharFeixe();
       ctx.atualizar();
     };
-    campoLambda.addEventListener('input', () => definirLambda(Number(campoLambda.value), 'campo'));
 
     // texto que depende do estado atual (λ e fonte), somado à legenda da peça
     const extra = (id: string): string => {
       const alcance = `${lam - grade.largura_de_banda_nm / 2} a ${lam + grade.largura_de_banda_nm / 2} nm`;
       switch (id) {
         case 'botao_lambda': case 'came_lambda':
-          return `Agora: λ = ${lam} nm. A janela do aparelho tem graduação de ${grade.passo_nm} em ${grade.passo_nm} nm. Gire o botão arrastando-o, ou use o controle de λ acima da figura.`;
+          return `Agora: λ = ${lam} nm. A janela do aparelho tem graduação de ${grade.passo_nm} em ${grade.passo_nm} nm. Gire o botão arrastando-o (ou use as setas com o botão em foco).`;
         case 'rede':
           return `Com λ = ${lam} nm a rede está desenhada numa inclinação ilustrativa: a densidade de ranhuras do Spectronic 20 não tem fonte, então o ângulo real não é calculado.`;
         case 'fenda_saida':
@@ -95,6 +90,17 @@ export const espectrofotometro: Modelo = (ctx) => {
     let giro: { cx: number; cy: number; ang: number; lam: number; mexeu: boolean; id: number } | null = null;
     const anguloDe = (e: PointerEvent, cx: number, cy: number) => (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI;
     for (const g of grupos.filter((g) => g.dataset.id === 'botao_lambda')) {
+      g.setAttribute('role', 'slider');
+      g.setAttribute('tabindex', '0');
+      g.setAttribute('aria-label', 'Botão de comprimento de onda, em nanômetros');
+      g.setAttribute('aria-valuemin', String(grade.min_nm));
+      g.setAttribute('aria-valuemax', String(grade.max_nm));
+      g.addEventListener('keydown', (e) => {
+        const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault(); e.stopPropagation();
+        definirLambda(lam + d * grade.passo_nm * 5);
+      });
       g.addEventListener('pointerdown', (e) => {
         const r = g.getBoundingClientRect();
         giro = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, ang: anguloDe(e, r.left + r.width / 2, r.top + r.height / 2), lam, mexeu: false, id: e.pointerId };

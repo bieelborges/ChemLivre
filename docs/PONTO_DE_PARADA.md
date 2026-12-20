@@ -16,7 +16,8 @@
 - Próximo: fila de novas tarefas só quando o Gabriel pedir; bloco 0 e equipamentos (CG → AA → RMN…) em `docs/planos/FILA_DE_TAREFAS.md`.
 
 ## Revisão no navegador (19/12/2026)
-- **Equipamentos:** AA, CG e RMN (e provavelmente os outros feitos no terminal) sem carcaça real e com peças fora do lugar físico. Regras novas: `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6. Refazer um por sessão: CG → AA → RMN → CLAE → FTIR → EM → pHmetro.
+- **Equipamentos refeitos em 20/12/2026 (sem commit; falta o Gabriel conferir no navegador):** CG, AA, RMN, CLAE, FTIR, EM, pHmetro e espectrofotômetro. Gabinete/carcaça real, peças no lugar físico e controles NO aparelho (botões que giram, chaves, frascos, arrastar); sem sliders. Código comum: `ferramentas/botoes-iso.mjs`, `modelos/{botoes,escolhas}.ts`; foto: `ferramentas/capturar-equipamento.mjs`. Referências visuais: `docs/planos/REFAZER_EQUIPAMENTOS.md`.
+- **Equipamentos (revisão de 19/12, já tratada acima):** AA, CG e RMN (e provavelmente os outros feitos no terminal) sem carcaça real e com peças fora do lugar físico. Regras novas: `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6. Refeitos todos (ver acima); sobra o refinamento visual após a conferência.
 - **Interação:** trocar sliders/botões soltos por controles no aparelho (`docs/regras/UX_VISUAL.md` regras 12–14).
 - **Páginas:** título repetido e bloco "Aproximado" longo nos equipamentos (→ popover); `/laboratorio` com 10 cartões e botões grandes (→ grade por área) e "Prévia" com caixas de número (formulário, remover).
 

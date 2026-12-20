@@ -10,7 +10,6 @@ import dados from '../../data/equipamentos/espectrometro-de-massas.json';
 
 const descricao =
   'Espectrômetro de massas peça por peça: mude o m/z sintonizado e a energia de ionização e veja quais íons atravessam o quadrupolo.';
-const m = dados.modelo;
 ---
 
 <BaseLayout titulo="Espectrômetro de massas por dentro" descricao={descricao}>
@@ -23,27 +22,16 @@ const m = dados.modelo;
       dados={dados}
       figuraSvg={figuraSvg}
       modelo="ms"
-      titulo="Espectrômetro de massas com quadrupolo, por dentro"
-      subtitulo="Modelo didático genérico, com a ordem das peças do Skoog (Fig. 20-3 e 11-1 a 11-7)."
+      titulo="Em corte, peça por peça"
+      subtitulo="Gire o botão de sintonia m/z e mude a energia dos elétrons, no painel do aparelho."
       cantoTitulo="EM · EI + quadrupolo"
       leituraInicial="EM em corte"
-      descricaoFigura="Figura do espectrômetro de massas em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      descricaoFigura="Figura do espectrômetro de massas em corte. O botão de sintonia gira arrastando ou com as setas; a chave de energia alterna com Enter. Enter no quadro desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
       caminho={dados.ordem_do_fluxo}
       nomeCaminho="Caminho do íon"
       inicioCaminho="é onde a amostra é ionizada"
       fimCaminho="o íon acaba aqui, convertido em pulso de corrente"
     >
-      <label slot="controles" class="ctl">
-        <span class="ctl-nome">Razão m/z sintonizada: <output data-mz-saida>m/z 91</output></span>
-        <input type="range" data-mz min={m.mz.min} max={m.mz.max} step={m.mz.passo} value={m.mz.inicial} aria-label="Razão massa carga sintonizada no quadrupolo, de 15 a 120" />
-      </label>
-      <div slot="controles" class="ctl" role="group" aria-label="Energia de ionização dos elétrons">
-        <span class="ctl-nome">Energia dos elétrons</span>
-        <div class="modos">
-          <button type="button" data-energia="70" aria-pressed="true">70 eV (padrão)</button>
-          <button type="button" data-energia="15" aria-pressed="false">15 eV (branda)</button>
-        </div>
-      </div>
       <div slot="controles" class="ctl">
         <span class="ctl-nome">Espectro da substância hipotética (linha azul: m/z sintonizado)</span>
         <svg viewBox="0 0 300 72" class="espectro" role="img" aria-label="Espectro de massas esquemático; a linha vertical marca o m/z sintonizado">
@@ -51,9 +39,14 @@ const m = dados.modelo;
         </svg>
       </div>
       <Fragment slot="avisos">
-        <strong>Aproximado:</strong> a ordem das peças segue o livro (Skoog, Fig. 20-3 e 11-1 a 11-7); posições e tamanhos dentro da caixa não têm fonte.
-        A substância (C₇H₈), os íons e as intensidades relativas a 70 eV e a 15 eV são <em>hipotéticos e didáticos</em>, sem fonte; passa só o íon com m/z dentro de ±0,5 da sintonia
-        (resolução unitária). As tensões do quadrupolo vêm de U = 0,125 V por unidade de m/z (lido da Fig. 11-7) e V = 5,9·U. Ao abrir, o tampo, o painel e a parede somem e as peças se separam.
+        <details class="sobre">
+          <summary>Sobre este desenho</summary>
+          <p>
+            A ordem das peças segue o livro (Skoog, Fig. 20-3 e 11-1 a 11-7); posições e tamanhos não têm fonte, e não há manual de EM quadrupolar no acervo (<code>[PENDENTE_FONTE]</code> para as medidas).
+            A substância (C₇H₈), os íons e as intensidades a 70 eV e a 15 eV são <em>hipotéticos e didáticos</em>; passa só o íon com m/z dentro de ±0,5 da sintonia.
+            As tensões vêm de U = 0,125 V por unidade de m/z (Fig. 11-7) e V = 5,9·U. Ao desmontar, o tampo, a frente e a parede somem e as peças se separam.
+          </p>
+        </details>
       </Fragment>
     </EquipamentoPorDentro>
     <p class="legenda">
@@ -66,9 +59,8 @@ const m = dados.modelo;
   .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
   .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
   .voltar { margin: 0; }
-  .modos { display: flex; gap: var(--espaco-2); flex-wrap: wrap; }
-  .modos button { padding: 0.35rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-  .modos button[aria-pressed='true'] { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+  .sobre { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .sobre summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
   .espectro { width: 100%; max-width: 360px; height: auto; }
   .espectro :global(.eixo) { stroke: currentColor; opacity: 0.35; }
   .espectro :global(.barra) { stroke: currentColor; stroke-width: 3; opacity: 0.6; }

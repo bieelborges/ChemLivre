@@ -32,11 +32,11 @@ const caminho = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('ampl
       dados={dados}
       figuraSvg={figuraSvg}
       modelo="espectrofotometro"
-      titulo="Espectrofotômetro de feixe único, por dentro"
-      subtitulo="Modelo didático genérico, com a ordem óptica do Spectronic 20 (Skoog, Fig. 13-17b)."
+      titulo="Em corte, peça por peça"
+      subtitulo="Gire o botão de comprimento de onda no painel e veja a rede, a came e o feixe responderem."
       cantoTitulo="Feixe único · 340–950 nm"
       leituraInicial="espectrofotômetro em corte"
-      descricaoFigura="Figura do espectrofotômetro em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      descricaoFigura="Figura do espectrofotômetro em corte. O botão de λ gira arrastando ou com as setas. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
       decorativas={['medidor']}
       caminho={caminho}
       nomeCaminho="Caminho da luz"
@@ -44,16 +44,15 @@ const caminho = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('ampl
       fimCaminho="a luz acaba aqui e vira sinal elétrico (segue ao amplificador)"
       extraPeca={FEIXE}
     >
-      <label slot="controles" class="ctl">
-        <span class="ctl-nome">Comprimento de onda (λ): <output data-lambda-saida>550 nm</output></span>
-        <input type="range" data-lambda min={grade.min_nm} max={grade.max_nm} step={grade.passo_nm} value="550" aria-label="Comprimento de onda em nanômetros" />
-      </label>
       <Fragment slot="avisos">
-    <strong>Aproximado:</strong> a ordem das peças é a do diagrama do livro; as distâncias entre elas não são publicadas, então as
-    posições no desenho são aproximadas. As ranhuras da rede estão só indicadas (a densidade do Spectronic 20 não tem fonte).
-    O desenho segue o Spectronic 20 original, com fotocélula a vácuo; o 20+ tem detector de estado sólido (Skoog, p. 293).
-    O mostrador desenhado é o digital do 20D+, como na bancada 3D; o 20+ tem medidor analógico.
-    As aberturas das fendas estão exageradas para a banda de 20 nm ficar visível. A rotação da rede é ilustrativa. Ao abrir, a carcaça (tampo, painel e paredes) some para mostrar o interior, e os controles e a cubeta se separam do lugar de origem.
+        <details class="sobre">
+          <summary>Sobre este desenho</summary>
+          <p>
+            A ordem das peças é a do diagrama do livro; as distâncias entre elas não são publicadas, então as posições são aproximadas. As ranhuras da rede estão só indicadas (a densidade do Spectronic 20 não tem fonte).
+            O desenho segue o Spectronic 20 original, com fotocélula a vácuo; o 20+ tem detector de estado sólido (Skoog, p. 293). O mostrador desenhado é o digital do 20D+, como na bancada 3D; o 20+ tem medidor analógico.
+            As aberturas das fendas estão exageradas para a banda de 20 nm ficar visível, e a rotação da rede é ilustrativa. Ao desmontar, a carcaça some e os controles e a cubeta se separam.
+          </p>
+        </details>
       </Fragment>
     </EquipamentoPorDentro>
     <p class="legenda">
@@ -66,4 +65,6 @@ const caminho = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('ampl
   .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
   .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
   .voltar { margin: 0; }
+  .sobre { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .sobre summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
 </style>

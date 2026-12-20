@@ -1,6 +1,8 @@
-// gerar-cg.mjs — figura isométrica "por dentro" do cromatógrafo a gás com detector de ionização em chama (CG-FID), Equipamento 6.
+// gerar-cg.mjs — figura isométrica "por dentro" do cromatógrafo a gás com FID (refeita em 20/12/2026, MOLDE_EQUIPAMENTO seção 6).
 // `data-id` de cada peça = `id` de src/data/equipamentos/cromatografo-gasoso.json (nome, função e fonte vêm de lá).
-// Fidelidade: ORDEM dos módulos segue Skoog Fig. 27-1 (p. 621–622), 27-3 (p. 622) e 27-6 (p. 625). MEDIDAS esquemáticas (sem fonte).
+// Fidelidade: gabinete de bancada com porta do forno na frente e painel à direita; injetor e detector SOBRE o forno; coluna DENTRO do forno
+// (Skoog Fig. 27-1, p. 622; 27-3, p. 623; 27-6, p. 625). Proporção do corpo ≈ 515 L × 530 P × 440 A (manual do fabricante, sem marca no site).
+// Controles no aparelho: botão de temperatura no painel (frames `botao_temp`) e volante do regulador (frames `botao_vazao`).
 // Uso: node ferramentas/gerar-cg.mjs   → src/components/ilustracoes/cg-por-dentro.svg
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -15,152 +17,201 @@ mkdirSync(SAIDA, { recursive: true });
 
 const U = 7;
 const cm = (v) => v * U;
-const E = 3;
-const CAIXA = { x: cm(-27), y: cm(-12), w: cm(54), d: cm(24), r: 4 };
-const H = cm(16);
 const Z0 = 8; // topo da base
-const ZT = Z0 + cm(3); // altura da tubulação e da coluna
-const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], lateral: [120, 0, 0] };
+const zc = (n) => Z0 + cm(n);
+const E = cm(1.2); // espessura das paredes
+// corpo: x −18…18, y −17…17 (frente = +y), altura até zc(27)
+const C = { x: cm(-18), y: cm(-17), w: cm(36), d: cm(34), r: 3 };
+const YF = C.y + C.d; // face da frente
+const ZTOPO = zc(27);
+const EXP = { tampo: [0, 0, 300], frente: [0, 110, 0], lateral: [120, 0, 0], painel: [0, 45, 0] };
 const SOBE = (n) => [0, 0, n];
 
+// forno: x −16…6, y −14…13; piso em zc(0.6), teto em zc(19)
+const FO = { x: cm(-16), y: cm(-14), w: cm(22), d: cm(27), r: 2 };
+const ZPISO = zc(0.6), ZTETO = zc(19);
+const CX = cm(-5), RC = cm(6); // coluna: centro e raio da bobina
+const XI = cm(-11), XD = cm(2.5); // injetor e detector, sobre o teto do forno
+const XG = cm(-28), YG = cm(12); // cilindro de gás, fora do aparelho (à esquerda, na frente)
+const XU = cm(29); // unidade do registrador, ao lado
+
 const pontos = [
-  ...k.boxCorners(CAIXA, 0, H), ...k.boxCorners(CAIXA, EXP.tampo[2], H + EXP.tampo[2]),
-  [CAIXA.x, CAIXA.y + CAIXA.d + 124, 0], [CAIXA.x + CAIXA.w, CAIXA.y + CAIXA.d + 124, H],
-  ...k.boxCorners({ ...CAIXA, x: CAIXA.x + EXP.lateral[0] }, 0, H),
-  [cm(-8), 0, Z0 + cm(8) + 150],
+  ...k.boxCorners(C, 0, ZTOPO), ...k.boxCorners(C, EXP.tampo[2], ZTOPO + EXP.tampo[2]),
+  [C.x, YF + 124, 0], [C.x + C.w, YF + 124, ZTOPO],
+  [C.x + C.w + EXP.lateral[0], C.y, 0], [C.x + C.w + EXP.lateral[0], YF, ZTOPO],
+  [XG, YG, 0], [XU + cm(5), cm(8), 0],
+  [XI, 0, zc(27) + 150], [XU, 0, zc(14) + 100],
 ];
 const LARG = 680, ALT = 560;
 const P = k.fitProjection(pontos, LARG, ALT, { pad: 22, azimuth: 30 });
 const at = (p) => k.iso(p, P);
 const S = (paths, o) => k.solidSvg(paths, o);
 const L = (d, o) => k.lineSvg(d, o);
-const [VX, VY] = k.towardViewer(P);
-const NX = -VY, NY = VX;
 
 const pecas = [];
 function peca(id, corpo, { ex = [0, 0, 0], generico = false, decorativo = false, some = false, ordem = 0 } = {}) {
   const [dx, dy] = k.axisVector(P, ex);
   pecas.push({ ordem, html: `<g class="cl-part" data-id="${id}"${generico ? ' data-generico' : ''}${decorativo ? ' data-decorativo' : ''}${some ? ' data-some' : ''} data-dx="${dx.toFixed(2)}" data-dy="${dy.toFixed(2)}">${corpo}</g>` });
 }
-const liquido = (d, extra = '') => `<path class="cl-solucao" d="${d}"${extra}/>`;
-const FX = G.frameOf([0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]);
-const prismaX = (poli, x0, x1) => G.prismOf(FX, poli, x0, x1, P);
-const retY = (yc, zc, ry, rz) => [[yc - ry, zc - rz], [yc + ry, zc - rz], [yc + ry, zc + rz], [yc - ry, zc + rz]];
-const caixa = (xc, yc, w, d, h, tone = 'lo', z = Z0) => S(k.slabOf({ x: xc - w / 2, y: yc - d / 2, w, d, r: 1.5 }, z, h, P, 3, 0.5), { tone });
-const tubo = (a, b, via = [], extra = {}) => k.wireSvg(at(a), at(b), { via: via.map(at), tone: 'lit', flow: true, size: 1, ...extra });
+const caixa = (xc, yc, w, d, h, z, tone = 'lo') => S(k.slabOf({ x: xc - w / 2, y: yc - d / 2, w, d, r: 1.5 }, z, h, P, 3, 0.5), { tone });
+const placa = (x0, x1, y, z0, z1, esp, tone = 'hi', extra = {}) => S(k.slabOf({ x: x0, y, w: x1 - x0, d: esp, r: 0.8 }, z0, z1 - z0, P, 2, 0.4), { tone, ...extra });
+const fio = (a, b, via = [], extra = {}) => k.wireSvg(at(a), at(b), { via: via.map(at), tone: 'lit', flow: true, size: 1, ...extra });
+const texto = (p, t, { size = 7, anchor = 'middle', saida = '', cor = 'var(--anatomy-lit)' } = {}) => {
+  const [x, y] = at(p);
+  return `<text class="cl-mono"${saida ? ` data-saida="${saida}"` : ''} x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" style="font-size:${size}px;font-weight:600;fill:${cor};pointer-events:none">${t}</text>`;
+};
 
-/* ============================================================ estrutura */
+// Botão com ponteiro em N posições (quadros), um visível por vez; o adaptador mostra o quadro do valor atual.
+const NQ = 21, ANG0 = -135, ANG1 = 135; // 270° de giro
+const angulo = (i) => ((ANG0 + ((ANG1 - ANG0) * i) / (NQ - 1)) * Math.PI) / 180;
+function botaoFrontal(nome, xc, zcen, r, y) {
+  // disco virado para a frente (eixo +y): o ponteiro gira no plano x–z
+  let c = S(G.disc(0, cm(0.9), r, G.frameAlong([xc, y, zcen], [0, 1, 0]), P), { tone: 'hi' });
+  let q = '';
+  for (let i = 0; i < NQ; i++) {
+    const a = angulo(i), r0 = r * 0.25, r1 = r * 0.92;
+    const p0 = at([xc + r0 * Math.sin(a), y + cm(0.95), zcen + r0 * Math.cos(a)]);
+    const p1 = at([xc + r1 * Math.sin(a), y + cm(0.95), zcen + r1 * Math.cos(a)]);
+    q += `<g data-frame="${i}"${i === 0 ? '' : ' style="display:none"'}>${k.lineSvg(`M${p0.map((n) => n.toFixed(1)).join(' ')}L${p1.map((n) => n.toFixed(1)).join(' ')}`, { tone: 'lit', free: true })}</g>`;
+  }
+  return `<g data-botao="${nome}" data-frames="${nome}">${c}${q}</g>`;
+}
+function botaoTopo(nome, xc, yc, zt, r) {
+  // volante virado para cima (eixo z): o ponteiro gira no plano x–y
+  let c = S(k.cylinder(xc, yc, r, zt - cm(0.7), cm(0.7), P, 20), { tone: 'hi', lit: true });
+  let q = '';
+  for (let i = 0; i < NQ; i++) {
+    const a = angulo(i);
+    const p0 = at([xc + r * 0.2 * Math.sin(a), yc - r * 0.2 * Math.cos(a), zt + 0.3]);
+    const p1 = at([xc + r * 0.9 * Math.sin(a), yc - r * 0.9 * Math.cos(a), zt + 0.3]);
+    q += `<g data-frame="${i}"${i === 0 ? '' : ' style="display:none"'}>${k.lineSvg(`M${p0.map((n) => n.toFixed(1)).join(' ')}L${p1.map((n) => n.toFixed(1)).join(' ')}`, { tone: 'lo', free: true })}</g>`;
+  }
+  return `<g data-botao="${nome}" data-frames="${nome}">${c}${q}</g>`;
+}
+
+/* ============================================================ base e carcaça (estrutura) */
 {
-  let c = `<path class="iso-halo" d="${k.haloOf(CAIXA, 0, 8, P)}"/>`;
-  c += S(k.slabOf(CAIXA, 0, 8, P, 4, 1), { tone: 'lo' });
-  c += L(k.planOutline(k.insetPlan(CAIXA, 6), 8, P, 4), { tone: 'faint' });
-  for (const [x, y] of k.corners(CAIXA, 14)) c += S(k.cylinder(x, y, 7, -4, 4, P, 20), { tone: 'lo' });
+  let c = `<path class="iso-halo" d="${k.haloOf(C, 0, Z0, P)}"/>`;
+  c += S(k.slabOf(C, 0, Z0, P, 4, 1), { tone: 'lo' });
+  for (const [x, y] of k.corners(C, 10)) c += S(k.cylinder(x, y, cm(1.2), -4, 4, P, 16), { tone: 'lo' });
   peca('base_bancada', c, { generico: true, decorativo: true, ordem: 1 });
 }
 {
-  let c = S(k.slabOf({ x: CAIXA.x, y: CAIXA.y, w: CAIXA.w, d: E, r: 1 }, 8, H - 8 - E, P, 2, 0.5), { tone: 'mid' });
-  c += S(k.slabOf({ x: CAIXA.x, y: CAIXA.y, w: E, d: CAIXA.d, r: 1 }, 8, H - 8 - E, P, 2, 0.5), { tone: 'mid' });
+  const h = ZTOPO - Z0;
+  let c = S(k.slabOf({ x: C.x, y: C.y, w: C.w, d: E, r: 1 }, Z0, h, P, 2, 0.5), { tone: 'mid' }); // fundo
+  c += S(k.slabOf({ x: C.x, y: C.y, w: E, d: C.d, r: 1 }, Z0, h, P, 2, 0.5), { tone: 'mid' }); // lado esquerdo
   peca('carcaca', c, { generico: true, decorativo: true, some: true, ordem: 2 });
-  peca('carcaca', S(k.slabOf({ x: CAIXA.x + CAIXA.w - E, y: CAIXA.y, w: E, d: CAIXA.d, r: 1 }, 8, H - 8 - E, P, 2, 0.5), { tone: 'mid' }), { generico: true, decorativo: true, some: true, ex: EXP.lateral, ordem: 60 });
+  peca('carcaca', S(k.slabOf({ x: C.x + C.w - E, y: C.y, w: E, d: C.d, r: 1 }, Z0, h, P, 2, 0.5), { tone: 'mid' }), { generico: true, decorativo: true, some: true, ex: EXP.lateral, ordem: 60 });
 }
 
-const ZO = Z0 + cm(11); // altura das paredes do forno
-const XO0 = cm(-10), XO1 = cm(10), YO = cm(7);
-const XI = cm(-15), XD = cm(15.5), XE = cm(23.5), XG = cm(-23);
-const ZI = Z0 + cm(5); // topo do bloco do injetor
-const ZCOL0 = Z0 + cm(2.5), ZCOL1 = Z0 + cm(8.5), RC = cm(4.5);
+/* ============================================================ gás de arraste: cilindro e regulador (fora do aparelho) */
+{
+  const R = cm(2.4), HC = cm(16);
+  let c = S(k.cylinder(XG, YG, R, Z0, HC, P, 32, 3), { tone: 'mid' });
+  c += L(k.ring(XG, YG, R, Z0 + cm(11), P, 32), { tone: 'faint' }); // faixa do cilindro
+  c += S(k.cylinder(XG, YG, R * 0.4, Z0 + HC, cm(0.8), P, 14), { tone: 'hi' }); // pescoço da válvula
+  c += S(k.cylinder(XG, YG, cm(1.3), Z0 + HC + cm(0.8), cm(1.6), P, 18), { tone: 'hi', lit: true }); // corpo do regulador
+  c += S(k.cylinder(XG + cm(1.9), YG, cm(0.8), Z0 + HC + cm(1.0), cm(0.5), P, 16), { tone: 'mid' }); // manômetro
+  c += botaoTopo('botao_vazao', XG, YG, Z0 + HC + cm(2.4), cm(1.0)); // volante da vazão (gira)
+  peca('regulador_gas_arraste', c, { ex: SOBE(90), ordem: 10 });
+}
 
-/* ============================================================ 1. cilindro de gás de arraste e regulador */
+/* ============================================================ forno: câmara, ventoinha, resistência e painel de controle */
 {
-  const R = cm(2.2), HC = cm(12);
-  let c = S(k.cylinder(XG, 0, R, Z0, HC, P, 32, 3), { tone: 'mid' });
-  c += S(k.cylinder(XG, 0, R * 0.45, Z0 + HC, cm(0.8), P, 16), { tone: 'hi' }); // pescoço da válvula
-  c += S(k.cylinder(XG, 0, cm(1.1), Z0 + HC + cm(0.8), cm(1.6), P, 18), { tone: 'hi', lit: true }); // corpo do regulador
-  c += S(k.cylinder(XG + cm(1.5), 0, cm(0.8), Z0 + HC + cm(1.0), cm(0.5), P, 16), { tone: 'mid' }); // manômetro
-  c += S(k.cylinder(XG, 0, cm(0.3), Z0 + HC + cm(2.4), cm(0.8), P, 10), { tone: 'hi' }); // volante
-  peca('regulador_gas_arraste', c, { ex: SOBE(60), ordem: 10 });
+  let c = S(k.slabOf(FO, Z0, ZPISO - Z0, P, 3), { tone: 'mid' }); // piso
+  c += S(k.slabOf({ x: FO.x, y: FO.y, w: FO.w, d: cm(0.6), r: 1 }, ZPISO, ZTETO - ZPISO, P, 2, 0.3), { tone: 'lo' }); // parede do fundo (isolante)
+  c += L(k.planOutline(FO, ZTETO, P, 3), { tone: 'mid' });
+  for (const [x, y] of k.corners(FO, 2)) c += L(k.rise([x, y], ZPISO, ZTETO, P), { tone: 'mid' });
+  const F = G.frameAlong([cm(-5), FO.y + cm(0.6), zc(10)], [0, 1, 0]); // ventoinha na parede de trás
+  c += S(G.disc(0, cm(0.5), cm(3.2), F, P), { tone: 'hi' }) + S(G.disc(cm(0.5), cm(1.0), cm(0.8), F, P), { tone: 'lo' });
+  for (let i = 0; i < 4; i++) c += S(k.slabOf({ x: FO.x + cm(1.6 + i * 5), y: FO.y + cm(2), w: cm(3.2), d: cm(0.5), r: 0.2 }, ZPISO, cm(0.3), P, 2), { tone: 'hi' }); // resistência
+  peca('forno_termostatizado', c, { ordem: 12 });
 }
-/* ============================================================ 2. injetor split/splitless */
 {
-  let c = S(k.cylinder(XI, 0, cm(1.7), Z0, cm(4.2), P, 28), { tone: 'mid' }); // bloco aquecido
-  c += L(k.ring(XI, 0, cm(1.0), Z0 + cm(1.4), P, 20) + k.ring(XI, 0, cm(1.0), Z0 + cm(4.2), P, 20), { tone: 'faint' }); // liner de vidro (contorno)
-  c += S(k.cylinder(XI, 0, cm(1.4), Z0 + cm(4.2), cm(0.8), P, 24), { tone: 'hi' }); // porca do septo
-  c += S(k.cylinder(XI, 0, cm(0.5), Z0 + cm(5.0), cm(0.5), P, 14), { tone: 'hi', lit: true }); // septo
-  c += S(k.cylinder(XI, cm(2.5), cm(0.5), Z0 + cm(1.2), cm(1.4), P, 14), { tone: 'mid' }); // válvula de divisão (split)
-  peca('injetor_split_splitless', c, { ex: SOBE(130), ordem: 11 });
+  // módulo do painel (à direita da porta): mostrador de temperatura e botão do forno; fica ao desmontar
+  const x0 = cm(8.5), x1 = cm(17), y = YF;
+  let c = placa(x0, x1, y, zc(4), zc(25), cm(0.9), 'hi');
+  c += S(k.slabOf({ x: x0 + cm(0.8), y: y + cm(0.9), w: x1 - x0 - cm(1.6), d: cm(0.3), r: 0.5 }, zc(19.5), cm(4.2), P, 2), { tone: 'lo' }); // mostrador
+  c += texto([(x0 + x1) / 2, y + cm(1.4), zc(21.2)], '100 °C', { size: 8, saida: 'temp' });
+  c += texto([(x0 + x1) / 2, y + cm(1.4), zc(19.9)], 'FORNO', { size: 6, cor: 'var(--anatomy-mid)' });
+  c += botaoFrontal('botao_temp', (x0 + x1) / 2, zc(13), cm(2.4), y + cm(0.9));
+  c += texto([(x0 + x1) / 2, y + cm(1.4), zc(9)], '80–260 °C', { size: 6, cor: 'var(--anatomy-mid)' });
+  peca('forno_termostatizado', c, { ex: EXP.painel, ordem: 52 });
 }
-/* ============================================================ 3. forno (paredes só em contorno, ventoinha atrás) */
+
+/* ============================================================ coluna capilar: enrolada em gaiola, DENTRO do forno */
 {
-  const O = { x: XO0, y: -YO, w: XO1 - XO0, d: 2 * YO, r: 2 };
-  let c = S(k.slabOf(O, Z0, cm(0.5), P, 3), { tone: 'mid' });
-  c += L(k.planOutline(O, ZO, P, 3), { tone: 'mid' });
-  for (const [x, y] of k.corners(O, 2)) c += L(k.rise([x, y], Z0 + cm(0.5), ZO, P), { tone: 'mid' });
-  const F = G.frameAlong([0, -YO + cm(0.3), Z0 + cm(5.5)], [0, 1, 0]); // ventoinha na parede de trás
-  c += S(G.disc(0, cm(0.5), cm(2.2), F, P), { tone: 'lo' }) + S(G.disc(cm(0.5), cm(1.0), cm(0.6), F, P), { tone: 'hi' });
-  for (let i = 0; i < 5; i++) c += S(k.slabOf({ x: XO0 + cm(1.2 + i * 3.4), y: cm(4.6), w: cm(2.2), d: cm(0.5), r: 0.2 }, Z0 + cm(0.5), cm(0.3), P, 2), { tone: 'hi' }); // resistência
-  const [tx, ty] = at([0, YO, ZO + 2]);
-  c += `<text class="cl-mono" data-saida="temp" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" style="font-size:7px;font-weight:600;fill:var(--anatomy-lit);pointer-events:none">100 °C</text>`;
-  peca('forno_termostatizado', c, { ex: SOBE(40), ordem: 12 });
-}
-/* ============================================================ 4. coluna capilar enrolada em gaiola */
-{
+  const Z1 = zc(3.5), Z2 = zc(14.5);
   let c = '';
-  for (const a of [0, 90, 180, 270]) { const r = (a * Math.PI) / 180; c += L(k.rise([RC * Math.cos(r), RC * Math.sin(r)], ZCOL0, ZCOL1, P), { tone: 'lo' }); }
-  const N = 12;
-  for (let i = 0; i <= N; i++) c += L(k.ring(0, 0, RC + (i % 2) * cm(0.25), ZCOL0 + ((ZCOL1 - ZCOL0) * i) / N, P, 40), { tone: 'hi' });
-  c += L(k.ring(0, 0, RC + cm(0.6), ZCOL0, P, 40), { tone: 'lo' }) + L(k.ring(0, 0, RC + cm(0.6), ZCOL1, P, 40), { tone: 'lo' });
-  // pontas: do injetor até a bobina e da bobina até o detector
-  c += k.wireSvg(at([XI, 0, ZI]), at([-RC, 0, ZCOL1]), { via: [at([XI, 0, ZO + cm(1.5)]), at([-RC, 0, ZO + cm(1.5)])], tone: 'lit', size: 0.9 });
-  c += k.wireSvg(at([RC, 0, ZCOL0]), at([XD, 0, Z0 + cm(2)]), { via: [at([RC, 0, Z0 + cm(1)]), at([XD, 0, Z0 + cm(1)])], tone: 'lit', size: 0.9 });
-  peca('coluna_capilar', c, { ex: SOBE(110), ordem: 20 });
+  for (const a of [0, 90, 180, 270]) { const r = (a * Math.PI) / 180; c += L(k.rise([CX + RC * Math.cos(r), RC * Math.sin(r)], Z1, Z2, P), { tone: 'lo' }); }
+  const N = 14;
+  for (let i = 0; i <= N; i++) c += L(k.ring(CX, 0, RC + (i % 2) * cm(0.25), Z1 + ((Z2 - Z1) * i) / N, P, 44), { tone: 'hi' });
+  c += L(k.ring(CX, 0, RC + cm(0.7), Z1, P, 44), { tone: 'lo' }) + L(k.ring(CX, 0, RC + cm(0.7), Z2, P, 44), { tone: 'lo' });
+  // pontas: do injetor (alto, à esquerda) à bobina, e da bobina ao detector (alto, à direita)
+  c += k.wireSvg(at([XI, 0, ZTETO + cm(1.5)]), at([CX - RC, 0, Z2]), { via: [at([XI, 0, Z2])], tone: 'lit', size: 0.9 });
+  c += k.wireSvg(at([CX + RC, 0, Z1]), at([XD, 0, ZTETO + cm(2.5)]), { via: [at([XD, 0, Z1])], tone: 'lit', size: 0.9 });
+  peca('coluna_capilar', c, { ex: SOBE(20), ordem: 20 });
 }
-/* ============================================================ 5. detector de ionização em chama */
+
+/* ============================================================ injetor e detector: sobre o teto do forno */
 {
-  let c = S(k.cylinder(XD, 0, cm(1.8), Z0, cm(3.2), P, 28), { tone: 'mid' }); // corpo e queimador
-  c += S(k.cylinder(XD, 0, cm(0.5), Z0 + cm(3.2), cm(1.0), P, 12), { tone: 'hi' }); // ponta do queimador
-  c += S(G.sphereOf([XD, 0, Z0 + cm(4.5)], cm(0.45), P), { tone: 'hi', lit: true }); // chama (esquemática)
-  const R = cm(1.2), ZC0 = Z0 + cm(3.9), ZC1 = Z0 + cm(7);
+  let c = S(k.cylinder(XI, 0, cm(1.8), ZTETO, cm(4.6), P, 28), { tone: 'mid' }); // bloco aquecido
+  c += L(k.ring(XI, 0, cm(1.0), ZTETO + cm(1.2), P, 20) + k.ring(XI, 0, cm(1.0), ZTETO + cm(4.6), P, 20), { tone: 'faint' }); // liner (contorno)
+  c += S(k.cylinder(XI, 0, cm(1.45), ZTETO + cm(4.6), cm(0.8), P, 24), { tone: 'hi' }); // porca do septo
+  c += S(k.cylinder(XI, 0, cm(0.5), ZTETO + cm(5.4), cm(0.5), P, 14), { tone: 'hi', lit: true }); // septo
+  c += S(k.cylinder(XI, cm(2.6), cm(0.5), ZTETO + cm(1.2), cm(1.4), P, 14), { tone: 'mid' }); // válvula de divisão
+  c += fio([XG, YG, Z0 + cm(16) + cm(2.4)], [XI - cm(1.8), 0, zc(22.2)], [[XG, YG, zc(22.2)], [XG, 0, zc(22.2)]]); // gás de arraste, do regulador ao injetor
+  peca('injetor_split_splitless', c, { ex: SOBE(90), ordem: 21 });
+}
+{
+  let c = S(k.cylinder(XD, 0, cm(1.9), ZTETO, cm(3.2), P, 28), { tone: 'mid' }); // corpo do detector
+  c += S(k.cylinder(XD, 0, cm(0.5), ZTETO + cm(3.2), cm(1.0), P, 12), { tone: 'hi' }); // ponta do queimador
+  c += S(G.sphereOf([XD, 0, ZTETO + cm(4.6)], cm(0.45), P), { tone: 'hi', lit: true }); // chama (esquemática)
+  const R = cm(1.2), ZC0 = ZTETO + cm(3.9), ZC1 = ZTETO + cm(6.4);
+  const [VX, VY] = k.towardViewer(P), NX = -VY, NY = VX;
   const lft = [XD + NX * R, NY * R], rgt = [XD - NX * R, -NY * R];
-  c += L(k.rise(lft, ZC0, ZC1, P) + k.rise(rgt, ZC0, ZC1, P) + k.ring(XD, 0, R, ZC0, P, 24) + k.ring(XD, 0, R, ZC1, P, 24), { tone: 'mid' }); // eletrodo coletor (contorno)
-  c += k.wireSvg(at([XD, cm(-3.5), Z0 + cm(1.2)]), at([XD, -cm(1.8), Z0 + cm(1.2)]), { tone: 'lit', flow: true, size: 1 }); // H2
-  c += k.wireSvg(at([XD, cm(3.5), Z0 + cm(1.2)]), at([XD, cm(1.8), Z0 + cm(1.2)]), { tone: 'lit', flow: true, size: 1 }); // ar
-  c += k.wireSvg(at([XD, 0, ZC1]), at([XE - cm(1.5), 0, Z0 + cm(6)]), { via: [at([XD, 0, Z0 + cm(9)]), at([XE - cm(1.5), 0, Z0 + cm(9)])], tone: 'lo', size: 0.9 });
-  peca('detector_fid', c, { ex: SOBE(70), ordem: 21 });
+  c += L(k.rise(lft, ZC0, ZC1, P) + k.rise(rgt, ZC0, ZC1, P) + k.ring(XD, 0, R, ZC0, P, 24) + k.ring(XD, 0, R, ZC1, P, 24), { tone: 'mid' }); // coletor
+  c += fio([XD - cm(1), cm(-7), ZTETO + cm(1.4)], [XD - cm(1), cm(-1.8), ZTETO + cm(1.4)]); // H2
+  c += fio([XD + cm(1), cm(-7), ZTETO + cm(1.4)], [XD + cm(1), cm(-1.8), ZTETO + cm(1.4)]); // ar
+  c += fio([XD, 0, ZTETO + cm(6.4)], [XU, cm(2), Z0 + cm(9)], [[XD, 0, zc(26)], [XU, 0, zc(26)], [XU, cm(2), zc(26)]], { tone: 'lo', size: 0.9 }); // sinal do detector ao registrador
+  peca('detector_fid', c, { ex: SOBE(90), ordem: 22 });
 }
-/* ============================================================ 6. eletrômetro e registrador */
+
+/* ============================================================ eletrômetro e registrador (unidade ao lado) */
 {
-  let c = caixa(XE, 0, cm(7), cm(9), cm(6), 'lo');
-  const tela = { x: XE - cm(3), y: cm(-3.2), w: cm(6), d: cm(6.4), r: 0.5 };
-  c += S(k.slabOf(tela, Z0 + cm(6), cm(0.3), P, 2), { tone: 'mid' });
-  // cromatograma esquemático (três picos), sobre o topo
-  const pt = (u, v) => at([tela.x + u * tela.w, tela.y + (0.2 + 0.6 * (1 - v)) * tela.d, Z0 + cm(6.3) + 0.4]);
-  const curva = []; for (let i = 0; i <= 60; i++) { const u = i / 60; const g = (u0, h, w) => h * Math.exp(-((u - u0) ** 2) / (2 * w * w)); curva.push(pt(u, 0.08 + g(0.25, 0.45, 0.025) + g(0.5, 0.8, 0.03) + g(0.78, 0.35, 0.03))); }
+  const ZU = Z0, HU = cm(9);
+  let c = caixa(XU, cm(2), cm(9), cm(13), HU, ZU, 'lo');
+  const tela = { x: XU - cm(3.8), y: cm(2) - cm(5.6), w: cm(7.6), d: cm(11.2), r: 0.5 };
+  c += S(k.slabOf(tela, ZU + HU, cm(0.3), P, 2), { tone: 'mid' });
+  const pt = (u, v) => at([tela.x + u * tela.w, tela.y + (0.15 + 0.7 * (1 - v)) * tela.d, ZU + HU + cm(0.3) + 0.4]);
+  const g = (u, u0, h, w) => h * Math.exp(-((u - u0) ** 2) / (2 * w * w));
+  const curva = []; for (let i = 0; i <= 60; i++) { const u = i / 60; curva.push(pt(u, 0.08 + g(u, 0.25, 0.45, 0.025) + g(u, 0.5, 0.8, 0.03) + g(u, 0.78, 0.35, 0.03))); }
   c += `<path class="iso-line" d="M${curva.map((q) => q.map((n) => n.toFixed(1)).join(' ')).join('L')}" style="stroke:var(--anatomy-lit)"/>`;
-  const [tx, ty] = at([XE, cm(3.6), Z0 + cm(6.3)]);
-  c += `<text class="cl-mono" data-saida="tr" x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" style="font-size:6px;font-weight:600;fill:var(--anatomy-lit);pointer-events:none">tR 8,3 min</text>`;
-  peca('eletrometro_registrador', c, { ex: SOBE(100), ordem: 22 });
+  c += texto([XU, cm(2) + cm(6.2), ZU + HU + cm(0.4)], 'tR 8,3 min', { size: 7, saida: 'tr' });
+  peca('eletrometro_registrador', c, { ex: SOBE(90), ordem: 62 });
 }
-/* ============================================================ linhas de gás */
+
+/* ============================================================ frente (porta do forno) e tampo */
 {
-  let c = k.wireSvg(at([XG, 0, Z0 + cm(15)]), at([XI, 0, Z0 + cm(1.5)]), { via: [at([XG, 0, ZO + cm(4)]), at([XI, 0, ZO + cm(4)])], tone: 'lit', flow: true, size: 1 });
-  peca('linhas_gas', c, { generico: true, decorativo: true, ordem: 40 });
-}
-/* ============================================================ frente e tampo */
-{
-  peca('painel_frontal', S(k.slabOf({ x: CAIXA.x, y: CAIXA.y + CAIXA.d - E, w: CAIXA.w, d: E, r: 1 }, 8, H - 8, P, 2, 0.6), { tone: 'hi' }), { generico: true, decorativo: true, some: true, ex: EXP.painel, ordem: 50 });
-  let t = S(k.slabOf({ ...CAIXA, r: 1 }, H - E, E, P, 2, 0.6), { tone: 'hi' });
-  t += L(k.planOutline(k.insetPlan(CAIXA, 5), H, P, 2), { tone: 'faint' });
+  let c = placa(C.x, C.x + C.w, YF - E, Z0, ZTOPO, E, 'hi');
+  // porta do forno: placa saliente com puxador e ranhura de contorno
+  c += placa(cm(-16.5), cm(7), YF, zc(1), zc(24), cm(0.7), 'hi');
+  c += S(k.cylinder(cm(5), YF + cm(0.7), cm(0.5), zc(8), cm(8), P, 12), { tone: 'mid' }); // puxador vertical
+  peca('painel_frontal', c, { generico: true, decorativo: true, some: true, ex: EXP.frente, ordem: 50 });
+  let t = S(k.slabOf({ ...C, r: 1 }, ZTOPO, cm(1), P, 2, 0.6), { tone: 'hi' });
+  t += L(k.planOutline(k.insetPlan(C, 5), ZTOPO + cm(1), P, 2), { tone: 'faint' });
+  for (const x of [XI, XD]) t += S(k.cylinder(x, 0, cm(2.2), ZTOPO + cm(1), cm(0.3), P, 24), { tone: 'mid' }); // tampas das portas do injetor e do detector
   peca('tampo', t, { generico: true, decorativo: true, some: true, ex: EXP.tampo, ordem: 55 });
 }
 
 /* ============================================================ saída */
 pecas.sort((a, b) => a.ordem - b.ordem);
 const rotulo =
-  'Cromatógrafo a gás com detector de ionização em chama, em corte. Ao desmontar, o tampo sobe, o painel avança e as peças se erguem: cilindro com regulador, ' +
-  'injetor, forno com a coluna capilar enrolada, detector de chama e eletrômetro, ligados pelas linhas de gás.';
+  'Cromatógrafo a gás com detector de ionização em chama, em corte. Gabinete de bancada com a porta do forno na frente e o painel à direita. ' +
+  'Dentro do forno fica a coluna capilar enrolada; injetor e detector ficam sobre o forno, ligados à coluna. O cilindro de gás fica fora, à esquerda, e o registrador ao lado, à direita.';
 let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map((p) => p.html).join('') });
 {
-  const tela = k.boxCorners({ x: CAIXA.x - 4, y: CAIXA.y - 4, w: CAIXA.w + 8, d: CAIXA.d + 8 }, -4, H + cm(1)).map(at);
+  const tela = k.boxCorners({ x: cm(-30), y: C.y - 4, w: cm(66), d: C.d + 8 }, -4, ZTOPO + cm(1)).map(at);
   const xs = tela.map((q) => q[0]), ys = tela.map((q) => q[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
   const larg = Math.max(Math.max(...xs) - Math.min(...xs) + 40, (Math.max(...ys) - Math.min(...ys) + 40) * (LARG / ALT));
@@ -168,7 +219,7 @@ let svg = k.figureSvg({ width: LARG, height: ALT, label: rotulo, body: pecas.map
   const vb = [cx - larg / 2, cy - alt / 2, larg, alt].map((n) => n.toFixed(1)).join(' ');
   svg = svg.replace(`viewBox="0 0 ${LARG} ${ALT}"`, `viewBox="${vb}"`).replace('<svg ', `<svg data-vb-fechado="${vb}" data-vb-aberto="0 0 ${LARG} ${ALT}" `);
 }
-const geo = { P: { origin: P.origin, scale: P.scale, azimuth: P.azimuth, elevation: P.elevation } };
+const geo = { P: { origin: P.origin, scale: P.scale, azimuth: P.azimuth, elevation: P.elevation }, nq: NQ };
 svg = svg.replace('<svg ', `<svg data-geo="${JSON.stringify(geo).replace(/"/g, '&quot;')}" `);
 writeFileSync(join(SAIDA, 'cg-por-dentro.svg'), svg);
 console.log('ok:', pecas.length, 'grupos,', (svg.length / 1024).toFixed(0), 'KB');

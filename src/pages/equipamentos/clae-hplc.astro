@@ -10,7 +10,6 @@ import dados from '../../data/equipamentos/clae-hplc.json';
 
 const descricao =
   'Cromatógrafo líquido (CLAE/HPLC) peça por peça: acompanhe o solvente da garrafa ao detector e veja como a vazão e a composição mudam a pressão e o tempo de retenção.';
-const m = dados.modelo;
 ---
 
 <BaseLayout titulo="CLAE (HPLC) por dentro" descricao={descricao}>
@@ -23,35 +22,25 @@ const m = dados.modelo;
       dados={dados}
       figuraSvg={figuraSvg}
       modelo="clae"
-      titulo="Cromatógrafo líquido de alta eficiência, por dentro"
-      subtitulo="Modelo didático genérico, com a ordem dos módulos do Skoog (Fig. 28-4, 28-6, 28-7 e 28-9)."
+      titulo="Em corte, peça por peça"
+      subtitulo="Gire os botões de vazão e de solvente orgânico e mude a chave LOAD/INJECT, direto nos módulos."
       cantoTitulo="CLAE · fase reversa"
       leituraInicial="CLAE em corte"
-      descricaoFigura="Figura do cromatógrafo líquido em corte. Enter desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
+      descricaoFigura="Figura do cromatógrafo líquido em corte. Botões da bomba e da válvula de gradiente giram arrastando ou com as setas; a chave do amostrador alterna com Enter. Enter no quadro desmonta e monta. Com o aparelho desmontado, clique numa peça ou use as setas para ampliar e ler o que ela faz. Esc volta à vista geral."
       caminho={dados.ordem_do_fluxo}
       nomeCaminho="Caminho do fluxo"
       inicioCaminho="é onde o solvente começa"
       fimCaminho="o solvente chega ao detector e vira sinal"
     >
-      <label slot="controles" class="ctl">
-        <span class="ctl-nome">Vazão: <output data-vazao-saida>1,00 mL/min</output></span>
-        <input type="range" data-vazao min={m.vazao_mL_min.min} max={m.vazao_mL_min.max} step={m.vazao_mL_min.passo} value={m.vazao_mL_min.inicial} aria-label="Vazão da fase móvel, de 0,5 a 2,0 mililitros por minuto" />
-      </label>
-      <label slot="controles" class="ctl">
-        <span class="ctl-nome">Solvente orgânico: <output data-organico-saida>50 %</output></span>
-        <input type="range" data-organico min={m.organico_pct.min} max={m.organico_pct.max} step={m.organico_pct.passo} value={m.organico_pct.inicial} aria-label="Porcentagem de solvente orgânico na fase móvel, de 20 a 80 por cento" />
-      </label>
-      <div slot="controles" class="ctl" role="group" aria-label="Posição da válvula de injeção">
-        <span class="ctl-nome">Válvula de injeção</span>
-        <div class="modos">
-          <button type="button" data-valvula="load" aria-pressed="true">Carga (load)</button>
-          <button type="button" data-valvula="inject" aria-pressed="false">Injeção (inject)</button>
-        </div>
-      </div>
       <Fragment slot="avisos">
-        <strong>Aproximado:</strong> a ordem dos módulos segue o livro (Skoog, Fig. 28-4, 28-6, 28-7 e 28-9); posições e tamanhos dentro da caixa não têm fonte.
-        O tempo de retenção é de uma substância <em>hipotética</em>: t₀ = Vm/F, log k = log kw − S·φ e tR = t₀(1 + k), com Vm, kw e S didáticos, e a pressão
-        é proporcional à viscosidade e à vazão, com uma curva de viscosidade também didática. Ao abrir, o tampo, o painel e a parede somem e os módulos se separam.
+        <details class="sobre">
+          <summary>Sobre este desenho</summary>
+          <p>
+            A ordem dos módulos segue o livro (Skoog, Fig. 28-4, 28-6, 28-7 e 28-9); posições e tamanhos não têm fonte. O tempo de retenção é de uma substância <em>hipotética</em>:
+            t₀ = Vm/F, log k = log kw − S·φ e tR = t₀(1 + k), com Vm, kw e S didáticos. A pressão é proporcional à viscosidade e à vazão, com uma curva de viscosidade também didática.
+            Ao desmontar, a pilha se abre em andares.
+          </p>
+        </details>
       </Fragment>
     </EquipamentoPorDentro>
     <p class="legenda">
@@ -64,7 +53,6 @@ const m = dados.modelo;
   .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
   .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
   .voltar { margin: 0; }
-  .modos { display: flex; gap: var(--espaco-2); flex-wrap: wrap; }
-  .modos button { padding: 0.35rem 0.7rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-  .modos button[aria-pressed='true'] { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+  .sobre { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .sobre summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
 </style>

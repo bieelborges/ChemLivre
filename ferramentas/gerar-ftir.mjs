@@ -10,6 +10,7 @@ const AQUI = dirname(fileURLToPath(import.meta.url));
 const KIT = process.env.ANATOMY_KIT ?? join(AQUI, 'anatomia-kit');
 const k = await import(pathToFileURL(join(KIT, 'iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(KIT, 'lathe.mjs')).href);
+const { criarControles, NQ } = await import(pathToFileURL(join(AQUI, 'botoes-iso.mjs')).href);
 const SAIDA = join(AQUI, '../src/components/ilustracoes');
 mkdirSync(SAIDA, { recursive: true });
 
@@ -26,7 +27,7 @@ const XF = cm(-20), XC = cm(-14.5), XS = cm(-6), XM = cm(8); // fonte, colimador
 const YF = cm(-8), YATR = cm(5), YDET = cm(9.2); // espelho fixo, ATR, detector
 const MOV_POR_MM = cm(6); // exagero: 1 mm de Δx = 6 cm no desenho (±0,25 mm → ±1,5 cm)
 
-const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], lateral: [120, 0, 0], divisor: [0, 0, 110], atr: [0, 0, 70], placa: [0, 0, 60] };
+const EXP = { tampo: [0, 0, 300], painel: [0, 110, 0], painelCtrl: [0, 55, 0], lateral: [120, 0, 0], divisor: [0, 0, 110], atr: [0, 0, 70], placa: [0, 0, 60] };
 
 // ---------------------------------------------------------------- câmera
 const pontos = [
@@ -87,7 +88,7 @@ const retY = (yc, zc, ry, rz) => [[yc - ry, zc - rz], [yc + ry, zc - rz], [yc + 
   c += L(k.planOutline(k.insetPlan({ x: x0, y: -cm(1.4), w: x1 - x0, d: cm(2.8), r: 1 }, 4), 8 + cm(1.5), P, 2), { tone: 'faint' });
   let carro = S(k.slabOf({ x: XM, y: -cm(1.2), w: cm(2.4), d: cm(2.4), r: 1 }, 8 + cm(1.5), ZB - cm(2.2) - 8 - cm(1.5), P, 2), { tone: 'lo' });
   carro += S(k.slabOf({ x: XM - 3, y: -cm(2.4), w: 3, d: cm(4.8), r: 0.5 }, ZB - cm(2.2), cm(4.4), P, 2), { tone: 'hi', lit: true });
-  c += `<g data-mov>${carro}</g>`;
+  c += `<g data-mov data-arrastar="dx">${carro}</g>`;
   peca('espelho_movel_mancal', c, { ordem: 12 });
 }
 
@@ -140,7 +141,7 @@ const retY = (yc, zc, ry, rz) => [[yc - ry, zc - rz], [yc + ry, zc - rz], [yc + 
 
 /* ============================================================ processamento: placa com conversor A/D e FFT */
 {
-  const PCB = { x: cm(3), y: cm(4), w: cm(15), d: cm(7), r: 1.5 };
+  const PCB = { x: cm(4), y: cm(-11), w: cm(15), d: cm(6), r: 1.5 };
   const z0 = cm(2.0);
   let c = '';
   for (const [x, y] of k.corners(PCB, 6)) c += S(k.cylinder(x, y, 2.2, 8, z0 - 8, P, 12), { tone: 'lo' });
@@ -154,6 +155,19 @@ const retY = (yc, zc, ry, rz) => [[yc - ry, zc - rz], [yc + ry, zc - rz], [yc + 
 
 /* ============================================================ feixes (o adaptador desenha, conforme Δx) */
 peca('feixe', '', { generico: true, decorativo: true, ordem: 35 });
+
+/* ============================================================ painel de controle (fica ao desmontar): chave da radiação e mostrador do retardo */
+const { chave, texto } = criarControles({ k, G, P, at, S, L, cm });
+{
+  const x0 = cm(10), x1 = cm(21), y = Y1;
+  let c = S(k.slabOf({ x: x0, y, w: x1 - x0, d: cm(0.9), r: 0.8 }, cm(2) + 8, cm(7), P, 2, 0.4), { tone: 'hi' });
+  c += S(k.slabOf({ x: x0 + cm(0.8), y: y + cm(0.9), w: x1 - x0 - cm(1.6), d: cm(0.3), r: 0.5 }, cm(6.2) + 8, cm(2.2), P, 2), { tone: 'lo' });
+  c += texto([(x0 + x1) / 2, y + cm(1.4), cm(7.2) + 8], 'δ = 0,0 µm', { size: 6.5, saida: 'delta' });
+  c += chave('modo', 'mono', 'multi', (x0 + x1) / 2, cm(4) + 8, y + cm(0.9));
+  c += texto([(x0 + x1) / 2 - cm(3.2), y + cm(1.4), cm(2.4) + 8], '1 ν̃', { size: 6.5, saida: 'modo_a' });
+  c += texto([(x0 + x1) / 2 + cm(3.2), y + cm(1.4), cm(2.4) + 8], '3 ν̃', { size: 6.5, saida: 'modo_b' });
+  peca('espelho_movel_mancal', c, { ex: EXP.painelCtrl, ordem: 45 });
+}
 
 /* ============================================================ frente e tampo */
 {
@@ -184,6 +198,7 @@ const s = (p) => at(p).map((n) => +n.toFixed(2));
 const geo = {
   P: { origin: P.origin, scale: P.scale, azimuth: P.azimuth, elevation: P.elevation },
   movPorMm: [+mx.toFixed(3), +my.toFixed(3)],
+  nq: NQ,
   // pontos do feixe infravermelho (tela) e do laser (tela, um pouco mais alto)
   ir: { fonte: s([XF + cm(2.5), 0, ZB]), colim: s([XC, 0, ZB]), div: s([XS, 0, ZB]), mov: s([XM, 0, ZB]), fixo: s([XS, YF, ZB]), atr: s([XS, YATR, ZB]), det: s([XS, YDET, ZB]) },
   laser: { fonte: s([XF + cm(2.0), 0, ZL]), div: s([XS, 0, ZL]), mov: s([XM, 0, ZL]), fixo: s([XS, YF, ZL]) },

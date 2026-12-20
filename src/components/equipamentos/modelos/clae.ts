@@ -3,17 +3,15 @@
 // Todos os parâmetros vêm do JSON (dados.modelo) e são didáticos ([PENDENTE_FONTE] lá).
 import type { Modelo } from './tipos';
 import { fmt } from './formato';
+import { escolha } from './escolhas';
+import { criarBotao } from './botoes';
 
 type Estado = 'load' | 'inject';
 
 export const clae: Modelo = (ctx) => {
-  const { raiz, palco } = ctx;
+  const { palco } = ctx;
   const m = ctx.dados.modelo;
-  const campoF = raiz.querySelector<HTMLInputElement>('[data-vazao]')!;
-  const campoO = raiz.querySelector<HTMLInputElement>('[data-organico]')!;
-  const saidaF = raiz.querySelector<HTMLOutputElement>('[data-vazao-saida]')!;
-  const saidaO = raiz.querySelector<HTMLOutputElement>('[data-organico-saida]')!;
-  const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('[data-valvula]')];
+  const botao = criarBotao(ctx);
   const texto = (id: string) => palco.querySelector<SVGTextElement>(`[data-saida="${id}"]`);
   let F: number = m.vazao_mL_min.inicial;
   let pct: number = m.organico_pct.inicial;
@@ -28,20 +26,19 @@ export const clae: Modelo = (ctx) => {
 
   const textoPadrao = () => `${fmt(F, 2)} mL/min · ${fmt(pct, 0)} % orgânico · ${fmt(dP(), 0)} bar · tR ${fmt(tR(), 1)} min`;
   const atualizar = () => {
-    saidaF.textContent = `${fmt(F, 2)} mL/min`;
-    saidaO.textContent = `${fmt(pct, 0)} %`;
-    campoF.setAttribute('aria-valuetext', `${fmt(F, 2)} mililitros por minuto`);
-    campoO.setAttribute('aria-valuetext', `${fmt(pct, 0)} por cento de solvente orgânico`);
-    for (const b of botoes) b.setAttribute('aria-pressed', String(b.dataset.valvula === valvula));
-    for (const g of palco.querySelectorAll<SVGGElement>('[data-estado]')) g.style.display = g.dataset.estado === valvula ? '' : 'none';
-    const a = texto('dp'), b = texto('tr');
+    botaoF.mostrar(F);
+    botaoO.mostrar(pct);
+    const a = texto('dp'), b = texto('tr'), c = texto('vaz'), d = texto('org'), e = texto('valv');
     if (a) a.textContent = `${fmt(dP(), 0)} bar`;
-    if (b) b.textContent = `tR ${fmt(tR(), 1)} min`;
+    if (b) b.textContent = `tR ${fmt(tR(), 1)}`;
+    if (c) c.textContent = `${fmt(F, 2)} mL/min`;
+    if (d) d.textContent = `${fmt(pct, 0)} %B`;
+    if (e) e.textContent = valvula === 'load' ? 'LOAD' : 'INJECT';
     ctx.atualizar();
   };
-  campoF.addEventListener('input', () => { F = Number(campoF.value); atualizar(); });
-  campoO.addEventListener('input', () => { pct = Number(campoO.value); atualizar(); });
-  for (const b of botoes) b.addEventListener('click', () => { valvula = b.dataset.valvula as Estado; atualizar(); });
+  const botaoF = botao('botao_vazao', 'Vazão da bomba', m.vazao_mL_min, (v) => { F = v; atualizar(); }, (v) => `${fmt(v, 2)} mililitros por minuto`);
+  const botaoO = botao('botao_organico', 'Solvente orgânico na fase móvel', m.organico_pct, (v) => { pct = v; atualizar(); }, (v) => `${fmt(v, 0)} por cento de solvente orgânico`);
+  escolha(palco, 'valvula', 'Válvula de injeção, posição', valvula, (v) => { valvula = v as Estado; atualizar(); });
 
   const extra = (id: string): string => {
     const retencao = `Substância hipotética: t₀ = Vm/F = ${fmt(t0(), 2)} min; k = ${fmt(k(), 2)}; tR = t₀(1 + k) = ${fmt(tR(), 1)} min.`;

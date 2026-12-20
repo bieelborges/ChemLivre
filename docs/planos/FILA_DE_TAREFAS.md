@@ -6,16 +6,16 @@
 - [ ] **0.1 Commit da reorganização dos docs.** Pedido: *"Confira `git status` (sem `referencias/`) e faça o commit da reorganização de `docs/` (regras/, moldes/, planos/, arquivo/, LEIA_PRIMEIRO, INSPIRACOES, FILA_DE_TAREFAS)."*
 - [x] **0.2 Ficha de referência por equipamento.** Pedido: *"Sem subagente. Para cada um dos 7 equipamentos em `docs/briefings/equipamento-*.md`, acrescente a seção 'Referência física': figura do Skoog com página impressa (ou `[PENDENTE_FONTE]`), as dimensões da carcaça tiradas de `referencias/manuais/` e a posição real das peças. Não altere código."* Isso deixa o bloco 1 sem pesquisa.
 
-## Bloco 1 — refazer os equipamentos (um por sessão; regras: `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6)
+## Bloco 1 — refazer os equipamentos (lista, lacunas de referência e pedido: `docs/planos/REFAZER_EQUIPAMENTOS.md`) (um por sessão; regras: `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6)
 Pedido-modelo: *"Refaça o equipamento `<slug>` seguindo `MOLDE_EQUIPAMENTO.md` seção 6 e a 'Referência física' do briefing: figura recriada do zero no estilo do espectrofotômetro (skill anatomy), carcaça real, peças no lugar físico, controles no próprio aparelho (sem slider solto), ressalvas em popover. Confira no navegador, fechado e aberto."*
-- [ ] 1.1 CG-FID (`cromatografo-gasoso`): coluna **dentro** do forno; injetor e detector em cima; termostato do forno girável.
-- [ ] 1.2 AA em chama (`absorcao-atomica`): feixe atravessando a chama ao longo do queimador; nebulizador e câmara visíveis; botão do chopper no aparelho.
-- [ ] 1.3 RMN (`rmn-supercondutor`): criostato sobre pernas, console em móvel separado; rótulos legíveis.
-- [ ] 1.4 CLAE (`clae-hplc`): pilha de módulos (solvente, bomba, amostrador, forno, detector).
-- [ ] 1.5 FTIR (`ftir-michelson`): gabinete de bancada com ATR em cima; espelho móvel arrastável.
-- [ ] 1.6 EM quadrupolo (`espectrometro-de-massas`): falta o manual (baixar pelo navegador).
-- [ ] 1.7 pHmetro (`phmetro-e-eletrodo-vidro`): girar a temperatura e pôr soluto muda o mostrador.
-- [ ] 1.8 Espectrofotômetro: só tirar o slider de λ e usar o botão do painel; título repetido e "Aproximado" vão para popover.
+- [x] 1.1 CG-FID (`cromatografo-gasoso`): refeito em 20/12/2026 (gabinete com porta e painel, coluna dentro do forno, injetor e detector em cima, botão do forno e volante do regulador giram); falta a conferência do Gabriel no navegador.
+- [x] 1.2 (refeito em 20/12/2026, falta conferência do Gabriel) AA em chama (`absorcao-atomica`): feixe atravessando a chama ao longo do queimador; nebulizador e câmara visíveis; botão do chopper no aparelho.
+- [x] 1.3 (refeito em 20/12/2026, falta conferência do Gabriel) RMN (`rmn-supercondutor`): criostato sobre pernas, console em móvel separado; rótulos legíveis.
+- [x] 1.4 (refeito em 20/12/2026, falta conferência do Gabriel) CLAE (`clae-hplc`): pilha de módulos (solvente, bomba, amostrador, forno, detector).
+- [x] 1.5 (refeito em 20/12/2026, falta conferência do Gabriel) FTIR (`ftir-michelson`): gabinete de bancada com ATR em cima; espelho móvel arrastável.
+- [x] 1.6 (refeito em 20/12/2026, falta conferência do Gabriel) EM quadrupolo (`espectrometro-de-massas`): falta o manual (baixar pelo navegador).
+- [x] 1.7 (refeito em 20/12/2026, falta conferência do Gabriel) pHmetro (`phmetro-e-eletrodo-vidro`): girar a temperatura e pôr soluto muda o mostrador.
+- [x] 1.8 (refeito em 20/12/2026, falta conferência do Gabriel) Espectrofotômetro: só tirar o slider de λ e usar o botão do painel; título repetido e "Aproximado" vão para popover.
 
 ## Bloco 2 — páginas e design (`docs/regras/UX_VISUAL.md` 12–14, `INSPIRACOES.md` seção 4)
 - [x] 2.1 `/laboratorio`: grade compacta por área (Inorgânica e Analítica), cartão inteiro clicável, uma linha de texto; "Prévia" sem caixas de número (arrastar pontos). Rodar `ai-design-check`.
