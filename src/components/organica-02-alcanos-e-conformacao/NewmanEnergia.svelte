@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Regua from '../visuais/Regua.svelte';
   // Cenas 1 e 2: projeção de Newman + curva E(θ). modo "etano" ou "butano".
   import dados from '../../data/organica-02-alcanos-e-conformacao.json';
   import { energiaPotencialEtano, energiaPotencialButano, nomeConformacaoButano } from '../../lib/organica-02-alcanos-e-conformacao';
@@ -55,9 +56,9 @@
       <circle cx={X(theta)} cy={Y(energia)} r="6" class="ponto" />
     </svg>
   </div>
-  <label class="desliza">Diedro {theta}°
-    <input type="range" min="0" max="360" step="15" bind:value={theta} aria-label={`Ângulo diedro, de 0 a 360 graus; agora ${theta}`} />
-  </label>
+  <div class="desliza">Diedro {theta}°
+    <Regua bind:valor={theta} min={0} max={360} passo={15} marcas={[0, 60, 120, 180, 240, 300, 360]} rotulo="Ângulo diedro, de 0 a 360 graus" falado={(v) => `${v} graus`} />
+  </div>
   <div class="grupo" role="group" aria-label="Ir para uma conformação">
     {#each SALTOS as s}<button type="button" class="botao botao-secundario" aria-pressed={theta === s.t} onclick={() => (theta = s.t)}>{s.n}</button>{/each}
   </div>

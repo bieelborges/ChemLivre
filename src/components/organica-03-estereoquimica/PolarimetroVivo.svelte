@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Regua from '../visuais/Regua.svelte';
   // Cena 3: tubo do polarímetro. Compostos da Tab. 9.1 (McMurry p. 296); [α] por fração de enantiômero.
   import dados from '../../data/organica-03-estereoquimica.json';
   import { rotacaoObservada, misturaParaRotacao, excessoEnantiomerico } from '../../lib/organica-03-estereoquimica';
@@ -38,9 +39,9 @@
       <span>Concentração (g/mL):</span>
       {#each CONCS as x}<button type="button" class="botao botao-secundario" aria-pressed={c === x} onclick={() => (c = x)}>{String(x).replace('.', ',')}</button>{/each}
     </div>
-    <label class="prop">Proporção do enantiômero da tabela: <strong>{pct}%</strong> e <strong>{100 - pct}%</strong> do espelho
-      <input type="range" min="0" max="100" step="5" bind:value={pct} aria-valuetext={`${pct} por cento do enantiômero da tabela e ${100 - pct} por cento do outro`} />
-    </label>
+    <div class="prop">Proporção do enantiômero da tabela: <strong>{pct}%</strong> e <strong>{100 - pct}%</strong> do espelho
+      <Regua bind:valor={pct} min={0} max={100} passo={5} marcas={[0, 50, 100]} rotulo="Proporção do enantiômero da tabela" falado={(v) => `${v} por cento do enantiômero da tabela e ${100 - v} por cento do outro`} />
+    </div>
     <svg viewBox="0 0 320 120" role="img" aria-label={descricao}>
       <rect x="95" y="50" width="130" height="30" class="tubo" /><text x="160" y="69" text-anchor="middle" class="rot">tubo · {String(l).replace('.', ',')} dm</text>
       <line x1="15" y1="65" x2="95" y2="65" class="raio" /><line x1="225" y1="65" x2="305" y2="65" class="raio" />

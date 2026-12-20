@@ -36,8 +36,9 @@
 - [x] 3.2 M4 Qualitativa: sem livro; não construir. Registrar na fila: candidatos Vogel (Química Analítica Qualitativa), Baccan (Semimicroanálise Qualitativa), Alexéev. Aguardar o Gabriel.
 
 ## Bloco 4 — módulos novos "cara de IA" (padrão: Inorgânica; ver memória `feedback-modulos-novos-padrao-inorganica`)
-- [ ] 4.1 Auditoria mecânica, sem refazer: relatório curto em `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md` por módulo (sliders, `<input>`, `<select>`, gradientes, grupos de botões A/B fora da figura, `resultado` com texto longo, ausência de âncora no topo, `data-area` emprestado).
-- [ ] 4.2 Varredura barata: remover gradientes decorativos (CLAE 26, teoria cromatográfica 5, TLV/TOM 5) e sliders/inputs (Orgânica 01–03, `mecanismos`, `equilibrio-complexos`, Prévia do `/laboratorio`), trocando por controle no objeto.
+- [x] 4.1 Auditoria mecânica, sem refazer: relatório curto em `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md` por módulo (sliders, `<input>`, `<select>`, gradientes, grupos de botões A/B fora da figura, `resultado` com texto longo, ausência de âncora no topo, `data-area` emprestado).
+- [x] 4.2 Varredura barata: remover gradientes decorativos (CLAE 26, teoria cromatográfica 5, TLV/TOM 5) e sliders/inputs (Orgânica 01–03, `mecanismos`, `equilibrio-complexos`, Prévia do `/laboratorio`), trocando por controle no objeto.
+  - Auditoria em `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md`. Gradientes: os "26/5/5" eram *gradiente de eluição* (cromatografia), não CSS; os `repeating-linear-gradient` do repo são hachuras de acessibilidade (padrão sem cor), mantidos. Os 5 sliders (Newman, BalancaPka, EigenWilkins, PolarimetroVivo, FormacaoPorEtapas) viraram `visuais/Regua.svelte` (trilha e alça desenhadas, arrastar/teclado/`aria-valuetext`). Fica fora: sliders em `components/lab/` (bancadas) e na `QuestaoInterativa`, que não eram do escopo.
 - [ ] 4.3 Piloto Bioquímica 03 (quimotripsina): molécula e setas de elétrons que respondem ao toque, passos no próprio desenho; `manim` para a animação do mecanismo se couber leve.
 - [ ] 4.4 Piloto Orgânica 04 (SN1/SN2/E1/E2): substrato e nucleófilo arrastáveis; produto muda no desenho.
 - [ ] 4.5 Piloto Química Geral 02: mol e partículas (`jolt-physics` só se justificar); arrastar da bandeja já existe.

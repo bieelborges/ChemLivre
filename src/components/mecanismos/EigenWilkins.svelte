@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Regua from '../visuais/Regua.svelte';
   // ============================================================
   // EigenWilkins.svelte — cena "Eigen–Wilkins": pré-equilíbrio de par iônico + troca.
   //
@@ -92,10 +93,10 @@
     {/if}
   </div>
 
-  <label class="deslizar">
+  <div class="deslizar">
     <span class="sec">K₁[X⁻] = <span class="mono">{num(x, 1)}</span></span>
-    <input type="range" min="0" max={X_MAX} step="0.1" bind:value={x} aria-valuetext={`K1 X igual a ${num(x, 1)}, ${REGIME[regimeEigenWilkins(x)]}`} />
-  </label>
+    <Regua bind:valor={x} min={0} max={X_MAX} passo={0.1} rotulo="K₁[X⁻]" falado={(v) => `K1 X igual a ${num(v, 1)}, ${REGIME[regimeEigenWilkins(v)]}`} />
+  </div>
   <p class="leitura" aria-live="polite">
     {quimico(limites[destaque].X)}: k_obs = <span class="mono">{num(eigenWilkins(k2Dest, x) / ESCALA, 2)}</span> × 10⁻⁵ s⁻¹ ·
     {num((100 * eigenWilkins(k2Dest, x)) / k2Dest, 0)}% do patamar · <strong>{REGIME[regimeEigenWilkins(x)]}</strong>

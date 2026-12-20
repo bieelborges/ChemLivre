@@ -6,6 +6,7 @@ const c=await b.newContext({viewport:{width:720,height:1280},recordVideo:{dir:D,
 const p=await c.newPage();
 await p.goto('https://chemlivre.com.br/laboratorio/co-acac3',{waitUntil:'networkidle'});
 await p.getByRole('button',{name:'Demonstração'}).first().click(); await p.waitForTimeout(800);
-await p.getByRole('button',{name:'Entrar na bancada 3D'}).first().click();
-await p.waitForTimeout(45000);
+await p.waitForTimeout(2500);
+await p.getByRole('button',{name:'▶ Reproduzir'}).first().click();
+await p.waitForTimeout(Number(process.env.SEG||90)*1000);
 await c.close(); await b.close(); console.log('ok');

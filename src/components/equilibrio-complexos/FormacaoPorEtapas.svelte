@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Regua from '../visuais/Regua.svelte';
   // ============================================================
   // FormacaoPorEtapas.svelte — ÂNCORA do módulo 12: a formação de [Cu(NH₃)ₙ]²⁺ por etapas.
   //
@@ -150,17 +151,7 @@
     </p>
     <button type="button" class="botao passo" aria-label="Mais NH₃ (aumentar log[NH₃] em 0,1)" onclick={() => mover(x + PASSO)} disabled={x >= X_MAX}>›</button>
   </div>
-  <input
-    class="faixa"
-    type="range"
-    min={X_MIN}
-    max={X_MAX}
-    step={PASSO}
-    value={x}
-    aria-label="log da concentração de NH₃ livre (alternativa aos botões)"
-    aria-valuetext={`log de NH₃ igual a ${num(x)}`}
-    oninput={(e) => mover(+e.currentTarget.value)}
-  />
+  <Regua valor={x} min={X_MIN} max={X_MAX} passo={PASSO} rotulo="log da concentração de NH₃ livre" falado={(v) => `log de NH₃ igual a ${num(v)}`} onmudou={mover} />
 
   <div class="acoes">
     {#if !revelado}

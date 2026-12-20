@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Regua from '../visuais/Regua.svelte';
   // Cenas 5 e 6. modo="equilibrio": o aluno prevê, pelo pKa, se o ácido é desprotonado pela base.
   // modo="ario": critérios estruturais (átomo, ressonância, indutivo, orbital) com pares da escala.
   import dados from '../../data/organica-01-estrutura-e-ressonancia.json';
@@ -66,9 +67,9 @@
       <span>{par.explicacao}</span>
     </div>
     {#if forte && forte.pka < 15}
-      <label class="ph">pH {String(pH).replace('.', ',')}
-        <input type="range" min="0" max="14" step="0.5" bind:value={pH} aria-label="pH da solução" />
-      </label>
+      <div class="ph">pH {String(pH).replace('.', ',')}
+        <Regua bind:valor={pH} min={0} max={14} passo={0.5} marcas={[0, 7, 14]} rotulo="pH da solução" falado={(v) => `pH ${v}`} />
+      </div>
       <p class="mini">Fração de {forte.texto} na forma de ânion neste pH: {sci(fracaoIonizada(forte.pka, pH) * 100)}%.</p>
     {/if}
   {/if}
