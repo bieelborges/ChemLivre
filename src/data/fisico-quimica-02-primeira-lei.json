@@ -1,0 +1,42 @@
+{
+  "_leia": "Dados do módulo 2 de Físico-Química (primeira-lei-e-termoquimica). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/fisico-quimica-02-primeira-lei.ts. CONFERIDOS por mim no texto do acervo: Atkins & de Paula, Physical Chemistry, 8ª ed. (2006): Exemplo 2.4 (p. 44–45), Ilustrações 2.5 e 2.6 (p. 48), Exemplo 2.5 (p. 54), Tab. 2.2 (p. 992), Tab. 2.5 (p. 993–994) e Tab. 2.7 (data section). Páginas das demais seções: faixa do contrato. NH3(g) da Tab. 2.7 não foi lido no OCR: fora dos exemplos.",
+  "revisao": "ia",
+  "capacidades_calorificas_polinomiais": {
+    "unidades": "Cp,m / (J K⁻¹ mol⁻¹) = a + b·T + c/T²; b em K⁻¹ e c em K² (já convertidos)",
+    "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Data section, Tab. 2.2, p. 992 (conferida; colunas a, b/10⁻³ K⁻¹, c/10⁵ K²)",
+    "especies": {
+      "Ar": { "nome": "Gás monoatômico (Ar)", "a": 20.78, "b": 0, "c": 0 },
+      "N2": { "nome": "N₂(g)", "a": 28.58, "b": 3.77e-3, "c": -0.50e5 },
+      "O2": { "nome": "O₂(g)", "a": 29.96, "b": 4.18e-3, "c": -1.67e5 },
+      "H2": { "nome": "H₂(g)", "a": 27.28, "b": 3.26e-3, "c": 0.50e5 },
+      "CO2": { "nome": "CO₂(g)", "a": 44.22, "b": 8.79e-3, "c": -8.62e5 },
+      "NH3": { "nome": "NH₃(g)", "a": 29.75, "b": 25.1e-3, "c": -1.55e5 },
+      "H2O_l": { "nome": "H₂O(l)", "a": 75.29, "b": 0, "c": 0 },
+      "C_grafite": { "nome": "C(grafite)", "a": 16.86, "b": 4.77e-3, "c": -8.54e5 },
+      "Cu": { "nome": "Cu(s)", "a": 22.64, "b": 6.28e-3, "c": 0 }
+    }
+  },
+  "entalpias_kJ_mol": {
+    "unidades": "kJ mol⁻¹ a 298 K e 1 bar; fH = entalpia padrão de formação; cH = de combustão",
+    "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Tab. 2.5 (p. 993–994) e Tab. 2.7 (data section), conferidas; Δc H do C₃H₆ e do C₃H₈ também no Exemplo 2.5 (p. 54)",
+    "especies": {
+      "CO2_g": { "nome": "CO₂(g)", "fH": -393.51 },
+      "CO_g": { "nome": "CO(g)", "fH": -110.53 },
+      "H2O_l": { "nome": "H₂O(l)", "fH": -285.83 },
+      "H2O_g": { "nome": "H₂O(g)", "fH": -241.82 },
+      "CH4_g": { "nome": "CH₄(g)", "fH": -74.81, "cH": -890 },
+      "C3H8_g": { "nome": "C₃H₈(g)", "fH": -103.85, "cH": -2220 },
+      "C3H6_g": { "nome": "C₃H₆(g)", "fH": 20.42, "cH": -2058 },
+      "C6H6_l": { "nome": "C₆H₆(l)", "fH": 49.0, "cH": -3268 }
+    }
+  },
+  "exemplos_do_livro": {
+    "exemplo_2_4": { "T1_K": 298, "T2_K": 373, "dHm_kJ_mol": 2.20, "fonte": "Exemplo 2.4, p. 45 (conferido): N₂, de 25 °C a 100 °C" },
+    "exemplo_2_5": { "hidrogenacao_propeno": -124, "combustao_propano": -2220, "dHc_propeno": -2058, "fonte": "Exemplo 2.5, p. 54 (conferido)" },
+    "ilustracao_2_5": { "n_mol": 0.020, "T_K": 298, "Vi_dm3": 0.50, "Vf_dm3": 1.00, "CVm": 12.48, "Tf_K": 188, "w_J": -27, "fonte": "Ilustração 2.5, p. 48 (conferida)" },
+    "ilustracao_2_6": { "pi_kPa": 100, "razao_V": 2, "pf_kPa": 32, "fonte": "Ilustração 2.6, p. 48 (conferida)" }
+  },
+  "joule_thomson": {
+    "nota": "Aproximação de baixa pressão com a e b de van der Waals do módulo 1 (Tab. 1.6, p. 992): μ ≈ (2a/RT − b)/Cp,m. Temperatura de inversão experimental: [PENDENTE_FONTE]. Seção 2.12, faixa p. 64–67 do contrato."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Associe cada processo ao que vale para ele (convenção ΔU = q + w).",
+  "itens": [
+    {
+      "id": "i1",
+      "texto": "Expansão livre de um gás perfeito no vácuo"
+    },
+    {
+      "id": "i2",
+      "texto": "Expansão isotérmica reversível de um gás perfeito"
+    },
+    {
+      "id": "i3",
+      "texto": "Expansão adiabática reversível"
+    },
+    {
+      "id": "i4",
+      "texto": "Combustão numa bomba calorimétrica (volume constante)"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a1",
+      "texto": "w = 0 (nada empurra contra o gás)"
+    },
+    {
+      "id": "a2",
+      "texto": "ΔU = 0 e q = −w"
+    },
+    {
+      "id": "a3",
+      "texto": "q = 0 e ΔU = w"
+    },
+    {
+      "id": "a4",
+      "texto": "w de expansão = 0, logo q = ΔU"
+    }
+  ],
+  "resposta": {
+    "i1": "a1",
+    "i2": "a2",
+    "i3": "a3",
+    "i4": "a4"
+  },
+  "dicas": [
+    "w de expansão = −p_ext·ΔV: o que vale p_ext no vácuo? E ΔV na bomba?",
+    "ΔU de um gás perfeito só depende de T."
+  ],
+  "resolucao": "No vácuo p_ext = 0, logo w = 0. Num gás perfeito, ΔU depende só de T; se T é constante, ΔU = 0 e q = −w. Adiabático significa q = 0, então ΔU = w e o gás esfria ao se expandir. Na bomba ΔV = 0, o trabalho de expansão é nulo e q_V = ΔU (Atkins, Seções 2.2–2.4 e 2.6, faixa p. 28–49).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 2.2–2.6 (faixa de páginas p. 28–49)"
+  },
+  "modulo": "primeira-lei-e-termoquimica",
+  "revisao": "ia"
+}

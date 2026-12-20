@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Um gás perfeito monoatômico (n = 1,50 mol, C_V,m = 3R/2) está a 320 K e 4,00 bar e se expande adiabática e reversivelmente até 1,00 bar (γ = 5/3). Qual afirmação descreve corretamente q, w, ΔU e T_f?",
+  "alternativas": [
+    {
+      "texto": "q = 0; T_f = 320·(1/4)^(2/5) ≈ 184 K; ΔU = w = n·C_V,m·(T_f − T_i) ≈ −2,55 kJ.",
+      "correta": true,
+      "porque": "Sem calor, o trabalho de expansão sai da energia interna: o gás esfria. A razão de pressões 4 vira (V_i/V_f)^γ = 1/4, e T_f/T_i = (p_f/p_i)^((γ−1)/γ) = (1/4)^(2/5)."
+    },
+    {
+      "texto": "T_f = 320 K, porque q = 0.",
+      "correta": false,
+      "porque": "Adiabático não é isotérmico. Sem entrada de calor, o trabalho de expansão consome energia interna e T cai."
+    },
+    {
+      "texto": "w = −nRT·ln(V_f/V_i), como na isotérmica.",
+      "correta": false,
+      "porque": "Essa fórmula exige T constante, o que não ocorre aqui; o trabalho adiabático é ΔU = n·C_V,m·ΔT."
+    },
+    {
+      "texto": "w > 0, porque o gás se expande.",
+      "correta": false,
+      "porque": "Na convenção IUPAC (ΔU = q + w), o trabalho feito pelo gás sobre a vizinhança é negativo."
+    }
+  ],
+  "dicas": [
+    "T_f/T_i = (p_f/p_i)^((γ−1)/γ).",
+    "C_V,m = 3R/2 = 12,47 J K⁻¹ mol⁻¹."
+  ],
+  "resolucao": "T_f = 320 × 0,25^0,4 ≈ 183,8 K. ΔU = 1,50 × 12,47 × (183,8 − 320) ≈ −2,55 kJ = w; q = 0 (Atkins, Seção 2.6, p. 47–49, Ilustrações 2.5 e 2.6 conferidas).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 2.6, p. 47–49 (Ilustrações 2.5 e 2.6, conferidas)"
+  },
+  "modulo": "primeira-lei-e-termoquimica",
+  "revisao": "ia"
+}

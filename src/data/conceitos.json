@@ -4489,6 +4489,116 @@
       "trilha": "fisico-quimica",
       "tambem_em": [],
       "cena": "critico"
+    },
+    {
+      "id": "funcao-de-estado",
+      "nome": "Função de estado",
+      "definicao": "Grandeza que só depende do estado atual do sistema, não do caminho: U, H, T, p. Calor e trabalho dependem do caminho; por isso Δ de uma função de estado é o mesmo por qualquer rota.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "energia-interna",
+      "nome": "Energia interna",
+      "definicao": "Energia total do sistema (cinética e potencial das moléculas). Só muda por calor ou trabalho: ΔU = q + w. Num gás perfeito depende apenas da temperatura.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "trabalho-de-expansao",
+      "nome": "Trabalho de expansão",
+      "definicao": "Trabalho que o gás faz ao empurrar a vizinhança: w = −p_ext·ΔV. É negativo na expansão (convenção IUPAC) e vale zero contra o vácuo.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "degraus"
+    },
+    {
+      "id": "processo-reversivel",
+      "nome": "Processo reversível",
+      "definicao": "Mudança conduzida por degraus infinitesimais, sempre em equilíbrio com a vizinhança. Entrega o trabalho máximo possível; na isotérmica, w = −nRT·ln(V_f/V_i).",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "degraus"
+    },
+    {
+      "id": "processo-adiabatico",
+      "nome": "Processo adiabático",
+      "definicao": "Mudança sem troca de calor (q = 0). Na expansão, o trabalho sai da energia interna e o gás esfria; para o gás perfeito reversível, pV^γ é constante.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "adiabatica"
+    },
+    {
+      "id": "entalpia",
+      "nome": "Entalpia",
+      "definicao": "H = U + pV. A pressão constante, o calor trocado é q_p = ΔH. Para gases perfeitos, ΔH = ΔU + Δν_gás·RT.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "calorimetria"
+    },
+    {
+      "id": "capacidade-calorifica",
+      "nome": "Capacidade calorífica",
+      "definicao": "Calor necessário por kelvin: C_V a volume constante e C_p a pressão constante. Para o gás perfeito, C_p,m − C_V,m = R; C_p varia com T (a + bT + c/T²).",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "adiabatica"
+    },
+    {
+      "id": "lei-de-hess",
+      "nome": "Lei de Hess",
+      "definicao": "Como H é função de estado, o ΔH de uma reação é a soma dos ΔH de etapas que, somadas, dão a reação. Inverter uma etapa troca o sinal; multiplicar, multiplica o ΔH.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "hess"
+    },
+    {
+      "id": "lei-de-kirchhoff",
+      "nome": "Lei de Kirchhoff",
+      "definicao": "Corrige ΔrH° com a temperatura: ΔrH°(T₂) = ΔrH°(T₁) + ∫ΔrC_p dT. Se ΔrC_p é pequeno, a entalpia de reação quase não muda.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "hess"
+    },
+    {
+      "id": "efeito-joule-thomson",
+      "nome": "Efeito Joule–Thomson",
+      "definicao": "Variação de temperatura de um gás ao se expandir por uma barreira porosa sem trocar calor (isentálpica): μ = (∂T/∂p)_H. Resfria abaixo da temperatura de inversão e aquece acima.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 2 (faixa p. 28–67; Ex. 2.4, 2.5 e Ilustrações 2.5–2.6 conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "primeira-lei-e-termoquimica",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "joule-thomson"
     }
   ]
 }

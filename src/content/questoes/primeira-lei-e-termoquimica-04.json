@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Na combustão completa de 1,00 mol de benzeno líquido numa bomba calorimétrica rígida a 298,15 K, toda a água formada fica líquida. Dado Δ_cH° = −3268 kJ/mol (C₆H₆(l) + 15/2 O₂ → 6 CO₂ + 3 H₂O(l)), qual é Δ_cU° e por que difere de Δ_cH°?",
+  "alternativas": [
+    {
+      "texto": "Δ_cU° ≈ −3264,3 kJ/mol: Δν_gás = 6 − 7,5 = −1,5 e ΔU = ΔH − Δν·RT.",
+      "correta": true,
+      "porque": "A pressão constante, a atmosfera comprime o sistema quando os mols de gás diminuem e entrega trabalho; a volume constante isso não ocorre, e ΔU fica menos negativo que ΔH por 1,5·RT ≈ 3,7 kJ."
+    },
+    {
+      "texto": "Δ_cU° ≈ −3271,7 kJ/mol, porque ΔU = ΔH + Δν·RT.",
+      "correta": false,
+      "porque": "O sinal está trocado: H = U + pV leva a ΔU = ΔH − Δν·RT."
+    },
+    {
+      "texto": "Δ_cU° = Δ_cH°, porque a temperatura inicial e a final são iguais.",
+      "correta": false,
+      "porque": "Mesma temperatura não basta: p·ΔV não se anula quando o número de mols de gás muda."
+    },
+    {
+      "texto": "Δν inclui os 3 mol de H₂O(l) e o mol de C₆H₆(l).",
+      "correta": false,
+      "porque": "Líquidos e sólidos têm volume molar cerca de mil vezes menor; o termo pΔV deles é desprezível, e Δν conta só gases."
+    }
+  ],
+  "dicas": [
+    "Conte só os gases: produtos − reagentes.",
+    "H = U + pV; para gases perfeitos, Δ(pV) = Δν·RT."
+  ],
+  "resolucao": "ΔU = −3268 − (−1,5)(8,31447×10⁻³)(298,15) ≈ −3264,3 kJ/mol (Atkins, Seção 2.5, Eq. sobre ΔH − ΔU; Tab. 2.5, p. 993–994, conferida).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 2.5 (faixa p. 40–46) e Tab. 2.5 (p. 993–994, conferida)"
+  },
+  "modulo": "primeira-lei-e-termoquimica",
+  "revisao": "ia"
+}

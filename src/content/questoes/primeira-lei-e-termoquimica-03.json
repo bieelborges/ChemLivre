@@ -1,0 +1,21 @@
+{
+  "tipo": "slider",
+  "enunciado": "Hidrogenação do benzeno líquido a ciclo-hexano líquido: C₆H₆(l) + 3 H₂(g) → C₆H₁₂(l). Pela Lei de Hess, com Δ_cH°(C₆H₆) = −3268, Δ_cH°(C₆H₁₂) = −3920 e Δ_fH°(H₂O, l) = −285,83 kJ/mol (a combustão do H₂ dá H₂O(l)), qual é Δ_rH°?",
+  "min": -400,
+  "max": 0,
+  "passo": 1,
+  "unidade": "kJ/mol",
+  "resposta": -205,
+  "tolerancia": 5,
+  "dicas": [
+    "Reagentes queimam; o produto, C₆H₁₂, 'des-queima' (sinal trocado).",
+    "Δ_rH° = Δ_cH°(C₆H₆) + 3·Δ_cH°(H₂) − Δ_cH°(C₆H₁₂)."
+  ],
+  "resolucao": "−3268 + 3(−285,83) − (−3920) = −205,5 kJ/mol; o livro dá −205 (Self-test 2.6, p. 54). Os valores vêm da Tab. 2.5 (p. 993–994, conferida).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., Exemplo 2.5 e Self-test 2.6 (p. 54); Tab. 2.5 (p. 993–994), conferidos"
+  },
+  "modulo": "primeira-lei-e-termoquimica",
+  "revisao": "ia"
+}
