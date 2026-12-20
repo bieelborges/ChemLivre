@@ -138,6 +138,21 @@
   const xDelta = $derived(Math.min(largura - 70, FIM_NIVEIS + 34));
   const xP = $derived(xDelta + 40);
 
+  // arrastar o nível eg: a altura dele é 0,6·Δo acima do baricentro
+  let svgEl: SVGSVGElement | undefined = $state();
+  function arrastarEg(e: PointerEvent) {
+    if (!svgEl) return;
+    const r = svgEl.getBoundingClientRect();
+    const py = ((e.clientY - r.top) / r.height) * ALTURA;
+    const novo = (Y_BARI - py) / K / E_EG;
+    mudarDelta(Math.round(novo / PASSO) * PASSO);
+  }
+  function tecladoEg(e: KeyboardEvent) {
+    const d = e.key === 'ArrowUp' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowDown' || e.key === 'ArrowLeft' ? -1 : 0;
+    if (!d) return;
+    e.preventDefault();
+    mudarDelta(delta + d * PASSO);
+  }
   const yT2g = $derived(y(E_T2G * delta));
   const yEg = $derived(y(E_EG * delta));
   const yPtopo = $derived(atual.P_cm === null ? null : yT2g - atual.P_cm * K);
@@ -176,22 +191,11 @@
         </p>
         <button type="button" class="botao passo" aria-label={`Aumentar Δo em ${PASSO} cm⁻¹`} onclick={() => mudarDelta(delta + PASSO)} disabled={delta >= D_MAX}>›</button>
       </div>
-      <input
-        class="faixa"
-        type="range"
-        min={D_MIN}
-        max={D_MAX}
-        step={250}
-        value={delta}
-        aria-label="Δo em cm⁻¹ (alternativa aos botões)"
-        aria-valuetext={`${cm(delta)} centímetros recíprocos`}
-        oninput={(e) => mudarDelta(+e.currentTarget.value)}
-      />
       <button type="button" class="botao opcao pequeno" onclick={() => mudarDelta(atual.delta_o_cm!)} disabled={delta === atual.delta_o_cm}>Valor do livro: {cm(atual.delta_o_cm!)} cm⁻¹</button>
 
       <div class="desenho" bind:clientWidth={largura}>
         {#if largura > 0}
-          <svg width={largura} height={ALTURA} viewBox={`0 0 ${largura} ${ALTURA}`} role="img" aria-label={descricaoDesenho}>
+          <svg bind:this={svgEl} width={largura} height={ALTURA} viewBox={`0 0 ${largura} ${ALTURA}`} role="img" aria-label={descricaoDesenho}>
             <!-- seta "energia" -->
             <line class="eixo" x1="12" y1={ALTURA - M_BASE} x2="12" y2={M_TOPO - 6} />
             <path class="eixo" d={`M7 ${M_TOPO + 2} 12 ${M_TOPO - 6} 17 ${M_TOPO + 2}`} />
@@ -208,6 +212,10 @@
             {/each}
             <text class="rot" x={FIM_NIVEIS + 4} y={yT2g + 16} text-anchor="end">t<tspan dy="3">2g</tspan></text>
             <text class="rot" x={FIM_NIVEIS + 4} y={yEg - 8} text-anchor="end">e<tspan dy="3">g</tspan></text>
+            <!-- alça: arraste o nível e_g para cima ou para baixo para mudar Δo -->
+            <rect class="alca-eg" x={xEg(0) - 4} y={yEg - 12} width={2 * ORB + VAO + 8} height="24" rx="6" role="slider" tabindex="0" aria-label="Nível eg: arraste ou use as setas para mudar Δo"
+              aria-valuemin={D_MIN} aria-valuemax={D_MAX} aria-valuenow={delta} aria-valuetext={`${cm(delta)} centímetros recíprocos`}
+              onpointerdown={(e) => { (e.currentTarget as Element).setPointerCapture(e.pointerId); arrastarEg(e); }} onpointermove={(e) => { if (e.buttons) arrastarEg(e); }} onkeydown={tecladoEg} />
             <!-- elétrons: ↑ à esquerda, ↓ à direita do centro do orbital -->
             {#each visiveis as e, k (k)}
               {@const x = cx(e.nivel, e.orbital) + (e.spin === 'cima' ? -6 : 6)}
@@ -545,6 +553,8 @@
     cursor: not-allowed;
   }
   .botao:focus-visible,
+  .alca-eg { fill: var(--coordenacao-suave); fill-opacity: 0.6; stroke: var(--coordenacao); stroke-dasharray: 4 3; cursor: ns-resize; touch-action: none; }
+  .alca-eg:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .faixa:focus-visible {
     outline: var(--contorno-foco) solid var(--destaque);
     outline-offset: 2px;
