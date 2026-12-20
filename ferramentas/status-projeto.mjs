@@ -67,7 +67,7 @@ if (fs.existsSync(roteiroPath)) {
 
 // 5. Próximo passo de docs/PONTO_DE_PARADA.md
 const pontoPath = path.join(RAIZ, 'docs/PONTO_DE_PARADA.md');
-let proximoPasso = '(docs/PONTO_DE_PARADA.md não encontrado)';
+let proximoPasso = '(docs/PONTO_DE_PARADA.md ou a seção "## Próximo passo exato" não encontrada)';
 if (fs.existsSync(pontoPath)) {
   const ptxt = fs.readFileSync(pontoPath, 'utf8');
   const sec = ptxt.match(/## Próximo passo exato\s+([\s\S]*?)(?=\n## |\s*$)/);
