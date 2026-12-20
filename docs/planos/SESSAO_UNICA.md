@@ -31,8 +31,9 @@
   - Feito: alvo de toque do `Termo` ≥ 44 px (pseudo-elemento, sem mexer na linha). `[!]` Pendências da Fase 5 (fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demo no Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada 1): sem descrição do defeito em nenhum doc nem no código (só uma linha no ponto de parada); não adivinhei. Gabriel: dizer o que está errado em cada uma.
 
 ## Bloco 3 — fontes
-- [ ] 3.1 Listar todos os `[PENDENTE_FONTE]` (`grep -rn`), agrupar por livro. Fechar com `referencias-texto/` por `grep` e leitura fatiada (Skoog, Harris, CRC, Atkins, Miessler, LibreTexts lido página a página, sem baixar). O que não achar fica `[PENDENTE_FONTE]` com anotação do que falta.
-- [ ] 3.2 M4 Qualitativa: sem livro; não construir. Registrar na fila: candidatos Vogel (Química Analítica Qualitativa), Baccan (Semimicroanálise Qualitativa), Alexéev. Aguardar o Gabriel.
+- [x] 3.1 (triagem, nada fechado) Listar todos os `[PENDENTE_FONTE]` (`grep -rn`), agrupar por livro. Fechar com `referencias-texto/` por `grep` e leitura fatiada (Skoog, Harris, CRC, Atkins, Miessler, LibreTexts lido página a página, sem baixar). O que não achar fica `[PENDENTE_FONTE]` com anotação do que falta.
+  - Relatório em `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md` (726 linhas, 65 arquivos, por tipo e arquivo). Nenhum valor trocado: os 89 de `blocos-s-e-p-a` e muitos outros são "sem dado no livro" (marcação honesta); os 40 do `redox` só precisam da página impressa do CRC (OCR sem número de página confiável); o resto exige livro físico ou decisão do Gabriel.
+- [x] 3.2 M4 Qualitativa: sem livro; não construir. Registrar na fila: candidatos Vogel (Química Analítica Qualitativa), Baccan (Semimicroanálise Qualitativa), Alexéev. Aguardar o Gabriel.
 
 ## Bloco 4 — módulos novos "cara de IA" (padrão: Inorgânica; ver memória `feedback-modulos-novos-padrao-inorganica`)
 - [ ] 4.1 Auditoria mecânica, sem refazer: relatório curto em `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md` por módulo (sliders, `<input>`, `<select>`, gradientes, grupos de botões A/B fora da figura, `resultado` com texto longo, ausência de âncora no topo, `data-area` emprestado).
