@@ -60,6 +60,8 @@ const descricao =
   .texto { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
   .voltar { margin: 0; }
   .sobre { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .sobre summary::before { content: '▸'; margin-right: 0.5ch; }
+  .sobre[open] summary::before { content: '▾'; }
   .sobre summary { cursor: pointer; min-height: 32px; display: inline-flex; align-items: center; }
   .espectro { width: 100%; max-width: 360px; height: auto; }
   .espectro :global(.eixo) { stroke: currentColor; opacity: 0.35; }

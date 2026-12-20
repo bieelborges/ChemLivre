@@ -367,9 +367,11 @@
   }
   .principal {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .poster {
     display: grid;
+    min-width: 0;
     gap: var(--espaco-2);
     justify-items: start;
     padding: var(--espaco-4);

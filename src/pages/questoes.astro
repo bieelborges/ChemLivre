@@ -1,10 +1,57 @@
 ---
-// questoes.astro — esqueleto do banco de questões (chega com os módulos).
-import PaginaEsqueleto from '../components/PaginaEsqueleto.astro';
+// questoes.astro — índice das questões, agrupadas por trilha e módulo (as questões moram dentro de cada módulo).
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/caminhos';
+
+const trilhas = [
+  { rota: 'quimica-geral', nome: 'Química Geral' },
+  { rota: 'organica', nome: 'Química Orgânica' },
+  { rota: 'fisico-quimica', nome: 'Físico-Química' },
+  { rota: 'bioquimica', nome: 'Bioquímica' },
+  { rota: 'inorganica', nome: 'Química Inorgânica' },
+  { rota: 'analitica', nome: 'Química Analítica' },
+  { rota: 'instrumental', nome: 'Análise Instrumental' },
+] as const;
+const questoes = await getCollection('questoes');
+const contagem = new Map<string, number>();
+for (const q of questoes) contagem.set(q.data.modulo, (contagem.get(q.data.modulo) ?? 0) + 1);
+const grupos = await Promise.all(
+  trilhas.map(async (t) => {
+    const mods = (await getCollection(t.rota)).filter((m) => contagem.has(m.id)).sort((a, b) => a.data.numero - b.data.numero);
+    return { ...t, mods, total: mods.reduce((n, m) => n + (contagem.get(m.id) ?? 0), 0) };
+  }),
+);
 ---
 
-<PaginaEsqueleto
-  titulo="Questões"
-  descricao="Questões comentadas no estilo de provas e concursos: múltipla escolha, arrastar, ajustar valores e completar diagramas, sempre com dicas em passos."
-  previsao="Fase 2, com o módulo de VSEPR"
-/>
+<BaseLayout titulo="Questões" descricao="Questões comentadas no estilo de provas e concursos, com dicas em passos, organizadas por trilha e módulo.">
+  <div class="container pagina">
+    <h1>Questões</h1>
+    <p class="intro">
+      {questoes.length} questões comentadas, com dicas em passos. Cada uma mora no módulo que a explica: escolha um módulo para praticar.
+    </p>
+    {
+      grupos.filter((g) => g.mods.length).map((g) => (
+        <section aria-labelledby={`q-${g.rota}`}>
+          <h2 id={`q-${g.rota}`}>{g.nome} <span class="legenda">({g.total})</span></h2>
+          <ul class="lista">
+            {g.mods.map((m) => (
+              <li>
+                <a href={url(`/${g.rota}/${m.id}`)}>{String(m.data.numero).padStart(2, '0')} · {m.data.titulo}</a>
+                <span class="legenda">{contagem.get(m.id)} questões</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .intro { max-width: var(--largura-leitura); margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  h2 { margin: 0 0 var(--espaco-2); font-size: var(--tamanho-h3); }
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .lista li { display: flex; justify-content: space-between; gap: var(--espaco-2); padding: var(--espaco-1) 0; border-bottom: 1px solid var(--borda); }
+</style>

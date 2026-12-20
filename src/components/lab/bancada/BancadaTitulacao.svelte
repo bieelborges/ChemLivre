@@ -191,7 +191,7 @@
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
       Padronização do NaOH com KHP e titulação do H₃PO₄ na linha do cap. 16 e da Fig. 15.4 de Skoog et al., <em>Fundamentos de Química Analítica</em>;
-      as massas do protocolo (Seção 37D, só no CD-ROM) estão [PENDENTE_FONTE], então usamos a massa que gasta 35–45 mL de base. Toque numa caixa para ver a conta.
+      as massas do protocolo não constam do texto impresso, então a massa é ajustada para gastar 35–45 mL de base. Toque numa caixa para ver a conta.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">
@@ -395,9 +395,11 @@
   }
   .principal {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .poster {
     display: grid;
+    min-width: 0;
     gap: var(--espaco-2);
     justify-items: start;
     padding: var(--espaco-4);

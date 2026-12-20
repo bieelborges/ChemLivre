@@ -524,6 +524,7 @@
   }
   .poster {
     display: grid;
+    min-width: 0;
     gap: var(--espaco-2);
     justify-items: start;
     padding: var(--espaco-5) var(--espaco-4);

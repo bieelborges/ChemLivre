@@ -17,3 +17,11 @@ export const NOME_DA_AREA: Record<Area, string> = {
   elementos: 'Elementos',
   quimiometria: 'Quimiometria',
 };
+
+/** Trilhas novas cuja cor-área não diz o assunto: a etiqueta mostra o nome da trilha. */
+const ROTULO_DA_TRILHA: Record<string, string> = {
+  'quimica-geral': 'Química Geral',
+  'fisico-quimica': 'Físico-Química',
+  bioquimica: 'Bioquímica',
+};
+export const etiquetaDoModulo = (area: Area, rota?: string): string => (rota && ROTULO_DA_TRILHA[rota]) || NOME_DA_AREA[area];

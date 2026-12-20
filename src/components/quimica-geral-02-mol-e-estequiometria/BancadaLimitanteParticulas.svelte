@@ -77,7 +77,7 @@
   <div class="resultado" role="status" aria-live="polite">
     {#if lim}
       <strong>Limitante: {formulaParaTexto(lim.formula)}</strong>
-      <span>Sobram {part.restos[ra.id]} de {formulaParaTexto(ra.formula)} e {part.restos[rb.id]} de {formulaParaTexto(rb.formula)}; excesso em massa: {fmt(res.excessoPorReagente_g[ra.id])} g e {fmt(res.excessoPorReagente_g[rb.id])} g.</span>
+      <span>Sobram {part.restos[ra.id]} de {formulaParaTexto(ra.formula)} e {part.restos[rb.id]} de {formulaParaTexto(rb.formula)}{#each [ra, rb] as r}{#if res.excessoPorReagente_g[r.id] > 0}; sobram {fmt(res.excessoPorReagente_g[r.id])} g de {formulaParaTexto(r.formula)}{/if}{/each}.</span>
     {:else}
       <strong>Sem reagente: nada reage.</strong>
     {/if}

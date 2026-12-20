@@ -516,7 +516,7 @@ const textosCaminho = { nome: nomeCaminho, inicio: inicioCaminho, fim: fimCaminh
   .canto {
     position: absolute;
     font-family: var(--fonte-mono);
-    font-size: 10.5px;
+    font-size: 12px;
     letter-spacing: 0.06em;
     color: var(--texto-secundario);
     white-space: nowrap;
@@ -616,6 +616,8 @@ const textosCaminho = { nome: nomeCaminho, inicio: inicioCaminho, fim: fimCaminh
   .card-mais :global(p.card-fonte) { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
   .card-mais :global(ol) { margin: 0; padding-left: 1.3em; display: grid; gap: var(--espaco-1); font-size: var(--tamanho-rotulo); line-height: 1.5; color: var(--texto-corpo); }
   .card-extra[hidden] { display: none; }
+  .lista-ac summary::before { content: '▸'; margin-right: 0.5ch; }
+  .lista-ac[open] summary::before { content: '▾'; }
   .lista-ac summary { cursor: pointer; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); min-height: 44px; display: flex; align-items: center; }
   .lista { list-style: none; margin: var(--espaco-2) 0 0; padding: 0; display: grid; gap: var(--espaco-1); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .lista button {

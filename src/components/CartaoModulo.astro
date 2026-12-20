@@ -3,7 +3,7 @@
 // Mostra o número, a etiqueta da área, o título, o resumo e o estado.
 // Usado na página inicial e na página da trilha.
 import type { CollectionEntry } from 'astro:content';
-import { NOME_DA_AREA } from '../lib/areas';
+import { etiquetaDoModulo } from '../lib/areas';
 import { url } from '../lib/caminhos';
 
 interface Props {
@@ -22,7 +22,7 @@ const Titulo = nivel;
 <article class="cartao cartao-modulo" data-area={area}>
   <div class="topo">
     <span class="numero mono" aria-hidden="true">{String(numero).padStart(2, '0')}</span>
-    <span class="etiqueta">{NOME_DA_AREA[area]}</span>
+    <span class="etiqueta">{etiquetaDoModulo(area, rota)}</span>
     {estado === 'em-breve' && <span class="estado legenda">Em breve</span>}
   </div>
   <Titulo class="titulo">
