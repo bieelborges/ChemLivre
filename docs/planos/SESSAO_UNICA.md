@@ -47,7 +47,8 @@
   - `BancadaLimitanteParticulas`: botões −/+ removidos; adicionar = arrastar da bandeja (ou Enter na ficha), tirar = tocar/Enter na partícula do quadro "Antes" (o comentário antigo dizia que já existia, mas não estava implementado). `jolt-physics` não usado: sem cena que precise de colisão, e instalar peso extra não se justifica. Seletor de reação e "rendimento real" seguem como fichas.
 - [x] 4.6 Piloto Analítica (Calibração) e Instrumental (CG): recurso âncora no topo, no padrão da Inorgânica.
   - CG: `FornoProgramavelCG` sem botões/passos fora do desenho; fichas de modo dentro do SVG e duas alças arrastáveis no perfil de temperatura (inicial e fim da rampa = taxa, com encaixe nos valores do contrato; teclado por setas; eixo do tempo congelado durante o arrasto). Analítica (Calibração): `ComparadorDeCalibracao` já é âncora no topo com situação × estratégia e gráfico de resíduos acoplado; não troquei por arrastar sem ter o que arrastar de forma didática (decisão do Gabriel: ver se quer pontos de padrão arrastáveis).
-- [ ] 4.7 Anotar em `docs/regras/` o que os pilotos ensinaram (molde de módulo novo) para os demais; **não** refazer os outros sem pedido.
+- [x] 4.7 Anotar em `docs/regras/` o que os pilotos ensinaram (molde de módulo novo) para os demais; **não** refazer os outros sem pedido.
+  - Molde em `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`.
 
 ## Fechamento
 - [ ] 5.1 `npm run testar:curto`, `ASTRO_TELEMETRY_DISABLED=1 npm run build`, `node ferramentas/auditar-ux.mjs`, `git status`; atualizar `docs/PONTO_DE_PARADA.md` com o que falta o Gabriel conferir (equipamentos 1.2–1.5, pilotos 4.3–4.6) e sugerir `/clear`.
