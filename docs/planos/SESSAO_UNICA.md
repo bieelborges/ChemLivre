@@ -21,7 +21,7 @@
 - [x] 1.3 CG-FID: monitor em pé, como monitor de PC (tela vertical sobre base), com o cromatograma.
 - [x] 1.4 pHmetro, foco no **eletrodo**: variar a solução (tampão, ácido, base, água…) e o visor estabilizar aos poucos; lupa molecular junto ao bulbo de vidro (camada hidratada, H⁺ e Na⁺; `three-quarks` ou SVG animado); botões de calibração e de modo no aparelho (pH, mV, condutividade em µS/cm; atenção: μS = microsiemens); temperatura que altera a inclinação de Nernst (fator 0,05916 V a 25 °C). Dados com fonte (Skoog/Harris, página impressa) ou `[PENDENTE_FONTE]`.
 - [x] 1.5 Espectrômetro de massas: espectros **reais** de compostos conhecidos para analisar o espectro (pico molecular, M+1, fragmentos). Fonte: NIST Chemistry WebBook e/ou MassBank (verificar licença; registrar em `/creditos`; sem copiar tabela inteira sem licença, usar os picos principais com citação). Interação: tocar no pico e ver o fragmento perdido; escolher o composto no próprio aparelho (frasco/amostrador), sem `<select>`.
-- [ ] 1.6 Conferir os outros equipamentos pelo item 1.1 e marcar o bloco.
+- [x] 1.6 Conferir os outros equipamentos pelo item 1.1 e marcar o bloco.
 
 ## Bloco 2 — páginas
 - [ ] 2.1 Verificar o que 2.1–2.3 da `FILA_DE_TAREFAS.md` já entregou (`/laboratorio`, `/equipamentos`, home/menu, `/creditos`) e fazer **só o que faltar**: título repetido, popover "Sobre este desenho" no lugar de "Aproximado", "Prévia" sem caixas de número, trilhas Analítica e Instrumental no menu/home. Rodar `ai-design-check`.
