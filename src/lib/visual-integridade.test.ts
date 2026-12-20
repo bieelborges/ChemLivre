@@ -127,7 +127,7 @@ describe('controles plantados: cada defeito PRECISA reprovar', () => {
 });
 
 // ---------- os arquivos reais ----------
-const PASTAS = ['src/content/inorganica', 'src/content/analitica', 'src/content/instrumental', 'src/content/quimica-geral', 'src/content/organica', 'src/content/fisico-quimica'];
+const PASTAS = ['src/content/inorganica', 'src/content/analitica', 'src/content/instrumental', 'src/content/quimica-geral', 'src/content/organica', 'src/content/fisico-quimica', 'src/content/bioquimica'];
 const modulosReais = PASTAS.flatMap((pasta) =>
   readdirSync(pasta)
     .filter((n: string) => /\.mdx?$/.test(n))

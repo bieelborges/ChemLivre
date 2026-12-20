@@ -10,7 +10,7 @@ import { url } from '../../lib/caminhos';
 
 /** Um lugar do site: o módulo (slug do arquivo .mdx) e, se houver, a cena (id da <Cena>). */
 /** Trilhas com módulos (cada uma é uma coleção em src/content/). Sem `trilha`, vale a inorgânica. */
-export type Trilha = 'inorganica' | 'analitica' | 'instrumental' | 'quimica-geral' | 'organica' | 'fisico-quimica';
+export type Trilha = 'inorganica' | 'analitica' | 'instrumental' | 'quimica-geral' | 'organica' | 'fisico-quimica' | 'bioquimica';
 export type Lugar = { modulo: string; cena?: string; trilha?: Trilha };
 
 /** Um verbete do glossário (o formato está explicado no campo "_leia" do JSON). */

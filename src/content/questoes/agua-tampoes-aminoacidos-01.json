@@ -1,0 +1,57 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Em pH 7,4, associe cada aminoácido ao que se espera da cadeia lateral (grupo R).",
+  "itens": [
+    {
+      "id": "i1",
+      "texto": "Aspartato (pKR 3,65)"
+    },
+    {
+      "id": "i2",
+      "texto": "Lisina (pKR 10,53)"
+    },
+    {
+      "id": "i3",
+      "texto": "Histidina (pKR 6,00)"
+    },
+    {
+      "id": "i4",
+      "texto": "Isoleucina"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "a1",
+      "texto": "Carregada negativamente (−1)"
+    },
+    {
+      "id": "a2",
+      "texto": "Carregada positivamente (+1)"
+    },
+    {
+      "id": "a3",
+      "texto": "Quase toda neutra (≈ 4 % protonada), ainda capaz de tamponar perto de 6"
+    },
+    {
+      "id": "a4",
+      "texto": "Apolar, sem grupo ionizável: tende ao interior hidrofóbico"
+    }
+  ],
+  "resposta": {
+    "i1": "a1",
+    "i2": "a2",
+    "i3": "a3",
+    "i4": "a4"
+  },
+  "dicas": [
+    "Compare o pH 7,4 com o pKR: pH bem acima do pKR de um ácido, ele está desprotonado.",
+    "A fração protonada de uma base é 1/(1 + 10^(pH − pKR))."
+  ],
+  "resolucao": "Asp: 7,4 ≫ 3,65, o COOH da cadeia está desprotonado (−1). Lys: 7,4 ≪ 10,53, o NH₃⁺ continua protonado (+1). His: 1/(1 + 10^1,4) ≈ 0,04, quase tudo neutro. Ile não tem grupo ionizável na cadeia e se esconde da água pelo efeito hidrofóbico (Lehninger-7, Tab. 3-1, p. 77; Cap. 2).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Tab. 3-1 (p. 77) e Cap. 2 (p. 47–74); contas próprias"
+  },
+  "modulo": "agua-tampoes-aminoacidos",
+  "revisao": "ia"
+}

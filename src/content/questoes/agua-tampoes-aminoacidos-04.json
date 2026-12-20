@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "O tripeptídeo Asp-His-Lys tem cinco grupos ionizáveis (pKa: C-terminal 2,18; Asp 3,65; His 6,00; N-terminal 9,60; Lys 10,53). Qual é o pI e para onde ele migra em pH 7,0?",
+  "alternativas": [
+    {
+      "texto": "pI ≈ 7,8; em pH 7,0 a carga é pequena e positiva (≈ +0,09) e ele migra devagar para o cátodo (−).",
+      "correta": true,
+      "porque": "A espécie neutra existe entre pH 6,00 (His perde H⁺) e 9,60 (N-terminal perde H⁺): pI ≈ (6,00 + 9,60)/2 = 7,8. Em pH 7,0, abaixo do pI, sobra um pouco de His protonada: carga ≈ +0,09."
+    },
+    {
+      "texto": "pI ≈ 4,8; em pH 7,0 migra para o ânodo (+).",
+      "correta": false,
+      "porque": "4,8 é a média de 3,65 e 6,00, mas nessa faixa a carga é +1 (His, N-terminal e Lys protonados), não zero."
+    },
+    {
+      "texto": "pI ≈ 6,4; em pH 7,0 migra para o ânodo (+).",
+      "correta": false,
+      "porque": "6,4 é a média simples dos cinco pKa, que não tem sentido: só os dois pKa que flanqueiam a espécie neutra entram."
+    },
+    {
+      "texto": "pI ≈ 10,1; em pH 7,0 não migra.",
+      "correta": false,
+      "porque": "(9,60 + 10,53)/2 flanqueia a espécie de carga −1; em pH 7,0 o peptídeo está longe desse pI."
+    }
+  ],
+  "dicas": [
+    "Siga a carga líquida de baixo a alto pH: +3, +2, +1, 0, −1…",
+    "O pI é a média dos dois pKa que cercam a carga 0."
+  ],
+  "resolucao": "Cargas: abaixo de 2,18 → +3; até 3,65 → +2; até 6,00 → +1; até 9,60 → 0; até 10,53 → −1; acima → −2. Cálculo numérico do módulo: pI = 7,78 e Z(7,0) = +0,09. Usam-se os pKa do aminoácido livre para os terminais (aproximação). Fonte dos pKa: Lehninger-7, Tab. 3-1 (p. 77).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Tab. 3-1 (p. 77) e Seção 3.2; conta própria com o modelo do módulo"
+  },
+  "modulo": "agua-tampoes-aminoacidos",
+  "revisao": "ia"
+}

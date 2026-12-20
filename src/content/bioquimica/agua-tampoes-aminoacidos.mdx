@@ -1,0 +1,136 @@
+---
+numero: 1
+titulo: "Água, tampões e aminoácidos"
+area: acidos
+resumo: "Veja por que o sangue segura o pH 7,4, por que a água junta o que é apolar e como a carga de um aminoácido depende do pH."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 1 da trilha Bioquímica, formato "visual primeiro" (contrato: docs/contratos/bioquimica-01-agua-tampoes-aminoacidos.md).
+  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS por mim no texto do acervo: Fig. 2-1 e energias de ligação (p. 48), ε ≈ 80 e ≈ 4 (p. 50), pK do acetato e do fosfato (p. 62–63), bicarbonato (p. 66–67), Tab. 3-1 (p. 77, 17 dos 20 aminoácidos), ligação peptídica (1,32 Å, t½ ≈ 7 anos).
+  Números: src/data/bioquimica-01-agua-tampoes-aminoacidos.json. Modelo: src/lib/bioquimica-01-agua-tampoes-aminoacidos.ts.
+  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) Asn, Gln e Glu da Tab. 3-1 ilegíveis no OCR: ficam fora (17 aminoácidos); 8 deles nos botões do titulador. (4) ε = 78,5 e 4,6 (benzeno) do contrato não achados: uso "cerca de 80" e "cerca de 4" do livro. (5) kHenry = 1,2/4,8 = 0,25 mM/kPa, dividindo os dois números do livro. (6) Peptídeo usa os pKa terminais do aminoácido livre (aproximação). (7) Cenas 4 e 5 compartilham o titulador e a eletroforese; a cena do hidrofóbico é só qualitativa (sem ΔH, ΔS). (8) Previsões e controles por botões, sem campo de texto; pH em passos de botão.
+*/}
+
+import TampaoSangue from '../../components/bioquimica-01-agua-tampoes-aminoacidos/TampaoSangue.svelte';
+import BlindagemEletrostatica from '../../components/bioquimica-01-agua-tampoes-aminoacidos/BlindagemEletrostatica.svelte';
+import GaiolaHidrofobica from '../../components/bioquimica-01-agua-tampoes-aminoacidos/GaiolaHidrofobica.svelte';
+import TituladorAminoacido from '../../components/bioquimica-01-agua-tampoes-aminoacidos/TituladorAminoacido.svelte';
+import EletroforeseAminoacido from '../../components/bioquimica-01-agua-tampoes-aminoacidos/EletroforeseAminoacido.svelte';
+import LigacaoPeptidicaPlana from '../../components/bioquimica-01-agua-tampoes-aminoacidos/LigacaoPeptidicaPlana.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+**Convenção deste módulo:** concentrações em mM (mmol/L); sequências de peptídeos se leem do N-terminal (esquerda) ao C-terminal (direita); pKa de aminoácidos como na Tab. 3-1 do Lehninger.
+
+<Cena id="sangue" titulo="Como o sangue segura o pH 7,4" ancora>
+  <TampaoSangue
+    client:visible
+    descricao="Uma escala de pH de 6,8 a 7,8 com a faixa do plasma, de 7,35 a 7,4, destacada e um ponto que marca o pH do sangue. Botões escolhem a pressão de dióxido de carbono nos pulmões, de 2,4 a 7,2 quilopascals, e o bicarbonato do plasma, de 12 a 30 milimolar. Antes de ver, você prevê se o pH fica abaixo, dentro ou acima da faixa. Depois o ponto aparece na escala, com a razão bicarbonato sobre dióxido de carbono dissolvido."
+  />
+  <Legenda>
+    O sangue é um <Termo id="sistema-tampao-bicarbonato">tampão aberto</Termo>: o pulmão controla o CO₂ e o rim, o bicarbonato. O pH segue a <Termo id="equacao-de-henderson-hasselbalch">equação de Henderson–Hasselbalch</Termo> com a razão entre os dois.
+  </Legenda>
+  <EntendaMelhor titulo="Por que um tampão de pK 6,1 funciona em 7,4">
+    **A conta do livro.** Com pCO₂ ≈ 4,8 kPa, [CO₂(d)] ≈ 1,2 mM e [HCO₃⁻] ≈ 24 mM, a razão é 20 e pH = 6,1 + log 20 = 7,4. O plasma fica entre 7,35 e 7,4 *(Lehninger, Seção 2.3, p. 66–67)*.
+
+    **O paradoxo.** O pK do H₂CO₃ é 3,57 a 37 °C, longe de 7,4. Mas o CO₂ dissolvido em equilíbrio com o do pulmão repõe H₂CO₃ sem parar; essa reserva dá o pK combinado de 6,1.
+
+    **Aviso.** A constante 0,25 mM/kPa é a divisão 1,2/4,8 dos números do livro; a constante de Henry exata a 37 °C é [PENDENTE_FONTE].
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="agua" titulo="A água blinda cargas">
+  <BlindagemEletrostatica
+    client:visible
+    descricao="Duas barras horizontais comparam a força relativa entre duas cargas opostas à mesma distância, em água e no interior de uma proteína. Botões escolhem o meio. Antes de ver, você prevê em qual meio a atração é maior. Depois aparecem as barras, com a constante dielétrica de cada meio, e a razão entre as forças."
+  />
+  <Legenda>
+    A água tem <Termo id="ligacao-de-hidrogenio-biologica">ligações de hidrogênio</Termo> fracas, mas muitos dipolos: sua constante dielétrica alta enfraquece a atração entre íons.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Água.** Ângulo H–O–H de 104,5°, O–H de 0,0965 nm e O⋯H da ligação de hidrogênio de 0,177 nm *(Fig. 2-1, p. 48)*. Romper uma ligação de H na água líquida custa cerca de 23 kJ/mol, contra 470 kJ/mol da O–H covalente.
+
+    **Dielétrica.** ε é cerca de 80 na água e cerca de 4 no interior da proteína *(p. 50)*; a força cai com 1/ε, então vale cerca de 20 vezes mais lá dentro. O valor 78,5 e o do benzeno, citados no contrato, não foram achados no texto: [PENDENTE_FONTE].
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="hidrofobico" titulo="Por que o apolar se junta">
+  <GaiolaHidrofobica
+    client:visible
+    descricao="Duas cadeias apolares desenhadas como cápsulas, cercadas por pontos que representam moléculas de água ordenadas. Dois botões alternam entre cadeias separadas e agrupadas. Antes de ver, você prevê se a entropia da água aumenta ou diminui quando elas se agrupam. Depois o desenho mostra menos moléculas de água ordenadas quando as cadeias estão juntas."
+  />
+  <Legenda>
+    O <Termo id="efeito-hidrofobico">efeito hidrofóbico</Termo> não é repulsão: agrupar as cadeias libera água presa em gaiolas, e a entropia da água sobe.
+  </Legenda>
+  <EntendaMelhor titulo="O que o livro diz">
+    Moléculas de água muito ordenadas formam gaiolas em volta das cadeias alquílicas; ao agrupá-las, menos água fica ordenada *(Lehninger, Seção 2.1, Figs. 2-7 e 2-8, p. 51–53)*. Compostos com parte polar e parte apolar são anfipáticos e formam micelas pelo mesmo motivo.
+
+    **Aviso.** O desenho é esquemático; não traz valores de ΔH nem de ΔS.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="aminoacidos" titulo="A carga de um aminoácido depende do pH">
+  <TituladorAminoacido
+    client:visible
+    descricao="Gráfico da carga líquida de um aminoácido contra o pH, de 0 a 14, uma curva descendente com degraus, com marcas nos pKa, uma linha vertical no ponto isoelétrico e um ponto que marca o pH escolhido. Botões escolhem entre oito aminoácidos e movem o pH de 0,5 em 0,5 ou de 1 em 1. Antes de ver, você prevê se a carga em pH 7,4 é positiva, nula ou negativa. Depois aparecem a curva e a fração de cada grupo protonado ou desprotonado."
+  />
+  <Legenda>
+    Em pH baixo o <Termo id="aminoacido">aminoácido</Termo> é positivo; em pH alto, negativo. No meio, o <Termo id="zwitterion">zwitterion</Termo> tem carga zero no <Termo id="ponto-isoeletrico">ponto isoelétrico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Como a curva é calculada">
+    Cada grupo contribui com a fração protonada 1/(1 + 10^(pH − pKa)); a carga é a soma das bases protonadas menos a dos ácidos desprotonados. Os pKa vêm da Tab. 3-1 *(Lehninger, p. 77)*.
+
+    **pI.** Sem grupo R ionizável, pI = (pK₁ + pK₂)/2; com R, usa-se a média dos dois pKa que cercam a carga zero: Ala 6,01, Asp 2,77, Lys 9,74, His 7,59. Asn, Gln e Glu estão ilegíveis no texto do acervo e ficaram de fora: [PENDENTE_FONTE].
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="eletroforese" titulo="Quem corre para onde no campo elétrico">
+  <EletroforeseAminoacido
+    client:visible
+    descricao="Uma cuba de eletroforese com o cátodo, negativo, à esquerda e o ânodo, positivo, à direita, e um ponto que parte do centro. Botões escolhem a molécula, entre glicina, aspartato, lisina, histidina e o tripeptídeo Asp-His-Lys, e o pH do tampão, 3, 7 ou 11. Antes de ver, você prevê se a molécula vai ao cátodo, ao ânodo ou fica parada. Depois o ponto se move e aparecem a carga e o pI."
+  />
+  <Legenda>
+    Moléculas positivas vão ao cátodo (−); negativas, ao ânodo (+). Em pH igual ao pI, não saem do lugar: é a base da focalização isoelétrica.
+  </Legenda>
+  <EntendaMelhor titulo="Peptídeos">
+    A carga de um peptídeo soma a dos terminais e a das cadeias laterais; o pI é o pH em que ela é zero. Para Asp-His-Lys dá 7,78, entre o pKa da His (6,00) e o do N-terminal (9,60). Os pKa terminais são os do aminoácido livre, uma aproximação.
+
+    A separação de proteínas por carga e a focalização isoelétrica são descritas no Cap. 3 do livro (faixa de p. 94–95 do contrato; página exata [PENDENTE_FONTE]).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="peptidica" titulo="A ligação peptídica é plana">
+  <LigacaoPeptidicaPlana
+    client:visible
+    descricao="Esquema de uma ligação peptídica entre dois carbonos alfa, com o carbono do carbonil, o oxigênio, o nitrogênio e o hidrogênio, num retângulo que marca o plano. Botões alternam as duas formas de ressonância e o híbrido, e a espessura das ligações C-O e C-N muda. Embaixo, uma régua mostra os comprimentos da C=N, de 1,27 angstrom, do peptídeo, de 1,32, e da C-N simples, de 1,49. Antes de ver, você prevê se a C-N do peptídeo é igual à simples, igual à dupla ou intermediária."
+  />
+  <Legenda>
+    A <Termo id="ligacao-peptidica">ligação peptídica</Termo> é um híbrido de ressonância: a C–N tem caráter parcial de dupla e fica plana.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Comprimento.** C–N do peptídeo: 1,32 Å, entre a simples (1,49 Å) e a dupla (1,27 Å); os quatro átomos ligados ao grupo C–N ficam no mesmo plano *(Pauling e Corey, citados no Lehninger, Seção 3.2 e Cap. 4; página exata [PENDENTE_FONTE])*.
+
+    **Estabilidade.** A hidrólise é exergônica, mas lenta, pela alta energia de ativação: meia-vida de cerca de 7 anos em condições intracelulares *(Seção 3.2, p. 86)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Estrutura 3D das proteínas, hélice α, folha β e dobramento: módulo 2 da trilha.
+- Enzimas, cinética de Michaelis–Menten e inibição: módulo 3. A estrutura 3D de Asn, Gln e Glu e a tabela completa dos 20: versão futura.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="agua-tampoes-aminoacidos-01" numero={1} />
+<Questao id="agua-tampoes-aminoacidos-02" numero={2} />
+<Questao id="agua-tampoes-aminoacidos-03" numero={3} />
+<Questao id="agua-tampoes-aminoacidos-04" numero={4} />
+<Questao id="agua-tampoes-aminoacidos-05" numero={5} />
+
+## Referências
+
+- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Fig. 2-1 e energias de ligação (p. 48), ε (p. 50), Seção 2.3 (p. 66–67), Tab. 3-1 (p. 77) e ligação peptídica conferidos no texto; demais seções por faixa de páginas.

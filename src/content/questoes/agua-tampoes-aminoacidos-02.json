@@ -1,0 +1,21 @@
+{
+  "tipo": "slider",
+  "enunciado": "Para o imidazol da histidina (pKR = 6,00), ajuste o pH em que a forma neutra é 10 vezes mais abundante que a forma protonada.",
+  "min": 3,
+  "max": 10,
+  "passo": 0.1,
+  "unidade": "pH",
+  "resposta": 7.0,
+  "tolerancia": 0.15,
+  "dicas": [
+    "Use pH = pKa + log([base]/[ácido]).",
+    "log 10 = 1."
+  ],
+  "resolucao": "pH = 6,00 + log 10 = 7,00 (equação de Henderson–Hasselbalch; pKR da His na Tab. 3-1, Lehninger-7, p. 77).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Tab. 3-1 (p. 77) e Seção 2.2 (p. 58–64); conta própria"
+  },
+  "modulo": "agua-tampoes-aminoacidos",
+  "revisao": "ia"
+}

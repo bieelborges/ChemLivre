@@ -1,0 +1,58 @@
+{
+  "_leia": "Dados do módulo 1 de Bioquímica (agua-tampoes-aminoacidos). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/bioquimica-01-agua-tampoes-aminoacidos.ts. CONFERIDOS por mim no texto do acervo (Lehninger-7 = Nelson & Cox, Principios de Bioquímica, 7ª ed., Omega): Fig. 2-1 (p. 48), energia da ligação de H (p. 48), ε ≈ 80 e ≈ 4 (p. 50), pK do acetato, fosfato e amônio (Figs. 2-17 e 2-18, p. 62–63), bicarbonato com pCO₂ 4,8 kPa, [CO₂(d)] 1,2 mM, [HCO₃⁻] 24 mM, pH = 6,1 + log 20 = 7,4 e plasma de 7,35 a 7,4 (p. 66–67), Tab. 3-1 (p. 77, 17 dos 20 aminoácidos legíveis; Asn, Gln e Glu ilegíveis no OCR, ficam fora), ligação peptídica C–N de 1,32 Å e t½ de ≈ 7 anos (p. 85–86). Páginas impressas das seções: faixa do contrato.",
+  "revisao": "ia",
+  "agua": {
+    "angulo_HOH_graus": 104.5,
+    "d_OH_nm": 0.0965,
+    "d_ligacao_H_nm": 0.177,
+    "E_ligacao_H_kJ_mol": 23,
+    "E_OH_covalente_kJ_mol": 470,
+    "E_CC_covalente_kJ_mol": 348,
+    "epsilon_agua_aprox": 80,
+    "epsilon_interior_proteina_aprox": 4,
+    "fonte": "Lehninger-7, Fig. 2-1 e energias de ligação (p. 48); ε 'cercana a 80' (água) e 'cercana a 4' (interior da proteína), p. 50. O valor 78,5 e o 4,6 do benzeno, do contrato, não foram achados no texto: [PENDENTE_FONTE]."
+  },
+  "tampoes": {
+    "acetato": { "pKa": 4.76, "fonte": "Lehninger-7, Figs. 2-16 e 2-17 (p. 62–63)" },
+    "fosfato": { "pKa": 6.86, "fonte": "Lehninger-7, Fig. 2-18 (p. 63)" },
+    "amonio": { "pKa": 9.25, "fonte": "Lehninger-7, Fig. 2-18 (p. 63)" },
+    "bicarbonato": {
+      "pK_H2CO3_37C": 3.57,
+      "pK_combinado": 6.1,
+      "pCO2_kPa_normal": 4.8,
+      "CO2_dissolvido_mM_normal": 1.2,
+      "HCO3_mM_normal": 24,
+      "pH_normal": 7.4,
+      "faixa_plasma_pH": [7.35, 7.4],
+      "kHenry_mM_por_kPa": 0.25,
+      "fonte": "Lehninger-7, Seção 2.3 (p. 66–67): pK(H₂CO₃) = 3,57 a 37 °C; pCO₂ ≈ 4,8 kPa, [CO₂(d)] ≈ 1,2 mM, [HCO₃⁻] ≈ 24 mM, pH = 6,1 + log 20 = 7,4. kHenry = 1,2/4,8 = 0,25 mM/kPa é a divisão desses dois números do livro (constante de Henry exata a 37 °C: [PENDENTE_FONTE]); pK combinado 6,1 conferido pela conta do livro."
+    }
+  },
+  "aminoacidos": [
+    { "nome": "Glicina", "tres": "Gly", "um": "G", "Mr": 75, "pK1": 2.34, "pK2": 9.60, "pKR": null, "tipoR": null, "pI": 5.97, "classe": "apolar" },
+    { "nome": "Alanina", "tres": "Ala", "um": "A", "Mr": 89, "pK1": 2.34, "pK2": 9.69, "pKR": null, "tipoR": null, "pI": 6.01, "classe": "apolar" },
+    { "nome": "Prolina", "tres": "Pro", "um": "P", "Mr": 115, "pK1": 1.99, "pK2": 10.96, "pKR": null, "tipoR": null, "pI": 6.48, "classe": "apolar" },
+    { "nome": "Valina", "tres": "Val", "um": "V", "Mr": 117, "pK1": 2.32, "pK2": 9.62, "pKR": null, "tipoR": null, "pI": 5.97, "classe": "apolar" },
+    { "nome": "Leucina", "tres": "Leu", "um": "L", "Mr": 131, "pK1": 2.36, "pK2": 9.60, "pKR": null, "tipoR": null, "pI": 5.98, "classe": "apolar" },
+    { "nome": "Isoleucina", "tres": "Ile", "um": "I", "Mr": 131, "pK1": 2.36, "pK2": 9.68, "pKR": null, "tipoR": null, "pI": 6.02, "classe": "apolar" },
+    { "nome": "Metionina", "tres": "Met", "um": "M", "Mr": 149, "pK1": 2.28, "pK2": 9.21, "pKR": null, "tipoR": null, "pI": 5.74, "classe": "apolar" },
+    { "nome": "Fenilalanina", "tres": "Phe", "um": "F", "Mr": 165, "pK1": 1.83, "pK2": 9.13, "pKR": null, "tipoR": null, "pI": 5.48, "classe": "aromatico" },
+    { "nome": "Tirosina", "tres": "Tyr", "um": "Y", "Mr": 181, "pK1": 2.20, "pK2": 9.11, "pKR": 10.07, "tipoR": "acido", "pI": 5.66, "classe": "aromatico" },
+    { "nome": "Triptofano", "tres": "Trp", "um": "W", "Mr": 204, "pK1": 2.38, "pK2": 9.39, "pKR": null, "tipoR": null, "pI": 5.89, "classe": "aromatico" },
+    { "nome": "Serina", "tres": "Ser", "um": "S", "Mr": 105, "pK1": 2.21, "pK2": 9.15, "pKR": null, "tipoR": null, "pI": 5.68, "classe": "polar" },
+    { "nome": "Treonina", "tres": "Thr", "um": "T", "Mr": 119, "pK1": 2.11, "pK2": 9.62, "pKR": null, "tipoR": null, "pI": 5.87, "classe": "polar" },
+    { "nome": "Cisteína", "tres": "Cys", "um": "C", "Mr": 121, "pK1": 1.96, "pK2": 10.28, "pKR": 8.18, "tipoR": "acido", "pI": 5.07, "classe": "polar" },
+    { "nome": "Lisina", "tres": "Lys", "um": "K", "Mr": 146, "pK1": 2.18, "pK2": 8.95, "pKR": 10.53, "tipoR": "base", "pI": 9.74, "classe": "positivo" },
+    { "nome": "Histidina", "tres": "His", "um": "H", "Mr": 155, "pK1": 1.82, "pK2": 9.17, "pKR": 6.00, "tipoR": "base", "pI": 7.59, "classe": "positivo" },
+    { "nome": "Arginina", "tres": "Arg", "um": "R", "Mr": 174, "pK1": 2.17, "pK2": 9.04, "pKR": 12.48, "tipoR": "base", "pI": 10.76, "classe": "positivo" },
+    { "nome": "Aspartato", "tres": "Asp", "um": "D", "Mr": 133, "pK1": 1.88, "pK2": 9.60, "pKR": 3.65, "tipoR": "acido", "pI": 2.77, "classe": "negativo" }
+  ],
+  "aminoacidos_fonte": "Lehninger-7, Tab. 3-1 (p. 77), lida no texto do acervo: Mr, pK1 (α-COOH), pK2 (α-NH₃⁺), pKR e pI de 17 aminoácidos. Asn, Gln e Glu (OCR ilegível) ficam fora: [PENDENTE_FONTE]. A divergência da Pro (pI 6,48 aqui; 6,30 no McMurry, segundo o contrato) não foi conferida no McMurry.",
+  "peptideo": {
+    "ligacao_CN_angstrom": 1.32,
+    "ligacao_simples_CN_angstrom": 1.49,
+    "ligacao_dupla_CN_angstrom": 1.27,
+    "meia_vida_anos": 7,
+    "fonte": "Lehninger-7, Seção 3.2 e Cap. 4 (Pauling e Corey: C–N de 1,32 Å, entre 1,49 Å e 1,27 Å; t½ ≈ 7 anos nas condições intracelulares). Página impressa exata: [PENDENTE_FONTE]."
+  }
+}

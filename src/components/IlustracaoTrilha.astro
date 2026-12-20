@@ -1,7 +1,7 @@
 ---
 // IlustracaoTrilha.astro — desenho de traço de cada trilha (desenho próprio, cor da área via currentColor).
 interface Props {
-  trilha: 'inorganica' | 'analitica' | 'instrumental' | 'quimica-geral' | 'organica' | 'fisico-quimica';
+  trilha: 'inorganica' | 'analitica' | 'instrumental' | 'quimica-geral' | 'organica' | 'fisico-quimica' | 'bioquimica';
 }
 const { trilha } = Astro.props;
 ---
@@ -92,6 +92,15 @@ const { trilha } = Astro.props;
       <line x1="62" y1="70" x2="128" y2="70" stroke-dasharray="4 3" />
       <path d="M40 40 C90 62 160 80 226 88" opacity="0.5" stroke-dasharray="2 4" />
       <circle cx="94" cy="62" r="3.5" fill="currentColor" />
+    </g>
+  )}
+  {trilha === 'bioquimica' && (
+    <g>
+      <!-- curva de titulação de aminoácido com dois patamares e ponto isoelétrico -->
+      <line x1="30" y1="100" x2="230" y2="100" opacity="0.6" /><line x1="30" y1="100" x2="30" y2="14" opacity="0.6" />
+      <path d="M36 92 C54 90 60 88 66 70 C72 52 78 52 84 50 L96 50 C108 50 112 52 118 38 C124 24 130 26 140 24 L226 22" />
+      <line x1="30" y1="50" x2="226" y2="50" stroke-dasharray="3 4" opacity="0.5" />
+      <circle cx="90" cy="50" r="3.5" fill="currentColor" />
     </g>
   )}
   {trilha === 'organica' && (

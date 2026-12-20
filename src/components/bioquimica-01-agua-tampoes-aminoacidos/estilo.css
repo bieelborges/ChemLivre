@@ -1,0 +1,19 @@
+.bq1.bloco { display: grid; gap: var(--espaco-3); min-width: 0; }
+.bq1.bloco svg { width: 100%; height: auto; }
+.bq1 .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
+.bq1 .rot { font-size: 10px; fill: var(--texto); }
+.bq1 .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
+.bq1 .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+.bq1 .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
+.bq1 .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+.bq1 .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
+.bq1 .curva { fill: none; stroke: var(--area); stroke-width: 2; }
+.bq1 .curva.sec { stroke: var(--texto-secundario); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.bq1 .ref { stroke: var(--texto-secundario); stroke-width: 1; stroke-dasharray: 3 3; }
+.bq1 .ponto { fill: var(--destaque); }
+.bq1 .regiao { font-size: 10px; fill: var(--texto-secundario); font-style: italic; }
+.bq1 .painel2 { display: grid; gap: var(--espaco-3); grid-template-columns: 1fr 1fr; }
+@media (max-width: 640px) { .bq1 .painel2 { grid-template-columns: 1fr; } }
+.bq1 .faixa { fill: var(--area-suave); stroke: var(--area); stroke-width: 1; }
+.bq1 .barra { fill: var(--texto-secundario); opacity: 0.5; }
+.bq1 .barra.forte { fill: var(--area); opacity: 1; }

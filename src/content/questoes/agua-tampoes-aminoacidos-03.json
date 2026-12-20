@@ -1,0 +1,37 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Numa acidose metabólica, a gasometria mostra [HCO₃⁻] = 18 mM e [CO₂(d)] = 1,8 mM. Com pK combinado 6,1 para o sangue como tampão aberto, qual é o pH?",
+  "alternativas": [
+    {
+      "texto": "7,10",
+      "correta": true,
+      "porque": "A razão [HCO₃⁻]/[CO₂(d)] é 10, então pH = 6,1 + log 10 = 7,10: abaixo da faixa do plasma (7,35 a 7,4)."
+    },
+    {
+      "texto": "5,10",
+      "correta": false,
+      "porque": "Vem de inverter a razão (1,8/18 = 0,1), o que troca base conjugada e ácido."
+    },
+    {
+      "texto": "7,40",
+      "correta": false,
+      "porque": "É o valor normal, com razão 20 (24/1,2). Aqui a razão caiu à metade e o pH desce log 2 ≈ 0,3."
+    },
+    {
+      "texto": "8,10",
+      "correta": false,
+      "porque": "Corresponderia a uma razão de 100, dez vezes a dada; o erro típico é somar 2 em vez de 1."
+    }
+  ],
+  "dicas": [
+    "Calcule primeiro a razão base/ácido.",
+    "O pK usado é o combinado (6,1), não o do H₂CO₃ (3,57)."
+  ],
+  "resolucao": "pH = 6,1 + log(18/1,8) = 7,10 (Lehninger-7, Seção 2.3, p. 66–67; dados inventados para o exercício).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger-7, Seção 2.3 (p. 66–67); dados inventados"
+  },
+  "modulo": "agua-tampoes-aminoacidos",
+  "revisao": "ia"
+}

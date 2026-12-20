@@ -26,6 +26,12 @@ const trilhas = [
     area: 'redox',
   },
   {
+    rota: 'bioquimica',
+    nome: 'Bioquímica',
+    texto: 'Água, tampões, aminoácidos, proteínas e enzimas.',
+    area: 'acidos',
+  },
+  {
     rota: 'inorganica',
     nome: 'Química Inorgânica',
     texto: 'Da estrutura atômica à bioinorgânica.',
@@ -84,7 +90,7 @@ const contagens = await Promise.all(
         </li>
         <li>
           <a class="no" data-area="elementos" href={url('/instrumental')}>Instrumental</a>
-          <span class="no breve">Bioquímica</span>
+          <a class="no" data-area="acidos" href={url('/bioquimica')}>Bioquímica</a>
         </li>
       </ol>
       <p class="legenda">Tracejado: em preparação. Cada trilha pede a anterior, mas dá para entrar por qualquer uma.</p>
