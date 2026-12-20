@@ -1,0 +1,65 @@
+{
+  "_leia": "Dados do módulo 4 de Físico-Química (potencial-quimico-e-fases-puras). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/fisico-quimica-04-potencial-quimico-e-fases.ts. CONFERIDOS por mim no texto do acervo: Atkins & de Paula, Physical Chemistry, 8ª ed. (2006): Exemplo 4.1 e Self-test 4.1 (p. 123–124), Justificativa 4.1, Ilustração 4.1 e Self-test 4.2 (p. 125), Exemplo 4.2 (p. 126–127), Ilustração 4.2 (p. 128–129), Fig. 4.4 (CO₂, p. 120), Synoptic Tab. 2.3 (Cap. 2), Synoptic Tab. 1.5 (Cap. 1), Seção 4.7 (Fig. 4.16–4.17). Páginas das demais seções: faixa do contrato.",
+  "revisao": "ia",
+  "constantes": {
+    "atm_Pa": 101325,
+    "bar_Pa": 100000,
+    "trouton_J_K_mol": 85,
+    "Vm_gas_perfeito_m3_mol": 0.025,
+    "fonte": "Atkins & de Paula, 8ª ed., Exemplo 4.2 (Trouton 85 J K⁻¹ mol⁻¹; V_m ≈ 25 dm³ mol⁻¹ a 1 atm)"
+  },
+  "substancias": {
+    "agua": {
+      "nome": "Água",
+      "formula": "H2O",
+      "M_kg_mol": 0.01802,
+      "rho_solido_kg_m3": 917,
+      "rho_liquido_kg_m3": 999,
+      "Tf_K": 273.15,
+      "Tb_K": 373.15,
+      "T_triplo_K": 273.16,
+      "p_triplo_Pa": 611,
+      "Tc_K": 647.4,
+      "pc_atm": 218.3,
+      "dH_fus_J_mol": 6008,
+      "dH_vap_J_mol": 40656,
+      "dH_sub_J_mol": 50020,
+      "fonte": "Atkins & de Paula, 8ª ed.: densidades e M no Exemplo 4.1 (p. 124); Synoptic Tab. 2.3 (ΔfusH, ΔvapH a Tb); triplo na Seção 4.2 (273,16 K e 611 Pa); crítico na Tab. 1.5 (Data section: 647,4 K e 218,3 atm). ΔsubH = ΔfusH + ΔvapH(373 K) é soma aproximada, pois ΔvapH a 273 K é maior (44,0 kJ/mol a 298 K)."
+    },
+    "co2": {
+      "nome": "Dióxido de carbono",
+      "formula": "CO2",
+      "M_kg_mol": 0.044,
+      "rho_solido_kg_m3": 2500,
+      "rho_liquido_kg_m3": 2350,
+      "Tf_K": "[PENDENTE_FONTE]",
+      "T_triplo_K": 216.8,
+      "p_triplo_atm": 5.11,
+      "Tc_K": 304.2,
+      "pc_atm": 72.9,
+      "T_sub_1atm_K": 194.7,
+      "dH_fus_J_mol": "[PENDENTE_FONTE]",
+      "dH_sub_J_mol_ajustado": 25900,
+      "fonte": "Atkins & de Paula, 8ª ed.: Fig. 4.4 (p. 120: 194,7 K a 1 atm, triplo 216,8 K e 5,11 atm, crítico 304,2 K e 72,9 atm); densidades e M no Self-test 4.1 (p. 124). ΔsubH ajustado por mim à reta ln p × 1/T entre (194,7 K; 1 atm) e o ponto triplo: não é valor do livro."
+    },
+    "benzeno": {
+      "nome": "Benzeno",
+      "formula": "C6H6",
+      "M_kg_mol": 0.07811,
+      "rho_liquido_kg_m3": 879,
+      "Tf_K": 278.61,
+      "Tb_K": 353.2,
+      "dH_fus_J_mol": 10590,
+      "dH_vap_J_mol": 30800,
+      "fonte": "Atkins & de Paula, 8ª ed.: Synoptic Tab. 2.3 (Tf, Tb, ΔfusH, ΔvapH); densidade no Self-test 4.2 (p. 125); M = 78,11 g/mol calculada. Benzeno sólido sem densidade: [PENDENTE_FONTE]."
+    }
+  },
+  "fusao_esquematica": {
+    "agua_sinal": -1,
+    "co2_sinal": 1,
+    "nota": "O diagrama p–T desenha a fronteira sólido–líquido com inclinação exagerada e o sinal correto (água: negativa; CO₂: positiva). A inclinação real da água sai do modelo: dp/dT = ΔfusH/(T ΔfusV). Para o CO₂, ΔfusH é [PENDENTE_FONTE]."
+  },
+  "ehrenfest": {
+    "fonte": "Atkins & de Paula, 8ª ed., Seção 4.7 (Fig. 4.16 e 4.17, p. 129–131 conferidas): 1ª ordem = 1ª derivada de μ descontínua (salto em V e S, Cp infinito); 2ª ordem = 1ª contínua e 2ª descontínua (degrau finito em Cp); transição λ do hélio como exemplo."
+  }
+}

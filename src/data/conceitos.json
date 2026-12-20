@@ -4709,6 +4709,83 @@
       "trilha": "fisico-quimica",
       "tambem_em": [],
       "cena": "pressao"
+    },
+    {
+      "id": "potencial-quimico",
+      "nome": "Potencial químico",
+      "definicao": "Para uma substância pura, μ = G_m. Duas fases estão em equilíbrio quando seus μ são iguais; (∂μ/∂T)_p = −S_m e (∂μ/∂p)_T = V_m.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 4.4–4.5, p. 122–124 (Ex. 4.1 conferido)",
+      "revisao": "ia",
+      "modulo_principal": "potencial-quimico-e-fases-puras",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "diagrama-de-fases",
+      "nome": "Diagrama de fases",
+      "definicao": "Mapa de pressão e temperatura que mostra qual fase de uma substância é estável. Suas linhas são fronteiras onde dois potenciais químicos se igualam.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seções 4.1–4.3, p. 117–121 (Fig. 4.4 conferida)",
+      "revisao": "ia",
+      "modulo_principal": "potencial-quimico-e-fases-puras",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "visao"
+    },
+    {
+      "id": "ponto-triplo",
+      "nome": "Ponto triplo",
+      "definicao": "Único par (T, p) em que sólido, líquido e gás coexistem em equilíbrio. Para a água: 273,16 K e 611 Pa; para o CO₂: 216,8 K e 5,11 atm.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 4.2, p. 118–120 e Fig. 4.4 (conferidos)",
+      "revisao": "ia",
+      "modulo_principal": "potencial-quimico-e-fases-puras",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "diagramas"
+    },
+    {
+      "id": "fluido-supercritico",
+      "nome": "Fluido supercrítico",
+      "definicao": "Estado acima da temperatura e da pressão críticas, em que não há diferença entre líquido e vapor nem menisco. Para o CO₂: T > 304,2 K e p > 72,9 atm.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 4.2 e Impact 4.1, p. 118–120 (Fig. 4.4 e Tab. 1.5 conferidas)",
+      "revisao": "ia",
+      "modulo_principal": "potencial-quimico-e-fases-puras",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "diagramas"
+    },
+    {
+      "id": "equacao-de-clapeyron",
+      "nome": "Equação de Clapeyron",
+      "definicao": "dp/dT = Δ_trs H/(T Δ_trs V): inclinação da fronteira entre duas fases. Na fusão da água ΔV < 0, então a inclinação é negativa.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 4.6, Eq. 4.7, p. 126 (Ex. 4.2 conferido)",
+      "revisao": "ia",
+      "modulo_principal": "potencial-quimico-e-fases-puras",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "poynting"
+    },
+    {
+      "id": "equacao-de-clausius-clapeyron",
+      "nome": "Equação de Clausius–Clapeyron",
+      "definicao": "Para líquido e vapor perfeito, p = p* exp[−(ΔvapH/R)(1/T − 1/T*)]: ln p é linear em 1/T, com inclinação −ΔvapH/R. Não vale para fusão.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 4.6, Eq. 4.11–4.12, p. 128–129 (Ilustração 4.2 conferida)",
+      "revisao": "ia",
+      "modulo_principal": "potencial-quimico-e-fases-puras",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "clausius"
+    },
+    {
+      "id": "classificacao-de-ehrenfest",
+      "nome": "Classificação de Ehrenfest",
+      "definicao": "A ordem de uma transição é a da primeira derivada de μ que fica descontínua. Primeira ordem: S e V saltam e C_p diverge. Segunda ordem: S e V contínuos e C_p com degrau.",
+      "fonte": "Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 4.7, p. 129–131 (Fig. 4.16 e 4.17 conferidas)",
+      "revisao": "ia",
+      "modulo_principal": "potencial-quimico-e-fases-puras",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "ehrenfest"
     }
   ]
 }

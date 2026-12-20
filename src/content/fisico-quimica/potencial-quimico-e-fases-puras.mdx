@@ -1,0 +1,134 @@
+---
+numero: 4
+titulo: "Potencial químico e equilíbrio de fases"
+area: redox
+resumo: "O potencial químico decide qual fase vence: leia μ(T), o diagrama p–T, a equação de Clapeyron e a ordem das transições."
+estado: em-breve
+formato: visual
+---
+
+{/*
+  Módulo 4 da trilha Físico-Química, formato "visual primeiro" (contrato: docs/contratos/fisico-quimica-04-potencial-quimico-e-fases.md).
+  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Exemplo 4.1 e Self-test 4.1 (p. 124), Justificativa 4.1, Ilustração 4.1 e Self-test 4.2 (p. 125), Exemplo 4.2 (p. 127), Ilustração 4.2 (p. 128–129), Fig. 4.4 do CO₂ (p. 120), Synoptic Tab. 2.3, Tab. 1.5 (Data section), Seção 4.7 e Fig. 4.16–4.17.
+  Demais seções por faixa do contrato. Números: src/data/fisico-quimica-04-potencial-quimico-e-fases.json. Modelo: src/lib/fisico-quimica-04-potencial-quimico-e-fases.ts.
+  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Só água, CO₂ e benzeno (os de que li dados); CH₄ e etanol do contrato e o hélio ficam de fora. (4) Fronteira sólido–líquido desenhada com inclinação exagerada e sinal correto; a inclinação real do CO₂ e ΔfusH do CO₂ são [PENDENTE_FONTE]. (5) Vaporização do diagrama = reta ln p × 1/T pelo ponto triplo e pelo crítico (interpolação minha); ΔsubH da água = ΔfusH + ΔvapH(373 K), aproximada; ΔsubH do CO₂ ajustado à Fig. 4.4 (não é do livro). (6) Cenas 3 e 4 usam o mesmo estilo de barras; ExploradorClausiusClapeyron usa só o benzeno. (7) Ehrenfest com curvas esquemáticas. (8) Previsões e controles por botões, sem campo de texto.
+*/}
+
+import CurvasMuEDiagramaPT from '../../components/fisico-quimica-04-potencial-quimico-e-fases/CurvasMuEDiagramaPT.svelte';
+import PercursoNoDiagrama from '../../components/fisico-quimica-04-potencial-quimico-e-fases/PercursoNoDiagrama.svelte';
+import EfeitoPressaoPotencial from '../../components/fisico-quimica-04-potencial-quimico-e-fases/EfeitoPressaoPotencial.svelte';
+import PoyntingEClapeyron from '../../components/fisico-quimica-04-potencial-quimico-e-fases/PoyntingEClapeyron.svelte';
+import ExploradorClausiusClapeyron from '../../components/fisico-quimica-04-potencial-quimico-e-fases/ExploradorClausiusClapeyron.svelte';
+import ClassificadorEhrenfest from '../../components/fisico-quimica-04-potencial-quimico-e-fases/ClassificadorEhrenfest.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+**Convenção deste módulo:** numa substância pura, μ = G<sub>m</sub> (J mol⁻¹). Ponto de fusão ou ebulição *normal*: a 1 atm (101,325 kPa); *padrão*: a 1 bar. Δ<sub>trs</sub>H = H<sub>β</sub> − H<sub>α</sub> e Δ<sub>trs</sub>V = V<sub>β</sub> − V<sub>α</sub>.
+
+<Cena id="visao" titulo="A fase estável é a de menor μ" ancora>
+  <CurvasMuEDiagramaPT
+    client:visible
+    descricao="Dois gráficos acoplados. À esquerda, o potencial químico contra a temperatura de sólido, líquido e gás, três retas descendentes, esquemáticas, com o cruzamento de sólido e líquido marcado. À direita, o diagrama de fases pressão contra temperatura, com as linhas de fusão, vaporização e sublimação, o ponto triplo e o ponto crítico. Botões escolhem água ou dióxido de carbono e a pressão aplicada, de 1 a 1000 bar. Antes de ver, você prevê se a temperatura de fusão sobe ou desce com a pressão. Depois o ponto de fusão se move nos dois gráficos."
+  />
+  <Legenda>
+    A fase de menor <Termo id="potencial-quimico">potencial químico</Termo> é a estável, e as fronteiras do <Termo id="diagrama-de-fases">diagrama de fases</Termo> são onde dois μ se igualam. A água é a exceção: comprimida, funde a temperatura menor.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler a figura">
+    **Inclinações.** (∂μ/∂T)<sub>p</sub> = −S<sub>m</sub>, e S<sub>m</sub>(gás) ≫ S<sub>m</sub>(líquido) &gt; S<sub>m</sub>(sólido): por isso o gás vence a temperatura alta. (∂μ/∂p)<sub>T</sub> = V<sub>m</sub> *(Atkins, Seção 4.5, p. 123–124)*.
+
+    **Água.** O gelo tem V<sub>m</sub> maior que a água líquida; a pressão levanta mais o μ do gelo e o cruzamento anda para a esquerda. **Aviso:** a figura é esquemática; as inclinações e a fusão estão exageradas, e a inclinação real do CO₂ é [PENDENTE_FONTE].
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="diagramas" titulo="Percorrer o diagrama p–T">
+  <PercursoNoDiagrama
+    client:visible
+    descricao="Diagrama de fases pressão contra temperatura de água ou dióxido de carbono, com um caminho destacado: aquecer a pressão fixa ou comprimir a temperatura fixa. Botões escolhem o caminho. Antes de ver, você prevê se aparece fase líquida. Depois aparece a lista das fases atravessadas, em ordem."
+  />
+  <Legenda>
+    No <Termo id="ponto-triplo">ponto triplo</Termo> três fases coexistem. Acima do ponto crítico não há mais distinção entre líquido e vapor: é o <Termo id="fluido-supercritico">fluido supercrítico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Os pontos do livro">
+    **CO₂.** Triplo: 216,8 K e 5,11 atm; crítico: 304,2 K e 72,9 atm; sublima a 194,7 K sob 1 atm *(Fig. 4.4, p. 120)*. Sem pressão de pelo menos 5,11 atm não existe CO₂ líquido.
+
+    **Água.** Triplo: 273,16 K e 611 Pa; crítico: 647,4 K e 218,3 atm *(Seção 4.2; Tab. 1.5, Data section)*. As curvas de vaporização e sublimação são minhas interpolações pelos pontos conhecidos (não valores do livro).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pressao-mu" titulo="Pressão e potencial químico">
+  <EfeitoPressaoPotencial
+    client:visible
+    descricao="Duas barras horizontais mostram o aumento do potencial químico do sólido e do líquido quando a pressão sobe 1, 10 ou 100 bar, para a água ou para o dióxido de carbono. Antes de ver, você prevê em qual fase o aumento é maior. Depois aparecem os valores em joules por mol."
+  />
+  <Legenda>
+    Δμ = V<sub>m</sub>Δp: a fase de maior volume molar sobe mais. Na água é o gelo; no CO₂, o líquido.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Água, 1 → 2 bar a 0 °C.** Gelo +1,97 J/mol e água +1,80 J/mol (ρ = 0,917 e 0,999 g cm⁻³) *(Exemplo 4.1, p. 124)*.
+
+    **CO₂.** Líquido +1,87 e sólido +1,76 J/mol por bar (ρ = 2,35 e 2,50 g cm⁻³): o sólido se forma *(Self-test 4.1)*. A conta supõe fases incompressíveis.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="poynting" titulo="Espremer um líquido e a equação de Clapeyron">
+  <PoyntingEClapeyron
+    client:visible
+    descricao="Uma barra mostra a razão entre a pressão de vapor de um líquido comprimido e a pressão de vapor original, para a água ou o benzeno a 25 graus Celsius, com 10 ou 100 bar de pressão extra. Antes de ver, você prevê se a pressão de vapor sobe, desce ou não muda. Depois aparecem a razão, o aumento percentual e a inclinação de Clapeyron na ebulição."
+  />
+  <Legenda>
+    Comprimir o líquido empurra moléculas para o vapor. A <Termo id="equacao-de-clapeyron">equação de Clapeyron</Termo> dá a inclinação de qualquer fronteira: dp/dT = Δ<sub>trs</sub>H/(TΔ<sub>trs</sub>V).
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Poynting.** p = p* exp(V<sub>m</sub>Δp/RT). Água, +10 bar: p = 1,0073 p* *(Ilustração 4.1, p. 125)*. Benzeno (0,879 g cm⁻³), +100 bar: +43 % *(Self-test 4.2)*.
+
+    **Clapeyron.** Com Trouton (85 J K⁻¹ mol⁻¹) e V<sub>m</sub>(g) ≈ 2,5·10⁻² m³ mol⁻¹: dp/dT ≈ 3,4 kPa K⁻¹, cerca de 29 K por atm *(Exemplo 4.2, p. 127)*. Na fusão da água, ΔV &lt; 0 dá dp/dT &lt; 0.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="clausius" titulo="Pressão de vapor e temperatura">
+  <ExploradorClausiusClapeyron
+    client:visible
+    descricao="Gráfico do logaritmo da pressão contra o inverso da temperatura do benzeno, com duas retas, a da vaporização e a da sublimação. Botões escolhem qual destacar. Antes de ver, você prevê se a reta da sublimação é mais íngreme, igual ou menos íngreme. Depois aparecem a inclinação e o valor a 293 kelvin."
+  />
+  <Legenda>
+    Para um líquido que vira gás ideal, ln p é linear em 1/T, com inclinação −Δ<sub>vap</sub>H/R: é a <Termo id="equacao-de-clausius-clapeyron">equação de Clausius–Clapeyron</Termo>. A sublimação é mais íngreme.
+  </Legenda>
+  <EntendaMelhor titulo="Os números">
+    **Benzeno.** T<sub>b</sub> = 353 K e Δ<sub>vap</sub>H = 30,8 kJ mol⁻¹ dão p ≈ 12 kPa a 293 K; o valor experimental é 10 kPa *(Ilustração 4.2, p. 128–129)*.
+
+    **Limites.** Supõe ΔH constante e vapor perfeito; não vale para sólido–líquido. Δ<sub>sub</sub>H = Δ<sub>fus</sub>H + Δ<sub>vap</sub>H (10,59 + 30,8 kJ/mol, Tab. 2.3, a temperaturas diferentes: aproximação).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ehrenfest" titulo="Ordem das transições de fase">
+  <ClassificadorEhrenfest
+    client:visible
+    descricao="Dois gráficos pequenos, entropia molar e capacidade calorífica contra a temperatura, para uma transição de primeira ordem e uma de segunda ordem, escolhidas por botões. Antes de ver, você prevê se a entropia salta. Na primeira ordem a entropia salta e a capacidade calorífica diverge; na segunda a entropia é contínua e a capacidade calorífica tem um degrau."
+  />
+  <Legenda>
+    Pela <Termo id="classificacao-de-ehrenfest">classificação de Ehrenfest</Termo>, a ordem é a da primeira derivada de μ que deixa de ser contínua. Fusão e vaporização são de primeira ordem.
+  </Legenda>
+  <EntendaMelhor titulo="O que o livro diz">
+    **Primeira ordem:** S<sub>m</sub> e V<sub>m</sub> têm salto (calor latente) e C<sub>p</sub> é infinito na transição. **Segunda ordem:** S<sub>m</sub> e V<sub>m</sub> contínuos, C<sub>p</sub> com degrau *(Seção 4.7, Fig. 4.16, p. 129–131)*.
+
+    **Exemplo.** A transição λ do hélio líquido tem C<sub>p</sub> que sobe a infinito (Fig. 4.17). As curvas da figura são esquemáticas.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- Misturas e potencial químico dos componentes (lei de Raoult, soluções): próximos módulos da trilha, se o plano os incluir.
+- Hélio e superfluidez, CH₄ e etanol do contrato, regra das fases e fluidos supercríticos em aplicações: versão futura.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="potencial-quimico-e-fases-puras-01" numero={1} />
+<Questao id="potencial-quimico-e-fases-puras-02" numero={2} />
+<Questao id="potencial-quimico-e-fases-puras-03" numero={3} />
+<Questao id="potencial-quimico-e-fases-puras-04" numero={4} />
+<Questao id="potencial-quimico-e-fases-puras-05" numero={5} />
+
+## Referências
+
+- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Exemplos 4.1 e 4.2, Self-tests 4.1 e 4.2, Justificativa 4.1, Ilustrações 4.1 e 4.2, Fig. 4.4, Seção 4.7 e Tabs. 1.5 e 2.3 conferidos no texto; demais seções do Cap. 4 por faixa de páginas.
