@@ -24,7 +24,8 @@
 - [x] 1.6 Conferir os outros equipamentos pelo item 1.1 e marcar o bloco.
 
 ## Bloco 2 — páginas
-- [ ] 2.1 Verificar o que 2.1–2.3 da `FILA_DE_TAREFAS.md` já entregou (`/laboratorio`, `/equipamentos`, home/menu, `/creditos`) e fazer **só o que faltar**: título repetido, popover "Sobre este desenho" no lugar de "Aproximado", "Prévia" sem caixas de número, trilhas Analítica e Instrumental no menu/home. Rodar `ai-design-check`.
+- [x] 2.1 Verificar o que 2.1–2.3 da `FILA_DE_TAREFAS.md` já entregou (`/laboratorio`, `/equipamentos`, home/menu, `/creditos`) e fazer **só o que faltar**: título repetido, popover "Sobre este desenho" no lugar de "Aproximado", "Prévia" sem caixas de número, trilhas Analítica e Instrumental no menu/home. Rodar `ai-design-check`.
+  - Verificado: 2.1–2.3 da FILA já entregaram tudo (grade, popover "Sobre este desenho", menu/home com as 7 trilhas); `ai-design-check` só achou ruído (falsos positivos `[X]` em dados químicos, `.toLowerCase()` sem locale), nada corrigido.
 - [ ] 2.2 `ferramentas/status-projeto.mjs` passa a ler todas as trilhas (Inorgânica, Analítica, Instrumental, QG, Orgânica, FQ, Bioquímica).
 - [ ] 2.3 Pequenos: alvos de toque ≥ 44 px (hoje 28 px) no `Termo`; pendências da Fase 5 (fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demo no Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada 1).
 
