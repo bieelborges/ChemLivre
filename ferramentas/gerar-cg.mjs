@@ -188,6 +188,7 @@ function botaoTopo(nome, xc, yc, zt, r) {
   const curva = []; for (let i = 0; i <= 60; i++) { const u = i / 60; curva.push(pt(u, 0.08 + g(u, 0.25, 0.45, 0.025) + g(u, 0.5, 0.8, 0.03) + g(u, 0.78, 0.35, 0.03))); }
   c += `<path class="iso-line" d="M${curva.map((q) => q.map((n) => n.toFixed(1)).join(' ')).join('L')}" style="stroke:var(--anatomy-lit)"/>`;
   c += texto([XU, cm(2) + cm(6.2), ZU + HU + cm(0.4)], 'tR 8,3 min', { size: 7, saida: 'tr' });
+  c += fio([XU - cm(4.5), cm(2), Z0 + cm(3)], [C.x + C.w + 1, cm(2), Z0 + cm(3)], [], { tone: 'lo', size: 1.1 }); // cabo de sinal que entra no gabinete
   peca('eletrometro_registrador', c, { ex: SOBE(90), ordem: 62 });
 }
 
