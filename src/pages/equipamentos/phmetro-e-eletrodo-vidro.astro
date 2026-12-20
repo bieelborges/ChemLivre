@@ -4,6 +4,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import FimDoEquipamento from '../../components/equipamentos/FimDoEquipamento.astro';
 import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
 import figuraSvg from '../../components/ilustracoes/phmetro-por-dentro.svg?raw';
 import dados from '../../data/equipamentos/phmetro-e-eletrodo-vidro.json';
@@ -46,6 +47,7 @@ const descricao =
     <p class="legenda">
       O mesmo tipo de aparelho é usado em vários experimentos; a calibração com tampões e as amostras ficam na bancada, não aqui.
     </p>
+    <FimDoEquipamento slug="phmetro-e-eletrodo-vidro" />
   </div>
 </BaseLayout>
 

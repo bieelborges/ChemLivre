@@ -65,6 +65,8 @@ export const espectrofotometro: Modelo = (ctx) => {
       for (const nome of ['rede', 'came', 'botao']) mostrarQuadro(nome, i);
       for (const g of grupos.filter((g) => g.dataset.id === 'botao_lambda')) { g.setAttribute('aria-valuenow', String(lam)); g.setAttribute('aria-valuetext', `${lam} nanômetros`); }
       desenharFeixe();
+      const visor = palco.querySelector<SVGTextElement>('[data-saida="visor"]');
+      if (visor) visor.textContent = textoPadrao();
       ctx.atualizar();
     };
 

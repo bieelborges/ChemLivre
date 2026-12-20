@@ -338,6 +338,11 @@ const yF = D / 2;
   // mostrador (display do 20D+, 13 × 5,1 cm) e 4 teclas de modo sobre o painel inclinado
   let m = S(sobreInclinado(cm(-6), cm(13), dIncl.len / 2 + cm(0.6), cm(5.1), 1.2), { tone: 'lo', crease: 'none' });
   for (let i = 0; i < 4; i++) m += S(sobreInclinado(cm(5 + i * 3), cm(2.2), dIncl.len / 2 + cm(1.2), cm(1.4), 1.4), { tone: 'mid' });
+  { // leitura no visor: λ ao vivo (o modelo troca o texto de data-saida="visor")
+    const [yv, zv] = [D / 2 + dIncl.u[0] * (dIncl.len / 2 + cm(0.6)) + dIncl.n[0] * 1.3, YQUEBRA + dIncl.u[1] * (dIncl.len / 2 + cm(0.6)) + dIncl.n[1] * 1.3];
+    const [tx, ty] = at([cm(-6), yv, zv]);
+    m += `<text class="cl-mono" data-saida="visor" x="${tx.toFixed(1)}" y="${(ty + 2.5).toFixed(1)}" text-anchor="middle" style="font-size:8px;font-weight:600;fill:var(--anatomy-lit);pointer-events:none">λ = 550 nm</text>`;
+  }
   peca('medidor', m, { ex, decorativo: true, some: true, ordem: 53 });
 }
 

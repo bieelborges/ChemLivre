@@ -5,6 +5,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import FimDoEquipamento from '../../components/equipamentos/FimDoEquipamento.astro';
 import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
 import figuraSvg from '../../components/ilustracoes/espectrofotometro-por-dentro.svg?raw';
 import dados from '../../data/equipamentos/espectrofotometro.json';
@@ -58,6 +59,7 @@ const caminho = dados.ordem_do_feixe.slice(0, dados.ordem_do_feixe.indexOf('ampl
     <p class="legenda">
       O mesmo tipo de aparelho é usado em vários experimentos. Na <a href={url('/laboratorio/co-acac3')}>bancada do [Co(acac)₃]</a> você o opera medindo uma curva de calibração.
     </p>
+    <FimDoEquipamento slug="espectrofotometro" />
   </div>
 </BaseLayout>
 

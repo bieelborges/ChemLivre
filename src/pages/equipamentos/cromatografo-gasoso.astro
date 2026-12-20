@@ -4,6 +4,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import FimDoEquipamento from '../../components/equipamentos/FimDoEquipamento.astro';
 import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
 import figuraSvg from '../../components/ilustracoes/cg-por-dentro.svg?raw';
 import dados from '../../data/equipamentos/cromatografo-gasoso.json';
@@ -46,6 +47,7 @@ const descricao =
     <p class="legenda">
       O mesmo tipo de aparelho é usado em vários experimentos; a amostra, a coluna escolhida e o cromatograma ficam na bancada, não aqui.
     </p>
+    <FimDoEquipamento slug="cromatografo-gasoso" />
   </div>
 </BaseLayout>
 

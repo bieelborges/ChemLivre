@@ -4,6 +4,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import FimDoEquipamento from '../../components/equipamentos/FimDoEquipamento.astro';
 import EquipamentoPorDentro from '../../components/equipamentos/EquipamentoPorDentro.astro';
 import figuraSvg from '../../components/ilustracoes/faas-por-dentro.svg?raw';
 import dados from '../../data/equipamentos/absorcao-atomica.json';
@@ -53,6 +54,7 @@ const FEIXE = {
     <p class="legenda">
       O mesmo tipo de aparelho serve a vários elementos e experimentos; as amostras e a curva de calibração ficam na bancada, não aqui.
     </p>
+    <FimDoEquipamento slug="absorcao-atomica" />
   </div>
 </BaseLayout>
 

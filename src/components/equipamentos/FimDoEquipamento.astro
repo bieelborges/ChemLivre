@@ -1,0 +1,36 @@
+---
+// FimDoEquipamento.astro — rodapé comum das páginas /equipamentos/<slug>: volta ao catálogo e leva à bancada que usa o aparelho.
+import { url } from '../../lib/caminhos';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+
+// aparelho → bancadas que o operam (src/pages/laboratorio)
+const BANCADAS: Record<string, { slug: string; nome: string; emBreve?: boolean }[]> = {
+  espectrofotometro: [
+    { slug: 'co-acac3', nome: '[Co(acac)₃] + UV-Vis' },
+    { slug: 'ferro-fenantrolina', nome: 'Ferro com fenantrolina', emBreve: true },
+  ],
+  'phmetro-e-eletrodo-vidro': [
+    { slug: 'al-acac3', nome: '[Al(acac)₃] e o efeito do pH' },
+    { slug: 'titulacao-acido-base', nome: 'Titulação ácido-base', emBreve: true },
+    { slug: 'fluoreto-ise', nome: 'Fluoreto com eletrodo seletivo', emBreve: true },
+  ],
+  'clae-hplc': [{ slug: 'clae-analgesicos', nome: 'Analgésicos por SPE e CLAE', emBreve: true }],
+};
+const bancadas = BANCADAS[slug] ?? [];
+---
+
+<nav class="fim" aria-label="Continuar">
+  {bancadas.map((b) => (
+    <a class="botao botao-principal" href={url(`/laboratorio/${b.slug}`)}>
+      Bancada: {b.nome}{b.emBreve ? ' (em breve)' : ''}
+    </a>
+  ))}
+  <a class="botao botao-secundario" href={url('/equipamentos')}>Ver outros equipamentos</a>
+</nav>
+
+<style>
+  .fim { display: flex; flex-wrap: wrap; gap: var(--espaco-3); margin-block: var(--espaco-4); }
+  .fim a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+</style>
