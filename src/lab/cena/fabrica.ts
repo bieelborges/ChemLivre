@@ -249,7 +249,8 @@ export function criarFabricaDeCena(container: HTMLElement, opcoes: OpcoesFabrica
   /** põe a câmera na visão 'geral' (chamar depois de registrá-la) */
   function iniciarCamera() {
     const v0 = visoes.obter('geral');
-    camera.position.copy(v0.pos);
+    // abre um pouco mais perto que a visão geral (os quadros e os objetos ficam legíveis); 'Visão geral' continua a de sempre
+    camera.position.copy(v0.alvo.clone().add(v0.pos.clone().sub(v0.alvo).multiplyScalar(0.8)));
     controls.target.copy(v0.alvo);
   }
 
