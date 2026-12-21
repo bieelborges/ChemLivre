@@ -12,7 +12,8 @@
     "astro": "astro",
     "status": "node ferramentas/status-projeto.mjs",
     "testar": "vitest run",
-    "testar:curto": "vitest run --reporter=dot"
+    "testar:curto": "vitest run --reporter=dot",
+    "estruturas": "node ferramentas/gerar-estruturas.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.9",
