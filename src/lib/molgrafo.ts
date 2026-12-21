@@ -1,6 +1,6 @@
 // molgrafo.ts — compara a estrutura desenhada pelo aluno (molfile do JSME) com a resposta esperada.
 // Grafo com elemento nos vértices e ordem de ligação nas arestas; hidrogênios explícitos são ignorados (os implícitos
-// vêm da valência). Estereoquímica e carga NÃO são comparadas nesta versão (o enunciado deve pedir só a conectividade).
+// vêm da valência). A carga formal entra no rótulo do vértice (O⁻ ≠ O). Estereoquímica NÃO é comparada aqui (o componente usa o SMILES canônico do JSME).
 export interface Grafo { el: string[]; adj: Map<number, number>[] }
 
 /** Lê um molfile V2000 (como o gerado pelo JSME). */
@@ -11,10 +11,16 @@ export function lerMolfile(texto: string): Grafo {
   if (!Number.isFinite(nA) || !Number.isFinite(nL)) throw new Error('molfile inválido');
   const bruto: string[] = [];
   for (let i = 0; i < nA; i++) bruto.push((linhas[4 + i] ?? '').slice(31, 34).trim());
+  const cargas = new Array<number>(nA).fill(0);
+  for (const l of linhas.slice(4 + nA + nL)) {
+    if (!l.startsWith('M  CHG')) continue;
+    const p = l.trim().split(/\s+/).slice(3);
+    for (let k = 0; k + 1 < p.length; k += 2) cargas[parseInt(p[k], 10) - 1] = parseInt(p[k + 1], 10);
+  }
   const manter = bruto.map((e) => e !== 'H' && e !== 'D' && e !== 'T');
   const novo = new Map<number, number>();
   const el: string[] = [];
-  bruto.forEach((e, i) => { if (manter[i]) { novo.set(i, el.length); el.push(e); } });
+  bruto.forEach((e, i) => { if (manter[i]) { novo.set(i, el.length); el.push(cargas[i] ? `${e}${cargas[i] > 0 ? '+' : ''}${cargas[i]}` : e); } });
   const adj = el.map(() => new Map<number, number>());
   for (let k = 0; k < nL; k++) {
     const l = linhas[4 + nA + k] ?? '';

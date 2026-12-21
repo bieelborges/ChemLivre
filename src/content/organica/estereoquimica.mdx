@@ -14,8 +14,8 @@ formato: visual
   Demais páginas (297–301 das regras CIP, 314 de N/P/S, Solomons-10): faixas do contrato, sem conferência própria.
   Números: src/data/organica-03-estereoquimica.json. Modelo: src/lib/organica-03-estereoquimica.ts.
   DECISÕES: (1) cor de área "estrutura", emprestada. (2) Sem TeX no MDX. (3) O contrato pedia palco 3D com Three.js; aqui o tetraedro é um SVG com rotação própria (setas e botões), 3D pesado fica para depois.
-  (4) A projeção de Fischer só é explicada em texto (sem figura); o conceito aponta para a cena 5. (5) Atribuição (R,R) ao (+)-tartárico e barreiras de inversão de N, P e S: [PENDENTE_FONTE].
-  (6) Os valores de [α] do 2-butanol e da carvona (Solomons-10 p. 207–208) ficaram de fora: o contrato mandava marcar [PENDENTE_FONTE].
+  (4) A projeção de Fischer só é explicada em texto (sem figura); o conceito aponta para a cena 5. (5) Atribuição (2R,3R) ao (+)-tartárico: IUPAC Blue Book (2013), P-102.5.6.6.5.2, p. 1023; barreiras de inversão de N (≈ 25 kJ/mol, McM7 p. 920), P (125–145 kJ/mol, LibreTexts) e S (146–197 kJ/mol, Mislow/ACS-NIH).
+  (6) (S)-(+)-2-butanol tem [α]_D = +13,52 em Solomons-10, p. 210; a carvona na p. 208 não traz valor numérico ([PENDENTE_FONTE]), mantidos fora da tabela por escolha do módulo.
   (7) A ponte com Inorgânica (simetria) está na cena 1 por citação do plano de simetria.
 */}
 
@@ -23,6 +23,7 @@ import CentroQuiral from '../../components/organica-03-estereoquimica/CentroQuir
 import PolarimetroVivo from '../../components/organica-03-estereoquimica/PolarimetroVivo.svelte';
 import MatrizEstereoisomeros from '../../components/organica-03-estereoquimica/MatrizEstereoisomeros.svelte';
 import OutrosCentros from '../../components/organica-03-estereoquimica/OutrosCentros.svelte';
+import DesenheEstrutura from '../../components/visuais/DesenheEstrutura.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
 <Cena id="espelho" titulo="Quiral: a molécula e o seu reflexo" ancora>
@@ -59,6 +60,16 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Não confunda.** R/S é uma regra de desenho; o sinal (+) ou (−) é medido no laboratório, e não há ligação simples entre os dois.
   </EntendaMelhor>
+  <DesenheEstrutura
+    client:visible
+    desafios={[
+      { nome: 'a (S)-alanina', smiles: 'C[C@H](N)C(=O)O', estereo: true, dica: 'ligue NH₂, CO₂H e CH₃ ao carbono central; ponha uma cunha ou um tracejado em uma das ligações e confira o R/S pela prioridade N > CO₂H > CH₃ > H.' },
+      { nome: 'a (R)-alanina', smiles: 'C[C@@H](N)C(=O)O', estereo: true, dica: 'é a imagem no espelho da (S): troque a cunha por tracejado.' },
+      { nome: 'o (E)-but-2-eno (os dois CH₃ em lados opostos da dupla)', smiles: 'C/C=C/C', estereo: true, dica: 'desenhe a dupla no meio e os dois CH₃ em zigue-zague, um para cima e outro para baixo.' },
+      { nome: 'o (Z)-but-2-eno (os dois CH₃ do mesmo lado da dupla)', smiles: 'C/C=C\\C', estereo: true, dica: 'os dois CH₃ ficam ambos para cima (ou ambos para baixo).' },
+    ]}
+    descricao="Exercício de desenho com estereoquímica: o enunciado pede a (S)-alanina, a (R)-alanina, o (E)-but-2-eno ou o (Z)-but-2-eno, um desafio de cada vez. Um botão abre o editor JSME; você monta a molécula, marca a configuração com cunha ou tracejado nas ligações (ou pela posição dos grupos na dupla) e toca em Conferir. O texto diz se a molécula e a configuração estão certas, ou se só a conectividade está certa e falta acertar a estereoquímica."
+  />
 </Cena>
 
 <Cena id="optica" titulo="Atividade óptica: a luz gira, e quanto">
@@ -110,8 +121,16 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Fischer.** Na <Termo id="projecao-de-fischer">projeção de Fischer</Termo>, linhas horizontais vêm na direção de quem olha e as verticais se afastam. Girar 180° no plano mantém a configuração; girar 90° ou trocar dois grupos inverte *(Solomons-10, p. 218–220, faixa do contrato)*.
 
-    **Pendente.** A atribuição (R,R) ao (+) e (S,S) ao (−) `[PENDENTE_FONTE]` na página impressa.
+    **Configuração absoluta.** Pela nomenclatura oficial, o ácido (+)-tartárico é o isômero (2R,3R) e o (−)-tartárico é o (2S,3S) *(IUPAC Blue Book, 2013, P-102.5.6.6.5.2, p. 1023)*.
   </EntendaMelhor>
+  <DesenheEstrutura
+    client:visible
+    desafios={[
+      { nome: 'o ácido (2R,3R)-tartárico, o isômero (+)', smiles: 'O[C@H]([C@@H](O)C(=O)O)C(=O)O', estereo: true, dica: 'HO₂C–CH(OH)–CH(OH)–CO₂H; os dois centros têm a mesma configuração (R,R).' },
+      { nome: 'o ácido meso-tartárico, (2R,3S)', smiles: 'O[C@H]([C@H](O)C(=O)O)C(=O)O', estereo: true, dica: 'os dois centros têm configurações opostas: um R e um S, com plano de simetria interno.' },
+    ]}
+    descricao="Exercício de desenho: o enunciado pede o ácido (2R,3R)-tartárico ou o ácido meso-tartárico (2R,3S). Um botão abre o editor JSME; você desenha a cadeia HO₂C–CH(OH)–CH(OH)–CO₂H, marca as cunhas e os tracejados dos dois centros e toca em Conferir. O texto diz se a molécula e a configuração estão certas."
+  />
 </Cena>
 
 <Cena id="outros" titulo="Além do carbono: N, P, S e eixos quirais">
@@ -123,9 +142,9 @@ import Questao from '../../components/questoes/Questao.astro';
     Quiralidade não é só do carbono. A amina inverte rápido e não se isola; fosfinas e sulfóxidos invertem devagar; alenos têm um <em>eixo</em> quiral.
   </Legenda>
   <EntendaMelhor titulo="O que está e o que falta">
-    **Texto.** Os comportamentos qualitativos seguem a seção sobre quiralidade em N, P e S *(McM7, seção 9.10, p. 314, faixa do contrato)* e o eixo quiral *(Solomons-10, p. 227, faixa do contrato)*.
+    **Texto.** Os comportamentos qualitativos seguem a seção sobre quiralidade em N, P e S *(McM7, seção 9.12, p. 314; Solomons-10, seção 5.17, p. 227)* e o eixo quiral *(Solomons-10, p. 227)*.
 
-    **Pendente.** As barreiras de inversão (kJ/mol) e o tempo de interconversão `[PENDENTE_FONTE]`.
+    **Barreiras.** Amina ≈ 25 kJ/mol *(McM7, seção 24.2, p. 920)*; fosfinas acíclicas ≈ 125–145 kJ/mol *(Chemistry LibreTexts)*; sulfóxidos ≈ 146–197 kJ/mol *(Mislow et al.)*; o tempo de interconversão varia com os substituintes e a temperatura.
 
     **Reconhecimento biológico.** Receptores são quirais e distinguem enantiômeros, como no caso da treonina; carvona e fármacos quirais ficam para uma versão futura, com valores conferidos.
   </EntendaMelhor>

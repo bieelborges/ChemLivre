@@ -4,14 +4,14 @@
   // A resposta esperada vem em SMILES e é lida pelo próprio JSME num editor invisível. Sem formulário de texto.
   import { comparar } from '../../lib/molgrafo';
 
-  interface Desafio { nome: string; smiles: string; dica?: string }
+  interface Desafio { nome: string; smiles: string; dica?: string; estereo?: boolean }
   let { desafios, descricao }: { desafios: Desafio[]; descricao: string } = $props();
   const uid = $props.id();
   const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
   let estado = $state<'fechado' | 'carregando' | 'pronto' | 'erro'>('fechado');
   let k = $state(0);
-  let resultado = $state<'' | 'certo' | 'ligacoes' | 'errado' | 'vazio'>('');
+  let resultado = $state<'' | 'certo' | 'ligacoes' | 'errado' | 'vazio' | 'estereo'>('');
   let tentativas = $state(0);
   let editor: any = null;
   let alvo: any = null;
@@ -35,7 +35,7 @@
       await carregarScript();
       const J = (window as any).JSApplet.JSME;
       const largura = Math.min(420, Math.max(260, (document.getElementById(`${uid}-caixa`)?.clientWidth ?? 360) - 4));
-      editor = new J(`${uid}-jsme`, `${largura}px`, '340px', { options: 'nocanonize,nosearchinchikey', guicolor: '#ffffff' });
+      editor = new J(`${uid}-jsme`, `${largura}px`, '340px', { options: 'nosearchinchikey', guicolor: '#ffffff' });
       alvo = new J(`${uid}-alvo`, '400px', '340px');
       (document.getElementById(`${uid}-caixa`) as any).__editor = editor; // para testes automáticos
       estado = 'pronto';
@@ -49,7 +49,11 @@
     const mol = editor.molFile();
     if (!mol || !/^\s*\d+\s*\d+/m.test(mol.split('\n')[3] ?? '') || /^\s*0\s+0/.test(mol.split('\n')[3] ?? '')) { resultado = 'vazio'; return; }
     alvo.readGenericMolecularInput(d.smiles);
-    try { resultado = comparar(mol, alvo.molFile()); } catch { resultado = 'errado'; }
+    try {
+      const v = comparar(mol, alvo.molFile());
+      // com estereo: o SMILES canônico do JSME inclui @/@@ e E/Z lidos das cunhas e ligações; igual = mesma configuração
+      resultado = v === 'certo' && d.estereo && editor.smiles() !== alvo.smiles() ? 'estereo' : v;
+    } catch { resultado = 'errado'; }
   }
   function proximo() { k = (k + 1) % desafios.length; resultado = ''; tentativas = 0; editor?.reset(); }
   function limpar() { editor?.reset(); resultado = ''; }
@@ -57,7 +61,8 @@
   const msg: Record<string, string> = {
     vazio: 'Ainda não há nada desenhado. Use as ferramentas do editor para montar a molécula.',
     certo: 'Certo! É essa molécula.',
-    ligacoes: 'O esqueleto de átomos está certo, mas confira as ligações simples e duplas.',
+    estereo: 'A conectividade está certa, mas a estereoquímica não é a pedida: confira as cunhas e os tracejados (ou a geometria da dupla).',
+    ligacoes: 'O esqueleto de átomos está certo, mas confira as ligações simples e duplas (e onde ficam as cargas).',
     errado: 'Ainda não é essa molécula: confira quantos átomos há, de quais elementos, e como estão ligados.',
   };
 </script>
@@ -84,7 +89,7 @@
       {#if resultado === 'certo' && desafios.length > 1}<button type="button" class="botao botao-secundario" onclick={proximo}>Próximo desafio</button>{/if}
     </div>
     <p class="msg" role="status">{resultado ? msg[resultado] : d.dica ?? 'Desenhe e toque em Conferir.'}{#if resultado === 'errado' && tentativas >= 2 && d.dica} Dica: {d.dica}{/if}</p>
-    <p class="legenda">A conferência compara átomos e ligações; ela não avalia a estereoquímica (cunhas) nem cargas.</p>
+    <p class="legenda">A conferência compara átomos e ligações{#if d.estereo} e também a configuração (cunhas, tracejados, E/Z){:else}; neste desafio ela não avalia a estereoquímica{/if}. As cargas formais são conferidas.</p>
   {/if}
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>

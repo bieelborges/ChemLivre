@@ -17,7 +17,7 @@ formato: visual
   DECISÕES: (1) cor de área "estrutura", emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
   (3) Âncora em SVG leve (um plano); a versão 3D com mapa eletrostático fica para depois (exigiria cargas parciais calculadas: [PENDENTE_FONTE]).
   (4) Grafia "alqueno/alquino", como o PLANO_ORGANICA. (5) O contrato juntava este módulo com acidez; mantidas 6 cenas.
-  (6) Eletronegatividade de Pauling: valores usuais, página [PENDENTE_FONTE]. (7) pKa > 16: referência fora da água pura, dito na tela.
+  (6) Eletronegatividade de Pauling (2 casas): CRC Handbook, 84ª ed., p. 9-74 (McM7 p. 36 e Solomons-10 p. 8 usam 1 casa). (7) pKa > 16: referência fora da água pura, dito na tela.
 */}
 
 import HibridizacaoGeometria from '../../components/organica-01-estrutura-e-ressonancia/HibridizacaoGeometria.svelte';
@@ -25,6 +25,7 @@ import CargaFormalContador from '../../components/organica-01-estrutura-e-resson
 import RessonanciaContribuintes from '../../components/organica-01-estrutura-e-ressonancia/RessonanciaContribuintes.svelte';
 import SimuladorSetas from '../../components/organica-01-estrutura-e-ressonancia/SimuladorSetas.svelte';
 import BalancaPka from '../../components/organica-01-estrutura-e-ressonancia/BalancaPka.svelte';
+import DesenheEstrutura from '../../components/visuais/DesenheEstrutura.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 import Estrutura from '../../components/Estrutura.astro';
 
@@ -58,8 +59,17 @@ import Estrutura from '../../components/Estrutura.astro';
 
     **Dipolo.** CCl₄ tem quatro ligações polares que se anulam pela forma tetraédrica: molécula apolar. No CHCl₃ elas não se anulam: molécula polar *(faixa do contrato: McM7, p. 35–39)*.
 
-    **Cuidado.** Eletronegatividade de Pauling: H 2,20; C 2,55; N 3,04; O 3,44; F 3,98 (valores usuais; página `[PENDENTE_FONTE]`).
+    **Cuidado.** Eletronegatividade de Pauling: H 2,20; C 2,55; N 3,04; O 3,44; F 3,98 *(CRC Handbook, 84ª ed., p. 9-74; McM7, Fig. 2.2, p. 36 usa valores a 1 casa)*.
   </EntendaMelhor>
+  <DesenheEstrutura
+    client:visible
+    desafios={[
+      { nome: 'o nitrometano com as cargas formais (N positivo e um O negativo)', smiles: 'C[N+](=O)[O-]', dica: 'CH₃ ligado ao N; o N tem uma dupla com um O e uma simples com o outro; carga + no N e − no O de ligação simples.' },
+      { nome: 'o íon amônio (N com carga +1)', smiles: '[NH4+]', dica: 'um único átomo de N com carga +1; os hidrogênios são implícitos.' },
+      { nome: 'o íon hidrônio (O com carga +1)', smiles: '[OH3+]', dica: 'um único átomo de O com carga +1.' },
+    ]}
+    descricao="Exercício de desenho com cargas formais: o enunciado pede o nitrometano com as cargas, o íon amônio ou o íon hidrônio, um desafio de cada vez. Um botão abre o editor JSME; você monta a estrutura, marca as cargas com a ferramenta de carga e toca em Conferir. A conferência compara átomos, ligações e cargas."
+  />
 </Cena>
 
 <Cena id="ressonancia" titulo="Ressonância não é equilíbrio">
@@ -77,6 +87,16 @@ import Estrutura from '../../components/Estrutura.astro';
 
     **Armadilha.** Mover um H é tautomeria: as duas espécies são reais e distintas. Neste módulo o modelo calcula as cargas de cada átomo; elas não são digitadas.
   </EntendaMelhor>
+  <DesenheEstrutura
+    client:visible
+    desafios={[
+      { nome: 'o íon acetato (qualquer uma das duas formas de ressonância)', smiles: 'CC(=O)[O-]', dica: 'CH₃–C com uma dupla para um O e uma simples para o outro, que leva a carga −.' },
+      { nome: 'o enolato do acetaldeído, na forma com a carga negativa no oxigênio', smiles: 'C=C[O-]', dica: 'CH₂=CH–O⁻.' },
+      { nome: 'o enolato do acetaldeído, na outra forma de ressonância, com a carga negativa no carbono', smiles: '[CH2-]C=O', dica: '⁻CH₂–CH=O: a dupla passa para o C=O.' },
+      { nome: 'o cátion alila', smiles: 'C=C[CH2+]', dica: 'CH₂=CH–CH₂⁺; a outra forma de ressonância é a mesma estrutura espelhada.' },
+    ]}
+    descricao="Exercício de desenho de formas de ressonância: o enunciado pede o íon acetato, o enolato do acetaldeído em cada uma das duas formas (carga no oxigênio ou no carbono) ou o cátion alila. Um botão abre o editor JSME; você desenha a forma pedida com as duplas e as cargas nos lugares certos e toca em Conferir. Duas formas equivalentes são aceitas como a mesma estrutura."
+  />
 </Cena>
 
 <Cena id="setas" titulo="Setas curvas: o idioma dos mecanismos">
@@ -136,7 +156,7 @@ import Estrutura from '../../components/Estrutura.astro';
 
     **Indutivo.** O ácido cloroacético (Ka = 1,4 × 10⁻³, pKa ≈ 2,85) é cerca de 80 vezes mais forte que o acético *(McM7, Cap. 20, p. 759)*.
 
-    **Orbital.** C–H do etino (sp, 50% de s) é bem mais ácido que C–H de alcano; só o pKa do etino (25) foi conferido: os de eteno e etano `[PENDENTE_FONTE]`.
+    **Orbital.** C–H do etino (sp, 50% de s; pKa 25) é bem mais ácido que o do eteno (sp², pKa 44) e o do etano (sp³, pKa 50) *(McM7, p. 272 e Ap. B, p. A-9; Solomons-10, Tab. 3.1, p. 113)*.
   </EntendaMelhor>
 </Cena>
 
