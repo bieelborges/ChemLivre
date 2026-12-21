@@ -28,4 +28,4 @@
 - `[PENDENTE_FONTE]` restantes (ver relatório por tipo).
 - Pequenos da Fase 5: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demo no Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada 1.
 - Equipamentos: regras em `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6; foto: `ferramentas/capturar-equipamento.mjs`.
-- **Plataforma (21/12):** menu retrátil e `/processos-seletivos` feitos; itens 4–6 e novas tarefas em `docs/planos/PLANO_PLATAFORMA.md`.
+- **Plataforma (21/12):** menu retrátil, `/processos-seletivos`, `/progresso` (local), `/trilha-por-ementa`, `/privacidade` e `/conta` feitos (7 commits, sem push). Falta o Gabriel criar o projeto Supabase (`docs/planos/SUPABASE.md`). Novas tarefas: `docs/planos/PLANO_PLATAFORMA.md`.

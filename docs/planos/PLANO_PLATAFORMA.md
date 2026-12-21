@@ -90,3 +90,21 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 - **Backend: Supabase** (detalhes e passos em `docs/planos/SUPABASE.md`). Esquema e cliente prontos; falta criar o projeto e pôr as chaves no `.env`.
 - **Item 6 (trilha por ementa/edital):** não cria módulo novo. A ementa, o plano de ensino ou o edital só **seleciona e ordena os módulos que já existem** no site; tópico sem módulo aparece como "ainda sem módulo" na lista, sem inventar conteúdo. Fica uma trilha adaptada com os materiais prontos.
 - Correção: `src/lib/progresso.ts` ainda é um stub (não guarda nada); o painel sem conta precisa primeiro implementá-lo com `localStorage`.
+
+## Resumo da execução, parte 2 (21/12/2026)
+- **Progresso local** (`24fa51f`): `progresso.ts` agora guarda em `localStorage` (módulos estudados, sequência de dias), com testes; botão "Marcar como estudado" no fim de cada módulo.
+- **Painel** (`8acc440`): `/progresso` mostra módulos estudados, dias seguidos, "continue em…" e barras por trilha. Sem conta.
+- **Trilha por ementa** (`59d4a44`): `/trilha-por-ementa`; PDF/TXT lido no navegador (pdf.js), tópicos cruzados com título, resumo e conceitos dos módulos existentes (`src/lib/trilha-por-ementa.ts`, com testes), lista tópico → módulo com "Remover", salvar só a lista de módulos. Tópico sem módulo aparece como "ainda sem módulo".
+- **Conta** (`7819ed2`): `/privacidade` (LGPD), `/conta` (link mágico; única tela com campo de texto, por necessidade), `apagar_minha_conta` no SQL. Inativo até as chaves do Supabase.
+- Estilo ReShiki anotado em `ESTILO_ILUSTRACAO.md` §12.
+
+## Novas tarefas (depois)
+1. **Gabriel:** criar o projeto Supabase, rodar os SQL, pôr as chaves no `.env`, testar o link mágico e apagar conta; revisar o texto de `/privacidade`.
+2. Sincronizar progresso local ↔ conta (mesclar sem perder) e a revisão espaçada em `revisoes`.
+3. `/equipe`: fila de conferência lida do `ROTEIRO_CONFERENCIA` e módulos em revisão, só para `papel = equipe`.
+4. Trilha por ementa: melhorar o casamento (sinônimos, conceitos dos módulos fora da Inorgânica, datas de prova → agenda de revisão); testar com ementas reais da UFSC; PDF escaneado (OCR) fica fora.
+5. Trilha por edital: botões na `/processos-seletivos` que abrem `/trilha-por-ementa` já com o tema do processo.
+6. Perfil de professor (e-mail institucional + Lattes/ORCID, verificação manual) e fila de materiais CC BY.
+7. Preencher `[PENDENTE_FONTE]` de `/processos-seletivos` (link do EUQ, editais reais) e conferir os links oficiais.
+8. Conferir no navegador: menu retrátil (foco, Esc, tema escuro), `/progresso`, `/trilha-por-ementa` com PDF real, `/conta`; rodar `auditar-ux.mjs`.
+9. Vídeo curto por módulo com comentários moderados (print 6 do plano), depois da conta.

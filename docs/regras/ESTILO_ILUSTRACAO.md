@@ -204,3 +204,6 @@ Uma página `/estilo` mostra todos os componentes juntos, nos dois modos.
 Em cada fase: mostrar lado a lado (claro, escuro e tamanho pequeno), passar pela revisão
 da seção 10 e esperar a aprovação do Gabriel. A página `/creditos` nasce junto com a
 primeira imagem de terceiros usada no site.
+
+## 12. Inspiração do ReShiki (anotada em 21/12/2026)
+Só referência visual (nada copiado): bolas e bastões com sombra suave; tabelas monoespaçadas com números alinhados; vidraria em traço fino, com a junta esmerilhada hachurada. Serve de norte para as bancadas 2D. Moléculas de módulo: gerar com `Estrutura.astro` (ReShiki headless, SVG no build).
