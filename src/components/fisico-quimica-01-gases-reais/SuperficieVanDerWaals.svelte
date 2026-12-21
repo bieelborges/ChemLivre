@@ -2,6 +2,8 @@
   // Âncora: isoterma p × Vm e curva Z × p de van der Waals, com a, b e T escolhidos; e o colapso em variáveis reduzidas.
   import { gasPorId, GASES, constantesCriticasVdw, isoterma, curvaZ, ATM, R, pressaoReduzidaVdw, zVanDerWaals } from '../../lib/fisico-quimica-01-gases-reais';
   import { trechos, polilinha, linear, logaritmica, fmt } from './grafico';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
   let { descricao }: { descricao: string } = $props();
 
   const IDS = ['Ar', 'N2', 'CH4', 'CO2', 'H2O'];
@@ -51,19 +53,25 @@
 </script>
 
 <section class="sv" data-area="redox" aria-label="Isotermas de van der Waals e fator de compressibilidade">
-  <div class="grupo" role="group" aria-label="Gás">
-    {#each IDS as i}<button type="button" class="botao botao-secundario" aria-pressed={id === i} onclick={() => { id = i; reiniciar(); }}>{gasPorId(i).formula}</button>{/each}
-  </div>
-  <div class="grupo" role="group" aria-label="Temperatura reduzida">
-    <span class="et">T / T<sub>c</sub> =</span>
-    {#each TRS as t}<button type="button" class="botao botao-secundario" aria-pressed={Tr === t} onclick={() => { Tr = t; reiniciar(); }}>{fmt(t, 1)}</button>{/each}
-    <span class="et">· T = {fmt(T, 0)} K</span>
-  </div>
-  <div class="grupo" role="group" aria-label="Variáveis">
-    <button type="button" class="botao botao-secundario" aria-pressed={modo === 'real'} onclick={() => (modo = 'real')}>Unidades reais</button>
-    <button type="button" class="botao botao-secundario" aria-pressed={modo === 'reduzido'} onclick={() => (modo = 'reduzido')}>Variáveis reduzidas</button>
-  </div>
-
+  <svg viewBox="0 0 400 156" width="100%" role="group" aria-label={descricao} class="fig bancada">
+    {#each IDS as i, k (i)}
+      <FichaSvg x={4 + k * 58} y={4} w={54} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => { id = i; reiniciar(); }} />
+    {/each}
+    <FichaSvg x={4} y={44} w={140} h={28} rotulo="Unidades reais" ativa={modo === 'real'} onescolher={() => (modo = 'real')} />
+    <FichaSvg x={152} y={44} w={140} h={28} rotulo="Variáveis reduzidas" ativa={modo === 'reduzido'} onescolher={() => (modo = 'reduzido')} />
+    {#if modo === 'real'}
+      {#if palpite === null}
+        <text x="4" y="92" class="rot">Aumentando <tspan font-style="italic">a</tspan> em 50 % (b fixo), o vale de Z &lt; 1 fica…</text>
+        {#each [['fundo', 'mais fundo'], ['igual', 'igual'], ['raso', 'mais raso']] as [k2, r], k (k2)}
+          <FichaSvg x={4 + k * 96} y={100} w={90} h={28} rotulo={r} aria={`Prever: vale ${r}`} onescolher={() => prever(k2)} />
+        {/each}
+      {:else}
+        <FichaSvg x={4} y={100} w={140} h={28} rotulo="Voltar a a × 1" onescolher={reiniciar} />
+      {/if}
+    {/if}
+    <TermometroSvg x={318} y={4} h={130} valores={TRS} atual={Tr} rotulo={(v) => `${fmt(v, 1)} Tc`} aria="Temperatura reduzida" onescolher={(v) => { Tr = v; reiniciar(); }} />
+  </svg>
+  <p class="msg">T = {fmt(T, 0)} K</p>
   <div class="paineis">
     {#if modo === 'real'}
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={descricao}>
@@ -100,18 +108,10 @@
   </div>
 
   {#if modo === 'real'}
-    {#if palpite === null}
-      <div class="grupo" role="group" aria-label="Prever o efeito de aumentar a">
-        <span class="et">Antes de ver: aumentando <em>a</em> em 50% (b fixo), o vale de Z &lt; 1 fica…</span>
-        <button type="button" class="botao botao-secundario" onclick={() => prever('fundo')}>mais fundo</button>
-        <button type="button" class="botao botao-secundario" onclick={() => prever('igual')}>igual</button>
-        <button type="button" class="botao botao-secundario" onclick={() => prever('raso')}>mais raso</button>
-      </div>
-    {:else}
+    {#if palpite !== null}
       <div class="resultado" role="status" aria-live="polite">
         <strong>{palpite === real ? 'Acertou. ' : 'Não era isso. '}Com a × 1,5, o mínimo de Z vai de {fmt(z1)} para {fmt(z15)}.</strong>
         <span>{real === 'fundo' ? 'A atração (−a/V²) reduz a pressão: quanto maior a, menor o Z.' : 'Com a maior, a temperatura relativa cai e o gás passa a condensar: a curva termina na pressão de vapor.'}</span>
-        <button type="button" class="botao botao-secundario" onclick={reiniciar}>Voltar a a × 1</button>
       </div>
     {/if}
   {:else}
@@ -120,6 +120,8 @@
 </section>
 
 <style>
+  .fig { user-select: none; }
+  .bancada { max-width: 38rem; }
   .sv { display: grid; gap: var(--espaco-3); min-width: 0; }
   .paineis { display: grid; grid-template-columns: 1fr; gap: var(--espaco-3); }
   @media (min-width: 640px) { .paineis { grid-template-columns: 1fr 1fr; } }
@@ -130,10 +132,6 @@
   .critico { fill: var(--destaque); stroke: var(--fundo, #fff); stroke-width: 1.5; }
   .exp { fill: var(--destaque); }
   .rot { font-size: 10px; fill: var(--texto); }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
-  .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .msg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>

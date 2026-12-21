@@ -2,6 +2,8 @@
   // Cena 6 (parte 1): isoterma subcrítica de vdW, patamar de Maxwell (áreas iguais) e os volumes do líquido e do vapor saturados.
   import { gasPorId, constantesCriticasVdw, isoterma, maxwellVdw, volumeMolarVanDerWaals, ATM } from '../../lib/fisico-quimica-01-gases-reais';
   import { trechos, polilinha, linear, logaritmica, fmt } from './grafico';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
   let { descricao }: { descricao: string } = $props();
   const IDS = ['Ar', 'CO2', 'H2O'];
   const TRS = [0.8, 0.9, 0.95, 0.99];
@@ -32,17 +34,20 @@
 </script>
 
 <section class="pm" data-area="redox" aria-label="Construção de Maxwell e ponto crítico">
-  <div class="grupo" role="group" aria-label="Gás">{#each IDS as i}<button type="button" class="botao botao-secundario" aria-pressed={id === i} onclick={() => mudar(() => (id = i))}>{gasPorId(i).formula}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever o patamar perto de Tc">
-      <span class="et">Isoterma em T = 0,8 T<sub>c</sub>. Antes de ver: subindo até 0,99 T<sub>c</sub>, o patamar de condensação fica…</span>
-      {#each ['mais curto', 'igual', 'mais longo'] as o}<button type="button" class="botao botao-secundario" onclick={() => { palpite = o; Tr = 0.99; }}>{o}</button>{/each}
-    </div>
-  {:else}
-    <div class="grupo" role="group" aria-label="Temperatura reduzida"><span class="et">T / T<sub>c</sub> =</span>{#each TRS as t}<button type="button" class="botao botao-secundario" aria-pressed={Tr === t} onclick={() => (Tr = t)}>{fmt(t, 2)}</button>{/each}<span class="et">· T = {fmt(T, 0)} K</span></div>
-  {/if}
-
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={descricao}>
+  <svg viewBox={`0 0 400 ${H + 84}`} role="group" aria-label={descricao} class="fig">
+    {#each IDS as i, k (i)}
+      <FichaSvg x={4 + k * 58} y={4} w={54} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => mudar(() => (id = i))} />
+    {/each}
+    {#if palpite !== null}
+      <TermometroSvg x={334} y={52} h={H - 60} valores={TRS} atual={Tr} rotulo={(v) => `${fmt(v, 2)} Tc`} aria="Temperatura reduzida" onescolher={(v) => (Tr = v)} />
+      <text x="330" y={H + 64} text-anchor="middle" class="rot">T = {fmt(T, 0)} K</text>
+    {:else}
+      <text x="4" y={H + 54} class="rot">Subindo de 0,8 a 0,99 T<tspan baseline-shift="sub" font-size="8">c</tspan>, o patamar de condensação fica…</text>
+      {#each ['mais curto', 'igual', 'mais longo'] as o, k (o)}
+        <FichaSvg x={4 + k * 90} y={H + 60} w={84} h={28} rotulo={o} aria={`Prever: patamar ${o}`} onescolher={() => { palpite = o; Tr = 0.99; }} />
+      {/each}
+    {/if}
+    <g transform="translate(0 40)">
     <line x1={ML} y1={H - MB} x2={W - MR} y2={H - MB} class="eixo" /><line x1={ML} y1={MT} x2={ML} y2={H - MB} class="eixo" />
     {#if lobos}<polygon points={lobos.a} class="lobo-a" /><polygon points={lobos.b} class="lobo-b" />{/if}
     {#each trechos(iso, 0, yMax) as t}<polyline points={polilinha(t, x, y)} class="curva" />{/each}
@@ -55,6 +60,7 @@
     <circle cx={x(c.Vc * 1e3)} cy={y(c.pc / ATM)} r="4" class="critico" />
     <text x={x(c.Vc * 1e3) + 6} y={y(c.pc / ATM) - 6} class="rot">crítico</text>
     <text x={W / 2} y={H - 6} text-anchor="middle" class="rot">V<tspan baseline-shift="sub" font-size="8">m</tspan> (dm³/mol, escala log)</text><text x="4" y="14" class="rot">p (atm)</text>
+    </g>
   </svg>
 
   {#if palpite !== null && mx}
@@ -66,17 +72,14 @@
 </section>
 
 <style>
+  .fig { user-select: none; max-width: 38rem; }
   .pm { display: grid; gap: var(--espaco-3); min-width: 0; }
-  svg { width: 100%; height: auto; max-height: 260px; }
+  svg { width: 100%; height: auto; }
   .eixo { stroke: var(--texto-secundario); stroke-width: 1.5; }
   .curva { stroke: var(--area); stroke-width: 3; fill: none; }
   .patamar { stroke: var(--destaque); stroke-width: 2.5; stroke-dasharray: 6 3; }
   .lobo-a { fill: var(--destaque); opacity: 0.3; } .lobo-b { fill: var(--area); opacity: 0.3; }
   .ponto { fill: var(--destaque); } .critico { fill: var(--texto); }
   .rot { font-size: 10px; fill: var(--texto); }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
-  .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>

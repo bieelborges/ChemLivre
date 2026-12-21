@@ -28,7 +28,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="visao" titulo="Isotermas reais e o colapso em variáveis reduzidas" ancora>
   <SuperficieVanDerWaals
     client:visible
-    descricao="Gráfico da pressão contra o volume molar numa temperatura escolhida: a curva de van der Waals, com o gás ideal tracejado e o ponto crítico marcado. Ao lado, o fator Z contra a pressão na mesma temperatura. Botões trocam o gás (Ar, N2, CH4, CO2, H2O) e a temperatura reduzida. Antes de ver, você prevê o efeito de aumentar o parâmetro a em 50%. Um botão leva às variáveis reduzidas, onde as curvas dos gases coincidem."
+    descricao="Fichas no alto escolhem o gás (Ar, N₂, CH₄, CO₂ ou H₂O) e a vista (unidades reais ou variáveis reduzidas); o termômetro ao lado tem marcas tocáveis de 1,0 a 3,0 T/Tc. Em unidades reais, à esquerda a isoterma p × Vm (com o ideal tracejado) e à direita Z × p; antes de ver, preveja se o vale de Z < 1 fica mais fundo com a × 1,5. Em variáveis reduzidas as curvas dos cinco gases coincidem."
   />
   <Legenda>
     Um gás real segue <Termo id="equacao-de-van-der-waals">van der Waals</Termo> melhor do que o <Termo id="gas-ideal">gás ideal</Termo>. Em variáveis reduzidas (dividir por p<sub>c</sub>, V<sub>c</sub>, T<sub>c</sub>) as curvas se sobrepõem: é o <Termo id="principio-dos-estados-correspondentes">princípio dos estados correspondentes</Termo>.
@@ -43,7 +43,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="ideal" titulo="Do gás ideal ao real: um volume molar">
   <CalculadorVm
     client:visible
-    descricao="Duas barras horizontais comparam o volume molar do gás ideal e o de van der Waals, para um gás, uma temperatura e uma pressão escolhidos por botões. A barra de van der Waals fica oculta até você prever se o volume real é menor, igual ou maior que o ideal. Depois aparecem o volume, o fator Z e a equação cúbica resolvida."
+    descricao="Fichas escolhem o gás (CO₂, Ar, N₂ ou CH₄); arraste o pistão do cilindro para 500, 100, 10 ou 1 atm e toque numa marca do termômetro (300, 500 ou 800 K). Duas barras comparam o volume molar ideal com o de van der Waals, que fica oculto até você prever se é menor, igual ou maior."
   />
   <Legenda>
     Em pressão baixa os dois volumes coincidem. Em pressão alta o real se afasta: menor se a atração vence, maior se o <Termo id="volume-excluido">volume excluído</Termo> vence.
@@ -59,7 +59,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CurvaZ
     client:visible
     modo="z"
-    descricao="Gráfico do fator de compressibilidade Z contra a pressão para um gás e uma temperatura escolhidos por botões, com a linha Z igual a 1 tracejada. A curva de van der Waals fica oculta até você prever se, na pressão máxima do gráfico, Z é menor, igual ou maior que 1."
+    descricao="Fichas escolhem o gás e o termômetro ao lado tem quatro marcas (0,8 a 3 Tc). O gráfico mostra Z contra a pressão, com a reta Z = 1 do gás ideal; a curva só aparece depois de você prever, no próprio desenho, se Z fica menor, igual ou maior que 1 na pressão mais alta."
   />
   <Legenda>
     O <Termo id="fator-de-compressibilidade">fator Z</Termo> vale 1 para o ideal. Começa descendo (atração) e, em pressões altas, sobe (repulsão). A temperatura alta apaga o vale.
@@ -75,7 +75,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CurvaZ
     client:visible
     modo="virial"
-    descricao="À esquerda, o fator Z contra a pressão para um gás e uma temperatura tabelada: a curva de van der Waals em linha cheia e a equação virial truncada em B(T) tracejada. À direita, o segundo coeficiente virial B contra a temperatura: pontos tabelados de Atkins, a curva B igual a b menos a sobre RT de van der Waals e a linha vertical da temperatura de Boyle experimental."
+    descricao="Fichas escolhem o gás e o termômetro traz as temperaturas tabeladas. À esquerda, Z × p de van der Waals e do virial truncado em B(T); à direita, B contra T com os pontos de Atkins e a temperatura de Boyle."
   />
   <Legenda>
     A <Termo id="equacao-virial">equação virial</Termo> escreve Z = 1 + B/V<sub>m</sub> + …. B muda de negativo para positivo na <Termo id="temperatura-de-boyle">temperatura de Boyle</Termo>, onde o gás parece ideal por uma faixa maior de pressões.
@@ -90,7 +90,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="vdw" titulo="Volume excluído e atração">
   <AtracaoERepulsao
     client:visible
-    descricao="Duas esferas representam duas moléculas, com o círculo tracejado do volume que uma veta à outra e o raio efetivo calculado de b. Botões escolhem o gás, o volume molar em múltiplos de b e a temperatura. Antes de ver, você prevê se a pressão de van der Waals fica abaixo, igual ou acima da ideal. Depois aparecem quatro barras: ideal, com volume excluído, atração e van der Waals."
+    descricao="Fichas escolhem o gás (Ar, CO₂ ou H₂O); arraste o pistão para Vm de 1,5 b a 30 b e toque numa marca do termômetro (200, 300 ou 600 K). Duas moléculas com o volume excluído tracejado; preveja no desenho se a pressão fica abaixo, igual ou acima da ideal e veja as barras dos termos ideal, repulsivo e atrativo."
   />
   <Legenda>
     Duas correções ao ideal: o <Termo id="volume-excluido">volume excluído</Termo> (b) aumenta a pressão; a atração (a) a diminui, em proporção a 1/V<sub>m</sub>². Cada uma vence numa condição diferente.
@@ -105,7 +105,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="critico" titulo="Ponto crítico, Maxwell e Z crítico">
   <PontoCriticoMaxwell
     client:visible
-    descricao="Isoterma de van der Waals abaixo da temperatura crítica, com um laço. Uma linha horizontal tracejada, o patamar de Maxwell, une o volume do líquido ao do vapor, e as duas regiões do laço acima e abaixo dela estão sombreadas com áreas iguais. Antes de ver, você prevê se o patamar fica mais curto, igual ou mais longo ao subir a temperatura de 0,8 para 0,99 da crítica. Botões depois trocam a temperatura e o gás."
+    descricao="Fichas escolhem o gás (Ar, CO₂ ou H₂O). A isoterma em 0,8 Tc mostra o patamar de condensação e as duas áreas iguais de Maxwell; preveja no desenho se o patamar fica mais curto, igual ou mais longo em 0,99 Tc. Depois, o termômetro ao lado (0,80 a 0,99 Tc) troca a isoterma."
   />
   <CompararZc
     client:visible

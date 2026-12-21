@@ -2,6 +2,9 @@
   // Cena 5: p = RT/(Vm − b) − a/Vm². Barras com a pressão ideal, o termo repulsivo e o atrativo, mais as duas esferas do volume excluído.
   import { gasPorId, pressaoVanDerWaals, raioDeB, ATM, R } from '../../lib/fisico-quimica-01-gases-reais';
   import { fmt } from './grafico';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   let { descricao }: { descricao: string } = $props();
   const IDS = ['Ar', 'CO2', 'H2O'];
   const RAZOES = [1.5, 2, 3, 5, 10, 30];
@@ -28,24 +31,31 @@
 </script>
 
 <section class="ar" data-area="redox" aria-label="Volume excluído e atração em van der Waals">
-  <div class="grupo" role="group" aria-label="Gás">{#each IDS as i}<button type="button" class="botao botao-secundario" aria-pressed={id === i} onclick={() => mudar(() => (id = i))}>{gasPorId(i).formula}</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="Volume molar em múltiplos de b"><span class="et">V<sub>m</sub> =</span>{#each RAZOES as q}<button type="button" class="botao botao-secundario" aria-pressed={razao === q} onclick={() => mudar(() => (razao = q))}>{fmt(q, 1)} b</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="Temperatura"><span class="et">T =</span>{#each TS as t}<button type="button" class="botao botao-secundario" aria-pressed={T === t} onclick={() => mudar(() => (T = t))}>{t} K</button>{/each}</div>
-
-  <svg viewBox="0 0 320 100" role="img" aria-label={descricao}>
-    <circle cx="60" cy="48" r={rp} class="mol" /><circle cx={60 + 2 * rp} cy="48" r={rp} class="mol" />
-    <circle cx="60" cy="48" r={2 * rp} class="excl" />
-    <text x="160" y="40" class="rot">raio efetivo ≈ {fmt(r, 0)} pm</text>
-    <text x="160" y="58" class="rot">(de b ≈ 4·V<tspan baseline-shift="sub" font-size="8">molécula</tspan>·N<tspan baseline-shift="sub" font-size="8">A</tspan>)</text>
-    <text x="160" y="76" class="rot">círculo tracejado: volume vetado ao centro da outra</text>
+  <svg viewBox="0 0 340 280" width="100%" role="group" aria-label={descricao} class="fig">
+    {#each IDS as i, k (i)}
+      <FichaSvg x={6 + k * 64} y={4} w={58} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => mudar(() => (id = i))} />
+    {/each}
+    <text x="6" y="50" class="rot">V<tspan baseline-shift="sub" font-size="8">m</tspan> em múltiplos de b: arraste o pistão ↔</text>
+    <PistaoSvg x={6} y={58} w={236} h={44} valores={RAZOES} atual={razao} rotulo={(q) => `${fmt(q, 1)} b`} aria="Pistão: volume molar em múltiplos de b" onescolher={(q) => mudar(() => (razao = q))} />
+    <TermometroSvg x={282} y={30} h={110} valores={TS} atual={T} onescolher={(v) => mudar(() => (T = v))} />
+    <g transform="translate(0 132)">
+      <circle cx="50" cy="44" r={rp * 0.6} class="mol" /><circle cx={50 + 1.2 * rp} cy="44" r={rp * 0.6} class="mol" />
+      <circle cx="50" cy="44" r={1.2 * rp} class="excl" />
+      <text x="130" y="30" class="rot">raio efetivo ≈ {fmt(r, 0)} pm</text>
+      <text x="130" y="46" class="rot">(de b ≈ 4·V<tspan baseline-shift="sub" font-size="8">molécula</tspan>·N<tspan baseline-shift="sub" font-size="8">A</tspan>)</text>
+      <text x="130" y="62" class="rot">tracejado: volume vetado ao centro da outra</text>
+    </g>
+    {#if palpite === null}
+      <text x="6" y="222" class="rot forte">Antes de ver: com os dois efeitos, a pressão fica… da ideal</text>
+      {#each ['abaixo', 'igual', 'acima'] as o, k (o)}
+        <FichaSvg x={6 + k * 92} y={232} w={86} h={30} rotulo={o} aria={`Prever: ${o} da ideal`} onescolher={() => (palpite = o)} />
+      {/each}
+    {:else}
+      <text x="6" y="236" class="rot forte">{palpite === real ? 'Acertou!' : 'Não era isso.'} A pressão ficou {real} da ideal.</text>
+    {/if}
   </svg>
 
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever a pressão de van der Waals">
-      <span class="et">Antes de ver: com os dois efeitos, a pressão fica… da ideal</span>
-      {#each ['abaixo', 'igual', 'acima'] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o)}>{o}</button>{/each}
-    </div>
-  {:else}
+  {#if palpite !== null}
     <ul class="barras" role="list">
       {#each barras as b}
         <li><span class="nome">{b.nome}</span><span class="trilho"><span class={`preench ${b.cls}`} style={`width:${Math.min(100, (Math.abs(b.v) / topo) * 100)}%`}></span></span><span class="val">{b.v < 0 ? '−' : ''}{fmt(Math.abs(b.v), Math.abs(b.v) < 10 ? 2 : 0)} atm</span></li>
@@ -60,14 +70,11 @@
 
 <style>
   .ar { display: grid; gap: var(--espaco-3); min-width: 0; }
-  svg { width: 100%; height: auto; max-height: 130px; }
+  .fig { width: 100%; max-width: 38rem; height: auto; user-select: none; }
+  .forte { font-weight: 600; }
   .mol { fill: var(--area); opacity: 0.85; }
   .excl { fill: none; stroke: var(--texto-secundario); stroke-dasharray: 4 3; stroke-width: 1.5; }
-  .rot { font-size: 10.5px; fill: var(--texto); }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
-  .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+  .rot { font-size: 9.5px; fill: var(--texto); }
   .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .barras li { display: grid; grid-template-columns: minmax(7rem, 12rem) 1fr 6rem; gap: var(--espaco-2); align-items: center; font-size: var(--tamanho-rotulo); }
   .trilho { display: block; background: var(--area-suave); border-radius: 4px; height: 14px; }

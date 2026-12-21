@@ -2,6 +2,8 @@
   // Cenas 3 e 4: Z × p de um gás real (vdW) contra o ideal; no modo "virial", também o virial truncado em B(T) e a B(T) tabelada.
   import { gasPorId, constantesCriticasVdw, curvaZ, zVirialB, segundoViriaisVdw, ATM, R } from '../../lib/fisico-quimica-01-gases-reais';
   import { trechos, polilinha, linear, fmt } from './grafico';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
   let { descricao, modo }: { descricao: string; modo: 'z' | 'virial' } = $props();
 
   const virial = $derived(modo === 'virial');
@@ -44,11 +46,21 @@
 </script>
 
 <section class="cz" data-area="redox" aria-label={virial ? 'Expansão virial e temperatura de Boyle' : 'Fator de compressibilidade'}>
-  <div class="grupo" role="group" aria-label="Gás">{#each ids as i}<button type="button" class="botao botao-secundario" aria-pressed={id === i} onclick={() => mudar(() => { id = i; Tsel = null; })}>{gasPorId(i).formula}</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="Temperatura"><span class="et">T =</span>{#each opcoesT as t}<button type="button" class="botao botao-secundario" aria-pressed={T === t} onclick={() => mudar(() => (Tsel = t))}>{t} K</button>{/each}</div>
-
   <div class="paineis">
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={descricao}>
+    <svg viewBox={`0 0 400 ${H + (virial ? 40 : 84)}`} role="group" aria-label={descricao} class="fig">
+      {#each ids as i, k (i)}
+        <FichaSvg x={4 + k * 56} y={4} w={52} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => mudar(() => { id = i; Tsel = null; })} />
+      {/each}
+      <TermometroSvg x={334} y={48} h={H - 50} valores={opcoesT} atual={T} onescolher={(v) => mudar(() => (Tsel = v))} />
+      {#if !virial}
+        {#if palpite === null}
+          <text x="4" y={H + 58} class="rot">A {fmt(pMax / ATM, 0)} atm, Z fica…</text>
+          {#each ['menor', 'igual', 'maior'] as o, k (o)}
+            <FichaSvg x={130 + k * 66} y={H + 42} w={62} h={30} rotulo={`${o} que 1`} fonte={9} aria={`Prever: Z ${o} que 1`} onescolher={() => (palpite = o)} />
+          {/each}
+        {/if}
+      {/if}
+      <g transform="translate(0 40)">
       <line x1={ML} y1={H - MB} x2={W - MR} y2={H - MB} class="eixo" /><line x1={ML} y1={MT} x2={ML} y2={H - MB} class="eixo" />
       <line x1={ML} y1={yz(1)} x2={W - MR} y2={yz(1)} class="ideal" />
       {#if palpite !== null || virial}
@@ -57,6 +69,7 @@
       {/if}
       <text x={W - MR} y={yz(1) - 4} text-anchor="end" class="rot">Z = 1 (ideal)</text>
       <text x={W / 2} y={H - 6} text-anchor="middle" class="rot">p (atm)</text><text x="4" y="14" class="rot">Z</text>
+      </g>
     </svg>
     {#if virial}
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Segundo coeficiente virial B contra a temperatura: pontos de Atkins e a curva de van der Waals, que cruza zero na temperatura de Boyle">
@@ -72,12 +85,7 @@
 
   {#if virial}
     <p class="msg"><span class="amostra a1"></span> vdW: B = b − a/RT · <span class="amostra a2"></span> virial truncado em B(T) · pontos: B tabelado (Atkins, Tab. 1.4, p. 991). T<sub>B</sub> de vdW (a/Rb) = {fmt(crit.TB, 0)} K{g.TB !== null ? `; experimental ${fmt(g.TB, 1)} K (Tab. 1.5)` : ''}.</p>
-  {:else if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever Z em alta pressão">
-      <span class="et">Antes de ver: a {fmt(pMax / ATM, 0)} atm, o gás tem Z…</span>
-      {#each ['menor', 'igual', 'maior'] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o)}>{o} que 1</button>{/each}
-    </div>
-  {:else}
+  {:else if palpite !== null}
     <div class="resultado" role="status" aria-live="polite">
       <strong>{palpite === real ? 'Acertou. ' : 'Não era isso. '}No fim da curva, Z = {fmt(fim)}.</strong>
       <span>{cond ? 'Abaixo de T_c o gás condensa: a curva termina na pressão de vapor.' : fim < 1 ? 'Z < 1: a atração domina nesta temperatura e pressão.' : 'Z > 1: o volume excluído domina (repulsão), típico de T alta ou de moléculas pequenas.'}</span>
@@ -87,6 +95,7 @@
 
 <style>
   .cz { display: grid; gap: var(--espaco-3); min-width: 0; }
+  .fig { user-select: none; max-width: 38rem; }
   .paineis { display: grid; grid-template-columns: 1fr; gap: var(--espaco-3); }
   @media (min-width: 640px) { .paineis:has(svg + svg) { grid-template-columns: 1fr 1fr; } }
   svg { width: 100%; height: auto; }
@@ -98,10 +107,6 @@
   .rot { font-size: 10px; fill: var(--texto); }
   .amostra { display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; }
   .a1 { border-color: var(--area); } .a2 { border-color: var(--destaque); border-top-style: dashed; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
-  .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .msg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>
