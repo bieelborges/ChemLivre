@@ -47,6 +47,9 @@ Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a pr
 - [x] Rodar `node ferramentas/auditar-ux.mjs` (21/12: 218 achados; `nested-interactive` corrigido). Restam: foco invisível no Tab em elementos SVG (20), tabela rolável sem teclado em `/organica/estereoquimica`, alvos pequenos, `landmark-unique`.
 - [x] Foco invisível no Tab em SVG (21/12): era falso positivo do medidor (foco desenhado no traço de um filho SVG); `auditar-ux.mjs` agora reconhece regras `:focus-visible`. 20 → 0. Também: tabela rolável de `/organica/estereoquimica` com teclado e alvo de "Reportar erro" ≥ 44 px. Auditoria refeita 21/12 após alvos de 44 px e seções com nome repetido virando grupos.
 
+## B2. Radar de eventos (ideia de 21/12/2026)
+- [ ] `docs/planos/RADAR_DE_EVENTOS.md`: página estática com congressos e encontros (SBQ Sul etc.), pontos no Lattes pelo edital UDESC como exemplo. Antes de construir: o Gabriel manda os links oficiais dos primeiros eventos.
+
 ## C. Dependem do Gabriel
 - Conferir no navegador os pilotos e equipamentos (lista no `PONTO_DE_PARADA.md`).
 - Decidir o livro da M4 Qualitativa; decidir se a Calibração ganha padrões arrastáveis.
