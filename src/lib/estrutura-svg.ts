@@ -1,6 +1,6 @@
 // estrutura-svg.ts — desenha uma estrutura (SMILES) em SVG no build, com o ReShiki (MIT/Apache-2.0).
 // O WASM (~18 MB) roda só no Node; o aluno recebe apenas o SVG.
-// Imagens prontas: `npm run estruturas` grava cada SVG em imagens_terceiros/estruturas/<hash>.svg (lista em indice.json);
+// Imagens prontas: `npm run estruturas` grava cada SVG em public/img/estruturas/<hash>.svg (lista em indice.json);
 // o build lê o arquivo e só chama o ReShiki para o que ainda não foi gerado.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -18,7 +18,7 @@ function iniciar() {
   return pronto;
 }
 
-export const PASTA_ESTRUTURAS = join(process.cwd(), 'imagens_terceiros/estruturas');
+export const PASTA_ESTRUTURAS = join(process.cwd(), 'public/img/estruturas');
 export const arquivoDaEstrutura = (smiles: string) => join(PASTA_ESTRUTURAS, `${createHash('sha1').update(smiles).digest('hex').slice(0, 10)}.svg`);
 const medir = (svg: string) => {
   const [, , largura, altura] = (svg.match(/viewBox="([^"]+)"/)?.[1] ?? '0 0 80 60').split(/\s+/).map(Number);

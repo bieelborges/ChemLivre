@@ -1,20 +1,26 @@
 ---
 // Estrutura.astro — fórmula estrutural 2D gerada no build a partir de SMILES (ReShiki).
 // Uso: <Estrutura smiles="CC(=O)O" nome="ácido acético" legenda="pKa 4,76" />
+//      <Estrutura imagem="cafeina-3d.svg" nome="Cafeína" />  (arquivo exportado do app ReShiki, em public/img/estruturas/)
 import { estruturaSvg } from '../lib/estrutura-svg';
 interface Props {
-  smiles: string;
+  smiles?: string;
+  /** Arquivo em public/img/estruturas/ (3D, estilo de publicação etc.); tem prioridade sobre o SMILES. */
+  imagem?: string;
+  /** Largura em px do desenho exportado (só com `imagem`). */
+  largura?: number;
   nome: string;
   legenda?: string;
   /** px por unidade do viewBox; igual para todas, para as ligações terem o mesmo comprimento. */
   escala?: number;
 }
-const { smiles, nome, legenda, escala = 1.6 } = Astro.props;
-const { svg, largura } = await estruturaSvg(smiles);
+const { smiles, imagem, largura: larguraImg = 260, nome, legenda, escala = 1.6 } = Astro.props;
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { svg, largura } = imagem || !smiles ? { svg: '', largura: larguraImg / escala } : await estruturaSvg(smiles);
 ---
 
 <figure class="estrutura" style={`--largura:${(largura * escala).toFixed(0)}px`}>
-  <div class="desenho" role="img" aria-label={`Fórmula estrutural: ${nome}`} set:html={svg} />
+  {imagem ? <img class="foto" src={`${BASE}/img/estruturas/${imagem}`} alt={`Estrutura de ${nome}`} width={larguraImg} loading="lazy" /> : <div class="desenho" role="img" aria-label={`Fórmula estrutural: ${nome}`} set:html={svg} />}
   <figcaption><strong>{nome}</strong>{legenda && <span>{legenda}</span>}</figcaption>
 </figure>
 
@@ -33,6 +39,7 @@ const { svg, largura } = await estruturaSvg(smiles);
     height: auto;
     max-width: 100%;
   }
+  .foto { display: block; max-width: 100%; height: auto; border-radius: var(--raio-sm); }
   figcaption {
     display: flex;
     flex-direction: column;
