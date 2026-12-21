@@ -14,10 +14,31 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 
 ## A2. Bancadas das trilhas novas (pedido de 21/12/2026; depois da seção A)
 Seguir `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (referência: Bancada 1, Co(acac)₃ + UV-Vis) e a manipulação direta do molde (`CarnotMaquina.svelte`). Uma bancada por sessão; escopo e dados com fonte antes de construir.
-- [ ] Orgânica: levantar experimentos clássicos das trilhas e escolher as bancadas.
-- [ ] Físico-Química: idem.
-- [ ] Química Geral: idem.
-- [ ] Bioquímica: idem.
+Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a proposta inicial (experimentos clássicos de graduação ligados aos módulos); cada um ainda precisa de briefing em `docs/briefings/` (molde `_modelo.md`) com dados de livro e página.
+- **Orgânica** (3 briefings prontos + 2 novos)
+  - [ ] Síntese do AAS (`bancada-organica-sintese-aas.md`)
+  - [ ] Extração ácido-base (`bancada-organica-extracao-acido-base.md`)
+  - [ ] Condensação aldólica cruzada (`bancada-organica-aldolica-cruzada.md`)
+  - [ ] Novo: esterificação de Fischer (acetato de isoamila), refluxo e destilação
+  - [ ] Novo: recristalização da acetanilida e ponto de fusão (pureza)
+- **Físico-Química** (3 prontos + 2 novos)
+  - [ ] Cinética e Arrhenius (`bancada-fq-cinetica-arrhenius.md`)
+  - [ ] Corrosão galvânica (`bancada-fq-corrosao-galvanica.md`)
+  - [ ] Diagrama ternário (`bancada-fq-diagrama-ternario.md`)
+  - [ ] Novo: calorimetria (constante do calorímetro e entalpia de neutralização)
+  - [ ] Novo: crioscopia (massa molar pelo abaixamento do ponto de congelamento)
+- **Química Geral** (5 novos)
+  - [ ] Medidas, algarismos significativos e densidade (liga QG 1)
+  - [ ] Ciclo do cobre: estequiometria e rendimento
+  - [ ] Volume molar de gás: Mg + HCl com coleta de H₂ (liga QG 4)
+  - [ ] Reações em solução: precipitação e condutividade (liga QG 3)
+  - [ ] Teste de chama e espectros de linhas
+- **Bioquímica** (1 pronto + 4 novos)
+  - [ ] Cinética enzimática (`bancada-bioquimica-cinetica-enzimatica.md`)
+  - [ ] Novo: titulação da glicina (pKa e pI; liga Bioquímica 1)
+  - [ ] Novo: isolamento da caseína do leite no ponto isoelétrico
+  - [ ] Novo: dosagem de proteínas (biureto ou Bradford) com curva de calibração
+  - [ ] Novo: cromatografia de aminoácidos em papel com ninidrina
 
 ## B. Qualidade e conteúdo
 - [x] (20/12, sessão do app) Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
