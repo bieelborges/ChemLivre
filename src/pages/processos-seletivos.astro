@@ -1,6 +1,6 @@
 ---
 // processos-seletivos.astro — mapa estático: categorias de seleção e onde achar o edital oficial.
-// Estado: estrutura apenas. Números de questões e editais específicos aguardam fonte ([PENDENTE_FONTE]).
+// Estado: estrutura + fontes oficiais indicadas pelo Gabriel (21/12/2026). Números de questões e editais específicos de pós ainda aguardam fonte ([PENDENTE_FONTE]).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
 
@@ -8,7 +8,7 @@ const categorias = [
   {
     id: 'pos',
     nome: 'Pós-graduação',
-    resumo: 'Seleções de mestrado e doutorado: cada programa publica o próprio edital, com prova, análise de currículo e projeto.',
+    resumo: 'Seleções de mestrado e doutorado: cada programa publica o próprio edital. Em geral usam o EUQ como prova e somam a prova de títulos (análise de currículo).',
     fontes: [
       { rotulo: 'CAPES (agência que avalia os programas)', href: 'https://www.gov.br/capes/pt-br' },
       { rotulo: 'CNPq (bolsas e Plataforma Lattes)', href: 'https://www.gov.br/cnpq/pt-br' },
@@ -19,7 +19,7 @@ const categorias = [
     id: 'euq',
     nome: 'Exame Unificado de Química (EUQ)',
     resumo: 'Prova única usada por vários programas de pós-graduação em Química como etapa de seleção.',
-    fontes: [{ rotulo: 'Edital e calendário: página oficial do EUQ', href: '[PENDENTE_FONTE]' }],
+    fontes: [{ rotulo: 'Página oficial do EUQ (Sociedade Brasileira de Química)', href: 'https://euq.sbq.org.br' }],
     trilhas: ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'analitica'],
   },
   {
@@ -29,6 +29,8 @@ const categorias = [
     fontes: [
       { rotulo: 'Anvisa', href: 'https://www.gov.br/anvisa/pt-br' },
       { rotulo: 'Petrobras', href: 'https://petrobras.com.br' },
+      { rotulo: 'Exemplo de prova: Professor de Química (FGV), caderno objetivo em PDF', href: 'https://conhecimento.fgv.br/sites/default/files/concursos/professor-de-quimicacns116-tipo-1.pdf' },
+      { rotulo: 'Exemplo de prova: Professor de Química (CEV/UECE), 80 questões, em PDF', href: 'https://www.cev.uece.br/wp-content/uploads//2021/10/seduccod13gab2.pdf' },
     ],
     trilhas: ['quimica-geral', 'analitica', 'instrumental', 'organica'],
   },

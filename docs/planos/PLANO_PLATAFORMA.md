@@ -78,7 +78,7 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 
 ## Novas tarefas
 1. Conferir no navegador o menu retrátil (foco, Esc, tema escuro) e rodar `auditar-ux.mjs` com `astro preview`.
-2. Achar o link oficial do EUQ e os editais reais de 2–3 programas de pós; trocar os `[PENDENTE_FONTE]`.
+2. [parcial 21/12] Link oficial do EUQ (https://euq.sbq.org.br) posto, além de duas provas de concurso de exemplo (FGV e CEV/UECE), dados pelo Gabriel; os editais de pós usam o EUQ e prova de títulos. Faltam editais reais de 2–3 programas de pós. Demo do ReShiki para consulta: https://reshiki.com/demo/.
 3. Decidir o backend (ex.: Supabase ou Cloudflare D1 + login) antes do painel do aluno; definir o que fica só no navegador (`localStorage`) como versão 0 de `/painel`, sem conta.
 4. `/painel` v0 sem conta: módulo em andamento e sequência de dias a partir do `progresso` atual.
 5. Texto de privacidade/LGPD antes de qualquer upload de documento do aluno.
