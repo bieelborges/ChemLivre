@@ -21,7 +21,7 @@
 </script>
 
 <!-- ai-design-check-ignore-next-line sentence-case -- Ehrenfest é nome próprio -->
-<section class="bloco fq4" data-area="redox" aria-label="Classificação de Ehrenfest">
+<section role="group" class="bloco fq4" data-area="redox" aria-label="Classificação de Ehrenfest">
   <svg viewBox="0 0 400 {palpite === null ? 100 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     <FichaSvg x={4} y={4} w={190} h={30} rotulo="Fusão do gelo" ativa={ordem === 1} onescolher={() => mudar(() => (ordem = 1))} />
     <FichaSvg x={200} y={4} w={190} h={30} rotulo="Segunda ordem (esquemática)" ativa={ordem === 2} onescolher={() => mudar(() => (ordem = 2))} />

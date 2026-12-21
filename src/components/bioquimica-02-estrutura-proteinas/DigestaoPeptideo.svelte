@@ -20,7 +20,7 @@
   const W = 340, dx = 44;
 </script>
 
-<section class="bloco bq2" data-area="acidos" aria-label="Edman e digestão de peptídeos">
+<section role="group" class="bloco bq2" data-area="acidos" aria-label="Edman e digestão de peptídeos">
   <svg viewBox="0 0 400 {palpite === null ? 146 : 94}" width="100%" role="group" aria-label="Peptídeo, reagente e previsão" class="palco">
     <text x="4" y="22" class="rot">peptídeo</text>
     {#each PEPTIDEOS as p, i (i)}

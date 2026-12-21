@@ -16,7 +16,7 @@
   const x = (v: number) => ML + (v / F(MEIOS[1].eps)) * (W - ML - MR);
 </script>
 
-<section class="bloco bq1" data-area="acidos" aria-label="Água e blindagem eletrostática">
+<section role="group" class="bloco bq1" data-area="acidos" aria-label="Água e blindagem eletrostática">
   <svg viewBox="0 0 400 {palpite === null ? 102 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     {#each MEIOS as o, i (o.id)}
       <FichaSvg x={4 + (i % 99) * 196} y={4 + Math.floor(i / 99) * 36} w={190} h={30} rotulo={o.n} fonte={9.5} ativa={mi === i} onescolher={() => (mi = i)} />

@@ -19,7 +19,7 @@
   const texto = $derived(passo === 1 ? reacao.molecular : passo === 2 ? reacao.ionica_completa : liquida);
 </script>
 
-<section class="eq" data-area="solidos" aria-label="Equação molecular, iônica completa e iônica líquida">
+<section role="group" class="eq" data-area="solidos" aria-label="Equação molecular, iônica completa e iônica líquida">
   <svg viewBox="0 0 340 150" width="100%" role="group" aria-label={descricao} class="fig">
     {#each lista as r, k (r.id)}
       <FichaSvg x={6 + k * 112} y={4} w={106} h={28} rotulo={CURTO[r.id] ?? r.nome} fonte={9.5} aria={r.nome} ativa={reacao.id === r.id} onescolher={() => (escolhida = r.id)} />

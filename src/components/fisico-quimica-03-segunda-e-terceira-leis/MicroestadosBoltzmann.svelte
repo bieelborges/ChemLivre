@@ -24,7 +24,7 @@
 </script>
 
 <!-- ai-design-check-ignore-next-line sentence-case -- Carnot e Boltzmann são nomes próprios -->
-<section class="bloco fq3" data-area="redox" aria-label="Microestados de Boltzmann">
+<section role="group" class="bloco fq3" data-area="redox" aria-label="Microestados de Boltzmann">
   <svg viewBox="0 0 {W} {H + 132}" width="100%" role="group" aria-label={descricao} class="fig">
     <text x="10" y="12" class="rot">toque numa partícula para passá-la à outra metade</text>
     <rect x="16" y="16" width="140" height="104" rx="6" class="cx" /><rect x="176" y="16" width="140" height="104" rx="6" class="cx" />

@@ -21,7 +21,7 @@
   const dx = $derived(mig === 'catodo' ? -1 : mig === 'anodo' ? 1 : 0);
 </script>
 
-<section class="bloco bq1" data-area="acidos" aria-label="Eletroforese">
+<section role="group" class="bloco bq1" data-area="acidos" aria-label="Eletroforese">
   <svg viewBox="0 0 400 {palpite === null ? 158 : 100}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     {#each ESPECIES as o, i (o.id)}
       <FichaSvg x={4 + (i % 99) * 80} y={4 + Math.floor(i / 99) * 36} w={74} h={30} rotulo={o.n} fonte={9.5} ativa={ei === i} onescolher={() => mudar(() => (ei = i))} />

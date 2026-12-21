@@ -12,7 +12,7 @@
   const linhas = [P.slice(0, 3), P.slice(3, 6), P.slice(6, 9)];
 </script>
 
-<section class="ghs" data-area="solidos" aria-label="Pictogramas do GHS">
+<section role="group" class="ghs" data-area="solidos" aria-label="Pictogramas do GHS">
   {#each linhas as linha, i (i)}
     <ul class="linha">
       {#each linha as p (p.id)}

@@ -64,7 +64,7 @@
   const marcado = (id: string) => (modo === 'equilibrio' ? (id === ac ? 'HA' : id === ba ? 'B⁻' : '') : id === par.acido_forte ? '↑ mais' : id === par.acido_fraco ? '↓ menos' : '');
 </script>
 
-<section class="bal" data-area="estrutura" aria-label={modo === 'ario' ? 'Por que um ácido é mais forte' : 'Balança de pKa'}>
+<section role="group" class="bal" data-area="estrutura" aria-label={modo === 'ario' ? 'Por que um ácido é mais forte' : 'Balança de pKa'}>
   <svg bind:this={svgN} viewBox="0 0 360 300" role="group" aria-label={descricao} onpointermove={move} onpointerup={solta} onpointercancel={solta}>
     <rect x="2" y="2" width="356" height="296" rx="8" class="palco" />
     <!-- escala vertical de pKa: em cima, ácidos fortes -->

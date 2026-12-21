@@ -21,7 +21,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="bloco fq4" data-area="redox" aria-label="Clausius–Clapeyron">
+<section role="group" class="bloco fq4" data-area="redox" aria-label="Clausius–Clapeyron">
   <svg viewBox="0 0 400 {palpite === null ? 100 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     <FichaSvg x={4} y={4} w={130} h={30} rotulo="Vaporização" ativa={modo === 'vap'} onescolher={() => mudar(() => (modo = 'vap'))} />
     <FichaSvg x={140} y={4} w={130} h={30} rotulo="Sublimação" ativa={modo === 'sub'} onescolher={() => mudar(() => (modo = 'sub'))} />

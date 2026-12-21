@@ -24,7 +24,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="bloco fq3" data-area="redox" aria-label="Trabalho máximo de uma reação">
+<section role="group" class="bloco fq3" data-area="redox" aria-label="Trabalho máximo de uma reação">
   <svg viewBox="0 0 400 {palpite === null ? 170 : 110}" width="100%" role="group" aria-label="Reação e temperatura" class="palco">
     {#each OPC as o, i (o.id)}
       <FichaSvg x={4} y={8 + i * 40} w={180} h={32} rotulo={o.rot} ativa={oi === i} onescolher={() => mudar(() => (oi = i))} />

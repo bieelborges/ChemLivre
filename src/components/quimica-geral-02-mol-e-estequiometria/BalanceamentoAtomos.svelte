@@ -16,7 +16,7 @@
   const ajustar = (i: number, d: number) => { coefs[i] = Math.min(9, Math.max(1, coefs[i] + d)); };
 </script>
 
-<section class="bal" data-area="solidos" aria-label="Balanceamento por contagem de átomos">
+<section role="group" class="bal" data-area="solidos" aria-label="Balanceamento por contagem de átomos">
   <div class="grupo" role="group" aria-label="Reação">
     {#each REACOES as r (r.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={id === r.id} onclick={() => mudar(r.id)}>{r.nome}</button>

@@ -17,7 +17,7 @@
   function responder(o: string) { palpite = o; if (modo === 'modulacao') pH = 7.2; }
 </script>
 
-<section class="bloco bq2" data-area="acidos" aria-label="Curvas de ligação de oxigênio">
+<section role="group" class="bloco bq2" data-area="acidos" aria-label="Curvas de ligação de oxigênio">
   <svg viewBox="0 0 400 {(modo === 'modulacao' ? 80 : 0) + (palpite === null ? 52 : 0) + 4}" width="100%" role="group" aria-label="Condições e previsão" class="palco">
     {#if modo === 'modulacao'}
       <text x="4" y="22" class="rot">pH dos tecidos</text>

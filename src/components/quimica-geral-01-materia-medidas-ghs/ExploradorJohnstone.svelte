@@ -28,7 +28,7 @@
   const ativar = (e: KeyboardEvent, f: () => void) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
 </script>
 
-<section class="expl" data-area="solidos" aria-label="Mesmo sistema em três níveis de descrição">
+<section role="group" class="expl" data-area="solidos" aria-label="Mesmo sistema em três níveis de descrição">
   <svg viewBox="0 0 360 290" width="100%" role="group" aria-label={descricao} class="fig">
     {#each SISTEMAS as x, k (x.id)}
       <FichaSvg x={4 + k * 59} y={4} w={55} rotulo={CURTO[x.id] ?? x.nome} fonte={9.5} aria={x.nome} ativa={idSistema === x.id} onescolher={() => (idSistema = x.id)} />

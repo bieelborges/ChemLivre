@@ -9,7 +9,7 @@
   const escala = (z: number) => (z / 0.4) * 100;
 </script>
 
-<section class="cz" data-area="redox" aria-label="Z crítico experimental contra o de van der Waals">
+<section role="group" class="cz" data-area="redox" aria-label="Z crítico experimental contra o de van der Waals">
   <p class="msg" id="zc-leg">Cada barra é o Z<sub>c</sub> medido; a linha vertical marca 0,375, o valor de qualquer gás de van der Waals.</p>
   <ul class="barras" role="list" aria-describedby="zc-leg">
     {#each gases as g}

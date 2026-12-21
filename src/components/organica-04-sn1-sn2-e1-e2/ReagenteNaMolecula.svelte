@@ -32,7 +32,7 @@
   const trocar = (f: () => void) => { f(); reagente = null; };
 </script>
 
-<section class="rm" data-area="estrutura" aria-label="Reagente arrastado até o haleto de alquila">
+<section role="group" class="rm" data-area="estrutura" aria-label="Reagente arrastado até o haleto de alquila">
   <svg bind:this={svg} viewBox="0 0 480 330" role="group" aria-label={descricao} onpointermove={mover} onpointerup={soltar} onpointercancel={() => (arrasto = null)}>
     <!-- bandeja de reagentes (arrastar até a molécula; Enter solta direto) -->
     <text x="14" y="22" class="rot">Reagente (arraste)</text>

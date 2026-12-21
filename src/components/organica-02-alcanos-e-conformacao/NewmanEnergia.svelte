@@ -52,7 +52,7 @@
     : [{ t: 60, n: 'alternada' }, { t: 0, n: 'eclipsada' }];
 </script>
 
-<section class="ne" data-area="estrutura" aria-label={butano ? 'Rotação em torno da ligação C2–C3 do butano' : 'Rotação em torno da ligação C–C do etano'}>
+<section role="group" class="ne" data-area="estrutura" aria-label={butano ? 'Rotação em torno da ligação C2–C3 do butano' : 'Rotação em torno da ligação C–C do etano'}>
   <div class="figuras">
     <svg bind:this={svgN} viewBox="0 0 200 200" role="group" aria-label="Projeção de Newman">
       {#each [0, 1, 2] as i}

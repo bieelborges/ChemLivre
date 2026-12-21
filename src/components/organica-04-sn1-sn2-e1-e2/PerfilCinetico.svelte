@@ -17,7 +17,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="pc" data-area="estrutura" aria-label={modo === 'sn2' ? 'Perfil e cinética da SN2' : 'Perfil e cinética da SN1'}>
+<section role="group" class="pc" data-area="estrutura" aria-label={modo === 'sn2' ? 'Perfil e cinética da SN2' : 'Perfil e cinética da SN1'}>
   <svg viewBox="0 0 320 120" role="img" aria-label={descricao}>
     <line x1="20" y1="105" x2="300" y2="105" class="eixo" /><line x1="20" y1="8" x2="20" y2="105" class="eixo" />
     {#if modo === 'sn2'}

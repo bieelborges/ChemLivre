@@ -15,7 +15,7 @@
   let acum = 0; const barrasN2 = ETAPAS_N2.map((e) => { const ini = acum; acum += e.S; return { ...e, ini }; });
 </script>
 
-<section class="bloco fq3" data-area="redox" aria-label="Trouton e terceira lei">
+<section role="group" class="bloco fq3" data-area="redox" aria-label="Trouton e terceira lei">
   <svg viewBox="0 0 400 {aba === 'trouton' && palpite === null ? 120 : 44}" width="100%" role="group" aria-label="Escolher figura" class="palco">
     <FichaSvg x={4} y={6} w={190} h={32} rotulo="Vaporização: Trouton" ativa={aba === 'trouton'} onescolher={() => (aba = 'trouton')} />
     <FichaSvg x={200} y={6} w={196} h={32} rotulo="N₂ a 298 K, degrau a degrau" ativa={aba === 'n2'} onescolher={() => (aba = 'n2')} />

@@ -33,7 +33,7 @@
   const yEq = $derived(Y0 + ((e.molsTitulanteNecessarios / dados.c_titulante_mol_L) * 1000 / VMAX) * H);
 </script>
 
-<section class="tit" data-area="solidos" aria-label="Titulação até o ponto de equivalência">
+<section role="group" class="tit" data-area="solidos" aria-label="Titulação até o ponto de equivalência">
   <svg bind:this={svgN} viewBox="0 0 340 300" width="100%" role="group" aria-label={descricao} class="fig" onpointermove={arrastar} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)}>
     <text x="6" y="16" class="rot">no erlenmeyer</text>
     {#each dados.titulacoes as x, k (x.id)}

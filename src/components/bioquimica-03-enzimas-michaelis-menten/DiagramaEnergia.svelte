@@ -13,7 +13,7 @@
   const ordem = (m: Modo) => perfilEnergia(m).dGbarreira;
 </script>
 
-<section class="bloco bq3" data-area="acidos" aria-label="Energia de ativação com e sem enzima">
+<section role="group" class="bloco bq3" data-area="acidos" aria-label="Energia de ativação com e sem enzima">
   {#if palpite === null}
     <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: qual enzima acelera a reação?</span>
       {#each MODOS.slice(1) as m}<button type="button" class="botao botao-secundario" onclick={() => { palpite = m[0]; modo = m[0]; }}>{m[1]}</button>{/each}</div>

@@ -19,7 +19,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="bloco fq3" data-area="redox" aria-label="Energia de Gibbs e pressão">
+<section role="group" class="bloco fq3" data-area="redox" aria-label="Energia de Gibbs e pressão">
   <svg viewBox="0 0 400 {palpite === null ? 150 : 90}" width="100%" role="group" aria-label="Pistão: comprimir de 1 bar a 298 K" class="palco">
     <text x="4" y="14" class="rot">comprima de 1 bar (298 K): arraste o pistão ↔</text>
     <PistaoSvg x={4} y={24} w={260} h={40} valores={[2, 1, 0]} atual={pi} rotulo={(i) => `${PF[i]} bar`} aria="Pistão: pressão final" onescolher={(i) => mudar(() => (pi = i))} />

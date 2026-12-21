@@ -61,7 +61,7 @@
   const sinal = (q: number) => (q > 0 ? (q > 1 ? `${q}+` : '+') : q < 0 ? (q < -1 ? `${-q}−` : '−') : '');
 </script>
 
-<section class="res" data-area="estrutura" aria-label="Contribuintes de ressonância">
+<section role="group" class="res" data-area="estrutura" aria-label="Contribuintes de ressonância">
   <svg viewBox="0 0 360 262" role="group" aria-label={descricao}>
     {#each CASOS as x, n}
       <g class:marcada={c === n}><rect x={6 + n * 88} y="4" width="84" height="28" rx="6" class="ficha" /><text x={48 + n * 88} y="22" text-anchor="middle" class="mini forte">{CURTO[x.id] ?? x.nome}</text></g>

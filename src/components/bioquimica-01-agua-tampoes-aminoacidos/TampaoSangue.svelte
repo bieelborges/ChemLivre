@@ -16,7 +16,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="bloco bq1" data-area="acidos" aria-label="Sangue como tampão aberto">
+<section role="group" class="bloco bq1" data-area="acidos" aria-label="Sangue como tampão aberto">
   <svg viewBox="0 0 400 {palpite === null ? 140 : 82}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     <text x="4" y="16" class="rot">pCO₂ nos pulmões (kPa)</text>
     {#each PCO2 as o, i (o)}

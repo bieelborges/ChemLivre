@@ -21,7 +21,7 @@
   const ySol = $derived(previu === null ? 26 : pos === 'afunda' ? 150 : 66);
 </script>
 
-<section class="dens" data-area="solidos" aria-label="Densidade e posição na água">
+<section role="group" class="dens" data-area="solidos" aria-label="Densidade e posição na água">
   <svg viewBox="0 0 320 210" width="100%" role="group" aria-label={descricao} class="fig">
     <text x="8" y="16" class="rot">amostras de 10 cm³ (toque para pôr na proveta)</text>
     {#each LISTA as i, k (i.id)}

@@ -26,7 +26,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="cv" data-area="redox" aria-label="Volume molar: gás ideal contra van der Waals">
+<section role="group" class="cv" data-area="redox" aria-label="Volume molar: gás ideal contra van der Waals">
   <svg viewBox="0 0 340 250" width="100%" role="group" aria-label={descricao} class="fig">
     {#each IDS as i, k (i)}
       <FichaSvg x={6 + k * 64} y={4} w={58} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => mudar(() => (id = i))} />

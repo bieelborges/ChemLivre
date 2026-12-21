@@ -28,7 +28,7 @@
   function escolher(i: number) { ri = i; palpite = null; }
 </script>
 
-<section class="bloco fq4" data-area="redox" aria-label="Percorrer o diagrama de fases">
+<section role="group" class="bloco fq4" data-area="redox" aria-label="Percorrer o diagrama de fases">
   <svg viewBox="0 0 400 {palpite === null ? 140 : 82}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     {#each ROTAS as r, i (r.id)}
       <FichaSvg x={4 + (i % 2) * 196} y={4 + Math.floor(i / 2) * 36} w={190} h={30} rotulo={r.r} fonte={9.5} ativa={ri === i} onescolher={() => escolher(i)} />

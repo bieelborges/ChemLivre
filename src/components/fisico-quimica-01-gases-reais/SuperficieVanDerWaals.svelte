@@ -52,7 +52,7 @@
   const real = $derived(z15 < z1 - 0.005 ? 'fundo' : z15 > z1 + 0.005 ? 'raso' : 'igual');
 </script>
 
-<section class="sv" data-area="redox" aria-label="Isotermas de van der Waals e fator de compressibilidade">
+<section role="group" class="sv" data-area="redox" aria-label="Isotermas de van der Waals e fator de compressibilidade">
   <svg viewBox="0 0 400 156" width="100%" role="group" aria-label={descricao} class="fig bancada">
     {#each IDS as i, k (i)}
       <FichaSvg x={4 + k * 58} y={4} w={54} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => { id = i; reiniciar(); }} />

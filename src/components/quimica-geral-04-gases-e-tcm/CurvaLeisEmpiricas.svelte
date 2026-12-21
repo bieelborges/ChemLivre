@@ -42,7 +42,7 @@
   const altGas = $derived(10 + (vAtual / 50) * 110);
 </script>
 
-<section class="lei" data-area="solidos" aria-label="Leis empíricas dos gases">
+<section role="group" class="lei" data-area="solidos" aria-label="Leis empíricas dos gases">
   <svg bind:this={svgN} viewBox="0 0 400 230" width="100%" role="group" aria-label={descricao} class="fig" onpointermove={arrastar} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)}>
     <FichaSvg x={4} y={4} w={140} h={28} rotulo="Boyle (T fixa, 300 K)" fonte={9.5} ativa={lei === 'boyle'} onescolher={() => (lei = 'boyle')} />
     <FichaSvg x={150} y={4} w={150} h={28} rotulo="Charles (p fixa, 1 atm)" fonte={9.5} ativa={lei === 'charles'} onescolher={() => (lei = 'charles')} />

@@ -79,7 +79,7 @@
   }
 </script>
 
-<section class="cf" data-area="estrutura" aria-label="Carga formal átomo a átomo">
+<section role="group" class="cf" data-area="estrutura" aria-label="Carga formal átomo a átomo">
   <svg viewBox="0 0 360 290" role="group" aria-label={descricao}>
     {#each EX as x, k}
       <g class:marcada={e === k}><rect x={6 + k * 88} y="4" width="84" height="28" rx="6" class="ficha" /><text x={48 + k * 88} y="22" text-anchor="middle" class="rot">{CURTO[x.id] ?? x.texto}</text></g>

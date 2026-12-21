@@ -30,7 +30,7 @@
   function trocar(i: Iso) { iso = i; invertido = false; }
 </script>
 
-<section class="e2" data-area="estrutura" aria-label="E2 em cloretos de mentila e neomentila">
+<section role="group" class="e2" data-area="estrutura" aria-label="E2 em cloretos de mentila e neomentila">
   <div class="grupo" role="group" aria-label="Escolher o isômero"><span class="et">Isômero</span>
     <button type="button" class="botao botao-secundario" aria-pressed={iso === 'neomentila'} onclick={() => trocar('neomentila')}>Neomentila</button>
     <button type="button" class="botao botao-secundario" aria-pressed={iso === 'mentila'} onclick={() => trocar('mentila')}>Mentila</button>

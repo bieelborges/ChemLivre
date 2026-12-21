@@ -33,7 +33,7 @@
   const estadoNome: Record<string, string> = { s: 'sólido', g: 'gás', l: 'líquido' };
 </script>
 
-<section class="sim" data-area="solidos" aria-label="Simulador de solução e equação iônica">
+<section role="group" class="sim" data-area="solidos" aria-label="Simulador de solução e equação iônica">
   <svg viewBox="0 0 340 290" width="100%" role="group" aria-label={descricao} class="fig">
     <FichaSvg x={6} y={4} w={160} h={28} rotulo="Condutividade" ativa={vista === 'condutividade'} onescolher={() => (vista = 'condutividade')} />
     <FichaSvg x={174} y={4} w={160} h={28} rotulo="Mistura e espectadores" ativa={vista === 'mistura'} onescolher={() => (vista = 'mistura')} />

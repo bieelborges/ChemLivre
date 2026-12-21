@@ -14,7 +14,7 @@
   const fmt = (v: number) => v.toLocaleString('pt-BR');
 </script>
 
-<section class="cn" data-area="estrutura" aria-label={modo === 'nucleofilo' ? 'Nucleofilicidade relativa' : 'Efeito do solvente na SN2'}>
+<section role="group" class="cn" data-area="estrutura" aria-label={modo === 'nucleofilo' ? 'Nucleofilicidade relativa' : 'Efeito do solvente na SN2'}>
   <p class="msg">{modo === 'nucleofilo' ? 'Nu⁻ + CH₃Br: rapidez relativa (água = 1), escala logarítmica.' : '1-bromobutano + N₃⁻: rapidez relativa (metanol = 1), escala logarítmica.'}</p>
   <ul class="barras" role="list">
     {#each itens as i}

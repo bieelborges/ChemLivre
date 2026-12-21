@@ -44,7 +44,7 @@
   }
 </script>
 
-<section class="oc" data-area="estrutura" aria-label="Quiralidade em N, P, S e em eixos">
+<section role="group" class="oc" data-area="estrutura" aria-label="Quiralidade em N, P, S e em eixos">
   <svg viewBox="0 0 360 262" role="group" aria-label={descricao}>
     {#each ITENS as y, k}
       <g class:marcada={i === k}><rect x={6 + k * 88} y="4" width="84" height="28" rx="6" class="ficha" /><text x={48 + k * 88} y="22" text-anchor="middle" class="mini forte">{CURTO[y.id] ?? y.nome}</text></g>

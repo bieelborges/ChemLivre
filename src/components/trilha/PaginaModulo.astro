@@ -77,8 +77,9 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
   .pagina :global(li a), .pagina :global(p a) { overflow-wrap: anywhere; }
   /* Link da trilha com área de toque de pelo menos 24 px de altura (WCAG 2.5.8) */
   .trilha a {
-    display: inline-block;
-    padding-block: 6px;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-toque, 44px);
   }
   .pagina {
     display: grid;

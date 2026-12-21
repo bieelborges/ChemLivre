@@ -24,7 +24,7 @@
   const ativar = (e: KeyboardEvent, f: () => void) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
 </script>
 
-<section class="me" data-area="estrutura" aria-label={tart ? 'Estereoisômeros do ácido tartárico' : 'Os quatro estereoisômeros da treonina'}>
+<section role="group" class="me" data-area="estrutura" aria-label={tart ? 'Estereoisômeros do ácido tartárico' : 'Os quatro estereoisômeros da treonina'}>
   <svg viewBox="0 0 360 376" role="group" aria-label={descricao}>
     <rect x="2" y="2" width="356" height="372" rx="8" class="palco" />
     {#each ARESTAS as [i, j]}

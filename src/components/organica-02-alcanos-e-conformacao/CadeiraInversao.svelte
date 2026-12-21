@@ -39,7 +39,7 @@
   const subDe = (i: number) => cad.posicoes.find((p) => p.carbono === i);
 </script>
 
-<section class="ci" data-area="estrutura" aria-label="Inversão de cadeira do ciclo-hexano">
+<section role="group" class="ci" data-area="estrutura" aria-label="Inversão de cadeira do ciclo-hexano">
   <svg viewBox="0 0 360 252" role="group" aria-label={`Cadeira ${vista}: ` + cad.posicoes.map((p) => `${txt(p.grupo)} em C${p.carbono} ${p.posicao}`).join('; ')}>
     <polygon points={ring} class="anel" />
     {#each ordem as i}

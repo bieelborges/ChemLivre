@@ -17,7 +17,7 @@
   const fmt = (x: number) => String(x).replace('.', ',');
 </script>
 
-<section class="ta" data-area="estrutura" aria-label="Tensão de anel nos cicloalcanos">
+<section role="group" class="ta" data-area="estrutura" aria-label="Tensão de anel nos cicloalcanos">
   <p class="msg" role="status" aria-live="polite">
     {#if !previu}Antes de ver: toque no anel que você acha ter a maior tensão total.
     {:else}{previu === maior.id ? 'Acertou: ' : 'Não: '}o maior valor medido é o do {maior.texto.toLowerCase()} ({maior.tensao_total_kJ_mol} kJ/mol). Toque noutro anel para ver os detalhes.{/if}

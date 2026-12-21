@@ -38,7 +38,7 @@
   function mudar(id: string) { sel = id; palpite = null; }
 </script>
 
-<section class="pv" data-area="redox" aria-label="Pistão e diagrama p–V">
+<section role="group" class="pv" data-area="redox" aria-label="Pistão e diagrama p–V">
   <svg viewBox={`0 0 400 ${H + 142}`} role="group" aria-label={descricao} class="fig">
     {#each ops as o, k (o.id)}
       <FichaSvg x={4 + (k % porLinha) * (392 / porLinha)} y={4 + Math.floor(k / porLinha) * 34} w={392 / porLinha - 6} h={28} rotulo={o.rotulo} fonte={9.5} ativa={sel === o.id} onescolher={() => mudar(o.id)} />

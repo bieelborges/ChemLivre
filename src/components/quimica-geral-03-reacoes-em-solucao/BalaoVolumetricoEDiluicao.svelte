@@ -15,7 +15,7 @@
   const nivelPipeta = $derived(70 * (r.v1_mL / vFinal) ** 0.5 + 6);
 </script>
 
-<section class="bal" data-area="solidos" aria-label="Diluição em balão volumétrico">
+<section role="group" class="bal" data-area="solidos" aria-label="Diluição em balão volumétrico">
   <svg viewBox="0 0 340 250" width="100%" role="group" aria-label={descricao} class="fig">
     <text x="6" y="14" class="rot">rótulo do balão: concentração final</text>
     {#each dados.diluicao.concentracoes_finais_mol_L as c, k (c)}

@@ -22,7 +22,7 @@
 </script>
 
 <!-- ai-design-check-ignore-next-line sentence-case -- Anfinsen e Ramachandran são nomes próprios -->
-<section class="bloco bq2" data-area="acidos" aria-label="Experimento de Anfinsen">
+<section role="group" class="bloco bq2" data-area="acidos" aria-label="Experimento de Anfinsen">
   <p class="et">A RNase A foi desnaturada em ureia com redutor: as 4 pontes S–S viraram 8 grupos –SH e a enzima perdeu a atividade. O que fazer depois?</p>
   <svg viewBox="0 0 400 {palpite === null ? 166 : 112}" width="100%" role="group" aria-label="Procedimento e previsão" class="palco">
     {#each PROCS as p, k (p[0])}

@@ -17,7 +17,7 @@
   function responder(o: string) { palpite = o; if (modo === 'alosterica') n = 4; }
 </script>
 
-<section class="bloco bq3" data-area="acidos" aria-label={modo === 'ph' ? 'Perfil de pH' : 'Enzima alostérica'}>
+<section role="group" class="bloco bq3" data-area="acidos" aria-label={modo === 'ph' ? 'Perfil de pH' : 'Enzima alostérica'}>
   {#if palpite === null}
     <div class="grupo" role="group" aria-label="Prever"><span class="et">{pergunta}</span>{#each opc as o}<button type="button" class="botao botao-secundario" onclick={() => responder(o[0])}>{o[1]}</button>{/each}</div>
   {:else}

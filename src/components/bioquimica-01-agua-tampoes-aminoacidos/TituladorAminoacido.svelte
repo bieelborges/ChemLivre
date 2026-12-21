@@ -31,7 +31,7 @@
   function trocar(i: number) { ai = i; palpite = null; pH = 7.4; }
 </script>
 
-<section class="bloco bq1" data-area="acidos" aria-label="Titulação de aminoácido">
+<section role="group" class="bloco bq1" data-area="acidos" aria-label="Titulação de aminoácido">
   <svg viewBox="0 0 400 {palpite === null ? 124 : 76}" width="100%" role="group" aria-label="Aminoácido e previsão" class="palco">
     {#each LISTA as o, i (o)}
       <FichaSvg x={4 + (i % 8) * 50} y={4 + Math.floor(i / 8) * 36} w={44} h={30} rotulo={o} fonte={9.5} ativa={ai === i} onescolher={() => trocar(i)} />

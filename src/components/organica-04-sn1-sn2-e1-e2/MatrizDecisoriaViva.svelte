@@ -22,7 +22,7 @@
   const NOME: Record<string, string> = { SN2: 'SN2', SN1: 'SN1', E2: 'E2', E1: 'E1', 'sem-reacao': 'sem reação' };
 </script>
 
-<section class="mx" data-area="estrutura" aria-label="Condições da reação e mecanismo previsto">
+<section role="group" class="mx" data-area="estrutura" aria-label="Condições da reação e mecanismo previsto">
   <div class="grupo" role="group" aria-label="Substrato (haleto de alquila)"><span class="et">Substrato</span>
     {#each SUBS as [v, n]}<button type="button" class="botao botao-secundario" aria-pressed={substrato === v} onclick={() => mudar(() => (substrato = v))}>{n}</button>{/each}
   </div>

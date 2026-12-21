@@ -35,7 +35,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="bloco fq4" data-area="redox" aria-label="Potencial químico e diagrama de fases">
+<section role="group" class="bloco fq4" data-area="redox" aria-label="Potencial químico e diagrama de fases">
   <svg viewBox="0 0 400 {palpite === null ? 100 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     <FichaSvg x={4} y={4} w={90} h={30} rotulo="Água" ativa={c === 'agua'} onescolher={() => mudar(() => { c = 'agua'; nivel = 0; })} />
     <FichaSvg x={100} y={4} w={90} h={30} rotulo="CO₂" ativa={c === 'co2'} onescolher={() => mudar(() => { c = 'co2'; nivel = 0; })} />

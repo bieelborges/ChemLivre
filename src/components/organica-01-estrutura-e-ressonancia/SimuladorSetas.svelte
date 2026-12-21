@@ -52,7 +52,7 @@
   const alvo = $derived<[number, number] | null>(sp ? [sp.x, sp.y] : ponta);
 </script>
 
-<section class="seta" data-area="estrutura" aria-label="Simulador de setas curvas">
+<section role="group" class="seta" data-area="estrutura" aria-label="Simulador de setas curvas">
   <svg bind:this={svgN} viewBox="0 0 360 262" role="group" aria-label={descricao} onpointermove={move} onpointerup={solta} onpointercancel={() => (ponta = null)}>
     <defs>
       <marker id="ponta-seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="cabeca" /></marker>

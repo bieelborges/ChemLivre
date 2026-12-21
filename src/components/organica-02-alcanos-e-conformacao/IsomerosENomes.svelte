@@ -86,7 +86,7 @@
   const H = 232;
 </script>
 
-<section class="in" data-area="estrutura" aria-label="Isômeros constitucionais e nomenclatura">
+<section role="group" class="in" data-area="estrutura" aria-label="Isômeros constitucionais e nomenclatura">
   <div>
     <span class="rot-regua">CₙH₂ₙ₊₂, n = <strong>{n}</strong></span>
     <Regua rotulo="Número de carbonos do alcano" min={1} max={7} marcas={[1, 2, 3, 4, 5, 6, 7]} bind:valor={n} falado={(v) => `${v} carbonos`} />

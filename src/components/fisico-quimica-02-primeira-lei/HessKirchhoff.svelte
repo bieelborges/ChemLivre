@@ -25,7 +25,7 @@
   const dHT = $derived(leiDeKirchhoff(HF.CO2_g.fH * 1000, dcp, 298.15, T) / 1000);
 </script>
 
-<section class="hk" data-area="redox" aria-label="Lei de Hess e Lei de Kirchhoff">
+<section role="group" class="hk" data-area="redox" aria-label="Lei de Hess e Lei de Kirchhoff">
   <p class="eq">Alvo: <strong>{ALVO}</strong>. Toque em cada etapa para usá-la como escrita, invertê-la (o sinal de ΔH troca) ou deixá-la de fora.</p>
   <ul class="etapas" aria-label={descricao}>
     {#each ETAPAS as e, i}

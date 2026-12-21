@@ -20,7 +20,7 @@
   const nomeF = $derived(frasco ? F.find((f) => f.id === frasco)!.nome : '');
 </script>
 
-<section class="seg" data-area="solidos" aria-label="Segregação de resíduos">
+<section role="group" class="seg" data-area="solidos" aria-label="Segregação de resíduos">
   <svg viewBox="0 0 360 250" width="100%" role="group" aria-label={descricao} class="fig">
     <text x="6" y="14" class="rot">prateleira: toque num reagente para pô-lo no béquer marcado</text>
     {#each R as x, k (x.id)}

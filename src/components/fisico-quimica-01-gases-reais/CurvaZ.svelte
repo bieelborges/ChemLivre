@@ -45,7 +45,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="cz" data-area="redox" aria-label={virial ? 'Expansão virial e temperatura de Boyle' : 'Fator de compressibilidade'}>
+<section role="group" class="cz" data-area="redox" aria-label={virial ? 'Expansão virial e temperatura de Boyle' : 'Fator de compressibilidade'}>
   <div class="paineis">
     <svg viewBox={`0 0 400 ${H + (virial ? 40 : 84)}`} role="group" aria-label={descricao} class="fig">
       {#each ids as i, k (i)}

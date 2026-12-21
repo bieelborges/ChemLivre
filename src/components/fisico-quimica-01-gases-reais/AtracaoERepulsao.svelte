@@ -30,7 +30,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="ar" data-area="redox" aria-label="Volume excluído e atração em van der Waals">
+<section role="group" class="ar" data-area="redox" aria-label="Volume excluído e atração em van der Waals">
   <svg viewBox="0 0 340 280" width="100%" role="group" aria-label={descricao} class="fig">
     {#each IDS as i, k (i)}
       <FichaSvg x={6 + k * 64} y={4} w={58} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => mudar(() => (id = i))} />

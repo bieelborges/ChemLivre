@@ -41,7 +41,7 @@
   const vols = $derived(volumesGasosos(reacao, { id: reacao.reagentes[0].id, volume_L: base }));
 </script>
 
-<section class="gi" data-area="solidos" aria-label={modo === 'densidade' ? 'Gás ideal e massa molar pela densidade' : 'Volumes de gases em reação'}>
+<section role="group" class="gi" data-area="solidos" aria-label={modo === 'densidade' ? 'Gás ideal e massa molar pela densidade' : 'Volumes de gases em reação'}>
   {#if modo === 'densidade'}
     <svg viewBox="0 0 400 210" width="100%" role="group" aria-label={descricao} class="fig">
       {#each GASES as x, k (x)}

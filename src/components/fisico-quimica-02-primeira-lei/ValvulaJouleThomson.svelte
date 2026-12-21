@@ -25,7 +25,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="jt" data-area="redox" aria-label="Efeito Joule–Thomson">
+<section role="group" class="jt" data-area="redox" aria-label="Efeito Joule–Thomson">
   <svg viewBox={`0 0 400 ${H + 116}`} role="group" aria-label={descricao} class="fig">
     {#each GASES as x, i (x.id)}
       <FichaSvg x={4 + i * 62} y={4} w={56} h={28} rotulo={gasJT(x.id).formula} ativa={gi === i} onescolher={() => mudar(() => (gi = i))} />

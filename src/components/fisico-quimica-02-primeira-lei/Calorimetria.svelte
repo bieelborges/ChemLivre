@@ -24,7 +24,7 @@
   function mudar(i: string) { id = i; palpite = null; }
 </script>
 
-<section class="cal" data-area="redox" aria-label="Calorimetria: volume constante contra pressão constante">
+<section role="group" class="cal" data-area="redox" aria-label="Calorimetria: volume constante contra pressão constante">
   <p class="eq">{r.eq} · Δ<sub>c</sub>H° = <strong>{fmt(r.cH, 1)}</strong> kJ/mol (pressão constante) · Δν<sub>gás</sub> = {fmt(r.dnu, 1)}</p>
   <svg viewBox="0 0 400 180" role="group" aria-label={descricao} class="fig">
     {#each REAC as x, k (x.id)}

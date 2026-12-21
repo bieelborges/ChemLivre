@@ -18,7 +18,7 @@
   const anel = [[-30, -6], [-12, -30], [20, -22], [26, 10], [-6, 26]].map(([dx, dy]) => `${hisCentro[0] + dx},${hisCentro[1] + dy}`).join(' ');
 </script>
 
-<section class="bloco bq3 tri" data-area="acidos" aria-label="Mecanismo da quimotripsina">
+<section role="group" class="bloco bq3 tri" data-area="acidos" aria-label="Mecanismo da quimotripsina">
   {#if palpite === null}
     <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: quem ataca o carbono do C=O do substrato?</span>
       {#each ['Asp102', 'His57', 'Ser195'] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o)}>{o}</button>{/each}</div>

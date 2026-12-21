@@ -41,7 +41,7 @@
   const cruzam = $derived(tipo === 'competitivo' ? 'As retas cruzam no eixo 1/v0: o mesmo 1/Vmax.' : tipo === 'incompetitivo' ? 'As retas ficam paralelas: Km e Vmax caem juntos.' : tipo === 'misto' ? 'As retas cruzam fora dos eixos, à esquerda do eixo 1/v0.' : 'Só a reta de controle.');
 </script>
 
-<section class="bloco bq3" data-area="acidos" aria-label="Laboratório de Michaelis–Menten">
+<section role="group" class="bloco bq3" data-area="acidos" aria-label="Laboratório de Michaelis–Menten">
   {#if modo === 'inibicao'}
     {#if palpite === null}
       <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: um inibidor que só atrapalha o encaixe do substrato no sítio ativo é…</span>

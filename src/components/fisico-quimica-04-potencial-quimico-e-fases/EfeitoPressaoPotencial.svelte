@@ -19,7 +19,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="bloco fq4" data-area="redox" aria-label="Pressão e potencial químico">
+<section role="group" class="bloco fq4" data-area="redox" aria-label="Pressão e potencial químico">
   <svg viewBox="0 0 400 {palpite === null ? 172 : 116}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
     {#each SUBS as o, i (o.id)}
       <FichaSvg x={4 + i * 196} y={4} w={190} h={30} rotulo={o.n} ativa={si === i} onescolher={() => mudar(() => (si = i))} />

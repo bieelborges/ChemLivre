@@ -22,7 +22,7 @@
   const ativar = (e: KeyboardEvent, f: () => void) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
 </script>
 
-<section class="hib" data-area="estrutura" aria-label="Hibridização e geometria">
+<section role="group" class="hib" data-area="estrutura" aria-label="Hibridização e geometria">
   <svg viewBox="0 0 360 300" role="group" aria-label={descricao}>
     <rect x="2" y="2" width="356" height="296" rx="8" class="palco" />
     {#each MOL as x, k}

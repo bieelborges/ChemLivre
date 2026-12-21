@@ -23,7 +23,7 @@
 </script>
 
 <!-- ai-design-check-ignore-next-line sentence-case -- Anfinsen e Ramachandran são nomes próprios -->
-<section class="bloco bq2" data-area="acidos" aria-label="Mapa de Ramachandran">
+<section role="group" class="bloco bq2" data-area="acidos" aria-label="Mapa de Ramachandran">
   <svg viewBox="0 0 400 {palpite === null ? 150 : 98}" width="100%" role="group" aria-label="Resíduo, par φ ψ e previsão" class="palco">
     {#each ['geral', 'Gly', 'Pro'] as q, k (q)}
       <FichaSvg x={4 + k * 106} y={4} w={100} h={30} rotulo={q === 'geral' ? 'Ala (geral)' : q} ativa={res === q} onescolher={() => (res = q as Residuo)} />

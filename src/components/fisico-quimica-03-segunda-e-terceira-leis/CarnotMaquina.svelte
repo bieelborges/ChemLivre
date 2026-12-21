@@ -139,7 +139,7 @@
 </script>
 
 <!-- ai-design-check-ignore-next-line sentence-case -- Carnot é nome próprio -->
-<section class="bloco fq3" data-area="redox" aria-label="Máquina de Carnot">
+<section role="group" class="bloco fq3" data-area="redox" aria-label="Máquina de Carnot">
   <svg bind:this={svg} viewBox="0 0 400 286" class="carnot" role="group" aria-label={descricao} onpointermove={mover} onpointerup={soltar} onpointercancel={soltar}>
     <!-- reservatórios e base isolante -->
     {#each LUGAR as l, i (l.cls)}

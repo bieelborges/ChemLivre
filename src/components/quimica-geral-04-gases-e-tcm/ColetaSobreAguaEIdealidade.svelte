@@ -37,7 +37,7 @@
   const largura = $derived(Math.max(4, Math.min(100, (real.z / 1.6) * 100)));
 </script>
 
-<section class="cs" data-area="solidos" aria-label={modo === 'coleta' ? 'Gás coletado sobre água' : 'Gás real e fator de compressibilidade'}>
+<section role="group" class="cs" data-area="solidos" aria-label={modo === 'coleta' ? 'Gás coletado sobre água' : 'Gás real e fator de compressibilidade'}>
   {#if modo === 'coleta'}
     <svg viewBox="0 0 340 170" width="100%" role="group" aria-label={descricao} class="fig">
       <rect x="10" y="105" width="220" height="50" class="agua" />

@@ -12,7 +12,7 @@
   function escolher(k: number) { i = k; palpite = null; }
 </script>
 
-<section class="bloco bq2" data-area="acidos" aria-label="Hélice alfa e pontes de hidrogênio">
+<section role="group" class="bloco bq2" data-area="acidos" aria-label="Hélice alfa e pontes de hidrogênio">
   <svg viewBox="0 0 400 {palpite === null ? 92 : 40}" width="100%" role="group" aria-label="Resíduo e previsão" class="palco">
     <text x="4" y="10" class="rot">toque no C=O de um resíduo</text>
     {#each Array.from({ length: N }, (_, k) => k + 1) as k (k)}

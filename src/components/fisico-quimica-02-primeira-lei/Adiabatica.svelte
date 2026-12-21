@@ -21,7 +21,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="ad" data-area="redox" aria-label="Expansão adiabática reversível">
+<section role="group" class="ad" data-area="redox" aria-label="Expansão adiabática reversível">
   <svg viewBox={`0 0 400 ${H + 178}`} role="group" aria-label={descricao} class="fig">
     {#each GAMAS as x, i (i)}
       <FichaSvg x={4 + i * 156} y={4} w={150} h={28} rotulo={x.rot} ativa={gi === i} onescolher={() => mudar(() => (gi = i))} />

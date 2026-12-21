@@ -28,7 +28,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="bloco fq3" data-area="redox" aria-label="Sinais de ΔH e ΔS">
+<section role="group" class="bloco fq3" data-area="redox" aria-label="Sinais de ΔH e ΔS">
   <svg viewBox="0 0 400 {palpite === null ? 200 : 160}" width="100%" role="group" aria-label="Quadro de sinais de ΔH e ΔS e termômetro" class="palco">
     <text x="130" y="14" text-anchor="middle" class="rot">ΔS &gt; 0</text><text x="230" y="14" text-anchor="middle" class="rot">ΔS &lt; 0</text>
     <text x="40" y="52" text-anchor="end" class="rot">ΔH &lt; 0</text><text x="40" y="112" text-anchor="end" class="rot">ΔH &gt; 0</text>

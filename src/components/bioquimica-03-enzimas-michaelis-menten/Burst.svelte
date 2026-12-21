@@ -11,7 +11,7 @@
   const W = 320, H = 170, fx = linear(0, 6, 36, W - 8), fy = linear(0, 25, H - 26, 10);
 </script>
 
-<section class="bloco bq3" data-area="acidos" aria-label="Explosão pré-estacionária">
+<section role="group" class="bloco bq3" data-area="acidos" aria-label="Explosão pré-estacionária">
   {#if palpite === null}
     <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: o primeiro ciclo libera de produto, por enzima…</span>
       {#each [['menos', 'menos de 1'], ['um', 'cerca de 1'], ['muito', 'muito mais que 1']] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o[0])}>{o[1]}</button>{/each}</div>

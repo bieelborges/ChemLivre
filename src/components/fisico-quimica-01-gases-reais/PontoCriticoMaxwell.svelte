@@ -34,7 +34,7 @@
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
-<section class="pm" data-area="redox" aria-label="Construção de Maxwell e ponto crítico">
+<section role="group" class="pm" data-area="redox" aria-label="Construção de Maxwell e ponto crítico">
   <svg viewBox={`0 0 400 ${H + 84}`} role="group" aria-label={descricao} class="fig">
     {#each IDS as i, k (i)}
       <FichaSvg x={4 + k * 58} y={4} w={54} h={28} rotulo={gasPorId(i).formula} ativa={id === i} onescolher={() => mudar(() => (id = i))} />

@@ -35,7 +35,7 @@
   const leitura = $derived(`${inst.nome}: incerteza de ±${fmt(inst.incerteza)} ${inst.unidade}. Leitura ${leit.texto} ${inst.unidade}: ${leit.significativos} algarismos, os certos "${leit.certos}" e o duvidoso "${leit.duvidoso}". Paralaxe: ${v.efeito}.`);
 </script>
 
-<section class="leit" data-area="solidos" aria-label="Leitura de instrumentos e algarismos significativos">
+<section role="group" class="leit" data-area="solidos" aria-label="Leitura de instrumentos e algarismos significativos">
   <svg bind:this={svgN} viewBox="0 0 340 170" width="100%" role="group" aria-label={descricao} class="fig" onpointermove={move} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)}>
     {#each dados.vidrarias_e_instrumentos as x, k (x.id)}
       <FichaSvg x={4} y={8 + k * 40} w={86} h={32} rotulo={x.nome.split(' ')[0]} sub={`±${fmt(x.incerteza)} ${x.unidade}`} aria={x.nome} ativa={id === x.id} onescolher={() => (id = x.id)} />

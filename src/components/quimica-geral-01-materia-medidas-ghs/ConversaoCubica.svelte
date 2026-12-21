@@ -24,7 +24,7 @@
   const textoPref = $derived(`${pref.nome} (${pref.simbolo}) = 10${pref.expoente < 0 ? '⁻' : ''}${String(Math.abs(pref.expoente)).replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c])}: ${pref.exemplo}.`);
 </script>
 
-<section class="cub" data-area="solidos" aria-label="Conversão de unidades elevadas ao cubo e prefixos SI">
+<section role="group" class="cub" data-area="solidos" aria-label="Conversão de unidades elevadas ao cubo e prefixos SI">
   <svg viewBox="0 0 330 256" width="100%" role="group" aria-label={descricao} class="fig">
     {#each DIMS as x, k (x.id)}
       <FichaSvg x={6} y={30 + k * 40} w={84} rotulo={x.rotulo} sub={x.fator} h={32} ativa={dim === x.id} onescolher={() => (dim = x.id)} />

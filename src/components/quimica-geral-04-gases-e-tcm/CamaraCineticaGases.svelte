@@ -56,7 +56,7 @@
   });
 </script>
 
-<section class="cam" data-area="solidos" aria-label="Câmara cinética de um gás">
+<section role="group" class="cam" data-area="solidos" aria-label="Câmara cinética de um gás">
   <svg bind:this={svgN} viewBox="0 0 400 232" width="100%" role="group" aria-label={descricao} class="fig" onpointermove={arrastar} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)}>
     {#each GASES as x, k (x)}
       <FichaSvg x={10 + k * 66} y={4} w={60} h={28} rotulo={gas(x).texto} ativa={g === x} onescolher={() => (g = x)} />

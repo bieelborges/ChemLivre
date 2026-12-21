@@ -121,7 +121,7 @@
   const ativar = (e: KeyboardEvent, f: () => void) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
 </script>
 
-<section class="cq" data-area="estrutura" aria-label={modo === 'espelho' ? 'Molécula e imagem especular' : 'Prioridades CIP e configuração R ou S'}>
+<section role="group" class="cq" data-area="estrutura" aria-label={modo === 'espelho' ? 'Molécula e imagem especular' : 'Prioridades CIP e configuração R ou S'}>
   <svg bind:this={svgN} viewBox={`0 0 ${W} 280`} role="group" aria-label={descricao} onpointerdown={baixo} onpointermove={move} onpointerup={solta} onpointercancel={solta}>
     <!-- fichas das moléculas -->
     {#each EXEMPLOS as m, i}

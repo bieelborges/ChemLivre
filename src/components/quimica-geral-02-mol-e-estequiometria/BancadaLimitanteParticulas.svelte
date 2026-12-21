@@ -55,7 +55,7 @@
   const fmt = (x: number) => x.toFixed(1).replace('.', ',');
 </script>
 
-<section class="banc" data-area="solidos" aria-label="Reagente limitante em partículas e em gramas">
+<section role="group" class="banc" data-area="solidos" aria-label="Reagente limitante em partículas e em gramas">
   <div class="grupo" role="group" aria-label="Reação">
     {#each REACOES as r (r.id)}
       <button type="button" class="botao botao-secundario" aria-pressed={id === r.id} onclick={() => mudar(r.id)}>{r.nome}</button>

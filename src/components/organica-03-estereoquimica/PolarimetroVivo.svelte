@@ -59,7 +59,7 @@
   const pol = (a: number, r: number) => [304 + r * Math.sin((a * Math.PI) / 180), 92 - r * Math.cos((a * Math.PI) / 180)];
 </script>
 
-<section class="pv" data-area="estrutura" aria-label="Polarímetro: rotação observada e excesso enantiomérico">
+<section role="group" class="pv" data-area="estrutura" aria-label="Polarímetro: rotação observada e excesso enantiomérico">
   <svg bind:this={svgN} viewBox="0 0 360 262" role="group" aria-label={descricao} onpointermove={move} onpointerup={solta} onpointercancel={solta}>
     <!-- caminho da luz -->
     <circle cx="20" cy="92" r="11" class="lampada" /><text x="4" y="122" class="rot">lâmpada</text>
