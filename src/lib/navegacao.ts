@@ -58,5 +58,11 @@ export const menuLateral: GrupoMenu[] = [
       { rotulo: 'Sobre', caminho: '/sobre' },
     ],
   },
-  { titulo: 'Minha área', itens: [{ rotulo: 'Progresso', caminho: '/progresso' }] },
+  {
+    titulo: 'Minha área',
+    itens: [
+      { rotulo: 'Progresso', caminho: '/progresso' },
+      { rotulo: 'Conta', caminho: '/conta' },
+    ],
+  },
 ];

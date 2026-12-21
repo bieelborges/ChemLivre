@@ -1,0 +1,18 @@
+---
+// conta.astro — entrada por link mágico (Supabase). Única tela com campo de texto (e-mail): não há outro jeito de enviar o link.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContaAluno from '../components/trilha/ContaAluno.svelte';
+import { url } from '../lib/caminhos';
+---
+
+<BaseLayout titulo="Conta" descricao="Entre com um link enviado ao seu e-mail para levar seu progresso entre aparelhos. Opcional.">
+  <div class="container pagina">
+    <h1>Conta</h1>
+    <p>Opcional: serve só para guardar o seu progresso entre aparelhos.</p>
+    <ContaAluno client:load privacidade={url('/privacidade')} />
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-3); padding-block: var(--espaco-5); }
+</style>

@@ -1,0 +1,41 @@
+---
+// privacidade.astro — o que o site guarda e como apagar. Texto próprio, em linguagem simples (LGPD, Lei 13.709/2018).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/caminhos';
+---
+
+<BaseLayout titulo="Privacidade" descricao="O que o Chem Livre guarda sobre você, onde fica e como apagar tudo.">
+  <div class="container pagina">
+    <h1>Privacidade</h1>
+    <p>O Chem Livre funciona sem conta. Criar uma conta é opcional e serve só para levar o seu progresso de estudo entre aparelhos.</p>
+
+    <h2>Sem conta</h2>
+    <p>
+      Neste aparelho ficam guardados, no próprio navegador: o tema (claro ou escuro), os módulos que você marcou como estudados e os dias
+      de estudo. Nada disso é enviado a servidor. Limpar os dados do site no navegador apaga tudo.
+    </p>
+
+    <h2>Com conta</h2>
+    <ul>
+      <li><strong>O que guardamos:</strong> seu e-mail (para o link de acesso), os módulos estudados, a agenda de revisão e as listas de módulos que você salvar.</li>
+      <li><strong>Onde:</strong> em um banco de dados do serviço Supabase. Cada pessoa só consegue ler e alterar as próprias linhas.</li>
+      <li><strong>Para quê:</strong> só para mostrar o seu painel. Não vendemos nem compartilhamos dados, e não há anúncios.</li>
+      <li><strong>Apagar:</strong> na página <a href={url('/conta')}>Conta</a> há o botão “Apagar minha conta e meus dados”. A exclusão remove tudo.</li>
+    </ul>
+
+    <h2>Documentos que você escolhe (ementa, plano de ensino, edital)</h2>
+    <p>
+      O arquivo é lido dentro do seu navegador e <strong>nunca é enviado</strong> nem guardado. Só a lista de módulos escolhida pode ser salva, e
+      apenas se você pedir. Não envie histórico escolar nem dados pessoais de terceiros.
+    </p>
+
+    <h2>Contato</h2>
+    <p>Dúvidas ou pedidos sobre seus dados: use “Reportar erro” no rodapé do site.</p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-3); padding-block: var(--espaco-5); max-width: var(--largura-leitura); }
+  h2 { margin: var(--espaco-3) 0 0; font-size: var(--tamanho-h3); }
+  p, ul { margin: 0; }
+</style>
