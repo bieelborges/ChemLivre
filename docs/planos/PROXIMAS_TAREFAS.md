@@ -4,7 +4,7 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 
 ## A. Refazer módulos pelo molde (do pior para o melhor, segundo `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md`)
 - [x] Orgânica 2: Newman (arrasto), anéis, cadeira. Falta `IsomerosENomes`, que depende do desenho de estruturas (`Estrutura.astro`, SMILES) da outra sessão.
-- [ ] Orgânica 3 (slider + input): `PolarimetroVivo` (tubo e luz no desenho, substância e concentração por fichas no aparelho), `CentroQuiral` (girar arrastando o modelo, não setas), `OutrosCentros`, `MatrizEstereoisomeros`.
+- [ ] Orgânica 3 (slider + input): [x] `PolarimetroVivo` feito 20/12 (frascos, fichas de concentração, ponta do tubo e alça de proporção no desenho; previsão no balão), `CentroQuiral` (girar arrastando o modelo, não setas), `OutrosCentros`, `MatrizEstereoisomeros`.
 - [ ] Orgânica 1 (slider + input), depois de a outra sessão terminar `Estrutura.astro`.
 - [ ] Analítica `estatistica-analitica` (tem `<select>` e gradiente).
 - [ ] Instrumental `condutimetria-e-coulometria` (gradiente).
@@ -12,7 +12,7 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 - [ ] Instrumental: demais módulos com muitos botões (CLAE 13, voltametria 18, AA 16).
 
 ## B. Qualidade e conteúdo
-- [ ] Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
+- [x] (20/12, sessão do app) Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
 - [ ] Fechar `[PENDENTE_FONTE]` com `grep` em `referencias-texto/` (relatório `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md`), começando pelos 89 de `blocos-s-e-p-a.json` e 49 de `redox.json`.
 - [ ] Rodar `node ferramentas/auditar-ux.mjs` nas páginas refeitas e anotar achados.
 
