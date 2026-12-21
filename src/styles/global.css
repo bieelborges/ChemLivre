@@ -239,3 +239,6 @@ svg {
 [data-area="coordenacao"] { --area: var(--coordenacao); --area-suave: var(--coordenacao-suave); }
 [data-area="elementos"] { --area: var(--elementos); --area-suave: var(--elementos-suave); }
 [data-area="quimiometria"] { --area: var(--quimiometria); --area-suave: var(--quimiometria-suave); }
+
+/* Fileira de fórmulas estruturais (<Estrutura>) */
+.estruturas { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: flex-end; margin: 1rem 0; }

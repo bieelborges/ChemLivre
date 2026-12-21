@@ -1,0 +1,47 @@
+---
+// Estrutura.astro — fórmula estrutural 2D gerada no build a partir de SMILES (ReShiki).
+// Uso: <Estrutura smiles="CC(=O)O" nome="ácido acético" legenda="pKa 4,76" />
+import { estruturaSvg } from '../lib/estrutura-svg';
+interface Props {
+  smiles: string;
+  nome: string;
+  legenda?: string;
+  /** px por unidade do viewBox; igual para todas, para as ligações terem o mesmo comprimento. */
+  escala?: number;
+}
+const { smiles, nome, legenda, escala = 1.6 } = Astro.props;
+const { svg, largura } = await estruturaSvg(smiles);
+---
+
+<figure class="estrutura" style={`--largura:${(largura * escala).toFixed(0)}px`}>
+  <div class="desenho" role="img" aria-label={`Fórmula estrutural: ${nome}`} set:html={svg} />
+  <figcaption><strong>{nome}</strong>{legenda && <span>{legenda}</span>}</figcaption>
+</figure>
+
+<style>
+  .estrutura {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    color: var(--area, var(--texto));
+  }
+  .desenho :global(svg) {
+    display: block;
+    width: var(--largura);
+    height: auto;
+    max-width: 100%;
+  }
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.875rem;
+    color: var(--texto-secundario);
+  }
+  figcaption strong {
+    color: var(--texto);
+    font-weight: 600;
+  }
+</style>

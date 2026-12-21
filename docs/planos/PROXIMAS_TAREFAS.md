@@ -5,7 +5,7 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 ## A. Refazer módulos pelo molde (do pior para o melhor, segundo `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md`)
 - [x] Orgânica 2: Newman (arrasto), anéis, cadeira. Falta `IsomerosENomes`, que depende do desenho de estruturas (`Estrutura.astro`, SMILES) da outra sessão.
 - [ ] Orgânica 3 (slider + input): [x] `PolarimetroVivo` feito 20/12 (frascos, fichas de concentração, ponta do tubo e alça de proporção no desenho; previsão no balão), [x] `CentroQuiral` feito 20/12 (arrasto gira, toque nos grupos ordena, fichas no desenho), [x] `OutrosCentros` feito 20/12 (molécula e reflexo desenhados, guarda-chuva da amina vira), [x] `MatrizEstereoisomeros` feito 20/12 (quadrado de projeções de Fischer, relação acende na linha).
-- [ ] Orgânica 1 (slider + input), depois de a outra sessão terminar `Estrutura.astro`.
+- [x] Orgânica 1 refeita 20/12: hibridização, carga formal, ressonância, setas curvas e pKa desenhados, com toques e arrastos no próprio desenho; fórmulas estruturais com `Estrutura.astro` (ReShiki no build).
 - [ ] Analítica `estatistica-analitica` (tem `<select>` e gradiente).
 - [ ] Instrumental `condutimetria-e-coulometria` (gradiente).
 - [ ] Química Geral 1, 3, 4; Físico-Química 1–4; Bioquímica 1 e 2: trocar linhas de botões por controle no objeto.

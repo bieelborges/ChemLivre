@@ -26,11 +26,12 @@ import RessonanciaContribuintes from '../../components/organica-01-estrutura-e-r
 import SimuladorSetas from '../../components/organica-01-estrutura-e-ressonancia/SimuladorSetas.svelte';
 import BalancaPka from '../../components/organica-01-estrutura-e-ressonancia/BalancaPka.svelte';
 import Questao from '../../components/questoes/Questao.astro';
+import Estrutura from '../../components/Estrutura.astro';
 
 <Cena id="hibridos" titulo="Metano, eteno e etino: três formas de ligar o carbono" ancora>
   <HibridizacaoGeometria
     client:visible
-    descricao="Três botões escolhem a molécula: metano, eteno ou etino. Um desenho esquemático mostra o carbono central com seus vizinhos e o ângulo entre eles: 109,5 graus, 120 graus ou 180 graus. Um quadro diz a hibridização, a geometria, o percentual de caráter s, o comprimento e a força da ligação carbono-carbono e da ligação carbono-hidrogênio."
+    descricao="Três cartões lado a lado: etano (sp³, com cunha e tracejado), eteno (sp², plano) e etino (sp, linear). A ligação C–C de cada um é desenhada com o comprimento proporcional ao da tabela: 154, 134 e 120 pm. Antes, você toca na molécula que acha ter a ligação C–H mais forte; depois aparecem barras com a força da C–H (423, 465 e 556 kJ/mol) e o quadro dá hibridização, geometria e caráter s."
   />
   <Legenda>
     A <Termo id="hibridizacao-carbono">hibridização</Termo> explica a forma: sp³ é tetraédrico, sp² é plano, sp é linear. Com mais caráter s, a ligação C–C encurta e a C–H fica mais forte. Dupla e tripla juntam uma <Termo id="ligacao-sigma-e-pi">ligação π</Termo> à σ.
@@ -47,7 +48,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="carga" titulo="Carga formal: contabilidade de elétrons">
   <CargaFormalContador
     client:visible
-    descricao="Quatro botões escolhem a espécie: nitrometano, tetrafluoroborato, amônio ou hidrônio. Outros botões escolhem um átomo da espécie. Um quadro mostra os elétrons de valência, os não ligantes e os compartilhados. Três botões deixam você prever a carga formal, que vale mais um, zero ou menos um, antes de ver a conta."
+    descricao="Fichas no alto escolhem a espécie: nitrometano, tetrafluoroborato, amônio ou hidrônio. A estrutura de Lewis aparece com ligações e pares isolados; você toca num átomo e, embaixo, prevê a carga formal (−1, 0 ou +1). Depois, os elétrons que contam para o átomo ficam em destaque (pares inteiros e metade de cada ligação), um selo mostra a carga e o quadro faz a conta F = Z − U − S/2."
   />
   <Legenda>
     A <Termo id="carga-formal">carga formal</Termo> compara os elétrons que o átomo tem na molécula com os que tem sozinho. Ela ajuda a ver onde está a carga, mas não é a carga real: o <Termo id="momento-dipolar-molecular">momento dipolar</Termo> vem da polaridade das ligações e da simetria.
@@ -64,7 +65,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="ressonancia" titulo="Ressonância não é equilíbrio">
   <RessonanciaContribuintes
     client:visible
-    descricao="Quatro botões escolhem a espécie: enolato da propanona, acetato, cátion alila ou nitrometano. A tela mostra a estrutura de partida e uma candidata. Dois botões deixam você dizer se a candidata é contribuinte válido. Depois, um quadro mostra o veredito do modelo, o motivo da reprovação e o peso relativo da candidata."
+    descricao="Fichas no alto escolhem a espécie: enolato, acetato, cátion alila ou nitrometano. O desenho mostra a estrutura de partida e uma candidata lado a lado, ligadas por uma seta de duas pontas, com pares isolados e cargas formais. Você decide embaixo se a candidata é contribuinte válido; depois os átomos que mudaram ficam marcados (tracejado quando passam de oito elétrons) e o quadro explica. Uma ficha leva à próxima candidata."
   />
   <Legenda>
     Um <Termo id="hibrido-de-ressonancia">híbrido de ressonância</Termo> é uma só estrutura, descrita por várias formas que diferem apenas na posição de elétrons π e pares isolados. Se um átomo muda de lugar ou o octeto estoura, não é ressonância.
@@ -81,7 +82,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="setas" titulo="Setas curvas: o idioma dos mecanismos">
   <SimuladorSetas
     client:visible
-    descricao="Dois grupos de botões, De e Para, escolhem a origem e o destino de uma seta curva entre seis pontos: par isolado do hidróxido, par isolado do éter dimetílico, ligação pi do eteno, hidrogênio do cloreto de hidrogênio, orbital vazio do boro no trifluoreto de boro e carbono do metano. Um quadro diz se a seta é válida e, se não for, explica por quê. Um botão inverte a seta."
+    descricao="Seis espécies desenhadas: hidróxido, éter dimetílico, eteno, ácido clorídrico, BF₃ e metano, cada uma com um sítio marcado (par isolado, ligação π, H ácido, orbital vazio ou carbono). Você arrasta uma seta curva de um sítio a outro (ou usa Enter no início e no fim); o quadro diz se a seta é válida e por quê. Uma ficha inverte a seta."
   />
   <Legenda>
     A <Termo id="seta-curva-mecanistica">seta curva</Termo> mostra um par de elétrons indo do doador ao receptor. É a ideia de <Termo id="acido-base-de-lewis">ácido e base de Lewis</Termo>: a base doa o par, o ácido o recebe. Seta que sai do eletrófilo está errada.
@@ -99,7 +100,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <BalancaPka
     client:visible
     modo="equilibrio"
-    descricao="Duas fileiras de botões. A primeira escolhe o ácido que será desprotonado. A segunda escolhe a base, indicada pelo ácido do qual ela vem. Dez ácidos disponíveis, de HCl com pKa menos 7 a amônia com pKa 36. Você prevê se o equilíbrio favorece os produtos, e depois o quadro mostra a diferença de pKa, a constante de equilíbrio e a energia livre padrão."
+    descricao="Uma escala vertical de pKa com dez ácidos, do HCl (−7) à amônia (36). Você toca no ácido e depois em outro, cujo ânion é a base. Antes de ver, prevê se o equilíbrio favorece produtos ou reagentes; então a balança ao lado pende para o lado favorecido e mostra ΔpKa e Keq."
   />
   <Legenda>
     Na <Termo id="escala-pka-organica">escala de pKa</Termo>, o equilíbrio ácido-base favorece o lado do ácido mais fraco: Keq = 10^ΔpKa. Cada unidade de pKa vale um fator de dez.
@@ -117,7 +118,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <BalancaPka
     client:visible
     modo="ario"
-    descricao="Quatro botões escolhem um critério: átomo que carrega a carga, ressonância, efeito indutivo ou caráter s do orbital. Para cada um, um quadro compara dois ácidos com seus valores de pKa e explica o motivo. Um controle desliza o pH de 0 a 14 e mostra a fração do ácido mais forte que está na forma de ânion."
+    descricao="A mesma escala de pKa, com quatro fichas de critério: átomo com a carga, ressonância, efeito indutivo e caráter s do orbital. O critério escolhido marca na escala o ácido mais forte e o mais fraco e diz quantas vezes um é mais ácido. Quando o ácido mais forte tem pKa abaixo de 15, uma linha de pH arrastável mostra a fração dele na forma de ânion."
   />
   <Legenda>
     A acidez é a estabilidade da base conjugada. Quatro fatores (<Termo id="efeito-indutivo-e-ressonancia-acidez">átomo, ressonância, indutivo, orbital</Termo>) ajudam a comparar: quem segura melhor a carga negativa vem de um ácido mais forte.
@@ -126,6 +127,12 @@ import Questao from '../../components/questoes/Questao.astro';
     **Átomo.** H₂O (15,74) é bem mais ácida que NH₃ (36): O é mais eletronegativo que N.
 
     **Ressonância.** O ácido acético (4,76) é muito mais ácido que o etanol (16,00): o acetato reparte a carga por dois O.
+
+    <div class="estruturas">
+      <Estrutura smiles="CCO" nome="Etanol" legenda="pKa 16,00" />
+      <Estrutura smiles="CC(=O)O" nome="Ácido acético" legenda="pKa 4,76" />
+      <Estrutura smiles="OC(=O)CCl" nome="Ácido cloroacético" legenda="pKa ≈ 2,85" />
+    </div>
 
     **Indutivo.** O ácido cloroacético (Ka = 1,4 × 10⁻³, pKa ≈ 2,85) é cerca de 80 vezes mais forte que o acético *(McM7, Cap. 20, p. 759)*.
 
