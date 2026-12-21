@@ -26,7 +26,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="digestao" titulo="A sequência se lê por pedaços">
   <DigestaoPeptideo
     client:visible
-    descricao="Uma fileira de círculos, cada um com o nome abreviado de um aminoácido, do N-terminal à esquerda ao C-terminal à direita. Botões escolhem entre três peptídeos e entre três reagentes: tripsina, quimotripsina e brometo de cianogênio. Antes de ver, você prevê quantos fragmentos saem. Depois aparecem traços verticais nos pontos de corte, os fragmentos listados e os três primeiros ciclos da degradação de Edman."
+    descricao="Fichas escolhem o peptídeo e o reagente (tripsina, quimotripsina ou CNBr); antes de ver, preveja quantos fragmentos saem. Uma fileira de círculos, cada um com o nome abreviado de um aminoácido, do N-terminal à esquerda ao C-terminal à direita. Botões escolhem entre três peptídeos e entre três reagentes: tripsina, quimotripsina e brometo de cianogênio. Antes de ver, você prevê quantos fragmentos saem. Depois aparecem traços verticais nos pontos de corte, os fragmentos listados e os três primeiros ciclos da degradação de Edman."
   />
   <Legenda>
     A <Termo id="estrutura-primaria">estrutura primária</Termo> se lê com a <Termo id="degradacao-de-edman">degradação de Edman</Termo> e com cortes específicos: cada reagente corta depois de certos resíduos. Os fragmentos se sobrepõem e revelam a ordem.
@@ -41,7 +41,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="ramachandran" titulo="O esqueleto só gira em certos ângulos" ancora>
   <MapaRamachandran
     client:visible
-    descricao="Um mapa quadrado com φ na horizontal e ψ na vertical, de menos 180 a mais 180 graus, e um ponto que marca o par escolhido. Botões e as setas do teclado movem o ponto de 5 em 5 graus; um toque no mapa também o leva. Três botões escolhem o resíduo: alanina, glicina ou prolina. Antes de ver, você prevê se o par tem choque estérico. Depois aparecem elipses nas regiões da hélice alfa, da folha beta e do colágeno, e o texto diz em que região o ponto caiu."
+    descricao="Um mapa quadrado com φ na horizontal e ψ na vertical, de menos 180 a mais 180 graus, e um ponto que marca o par escolhido. Botões e as setas do teclado movem o ponto de 5 em 5 graus; um toque no mapa também o leva. Três fichas escolhem o resíduo (alanina, glicina ou prolina) e outras quatro levam a pares conhecidos; antes de ver o mapa, preveja se o par tem choque estérico; depois, toque no mapa para mover o ponto (setas de 5° em 5°). Antes de ver, você prevê se o par tem choque estérico. Depois aparecem elipses nas regiões da hélice alfa, da folha beta e do colágeno, e o texto diz em que região o ponto caiu."
   />
   <Legenda>
     Cada resíduo tem dois ângulos livres, φ e ψ. Quase todo par faz átomos colidirem; o <Termo id="diagrama-ramachandran">mapa de Ramachandran</Termo> mostra as regiões livres, onde moram a hélice e a folha.
@@ -58,7 +58,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="helice" titulo="A hélice α se fecha com pontes i → i+4">
   <HeliceAlfa
     client:visible
-    descricao="Uma fileira de catorze círculos numerados, representando resíduos de uma cadeia. Botões numerados escolhem o resíduo cujo grupo C=O vai ser analisado. Antes de ver, você prevê a qual resíduo ele se liga por ponte de hidrogênio, entre quatro opções. Depois um arco liga o resíduo ao seu parceiro, quatro posições adiante, e um texto dá os números da hélice. Outra linha de botões escolhe 10, 20, 80 ou 150 resíduos e mostra o comprimento da hélice."
+    descricao="Toque no C=O de um resíduo na fileira de fichas e preveja a que N–H ele se liga. Uma fileira de catorze círculos numerados, representando resíduos de uma cadeia. Botões numerados escolhem o resíduo cujo grupo C=O vai ser analisado. Antes de ver, você prevê a qual resíduo ele se liga por ponte de hidrogênio, entre quatro opções. Depois um arco liga o resíduo ao seu parceiro, quatro posições adiante, e um texto dá os números da hélice. Outra fileira de fichas escolhe 10, 20, 80 ou 150 resíduos e mostra o comprimento da hélice."
   />
   <Legenda>
     Na <Termo id="alfa-helice">hélice α</Termo>, o C=O de cada resíduo liga-se por ponte de H ao N–H do resíduo quatro posições adiante. Uma volta tem 3,6 resíduos e 5,4 Å.
@@ -73,7 +73,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="anfinsen" titulo="A sequência contém o dobramento">
   <Anfinsen
     client:visible
-    descricao="Uma linha com oito círculos marcados como cisteínas. Três botões escolhem o procedimento depois de a enzima ser desnaturada: tirar ureia e redutor juntos, tirar só o redutor com a ureia ainda presente, ou só ureia sem redutor. Antes de ver, você prevê se a enzima fica ativa ou inativa. Depois arcos mostram as pontes entre cisteínas, certas ou embaralhadas, e o texto explica o desfecho."
+    descricao="Uma linha com oito círculos marcados como cisteínas. Três fichas empilhadas escolhem o procedimento depois de a enzima ser desnaturada: tirar ureia e redutor juntos, tirar só o redutor com a ureia ainda presente, ou só ureia sem redutor. Antes de ver, você prevê se a enzima fica ativa ou inativa. Depois arcos mostram as pontes entre cisteínas, certas ou embaralhadas, e o texto explica o desfecho."
   />
   <Legenda>
     Anfinsen desnaturou a RNase A e viu a enzima se redobrar sozinha. A <Termo id="desnaturacao-proteica">desnaturação</Termo> pode ser reversível: a sequência guarda a informação do dobramento.
@@ -89,7 +89,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CurvaOxigenio
     client:visible
     modo="cooperatividade"
-    descricao="Um gráfico de saturação de oxigênio, de zero a um, contra a pressão parcial de oxigênio, de 0 a 16 quilopascals. A curva tracejada da mioglobina sobe rápido e se achata; a curva cheia da hemoglobina é em S. Duas linhas verticais marcam os tecidos, em 4 quilopascals, e os pulmões, em 13,3. Antes de ver, você prevê quem entrega mais oxigênio entre os dois pontos. Depois aparecem as curvas e a porcentagem entregue por cada proteína."
+    descricao="Antes de ver, preveja nas fichas quem entrega mais O₂ entre pulmões e tecidos. Um gráfico de saturação de oxigênio, de zero a um, contra a pressão parcial de oxigênio, de 0 a 16 quilopascals. A curva tracejada da mioglobina sobe rápido e se achata; a curva cheia da hemoglobina é em S. Duas linhas verticais marcam os tecidos, em 4 quilopascals, e os pulmões, em 13,3. Antes de ver, você prevê quem entrega mais oxigênio entre os dois pontos. Depois aparecem as curvas e a porcentagem entregue por cada proteína."
   />
   <Legenda>
     A <Termo id="cooperatividade">cooperatividade</Termo> da hemoglobina dá a curva em S: n_H ≈ 3, contra 1 da mioglobina (<Termo id="equacao-de-hill">equação de Hill</Termo>). Entre pulmões e tecidos, a Hb entrega muito mais O₂.
@@ -105,7 +105,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CurvaOxigenio
     client:visible
     modo="modulacao"
-    descricao="O mesmo gráfico de saturação contra pressão de oxigênio, com a curva tracejada da mioglobina e a curva cheia da hemoglobina. Botões escolhem o pH, 7,2, 7,4 ou 7,6, e a concentração de bisfosfoglicerato, 0, 5 ou 8 milimolar. Antes de ver, você prevê se a curva da hemoglobina vai para a esquerda ou para a direita quando o pH dos tecidos cai de 7,4 para 7,2. Depois o texto dá o P50 efetivo e a porcentagem de oxigênio entregue aos tecidos."
+    descricao="Fichas no desenho escolhem o pH dos tecidos (7,2, 7,4 ou 7,6) e o BPG (0, 5 ou 8 mM); antes de ver, preveja para que lado a curva vai. O mesmo gráfico de saturação contra pressão de oxigênio, com a curva tracejada da mioglobina e a curva cheia da hemoglobina. Botões escolhem o pH, 7,2, 7,4 ou 7,6, e a concentração de bisfosfoglicerato, 0, 5 ou 8 milimolar. Antes de ver, você prevê se a curva da hemoglobina vai para a esquerda ou para a direita quando o pH dos tecidos cai de 7,4 para 7,2. Depois o texto dá o P50 efetivo e a porcentagem de oxigênio entregue aos tecidos."
   />
   <Legenda>
     Nos tecidos, mais H⁺ (<Termo id="efeito-bohr">efeito Bohr</Termo>) e <Termo id="bisfosfoglicerato">BPG</Termo> estabilizam o estado T: a curva vai para a direita e a hemoglobina solta mais O₂.

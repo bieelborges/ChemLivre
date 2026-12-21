@@ -1,6 +1,7 @@
 <script lang="ts">
   // Cena 2 (âncora): mapa de Ramachandran esquemático. O ponto (φ, ψ) anda de 5° em 5° por botões, setas do teclado ou toque no mapa.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { classificarRamachandran, normalizar, ILHAS, type Residuo } from '../../lib/bioquimica-02-estrutura-proteinas';
   import { linear } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -21,16 +22,23 @@
   const PRESETS: [string, number, number][] = [['hélice α', -57, -47], ['folha β', -139, 135], ['colágeno', -51, 153], ['(0°, 0°)', 0, 0]];
 </script>
 
+<!-- ai-design-check-ignore-next-line sentence-case -- Anfinsen e Ramachandran são nomes próprios -->
 <section class="bloco bq2" data-area="acidos" aria-label="Mapa de Ramachandran">
-  <div class="grupo" role="group" aria-label="resíduo"><span class="et">Resíduo</span>{#each ['geral', 'Gly', 'Pro'] as q}<button type="button" class="botao botao-secundario" aria-pressed={res === q} onclick={() => (res = q as Residuo)}>{q === 'geral' ? 'Ala (geral)' : q}</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="mover o ponto"><span class="et">φ = {phi}°, ψ = {psi}°</span>
-    <button type="button" class="botao botao-secundario" onclick={() => passo(-5, 0)}>φ −5°</button><button type="button" class="botao botao-secundario" onclick={() => passo(5, 0)}>φ +5°</button>
-    <button type="button" class="botao botao-secundario" onclick={() => passo(0, -5)}>ψ −5°</button><button type="button" class="botao botao-secundario" onclick={() => passo(0, 5)}>ψ +5°</button></div>
-  <div class="grupo" role="group" aria-label="pares conhecidos"><span class="et">Ir para</span>{#each PRESETS as p}<button type="button" class="botao botao-secundario" onclick={() => { phi = p[1]; psi = p[2]; }}>{p[0]}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver o mapa: o par φ = {phi}°, ψ = {psi}° tem choque estérico?</span>
-      <button type="button" class="botao botao-secundario" onclick={() => (palpite = 'sim')}>Sim, colide</button><button type="button" class="botao botao-secundario" onclick={() => (palpite = 'nao')}>Não colide</button></div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 150 : 98}" width="100%" role="group" aria-label="Resíduo, par φ ψ e previsão" class="palco">
+    {#each ['geral', 'Gly', 'Pro'] as q, k (q)}
+      <FichaSvg x={4 + k * 106} y={4} w={100} h={30} rotulo={q === 'geral' ? 'Ala (geral)' : q} ativa={res === q} onescolher={() => (res = q as Residuo)} />
+    {/each}
+    <text x="4" y="52" class="rot">ir para um par conhecido · agora φ = {phi}°, ψ = {psi}°</text>
+    {#each PRESETS as p, k (p[0])}
+      <FichaSvg x={4 + k * 96} y={58} w={90} h={30} rotulo={p[0]} fonte={9.5} ativa={phi === p[1] && psi === p[2]} onescolher={() => { phi = p[1]; psi = p[2]; }} />
+    {/each}
+    {#if palpite === null}
+      <text x="4" y="110" class="rot">Antes de ver o mapa: este par tem choque estérico?</text>
+      <FichaSvg x={4} y={116} w={120} h={30} rotulo="sim, colide" onescolher={() => (palpite = 'sim')} />
+      <FichaSvg x={130} y={116} w={120} h={30} rotulo="não colide" onescolher={() => (palpite = 'nao')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg class="mapa" viewBox="0 0 {L + S + 10} {S + 40}" role="img" tabindex="0" aria-label={descricao} onkeydown={tecla} onclick={toque}>
       <rect x={L} y="10" width={S} height={S} class="faixa" style="fill: none" />
       {#each ILHAS as i}<ellipse cx={x(i.phi)} cy={y(i.psi)} rx={(i.rphi / 360) * S} ry={(i.rpsi / 360) * S} class="ilha" />{/each}
@@ -42,8 +50,8 @@
     </svg>
     <div class="resultado" role="status" aria-live="polite">
       <strong>{(palpite === 'sim') === r.choqueEsterico ? 'Acertou. ' : 'Não era isso. '}{NOME[r.regiao]}.</strong>
-      <span>Setas do teclado (com o mapa em foco) ou toque movem o ponto de 5° em 5°. As elipses são desenho esquemático em volta dos valores ideais, não as fronteiras exatas do livro. Pro limita φ a cerca de −100° a −40°; Gly aceita bem mais, por não ter cadeia lateral.</span>
-      <button type="button" class="botao botao-secundario" onclick={() => (palpite = null)}>Esconder o mapa e prever de novo</button>
+      <span>Toque no mapa para levar o ponto até lá; com o mapa em foco, as setas o movem de 5° em 5°. As elipses são desenho esquemático em volta dos valores ideais, não as fronteiras exatas do livro. Pro limita φ a cerca de −100° a −40°; Gly aceita bem mais, por não ter cadeia lateral.</span>
+      <svg viewBox="0 0 400 34" width="100%" class="palco" role="group" aria-label="Recomeçar"><FichaSvg x={4} y={2} w={220} h={30} rotulo="esconder o mapa e prever de novo" onescolher={() => (palpite = null)} /></svg>
     </div>
   {/if}
 </section>

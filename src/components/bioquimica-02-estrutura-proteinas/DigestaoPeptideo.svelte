@@ -1,6 +1,7 @@
 <script lang="ts">
   // Cena 1: Edman e digestão específica. Cada reagente corta no lado C-terminal de certos resíduos (Pro seguinte bloqueia).
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { digerirPeptideo, sitiosDeClivagem, edmanCiclo, type Reagente } from '../../lib/bioquimica-02-estrutura-proteinas';
   let { descricao }: { descricao: string } = $props();
   const PEPTIDEOS = [
@@ -20,12 +21,23 @@
 </script>
 
 <section class="bloco bq2" data-area="acidos" aria-label="Edman e digestão de peptídeos">
-  <div class="grupo" role="group" aria-label="peptídeo"><span class="et">Peptídeo</span>{#each PEPTIDEOS as p, i}<button type="button" class="botao botao-secundario" aria-pressed={ip === i} onclick={() => mudar(() => (ip = i))}>{p.length} resíduos</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="reagente"><span class="et">Reagente</span>{#each REAGENTES as r, i}<button type="button" class="botao botao-secundario" aria-pressed={ir === i} onclick={() => mudar(() => (ir = i))}>{r[1]}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: quantos fragmentos saem?</span>
-      {#each [1, 2, 3, 4] as n}<button type="button" class="botao botao-secundario" onclick={() => (palpite = n)}>{n === 4 ? '4 ou mais' : n}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 146 : 94}" width="100%" role="group" aria-label="Peptídeo, reagente e previsão" class="palco">
+    <text x="4" y="22" class="rot">peptídeo</text>
+    {#each PEPTIDEOS as p, i (i)}
+      <FichaSvg x={70 + i * 108} y={4} w={102} h={30} rotulo={`${p.length} resíduos`} aria={p.join('-')} fonte={9.5} ativa={ip === i} onescolher={() => mudar(() => (ip = i))} />
+    {/each}
+    {#each REAGENTES as r, i (r[0])}
+      <FichaSvg x={4 + i * 132} y={44} w={126} h={30} rotulo={r[1].split(' (')[0]} aria={r[1]} fonte={9.5} ativa={ir === i} onescolher={() => mudar(() => (ir = i))} />
+    {/each}
+    <text x="4" y="88" class="rot">corta {REAGENTES[ir][1].split(' (')[1].replace(')', '')}</text>
+    {#if palpite === null}
+      <text x="4" y="106" class="rot">Quantos fragmentos saem?</text>
+      {#each [1, 2, 3, 4] as n (n)}
+        <FichaSvg x={4 + (n - 1) * 76} y={112} w={70} h={30} rotulo={n === 4 ? '4 ou mais' : String(n)} fonte={9.5} onescolher={() => (palpite = n)} />
+      {/each}
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 {W} 70" role="img" aria-label={descricao}>
       {#each seq as r, i}
         <circle cx={26 + i * dx} cy="30" r="15" class="no" />

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Cena 4: experimento de Anfinsen com a RNase A (8 Cys, 4 pontes). Três procedimentos, uma previsão.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { desfechoAnfinsen, pareamentosDissulfeto, fracaoNativaEmbaralhada, type Procedimento } from '../../lib/bioquimica-02-estrutura-proteinas';
   import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -9,6 +10,7 @@
     ['oxidar-com-ureia', 'Tirar só o redutor, deixar oxidar com a ureia ainda presente, e só depois tirar a ureia'],
     ['so-ureia-sem-redutor', 'Só adicionar ureia, sem redutor (pontes intactas)'],
   ];
+  const CURTO = ['tirar ureia e redutor juntos', 'oxidar ainda com ureia', 'só ureia, sem redutor'];
   let ip = $state(0); let palpite = $state<'ativa' | 'inativa' | null>(null);
   const d = $derived(desfechoAnfinsen(PROCS[ip][0]));
   const P = pareamentosDissulfeto(8);
@@ -19,13 +21,20 @@
   function mudar(k: number) { ip = k; palpite = null; }
 </script>
 
+<!-- ai-design-check-ignore-next-line sentence-case -- Anfinsen e Ramachandran são nomes próprios -->
 <section class="bloco bq2" data-area="acidos" aria-label="Experimento de Anfinsen">
   <p class="et">A RNase A foi desnaturada em ureia com redutor: as 4 pontes S–S viraram 8 grupos –SH e a enzima perdeu a atividade. O que fazer depois?</p>
-  <div class="grupo" role="group" aria-label="procedimento">{#each PROCS as p, k}<button type="button" class="botao botao-secundario" aria-pressed={ip === k} onclick={() => mudar(k)}>{p[1]}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: a enzima fica…</span>
-      <button type="button" class="botao botao-secundario" onclick={() => (palpite = 'ativa')}>ativa</button><button type="button" class="botao botao-secundario" onclick={() => (palpite = 'inativa')}>inativa</button></div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 166 : 112}" width="100%" role="group" aria-label="Procedimento e previsão" class="palco">
+    {#each PROCS as p, k (p[0])}
+      <FichaSvg x={4} y={4 + k * 36} w={392} h={30} rotulo={CURTO[k]} aria={p[1]} fonte={10} ativa={ip === k} onescolher={() => mudar(k)} />
+    {/each}
+    {#if palpite === null}
+      <text x="4" y="126" class="rot">A enzima fica…</text>
+      <FichaSvg x={4} y={132} w={120} h={30} rotulo="ativa" fonte={9.5} onescolher={() => (palpite = 'ativa')} />
+      <FichaSvg x={130} y={132} w={120} h={30} rotulo="inativa" fonte={9.5} onescolher={() => (palpite = 'inativa')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 340 90" role="img" aria-label={descricao}>
       <line x1="20" y1="60" x2="300" y2="60" class="eixo" />
       {#each Array.from({ length: 8 }, (_, k) => k + 1) as k}<circle cx={px(k)} cy="60" r="8" class="no" /><text x={px(k)} y="78" text-anchor="middle" class="rot">Cys</text>{/each}

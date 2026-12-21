@@ -8,8 +8,8 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 - [x] Orgânica 1 refeita 20/12: hibridização, carga formal, ressonância, setas curvas e pKa desenhados, com toques e arrastos no próprio desenho; fórmulas estruturais com `Estrutura.astro` (ReShiki no build).
 - [x] Analítica `estatistica-analitica`: gradiente listrado trocado por contorno tracejado (20/12; não havia `<select>` real). Ainda tem linhas de botões e `Passo` (− valor +) a levar para o desenho.
 - [x] Instrumental `condutimetria-e-coulometria`: gradiente listrado trocado por cor sólida com contorno tracejado (20/12).
-- [ ] Química Geral 1, 3, 4; Físico-Química 1–4; Bioquímica 1 e 2: trocar linhas de botões por controle no objeto.
-  - [x] QG 1, QG 3, QG 4, FQ 1 e FQ 2 (20/12/2026; peças comuns `visuais/FichaSvg`, `TermometroSvg`, `PistaoSvg`). Faltam FQ 3, FQ 4, Bioquímica 1 e 2. Conferido só na largura de computador.
+- [x] Química Geral 1, 3, 4; Físico-Química 1–4; Bioquímica 1 e 2: trocar linhas de botões por controle no objeto.
+  - [x] QG 1, QG 3, QG 4, FQ 1 e FQ 2 (20/12/2026; peças comuns `visuais/FichaSvg`, `TermometroSvg`, `PistaoSvg`). FQ 3, FQ 4, Bioquímica 1 e 2 também (20/12/2026), com auditoria ai-design-check sem pendências. Conferido só na largura de computador; falta olhar no celular.
 - [ ] Instrumental: demais módulos com muitos botões (CLAE 13, voltametria 18, AA 16).
 
 ## B. Qualidade e conteúdo
