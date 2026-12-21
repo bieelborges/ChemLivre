@@ -24,7 +24,7 @@
     {#each SUBS as o, i (o.id)}
       <FichaSvg x={4 + i * 196} y={4} w={190} h={30} rotulo={o.n} ativa={si === i} onescolher={() => mudar(() => (si = i))} />
     {/each}
-    <text x="4" y="52" class="rot">aumento de pressão: arraste o pistão ↔ (comprimir = mais pressão)</text>
+    <text x="4" y="52" class="rot">aumento de pressão: arraste o pistão (← comprime)</text>
     <PistaoSvg x={4} y={60} w={260} h={36} valores={[2, 1, 0]} atual={di} rotulo={(i) => `+${DP[i]} bar`} aria="Pistão: aumento de pressão" onescolher={(i) => (di = i)} />
     {#if palpite === null}
       <text x="4" y="130" class="rot">Sob pressão, μ sobe mais no…</text>

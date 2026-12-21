@@ -31,7 +31,7 @@
     {/each}
     <TermometroSvg x={230} y={6} h={80} valores={TEMPS} atual={TEMPS[ti]} aria="Temperatura (310 K: sangue)" onescolher={(v) => mudar(() => (ti = TEMPS.indexOf(v)))} />
     {#if palpite === null}
-      <text x="4" y="124" class="rot">O trabalho máximo |ΔrA| comparado ao calor a volume constante |ΔrU| é…</text>
+      <text x="4" y="124" class="rot">O trabalho máximo |ΔrA|, comparado a |ΔrU|, é…</text>
       {#each ['menor', 'igual', 'maior'] as o, k (o)}
         <FichaSvg x={4 + k * 96} y={134} w={90} h={30} rotulo={o} aria={`Prever: ${o}`} onescolher={() => (palpite = o)} />
       {/each}

@@ -48,7 +48,7 @@
   </svg>
   {#if palpite !== null}
     <svg viewBox="0 0 400 76" width="100%" role="group" aria-label="Pistão: pressão aplicada" class="palco">
-      <text x="4" y="12" class="rot">pressão aplicada: arraste o pistão ↔ (comprimir = mais pressão)</text>
+      <text x="4" y="12" class="rot">pressão aplicada: arraste o pistão (← comprime)</text>
       <PistaoSvg x={4} y={20} w={260} h={36} valores={[2, 1, 0]} atual={nivel} rotulo={(i) => NIVEIS[i].r} aria="Pistão: pressão aplicada" onescolher={(i) => (nivel = i)} />
     </svg>
     <div class="painel2">

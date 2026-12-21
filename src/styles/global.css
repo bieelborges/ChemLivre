@@ -242,3 +242,6 @@ svg {
 
 /* Fileira de fórmulas estruturais (<Estrutura>) */
 .estruturas { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; align-items: flex-end; margin: 1rem 0; }
+
+/* Celular: os desenhos interativos (.palco) encolhem; os rótulos de pergunta crescem para continuar legíveis. */
+@media (max-width: 520px) { .palco .rot { font-size: 11.5px !important; } }

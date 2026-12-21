@@ -12,7 +12,7 @@
   const W = 340, H = 190, fx = linear(0, 16, 36, W - 10), fy = linear(0, 1, H - 28, 10);
   const pts = (P50: number, n: number) => Array.from({ length: 161 }, (_, k) => { const p = k * 0.1; return { x: p, y: saturacaoHill(p, P50, n) }; });
   const certa = $derived(modo === 'cooperatividade' ? 'Hb' : 'direita');
-  const pergunta = $derived(modo === 'cooperatividade' ? 'Antes de ver: entre os pulmões (13,3 kPa) e os tecidos (4 kPa), quem entrega mais O₂?' : 'Antes de ver: se o pH dos tecidos cair de 7,4 para 7,2, a curva da hemoglobina vai para…');
+  const pergunta = $derived(modo === 'cooperatividade' ? 'Antes de ver: de 13,3 kPa (pulmões) a 4 kPa (tecidos), quem entrega mais O₂?' : 'Antes de ver: com o pH de 7,4 para 7,2, a curva da Hb vai para…');
   const opcoes = $derived<[string, string][]>(modo === 'cooperatividade' ? [['Mb', 'mioglobina'], ['Hb', 'hemoglobina']] : [['esquerda', 'a esquerda'], ['direita', 'a direita']]);
   function responder(o: string) { palpite = o; if (modo === 'modulacao') pH = 7.2; }
 </script>

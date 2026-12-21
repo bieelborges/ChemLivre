@@ -24,7 +24,7 @@
     {#each LIQ as o, i (o.id)}
       <FichaSvg x={4 + i * 156} y={4} w={150} h={30} rotulo={o.n} ativa={li === i} onescolher={() => mudar(() => (li = i))} />
     {/each}
-    <text x="4" y="52" class="rot">pressão extra sobre o líquido: arraste o pistão ↔ (comprimir = mais pressão)</text>
+    <text x="4" y="52" class="rot">pressão extra: arraste o pistão (← comprime)</text>
     <PistaoSvg x={4} y={60} w={200} h={36} valores={[1, 0]} atual={di} rotulo={(i) => `+${DP[i]} bar`} aria="Pistão: pressão extra sobre o líquido" onescolher={(i) => mudar(() => (di = i))} />
     {#if palpite === null}
       <text x="4" y="130" class="rot">A pressão de vapor de um líquido espremido…</text>

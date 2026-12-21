@@ -26,7 +26,7 @@
     <FichaSvg x={4} y={4} w={130} h={30} rotulo="Vaporização" ativa={modo === 'vap'} onescolher={() => mudar(() => (modo = 'vap'))} />
     <FichaSvg x={140} y={4} w={130} h={30} rotulo="Sublimação" ativa={modo === 'sub'} onescolher={() => mudar(() => (modo = 'sub'))} />
     {#if palpite === null}
-      <text x="4" y="58" class="rot">Em ln p contra 1/T, a reta da sublimação, comparada à da vaporização, é…</text>
+      <text x="4" y="58" class="rot">Em ln p × 1/T, a reta da sublimação, ante a da vaporização, é…</text>
       <FichaSvg x={4} y={66} w={120} h={30} rotulo="mais íngreme" onescolher={() => { palpite = 'mais'; modo = 'sub'; }} />
       <FichaSvg x={130} y={66} w={120} h={30} rotulo="igual" onescolher={() => { palpite = 'igual'; modo = 'sub'; }} />
       <FichaSvg x={256} y={66} w={120} h={30} rotulo="menos íngreme" onescolher={() => { palpite = 'menos'; modo = 'sub'; }} />
