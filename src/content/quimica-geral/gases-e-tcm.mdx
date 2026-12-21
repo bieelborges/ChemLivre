@@ -28,7 +28,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="camara" titulo="Pressão é o impacto de moléculas em movimento" ancora>
   <CamaraCineticaGases
     client:visible
-    descricao="Três botões escolhem o gás: hélio, nitrogênio ou xenônio. Três botões escolhem a temperatura: 200, 300 ou 600 kelvins. Três botões escolhem o volume da câmara com 1 mol de gás: 10, 20 ou 40 litros. Uma caixa com partículas em movimento mostra o efeito, e um quadro diz a pressão, a velocidade quadrática média e a energia cinética média por mol."
+    descricao="Câmara com 1,00 mol de partículas em movimento. Fichas no alto escolhem o gás (He, N₂ ou Xe); o termômetro ao lado tem três marcas tocáveis (200, 300 e 600 K); o pistão à direita é arrastado (ou movido pelas setas) para 10, 20 ou 40 L. A velocidade das partículas segue √(T/M) e o quadro dá pressão, velocidade quadrática média e energia cinética."
   />
   <Legenda>
     A <Termo id="pressao-e-barometro">pressão</Termo> vem das batidas nas paredes. Na <Termo id="teoria-cinetico-molecular">teoria cinético-molecular</Termo>, a temperatura mede a energia cinética média: mais quente, mais rápido. Na mesma T, o leve corre mais que o pesado.
@@ -45,7 +45,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="leis" titulo="Três leis empíricas e o zero absoluto">
   <CurvaLeisEmpiricas
     client:visible
-    descricao="Dois botões escolhem a lei: Boyle, com temperatura fixa, ou Charles, com pressão fixa. Um gráfico mostra a curva, e duas setas movem o ponto marcado. Um quadro diz os valores do ponto e a grandeza que fica constante. Em Charles, uma reta tracejada chega ao volume zero em menos 273,15 graus Celsius."
+    descricao="Fichas escolhem Boyle (T fixa, 300 K) ou Charles (p fixa, 1 atm). No gráfico, arraste o ponto ao longo da curva (ou use as setas); ao lado, um cilindro com pistão mostra o volume do gás naquele ponto. Em Charles, a reta tracejada aponta para −273,15 °C."
   />
   <Legenda>
     As <Termo id="leis-empiricas-dos-gases">leis empíricas</Termo> dizem o que muda e o que fica: Boyle, pV constante; Charles, V proporcional a T em kelvin; Avogadro, V proporcional a n. A reta de Charles aponta para 0 K.
@@ -63,7 +63,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <GasIdealEEstequiometria
     client:visible
     modo="densidade"
-    descricao="Quatro botões escolhem o gás: hélio, nitrogênio, gás carbônico ou xenônio. Três botões escolhem a temperatura: 0, 25 ou 100 graus Celsius. Três botões escolhem a pressão: 0,5, 1 ou 2 atmosferas. Um quadro diz o volume ocupado por 1 mol, a densidade do gás e a massa molar recuperada a partir da densidade."
+    descricao="Fichas escolhem o gás (He, N₂, CO₂ ou Xe). Toque numa marca do termômetro (0, 25 ou 100 °C) e numa pressão do manômetro (0,5, 1 ou 2 atm): o quadrado com 1 mol cresce ou encolhe com o volume molar, e o texto dá a densidade e a massa molar de volta."
   />
   <Legenda>
     A <Termo id="equacao-do-gas-ideal">equação do gás ideal</Termo> junta as três leis. Ela dá o <Termo id="volume-molar-cntp">volume molar</Termo>, a densidade e, ao contrário, a massa molar de um gás desconhecido: M = dRT/p.
@@ -81,7 +81,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <ColetaSobreAguaEIdealidade
     client:visible
     modo="coleta"
-    descricao="Cinco botões escolhem a temperatura da água: 15, 20, 25, 30 ou 35 graus Celsius. Um desenho mostra um frasco invertido com gás e vapor de água sobre uma cuba. Um quadro diz a pressão de vapor da água, a pressão do gás seco e os milimols de gás seco em 240 mililitros."
+    descricao="Frasco invertido sobre a cuba de água, com a faixa de vapor de água desenhada na proporção da pressão de vapor. Toque numa marca do termômetro (15 a 35 °C): a faixa de vapor cresce e o quadro dá a pressão do gás seco e os milimols coletados."
   />
   <Legenda>
     Pela <Termo id="lei-de-dalton-pressoes-parciais">lei de Dalton</Termo>, a pressão total é a soma das parciais. Sobre água, o frasco guarda também vapor: p(gás seco) = p(total) − p(H₂O), e o vapor cresce com a temperatura.
@@ -99,7 +99,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <GasIdealEEstequiometria
     client:visible
     modo="volumes"
-    descricao="Três botões escolhem a reação gasosa: formação de amônia, de água ou combustão do propano. Três botões escolhem o volume do primeiro reagente: 5, 10 ou 20 litros. Barras horizontais mostram os volumes de cada gás consumido ou formado, e um quadro repete a equação."
+    descricao="Fichas escolhem a reação gasosa. Seringas graduadas, uma por gás: arraste o êmbolo da primeira (5, 10 ou 20 L; setas também) e as outras sobem ou descem na razão dos coeficientes."
   />
   <Legenda>
     À mesma T e p, o volume é proporcional ao número de mols. Então os volumes de gases numa reação seguem a razão dos coeficientes: 1 volume de N₂ pede 3 de H₂ e dá 2 de NH₃.
@@ -115,7 +115,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <ColetaSobreAguaEIdealidade
     client:visible
     modo="real"
-    descricao="Quatro botões escolhem o gás: hélio, nitrogênio, gás carbônico ou xenônio. Quatro botões escolhem o volume ocupado por 1 mol a 300 kelvins: 2, 0,5, 0,2 ou 0,1 litro. Uma barra mostra o fator de compressibilidade Z, com um traço no valor 1 do gás ideal, e um quadro diz a pressão real e a ideal."
+    descricao="Fichas escolhem o gás (He, N₂, CO₂ ou Xe). Arraste o pistão do cilindro com 1 mol a 300 K para 2, 0,5, 0,2 ou 0,1 L (setas também): a régua de Z mostra o desvio em relação à marca do gás ideal (Z = 1)."
   />
   <Legenda>
     Moléculas têm volume e se atraem. A equação de <Termo id="gas-real-e-van-der-waals">van der Waals</Termo> corrige os dois efeitos: b para o volume excluído, a para as atrações. O desvio aparece em Z = pV/nRT.

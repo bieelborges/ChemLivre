@@ -1,6 +1,7 @@
 <script lang="ts">
   // Cena 1 (âncora): câmara de partículas. Velocidade desenhada ∝ √(T/M); pressão pelo modelo puro (n = 1,00 mol).
   import { onMount } from 'svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { gas, massaMolar, leiGasIdeal, velocidadeRms, energiaCineticaMolar, velocidadeRelativa } from '../../lib/quimica-geral-04-gases-e-tcm';
 
   let { descricao }: { descricao: string } = $props();
@@ -18,6 +19,20 @@
   const W = 300, H = 160, N = 22;
   const larguraCaixa = $derived((v / 40) * (W - 20));
   const parts = $state(Array.from({ length: N }, (_, i) => ({ x: 20 + ((i * 37) % 120), y: 15 + ((i * 53) % 130), ang: (i * 2.399) % (2 * Math.PI) })));
+  const ativar = (ev: KeyboardEvent, f: () => void) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(); } };
+  const setT = (x: number) => (t = x);
+  let svgN: SVGSVGElement;
+  let preso = false;
+  function arrastar(e: PointerEvent) {
+    if (!preso) return;
+    const m = svgN.getScreenCTM(); if (!m) return;
+    const x = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()).x - 10;
+    v = VOLS.reduce((a, b) => (Math.abs((b / 40) * (W - 20) - x) < Math.abs((a / 40) * (W - 20) - x) ? b : a));
+  }
+  const setas = (e: KeyboardEvent) => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+    if (d) { e.preventDefault(); v = VOLS[Math.max(0, Math.min(VOLS.length - 1, VOLS.indexOf(v) + d))]; }
+  };
   let reduzido = $state(false);
 
   onMount(() => {
@@ -42,21 +57,33 @@
 </script>
 
 <section class="cam" data-area="solidos" aria-label="Câmara cinética de um gás">
-  <div class="grupo" role="group" aria-label="Gás">
-    {#each GASES as x (x)}<button type="button" class="botao botao-secundario" aria-pressed={g === x} onclick={() => (g = x)}>{gas(x).texto}</button>{/each}
-  </div>
-  <div class="grupo" role="group" aria-label="Temperatura">
-    {#each TEMPS as x (x)}<button type="button" class="botao botao-secundario" aria-pressed={t === x} onclick={() => (t = x)}>{x} K</button>{/each}
-  </div>
-  <div class="grupo" role="group" aria-label="Volume da câmara, 1,00 mol de gás">
-    {#each VOLS as x (x)}<button type="button" class="botao botao-secundario" aria-pressed={v === x} onclick={() => (v = x)}>{x} L</button>{/each}
-  </div>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Câmara com ${N} partículas de ${gas(g).texto} a ${t} kelvins em ${v} litros`}>
-    <rect x="10" y="4" width={larguraCaixa} height={H - 8} fill="none" stroke="var(--area)" stroke-width="3" />
-    <rect x={10 + larguraCaixa} y="4" width="6" height={H - 8} fill="var(--area)" />
-    {#each parts as p, i (i)}
-      <circle cx={Math.min(p.x, 10 + larguraCaixa)} cy={p.y} r={g === 'Xe' ? 6 : g === 'N2' ? 4.5 : 3.2} fill="var(--area-suave)" stroke="var(--area)" stroke-width="1.5" />
+  <svg bind:this={svgN} viewBox="0 0 400 232" width="100%" role="group" aria-label={descricao} class="fig" onpointermove={arrastar} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)}>
+    {#each GASES as x, k (x)}
+      <FichaSvg x={10 + k * 66} y={4} w={60} h={28} rotulo={gas(x).texto} ativa={g === x} onescolher={() => (g = x)} />
     {/each}
+    <g transform="translate(0 40)">
+      <rect x="10" y="4" width={larguraCaixa} height={H - 8} class="parede" />
+      {#each parts as q, i (i)}
+        <circle cx={Math.min(q.x, 10 + larguraCaixa)} cy={q.y} r={g === 'Xe' ? 6 : g === 'N2' ? 4.5 : 3.2} class="particula" />
+      {/each}
+      <rect x={10 + larguraCaixa} y="4" width="8" height={H - 8} class="pistao" />
+      <line x1={18 + larguraCaixa} y1={H / 2} x2="296" y2={H / 2} class="haste" />
+      {#each VOLS as x (x)}<text x={10 + (x / 40) * (W - 20)} y={H + 8} text-anchor="middle" class="rot">{x} L</text>{/each}
+      <rect x={larguraCaixa - 6} y="4" width="32" height={H - 8} class="toque" role="slider" tabindex="0" aria-label="Pistão: volume da câmara com 1,00 mol de gás" aria-valuemin={10} aria-valuemax={40} aria-valuenow={v} aria-valuetext={`${v} L`} onpointerdown={(e) => { preso = true; svgN.setPointerCapture(e.pointerId); }} onkeydown={setas} />
+    </g>
+    <g>
+      <rect x={316 - 5} y={40} width="10" height={130} rx="5" class="vidro" />
+      <circle cx={316} cy={40 + 130 + 8} r="10" class="bulbo" />
+      <rect x={316 - 2.5} y={40 + 130 - (130 - 8) * ((TEMPS).indexOf(t) + 1) / (TEMPS).length} width="5" height={(130 - 8) * ((TEMPS).indexOf(t) + 1) / (TEMPS).length + 6} class="coluna" />
+      {#each TEMPS as m, k (m)}
+        {@const ym = 40 + 130 - (130 - 8) * (k + 1) / (TEMPS).length}
+        <line x1={316 + 5} y1={ym} x2={316 + 12} y2={ym} class="marca" />
+        <rect x={316 + 14} y={ym - 10} width="48" height="20" rx="5" class={t === m ? 'marca-on' : 'marca-off'} />
+        <text x={316 + 38} y={ym + 4} text-anchor="middle" class="rot forte">{m} K</text>
+        <rect x={316 - 10} y={ym - 13} width="76" height="26" class="toque" role="button" tabindex="0" aria-label={`Temperatura ${m} K`} aria-pressed={t === m} onclick={() => (setT(m))} onkeydown={(ev) => ativar(ev, () => setT(m))} />
+      {/each}
+    </g>
+    <text x="10" y="228" class="rot">arraste o pistão ↔ · toque no termômetro</text>
   </svg>
   <div class="resultado" role="status" aria-live="polite">
     <strong>p = {fmt(pressao, 2)} atm · u<sub>rms</sub> = {fmt(urms, 0)} m s⁻¹ · energia cinética média = {fmt(ec / 1000, 2)} kJ mol⁻¹</strong>
@@ -66,9 +93,21 @@
 
 <style>
   .cam { display: grid; gap: var(--espaco-3); min-width: 0; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
-  .botao[aria-pressed='true'] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
-  svg { width: 100%; max-width: 32rem; height: auto; border: 2px solid var(--area); border-radius: var(--raio-md); }
+  .fig { width: 100%; max-width: 38rem; height: auto; touch-action: none; user-select: none; }
+  .vidro { fill: var(--superficie); stroke: var(--texto); stroke-width: 1.5; }
+  .bulbo { fill: var(--area); }
+  .coluna { fill: var(--area); }
+  .marca { stroke: var(--texto); stroke-width: 1; }
+  .marca-on { fill: var(--area-suave); stroke: var(--area); stroke-width: 2.5; }
+  .marca-off { fill: transparent; stroke: var(--texto-secundario); stroke-width: 1; }
+  .rot { font-size: 9.5px; fill: var(--texto-secundario); }
+  .forte { font-weight: 600; fill: var(--texto); }
+  .toque { fill: transparent; cursor: pointer; }
+  .toque[role='slider'] { cursor: ew-resize; }
+  .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); }
+  .parede { fill: none; stroke: var(--area); stroke-width: 3; }
+  .particula { fill: var(--area-suave); stroke: var(--area); stroke-width: 1.5; }
+  .pistao { fill: var(--area); }
+  .haste { stroke: var(--texto-secundario); stroke-width: 4; }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>
