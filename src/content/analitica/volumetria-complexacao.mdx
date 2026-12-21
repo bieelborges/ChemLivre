@@ -22,7 +22,7 @@ formato: visual
   DIVERGÊNCIAS: (1) não existe "Tab. 17.4" (α4 vem da Eq. 17.26–17.27 e da planilha da Fig. 17.4); (2) a Tab. 17.3 não traz Bi³⁺ (traz 18 cátions);
   (3) o pH mínimo é a Fig. 17.9 (p. 479) e o efeito do NH3 é a Fig. 17.10 (p. 480), não 17.7/17.8 como na entrega externa; (4) o limiar K' >= 10⁶
   do contrato não aparece no texto: pelo livro (p. 478) o Ca²⁺ pede pH perto de 8, o que bate com 10⁸, usado como critério didático NOSSO (10⁶ é a alternativa
-  no mapa); (5) as espécies H6Y²⁺/H5Y⁺, fluoreto, trietanolamina, tioglicolato, murexida e alaranjado de xilenol não constam do Cap. 17 local: [PENDENTE_FONTE];
+  no mapa); (5) as espécies H6Y²⁺/H5Y⁺, trietanolamina, tioglicolato, murexida e alaranjado de xilenol não constam do Cap. 17 local (sem_dado_no_livro; usos conferidos via Chemistry LibreTexts), e o fluoreto aparece no Prob. 17.25 (p. 493);
   (6) o contrato fala em Ag⁺ deslocando Ni(CN)4²⁻ (sem fonte local): fora do texto; (7) a entrega externa e o contrato citavam um só componente para as cenas 5 e 6:
   aqui são dois, para não repetir recurso. Sem TeX no MDX: fórmulas em Unicode.
 */}
@@ -44,7 +44,7 @@ import Questao from '../../components/questoes/Questao.astro';
     O EDTA liga qualquer cátion em 1:1, mas só o Y⁴⁻ reage, e sua fração α4 sobe com o pH. Ela define a <Termo id="constante-de-formacao-condicional">constante condicional</Termo> K' = α4·K. Baixe o pH do Ca²⁺ e o salto desaparece.
   </Legenda>
   <EntendaMelhor titulo="Fração α4, constante condicional K' e a curva pM">
-    **O reagente.** O EDTA tem seis sítios de ligação (quatro carboxilas e dois nitrogênios), por isso é hexadentado *(Fund8, Seção 17D.1, p. 466)*. Suas quatro constantes de dissociação são K₁ = 1,02 × 10⁻², K₂ = 2,14 × 10⁻³, K₃ = 6,92 × 10⁻⁷ e K₄ = 5,50 × 10⁻¹¹ *(p. 466)*; os dois primeiros prótons saem das carboxilas e os dois últimos dos grupos amônio *(Recuadro 17.3, p. 467)*. Duas espécies ainda mais protonadas, que o contrato citava, não constam do texto local *[PENDENTE_FONTE]*.
+    **O reagente.** O EDTA tem seis sítios de ligação (quatro carboxilas e dois nitrogênios), por isso é hexadentado *(Fund8, Seção 17D.1, p. 466)*. Suas quatro constantes de dissociação são K₁ = 1,02 × 10⁻², K₂ = 2,14 × 10⁻³, K₃ = 6,92 × 10⁻⁷ e K₄ = 5,50 × 10⁻¹¹ *(p. 466)*; os dois primeiros prótons saem das carboxilas e os dois últimos dos grupos amônio *(Recuadro 17.3, p. 467)*. Em meio muito ácido existem também as formas protonadas H₆Y²⁺ (pKa₁ ≈ 0,0) e H₅Y⁺ (pKa₂ ≈ 1,5) *(Chemistry LibreTexts)*, ausentes do texto local do Skoog *(sem_dado_no_livro)*.
 
     **Sempre 1:1.** O EDTA reage na proporção 1:1 qualquer que seja a carga do cátion (AgY³⁻, AlY⁻) e envolve o metal como uma gaiola *(Seção 17D.2, p. 469)*. As constantes K_MY a 20 °C e força iônica 0,1 vão de 2,1 × 10⁷ (Ag⁺) a 1,3 × 10²⁵ (Fe³⁺) *(Tab. 17.3, p. 470)*. A tabela local tem 18 cátions e não inclui Bi³⁺.
 
@@ -103,7 +103,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="pH mínimo e titulação seletiva">
     **A ideia do livro.** A Fig. 17.9 mostra o pH mínimo para um ponto final satisfatório de vários cátions sem agentes complexantes competidores: muitos bivalentes de metais pesados aceitam meio moderadamente ácido, e Fe(III) e In(III) toleram meio muito ácido *(Fund8, p. 479)*. Cátions trivalentes se titulam sem os bivalentes perto de pH 1, e Cd²⁺ e Zn²⁺ em pH 7 sem interferência do Mg²⁺ *(Seção 17D.8, p. 487–488)*.
 
-    **O que o painel faz.** O gráfico da Fig. 17.9 é uma imagem; o painel recalcula a ideia: para cada cátion da Tab. 17.3 *(p. 470)*, acha o pH em que K' = α4·K atinge um limiar. O livro não diz qual limiar a figura usa *[PENDENTE_FONTE]*. O padrão é 10⁸, critério nosso que reproduz a p. 478 (Ca²⁺ 0,0100 M pede pH perto de 8); o 10⁶ do contrato dá cerca de 6 para o Ca²⁺ e fica como alternativa.
+    **O que o painel faz.** O gráfico da Fig. 17.9 é uma imagem; o painel recalcula a ideia: para cada cátion da Tab. 17.3 *(p. 470)*, acha o pH em que K' = α4·K atinge um limiar. A figura reproduz C. N. Reilley e R. W. Schmid (*Anal. Chem.* 1958, 30, 947), e referências analíticas situam o critério quantitativo na faixa K' ≈ 10⁶–10⁸ *(Chemistry LibreTexts)*, embora o texto do Skoog não enuncie o corte numérico *(sem_dado_no_livro)*. O padrão é 10⁸, escolha didática nossa que reproduz a p. 478 (Ca²⁺ 0,0100 M pede pH perto de 8); o 10⁶ do contrato dá cerca de 6 para o Ca²⁺ e fica como alternativa.
 
     **Atenção.** O modelo ignora ligantes competidores e a concentração do metal (o limiar muda com ela, Fig. 17.7, p. 478). O pH mínimo é uma condição necessária, não uma receita. Bi³⁺, citado no contrato, não consta da Tab. 17.3 local.
   </EntendaMelhor>
@@ -122,7 +122,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Por que o Mg²⁺ e não o Ca²⁺.** Em pH 10, com Kf(MgIn⁻) = 1,0 × 10⁷, a viragem ocorre em pMg = 5,4 ± 1,0, bem no salto; com Kf(CaIn⁻) = 2,5 × 10⁵, uns 40 vezes menor, em pCa = 3,8 ± 1,0, bem antes *(Ex. 17.5, p. 485)*. O painel usa as mesmas constantes e reproduz esses centros; o erro de volume do frasco (vira em cerca de 100 % do PE para o Mg²⁺, uns 4 % antes para o Ca²⁺) é cálculo nosso.
 
-    **Calmagita.** Comporta-se praticamente como o Eriocromo T, e afirma-se que suas soluções não se decompõem em repouso, ao contrário das daquele *(p. 485–486, Fig. 17.12)*. Murexida e alaranjado de xilenol não aparecem no Cap. 17 local *[PENDENTE_FONTE]*; o livro só diz que há indicadores para meio muito ácido *(p. 486)*.
+    **Calmagita.** Comporta-se praticamente como o Eriocromo T, e afirma-se que suas soluções não se decompõem em repouso, ao contrário das daquele *(p. 485–486, Fig. 17.12)*. O livro cita apenas haver indicadores para meio muito ácido *(p. 486)*, sem nomeá-los *(sem_dado_no_livro)*; em titulações com EDTA usam-se, por exemplo, alaranjado de xilenol em meio ácido (pH 1–6, para Bi³⁺, Th⁴⁺, Pb²⁺ e Zn²⁺) e murexida em pH fortemente básico (≈ 12, para Ca²⁺, Cu²⁺ e Co²⁺) *(Chemistry LibreTexts)*.
 
     **Íon adicionado.** Sem bom indicador para o analito, junta-se um pouco de um metal de complexo menos estável, como o Mg²⁺: é comum acrescentar MgCl₂ ao EDTA usado para o Ca²⁺. O Ca²⁺ desloca o Mg²⁺ do complexo, que mantém o indicador vermelho até o fim. O procedimento exige padronizar o EDTA com CaCO₃ *(p. 486–487)*. A dose de 0,2 mM no painel é exemplo nosso.
 
@@ -143,9 +143,9 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **O exemplo sequencial.** Para Pb, Mg e Zn numa amostra de 0,4085 g *(Recuadro 17.6, p. 488–489)*: (1) com excesso de NaCN, o Zn²⁺ fica mascarado e Pb²⁺ + Mg²⁺ gastam 42,22 mL de EDTA 0,02064 M (0,87142 mmol); (2) o BAL forma com o Pb um complexo mais estável que o PbY²⁻, libera Y⁴⁻, titulado com 19,35 mL de Mg²⁺ 0,007657 M (0,14816 mmol de Pb); (3) o formaldeído desmascara o Zn²⁺ (Zn(CN)₄²⁻ + 4 HCHO + 4 H₂O → Zn²⁺ + 4 HOCH₂CN + 4 OH⁻), titulado com 28,63 mL de EDTA (0,59092 mmol). Resultado: 7,515 % Pb, 4,303 % Mg e 9,459 % Zn; o painel refaz a conta.
 
-    **Segurança e resíduos.** O cianeto é muito tóxico; solução com CN⁻ nunca deve ser acidificada, porque libera HCN, e o resíduo (inclusive o da etapa com formaldeído, que forma HOCH₂CN) é segregado em frasco próprio. O procedimento de tratamento não está nos textos locais *[PENDENTE_FONTE]*. O módulo não dá receita de destruição de cianeto.
+    **Segurança e resíduos.** O cianeto é muito tóxico; solução com CN⁻ nunca deve ser acidificada, porque libera HCN, e o resíduo (inclusive o da etapa com formaldeído, que forma HOCH₂CN) é segregado em frasco próprio. O procedimento de tratamento segue norma institucional de descarte *(sem_dado_no_livro; [PENDENTE_FONTE])*. O módulo não dá receita de destruição de cianeto.
 
-    **Outros mascarantes.** Fluoreto, trietanolamina e tioglicolato, usados em literatura complexométrica para Al³⁺ e Fe³⁺, não constam do Cap. 17 local *[PENDENTE_FONTE]*.
+    **Outros mascarantes.** Fluoreto (para Al³⁺, Fe³⁺, Ti⁴⁺ e Be²⁺; o KF para mascarar Fe³⁺ aparece no Prob. 17.25, p. 493), trietanolamina (para Al³⁺, Fe³⁺ e Sn²⁺ em meio básico) e tioglicolato (para Cu²⁺ e Ag⁺) são usados em literatura complexométrica *(Chemistry LibreTexts)*, embora não sejam detalhados na Seção 17D.8 local *(sem_dado_no_livro)*.
 
     **Dureza.** Tradicionalmente é a capacidade dos cátions da água de formar depósitos com sabões; como Ca²⁺ e Mg²⁺ dominam, expressa-se pela concentração de CaCO₃ equivalente ao total de cátions multivalentes *(Seção 17D.9, p. 489)*. A amostra é tamponada em pH 10 e titulada com EDTA; o Mg²⁺, de complexo menos estável, só reage no fim, e Calmagita ou Eriocromo T serve de indicador, com um pouco de MgY²⁻ para garantir Mg²⁺ *(p. 489–490)*. Como a reação é 1:1, dureza = V·c·M(CaCO₃) ÷ V(amostra), com M = 100,09 g/mol a partir das massas atômicas do CRC (84ª ed., p. 1-12 a 1-14). O exemplo do painel (100,0 mL, EDTA 0,01240 M) é nosso: 18,65 mL dão 231,5 mg/L.
   </EntendaMelhor>

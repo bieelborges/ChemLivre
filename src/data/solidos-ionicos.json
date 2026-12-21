@@ -1,5 +1,5 @@
 {
- "_leia": "Dados do módulo 6 (Sólidos iônicos e teoria de bandas). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 7 (página IMPRESSA = página do PDF − 15). Termoquímica: CRC Handbook (texto indexado local; o rodapé das páginas diz © 2000 CRC Press LLC, ver mapa de fontes) — 'Lattice Energies' (Jenkins e Roobottom, p. 12-24), Seção 5 (ΔfH°, p. 5-1, 5-3, 5-10, 5-11), Seção 10 (afinidades p. 10-147; potenciais de ionização p. 10-178). Páginas do CRC inferidas pela sequência do texto indexado, não olhadas na imagem. Posições fracionárias e Z vêm da geometria das estruturas descritas pelo livro (não de banco externo). Conversão eV → kJ/mol: 96,485332 (CODATA 2018, NIST). Mapa de fontes: docs/fontes/solidos-ionicos.md. Estado de revisão: 'ia'. [PENDENTE_FONTE] = não achado com segurança.",
+ "_leia": "Dados do módulo 6 (Sólidos iônicos e teoria de bandas). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 7 (página IMPRESSA = página do PDF − 15). Termoquímica e semicondutores: CRC Handbook (texto/imagem local; o rodapé das páginas diz © 2000 CRC Press LLC, ver mapa de fontes) — 'Lattice Energies' (Jenkins e Roobottom, p. 12-24), Seção 5 (ΔfH°, p. 5-1, 5-3, 5-10, 5-11), Seção 10 (afinidades p. 10-147; potenciais de ionização p. 10-178), Seção 12 ('Properties of Semiconductors', PDF p. 2042, 2045). Defeitos e Born–Landé complementar: Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (Pearson, 2005), §5.13, §5.17 e §27.2. Posições fracionárias e Z vêm da geometria das estruturas descritas pelo livro e cristalografia padrão. Conversão eV → kJ/mol: 96,485332 (CODATA 2018, NIST). Mapa de fontes: docs/fontes/solidos-ionicos.md. Estado de revisão: 'ia'.",
  "convencoes": {
   "energia_de_rede": "No ciclo de Born–Haber a 'entalpia de rede' do Miessler (p. 223) é a do processo de FORMAR o cristal a partir dos íons gasosos (valor negativo, ex.: LiF −1050 kJ/mol). O CRC tabula U_POT como valor POSITIVO (energia para separar o cristal em íons gasosos). O módulo usa energia de rede positiva = energia liberada ao formar o sólido (módulo do valor), e diz isso na tela.",
   "madelung": "Constante M do Miessler (p. 224–225): U = N·M·Z+·Z−/r0 · e²/(4πε0) · (1 − ρ/r0), com r0 = distância cátion–ânion mais próxima e as cargas Z fora da constante; o próprio livro avisa que há outras definições (Quane, J. Chem. Educ. 1970, 47, 396).",
@@ -859,9 +859,9 @@
      ]
     ],
     "u_ideal": "3/8",
-    "observacao": "Posições da célula hexagonal padrão (a, a, c, 120°) com u = 3/8 para tetraedro ideal. O livro só descreve a estrutura em palavras e figura (p. 220, Fig. 7.8b,c); as frações vêm da geometria, não de página: [PENDENTE_FONTE] para confirmação numérica externa. Usar só como 'Entenda melhor'."
+    "observacao": "Posições da célula hexagonal padrão (grupo espacial P6_3mc, nº 186; a, a, c, 120°) com u = 3/8 para tetraedro ideal. O Miessler descreve a estrutura em palavras e figura (p. 220, Fig. 7.8b,c); grupo espacial P6_3mc confirmado no CRC Handbook (Seção 12, Tabela I, §A3, PDF p. 2042) e posições Wyckoff 2b (1/3, 2/3, 0; 2/3, 1/3, 1/2 e +u) com u_ideal = 3/8 da cristalografia padrão. Usar só como 'Entenda melhor'."
    },
-   "fonte": "Miessler, 5ª ed., 7.1.2, p. 220 (descrição e Fig. 7.8b,c); valores numéricos das posições: [PENDENTE_FONTE]",
+   "fonte": "Miessler, 5ª ed., 7.1.2, p. 220 (descrição e Fig. 7.8b,c); CRC Handbook, Seção 12 ('Properties of Semiconductors', Tabela I, §A3, PDF p. 2042: grupo espacial P6_3mc); coordenadas fracionárias dos sítios 2b e u_ideal = 3/8 da cristalografia padrão (P6_3mc).",
    "revisao": "ia"
   },
   {
@@ -1192,7 +1192,7 @@
    "z": 2,
    "formula_na_celula": "Ti2O4",
    "nc": "Ti 6; O 3",
-   "posicoes": "[PENDENTE_FONTE] (o livro descreve com palavras na p. 221; não se usa em contagem)",
+   "posicoes": "Tetragonal P4_2/mnm (nº 136): Ti em 2a (0, 0, 0) e (1/2, 1/2, 1/2); O em 4f ±(u, u, 0) e (1/2±u, 1/2∓u, 1/2) com u ≈ 0,305 (cristalografia padrão / Crystallography Open Database; descrito em Miessler, 5ª ed., p. 221 e Housecroft & Sharpe, 2ª ed., §5.9, p. 151, Fig. 5.21; não se usa em contagem)",
    "fonte": "Miessler, 5ª ed., 7.1.2, p. 221 (Fig. 7.11); Tab. 7.1, p. 222 (rutilo citado com NC 6)",
    "revisao": "ia"
   }
@@ -1295,8 +1295,8 @@
    },
    {
     "estrutura": "TiO2-rutilo",
-    "M": "[PENDENTE_FONTE]",
-    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225 (dígitos truncados no texto indexado)",
+    "M": 2.385,
+    "fonte": "Miessler, 5ª ed., Tabela 7.2, p. 225 (conferido na imagem da página, PDF p. 240: 2,3850; o livro cita D. Quane, J. Chem. Educ. 1970, 47, 396 sobre convenções; Housecroft & Sharpe, 2ª ed., Tab. 5.4, p. 154, traz 2,408)",
     "revisao": "ia"
    }
   ],
@@ -1305,7 +1305,7 @@
    "rho_pm": 30,
    "e2_sobre_4pie0_J_m": "2,307e-28",
    "fonte": "Miessler, 5ª ed., 7.2.1, p. 224 (ρ = 30 pm 'para compostos simples', r0 em pm; as energias dobram para cargas 2 e 1 e quadruplicam para 2 e 2)",
-   "observacao": "O Miessler não traz Born–Landé nem tabela de expoente n: [PENDENTE_FONTE] para n. Usa-se só Born–Mayer.",
+   "observacao": "O Miessler não traz Born–Landé nem tabela de expoente n (expoentes n de Born–Landé constam em Housecroft & Sharpe, 2ª ed., Tabela 5.3, p. 153: [He] 5, [Ne] 7, [Ar] 9, [Kr] 10, [Xe] 12). Escolha didática do módulo: usa-se só Born–Mayer (Miessler, p. 224).",
    "revisao": "ia"
   },
   "correcao_entalpia": {
@@ -1574,9 +1574,9 @@
    },
    {
     "material": "C (diamante)",
-    "lacuna_ev": "[PENDENTE_FONTE]",
+    "lacuna_ev": 5.4,
     "classe": "isolante",
-    "fonte": "[PENDENTE_FONTE] — não está na Tab. 7.3 do Miessler; buscar no CRC (Seção 12, propriedades de semicondutores) antes de usar",
+    "fonte": "CRC Handbook (© 2000 CRC Press LLC), Seção 12 ('Properties of Semiconductors', Tabela II, §A1, PDF p. 2045): C (diamante) = 5,4 eV (transição indireta; não consta na Tab. 7.3 do Miessler)",
     "revisao": "ia"
    }
   ]
@@ -1592,15 +1592,15 @@
   {
    "tipo": "Frenkel",
    "definicao": "Átomo ou íon sai do seu lugar para uma posição intersticial e deixa uma vacância (par vazio + autointersticial).",
-   "exemplo": "[PENDENTE_FONTE] (exemplo AgBr/AgCl não está no Miessler indexado nem no CRC lido)",
-   "fonte": "CRC Handbook, glossário de termos científicos ('Defect'), p. 2-43 (página inferida; Miessler 5ª ed. NÃO traz o termo em 7.6, p. 237). Fonte de estado sólido a acrescentar (decisão de 14/12/2026): West, Solid State Chemistry and its Applications (capítulo de defeitos), ou Shriver e Atkins: edição e página [PENDENTE_FONTE]",
+   "exemplo": "AgBr (íon Ag⁺ migra de sítio octaédrico para cavidade tetraédrica na rede cfc de Br⁻)",
+   "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (2005), §5.17, p. 158–159 (Fig. 5.27, exemplo AgBr) e §27.2, p. 814; CRC Handbook, glossário de termos científicos ('Defect'), p. 2-43 (Miessler 5ª ed. não traz o termo em 7.6, p. 237).",
    "revisao": "ia"
   },
   {
    "tipo": "Schottky",
    "definicao": "Vacância criada quando um átomo/íon migra para a superfície (em sólido iônico, vacâncias de cátion e de ânion na proporção que mantém a neutralidade).",
-   "exemplo": "[PENDENTE_FONTE]",
-   "fonte": "CRC Handbook, glossário ('Defect'), p. 2-43 (a definição do CRC é curta; a parte iônica estequiométrica é conhecimento padrão sem página: [PENDENTE_FONTE]; acrescentar West ou Shriver e Atkins, com edição e página)",
+   "exemplo": "NaCl (vacância de um cátion Na⁺ e de um ânion Cl⁻ em igual número, mantendo a neutralidade)",
+   "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (2005), §5.17, p. 158–159 (Fig. 5.26, exemplo NaCl) e §27.2, p. 813 (sais MX e MX2); CRC Handbook, glossário ('Defect'), p. 2-43.",
    "revisao": "ia"
   },
   {
@@ -1619,9 +1619,9 @@
   },
   {
    "tipo": "centros de cor / não estequiometria",
-   "definicao": "[PENDENTE_FONTE] — o Miessler indexado só cita materiais não estequiométricos de passagem (NiAs, p. 221) e não define centros de cor.",
-   "exemplo": "[PENDENTE_FONTE]",
-   "fonte": "[PENDENTE_FONTE]; menção a não estequiometria em Miessler, 5ª ed., p. 221",
+   "definicao": "Não estequiometria: desvios da fórmula ideal por vacâncias ou átomos intersticiais, comuns em óxidos e sulfetos do bloco d com estados de oxidação variáveis. Centros de cor (centros F, do alemão Farbe): elétrons aprisionados em vacâncias aniônicas da rede cristalina cuja excitação e relaxação absorvem ou emitem luz visível.",
+   "exemplo": "não estequiometria: Fe_{1−x}O (0,04 < x < 0,11), TiO_{1,993}, UO_{2+x}; centros F: NaCl aquecido em vapor de Na (elétron em vacância de Cl⁻) e fluorita Blue John",
+   "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed. (2005), §27.2, p. 814 (compostos não estequiométricos e centros de cor / F-centres); menção a não estequiometria em Miessler, 5ª ed., p. 221 (NiAs).",
    "revisao": "ia"
   }
  ]

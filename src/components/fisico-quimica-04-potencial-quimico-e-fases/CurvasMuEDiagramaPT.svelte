@@ -74,7 +74,7 @@
     </div>
     <div class="resultado" role="status" aria-live="polite">
       <strong>{palpite === (desce ? 'desce' : 'sobe') ? 'Acertou. ' : 'Não era isso. '}{c === 'agua' ? 'No gelo V' : 'No sólido V'}<sub>m</sub> {c === 'agua' ? '>' : '<'} V<sub>m</sub> do líquido: {c === 'agua' ? 'a pressão eleva μ do gelo mais que μ da água, e a fusão ocorre a temperatura menor.' : 'a pressão eleva μ do sólido menos que μ do líquido, e a fusão ocorre a temperatura maior.'}</strong>
-      <span>(∂μ/∂T)<sub>p</sub> = −S<sub>m</sub> (retas descem, mais íngremes para o gás) e (∂μ/∂p)<sub>T</sub> = V<sub>m</sub>. Esquemático: inclinações e deslocamentos fora de escala; fusão do CO₂ [PENDENTE_FONTE] quanto à inclinação real. Pontos: triplo ({c === 'agua' ? '273,16 K; 611 Pa' : '216,8 K; 5,11 atm'}) e crítico ({c === 'agua' ? '647,4 K; 218,3 atm' : '304,2 K; 72,9 atm'}).</span>
+      <span>(∂μ/∂T)<sub>p</sub> = −S<sub>m</sub> (retas descem, mais íngremes para o gás) e (∂μ/∂p)<sub>T</sub> = V<sub>m</sub>. Esquemático: inclinações e deslocamentos fora de escala (na realidade, dp/dT ≈ −13,4 MPa/K na água e ≈ +4,68 MPa/K no ponto triplo do CO₂, Span & Wagner / NIST). Pontos: triplo ({c === 'agua' ? '273,16 K; 611 Pa' : '216,8 K; 5,11 atm'}) e crítico ({c === 'agua' ? '647,4 K; 218,3 atm' : '304,2 K; 72,9 atm'}).</span>
     </div>
   {/if}
 </section>

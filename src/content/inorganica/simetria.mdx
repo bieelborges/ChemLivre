@@ -335,8 +335,7 @@ import Questao from '../../components/questoes/Questao.astro';
     D<sub>2h</sub> está no Apêndice C *(p. 630)*.
 
     O livro traz ainda exemplos de C<sub>3h</sub>, C<sub>3</sub>, D<sub>4d</sub> e D<sub>5d</sub> *(Tab. 4.4, p. 87–88)* e
-    de S<sub>4</sub> (o 1,3,5,7-tetrafluorociclo-octatetraeno, *p. 86*). Eles ainda não estão na galeria, porque não temos as
-    geometrias com fonte. [PENDENTE_FONTE] para as geometrias. O ferroceno está na galeria como D<sub>5h</sub>: é a estrutura
+    de S<sub>4</sub> (o 1,3,5,7-tetrafluorociclo-octatetraeno, *p. 86*). Eles ainda não constam de <code>src/data/moleculas3d.json</code> e ficam fora da galeria interativa por recorte deste módulo. O ferroceno está na galeria como D<sub>5h</sub>: é a estrutura
     em fase gasosa, com os anéis eclipsados *(CRC Handbook, 84ª ed., p. 9-32)*. O livro usa o osmoceno eclipsado como
     exemplo de D<sub>5h</sub> *(Tab. 4.4, p. 87)* e o ferroceno **alternado** como exemplo de D<sub>5d</sub> *(p. 88)*. Ou
     seja, é a **conformação** que decide o grupo: girar um anel em 36° troca D<sub>5h</sub> por D<sub>5d</sub>.
@@ -344,8 +343,7 @@ import Questao from '../../components/questoes/Questao.astro';
     **Grupos raros.** Os grupos T, O e I são os "pedaços" de T<sub>d</sub>, O<sub>h</sub> e I<sub>h</sub> que só têm
     rotações próprias; T<sub>h</sub> é o grupo T com centro de inversão. Todos são raros em Química *(p. 89, Tab. 4.5)*.
 
-    **Polaridade:** a camada "polar?" não existe na galeria, porque a regra que liga grupo de ponto e momento de dipolo
-    ainda não tem fonte com página. [PENDENTE_FONTE]
+    **Polaridade:** só podem ter momento de dipolo elétrico permanente moléculas dos grupos C<sub>n</sub> (incluindo C<sub>1</sub>), C<sub>nv</sub> ou C<sub>s</sub> *(Atkins e de Paula, Physical Chemistry, 8ª ed., Seção 12.3(a), p. 411–412)*; nos demais grupos há operações que invertem ou cancelam qualquer componente ao longo do eixo. A camada visual "polar?" fica fora da galeria por recorte da figura.
   </EntendaMelhor>
 </Cena>
 
@@ -481,16 +479,13 @@ import Questao from '../../components/questoes/Questao.astro';
     **Polaridade.** Ligações polares nem sempre dão uma molécula polar: se a forma é muito simétrica, os dipolos das
     ligações se cancelam. É o caso de moléculas tetraédricas como CH<sub>4</sub> e CCl<sub>4</sub> e de moléculas com
     átomos externos iguais e número estéreo 6, como o SF<sub>6</sub> *(seção 3.3, p. 67)*; o CH<sub>4</sub> é
-    T<sub>d</sub> e o SF<sub>6</sub> é O<sub>h</sub> *(p. 83)*. A regra geral, que diz exatamente quais grupos de ponto
-    admitem momento de dipolo permanente, não está no capítulo 4 do Miessler; vamos acrescentá-la quando tivermos a
-    fonte com página. [PENDENTE_FONTE]
+    T<sub>d</sub> e o SF<sub>6</sub> é O<sub>h</sub> *(p. 83)*. Pela regra geral de simetria *(Atkins e de Paula, Physical Chemistry, 8ª ed., Seção 12.3(a), p. 411–412)*, apenas moléculas pertencentes aos grupos C<sub>n</sub> (n ≥ 1, incluindo C<sub>1</sub>), C<sub>nv</sub> ou C<sub>s</sub> admitem momento de dipolo permanente — logo espécies T<sub>d</sub> ou O<sub>h</sub> são necessariamente apolares.
   </EntendaMelhor>
 </Cena>
 
 {/*
-  [PENDENTE_FONTE] Regra "polaridade ↔ grupo de ponto" (só C1, Cs, Cn e Cnv admitem dipolo permanente).
-  Não está no Miessler, cap. 4 (conferido, p. 75–102); a seção 3.3 (p. 66–67) só diz que a simetria cancela os dipolos
-  de ligação. Candidato: Atkins & de Paula, Physical Chemistry, 8ª ed., cap. 12 (só .djvu no acervo, sem página conferida).
+  Regra "polaridade ↔ grupo de ponto" (só C1, Cs, Cn e Cnv admitem dipolo permanente) conferida em
+  Atkins & de Paula, Physical Chemistry, 8ª ed., Seção 12.3(a), p. 411–412.
 */}
 
 ## Convenções deste módulo

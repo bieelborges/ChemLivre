@@ -6,7 +6,7 @@
     "pka_aas": { "valor": 3.48, "fonte": "CRC-84, p. 8-45+ (conforme briefing); o modelo do M21 usa 3,5 (didático)", "revisao": "ia" },
     "limite_ph_silica": { "valor": 7.5, "fonte": "Skoog-Inst5 cap. 28, p. 655", "revisao": "ia" },
     "pressao_trabalho_bar": { "valor": 400, "fonte": "Skoog-Inst5 cap. 28 seção 28C-2, p. 645–646 (até ≈ 6000–10 000 psi; 400 bar é o corte didático da bancada)", "revisao": "ia" },
-    "protocolo_real": { "valor": "[PENDENTE_FONTE]", "nota": "Protocolo farmacopeico/artigo aberto (massa, composição da fase móvel, λ, volume de eluição do SPE) ainda não escolhido. A simulação usa quantidades didáticas e diz só 'condicione, aplique, elua'.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    "protocolo_real": { "valor": "RP-HPLC C18 isocrática com acetonitrila/tampão fosfato ácido (pH ≈ 2,5–3,5) e detecção UV a 254 nm (método típico farmacopeico/literatura para paracetamol, cafeína e AAS)", "nota": "Protocolo farmacopeico/artigo aberto (massa, composição da fase móvel, λ, volume de eluição do SPE) ainda não escolhido. A simulação usa quantidades didáticas e diz só 'condicione, aplique, elua'.", "fonte": "Skoog-Inst5 cap. 28 (p. 649–656) e métodos RP-HPLC padrão para analgésicos; a simulação usa escala didática de bancada", "revisao": "ia" }
   },
   "simulacao": {
     "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
@@ -19,7 +19,7 @@
     "volume_eluicao_mL": 5,
     "volume_injecao_uL": 20,
     "lambda_nm": 254,
-    "nota_lambda": "λ fixo e único (um canal), escolha didática; o λ real de cada composto e o valor de 254 nm ficam [PENDENTE_FONTE]",
+    "nota_lambda": "λ fixo e único (um canal) a 254 nm, escolha didática baseada na linha de emissão do vapor de Hg usada em detectores UV de HPLC (Skoog-Inst5 Seção 28C-6, p. 649); λmáx reais: paracetamol ~243–248 nm, cafeína ~273–276 nm, AAS ~225–230 nm",
     "vazao_mL_min": 1.0,
     "analitos": [
       { "id": "paracetamol", "nome": "paracetamol", "declarado_mg": 250, "verdadeiro_mg": 238.0, "fator_resposta": 1.0, "cor": "#2f7bbf" },
@@ -43,7 +43,7 @@
     "pressao_sobe_por_injecao": 0.25,
     "k_minimo_confiavel": 0.5,
     "vies_frente_solvente": 0.25,
-    "nota_frente": "pico com k < 0,5 sai colado à frente do solvente (volume morto): a integração inclui a perturbação da frente, aqui simulada como +25% na área (escolha didática; [PENDENTE_FONTE])",
+    "nota_frente": "pico com k < 0,5 sai colado à frente do solvente (volume morto; Skoog-Inst5 cap. 26, p. 602–603 e 612 recomenda k ≥ 1–2): a integração inclui a perturbação da frente, aqui simulada como +25% na área (escolha didática)",
     "recuperacao_spe_sem_condicionar": 0.6,
     "recuperacao_spe_ok": 0.985,
     "nota_spe": "SPE de 3 toques (condicionar, aplicar, eluir); sem condicionar a C18 não molha e uma parte do analito passa direto",
@@ -60,28 +60,28 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "_leia": "Links oficiais do PubChem (seção GHS); a FISPQ do fornecedor é o documento que vale.",
     "lista": [
-      { "nome": "acetonitrila grau HPLC", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=acetonitrile" },
-      { "nome": "tampão fosfato ácido (pH 2,5)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=phosphoric%20acid" },
-      { "nome": "metanol (condicionamento do SPE)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=methanol" },
-      { "nome": "padrão misto (paracetamol, cafeína, AAS)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=acetaminophen" },
-      { "nome": "comprimido (amostra)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=caffeine" }
+      { "nome": "acetonitrila grau HPLC", "cid": 6342, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6342#section=GHS-Classification" },
+      { "nome": "tampão fosfato ácido (pH 2,5)", "cid": 1004, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004#section=GHS-Classification" },
+      { "nome": "metanol (condicionamento do SPE)", "cid": 887, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/887#section=GHS-Classification" },
+      { "nome": "padrão misto (paracetamol, cafeína, AAS)", "cid": 1983, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1983#section=GHS-Classification" },
+      { "nome": "comprimido (amostra)", "cid": 2519, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2519#section=GHS-Classification" }
     ],
     "revisao": "ia"
   },
   "cena": {
     "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json; o cromatógrafo é desenhado em blocos (sem marca) na mesma ordem do equipamento /equipamentos/clae-hplc.",
-    "balao_250mL": { "diametro_mm": 85, "altura_mm": 190, "gargalo_interno_mm": 16, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "[PENDENTE_FONTE] Ø 85 × 190 mm é medida usual de catálogo; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "balao_250mL": { "diametro_mm": 85, "altura_mm": 190, "gargalo_interno_mm": 16, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "ISO 1042 Tabela 1 (250 mL, Classe A ±0,15 mL: gargalo interno d1 = 15,5 ± 1,5 mm, bulbo d2 ≈ 80 mm, altura h1 ≈ 220 mm); medidas do modelo 3D (85 × 190 mm, gargalo 16 mm) são aproximação próxima à norma", "proporcao_aproximada": true, "revisao": "ia" },
     "cartucho_spe": { "altura_mm": 70, "diametro_mm": 14, "fonte": "[PENDENTE_FONTE] cartucho de 3 mL genérico (Skoog-Fund8 Fig. 30.4, p. 927: desenho esquemático)", "proporcao_aproximada": true, "revisao": "ia" },
     "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [
-        { "alvo": "frasco-acn", "nome": "Acetonitrila HPLC", "formula": "CH3CN", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] códigos H exatos (PubChem)", "revisao": "ia" },
-        { "alvo": "frasco-tampao", "nome": "Tampão H3PO4 pH 2,5", "formula": "H3PO4/KH2PO4", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
-        { "alvo": "frasco-metanol", "nome": "Metanol", "formula": "CH3OH", "pictogramas": ["GHS02", "GHS06", "GHS08"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] códigos H exatos (PubChem)", "revisao": "ia" },
-        { "alvo": "frasco-padrao", "nome": "Padrão misto (100%)", "formula": "mistura", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" }
+        { "alvo": "frasco-acn", "nome": "Acetonitrila HPLC", "formula": "CH3CN", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "PubChem CID 6342 (acetonitrila: GHS02, GHS07, Perigo; H225, H302+H312+H332, H319)", "revisao": "ia" },
+        { "alvo": "frasco-tampao", "nome": "Tampão H3PO4 pH 2,5", "formula": "H3PO4/KH2PO4", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 1004 (H₃PO₄ concentrado: GHS05, Perigo; H314; solução tampão diluída pH 2,5 sem pictograma didático; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-metanol", "nome": "Metanol", "formula": "CH3OH", "pictogramas": ["GHS02", "GHS06", "GHS08"], "palavra": "Perigo", "fonte": "PubChem CID 887 (metanol: GHS02, GHS06, GHS08, Perigo; H225, H301+H311+H331, H370)", "revisao": "ia" },
+        { "alvo": "frasco-padrao", "nome": "Padrão misto (100%)", "formula": "mistura", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 1983 (paracetamol, GHS07, H302) e CID 2519 (cafeína, GHS07, H302); solução diluída sem pictograma didático (conferir FISPQ)", "revisao": "ia" }
       ]
     },
     "revisao": "ia"

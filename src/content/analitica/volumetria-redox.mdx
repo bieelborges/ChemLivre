@@ -23,8 +23,8 @@ formato: visual
   (a média simples seria 1,095 V); (3) a Tab. 20.1 está na p. 570, não na 571; a "Tab. 19.2" citada no Cap. 20 é a dos indicadores (impressa 19.5 na cópia, p. 562);
   (4) formais em HCl, H₂SO₄ e HClO₄ o livro só dá para Fe³⁺/Fe²⁺ e Ce⁴⁺/Ce³⁺; MnO₄⁻/Mn²⁺ e Cr₂O₇²⁻/Cr³⁺ entram com E° (o formal do dicromato é "1,0 a 1,1 V", p. 583);
   (5) H₃PO₄ só existe para o Fe (0,46 V, 2 M, p. 524); o Ce⁴⁺ em H₃PO₄ não tem dado: o painel recusa a combinação; (6) ECS 0,244 V e Ag/AgCl saturado 0,199 V valem a 25 °C
-  (Tab. 21.1, p. 600); os 0,241 e 0,197 do contrato são os de 30 °C; (7) o CRC (série eletroquímica) não foi usado: página impressa [PENDENTE_FONTE];
-  (8) o nome "Winkler" e o tratamento de resíduos de Cr(VI), permanganato e iodo não constam do livro local: [PENDENTE_FONTE]; (9) o reagente de Karl Fischer fica para o M11
+  (Tab. 21.1, p. 600); os 0,241 e 0,197 do contrato são os de 30 °C; (7) o CRC (Seção 8, "Electrochemical Series", ed. eletrônica © 2000, sem numeração impressa no rodapé, PDF p. 1217–1227) entra só como referência geral;
+  (8) o nome "Winkler" (1888) e o perigo do vapor de iodo foram conferidos (Chemistry LibreTexts e PubChem/NIOSH/GHS), enquanto o tratamento de resíduos de Cr(VI), permanganato e iodo segue norma institucional ([PENDENTE_FONTE]); (9) o reagente de Karl Fischer fica para o M11
   (coulometria), por decisão do projeto; (10) os oxidantes MnO₄⁻ e Cr₂O₇²⁻ do painel âncora têm concentrações NOSSAS (dão V de equivalência de 25,00 mL).
   Sem TeX no MDX: fórmulas em Unicode.
 */}
@@ -73,7 +73,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Potencial formal.** É o potencial da semicela quando a razão das concentrações analíticas é 1, com o meio especificado *(Seção 18C.7, p. 524)*. A tabela do Apêndice 5 traz o E° e, em outra coluna, os formais *(p. A-13 a A-15)*. O Ce⁴⁺/Ce³⁺ vale 1,70 V em HClO₄ 1 M, 1,61 V em HNO₃ 1 M e 1,44 V em H₂SO₄ 1 M *(p. A-13 e Seção 20C.1, p. 575)*. O painel usa o valor do HClO₄ para o Fe (0,732 V) tirado do Apêndice 5, lido de uma coluna de OCR: a conferir.
 
-    **O efeito no salto.** Com Ce⁴⁺ o PE passa de 1,06 V (H₂SO₄) para cerca de 1,22 V (HClO₄); este último é conta nossa. Para titular o ferro com MnO₄⁻, o H₃PO₄ abaixa o início do salto de 0,86 para 0,64 V (E de 99,9 % do PE), como no método de Zimmermann–Reinhardt; o motivo do uso do ácido fosfórico além do E não consta do livro local *[PENDENTE_FONTE]*. O limite de ±0,1 % do PE para o "salto" é critério nosso.
+    **O efeito no salto.** Com Ce⁴⁺ o PE passa de 1,06 V (H₂SO₄) para cerca de 1,22 V (HClO₄); este último é conta nossa. Para titular o ferro com MnO₄⁻, o H₃PO₄ abaixa o início do salto de 0,86 para 0,64 V (E de 99,9 % do PE), como no método de Zimmermann–Reinhardt *(definido no Glosário, p. G-13)*; além de reduzir o potencial formal, o H₃PO₄ forma complexo fosfato incolor com Fe³⁺, eliminando a cor amarela dos clorocomplexos de Fe(III) que mascararia o ponto final do MnO₄⁻ *(Chemistry LibreTexts)*. O limite de ±0,1 % do PE para o "salto" é critério nosso.
 
     **O que não há.** O livro não traz o E°′ do Ce⁴⁺ em HCl ou H₃PO₄, nem formais do MnO₄⁻ ou do Cr₂O₇²⁻ em ácidos 1 M (para o dicromato diz apenas "1,0 a 1,1 V", p. 583); o painel mostra "sem dado" em vez de inventar. O MnO₄⁻ oxida o Cl⁻ lentamente e não serve em HCl sem cuidados *(p. 576)*; o Ce⁴⁺ em H₂SO₄ não oxida o cloreto.
   </EntendaMelhor>
@@ -113,7 +113,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **As colunas.** O redutor de Jones é uma coluna de amálgama de zinco; o amálgama é quase tão eficaz quanto o zinco puro e impede o zinco de reduzir o H⁺ *(p. 570, Fig. 20.1)*. No Walden a prata granulada, em solução de HCl, só reduz bem se houver Cl⁻ ou outro ânion que forme sal pouco solúvel *(p. 571)*. A tabela mostra o Walden como o mais seletivo *(Tab. 20.1, p. 570–571; fonte original Kolthoff e Belcher, 1957)*.
 
-    **A comparação.** Com os E° do Apêndice 5, a prata (AgCl/Ag, +0,222 V) é muito menos redutora que o zinco (−0,763 V); por isso o Walden não alcança TiO²⁺ (+0,099 V) nem Cr³⁺ (−0,408 V). A regra por E° falha no Cu²⁺ → Cu⁺ (+0,153 V, que o livro lista no Walden): o meio com Cl⁻ muda o potencial efetivo; a explicação não está no livro local *[PENDENTE_FONTE]*. Do Mo(VI) não há E° no Apêndice 5 local *[PENDENTE_FONTE]*.
+    **A comparação.** Com os E° do Apêndice 5, a prata (AgCl/Ag, +0,222 V) é muito menos redutora que o zinco (−0,763 V); por isso o Walden não alcança TiO²⁺ (+0,099 V) nem Cr³⁺ (−0,408 V). A regra por E° falha no Cu²⁺ → Cu⁺ (+0,153 V, que o livro lista no Walden): em HCl, o Cl⁻ estabiliza o Cu(I) como CuCl(s) ou cloro-complexos (CuCl₂⁻, *Housecroft, 2ª ed.*), elevando o potencial de Cu²⁺ + Cl⁻ + e⁻ ⇌ CuCl(s) a E° ≈ +0,538 V *(Chemistry LibreTexts)*, bem acima do par AgCl/Ag (+0,22233 V, *CRC Seção 8, PDF p. 1217*). Do Mo(VI) não há E° no Apêndice 5 local *(sem_dado_no_livro)*; o CRC lista MoO₃/Mo (+0,075 V, *PDF p. 1219 e 1222*), e tabelas padrão dão H₂MoO₄ + 2 H⁺ + e⁻ ⇌ MoO₂⁺ + 2 H₂O com E° ≈ +0,40 V *(Chemistry LibreTexts)*.
 
     **A conta do painel.** Cada elétron que a coluna deixa na espécie reduzida é retirado depois pelo MnO₄⁻ (5 e⁻): para 1 mmol de Fe e 1 mmol de Ti, o permanganato gasta 0,2 mmol após o Walden e 0,4 mmol após o Jones. A contagem é nossa, a partir das semirreações da tabela; no Jones o produto do Ti(IV) é Ti³⁺ (o OCR da tabela trouxe Ti²⁺, que não combina com a semirreação de partida). Parte do U vai a U³⁺ no Jones; agitar com ar volta a U⁴⁺ *(nota da tabela, p. 570)*.
 
@@ -138,7 +138,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Iodo.** I₃⁻ + 2 e⁻ → 3 I⁻, E° = 0,536 V; oxidante fraco, útil por ser seletivo a redutores fortes, com amido sensível e reversível; a solução é volátil e instável e se normaliza com frequência *(Seção 20C.3, p. 584–585)*. Contra o Fe²⁺ o log K do painel é negativo: a reação não é completa.
 
-    **Segurança.** O KMnO₄ sólido reage violentamente com matéria orgânica *(nota lateral, p. 575)*. O Cr(VI) é carcinógeno conhecido *(Recuadro 20.1, p. 577)*, e o livro manda ler a ficha de segurança do dicromato e seguir todas as precauções *(p. 583)*. O frasco de iodo nunca deve levar rolha de cortiça ou borracha *(p. 585)*. O tratamento e o descarte do resíduo de Cr(VI), de permanganato e de iodo não constam dos textos locais *[PENDENTE_FONTE]*: segregue em frasco próprio e siga o procedimento da sua instituição; o módulo não dá receita de destruição.
+    **Segurança.** O KMnO₄ sólido reage violentamente com matéria orgânica *(nota lateral, p. 575)*. O Cr(VI) é carcinógeno conhecido *(Recuadro 20.1, p. 577)*, e o livro manda ler a ficha de segurança do dicromato e seguir todas as precauções *(p. 583)*. O frasco de iodo nunca deve levar rolha de cortiça ou borracha *(p. 585)*, e o vapor de I₂ é tóxico e fortemente irritante para vias respiratórias, olhos e pele *(PubChem / NIOSH / GHS: limite teto 0,1 ppm = 1 mg/m³, IDLH 2 ppm)*. O tratamento e o descarte do resíduo de Cr(VI), de permanganato e de iodo não constam dos textos locais e seguem norma institucional de descarte *(sem_dado_no_livro; [PENDENTE_FONTE])*: segregue em frasco próprio e siga o procedimento da sua instituição; o módulo não dá receita de destruição.
   </EntendaMelhor>
 </Cena>
 
@@ -157,9 +157,9 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Padronização.** O KIO₃ libera iodo com KI e ácido: 1 IO₃⁻ = 3 I₂ = 6 S₂O₃²⁻; 0,1210 g dão 0,08147 M em 41,64 mL de tiossulfato *(Ex. 20.1, p. 574)*, que o modelo reproduz. A solução de tiossulfato é estável ao ar, mas se decompõe em S e HSO₃⁻, sobretudo em meio ácido, e por bactérias *(p. 573)*.
 
-    **Oxigênio dissolvido.** O O₂ oxida Mn(OH)₂ a Mn(OH)₃ em meio básico; em meio ácido o Mn(III) vira Mn²⁺ *(Tab. 20.2, p. 574)*. Somando com o iodeto, 1 O₂ = 4 Mn(III) = 2 I₂ = 4 S₂O₃²⁻ (soma nossa). O nome "Winkler" não aparece no livro local *[PENDENTE_FONTE]*. Os exemplos numéricos do painel são nossos: 10,00 mL de tiossulfato 0,1000 M em 25,00 mL de hipoclorito dão 0,0200 M de ClO⁻.
+    **Oxigênio dissolvido.** O O₂ oxida Mn(OH)₂ a Mn(OH)₃ em meio básico; em meio ácido o Mn(III) vira Mn²⁺ *(Tab. 20.2, p. 574)*. Somando com o iodeto, 1 O₂ = 4 Mn(III) = 2 I₂ = 4 S₂O₃²⁻ (soma nossa). Trata-se do método clássico de Winkler *(Lajos Winkler, 1888; Chemistry LibreTexts; no Skoog-Fund8 o nome "Winkler" aparece na p. 448 para mistura carbonato/hidróxido)*. Os exemplos numéricos do painel são nossos: 10,00 mL de tiossulfato 0,1000 M em 25,00 mL de hipoclorito dão 0,0200 M de ClO⁻.
 
-    **Iodimetria.** O iodo oxida redutores diretamente (As(III), Sn(II), H₂S, sulfito, hidrazina, ácido ascórbico) *(Tab. 20.6, p. 585)*. O I₂ é pouco solúvel em água (0,001 M): dissolve-se em KI concentrado, formando I₃⁻ *(p. 585)*. Atenção à segurança do iodo: *[PENDENTE_FONTE]* (ver cena anterior).
+    **Iodimetria.** O iodo oxida redutores diretamente (As(III), Sn(II), H₂S, sulfito, hidrazina, ácido ascórbico) *(Tab. 20.6, p. 585)*. O I₂ é pouco solúvel em água (0,001 M): dissolve-se em KI concentrado, formando I₃⁻ *(p. 585)*. Atenção à segurança do iodo: frasco sem rolha de cortiça ou borracha *(p. 585)* e cuidado com o vapor de I₂, irritante severo de vias respiratórias, olhos e pele *(PubChem / NIOSH / GHS; ver cena anterior)*.
   </EntendaMelhor>
 </Cena>
 
@@ -182,5 +182,5 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 ## Referências
 
 - D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 18 (Seção 18C), Cap. 19 (p. 543–563), Cap. 20 (p. 569–590), Tab. 21.1 (p. 600) e Apêndice 5 (p. A-13 a A-15).
-- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, série eletroquímica: página impressa [PENDENTE_FONTE]; usado só como referência geral (nenhum número do módulo vem dele).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed. / ed. eletrônica © 2000, Seção 8 ("Electrochemical Series", sem numeração impressa no rodapé, PDF p. 1217–1227; referência geral).
 - Massas atômicas via src/data/estrutura-atomica.json (CRC 84ª ed., p. 1-12 a 1-14).

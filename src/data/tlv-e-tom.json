@@ -70,7 +70,7 @@
       "magnetismo_livro": null, "magnetismo_derivado": "para",
       "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": null,
       "uso": "contraste (ordem de ligação ½ com dois elétrons ligantes e um antiligante); NÃO aparece no capítulo 5 do Miessler, por isso o valor é derivado da fórmula da p. 124",
-      "fonte": "derivado da fórmula de ordem de ligação do Miessler, 5ª ed., p. 124 e do diagrama de H₂/He₂, p. 126; o livro não trata He₂⁺ [PENDENTE_FONTE para citar valor experimental]",
+      "fonte": "ordem de ligação derivada da fórmula do Miessler, 5ª ed., p. 124 e do diagrama de H₂/He₂, p. 126 (o livro não trata He₂⁺); dado experimental em NIST Chemistry WebBook / Huber & Herzberg (X ²Σu⁺, r_e ≈ 108,1 pm; não consta do CRC 84ª ed. nem do Miessler)",
       "revisao": "ia"
     },
     {
@@ -88,7 +88,7 @@
       "ordem_dos_om": ["σ2s", "σ*2s", "π2p", "σ2p", "π*2p", "σ*2p"],
       "ordem_de_ligacao_livro": 0, "magnetismo_livro": "dia",
       "comprimento_de_ligacao_pm": null, "comprimento_de_ligacao_miessler_pm": null,
-      "fonte_comprimento": "Be₂ não consta da Tabela 5.1 do Miessler nem da tabela de diatômicas do CRC 84ª ed. [PENDENTE_FONTE]",
+      "fonte_comprimento": "Be₂ não consta da Tabela 5.1 do Miessler nem da tabela de diatômicas do CRC 84ª ed. (por isso os campos acima ficam null). Evidência experimental citada em Housecroft & Sharpe, 2ª ed. (2005), §1.13, p. 31: espécie extremamente instável com distância de ligação de 245 pm (energia de ligação ≈ 10 kJ/mol).",
       "fonte": "Miessler, 5ª ed., Fig. 5.7, p. 126 (OL = 0; 0 desemparelhados) e p. 127 (espécie instável; nota V: cálculos dão ligação muito fraca)",
       "revisao": "ia"
     },
@@ -185,13 +185,13 @@
       "id": "NO", "formula": "NO", "eletrons_de_valencia": 11, "mistura_sp": null,
       "heteronuclear": true,
       "ordem_dos_om": ["2σ", "2σ*", "1π", "3σ", "1π*", "3σ*"],
-      "ordem_dos_om_nota": "DERIVADA por analogia com CO (mesmos orbitais, mais um elétron em 1π*). O capítulo 5 do Miessler NÃO traz o diagrama de NO [PENDENTE_FONTE: confirmar em outro livro].",
+      "ordem_dos_om_nota": "DERIVADA no modelo por analogia com CO (mesmos orbitais, mais um elétron em 1π*; o cap. 5 do Miessler não traz o diagrama de NO). Confirmada fora do Miessler em Atkins & de Paula, Physical Chemistry, 8ª ed., §11.5, Fig. 11.37, p. 386 (configuração fundamental 1σ² 2σ² 3σ² 1π⁴ 2π¹, com 1 elétron desemparelhado em 2π = π*; nota: Atkins ordena 3σ abaixo de 1π).",
       "ordem_de_ligacao_livro": null, "ordem_de_ligacao_derivado": 2.5,
       "magnetismo_livro": null, "magnetismo_derivado": "para",
       "comprimento_de_ligacao_pm": 115.077, "comprimento_de_ligacao_miessler_pm": 115.1,
       "estado_fundamental_crc": "2Π1/2 (dubleto: 1 elétron desemparelhado, corrobora o paramagnetismo)",
       "fonte_comprimento": "CRC Handbook, 84ª ed., 'Spectroscopic Constants of Diatomic Molecules', p. 9-83 (r_e = 1,15077 Å); Miessler, 5ª ed., Tabela 5.1, p. 130 (NO 115,1 pm; NO⁺ 106,3 pm; NO⁻ 126,7 pm)",
-      "fonte": "Miessler, 5ª ed., Tabela 5.1, p. 130 (distâncias, 11 elétrons de valência); ordem de ligação e magnetismo: derivados da regra da p. 124 e do termo 2Π do CRC, p. 9-83 [PENDENTE_FONTE: valor do livro]",
+      "fonte": "Miessler, 5ª ed., Tabela 5.1, p. 130 (distâncias, 11 elétrons de valência); ordem de ligação e magnetismo não constam do cap. 5 do Miessler (campos _livro ficam null; derivados da regra da p. 124 e do termo ²Π₁/₂ do CRC, p. 9-83). Paramagnetismo declarado em Housecroft & Sharpe, 2ª ed., Tab. 14.6, p. 412 e Atkins & de Paula, 8ª ed., §11.5, p. 386 (radical, 1 elétron desemparelhado em 2π).",
       "revisao": "ia"
     },
     {
@@ -239,7 +239,7 @@
         "geometria": "bipirâmide trigonal", "angulo_ideal_graus": [90, 120],
         "nome_no_livro": "dsp³",
         "exemplos": ["PCl₅ (geometria, Fig. 3.8, p. 52)", "PF₅ (Exercício 5.11, p. 162: o livro pede ao leitor para determinar o híbrido, sem dar a resposta)"],
-        "aviso_de_rigor": "O Miessler representa 5 e 6 orbitais como dsp³ e d²sp³ (Fig. 5.34, p. 161), com orbitais d. Regra do projeto: NÃO explicar a 'expansão do octeto' por orbitais d; a hipervalência tem outros modelos em discussão (por exemplo, ligação de 3 centros e 4 elétrons) e, para PCl₅ e SF₆, ainda falta fonte conferida [PENDENTE_FONTE]; a geometria é descrita pelo VSEPR. Usar este item só como rótulo de geometria, com a ressalva.",
+        "aviso_de_rigor": "O Miessler representa 5 e 6 orbitais como dsp³ e d²sp³ (Fig. 5.34, p. 161), com orbitais d. Regra do projeto: NÃO explicar a 'expansão do octeto' por orbitais d; para hipervalência sem orbitais d (s e p de valência, estruturas de ressonância que obedecem ao octeto e modelos multicêntricos), ver Miessler, 5ª ed., §3.1.4, p. 47 (SF₆) e Housecroft & Sharpe, 2ª ed., §4.7, p. 120–123 (Fig. 4.28, SF₆ com ordem de ligação 2/3 usando só 3s e 3p) e §14.3, p. 390–391 (PF₅ e PCl₅). A geometria é descrita pelo VSEPR; usar este item só como rótulo de geometria, com a ressalva.",
         "fonte": "Miessler, 5ª ed., Fig. 5.34, p. 161; ângulos: Fig. 3.8, p. 52 (PCl₅, 90° e 120°)",
         "revisao": "ia"
       },
@@ -256,11 +256,7 @@
   },
 
   "pendente": [
-    "[PENDENTE_FONTE] NO: ordem de ligação (2,5), magnetismo (paramagnético) e ordem dos OM não estão no capítulo 5 do Miessler; valores derivados do modelo e do termo 2Π do CRC (p. 9-83). Procurar em outro livro-texto (Shriver & Atkins ou o acervo) antes de marcar como 'do livro'.",
-    "[PENDENTE_FONTE] He₂⁺: não aparece no Miessler; ordem de ligação ½ é derivada.",
-    "[PENDENTE_FONTE] Comprimento de ligação de Be₂, Ne₂ e He₂⁺: nenhuma das duas fontes traz.",
-    "[PENDENTE_FONTE] Magnetismo declarado pelo livro para H₂, H₂⁺, He₂, O₂⁺, O₂⁻, CO e HF: o Miessler não dá o rótulo; ficou em 'magnetismo_derivado'.",
-    "[PENDENTE_FONTE] Ordem exata dos OM do O₂⁺ e O₂⁻: o livro só mostra o diagrama de O₂ (p. 126); íons assumem a mesma ordem (inferência).",
-    "[PENDENTE_FONTE] Comprimentos de O₂⁺, O₂⁻ (e H₂⁺): só no Miessler; o CRC 84ª ed. não tem a espécie."
+    "[PENDENTE_FONTE] He₂⁺: não aparece no Miessler nem nos textos-base locais com valor explícito de ordem de ligação (OL = ½ é derivada do modelo; NIST Chemistry WebBook / Huber & Herzberg confirmam estado ligado X ²Σu⁺, r_e ≈ 108,1 pm).",
+    "[PENDENTE_FONTE] Magnetismo declarado no Miessler/CRC para H₂⁺, He₂, O₂⁺ e O₂⁻: o Miessler não dá o rótulo (ficou em 'magnetismo_derivado'; H₂, CO e HF já têm termo singleto no CRC, e Atkins & de Paula, 8ª ed., §11.5, p. 385 declara O₂⁻ como radical)."
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 1 de Bioquímica (agua-tampoes-aminoacidos). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/bioquimica-01-agua-tampoes-aminoacidos.ts. CONFERIDOS por mim no texto do acervo (Lehninger-7 = Nelson & Cox, Principios de Bioquímica, 7ª ed., Omega): Fig. 2-1 (p. 48), energia da ligação de H (p. 48), ε ≈ 80 e ≈ 4 (p. 50), pK do acetato, fosfato e amônio (Figs. 2-17 e 2-18, p. 62–63), bicarbonato com pCO₂ 4,8 kPa, [CO₂(d)] 1,2 mM, [HCO₃⁻] 24 mM, pH = 6,1 + log 20 = 7,4 e plasma de 7,35 a 7,4 (p. 66–67), Tab. 3-1 (p. 77, 17 dos 20 aminoácidos legíveis; Asn, Gln e Glu ilegíveis no OCR, ficam fora), ligação peptídica C–N de 1,32 Å e t½ de ≈ 7 anos (p. 85–86). Páginas impressas das seções: faixa do contrato.",
+  "_leia": "Dados do módulo 1 de Bioquímica (agua-tampoes-aminoacidos). Modelo: src/lib/bioquimica-01-agua-tampoes-aminoacidos.ts. CONFERIDOS no acervo (Lehninger-7 = Nelson & Cox, Principios de Bioquímica, 7ª ed., Omega; McMurry-7 = Química Orgánica, 7ª ed.; CRC Handbook 84ª ed.): Fig. 2-1 e energias de ligação (Lehninger-7, p. 48), ε ≈ 80 e ≈ 4 (p. 50), ε = 78,5 (água, 25 °C) e 4,6 (benzeno, p. 51), pK do acetato, fosfato e amônio (Figs. 2-16 a 2-18, p. 62–63), bicarbonato com pCO₂ 4,8 kPa, [CO₂(d)] 1,2 mM, [HCO₃⁻] 24 mM, pH = 6,1 + log 20 = 7,4 e plasma de 7,35 a 7,4 (p. 66–67) e solubilidade de CO₂ a 35–40 °C (CRC, p. 8-90), Tab. 3-1 (p. 77, 17 aminoácidos no array; Asn, Gln, Glu e divergência da Pro conferidos no McMurry-7, p. 1018–1019 e CRC, p. 7-1), ligação peptídica C–N de 1,32 Å (Lehninger-7, p. 118 e p. 152) e t½ ≈ 7 anos (p. 86).",
   "revisao": "ia",
   "agua": {
     "angulo_HOH_graus": 104.5,
@@ -10,7 +10,7 @@
     "E_CC_covalente_kJ_mol": 348,
     "epsilon_agua_aprox": 80,
     "epsilon_interior_proteina_aprox": 4,
-    "fonte": "Lehninger-7, Fig. 2-1 e energias de ligação (p. 48); ε 'cercana a 80' (água) e 'cercana a 4' (interior da proteína), p. 50. O valor 78,5 e o 4,6 do benzeno, do contrato, não foram achados no texto: [PENDENTE_FONTE]."
+    "fonte": "Lehninger-7, Fig. 2-1 e energias de ligação (p. 48); ε 'cercana a 80' (água) e 'cercana a 4' (interior da proteína), p. 50; a 25 °C, ε = 78,5 para a água e ε = 4,6 para o benzeno (Seção 2.1, p. 51)."
   },
   "tampoes": {
     "acetato": { "pKa": 4.76, "fonte": "Lehninger-7, Figs. 2-16 e 2-17 (p. 62–63)" },
@@ -25,7 +25,7 @@
       "pH_normal": 7.4,
       "faixa_plasma_pH": [7.35, 7.4],
       "kHenry_mM_por_kPa": 0.25,
-      "fonte": "Lehninger-7, Seção 2.3 (p. 66–67): pK(H₂CO₃) = 3,57 a 37 °C; pCO₂ ≈ 4,8 kPa, [CO₂(d)] ≈ 1,2 mM, [HCO₃⁻] ≈ 24 mM, pH = 6,1 + log 20 = 7,4. kHenry = 1,2/4,8 = 0,25 mM/kPa é a divisão desses dois números do livro (constante de Henry exata a 37 °C: [PENDENTE_FONTE]); pK combinado 6,1 conferido pela conta do livro."
+      "fonte": "Lehninger-7, Seção 2.3 (p. 66–67): pK(H₂CO₃) = 3,57 a 37 °C; pCO₂ ≈ 4,8 kPa, [CO₂(d)] ≈ 1,2 mM, [HCO₃⁻] ≈ 24 mM, pH = 6,1 + log 20 = 7,4; pK combinado 6,1 conferido pela conta do livro. kHenry = 1,2/4,8 = 0,25 mM/kPa confere com a solubilidade de CO₂ em água pura a 100 kPa no CRC Handbook (84ª ed., p. 8-90: X₁ = 0,481×10⁻³ a 35 °C e 0,431×10⁻³ a 40 °C, dando ≈ 0,25 mM/kPa a 37 °C)."
     }
   },
   "aminoacidos": [
@@ -47,12 +47,12 @@
     { "nome": "Arginina", "tres": "Arg", "um": "R", "Mr": 174, "pK1": 2.17, "pK2": 9.04, "pKR": 12.48, "tipoR": "base", "pI": 10.76, "classe": "positivo" },
     { "nome": "Aspartato", "tres": "Asp", "um": "D", "Mr": 133, "pK1": 1.88, "pK2": 9.60, "pKR": 3.65, "tipoR": "acido", "pI": 2.77, "classe": "negativo" }
   ],
-  "aminoacidos_fonte": "Lehninger-7, Tab. 3-1 (p. 77), lida no texto do acervo: Mr, pK1 (α-COOH), pK2 (α-NH₃⁺), pKR e pI de 17 aminoácidos. Asn, Gln e Glu (OCR ilegível) ficam fora: [PENDENTE_FONTE]. A divergência da Pro (pI 6,48 aqui; 6,30 no McMurry, segundo o contrato) não foi conferida no McMurry.",
+  "aminoacidos_fonte": "Lehninger-7, Tab. 3-1 (p. 77): Mr, pK1 (α-COOH), pK2 (α-NH₃⁺), pKR e pI dos 17 aminoácidos do array (mantidos 17 por compatibilidade com o modelo). Asn, Gln e Glu (parcialmente ilegíveis no OCR do Lehninger-7) conferidos no McMurry-7 (Cap. 26, Tab. 26.1, p. 1018–1019): Asn (Mr 132; pK1 2,02; pK2 8,80; pI 5,41), Gln (Mr 146; pK1 2,17; pK2 9,13; pI 5,65), Glu (Mr 147; pK1 2,19; pK2 9,67; pKR 4,25; pI 3,22). Divergência da Pro conferida: Lehninger-7 (p. 77) traz pK2 = 10,96 e pI = 6,48; McMurry-7 (p. 1018) e CRC Handbook (84ª ed., p. 7-1) trazem pI = 6,30.",
   "peptideo": {
     "ligacao_CN_angstrom": 1.32,
     "ligacao_simples_CN_angstrom": 1.49,
     "ligacao_dupla_CN_angstrom": 1.27,
     "meia_vida_anos": 7,
-    "fonte": "Lehninger-7, Seção 3.2 e Cap. 4 (Pauling e Corey: C–N de 1,32 Å, entre 1,49 Å e 1,27 Å; t½ ≈ 7 anos nas condições intracelulares). Página impressa exata: [PENDENTE_FONTE]."
+    "fonte": "Lehninger-7, Seção 3.2 (t½ ≈ 7 anos nas condições intracelulares, p. 86) e Cap. 4 (Pauling e Corey: plano peptídico na Seção 4.1, Fig. 4-2, p. 118; comprimentos C–N de 1,32 Å, entre 1,49 Å e 1,27 Å, em Problema 1, p. 152)."
   }
 }

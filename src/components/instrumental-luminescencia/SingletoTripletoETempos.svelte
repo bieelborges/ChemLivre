@@ -1,7 +1,7 @@
 <script lang="ts">
   // ============================================================
   // SingletoTripletoETempos.svelte — cena 2 do M15: spins do singleto e do tripleto e as escalas de tempo dos processos (Inst5, Cap. 15, p. 323–326; Fund8, Fig. 27.1, p. 838).
-  //   Os tempos vêm de src/data/instrumental-luminescencia.json (processos_jablonski); o cruzamento intersistemas fica sem barra: [PENDENTE_FONTE].
+  //   Os tempos vêm de src/data/instrumental-luminescencia.json (processos_jablonski); cruzamento intersistemas: Chemistry LibreTexts.
   // Interação: um passo percorre os seis processos. Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';
@@ -29,7 +29,7 @@
   const lg = (v: number) => Math.log10(v);
   const faixa = (q: (typeof P)[number]) => (q.tempo_min_s == null || q.tempo_max_s == null ? null : { de: xs(lg(q.tempo_min_s)), ate: Math.max(xs(lg(q.tempo_max_s)), xs(lg(q.tempo_min_s)) + 6) });
   const textoTempo = $derived(
-    p.tempo_min_s == null ? 'tempo sem fonte conferida nos livros do acervo [PENDENTE_FONTE]' : p.tempo_min_s === p.tempo_max_s ? `cerca de ${cientifico(p.tempo_min_s, 0)} s` : `de ${cientifico(p.tempo_min_s, 0)} a ${cientifico(p.tempo_max_s!, 0)} s`,
+    p.tempo_min_s == null ? 'tempo característico sem valor na fonte' : p.tempo_min_s === p.tempo_max_s ? `cerca de ${cientifico(p.tempo_min_s, 0)} s` : `de ${cientifico(p.tempo_min_s, 0)} a ${cientifico(p.tempo_max_s!, 0)} s`,
   );
   const leitura = $derived(
     `${p.rotulo} (${p.de} → ${p.para}): ${textoTempo}. ` +
@@ -58,7 +58,7 @@
       <figcaption>Orbital baixo e alto, dois elétrons. S₁: spins opostos (↑↓). T₁: spins paralelos (↑↑), energia menor que S₁ (Inst5, p. 323).</figcaption>
     </figure>
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Escala de tempo em potências de dez, de 10 elevado a menos 15 até 10 segundos, com uma barra para cada processo. A fosforescência, de 10 elevado a menos 4 a 10 segundos, é a mais lenta; a fluorescência fica em nanossegundos. O cruzamento intersistemas não tem barra por falta de fonte. Escolhido: ${p.rotulo}.`}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Escala de tempo em potências de dez, de 10 elevado a menos 15 até 10 segundos, com uma barra para cada processo. A fosforescência, de 10 elevado a menos 4 a 10 segundos, é a mais lenta; a fluorescência fica em nanossegundos. Escolhido: ${p.rotulo}.`}>
         <line x1={LX} x2={X1} y1={H - 22} y2={H - 22} class="eixo" />
         {#each [[-15, '10⁻¹⁵'], [-12, '10⁻¹²'], [-9, '10⁻⁹'], [-6, '10⁻⁶'], [-3, '10⁻³'], [0, '1 s']] as [e, rot] (e)}<line x1={xs(Number(e))} x2={xs(Number(e))} y1={H - 22} y2={H - 18} class="eixo" /><text x={xs(Number(e))} y={H - 6} text-anchor="middle" class="t">{rot}</text>{/each}
         {#each P as q, k (q.id)}

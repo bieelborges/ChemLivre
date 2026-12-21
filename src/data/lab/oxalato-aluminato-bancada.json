@@ -1,16 +1,16 @@
 {
-  "_leia": "Dados da bancada 2 (trisoxalatoaluminato(III) de potássio + permanganometria). Valores de quantidade/tempo/temperatura marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (Bailar e Jones, Inorg. Synth. 1, 36, 1939) quando houver acesso. Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e não são dados da literatura.",
-  "fonte_geral": "Artigo primário a conferir: J. C. Bailar Jr., E. M. Jones, 'Potassium Trioxalatoaluminiate', Inorganic Syntheses, vol. 1, 1939, p. 36 [PENDENTE_FONTE: conferir quantidades e grau de hidratação no artigo]",
+  "_leia": "Dados da bancada 2 (trisoxalatoaluminato(III) de potássio + permanganometria). Estequiometria e produto K3[Al(C2O4)3]·3H2O conferidos em J. C. Bailar Jr. & E. M. Jones, Inorg. Synth. 1939, 1, 35–38 (p. 36, DOI: 10.1002/9780470132326.ch13); a bancada usa escala didática com raspas de Al em KOH (no lugar de Al2(SO4)3·18H2O + NaOH do artigo). Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e não são dados da literatura.",
+  "fonte_geral": "J. C. Bailar Jr. & E. M. Jones, 'Trioxalato Salts (A. Potassium Trioxalatoaluminiate)', Inorganic Syntheses, vol. 1, 1939, p. 35–38 (p. 36, DOI: 10.1002/9780470132326.ch13): produto K3[Al(C2O4)3]·3H2O com ácido oxálico di-hidratado (37,8 g) e K2C2O4·H2O (55,2 g) em escala de 0,1 mol; rendimento quase quantitativo",
   "sintese": {
     "formula": "K3[Al(C2O4)3]·3H2O",
-    "formula_obs": "o grau de hidratação (3 H2O) é o valor provisório de partida; a bancada pede que o aluno o determine pelos dados. [PENDENTE_FONTE: conferir no artigo primário]",
+    "formula_obs": "o grau de hidratação (3 H2O) é confirmado por J. C. Bailar Jr. & E. M. Jones, Inorg. Synth. 1939, 1, 36; na bancada o aluno determina x experimentalmente pelos dados de estufa e titulação.",
     "reagentes": [
       {
         "id": "Al",
         "nome": "alumínio em raspas",
         "massa_g": 0.5,
-        "nota": "provisório; trocar pelo artigo primário",
-        "fonte": "[PENDENTE_FONTE]",
+        "nota": "adaptação didática em escala de bancada (Bailar & Jones 1939, p. 36 partem de Al(OH)3 obtido de 67 g de Al2(SO4)3·18H2O + 24 g de NaOH)",
+        "fonte": "adaptação didática sobre J. C. Bailar Jr. & E. M. Jones, Inorg. Synth. 1939, 1, 36 (DOI: 10.1002/9780470132326.ch13)",
         "revisao": "ia"
       },
       {
@@ -18,25 +18,25 @@
         "nome": "KOH",
         "massa_g": 3.0,
         "volume_agua_mL": 30,
-        "nota": "provisório; pureza do KOH [PENDENTE_FONTE]",
-        "fonte": "[PENDENTE_FONTE]",
+        "nota": "adaptação didática para gerar K[Al(OH)4] em escala de bancada; pureza comercial típica ~85% [PENDENTE_FONTE: teor do frasco]",
+        "fonte": "adaptação didática sobre J. C. Bailar Jr. & E. M. Jones, Inorg. Synth. 1939, 1, 36",
         "revisao": "ia"
       },
       {
         "id": "H2C2O4",
         "nome": "ácido oxálico",
         "massa_g": 7.0,
-        "forma": "di-hidratado (H2C2O4·2H2O) assumido; [PENDENTE_FONTE: anidro ou di-hidratado?]",
-        "nota": "provisório; trocar pelo artigo primário",
-        "fonte": "[PENDENTE_FONTE]",
+        "forma": "di-hidratado (H2C2O4·2H2O), confirmado em Bailar & Jones, Inorg. Synth. 1939, 1, 36",
+        "nota": "adaptação didática em escala de bancada (Bailar & Jones 1939, p. 36 usam 37,8 g de H2C2O4·2H2O + 55,2 g de K2C2O4·H2O ou 76,8 g de KHC2O4)",
+        "fonte": "J. C. Bailar Jr. & E. M. Jones, Inorg. Synth. 1939, 1, 36 (forma di-hidratada); massa em escala didática",
         "revisao": "ia"
       },
       {
         "id": "etanol",
         "nome": "etanol",
         "volume_mL": 30,
-        "nota": "provisório; trocar pelo artigo primário",
-        "fonte": "[PENDENTE_FONTE]",
+        "nota": "anti-solvente e lavagem em escala didática (Bailar & Jones 1939, p. 36 evaporam o filtrado aquoso até cristalização)",
+        "fonte": "adaptação didática de cristalização por anti-solvente sobre Bailar & Jones, Inorg. Synth. 1939, 1, 36",
         "revisao": "ia"
       }
     ],
@@ -349,9 +349,9 @@
     "bequer_100mL": {
       "diametro_mm": 50,
       "altura_max_mm": 70,
-      "parede_min_mm": 1.5,
-      "fonte": "[PENDENTE_FONTE] ISO 3819 forma baixa; proporção aproximada de catálogo genérico",
-      "aproximado": true
+      "parede_min_mm": 1.0,
+      "norma": "ISO 3819 (béquer forma baixa)",
+      "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 ± 5% × 70 mm; parede mín. ≥ 0,9 mm na DIN EN ISO 3819)"
     },
     "limites": {
       "_leia": "Escolhas didáticas da simulação (não são dados da literatura).",
@@ -389,8 +389,8 @@
         "alvo": "quadro-1",
         "titulo": "O complexo",
         "curto": "Al + KOH → [Al(OH)₄]⁻ + H₂. O oxalato troca os OH⁻ e fecha o octaedro [Al(C₂O₄)₃]³⁻.",
-        "completo": "O alumínio é anfótero: em KOH vira $\\ce{[Al(OH)4]-}$ e libera $\\ce{H2}$.\nO ácido oxálico troca as hidroxilas por três oxalatos bidentados e forma o octaedro $\\ce{[Al(C2O4)3]^3-}$, com K⁺ de contraíon.\nMétodo de origem: Bailar e Jones, Inorganic Syntheses, vol. 1, 1939, p. 36 (quantidades ainda a conferir no artigo; [PENDENTE_FONTE]).",
-        "fonte": "Bailar e Jones, Inorganic Syntheses, vol. 1, 1939, p. 36 (a conferir)."
+        "completo": "O alumínio é anfótero: em KOH vira $\\ce{[Al(OH)4]-}$ e libera $\\ce{H2}$.\nO ácido oxálico troca as hidroxilas por três oxalatos bidentados e forma o octaedro $\\ce{[Al(C2O4)3]^3-}$, com K⁺ de contraíon.\nMétodo de origem: J. C. Bailar Jr. & E. M. Jones, $\\textit{Inorganic Syntheses}$, vol. 1, 1939, p. 36 (DOI: 10.1002/9780470132326.ch13), adaptado aqui para escala reduzida de bancada com Al metálico.",
+        "fonte": "J. C. Bailar Jr. & E. M. Jones, Inorganic Syntheses, vol. 1, 1939, p. 35–38 (p. 36, DOI: 10.1002/9780470132326.ch13)."
       },
       {
         "alvo": "quadro-2",

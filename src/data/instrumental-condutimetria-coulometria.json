@@ -47,7 +47,7 @@
     "e0_cu_v": 0.34, "e0_o2_v": 1.23, "eta_o2_v": -0.85, "i0_a": 1.5, "difusao_cm2_s": 1.0e-5, "delta_cm": 2.0e-3, "constante_lingane": 25.8,
     "corrente_30_min_livro_a": 0.08, "eapl_livro_v": -2.54,
     "e0_h_v": 0.0,
-    "nota_h2": "O livro marca o ponto C (início do H₂) na Fig. 24-1b, mas não dá o sobrepotencial do H₂ no cátodo: o valor numérico é [PENDENTE_FONTE]. A linha de 0 V no gráfico é só o potencial reversível (limite inferior de quando o H₂ pode começar).",
+    "nota_h2": "O livro marca o ponto C (início do H₂) na Fig. 24-1b (em torno de −0,46 V na curva catódica combinada, conferido no PDF p. 280), mas não dá tabela de sobrepotencial do H₂: na literatura eletroquímica padrão (relação de Tafel η = a + b log i a 1 mA/cm² em H₂SO₄ 2 N, 25 °C), η(H₂) varia fortemente com o metal — ~0,00–0,01 V (Pt platinizada), ~0,15 V (Pt lisa), ~0,50 V (Cu) e ~1,15 V (Hg). A linha de 0 V no gráfico é só o potencial reversível (limite inferior de quando o H₂ pode começar).",
     "corrente_constante_nosso_a": 1.0
   },
   "sistemas_coulometricos": {
@@ -65,7 +65,7 @@
       "fonte": "Fund8, Seção 20C.5, p. 589: com excesso de metanol 'a estequiometria é de um mol de I₂ por mol de H₂O' (Eq. 20.2 e 20.3); a estequiometria pode variar de 2:1 a 1:1 (H₂O:I₂) conforme ácidos e bases presentes (equação em meio aprótico: I₂ + SO₂ + 2 H₂O → 2 HI + H₂SO₄, OCR); no método culombimétrico o reagente tem KI em vez de I₂, porque o I₂ é gerado eletroquimicamente (p. 589). Inst5, p. 564: titulador de água em que o reagente de Karl Fischer é gerado eletroliticamente. A conta 2 mol e⁻ ≡ 1 mol H₂O é nossa: 2 I⁻ → I₂ + 2 e⁻ com 1 I₂ : 1 H₂O.",
       "revisao": "ia",
       "e_por_h2o": 2, "massa_molar_h2o": 18.015,
-      "piridina": "O livro diz que a piridina foi trocada por outras aminas, em especial a imidazola, por causa do cheiro desagradável (Fund8, p. 589). Cuidados de segurança com os reagentes (toxicidade, ventilação, descarte): [PENDENTE_FONTE]."
+      "piridina": "O livro diz que a piridina foi trocada por outras aminas, em especial a imidazola, por causa do cheiro desagradável (Fund8, p. 589). Segurança (GHS): os reagentes contêm metanol (H225 inflamável, H301/H311/H331 tóxico, H370 tóxico a órgãos), SO₂ (H314 corrosivo, H331 tóxico por inalação), I₂ (H312/H332, H372, H400) e imidazola (H302, H314, H360D) — manipular em capela exaustora com EPIs e descartar conforme as normas da sua instituição."
     }
   }
 }

@@ -114,7 +114,7 @@
         "id": "lafs",
         "rotulo": "Cristal de LaF₃",
         "alvo": "F⁻",
-        "mecanismo": "Monocristal de LaF₃ dopado com EuF₂, que aumenta a condutividade do cristal. Em cada face, LaF₃ ⇌ LaF₂⁺ + F⁻ cria uma carga que depende da concentração de F⁻ da solução (Eq. 23-16); o lado em contato com menos F⁻ fica positivo. O livro local não explica a condução por vagas: [PENDENTE_FONTE].",
+        "mecanismo": "Monocristal de LaF₃ dopado com EuF₂, que aumenta a condutividade do cristal. Em cada face, LaF₃ ⇌ LaF₂⁺ + F⁻ cria uma carga que depende da concentração de F⁻ da solução (Eq. 23-16); o lado em contato com menos F⁻ fica positivo. Na explicação clássica (Frant & Ross, 1966; Chemistry LibreTexts), a dopagem com Eu²⁺ cria vacâncias aniônicas na rede cristalina pelas quais os íons F⁻ saltam.",
         "faixa": "linear da solução saturada até 10⁻⁶ M (0,02 ppm); abaixo disso a solubilidade do LaF₃ contribui",
         "interferencia": "o único interferente direto é o OH⁻ (sério em pH acima de 8); em pH abaixo de 5 forma-se HF não dissociado, que o eletrodo não vê",
         "fonte": "Skoog-Inst5, p. 535–536"
@@ -189,8 +189,8 @@
       "igualar a força iônica de amostra e padrões, e com ela o coeficiente de atividade do F⁻ (p. 546)",
       "fixar o pH numa janela em que não há HF nem OH⁻ interferindo (p. 546 e 536)"
     ],
-    "funcao_sem_fonte": "Liberar o F⁻ preso a Al³⁺ ou Fe³⁺ por um complexante é descrito em manuais de eletrodos, mas o texto de Skoog local NÃO diz que o citrato faz isso. [PENDENTE_FONTE]",
-    "pendente": "Concentrações do TISAB, nome e papel do CDTA e o valor exato do pH do tampão: [PENDENTE_FONTE].",
+    "funcao_sem_fonte": "Em manuais comerciais e na literatura analítica (Frant & Ross; Thermo Fisher Orion / Chemistry LibreTexts), o TISAB inclui ainda um agente quelante (como CDTA ou citrato) que complexa Al³⁺ e Fe³⁺ preferencialmente, liberando o F⁻ para a medida potenciométrica.",
+    "pendente": "Formulações comerciais usuais (TISAB I/II, Thermo Fisher / Chemistry LibreTexts) operam com tampão acetato em torno de pH 5,0–5,5 (~1 M de NaCl para força iônica) associado a CDTA (~0,01 M) ou citrato como quelante.",
     "ilustracao": {
       "mu_padroes": 0.001,
       "mu_amostras": [0.001, 0.01, 0.05, 0.1],

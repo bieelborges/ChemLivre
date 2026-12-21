@@ -69,7 +69,7 @@
     <dt>Faixa</dt><dd>{m.faixa}</dd>
     <dt>Interferência</dt><dd>{m.interferencia}</dd>
   </dl>
-  <p class="rodape">{m.fonte}. Esquemas nossos, sem escala{id === 'lafs' ? '; o lugar vazio é a explicação usual da dopagem e o texto local não a traz [PENDENTE_FONTE]' : ''}.</p>
+  <p class="rodape">{m.fonte}. Esquemas nossos, sem escala{id === 'lafs' ? '; vacâncias aniônicas por dopagem com Eu²⁺ segundo Frant & Ross (1966) e Chemistry LibreTexts' : ''}.</p>
 </section>
 
 <style>

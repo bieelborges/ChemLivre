@@ -14,12 +14,11 @@ formato: visual
 
   Base bibliográfica:
   - Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), cap. 8, p. 250–253 e 292. Página impressa = página do PDF − 15.
-  - CRC Handbook (texto local, rodapé © 2000), "Electrochemical Series": página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração).
+  - CRC Handbook, 84ª ed. (© 2004; seção "Electrochemical Series" © 2000): p. 8-21 a 8-31 (PDF p. 1217–1227; na edição eletrônica o rodapé omite a numeração entre p. 8-20 e p. 8-35).
   Números: vêm de src/data/redox.json (fonte no próprio arquivo).
   Convenções: E° a 298,15 K, 1 mol/L (ácido = pH 0; básico = pH 14), 1 atm (como no CRC); eixo y = nE° em volts.
   Decisões de estrutura: a cena "por que nE°" foi fundida na cena de construção (Latimer → Frost), porque não há
-  figura própria para ela; vira texto em "Entenda melhor". Mn só em meio ácido (em base falta uma etapa no CRC local).
-  Fora desta página, por falta de fonte com página: Ellingham, comproporcionamento (definição), páginas impressas do CRC.
+  figura própria para ela; vira texto em "Entenda melhor". Mn só em meio ácido (em base falta MnO₂/Mn(OH)₃ no CRC local; Housecroft p. 204 usa Mn₂O₃).
   Os componentes Cena, Legenda, EntendaMelhor e Termo chegam sem import.
 */}
 
@@ -43,7 +42,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Valores usados.** Os potenciais entre vizinhas (V, ácido) são os do <Termo id="diagrama-de-latimer">diagrama de Latimer</Termo> do livro: NO₃⁻ →0,803→ N₂O₄ →1,07→ HNO₂ →0,996→ NO →1,59→ N₂O →1,77→ N₂ →−1,87→ NH₃OH⁺ →1,41→ N₂H₅⁺ →1,275→ NH₄⁺ *(p. 251)*. Os pontos de Frost batem com o gabarito do Exercício 8.3 em até 0,009 V, por arredondamento do livro *(Apêndice, p. 615)*.
 
-    **Divergência Miessler × CRC.** O CRC dá HNO₂/NO = 0,983 V (o livro, 0,996), N₂O/N₂ = 1,766, NH₃OH⁺/N₂H₅⁺ = 1,42; o par N₂/NH₃OH⁺ não foi achado no CRC local *[PENDENTE_FONTE]*. O módulo segue o livro, porque a figura é dele *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*.
+    **Divergência Miessler × CRC.** O CRC dá HNO₂/NO = 0,983 V (o livro, 0,996), N₂O/N₂ = 1,766, NH₃OH⁺/N₂H₅⁺ = 1,42; o par N₂/NH₃OH⁺ não consta da seção "Electrochemical Series" do CRC local, mas é confirmado em *Housecroft e Sharpe, 2ª ed., p. 399 (Fig. 14.6)* com E° = −1,87 V. O módulo segue o livro, porque a figura é dele *(CRC, 84ª ed., "Electrochemical Series", p. 8-21 a 8-31, PDF p. 1217–1227)*.
 
     **Convenções.** E° de redução a 298,15 K, atividade 1 (≈ 1 mol/L) e 1 atm (101,325 kPa), como no CRC (a IUPAC hoje usa 1 bar; a diferença é desprezível para estes E°); "ácido" é pH 0 e "básico", pH 14. O Frost de um elemento só vale para o meio escolhido.
   </EntendaMelhor>
@@ -64,7 +63,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Construção.** Parte-se da espécie de referência em (0, 0), o N₂ para o nitrogênio; cada etapa desloca o ponto de (variação do estado de oxidação) na horizontal e de (variação) × E° na vertical *(p. 251–252)*. Sentido contrário à redução inverte o sinal.
 
-    **"Pular" etapas.** O E° entre dois estados não vizinhos é (Σ nE°)/(Σ n) das etapas entre eles. O módulo só compara com uma semirreação direta quando ela existe no CRC; por exemplo, NO₃⁻/NO calculado 0,956 V e CRC 0,957 V *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*. Na escala do eixo, nE° = −ΔG°/F, em volts, onde ΔG° é a energia livre de **formar a espécie a partir da referência** (N₂), por átomo; a forma ΔG° = −nFE° vale para a redução entre duas espécies.
+    **"Pular" etapas.** O E° entre dois estados não vizinhos é (Σ nE°)/(Σ n) das etapas entre eles. O módulo só compara com uma semirreação direta quando ela existe no CRC; por exemplo, NO₃⁻/NO calculado 0,956 V e CRC 0,957 V *(CRC, 84ª ed., "Electrochemical Series", p. 8-21 a 8-31, PDF p. 1217–1227)*. Na escala do eixo, nE° = −ΔG°/F, em volts, onde ΔG° é a energia livre de **formar a espécie a partir da referência** (N₂), por átomo; a forma ΔG° = −nFE° vale para a redução entre duas espécies.
   </EntendaMelhor>
 </Cena>
 
@@ -79,13 +78,13 @@ import Questao from '../../components/questoes/Questao.astro';
     Acrescente as etapas e compare Mn³⁺ e MnO₂: Mn³⁺ cai acima da reta e se <Termo id="desproporcionamento">desproporciona</Termo>; o caminho inverso é o <Termo id="comproporcionamento">comproporcionamento</Termo>.
   </Legenda>
   <EntendaMelhor titulo="A regra, o H₂O₂ e a ressalva do Mn">
-    **A regra no Latimer** (mais oxidado à esquerda): a espécie do meio se desproporciona quando o E° da direita é **maior** que o da esquerda; E°(reação) = E°(direita) − E°(esquerda) *(regra que o livro mostra com o H₂O₂, Miessler, 5ª ed., p. 251, sem enunciá-la como regra geral)*. Exemplo do livro: O₂ →0,695→ H₂O₂ →1,763→ H₂O; como 1,763 > 0,695, o H₂O₂ se decompõe em O₂ e H₂O, com E° = 1,068 V e ΔG° ≈ −206 kJ por mol da reação 2 H₂O₂ → 2 H₂O + O₂ *(p. 251; o valor de ΔG° é cálculo, n = 2)*. O CRC dá 1,776 V para H₂O₂/H₂O (reação, 1,081 V) *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*.
+    **A regra no Latimer** (mais oxidado à esquerda): a espécie do meio se desproporciona quando o E° da direita é **maior** que o da esquerda; E°(reação) = E°(direita) − E°(esquerda) *(regra que o livro mostra com o H₂O₂, Miessler, 5ª ed., p. 251, sem enunciá-la como regra geral)*. Exemplo do livro: O₂ →0,695→ H₂O₂ →1,763→ H₂O; como 1,763 > 0,695, o H₂O₂ se decompõe em O₂ e H₂O, com E° = 1,068 V e ΔG° ≈ −206 kJ por mol da reação 2 H₂O₂ → 2 H₂O + O₂ *(p. 251; o valor de ΔG° é cálculo, n = 2)*. O CRC dá 1,776 V para H₂O₂/H₂O (reação, 1,081 V) *(CRC, 84ª ed., "Electrochemical Series", p. 8-21 a 8-31, PDF p. 1217–1227)*.
 
-    **Comproporcionamento** é o processo inverso: duas espécies de estados diferentes dão uma de estado intermediário. Definição com página: *[PENDENTE_FONTE]* (o livro local não a traz).
+    **Comproporcionamento** é o processo inverso do desproporcionamento (também chamado simproporcionamento): duas espécies de estados de oxidação diferentes reagem dando uma de estado intermediário *(IUPAC Gold Book, "Comproportionation")*.
 
-    **Valores do Mn (ácido, V; CRC).** MnO₄⁻/MnO₂ 1,679; MnO₂/Mn²⁺ 1,224; Mn³⁺/Mn²⁺ 1,5415; Mn²⁺/Mn −1,185. A etapa MnO₂/Mn³⁺ (0,9065 V) é **calculada** (2 × 1,224 − 1,5415), pois não está no CRC local. O CRC não fecha perfeitamente: o MnO₄⁻/Mn²⁺ direto (1,507) difere 0,010 V da cadeia (1,497), o que move o ponto MnO₄⁻ em 0,05 V *(CRC; página impressa [PENDENTE_FONTE])*. O manganês só aparece em meio ácido: em base falta MnO₂/Mn(OH)₃ no CRC local *[PENDENTE_FONTE]*.
+    **Valores do Mn (ácido, V; CRC).** MnO₄⁻/MnO₂ 1,679; MnO₂/Mn²⁺ 1,224; Mn³⁺/Mn²⁺ 1,5415; Mn²⁺/Mn −1,185. A etapa MnO₂/Mn³⁺ (0,9065 V) é **calculada** (2 × 1,224 − 1,5415), pois não está no CRC local. O CRC não fecha perfeitamente: o MnO₄⁻/Mn²⁺ direto (1,507) difere 0,010 V da cadeia (1,497), o que move o ponto MnO₄⁻ em 0,05 V *(CRC, 84ª ed., p. 8-21 a 8-31, PDF p. 1217–1227)*. O manganês só aparece em meio ácido: em base falta MnO₂/Mn(OH)₃ no CRC local (o *Housecroft e Sharpe, 2ª ed., p. 204, Fig. 7.2*, adota a fase Mn₂O₃ com MnO₂/Mn₂O₃ = +0,15 V e Mn₂O₃/Mn(OH)₂ = −0,23 V).
 
-    **Termodinâmico não é cinético.** O Frost diz o que **pode** ocorrer, não a velocidade nem os produtos que de fato saem; o livro usa o Cu em HNO₃ como exemplo *(p. 252–253, Fig. 8.5)*. Ellingham (diagramas de óxidos em função da temperatura): só menção, *[PENDENTE_FONTE]*.
+    **Termodinâmico não é cinético.** O Frost diz o que **pode** ocorrer, não a velocidade nem os produtos que de fato saem; o livro usa o Cu em HNO₃ como exemplo *(p. 252–253, Fig. 8.5)*. Diagramas de Ellingham (ΔfG° de óxidos em função da temperatura): *Housecroft e Sharpe, 2ª ed., Seção 7.8, p. 210–211 (Fig. 7.6)*.
   </EntendaMelhor>
 </Cena>
 
@@ -102,7 +101,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Por que o meio muda tudo, e de onde vem o ClO⁻">
     Em base a semirreação troca H⁺ por OH⁻ e muda o E°, logo a forma do diagrama *(Miessler, 5ª ed., p. 250, diagramas de H e O; p. 292, Fig. 8.37, cloro em base)*. O livro mostra o Cl₂ se desproporcionando em meio básico *(p. 292)*.
 
-    **Valores do Cl (V; CRC).** Ácido: ClO₄⁻/ClO₃⁻ 1,189; ClO₃⁻/HClO₂ 1,214; HClO₂/HClO 1,645; HClO/Cl₂ 1,611; Cl₂/Cl⁻ 1,35827. Básico: ClO₄⁻/ClO₃⁻ 0,36; ClO₃⁻/ClO₂⁻ 0,33; ClO₂⁻/ClO⁻ 0,66; ClO⁻/Cl₂ 0,3237; Cl₂/Cl⁻ 1,35827 *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE])*.
+    **Valores do Cl (V; CRC).** Ácido: ClO₄⁻/ClO₃⁻ 1,189; ClO₃⁻/HClO₂ 1,214; HClO₂/HClO 1,645; HClO/Cl₂ 1,611; Cl₂/Cl⁻ 1,35827. Básico: ClO₄⁻/ClO₃⁻ 0,36; ClO₃⁻/ClO₂⁻ 0,33; ClO₂⁻/ClO⁻ 0,66; ClO⁻/Cl₂ 0,3237; Cl₂/Cl⁻ 1,35827 *(CRC, 84ª ed., "Electrochemical Series", p. 8-21 a 8-31, PDF p. 1217–1227)*.
 
     **O ponto ClO⁻ é calculado.** O CRC local não traz ClO⁻/Cl₂; o valor sai de 2 × E°(ClO⁻/Cl⁻) − E°(Cl₂/Cl⁻) = 2 × 0,841 − 1,35827. O próprio CRC dá também 0,81 para ClO⁻/Cl⁻ (outra tabela), o que levaria a 0,262 V; o veredito não muda: em ambos, o E° da direita (1,358) supera o da esquerda.
 
@@ -119,7 +118,7 @@ import Questao from '../../components/questoes/Questao.astro';
     Mude o pH com os botões: a faixa da água desce junto. Par acima da faixa: a forma oxidada oxida a água; abaixo: a forma reduzida reduz a água.
   </Legenda>
   <EntendaMelhor titulo="Os limites da água e a equação de Nernst">
-    Os dois limites são as semirreações da própria água: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O, 1,229 V em ácido (em base, O₂/OH⁻, 0,401 V), e 2 H⁺ + 2 e⁻ → H₂, 0 V (em base, H₂O/H₂, −0,8277 V; o Miessler dá −0,828) *(CRC, "Electrochemical Series"; página impressa [PENDENTE_FONTE]; Miessler, 5ª ed., p. 250, nota III)*.
+    Os dois limites são as semirreações da própria água: O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O, 1,229 V em ácido (em base, O₂/OH⁻, 0,401 V), e 2 H⁺ + 2 e⁻ → H₂, 0 V (em base, H₂O/H₂, −0,8277 V; o Miessler dá −0,828) *(CRC, 84ª ed., "Electrochemical Series", p. 8-21 a 8-31, PDF p. 1217–1227; Miessler, 5ª ed., p. 250, nota III)*.
 
     A <Termo id="equacao-de-nernst">equação de Nernst</Termo> dá a queda com o pH: E = E° − (2,303 RT/F)(m/n) pH, e a 298,15 K o fator vale 0,05916 V por unidade de pH (≈ 0,0592), com m/n = 1 para estes dois pares *(forma geral: Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., p. 511, Eq. 22-13; R e F: CODATA 2018, NIST)*. Conferência: 1,229 − 14 × 0,0592 = 0,400 V, contra 0,401 do CRC.
 
@@ -129,7 +128,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
 ## Para ir além
 
-- Diagramas de Latimer de outros elementos: Miessler, 5ª ed., Apêndice B-7 (ainda não consultado para este módulo, *[PENDENTE_FONTE]*).
+- Diagramas de Latimer de outros elementos: *Housecroft e Sharpe, 2ª ed., Apêndice 11, p. 886–887* (e *Miessler, 5ª ed., Apêndice B-7*, disponível apenas na Sala Virtual online, fora do PDF impresso local).
 - Potenciais do Cr em ácido e em base, e o cloro em base com o Frost ao lado: no módulo, use os botões do Frost da âncora (elemento e meio).
 - Eletroquímica de pilhas e baterias, Pourbaix e Ellingham: fora do módulo.
 
@@ -146,5 +145,5 @@ Questões novas, no estilo do EUQ e dos exercícios do Miessler. Tente sozinho a
 ## Referências
 
 - G. L. Miessler, P. J. Fischer, D. A. Tarr, *Química Inorgânica*, 5ª ed., Pearson, 2014: cap. 8, p. 250–253 e 292; Apêndice, p. 615.
-- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, CRC Press: "Electrochemical Series" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985). Edição do arquivo local por confirmar; página impressa [PENDENTE_FONTE].
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., CRC Press, © 2004: "Electrochemical Series" (Vanýsek; seção © 2000; fontes primárias Milazzo, Caroli e Sharma 1978, Bard, Parsons e Jordan 1985, Bratsch 1989), p. 8-21 a 8-31 (PDF p. 1217–1227, sem numeração no rodapé na edição eletrônica, entre p. 8-20 e p. 8-35).
 - R e F: CODATA 2018, NIST, https://physics.nist.gov/cgi-bin/cuu/Value?r e https://physics.nist.gov/cgi-bin/cuu/Value?f

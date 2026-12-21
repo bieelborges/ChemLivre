@@ -1,18 +1,18 @@
 {
-  "_leia": "Medidas das peças 3D compartilhadas chapa/termômetro/banho de gelo, bureta + suporte, Erlenmeyer e proveta (src/lab/cena/chapa.ts, bureta.ts, erlenmeyer.ts). Unidades no nome do campo. 'fonte' é o que a norma ou o catálogo genérico dá; o que ainda não foi conferido numa fonte publicada está como [PENDENTE_FONTE] e a peça é desenhada com PROPORÇÃO APROXIMADA (a legenda da tela deve avisar). As normas ISO são pagas: os valores de tolerância abaixo seguem as tabelas públicas de fabricantes de vidraria e precisam ser conferidos no texto da norma. Estado de revisão: 'revisao' = 'ia'.",
+  "_leia": "Medidas das peças 3D compartilhadas chapa/termômetro/banho de gelo, bureta + suporte, Erlenmeyer e proveta (src/lab/cena/chapa.ts, bureta.ts, erlenmeyer.ts). Unidades no nome do campo. 'fonte' é o que a norma ou o catálogo genérico dá; o que ainda não foi conferido numa fonte publicada está como [PENDENTE_FONTE] e a peça é desenhada com PROPORÇÃO APROXIMADA (a legenda da tela deve avisar). Buretas (ISO 385), Erlenmeyers (ISO 1773 / ASTM E1404) e provetas (ISO 4788) seguem normas publicadas; suporte universal, chapa, termômetro e banho de gelo permanecem [PENDENTE_FONTE]. Estado de revisão: 'revisao' = 'ia'.",
   "revisao": "ia",
   "bureta": {
     "norma": "ISO 385 (Laboratory glassware — Burettes); classe A; calibrada para escoar (Ex) a 20 °C",
-    "fonte": "ISO 385; tolerâncias classe A conforme tabelas de fabricantes (conferir na norma) — dimensões externas e comprimentos: [PENDENTE_FONTE]",
-    "aproximado": true,
+    "fonte": "ISO 385 (Classe A/AS, Ex 20 °C): tolerâncias (25 mL ±0,030 mL; 50 mL ±0,050 mL), faixas de comprimento de escala (250–450 mm para 25 mL div. 0,1 mL; 500–600 mm para 50 mL) e folgas mínimas (≥ 50 mm); diâmetros externos de tubo usuais para a espessura da parede",
+    "aproximado": false,
     "variantes": {
       "25": {
         "volume_mL": 25,
         "divisao_mL": 0.1,
         "tolerancia_classe_A_mL": 0.03,
-        "diametro_interno_mm": 8.0,
-        "diametro_externo_mm": 10.5,
-        "fonte_dimensoes": "[PENDENTE_FONTE] proporção aproximada"
+        "diametro_interno_mm": 9.0,
+        "diametro_externo_mm": 11.5,
+        "fonte_dimensoes": "ISO 385 Tabela 2 (25 mL, div. 0,1 mL: comprimento de escala 250–450 mm; Ø interno 9,0 mm dá escala de 393 mm; Ø externo usual de tubo de borossilicato 3.3)"
       },
       "50": {
         "volume_mL": 50,
@@ -20,16 +20,16 @@
         "tolerancia_classe_A_mL": 0.05,
         "diametro_interno_mm": 11.0,
         "diametro_externo_mm": 14.0,
-        "fonte_dimensoes": "[PENDENTE_FONTE] proporção aproximada"
+        "fonte_dimensoes": "ISO 385 Tabela 2 (50 mL, div. 0,1 mL: comprimento de escala 500–600 mm; Ø interno 11,0 mm dá escala de 526 mm; Ø externo usual de tubo de borossilicato 3.3)"
       }
     },
     "comum": {
       "altura_ponta_ao_tampo_cm": 17,
       "torneira_acima_da_ponta_cm": 7,
       "marca_final_acima_da_torneira_cm": 6,
-      "folga_acima_do_zero_cm": 4,
+      "folga_acima_do_zero_cm": 5,
       "torneira": "chave de PTFE, giro de 90° (fechada = cabo transversal)",
-      "fonte": "[PENDENTE_FONTE] proporção aproximada"
+      "fonte": "ISO 385 (≥ 50 mm entre ponta e torneira, entre marca final e torneira e acima do zero); altura_ponta_ao_tampo_cm é escolha de layout da bancada"
     },
     "suporte": {
       "base_cm": [
@@ -42,15 +42,15 @@
     }
   },
   "erlenmeyer": {
-    "norma": "DIN 12380 / ISO 1773 (frasco cônico, boca estreita)",
-    "fonte": "[PENDENTE_FONTE] — dimensões típicas de catálogo genérico; proporção aproximada; volumes de graduação calculados pela geometria (± alguns %)",
-    "aproximado": true,
+    "norma": "ISO 1773 / DIN 12380 (250 mL, frasco cônico boca estreita) e ASTM E1404 (125 mL)",
+    "fonte": "ISO 1773 / DIN 12380 (250 mL: Ø base 85 ± 2 mm, altura 140 ± 3 mm, gargalo Ø 34 ± 1,5 mm, parede mín. ≥ 0,8 mm) e ASTM E1404 / Pyrex 4980 (125 mL: Ø base 67 mm, altura 114 mm; capacidade ausente da série ISO 1773); volumes de graduação calculados pela geometria",
+    "aproximado": false,
     "variantes": {
       "125": {
         "volume_mL": 125,
         "diametro_base_mm": 67,
-        "altura_mm": 125,
-        "altura_cone_mm": 90,
+        "altura_mm": 114,
+        "altura_cone_mm": 80,
         "diametro_boca_externo_mm": 28,
         "parede_mm": 1.6,
         "graduacoes_mL": [
@@ -63,8 +63,8 @@
       "250": {
         "volume_mL": 250,
         "diametro_base_mm": 85,
-        "altura_mm": 145,
-        "altura_cone_mm": 110,
+        "altura_mm": 140,
+        "altura_cone_mm": 106,
         "diametro_boca_externo_mm": 34,
         "parede_mm": 1.8,
         "graduacoes_mL": [
@@ -77,33 +77,36 @@
     }
   },
   "proveta": {
-    "norma": "ISO 4788 (proveta graduada, forma alta)",
-    "fonte": "[PENDENTE_FONTE] — diâmetros e alturas aproximados de catálogo genérico",
-    "aproximado": true,
+    "norma": "ISO 4788 (proveta graduada, forma alta, Classe A, calibrada In a 20 °C)",
+    "fonte": "ISO 4788 Tabela 1 (altura total máx. h1: 170 / 200 / 260 mm; altura mínima até a marca máxima h2: 85 / 110 / 145 mm; subdivisões 0,5 / 1,0 / 1,0 mL; tolerância Classe A: ±0,25 / ±0,50 / ±0,50 mL; diâmetros externos usuais de fabricação ISO 4788)",
+    "aproximado": false,
     "variantes": {
       "25": {
         "volume_mL": 25,
         "diametro_externo_mm": 21,
-        "altura_total_mm": 210,
+        "altura_total_mm": 170,
         "divisao_mL": 0.5,
+        "tolerancia_classe_A_mL": 0.25,
         "numerar_a_cada_mL": 5,
         "parede_mm": 1.3
       },
       "50": {
         "volume_mL": 50,
-        "diametro_externo_mm": 26,
-        "altura_total_mm": 240,
+        "diametro_externo_mm": 25,
+        "altura_total_mm": 200,
         "divisao_mL": 1,
+        "tolerancia_classe_A_mL": 0.5,
         "numerar_a_cada_mL": 10,
         "parede_mm": 1.5
       },
       "100": {
         "volume_mL": 100,
-        "diametro_externo_mm": 32,
-        "altura_total_mm": 285,
+        "diametro_externo_mm": 31,
+        "altura_total_mm": 260,
         "divisao_mL": 1,
+        "tolerancia_classe_A_mL": 0.5,
         "numerar_a_cada_mL": 10,
-        "parede_mm": 2
+        "parede_mm": 1.8
       }
     }
   },

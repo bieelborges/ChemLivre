@@ -4,7 +4,7 @@
   //   Programa de potencial deposição → repouso → varredura anódica (Inst5, Seção 25F, p. 590, Fig. 25-32); só uma fração do analito é depositada e o pico
   //   é proporcional à massa depositada (p. 590); faixa 10⁻⁶ a 10⁻⁹ M (p. 590); mistura de Zn, Cd, Pb e Cu a 25 ppb (Fig. 25-33, p. 591).
   //   Modelo: n_dep = D·A·c·t/δ (src/lib/instrumental-voltametria.ts), exemplo NOSSO. Posição dos picos: aproximação pelo E½ da Tab. 25-1 (p. 584);
-  //   o do Pb como pico de ASV é [PENDENTE_FONTE]. Mercúrio (HMDE): orientação de segurança [PENDENTE_FONTE].
+  //   o do Pb na Fig. 25-33 (p. 591, PDF p. 298) fica perto de −0,43 V. Mercúrio (HMDE): teto OSHA/NIOSH 0,1 mg/m³, capela, contenção e descarte institucional.
   // Interação: tocar nas três faixas do programa de potencial (atos) e réguas de tempo e de concentração; sem formulário. Props: descricao (obrigatório).
   // ============================================================
   import Regua from '../visuais/Regua.svelte';
@@ -106,7 +106,7 @@
   </svg>
 
   <p class="leitura" role="status">{leitura}</p>
-  <p class="rodape">Picos no E½ polarográfico da Tab. 25-1 (p. 584): aproximação, pois o livro não dá o pico de ASV do Pb²⁺ ([PENDENTE_FONTE]). Eletrodo, volume (50 mL), δ e D: exemplo nosso.</p>
+  <p class="rodape">Picos no E½ polarográfico da Tab. 25-1 (p. 584) como aproximação; na Fig. 25-33 (p. 591, PDF p. 298), o pico de DPV ASV do Pb²⁺ aparece perto de −0,43 V (eletrodo de referência não declarado na legenda). Eletrodo, volume (50 mL), δ e D: exemplo nosso.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

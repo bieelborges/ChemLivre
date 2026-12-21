@@ -9,9 +9,9 @@ formato: visual
 
 {/*
   Módulo 3 da trilha Físico-Química, formato "visual primeiro" (contrato: docs/contratos/fisico-quimica-03-segunda-e-terceira-leis.md).
-  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Synoptic Tab. 3.2 e Ilustração 3.3 (p. 88–89), Ilustração 3.4 do N₂ (p. 92–93), Exemplos 3.4 e 3.5 (p. 98–99), Self-tests 3.7–3.9, Synoptic Tab. 3.4 (p. 100), Eq. 3.56–3.57 e Ilustração 3.10 (Seção 3.9).
+  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Synoptic Tab. 3.2 e Ilustração 3.3 (p. 88–89), Ilustração 3.4 do N₂ (p. 92–93), Exemplos 3.4 e 3.5 (p. 98–99), Self-tests 3.7–3.9, Synoptic Tab. 3.4 (p. 100), Seção 3.9c (p. 108–109, Eq. 3.55–3.57, Ilustração 3.10 e Self-tests 3.12–3.13) e Seção 5.1a (p. 136).
   Demais seções por faixa do contrato. Números: src/data/fisico-quimica-03-segunda-e-terceira-leis.json. Modelo: src/lib/fisico-quimica-03-segunda-e-terceira-leis.ts.
-  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Aqui entram só 6 dos 12 líquidos da Tab. 3.2 (os da tabela resumida do capítulo); a Tab. 3.6 (fugacidade do N₂) não foi lida: fora. (4) Âncora em 2 painéis (p–V e T–S) e Boltzmann numa cena própria, em vez de abas. (5) A curva C_p/T do contrato virou os degraus da entropia do N₂ (Ilustração 3.4). (6) O diagrama de quadrantes usa valores de exemplo, não de reação real. (7) V_m da água líquida (18 cm³/mol): [PENDENTE_FONTE]. (8) Previsões e controles por botões, sem campo de texto.
+  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Aqui entram só 6 dos 12 líquidos da Tab. 3.2 (os da tabela resumida do capítulo); a Tab. 3.6 (fugacidade do N₂) não foi lida: fora. (4) Âncora em 2 painéis (p–V e T–S) e Boltzmann numa cena própria, em vez de abas. (5) A curva C_p/T do contrato virou os degraus da entropia do N₂ (Ilustração 3.4). (6) O diagrama de quadrantes usa valores de exemplo, não de reação real. (7) V_m da água líquida (18 cm³/mol): conferido na Seção 5.1(a), p. 136. (8) Previsões e controles por botões, sem campo de texto.
 */}
 
 import CarnotMaquina from '../../components/fisico-quimica-03-segunda-e-terceira-leis/CarnotMaquina.svelte';
@@ -112,7 +112,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Os números">
     **Gás perfeito.** ΔG<sub>m</sub> = RT ln(p<sub>f</sub>/p<sub>i</sub>): dez vezes mais pressão somam ≈ 6 kJ/mol; vapor de água de 1,0 a 2,0 bar, +1,7 kJ/mol *(Eq. 3.56–3.57 e Self-test 3.13, Seção 3.9)*.
 
-    **Condensada.** ΔG<sub>m</sub> ≈ V<sub>m</sub>Δp, uns poucos joules por mol a 1 bar de diferença. V<sub>m</sub> = 18 cm³/mol: [PENDENTE_FONTE]. A tabela de fugacidade do N₂ (Tab. 3.6) não foi lida.
+    **Condensada.** ΔG<sub>m</sub> ≈ V<sub>m</sub>Δp, uns poucos joules por mol a 1 bar de diferença *(Eq. 3.55 e Self-test 3.12, p. 108)*. V<sub>m</sub> = 18 cm³/mol *(Atkins, Seção 5.1a, p. 136; 18,1 cm³/mol a 25 °C na Ilustração 4.1, p. 125)*. A tabela de fugacidade do N₂ (Tab. 3.6) não foi lida.
   </EntendaMelhor>
 </Cena>
 
@@ -133,4 +133,4 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 ## Referências
 
-- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Tab. 3.2, Ilustrações 3.3, 3.4 e 3.10, Exemplos 3.4 e 3.5, Self-tests 3.7–3.9 e 3.13 e Tab. 3.4 conferidos no texto; demais seções do Cap. 3 por faixa de páginas.
+- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Tab. 3.2, Ilustrações 3.3, 3.4 e 3.10, Exemplos 3.4 e 3.5, Self-tests 3.7–3.9 e 3.12–3.13, Tab. 3.4, Seção 3.9c (p. 108–109) e Seção 5.1a (p. 136) conferidos no texto; demais seções do Cap. 3 por faixa de páginas.

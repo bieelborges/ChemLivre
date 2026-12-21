@@ -1,7 +1,7 @@
 {
   "revisao": "ia",
   "descricao": "Medidas das peças 3D de filtração a vácuo, secagem e calcinação (funil de Büchner, kitassato, estufa, mufla, cadinho, pesa-filtro, dessecador, pinça, piseta). Todas genéricas, sem marca.",
-  "fonte": "[PENDENTE_FONTE] Nenhuma medida foi conferida em norma ou catálogo ainda. Valores são proporções aproximadas de peças comuns de bancada; conferir em ISO/DIN do funil e do kitassato e em catálogos genéricos de estufa e mufla antes de tirar o aviso.",
+  "fonte": "Kitassato de 250 mL conferido na ISO 6556; [PENDENTE_FONTE] demais peças (funil de Büchner, estufa, mufla, cadinho, pesa-filtro, dessecador, pinça, piseta e adaptadores) permanecem em proporção aproximada de bancada até conferência em norma ou catálogo.",
   "aproximado": true,
   "buchner": {
     "fonte": "[PENDENTE_FONTE] proporção aproximada (funil de porcelana com placa perfurada, tamanho pequeno)",
@@ -13,12 +13,13 @@
     "papel_diametro_mm": 68
   },
   "kitassato": {
-    "fonte": "[PENDENTE_FONTE] proporção aproximada (kitassato de 250 mL, saída lateral em oliva)",
+    "norma": "ISO 6556 (Laboratory glassware — Filter flasks, Série A cônico 250 mL)",
+    "fonte": "ISO 6556 (250 mL Série A cônico: Ø base 85 ± 3 mm, altura 155 ± 3 mm, resistência a diferencial de 2 bar); medidas da oliva lateral são proporção usual",
     "volume_mL": 250,
     "diametro_base_mm": 85,
-    "altura_mm": 170,
-    "gargalo_externo_mm": 36,
-    "saida_lateral_altura_mm": 140,
+    "altura_mm": 155,
+    "gargalo_externo_mm": 35,
+    "saida_lateral_altura_mm": 125,
     "saida_lateral_comprimento_mm": 30
   },
   "adaptador_borracha": {

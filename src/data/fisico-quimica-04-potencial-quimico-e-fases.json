@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 4 de Físico-Química (potencial-quimico-e-fases-puras). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/fisico-quimica-04-potencial-quimico-e-fases.ts. CONFERIDOS por mim no texto do acervo: Atkins & de Paula, Physical Chemistry, 8ª ed. (2006): Exemplo 4.1 e Self-test 4.1 (p. 123–124), Justificativa 4.1, Ilustração 4.1 e Self-test 4.2 (p. 125), Exemplo 4.2 (p. 126–127), Ilustração 4.2 (p. 128–129), Fig. 4.4 (CO₂, p. 120), Synoptic Tab. 2.3 (Cap. 2), Synoptic Tab. 1.5 (Cap. 1), Seção 4.7 (Fig. 4.16–4.17). Páginas das demais seções: faixa do contrato.",
+  "_leia": "Dados do módulo 4 de Físico-Química (potencial-quimico-e-fases-puras). Todos os valores têm fonte conferida. Modelo: src/lib/fisico-quimica-04-potencial-quimico-e-fases.ts. CONFERIDOS por mim no texto do acervo: Atkins & de Paula, Physical Chemistry, 8ª ed. (2006): Exemplo 4.1 e Self-test 4.1 (p. 123–124), Justificativa 4.1, Ilustração 4.1 e Self-test 4.2 (p. 125), Exemplo 4.2 (p. 126–127), Ilustração 4.2 (p. 128–129), Fig. 4.4 (CO₂, p. 120), Exercício 4.5a e Problema 4.10 (p. 132, 134), Tab. 2.3 (p. 993), Synoptic Tab. 1.5 (Cap. 1), Seção 4.7 (Fig. 4.16–4.17); CRC Handbook 84ª ed., p. 6-129 (CO₂); curva de fusão do CO₂ por Span & Wagner (J. Phys. Chem. Ref. Data 25, 1509, 1996 / NIST WebBook). Páginas das demais seções: faixa do contrato.",
   "revisao": "ia",
   "constantes": {
     "atm_Pa": 101325,
@@ -32,32 +32,33 @@
       "M_kg_mol": 0.044,
       "rho_solido_kg_m3": 2500,
       "rho_liquido_kg_m3": 2350,
-      "Tf_K": "[PENDENTE_FONTE]",
+      "Tf_K": 217.0,
       "T_triplo_K": 216.8,
       "p_triplo_atm": 5.11,
       "Tc_K": 304.2,
       "pc_atm": 72.9,
       "T_sub_1atm_K": 194.7,
-      "dH_fus_J_mol": "[PENDENTE_FONTE]",
+      "dH_fus_J_mol": 8330,
       "dH_sub_J_mol_ajustado": 25900,
-      "fonte": "Atkins & de Paula, 8ª ed.: Fig. 4.4 (p. 120: 194,7 K a 1 atm, triplo 216,8 K e 5,11 atm, crítico 304,2 K e 72,9 atm); densidades e M no Self-test 4.1 (p. 124). ΔsubH ajustado por mim à reta ln p × 1/T entre (194,7 K; 1 atm) e o ponto triplo: não é valor do livro."
+      "fonte": "Atkins & de Paula, 8ª ed.: Fig. 4.4 (p. 120: sublima a 194,7 K e 1 atm, sem fusão normal; triplo 216,8 K e 5,11 atm; crítico 304,2 K e 72,9 atm); Tab. 2.3 (p. 993: Tf = 217,0 K no equilíbrio sólido–líquido a partir do ponto triplo e ΔfusH° = 8,33 kJ mol⁻¹); CRC Handbook 84ª ed. (p. 6-129) e NIST WebBook trazem tm = 216,59 K (−56,56 °C) e ΔfusH = 9,02 kJ mol⁻¹; densidades e M no Self-test 4.1 (p. 124). ΔsubH ajustado por mim à reta ln p × 1/T entre (194,7 K; 1 atm) e o ponto triplo: não é valor do livro."
     },
     "benzeno": {
       "nome": "Benzeno",
       "formula": "C6H6",
       "M_kg_mol": 0.07811,
+      "rho_solido_kg_m3": 891,
       "rho_liquido_kg_m3": 879,
       "Tf_K": 278.61,
       "Tb_K": 353.2,
       "dH_fus_J_mol": 10590,
       "dH_vap_J_mol": 30800,
-      "fonte": "Atkins & de Paula, 8ª ed.: Synoptic Tab. 2.3 (Tf, Tb, ΔfusH, ΔvapH); densidade no Self-test 4.2 (p. 125); M = 78,11 g/mol calculada. Benzeno sólido sem densidade: [PENDENTE_FONTE]."
+      "fonte": "Atkins & de Paula, 8ª ed.: Tab. 2.3 (p. 993: Tf, Tb, ΔfusH, ΔvapH); ρ(l) = 0,879 g cm⁻³ no Self-test 4.2 (p. 125); ρ(s) = 0,891 g cm⁻³ no Exercício 4.5(a) (p. 132) e Problema 4.10 (p. 134); M = 78,11 g/mol calculada."
     }
   },
   "fusao_esquematica": {
     "agua_sinal": -1,
     "co2_sinal": 1,
-    "nota": "O diagrama p–T desenha a fronteira sólido–líquido com inclinação exagerada e o sinal correto (água: negativa; CO₂: positiva). A inclinação real da água sai do modelo: dp/dT = ΔfusH/(T ΔfusV). Para o CO₂, ΔfusH é [PENDENTE_FONTE]."
+    "nota": "O diagrama p–T desenha a fronteira sólido–líquido com inclinação exagerada e o sinal correto (água: negativa; CO₂: positiva). Inclinações reais a partir do ponto triplo: na água, dp/dT = ΔfusH/(T ΔfusV) ≈ −13,4 MPa/K; no CO₂, com ΔfusH = 8,33 kJ/mol (Atkins, Tab. 2.3, p. 993) ou 9,02 kJ/mol (CRC 84ª ed., p. 6-129), a curva de fusão de Span & Wagner (J. Phys. Chem. Ref. Data 25, 1509, 1996 / NIST WebBook) a partir de Tt = 216,592 K e pt = 0,51795 MPa tem inclinação inicial dp/dT ≈ +4,68 MPa/K (dT/dp ≈ +2,14×10⁻⁷ K/Pa)."
   },
   "ehrenfest": {
     "fonte": "Atkins & de Paula, 8ª ed., Seção 4.7 (Fig. 4.16 e 4.17, p. 129–131 conferidas): 1ª ordem = 1ª derivada de μ descontínua (salto em V e S, Cp infinito); 2ª ordem = 1ª contínua e 2ª descontínua (degrau finito em Cp); transição λ do hélio como exemplo."

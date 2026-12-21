@@ -1,8 +1,8 @@
 <script lang="ts">
   // ============================================================
   // PreparoEllSpeSpme.svelte — cena 3 do M19: funil de separação (ELL) × cartucho de extração em fase sólida (SPE) × fibra de microextração (SPME)
-  //   (Fund8, Seção 30C.3, p. 926–927, Fig. 30.4). Desenho esquemático. Condicionamento e lavagem da SPE, revestimentos da SPME e a citação de
-  //   Arthur e Pawliszyn: [PENDENTE_FONTE] (não constam do acervo). Fator de pré-concentração: exemplo nosso.
+  //   (Fund8, Seção 30C.3, p. 926–927, Fig. 30.4). Desenho esquemático. Condicionamento e lavagem da SPE e revestimentos/citação original da SPME
+  //   (Arthur e Pawliszyn, Anal. Chem. 1990, 62, 2145–2148): Chemistry LibreTexts. Fator de pré-concentração: exemplo nosso.
   // Interação: três botões de método e um passo de etapa. Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';
@@ -111,11 +111,11 @@
     {#if metodo === 'ell'}
       <strong>Funil de separação.</strong> {P.ell_limitacoes.itens.join(' ')} <span class="fonte">({P.ell_limitacoes.fonte})</span>
     {:else}
-      <strong>{et.nome}.</strong> {et.texto} <span class="fonte">{pendente ? '[PENDENTE_FONTE]: sem página no acervo.' : `(${et.fonte})`}</span>
+      <strong>{et.nome}.</strong> {et.texto} <span class="fonte">({et.fonte})</span>
     {/if}
   </p>
   <p class="leitura">{SOLVENTE[metodo]}</p>
-  <p class="rodape">Resumo do livro: {metodo === 'ell' ? 'o funil usa a Eq. 30.3 da cena anterior' : metodo === 'spe' ? P.spe.resumo : P.spme.resumo} Revestimentos da fibra e a citação original da SPME: [PENDENTE_FONTE].</p>
+  <p class="rodape">Resumo do livro: {metodo === 'ell' ? 'o funil usa a Eq. 30.3 da cena anterior' : metodo === 'spe' ? P.spe.resumo : P.spme.resumo} Revestimentos comuns de SPME (PDMS, poliacrilato) e citação original: Arthur &amp; Pawliszyn, <em>Anal. Chem.</em> 1990, 62, 2145–2148 (Chemistry LibreTexts).</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

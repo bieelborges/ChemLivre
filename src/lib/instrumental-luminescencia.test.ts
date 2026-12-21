@@ -191,10 +191,11 @@ describe('diagrama de Jablonski e tempos (Inst5, p. 324–326; Fund8, Fig. 27.1,
     expect(id('relaxacao-vibracional').tempo_max_s!).toBeLessThan(id('fluorescencia').tempo_min_s!);
     expect(id('fluorescencia').tempo_max_s!).toBeLessThan(id('fosforescencia').tempo_min_s!);
   });
-  it('fosforescência = 10⁻⁴ a 10 s; só o cruzamento intersistemas fica sem tempo (PENDENTE)', () => {
+  it('fosforescência = 10⁻⁴ a 10 s; cruzamento intersistemas = 10⁻¹¹ a 10⁻³ s (Chemistry LibreTexts)', () => {
     expect(id('fosforescencia').tempo_min_s).toBe(1e-4); expect(id('fosforescencia').tempo_max_s).toBe(10);
-    expect(id('cruzamento-intersistemas').tempo_min_s).toBeNull();
-    expect(id('cruzamento-intersistemas').fonte).toContain('PENDENTE_FONTE');
+    expect(id('cruzamento-intersistemas').tempo_min_s).toBe(1e-11);
+    expect(id('cruzamento-intersistemas').tempo_max_s).toBe(1e-3);
+    expect(id('cruzamento-intersistemas').fonte).not.toContain('PENDENTE_FONTE');
   });
   it('só cruzamento intersistemas e fosforescência mudam o spin; só fluorescência e fosforescência emitem', () => {
     expect(P.filter((p) => p.muda_spin).map((p) => p.id).sort()).toEqual(['cruzamento-intersistemas', 'fosforescencia']);

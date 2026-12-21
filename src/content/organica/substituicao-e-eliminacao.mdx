@@ -14,7 +14,7 @@ formato: visual
   Solomons-10, vol. 1: Tab. 6.4 (p. 258) conferida. Demais páginas (E2/Zaitsev 383–389, E1cB, resumo 393–395): faixas do contrato, sem conferência própria.
   Números: src/data/organica-04-sn1-sn2-e1-e2.json. Modelo: src/lib/organica-04-sn1-sn2-e1-e2.ts.
   DECISÕES: (1) cor de área "estrutura", emprestada. (2) Sem TeX no MDX. (3) O contrato pedia palco 3D com três animações; aqui o mecanismo é um perfil de energia em SVG e o anel é um hexágono esquemático (axial/equatorial), 3D fica para depois.
-  (4) A matriz de decisão é regra prática qualitativa (o contrato citava 64:36 para SN1/E1 do cloreto de terc-butila, p. 392: não conferido, ficou de fora). (5) Razão cis/trans do terc-butil e valor-A: [PENDENTE_FONTE]. (6) Página do E1cB: [PENDENTE_FONTE].
+  (4) A matriz de decisão é regra prática qualitativa (a razão 64:36 para SN1/E1 do cloreto de terc-butila em etanol aquoso 80% a 65 °C consta em McM7 p. 392, mantida fora por escolha didática). (5) Valor-A do terc-butila: 22,8 kJ/mol (McM7 Tab. 4.1, p. 124; Solomons-10 p. 173 ≈ 21 kJ/mol); razão E2 cis/trans ≈ 500× (Chemistry LibreTexts). (6) Página do E1cB: McM7, Seção 11.10, p. 391 e p. 393 (grafada E1Bc no OCR).
   (7) O iodeto da Tab. 11.1 vem como "too 000" no OCR; lido como 100 000 pela sequência.
 */}
 
@@ -106,7 +106,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Contagem.** "2 H anti" e "1 H anti" vêm da geometria do desenho, não de um número impresso.
 
-    **Pendente.** A razão cis/trans do 1-bromo-4-terc-butilciclo-hexano `[PENDENTE_FONTE]`.
+    **Razão e trava.** Com NaOEt em etanol, o isômero *cis* elimina cerca de 500 vezes mais rápido que o *trans* *(Chemistry LibreTexts)*; o grupo *terc*-butila tem valor-A de 22,8 kJ/mol *(McM7, Tab. 4.1, p. 124; Solomons-10, p. 173: ≈ 21 kJ/mol)*.
   </EntendaMelhor>
 </Cena>
 
@@ -122,7 +122,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Resumo de decisão">
     **Passo a passo.** (1) Metila, vinílico e neopentila: poucas opções. (2) Base forte? Eliminação (E2). (3) Nucleófilo bom e pouco básico? SN2. (4) Nucleófilo fraco em solvente prótico com substrato que ioniza? SN1/E1.
 
-    **Pendente.** A página do E1cB `[PENDENTE_FONTE]`; a razão SN1/E1 do cloreto de terc-butila no etanol (contrato, p. 392) não foi conferida e ficou de fora.
+    **E1cB e solvólise.** A reação E1cB é descrita em *McM7, Seção 11.10, p. 391 e p. 393* (grafada E1Bc no texto em espanhol); a razão 64:36 de SN1/E1 para o cloreto de terc-butila em etanol aquoso 80% *(McM7, p. 392)* ficou fora do modelo qualitativo por escolha didática.
   </EntendaMelhor>
 </Cena>
 

@@ -203,15 +203,16 @@ describe('fontes e janelas (Fund8, Tab. 25.1 p. 756; Inst5 p. 159, 350, 364–36
     expect(nm).toBeCloseTo(5882.35, 1);
     expect(fontesQueCobrem(nm).map((x) => x.id)).toContain('globar');
     expect(fontesQueCobrem(nm).map((x) => x.id)).not.toContain('tungstenio-halogenio');
-    expect(janelasQueTransmitem(nm).map((x) => x.id)).toEqual(['nacl']);
+    expect(janelasQueTransmitem(nm).map((x) => x.id)).toEqual(['nacl', 'kbr', 'znse']);
     expect(cmParaNm(400)).toBeCloseTo(25000, 6); // corte do KBr, p. 365
   });
-  it('KBr e ZnSe não têm faixa numérica conferida e ficam marcados [PENDENTE_FONTE]', () => {
-    for (const id of ['kbr', 'znse']) {
-      const j = DADOS.materiais_janelas.itens.find((x) => x.id === id)!;
-      expect(j.faixa_nm).toBeNull();
-      expect(j.faixa_conferir).toContain('PENDENTE_FONTE');
-    }
+  it('KBr (250–25 000 nm) e ZnSe (600–20 000 nm) têm faixa conferida na Fig. 7-2a e em especificações ópticas', () => {
+    const kbr = DADOS.materiais_janelas.itens.find((x) => x.id === 'kbr')!;
+    const znse = DADOS.materiais_janelas.itens.find((x) => x.id === 'znse')!;
+    expect(kbr.faixa_nm).toEqual([250, 25000]);
+    expect(znse.faixa_nm).toEqual([600, 20000]);
+    expect(kbr.faixa_conferir).not.toContain('PENDENTE_FONTE');
+    expect(znse.faixa_conferir).not.toContain('PENDENTE_FONTE');
   });
 });
 

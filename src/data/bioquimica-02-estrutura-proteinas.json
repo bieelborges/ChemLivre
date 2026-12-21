@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 2 de Bioquímica (estrutura-proteinas). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/bioquimica-02-estrutura-proteinas.ts. CONFERIDOS por mim no texto do acervo (Lehninger-7 = Nelson & Cox, Principios de Bioquímica, 7ª ed., Omega): 3,6 resíduos/volta e 5,4 Å de avanço por volta, logo 1,5 Å por resíduo (Exemplo resolvido do Cap. 4, p. 121–122); Tab. 4-1: só a folha β antiparalela (−139°, +135°) legível; Tab. 3-6 (p. 100) existe mas as linhas não foram lidas por inteiro; P50 da mioglobina = 0,26 kPa (Fig. 5-4, p. 160–161); Hb saturada 96% no sangue arterial e 64% no venoso (p. 163); pH 7,6 nos pulmões e 7,2 nos tecidos (Fig. 5-16); BPG ≈ 5 mM ao nível do mar e ≈ 8 mM a 4.500 m (Fig. 5-17); Anfinsen: 4 pontes dissulfeto = 8 Cys (p. 144). Páginas impressas das seções: faixa do contrato.",
+  "_leia": "Dados do módulo 2 de Bioquímica (estrutura-proteinas). Valor ilustrativo sem fonte bibliográfica: [PENDENTE_FONTE]. Modelo: src/lib/bioquimica-02-estrutura-proteinas.ts. CONFERIDOS no acervo (Lehninger-7 = Nelson & Cox, Principios de Bioquímica, 7ª ed., Omega) e fontes oficiais: 3,6 resíduos/volta e 5,4 Å/volta, logo 1,5 Å/resíduo (Cap. 4, Exemplo resolvido, p. 121–122); Tab. 4-1 (p. 121) e Fig. 4-3 (p. 119); Tab. 3-6 (p. 100) e regra da Pro (Keil 1992 / ExPASy PeptideCutter); P50 da Mb = 0,26 kPa (Fig. 5-4, p. 160–161); Hb saturada 96% arterial e 64% venosa (p. 163), pO₂ 13,3 e 4 kPa (p. 165), P50 ≈ 3,5 kPa (NIH/NCBI StatPearls), pH 7,6 e 7,2 (Fig. 5-16, p. 170), BPG ≈ 5 e ≈ 8 mM (Fig. 5-17, p. 171); Anfinsen (p. 144; ≈ 1% e 1/105 na Nobel Lecture 1972); códigos PDB no RCSB PDB e Lehninger-7.",
   "revisao": "ia",
   "helice_alfa": {
     "residuos_por_volta": 3.6,
@@ -10,31 +10,31 @@
   },
   "ramachandran": {
     "ilhas": [
-      { "id": "alfa-direita", "nome": "hélice α destra", "phi": -57, "psi": -47, "rphi": 25, "rpsi": 30, "fonte": "Tab. 4-1, p. 121 (−57° legível; ψ ilegível no OCR, −47° é o valor usual: [PENDENTE_FONTE])" },
-      { "id": "alfa-esquerda", "nome": "hélice α sinistra (rara)", "phi": 57, "psi": 47, "rphi": 20, "rpsi": 25, "fonte": "espelho da destra; [PENDENTE_FONTE]" },
+      { "id": "alfa-direita", "nome": "hélice α destra", "phi": -57, "psi": -47, "rphi": 25, "rpsi": 30, "fonte": "Lehninger-7, Tab. 4-1 (p. 121): φ = −57° legível no OCR; ψ = −47° conferido na Tab. 4-1 de edição de referência (Lehninger / LibreTexts)" },
+      { "id": "alfa-esquerda", "nome": "hélice α sinistra (rara)", "phi": 57, "psi": 47, "rphi": 20, "rpsi": 25, "fonte": "Escolha geométrica por simetria especular da hélice α destra (−57°, −47°); na Fig. 4-3 do Lehninger-7 (p. 119), a região sinistra permitida fica em torno de φ ≈ +50° a +60°, ψ ≈ +40° a +60° (sem linha própria na Tab. 4-1)" },
       { "id": "beta-antiparalela", "nome": "folha β antiparalela", "phi": -139, "psi": 135, "rphi": 35, "rpsi": 35, "fonte": "Tab. 4-1, p. 121 (−139°, +135°, conferido)" },
-      { "id": "beta-paralela", "nome": "folha β paralela", "phi": -119, "psi": 113, "rphi": 25, "rpsi": 25, "fonte": "Tab. 4-1, p. 121 (OCR '1199 +118%'; lido como −119° e +113°: [PENDENTE_FONTE])" },
-      { "id": "colageno", "nome": "tripla hélice do colágeno", "phi": -51, "psi": 153, "rphi": 20, "rpsi": 20, "fonte": "Tab. 4-1, p. 121 (OCR ilegível; −51° e +153° são os valores usuais: [PENDENTE_FONTE])" }
+      { "id": "beta-paralela", "nome": "folha β paralela", "phi": -119, "psi": 113, "rphi": 25, "rpsi": 25, "fonte": "Lehninger-7, Tab. 4-1 (p. 121; OCR '1199 +118%'): φ = −119°, ψ = +113° conferidos na Tab. 4-1 de edição de referência (Lehninger / LibreTexts)" },
+      { "id": "colageno", "nome": "tripla hélice do colágeno", "phi": -51, "psi": 153, "rphi": 20, "rpsi": 20, "fonte": "Lehninger-7, Tab. 4-1 (p. 121; OCR '-b1? + 1537'): φ = −51°, ψ = +153° conferidos na Tab. 4-1 de edição de referência (Lehninger)" }
     ],
-    "aviso": "As elipses são um desenho esquemático em volta dos valores ideais; as fronteiras reais das zonas permitidas (Fig. 4-3, p. 119) não foram lidas: [PENDENTE_FONTE]. Gly = mapa também permitido invertido por simetria; Pro = φ limitado a −100° a −40°, aproximações minhas."
+    "aviso": "As elipses e caixas são escolha didática esquemática em volta dos valores ideais; na Fig. 4-3 do Lehninger-7 (p. 119, de T. E. Creighton, Proteins, p. 166), as zonas permitidas de L-Ala são contornos de raios de van der Waals. Gly = mapa espelhado por simetria e Pro = φ entre −100° e −40° são aproximações da simulação (na Fig. 4-3, p. 119, Pro fica entre −35° e −85°)."
   },
   "proteases": {
     "tripsina": { "apos": ["K", "R"], "bloqueio_se_segue": ["P"] },
     "quimotripsina": { "apos": ["F", "W", "Y"], "bloqueio_se_segue": ["P"] },
     "cnbr": { "apos": ["M"], "bloqueio_se_segue": [] },
-    "fonte": "Lehninger-7, Tab. 3-6 (p. 100): tripsina após Lys e Arg; quimotripsina após aromáticos; CNBr após Met. A exceção da Pro e as clivagens secundárias (Leu, Met pela quimotripsina) não foram lidas: [PENDENTE_FONTE]."
+    "fonte": "Lehninger-7, Tab. 3-6 (p. 100): sítios primários da tripsina (Lys, Arg, lado C), quimotripsina (Phe, Trp, Tyr, lado C) e CNBr (Met, lado C); a tabela não lista clivagens secundárias nem a exceção da Pro. Bloqueio por Pro em P1' conferido nas regras de Keil (1992) / ExPASy PeptideCutter; clivagens secundárias omitidas por escolha didática do modelo."
   },
   "anfinsen": {
     "pontes_dissulfeto": 4,
     "cisteinas": 8,
-    "fonte": "Lehninger-7, Cap. 4, Seção 4.4 (p. 144): RNase A desnaturada em ureia concentrada com agente redutor (4 pontes → 8 Cys); a sequência contém toda a informação do dobramento. A atividade de ≈ 1% da enzima 'embaralhada' é a conta 1/105 do contrato, não um número lido no livro: [PENDENTE_FONTE]."
+    "fonte": "Lehninger-7, Cap. 4, Seção 4.4 (p. 144, Fig. 4-27): RNase A desnaturada em ureia concentrada com agente redutor (4 pontes → 8 Cys); a sequência contém toda a informação do dobramento. Atividade de ≈ 1% da RNase 'embaralhada' e contagem 1/105 (7×5×3×1) conferidas na Nobel Lecture de C. B. Anfinsen (1972, nobelprize.org)."
   },
   "oxigenio": {
     "mioglobina": { "P50_kPa": 0.26, "nH": 1, "fonte": "Lehninger-7, Fig. 5-4 (p. 160–161): P50 = 0,26 kPa; hipérbole" },
     "hemoglobina": {
       "P50_kPa": 3.5,
       "nH": 3,
-      "fonte": "nH ≈ 3: Lehninger-7, Fig. 5-14 (p. 167). P50 ≈ 3,5 kPa é valor usual de manual, não lido no acervo: [PENDENTE_FONTE]; com ele, θ = 98% em 13,3 kPa e 60% em 4 kPa, perto dos 96% e 64% do livro (p. 163)."
+      "fonte": "nH ≈ 3: Lehninger-7, Fig. 5-14 (p. 167); pO₂ ≈ 13,3 kPa (pulmões) e ≈ 4 kPa (tecidos) conferidas na Seção 5.1 (p. 165); saturação 96% arterial e 64% venosa (p. 163). P50 ≈ 3,5 kPa (≈ 26 mmHg a pH 7,4 e 37 °C) conferido na literatura fisiológica (NIH/NCBI StatPearls; coerente com a Fig. 5-12, p. 166), dando θ = 98% em 13,3 kPa e 60% em 4 kPa."
     },
     "pO2_pulmoes_kPa": 13.3,
     "pO2_tecidos_kPa": 4,
@@ -44,10 +44,10 @@
     "bpg_fator_P50": { "0": 0.4, "5": 1.0, "8": 1.15 },
     "pH_pulmoes": 7.6,
     "pH_tecidos": 7.2,
-    "fonte_modulacao": "O sentido dos deslocamentos (H⁺ e BPG aumentam P50, curva à direita) é do livro (Figs. 5-16 e 5-17, p. 170–172); os números (expoente de Bohr −0,4 e fatores de BPG 0,4; 1,0; 1,15) são parametrização ilustrativa minha: [PENDENTE_FONTE]. Pressões de 13,3 e 4 kPa para pulmões e tecidos também: [PENDENTE_FONTE]."
+    "fonte_modulacao": "O sentido dos deslocamentos (H⁺ e BPG aumentam P50, curva à direita) e as pressões de 13,3 kPa (pulmões) e 4 kPa (tecidos) são do Lehninger-7 (p. 165; Figs. 5-16 e 5-17, p. 170–172); os fatores numéricos da simulação (expoente de Bohr −0,4 e fatores de BPG 0,4; 1,0; 1,15) são escolha didática ilustrativa sem fonte bibliográfica: [PENDENTE_FONTE]."
   },
   "pdb": {
     "codigos": ["1MBO", "2HHB", "1BBB", "1CGD"],
-    "fonte": "Códigos citados no contrato a partir do Lehninger-7; resolução, método e cadeias a conferir no RCSB PDB: [PENDENTE_FONTE]. Nenhuma estrutura 3D é carregada neste módulo."
+    "fonte": "Lehninger-7 (1MBO p. 132 e 162; 2HHB p. 142; 1BBB p. 165 e 172; 1CGD p. 127) e RCSB PDB (todos por difração de raios X): 1MBO (oximioglobina, 1,60 Å, cadeia A), 2HHB (desoxihemoglobina humana, 1,74 Å, cadeias A–D), 1BBB (CO-hemoglobina humana R2, 1,70 Å, cadeias A–D), 1CGD (peptídeo de colágeno, 1,85 Å, cadeias A–C). Nenhuma estrutura 3D é carregada neste módulo."
   }
 }

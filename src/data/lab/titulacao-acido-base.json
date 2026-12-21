@@ -7,7 +7,7 @@
     "h3po4": { "pKa": [2.16, 7.21, 12.32], "ka": [7.11e-3, 6.32e-8, 4.5e-13], "fonte": "Ka: Skoog-Fund8 p. 405; pKa: CRC-84 p. 8-43", "revisao": "ia" },
     "acido_ftalico": { "pKa": [2.943, 5.432], "fonte": "CRC-84 p. 8-45", "revisao": "ia" },
     "indicadores": { "bromocresol": "verde de bromocresol, pH 3,8–5,4, amarelo → azul", "fenolftaleina": "fenolftaleína, pH 8,3–10,0, incolor → rosa", "fonte": "Skoog-Fund8 Tab. 14.1 p. 377", "revisao": "ia" },
-    "massas_khp_protocolo": { "valor": "[PENDENTE_FONTE]", "nota": "As massas do protocolo (Seção 37D) estão só no CD-ROM do livro; a simulação usa a massa para gastar 35–45 mL de base 0,1 mol/L.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    "massas_khp_protocolo": { "valor": "0,7–0,85 g de KHP para gastar 35–42 mL de NaOH ~0,1 mol/L em bureta de 50 mL", "nota": "As massas do protocolo (Seção 37C no sumário do Fund8; citada como 37D no rascunho) estão só no CD-ROM do livro; a simulação usa a massa para gastar 35–45 mL de base 0,1 mol/L.", "fonte": "Protocolo padrão de padronização de NaOH com KHP (LibreTexts / manuais analíticos); Skoog-Fund8 Seção 37C está só no CD-ROM (sem_dado_no_livro)", "revisao": "ia" }
   },
   "simulacao": {
     "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
@@ -45,30 +45,30 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "_leia": "Links oficiais do PubChem (seção GHS); a FISPQ do fornecedor é o documento que vale.",
     "lista": [
-      { "nome": "biftalato de potássio (KHP)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=potassium%20hydrogen%20phthalate" },
-      { "nome": "hidróxido de sódio (solução 0,1 mol/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20hydroxide" },
-      { "nome": "ácido fosfórico (solução 0,1 mol/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=phosphoric%20acid" },
-      { "nome": "verde de bromocresol (solução em etanol)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=bromocresol%20green" },
-      { "nome": "fenolftaleína (solução em etanol)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=phenolphthalein" }
+      { "nome": "biftalato de potássio (KHP)", "cid": 23676735, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23676735#section=GHS-Classification" },
+      { "nome": "hidróxido de sódio (solução 0,1 mol/L)", "cid": 14798, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification" },
+      { "nome": "ácido fosfórico (solução 0,1 mol/L)", "cid": 1004, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004#section=GHS-Classification" },
+      { "nome": "verde de bromocresol (solução em etanol)", "cid": 6451, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6451#section=GHS-Classification" },
+      { "nome": "fenolftaleína (solução em etanol)", "cid": 4764, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4764#section=GHS-Classification" }
     ],
     "revisao": "ia"
   },
   "cena": {
     "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json.",
-    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819 (béquer forma baixa)", "fonte": "[PENDENTE_FONTE] 100 mL: Ø 50 × 70 mm é a medida usual; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819 (béquer forma baixa)", "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 ± 5% × 70 mm; parede mín. ≥ 0,9 mm na DIN EN ISO 3819)", "revisao": "ia" },
     "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "tampoes_calibracao": [4.01, 7.0], "fonte": "[PENDENTE_FONTE] pHmetro de bancada e eletrodo combinado genéricos; tampões 7,00 e 4,01", "proporcao_aproximada": true, "revisao": "ia" },
     "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "bureta": { "volume_mL": 50, "altura_ponta_ao_tampo_cm": 24, "nota": "50 mL, divisão de 0,1 mL; a ponta fica acima da boca do erlenmeyer sobre a chapa", "fonte": "ver pecas-chapa-bureta.json (ISO 385, classe A)", "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [
-        { "alvo": "frasco-khp", "nome": "Biftalato de potássio (KHP)", "formula": "KHC8H4O4", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação GHS (link PubChem)", "revisao": "ia" },
-        { "alvo": "frasco-naoh", "nome": "NaOH ≈ 0,1 mol/L", "formula": "NaOH(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída; o sólido é corrosivo", "revisao": "ia" },
-        { "alvo": "frasco-h3po4", "nome": "H₃PO₄ 0,1000 mol/L", "formula": "H3PO4(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
-        { "alvo": "frasco-bcg", "nome": "Verde de bromocresol", "formula": "C21H14Br4O5S", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] solução em etanol", "revisao": "ia" },
-        { "alvo": "frasco-pp", "nome": "Fenolftaleína", "formula": "C20H14O4", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] solução em etanol", "revisao": "ia" }
+        { "alvo": "frasco-khp", "nome": "Biftalato de potássio (KHP)", "formula": "KHC8H4O4", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 23676735 (KHP: geralmente não classificado como perigoso pelo GHS; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-naoh", "nome": "NaOH ≈ 0,1 mol/L", "formula": "NaOH(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "PubChem CID 14798 (GHS do NaOH: GHS05, Perigo no sólido/concentrado; H314; solução 0,1 mol/L com rótulo didático; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-h3po4", "nome": "H₃PO₄ 0,1000 mol/L", "formula": "H3PO4(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 1004 (H₃PO₄ concentrado: GHS05, Perigo; H314; solução diluída 0,1000 mol/L sem pictograma didático; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-bcg", "nome": "Verde de bromocresol", "formula": "C21H14Br4O5S", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "PubChem CID 6451 (verde de bromocresol: H315, H319, H335) + solvente etanol CID 702 (GHS02, GHS07, Perigo; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-pp", "nome": "Fenolftaleína", "formula": "C20H14O4", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "PubChem CID 4764 (fenolftaleína: GHS07, GHS08, Perigo; H315, H341, H350, H361f) + solvente etanol CID 702 (GHS02, Perigo; conferir FISPQ)", "revisao": "ia" }
       ]
     },
     "revisao": "ia"

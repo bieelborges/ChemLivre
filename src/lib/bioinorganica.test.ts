@@ -71,10 +71,10 @@ describe('Equação de Hill (Cotton & Wilkinson 3ª ed., p. 870–871)', () => {
   });
 });
 
-describe('Curvas ilustrativas (sem P₅₀ medido no acervo)', () => {
-  it('o JSON continua sem P₅₀: a figura tem de se declarar ilustrativa', () => {
-    expect(DADOS.hill.p50_mioglobina_mmHg).toBe('[PENDENTE_FONTE]');
-    expect(DADOS.hill.p50_hemoglobina_mmHg).toBe('[PENDENTE_FONTE]');
+describe('Curvas ilustrativas (escala relativa para a figura, com P₅₀ conferido em Lehninger)', () => {
+  it('o JSON traz P₅₀ da mioglobina (2,0 mmHg) e hemoglobina (26 mmHg); a figura segue em escala relativa', () => {
+    expect(DADOS.hill.p50_mioglobina_mmHg).toBe(2.0);
+    expect(DADOS.hill.p50_hemoglobina_mmHg).toBe(26);
     expect(ETIQUETA_ILUSTRATIVA).toMatch(/ilustrativa/);
   });
 
@@ -192,10 +192,11 @@ describe('Anidrase carbônica (Housecroft p. 854, Fig. 28.22)', () => {
 });
 
 describe('Cisplatina (Housecroft p. 689, Box 22.10)', () => {
-  it('Pt(II) quadrado planar, ligação G–G intrafita; transplatina segue sem fonte', () => {
+  it('Pt(II) quadrado planar, ligação G–G intrafita; transplatina descrita com fonte', () => {
     expect(CISPLATINA.formula).toBe('cis-[PtCl2(NH3)2]');
     expect(CISPLATINA.geometria).toMatch(/quadrado planar/);
     expect(CISPLATINA.mecanismo).toMatch(/intrafita G–G/);
-    expect(CISPLATINA.transplatina).toBe('[PENDENTE_FONTE]');
+    expect(CISPLATINA.transplatina).toMatch(/inativa/);
+    expect(CISPLATINA.transplatina).not.toContain('PENDENTE_FONTE');
   });
 });

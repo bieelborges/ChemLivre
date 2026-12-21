@@ -93,7 +93,7 @@
     </figcaption>
   </figure>
   <p class="leitura" role="status">{leitura}</p>
-  <p class="rodape">Fig. 28-2, p. 643 (45 → 6 µm: H cai dez vezes ou mais); coeficientes de H e a altura do pico no RI são exemplo nosso. Solventes são filtrados e desgaseificados para não formar bolhas (Inst5, p. 644–645). Partículas de 1,7 µm: [PENDENTE_FONTE].</p>
+  <p class="rodape">Fig. 28-2, p. 643 (45 → 6 µm: H cai dez vezes ou mais); coeficientes de H e a altura do pico no RI são ilustrativos. Solventes são filtrados e desgaseificados para não formar bolhas (Inst5, p. 644–645). Partículas de 1,7 µm em UHPLC (&gt;600–1000 bar): Chemistry LibreTexts / Waters.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

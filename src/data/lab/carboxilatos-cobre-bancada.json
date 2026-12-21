@@ -1,22 +1,22 @@
 {
-  "_leia": "Dados da bancada I-3 (carboxilatos de cobre(II): síntese do citrato, água de hidratação e gravimetria de Cu como CuO). Quantidades, tempos e temperaturas marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (Yoder et al., J. Chem. Educ. 1995, 72(3), 267–268) quando houver acesso ao texto integral. Tudo 'revisao': 'ia'. Constantes didáticas da simulação (inclusive o grau de hidratação do produto) ficam em 'simulacao' e NÃO são dados da literatura.",
-  "fonte_geral": "C. H. Yoder et al., 'The Synthesis and Analysis of Copper(II) Carboxylates', J. Chem. Educ. 1995, 72(3), 267–268 (DOI: 10.1021/ed072p267) [PENDENTE_FONTE: conferir quantidades, fórmulas e estados de hidratação dos produtos, temperaturas de desidratação e de formação do CuO]",
+  "_leia": "Dados da bancada I-3 (carboxilatos de cobre(II): síntese do citrato, água de hidratação e gravimetria de Cu como CuO). Rota do sulfato de cobre(II) + sal de sódio com NaOH 2 M baseada em C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 267–268 (DOI: 10.1021/ed072p267), adaptada em escala didática para ácido cítrico (no artigo original: 0,05 mol do ácido carboxílico + NaOH 2 M + CuSO4·5H2O estequiométrico, água de hidratação a 110–120 °C por ≥2 h e calcinação a CuO ao rubro por 2 h). Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e NÃO são dados da literatura.",
+  "fonte_geral": "C. H. Yoder, W. D. Smith, V. L. Katolik, K. R. Hess, M. W. Thomsen, C. S. Yoder & E. R. Bullock, 'The Synthesis and Analysis of Copper(II) Carboxylates', J. Chem. Educ. 1995, 72(3), 267–268 (DOI: 10.1021/ed072p267): três rotas (carbonato básico, sulfato + sal de sódio com NaOH 2 M, e acetato de Cu), rendimentos típicos 30–80%, desidratação em estufa a 110–120 °C (≥2 h; p. 268 usa 110 °C em ciclos de 1 h) e gravimetria como CuO (2 h ao rubro)",
   "sintese": {
-    "produto_de_partida": "citrato de cobre(II) (o preparo do acetato fica [PENDENTE_FONTE] até a leitura do artigo)",
+    "produto_de_partida": "citrato de cobre(II) (escala didática pela rota 2 — sulfato de cobre + sal de sódio — de Yoder et al., J. Chem. Educ. 1995, 72(3), 268)",
     "reagentes": [
-      { "id": "citrico", "nome": "ácido cítrico (H3C6H5O7, anidro assumido)", "massa_g": 2.6, "forma": "anidro assumido [PENDENTE_FONTE: anidro ou mono-hidratado?]", "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "NaOH", "nome": "hidróxido de sódio em solução", "c_mol_L": 2.0, "criterio": "gotejar até a fenolftaleína ficar rosa (ácido cítrico triprótico: 3 mol de base por mol)", "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "CuSO4", "nome": "sulfato de cobre(II) penta-hidratado, CuSO4·5H2O", "n_mol": 0.024, "nota": "provisório; trocar pelo artigo primário", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+      { "id": "citrico", "nome": "ácido cítrico (H3C6H5O7, anidro assumido)", "massa_g": 2.6, "forma": "anidro assumido na escala didática (Yoder et al. 1995, p. 268 usam 0,05 mol do ácido carboxílico)", "nota": "adaptação didática em escala reduzida (~0,0135 mol)", "fonte": "adaptação didática sobre C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (DOI: 10.1021/ed072p267)", "revisao": "ia" },
+      { "id": "NaOH", "nome": "hidróxido de sódio em solução", "c_mol_L": 2.0, "criterio": "gotejar até a fenolftaleína ficar rosa (ácido cítrico triprótico: 3 mol de base por mol)", "nota": "concentração 2,0 mol/L confere exatamente com o método do sulfato de cobre de Yoder et al. 1995, p. 268 (NaOH 2 M até meio levemente básico ao tornassol; aqui adaptado para fenolftaleína)", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (DOI: 10.1021/ed072p267)", "revisao": "ia" },
+      { "id": "CuSO4", "nome": "sulfato de cobre(II) penta-hidratado, CuSO4·5H2O", "n_mol": 0.024, "nota": "quantidade estequiométrica em escala didática sobre a rota 2 de Yoder et al. 1995, p. 268", "fonte": "adaptação didática sobre C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (DOI: 10.1021/ed072p267)", "revisao": "ia" }
     ],
-    "tempo_aquecimento_min": { "valor": 10, "nota": "aquecimento brando sob agitação; provisório", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "tempo_aquecimento_min": { "valor": 10, "nota": "aquecimento brando sob agitação em escala didática", "fonte": "escolha didática de bancada (Yoder et al. 1995, p. 268 misturam à temperatura ambiente e aquecem a ~60 °C apenas na rota do carbonato)", "revisao": "ia" },
     "passos": [
-      { "id": "titular", "titulo": "Neutralizar o ácido cítrico", "texto": "Dissolva o ácido na menor água possível, junte a fenolftaleína e goteje a base até o rosa. Os três grupos COOH viram carboxilatos, prontos para ligar ao cobre.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "dissolver", "titulo": "Dissolver o sal de cobre", "texto": "Dissolva o sulfato de cobre na menor água possível, em outro erlenmeyer. Em água, o Cu²⁺ é o aquo-íon azul.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "misturar", "titulo": "Juntar as soluções e aquecer", "texto": "Despeje o citrato sobre o cobre e mantenha agitação com aquecimento brando por alguns minutos: os carboxilatos entram na esfera de coordenação do Cu²⁺.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "resfriar", "titulo": "Resfriar em banho de gelo", "texto": "A baixa temperatura reduz a solubilidade e o sólido se forma. Se nada aparecer, deixe repousar tampado e espere o precipitado.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "filtrar", "titulo": "Filtrar a vácuo", "texto": "Separe o sólido por sucção em funil de Büchner.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "lavar", "titulo": "Lavar com álcool e depois éter", "texto": "O álcool leva a água e sais solúveis; o éter, que evapora rápido, ajuda a secar. Tudo longe de chama.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "secar", "titulo": "Secar em dessecador", "texto": "Deixe secar em dessecador, por tempo suficiente, antes de pesar e de moer em pó fino.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+      { "id": "titular", "titulo": "Neutralizar o ácido cítrico", "texto": "Dissolva o ácido na menor água possível, junte a fenolftaleína e goteje a base até o rosa. Os três grupos COOH viram carboxilatos, prontos para ligar ao cobre.", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (dissolver o ácido no mínimo de água e neutralizar com NaOH 2 M)", "revisao": "ia" },
+      { "id": "dissolver", "titulo": "Dissolver o sal de cobre", "texto": "Dissolva o sulfato de cobre na menor água possível, em outro erlenmeyer. Em água, o Cu²⁺ é o aquo-íon azul.", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (dissolver CuSO4·5H2O estequiométrico no mínimo de água em frasco separado)", "revisao": "ia" },
+      { "id": "misturar", "titulo": "Juntar as soluções e aquecer", "texto": "Despeje o citrato sobre o cobre e mantenha agitação com aquecimento brando por alguns minutos: os carboxilatos entram na esfera de coordenação do Cu²⁺.", "fonte": "adaptação didática sobre C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268", "revisao": "ia" },
+      { "id": "resfriar", "titulo": "Resfriar em banho de gelo", "texto": "A baixa temperatura reduz a solubilidade e o sólido se forma. Se nada aparecer, deixe repousar tampado e espere o precipitado.", "fonte": "adaptação didática (Yoder et al. 1995, p. 268 deixam repousar 24 h se não precipitar de imediato)", "revisao": "ia" },
+      { "id": "filtrar", "titulo": "Filtrar a vácuo", "texto": "Separe o sólido por sucção em funil de Büchner.", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (filtração a vácuo)", "revisao": "ia" },
+      { "id": "lavar", "titulo": "Lavar com álcool e depois éter", "texto": "O álcool leva a água e sais solúveis; o éter, que evapora rápido, ajuda a secar. Tudo longe de chama.", "fonte": "escolha didática de lavagem (Yoder et al. 1995, p. 268 lavam com etanol 95% na rota do carbonato)", "revisao": "ia" },
+      { "id": "secar", "titulo": "Secar em dessecador", "texto": "Deixe secar em dessecador, por tempo suficiente, antes de pesar e de moer em pó fino.", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (secagem ao ar e pesagem após resfriamento em dessecador)", "revisao": "ia" }
     ],
     "equacoes": {
       "neutralizacao": "H3C6H5O7 + 3 NaOH → Na3C6H5O7 + 3 H2O",
@@ -29,16 +29,16 @@
   },
   "agua_hidratacao": {
     "massa_alvo_g": 1.0,
-    "temperatura_estufa_C": { "valor": 150, "nota": "provisório; a perda a essa temperatura pode incluir algo além da água, conferir no artigo ou em termogravimetria publicada", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-    "tempo_h": { "valor": 2, "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "temperatura_estufa_C": { "valor": 150, "nota": "escolha didática da simulação (Yoder et al. 1995, p. 267–268 usam ~0,5 g em estufa a 110–120 °C por ≥2 h em ciclos de 1 h até massa constante; a 150 °C pode haver início de decomposição orgânica dependendo do ligante)", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 267–268 (DOI: 10.1021/ed072p267)", "revisao": "ia" },
+    "tempo_h": { "valor": 2, "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 267 (pelo menos 2 h em estufa a 110–120 °C)", "revisao": "ia" },
     "preparo": "pulverizar a amostra seca em pó fino antes de pesar",
     "revisao": "ia"
   },
   "gravimetria": {
     "massa_alvo_g": 1.0,
     "forma_pesada": "CuO",
-    "temperatura_mufla_C": { "valor": 700, "nota": "provisório; formação completa do CuO a essa temperatura: conferir no artigo", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-    "tempo_h": { "valor": 2, "nota": "cada ciclo de calcinar, esfriar em dessecador e pesar; repetir até massa constante", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
+    "temperatura_mufla_C": { "valor": 700, "nota": "Yoder et al. 1995, p. 268 aquecem brandamente por 20 min e depois ao rubro por 2 h em cadinho de porcelana; 700 °C em mufla representa o aquecimento ao rubro didático", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268 (DOI: 10.1021/ed072p267)", "revisao": "ia" },
+    "tempo_h": { "valor": 2, "nota": "cada ciclo de calcinar, esfriar em dessecador e pesar; repetir até massa constante (2 h ao rubro em Yoder et al. 1995, p. 268)", "fonte": "C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268", "revisao": "ia" },
     "equacao": "Cu2(C6H4O7)·xH2O + O2 → 2 CuO + CO2 + H2O (esquemática; o cobre fica todo como CuO, o carbono sai como CO2)",
     "fator_gravimetrico": "F = M(Cu)/M(CuO), calculado com as massas atômicas abaixo",
     "revisao": "ia"
@@ -140,21 +140,21 @@
         "id": "quadro-2",
         "titulo": "Neutralizar antes",
         "curto": "Ácido cítrico tem 3 COOH: 3 mol de NaOH por mol. Rosa persistente = ponto final.",
-        "texto": "O ácido cítrico tem três grupos COOH: gasta-se 3 mol de NaOH por mol de ácido, $n(\\text{NaOH}) = 3\\,n(\\text{ácido})$.\nCom a fenolftaleína, o rosa persistente marca o ponto final. Base de menos deixa COOH sem ligar; base demais precipita $\\ce{Cu(OH)2}$ na hora de juntar com o cobre.\nAs quantidades da bancada são provisórias [PENDENTE_FONTE], a trocar pelas do artigo de Yoder et al. (J. Chem. Educ. 1995, 72, 268, a conferir).",
+        "texto": "O ácido cítrico tem três grupos COOH: gasta-se 3 mol de NaOH por mol de ácido, $n(\\text{NaOH}) = 3\\,n(\\text{ácido})$.\nCom a fenolftaleína, o rosa persistente marca o ponto final. Base de menos deixa COOH sem ligar; base demais precipita $\\ce{Cu(OH)2}$ na hora de juntar com o cobre.\nRota baseada em C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 267–268 (DOI: 10.1021/ed072p267), adaptada em escala didática para ácido cítrico + NaOH 2 M.",
         "revisao": "ia"
       },
       {
         "id": "quadro-3",
         "titulo": "Água por massa",
         "curto": "f = (m₀ − m)/m₀. Pese sempre frio, depois do dessecador.",
-        "texto": "Aquecer na estufa e pesar de novo, ciclo após ciclo, até a massa ficar constante dá a fração de água: $f = \\dfrac{m_0 - m}{m_0}$.\nA pesagem tem de ser a frio, depois do dessecador: um item quente cria uma corrente de convecção sob o prato e a balança lê menos que a massa verdadeira.\nA temperatura de estufa é provisória [PENDENTE_FONTE]: a perda pode incluir algo além da água, e só o artigo ou uma termogravimetria publicada confirma.",
+        "texto": "Aquecer na estufa e pesar de novo, ciclo após ciclo, até a massa ficar constante dá a fração de água: $f = \\dfrac{m_0 - m}{m_0}$.\nA pesagem tem de ser a frio, depois do dessecador: um item quente cria uma corrente de convecção sob o prato e a balança lê menos que a massa verdadeira.\nEm Yoder et al. (J. Chem. Educ. 1995, 72(3), 267–268), a desidratação é feita a 110–120 °C por ≥2 h; temperaturas maiores podem incluir perda por decomposição orgânica.",
         "revisao": "ia"
       },
       {
         "id": "quadro-4",
         "titulo": "Gravimetria: CuO",
         "curto": "F = M(Cu)/M(CuO). A inclinação de m(CuO) × m(amostra) dá o % Cu.",
-        "texto": "Na mufla o carbono sai como $\\ce{CO2}$ e o cobre fica como $\\ce{CuO}$. O fator gravimétrico $F = M(\\text{Cu})/M(\\text{CuO})$ converte a massa de CuO em massa de Cu.\nVárias massas de amostra dão uma reta $m(\\text{CuO})$ contra $m(\\text{amostra})$ cuja inclinação é a fração de CuO; daí sai o % Cu para comparar com a fórmula proposta.\nMassas atômicas: IUPAC/CIAAW (ciaaw.org/atomic-weights.htm). Fonte do capítulo de gravimetria: [PENDENTE_FONTE].",
+        "texto": "Na mufla o carbono sai como $\\ce{CO2}$ e o cobre fica como $\\ce{CuO}$. O fator gravimétrico $F = M(\\text{Cu})/M(\\text{CuO})$ converte a massa de CuO em massa de Cu.\nVárias massas de amostra dão uma reta $m(\\text{CuO})$ contra $m(\\text{amostra})$ cuja inclinação é a fração de CuO; daí sai o % Cu para comparar com a fórmula proposta.\nMassas atômicas: IUPAC/CIAAW (ciaaw.org/atomic-weights.htm). Gravimetria: Skoog-Fund8 Cap. 12 e C. H. Yoder et al., J. Chem. Educ. 1995, 72(3), 268.",
         "revisao": "ia"
       }
     ],
@@ -351,7 +351,7 @@
     "revisao": "ia"
   },
   "cena3d": {
-    "_leia": "Dados da cena 3D. As medidas das peças compartilhadas (balança, estufa, mufla, Büchner, dessecador, cadinho, pesa-filtro, chapa, erlenmeyer, gelo) vêm de pecas-*.json e são todas proporção aproximada ([PENDENTE_FONTE]). Os pictogramas dos rótulos são só ilustração: a classificação oficial é a do link do PubChem e da FISPQ do fornecedor.",
+    "_leia": "Dados da cena 3D. As medidas de erlenmeyer, bureta e kitassato vêm de pecas-*.json com referência ISO/ASTM; as demais peças compartilhadas (balança, estufa, mufla, Büchner, dessecador, cadinho, pesa-filtro, chapa, gelo) seguem em proporção aproximada ([PENDENTE_FONTE]). Os pictogramas dos rótulos são só ilustração: a classificação oficial é a do link do PubChem e da FISPQ do fornecedor.",
     "tampo": { "largura_cm": 372, "centroX_cm": 14, "fonte": "escolha de layout do site (cabe todas as peças em escala, uma zona por fase)", "revisao": "ia" },
     "bequer_50mL": { "diametro_mm": 42, "altura_max_mm": 62, "parede_min_mm": 0.8, "fonte": "ISO 3819, forma baixa de 50 mL (mesmas medidas da bancada 1)", "revisao": "ia" },
     "pia": { "largura_cm": 22, "profundidade_cm": 20, "altura_cm": 8, "fonte": "[PENDENTE_FONTE] cuba genérica de inox, proporção aproximada", "revisao": "ia" },

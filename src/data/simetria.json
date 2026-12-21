@@ -1,6 +1,6 @@
 {
   "_leia": "Dados do módulo 3 (Simetria e grupos de ponto). 'moleculas': coordenadas cartesianas em Å, centradas no centro de massa geométrico ou no átomo central, eixo principal ao longo de z; 'geometria' = 'experimental' (comprimentos e ângulos do CRC Handbook, 84ª ed., seção 9) ou 'idealizada' (matemática, com comprimentos emprestados do CRC ou escala ilustrativa; o campo 'notas' diz qual). 'grupo' é o do livro (Miessler, p. indicada em 'grupo_no_livro') e é conferido numericamente nos testes do modelo. 'fluxograma': Figura 4.7 do Miessler, p. 81. 'tabelas_de_caracteres': Apêndice C do Miessler, p. 625–634, conferidas por ortogonalidade. Estado de revisão em 'revisao': 'ia' (conferido com a fonte por IA) → 'comunidade' → 'autor' (só o Gabriel).",
-  "fonte": "G. L. Miessler, P. J. Fischer, D. A. Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 4 (p. 75–102) e Apêndice C (p. 625–634); CRC Handbook of Chemistry and Physics, 84ª ed., seção 9 (p. 9-16 a 9-34). Página impressa = página do PDF − 15 (Miessler).",
+  "fonte": "G. L. Miessler, P. J. Fischer, D. A. Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 4 (p. 75–102) e Apêndice C (p. 625–634); CRC Handbook of Chemistry and Physics, 84ª ed., seção 9 (p. 9-16 a 9-34). Página impressa = página do PDF − 15 (Miessler). Polaridade ↔ grupo de ponto (apenas Cn, Cnv e Cs podem ter momento de dipolo permanente; para Cn e Cnv ao longo do eixo): Atkins & de Paula, Physical Chemistry, 8ª ed., §12.3(a), p. 411–412.",
   "revisao": "ia",
   "moleculas": [
     {
@@ -268,7 +268,7 @@
         }
       ],
       "geometria": "idealizada",
-      "notas": "Todas as ligações Br–F com o comprimento médio 1,753 Å (o CRC dá só a média e a diferença); o ângulo de 85,1° é o do CRC. Idealização: a diferença axial–equatorial é ignorada.",
+      "notas": "Todas as ligações Br–F com o comprimento médio 1,753 Å (o CRC p. 9-16 dá média 1,753 Å e diferença (Br–Feq) − (Br–Fax) = 0,069 Å, donde r_ax = 1,698 Å e r_eq = 1,767 Å; NIST CCCBDB registra valores experimentais r_ax = 1,689 Å e r_eq = 1,774 Å); o ângulo de 85,1° é o do CRC. Idealização: a diferença axial–equatorial é ignorada nas coordenadas.",
       "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Tabela 4.4, p. 87 (BrF5 piramidal quadrado é C4v)",
       "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-16: Br–F (média) 1,753 Å; ∠FaxBrFeq 85,1°; diferença (Br–Feq) − (Br–Fax) = 0,069 Å (não usada aqui).",
       "revisao": "ia"
@@ -354,9 +354,9 @@
         }
       ],
       "geometria": "idealizada",
-      "notas": "O–H emprestado da água (o CRC não traz esse valor para o H2O2); o resto é do CRC. Eixo C2 = z.",
+      "notas": "O–H emprestado da água (0,9575 Å, CRC p. 9-19) nas coordenadas; NIST CCCBDB registra r(O–H) experimental de 0,950 Å para H2O2 (Redington et al., 1962); o resto é do CRC. Eixo C2 = z.",
       "grupo_no_livro": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed. (Pearson, 2014), Figuras 4.9–4.12, p. 84–86 (H2O2 é C2)",
-      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-19: O–O 1,475 Å; ∠OOH 94,8°; ângulo diedro 119,8° (C2). O comprimento O–H não consta na linha do H2O2: usado 0,9575 Å (O–H da água, p. 9-19).",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), seção 9, “Bond Lengths and Angles in Gas-Phase Molecules”, p. 9-19: O–O 1,475 Å; ∠OOH 94,8°; ângulo diedro 119,8° (C2). O comprimento O–H não consta na linha do H2O2: usado 0,9575 Å (O–H da água, p. 9-19); valor experimental de referência em NIST CCCBDB: 0,950 Å.",
       "revisao": "ia"
     },
     {
@@ -3254,9 +3254,6 @@
   "pendente": [
     "[PENDENTE_FONTE] Comprimentos B–B e B–H reais do [B12H12]2− (o desenho usa escala ilustrativa 1,0 / 2,0).",
     "[PENDENTE_FONTE] Molécula de grupo S4 (o livro usa o 1,3,5,7-tetrafluorociclo-octatetraeno, Fig. 4.9–4.12, p. 84–86): sem geometria de fonte, fica de fora.",
-    "[PENDENTE_FONTE] O–H do H2O2: não consta na linha do CRC (p. 9-19); usado o O–H da água (0,9575 Å).",
-    "[PENDENTE_FONTE] Comprimentos Br–F axial e equatorial separados do BrF5 (o CRC dá só a média e a diferença, p. 9-16).",
-    "[PENDENTE_FONTE] Polaridade ↔ grupo de ponto (quais grupos admitem dipolo; regra usual: só Cn, Cnv e Cs, incluindo C1): o Miessler 5ª, seção 3.3 (p. 66–67) trata de dipolos de ligação e simetria só de forma qualitativa e NÃO enuncia a regra por grupo; o cap. 4 não a traz. Fonte candidata: Atkins e de Paula, Physical Chemistry 8e, capítulo de simetria molecular (arquivo .djvu do acervo, ilegível pelas ferramentas disponíveis; o Gabriel pode dar a página). Wikipedia (Chemical polarity) repete a regra, mas é fonte secundária.",
     "[PENDENTE_FONTE] Exemplos de C3h, D4d, D5d e C3, e uma molécula D3 e uma S4 (para testar as folhas Dn e S2n do fluxograma): sem geometria com fonte. CRC 84ª, p. 9-16 a 9-35, não traz S8 (D4d), B(OH)3 (C3h), complexo D3 nem molécula S4 (busca no OCR feita em 09/12/2026); CCCBDB/PubChem não consultados. O livro dá os exemplos [Co(en)3]3+ e [Ru(en)3]2+ (D3, p. 85–88) e o tetrafluorociclo-octatetraeno (S4, p. 86) só como desenho, sem coordenadas. D5d: o ferroceno do livro é alternado (p. 88), mas o CRC (p. 9-32) dá a geometria eclipsada (D5h).",
     "O grupo D2h do eteno vem do fluxograma e do teste numérico; o Miessler não traz o eteno como exemplo (p. 630 só tem a tabela D2h)."
   ],

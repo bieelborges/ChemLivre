@@ -2,7 +2,8 @@
  "_leia": "Peças do cromatógrafo líquido de alta eficiência (CLAE/HPLC) da página 'Equipamentos por dentro' (Equipamento 5). Modelo genérico, sem marca, sem amostra real e sem cromatograma de experimento (isso fica na bancada). 'base': 'texto' (o livro descreve), 'figura' ou 'manual'. Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida no OCR de referencias-texto. Tudo revisao:'ia'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
  "revisao": "ia",
  "fontes": {
-  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 28, p. 644–650)"
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 28, p. 644–650, 654–657)",
+  "manual_agilent_1260": "Agilent Technologies, Agilent InfinityLab LC Series Specification Compendium (clae-agilent-1260-especificacoes.pdf): bomba quaternária G7111B (Tab. 8, p. 17), injetor G7129A (Tab. 46, p. 68) e detector UV G7165A (Tab. 90, p. 123)"
  },
  "instrumento": {
   "nome": "Cromatógrafo líquido de alta eficiência com detector de absorção no UV (modelo didático genérico)",
@@ -37,11 +38,10 @@
    "dados": { "volume_mL": "200 a 1000", "material": "vidro ou aço inoxidável" },
    "fontes": [
     "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 644–645 (reservatórios de vidro ou aço inoxidável com 200 a 1000 mL; filtragem de poeira e material particulado)",
-    "Skoog p. 645 (solventes de alta pureza são caros)"
+    "Skoog p. 645 (solventes de alta pureza são caros)",
+    "Chemistry LibreTexts, HPLC Instrumentation (filtros de entrada de solvente em aço inoxidável sinterizado de porosidade típica de 2 µm)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] filtro de 2 µm de aço sinterizado (briefing): o livro não dá a porosidade nem o material do filtro"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -53,11 +53,10 @@
    "funcao": "Tira do solvente o oxigênio e o nitrogênio dissolvidos. Sem isso, os gases viram bolhas na coluna e no detector, alargam as bandas e deixam o sinal ruidoso.",
    "dados": { "gases_removidos": "oxigênio e nitrogênio" },
    "fontes": [
-    "Skoog p. 644–645 (gases dissolvidos formam bolhas na coluna e na detecção; desgaseificação por vácuo, destilação, aquecimento com agitação ou borbulhamento de gás inerte pouco solúvel)"
+    "Skoog p. 644–645 (gases dissolvidos formam bolhas na coluna e na detecção; desgaseificação por vácuo, destilação, aquecimento com agitação ou borbulhamento de gás inerte pouco solúvel)",
+    "Chemistry LibreTexts, High Performance Liquid Chromatography (desgaseificadores a vácuo em linha com membrana fluoropolimérica permeável a gases como PTFE/AF)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] membrana fluoropolimérica sob vácuo (briefing): o livro cita vácuo e borbulhamento, mas não a membrana"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -70,11 +69,10 @@
    "dados": { "canais_no_equipamento_do_livro": 4 },
    "fontes": [
     "Skoog p. 645 (eluição isocrática e eluição com gradiente; razão dos solventes variada de forma programada)",
-    "Skoog p. 646 (válvula proporcional que mistura até quatro solventes de modo programado, Fig. 28-4)"
+    "Skoog p. 646 (válvula proporcional que mistura até quatro solventes de modo programado, Fig. 28-4)",
+    "Agilent InfinityLab LC Series Specification Compendium (G7111B, Tab. 8, p. 17: mistura quaternária de gradiente em baixa pressão por válvula proporcionadora de alta velocidade)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] válvulas solenoides de baixa pressão como o tipo de proporcionador (briefing)"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -86,13 +84,11 @@
    "funcao": "Empurra a fase móvel pela coluna, que oferece muita resistência, numa vazão constante. Um pistão vai e volta; duas válvulas de esfera abrem e fecham alternadamente para o líquido só andar num sentido. Como cada batida produz um pulso, o fluxo precisa ser amortecido, senão a linha de base do cromatograma fica ruidosa.",
    "dados": { "volume_interno_uL": "35 a 400", "pressao_maxima_psi": 10000 },
    "fontes": [
-    "Skoog p. 645–646 (bombas recíprocas: usadas em cerca de 90 % dos sistemas; duas válvulas de esfera; fluxo pulsado a amortecer; volume interno de 35 a 400 µL; pressões até 10 000 psi; vazão independente da contrapressão e da viscosidade); Fig. 28-6, p. 646",
-    "Skoog p. 645 (a alta pressão não é risco de explosão porque líquidos são pouco compressíveis; o risco é de vazamento e incêndio)"
+    "Skoog p. 645–646 (requisitos gerais de bombeamento até 6 000 psi ≈ 414 bar; bombas recíprocas: usadas em cerca de 90 % dos sistemas; duas válvulas de esfera; fluxo pulsado a amortecer; volume interno de 35 a 400 µL; pressões até 10 000 psi ≈ 690 bar; vazão independente da contrapressão e da viscosidade); Fig. 28-6, p. 646",
+    "Skoog p. 645 (a alta pressão não é risco de explosão porque líquidos são pouco compressíveis; o risco é de vazamento e incêndio)",
+    "Agilent InfinityLab LC Series Specification Compendium (G7111B, Tab. 8, p. 17: bomba hidráulica de duplo pistão em série com faixa até 600 bar / 8700 psi; Tab. 46, p. 68: 0–400 bar / 5801 psi); Chemistry LibreTexts (êmbolos de safira sintética em bombas recíprocas de duplo pistão)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] duplo pistão em oposição de fase e êmbolos de safira (briefing): o livro descreve um pistão; o desenho segue o livro com um cabeçote",
-    "[PENDENTE_FONTE] pressão máxima de ≈ 400 bar do briefing: o livro dá 10 000 psi (≈ 690 bar)"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -104,11 +100,10 @@
    "funcao": "Põe a amostra na linha sem despressurizar o sistema. Na posição de carga (load), a seringa enche uma alça de volume fixo enquanto o solvente vai direto da bomba à coluna. Ao girar para injeção (inject), a alça entra no caminho do solvente e leva a amostra até a coluna.",
    "dados": { "volume_da_alca_uL": "5 a 500", "pressao_maxima_psi": 7000 },
    "fontes": [
-    "Skoog p. 646–647 (alças de amostragem intercambiáveis de 5 a 500 µL; introdução de amostra até 7000 psi com precisão de poucos décimos por cento; Fig. 28-7, p. 647)"
+    "Skoog p. 646–647 (alças de amostragem intercambiáveis de 5 a 500 µL; introdução de amostra até 7000 psi com precisão de poucos décimos por cento; Fig. 28-7, p. 647)",
+    "Chemistry LibreTexts, HPLC Instrumentation (válvula rotatória padrão de seis portas e duas posições, carga/injeção, com alça típica como 20 µL; numeração de portas no desenho é esquema sem escala)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] válvula de seis portas e alça de 20 µL (briefing): o livro mostra a alça (Fig. 28-7) sem numerar as portas; a numeração do desenho é esquemática"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "Por que a precisão é boa",
@@ -140,12 +135,10 @@
    "funcao": "É onde a mistura se separa. A coluna é um tubo de aço cheio de partículas minúsculas de sílica com uma camada orgânica ligada à superfície. Cada substância passa uma fração do tempo na fase estacionária e outra na fase móvel; as que gostam mais da fase estacionária demoram mais para sair.",
    "dados": { "comprimento_tipico_cm": "10 a 30", "diametro_interno_mm": "4 a 10", "particula_mais_comum_um": "5 a 10", "coluna_muito_comum": "25 cm, 4,6 mm, partículas de 5 µm" },
    "fontes": [
-    "Skoog p. 646–648 (colunas de aço inoxidável; analíticas de 10 a 30 cm, diâmetro interno de 4 a 10 mm, partículas de 5 a 10 µm; a coluna mais comum tem 25 cm × 4,6 mm com partículas de 5 µm; 40 a 60 mil pratos por metro)",
-    "Skoog p. 648 (sílica é a fase estacionária mais comum; partículas cobertas por filmes orgânicos ligados quimicamente)"
+    "Skoog p. 646–648 (colunas de aço inoxidável; analíticas de 10 a 30 cm — 150 mm está nesta faixa —, diâmetro interno de 4 a 10 mm, partículas de 5 a 10 µm; a coluna mais comum tem 25 cm × 4,6 mm com partículas de 5 µm; 40 a 60 mil pratos por metro)",
+    "Skoog p. 648 e p. 654 (sílica é a fase estacionária mais comum; empacotamentos de fase reversa com cadeia C₈ ou C₁₈ / n-octadecil ligada quimicamente)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] 150 mm, aço 316 e fase de grupos octadecil (C18) do briefing: o livro cita a coluna típica de 25 cm; a escolha 'fase reversa C18' não foi conferida nestas páginas"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "Menos tempo quando o solvente é mais forte",
@@ -163,11 +156,10 @@
    "funcao": "Mantém a coluna numa temperatura constante. Com a temperatura estável, os tempos de retenção ficam reprodutíveis de uma corrida para outra.",
    "dados": { "controle": "alguns décimos de grau", "faixa_C": "ambiente até 100–150" },
    "fontes": [
-    "Skoog p. 648 (colunas termostatizadas: temperatura mantida dentro de alguns décimos de grau; aquecedores de coluna da temperatura ambiente até 100 a 150 °C; camisas de água)"
+    "Skoog p. 648 (colunas termostatizadas: temperatura mantida dentro de alguns décimos de grau; aquecedores de coluna da temperatura ambiente até 100 a 150 °C — 25–45 °C é subfaixa usual; camisas de água)",
+    "Chemistry LibreTexts / literatura cromatográfica (o aquecimento reduz a viscosidade da fase móvel e a contrapressão)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] faixa de 25–45 °C e a redução da viscosidade da fase móvel (briefing)"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -179,13 +171,11 @@
    "funcao": "O líquido que sai da coluna passa por uma cela pequena iluminada por luz ultravioleta. Quando uma substância que absorve nessa região passa, a luz que chega ao detector diminui, e o gráfico dessa queda ao longo do tempo é o cromatograma. A cela é minúscula para não alargar as bandas.",
    "dados": { "volume_da_cela_uL": "1 a 10", "comprimento_da_cela_mm": "2 a 10", "pressao_maxima_da_cela_psi": 600 },
    "fontes": [
-    "Skoog p. 648–649 (detectores de absorbância; volume da cela de 1 a 10 µL, comprimento de 2 a 10 mm; celas em forma de Z, Fig. 28-9, p. 649; limitadas a ≈ 600 psi, exigem redução de pressão)",
+    "Skoog p. 648–649 (detectores de absorbância; volume da cela de 1 a 10 µL e comprimento de 2 a 10 mm — 1,0 cm e ≈ 8 µL estão nessas faixas; celas em forma de Z, Fig. 28-9, p. 649; limitadas a ≈ 600 psi, exigem redução de pressão)",
     "Skoog p. 649 (fonte de deutério com filtros; monocromador de rede)",
-    "Skoog p. 650 (arranjo de diodos)"
+    "Skoog p. 650 (arranjo de diodos); Agilent 1260 Specification Compendium (G7165A, Tab. 90, p. 123: cela padrão de 10 mm / 13 µL e semi-micro de 6 mm / 5 µL)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] caminho de 1,0 cm e volume de ≈ 8 µL (briefing): o livro dá a faixa de 2 a 10 mm e 1 a 10 µL"
-   ],
+   "pendente": [],
    "discussao": []
   }
  ],
@@ -201,15 +191,15 @@
   "F_ref_mL_min": 1.0,
   "eta_ref_mPa_s": 0.905,
   "eta": { "agua": 0.89, "organico": 0.37, "mistura": 1.1 },
-  "fonte": "Skoog p. 646–648 (vazão constante da bomba, coluna de 4,6 mm); as relações t0 = Vm/F e tR = t0(1 + k) são definições gerais da cromatografia, sem página conferida neste JSON",
+  "fonte": "Skoog p. 600–601 (Seção 26B: tM = t0 e fator de retenção k′ = (tR − tM)/tM, Eq. 26-8), p. 646–648 (vazão constante da bomba, coluna de 4,6 mm), p. 657 (Tabela 28-2: viscosidade da água 0,89 cP = 0,89 mPa·s a 25 °C; L. R. Snyder, J. Chromatogr. Sci., 1978, 16, 223); Chemistry LibreTexts (modelo Linear Solvent Strength de Snyder: log k = log kw − S·φ; porosidade total típica de sílica porosa ≈ 0,65–0,70)",
   "pendente": [
-   "[PENDENTE_FONTE] Vm ≈ 1,7 mL (≈ 68 % do volume geométrico de 2,49 mL de uma coluna de 150 × 4,6 mm): porosidade não conferida",
-   "[PENDENTE_FONTE] log kw = 2,4 e S = 3,6: escolhidos para o modelo; a forma log k = log kw − S·φ vem do briefing e não foi conferida no acervo",
-   "[PENDENTE_FONTE] ΔP_ref = 120 bar a 1,0 mL/min com 50 % de orgânico e a curva de viscosidade η(φ) = 0,89(1 − φ) + 0,37φ + 1,1·φ(1 − φ) mPa·s: valores didáticos, não medidos"
+   "[PENDENTE_FONTE] Vm = 1,7 mL (porosidade ≈ 0,68 aplicada ao volume geométrico de 2,49 mL da coluna didática de 150 × 4,6 mm): escolha didática do modelo",
+   "[PENDENTE_FONTE] log kw = 2,4 e S = 3,6: parâmetros didáticos escolhidos para a substância hipotética do modelo",
+   "[PENDENTE_FONTE] ΔP_ref = 120 bar a 1,0 mL/min com 50 % de orgânico e a curva de viscosidade η(φ) = 0,89(1 − φ) + 0,37φ + 1,1·φ(1 − φ) mPa·s: parâmetros didáticos, não medidos"
   ]
  },
  "pendencias_gerais": [
-  "[PENDENTE_FONTE] posição dos módulos, distâncias e tamanhos: o desenho é esquemático",
+  "Desenho em esquema sem escala: posição dos módulos, distâncias, tamanhos e numeração das portas da válvula são esquemáticos, sem cota documentada.",
   "Carcaça, base, painel e tubulações são só estrutura (sem legenda)"
  ]
 }

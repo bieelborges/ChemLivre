@@ -32,8 +32,9 @@ export const N_MIOGLOBINA: number = dados.hill.mioglobina.n;
 export const N_HEMOGLOBINA: number = dados.hill.hemoglobina.n;
 
 /**
- * P₅₀ ILUSTRATIVOS, em escala relativa (P₅₀ da hemoglobina = 1). NÃO são dados: o acervo não traz P₅₀ medido
- * (JSON: p50_*_mmHg = "[PENDENTE_FONTE]"). Escolha de desenho com uma só exigência qualitativa, que a fonte sustenta:
+ * P₅₀ ILUSTRATIVOS, em escala relativa (P₅₀ da hemoglobina = 1), para desenhar o gráfico sem extrapolar
+ * numericamente o efeito Bohr (os valores de referência em mmHg constam do JSON a partir de Lehninger 7ª ed.).
+ * Escolha de desenho com uma só exigência qualitativa, que a fonte sustenta:
  * a mioglobina tem MAIS afinidade que a hemoglobina (a curva "Mb" fica à esquerda da "Hb" na Fig. 25-E-2 do Cotton,
  * p. 870; e o O₂ passa da hemoglobina para a mioglobina, Housecroft p. 837).
  */

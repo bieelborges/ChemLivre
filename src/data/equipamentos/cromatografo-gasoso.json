@@ -2,7 +2,8 @@
  "_leia": "Peças do cromatógrafo a gás com detector de ionização em chama (CG-FID), Equipamento 6. Modelo genérico, sem marca, sem amostra real e sem cromatograma de experimento (isso fica na bancada). 'base': 'texto' (o livro descreve). Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida no OCR de referencias-texto. Tudo revisao:'ia'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
  "revisao": "ia",
  "fontes": {
-  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 26 p. 605; cap. 27 p. 621–625, 628–629)"
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 26 p. 605; cap. 27 p. 621–625, 628–631)",
+  "manual_shimadzu_gc2030": "Shimadzu, Nexis GC-2030 Gas Chromatograph Instruction Manual (2017) (cg-shimadzu-2030-manual.pdf): especificações (8.1, p. 290–292), pureza dos gases (8.3.1, p. 300), injetor SPL e liner (3.2–3.3, p. 18, 24–25; 8.4.1, p. 304) e FID (8.5.1, p. 312)"
  },
  "instrumento": {
   "nome": "Cromatógrafo a gás com detector de ionização em chama (modelo didático genérico)",
@@ -34,11 +35,10 @@
    "dados": { "gases": "hélio, nitrogênio ou hidrogênio", "pressao_de_entrada_psi": "10 a 50", "vazao_capilar_mL_min": "1 a 25" },
    "fontes": [
     "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 622 (gases quimicamente inertes: hélio, nitrogênio e hidrogênio; a escolha depende do detector; reguladores e medidores de fluxo)",
-    "Skoog p. 622–623 (pressões de entrada de 10 a 50 psi; 1 a 25 mL/min em colunas capilares; peneira molecular para remover água)"
+    "Skoog p. 622–623 (pressões de entrada de 10 a 50 psi; 1 a 25 mL/min em colunas capilares; peneira molecular para remover água)",
+    "Shimadzu Nexis GC-2030 Manual, seção 8.3.1 (p. 300): para FID, gás de arraste He, N₂, H₂ ou Ar com pureza ≥ 99,999 %, H₂ combustível ≥ 99,999 % e ar de alta pureza (hidrocarbonetos totais ≤ 1 ppm)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] 'alta pureza' e o tipo de gás para o FID (briefing): o livro diz que o detector dita a escolha, sem detalhar nestas páginas"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -50,11 +50,10 @@
    "funcao": "A amostra líquida entra por uma microsseringa que fura um septo de borracha de silicone, e cai num bloco aquecido onde vira vapor de uma vez. Com colunas capilares, que aceitam quantidades minúsculas, um divisor deixa só uma pequena fração do vapor entrar na coluna e joga fora o resto.",
    "dados": { "temperatura": "≈ 50 °C acima do ponto de ebulição do componente menos volátil", "amostra_coluna_comum_uL": "alguns décimos até 20" },
    "fontes": [
-    "Skoog p. 623 (microsseringa e septo auto-selante de silicone; vaporizador instantâneo no topo da coluna; porta cerca de 50 °C acima do ponto de ebulição do componente menos volátil; amostras de décimos de µL a 20 µL; divisor de amostra em colunas capilares); Fig. 27-3, p. 623"
+    "Skoog p. 623 (microsseringa e septo auto-selante de silicone; vaporizador instantâneo no topo da coluna; porta cerca de 50 °C acima do ponto de ebulição do componente menos volátil; amostras de décimos de µL a 20 µL; divisor de amostra em colunas capilares); Fig. 27-3, p. 623",
+    "Shimadzu Nexis GC-2030 Manual, seções 3.2–3.3 (p. 18, 24–25), 8.1 (p. 291) e 8.4.1 (p. 304): injetor SPL com insert/liner de vidro, até 450 °C (250 °C dentro da faixa) e razão de divisão ajustável de 0 a 9999,9 (p. ex. ≈ 1:50 para 0,25 mm na p. 25; 1:20 é exemplo ilustrativo)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] ≈ 250 °C, razão de divisão 1:20 e liner de vidro (briefing): o livro dá a regra dos 50 °C e cita o divisor, sem esses números"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -66,11 +65,10 @@
    "funcao": "Mantém a coluna numa temperatura controlada, porque a temperatura decide quanto tempo cada substância fica na coluna. Quanto mais quente, mais cada uma passa no gás, e mais rápido sai; quanto mais frio, melhor a separação, mas a análise demora. Pode ficar parado numa temperatura ou subir em rampa.",
    "dados": { "controle": "alguns décimos de grau", "regra_pratica": "temperatura igual ou pouco acima do ponto de ebulição médio dá eluição de 2 a 30 min" },
    "fontes": [
-    "Skoog p. 628 (temperatura da coluna controlada a poucos décimos de grau; forno termostatizado; temperatura ótima depende do ponto de ebulição; eluição de 2 a 30 min; programação de temperatura; resolução ótima em temperaturas mínimas, ao custo de mais tempo); Fig. 27-5, p. 628"
+    "Skoog p. 628 (temperatura da coluna controlada a poucos décimos de grau; forno termostatizado; temperatura ótima depende do ponto de ebulição; eluição de 2 a 30 min; programação de temperatura; resolução ótima em temperaturas mínimas, ao custo de mais tempo); Fig. 27-5, p. 628",
+    "Shimadzu Nexis GC-2030 Manual, seções 7.8.7 e 8.1 (p. 290; PDF p. 74 e 292): forno termostatizado com aquecedores elétricos e motor de ventoinha (ambiente +2 °C a 450 °C)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] ventoinha traseira e resistência elétrica (briefing): o livro não detalha o mecanismo do forno"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -82,12 +80,11 @@
    "funcao": "É um tubo muito fino e comprido, com uma película de fase estacionária na parede interna. O gás de arraste passa pelo meio, e cada substância troca de lugar o tempo todo entre o gás e a película: as que ficam mais tempo na película saem depois. O tubo é enrolado em bobina para caber no forno.",
    "dados": { "tipo": "tubular aberta de sílica fundida com revestimento protetor", "bobina_diametro_cm": "10 a 30 (colunas em geral)" },
    "fontes": [
-    "Skoog p. 628–629 (colunas tubulares abertas; sílica fundida com recobrimento de poliimida, flexíveis e enroladas em bobinas)",
+    "Skoog p. 628–631 e Tabela 27-1, p. 630 (colunas tubulares abertas de sílica fundida, FSOT, com recobrimento de poliimida: comprimento de 10 a 100 m e diâmetro interno de 0,1 a 0,53 mm — 30 m × 0,25 mm está dentro da faixa)",
+    "Skoog p. 631, Tabela 27-2 (fases estacionárias de polissiloxano: polidimetilsiloxano e substituídos)",
     "Skoog p. 623 (colunas em geral enroladas em bobinas de 10 a 30 cm de diâmetro, para caber no forno)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] 30 m × 0,25 mm e filme de polissiloxano (briefing): o livro cita comprimentos de menos de 2 m a 50 m ou mais para colunas em geral; a coluna do modelo (30 m) é uma escolha didática"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "Por que existe uma velocidade ótima",
@@ -105,12 +102,10 @@
    "funcao": "O gás que sai da coluna é misturado com hidrogênio e ar e queimado numa chama. Compostos orgânicos que queimam ali formam íons e elétrons, e uma tensão de algumas centenas de volts entre a ponta do queimador e um eletrodo coletor faz passar uma corrente minúscula. Quanto mais carbono chega por segundo, maior a corrente.",
    "dados": { "tensao": "algumas centenas de volts", "corrente": "≈ 10⁻¹² A" },
    "fontes": [
-    "Skoog p. 624–625 (detector de ionização em chama: efluente misturado com hidrogênio e ar; íons formados pela pirólise; potencial de algumas centenas de volts; corrente de ≈ 10⁻¹² A; número de íons proporcional ao número de átomos de carbono; sensível à massa; Fig. 27-6, p. 625)"
+    "Skoog p. 624–625 (detector de ionização em chama: efluente misturado com hidrogênio e ar; íons formados pela pirólise; potencial de algumas centenas de volts; corrente de ≈ 10⁻¹² A; número de íons proporcional ao número de átomos de carbono; sensível à massa; sensibilidade de ~10⁻¹³ g/s e intervalo de resposta linear de ~10⁷; Fig. 27-6, p. 625 mostra o coletor cilíndrico acima da chama)",
+    "Chemistry LibreTexts, Flame Ionization Detector (potencial coletor típico de ≈ 300 V); Shimadzu Nexis GC-2030 Manual, seções 8.1 (p. 291) e 8.5.1 (p. 312): detecção mínima de 1,2 pgC/s (dodecano) e faixa dinâmica de 10⁷"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] 300 V e coletor cilíndrico (briefing): o livro dá 'algumas centenas de volts'",
-    "[PENDENTE_FONTE] sensibilidade e faixa linear de resposta do FID: o OCR de Skoog p. 625 está ilegível nos expoentes; conferir na página impressa antes de citar números"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "O que a chama não enxerga",
@@ -128,12 +123,10 @@
    "funcao": "A corrente do detector é fraquíssima e passa por um amplificador de alta impedância antes de ser medida. O resultado é um gráfico de sinal contra tempo, o cromatograma, em que cada pico é uma substância e o tempo até o pico é o tempo de retenção.",
    "dados": {},
    "fontes": [
-    "Skoog p. 625 (a corrente é dirigida a um amplificador operacional de alta impedância para a medida)",
+    "Skoog p. 625 (corrente de ≈ 10⁻¹² A, faixa de pA, dirigida a um amplificador operacional de alta impedância)",
     "Skoog p. 622 (computadores e integradores eletrônicos de dados nos equipamentos modernos)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] faixa de pA e formato do cromatograma na tela: o desenho mostra picos esquemáticos"
-   ],
+   "pendente": [],
    "discussao": []
   }
  ],
@@ -148,15 +141,15 @@
   "A_cm": 0,
   "B_cm2_s": 0.4,
   "C_s": 0.0004,
-  "fonte": "Skoog p. 605 (Eq. 26-19, van Deemter: H = A + B/u + C·u, com u em cm/s e H em cm)",
+  "fonte": "Skoog p. 605 (Eq. 26-19, van Deemter: H = A + B/u + C·u, com u em cm/s e H em cm); relação de van 't Hoff ln k = a + b/T (Chemistry LibreTexts, Gas Chromatography)",
   "pendente": [
-   "[PENDENTE_FONTE] ln k = a + b/T com a = −10,67 e b = 4500 K: forma do briefing e coeficientes didáticos; não conferidos no acervo",
-   "[PENDENTE_FONTE] A = 0 para coluna aberta, B = 0,4 cm²/s e C = 0,0004 s: valores didáticos; o livro mostra os termos, não estes valores",
-   "[PENDENTE_FONTE] L = 30 m: escolha didática"
+   "[PENDENTE_FONTE] coeficientes a = −10,67 e b = 4500 K em ln k = a + b/T: parâmetros didáticos do modelo",
+   "[PENDENTE_FONTE] A = 0 para coluna aberta, B = 0,4 cm²/s e C = 0,0004 s: valores didáticos do modelo; o livro mostra os termos, não estes valores",
+   "[PENDENTE_FONTE] L = 30 m: escolha didática dentro da faixa da Tabela 27-1 de Skoog (10–100 m)"
   ]
  },
  "pendencias_gerais": [
-  "[PENDENTE_FONTE] posições, distâncias e tamanhos: o desenho é esquemático",
+  "Desenho em esquema sem escala: posições, distâncias, tamanhos e picos do cromatograma na tela são esquemáticos, sem cota documentada.",
   "Carcaça, base, painel e linhas de gás são só estrutura (sem legenda)"
  ]
 }

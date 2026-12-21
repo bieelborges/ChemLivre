@@ -2,7 +2,7 @@
   // ============================================================
   // TochaIcpEBoltzmannVivo.svelte — âncora do M18: corte esquemático da tocha de ICP (Inst5, Seção 10A-1, p. 216–217, Fig. 10-1) acoplado à razão de
   //   Boltzmann Nj/N0 (Inst5, Eq. 8-1 e Ex. 8-2, p. 188; a conta é a do M17). A tocha é desenho esquemático; só 15–20 mm e as vazões vêm do texto.
-  //   Ca e Zn: peso estatístico = exemplo nosso ([PENDENTE_FONTE]). O modelo ignora a ionização (a 7000 K parte do Ca já é Ca⁺).
+  //   Ca e Zn: g₁/g₀ = 3 no estado fundamental (CRC Handbook, Seção 10, p. 10-95 e 10-145). O modelo ignora a ionização (a 7000 K parte do Ca já é Ca⁺).
   // Interação: um passo de temperatura (− / +, setas). Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';

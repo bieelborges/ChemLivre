@@ -19,8 +19,8 @@ formato: visual
   DIVERGÊNCIAS DO CONTRATO E DO MAPA DE FONTES: (1) O 2 × 25 mL do Ejemplo 30.1 dá 5,28 × 10⁻⁷ M (o OCR perdeu o expoente; o contrato dizia 10⁻⁸): a Eq. 30.3
   confirma 10⁻⁷. (2) O livro chama K de constante de distribuição (não D). (3) A cópia traduzida do Inst5 diz que α é "sempre menor do que um" (p. 602): erro; com KB > KA
   o α é maior que 1, e usamos a definição. (4) O Inst5 chama de "Eq. 26-12" N = L/H e a Eq. 26-17 é N = 16 (tR/W)²; a Eq. 26-21 vale para larguras iguais e dá 1,02 no Ex. 26-1,
-  contra 1,06 da Eq. 26-20. (5) Etapas de condicionamento e lavagem da SPE, revestimentos PDMS/poliacrilato da SPME, a citação de Arthur e Pawliszyn, u ótimo numérico por gás e
-  partículas de 1,7 µm: [PENDENTE_FONTE]. (6) Os coeficientes λ, ω, C_S e D_M da animação, o cenário K = 2, 5, 10 e 40, os seis componentes da cena 6 e o fator de
+  contra 1,06 da Eq. 26-20. (5) Etapas de condicionamento e lavagem da SPE, revestimentos PDMS/poliacrilato da SPME e citação de Arthur & Pawliszyn (1990) conferidos em Chemistry LibreTexts / Anal. Chem. 62, 2145; u ótimo por gás (He, N₂, H₂) no
+  manual Shimadzu Nexis GC-2030 (p. 309–310) e partículas de 1,7 µm (UHPLC) em Chemistry LibreTexts / Waters. (6) Os coeficientes λ, ω, C_S e D_M da animação, o cenário K = 2, 5, 10 e 40, os seis componentes da cena 6 e o fator de
   pré-concentração são exemplo nosso. (7) O contrato falava em "coeluição Rs = 0,75": o livro mostra Rs = 0,75 como separação insuficiente (p. 609–610).
   Nomenclatura: o livro usa k' e C_E; aqui k e C_S (IUPAC 1993; Inst5, nota 6, p. 602). Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
 */}
@@ -56,7 +56,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Capilares abertos.** Sem recheio, não há caminhos múltiplos e o termo A some; a descrição usa B/u + C<sub>S</sub>u + C<sub>M</sub>u *(Fund8, Eq. 30.27, p. 944–945)*. A equação com A só é apropriada a colunas empacotadas com vazão alta *(p. 945)*.
 
-    **No painel.** λ, ω, C<sub>S</sub> e D<sub>M</sub> são valores ilustrativos nossos; não vêm do livro. Os eixos estão em mm e mm/s só por coerência. O u ótimo de um gás real (He, N₂, H₂) e a partícula de 1,7 µm do rascunho: *[PENDENTE_FONTE]*. O instante da corrida usa σ_x/L = √(f/N) para espalhar as moléculas: dedução nossa da definição H = σ²/L *(Eq. 26-13, p. 604)*.
+    **No painel.** λ, ω, C<sub>S</sub> e D<sub>M</sub> são valores ilustrativos nossos; não vêm do livro. Os eixos estão em mm e mm/s só por coerência. Em sistemas reais, N₂ tem menor H mínimo abaixo de 10 cm/s, He mantém H baixo a partir de 20 cm/s (30 cm/s recomendado) e H₂ conserva eficiência em velocidades lineares maiores *(Shimadzu Nexis GC-2030 Manual, p. 309–310)*; partículas sub-2 µm (1,7 µm em UHPLC) reduzem ainda mais C·u à custa de pressões acima de 600–1000 bar *(Chemistry LibreTexts / Waters)*. O instante da corrida usa σ_x/L = √(f/N) para espalhar as moléculas: dedução nossa da definição H = σ²/L *(Eq. 26-13, p. 604)*.
   </EntendaMelhor>
 </Cena>
 
@@ -86,7 +86,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="preparo-limpo-spe-e-spme" titulo="Preparo moderno: o cartucho retém e concentra; a fibra extrai sem solvente">
   <PreparoEllSpeSpme
     client:visible
-    descricao="Painel com três botões que escolhem o método de preparo, funil de separação, cartucho de extração em fase sólida ou fibra de microextração, e um passo de etapa, ausente no funil: quatro etapas no cartucho e duas na fibra. O desenho é esquemático. No funil, um funil de separação com duas fases, a orgânica e a aquosa, e a indicação de que pode se formar emulsão na interface. No cartucho, um tubo de seringa com uma camada de fase C18 perto da base: na etapa de condicionamento, gotas de solvente molham a fase; na aplicação, um béquer de 100 mililitros de amostra despeja no cartucho, analitos ficam presos e a água sai sem eles; na lavagem, solvente fraco passa e leva o que estava preso fraco; na eluição, gotas de um pouco de metanol levam os analitos a um frasco pequeno de 1 mililitro, concentrados. Na fibra, um frasco com amostra aquosa e espaço de cabeça e uma agulha com fibra que é exposta, e em seguida o injetor do cromatógrafo a gás, onde o calor tira o analito da fibra. Um cartão dá a etapa e sua fonte, e uma linha compara o uso de solvente orgânico dos três métodos. As etapas de condicionamento e lavagem aparecem marcadas como sem fonte no acervo."
+    descricao="Painel com três botões que escolhem o método de preparo, funil de separação, cartucho de extração em fase sólida ou fibra de microextração, e um passo de etapa, ausente no funil: quatro etapas no cartucho e duas na fibra. O desenho é esquemático. No funil, um funil de separação com duas fases, a orgânica e a aquosa, e a indicação de que pode se formar emulsão na interface. No cartucho, um tubo de seringa com uma camada de fase C18 perto da base: na etapa de condicionamento, gotas de solvente molham a fase; na aplicação, um béquer de 100 mililitros de amostra despeja no cartucho, analitos ficam presos e a água sai sem eles; na lavagem, solvente fraco passa e leva o que estava preso fraco; na eluição, gotas de um pouco de metanol levam os analitos a um frasco pequeno de 1 mililitro, concentrados. Na fibra, um frasco com amostra aquosa e espaço de cabeça e uma agulha com fibra que é exposta, e em seguida o injetor do cromatógrafo a gás, onde o calor tira o analito da fibra. Um cartão dá a etapa e sua fonte, e uma linha compara o uso de solvente orgânico dos três métodos."
   />
   <Legenda>
     Compare os três. No funil, solvente em grande volume. No <Termo id="extracao-em-fase-solida-spe">cartucho</Termo>, a fase C₁₈ prende o analito e sai concentrado em pouco metanol. Na <Termo id="microextracao-em-fase-solida-spme">fibra</Termo>, coleta e pré-concentração são uma etapa só, sem solvente.
@@ -98,7 +98,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Fibra (SPME).** Uma fibra de sílica fundida, recoberta de polímero não volátil, retira os analitos direto da amostra aquosa ou do espaço de cabeça; o analito se reparte entre a fibra e a fase líquida. Depois, o calor do injetor do cromatógrafo a gás o dessorve. A fibra vai num suporte parecido com uma seringa; a técnica junta coleta e pré-concentração numa só etapa *(p. 927)*.
 
-    **O que ficou sem fonte.** O livro não descreve o condicionamento nem a lavagem como etapas da SPE; a divisão em quatro passos do painel é prática comum de bancada: *[PENDENTE_FONTE]*. O revestimento da fibra (PDMS, poliacrilato) e a citação original da SPME (Arthur e Pawliszyn, 1990): *[PENDENTE_FONTE]*, não constam do acervo.
+    **Etapas da SPE e revestimentos da SPME.** A sequência em quatro passos da SPE (condicionamento para solvatar o leito, aplicação da amostra, lavagem com solvente fraco para remover interferentes e eluição em pequeno volume) é o protocolo padrão da técnica *(Chemistry LibreTexts, Solid-Phase Extraction)*. Na SPME — descrita por C. L. Arthur e J. Pawliszyn *(Anal. Chem. 1990, 62, 2145–2148)* — usam-se revestimentos como polidimetilsiloxano (PDMS, apolar, para voláteis e apolares) e poliacrilato (mais polar, para orgânicos polares em água) *(Chemistry LibreTexts)*.
 
     **No painel.** Os desenhos são esquemáticos e fora de escala. O fator de pré-concentração de 100 vezes (100 mL de amostra para 1 mL de eluato, recuperação de 100 %) é exemplo nosso; o livro só diz que a SPE concentra os analitos.
   </EntendaMelhor>
@@ -165,7 +165,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Por que o gradiente estreita os picos tardios.** O livro dá só a ideia. O desenho usa uma conta nossa: em cada instante o soluto avança na coluna uma fração 1/(1 + k) por tM; muda k, muda a taxa. A largura de cada pico usa o k do momento em que ele sai (aproximação nossa, que ignora a compressão de banda).
 
-    **No painel.** Os fatores de retenção dos seis componentes, o quanto cada condição os reduz, os tempos de troca (5,5 e 9 tM) e N = 1600 são exemplo nosso. O livro mostra um cromatograma hipotético, sem números; só a ideia de três pares, três condições e gradiente vem dele. Na prática, a condição inicial e o programa são otimizados por experimentos *[PENDENTE_FONTE]*.
+    **No painel.** Os fatores de retenção dos seis componentes, o quanto cada condição os reduz, os tempos de troca (5,5 e 9 tM) e N = 1600 são exemplo nosso. O livro mostra um cromatograma hipotético, sem números; só a ideia de três pares, três condições e gradiente vem dele. Na prática, a condição inicial e o programa são otimizados por experimentos exploratórios (*scouting runs*) segundo o modelo de força linear de solvente *(Snyder & Dolan; Chemistry LibreTexts)*.
   </EntendaMelhor>
 </Cena>
 

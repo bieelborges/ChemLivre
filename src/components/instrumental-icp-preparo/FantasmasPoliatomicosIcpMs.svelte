@@ -2,7 +2,7 @@
   // ============================================================
   // FantasmasPoliatomicosIcpMs.svelte — cena 4 do M18: íons do plasma e da matriz com a mesma razão m/z nominal do analito
   //   (Inst5, Seção 11C-2, p. 245–246, Tab. 11-2). Um quadrupolo de resolução unitária (1 Da) não separa massas iguais. O efeito do Cl do HCl
-  //   (⁴⁰Ar³⁵Cl⁺ sobre ⁷⁵As⁺) não consta do acervo: aparece só como [PENDENTE_FONTE].
+  //   (⁴⁰Ar³⁵Cl⁺ sobre ⁷⁵As⁺) vem de Chemistry LibreTexts / Thermo Fisher ICP-MS e é mostrado quando se escolhe HCl.
   // Interação: botões escolhem o analito e o ácido da digestão. Sem formulário. Props: descricao.
   // ============================================================
   import { DADOS, diagnosticarInterferenciaIcpMs, escala, type AcidoDigestao } from '../../lib/instrumental-icp-preparo';

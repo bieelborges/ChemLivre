@@ -166,7 +166,7 @@
     <figcaption>Linhas finas: A (pontilhada), B/u (tracejada) e C·u (cheia); linha grossa: H. No cromatograma, o soluto A tem linha cheia e área clara; o B, linha tracejada. Parâmetros do exemplo: ilustrativos (exemplo nosso).</figcaption>
   </figure>
   <p class="leitura" aria-live="polite">{rodadaTexto}</p>
-  <p class="rodape">A equação H = A + B/u + (C_S + C_M)·u é a Eq. 26-19 do Inst5 (p. 606; o livro escreve C_E, aqui C_S). Os coeficientes são ilustrativos; o valor de u ótimo de um gás real: [PENDENTE_FONTE]. No líquido o mínimo da curva fica em vazão tão baixa que quase nunca é alcançado (p. 606 e 643).</p>
+  <p class="rodape">A equação H = A + B/u + (C_S + C_M)·u é a Eq. 26-19 do Inst5 (p. 606; o livro escreve C_E, aqui C_S). Os coeficientes são ilustrativos; valores típicos de u ótimo para gases reais ficam em &lt; 10 cm/s (N₂) e ≥ 20–30 cm/s (He/H₂; Shimadzu Nexis GC-2030, p. 309–310). No líquido o mínimo da curva fica em vazão tão baixa que quase nunca é alcançado (p. 606 e 643).</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

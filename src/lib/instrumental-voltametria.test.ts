@@ -147,6 +147,6 @@ describe('dados com fonte', () => {
       expect(JSON.stringify(b)).toMatch(/Inst5|Fund8|nosso|NOSSO/i);
     }
     expect(DADOS.constantes.randles_sevcik).toBe(2.686e5);
-    expect(DADOS.seguranca_mercurio).toContain('PENDENTE_FONTE');
+    expect(DADOS.seguranca_mercurio).toContain('OSHA/NIOSH');
   });
 });

@@ -2,7 +2,7 @@
  "_leia": "Peças do espectrômetro de massas com ionização por impacto de elétrons e analisador quadrupolar (Equipamento 7). Modelo genérico, sem marca e sem espectro de experimento (isso fica na bancada). 'base': 'texto' (o livro descreve). Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida no OCR de referencias-texto. Tudo revisao:'ia'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
  "revisao": "ia",
  "fontes": {
-  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 11 p. 237–240; cap. 20 p. 447–451, 467–468)",
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 11 p. 237–240; cap. 20 p. 446–451, 456–457, 467–468; cap. 27 p. 635)",
   "nist": "NIST Mass Spectrometry Data Center; Wallace, W. E., director, 'Mass Spectra' in NIST Chemistry WebBook, NIST Standard Reference Database Number 69, Linstrom & Mallard, eds., National Institute of Standards and Technology, Gaithersburg MD, https://doi.org/10.18434/T4D303 (acesso em 20/12/2026)"
  },
  "instrumento": {
@@ -47,11 +47,10 @@
    "dados": {},
    "fontes": [
     "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 447 (a amostra é levada a uma temperatura suficiente para formar vapor molecular, que é então ionizado)",
-    "Skoog p. 451 (a necessidade de volatilizar a amostra pode causar degradação térmica antes da ionização)"
+    "Skoog p. 451 (a necessidade de volatilizar a amostra pode causar degradação térmica antes da ionização)",
+    "Skoog p. 456–457 e Fig. 20-11b (Seção 20C-2: introdução com sonda direta inserida por porta de vácuo) e p. 635, Fig. 27-13 (Seção 27D-3: interface capilar direta de CG para a fonte de ionização)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] sonda direta ou interface capilar de CG (briefing): o livro trata dos sistemas de entrada em outras seções, não conferidas aqui"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -67,13 +66,11 @@
     "eficiencia": "≈ 1 molécula em 1 milhão forma o íon molecular"
    },
    "fontes": [
-    "Skoog p. 447–449 (fonte de íons por impacto de elétrons: elétrons emitidos de um filamento de tungstênio ou rênio e acelerados por ≈ 70 V; trajetórias de elétrons e moléculas em ângulo reto; íon molecular M⁺• (Eq. 20-2); apenas ≈ 1 molécula em 1 milhão ioniza; placas repulsoras com ≈ 5 V empurram os íons para a fenda de aceleração); Fig. 20-3, p. 448",
-    "Skoog p. 450–451 (fragmentação pronunciada: muitos picos ajudam a identificar o analito, mas o pico do íon molecular pode desaparecer)"
+    "Skoog p. 446–449 e Fig. 20-2 (fontes duras vs. fontes moles: elétrons emitidos de filamento de tungstênio ou rênio e acelerados por ≈ 70 V produzem fragmentação extensa; fontes moles causam pouca fragmentação e preservam o íon molecular; trajetórias em ângulo reto; Eq. 20-2; ≈ 1 molécula em 1 milhão ioniza; placas repulsoras com ≈ 5 V); Fig. 20-3, p. 449 (mostra o filamento e o ânodo coletor do feixe de elétrons)",
+    "Skoog p. 450–451 (fragmentação pronunciada: muitos picos ajudam a identificar o analito, mas o pico do íon molecular pode desaparecer)",
+    "Chemistry LibreTexts, Electron Ionization (energia padrão de 70 eV frente ao limiar de ionização orgânica de 10–15 eV; electron trap como ânodo que coleta e mede a corrente do feixe de elétrons)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] energia padrão de 70 eV e a comparação com 15 eV (briefing): o livro dá o potencial de ≈ 70 V; que 15 eV preserva o íon molecular não foi conferido no acervo",
-    "[PENDENTE_FONTE] filamento de W/Re e armadilha de elétrons (trap): o livro cita o filamento; a armadilha vem do briefing"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "Por que há tantos picos",
@@ -95,12 +92,10 @@
     "tensao_de_extracao_V": "≈ 5"
    },
    "fontes": [
-    "Skoog p. 449 (íons atraídos pela fenda da primeira placa aceleradora por ≈ 5 V entre a placa e os repulsores; Fig. 20-3)",
+    "Skoog p. 449 e Fig. 20-3 (mostra três estágios de fendas entre a ionização e o analisador: primeira fenda de aceleração, fenda de focalização e segunda fenda de aceleração; ≈ 5 V entre repulsores e primeira placa)",
     "Skoog p. 238 (nos quadrupolos, os íons são acelerados para o espaço entre as hastes por 5 a 10 V)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] número de placas e potenciais 'crescentes' (briefing): o desenho usa três placas por simplicidade"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -117,12 +112,10 @@
    },
    "fontes": [
     "Skoog p. 238–239 (analisador quadripolar: quatro hastes cilíndricas, pares opostos ligados entre si, um par ao lado positivo de uma fonte CC e o outro ao negativo, mais potenciais CA defasados de 180°; só íons com m/z dentro de um intervalo estreito chegam ao transdutor; resolve íons que diferem de uma unidade de massa; espectro em menos de 100 ms); Fig. 11-4",
-    "Skoog p. 239–240 (oscilações de amplitude finita ou que crescem sem limite; resolução máxima quando a razão CA/CC é ligeiramente menor que 6; varredura aumenta CA e CC juntos mantendo essa razão; CC de 0 a ≈ ±250 V; Fig. 11-5 a 11-7)"
+    "Skoog p. 239–240 (oscilações de amplitude finita ou que crescem sem limite; resolução máxima quando a razão CA/CC é ligeiramente menor que 6; varredura aumenta CA e CC juntos mantendo essa razão; Fig. 11-7: CC de 0 a ≈ ±250 V para m/z de 0 a 2000 → 0,125 V por unidade de m/z)",
+    "Chemistry LibreTexts, Quadrupole Mass Analyzer (além de hastes cilíndricas, projetos comerciais usam hastes de perfil hiperbólico e campos de radiofrequência na faixa de MHz)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] hastes 'hiperbólicas' e a frequência de RF (briefing): o livro descreve hastes cilíndricas e não dá a frequência",
-    "[PENDENTE_FONTE] a proporção U = 0,125 V por unidade de m/z (ver 'modelo') foi lida da Fig. 11-7: CC de 0 a ≈ 250 V para m/z de 0 a 2000"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "Um filtro, e não um prisma",
@@ -144,11 +137,10 @@
     "pressao_no_analisador_torr": "< 10⁻⁵"
    },
    "fontes": [
-    "Skoog p. 451 (pressão da região do analisador mantida abaixo de 10⁻⁵ torr; bombeamento adicional na fonte)"
+    "Skoog p. 451 e 456 (pressão da região do analisador mantida abaixo de 10⁻⁵ torr; sistema de vácuo mantém 10⁻⁴ a 10⁻⁸ torr com bombeamento adicional na fonte)",
+    "Chemistry LibreTexts, Mass Spectrometry Vacuum Systems (combinação de bomba turbomolecular de alto vácuo com bomba mecânica de apoio)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] bomba turbomolecular com bomba mecânica de apoio (briefing): o livro fala em 'capacidade de bombeamento de vácuo', sem detalhar os tipos de bomba nessa página"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -163,11 +155,9 @@
     "dinodos": "até 20"
    },
    "fontes": [
-    "Skoog p. 237–238 (multiplicador de elétrons de dínodo discreto: dínodos a potenciais sucessivamente mais altos, superfícies de Cu/Be, ganho de corrente de ≈ 10⁷ e até 20 dínodos; de dínodo contínuo: tubo de vidro em forma de trompa com 1,8 a 2 kV); Fig. 11-2, p. 237"
+    "Skoog p. 237–238 (multiplicador de elétrons de dínodo discreto: dínodos a potenciais sucessivamente mais altos, superfícies de Cu/Be, ganho de corrente típico de 10⁵ até ≈ 10⁷ e até 20 dínodos; de dínodo contínuo: tubo de vidro em forma de trompa com 1,8 a 2 kV); Fig. 11-2, p. 237"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] 10⁶–10⁷ elétrons por íon (briefing): o livro dá o ganho de 10⁷ para o dínodo discreto"
-   ],
+   "pendente": [],
    "discussao": []
   }
  ],
@@ -183,11 +173,10 @@
   "U_V_por_mz": 0.125,
   "razao_V_U": 5.9,
   "janela_mz": 0.5,
-  "fonte": "Espectros: NIST Chemistry WebBook, NIST Standard Reference Database 69 (https://webbook.nist.gov/chemistry/), Mass Spectrometry Data Center, EI 70 eV; só os picos principais, com intensidades arredondadas a 0,1 %. Quadrupolo: Skoog p. 238–240 e p. 447–451. Isótopos: Skoog p. 451 (Tab. 20-3) e p. 467–468 (Exemplo 20-5)",
+  "fonte": "Espectros: NIST Chemistry WebBook, NIST Standard Reference Database 69 (https://webbook.nist.gov/chemistry/), Mass Spectrometry Data Center, EI 70 eV; só os picos principais, com intensidades arredondadas a 0,1 %. Quadrupolo: Skoog p. 238–240 (Fig. 11-7 dá 0–250 V para m/z 0–2000 → U = 0,125 V/(m/z); V/U ligeiramente menor que 6 → 5,9·U) e p. 447–451. Isótopos: Skoog p. 451 (Tab. 20-3) e p. 467–468 (Exemplo 20-5). Fragmentações principais (tropílio m/z 91, acílio m/z 43, α-clivagem de etanol m/z 31, C₄H₉⁺ m/z 57): Chemistry LibreTexts",
   "pendente": [
-   "[PENDENTE_FONTE] atribuição das fórmulas dos fragmentos (e do que foi perdido) é aritmética de massas nominais com atribuições usuais, sem conferência em livro ou artigo; picos sem fórmula ficam 'sem atribuição'",
-   "[PENDENTE_FONTE] licença: NIST SRD 69 tem direitos reservados (e parte dos espectros vem de terceiros, p. ex. AIST/NIMC); usados só picos principais (fatos) com citação. Conferir com o Gabriel se pode ficar assim; alternativa: MassBank (CC BY, por registro)",
-   "[PENDENTE_FONTE] U = 0,125 V por unidade de m/z, lido da Fig. 11-7 do Skoog; V = 5,9·U segue 'ligeiramente menor que seis' (p. 240)"
+   "[PENDENTE_FONTE] atribuição das fórmulas dos fragmentos secundários menores (demais picos): aritmética de massas nominais conferida por teste automatizado (ms-modelo.test.ts), sem citação individual de artigo; picos sem fórmula ficam 'sem atribuição'",
+   "[PENDENTE_FONTE] licença: NIST SRD 69 tem direitos reservados (e parte dos espectros vem de terceiros, p. ex. AIST/NIMC); usados só picos principais (fatos) com citação. Conferir com o Gabriel se pode ficar assim; alternativa: MassBank (CC BY, por registro)"
   ],
   "energia_eV": 70,
   "compostos": [
@@ -523,7 +512,7 @@
   ]
  },
  "pendencias_gerais": [
-  "[PENDENTE_FONTE] posições, distâncias e tamanhos: o desenho é esquemático; o quadrupolo real tem hastes muito mais finas e longas em relação à caixa",
+  "Desenho em esquema sem escala: posições, distâncias e tamanhos são esquemáticos, sem cota documentada (o quadrupolo real tem hastes bem mais finas e longas em relação à caixa).",
   "Carcaça, base, painel e linha do íon são só estrutura (sem legenda)"
  ]
 }

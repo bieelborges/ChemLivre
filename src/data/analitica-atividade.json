@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 3 da trilha Analítica (Força iônica, atividade e equilíbrios simultâneos). Fontes: Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005) [Skoog-Fund8; a cópia do acervo é a edição em ESPANHOL com OCR; as páginas citadas são as dos cabeçalhos dessa cópia] e CRC Handbook (arquivo local com rodapé © 2000; só se conhece a página do PDF, a impressa é [PENDENTE_FONTE]). DIVERGÊNCIA DO CONTRATO: o contrato manda usar o CRC como fonte principal de Kps; aqui o Kps usado é o do Apêndice 2 do Skoog (é o que reproduz o Exemplo 10.4); o CRC fica ao lado em ksp_crc para comparação, e só entra como valor usado onde o OCR do Skoog não permite ler o expoente (La(IO3)3 e Ni(OH)2). Os coeficientes gamma da Tab. 10.2 foram copiados linha a linha do texto extraído e conferidos contra a Eq. 10.5 nos testes. Exemplos de eletrólito, concentrações das soluções da balança e pares de cátions são NOSSOS (declarado em cada bloco).",
+  "_leia": "Dados do módulo 3 da trilha Analítica (Força iônica, atividade e equilíbrios simultâneos). Fontes: Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005) [Skoog-Fund8; a cópia do acervo é a edição em ESPANHOL com OCR; as páginas citadas são as dos cabeçalhos dessa cópia] e CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (sem numeração impressa no rodapé), PDF p. 1313–1315. DIVERGÊNCIA DO CONTRATO: o contrato manda usar o CRC como fonte principal de Kps; aqui o Kps usado é o do Apêndice 2 do Skoog (é o que reproduz o Exemplo 10.4); o CRC fica ao lado em ksp_crc para comparação, e só entra como valor usado onde o OCR do Skoog não permite ler o expoente (La(IO3)3 e Ni(OH)2). Os coeficientes gamma da Tab. 10.2 foram copiados linha a linha do texto extraído e conferidos contra a Eq. 10.5 nos testes. Exemplos de eletrólito, concentrações das soluções da balança e pares de cátions são NOSSOS (declarado em cada bloco).",
   "constantes_dh": {
     "A": 0.51,
     "B": 3.3,
@@ -34,24 +34,24 @@
   "fonte_ions": "Skoog-Fund8, Tab. 10.2 (coeficientes de atividade de íons a 25 °C, reproduzida de Kielland, 1937), p. 278. Cada íon herda a linha do livro em que aparece; a leitura de SO₄²⁻ na linha 0,45 foi conferida contra a Eq. 10.5.",
   "sais": [
     { "id": "AgCl", "rotulo": "AgCl", "tipo": "1:1", "cation": "Ag+", "anion": "Cl-", "m": 1, "n": 1, "ksp": 1.82e-10, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7", "ksp_crc": null, "revisao": "ia" },
-    { "id": "Ba(IO3)2", "rotulo": "Ba(IO₃)₂", "tipo": "2:1", "cation": "Ba2+", "anion": "IO3-", "m": 1, "n": 2, "ksp": 1.57e-9, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-8 (usado no Exemplo 10.4, p. 279–280)", "ksp_crc": 4.01e-9, "ksp_crc_fonte": "CRC Handbook (© 2000), Solubility Product Constants, PDF p. 1313 (anidro; monoidratado 1,67e-9); página impressa [PENDENTE_FONTE]", "revisao": "ia" },
-    { "id": "La(IO3)3", "rotulo": "La(IO₃)₃", "tipo": "3:1", "cation": "La3+", "anion": "IO3-", "m": 1, "n": 3, "ksp": 7.5e-12, "ksp_fonte": "CRC Handbook (© 2000), Solubility Product Constants, PDF p. 1314; página impressa [PENDENTE_FONTE]. O Skoog (A-8) traz o sal, mas o expoente é ilegível no OCR", "ksp_crc": 7.5e-12, "revisao": "ia" },
-    { "id": "PbSO4", "rotulo": "PbSO₄", "tipo": "2:2", "cation": "Pb2+", "anion": "SO4 2-", "m": 1, "n": 1, "ksp": 1.6e-8, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-8", "ksp_crc": 2.53e-8, "ksp_crc_fonte": "CRC Handbook (© 2000), PDF p. 1314; página impressa [PENDENTE_FONTE]", "revisao": "ia" }
+    { "id": "Ba(IO3)2", "rotulo": "Ba(IO₃)₂", "tipo": "2:1", "cation": "Ba2+", "anion": "IO3-", "m": 1, "n": 2, "ksp": 1.57e-9, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-8 (usado no Exemplo 10.4, p. 279–280)", "ksp_crc": 4.01e-9, "ksp_crc_fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (tabela principal), PDF p. 1313 (anidro 4,01e-9; monoidratado 1,67e-9)", "revisao": "ia" },
+    { "id": "La(IO3)3", "rotulo": "La(IO₃)₃", "tipo": "3:1", "cation": "La3+", "anion": "IO3-", "m": 1, "n": 3, "ksp": 7.5e-12, "ksp_fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (tabela principal), PDF p. 1314. O Skoog (A-8) traz o sal, mas o expoente é ilegível no OCR", "ksp_crc": 7.5e-12, "revisao": "ia" },
+    { "id": "PbSO4", "rotulo": "PbSO₄", "tipo": "2:2", "cation": "Pb2+", "anion": "SO4 2-", "m": 1, "n": 1, "ksp": 1.6e-8, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-8", "ksp_crc": 2.53e-8, "ksp_crc_fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (tabela principal), PDF p. 1314", "revisao": "ia" }
   ],
   "eletrolitos_inertes": [
     { "id": "KNO3", "rotulo": "KNO₃", "tipo": "1:1", "fator_mu": 1, "ions": ["K+", "NO3-"], "fonte": "fator μ = c: Skoog-Fund8, Tab. 10.1, p. 274" },
     { "id": "MgSO4", "rotulo": "MgSO₄", "tipo": "2:2", "fator_mu": 4, "ions": ["Mg2+", "SO4 2-"], "fonte": "fator μ = 4c: Skoog-Fund8, Tab. 10.1, p. 274" }
   ],
   "hidroxidos": [
-    { "id": "Fe(OH)3", "rotulo": "Fe(OH)₃", "cation": "Fe³⁺", "n": 3, "ksp": 2e-39, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7; Exemplo 11.10, p. 304", "ksp_crc": 2.79e-39, "ksp_crc_fonte": "CRC Handbook (© 2000), PDF p. 1314; página impressa [PENDENTE_FONTE]", "revisao": "ia" },
-    { "id": "Mg(OH)2", "rotulo": "Mg(OH)₂", "cation": "Mg²⁺", "n": 2, "ksp": 7.1e-12, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7; Exemplo 11.10, p. 304", "ksp_crc": 5.61e-12, "ksp_crc_fonte": "CRC Handbook (© 2000), PDF p. 1314; página impressa [PENDENTE_FONTE]", "revisao": "ia" },
-    { "id": "Ni(OH)2", "rotulo": "Ni(OH)₂", "cation": "Ni²⁺", "n": 2, "ksp": 5.48e-16, "ksp_fonte": "CRC Handbook (© 2000), Solubility Product Constants, PDF p. 1315; página impressa [PENDENTE_FONTE]. O Skoog (A-7) traz o sal, mas o expoente é ilegível no OCR", "ksp_crc": 5.48e-16, "revisao": "ia" }
+    { "id": "Fe(OH)3", "rotulo": "Fe(OH)₃", "cation": "Fe³⁺", "n": 3, "ksp": 2e-39, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7; Exemplo 11.10, p. 304", "ksp_crc": 2.79e-39, "ksp_crc_fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (tabela principal), PDF p. 1314", "revisao": "ia" },
+    { "id": "Mg(OH)2", "rotulo": "Mg(OH)₂", "cation": "Mg²⁺", "n": 2, "ksp": 7.1e-12, "ksp_fonte": "Skoog-Fund8, Apêndice 2, p. A-7; Exemplo 11.10, p. 304", "ksp_crc": 5.61e-12, "ksp_crc_fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (tabela principal), PDF p. 1314", "revisao": "ia" },
+    { "id": "Ni(OH)2", "rotulo": "Ni(OH)₂", "cation": "Ni²⁺", "n": 2, "ksp": 5.48e-16, "ksp_fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (tabela principal), PDF p. 1315. O Skoog (A-7) traz o sal, mas o expoente é ilegível no OCR", "ksp_crc": 5.48e-16, "revisao": "ia" }
   ],
   "oxalato_de_calcio": {
     "ksp": 1.7e-9,
     "ksp_fonte": "Skoog-Fund8, Apêndice 2 (CaC₂O₄·H₂O), p. A-8; Exemplo 11.7, p. 296",
     "ksp_crc": 2.32e-9,
-    "ksp_crc_fonte": "CRC Handbook (© 2000), CaC₂O₄·H₂O, PDF p. 1313; página impressa [PENDENTE_FONTE]",
+    "ksp_crc_fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Solubility Product Constants\" (tabela principal, CaC₂O₄·H₂O), PDF p. 1314",
     "ka1": 0.056,
     "ka2": 5.42e-5,
     "ka_fonte": "Skoog-Fund8, Apêndice 3, p. A-9; Exemplo 11.7, p. 296–297 (K₁ = 5,60 × 10⁻², K₂ = 5,42 × 10⁻⁵)",

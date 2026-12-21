@@ -1,7 +1,7 @@
 <script lang="ts">
   // ============================================================
   // InterfaceConesIcpMs.svelte — cena 3 do M18: do plasma à pressão atmosférica ao analisador de massas, passando pelos cones sampler e skimmer
-  //   (Inst5, Seção 11C-1, p. 243–244, Fig. 11-10; Fund8, p. 881–882). Desenho esquemático, fora de escala. O 10⁻⁶ torr do contrato é [PENDENTE_FONTE].
+  //   (Inst5, Seção 11C-1, p. 243–244, Fig. 11-10; Fund8, p. 881–882). Desenho esquemático, fora de escala. Faixa 10⁻⁴ a ≤10⁻⁶ torr: Chemistry LibreTexts / Agilent.
   // Interação: um passo percorre as seis etapas (− / +, setas). Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';
@@ -70,7 +70,7 @@
     <p class="nome">{et.nome}</p>
     <p>{et.texto}</p>
   </div>
-  <p class="rodape">Livro: faixa de m/z de 3 a 300, resolução de 1 unidade (Inst5, p. 243). Pressão do analisador de massas: menor que 10⁻⁴ torr; o valor de 10⁻⁶ torr do contrato: [PENDENTE_FONTE].</p>
+  <p class="rodape">Livro: faixa de m/z de 3 a 300, resolução de 1 unidade (Inst5, p. 243). Pressão do analisador de massas: menor que 10⁻⁴ torr (típico 10⁻⁴ a ≤10⁻⁶ torr em quadrupolos comerciais; Chemistry LibreTexts / Agilent ICP-MS).</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

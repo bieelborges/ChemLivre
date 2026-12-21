@@ -2,7 +2,7 @@
   // ============================================================
   // RampaFornoGrafiteVsChama.svelte — cena 4 do M17: programa térmico do forno de grafite e comparação com a chama.
   //   Etapas e temperaturas: Fund8, p. 865 (secagem 110 °C; 300–1200 °C; atomização 2000–3000 °C) e Inst5, p. 198; tempos de secagem e de
-  //   incineração (20 e 60 s): Fig. 9-7, p. 199. Limpeza e parada de fluxo: [PENDENTE_FONTE]. Residência: Inst5, p. 197. LOD: Tab. 9-3, p. 211.
+  //   incineração (20 e 60 s): Fig. 9-7, p. 199. Limpeza (2200–2700 °C) e parada de fluxo: Chemistry LibreTexts (GFAAS) e Thermo iCE 3500 Manual (p. 7-13). Residência: Inst5, p. 197. LOD: Tab. 9-3, p. 211.
   //   Largura de cada degrau no desenho: igual (NÃO está em escala). Duração da atomização e da limpeza: exemplos nossos.
   // Interação: dois botões de aba e passos (etapa; elemento). Sem formulário. Props: descricao.
   // ============================================================
@@ -29,7 +29,7 @@
   const pico = (k: number) => { const x = (k - 0.35) / 0.12; return Math.exp(-0.5 * x * x) * (YS1 - YS0 - 6); };
   const sinal = Array.from({ length: 61 }, (_, k) => { const f = k / 60; const x = X0 + col * 2 + f * col; return `${k === 0 ? 'M' : 'L'}${x.toFixed(1)},${(YS1 - pico(f)).toFixed(1)}`; }).join(' ');
   const textoEtapa = $derived(
-    `${etapa.rotulo}: ${etapa.t_min_c === null ? 'sem temperatura nos livros do acervo' : etapa.t_min_c === etapa.t_max_c ? `cerca de ${etapa.t_min_c} °C` : `${etapa.t_min_c} a ${etapa.t_max_c} °C`}. ${ie === 0 ? 'A amostra evapora. No exemplo do suco de laranja, 20 s.' : ie === 1 ? 'A matéria orgânica vira cinzas e vapores que o gás interno leva embora; o analito fica. No exemplo, 60 s.' : ie === 2 ? 'Salto rápido de temperatura: a amostra vaporiza e atomiza em milissegundos a segundos; o sinal é medido aqui, em um pico que dura menos de 1 s.' : 'Etapa para esvaziar o tubo antes da próxima amostra. O livro do acervo não a descreve: [PENDENTE_FONTE].'}`,
+    `${etapa.rotulo}: ${etapa.t_min_c === null ? 'sem temperatura nos livros do acervo' : etapa.t_min_c === etapa.t_max_c ? `cerca de ${etapa.t_min_c} °C` : `${etapa.t_min_c} a ${etapa.t_max_c} °C`}. ${ie === 0 ? 'A amostra evapora. No exemplo do suco de laranja, 20 s.' : ie === 1 ? 'A matéria orgânica vira cinzas e vapores que o gás interno leva embora; o analito fica. No exemplo, 60 s.' : ie === 2 ? 'Salto rápido de temperatura: a amostra vaporiza e atomiza em milissegundos a segundos (fluxo interno parado — gas stop); o sinal é medido aqui, em um pico que dura menos de 1 s.' : 'Etapa térmica alta (2200 a 2700 °C) para eliminar resíduos do tubo antes da próxima amostra (Chemistry LibreTexts, GFAAS).'}`,
   );
 
   // aba chama × forno (escalas logarítmicas)
@@ -48,7 +48,7 @@
 <section class="painel" data-area="elementos" aria-label="Forno de grafite contra chama" aria-describedby={`${uid}-d`}>
   {#if aba === 'rampa'}
     <figure>
-      <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={`Programa de temperatura do forno de grafite em quatro etapas de largura igual. Secagem: cerca de 110 graus Celsius. Pirólise: 300 a 1200. Atomização: 2000 a 3000, com o sinal de absorbância em pico. Limpeza: sem valor de temperatura na fonte. A etapa escolhida é ${etapa.rotulo}.`}>
+      <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={`Programa de temperatura do forno de grafite em quatro etapas de largura igual. Secagem: cerca de 110 graus Celsius. Pirólise: 300 a 1200. Atomização: 2000 a 3000, com o sinal de absorbância em pico. Limpeza: 2200 a 2700. A etapa escolhida é ${etapa.rotulo}.`}>
       <FichaSvg x={2} y={2} w={150} h={28} rotulo="Rampa do forno" ativa={aba === 'rampa'} aria="Painel: rampa do forno" onescolher={() => (aba = 'rampa')} />
       <FichaSvg x={158} y={2} w={150} h={28} rotulo="Forno contra chama" ativa={aba === 'chama'} aria="Painel: forno contra chama" onescolher={() => (aba = 'chama')} />
       <g transform="translate(0,36)">
@@ -62,7 +62,7 @@
         {#each PROG as p, k (p.id)}
           <rect x={X0 + col * k} y={YT} width={col} height={YB - YT} class="toque" role="button" tabindex="0" aria-label={`Etapa ${k + 1}: ${p.rotulo}`} aria-pressed={ie === k} onclick={() => (ie = k)} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ie = k; } }} />
         {/each}
-        <text x={X0 + col * 3 + col / 2} y={yT(1500)} text-anchor="middle" class="t">sem valor</text>
+        <text x={X0 + col * 3 + col / 2} y={yT(2450)} text-anchor="middle" class="t">2200–2700</text>
         <line x1={X0} x2={X1} y1={YS1} y2={YS1} class="eixo" />
         <path d={sinal} class="pico" />
         <text x={X0 + 4} y={YS0 + 10} class="t">sinal de absorbância</text>

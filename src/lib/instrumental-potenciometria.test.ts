@@ -253,8 +253,8 @@ describe('TISAB e força iônica (Inst5, p. 546 e 536)', () => {
   it('controle plantado: com a mesma μ não há erro, mas com μ diferentes não pode ser zero', () => {
     expect(Math.abs(erroPorForcaIonica(0.001, 0.1).erroPct)).toBeGreaterThan(10);
   });
-  it('o JSON declara a função do complexante como pendente de fonte', () => {
-    expect(DADOS.tisab.funcao_sem_fonte).toContain('PENDENTE_FONTE');
+  it('o JSON documenta a função do complexante (CDTA/citrato) via literatura externa', () => {
+    expect(DADOS.tisab.funcao_sem_fonte).toContain('CDTA');
     expect(DADOS.tisab.componentes_do_livro).toContain('tampão de citrato');
   });
 });

@@ -96,7 +96,10 @@ describe('Madelung (Miessler, Tab. 7.2, p. 225)', () => {
     expect(madelung('CsCl')?.M).toBe(1.76267);
     expect(madelung('CaF2')?.M).toBe(2.51939);
   });
-  it('rutilo pendente → null (nunca inventa)', () => expect(madelung('TiO2-rutilo')).toBeNull());
+  it('TiO₂ (rutilo): 2,3850 (Miessler, Tab. 7.2, p. 225); estrutura inexistente → null', () => {
+    expect(madelung('TiO2-rutilo')?.M).toBe(2.385);
+    expect(madelung('inexistente')).toBeNull();
+  });
 });
 
 describe('cicloBornHaber', () => {
@@ -202,10 +205,9 @@ describe('classe do sólido (Miessler, 7.3 e Tab. 7.3, p. 227–229)', () => {
   it('ZnS 3,8 eV fica como "lacuna larga" (o livro não dá corte para isolante)', () => {
     expect(classeDoSolido('ZnS')).toMatchObject({ classe: 'lacuna-larga' });
   });
-  it('diamante sem fonte → pendente, sem número', () => {
+  it('diamante 5,4 eV (CRC Seção 12, PDF p. 2045) fica como "lacuna larga"', () => {
     const d = classeDoSolido('C (diamante)');
-    expect(d.lacuna).toBeNull();
-    expect('pendente' in d && d.pendente).toBe(true);
+    expect(d).toMatchObject({ lacuna: 5.4, classe: 'lacuna-larga' });
   });
   it('lacuna zero = condutor', () => expect(classePelaLacuna(0).classe).toBe('condutor'));
   it('toda lacuna numérica do JSON tem fonte com página', () => {

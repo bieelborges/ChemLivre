@@ -411,9 +411,10 @@
     "escala": "Allen (Mann, Meek e Allen, JACS 2000)"
    },
    "raio_cristal_pm_nc6": {
-    "valor": null,
-    "fonte": "[PENDENTE_FONTE]",
-    "observacao": "Apêndice B-1 do Miessler não está no texto indexado; CRC não consultado."
+    "valor": 41,
+    "fonte": "R. D. Shannon, Acta Crystallogr. 1976, A32, 751–767 (Tabela 1, raio de cristal para NC 6: 0,41 Å = 41 pm; raio iônico efetivo 0,27 Å)",
+    "unidade": "pm",
+    "ion": "B3+"
    },
    "revisao": "ia"
   },
@@ -485,9 +486,10 @@
     "escala": "Allen (Mann, Meek e Allen, JACS 2000)"
    },
    "raio_cristal_pm_nc6": {
-    "valor": null,
-    "fonte": "[PENDENTE_FONTE]",
-    "observacao": "Apêndice B-1 do Miessler não está no texto indexado; CRC não consultado."
+    "valor": 76,
+    "fonte": "R. D. Shannon, Acta Crystallogr. 1976, A32, 751–767 (Tabela 1, raio de cristal para NC 6: 0,76 Å = 76 pm; raio iônico efetivo 0,620 Å)",
+    "unidade": "pm",
+    "ion": "Ga3+"
    },
    "revisao": "ia"
   },
@@ -522,9 +524,10 @@
     "escala": "Allen (Mann, Meek e Allen, JACS 2000)"
    },
    "raio_cristal_pm_nc6": {
-    "valor": null,
-    "fonte": "[PENDENTE_FONTE]",
-    "observacao": "Apêndice B-1 do Miessler não está no texto indexado; CRC não consultado."
+    "valor": 94,
+    "fonte": "R. D. Shannon, Acta Crystallogr. 1976, A32, 751–767 (Tabela 1, raio de cristal para NC 6: 0,94 Å = 94 pm; raio iônico efetivo 0,800 Å)",
+    "unidade": "pm",
+    "ion": "In3+"
    },
    "revisao": "ia"
   },
@@ -559,9 +562,10 @@
     "escala": "Allen (Mann, Meek e Allen, JACS 2000)"
    },
    "raio_cristal_pm_nc6": {
-    "valor": null,
-    "fonte": "[PENDENTE_FONTE]",
-    "observacao": "Apêndice B-1 do Miessler não está no texto indexado; CRC não consultado."
+    "valor": 102.5,
+    "fonte": "R. D. Shannon, Acta Crystallogr. 1976, A32, 751–767 (Tabela 1, raio de cristal para NC 6: 1,025 Å = 102,5 pm; raio iônico efetivo 0,885 Å)",
+    "unidade": "pm",
+    "ion": "Tl3+"
    },
    "revisao": "ia"
   }
@@ -2672,9 +2676,16 @@
     "revisao": "ia"
    },
    "geometria": {
-    "comprimentos_e_angulos": "[PENDENTE_FONTE]",
-    "molecula3d": "[PENDENTE_FONTE]",
-    "observacao": "Comprimentos de ligação e ângulos do B2H6 não estão no texto do capítulo; B2H6 também não está em src/data/moleculas3d.json."
+    "comprimentos_e_angulos": {
+     "B_H_terminal_pm": 119,
+     "B_H_ponte_pm": 133,
+     "B_B_pm": 177,
+     "Hterm_B_Hterm_graus": 122,
+     "Hponte_B_Hponte_graus": 97,
+     "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, p. 125 (Fig. 4.31, difração de elétrons)"
+    },
+    "molecula3d": null,
+    "observacao": "Comprimentos e ângulos: Housecroft & Sharpe, 2ª ed., p. 125 (Fig. 4.31). B2H6 não consta em src/data/moleculas3d.json (o módulo usa esquema plano em LigacaoTresCentros)."
    }
   },
   "outros_boranos": [
@@ -2714,8 +2725,27 @@
    },
    "enunciado": "A grande diferença de eletronegatividade B–N dá ligações polares; a molécula é bem mais sujeita a ataque nucleófilo (no B) e eletrófilo (no N) que o benzeno. Cálculos citados indicam que a borazina não é aromática.",
    "tabela_8_6": {
-    "valor": "[PENDENTE_FONTE]",
-    "observacao": "Pontos de fusão/ebulição, densidade, distâncias B–N, C–C, C–H, B–H, N–H da Tabela 8.6 (p. 265) saíram com dígitos invertidos no OCR; não conferidos na imagem."
+    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 265 (Tabela 8.6; dados de N. N. Greenwood e A. Earnshaw, Chemistry of the Elements, Pergamon, 1984, p. 238)",
+    "benzeno": {
+     "ponto_fusao_C": 6,
+     "ponto_ebulicao_C": 80,
+     "densidade_g_cm3_no_pf": 0.81,
+     "tensao_superficial_N_m_no_pf": 0.031,
+     "momento_dipolar": 0,
+     "distancia_anel_pm": 142,
+     "distancia_CH_pm": 108
+    },
+    "borazina": {
+     "ponto_fusao_C": -57,
+     "ponto_ebulicao_C": 55,
+     "densidade_g_cm3_no_pf": 0.81,
+     "tensao_superficial_N_m_no_pf": 0.0311,
+     "momento_dipolar": 0,
+     "distancia_anel_pm": 144,
+     "distancia_BH_pm": 120,
+     "distancia_NH_pm": 102
+    },
+    "observacao": "Valores conferidos na imagem da Tabela 8.6 (p. 265 do Miessler 5ª ed. pt-BR)."
    },
    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 265",
    "revisao": "ia"

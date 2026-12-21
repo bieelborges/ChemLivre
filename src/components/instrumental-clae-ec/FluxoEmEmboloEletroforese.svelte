@@ -103,7 +103,7 @@
     </figcaption>
   </figure>
   <p class="leitura" role="status">{leitura}</p>
-  <p class="rodape">Livro: EOF ≈ 5 cm/min em pH 8, 50 cm e 25 kV (Inst5, p. 689); ordem cátions, neutros juntos, ânions (Fig. 30-4, p. 690); N = μV/(2D), 100 mil a 200 mil pratos (p. 688–689). Raios hidratados, D, a rampa de pH 3 a 8 e a micela são exemplo nosso. Segurança da alta tensão: [PENDENTE_FONTE].</p>
+  <p class="rodape">Livro: EOF ≈ 5 cm/min em pH 8, 50 cm e 25 kV (Inst5, p. 689); ordem cátions, neutros juntos, ânions (Fig. 30-4, p. 690); N = μV/(2D), 100 mil a 200 mil pratos (p. 688–689). Raios hidratados, D, a rampa de pH 3 a 8 e a micela são didáticos. Alta tensão: intertravamento na porta e aterramento (Agilent CE / Beckman P/ACE).</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

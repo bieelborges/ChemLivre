@@ -2,7 +2,7 @@
   // ============================================================
   // InjetorSplitSplitless.svelte — cena 3 do M20: injetor com divisor de amostra (split). A amostra vaporiza instantaneamente (porta ~50 °C acima do ponto de ebulição
   //   do componente menos volátil) e só uma fração conhecida entra no capilar (Inst5, Seção 27B-2, p. 622, Fig. 27-3; Fund8, p. 961: 1:100 a 1:500).
-  //   Splitless e on-column: [PENDENTE_FONTE] (nada aqui os descreve). Volume injetado (1 µL) e vazão da coluna (1,0 mL/min): exemplo nosso.
+  //   Splitless e on-column: Shimadzu Nexis GC-2030 Manual, p. 305 e 307. Volume injetado (1 µL) e vazão da coluna (1,0 mL/min): exemplo nosso.
   // Interação: um passo com a vazão de ventilação do divisor. Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';

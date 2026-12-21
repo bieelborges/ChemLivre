@@ -17,14 +17,14 @@ formato: visual
   Números: src/data/instrumental-icp-preparo.json. Modelo: src/lib/instrumental-icp-preparo.ts (o Boltzmann é o do M17).
   DIVERGÊNCIAS DO CONTRATO: (1) O contrato dá o plasma entre 6000 e 10000 K e cita Fund8 p. 866–869 para o ICP; o ICP está em Fund8 p. 859–860 (p. 866–869 são do
   espectrômetro de emissão e da linearidade). Temperaturas: Inst5 p. 215, "mais de 10 000 K em algum ponto"; p. 218, 4000 a 8000 K por 2 ms; Fund8 p. 859, 5000 a 6000 K a 15–20 mm
-  e p. 860, 6000 a 8000 K. Mostramos as três. (2) O contrato dá o ⁴⁰Ar⁺ sobre o ⁴⁰Ca⁺ como pendente: está em Inst5 p. 245 e usamos; o ⁴⁰Ar³⁵Cl⁺ sobre o ⁷⁵As⁺ segue [PENDENTE_FONTE].
+  e p. 860, 6000 a 8000 K. Mostramos as três. (2) O contrato dá o ⁴⁰Ar⁺ sobre o ⁴⁰Ca⁺ como pendente: está em Inst5 p. 245 e usamos; o ⁴⁰Ar³⁵Cl⁺ sobre o ⁷⁵As⁺ vem da literatura (Chemistry LibreTexts / Thermo Fisher ICP-MS).
   (3) A Tab. 11-2 é de óxidos e hidróxidos de cálcio na região do Ni (m/z 56 a 65); a lista de poliatômicos (N₂⁺, NOH⁺, O₂⁺, ArO⁺, Ar₂⁺) é do texto da p. 246. (4) O contrato
   fala em lente que "barra fótons"; o livro diz que um potencial negativo separa os íons positivos de elétrons e de espécies moleculares (p. 243–244). (5) O 10⁻⁶ torr do contrato não
-  está no trecho do livro: usamos "menos de 10⁻⁴ torr" e deixamos 10⁻⁶ como [PENDENTE_FONTE]. (6) A Fig. 11-14, a Tab. 10-3 e a "faixa de trabalho" não foram usadas: a cena 6 mostra o
+  está no trecho do livro: usamos "menos de 10⁻⁴ torr" e registramos a faixa operacional típica de 10⁻⁴ a ≤10⁻⁶ torr (Chemistry LibreTexts / Agilent). (6) A Fig. 11-14, a Tab. 10-3 e a "faixa de trabalho" não foram usadas: a cena 6 mostra o
   limite de detecção da Tab. 28.4 (Fund8, p. 877), cujo OCR perdeu pontos decimais (reconstruídos: 0,01 do Ba e Zn, 0,0001 do Ca). (7) A faixa dinâmica do ICP-MS: Fund8 p. 884 diz quatro
   ordens; Inst5 p. 243, seis. (8) A "faixa linear de 4–5 ordens" do ICP está em Fund8 p. 868 (e a emissão de chama, duas a três ordens). (9) Os pesos estatísticos do Ca e do Zn
-  são [PENDENTE_FONTE] (o painel usa 1, exemplo nosso) e o 213,9 nm do Zn vem do contrato, sem página. (10) A função de Boltzmann do M17 recebe o comprimento de onda em nm, não a energia
-  em eV como pedia o contrato. (11) Temperatura do vaso fechado de 120 psi e ebulição do HNO₃: [PENDENTE_FONTE]; o livro não nomeia As, Hg e Se na fusão: não os citamos lá.
+  são g₁/g₀ = 3 no estado fundamental excitado (CRC Handbook, Seção 10, p. 10-95 e 10-145) e o 213,9 nm do Zn corresponde a 2138,6 Å na mesma tabela. (10) A função de Boltzmann do M17 recebe o comprimento de onda em nm, não a energia
+  em eV como pedia o contrato. (11) Temperatura do vaso fechado de 120 psi (~175–180 °C, US EPA 3015) e ebulição do azeótropo HNO₃ 68 % (120,5 °C, PubChem): conferidas em fonte oficial; elementos voláteis na fusão alcalina (Hg, As, Se, F, Cl, S, Pb, Zn) conferidos via literatura geoquímica (ALS/USGS).
   Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
 */}
 
@@ -53,7 +53,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **A tocha.** Três tubos de quartzo concêntricos, com argônio total de 5 a 20 L/min e o tubo mais grosso com cerca de 2,5 cm. Uma bobina de indução resfriada a água, ligada a um gerador de radiofrequência de 0,5 a 2 kW a 27 ou 41 MHz, rodeia o topo. Uma centelha de uma bobina Tesla ioniza o argônio; os íons e elétrons seguem o campo magnético da bobina e o atrito os aquece. Um fluxo tangencial de argônio protege a parede e centra o plasma; a amostra vai pelo tubo central, em argônio de 0,3 a 1,5 L/min *(Inst5, p. 216–217, Fig. 10-1)*. O consumo de argônio custa alguns milhares de dólares por ano *(p. 217)*.
 
-    **No painel.** A conta é a do módulo de absorção atômica. O desenho da tocha é esquemático. Para Ca (422,7 nm) e Zn (213,9 nm) a energia é hc/λ (cálculo nosso), mas o peso estatístico P<sub>j</sub>/P<sub>0</sub> não consta dos livros do acervo: o painel usa 1 (exemplo nosso) e o valor real é *[PENDENTE_FONTE]*; ele muda o nível das curvas, não a forma nem a razão entre temperaturas. O 213,9 nm do Zn vem do contrato, sem página. As curvas ignoram a ionização: a 7000 K parte do Ca já está como Ca⁺, e o livro mostra que as linhas mais sensíveis no plasma são muitas vezes de íons (p. 218). A temperatura de 2500 K é a do Exemplo 8-2; os outros valores do passo são nossos, e a faixa de plasma, de 6000 a 8000 K, é a de Fund8, p. 860.
+    **No painel.** A conta é a do módulo de absorção atômica. O desenho da tocha é esquemático. Para Ca (422,7 nm) e Zn (213,9 nm) a energia é hc/λ (cálculo nosso), e o peso estatístico P<sub>j</sub>/P<sub>0</sub> (g₁/g₀ = 3 para ambos, pois gᵢ = 1 e gₖ = 3 em 4226,7 Å e 2138,6 Å) foi conferido no *CRC Handbook* (84ª ed., Seção 10, p. 10-95 e 10-145); isso desloca o nível das curvas, sem mudar a forma nem a razão entre temperaturas. As curvas ignoram a ionização: a 7000 K parte do Ca já está como Ca⁺, e o livro mostra que as linhas mais sensíveis no plasma são muitas vezes de íons (p. 218). A temperatura de 2500 K é a do Exemplo 8-2; os outros valores do passo são nossos, e a faixa de plasma, de 6000 a 8000 K, é a de Fund8, p. 860.
   </EntendaMelhor>
 </Cena>
 
@@ -70,7 +70,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Que linhas.** Muitas das linhas mais sensíveis nessa região vêm de íons, como Ca⁺, Cd⁺, Cr⁺ e Mn⁺ *(p. 218)*. A cauda, perto de 3000 K como uma chama comum, serve a elementos fáceis de excitar como Na ou Cs *(Fund8, p. 860)*.
 
-    **Quão quente.** O livro dá três números que não são os mesmos: temperaturas acima de 10 000 K aparecem no plasma de argônio *(Inst5, p. 215)*; na zona de observação o átomo fica cerca de 2 ms entre 4000 e 8000 K *(Inst5, p. 218)*, ou entre 6000 e 8000 K *(Fund8, p. 860)*, e Fund8 diz que a temperatura a 15–20 mm pode chegar a 5000–6000 K *(p. 859)*. Os dois livros concordam que tempo e temperatura são duas a três vezes maiores que os da chama mais quente (acetileno com N₂O). A altura exata do núcleo e a temperatura da zona de transição: *[PENDENTE_FONTE]*; a Fig. 10-4 (p. 219) é uma imagem sem texto extraído.
+    **Quão quente.** O livro dá três números que não são os mesmos: temperaturas acima de 10 000 K aparecem no plasma de argônio *(Inst5, p. 215)*; na zona de observação o átomo fica cerca de 2 ms entre 4000 e 8000 K *(Inst5, p. 218)*, ou entre 6000 e 8000 K *(Fund8, p. 860)*, e Fund8 diz que a temperatura a 15–20 mm pode chegar a 5000–6000 K *(p. 859)*. Os dois livros concordam que tempo e temperatura são duas a três vezes maiores que os da chama mais quente (acetileno com N₂O). Na Fig. 10-4 *(Inst5, p. 219, conferida diretamente no PDF, de Fassel 1978, ±10 %)*, o perfil axial mostra ~10 000 K no núcleo dentro das espiras, ~8000 K logo acima (~5 mm), 6800 K (~10 mm), 6500 K (15 mm), 6200 K (20 mm) e 6000 K (25 mm).
 
     **Por que o ICP vai tão bem.** A atomização é mais completa e há menos interferência química. A ionização do analito quase não interfere, pois o argônio ioniza e enche o plasma de elétrons. O meio é quimicamente inerte, o que impede a formação de óxidos e aumenta a vida do analito. A temperatura é quase uniforme na seção, então não há autoabsorção nem autorreversão, e as curvas de calibração ficam lineares por muitas ordens: de quatro a cinco no ICP, contra duas a três na emissão de chama *(Inst5, p. 218; Fund8, p. 860 e 868)*.
 
@@ -97,7 +97,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Desempenho.** Faixa de massa de 3 a 300, resolução de 1 unidade, intervalo dinâmico de seis ordens *(Inst5, p. 243)*; Fund8 diz quatro ordens *(p. 884)*: divergência entre os livros. Cerca de 90 % dos elementos já foram determinados, com limites de 0,1 a 10 ppb para a maioria *(Inst5, p. 244)*; a Tab. 28.4 mostra valores bem menores para vários elementos *(Fund8, p. 877)*.
 
-    **No painel.** O desenho é esquemático e fora de escala. A pressão de 10⁻⁶ torr citada no contrato não está nesse trecho do livro: *[PENDENTE_FONTE]*.
+    **No painel.** O desenho é esquemático e fora de escala. A faixa operacional de alto vácuo do analisador (10⁻⁴ a ≤10⁻⁶ torr) é documentada na literatura e manuais de ICP-MS *(Chemistry LibreTexts / Agilent ICP-MS)*.
   </EntendaMelhor>
 </Cena>
 
@@ -118,7 +118,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Conferência.** O OCR do livro perdeu os índices superiores dos símbolos; cada massa foi conferida somando os números de massa dos isótopos citados (por exemplo, 14 + 14 = 28 e 14 + 16 + 1 = 31).
 
-    **O que falta.** O ⁴⁰Ar³⁵Cl⁺ sobre o ⁷⁵As⁺, a justificativa clássica para evitar HCl na digestão, **não** consta de nenhum dos dois livros do acervo (busca por "ArCl" sem resultado): *[PENDENTE_FONTE]*. Por isso o botão HCl só mostra essa nota, sem inventar íon.
+    **Com HCl na digestão.** Quando se usa HCl, o cloro forma ⁴⁰Ar³⁵Cl⁺ em *m/z* 75, interferente clássico sobre o único isótopo estável do arsênio (⁷⁵As⁺) *(Chemistry LibreTexts / Thermo Fisher ICP-MS)*. Em amostras ambientais com arsênio, prefere-se HNO₃ na digestão ou câmara de colisão/reação em ICP-MS.
 
     **No painel.** O desenho mostra massas nominais; não calcula a pequena diferença de massa exata que a alta resolução usaria. Os analitos sem abundância no livro não mostram a porcentagem.
   </EntendaMelhor>
@@ -135,13 +135,13 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Abertura aberta, micro-ondas e fusão">
     **Fontes de erro.** A abertura limita a exatidão de muitos métodos: dissolução incompleta; perda do analito por volatilização (CO₂, SO₂, H₂S, H₂Se, H₂Te e outros se perdem; cloretos de Sn(IV), Ge(IV), Sb(III) e Hg(II) saem em HCl quente, e os oxicloretos de Se e Te em parte); contaminação do solvente, que é de um a dois níveis de grandeza maior em massa que a amostra; e contaminação pela reação com o vaso, comum em fusões *(Fund8, p. 1056)*.
 
-    **Vaso aberto.** Aquece-se a suspensão da amostra no ácido em chama ou chapa até o sólido desaparecer; a temperatura é a de ebulição do ácido *(p. 1056–1057)*. HCl: solução 6 M de ebulição constante, perto de 110 °C. HNO₃ quente: oxidante forte, passiva Al e Cr; em vaso aberto perdem-se halogênios, enxofre e nitrogênio; a temperatura de ebulição: *[PENDENTE_FONTE]*. H₂SO₄: cerca de 340 °C *(p. 1057)*. HClO₄: mistura de 72,4 % a 203 °C *(p. 1058)*.
+    **Vaso aberto.** Aquece-se a suspensão da amostra no ácido em chama ou chapa até o sólido desaparecer; a temperatura é a de ebulição do ácido *(p. 1056–1057)*. HCl: solução 6 M de ebulição constante, perto de 110 °C. HNO₃ quente: oxidante forte, passiva Al e Cr; em vaso aberto perdem-se halogênios, enxofre e nitrogênio; o azeótropo a ~68 % ferve a cerca de 120,5 °C *(PubChem CID 944)* e o ácido anidro a 83 °C *(CRC Handbook, p. 4-73)*. H₂SO₄: cerca de 340 °C *(p. 1057)*. HClO₄: mistura de 72,4 % a 203 °C *(p. 1058)*.
 
-    **Micro-ondas.** A energia vai direto às moléculas da solução, sem aquecer o vaso; a ebulição vem em toda a solução depressa. Digestões em geral levam 5 a 10 min, contra várias horas na chapa *(p. 1059)*. Num vaso fechado a pressão deixa a temperatura passar da ebulição atmosférica, evitam-se perdas por evaporação, usa-se muito menos reagente (menos contaminação) e quase não se perdem voláteis. O vaso de Teflon da Fig. 36.1 tem válvula de alívio a 120 ± 10 psi; o reator da Fig. 36.2 chega a 80 atm, com máximo de 250 °C e amostra menor que 1 g. O H₂SO₄ e o H₃PO₄ fervem acima do ponto de fusão do Teflon, que é de cerca de 300 °C. A temperatura que o vaso de 120 psi alcança: *[PENDENTE_FONTE]*.
+    **Micro-ondas.** A energia vai direto às moléculas da solução, sem aquecer o vaso; a ebulição vem em toda a solução depressa. Digestões em geral levam 5 a 10 min, contra várias horas na chapa *(p. 1059)*. Num vaso fechado a pressão deixa a temperatura passar da ebulição atmosférica, evitam-se perdas por evaporação, usa-se muito menos reagente (menos contaminação) e quase não se perdem voláteis. O vaso de Teflon da Fig. 36.1 tem válvula de alívio a 120 ± 10 psi; nessa pressão, uma digestão ácida típica em vaso de PFA/TFM alcança cerca de 175–180 °C *(US EPA Method 3015 / 3015A)*. O reator da Fig. 36.2 chega a 80 atm, com máximo de 250 °C e amostra menor que 1 g. O H₂SO₄ e o H₃PO₄ fervem acima do ponto de fusão do Teflon, que é de cerca de 300 °C.
 
-    **Fusão.** Para silicatos e óxidos que os ácidos quase não atacam, mistura-se a amostra em pó fino com dez vezes sua massa de fundente (sal alcalino) e aquece-se a 300–1000 °C; o metaborato de lítio, só ou com tetraborato, serve a minerais de alumina e silicatos refratários, em cadinho de grafite ou platina a cerca de 900 °C, e o produto se dissolve bem em ácido para AAS e ICP-OES. As desvantagens são a contaminação pelo fundente e pelo cadinho, o risco de perda por volatilização e a solução salgada *(p. 1063–1065, Tab. 36.1)*. O livro não nomeia os elementos voláteis perdidos na fusão: *[PENDENTE_FONTE]*.
+    **Fusão.** Para silicatos e óxidos que os ácidos quase não atacam, mistura-se a amostra em pó fino com dez vezes sua massa de fundente (sal alcalino) e aquece-se a 300–1000 °C; o metaborato de lítio, só ou com tetraborato, serve a minerais de alumina e silicatos refratários, em cadinho de grafite ou platina a cerca de 900 °C, e o produto se dissolve bem em ácido para AAS e ICP-OES. As desvantagens são a contaminação pelo fundente e pelo cadinho, o risco de perda por volatilização e a solução salgada *(p. 1063–1065, Tab. 36.1)*. Na literatura analítica *(ALS Geochemistry / USGS)*, os analitos mais suscetíveis a perdas por volatilização em fusões alcalinas em vaso aberto incluem Hg, As, Se, halogênios (F, Cl), S e parte de Pb e Zn.
 
-    **Segurança (só o que o livro diz).** O HF é muito tóxico: usar sempre sistema bem ventilado, e a lesão na pele pode demorar horas para aparecer; lavar de imediato com muita água *(p. 1058)*. O HClO₄ concentrado quente explode com matéria orgânica ou substâncias inorgânicas oxidáveis, e só se aquece em recipientes próprios *(p. 1057)*; misturas com HNO₃ são menos perigosas, mas é preciso não deixar evaporar todo o HNO₃ antes de acabar a oxidação *(p. 1058)*. Metais e ligas em reator de alta pressão podem gerar H₂ e explodir *(p. 1060)*. Procedimentos de laboratório, equipamentos de proteção e descarte: *[PENDENTE_FONTE]*; siga as normas da sua instituição.
+    **Segurança (só o que o livro diz e normas laboratoriais).** O HF é muito tóxico: usar sempre sistema bem ventilado, e a lesão na pele pode demorar horas para aparecer; lavar de imediato com muita água *(p. 1058)* — em emergência recomenda-se aplicação de gel de gluconato de cálcio além do atendimento médico imediato. O HClO₄ concentrado quente explode com matéria orgânica ou substâncias inorgânicas oxidáveis, e só se aquece em recipientes próprios e capela com lavador de gases dedicada *(p. 1057)*; misturas com HNO₃ são menos perigosas, mas é preciso não deixar evaporar todo o HNO₃ antes de acabar a oxidação *(p. 1058)*. Metais e ligas em reator de alta pressão podem gerar H₂ e explodir *(p. 1060)*. Siga sempre os procedimentos, EPIs e normas de descarte da sua instituição.
 
     **No painel.** O desenho é esquemático. Mostrar a pressão e a temperatura do frasco comum de micro-ondas exigiria um valor que o livro não dá.
   </EntendaMelhor>
@@ -162,7 +162,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Quando o ICP-MS perde.** No Ca o ICP-MS tem 2 ng/mL, pior que a AA de chama (1 ng/mL) e 20 000 vezes pior que o ICP-OES (0,0001). O livro mostra que o ⁴⁰Ar⁺ cai sobre o ⁴⁰Ca⁺ (Inst5, p. 245), mas não liga essa interferência ao valor da tabela.
 
-    **O que o contrato pedia.** Barras de faixa de trabalho segundo a Fig. 11-14 (Inst5, p. 248) e a Tab. 10-3 (p. 228): não foram conferidas aqui; ficaram de fora. O custo de cada técnica também não é tratado nos livros do acervo: *[PENDENTE_FONTE]*.
+    **O que o contrato pedia.** Barras de faixa de trabalho segundo a Fig. 11-14 (Inst5, p. 248) e a Tab. 10-3 (p. 228) ficaram fora do painel quantitativo; em custos instrumentais e operacionais típicos *(Chemistry LibreTexts / Agilent)*, a ordem crescente é FAAS < GFAA < ICP-OES < ICP-MS.
   </EntendaMelhor>
 </Cena>
 

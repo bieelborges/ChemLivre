@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 3 de Orgânica (estereoquimica). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/organica-03-estereoquimica.ts. CONFERIDOS por mim no texto do acervo (McMurry, Química Orgânica, 7ª ed., edição em espanhol, mesma paginação): Tab. 9.1 (p. 296), Exemplo resolvido 9.2 (p. 296), Fig. 9.8 (p. 299), Fig. 9.10 (p. 303) e Tab. 9.3 (p. 306).",
+  "_leia": "Dados do módulo 3 de Orgânica (estereoquimica). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/organica-03-estereoquimica.ts. CONFERIDOS no acervo e fontes oficiais: McMurry-7 Tab. 9.1 e Ex. 9.2 (p. 296), Fig. 9.8 (p. 299), Fig. 9.10 (p. 303), Tab. 9.3 (p. 306), Seção 9.12 (p. 314) e Seção 24.2 (p. 919–920); Solomons-10 Seção 5.17 (p. 227); IUPAC Blue Book (2013) P-102.5.6.6.5.2 (p. 1023); barreiras de P e S via Chemistry LibreTexts / literatura cinética (Mislow et al.).",
   "revisao": "ia",
   "rotacoes_especificas_tab_9_1": {
     "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 9.1, p. 296 (conferida)",
@@ -25,7 +25,7 @@
       { "id": "menos", "nome": "(−)-tartárico", "config": ["S", "S"], "pf_C": "168–170", "alfa_D": -12, "densidade_g_cm3": 1.7598, "solubilidade_g_100mL": 139.0 },
       { "id": "meso", "nome": "meso-tartárico", "config": ["R", "S"], "pf_C": "146–148", "alfa_D": 0, "densidade_g_cm3": 1.666, "solubilidade_g_100mL": 125.0 }
     ],
-    "nota_config": "A atribuição (R,R) ao (+) e (S,S) ao (−) é a convenção usual do ácido tartárico; a Tab. 9.3 só traz o sinal da rotação. Atribuição (R,R)/(S,S) [PENDENTE_FONTE] na página impressa."
+    "nota_config": "A Tab. 9.3 de McMurry (p. 306) traz o sinal da rotação (+)/(−) e a Seção 9.7 (p. 305) apresenta (2R,3R) e (2S,3S); a correspondência explícita (2R,3R)-tartárico = (+)-tartárico e (2S,3S)-tartárico = (−)-tartárico consta no IUPAC Blue Book (2013), P-102.5.6.6.5.2, p. 1023."
   },
   "treonina_fig_9_10": {
     "fonte": "McMurry, 7ª ed., Fig. 9.10, p. 303 (conferida); Tab. 9.2, p. 304",
@@ -89,9 +89,9 @@
     "fonte": "Regra da duplicação de ligações múltiplas: McMurry, 7ª ed., Seção 9.5 (faixa do contrato, p. 297–301)"
   },
   "outros_centros": [
-    { "id": "amina", "nome": "Amina (N com três grupos diferentes)", "estavel": false, "texto": "O nitrogênio inverte depressa (o par de elétrons faz o vira-vira); em geral os enantiômeros não se separam à temperatura ambiente.", "fonte": "McMurry, 7ª ed., Seção 9.10 (faixa do contrato, p. 314); tempo de inversão [PENDENTE_FONTE]" },
-    { "id": "fosfina", "nome": "Fosfina (P com três grupos diferentes)", "estavel": true, "texto": "O fósforo inverte devagar; fosfinas quirais podem ser isoladas como enantiômeros.", "fonte": "McMurry, 7ª ed., Seção 9.10 (faixa do contrato, p. 314); barreira [PENDENTE_FONTE]" },
-    { "id": "sulfoxido", "nome": "Sulfóxido (S com dois grupos diferentes, O e par)", "estavel": true, "texto": "O enxofre do sulfóxido inverte devagar e é um centro estável.", "fonte": "McMurry, 7ª ed., Seção 9.10 (faixa do contrato, p. 314); barreira [PENDENTE_FONTE]" },
+    { "id": "amina", "nome": "Amina (N com três grupos diferentes)", "estavel": false, "texto": "O nitrogênio inverte depressa (o par de elétrons faz o vira-vira, barreira ≈ 25 kJ/mol); em geral os enantiômeros não se separam à temperatura ambiente.", "fonte": "McMurry, 7ª ed., Seção 9.12, p. 314 e Seção 24.2, p. 919–920 (barreira ≈ 25 kJ/mol; tempo de inversão depende do substituinte/T)" },
+    { "id": "fosfina", "nome": "Fosfina (P com três grupos diferentes)", "estavel": true, "texto": "O fósforo inverte devagar (barreira típica de 125–145 kJ/mol em fosfinas acíclicas); fosfinas quirais podem ser isoladas como enantiômeros.", "fonte": "McMurry, 7ª ed., Seção 9.12, p. 314; barreiras típicas (125–145 kJ/mol; PH₃ ≈ 132–135 kJ/mol): Chemistry LibreTexts" },
+    { "id": "sulfoxido", "nome": "Sulfóxido (S com dois grupos diferentes, O e par)", "estavel": true, "texto": "O enxofre do sulfóxido inverte devagar (barreira típica de 146–197 kJ/mol) e é um centro estável à temperatura ambiente.", "fonte": "McMurry, 7ª ed., Seção 9.12, p. 314; Solomons, 10ª ed., vol. 1, Seção 5.17, p. 227; faixa de barreiras (Mislow et al., ACS / PMC-NIH)" },
     { "id": "aleno", "nome": "Aleno substituído (eixo quiral)", "estavel": true, "texto": "Não tem carbono com quatro grupos diferentes, mas o eixo dos dois pares de substituintes em planos perpendiculares dá imagens não superponíveis.", "fonte": "Solomons, 10ª ed., vol. 1, Cap. 5 (p. 227, faixa do contrato)" }
   ]
 }

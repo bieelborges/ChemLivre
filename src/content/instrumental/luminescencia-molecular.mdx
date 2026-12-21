@@ -18,8 +18,8 @@ formato: visual
   Números: src/data/instrumental-luminescencia.json. Modelo: src/lib/instrumental-luminescencia.ts.
   DIVERGÊNCIAS DO CONTRATO: (1) O Inst5 (p. 329) diz que a reta F ≈ 2,303·K′·P₀·ε·b·c tem erro máximo de 0,13 % para A < 0,05; a conta exata de 1 − 10^(−A) contra 2,303·A dá ≈ 5,9 % em A = 0,05
   (0,13 % só em A ≈ 0,0011). Os testes e o painel usam a nossa conta; o número do livro fica registrado como divergência. (2) Relaxação vibracional: Inst5 p. 324 diz 10⁻¹⁵ s ou menos; Fund8 Fig. 27.1 diz
-  10⁻¹¹ a 10⁻¹⁰ s; adotamos o Fund8. (3) Φ da quinina (0,55) e da fluoresceína (0,9): [PENDENTE_FONTE]; o livro diz só "próximo da unidade" para a fluoresceína. (4) O tempo do cruzamento intersistemas não
-  está tabelado: [PENDENTE_FONTE]. (5) Tab. 15-1: valores lidos do OCR (iodobenzeno = 0). (6) São NOSSOS: as constantes de velocidade do modelo, os fatores de átomo pesado, O₂ e 77 K, o espectro esquemático,
+  10⁻¹¹ a 10⁻¹⁰ s; adotamos o Fund8. (3) Φ da quinina (0,546 em H₂SO₄ 0,05–0,5 M) e da fluoresceína (≈ 0,92–0,95 em NaOH 0,1 M): conferidos em IUPAC Technical Report (Brouwer 2011). (4) O tempo do cruzamento intersistemas
+  (10⁻¹¹ a 10⁻³ s): conferido em Chemistry LibreTexts (Jablonski Diagrams). (5) Tab. 15-1: valores lidos do OCR (iodobenzeno = 0). (6) São NOSSOS: as constantes de velocidade do modelo, os fatores de átomo pesado, O₂ e 77 K, o espectro esquemático,
   a janela central do detector a 90°, kQ = 10¹⁰ L mol⁻¹ s⁻¹, o ruído de escuro e a curva da quimiluminescência. O triptofano (Φ 0,20; τ₀ 2,6 ns) é de Atkins p. 849.
   Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
 */}
@@ -49,14 +49,14 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Rigidez, átomo pesado, O₂ e temperatura.** Fluoreno e difenil têm Φ perto de 1,0 e 0,2: a ponte –CH₂– trava os anéis, e a moleza do difenil aumenta a conversão interna *(p. 328)*. Átomos pesados (Br, I) e solutos paramagnéticos, como o O₂, favorecem o cruzamento intersistemas *(p. 326 e 328–329)*; menos colisões (baixa temperatura, alta viscosidade) aumentam a fluorescência *(p. 325 e 328)*.
 
-    **No painel.** As constantes de velocidade, os fatores das chaves e o desenho dos espectros são exemplo nosso, calibrados para reproduzir Φ ≈ 0,2 e ≈ 1,0; a ordem de grandeza de kf (7,7 × 10⁷ s⁻¹) vem do triptofano em água *(Atkins, p. 849)*. Os Φ da quinina e da fluoresceína não estão nos livros do acervo: *[PENDENTE_FONTE]*.
+    **No painel.** As constantes de velocidade, os fatores das chaves e o desenho dos espectros são exemplo nosso, calibrados para reproduzir Φ ≈ 0,2 e ≈ 1,0; a ordem de grandeza de kf (7,7 × 10⁷ s⁻¹) vem do triptofano em água *(Atkins, p. 849)*. Padrões clássicos de referência: quinina em H₂SO₄ (Φ ≈ 0,546) e fluoresceína em NaOH 0,1 M (Φ ≈ 0,92–0,95) *(IUPAC Technical Report, Brouwer 2011)*.
   </EntendaMelhor>
 </Cena>
 
 <Cena id="singleto-tripleto-e-escalas-de-tempo" titulo="Por que a fosforescência dura de milissegundos a segundos">
   <SingletoTripletoETempos
     client:visible
-    descricao="Duas figuras. À esquerda, três caixas, cada uma com dois orbitais, um baixo e um alto, e as setas de spin dos dois elétrons: S0 com ambos no orbital baixo e spins opostos, S1 com um elétron em cada orbital e spins opostos, T1 com um elétron em cada orbital e spins paralelos. O processo escolhido tem a caixa de partida e a de chegada realçadas. À direita, uma escala de tempo em potências de dez, de 10 elevado a menos 15 segundos a 1 segundo, com uma barra para cada um dos seis processos; a absorção é a mais rápida e a fosforescência, de 10 elevado a menos 4 a 10 segundos, a mais lenta. O cruzamento intersistemas aparece sem barra, com a indicação de falta de fonte. Um passo percorre os seis processos e o texto diz se muda o spin, se emite luz e o tempo."
+    descricao="Duas figuras. À esquerda, três caixas, cada uma com dois orbitais, um baixo e um alto, e as setas de spin dos dois elétrons: S0 com ambos no orbital baixo e spins opostos, S1 com um elétron em cada orbital e spins opostos, T1 com um elétron em cada orbital e spins paralelos. O processo escolhido tem a caixa de partida e a de chegada realçadas. À direita, uma escala de tempo em potências de dez, de 10 elevado a menos 15 segundos a 1 segundo, com uma barra para cada um dos seis processos; a absorção é a mais rápida e a fosforescência, de 10 elevado a menos 4 a 10 segundos, a mais lenta. Um passo percorre os seis processos e o texto diz se muda o spin, se emite luz e o tempo."
   />
   <Legenda>
     Percorra os processos. Os que mantêm os spins emparelhados são rápidos; os que invertem um spin (cruzamento intersistemas e <Termo id="cruzamento-intersistemas">fosforescência</Termo>) são proibidos e lentos: nanossegundos contra até segundos.
@@ -66,7 +66,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Quanto dura cada coisa.** A absorção leva 10⁻¹⁵ s *(Fund8, Fig. 27.1, p. 838)*; a relaxação vibracional, 10⁻¹¹ a 10⁻¹⁰ s, e a conversão interna entre estados eletrônicos, cerca de 10⁻¹² s *(p. 838)*. O Inst5 dá 10⁻¹⁵ s ou menos para a relaxação *(p. 324)*: é uma divergência entre os livros e adotamos o Fund8. A fluorescência de uma transição π → π* tem tempo de vida intrínseco de 10⁻⁹ a 10⁻⁷ s *(Inst5, p. 326)*; a fosforescência, de 10⁻⁴ a 10 s ou mais *(p. 326)*.
 
-    **O cruzamento intersistemas.** É o processo em que o spin de um elétron excitado se inverte e a multiplicidade muda; é mais provável quando os níveis vibracionais dos dois estados se interpenetram *(p. 326)*. O livro não dá um tempo para ele: *[PENDENTE_FONTE]*, e o painel não desenha barra.
+    **O cruzamento intersistemas.** É o processo em que o spin de um elétron excitado se inverte e a multiplicidade muda; é mais provável quando os níveis vibracionais dos dois estados se interpenetram *(Inst5, p. 326)*. A escala de tempo típica vai de 10⁻¹¹ a 10⁻³ s, dependendo do acoplamento spin–órbita *(Chemistry LibreTexts, Jablonski Diagrams)*.
 
     **Por que só a frio.** A conversão externa e a interna competem tão bem com a fosforescência que ela costuma ser vista só a baixa temperatura, em meio muito viscoso ou com moléculas adsorvidas num sólido *(p. 326)*. Veja a chave de 77 K na cena 1.
   </EntendaMelhor>

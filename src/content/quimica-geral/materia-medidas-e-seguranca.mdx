@@ -13,7 +13,7 @@ formato: visual
   Fontes: [Rus1] Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 1: Seção 1.3 p. 22–28 (matéria, substâncias puras, misturas, fases),
   Seção 1.4 p. 29–31 (transformações), Seção 1.5 p. 32–35 (temperatura), Seção 1.6 p. 37–43 (exatidão, precisão, algarismos significativos), Seção 1.7 p. 43–46 (SI, prefixos, Tab. 1.5 p. 46),
   Seção 1.8 p. 46–55 (análise dimensional e densidade); [Bra1] Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC), Cap. 1: SI p. 9–10, densidade p. 15–17 (Ex. 1.6 e 1.7, p. 16).
-  GHS / ABNT NBR 14725, tolerâncias de vidraria (ISO 385/648/4788), densidades da água, do etanol e do diclorometano, e regras de segregação: [PENDENTE_FONTE].
+  UN GHS / ABNT NBR 14725:2023 e PubChem (pictogramas); ISO 385, 648 e 4788 e Skoog 8ª ed., p. 22, 40–41 (vidraria e balança); CRC Handbook, 84ª ed., p. 3-170, 3-256 e 6-5 (densidades). Regras de segregação: norma institucional local ([PENDENTE_FONTE]).
   Números: src/data/quimica-geral-01-materia-medidas-ghs.json. Modelo: src/lib/quimica-geral-01-materia-medidas-ghs.ts.
   DECISÕES: (1) a âncora mostra só os três níveis de Johnstone; a leitura de menisco e o GHS ficam nas cenas 4 a 6, cada uma com sua figura (o contrato pedia duas abas na âncora).
   (2) A cor de área (acidos) é emprestada, a definir pelo Gabriel. (3) Sem TeX no MDX: fórmulas em Unicode.
@@ -56,7 +56,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Propriedades intensivas, extensivas e a conta da densidade">
     **Intensiva × extensiva.** Massa e volume dependem da quantidade de amostra (extensivas); a razão entre eles, não (intensiva) *(Bra1, p. 15–17)*. Por isso a densidade ajuda a identificar um material.
 
-    **A conta.** Brady mostra uma barra de alumínio de 14,2 g e 5,26 cm³: d = 14,2 / 5,26 = 2,70 g cm⁻³ *(Ex. 1.6, p. 16)*; e o cobre, com 8,96 g cm⁻³, permite achar o volume de 3,14 g do metal *(Ex. 1.7, p. 16)*. Os valores de água, etanol e diclorometano estão `[PENDENTE_FONTE]` (CRC Handbook, 84ª ed.).
+    **A conta.** Brady mostra uma barra de alumínio de 14,2 g e 5,26 cm³: d = 14,2 / 5,26 = 2,70 g cm⁻³ *(Ex. 1.6, p. 16)*; e o cobre, com 8,96 g cm⁻³, permite achar o volume de 3,14 g do metal *(Ex. 1.7, p. 16)*. Os valores a 20 °C de água (0,998 g cm⁻³, p. 6-5), etanol (0,789 g cm⁻³, p. 3-256) e diclorometano (1,33 g cm⁻³, p. 3-170) vêm do *CRC Handbook*, 84ª ed. (arredondados a 3 algarismos).
 
     **Posição.** Entre líquidos que não se misturam, o mais denso fica embaixo. O etanol, por ser miscível, não forma camada. O volume de 10 cm³ do painel é exemplo nosso.
   </EntendaMelhor>
@@ -92,7 +92,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Operações.** Na soma e na subtração, vale o menor número de casas decimais (12,4 + 0,58 = 13,0). Na multiplicação e na divisão, vale o menor número de algarismos significativos (7,85 × 12,4 = 97,3) *(Rus1, p. 38–43)*. Fatores exatos, como 1 kg = 1000 g, não limitam o resultado.
 
-    **Vidraria.** As incertezas do painel (proveta ± 0,5 mL; bureta ± 0,05 mL; pipeta ± 0,02 mL; balança ± 0,0001 g) vêm do contrato do módulo e estão `[PENDENTE_FONTE]` (ISO 385, 648 e 4788); as leituras são exemplos nossos. O efeito da paralaxe é só qualitativo.
+    **Vidraria.** As incertezas do painel seguem o contrato didático do módulo e conferem com as normas ISO 4788 (proveta Classe A de 50/100 mL: ±0,50 mL), ISO 385 (bureta Classe A de 50 mL: ±0,050 mL; Skoog 8ª ed., p. 41), ISO 648 (pipeta Classe A de 10 mL: ±0,02 mL; a de 25 mL é ±0,03 mL, Skoog p. 40) e com o desvio típico de balança analítica (±0,1 mg = ±0,0001 g; Skoog 8ª ed., p. 22; resolução exata depende do modelo). As leituras são exemplos nossos, e o efeito da paralaxe é só qualitativo.
   </EntendaMelhor>
 </Cena>
 
@@ -105,9 +105,9 @@ import Questao from '../../components/questoes/Questao.astro';
     Os <Termo id="pictogramas-ghs">pictogramas do GHS</Termo> resumem o perigo do reagente em um símbolo. Eles não dizem tudo: a palavra de advertência e a ficha de segurança completam a leitura antes de usar o frasco.
   </Legenda>
   <EntendaMelhor titulo="GHS, rótulo e ficha de segurança">
-    **O sistema.** O GHS padroniza no mundo todo a classificação e a rotulagem de produtos químicos; no Brasil, a ABNT NBR 14725 o adota. A fonte oficial dos pictogramas, das palavras de advertência e dos códigos de perigo e de precaução está `[PENDENTE_FONTE]`: o módulo ainda não traz códigos H e P.
+    **O sistema.** O GHS padroniza no mundo todo a classificação e a rotulagem de produtos químicos (UNECE); no Brasil, a ABNT NBR 14725:2023 o adota. Os nove pictogramas seguem a definição oficial do UN GHS / ABNT NBR 14725:2023, e os reagentes foram conferidos no PubChem (o módulo ainda não exibe palavras de advertência nem códigos H e P).
 
-    **Desenhos.** Os glifos do painel são simplificados por nós e não substituem o rótulo oficial. Os exemplos de reagentes e as regras de descarte são ilustrativos e também aguardam fonte.
+    **Desenhos.** Os glifos seguem os arquivos oficiais da UNECE (CC0) e não substituem o rótulo completo do frasco. Os exemplos de reagentes vêm do PubChem, enquanto as orientações de descarte resumem práticas didáticas sujeitas à norma institucional.
   </EntendaMelhor>
 </Cena>
 
@@ -124,7 +124,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Exemplo.** Ao fim de uma prática com diclorometano e uma solução de Cu²⁺ em ácido nítrico diluído, o diclorometano vai ao frasco de halogenados (dentro da capela) e a solução de cobre vai ao frasco de metais pesados. Nunca neutralize a mistura num frasco fechado.
 
-    **Fonte.** As classes e incompatibilidades do painel resumem práticas comuns e estão `[PENDENTE_FONTE]`: confirme sempre o procedimento da sua instituição.
+    **Fonte.** As classes e incompatibilidades do painel resumem práticas comuns e estão `[PENDENTE_FONTE]` (norma institucional local): confirme sempre o procedimento da sua instituição.
   </EntendaMelhor>
 </Cena>
 
@@ -148,4 +148,6 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 - Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 1, p. 16–66.
 - Brady e Humiston, *Química Geral*, vol. 1, 2ª ed. (LTC), Cap. 1, p. 1–34.
-- GHS e ABNT NBR 14725; tolerâncias de vidraria (ISO 385, 648, 4788); *CRC Handbook of Chemistry and Physics*, 84ª ed.: `[PENDENTE_FONTE]`.
+- UN GHS (UNECE) e ABNT NBR 14725:2023; PubChem (classificação GHS dos reagentes); normas ISO 385, 648 e 4788; Skoog et al., *Fundamentos de Química Analítica*, 8ª ed., p. 22, 40–41.
+- Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 3-170 (diclorometano), p. 3-256 (etanol) e p. 6-5 (água a 20 °C).
+- Regras de segregação e descarte de resíduos: norma institucional local (`[PENDENTE_FONTE]`).

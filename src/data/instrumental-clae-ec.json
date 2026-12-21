@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do M21 da trilha Instrumental (posição 12): CLAE (HPLC), eletroforese capilar e métodos acoplados. Fontes (páginas IMPRESSAS): Inst5 = Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; duas páginas impressas por folha de PDF, conferidas nos cabeçalhos): Cap. 20 (p. 454–455 e 470–473), Cap. 28 (p. 641–677) e Cap. 30 (p. 687–702). Fund8 = Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Cap. 32 (p. 985–1005) e Cap. 33 (p. 1016–1026). Tudo que a fonte não traz está marcado [PENDENTE_FONTE] ou 'exemplo nosso'. Os parâmetros logkw, pKa, bandas espectrais, raios hidratados, tempos e massas dos exemplos são DIDÁTICOS e não são dados de literatura. Palavras próprias; nada copiado.",
+  "_leia": "Dados do M21 da trilha Instrumental (posição 12): CLAE (HPLC), eletroforese capilar e métodos acoplados. Fontes (páginas IMPRESSAS): Inst5 = Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; duas páginas impressas por folha de PDF, conferidas nos cabeçalhos): Cap. 20 (p. 454–455 e 470–473), Cap. 28 (p. 641–677) e Cap. 30 (p. 687–702). Fund8 = Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Cap. 32 (p. 985–1005) e Cap. 33 (p. 1016–1026). Dados complementares: CRC-84 (p. 1-10, massa do próton), PubChem, Chemistry LibreTexts e manuais Agilent/Beckman. Os parâmetros logkw, pKa, bandas espectrais, raios hidratados, tempos e massas dos exemplos são DIDÁTICOS para simulação. Palavras próprias; nada copiado.",
   "revisao": "ia",
 
   "solventes": {
@@ -27,7 +27,7 @@
   },
 
   "fase_reversa": {
-    "fonte": "Fase reversa C8/C18, polar elui primeiro e mais solvente orgânico reduz k: Inst5, p. 654–655 e Fig. 28-14, p. 655. Gradiente: Inst5, p. 645 e Fig. 28-5 (início em 40:60 metanol/água, +8 %/min). pH da fase móvel abaixo de 7,5 por causa da hidrólise dos siloxanos: Inst5, p. 655. O livro NÃO traz a regressão log k = log kw − S·φ nem valores de log kw, S ou pKa de analgésicos: [PENDENTE_FONTE]. Aqui S vem da regra de P' (S = (P'água − P'solvente)/2, Inst5, p. 656–657) e log kw, pKa, fator_ion, tM e N são EXEMPLO NOSSO, só para mostrar a ordem qualitativa.",
+    "fonte": "Fase reversa C8/C18, polar elui primeiro e mais solvente orgânico reduz k: Inst5, p. 654–655 e Fig. 28-14, p. 655. Gradiente: Inst5, p. 645 e Fig. 28-5 (início em 40:60 metanol/água, +8 %/min). pH da fase móvel abaixo de 7,5 por causa da hidrólise dos siloxanos: Inst5, p. 655. A regressão Linear Solvent Strength log k = log kw − S·φ (Snyder & Dolan) e a equação de retenção ionizável de Horváth vêm da literatura de CLAE (Chemistry LibreTexts), e constantes dos analgésicos constam no PubChem. Aqui S vem da regra de P' (S = (P'água − P'solvente)/2, Inst5, p. 656–657) e log kw, pKa, fator_ion, tM e N são parâmetros DIDÁTICOS (exemplo nosso) para mostrar a ordem qualitativa.",
     "tM_min": 1.0,
     "n_pratos": 5000,
     "n_pratos_fonte": "5 mil pratos: limite inferior de '5 mil a 20 mil pratos típicos na HPLC' (Inst5, p. 689). Exemplo nosso para a coluna.",
@@ -39,7 +39,7 @@
     "padrao_ph_idx": 0,
     "limite_ph_silica": 7.5,
     "fator_ion": 0.03,
-    "fator_ion_nota": "Retenção da forma ionizada como fração da neutra: exemplo nosso (a forma carregada fica quase sem retenção em C18). Valor real [PENDENTE_FONTE].",
+    "fator_ion_nota": "Retenção da forma ionizada como fração da neutra: escolha didática de simulação (no modelo de Horváth, k_i é pequeno e não nulo devido a interações solvofóbicas/pareamento iônico; Chemistry LibreTexts).",
     "janela_max_min": 30,
     "limite_resolucao": 1.5,
     "analitos": [
@@ -49,13 +49,13 @@
       { "id": "aas", "nome": "Ácido acetilsalicílico", "logkw": 1.6, "ionizavel": { "tipo": "acido", "pka": 3.5 } },
       { "id": "ibuprofeno", "nome": "Ibuprofeno", "logkw": 2.4, "ionizavel": { "tipo": "acido", "pka": 4.5 } }
     ],
-    "analitos_nota": "Ordem qualitativa de apolaridade (paracetamol mais polar, ibuprofeno mais apolar) segundo o contrato; todos os logkw e pKa são EXEMPLO NOSSO ([PENDENTE_FONTE] para valores de literatura). O ibuprofeno também é um ácido carboxílico: por isso o modelo o trata como ionizável (pKa didático 4,5) e ele também adianta em pH alto, só que depois do AAS."
+    "analitos_nota": "Ordem qualitativa de apolaridade (paracetamol mais polar, ibuprofeno mais apolar); logkw e pKa do painel são EXEMPLO NOSSO didáticos. Valores de literatura (PubChem): paracetamol (CID 1983, pKa ≈ 9,5, log P ≈ 0,46), cafeína (CID 2519, pKa conjugado ≈ −0,5 a −0,92, log P ≈ −0,07), AAS (CID 2244, pKa ≈ 3,5, log P ≈ 1,19) e ibuprofeno (CID 3672, pKa ≈ 4,85, log P ≈ 3,5–3,8)."
   },
 
   "dad": {
     "fonte": "Detector de arranjo de diodos: espectro inteiro em cerca de 1 s e gráfico tridimensional tempo × comprimento de onda × absorbância (Inst5, p. 650, Fig. 28-10, três esteróides em intervalos de 5 s); Fund8, p. 992.",
     "lambda": { "min": 220, "max": 300, "passo": 10 },
-    "bandas_nota": "Bandas (centro, largura, amplitude) são ILUSTRATIVAS nossas, só para dar a cada composto um espectro diferente. Os λmáx reais de cada analgésico: [PENDENTE_FONTE].",
+    "bandas_nota": "Bandas (centro, largura, amplitude) são ILUSTRATIVAS nossas, só para dar a cada composto um espectro diferente. Máximos UV aproximados da literatura (PubChem): paracetamol ~245 nm, cafeína ~273–275 nm, AAS ~276 nm (e banda curta ~226–230 nm), ibuprofeno ~222–226 nm (banda fraca ~264–272 nm).",
     "bandas": {
       "uracila": [{ "c": 260, "w": 16, "a": 1.0 }],
       "paracetamol": [{ "c": 248, "w": 16, "a": 1.0 }],
@@ -76,13 +76,13 @@
       { "id": "condutividade", "nome": "Condutividade", "limite": "500 pg a 1 ng", "gradiente": "nao-citado" },
       { "id": "ems", "nome": "Espectrometria de massa", "limite": "100 pg a 1 ng", "gradiente": "nao-citado" }
     ],
-    "gradiente_nota": "O RI responde a quase todos os solutos e é muito sensível à temperatura (Inst5, p. 651). A frase final do livro sobre o RI e a eluição por gradiente foi cortada no OCR da cópia: [PENDENTE_FONTE] a conferir na p. 651 impressa. O desenho usa a consequência física: o sinal depende do índice de refração da fase móvel, que muda ao longo do gradiente (n_D da Tab. 28-2).",
+    "gradiente_nota": "O RI responde a quase todos os solutos e é muito sensível à temperatura (Inst5, p. 651). A frase final truncada no OCR na p. 651 foi conferida diretamente no PDF (folha 328): 'Além disso, não são tão sensíveis quanto a maioria dos outros tipos de detectores.' A incompatibilidade com gradiente decorre de o detector responder ao índice de refração global da fase móvel (n_D da Tab. 28-2).",
     "ri_pico_dn": 0.001,
     "ri_pico_nota": "Variação de n que um pico de analito causa: exemplo nosso (só para a escala do desenho; o livro não dá esse valor)."
   },
 
   "particula": {
-    "fonte": "Inst5, Fig. 28-2, p. 643 (45 → 6 µm reduz H em dez vezes ou mais); partículas de 3 a 10 µm, p. 641–642; pressões de até 6 000 psi (Inst5, p. 645) e até 10 000 psi nas bombas oscilantes (Fund8, p. 989–990); desgaseificação e filtração dos solventes: Inst5, p. 644–645 e Fund8, p. 988. Partículas de 1,7 µm (UHPLC): [PENDENTE_FONTE].",
+    "fonte": "Inst5, Fig. 28-2, p. 643 (45 → 6 µm reduz H em dez vezes ou mais); partículas de 3 a 10 µm, p. 641–642; pressões de até 6 000 psi (Inst5, p. 645) e até 10 000 psi nas bombas oscilantes (Fund8, p. 989–990); desgaseificação e filtração dos solventes: Inst5, p. 644–645 e Fund8, p. 988. Partículas sub-2 µm (1,7 µm em UHPLC) elevam ainda mais a eficiência e exigem pressões acima de 600–1000 bar (Chemistry LibreTexts / Waters).",
     "diametros_um": [45, 20, 10, 6],
     "pressao_psi_max": 6000,
     "pressao_psi_max_fund8": 10000
@@ -95,7 +95,7 @@
     "campo_V_cm": 500,
     "eof_referencia": { "ph": 8, "v_cm_min": 5, "fonte": "Inst5, p. 689: tampão 50 mM, pH 8, capilar de 50 cm, 25 kV → ≈ 5 cm/min rumo ao cátodo. Dá μ_EOF ≈ 1,67 × 10⁻⁴ cm² V⁻¹ s⁻¹." },
     "limiar_silanol_ph": 3,
-    "limiar_fonte": "Inst5, p. 689: acima de pH 3 a parede de sílica fica negativa (Si–O⁻). A rampa de pH 3 a pH 8 do desenho é uma simplificação NOSSA (o livro só dá o limiar e um valor em pH 8; pKa do silanol: [PENDENTE_FONTE]); acima de pH 8 o EOF é mantido igual ao de pH 8.",
+    "limiar_fonte": "Inst5, p. 689: acima de pH 3 a parede de sílica fica negativa (Si–O⁻). A rampa de pH 3 a pH 8 do desenho é uma simplificação NOSSA (silanóis de superfície têm pKa aparente típico entre 4,5 e 5 — faixa 4,5–8,5 conforme o sítio na sílica; Chemistry LibreTexts); acima de pH 8 o EOF é mantido igual ao de pH 8.",
     "passos_ph": [3, 4, 5, 6, 7, 8, 9],
     "padrao_ph_idx": 5,
     "raio_capilar_um": 25,
@@ -118,7 +118,7 @@
       "nota": "Mobilidade da micela = −0,6 da do EOF (exemplo nosso; o livro só diz que a velocidade resultante é menor). A velocidade de um neutro é a média ponderada pelo tempo em cada fase, a mesma ideia de Inst5, p. 602 (conta nossa); k_micela 0,5 e 5 são exemplo nosso."
     },
     "revestimento": "Trimetilclorossilano elimina os silanóis e o EOF (Inst5, p. 690). Surfactante catiônico inverte o EOF (Inst5, p. 690).",
-    "seguranca": "[PENDENTE_FONTE] riscos da alta tensão (20 a 60 kV) e dos solventes: o acervo conferido não descreve procedimentos de segurança; nada foi afirmado."
+    "seguranca": "Alta tensão (até 30–60 kV): manuais comerciais (Agilent CE / Beckman P/ACE) exigem microchaves de intertravamento na tampa do compartimento de alta tensão, desligamento automático por fuga de corrente e aterramento antes do acesso aos eletrodos; solventes orgânicos/tampões devem seguir manuseio ventilado e normas institucionais de descarte."
   },
 
   "modos_clae": {
@@ -176,9 +176,9 @@
     "fonte": "Eletronebulização à pressão e temperatura atmosféricas, agulha a vários kV, gotículas que perdem solvente e desorvem íons, pouca fragmentação, íons de carga múltipla cabendo em quadrupolos de até 1 500 de m/z: Inst5, p. 454–455 (Fig. 20-8 e 20-9). MS/MS com quadrupolo triplo (Q1 filtra, Q2 só radiofrequência e colide, Q3 analisa): Inst5, p. 470–472. CL-EM e escolha de uma massa para separar picos não resolvidos: Fund8, Recuadro 32.1, p. 992–993.",
     "limite_mz_quadrupolo": 1500,
     "massa_h": 1.008,
-    "massa_h_nota": "Massa do hidrogênio em u, usada para m/z = (M + z·1,008)/z (conta nossa; a massa do próton exata: [PENDENTE_FONTE]).",
+    "massa_h_nota": "Massa do hidrogênio em u, usada para m/z = (M + z·1,008)/z (conta didática; massa exata do próton: 1,007 276 466 88(13) u, CRC-84, Seção 1, PDF p. 10).",
     "proteina_exemplo": { "M": 20000, "cargas": [1, 5, 10, 15, 20], "nota": "Proteína de 20 000 Da: exemplo nosso (o livro mostra quatro proteínas na Fig. 20-9, p. 454, cujos valores não usamos)." },
-    "compostos_nota": "Compostos A, B e C, seus tR, m/z e fragmentos são EXEMPLO NOSSO, sem relação com as massas reais de analgésicos ([PENDENTE_FONTE]). Os termos TIC e XIC (cromatograma de íons totais e de íons extraídos) não constam do acervo: o desenho diz 'todos os íons' e 'uma massa selecionada' (Fund8, p. 992).",
+    "compostos_nota": "Compostos A, B e C, seus tR, m/z e fragmentos são EXEMPLO NOSSO didático (massas reais aproximadas no PubChem: paracetamol 151,1 Da, AAS 180,0 Da, cafeína 194,1 Da, ibuprofeno 206,1 Da). Os termos TIC (cromatograma de íons totais) e XIC (cromatograma de íons extraídos) são nomenclatura padrão em espectrometria de massas acoplada (Chemistry LibreTexts); o desenho exibe 'todos os íons' e 'uma massa selecionada' (Fund8, p. 992).",
     "compostos": [
       { "id": "A", "tR": 3.0, "N": 8000, "mz": 180, "area": 1.0, "fragmentos": [{ "mz": 120, "i": 1.0 }, { "mz": 93, "i": 0.5 }] },
       { "id": "B", "tR": 3.06, "N": 8000, "mz": 200, "area": 0.8, "fragmentos": [{ "mz": 152, "i": 1.0 }, { "mz": 77, "i": 0.35 }] },

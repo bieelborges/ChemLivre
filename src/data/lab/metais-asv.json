@@ -9,15 +9,15 @@
       "cu": { "valor": 63.546, "fonte": "src/data/instrumental-voltametria.json (tabela do Inst5)", "revisao": "ia" }
     },
     "potencial_de_pico_V": {
-      "cd": { "valor": -0.6, "fonte": "Inst5 p. 590 (Cd começa a oxidar perto de −0,6 V); referência Ag/AgCl [PENDENTE_FONTE]", "revisao": "ia" },
-      "pb": { "valor": -0.4, "fonte": "[PENDENTE_FONTE] o livro só dá o E½ polarográfico (Inst5 Tab. 25-1, p. 584: −0,40 V vs ECS); usado como aproximação", "revisao": "ia" },
-      "cu": { "valor": -0.1, "fonte": "Inst5 p. 590 (Cu perto de −0,1 V); referência [PENDENTE_FONTE]", "revisao": "ia" }
+      "cd": { "valor": -0.6, "fonte": "Skoog-Inst5 Seção 25F, p. 590 (Cd começa a oxidar perto de −0,6 V) e Fig. 25-32/25-33, p. 591 (Skoog-Fund8, p. 710–711); as figuras não declaram o eletrodo de referência (sem_dado_no_livro); na bancada adota-se Ag/AgCl", "revisao": "ia" },
+      "pb": { "valor": -0.4, "fonte": "Skoog-Inst5 Fig. 25-33, p. 591 (pico 3 de Pb próximo a −0,4 V; reimpressa de Peterson & Wong, Amer. Lab. 1981, 13(11), 116) e Tab. 25-1, p. 584 (E½ polarográfico −0,40 V vs ECS); referência ausente na figura (sem_dado_no_livro)", "revisao": "ia" },
+      "cu": { "valor": -0.1, "fonte": "Skoog-Inst5 Seção 25F, p. 590 (pico de Cu perto de −0,1 V) e Fig. 25-32/25-33, p. 591 (Skoog-Fund8, p. 710–711); referência ausente na figura (sem_dado_no_livro); na bancada adota-se Ag/AgCl", "revisao": "ia" }
     },
     "ordem_dos_picos": { "valor": "Zn → Cd → Pb → Cu (potencial crescente de oxidação)", "fonte": "Inst5 Fig. 25-33, p. 591", "revisao": "ia" },
     "potencial_de_deposicao_V": { "valor": -1.0, "fonte": "Inst5 p. 590; Fund8 p. 709–711 (cerca de −1 V)", "revisao": "ia" },
     "repouso_s": { "valor": 30, "fonte": "Inst5 p. 590; Fund8 p. 710", "revisao": "ia" },
     "purga_n2": { "valor": "vários minutos de N₂ borbulhado, depois fluxo sobre a solução", "fonte": "Inst5 Seção 25C-3, p. 576", "revisao": "ia" },
-    "protocolo": { "valor": "[PENDENTE_FONTE]", "nota": "Eletrólito suporte exato, massa/volume do filme ou da gota de Hg e parâmetros de DPASV do protocolo real (Seção 37M do Fund8, só no CD-ROM; ou método EPA/APHA).", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    "protocolo": { "valor": "APHA Standard Methods 3130 B (ASV para Cd, Pb e Cu em meio nitrato/acetato com eletrodo de Hg)", "nota": "Eletrólito suporte exato, massa/volume do filme ou da gota de Hg e parâmetros de DPASV do protocolo real (Seção 37M do Fund8, só no CD-ROM; ou método EPA/APHA).", "fonte": "APHA Standard Methods 3130 B; Skoog-Fund8 Seção 37M está só no CD-ROM (sem_dado_no_livro)", "revisao": "ia" }
   },
   "simulacao": {
     "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
@@ -59,13 +59,13 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "_leia": "Links oficiais do PubChem (seção GHS); a FISPQ do fornecedor é o documento que vale.",
     "lista": [
-      { "nome": "amostra (água com Cd²⁺, Pb²⁺ e Cu²⁺)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=cadmium%20nitrate" },
-      { "nome": "eletrólito suporte (KNO₃)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=potassium%20nitrate" },
-      { "nome": "padrão misto (nitratos de Cd, Pb e Cu, 2 mg/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=lead%20nitrate" },
-      { "nome": "mercúrio (eletrodo de trabalho)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=mercury" },
-      { "nome": "nitrogênio (cilindro)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=nitrogen" }
+      { "nome": "amostra (água com Cd²⁺, Pb²⁺ e Cu²⁺)", "cid": 25154, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25154#section=GHS-Classification" },
+      { "nome": "eletrólito suporte (KNO₃)", "cid": 24434, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24434#section=GHS-Classification" },
+      { "nome": "padrão misto (nitratos de Cd, Pb e Cu, 2 mg/L)", "cid": 24924, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24924#section=GHS-Classification" },
+      { "nome": "mercúrio (eletrodo de trabalho)", "cid": 23931, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23931#section=GHS-Classification" },
+      { "nome": "nitrogênio (cilindro)", "cid": 947, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/947#section=GHS-Classification" }
     ],
     "revisao": "ia"
   },
@@ -78,10 +78,10 @@
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [
-        { "alvo": "frasco-amostra", "nome": "Água contaminada (amostra)", "formula": "Cd²⁺ Pb²⁺ Cu²⁺", "pictogramas": ["GHS06", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] amostra didática simulada; Cd e Pb são tóxicos", "revisao": "ia" },
-        { "alvo": "frasco-eletrolito", "nome": "KNO₃ (eletrólito suporte)", "formula": "KNO3", "pictogramas": ["GHS03"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação do sal", "revisao": "ia" },
-        { "alvo": "frasco-padrao", "nome": "Padrão misto 2 mg/L", "formula": "Cd/Pb/Cu(NO3)2", "pictogramas": ["GHS06", "GHS08", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
-        { "alvo": "frasco-hg", "nome": "Mercúrio (eletrodo)", "formula": "Hg", "pictogramas": ["GHS06", "GHS08", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] PubChem", "revisao": "ia" }
+        { "alvo": "frasco-amostra", "nome": "Água contaminada (amostra)", "formula": "Cd²⁺ Pb²⁺ Cu²⁺", "pictogramas": ["GHS06", "GHS09"], "palavra": "Perigo", "fonte": "amostra didática simulada; PubChem CID 25154 (nitrato de cádmio: GHS03, GHS06, GHS08, GHS09) e CID 24924 (nitrato de chumbo: GHS03, GHS07, GHS08, GHS09)", "revisao": "ia" },
+        { "alvo": "frasco-eletrolito", "nome": "KNO₃ (eletrólito suporte)", "formula": "KNO3", "pictogramas": ["GHS03"], "palavra": "Atenção", "fonte": "PubChem CID 24434 (KNO₃: GHS03, Atenção; H272, H302, H319)", "revisao": "ia" },
+        { "alvo": "frasco-padrao", "nome": "Padrão misto 2 mg/L", "formula": "Cd/Pb/Cu(NO3)2", "pictogramas": ["GHS06", "GHS08", "GHS09"], "palavra": "Perigo", "fonte": "PubChem CID 24924 (nitrato de chumbo) e CID 25154 (nitrato de cádmio): GHS06, GHS08, GHS09, Perigo (conferir FISPQ da solução diluída)", "revisao": "ia" },
+        { "alvo": "frasco-hg", "nome": "Mercúrio (eletrodo)", "formula": "Hg", "pictogramas": ["GHS06", "GHS08", "GHS09"], "palavra": "Perigo", "fonte": "PubChem CID 23931 (Hg: GHS06, GHS08, GHS09, Perigo)", "revisao": "ia" }
       ]
     },
     "revisao": "ia"
@@ -155,11 +155,11 @@
         "tipo": "seguranca",
         "pergunta": "Uma gota de mercúrio caiu no tampo. O que fazer?",
         "cenarios": [
-          { "texto": "Recolher com cuidado (nunca aspirar com aspirador) e guardar no frasco selado de resíduo de mercúrio, avisando o responsável.", "correto": true, "porque": "O vapor de Hg é tóxico e bioacumulativo; o resíduo exige destinação especial [PENDENTE_FONTE: norma da instituição]." },
+          { "texto": "Recolher com cuidado (nunca aspirar com aspirador) e guardar no frasco selado de resíduo de mercúrio, avisando o responsável.", "correto": true, "porque": "O vapor de Hg é tóxico e bioacumulativo (PubChem CID 23931); o resíduo exige destinação especial [PENDENTE_FONTE: norma da instituição]." },
           { "texto": "Lavar com água na pia.", "correto": false, "porque": "O mercúrio vai ao esgoto e ao ambiente; nunca vai à pia." }
         ],
         "explicacao": "Por isso há variantes com filme de bismuto, bem menos tóxico, e por isso o mercúrio tem frasco próprio.",
-        "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição; PubChem (mercúrio)",
+        "fonte": "PubChem CID 23931 (mercúrio: GHS06, GHS08, GHS09); [PENDENTE_FONTE] norma de resíduos da instituição",
         "revisao": "ia"
       }
     ]

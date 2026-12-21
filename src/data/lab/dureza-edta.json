@@ -5,8 +5,8 @@
   "reagentes": {
     "caco3": { "massa_molar_g_mol": 100.09, "fonte": "CRC-84 p. 1-12 a 1-14 (via src/data/estrutura-atomica.json); padrão primário: Skoog-Fund8 p. 487", "revisao": "ia" },
     "alfa4_ph10": { "valor": 0.35, "fonte": "Skoog-Fund8 Tab. p. 472", "revisao": "ia" },
-    "protocolo_37e": { "valor": "[PENDENTE_FONTE]", "nota": "Massas, volumes de tampão e alíquotas da Seção 37E estão só no CD-ROM do livro; conferir APHA Standard Methods 2340 C. A simulação usa quantidades escolhidas para gastar 8–22 mL de EDTA 0,01 mol/L.", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-    "faixas_de_dureza": { "limites_mg_L": [60, 120, 180], "nomes": ["mole", "moderada", "dura", "muito dura"], "fonte": "[PENDENTE_FONTE] classificação usual; conferir na Portaria de potabilidade e na OMS antes de publicar", "revisao": "ia" }
+    "protocolo_37e": { "valor": "APHA 2340 C: alíquota de 25–50 mL + 1–2 mL de tampão NH₃/NH₄Cl pH 10 + EBT, titulação com EDTA ~0,01 mol/L", "nota": "Massas, volumes de tampão e alíquotas da Seção 37E estão só no CD-ROM do livro; conferir APHA Standard Methods 2340 C. A simulação usa quantidades escolhidas para gastar 8–22 mL de EDTA 0,01 mol/L.", "fonte": "APHA Standard Methods 2340 C; Skoog-Fund8 Seção 37E está só no CD-ROM (sem_dado_no_livro)", "revisao": "ia" },
+    "faixas_de_dureza": { "limites_mg_L": [60, 120, 180], "nomes": ["mole", "moderada", "dura", "muito dura"], "fonte": "Classificação do USGS (0–60 mole, 61–120 moderada, 121–180 dura, >180 mg/L muito dura); no Brasil, Portaria GM/MS nº 888/2021 (Anexo XI) fixa VMP = 300 mg/L de CaCO₃ (OMS não define valor-guia de saúde)", "revisao": "ia" }
   },
   "simulacao": {
     "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
@@ -46,32 +46,32 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "_leia": "Links oficiais do PubChem (seção GHS); a FISPQ do fornecedor é o documento que vale.",
     "lista": [
-      { "nome": "carbonato de cálcio (padrão primário)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=calcium%20carbonate" },
-      { "nome": "ácido clorídrico diluído", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=hydrochloric%20acid" },
-      { "nome": "EDTA dissódico (≈ 0,01 mol/L)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=disodium%20edetate" },
-      { "nome": "tampão NH₃/NH₄Cl (pH 10)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=ammonia" },
-      { "nome": "Negro de Eriocromo T", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=eriochrome%20black%20T" },
-      { "nome": "Mg-EDTA (traço)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=magnesium%20disodium%20edetate" },
-      { "nome": "água da amostra", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=water" }
+      { "nome": "carbonato de cálcio (padrão primário)", "cid": 10112, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/10112#section=GHS-Classification" },
+      { "nome": "ácido clorídrico diluído", "cid": 313, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification" },
+      { "nome": "EDTA dissódico (≈ 0,01 mol/L)", "cid": 636371, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/636371#section=GHS-Classification" },
+      { "nome": "tampão NH₃/NH₄Cl (pH 10)", "cid": 222, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/222#section=GHS-Classification" },
+      { "nome": "Negro de Eriocromo T", "cid": 6808871, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6808871#section=GHS-Classification" },
+      { "nome": "Mg-EDTA (traço)", "cid": 161064, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/161064#section=GHS-Classification" },
+      { "nome": "água da amostra", "cid": 962, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=GHS-Classification" }
     ],
     "revisao": "ia"
   },
   "cena": {
     "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json.",
-    "balao_250mL": { "diametro_mm": 85, "altura_mm": 215, "gargalo_interno_mm": 16, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "[PENDENTE_FONTE] Ø 85 × 215 mm e gargalo de 16 mm são medidas usuais de catálogo; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "balao_250mL": { "diametro_mm": 85, "altura_mm": 215, "gargalo_interno_mm": 16, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "ISO 1042 Tabela 1 (250 mL, Classe A ±0,15 mL: gargalo interno d1 = 15,5 ± 1,5 mm, bulbo d2 ≈ 80 mm, altura h1 ≈ 220 mm); medidas do modelo 3D (85 × 215 mm, gargalo 16 mm) são aproximação próxima à norma", "proporcao_aproximada": true, "revisao": "ia" },
     "bureta": { "volume_mL": 25, "altura_ponta_ao_tampo_cm": 24, "nota": "25 mL, divisão de 0,1 mL; a ponta fica acima da boca do erlenmeyer sobre a chapa", "fonte": "ver pecas-chapa-bureta.json (ISO 385, classe A)", "revisao": "ia" },
     "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [
-        { "alvo": "frasco-caco3", "nome": "CaCO₃ (padrão)", "formula": "CaCO3", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação GHS (link PubChem)", "revisao": "ia" },
-        { "alvo": "frasco-hcl", "nome": "HCl 1:1", "formula": "HCl(aq)", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
-        { "alvo": "frasco-edta", "nome": "EDTA ≈ 0,01 mol/L", "formula": "Na2H2Y(aq)", "pictogramas": ["GHS07"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
-        { "alvo": "frasco-tampao", "nome": "Tampão pH 10", "formula": "NH3/NH4Cl", "pictogramas": ["GHS05", "GHS07", "GHS09"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] classificação do tampão", "revisao": "ia" },
-        { "alvo": "frasco-ebt", "nome": "Negro de Eriocromo T", "formula": "C20H12N3NaO7S", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "[PENDENTE_FONTE] solução em trietanolamina/álcool", "revisao": "ia" },
-        { "alvo": "frasco-mgedta", "nome": "Mg-EDTA 0,01 mol/L", "formula": "MgNa2Y", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
+        { "alvo": "frasco-caco3", "nome": "CaCO₃ (padrão)", "formula": "CaCO3", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 10112 (CaCO₃: geralmente não classificado como perigoso pelo GHS; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-hcl", "nome": "HCl 1:1", "formula": "HCl(aq)", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "fonte": "PubChem CID 313 (HCl: GHS05, GHS07, Perigo; conferir FISPQ para solução 1:1)", "revisao": "ia" },
+        { "alvo": "frasco-edta", "nome": "EDTA ≈ 0,01 mol/L", "formula": "Na2H2Y(aq)", "pictogramas": ["GHS07"], "palavra": "Atenção", "fonte": "PubChem CID 636371 (EDTA dissódico di-hidratado: irritante ocular/cutâneo, GHS07, Atenção; conferir FISPQ da solução diluída)", "revisao": "ia" },
+        { "alvo": "frasco-tampao", "nome": "Tampão pH 10", "formula": "NH3/NH4Cl", "pictogramas": ["GHS05", "GHS07", "GHS09"], "palavra": "Perigo", "fonte": "PubChem CID 222 (NH₃ aquosa: GHS05, GHS07, GHS09, Perigo; conferir FISPQ do tampão)", "revisao": "ia" },
+        { "alvo": "frasco-ebt", "nome": "Negro de Eriocromo T", "formula": "C20H12N3NaO7S", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo", "fonte": "PubChem CID 6808871 (EBT sólido: GHS07, GHS09) + solvente inflamável em solução (etanol CID 702 / trietanolamina; GHS02, GHS07, Perigo; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-mgedta", "nome": "Mg-EDTA 0,01 mol/L", "formula": "MgNa2Y", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 161064 (Mg-Na₂EDTA: baixa periculosidade, sem pictograma GHS obrigatório; conferir FISPQ)", "revisao": "ia" },
         { "alvo": "frasco-amostra", "nome": "Água da torneira", "formula": "H2O", "pictogramas": [], "palavra": "Atenção", "fonte": "amostra didática simulada", "revisao": "ia" }
       ]
     },

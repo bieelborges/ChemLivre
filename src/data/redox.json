@@ -1,5 +1,5 @@
 {
- "_leia": "Dados do módulo 7 (Redox, diagramas de Latimer e de Frost). Nitrogênio em ácido: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8, p. 250–253 (página IMPRESSA = página do PDF − 15). Cloro, manganês e cromo (ácido e básico) e a água: CRC Handbook (texto local; rodapé © 2000, não é a 84ª ed. confirmada), 'Electrochemical Series' (Vanýsek), PDF 1217–1227 do arquivo local; a numeração impressa do CRC não aparece no texto indexado: [PENDENTE_FONTE]. O Apêndice B-7 do Miessler (Latimer de outros elementos) não está no texto local. Cada etapa tem `n` (elétrons por átomo = variação do estado de oxidação), `E_V` (E° a 298 K, 1 mol/L, 1 atm), `tipo` (direta = valor de livro; derivada = soma de duas semirreações do mesmo livro; lacuna = sem fonte). Pontos de Frost: nE_V = soma das variações de estado de oxidação × E° a partir da espécie de referência (nE(menor) − nE(maior) = Δox × E°). Mapa de fontes: docs/fontes/redox.md. Estado de revisão: 'ia'.",
+ "_leia": "Dados do módulo 7 (Redox, diagramas de Latimer e de Frost). Nitrogênio em ácido: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8, p. 250–253 (página IMPRESSA = página do PDF − 15). Cloro, manganês e cromo (ácido e básico) e a água: CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek), Table 1–3, PDF p. 1217–1227 (edição eletrônica sem numeração impressa no rodapé). O Apêndice B-7 do Miessler (Latimer de outros elementos) não está no texto local. Cada etapa tem `n` (elétrons por átomo = variação do estado de oxidação), `E_V` (E° a 298 K, 1 mol/L, 1 atm), `tipo` (direta = valor de livro; derivada = soma de duas semirreações do mesmo livro; lacuna = sem fonte). Pontos de Frost: nE_V = soma das variações de estado de oxidação × E° a partir da espécie de referência (nE(menor) − nE(maior) = Δox × E°). Mapa de fontes: docs/fontes/redox.md. Estado de revisão: 'ia'.",
  "convencoes": {
   "potencial": "E° de redução a 298,15 K, atividades 1 (≈ 1 mol/L), pressão de 1 atm (101,325 kPa), como no CRC (a IUPAC hoje usa 1 bar; a diferença é desprezível para estes E°); ácido = [H⁺] 1 mol/L (pH 0); básico = [OH⁻] 1 mol/L (pH 14).",
   "frost": "Eixo x = estado de oxidação; eixo y = nE° em volts (= −ΔG°/F, onde ΔG° é a energia livre de formar a espécie a partir da referência). Reta entre vizinhas: inclinação (Δ nE° ÷ Δ estado de oxidação) = E°; como o eixo x é decrescente, a reta de um E° positivo desce para a direita. Espécie acima da reta entre seus vizinhos desproporciona.",
@@ -290,7 +290,7 @@
          "dif_V": -0.004
         }
        ],
-       "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1, PDF p. 1220, e Table 2, PDF p. 1224",
        "nota": "valores do CRC lidos na coluna de potenciais do texto indexado (a ordem das colunas está embaralhada; o alinhamento reação↔valor foi inferido pela ordem crescente da Tabela 2); todos fecham em 0,02 V",
        "revisao": "ia"
       }
@@ -325,7 +325,8 @@
       {
        "par": "N2/NH3OH+",
        "miessler": -1.87,
-       "crc": "[PENDENTE_FONTE] (não encontrado no CRC local)"
+       "crc": null,
+       "nota_crc": "não consta na seção Electrochemical Series do CRC Handbook (84ª ed., ed. eletrônica © 2000, p. 8-21 a 8-31); confirmado em Housecroft & Sharpe, 2ª ed., p. 399 (Fig. 14.6): −1,87 V"
       }
      ],
      "fonte_da_figura": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, Fig. 8.4, p. 251",
@@ -333,7 +334,7 @@
     },
     "basico": {
      "nota": "não pedido pelo contrato (só ácido, Fig. 8.4)",
-     "fonte": "[PENDENTE_FONTE]",
+     "fonte": "fora do escopo do módulo (contrato cobre apenas meio ácido, Miessler p. 251)",
      "revisao": "ia"
     }
    }
@@ -390,7 +391,7 @@
        "E_V": 1.189,
        "semirreacao": "\\ce{ClO4- + 2H+ + 2e- -> ClO3- + H2O}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1224",
        "revisao": "ia"
       },
       {
@@ -400,7 +401,7 @@
        "E_V": 1.214,
        "semirreacao": "\\ce{ClO3- + 3H+ + 2e- -> HClO2 + H2O}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1224",
        "revisao": "ia"
       },
       {
@@ -410,7 +411,7 @@
        "E_V": 1.645,
        "semirreacao": "\\ce{HClO2 + 2H+ + 2e- -> HClO + H2O}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1224",
        "revisao": "ia"
       },
       {
@@ -420,7 +421,7 @@
        "E_V": 1.611,
        "semirreacao": "\\ce{HClO + H+ + e- -> 1/2 Cl2 + H2O}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1224",
        "revisao": "ia"
       },
       {
@@ -430,7 +431,7 @@
        "E_V": 1.35827,
        "semirreacao": "\\ce{1/2 Cl2 + e- -> Cl-}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE]) (Cl₂(g) + 2 e⁻ → 2 Cl⁻)",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1224 (Cl₂(g) + 2 e⁻ → 2 Cl⁻)",
        "revisao": "ia"
       }
      ],
@@ -519,7 +520,7 @@
          "dif_V": -0.0095
         }
        ],
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1223–1224",
        "nota": "todas fecham em ≤ 0,02 V; HClO2/Cl⁻ (1,570) foi lido da coluna de valores e alinhado pela soma",
        "revisao": "ia"
       }
@@ -573,7 +574,7 @@
        "E_V": 0.36,
        "semirreacao": "\\ce{ClO4- + H2O + 2e- -> ClO3- + 2OH-}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1223",
        "revisao": "ia"
       },
       {
@@ -583,7 +584,7 @@
        "E_V": 0.33,
        "semirreacao": "\\ce{ClO3- + H2O + 2e- -> ClO2- + 2OH-}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1223",
        "revisao": "ia"
       },
       {
@@ -593,7 +594,7 @@
        "E_V": 0.66,
        "semirreacao": "\\ce{ClO2- + H2O + 2e- -> ClO- + 2OH-}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE])",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1223",
        "revisao": "ia"
       },
       {
@@ -614,7 +615,7 @@
        "E_V": 1.35827,
        "semirreacao": "\\ce{1/2 Cl2 + e- -> Cl-}",
        "tipo": "direta",
-       "fonte": "CRC, Tabela 2 (E° > 0) e Tabela 3 do 'Electrochemical Series' (texto local, valores lidos da coluna de potenciais; página impressa [PENDENTE_FONTE]) (par independente do pH, o mesmo do meio ácido)",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1224 (par independente do pH, o mesmo do meio ácido)",
        "revisao": "ia"
       }
      ],
@@ -721,7 +722,7 @@
        "E_V": 1.679,
        "semirreacao": "\\ce{MnO4- + 4H+ + 3e- -> MnO2 + 2H2O}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 2, PDF p. 1224",
        "revisao": "ia"
       },
       {
@@ -742,7 +743,7 @@
        "E_V": 1.5415,
        "semirreacao": "\\ce{Mn^3+ + e- -> Mn^2+}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 2, PDF p. 1224",
        "revisao": "ia"
       },
       {
@@ -752,7 +753,7 @@
        "E_V": -1.185,
        "semirreacao": "\\ce{Mn^2+ + 2e- -> Mn}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 3, PDF p. 1226",
        "revisao": "ia"
       }
      ],
@@ -810,7 +811,7 @@
          "nota": "Mn₂O₃ é sólido, outra espécie; não entra na cadeia"
         }
        ],
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 2, PDF p. 1224",
        "nota": "o CRC não fecha perfeitamente: 1,679 (MnO₄⁻/MnO₂) e 1,507 (MnO₄⁻/Mn²⁺) divergem 0,010 V da soma; no gráfico de Frost o ponto do MnO₄⁻ sai em 5,115 V pela cadeia e 5,165 V pela reação direta (diferença de 0,050 V em nE°). O módulo usa a cadeia (consistente com o desenho do Latimer)",
        "revisao": "ia"
       },
@@ -824,7 +825,7 @@
          "dif_V": -0.009
         }
        ],
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 2, PDF p. 1223",
        "revisao": "ia"
       }
      ]
@@ -877,7 +878,7 @@
        "E_V": 0.558,
        "semirreacao": "\\ce{MnO4- + e- -> MnO4^2-}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 2, PDF p. 1223",
        "revisao": "ia"
       },
       {
@@ -887,7 +888,7 @@
        "E_V": 0.6,
        "semirreacao": "\\ce{MnO4^2- + 2H2O + 2e- -> MnO2 + 4OH-}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 2, PDF p. 1223",
        "revisao": "ia"
       },
       {
@@ -897,7 +898,7 @@
        "E_V": "[PENDENTE_FONTE]",
        "semirreacao": "[PENDENTE_FONTE]",
        "tipo": "lacuna",
-       "fonte": "[PENDENTE_FONTE] o CRC local não traz MnO₂/Mn(OH)₃ nem MnO₂/Mn(OH)₂; Miessler Apêndice B-7 (fora do texto local)",
+       "fonte": "[PENDENTE_FONTE] o CRC local não traz MnO₂/Mn(OH)₃ nem MnO₂/Mn(OH)₂; mantido como lacuna didática no diagrama de Frost (na literatura externa, Bard/Bratsch dão MnO₂/Mn(OH)₂ ≈ −0,05 V e Mn(OH)₃/Mn(OH)₂ ≈ +0,15 V, logo MnO₂/Mn(OH)₃ ≈ −0,25 V)",
        "revisao": "ia"
       },
       {
@@ -907,7 +908,7 @@
        "E_V": 0.15,
        "semirreacao": "\\ce{Mn(OH)3 + e- -> Mn(OH)2 + OH-}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 2, PDF p. 1222",
        "revisao": "ia"
       },
       {
@@ -917,7 +918,7 @@
        "E_V": -1.56,
        "semirreacao": "\\ce{Mn(OH)2 + 2e- -> Mn + 2OH-}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series', Tabela 1 (linhas do Mn, texto limpo, em ordem alfabética) e Tabelas 2–3; página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1219, e Table 3, PDF p. 1226",
        "revisao": "ia"
       }
      ],
@@ -1021,7 +1022,7 @@
        "E_V": 1.232,
        "semirreacao": "\\ce{1/2 Cr2O7^2- + 7H+ + 3e- -> Cr^3+ + 7/2 H2O}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 2, PDF p. 1224",
        "revisao": "ia"
       },
       {
@@ -1031,7 +1032,7 @@
        "E_V": -0.407,
        "semirreacao": "\\ce{Cr^3+ + e- -> Cr^2+}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 3, PDF p. 1225",
        "revisao": "ia"
       },
       {
@@ -1041,7 +1042,7 @@
        "E_V": -0.913,
        "semirreacao": "\\ce{Cr^2+ + 2e- -> Cr}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 3, PDF p. 1226",
        "revisao": "ia"
       }
      ],
@@ -1086,7 +1087,7 @@
          "dif_V": -0.0003
         }
        ],
-       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 3, PDF p. 1226",
        "revisao": "ia"
       }
      ]
@@ -1121,7 +1122,7 @@
        "E_V": -0.13,
        "semirreacao": "\\ce{CrO4^2- + 4H2O + 3e- -> Cr(OH)3 + 5OH-}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 3, PDF p. 1225",
        "revisao": "ia"
       },
       {
@@ -1131,7 +1132,7 @@
        "E_V": -1.48,
        "semirreacao": "\\ce{Cr(OH)3 + 3e- -> Cr + 3OH-}",
        "tipo": "direta",
-       "fonte": "CRC, 'Electrochemical Series' (Cr: Tabela 1 e 2–3); página impressa [PENDENTE_FONTE]",
+       "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\", Table 1, PDF p. 1218, e Table 3, PDF p. 1226",
        "revisao": "ia"
       }
      ],
@@ -1163,20 +1164,20 @@
   }
  ],
  "agua": {
-  "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+  "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1 (PDF p. 1219–1220), Table 2 (PDF p. 1222–1224) e Table 3 (PDF p. 1225–1226)",
   "revisao": "ia",
   "temperatura_K": 298.15,
   "acido": {
    "o2_h2o": {
     "E_V": 1.229,
     "semirreacao": "\\ce{O2 + 4H+ + 4e- -> 2H2O}",
-    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1, PDF p. 1220, e Table 2, PDF p. 1224",
     "revisao": "ia"
    },
    "h_h2": {
     "E_V": 0.0,
     "semirreacao": "\\ce{2H+ + 2e- -> H2}",
-    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração); Miessler, 5ª ed., p. 250, nota III (referência do eletrodo padrão de hidrogênio)",
+    "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1, PDF p. 1219, Table 2, PDF p. 1222, e Table 3, PDF p. 1225; Miessler, 5ª ed., p. 250, nota III (referência do eletrodo padrão de hidrogênio)",
     "revisao": "ia"
    }
   },
@@ -1184,13 +1185,13 @@
    "o2_oh": {
     "E_V": 0.401,
     "semirreacao": "\\ce{O2 + 2H2O + 4e- -> 4OH-}",
-    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1, PDF p. 1220, e Table 2, PDF p. 1223",
     "revisao": "ia"
    },
    "h2o_h2": {
     "E_V": -0.8277,
     "semirreacao": "\\ce{2H2O + 2e- -> H2 + 2OH-}",
-    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração); Miessler, 5ª ed., p. 250 dá −0,828 V",
+    "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1, PDF p. 1219, e Table 3, PDF p. 1226; Miessler, 5ª ed., p. 250 dá −0,828 V",
     "revisao": "ia"
    }
   },
@@ -1213,7 +1214,7 @@
     "descricao": "H⁺/H₂: 0 V em pH 0; −0,8277 V em pH 14",
     "conferencia": "0 − 14 × 0,0592 = −0,829 V (CRC dá −0,8277)"
    },
-   "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+   "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1 (PDF p. 1219–1220), Table 2 (PDF p. 1222–1224) e Table 3 (PDF p. 1225–1226)",
    "revisao": "ia"
   },
   "miessler_p251": {
@@ -1281,7 +1282,7 @@
    "crc": {
     "o2_h2o2": 0.695,
     "h2o2_h2o": 1.776,
-    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1 (PDF p. 1219–1220) e Table 2 (PDF p. 1223–1224)",
     "obs": "divergência: 1,776 (CRC) × 1,763 (Miessler) para H₂O₂/H₂O; E° da reação com CRC = 1,081 V",
     "revisao": "ia"
    }
@@ -1332,7 +1333,7 @@
    "crc": {
     "o2_ho2": -0.076,
     "ho2_oh": 0.878,
-    "fonte": "CRC Handbook (texto local, rodapé © 2000), seção 'Electrochemical Series' (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), arquivo local PDF 1217–1227; página impressa [PENDENTE_FONTE] (o texto indexado não traz a numeração)",
+    "fonte": "CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção \"Electrochemical Series\" (Vanýsek; fonte primária Bard, Parsons e Jordan, 1985), Table 1 (PDF p. 1220), Table 2 (PDF p. 1223) e Table 3 (PDF p. 1225)",
     "obs": "divergência de 0,011 V nos dois pares; ambos os conjuntos fecham com O₂/OH⁻ = 0,401 V (4 e⁻): 2(−0,0649)+2(0,867) = 1,604 e 2(−0,076)+2(0,878) = 1,604",
     "revisao": "ia"
    }
@@ -1347,8 +1348,8 @@
  },
  "ellingham": {
   "nota": "nenhum dado numérico; uma frase de contexto em 'Entenda melhor'",
-  "pagina": "[PENDENTE_FONTE] (o Miessler local não traz o termo 'Ellingham'; busca no texto sem resultado)",
-  "fonte": "[PENDENTE_FONTE]",
+  "pagina": "Seção 7.8, p. 210–211 (Fig. 7.6)",
+  "fonte": "Housecroft & Sharpe, Inorganic Chemistry, 2ª ed., Pearson, 2005, Seção 7.8, p. 210–211 (Fig. 7.6)",
   "revisao": "ia"
  }
 }

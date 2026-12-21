@@ -15,10 +15,10 @@ formato: visual
   transporte de energia = p. 353–356; pastilha de KBr = p. 366; ATR (Seção 17B-3, Fig. 17-11) = p. 376–378; Raman (Rayleigh, Stokes, Fig. 18-1) = p. 386; Fig. 18-2 = p. 387;
   polarizabilidade, CO₂ = p. 387–388; lasers (Tab. 18-1) e fluorescência com NIR (Fig. 18-5) = p. 390–391; água = p. 392. [CRC-84] CRC Handbook of Chemistry and Physics, 84ª ed.,
   Seção 9, p. 9-75 e 9-76 (constantes de força e frequências fundamentais). Números: src/data/instrumental-iv-raman.json. Modelo: src/lib/instrumental-iv-raman.ts.
-  DIVERGÊNCIAS E PENDÊNCIAS: (1) Jacquinot e Connes não aparecem no Inst5: as ideias (p. 354–356) sim; os nomes ficam na aula. (2) CO₂ simétrico = 1333 cm⁻¹ (CRC-84); o 1388 da
-  ressonância de Fermi não está nos livros: [PENDENTE_FONTE]. (3) A fórmula da profundidade de penetração do ATR e os índices de refração dos cristais não estão nos livros do acervo:
-  dedução da óptica geral e valores típicos, [PENDENTE_FONTE]. (4) k do CRC é harmônico: a O–H calculada (≈ 3890) fica acima dos fundamentais da água (3657 e 3756). (5) Números de onda
-  característicos de grupos funcionais (tabela de correlação) ficam para a Orgânica: [PENDENTE_FONTE] aqui. (6) São NOSSOS: percursos, linhas, bandas e a emissão do Globar do painel
+  DIVERGÊNCIAS E PENDÊNCIAS: (1) Jacquinot e Connes não aparecem no Inst5: as ideias (p. 354–356) sim; os nomes ficam na aula. (2) CO₂ simétrico = 1333 cm⁻¹ (CRC-84); o dubleto da
+  ressonância de Fermi (1285 e 1388 cm⁻¹) consta em Atkins (Seção 13.15, Fig. 13.40, p. 462) e Chemistry LibreTexts. (3) A fórmula da profundidade de penetração do ATR (equação de Harrick) e os índices de refração dos cristais:
+  conferidos em Chemistry LibreTexts e PIKE Technologies (ZnSe 2,4; KRS-5 2,37; Ge 4,0). (4) k do CRC é harmônico: a O–H calculada (≈ 3890) fica acima dos fundamentais da água (3657 e 3756). (5) Números de onda
+  característicos de grupos funcionais: Inst5, Tab. 17-2 (p. 367) e Fig. 17-5 (p. 369); o aprofundamento entra na Orgânica. (6) São NOSSOS: percursos, linhas, bandas e a emissão do Globar do painel
   âncora; σ do FTIR; índices dos cristais; alturas das linhas Raman; o fator de Boltzmann; o modelo geométrico de dipolo e polarizabilidade; a classificação "forte" da fluorescência no visível.
   Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
 */}
@@ -86,7 +86,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Massa reduzida e isótopos.** Com hidrogênio, μ é pequena e a banda é alta (C–H perto de 3000 cm⁻¹); trocar H por D quase dobra μ e, com o mesmo k, divide a banda por √(μ_CD/μ_CH) ≈ 1,36. Não há k tabelado para a C–D isolada: usamos o k da C–H. No CRC-84 (p. 9-76), o HCN absorve em 3311 cm⁻¹ e o DCN em 2630 cm⁻¹, razão 1,26: a molécula é triatômica e o modo é acoplado, então a razão não é a da diatômica ideal (interpretação nossa).
 
-    **Constantes usadas.** C–H (4,83 N/cm no C₂H₆), O–H (8,45 N/cm na H₂O) e C–O (5,42 N/cm no CH₃OH) vêm do CRC-84, p. 9-75 (1 N/cm = 100 N/m); C–C, C=C, C≡C e C=O, do Inst5. Os k do CRC são harmônicos: por isso a O–H calculada (≈ 3890 cm⁻¹) fica acima dos fundamentais da água (3657 e 3756 cm⁻¹). Os números de onda característicos de grupos funcionais pertencem à Orgânica (elucidação estrutural): *[PENDENTE_FONTE]* aqui.
+    **Constantes usadas.** C–H (4,83 N/cm no C₂H₆), O–H (8,45 N/cm na H₂O) e C–O (5,42 N/cm no CH₃OH) vêm do CRC-84, p. 9-75 (1 N/cm = 100 N/m); C–C, C=C, C≡C e C=O, do Inst5. Os k do CRC são harmônicos: por isso a O–H calculada (≈ 3890 cm⁻¹) fica acima dos fundamentais da água (3657 e 3756 cm⁻¹). As tabelas de correlação de grupos funcionais ficam em *(Inst5, Tab. 17-2, p. 367 e Fig. 17-5, p. 369)* e são aprofundadas na Orgânica.
   </EntendaMelhor>
 </Cena>
 
@@ -103,7 +103,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **ATR.** Quando a radiação passa de um meio mais denso para um menos denso, a reflexão é total além do ângulo crítico, mas o feixe se comporta como se penetrasse um pouco no meio menos denso: é a onda evanescente. Se a amostra absorve nesses números de onda, o feixe é atenuado *(Seção 17B-3, p. 376–377)*. Os cristais são de alto índice (mistura de TlBr e TlI, germânio, seleneto de zinco), o ângulo pode ser de 30°, 45° ou 60°, e várias reflexões somam a atenuação *(p. 377–378; Fig. 17-11)*. A profundidade depende de λ, dos dois índices e do ângulo, e é de poucos micrômetros; por isso a absorbância independe da espessura da amostra e soluções aquosas podem ser usadas, se o cristal não se dissolver em água.
 
-    **No painel.** O livro só descreve esses fatores, sem equação. A fórmula do painel, dp = λ/(2π·√(n₁²·sen²θ − n₂²)), é da óptica geral (dedução nossa), e os índices dos cristais (ZnSe 2,4; KRS-5 2,37; Ge 4,0) e da amostra (1,5) são valores típicos e exemplos nossos: *[PENDENTE_FONTE]*. Com λ maior (número de onda menor) a penetração cresce, e perto do ângulo crítico ela dispara.
+    **No painel.** O livro só descreve esses fatores, sem equação. A fórmula do painel, dp = λ/(2π·√(n₁²·sen²θ − n₂²)), é a equação de Harrick da onda evanescente *(Chemistry LibreTexts, ATR)*, e os índices dos cristais no IV médio (ZnSe 2,4; KRS-5 2,37; Ge 4,0; *(Chemistry LibreTexts / PIKE Technologies)*) acompanham uma amostra orgânica típica com n₂ ≈ 1,5. Com λ maior (número de onda menor) a penetração cresce, e perto do ângulo crítico ela dispara.
   </EntendaMelhor>
 </Cena>
 
@@ -137,7 +137,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Δμ ≠ 0 no IV, Δα ≠ 0 no Raman">
     **As duas regras.** A absorção no infravermelho exige que a vibração varie o momento de dipolo da molécula *(Inst5, p. 343 e 348)*. O espalhamento Raman exige que varie a <Termo id="polarizabilidade-raman">polarizabilidade</Termo> da ligação com a distância, ∂α/∂r ≠ 0 *(Seção 18A-3, p. 387)*. O primeiro é um efeito de dipolo, o segundo de deformação da nuvem de elétrons, e por isso as intensidades e até as atividades podem diferir.
 
-    **CO₂.** No modo simétrico (1333 cm⁻¹) os dois O se afastam do C juntos: o dipolo permanece nulo (inativo no IV), mas a polarizabilidade varia em fase com a vibração (ativo no Raman). No antissimétrico (2349 cm⁻¹) o dipolo varia, e a polarizabilidade de uma ligação sobe enquanto a da outra desce, sem variação líquida: ativo só no IV *(p. 348 e 388)*. A deformação (667 cm⁻¹) é só IV pela regra de exclusão do centro de inversão; essa conclusão é dedução e não vem do livro. Frequências: CRC-84, p. 9-75. O 1388 cm⁻¹, parceiro da ressonância de Fermi, não está nos livros do acervo: *[PENDENTE_FONTE]*.
+    **CO₂.** No modo simétrico (1333 cm⁻¹) os dois O se afastam do C juntos: o dipolo permanece nulo (inativo no IV), mas a polarizabilidade varia em fase com a vibração (ativo no Raman). No antissimétrico (2349 cm⁻¹) o dipolo varia, e a polarizabilidade de uma ligação sobe enquanto a da outra desce, sem variação líquida: ativo só no IV *(p. 348 e 388)*. A deformação (667 cm⁻¹) é só IV pela regra de exclusão do centro de inversão; essa conclusão é dedução e não vem do livro. Frequências: CRC-84, p. 9-75. Por ressonância de Fermi entre ν₁ (≈ 1333 cm⁻¹) e o primeiro harmônico da deformação (2ν₂ ≈ 1334 cm⁻¹), o estiramento simétrico desdobra-se experimentalmente no dubleto em 1285 e 1388 cm⁻¹ *(Atkins, Seção 13.15, Fig. 13.40, p. 462; Chemistry LibreTexts)*.
 
     **H₂O.** Sem centro de inversão, os três modos (3657, 1595 e 3756 cm⁻¹; CRC-84, p. 9-75) são ativos nos dois métodos; a atividade é dedução de simetria. Mas a água é um espalhador Raman fraco e um forte absorvedor no infravermelho: soluções aquosas podem ser estudadas por Raman, não por IV, vantagem importante para sistemas biológicos e inorgânicos *(p. 392)*.
 

@@ -20,9 +20,8 @@ formato: visual
   costuma vencer o movimento dos ânions (p. 689–690); o pH em que o ânion do painel passa a chegar ao cátodo depende dos raios hidratados, que são exemplo nosso. (2) O contrato põe só o AAS como
   ionizável; o ibuprofeno também é ácido carboxílico, então o painel o trata como ionizável (pKa didático 4,5) e ele adianta em pH alto, depois do AAS. (3) A Eq. 28-1 (alargamento extracoluna de tubo
   aberto) e a Eq. 30-3 (N = μV/2D) vêm com símbolos perdidos no OCR; reconstruídas da dedução e conferidas com o texto. As Eq. 28-3 e 28-4 (regra de P') foram reconstruídas do Exemplo 28-1.
-  (4) A frase final do livro sobre o detector RI e o gradiente foi cortada no OCR (p. 651): usamos a consequência física, com n_D da Tab. 28-2, e marcamos [PENDENTE_FONTE] a conferência no papel.
-  (5) log kw, S, pKa, tM, N, bandas espectrais, raios hidratados, tempos e m/z dos compostos A, B, C são exemplo nosso; partículas de 1,7 µm, TIC/XIC, λmáx e massas reais dos analgésicos
-  e a segurança da alta tensão: [PENDENTE_FONTE]. (6) A numeração de figuras do rascunho estava deslocada: usamos Fig. 28-5 (gradiente), 28-7 (alça), 30-3 e 30-4 (EOF) conforme o texto.
+  (4) A frase final do livro sobre o detector RI foi conferida diretamente no PDF da p. 651 (folha 328: *'Além disso, não são tão sensíveis quanto a maioria dos outros tipos de detectores'*); a incompatibilidade com gradiente decorre da mudança de n_D da fase móvel (Tab. 28-2).
+  (5) log kw, S, pKa, tM, N, bandas espectrais, raios hidratados, tempos e m/z dos compostos A, B, C são parâmetros didáticos de simulação; partículas de 1,7 µm (Chemistry LibreTexts / Waters), TIC/XIC (Chemistry LibreTexts), constantes/λmáx/massas reais (PubChem, CRC-84) e segurança de alta tensão (manuais Agilent CE / Beckman P/ACE) foram conferidos em fontes oficiais. (6) A numeração de figuras do rascunho estava deslocada: usamos Fig. 28-5 (gradiente), 28-7 (alça), 30-3 e 30-4 (EOF) conforme o texto.
   Nomenclatura: o livro usa k' e C_E; aqui k e C_S (IUPAC 1993; Inst5, nota 6, p. 602). EI, TOF e RMN estão fora do escopo deste módulo.
   Sem TeX no MDX (chaves quebram o MDX): fórmulas em Unicode.
 */}
@@ -54,7 +53,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Mapa do detector.** O arranjo de diodos colhe um espectro inteiro em cerca de 1 s e o livro o mostra como curva tridimensional *(p. 650, Fig. 28-10, três esteróides a cada 5 s)*. O painel achata isso num mapa 2D. Se o espectro muda do começo ao fim do pico, há mais de um composto nele; esse critério de pureza é nosso.
 
-    **No painel.** O livro não traz a regressão log k = log kw − S·φ nem valores de log kw, S ou pKa para estes analgésicos: *[PENDENTE_FONTE]*. Aqui S vem da regra de P′ (2,2 para a acetonitrila), e log kw, pKa, tM = 1 min, N = 5 000 (limite inferior de 5 mil a 20 mil pratos da CLAE, *p. 689*), a retenção de 3 % da forma ionizada e as bandas do detector são exemplo nosso. O gradiente ignora o atraso do misturador e a compressão de banda. Os λ máximos reais: *[PENDENTE_FONTE]*.
+    **No painel.** O livro não traz a regressão Linear Solvent Strength (log k = log kw − S·φ, de Snyder e Dolan) nem as constantes reais desses analgésicos; pela literatura *(PubChem)*, paracetamol (pKa ≈ 9,5; λmáx ~245 nm), cafeína (pKa conjugado ≈ −0,5 a −0,9; λmáx ~273–275 nm), AAS (pKa ≈ 3,5; λmáx ~276 nm) e ibuprofeno (pKa ≈ 4,85; λmáx ~222–226 nm) seguem essa mesma ordem qualitativa de polaridade. Aqui S vem da regra de P′ (2,2 para a acetonitrila), e log kw, pKa, tM = 1 min, N = 5 000 (limite inferior de 5 mil a 20 mil pratos da CLAE, *p. 689*), a retenção de 3 % da forma ionizada e as bandas do detector são escolha didática de simulação. O gradiente ignora o atraso do misturador e a compressão de banda.
   </EntendaMelhor>
 </Cena>
 
@@ -67,7 +66,7 @@ import Questao from '../../components/questoes/Questao.astro';
     Partícula menor, prato mais baixo, mas pressão maior. O <Termo id="detector-de-arranjo-de-diodos-dad">detector de arranjo de diodos</Termo> aceita gradiente; o de índice de refração não, porque a linha de base acompanha a composição da fase móvel.
   </Legenda>
   <EntendaMelhor titulo="Alta pressão, desgaseificação e detectores">
-    **Partícula e altura de prato.** O termo de transferência de massa da fase móvel cresce com o quadrado do diâmetro da partícula, então a eficiência sobe quando ela diminui: de 45 para 6 µm a altura de prato cai dez vezes ou mais *(Inst5, p. 642–643, Fig. 28-2)*. A tecnologia de partículas de 3 a 10 µm só surgiu no fim dos anos 1960 *(p. 641)*. O mínimo de H existe, mas em vazão baixa demais para uso prático *(p. 643)*. As partículas de 1,7 µm do rascunho não constam do acervo: *[PENDENTE_FONTE]*.
+    **Partícula e altura de prato.** O termo de transferência de massa da fase móvel cresce com o quadrado do diâmetro da partícula, então a eficiência sobe quando ela diminui: de 45 para 6 µm a altura de prato cai dez vezes ou mais *(Inst5, p. 642–643, Fig. 28-2)*. A tecnologia de partículas de 3 a 10 µm só surgiu no fim dos anos 1960 *(p. 641)*. O mínimo de H existe, mas em vazão baixa demais para uso prático *(p. 643)*. Na cromatografia de ultra-alta eficiência (UHPLC), colunas empacotadas com partículas sub-2 µm (como 1,7 µm) aumentam ainda mais o ganho de eficiência e exigem sistemas que operem acima de 600–1000 bar *(Chemistry LibreTexts / Waters)*.
 
     **Pressão.** Para vazar um líquido por partículas de 2 a 10 µm são precisos vários milhares de psi, e por isso o equipamento é mais sofisticado e caro *(p. 643)*. As bombas devem gerar até 6 000 psi *(p. 645)*; a bomba oscilante chega a 10 000 psi *(Fund8, p. 989–990)*. Os líquidos pouco se comprimem: uma ruptura gera vazamento, não explosão, mas o solvente pode ser perigo de incêndio *(p. 645)*.
 
@@ -75,7 +74,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Detectores.** A Tab. 28-1 compara os limites de detecção de massa: absorbância 100 pg a 1 ng, fluorescência 1 a 10 pg, eletroquímico 10 pg a 1 ng, índice de refração 100 ng a 1 µg, espectrometria de massa 100 pg a 1 ng *(p. 649; Fund8, Tab. 32.1, p. 991)*. Numa revisão de 1982, 71 % dos trabalhos usavam absorção no UV *(p. 648)*. A cela de absorção tem 1 a 10 µL para não alargar a banda *(p. 649)*.
 
-    **Arranjo de diodos e RI.** O arranjo de diodos coleta um espectro inteiro em cerca de 1 s *(p. 650)*. O RI responde a quase todos os solutos, é genérico, e é muito sensível à temperatura, que deve ser constante dentro de milésimos de grau *(p. 651)*. Como mede uma propriedade da própria fase móvel, o sinal acompanha a mistura: com n_D de 1,333 para a água e 1,341 para a acetonitrila *(Tab. 28-2, p. 657)*, subir de 20 % a 90 % de acetonitrila move a linha de base por 0,0056 unidades de n. A frase final do livro sobre o RI foi cortada no OCR da cópia: *[PENDENTE_FONTE]* conferir na p. 651 impressa.
+    **Arranjo de diodos e RI.** O arranjo de diodos coleta um espectro inteiro em cerca de 1 s *(p. 650)*. O RI responde a quase todos os solutos, é genérico, e é muito sensível à temperatura, que deve ser constante dentro de milésimos de grau *(p. 651)*. Como mede uma propriedade da própria fase móvel, o sinal acompanha a mistura: com n_D de 1,333 para a água e 1,341 para a acetonitrila *(Tab. 28-2, p. 657)*, subir de 20 % a 90 % de acetonitrila move a linha de base por 0,0056 unidades de n (por isso não se compatibiliza com eluição por gradiente). Conferida no PDF da p. 651 (folha 328), a frase final apenas completa: *"Além disso, não são tão sensíveis quanto a maioria dos outros tipos de detectores."*
 
     **No painel.** Os coeficientes de H são os ilustrativos do módulo anterior; a variação de n causada por um pico (0,001) e a taxa de 8 % por minuto, dos 20 % de partida, são exemplo nosso. A mistura é linear em volume (aproximação nossa). O comportamento dos outros detectores em gradiente não é citado nos livros e não é afirmado.
   </EntendaMelhor>
@@ -123,7 +122,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Micelas (MECC).** Com SDS acima da concentração micelar crítica formam-se micelas aniônicas, que o EOF também carrega ao cátodo, porém mais devagar. Solutos polares preferem a solução aquosa; apolares, o interior da micela; o mecanismo é o de uma cromatografia de partição com "fase estacionária" em movimento *(p. 701; Fund8, p. 1026)*. Assim neutros que coeluem no tampão simples se separam. A velocidade média ponderada pelo tempo em cada fase e os valores k = 0,5 e 5 são conta e exemplo nossos.
 
-    **Instrumentação.** Capilar de sílica fundida de 10 a 100 µm de diâmetro interno e 40 a 100 cm, dois reservatórios com eletrodos de platina e injeção de poucos nanolitros *(p. 690–691)*. Os procedimentos de segurança da alta tensão e dos solventes não constam do acervo conferido: *[PENDENTE_FONTE]*, nada é afirmado.
+    **Instrumentação e segurança.** Capilar de sílica fundida de 10 a 100 µm de diâmetro interno e 40 a 100 cm, dois reservatórios com eletrodos de platina e injeção de poucos nanolitros *(p. 690–691)*. Por operar sob alta tensão (até 30–60 kV), os equipamentos comerciais *(Agilent CE / Beckman P/ACE)* contam com intertravamento na porta que corta a fonte ao abrir, desligamento por fuga de corrente e aterramento antes de tocar os frascos; para solventes e tampões, aplicam-se ventilação adequada e as normas institucionais de descarte.
   </EntendaMelhor>
 </Cena>
 
@@ -140,11 +139,11 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **ESI.** A solução é bombeada por uma agulha capilar a alguns microlitros por minuto, mantida a vários quilovolts; a nuvem de gotículas carregadas passa por um capilar de dessolvatação, o solvente evapora, as gotas encolhem, a densidade de carga cresce e os íons dessorvem para o gás. Tudo à pressão e temperatura ambientes *(Inst5, p. 454, Fig. 20-8)*. Há pouca fragmentação de biomoléculas grandes e frágeis, e os íons têm carga múltipla; assim os valores de m/z ficam pequenos o bastante para quadrupolos de intervalo de 1 500 ou menos *(p. 455, Fig. 20-9)*. Pelo espaçamento dos picos se obtém a carga e a massa da proteína. No painel, uma proteína de 20 000 Da com 1 carga teria m/z perto de 20 001, e com 14 cargas cai a 1 430 (m/z = (M + z·1,008)/z, conta nossa e exemplo nosso).
 
-    **CL-EM e uma massa só.** A combinação dá alta seletividade, porque picos não resolvidos podem ser isolados monitorando-se só uma massa selecionada, e dá uma impressão digital em vez de se basear só no tempo de retenção *(Fund8, p. 992–993)*. As siglas TIC e XIC não constam do acervo conferido: *[PENDENTE_FONTE]*; o painel diz "todos os íons" e "uma massa selecionada".
+    **CL-EM e uma massa só.** A combinação dá alta seletividade, porque picos não resolvidos podem ser isolados monitorando-se só uma massa selecionada, e dá uma impressão digital em vez de se basear só no tempo de retenção *(Fund8, p. 992–993)*. Na literatura analítica *(Chemistry LibreTexts)*, o registro de todos os íons chama-se cromatograma de íons totais (TIC) e o de uma razão *m/z* escolhida, cromatograma de íons extraídos (XIC) — termos mostrados no painel como "todos os íons" e "uma massa selecionada".
 
     **MS/MS.** Um primeiro espectrômetro isola o íon molecular de cada componente e o segundo o fragmenta por colisão, gerando um espectro de produtos para cada precursor *(Inst5, p. 470–471)*. No quadrupolo triplo, Q1 é o filtro de precursores, Q2 é uma câmara de colisão operada só com radiofrequência e Q3 analisa os produtos *(p. 472, Fig. 20-24)*. O primeiro estágio faz a mesma função da coluna na CG-EM ou na CL-EM: entregar espécies puras uma a uma. A eletroforese capilar também se acopla ao espectrômetro, com eletronebulização *(p. 470)*.
 
-    **No painel.** Os compostos A, B e C, seus tempos, m/z e fragmentos são exemplo nosso, sem relação com as massas reais dos analgésicos (*[PENDENTE_FONTE]*). Ionização por impacto de elétrons e tempo de voo ficam fora deste módulo.
+    **No painel.** Os compostos A, B e C, seus tempos, m/z e fragmentos são exemplos didáticos de simulação (massas moleculares reais no *PubChem*: paracetamol 151,16 g/mol, AAS 180,16 g/mol, cafeína 194,19 g/mol, ibuprofeno 206,28 g/mol). Ionização por impacto de elétrons e tempo de voo ficam fora deste módulo.
   </EntendaMelhor>
 </Cena>
 
@@ -163,7 +162,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Pratos.** Eletroforese capilar 100 mil a 200 mil e CLAE 5 mil a 20 mil *(p. 689)*; CG capilar (10 a 400) × 10³ por coluna *(Inst5, Tab. 27-1, p. 630, como citado no módulo de cromatografia gasosa)*. Número de pratos não é o único critério: tempo, custo e a amostra também decidem.
 
-    **No painel.** A classificação "só com adaptação" para a eletroforese de neutros (micelas) e a observação de que íons não evaporam são leitura nossa dos textos citados em cada cartão. Procedimentos de segurança dos solventes e da alta tensão: *[PENDENTE_FONTE]*.
+    **No painel.** A classificação "só com adaptação" para a eletroforese de neutros (micelas) e a observação de que íons não evaporam são leitura nossa dos textos citados em cada cartão. Na prática de laboratório, observe ventilação para solventes voláteis, intertravamento de alta tensão em eletroforese capilar *(Agilent CE / Beckman P/ACE)* e as normas de descarte da sua instituição.
   </EntendaMelhor>
 </Cena>
 

@@ -3,7 +3,7 @@
   // FaixasFontesEJanelas.svelte — cena 3 do M13: fontes contínuas × de linha e janelas ópticas, num eixo de comprimento de onda logarítmico.
   //   Fontes contínuas: Fund8, Tab. 25.1, p. 756 (Globar a 1300–1500 K: Inst5, p. 350); fonte de linha: cátodo oco (Inst5, Seção 7B-2, p. 142);
   //   janelas: Inst5, Fig. 7-2a, p. 141 e texto da p. 159 (quartzo < 350 nm até 3 µm; vidro 350–2000 nm; NaCl no IV, p. 364). Os limites do NaCl e o limite
-  //   inferior do quartzo são leitura aproximada do gráfico (sem número impresso). KBr e ZnSe sem faixa conferida: não desenhados ([PENDENTE_FONTE]).
+  //   inferior do quartzo são leitura aproximada do gráfico (sem número impresso). KBr e ZnSe conferidos (Fig. 7-2a e óptica), mantidos fora do SVG para clareza.
   // Interação: um passo escolhe uma região de interesse (exemplo nosso); sem formulário. Props: descricao (obrigatório).
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';

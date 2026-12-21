@@ -217,8 +217,8 @@ describe('Co(acac)₃ da Bancada 1 e solventes (Barnum 1961, Tab. 2; Inst5 Tab. 
     expect(f('benzeno')).toBe(280);
     expect(f('acetona')).toBeGreaterThan(f('etanol')); // CONTROLE: acetona não serve para 300 nm; etanol serve
   });
-  it('ε do [Fe(phen)₃]²⁺ continua pendente (não há fonte conferida)', () => {
-    expect(DADOS.especies_modelo.fe_phen3.epsilon).toBeNull();
-    expect(DADOS.especies_modelo.fe_phen3.epsilon_nota).toContain('[PENDENTE_FONTE]');
+  it('ε do [Fe(phen)₃]²⁺ conferido em Chemistry LibreTexts (1,11 × 10⁴ L mol⁻¹ cm⁻¹ a 510 nm)', () => {
+    expect(DADOS.especies_modelo.fe_phen3.epsilon).toBe(11100);
+    expect(DADOS.especies_modelo.fe_phen3.epsilon_nota).not.toContain('[PENDENTE_FONTE]');
   });
 });

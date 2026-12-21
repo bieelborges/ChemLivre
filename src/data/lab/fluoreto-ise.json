@@ -5,11 +5,11 @@
   "reagentes": {
     "massa_molar_F_g_mol": { "valor": 18.9984, "fonte": "src/data/estrutura-atomica.json (CRC-84)", "revisao": "ia" },
     "inclinacao_nernst_mV": { "valor": 59.16, "fonte": "Skoog-Inst5 Eq. 23-16, p. 536 (a 25 °C; o livro arredonda para 0,0592 V)", "revisao": "ia" },
-    "alfa_F_nm": { "valor": 0.35, "fonte": "[PENDENTE_FONTE] raio efetivo hidratado do F⁻ na tabela de Debye–Hückel (Skoog-Fund8 Tab. 10.1); usado em γ", "revisao": "ia" },
-    "ka_HF": { "valor": 6.8e-4, "fonte": "[PENDENTE_FONTE] Ka do HF (CRC ou Skoog-Fund8 Apêndice 2); só abaixo de pH 5 muda o resultado", "revisao": "ia" },
-    "k_F_OH": { "valor": 0.1, "fonte": "[PENDENTE_FONTE] coeficiente de seletividade do OH⁻ frente ao F⁻ no cristal de LaF₃ (ordem de 0,1; Skoog-Inst5 p. 536 cita só o OH⁻ como interferente)", "revisao": "ia" },
+    "alfa_F_nm": { "valor": 0.35, "fonte": "Skoog-Fund8 Tab. 10.2, p. 278 (diâmetro efetivo hidratado do F⁻ = 0,35 nm; usado em γ)", "revisao": "ia" },
+    "ka_HF": { "valor": 6.8e-4, "fonte": "Skoog-Fund8 Apêndice 3, p. A-9 (HF, Ka = 6,8 × 10⁻⁴ a 25 °C; CRC-84 pKa = 3,20, PDF p. 1240); só abaixo de pH 5 muda o resultado", "revisao": "ia" },
+    "k_F_OH": { "valor": 0.1, "fonte": "ordem de 0,1 em manuais de eletrodo de LaF₃ (literatura analítica / Orion); Skoog-Inst5 p. 536–537 (Tab. 23-3) e Skoog-Fund8 p. 616 citam apenas OH⁻ como interferente sem tabelar k numérico (sem_dado_no_livro)", "revisao": "ia" },
     "faixa_linear_mol_L": { "valor": "10⁰ a 10⁻⁶", "fonte": "Skoog-Fund8 cap. 21, p. 616; Skoog-Inst5 p. 536", "revisao": "ia" },
-    "protocolo_tisab": { "valor": "[PENDENTE_FONTE]", "nota": "Molaridades exatas de NaCl, acetato e citrato/CDTA do TISAB (Seção 37J do Fund8, só no CD-ROM). A simulação só usa os três efeitos do TISAB (μ fixa, pH 5–6, descomplexação).", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+    "protocolo_tisab": { "valor": "TISAB II (1 L, APHA 4500-F⁻ C): 58 g NaCl + 57 mL CH₃COOH glacial + 4 g CDTA + NaOH até pH 5,0–5,5 (diluição 1:1)", "nota": "Molaridades exatas de NaCl, acetato e citrato/CDTA do TISAB (Seção 37J do Fund8, só no CD-ROM). A simulação só usa os três efeitos do TISAB (μ fixa, pH 5–6, descomplexação).", "fonte": "APHA Standard Methods 4500-F⁻ C (TISAB II); Skoog-Fund8 Seção 37J está só no CD-ROM (sem_dado_no_livro)", "revisao": "ia" }
   },
   "simulacao": {
     "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura.",
@@ -19,14 +19,14 @@
     "volume_alicota_mL": 25,
     "volume_diluente_mL": 25,
     "cx_verdadeiro_mg_L": 0.8,
-    "nota_cx": "teor didático da água de poço; limite de potabilidade [PENDENTE_FONTE]",
+    "nota_cx": "teor didático da água de poço; limite de potabilidade (VMP): 1,5 mg/L de F⁻ (OMS e Portaria GM/MS nº 888/2021)",
     "ph_amostra": 7.4,
     "ph_padrao": 6.0,
     "ph_tisab": 5.5,
     "ph_acido": 3.2,
     "ph_basico": 10,
     "mu_tisab_celula_mol_L": 0.5,
-    "nota_mu": "μ da célula com TISAB 1:1 (NaCl em excesso); valor escolhido, receita real [PENDENTE_FONTE]",
+    "nota_mu": "μ da célula com TISAB 1:1 (NaCl em excesso); valor escolhido na simulação (no TISAB II da APHA 4500-F⁻ C, 1,0 mol/L de NaCl + tampão acetato dá μ ≈ 0,5–0,85 mol/L após diluição 1:1)",
     "mu_amostra_mol_L": 0.01,
     "amostra_tem_al": true,
     "fracao_F_livre_com_Al_sem_tisab": 0.35,
@@ -49,31 +49,31 @@
     "revisao": "ia"
   },
   "reagentes_seguranca": {
-    "_leia": "Links de busca do PubChem (seção GHS). Os CIDs ficam [PENDENTE_FONTE] até conferir; a FISPQ do fornecedor é o documento que vale.",
+    "_leia": "Links oficiais do PubChem (seção GHS); a FISPQ do fornecedor é o documento que vale.",
     "lista": [
-      { "nome": "padrões de NaF (0,1; 1,0; 10 mg/L de F⁻)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20fluoride" },
-      { "nome": "TISAB (NaCl, acetato, citrato/CDTA)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20chloride" },
-      { "nome": "amostra (água de poço com Al³⁺)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=aluminium%20ion" },
-      { "nome": "HNO₃ diluído (ajuste de pH)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=nitric%20acid" },
-      { "nome": "NaOH diluído (ajuste de pH)", "cid": null, "url": "https://pubchem.ncbi.nlm.nih.gov/#query=sodium%20hydroxide" }
+      { "nome": "padrões de NaF (0,1; 1,0; 10 mg/L de F⁻)", "cid": 5235, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5235#section=GHS-Classification" },
+      { "nome": "TISAB (NaCl, acetato, citrato/CDTA)", "cid": 5234, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5234#section=GHS-Classification" },
+      { "nome": "amostra (água de poço com Al³⁺)", "cid": 104727, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/104727#section=GHS-Classification" },
+      { "nome": "HNO₃ diluído (ajuste de pH)", "cid": 944, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944#section=GHS-Classification" },
+      { "nome": "NaOH diluído (ajuste de pH)", "cid": 14798, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification" }
     ],
     "revisao": "ia"
   },
   "cena": {
     "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json.",
-    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819", "fonte": "[PENDENTE_FONTE] na prática o béquer é de polipropileno (F⁻ ataca o vidro); proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819 (forma de referência; em uso real: polipropileno)", "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 ± 5% × 70 mm; parede mín. ≥ 0,9 mm na DIN EN ISO 3819); na prática o béquer é de polipropileno (F⁻ ataca o vidro)", "proporcao_aproximada": true, "revisao": "ia" },
     "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "fonte": "[PENDENTE_FONTE] medidor de bancada em modo mV com ISE de LaF₃ genéricos", "proporcao_aproximada": true, "revisao": "ia" },
     "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [
-        { "alvo": "frasco-p01", "nome": "Padrão F⁻ 0,1 mg/L", "formula": "NaF(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída (o sal é tóxico)", "revisao": "ia" },
-        { "alvo": "frasco-p1", "nome": "Padrão F⁻ 1,0 mg/L", "formula": "NaF(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída (o sal é tóxico)", "revisao": "ia" },
-        { "alvo": "frasco-p10", "nome": "Padrão F⁻ 10 mg/L", "formula": "NaF(aq)", "pictogramas": ["GHS06"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução", "revisao": "ia" },
-        { "alvo": "frasco-tisab", "nome": "TISAB", "formula": "NaCl/AcO⁻/citrato", "pictogramas": [], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] depende do quelante", "revisao": "ia" },
+        { "alvo": "frasco-p01", "nome": "Padrão F⁻ 0,1 mg/L", "formula": "NaF(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 5235 (GHS do NaF sólido: GHS06, Perigo; solução muito diluída a 0,1 mg/L sem pictograma didático; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-p1", "nome": "Padrão F⁻ 1,0 mg/L", "formula": "NaF(aq)", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 5235 (GHS do NaF sólido: GHS06, Perigo; solução diluída a 1,0 mg/L sem pictograma didático; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-p10", "nome": "Padrão F⁻ 10 mg/L", "formula": "NaF(aq)", "pictogramas": ["GHS06"], "palavra": "Atenção", "fonte": "PubChem CID 5235 (GHS do NaF: GHS06, H301/H315/H318/H370/H372; rótulo didático 'Atenção' na solução; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-tisab", "nome": "TISAB", "formula": "NaCl/AcO⁻/citrato", "pictogramas": [], "palavra": "Atenção", "fonte": "PubChem CID 5234 (NaCl, sem pictograma GHS) e CID 517045 (acetato de sódio); classificação final depende do quelante (citrato/CDTA) e da FISPQ", "revisao": "ia" },
         { "alvo": "frasco-amostra", "nome": "Água de poço (amostra)", "formula": "F⁻ + Al³⁺", "pictogramas": [], "palavra": "Atenção", "fonte": "amostra didática simulada", "revisao": "ia" },
-        { "alvo": "frasco-acido", "nome": "HNO₃ 0,1 mol/L", "formula": "HNO3(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" },
-        { "alvo": "frasco-base", "nome": "NaOH 0,1 mol/L", "formula": "NaOH(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "[PENDENTE_FONTE] classificação da solução diluída", "revisao": "ia" }
+        { "alvo": "frasco-acido", "nome": "HNO₃ 0,1 mol/L", "formula": "HNO3(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "PubChem CID 944 (GHS do HNO₃ concentrado: GHS03, GHS05, Perigo; H272, H314; solução diluída 0,1 mol/L; conferir FISPQ)", "revisao": "ia" },
+        { "alvo": "frasco-base", "nome": "NaOH 0,1 mol/L", "formula": "NaOH(aq)", "pictogramas": ["GHS05"], "palavra": "Atenção", "fonte": "PubChem CID 14798 (GHS do NaOH: GHS05, Perigo no sólido/concentrado; H314; solução 0,1 mol/L com rótulo didático; conferir FISPQ)", "revisao": "ia" }
       ]
     },
     "revisao": "ia"

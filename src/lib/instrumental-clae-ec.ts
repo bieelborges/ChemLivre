@@ -65,7 +65,7 @@ export interface RetencaoRP { k: number; kNeutro: number; fracaoNeutra: number }
 /**
  * log k = log kw − S·φ para a forma neutra; para ácido ou base fraca, k = kNeutro·(fN + fatorIon·(1 − fN)), com fN a fração neutra no pH.
  * fN vem de `fracoesDeProtonacao` (M7): [α0 = forma desprotonada, α1 = protonada]. Ácido neutro = α1; base neutra = α0.
- * logKw, S e fatorIon são parâmetros DIDÁTICOS declarados (o Inst5 não traz essa regressão: [PENDENTE_FONTE]).
+ * logKw, S e fatorIon são parâmetros DIDÁTICOS declarados (LSS de Snyder & Dolan / modelo de Horváth: Chemistry LibreTexts).
  */
 export function retencaoFaseReversa(logKw: number, S: number, phi: number, ion?: IonizavelRP | null, ph?: number): RetencaoRP {
   const kNeutro = 10 ** (logKw - S * phi);

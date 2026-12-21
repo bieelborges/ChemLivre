@@ -9,12 +9,12 @@ formato: visual
 
 {/*
   Módulo 1 da trilha Físico-Química, formato "visual primeiro" (contrato: docs/contratos/fisico-quimica-01-gases-reais.md).
-  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Seção 1.4 (p. 17–19, Justificativa 1.1, Exemplo 1.4, Self-test 1.5), Tab. 1.4 e 1.5 (p. 991), Tab. 1.6 (p. 992), Seção 1.5 (p. 21), R, atm e bar.
-  Seção 1.3 (virial, Boyle): texto conferido, páginas 16–17 por leitura do OCR. Seções 1.1–1.2 (p. 4–9): faixa do contrato.
+  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Seção 1.3 (p. 14–17), Seção 1.4 (p. 17–21, Justificativa 1.1, Exemplo 1.4, Self-test 1.5 e Eqs. 1.22–1.23), Tab. 1.4 e 1.5 (p. 991), Tab. 1.6 (p. 992), Seção 1.5 (p. 21–22), R, atm e bar; e CRC Handbook 84ª ed., Seção 6, p. 6-51 (p_c da amônia).
+  Seções 1.1–1.2 (p. 4–9): faixa do contrato.
   Números: src/data/fisico-quimica-01-gases-reais.json. Modelo: src/lib/fisico-quimica-01-gases-reais.ts (a cúbica e a construção de Maxwell são calculadas, não copiadas).
   DECISÕES: (1) cria a trilha "fisico-quimica"; cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Adotei a e b da Tab. 1.6 para o CO₂ (3,610 e 4,29); o Exemplo 1.4 usa 3,592 e 4,267, e os dois são testados.
-  (4) O contrato propunha um simulador de partículas 2D; aqui a cena 5 mostra as duas esferas e as barras de pressão, e o simulador fica para depois. (5) p_c da amônia (OCR ilegível) e Moore vol. 1: [PENDENTE_FONTE].
-  (6) Página exata da Seção 1.3 e das constantes críticas por vdW: [PENDENTE_FONTE] (faixa 16–17 do texto lido).
+  (4) O contrato propunha um simulador de partículas 2D; aqui a cena 5 mostra as duas esferas e as barras de pressão, e o simulador fica para depois. (5) p_c da amônia conferido (111,3 atm na Tab. 1.5, confirmado por Z_c e CRC 84ª ed., p. 6-51); Moore vol. 1: [PENDENTE_FONTE] (ausente no acervo; arquivo de Moore disponível é apenas o vol. 2).
+  (6) Páginas exatas conferidas no texto: Seção 1.3 em p. 14–17; constantes críticas por vdW (Eqs. 1.22–1.23) em p. 20–21.
 */}
 
 import SuperficieVanDerWaals from '../../components/fisico-quimica-01-gases-reais/SuperficieVanDerWaals.svelte';
@@ -65,7 +65,7 @@ import Questao from '../../components/questoes/Questao.astro';
     O <Termo id="fator-de-compressibilidade">fator Z</Termo> vale 1 para o ideal. Começa descendo (atração) e, em pressões altas, sobe (repulsão). A temperatura alta apaga o vale.
   </Legenda>
   <EntendaMelhor titulo="Convenções e limites">
-    **Definição.** Z = pV<sub>m</sub>/RT. Z &lt; 1: o gás é mais compressível que o ideal; Z &gt; 1, menos *(Atkins, Seção 1.3, p. 14–17, faixa)*.
+    **Definição.** Z = pV<sub>m</sub>/RT. Z &lt; 1: o gás é mais compressível que o ideal; Z &gt; 1, menos *(Atkins, Seção 1.3, p. 14–17)*.
 
     **Abaixo de T<sub>c</sub>.** A curva para na pressão de vapor, porque ali o gás condensa; veja a cena 6.
   </EntendaMelhor>
@@ -115,7 +115,7 @@ import Questao from '../../components/questoes/Questao.astro';
     No <Termo id="ponto-critico">ponto crítico</Termo> o patamar de condensação encolhe a um ponto. Van der Waals dá V<sub>c</sub> = 3b e Z<sub>c</sub> = 3/8 para qualquer gás; a medida fica entre 0,23 e 0,31.
   </Legenda>
   <EntendaMelhor titulo="Constantes críticas">
-    **Equações.** V<sub>c</sub> = 3b, T<sub>c</sub> = 8a/27Rb, p<sub>c</sub> = a/27b² *(Atkins, Seção 1.4, p. 20–21, faixa)*; os valores medidos estão na Tab. 1.5 *(p. 991, conferida)*.
+    **Equações.** V<sub>c</sub> = 3b, T<sub>c</sub> = 8a/27Rb, p<sub>c</sub> = a/27b² *(Atkins, Seção 1.4, Eqs. 1.22–1.23, p. 20–21)*; os valores medidos estão na Tab. 1.5 *(p. 991, conferida)*.
 
     **Maxwell.** A pressão do patamar é a que iguala as duas áreas; o código resolve isso numericamente. Para o CO₂ vdW dá T<sub>c</sub> ≈ 304 K, e p<sub>c</sub> ≈ 72,6 atm, perto dos medidos (304,2 K e 72,85 atm); já V<sub>c</sub> = 3b sai 129 cm³/mol contra 94 medidos.
   </EntendaMelhor>
@@ -138,4 +138,5 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 ## Referências
 
-- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Seção 1.4 (p. 17–19, com o Exemplo 1.4 e o Self-test 1.5), Tab. 1.4 e 1.5 (p. 991), Tab. 1.6 (p. 992) e Seção 1.5 (p. 21) conferidos no texto; Seções 1.1–1.3 por faixa de páginas.
+- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Seções 1.3–1.5 (p. 14–22, com Justificativa 1.1, Exemplo 1.4, Self-test 1.5 e Eqs. 1.22–1.23), Tab. 1.4 e 1.5 (p. 991) e Tab. 1.6 (p. 992) conferidos no texto; Seções 1.1–1.2 por faixa de páginas.
+- *CRC Handbook of Chemistry and Physics*, 84ª ed.: *Critical Constants* (Seção 6, p. 6-51) para conferência de p<sub>c</sub> da amônia.

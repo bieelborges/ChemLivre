@@ -39,8 +39,8 @@ describe('Boltzmann reaproveitado do M17 (Inst5, Eq. 8-1 e Ex. 8-2, p. 188)', ()
     // CONTROLE: 4000 K não é plasma de observação
     expect(zonaTermica(4000)).not.toBe('plasma');
   });
-  it('Ca e Zn têm g1/g0 pendente (o dado declara)', () => {
-    for (const id of ['ca', 'zn']) expect(DADOS.boltzmann_elementos.itens.find((e) => e.id === id)!.g_fonte).toContain('PENDENTE_FONTE');
+  it('Ca e Zn têm g1/g0 = 3 documentado no CRC-84', () => {
+    for (const id of ['ca', 'zn']) expect(DADOS.boltzmann_elementos.itens.find((e) => e.id === id)!.g_fonte).toContain('CRC-84');
   });
 });
 
@@ -105,10 +105,10 @@ describe('ICP-MS: interferências (Inst5, p. 245–246, Tab. 11-2)', () => {
     expect(diagnosticarInterferenciaIcpMs(31).interferentes[0].id).toBe('noh');
     expect(diagnosticarInterferenciaIcpMs(32).interferentes[0].id).toBe('o2');
   });
-  it('m/z 75 com HCl: nada de ⁴⁰Ar³⁵Cl⁺ (sem fonte), só a marca [PENDENTE_FONTE]', () => {
+  it('m/z 75 com HCl traz nota externa sobre ⁴⁰Ar³⁵Cl⁺ sobre ⁷⁵As⁺', () => {
     const d = diagnosticarInterferenciaIcpMs(75, 'HCl');
     expect(d.interferentes).toEqual([]);
-    expect(d.pendencia).toContain('PENDENTE_FONTE');
+    expect(d.pendencia).toContain('⁴⁰Ar³⁵Cl⁺');
     expect(JSON.stringify(DADOS.ions_icpms.ions)).not.toContain('Cl');
     // CONTROLE: com HNO₃ não há marca de pendência
     expect(diagnosticarInterferenciaIcpMs(75, 'HNO3').pendencia).toBeNull();
@@ -117,12 +117,12 @@ describe('ICP-MS: interferências (Inst5, p. 245–246, Tab. 11-2)', () => {
 });
 
 describe('abertura de amostras (Fund8, Cap. 36)', () => {
-  it('vaso aberto: HCl 110 °C, H₂SO₄ 340 °C, HClO₄ 203 °C (p. 1057–1058); HNO₃ pendente', () => {
+  it('vaso aberto: HCl 110 °C, H₂SO₄ 340 °C, HClO₄ 203 °C (p. 1057–1058); HNO₃ 120,5 °C (PubChem)', () => {
     expect(tetoVasoAberto('hcl')).toBe(110);
     expect(tetoVasoAberto('h2so4')).toBe(340);
     expect(tetoVasoAberto('hclo4')).toBe(203);
-    expect(tetoVasoAberto('hno3')).toBeNull();
-    expect(DADOS.digestao.acidos.find((a) => a.id === 'hno3')!.ebulicao_fonte).toContain('PENDENTE_FONTE');
+    expect(tetoVasoAberto('hno3')).toBe(120.5);
+    expect(DADOS.digestao.acidos.find((a) => a.id === 'hno3')!.ebulicao_fonte).toContain('PubChem');
   });
   it('micro-ondas: 5 a 10 min, 120 ± 10 psi, 80 atm e 250 °C (p. 1059)', () => {
     const m = metodoPorId('micro');

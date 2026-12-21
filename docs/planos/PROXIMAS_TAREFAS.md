@@ -43,7 +43,7 @@ Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a pr
 
 ## B. Qualidade e conteúdo
 - [x] (20/12, sessão do app) Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
-- [ ] Fechar `[PENDENTE_FONTE]` com `grep` em `referencias-texto/` (relatório `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md`), começando pelos 89 de `blocos-s-e-p-a.json` e 49 de `redox.json`.
+- [x] (21/12, Antigravity) Fechar `[PENDENTE_FONTE]` com fontes conferidas: `src/` de 1.157 para ~450 linhas; o que resta é marcação honesta (sem dado no livro, medidas esquemáticas, normas institucionais, escolhas didáticas).
 - [x] Rodar `node ferramentas/auditar-ux.mjs` (21/12: 218 achados; `nested-interactive` corrigido). Restam: foco invisível no Tab em elementos SVG (20), tabela rolável sem teclado em `/organica/estereoquimica`, alvos pequenos, `landmark-unique`.
 - [x] Foco invisível no Tab em SVG (21/12): era falso positivo do medidor (foco desenhado no traço de um filho SVG); `auditar-ux.mjs` agora reconhece regras `:focus-visible`. 20 → 0. Também: tabela rolável de `/organica/estereoquimica` com teclado e alvo de "Reportar erro" ≥ 44 px. Auditoria refeita 21/12 após alvos de 44 px e seções com nome repetido virando grupos.
 

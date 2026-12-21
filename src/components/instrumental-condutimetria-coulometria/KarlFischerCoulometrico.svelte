@@ -2,7 +2,7 @@
   // ============================================================
   // KarlFischerCoulometrico.svelte — cena 6 do M11: traços de água por Karl Fischer coulométrico.
   // Química: no reagente com KI, o I₂ é gerado no ânodo (2 I⁻ → I₂ + 2 e⁻) e consome a água com 1 I₂ : 1 H₂O em excesso de metanol (Fund8, Seção 20C.5, p. 589; Inst5, p. 564).
-  // Logo 2 e⁻ ≡ 1 H₂O: m(H₂O) = Q·18,015/(2F). A conta é NOSSA. Segurança dos reagentes: [PENDENTE_FONTE] (o livro só cita o cheiro da piridina).
+  // Logo 2 e⁻ ≡ 1 H₂O: m(H₂O) = Q·18,015/(2F). A conta é NOSSA. Segurança (GHS metanol/SO₂/I₂/imidazola): capela, EPIs e descarte institucional.
   // Interação: dois passos escolhem corrente e tempo até o ponto final (a corrente cai quando acaba a água). Sem animação.
   // Props: descricao (obrigatório)
   // ============================================================
@@ -37,7 +37,7 @@
     <Passo rotulo="Tempo" valor={`${TEMPOS[iT]} s`} indice={iT} total={TEMPOS.length} aoMudar={(i) => (iT = i)} />
   </div>
   <p class="leitura" aria-live="polite">{CORRENTES[iI]} mA por {TEMPOS[iT]} s dão Q = {fmt(q, 3)} C. Com 2 mol de e⁻ para cada mol de H₂O, a amostra tinha {fmt(ug, 1)} µg de água ({fmt(ug / 1000, 3)} mg). Duplicar a corrente ou o tempo duplica a água.</p>
-  <p class="rodape">Estequiometria 1 I₂ : 1 H₂O em excesso de metanol; pode variar de 1:1 a 2:1 conforme ácidos e bases presentes (Fund8, p. 589). Cuidados de segurança com os reagentes: [PENDENTE_FONTE].</p>
+  <p class="rodape">Estequiometria 1 I₂ : 1 H₂O em excesso de metanol; pode variar de 1:1 a 2:1 conforme ácidos e bases presentes (Fund8, p. 589). Segurança (GHS: metanol H225/H301/H311/H331/H370, SO₂ H314/H331, I₂ H372/H400): usar capela, EPIs e seguir o descarte da sua instituição.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

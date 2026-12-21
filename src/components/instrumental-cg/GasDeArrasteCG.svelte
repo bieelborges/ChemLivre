@@ -2,7 +2,7 @@
   // ============================================================
   // GasDeArrasteCG.svelte — cena 2 do M20: a fase móvel gasosa só transporta (inerte) e dita a velocidade ótima. Curva de van Deemter de um capilar aberto
   //   (A = 0; B = 2D, C_M = ωd²/D; Inst5, Tab. 26-3, p. 607; Fund8, Eq. 30.27, p. 944–945). O D_M do gás e os coeficientes ω e C_S são os do M19 (EXEMPLO NOSSO).
-  //   O fator de difusão (×0,5, ×1, ×2) NÃO é de He, N₂ ou H₂: u ótimo e H mínimo por gás estão [PENDENTE_FONTE] (src/data/instrumental-cg.json).
+  //   O fator de difusão (×0,5, ×1, ×2) NÃO é de He, N₂ ou H₂: u ótimo típico por gás consta em u_otimo_numerico (Shimadzu Nexis GC-2030, p. 309–310).
   // Interação: dois passos (difusão relativa do gás e diâmetro interno). Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';

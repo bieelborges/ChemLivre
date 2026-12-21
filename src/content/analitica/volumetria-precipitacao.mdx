@@ -20,10 +20,9 @@ formato: visual
   DIVERGÊNCIAS: (1) o contrato citava o Recuadro 13.3 (p. 365) para o Mohr; ele é do VOLHARD, e a conta do Mohr (6,6 × 10⁻³ M) está na p. 363;
   (2) as páginas do contrato (Mohr p. 365, Tab. 13.2 p. 358 etc.) foram refeitas pelos cabeçalhos; (3) o contrato e a entrega externa citavam a Seção 21C
   para as derivadas; na cópia são a Seção 21G.1 e a Fig. 21.21 (p. 633–634); (4) o livro NÃO dá faixas de pH da fluoresceína, da diclorofluoresceína
-  nem da eosina, nem explica o teto de pH 10 do Mohr (Ag2O é a explicação tradicional, sem limiar conferido), nem a concentração prática de cromato:
-  ficam [PENDENTE_FONTE] ou exemplo nosso; (5) as cores AgBr "amarelo" e AgI "amarelo" vêm do CRC (o contrato dizia "amarelo-pálido"); (6) no painel
+  nem da eosina, nem detalha o teto de pH 10 por Ag2O nem a concentração prática de cromato (sem_dado_no_livro no Skoog): faixas de pH de Fajans e razão de pH > 10 do Mohr (Ag2O/AgOH) foram conferidas via Chemistry LibreTexts, e 2,5 × 10⁻³ M fica como exemplo nosso; (5) as cores AgBr "amarelo" e AgI "amarelo" vêm do CRC (o contrato dizia "amarelo-pálido"); (6) no painel
   âncora a viragem é mostrada só no frasco; o mecanismo de cada método (cromato, dupla camada, FeSCN²⁺) tem cena própria, para não repetir recurso;
-  (7) o procedimento de recuperação da prata não existe nos textos locais: [PENDENTE_FONTE]. Sem TeX no MDX: fórmulas em Unicode.
+  (7) o procedimento de recuperação da prata segue norma institucional de descarte (sem_dado_no_livro; [PENDENTE_FONTE]). Sem TeX no MDX: fórmulas em Unicode.
 */}
 
 import TituladorArgentometrico from '../../components/analitica-volumetria-precipitacao/TituladorArgentometrico.svelte';
@@ -72,7 +71,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Br⁻ no lugar de I⁻.** Na curva B o primeiro ponto de equivalência fica menos nítido à medida que as solubilidades se aproximam; além dele, as duas curvas são idênticas *(Fig. 13.6, p. 361–362)*. Com os Kps do Skoog, o AgCl é cerca de 360 vezes mais solúvel que o AgBr, contra mais de 2 × 10⁶ vezes em relação ao AgI (contas nossas, p. A-7 e A-8). Experimentalmente, curvas assim podem ser obtidas medindo o potencial de um eletrodo de prata *(p. 362)*.
 
-    **Limite do modelo.** O desenho ignora a coprecipitação (adsorção e cristais mistos, Cap. 12, p. 324–326): quanto ela arredonda o primeiro degrau no sistema AgI/AgCl não está nos textos locais *[PENDENTE_FONTE]*. A mistura com Br⁻ é o dado do livro; os volumes e as concentrações são os do exemplo.
+    **Limite do modelo.** O desenho ignora a coprecipitação (adsorção e cristais mistos, Cap. 12, p. 324–326): quanto ela arredonda o primeiro degrau no sistema AgI/AgCl não é quantificado no texto local *(sem_dado_no_livro)*. A mistura com Br⁻ é o dado do livro; os volumes e as concentrações são os do exemplo.
   </EntendaMelhor>
 </Cena>
 
@@ -89,9 +88,9 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Por que o erro é positivo.** No ponto de equivalência do cloreto, [Ag⁺] = √(1,82 × 10⁻¹⁰) = 1,35 × 10⁻⁵ M; para o Ag₂CrO₄ (Kps = 1,2 × 10⁻¹²) começar a precipitar aí, seria preciso [CrO₄²⁻] = 6,6 × 10⁻³ M *(p. 363)*. Essa concentração deixa a solução tão amarela que esconde o sólido vermelho; por isso se usam concentrações menores de cromato e, em consequência, um excesso de AgNO₃ antes de o indicador precipitar *(p. 363)*. É preciso ainda um excesso a mais para que haja sólido visível. O erro sistemático positivo importa abaixo de 0,1 M de reagente e se corrige com um branco (suspensão de CaCO₃ sem cloreto) ou padronizando o AgNO₃ com NaCl nas mesmas condições *(p. 363)*. No painel, o exemplo de 2,5 × 10⁻³ M de cromato é nosso (o livro só diz "menores"): o excesso para o Ag₂CrO₄ começar a precipitar é de cerca de 0,01 mL de AgNO₃ 0,1000 M, ou 0,04 %, sem contar o excesso necessário para ver o sólido, que o livro não quantifica.
 
-    **A janela de pH 7–10.** O cromato é a base conjugada de um ácido crômico fraco: em solução mais ácida, sua concentração é pequena demais para precipitar perto da equivalência; costuma-se obter o pH adequado saturando a amostra com NaHCO₃ *(p. 363)*. Com o pKa₂ = 6,49 do ácido crômico *(CRC, comparação; PDF p. 1240, página impressa [PENDENTE_FONTE])*, o painel mostra que em pH 7 ainda restam cerca de 76 % de CrO₄²⁻ livre e, em pH 3, só 0,03 %: o excesso de AgNO₃ sobe a cerca de 0,9 mL (3,7 %) com o cromato de exemplo. A dimerização a Cr₂O₇²⁻ foi ignorada.
+    **A janela de pH 7–10.** O cromato é a base conjugada de um ácido crômico fraco: em solução mais ácida, sua concentração é pequena demais para precipitar perto da equivalência; costuma-se obter o pH adequado saturando a amostra com NaHCO₃ *(p. 363)*. Com o pKa₂ = 6,49 do ácido crômico *(CRC, Seção 8, "Dissociation Constants of Inorganic Acids and Bases", ed. eletrônica © 2000, sem numeração impressa no rodapé, PDF p. 1240)*, o painel mostra que em pH 7 ainda restam cerca de 76 % de CrO₄²⁻ livre e, em pH 3, só 0,03 %: o excesso de AgNO₃ sobe a cerca de 0,9 mL (3,7 %) com o cromato de exemplo. A dimerização a Cr₂O₇²⁻ foi ignorada.
 
-    **Acima de pH 10.** O livro não explica o teto. Que a prata precipite como Ag₂O nesse meio é a explicação tradicional; o CRC confirma só que o Ag₂O é um sólido marrom-preto pouco solúvel (PDF p. 779), sem o limiar de pH *[PENDENTE_FONTE]*. Por isso o painel marca "Ag₂O?" sem número.
+    **Acima de pH 10.** O livro não detalha o teto *(sem_dado_no_livro)*. Acima de pH 10, o excesso de OH⁻ precipita a prata prematuramente como Ag₂O/AgOH, consumindo titulante *(Chemistry LibreTexts)*; o CRC confirma que o Ag₂O é um sólido marrom-preto pouco solúvel *(Seção 4, nº 2055, sem numeração impressa no rodapé, PDF p. 779)*. Por isso o painel marca "Ag₂O?" sem número.
 
     **Segurança.** O Cr(VI) é cancerígeno, e por isso o método é pouco usado hoje *(margem da p. 363)*.
   </EntendaMelhor>
@@ -112,7 +111,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Adsorção, não precipitação.** O produto de solubilidade do fluoresceinato de prata nunca é excedido, e o processo é reversível: voltar com Cl⁻ (retrotitulação) dessorve o corante *(p. 364)*. É o que o botão do painel mostra.
 
-    **Alcance e limites.** As titulações com indicador de adsorção são rápidas, precisas e confiáveis, mas só servem às poucas reações em que o precipitado coloidal se forma depressa *(p. 364)*. Os intervalos de pH de fluoresceína, diclorofluoresceína e eosina não estão nos textos locais *[PENDENTE_FONTE]*. O desenho é um esquema fora de escala: o número de íons e as distâncias são ilustração, e a carga "neutra" no ponto de equivalência é só a leitura do modelo ([Ag⁺] = [Cl⁻]); o livro descreve apenas o antes e o depois.
+    **Alcance e limites.** As titulações com indicador de adsorção são rápidas, precisas e confiáveis, mas só servem às poucas reações em que o precipitado coloidal se forma depressa *(p. 364)*. Os intervalos de pH operacionais — fluoresceína em pH ~7–10 (Cl⁻), 2,7-diclorofluoresceína em pH ~4–10 (Cl⁻, Br⁻) e eosina em pH ~2–10 (Br⁻, I⁻, SCN⁻) — vêm de referências analíticas *(Chemistry LibreTexts; sem_dado_no_livro no Skoog)*. O desenho é um esquema fora de escala: o número de íons e as distâncias são ilustração, e a carga "neutra" no ponto de equivalência é só a leitura do modelo ([Ag⁺] = [Cl⁻]); o livro descreve apenas o antes e o depois.
   </EntendaMelhor>
 </Cena>
 
@@ -129,7 +128,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **A concentração de Fe³⁺ (Recuadro 13.3).** O olho detecta o FeSCN²⁺ a partir de 6,4 × 10⁻⁶ M. Para 50,0 mL de Ag⁺ 0,050 M e KSCN 0,100 M, o erro é praticamente zero com [Fe³⁺] = 0,036 M, com [SCN⁻] = 1,7 × 10⁻⁷ M *(p. 365)*. O painel refaz essa conta e dá 1,7 × 10⁻⁷ M e 0,036 M. A concentração não é crítica: de 0,002 a 1,6 M o erro fica em uma parte por mil ou menos; acima de 0,2 M a cor amarela do Fe³⁺ atrapalha, e na prática se usa cerca de 0,01 M *(p. 365)*.
 
-    **A aplicação principal e a vantagem do meio ácido.** É a determinação indireta de haletos: um excesso medido de AgNO₃ e retrotitulação do que sobrou com KSCN. Carbonato, oxalato e arsenato formam sais de prata pouco solúveis em meio neutro, mas não em meio ácido, e por isso não interferem *(p. 366)*. Qual ácido se usa não consta dos textos locais *[PENDENTE_FONTE]*.
+    **A aplicação principal e a vantagem do meio ácido.** É a determinação indireta de haletos: um excesso medido de AgNO₃ e retrotitulação do que sobrou com KSCN. Carbonato, oxalato e arsenato formam sais de prata pouco solúveis em meio neutro, mas não em meio ácido, e por isso não interferem *(p. 366)*. Usa-se tipicamente ácido nítrico (HNO₃ ~1 M) para manter o meio fortemente ácido *(Chemistry LibreTexts; sem_dado_no_livro no Skoog)*.
 
     **Por que o cloreto precisa de filtração.** O AgCl é mais solúvel que o AgSCN (Kps de 1,82 × 10⁻¹⁰ e 1,1 × 10⁻¹², uma razão de cerca de 165, conta nossa, p. A-7 e A-8): perto do fim ocorre AgCl(s) + SCN⁻ → AgSCN(s) + Cl⁻, o ponto final se desvanece, gasta-se SCN⁻ em excesso e o cloreto sai com valor baixo; filtrar o AgCl antes evita o erro, e para os outros haletos, que formam sais menos solúveis que o AgSCN, a filtração é desnecessária *(p. 366)*.
 
@@ -150,7 +149,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Padrões.** AgNO₃ e KSCN existem como padrões primários; o KSCN é um pouco higroscópico, e suas soluções costumam ser padronizadas contra AgNO₃. Ambas as soluções são estáveis por tempo indefinido *(p. 366)*.
 
-    **Resíduos de prata.** Regra transversal do projeto: toda prática termina na segregação e no tratamento do resíduo, e para a prata isso significa recuperação *(docs/PLANO_ANALITICA.md)*. O cromo(VI) do Mohr tem de ser tratado à parte, por ser cancerígeno *(margem da p. 363)*. O procedimento de recuperação da prata não está nos textos locais e fica *[PENDENTE_FONTE]*; o módulo afirma só a segregação em frasco próprio e a recuperação. A fotossensibilidade das soluções de prata tampouco está no capítulo.
+    **Resíduos de prata.** Regra transversal do projeto: toda prática termina na segregação e no tratamento do resíduo, e para a prata isso significa recuperação *(docs/planos/PLANO_ANALITICA.md)*. O cromo(VI) do Mohr tem de ser tratado à parte, por ser cancerígeno *(margem da p. 363)*. O procedimento de recuperação da prata segue norma institucional de descarte e fica *[PENDENTE_FONTE]* *(sem_dado_no_livro)*; o módulo afirma só a segregação em frasco próprio e a recuperação. A fotossensibilidade das soluções de prata tampouco está no capítulo.
   </EntendaMelhor>
 </Cena>
 
@@ -172,4 +171,4 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 ## Referências
 
 - D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Cap. 13, p. 342–343 e 354–366, Cap. 21 (Seção 21G.1, p. 633–634) e Apêndice 2 (p. A-7 e A-8).
-- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., produtos de solubilidade, constantes de dissociação de ácidos inorgânicos e constantes físicas de compostos inorgânicos (somente comparação; páginas do PDF, página impressa [PENDENTE_FONTE]).
+- D. R. Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed. / ed. eletrônica © 2000, Seção 4 ("Physical Constants of Inorganic Compounds", PDF p. 778–779) e Seção 8 ("Dissociation Constants of Inorganic Acids and Bases", PDF p. 1240; "Solubility Product Constants", PDF p. 1315; tabelas eletrônicas sem numeração impressa no rodapé, somente comparação).

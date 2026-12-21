@@ -11,11 +11,11 @@ formato: visual
   Módulo 4 da trilha Química Geral, formato "visual primeiro". Cada conceito é uma <Cena> com figura e legenda curta (<= 50 palavras);
   o texto longo fica nas janelas <EntendaMelhor>. Palavras próprias; nada copiado.
   Fontes: [Rus1] Russell, Química Geral, vol. 1, Cap. 4 (p. 162–226): Exs. 4.9 (p. 186), 4.11 (p. 190), 4.12 (p. 195) e Tab. 4.4 (23,76 mmHg a 25 °C) conferidos no acervo;
-  páginas das seções seguem o contrato do módulo. [Atk8] Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 1.6 (a e b, p. 18 e 992). [CRC] CRC Handbook 84ª ed., Seção 6 (vapor de água; página impressa [PENDENTE_FONTE]).
+  páginas das seções seguem o contrato do módulo. [Atk8] Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 1.6 (a e b, p. 18 e 992). [CRC] CRC Handbook 84ª ed., Seção 6 (vapor de água, p. 6-8 a 6-9).
   Números: src/data/quimica-geral-04-gases-e-tcm.json. Modelo: src/lib/quimica-geral-04-gases-e-tcm.ts.
   DECISÕES: (1) cor de área (acidos) emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
   (3) R pelo SI 2019 (exato): 8,314462618 J mol⁻¹ K⁻¹. (4) CNTP clássica (0 °C, 1 atm = 22,41 L) com nota do bar (22,71 L).
-  (5) a e b do H₂ não lidos no acervo [PENDENTE_FONTE]; H₂ fica fora do medidor de gás real. (6) Câmara: partículas só ilustram; os números vêm do modelo, não da animação.
+  (5) a e b do H₂: a = 0,2420 atm dm⁶ mol⁻² e b = 2,65 × 10⁻² dm³ mol⁻¹ (Atkins e de Paula, 8ª ed., Tab. 1.6, Data Section, p. 992); H₂ fica fora do medidor interativo por escolha de escopo da figura. (6) Câmara: partículas só ilustram; os números vêm do modelo, não da animação.
   (7) Cenas 3/5 e 4/6 reusam o mesmo componente em modos diferentes.
 */}
 
@@ -123,7 +123,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="a, b e Z">
     **Equação.** p = nRT/(V − nb) − a n²/V² *(Atk8, Seção 1.4, p. 18–19)*.
 
-    **Valores.** CO₂: a = 3,610 atm dm⁶ mol⁻² e b = 4,29 × 10⁻² dm³ mol⁻¹; He: a = 0,0341 e b = 2,38 × 10⁻² *(Atk8, Tab. 1.6)*. O H₂ ficou de fora: `[PENDENTE_FONTE]`.
+    **Valores.** CO₂: a = 3,610 atm dm⁶ mol⁻² e b = 4,29 × 10⁻² dm³ mol⁻¹; He: a = 0,0341 e b = 2,38 × 10⁻²; H₂: a = 0,2420 e b = 2,65 × 10⁻² *(Atk8, Tab. 1.6, p. 18 e 992)*. (O H₂ não aparece no seletor do medidor interativo por escolha de escopo.)
 
     **Ponte.** Z, virial e estados correspondentes voltam na trilha de Físico-Química.
   </EntendaMelhor>
@@ -149,4 +149,4 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 - Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 4, p. 162–226.
 - Atkins e de Paula, *Physical Chemistry*, 8ª ed., Seção 1.4 e Tab. 1.6.
-- Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., Seção 6 (pressão de vapor da água).
+- Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., Seção 6, p. 6-8 a 6-9 (pressão de vapor da água).

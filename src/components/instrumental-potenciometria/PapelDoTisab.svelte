@@ -4,7 +4,7 @@
   // Fonte: Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed., p. 546 (NaCl + tampão de citrato + tampão de acetato, diluição 1:1, fixa a força
   // iônica e o pH) e p. 536 (abaixo de pH 5 forma-se HF; acima de pH 8 o OH⁻ interfere). Modelo: γ de Debye–Hückel estendida (src/lib/analitica-atividade.ts) em
   // erroPorForcaIonica (src/lib/instrumental-potenciometria.ts). μ dos padrões, das amostras e do diluente (0,1 M) são exemplos NOSSOS; NÃO são o TISAB real.
-  // A função "complexante" (liberar F⁻ preso a Al³⁺/Fe³⁺) e o pH exato do tampão são [PENDENTE_FONTE]. Props: descricao (obrigatório)
+  // A função "complexante" (CDTA/citrato para liberar F⁻ de Al³⁺/Fe³⁺) e a faixa pH 5,0–5,5 vêm de Thermo Fisher Orion / Chemistry LibreTexts. Props: descricao (obrigatório)
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';
   import { DADOS, ILUSTRACAO_TISAB, erroPorForcaIonica, estadoDoPhFluoreto, fmt } from '../../lib/instrumental-potenciometria';
@@ -59,7 +59,7 @@
       {#each [0, 5, 8, 14] as t (t)}<text x={posPh(t)} y="158" text-anchor="middle" class="rot">{t}</text>{/each}
       {#if com}
         <rect x={posPh(j.hf_abaixo_de)} y="124" width={posPh(j.oh_interfere_acima_de) - posPh(j.hf_abaixo_de)} height="16" class="tampao" />
-        <text x={W / 2} y="180" text-anchor="middle" class="rot pequeno">tampão: pH preso na janela (valor exato: [PENDENTE_FONTE])</text>
+        <text x={W / 2} y="180" text-anchor="middle" class="rot pequeno">tampão: pH preso na janela (~5,0–5,5; manuais TISAB)</text>
       {:else}
         <path d={`M ${posPh(phAmostra)} 146 l 6 8 h -12 z`} class="marca"><title>pH da amostra</title></path>
       {/if}
@@ -70,7 +70,7 @@
     <Passo rotulo="pH da amostra" valor={com ? 'fixado' : fmt(phAmostra, 1)} indice={iPh} total={PHS.length} aoMudar={(i) => (iPh = i)} desativado={com} />
   </div>
   <p class="leitura" aria-live="polite">{leitura}</p>
-  <p class="rodape">Livro (p. 546): NaCl + citrato + acetato, 1:1, fixa força iônica e pH. A 3ª função de manuais (complexar Al³⁺ e Fe³⁺ para liberar o F⁻) não está no texto local: [PENDENTE_FONTE]. μ do exemplo: nossos.</p>
+  <p class="rodape">Livro (p. 546): NaCl + citrato + acetato, 1:1, fixa força iônica e pH. Manuais/literatura (Thermo Fisher Orion / Chemistry LibreTexts): CDTA (~0,01 M) complexa Al³⁺/Fe³⁺ para liberar F⁻ e tampão acetato fixa pH ~5,0–5,5 (~1 M NaCl). μ do exemplo: nossos.</p>
 </section>
 
 <style>

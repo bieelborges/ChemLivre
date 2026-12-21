@@ -9,9 +9,9 @@ formato: visual
 
 {/*
   Módulo 4 da trilha Físico-Química, formato "visual primeiro" (contrato: docs/contratos/fisico-quimica-04-potencial-quimico-e-fases.md).
-  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Exemplo 4.1 e Self-test 4.1 (p. 124), Justificativa 4.1, Ilustração 4.1 e Self-test 4.2 (p. 125), Exemplo 4.2 (p. 127), Ilustração 4.2 (p. 128–129), Fig. 4.4 do CO₂ (p. 120), Synoptic Tab. 2.3, Tab. 1.5 (Data section), Seção 4.7 e Fig. 4.16–4.17.
+  Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Exemplo 4.1 e Self-test 4.1 (p. 124), Justificativa 4.1, Ilustração 4.1 e Self-test 4.2 (p. 125), Exemplo 4.2 (p. 127), Ilustração 4.2 (p. 128–129), Fig. 4.4 do CO₂ (p. 120), Exercício 4.5a e Problema 4.10 (p. 132, 134), Tab. 2.3 (p. 993), Tab. 1.5 (p. 991), Seção 4.7 e Fig. 4.16–4.17; CRC Handbook 84ª ed. (p. 6-129) e Span & Wagner (1996) / NIST WebBook (curva de fusão do CO₂).
   Demais seções por faixa do contrato. Números: src/data/fisico-quimica-04-potencial-quimico-e-fases.json. Modelo: src/lib/fisico-quimica-04-potencial-quimico-e-fases.ts.
-  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Só água, CO₂ e benzeno (os de que li dados); CH₄ e etanol do contrato e o hélio ficam de fora. (4) Fronteira sólido–líquido desenhada com inclinação exagerada e sinal correto; a inclinação real do CO₂ e ΔfusH do CO₂ são [PENDENTE_FONTE]. (5) Vaporização do diagrama = reta ln p × 1/T pelo ponto triplo e pelo crítico (interpolação minha); ΔsubH da água = ΔfusH + ΔvapH(373 K), aproximada; ΔsubH do CO₂ ajustado à Fig. 4.4 (não é do livro). (6) Cenas 3 e 4 usam o mesmo estilo de barras; ExploradorClausiusClapeyron usa só o benzeno. (7) Ehrenfest com curvas esquemáticas. (8) Previsões e controles por botões, sem campo de texto.
+  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Só água, CO₂ e benzeno (os de que li dados); CH₄ e etanol do contrato e o hélio ficam de fora. (4) Fronteira sólido–líquido desenhada com inclinação exagerada e sinal correto; ΔfusH do CO₂ conferida (8,33 kJ/mol na Tab. 2.3, p. 993; 9,02 kJ/mol no CRC 84ª ed., p. 6-129) e inclinação real inicial do CO₂ conferida por Span & Wagner (1996) / NIST (dp/dT ≈ +4,68 MPa/K, dT/dp ≈ +2,14×10⁻⁷ K/Pa). (5) Vaporização do diagrama = reta ln p × 1/T pelo ponto triplo e pelo crítico (interpolação minha); ΔsubH da água = ΔfusH + ΔvapH(373 K), aproximada; ΔsubH do CO₂ ajustado à Fig. 4.4 (não é do livro). (6) Cenas 3 e 4 usam o mesmo estilo de barras; ExploradorClausiusClapeyron usa só o benzeno. (7) Ehrenfest com curvas esquemáticas. (8) Previsões e controles por botões, sem campo de texto.
 */}
 
 import CurvasMuEDiagramaPT from '../../components/fisico-quimica-04-potencial-quimico-e-fases/CurvasMuEDiagramaPT.svelte';
@@ -35,7 +35,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Como ler a figura">
     **Inclinações.** (∂μ/∂T)<sub>p</sub> = −S<sub>m</sub>, e S<sub>m</sub>(gás) ≫ S<sub>m</sub>(líquido) &gt; S<sub>m</sub>(sólido): por isso o gás vence a temperatura alta. (∂μ/∂p)<sub>T</sub> = V<sub>m</sub> *(Atkins, Seção 4.5, p. 123–124)*.
 
-    **Água.** O gelo tem V<sub>m</sub> maior que a água líquida; a pressão levanta mais o μ do gelo e o cruzamento anda para a esquerda. **Aviso:** a figura é esquemática; as inclinações e a fusão estão exageradas, e a inclinação real do CO₂ é [PENDENTE_FONTE].
+    **Água.** O gelo tem V<sub>m</sub> maior que a água líquida; a pressão levanta mais o μ do gelo e o cruzamento anda para a esquerda. **Aviso:** a figura é esquemática; as inclinações e a fusão estão exageradas (na realidade, dp/dT ≈ −13,4 MPa/K na água e ≈ +4,68 MPa/K no ponto triplo do CO₂, segundo Span & Wagner / NIST).
   </EntendaMelhor>
 </Cena>
 
@@ -131,4 +131,5 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 ## Referências
 
-- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Exemplos 4.1 e 4.2, Self-tests 4.1 e 4.2, Justificativa 4.1, Ilustrações 4.1 e 4.2, Fig. 4.4, Seção 4.7 e Tabs. 1.5 e 2.3 conferidos no texto; demais seções do Cap. 4 por faixa de páginas.
+- Atkins & de Paula, *Physical Chemistry*, 8ª ed.: Exemplos 4.1 e 4.2, Self-tests 4.1 e 4.2, Justificativa 4.1, Ilustrações 4.1 e 4.2, Fig. 4.4, Exercício 4.5a, Problema 4.10, Seção 4.7 e Tabs. 1.5 e 2.3 conferidos no texto; demais seções do Cap. 4 por faixa de páginas.
+- *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 6-129 (*Enthalpy of Fusion* do CO₂); Span & Wagner, *J. Phys. Chem. Ref. Data* 25, 1509 (1996) / NIST Chemistry WebBook (curva de fusão do CO₂).

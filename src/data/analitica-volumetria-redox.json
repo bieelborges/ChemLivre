@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 9 da trilha Analítica (equilíbrio eletroquímico e volumetria redox). Fonte principal: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 18 (18C.7), Cap. 19 (19C–19E), Cap. 20 (20A–20C) e Apêndice 5 (cópia local em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia). Potenciais padrão: Apêndice 5 (principal). Potencial formal: só onde o livro dá o valor E o meio; onde não dá, fica null (nunca inventado). A página impressa do CRC (série eletroquímica) é [PENDENTE_FONTE] e o CRC não foi usado para nenhum número deste arquivo. 'a_conferir' marca valor lido de coluna de OCR desalinhada. Todos os registros: revisao = ia.",
+  "_leia": "Dados do módulo 9 da trilha Analítica (equilíbrio eletroquímico e volumetria redox). Fonte principal: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 18 (18C.7), Cap. 19 (19C–19E), Cap. 20 (20A–20C) e Apêndice 5 (cópia local em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia). Potenciais padrão: Apêndice 5 (principal). Potencial formal: só onde o livro dá o valor E o meio; onde não dá, fica null (nunca inventado). A série eletroquímica do CRC (Seção 8, 'Electrochemical Series', ed. eletrônica © 2000, sem numeração impressa no rodapé, PDF p. 1217–1227) não foi usada para os valores da tabela principal deste arquivo. 'a_conferir' marca valor lido de coluna de OCR desalinhada. Todos os registros: revisao = ia.",
   "temperatura": { "fonte": "Skoog-Fund8 usa 0,0592 V a 25 °C (Eq. 19.10, p. 544); o modelo usa 2,303RT/F = 0,05916 V (INCLINACAO_NERNST de src/lib/redox.ts, CODATA).", "revisao": "ia" },
   "semirreacoes": {
     "fonte": "Skoog-Fund8, Apêndice 5 (p. A-13 a A-15) para E° e formais; Seção 18C.7 (p. 523–524) e Seção 20C (p. 575–585) conferem os mesmos números no texto.",
@@ -102,7 +102,7 @@
         "walden": { "produto": "Cu⁺", "e": 1 }, "jones": { "produto": "Cu(s)", "e": null } }
     ],
     "nota_u": "No Jones, parte do U vai a U³⁺; basta agitar com ar por alguns minutos para voltar a U⁴⁺ (nota da tabela, p. 570).",
-    "nota_cu": "E° do Cu²⁺/Cu⁺ (+0,153 V) é menor que o da prata (+0,222 V), mas o livro lista o Cu²⁺ → Cu⁺ no Walden: o meio com Cl⁻ muda o potencial efetivo. Explicação do efeito: [PENDENTE_FONTE]. Mo(VI): sem E° no Apêndice 5 local: [PENDENTE_FONTE]."
+    "nota_cu": "E° do Cu²⁺/Cu⁺ (+0,153 V) é menor que o da prata (+0,222 V), mas o livro lista o Cu²⁺ → Cu⁺ no Walden: em HCl, o Cl⁻ estabiliza Cu(I) como CuCl(s) ou cloro-complexos (CuCl₂⁻, Housecroft 2ª ed.), deslocando o potencial para Cu²⁺ + Cl⁻ + e⁻ ⇌ CuCl(s), E° ≈ +0,538 V (Chemistry LibreTexts), acima do par AgCl/Ag (+0,22233 V no CRC Seção 8, PDF p. 1217). Mo(VI): sem_dado_no_livro no Apêndice 5 do Skoog; CRC (Seção 8, 'Electrochemical Series', PDF p. 1219/1222) traz MoO₃/Mo (+0,075 V), e tabelas padrão (Chemistry LibreTexts) dão H₂MoO₄ + 2 H⁺ + e⁻ ⇌ MoO₂⁺ + 2 H₂O com E° ≈ +0,40 V."
   },
   "oxidantes_tab_20_3": {
     "fonte": "Skoog-Fund8, Tab. 20.3 (p. 575) e Seções 20C.1–20C.3 (p. 575–585). Estabilidade: (a) indefinidamente estável, (b) moderadamente estável, (c) algo instável (rodapé da tabela).",
@@ -122,15 +122,15 @@
     ]
   },
   "seguranca": {
-    "fonte": "Skoog-Fund8: permanganato sólido reage violentamente com matéria orgânica (nota lateral, p. 575); Cr(VI) é carcinógeno conhecido (Recuadro 20.1, p. 577) e o livro manda ler a ficha de segurança antes de usar o dicromato (nota lateral, p. 583); frascos de iodo nunca com rolha de cortiça ou borracha (p. 585).",
+    "fonte": "Skoog-Fund8: permanganato sólido reage violentamente com matéria orgânica (nota lateral, p. 575); Cr(VI) é carcinógeno conhecido (Recuadro 20.1, p. 577) e o livro manda ler a ficha de segurança antes de usar o dicromato (nota lateral, p. 583); frascos de iodo nunca com rolha de cortiça ou borracha (p. 585). PubChem / NIOSH / GHS para vapor de I₂: irritante severo e tóxico por inalação e contato com olhos e pele (NIOSH REL / OSHA PEL teto 0,1 ppm = 1 mg/m³; IDLH 2 ppm).",
     "revisao": "ia",
-    "pendente": "[PENDENTE_FONTE] tratamento e descarte do resíduo de Cr(VI) e de permanganato; perigo do vapor de iodo; fichas de segurança (FISPQ) institucionais. O módulo não dá receita de destruição de resíduo."
+    "pendente": "[PENDENTE_FONTE] norma institucional de tratamento e descarte do resíduo de Cr(VI), permanganato e iodo, e fichas de segurança (FISPQ) institucionais (sem_dado_no_livro). O módulo não dá receita de destruição de resíduo."
   },
   "iodometria": {
     "fonte": "Skoog-Fund8, Seção 20B.2 (p. 572–574), Eq. 20.1 (p. 572), Tab. 20.2 (p. 574), Tab. 20.6 (p. 585)",
     "revisao": "ia",
     "hipoclorito": { "fonte": "Seção 20B.2 (p. 572): ClO⁻ + 2I⁻ + 2H⁺ → Cl⁻ + I₂ + H₂O (KI em excesso); I₂ + 2S₂O₃²⁻ → 2I⁻ + S₄O₆²⁻ (Eq. 20.1); requer pH < 7", "mol_s2o3_por_mol_clo": 2 },
-    "oxigenio_dissolvido": { "fonte": "Tab. 20.2 (p. 574): O₂ + 4Mn(OH)₂(s) + 2H₂O → 4Mn(OH)₃(s) (meio básico); Mn(OH)₃ + 3H⁺ + e⁻ → Mn²⁺ + 3H₂O (meio ácido), e o I⁻ do excesso é oxidado a I₂. Proporção 1 O₂ = 4 Mn(III) = 2 I₂ = 4 S₂O₃²⁻ é soma das semirreações (conta nossa). O nome \"Winkler\" não consta do livro local: [PENDENTE_FONTE].", "mol_s2o3_por_mol_o2": 4 },
+    "oxigenio_dissolvido": { "fonte": "Tab. 20.2 (p. 574): O₂ + 4Mn(OH)₂(s) + 2H₂O → 4Mn(OH)₃(s) (meio básico); Mn(OH)₃ + 3H⁺ + e⁻ → Mn²⁺ + 3H₂O (meio ácido), e o I⁻ do excesso é oxidado a I₂. Proporção 1 O₂ = 4 Mn(III) = 2 I₂ = 4 S₂O₃²⁻ é soma das semirreações (conta nossa). Método clássico de Winkler (Lajos Winkler, 1888; Chemistry LibreTexts; no Skoog-Fund8 o nome 'Winkler' aparece na p. 448 para mistura carbonato/hidróxido, não na Tab. 20.2).", "mol_s2o3_por_mol_o2": 4 },
     "iodimetria": { "fonte": "Tab. 20.6 (p. 585): ácido ascórbico C₆H₈O₆ → C₆H₆O₆ + 2H⁺ + 2e⁻ titulado com I₂; amido pode entrar no início quando se titula tiosulfato com iodo (p. 573)", "mol_i3_por_mol_ascorbico": 1 },
     "amido": { "fonte": "Seção 20B.2 (p. 573): o amido se decompõe de modo irreversível em solução com muito iodo; ao titular I₂ com S₂O₃²⁻ adiciona-se o indicador só quando a cor passa de marrom-avermelhado a amarelo", "limite_amarelo_palha": "o texto diz \"amarillo\" (amarelo); \"palha\" é nosso" },
     "ph": { "fonte": "Seção 20B.2 (p. 572): a conversão quantitativa a S₄O₆²⁻ exige pH menor que 7; tiosulfato decompõe-se em meio ácido forte formando S(s) (p. 573–574)" }

@@ -14,7 +14,7 @@ formato: visual
   Seção 2.5 p. 81–88 (composição percentual, fórmulas empírica e molecular; Ex. 2.12 p. 83), Seção 2.6 p. 88–90 (equações e balanceamento), Seção 2.7 p. 91–101 (estequiometria, limitante; exemplo de H₂ e O₂ p. 100);
   [Bra1] Brady e Humiston, Química Geral, vol. 1, 2ª ed. (LTC), Cap. 2, p. 35–55 (Ex. 2.10, CHCl₃, p. 44).
   Massas atômicas: CRC Handbook, 84ª ed., p. 1-12 a 1-14 (via src/data/estrutura-atomica.json). N_A = 6,02214076 × 10²³ mol⁻¹, definição exata do SI (BIPM).
-  Densidades de Fe, H₂O, NaCl e sacarose na cena 3: [PENDENTE_FONTE] (CRC); cobre: Bra1 p. 16.
+  Densidades na cena 3: Fe (p. 4-62), H₂O a 20 °C (p. 6-5), NaCl (p. 4-84) e sacarose a 17 °C (p. 3-506) do CRC Handbook, 84ª ed.; cobre: Bra1 p. 16.
   Números: src/data/quimica-geral-02-mol-e-estequiometria.json. Modelo: src/lib/quimica-geral-02-mol-e-estequiometria.ts.
   DECISÕES: (1) cor de área (acidos) emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
   (3) Na âncora, cada partícula vale 0,1 mol (escala didática); o desenho não está em proporção real. (4) Nomenclatura fica para a trilha Inorgânica.
@@ -76,7 +76,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Valor.** Desde 2019 o SI fixa N_A = 6,02214076 × 10²³ mol⁻¹, exato (BIPM). Os livros impressos usam 6,02 × 10²³ ou 6,022 × 10²³ *(Rus1, p. 76–81)*.
 
-    **Volume.** O volume de 1 mol vem da massa molar dividida pela densidade; as densidades de ferro, água, sal e açúcar estão `[PENDENTE_FONTE]` (CRC) e a do cobre vem de Brady *(Bra1, Ex. 1.7, p. 16)*.
+    **Volume.** O volume de 1 mol vem da massa molar dividida pela densidade; as densidades de ferro (7,87 g cm⁻³, p. 4-62), água a 20 °C (0,998 g cm⁻³, p. 6-5), sal (2,17 g cm⁻³, p. 4-84) e sacarose a 17 °C (1,5805 g cm⁻³, p. 3-506) vêm do *CRC Handbook*, 84ª ed., e a do cobre vem de Brady *(Bra1, Ex. 1.7, p. 16)*.
   </EntendaMelhor>
 </Cena>
 
@@ -149,5 +149,5 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 - Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 2, p. 67–101 e 110–116.
 - Brady e Humiston, *Química Geral*, vol. 1, 2ª ed. (LTC), Cap. 2, p. 35–55.
-- *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 1-12 a 1-14 (massas atômicas); densidades de Fe, H₂O, NaCl e sacarose: `[PENDENTE_FONTE]`.
+- *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 1-12 a 1-14 (massas atômicas), p. 3-506 (sacarose), p. 4-62 (ferro), p. 4-84 (NaCl) e p. 6-5 (água a 20 °C).
 - BIPM, definição do mol e da constante de Avogadro (SI, 2019): https://www.bipm.org/en/measurement-units

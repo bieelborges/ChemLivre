@@ -17,7 +17,7 @@ formato: visual
   Eq. 7-10 = p. 155; Tab. 7-1 = p. 157; Eq. 7-17, Fig. 7-22 e Ex. 7-2 = p. 158; Fig. 7-23 e cubetas = p. 159; PMT Fig. 7-29 = p. 162–163; PDA Fig. 7-31 = p. 164–165; CCD = p. 166;
   Globar = p. 350; janelas de NaCl e KBr = p. 364–365. [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR): Cap. 25, Tab. 25.1 = p. 756; rede = p. 762;
   Recuadro 25.5 = p. 771–772. Números: src/data/instrumental-sinais-optica.json. Modelo: src/lib/instrumental-sinais-optica.ts.
-  DIVERGÊNCIAS DO CONTRATO: (1) o ZnSe APARECE na Fig. 7-2a (p. 141), sem número impresso; não é desenhado e fica [PENDENTE_FONTE]; KBr: limite inferior [PENDENTE_FONTE]. (2) Recuadro 25.5 do
+  DIVERGÊNCIAS DO CONTRATO: (1) o ZnSe APARECE na Fig. 7-2a (p. 141), sem número impresso (≈ 600–20 000 nm; especificações ópticas Crystran/Thorlabs: 600 nm a 16–21 µm); KBr: limite inferior ≈ 250 nm conferido na Fig. 7-2a e em especificações ópticas (0,25–26 µm). (2) Recuadro 25.5 do
   Fund8 começa na p. 771 (o contrato dizia 770). (3) Deutério: a tabela do Fund8 dá 160–380 nm e o texto, 160–375; usamos a tabela. (4) Vidro: o Inst5 corta em 350 nm e o Fund8, em 380 nm; usamos o Inst5.
   (5) Redes mais comuns: 1200–1440/mm no Inst5 e 1200–1400/mm no Fund8. (6) O CCD do exemplo (p. 166) traz "244 linhas de 383 elementos = 19.672 pixels", que não fecha; não usamos o total.
   (7) O livro não dá P ∝ w²: é dedução NOSSA de P ∝ w_entrada · Δλ_ef. (8) A forma do espectro de ruído, o ruído do detector, δ dos dinodos, os tempos e o K = 10° do monocromador são exemplo NOSSO.
@@ -90,7 +90,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Janelas e cubetas.** O recipiente da amostra precisa ser transparente na região de trabalho: quartzo ou sílica fundida abaixo de 350 nm, transparentes também no visível e até 3 µm no infravermelho; vidros de silicato entre 350 e 2000 nm; cloreto de sódio cristalino é o mais usado para janelas no infravermelho *(Inst5, Seção 7D, p. 159; p. 364)*. O Fund8 põe o limite do vidro em 380 nm *(Fig. 25.2, p. 755)*. O KBr transmite na maior parte do infravermelho, com corte inferior em cerca de 400 cm⁻¹, ou 25 µm *(Inst5, p. 365)*.
 
-    **O que fica de fora.** Os limites do quartzo, no ultravioleta, e do NaCl no painel são leituras aproximadas do gráfico de materiais *(Inst5, Fig. 7-2a, p. 141)*, que não traz números impressos. O ZnSe aparece nessa figura, mas sem faixa conferida; o KBr não tem barra legível na cópia. Ficam como *[PENDENTE_FONTE]* e não são desenhados. A conversão 1700 cm⁻¹ = 10⁷/1700 ≈ 5882 nm é exata.
+    **O que fica de fora.** Os limites do quartzo, no ultravioleta, e do NaCl no painel são leituras aproximadas do gráfico de materiais *(Inst5, Fig. 7-2a, p. 141)*, que não traz números impressos. O ZnSe (≈ 600 a 20 000 nm na Fig. 7-2a; especificações Crystran/Thorlabs) e o KBr (≈ 250 a 25 000 nm na Fig. 7-2a e p. 365; especificações Thorlabs/Edmund Optics) constam dos dados, mas o painel de barras mantém apenas quartzo, vidro e NaCl para não sobrecarregar a figura. A conversão 1700 cm⁻¹ = 10⁷/1700 ≈ 5882 nm é exata.
   </EntendaMelhor>
 </Cena>
 

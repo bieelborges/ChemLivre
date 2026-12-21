@@ -317,12 +317,12 @@ describe('tendenciaDoGrupo: ordena só o que existe, sem extrapolar', () => {
   it('grupo 13: a EI NÃO é monotônica (801, 578, 579, 558, 589; p. 261)', () => {
     expect(tendenciaDoGrupo(13, 'energia_ionizacao').sentido).toBe('nao_monotona');
   });
-  it('grupo 13: raio só do Al; B, Ga, In, Tl ficam sem dado (null, nunca zero) e a tendência é "insuficiente"', () => {
+  it('grupo 13: raios cristalinos NC 6 completos (Shannon 1976: B³⁺ 41, Al³⁺ 68, Ga³⁺ 76, In³⁺ 94, Tl³⁺ 102,5 pm) crescem descendo', () => {
     const t = tendenciaDoGrupo(13, 'raio');
-    expect(t.semDado).toEqual(['B', 'Ga', 'In', 'Tl']);
-    expect(t.ordenados.map((v) => v.simbolo)).toEqual(['Al']);
-    expect(t.porPosicao.filter((v) => v.valor === 0)).toEqual([]);
-    expect(t.sentido).toBe('insuficiente');
+    expect(t.semDado).toEqual([]);
+    expect(t.ordenados.map((v) => v.simbolo)).toEqual(['B', 'Al', 'Ga', 'In', 'Tl']);
+    expect(t.ordenados.map((v) => v.valor)).toEqual([41, 68, 76, 94, 102.5]);
+    expect(t.sentido).toBe('cresce');
   });
   it('fracaoDeTamanho vai de 0,2 a 1 e deixa null como null', () => {
     expect(fracaoDeTamanho([10, null, 20, 15])).toEqual([0.2, null, 1, 0.6000000000000001]);

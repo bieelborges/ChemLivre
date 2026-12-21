@@ -2,7 +2,8 @@
  "_leia": "Peças do eletrodo combinado de vidro e do medidor de pH da página 'Equipamentos por dentro' (Equipamento 2). Modelo genérico, sem marca, sem dados de experimento (a calibração e as amostras ficam na bancada). Cada peça tem 'base': 'texto' (o livro descreve), 'figura' (só aparece no diagrama) ou 'manual'. Funções escritas com palavras próprias. Páginas do Skoog = numeração impressa conferida em referencias-texto (OCR). Tudo com revisao:'ia'; só o Gabriel marca 'autor'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
  "revisao": "ia",
  "fontes": {
-  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 22 p. 511; cap. 23 p. 530–535, 543–544, 547–548)",
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 22 p. 508–509, 511; cap. 23 p. 527, 530–535, 543–544, 547–549)",
+  "normas": "ISO 3819:2015 (béqueres de vidro de laboratório: forma baixa de 100 mL com Ø 50 ± 5 % × 70 mm)",
   "constantes": "BIPM, The International System of Units (SI), 9ª ed., 2019 (R = 8,314 462 618 J mol⁻¹ K⁻¹ e F = 96 485,332 12 C mol⁻¹, valores exatos desde 2019). https://www.bipm.org/en/publications/si-brochure",
   "moore": "Moore, W. J., Físico-Química, trad. da 4ª ed. americana, vol. 2, Edgard Blücher, p. 398 (Tab. 10.4: condutâncias iônicas molares a diluição infinita, 298,15 K: H⁺ 349,82; Na⁺ 50,11; Cl⁻ 76,34; OH⁻ 198,0, em 10⁻⁴ S m² mol⁻¹)"
  },
@@ -52,9 +53,7 @@
     "Skoog p. 532 (hidratação da superfície, ≈ 50 mg de água por cm³ de vidro; troca iônica H⁺/Na⁺, Eq. 23-5)",
     "Skoog p. 532–534 (condução na camada de gel, potencial limite, Eq. 23-8 a 23-12)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] espessura da membrana (≈ 0,05–0,1 mm) e diâmetro do bulbo (≈ 8–10 mm): o livro não dá estas medidas; o desenho é esquemático"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "De onde vem o sinal",
@@ -91,12 +90,10 @@
     "saturada_com": "AgCl"
    },
    "fontes": [
-    "Skoog p. 530–531 (tubo com HCl diluído saturado com AgCl) e Fig. 23-3, p. 532 (\"HCl 0,1 M saturado com AgCl\")",
+    "Skoog p. 530–531 (tubo com HCl diluído saturado com AgCl; nota que alguns eletrodos usam tampão com cloreto — este modelo genérico segue o arranjo clássico com HCl 0,1 M saturado com AgCl) e Fig. 23-3, p. 532 (\"HCl 0,1 M saturado com AgCl\")",
     "Skoog p. 534 (Eq. 23-12: a atividade de H⁺ interna, a₂, é mantida constante)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] o livro diz que em alguns eletrodos a solução interna é um tampão com cloreto; o tipo exato do eletrodo genérico do desenho não tem fonte"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -123,13 +120,12 @@
    "funcao": "No eletrodo combinado, a referência externa fica numa câmara em volta do tubo do vidro: um eletrodo de Ag/AgCl em solução de cloreto, que dá o outro terminal do circuito. Seu potencial é fixo e serve só para fechar o circuito elétrico com a amostra.",
    "dados": {},
    "fontes": [
+    "Skoog p. 508–509 e 527, nota 4 (eletrodo de Ag/AgCl imerso em solução saturada de KCl, > 4 M a ≈ 4,6 M)",
     "Skoog Fig. 23-4, p. 532 (eletrodo de referência 1: Ag | AgCl, [Cl⁻] = 1,0 M, ligado à amostra por uma junção)",
     "Skoog p. 533 (os dois eletrodos de referência apenas dão contato elétrico com as soluções)",
     "Skoog Fig. 23-15, p. 548 (eletrodo de pH combinado)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] eletrólito da câmara: KCl saturado ou 3 mol/L (o livro mostra Cl⁻ 1,0 M na Fig. 23-4; a concentração do eletrodo genérico não tem fonte)"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -141,13 +137,11 @@
    "funcao": "É o ponto onde o eletrólito da referência encosta na amostra, por um meio poroso que deixa passar íons mas quase não deixa passar líquido. Ali nasce o potencial de junção, que precisa ser pequeno e estável para não falsear a leitura.",
    "dados": {},
    "fontes": [
-    "Skoog p. 533 (potencial de junção em todas as células potenciométricas)",
-    "Skoog p. 547 (junção de vidro sinterizado ou fibra porosa; entupimento causa erro; junções de difusão livre)",
+    "Skoog p. 508 (solução saturada de KCl minimiza o potencial de junção porque as mobilidades de K⁺ e Cl⁻ diferem em apenas 4 %)",
+    "Skoog p. 527 (junção de porcelana sinterizada — cerâmica porosa — ou vidro poroso Vycor), p. 533 (potencial de junção) e p. 547 (junção de vidro sinterizado ou fibra porosa; entupimento causa erro; junções de difusão livre)",
     "Skoog Fig. 23-15, p. 548 (eletrodo combinado com junção de difusão livre)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] diafragma cerâmico e mobilidades próximas de K⁺ e Cl⁻ (afirmações do briefing; o texto do Skoog conferido fala de vidro sinterizado ou fibra porosa)"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "Amostras de baixa força iônica",
@@ -168,11 +162,10 @@
    "dados": {},
    "fontes": [
     "Skoog p. 511 (Eq. de Nernst: RT/F e fator 2,303 para logaritmo decimal)",
-    "Skoog p. 544 (medidores com compensação automática de temperatura)"
+    "Skoog p. 544 (medidores com compensação automática de temperatura)",
+    "Chemistry LibreTexts, Potentiometry / pH meters (sensores de temperatura usuais: termistor NTC ou termorresistência Pt100)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] tipo do sensor (NTC ou Pt100): o livro só cita a compensação automática"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -202,11 +195,10 @@
     "resistencia_celula_MOhm": "100 ou mais"
    },
    "fontes": [
-    "Skoog p. 543 (resistência elétrica das células com eletrodos seletivos de íons: 100 MΩ ou maior)"
+    "Skoog p. 543 (resistência elétrica das células com eletrodos seletivos de íons: 100 MΩ ou maior)",
+    "Chemistry LibreTexts, Potentiometry / pH meters (cabo coaxial blindado com conector BNC para proteger o sinal de alta impedância contra ruído eletromagnético da rede elétrica de 50/60 Hz)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] cabo coaxial blindado, conector BNC e a razão da blindagem contra ruído de 50/60 Hz (briefing; o livro conferido não descreve o cabo)"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -242,11 +234,10 @@
    },
    "fontes": [
     "Skoog p. 544 (resolução por classe de medidor, escala em mV, compensação automática de temperatura)",
-    "Skoog p. 548 (definição operacional de pH, calibração com tampões-padrão)"
+    "Skoog p. 548–549 e Tabela 23-6 (definição operacional de pH, calibração com tampões-padrão NIST a 25 °C: ftalato 4,008 ≈ 4,01 e carbonato 10,012 ≈ 10,01; fosfato 6,865 / 7,413 — 7,00 é tampão técnico usual)",
+    "IUPAC / Chemistry LibreTexts (inclinação percentual em relação à resposta teórica de 59,16 mV/pH a 25 °C; faixa usual aceitável de 95–102 %)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] tampões de pH 4,01 / 7,00 / 10,01 e a inclinação percentual da reta de calibração (briefing; valores não conferidos no livro)"
-   ],
+   "pendente": [],
    "discussao": []
   }
  ],
@@ -268,17 +259,16 @@
    "inicial": 25
   },
   "ph_iso": 7.0,
-  "fonte": "Skoog p. 511 (RT/F e 2,303), p. 534 (Eq. 23-12 e 23-13: E = L − 0,0592 pH a 25 °C); R e F: BIPM SI 2019",
+  "fonte": "Skoog p. 511 (RT/F e 2,303), p. 534 (Eq. 23-12 e 23-13: E = L − 0,0592 pH a 25 °C); R e F: BIPM SI 2019; IUPAC / Chemistry LibreTexts (ponto isopotencial próximo de pH 7,00 e faixa típica de inclinação de calibração de 95–102 %)",
   "pendente": [
-   "[PENDENTE_FONTE] pH_iso = 7,00 e potencial de 0 mV nesse pH: convenção didática do briefing; num eletrodo real a constante L soma o potencial da referência interna e o de assimetria (Skoog p. 534) e não é fixa em 0 mV",
-   "[PENDENTE_FONTE] condutividade dos tampões 4, 7 e 10: composição e condutâncias dos íons do tampão não estão no acervo; a tela mostra 'sem dado'",
-   "[PENDENTE_FONTE] tempo de resposta da leitura (τ ≈ 1 s) e contagem de íons e sítios na lupa são didáticos, sem fonte",
-   "[PENDENTE_FONTE] faixa aceitável de inclinação na calibração (o modelo ideal dá 100 %)"
+   "[PENDENTE_FONTE] potencial fixado em 0 mV em pH_iso = 7,00: simplificação didática da simulação (num eletrodo real a constante L soma o potencial da referência interna e o de assimetria, Skoog p. 534)",
+   "[PENDENTE_FONTE] condutividade dos tampões 4, 7 e 10: composição e condutâncias dos íons do tampão não estão especificadas; a tela mostra 'sem dado'",
+   "[PENDENTE_FONTE] tempo de resposta da leitura (τ ≈ 1 s) e contagem de íons e sítios na lupa são escolhas didáticas da simulação, sem fonte"
   ],
   "solucoes": "HCl 0,01 mol/L (pH 2), tampões pH 4, 7 e 10, NaOH 0,01 mol/L (pH 12) e água pura ideal; condutividade κ = c·(λ₊+λ₋) a 25 °C: HCl ≈ 4262 µS/cm, NaOH ≈ 2481 µS/cm, água ideal ≈ 0,055 µS/cm (Moore p. 398)"
  },
  "pendencias_gerais": [
-  "[PENDENTE_FONTE] medidas externas: corpo do eletrodo (Ø 12 mm × 120 mm), bulbo (Ø 8–10 mm), béquer de 100 mL (ISO 3819) e braço articulado: não conferidas; o desenho usa proporções esquemáticas",
+  "Desenho em esquema sem escala: medidas externas e internas (corpo do eletrodo na faixa de 5–15 cm de Skoog p. 527, bulbo, braço articulado e béquer de 100 mL segundo ISO 3819:2015, Ø 50 ± 5 % × 70 mm) são representadas em proporções esquemáticas.",
   "Carcaça, braço, suporte e béquer são só estrutura (sem legenda)"
  ]
 }

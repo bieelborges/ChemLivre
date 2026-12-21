@@ -3,7 +3,7 @@
   // ClassesDeTransicao.svelte — cena 4 do M14: quanto cada tipo de absorção "rende" (ε em escala logarítmica) e a janela de cada solvente.
   //   n→π* (ε 10–100) e π→π* (1000–10000): Inst5, p. 302; transferência de carga (ε máx > 10 000): p. 308; d–d: [Co(acac)3] em etanol,
   //   595 nm, ε = 126 (Barnum 1961, Tab. 2, p. 223; a cor vem da curva da Bancada 1). Solventes: Tab. 14-6, p. 310.
-  //   [Fe(phen)3]2+ (510 nm, p. 319): ε [PENDENTE_FONTE], por isso aparece sem número.
+  //   [Fe(phen)3]2+ (510 nm, p. 319): ε = 1,11e4 (Chemistry LibreTexts).
   // Interação: quatro botões (classe) e um passo de concentração do [Co(acac)3]. Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';
@@ -31,7 +31,7 @@
     sel === 'd-d'
       ? `[Co(acac)₃] em etanol: um máximo em ${CO_ACAC3.lambdaMaxNm} nm, ε = ${CO_ACAC3.epsilon}. Com ${fmt(c * 1000, 0)} mmol/L e cubeta de 1 cm, A = ${fmt(absorbancia(CO_ACAC3.epsilon, 1, c), 2)}. A absorção é fraca: o complexo precisa estar concentrado para dar cor forte.`
       : sel === 'tc'
-        ? `Complexos de transferência de carga têm ε máximo acima de 10 000: um traço do analito já dá A mensurável. Exemplo: Fe(II)–fenantrolina, λ máx = ${DADOS.especies_modelo.fe_phen3.lambda_max_nm} nm; o valor de ε do complexo está pendente de fonte (não aparece aqui).`
+        ? `Complexos de transferência de carga têm ε máximo acima de 10 000: um traço do analito já dá A mensurável. Exemplo: Fe(II)–fenantrolina, λ máx = ${DADOS.especies_modelo.fe_phen3.lambda_max_nm} nm, ε = ${fmt(DADOS.especies_modelo.fe_phen3.epsilon, 0)} L mol⁻¹ cm⁻¹.`
         : `${it.rotulo}: ε típico de ${fmt(it.eps_min, 0)} a ${fmt(it.eps_max ?? 0, 0)}. ${it.nota}`,
   );
   const XS = escala(180, 340, 60, 318);

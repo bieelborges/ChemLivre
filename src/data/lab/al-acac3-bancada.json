@@ -1,6 +1,6 @@
 {
-  "_leia": "Dados da bancada I-1 (tris(acetilacetonato)alumínio(III), [Al(acac)3]). Quantidades, tempos e condições marcados [PENDENTE_FONTE] são PROVISÓRIOS: trocar pelos do artigo primário (R. C. Young, Inorg. Synth. 1946, 2, 25–26) quando houver acesso ao texto integral. Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e não são dados da literatura.",
-  "fonte_geral": "R. C. Young, 'Aluminum Acetylacetonate', Inorganic Syntheses, vol. 2 (Ed. W. C. Fernelius), McGraw-Hill, 1946, p. 25–26 [PENDENTE_FONTE: conferir quantidades exatas, ponto de fusão e solvente de recristalização]",
+  "_leia": "Dados da bancada I-1 (tris(acetilacetonato)alumínio(III), [Al(acac)3]). Rota baseada em R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25–27 (DOI: 10.1002/9780470132333.ch9); a bancada usa escala didática com Al(NO3)3·9H2O e teste qualitativo de solubilidade em CHCl3 no lugar da sublimação/recristalização benzeno–éter de petróleo do artigo original. Tudo 'revisao': 'ia'. Constantes didáticas da simulação ficam em 'simulacao' e não são dados da literatura.",
+  "fonte_geral": "R. C. Young & J. P. McReynolds, 'Aluminum Acetylacetonate [Tris(2,4-pentanediono)aluminum]', Inorganic Syntheses, vol. 2 (Ed. W. C. Fernelius), McGraw-Hill, 1946, p. 25–27 (DOI: 10.1002/9780470132333.ch9): síntese original com 6 g Hacac em 40 mL H2O + NH3 6 N até dissolução + 6 g Al2(SO4)3·17H2O em 60 mL H2O, rendimento 4,2 g (81%), p.f. 194,6 °C, p.e. 314–315,6 °C",
   "sintese": {
     "formula": "[Al(acac)3] = Al(C5H7O2)3",
     "reagentes": [
@@ -9,16 +9,16 @@
         "nome": "nitrato de alumínio nonahidratado, Al(NO3)3·9H2O",
         "massa_g": 3.0,
         "volume_agua_mL": 30,
-        "nota": "provisório; trocar pelo artigo primário",
-        "fonte": "[PENDENTE_FONTE]",
+        "nota": "adaptação didática em escala de bancada (Young 1946, p. 25 usa 6 g de Al2(SO4)3·17H2O em 60 mL de água)",
+        "fonte": "adaptação didática sobre R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25–27 (DOI: 10.1002/9780470132333.ch9)",
         "revisao": "ia"
       },
       {
         "id": "Hacac",
         "nome": "acetilacetona (Hacac, 2,4-pentanodiona)",
         "volume_mL": 2.5,
-        "nota": "provisório; trocar pelo artigo primário",
-        "fonte": "[PENDENTE_FONTE]",
+        "nota": "adaptação didática em escala de bancada (Young 1946, p. 25 usa 6 g de Hacac em 40 mL de água)",
+        "fonte": "adaptação didática sobre R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25–27",
         "revisao": "ia"
       },
       {
@@ -26,8 +26,8 @@
         "nome": "solução aquosa de amônia",
         "c_mol_L": 2.0,
         "criterio": "gotejar até o meio ficar levemente alcalino, pH entre 7 e 8 (papel indicador)",
-        "nota": "provisório; trocar pelo artigo primário",
-        "fonte": "[PENDENTE_FONTE]",
+        "nota": "Young 1946, p. 25 usa NH3 6 N até mistura neutra ao tornassol",
+        "fonte": "adaptação didática sobre R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25–27",
         "revisao": "ia"
       }
     ],
@@ -42,42 +42,42 @@
         "id": "dissolver",
         "titulo": "Dissolver o sal de Al",
         "texto": "Dissolva o nitrato de alumínio na água, em béquer de 100 mL. Em água o Al³⁺ está hidratado e é um ácido duro.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática sobre R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25",
         "revisao": "ia"
       },
       {
         "id": "hacac",
         "titulo": "Juntar a acetilacetona",
         "texto": "Adicione o Hacac sob agitação. Ainda não há complexo de verdade: o ligante está protonado e a solução continua ácida.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática sobre R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25",
         "revisao": "ia"
       },
       {
         "id": "base",
         "titulo": "Gotejar a base até pH 7 a 8",
         "texto": "Pingue a amônia com a bureta. Cada acac⁻ que se liga ao Al libera um H⁺, que a base consome; o complexo neutro sai da solução quando o pH sobe.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25 (precipitação ao atingir neutralidade ao tornassol)",
         "revisao": "ia"
       },
       {
         "id": "resfriar",
         "titulo": "Resfriar em banho de gelo",
         "texto": "Esfrie a mistura para que o sólido se separe melhor.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "escolha didática de bancada (Young 1946, p. 25 filtra após precipitação imediata)",
         "revisao": "ia"
       },
       {
         "id": "filtrar",
         "titulo": "Filtrar a vácuo",
         "texto": "Filtre por sucção em funil de placa porosa (ou de Büchner).",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25",
         "revisao": "ia"
       },
       {
         "id": "lavar",
         "titulo": "Lavar com água gelada",
         "texto": "Lave uma vez com água gelada para tirar os sais (nitrato de amônio) que ficaram no sólido.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25 (lavagem com água)",
         "revisao": "ia"
       },
       {
@@ -85,13 +85,13 @@
         "titulo": "Secar na estufa",
         "texto": "Seque em estufa a cerca de 70 °C e pese.",
         "temperatura_C": 70,
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "escolha didática de secagem branda abaixo de 100 °C (Young 1946, p. 25–26: secagem ao ar; sublima lentamente a 100 °C sob 1 mmHg e funde a 194,6 °C)",
         "revisao": "ia"
       }
     ],
     "teste_pureza": {
-      "texto": "uma alíquota do produto deve dissolver por inteiro num solvente orgânico apolar (o roteiro de origem usa clorofórmio; o solvente final está [PENDENTE_FONTE]); resíduo insolúvel indica sal inorgânico ou hidróxido",
-      "fonte": "[PENDENTE_FONTE]",
+      "texto": "uma alíquota do produto deve dissolver por inteiro num solvente orgânico apolar (clorofórmio na bancada; Young 1946, p. 26 registra que o [Al(acac)3] é insolúvel em água e solúvel em solventes orgânicos, usando benzeno/éter de petróleo na recristalização); resíduo insolúvel indica sal inorgânico ou hidróxido",
+      "fonte": "R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25–26 (propriedades de solubilidade); escolha didática do CHCl3",
       "revisao": "ia"
     },
     "equacoes": {
@@ -284,8 +284,7 @@
       "altura_max_mm": 70,
       "parede_min_mm": 1.0,
       "norma": "ISO 3819 (béquer forma baixa)",
-      "fonte": "[PENDENTE_FONTE] 100 mL: Ø 50 × 70 mm é a medida usual de catálogo; conferir na norma",
-      "proporcao_aproximada": true,
+      "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 ± 5% × 70 mm; parede mín. ≥ 0,9 mm na DIN EN ISO 3819)",
       "revisao": "ia"
     },
     "phmetro": {
@@ -429,8 +428,8 @@
         "alvo": "quadro-4",
         "titulo": "Rendimento",
         "curto": "O limitante manda: cada Al pede 3 Hacac e 3 NH₃. Rendimento = m obtida ÷ m teórica × 100.",
-        "texto": "O produto teórico vem do reagente limitante: cada Al pede 3 Hacac e 3 NH₃. O rendimento é $\\eta = \\dfrac{m_\\text{obtida}}{m_\\text{teórica}} \\times 100$.\nQuantidades, tempos e temperaturas desta página são provisórios e estão marcados [PENDENTE_FONTE] até a conferência com o artigo primário. As constantes do equilíbrio (pKa do Hacac, log β₃) são escolhas didáticas da simulação, sem fonte externa; o modelo ignora a hidrólise do Al³⁺ e os complexos ML e ML₂.",
-        "fonte": "[PENDENTE_FONTE] artigo primário",
+        "texto": "O produto teórico vem do reagente limitante: cada Al pede 3 Hacac e 3 NH₃. O rendimento é $\\eta = \\dfrac{m_\\text{obtida}}{m_\\text{teórica}} \\times 100$.\nNo procedimento clássico (R. C. Young & J. P. McReynolds, $\\textit{Inorganic Syntheses}$, vol. 2, 1946, p. 25–27), obtém-se 81% (4,2 g) com p.f. 194,6 °C. Aqui usamos escala didática com sal de nitrato; as constantes do equilíbrio (pKa do Hacac, log β₃) são escolhas didáticas da simulação e o modelo ignora a hidrólise do Al³⁺ e os complexos ML e ML₂.",
+        "fonte": "R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 25–27 (DOI: 10.1002/9780470132333.ch9)",
         "revisao": "ia"
       }
     ],
@@ -598,7 +597,7 @@
             "porque": "A amônia já foi retirada na lavagem como NH₄NO₃ solúvel."
           }
         ],
-        "explicacao": "Secar sem perder produto exige temperatura baixa. Na simulação, secar acima de 100 °C leva a cerca de 90% do produto (limite didático; temperatura de sublimação real: [PENDENTE_FONTE])."
+        "explicacao": "Secar sem perder produto exige temperatura baixa. Na simulação, secar acima de 100 °C leva a perda de ~10% do produto (limite didático; em R. C. Young & J. P. McReynolds, Inorg. Synth. 1946, 2, 26, o [Al(acac)3] funde a 194,6 °C e sublima lentamente a 100 °C sob vácuo de 1 mmHg)."
       },
       {
         "id": "t-limitante",

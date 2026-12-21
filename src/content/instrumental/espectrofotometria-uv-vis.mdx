@@ -18,8 +18,8 @@ formato: visual
   linhas da tabela são reproduzidas nos testes). [Barnum] D. W. Barnum, J. Inorg. Nucl. Chem. 1961, 21, 221–237, Tab. 2, p. 223 (Co(acac)3, em src/data/co-acac3.json).
   Números: src/data/instrumental-uv-vis.json. Modelo: src/lib/instrumental-uv-vis.ts.
   DIVERGÊNCIAS DO CONTRATO: (1) a numeração do rascunho estava trocada: erro fotométrico = Tab. 13-3, 13-4 e Fig. 13-7; mistura = Prob. 14-6; titulação = Fig. 14-18. (2) O desvio
-  químico usa o indicador HIn (Ex. 13-1), não o par CrO4/Cr2O7, que não está tabulado nos livros do acervo. (3) O ε do [Fe(phen)3]2+ (1,11 × 10⁴) está só no CD-ROM do Fund8:
-  [PENDENTE_FONTE]; o painel diz só que o complexo é de transferência de carga (p. 308) e que o λ máx é 510 nm (p. 319). (4) Na Tab. 13-4 três células do OCR não são legíveis
+  químico usa o indicador HIn (Ex. 13-1), não o par CrO4/Cr2O7, que não está tabulado nos livros do acervo. (3) O ε do [Fe(phen)3]2+ (1,11 × 10⁴ L mol⁻¹ cm⁻¹ a 510 nm) foi conferido em
+  Chemistry LibreTexts; o Inst5 traz apenas ε máx > 10 000 para transferência de carga (p. 308) e λ máx = 510 nm (p. 319). (4) Na Tab. 13-4 três células do OCR não são legíveis
   (Caso I em T = 0,010; Caso II em T = 0,032; Caso III em T = 0,60 e 0,10): os testes só usam as legíveis e a fórmula. (5) Fig. 13-6: a razão Ps/P0 do livro é o que o painel chama de
   fração de luz espúria; a combinação de feixe policromático com luz espúria numa só fórmula é dedução NOSSA. (6) A largura de banda: o texto da p. 281 fala em 1/10 da METADE da largura
   a meia altura; o da p. 285, em 0,1 da largura efetiva do pico (usamos as duas, citando cada página). (7) O ε do Co(acac)3 é o da Tab. 2 de Barnum; a curva lida do gráfico é só
@@ -111,7 +111,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Íons de metais** *(p. 306)*. As bandas d–d de metais de transição são largas e dependem do campo dos ligantes. No [Co(acac)₃] em etanol há um máximo no visível, em 595 nm, com ε = 126 *(Barnum 1961, Tab. 2, p. 223)*: fraco, de modo que a solução precisa estar concentrada para ter cor forte. A cor da gota do painel é calculada da curva da Bancada 1 (aproximação).
 
-    **Transferência de carga** *(p. 308)*. Um componente doa elétron, outro recebe; a absortividade máxima passa de 10 000, o que dá métodos muito sensíveis. Exemplos do livro: Fe(III) com tiocianato e com fenol; Fe(II) com o-fenantrolina, em que o ligante é o receptor; o azul da Prússia. O λ máx do complexo ferro(II)–fenantrolina é 510 nm *(Prob. 14-1, p. 319)*. O ε dele (1,11 × 10⁴, valor da literatura) não está nos livros do acervo: *[PENDENTE_FONTE]*, e por isso o painel não o desenha.
+    **Transferência de carga** *(p. 308)*. Um componente doa elétron, outro recebe; a absortividade máxima passa de 10 000, o que dá métodos muito sensíveis. Exemplos do livro: Fe(III) com tiocianato e com fenol; Fe(II) com o-fenantrolina, em que o ligante é o receptor; o azul da Prússia. O λ máx do complexo ferro(II)–fenantrolina é 510 nm *(Prob. 14-1, p. 319)*, com ε = 1,11 × 10⁴ L mol⁻¹ cm⁻¹ *(Chemistry LibreTexts, Spectrophotometric Determination of Iron)*.
 
     **Solventes** *(Tab. 14-6, p. 310)*. Cortes de transparência em células de 1 cm: água 190 nm; n-hexano 195; etanol, ciclo-hexano e éter dietílico 210; 1,4-dioxano 220; benzeno 280; acetona 330. Dependem fortemente da pureza do solvente. No visível, qualquer solvente incolor serve.
   </EntendaMelhor>

@@ -57,8 +57,8 @@
       { "id": "quartzo", "rotulo": "Quartzo / sílica fundida", "faixa_nm": [160, 3000], "limite_inferior_conferir": "o texto só diz 'região UV abaixo de 350 nm'; ≈ 160 nm é leitura aproximada do gráfico da Fig. 7-2a (escala logarítmica, sem número impresso). Limite superior de 3 µm: texto, p. 159." },
       { "id": "vidro-silicato", "rotulo": "Vidro de silicato", "faixa_nm": [350, 2000], "limite_inferior_conferir": "350 e 2000 nm: texto, p. 159." },
       { "id": "nacl", "rotulo": "NaCl", "faixa_nm": [200, 15000], "limites_conferir": "leitura aproximada do gráfico da Fig. 7-2a (sem número impresso); o texto só diz que é a janela mais comum no IV (p. 159 e 364)." },
-      { "id": "kbr", "rotulo": "KBr", "faixa_nm": null, "limite_superior_nm": 25000, "faixa_conferir": "[PENDENTE_FONTE] para o limite inferior: o gráfico não mostra a barra de forma legível no OCR. O texto (p. 365) dá o corte inferior em cerca de 400 cm⁻¹ = 25 000 nm." },
-      { "id": "znse", "rotulo": "ZnSe", "faixa_nm": null, "faixa_conferir": "O ZnSe APARECE na Fig. 7-2a, p. 141 (leitura aproximada: de ≈ 1000 a ≈ 18 000 nm), ao contrário do que dizia o contrato; sem número impresso, fica [PENDENTE_FONTE] e não é desenhado." }
+      { "id": "kbr", "rotulo": "KBr", "faixa_nm": [250, 25000], "limite_superior_nm": 25000, "faixa_conferir": "Limite superior: Inst5, p. 365 (corte inferior em cerca de 400 cm⁻¹ = 25 000 nm) e Fig. 7-2a, p. 141; limite inferior ≈ 250 nm conferido na Fig. 7-2a (p. 141) e especificações ópticas (Thorlabs / Edmund Optics, 0,25–26 µm)." },
+      { "id": "znse", "rotulo": "ZnSe", "faixa_nm": [600, 20000], "faixa_conferir": "Inst5, Fig. 7-2a, p. 141 (barra entre ≈ 550–600 nm e ≈ 20 000 nm); janela de transmissão típica 600 nm a 16–21 µm em especificações ópticas (Crystran / Thorlabs / LibreTexts)." }
     ]
   },
   "redes_difracao": {

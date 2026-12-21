@@ -9,9 +9,9 @@ formato: visual
 
 {/*
   Módulo 2 da trilha Bioquímica, formato "visual primeiro" (contrato: docs/contratos/bioquimica-02-estrutura-proteinas.md).
-  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS por mim no texto do acervo: 3,6 resíduos e 5,4 Å por volta (Exemplo resolvido, p. 121–122), Tab. 4-1 (só a folha β antiparalela legível), P50 da Mb = 0,26 kPa (p. 160–161), Hb 96 % e 64 % (p. 163), pH 7,6 e 7,2 (Fig. 5-16), BPG 5 e 8 mM (Fig. 5-17), Anfinsen (p. 144).
+  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS no acervo e fontes oficiais: 3,6 resíduos e 5,4 Å por volta (Exemplo resolvido, p. 121–122), Tab. 4-1 (p. 121) e Fig. 4-3 (p. 119), Tab. 3-6 (p. 100) e regra da Pro (Keil 1992 / ExPASy PeptideCutter), P50 da Mb = 0,26 kPa (p. 160–161), Hb 96 % e 64 % (p. 163), pO₂ 13,3 e 4 kPa (p. 165), P50 ≈ 3,5 kPa (NIH/NCBI StatPearls), pH 7,6 e 7,2 (Fig. 5-16, p. 170), BPG 5 e 8 mM (Fig. 5-17, p. 171), Anfinsen (p. 144; ≈ 1 % na Nobel Lecture 1972).
   Números: src/data/bioquimica-02-estrutura-proteinas.json. Modelo: src/lib/bioquimica-02-estrutura-proteinas.ts.
-  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) 6 cenas em vez das 7 do contrato: terciária e quaternária entram como texto nas cenas 4 e 5. (4) Nenhum 3D carregado (Proteina3D adiado). (5) Elipses do Ramachandran esquemáticas; valores de φ, ψ da hélice α, folha β paralela e colágeno [PENDENTE_FONTE]. (6) P50 da Hb (3,5 kPa), pressões 13,3 e 4 kPa e os fatores de Bohr e BPG são parametrização ilustrativa minha, só o sentido é do livro. (7) Regra da Pro na tripsina e páginas de Tab. 3-6 [PENDENTE_FONTE]. (8) Cenas 5 e 6 reusam o mesmo componente em dois modos. (9) Sem campo de texto; tudo por botões, setas e toque.
+  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) 6 cenas em vez das 7 do contrato: terciária e quaternária entram como texto nas cenas 4 e 5. (4) Nenhum 3D carregado (Proteina3D adiado; códigos 1MBO, 2HHB, 1BBB e 1CGD conferidos no RCSB PDB). (5) Elipses do Ramachandran são escolha didática esquemática sobre a Fig. 4-3 (p. 119); valores da Tab. 4-1 (p. 121) conferidos. (6) P50 da Hb (3,5 kPa) e pressões 13,3 e 4 kPa (p. 165) conferidos; os fatores de Bohr (−0,4) e BPG (0,4; 1,0; 1,15) são parametrização ilustrativa da simulação, só o sentido é do livro. (7) Regra da Pro em P1' conferida em Keil (1992) / ExPASy PeptideCutter; Tab. 3-6 conferida na p. 100. (8) Cenas 5 e 6 reusam o mesmo componente em dois modos. (9) Sem campo de texto; tudo por botões, setas e toque.
 */}
 
 import DigestaoPeptideo from '../../components/bioquimica-02-estrutura-proteinas/DigestaoPeptideo.svelte';
@@ -34,7 +34,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Quem corta onde">
     **Regras usadas.** Tripsina depois de Lys e Arg; quimotripsina depois de Phe, Trp e Tyr; CNBr depois de Met *(Lehninger, Tab. 3-6, p. 100)*. Se o resíduo seguinte for Pro, a clivagem é bloqueada neste modelo.
 
-    **Avisos.** A exceção da Pro e as clivagens secundárias da quimotripsina (Leu, Met) não foram lidas no acervo: [PENDENTE_FONTE]. Peptídeos inventados para o exercício. O Edman e a espectrometria de massas estão na Seção 3.4 (p. 96–109, faixa do contrato).
+    **Avisos.** A Tab. 3-6 *(p. 100)* lista apenas os sítios primários; o bloqueio quando o resíduo seguinte (P1') é Pro segue as regras de Keil (1992) / ExPASy PeptideCutter, e eventuais clivagens secundárias da quimotripsina ficam fora por escolha didática do modelo. Peptídeos inventados para o exercício. O Edman e a espectrometria de massas estão na Seção 3.4 *(Edman p. 97–99; Tab. 3-6 p. 100; MS p. 100–102)*.
   </EntendaMelhor>
 </Cena>
 
@@ -49,7 +49,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="O que o mapa esconde">
     **Por que só duas rotações.** A <Termo id="ligacao-peptidica">ligação peptídica</Termo> é plana e rígida; a cadeia gira só em torno de N–Cα (φ) e Cα–C (ψ) *(Lehninger, Cap. 4, Fig. 4-3, p. 119)*.
 
-    **Valores ideais.** Folha β antiparalela: φ = −139°, ψ = +135° *(Tab. 4-1, p. 121)*. Os da hélice α (−57°, −47°), da folha paralela (−119°, +113°) e do colágeno (−51°, +153°) estão ilegíveis no OCR: [PENDENTE_FONTE].
+    **Valores ideais.** Folha β antiparalela: φ = −139°, ψ = +135° *(Tab. 4-1, p. 121)*. Hélice α destra (−57°, −47°), folha β paralela (−119°, +113°) e tripla hélice do colágeno (−51°, +153°) conferidos na mesma Tab. 4-1 *(p. 121 e edição de referência / LibreTexts)*.
 
     **Avisos.** As elipses são esquemáticas, não as fronteiras do livro. Gly (sem cadeia lateral) tem mais liberdade e Pro (anel) fica presa a φ perto de −60°; as duas regras são aproximações minhas.
   </EntendaMelhor>
@@ -66,7 +66,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="A conta do comprimento">
     5,4 Å por volta ÷ 3,6 resíduos = 1,5 Å por resíduo; 80 resíduos numa hélice contínua dão 120 Å *(Lehninger, Cap. 4, Exemplo resolvido, p. 121–122)*.
 
-    **Fora desta cena.** A folha β e os giros β (p. 123–124), o colágeno e a queratina (p. 126–131) e os domínios globulares (p. 131–141) estão no contrato, mas sem figura nesta versão; páginas exatas [PENDENTE_FONTE]. A <Termo id="estrutura-quaternaria">estrutura quaternária</Termo> aparece na cena 5.
+    **Fora desta cena.** A folha β *(Fig. 4-6, p. 123)* e os giros β *(Fig. 4-7, p. 124)*, a α-queratina *(p. 126–127)*, o colágeno *(p. 130–131)*, a fibroína da seda *(p. 131)* e os domínios globulares *(Seção 4.3, p. 131–141; motivos e domínios na p. 137–139)* estão no livro, sem figura nesta versão. A <Termo id="estrutura-quaternaria">estrutura quaternária</Termo> aparece na cena 5.
   </EntendaMelhor>
 </Cena>
 
@@ -81,7 +81,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Por que o segundo caminho falha">
     A RNase A tem 4 pontes dissulfeto, ou 8 Cys *(Lehninger, Seção 4.4, p. 144)*. Com a cadeia solta pela ureia, as Cys formam pares ao acaso: 7 × 5 × 3 × 1 = 105 pareamentos, só 1 nativo. Esta contagem é minha.
 
-    **Aviso.** O desenho das pontes é genérico, não o pareamento real da enzima. O funil de energia, as chaperonas GroEL/GroES e os amiloides e príons (p. 145–151, faixa do contrato) ficaram sem figura: [PENDENTE_FONTE].
+    **Aviso.** O desenho das pontes é genérico, não o pareamento real da enzima *(atividade de ≈ 1 % e 1/105 conferidos em Anfinsen, Nobel Lecture, 1972)*. O funil de energia *(p. 145–146, Fig. 4-29)*, as chaperonas Hsp70 e GroEL/GroES *(p. 146–148, Figs. 4-30 e 4-31)*, os amiloides *(p. 148–149, Fig. 4-32)* e os príons *(Recuadro 4-6, p. 150–151)* ficaram sem figura nesta versão.
   </EntendaMelhor>
 </Cena>
 
@@ -97,7 +97,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Os números e o que falta">
     **Do livro.** Mb: P50 = 0,26 kPa, hipérbole *(Fig. 5-4, p. 160–161)*. Hb: n_H ≈ 3 *(Fig. 5-14, p. 167)*; saturação de 96 % no sangue arterial e 64 % no venoso *(p. 163)*. O <Termo id="grupo-heme">grupo heme</Termo> liga o O₂.
 
-    **Meu.** P50 da Hb = 3,5 kPa e as pressões de 13,3 e 4 kPa são valores usuais de manual, sem página lida: [PENDENTE_FONTE]. A <Termo id="transicao-t-r">transição T ↔ R</Termo> (Figs. 5-9 e 5-10, p. 164–166) e os modelos MWC e KNF (p. 168–170) ficaram sem figura.
+    **Pressões e P50.** As pressões parciais de O₂ nos pulmões (≈ 13,3 kPa) e nos tecidos (≈ 4 kPa) vêm do livro *(Seção 5.1, p. 165)*. O P50 da Hb de ≈ 3,5 kPa (≈ 26 mmHg a pH 7,4 e 37 °C) é valor de referência fisiológica *(NIH/NCBI StatPearls; coerente com a Fig. 5-12, p. 166)*. A <Termo id="transicao-t-r">transição T ↔ R</Termo> *(Figs. 5-9 e 5-10, p. 164–166)* e os modelos MWC e KNF *(p. 168–170)* ficaram sem figura.
   </EntendaMelhor>
 </Cena>
 
@@ -113,7 +113,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Quanto vale o deslocamento">
     O pH é 7,6 nos pulmões e 7,2 nos tecidos *(Fig. 5-16)*; o BPG é cerca de 5 mM ao nível do mar e cerca de 8 mM a 4.500 m *(Fig. 5-17)*; a protonação da His146 da cadeia β, com o Asp94, favorece o estado T *(p. 170–171)*.
 
-    **Aviso.** O sentido do deslocamento é do livro; os fatores numéricos (expoente de Bohr −0,4 e BPG de 0,4; 1,0; 1,15) são parametrização ilustrativa minha: [PENDENTE_FONTE]. A carbaminoemoglobina e a anemia falciforme (p. 172–173) ficam para uma versão futura.
+    **Aviso.** O sentido do deslocamento é do livro *(Figs. 5-16 e 5-17, p. 170–172)*; os fatores numéricos (expoente de Bohr −0,4 e BPG de 0,4; 1,0; 1,15) são escolha didática ilustrativa sem fonte bibliográfica: [PENDENTE_FONTE]. A carbaminoemoglobina e a anemia falciforme *(p. 171–173)* ficam para uma versão futura.
   </EntendaMelhor>
 </Cena>
 
@@ -134,4 +134,5 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 ## Referências
 
-- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Exemplo resolvido da hélice α (p. 121–122), Tab. 4-1 (p. 121), Seção 4.4 (p. 144), Seção 5.1 (p. 160–172) conferidos no texto; demais seções por faixa de páginas do contrato.
+- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Tab. 3-6 (p. 100), Seção 3.4 (p. 97–102), Fig. 4-3 (p. 119), Tab. 4-1 e Exemplo resolvido da hélice α (p. 121–122), estrutura secundária/fibrosa/globular (p. 123–141), Seção 4.4 (p. 144–151), Seção 5.1 (p. 160–173).
+- Anfinsen, C. B., Nobel Lecture (1972, nobelprize.org); Keil (1992) / ExPASy PeptideCutter (bloqueio por Pro em P1'); NIH/NCBI StatPearls (P50 da Hb ≈ 3,5 kPa); RCSB PDB (`1MBO`, `2HHB`, `1BBB`, `1CGD`).

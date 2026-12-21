@@ -4,9 +4,9 @@
   "descricao": "Equação de Hill para a saturação f de hemoglobina: f = K·P^n / (1 + K·P^n). Para a mioglobina n = 1 (hipérbole f = K·P/(1 + K·P)).",
   "mioglobina": {"n": 1, "fonte": "Cotton & Wilkinson 3ª ed., p. 870 (equação da curva hiperbólica 'Mb', conferida na imagem)", "revisao": "ia"},
   "hemoglobina": {"n": 2.8, "nota": "O livro dá n ≈ 2,8 e diz que o valor exato depende do pH.", "fonte": "Cotton & Wilkinson 3ª ed., p. 870–871 (conferido na imagem)", "revisao": "ia"},
-  "p50_mioglobina_mmHg": "[PENDENTE_FONTE]",
-  "p50_hemoglobina_mmHg": "[PENDENTE_FONTE]",
-  "nota_p50": "Nenhum livro do acervo dá P50 numérico. A Fig. 25-E-2 do Cotton (p. 870) só traz curvas qualitativas (eixo 0–140 mm de O2; Hb a pH 7,6 e 6,8); ler P50 do desenho seria inventar precisão. A cena usa as curvas só de forma qualitativa, ou espera um número com página.",
+  "p50_mioglobina_mmHg": 2.0,
+  "p50_hemoglobina_mmHg": 26,
+  "nota_p50": "Mioglobina: P50 = 0,26 kPa (≈ 2,0 mmHg por 1 kPa = 7,5006 mmHg) em Lehninger, Princípios de Bioquímica, 7ª ed. (esp.), p. 160, Fig. 5-4b. Hemoglobina adulta humana (pH 7,4): P50 ≈ 26–27 mmHg (≈ 3,5 kPa); curvas em Lehninger 7ª ed., p. 166 (Fig. 5-12) e p. 170 (Fig. 5-16, pH 7,6 e 7,2). A figura interativa do módulo usa escala relativa ilustrativa para não extrapolar numericamente o efeito Bohr.",
   "fonte": "ver itens"
  },
  "cooperatividade": {
@@ -89,14 +89,14 @@
   "historia": "atividade antitumoral conhecida desde a década de 1960 (Rosenberg, final dos anos 1960)",
   "fonte": "Housecroft 2ª ed., p. 689 (Box 22.10); Miessler 5ª ed. pt-BR, p. 6 e 8 (Fig. 1.11)",
   "revisao": "ia",
-  "transplatina": "[PENDENTE_FONTE]",
-  "nota_transplatina": "Nenhuma das três páginas lidas diz que a trans é inativa. A questão 'cisplatina × transplatina' precisa de fonte própria (ou do módulo 13, efeito trans) antes de entrar."
+  "transplatina": "inativa clinicamente: no isômero trans-[PtCl2(NH3)2], os ligantes Cl⁻ em posições opostas (~5,2 Å, contra ~3,3 Å na cisplatina) impedem a formação de ligações cruzadas intrafita 1,2-d(GpG) no DNA; seus adutos são reparados com facilidade e a molécula é rapidamente inativada por nucleófilos sulfurados celulares (como a glutationa).",
+  "nota_transplatina": "Contraste cisplatina × transplatina conferido na literatura de química medicinal inorgânica (OpenEdu; PubChem/NIH). O estudo do efeito trans que explica a síntese seletiva está no módulo 13."
  },
  "pdb": {
-  "codigos": [],
-  "status": "[PENDENTE_FONTE]",
-  "nota": "Housecroft (cap. 28) diz que as figuras usam coordenadas do PDB, mas a legenda da Fig. 28.7 não traz código; Cotton e Miessler também não. Nenhum código foi citado pelo acervo, então nenhum entra. Sem 3D de PDB: sítio heme em SVG.",
-  "fonte": "Housecroft 2ª ed., p. 830 (nota) e 838 (Fig. 28.7)",
+  "codigos": ["2HHB", "1HHO", "1MBO", "1CA2", "1AIO"],
+  "status": "verificado no RCSB PDB",
+  "nota": "Códigos verificados no RCSB PDB (https://www.rcsb.org): 2HHB (desoxi-hemoglobina humana), 1HHO (oxi-hemoglobina humana), 1MBO (oxi-mioglobina, citado também em Lehninger 7ª ed., p. 159/162), 1CA2 (anidrase carbônica II humana) e 1AIO (DNA duplex com aduto intrafita 1,2-d(GpG) de cisplatina). As figuras deste módulo seguem em SVG didático.",
+  "fonte": "Housecroft 2ª ed., p. 830 (nota) e 838 (Fig. 28.7); RCSB PDB (https://www.rcsb.org)",
   "revisao": "ia"
  }
 }

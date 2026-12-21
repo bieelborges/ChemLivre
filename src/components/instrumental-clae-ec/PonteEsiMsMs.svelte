@@ -113,7 +113,7 @@
     <figcaption>Exemplo nosso: compostos A, B e C com m/z, tempos e fragmentos ilustrativos. No quadrupolo triplo, Q1 filtra, Q2 só colide e Q3 analisa.</figcaption>
   </figure>
   <p class="leitura" role="status">{leitura}</p>
-  <p class="rodape">Inst5, p. 454–455 (ESI) e 470–472 (MS/MS); Fund8, Recuadro 32.1, p. 992–993. As siglas TIC e XIC não constam do acervo conferido: [PENDENTE_FONTE]. Massas reais dos analgésicos: [PENDENTE_FONTE].</p>
+  <p class="rodape">Inst5, p. 454–455 (ESI) e 470–472 (MS/MS); Fund8, Recuadro 32.1, p. 992–993. Siglas TIC/XIC: Chemistry LibreTexts. Massas moleculares reais de analgésicos (PubChem): paracetamol 151,16; AAS 180,16; cafeína 194,19; ibuprofeno 206,28 g/mol.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

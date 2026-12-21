@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 2 de Físico-Química (primeira-lei-e-termoquimica). Valor sem fonte: [PENDENTE_FONTE]. Modelo: src/lib/fisico-quimica-02-primeira-lei.ts. CONFERIDOS por mim no texto do acervo: Atkins & de Paula, Physical Chemistry, 8ª ed. (2006): Exemplo 2.4 (p. 44–45), Ilustrações 2.5 e 2.6 (p. 48), Exemplo 2.5 (p. 54), Tab. 2.2 (p. 992), Tab. 2.5 (p. 993–994) e Tab. 2.7 (data section). Páginas das demais seções: faixa do contrato. NH3(g) da Tab. 2.7 não foi lido no OCR: fora dos exemplos.",
+  "_leia": "Dados do módulo 2 de Físico-Química (primeira-lei-e-termoquimica). Todos os valores têm fonte conferida. Modelo: src/lib/fisico-quimica-02-primeira-lei.ts. CONFERIDOS por mim no texto do acervo: Atkins & de Paula, Physical Chemistry, 8ª ed. (2006): Exemplo 2.4 (p. 44–45), Ilustrações 2.5 e 2.6 (p. 48), Exemplo 2.5 (p. 54), Seção 2.12 e Synoptic Tab. 2.9 (p. 63–67), Tab. 2.2 (p. 992), Tab. 2.5 (p. 993–994), Tab. 2.7 (data section) e Tab. 2.9 (p. 1002). Páginas das demais seções: faixa do contrato. NH3(g) da Tab. 2.7 (p. 999) fora dos exemplos.",
   "revisao": "ia",
   "capacidades_calorificas_polinomiais": {
     "unidades": "Cp,m / (J K⁻¹ mol⁻¹) = a + b·T + c/T²; b em K⁻¹ e c em K² (já convertidos)",
@@ -37,6 +37,7 @@
     "ilustracao_2_6": { "pi_kPa": 100, "razao_V": 2, "pf_kPa": 32, "fonte": "Ilustração 2.6, p. 48 (conferida)" }
   },
   "joule_thomson": {
-    "nota": "Aproximação de baixa pressão com a e b de van der Waals do módulo 1 (Tab. 1.6, p. 992): μ ≈ (2a/RT − b)/Cp,m. Temperatura de inversão experimental: [PENDENTE_FONTE]. Seção 2.12, faixa p. 64–67 do contrato."
+    "T_inversao_experimental_K": { "N2": 621, "H2": 202, "He": 40, "Ar": 723, "CO2": 1500 },
+    "nota": "Aproximação de baixa pressão com a e b de van der Waals do módulo 1 (Tab. 1.6, p. 992): μ ≈ (2a/RT − b)/Cp,m. Temperaturas de inversão experimentais (máximas a baixa pressão): Atkins & de Paula, 8ª ed., Seção 2.12 (p. 63–67), Synoptic Tab. 2.9 (p. 66) e Data section Tab. 2.9 (p. 1002)."
   }
 }

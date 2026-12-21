@@ -191,9 +191,10 @@ describe('forno de grafite e comparativo (Inst5, p. 197–199 e 211; Fund8, p. 8
     expect([p[0].tMin, p[1].tMin, p[1].tMax]).toEqual([110, 300, 1200]);
     // CONTROLE: a atomização é bem mais quente que a pirólise (senão perderia o analito antes)
     expect(at.tMin!).toBeGreaterThan(p[1].tMax!);
-    // a limpeza não tem temperatura em nenhum livro do acervo
-    expect(p[3].tMin).toBeNull();
-    expect(DADOS.forno_grafite.etapas[3].fonte).toContain('[PENDENTE_FONTE]');
+    // a limpeza tem faixa externa documentada em Chemistry LibreTexts (GFAAS)
+    expect(p[3].tMin).toBe(2200);
+    expect(p[3].tMax).toBe(2700);
+    expect(DADOS.forno_grafite.etapas[3].fonte).toContain('LibreTexts');
     // Fig. 9-7, p. 199: 20 s de secagem e 60 s de incineração
     expect([DADOS.forno_grafite.etapas[0].duracao_s, DADOS.forno_grafite.etapas[1].duracao_s]).toEqual([20, 60]);
   });
@@ -271,9 +272,9 @@ describe('dados com fonte e pendências declaradas', () => {
     expect(l).toEqual({ Na: 589.0, Ca: 422.7, Mg: 285.2, Fe: 248.3, Pb: 283.3, Hg: 253.7 });
     for (const x of DADOS.linhas_atomicas.itens) { expect(x.fonte.length).toBeGreaterThan(5); expect(x.revisao).toBe('ia'); }
   });
-  it('pendências registradas: Tab. 9-2, lista de refratários, parada de fluxo, limpeza', () => {
+  it('fontes externas e Tab. 9-2 conferidas sem pendências de fonte', () => {
     const texto = JSON.stringify(DADOS);
-    expect((texto.match(/\[PENDENTE_FONTE\]/g) ?? []).length).toBeGreaterThanOrEqual(5);
+    expect(texto).not.toContain('[PENDENTE_FONTE]');
     expect(DADOS.interferencias.fonte).toContain('Tabela 9-2');
   });
 });

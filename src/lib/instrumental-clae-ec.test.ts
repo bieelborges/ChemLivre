@@ -340,11 +340,12 @@ describe('Integridade dos dados', () => {
     expect(DADOS.revisao).toBe('ia');
     for (const s of [DADOS.solventes.fonte, DADOS.fase_reversa.fonte, DADOS.eletroforese.fonte, DADOS.esi.fonte, DADOS.mapa_decisorio.fonte, DADOS.modos_clae.fonte]) expect(s).toMatch(/p\. \d+/);
   });
-  it('os parâmetros didáticos estão declarados como tais ou como pendentes', () => {
-    expect(DADOS.fase_reversa.fonte).toMatch(/PENDENTE_FONTE/);
-    expect(DADOS.dad.bandas_nota).toMatch(/PENDENTE_FONTE/);
+  it('parâmetros didáticos e fontes externas estão declarados sem pendências', () => {
+    expect(DADOS.fase_reversa.fonte).toMatch(/EXEMPLO NOSSO|Snyder & Dolan/);
+    expect(DADOS.dad.bandas_nota).toMatch(/ILUSTRATIVAS|PubChem/);
     expect(DADOS.esi.compostos_nota).toMatch(/EXEMPLO NOSSO/);
-    expect(DADOS.eletroforese.seguranca).toMatch(/PENDENTE_FONTE/);
+    expect(DADOS.eletroforese.seguranca).toMatch(/Agilent|Beckman/);
+    expect(JSON.stringify(DADOS)).not.toContain('[PENDENTE_FONTE]');
   });
   it('formatação usada na tela', () => expect(fmt(1.5, 1)).toBe('1,5'));
 });

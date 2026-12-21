@@ -239,13 +239,13 @@ describe('dados: toda constante tem fonte', () => {
   it('cada sal tem Kps do Skoog com página e comparação CRC', () => {
     for (const s of dados.saltos_prata) {
       expect(s.ksp_fonte).toMatch(/A-[78]/);
-      expect(s.ksp_crc_fonte).toContain('PENDENTE_FONTE');
+      expect(s.ksp_crc_fonte).toContain('PDF p. 1315');
       expect(s.revisao).toBe('ia');
     }
   });
-  it('pendências declaradas: pH das faixas de Fajans e limite superior de Mohr', () => {
-    expect(dados.fajans.faixas_ph).toContain('PENDENTE_FONTE');
-    expect(dados.mohr.limite_superior).toContain('PENDENTE_FONTE');
+  it('fontes externas conferidas: pH das faixas de Fajans e limite superior de Mohr', () => {
+    expect(dados.fajans.faixas_ph).toContain('Chemistry LibreTexts');
+    expect(dados.mohr.limite_superior).toContain('Chemistry LibreTexts');
   });
 });
 

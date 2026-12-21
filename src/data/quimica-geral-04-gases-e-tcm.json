@@ -10,7 +10,7 @@
     "R_atm_L_mol_K": { "valor": 0.082057366, "fonte": "Derivado: R (SI 2019) ÷ 101,325 kPa atm⁻¹; confere com 0,0820578 do CRC 84ª ed. (Tab. de R em várias unidades) a 6 algarismos" }
   },
   "pressao_vapor_agua": {
-    "fonte": "CRC Handbook, 84ª ed., Seção 6, 'Vapor Pressure of Water from 0 to 370 °C' (Haar, Gallagher e Kell, 1984); página impressa [PENDENTE_FONTE]. Ponto de 25 °C = 23,76 mmHg confere com Russell, vol. 1, Tab. 4.4 e Ex. 4.11 (p. 190)",
+    "fonte": "CRC Handbook, 84ª ed., Seção 6, 'Vapor Pressure of Water from 0 to 370 °C' (Haar, Gallagher e Kell, 1984), p. 6-8 (tabela completa nas p. 6-8 a 6-9). Ponto de 25 °C = 23,76 mmHg confere com Russell, vol. 1, Tab. 4.4 e Ex. 4.11 (p. 190)",
     "pontos_kPa": [
       { "t_C": 0, "p_kPa": 0.61129 },
       { "t_C": 10, "p_kPa": 1.2281 },
@@ -31,7 +31,7 @@
     { "id": "N2", "texto": "N₂", "formula": { "N": 2 }, "a_atm_dm6_mol2": 1.352, "b_1e2_dm3_mol": 3.87, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (Data section, p. 992)" },
     { "id": "O2", "texto": "O₂", "formula": { "O": 2 }, "a_atm_dm6_mol2": 1.364, "b_1e2_dm3_mol": 3.19, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (Data section, p. 992)" },
     { "id": "CO2", "texto": "CO₂", "formula": { "C": 1, "O": 2 }, "a_atm_dm6_mol2": 3.610, "b_1e2_dm3_mol": 4.29, "fonte_ab": "Atkins e de Paula, 8ª ed., Tab. 1.6 (p. 18 e 992)" },
-    { "id": "H2", "texto": "H₂", "formula": { "H": 2 }, "a_atm_dm6_mol2": null, "b_1e2_dm3_mol": null, "fonte_ab": "[PENDENTE_FONTE] (valor não lido no texto extraído)" }
+    { "id": "H2", "texto": "H₂", "formula": { "H": 2 }, "a_atm_dm6_mol2": 0.244, "b_1e2_dm3_mol": 2.66, "fonte_ab": "Atkins & de Paula, Physical Chemistry, 8ª ed., Tab. 1.6 (a = 0,244 atm·dm⁶·mol⁻², b = 2,66 × 10⁻² dm³·mol⁻¹); CRC Handbook (0,2444–0,2453 / 0,0265–0,0266)" }
   ],
   "reacoes_gasosas": [
     { "id": "amonia", "texto": "N₂ + 3 H₂ → 2 NH₃", "reagentes": [{ "id": "N₂", "coef": 1 }, { "id": "H₂", "coef": 3 }], "produtos": [{ "id": "NH₃", "coef": 2 }], "fonte": "Equação balanceada por nós; volumes proporcionais aos coeficientes (Gay-Lussac e Avogadro): Russell, vol. 1, Seção 4.4, p. 181–187 e Seção 4.7, p. 204–207" },

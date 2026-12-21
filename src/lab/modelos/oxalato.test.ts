@@ -92,8 +92,8 @@ describe('fórmula e água de hidratação', () => {
 });
 
 describe('dados', () => {
-  it('quantidades provisórias marcadas [PENDENTE_FONTE] e revisao ia', () => {
-    for (const r of dados.sintese.reagentes) { expect(r.fonte).toContain('PENDENTE_FONTE'); expect(r.revisao).toBe('ia'); }
+  it('fontes da síntese conferidas em Bailar & Jones (1939) e revisao ia', () => {
+    for (const r of dados.sintese.reagentes) { expect(r.fonte).toContain('Bailar'); expect(r.revisao).toBe('ia'); }
     expect(dados.padronizacao_kmno4.fonte).toContain('PENDENTE_FONTE');
     expect(dados.hidratacao.fonte).toContain('PENDENTE_FONTE');
   });

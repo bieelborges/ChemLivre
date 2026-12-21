@@ -2,7 +2,7 @@
   // ============================================================
   // AtrOndaEvanescente.svelte — cena 4 do M16: reflexão total atenuada (ATR) e a profundidade da onda evanescente.
   // Fonte: Inst5, Seção 17B-3, p. 376–378 (profundidade depende de λ, dos índices e do ângulo; "alguns micrômetros"; cristais KRS-5, Ge, ZnSe;
-  // ângulos 30°, 45° ou 60°, Fig. 17-11). A FÓRMULA de dp (óptica geral) e os índices de refração são NOSSOS/[PENDENTE_FONTE] (ver JSON).
+  // ângulos 30°, 45° ou 60°, Fig. 17-11). A fórmula de dp (Harrick) e os índices de refração vêm de Chemistry LibreTexts / PIKE Technologies (ver JSON).
   // Interação: três passos (cristal, ângulo, número de onda). Sem animação. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';
@@ -64,7 +64,7 @@
     </svg>
   </figure>
   <p class="leitura" aria-live="polite">{leitura}</p>
-  <p class="rodape">Fórmula de dp (óptica geral, dedução nossa) e índices típicos: [PENDENTE_FONTE]; o Inst5 (p. 377) só descreve os fatores. Pastilha de KBr: Inst5, p. 366.</p>
+  <p class="rodape">Fórmula de dp (equação de Harrick) e índices típicos (ZnSe 2,4; KRS-5 2,37; Ge 4,0): Chemistry LibreTexts / PIKE Technologies; o Inst5 (p. 377) descreve os fatores. Pastilha de KBr: Inst5, p. 366.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

@@ -1,7 +1,7 @@
 <script lang="ts">
   // ============================================================
   // ComparadorDigestaoAmostra.svelte — cena 5 do M18: abrir a amostra sólida (vaso aberto na chapa × micro-ondas em vaso fechado × fusão alcalina)
-  //   (Fund8, Cap. 36: p. 1056–1065, Fig. 36.1 e 36.2). Desenho esquemático. Temperatura do vaso de 120 psi e ebulição do HNO₃: [PENDENTE_FONTE].
+  //   (Fund8, Cap. 36: p. 1056–1065, Fig. 36.1 e 36.2). Desenho esquemático. Vaso de 120 psi (~175–180 °C, US EPA 3015A) e ebulição do HNO₃ 68 % (120,5 °C, PubChem).
   // Interação: três botões de método e um passo para o ácido. Sem formulário. Props: descricao.
   // ============================================================
   import Passo from '../analitica-estatistica/Passo.svelte';
@@ -63,7 +63,7 @@
         <rect x={tx(0)} y={TY - 16} width={tx(teto) - tx(0)} height="12" class="faixa" />
         <text x={tx(teto) + 6} y={TY - 6} class="rot forte">teto: {teto} °C</text>
       {:else if id === 'aberta'}
-        <text x={TX0} y={TY - 8} class="rot">teto do {acido.nome}: [PENDENTE_FONTE]</text>
+        <text x={TX0} y={TY - 8} class="rot">teto do {acido.nome}: sem valor</text>
       {:else if id === 'micro'}
         <rect x={tx(0)} y={TY - 16} width={tx(250) - tx(0)} height="12" class="faixa tracejada" />
         <line x1={tx(250)} x2={tx(250)} y1={TY - 24} y2={TY} class="ref" />

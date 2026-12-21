@@ -221,7 +221,7 @@ export function comRuido(sinal: number[], sigma: number, semente: number): numbe
 /** Intervalo de amostragem pelo cruzamento por zero do cosseno do laser: λ/2 (dedução nossa; o livro diz que cada cruzamento marca um ponto, p. 355). */
 export const intervaloAmostragemLaserNm = (lambdaNm: number): number => lambdaNm / 2;
 
-// ---------- ATR (Inst5, p. 376–378; fórmula = óptica geral, [PENDENTE_FONTE] de livro) ----------
+// ---------- ATR (Inst5, p. 376–378; equação de Harrick: Chemistry LibreTexts) ----------
 export const anguloCriticoGraus = (nCristal: number, nAmostra: number): number => (Math.asin(nAmostra / nCristal) * 180) / Math.PI;
 /** dp = λ / (2π·√(n₁²·sen²θ − n₂²)) em µm, λ de vácuo; null se θ não passa do ângulo crítico (não há reflexão total). */
 export function profundidadePenetracaoATR(lambdaUm: number, nCristal: number, nAmostra: number, tetaGraus: number): number | null {

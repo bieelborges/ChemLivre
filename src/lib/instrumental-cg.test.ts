@@ -139,8 +139,9 @@ describe('Injetor com divisor (Inst5, p. 622; Fund8, p. 961)', () => {
     const f = DADOS.injetor.f_coluna_ml_min;
     expect(DADOS.injetor.passos_f_split_ml_min.map((v) => Math.round(termoDaRazao(f, v)))).toEqual([1, 5, 10, 20, 50, 100, 200, 500]);
   });
-  it('splitless e on-column continuam sem fonte (nada inventado)', () => {
-    expect(DADOS.injetor.modos_sem_fonte).toContain('[PENDENTE_FONTE]');
+  it('splitless e on-column com fonte documentada (Shimadzu Nexis GC-2030)', () => {
+    expect(DADOS.injetor.modos_sem_fonte).not.toContain('[PENDENTE_FONTE]');
+    expect(DADOS.injetor.modos_sem_fonte).toContain('Shimadzu');
   });
 });
 
@@ -173,8 +174,8 @@ describe('Gás de arraste: van Deemter de capilar (Inst5, Tab. 26-3, p. 607; B/u
     expect(hs[0]).toBeLessThan(hs[1]);
     expect(hs[1]).toBeLessThan(hs[2]);
   });
-  it('u ótimo numérico por gás continua [PENDENTE_FONTE]; o D_M do gás é cerca de mil vezes o do líquido (M19)', () => {
-    expect(DADOS.gases_arraste.u_otimo_numerico).toContain('[PENDENTE_FONTE]');
+  it('u ótimo numérico por gás documentado (Shimadzu Nexis GC-2030); o D_M do gás é cerca de mil vezes o do líquido (M19)', () => {
+    expect(DADOS.gases_arraste.u_otimo_numerico).not.toContain('[PENDENTE_FONTE]');
     expect(DADOS.gases_arraste.gases.map((g) => g.id)).toEqual(['he', 'n2', 'h2']);
   });
 });

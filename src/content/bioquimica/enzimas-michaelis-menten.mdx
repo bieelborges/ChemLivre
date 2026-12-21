@@ -9,9 +9,9 @@ formato: visual
 
 {/*
   Módulo 3 da trilha Bioquímica, formato "visual primeiro" (contrato: docs/contratos/bioquimica-03-enzimas-michaelis-menten.md).
-  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS por mim no texto do acervo: Km = (k−1+k2)/k1 (p. 202–203), Lineweaver–Burk (Recuadro 6-1, p. 204), Tab. 6-6 (Km, p. 204), Tab. 6-7 (kcat, p. 205), limite difusional e Exemplo Prático 6-1 (p. 206), Eq. 6-30 e Tab. 6-9 (p. 212), burst da quimotripsina (p. 216).
+  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS no texto do acervo: Figs. 6-3, 6-5 e 6-6 (p. 193, 196–197), Km = (k−1+k2)/k1 (p. 202–203), Lineweaver–Burk (Recuadro 6-1, p. 204), Tab. 6-6 (Km, p. 204), Tab. 6-7 (kcat, p. 205), Tab. 6-8 (p. 205), limite difusional e Exemplo Prático 6-1 (p. 206), Eq. 6-30, Tab. 6-9 e DIFP/Ser195 (p. 212), quimotripsina: tríade, 7GCH e burst (Figs. 6-20 e 6-21, p. 216), pH ótimo 8,0 e Ser195/His57/Asp102 (Fig. 6-22 e texto, p. 217), 7 passos (Fig. 6-23, p. 219), Seção 6.5 (p. 228–236) e ibuprofeno (Cap. 6, Problema 14, p. 240).
   Números: src/data/bioquimica-03-enzimas-michaelis-menten.json. Modelo: src/lib/bioquimica-03-enzimas-michaelis-menten.ts.
-  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) 6 cenas como no contrato, 5 componentes: cenas 2 e 3 reusam o laboratório em dois modos. (4) Sem 3D (Proteina3D e 7GCH adiados) e sem os dados de Tab. 6-8 (eficiência), não lida no acervo: [PENDENTE_FONTE]. (5) Alturas de energia, k2 e k3 do burst, pKa 6 e 10 do perfil de pH, K0,5 e n da alosteria e K'I = 4·KI do inibidor misto são parametrização minha, só o sentido é do livro. (6) Passos da quimotripsina e numeração dos resíduos: faixa do contrato (p. 216–219), página exata [PENDENTE_FONTE]. (7) Sem campo de texto; tudo por botões e toque. (8) Regressão não linear e a comparação com Lineweaver–Burk ficam no modelo, sem tela própria nesta versão.
+  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) 6 cenas como no contrato, 5 componentes: cenas 2 e 3 reusam o laboratório em dois modos. (4) Sem 3D (Proteina3D e 7GCH adiados; 7GCH conferido no RCSB PDB: X-ray 1,80 Å) e sem tela própria para Tab. 6-8 (conferida na p. 205). (5) Alturas de energia, k2 e k3 do burst, pKa 6 e 10 do perfil de pH, K0,5 e n da alosteria e K'I = 4·KI do inibidor misto são parametrização didática ilustrativa, só o sentido é do livro. (6) Passos da quimotripsina e numeração dos resíduos conferidos nas Figs. 6-20 a 6-23 (p. 216–219). (7) Sem campo de texto; tudo por botões e toque. (8) Regressão não linear e a comparação com Lineweaver–Burk ficam no modelo, sem tela própria nesta versão.
 */}
 
 import DiagramaEnergia from '../../components/bioquimica-03-enzimas-michaelis-menten/DiagramaEnergia.svelte';
@@ -36,7 +36,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **O que não muda.** ΔG'° e K'eq são os mesmos com ou sem enzima; reação direta e inversa aceleram igualmente *(Fig. 6-3, p. 193)*.
 
-    **Aviso.** As alturas em kJ/mol são ilustrativas, não valores do livro: [PENDENTE_FONTE]. Catálise ácido-base, covalente e por metais (p. 198–200) ficaram sem figura.
+    **Aviso.** As alturas em kJ/mol são escolha didática ilustrativa, não valores do livro: [PENDENTE_FONTE]. Catálise ácido-base, covalente e por íons metálicos *(p. 199–200)* ficaram sem figura.
   </EntendaMelhor>
 </Cena>
 
@@ -54,7 +54,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Números do livro.** kcat da catalase 4 × 10⁷ s⁻¹ e da RecA 0,5 s⁻¹ *(Tab. 6-7, p. 205)*; Km da hexoquinase para a glicose 0,05 mM *(Tab. 6-6, p. 204)*; o limite de difusão de kcat/Km é 10⁸ a 10⁹ M⁻¹ s⁻¹ *(p. 206)*. Exemplo Prático 6-1: kcat = 600 s⁻¹, [E] = 20 nM, [S] = 40 µM e v0 = 9,6 µM/s dão Km = 10 µM *(p. 206)*.
 
-    **Aviso.** A Tab. 6-8 (enzimas perto do limite de difusão) não foi lida: [PENDENTE_FONTE]. O Lineweaver–Burk dá uma reta, mas pesa demais os pontos de [S] baixa; por isso o ajuste não linear existe no modelo, sem tela nesta versão.
+    **Aviso.** A Tab. 6-8 *(p. 205: enzimas próximas do limite de difusão, como acetilcolinesterase, anidrase carbônica, catalase, crotonase, fumarase e β-lactamase)* fica sem tela própria nesta versão. O Lineweaver–Burk dá uma reta, mas pesa demais os pontos de [S] baixa; por isso o ajuste não linear existe no modelo, sem tela nesta versão.
   </EntendaMelhor>
 </Cena>
 
@@ -70,7 +70,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="A equação única">
     $v_0 = V_{\max}[\mathrm{S}]/(\alpha K_m + \alpha'[\mathrm{S}])$. Então $V_{\max,ap} = V_{\max}/\alpha'$ e $K_{m,ap} = \alpha K_m/\alpha'$; competitiva é α' = 1, incompetitiva é α = 1 e a não competitiva clássica é α = α' *(Lehninger, Eq. 6-30 e Tab. 6-9, p. 212)*.
 
-    **Fora desta cena.** Inibidores irreversíveis e suicidas, como o DIFP na Ser195 (p. 212–213), ficaram só em texto; ibuprofeno e outros exemplos de fármacos: [PENDENTE_FONTE].
+    **Fora desta cena.** Inibidores irreversíveis e suicidas, como o DIFP na Ser195 *(Fig. 6-18, p. 212)* e a DFMO *(Recuadro 6-3, p. 213–214)*, e fármacos como o ibuprofeno na prostaglandina endoperóxido sintase *(Cap. 6, Problema 14, p. 240; COX-1/COX-2 na p. 374 e p. 818–819)* ficaram só em texto.
 
     **Aviso.** No misto do desenho uso K'I = 4·KI, escolha minha.
   </EntendaMelhor>
@@ -91,7 +91,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="O que foi lido e o que não foi">
     **Do livro.** Explosão pré-estacionária: cada sítio converte um substrato rápido e o restante espera a liberação lenta *(Lehninger, Seção 6.3, p. 216, texto conferido)*.
 
-    **Do contrato.** Numeração da tríade, buraco do oxiânion e os sete passos *(Fig. 6-23, p. 217–219, faixa do contrato; página exata [PENDENTE_FONTE])*. O sítio no PDB 7GCH em 3D ficou para depois.
+    **Do livro (páginas exatas).** Tríade catalítica (Asp102, His57 e Ser195), buraco do oxiânion *(Fig. 6-20, p. 216, e texto, p. 217)*, pH ótimo 8,0 *(Fig. 6-22, p. 217)* e os sete passos de acilação e desacilação *(Fig. 6-23, p. 219; empurrão eletrônico na p. 218)*. O sítio no PDB 7GCH *(raios X, 1,80 Å)* em 3D ficou para depois.
 
     **Aviso.** k2 = 100 s⁻¹ e k3 de 0,5 a 5 s⁻¹ são valores meus, num modelo de dois passos com substrato em excesso.
   </EntendaMelhor>
@@ -109,7 +109,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="De onde vem o sino">
     Dois grupos ionizáveis em estados opostos dão duas quedas, uma de cada lado do máximo *(Lehninger, Fig. 6-15, p. 208, e Fig. 6-22, p. 217)*. Metais como cofator, a <Termo id="metaloenzima">metaloenzima</Termo> enolase e o encaixe induzido da hexoquinase ficaram sem figura.
 
-    **Aviso.** Os pKa de 6 e 10 do desenho são ilustrativos: [PENDENTE_FONTE].
+    **Aviso.** Os pKa de 6 e 10 do desenho são escolha didática ilustrativa (na Fig. 6-22, p. 217, as ionizações reais da quimotripsina ficam perto de pH 7,0 para His57 e acima de 8,5 para Ile16): [PENDENTE_FONTE].
   </EntendaMelhor>
 </Cena>
 
@@ -123,7 +123,7 @@ import Questao from '../../components/questoes/Questao.astro';
     Enzimas alostéricas mudam de conformação ao ligar moduladores e dão curva em S, que não segue Michaelis–Menten. Em vez de Km, usa-se K0,5.
   </Legenda>
   <EntendaMelhor titulo="Outros controles">
-    A regulação inclui modificação covalente reversível, como a fosforilação, e a ativação de zimógenos por clivagem *(Lehninger, Seção 6.5, p. 227–238, faixa do contrato; páginas exatas [PENDENTE_FONTE])*. Só a alosteria tem figura aqui.
+    A regulação inclui enzimas alostéricos *(p. 228–230, Figs. 6-33 a 6-35)*, modificação covalente reversível como a fosforilação *(p. 231–233, Figs. 6-36 e 6-37)* e ativação de zimógenos por clivagem proteolítica *(p. 234–236, Figs. 6-39 a 6-42)*. Só a alosteria tem figura aqui.
 
     **Aviso.** K0,5 = 2 e n = 1, 2 ou 4 são parâmetros ilustrativos meus.
   </EntendaMelhor>
@@ -146,4 +146,5 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 ## Referências
 
-- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Seção 6.3 (p. 202–206), Recuadro 6-1 e Tab. 6-6 (p. 204), Tab. 6-7 (p. 205), Eq. 6-30 e Tab. 6-9 (p. 212) e burst (p. 216) conferidos no texto; demais seções por faixa de páginas do contrato.
+- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Seção 6.2 (p. 193, 196–200), Seção 6.3 (p. 202–206), Recuadro 6-1 e Tab. 6-6 (p. 204), Tab. 6-7 e Tab. 6-8 (p. 205), Fig. 6-15 (p. 208), Eq. 6-30, Tab. 6-9 e Fig. 6-18 (p. 212), Recuadro 6-3 (p. 213–214), Seção 6.4 e Figs. 6-20 a 6-23 (p. 216–219), Seção 6.5 (p. 228–236) e Problema 14 (p. 240).
+- RCSB PDB: `7GCH` (γ-quimotripsina bovina, difração de raios X, 1,80 Å).

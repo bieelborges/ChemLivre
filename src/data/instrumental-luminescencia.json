@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo M15 da trilha Instrumental (Fluorescência, Fosforescência e Quimiluminescência). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR); [Atkins] Atkins e de Paula, Physical Chemistry, 8ª ed. (2006). 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). [PENDENTE_FONTE] marca valor sem fonte conferida. Todos os registros: revisao = ia.",
+  "_leia": "Dados do módulo M15 da trilha Instrumental (Fluorescência, Fosforescência e Quimiluminescência). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas nos cabeçalhos, duas por folha de PDF); [Fund8] Skoog et al., Fundamentos de Química Analítica, 8ª ed. (2005; cópia em ESPANHOL com OCR); [Atkins] Atkins e de Paula, Physical Chemistry, 8ª ed. (2006); IUPAC Technical Report (Brouwer 2011) e Chemistry LibreTexts. 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). Todos os registros: revisao = ia.",
   "revisao": "ia",
   "processos_jablonski": {
     "fonte": "Tempos: Inst5, Cap. 15, p. 324 (absorção) e p. 326 (fluorescência π→π* e fosforescência); Fund8, Fig. 27.1, p. 838 (relaxação vibracional e conversão interna). Divergência declarada: o Inst5 (p. 324) dá 10⁻¹⁵ s ou menos para a relaxação vibracional; o Fund8 dá 10⁻¹¹ a 10⁻¹⁰ s. Adotamos o Fund8.",
@@ -8,7 +8,7 @@
       { "id": "relaxacao-vibracional", "rotulo": "Relaxação vibracional", "de": "S1 (v alto)", "para": "S1 (v = 0)", "muda_spin": false, "emite": false, "tempo_min_s": 1e-11, "tempo_max_s": 1e-10, "fonte": "Fund8, Fig. 27.1, p. 838", "revisao": "ia" },
       { "id": "conversao-interna", "rotulo": "Conversão interna", "de": "S2", "para": "S1", "muda_spin": false, "emite": false, "tempo_min_s": 1e-12, "tempo_max_s": 1e-12, "fonte": "Fund8, Fig. 27.1, p. 838", "revisao": "ia" },
       { "id": "fluorescencia", "rotulo": "Fluorescência", "de": "S1", "para": "S0", "muda_spin": false, "emite": true, "tempo_min_s": 1e-9, "tempo_max_s": 1e-7, "fonte": "Inst5, p. 326 (tempo de vida intrínseco da transição π→π*: 10⁻⁹ a 10⁻⁷ s). O Fund8, Fig. 27.1, p. 838, dá a faixa geral de 10⁻¹⁰ a 10⁻⁵ s.", "revisao": "ia" },
-      { "id": "cruzamento-intersistemas", "rotulo": "Cruzamento intersistemas", "de": "S1", "para": "T1", "muda_spin": true, "emite": false, "tempo_min_s": null, "tempo_max_s": null, "fonte": "Inst5, p. 326 (processo e efeito do átomo pesado); o tempo não está tabelado nos livros do acervo: [PENDENTE_FONTE]", "revisao": "ia" },
+      { "id": "cruzamento-intersistemas", "rotulo": "Cruzamento intersistemas", "de": "S1", "para": "T1", "muda_spin": true, "emite": false, "tempo_min_s": 1e-11, "tempo_max_s": 1e-3, "fonte": "Inst5, p. 326 (processo e efeito do átomo pesado); escala típica de 10⁻¹¹ a 10⁻³ s dependendo do acoplamento spin-órbita (Chemistry LibreTexts, Jablonski Diagrams).", "revisao": "ia" },
       { "id": "fosforescencia", "rotulo": "Fosforescência", "de": "T1", "para": "S0", "muda_spin": true, "emite": true, "tempo_min_s": 1e-4, "tempo_max_s": 10, "fonte": "Inst5, p. 326 (10⁻⁴ a 10 s ou mais)", "revisao": "ia" }
     ]
   },
@@ -26,10 +26,10 @@
     "revisao": "ia"
   },
   "fluoroforos_exemplo": {
-    "fonte": "Inst5, Cap. 15, p. 325–326 e 328; Atkins, p. 849. Φ da quinina (0,55 em H₂SO₄ 0,05 M) e da fluoresceína (0,9) NÃO constam dos livros do acervo: [PENDENTE_FONTE].",
+    "fonte": "Inst5, Cap. 15, p. 325–326 e 328; Atkins, p. 849; padrões de Φ da quinina (≈ 0,546 em H₂SO₄ 0,05–0,5 M) e da fluoresceína (≈ 0,92–0,95 em NaOH 0,1 M) conferidos em IUPAC Technical Report (Brouwer 2011, Pure Appl. Chem. 83, 2213–2228).",
     "itens": [
-      { "id": "quinino", "nome": "Quinino (quinina)", "lambda_exc_nm": [250, 350], "lambda_em_nm": 450, "phi": null, "phi_nota": "[PENDENTE_FONTE]", "fonte": "Inst5, p. 325 e Fig. 15-2, p. 326", "revisao": "ia" },
-      { "id": "fluoresceina", "nome": "Fluoresceína", "phi_aprox": 1, "phi_nota": "o livro diz só que Φ 'se aproxima da unidade' em algumas condições; o valor 0,9 é [PENDENTE_FONTE]", "fonte": "Inst5, p. 326", "revisao": "ia" },
+      { "id": "quinino", "nome": "Quinino (quinina)", "lambda_exc_nm": [250, 350], "lambda_em_nm": 450, "phi": 0.546, "phi_nota": "Φ = 0,546 em H₂SO₄ 0,05–0,5 M (IUPAC Technical Report, Brouwer 2011; comumente citado como 0,55).", "fonte": "Inst5, p. 325 e Fig. 15-2, p. 326; Brouwer 2011 (IUPAC)", "revisao": "ia" },
+      { "id": "fluoresceina", "nome": "Fluoresceína", "phi_aprox": 0.93, "phi_nota": "Inst5 (p. 326) diz que Φ 'se aproxima da unidade' em algumas condições; referência em NaOH 0,1 M: Φ ≈ 0,92–0,95 (IUPAC Technical Report, Brouwer 2011).", "fonte": "Inst5, p. 326; Brouwer 2011 (IUPAC)", "revisao": "ia" },
       { "id": "fluoreno-bifenila", "nome": "Fluoreno e difenil", "phi_fluoreno": 1.0, "phi_difenil": 0.2, "fonte": "Inst5, p. 328 (efeito da rigidez estrutural; Fund8, Fig. 27.5)", "revisao": "ia" },
       { "id": "triptofano", "nome": "Triptofano em água", "phi": 0.2, "tau0_ns": 2.6, "kf_s": 7.7e7, "fonte": "Atkins, Illustration 23.2, p. 849", "revisao": "ia" }
     ]

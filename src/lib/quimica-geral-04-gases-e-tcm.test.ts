@@ -124,7 +124,7 @@ describe('van der Waals (Atkins e de Paula, Tab. 1.6)', () => {
     expect(() => pressaoVanDerWaals(1, 1, 0, 1, 0.04)).toThrow();
     expect(() => pressaoVanDerWaals(1, 0.04, 300, 1, 0.04)).toThrow();
     expect(() => pressaoVanDerWaals(1, 0.03, 300, 1, 0.04)).toThrow();
-    expect(() => zDoGasReal('H2', 1, 300)).toThrow();
+    expect(zDoGasReal('H2', 1, 300).z).toBeGreaterThan(1.0);
   });
 });
 

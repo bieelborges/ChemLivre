@@ -32,7 +32,7 @@
 
 ## Bloco 3 — fontes
 - [x] 3.1 (triagem, nada fechado) Listar todos os `[PENDENTE_FONTE]` (`grep -rn`), agrupar por livro. Fechar com `referencias-texto/` por `grep` e leitura fatiada (Skoog, Harris, CRC, Atkins, Miessler, LibreTexts lido página a página, sem baixar). O que não achar fica `[PENDENTE_FONTE]` com anotação do que falta.
-  - Relatório em `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md` (726 linhas, 65 arquivos, por tipo e arquivo). Nenhum valor trocado: os 89 de `blocos-s-e-p-a` e muitos outros são "sem dado no livro" (marcação honesta); os 40 do `redox` só precisam da página impressa do CRC (OCR sem número de página confiável); o resto exige livro físico ou decisão do Gabriel.
+  - Relatório (já removido em 21/12, após a resolução) listava 726 linhas em 65 arquivos. Nenhum valor trocado: os 89 de `blocos-s-e-p-a` e muitos outros são "sem dado no livro" (marcação honesta); os 40 do `redox` só precisam da página impressa do CRC (OCR sem número de página confiável); o resto exige livro físico ou decisão do Gabriel.
 - [x] 3.2 M4 Qualitativa: sem livro; não construir. Registrar na fila: candidatos Vogel (Química Analítica Qualitativa), Baccan (Semimicroanálise Qualitativa), Alexéev. Aguardar o Gabriel.
 
 ## Bloco 4 — módulos novos "cara de IA" (padrão: Inorgânica; ver memória `feedback-modulos-novos-padrao-inorganica`)

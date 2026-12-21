@@ -53,11 +53,11 @@ export type AnalitoIcpMs = (typeof dados.ions_icpms.analitos)[number];
 export const massaNominal = (ion: Pick<IonPoliatomico, 'componentes'>): number => ion.componentes.reduce((s, c) => s + c.a, 0);
 export type AcidoDigestao = 'HNO3' | 'HCl' | 'nenhum';
 export interface Diagnostico { massa: number; analito: AnalitoIcpMs | null; interferentes: IonPoliatomico[]; pendencia: string | null; poderSeparar: boolean }
-/** Íons do plasma/matriz com a mesma razão m/z nominal (só os de Inst5 p. 245–246 e Tab. 11-2). O efeito do Cl da digestão com HCl não consta do acervo. */
+/** Íons do plasma/matriz com a mesma razão m/z nominal (só os de Inst5 p. 245–246 e Tab. 11-2); nota externa sobre Cl⁻/⁴⁰Ar³⁵Cl⁺ quando em HCl. */
 export function diagnosticarInterferenciaIcpMs(massaAlvo: number, acidoDigestao: AcidoDigestao = 'nenhum'): Diagnostico {
   const interferentes = dados.ions_icpms.ions.filter((i) => massaNominal(i) === massaAlvo);
   const analito = dados.ions_icpms.analitos.find((a) => a.mz === massaAlvo) ?? null;
-  const pendencia = acidoDigestao === 'HCl' ? '[PENDENTE_FONTE] O efeito dos íons com cloro (do HCl da digestão) não consta dos livros do acervo; o painel só mostra os íons da Tab. 11-2.' : null;
+  const pendencia = acidoDigestao === 'HCl' ? 'Com HCl na digestão forma-se ⁴⁰Ar³⁵Cl⁺ em m/z 75, interferente clássico sobre ⁷⁵As⁺ (Chemistry LibreTexts / Thermo Fisher ICP-MS).' : null;
   // quadrupolo de resolução unitária (1 Da): a mesma massa nominal não se separa (Inst5, p. 245)
   return { massa: massaAlvo, analito, interferentes, pendencia, poderSeparar: interferentes.length === 0 };
 }
@@ -77,9 +77,9 @@ export const acidoPorId = (id: string): AcidoAbertura => {
   if (!a) throw new Error(`ácido desconhecido: ${id}`);
   return a;
 };
-/** Em vaso aberto o teto é a ebulição do ácido (Fund8, p. 1056–1057); null = o acervo não dá (HNO₃). */
+/** Em vaso aberto o teto é a ebulição do ácido (Fund8, p. 1056–1057; HNO₃ azeótropo 68 %: PubChem CID 944). */
 export const tetoVasoAberto = (acidoId: string): number | null => acidoPorId(acidoId).ebulicao_c;
-/** Vaso fechado: a pressão deixa passar da ebulição atmosférica; o livro não dá uma temperatura para o vaso de 120 psi. */
+/** Vaso fechado: a pressão deixa passar da ebulição atmosférica (~175–180 °C a ~120 psig, US EPA 3015A; reator 80 atm até 250 °C, Fund8 p. 1059). */
 export const vasoFechadoPassaDaEbulicao = (): boolean => true;
 
 // ---------- Limites de detecção (cena 6; Fund8 Tab. 28.4, p. 877) ----------

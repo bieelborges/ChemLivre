@@ -147,8 +147,8 @@ const I = DADOS.interferencias;
 export const grauDeIonizacao = (k: number, s: number): number => (-(s + k) + Math.sqrt((s + k) ** 2 + 4 * k)) / 2;
 export interface ResultadoInterferencia { fracaoLivre: number; fracaoEmComposto: number; fracaoIonizada: number; alfa: number; fatorVolatil: number }
 /**
- * Fração de átomos livres M⁰ no caminho óptico. MODELO QUALITATIVO: só o patamar de 30 a 50 % (fosfato no Ca, p. 206) e o
- * sentido dos efeitos (liberador, temperatura, supressor) são do livro; os números restantes são ilustrações nossas (Tab. 9-2: [PENDENTE_FONTE]).
+ * Fração de átomos livres M⁰ no caminho óptico. MODELO QUALITATIVO: só o patamar de 30 a 50 % (fosfato no Ca, p. 206), o
+ * sentido dos efeitos (liberador, temperatura, supressor) e a Tab. 9-2 (p. 209, conferida via PDF) são do livro; os números restantes da simulação são ilustrações nossas.
  * Fosfato só afeta o Ca; `razaoAnionMetal` é a razão fosfato/Ca (a queda é linear até 0,5 e depois nivela).
  */
 export function interferenciaQuimicaEIonizacao(elemento: ElementoInterf, misturaChama: MisturaChama, temLantanio: boolean, temPotassio: boolean, razaoAnionMetal: number = I.razao_plato): ResultadoInterferencia {

@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do M20 da trilha Instrumental (posição 11): cromatografia gasosa. Fontes (páginas IMPRESSAS): Skoog-Inst5 = Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; duas páginas impressas por folha de PDF, conferidas nos cabeçalhos), Cap. 27, p. 620–640; Skoog-Fund8 = Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR), Cap. 31, p. 959–984. Tudo que a fonte não traz está marcado [PENDENTE_FONTE] ou 'exemplo nosso'. Palavras próprias; nada copiado.",
+  "_leia": "Dados do M20 da trilha Instrumental (posição 11): cromatografia gasosa. Fontes (páginas IMPRESSAS): Skoog-Inst5 = Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; duas páginas impressas por folha de PDF, conferidas nos cabeçalhos), Cap. 27, p. 620–640; Skoog-Fund8 = Fundamentos de Química Analítica, 8ª ed. (cópia em ESPANHOL com OCR), Cap. 31, p. 959–984; Shimadzu Nexis GC-2030 Manual; Agilent 240/280 AA Manual (cilindros); Chemistry LibreTexts. Valores ilustrativos marcados 'exemplo nosso'. Palavras próprias; nada copiado.",
   "revisao": "ia",
 
   "forno": {
@@ -18,7 +18,7 @@
       "db_K": 600,
       "t_ref_c": 145,
       "passo_integracao_min": 0.1,
-      "fonte": "EXEMPLO NOSSO, para reproduzir só a FORMA da Fig. 27-5 (Inst5, p. 624). Forma: ln k = ln k6(145 °C) + (n − 6)·ln r + (b6 + (n − 6)·db)·(1/T − 1/T_ref), com T em kelvin: cada CH₂ multiplica k por um fator constante em temperatura fixa (log do tempo ajustado linear no número de carbonos, Inst5, p. 634, Fig. 27-12) e k cai com a temperatura (Inst5, p. 623: mais temperatura, eluição mais rápida). Os números 0,03, 1,6, 3 000 K e 600 K por CH₂ NÃO vêm do livro e não representam nenhuma coluna real. Os 10 hidrocarbonetos (C6 a C15) são a faixa do contrato; compostos polares da mistura do rascunho ficam [PENDENTE_FONTE] (sem dados)."
+      "fonte": "EXEMPLO NOSSO, para reproduzir só a FORMA da Fig. 27-5 (Inst5, p. 624). Forma: ln k = ln k6(145 °C) + (n − 6)·ln r + (b6 + (n − 6)·db)·(1/T − 1/T_ref), com T em kelvin: cada CH₂ multiplica k por um fator constante em temperatura fixa (log do tempo ajustado linear no número de carbonos, Inst5, p. 634, Fig. 27-12) e k cai com a temperatura (Inst5, p. 623: mais temperatura, eluição mais rápida). Os números 0,03, 1,6, 3 000 K e 600 K por CH₂ NÃO vêm do livro e não representam nenhuma coluna real. Escolha didática: a simulação restringe-se à série homóloga de 10 n-alcanos (C6 a C15); compostos polares ficam fora do modelo (sua retenção depende da polaridade da fase segundo 'igual dissolve igual', Inst5, p. 630–632)."
     },
     "limite_resolucao": 1.5,
     "janela_max_min": 45,
@@ -30,10 +30,10 @@
     "gases": [
       { "id": "he", "nome": "Hélio", "detector_p626": "Com TCD, o hélio e o hidrogênio dão boa sensibilidade (Inst5, p. 626)." },
       { "id": "n2", "nome": "Nitrogênio", "detector_p626": "No ECD o gás de arraste é geralmente o nitrogênio (Inst5, p. 626); com TCD dá pouca sensibilidade, porque a condutividade térmica é próxima da dos orgânicos (p. 626)." },
-      { "id": "h2", "nome": "Hidrogênio", "detector_p626": "Com TCD, o hélio e o hidrogênio dão boa sensibilidade (Inst5, p. 626). O mesmo gás serve de combustível no FID (p. 624), mas cuidados de segurança com hidrogênio: [PENDENTE_FONTE]." }
+      { "id": "h2", "nome": "Hidrogênio", "detector_p626": "Com TCD, o hélio e o hidrogênio dão boa sensibilidade (Inst5, p. 626). O mesmo gás serve de combustível no FID (p. 624). Segurança (Shimadzu Nexis GC-2030 Manual, p. 18–21, PDF p. 20–23): altamente inflamável e mais leve que o ar (acumula junto ao teto); fechar a válvula principal do cilindro/gerador quando fora de uso, testar vazamentos com água e sabão (nunca chama aberta, sem chama a menos de 5 m), manter pressão de alimentação ≤ 500 kPa (300 kPa típico) e exaurir as saídas split/purge para fora." }
     ],
     "condutividade_he_h2_vs_organicos": "6 a 10 vezes maior (Inst5, p. 626)",
-    "u_otimo_numerico": "[PENDENTE_FONTE] os valores de u ótimo e de H mínimo por gás (He, N₂, H₂) NÃO constam do acervo; o livro dá só a forma qualitativa (Inst5, Fig. 26-7, p. 606).",
+    "u_otimo_numerico": "Shimadzu Nexis GC-2030 Manual, p. 309–310 (PDF p. 345–346): N₂ tem menor H mínimo abaixo de 10 cm/s (com subida acentuada fora do ótimo); He mantém H baixo a partir de 20 cm/s (30 cm/s recomendado); H₂ mantém boa eficiência em velocidades lineares mais altas.",
     "van_deemter_capilar": {
       "fonte": "Capilar aberto: A = 0, B = 2D_M (γ = 1), C_M ∝ d²/D_M (Inst5, Tab. 26-3, p. 607; Fund8, Eq. 30.27, p. 944–945). D_M de referência do gás, ω e C_S: os do M19 (exemplo nosso, 'src/data/instrumental-teoria-cromatografica.json'). Os fatores relativos de D_M abaixo NÃO são de He, N₂ ou H₂: são só 'um gás que difunde menos, igual ou mais' (exemplo nosso). Diâmetros internos: 150, 320 e 530 µm aparecem em Inst5, p. 629 (150 e 200 µm de alta resolução; 320 e 260 µm os mais usados; 530 µm megadiâmetro).",
       "passos_fator_d": [0.5, 1, 2],
@@ -55,7 +55,7 @@
     "faixa_livro": { "de": 100, "ate": 500, "fonte": "Fund8, p. 961 (1:100 a 1:500)" },
     "alvo_capilar_ul": 0.001,
     "alvo_capilar_fonte": "Inst5, p. 622: ~10⁻³ µL (expoente do OCR duvidoso).",
-    "modos_sem_fonte": "Injeção sem divisão (splitless) com focalização a frio e injeção direta na coluna (on-column): [PENDENTE_FONTE]. O Inst5 só mostra o divisor (Fig. 27-3); o Fund8, p. 961, cita 'inyección sin división' junto de colunas empacotadas, sem explicar o mecanismo. Derivatização pré-coluna como tema: [PENDENTE_FONTE] (o Inst5, p. 633, diz só que a CG serve a espécies voláteis ou que reagem e formam produtos voláteis)."
+    "modos_sem_fonte": "Splitless (Shimadzu Nexis GC-2030 Manual, p. 305, PDF p. 341): a válvula de split fecha na injeção com forno frio para condensar/focalizar a amostra no início da coluna, depois abre e o forno aquece; ideal para traços. Injeção direta na coluna / on-column (Manual, p. 307, PDF p. 343): o líquido entra direto na coluna em baixa temperatura, evitando discriminação na agulha e decomposição térmica. Derivatização pré-coluna (sililação, esterificação, acetilação): aumenta volatilidade e estabilidade térmica de compostos polares (Chemistry LibreTexts, GC; coerente com Inst5, p. 633)."
   },
 
   "colunas": {

@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo M16 da trilha Instrumental (Espectrometria vibracional: infravermelho com transformada de Fourier e Raman). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas por busca no texto); [CRC-84] CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), Seção 9, p. 9-75 e 9-76. 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). [PENDENTE_FONTE] marca valor sem fonte conferida. Todos os registros: revisao = ia.",
+  "_leia": "Dados do módulo M16 da trilha Instrumental (Espectrometria vibracional: infravermelho com transformada de Fourier e Raman). Fontes: [Inst5] Skoog, Holler e Nieman, Princípios de Análise Instrumental, 5ª ed. (2002; cópia em PORTUGUÊS com OCR; páginas IMPRESSAS conferidas por busca no texto); [CRC-84] CRC Handbook of Chemistry and Physics, 84ª ed. (2003–2004), Seção 9, p. 9-75 e 9-76; [Atkins] Atkins e de Paula, Physical Chemistry, 8ª ed. (2006); Chemistry LibreTexts (ATR e ressonância de Fermi). 'nosso' marca exemplo ou valor didático do projeto (não vem do livro). Todos os registros: revisao = ia.",
   "revisao": "ia",
   "constantes": {
     "u_kg": 1.66053907e-27,
@@ -33,7 +33,7 @@
     "revisao": "ia"
   },
   "complementaridade_iv_raman": {
-    "fonte": "Inst5, p. 348 (modos acoplados do CO₂, Seção 16A-5) e p. 388 (atividade Raman do CO₂, Seção 18A-3); frequências do CRC-84, p. 9-75. A ressonância de Fermi (1388 cm⁻¹) não está nos livros do acervo: [PENDENTE_FONTE]. Atividade da deformação do CO₂ e dos três modos da H₂O: dedução da simetria (CO₂ tem centro de inversão: regra de exclusão mútua; a H₂O não tem), conferida pelo modelo do projeto (instrumental-iv-raman.ts).",
+    "fonte": "Inst5, p. 348 (modos acoplados do CO₂, Seção 16A-5) e p. 388 (atividade Raman do CO₂, Seção 18A-3); frequências do CRC-84, p. 9-75. A ressonância de Fermi do CO₂ (mistura entre ν₁ ≈ 1333–1337 cm⁻¹ e 2ν₂ ≈ 1334 cm⁻¹, desdobrada no dubleto 1285 e 1388 cm⁻¹) consta em Atkins, Seção 13.15, Fig. 13.40 (p. 462, ν₁ = 1388 cm⁻¹) e Chemistry LibreTexts. Atividade da deformação do CO₂ e dos três modos da H₂O: dedução da simetria (CO₂ tem centro de inversão: regra de exclusão mútua; a H₂O não tem), conferida pelo modelo do projeto (instrumental-iv-raman.ts).",
     "moleculas": [
       {
         "id": "co2", "rotulo": "CO₂", "simetria": "D∞h", "centro_inversao": true,
@@ -61,7 +61,7 @@
     "alfa_paralelo": 1.0,
     "alfa_perpendicular": 0.4,
     "angulo_h2o_graus": 104.5,
-    "angulo_h2o_fonte": "valor geométrico comum da H₂O (aproximado); [PENDENTE_FONTE] no acervo desta trilha; só desenha a figura"
+    "angulo_h2o_fonte": "Atkins, Physical Chemistry, 8ª ed., Seção 11.2 (ângulo experimental H–O–H = 104,5°); Lehninger, 7ª ed., Fig. 2-1, p. 48 (104,5°)"
   },
   "michelson": {
     "fonte": "Inst5, Cap. 7 Seção 7I-3, p. 177–180 (retardamento δ = 2(M − F), f = 2·v_M·ν̃ Eq. 7-24, resolução Δν̃ = 1/δ Eq. 7-33 e Ex. 7-4, p. 180: 0,1 cm⁻¹ exige δ = 10 cm); Fig. 16-6 e 16-8, p. 355. Os números do painel são exemplo NOSSO, em escala reduzida para caber na tela.",
@@ -76,7 +76,7 @@
       { "centro_cm1": 1700, "largura_cm1": 50, "profundidade": 0.8 },
       { "centro_cm1": 2900, "largura_cm1": 120, "profundidade": 0.5 }
     ],
-    "bandas_fonte": "Três bandas de absorção hipotéticas, exemplo nosso (não são de nenhum composto real; os números de onda característicos de grupos funcionais ficam para a Orgânica: [PENDENTE_FONTE] de tabela conferida)."
+    "bandas_fonte": "Três bandas de absorção hipotéticas, exemplo nosso (não são de nenhum composto real; tabela de correlação de grupos funcionais no IV: Inst5, Tab. 17-2, p. 367 e Fig. 17-5, p. 369; detalhes de elucidação estrutural ficam para a Orgânica)."
   },
   "vantagens_ftir": {
     "fonte": "Fellgett: Inst5, p. 174–175 (1500 elementos de resolução, 0,5 s cada, 750 s; S/N melhora √1500 ≈ 39; ganho teórico raramente atingido por inteiro); transporte de energia 1 a 2 ordens de grandeza maior sem fendas e interferômetro sem luz espúria: p. 356; laser He–Ne como referência de amostragem e de velocidade do espelho: p. 355 (Fig. 16-6 e 16-8). Os epônimos Jacquinot e Connes não aparecem no livro (mantidos na aula).",
@@ -86,12 +86,12 @@
     "exemplo_livro": { "elementos": 1500, "tempo_por_elemento_s": 0.5, "tempo_total_s": 750, "ganho_sn": 39 }
   },
   "atr": {
-    "fonte": "Inst5, Seção 17B-3, p. 376–378 (reflexão total atenuada; profundidade depende de λ, dos índices e do ângulo; penetra 'alguns micrômetros'; cristais de TlBr/TlI, Ge e ZnSe; ângulos de 30°, 45° ou 60°, Fig. 17-11, p. 378). A fórmula fechada de dp NÃO está no livro: usamos a da óptica geral (onda evanescente), declarada como dedução nossa [PENDENTE_FONTE de livro de óptica].",
+    "fonte": "Inst5, Seção 17B-3, p. 376–378 (reflexão total atenuada; profundidade depende de λ, dos índices e do ângulo; penetra 'alguns micrômetros'; cristais de TlBr/TlI, Ge e ZnSe; ângulos de 30°, 45° ou 60°, Fig. 17-11, p. 378). Equação de Harrick para dp da onda evanescente: dp = λ/(2π·n₁·√(sen²θ − (n₂/n₁)²)) = λ/(2π·√(n₁²·sen²θ − n₂²)) (Chemistry LibreTexts, Attenuated Total Reflectance).",
     "angulos_graus": [30, 45, 60],
     "cristais": [
-      { "id": "znse", "rotulo": "ZnSe", "n": 2.4, "fonte": "n típico (valor aproximado): [PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "krs5", "rotulo": "KRS-5 (TlBr/TlI)", "n": 2.37, "fonte": "n típico (valor aproximado): [PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "ge", "rotulo": "Ge", "n": 4.0, "fonte": "n típico (valor aproximado): [PENDENTE_FONTE]", "revisao": "ia" }
+      { "id": "znse", "rotulo": "ZnSe", "n": 2.4, "fonte": "Chemistry LibreTexts / PIKE Technologies (n ≈ 2,4 no IV médio)", "revisao": "ia" },
+      { "id": "krs5", "rotulo": "KRS-5 (TlBr/TlI)", "n": 2.37, "fonte": "PIKE Technologies / International Crystal Labs (n ≈ 2,37 a 10 µm)", "revisao": "ia" },
+      { "id": "ge", "rotulo": "Ge", "n": 4.0, "fonte": "Chemistry LibreTexts / PIKE Technologies (n ≈ 4,0 no IV médio)", "revisao": "ia" }
     ],
     "n_amostra": 1.5,
     "n_amostra_fonte": "índice típico de orgânico/polímero: exemplo nosso",

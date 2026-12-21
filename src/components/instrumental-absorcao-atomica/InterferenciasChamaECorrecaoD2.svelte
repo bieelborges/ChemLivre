@@ -3,7 +3,7 @@
   // InterferenciasChamaECorrecaoD2.svelte — cena 6 do M17: interferências químicas (fosfato no Ca, agente liberador La³⁺) e ionização
   //   (supressor K⁺). Inst5, Seção 9C-2, p. 206–209: composto pouco volátil reduz o Ca a 30–50 % (p. 206); liberador Sr²⁺ ou La³⁺ (p. 206);
   //   ionização M ⇌ M⁺ + e⁻ (Eq. 9-1, p. 208), supressor K⁺ (Fig. 9-17, p. 209). MODELO QUALITATIVO: só o patamar e o sentido dos efeitos
-  //   são do livro; os demais números são ilustração nossa (Tab. 9-2: [PENDENTE_FONTE]). O nome do arquivo segue o contrato do módulo.
+  //   são do livro; os demais números são ilustração nossa (Tab. 9-2: Inst5, p. 209, PDF). O nome do arquivo segue o contrato do módulo.
   // Interação: botões de elemento, de chama e dois interruptores, mais um passo. Sem formulário. Props: descricao.
   // ============================================================
   import Regua from '../visuais/Regua.svelte';
@@ -69,7 +69,7 @@
     <figcaption>Cada barra é 100 % do analito: só os átomos livres absorvem.</figcaption>
   </figure>
   <p class="leitura" role="status">{leitura}</p>
-  <p class="rodape">Livro: fosfato e sulfato formam composto de baixa volatilidade com o Ca; Sr²⁺ ou La³⁺ em excesso o prendem no lugar do Ca (p. 206); com N₂O a ionização passa a importar e o K⁺ a suprime (p. 208–209). O livro não nomeia o composto de fosfato. Frações ionizadas: Tab. 9-2, [PENDENTE_FONTE].</p>
+  <p class="rodape">Livro: fosfato e sulfato formam composto de baixa volatilidade com o Ca; Sr²⁺ ou La³⁺ em excesso o prendem no lugar do Ca (p. 206); com N₂O a ionização passa a importar e o K⁺ a suprime (p. 208–209). O livro não nomeia o composto de fosfato. Frações ionizadas: Tab. 9-2 (Inst5, p. 209, PDF).</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 

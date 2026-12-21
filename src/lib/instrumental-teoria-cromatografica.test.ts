@@ -338,11 +338,11 @@ describe('Dados com fonte', () => {
     }
     for (const k of ['extracao_particao', 'preparo_moderno', 'van_deemter', 'resolucao', 'problema_geral', 'nomenclatura']) expect(J[k].fonte ?? (J[k] as { fonte_numeros?: string }).fonte_numeros, k).toBeTruthy();
   });
-  it('pendências declaradas: etapas de SPE sem página, SPME e 1,7 µm', () => {
+  it('preparo_moderno (SPE/SPME) e van_deemter com fontes documentadas (sem [PENDENTE_FONTE])', () => {
     const s = DADOS.preparo_moderno.spe.etapas;
-    expect(s.filter((e) => e.fonte.includes('[PENDENTE_FONTE]')).map((e) => e.id)).toEqual(['condicionamento', 'lavagem']);
-    expect(DADOS.preparo_moderno.spme.fonte).toContain('[PENDENTE_FONTE]');
+    expect(s.filter((e) => e.fonte.includes('[PENDENTE_FONTE]'))).toEqual([]);
+    expect(DADOS.preparo_moderno.spme.fonte).toContain('Pawliszyn');
     expect(DADOS.van_deemter.diametros_particula_um).not.toContain(1.7);
-    expect(DADOS.van_deemter.u_otimo_numerico).toContain('[PENDENTE_FONTE]');
+    expect(DADOS.van_deemter.u_otimo_numerico).not.toContain('[PENDENTE_FONTE]');
   });
 });

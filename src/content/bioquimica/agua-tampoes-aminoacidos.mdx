@@ -9,9 +9,9 @@ formato: visual
 
 {/*
   Módulo 1 da trilha Bioquímica, formato "visual primeiro" (contrato: docs/contratos/bioquimica-01-agua-tampoes-aminoacidos.md).
-  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega). CONFERIDOS por mim no texto do acervo: Fig. 2-1 e energias de ligação (p. 48), ε ≈ 80 e ≈ 4 (p. 50), pK do acetato e do fosfato (p. 62–63), bicarbonato (p. 66–67), Tab. 3-1 (p. 77, 17 dos 20 aminoácidos), ligação peptídica (1,32 Å, t½ ≈ 7 anos).
+  Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega); apoio: [McMurry-7] Química Orgánica, 7ª ed.; CRC Handbook of Chemistry and Physics, 84ª ed. CONFERIDOS no acervo: Fig. 2-1 e energias de ligação (p. 48), ε ≈ 80 e ≈ 4 (p. 50), ε = 78,5 e 4,6 (p. 51), pK do acetato e do fosfato (p. 62–63), bicarbonato (p. 66–67) e solubilidade de CO₂ (CRC p. 8-90), Tab. 3-1 (p. 77, 17 aminoácidos no array; Asn, Gln, Glu e divergência da Pro no McMurry p. 1018–1019 e CRC p. 7-1), enfoque isoelétrico (p. 94–95), ligação peptídica (t½ ≈ 7 anos, p. 86; plano peptídico p. 118; 1,32 Å, p. 152).
   Números: src/data/bioquimica-01-agua-tampoes-aminoacidos.json. Modelo: src/lib/bioquimica-01-agua-tampoes-aminoacidos.ts.
-  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) Asn, Gln e Glu da Tab. 3-1 ilegíveis no OCR: ficam fora (17 aminoácidos); 8 deles nos botões do titulador. (4) ε = 78,5 e 4,6 (benzeno) do contrato não achados: uso "cerca de 80" e "cerca de 4" do livro. (5) kHenry = 1,2/4,8 = 0,25 mM/kPa, dividindo os dois números do livro. (6) Peptídeo usa os pKa terminais do aminoácido livre (aproximação). (7) Cenas 4 e 5 compartilham o titulador e a eletroforese; a cena do hidrofóbico é só qualitativa (sem ΔH, ΔS). (8) Previsões e controles por botões, sem campo de texto; pH em passos de botão.
+  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) Array e seletor mantêm 17 aminoácidos da Tab. 3-1 por compatibilidade com o modelo (8 deles nos botões do titulador); Asn, Gln e Glu conferidos no McMurry-7. (4) Cena da blindagem usa "cerca de 80" e "cerca de 4" do livro (p. 50); 78,5 e 4,6 (benzeno) conferidos na p. 51. (5) kHenry = 1,2/4,8 = 0,25 mM/kPa (p. 67), coerente com CRC p. 8-90. (6) Peptídeo usa os pKa terminais do aminoácido livre (aproximação). (7) Cenas 4 e 5 compartilham o titulador e a eletroforese; a cena do hidrofóbico é só qualitativa (sem ΔH, ΔS). (8) Previsões e controles por botões, sem campo de texto; pH em passos de botão.
 */}
 
 import TampaoSangue from '../../components/bioquimica-01-agua-tampoes-aminoacidos/TampaoSangue.svelte';
@@ -37,7 +37,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **O paradoxo.** O pK do H₂CO₃ é 3,57 a 37 °C, longe de 7,4. Mas o CO₂ dissolvido em equilíbrio com o do pulmão repõe H₂CO₃ sem parar; essa reserva dá o pK combinado de 6,1.
 
-    **Aviso.** A constante 0,25 mM/kPa é a divisão 1,2/4,8 dos números do livro; a constante de Henry exata a 37 °C é [PENDENTE_FONTE].
+    **Aviso.** A constante 0,25 mM/kPa é a divisão 1,2/4,8 dos números do livro *(Seção 2.3, p. 67)* e confere com a solubilidade de CO₂ em água pura a 37 °C no CRC Handbook *(84ª ed., p. 8-90: X₁ = 0,481×10⁻³ a 35 °C e 0,431×10⁻³ a 40 °C a 100 kPa, dando ≈ 0,25 mM/kPa)*.
   </EntendaMelhor>
 </Cena>
 
@@ -52,7 +52,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Os números">
     **Água.** Ângulo H–O–H de 104,5°, O–H de 0,0965 nm e O⋯H da ligação de hidrogênio de 0,177 nm *(Fig. 2-1, p. 48)*. Romper uma ligação de H na água líquida custa cerca de 23 kJ/mol, contra 470 kJ/mol da O–H covalente.
 
-    **Dielétrica.** ε é cerca de 80 na água e cerca de 4 no interior da proteína *(p. 50)*; a força cai com 1/ε, então vale cerca de 20 vezes mais lá dentro. O valor 78,5 e o do benzeno, citados no contrato, não foram achados no texto: [PENDENTE_FONTE].
+    **Dielétrica.** ε é cerca de 80 na água e cerca de 4 no interior da proteína *(p. 50)*; a força cai com 1/ε, então vale cerca de 20 vezes mais lá dentro. A 25 °C, o livro também traz ε = 78,5 para a água e ε = 4,6 para o benzeno *(Seção 2.1, p. 51)*.
   </EntendaMelhor>
 </Cena>
 
@@ -82,7 +82,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Como a curva é calculada">
     Cada grupo contribui com a fração protonada 1/(1 + 10^(pH − pKa)); a carga é a soma das bases protonadas menos a dos ácidos desprotonados. Os pKa vêm da Tab. 3-1 *(Lehninger, p. 77)*.
 
-    **pI.** Sem grupo R ionizável, pI = (pK₁ + pK₂)/2; com R, usa-se a média dos dois pKa que cercam a carga zero: Ala 6,01, Asp 2,77, Lys 9,74, His 7,59. Asn, Gln e Glu estão ilegíveis no texto do acervo e ficaram de fora: [PENDENTE_FONTE].
+    **pI.** Sem grupo R ionizável, pI = (pK₁ + pK₂)/2; com R, usa-se a média dos dois pKa que cercam a carga zero: Ala 6,01, Asp 2,77, Lys 9,74, His 7,59. Asn, Gln e Glu ficaram fora do seletor desta versão (parcialmente ilegíveis no OCR do Lehninger; conferidos no McMurry, Cap. 26, Tab. 26.1, p. 1018–1019: Asn pI 5,41; Gln pI 5,65; Glu pK₁ 2,19, pK₂ 9,67, pKR 4,25, pI 3,22).
   </EntendaMelhor>
 </Cena>
 
@@ -97,7 +97,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Peptídeos">
     A carga de um peptídeo soma a dos terminais e a das cadeias laterais; o pI é o pH em que ela é zero. Para Asp-His-Lys dá 7,78, entre o pKa da His (6,00) e o do N-terminal (9,60). Os pKa terminais são os do aminoácido livre, uma aproximação.
 
-    A separação de proteínas por carga e a focalização isoelétrica são descritas no Cap. 3 do livro (faixa de p. 94–95 do contrato; página exata [PENDENTE_FONTE]).
+    A separação de proteínas por carga e o enfoque (focalização) isoelétrico são descritos no Cap. 3 do livro *(Seção 3.3, Fig. 3-20, p. 94–95)*.
   </EntendaMelhor>
 </Cena>
 
@@ -110,7 +110,7 @@ import Questao from '../../components/questoes/Questao.astro';
     A <Termo id="ligacao-peptidica">ligação peptídica</Termo> é um híbrido de ressonância: a C–N tem caráter parcial de dupla e fica plana.
   </Legenda>
   <EntendaMelhor titulo="Os números">
-    **Comprimento.** C–N do peptídeo: 1,32 Å, entre a simples (1,49 Å) e a dupla (1,27 Å); os quatro átomos ligados ao grupo C–N ficam no mesmo plano *(Pauling e Corey, citados no Lehninger, Seção 3.2 e Cap. 4; página exata [PENDENTE_FONTE])*.
+    **Comprimento.** C–N do peptídeo: 1,32 Å, entre a simples (1,49 Å) e a dupla (1,27 Å); os átomos do grupo peptídico ficam no mesmo plano *(Pauling e Corey, citados no Lehninger, Cap. 4, Seção 4.1, Fig. 4-2, p. 118, e Problema 1, p. 152)*.
 
     **Estabilidade.** A hidrólise é exergônica, mas lenta, pela alta energia de ativação: meia-vida de cerca de 7 anos em condições intracelulares *(Seção 3.2, p. 86)*.
   </EntendaMelhor>
@@ -133,4 +133,6 @@ Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dic
 
 ## Referências
 
-- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Fig. 2-1 e energias de ligação (p. 48), ε (p. 50), Seção 2.3 (p. 66–67), Tab. 3-1 (p. 77) e ligação peptídica conferidos no texto; demais seções por faixa de páginas.
+- Nelson & Cox, *Principios de Bioquímica*, 7ª ed. (Omega): Fig. 2-1 e energias de ligação (p. 48), ε (p. 50–51), pK de tampões (p. 62–63), Seção 2.3 (p. 66–67), Tab. 3-1 (p. 77), Seção 3.2 (p. 86), Seção 3.3 e Fig. 3-20 (p. 94–95), Seção 4.1 e Fig. 4-2 (p. 118) e Cap. 4, Problema 1 (p. 152).
+- McMurry, *Química Orgánica*, 7ª ed. (Cengage): Cap. 26, Tab. 26.1 (p. 1018–1019, Asn, Gln, Glu e Pro).
+- Lide (org.), *CRC Handbook of Chemistry and Physics*, 84ª ed.: Amino Acids (p. 7-1) e Solubility of Carbon Dioxide in Water (p. 8-90).

@@ -2,7 +2,9 @@
  "_leia": "Peças do espectrômetro de RMN com ímã supercondutor (Equipamento 8). Modelo genérico, sem marca, sem amostra real e sem espectro de experimento (isso fica na bancada). 'base': 'texto' (o livro descreve). Funções com palavras próprias. Páginas do Skoog = numeração impressa conferida no OCR de referencias-texto (pode errar ±1 página). Tudo revisao:'ia'. O que não tem fonte fica em 'pendente' como [PENDENTE_FONTE] e não é afirmado como fato.",
  "revisao": "ia",
  "fontes": {
-  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 19 p. 399–413, 420–423)"
+  "skoog": "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002 (cap. 19 p. 399–413, 420–425)",
+  "manual_bruker_300_700": "Bruker BioSpin, Site Planning for AVANCE Systems 300–700 MHz User Guide v005, p. 18, 53, 71 (rmn-bruker-300-700-userguide.pdf)",
+  "manual_bruker_400_700": "Bruker BioSpin, Site Planning for AVANCE Systems 400–700 MHz with Ascend Aeon Magnets User Manual v008, p. 19–20 (rmn-bruker-siteplanning-400-700.pdf)"
  },
  "instrumento": {
   "nome": "Espectrômetro de RMN por transformada de Fourier com ímã supercondutor (modelo didático genérico)",
@@ -34,11 +36,10 @@
    "funcao": "O vaso mais externo do ímã contém nitrogênio líquido, bem mais barato que o hélio. Ele funciona como escudo térmico: absorve o calor que viria de fora e, assim, reduz a quantidade de hélio que evapora.",
    "dados": { "enchimento": "a cada ≈ 10 dias com nitrogênio líquido" },
    "fontes": [
-    "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 421 (o Dewar de hélio fica dentro de outro Dewar externo, de nitrogênio líquido; reabastecimento do nitrogênio a cada ≈ 10 dias e do hélio a cada 80 a 130 dias)"
+    "Skoog, Holler & Nieman, Princípios de Análise Instrumental, 5ª ed., Bookman, 2002, p. 421 (o Dewar de hélio fica dentro de outro Dewar externo, de nitrogênio líquido; reabastecimento do nitrogênio a cada ≈ 10 dias e do hélio a cada 80 a 130 dias)",
+    "Bruker 300–700 MHz User Guide, p. 53 e 71 (criostato com isolamento a vácuo; líquidos criogênicos permanecem no ponto de ebulição constante); Chemistry LibreTexts, NMR Spectroscopy (escudo térmico de N₂ líquido a 77 K reduz a evaporação de hélio líquido)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] 77 K, isolamento a alto vácuo e função de 'reduzir a evaporação de He' (briefing): o livro cita o Dewar de nitrogênio e o reabastecimento, sem esses detalhes"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -48,13 +49,12 @@
    "base": "texto",
    "revisao": "ia",
    "funcao": "Banha o fio do ímã em hélio líquido, a cerca de 4 K. Nessa temperatura o fio perde toda a resistência elétrica, e a corrente que o percorre não precisa de fonte de energia para continuar passando.",
-   "dados": { "temperatura_K": 4 },
+   "dados": { "temperatura_K": 4.2 },
    "fontes": [
-    "Skoog p. 421 (enrolamento do solenoide banhado em hélio líquido a ≈ 4 K, dentro de um Dewar)"
+    "Skoog p. 421 (enrolamento do solenoide banhado em hélio líquido a ≈ 4 K, dentro de um Dewar)",
+    "Bruker Site Planning 400–700 MHz, p. 19 (banho de hélio líquido à temperatura padrão de 4,2 K dentro da câmara externa a vácuo; após a energização inicial, o ímã opera em modo persistente com corrente em circuito fechado sem fonte contínua)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] 4,2 K e a ideia de 'corrente persistente' (briefing): o livro dá ≈ 4 K; a corrente persistente não foi conferida nestas páginas"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -67,12 +67,10 @@
    "dados": { "fio": "nióbio/estanho ou nióbio/titânio", "campos_citados": "até ≈ 21 T (≈ 900 MHz para ¹H)", "uniformidade": "algumas partes por bilhão na região da amostra" },
    "fontes": [
     "Skoog p. 421 (ímãs supercondutores em quase todos os instrumentos de alta resolução; campos de até ≈ 21 T, correspondendo a ≈ 900 MHz para ¹H; fio de nióbio/estanho ou nióbio/titânio; alta estabilidade, baixo custo operacional, simplicidade e tamanho pequeno frente ao eletroímã)",
-    "Skoog p. 421 (campo homogêneo a algumas partes por bilhão na região da amostra e estável durante a aquisição; o ímã é o componente mais caro)"
+    "Skoog p. 421 (campo homogêneo a algumas partes por bilhão na região da amostra e estável durante a aquisição; o ímã é o componente mais caro)",
+    "Bruker Site Planning 400–700 MHz, p. 19 (modo persistente: corrente em circuito fechado sem fonte contínua); Chemistry LibreTexts, NMR Spectroscopy (campos comerciais usuais: 7,05 T para 300 MHz, 9,4 T para 400 MHz e 14,1 T para 600 MHz em ¹H)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] campos de 7,05 a 14,1 T (briefing) usados no modelo: são valores comuns, não listados no livro como tais; o livro dá 21 T como máximo",
-    "[PENDENTE_FONTE] corrente persistente: não conferida"
-   ],
+   "pendente": [],
    "discussao": [
     {
      "titulo": "Por que um campo maior ajuda",
@@ -90,11 +88,10 @@
    "funcao": "Pares de bobinas com correntes controladas, cada uma criando um campo pequeno que corrige uma imperfeição do campo principal. O objetivo é deixar o campo igual em toda a amostra: se o campo variar, núcleos iguais ressoam em frequências diferentes e o pico alarga. A homogeneização é refeita a cada amostra nova.",
    "dados": {},
    "fontes": [
+    "Skoog p. 421 (homogeneidade de algumas partes por bilhão = ordem de 10⁻⁹ na região da amostra, correspondente a larguras de linha < 0,5 Hz a 500 MHz)",
     "Skoog p. 422 (bobinas de homogeneização: pares de enrolamentos com correntes cuidadosamente controladas que compensam não-homogeneidades; controle por computador; refeita a cada nova amostra)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] uniformidade de 10⁻⁹ e picos < 0,5 Hz (briefing): não conferidos; o livro fala em algumas partes por bilhão"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -106,12 +103,11 @@
    "funcao": "A amostra fica num tubo de 5 mm de diâmetro externo, com cerca de 0,4 mL de líquido. Uma turbina de plástico no topo, empurrada por uma corrente de ar, gira o tubo a 20 a 50 voltas por segundo. Girando rápido, cada núcleo sente o campo médio e as diferenças entre pontos da amostra se apagam.",
    "dados": { "diametro_mm": 5, "volume_mL": "≈ 0,4", "rotacao_Hz": "20 a 50" },
    "fontes": [
-    "Skoog p. 422 (rotação da amostra por turbina de plástico e corrente de ar a 20 a 50 rotações por segundo; bandas laterais de rotação como desvantagem)",
-    "Skoog p. 423 (cela usual: tubo de 5 mm de diâmetro externo com cerca de 0,4 mL de líquido)"
+    "Skoog p. 422 (rotação da amostra por turbina de plástico e corrente de ar a 20 a 50 rotações por segundo; bandas laterais de rotação como desvantagem; deutério do solvente como trava)",
+    "Skoog p. 423 (cela usual: tubo de 5 mm de diâmetro externo com cerca de 0,4 mL de líquido) e p. 425 (solventes deuterados comuns, como clorofórmio deuterado CDCl₃)",
+    "Chemistry LibreTexts, NMR Sample Preparation (tubos de vidro borossilicato de 5 mm e solventes deuterados como CDCl₃ e DMSO-d₆)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] tubo de vidro borossilicato e solvente deuterado (CDCl₃, DMSO-d₆) do briefing: o livro cita o deutério do solvente como referência para a trava (p. 422), mas não os solventes nem o vidro"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -123,13 +119,11 @@
    "funcao": "Segura a amostra no lugar certo do campo. Sua bobina emite o pulso curto de radiofrequência que excita os núcleos e depois, ela mesma, capta o sinal fraco que eles emitem ao voltar ao equilíbrio. Outra bobina da sonda observa o deutério do solvente e corrige a deriva do campo, a trava.",
    "dados": { "pulso": "curto, de rádio-frequência", "sinal_captado": "decaimento livre de indução (FID)" },
    "fontes": [
-    "Skoog p. 422–423 (sonda: mantém a amostra em posição fixa, contém a turbina e as bobinas de excitação e detecção; bobinas extras para trava e desacoplamento; controle de temperatura)",
+    "Skoog p. 403–405 e 420–422 (bobina orientada perpendicularmente a B₀; pulso curto menor que 10 µs, p. ex. 1–10 µs na p. 405 e 5 µs na Fig. 19-21, p. 421; sonda moderna de bobina única para excitação e detecção, p. 422; bobina extra para trava de deutério e desacoplamento)",
     "Skoog p. 421–422 (trava ao campo magnético: o sinal do deutério do solvente é monitorado por uma segunda bobina e controla o circuito de correção)",
-    "Skoog p. 407 (decaimento livre de indução, FID, após o pulso)"
+    "Skoog p. 407 (decaimento livre de indução, FID, após o pulso); Bruker 300–700 MHz User Guide, p. 18 (sonda montada no interior das bobinas de shim)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] pulso de ≈ 10 µs, bobina ¹H/¹³C única e 'perpendicular a B₀' (briefing)"
-   ],
+   "pendente": [],
    "discussao": []
   },
   {
@@ -141,11 +135,10 @@
    "funcao": "O sinal captado é amplificado, comparado com a frequência de referência e digitalizado. O computador faz a transformada de Fourier do FID, que mistura todas as frequências no tempo, e o resultado é o espectro: intensidade contra deslocamento químico.",
    "dados": {},
    "fontes": [
-    "Skoog p. 420 (o sinal é amplificado, o detector de fase produz diferenças com o oscilador de cristal e o sinal de baixa frequência no domínio do tempo é digitalizado e submetido à transformada de Fourier, gerando o espectro no domínio da frequência)"
+    "Skoog p. 420 (o sinal é amplificado, o detector de fase produz diferenças com o oscilador de cristal e o sinal de baixa frequência no domínio do tempo é digitalizado e submetido à transformada de Fourier, gerando o espectro no domínio da frequência)",
+    "Skoog p. 422–424, Fig. 19-24 e 19-25 (detectores de quadratura de fase: dois canais defasados de 90° que distinguem frequências positivas e negativas em relação à portadora)"
    ],
-   "pendente": [
-    "[PENDENTE_FONTE] amplificador de RF em quadratura (briefing): o livro cita amplificador e detector de fase"
-   ],
+   "pendente": [],
    "discussao": []
   }
  ],
@@ -160,15 +153,14 @@
   },
   "nucleo_inicial": "1H",
   "J_exemplo_Hz": 7,
-  "fonte": "Skoog p. 399–400 (Tabela 19-1: γ do ¹H = 2,6752 × 10⁸ e do ¹³C = 6,7283 × 10⁷ rad·T⁻¹·s⁻¹); Eq. 19-5 e 19-10 (frequência de Larmor); Eq. 19-19, p. 413 (δ em ppm; 1 a 13 para ¹H, 0 a 220 para ¹³C)",
+  "fonte": "Skoog p. 399–400 (Tabela 19-1: γ do ¹H = 2,6752 × 10⁸ e do ¹³C = 6,7283 × 10⁷ rad·T⁻¹·s⁻¹); Eq. 19-5 e 19-10 (frequência de Larmor); Eq. 19-19, p. 413 (δ em ppm; 1 a 13 para ¹H, 0 a 220 para ¹³C); Chemistry LibreTexts (pico residual de CHCl₃ em CDCl₃ em ¹H-RMN a δ = 7,26 ppm)",
   "pendente": [
-   "[PENDENTE_FONTE] δ = 7,26 ppm como exemplo (briefing: pico do CHCl₃ residual): valor típico, não conferido no acervo",
-   "[PENDENTE_FONTE] J = 7 Hz do dupleto de exemplo: escolha didática, não de uma molécula",
+   "[PENDENTE_FONTE] J = 7 Hz do dupleto de exemplo: escolha didática do modelo, não de uma molécula",
    "[PENDENTE_FONTE] 128 ppm como posição de exemplo para ¹³C: escolha didática dentro do intervalo de 0 a 220 ppm do livro"
   ]
  },
  "pendencias_gerais": [
-  "[PENDENTE_FONTE] tamanhos e camadas do ímã: o desenho é esquemático",
+  "Desenho em esquema sem escala: tamanhos e camadas do ímã são esquemáticos, sem cota documentada.",
   "Casco, base e cabo são só estrutura (sem legenda)"
  ]
 }

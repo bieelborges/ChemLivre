@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 8 da trilha Analítica (Volumetria de complexação com EDTA). Fonte principal: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 17 e Apêndices 2 e 4 (a cópia do acervo é a edição em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia). DIVERGÊNCIAS DO CONTRATO: (1) não existe 'Tab. 17.4'; α4 sai da Eq. 17.26–17.27 (p. 471) e da planilha da Fig. 17.4 (p. 472); (2) a Tab. 17.3 (p. 470) NÃO tem Bi³⁺ (traz 18 cátions: Ag⁺, Mg²⁺, Ca²⁺, Sr²⁺, Ba²⁺, Mn²⁺, Fe²⁺, Co²⁺, Ni²⁺, Cu²⁺, Zn²⁺, Cd²⁺, Hg²⁺, Pb²⁺, Al³⁺, Fe³⁺, V³⁺, Th⁴⁺); (3) o mapa de pH mínimo é a Fig. 17.9 (p. 479) e o efeito do NH3 é a Fig. 17.10 (p. 480); (4) o texto do livro NÃO traz as espécies H6Y²⁺/H5Y⁺ (só as quatro constantes da p. 466): [PENDENTE_FONTE]; (5) o limiar K'MY ≥ 10⁶ do contrato não aparece no texto do livro, e com ele o Ca²⁺ (0,0100 M) iria a pH 6, enquanto a p. 478 (Fig. 17.7) diz que o ponto final pede pH perto de 8 ou mais, o que combina com K' ≥ 10⁸: o módulo usa 10⁸ como critério didático NOSSO e deixa 10⁶ como alternativa; o valor exato da Fig. 17.9 é [PENDENTE_FONTE]; (6) fluoreto, trietanolamina, tioglicolato, murexida e alaranjado de xilenol NÃO constam do Cap. 17 local: [PENDENTE_FONTE]; (7) V³⁺: o log K impresso (25,9) corresponde a 7,9 × 10²⁵, mas o OCR do expoente de K saiu 10²³: vale o log K (conferir na página). Valores marcados 'exemplo_nosso' são NOSSOS, para o desenho.",
+  "_leia": "Dados do módulo 8 da trilha Analítica (Volumetria de complexação com EDTA). Fonte principal: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 17 e Apêndices 2 e 4 (a cópia do acervo é a edição em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia). DIVERGÊNCIAS DO CONTRATO: (1) não existe 'Tab. 17.4'; α4 sai da Eq. 17.26–17.27 (p. 471) e da planilha da Fig. 17.4 (p. 472); (2) a Tab. 17.3 (p. 470) NÃO tem Bi³⁺ (traz 18 cátions: Ag⁺, Mg²⁺, Ca²⁺, Sr²⁺, Ba²⁺, Mn²⁺, Fe²⁺, Co²⁺, Ni²⁺, Cu²⁺, Zn²⁺, Cd²⁺, Hg²⁺, Pb²⁺, Al³⁺, Fe³⁺, V³⁺, Th⁴⁺); (3) o mapa de pH mínimo é a Fig. 17.9 (p. 479) e o efeito do NH3 é a Fig. 17.10 (p. 480); (4) o texto do livro NÃO traz as espécies H6Y²⁺/H5Y⁺ (só as quatro constantes da p. 466; sem_dado_no_livro no Skoog; pKa ≈ 0,0 e 1,5 conferidos via Chemistry LibreTexts); (5) o limiar K'MY ≥ 10⁶ do contrato não aparece no texto do livro, e com ele o Ca²⁺ (0,0100 M) iria a pH 6, enquanto a p. 478 (Fig. 17.7) diz que o ponto final pede pH perto de 8 ou mais, o que combina com K' ≥ 10⁸: o módulo usa 10⁸ como escolha didática NOSSA e deixa 10⁶ como alternativa (a Fig. 17.9 reproduz Reilley & Schmid, Anal. Chem. 1958, 30, 947, sem enunciar o corte numérico no texto do Skoog: sem_dado_no_livro); (6) trietanolamina, tioglicolato, murexida e alaranjado de xilenol NÃO constam do Cap. 17 local (sem_dado_no_livro; aplicações conferidas via Chemistry LibreTexts), e o fluoreto aparece apenas no Prob. 17.25 (p. 493, mascarando Fe³⁺); (7) V³⁺: o log K impresso (25,9) corresponde a 7,9 × 10²⁵, mas o OCR do expoente de K saiu 10²³: vale o log K (conferir na página). Valores marcados 'exemplo_nosso' são NOSSOS, para o desenho.",
   "edta": {
     "fonte": "Skoog-Fund8, Seção 17D.1 (p. 466): K1…K4 do EDTA; Eq. 17.26–17.27 (p. 471): α4",
     "revisao": "ia",
@@ -10,7 +10,7 @@
       "revisao": "ia",
       "pontos": [[1, 7.52e-18], [2, 3.71e-14], [3, 2.51e-11], [4, 3.61e-9], [5, 3.54e-7], [6, 2.25e-5], [7, 0.00048], [8, 0.00539], [9, 0.0521], [10, 0.35], [11, 0.85], [12, 0.98], [13, 1.0], [14, 1.0]]
     },
-    "especies_extra": "[PENDENTE_FONTE] H6Y2+ e H5Y+ (muito ácido): o contrato cita o Recuadro 17.3, p. 467, mas o texto local não as traz"
+    "especies_extra": "H6Y²⁺ (pKa1 ≈ 0,0) e H5Y⁺ (pKa2 ≈ 1,5) em meio muito ácido: Chemistry LibreTexts ('Complexation Titrations'); no Skoog-Fund8 local constam apenas H4Y…Y4⁻ (Recuadro 17.3, p. 467; sem_dado_no_livro)"
   },
   "constantes_kmy_tab_17_3": {
     "fonte": "Skoog-Fund8, Tab. 17.3, p. 470 (20 °C, força iônica 0,1; Schwarzenbach, 1957)",
@@ -41,7 +41,7 @@
     }
   },
   "criterio_didatico": {
-    "fonte": "exemplo_nosso: o livro (p. 478, Fig. 17.7) diz que o Ca²⁺ 0,0100 M pede pH perto de 8 ou mais; K' ≥ 10⁸ reproduz isso (pH ≈ 7,5 pelo modelo). O 10⁶ do contrato fica como alternativa. Valor exato da Fig. 17.9: [PENDENTE_FONTE].",
+    "fonte": "escolha didática nossa: o livro (p. 478, Fig. 17.7) diz que o Ca²⁺ 0,0100 M pede pH perto de 8 ou mais; K' ≥ 10⁸ reproduz isso (pH ≈ 7,5 pelo modelo). O 10⁶ do contrato fica como alternativa (a Fig. 17.9 reproduz C. N. Reilley & R. W. Schmid, Anal. Chem. 1958, 30, 947; Chemistry LibreTexts discute o critério quantitativo na faixa K'MY ≈ 10⁶–10⁸, sem corte numérico enunciado no Skoog local: sem_dado_no_livro).",
     "revisao": "ia",
     "kMin": 100000000,
     "kMinAlternativo": 1000000
@@ -92,7 +92,7 @@
       "nota": "comportamento praticamente igual ao do Negro de Eriocromo T; afirma-se que as soluções não se decompõem (p. 485–486, Fig. 17.12)"
     },
     "outros": {
-      "fonte": "[PENDENTE_FONTE] murexida e alaranjado de xilenol não são nomeados no Cap. 17 local; o livro só diz (p. 486) que há indicadores usáveis em meio muito ácido",
+      "fonte": "sem_dado_no_livro na Seção 17D.6 do Skoog-Fund8 (a p. 486 cita apenas haver indicadores para meio muito ácido); usos conferidos via Chemistry LibreTexts: murexida em pH ≈ 12 (Ca²⁺, Cu²⁺, Co²⁺) e alaranjado de xilenol em meio ácido pH 1–6 (Bi³⁺, Th⁴⁺, Pb²⁺, Zn²⁺)",
       "itens": ["Murexida", "Alaranjado de xilenol"]
     }
   },
@@ -103,12 +103,12 @@
       "mascara": ["Cd²⁺", "Co²⁺", "Cu²⁺", "Ni²⁺", "Zn²⁺", "Pd²⁺"],
       "nao_mascara": ["Ca²⁺", "Mg²⁺"],
       "pagina": "488",
-      "seguranca": "O cianeto é muito tóxico; solução com CN⁻ nunca é acidificada (liberaria HCN) e todo resíduo é segregado. O procedimento de destinação não está nos textos locais: [PENDENTE_FONTE]."
+      "seguranca": "O cianeto é muito tóxico; solução com CN⁻ nunca é acidificada (liberaria HCN) e todo resíduo é segregado. O procedimento de destinação segue norma institucional de descarte (sem_dado_no_livro; [PENDENTE_FONTE])."
     },
     "bal": { "papel": "sequestra o Pb²⁺ do PbY²⁻ e libera Y⁴⁻", "pagina": "488" },
     "formaldeido": { "papel": "desmascara o Zn²⁺ do Zn(CN)₄²⁻ (forma HOCH₂CN)", "pagina": "488" },
     "outros": {
-      "fonte": "[PENDENTE_FONTE] fluoreto, trietanolamina e tioglicolato (Al³⁺, Fe³⁺ etc.) não constam do Cap. 17 local",
+      "fonte": "F⁻ para mascarar Fe³⁺ aparece no Prob. 17.25 do Skoog-Fund8 (p. 493); na Seção 17D.8 não há detalhamento dos demais (sem_dado_no_livro). Usos conferidos via Chemistry LibreTexts: fluoreto para Al³⁺, Fe³⁺, Ti⁴⁺ e Be²⁺; trietanolamina em meio básico para Al³⁺, Fe³⁺ e Sn²⁺; tioglicolato para Cu²⁺ e Ag⁺",
       "itens": ["F⁻", "trietanolamina", "tioglicolato"]
     },
     "recuadro_17_6": {
