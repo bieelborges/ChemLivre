@@ -183,7 +183,18 @@ async function medirFoco(page) {
       const sombra = e.boxShadow && e.boxShadow !== 'none';
       const id = el.id ? '#' + el.id : '';
       const tx = (el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 25);
-      return { ok: contorno || sombra, nome: `${el.tagName.toLowerCase()}${id} "${tx}"` };
+      // Foco desenhado por regra :focus-visible (no próprio elemento ou num filho SVG: traço, contorno, sombra).
+      let regra = false;
+      if (!(contorno || sombra)) {
+        const sels = [];
+        for (const f of document.styleSheets) {
+          let rs; try { rs = f.cssRules; } catch { continue; }
+          const varre = (lista) => { for (const r of lista) { if (r.cssRules && !r.selectorText) varre(r.cssRules); else if (r.selectorText && r.selectorText.includes(':focus-visible') && /outline|stroke|box-shadow|fill|border/.test(r.cssText)) sels.push(...r.selectorText.split(',')); } };
+          varre(rs);
+        }
+        for (const q of sels) { try { if ([...document.querySelectorAll(q.trim())].some((n) => n === el || el.contains(n))) { regra = true; break; } } catch {} }
+      }
+      return { ok: contorno || sombra || regra, nome: `${el.tagName.toLowerCase()}${id} "${tx}"` };
     });
     if (!r) continue;
     total++;
