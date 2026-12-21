@@ -29,7 +29,7 @@
       {@const y = 110 - i * 30}
       <rect {x} {y} width="96" height={146 - y} class="degrau" class:ativo={passo === i + 1} />
       <text x={x + 48} y={y + 16} text-anchor="middle" class="rot forte">{i + 1}. {p}</text>
-      <rect {x} {y} width="96" height={146 - y} class="toque" role="button" tabindex="0" aria-label={`Passo ${i + 1}: equação ${p.toLowerCase()}`} aria-pressed={passo === i + 1} onclick={() => (passo = i + 1)} onkeydown={(ev) => ativar(ev, () => (passo = i + 1))} />
+      <rect {x} {y} width="96" height={146 - y} class="toque" role="button" tabindex="0" aria-label={`Passo ${i + 1}: equação ${p.toLocaleLowerCase('pt-BR')}`} aria-pressed={passo === i + 1} onclick={() => (passo = i + 1)} onkeydown={(ev) => ativar(ev, () => (passo = i + 1))} />
     {/each}
     <text x="20" y="60" class="rot">suba a escada: cada degrau</text>
     <text x="20" y="72" class="rot">tira o que não muda</text>

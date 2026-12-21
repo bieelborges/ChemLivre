@@ -7,7 +7,7 @@
   let { descricao }: { descricao: string } = $props();
   let cFinal = $state(0.15);
   let vFinal = $state(250);
-  const fmt = (x: number, c = 1) => x.toFixed(c).replace('.', ',');
+  const fmt = (x: number, c = 1) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   const r = $derived(resolverDiluicao({ c1: dados.diluicao.estoque_mol_L, c2: cFinal, v2_mL: vFinal }));
   const mols = $derived((r.c1 * r.v1_mL) / 1000);
   const ESC: Record<number, number> = { 100: 0.7, 250: 0.85, 500: 1 };

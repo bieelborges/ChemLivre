@@ -5,7 +5,7 @@
   import { gas, massaMolar, leiGasIdeal, massaMolarPorDensidade, volumesGasosos, celsiusParaK, volumeMolar, R_ATM } from '../../lib/quimica-geral-04-gases-e-tcm';
 
   let { descricao, modo }: { descricao: string; modo: 'densidade' | 'volumes' } = $props();
-  const fmt = (x: number, c = 2) => x.toFixed(c).replace('.', ',');
+  const fmt = (x: number, c = 2) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   // densidade
   const GASES = ['He', 'N2', 'CO2', 'Xe'];
   let g = $state('N2');

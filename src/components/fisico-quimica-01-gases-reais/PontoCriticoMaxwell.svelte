@@ -26,6 +26,7 @@
     const r = volumeMolarVanDerWaals(mx.p, T, g.a, g.b).raizesReais;
     if (r.length !== 3) return null;
     const entre = (v0: number, v1: number) => iso.filter((q) => q.x >= v0 * 1e3 && q.x <= v1 * 1e3);
+    // ai-design-check-ignore-next-line locale-number-format -- coordenadas SVG, não texto
     const forma = (pts: { x: number; y: number }[], p: number) => pts.map((q) => `${x(q.x).toFixed(1)},${y(q.y).toFixed(1)}`).join(' ') + ` ${x(pts[pts.length - 1].x).toFixed(1)},${y(p / ATM).toFixed(1)} ${x(pts[0].x).toFixed(1)},${y(p / ATM).toFixed(1)}`;
     return { a: forma(entre(r[0], r[1]), mx.p), b: forma(entre(r[1], r[2]), mx.p) };
   });

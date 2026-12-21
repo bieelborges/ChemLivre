@@ -15,7 +15,7 @@
   const pressao = $derived(leiGasIdeal({ v_L: v, n_mol: 1, t_K: t }).p_atm);
   const urms = $derived(velocidadeRms(M / 1000, t));
   const ec = $derived(energiaCineticaMolar(t));
-  const fmt = (x: number, c = 1) => x.toFixed(c).replace('.', ',');
+  const fmt = (x: number, c = 1) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   const W = 300, H = 160, N = 22;
   const larguraCaixa = $derived((v / 40) * (W - 20));
   const parts = $state(Array.from({ length: N }, (_, i) => ({ x: 20 + ((i * 37) % 120), y: 15 + ((i * 53) % 130), ang: (i * 2.399) % (2 * Math.PI) })));

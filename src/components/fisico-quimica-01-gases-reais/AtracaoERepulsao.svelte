@@ -51,7 +51,7 @@
         <FichaSvg x={6 + k * 92} y={232} w={86} h={30} rotulo={o} aria={`Prever: ${o} da ideal`} onescolher={() => (palpite = o)} />
       {/each}
     {:else}
-      <text x="6" y="236" class="rot forte">{palpite === real ? 'Acertou!' : 'Não era isso.'} A pressão ficou {real} da ideal.</text>
+      <text x="6" y="236" class="rot forte">{palpite === real ? 'Acertou.' : 'Não era isso.'} A pressão ficou {real} da ideal.</text>
     {/if}
   </svg>
 
@@ -75,7 +75,7 @@
   .mol { fill: var(--area); opacity: 0.85; }
   .excl { fill: none; stroke: var(--texto-secundario); stroke-dasharray: 4 3; stroke-width: 1.5; }
   .rot { font-size: 9.5px; fill: var(--texto); }
-  .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .barras li { display: grid; grid-template-columns: minmax(7rem, 12rem) 1fr 6rem; gap: var(--espaco-2); align-items: center; font-size: var(--tamanho-rotulo); }
   .trilho { display: block; background: var(--area-suave); border-radius: 4px; height: 14px; }
   .preench { display: block; height: 100%; border-radius: 4px; }

@@ -4,7 +4,7 @@
   import { leiGasIdeal, pressaoVaporAgua_mmHg, corrigirColetaSobreAgua, mmHgParaAtm, celsiusParaK, zDoGasReal, gas } from '../../lib/quimica-geral-04-gases-e-tcm';
 
   let { descricao, modo }: { descricao: string; modo: 'coleta' | 'real' } = $props();
-  const fmt = (x: number, c = 2) => x.toFixed(c).replace('.', ',');
+  const fmt = (x: number, c = 2) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   // coleta: 240 mL de gás úmido, pressão atmosférica 752,0 mmHg (exemplo nosso)
   const PTOTAL = 752;
   let tc = $state(25);

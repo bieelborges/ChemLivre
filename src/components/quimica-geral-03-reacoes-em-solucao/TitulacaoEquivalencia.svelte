@@ -9,7 +9,7 @@
   let v = $state(0);
   const t = $derived(dados.titulacoes.find((x) => x.id === id)!);
   const e = $derived(estadoTitulacao({ cTitulante_mol_L: dados.c_titulante_mol_L, vTitulante_mL: v, cAnalito_mol_L: t.c_analito_mol_L, vAnalito_mL: t.v_analito_mL, coefTitulante: t.coef_titulante, coefAnalito: t.coef_analito }));
-  const fmt = (x: number, c = 2) => x.toFixed(c).replace('.', ',');
+  const fmt = (x: number, c = 2) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   const pct = $derived(Math.min(100, (e.molsTitulante / e.molsTitulanteNecessarios) * 100));
   const mensagem = $derived(
     e.estado === 'antes' ? `Falta base: ainda há ácido sem reagir (faltam ${fmt(-e.excesso_mol * 1000)} mmol de NaOH).`

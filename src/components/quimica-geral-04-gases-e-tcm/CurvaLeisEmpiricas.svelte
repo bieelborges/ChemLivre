@@ -9,7 +9,7 @@
   const VOLS = [5, 7.5, 10, 15, 20, 30, 40, 50];
   const TS = [-100, -50, 0, 25, 50, 100, 150, 200];
   const W = 300, H = 180, ml = 36, mb = 24, TOPO = 40; // gráfico deslocado para baixo das fichas
-  const fmt = (x: number, c = 1) => x.toFixed(c).replace('.', ',');
+  const fmt = (x: number, c = 1) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   const pB = (v: number) => leiGasIdeal({ v_L: v, n_mol: 1, t_K: 300 }).p_atm;
   const vC = (tc: number) => leiGasIdeal({ p_atm: 1, n_mol: 1, t_K: tc + ZERO_C }).v_L;
   const eixo = $derived(lei === 'boyle'

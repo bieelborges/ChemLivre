@@ -42,7 +42,7 @@
         <FichaSvg x={250} y={138 + j * 22} w={64} h={18} rotulo={rot} aria={`Prever: ${rot}`} onescolher={() => (previu = k)} />
       {/each}
     {:else}
-      <text x="250" y="130" class="rot forte">{previu === pos ? 'Acertou!' : 'Não foi isso.'}</text>
+      <text x="250" y="130" class="rot forte">{previu === pos ? 'Acertou.' : 'Não foi isso.'}</text>
     {/if}
   </svg>
   <p class="leitura" aria-live="polite">{previu === null ? `${x.nome} está sobre a proveta. Preveja no desenho se afunda, flutua ou se mistura.` : leitura}</p>
@@ -57,7 +57,7 @@
   .amostra { fill: var(--texto-secundario); fill-opacity: 0.6; stroke: var(--texto); stroke-width: 1.5; }
   .rot { font-size: 9px; fill: var(--texto-secundario); }
   .forte { font-weight: 600; fill: var(--texto); }
-  .amostra { transition: y 0.6s ease; }
+  .amostra { transition: y 0.25s ease-out; }
   @media (prefers-reduced-motion: reduce) { .amostra { transition: none; } }
   .leitura { margin: 0; min-height: 4.5em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>

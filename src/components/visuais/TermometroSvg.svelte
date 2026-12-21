@@ -8,6 +8,7 @@
   }: { x: number; y: number; h?: number; valores: number[]; atual: number; rotulo?: (v: number) => string; aria?: string; onescolher: (v: number) => void } = $props();
   const n = $derived(valores.length);
   const yM = (k: number) => y + h - ((h - 10) * (k + 1)) / n;
+  const passo = $derived(Math.max(24, (h - 10) / n)); // área de toque ocupa o vão entre marcas
   const iA = $derived(Math.max(0, valores.indexOf(atual)));
   function tecla(e: KeyboardEvent, v: number) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onescolher(v); return; }
@@ -26,7 +27,7 @@
     <text x={x + 39} y={yM(k) + 4} text-anchor="middle" class="rot">{rotulo(v)}</text>
   {/each}
   {#each valores as v, k (v)}
-    <rect x={x - 10} y={yM(k) - 12} width="78" height="24" class="toque" role="button" tabindex="0" aria-label={`${aria}: ${rotulo(v)}`} aria-pressed={atual === v} onclick={() => onescolher(v)} onkeydown={(e) => tecla(e, v)} />
+    <rect x={x - 12} y={yM(k) - passo / 2} width="82" height={passo} class="toque" role="button" tabindex="0" aria-label={`${aria}: ${rotulo(v)}`} aria-pressed={atual === v} onclick={() => onescolher(v)} onkeydown={(e) => tecla(e, v)} />
   {/each}
 </g>
 

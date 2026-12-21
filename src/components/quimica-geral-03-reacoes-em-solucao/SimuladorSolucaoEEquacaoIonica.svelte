@@ -65,7 +65,7 @@
           <FichaSvg x={96 + j * 80} y={222} w={74} h={28} rotulo={rot} aria={`Prever: ${rot}`} onescolher={() => (previu = k)} />
         {/each}
       {:else}
-        <text x="96" y="214" class="rot forte">{previu === nivel ? 'Acertou!' : 'Não foi isso.'} Lâmpada {nivel}.</text>
+        <text x="96" y="214" class="rot forte">{previu === nivel ? 'Acertou.' : 'Não foi isso.'} Lâmpada {nivel}.</text>
       {/if}
     {:else}
       {#each dados.reacoes as r, k (r.id)}
