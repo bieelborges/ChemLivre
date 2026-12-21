@@ -65,6 +65,9 @@ const nomes: Record<string, string> = {
                 </>
               ))}
             </p>
+            <p>
+              <a class="botao" href={`${url('/trilha-por-ementa')}?processo=${c.id}`}>Montar trilha a partir do edital</a>
+            </p>
             <h3>Fonte oficial</h3>
             <ul class="fontes">
               {c.fontes.map((f) => (

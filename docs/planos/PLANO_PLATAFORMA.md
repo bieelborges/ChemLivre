@@ -103,7 +103,7 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 2. Sincronizar progresso local ↔ conta (mesclar sem perder) e a revisão espaçada em `revisoes`.
 3. `/equipe`: fila de conferência lida do `ROTEIRO_CONFERENCIA` e módulos em revisão, só para `papel = equipe`.
 4. Trilha por ementa: melhorar o casamento (sinônimos, conceitos dos módulos fora da Inorgânica, datas de prova → agenda de revisão); testar com ementas reais da UFSC; PDF escaneado (OCR) fica fora.
-5. Trilha por edital: botões na `/processos-seletivos` que abrem `/trilha-por-ementa` já com o tema do processo.
+5. [feito 21/12] Trilha por edital: botão em cada cartão de `/processos-seletivos` abre `/trilha-por-ementa?processo=…` com o tipo de seleção e as trilhas sugeridas.
 6. Perfil de professor (e-mail institucional + Lattes/ORCID, verificação manual) e fila de materiais CC BY.
 7. Preencher `[PENDENTE_FONTE]` de `/processos-seletivos` (link do EUQ, editais reais) e conferir os links oficiais.
 8. Conferir no navegador: menu retrátil (foco, Esc, tema escuro), `/progresso`, `/trilha-por-ementa` com PDF real, `/conta`; rodar `auditar-ux.mjs`.

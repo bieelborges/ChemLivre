@@ -1,7 +1,15 @@
 <script lang="ts">
   import { casar, extrairTopicos, montarTrilha, type Casamento, type ModuloIndexado } from '../../lib/trilha-por-ementa';
 
-  let { indice, ordem, base }: { indice: ModuloIndexado[]; ordem: string[]; base: string } = $props();
+  type Processo = { id: string; nome: string; trilhas: string[] };
+  let { indice, ordem, base, processos = [], nomesTrilhas = {} }: { indice: ModuloIndexado[]; ordem: string[]; base: string; processos?: Processo[]; nomesTrilhas?: Record<string, string> } = $props();
+
+  // Vindo de /processos-seletivos (?processo=pos|euq|concursos): mostra o tipo de seleção e as trilhas que costumam cobri-lo.
+  let processo = $state<Processo | null>(null);
+  $effect(() => {
+    const id = new URLSearchParams(window.location.search).get('processo');
+    processo = processos.find((p) => p.id === id) ?? null;
+  });
 
   const CHAVE = 'chemlivre:trilha-ementa';
   let casamentos = $state<Casamento[]>([]);
@@ -59,6 +67,16 @@
   }
 </script>
 
+{#if processo}
+  <aside class="processo" aria-label={`Processo seletivo: ${processo.nome}`}>
+    <p><strong>{processo.nome}.</strong> O edital oficial manda no conteúdo: baixe o PDF dele no site da instituição e envie abaixo. Enquanto isso, estas trilhas costumam cobrir esse tipo de seleção:</p>
+    <p>
+      {#each processo.trilhas as t, i}
+        <a href={`${base}${t}/`}>{nomesTrilhas[t] ?? t}</a>{i < processo.trilhas.length - 1 ? ' · ' : ''}
+      {/each}
+    </p>
+  </aside>
+{/if}
 <p>
   Escolha o arquivo (PDF ou TXT) da ementa, do plano de ensino ou do edital. Ele é lido neste aparelho e <strong>não é enviado nem guardado</strong>.
   A trilha usa só módulos que já existem no site.
@@ -103,6 +121,8 @@
 {/if}
 
 <style>
+  .processo { padding: var(--espaco-3); border: 1px solid var(--borda); border-left: 4px solid var(--destaque); border-radius: var(--raio-md); background: var(--superficie); }
+  .processo p { margin: 0 0 var(--espaco-2); }
   .arquivo { position: relative; cursor: pointer; width: fit-content; }
   .arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .arquivo:focus-within { outline: 3px solid var(--destaque); outline-offset: 2px; }

@@ -27,12 +27,21 @@ const indice = (
     ),
   )
 ).flat();
+const processos = [
+  { id: 'pos', nome: 'Pós-graduação', trilhas: ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'analitica'] },
+  { id: 'euq', nome: 'Exame Unificado de Química (EUQ)', trilhas: ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'analitica'] },
+  { id: 'concursos', nome: 'Concursos', trilhas: ['quimica-geral', 'analitica', 'instrumental', 'organica'] },
+];
+const nomesTrilhas: Record<string, string> = {
+  'quimica-geral': 'Química Geral', inorganica: 'Inorgânica', organica: 'Orgânica', 'fisico-quimica': 'Físico-Química',
+  bioquimica: 'Bioquímica', analitica: 'Analítica', instrumental: 'Instrumental',
+};
 ---
 
 <BaseLayout titulo="Trilha por ementa" descricao="Envie a ementa, o plano de ensino ou o edital e veja quais módulos do Chem Livre cobrem cada tópico, na ordem de estudo.">
   <div class="container pagina">
     <h1>Trilha por ementa ou edital</h1>
-    <TrilhaPorEmenta client:load {indice} {ordem} base={url('/')} />
+    <TrilhaPorEmenta client:load {indice} {ordem} {processos} {nomesTrilhas} base={url('/')} />
   </div>
 </BaseLayout>
 
