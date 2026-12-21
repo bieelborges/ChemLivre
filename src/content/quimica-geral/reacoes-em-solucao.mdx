@@ -30,7 +30,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="condutividade" titulo="O que acende a lâmpada: íons livres" ancora>
   <SimuladorSolucaoEEquacaoIonica
     client:visible
-    descricao="Dois botões escolhem a vista: condutividade, e mistura com espectadores. Na condutividade, cinco botões escolhem o soluto: sal de cozinha, ácido clorídrico, ácido acético, amônia e sacarose. Um béquer mostra círculos cheios e vazios para íons e quadrados para moléculas neutras; uma lâmpada ao lado brilha conforme os íons livres. Na mistura, botões escolhem a reação, mostram os íons antes e depois, e destacam com contorno tracejado os espectadores. Um quadro diz o que cada escolha mostra."
+    descricao="Duas fichas no alto trocam a vista. Em Condutividade, toque num soluto (NaCl, HCl, ácido acético, amônia ou sacarose): o béquer mostra íons ou moléculas, e você prevê se a lâmpada acende forte, fraca ou fica apagada antes de ver. Em Mistura, toque numa das seis reações: o béquer mostra os íons; Misturar troca para depois da reação, com o produto cheio e os espectadores tracejados."
   />
   <Legenda>
     Na água, o <Termo id="soluto-solvente-e-solvatacao">soluto</Termo> dissolvido pode virar íons. A lâmpada só acende se houver íons livres: <Termo id="eletrolito-forte-e-fraco">eletrólito forte</Termo> acende forte, fraco quase nada, não eletrólito nada.
@@ -47,7 +47,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="preparo" titulo="Concentração molar: quanto soluto em cada litro">
   <BalaoVolumetricoEDiluicao
     client:visible
-    descricao="Estoque de 2,40 mol por litro. Três botões escolhem a concentração final, 0,050, 0,100 ou 0,150 mol por litro, e três botões escolhem o balão: 100, 250 ou 500 mililitros. Um desenho mostra a pipeta com o estoque e o balão com o menisco. Um quadro diz quantos mililitros pipetar, quanto solvente acrescentar e quantos milimols de soluto há na pipeta e no balão."
+    descricao="Fichas no rótulo escolhem a concentração final; três balões volumétricos (100, 250 e 500 mL) desenhados lado a lado: toque no que vai usar. A pipeta à esquerda mostra quantos mililitros do estoque de 2,40 mol/L pipetar, e o quadro abaixo dá o solvente acrescentado e os milimols, iguais na pipeta e no balão."
   />
   <Legenda>
     A <Termo id="concentracao-molar">concentração molar</Termo> é C = n/V, em mol L⁻¹. Ela não depende do tamanho da amostra. Para preparar, pipeta-se o estoque e completa-se com solvente até o menisco do balão.
@@ -82,7 +82,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <EquacaoIonicaPassos
     client:visible
     tipos={['precipitacao']}
-    descricao="Três botões escolhem a reação de precipitação: nitrato de prata com cloreto de sódio, nitrato de chumbo com iodeto de potássio, ou cloreto de bário com sulfato de sódio. Três botões de passo mostram a equação molecular, a iônica completa e a iônica líquida. Um texto abaixo explica o passo e lista os espectadores."
+    descricao="Fichas no alto escolhem a reação de precipitação. Uma escada de três degraus (molecular, iônica completa, iônica líquida): toque num degrau para ver a equação daquele passo; no último, os íons espectadores são cortados."
   />
   <Legenda>
     Escreva a molecular, separe em íons o que é eletrólito forte e corte o que se repete dos dois lados. O que sobra é a <Termo id="equacao-ionica-liquida">equação iônica líquida</Termo>.
@@ -116,7 +116,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="titulacao" titulo="Neutralização e titulação até o ponto de equivalência">
   <TitulacaoEquivalencia
     client:visible
-    descricao="Três botões escolhem o ácido titulado com NaOH: HCl, H₂SO₄ ou ácido oxálico. Cinco botões adicionam ou retiram volume de NaOH: mais 5, mais 1, mais 0,1, menos 0,1 mililitro e zerar. Uma barra mostra a fração dos mols de NaOH necessários já adicionada, e um quadro diz se ainda falta base, se está no ponto de equivalência ou se passou."
+    descricao="Fichas escolhem o ácido no erlenmeyer (HCl, H₂SO₄ ou ácido oxálico). Uma bureta de 50 mL de NaOH 0,1000 mol/L, com a marca do ponto de equivalência: arraste o menisco para baixo para escoar base (setas: 0,1 mL; Shift: 1 mL) ou toque na torneira para pingar uma gota. O volume, uma barra da base necessária e a cor do frasco mostram se falta base, se chegou ou se passou."
   />
   <Legenda>
     Na <Termo id="neutralizacao-acido-base">neutralização</Termo>, H⁺ + OH⁻ → H₂O. Na <Termo id="titulacao-estequiometrica">titulação</Termo>, o ponto de equivalência é quando os mols de base são os que a proporção da equação pede. Compare com o <Termo id="acido-bronsted">ácido de Brønsted–Lowry</Termo>.
