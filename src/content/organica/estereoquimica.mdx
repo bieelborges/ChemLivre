@@ -29,7 +29,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CentroQuiral
     client:visible
     modo="espelho"
-    descricao="Um desenho de uma molécula e da sua imagem no espelho, cada uma com um carbono central ligado a quatro grupos. Cinco botões escolhem a molécula. Antes você prevê se ela é quiral. Depois as duas imagens giram juntas, por botões ou setas do teclado. Um quadro diz se a molécula e a imagem são diferentes (R e S) ou a mesma molécula."
+    descricao="Uma molécula e a sua imagem no espelho, cada uma com um carbono central ligado a quatro grupos. Fichas no alto escolhem a molécula; arrastar o desenho (ou usar as setas) gira as duas juntas. Embaixo, você prevê se ela é quiral, e o quadro diz se a molécula e a imagem são diferentes (R e S) ou a mesma molécula."
   />
   <Legenda>
     Uma molécula é <Termo id="quiralidade-molecular">quiral</Termo> quando não se sobrepõe à imagem no espelho. Com quatro grupos diferentes ligados ao carbono (um <Termo id="centro-estereogenico">centro estereogênico</Termo>), as duas imagens são <Termo id="enantiomero">enantiômeros</Termo>.
@@ -47,7 +47,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CentroQuiral
     client:visible
     modo="cip"
-    descricao="Um tetraedro com um carbono central e quatro grupos. Quatro botões escolhem a molécula. Você clica nos grupos do mais prioritário ao menos prioritário. Se a ordem estiver certa, um botão põe o grupo 4 atrás e o quadro diz se 1, 2 e 3 giram no sentido horário (R) ou anti-horário (S). Um botão troca pelo enantiômero."
+    descricao="Um tetraedro com um carbono central e quatro grupos. Você toca nos grupos do mais prioritário ao menos prioritário, e cada um ganha o número da ordem; arrastar fora deles gira o modelo. Com a ordem certa, a ficha Pôr o 4 atrás gira o grupo 4 para trás e o desenho mostra se 1, 2 e 3 giram no sentido horário (R) ou anti-horário (S). A ficha Enantiômero troca pela imagem no espelho."
   />
   <Legenda>
     As <Termo id="regras-de-prioridade-cip">regras CIP</Termo> ordenam por número atômico, olhando os átomos seguintes no empate. Com o 4 atrás: horário é <strong>R</strong>, anti-horário é <strong>S</strong>. Trocar pelo enantiômero inverte a letra.
