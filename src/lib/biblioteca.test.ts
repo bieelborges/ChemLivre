@@ -38,3 +38,21 @@ describe('estante da trilha', () => {
     expect(referencia(estanteTrilha.find((o) => o.tipo === 'artigo')!)).toMatch(/v\. \d+, n\. \d+/);
   });
 });
+
+import { obrasQmc, qmcPorArea, disciplinasDaEstante, nomeDisciplina } from './biblioteca';
+describe('bibliografias QMC', () => {
+  it('toda obra tem ficha conferida ou a referência como consta, com disciplinas', () => {
+    for (const o of obrasQmc) {
+      expect(Boolean(o.titulo) || Boolean(o.como_consta)).toBe(true);
+      expect(o.disciplinas.length).toBeGreaterThan(0);
+    }
+  });
+  it('as ligadas à estante não aparecem de novo nas prateleiras', () => {
+    const ids = qmcPorArea().flatMap((p) => p.obras);
+    expect(ids.some((o) => o.estante)).toBe(false);
+  });
+  it('a estante soma as disciplinas dos programas e o nome vem do mapa', () => {
+    expect(disciplinasDaEstante(estanteTrilha.find((o) => o.id === 'huheey')!).length).toBeGreaterThan(10);
+    expect(nomeDisciplina('QMC 5128')).toMatch(/Inorg/i);
+  });
+});

@@ -63,3 +63,25 @@ export function referencia(o: ObraEstante): string {
   if (o.tipo === 'artigo') return `${aut} ${o.titulo}. ${o.revista}, v. ${o.volume}, n. ${o.numero}, p. ${o.paginas}, ${o.ano}.`;
   return `${aut} ${o.titulo}${o.subtitulo ? `: ${o.subtitulo}` : ''}. ${o.edicao ? `${o.edicao}. ed. ` : ''}${o.local ? `${o.local}: ` : ''}${o.editora}${o.editora ? ', ' : ''}${o.ano}.`;
 }
+
+// ---- Bibliografias dos programas do Departamento de Química da UFSC (todas as disciplinas QMC) ----
+import qmcDados from '../data/bibliografias-qmc.json';
+
+export interface ObraQmc {
+  id: string; area: string; disciplinas: string[]; basica: boolean; ano: string;
+  autores?: string; titulo?: string; estante?: string; como_consta?: string; a_conferir?: string;
+}
+export const AREAS_QMC = ['Química Geral e Inorgânica', 'Química Orgânica', 'Química Analítica', 'Físico-Química', 'Química Aplicada e Ambiental', 'Ensino de Química'];
+export const nomesDisciplinas = qmcDados.disciplinas as Record<string, string>;
+export const obrasQmc = qmcDados.obras as ObraQmc[];
+
+/** Obras dos programas que ainda não estão na estante da trilha, uma prateleira por área. */
+export function qmcPorArea() {
+  return AREAS_QMC.map((area) => ({ area, obras: obrasQmc.filter((o) => o.area === area && !o.estante) }));
+}
+/** Disciplinas QMC de cada obra da estante, somando as que vêm dos programas. */
+export function disciplinasDaEstante(o: ObraEstante): string[] {
+  const extra = obrasQmc.filter((q) => q.estante === o.id).flatMap((q) => q.disciplinas);
+  return [...new Set([...o.disciplinas, ...extra])].sort();
+}
+export const nomeDisciplina = (c: string) => nomesDisciplinas[c.replace('QMC ', '')] ?? '';

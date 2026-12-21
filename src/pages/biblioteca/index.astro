@@ -3,7 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Capa from '../../components/biblioteca/Capa.astro';
 import { getCollection } from 'astro:content';
-import { obrasPorPeriodo, estadoDeLeitura, obras, estantePorPrateleira, estanteTrilha, modulosTrilha, referencia, type Obra, type ObraEstante } from '../../lib/biblioteca';
+import { obrasPorPeriodo, estadoDeLeitura, obras, estantePorPrateleira, estanteTrilha, modulosTrilha, referencia, qmcPorArea, disciplinasDaEstante, nomeDisciplina, type Obra, type ObraEstante, type ObraQmc } from '../../lib/biblioteca';
 import { url } from '../../lib/caminhos';
 
 const comTexto = new Set((await getCollection('biblioteca')).map((t) => t.id));
@@ -31,7 +31,19 @@ const onde = (o: ObraEstante) => {
     ...(o.tipo !== 'artigo' ? [{ rotulo: 'Comprar na Estante Virtual', href: `https://www.estantevirtual.com.br/busca?q=${busca}`, principal: false }] : []),
   ];
 };
-const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), ...estanteTrilha.map((o) => `t-${o.id}`)].map((k, i) => [k, i]));
+const areasQmc = qmcPorArea();
+const TECIDO_AREA = [9, 1, 3, 6, 7, 4];
+const totalQmc = areasQmc.reduce((t, a) => t + a.obras.length, 0);
+const chaveArea = (a: string) => `q-${chave(a)}`;
+// Livros dos programas: mais disciplinas = volume maior.
+const tamanhoQmc = (o: ObraQmc): [number, number, number] => o.disciplinas.length >= 5 ? [146, 218, 36] : o.disciplinas.length >= 2 ? [134, 200, 28] : [122, 182, 20];
+const tituloQmc = (o: ObraQmc) => o.titulo ?? (o.como_consta ?? '').replace(/^[\d.\s-]+/, '').split(/[.:;]\s/).slice(1, 2).join('') || (o.como_consta ?? '').slice(0, 60);
+const autorQmc = (o: ObraQmc) => (o.autores ?? o.como_consta ?? '').split(/[,;.]/)[0].toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+const ondeQmc = (o: ObraQmc) => [
+  { rotulo: 'Emprestar na BU/UFSC', href: 'https://pergamum.ufsc.br/pergamum/biblioteca/index.php', principal: true },
+  { rotulo: 'Comprar na Estante Virtual', href: `https://www.estantevirtual.com.br/busca?q=${encodeURIComponent(`${tituloQmc(o)} ${autorQmc(o)}`.slice(0, 120))}`, principal: false },
+];
+const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), ...estanteTrilha.map((o) => `t-${o.id}`), ...areasQmc.flatMap((a) => a.obras).map((o) => o.id)].map((k, i) => [k, i]));
 ---
 
 <BaseLayout titulo="Biblioteca" descricao="Clássicos da química em domínio público, traduzidos para o português: de Aristóteles a Lewis, com a pergunta filosófica de cada obra.">
@@ -39,13 +51,16 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
     <header class="topo">
       <p class="sobretitulo">Biblioteca clássica</p>
       <h1>Os livros que<br /><em>fizeram a química.</em></h1>
-      <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Na mesma prateleira, depois deles, vêm os {estanteTrilha.length} livros e artigos que as disciplinas de Inorgânica e de Química Geral indicam. Toque num livro para abrir a ficha.</p>
+      <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Na mesma prateleira, depois deles, vêm os {estanteTrilha.length} livros e artigos que as disciplinas de Inorgânica e de Química Geral indicam e, depois, mais {totalQmc} obras das bibliografias de todas as disciplinas do Departamento de Química da UFSC. Toque num livro para abrir a ficha.</p>
     </header>
     <nav class="atalhos" aria-label="Ir para um período da estante">
       {grupos.map((g) => <button type="button" class="ficha-periodo" data-alvo={chave(g.periodo)}>{g.periodo} <small>{g.obras.length}</small></button>)}
     </nav>
     <nav class="atalhos" aria-label="Ir para a estante da trilha">
       {prateleiras.map((p) => <button type="button" class="ficha-periodo trilha" data-alvo={p.id}>{p.nome} <small>{p.obras.length}</small></button>)}
+    </nav>
+    <nav class="atalhos" aria-label="Ir para a bibliografia de cada área">
+      {areasQmc.map((a) => <button type="button" class="ficha-periodo qmc" data-alvo={chaveArea(a.area)}>{a.area} <small>{a.obras.length}</small></button>)}
     </nav>
   </div>
 
@@ -60,7 +75,7 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
               const [w, h, d] = tamanho(o);
               const e = leitura(o);
               return (
-                <li class="vaga" style={`--ordem:${ordemDe.get(o.slug)}`}>
+                <li class="vaga" style={`--ordem:${Math.min(ordemDe.get(o.slug) ?? 0, 24)}`}>
                   <button type="button" class="livro" style={`--w:${w}px;--h:${h}px;--d:${d}px`} data-ficha={o.slug}
                     aria-label={`${o.titulo}, de ${o.autor}, ${o.ano}. ${e.rotulo}. Abrir a ficha.`}>
                     <span class="corpo">
@@ -83,12 +98,34 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
             {p.obras.map((o) => {
               const [w, h, d] = tamanhoTrilha(o);
               return (
-                <li class="vaga" style={`--ordem:${ordemDe.get(`t-${o.id}`)}`}>
+                <li class="vaga" style={`--ordem:${Math.min(ordemDe.get(`t-${o.id}`) ?? 0, 24)}`}>
                   <button type="button" class="livro" style={`--w:${w}px;--h:${h}px;--d:${d}px`} data-ficha={`t-${o.id}`}
                     aria-label={`${o.titulo}, de ${o.autores.join('; ')}, ${o.ano}. Abrir a ficha.`}>
                     <span class="corpo">
                       <span class="face frente"><Capa titulo={o.titulo} autor={sobrenome(o)} rotulo={o.tipo === 'artigo' ? (o.revista ?? 'Artigo') : `${o.edicao ? `${o.edicao}ª ed. · ` : ''}${o.ano}`} tecido={8 + pi} /></span>
                       <span class="face lombada"><span>{o.titulo}</span></span>
+                      <span class="face corte"></span>
+                      <span class="face cabeca"></span>
+                    </span>
+                    <span class="sombra"></span>
+                  </button>
+                </li>
+              );
+            })}
+          </>
+        ))}
+        {areasQmc.map((a, ai) => (
+          <>
+            <li class:list={['separador', { primeiro: ai === 0 }]} id={`p-${chaveArea(a.area)}`} aria-hidden="true">{a.area}</li>
+            {a.obras.map((o) => {
+              const [w, h, d] = tamanhoQmc(o);
+              return (
+                <li class="vaga" style={`--ordem:${Math.min(ordemDe.get(o.id) ?? 0, 24)}`}>
+                  <button type="button" class:list={['livro', { conferir: !o.titulo }]} style={`--w:${w}px;--h:${h}px;--d:${d}px`} data-ficha={o.id}
+                    aria-label={`${tituloQmc(o)}, ${autorQmc(o)}. Indicado em ${o.disciplinas.length} disciplina${o.disciplinas.length > 1 ? 's' : ''}. Abrir a ficha.`}>
+                    <span class="corpo">
+                      <span class="face frente"><Capa titulo={tituloQmc(o)} autor={autorQmc(o)} rotulo={o.ano || 'QMC'} tecido={TECIDO_AREA[ai]} /></span>
+                      <span class="face lombada"><span>{tituloQmc(o)}</span></span>
                       <span class="face corte"></span>
                       <span class="face cabeca"></span>
                     </span>
@@ -138,7 +175,7 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
           <p class="autor">{o.autores.join('; ')}</p>
           <p class="resumo">{o.resumo}</p>
           {o.modulos.length > 0 && <p class="obs">Ajuda nos módulos: {o.modulos.map((m) => modulosTrilha.get(m) ?? m).join(' · ')}</p>}
-          {o.disciplinas.length > 0 && <p class="disciplinas">{o.disciplinas.map((c) => <span>{c}</span>)}</p>}
+          {disciplinasDaEstante(o).length > 0 && <p class="disciplinas">{disciplinasDaEstante(o).map((c) => <span title={nomeDisciplina(c)}>{c}{nomeDisciplina(c) && ` · ${nomeDisciplina(c)}`}</span>)}</p>}
           <p class="ref">{referencia(o)}</p>
           {o.conferir.length > 0 && <p class="obs">A conferir: {o.conferir.join(' ')}</p>}
           <div class="destinos">
@@ -149,6 +186,22 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
       </template>
     );
   })}
+  {areasQmc.flatMap((a, ai) => a.obras.map((o) => (
+    <template id={`f-${o.id}`}>
+      <div class="ficha-capa"><div class="ficha-livro"><Capa titulo={tituloQmc(o)} autor={autorQmc(o)} rotulo={o.ano || 'QMC'} tecido={TECIDO_AREA[ai]} grande /></div></div>
+      <div class="ficha-texto">
+        <p class="meta">{a.area} · {o.basica ? 'bibliografia básica' : 'bibliografia complementar'}{o.disciplinas.length > 1 ? ` · ${o.disciplinas.length} disciplinas` : ''}</p>
+        {o.titulo ? <><h2>{o.titulo}</h2><p class="autor">{o.autores}</p></> : <><h2>{tituloQmc(o)}</h2><p class="ref">Como consta no programa: {o.como_consta}</p></>}
+        <p class="disciplinas">{o.disciplinas.map((c) => <span title={nomeDisciplina(c)}>{c}{nomeDisciplina(c) && ` · ${nomeDisciplina(c)}`}</span>)}</p>
+        {o.ano && <p class="obs">Edição mais recente citada nos programas: {o.ano}.</p>}
+        {o.a_conferir && <p class="obs">A conferir: autor, título e edição tirados do programa por script.</p>}
+        <div class="destinos">
+          {ondeQmc(o).map((l) => <a class:list={['abrir', { secundario: !l.principal }]} href={l.href} target="_blank" rel="noopener">{l.rotulo} ↗</a>)}
+        </div>
+        <p class="obs">Fonte: programas das disciplinas do Departamento de Química da UFSC. O Chem Livre não hospeda arquivos.</p>
+      </div>
+    </template>
+  )))}
   <dialog id="janela" aria-label="Ficha da obra">
     <button type="button" class="fechar" aria-label="Fechar a ficha">×</button>
     <div class="ficha" id="ficha"></div>
@@ -305,6 +358,8 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
   .ficha :global(.selo.espera) { background: var(--aviso-suave); color: var(--aviso); border-color: transparent; }
   .separador.primeiro { margin-left: 48px; border-right-color: var(--texto-secundario); }
   .ficha-periodo.trilha { border-style: dashed; }
+  .ficha-periodo.qmc { border-style: dotted; }
+  .livro.conferir .frente { opacity: 0.82; }
   .ficha :global(.resumo) { margin: var(--espaco-3) 0; }
   .ficha :global(.destinos) { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-3); }
   .ficha :global(.destinos .abrir) { margin-top: 0; }
