@@ -28,3 +28,28 @@ export const menuCelular: (ItemMenu & { icone: 'inicio' | 'trilhas' | 'lab' | 'p
   { rotulo: 'Lab', caminho: '/laboratorio', icone: 'lab' },
   { rotulo: 'Perfil', caminho: '/progresso', icone: 'perfil' },
 ];
+
+/** Barra lateral do desktop: grupos de seções. Só entram páginas que existem. */
+export interface GrupoMenu {
+  titulo: string;
+  itens: ItemMenu[];
+}
+export const menuLateral: GrupoMenu[] = [
+  {
+    titulo: 'Estudar',
+    itens: [
+      { rotulo: 'Trilhas', caminho: '/trilhas', tambem: TRILHAS },
+      { rotulo: 'Laboratório', caminho: '/laboratorio' },
+      { rotulo: 'Equipamentos', caminho: '/equipamentos' },
+    ],
+  },
+  { titulo: 'Praticar', itens: [{ rotulo: 'Questões', caminho: '/questoes' }] },
+  {
+    titulo: 'Comunidade',
+    itens: [
+      { rotulo: 'Correções', caminho: '/correcoes' },
+      { rotulo: 'Sobre', caminho: '/sobre' },
+    ],
+  },
+  { titulo: 'Minha área', itens: [{ rotulo: 'Progresso', caminho: '/progresso' }] },
+];

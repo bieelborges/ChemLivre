@@ -1,0 +1,80 @@
+---
+// BarraLateral.astro — navegação por categorias, só no desktop largo (≥1100px).
+import { menuLateral } from '../lib/navegacao';
+import { url, estaEm } from '../lib/caminhos';
+
+const atual = Astro.url.pathname;
+---
+
+<nav class="lateral" aria-label="Seções do site">
+  {
+    menuLateral.map((grupo) => (
+      <section>
+        <h2>{grupo.titulo}</h2>
+        <ul>
+          {grupo.itens.map((item) => (
+            <li>
+              <a
+                href={url(item.caminho)}
+                aria-current={[item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c)) ? 'page' : undefined}
+              >
+                {item.rotulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</nav>
+
+<style>
+  .lateral {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    .lateral {
+      display: block;
+      position: sticky;
+      top: 0;
+      padding: var(--espaco-4) var(--espaco-3);
+      border-right: var(--borda-fina) solid var(--borda);
+      min-height: 60vh;
+    }
+  }
+  section + section {
+    margin-top: var(--espaco-4);
+  }
+  h2 {
+    margin: 0 0 var(--espaco-1) var(--espaco-3);
+    font-size: var(--tamanho-legenda);
+    line-height: var(--linha-legenda);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texto-secundario);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--altura-toque);
+    padding: 0 var(--espaco-3);
+    border-radius: var(--raio-md);
+    color: var(--texto-secundario);
+    font-size: var(--tamanho-rotulo);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--texto);
+  }
+  a[aria-current='page'] {
+    background: var(--destaque-suave);
+    color: var(--destaque-texto);
+  }
+</style>
