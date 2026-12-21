@@ -34,7 +34,7 @@ export function extrairTopicos(texto: string): string[] {
   const vistos = new Set<string>();
   const topicos: string[] = [];
   for (const bruto of texto.split(/\r?\n|;|•|·/)) {
-    if (/^\s*\d{1,2}/\d{1,2}/.test(bruto)) continue; // data (ex.: 12/03)
+    if (/^\s*\d{1,2}\/\d{1,2}/.test(bruto)) continue; // data (ex.: 12/03)
     const linha = bruto.replace(/^[\s\d.)\-–—*]+/, '').replace(/\s+/g, ' ').trim();
     if (linha.length < 4 || linha.length > 140) continue;
     const n = normalizar(linha);
