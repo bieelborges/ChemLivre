@@ -16,12 +16,13 @@ formato: visual
   Números: src/data/organica-02-alcanos-e-conformacao.json. Modelo: src/lib/organica-02-alcanos-e-conformacao.ts.
   DECISÕES: (1) cor de área "estrutura", emprestada. (2) Sem TeX no MDX: fórmulas em Unicode.
   (3) Âncora em SVG leve (Newman + curva E(θ)); a cadeira 3D animada do contrato fica para depois (esquema plano da cadeira).
-  (4) Fig. 4.3 do contrato dizia "texto truncado": os valores 115/110/26 aparecem no corpo do texto e foram usados; o ângulo real de 111,5° e a barreira da meia-cadeira ficam [PENDENTE_FONTE].
+  (4) Fig. 4.3 do contrato dizia "texto truncado": 115/110/26 constam do corpo do texto (p. 115–116) e o ciclo-hexano livre de tensão na p. 114; ângulo de 111,5° conferido na Fig. 4.7 (p. 117) e barreira da meia-cadeira de 45 kJ/mol na p. 121 (taxa ~10⁶ s⁻¹ em Solomons-10, p. 168).
   (5) O modelo só soma o gauche de CH3/CH3 (único valor conferido) e ignora a repulsão Y↔Y entre grupos axiais 1,3 (por isso não há exemplo cis-1,3 diaxial nem di-terc-butila).
-  (6) Contagem de isômeros C1–C7: contagem canônica; página [PENDENTE_FONTE]. Hiperconjugação σ→σ* só citada (Solomons-10, faixa do contrato).
+  (6) Contagem de isômeros C1–C7: McM7, Seção 3.2, p. 80 e Tab. 3.2, p. 81 (conferida). Hiperconjugação σ→σ* só citada (Solomons-10, faixa do contrato).
 */}
 
 import NewmanEnergia from '../../components/organica-02-alcanos-e-conformacao/NewmanEnergia.svelte';
+import DesenheEstrutura from '../../components/visuais/DesenheEstrutura.svelte';
 import IsomerosENomes from '../../components/organica-02-alcanos-e-conformacao/IsomerosENomes.svelte';
 import TensaoAnel from '../../components/organica-02-alcanos-e-conformacao/TensaoAnel.svelte';
 import CadeiraInversao from '../../components/organica-02-alcanos-e-conformacao/CadeiraInversao.svelte';
@@ -78,6 +79,16 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Alfabética.** Etil vem antes de metil, e prefixos como di e tri não contam na ordem: 3-etil-2-metil-hexano.
   </EntendaMelhor>
+  <DesenheEstrutura
+    client:visible
+    desafios={[
+      { nome: 'o 2-metilbutano', smiles: 'CC(C)CC', dica: 'cadeia de 4 carbonos com um CH₃ no segundo carbono.' },
+      { nome: 'o 2,2-dimetilpropano', smiles: 'CC(C)(C)C', dica: 'um carbono central ligado a quatro CH₃.' },
+      { nome: 'o 3-etil-2-metil-hexano', smiles: 'CCCC(CC)C(C)C', dica: 'cadeia de 6 carbonos; metil no C2 e etil no C3.' },
+      { nome: 'o ciclo-hexano', smiles: 'C1CCCCC1', dica: 'seis carbonos num anel, só ligações simples.' },
+    ]}
+    descricao="Exercício de desenho: o enunciado pede uma molécula pelo nome (2-metilbutano, 2,2-dimetilpropano, 3-etil-2-metil-hexano e ciclo-hexano, um desafio de cada vez). Um botão abre o editor de desenho JSME; você monta a estrutura com as ferramentas de átomo e ligação, toca em Conferir e o texto diz se é a molécula pedida, se o esqueleto está certo mas faltam acertar as ligações, ou se ainda não é essa. A conferência compara átomos e ligações, sem estereoquímica."
+  />
 </Cena>
 
 <Cena id="aneis" titulo="Anéis: por que o plano de Baeyer falhou">
@@ -93,7 +104,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Ciclopentano.** O ângulo plano quase serve, mas os hidrogênios ficam eclipsados; o anel se torce.
 
-    **Pendente.** O ângulo real da cadeira (111,5°) e o valor exato da tensão do ciclo-hexano `[PENDENTE_FONTE]`.
+    **Cadeira.** Na conformação em cadeira, os ângulos C–C–C medem 111,5° (próximos de 109,5°) e o anel é livre de tensão angular e torsional *(McM7, p. 114 e Fig. 4.7, p. 117; Solomons-10, p. 166)*.
   </EntendaMelhor>
 </Cena>
 
@@ -111,7 +122,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Conta.** Como são duas interações, o custo axial é o dobro: metila 2 × 3,8 = 7,6 *(McM7, Fig. 4.13)*. ΔE = −RT ln K, com R = 8,314 J mol⁻¹ K⁻¹.
 
-    **Cuidado.** O desenho é esquemático, sem perspectiva real. O tempo de inversão e a barreira da meia-cadeira `[PENDENTE_FONTE]`.
+    **Cuidado.** O desenho é esquemático, sem perspectiva real. A barreira da meia-cadeira na inversão é de cerca de 45 kJ/mol *(McM7, p. 121; Solomons-10, Fig. 4.16, p. 168)*, dando cerca de 10⁶ interconversões por segundo à temperatura ambiente *(Solomons-10, p. 168)*.
   </EntendaMelhor>
 </Cena>
 
