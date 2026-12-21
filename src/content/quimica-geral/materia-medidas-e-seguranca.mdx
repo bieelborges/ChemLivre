@@ -31,7 +31,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="johnstone" titulo="Um frasco, três descrições: o que se vê, o que existe e como se escreve" ancora>
   <ExploradorJohnstone
     client:visible
-    descricao="Seis sistemas (água pura, latão, solução de NaCl, areia em água, gelo com água e mistura gasosa de N₂ e O₂) e três botões de nível. No nível macroscópico aparece o frasco; no submicroscópico, o arranjo das partículas; no simbólico, a fórmula. Uma ficha mostra número de fases, de componentes e a classificação."
+    descricao="Fichas no alto escolhem o sistema: água, latão, salmoura, areia em água, gelo com água ou ar. O desenho mostra os três níveis ao mesmo tempo: o frasco (macroscópico), uma lupa com as partículas (submicroscópico) e uma placa com a fórmula (simbólico). Tocar em cada um lê a descrição daquele nível; abaixo ficam fases, componentes e classificação."
   />
   <Legenda>
     O mesmo sistema se descreve de três modos: o que se observa, o que as partículas fazem e a fórmula. Contar <Termo id="substancia-pura-e-mistura">fases e componentes</Termo> separa substância pura de mistura.
@@ -48,7 +48,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="densidade" titulo="Densidade: uma razão que não muda com o tamanho da amostra">
   <DensidadeEmCamadas
     client:visible
-    descricao="Uma proveta com água e quatro botões de material: alumínio, cobre, etanol e diclorometano. Cada botão mostra a densidade, a massa de 10 cm³ do material e se ele afunda, flutua ou se mistura com a água. O alumínio, o cobre e o diclorometano afundam; o etanol se mistura."
+    descricao="Quatro amostras de 10 cm³ (alumínio, cobre, etanol e diclorometano) ficam numa prateleira com a densidade de cada uma. Toque numa: ela fica sobre a proveta com água e você prevê se afunda, flutua ou se mistura; depois ela desce até o fundo, fica na superfície ou some na água, e o texto dá massa e densidade."
   />
   <Legenda>
     A <Termo id="densidade">densidade</Termo> é massa dividida por volume e não depende da quantidade: é propriedade intensiva. Mais densa que a água e sem se misturar, a amostra afunda.
@@ -65,7 +65,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="si-e-cubo" titulo="1 dm³ não é 10 cm³: cada dimensão multiplica por 10">
   <ConversaoCubica
     client:visible
-    descricao="Um conjunto de quadradinhos de 1 cm de lado dentro de 1 dm. Três botões (comprimento, área e volume) mostram o fator 10, 100 e 1000. Abaixo, dez botões de prefixos do SI, de tera a pico, mostram a potência de dez e um exemplo."
+    descricao="Fichas escolhem comprimento, área ou volume: o desenho mostra uma fileira, um quadrado ou um cubo de quadradinhos de 1 cm dentro de 1 dm, com o fator 10, 100 ou 1000. Embaixo, uma régua de potências de dez traz os prefixos do pico ao tera; tocar num prefixo mostra o valor e um exemplo."
   />
   <Legenda>
     No <Termo id="sistema-internacional-unidades">SI</Termo>, os prefixos são potências de dez. Em unidades ao quadrado ou ao cubo, o fator também é elevado: <Termo id="analise-dimensional">a análise dimensional</Termo> evita o erro de trocar 10³ por 10.
@@ -82,7 +82,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="leitura-e-algarismos" titulo="Todo número medido termina num algarismo duvidoso">
   <LeituraEAlgarismos
     client:visible
-    descricao="Um menisco ampliado num tubo graduado, quatro botões de instrumento (proveta, bureta, pipeta e balança analítica) e três botões de posição do olhar (cima, frente e baixo). O painel escreve a leitura com o último algarismo sublinhado, conta os algarismos significativos e diz como a paralaxe desloca a leitura."
+    descricao="Fichas escolhem o instrumento (proveta, bureta, pipeta ou balança) com a incerteza de cada um. Ao lado, um tubo com menisco e um olho com a linha de visada: arraste o olho para cima ou para baixo (ou use as setas) e veja o erro de paralaxe. A leitura aparece grande, com o algarismo duvidoso sublinhado."
   />
   <Legenda>
     O último algarismo da leitura é estimado e marca a incerteza do instrumento. Olhar de lado causa <Termo id="erro-sistematico">erro sistemático</Termo> de paralaxe; a leitura fica menos <Termo id="exatidao-e-precisao">exata</Termo>, ainda que repetível.
@@ -114,7 +114,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="residuos" titulo="Cada resíduo no seu frasco: o que não pode se encontrar">
   <SegregacaoDeResiduos
     client:visible
-    descricao="Três filas de botões: o primeiro resíduo, o segundo resíduo e o frasco de destino. Resíduos: diclorometano, etanol, solução de cobre, ácido nítrico, ácido clorídrico e hidróxido de sódio. Frascos: orgânicos halogenados, não halogenados, metais pesados, aquosos ácidos, oxidantes, básicos e pia. Um quadro diz se a combinação é permitida e explica o risco."
+    descricao="Uma prateleira com seis reagentes, dois béqueres e sete frascos de resíduo. Toque num reagente para pô-lo no béquer marcado (os dois béqueres se alternam, ou toque num béquer para escolhê-lo). Depois toque no frasco onde despejar os dois juntos: o quadro diz se pode e por quê."
   />
   <Legenda>
     A <Termo id="segregacao-de-residuos">segregação</Termo> separa o resíduo por classe química: clorado não se mistura com não clorado, oxidante não se encontra com inflamável e nada vai para a pia.
