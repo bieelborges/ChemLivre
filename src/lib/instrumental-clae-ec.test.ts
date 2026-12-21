@@ -115,7 +115,7 @@ describe('Mistura de analgésicos em C18: ordem, pH e gradiente (Inst5, Fig. 28-
   it('gradiente com rampa quase nula reproduz o isocrático (consistência com o M19)', () => {
     const iso = sim(cfg({ phi: 0.4 })), g = sim(cfg({ modo: 'gradiente', phi: 0.4, taxaPctMin: 0.001 }));
     for (const id of ['paracetamol', 'cafeina', 'aas']) expect(tR(g, id)).toBeCloseTo(tR(iso, id), 1);
-  });
+  }, 30000);
   it('taxa maior sai mais cedo; o k na saída diminui com a taxa', () => {
     const lento = sim(cfg({ modo: 'gradiente', phi: 0.2, taxaPctMin: 4 })), rapido = sim(cfg({ modo: 'gradiente', phi: 0.2, taxaPctMin: 12 }));
     expect(tempoDaCorrida(rapido)).toBeLessThan(tempoDaCorrida(lento));

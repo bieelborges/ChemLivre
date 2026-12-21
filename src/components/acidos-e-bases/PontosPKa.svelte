@@ -107,6 +107,11 @@
     border-radius: var(--raio-sm);
     cursor: pointer;
   }
+  @media (max-width: 520px) {
+    .linha {
+      min-height: 2.75rem;
+    }
+  }
   .linha:hover {
     background: var(--area-suave);
   }

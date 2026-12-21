@@ -3,7 +3,7 @@ numero: 1
 titulo: "Erros, estatística e confiabilidade"
 area: quimiometria
 resumo: "Erro sistemático e aleatório, desvio-padrão, propagação de incertezas, intervalo de confiança com t de Student, testes F e t e o teste Q de Dixon para pontos fora da curva."
-estado: em-breve
+estado: disponivel
 formato: visual
 ---
 
@@ -31,12 +31,12 @@ import Questao from '../../components/questoes/Questao.astro';
     descricao="Figura de uma pipeta de 10 mL usada várias vezes. No alto, um histograma do volume medido (eixo horizontal de 9,94 a 10,06 mL) com a curva normal da população em linha pontilhada; uma linha cheia vertical marca o valor de referência de 10,000 mL e uma tracejada marca a média das medidas. Abaixo do eixo, um ponto por medida; no fim, uma barra horizontal com o intervalo de confiança de 95% da média. Botões de menos e mais ajustam o viés, a dispersão e o número de réplicas; um botão sorteia nova amostra e outro carrega as 50 pipetagens do livro. Um quadro de previsão pergunta se dobrar N reduz a margem pela metade ou por raiz de dois. Tudo opera por teclado com Tab, Enter e setas."
   />
   <Legenda>
-    Aumente o <Termo id="erro-sistematico">viés</Termo> e a média se afasta da linha de referência; aumente a dispersão e a curva alarga; aumente N e a barra de confiança encolhe. Compare <Termo id="exatidao-e-precisao">exatidão e precisão</Termo>.
+    Arraste o pico da curva para aumentar o <Termo id="erro-sistematico">viés</Termo> e a média se afasta da linha de referência; aumente a dispersão e a curva alarga; aumente N e a barra de confiança encolhe. Compare <Termo id="exatidao-e-precisao">exatidão e precisão</Termo>.
   </Legenda>
   <EntendaMelhor titulo="Quem desloca e quem alarga">
     **Duas palavras, dois defeitos.** A *precisão* diz quão juntas ficam as réplicas; a *exatidão*, quão perto a média fica do valor aceito *(Skoog et al., 8ª ed., p. 93–94)*. O <Termo id="erro-sistematico">erro sistemático</Termo> tem causa que se pode achar e empurra todos os resultados para o mesmo lado *(p. 95–96)*; o <Termo id="erro-aleatorio">erro aleatório</Termo> vem de variações pequenas e incontroláveis, que ora somam, ora subtraem *(p. 95 e 107)*. Por isso o viés mexe na posição da curva e a dispersão mexe na largura.
 
-    **Os dados do livro.** O botão carrega as 50 calibrações de uma pipeta de 10 mL: média 9,982 mL, desvio-padrão 0,0056 mL, amplitude 0,025 mL *(Tab. 6.2, p. 110)*, repartidas em 9 faixas de 0,003 mL *(Tab. 6.3, p. 110)*. O histograma se aproxima da curva normal que tem a mesma média e o mesmo s *(p. 110–111)*. Nossa figura usa só as 9 faixas impressas: os 50 volumes individuais não foram reproduzidos porque o texto digitalizado deles é duvidoso.
+    **Os dados do livro.** A ficha "50 pipetagens do livro" carrega as 50 calibrações de uma pipeta de 10 mL: média 9,982 mL, desvio-padrão 0,0056 mL, amplitude 0,025 mL *(Tab. 6.2, p. 110)*, repartidas em 9 faixas de 0,003 mL *(Tab. 6.3, p. 110)*. O histograma se aproxima da curva normal que tem a mesma média e o mesmo s *(p. 110–111)*. Nossa figura usa só as 9 faixas impressas: os 50 volumes individuais não foram reproduzidos porque o texto digitalizado deles é duvidoso.
 
     **A barra de confiança.** É x̄ ± t·s/√N, com o t de Student da Tab. 7.3 *(p. 150)*. Se a barra deixa a linha de referência de fora, a média está deslocada além do que o acaso explicaria. O 10,000 mL é o volume marcado na pipeta; o livro não diz qual é o volume verdadeiro daquela pipeta (leitura nossa). As amostras simuladas usam uma semente fixa: os primeiros pontos não mudam quando N cresce.
 

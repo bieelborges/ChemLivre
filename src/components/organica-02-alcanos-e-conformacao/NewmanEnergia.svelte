@@ -94,7 +94,7 @@
       <circle cx={X(theta)} cy={Y(energia)} r="6" class="ponto" />
       {#each SALTOS as s}
         <circle
-          cx={X(s.t)} cy={Y(E(s.t))} r="14" class="toque-pt" role="button" tabindex="0"
+          cx={X(s.t)} cy={Y(E(s.t))} r="27" class="toque-pt" role="button" tabindex="0"
           aria-label={`Ir para ${s.n}`}
           onclick={() => (theta = s.t)}
           onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); theta = s.t; } }}

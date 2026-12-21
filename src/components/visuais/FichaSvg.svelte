@@ -22,6 +22,9 @@
     void rotulo; void tam; ajuste = 0;
     if (el && el.getComputedTextLength() > w - 6) ajuste = w - 6;
   });
+  // área de toque: 36 no computador; no celular o svg encolhe (~0,83×), então 60 unidades chegam a 44 px
+  const ah = $derived(celular ? 60 : 36);
+  const aw = $derived(celular ? 60 : 0);
   const tecla = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onescolher(); } };
 </script>
 
@@ -29,7 +32,7 @@
   <rect {x} {y} width={w} height={h} rx="6" class="fundo" />
   <text bind:this={el} x={x + w / 2} y={y + (sub ? h / 2 - 1 : h / 2 + tam * 0.36)} text-anchor="middle" class="rot" style={`font-size:${tam}px`} textLength={ajuste || undefined} lengthAdjust={ajuste ? 'spacingAndGlyphs' : undefined}>{rotulo}</text>
   {#if sub}<text x={x + w / 2} y={y + h / 2 + fonte} text-anchor="middle" class="sub" style={`font-size:${fonte - 1}px`}>{sub}</text>{/if}
-  <rect x={x - 2} y={y - Math.max(0, (36 - h) / 2)} width={w + 4} height={Math.max(h, 36)} class="toque" role="button" tabindex="0" aria-label={aria || rotulo} aria-pressed={ativa} onclick={onescolher} onkeydown={tecla} />
+  <rect x={x - Math.max(2, (aw - w) / 2)} y={y - Math.max(0, (ah - h) / 2)} width={Math.max(w + 4, aw)} height={Math.max(h, ah)} class="toque" role="button" tabindex="0" aria-label={aria || rotulo} aria-pressed={ativa} onclick={onescolher} onkeydown={tecla} />
 </g>
 
 <style>

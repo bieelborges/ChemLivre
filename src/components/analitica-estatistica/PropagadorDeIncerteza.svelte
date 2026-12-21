@@ -11,7 +11,8 @@
   // Props: descricao (obrigatório)
   // ============================================================
   import { INSTRUMENTOS, contribuicoesRelativas, fmt, formatarMedida, incertezaDeH } from '../../lib/analitica-estatistica';
-  import Passo from './Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
 
   interface Props {
     descricao: string;
@@ -60,10 +61,10 @@
 </script>
 
 <section class="propagador" data-area="quimiometria" aria-label="Propagação de incerteza">
-  <div class="abas" role="group" aria-label="Escolha o exemplo">
-    <button type="button" class="botao botao-secundario" aria-pressed={modo === 'titulacao'} onclick={() => (modo = 'titulacao')}>Titulação</button>
-    <button type="button" class="botao botao-secundario" aria-pressed={modo === 'ph'} onclick={() => (modo = 'ph')}>pH e [H⁺]</button>
-  </div>
+  <svg class="abas" viewBox="0 0 380 40" role="group" aria-label="Escolha o exemplo">
+    <FichaSvg x={2} y={4} w={180} h={30} rotulo="Titulação" ativa={modo === 'titulacao'} onescolher={() => (modo = 'titulacao')} />
+    <FichaSvg x={196} y={4} w={180} h={30} rotulo="pH e [H⁺]" ativa={modo === 'ph'} onescolher={() => (modo = 'ph')} />
+  </svg>
 
   {#if modo === 'titulacao'}
     <p class="equacao" aria-label="concentração igual a massa vezes volume da bureta, dividido por massa molar, volume do balão e volume da pipeta">
@@ -77,6 +78,11 @@
           <span class="trilho"><span class="barra" class:forte={domina} style:width={larg(it.relativa)}></span></span>
           <span class="valor">{pct(it.relativa)}</span>
         </div>
+        {#if it.nome === 'Balança'}
+          <div class="ajuste"><Regua bind:valor={iM} min={0} max={MASSAS.length - 1} rotulo="Massa pesada" falado={(v) => `${fmt(MASSAS[v], 2)} g`} marcas={MASSAS.map((_, i) => i)} /><span class="valor-ajuste">massa pesada: {fmt(massa, 2)} g</span></div>
+        {:else if it.nome === 'Bureta de 50 mL'}
+          <div class="ajuste"><Regua bind:valor={iV} min={0} max={VOLUMES.length - 1} rotulo="Volume na bureta" falado={(v) => `${VOLUMES[v]} mL`} marcas={VOLUMES.map((_, i) => i)} /><span class="valor-ajuste">volume gasto: {volume} mL</span></div>
+        {/if}
       {/each}
       <div class="linha total">
         <span class="nome">Total (em quadratura)</span>
@@ -87,10 +93,6 @@
     <p class="nota">
       Somar simplesmente daria {pct(comb.somaSimples)}; a raiz da soma dos quadrados dá {pct(comb.total)}, sempre pouco acima da maior contribuição.
     </p>
-    <div class="controles">
-      <Passo rotulo="Massa pesada" valor={`${fmt(massa, 2)} g`} indice={iM} total={MASSAS.length} aoMudar={(i) => (iM = i)} />
-      <Passo rotulo="Volume na bureta" valor={`${volume} mL`} indice={iV} total={VOLUMES.length} aoMudar={(i) => (iV = i)} />
-    </div>
     <p class="nota">Balança: s = 0,1 mg. Vidraria classe A: a tolerância do fabricante entra como estimativa de s (simplificação).</p>
   {:else}
     <p class="equacao">[H⁺] = 10<sup>−pH</sup> · s<sub>[H⁺]</sub>/[H⁺] = 2,303 · s<sub>pH</sub></p>
@@ -113,10 +115,8 @@
       </div>
     </div>
     <p class="leitura" aria-live="polite">Uma incerteza de ± {fmt(sPh, 2)} no pH vira ± {pct(h.sRelativo)} na concentração, em qualquer pH.</p>
-    <div class="controles">
-      <Passo rotulo="pH" valor={String(ph)} indice={iPh} total={PHS.length} aoMudar={(i) => (iPh = i)} />
-      <Passo rotulo="s do pH" valor={fmt(sPh, 2)} indice={iS} total={SPHS.length} aoMudar={(i) => (iS = i)} />
-    </div>
+    <div class="ajuste"><Regua bind:valor={iPh} min={0} max={PHS.length - 1} rotulo="pH" falado={(v) => `pH ${PHS[v]}`} marcas={PHS.map((_, i) => i)} /><span class="valor-ajuste">pH: {ph}</span></div>
+    <div class="ajuste"><Regua bind:valor={iS} min={0} max={SPHS.length - 1} rotulo="s do pH" falado={(v) => fmt(SPHS[v], 2)} marcas={SPHS.map((_, i) => i)} /><span class="valor-ajuste">s do pH: {fmt(sPh, 2)}</span></div>
   {/if}
 </section>
 
@@ -257,5 +257,21 @@
     .intervalo {
       transition: width 0.2s ease, left 0.2s ease;
     }
+  }
+  .ajuste {
+    display: grid;
+    gap: 0;
+    max-width: 30rem;
+  }
+  .valor-ajuste {
+    font-family: var(--fonte-mono);
+    font-size: var(--tamanho-rotulo);
+    color: var(--texto-secundario);
+    margin-left: 14px;
+  }
+  svg.abas {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
   }
 </style>

@@ -50,8 +50,10 @@
   .trilha { position: absolute; inset: 20px 0 auto 0; height: 4px; background: var(--borda); border-radius: 2px; }
   .cheia { height: 100%; background: var(--area, var(--destaque)); border-radius: 2px; }
   .marca { position: absolute; top: 15px; width: 2px; height: 14px; background: var(--texto-secundario); transform: translateX(-1px); }
-  .alca { position: absolute; top: 10px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--superficie); border: 3px solid var(--area, var(--destaque)); cursor: grab; box-sizing: border-box; }
+  .alca { position: absolute; top: 0; width: 44px; height: 44px; margin-left: -22px; background: none; cursor: grab; box-sizing: border-box; }
+  .alca::after { content: ''; position: absolute; inset: 10px; border-radius: 50%; background: var(--superficie); border: 3px solid var(--area, var(--destaque)); box-sizing: border-box; }
   .off { opacity: 0.4; pointer-events: none; }
   .alca:active { cursor: grabbing; }
-  .alca:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 3px; }
+  .alca:focus-visible { outline: none; }
+  .alca:focus-visible::after { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 3px; }
 </style>

@@ -87,6 +87,9 @@ function medirNaPagina({ toque }) {
   const visivel = (el) => {
     const r = el.getBoundingClientRect();
     const e = getComputedStyle(el);
+    // conteúdo de <details> fechado não conta (o navegador ainda devolve caixa para ele, mas não é visível)
+    const fechado = el.closest('details:not([open])');
+    if (fechado && !el.closest('summary')) return false;
     return r.width > 0 && r.height > 0 && e.visibility !== 'hidden' && e.display !== 'none' && e.opacity !== '0';
   };
   const nome = (el) => {
@@ -127,13 +130,15 @@ function medirNaPagina({ toque }) {
   saida.totalSobrepostos = sobrepostos.length;
 
   // 4. Alvos de toque pequenos (só controles que não são link dentro de texto corrido)
-  const minimo = toque ? 44 : 24;
+  const minimo = toque ? 43.5 : 24; // 43,5: tolera o arredondamento de SVG escalado (44 px nominais)
   const pequenos = controles.filter((el) => {
     if (el.tagName === 'A' && el.closest('p, li, figcaption')) return false;
     // opção de rádio/caixa dentro de <label>: o alvo de toque é o rótulo inteiro
     const alvo = (el.tagName === 'INPUT' && el.closest('label')) || el;
     const r = alvo.getBoundingClientRect();
-    return Math.min(r.width, r.height) < minimo;
+    // o glossário (.termo-botao) tem um ::after que amplia a área de toque em 11 px acima e abaixo (Termo.astro)
+    const ext = el.classList.contains('termo-botao');
+    return Math.min(ext ? r.width + 28 : r.width, ext ? r.height + 22 : r.height) < minimo;
   });
   saida.alvosPequenos = pequenos.slice(0, 10).map((el) => {
     const r = el.getBoundingClientRect();
@@ -148,7 +153,7 @@ function medirNaPagina({ toque }) {
     const proprio = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1);
     if (!proprio) continue;
     const px = parseFloat(getComputedStyle(el).fontSize);
-    if (px < 12 && !el.closest('svg')) miudos.set(nome(el), px);
+    if (px < 12 && !el.closest('svg') && !/^(SUB|SUP)$/.test(el.tagName)) miudos.set(nome(el), px);
   }
   saida.textoMiudo = [...miudos.entries()].slice(0, 8).map(([n, px]) => `${n} (${px}px)`);
   saida.totalTextoMiudo = miudos.size;

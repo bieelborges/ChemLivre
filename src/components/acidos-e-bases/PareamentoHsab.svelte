@@ -179,7 +179,7 @@
 <svelte:window onpointermove={aoMover} onpointerup={aoSoltar} />
 
 <div data-area="acidos" class="raiz">
-<section class="pareamento cartao" aria-label="Pareamento duro e mole">
+<section class="pareamento cartao" aria-label={modo === 'explorar' ? 'Pareamento duro e mole: explorar' : `Pareamento duro e mole: ${modo}`}>
   <p class="instrucao">
     {#if modo === 'prever'}
       Escolha um ácido e uma base e <strong>aposte</strong> antes de ver: eles combinam?

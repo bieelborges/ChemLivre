@@ -8,6 +8,7 @@
   // Fonte do roteiro: Skoog, Seção 7B (p. 155–159) e 7C (p. 162). Não-rejeitar H0 não prova que as médias são iguais (p. 158–159).
   // Química: testeF e testeTDuasMediasResumo (src/lib/analitica-estatistica.ts). Props: descricao (obrigatório)
   // ============================================================
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { CASOS, fmt, testeF, testeTDuasMediasResumo } from '../../lib/analitica-estatistica';
 
   interface Props {
@@ -100,7 +101,7 @@
 </script>
 
 <section class="fluxo" data-area="quimiometria" aria-label="Fluxograma de comparação de métodos">
-  <svg viewBox="0 0 360 470" class="desenho" role="img" aria-label={descricaoDesenho}>
+  <svg viewBox="0 0 360 470" class="desenho" role="group" aria-label={descricaoDesenho}>
     <defs>
       <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ponta" /></marker>
       <marker id="seta-forte" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ponta forte" /></marker>
@@ -118,12 +119,37 @@
     <polyline points="210,366 210,392 280,392 280,404" class:aresta={true} class:ativa={arestaAtiva.e9} marker-end={arestaAtiva.e9 ? 'url(#seta-forte)' : 'url(#seta)'} />
 
     <!-- rótulos sim/não nas arestas -->
-    <text x="120" y="88" class="sn" text-anchor="middle">sim</text>
-    <text x="238" y="88" class="sn" text-anchor="middle">não</text>
-    <text x="226" y="182" class="sn" text-anchor="middle">sim</text>
-    <text x="306" y="182" class="sn" text-anchor="middle">não</text>
-    <text x="118" y="388" class="sn" text-anchor="middle">sim</text>
-    <text x="250" y="388" class="sn" text-anchor="middle">não</text>
+    <!-- rótulos sim/não: viram fichas tocáveis na decisão atual -->
+    {#if atual === 'D1'}
+      <FichaSvg x={96} y={71} w={48} h={24} rotulo="sim" aria="sim: {pergunta?.texto}" onescolher={() => responder(true)} />
+    {:else}
+      <text x="120" y="88" class="sn" text-anchor="middle">sim</text>
+    {/if}
+    {#if atual === 'D1'}
+      <FichaSvg x={214} y={71} w={48} h={24} rotulo="não" aria="não: {pergunta?.texto}" onescolher={() => responder(false)} />
+    {:else}
+      <text x="238" y="88" class="sn" text-anchor="middle">não</text>
+    {/if}
+    {#if atual === 'D2'}
+      <FichaSvg x={202} y={165} w={48} h={24} rotulo="sim" aria="sim: {pergunta?.texto}" onescolher={() => responder(true)} />
+    {:else}
+      <text x="226" y="182" class="sn" text-anchor="middle">sim</text>
+    {/if}
+    {#if atual === 'D2'}
+      <FichaSvg x={282} y={165} w={48} h={24} rotulo="não" aria="não: {pergunta?.texto}" onescolher={() => responder(false)} />
+    {:else}
+      <text x="306" y="182" class="sn" text-anchor="middle">não</text>
+    {/if}
+    {#if atual === 'D3'}
+      <FichaSvg x={94} y={371} w={48} h={24} rotulo="sim" aria="sim: {pergunta?.texto}" onescolher={() => responder(true)} />
+    {:else}
+      <text x="118" y="388" class="sn" text-anchor="middle">sim</text>
+    {/if}
+    {#if atual === 'D3'}
+      <FichaSvg x={226} y={371} w={48} h={24} rotulo="não" aria="não: {pergunta?.texto}" onescolher={() => responder(false)} />
+    {:else}
+      <text x="250" y="388" class="sn" text-anchor="middle">não</text>
+    {/if}
 
     <!-- D1 -->
     <g class={classe(noAtivo.D1, atual === 'D1')}>
@@ -177,19 +203,16 @@
   <div class="painel">
     {#if pergunta}
       <p class="pergunta" aria-live="polite"><strong>{pergunta.texto}</strong></p>
-      <div class="botoes">
-        <button type="button" class="botao botao-area" onclick={() => responder(true)}>Sim</button>
-        <button type="button" class="botao botao-area" onclick={() => responder(false)}>Não</button>
-      </div>
+      <p class="nota">Toque em <strong>sim</strong> ou <strong>não</strong> na seta do fluxograma.</p>
     {:else}
       <p class="pergunta" aria-live="polite"><strong>Caminho completo.</strong> {tRejeita ? 'Diferença real.' : 'Sem diferença detectável.'}</p>
     {/if}
     <p class="nota" aria-live="polite">{nota}</p>
-    <div class="botoes">
-      <button type="button" class="botao botao-secundario" onclick={() => rodarExemplo('F')}>Exemplo 7.8: teste F</button>
-      <button type="button" class="botao botao-secundario" onclick={() => rodarExemplo('t')}>Exemplo 7.6: dois toneis</button>
-      <button type="button" class="botao botao-secundario" onclick={recomecar}>Recomeçar</button>
-    </div>
+    <svg class="fichas" viewBox="0 0 380 40" role="group" aria-label="Exemplos do livro">
+      <FichaSvg x={2} y={4} w={128} h={30} rotulo="Ex. 7.8: teste F" aria="Exemplo 7.8: teste F" ativa={exemplo === 'F'} onescolher={() => rodarExemplo('F')} />
+      <FichaSvg x={136} y={4} w={128} h={30} rotulo="Ex. 7.6: dois toneis" aria="Exemplo 7.6: dois toneis" ativa={exemplo === 't'} onescolher={() => rodarExemplo('t')} />
+      <FichaSvg x={270} y={4} w={108} h={30} rotulo="Recomeçar" onescolher={recomecar} />
+    </svg>
   </div>
 </section>
 
@@ -273,5 +296,10 @@
   .botao:focus-visible {
     outline: var(--contorno-foco, 2px) solid var(--destaque);
     outline-offset: 2px;
+  }
+  svg.fichas {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
   }
 </style>

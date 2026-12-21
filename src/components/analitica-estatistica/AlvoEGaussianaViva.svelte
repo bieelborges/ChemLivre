@@ -25,7 +25,8 @@
     intervaloDeResumo,
     normaisPadrao,
   } from '../../lib/analitica-estatistica';
-  import Passo from './Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
 
   interface Props {
     descricao: string;
@@ -83,7 +84,8 @@
   const Y_EIXO = 190;
   const Y_PONTOS = 268;
   const Y_IC = 322;
-  const ALTURA = 346;
+  const Y_FICHAS = 346;
+  const ALTURA = 384;
   const x = (v: number) => ML + ((Math.min(X1, Math.max(X0, v)) - X0) / (X1 - X0)) * (W - ML - MR);
   const dxFaixa = $derived(((W - ML - MR) * LARG_FAIXA) / (X1 - X0));
   const picoCurva = $derived(densidadeNormal(mediaPop, mediaPop, sCurva));
@@ -99,6 +101,40 @@
     return d;
   });
   const marcasX = [9.96, 9.98, 10.0, 10.02, 10.04];
+
+  // ---------- alças arrastáveis no desenho ----------
+  let svgEl: SVGSVGElement | undefined = $state();
+  let arrastando = $state<'vies' | 'disp' | null>(null);
+  const valorDoX = (clientX: number) => {
+    const r = svgEl!.getBoundingClientRect();
+    return X0 + ((clientX - r.left - ML) / (W - ML - MR)) * (X1 - X0);
+  };
+  const maisPerto = (lista: number[], v: number) => lista.reduce((melhor, c, i) => (Math.abs(c - v) < Math.abs(lista[melhor] - v) ? i : melhor), 0);
+  function mover(ev: PointerEvent) {
+    if (!arrastando) return;
+    const v = valorDoX(ev.clientX);
+    if (arrastando === 'vies') iVies = maisPerto(VIESES, v - REFERENCIA_PIPETA);
+    else iDisp = maisPerto(DISPERSOES, Math.abs(v - mediaPop));
+  }
+  function pegar(qual: 'vies' | 'disp', ev: PointerEvent) {
+    arrastando = qual;
+    (ev.currentTarget as Element).setPointerCapture(ev.pointerId);
+    mover(ev);
+  }
+  function teclaVies(ev: KeyboardEvent) {
+    const d = ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' ? -1 : 0;
+    if (!d) return;
+    ev.preventDefault();
+    iVies = Math.max(0, Math.min(VIESES.length - 1, iVies + d));
+  }
+  function teclaDisp(ev: KeyboardEvent) {
+    const d = ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 1 : ev.key === 'ArrowLeft' || ev.key === 'ArrowDown' ? -1 : 0;
+    if (!d) return;
+    ev.preventDefault();
+    iDisp = Math.max(0, Math.min(DISPERSOES.length - 1, iDisp + d));
+  }
+  const xDisp = $derived(mediaPop + sPop);
+  const yDisp = $derived(y(densidadeNormal(xDisp, mediaPop, sCurva)));
 
   // ---------- prever: dobrar N ----------
   const podeDobrar = $derived(!doLivro && nSim * 2 <= 50);
@@ -135,7 +171,7 @@
 
 <section class="alvo" data-area="quimiometria" aria-label="Alvo e curva normal">
   <div class="quadro" bind:clientWidth={largura}>
-    <svg width={W} height={ALTURA} viewBox={`0 0 ${W} ${ALTURA}`} role="img" aria-label={descricaoDesenho}>
+    <svg bind:this={svgEl} width={W} height={ALTURA} viewBox={`0 0 ${W} ${ALTURA}`} role="group" aria-label={descricaoDesenho} onpointermove={mover} onpointerup={() => (arrastando = null)} onpointercancel={() => (arrastando = null)}>
       <!-- histograma -->
       {#each barras as b, i (i)}
         {#if b.dens > 0}
@@ -167,6 +203,22 @@
       <line x1={x(ic.inferior)} x2={x(ic.inferior)} y1={Y_IC - 6} y2={Y_IC + 6} class="ic" />
       <line x1={x(ic.superior)} x2={x(ic.superior)} y1={Y_IC - 6} y2={Y_IC + 6} class="ic" />
       <rect x={x(media) - 4} y={Y_IC - 4} width="8" height="8" class="ic-centro" />
+      <!-- alças: viés (pico da curva, arrasta de lado) e dispersão (flanco, arrasta de lado) -->
+      {#if !doLivro}
+        <g class="alca" class:ativa={arrastando === 'vies'}>
+          <circle cx={x(mediaPop)} cy={y(picoCurva)} r="9" class="alca-bola" />
+          <text x={x(mediaPop)} y={y(picoCurva) - 14} text-anchor="middle" class="rotulo halo">viés: arraste</text>
+          <circle cx={x(mediaPop)} cy={y(picoCurva)} r="27" class="toque" role="slider" tabindex="0" aria-label="Viés (erro sistemático)" aria-valuemin={VIESES[0]} aria-valuemax={VIESES[VIESES.length - 1]} aria-valuenow={vies} aria-valuetext={`${vies > 0 ? '+' : ''}${fmt(vies, 3)} mL`} onpointerdown={(e) => pegar('vies', e)} onkeydown={teclaVies} />
+        </g>
+        <g class="alca" class:ativa={arrastando === 'disp'}>
+          <circle cx={x(xDisp)} cy={yDisp} r="9" class="alca-bola" />
+          <text x={x(xDisp) + 14} y={yDisp - 6} text-anchor="start" class="rotulo halo">s = {fmt(sPop, 3)}</text>
+          <circle cx={x(xDisp)} cy={yDisp} r="27" class="toque" role="slider" tabindex="0" aria-label="Dispersão s (erro aleatório)" aria-valuemin={DISPERSOES[0]} aria-valuemax={DISPERSOES[DISPERSOES.length - 1]} aria-valuenow={sPop} aria-valuetext={`${fmt(sPop, 3)} mL`} onpointerdown={(e) => pegar('disp', e)} onkeydown={teclaDisp} />
+        </g>
+      {/if}
+      <!-- fichas -->
+      <FichaSvg x={ML} y={Y_FICHAS} w={150} h={30} rotulo="Nova amostra" aria="Nova amostra: sortear outras pipetagens" onescolher={() => { if (!doLivro) novaAmostra(); }} ativa={false} />
+      <FichaSvg x={ML + 162} y={Y_FICHAS} w={Math.min(210, W - ML - MR - 162)} h={30} rotulo="50 pipetagens do livro" aria="Carregar as 50 pipetagens do livro (Skoog, Tab. 6.3)" ativa={doLivro} onescolher={alternarLivro} />
     </svg>
     <ul class="chave" aria-hidden="true">
       <li><span class="amostra cheia"></span> valor de referência</li>
@@ -179,32 +231,28 @@
   <p class="veredito" aria-live="polite">{veredito}</p>
 
   <div class="controles">
-    <Passo rotulo="Viés (erro sistemático)" valor={`${vies > 0 ? '+' : ''}${fmt(vies, 3)} mL`} indice={iVies} total={VIESES.length} aoMudar={(i) => (iVies = i)} desativado={doLivro} />
-    <Passo rotulo="Dispersão s (erro aleatório)" valor={`${fmt(sPop, 3)} mL`} indice={iDisp} total={DISPERSOES.length} aoMudar={(i) => (iDisp = i)} desativado={doLivro} />
-    <Passo rotulo="Réplicas N" valor={String(n)} indice={iN} total={REPLICATAS.length} aoMudar={(i) => ((iN = i), (palpite = null))} desativado={doLivro} />
-    <div class="botoes">
-      <button type="button" class="botao botao-area" onclick={novaAmostra} disabled={doLivro}>Nova amostra</button>
-      <button type="button" class="botao botao-secundario" aria-pressed={doLivro} onclick={alternarLivro}>
-        {doLivro ? 'Voltar à simulação' : 'Carregar as 50 pipetagens do livro'}
-      </button>
-    </div>
+    <p class="nota">Arraste a bolinha do pico para deslocar a média (viés) e a do flanco para alargar a curva (dispersão); no teclado, use as setas.</p>
+    <Regua bind:valor={iN} min={0} max={REPLICATAS.length - 1} rotulo="Réplicas N" falado={(v) => `N = ${REPLICATAS[v]}`} marcas={REPLICATAS.map((_, i) => i)} onmudou={() => (palpite = null)} desativado={doLivro} />
+    <p class="nota">Réplicas N = {n}</p>
   </div>
 
   <div class="prever" role="group" aria-label="Prever antes de ver">
     <p class="pergunta">
-      Prever: dobrando N{#if podeDobrar} de {nSim} para {nSim * 2}{/if}, a margem do intervalo cai...
+      Prever: dobrando N{#if podeDobrar}{' '}de {nSim} para {nSim * 2}{/if}, a margem do intervalo cai...
     </p>
-    <div class="botoes">
-      <button type="button" class="botao botao-secundario" aria-pressed={palpite === 'metade'} disabled={!podeDobrar} onclick={() => (palpite = 'metade')}>pela metade (÷ 2)</button>
-      <button type="button" class="botao botao-secundario" aria-pressed={palpite === 'raiz2'} disabled={!podeDobrar} onclick={() => (palpite = 'raiz2')}>por √2 (÷ 1,41)</button>
-    </div>
+    <svg class="fichas-prever" viewBox="0 0 380 40" role="group" aria-label="Palpite">
+      <FichaSvg x={2} y={4} w={180} h={30} rotulo="pela metade (÷ 2)" ativa={palpite === 'metade'} onescolher={() => podeDobrar && (palpite = 'metade')} />
+      <FichaSvg x={196} y={4} w={180} h={30} rotulo="por √2 (÷ 1,41)" ativa={palpite === 'raiz2'} onescolher={() => podeDobrar && (palpite = 'raiz2')} />
+    </svg>
     {#if !podeDobrar}
       <p class="nota">{doLivro ? 'Volte à simulação para prever.' : 'Escolha N até 25 para poder dobrar.'}</p>
     {:else if palpite}
       <p class="resposta" aria-live="polite">
         {palpite === 'raiz2' ? 'Isso.' : 'Não.'}
         A margem foi de ± {fmt(margemAtual, 4)} para ± {fmt(margemDobro, 4)} mL: dividida por {fmt(razao, 2)}, perto de √2 = 1,41 (com poucas réplicas passa um pouco disso, porque t também diminui).
-        <button type="button" class="botao botao-area" onclick={dobrar}>Ver com N = {nSim * 2}</button>
+        <svg class="fichas-prever" viewBox="0 0 380 40" role="group" aria-label="Ver com N dobrado">
+          <FichaSvg x={2} y={4} w={200} h={30} rotulo={`Ver com N = ${nSim * 2}`} onescolher={dobrar} />
+        </svg>
       </p>
     {/if}
   </div>
@@ -355,6 +403,34 @@
     display: grid;
     gap: var(--espaco-2);
     justify-items: start;
+  }
+  .halo {
+    paint-order: stroke;
+    stroke: var(--superficie);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .alca-bola {
+    fill: var(--superficie);
+    stroke: var(--area);
+    stroke-width: 3;
+  }
+  .ativa .alca-bola {
+    fill: var(--area-suave);
+  }
+  .toque {
+    fill: transparent;
+    cursor: grab;
+    touch-action: none;
+  }
+  .toque:focus-visible {
+    outline: var(--contorno-foco, 2px) solid var(--destaque);
+    outline-offset: 2px;
+  }
+  .fichas-prever {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
   }
   @media (prefers-reduced-motion: no-preference) {
     .barra,

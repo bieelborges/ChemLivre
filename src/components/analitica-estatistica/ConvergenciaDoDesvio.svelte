@@ -9,7 +9,7 @@
   // ============================================================
   import GraficoSVG from '../visuais/GraficoSVG.svelte';
   import { RESUMO_PIPETAGENS, estatisticasBasicas, fmt, formatarMedida, normaisPadrao } from '../../lib/analitica-estatistica';
-  import Passo from './Passo.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
 
   interface Props {
     descricao: string;
@@ -50,12 +50,14 @@
     {descricao}
   />
   <div class="painel">
-    <Passo rotulo="Réplicas N" valor={String(NS[iN])} indice={iN} total={NS.length} aoMudar={(i) => (iN = i)} />
+    <p class="nota">Toque num ponto do gráfico para escolher N (setas do teclado também): N = {NS[iN]}.</p>
     <p class="leitura" aria-live="polite">
       ν = N − 1 = {e.gl} · s = {fmt(e.s, 4)} mL · CV = {fmt(e.cv, 3)}%<br />
       x̄ ± s = {formatarMedida(e.media, e.s)} mL
     </p>
-    <button type="button" class="botao botao-area" onclick={() => (semente += 1)}>Nova amostra</button>
+    <svg class="fichas" viewBox="0 0 200 40" role="group" aria-label="Sortear">
+      <FichaSvg x={2} y={4} w={170} h={30} rotulo="Nova amostra" aria="Nova amostra: sortear outras réplicas" onescolher={() => (semente += 1)} />
+    </svg>
   </div>
 </div>
 
@@ -78,11 +80,14 @@
     line-height: var(--linha-formula);
     color: var(--texto);
   }
-  .botao {
-    justify-self: start;
+  .nota {
+    margin: 0;
+    font-size: var(--tamanho-rotulo);
+    line-height: var(--linha-rotulo);
+    color: var(--texto-secundario);
   }
-  .botao:focus-visible {
-    outline: var(--contorno-foco, 2px) solid var(--destaque);
-    outline-offset: 2px;
+  .fichas {
+    width: 200px;
+    height: 40px;
   }
 </style>

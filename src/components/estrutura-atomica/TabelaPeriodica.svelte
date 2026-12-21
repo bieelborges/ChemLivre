@@ -556,7 +556,7 @@
     top: 2px;
     left: 4px;
     font-family: var(--fonte-mono);
-    font-size: 0.625rem; /* 10 px: só o número atômico, pequeno de propósito */
+    font-size: 0.75rem; /* 12 px: número atômico */
     line-height: 1;
   }
   .simbolo {

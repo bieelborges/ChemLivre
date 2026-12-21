@@ -289,7 +289,7 @@
             onkeydown={(ev) => tecla(ev, k, i)}
             onfocus={() => (foco = { s: k, i })}
           >
-            <circle class="alvo-toque" r="16" />
+            <circle class="alvo-toque" r="22" />
             {#if temValor}
               {#if p.destaque}<circle class="anel" r="11" />{/if}
               <path class="marcador" d={forma(e.marcador)} />

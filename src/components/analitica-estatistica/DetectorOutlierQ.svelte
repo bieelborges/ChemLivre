@@ -10,7 +10,7 @@
   // Props: descricao (obrigatório)
   // ============================================================
   import { CASOS, fmt, qDoExtremo, type Nivel } from '../../lib/analitica-estatistica';
-  import Passo from './Passo.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
 
   interface Props {
     descricao: string;
@@ -55,7 +55,7 @@
 
 <section class="detector" data-area="quimiometria" aria-label="Teste Q de Dixon">
   <div class="regua" bind:clientWidth={largura}>
-    <svg width={W} height="204" viewBox={`0 0 ${W} 204`} role="img" aria-label={descricaoDesenho}>
+    <svg width={W} height="334" viewBox={`0 0 ${W} 334`} role="group" aria-label={descricaoDesenho}>
       <line x1={ML} x2={W - ML} y1={Y_REGUA} y2={Y_REGUA} class="eixo-linha" />
       {#each marcas as m (m)}
         <line x1={x(m)} x2={x(m)} y1={Y_REGUA} y2={Y_REGUA + 5} class="eixo-linha" />
@@ -88,6 +88,17 @@
         <rect x={ML} y="164" width={qx(1) - ML} height="14" class="medidor" />
         <text x={ML} y="158" class="rotulo-eixo">Q: de 0 a 1</text>
       {/if}
+      <!-- nível de confiança -->
+      <text x={ML} y="218" class="rotulo-eixo">Confiança</text>
+      {#each NIVEIS as n, i (n)}
+        <FichaSvg x={ML + 80 + i * 78} y={202} w={70} h={30} rotulo={`${n}%`} aria={`Nível de confiança ${n}%`} ativa={nivel === n} onescolher={() => (nivel = n)} />
+      {/each}
+      <!-- último valor hipotético -->
+      <text x={ML} y="262" class="rotulo-eixo">E se o último valor fosse…</text>
+      {#each ULTIMOS as u, i (u)}
+        {@const fw = (W - ML - MR - 5 * 6) / 6}
+        <FichaSvg x={ML + i * (fw + 6)} y={272} w={fw} h={44} rotulo={fmt(u, 2)} sub={i === 2 ? 'livro' : ''} aria={`Último valor ${fmt(u, 2)}${i === 2 ? ' (do livro)' : ''}`} ativa={iUltimo === i} onescolher={() => (iUltimo = i)} />
+      {/each}
     </svg>
     <!-- botões reais sobre os dois extremos: foco, toque e teclado de graça -->
     {#each [{ v: ord[0], l: 'baixo' as const, nome: 'menor' }, { v: ord[ord.length - 1], l: 'alto' as const, nome: 'maior' }] as b (b.l)}
@@ -106,15 +117,6 @@
 
   <p class="leitura" aria-live="polite">{veredito}</p>
 
-  <div class="controles">
-    <div class="niveis" role="group" aria-label="Nível de confiança">
-      <span class="nome">Confiança</span>
-      {#each NIVEIS as n (n)}
-        <button type="button" class="botao botao-secundario" aria-pressed={nivel === n} onclick={() => (nivel = n)}>{n}%</button>
-      {/each}
-    </div>
-    <Passo rotulo="E se o último valor fosse…" valor={`${fmt(ULTIMOS[iUltimo], 2)}${iUltimo === 2 ? ' (livro)' : ''}`} indice={iUltimo} total={ULTIMOS.length} aoMudar={(i) => (iUltimo = i)} />
-  </div>
 </section>
 
 <style>

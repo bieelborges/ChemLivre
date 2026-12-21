@@ -59,7 +59,8 @@
         {#if modo === 'inibicao' && tipo !== 'nenhum'}<polyline points={polilinha(ctl, fx, fy)} class="curva sec" />{/if}
         <polyline points={polilinha(pts, fx, fy)} class="curva" />
         <circle cx={fx(ap.kmAp)} cy={fy(ap.vmaxAp / 2)} r="4" class="ponto" />
-        <circle cx={fx(km)} cy={fy(vmax / 2)} r="11" class="alca" role="slider" tabindex="0" aria-label="Alça de Km e Vmax" aria-valuetext={`Km ${fmt(km, 1)} micromolar, Vmax ${fmt(vmax, 0)} micromolar por segundo`} aria-valuenow={km}
+        <circle cx={fx(km)} cy={fy(vmax / 2)} r="11" class="alca" aria-hidden="true" />
+        <circle cx={fx(km)} cy={fy(vmax / 2)} r="27" fill="transparent" style="cursor:grab;touch-action:none" role="slider" tabindex="0" aria-label="Alça de Km e Vmax" aria-valuetext={`Km ${fmt(km, 1)} micromolar, Vmax ${fmt(vmax, 0)} micromolar por segundo`} aria-valuenow={km}
           onpointerdown={(e) => { (e.currentTarget as Element).setPointerCapture(e.pointerId); }} onpointermove={(e) => { if (e.buttons) arrastar(e); }} onkeydown={teclas} />
         <text x={fx(km)} y={fy(vmax / 2) + 24} text-anchor="middle" class="rot">arraste</text>
         <text x={W - 8} y={fy(ap.vmaxAp) - 4} text-anchor="end" class="rot">Vmax{tipo === 'nenhum' || modo === 'basico' ? '' : ' ap'} = {fmt(ap.vmaxAp, 0)}</text>

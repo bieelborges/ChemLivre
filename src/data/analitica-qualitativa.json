@@ -1,0 +1,32 @@
+{
+  "_leia": "Dados do módulo 4 da trilha Analítica (Análise qualitativa: marcha sistemática). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia do acervo em espanhol, páginas dos cabeçalhos); mapa em docs/fontes/analitica-qualitativa.md. Os valores de Kps e log β vêm do mapa de fontes (Ap. 2 e 4 do Fund8); o Kps do CdS (1×10⁻²⁷) foi reconferido no texto do Cap. 11. Pendente: reconferir cada Kps contra a página impressa antes de tirar o módulo do estado 'ia'.",
+  "sulfeto": {
+    "fonte": "Fund8, Seção 11C.2 e Eq. 11.42, p. 304–307 (H2S saturado 0,10 mol/L; K1·K2 = 1,2×10⁻²¹)",
+    "revisao": "ia",
+    "k1k2": 1.2e-21,
+    "c_h2s": 0.1
+  },
+  "sulfetos": {
+    "fonte": "Fund8, Ap. 2, p. A-8 (Kps clássicos, 25 °C; ZnS na forma β); CdS reconferido no Cap. 11",
+    "revisao": "ia",
+    "itens": [
+      { "id": "CuS", "cation": "Cu²⁺", "ksp": 8e-37, "grupo": "II", "cor": "preto" },
+      { "id": "PbS", "cation": "Pb²⁺", "ksp": 3e-28, "grupo": "II", "cor": "preto" },
+      { "id": "CdS", "cation": "Cd²⁺", "ksp": 1e-27, "grupo": "II", "cor": "amarelo" },
+      { "id": "ZnS", "cation": "Zn²⁺", "ksp": 3e-23, "grupo": "III", "cor": "branco" },
+      { "id": "FeS", "cation": "Fe²⁺", "ksp": 8e-19, "grupo": "III", "cor": "preto" },
+      { "id": "MnS", "cation": "Mn²⁺", "ksp": 3e-11, "grupo": "III", "cor": "rosa" }
+    ]
+  },
+  "ph_de_grupo": {
+    "fonte": "Fund8, Seção 11C.2, p. 305–307 e Tab. 30.3, p. 920 (marcha clássica: pH 0,5 para o grupo II e pH 9 para o grupo III)",
+    "revisao": "ia",
+    "grupo_II": 0.5,
+    "grupo_III": 9
+  },
+  "limite_precipitacao_quantitativa": {
+    "fonte": "Convenção didática nossa: 99,9 % do cátion retirado da solução (sobra ≤ 0,1 %); o livro não fixa um número único",
+    "revisao": "ia",
+    "fracao": 0.999
+  }
+}

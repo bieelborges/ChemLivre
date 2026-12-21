@@ -417,7 +417,7 @@
   .h,
   .formula {
     font-family: var(--fonte-mono);
-    font-size: clamp(0.62rem, calc(var(--lado) * var(--fator) * 0.075), 1rem);
+    font-size: clamp(0.75rem, calc(var(--lado) * var(--fator) * 0.075), 1rem);
     line-height: 1.1;
   }
   .item.quiral-sim {

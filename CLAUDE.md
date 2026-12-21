@@ -23,7 +23,7 @@
 - **Nada de copiar** livro, apostila, figura ou questão de prova: escreva com **palavras próprias** e **cite livro, edição e página impressa** (ou URL oficial). Valor sem fonte → `[PENDENTE_FONTE]`, nunca invente.
 - **Estado de revisão:** tudo criado por IA recebe `"revisao": "ia"` (nunca `comunidade` nem `autor`). O teste `src/lib/revisao.test.ts` reprova dado sem fonte.
 - **Commits:** sem `Co-Authored-By`, sem rodapé de IA e usando e-mail *noreply* do GitHub.
-- **Áreas protegidas:** `/sobre` é texto do Gabriel (não reescreva sem pedido); **"Reportar erro"** fica **só no rodapé**; módulos novos entram `estado: em-breve` até conferência em `docs/revisoes/ROTEIRO_CONFERENCIA.md`.
+- **Áreas protegidas:** `/sobre` é texto do Gabriel (não reescreva sem pedido); **"Reportar erro"** fica **só no rodapé**; módulos novos entram `estado: disponivel` (decisão de 21/12/2026: conferência depois, com sugestões dos estudantes; bancadas e equipamentos seguem `em-breve` até a conferência em `docs/revisoes/ROTEIRO_CONFERENCIA.md`).
 
 ## 4. Interface e módulos "visual primeiro"
 - **Tokens oficiais:** use só `chem-livre-marca/tokens.css` (claro e escuro com contraste ≥ 4,5:1; `--destaque` é a única cor de ação; cores de área só em etiquetas/ícones/botões da área).

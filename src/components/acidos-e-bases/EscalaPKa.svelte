@@ -494,7 +494,7 @@
     align-items: center;
     gap: var(--espaco-2);
     width: 100%;
-    min-height: 2rem;
+    min-height: 2.75rem;
     padding: 0 var(--espaco-1);
     text-align: left;
     background: none;

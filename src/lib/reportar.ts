@@ -16,6 +16,7 @@ export const CATEGORIAS = [
   { id: 'texto', rotulo: 'Erro de texto (ortografia, clareza)', curto: 'Texto' },
   { id: 'fonte', rotulo: 'Fonte ou referência (falta, errada, sem página)', curto: 'Fonte' },
   { id: 'tecnico', rotulo: 'Problema técnico (visual, interação, celular)', curto: 'Técnico' },
+  { id: 'sugestao', rotulo: 'Sugestão de melhoria (explicação, figura, exercício)', curto: 'Sugestão' },
   { id: 'outro', rotulo: 'Outro assunto', curto: 'Outro' },
 ] as const;
 
@@ -32,7 +33,7 @@ export interface Relato {
 const MAX_TEXTO = 3000;
 
 export function montarRelato(r: Relato): { titulo: string; corpo: string } {
-  const cat = CATEGORIAS.find((c) => c.id === r.categoria) ?? CATEGORIAS[4];
+  const cat = CATEGORIAS.find((c) => c.id === r.categoria) ?? CATEGORIAS[CATEGORIAS.length - 1];
   const texto = r.texto.trim().slice(0, MAX_TEXTO);
   let caminho = r.pagina;
   try {
