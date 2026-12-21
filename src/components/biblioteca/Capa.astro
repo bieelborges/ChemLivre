@@ -2,8 +2,10 @@
 // Capa.astro — capa de livro em "tecido" (cor por período), desenhada em CSS.
 import type { Obra } from '../../lib/biblioteca';
 import { periodos } from '../../lib/biblioteca';
-interface Props { obra: Obra; grande?: boolean }
+interface Props { obra?: Obra; titulo?: string; autor?: string; rotulo?: string; tecido?: number; grande?: boolean }
 const { obra, grande = false } = Astro.props;
+const titulo = obra?.titulo ?? Astro.props.titulo ?? '';
+const rotulo = obra ? `Nº ${obra.n}` : (Astro.props.rotulo ?? '');
 // Tecidos: [fundo, texto, filete]. Contraste do texto ≥ 4,5:1 em todos.
 const TECIDOS = [
   ['#5A3A22', '#F4EBDD', '#D9B25F'], // Antiguidade e alquimia — couro
@@ -14,13 +16,18 @@ const TECIDOS = [
   ['#26231F', '#F1ECE2', '#C9A65A'], // Átomos e leis — preto
   ['#2E4A4F', '#EEF3F2', '#D2B36B'], // Tabela periódica — petróleo
   ['#3E2A4D', '#F2EDF6', '#D2B36B'], // Radioatividade — púrpura
+  ['#243A5E', '#EEF1F7', '#D2B36B'], // Inorgânica básica — azul
+  ['#6B3A1F', '#F6ECE3', '#E0B870'], // complementar — terracota
+  ['#ECE6D6', '#2A2418', '#7A5C1E'], // artigos — papel
+  ['#2F4A36', '#EEF4EF', '#D2B36B'], // laboratório — verde-garrafa
+  ['#4A4F57', '#F1F3F5', '#D9C08A'], // Química Geral — grafite
 ];
-const [fundo, texto, filete] = TECIDOS[periodos.indexOf(obra.periodo)] ?? TECIDOS[5];
-const autorCurto = obra.autor.split(',')[0];
+const [fundo, texto, filete] = TECIDOS[obra ? periodos.indexOf(obra.periodo) : (Astro.props.tecido ?? 5)] ?? TECIDOS[5];
+const autorCurto = obra ? obra.autor.split(',')[0] : (Astro.props.autor ?? '');
 ---
 <div class:list={['capa', { grande }]} style={`--tecido:${fundo};--letra:${texto};--filete:${filete}`} aria-hidden="true">
-  <span class="numero">{grande ? 'Chem Livre · ' : ''}Nº {obra.n}</span>
-  <span class="titulo">{obra.titulo}</span>
+  <span class="numero">{grande ? 'Chem Livre · ' : ''}{rotulo}</span>
+  <span class="titulo">{titulo}</span>
   <span class="traco"></span>
   <span class="autor">{autorCurto}</span>
 </div>

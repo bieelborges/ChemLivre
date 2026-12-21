@@ -3,7 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Capa from '../../components/biblioteca/Capa.astro';
 import { getCollection } from 'astro:content';
-import { obrasPorPeriodo, estadoDeLeitura, obras, type Obra } from '../../lib/biblioteca';
+import { obrasPorPeriodo, estadoDeLeitura, obras, estantePorPrateleira, estanteTrilha, modulosTrilha, referencia, type Obra, type ObraEstante } from '../../lib/biblioteca';
 import { url } from '../../lib/caminhos';
 
 const comTexto = new Set((await getCollection('biblioteca')).map((t) => t.id));
@@ -16,7 +16,16 @@ const leitura = (o: Obra) => {
 // Tamanho do volume pela prioridade: os mais importantes são os livros mais altos e grossos da prateleira.
 const TAM: Record<string, [number, number, number]> = { alta: [148, 222, 34], 'média': [136, 204, 28], baixa: [124, 186, 22] };
 const tamanho = (o: Obra) => TAM[o.prioridade] ?? TAM['média'];
-const ordemDe = new Map(grupos.flatMap((g) => g.obras).map((o, i) => [o.slug, i]));
+const prateleiras = estantePorPrateleira();
+const IDIOMA: Record<string, string> = { pt: 'Português', en: 'Inglês', es: 'Espanhol' };
+// Indicados em mais disciplinas = volumes maiores.
+const tamanhoTrilha = (o: ObraEstante): [number, number, number] =>
+  o.tipo === 'artigo' ? [118, 168, 12] : o.indicado_em >= 5 ? [146, 218, 36] : o.indicado_em >= 2 ? [134, 200, 28] : [124, 186, 22];
+const sobrenome = (o: ObraEstante) => o.autores[0].split(',')[0].toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+const onde = (o: ObraEstante) => o.doi
+  ? { rotulo: 'Abrir pelo DOI', href: `https://doi.org/${o.doi}` }
+  : { rotulo: 'Procurar no Pergamum (BU/UFSC)', href: 'https://pergamum.ufsc.br/pergamum/biblioteca/index.php' };
+const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), ...estanteTrilha.map((o) => `t-${o.id}`)].map((k, i) => [k, i]));
 ---
 
 <BaseLayout titulo="Biblioteca" descricao="Clássicos da química em domínio público, traduzidos para o português: de Aristóteles a Lewis, com a pergunta filosófica de cada obra.">
@@ -24,10 +33,13 @@ const ordemDe = new Map(grupos.flatMap((g) => g.obras).map((o, i) => [o.slug, i]
     <header class="topo">
       <p class="sobretitulo">Biblioteca clássica</p>
       <h1>Os livros que<br /><em>fizeram a química.</em></h1>
-      <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Toque num livro para ver a pergunta que ele ainda nos faz.</p>
+      <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Na mesma prateleira, depois deles, vêm os {estanteTrilha.length} livros e artigos que as disciplinas de Inorgânica e de Química Geral indicam. Toque num livro para abrir a ficha.</p>
     </header>
     <nav class="atalhos" aria-label="Ir para um período da estante">
       {grupos.map((g) => <button type="button" class="ficha-periodo" data-alvo={chave(g.periodo)}>{g.periodo} <small>{g.obras.length}</small></button>)}
+    </nav>
+    <nav class="atalhos" aria-label="Ir para a estante da trilha">
+      {prateleiras.map((p) => <button type="button" class="ficha-periodo trilha" data-alvo={p.id}>{p.nome} <small>{p.obras.length}</small></button>)}
     </nav>
   </div>
 
@@ -59,6 +71,28 @@ const ordemDe = new Map(grupos.flatMap((g) => g.obras).map((o, i) => [o.slug, i]
             })}
           </>
         ))}
+        {prateleiras.map((p, pi) => (
+          <>
+            <li class:list={['separador', { primeiro: pi === 0 }]} id={`p-${p.id}`} aria-hidden="true">{p.nome}</li>
+            {p.obras.map((o) => {
+              const [w, h, d] = tamanhoTrilha(o);
+              return (
+                <li class="vaga" style={`--ordem:${ordemDe.get(`t-${o.id}`)}`}>
+                  <button type="button" class="livro" style={`--w:${w}px;--h:${h}px;--d:${d}px`} data-ficha={`t-${o.id}`}
+                    aria-label={`${o.titulo}, de ${o.autores.join('; ')}, ${o.ano}. Abrir a ficha.`}>
+                    <span class="corpo">
+                      <span class="face frente"><Capa titulo={o.titulo} autor={sobrenome(o)} rotulo={o.tipo === 'artigo' ? (o.revista ?? 'Artigo') : `${o.edicao ? `${o.edicao}ª ed. · ` : ''}${o.ano}`} tecido={8 + pi} /></span>
+                      <span class="face lombada"><span>{o.titulo}</span></span>
+                      <span class="face corte"></span>
+                      <span class="face cabeca"></span>
+                    </span>
+                    <span class="sombra"></span>
+                  </button>
+                </li>
+              );
+            })}
+          </>
+        ))}
       </ul>
     </div>
     <button type="button" class="seta dir" data-dir="1" aria-label="Rolar a estante para a direita">→</button>
@@ -82,6 +116,26 @@ const ordemDe = new Map(grupos.flatMap((g) => g.obras).map((o, i) => [o.slug, i]
           <p><span class:list={['selo', e.chave]}>{e.rotulo}</span></p>
           {o.observacoes && <p class="obs">{o.observacoes}</p>}
           <a class="abrir" href={url(`/biblioteca/${o.slug}`)}>{e.pronto ? 'Ler a obra' : 'Ver a página da obra'} →</a>
+        </div>
+      </template>
+    );
+  })}
+  {estanteTrilha.map((o) => {
+    const pi = prateleiras.findIndex((p) => p.id === o.prateleira);
+    const lugar = onde(o);
+    return (
+      <template id={`f-t-${o.id}`}>
+        <div class="ficha-capa"><div class="ficha-livro"><Capa titulo={o.titulo} autor={sobrenome(o)} rotulo={o.tipo === 'artigo' ? (o.revista ?? 'Artigo') : String(o.ano)} tecido={8 + pi} grande /></div></div>
+        <div class="ficha-texto">
+          <p class="meta">{prateleiras[pi].nome} · {IDIOMA[o.idioma] ?? o.idioma}{o.indicado_em > 1 ? ` · indicado em ${o.indicado_em} disciplinas` : ''}</p>
+          <h2>{o.titulo}</h2>
+          <p class="autor">{o.autores.join('; ')}</p>
+          <p class="resumo">{o.resumo}</p>
+          {o.modulos.length > 0 && <p class="obs">Ajuda nos módulos: {o.modulos.map((m) => modulosTrilha.get(m) ?? m).join(' · ')}</p>}
+          {o.disciplinas.length > 0 && <p class="disciplinas">{o.disciplinas.map((c) => <span>{c}</span>)}</p>}
+          <p class="ref">{referencia(o)}</p>
+          {o.conferir.length > 0 && <p class="obs">A conferir: {o.conferir.join(' ')}</p>}
+          <a class="abrir" href={lugar.href} target="_blank" rel="noopener">{lugar.rotulo} ↗</a>
         </div>
       </template>
     );
@@ -240,6 +294,12 @@ const ordemDe = new Map(grupos.flatMap((g) => g.obras).map((o, i) => [o.slug, i]
   .ficha :global(.selo) { font-size: var(--tamanho-legenda); padding: 2px 10px; border-radius: var(--raio-pilula); background: var(--fundo); border: 1px solid var(--borda); }
   .ficha :global(.selo.ler) { background: var(--destaque-suave); color: var(--destaque-texto); border-color: transparent; }
   .ficha :global(.selo.espera) { background: var(--aviso-suave); color: var(--aviso); border-color: transparent; }
+  .separador.primeiro { margin-left: 48px; border-right-color: var(--texto-secundario); }
+  .ficha-periodo.trilha { border-style: dashed; }
+  .ficha :global(.resumo) { margin: var(--espaco-3) 0; }
+  .ficha :global(.disciplinas) { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ficha :global(.disciplinas span) { font-family: var(--fonte-mono); font-size: 0.75rem; padding: 2px 8px; border: 1px solid var(--borda); border-radius: var(--raio-pilula); color: var(--texto-secundario); }
+  .ficha :global(.ref) { font-size: var(--tamanho-legenda); color: var(--texto-secundario); font-family: var(--fonte-mono); }
   .ficha :global(.obs) { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .ficha :global(.abrir) { display: inline-flex; align-items: center; min-height: var(--altura-toque, 44px); padding: 0 18px; margin-top: var(--espaco-3); border-radius: var(--raio-pilula); background: var(--destaque); color: var(--destaque-contraste); text-decoration: none; font-weight: 600; }
 

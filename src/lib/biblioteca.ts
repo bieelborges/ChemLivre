@@ -36,3 +36,30 @@ export function estadoDeLeitura(o: Obra, temTexto: boolean): { rotulo: string; p
   if (!o.dominioPublicoBR) return { rotulo: 'Aguarda domínio público', pronto: false };
   return { rotulo: /localizar/i.test(o.status) ? 'Em breve' : o.status, pronto: false };
 }
+
+// ---- Estante da trilha de Inorgânica (livros-texto e artigos indicados; não são de domínio público: só ficha e onde encontrar) ----
+import estanteDados from '../data/estante-inorganica.json';
+
+export interface ObraEstante {
+  id: string; tipo: string; autores: string[]; titulo: string; subtitulo: string; edicao: string; ano: number;
+  editora: string; local: string; idioma: string; prateleira: string; modulos: number[]; resumo: string;
+  conferir: string[]; indicado_em: number; disciplinas: string[]; revista?: string; volume?: number; numero?: number; paginas?: string; doi?: string;
+}
+export const PRATELEIRAS_TRILHA = [
+  { id: 'basica', nome: 'Inorgânica · bibliografia básica' },
+  { id: 'complementar', nome: 'Inorgânica · complementar' },
+  { id: 'artigo', nome: 'Inorgânica · artigos' },
+  { id: 'laboratorio', nome: 'Inorgânica · laboratório' },
+  { id: 'base', nome: 'Química Geral' },
+];
+export const estanteTrilha = estanteDados.obras as unknown as ObraEstante[];
+export const modulosTrilha = new Map(estanteDados.modulos.map((m) => [m.numero, m.titulo]));
+export function estantePorPrateleira() {
+  return PRATELEIRAS_TRILHA.map((p) => ({ ...p, obras: estanteTrilha.filter((o) => o.prateleira === p.id) }));
+}
+/** Referência curta, no estilo ABNT simplificado. */
+export function referencia(o: ObraEstante): string {
+  const aut = o.autores.length > 3 ? `${o.autores[0]} et al.` : o.autores.join('; ');
+  if (o.tipo === 'artigo') return `${aut} ${o.titulo}. ${o.revista}, v. ${o.volume}, n. ${o.numero}, p. ${o.paginas}, ${o.ano}.`;
+  return `${aut} ${o.titulo}${o.subtitulo ? `: ${o.subtitulo}` : ''}. ${o.edicao ? `${o.edicao}. ed. ` : ''}${o.local ? `${o.local}: ` : ''}${o.editora}${o.editora ? ', ' : ''}${o.ano}.`;
+}

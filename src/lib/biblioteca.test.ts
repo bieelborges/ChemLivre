@@ -26,3 +26,15 @@ describe('biblioteca', () => {
     expect(estadoDeLeitura(obras[0], true).pronto).toBe(true);
   });
 });
+
+import { estantePorPrateleira, estanteTrilha, referencia } from './biblioteca';
+describe('estante da trilha', () => {
+  it('as 68 obras caem nas 5 prateleiras', () => {
+    expect(estanteTrilha).toHaveLength(68);
+    expect(estantePorPrateleira().flatMap((p) => p.obras)).toHaveLength(68);
+  });
+  it('monta a referência de livro e de artigo', () => {
+    expect(referencia(estanteTrilha[0])).toContain('Pearson, 2014');
+    expect(referencia(estanteTrilha.find((o) => o.tipo === 'artigo')!)).toMatch(/v\. \d+, n\. \d+/);
+  });
+});
