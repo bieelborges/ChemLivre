@@ -4,7 +4,8 @@
   //   num capilar de sílica rumo ao detector no cátodo (Inst5, p. 688–690, Fig. 30-3 e 30-4; MECC, p. 701). Raios hidratados, D e o pH do EOF abaixo de 8 são EXEMPLO NOSSO;
   //   o EOF de 5 cm/min em pH 8 (50 cm, 25 kV) é do livro (p. 689). Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, escala, marcas, eletroferograma, ordemDeChegadaEC, compararPerfis, mobilidadeEOF, curvaAdaptativa } from '../../lib/instrumental-clae-ec';
 
   interface Props { descricao: string }
@@ -64,17 +65,17 @@
 </script>
 
 <section class="painel" data-area="solidos" aria-label="Fluxo eletrosmótico e eletroforese capilar" aria-describedby={`${uid}-d`}>
-  <Passo rotulo="pH do tampão" valor={String(ph)} indice={iPh} total={EC.passos_ph.length} aoMudar={(i) => (iPh = i)} />
-  <div class="grupo" role="group" aria-label="Meio de separação">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={!micelas} onclick={() => (micelas = false)}>Tampão simples</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={micelas} onclick={() => (micelas = true)}>Com micelas de SDS</button>
-  </div>
-  <div class="grupo" role="group" aria-label="Parede do capilar">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={eof} onclick={() => (eof = true)}>Sílica nua (com EOF)</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={!eof} onclick={() => (eof = false)}>Capilar revestido (sem EOF)</button>
+  <div class="controles">
+    <span class="rot-regua">pH do tampão: <strong>{ph}</strong></span>
+    <Regua rotulo="pH do tampão" min={0} max={EC.passos_ph.length - 1} marcas={EC.passos_ph.map((_: number, i: number) => i)} bind:valor={iPh} falado={(v) => `pH ${EC.passos_ph[v]}`} />
   </div>
   <figure>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Perfis de velocidade parabólico e plano e eletroferograma. ${leitura}`}>
+    <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={`Perfis de velocidade parabólico e plano e eletroferograma. ${leitura}`}>
+      <FichaSvg x={2} y={2} w={78} h={28} rotulo="Só tampão" ativa={!micelas} aria="Meio de separação: tampão simples" onescolher={() => (micelas = false)} />
+      <FichaSvg x={84} y={2} w={78} h={28} rotulo="Com micelas" ativa={micelas} aria="Meio de separação: com micelas de SDS" onescolher={() => (micelas = true)} />
+      <FichaSvg x={168} y={2} w={78} h={28} rotulo="Sílica nua" ativa={eof} aria="Parede do capilar: sílica nua, com fluxo eletrosmótico" onescolher={() => (eof = true)} />
+      <FichaSvg x={250} y={2} w={78} h={28} rotulo="Revestido" ativa={!eof} aria="Parede do capilar: revestido, sem fluxo eletrosmótico" onescolher={() => (eof = false)} />
+      <g transform="translate(0,36)">
       {#each [['parab', 'Bomba (CLAE): perfil parabólico'], ['plano', 'EOF: perfil plano']] as [tipo, titulo], i (tipo)}
         <text x={X0} y={TY[i] - 5} class="rot forte">{titulo}</text>
         <rect x={X0} y={TY[i]} width={X1 - X0} height={TH} class="tubo" />
@@ -95,21 +96,20 @@
           <text x={Math.min(X1 - 8, xs(r.tR))} y={ys(1) - 5 - (i % 2) * 12} text-anchor="middle" class="rot forte">{r.txt}</text>
         {/each}
       {:else}<text x={X0 + 10} y={(EY0 + EY1) / 2} class="rot">nenhum analito passa pelo detector</text>{/if}
+      </g>
     </svg>
     <figcaption>
       Paredes de sílica negativas (Si–O⁻) puxam a solução ao cátodo. C1 cátion pequeno · C2 cátion maior · N neutros (juntos) ou N1 polar e N2 apolar (micelas) · A ânion. Picos mais estreitos que o desenho são alargados para caber; a largura real está no número de pratos.
     </figcaption>
   </figure>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Livro: EOF ≈ 5 cm/min em pH 8, 50 cm e 25 kV (Inst5, p. 689); ordem cátions, neutros juntos, ânions (Fig. 30-4, p. 690); N = μV/(2D), 100 mil a 200 mil pratos (p. 688–689). Raios hidratados, D, a rampa de pH 3 a 8 e a micela são exemplo nosso. Segurança da alta tensão: [PENDENTE_FONTE].</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); min-width: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }

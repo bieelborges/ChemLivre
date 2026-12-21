@@ -4,7 +4,8 @@
   //   Em cima: H contra a vazão para 45, 20, 10 e 6 µm (van Deemter do M19; Inst5, Fig. 28-2, p. 643). Embaixo: linha de base do detector em eluição isocrática ou em gradiente
   //   (n_D da Tab. 28-2, p. 657). Os coeficientes de H e o tamanho do pico no RI são EXEMPLO NOSSO. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, escala, hDaColuna, diametrosDeParticula, derivaDoRI, detectorAceitaGradiente, indiceDeRefracaoDaMistura } from '../../lib/instrumental-clae-ec';
   import { vazoesDaFase } from '../../lib/instrumental-teoria-cromatografica';
 
@@ -59,17 +60,15 @@
 </script>
 
 <section class="painel" data-area="solidos" aria-label="Partícula, pressão e detectores da CLAE" aria-describedby={`${uid}-d`}>
-  <Passo rotulo="Diâmetro da partícula" valor={`${dp} µm`} indice={iDp} total={DIAM.length} aoMudar={(i) => (iDp = i)} />
-  <div class="grupo" role="group" aria-label="Detector">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={detector === 'uv'} onclick={() => (detector = 'uv')}>Detector UV / DAD</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={detector === 'ri'} onclick={() => (detector = 'ri')}>Detector de índice de refração</button>
-  </div>
-  <div class="grupo" role="group" aria-label="Eluição">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={!gradiente} onclick={() => (gradiente = false)}>Isocrática</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={gradiente} onclick={() => (gradiente = true)}>Gradiente</button>
-  </div>
+  <div><span class="rot-regua">{'Diâmetro da partícula'}: <strong>{`${dp} µm`}</strong></span>
+      <Regua rotulo={'Diâmetro da partícula'} min={0} max={DIAM.length - 1} marcas={Array.from({ length: DIAM.length }, (_, i) => i)} valor={iDp} onmudou={(v) => (iDp = v)} /></div>
   <figure>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Altura de prato contra vazão para quatro tamanhos de partícula e linha de base de um detector. ${leitura}`}>
+    <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={`Altura de prato contra vazão para quatro tamanhos de partícula e linha de base de um detector. ${leitura}`}>
+      <FichaSvg x={2} y={2} w={78} h={28} rotulo="UV / DAD" ativa={detector === 'uv'} aria="Detector UV ou de arranjo de diodos" onescolher={() => (detector = 'uv')} />
+      <FichaSvg x={84} y={2} w={78} h={28} rotulo="Índice refr." ativa={detector === 'ri'} aria="Detector de índice de refração" onescolher={() => (detector = 'ri')} />
+      <FichaSvg x={168} y={2} w={78} h={28} rotulo="Isocrática" ativa={!gradiente} aria="Eluição isocrática" onescolher={() => (gradiente = false)} />
+      <FichaSvg x={250} y={2} w={78} h={28} rotulo="Gradiente" ativa={gradiente} aria="Eluição em gradiente" onescolher={() => (gradiente = true)} />
+      <g transform="translate(0,36)">
       <text x="4" y={A0 - 9} class="rot">altura de prato H (mm), escala log</text>
       <line x1={X0} x2={X0} y1={A0} y2={A1} class="eixo" /><line x1={X0} x2={X1 - 40} y1={A1} y2={A1} class="eixo" />
       {#each curvas as c (c.d)}
@@ -87,21 +86,19 @@
       <path d={caminhoBase} class="guia" />
       <path d={caminhoSinal} class="linha" />
       {#if ehRI && gradiente}<text x={X0 + 6} y={B0 + 12} class="rot forte">linha de base +{fmt(drift.vezesOPico, 1)} picos</text>{/if}
+      </g>
     </svg>
     <figcaption>
       Em cima: {dp} µm destacado. Embaixo: pontilhado é a linha de base; os três picos têm a mesma altura. Estado do detector em gradiente: {aceita === 'sim' ? 'compatível' : aceita === 'nao' ? 'incompatível' : 'não citado no livro'}.
     </figcaption>
   </figure>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Fig. 28-2, p. 643 (45 → 6 µm: H cai dez vezes ou mais); coeficientes de H e a altura do pico no RI são exemplo nosso. Solventes são filtrados e desgaseificados para não formar bolhas (Inst5, p. 644–645). Partículas de 1,7 µm: [PENDENTE_FONTE].</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); min-width: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }
@@ -115,4 +112,5 @@
   .leitura { margin: 0; min-height: 9em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>

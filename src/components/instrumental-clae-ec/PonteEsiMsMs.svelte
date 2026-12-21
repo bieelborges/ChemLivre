@@ -4,7 +4,7 @@
   //   isola um precursor (Q1), fragmenta por colisão (Q2) e lê os produtos (Q3) (Inst5, p. 454–455, Fig. 20-8 e 20-9; p. 470–472; Fund8, Recuadro 32.1, p. 992–993).
   //   Compostos A, B e C, seus tR, m/z e fragmentos são EXEMPLO NOSSO. TIC e XIC não constam do acervo: o texto diz "todos os íons" e "uma massa selecionada". Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, escala, marcas, picosDaCLEM, sinalDeTodosOsIons, sinalDaMassa, fragmentosDoPrecursor, mzDoIon, cargaMinimaParaQuadrupolo, cabeNoQuadrupolo } from '../../lib/instrumental-clae-ec';
 
   interface Props { descricao: string }
@@ -51,14 +51,8 @@
 </script>
 
 <section class="painel" data-area="solidos" aria-label="Eletronebulização e MS/MS" aria-describedby={`${uid}-d`}>
-  <Passo rotulo="Etapa" valor={ETAPAS[etapa]} indice={etapa} total={ETAPAS.length} aoMudar={(i) => (etapa = i)} />
-  <div class="grupo" role="group" aria-label="Massa do precursor">
-    {#each E.compostos as c (c.id)}
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={mzSel === c.mz} disabled={etapa < 2} onclick={() => (mzSel = c.mz)}>m/z {c.mz}</button>
-    {/each}
-  </div>
   <figure>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Blocos coluna, ESI, Q1, Q2 e Q3 com a etapa ${etapa + 1} destacada, e o gráfico dessa etapa. ${leitura}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Blocos coluna, ESI, Q1, Q2 e Q3 com a etapa ${etapa + 1} destacada, e o gráfico dessa etapa. Toque num bloco para ir à etapa dele. ${leitura}`}>
       {#each BLOCOS as b, i (b.id)}
         {@const x = X0 + i * 58}
         {@const ativo = b.ativo.includes(etapa)}
@@ -66,6 +60,15 @@
         <text x={x + 25} y={BY + 21} text-anchor="middle" class={ativo ? 'rot forte' : 'rot'}>{b.nome}</text>
         {#if i < BLOCOS.length - 1}<path d={`M${x + 51} ${BY + 17} h6 m-3 -3 l3 3 l-3 3`} class="seta" />{/if}
       {/each}
+      {#each BLOCOS as b, i (b.id)}
+        <rect x={X0 + i * 58 - 2} y={BY - 4} width="54" height={BH + 8} class="toque" role="button" tabindex="0" aria-label={`${b.nome}: etapa ${b.ativo[b.ativo.length - 1] + 1}`} aria-pressed={b.ativo.includes(etapa)}
+          onclick={() => (etapa = b.ativo[b.ativo.length - 1])} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); etapa = b.ativo[b.ativo.length - 1]; } }} />
+      {/each}
+      {#if etapa >= 2}
+        {#each E.compostos as c, k (c.id)}
+          <FichaSvg x={X1 - 128 + k * 64} y={76} w={60} h={22} rotulo={`m/z ${c.mz}`} fonte={10} ativa={mzSel === c.mz} aria={`Massa do precursor m/z ${c.mz}`} onescolher={() => (mzSel = c.mz)} />
+        {/each}
+      {/if}
       <text x={X0} y={BY + BH + 16} class="rot">ESI à pressão ambiente; Q1–Q3: quadrupolo triplo</text>
 
       {#if etapa === 0}
@@ -109,17 +112,15 @@
     </svg>
     <figcaption>Exemplo nosso: compostos A, B e C com m/z, tempos e fragmentos ilustrativos. No quadrupolo triplo, Q1 filtra, Q2 só colide e Q3 analisa.</figcaption>
   </figure>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Inst5, p. 454–455 (ESI) e 470–472 (MS/MS); Fund8, Recuadro 32.1, p. 992–993. As siglas TIC e XIC não constam do acervo conferido: [PENDENTE_FONTE]. Massas reais dos analgésicos: [PENDENTE_FONTE].</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); min-width: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
-  .opcao:disabled { opacity: 0.55; }
+  .toque { fill: transparent; cursor: pointer; }
+  .toque:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }
@@ -139,4 +140,5 @@
   .leitura { margin: 0; min-height: 10em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>

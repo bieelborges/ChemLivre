@@ -4,7 +4,8 @@
   //   mais o mapa 2D tempo × comprimento de onda do detector de arranjo de diodos (Inst5, Fig. 28-5, p. 645; Fig. 28-14, p. 655; Fig. 28-10, p. 650).
   //   Só a FORMA vem do livro; logkw, pKa, tM, N e as bandas espectrais são EXEMPLO NOSSO (src/data/instrumental-clae-ec.json). Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import {
     DADOS, fmt, escala, marcas, configPadrao, simularIsocraticoVsGradiente, paresNaoResolvidos, ordemDeSaida, tempoDaCorrida, curvaAdaptativa, phiNoTempo,
     mapaDad, picoPuro, type ModoEluicao,
@@ -67,17 +68,19 @@
 </script>
 
 <section class="painel" data-area="solidos" aria-label="Otimizador de fase reversa C18" aria-describedby={`${uid}-d`}>
-  <div class="grupo" role="group" aria-label="Tipo de eluição">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={!ehGrad} onclick={() => (modo = 'isocratico')}>Isocrático</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={ehGrad} onclick={() => (modo = 'gradiente')}>Gradiente</button>
-  </div>
   <div class="passos">
-    <Passo rotulo={ehGrad ? 'Acetonitrila no início' : 'Acetonitrila'} valor={`${fmt(100 * phi, 0)} %`} indice={iPhi} total={R.passos_phi.length} aoMudar={(i) => (iPhi = i)} />
-    <Passo rotulo="Taxa do gradiente" valor={`${taxa} %/min`} indice={iTaxa} total={R.gradiente.taxas_pct_min.length} aoMudar={(i) => (iTaxa = i)} desativado={!ehGrad} />
-    <Passo rotulo="pH do tampão" valor={fmt(ph, 1)} indice={iPh} total={R.passos_ph.length} aoMudar={(i) => (iPh = i)} />
+    <div><span class="rot-regua">{ehGrad ? 'Acetonitrila no início' : 'Acetonitrila'}: <strong>{`${fmt(100 * phi, 0)} %`}</strong></span>
+      <Regua rotulo={ehGrad ? 'Acetonitrila no início' : 'Acetonitrila'} min={0} max={R.passos_phi.length - 1} marcas={Array.from({ length: R.passos_phi.length }, (_, i) => i)} valor={iPhi} onmudou={(v) => (iPhi = v)} falado={(v) => `${fmt(100 * R.passos_phi[v], 0)} por cento`} /></div>
+    <div><span class="rot-regua">Taxa do gradiente: <strong>{`${taxa} %/min`}</strong></span>
+      <Regua rotulo="Taxa do gradiente" min={0} max={R.gradiente.taxas_pct_min.length - 1} marcas={Array.from({ length: R.gradiente.taxas_pct_min.length }, (_, i) => i)} valor={iTaxa} onmudou={(v) => (iTaxa = v)} desativado={!ehGrad} falado={(v) => `${R.gradiente.taxas_pct_min[v]} por cento por minuto`} /></div>
+    <div><span class="rot-regua">pH do tampão: <strong>{fmt(ph, 1)}</strong></span>
+      <Regua rotulo="pH do tampão" min={0} max={R.passos_ph.length - 1} marcas={Array.from({ length: R.passos_ph.length }, (_, i) => i)} valor={iPh} onmudou={(v) => (iPh = v)} falado={(v) => `pH ${R.passos_ph[v]}`} /></div>
   </div>
   <figure>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Cromatograma da mistura de analgésicos em C18, perfil de acetonitrila no tempo e mapa tempo por comprimento de onda do detector de arranjo de diodos. ${leitura}`}>
+    <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={`Cromatograma da mistura de analgésicos em C18, perfil de acetonitrila no tempo e mapa tempo por comprimento de onda do detector de arranjo de diodos. ${leitura}`}>
+      <FichaSvg x={2} y={2} w={100} h={28} rotulo="Isocrático" ativa={!ehGrad} aria="Eluição isocrática" onescolher={() => (modo = 'isocratico')} />
+      <FichaSvg x={108} y={2} w={100} h={28} rotulo="Gradiente" ativa={ehGrad} aria="Eluição em gradiente" onescolher={() => (modo = 'gradiente')} />
+      <g transform="translate(0,36)">
       <text x="4" y={CY0 - 8} class="rot">sinal</text>
       <line x1={X0} x2={X1} y1={CY1} y2={CY1} class="eixo" />
       {#each ticks as v (v)}<text x={xs(v)} y={CY1 + 13} text-anchor="middle" class="rot">{v}</text>{/each}
@@ -108,22 +111,20 @@
       {/each}
       {#each ticks as v (v)}<line x1={xs(v)} x2={xs(v)} y1={MY1} y2={MY1 + 3} class="eixo" /><text x={xs(v)} y={MY1 + 14} text-anchor="middle" class="rot">{v}</text>{/each}
       <text x={X1} y={MY1 + 28} text-anchor="end" class="rot">tempo (min)</text>
+      </g>
     </svg>
     <figcaption>
       tM uracila (não retida) · PAR paracetamol · CAF cafeína · AAS ácido acetilsalicílico · IBU ibuprofeno. A área de cada pico é igual: os que saem tarde ficam baixos e largos. No mapa, quanto mais escuro o ponto, mais forte o sinal (escala com raiz, para realçar os picos baixos).
     </figcaption>
   </figure>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Forma das Fig. 28-5 e 28-14 (Inst5, p. 645 e 655); log kw, pKa (AAS 3,5; ibuprofeno 4,5), tM, N e as bandas do detector são exemplo nosso. pH da fase móvel até 7,5: acima disso a sílica se degrada (Inst5, p. 655).</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
   .passos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); min-width: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }
@@ -138,4 +139,5 @@
   .leitura { margin: 0; min-height: 9em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>

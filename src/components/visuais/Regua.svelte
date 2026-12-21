@@ -10,8 +10,9 @@
     falado?: (v: number) => string;
     marcas?: number[];
     onmudou?: (v: number) => void;
+    desativado?: boolean;
   }
-  let { valor = $bindable(), min, max, passo = 1, rotulo, falado, marcas = [], onmudou }: Props = $props();
+  let { valor = $bindable(), min, max, passo = 1, rotulo, falado, marcas = [], onmudou, desativado = false }: Props = $props();
 
   let trilha: HTMLDivElement;
   const limitar = (v: number) => Math.min(max, Math.max(min, Math.round(v / passo) * passo));
@@ -34,13 +35,13 @@
   };
 </script>
 
-<div class="regua" bind:this={trilha}
+<div class="regua" class:off={desativado} aria-disabled={desativado || undefined} bind:this={trilha}
   onpointerdown={(e) => { ativo = true; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); doPonteiro(e); }}
   onpointermove={(e) => ativo && doPonteiro(e)}
   onpointerup={() => (ativo = false)} onpointercancel={() => (ativo = false)}>
   <div class="trilha"><div class="cheia" style:width="{pct(valor)}%"></div></div>
   {#each marcas as m}<span class="marca" style:left="{pct(m)}%" aria-hidden="true"></span>{/each}
-  <div class="alca" role="slider" tabindex="0" aria-label={rotulo} aria-valuemin={min} aria-valuemax={max} aria-valuenow={valor}
+  <div class="alca" role="slider" tabindex={desativado ? -1 : 0} aria-label={rotulo} aria-valuemin={min} aria-valuemax={max} aria-valuenow={valor}
     aria-valuetext={falado ? falado(valor) : undefined} style:left="{pct(valor)}%" onkeydown={tecla}></div>
 </div>
 
@@ -50,6 +51,7 @@
   .cheia { height: 100%; background: var(--area, var(--destaque)); border-radius: 2px; }
   .marca { position: absolute; top: 15px; width: 2px; height: 14px; background: var(--texto-secundario); transform: translateX(-1px); }
   .alca { position: absolute; top: 10px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--superficie); border: 3px solid var(--area, var(--destaque)); cursor: grab; box-sizing: border-box; }
+  .off { opacity: 0.4; pointer-events: none; }
   .alca:active { cursor: grabbing; }
   .alca:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 3px; }
 </style>
