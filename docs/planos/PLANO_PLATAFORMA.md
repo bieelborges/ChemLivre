@@ -85,3 +85,8 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 6. Protótipo da trilha por plano de ensino: leitura do PDF no navegador, lista tópico → módulo com botão de remover.
 7. Estudo de credenciamento de professor (CAFe, gov.br, Lattes/ORCID) e fila de materiais com licença CC BY.
 8. Anotar o estilo ReShiki (bola e bastão, vidraria em traço fino) em `docs/regras/ESTILO_ILUSTRACAO.md`.
+
+## Decisões de 21/12/2026 (Gabriel)
+- **Backend: Supabase** (detalhes e passos em `docs/planos/SUPABASE.md`). Esquema e cliente prontos; falta criar o projeto e pôr as chaves no `.env`.
+- **Item 6 (trilha por ementa/edital):** não cria módulo novo. A ementa, o plano de ensino ou o edital só **seleciona e ordena os módulos que já existem** no site; tópico sem módulo aparece como "ainda sem módulo" na lista, sem inventar conteúdo. Fica uma trilha adaptada com os materiais prontos.
+- Correção: `src/lib/progresso.ts` ainda é um stub (não guarda nada); o painel sem conta precisa primeiro implementá-lo com `localStorage`.
