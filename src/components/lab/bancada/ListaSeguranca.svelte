@@ -1,8 +1,7 @@
 <script lang="ts">
   // ============================================================
   // ListaSeguranca.svelte — segurança em UMA linha por reagente (nome, fórmula, pictogramas GHS
-  // miniatura, link PubChem). Recolhida por padrão. Os pictogramas aqui são ícones simplificados
-  // (losango vermelho + símbolo); a classificação oficial é a do link e da FISPQ do fornecedor.
+  // miniatura, link PubChem). Recolhida por padrão. Os pictogramas são os originais da UNECE (CC0, public/img/ghs); a classificação oficial é a do link e da FISPQ do fornecedor.
   // ============================================================
   import { formulaUnicode } from '../../../lib/formula-unicode';
 
@@ -20,6 +19,7 @@
   }
   let { reagentes, confirmado, aoConfirmar }: Props = $props();
 
+  const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
   const GHS: Record<string, { s: string; nome: string }> = {
     GHS01: { s: '✹', nome: 'explosivo' },
     GHS02: { s: '♨', nome: 'inflamável' },
@@ -46,7 +46,7 @@
         <span class="nome">{r.nome}</span>
         <span class="formula">{formulaUnicode(r.formula)}</span>
         <span class="picto">
-          {#each r.ghs as c}{@const g = info(c)}<svg class="ghs" viewBox="0 0 28 28" role="img" aria-label="{c}: {g.nome}"><title>{c}: {g.nome}</title><polygon points="14,1.5 26.5,14 14,26.5 1.5,14" fill="#fff" stroke="#c8281e" stroke-width="3" /><text x="14" y="19" text-anchor="middle" font-size="14" font-weight="700" fill="#111">{g.s}</text></svg>{:else}<span class="legenda">sem pictograma</span>{/each}
+          {#each r.ghs as c}{@const g = info(c)}<img class="ghs" src={`${BASE}/img/ghs/${c.toLowerCase()}.svg`} width="28" height="28" alt="{c}: {g.nome}" title="{c}: {g.nome}" />{:else}<span class="legenda">sem pictograma</span>{/each}
         </span>
         <a class="ficha" href={r.url} target="_blank" rel="noopener" aria-label="Ficha de {r.nome} no PubChem (abre em outra aba)">
           PubChem ↗{#if fmtCid(r.cid)}<span class="cid"> {fmtCid(r.cid)}</span>{/if}
