@@ -6,7 +6,8 @@
   //   o meio-ciclo paralelo mede átomos + fundo, o perpendicular só o fundo (Fig. 9-15, p. 205–206). Valores do painel: exemplos nossos.
   // Interação: dois botões de método e três passos. Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, escala, marcas, perfilDaLinha, sinaisDeCorrecaoD2, absorbanciaZeeman, pesosZeeman } from '../../lib/instrumental-absorcao-atomica';
 
   interface Props { descricao: string }
@@ -41,15 +42,17 @@
 </script>
 
 <section class="painel" data-area="elementos" aria-label="Correção de fundo por deutério e por efeito Zeeman" aria-describedby={`${uid}-d`}>
-  <div class="grupo" role="group" aria-label="Método de correção">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={modo === 'd2'} onclick={() => (modo = 'd2')}>Lâmpada de D₂</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={modo === 'zeeman'} onclick={() => (modo = 'zeeman')}>Efeito Zeeman</button>
-  </div>
-  <Passo rotulo="Fundo (A)" valor={fmt(aFundo, 1)} indice={ifu} total={FU.fundos.length} aoMudar={(k) => (ifu = k)} />
-  <Passo rotulo="Átomos (A)" valor={fmt(aAtomo, 1)} indice={ian} total={FU.atomicas.length} aoMudar={(k) => (ian = k)} />
-  <Passo rotulo="Meio-ciclo (Zeeman)" valor={ic === 0 ? 'paralelo' : 'perpendicular'} indice={ic} total={2} aoMudar={(k) => (ic = k)} desativado={modo === 'd2'} />
+  <div><span class="rot-regua">{'Fundo (A)'}: <strong>{fmt(aFundo, 1)}</strong></span>
+    <Regua rotulo={'Fundo (A)'} min={0} max={FU.fundos.length - 1} marcas={Array.from({ length: FU.fundos.length }, (_, i) => i)} valor={ifu} onmudou={(v) => (ifu = v)} /></div>
+  <div><span class="rot-regua">{'Átomos (A)'}: <strong>{fmt(aAtomo, 1)}</strong></span>
+    <Regua rotulo={'Átomos (A)'} min={0} max={FU.atomicas.length - 1} marcas={Array.from({ length: FU.atomicas.length }, (_, i) => i)} valor={ian} onmudou={(v) => (ian = v)} /></div>
+  <div><span class="rot-regua">{'Meio-ciclo (Zeeman)'}: <strong>{ic === 0 ? 'paralelo' : 'perpendicular'}</strong></span>
+    <Regua rotulo={'Meio-ciclo (Zeeman)'} min={0} max={2 - 1} marcas={Array.from({ length: 2 }, (_, i) => i)} valor={ic} onmudou={(v) => (ic = v)} desativado={modo === 'd2'} /></div>
   <figure>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={modo === 'd2' ? `Absorbância contra comprimento de onda: um fundo plano de ${fmt(aFundo, 1)} com a linha atômica estreita, de altura ${fmt(aAtomo, 1)}, por cima. A lâmpada de cátodo oco lê no pico, átomos mais fundo; a faixa larga da lâmpada de deutério cobre todo o quadro e lê o fundo.` : `Absorbância contra comprimento de onda com campo magnético: a linha atômica se desdobra em três, a central com o dobro da altura de cada satélite, separadas por 0,01 nanômetro, sobre um fundo plano de ${fmt(aFundo, 1)}. No meio-ciclo ${ic === 0 ? 'paralelo, só a linha central absorve a luz da lâmpada' : 'perpendicular, só os satélites absorvem e estão fora da linha da lâmpada'}.`}>
+    <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={modo === 'd2' ? `Absorbância contra comprimento de onda: um fundo plano de ${fmt(aFundo, 1)} com a linha atômica estreita, de altura ${fmt(aAtomo, 1)}, por cima. A lâmpada de cátodo oco lê no pico, átomos mais fundo; a faixa larga da lâmpada de deutério cobre todo o quadro e lê o fundo.` : `Absorbância contra comprimento de onda com campo magnético: a linha atômica se desdobra em três, a central com o dobro da altura de cada satélite, separadas por 0,01 nanômetro, sobre um fundo plano de ${fmt(aFundo, 1)}. No meio-ciclo ${ic === 0 ? 'paralelo, só a linha central absorve a luz da lâmpada' : 'perpendicular, só os satélites absorvem e estão fora da linha da lâmpada'}.`}>
+      <FichaSvg x={2} y={2} w={150} h={28} rotulo="Lâmpada de D₂" ativa={modo === 'd2'} aria="Correção por lâmpada de deutério" onescolher={() => (modo = 'd2')} fonte={10} />
+      <FichaSvg x={158} y={2} w={150} h={28} rotulo="Efeito Zeeman" ativa={modo === 'zeeman'} aria="Correção por efeito Zeeman" onescolher={() => (modo = 'zeeman')} fonte={10} />
+      <g transform="translate(0,36)">
       <line x1={X0} x2={X1} y1={YB} y2={YB} class="eixo" /><line x1={X0} x2={X0} y1={YT} y2={YB} class="eixo" />
       {#each marcas(-M, M, 5) as t (t)}<line x1={xs(t)} x2={xs(t)} y1={YB} y2={YB + 4} class="eixo" /><text x={xs(t)} y={YB + 17} text-anchor="middle" class="t">{fmt(t, 3)}</text>{/each}
       <path d={fundoReta} class="fundo" />
@@ -66,19 +69,17 @@
         <text x={xs(0) + 6} y={YT + 12} class="t">linha da lâmpada</text>
       {/if}
       <text x={X1} y={H - 4} text-anchor="end" class="t">λ − λ₀ (nm) →</text><text x={X0 + 4} y={H - 4} class="t">absorbância ↑</text>
+          </g>
     </svg>
     <figcaption>{modo === 'd2' ? 'Faixa cinza: a fenda larga da lâmpada de D₂; barra: a linha da lâmpada de cátodo oco.' : 'Cheia: o que absorve neste meio-ciclo. Pontilhada: a outra componente.'}</figcaption>
   </figure>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Livro: a correção com D₂ falha acima de cerca de 350 nm, e o desalinhamento das duas lâmpadas dá erro para mais ou para menos; o Zeeman corrige melhor e serve ao forno com amostras como urina e sangue, com fundo perto de A = 1 (p. 205–206). As absorbâncias do painel e o fundo plano são exemplo nosso.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }
@@ -93,4 +94,5 @@
   .leitura { margin: 0; min-height: 9em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>

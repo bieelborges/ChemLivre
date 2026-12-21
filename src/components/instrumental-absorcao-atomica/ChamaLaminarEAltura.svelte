@@ -5,7 +5,8 @@
   //   formam e depois se oxidam), Ag sobe sempre, Cr só diminui (óxidos muito estáveis). Os valores das curvas são NOSSOS (forma qualitativa).
   // Interação: dois botões de chama e um passo de altura. Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, escala, marcas, chamaPorId, perfilAbsorbanciaChama } from '../../lib/instrumental-absorcao-atomica';
 
   interface Props { descricao: string }
@@ -20,7 +21,7 @@
   const h = $derived(ALTURAS[ih]);
 
   // esquema da chama (esquerda)
-  const FW = 150, FH = 200, FY0 = 170, FY1 = 20; // y do queimador e do topo
+  const FW = 190, FH = 212, FY0 = 170, FY1 = 20; // y do queimador e do topo
   const yh = escala(0, 1, FY0, FY1);
   const ZONAS = [{ a: 0, b: 0.18, nome: 'primária' }, { a: 0.18, b: 0.7, nome: 'entre zonas' }, { a: 0.7, b: 1, nome: 'secundária' }];
   // gráfico (direita)
@@ -35,15 +36,15 @@
 </script>
 
 <section class="painel" data-area="elementos" aria-label="Chama laminar e altura de observação" aria-describedby={`${uid}-d`}>
-  <div class="grupo" role="group" aria-label="Mistura de gases">
-    {#each CHAMAS as c, k (c.id)}
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={ic === k} onclick={() => (ic = k)}>{c.rotulo}</button>
-    {/each}
-  </div>
-  <Passo rotulo="Altura do feixe na chama" valor={`${fmt(100 * h, 0)} %`} indice={ih} total={ALTURAS.length} aoMudar={(k) => (ih = k)} />
+  <div><span class="rot-regua">{'Altura do feixe na chama'}: <strong>{`${fmt(100 * h, 0)} %`}</strong></span>
+    <Regua rotulo={'Altura do feixe na chama'} min={0} max={ALTURAS.length - 1} marcas={Array.from({ length: ALTURAS.length }, (_, i) => i)} valor={ih} onmudou={(v) => (ih = v)} /></div>
   <div class="duas">
     <figure>
-      <svg viewBox={`0 0 ${FW} ${FH}`} role="img" aria-label={`Esquema da chama laminar sobre o queimador, com a zona primária na base, a região entre zonas no meio e a zona secundária no topo. Uma seta horizontal marca onde passa o feixe da lâmpada, a ${fmt(100 * h, 0)} por cento da altura.`}>
+      <svg viewBox={`0 0 ${FW} ${FH + 36}`} role="group" aria-label={`Esquema da chama laminar sobre o queimador, com a zona primária na base, a região entre zonas no meio e a zona secundária no topo. Uma seta horizontal marca onde passa o feixe da lâmpada, a ${fmt(100 * h, 0)} por cento da altura.`}>
+      {#each CHAMAS as c, k (c.id)}
+          <FichaSvg x={1 + k * 94} y={2} w={90} h={28} rotulo={c.rotulo} ativa={ic === k} aria="Mistura de gases" onescolher={() => (ic = k)} fonte={10} />
+        {/each}
+      <g transform="translate(0,36)">
         <rect x="35" y={FY0} width="80" height="16" class="queimador" />
         {#each ZONAS as z (z.nome)}
           <rect x="45" y={yh(z.b)} width="60" height={yh(z.a) - yh(z.b)} class={`zona ${z.nome === 'entre zonas' ? 'meio' : ''}`} />
@@ -52,7 +53,8 @@
         <line x1="6" x2="44" y1={yh(h)} y2={yh(h)} class="feixe" /><polygon points={`44,${yh(h) - 4} 52,${yh(h)} 44,${yh(h) + 4}`} class="ponta" />
         <text x="6" y={yh(h) - 7} class="t">feixe</text>
         <text x="35" y={FY0 + 32} class="t">queimador</text>
-      </svg>
+            </g>
+    </svg>
       <figcaption>Chama de 5 a 10 cm; o feixe cruza a altura escolhida.</figcaption>
     </figure>
     <figure>
@@ -70,16 +72,13 @@
       <figcaption>Cheia: Mg. Tracejada: Ag. Pontilhada: Cr. Forma qualitativa da Fig. 9-4.</figcaption>
     </figure>
   </div>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Livro: com ar as chamas ficam entre 1700 e 2400 °C e só atomizam amostras que se decompõem com facilidade; amostras refratárias pedem O₂ ou N₂O (Tab. 9-1, p. 195). A chama precisa de fluxo acima da velocidade de queima, senão volta ao queimador (flashback), e a câmara guarda mistura potencialmente explosiva (p. 195 e 197). Os valores das curvas e a altura de cada zona do desenho são exemplo nosso.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--espaco-3); min-width: 0; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
@@ -99,4 +98,5 @@
   .leitura { margin: 0; min-height: 6em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>

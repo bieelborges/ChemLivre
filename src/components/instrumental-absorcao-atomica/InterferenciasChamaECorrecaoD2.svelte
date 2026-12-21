@@ -6,7 +6,8 @@
   //   são do livro; os demais números são ilustração nossa (Tab. 9-2: [PENDENTE_FONTE]). O nome do arquivo segue o contrato do módulo.
   // Interação: botões de elemento, de chama e dois interruptores, mais um passo. Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, interferenciaQuimicaEIonizacao, type ElementoInterf, type MisturaChama } from '../../lib/instrumental-absorcao-atomica';
 
   interface Props { descricao: string }
@@ -36,21 +37,17 @@
 </script>
 
 <section class="painel" data-area="elementos" aria-label="Interferências químicas e ionização na chama" aria-describedby={`${uid}-d`}>
-  <div class="grupo" role="group" aria-label="Elemento">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={elemento === 'Ca'} onclick={() => (elemento = 'Ca')}>Ca (com fosfato)</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={elemento === 'Sr'} onclick={() => (elemento = 'Sr')}>Sr (ionização)</button>
-  </div>
-  <div class="grupo" role="group" aria-label="Chama">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={chama === 'ar-acetileno'} onclick={() => (chama = 'ar-acetileno')}>Ar–acetileno</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={chama === 'n2o-acetileno'} onclick={() => (chama = 'n2o-acetileno')}>N₂O–acetileno</button>
-  </div>
-  <div class="grupo" role="group" aria-label="Aditivos">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={la} onclick={() => (la = !la)}>Adicionar La³⁺ (liberador)</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={k} onclick={() => (k = !k)}>Adicionar K⁺ (supressor)</button>
-  </div>
-  <Passo rotulo="Razão fosfato/Ca" valor={fmt(razao, 2)} indice={ir} total={RAZOES.length} aoMudar={(i) => (ir = i)} desativado={elemento === 'Sr'} />
+  <div><span class="rot-regua">{'Razão fosfato/Ca'}: <strong>{fmt(razao, 2)}</strong></span>
+    <Regua rotulo={'Razão fosfato/Ca'} min={0} max={RAZOES.length - 1} marcas={Array.from({ length: RAZOES.length }, (_, i) => i)} valor={ir} onmudou={(v) => (ir = v)} desativado={elemento === 'Sr'} /></div>
   <figure>
-    <svg viewBox={`0 0 ${W} 170`} role="img" aria-label={`Duas barras que somam 100 por cento dos átomos do analito. Sem aditivos: ${pct(base.fracaoLivre)} livres, ${pct(base.fracaoIonizada)} ionizados, ${pct(base.fracaoEmComposto)} presos em composto pouco volátil. Com a sua escolha: ${pct(atual.fracaoLivre)} livres, ${pct(atual.fracaoIonizada)} ionizados, ${pct(atual.fracaoEmComposto)} em composto.`}>
+    <svg viewBox={`0 0 ${W} ${170 + 68}`} role="group" aria-label={`Duas barras que somam 100 por cento dos átomos do analito. Sem aditivos: ${pct(base.fracaoLivre)} livres, ${pct(base.fracaoIonizada)} ionizados, ${pct(base.fracaoEmComposto)} presos em composto pouco volátil. Com a sua escolha: ${pct(atual.fracaoLivre)} livres, ${pct(atual.fracaoIonizada)} ionizados, ${pct(atual.fracaoEmComposto)} em composto.`}>
+      <FichaSvg x={2} y={2} w={106} h={28} rotulo="Ca + fosfato" ativa={elemento === 'Ca'} aria="Elemento: cálcio com fosfato" onescolher={() => (elemento = 'Ca')} fonte={10} />
+      <FichaSvg x={112} y={2} w={106} h={28} rotulo="Sr (ionização)" ativa={elemento === 'Sr'} aria="Elemento: estrôncio, ionização" onescolher={() => (elemento = 'Sr')} fonte={10} />
+      <FichaSvg x={222} y={2} w={106} h={28} rotulo="Ar–acetileno" ativa={chama === 'ar-acetileno'} aria="Chama de ar e acetileno" onescolher={() => (chama = 'ar-acetileno')} fonte={10} />
+      <FichaSvg x={2} y={34} w={106} h={28} rotulo="N₂O–acetileno" ativa={chama === 'n2o-acetileno'} aria="Chama de óxido nitroso e acetileno" onescolher={() => (chama = 'n2o-acetileno')} fonte={10} />
+      <FichaSvg x={112} y={34} w={106} h={28} rotulo="+ La³⁺ (libera)" ativa={la} aria="Adicionar lantânio, liberador" onescolher={() => (la = !la)} fonte={10} />
+      <FichaSvg x={222} y={34} w={106} h={28} rotulo="+ K⁺ (suprime)" ativa={k} aria="Adicionar potássio, supressor" onescolher={() => (k = !k)} fonte={10} />
+      <g transform="translate(0,68)">
       <defs>
         <pattern id={`${uid}-h`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="listra" /></pattern>
         <pattern id={`${uid}-p`} width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" class="bola" /></pattern>
@@ -67,19 +64,17 @@
       <rect x={X0} y="150" width="14" height="12" class="seg livre" /><text x={X0 + 19} y="160" class="t">M⁰ livre (mede)</text>
       <rect x="130" y="150" width="14" height="12" class="seg ion" style={`fill: url(#${uid}-p)`} /><text x="149" y="160" class="t">M⁺ ionizado</text>
       <rect x="230" y="150" width="14" height="12" class="seg comp" style={`fill: url(#${uid}-h)`} /><text x="249" y="160" class="t">em composto</text>
+          </g>
     </svg>
     <figcaption>Cada barra é 100 % do analito: só os átomos livres absorvem.</figcaption>
   </figure>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Livro: fosfato e sulfato formam composto de baixa volatilidade com o Ca; Sr²⁺ ou La³⁺ em excesso o prendem no lugar do Ca (p. 206); com N₂O a ionização passa a importar e o K⁺ a suprime (p. 208–209). O livro não nomeia o composto de fosfato. Frações ionizadas: Tab. 9-2, [PENDENTE_FONTE].</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }
@@ -92,4 +87,5 @@
   .leitura { margin: 0; min-height: 8em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>

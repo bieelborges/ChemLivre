@@ -5,7 +5,8 @@
   //   bons aparelhos, p. 202); a lâmpada de cátodo oco emite linha ainda mais estreita (Fig. 9-10, p. 201). Larguras do painel: exemplos nossos.
   // Interação: dois botões de fonte, três de escala, dois passos (fenda e A real). Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, escala, marcas, perfilDaLinha, absorbanciaAparenteFonteContinuaVsHCL, curvaDeCalibracaoAparente } from '../../lib/instrumental-absorcao-atomica';
 
   interface Props { descricao: string }
@@ -50,21 +51,20 @@
 </script>
 
 <section class="painel" data-area="elementos" aria-label="Princípio de Walsh: fonte contínua contra lâmpada de cátodo oco" aria-describedby={`${uid}-d`}>
-  <div class="grupo" role="group" aria-label="Fonte de radiação">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={fonte === 'continua'} onclick={() => (fonte = 'continua')}>Lâmpada contínua + monocromador</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={fonte === 'hcl'} onclick={() => (fonte = 'hcl')}>Lâmpada de cátodo oco</button>
-  </div>
-  <div class="grupo" role="group" aria-label="Escala do eixo de comprimento de onda">
-    {#each ESCALAS as e, k (e.rotulo)}
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={ie === k} onclick={() => (ie = k)}>{e.rotulo}</button>
-    {/each}
-  </div>
-  <Passo rotulo="Fenda do monocromador" valor={`${fmt(fenda, 1)} nm`} indice={ifenda} total={L.fendas_nm.length} aoMudar={(k) => (ifenda = k)} desativado={fonte === 'hcl'} />
-  <Passo rotulo="Absorbância real no pico" valor={fmt(aReal, 1)} indice={ia} total={aReais.length} aoMudar={(k) => (ia = k)} />
+  <div><span class="rot-regua">{'Fenda do monocromador'}: <strong>{`${fmt(fenda, 1)} nm`}</strong></span>
+    <Regua rotulo={'Fenda do monocromador'} min={0} max={L.fendas_nm.length - 1} marcas={Array.from({ length: L.fendas_nm.length }, (_, i) => i)} valor={ifenda} onmudou={(v) => (ifenda = v)} desativado={fonte === 'hcl'} /></div>
+  <div><span class="rot-regua">{'Absorbância real no pico'}: <strong>{fmt(aReal, 1)}</strong></span>
+    <Regua rotulo={'Absorbância real no pico'} min={0} max={aReais.length - 1} marcas={Array.from({ length: aReais.length }, (_, i) => i)} valor={ia} onmudou={(v) => (ia = v)} /></div>
 
   <div class="duas">
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Espectro ao redor da linha atômica. A área sombreada é a luz que os átomos absorvem. ${fonte === 'continua' ? `A faixa retangular é a luz da lâmpada contínua que passa pela fenda de ${fmt(fenda, 1)} nanômetros: bem mais larga que a linha, só uma fração mínima é absorvida.` : 'A linha estreita é a emissão da lâmpada de cátodo oco, mais fina que a linha de absorção: quase toda a luz dela cai dentro da absorção.'}`}>
+      <svg viewBox={`0 0 ${W} ${H + 68}`} role="group" aria-label={`Espectro ao redor da linha atômica. A área sombreada é a luz que os átomos absorvem. ${fonte === 'continua' ? `A faixa retangular é a luz da lâmpada contínua que passa pela fenda de ${fmt(fenda, 1)} nanômetros: bem mais larga que a linha, só uma fração mínima é absorvida.` : 'A linha estreita é a emissão da lâmpada de cátodo oco, mais fina que a linha de absorção: quase toda a luz dela cai dentro da absorção.'}`}>
+      <FichaSvg x={2} y={2} w={150} h={28} rotulo="Lâmp. contínua" ativa={fonte === 'continua'} aria="Lâmpada contínua com monocromador" onescolher={() => (fonte = 'continua')} fonte={10} />
+      <FichaSvg x={158} y={2} w={150} h={28} rotulo="Cátodo oco" ativa={fonte === 'hcl'} aria="Lâmpada de cátodo oco" onescolher={() => (fonte = 'hcl')} fonte={10} />
+      {#each ESCALAS as e, k (e.rotulo)}
+        <FichaSvg x={2 + k * 110} y={34} w={106} h={28} rotulo={e.rotulo} ativa={ie === k} aria="Escala do eixo" onescolher={() => (ie = k)} fonte={10} />
+      {/each}
+      <g transform="translate(0,68)">
         <line x1={X0} x2={X1} y1={YB} y2={YB} class="eixo" /><line x1={X0} x2={X0} y1={YT} y2={YB} class="eixo" />
         {#each marcas(-m, m, 5) as t (t)}<line x1={xs(t)} x2={xs(t)} y1={YB} y2={YB + 4} class="eixo" /><text x={xs(t)} y={YB + 17} text-anchor="middle" class="t">{fmt(t, casas)}</text>{/each}
         {#if fonte === 'continua'}
@@ -76,7 +76,8 @@
         {/if}
         <path d={absorvida} class="abs" />
         <text x={X1} y={H - 4} text-anchor="end" class="t">λ − λ₀ (nm) →</text><text x={X0 + 4} y={H - 4} class="t">fração absorvida ↑</text>
-      </svg>
+            </g>
+    </svg>
       <figcaption>Curva cheia: fração da luz que os átomos absorvem em cada λ (linha de {fmt(wLinha, 3)} nm).</figcaption>
     </figure>
     <figure>
@@ -91,16 +92,13 @@
       <figcaption>Tracejada: lei de Beer ideal. Cheia: o que o aparelho lê.</figcaption>
     </figure>
   </div>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Livro: linhas de absorção atômica de 0,002 a 0,005 nm; a lâmpada opera mais fria que o atomizador e por isso tem linha mais estreita (p. 201). Fenda de 0,2 e 1 nm e linha da lâmpada de 0,001 nm: exemplo nosso. A integral da luz absorvida é cálculo nosso.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--espaco-3); min-width: 0; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
@@ -116,4 +114,5 @@
   .leitura { margin: 0; min-height: 7em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>

@@ -6,7 +6,8 @@
   //   Largura de cada degrau no desenho: igual (NÃO está em escala). Duração da atomização e da limpeza: exemplos nossos.
   // Interação: dois botões de aba e passos (etapa; elemento). Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, cientifico, escala, programaDoForno, razaoDeResidencia, razaoDeLOD } from '../../lib/instrumental-absorcao-atomica';
 
   interface Props { descricao: string }
@@ -45,14 +46,12 @@
 </script>
 
 <section class="painel" data-area="elementos" aria-label="Forno de grafite contra chama" aria-describedby={`${uid}-d`}>
-  <div class="grupo" role="group" aria-label="Painel">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={aba === 'rampa'} onclick={() => (aba = 'rampa')}>Rampa do forno</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={aba === 'chama'} onclick={() => (aba = 'chama')}>Forno contra chama</button>
-  </div>
   {#if aba === 'rampa'}
-    <Passo rotulo="Etapa" valor={etapa.rotulo} indice={ie} total={F.etapas.length} aoMudar={(k) => (ie = k)} />
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Programa de temperatura do forno de grafite em quatro etapas de largura igual. Secagem: cerca de 110 graus Celsius. Pirólise: 300 a 1200. Atomização: 2000 a 3000, com o sinal de absorbância em pico. Limpeza: sem valor de temperatura na fonte. A etapa escolhida é ${etapa.rotulo}.`}>
+      <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={`Programa de temperatura do forno de grafite em quatro etapas de largura igual. Secagem: cerca de 110 graus Celsius. Pirólise: 300 a 1200. Atomização: 2000 a 3000, com o sinal de absorbância em pico. Limpeza: sem valor de temperatura na fonte. A etapa escolhida é ${etapa.rotulo}.`}>
+      <FichaSvg x={2} y={2} w={150} h={28} rotulo="Rampa do forno" ativa={aba === 'rampa'} aria="Painel: rampa do forno" onescolher={() => (aba = 'rampa')} />
+      <FichaSvg x={158} y={2} w={150} h={28} rotulo="Forno contra chama" ativa={aba === 'chama'} aria="Painel: forno contra chama" onescolher={() => (aba = 'chama')} />
+      <g transform="translate(0,36)">
         <line x1={X0} x2={X1} y1={YB} y2={YB} class="eixo" /><line x1={X0} x2={X0} y1={YT} y2={YB} class="eixo" />
         {#each [0, 1000, 2000, 3000] as t (t)}<line x1={X0 - 4} x2={X0} y1={yT(t)} y2={yT(t)} class="eixo" /><text x={X0 - 7} y={yT(t) + 4} text-anchor="end" class="t">{t}</text>{/each}
         {#each PROG as p, k (p.id)}
@@ -60,19 +59,27 @@
           <text x={X0 + col * k + col / 2} y={YB + 15} text-anchor="middle" class="t">{k + 1}</text>
           <text x={X0 + col * k + col / 2} y={YS1 + 18} text-anchor="middle" class="t">{p.rotulo.split(' ')[0]}</text>
         {/each}
+        {#each PROG as p, k (p.id)}
+          <rect x={X0 + col * k} y={YT} width={col} height={YB - YT} class="toque" role="button" tabindex="0" aria-label={`Etapa ${k + 1}: ${p.rotulo}`} aria-pressed={ie === k} onclick={() => (ie = k)} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ie = k; } }} />
+        {/each}
         <text x={X0 + col * 3 + col / 2} y={yT(1500)} text-anchor="middle" class="t">sem valor</text>
         <line x1={X0} x2={X1} y1={YS1} y2={YS1} class="eixo" />
         <path d={sinal} class="pico" />
         <text x={X0 + 4} y={YS0 + 10} class="t">sinal de absorbância</text>
         <text x={X0 + 4} y={YT + 8} class="t">T (°C)</text>
+            </g>
       </svg>
       <figcaption>Largura dos degraus sem escala de tempo. Faixas = intervalo de temperatura do livro.</figcaption>
     </figure>
-    <p class="leitura" aria-live="polite">{textoEtapa}</p>
+    <p class="leitura" role="status">{textoEtapa}</p>
   {:else}
-    <Passo rotulo="Elemento" valor={item.elemento} indice={il} total={ITENS.length} aoMudar={(k) => (il = k)} />
+    <div><span class="rot-regua">Elemento: <strong>{item.elemento}</strong></span>
+      <Regua rotulo="Elemento" min={0} max={ITENS.length - 1} marcas={Array.from({ length: ITENS.length }, (_, i) => i)} valor={il} onmudou={(v) => (il = v)} /></div>
     <figure>
-      <svg viewBox={`0 0 ${CW} ${CH}`} role="img" aria-label={`Duas comparações em escala logarítmica. Tempo de residência: chama cerca de 10 elevado a menos 4 segundos, forno 1 segundo ou mais. Limite de detecção do ${item.elemento}: ${item.faas} nanogramas por mililitro na chama e ${item.gfaa} no forno, ${fmt(razao, 0)} vezes menor.`}>
+      <svg viewBox={`0 0 ${CW} ${CH + 36}`} role="group" aria-label={`Duas comparações em escala logarítmica. Tempo de residência: chama cerca de 10 elevado a menos 4 segundos, forno 1 segundo ou mais. Limite de detecção do ${item.elemento}: ${item.faas} nanogramas por mililitro na chama e ${item.gfaa} no forno, ${fmt(razao, 0)} vezes menor.`}>
+      <FichaSvg x={2} y={2} w={150} h={28} rotulo="Rampa do forno" ativa={aba === 'rampa'} aria="Painel: rampa do forno" onescolher={() => (aba = 'rampa')} />
+      <FichaSvg x={158} y={2} w={150} h={28} rotulo="Forno contra chama" ativa={aba === 'chama'} aria="Painel: forno contra chama" onescolher={() => (aba = 'chama')} />
+      <g transform="translate(0,36)">
         <text x={CX0} y="16" class="t">Tempo de residência (s)</text>
         <line x1={CX0} x2={CX1} y1="90" y2="90" class="eixo" />
         {#each ex as e (e)}<line x1={lx(10 ** e, 1e-5, 1e1)} x2={lx(10 ** e, 1e-5, 1e1)} y1="90" y2="94" class="eixo" /><text x={lx(10 ** e, 1e-5, 1e1)} y="107" text-anchor="middle" class="t">{pot(e)}</text>{/each}
@@ -84,10 +91,11 @@
         {#each lodTicks as e (e)}<line x1={lx(10 ** e, 1e-5, 1e3)} x2={lx(10 ** e, 1e-5, 1e3)} y1="212" y2="216" class="eixo" /><text x={lx(10 ** e, 1e-5, 1e3)} y="229" text-anchor="middle" class="t">{pot(e)}</text>{/each}
         <rect x={CX0} y="146" width={lx(item.faas, 1e-5, 1e3) - CX0} height="22" class="barra" /><text x={Math.min(lx(item.faas, 1e-5, 1e3) + 6, CX1 - 54)} y="161" class="t">chama</text>
         <rect x={CX0} y="176" width={lx(item.gfaa, 1e-5, 1e3) - CX0} height="22" class="barra forte" /><text x={lx(item.gfaa, 1e-5, 1e3) + 6} y="191" class="t">forno</text>
+            </g>
       </svg>
       <figcaption>Escala logarítmica: cada marca é 100 vezes a anterior.</figcaption>
     </figure>
-    <p class="leitura" aria-live="polite">{leituraChama}</p>
+    <p class="leitura" role="status">{leituraChama}</p>
   {/if}
   <p class="rodape">Livro: tubo de grafite de cerca de 5 cm, plataforma de L'vov e fluxo de gás inerte (p. 198); precisão de 5 a 10 % no forno contra 1 % ou melhor na chama; vários minutos por elemento (p. 199). Temperaturas de secagem e pirólise: Fund8, p. 865. Durações da atomização e da limpeza no desenho: exemplo nosso. Limites de detecção: Tab. 9-3, p. 211, lidos do OCR.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
@@ -95,9 +103,6 @@
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }
@@ -112,4 +117,7 @@
   .leitura { margin: 0; min-height: 6.5em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
+  .toque { fill: transparent; cursor: pointer; }
+  .toque:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
 </style>

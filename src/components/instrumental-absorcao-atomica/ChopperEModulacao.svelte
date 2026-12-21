@@ -5,7 +5,8 @@
   //   passa-alta ou lock-in guarda só o alternado. A emissão relativa da chama e as absorbâncias do painel são exemplos nossos.
   // Interação: botão liga/desliga o chopper e dois passos. Sem formulário. Props: descricao.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { DADOS, fmt, escala, absorbanciaSemModulacao, absorbanciaModulada } from '../../lib/instrumental-absorcao-atomica';
 
   interface Props { descricao: string }
@@ -37,14 +38,15 @@
 </script>
 
 <section class="painel" data-area="elementos" aria-label="Modulação da lâmpada com chopper" aria-describedby={`${uid}-d`}>
-  <div class="grupo" role="group" aria-label="Chopper">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={chopper} onclick={() => (chopper = true)}>Com chopper</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={!chopper} onclick={() => (chopper = false)}>Sem chopper</button>
-  </div>
-  <Passo rotulo="Emissão da chama" valor={fmt(E, 2)} indice={ie} total={M.emissoes_relativas.length} aoMudar={(k) => (ie = k)} />
-  <Passo rotulo="Absorbância real" valor={fmt(aReal, 1)} indice={ia} total={M.absorbancias_reais.length} aoMudar={(k) => (ia = k)} />
+  <div><span class="rot-regua">{'Emissão da chama'}: <strong>{fmt(E, 2)}</strong></span>
+    <Regua rotulo={'Emissão da chama'} min={0} max={M.emissoes_relativas.length - 1} marcas={Array.from({ length: M.emissoes_relativas.length }, (_, i) => i)} valor={ie} onmudou={(v) => (ie = v)} /></div>
+  <div><span class="rot-regua">{'Absorbância real'}: <strong>{fmt(aReal, 1)}</strong></span>
+    <Regua rotulo={'Absorbância real'} min={0} max={M.absorbancias_reais.length - 1} marcas={Array.from({ length: M.absorbancias_reais.length }, (_, i) => i)} valor={ia} onmudou={(v) => (ia = v)} /></div>
   <figure>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Três sinais no tempo. Lâmpada: ${chopper ? 'pulsos de liga e desliga feitos pelo chopper' : 'nível constante, sem chopper'}. Chama: nível contínuo de emissão, ${fmt(E, 2)}. Detector: soma dos dois; ${chopper ? `a parte alternada tem altura ${fmt(T, 3)} e dá a absorbância correta` : `um nível constante de ${fmt(T + E, 3)}, em que a emissão da chama esconde parte da absorção`}.`}>
+    <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={`Três sinais no tempo. Lâmpada: ${chopper ? 'pulsos de liga e desliga feitos pelo chopper' : 'nível constante, sem chopper'}. Chama: nível contínuo de emissão, ${fmt(E, 2)}. Detector: soma dos dois; ${chopper ? `a parte alternada tem altura ${fmt(T, 3)} e dá a absorbância correta` : `um nível constante de ${fmt(T + E, 3)}, em que a emissão da chama esconde parte da absorção`}.`}>
+      <FichaSvg x={2} y={2} w={150} h={28} rotulo="Com chopper" ativa={chopper} aria="Com chopper" onescolher={() => (chopper = true)} fonte={10} />
+      <FichaSvg x={158} y={2} w={150} h={28} rotulo="Sem chopper" ativa={!chopper} aria="Sem chopper" onescolher={() => (chopper = false)} fonte={10} />
+      <g transform="translate(0,36)">
       {#each LINHAS as l, i (l.nome)}
         <line x1={X0} x2={X1} y1={yv(i, 0)} y2={yv(i, 0)} class="eixo" /><line x1={X0} x2={X0} y1={l.y} y2={yv(i, 0)} class="eixo" />
         <text x={X0 - 8} y={l.y + ALT / 2 + 4} text-anchor="end" class="t">{l.nome}</text>
@@ -57,19 +59,17 @@
         <text x={X1} y={yv(2, E) + 14} text-anchor="end" class="t">patamar da chama (cortado pelo filtro)</text>
       {/if}
       <text x={X1} y={H - 4} text-anchor="end" class="t">tempo →</text>
+          </g>
     </svg>
     <figcaption>Linha de cima: lâmpada. Tracejada: emissão contínua da chama. De baixo: o que o detector soma.</figcaption>
   </figure>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Livro: lâmpada modulada por disco com quadrantes removidos (chopper) ou alimentação pulsada; filtro passa-alta ou lock-in guarda o sinal alternado (p. 202–204). No feixe duplo o feixe de referência passa por fora da chama e não corrige a perda dentro dela (p. 204). A emissão relativa da chama e as absorbâncias são exemplo nosso; a frequência do chopper não está no livro.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
   svg { display: block; width: 100%; height: auto; }
@@ -82,4 +82,5 @@
   .leitura { margin: 0; min-height: 9em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto); }
   .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); color: var(--texto-secundario); }
   .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
 </style>
