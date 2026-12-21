@@ -1,152 +1,259 @@
 ---
-// /biblioteca — estante de clássicos da química: filtros por período e por leitura, grade de capas.
+// /biblioteca — estante 3D de clássicos da química: uma prateleira rolante, separada por período; tocar num livro abre a ficha.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Capa from '../../components/biblioteca/Capa.astro';
 import { getCollection } from 'astro:content';
-import { obrasPorPeriodo, estadoDeLeitura, obras } from '../../lib/biblioteca';
+import { obrasPorPeriodo, estadoDeLeitura, obras, type Obra } from '../../lib/biblioteca';
 import { url } from '../../lib/caminhos';
 
 const comTexto = new Set((await getCollection('biblioteca')).map((t) => t.id));
-const ordem = obrasPorPeriodo().flatMap((g) => g.obras);
+const grupos = obrasPorPeriodo();
 const chave = (p: string) => p.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const leitura = (o: (typeof obras)[number]) => {
+const leitura = (o: Obra) => {
   const e = estadoDeLeitura(o, comTexto.has(o.slug));
   return { ...e, chave: e.pronto ? 'ler' : o.dominioPublicoBR ? 'breve' : 'espera' };
 };
-const grupos = obrasPorPeriodo();
+// Tamanho do volume pela prioridade: os mais importantes são os livros mais altos e grossos da prateleira.
+const TAM: Record<string, [number, number, number]> = { alta: [148, 222, 34], 'média': [136, 204, 28], baixa: [124, 186, 22] };
+const tamanho = (o: Obra) => TAM[o.prioridade] ?? TAM['média'];
+const ordemDe = new Map(grupos.flatMap((g) => g.obras).map((o, i) => [o.slug, i]));
 ---
 
 <BaseLayout titulo="Biblioteca" descricao="Clássicos da química em domínio público, traduzidos para o português: de Aristóteles a Lewis, com a pergunta filosófica de cada obra.">
-  <div class="container biblioteca">
+  <div class="container">
     <header class="topo">
       <p class="sobretitulo">Biblioteca clássica</p>
       <h1>Os livros que<br /><em>fizeram a química.</em></h1>
-      <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Cada uma vem com a pergunta que ela ainda nos faz.</p>
+      <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Toque num livro para ver a pergunta que ele ainda nos faz.</p>
     </header>
-
-    <nav class="atalhos" aria-label="Ir para um período">
-      {grupos.map((g) => <a class="ficha" href={`#${chave(g.periodo)}`}>{g.periodo} <small>{g.obras.length}</small></a>)}
+    <nav class="atalhos" aria-label="Ir para um período da estante">
+      {grupos.map((g) => <button type="button" class="ficha-periodo" data-alvo={chave(g.periodo)}>{g.periodo} <small>{g.obras.length}</small></button>)}
     </nav>
   </div>
 
-  <div class="esteira" aria-hidden="true">
-    <div class="trilho">
-      {[...ordem, ...ordem].map((o) => <a href={url(`/biblioteca/${o.slug}`)} tabindex="-1"><Capa obra={o} /></a>)}
+  <section class="estante-caixa" aria-label="Estante de livros, em ordem cronológica">
+    <button type="button" class="seta esq" data-dir="-1" aria-label="Rolar a estante para a esquerda">←</button>
+    <div class="estante" id="estante">
+      <ul class="fileira">
+        {grupos.map((g) => (
+          <>
+            <li class="separador" id={`p-${chave(g.periodo)}`} aria-hidden="true">{g.periodo}</li>
+            {g.obras.map((o) => {
+              const [w, h, d] = tamanho(o);
+              const e = leitura(o);
+              return (
+                <li class="vaga" style={`--ordem:${ordemDe.get(o.slug)}`}>
+                  <button type="button" class="livro" style={`--w:${w}px;--h:${h}px;--d:${d}px`} data-ficha={o.slug}
+                    aria-label={`${o.titulo}, de ${o.autor}, ${o.ano}. ${e.rotulo}. Abrir a ficha.`}>
+                    <span class="corpo">
+                      <span class="face frente"><Capa obra={o} /></span>
+                      <span class="face lombada"><span>{o.titulo}</span></span>
+                      <span class="face corte"></span>
+                      <span class="face cabeca"></span>
+                    </span>
+                    <span class="sombra"></span>
+                    {e.chave === 'ler' && <span class="marcador" title="Para ler"></span>}
+                  </button>
+                </li>
+              );
+            })}
+          </>
+        ))}
+      </ul>
     </div>
-  </div>
+    <button type="button" class="seta dir" data-dir="1" aria-label="Rolar a estante para a direita">→</button>
+    <p class="dica" aria-hidden="true">← deslize a estante →</p>
+  </section>
 
   <div class="container">
-    {grupos.map((g) => (
-      <section class="fileira" id={chave(g.periodo)} aria-labelledby={`t-${chave(g.periodo)}`}>
-        <div class="fileira-topo">
-          <h2 id={`t-${chave(g.periodo)}`}>{g.periodo} <small>{g.obras.length} obras</small></h2>
-          <div class="setas">
-            <button type="button" class="seta" data-dir="-1" aria-label={`Voltar em ${g.periodo}`}>←</button>
-            <button type="button" class="seta" data-dir="1" aria-label={`Avançar em ${g.periodo}`}>→</button>
-          </div>
-        </div>
-        <ul class="rolagem">
-          {g.obras.map((o, i) => {
-            const e = leitura(o);
-            return (
-              <li style={`--i:${i}`}>
-                <a href={url(`/biblioteca/${o.slug}`)} aria-label={`${o.titulo}, de ${o.autor}, ${o.ano}. ${e.rotulo}.`}>
-                  <span class="livro"><Capa obra={o} /></span>
-                  <span class="legenda"><span class:list={['estado', e.chave]}>{e.rotulo}</span> · {o.ano}</span>
-                  <span class="pergunta">{o.pergunta}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
+    <p class="chave-legenda"><span class="amostra"></span> altura e espessura = prioridade · <span class="ponto"></span> já tem texto para ler</p>
   </div>
+
+  {obras.map((o) => {
+    const e = leitura(o);
+    return (
+      <template id={`f-${o.slug}`}>
+        <div class="ficha-capa"><div class="ficha-livro"><Capa obra={o} grande /></div></div>
+        <div class="ficha-texto">
+          <p class="meta">Nº {o.n} · {o.periodo} · {o.ano}</p>
+          <h2>{o.titulo}</h2>
+          <p class="autor">{o.autor} · {o.idioma}</p>
+          <blockquote>{o.pergunta}</blockquote>
+          <p><span class:list={['selo', e.chave]}>{e.rotulo}</span></p>
+          {o.observacoes && <p class="obs">{o.observacoes}</p>}
+          <a class="abrir" href={url(`/biblioteca/${o.slug}`)}>{e.pronto ? 'Ler a obra' : 'Ver a página da obra'} →</a>
+        </div>
+      </template>
+    );
+  })}
+  <dialog id="janela" aria-label="Ficha da obra">
+    <button type="button" class="fechar" aria-label="Fechar a ficha">×</button>
+    <div class="ficha" id="ficha"></div>
+  </dialog>
 </BaseLayout>
 
 <script>
+  const estante = document.getElementById('estante')!;
+  const janela = document.getElementById('janela') as HTMLDialogElement;
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Setas: rolam a fileira uma "página".
-  document.querySelectorAll<HTMLElement>('.fileira').forEach((f) => {
-    const rol = f.querySelector<HTMLElement>('.rolagem')!;
-    f.querySelectorAll<HTMLButtonElement>('.seta').forEach((b) =>
-      b.addEventListener('click', () => rol.scrollBy({ left: Number(b.dataset.dir) * rol.clientWidth * 0.8, behavior: calmo ? 'auto' : 'smooth' })),
-    );
-    // Arrastar com o mouse (no toque, a rolagem nativa já faz isso).
-    let x0 = 0, s0 = 0, arrastando = false, moveu = false;
-    rol.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; arrastando = true; moveu = false; x0 = e.clientX; s0 = rol.scrollLeft; });
-    addEventListener('pointermove', (e) => { if (!arrastando) return; const d = e.clientX - x0; if (Math.abs(d) > 4) { moveu = true; rol.classList.add('arrastando'); } rol.scrollLeft = s0 - d; });
-    addEventListener('pointerup', () => { arrastando = false; rol.classList.remove('arrastando'); });
-    rol.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); moveu = false; } }, true);
+  const comporta = (): ScrollBehavior => (calmo ? 'auto' : 'smooth');
+
+  // Setas, com estado nas pontas.
+  const setas = [...document.querySelectorAll<HTMLButtonElement>('.seta')];
+  setas.forEach((b) => b.addEventListener('click', () => estante.scrollBy({ left: Number(b.dataset.dir) * estante.clientWidth * 0.8, behavior: comporta() })));
+  const atualizar = () => {
+    const max = estante.scrollWidth - estante.clientWidth;
+    setas[0].disabled = estante.scrollLeft < 4;
+    setas[1].disabled = estante.scrollLeft > max - 4;
+  };
+  estante.addEventListener('scroll', atualizar, { passive: true });
+  addEventListener('resize', atualizar);
+  atualizar();
+
+  // Roda do mouse rola na horizontal, até chegar à ponta (aí devolve a rolagem à página).
+  estante.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const max = estante.scrollWidth - estante.clientWidth;
+    const indo = e.deltaY > 0 ? estante.scrollLeft < max - 1 : estante.scrollLeft > 1;
+    if (!indo) return;
+    e.preventDefault();
+    estante.scrollLeft += e.deltaY;
+  }, { passive: false });
+
+  // Arrastar com o mouse.
+  let arraste: { x: number; s: number } | null = null;
+  let arrastou = false;
+  estante.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { arraste = { x: e.clientX, s: estante.scrollLeft }; arrastou = false; } });
+  addEventListener('pointermove', (e) => {
+    if (!arraste) return;
+    const dx = e.clientX - arraste.x;
+    if (Math.abs(dx) > 5) { arrastou = true; estante.classList.add('arrastando'); }
+    if (arrastou) estante.scrollLeft = arraste.s - dx;
   });
-  // Entrada em cascata quando a fileira aparece na tela.
-  const obs = new IntersectionObserver((itens) => itens.forEach((i) => { if (i.isIntersecting) { i.target.classList.add('visivel'); obs.unobserve(i.target); } }), { threshold: 0.2 });
-  document.querySelectorAll('.fileira').forEach((f) => obs.observe(f));
+  addEventListener('pointerup', () => { arraste = null; setTimeout(() => { arrastou = false; estante.classList.remove('arrastando'); }, 0); });
+
+  // Teclado: setas passam de livro em livro.
+  const livros = [...document.querySelectorAll<HTMLButtonElement>('.livro')];
+  estante.addEventListener('keydown', (e) => {
+    const i = livros.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0 || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    const j = e.key === 'Home' ? 0 : e.key === 'End' ? livros.length - 1 : Math.max(0, Math.min(livros.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+    livros[j].focus({ preventScroll: true });
+    livros[j].scrollIntoView({ behavior: comporta(), inline: 'center', block: 'nearest' });
+  });
+
+  // Atalhos de período: levam a estante até o separador.
+  document.querySelectorAll<HTMLButtonElement>('.ficha-periodo').forEach((b) => b.addEventListener('click', () => {
+    const alvo = document.getElementById(`p-${b.dataset.alvo}`)!;
+    estante.scrollTo({ left: alvo.offsetLeft - 24, behavior: comporta() });
+  }));
+
+  // Ficha em janela, colada ao gesto de tocar no livro.
+  let origem: HTMLElement | null = null;
+  livros.forEach((l) => l.addEventListener('click', () => {
+    if (arrastou) return;
+    const t = document.getElementById(`f-${l.dataset.ficha}`) as HTMLTemplateElement;
+    document.getElementById('ficha')!.replaceChildren(t.content.cloneNode(true));
+    origem = l;
+    janela.showModal();
+  }));
+  janela.addEventListener('click', (e) => { if (e.target === janela || (e.target as HTMLElement).closest('.fechar')) janela.close(); });
+  janela.addEventListener('close', () => origem?.focus({ preventScroll: true }));
+
+  // Entrada: os livros "caem" na prateleira em cascata na primeira vez que ela aparece.
+  new IntersectionObserver((itens, obs) => itens.forEach((i) => { if (i.isIntersecting) { estante.classList.add('visivel'); obs.disconnect(); } }), { threshold: 0.15 }).observe(estante);
 </script>
 
 <style>
-  .biblioteca { padding-bottom: var(--espaco-6); }
   .topo { max-width: 44rem; padding-block: var(--espaco-5) var(--espaco-4); }
   .sobretitulo { font-size: 0.75rem; font-weight: 600; color: var(--destaque-texto); text-transform: uppercase; letter-spacing: 0.16em; margin: 0; }
   h1 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.025em; margin: var(--espaco-3) 0; }
   h1 em { color: var(--destaque-texto); }
   .chamada { font-size: 1.0625rem; line-height: 1.65; color: var(--texto-secundario); max-width: 36rem; margin: 0; }
+  .atalhos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); padding-bottom: var(--espaco-3); }
+  .ficha-periodo { min-height: var(--altura-toque, 44px); padding: 0 14px; font: inherit; font-size: var(--tamanho-rotulo); cursor: pointer; background: var(--superficie); color: var(--texto-corpo); border: 1px solid var(--borda); border-radius: var(--raio-pilula); transition: background 0.2s, color 0.2s; }
+  .ficha-periodo small { margin-left: 6px; color: var(--texto-secundario); font-size: 0.6875rem; }
+  .ficha-periodo:hover { background: var(--texto); color: var(--fundo); }
+  .ficha-periodo:hover small { color: inherit; }
 
-  .atalhos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); padding-bottom: var(--espaco-4); }
-  .ficha {
-    display: inline-flex; align-items: center; min-height: var(--altura-toque, 44px); padding: 0 14px; font-size: var(--tamanho-rotulo);
-    background: var(--superficie); color: var(--texto-corpo); border: 1px solid var(--borda); border-radius: 3px; text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+  /* ---------- estante ---------- */
+  .estante-caixa { position: relative; }
+  .estante { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: var(--borda) transparent; cursor: grab; }
+  .estante.arrastando { cursor: grabbing; }
+  .estante.arrastando .livro { pointer-events: none; }
+  .fileira { list-style: none; margin: 0; position: relative; display: flex; align-items: flex-end; gap: 22px; padding: 72px 80px 40px; width: max-content; min-width: 100%; min-height: 340px; }
+  .fileira::before { content: ''; position: absolute; inset: auto 0 40px; height: 120px; background: linear-gradient(to top, color-mix(in srgb, var(--borda) 70%, transparent), transparent); pointer-events: none; }
+  .fileira::after { content: ''; position: absolute; inset: auto 0 16px; height: 24px; background: linear-gradient(var(--borda), color-mix(in srgb, var(--borda) 60%, var(--texto-secundario))); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--texto) 45%, transparent); }
+  .vaga { flex: none; position: relative; z-index: 1; }
+  .vaga:has(.livro:hover, .livro:focus-visible) { z-index: 2; }
+  .seta { position: absolute; top: 50%; z-index: 3; width: var(--altura-toque, 44px); height: var(--altura-toque, 44px); border-radius: 50%; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); cursor: pointer; font-size: 1.1rem; transform: translateY(-50%); box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--texto) 40%, transparent); transition: opacity 0.2s; }
+  .seta.esq { left: var(--espaco-3); } .seta.dir { right: var(--espaco-3); }
+  .seta:disabled { opacity: 0; pointer-events: none; }
+  .dica { display: none; text-align: center; font-size: var(--tamanho-legenda); color: var(--texto-secundario); margin: 0; }
+
+  /* Livro em 3D: cada um com sua perspectiva, para parecerem iguais em qualquer ponto da estante. */
+  .livro { position: relative; display: block; width: var(--w); height: var(--h); border: 0; padding: 0; background: none; cursor: pointer; perspective: 900px; }
+  .corpo { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(24deg); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .livro:hover .corpo, .livro:focus-visible .corpo { transform: rotateY(6deg) translateZ(34px) translateY(-14px); }
+  .livro:focus-visible { outline: none; }
+  .livro:focus-visible .frente { outline: 3px solid var(--destaque); outline-offset: 3px; }
+  .face { position: absolute; display: block; backface-visibility: hidden; }
+  .frente { inset: 0; transform: translateZ(calc(var(--d) / 2)); }
+  .frente :global(.capa) { width: 100%; height: 100%; aspect-ratio: auto; box-shadow: none; }
+  .lombada { top: 0; height: 100%; width: var(--d); left: calc((var(--w) - var(--d)) / 2); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); background: color-mix(in srgb, var(--texto) 78%, var(--fundo)); color: var(--fundo); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .lombada span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--fonte-titulo); font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 90%; font-weight: 600; }
+  .corte { top: 3px; height: calc(100% - 6px); width: calc(var(--d) - 3px); left: calc((var(--w) - var(--d)) / 2); transform: rotateY(90deg) translateZ(calc(var(--w) / 2 - 3px)); background: repeating-linear-gradient(90deg, #F4EFE4 0 2px, #D9D2C3 2px 3px); }
+  .cabeca { left: 2px; width: calc(var(--w) - 5px); height: var(--d); top: calc((var(--h) - var(--d)) / 2); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); background: repeating-linear-gradient(0deg, #F4EFE4 0 2px, #D9D2C3 2px 3px); }
+  .sombra { position: absolute; left: -6%; right: -14%; bottom: -10px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--texto) 38%, transparent), transparent); z-index: -1; transition: transform 0.45s, opacity 0.45s; }
+  .livro:hover .sombra { transform: scale(0.85); opacity: 0.6; }
+  .marcador { position: absolute; top: -10px; right: 18%; width: 10px; height: 26px; background: var(--destaque); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+  .separador { flex: none; align-self: flex-end; height: 200px; width: 34px; margin: 0 6px 0 14px; display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); border-right: 2px solid var(--borda); color: var(--texto-secundario); font-size: var(--tamanho-legenda); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; white-space: nowrap; }
+
+  /* Entrada em cascata: os livros descem até a prateleira. */
+  .vaga { opacity: 0; transform: translateY(-36px); }
+  .estante.visivel .vaga { animation: cair 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) forwards; }
+  .estante.visivel .vaga { animation-delay: calc(var(--ordem, 0) * 45ms); }
+  @keyframes cair { to { opacity: 1; transform: none; } }
+
+  .chave-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); font-size: var(--tamanho-legenda); color: var(--texto-secundario); padding-bottom: var(--espaco-6); }
+  .ponto { display: inline-block; width: 8px; height: 18px; background: var(--destaque); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+  .amostra { display: none; }
+
+  /* ---------- ficha (janela) ---------- */
+  dialog { width: min(52rem, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--borda); border-radius: var(--raio-md); background: var(--superficie); color: var(--texto-corpo); overflow: auto; }
+  dialog::backdrop { background: rgb(0 0 0 / 0.5); backdrop-filter: blur(3px); }
+  dialog[open] { animation: abrir 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes abrir { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
+  .fechar { position: absolute; top: var(--espaco-2); right: var(--espaco-2); width: var(--altura-toque, 44px); height: var(--altura-toque, 44px); border: 0; border-radius: 50%; background: transparent; color: var(--texto); font-size: 1.5rem; cursor: pointer; z-index: 1; }
+  .fechar:hover { background: var(--fundo); }
+  .ficha { display: grid; grid-template-columns: 17rem 1fr; }
+  .ficha :global(.ficha-capa) { background: var(--fundo); display: grid; place-items: center; padding: var(--espaco-5) var(--espaco-4); perspective: 900px; border-right: 1px solid var(--borda); }
+  .ficha :global(.ficha-livro) { width: 190px; transform: rotateY(-14deg); animation: girar 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  @keyframes girar { from { transform: rotateY(-40deg) translateX(-20px); opacity: 0.4; } }
+  .ficha :global(.ficha-livro .capa) { box-shadow: -18px 22px 40px -18px color-mix(in srgb, var(--texto) 55%, transparent); }
+  .ficha :global(.ficha-texto) { padding: var(--espaco-5) var(--espaco-4) var(--espaco-4); }
+  .ficha :global(.meta) { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--destaque-texto); margin: 0; }
+  .ficha :global(h2) { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--tamanho-h2); line-height: var(--linha-h2); margin: var(--espaco-2) 0 var(--espaco-1); color: var(--texto); }
+  .ficha :global(.autor) { font-family: var(--fonte-titulo); font-style: italic; margin: 0; color: var(--texto-secundario); }
+  .ficha :global(blockquote) { font-family: var(--fonte-titulo); font-style: italic; font-size: var(--tamanho-h3); line-height: 1.5; margin: var(--espaco-4) 0; padding-left: var(--espaco-3); border-left: 2px solid var(--destaque); color: var(--texto); }
+  .ficha :global(.selo) { font-size: var(--tamanho-legenda); padding: 2px 10px; border-radius: var(--raio-pilula); background: var(--fundo); border: 1px solid var(--borda); }
+  .ficha :global(.selo.ler) { background: var(--destaque-suave); color: var(--destaque-texto); border-color: transparent; }
+  .ficha :global(.selo.espera) { background: var(--aviso-suave); color: var(--aviso); border-color: transparent; }
+  .ficha :global(.obs) { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .ficha :global(.abrir) { display: inline-flex; align-items: center; min-height: var(--altura-toque, 44px); padding: 0 18px; margin-top: var(--espaco-3); border-radius: var(--raio-pilula); background: var(--destaque); color: var(--destaque-contraste); text-decoration: none; font-weight: 600; }
+
+  @media (max-width: 40rem) {
+    .fileira { padding: 48px 24px 36px; gap: 14px; min-height: 280px; }
+    .livro { zoom: 0.8; }
+    .seta { display: none; }
+    .dica { display: block; }
+    .ficha { grid-template-columns: 1fr; }
+    .ficha :global(.ficha-capa) { border-right: 0; border-bottom: 1px solid var(--borda); padding: var(--espaco-4); }
+    .ficha :global(.ficha-livro) { width: 130px; }
   }
-  .ficha small { margin-left: 6px; color: var(--texto-secundario); font-size: 0.6875rem; }
-  .ficha:hover { background: var(--texto); color: var(--fundo); }
-  .ficha:hover small { color: inherit; }
-
-  /* Esteira: todas as capas passando sem parar (a lista é duplicada para emendar sem salto). */
-  .esteira { overflow: hidden; padding-block: var(--espaco-4) var(--espaco-5); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .trilho { display: flex; gap: var(--espaco-4); width: max-content; animation: esteira 140s linear infinite; }
-  .trilho a { width: 8.5rem; flex: 0 0 auto; text-decoration: none; color: inherit; transform: rotate(var(--r, 0deg)); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .trilho a:nth-child(3n) { --r: -1.5deg; } .trilho a:nth-child(5n) { --r: 1.2deg; }
-  .trilho a:hover { transform: translateY(-10px) rotate(0deg) scale(1.05); }
-  .esteira:hover .trilho { animation-play-state: paused; }
-  @keyframes esteira { to { transform: translateX(-50%); } }
-
-  .fileira { padding-top: var(--espaco-5); scroll-margin-top: var(--espaco-4); }
-  .fileira-topo { display: flex; align-items: end; justify-content: space-between; gap: var(--espaco-3); margin-bottom: var(--espaco-3); }
-  .fileira h2 { font-family: var(--fonte-titulo); font-weight: 400; font-size: var(--tamanho-h2); line-height: var(--linha-h2); margin: 0; }
-  .fileira h2 small { font-family: var(--fonte-texto); font-size: var(--tamanho-legenda); color: var(--texto-secundario); margin-left: var(--espaco-2); }
-  .setas { display: flex; gap: var(--espaco-2); }
-  .seta { width: var(--altura-toque, 44px); height: var(--altura-toque, 44px); border-radius: 50%; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); font-size: 1.1rem; cursor: pointer; transition: transform 0.2s, background 0.2s; }
-  .seta:hover { background: var(--texto); color: var(--fundo); }
-  .seta:active { transform: scale(0.9); }
-
-  .rolagem {
-    list-style: none; margin: 0; padding: var(--espaco-3) 0 var(--espaco-4); display: flex; gap: var(--espaco-4);
-    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; perspective: 900px; cursor: grab;
-  }
-  .rolagem.arrastando { cursor: grabbing; scroll-snap-type: none; }
-  .rolagem.arrastando a { pointer-events: none; }
-  .rolagem li { flex: 0 0 11rem; scroll-snap-align: start; opacity: 0; transform: translateX(40px); }
-  .fileira.visivel li { animation: entrar 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; animation-delay: calc(var(--i) * 70ms); }
-  @keyframes entrar { to { opacity: 1; transform: none; } }
-  .rolagem a { display: flex; flex-direction: column; gap: var(--espaco-2); text-decoration: none; color: inherit; }
-  .livro { display: block; transform-style: preserve-3d; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: left center; }
-  .rolagem a:hover .livro, .rolagem a:focus-visible .livro { transform: translateY(-8px) rotateY(-18deg); }
-  .livro :global(.capa) { transition: box-shadow 0.5s; }
-  .rolagem a:hover .livro :global(.capa) { box-shadow: 14px 18px 30px -12px rgb(0 0 0 / 0.6); }
-  /* Rolagem guiada: a capa cresce quando entra no meio da fileira (onde o navegador suporta). */
-  @supports (animation-timeline: view()) {
-    .fileira.visivel li { animation: entrar 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards, foco linear both; animation-delay: calc(var(--i) * 70ms), 0s; animation-timeline: auto, view(inline); }
-    @keyframes foco { 0% { scale: 0.88; filter: saturate(0.6); } 30%, 70% { scale: 1; filter: none; } 100% { scale: 0.88; filter: saturate(0.6); } }
-  }
-  .legenda { font-size: 0.75rem; color: var(--texto-secundario); }
-  .estado.ler { color: var(--destaque-texto); font-weight: 600; }
-  .estado.espera { color: var(--aviso); }
-  .pergunta { font-family: var(--fonte-titulo); font-style: italic; font-size: 0.875rem; line-height: 1.4; color: var(--texto-corpo); }
-  @media (max-width: 34rem) { .rolagem li { flex-basis: 9rem; } .trilho a { width: 6.5rem; } .setas { display: none; } }
   @media (prefers-reduced-motion: reduce) {
-    .trilho { animation: none; } .esteira { overflow-x: auto; }
-    .rolagem li, .fileira.visivel li { opacity: 1; transform: none; animation: none; }
-    .livro, .trilho a { transition: none; }
+    .vaga, .estante.visivel .vaga { opacity: 1; transform: none; animation: none; }
+    .corpo, .sombra, dialog[open], .ficha :global(.ficha-livro) { transition: none; animation: none; }
   }
 </style>
