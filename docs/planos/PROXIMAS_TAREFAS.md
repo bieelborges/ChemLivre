@@ -45,7 +45,7 @@ Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a pr
 - [x] (20/12, sessão do app) Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
 - [ ] Fechar `[PENDENTE_FONTE]` com `grep` em `referencias-texto/` (relatório `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md`), começando pelos 89 de `blocos-s-e-p-a.json` e 49 de `redox.json`.
 - [x] Rodar `node ferramentas/auditar-ux.mjs` (21/12: 218 achados; `nested-interactive` corrigido). Restam: foco invisível no Tab em elementos SVG (20), tabela rolável sem teclado em `/organica/estereoquimica`, alvos pequenos, `landmark-unique`.
-- [ ] Corrigir o foco invisível no Tab em SVG (Orgânica 4, QG 2 e outros) e rodar a auditoria de novo.
+- [x] Foco invisível no Tab em SVG (21/12): era falso positivo do medidor (foco desenhado no traço de um filho SVG); `auditar-ux.mjs` agora reconhece regras `:focus-visible`. 20 → 0. Também: tabela rolável de `/organica/estereoquimica` com teclado e alvo de "Reportar erro" ≥ 44 px. Restam alvos pequenos em SVG/links e `landmark-unique` (18).
 
 ## C. Dependem do Gabriel
 - Conferir no navegador os pilotos e equipamentos (lista no `PONTO_DE_PARADA.md`).

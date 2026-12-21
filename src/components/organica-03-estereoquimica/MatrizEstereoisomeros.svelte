@@ -63,7 +63,7 @@
     {:else}<span>{tart ? 'Ácido tartárico: os dois centros têm os mesmos grupos.' : 'Treonina: os dois centros são diferentes.'} Toque em dois estereoisômeros (projeção de Fischer) para ver a relação entre eles.</span>{/if}
   </div>
   {#if tart}
-    <table>
+    <table tabindex="0" aria-label="Relações entre os estereoisômeros (a tabela rola de lado; use as setas)">
       <caption>Propriedades medidas (McMurry, Tab. 9.3, p. 306)</caption>
       <thead><tr><th scope="col">Estereoisômero</th><th scope="col">PF (°C)</th><th scope="col">[α]D</th><th scope="col">Densidade (g/cm³)</th><th scope="col">Solub. a 20 °C (g/100 mL)</th></tr></thead>
       <tbody>{#each dados.acido_tartarico_tab_9_3.itens as t}
@@ -93,6 +93,7 @@
   .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: -2px; }
   .peq { font-size: 0.85em; color: var(--texto-secundario); }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
+  table:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
   table { border-collapse: collapse; font-size: var(--tamanho-rotulo); width: 100%; display: block; overflow-x: auto; }
   th, td { padding: 4px 8px; border-bottom: 1px solid var(--texto-secundario); text-align: left; }
   caption { text-align: left; color: var(--texto-secundario); padding-bottom: 4px; }
