@@ -281,6 +281,8 @@ for l in csv.DictReader(open('referencias/bibliografias-qmc-brutas.csv')):
         o = obras.setdefault(f'c:{i}', {'autores': aut, 'titulo': tit, 'estante': est, 'como_consta': r, 'disc': set(), 'anos': set(), 'tipos': set()})
     o['disc'].add(cod); o['anos'].update(anos); o['tipos'].add(l['tipo'])
 
+# Fichas revistas à mão das obras citadas uma vez só (chave: início da referência como consta).
+FICHAS = json.load(open('ferramentas/bibliografias-qmc-fichas.json'))
 saida = []
 for k, o in obras.items():
     areas = Counter(area_de(c) for c in o['disc'])
@@ -292,9 +294,15 @@ for k, o in obras.items():
         item.update(autores=o['autores'], titulo=o['titulo'])
         if o['estante']: item['estante'] = o['estante']
     else:
-        item.update(como_consta=o['como_consta'], a_conferir='Referência como consta no programa; autor, título e edição a conferir.')
+        ficha = FICHAS.get(o['como_consta'][:50], 'sem')
+        if ficha is None: continue  # não é obra identificável (link solto, documento sem título)
+        if ficha == 'sem':
+            item.update(como_consta=o['como_consta'], a_conferir='Referência como consta no programa; autor, título e edição a conferir.')
+        else:
+            item.update(autores=ficha[0], titulo=ficha[1], como_consta=o['como_consta'])
+            if 'conferir' in ficha[0]: item['a_conferir'] = 'Autor não identificado no programa.'
     saida.append(item)
-saida.sort(key=lambda o: (o['area'], 'como_consta' in o, -len(o['disciplinas']), o.get('titulo', o.get('como_consta', ''))))
+saida.sort(key=lambda o: (o['area'], 'a_conferir' in o, -len(o['disciplinas']), o.get('titulo', o.get('como_consta', ''))))
 for i, o in enumerate(saida): o['id'] = f'qmc-{i:03d}'
 json.dump({
     'fonte': 'Programas das disciplinas do Departamento de Química da UFSC, https://arquivos.ufsc.br/d/e0ac7ec33ed749a18cfc/ (acesso em 21/12/2026).',

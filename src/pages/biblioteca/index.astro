@@ -191,10 +191,12 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
       <div class="ficha-capa"><div class="ficha-livro"><Capa titulo={tituloQmc(o)} autor={autorQmc(o)} rotulo={o.ano || 'QMC'} tecido={TECIDO_AREA[ai]} grande /></div></div>
       <div class="ficha-texto">
         <p class="meta">{a.area} · {o.basica ? 'bibliografia básica' : 'bibliografia complementar'}{o.disciplinas.length > 1 ? ` · ${o.disciplinas.length} disciplinas` : ''}</p>
-        {o.titulo ? <><h2>{o.titulo}</h2><p class="autor">{o.autores}</p></> : <><h2>{tituloQmc(o)}</h2><p class="ref">Como consta no programa: {o.como_consta}</p></>}
+        <h2>{tituloQmc(o)}</h2>
+        {o.autores && <p class="autor">{o.autores}</p>}
+        {o.como_consta && <p class="ref">Como consta no programa: {o.como_consta}</p>}
         <p class="disciplinas">{o.disciplinas.map((c) => <span title={nomeDisciplina(c)}>{c}{nomeDisciplina(c) && ` · ${nomeDisciplina(c)}`}</span>)}</p>
         {o.ano && <p class="obs">Edição mais recente citada nos programas: {o.ano}.</p>}
-        {o.a_conferir && <p class="obs">A conferir: autor, título e edição tirados do programa por script.</p>}
+        {o.a_conferir && <p class="obs">A conferir: {o.a_conferir}</p>}
         <div class="destinos">
           {ondeQmc(o).map((l) => <a class:list={['abrir', { secundario: !l.principal }]} href={l.href} target="_blank" rel="noopener">{l.rotulo} ↗</a>)}
         </div>
