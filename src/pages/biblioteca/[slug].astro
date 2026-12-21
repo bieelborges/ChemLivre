@@ -1,6 +1,7 @@
 ---
 // /biblioteca/<obra> — ficha da obra e leitor do texto traduzido (src/content/biblioteca/<slug>.md, quando existir).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Capa from '../../components/biblioteca/Capa.astro';
 import { getCollection, render } from 'astro:content';
 import { estadoDeLeitura, obrasPorPeriodo, type Obra } from '../../lib/biblioteca';
 import { url } from '../../lib/caminhos';
@@ -16,28 +17,47 @@ const texto = (await getCollection('biblioteca')).find((t) => t.id === obra.slug
 const { Content, headings } = texto ? await render(texto) : { Content: null, headings: [] };
 const estado = estadoDeLeitura(obra, Boolean(texto));
 const capitulos = headings.filter((h) => h.depth === 2);
-
+const partes = capitulos.length > 1 ? `${capitulos.length} partes` : 'texto integral';
+const notaFormatos = texto
+  ? `${texto.data.traducao}, a partir de ${texto.data.fonte}.`
+  : obra.dominioPublicoBR
+    ? 'A tradução entra aqui quando sair da fila: localizar a edição original, transcrever, traduzir em blocos e conferir.'
+    : 'Esta obra só pode ser traduzida e publicada quando entrar em domínio público no Brasil.';
 ---
 
 <BaseLayout titulo={obra.titulo} descricao={`${obra.titulo} (${obra.autor}, ${obra.ano}): ${obra.pergunta}`}>
   <article class="container obra">
     <a class="voltar" href={url('/biblioteca')}>← Biblioteca</a>
-    <header>
-      <p class="meta">{obra.periodo} · {obra.ano} · {obra.idioma}</p>
-      <h1>{obra.titulo}</h1>
-      <p class="autor">{obra.autor}</p>
-      <blockquote class="pergunta">{obra.pergunta}</blockquote>
-    </header>
+    <div class="cabeca">
+      <div class="coluna-capa"><Capa obra={obra} grande /></div>
+      <div class="dados">
+        <p class="meta">Nº {obra.n} de 37 · {obra.periodo}</p>
+        <h1>{obra.titulo}</h1>
+        <p class="autor">{obra.autor}</p>
+        <blockquote class="pergunta">{obra.pergunta}</blockquote>
 
-    <dl class="ficha">
-      <div><dt>Leitura</dt><dd><span class:list={['selo', { pronto: estado.pronto, bloqueado: !obra.dominioPublicoBR }]}>{estado.rotulo}</span></dd></div>
-      <div><dt>Domínio público no Brasil</dt><dd>{obra.dominioPublicoBR ? 'Sim' : 'Não'}{obra.dominioNota && ` (${obra.dominioNota.replace(/^(Sim|Não),?\s*/i, '')})`}</dd></div>
-      <div><dt>Onde está o original</dt><dd>{obra.ondeProcurar}</dd></div>
-      {obra.observacoes && <div><dt>Nota</dt><dd>{obra.observacoes}</dd></div>}
-    </dl>
+        <h2 class="sub">Em português</h2>
+        <div class="formatos">
+          {texto && <a class="formato" href="#leitura"><strong>Ler no site</strong><span>{partes}</span></a>}
+          {!texto && <span class="formato vazio"><strong>Ler no site</strong><em>{obra.dominioPublicoBR ? 'em preparo' : 'aguarda domínio público'}</em></span>}
+          <span class="formato vazio"><strong>PDF</strong><em>em preparo</em></span>
+          <span class="formato vazio"><strong>EPUB</strong><em>em preparo</em></span>
+        </div>
+        <p class="nota-formatos">{notaFormatos}</p>
 
-    {Content ? (
-      <section class="leitor" aria-label="Texto da obra">
+        <dl class="ficha">
+          <div><dt>Leitura</dt><dd><span class:list={['selo', { pronto: estado.pronto, bloqueado: !obra.dominioPublicoBR }]}>{estado.rotulo}</span></dd></div>
+          <div><dt>Ano</dt><dd>{obra.ano}</dd></div>
+          <div><dt>Idioma original</dt><dd>{obra.idioma}</dd></div>
+          <div><dt>Domínio público no Brasil</dt><dd>{obra.dominioPublicoBR ? 'Sim' : 'Não'}{obra.dominioNota && ` (${obra.dominioNota.replace(/^(Sim|Não),?\s*/i, '')})`}</dd></div>
+          <div><dt>Onde está o original</dt><dd>{obra.ondeProcurar}</dd></div>
+          {obra.observacoes && <div><dt>Nota</dt><dd>{obra.observacoes}</dd></div>}
+        </dl>
+      </div>
+    </div>
+
+    {Content && (
+      <section class="leitor" id="leitura" aria-label="Texto da obra">
         {capitulos.length > 1 && (
           <details class="sumario">
             <summary>Sumário · {capitulos.length} partes</summary>
@@ -45,17 +65,7 @@ const capitulos = headings.filter((h) => h.depth === 2);
           </details>
         )}
         <div class="texto-livro"><Content /></div>
-        <p class="creditos-texto">{texto!.data.traducao}. Original: {texto!.data.fonte}. Tradução revisada por {texto!.data.revisao === 'ia' ? 'IA, aguardando conferência humana' : texto!.data.revisao}.</p>
-      </section>
-    ) : (
-      <section class="em-breve">
-        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="12" width="44" height="58" rx="3" /><rect x="66" y="12" width="44" height="58" rx="3" /><path d="M18 26h28M18 34h28M18 42h20M74 26h28M74 34h14" /></svg>
-        <div>
-          <h2>{obra.dominioPublicoBR ? 'Tradução em preparo' : 'Ainda protegido no Brasil'}</h2>
-          <p>{obra.dominioPublicoBR
-            ? 'O texto em português entra aqui assim que a tradução sair da fila: localizar a edição original, transcrever, traduzir em blocos e conferir.'
-            : 'Esta obra só pode ser traduzida e publicada quando entrar em domínio público no Brasil. A ficha fica aberta até lá.'}</p>
-        </div>
+        <p class="creditos-texto">Tradução revisada por {texto!.data.revisao === 'ia' ? 'IA, aguardando conferência humana' : texto!.data.revisao}.</p>
       </section>
     )}
 
@@ -67,31 +77,39 @@ const capitulos = headings.filter((h) => h.depth === 2);
 </BaseLayout>
 
 <style>
-  .obra { max-width: 44rem; padding-block: var(--espaco-4) var(--espaco-6); }
-  .voltar { font-size: var(--tamanho-rotulo); }
-  header { padding-block: var(--espaco-4); }
-  .meta { font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--texto-secundario); margin: 0; }
-  h1 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h1); line-height: var(--linha-h1); letter-spacing: var(--espacamento-h1); margin: var(--espaco-2) 0 var(--espaco-1); }
-  .autor { font-size: 1.1875rem; color: var(--texto-secundario); margin: 0; }
-  .pergunta { font-family: var(--fonte-titulo); font-style: italic; font-size: var(--tamanho-h3); line-height: 1.5; margin: var(--espaco-4) 0 0; padding-left: var(--espaco-3); border-left: 3px solid var(--destaque); color: var(--texto); }
-  .ficha { display: grid; gap: var(--espaco-2); margin: 0 0 var(--espaco-5); padding: var(--espaco-3); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-md); }
-  .ficha div { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: var(--espaco-2); }
-  dt { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .obra { padding-block: var(--espaco-4) var(--espaco-6); }
+  .voltar { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: var(--texto-secundario); }
+  .cabeca { display: grid; grid-template-columns: minmax(12rem, 22rem) minmax(0, 1fr); gap: var(--espaco-6); align-items: start; padding-top: var(--espaco-5); }
+  .coluna-capa { position: sticky; top: var(--espaco-4); }
+  @media (max-width: 48rem) { .cabeca { grid-template-columns: 1fr; gap: var(--espaco-4); } .coluna-capa { position: static; max-width: 15rem; } }
+  .meta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--destaque-texto); margin: 0; }
+  h1 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(2.2rem, 5vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; margin: var(--espaco-3) 0 var(--espaco-2); }
+  .autor { font-family: var(--fonte-titulo); font-style: italic; font-size: 1.1875rem; color: var(--texto-corpo); margin: 0; }
+  .pergunta { font-family: var(--fonte-titulo); font-style: italic; font-size: var(--tamanho-h3); line-height: 1.5; margin: var(--espaco-4) 0; padding-left: var(--espaco-3); border-left: 2px solid var(--destaque); color: var(--texto); }
+  .sub { font-family: var(--fonte-titulo); font-weight: 400; font-size: 1.5rem; margin: var(--espaco-5) 0 var(--espaco-3); }
+  .formatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--espaco-2); }
+  .formato { display: flex; flex-direction: column; gap: 2px; min-height: 4.25rem; padding: 12px 14px; border: 1px solid var(--texto-secundario); border-radius: 3px; background: var(--superficie); text-decoration: none; color: var(--texto); }
+  .formato strong { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .formato span, .formato em { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  a.formato { border-color: var(--destaque); }
+  a.formato:hover { background: var(--destaque-suave); }
+  .formato.vazio { border-style: dashed; border-color: var(--borda); background: transparent; }
+  .nota-formatos { font-size: var(--tamanho-legenda); color: var(--texto-secundario); margin: var(--espaco-2) 0 var(--espaco-5); }
+  .ficha { margin: 0; border-top: 1px solid var(--borda); }
+  .ficha div { display: grid; grid-template-columns: 10rem 1fr; gap: var(--espaco-3); padding: 14px 0; border-bottom: 1px solid var(--borda); }
+  dt { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--texto-secundario); padding-top: 3px; }
   dd { margin: 0; }
-  @media (max-width: 34rem) { .ficha div { grid-template-columns: 1fr; gap: 0; } }
+  @media (max-width: 34rem) { .ficha div { grid-template-columns: 1fr; gap: 2px; } }
   .selo { font-size: var(--tamanho-legenda); padding: 2px 10px; border-radius: var(--raio-pilula); background: var(--fundo); border: 1px solid var(--borda); }
   .selo.pronto { background: var(--destaque-suave); color: var(--destaque-texto); border-color: transparent; }
   .selo.bloqueado { background: var(--aviso-suave); color: var(--aviso); border-color: transparent; }
-  .em-breve { display: flex; gap: var(--espaco-4); align-items: center; padding: var(--espaco-4); border: 1px dashed var(--borda); border-radius: var(--raio-md); }
-  .em-breve svg { width: 7rem; flex: 0 0 auto; fill: none; stroke: var(--texto-secundario); stroke-width: 2; }
-  .em-breve h2 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h3); margin: 0 0 var(--espaco-1); }
-  .em-breve p { margin: 0; color: var(--texto-corpo); }
-  @media (max-width: 34rem) { .em-breve { flex-direction: column; align-items: flex-start; } }
+  .leitor { max-width: 40rem; margin: var(--espaco-6) auto 0; padding-top: var(--espaco-5); border-top: 1px solid var(--borda); scroll-margin-top: var(--espaco-4); }
   .sumario { margin-bottom: var(--espaco-4); }
   .sumario summary { cursor: pointer; min-height: var(--altura-toque, 44px); display: flex; align-items: center; }
   .texto-livro { font-family: var(--fonte-titulo); font-size: 1.1875rem; line-height: 1.8; color: var(--texto-corpo); }
-  .texto-livro :global(h2) { font-size: var(--tamanho-h2); margin-top: var(--espaco-6); text-align: center; }
-  .texto-livro :global(p) { text-indent: 1.5em; margin: 0 0 var(--espaco-2); hyphens: auto; }
+  .texto-livro :global(h2) { font-weight: 400; font-size: var(--tamanho-h2); margin-top: var(--espaco-6); text-align: center; }
+  .texto-livro :global(p) { text-indent: 1.5em; margin: 0; hyphens: auto; }
+  .texto-livro :global(h2 + p) { text-indent: 0; }
   .creditos-texto { margin-top: var(--espaco-5); font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
   .vizinhos { display: flex; justify-content: space-between; gap: var(--espaco-3); margin-top: var(--espaco-6); padding-top: var(--espaco-4); border-top: 1px solid var(--borda); }
   .vizinhos a { display: flex; flex-direction: column; max-width: 48%; text-decoration: none; font-family: var(--fonte-titulo); }

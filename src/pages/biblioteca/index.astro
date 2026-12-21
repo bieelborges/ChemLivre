@@ -1,117 +1,115 @@
 ---
-// /biblioteca — estante de clássicos da química, agrupada por período.
+// /biblioteca — estante de clássicos da química: filtros por período e por leitura, grade de capas.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Capa from '../../components/biblioteca/Capa.astro';
 import { getCollection } from 'astro:content';
-import { obrasPorPeriodo, estadoDeLeitura, obras } from '../../lib/biblioteca';
+import { obrasPorPeriodo, estadoDeLeitura, obras, periodos } from '../../lib/biblioteca';
 import { url } from '../../lib/caminhos';
 
 const comTexto = new Set((await getCollection('biblioteca')).map((t) => t.id));
-const grupos = obrasPorPeriodo();
-const livres = obras.filter((o) => o.dominioPublicoBR).length;
-const prontas = obras.filter((o) => comTexto.has(o.slug)).length;
-const ancora = (p: string) => p.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-const alturaLombada = { alta: 100, 'média': 86, baixa: 74 } as Record<string, number>;
+const ordem = obrasPorPeriodo().flatMap((g) => g.obras);
+const chave = (p: string) => p.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const leitura = (o: (typeof obras)[number]) => {
+  const e = estadoDeLeitura(o, comTexto.has(o.slug));
+  return { ...e, chave: e.pronto ? 'ler' : o.dominioPublicoBR ? 'breve' : 'espera' };
+};
+const contar = (k: string) => ordem.filter((o) => leitura(o).chave === k).length;
+const filtrosLeitura = [
+  { k: 'ler', rotulo: 'Para ler', n: contar('ler') },
+  { k: 'breve', rotulo: 'Em breve', n: contar('breve') },
+  { k: 'espera', rotulo: 'Aguarda domínio público', n: contar('espera') },
+];
 ---
 
-<BaseLayout titulo="Biblioteca" descricao="Clássicos da química em domínio público, traduzidos para o português: de Lucrécio a Lewis, com a pergunta filosófica de cada obra.">
-  <div class="container">
+<BaseLayout titulo="Biblioteca" descricao="Clássicos da química em domínio público, traduzidos para o português: de Aristóteles a Lewis, com a pergunta filosófica de cada obra.">
+  <div class="container biblioteca">
     <header class="topo">
       <p class="sobretitulo">Biblioteca clássica</p>
-      <h1>Os livros que inventaram a química</h1>
-      <p class="chamada">{obras.length} obras, de Aristóteles a Lewis; {livres} já em domínio público no Brasil. Cada uma traz a pergunta que ela ainda nos faz; o texto em português chega aos poucos.</p>
-      <p class="legenda">{prontas === 0 ? 'Nenhuma tradução publicada ainda: as fichas já estão abertas.' : `${prontas} para ler agora.`}</p>
+      <h1>Os livros que<br /><em>fizeram a química.</em></h1>
+      <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Cada uma vem com a pergunta que ela ainda nos faz.</p>
     </header>
 
-    <nav class="estante" aria-label="Estante: uma lombada por obra, em ordem cronológica">
-      {grupos.map((g) => (
-        <div class="prateleira">
-          <div class="lombadas">
-            {g.obras.map((o) => {
-              const e = estadoDeLeitura(o, comTexto.has(o.slug));
-              return (
-                <a
-                  class:list={['lombada', { pronta: e.pronto, bloqueada: !o.dominioPublicoBR }]}
-                  style={`--h:${alturaLombada[o.prioridade] ?? 80}%`}
-                  href={url(`/biblioteca/${o.slug}`)}
-                  title={`${o.titulo} — ${o.autor}, ${o.ano}`}
-                  aria-label={`${o.titulo}, ${o.autor}, ${o.ano}: ${e.rotulo}`}
-                >
-                  <span aria-hidden="true">{o.autor.split(',')[0].split(' ').pop()}</span>
-                </a>
-              );
-            })}
-          </div>
-          <a class="rotulo-prateleira" href={`#${ancora(g.periodo)}`}>{g.periodo}</a>
-        </div>
-      ))}
-    </nav>
-    <p class="legenda chave"><span class="amostra pronta"></span> para ler <span class="amostra"></span> em breve <span class="amostra bloqueada"></span> aguarda domínio público · altura = prioridade</p>
+    <div class="filtros" role="group" aria-label="Filtrar a estante">
+      <div class="linha" data-grupo="periodo">
+        <button type="button" class="ficha" aria-pressed="true" data-valor="">Todos os períodos</button>
+        {periodos.map((p) => (
+          <button type="button" class="ficha" aria-pressed="false" data-valor={chave(p)}>{p} <small>{ordem.filter((o) => o.periodo === p).length}</small></button>
+        ))}
+      </div>
+      <div class="linha" data-grupo="leitura">
+        <button type="button" class="ficha" aria-pressed="true" data-valor="">Todas</button>
+        {filtrosLeitura.map((f) => (
+          <button type="button" class="ficha" aria-pressed="false" data-valor={f.k} disabled={f.n === 0}>{f.rotulo} <small>{f.n}</small></button>
+        ))}
+      </div>
+      <p class="contagem" aria-live="polite"><span id="contagem">{obras.length}</span> obras, em ordem cronológica</p>
+    </div>
 
-    {grupos.map((g) => (
-      <section class="periodo" id={ancora(g.periodo)}>
-        <h2>{g.periodo}</h2>
-        <ul class="fichas">
-          {g.obras.map((o) => {
-            const e = estadoDeLeitura(o, comTexto.has(o.slug));
-            return (
-              <li>
-                <a class="ficha" href={url(`/biblioteca/${o.slug}`)}>
-                  <span class="ano">{o.ano}</span>
-                  <span class="titulo">{o.titulo}</span>
-                  <span class="autor">{o.autor} · {o.idioma}</span>
-                  <span class="pergunta">“{o.pergunta}”</span>
-                  <span class:list={['selo', { pronto: e.pronto, bloqueado: !o.dominioPublicoBR }]}>{e.rotulo}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-    ))}
+    <ul class="grade">
+      {ordem.map((o) => {
+        const e = leitura(o);
+        return (
+          <li data-periodo={chave(o.periodo)} data-leitura={e.chave}>
+            <a href={url(`/biblioteca/${o.slug}`)} aria-label={`${o.titulo}, de ${o.autor}, ${o.ano}. ${e.rotulo}.`}>
+              <Capa obra={o} />
+              <span class="legenda"><span class:list={['estado', e.chave]}>{e.rotulo}</span> · {o.ano}</span>
+              <span class="pergunta">{o.pergunta}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </BaseLayout>
 
+<script>
+  const filtro: Record<string, string> = { periodo: '', leitura: '' };
+  const itens = [...document.querySelectorAll<HTMLLIElement>('.grade li')];
+  document.querySelectorAll<HTMLDivElement>('.filtros .linha').forEach((linha) => {
+    linha.addEventListener('click', (ev) => {
+      const b = (ev.target as HTMLElement).closest('button');
+      if (!b) return;
+      linha.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      filtro[linha.dataset.grupo!] = b.dataset.valor ?? '';
+      let n = 0;
+      for (const li of itens) {
+        const ok = (!filtro.periodo || li.dataset.periodo === filtro.periodo) && (!filtro.leitura || li.dataset.leitura === filtro.leitura);
+        li.hidden = !ok;
+        if (ok) n++;
+      }
+      document.getElementById('contagem')!.textContent = String(n);
+    });
+  });
+</script>
+
 <style>
-  .topo { max-width: 46rem; padding-block: var(--espaco-5) var(--espaco-4); }
-  .sobretitulo { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); text-transform: uppercase; letter-spacing: 0.08em; margin: 0; }
-  h1 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h1); line-height: var(--linha-h1); letter-spacing: var(--espacamento-h1); margin: var(--espaco-2) 0 var(--espaco-3); }
-  .chamada { font-size: 1.1875rem; line-height: 1.6; color: var(--texto-corpo); margin: 0 0 var(--espaco-2); }
-  .legenda { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .biblioteca { padding-bottom: var(--espaco-6); }
+  .topo { max-width: 44rem; padding-block: var(--espaco-5) var(--espaco-4); }
+  .sobretitulo { font-size: 0.75rem; font-weight: 600; color: var(--destaque-texto); text-transform: uppercase; letter-spacing: 0.16em; margin: 0; }
+  h1 { font-family: var(--fonte-titulo); font-weight: 400; font-size: clamp(2.6rem, 6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.025em; margin: var(--espaco-3) 0; }
+  h1 em { color: var(--destaque-texto); }
+  .chamada { font-size: 1.0625rem; line-height: 1.65; color: var(--texto-secundario); max-width: 36rem; margin: 0; }
 
-  .estante { display: flex; gap: var(--espaco-3); overflow-x: auto; padding-bottom: var(--espaco-2); scroll-snap-type: x proximity; }
-  .prateleira { display: flex; flex-direction: column; gap: var(--espaco-2); flex: 0 0 auto; scroll-snap-align: start; }
-  .lombadas { display: flex; align-items: flex-end; gap: 3px; height: 9.5rem; padding: 0 var(--espaco-2); border-bottom: 4px solid var(--texto-secundario); }
-  .lombada {
-    width: 2rem; height: var(--h); display: flex; align-items: center; justify-content: center;
-    background: var(--superficie); border: var(--borda-fina, 1px) solid var(--borda); border-radius: 3px 3px 0 0;
-    color: var(--texto-secundario); text-decoration: none; transition: transform 0.2s ease;
-  }
-  .lombada span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--fonte-titulo); font-size: 0.75rem; white-space: nowrap; overflow: hidden; max-height: 92%; }
-  .lombada.pronta { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
-  .lombada.bloqueada { background: repeating-linear-gradient(135deg, var(--superficie) 0 5px, var(--borda) 5px 7px); }
-  .lombada:hover, .lombada:focus-visible { transform: translateY(-6px); color: var(--texto); }
-  .lombada.pronta:hover { color: var(--destaque-contraste); }
-  .rotulo-prateleira { font-size: var(--tamanho-legenda); color: var(--texto-secundario); max-width: 12rem; line-height: 1.3; }
-  .chave { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); }
-  .amostra { display: inline-block; width: 0.75rem; height: 1rem; border: 1px solid var(--borda); background: var(--superficie); }
-  .amostra.pronta { background: var(--destaque); border-color: var(--destaque); }
-  .amostra.bloqueada { background: repeating-linear-gradient(135deg, var(--superficie) 0 3px, var(--borda) 3px 5px); }
-
-  .periodo { padding-top: var(--espaco-5); scroll-margin-top: var(--espaco-4); }
-  .periodo h2 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h2); line-height: var(--linha-h2); margin: 0 0 var(--espaco-3); }
-  .fichas { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .filtros { padding-block: var(--espaco-3) var(--espaco-4); border-bottom: 1px solid var(--borda); margin-bottom: var(--espaco-5); }
+  .linha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-bottom: var(--espaco-2); }
   .ficha {
-    display: flex; flex-direction: column; gap: var(--espaco-1); height: 100%; padding: var(--espaco-3);
-    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-md);
-    text-decoration: none; color: var(--texto-corpo);
+    min-height: var(--altura-toque, 44px); padding: 0 14px; font: inherit; font-size: var(--tamanho-rotulo); cursor: pointer;
+    background: var(--superficie); color: var(--texto-corpo); border: 1px solid var(--borda); border-radius: 3px;
   }
-  .ficha:hover, .ficha:focus-visible { border-color: var(--destaque); }
-  .ano { font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
-  .titulo { font-family: var(--fonte-titulo); font-size: var(--tamanho-h3); line-height: var(--linha-h3); color: var(--texto); }
-  .autor { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .pergunta { font-family: var(--fonte-titulo); font-style: italic; margin-block: var(--espaco-2); flex: 1; }
-  .selo { align-self: flex-start; font-size: var(--tamanho-legenda); padding: 2px 10px; border-radius: var(--raio-pilula); background: var(--fundo); border: 1px solid var(--borda); color: var(--texto-secundario); }
-  .selo.pronto { background: var(--destaque-suave); color: var(--destaque-texto); border-color: transparent; }
-  .selo.bloqueado { background: var(--aviso-suave); color: var(--aviso); border-color: transparent; }
-  @media (prefers-reduced-motion: reduce) { .lombada { transition: none; } }
+  .ficha small { margin-left: 4px; color: var(--texto-secundario); font-size: 0.6875rem; }
+  .ficha[aria-pressed='true'] { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+  .ficha[aria-pressed='true'] small { color: inherit; opacity: 0.75; }
+  .ficha:disabled { opacity: 0.45; cursor: default; }
+  .contagem { font-size: var(--tamanho-legenda); color: var(--texto-secundario); margin: var(--espaco-1) 0 0; }
+
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-5) var(--espaco-4); grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+  .grade a { display: flex; flex-direction: column; gap: var(--espaco-2); text-decoration: none; color: inherit; }
+  .grade a :global(.capa) { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .grade a:hover :global(.capa), .grade a:focus-visible :global(.capa) { transform: translateY(-4px); box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 18px 30px -14px rgb(0 0 0 / 0.6); }
+  .legenda { font-size: 0.75rem; color: var(--texto-secundario); }
+  .estado.ler { color: var(--destaque-texto); font-weight: 600; }
+  .estado.espera { color: var(--aviso); }
+  .pergunta { font-family: var(--fonte-titulo); font-style: italic; font-size: 0.875rem; line-height: 1.4; color: var(--texto-corpo); }
+  @media (max-width: 34rem) { .grade { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4) var(--espaco-3); } }
+  @media (prefers-reduced-motion: reduce) { .grade a :global(.capa) { transition: none; } }
 </style>
