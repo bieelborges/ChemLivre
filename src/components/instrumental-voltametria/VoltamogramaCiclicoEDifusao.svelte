@@ -4,11 +4,12 @@
   //   Varredura triangular em solução sem agitação, difusão semi-infinita (Inst5, Seção 25D, p. 579–581, Fig. 25-19 e 25-20);
   //   ΔEp = 0,0592/n (p. 580; Fund8 Eq. 23.15, p. 706) e Randles–Ševčík (Fund8 Eq. 23.16, p. 706). Convenção IUPAC (E cresce para a direita,
   //   corrente anódica para cima); o Skoog usa a americana (Fig. 25-20). Cálculo: src/lib/instrumental-voltametria.ts (diferenças finitas).
-  // Interação: passos de velocidade e de posição no ciclo, três botões de cinética, saltos para os pontos notáveis e "Traçar" (animação, que some
-  // com prefers-reduced-motion). Sem formulário. Props: descricao (obrigatório).
+  // Interação: o aluno ARRASTA o ponto sobre o próprio voltamograma (par de teclado: setas/Home/End); a velocidade é uma régua; a cinética e
+  // "Traçar" (animação, que some com prefers-reduced-motion) são fichas no desenho. Sem formulário. Props: descricao (obrigatório).
   // ============================================================
   import { onMount } from 'svelte';
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { escala, marcas } from '../analitica-calibracao/escala';
   import { CINETICAS, DADOS, VELOCIDADES, deltaEpReversivel, fmt, voltamogramaCiclicoSimulado, type Reversibilidade } from '../../lib/instrumental-voltametria';
 
@@ -75,34 +76,50 @@
   const diagnostico = $derived(
     `v = ${VELOCIDADES[iV]} mV/s · i_p da ida = ${fmt(sim.ipc, 1)} µA (Randles–Ševčík, caso reversível: ${fmt(sim.ipRandles, 1)} µA) · i_p/√v = ${fmt(sim.ipc / Math.sqrt(VELOCIDADES[iV]), 2)} µA por (mV/s)^½ · ΔEp = ${fmt(sim.deltaEp * 1000, 1)} mV (reversível: ${fmt(reversivelDelta, 1)} mV) · |i_pa|/|i_pc| = ${fmt(sim.ipcSobreIpa, 2)} · sistema ${veredito}.`
   );
-  const salta = (j: number) => { tocando = false; pos = posDoIdx(j); };
+  const CURTO: Record<Reversibilidade, string> = { reversivel: 'Rápida', 'quase-reversivel': 'Média', irreversivel: 'Lenta' };
+  const DESLOC = 48; // faixa das fichas acima do gráfico
+  let svgCV: SVGSVGElement | undefined = $state();
+  let arrastando = false;
+  const doPonteiro = (e: PointerEvent) => {
+    const m = svgCV?.getScreenCTM();
+    if (!m) return;
+    const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    const qx = q.x, qy = q.y - DESLOC;
+    let melhor = 0, dmin = Infinity;
+    for (let j = 0; j < N; j++) {
+      const d = (xe(sim.potencial[j]) - qx) ** 2 + (yi(sim.corrente[j]) - qy) ** 2;
+      if (d < dmin) { dmin = d; melhor = j; }
+    }
+    tocando = false;
+    pos = posDoIdx(melhor);
+  };
+  const tecla = (e: KeyboardEvent) => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : e.key === 'PageUp' ? 6 : e.key === 'PageDown' ? -6 : 0;
+    if (e.key === 'Home') { e.preventDefault(); tocando = false; pos = 0; }
+    else if (e.key === 'End') { e.preventDefault(); tocando = false; pos = NPOS - 1; }
+    else if (d) { e.preventDefault(); tocando = false; pos = Math.min(NPOS - 1, Math.max(0, pos + d)); }
+  };
+  const alternar = () => { if (!tocando && pos >= NPOS - 1) pos = 0; tocando = !tocando; };
   const rotuloPainel = $derived(`Voltamograma cíclico a ${VELOCIDADES[iV]} mV/s com cinética ${CINETICAS.find((x) => x.id === cin)!.rotulo.toLowerCase()}, ao lado do perfil de concentração junto ao eletrodo`);
 </script>
 
 <section class="painel" data-area="redox" aria-label={rotuloPainel} aria-describedby={`${uid}-d`}>
   <div class="controles">
-    <Passo rotulo="Velocidade de varredura" valor={`${VELOCIDADES[iV]} mV/s`} indice={iV} total={VELOCIDADES.length} aoMudar={(i) => (iV = i)} />
-    <Passo rotulo="Posição no ciclo" valor={`${Math.round((100 * pos) / (NPOS - 1))}%`} indice={pos} total={NPOS} aoMudar={(i) => { tocando = false; pos = i; }} />
-  </div>
-  <div class="escolha" role="group" aria-label="Velocidade da transferência de elétrons">
-    {#each CINETICAS as k (k.id)}
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={cin === k.id} onclick={() => (cin = k.id)}>{k.rotulo}</button>
-    {/each}
-  </div>
-  <div class="escolha" role="group" aria-label="Ir a um ponto do ciclo">
-    <button type="button" class="botao botao-secundario opcao" onclick={() => salta(0)}>Início</button>
-    <button type="button" class="botao botao-secundario opcao" onclick={() => salta(idxPicoIda)}>Pico da ida</button>
-    <button type="button" class="botao botao-secundario opcao" onclick={() => salta(sim.indiceInversao)}>Inversão</button>
-    <button type="button" class="botao botao-secundario opcao" onclick={() => salta(idxPicoVolta)}>Pico da volta</button>
-    <button type="button" class="botao botao-secundario opcao" onclick={() => salta(N - 1)}>Fim</button>
-    {#if !reduzido}
-      <button type="button" class="botao opcao" aria-pressed={tocando} onclick={() => { if (!tocando && pos >= NPOS - 1) pos = 0; tocando = !tocando; }}>{tocando ? 'Pausar' : 'Traçar'}</button>
-    {/if}
+    <span class="rot-regua">Velocidade de varredura: <strong>{VELOCIDADES[iV]} mV/s</strong></span>
+    <Regua rotulo="Velocidade de varredura" min={0} max={VELOCIDADES.length - 1} marcas={VELOCIDADES.map((_, i) => i)} bind:valor={iV} falado={(v) => `${VELOCIDADES[v]} milivolts por segundo`} />
   </div>
 
   <div class="duas">
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Voltamograma cíclico, a ${VELOCIDADES[iV]} mV/s: corrente anódica positiva para cima, potencial crescente para a direita. Pico catódico de ${fmt(sim.ipc, 1)} microampères em ${fmt(sim.epc, 3)} volts; pico anódico em ${fmt(sim.epa, 3)} volts; ΔEp de ${fmt(sim.deltaEp * 1000, 1)} milivolts.`}>
+      <svg bind:this={svgCV} viewBox={`0 0 ${W} ${H + DESLOC + 10}`} role="group" aria-label={`Voltamograma cíclico, a ${VELOCIDADES[iV]} mV/s: corrente anódica positiva para cima, potencial crescente para a direita. Pico catódico de ${fmt(sim.ipc, 1)} microampères em ${fmt(sim.epc, 3)} volts; pico anódico em ${fmt(sim.epa, 3)} volts; ΔEp de ${fmt(sim.deltaEp * 1000, 1)} milivolts. Arraste o ponto sobre a curva para andar pelo ciclo.`}>
+        {#each CINETICAS as k, i (k.id)}
+          <FichaSvg x={X0 + i * 62} y={16} w={58} h={26} rotulo={CURTO[k.id]} ativa={cin === k.id} aria={`Transferência de elétrons ${k.rotulo.toLowerCase()}`} onescolher={() => (cin = k.id)} />
+        {/each}
+        {#if !reduzido}
+          <FichaSvg x={X1 - 62} y={16} w={62} h={26} rotulo={tocando ? 'Pausar' : 'Traçar'} ativa={tocando} aria="Traçar o ciclo em animação" onescolher={alternar} />
+        {/if}
+        <text x={X0} y={11} class="t dica">transferência de elétrons</text>
+        <g transform={`translate(0,${DESLOC})`}>
         <line x1={X0} x2={X1} y1={yi(0)} y2={yi(0)} class="eixo" />
         <line x1={X0} x2={X0} y1={Y1} y2={Y0} class="eixo" />
         {#each marcasE as m (m)}<line x1={xe(m)} x2={xe(m)} y1={Y0} y2={Y0 + 4} class="eixo" /><text x={xe(m)} y={Y0 + 16} text-anchor="middle" class="t">{fmt(m, 1)}</text>{/each}
@@ -113,43 +130,50 @@
         <line x1={xe(sim.epa)} x2={xe(sim.epa)} y1={Y0} y2={yi(Math.max(...sim.corrente.slice(sim.indiceInversao)))} class="pico" />
         <text x={xe(sim.epc) - 4} y={yi(-sim.ipc) + 12} text-anchor="end" class="t">E_pc</text>
         <text x={xe(sim.epa) + 4} y={yi(Math.max(...sim.corrente.slice(sim.indiceInversao))) - 4} class="t">E_pa</text>
-        <circle cx={xe(sim.potencial[idx])} cy={yi(sim.corrente[idx])} r="5.5" class="ponto" />
-        <text x={X1} y={H - 6} text-anchor="end" class="t">E (V contra o ECS) →</text>
+        <circle cx={xe(sim.potencial[idx])} cy={yi(sim.corrente[idx])} r="6.5" class="ponto" />
+        <circle cx={xe(sim.potencial[idx])} cy={yi(sim.corrente[idx])} r="16" class="toque" role="slider" tabindex="0" aria-label="Posição no ciclo" aria-valuemin={0} aria-valuemax={NPOS - 1} aria-valuenow={pos} aria-valuetext={`${fase}, ${Math.round((100 * pos) / (NPOS - 1))}% do ciclo, E = ${fmt(sim.potencial[idx], 3)} V`} onkeydown={tecla}
+          onpointerdown={(e) => { arrastando = true; (e.currentTarget as SVGCircleElement).setPointerCapture(e.pointerId); doPonteiro(e); }}
+          onpointermove={(e) => arrastando && doPonteiro(e)} onpointerup={() => (arrastando = false)} onpointercancel={() => (arrastando = false)} />
+        <text x={X1} y={H + 6} text-anchor="end" class="t">E (V contra o ECS) →</text>
         <text x={X0 + 4} y={Y1 + 6} class="t">i (µA) ↑ anódica</text>
         <text x={X1} y={yi(0) - 5} text-anchor="end" class="t">início</text>
         <text x={X0 + 4} y={yi(0) - 5} class="t">inversão</text>
+        </g>
       </svg>
-      <figcaption>Corrente contra potencial. Linha cheia: o que já foi traçado; linha fina: o ciclo todo.</figcaption>
+      <figcaption>Corrente contra potencial. Arraste o ponto: linha cheia é o já traçado; linha fina, o ciclo todo.</figcaption>
     </figure>
     <figure>
-      <svg viewBox={`0 0 ${PW} ${PH}`} role="img" aria-label={`Perfil de concentração junto ao eletrodo neste ponto do ciclo: na superfície, ${fmt(100 * oxSup, 0)}% de Fe(CN)₆³⁻ e ${fmt(100 * (1 - oxSup), 0)}% de Fe(CN)₆⁴⁻; a camada de difusão se estende por cerca de ${fmt(xMaxUm / 2, 0)} micrômetros.`}>
+      <svg viewBox={`0 0 ${PW} ${PH + DESLOC + 10}`} role="img" aria-label={`Perfil de concentração junto ao eletrodo neste ponto do ciclo: na superfície, ${fmt(100 * oxSup, 0)}% de Fe(CN)₆³⁻ e ${fmt(100 * (1 - oxSup), 0)}% de Fe(CN)₆⁴⁻; a camada de difusão se estende por cerca de ${fmt(xMaxUm / 2, 0)} micrômetros.`}>
+        <g transform={`translate(0,${DESLOC})`}>
         <line x1={PX0} x2={PX1} y1={PY0} y2={PY0} class="eixo" /><line x1={PX0} x2={PX0} y1={PY1} y2={PY0} class="eixo" />
         {#each marcasX as m (m)}<line x1={px(m)} x2={px(m)} y1={PY0} y2={PY0 + 4} class="eixo" /><text x={px(m)} y={PY0 + 16} text-anchor="middle" class="t">{fmt(m, 0)}</text>{/each}
         {#each [0, 0.5, 1] as m (m)}<line x1={PX0 - 4} x2={PX0} y1={py(m)} y2={py(m)} class="eixo" /><text x={PX0 - 7} y={py(m) + 4} text-anchor="end" class="t">{fmt(m, 1)}</text>{/each}
         <line x1={PX0} x2={PX1} y1={py(1)} y2={py(1)} class="ref" />
         <path d={pOx} class="ox" />
         <path d={pRed} class="red" />
-        <text x={PX1} y={PH - 6} text-anchor="end" class="t">distância ao eletrodo (µm) →</text>
+        <text x={PX1} y={PH + 6} text-anchor="end" class="t">distância ao eletrodo (µm) →</text>
         <text x={PX0 + 4} y={PY1 + 6} class="t">c / c* (c* = 6,0 mM)</text>
-        <text x={PX1} y={py(1) + 14} text-anchor="end" class="t">— — Fe(CN)₆³⁻ (Ox)</text>
-        <text x={PX1} y={py(1) + 28} text-anchor="end" class="t">——— Fe(CN)₆⁴⁻ (Red)</text>
+        <text x={PX1} y={py(0.6)} text-anchor="end" class="t">— — Fe(CN)₆³⁻ (Ox)</text>
+        <text x={PX1} y={py(0.6) + 14} text-anchor="end" class="t">——— Fe(CN)₆⁴⁻ (Red)</text>
+        </g>
       </svg>
       <figcaption>Perfil no ponto marcado. Quanto mais rápida a varredura, mais fina a camada que o eletrodo consegue esgotar.</figcaption>
     </figure>
   </div>
 
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">{diagnostico}</p>
-  <p class="rodape">Convenção IUPAC: anódica para cima (o Skoog desenha o contrário). Janela, E°′, área e D são exemplo nosso; o 6,0 mM e os 50 mV/s são do livro (p. 579–580). {reduzido ? 'Movimento reduzido: use o passo de posição.' : ''}</p>
+  <p class="rodape">Convenção IUPAC: anódica para cima (o Skoog desenha o contrário). Janela, E°′, área e D são exemplo nosso; o 6,0 mM e os 50 mV/s são do livro (p. 579–580). {reduzido ? 'Movimento reduzido: arraste o ponto ou use as setas.' : ''}</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
   .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--espaco-2); }
-  .escolha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
+  .toque { fill: transparent; cursor: grab; touch-action: none; }
+  .toque:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .dica { fill: var(--texto-secundario); font-size: 10px; }
   .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--espaco-3); }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
