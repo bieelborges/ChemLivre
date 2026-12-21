@@ -6,18 +6,19 @@ import PainelProgresso from '../components/trilha/PainelProgresso.svelte';
 import { url } from '../lib/caminhos';
 
 const defs = [
-  ['quimica-geral', 'Química Geral'],
-  ['inorganica', 'Inorgânica'],
-  ['organica', 'Orgânica'],
-  ['fisico-quimica', 'Físico-Química'],
-  ['bioquimica', 'Bioquímica'],
-  ['analitica', 'Analítica'],
-  ['instrumental', 'Instrumental'],
+  ['quimica-geral', 'Química Geral', 'solidos'],
+  ['inorganica', 'Inorgânica', 'coordenacao'],
+  ['organica', 'Orgânica', 'estrutura'],
+  ['fisico-quimica', 'Físico-Química', 'redox'],
+  ['bioquimica', 'Bioquímica', 'acidos'],
+  ['analitica', 'Analítica', 'quimiometria'],
+  ['instrumental', 'Instrumental', 'elementos'],
 ] as const;
 const trilhas = await Promise.all(
-  defs.map(async ([rota, nome]) => ({
+  defs.map(async ([rota, nome, area]) => ({
     rota,
     nome,
+    area,
     href: url(`/${rota}`),
     modulos: (await getCollection(rota as any))
       .sort((a: any, b: any) => a.data.numero - b.data.numero)
@@ -29,10 +30,13 @@ const trilhas = await Promise.all(
 <BaseLayout titulo="Meu progresso" descricao="Seu painel de estudo: módulos estudados, sequência de dias e onde continuar.">
   <div class="container pagina">
     <h1>Meu progresso</h1>
-    <PainelProgresso client:load {trilhas} />
+    <p class="intro">Seu painel de estudo: o que você já estudou, quantos dias seguidos e por onde continuar.</p>
+    <PainelProgresso client:load {trilhas} base={url('/')} />
   </div>
 </BaseLayout>
 
 <style>
   .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .intro { margin: 0; max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); color: var(--texto-secundario); }
+  h1 { margin: 0; }
 </style>
