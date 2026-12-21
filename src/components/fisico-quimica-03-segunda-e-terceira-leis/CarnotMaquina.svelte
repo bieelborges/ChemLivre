@@ -52,10 +52,10 @@
       <line x1={ML} y1={H - MB} x2={W - MR} y2={H - MB} class="eixo" /><line x1={ML} y1={MT} x2={ML} y2={H - MB} class="eixo" />
       <text x={W / 2} y={H - 6} text-anchor="middle" class="rot">S (qualquer origem)</text><text x="4" y={MT + 8} class="rot">T / K</text>
       <polygon points={polilinha(ts, gx, gy)} class="ret" />
-      <text x={(gx(0) + gx(Smax)) / 2} y={gy(Th) - 4} text-anchor="middle" class="rot">q quente</text>
-      <text x={(gx(0) + gx(Smax)) / 2} y={gy(Tc) + 12} text-anchor="middle" class="rot">q fria</text>
+      <text x={(gx(0) + gx(Smax)) / 2 - 18} y={gy(Th) - 4} text-anchor="end" class="rot">q quente</text>
+      <text x={(gx(0) + gx(Smax)) / 2 - 18} y={gy(Tc) + 14} text-anchor="end" class="rot">q fria</text>
       {#each [['q', Th], ['f', Tc]] as [qual, T] (qual)}
-        <circle cx={(gx(0) + gx(Smax)) / 2} cy={gy(T as number)} r="10" class="alca" role="slider" tabindex="0" aria-label={qual === 'q' ? 'T quente' : 'T fria'} aria-valuemin={100} aria-valuemax={900} aria-valuenow={T as number} aria-valuetext={`${T} kelvin`}
+        <circle cx={(gx(0) + gx(Smax)) / 2} cy={gy(T as number)} r="13" class="alca" role="slider" tabindex="0" aria-label={qual === 'q' ? 'T quente' : 'T fria'} aria-valuemin={100} aria-valuemax={900} aria-valuenow={T as number} aria-valuetext={`${T} kelvin`}
           onpointerdown={(e) => (e.currentTarget as Element).setPointerCapture(e.pointerId)} onpointermove={(e) => { if (e.buttons) arrastarT(qual as 'q' | 'f', e); }} onkeydown={(e) => teclaT(qual as 'q' | 'f', e)} />
         <text x={gx(Smax) + 2} y={gy(T as number) + 4} class="rot">{T} K</text>
       {/each}
@@ -78,7 +78,7 @@
 <style>
   .prev { max-width: 38rem; }
   .msg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .toque-linha { fill: none; stroke: transparent; stroke-width: 18; cursor: pointer; pointer-events: stroke; }
+  .toque-linha { fill: none; stroke: transparent; stroke-width: 28; cursor: pointer; pointer-events: stroke; }
   .toque-linha:focus-visible { stroke: var(--destaque); stroke-opacity: 0.35; }
   .toque { fill: transparent; cursor: pointer; }
   .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); }

@@ -8,7 +8,7 @@
   }: { x: number; y: number; h?: number; valores: number[]; atual: number; rotulo?: (v: number) => string; aria?: string; onescolher: (v: number) => void } = $props();
   const n = $derived(valores.length);
   const yM = (k: number) => y + h - ((h - 10) * (k + 1)) / n;
-  const passo = $derived(Math.max(24, (h - 10) / n)); // área de toque ocupa o vão entre marcas
+  const passo = $derived(Math.max(28, (h - 10) / n)); // área de toque ocupa o vão entre marcas
   const iA = $derived(Math.max(0, valores.indexOf(atual)));
   function tecla(e: KeyboardEvent, v: number) {
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onescolher(v); return; }

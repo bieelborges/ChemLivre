@@ -68,7 +68,7 @@
   .fig .bola { fill: var(--area); }
   .foco { fill: transparent; pointer-events: none; }
   .foco:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); }
-  .toque-linha { fill: none; stroke: transparent; stroke-width: 18; cursor: pointer; pointer-events: stroke; }
+  .toque-linha { fill: none; stroke: transparent; stroke-width: 28; cursor: pointer; pointer-events: stroke; }
   .toque-linha:focus-visible { stroke: var(--destaque); stroke-opacity: 0.35; }
   .toque { fill: transparent; cursor: pointer; }
   .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); }
