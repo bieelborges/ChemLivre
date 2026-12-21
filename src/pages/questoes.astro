@@ -3,15 +3,16 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
+import CartaoCatalogo from '../components/CartaoCatalogo.astro';
 
 const trilhas = [
-  { rota: 'quimica-geral', nome: 'Química Geral' },
-  { rota: 'organica', nome: 'Química Orgânica' },
-  { rota: 'fisico-quimica', nome: 'Físico-Química' },
-  { rota: 'bioquimica', nome: 'Bioquímica' },
-  { rota: 'inorganica', nome: 'Química Inorgânica' },
-  { rota: 'analitica', nome: 'Química Analítica' },
-  { rota: 'instrumental', nome: 'Análise Instrumental' },
+  { rota: 'quimica-geral', nome: 'Química Geral', area: 'solidos' },
+  { rota: 'organica', nome: 'Química Orgânica', area: 'estrutura' },
+  { rota: 'fisico-quimica', nome: 'Físico-Química', area: 'redox' },
+  { rota: 'bioquimica', nome: 'Bioquímica', area: 'acidos' },
+  { rota: 'inorganica', nome: 'Química Inorgânica', area: 'coordenacao' },
+  { rota: 'analitica', nome: 'Química Analítica', area: 'quimiometria' },
+  { rota: 'instrumental', nome: 'Análise Instrumental', area: 'elementos' },
 ] as const;
 const questoes = await getCollection('questoes');
 const contagem = new Map<string, number>();
@@ -22,24 +23,41 @@ const grupos = await Promise.all(
     return { ...t, mods, total: mods.reduce((n, m) => n + (contagem.get(m.id) ?? 0), 0) };
   }),
 );
+const comQuestoes = grupos.filter((g) => g.mods.length);
 ---
 
 <BaseLayout titulo="Questões" descricao="Questões comentadas no estilo de provas e concursos, com dicas em passos, organizadas por trilha e módulo.">
   <div class="container pagina">
-    <h1>Questões</h1>
-    <p class="intro">
-      {questoes.length} questões comentadas, com dicas em passos. Cada uma mora no módulo que a explica: escolha um módulo para praticar.
-    </p>
+    <header class="topo">
+      <h1>Questões</h1>
+      <p class="intro">Questões comentadas, com dicas em passos. Cada uma mora no módulo que a explica: escolha um módulo para praticar.</p>
+      <ul class="resumo" aria-label="Resumo">
+        <li><strong>{questoes.length}</strong> questões</li>
+        <li><strong>{comQuestoes.reduce((n, g) => n + g.mods.length, 0)}</strong> módulos</li>
+        <li><strong>{comQuestoes.length}</strong> trilhas</li>
+      </ul>
+      <nav class="atalhos" aria-label="Ir para a trilha">
+        {comQuestoes.map((g) => (
+          <a href={`#q-${g.rota}`} data-area={g.area}><span class="ponto" aria-hidden="true"></span>{g.nome} <span class="n">{g.total}</span></a>
+        ))}
+      </nav>
+    </header>
     {
-      grupos.filter((g) => g.mods.length).map((g) => (
-        <section aria-labelledby={`q-${g.rota}`}>
-          <h2 id={`q-${g.rota}`}>{g.nome} <span class="legenda">({g.total})</span></h2>
-          <ul class="lista">
+      comQuestoes.map((g) => (
+        <section aria-labelledby={`q-${g.rota}`} data-area={g.area}>
+          <h2 id={`q-${g.rota}`}>
+            <span class="ponto" aria-hidden="true"></span>{g.nome}
+            <span class="contagem">{g.total} questões</span>
+          </h2>
+          <ul class="grade">
             {g.mods.map((m) => (
-              <li>
-                <a href={url(`/${g.rota}/${m.id}`)}>{String(m.data.numero).padStart(2, '0')} · {m.data.titulo}</a>
-                <span class="legenda">{contagem.get(m.id)} questões</span>
-              </li>
+              <CartaoCatalogo
+                href={url(`/${g.rota}/${m.id}`)}
+                titulo={m.data.titulo}
+                etiqueta={`Módulo ${String(m.data.numero).padStart(2, '0')}`}
+                rodape={`${contagem.get(m.id)} questões · Praticar →`}
+                area={g.area}
+              />
             ))}
           </ul>
         </section>
@@ -49,9 +67,25 @@ const grupos = await Promise.all(
 </BaseLayout>
 
 <style>
-  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
-  .intro { max-width: var(--largura-leitura); margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
-  h2 { margin: 0 0 var(--espaco-2); font-size: var(--tamanho-h3); }
-  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-  .lista li { display: flex; justify-content: space-between; gap: var(--espaco-2); padding: var(--espaco-1) 0; border-bottom: 1px solid var(--borda); }
+  .pagina { display: grid; gap: var(--espaco-5); padding-block: var(--espaco-5); }
+  .topo { display: grid; gap: var(--espaco-3); }
+  h1 { margin: 0; }
+  .intro { max-width: var(--largura-leitura); margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); color: var(--texto-secundario); }
+  .resumo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-1) var(--espaco-4); color: var(--texto-secundario); }
+  .resumo strong { font-size: var(--tamanho-h2); color: var(--texto); }
+  .atalhos { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .atalhos a {
+    display: inline-flex; align-items: center; gap: var(--espaco-1);
+    min-height: var(--altura-toque); padding: 0 var(--espaco-3);
+    border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-pilula);
+    background: var(--superficie); color: var(--texto); font-size: var(--tamanho-rotulo); font-weight: 600; text-decoration: none;
+  }
+  .atalhos a:hover { border-color: var(--area, var(--destaque)); }
+  .atalhos .n { color: var(--texto-secundario); font-weight: 500; }
+  .ponto { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--area, var(--destaque)); flex: none; }
+  section { display: grid; gap: var(--espaco-3); scroll-margin-top: var(--espaco-4); }
+  h2 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; font-size: var(--tamanho-h2); }
+  .contagem { margin-inline-start: auto; font-size: var(--tamanho-rotulo); font-weight: 500; color: var(--texto-secundario); }
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 </style>

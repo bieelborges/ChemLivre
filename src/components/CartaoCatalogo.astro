@@ -3,7 +3,7 @@
 interface Props {
   href: string;
   titulo: string;
-  resumo: string;
+  resumo?: string;
   etiqueta?: string;
   rodape?: string;
   emBreve?: boolean;
@@ -22,7 +22,7 @@ const temFigura = Astro.slots.has('figura');
     </div>
   )}
   <h3 class="titulo"><a href={href}>{titulo}</a></h3>
-  <p class="resumo">{resumo}</p>
+  {resumo && <p class="resumo">{resumo}</p>}
   {rodape && <p class="rodape">{rodape}</p>}
 </li>
 
