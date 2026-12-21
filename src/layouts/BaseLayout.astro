@@ -7,7 +7,6 @@ import '../styles/global.css';
 import Cabecalho from '../components/Cabecalho.astro';
 import Rodape from '../components/Rodape.astro';
 import BarraInferior from '../components/BarraInferior.astro';
-import BarraLateral from '../components/BarraLateral.astro';
 import { url } from '../lib/caminhos';
 
 interface Props {
@@ -45,15 +44,12 @@ const tituloCompleto = titulo === 'Chem Livre' ? titulo : `${titulo} · Chem Liv
       } catch (e) {}
     </script>
   </head>
-  <body class:list={{ 'com-barra-inferior': barraInferior, 'com-lateral': barraInferior }}>
+  <body class:list={{ 'com-barra-inferior': barraInferior }}>
     <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
     <Cabecalho />
-    <div class:list={{ 'area-lateral': barraInferior }}>
-      {barraInferior && <BarraLateral />}
-      <main id="conteudo">
-        <slot />
-      </main>
-    </div>
+    <main id="conteudo">
+      <slot />
+    </main>
     <Rodape />
     {barraInferior && <BarraInferior />}
   </body>
@@ -64,17 +60,6 @@ const tituloCompleto = titulo === 'Chem Livre' ? titulo : `${titulo} · Chem Liv
   @media (max-width: 767px) {
     body.com-barra-inferior {
       padding-bottom: calc(var(--altura-toque) + var(--espaco-5));
-    }
-  }
-  /* Desktop largo: barra lateral à esquerda; o menu do topo some (evita duplicar). */
-  @media (min-width: 1100px) {
-    .area-lateral {
-      display: grid;
-      grid-template-columns: 13rem minmax(0, 1fr);
-      align-items: start;
-    }
-    body.com-lateral .menu-largo {
-      display: none;
     }
   }
 </style>

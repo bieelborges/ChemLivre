@@ -4,6 +4,7 @@
 // abre e fecha SEM JavaScript (funciona até com internet ruim).
 import Simbolo from './Simbolo.astro';
 import BotaoTema from './BotaoTema.astro';
+import BarraLateral from './BarraLateral.astro';
 import { menuPrincipal } from '../lib/navegacao';
 import { url, estaEm } from '../lib/caminhos';
 
@@ -12,6 +13,7 @@ const atual = Astro.url.pathname;
 
 <header class="cabecalho">
   <div class="container barra">
+    <BarraLateral />
     <a class="marca" href={url('/')}>
       <Simbolo />
       <span>Chem Livre</span>

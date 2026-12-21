@@ -1,12 +1,19 @@
 ---
-// BarraLateral.astro — navegação por categorias, só no desktop largo (≥1100px).
+// BarraLateral.astro — menu retrátil por categorias (abre por cima da página, sem mudar o layout).
+// Só a partir de 768px; no celular continuam o menu do topo e a barra inferior.
 import { menuLateral } from '../lib/navegacao';
 import { url, estaEm } from '../lib/caminhos';
 
 const atual = Astro.url.pathname;
 ---
 
-<nav class="lateral" aria-label="Seções do site">
+<button class="abrir" type="button" aria-expanded="false" aria-controls="menu-lateral" data-abrir-lateral>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+  <span class="so-leitor">Abrir seções do site</span>
+</button>
+<div class="fundo" data-fechar-lateral hidden></div>
+<nav class="lateral" id="menu-lateral" aria-label="Seções do site" hidden>
+  <button class="fechar" type="button" data-fechar-lateral>Fechar</button>
   {
     menuLateral.map((grupo) => (
       <section>
@@ -28,19 +35,80 @@ const atual = Astro.url.pathname;
   }
 </nav>
 
+<script>
+  const abrir = document.querySelector<HTMLButtonElement>('[data-abrir-lateral]');
+  const painel = document.getElementById('menu-lateral');
+  const fundo = document.querySelector<HTMLElement>('.fundo');
+  function alternar(aberto: boolean) {
+    if (!abrir || !painel || !fundo) return;
+    painel.hidden = !aberto;
+    fundo.hidden = !aberto;
+    abrir.setAttribute('aria-expanded', String(aberto));
+    if (aberto) painel.querySelector<HTMLElement>('a, button')?.focus();
+    else abrir.focus();
+  }
+  abrir?.addEventListener('click', () => alternar(painel?.hidden ?? true));
+  document.querySelectorAll('[data-fechar-lateral]').forEach((el) => el.addEventListener('click', () => alternar(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && painel && !painel.hidden) alternar(false);
+  });
+</script>
+
 <style>
+  .abrir,
+  .fundo,
   .lateral {
     display: none;
   }
-  @media (min-width: 1100px) {
-    .lateral {
-      display: block;
-      position: sticky;
-      top: 0;
-      padding: var(--espaco-4) var(--espaco-3);
-      border-right: var(--borda-fina) solid var(--borda);
-      min-height: 60vh;
+  @media (min-width: 768px) {
+    .abrir {
+      display: grid;
+      place-items: center;
+      width: var(--altura-toque);
+      height: var(--altura-toque);
+      border: var(--borda-fina) solid var(--borda);
+      border-radius: var(--raio-pilula);
+      background: transparent;
+      color: var(--texto);
+      cursor: pointer;
     }
+    .abrir svg {
+      width: var(--espaco-4);
+      height: var(--espaco-4);
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+    .fundo:not([hidden]) {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgb(0 0 0 / 0.4);
+    }
+    .lateral:not([hidden]) {
+      display: block;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 50;
+      width: 16rem;
+      overflow-y: auto;
+      padding: var(--espaco-4) var(--espaco-3);
+      background: var(--superficie);
+      border-right: var(--borda-fina) solid var(--borda);
+    }
+  }
+  .fechar {
+    min-height: var(--altura-toque);
+    margin-bottom: var(--espaco-3);
+    padding: 0 var(--espaco-3);
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-pilula);
+    background: transparent;
+    color: var(--texto);
+    font-weight: 600;
+    cursor: pointer;
   }
   section + section {
     margin-top: var(--espaco-4);
