@@ -5,9 +5,9 @@
   //   é proporcional à massa depositada (p. 590); faixa 10⁻⁶ a 10⁻⁹ M (p. 590); mistura de Zn, Cd, Pb e Cu a 25 ppb (Fig. 25-33, p. 591).
   //   Modelo: n_dep = D·A·c·t/δ (src/lib/instrumental-voltametria.ts), exemplo NOSSO. Posição dos picos: aproximação pelo E½ da Tab. 25-1 (p. 584);
   //   o do Pb como pico de ASV é [PENDENTE_FONTE]. Mercúrio (HMDE): orientação de segurança [PENDENTE_FONTE].
-  // Interação: três botões de ato, passos de tempo e de concentração; sem formulário. Props: descricao (obrigatório).
+  // Interação: tocar nas três faixas do programa de potencial (atos) e réguas de tempo e de concentração; sem formulário. Props: descricao (obrigatório).
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
   import { escala, marcas } from '../analitica-calibracao/escala';
   import { DADOS, cientifico, fmt, picoGaussiano, picoRedissolucaoAnodica } from '../../lib/instrumental-voltametria';
 
@@ -60,17 +60,18 @@
 </script>
 
 <section class="painel" data-area="redox" aria-label="Redissolução anódica em três atos: deposição, repouso e varredura" aria-describedby={`${uid}-d`}>
-  <div class="escolha" role="group" aria-label="Etapa da análise">
-    {#each ATOS as a (a.id)}
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={ato === a.id} onclick={() => (ato = a.id)}>{a.rotulo}</button>
-    {/each}
-  </div>
   <div class="controles">
-    <Passo rotulo="Tempo de deposição" valor={`${TEMPOS[iT]} s`} indice={iT} total={TEMPOS.length} aoMudar={(i) => (iT = i)} />
-    <Passo rotulo="Cada metal na amostra" valor={`${CONCS[iC]} ppb`} indice={iC} total={CONCS.length} aoMudar={(i) => (iC = i)} />
+    <div>
+      <span class="rot-regua">Tempo de deposição: <strong>{TEMPOS[iT]} s</strong></span>
+      <Regua rotulo="Tempo de deposição" min={0} max={TEMPOS.length - 1} marcas={TEMPOS.map((_, i) => i)} bind:valor={iT} falado={(v) => `${TEMPOS[v]} segundos`} />
+    </div>
+    <div>
+      <span class="rot-regua">Cada metal na amostra: <strong>{CONCS[iC]} ppb</strong></span>
+      <Regua rotulo="Cada metal na amostra" min={0} max={CONCS.length - 1} marcas={CONCS.map((_, i) => i)} bind:valor={iC} falado={(v) => `${CONCS[v]} partes por bilhão`} />
+    </div>
   </div>
 
-  <svg viewBox={`0 0 ${W} ${PH}`} role="img" aria-label={`Programa de potencial no tempo: ${TEMPOS[iT]} segundos em menos 1,0 volt com agitação, repouso de 30 segundos e varredura anódica para potenciais positivos. Etapa em destaque: ${rotuloAto}.`}>
+  <svg viewBox={`0 0 ${W} ${PH}`} role="group" aria-label={`Programa de potencial no tempo (toque numa etapa para ver o que acontece): ${TEMPOS[iT]} segundos em menos 1,0 volt com agitação, repouso de 30 segundos e varredura anódica para potenciais positivos. Etapa em destaque: ${rotuloAto}.`}>
     {#each ATOS as a (a.id)}
       <rect x={xi[a.id]} y="8" width={lar[a.id]} height="64" class={`faixa ${ato === a.id ? 'ativa' : ''}`} />
       <text x={xi[a.id] + lar[a.id] / 2} y="88" text-anchor="middle" class="t">{a.id === 'deposicao' ? `${TEMPOS[iT]} s, agitando` : a.id === 'repouso' ? '30 s' : 'varredura'}</text>
@@ -78,6 +79,9 @@
     <path d={programa} class="linha" />
     <text x="34" y={yE(R.potencial_deposicao_V) - 5} class="t">−1,0 V</text>
     <text x="4" y="14" class="t">E</text>
+    {#each ATOS as a (a.id)}
+      <rect x={xi[a.id]} y="8" width={lar[a.id]} height="64" class="toque" role="button" tabindex="0" aria-label={a.rotulo} aria-pressed={ato === a.id} onclick={() => (ato = a.id)} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ato = a.id; } }} />
+    {/each}
   </svg>
 
   <svg viewBox={`0 0 ${W} ${VH}`} role="img" aria-label={ato === 'varredura' ? `Voltamograma de redissolução anódica: três picos de corrente anódica, para Cd²⁺, Pb²⁺ e Cu²⁺, de alturas proporcionais à quantidade depositada em ${TEMPOS[iT]} segundos com ${CONCS[iC]} ppb de cada.` : `Barras da quantidade depositada de cada metal no eletrodo, depois de ${TEMPOS[iT]} segundos, com ${CONCS[iC]} ppb de cada.`}>
@@ -101,7 +105,7 @@
     {/if}
   </svg>
 
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Picos no E½ polarográfico da Tab. 25-1 (p. 584): aproximação, pois o livro não dá o pico de ASV do Pb²⁺ ([PENDENTE_FONTE]). Eletrodo, volume (50 mL), δ e D: exemplo nosso.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
@@ -109,9 +113,9 @@
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 40rem; }
   .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--espaco-2); }
-  .escolha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
+  .toque { fill: transparent; cursor: pointer; }
+  .toque:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
   svg { display: block; width: 100%; height: auto; }
   .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
   .t { font-size: 11.5px; fill: var(--texto); }

@@ -4,9 +4,10 @@
   //   i_l = k·c (Inst5, p. 569–571) com camada de Nernst de espessura δ (10⁻² a 10⁻³ cm, p. 571); onda reversível E = E½ − (0,0592/n) log[i/(i_l − i)]
   //   (Eq. 25-11 a 25-13, p. 574–575); E½ de Cd²⁺, Pb²⁺ e Cu²⁺ da Tab. 25-1 (p. 584, meio não complexante). Convenção IUPAC: o livro desenha a
   //   onda com corrente catódica positiva e potencial negativo à direita (Fig. 25-5). A, D, δ e as concentrações são exemplo NOSSO.
-  // Interação: botões de espécie, passos de concentração e de potencial; sem formulário. Props: descricao (obrigatório).
+  // Interação: arrastar o ponto sobre a onda (potencial), fichas de espécie no desenho e régua de concentração; sem formulário. Props: descricao (obrigatório).
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { escala, marcas } from '../analitica-calibracao/escala';
   import { DADOS, correnteLimite, fmt, ondaVoltametricaHidrodinamica } from '../../lib/instrumental-voltametria';
 
@@ -35,6 +36,20 @@
     const ee = E_BASE + (j * (E_TOPO - E_BASE)) / 120;
     return `${j === 0 ? 'M' : 'L'}${xe(ee).toFixed(1)},${yi(ondaVoltametricaHidrodinamica(ee, eMeia, O.n, il_)).toFixed(1)}`;
   }).join(' ');
+  const DESLOC = 36;
+  let svgO: SVGSVGElement | undefined = $state();
+  let arr = false;
+  const doPonteiro = (ev: PointerEvent) => {
+    const m = svgO?.getScreenCTM();
+    if (!m) return;
+    const x = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse()).x;
+    const ee = E_BASE + ((x - xe(E_BASE)) / (xe(E_TOPO) - xe(E_BASE))) * (E_TOPO - E_BASE);
+    iE = Math.min(N_E - 1, Math.max(0, Math.round(((E_TOPO - ee) / (E_TOPO - E_BASE)) * (N_E - 1))));
+  };
+  const teclaE = (ev: KeyboardEvent) => {
+    const d = ev.key === 'ArrowRight' || ev.key === 'ArrowDown' ? 1 : ev.key === 'ArrowLeft' || ev.key === 'ArrowUp' ? -1 : 0;
+    if (d) { ev.preventDefault(); iE = Math.min(N_E - 1, Math.max(0, iE + d)); }
+  };
   const dPrincipal = $derived(curva(e.e_meia_onda_V, ilAtual));
   const marcasE = marcas(E_BASE, E_TOPO, 5);
   const marcasI = $derived(marcas(0, I_MAX, 4));
@@ -52,18 +67,17 @@
 </script>
 
 <section class="painel" data-area="redox" aria-label={`Onda voltamétrica estacionária de ${e.rotulo} em ${CONCS[iC]} milimolar`} aria-describedby={`${uid}-d`}>
-  <div class="escolha" role="group" aria-label="Espécie reduzida">
-    {#each ESP as x (x.id)}
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={esp === x.id} onclick={() => (esp = x.id)}>{x.rotulo}</button>
-    {/each}
-  </div>
   <div class="controles">
-    <Passo rotulo="Concentração" valor={`${CONCS[iC]} mM`} indice={iC} total={CONCS.length} aoMudar={(i) => (iC = i)} />
-    <Passo rotulo="Potencial aplicado" valor={`${fmt(E, 2)} V`} indice={iE} total={N_E} aoMudar={(i) => (iE = i)} />
+    <span class="rot-regua">Concentração: <strong>{CONCS[iC]} mM</strong></span>
+    <Regua rotulo="Concentração" min={0} max={CONCS.length - 1} marcas={CONCS.map((_, i) => i)} bind:valor={iC} falado={(v) => `${CONCS[v]} milimolar`} />
   </div>
   <div class="duas">
     <figure>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Onda voltamétrica de ${e.rotulo}: a corrente catódica, desenhada para baixo, sai de zero e chega ao patamar de ${fmt(ilAtual, 1)} microampères, com a metade no potencial de meia-onda de ${fmt(e.e_meia_onda_V, 2)} volts. Ponto marcado em ${fmt(E, 2)} volts, ${fmt(iAtual, 1)} microampères.`}>
+      <svg bind:this={svgO} viewBox={`0 0 ${W} ${H + DESLOC}`} role="group" aria-label={`Onda voltamétrica de ${e.rotulo}: a corrente catódica, desenhada para baixo, sai de zero e chega ao patamar de ${fmt(ilAtual, 1)} microampères, com a metade no potencial de meia-onda de ${fmt(e.e_meia_onda_V, 2)} volts. Ponto marcado em ${fmt(E, 2)} volts, ${fmt(iAtual, 1)} microampères. Arraste o ponto para mudar o potencial aplicado.`}>
+        {#each ESP as x, k (x.id)}
+          <FichaSvg x={X0 + k * 92} y={2} w={86} h={28} rotulo={x.rotulo} ativa={esp === x.id} aria={`Espécie reduzida: ${x.rotulo}`} onescolher={() => (esp = x.id)} />
+        {/each}
+        <g transform={`translate(0,${DESLOC})`}>
         <line x1={X0} x2={X1} y1={Y0} y2={Y0} class="eixo" /><line x1={X0} x2={X0} y1={Y0} y2={Y1} class="eixo" />
         {#each marcasE as m (m)}<line x1={xe(m)} x2={xe(m)} y1={Y0 - 4} y2={Y0} class="eixo" /><text x={xe(m)} y={Y0 - 7} text-anchor="middle" class="t">{fmt(m, 1)}</text>{/each}
         {#each marcasI as m (m)}<line x1={X0 - 4} x2={X0} y1={yi(m)} y2={yi(m)} class="eixo" /><text x={X0 - 7} y={yi(m) + 4} text-anchor="end" class="t">−{fmt(m, 0)}</text>{/each}
@@ -77,14 +91,18 @@
         <text x={xe(e.e_meia_onda_V) + 5} y={yi(ilAtual / 2) - 5} class="t">E½, i_l/2</text>
         <line x1={X0} x2={X1} y1={yi(ilAtual)} y2={yi(ilAtual)} class="ref" />
         <text x={X1} y={yi(ilAtual) - 4} text-anchor="end" class="t">i_l</text>
-        <circle cx={xe(E)} cy={yi(iAtual)} r="5.5" class="ponto" />
+        <circle cx={xe(E)} cy={yi(iAtual)} r="6.5" class="ponto" />
+        <circle cx={xe(E)} cy={yi(iAtual)} r="18" class="toque" role="slider" tabindex="0" aria-label="Potencial aplicado" aria-valuemin={0} aria-valuemax={N_E - 1} aria-valuenow={iE} aria-valuetext={`${fmt(E, 2)} volts`} onkeydown={teclaE}
+          onpointerdown={(ev) => { arr = true; (ev.currentTarget as SVGCircleElement).setPointerCapture(ev.pointerId); doPonteiro(ev); }} onpointermove={(ev) => arr && doPonteiro(ev)} onpointerup={() => (arr = false)} onpointercancel={() => (arr = false)} />
         <text x={X1} y={Y0 + 14} text-anchor="end" class="t">E (V contra o ECS) →</text>
         <text x={X0 + 4} y={H - 6} class="t">corrente catódica (µA) ↓</text>
+        </g>
       </svg>
       <figcaption>A onda: o patamar mede a concentração; o meio do degrau identifica a espécie.</figcaption>
     </figure>
     <figure>
-      <svg viewBox={`0 0 ${PW} ${PH}`} role="img" aria-label={`Concentração do analito perto do eletrodo: na superfície vale ${fmt(100 * c0, 0)}% da concentração do seio e cresce em linha reta até ela, ao longo da camada de Nernst de ${fmt(dUm, 0)} micrômetros.`}>
+      <svg viewBox={`0 0 ${PW} ${PH + DESLOC}`} role="img" aria-label={`Concentração do analito perto do eletrodo: na superfície vale ${fmt(100 * c0, 0)}% da concentração do seio e cresce em linha reta até ela, ao longo da camada de Nernst de ${fmt(dUm, 0)} micrômetros.`}>
+        <g transform={`translate(0,${DESLOC})`}>
         <line x1={PX0} x2={PX1} y1={PY0} y2={PY0} class="eixo" /><line x1={PX0} x2={PX0} y1={PY1} y2={PY0} class="eixo" />
         <line x1={px(dUm)} x2={px(dUm)} y1={PY1} y2={PY0} class="guia" />
         <text x={px(dUm) + 4} y={PY1 + 8} class="t">δ = {fmt(dUm, 0)} µm</text>
@@ -93,11 +111,12 @@
         <text x={px(0) + 4} y={py(c0) - 6} class="t">c₀ = {fmt(c0, 2)} c</text>
         <text x={PX1} y={PH - 6} text-anchor="end" class="t">distância ao eletrodo (µm) →</text>
         <text x={PX0 + 4} y={PH - 6} class="t">c(x)/c</text>
+        </g>
       </svg>
       <figcaption>Dentro da camada de Nernst, o gradiente (c − c₀)/δ manda a corrente: em i_l, c₀ = 0.</figcaption>
     </figure>
   </div>
-  <p class="leitura" aria-live="polite">{leitura}</p>
+  <p class="leitura" role="status">{leitura}</p>
   <p class="rodape">Convenção do livro: corrente catódica positiva; aqui ela desce. A, D e δ iguais para os três metais: exemplo nosso.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
@@ -105,9 +124,9 @@
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 46rem; }
   .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--espaco-2); }
-  .escolha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
+  .toque { fill: transparent; cursor: grab; touch-action: none; }
+  .toque:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
   .duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--espaco-3); }
   figure { margin: 0; min-width: 0; }
   figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
