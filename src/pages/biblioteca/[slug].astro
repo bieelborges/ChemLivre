@@ -1,0 +1,100 @@
+---
+// /biblioteca/<obra> — ficha da obra e leitor do texto traduzido (src/content/biblioteca/<slug>.md, quando existir).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { estadoDeLeitura, obrasPorPeriodo, type Obra } from '../../lib/biblioteca';
+import { url } from '../../lib/caminhos';
+
+export function getStaticPaths() {
+  const ordem = obrasPorPeriodo().flatMap((g) => g.obras);
+  return ordem.map((o, i) => ({ params: { slug: o.slug }, props: { obra: o, antes: ordem[i - 1], depois: ordem[i + 1] } }));
+}
+interface Props { obra: Obra; antes?: Obra; depois?: Obra }
+const { obra, antes, depois } = Astro.props;
+
+const texto = (await getCollection('biblioteca')).find((t) => t.id === obra.slug);
+const { Content, headings } = texto ? await render(texto) : { Content: null, headings: [] };
+const estado = estadoDeLeitura(obra, Boolean(texto));
+const capitulos = headings.filter((h) => h.depth === 2);
+
+---
+
+<BaseLayout titulo={obra.titulo} descricao={`${obra.titulo} (${obra.autor}, ${obra.ano}): ${obra.pergunta}`}>
+  <article class="container obra">
+    <a class="voltar" href={url('/biblioteca')}>← Biblioteca</a>
+    <header>
+      <p class="meta">{obra.periodo} · {obra.ano} · {obra.idioma}</p>
+      <h1>{obra.titulo}</h1>
+      <p class="autor">{obra.autor}</p>
+      <blockquote class="pergunta">{obra.pergunta}</blockquote>
+    </header>
+
+    <dl class="ficha">
+      <div><dt>Leitura</dt><dd><span class:list={['selo', { pronto: estado.pronto, bloqueado: !obra.dominioPublicoBR }]}>{estado.rotulo}</span></dd></div>
+      <div><dt>Domínio público no Brasil</dt><dd>{obra.dominioPublicoBR ? 'Sim' : 'Não'}{obra.dominioNota && ` (${obra.dominioNota.replace(/^(Sim|Não),?\s*/i, '')})`}</dd></div>
+      <div><dt>Onde está o original</dt><dd>{obra.ondeProcurar}</dd></div>
+      {obra.observacoes && <div><dt>Nota</dt><dd>{obra.observacoes}</dd></div>}
+    </dl>
+
+    {Content ? (
+      <section class="leitor" aria-label="Texto da obra">
+        {capitulos.length > 1 && (
+          <details class="sumario">
+            <summary>Sumário · {capitulos.length} partes</summary>
+            <ol>{capitulos.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+        <div class="texto-livro"><Content /></div>
+        <p class="creditos-texto">{texto!.data.traducao}. Original: {texto!.data.fonte}. Tradução revisada por {texto!.data.revisao === 'ia' ? 'IA, aguardando conferência humana' : texto!.data.revisao}.</p>
+      </section>
+    ) : (
+      <section class="em-breve">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="12" width="44" height="58" rx="3" /><rect x="66" y="12" width="44" height="58" rx="3" /><path d="M18 26h28M18 34h28M18 42h20M74 26h28M74 34h14" /></svg>
+        <div>
+          <h2>{obra.dominioPublicoBR ? 'Tradução em preparo' : 'Ainda protegido no Brasil'}</h2>
+          <p>{obra.dominioPublicoBR
+            ? 'O texto em português entra aqui assim que a tradução sair da fila: localizar a edição original, transcrever, traduzir em blocos e conferir.'
+            : 'Esta obra só pode ser traduzida e publicada quando entrar em domínio público no Brasil. A ficha fica aberta até lá.'}</p>
+        </div>
+      </section>
+    )}
+
+    <nav class="vizinhos" aria-label="Obras vizinhas na linha do tempo">
+      {antes ? <a href={url(`/biblioteca/${antes.slug}`)}><small>Anterior</small>{antes.titulo}</a> : <span />}
+      {depois && <a class="dir" href={url(`/biblioteca/${depois.slug}`)}><small>Próxima</small>{depois.titulo}</a>}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .obra { max-width: 44rem; padding-block: var(--espaco-4) var(--espaco-6); }
+  .voltar { font-size: var(--tamanho-rotulo); }
+  header { padding-block: var(--espaco-4); }
+  .meta { font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--texto-secundario); margin: 0; }
+  h1 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h1); line-height: var(--linha-h1); letter-spacing: var(--espacamento-h1); margin: var(--espaco-2) 0 var(--espaco-1); }
+  .autor { font-size: 1.1875rem; color: var(--texto-secundario); margin: 0; }
+  .pergunta { font-family: var(--fonte-titulo); font-style: italic; font-size: var(--tamanho-h3); line-height: 1.5; margin: var(--espaco-4) 0 0; padding-left: var(--espaco-3); border-left: 3px solid var(--destaque); color: var(--texto); }
+  .ficha { display: grid; gap: var(--espaco-2); margin: 0 0 var(--espaco-5); padding: var(--espaco-3); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-md); }
+  .ficha div { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: var(--espaco-2); }
+  dt { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  dd { margin: 0; }
+  @media (max-width: 34rem) { .ficha div { grid-template-columns: 1fr; gap: 0; } }
+  .selo { font-size: var(--tamanho-legenda); padding: 2px 10px; border-radius: var(--raio-pilula); background: var(--fundo); border: 1px solid var(--borda); }
+  .selo.pronto { background: var(--destaque-suave); color: var(--destaque-texto); border-color: transparent; }
+  .selo.bloqueado { background: var(--aviso-suave); color: var(--aviso); border-color: transparent; }
+  .em-breve { display: flex; gap: var(--espaco-4); align-items: center; padding: var(--espaco-4); border: 1px dashed var(--borda); border-radius: var(--raio-md); }
+  .em-breve svg { width: 7rem; flex: 0 0 auto; fill: none; stroke: var(--texto-secundario); stroke-width: 2; }
+  .em-breve h2 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h3); margin: 0 0 var(--espaco-1); }
+  .em-breve p { margin: 0; color: var(--texto-corpo); }
+  @media (max-width: 34rem) { .em-breve { flex-direction: column; align-items: flex-start; } }
+  .sumario { margin-bottom: var(--espaco-4); }
+  .sumario summary { cursor: pointer; min-height: var(--altura-toque, 44px); display: flex; align-items: center; }
+  .texto-livro { font-family: var(--fonte-titulo); font-size: 1.1875rem; line-height: 1.8; color: var(--texto-corpo); }
+  .texto-livro :global(h2) { font-size: var(--tamanho-h2); margin-top: var(--espaco-6); text-align: center; }
+  .texto-livro :global(p) { text-indent: 1.5em; margin: 0 0 var(--espaco-2); hyphens: auto; }
+  .creditos-texto { margin-top: var(--espaco-5); font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .vizinhos { display: flex; justify-content: space-between; gap: var(--espaco-3); margin-top: var(--espaco-6); padding-top: var(--espaco-4); border-top: 1px solid var(--borda); }
+  .vizinhos a { display: flex; flex-direction: column; max-width: 48%; text-decoration: none; font-family: var(--fonte-titulo); }
+  .vizinhos small { font-family: var(--fonte-texto); color: var(--texto-secundario); }
+  .vizinhos .dir { text-align: right; margin-left: auto; }
+</style>

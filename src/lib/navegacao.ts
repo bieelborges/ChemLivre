@@ -22,6 +22,7 @@ export const menuPrincipal: ItemMenu[] = [
   { rotulo: 'Laboratório', caminho: '/laboratorio' },
   { rotulo: 'Equipamentos', caminho: '/equipamentos' },
   { rotulo: 'Questões', caminho: '/questoes' },
+  { rotulo: 'Biblioteca', caminho: '/biblioteca' },
   { rotulo: 'Sobre', caminho: '/sobre' },
 ];
 
@@ -51,6 +52,7 @@ export const menuLateral: GrupoMenu[] = [
     titulo: 'Praticar',
     itens: [
       { rotulo: 'Questões', caminho: '/questoes' },
+      { rotulo: 'Biblioteca', caminho: '/biblioteca' },
       { rotulo: 'Processos seletivos', caminho: '/processos-seletivos' },
       { rotulo: 'Trilha por ementa', caminho: '/trilha-por-ementa' },
     ],

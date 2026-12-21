@@ -1,0 +1,117 @@
+---
+// /biblioteca — estante de clássicos da química, agrupada por período.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { obrasPorPeriodo, estadoDeLeitura, obras } from '../../lib/biblioteca';
+import { url } from '../../lib/caminhos';
+
+const comTexto = new Set((await getCollection('biblioteca')).map((t) => t.id));
+const grupos = obrasPorPeriodo();
+const livres = obras.filter((o) => o.dominioPublicoBR).length;
+const prontas = obras.filter((o) => comTexto.has(o.slug)).length;
+const ancora = (p: string) => p.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const alturaLombada = { alta: 100, 'média': 86, baixa: 74 } as Record<string, number>;
+---
+
+<BaseLayout titulo="Biblioteca" descricao="Clássicos da química em domínio público, traduzidos para o português: de Lucrécio a Lewis, com a pergunta filosófica de cada obra.">
+  <div class="container">
+    <header class="topo">
+      <p class="sobretitulo">Biblioteca clássica</p>
+      <h1>Os livros que inventaram a química</h1>
+      <p class="chamada">{obras.length} obras, de Aristóteles a Lewis; {livres} já em domínio público no Brasil. Cada uma traz a pergunta que ela ainda nos faz; o texto em português chega aos poucos.</p>
+      <p class="legenda">{prontas === 0 ? 'Nenhuma tradução publicada ainda: as fichas já estão abertas.' : `${prontas} para ler agora.`}</p>
+    </header>
+
+    <nav class="estante" aria-label="Estante: uma lombada por obra, em ordem cronológica">
+      {grupos.map((g) => (
+        <div class="prateleira">
+          <div class="lombadas">
+            {g.obras.map((o) => {
+              const e = estadoDeLeitura(o, comTexto.has(o.slug));
+              return (
+                <a
+                  class:list={['lombada', { pronta: e.pronto, bloqueada: !o.dominioPublicoBR }]}
+                  style={`--h:${alturaLombada[o.prioridade] ?? 80}%`}
+                  href={url(`/biblioteca/${o.slug}`)}
+                  title={`${o.titulo} — ${o.autor}, ${o.ano}`}
+                  aria-label={`${o.titulo}, ${o.autor}, ${o.ano}: ${e.rotulo}`}
+                >
+                  <span aria-hidden="true">{o.autor.split(',')[0].split(' ').pop()}</span>
+                </a>
+              );
+            })}
+          </div>
+          <a class="rotulo-prateleira" href={`#${ancora(g.periodo)}`}>{g.periodo}</a>
+        </div>
+      ))}
+    </nav>
+    <p class="legenda chave"><span class="amostra pronta"></span> para ler <span class="amostra"></span> em breve <span class="amostra bloqueada"></span> aguarda domínio público · altura = prioridade</p>
+
+    {grupos.map((g) => (
+      <section class="periodo" id={ancora(g.periodo)}>
+        <h2>{g.periodo}</h2>
+        <ul class="fichas">
+          {g.obras.map((o) => {
+            const e = estadoDeLeitura(o, comTexto.has(o.slug));
+            return (
+              <li>
+                <a class="ficha" href={url(`/biblioteca/${o.slug}`)}>
+                  <span class="ano">{o.ano}</span>
+                  <span class="titulo">{o.titulo}</span>
+                  <span class="autor">{o.autor} · {o.idioma}</span>
+                  <span class="pergunta">“{o.pergunta}”</span>
+                  <span class:list={['selo', { pronto: e.pronto, bloqueado: !o.dominioPublicoBR }]}>{e.rotulo}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .topo { max-width: 46rem; padding-block: var(--espaco-5) var(--espaco-4); }
+  .sobretitulo { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); text-transform: uppercase; letter-spacing: 0.08em; margin: 0; }
+  h1 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h1); line-height: var(--linha-h1); letter-spacing: var(--espacamento-h1); margin: var(--espaco-2) 0 var(--espaco-3); }
+  .chamada { font-size: 1.1875rem; line-height: 1.6; color: var(--texto-corpo); margin: 0 0 var(--espaco-2); }
+  .legenda { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+
+  .estante { display: flex; gap: var(--espaco-3); overflow-x: auto; padding-bottom: var(--espaco-2); scroll-snap-type: x proximity; }
+  .prateleira { display: flex; flex-direction: column; gap: var(--espaco-2); flex: 0 0 auto; scroll-snap-align: start; }
+  .lombadas { display: flex; align-items: flex-end; gap: 3px; height: 9.5rem; padding: 0 var(--espaco-2); border-bottom: 4px solid var(--texto-secundario); }
+  .lombada {
+    width: 2rem; height: var(--h); display: flex; align-items: center; justify-content: center;
+    background: var(--superficie); border: var(--borda-fina, 1px) solid var(--borda); border-radius: 3px 3px 0 0;
+    color: var(--texto-secundario); text-decoration: none; transition: transform 0.2s ease;
+  }
+  .lombada span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--fonte-titulo); font-size: 0.75rem; white-space: nowrap; overflow: hidden; max-height: 92%; }
+  .lombada.pronta { background: var(--destaque); border-color: var(--destaque); color: var(--destaque-contraste); }
+  .lombada.bloqueada { background: repeating-linear-gradient(135deg, var(--superficie) 0 5px, var(--borda) 5px 7px); }
+  .lombada:hover, .lombada:focus-visible { transform: translateY(-6px); color: var(--texto); }
+  .lombada.pronta:hover { color: var(--destaque-contraste); }
+  .rotulo-prateleira { font-size: var(--tamanho-legenda); color: var(--texto-secundario); max-width: 12rem; line-height: 1.3; }
+  .chave { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); }
+  .amostra { display: inline-block; width: 0.75rem; height: 1rem; border: 1px solid var(--borda); background: var(--superficie); }
+  .amostra.pronta { background: var(--destaque); border-color: var(--destaque); }
+  .amostra.bloqueada { background: repeating-linear-gradient(135deg, var(--superficie) 0 3px, var(--borda) 3px 5px); }
+
+  .periodo { padding-top: var(--espaco-5); scroll-margin-top: var(--espaco-4); }
+  .periodo h2 { font-family: var(--fonte-titulo); font-size: var(--tamanho-h2); line-height: var(--linha-h2); margin: 0 0 var(--espaco-3); }
+  .fichas { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+  .ficha {
+    display: flex; flex-direction: column; gap: var(--espaco-1); height: 100%; padding: var(--espaco-3);
+    background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-md);
+    text-decoration: none; color: var(--texto-corpo);
+  }
+  .ficha:hover, .ficha:focus-visible { border-color: var(--destaque); }
+  .ano { font-family: var(--fonte-mono); font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .titulo { font-family: var(--fonte-titulo); font-size: var(--tamanho-h3); line-height: var(--linha-h3); color: var(--texto); }
+  .autor { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  .pergunta { font-family: var(--fonte-titulo); font-style: italic; margin-block: var(--espaco-2); flex: 1; }
+  .selo { align-self: flex-start; font-size: var(--tamanho-legenda); padding: 2px 10px; border-radius: var(--raio-pilula); background: var(--fundo); border: 1px solid var(--borda); color: var(--texto-secundario); }
+  .selo.pronto { background: var(--destaque-suave); color: var(--destaque-texto); border-color: transparent; }
+  .selo.bloqueado { background: var(--aviso-suave); color: var(--aviso); border-color: transparent; }
+  @media (prefers-reduced-motion: reduce) { .lombada { transition: none; } }
+</style>

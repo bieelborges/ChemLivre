@@ -132,7 +132,20 @@ const questoes = defineCollection({
   ]),
 });
 
+/** Biblioteca clássica: um .md por obra traduzida (nome do arquivo = slug de src/data/biblioteca.json). */
+const biblioteca = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/biblioteca" }),
+  schema: z.object({
+    n: z.number().int(),
+    /** Edição original usada na tradução (título, editora/ano, URL da cópia em domínio público). */
+    fonte: z.string().min(1),
+    traducao: z.string().default("Tradução do Chem Livre"),
+    revisao: z.enum(ESTADOS_DE_REVISAO).default("ia"),
+  }),
+});
+
 export const collections = {
+  biblioteca,
   inorganica,
   analitica,
   instrumental,
