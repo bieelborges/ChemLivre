@@ -1,11 +1,38 @@
 ---
-// progresso.astro — "Meu progresso" / "Perfil". Só chega com o login (Fase 7).
-// Por enquanto, a única preferência guardada é o tema (src/lib/preferencias.ts).
-import PaginaEsqueleto from '../components/PaginaEsqueleto.astro';
+// progresso.astro — painel do aluno (v0, sem conta): lê o progresso guardado neste aparelho.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PainelProgresso from '../components/trilha/PainelProgresso.svelte';
+import { url } from '../lib/caminhos';
+
+const defs = [
+  ['quimica-geral', 'Química Geral'],
+  ['inorganica', 'Inorgânica'],
+  ['organica', 'Orgânica'],
+  ['fisico-quimica', 'Físico-Química'],
+  ['bioquimica', 'Bioquímica'],
+  ['analitica', 'Analítica'],
+  ['instrumental', 'Instrumental'],
+] as const;
+const trilhas = await Promise.all(
+  defs.map(async ([rota, nome]) => ({
+    rota,
+    nome,
+    href: url(`/${rota}`),
+    modulos: (await getCollection(rota as any))
+      .sort((a: any, b: any) => a.data.numero - b.data.numero)
+      .map((m: any) => ({ chave: `${rota}/${m.id}`, rota, id: m.id, numero: m.data.numero, titulo: m.data.titulo })),
+  })),
+);
 ---
 
-<PaginaEsqueleto
-  titulo="Meu progresso"
-  descricao="Seu progresso chega com a criação de conta: módulos concluídos, sequência de dias e revisão espaçada. Por enquanto, o site só guarda neste aparelho a sua escolha de tema claro ou escuro."
-  previsao="Fase 7"
-/>
+<BaseLayout titulo="Meu progresso" descricao="Seu painel de estudo: módulos estudados, sequência de dias e onde continuar.">
+  <div class="container pagina">
+    <h1>Meu progresso</h1>
+    <PainelProgresso client:load {trilhas} />
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+</style>
