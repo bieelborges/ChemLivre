@@ -12,8 +12,8 @@
 - **Leitura econômica:** nunca leia `DIARIO.md`, `PLANO_MODULOS.md`, `src/data/conceitos.json` nem arquivos de `referencias-texto/` inteiros — use `grep` e leituras fatiadas (`offset`/`limit`).
 - **Testes enxutos:** prefira `npm run testar:curto` (`vitest run --reporter=dot`) ou filtre pelo módulo (`npx vitest run --reporter=dot src/lib/<modulo>`) para não encher o contexto.
 - **Passagem de bastão:** ao iniciar sessão nova, leia `docs/PONTO_DE_PARADA.md` (e `docs/LEIA_PRIMEIRO.md` para saber o que abrir) e rode `npm run status`; ao encerrar, atualize `docs/PONTO_DE_PARADA.md` (≤ 30 linhas).
-- **Sessões curtas:** sugira `/clear` ao encerrar ou trocar de módulo; uma sessão por item (equipamento, bancada, módulo).
-- **Equipamentos e bancadas:** um item por sessão, depois `/clear`. Equipamento novo ou refeito segue `docs/moldes/MOLDE_EQUIPAMENTO.md` (seção 6: referência do livro, carcaça real, peças no lugar físico, controles no aparelho) e é conferido no navegador antes de pronto.
+- **Sessões curtas:** a prioridade é **uma tarefa por sessão**; sugira `/clear` ao encerrar ou trocar de módulo. **Ajustes e correções** (itens pequenos de uma lista, retoques, bugs) podem ser feitos **em sequência na mesma sessão**. Só as tarefas que exigem mais detalhe e melhor resultado (equipamento, bancada, módulo novo ou refeito) ficam sozinhas numa sessão nova.
+- **Equipamentos e bancadas:** um item por sessão (tarefa de detalhe), depois `/clear`. Equipamento novo ou refeito segue `docs/moldes/MOLDE_EQUIPAMENTO.md` (seção 6: referência do livro, carcaça real, peças no lugar físico, controles no aparelho) e é conferido no navegador antes de pronto.
 - **Sem subagente por padrão** (só para pesquisa ampla): o item é feito na própria sessão. Verificação (testes + build) **uma vez, no fim do item**.
 - **Fábrica primeiro:** o 1º equipamento/bancada com capricho; os seguintes copiam o padrão e trocam só peças e dados.
 - **Escopo fechado antes de construir** (peças e dados decididos); briefings curtos: decisões, dados com fonte e critério de pronto.
