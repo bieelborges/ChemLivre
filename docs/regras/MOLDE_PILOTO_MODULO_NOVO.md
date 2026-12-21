@@ -12,3 +12,11 @@ Pilotos: Bioquímica 3 (tríade), Orgânica 4 (reagente na molécula), Química 
 8. **Armadilhas:** `markerUnits="userSpaceOnUse"` em setas SVG; área de toque transparente por **trás** do desenho não funciona (o círculo visível intercepta): ponha a área de toque **depois** dos elementos visíveis; rótulos longos em fichas estreitas → abreviar (CURTO) e fonte 10; alvo de toque ≥ 44 px (círculo transparente r≈14 no viewBox já cobre em telas largas).
 9. **Conferir no navegador** com Playwright (arrastar de verdade, Enter, console sem erros) antes de commitar; `descricao` do MDX deve descrever o que o desenho faz agora.
 10. **Física (`jolt-physics`) e `manim`:** só se a cena precisar de colisão ou de animação passo a passo que SVG+CSS não resolve. Nos 4 pilotos não precisou.
+
+## Manipulação direta (21/12/2026, decisão do Gabriel)
+- Fichas dentro do SVG **ainda são botões**. O recurso parte de um **objeto físico desenhado** (cilindro, partículas, béquer, molécula) que o aluno **arrasta, puxa ou toca**; o gráfico só acompanha, ligado ao objeto (o ponto anda quando o pistão anda, e deixa rastro).
+- A animação mostra o processo acontecendo (partículas mais rápidas quando quente, seta de calor entrando ou saindo). Respeitar `prefers-reduced-motion`.
+- A previsão também é um gesto (arrastar um marcador numa barra), não uma ficha.
+- Regras físicas viram limites do gesto, com uma explicação no `role="status"` (ex.: só encostar no reservatório na mesma temperatura).
+- Ficha só para o que não tem gesto natural (ex.: "recomeçar").
+- **Molde de referência:** `src/components/fisico-quimica-03-segunda-e-terceira-leis/CarnotMaquina.svelte`.

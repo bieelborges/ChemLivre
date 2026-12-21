@@ -27,7 +27,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="visao" titulo="Uma máquina ideal e seu limite" ancora>
   <CarnotMaquina
     client:visible
-    descricao="Dois diagramas do ciclo de Carnot de um mol de gás perfeito. No de pressão contra volume, toque numa das quatro linhas para destacar a etapa (tocar de novo volta ao ciclo todo). No de temperatura contra entropia, um retângulo com duas alças: arraste a de cima para mudar T quente e a de baixo para T fria (setas também). Antes de ver o rendimento, preveja no desenho se ele dobra quando T fria cai pela metade."
+    descricao="Um cilindro com gás e pistão sobre três apoios: reservatório quente (600 K), base isolante e reservatório frio (300 K). Arraste o cilindro entre os apoios (setas ← →) e puxe ou empurre o pistão (setas ↑ ↓); as partículas andam mais rápido quando o gás está mais quente. Sobre um reservatório a etapa é isotérmica e uma seta mostra o calor entrando ou saindo; na base isolante é adiabática e a temperatura muda com o volume. Só dá para encostar num reservatório quando o gás está à mesma temperatura. Ao lado, o diagrama p–V traça o caminho com as isotermas de 600 K e 300 K; ao fechar o ciclo, a área W é preenchida. Antes do resultado, arraste o marcador numa barra de 0 a 100 % para prever o rendimento; depois aparecem o calor recebido, o devolvido, o trabalho e η comparado com 1 − Tfrio/Tquente."
   />
   <Legenda>
     No <Termo id="ciclo-de-carnot">ciclo de Carnot</Termo> o rendimento é η = 1 − T<sub>fria</sub>/T<sub>quente</sub>. Como a soma q/T no ciclo é nula, a <Termo id="entropia">entropia</Termo> é função de estado.
