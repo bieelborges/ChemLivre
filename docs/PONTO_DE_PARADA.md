@@ -1,6 +1,6 @@
 # Ponto de parada — Chem Livre
 
-> Atualizado em: 20/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar. Índice das referências: `docs/LEIA_PRIMEIRO.md`.
+> Atualizado em: 21/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar. Índice das referências: `docs/LEIA_PRIMEIRO.md`.
 
 ## Estado atual
 - Site no ar em https://chemlivre.com.br (base '/', CNAME). Inorgânica: 16 módulos e bancadas 1–4 publicados e aprovados.
@@ -28,3 +28,4 @@
 - `[PENDENTE_FONTE]` restantes (ver relatório por tipo).
 - Pequenos da Fase 5: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demo no Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada 1.
 - Equipamentos: regras em `docs/moldes/MOLDE_EQUIPAMENTO.md` seção 6; foto: `ferramentas/capturar-equipamento.mjs`.
+- **Plataforma (21/12):** menu retrátil e `/processos-seletivos` feitos; itens 4–6 e novas tarefas em `docs/planos/PLANO_PLATAFORMA.md`.

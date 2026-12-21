@@ -69,3 +69,19 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 4. Conta, painel do aluno e painel da equipe (backend e LGPD).
 5. Perfil de professor (CAFe, gov.br, Lattes), comunidade e materiais.
 6. Trilha a partir do plano de ensino ou do edital.
+
+## Resumo da execução (21/12/2026)
+- **1. ReShiki:** já estava feito (`Estrutura.astro`, entrada em `/creditos`, usado na Orgânica 1).
+- **2. Menu retrátil** (`4c458dd`): botão de três linhas no cabeçalho (≥ 768 px) abre um painel por cima da página, com grupos *Estudar*, *Praticar*, *Comunidade* e *Minha área*; fecha com botão, fundo ou Esc. Layout das páginas inalterado. Arquivos: `BarraLateral.astro`, `Cabecalho.astro`, `navegacao.ts` (`menuLateral`).
+- **3. Processos seletivos** (`45e330e`): `/processos-seletivos` estática, com pós-graduação, EUQ e concursos, trilhas relacionadas e fonte oficial. Link do EUQ e nº de questões em `[PENDENTE_FONTE]`.
+- **Não feitos (exigem backend e decisão):** itens 4, 5 e 6 abaixo.
+
+## Novas tarefas
+1. Conferir no navegador o menu retrátil (foco, Esc, tema escuro) e rodar `auditar-ux.mjs` com `astro preview`.
+2. Achar o link oficial do EUQ e os editais reais de 2–3 programas de pós; trocar os `[PENDENTE_FONTE]`.
+3. Decidir o backend (ex.: Supabase ou Cloudflare D1 + login) antes do painel do aluno; definir o que fica só no navegador (`localStorage`) como versão 0 de `/painel`, sem conta.
+4. `/painel` v0 sem conta: módulo em andamento e sequência de dias a partir do `progresso` atual.
+5. Texto de privacidade/LGPD antes de qualquer upload de documento do aluno.
+6. Protótipo da trilha por plano de ensino: leitura do PDF no navegador, lista tópico → módulo com botão de remover.
+7. Estudo de credenciamento de professor (CAFe, gov.br, Lattes/ORCID) e fila de materiais com licença CC BY.
+8. Anotar o estilo ReShiki (bola e bastão, vidraria em traço fino) em `docs/regras/ESTILO_ILUSTRACAO.md`.
