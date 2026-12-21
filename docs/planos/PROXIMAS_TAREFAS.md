@@ -4,7 +4,7 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 
 ## A. Refazer módulos pelo molde (do pior para o melhor, segundo `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md`)
 - [x] Orgânica 2: Newman (arrasto), anéis, cadeira. Falta `IsomerosENomes`, que depende do desenho de estruturas (`Estrutura.astro`, SMILES) da outra sessão.
-- [ ] Orgânica 3 (slider + input): [x] `PolarimetroVivo` feito 20/12 (frascos, fichas de concentração, ponta do tubo e alça de proporção no desenho; previsão no balão), [x] `CentroQuiral` feito 20/12 (arrasto gira, toque nos grupos ordena, fichas no desenho), [x] `OutrosCentros` feito 20/12 (molécula e reflexo desenhados, guarda-chuva da amina vira), [x] `MatrizEstereoisomeros` feito 20/12 (quadrado de projeções de Fischer, relação acende na linha).
+- [x] Orgânica 3 (slider + input): [x] `PolarimetroVivo` feito 20/12 (frascos, fichas de concentração, ponta do tubo e alça de proporção no desenho; previsão no balão), [x] `CentroQuiral` feito 20/12 (arrasto gira, toque nos grupos ordena, fichas no desenho), [x] `OutrosCentros` feito 20/12 (molécula e reflexo desenhados, guarda-chuva da amina vira), [x] `MatrizEstereoisomeros` feito 20/12 (quadrado de projeções de Fischer, relação acende na linha).
 - [x] Orgânica 1 refeita 20/12: hibridização, carga formal, ressonância, setas curvas e pKa desenhados, com toques e arrastos no próprio desenho; fórmulas estruturais com `Estrutura.astro` (ReShiki no build).
 - [x] Analítica `estatistica-analitica`: gradiente listrado trocado por contorno tracejado (20/12; não havia `<select>` real). Ainda tem linhas de botões e `Passo` (− valor +) a levar para o desenho.
 - [x] Instrumental `condutimetria-e-coulometria`: gradiente listrado trocado por cor sólida com contorno tracejado (20/12).
@@ -15,7 +15,8 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 ## B. Qualidade e conteúdo
 - [x] (20/12, sessão do app) Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
 - [ ] Fechar `[PENDENTE_FONTE]` com `grep` em `referencias-texto/` (relatório `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md`), começando pelos 89 de `blocos-s-e-p-a.json` e 49 de `redox.json`.
-- [ ] Rodar `node ferramentas/auditar-ux.mjs` nas páginas refeitas e anotar achados.
+- [x] Rodar `node ferramentas/auditar-ux.mjs` (21/12: 218 achados; `nested-interactive` corrigido). Restam: foco invisível no Tab em elementos SVG (20), tabela rolável sem teclado em `/organica/estereoquimica`, alvos pequenos, `landmark-unique`.
+- [ ] Corrigir o foco invisível no Tab em SVG (Orgânica 4, QG 2 e outros) e rodar a auditoria de novo.
 
 ## C. Dependem do Gabriel
 - Conferir no navegador os pilotos e equipamentos (lista no `PONTO_DE_PARADA.md`).
