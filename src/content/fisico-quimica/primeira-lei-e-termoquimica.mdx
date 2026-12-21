@@ -28,7 +28,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <PistaoPV
     client:visible
     modo="ancora"
-    descricao="Diagrama de pressão contra volume de 1 mol de gás perfeito a 300 K, expandindo de 10 para 40 decímetros cúbicos. Botões escolhem a trajetória: expansão livre, um degrau, isotérmica reversível ou adiabática reversível com gama 5/3 ou 7/5. A área sob a curva é o módulo do trabalho. Antes de ver, você prevê se o trabalho é menor, igual ou maior que o de um degrau. Depois aparecem barras de calor, trabalho, variação de energia interna e de entalpia."
+    descricao="Fichas no alto escolhem a trajetória de expansão de 10 para 40 dm³ (livre no vácuo, 1 degrau, isotérmica reversível ou adiabática com γ = 5/3 ou 7/5). O diagrama p–V esconde a área do trabalho até você prever, no próprio desenho, se |w| é menor, igual ou maior que o de 1 degrau; depois aparecem a curva, a área e as barras de q, w, ΔU e ΔH."
   />
   <Legenda>
     O estado inicial e o final são os mesmos, mas <Termo id="trabalho-de-expansao">trabalho</Termo> e calor mudam com o caminho. A <Termo id="energia-interna">energia interna</Termo> é uma <Termo id="funcao-de-estado">função de estado</Termo>: seu ΔU não depende da rota.
@@ -44,7 +44,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <PistaoPV
     client:visible
     modo="degraus"
-    descricao="O mesmo diagrama de pressão contra volume, agora com a pressão externa em degraus: livre, 1, 2, 5, 10 ou 20 degraus e o limite reversível. Antes de ver, você prevê se o trabalho de cada trajetória é menor, igual ou maior que o de 1 degrau. A área sob a escada cresce a cada novo degrau e se aproxima da área sob a isoterma."
+    descricao="Fichas no alto escolhem a expansão: livre, 1, 2, 5, 10 ou 20 degraus, ou reversível. Antes de ver a área no diagrama p–V, preveja no desenho se |w| é menor, igual ou maior que o de 1 degrau; com mais degraus a área cresce até o limite reversível."
   />
   <Legenda>
     Cada degrau segura o êmbolo contra uma pressão externa um pouco menor. Com infinitos degraus o processo é <Termo id="processo-reversivel">reversível</Termo> e o gás entrega o trabalho máximo: w = −nRT ln(V<sub>f</sub>/V<sub>i</sub>).
@@ -59,7 +59,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="calorimetria" titulo="Volume constante contra pressão constante">
   <Calorimetria
     client:visible
-    descricao="Duas barras horizontais comparam a entalpia de combustão, a pressão constante, e a energia interna de combustão, a volume constante, de cinco combustíveis escolhidos por botões. A barra da energia interna fica oculta até você prever se é mais negativa, igual ou menos negativa. Depois aparecem o valor e a diferença, que vem da variação do número de mols de gás."
+    descricao="Fichas escolhem o combustível (grafite, CH₄, C₃H₈, C₃H₆ ou benzeno). A barra de ΔH (pressão constante) aparece; a de ΔU na bomba (volume constante) fica oculta até você prever, no desenho, se é mais negativa, igual ou menos negativa."
   />
   <Legenda>
     Na bomba (V constante), q = ΔU. A pressão constante, q = <Termo id="entalpia">ΔH</Termo> = ΔU + Δ(pV). A diferença é Δν<sub>gás</sub>RT: só os mols de gás contam.
@@ -74,7 +74,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="adiabatica" titulo="Sem calor: o gás esfria ao se expandir">
   <Adiabatica
     client:visible
-    descricao="Diagrama de pressão contra volume com a isoterma de 300 K tracejada e, depois da sua previsão, a curva adiabática reversível de um gás monoatômico ou diatômico, expandido 2 ou 4 vezes. Mostra a temperatura final, o trabalho e o valor de CV, e que a diferença entre Cp e CV é R."
+    descricao="Fichas escolhem gás monoatômico ou diatômico; arraste o pistão do cilindro para 2 ou 4 vezes o volume inicial. O diagrama p–V mostra a isoterma de 300 K; preveja no desenho se a temperatura final sem troca de calor é menor, igual ou maior que 300 K, e a adiabática aparece abaixo da isoterma."
   />
   <Legenda>
     Num <Termo id="processo-adiabatico">processo adiabático</Termo> reversível, pV<sup>γ</sup> é constante, com γ = C<sub>p</sub>/C<sub>V</sub>. A pressão cai mais que na isoterma porque a temperatura também cai.
@@ -89,7 +89,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="hess" titulo="Montar uma reação com etapas: Hess e Kirchhoff">
   <HessKirchhoff
     client:visible
-    descricao="Três equações termoquímicas são botões de três posições: como escrita, invertida ou fora. O objetivo é montar a combustão do propeno a partir da hidrogenação do propeno, da combustão do propano e da formação da água líquida. A soma dos valores de entalpia aparece a cada toque e indica quando as equações fecham o alvo. Abaixo, botões escolhem a temperatura de 298 a 1000 K e mostram a entalpia da formação do dióxido de carbono corrigida pela lei de Kirchhoff."
+    descricao="Três etapas escritas como cartões: toque em cada uma para usá-la, invertê-la ou deixá-la de fora, até a soma dar a combustão do propeno. Abaixo, um termômetro com marcas tocáveis (298,15 a 1000 K) muda a temperatura da formação do CO₂ e mostra o ΔrH° pela lei de Kirchhoff."
   />
   <Legenda>
     Como H é função de estado, a <Termo id="lei-de-hess">Lei de Hess</Termo> soma entalpias de etapas. A <Termo id="lei-de-kirchhoff">Lei de Kirchhoff</Termo> leva Δ<sub>r</sub>H° de uma temperatura a outra com os C<sub>p</sub>.
@@ -104,7 +104,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="joule-thomson" titulo="Passar por uma barreira porosa: resfria ou aquece?">
   <ValvulaJouleThomson
     client:visible
-    descricao="Gráfico do coeficiente de Joule-Thomson em kelvin por bar contra a temperatura para nitrogênio, hidrogênio ou hélio, com a região de resfriamento acima do zero e a de aquecimento abaixo. Botões escolhem o gás e a temperatura. Antes de ver, você prevê se o gás esfria, não muda ou aquece; depois aparecem a curva, a temperatura de inversão e a variação de temperatura numa queda de 10 bar."
+    descricao="Fichas escolhem o gás (N₂, H₂ ou He) e o termômetro ao lado tem marcas de 100 a 800 K. O gráfico de μJT contra T fica oculto até você prever, no desenho, se o gás esfria, não muda ou aquece ao passar pela barreira porosa; depois aparecem a curva, o ponto e a temperatura de inversão."
   />
   <Legenda>
     No <Termo id="efeito-joule-thomson">efeito Joule–Thomson</Termo> a entalpia é constante. Abaixo da temperatura de inversão (2a/Rb) o gás esfria; acima, aquece. Por isso H₂ e He aquecem a 298 K.

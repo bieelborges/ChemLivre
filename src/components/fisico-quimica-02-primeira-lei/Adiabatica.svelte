@@ -1,6 +1,9 @@
 <script lang="ts">
   // Cena 4: adiabática reversível (p·V^γ = cte) contra isoterma; Cp − CV = nR.
   import { trabalhoExpansao, R } from '../../lib/fisico-quimica-02-primeira-lei';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { polilinha, linear, fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
   const GAMAS = [{ g: 5 / 3, rot: 'Monoatômico (γ = 5/3)' }, { g: 7 / 5, rot: 'Diatômico (γ = 7/5)' }];
@@ -19,18 +22,26 @@
 </script>
 
 <section class="ad" data-area="redox" aria-label="Expansão adiabática reversível">
-  <div class="grupo" role="group" aria-label="Tipo de gás">{#each GAMAS as x, i}<button type="button" class="botao botao-secundario" aria-pressed={gi === i} onclick={() => mudar(() => (gi = i))}>{x.rot}</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="Expansão"><span class="et">V final =</span>{#each RAZOES as q}<button type="button" class="botao botao-secundario" aria-pressed={razao === q} onclick={() => mudar(() => (razao = q))}>{q} × V inicial</button>{/each}</div>
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label={descricao}>
+  <svg viewBox={`0 0 400 ${H + 178}`} role="group" aria-label={descricao} class="fig">
+    {#each GAMAS as x, i (i)}
+      <FichaSvg x={4 + i * 156} y={4} w={150} h={28} rotulo={x.rot} ativa={gi === i} onescolher={() => mudar(() => (gi = i))} />
+    {/each}
+    <text x="4" y="50" class="rot">arraste o pistão ↔: 2 ou 4 × V inicial (300 K, sem calor)</text>
+    <PistaoSvg x={4} y={58} w={240} h={30} valores={RAZOES} atual={razao} rotulo={(q) => `${q} × V inicial`} aria="Pistão: volume final" onescolher={(q) => mudar(() => (razao = q))} />
+    {#if palpite === null}
+      <text x="4" y={H + 108 + 18} class="rot">Sem trocar calor, a temperatura final é…</text>
+      {#each ['menor', 'igual', 'maior'] as o, k (o)}
+        <FichaSvg x={4 + k * 116} y={H + 108 + 26} w={110} h={28} rotulo={`${o} que 300 K`} fonte={9.5} aria={`Prever: ${o}`} onescolher={() => (palpite = o)} />
+      {/each}
+    {/if}
+    <g transform="translate(0 108)">
     <line x1={ML} y1={H - MB} x2={W - MR} y2={H - MB} class="eixo" /><line x1={ML} y1={MT} x2={ML} y2={H - MB} class="eixo" />
     <text x={W / 2} y={H - 6} text-anchor="middle" class="rot">V / dm³</text><text x="4" y={MT + 8} class="rot">p / kPa</text>
     <polyline points={polilinha(pts(iso.curvaPV), fx, fy)} class="iso" fill="none" /><text x={fx(Vi * razao * 1e3) - 4} y={fy(iso.curvaPV[iso.curvaPV.length - 1].p / 1e3) - 6} text-anchor="end" class="rot">isoterma</text>
     {#if palpite !== null}<polyline points={polilinha(pts(ad.curvaPV), fx, fy)} class="curva" fill="none" /><text x={fx(Vi * razao * 1e3) - 4} y={fy(ad.curvaPV[ad.curvaPV.length - 1].p / 1e3) + 14} text-anchor="end" class="rot">adiabática</text>{/if}
+    </g>
   </svg>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever a temperatura final"><span class="et">Antes de ver: sem trocar calor, a temperatura final é…</span>
-      {#each ['menor', 'igual', 'maior'] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o)}>{o} que 300 K</button>{/each}</div>
-  {:else}
+  {#if palpite !== null}
     <div class="resultado" role="status" aria-live="polite">
       <strong>{palpite === real ? 'Acertou. ' : 'Não era isso. '}T<sub>f</sub> = {fmt(ad.Tf_K, 1)} K · w = ΔU = {fmt(ad.w_J / 1000, 2)} kJ · |w| isotérmico = {fmt(Math.abs(iso.w_J) / 1000, 2)} kJ</strong>
       <span>T<sub>f</sub> = T<sub>i</sub>(V<sub>i</sub>/V<sub>f</sub>)<sup>γ−1</sup>. Aqui C<sub>V,m</sub> = R/(γ−1) = {fmt(CV, 2)} J K⁻¹ mol⁻¹ e C<sub>p,m</sub> − C<sub>V,m</sub> = R. A adiabática cai mais que a isoterma porque o gás esfria.</span>
@@ -39,15 +50,12 @@
 </section>
 
 <style>
+  .fig { width: 100%; max-width: 38rem; height: auto; user-select: none; }
   .ad { display: grid; gap: var(--espaco-3); min-width: 0; }
   svg { width: 100%; height: auto; }
   .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
   .rot { font-size: 10px; fill: var(--texto); }
   .iso { stroke: var(--texto-secundario); stroke-width: 1.5; stroke-dasharray: 4 3; }
   .curva { stroke: var(--area); stroke-width: 2.5; }
-  .grupo { display: flex; flex-wrap: wrap; gap: var(--espaco-2); align-items: center; }
-  .et { font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
-  .botao[aria-pressed="true"] { background: var(--area-suave); color: var(--area); outline: 2px solid var(--area); outline-offset: 1px; }
-  .botao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
 </style>
