@@ -1,0 +1,26 @@
+// catalogo-laboratorio.ts — bancadas do laboratório virtual por área (usada pelo catálogo e pelo menu lateral).
+
+export const gruposLaboratorio = [
+  {
+    area: 'Química Inorgânica',
+    cor: 'coordenacao',
+    bancadas: [
+      { slug: 'co-acac3', fig: 'espectrofotometro', titulo: '[Co(acac)₃] + UV-Vis', resumo: 'Sintetize o complexo e meça a curva de calibração no espectrofotômetro.', usa: 'Espectrofotômetro' },
+      { slug: 'oxalato-aluminato', fig: 'bureta', titulo: 'K₃[Al(C₂O₄)₃] + permanganometria', resumo: 'Sintetize, filtre, seque e titule até o rosa persistente.', usa: 'Bureta, chapa, estufa' },
+      { slug: 'al-acac3', fig: 'phmetro', titulo: '[Al(acac)₃] e o efeito do pH', resumo: 'Goteje NH₃ vendo o pH e o precipitado surgirem.', usa: 'pHmetro, bureta' },
+      { slug: 'carboxilatos-cobre', fig: 'mufla', titulo: 'Carboxilatos de cobre(II)', resumo: 'Água por perda de massa e cobre como CuO na mufla.', usa: 'Estufa, mufla, balança' },
+    ],
+  },
+  {
+    area: 'Química Analítica',
+    cor: 'quimiometria',
+    bancadas: [
+      { slug: 'titulacao-acido-base', fig: 'bureta', titulo: 'Titulação ácido-base', resumo: 'Padronize o NaOH e titule o H₃PO₄ vendo V₁ e V₂.', usa: 'Bureta, pHmetro', emBreve: true },
+      { slug: 'dureza-edta', fig: 'sintese', titulo: 'Dureza da água com EDTA', resumo: 'Titule a água de torneira até o EBT virar azul.', usa: 'Bureta', emBreve: true },
+      { slug: 'ferro-fenantrolina', fig: 'espectrofotometro', titulo: 'Ferro com fenantrolina', resumo: 'Curva externa e adição de padrão no mesmo gráfico.', usa: 'Espectrofotômetro', emBreve: true },
+      { slug: 'clae-analgesicos', fig: 'clae', titulo: 'Analgésicos por SPE e CLAE', resumo: 'Mude a % de acetonitrila e veja os picos andarem.', usa: 'CLAE', emBreve: true },
+      { slug: 'fluoreto-ise', fig: 'eletrodo', titulo: 'Fluoreto com eletrodo seletivo', resumo: 'Descubra por que o TISAB faz parte do método.', usa: 'Eletrodo de LaF₃', emBreve: true },
+      { slug: 'metais-asv', fig: 'voltametria', titulo: 'Metais-traço por voltametria', resumo: 'Deposite Cd, Pb e Cu e veja os picos a cada adição.', usa: 'Potenciostato', emBreve: true },
+    ],
+  },
+];

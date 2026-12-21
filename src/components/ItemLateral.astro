@@ -1,0 +1,67 @@
+---
+// ItemLateral.astro — um item do menu lateral; se tiver filhos, vira um grupo que abre e fecha (<details>, sem JS).
+// Abre sozinho quando a página atual está dentro dele. Chama a si mesmo para os níveis seguintes.
+import type { ItemMenu } from '../lib/navegacao';
+import { url, estaEm } from '../lib/caminhos';
+
+interface Props {
+  item: ItemMenu;
+  atual: string;
+}
+const { item, atual } = Astro.props;
+
+const caminhos = (i: ItemMenu): string[] => [...(i.semGeral ? [] : [i.caminho, ...(i.tambem ?? [])]), ...(i.filhos ?? []).flatMap(caminhos)];
+const noRamo = caminhos(item).some((c) => estaEm(atual, c));
+const aqui = !item.semGeral && [item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c));
+const filhos = item.filhos ?? [];
+---
+
+{
+  filhos.length === 0 ? (
+    <a href={url(item.caminho)} aria-current={aqui ? 'page' : undefined}>{item.rotulo}</a>
+  ) : (
+    <details open={noRamo}>
+      <summary>{item.rotulo}</summary>
+      <ul>
+        {!item.semGeral && (
+          <li><a class="geral" href={url(item.caminho)} aria-current={atual.replace(/\/$/, '') === url(item.caminho).replace(/\/$/, '') ? 'page' : undefined}>Visão geral</a></li>
+        )}
+        {filhos.map((f) => (
+          <li><Astro.self item={f} atual={atual} /></li>
+        ))}
+      </ul>
+    </details>
+  )
+}
+
+<style>
+  a,
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--altura-toque);
+    padding: 0 var(--espaco-3);
+    border-radius: var(--raio-md);
+    color: var(--texto-secundario);
+    font-size: var(--tamanho-rotulo);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  summary { list-style: none; justify-content: space-between; gap: var(--espaco-2); }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: '';
+    width: 0.5rem; height: 0.5rem; flex: none;
+    border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+  }
+  details[open] > summary::after { transform: rotate(45deg); }
+  @media (prefers-reduced-motion: no-preference) { summary::after { transition: transform 150ms ease; } }
+  a:hover, summary:hover { color: var(--texto); }
+  a[aria-current='page'] { background: var(--destaque-suave); color: var(--destaque-texto); }
+  details[open] > summary { color: var(--texto); }
+  ul { list-style: none; margin: 0 0 var(--espaco-1) var(--espaco-3); padding: 0 0 0 var(--espaco-2); border-left: var(--borda-fina) solid var(--borda); }
+  ul a, ul summary { font-weight: 500; min-height: 2.25rem; }
+  .geral { font-style: italic; }
+</style>

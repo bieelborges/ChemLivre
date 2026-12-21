@@ -1,10 +1,47 @@
 ---
 // BarraLateral.astro — menu retrátil por categorias (abre por cima da página, sem mudar o layout).
 // Só a partir de 768px; no celular continuam o menu do topo e a barra inferior.
-import { menuLateral } from '../lib/navegacao';
-import { url, estaEm } from '../lib/caminhos';
+import { getCollection } from 'astro:content';
+import { menuLateral, type ItemMenu } from '../lib/navegacao';
+import { gruposLaboratorio } from '../lib/catalogo-laboratorio';
+import { equipamentos } from '../lib/catalogo-equipamentos';
+import ItemLateral from './ItemLateral.astro';
+import { url } from '../lib/caminhos';
 
 const atual = Astro.url.pathname;
+
+// Subtópicos montados a partir dos catálogos reais: nada é digitado duas vezes.
+const TRILHAS = [
+  ['quimica-geral', 'Química Geral'],
+  ['inorganica', 'Inorgânica'],
+  ['organica', 'Orgânica'],
+  ['fisico-quimica', 'Físico-Química'],
+  ['bioquimica', 'Bioquímica'],
+  ['analitica', 'Analítica'],
+  ['instrumental', 'Instrumental'],
+] as const;
+const filhosDe: Record<string, ItemMenu[]> = {
+  '/trilhas': await Promise.all(
+    TRILHAS.map(async ([rota, rotulo]) => ({
+      rotulo,
+      caminho: `/${rota}`,
+      filhos: (await getCollection(rota as any))
+        .sort((a: any, b: any) => a.data.numero - b.data.numero)
+        .map((m: any) => ({ rotulo: `${m.data.numero}. ${m.data.titulo}`, caminho: `/${rota}/${m.id}` })),
+    })),
+  ),
+  '/laboratorio': gruposLaboratorio.map((g) => ({
+    rotulo: g.area,
+    caminho: '/laboratorio',
+    semGeral: true,
+    filhos: g.bancadas.map((b) => ({ rotulo: b.titulo, caminho: `/laboratorio/${b.slug}` })),
+  })),
+  '/equipamentos': equipamentos.map((e) => ({ rotulo: e.nome, caminho: `/equipamentos/${e.slug}` })),
+};
+const grupos = menuLateral.map((g) => ({
+  ...g,
+  itens: g.itens.map((i) => ({ ...i, filhos: filhosDe[i.caminho] })),
+}));
 ---
 
 <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-lateral" data-abrir-lateral>
@@ -15,19 +52,12 @@ const atual = Astro.url.pathname;
 <nav class="lateral" id="menu-lateral" aria-label="Seções do site" hidden>
   <button class="fechar" type="button" data-fechar-lateral>Fechar</button>
   {
-    menuLateral.map((grupo) => (
+    grupos.map((grupo) => (
       <section>
         <h2>{grupo.titulo}</h2>
         <ul>
           {grupo.itens.map((item) => (
-            <li>
-              <a
-                href={url(item.caminho)}
-                aria-current={[item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c)) ? 'page' : undefined}
-              >
-                {item.rotulo}
-              </a>
-            </li>
+            <li><ItemLateral item={item} atual={atual} /></li>
           ))}
         </ul>
       </section>
@@ -92,7 +122,7 @@ const atual = Astro.url.pathname;
       position: fixed;
       inset: 0 auto 0 0;
       z-index: 50;
-      width: 16rem;
+      width: min(22rem, 90vw);
       overflow-y: auto;
       padding: var(--espaco-4) var(--espaco-3);
       background: var(--superficie);
