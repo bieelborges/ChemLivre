@@ -22,9 +22,15 @@ const IDIOMA: Record<string, string> = { pt: 'Português', en: 'Inglês', es: 'E
 const tamanhoTrilha = (o: ObraEstante): [number, number, number] =>
   o.tipo === 'artigo' ? [118, 168, 12] : o.indicado_em >= 5 ? [146, 218, 36] : o.indicado_em >= 2 ? [134, 200, 28] : [124, 186, 22];
 const sobrenome = (o: ObraEstante) => o.autores[0].split(',')[0].toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
-const onde = (o: ObraEstante) => o.doi
-  ? { rotulo: 'Abrir pelo DOI', href: `https://doi.org/${o.doi}` }
-  : { rotulo: 'Procurar no Pergamum (BU/UFSC)', href: 'https://pergamum.ufsc.br/pergamum/biblioteca/index.php' };
+// Só redireciona: link oficial (DOI), empréstimo na BU/UFSC ou compra de usado. O Chem Livre não hospeda nenhum arquivo.
+const onde = (o: ObraEstante) => {
+  const busca = encodeURIComponent(`${o.titulo} ${o.autores[0].split(',')[0]}`);
+  return [
+    ...(o.doi ? [{ rotulo: 'Ler no site oficial', href: `https://doi.org/${o.doi}`, principal: true }] : []),
+    { rotulo: 'Emprestar na BU/UFSC', href: 'https://pergamum.ufsc.br/pergamum/biblioteca/index.php', principal: !o.doi },
+    ...(o.tipo !== 'artigo' ? [{ rotulo: 'Comprar na Estante Virtual', href: `https://www.estantevirtual.com.br/busca?q=${busca}`, principal: false }] : []),
+  ];
+};
 const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), ...estanteTrilha.map((o) => `t-${o.id}`)].map((k, i) => [k, i]));
 ---
 
@@ -135,7 +141,10 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
           {o.disciplinas.length > 0 && <p class="disciplinas">{o.disciplinas.map((c) => <span>{c}</span>)}</p>}
           <p class="ref">{referencia(o)}</p>
           {o.conferir.length > 0 && <p class="obs">A conferir: {o.conferir.join(' ')}</p>}
-          <a class="abrir" href={lugar.href} target="_blank" rel="noopener">{lugar.rotulo} ↗</a>
+          <div class="destinos">
+            {lugar.map((l) => <a class:list={['abrir', { secundario: !l.principal }]} href={l.href} target="_blank" rel="noopener">{l.rotulo} ↗</a>)}
+          </div>
+          <p class="obs">O Chem Livre não hospeda arquivos: cada botão leva à fonte oficial, à biblioteca ou à livraria.</p>
         </div>
       </template>
     );
@@ -297,6 +306,9 @@ const ordemDe = new Map([...grupos.flatMap((g) => g.obras).map((o) => o.slug), .
   .separador.primeiro { margin-left: 48px; border-right-color: var(--texto-secundario); }
   .ficha-periodo.trilha { border-style: dashed; }
   .ficha :global(.resumo) { margin: var(--espaco-3) 0; }
+  .ficha :global(.destinos) { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-top: var(--espaco-3); }
+  .ficha :global(.destinos .abrir) { margin-top: 0; }
+  .ficha :global(.abrir.secundario) { background: transparent; color: var(--destaque-texto); border: 1px solid var(--destaque); }
   .ficha :global(.disciplinas) { display: flex; flex-wrap: wrap; gap: 6px; }
   .ficha :global(.disciplinas span) { font-family: var(--fonte-mono); font-size: 0.75rem; padding: 2px 8px; border: 1px solid var(--borda); border-radius: var(--raio-pilula); color: var(--texto-secundario); }
   .ficha :global(.ref) { font-size: var(--tamanho-legenda); color: var(--texto-secundario); font-family: var(--fonte-mono); }
