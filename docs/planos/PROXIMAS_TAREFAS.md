@@ -12,6 +12,13 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
   - [x] QG 1, QG 3, QG 4, FQ 1 e FQ 2 (20/12/2026; peças comuns `visuais/FichaSvg`, `TermometroSvg`, `PistaoSvg`). FQ 3, FQ 4, Bioquímica 1 e 2 também (20/12/2026), com auditoria ai-design-check sem pendências. Conferido só na largura de computador; falta olhar no celular.
 - [ ] Instrumental: demais módulos com muitos botões (CLAE 13, voltametria 18, AA 16).
 
+## A2. Bancadas das trilhas novas (pedido de 21/12/2026; depois da seção A)
+Seguir `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (referência: Bancada 1, Co(acac)₃ + UV-Vis) e a manipulação direta do molde (`CarnotMaquina.svelte`). Uma bancada por sessão; escopo e dados com fonte antes de construir.
+- [ ] Orgânica: levantar experimentos clássicos das trilhas e escolher as bancadas.
+- [ ] Físico-Química: idem.
+- [ ] Química Geral: idem.
+- [ ] Bioquímica: idem.
+
 ## B. Qualidade e conteúdo
 - [x] (20/12, sessão do app) Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
 - [ ] Fechar `[PENDENTE_FONTE]` com `grep` em `referencias-texto/` (relatório `docs/revisoes/PENDENTE_FONTE_POR_TIPO.md`), começando pelos 89 de `blocos-s-e-p-a.json` e 49 de `redox.json`.
