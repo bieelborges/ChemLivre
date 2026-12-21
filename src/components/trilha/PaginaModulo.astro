@@ -15,6 +15,7 @@ import Cena from '../../components/visuais/Cena.astro';
 import Legenda from '../../components/visuais/Legenda.astro';
 import EntendaMelhor from '../../components/visuais/EntendaMelhor.astro';
 import Termo from '../../components/visuais/Termo.astro';
+import MarcarEstudado from './MarcarEstudado.svelte';
 
 const { modulo, anterior, proximo, rota, nomeTrilha } = Astro.props;
 const { numero, titulo, area, resumo, estado } = modulo.data;
@@ -52,6 +53,7 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
       <Content components={{ Cena, Legenda, EntendaMelhor, Termo }} />
     </div>
 
+    <MarcarEstudado client:visible modulo={`${rota}/${modulo.id}`} />
     <nav class="vizinhos" aria-label="Módulos vizinhos">
       {
         anterior && (
