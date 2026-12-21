@@ -6,8 +6,8 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 - [x] Orgânica 2: Newman (arrasto), anéis, cadeira. Falta `IsomerosENomes`, que depende do desenho de estruturas (`Estrutura.astro`, SMILES) da outra sessão.
 - [ ] Orgânica 3 (slider + input): [x] `PolarimetroVivo` feito 20/12 (frascos, fichas de concentração, ponta do tubo e alça de proporção no desenho; previsão no balão), [x] `CentroQuiral` feito 20/12 (arrasto gira, toque nos grupos ordena, fichas no desenho), [x] `OutrosCentros` feito 20/12 (molécula e reflexo desenhados, guarda-chuva da amina vira), [x] `MatrizEstereoisomeros` feito 20/12 (quadrado de projeções de Fischer, relação acende na linha).
 - [x] Orgânica 1 refeita 20/12: hibridização, carga formal, ressonância, setas curvas e pKa desenhados, com toques e arrastos no próprio desenho; fórmulas estruturais com `Estrutura.astro` (ReShiki no build).
-- [ ] Analítica `estatistica-analitica` (tem `<select>` e gradiente).
-- [ ] Instrumental `condutimetria-e-coulometria` (gradiente).
+- [x] Analítica `estatistica-analitica`: gradiente listrado trocado por contorno tracejado (20/12; não havia `<select>` real). Ainda tem linhas de botões e `Passo` (− valor +) a levar para o desenho.
+- [x] Instrumental `condutimetria-e-coulometria`: gradiente listrado trocado por cor sólida com contorno tracejado (20/12).
 - [ ] Química Geral 1, 3, 4; Físico-Química 1–4; Bioquímica 1 e 2: trocar linhas de botões por controle no objeto.
 - [ ] Instrumental: demais módulos com muitos botões (CLAE 13, voltametria 18, AA 16).
 

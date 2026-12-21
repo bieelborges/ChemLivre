@@ -103,7 +103,7 @@
   .nome { font-size: var(--tamanho-rotulo); }
   .trilho { height: 14px; background: var(--superficie); border: 1px solid var(--borda); border-radius: 3px; overflow: hidden; }
   .barra { display: block; height: 100%; background: var(--area); }
-  .barra.salto { background: repeating-linear-gradient(135deg, var(--area) 0 6px, var(--area-suave) 6px 10px); outline: 2px solid var(--area); outline-offset: -2px; }
+  .barra.salto { background: var(--area); outline: 2px dashed var(--texto); outline-offset: -2px; }
   .valor { font-family: var(--fonte-mono); font-size: var(--tamanho-rotulo); }
   .bloco { display: grid; gap: var(--espaco-2); max-width: 36rem; min-width: 0; }
   .escolha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
