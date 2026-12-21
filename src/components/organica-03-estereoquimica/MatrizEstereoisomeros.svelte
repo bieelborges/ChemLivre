@@ -13,32 +13,54 @@
   const rel = $derived(a !== null && b !== null ? classificarRelacao(TODOS[a], TODOS[b], tart) : null);
   const TEXTO = { identicos: 'idênticos (o mesmo composto)', enantiomeros: 'enantiômeros', diastereoisomeros: 'diastereoisômeros' };
   const fmt = (x: number) => String(x).replace('.', ',');
+  // Fischer: cadeia na vertical (topo/base), lado do grupo principal em cada centro, deduzido pelas regras CIP
+  // (H na horizontal inverte o sentido aparente). Conferido: L-treonina (2S,3R) = NH₂ à esquerda e OH à direita; meso-tartárico = os dois OH do mesmo lado.
+  const LADO = (k: number, c: Config) => (tart ? (k === 0 ? c === 'R' : c === 'S') : (k === 0 ? c === 'R' : c === 'R')) ? 1 : -1;
+  const TOPO = 'CO₂H', BASE = tart ? 'CO₂H' : 'CH₃';
+  const GRUPO = tart ? ['OH', 'OH'] : ['NH₂', 'OH'];
+  const POS = [[90, 102], [270, 102], [90, 280], [270, 280]];
+  const ARESTAS = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
+  const ativa = (i: number, j: number) => (a === i && b === j) || (a === j && b === i);
+  const ativar = (e: KeyboardEvent, f: () => void) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } };
 </script>
 
 <section class="me" data-area="estrutura" aria-label={tart ? 'Estereoisômeros do ácido tartárico' : 'Os quatro estereoisômeros da treonina'}>
-  <p class="msg">{tart ? 'Ácido 2,3-di-hidroxibutanodioico (tartárico): os dois centros têm os mesmos grupos.' : 'Ácido 2-amino-3-hidroxibutanoico (treonina): os dois centros são diferentes.'} Clique em dois estereoisômeros para comparar.</p>
-  <div class="grade" role="group" aria-label="Estereoisômeros">
-    {#each TODOS as c, i}
-      <button type="button" class="cartao" aria-pressed={a === i || b === i} onclick={() => escolher(i)} aria-label={`${nome(c)}${tart && ehMeso(c) ? ', meso' : ''}`}>
-        <svg viewBox="0 0 60 70" aria-hidden="true">
-          <line x1="30" y1="10" x2="30" y2="60" class="eixo" />
-          {#each [0, 1] as k}
-            <circle cx="30" cy={26 + k * 24} r="5" class="centro" />
-            <line x1="30" y1={26 + k * 24} x2={c[k] === 'R' ? 8 : 52} y2={26 + k * 24} class="lado" />
-            <text x={c[k] === 'R' ? 8 : 52} y={22 + k * 24} text-anchor="middle" class="rot">{c[k]}</text>
-          {/each}
-        </svg>
-        <span>{nome(c)}</span>
-        {#if modo === 'treonina' && i === 3}<span class="peq">natural, [α]D = {fmt(dados.treonina_fig_9_10.itens[3].alfa_D ?? 0)}</span>{/if}
-        {#if tart && ehMeso(c)}<span class="peq">meso</span>{/if}
-      </button>
+  <svg viewBox="0 0 360 376" role="group" aria-label={descricao}>
+    <rect x="2" y="2" width="356" height="372" rx="8" class="palco" />
+    {#each ARESTAS as [i, j]}
+      {@const [x1, y1] = POS[i]}{@const [x2, y2] = POS[j]}
+      {@const on = ativa(i, j)}
+      {@const r = classificarRelacao(TODOS[i], TODOS[j], tart)}
+      <line x1={x1 + (x2 - x1) * 0.33} y1={y1 + (y2 - y1) * 0.33} x2={x1 + (x2 - x1) * 0.67} y2={y1 + (y2 - y1) * 0.67} class="aresta" class:on class:igual={on && r === 'identicos'} />
+      {#if on}<text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 6} text-anchor="middle" class="etiqueta">{r === 'identicos' ? 'idênticos' : r === 'enantiomeros' ? 'enantiômeros' : 'diastereoisômeros'}</text>{/if}
     {/each}
-  </div>
+    {#each TODOS as c, i}
+      {@const [cx, cy] = POS[i]}
+      <g class:marcada={a === i || b === i}>
+        <rect x={cx - 58} y={cy - 78} width="116" height="152" rx="8" class="cartao" />
+        <text x={cx} y={cy - 58} text-anchor="middle" class="rot">{TOPO}</text>
+        <line x1={cx} y1={cy - 50} x2={cx} y2={cy + 50} class="cadeia" />
+        <text x={cx} y={cy + 64} text-anchor="middle" class="rot">{BASE}</text>
+        {#each [0, 1] as k}
+          {@const y = cy - 18 + k * 36}
+          {@const l = LADO(k, c[k])}
+          <line x1={cx - 26} y1={y} x2={cx + 26} y2={y} class="cadeia" />
+          <text x={cx + l * 40} y={y + 4} text-anchor="middle" class="rot grupo">{GRUPO[k]}</text>
+          <text x={cx - l * 34} y={y + 4} text-anchor="middle" class="mini">H</text>
+          <text x={cx + 9} y={y - 5} class="mini cfg">{c[k]}</text>
+        {/each}
+        <text x={cx} y={i < 2 ? cy - 84 : cy + 88} text-anchor="middle" class="mini forte">{nome(c)}{tart && ehMeso(c) ? ' · meso' : ''}{modo === 'treonina' && i === 3 ? ' · natural' : ''}</text>
+      </g>
+      <rect x={cx - 58} y={i < 2 ? cy - 96 : cy - 78} width="116" height="170" class="toque" role="button" tabindex="0" aria-label={`${nome(c)}${tart && ehMeso(c) ? ', meso' : ''}`} aria-pressed={a === i || b === i} onclick={() => escolher(i)} onkeydown={(e) => ativar(e, () => escolher(i))} />
+    {/each}
+  </svg>
   <div class="resultado" role="status" aria-live="polite">
     {#if rel}
       <strong>{nome(TODOS[a!])} e {nome(TODOS[b!])}: {TEXTO[rel]}.</strong>
       <span>{rel === 'enantiomeros' ? 'Todos os centros estão invertidos: imagens especulares, mesmas propriedades físicas, rotações opostas.' : rel === 'diastereoisomeros' ? 'Só alguns centros estão invertidos e não são imagens especulares: propriedades físicas diferentes, e dá para separar por cristalização ou destilação comuns.' : 'Com os mesmos grupos nos dois centros, (R,S) e (S,R) são o mesmo composto meso (plano de simetria interno).'}</span>
-    {:else}<span>Escolha o primeiro e o segundo.</span>{/if}
+      {#if modo === 'treonina' && (a === 3 || b === 3)}<span class="peq">A treonina natural é a (2S,3R), [α]D = {fmt(dados.treonina_fig_9_10.itens[3].alfa_D ?? 0)} (McMurry, Fig. 9.10, p. 303).</span>{/if}
+    {:else if a !== null}<span>Agora toque no segundo estereoisômero.</span>
+    {:else}<span>{tart ? 'Ácido tartárico: os dois centros têm os mesmos grupos.' : 'Treonina: os dois centros são diferentes.'} Toque em dois estereoisômeros (projeção de Fischer) para ver a relação entre eles.</span>{/if}
   </div>
   {#if tart}
     <table>
@@ -49,26 +71,29 @@
       {/each}</tbody>
     </table>
   {/if}
-  <span class="sr" >{descricao}</span>
 </section>
 
 <style>
   .me { display: grid; gap: var(--espaco-3); min-width: 0; }
-  .grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--espaco-2); }
-  @media (max-width: 520px) { .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .cartao { display: grid; justify-items: center; gap: 2px; padding: var(--espaco-2); border: 2px solid var(--borda, var(--texto-secundario)); border-radius: var(--raio-md); background: var(--fundo); color: var(--texto); font: inherit; cursor: pointer; min-height: 44px; }
-  .cartao[aria-pressed="true"] { border-color: var(--area); background: var(--area-suave); }
-  .cartao:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
-  svg { width: 60px; height: 70px; }
-  .eixo { stroke: var(--texto-secundario); stroke-width: 3; }
-  .centro { fill: var(--texto); }
-  .lado { stroke: var(--area); stroke-width: 3; }
-  .rot { font-size: 12px; fill: var(--texto); font-weight: 600; }
-  .peq { font-size: 0.8em; color: var(--texto-secundario); }
-  .msg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  svg { width: 100%; height: auto; max-height: 520px; user-select: none; }
+  .palco { fill: var(--area-suave); stroke: var(--area); stroke-width: 2; }
+  .cartao { fill: var(--fundo); stroke: var(--texto-secundario); stroke-width: 1.5; }
+  .marcada .cartao { stroke: var(--area); stroke-width: 3; }
+  .cadeia { stroke: var(--texto); stroke-width: 2.5; }
+  .aresta { stroke: var(--texto-secundario); stroke-width: 2; stroke-dasharray: 3 4; }
+  .aresta.on { stroke: var(--area); stroke-width: 4; stroke-dasharray: none; }
+  .aresta.igual { stroke-dasharray: 2 3; }
+  .etiqueta { font-size: 11px; font-weight: 700; fill: var(--area); paint-order: stroke; stroke: var(--area-suave); stroke-width: 4px; }
+  .rot { font-size: 11px; font-weight: 600; fill: var(--texto); pointer-events: none; }
+  .grupo { fill: var(--area); }
+  .mini { font-size: 10px; fill: var(--texto-secundario); pointer-events: none; }
+  .forte { font-weight: 600; fill: var(--texto); }
+  .cfg { font-weight: 700; }
+  .toque { fill: transparent; cursor: pointer; }
+  .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: -2px; }
+  .peq { font-size: 0.85em; color: var(--texto-secundario); }
   .resultado { display: grid; gap: 4px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
   table { border-collapse: collapse; font-size: var(--tamanho-rotulo); width: 100%; display: block; overflow-x: auto; }
   th, td { padding: 4px 8px; border-bottom: 1px solid var(--texto-secundario); text-align: left; }
   caption { text-align: left; color: var(--texto-secundario); padding-bottom: 4px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>

@@ -82,7 +82,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <MatrizEstereoisomeros
     client:visible
     modo="treonina"
-    descricao="Quatro cartões mostram os estereoisômeros da treonina, com as configurações dos dois centros: 2R3R, 2S3S, 2R3S e 2S3R. Você escolhe dois cartões e um quadro diz se são o mesmo composto, enantiômeros ou diastereoisômeros e o que isso muda nas propriedades."
+    descricao="Um quadrado com as quatro projeções de Fischer da treonina: CO₂H em cima, CH₃ embaixo, NH₂ no carbono 2 e OH no carbono 3, cada centro marcado R ou S. Linhas tracejadas ligam todos os pares. Toque em dois estereoisômeros: a linha entre eles acende e diz se são enantiômeros (todos os centros invertidos) ou diastereoisômeros; o quadro explica e lembra que a natural é a (2S,3R)."
   />
   <Legenda>
     Todos os centros invertidos: <Termo id="enantiomero">enantiômeros</Termo>. Só alguns: <Termo id="diastereoisomero">diastereoisômeros</Termo>, com propriedades físicas diferentes. Por isso uma mistura racêmica se separa fazendo-a reagir com um reagente quiral puro: surgem diastereoisômeros que se separam por cristalização (<Termo id="mistura-racemica-e-resolucao">resolução</Termo>).
@@ -100,7 +100,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <MatrizEstereoisomeros
     client:visible
     modo="tartarico"
-    descricao="Quatro cartões mostram as combinações de configuração dos dois centros do ácido tartárico. Você escolhe dois e vê a relação. Duas combinações, 2R3S e 2S3R, são o mesmo composto meso. Abaixo, uma tabela traz ponto de fusão, rotação, densidade e solubilidade dos três estereoisômeros."
+    descricao="Um quadrado com as quatro projeções de Fischer do ácido tartárico, com CO₂H em cima e embaixo e um OH em cada centro. Toque em dois: a linha entre eles acende e diz enantiômeros, diastereoisômeros ou idênticos. As formas (2R,3S) e (2S,3R), com os dois OH do mesmo lado, são o mesmo composto meso. Abaixo, uma tabela com ponto de fusão, rotação, densidade e solubilidade."
   />
   <Legenda>
     Com dois centros, o máximo é 2² = 4. No ácido tartárico os dois centros têm os mesmos grupos e (R,S) é o mesmo que (S,R): um <Termo id="composto-meso">composto meso</Termo>, com plano de simetria interno e rotação zero.
