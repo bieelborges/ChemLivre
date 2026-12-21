@@ -20,11 +20,11 @@ export function normalizar(s: string): string {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-/** Raízes de 5 letras das palavras com sentido (aproxima singular/plural e flexões). */
+/** Raízes (5 letras; 7 nas palavras longas, p. ex. mecânica × mecanismos) das palavras com sentido (aproxima singular/plural e flexões). */
 export function raizes(s: string): string[] {
   const out = new Set<string>();
   for (const p of normalizar(s).split(/[^a-z0-9]+/)) {
-    if (p.length >= 4 && !PARADAS.has(p)) out.add(p.slice(0, 5));
+    if (p.length >= 4 && !PARADAS.has(p)) out.add(p.slice(0, p.length >= 8 ? 7 : 5));
   }
   return [...out];
 }
@@ -77,7 +77,7 @@ export function casar(topicos: string[], indice: ModuloIndexado[], max = 2): Cas
       .filter((x) => x.nota >= LIMITE)
       .sort((a, b) => b.nota - a.nota);
     const melhor = ranque[0]?.nota ?? 0;
-    return { topico, modulos: ranque.filter((x) => x.nota >= melhor * 0.6).slice(0, max).map((x) => x.m) };
+    return { topico, modulos: ranque.filter((x) => x.nota >= melhor * 0.75).slice(0, max).map((x) => x.m) };
   });
 }
 

@@ -1,0 +1,41 @@
+---
+// trilha-por-ementa.astro — monta uma trilha de estudo a partir de ementa/plano/edital usando só módulos existentes.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrilhaPorEmenta from '../components/trilha/TrilhaPorEmenta.svelte';
+import { url } from '../lib/caminhos';
+import conceitos from '../data/conceitos.json';
+
+const ordem = ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'bioquimica', 'analitica', 'instrumental'];
+const termosPor = new Map<string, string[]>();
+for (const c of (conceitos as any).conceitos) {
+  for (const id of [c.modulo_principal, ...(c.tambem_em ?? [])]) termosPor.set(id, [...(termosPor.get(id) ?? []), c.nome]);
+}
+const indice = (
+  await Promise.all(
+    ordem.map(async (rota) =>
+      (await getCollection(rota as any)).map((m: any) => ({
+        chave: `${rota}/${m.id}`,
+        rota,
+        id: m.id,
+        numero: m.data.numero,
+        titulo: m.data.titulo,
+        resumo: m.data.resumo,
+        disponivel: m.data.estado === 'disponivel',
+        termos: termosPor.get(m.id) ?? [],
+      })),
+    ),
+  )
+).flat();
+---
+
+<BaseLayout titulo="Trilha por ementa" descricao="Envie a ementa, o plano de ensino ou o edital e veja quais módulos do Chem Livre cobrem cada tópico, na ordem de estudo.">
+  <div class="container pagina">
+    <h1>Trilha por ementa ou edital</h1>
+    <TrilhaPorEmenta client:load {indice} {ordem} base={url('/')} />
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-3); padding-block: var(--espaco-5); }
+</style>

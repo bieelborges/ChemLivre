@@ -22,6 +22,10 @@ describe('trilha por ementa', () => {
     expect(r[1].modulos[0].id).toBe('gases');
     expect(r[2].modulos).toEqual([]); // sem módulo: nada é inventado
   });
+  it('não confunde mecânica com mecanismos', () => {
+    const i = [mod('organica', 'm', 1, 'Mecanismos de reação')];
+    expect(casar(['Mecânica quântica'], i)[0].modulos).toEqual([]);
+  });
   it('usa os conceitos do módulo', () => {
     expect(casar(['Operações de simetria'], indice)[0].modulos[0].id).toBe('simetria');
   });

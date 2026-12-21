@@ -48,6 +48,7 @@ export const menuLateral: GrupoMenu[] = [
     itens: [
       { rotulo: 'Questões', caminho: '/questoes' },
       { rotulo: 'Processos seletivos', caminho: '/processos-seletivos' },
+      { rotulo: 'Trilha por ementa', caminho: '/trilha-por-ementa' },
     ],
   },
   {
