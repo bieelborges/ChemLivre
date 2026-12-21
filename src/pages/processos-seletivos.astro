@@ -1,0 +1,90 @@
+---
+// processos-seletivos.astro — mapa estático: categorias de seleção e onde achar o edital oficial.
+// Estado: estrutura apenas. Números de questões e editais específicos aguardam fonte ([PENDENTE_FONTE]).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/caminhos';
+
+const categorias = [
+  {
+    id: 'pos',
+    nome: 'Pós-graduação',
+    resumo: 'Seleções de mestrado e doutorado: cada programa publica o próprio edital, com prova, análise de currículo e projeto.',
+    fontes: [
+      { rotulo: 'CAPES (agência que avalia os programas)', href: 'https://www.gov.br/capes/pt-br' },
+      { rotulo: 'CNPq (bolsas e Plataforma Lattes)', href: 'https://www.gov.br/cnpq/pt-br' },
+    ],
+    trilhas: ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'analitica'],
+  },
+  {
+    id: 'euq',
+    nome: 'Exame Unificado de Química (EUQ)',
+    resumo: 'Prova única usada por vários programas de pós-graduação em Química como etapa de seleção.',
+    fontes: [{ rotulo: 'Edital e calendário: página oficial do EUQ', href: '[PENDENTE_FONTE]' }],
+    trilhas: ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'analitica'],
+  },
+  {
+    id: 'concursos',
+    nome: 'Concursos',
+    resumo: 'Perito, docente de instituto federal, Petrobras, Anvisa e outros: o conteúdo programático vem do edital de cada concurso.',
+    fontes: [
+      { rotulo: 'Anvisa', href: 'https://www.gov.br/anvisa/pt-br' },
+      { rotulo: 'Petrobras', href: 'https://petrobras.com.br' },
+    ],
+    trilhas: ['quimica-geral', 'analitica', 'instrumental', 'organica'],
+  },
+];
+const nomes: Record<string, string> = {
+  'quimica-geral': 'Química Geral',
+  inorganica: 'Inorgânica',
+  organica: 'Orgânica',
+  'fisico-quimica': 'Físico-Química',
+  analitica: 'Analítica',
+  instrumental: 'Instrumental',
+};
+---
+
+<BaseLayout titulo="Processos seletivos" descricao="Pós-graduação, EUQ e concursos: onde achar o edital oficial e quais trilhas do Chem Livre ajudam em cada um.">
+  <div class="container pagina">
+    <h1>Processos seletivos</h1>
+    <p class="intro">
+      O edital oficial manda no conteúdo. Aqui você vê onde encontrá-lo e quais trilhas do site cobrem cada tipo de seleção.
+    </p>
+    <ul class="cartoes">
+      {
+        categorias.map((c) => (
+          <li class="cartao">
+            <h2>{c.nome}</h2>
+            <p>{c.resumo}</p>
+            <p class="legenda">Questões deste processo: em breve</p>
+            <h3>Trilhas relacionadas</h3>
+            <p>
+              {c.trilhas.map((t, i) => (
+                <>
+                  <a href={url(`/${t}`)}>{nomes[t]}</a>
+                  {i < c.trilhas.length - 1 ? ' · ' : ''}
+                </>
+              ))}
+            </p>
+            <h3>Fonte oficial</h3>
+            <ul class="fontes">
+              {c.fontes.map((f) => (
+                <li>{f.href.startsWith('http') ? <a href={f.href} rel="noopener">{f.rotulo}</a> : <span>{f.rotulo}: link ainda sem fonte verificada</span>}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .intro { max-width: var(--largura-leitura); margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .cartoes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .cartao { padding: var(--espaco-4); background: var(--superficie); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-md); }
+  h2 { margin: 0 0 var(--espaco-2); font-size: var(--tamanho-h3); }
+  h3 { margin: var(--espaco-3) 0 var(--espaco-1); font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
+  p { margin: 0 0 var(--espaco-1); }
+  .fontes { list-style: none; margin: 0; padding: 0; }
+</style>

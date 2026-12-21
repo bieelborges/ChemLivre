@@ -43,7 +43,13 @@ export const menuLateral: GrupoMenu[] = [
       { rotulo: 'Equipamentos', caminho: '/equipamentos' },
     ],
   },
-  { titulo: 'Praticar', itens: [{ rotulo: 'Questões', caminho: '/questoes' }] },
+  {
+    titulo: 'Praticar',
+    itens: [
+      { rotulo: 'Questões', caminho: '/questoes' },
+      { rotulo: 'Processos seletivos', caminho: '/processos-seletivos' },
+    ],
+  },
   {
     titulo: 'Comunidade',
     itens: [
