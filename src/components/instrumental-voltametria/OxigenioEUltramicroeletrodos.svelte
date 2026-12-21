@@ -5,8 +5,9 @@
   //   borbulhando gás inerte (em geral N₂) por vários minutos e mantendo uma corrente do gás sobre a solução. Os potenciais das ondas NÃO estão no texto
   //   lido: o eixo é esquemático e não traz valores. Ultramicroeletrodos (< ~20 µm; fibra de carbono de 5 µm de raio; correntes de pA a nA; queda iR
   //   desprezível; dispensam três eletrodos): Inst5, Seção 25G, p. 592–593, Fig. 25-35. Resistência de 100 kΩ e 1 µA: exemplo NOSSO.
-  // Interação: botões; sem formulário. Props: descricao (obrigatório). Cálculo das ondas: src/lib/instrumental-voltametria.ts.
+  // Interação: fichas dentro de cada desenho (solução com ar/desareada; eletrodo clássico/ultra); sem formulário. Props: descricao (obrigatório). Cálculo das ondas: src/lib/instrumental-voltametria.ts.
   // ============================================================
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { escala } from '../analitica-calibracao/escala';
   import { fmt, ondaVoltametricaHidrodinamica } from '../../lib/instrumental-voltametria';
 
@@ -51,11 +52,10 @@
 </script>
 
 <section class="painel" data-area="redox" aria-label={rotuloPainel} aria-describedby={`${uid}-d`}>
-  <div class="escolha" role="group" aria-label="Solução">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={!desareada} onclick={() => (desareada = false)}>Saturada de ar</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={desareada} onclick={() => (desareada = true)}>Desareada com N₂</button>
-  </div>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={desareada ? 'Voltamograma de um analito catódico em solução desareada: uma só onda, de altura 0,6 unidades.' : 'Voltamograma de um analito catódico em solução com ar: duas ondas de mesma altura do oxigênio dissolvido somadas à onda do analito, que fica sobre a segunda onda do oxigênio.'}>
+  <svg viewBox={`0 0 ${W} ${H + 36}`} role="group" aria-label={desareada ? 'Voltamograma de um analito catódico em solução desareada: uma só onda, de altura 0,6 unidades.' : 'Voltamograma de um analito catódico em solução com ar: duas ondas de mesma altura do oxigênio dissolvido somadas à onda do analito, que fica sobre a segunda onda do oxigênio.'}>
+    <FichaSvg x={X0} y={2} w={130} h={28} rotulo="Saturada de ar" ativa={!desareada} aria="Solução saturada de ar" onescolher={() => (desareada = false)} />
+    <FichaSvg x={X0 + 136} y={2} w={130} h={28} rotulo="Desareada com N₂" ativa={desareada} aria="Solução desareada com nitrogênio" onescolher={() => (desareada = true)} />
+    <g transform="translate(0,36)">
     <line x1={X0} x2={X1} y1={Y0} y2={Y0} class="eixo" /><line x1={X0} x2={X0} y1={Y0} y2={Y1} class="eixo" />
     <path d={dAnalito} class="analito" />
     <path d={dTotal} class="linha" />
@@ -66,14 +66,14 @@
     <text x={xe(-0.85) - 6} y={yi(0.35)} text-anchor="end" class="t">analito (— —)</text>
     <text x={X1} y={Y0 + 14} text-anchor="end" class="t">E: mais negativo →  (eixo esquemático, sem valores)</text>
     <text x={X0 + 4} y={H - 8} class="t">corrente catódica ↓</text>
+    </g>
   </svg>
-  <p class="leitura" aria-live="polite">{leituraO2}</p>
+  <p class="leitura" role="status">{leituraO2}</p>
 
-  <div class="escolha" role="group" aria-label="Tamanho do eletrodo de trabalho">
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={!ume} onclick={() => (ume = false)}>Microeletrodo clássico (mm)</button>
-    <button type="button" class="botao botao-secundario opcao" aria-pressed={ume} onclick={() => (ume = true)}>Ultramicroeletrodo (µm)</button>
-  </div>
-  <svg viewBox={`0 0 ${BW} ${BH}`} role="img" aria-label={ume ? 'Faixa de corrente do ultramicroeletrodo: de picoampères a nanoampères, em escala logarítmica.' : 'Faixa de corrente do microeletrodo clássico: microampères, em escala logarítmica.'}>
+  <svg viewBox={`0 0 ${BW} ${BH + 36}`} role="group" aria-label={ume ? 'Faixa de corrente do ultramicroeletrodo: de picoampères a nanoampères, em escala logarítmica.' : 'Faixa de corrente do microeletrodo clássico: microampères, em escala logarítmica.'}>
+    <FichaSvg x={BX0} y={2} w={140} h={28} rotulo="Clássico (mm)" ativa={!ume} aria="Microeletrodo clássico, de milímetros" onescolher={() => (ume = false)} />
+    <FichaSvg x={BX0 + 146} y={2} w={140} h={28} rotulo="Ultra (µm)" ativa={ume} aria="Ultramicroeletrodo, de micrômetros" onescolher={() => (ume = true)} />
+    <g transform="translate(0,36)">
     <line x1={BX0} x2={BX1} y1="70" y2="70" class="eixo" />
     {#each [-12, -9, -6] as m (m)}<line x1={xb(m)} x2={xb(m)} y1="70" y2="75" class="eixo" /><text x={xb(m)} y="90" text-anchor="middle" class="t">{m === -12 ? '1 pA' : m === -9 ? '1 nA' : '1 µA'}</text>{/each}
     <rect x={xb(faixaClas[0])} y="30" width={xb(faixaClas[1]) - xb(faixaClas[0])} height="30" class={`faixa ${!ume ? 'ativa' : ''}`} />
@@ -81,17 +81,15 @@
     <text x={xb(-5.5)} y="24" text-anchor="middle" class="t">clássico</text>
     <text x={xb(-10.5)} y="24" text-anchor="middle" class="t">ultra</text>
     <text x={BX1} y={BH - 6} text-anchor="end" class="t">corrente típica (escala logarítmica) →</text>
+    </g>
   </svg>
-  <p class="leitura" aria-live="polite">{leituraUme}</p>
+  <p class="leitura" role="status">{leituraUme}</p>
   <p class="rodape">Livro: Inst5, p. 576 (O₂) e p. 592–593 (ultramicroeletrodos). Eixo das ondas esquemático; 100 kΩ, 1 µA e 1 nA: exemplo nosso.</p>
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
 </section>
 
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 40rem; }
-  .escolha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
   svg { display: block; width: 100%; height: auto; }
   .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
   .t { font-size: 11.5px; fill: var(--texto); }

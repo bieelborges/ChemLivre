@@ -59,7 +59,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CelulaTresEletrodosECapacitancia
     client:visible
     modo="celula"
-    descricao="Esquema de uma célula voltamétrica: um potenciostato no alto, ligado por fios a um eletrodo de trabalho, a um de referência e a um contra-eletrodo mergulhados numa solução com íons positivos e negativos. Quatro botões escolhem a peça a explicar, entre eletrodo de trabalho, de referência, contra-eletrodo e eletrólito de suporte. Outros quatro botões alternam entre três e dois eletrodos e entre com e sem eletrólito de suporte. O texto explica a função da peça e, com dois eletrodos, a queda iR que desloca o potencial."
+    descricao="Esquema de uma célula voltamétrica: um potenciostato no alto, ligado por fios a um eletrodo de trabalho, a um de referência e a um contra-eletrodo mergulhados numa solução com íons positivos e negativos. Tocar em cada eletrodo ou na solução escolhe a peça a explicar: eletrodo de trabalho, de referência, contra-eletrodo e eletrólito de suporte. Quatro fichas no alto do desenho alternam entre três e dois eletrodos e entre com e sem eletrólito de suporte. O texto explica a função da peça e, com dois eletrodos, a queda iR que desloca o potencial."
   />
   <Legenda>
     O <Termo id="potenciostato-tres-eletrodos">potenciostato</Termo> fixa o potencial do eletrodo de trabalho em relação a uma referência que quase não conduz corrente; o contra-eletrodo leva a corrente. O <Termo id="eletrolito-de-suporte">eletrólito de suporte</Termo> em excesso cala a migração do analito.
@@ -98,7 +98,7 @@ import Questao from '../../components/questoes/Questao.astro';
   <CelulaTresEletrodosECapacitancia
     client:visible
     modo="pulso"
-    descricao="Gráfico em escala logarítmica da corrente contra o tempo depois de um degrau de potencial de 50 milivolts. Uma linha tracejada, a corrente capacitiva, cai de forma exponencial e desaparece em poucos milissegundos; uma linha cheia, a faradaica, cai devagar, como o inverso da raiz do tempo. Uma linha horizontal pontilhada marca o fundo capacitivo da varredura linear. Um traço vertical marca o instante de amostragem. Dois passos escolhem a concentração do analito, de 1 a 1000 micromolar, e o tempo de amostragem, de 1 a 50 milissegundos. O texto dá as duas correntes e diz se o sinal supera o fundo da varredura linear."
+    descricao="Gráfico em escala logarítmica da corrente contra o tempo depois de um degrau de potencial de 50 milivolts. Uma linha tracejada, a corrente capacitiva, cai de forma exponencial e desaparece em poucos milissegundos; uma linha cheia, a faradaica, cai devagar, como o inverso da raiz do tempo. Uma linha horizontal pontilhada marca o fundo capacitivo da varredura linear. Um traço vertical com uma alça marca o instante de amostragem e pode ser arrastado (ou movido com as setas), de 1 a 50 milissegundos. Uma régua escolhe a concentração do analito, de 1 a 1000 micromolar. O texto dá as duas correntes e diz se o sinal supera o fundo da varredura linear."
   />
   <Legenda>
     Carregar a dupla camada gasta <Termo id="corrente-capacitiva-vs-faradaica">corrente capacitiva</Termo> que não vem da reação. Em pulso diferencial e onda quadrada mede-se no fim do pulso, quando ela já decaiu e a faradaica ainda resta: limite de detecção de 10⁻⁵ para 10⁻⁷–10⁻⁸ M.
@@ -142,7 +142,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="oxigenio-e-ume" titulo="Oxigênio dissolvido e ultramicroeletrodos">
   <OxigenioEUltramicroeletrodos
     client:visible
-    descricao="Duas partes. Na primeira, um gráfico esquemático, sem valores de potencial, do voltamograma de um analito catódico: com ar, aparecem duas ondas de mesma altura do oxigênio, uma de oxigênio a peróxido de hidrogênio e outra de peróxido a água, e a onda do analito cai sobre a segunda; dois botões alternam entre solução saturada de ar e desareada com nitrogênio, em que só resta a onda do analito. Na segunda, dois botões comparam o microeletrodo clássico e o ultramicroeletrodo, numa escala logarítmica de corrente, de picoampères a microampères, e o texto dá a queda iR de cada um."
+    descricao="Duas partes. Na primeira, um gráfico esquemático, sem valores de potencial, do voltamograma de um analito catódico: com ar, aparecem duas ondas de mesma altura do oxigênio, uma de oxigênio a peróxido de hidrogênio e outra de peróxido a água, e a onda do analito cai sobre a segunda; duas fichas no desenho alternam entre solução saturada de ar e desareada com nitrogênio, em que só resta a onda do analito. Na segunda, duas fichas no desenho comparam o microeletrodo clássico e o ultramicroeletrodo, numa escala logarítmica de corrente, de picoampères a microampères, e o texto dá a queda iR de cada um."
   />
   <Legenda>
     O O₂ se reduz em duas ondas e mascara analitos catódicos: borbulha-se N₂ antes da medida. Ultramicroeletrodos, menores que cerca de 20 µm, geram correntes de pA a nA; a queda iR some e o sistema de três eletrodos deixa de ser necessário.

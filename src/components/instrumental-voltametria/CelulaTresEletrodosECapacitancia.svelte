@@ -5,9 +5,10 @@
   //   eletrodos a queda iR distorce os voltamogramas) e o papel do eletrólito de suporte (p. 567 e 571).
   //   modo 'pulso': corrente capacitiva (decai exponencialmente) × faradaica (difusão, ∝ t^(−1/2)) depois de um degrau de potencial;
   //   a DPV e a SWV amostram no fim do pulso (Inst5, p. 585–588, Fig. 25-27 a 25-31). Valores de R, C, A, D e concentrações: exemplo NOSSO.
-  // Interação: botões e passos, sem formulário. Props: modo ('celula' | 'pulso'), descricao (obrigatório). Cálculo: src/lib/instrumental-voltametria.ts.
+  // Interação: 'celula' = tocar nos eletrodos e na solução do próprio desenho + 4 fichas de montagem; 'pulso' = arrastar a linha de amostragem no gráfico e régua de concentração. Sem formulário. Props: modo ('celula' | 'pulso'), descricao (obrigatório). Cálculo: src/lib/instrumental-voltametria.ts.
   // ============================================================
-  import Passo from '../analitica-estatistica/Passo.svelte';
+  import Regua from '../visuais/Regua.svelte';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { escala } from '../analitica-calibracao/escala';
   import { DADOS, correnteCapacitivaVarredura, correntesAposDegrau, fmt } from '../../lib/instrumental-voltametria';
 
@@ -60,6 +61,20 @@
   const leituraPulso = $derived(
     `Degrau de ${C.amplitude_pulso_mV} mV em ${CONCS[iC]} µM. Lido ${TEMPOS[iT]} ms depois do degrau: corrente capacitiva ${fI(amostra.capacitiva)}, faradaica ${fI(amostra.faradaica)}. Na varredura linear a 50 mV/s a capacitiva de fundo é C·A·v = ${fI(fundoLinear)} o tempo todo, sem decair: ${amostra.faradaica > fundoLinear ? 'aqui o sinal faradaico ainda a supera' : 'aqui o sinal faradaico fica abaixo dela e se perde no fundo'}.`
   );
+  let svgP: SVGSVGElement | undefined = $state();
+  let arr = false;
+  const doPonteiro = (e: PointerEvent) => {
+    const m = svgP?.getScreenCTM();
+    if (!m) return;
+    const lt = T_MIN + ((new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()).x - X0) / (X1 - X0)) * (T_MAX - T_MIN);
+    let melhor = 0;
+    TEMPOS.forEach((t: number, j: number) => { if (Math.abs(Math.log10(t) - lt) < Math.abs(Math.log10(TEMPOS[melhor]) - lt)) melhor = j; });
+    iT = melhor;
+  };
+  const teclaT = (e: KeyboardEvent) => {
+    const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+    if (d) { e.preventDefault(); iT = Math.min(TEMPOS.length - 1, Math.max(0, iT + d)); }
+  };
   const marcasT = [-2, -1, 0, 1, 2];
   const marcasY = [-9, -8, -7, -6, -5, -4];
   const rotuloT = (m: number) => fmt(10 ** m, m < 0 ? -m : 0);
@@ -68,18 +83,12 @@
 
 <section class="painel" data-area="redox" aria-label={modo === 'celula' ? 'Célula voltamétrica de três eletrodos e eletrólito de suporte' : 'Corrente capacitiva e faradaica depois de um degrau de potencial'} aria-describedby={`${uid}-d`}>
   {#if modo === 'celula'}
-    <div class="escolha" role="group" aria-label="Peça da célula">
-      {#each PECAS as p (p.id)}
-        <button type="button" class="botao botao-secundario opcao" aria-pressed={peca === p.id} onclick={() => (peca = p.id)}>{p.rotulo}</button>
-      {/each}
-    </div>
-    <div class="escolha" role="group" aria-label="Montagem da célula">
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={tresEletrodos} onclick={() => (tresEletrodos = true)}>Três eletrodos</button>
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={!tresEletrodos} onclick={() => (tresEletrodos = false)}>Só dois eletrodos</button>
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={comSuporte} onclick={() => (comSuporte = true)}>Com eletrólito de suporte</button>
-      <button type="button" class="botao botao-secundario opcao" aria-pressed={!comSuporte} onclick={() => (comSuporte = false)}>Sem eletrólito de suporte</button>
-    </div>
-    <svg viewBox="0 0 330 250" role="img" aria-label={`Esquema de uma célula voltamétrica ${tresEletrodos ? 'com três eletrodos' : 'com dois eletrodos'}, ${comSuporte ? 'com' : 'sem'} eletrólito de suporte. Peça em destaque: ${pecaAtual.rotulo}.`}>
+    <svg viewBox="0 0 330 290" role="group" aria-label={`Esquema de uma célula voltamétrica ${tresEletrodos ? 'com três eletrodos' : 'com dois eletrodos'}, ${comSuporte ? 'com' : 'sem'} eletrólito de suporte. Peça em destaque: ${pecaAtual.rotulo}. Toque nos eletrodos ou na solução para ver o papel de cada um.`}>
+      <FichaSvg x={2} y={2} w={78} h={26} rotulo="3 eletrodos" ativa={tresEletrodos} aria="Montagem com três eletrodos" onescolher={() => (tresEletrodos = true)} />
+      <FichaSvg x={84} y={2} w={78} h={26} rotulo="2 eletrodos" ativa={!tresEletrodos} aria="Montagem com só dois eletrodos" onescolher={() => (tresEletrodos = false)} />
+      <FichaSvg x={168} y={2} w={78} h={26} rotulo="Com sal" ativa={comSuporte} aria="Com eletrólito de suporte" onescolher={() => (comSuporte = true)} />
+      <FichaSvg x={250} y={2} w={78} h={26} rotulo="Sem sal" ativa={!comSuporte} aria="Sem eletrólito de suporte" onescolher={() => (comSuporte = false)} />
+      <g transform="translate(0,40)">
       <rect x="95" y="6" width="140" height="40" rx="6" class="caixa" />
       <text x="165" y="22" text-anchor="middle" class="t">potenciostato</text>
       <text x="165" y="38" text-anchor="middle" class="t">fixa E(trabalho − ref.)</text>
@@ -108,15 +117,19 @@
       {/if}
       <text x="165" y="124" text-anchor="middle" class="t">analito ● difunde</text>
       <text x="165" y="246" text-anchor="middle" class="t">{comSuporte ? '+ − : sal do eletrólito de suporte' : 'sem sal: poucos íons'}</text>
+      {#each [{ id: 'trabalho', x: 110, w: 30, y: 80, h: 112 }, { id: 'referencia', x: 150, w: 30, y: 80, h: 90 }, { id: 'contra', x: 195, w: 34, y: 80, h: 112 }, { id: 'suporte', x: 60, w: 40, y: 115, h: 100 }] as z (z.id)}
+        <rect x={z.x} y={z.y} width={z.w} height={z.h} class="toque" role="button" tabindex="0" aria-label={PECAS.find((q) => q.id === z.id)!.rotulo} aria-pressed={peca === z.id} onclick={() => (peca = z.id as Peca)} onkeydown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peca = z.id as Peca; } }} />
+      {/each}
+      </g>
     </svg>
-    <p class="leitura" aria-live="polite">{leituraCelula}</p>
+    <p class="leitura" role="status">{leituraCelula}</p>
     <p class="rodape">Corrente de {I_UA} µA e resistências de {fmt(R_COM, 0)} Ω e {fmt(R_SEM, 0)} Ω: exemplo nosso. Livro: Inst5, p. 567–568 e 571.</p>
   {:else}
     <div class="controles">
-      <Passo rotulo="Concentração do analito" valor={`${CONCS[iC]} µM`} indice={iC} total={CONCS.length} aoMudar={(i) => (iC = i)} />
-      <Passo rotulo="Tempo de amostragem" valor={`${TEMPOS[iT]} ms`} indice={iT} total={TEMPOS.length} aoMudar={(i) => (iT = i)} />
+      <span class="rot-regua">Concentração do analito: <strong>{CONCS[iC]} µM</strong></span>
+      <Regua rotulo="Concentração do analito" min={0} max={CONCS.length - 1} marcas={CONCS.map((_, i) => i)} bind:valor={iC} falado={(v) => `${CONCS[v]} micromolar`} />
     </div>
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Corrente contra tempo, em escala logarítmica, depois de um degrau de ${C.amplitude_pulso_mV} milivolts: a corrente capacitiva cai de forma exponencial e some em poucos milissegundos; a faradaica cai devagar, como o inverso da raiz do tempo. Amostrando em ${TEMPOS[iT]} milissegundos, a capacitiva vale ${fI(amostra.capacitiva)} e a faradaica ${fI(amostra.faradaica)}.`}>
+    <svg bind:this={svgP} viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Corrente contra tempo, em escala logarítmica, depois de um degrau de ${C.amplitude_pulso_mV} milivolts: a corrente capacitiva cai de forma exponencial e some em poucos milissegundos; a faradaica cai devagar, como o inverso da raiz do tempo. Amostrando em ${TEMPOS[iT]} milissegundos, a capacitiva vale ${fI(amostra.capacitiva)} e a faradaica ${fI(amostra.faradaica)}. Arraste a linha de amostragem para mudar o tempo.`}>
       <line x1={X0} x2={X1} y1={Y0} y2={Y0} class="eixo" /><line x1={X0} x2={X0} y1={Y1} y2={Y0} class="eixo" />
       {#each marcasT as m (m)}<line x1={xl(m)} x2={xl(m)} y1={Y0} y2={Y0 + 4} class="eixo" /><text x={xl(m)} y={Y0 + 16} text-anchor="middle" class="t">{rotuloT(m)}</text>{/each}
       {#each marcasY as m (m)}<line x1={X0 - 4} x2={X0} y1={yl(m)} y2={yl(m)} class="eixo" /><text x={X0 - 7} y={yl(m) + 4} text-anchor="end" class="t">{rotuloY(m)}</text>{/each}
@@ -126,11 +139,14 @@
       <path d={dFar} class="far" />
       <line x1={xl(Math.log10(TEMPOS[iT]))} x2={xl(Math.log10(TEMPOS[iT]))} y1={Y1} y2={Y0} class="amostra" />
       <circle cx={xl(Math.log10(TEMPOS[iT]))} cy={yl(Math.max(I_MIN, Math.log10(Math.max(amostra.faradaica, 1e-30))))} r="5" class="ponto" />
+      <circle cx={xl(Math.log10(TEMPOS[iT]))} cy={Y0 - 16} r="9" class="alca" />
+      <circle cx={xl(Math.log10(TEMPOS[iT]))} cy={Y0 - 16} r="20" class="toque" role="slider" tabindex="0" aria-label="Tempo de amostragem" aria-valuemin={0} aria-valuemax={TEMPOS.length - 1} aria-valuenow={iT} aria-valuetext={`${TEMPOS[iT]} milissegundos`} onkeydown={teclaT}
+        onpointerdown={(e) => { arr = true; (e.currentTarget as SVGCircleElement).setPointerCapture(e.pointerId); doPonteiro(e); }} onpointermove={(e) => arr && doPonteiro(e)} onpointerup={() => (arr = false)} onpointercancel={() => (arr = false)} />
       <text x={X1} y={Y1 + 8} text-anchor="end" class="t">——— faradaica</text>
       <text x={X1} y={Y1 + 22} text-anchor="end" class="t">— — capacitiva</text>
       <text x={X1} y={H - 6} text-anchor="end" class="t">tempo depois do degrau (ms) →</text>
     </svg>
-    <p class="leitura" aria-live="polite">{leituraPulso}</p>
+    <p class="leitura" role="status">{leituraPulso}</p>
     <p class="rodape">R = {C.resistencia_ohm} Ω, C = {C.capacitancia_uF_cm2} µF/cm², A = {fmt(C.area_cm2, 3)} cm², D = 10⁻⁵ cm²/s: exemplo nosso. Livro: pulso de 50 mV nos últimos 50 ms (p. 586).</p>
   {/if}
   <p class="oculto" id={`${uid}-d`}>{descricao}</p>
@@ -139,9 +155,10 @@
 <style>
   .painel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); min-width: 0; max-width: 40rem; }
   .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--espaco-2); }
-  .escolha { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
-  .opcao { min-height: var(--altura-toque); }
-  .opcao[aria-pressed='true'] { background: var(--area-suave); border-color: var(--area); outline: 2px solid var(--area); outline-offset: -2px; font-weight: 600; }
+  .rot-regua { font-size: var(--tamanho-rotulo); color: var(--texto); }
+  .toque { fill: transparent; cursor: pointer; touch-action: none; }
+  .toque:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .alca { fill: var(--superficie); stroke: var(--area); stroke-width: 3; pointer-events: none; }
   svg { display: block; width: 100%; height: auto; }
   .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
   .t { font-size: 11.5px; fill: var(--texto); }
