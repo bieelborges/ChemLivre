@@ -48,7 +48,7 @@
       {#each ETAPAS as e}<polyline points={polilinha(trecho(e), fx, fy)} class="curva" class:apagada={etapa !== 0 && etapa !== e} class:iso={e === 1 || e === 3} fill="none" />{/each}
       {#each ETAPAS as e}<polyline points={polilinha(trecho(e), fx, fy)} class="toque-linha" role="button" tabindex="0" aria-label={NOMES[e]} aria-pressed={etapa === e} onclick={() => escolher(e)} onkeydown={(ev) => ativar(ev, () => escolher(e))} />{/each}
     </svg>
-    <svg bind:this={svgTS} viewBox="0 0 {W} {H}" role="img" aria-label="Diagrama de temperatura contra entropia: um retângulo. Arraste a alça de cima para mudar T quente e a de baixo para mudar T fria.">
+    <svg bind:this={svgTS} viewBox="0 0 {W} {H}" role="group" aria-label="Diagrama de temperatura contra entropia: um retângulo. Arraste a alça de cima para mudar T quente e a de baixo para mudar T fria.">
       <line x1={ML} y1={H - MB} x2={W - MR} y2={H - MB} class="eixo" /><line x1={ML} y1={MT} x2={ML} y2={H - MB} class="eixo" />
       <text x={W / 2} y={H - 6} text-anchor="middle" class="rot">S (qualquer origem)</text><text x="4" y={MT + 8} class="rot">T / K</text>
       <polygon points={polilinha(ts, gx, gy)} class="ret" />

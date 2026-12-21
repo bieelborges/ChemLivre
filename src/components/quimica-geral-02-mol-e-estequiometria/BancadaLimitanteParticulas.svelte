@@ -71,7 +71,7 @@
     {#each [{ titulo: 'Antes', pts: antes }, { titulo: 'Depois', pts: depois }] as { titulo, pts }, ix (titulo)}
       <figure>
         <figcaption>{titulo}</figcaption>
-        <svg bind:this={svgs[ix]} viewBox="0 0 214 130" role="img" aria-label={`${titulo}: ${pts.length} partículas`}>
+        <svg bind:this={svgs[ix]} viewBox="0 0 214 130" role="group" aria-label={`${titulo}: ${pts.length} partículas`}>
           {#each pts as p, i (i)}
             {@const c = pos(i)}
             {@const lado = i < nA ? 'A' : 'B'}

@@ -53,7 +53,7 @@
   {/if}
   {#if modo === 'basico' || palpite !== null}
     <div class="painel2">
-      <svg bind:this={svgEsq} viewBox="0 0 {W} {H}" role="img" aria-label={descricao + ' Painel da esquerda: velocidade contra [S]. Arraste a alça azul: para os lados muda Km; para cima ou para baixo muda Vmax.'}>
+      <svg bind:this={svgEsq} viewBox="0 0 {W} {H}" role="group" aria-label={descricao + ' Painel da esquerda: velocidade contra [S]. Arraste a alça azul: para os lados muda Km; para cima ou para baixo muda Vmax.'}>
         <line x1="38" y1={H - 28} x2={W - 8} y2={H - 28} class="eixo" /><line x1="38" y1="10" x2="38" y2={H - 28} class="eixo" />
         <line x1="38" y1={fy(ap.vmaxAp)} x2={W - 8} y2={fy(ap.vmaxAp)} class="ref" />
         {#if modo === 'inibicao' && tipo !== 'nenhum'}<polyline points={polilinha(ctl, fx, fy)} class="curva sec" />{/if}

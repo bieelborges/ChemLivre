@@ -19,8 +19,9 @@
 - **Gabriel conferir:** pilotos 4.3–4.6 no navegador; Analítica Calibração ficou sem mudança (decidir se quer padrões arrastáveis); pendências da Fase 5 marcadas `[!]` (preciso saber o que está errado em cada uma).
 
 ## Próximo passo exato
-- **Orgânica 2 refeita pelo molde (20/12, ae289fe, cf3d695, d9a7513):** Newman gira ao arrastar a ligação de trás (setas no teclado; pontos da curva tocáveis), anéis previstos e escolhidos tocando no desenho, cadeira com fichas e inversão no desenho. Só `IsomerosENomes` (cena 3, só botões de texto) falta: esperar o desenho de estruturas `Estrutura.astro` (SMILES), que está em andamento em outra sessão (alterações não commitadas na Orgânica 1, `package.json`, `creditos`, `global.css`).
-- Próximo: Gabriel confere no navegador; depois um módulo por sessão (Orgânica 3 tem slider/input; QG, FQ e Bioquímica têm só botões).
+- **Refeitos pelo molde (20/12, 17 commits da sessão do iPhone + Orgânica 2), sem push:** Orgânica 1 (com `Estrutura.astro`/ReShiki), 2, 3; Química Geral 1, 3, 4; Físico-Química 1–4; Bioquímica 1 e 2. Peças comuns: `visuais/FichaSvg`, `TermometroSvg`, `PistaoSvg`. 3045 testes e build ok (23:32).
+- **Falta:** Orgânica 2 `IsomerosENomes` (só botões; agora dá para usar `Estrutura`); Analítica (estatística: linhas de botões e `Passo` − valor +); Instrumental (CLAE 13, voltametria 18, AA 16 botões); `[PENDENTE_FONTE]`. Auditoria UX 21/12 (`docs/revisoes/auditoria-ux.md`, 218 achados): `nested-interactive` corrigido (svg `role="group"`); restam foco invisível no Tab em elementos SVG (20, ex.: Orgânica 4, QG 2), tabela rolável sem teclado em `/organica/estereoquimica` e alvos pequenos ("Reportar erro", marca no celular). Lista: `docs/planos/PROXIMAS_TAREFAS.md`.
+- **Gabriel conferir no navegador** todas as figuras refeitas acima; decidir `git rm -r --cached docs/divulgacao` (o `.gitignore` já tem a pasta, ainda sem commit) e o push (138 commits locais).
 
 ## Pendências gerais
 - Briefings longos a encurtar (Analítica A-3…A-6, FQ, Orgânica, Bioquímica). Conferência módulo a módulo (M3, M7, M8, M9) e B1, B5, B6, B9–B15.

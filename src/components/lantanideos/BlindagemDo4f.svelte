@@ -77,7 +77,7 @@
     <span class="selo">esquema, sem escala</span>
   </div>
 
-  <svg class="grafico" viewBox="0 0 {W} {H}" role="img" aria-label="Esquema: probabilidade radial de 4f, 5s e 5p; o máximo do 4f fica por dentro dos de 5s e 5p, e o ligante fica do lado de fora.">
+  <svg class="grafico" viewBox="0 0 {W} {H}" role="group" aria-label="Esquema: probabilidade radial de 4f, 5s e 5p; o máximo do 4f fica por dentro dos de 5s e 5p, e o ligante fica do lado de fora.">
     <line class="eixo" x1={M.e} x2={W - M.d} y1={H - M.b} y2={H - M.b} />
     <line class="eixo" x1={M.e} x2={M.e} y1={M.t} y2={H - M.b} />
     <text class="rot-eixo" x={W - M.d} y={H - 10} text-anchor="end">distância do núcleo →</text>

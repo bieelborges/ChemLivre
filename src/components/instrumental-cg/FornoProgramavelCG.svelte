@@ -79,7 +79,7 @@
 
 <section class="painel" data-area="solidos" aria-label="Forno programável do cromatógrafo a gás" aria-describedby={`${uid}-d`}>
   <figure>
-    <svg bind:this={svgEl} viewBox={`0 0 ${W} ${H}`} role="img" onpointermove={mexer} onpointerup={soltar} onpointercancel={soltar} aria-label={`Cromatograma de dez n-alcanos, C6 a C15, e o programa de temperatura do forno. ${leitura}`}>
+    <svg bind:this={svgEl} viewBox={`0 0 ${W} ${H}`} role="group" onpointermove={mexer} onpointerup={soltar} onpointercancel={soltar} aria-label={`Cromatograma de dez n-alcanos, C6 a C15, e o programa de temperatura do forno. ${leitura}`}>
       <line x1={X0} x2={X1} y1={Y1} y2={Y1} class="eixo" />
       {#each ticks as v (v)}<text x={xs(v)} y={Y1 + 14} text-anchor="middle" class="rot">{v}</text>{/each}
       <text x={X1} y={Y1 + 28} text-anchor="end" class="rot">tempo (min)</text>

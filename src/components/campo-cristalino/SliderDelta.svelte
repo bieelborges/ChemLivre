@@ -195,7 +195,7 @@
 
       <div class="desenho" bind:clientWidth={largura}>
         {#if largura > 0}
-          <svg bind:this={svgEl} width={largura} height={ALTURA} viewBox={`0 0 ${largura} ${ALTURA}`} role="img" aria-label={descricaoDesenho}>
+          <svg bind:this={svgEl} width={largura} height={ALTURA} viewBox={`0 0 ${largura} ${ALTURA}`} role="group" aria-label={descricaoDesenho}>
             <!-- seta "energia" -->
             <line class="eixo" x1="12" y1={ALTURA - M_BASE} x2="12" y2={M_TOPO - 6} />
             <path class="eixo" d={`M7 ${M_TOPO + 2} 12 ${M_TOPO - 6} 17 ${M_TOPO + 2}`} />

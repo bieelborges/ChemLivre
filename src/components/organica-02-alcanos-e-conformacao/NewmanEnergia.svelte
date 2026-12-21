@@ -79,7 +79,7 @@
         onpointerdown={baixo} onpointermove={move} onpointerup={solta} onpointercancel={solta} onkeydown={tecla}
       />
     </svg>
-    <svg viewBox="0 0 300 170" role="img" aria-label={`Energia potencial em função do diedro: ${fmt(energia)} quilojoules por mol`}>
+    <svg viewBox="0 0 300 170" role="group" aria-label={`Energia potencial em função do diedro: ${fmt(energia)} quilojoules por mol`}>
       <line x1="20" y1="140" x2="290" y2="140" class="eixo" />
       <line x1="20" y1="20" x2="20" y2="140" class="eixo" />
       {#each [0, 60, 120, 180, 240, 300, 360] as t}
