@@ -14,7 +14,7 @@ interface Props {
   /** px por unidade do viewBox; igual para todas, para as ligações terem o mesmo comprimento. */
   escala?: number;
 }
-const { smiles, imagem, largura: larguraImg = 260, nome, legenda, escala = 1.6 } = Astro.props;
+const { smiles, imagem, largura: larguraImg = 260, nome, legenda, escala = 1 } = Astro.props;
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { svg, largura } = imagem || !smiles ? { svg: '', largura: larguraImg / escala } : await estruturaSvg(smiles);
 ---

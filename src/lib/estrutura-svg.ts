@@ -1,11 +1,12 @@
-// estrutura-svg.ts — desenha uma estrutura (SMILES) em SVG no build, com o ReShiki (MIT/Apache-2.0).
+// estrutura-svg.ts — SMILES → SVG no estilo do Chem Livre. O ReShiki (MIT/Apache-2.0) só calcula as coordenadas 2D.
 // O WASM (~18 MB) roda só no Node; o aluno recebe apenas o SVG.
 // Imagens prontas: `npm run estruturas` grava cada SVG em public/img/estruturas/<hash>.svg (lista em indice.json);
 // o build lê o arquivo e só chama o ReShiki para o que ainda não foi gerado.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { convert, init, renderSvg } from '@ameyanagi/reshiki-headless';
+import { convert, init } from '@ameyanagi/reshiki-headless';
+import { desenharMol } from './mol-desenho.ts';
 
 let pronto: Promise<unknown> | null = null;
 const cache = new Map<string, { svg: string; largura: number; altura: number }>();
@@ -34,15 +35,11 @@ export async function estruturaSvg(smiles: string) {
   return gerarEstruturaSvg(smiles);
 }
 
-/** Desenha com o ReShiki (ignora os arquivos prontos). */
+/** Layout 2D com o ReShiki (coordenadas) e desenho no estilo do Chem Livre (mol-desenho.ts). Ignora os arquivos prontos. */
 export async function gerarEstruturaSvg(smiles: string) {
   await iniciar();
   const mol = await convert(smiles, 'smiles', 'mol');
-  const svg = (await renderSvg(mol, 'mol'))
-    .replace(/#000000/gi, 'currentColor')
-    .replace(/#ffffff/gi, 'var(--superficie, #fff)')
-    .replace(/<svg([^>]*?)\swidth="[^"]*"\sheight="[^"]*"/, '<svg$1');
-  const r = medir(svg);
+  const r = desenharMol(mol);
   cache.set(smiles, r);
   return r;
 }
