@@ -21,3 +21,4 @@
 - `regras/` valem sempre · `moldes/` como construir · `planos/` o que construir · `briefings/` escopo fechado por item · `contratos/` e `fontes/` por módulo · `revisoes/` relatórios de conferência · `figuras/` especificações de figuras.
 - `arquivo/` é histórico (decisões antigas, diário, guias superados): **não ler** salvo pedido.
 - `referencias/` e `referencias-texto/` (acervo privado, fora do Git) seguem as regras do `CLAUDE.md`.
+- Inspirações visuais e da plataforma (prints do okpassei e do ReShiki, links): `referencias/inspiracao-plataforma/LEIA_PRIMEIRO.md` (fora do Git; só olhar, não copiar).
