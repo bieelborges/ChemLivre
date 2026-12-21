@@ -1,6 +1,7 @@
 <script lang="ts">
   // Cena 6: ligação peptídica. Ressonância entre C=O/C–N e C–O⁻/C=N⁺ deixa o C–N com 1,32 Å (entre 1,49 e 1,27) e o grupo plano.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import dados from '../../data/bioquimica-01-agua-tampoes-aminoacidos.json';
   import { linear, fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -14,11 +15,18 @@
 </script>
 
 <section class="bloco bq1" data-area="acidos" aria-label="Ligação peptídica plana">
-  <div class="grupo" role="group" aria-label="Estrutura de ressonância"><span class="et">Estrutura</span>{#each FORMAS as o, i}<button type="button" class="botao botao-secundario" aria-pressed={fi === i} onclick={() => (fi = i)}>{o.n}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: o comprimento da C–N do peptídeo é…</span>
-      {#each [['simples', 'igual ao de uma C–N simples'], ['dupla', 'igual ao de uma C=N'], ['meio', 'intermediário']] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o[0])}>{o[1]}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 102 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
+    {#each FORMAS as o, i (o.id)}
+      <FichaSvg x={4 + (i % 99) * 130} y={4 + Math.floor(i / 99) * 36} w={124} h={30} rotulo={o.n} fonte={9.5} ativa={fi === i} onescolher={() => (fi = i)} />
+    {/each}
+    {#if palpite === null}
+      <text x="4" y="58" class="rot">O comprimento da C–N do peptídeo é…</text>
+      <FichaSvg x={4} y={66} w={150} h={30} rotulo="igual ao de C–N simples" fonte={9.5} onescolher={() => (palpite = 'simples')} />
+      <FichaSvg x={160} y={66} w={110} h={30} rotulo="igual ao de C=N" fonte={9.5} onescolher={() => (palpite = 'dupla')} />
+      <FichaSvg x={276} y={66} w={110} h={30} rotulo="intermediário" fonte={9.5} onescolher={() => (palpite = 'meio')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 320 150" role="img" aria-label={descricao}>
       <rect x="62" y="18" width="196" height="64" rx="8" class="faixa" />
       <text x="160" y="14" text-anchor="middle" class="rot">seis átomos no mesmo plano</text>

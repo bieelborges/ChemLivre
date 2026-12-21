@@ -17,3 +17,9 @@
 .bq1 .faixa { fill: var(--area-suave); stroke: var(--area); stroke-width: 1; }
 .bq1 .barra { fill: var(--texto-secundario); opacity: 0.5; }
 .bq1 .barra.forte { fill: var(--area); opacity: 1; }
+
+.bq1 .palco { max-width: 38rem; user-select: none; }
+.bq1 .palco .rot { font-size: 9.5px; fill: var(--texto-secundario); }
+.bq1 .arrasta { touch-action: none; }
+.bq1 .toque { fill: transparent; cursor: ew-resize; }
+.bq1 .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); }

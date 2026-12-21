@@ -1,6 +1,7 @@
 <script lang="ts">
   // Cena 1 (âncora): sangue como tampão aberto. pH = 6,1 + log([HCO₃⁻]/[CO₂(d)]), com [CO₂(d)] proporcional à pCO₂.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
   import { bicarbonatoAberto, BICARBONATO } from '../../lib/bioquimica-01-agua-tampoes-aminoacidos';
   import { linear, fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -16,12 +17,23 @@
 </script>
 
 <section class="bloco bq1" data-area="acidos" aria-label="Sangue como tampão aberto">
-  <div class="grupo" role="group" aria-label="pressão de CO₂ nos pulmões"><span class="et">pCO₂ (kPa)</span>{#each PCO2 as v, i}<button type="button" class="botao botao-secundario" aria-pressed={ip === i} onclick={() => mudar(() => (ip = i))}>{fmt(v, 1)}</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="bicarbonato no plasma"><span class="et">[HCO₃⁻] (mM)</span>{#each HCO3 as v, i}<button type="button" class="botao botao-secundario" aria-pressed={ih === i} onclick={() => mudar(() => (ih = i))}>{v}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: com esses valores, o pH do sangue fica…</span>
-      {#each [['abaixo', 'abaixo da faixa'], ['dentro', 'dentro da faixa'], ['acima', 'acima da faixa']] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o[0])}>{o[1]}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 140 : 82}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
+    <text x="4" y="16" class="rot">pCO₂ nos pulmões (kPa)</text>
+    {#each PCO2 as o, i (o)}
+      <FichaSvg x={130 + (i % 99) * 64} y={2 + Math.floor(i / 99) * 36} w={58} h={30} rotulo={fmt(o, 1)} fonte={9.5} ativa={ip === i} onescolher={() => mudar(() => (ip = i))} />
+    {/each}
+    <text x="4" y="56" class="rot">[HCO₃⁻] no plasma (mM)</text>
+    {#each HCO3 as o, i (o)}
+      <FichaSvg x={130 + (i % 99) * 64} y={40 + Math.floor(i / 99) * 36} w={58} h={30} rotulo={String(o)} fonte={9.5} ativa={ih === i} onescolher={() => mudar(() => (ih = i))} />
+    {/each}
+    {#if palpite === null}
+      <text x="4" y="96" class="rot">Com esses valores, o pH do sangue fica…</text>
+      <FichaSvg x={4} y={104} w={120} h={30} rotulo="abaixo da faixa" fonte={9.5} onescolher={() => (palpite = 'abaixo')} />
+      <FichaSvg x={130} y={104} w={120} h={30} rotulo="dentro da faixa" fonte={9.5} onescolher={() => (palpite = 'dentro')} />
+      <FichaSvg x={256} y={104} w={120} h={30} rotulo="acima da faixa" fonte={9.5} onescolher={() => (palpite = 'acima')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 {W} 64" role="img" aria-label={descricao}>
       <rect x={x(fMin)} y="14" width={x(fMax) - x(fMin)} height="22" class="faixa" />
       <line x1="20" y1="25" x2={W - 20} y2="25" class="eixo" />
