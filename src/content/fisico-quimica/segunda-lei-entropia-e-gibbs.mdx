@@ -27,7 +27,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="visao" titulo="Uma máquina ideal e seu limite" ancora>
   <CarnotMaquina
     client:visible
-    descricao="Dois diagramas do ciclo de Carnot de um mol de gás perfeito: pressão contra volume, com duas isotermas e duas adiabáticas, e temperatura contra entropia, um retângulo. Duas alças arrastáveis (ou setas do teclado) nas arestas de cima e de baixo do retângulo mudam as temperaturas quente e fria; botões destacam cada uma das quatro etapas. Antes de ver, você prevê se cortar a temperatura fria pela metade dobra o rendimento. Depois aparecem o calor absorvido e rejeitado, o trabalho líquido, o rendimento e a soma de q sobre T, que vale zero."
+    descricao="Dois diagramas do ciclo de Carnot de um mol de gás perfeito. No de pressão contra volume, toque numa das quatro linhas para destacar a etapa (tocar de novo volta ao ciclo todo). No de temperatura contra entropia, um retângulo com duas alças: arraste a de cima para mudar T quente e a de baixo para T fria (setas também). Antes de ver o rendimento, preveja no desenho se ele dobra quando T fria cai pela metade."
   />
   <Legenda>
     No <Termo id="ciclo-de-carnot">ciclo de Carnot</Termo> o rendimento é η = 1 − T<sub>fria</sub>/T<sub>quente</sub>. Como a soma q/T no ciclo é nula, a <Termo id="entropia">entropia</Termo> é função de estado.
@@ -42,7 +42,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="microestados" titulo="Por que o gás se espalha: contar arranjos">
   <MicroestadosBoltzmann
     client:visible
-    descricao="Duas caixas com vinte partículas e botões para movê-las de uma caixa à outra. Um gráfico de barras mostra a entropia relativa de cada divisão, de zero a vinte partículas na esquerda, com pico em dez. Antes de ver, você prevê o arranjo mais provável. Depois aparecem o número de microestados W e a entropia de Boltzmann."
+    descricao="Duas metades de uma caixa com vinte partículas: toque numa partícula para passá-la à outra metade. Abaixo, um gráfico de barras da entropia S/Smáx para cada número de partículas na esquerda; toque numa barra para ir direto àquele arranjo (setas também). Antes de ver o resultado, preveja no desenho qual arranjo é o mais provável."
   />
   <Legenda>
     Na fórmula de Boltzmann, S = k<sub>B</sub> ln W, W conta os microestados. A divisão meio a meio tem o maior W, então o gás se espalha sozinho.
@@ -57,7 +57,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="trouton" titulo="Evaporar, congelar e a terceira lei">
   <TroutonENitrogenio
     client:visible
-    descricao="Duas figuras escolhidas por botões. A primeira é um gráfico de barras da entropia de vaporização de seis líquidos, com uma linha em 85 joules por kelvin por mol; antes de ver, você prevê se a água fica abaixo, perto ou acima do benzeno. A segunda mostra, em barras cumulativas, as nove contribuições que somam a entropia molar do nitrogênio a 298 kelvin, 192,06 joules por kelvin por mol."
+    descricao="Duas fichas trocam a figura. A primeira, depois de você prever no desenho se a entropia de vaporização da água é menor, quase igual ou maior que a do benzeno, mostra barras de ΔvapS de vários líquidos com a faixa da regra de Trouton. A segunda mostra os degraus cumulativos da entropia molar do N₂ de 0 a 298 K."
   />
   <Legenda>
     Pela <Termo id="regra-de-trouton">regra de Trouton</Termo>, Δ<sub>vap</sub>S ≈ 85 J K⁻¹ mol⁻¹. Pela <Termo id="terceira-lei-da-termodinamica">terceira lei</Termo>, S parte de zero em 0 K e soma ∫C<sub>p</sub>/T dT e as transições.
@@ -74,7 +74,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="trabalho-maximo" titulo="Quanto trabalho uma reação pode render?">
   <TrabalhoMaximo
     client:visible
-    descricao="Gráfico de barras com a entalpia, a energia interna, a energia de Helmholtz e a energia de Gibbs de uma reação de combustão, a glicose ou o metano, a 298 ou 310 kelvin. Antes de ver, você prevê se o trabalho máximo é menor, igual ou maior que o calor a volume constante. Depois aparecem as barras e o termo T vezes a variação de entropia."
+    descricao="Fichas escolhem a reação (glicose, com ΔrS > 0, ou metano, com ΔrS < 0) e o termômetro tem duas marcas (298 K e 310 K, a do sangue). Preveja no desenho se o trabalho máximo |ΔrA| é menor, igual ou maior que |ΔrU|; depois aparecem barras de ΔrH, ΔrU, ΔrA e ΔrG."
   />
   <Legenda>
     A <Termo id="energia-de-helmholtz">energia de Helmholtz</Termo> (A = U − TS) dá o trabalho máximo total; a <Termo id="energia-de-gibbs">energia de Gibbs</Termo> (G = H − TS), o trabalho máximo de não expansão.
@@ -89,7 +89,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="gibbs-quadrantes" titulo="Quatro combinações de sinais">
   <GibbsQuadrantes
     client:visible
-    descricao="Gráfico de ΔG contra a temperatura, uma reta, para quatro combinações de sinais de ΔH e ΔS escolhidas por botões. Outros botões escolhem a temperatura. Antes de ver, você prevê se o processo é espontâneo; depois aparecem o ponto sobre a reta, o valor de ΔG, a temperatura de inversão quando existe e o ΔG a 600 kelvin pela equação de Gibbs-Helmholtz."
+    descricao="Um quadro 2 × 2 de sinais: linhas ΔH < 0 e ΔH > 0, colunas ΔS > 0 e ΔS < 0; toque num quadrante. O termômetro ao lado tem marcas de 200 a 900 K. Abaixo, ΔG contra T, uma reta, com a temperatura de inversão marcada; o ponto da temperatura escolhida só aparece depois de você prever se o processo é espontâneo."
   />
   <Legenda>
     Em ΔG = ΔH − TΔS, a entalpia manda a baixa temperatura e a entropia manda a alta. A <Termo id="equacao-de-gibbs-helmholtz">equação de Gibbs–Helmholtz</Termo> leva ΔG de uma temperatura a outra.
@@ -104,7 +104,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="pressao" titulo="Energia de Gibbs e pressão">
   <GibbsPressao
     client:visible
-    descricao="Duas barras horizontais comparam o aumento da energia de Gibbs molar de um gás perfeito e o da água líquida quando a pressão sobe de 1 bar para 2, 10 ou 100 bar a 298 kelvin. Antes de ver, você prevê quantas vezes o aumento do gás supera o do líquido. Depois aparecem os valores em quilojoules por mol e a razão."
+    descricao="Um cilindro com pistão comprime o sistema de 1 bar a 298 K: arraste-o para 2, 10 ou 100 bar (setas também). Preveja no desenho quantas vezes o Gm do gás sobe mais que o da água líquida; depois duas barras horizontais comparam os dois aumentos."
   />
   <Legenda>
     Como dG = V dp − S dT, a T constante G sobe com p, e muito mais num gás. A <Termo id="fugacidade">fugacidade</Termo> (f = φp) estende a forma do gás perfeito aos gases reais.

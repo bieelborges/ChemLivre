@@ -1,6 +1,9 @@
 <script lang="ts">
   // Cena 6: dG = V dp − S dT; G(p) de gás perfeito (RT ln) e de fase condensada (Vm Δp).
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { dGmGasPerfeito, dGmCondensada } from '../../lib/fisico-quimica-03-segunda-e-terceira-leis';
   import dados from '../../data/fisico-quimica-03-segunda-e-terceira-leis.json';
   import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
@@ -17,11 +20,17 @@
 </script>
 
 <section class="bloco fq3" data-area="redox" aria-label="Energia de Gibbs e pressão">
-  <div class="grupo" role="group" aria-label="Pressão final"><span class="et">De 1 bar a 298 K até</span>{#each PF as p, i}<button type="button" class="botao botao-secundario" aria-pressed={pi === i} onclick={() => mudar(() => (pi = i))}>{p} bar</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: comprimir, o G<sub>m</sub> do gás sobe quantas vezes mais que o da água líquida?</span>
-      {#each [['poucas', 'cerca de 2 vezes'], ['muitas', 'dezenas de vezes ou mais'], ['igual', 'igual']] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o[0])}>{o[1]}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 150 : 90}" width="100%" role="group" aria-label="Pistão: comprimir de 1 bar a 298 K" class="palco">
+    <text x="4" y="14" class="rot">comprima de 1 bar (298 K): arraste o pistão ↔</text>
+    <PistaoSvg x={4} y={24} w={260} h={40} valores={[2, 1, 0]} atual={pi} rotulo={(i) => `${PF[i]} bar`} aria="Pistão: pressão final" onescolher={(i) => mudar(() => (pi = i))} />
+    {#if palpite === null}
+      <text x="4" y="102" class="rot">O G<tspan baseline-shift="sub" font-size="8">m</tspan> do gás sobe quantas vezes mais que o da água líquida?</text>
+      <FichaSvg x={4} y={112} w={120} h={30} rotulo="cerca de 2 vezes" onescolher={() => (palpite = 'poucas')} />
+      <FichaSvg x={130} y={112} w={170} h={30} rotulo="dezenas de vezes ou mais" onescolher={() => (palpite = 'muitas')} />
+      <FichaSvg x={306} y={112} w={80} h={30} rotulo="igual" onescolher={() => (palpite = 'igual')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 {W} 70" role="img" aria-label={descricao}>
       <text x={ML - 6} y="24" text-anchor="end" class="rot">Gás perfeito</text><rect x={ML} y="10" width={Math.max(1, x(gas) - ML)} height="18" class="barra forte" /><text x={x(gas) + 3} y="24" class="rot">{fmt(gas, 2)}</text>
       <text x={ML - 6} y="54" text-anchor="end" class="rot">Água líquida</text><rect x={ML} y="40" width={Math.max(1, x(liq) - ML)} height="18" class="barra" /><text x={x(liq) + 3} y="54" class="rot">{fmt(liq, 2)}</text>
@@ -34,6 +43,9 @@
 </section>
 
 <style>
+  .palco { width: 100%; max-width: 38rem; height: auto; user-select: none; }
+  .palco .rot { font-size: 9.5px; fill: var(--texto-secundario); }
+  .palco .forte { font-weight: 600; fill: var(--texto); }
   .barra { fill: var(--texto-secundario); opacity: 0.5; }
   .barra.forte { fill: var(--area); opacity: 1; }
 </style>

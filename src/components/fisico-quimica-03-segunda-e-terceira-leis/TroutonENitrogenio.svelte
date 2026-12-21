@@ -1,6 +1,9 @@
 <script lang="ts">
   // Cena 3: regra de Trouton (Tab. 3.2) e degraus da entropia do N₂ (Terceira Lei).
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { LIQUIDOS, ETAPAS_N2 } from '../../lib/fisico-quimica-03-segunda-e-terceira-leis';
   import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -13,15 +16,18 @@
 </script>
 
 <section class="bloco fq3" data-area="redox" aria-label="Trouton e terceira lei">
-  <div class="grupo" role="group" aria-label="Escolher figura">
-    <button type="button" class="botao botao-secundario" aria-pressed={aba === 'trouton'} onclick={() => (aba = 'trouton')}>Vaporização: regra de Trouton</button>
-    <button type="button" class="botao botao-secundario" aria-pressed={aba === 'n2'} onclick={() => (aba = 'n2')}>Entropia do N₂ a 298 K, degrau a degrau</button>
-  </div>
+  <svg viewBox="0 0 400 {aba === 'trouton' && palpite === null ? 120 : 44}" width="100%" role="group" aria-label="Escolher figura" class="palco">
+    <FichaSvg x={4} y={6} w={190} h={32} rotulo="Vaporização: Trouton" ativa={aba === 'trouton'} onescolher={() => (aba = 'trouton')} />
+    <FichaSvg x={200} y={6} w={196} h={32} rotulo="N₂ a 298 K, degrau a degrau" ativa={aba === 'n2'} onescolher={() => (aba = 'n2')} />
+    {#if aba === 'trouton' && palpite === null}
+      <text x="4" y="62" class="rot">ΔvapS da água (100 °C), comparada à do benzeno (≈ 87), é…</text>
+      {#each ['menor', 'quase igual', 'maior'] as o, k (o)}
+        <FichaSvg x={4 + k * 106} y={74} w={100} h={30} rotulo={o} aria={`Prever: ${o}`} onescolher={() => (palpite = o)} />
+      {/each}
+    {/if}
+  </svg>
   {#if aba === 'trouton'}
-    {#if palpite === null}
-      <div class="grupo" role="group" aria-label="Prever Trouton"><span class="et">Antes de ver: a entropia de vaporização da água (100 °C), comparada à do benzeno (≈ 87), é…</span>
-        {#each ['menor', 'quase igual', 'maior'] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o)}>{o}</button>{/each}</div>
-    {:else}
+    {#if palpite !== null}
       <svg viewBox="0 0 {W} {HB}" role="img" aria-label={descricao}>
         <line x1={x(85, 120)} y1="4" x2={x(85, 120)} y2={HB - 20} class="ref" /><text x={x(85, 120)} y={HB - 8} text-anchor="middle" class="rot">85 (Trouton)</text>
         {#each lista as l, i}
@@ -49,6 +55,9 @@
 </section>
 
 <style>
+  .palco { width: 100%; max-width: 38rem; height: auto; user-select: none; }
+  .palco .rot { font-size: 9.5px; fill: var(--texto-secundario); }
+  .palco .forte { font-weight: 600; fill: var(--texto); }
   .barra { fill: var(--texto-secundario); opacity: 0.55; }
   .barra.assoc { fill: var(--area); opacity: 1; }
   .ref { stroke: var(--destaque); stroke-width: 1.5; stroke-dasharray: 4 3; }

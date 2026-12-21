@@ -1,6 +1,9 @@
 <script lang="ts">
   // Cena 4: ΔrH, ΔrU, ΔrA e ΔrG de combustões (Exemplos 3.4 e 3.5).
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import TermometroSvg from '../visuais/TermometroSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { REACOES, energiaGibbsReacao, energiaHelmholtzReacao } from '../../lib/fisico-quimica-03-segunda-e-terceira-leis';
   import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -22,13 +25,20 @@
 </script>
 
 <section class="bloco fq3" data-area="redox" aria-label="Trabalho máximo de uma reação">
-  <div class="grupo" role="group" aria-label="Reação"><span class="et">Reação:</span>{#each OPC as o, i}<button type="button" class="botao botao-secundario" aria-pressed={oi === i} onclick={() => mudar(() => (oi = i))}>{o.rot}</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="Temperatura"><span class="et">T =</span>{#each TEMPS as t, i}<button type="button" class="botao botao-secundario" aria-pressed={ti === i} onclick={() => mudar(() => (ti = i))}>{t} K{t === 310 ? ' (sangue)' : ''}</button>{/each}</div>
+  <svg viewBox="0 0 400 {palpite === null ? 170 : 110}" width="100%" role="group" aria-label="Reação e temperatura" class="palco">
+    {#each OPC as o, i (o.id)}
+      <FichaSvg x={4} y={8 + i * 40} w={180} h={32} rotulo={o.rot} ativa={oi === i} onescolher={() => mudar(() => (oi = i))} />
+    {/each}
+    <TermometroSvg x={230} y={6} h={80} valores={TEMPS} atual={TEMPS[ti]} aria="Temperatura (310 K: sangue)" onescolher={(v) => mudar(() => (ti = TEMPS.indexOf(v)))} />
+    {#if palpite === null}
+      <text x="4" y="124" class="rot">O trabalho máximo |ΔrA| comparado ao calor a volume constante |ΔrU| é…</text>
+      {#each ['menor', 'igual', 'maior'] as o, k (o)}
+        <FichaSvg x={4 + k * 96} y={134} w={90} h={30} rotulo={o} aria={`Prever: ${o}`} onescolher={() => (palpite = o)} />
+      {/each}
+    {/if}
+  </svg>
   <p class="et">{r.equacao}</p>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever o trabalho máximo"><span class="et">Antes de ver: o trabalho máximo (|ΔrA|) comparado ao calor a volume constante (|ΔrU|) é…</span>
-      {#each ['menor', 'igual', 'maior'] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o)}>{o}</button>{/each}</div>
-  {:else}
+  {#if palpite !== null}
     <svg viewBox="0 0 {W} 112" role="img" aria-label={descricao}>
       {#each linhas as l, i}
         <text x={ML - 6} y={20 + i * 26} text-anchor="end" class="rot">{l.rot}</text>
@@ -44,6 +54,9 @@
 </section>
 
 <style>
+  .palco { width: 100%; max-width: 38rem; height: auto; user-select: none; }
+  .palco .rot { font-size: 9.5px; fill: var(--texto-secundario); }
+  .palco .forte { font-weight: 600; fill: var(--texto); }
   .barra { fill: var(--texto-secundario); opacity: 0.5; }
   .barra.forte { fill: var(--area); opacity: 1; }
 </style>
