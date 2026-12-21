@@ -186,7 +186,9 @@
     background: var(--area);
   }
   .barra.soma {
-    background: repeating-linear-gradient(45deg, var(--area) 0 4px, var(--area-suave) 4px 8px);
+    background: var(--area-suave);
+    outline: 2px dashed var(--area);
+    outline-offset: -2px;
   }
   .valor {
     font-family: var(--fonte-mono);
