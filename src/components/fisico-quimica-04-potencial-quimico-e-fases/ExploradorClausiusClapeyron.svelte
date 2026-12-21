@@ -1,6 +1,8 @@
 <script lang="ts">
   // Cena 5: ln p × 1/T é reta de inclinação −ΔH/R; sublimação (ΔsubH = ΔfusH + ΔvapH) é mais íngreme que vaporização.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { SUBSTANCIAS, clausiusClapeyronPressao, R } from '../../lib/fisico-quimica-04-potencial-quimico-e-fases';
   import { linear, fmt } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -20,13 +22,17 @@
 </script>
 
 <section class="bloco fq4" data-area="redox" aria-label="Clausius–Clapeyron">
-  <div class="grupo" role="group" aria-label="Fronteira">
-    <button type="button" class="botao botao-secundario" aria-pressed={modo === 'vap'} onclick={() => mudar(() => (modo = 'vap'))}>Vaporização</button>
-    <button type="button" class="botao botao-secundario" aria-pressed={modo === 'sub'} onclick={() => mudar(() => (modo = 'sub'))}>Sublimação</button></div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: no gráfico de ln p contra 1/T, a reta da sublimação é, em relação à da vaporização…</span>
-      {#each [['mais', 'mais íngreme'], ['igual', 'igual'], ['menos', 'menos íngreme']] as o}<button type="button" class="botao botao-secundario" onclick={() => { palpite = o[0]; modo = 'sub'; }}>{o[1]}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 100 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
+    <FichaSvg x={4} y={4} w={130} h={30} rotulo="Vaporização" ativa={modo === 'vap'} onescolher={() => mudar(() => (modo = 'vap'))} />
+    <FichaSvg x={140} y={4} w={130} h={30} rotulo="Sublimação" ativa={modo === 'sub'} onescolher={() => mudar(() => (modo = 'sub'))} />
+    {#if palpite === null}
+      <text x="4" y="58" class="rot">Em ln p contra 1/T, a reta da sublimação, comparada à da vaporização, é…</text>
+      <FichaSvg x={4} y={66} w={120} h={30} rotulo="mais íngreme" onescolher={() => { palpite = 'mais'; modo = 'sub'; }} />
+      <FichaSvg x={130} y={66} w={120} h={30} rotulo="igual" onescolher={() => { palpite = 'igual'; modo = 'sub'; }} />
+      <FichaSvg x={256} y={66} w={120} h={30} rotulo="menos íngreme" onescolher={() => { palpite = 'menos'; modo = 'sub'; }} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 {W} {H}" role="img" aria-label={descricao}>
       <line x1={M} y1={H - 24} x2={W - 8} y2={H - 24} class="eixo" /><line x1={M} y1="6" x2={M} y2={H - 24} class="eixo" />
       <text x={W - 10} y={H - 8} text-anchor="end" class="rot">10³/T (K⁻¹) →</text><text x={M + 3} y="16" class="rot">ln(p/p*)</text>

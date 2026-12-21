@@ -1,6 +1,8 @@
 <script lang="ts">
   // Cena 4: pressão aplicada sobre o líquido (Poynting) e inclinação de Clapeyron pela regra de Trouton.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { SUBSTANCIAS, efeitoPoynting, inclinacaoClapeyron } from '../../lib/fisico-quimica-04-potencial-quimico-e-fases';
   import dados from '../../data/fisico-quimica-04-potencial-quimico-e-fases.json';
   import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
@@ -18,12 +20,20 @@
 </script>
 
 <section class="bloco fq4" data-area="redox" aria-label="Pressão aplicada e Clapeyron">
-  <div class="grupo" role="group" aria-label="Líquido">{#each LIQ as o, i}<button type="button" class="botao botao-secundario" aria-pressed={li === i} onclick={() => mudar(() => (li = i))}>{o.n}</button>{/each}</div>
-  <div class="grupo" role="group" aria-label="Pressão aplicada"><span class="et">Pressão extra sobre o líquido</span>{#each DP as d, i}<button type="button" class="botao botao-secundario" aria-pressed={di === i} onclick={() => mudar(() => (di = i))}>+{d} bar</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: a pressão de vapor de um líquido espremido…</span>
-      {#each [['sobe', 'sobe'], ['desce', 'desce'], ['igual', 'não muda']] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o[0])}>{o[1]}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 172 : 116}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
+    {#each LIQ as o, i (o.id)}
+      <FichaSvg x={4 + i * 156} y={4} w={150} h={30} rotulo={o.n} ativa={li === i} onescolher={() => mudar(() => (li = i))} />
+    {/each}
+    <text x="4" y="52" class="rot">pressão extra sobre o líquido: arraste o pistão ↔ (comprimir = mais pressão)</text>
+    <PistaoSvg x={4} y={60} w={200} h={36} valores={[1, 0]} atual={di} rotulo={(i) => `+${DP[i]} bar`} aria="Pistão: pressão extra sobre o líquido" onescolher={(i) => mudar(() => (di = i))} />
+    {#if palpite === null}
+      <text x="4" y="130" class="rot">A pressão de vapor de um líquido espremido…</text>
+      <FichaSvg x={4} y={138} w={100} h={30} rotulo="sobe" onescolher={() => (palpite = 'sobe')} />
+      <FichaSvg x={110} y={138} w={100} h={30} rotulo="desce" onescolher={() => (palpite = 'desce')} />
+      <FichaSvg x={216} y={138} w={100} h={30} rotulo="não muda" onescolher={() => (palpite = 'igual')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 {W} 40" role="img" aria-label={descricao}>
       <text x={ML - 6} y="24" text-anchor="end" class="rot">p/p*</text>
       <rect x={ML} y="10" width={Math.max(2, larg)} height="18" class="barra" /><text x={ML + Math.max(2, larg) + 4} y="24" class="rot">{fmt(fator, 4)}</text>
@@ -35,5 +45,7 @@
   {/if}
 </section>
 <style>
+  .palco { width: 100%; max-width: 38rem; height: auto; user-select: none; }
+  .palco .rot { font-size: 9.5px; fill: var(--texto-secundario); }
   .barra { fill: var(--area); }
 </style>

@@ -1,6 +1,8 @@
 <script lang="ts">
   // Cena 1 (âncora): μ(T) de sólido e líquido (esquemático) acoplado ao diagrama p–T da água ou do CO₂.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { SUBSTANCIAS, gerarDiagramaPT, temperaturaFusao, pontoTriplo, pontoCritico, type ChaveSubstancia } from '../../lib/fisico-quimica-04-potencial-quimico-e-fases';
   import { linear, logaritmica, polilinha } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -34,14 +36,21 @@
 </script>
 
 <section class="bloco fq4" data-area="redox" aria-label="Potencial químico e diagrama de fases">
-  <div class="grupo" role="group" aria-label="Substância"><span class="et">Substância</span>
-    {#each [['agua', 'Água'], ['co2', 'CO₂']] as o}<button type="button" class="botao botao-secundario" aria-pressed={c === o[0]} onclick={() => mudar(() => { c = o[0] as ChaveSubstancia; nivel = 0; })}>{o[1]}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: ao comprimir de 1 a 1000 bar, a temperatura de fusão do(a) {c === 'agua' ? 'água' : 'CO₂'}…</span>
-      {#each [['sobe', 'sobe'], ['desce', 'desce'], ['igual', 'não muda']] as o}<button type="button" class="botao botao-secundario" onclick={() => { palpite = o[0]; nivel = 2; }}>{o[1]}</button>{/each}</div>
-  {:else}
-    <div class="grupo" role="group" aria-label="Pressão aplicada"><span class="et">Pressão</span>
-      {#each NIVEIS as n, i}<button type="button" class="botao botao-secundario" aria-pressed={nivel === i} onclick={() => (nivel = i)}>{n.r}</button>{/each}</div>
+  <svg viewBox="0 0 400 {palpite === null ? 100 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
+    <FichaSvg x={4} y={4} w={90} h={30} rotulo="Água" ativa={c === 'agua'} onescolher={() => mudar(() => { c = 'agua'; nivel = 0; })} />
+    <FichaSvg x={100} y={4} w={90} h={30} rotulo="CO₂" ativa={c === 'co2'} onescolher={() => mudar(() => { c = 'co2'; nivel = 0; })} />
+    {#if palpite === null}
+      <text x="4" y="58" class="rot">Comprimindo de 1 a 1000 bar, a temperatura de fusão…</text>
+      <FichaSvg x={4} y={66} w={110} h={30} rotulo="sobe" onescolher={() => { palpite = 'sobe'; nivel = 2; }} />
+      <FichaSvg x={120} y={66} w={110} h={30} rotulo="desce" onescolher={() => { palpite = 'desce'; nivel = 2; }} />
+      <FichaSvg x={236} y={66} w={110} h={30} rotulo="não muda" onescolher={() => { palpite = 'igual'; nivel = 2; }} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
+    <svg viewBox="0 0 400 76" width="100%" role="group" aria-label="Pistão: pressão aplicada" class="palco">
+      <text x="4" y="12" class="rot">pressão aplicada: arraste o pistão ↔ (comprimir = mais pressão)</text>
+      <PistaoSvg x={4} y={20} w={260} h={36} valores={[2, 1, 0]} atual={nivel} rotulo={(i) => NIVEIS[i].r} aria="Pistão: pressão aplicada" onescolher={(i) => (nivel = i)} />
+    </svg>
     <div class="painel2">
       <svg viewBox="0 0 {MW} {MH}" role="img" aria-label={descricao}>
         <line x1="24" y1={MH - 20} x2={MW - 6} y2={MH - 20} class="eixo" /><line x1="24" y1="6" x2="24" y2={MH - 20} class="eixo" />

@@ -27,7 +27,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="visao" titulo="A fase estável é a de menor μ" ancora>
   <CurvasMuEDiagramaPT
     client:visible
-    descricao="Dois gráficos acoplados. À esquerda, o potencial químico contra a temperatura de sólido, líquido e gás, três retas descendentes, esquemáticas, com o cruzamento de sólido e líquido marcado. À direita, o diagrama de fases pressão contra temperatura, com as linhas de fusão, vaporização e sublimação, o ponto triplo e o ponto crítico. Botões escolhem água ou dióxido de carbono e a pressão aplicada, de 1 a 1000 bar. Antes de ver, você prevê se a temperatura de fusão sobe ou desce com a pressão. Depois o ponto de fusão se move nos dois gráficos."
+    descricao="Fichas no alto escolhem água ou CO₂; antes de ver, preveja no desenho se a temperatura de fusão sobe, desce ou não muda ao comprimir até 1000 bar; depois um pistão arrastável aplica 1, 500 ou 1000 bar (comprimir = mais pressão). Dois gráficos acoplados. À esquerda, o potencial químico contra a temperatura de sólido, líquido e gás, três retas descendentes, esquemáticas, com o cruzamento de sólido e líquido marcado. À direita, o diagrama de fases pressão contra temperatura, com as linhas de fusão, vaporização e sublimação, o ponto triplo e o ponto crítico. Botões escolhem água ou dióxido de carbono e a pressão aplicada, de 1 a 1000 bar. Antes de ver, você prevê se a temperatura de fusão sobe ou desce com a pressão. Depois o ponto de fusão se move nos dois gráficos."
   />
   <Legenda>
     A fase de menor <Termo id="potencial-quimico">potencial químico</Termo> é a estável, e as fronteiras do <Termo id="diagrama-de-fases">diagrama de fases</Termo> são onde dois μ se igualam. A água é a exceção: comprimida, funde a temperatura menor.
@@ -42,7 +42,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="diagramas" titulo="Percorrer o diagrama p–T">
   <PercursoNoDiagrama
     client:visible
-    descricao="Diagrama de fases pressão contra temperatura de água ou dióxido de carbono, com um caminho destacado: aquecer a pressão fixa ou comprimir a temperatura fixa. Botões escolhem o caminho. Antes de ver, você prevê se aparece fase líquida. Depois aparece a lista das fases atravessadas, em ordem."
+    descricao="Quatro fichas no alto escolhem o caminho no diagrama; antes de ver, preveja no desenho se aparece fase líquida. Diagrama de fases pressão contra temperatura de água ou dióxido de carbono, com um caminho destacado: aquecer a pressão fixa ou comprimir a temperatura fixa. Botões escolhem o caminho. Antes de ver, você prevê se aparece fase líquida. Depois aparece a lista das fases atravessadas, em ordem."
   />
   <Legenda>
     No <Termo id="ponto-triplo">ponto triplo</Termo> três fases coexistem. Acima do ponto crítico não há mais distinção entre líquido e vapor: é o <Termo id="fluido-supercritico">fluido supercrítico</Termo>.
@@ -57,7 +57,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="pressao-mu" titulo="Pressão e potencial químico">
   <EfeitoPressaoPotencial
     client:visible
-    descricao="Duas barras horizontais mostram o aumento do potencial químico do sólido e do líquido quando a pressão sobe 1, 10 ou 100 bar, para a água ou para o dióxido de carbono. Antes de ver, você prevê em qual fase o aumento é maior. Depois aparecem os valores em joules por mol."
+    descricao="Fichas escolhem água ou CO₂ e um pistão arrastável dá o aumento de pressão (+1, +10 ou +100 bar); antes de ver, preveja no desenho em que fase μ sobe mais. Duas barras horizontais mostram o aumento do potencial químico do sólido e do líquido quando a pressão sobe 1, 10 ou 100 bar, para a água ou para o dióxido de carbono. Antes de ver, você prevê em qual fase o aumento é maior. Depois aparecem os valores em joules por mol."
   />
   <Legenda>
     Δμ = V<sub>m</sub>Δp: a fase de maior volume molar sobe mais. Na água é o gelo; no CO₂, o líquido.
@@ -72,7 +72,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="poynting" titulo="Espremer um líquido e a equação de Clapeyron">
   <PoyntingEClapeyron
     client:visible
-    descricao="Uma barra mostra a razão entre a pressão de vapor de um líquido comprimido e a pressão de vapor original, para a água ou o benzeno a 25 graus Celsius, com 10 ou 100 bar de pressão extra. Antes de ver, você prevê se a pressão de vapor sobe, desce ou não muda. Depois aparecem a razão, o aumento percentual e a inclinação de Clapeyron na ebulição."
+    descricao="Fichas escolhem água ou benzeno e um pistão arrastável põe +10 ou +100 bar sobre o líquido; antes de ver, preveja no desenho se a pressão de vapor sobe, desce ou não muda. Uma barra mostra a razão entre a pressão de vapor de um líquido comprimido e a pressão de vapor original, para a água ou o benzeno a 25 graus Celsius, com 10 ou 100 bar de pressão extra. Antes de ver, você prevê se a pressão de vapor sobe, desce ou não muda. Depois aparecem a razão, o aumento percentual e a inclinação de Clapeyron na ebulição."
   />
   <Legenda>
     Comprimir o líquido empurra moléculas para o vapor. A <Termo id="equacao-de-clapeyron">equação de Clapeyron</Termo> dá a inclinação de qualquer fronteira: dp/dT = Δ<sub>trs</sub>H/(TΔ<sub>trs</sub>V).
@@ -87,7 +87,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="clausius" titulo="Pressão de vapor e temperatura">
   <ExploradorClausiusClapeyron
     client:visible
-    descricao="Gráfico do logaritmo da pressão contra o inverso da temperatura do benzeno, com duas retas, a da vaporização e a da sublimação. Botões escolhem qual destacar. Antes de ver, você prevê se a reta da sublimação é mais íngreme, igual ou menos íngreme. Depois aparecem a inclinação e o valor a 293 kelvin."
+    descricao="Fichas trocam entre vaporização e sublimação; antes de ver, preveja no desenho se a reta da sublimação é mais ou menos íngreme. Gráfico do logaritmo da pressão contra o inverso da temperatura do benzeno, com duas retas, a da vaporização e a da sublimação. Botões escolhem qual destacar. Antes de ver, você prevê se a reta da sublimação é mais íngreme, igual ou menos íngreme. Depois aparecem a inclinação e o valor a 293 kelvin."
   />
   <Legenda>
     Para um líquido que vira gás ideal, ln p é linear em 1/T, com inclinação −Δ<sub>vap</sub>H/R: é a <Termo id="equacao-de-clausius-clapeyron">equação de Clausius–Clapeyron</Termo>. A sublimação é mais íngreme.
@@ -102,7 +102,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="ehrenfest" titulo="Ordem das transições de fase">
   <ClassificadorEhrenfest
     client:visible
-    descricao="Dois gráficos pequenos, entropia molar e capacidade calorífica contra a temperatura, para uma transição de primeira ordem e uma de segunda ordem, escolhidas por botões. Antes de ver, você prevê se a entropia salta. Na primeira ordem a entropia salta e a capacidade calorífica diverge; na segunda a entropia é contínua e a capacidade calorífica tem um degrau."
+    descricao="Fichas escolhem a fusão do gelo ou uma transição de segunda ordem esquemática; antes de ver, preveja no desenho se a entropia dá um salto ou segue contínua. Dois gráficos pequenos, entropia molar e capacidade calorífica contra a temperatura, para uma transição de primeira ordem e uma de segunda ordem, escolhidas pelas fichas. Antes de ver, você prevê se a entropia salta. Na primeira ordem a entropia salta e a capacidade calorífica diverge; na segunda a entropia é contínua e a capacidade calorífica tem um degrau."
   />
   <Legenda>
     Pela <Termo id="classificacao-de-ehrenfest">classificação de Ehrenfest</Termo>, a ordem é a da primeira derivada de μ que deixa de ser contínua. Fusão e vaporização são de primeira ordem.

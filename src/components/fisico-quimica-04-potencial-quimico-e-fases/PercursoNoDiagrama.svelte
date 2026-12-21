@@ -1,6 +1,8 @@
 <script lang="ts">
   // Cena 2: ler o diagrama p–T percorrendo um caminho (isóbara ou isoterma) e listar as fases atravessadas.
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   import { ATM, gerarDiagramaPT, temperaturaFusao, pontoTriplo, pontoCritico, sequenciaDeFases, type ChaveSubstancia, type Fase } from '../../lib/fisico-quimica-04-potencial-quimico-e-fases';
   import { linear, logaritmica, polilinha } from '../fisico-quimica-01-gases-reais/grafico';
   let { descricao }: { descricao: string } = $props();
@@ -27,11 +29,17 @@
 </script>
 
 <section class="bloco fq4" data-area="redox" aria-label="Percorrer o diagrama de fases">
-  <div class="grupo" role="group" aria-label="Caminho">{#each ROTAS as r, i}<button type="button" class="botao botao-secundario" aria-pressed={ri === i} onclick={() => escolher(i)}>{r.r}</button>{/each}</div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: neste caminho, aparece fase líquida?</span>
-      {#each [['sim', 'sim'], ['nao', 'não']] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o[0])}>{o[1]}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 140 : 82}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
+    {#each ROTAS as r, i (r.id)}
+      <FichaSvg x={4 + (i % 2) * 196} y={4 + Math.floor(i / 2) * 36} w={190} h={30} rotulo={r.r} fonte={9.5} ativa={ri === i} onescolher={() => escolher(i)} />
+    {/each}
+    {#if palpite === null}
+      <text x="4" y="96" class="rot">Neste caminho, aparece fase líquida?</text>
+      <FichaSvg x={4} y={104} w={90} h={30} rotulo="sim" onescolher={() => (palpite = 'sim')} />
+      <FichaSvg x={100} y={104} w={90} h={30} rotulo="não" onescolher={() => (palpite = 'nao')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <svg viewBox="0 0 {W} {H}" role="img" aria-label={descricao}>
       <line x1={M} y1={H - 26} x2={W - 6} y2={H - 26} class="eixo" /><line x1={M} y1="6" x2={M} y2={H - 26} class="eixo" />
       <text x={W - 8} y={H - 12} text-anchor="end" class="rot">T (K) →</text><text x={M + 3} y="14" class="rot">p (log)</text>

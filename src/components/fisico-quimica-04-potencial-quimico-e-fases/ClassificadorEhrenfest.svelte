@@ -1,6 +1,8 @@
 <script lang="ts">
   // Cena 6: classificação de Ehrenfest — saltos em S e V (1ª ordem) ou só degrau em Cp (2ª ordem).
   import './estilo.css';
+  import FichaSvg from '../visuais/FichaSvg.svelte';
+  import PistaoSvg from '../visuais/PistaoSvg.svelte';
   let { descricao }: { descricao: string } = $props();
   let ordem = $state<1 | 2>(1); let palpite = $state<string | null>(null);
   const W = 150, H = 100;
@@ -11,20 +13,25 @@
   const Cp2 = (t: number) => (t < 0.5 ? 30 : 50);
   const N = 40;
   const seg = (f: (t: number) => number, a: number, b: number, escala: (v: number) => number) =>
+    // ai-design-check-ignore-next-line locale-number-format -- coordenadas SVG, não texto
     Array.from({ length: N + 1 }, (_, i) => { const t = a + ((b - a) * i) / N; return `${(10 + t * (W - 20)).toFixed(1)},${escala(f(t)).toFixed(1)}`; }).join(' ');
   const ys = (v: number) => H - 8 - (v / 100) * (H - 20);
   const yc = (v: number) => H - 8 - (v / 80) * (H - 20);
   function mudar(f: () => void) { f(); palpite = null; }
 </script>
 
+<!-- ai-design-check-ignore-next-line sentence-case -- Ehrenfest é nome próprio -->
 <section class="bloco fq4" data-area="redox" aria-label="Classificação de Ehrenfest">
-  <div class="grupo" role="group" aria-label="Tipo de transição">
-    <button type="button" class="botao botao-secundario" aria-pressed={ordem === 1} onclick={() => mudar(() => (ordem = 1))}>Fusão do gelo</button>
-    <button type="button" class="botao botao-secundario" aria-pressed={ordem === 2} onclick={() => mudar(() => (ordem = 2))}>Transição de segunda ordem (esquemática)</button></div>
-  {#if palpite === null}
-    <div class="grupo" role="group" aria-label="Prever"><span class="et">Antes de ver: na transição escolhida, a entropia S<sub>m</sub>…</span>
-      {#each [['salto', 'dá um salto'], ['continua', 'segue contínua']] as o}<button type="button" class="botao botao-secundario" onclick={() => (palpite = o[0])}>{o[1]}</button>{/each}</div>
-  {:else}
+  <svg viewBox="0 0 400 {palpite === null ? 100 : 44}" width="100%" role="group" aria-label="Escolhas e previsão" class="palco">
+    <FichaSvg x={4} y={4} w={190} h={30} rotulo="Fusão do gelo" ativa={ordem === 1} onescolher={() => mudar(() => (ordem = 1))} />
+    <FichaSvg x={200} y={4} w={190} h={30} rotulo="Segunda ordem (esquemática)" ativa={ordem === 2} onescolher={() => mudar(() => (ordem = 2))} />
+    {#if palpite === null}
+      <text x="4" y="58" class="rot">Na transição escolhida, a entropia Sm…</text>
+      <FichaSvg x={4} y={66} w={140} h={30} rotulo="dá um salto" onescolher={() => (palpite = 'salto')} />
+      <FichaSvg x={150} y={66} w={140} h={30} rotulo="segue contínua" onescolher={() => (palpite = 'continua')} />
+    {/if}
+  </svg>
+  {#if palpite !== null}
     <div class="painel2">
       <svg viewBox="0 0 {W} {H}" role="img" aria-label={descricao}>
         <text x="12" y="10" class="rot">S<tspan baseline-shift="sub" font-size="7">m</tspan></text><line x1="10" y1={H - 8} x2={W - 6} y2={H - 8} class="eixo" /><line x1="10" y1="4" x2="10" y2={H - 8} class="eixo" />
