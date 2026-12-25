@@ -16,8 +16,12 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 ## A2. Bancadas das trilhas novas (pedido de 21/12/2026; depois da seção A)
 Seguir `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (referência: Bancada 1, Co(acac)₃ + UV-Vis) e a manipulação direta do molde (`CarnotMaquina.svelte`). Uma bancada por sessão; escopo e dados com fonte antes de construir.
 Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a proposta inicial (experimentos clássicos de graduação ligados aos módulos); cada um ainda precisa de briefing em `docs/briefings/` (molde `_modelo.md`) com dados de livro e página.
+- **Melhorias aceitas pelo Gabriel (22/12/2026):**
+  - [x] **Peças comuns antes das próximas bancadas** (25/12/2026): `bancadaComum.ts`, `motor/base.svelte.ts`, `lab/tela/*`, `JanelaDoObjeto`, `bancada3d.css`; uso em `docs/moldes/MOLDE_BANCADA.md` §4. As 11 bancadas conferidas no navegador (computador e celular) com `ferramentas/conferir-bancadas.mjs`.
+  - [ ] **Controles na cena, sem botões +/−** nas bancadas novas (começa no AAS: espátula, temperatura do banho, braço do ATR arrastáveis, com teclado); depois levar o mesmo às bancadas antigas (espátula e estufa do Al(acac)₃ etc.).
+  - [ ] **Antigravity (fontes):** página da reta do eletrodo de vidro (≈ 59 mV/pH a 25 °C), hoje `[PENDENTE_FONTE: Skoog, cap. 23, página]` em `BancadaAlAcac.svelte` (fluxograma, etapa `calibrar`) e `al-acac3-bancada.json` (cartão `m-calibrar`).
 - **Orgânica** (3 briefings prontos + 2 novos)
-  - [ ] Síntese do AAS (`bancada-organica-sintese-aas.md`)
+  - [x] Síntese do AAS (25/12/2026, `emBreve`): falta o Gabriel conferir no navegador. CCD depois.
   - [ ] Extração ácido-base (`bancada-organica-extracao-acido-base.md`)
   - [ ] Condensação aldólica cruzada (`bancada-organica-aldolica-cruzada.md`)
   - [ ] Novo: esterificação de Fischer (acetato de isoamila), refluxo e destilação
@@ -49,6 +53,20 @@ Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a pr
 
 ## B2. Radar de eventos (ideia de 21/12/2026)
 - [ ] `docs/planos/RADAR_DE_EVENTOS.md`: página estática com congressos e encontros (SBQ Sul etc.), pontos no Lattes pelo edital UDESC como exemplo. Antes de construir: o Gabriel manda os links oficiais dos primeiros eventos.
+
+## B3. Ideias de 22–25/12/2026 (só plano; o Gabriel aprova antes)
+- [ ] Curadoria de pesquisas recentes: `docs/planos/CURADORIA_PESQUISAS.md` (nome da página a decidir).
+- [ ] "Cai em prova": frequência de cada tema em provas públicas (EUQ, concursos de químico), contada por nós, com `fonte` e `revisado` (inspiração: Provy).
+- [ ] Novos tipos no motor de questões: flashcard "lembrei / não lembrei" e de omitir palavra (nomenclatura IUPAC).
+- [ ] Caderno de erros / "Minha revisão" (primeiro no navegador; completo com login).
+- [ ] Dica socrática como primeiro passo das `dicas` (uma pergunta que faz olhar o modelo antes de explicar).
+- [ ] Formulário de equações por trilha, em KaTeX, cada uma com fonte e link para o módulo.
+- [ ] Prévia jogável na página inicial (pedaço do Montador de geometria).
+- [ ] Filtros da estante e da trilha no endereço (`?modulo=10`).
+- [ ] Galeria própria de grupos de ponto (simetria): coordenadas do PubChem/CCCBDB, aplicar a operação e ver os átomos trocarem; Otterbein só como link.
+- [ ] Espectro de emissão do elemento clicado na tabela, com dados do NIST ASD.
+- [ ] Página "Para além da sala de aula": pesquisa (IC), provas, programas, ferramentas, comunidade; cada item com link oficial e data de conferência.
+- [ ] Avaliar o BondSmith (MIT, desenho de estruturas e RMN, servidor MCP) para as ilustrações de moléculas.
 
 ## C. Dependem do Gabriel
 - Conferir no navegador os pilotos e equipamentos (lista no `PONTO_DE_PARADA.md`).

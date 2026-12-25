@@ -1,0 +1,38 @@
+---
+// sintese-aas.astro — Bancada O-2 do laboratório virtual:
+// síntese do ácido acetilsalicílico (AAS), teste de FeCl3, ponto de fusão e FTIR-ATR.
+// A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaAas from '../../components/lab/bancada/BancadaAas.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Síntese do AAS: a aspirina é pura?" descricao="Sintetize o ácido acetilsalicílico, recristalize e prove a pureza com FeCl₃, ponto de fusão e infravermelho (ATR).">
+  <div class="container pagina">
+  <h1>Síntese do AAS: a aspirina é pura?</h1>
+  <p class="texto">Acetilar o ácido salicílico, recristalizar e provar a pureza com FeCl₃, ponto de fusão e infravermelho.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaAas client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/sintese-aas-bancada.json</code> (<code>revisao: ia</code>). Receita: apostila QMC5230 da UFSC (2013), Exp. 13, p. 76–77; propriedades: CRC Handbook, 84ª ed. As constantes de conversão, perdas e depressão do PF são escolhas didáticas da simulação, sem fonte externa. Ligações: <a href={url('/equipamentos/ftir-michelson')}>FTIR por dentro</a>.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

@@ -23,4 +23,11 @@ export const gruposLaboratorio = [
       { slug: 'metais-asv', fig: 'voltametria', titulo: 'Metais-traço por voltametria', resumo: 'Deposite Cd, Pb e Cu e veja os picos a cada adição.', usa: 'Potenciostato', emBreve: true },
     ],
   },
+  {
+    area: 'Química Orgânica',
+    cor: 'estrutura',
+    bancadas: [
+      { slug: 'sintese-aas', fig: 'ftir', titulo: 'Síntese do AAS', resumo: 'Acetile, recristalize e prove a pureza com FeCl₃, PF e IV.', usa: 'Banho-maria, PF, FTIR-ATR', emBreve: true },
+    ],
+  },
 ];

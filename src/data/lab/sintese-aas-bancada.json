@@ -1,0 +1,145 @@
+{
+  "_leia": "Dados da bancada O-2 (síntese do ácido acetilsalicílico, AAS). Receita da apostila de Química Orgânica Experimental da UFSC (QMC5230, 2013, Exp. 13, p. 76–77), escrita com palavras próprias. Propriedades físicas do CRC. Constantes de 'simulacao' são escolhas didáticas do site, não dados da literatura. Tudo 'revisao': 'ia'.",
+  "fonte_geral": "UFSC, Departamento de Química, Apostila de Química Orgânica Experimental QMC5230 (2013), Experimento 13 'Síntese e purificação do ácido acetilsalicílico (AAS)', p. 76–77: 3 g de ácido salicílico seco + 5 mL de anidrido acético + 5 gotas de H2SO4 conc. ou H3PO4 85%, banho-maria 50–60 °C por 15 min, 50 mL de água gelada, Büchner, lavagem com água gelada; recristalização em EtOH/H2O (5–10 mL de etanol a 50–60 °C, água até turvar); teste com FeCl3 (≈ 20 mg + 3–5 gotas de FeCl3 alcoólico).",
+  "revisao": "ia",
+  "reagentes": {
+    "acido_salicilico": { "formula": "C7H6O3", "M_g_mol": 138.121, "pKa": 2.98, "pf_C": 158.6, "densidade_g_cm3": 1.443, "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., Physical Constants of Organic Compounds, nº 5990 (PDF p. 1247)", "revisao": "ia" },
+    "anidrido_acetico": { "formula": "C4H6O3", "M_g_mol": 102.089, "pe_C": 139.5, "densidade_g_mL": 1.082, "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., Physical Constants of Organic Compounds, nº 23", "revisao": "ia" },
+    "aas": { "formula": "C9H8O4", "M_g_mol": 180.158, "pKa": 3.48, "pf_C": 136, "nota_pf": "decompõe perto da fusão", "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., Physical Constants of Organic Compounds, nº 86 (PDF p. 1249)", "revisao": "ia" },
+    "acido_acetico": { "formula": "C2H4O2", "M_g_mol": 60.052, "fonte": "massas atômicas IUPAC/CIAAW (soma de 2 C, 4 H, 2 O)", "revisao": "ia" }
+  },
+  "protocolo": {
+    "massa_acido_salicilico_g": 3.0,
+    "volume_anidrido_mL": 5.0,
+    "gotas_catalisador": 5,
+    "catalisador": "H3PO4 85% (ou H2SO4 concentrado)",
+    "banho_C": [50, 60],
+    "tempo_min": 15,
+    "agua_gelada_mL": 50,
+    "etanol_recristalizacao_mL": [5, 10],
+    "teste_fecl3": "≈ 20 mg de amostra + 3 a 5 gotas de FeCl3 alcoólico; vermelho a violeta indica fenol livre (ácido salicílico)",
+    "fonte": "Apostila QMC5230 UFSC (2013), Exp. 13, p. 76–77",
+    "revisao": "ia"
+  },
+  "infravermelho": {
+    "_leia": "Faixas típicas de grupo, não o espectro medido do AAS. O espectro da bancada é esquemático: soma de bandas nessas posições, pesadas pela composição da amostra.",
+    "bandas": [
+      { "id": "oh-acido", "nome": "O–H de ácido carboxílico", "centro_cm": 3000, "largura_cm": 380, "faixa": "2500–3300 cm⁻¹, forte e larga", "em": ["aas", "sa"], "fonte": "McMurry, Química Orgânica, 7ª ed., Seç. 21.10, p. 823; Tab. 12.1, p. 425", "revisao": "ia" },
+      { "id": "oh-fenol", "nome": "O–H de fenol/álcool", "centro_cm": 3450, "largura_cm": 140, "faixa": "3400–3650 cm⁻¹, forte e larga", "em": ["sa"], "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 12.1, p. 425", "revisao": "ia" },
+      { "id": "co-ester", "nome": "C=O de éster", "centro_cm": 1735, "largura_cm": 22, "faixa": "≈ 1735 cm⁻¹", "em": ["aas"], "fonte": "McMurry, Química Orgânica, 7ª ed., Seç. 12.8, p. 429; Seç. 21.10, p. 823", "revisao": "ia" },
+      { "id": "co-acido", "nome": "C=O de ácido carboxílico", "centro_cm": 1710, "largura_cm": 24, "faixa": "≈ 1710 cm⁻¹", "em": ["aas", "sa"], "fonte": "McMurry, Química Orgânica, 7ª ed., Seç. 21.10, p. 823", "revisao": "ia" },
+      { "id": "anel", "nome": "C=C do anel aromático", "centro_cm": 1500, "largura_cm": 40, "faixa": "1450–1600 cm⁻¹, média", "em": ["aas", "sa"], "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 12.1, p. 425", "revisao": "ia" }
+    ],
+    "anidrido": { "bandas_cm": [1820, 1760], "fonte": "McMurry, Química Orgânica, 7ª ed., Seç. 21.10, p. 823", "revisao": "ia" },
+    "atr": { "fonte": "Skoog, Holler e Crouch, Princípios de Análise Instrumental, 5ª ed., cap. 16 (p. 352–357) e cap. 17 (p. 375–377)", "revisao": "ia" },
+    "revisao": "ia"
+  },
+  "simulacao": {
+    "_leia": "Constantes didáticas do site (não são da literatura): fixam quanto cada erro de bancada muda os dados para que a consequência apareça no gráfico, no teste de FeCl3, no PF e no IV.",
+    "fonte": "[PENDENTE_FONTE] escolhas didáticas do Chem Livre (simulação)",
+    "massa_vidro_relogio_g": 18.4127,
+    "tolerancia_massa_g": 0.15,
+    "incerteza_balanca_g": 0.0003,
+    "conversao_ideal": 0.97,
+    "conversao_sem_catalisador": 0.55,
+    "conversao_banho_frio": 0.7,
+    "fator_conversao_molhado": 0.9,
+    "recuperacao_isolamento": 0.86,
+    "perda_lavagem_quente": 0.7,
+    "perda_sem_resfriar": 0.82,
+    "recuperacao_recristalizacao": 0.8,
+    "sa_restante_apos_recristalizar": 0.05,
+    "hidrolise_fervura": 0.18,
+    "limiar_fecl3_fracao_sa": 0.005,
+    "depressao_pf_C_por_pct_sa": 1.6,
+    "faixa_pf_base_C": 1.0,
+    "faixa_pf_C_por_pct_sa": 0.45,
+    "ruido_ir": 0.012,
+    "ruido_ir_sem_contato": 0.03,
+    "revisao": "ia"
+  },
+  "residuos": {
+    "_leia": "Destinos genéricos; cada instituição tem sua norma (FISPQ e regulamento local mandam).",
+    "itens": [
+      { "id": "filtrado", "nome": "água-mãe da síntese (ácido acético, H₃PO₄, AAS e ácido salicílico dissolvidos)", "destino": "aquoso", "fonte": "[PENDENTE_FONTE] norma institucional de resíduos", "revisao": "ia" },
+      { "id": "recristal", "nome": "água-mãe da recristalização (etanol e água)", "destino": "organico", "fonte": "[PENDENTE_FONTE] norma institucional de resíduos", "revisao": "ia" },
+      { "id": "tubos", "nome": "tubos do teste de FeCl₃ (sal de ferro em etanol)", "destino": "metais", "fonte": "[PENDENTE_FONTE] norma institucional de resíduos", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Fichas GHS no PubChem; a FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "ácido salicílico", "formula": "C7H6O3", "cid": 338, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/338#section=GHS-Classification", "pictogramas": ["GHS05", "GHS07", "GHS08"], "palavra": "Perigo" },
+      { "nome": "anidrido acético", "formula": "(CH3CO)2O", "cid": 7918, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7918#section=GHS-Classification", "pictogramas": ["GHS02", "GHS05", "GHS06"], "palavra": "Perigo" },
+      { "nome": "ácido fosfórico 85%", "formula": "H3PO4", "cid": 1004, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004#section=GHS-Classification", "pictogramas": ["GHS05"], "palavra": "Perigo" },
+      { "nome": "etanol", "formula": "C2H5OH", "cid": 702, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702#section=GHS-Classification", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo" },
+      { "nome": "cloreto de ferro(III)", "formula": "FeCl3", "cid": 24380, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24380#section=GHS-Classification", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo" },
+      { "nome": "ácido acetilsalicílico (produto)", "formula": "C9H8O4", "cid": 2244, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/2244#section=GHS-Classification", "pictogramas": ["GHS07"], "palavra": "Atenção" }
+    ],
+    "fonte": "PubChem (GHS Classification de cada CID)",
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Medidas das peças novas desta bancada. Peças sem norma ficam em proporção aproximada.",
+    "banho_maria": { "diametro_mm": 90, "altura_max_mm": 125, "parede_min_mm": 1.2, "fonte": "ISO 3819 (béquer forma baixa, 600 mL: Ø 90 × 125 mm)", "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba de aço genérica; só serve como destino errado de resíduo", "proporcao_aproximada": true, "revisao": "ia" },
+    "aparelhos": { "fonte": "[PENDENTE_FONTE] aparelho de ponto de fusão e FTIR-ATR de bancada genéricos, proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Os 4 quadros da parede: curto na cena, texto inteiro ao tocar.",
+    "itens": [
+      { "alvo": "quadro-1", "titulo": "A acetilação", "curto": "O –OH do fenol ataca a carbonila do anidrido; sai acetato, um bom grupo abandonador. O ácido só acelera.", "texto": "O ácido salicílico tem um –OH ligado ao anel (fenol). Com o catalisador ácido, a carbonila do anidrido acético fica mais eletrofílica; o oxigênio do fenol a ataca e forma um intermediário tetraédrico.\nO intermediário se desfaz expulsando acetato, que é um grupo abandonador melhor que o –OH de um ácido acético. Por isso se usa anidrido e não ácido acético.\n$\\ce{HOC6H4COOH + (CH3CO)2O ->[H+] CH3COOC6H4COOH + CH3COOH}$", "fonte": "McMurry, Química Orgânica, 7ª ed., p. 789–793 e 807; Bruice, Fundamentos de Química Orgânica, p. 410–411", "revisao": "ia" },
+      { "alvo": "quadro-2", "titulo": "Limitante e rendimento", "curto": "3 g de ácido salicílico são 21,7 mmol; 5 mL de anidrido são 53 mmol. O limitante é o ácido salicílico.", "texto": "$n = m/M$ para o sólido e $n = \\rho V / M$ para o líquido. Com 3,0 g de ácido salicílico (138,12 g/mol) e 5,0 mL de anidrido (1,082 g/mL; 102,09 g/mol), há 21,7 mmol contra 53,0 mmol.\nA reação é 1 : 1, então o ácido salicílico limita e a massa teórica é 21,7 mmol × 180,16 g/mol ≈ 3,91 g de AAS.\nO excesso de anidrido é destruído pela água gelada: $\\ce{(CH3CO)2O + H2O -> 2 CH3COOH}$.", "fonte": "CRC 84ª ed. (nº 5990, 23 e 86); receita da apostila QMC5230 UFSC (2013), p. 76", "revisao": "ia" },
+      { "alvo": "quadro-3", "titulo": "Fe³⁺ e o fenol", "curto": "O Fe³⁺ forma um complexo violeta com fenóis. O AAS não tem –OH fenólico livre: o teste fica amarelo.", "texto": "O ácido salicílico, como a maioria dos fenóis, forma com Fe(III) um complexo de cor forte, do vermelho ao violeta. No AAS o –OH do anel virou éster (–OCOCH₃), então não há fenol livre para se ligar ao ferro.\nSe o tubo do produto ficar violeta, sobrou ácido salicílico: acetilação incompleta ou hidrólise do AAS durante o isolamento (umidade, calor com água).", "fonte": "Apostila QMC5230 UFSC (2013), Exp. 13, item 3.3, p. 77", "revisao": "ia" },
+      { "alvo": "quadro-4", "titulo": "O IV denuncia", "curto": "Éster C=O em ≈ 1735 cm⁻¹ só no AAS; O–H de fenol em 3400–3650 cm⁻¹ só no ácido salicílico.", "texto": "No infravermelho, cada grupo absorve numa faixa típica. O AAS tem duas carbonilas: a do éster (≈ 1735 cm⁻¹) e a do ácido (≈ 1710 cm⁻¹). O ácido salicílico não tem a do éster, mas tem o O–H do fenol (3400–3650 cm⁻¹).\nNo ATR, a amostra é prensada sobre um cristal; a luz IV reflete por dentro dele e uma onda evanescente penetra poucos micrômetros na amostra. Sem pressão do braço, não há contato e o espectro sai só com ruído.", "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 12.1 (p. 425), Seç. 12.8 (p. 429), Seç. 21.10 (p. 823); Skoog, Princípios de Análise Instrumental, 5ª ed., cap. 16–17", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões de prever: 2 de metodologia e 1 de teoria. O dado do aluno entra pela tela.",
+    "cartoes": [
+      {
+        "id": "m-anidrido",
+        "tipo": "metodologia",
+        "pergunta": "Por que a receita usa anidrido acético e não ácido acético?",
+        "cenarios": [
+          { "texto": "Porque o anidrido é mais barato e menos perigoso.", "correto": false, "porque": "Não é: o anidrido é corrosivo, tóxico por inalação e inflamável; ele é escolhido pela reatividade." },
+          { "texto": "Porque o grupo que sai do anidrido (acetato) é um abandonador muito melhor que o –OH do ácido acético.", "correto": true, "porque": "Na escada de reatividade dos derivados de ácido, o anidrido fica acima do ácido e do éster: a reação vai até o fim em 15 minutos." },
+          { "texto": "Porque o ácido acético não tem carbonila.", "correto": false, "porque": "Tem: CH₃COOH também tem C=O; o problema é o grupo abandonador." }
+        ],
+        "explicacao": "Uma substituição nucleofílica acílica só avança se o grupo que sai for estável. Acetato (base fraca, conjugada de um ácido de pKa ≈ 4,8) sai bem; HO⁻ (base forte) sai mal. Fonte: McMurry, 7ª ed., p. 789–793.",
+        "fonte": "McMurry, Química Orgânica, 7ª ed., p. 789–793",
+        "revisao": "ia"
+      },
+      {
+        "id": "m-fervura",
+        "tipo": "metodologia",
+        "pergunta": "Um colega recristalizou o AAS fervendo-o em água por 20 minutos. O teste de FeCl₃ do cristal dele ficou violeta. Por quê?",
+        "cenarios": [
+          { "texto": "A água fervente hidrolisou parte do éster e regenerou ácido salicílico.", "correto": true, "porque": "Éster + água, com calor, volta a ácido + fenol: o –OH fenólico livre reage com o Fe³⁺." },
+          { "texto": "O FeCl₃ estava velho.", "correto": false, "porque": "O mesmo frasco dá amarelo com o AAS puro; a diferença está na amostra." },
+          { "texto": "A água deixou o AAS mais puro, e o violeta é do AAS.", "correto": false, "porque": "O AAS não tem fenol livre; ele não dá violeta." }
+        ],
+        "explicacao": "Por isso a receita dissolve com o mínimo de etanol morno (50–60 °C) e só depois junta água até turvar, sem ferver. A hidrólise libera ácido salicílico e ácido acético (cheiro de vinagre) e baixa o ponto de fusão.",
+        "fonte": "Apostila QMC5230 UFSC (2013), Exp. 13, p. 76–77",
+        "revisao": "ia"
+      },
+      {
+        "id": "t-economia",
+        "tipo": "teoria",
+        "pergunta": "Dos dois grupos acetila do anidrido, quantos acabam no AAS?",
+        "cenarios": [
+          { "texto": "Os dois.", "correto": false, "porque": "O AAS tem um só grupo acetila (–OCOCH₃)." },
+          { "texto": "Só um; o outro sai como ácido acético.", "correto": true, "porque": "Metade do anidrido vira subproduto: a economia atômica da reação é menor que 100%." },
+          { "texto": "Nenhum: o acetil vem do catalisador.", "correto": false, "porque": "O H₃PO₄ só acelera; não fornece átomos ao produto." }
+        ],
+        "explicacao": "Economia atômica = M(produto) ÷ soma das M dos reagentes = 180,16 ÷ (138,12 + 102,09) ≈ 75%. Os outros 25% da massa saem como ácido acético. Fonte: McMurry, 7ª ed., p. 807.",
+        "fonte": "McMurry, Química Orgânica, 7ª ed., p. 807",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  }
+}

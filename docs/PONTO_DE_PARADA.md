@@ -1,6 +1,6 @@
 # Ponto de parada — Chem Livre
 
-> Atualizado em: 21/12/2026 (tarde) · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar. Índice das referências: `docs/LEIA_PRIMEIRO.md`.
+> Atualizado em: 25/12/2026 · Leia no início de cada sessão e atualize (≤ 30 linhas) ao terminar. Índice das referências: `docs/LEIA_PRIMEIRO.md`.
 
 ## Estado atual
 - Site no ar em https://chemlivre.com.br (base '/', CNAME). Inorgânica: 16 módulos e bancadas 1–4 publicados e aprovados.
@@ -9,11 +9,12 @@
 
 ## Sessão única (20/12/2026): plano em `docs/planos/SESSAO_UNICA.md` (marcações `[x]`/`[!]` ali; um commit local por tarefa, sem push)
 - **Bloco 0 e Bloco 1 (equipamentos) feitos** e testados (3039 testes, build ok): `FimDoEquipamento` + visor de λ; FTIR (curso 4×); CG (monitor em pé); pHmetro (6 frascos, CAL, lupa, condutividade Moore p. 398); EM (5 espectros NIST WebBook, picos clicáveis).
-- **Gabriel conferir no navegador:** equipamentos 1.2–1.5; licença NIST (SRD 69, só picos principais com citação em `/creditos`); atribuições dos fragmentos.
+- **Gabriel conferir no navegador:** equipamentos 1.2–1.5; licença NIST (SRD 69, só picos principais com citação em `/creditos`); atribuições dos fragmentos. Também: pilotos 4.3–4.6 no navegador; Analítica Calibração (padrões arrastáveis?); pendências Fase 5 `[!]`.
 - **Blocos 2–4 feitos:** Termo ≥44 px; `status-projeto` lê as 7 trilhas; auditoria + `Regua.svelte`; pilotos Bioquímica 3, Orgânica 4, QG 2, CG. Molde: `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`.
-- **Gabriel conferir:** pilotos 4.3–4.6 no navegador; Analítica Calibração (padrões arrastáveis?); pendências Fase 5 `[!]`.
 
 ## Próximo passo exato
+- **Próxima tarefa (sessão nova): bancada de extração ácido-base** (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a AAS sobre as peças comuns (`docs/moldes/MOLDE_BANCADA.md` §3–4).
+- **Peças comuns das bancadas (25/12, commit local sem push):** cena, motor, janela, demonstração, quadros, CSV e CSS num lugar só (≈ 3 mil linhas a menos); `pecasAlAcac*` → `phmetroPia.ts`/`titulacaoLogica.ts`. 3130 testes e build ok; janelas e rótulos iguais aos de antes nas 11 bancadas. **Bancada O-2 AAS (25/12, commit local sem push)**, 19 etapas, `emBreve`: **Gabriel conferir** no navegador. CCD depois.
 - **Refeitos pelo molde (20–21/12), sem push:** Orgânica 1 (`Estrutura.astro`/ReShiki), 2 (`IsomerosENomes`), 3; QG 1, 3, 4; FQ 1–4; Bioquímica 1–2; Instrumental (voltametria, CLAE, AA). Peças: `FichaSvg`, `TermometroSvg`, `PistaoSvg`. Auditoria UX 21/12 (`docs/revisoes/auditoria-ux.md`, 198 achados): `nested-interactive`, foco SVG, tabela rolável e alvos corrigidos. Lista: `docs/planos/PROXIMAS_TAREFAS.md`.
 - **Fontes (21/12, placar final):** resolução reduziu `[PENDENTE_FONTE]` de 1.157 para **460 linhas em `src/`** (-697; 172 arquivos, 88 zerados) e de 726 para **266 linhas em `src/data/`** (-460; 42 arquivos, 23 zerados), mais desbloqueio do M4. **3070/3070 testes passando** (107 arquivos).
 - **Feito 21/12 (sem commit ainda):** botões/`Passo` da `estatistica-analitica` trocados por alças arrastáveis (viés e s no desenho), `Regua` e `FichaSvg`; `Passo.svelte` ficou sem uso. **M4 iniciado:** `src/data/analitica-qualitativa.json` (só sulfetos/K1K2/pH de grupo, com fonte) + `src/lib/analitica-qualitativa.ts` com 7 testes (3070/3070 ok). Janela estreita: com Kps do ZnS-β, ZnS já precipita em pH ≈ 0,7 (contrato dizia pH 0,5).
