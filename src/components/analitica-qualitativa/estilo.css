@@ -1,0 +1,34 @@
+/* Peças comuns do módulo Análise qualitativa. As cores --aq-* são cores químicas reais (soluções, sólidos, chama);
+   cada uma aparece sempre com o nome escrito. O resto usa os tokens da marca. */
+.aq {
+  --aq-branco: #F7F7F2; --aq-preto: #23211F; --aq-amarelo: #F2C200; --aq-amarelo-palido: #F6E9A6; --aq-alaranjado: #F0A000;
+  --aq-verde: #5FA98A; --aq-rosa: #EFA9A0; --aq-cinza: #6A6A6A; --aq-ferro: #9A4A22; --aq-azul-claro: #A9D3EE; --aq-azul-intenso: #2338A8;
+  --aq-sangue: #9E1020; --aq-marrom: #6B3E1D; --aq-agua: #CFE3F5;
+  --aq-lilas: #B58BE0; --aq-vermelho: #EE5A26; --aq-carmesim: #C4123A; --aq-maca: #86C440;
+  display: grid; gap: var(--espaco-3); min-width: 0;
+}
+.aq svg { width: 100%; height: auto; max-width: 42rem; margin-inline: auto; display: block; user-select: none; -webkit-user-select: none; }
+.aq .r { font-size: 10px; fill: var(--texto-secundario); pointer-events: none; }
+.aq .rb { font-size: 11px; font-weight: 600; fill: var(--texto); pointer-events: none; }
+.aq .vidro { fill: var(--destaque-suave); fill-opacity: 0.35; stroke: var(--texto); stroke-width: 1.8; stroke-linejoin: round; }
+.aq .contorno { fill: none; stroke: var(--texto); stroke-width: 1.8; stroke-linejoin: round; }
+.aq .reflexo { stroke: var(--aq-branco); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
+.aq .metal { fill: var(--superficie); stroke: var(--texto); stroke-width: 1.6; }
+.aq .madeira { fill: var(--borda); stroke: var(--texto-secundario); stroke-width: 1; }
+.aq .solido { stroke: var(--texto-secundario); stroke-width: 0.8; transition: height 0.5s ease, y 0.5s ease; }
+.aq .liquido { transition: y 0.5s ease, height 0.5s ease, fill 0.5s ease; }
+.aq .toque { fill: transparent; cursor: grab; touch-action: none; }
+.aq .toque.preso { cursor: grabbing; }
+.aq .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: -2px; }
+.aq .alvo { fill: none; stroke: var(--destaque); stroke-width: 2; stroke-dasharray: 4 3; pointer-events: none; }
+.aq .volta { transition: transform 0.35s ease; }
+.aq .gota { animation: aq-cai 0.45s ease-in forwards; }
+@keyframes aq-cai { from { transform: translateY(-26px); opacity: 1; } to { transform: translateY(26px); opacity: 0; } }
+.aq .bolha { animation: aq-sobe 1.3s ease-in infinite; }
+@keyframes aq-sobe { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(-34px); opacity: 0; } }
+.aq .msg { margin: 0; min-height: 3.9em; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); padding: var(--espaco-2) var(--espaco-3); border-left: 3px solid var(--area); background: var(--area-suave); color: var(--texto); }
+@media (max-width: 520px) { .aq .r { font-size: 11.5px; } .aq .rb { font-size: 12.5px; } .aq .msg { min-height: 5.2em; } }
+@media (prefers-reduced-motion: reduce) {
+  .aq .solido, .aq .liquido, .aq .volta { transition: none; }
+  .aq .gota { display: none; } .aq .bolha { animation: none; }
+}

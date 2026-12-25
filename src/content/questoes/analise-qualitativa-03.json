@@ -1,0 +1,59 @@
+{
+  "tipo": "arrastar",
+  "enunciado": "Após separar os precipitados e sobrenadantes de uma amostra aquosa desconhecida, o laboratório registrou quatro observações confirmatórias. Associe cada comportamento experimental ao cátion correspondente.",
+  "itens": [
+    {
+      "id": "obs_agua_quente",
+      "texto": "O cloreto branco dissolve-se ao aquecer em água fervente e gera precipitado amarelo de cromato ao receber \\ce{CrO4^2-}"
+    },
+    {
+      "id": "obs_nh3_escurece",
+      "texto": "O cloreto branco escurece para massa cinza-escura com \\ce{NH3} aquosa, formando \\ce{Hg(l)} metálico preto e \\ce{HgNH2Cl(s)} branco"
+    },
+    {
+      "id": "obs_naoh_excesso",
+      "texto": "O hidróxido branco gelatinoso redissolve-se em excesso de \\ce{NaOH}, formando o hidroxicomplexo anfótero solúvel \\ce{[M(OH)4]^2-}"
+    },
+    {
+      "id": "obs_scn_vermelho",
+      "texto": "Em meio ácido, produz coloração vermelho-sangue intensa em solução ao reagir com tiocianato (\\ce{SCN-})"
+    }
+  ],
+  "alvos": [
+    {
+      "id": "pb2",
+      "texto": "\\ce{Pb^2+} (Grupo I)"
+    },
+    {
+      "id": "hg22",
+      "texto": "\\ce{Hg2^2+} (Grupo I)"
+    },
+    {
+      "id": "zn2",
+      "texto": "\\ce{Zn^2+} (Grupo III)"
+    },
+    {
+      "id": "fe3",
+      "texto": "\\ce{Fe^3+} (Grupo III)"
+    }
+  ],
+  "resposta": {
+    "obs_agua_quente": "pb2",
+    "obs_nh3_escurece": "hg22",
+    "obs_naoh_excesso": "zn2",
+    "obs_scn_vermelho": "fe3"
+  },
+  "dicas": [
+    "Dos três cloretos do Grupo I (\\ce{AgCl}, \\ce{Hg2Cl2} e \\ce{PbCl2}), apenas um aumenta expressivamente a solubilidade em água a 100 °C.",
+    "Na ação da amônia sobre o calomelano (\\ce{Hg2Cl2}), o mercúrio(I) sofre desproporcionamento redox em mercúrio(0) e mercúrio(II).",
+    "Compare a fórmula do hidroxicomplexo com carga $2-$ (\\ce{[Zn(OH)4]^2-}) com a reação colorimétrica clássica de \\ce{Fe^3+} com \\ce{SCN-}."
+  ],
+  "resolucao": "Cada observação identifica inequivocamente um cátion: \\ce{PbCl2} tem solubilidade sensível à temperatura (0,66% m/m a 0 °C contra 3,42% m/m a 100 °C no CRC) e, uma vez extraído a quente, confirma-se como \\ce{PbCrO4} amarelo ($K_{ps} = 3 \\times 10^{-13}$); \\ce{Hg2Cl2} desproporciona em \\ce{NH3} aquosa gerando \\ce{Hg(l)} preto finamente dividido misturado ao \\ce{HgNH2Cl(s)} branco; \\ce{Zn(OH)2} é um hidróxido anfótero que se dissolve em excesso de \\ce{OH-} formando \\ce{[Zn(OH)4]^2-} ($\\log \\beta_4 = 15{,}5$); e \\ce{Fe^3+} coordena \\ce{SCN-} em meio ácido originando o complexo solúvel vermelho-sangue \\ce{[Fe(SCN)(H2O)5]^2+} ($K_f = 1{,}05 \\times 10^3$), enquanto o hidróxido \\ce{Fe(OH)3} não é anfótero e permanece insolúvel em \\ce{NaOH}.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins e Jones, Princípios de Química, 2002, Seção 11.16, p. 593–594 (Fig. 11.23); Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., 2005, Seção 21.13, p. 640; Miessler, 5ª ed., p. 349 [Fe(SCN)(H₂O)₅]²⁺; Skoog, 8ª ed., Seção 13F, p. 364–365, e Apêndices 2 e 4, p. A-7, A-8 e A-11",
+    "dados": "Solubilidade térmica do PbCl₂: CRC Handbook, p. 8-116 (PDF p. 1310); Kps(PbCrO₄) = 3×10⁻¹³ e log β₄([Zn(OH)₄]²⁻) = 15,5: Skoog Ap. 2 e 4, p. A-7 e A-11; Kf([Fe(SCN)]²⁺) = 1,05×10³: Skoog p. 364"
+  },
+  "modulo": "analise-qualitativa",
+  "revisao": "ia"
+}

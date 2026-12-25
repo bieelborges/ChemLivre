@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Ao iniciar a análise qualitativa de uma solução contendo cátions de todos os cinco grupos analíticos (\\ce{Ag+}, \\ce{Cu^2+}, \\ce{Fe^3+}, \\ce{Ba^2+} e \\ce{Na+}), um estudante pula os Grupos I, II e III e adiciona solução de \\ce{(NH4)2CO3} logo na primeira etapa. Qual erro químico inviabiliza a análise nesse procedimento?",
+  "alternativas": [
+    {
+      "texto": "O íon carbonato não é seletivo e precipita simultaneamente cátions dos Grupos I, II, III e IV como carbonatos, carbonatos básicos ou hidróxidos, gerando uma mistura sólida indecifrável.",
+      "correta": true,
+      "porque": "Correto. Como destaca Skoog (Seção 30A.3, p. 920), carbonatos são precipitantes pouco seletivos que exigem separações prévias: além de \\ce{BaCO3} ($K_{ps} = 5{,}0 \\times 10^{-9}$), o meio alcalino de \\ce{CO3^2-} precipita \\ce{Ag2CO3} ($8{,}1 \\times 10^{-12}$), \\ce{Fe(OH)3} ($2 \\times 10^{-39}$) e espécies básicas de cobre, inviabilizando o isolamento por grupos."
+    },
+    {
+      "texto": "O carbonato de amônio torna o meio fortemente ácido e dissolve o \\ce{AgCl} antes mesmo que a prata possa ser precipitada.",
+      "correta": false,
+      "porque": "Incorreto por dois motivos: primeiro, soluções de \\ce{(NH4)2CO3} não são fortemente ácidas (o carbonato é base de Brønsted com $pK_{a2}(\\ce{H2CO3}) = 10{,}33$ e $pK_a(\\ce{NH4+}) = 9{,}25$, mantendo pH básico); segundo, nem sequer foi adicionado cloreto antes, logo não há \\ce{AgCl} formado."
+    },
+    {
+      "texto": "O íon \\ce{CO3^2-} reduz imediatamente o \\ce{Cu^2+} e o \\ce{Fe^3+} a metais elementares, impedindo que precipitem como sulfetos nas etapas seguintes.",
+      "correta": false,
+      "porque": "Incorreto. O íon carbonato não é um agente redutor capaz de reduzir \\ce{Cu^2+} ou \\ce{Fe^3+} a metal zero; o problema real é a precipitação prematura e simultânea de carbonatos e hidróxidos pouco solúveis."
+    },
+    {
+      "texto": "O reagente precipita exclusivamente o \\ce{Na+} como \\ce{Na2CO3}, contaminando o sobrenadante do Grupo V com os cátions alcalino-terrosos.",
+      "correta": false,
+      "porque": "Incorreto. O \\ce{Na2CO3} é altamente solúvel em água (CRC Solubility Chart, p. 8-117), razão pela qual o \\ce{Na+} permanece no sobrenadante até o Grupo V; quem precipita com \\ce{CO3^2-} são os cátions alcalino-terrosos (\\ce{Ba^2+}) e quase todos os metais pesados e de transição dos grupos anteriores."
+    }
+  ],
+  "dicas": [
+    "Consulte os valores de $K_{ps}$ dos carbonatos e hidróxidos de cátions como \\ce{Ag+}, \\ce{Fe^3+}, \\ce{Cu^2+} e \\ce{Ba^2+}: apenas \\ce{BaCO3} tem $K_{ps}$ baixo?",
+    "Lembre-se do efeito do pH de uma solução de carbonato ($\\ce{CO3^2-}$ + \\ce{H2O} <=> \\ce{HCO3-} + \\ce{OH-}$) sobre cátions de carga elevada como \\ce{Fe^3+}.",
+    "A marcha analítica funciona de agentes mais seletivos (como \\ce{Cl-} e \\ce{H2S} em pH controlado) para agentes menos seletivos (como \\ce{CO3^2-})."
+  ],
+  "resolucao": "Na marcha sistemática de cátions, a ordem dos reagentes segue uma hierarquia de seletividade decrescente. O íon carbonato (\\ce{CO3^2-}) forma sais insolúveis ou hidróxidos/carbonatos básicos com praticamente todos os cátions metálicos, exceto os metais alcalinos e o íon amônio (Skoog, Seção 30A.3, p. 920). Se \\ce{(NH4)2CO3} for adicionado à amostra original antes de remover o Grupo I (\\ce{Cl-}), o Grupo II (\\ce{H2S} em meio ácido) e o Grupo III (\\ce{S^2-}/\\ce{OH-} em meio básico), \\ce{Ag+}, \\ce{Cu^2+}, \\ce{Fe^3+} e \\ce{Ba^2+} precipitam juntos no mesmo tubo, destruindo o esquema de separação por grupos.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 30A.3, p. 920, e Apêndice 2, p. A-7 a A-8; CRC Handbook, p. 8-43 e p. 8-117",
+    "dados": "Kps (25 °C) de Skoog Apêndice 2: Ag₂CO₃ 8,1×10⁻¹², BaCO₃ 5,0×10⁻⁹, Fe(OH)₃ 2×10⁻³⁹; pKa₂(H₂CO₃) = 10,33 e pKa(NH₄⁺) = 9,25 de CRC p. 8-43"
+  },
+  "modulo": "analise-qualitativa",
+  "revisao": "ia"
+}

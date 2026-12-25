@@ -1,0 +1,69 @@
+{
+  "tipo": "diagrama",
+  "enunciado": "Durante a inspeção qualitativa de um efluente sintético contendo cinco cátions (\\ce{Ag+}, \\ce{Cu^2+}, \\ce{Zn^2+}, \\ce{Ba^2+} e \\ce{Na+}), um analista aplica a marcha sistemática clássica em ordem rigorosa, centrifugando e recolhendo o sobrenadante após cada etapa. Preencha as lacunas do fluxograma com a fase sólida ou o teste diagnóstico esperado em cada ponto.",
+  "lacunas": [
+    {
+      "rotulo": "Etapa 1 — Adição de HCl diluído (Grupo I): sólido branco recolhido na centrífuga",
+      "opcoes": [
+        "AgCl (branco)",
+        "CuCl₂ (verde)",
+        "BaCl₂ (branco)",
+        "Nenhum precipitado"
+      ],
+      "correta": "AgCl (branco)"
+    },
+    {
+      "rotulo": "Etapa 2 — Sobrenadante 1 ajustado a pH 0,5 com H₂S/tioacetamida (Grupo II): sólido isolado",
+      "opcoes": [
+        "CuS (preto)",
+        "ZnS (branco)",
+        "BaS (branco)",
+        "CuS e ZnS coprecipitados"
+      ],
+      "correta": "CuS (preto)"
+    },
+    {
+      "rotulo": "Etapa 3 — Sobrenadante 2 tamponado com NH₃/NH₄⁺ em pH 9 + H₂S (Grupo III): sólido isolado",
+      "opcoes": [
+        "ZnS (branco)",
+        "BaCO₃ (branco)",
+        "Na₂S (incolor)",
+        "Nenhum precipitado"
+      ],
+      "correta": "ZnS (branco)"
+    },
+    {
+      "rotulo": "Etapa 4 — Sobrenadante 3 tratado com (NH₄)₂CO₃ em meio amoniacal (Grupo IV): sólido isolado",
+      "opcoes": [
+        "BaCO₃ (branco)",
+        "Na₂CO₃ (branco)",
+        "Ba(OH)₂ (branco)",
+        "ZnCO₃ (branco)"
+      ],
+      "correta": "BaCO₃ (branco)"
+    },
+    {
+      "rotulo": "Etapa 5 — Sobrenadante final (Grupo V): ensaio confirmatório direto para o cátion restante",
+      "opcoes": [
+        "Ensaio de chama amarelo intenso",
+        "Precipitação de NaCl com HCl concentrado",
+        "Precipitação de Na₂S em meio básico",
+        "Formação de NaOH insolúvel em excesso de base"
+      ],
+      "correta": "Ensaio de chama amarelo intenso"
+    }
+  ],
+  "dicas": [
+    "Na Etapa 1, apenas cloretos de baixíssimo $K_{ps}$ precipitam com HCl diluído; \\ce{CuCl2} e \\ce{BaCl2} são solúveis em água.",
+    "Em pH 0,5 (Etapa 2), a concentração de \\ce{S^2-} livre é baixa o bastante para precipitar \\ce{CuS} ($K_{ps} = 8 \\times 10^{-37}$), mas insuficiente para atingir o $K_{ps}$ de \\ce{ZnS}.",
+    "Após remover \\ce{Zn^2+} em meio básico de sulfeto (Etapa 3), restam apenas \\ce{Ba^2+} (alcalino-terroso, precipita como carbonato) e \\ce{Na+} (solúvel em todos os grupos)."
+  ],
+  "resolucao": "A sequência correta isola um cátion por grupo: (1) \\ce{HCl} diluído precipita \\ce{AgCl} branco ($K_{ps} = 1{,}82 \\times 10^{-10}$), deixando \\ce{Cu^2+}, \\ce{Zn^2+}, \\ce{Ba^2+} e \\ce{Na+} em solução; (2) em pH 0,5 com \\ce{H2S}, somente \\ce{CuS} ($K_{ps} = 8 \\times 10^{-37}$) ultrapassa o produto de solubilidade e precipita como sólido preto; (3) elevar o pH a 9 com tampão \\ce{NH3/NH4+} eleva $[\\ce{S^2-}]$ em muitas ordens de grandeza e precipita \\ce{ZnS} branco ($K_{ps} = 2 \\times 10^{-25}$ a $3 \\times 10^{-23}$); (4) \\ce{(NH4)2CO3} precipita \\ce{BaCO3} branco ($K_{ps} = 5{,}0 \\times 10^{-9}$); (5) \\ce{Na+} permanece no sobrenadante do Grupo V e é confirmado pela emissão amarela característica do dubleto D em 589,0 e 589,6 nm no ensaio de chama.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 30A, p. 918–921, Tabela 30.3, p. 920; Seção 24D, p. 745; Atkins e Jones, Princípios de Química, 2002, Seção 11.16, p. 593–595",
+    "dados": "Kps (25 °C) de Skoog Apêndice 2, p. A-7 e A-8 (AgCl 1,82×10⁻¹⁰; CuS 8×10⁻³⁷; ZnS 2×10⁻²⁵ α / 3×10⁻²³ β; BaCO₃ 5,0×10⁻⁹); linhas D do Na (589,0 e 589,6 nm): Skoog p. 745"
+  },
+  "modulo": "analise-qualitativa",
+  "revisao": "ia"
+}

@@ -1,0 +1,39 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma solução aquosa incolor obtida pela dissolução de um único sal de sódio apresenta três respostas experimentais: (i) não libera gás nem efervescência ao receber \\ce{HCl} diluído; (ii) forma um precipitado branco denso quando tratada com \\ce{BaCl2} em meio neutro; e (iii) esse precipitado branco permanece insolúvel após adição de \\ce{HNO3} diluído. Qual ânion está presente na amostra?",
+  "alternativas": [
+    {
+      "texto": "Sulfato (\\ce{SO4^2-})",
+      "correta": true,
+      "porque": "Correto. O íon \\ce{SO4^2-} não gera gás com \\ce{HCl} e forma \\ce{BaSO4} branco ($K_{ps} = 1{,}1 \\times 10^{-10}$ no Skoog; $1{,}08 \\times 10^{-10}$ no CRC). Como o \\ce{HSO4-} é um ácido moderadamente forte ($pK_{a2}(\\ce{H2SO4}) = 1{,}99$ no CRC), a protonação em \\ce{HNO3} diluído é fraca demais para deslocar o equilíbrio de solubilidade de modo apreciável, mantendo o \\ce{BaSO4} insolúvel."
+    },
+    {
+      "texto": "Fosfato (\\ce{PO4^3-})",
+      "correta": false,
+      "porque": "Incorreto. Embora o fosfato também não libere gás com \\ce{HCl} e forme precipitado branco de \\ce{Ba3(PO4)2} em meio neutro/alcalino, o \\ce{PO4^3-} é base conjugada de ácido muito fraco ($pK_{a3} = 12{,}32$ no CRC), de modo que \\ce{HNO3} diluído protona o ânion e redissolve completamente o precipitado."
+    },
+    {
+      "texto": "Carbonato (\\ce{CO3^2-})",
+      "correta": false,
+      "porque": "Incorreto por duas evidências: primeiro, \\ce{CO3^2-} reage imediatamente com \\ce{HCl} diluído liberando bolhas de \\ce{CO2(g)}; segundo, o \\ce{BaCO3} ($K_{ps} = 5{,}0 \\times 10^{-9}$) dissolve-se facilmente em \\ce{HNO3} diluído com efervescência."
+    },
+    {
+      "texto": "Nitrato (\\ce{NO3-})",
+      "correta": false,
+      "porque": "Incorreto. O nitrato de bário, \\ce{Ba(NO3)2}, é um sal solúvel em água ($K_{sp} = 4{,}64 \\times 10^{-3}$ no CRC), portanto a adição de \\ce{BaCl2} não produz nenhum precipitado."
+    }
+  ],
+  "dicas": [
+    "O ensaio (i) com \\ce{HCl} diluído elimina imediatamente ânions de ácidos voláteis ou instáveis que liberam gases (como \\ce{CO2}, \\ce{SO2} ou \\ce{H2S}).",
+    "Tanto \\ce{BaSO4}, quanto \\ce{BaCO3} e \\ce{Ba3(PO4)2} são brancos em meio neutro/alcalino; o que decide o teste (iii) é a força ácida do ácido conjugado do ânion.",
+    "Compare $pK_{a2}(\\ce{H2SO4}) = 1{,}99$ com $pK_{a3}(\\ce{H3PO4}) = 12{,}32$: qual dos dois ânions é facilmente protonado pelo \\ce{HNO3} diluído?"
+  ],
+  "resolucao": "A ausência de desprendimento gasoso com \\ce{HCl} diluído descarta \\ce{CO3^2-} (que liberaria \\ce{CO2(g)}). A precipitação com \\ce{BaCl2} descarta \\ce{NO3-}, cujo sal de bário é solúvel. Entre os sais brancos de bário pouco solúveis, \\ce{Ba3(PO4)2} (e \\ce{BaCO3}) dissolvem-se em \\ce{HNO3} diluído porque \\ce{PO4^3-} ($pK_{a3} = 12{,}32$) e \\ce{CO3^2-} ($pK_{a2} = 10{,}33$) são bases fortes o suficiente para serem protonadas por \\ce{H3O+}. Já \\ce{BaSO4} ($K_{ps} = 1{,}1 \\times 10^{-10}$) resiste ao \\ce{HNO3} diluído porque \\ce{SO4^2-} é uma base muito fraca ($pK_{a2} = 1{,}99$), tornando a dissolução desprezível (CRC Solubility Chart, p. 8-115; Skoog, p. 285 e A-8).",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 11A, p. 285–286, e Apêndices 2 e 3, p. A-7 a A-10; CRC Handbook, p. 8-43, 8-115 e PDF p. 1313; Atkins e Jones, Princípios de Química, 2002, Seção 11.14, p. 590",
+    "dados": "pKa₂(H₂SO₄) = 1,99, pKa₃(H₃PO₄) = 12,32 e pKa₂(H₂CO₃) = 10,33: CRC p. 8-43; Kps(BaSO₄) = 1,1×10⁻¹⁰ (Skoog p. A-8) / 1,08×10⁻¹⁰ (CRC PDF p. 1313); Ksp(Ba(NO₃)₂) = 4,64×10⁻³ (CRC PDF p. 1313); solubilidade em ácidos: CRC p. 8-115"
+  },
+  "modulo": "analise-qualitativa",
+  "revisao": "ia"
+}

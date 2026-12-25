@@ -110,7 +110,7 @@ Seguindo `docs/moldes/ESPECIFICACOES.md`, `ferramentas/anatomia-kit/` (figuras i
 
 Para manter o consumo de tokens do Claude Code mínimo, a construção seguirá **4 ondas curtas**, exatamente com a nova equipe enxuta de 3 agentes (`construtor-de-modulo`, `bancada-laboratorio`, `equipamentos-instrumentacao`):
 
-- **Onda A (Módulos 1 a 5 — contratos já redigidos em `docs/contratos/analitica-*.md`; M1, M2, M3 e M5 construídos, M4 pendente):** Estatística (M1), Calibração/Validação (M2), Atividade e Equilíbrios (M3), Análise Qualitativa (M4) e Gravimetria (M5). *Zero 3D pesado: 100% SVG reativo + modelos matemáticos puros em TypeScript com testes Vitest.*
+- **Onda A (Módulos 1 a 5 — contratos já redigidos em `docs/contratos/analitica-*.md`; M1 a M5 construídos; M4 em 25/12/2026):** Estatística (M1), Calibração/Validação (M2), Atividade e Equilíbrios (M3), Análise Qualitativa (M4) e Gravimetria (M5). *Zero 3D pesado: 100% SVG reativo + modelos matemáticos puros em TypeScript com testes Vitest.*
 - **Onda B (Módulos 6 a 9, construídos, + Bancadas A-2 e A-3):** As 4 Volumetrias separadas por mecanismo (Argentometria, Ácido-Base, Complexação/EDTA e Redox).
 - **Onda C (Módulos M10 a M12 + Bancada A-6 + Equipamento 2):** Eletroanalítica (Potenciometria, Condutimetria/Coulometria e Voltametria) + Eletrodo de Vidro/pHmetro por dentro.
 - **Onda D (Módulos M13 a M18 + Bancada A-4 + Equipamentos 3 e 4):** Instrumentação Óptica, UV-Vis, Luminescência, FTIR/Raman, AAS e Emissão/ICP/Abertura de Amostras.

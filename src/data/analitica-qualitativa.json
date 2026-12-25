@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 4 da trilha Analítica (Análise qualitativa: marcha sistemática). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia do acervo em espanhol, páginas dos cabeçalhos); mapa em docs/fontes/analitica-qualitativa.md. Os valores de Kps e log β vêm do mapa de fontes (Ap. 2 e 4 do Fund8); o Kps do CdS (1×10⁻²⁷) foi reconferido no texto do Cap. 11. Pendente: reconferir cada Kps contra a página impressa antes de tirar o módulo do estado 'ia'.",
+  "_leia": "Dados do módulo 4 da trilha Analítica (Análise qualitativa: marcha sistemática e ânions). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia do acervo em espanhol, páginas dos cabeçalhos); mapa em docs/fontes/analitica-qualitativa.md. Os valores de Kps e log β vêm do mapa de fontes (Ap. 2 e 4 do Fund8); o Kps do CdS (1×10⁻²⁷) foi reconferido no texto do Cap. 11. Pendente: reconferir cada Kps contra a página impressa antes de tirar o módulo do estado 'ia'.",
   "sulfeto": {
     "fonte": "Fund8, Seção 11C.2 e Eq. 11.42, p. 304–307 (H2S saturado 0,10 mol/L; K1·K2 = 1,2×10⁻²¹)",
     "revisao": "ia",
@@ -10,13 +10,50 @@
     "fonte": "Fund8, Ap. 2, p. A-8 (Kps clássicos, 25 °C; ZnS na forma β); CdS reconferido no Cap. 11",
     "revisao": "ia",
     "itens": [
-      { "id": "CuS", "cation": "Cu²⁺", "ksp": 8e-37, "grupo": "II", "cor": "preto" },
-      { "id": "PbS", "cation": "Pb²⁺", "ksp": 3e-28, "grupo": "II", "cor": "preto" },
-      { "id": "CdS", "cation": "Cd²⁺", "ksp": 1e-27, "grupo": "II", "cor": "amarelo" },
-      { "id": "ZnS", "cation": "Zn²⁺", "ksp": 3e-23, "grupo": "III", "cor": "branco" },
-      { "id": "FeS", "cation": "Fe²⁺", "ksp": 8e-19, "grupo": "III", "cor": "preto" },
-      { "id": "MnS", "cation": "Mn²⁺", "ksp": 3e-11, "grupo": "III", "cor": "rosa" }
-    ]
+      {
+        "id": "CuS",
+        "cation": "Cu²⁺",
+        "ksp": 8e-37,
+        "grupo": "II",
+        "cor": "preto"
+      },
+      {
+        "id": "PbS",
+        "cation": "Pb²⁺",
+        "ksp": 3e-28,
+        "grupo": "II",
+        "cor": "preto"
+      },
+      {
+        "id": "CdS",
+        "cation": "Cd²⁺",
+        "ksp": 1e-27,
+        "grupo": "II",
+        "cor": "amarelo"
+      },
+      {
+        "id": "ZnS",
+        "cation": "Zn²⁺",
+        "ksp": 3e-23,
+        "grupo": "III",
+        "cor": "branco"
+      },
+      {
+        "id": "FeS",
+        "cation": "Fe²⁺",
+        "ksp": 8e-19,
+        "grupo": "III",
+        "cor": "preto"
+      },
+      {
+        "id": "MnS",
+        "cation": "Mn²⁺",
+        "ksp": 3e-11,
+        "grupo": "III",
+        "cor": "rosa"
+      }
+    ],
+    "fonte_cores": "CRC Handbook, tabela de constantes físicas: CuS preto; PbS preto (p. 4-64); CdS amarelo-alaranjado; ZnS branco. MnS rosa: Skoog, Ap. 2, p. A-8 (forma rosa). FeS preto: [PENDENTE_FONTE]"
   },
   "ph_de_grupo": {
     "fonte": "Fund8, Seção 11C.2, p. 305–307 e Tab. 30.3, p. 920 (marcha clássica: pH 0,5 para o grupo II e pH 9 para o grupo III)",
@@ -28,5 +65,210 @@
     "fonte": "Convenção didática nossa: 99,9 % do cátion retirado da solução (sobra ≤ 0,1 %); o livro não fixa um número único",
     "revisao": "ia",
     "fracao": 0.999
+  },
+  "marcha": {
+    "fonte": "Atkins e Jones, Princípios de Química (2002), Seção 11.16 e Tab. 11.7, p. 593–595 (cloretos, sulfetos em meio ácido, sulfetos em meio básico); Fund8, Seção 30A.3, p. 920 (carbonato não é seletivo); Kps do Fund8, Ap. 2, p. A-7 e A-8; cores: CRC Handbook, constantes físicas (AgCl e BaCO3 brancos, Ag2CO3 amarelo, CuS e Ag2S pretos, ZnS e ZnCO3 brancos, carbonato básico de cobre verde)",
+    "revisao": "ia",
+    "cations": [
+      {
+        "id": "Ag",
+        "ion": "Ag⁺"
+      },
+      {
+        "id": "Cu",
+        "ion": "Cu²⁺"
+      },
+      {
+        "id": "Zn",
+        "ion": "Zn²⁺"
+      },
+      {
+        "id": "Ba",
+        "ion": "Ba²⁺"
+      },
+      {
+        "id": "Na",
+        "ion": "Na⁺"
+      }
+    ],
+    "reagentes": [
+      {
+        "id": "cloreto",
+        "rotulo": "HCl",
+        "sub": "diluído",
+        "grupo": "I",
+        "solidos": {
+          "Ag": {
+            "formula": "AgCl",
+            "cor": "branco"
+          }
+        }
+      },
+      {
+        "id": "sulfeto-acido",
+        "rotulo": "H₂S",
+        "sub": "pH 0,5",
+        "grupo": "II",
+        "solidos": {
+          "Ag": {
+            "formula": "Ag₂S",
+            "cor": "preto"
+          },
+          "Cu": {
+            "formula": "CuS",
+            "cor": "preto"
+          }
+        }
+      },
+      {
+        "id": "sulfeto-basico",
+        "rotulo": "H₂S",
+        "sub": "pH 9",
+        "grupo": "III",
+        "solidos": {
+          "Ag": {
+            "formula": "Ag₂S",
+            "cor": "preto"
+          },
+          "Cu": {
+            "formula": "CuS",
+            "cor": "preto"
+          },
+          "Zn": {
+            "formula": "ZnS",
+            "cor": "branco"
+          }
+        }
+      },
+      {
+        "id": "carbonato",
+        "rotulo": "(NH₄)₂CO₃",
+        "sub": "tampão",
+        "grupo": "IV",
+        "solidos": {
+          "Ag": {
+            "formula": "Ag₂CO₃",
+            "cor": "amarelo"
+          },
+          "Cu": {
+            "formula": "carbonato básico de Cu",
+            "cor": "verde"
+          },
+          "Zn": {
+            "formula": "ZnCO₃",
+            "cor": "branco"
+          },
+          "Ba": {
+            "formula": "BaCO₃",
+            "cor": "branco"
+          }
+        }
+      }
+    ]
+  },
+  "chama": {
+    "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (2005), Seção 10.3, p. 261 (Na, K) e Seção 11.3, p. 279 (Ca, Sr, Ba)",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "Na",
+        "ion": "Na⁺",
+        "cor": "amarelo"
+      },
+      {
+        "id": "K",
+        "ion": "K⁺",
+        "cor": "lilás"
+      },
+      {
+        "id": "Ca",
+        "ion": "Ca²⁺",
+        "cor": "vermelho-alaranjado"
+      },
+      {
+        "id": "Sr",
+        "ion": "Sr²⁺",
+        "cor": "carmesim"
+      },
+      {
+        "id": "Ba",
+        "ion": "Ba²⁺",
+        "cor": "verde-maçã"
+      }
+    ]
+  },
+  "anions": {
+    "fonte": "CO2 com ácido: Atkins e Jones (2002), Seção 11.14, p. 590. Sais de bário em ácido: CRC Handbook, Solubility Chart, p. 8-115. Haletos de prata: cores em Housecroft, 2ª ed., p. 692; NH3 6 e 15 mol/L em LibreTexts, Halide Ions (J. P. Birk), https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry)/Qualitative_Analysis/Properties_of_Select_Nonmetal_Ions/Halide_Ions_(Cl_Br_I). Anel marrom: Housecroft, Seção 14.8, p. 412",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "CO3",
+        "ion": "CO₃²⁻",
+        "gas": true,
+        "bario": "dissolve",
+        "prata": null,
+        "anel": false
+      },
+      {
+        "id": "SO4",
+        "ion": "SO₄²⁻",
+        "gas": false,
+        "bario": "fica",
+        "prata": null,
+        "anel": false
+      },
+      {
+        "id": "PO4",
+        "ion": "PO₄³⁻",
+        "gas": false,
+        "bario": "dissolve",
+        "prata": null,
+        "anel": false
+      },
+      {
+        "id": "Cl",
+        "ion": "Cl⁻",
+        "gas": false,
+        "bario": null,
+        "prata": {
+          "formula": "AgCl",
+          "cor": "branco",
+          "nh3": 6
+        },
+        "anel": false
+      },
+      {
+        "id": "Br",
+        "ion": "Br⁻",
+        "gas": false,
+        "bario": null,
+        "prata": {
+          "formula": "AgBr",
+          "cor": "amarelo-pálido",
+          "nh3": 15
+        },
+        "anel": false
+      },
+      {
+        "id": "I",
+        "ion": "I⁻",
+        "gas": false,
+        "bario": null,
+        "prata": {
+          "formula": "AgI",
+          "cor": "amarelo",
+          "nh3": null
+        },
+        "anel": false
+      },
+      {
+        "id": "NO3",
+        "ion": "NO₃⁻",
+        "gas": false,
+        "bario": null,
+        "prata": null,
+        "anel": true
+      }
+    ]
   }
 }

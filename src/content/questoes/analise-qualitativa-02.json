@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma solução aquosa a 25 °C contém $[\\ce{Cd^2+}] = 0{,}020\\text{ M}$ e $[\\ce{Zn^2+}] = 0{,}020\\text{ M}$ e é mantida saturada com \\ce{H2S} ($0{,}10\\text{ M}$, com $K_1 K_2 = 1{,}2 \\times 10^{-21}$, de modo que $[\\ce{S^2-}] = 1{,}2 \\times 10^{-22} / [\\ce{H3O+}]^2$). Adotando $K_{ps}(\\ce{CdS}) = 1{,}0 \\times 10^{-27}$ e $K_{ps}(\\beta\\text{-ZnS}) = 3{,}0 \\times 10^{-23}$ (Skoog, Apêndice 2), ajuste o pH máximo que permite precipitar \\ce{CdS} sem iniciar a precipitação de \\ce{ZnS}.",
+  "min": 0,
+  "max": 4,
+  "passo": 0.05,
+  "unidade": "pH",
+  "resposta": 0.55,
+  "tolerancia": 0.05,
+  "dicas": [
+    "O limite superior de $[\\ce{S^2-}]$ ocorre exatamente quando o produto iônico $[\\ce{Zn^2+}][\\ce{S^2-}]$ iguala $K_{ps}(\\beta\\text{-ZnS}) = 3{,}0 \\times 10^{-23}$.",
+    "Calcule $[\\ce{S^2-}]_{\\max} = (3{,}0 \\times 10^{-23}) / 0{,}020 = 1{,}5 \\times 10^{-21}\\text{ M}$ e substitua na relação $[\\ce{S^2-}] = 1{,}2 \\times 10^{-22} / [\\ce{H3O+}]^2$.",
+    "Encontre $[\\ce{H3O+}]_{\\min} = \\sqrt{0{,}080} \\approx 0{,}283\\text{ M}$ e converta para $\\text{pH} = -\\log_{10}[\\ce{H3O+}]$. Verifique também se, nesse pH, $[\\ce{Cd^2+}]_{\\text{restante}} \\ll 0{,}020\\text{ M}$."
+  ],
+  "resolucao": "Para não iniciar a precipitação de $\\beta$-ZnS quando $[\\ce{Zn^2+}] = 0{,}020\\text{ M}$, é necessário $[\\ce{S^2-}] \\le K_{ps}(\\beta\\text{-ZnS})/[\\ce{Zn^2+}] = (3{,}0 \\times 10^{-23}) / 0{,}020 = 1{,}5 \\times 10^{-21}\\text{ M}$. Substituindo na equação de equilíbrio do \\ce{H2S} saturado (Skoog, Eq. 11.42, p. 306), tem-se $[\\ce{H3O+}]^2 \\ge (1{,}2 \\times 10^{-22}) / (1{,}5 \\times 10^{-21}) = 0{,}080$, logo $[\\ce{H3O+}] \\ge 0{,}2828\\text{ M}$ e $\\text{pH}_{\\max} = -\\log_{10}(0{,}2828) \\approx 0{,}55$. Nessa condição, o teor residual de cádmio cai para $[\\ce{Cd^2+}] = (1{,}0 \\times 10^{-27})/(1{,}5 \\times 10^{-21}) = 6{,}7 \\times 10^{-7}\\text{ M}$, precipitando mais de $99{,}99\\%$ do \\ce{Cd^2+} enquanto o \\ce{Zn^2+} permanece integralmente dissolvido.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed., 2005, Seção 11C.2, p. 305–307 (Eq. 11.42 e Exemplo 11.11) e Apêndice 2, p. A-8",
+    "dados": "H₂S saturado 0,10 M (K₁K₂ = 1,2×10⁻²¹, Eq. 11.42, p. 306); Kps(CdS) = 1×10⁻²⁷ e Kps(β-ZnS) = 3×10⁻²³ de Skoog Apêndice 2, p. A-8; concentrações 0,020 M inéditas e cálculo conferido via Node.js (pH = 0,548)"
+  },
+  "modulo": "analise-qualitativa",
+  "revisao": "ia"
+}

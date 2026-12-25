@@ -1,0 +1,170 @@
+---
+numero: 4
+titulo: "Análise qualitativa: separar e identificar íons"
+area: acidos
+resumo: "Marcha dos cátions por grupos, cloretos do Grupo I, pH e precipitação dos sulfetos, hidróxidos anfóteros e aminocomplexos, ensaio de chama e identificação de ânions por eliminação."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 4 da trilha Analítica, formato "visual primeiro". Palavras próprias; nada copiado. Sem TeX no MDX: fórmulas em Unicode.
+  Texto-base: entrega externa (docs/entregas-externas/analitica-qualitativa/), com as correções de
+  docs/briefings/modulo-analise-qualitativa-construcao.md.
+  Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005; cópia em espanhol, páginas dos cabeçalhos);
+  [Atk] Atkins e Jones, Princípios de Química (Bookman, 2002); [Hou] Housecroft e Sharpe, Inorganic Chemistry, 2ª ed. (2005);
+  [CRC] CRC Handbook; [LT] Chemistry LibreTexts (J. P. Birk; Petrucci 18.9).
+  Números: src/data/analitica-qualitativa.json. Modelo: src/lib/analitica-qualitativa.ts.
+  DIVERGÊNCIAS: (1) PbCl₂ × temperatura está na p. 8-116 do CRC (PDF p. 1310), e não na 8-117/8-118 do rascunho;
+  (2) Fe³⁺ no Grupo III: Petrucci 18.9 dá FeS (o sulfeto reduz o ferro) e a página Separations with Thioacetamide, de Birk, dá o hidróxido;
+  as duas versões estão no texto da cena 4; (3) o Housecroft (p. 619) diz que o sólido marrom-avermelhado é um óxido hidratado, e não Fe(OH)₃.
+*/}
+
+import MarchaAnalitica from '../../components/analitica-qualitativa/MarchaAnalitica.svelte';
+import GrupoDosCloretos from '../../components/analitica-qualitativa/GrupoDosCloretos.svelte';
+import PhDosSulfetos from '../../components/analitica-qualitativa/PhDosSulfetos.svelte';
+import HidroxidosEComplexos from '../../components/analitica-qualitativa/HidroxidosEComplexos.svelte';
+import EnsaioDeChama from '../../components/analitica-qualitativa/EnsaioDeChama.svelte';
+import AnionsPorEliminacao from '../../components/analitica-qualitativa/AnionsPorEliminacao.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="marcha" titulo="Cinco cátions num tubo: em que ordem separar?" ancora>
+  <MarchaAnalitica
+    client:visible
+    descricao="Bancada com um tubo de ensaio, uma centrífuga e um bico de Bunsen. Embaixo, quatro frascos de reagente (HCl, H₂S em pH 0,5, H₂S em pH 9 e carbonato de amônio), cada um acima do frasco do seu grupo. Arrastar um reagente até o tubo turva a solução; levar o tubo à centrífuga manda o sólido para o frasco do grupo; no fim, o tubo vai à chama. Fora de ordem, os sólidos saem misturados. Há uma mistura conhecida e uma amostra incógnita."
+  />
+  <Legenda>
+    Na <Termo id="marcha-analitica">marcha analítica</Termo>, cada <Termo id="reagente-de-grupo">reagente de grupo</Termo> tira do líquido só os cátions que ainda não saíram. Troque a ordem e veja os sólidos se misturarem.
+  </Legenda>
+  <EntendaMelhor titulo="Por que a ordem vai do reagente mais seletivo ao menos seletivo">
+    **Os cinco grupos.** O HCl diluído tira os cloretos pouco solúveis (AgCl, PbCl₂ e Hg₂Cl₂), porque a maioria dos cloretos é solúvel. No líquido ácido, o H₂S precipita só os sulfetos de Kps muito pequeno, como o CuS. Com a solução básica, saem os sulfetos mais solúveis, como ZnS e MnS *(Atkins e Jones, Seção 11.16 e Tab. 11.7, p. 593–595)*. Depois, o carbonato de amônio precipita Ba²⁺, Sr²⁺ e Ca²⁺, e no líquido ficam Na⁺, K⁺ e NH₄⁺.
+
+    **Por que o carbonato não pode vir antes.** Carbonato, fosfato e oxalato precipitam muitos cátions, sem seletividade; por isso exigem separações prévias *(Fund8, Seção 30A.3, p. 920)*. Na mistura inicial, ele derruba Ag₂CO₃ (Kps = 8,1 × 10⁻¹²), ZnCO₃ (1,0 × 10⁻¹⁰), BaCO₃ (5,0 × 10⁻⁹) e o carbonato básico de cobre no mesmo tubo *(Kps: Fund8, Ap. 2, p. A-7 e A-8)*.
+
+    **O que o desenho simplifica.** Cada precipitação é completa e a centrífuga separa tudo. Na bancada há coprecipitação, e alguns sulfetos se formam devagar *(Fund8, p. 920)*; por isso o sólido é lavado antes da etapa seguinte. O desenho também supõe pouco reagente: com excesso de amônia, Ag⁺, Cu²⁺ e Zn²⁺ formariam complexos solúveis.
+
+    **O amônio se testa antes.** Os reagentes da marcha contêm NH₄⁺, então esse íon é procurado numa porção da amostra original.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cloretos" titulo="Grupo I: três sólidos brancos, três comportamentos">
+  <GrupoDosCloretos
+    client:visible
+    descricao="Três tubos num suporte: o primeiro com AgCl, PbCl₂ e Hg₂Cl₂, todos brancos, e dois vazios. Quatro frascos arrastáveis: água quente, cromato, amônia e ácido nítrico. A água quente leva o chumbo para o segundo tubo, onde o cromato dá sólido amarelo. A amônia leva a prata para o terceiro tubo e deixa um resíduo cinza de mercúrio. O ácido nítrico faz o AgCl branco voltar."
+  />
+  <Legenda>
+    A cor não distingue os três cloretos. Use água quente para tirar o chumbo, amônia para separar prata de mercúrio e as confirmações para ter certeza.
+  </Legenda>
+  <EntendaMelhor titulo="Temperatura, complexação e desproporcionamento">
+    **Chumbo: temperatura.** A solubilidade do PbCl₂ sobe de 0,66 % em massa a 0 °C para 3,42 % a 100 °C *(CRC, p. 8-116)*. A água quente o dissolve, e o cromato confirma: Pb²⁺ + CrO₄²⁻ → PbCrO₄, amarelo *(Atkins e Jones, p. 593)*. Como o PbCl₂ é um pouco solúvel mesmo a frio (Kps = 1,7 × 10⁻⁵; *Fund8, Ap. 2*), parte do Pb²⁺ escapa do Grupo I e aparece no Grupo II como PbS.
+
+    **Prata: complexação.** A amônia captura o Ag⁺ como [Ag(NH₃)₂]⁺, e o AgCl se dissolve. O ácido nítrico converte NH₃ em NH₄⁺, desfaz o complexo e o AgCl reaparece *(Atkins e Jones, p. 593–594)*.
+
+    **Mercúrio(I): desproporcionamento.** Hg₂Cl₂(s) + 2 NH₃(aq) → Hg(l) + HgNH₂Cl(s) + NH₄⁺(aq) + Cl⁻(aq). O mercúrio metálico, preto e finamente dividido, com o HgNH₂Cl branco, dá a massa cinza *(Atkins e Jones, p. 594, Fig. 11.23)*.
+
+    **Não exagere no HCl.** Muito cloreto redissolve parte dos sólidos como cloro-complexos, por exemplo AgCl₂⁻ *(Atkins e Jones, p. 593)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="sulfetos" titulo="O pH decide quais sulfetos precipitam">
+  <PhDosSulfetos
+    client:visible
+    descricao="Seis tubos, com Cu²⁺, Pb²⁺, Cd²⁺, Zn²⁺, Fe²⁺ e Mn²⁺ a 0,010 mol/L em solução saturada de H₂S, sobre uma régua de pH de 0 a 9 com alça arrastável. Os três primeiros têm sólido já em pH 0. Ao subir o pH aparecem ZnS branco, FeS preto e MnS rosa, nessa ordem, e cada limiar fica marcado na régua. No alto, o pH e a concentração de sulfeto."
+  />
+  <Legenda>
+    Arraste o pH. Cada unidade multiplica [S²⁻] por cem. Em pH 0,5 só saem os sulfetos do Grupo II; em pH 9, os do Grupo III também.
+  </Legenda>
+  <EntendaMelhor titulo="Do equilíbrio do H₂S ao corte entre os grupos">
+    **A conta.** O H₂S é um ácido diprótico fraco. Numa solução saturada, com [H₂S] ≈ 0,10 mol/L, o produto das duas constantes dá [S²⁻] = 1,2 × 10⁻²² ÷ [H₃O⁺]² *(Fund8, Eq. 11.42, p. 306)*. O sulfeto MS começa a precipitar quando [M²⁺][S²⁻] passa do Kps.
+
+    **O corte.** Em pH 0,5, [S²⁻] ≈ 1,2 × 10⁻²¹ mol/L: basta para CuS (Kps = 8 × 10⁻³⁷), PbS (3 × 10⁻²⁸) e CdS (1 × 10⁻²⁷), mas não para ZnS (3 × 10⁻²³), FeS (8 × 10⁻¹⁹) e MnS (3 × 10⁻¹¹) *(Fund8, Ap. 2, p. A-8)*. A margem é estreita: com 0,010 mol/L de Zn²⁺, o ZnS já aparece perto de pH 0,7.
+
+    **É uma aproximação.** A equação supõe [H₂S] fixo em 0,10 mol/L. Em pH alto, boa parte do H₂S vira HS⁻ e a conta piora: leia os valores perto de pH 9 como ordem de grandeza. Além disso, K₂ do H₂S é muito incerto, e outras tabelas trazem valores bem menores.
+
+    **Segurança.** O H₂S é tóxico: 100 ppm podem matar *(Fund8, p. 307)*. No laboratório de ensino ele costuma ser gerado dentro do próprio tubo, pela hidrólise a quente da tioacetamida *(Fund8, Tab. 12.1, p. 328, e p. 920)*, sempre na capela.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="anfoteros" titulo="Dissolver só um dos sólidos: excesso de base e amônia">
+  <HidroxidosEComplexos
+    client:visible
+    descricao="Três tubos: o primeiro com Fe(OH)₃ marrom-avermelhado e Al(OH)₃ branco, o segundo vazio e o terceiro com Cu(OH)₂ azul. Três frascos arrastáveis: NaOH em excesso, tiocianato em ácido e amônia. O NaOH leva o alumínio para o segundo tubo e deixa o ferro sólido; o tiocianato dá solução vermelho-sangue com o ferro; a amônia dissolve o hidróxido de cobre em azul intenso."
+  />
+  <Legenda>
+    O <Termo id="hidroxido-anfotero">hidróxido anfótero</Termo> se dissolve em excesso de NaOH; o de ferro, não. Com o cobre, a <Termo id="mascaramento-e-redissolucao">redissolução</Termo> vem da amônia. Ache o frasco certo para cada tubo.
+  </Legenda>
+  <EntendaMelhor titulo="Anfoterismo, aminocomplexos e o caso do ferro">
+    **Alumínio.** Al(OH)₃(s) + OH⁻(aq) ⇌ [Al(OH)₄]⁻(aq). O hidróxido reage com ácidos e com bases *(Housecroft, Seção 6.8, p. 173)*. O zinco se comporta igual e forma [Zn(OH)₄]²⁻. Em NaOH concentrado, Zn(II) e Al(III) ficam em solução, e o Fe(III) fica no sólido *(Fund8, Tab. 30.2, p. 919)*.
+
+    **Ferro.** O sólido marrom-avermelhado e gelatinoso costuma ser escrito Fe(OH)₃, mas é um óxido hidratado, Fe₂O₃·H₂O ou FeO(OH) *(Housecroft, p. 619)*. Dissolvido em ácido, ele dá com SCN⁻ o complexo [Fe(SCN)(H₂O)₅]²⁺, vermelho-sangue *(Housecroft, p. 621)*.
+
+    **Ferro no Grupo III.** Este hidróxido aparece quando se usa o tampão NH₃/NH₄Cl sem sulfeto *(Fund8, Tab. 30.2, p. 919)*. Com sulfeto em meio básico, as fontes divergem: uma descreve a redução a Fe²⁺ e a precipitação de FeS *(LibreTexts, Petrucci 18.9)*; outra, a precipitação do hidróxido *(LibreTexts, Separations with Thioacetamide)*.
+
+    **Cobre.** O Cu(OH)₂ azul se dissolve em amônia e dá [Cu(NH₃)₄]²⁺, azul intenso *(Housecroft, p. 635–637)*. No tampão NH₃/NH₄Cl, Cu(II), Zn(II) e Ni(II) ficam em solução, enquanto Fe(III), Al(III) e Cr(III) precipitam *(Fund8, Tab. 30.2, p. 919)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="chama" titulo="Grupos IV e V: a cor da chama">
+  <EnsaioDeChama
+    client:visible
+    descricao="Bico de Bunsen com seis potes embaixo, cada um com uma alça de metal molhada em sal: Na⁺, K⁺, Ca²⁺, Sr²⁺, Ba²⁺ e um desconhecido. Levar a alça até a chama muda a cor: amarelo, lilás, vermelho-alaranjado, carmesim ou verde-maçã. Para identificar o desconhecido, leva-se a alça dele até o pote do sal que dá a mesma cor."
+  />
+  <Legenda>
+    No <Termo id="ensaio-de-chama">ensaio de chama</Termo>, cada sal dá uma cor própria. Queime os cinco conhecidos e depois a alça "?": a que pote ela pertence?
+  </Legenda>
+  <EntendaMelhor titulo="Carbonatos do Grupo IV e a emissão na chama">
+    **Grupo IV.** Com carbonato de amônio em tampão NH₃/NH₄⁺, precipitam BaCO₃ (Kps = 5,0 × 10⁻⁹), SrCO₃ (9,3 × 10⁻¹⁰) e CaCO₃ (4,5 × 10⁻⁹), todos brancos *(Kps: Fund8, Ap. 2, p. A-7)*. O tampão segura o pH, e assim o Mg(OH)₂ não precipita. Como os três sólidos são iguais à vista, a chama ajuda a distingui-los.
+
+    **Como se faz.** A amostra é umedecida com HCl concentrado, que forma cloretos voláteis, e aquecida na chama não luminosa do bico de Bunsen: sódio amarelo, potássio lilás *(Housecroft, Seção 10.3, p. 260–261)*; cálcio vermelho-alaranjado, estrôncio carmesim e bário verde-maçã *(Housecroft, Seção 11.3, p. 279)*.
+
+    **De onde vem a cor.** O calor leva elétrons a níveis de maior energia; na volta, a energia sai como luz. No sódio, a emissão amarela é o par de linhas em 589,0 e 589,6 nm *(Fund8, p. 745)*.
+
+    **Cuidado com o sódio.** O amarelo é intenso e encobre as outras cores, e traços de sódio contaminam quase tudo. Por isso a alça é limpa entre os testes. As cores da tela são aproximadas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="anions" titulo="Qual é o ânion? Cada teste risca alguns da lista">
+  <AnionsPorEliminacao
+    client:visible
+    descricao="Quatro tubos com a mesma solução desconhecida e sete frascos arrastáveis: HCl, BaCl₂, HNO₃, AgNO₃ em ácido nítrico, amônia 6 e 15 mol/L e FeSO₄ com ácido sulfúrico. Cada teste mostra bolhas, um sólido, a dissolução dele, um anel marrom ou nada. Abaixo, a lista dos sete ânions (carbonato, sulfato, fosfato, cloreto, brometo, iodeto e nitrato) vai sendo riscada até sobrar um."
+  />
+  <Legenda>
+    Com ânions não há uma marcha única: testam-se porções separadas da amostra. Um resultado negativo também informa. Quantos testes bastam para sobrar um só?
+  </Legenda>
+  <EntendaMelhor titulo="O que cada teste diz">
+    **Ácido diluído.** O carbonato libera CO₂ em bolhas *(Atkins e Jones, Seção 11.14, p. 590)*. Os outros seis não borbulham.
+
+    **Bário, depois ácido.** Carbonato, sulfato e fosfato dão sólidos brancos com Ba²⁺. BaCO₃ e Ba₃(PO₄)₂ se dissolvem em ácido, porque CO₃²⁻ e PO₄³⁻ são bases que recebem H⁺. O BaSO₄ quase não se dissolve: o SO₄²⁻ é uma base muito fraca *(CRC, Solubility Chart, p. 8-115)*.
+
+    **Prata, depois amônia.** O HNO₃ evita que carbonato e fosfato de prata precipitem. Restam AgCl branco, AgBr amarelo-pálido e AgI amarelo *(Housecroft, Seção 22.13, p. 692)*. Como as cores se parecem, a amônia decide: AgCl se dissolve em NH₃ 6 mol/L, AgBr só em 15 mol/L e AgI em nenhuma das duas *(LibreTexts, Halide Ions)*.
+
+    **Anel marrom.** Mistura-se FeSO₄ à amostra e escorre-se H₂SO₄ concentrado frio, que forma a camada de baixo. Com nitrato, aparece entre as camadas o anel de [Fe(NO)(H₂O)₅]²⁺ *(Housecroft, Seção 14.8, p. 412)*. Fica por último porque usa ácido concentrado e só interessa se os outros testes derem negativo.
+
+    **O desenho supõe um só ânion.** Em misturas, um pode esconder o outro: com carbonato e sulfato juntos, por exemplo, sobra sólido de bário depois do ácido e ainda há bolhas.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Precipitação homogênea:** a hidrólise lenta da tioacetamida volta no módulo de gravimetria, onde gerar o reagente aos poucos dá cristais maiores *(Fund8, Tab. 12.1, p. 328)*.
+- **Mascaramento quantitativo:** a volumetria de complexação usa o mesmo princípio para titular um metal na presença de outro.
+- **Da cor à medida:** na trilha Instrumental, a emissão da chama passa a medir concentração.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="analise-qualitativa-01" numero={1} />
+<Questao id="analise-qualitativa-02" numero={2} />
+<Questao id="analise-qualitativa-03" numero={3} />
+<Questao id="analise-qualitativa-04" numero={4} />
+<Questao id="analise-qualitativa-05" numero={5} />
+
+## Referências
+
+- D. A. Skoog, D. M. West, F. J. Holler e S. R. Crouch, *Fundamentos de Química Analítica*, 8ª ed. (Thomson, 2005; cópia em espanhol), Seções 11C.2 (p. 304–307) e 30A (p. 918–921), Tab. 12.1 (p. 328), p. 745 e Apêndice 2 (p. A-7 e A-8).
+- P. Atkins e L. Jones, *Princípios de Química* (Bookman, 2002), Seções 11.14 a 11.16, p. 590–595.
+- C. E. Housecroft e A. G. Sharpe, *Inorganic Chemistry*, 2ª ed. (Pearson, 2005), p. 173, 260–261, 279, 412, 619–621, 635–637 e 692.
+- *CRC Handbook of Chemistry and Physics*, solubilidade em várias temperaturas (p. 8-116) e Solubility Chart (p. 8-115).
+- J. P. Birk, *Qualitative Analysis*, Chemistry LibreTexts (CC BY-NC-SA 4.0): [Halide Ions](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry\)/Qualitative_Analysis/Properties_of_Select_Nonmetal_Ions/Halide_Ions_(Cl_Br_I\)) e [Separations with Thioacetamide](https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Supplemental_Modules_(Analytical_Chemistry\)/Qualitative_Analysis/Separations_with_Thioacetamide).
+- *General Chemistry* (mapa de Petrucci), Seção 18.9, *Qualitative Cation Analysis*, Chemistry LibreTexts (CC BY-NC-SA 4.0).
