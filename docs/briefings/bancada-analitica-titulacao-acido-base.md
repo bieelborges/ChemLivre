@@ -3,7 +3,7 @@
 **Rota:** `/laboratorio/titulacao-acido-base` · **Revisão:** `"revisao": "ia"` · Encurtado em 19/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Bancada A-2, seguindo `docs/briefings/bancada-analitica-titulacao-acido-base.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `pecasAlAcacLogica.ts`; reutilize `bureta.ts`, `balanca.ts`, `erlenmeyer.ts`, `quadroParede.ts`, `recipienteResiduo.ts`. pH e frações α: `src/lib/acidos-e-bases.ts`. Testes e build só no fim; só diga o que mudou.
+> Bancada A-2, seguindo `docs/briefings/bancada-analitica-titulacao-acido-base.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `titulacaoLogica.ts`; reutilize `bureta.ts`, `balanca.ts`, `erlenmeyer.ts`, `quadroParede.ts`, `recipienteResiduo.ts`. pH e frações α: `src/lib/acidos-e-bases.ts`. Testes e build só no fim; só diga o que mudou.
 
 Regras de cena, quadros e acessibilidade: `CONTRATO_BANCADA_3D.md` (não repetir aqui).
 

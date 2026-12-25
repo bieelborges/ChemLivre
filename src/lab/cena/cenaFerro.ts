@@ -7,14 +7,11 @@
 import * as THREE from 'three';
 import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
 import { easeIO } from './base';
-import { criarFabricaDeCena, V } from './fabrica';
+import { V } from './fabrica';
+import { criarBancadaComum, gestoPassos } from './bancadaComum';
 import { espectrofotometro, type DadosCarcaca } from './espectrofotometro';
 import { balaoVolumetrico, bequer, cubeta, estante, type Recipiente } from './vidraria';
-import { frascoReagente } from './frascoReagente';
-import { bombonaResiduo } from './recipienteResiduo';
-import { pia } from './pecasAlAcac';
 import { quadroNaParede } from './quadroParede';
-import a from '../../data/lab/pecas-balanca-frascos.json';
 import co from '../../data/lab/co-acac3-bancada.json';
 import dados from '../../data/lab/ferro-fenantrolina.json';
 
@@ -42,15 +39,9 @@ export interface EstadoCena {
 }
 
 export function criarCenaFerro(container: HTMLElement) {
-  const f = criarFabricaDeCena(container, { tampo: { largura: 250, centroX: -12, centroZ: -7 } });
-  const { scene, rotulo, marcar, sombra, tween } = f;
-  const reduzMov = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = (dur: number, fn: (k: number) => void) => tween(reduzMov ? 0.01 : dur, fn);
-  const por = <P extends { grupo: THREE.Group; alvos?: Record<string, THREE.Object3D> }>(p: P, pos: THREE.Vector3 | [number, number, number]): P => {
-    if (!p.alvos) p.alvos = {};
-    f.adicionarPeca(p as any, Array.isArray(pos) ? pos : pos.clone());
-    return p;
-  };
+  const comum = criarBancadaComum(container, { tampo: { largura: 250, centroX: -12, centroZ: -7 } });
+  const { f, T, mobile, painelPreso, residuos } = comum;
+  const { scene, rotulo, marcar, sombra } = f;
 
   // ---------------- espectrofotômetro (o da Bancada 1) ----------------
   const ap = espectrofotometro(co.espectrofotometro.carcaca as unknown as DadosCarcaca);
@@ -72,20 +63,7 @@ export function criarCenaFerro(container: HTMLElement) {
 
   // ---------------- frascos de reagente ----------------
   const lr = CENA.rotulos_frascos.itens;
-  const frasco = (alvo: string, x: number, forma: 'sólido' | 'líquido', cor: string) => {
-    const r = lr.find((i) => i.alvo === alvo)!;
-    return por(
-      frascoReagente({
-        formaFrasco: forma,
-        altura_mm: forma === 'sólido' ? a.frascos.solido.altura_mm : a.frascos.liquido.altura_mm,
-        diametro_mm: 60,
-        rotulo: { nome: r.nome, formula: r.formula, pictogramas: r.pictogramas, palavra: r.palavra as 'Perigo' | 'Atenção' },
-        corConteudo: cor,
-        alvo,
-      }),
-      [x, 0, -6],
-    );
-  };
+  const frasco = (alvo: string, x: number, forma: 'sólido' | 'líquido', cor: string) => comum.frasco(alvo, lr.find((i) => i.alvo === alvo)!, x, forma, cor);
   const frPadrao = frasco('frasco-padrao', FRASCOS_X[0], 'líquido', '#f3efe0');
   const frRedutor = frasco('frasco-redutor', FRASCOS_X[1], 'líquido', '#eef3f8');
   const frFen = frasco('frasco-fen', FRASCOS_X[2], 'líquido', '#f1e7d2');
@@ -137,25 +115,15 @@ export function criarCenaFerro(container: HTMLElement) {
   rotAgua.textContent = 'água pura';
 
   // lupa molecular: painel HTML preso à cubeta (montado pela tela)
-  const ancoraLupa = document.createElement('div');
-  ancoraLupa.className = 'ancora-lupa';
-  const objLupa = new CSS2DObject(ancoraLupa);
-  objLupa.position.set(1.6, 2.6, 0);
-  objLupa.center.set(0, 0.5);
-  objLupa.visible = false;
-  cub.grupo.add(objLupa);
+  const { ancora: ancoraLupa, obj: objLupa } = painelPreso(cub.grupo, [1.6, 2.6, 0]);
 
   // ---------------- resíduos: 2 bombonas + pia; item arrastável ----------------
   const BOMB = [
     { tipo: 'metais pesados' as const, id: 'metais', x: 46, cor: '#8a6d3b' },
     { tipo: 'ácidos/bases aquosos' as const, id: 'acidos', x: 63, cor: '#2f7bbf' },
   ];
-  const bombonas = BOMB.map((bb) => {
-    const p = por(bombonaResiduo({ tipo: bb.tipo, cor: bb.cor }), [bb.x, 0, -12]);
-    p.setNivel(0.1);
-    return { ...bb, p };
-  });
-  por(pia(CENA.pia), PIA_POS);
+  let aoArrastarLambda: (passos: number) => void = () => {};
+  const res = residuos({ bombonas: BOMB, pia: { dados: CENA.pia, pos: PIA_POS }, gestos: { lambda: gestoPassos((passos) => aoArrastarLambda(passos)) } });
   const resMedidas = bequer(co.bequer_50mL);
   resMedidas.grupo.scale.setScalar(1.5);
   resMedidas.grupo.position.copy(RES_MEDIDAS);
@@ -175,7 +143,6 @@ export function criarCenaFerro(container: HTMLElement) {
   f.raioFixo.add('lambda').add('zero').add('cem').add('compartimento').add('mostrador');
 
   // ---------------- câmera ----------------
-  const mobile = () => container.clientWidth < 700;
   const ax = AP_POS.x;
   f.registrarVisao('geral', () => (mobile() ? V([-14, 90, 225], [-14, 24, -6]) : V([-14, 85, 215], [-14, 24, -6])));
   f.registrarVisao('quadros', () => (mobile() ? V([-30, 80, 190], [-30, 56, -40]) : V([-30, 70, 190], [-30, 56, -40])));
@@ -192,81 +159,6 @@ export function criarCenaFerro(container: HTMLElement) {
   f.controls.maxDistance = 420;
   f.iniciarCamera();
 
-  // ---------------- gestos: arrastar o λ; arrastar resíduos ----------------
-  let aoArrastarLambda: (passos: number) => void = () => {};
-  let arr = { x: 0, ultimo: 0 };
-  const arrastaveis = new Set<string>();
-  let aoSoltar: (item: string, destino: string) => void = () => {};
-  const ray = new THREE.Raycaster();
-  const ndc = new THREE.Vector2();
-  const plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  let modoGesto: 'nenhum' | 'lambda' | 'residuo' = 'nenhum';
-  let item: { nome: string; obj: THREE.Object3D; origem: THREE.Vector3 } | null = null;
-  const pontoNoPlano = (ev: PointerEvent, y: number) => {
-    const rect = f.container.querySelector('canvas')!.getBoundingClientRect();
-    ndc.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
-    ray.setFromCamera(ndc, f.camera);
-    plano.constant = -y;
-    const p = new THREE.Vector3();
-    return ray.ray.intersectPlane(plano, p) ? p : null;
-  };
-  const alvosBomb = bombonas.map((x) => ({ id: x.id, pos: new THREE.Vector3(x.x, 0, -12) }));
-  f.definirGancho({
-    down(alvo, e) {
-      if (alvo === 'lambda') {
-        modoGesto = 'lambda';
-        arr = { x: e.clientX, ultimo: 0 };
-        return true;
-      }
-      if (alvo && arrastaveis.has(alvo)) {
-        const obj = f.objetos[alvo];
-        modoGesto = 'residuo';
-        item = { nome: alvo, obj, origem: obj.position.clone() };
-        return true;
-      }
-      modoGesto = 'nenhum';
-      return false;
-    },
-    move(e) {
-      if (modoGesto === 'lambda') {
-        const passos = Math.round((e.clientX - arr.x) / 14); // 14 px ≈ 5 nm
-        if (passos !== arr.ultimo) {
-          aoArrastarLambda(passos - arr.ultimo);
-          arr.ultimo = passos;
-        }
-      } else if (modoGesto === 'residuo' && item) {
-        const p = pontoNoPlano(e, item.origem.y + 3);
-        if (p) item.obj.position.set(p.x, item.origem.y + 3, p.z);
-      }
-    },
-    up(_e, dist) {
-      if (modoGesto === 'lambda') {
-        if (dist >= 6) f.emitirToque('lambda');
-      } else if (modoGesto === 'residuo' && item) {
-        const it = item;
-        item = null;
-        if (dist < 6) {
-          it.obj.position.copy(it.origem);
-          return;
-        }
-        let melhor: { id: string; d: number } | null = null;
-        for (const bb of alvosBomb) {
-          const dd = Math.hypot(it.obj.position.x - bb.pos.x, it.obj.position.z - bb.pos.z);
-          if (dd < 12 && (!melhor || dd < melhor.d)) melhor = { id: bb.id, d: dd };
-        }
-        const dPia = Math.hypot(it.obj.position.x - PIA_POS.x, it.obj.position.z - PIA_POS.z);
-        if (dPia < 22 && (!melhor || dPia < melhor.d)) melhor = { id: 'pia', d: dPia };
-        if (melhor) {
-          it.obj.position.copy(it.origem);
-          aoSoltar(it.nome, melhor.id);
-        } else {
-          const de = it.obj.position.clone();
-          T(0.3, (k) => it.obj.position.lerpVectors(de, it.origem, easeIO(k)));
-        }
-      }
-      modoGesto = 'nenhum';
-    },
-  });
 
   // ---------------- cubeta: sobe, anda e desce até o aparelho ----------------
   let cubetaNoAparelho = false;
@@ -308,31 +200,18 @@ export function criarCenaFerro(container: HTMLElement) {
     aplicarBaloes(balAdi, 'adi', e.adi);
     resMedidas.grupo.visible = e.residuos.medidas;
     frAcido.grupo.visible = !e.residuos.acidoDescartado;
-    bombonas.forEach((bb) => bb.p.setNivel(e.niveisBombonas[bb.id] ?? 0.1));
+    res.setNiveis(e.niveisBombonas);
   }
 
   return {
+    ...comum.api,
     aplicar,
     aparelho: ap,
     pecas: ap.pecas.map(({ n, texto }) => ({ n, texto })),
     ancoraLupa,
-    aoTocar: (cb: (alvo: string) => void) => f.aoTocar(cb),
     aoArrastarLambda(cb: (passos: number) => void) { aoArrastarLambda = cb; },
-    aoSoltarResiduo(cb: (item: string, destino: string) => void) { aoSoltar = cb; },
-    definirArrastaveis(ids: string[]) {
-      arrastaveis.clear();
-      ids.forEach((i) => arrastaveis.add(i));
-    },
-    destacar: (n: string | null) => f.destacar(n),
-    focar: (n: string, dur?: number) => f.focar(n, dur),
     /** Enquadra o objeto `n`; margem maior = câmera mais longe. */
     focarObjeto: (n: string, margem = 1.25) => f.focarObjeto(n, { margem }),
-    liberarTransparencias: () => f.liberarTransparencias(),
-    posicaoJanelaAcoes: (n: string, janela?: { w: number; h: number }) => f.posicaoJanelaAcoes(n, janela),
-    anticolisaoRotulos: (ativos: string[]) => f.anticolisaoRotulos(ativos),
-    nomes: () => Object.keys(f.objetos),
-    tem: (n: string) => !!f.objetos[n],
-    emitirToque: (n: string) => f.emitirToque(n),
     /** só os rótulos pedidos aparecem (estante-ext, estante-adi, baloes, cubeta, agua, res); null = todos */
     mostrarRotulos(ids: string[] | null) {
       const ver = (id: string) => !ids || ids.includes(id);
@@ -357,7 +236,6 @@ export function criarCenaFerro(container: HTMLElement) {
       rotInternos.forEach((o) => (o.visible = on));
     },
     mostrarLupa(on: boolean) { objLupa.visible = on; },
-    destruir() { f.destruir(); },
   };
 }
 

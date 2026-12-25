@@ -6,15 +6,14 @@
 // ============================================================
 import d from '../../data/lab/fluoreto-ise.json';
 import { geradorAleatorio } from '../modelos/instrumento';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   ajustarReta, detalheDaCelula, emJanelaDePh, erroPct, lerNaReta, PADROES, potencialFinal, potencialNoTempo, SIM, tempoEstavel,
   type AjustePh, type Bequer, type Detalhe, type Diluente, type PontoCal, type Reta, type Solucao,
 } from '../modelos/fluoreto-ise';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export { SIM };
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança', instrucao: 'Leia as fichas (links do PubChem nos rótulos) e confirme óculos, jaleco e luvas. Use béquer de plástico: o fluoreto ataca o vidro.' },
   { id: 'previsao', titulo: 'Prever antes de medir', instrucao: 'Com 100 vezes mais fluoreto na solução, o potencial do eletrodo sobe ou cai? E quanto?' },
@@ -45,13 +44,8 @@ const VAZIO: Bequer = { solucao: null, diluente: 'nenhum', ajuste: 'nenhum' };
 
 export interface Resultado { reta: Reta; cSem: number; cCom: number; erroSem: number; erroCom: number }
 
-export class BancadaFluoreto {
-  modo = $state<Modo>('tutorial');
-  geracao = $state(0);
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaFluoreto extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
   previsao = $state<Previsao | null>(null);
@@ -74,7 +68,7 @@ export class BancadaFluoreto {
   private ruido = $state(0);
 
   private aleatorio: () => number;
-  constructor(semente = 2026) { this.aleatorio = geradorAleatorio(semente); }
+  constructor(semente = 2026) { super(); this.aleatorio = geradorAleatorio(semente); }
 
   // ---------- estado derivado ----------
   get cheio() { return this.bequer.solucao !== null; }
@@ -92,8 +86,6 @@ export class BancadaFluoreto {
   get nCal() { return this.cal.filter((x) => x !== null).length; }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -107,13 +99,6 @@ export class BancadaFluoreto {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
   private avisar(tipo: 'erro' | 'aviso' | 'certo', texto: string) { this.mensagem = { tipo, texto }; }
 

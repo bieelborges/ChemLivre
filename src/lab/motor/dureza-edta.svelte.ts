@@ -5,11 +5,11 @@
 // (escolhas didáticas, revisao: ia). Molde de código: titulacao-acido-base.svelte.ts (A-2).
 // ============================================================
 import d from '../../data/lab/dureza-edta.json';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   MM_CACO3, azulPuro, classeDeDureza, concentracaoEdta, corDoEbt, durezaMgCaCO3PorLitro, volumeEquivalencia, type ClasseDureza, type Frasco,
 } from '../modelos/dureza-edta';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export const SIM = d.simulacao;
 export const V_BURETA_mL = SIM.volume_bureta_mL;
 const C0 = SIM.c_edta_real_mol_L;
@@ -19,7 +19,6 @@ const MG_AMOSTRA = SIM.amostra_mg_mmol_L / 1000;
 export const DUREZA_VERDADEIRA = (CA_AMOSTRA + MG_AMOSTRA) * MM_CACO3 * 1000; // mg/L de CaCO₃
 export const V_AMOSTRA_TEORICO = ((CA_AMOSTRA + MG_AMOSTRA) * SIM.volume_amostra_mL) / C0;
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança', instrucao: 'Antes de abrir qualquer frasco: leia as fichas (links do PubChem nos rótulos) e confirme óculos, jaleco e luvas. O tampão amoniacal cheira forte: tampe logo.' },
   { id: 'pesar', titulo: 'Pesar o CaCO₃', instrucao: 'Tare a balança com o vidro de relógio e pese entre 0,20 e 0,30 g de CaCO₃ (padrão primário). Passe a porção ao erlenmeyer.' },
@@ -49,13 +48,8 @@ export const NOMES_ERROS: Record<string, string> = {
   excessoTampao: 'tampão em excesso (pH alto)', passou: 'passou do ponto final',
 };
 
-export class BancadaDureza {
-  modo = $state<Modo>('tutorial');
-  geracao = $state(0);
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaDureza extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
   // balança e padrão
@@ -90,7 +84,7 @@ export class BancadaDureza {
   erros = $state<string[]>([]);
 
   /** `_semente` fica por compatibilidade com as outras bancadas: aqui não há ruído de instrumento. */
-  constructor(_semente = 2026) { void _semente; }
+  constructor(_semente = 2026) { super(); void _semente; }
 
   // ---------- estado derivado ----------
   get fase(): 'padronizacao' | 'amostra' { return this.cEdta === null ? 'padronizacao' : 'amostra'; }
@@ -129,8 +123,6 @@ export class BancadaDureza {
   get leituraBalanca() { return (this.taraFeita ? 0 : SIM.massa_vidro_relogio_g) + this.massaNaBalanca; }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -145,13 +137,6 @@ export class BancadaDureza {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
   private avisar(tipo: 'erro' | 'aviso' | 'certo', texto: string) { this.mensagem = { tipo, texto }; }
 

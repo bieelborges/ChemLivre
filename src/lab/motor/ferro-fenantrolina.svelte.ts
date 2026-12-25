@@ -8,11 +8,11 @@
 import d from '../../data/lab/ferro-fenantrolina.json';
 import co from '../../data/lab/co-acac3-bancada.json';
 import { geradorAleatorio, incertezaRelativa, ler, type Leitura } from '../modelos/instrumento';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   aBrancoReagentes, aComEspuria, aVerdadeiraBalao, janelaFotometrica, LAMBDA_MAX, resultadosDasRetas, SIM, volumesDaSerie, type ResultadoFinal, type Serie,
 } from '../modelos/ferro-fenantrolina';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export type Cubeta = { tipo: 'vazia' } | { tipo: 'agua' } | { tipo: 'balao'; serie: Serie; k: number };
 export { SIM };
 
@@ -23,7 +23,6 @@ const instr = {
 };
 export const FAIXA_NM = instr.faixaNm;
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança', instrucao: 'Leia as fichas (links do PubChem nos rótulos) e confirme óculos, jaleco e luvas. A fenantrolina é muito tóxica para a vida aquática: nada vai à pia.' },
   { id: 'previsao', titulo: 'Prever antes de medir', instrucao: 'A amostra tem uma matriz que muda a inclinação da reta. A curva externa (padrões em água) vai dar um teor maior, menor ou igual ao verdadeiro?' },
@@ -51,13 +50,8 @@ export const NOMES_ERROS: Record<string, string> = {
 export type Previsao = 'mais' | 'menos' | 'igual';
 const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',').replace('-', '−');
 
-export class BancadaFerro {
-  modo = $state<Modo>('tutorial');
-  geracao = $state(0);
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaFerro extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
   previsao = $state<Previsao | null>(null);
@@ -85,7 +79,7 @@ export class BancadaFerro {
   erros = $state<string[]>([]);
 
   private aleatorio: () => number;
-  constructor(semente = 2026) { this.aleatorio = geradorAleatorio(semente); }
+  constructor(semente = 2026) { super(); this.aleatorio = geradorAleatorio(semente); }
 
   // ---------- estado derivado ----------
   get volExt() { return volumesDaSerie('ext', this.passo); }
@@ -122,8 +116,6 @@ export class BancadaFerro {
   }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -138,13 +130,6 @@ export class BancadaFerro {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
   private avisar(tipo: 'erro' | 'aviso' | 'certo', texto: string) { this.mensagem = { tipo, texto }; }
 

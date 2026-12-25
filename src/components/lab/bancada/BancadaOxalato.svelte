@@ -8,7 +8,10 @@
   // demanda) a cena 3D.
   // ============================================================
   import dados from '../../../data/lab/oxalato-aluminato-bancada.json';
-  import { BancadaOxalato, ETAPAS, FICHAS, LIM, TEORICO, type Modo } from '../../../lab/motor/oxalato.svelte';
+  import { MODOS, type Modo } from '../../../lab/motor/base.svelte';
+  import { fmt } from '../../../lab/formato';
+  import { baixarCSV } from '../../../lab/tela/csv';
+  import { BancadaOxalato, ETAPAS, FICHAS, LIM, TEORICO } from '../../../lab/motor/oxalato.svelte';
   import { MM, massaMolarSal } from '../../../lab/modelos/oxalato-sintese';
   import { RAZAO_OXALATO_POR_MNO4 } from '../../../lab/modelos/permanganometria';
   import FluxogramaMetodo from './FluxogramaMetodo.svelte';
@@ -18,13 +21,6 @@
   import { cartoesOxalato } from '../../../lab/modelos/oxalato-discussao';
 
   const b = new BancadaOxalato(2026);
-  const fmt = (x: number, casas: number) => x.toFixed(casas).replace('.', ',').replace('-', '−');
-  const modos: { id: Modo; nome: string }[] = [
-    { id: 'tutorial', nome: 'Com tutorial' },
-    { id: 'sozinho', nome: 'Sozinho' },
-    { id: 'livre', nome: 'Bancada livre' },
-    { id: 'demonstracao', nome: 'Demonstração' },
-  ];
   const S = dados.sintese.reagentes;
   const mmSal3 = massaMolarSal(3, 3);
   const cNominal = dados.padronizacao_kmno4.c_nominal_mol_L;
@@ -51,12 +47,7 @@
       ...b.amostras.map((p) => `amostra;${fmt(p.massa_g, 4)};${fmt(p.volume_mL, 2)}`),
       ...b.pesagens.map((m, k) => `estufa ciclo ${k};${fmt(m, 4)};`),
     ];
-    const url = URL.createObjectURL(new Blob([linhas.join('\n')], { type: 'text/csv' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'caderno-oxalato-aluminato.csv';
-    a.click();
-    URL.revokeObjectURL(url);
+    baixarCSV('caderno-oxalato-aluminato', linhas);
   }
 
   // ---------- bancada 3D (pesada): só carrega quando o aluno entra ----------
@@ -129,7 +120,7 @@
     <h2 id="t-3d" class="so-leitor">Bancada 3D</h2>
     <div class="topo">
       <div class="modos" role="group" aria-label="Modo do experimento">
-        {#each modos as m}
+        {#each MODOS as m}
           <button type="button" class="botao botao-secundario" aria-pressed={b.modo === m.id} onclick={() => escolherModo(m.id)}>{m.nome}</button>
         {/each}
       </div>
@@ -225,7 +216,7 @@
     <DiscussaoExperimento {cartoes} />
   </section>
 
-  <button type="button" class="botao botao-secundario recomecar" onclick={() => { parar(); b.recomecar(); }}>Recomeçar o experimento</button>
+  <button type="button" class="botao botao-secundario recomecar" onclick={() => b.recomecar()}>Recomeçar o experimento</button>
 </div>
 
 <style>

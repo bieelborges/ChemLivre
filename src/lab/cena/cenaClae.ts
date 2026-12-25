@@ -5,14 +5,12 @@
 // módulos do cromatógrafo, SPE e monitor: pecasClae.ts. Unidade: cm. Tampo em y = 0.
 // ============================================================
 import * as THREE from 'three';
-import { CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
-import { easeIO } from './base';
-import { criarFabricaDeCena, V } from './fabrica';
+import { V } from './fabrica';
+import { fmt } from '../formato';
+import { criarBancadaComum, gestoPassos } from './bancadaComum';
 import { balancaAnalitica } from './balanca';
 import { balaoVolumetrico, bequer } from './vidraria';
-import { espatula, frascoReagente, vidroDeRelogio } from './frascoReagente';
-import { bombonaResiduo } from './recipienteResiduo';
-import { pia } from './pecasAlAcac';
+import { espatula, vidroDeRelogio } from './frascoReagente';
 import { quadroNaParede } from './quadroParede';
 import { estanteVials, filtroSeringa, moduloBomba, moduloColuna, moduloDetector, moduloReservatorios, moduloValvula, monitorCromatograma, suporteSPE, type DesenhoCromatograma } from './pecasClae';
 import a from '../../data/lab/pecas-balanca-frascos.json';
@@ -56,15 +54,9 @@ export interface EstadoCena {
 }
 
 export function criarCenaClae(container: HTMLElement) {
-  const f = criarFabricaDeCena(container, { tampo: { largura: 250, centroX: -12, centroZ: -7 } });
-  const { scene, rotulo, marcar, sombra, tween } = f;
-  const reduzMov = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const T = (dur: number, fn: (k: number) => void) => tween(reduzMov ? 0.01 : dur, fn);
-  const por = <P extends { grupo: THREE.Group; alvos?: Record<string, THREE.Object3D> }>(p: P, pos: THREE.Vector3 | [number, number, number]): P => {
-    if (!p.alvos) p.alvos = {};
-    f.adicionarPeca(p as any, Array.isArray(pos) ? pos : pos.clone());
-    return p;
-  };
+  const comum = criarBancadaComum(container, { tampo: { largura: 250, centroX: -12, centroZ: -7 } });
+  const { f, mobile, por, painelPreso, residuos } = comum;
+  const { scene, rotulo, marcar, sombra } = f;
 
   // ---------------- balança, vidro de relógio, espátula ----------------
   const bal = por(balancaAnalitica(a.balanca as any), POS.balanca);
@@ -76,17 +68,7 @@ export function criarCenaClae(container: HTMLElement) {
 
   // ---------------- frascos de reagente ----------------
   const lr = CENA.rotulos_frascos.itens;
-  const frasco = (alvo: string, x: number, cor: string) => {
-    const r = lr.find((i) => i.alvo === alvo)!;
-    return por(
-      frascoReagente({
-        formaFrasco: 'líquido', altura_mm: a.frascos.liquido.altura_mm, diametro_mm: 60,
-        rotulo: { nome: r.nome, formula: r.formula, pictogramas: r.pictogramas, palavra: r.palavra as 'Perigo' | 'Atenção' },
-        corConteudo: cor, alvo,
-      }),
-      [x, 0, -2],
-    );
-  };
+  const frasco = (alvo: string, x: number, cor: string) => comum.frasco(alvo, lr.find((i) => i.alvo === alvo)!, x, 'líquido', cor, -2);
   const frAcn = frasco('frasco-acn', X_FRASCOS[0], '#eef3f8');
   const frTampao = frasco('frasco-tampao', X_FRASCOS[1], '#d8ecff');
   const frMetanol = frasco('frasco-metanol', X_FRASCOS[2], '#eef3f8');
@@ -128,25 +110,15 @@ export function criarCenaClae(container: HTMLElement) {
   });
   const rotMon = rotulo(mon.grupo, new THREE.Vector3(0, 28, 0), 'cima');
   rotMon.textContent = 'cromatograma ao vivo';
-  const ancoraLupa = document.createElement('div');
-  ancoraLupa.className = 'ancora-lupa';
-  const objLupa = new CSS2DObject(ancoraLupa);
-  objLupa.position.set(17, 7, 4);
-  objLupa.center.set(0, 0.5);
-  objLupa.visible = false;
-  modCol.grupo.add(objLupa);
+  const { ancora: ancoraLupa, obj: objLupa } = painelPreso(modCol.grupo, [17, 7, 4]);
 
   // ---------------- resíduos: 2 destinos + pia; itens arrastáveis ----------------
   const BOMB = [
     { tipo: 'orgânico não halogenado' as const, id: 'organicos', x: 88, cor: '#b5452a' },
     { tipo: 'sólidos contaminados' as const, id: 'solidos', x: 105, cor: '#6b6b6b' },
   ];
-  const bombonas = BOMB.map((bb) => {
-    const p = por(bombonaResiduo({ tipo: bb.tipo, cor: bb.cor }), [bb.x, 0, -12]);
-    p.setNivel(0.1);
-    return { ...bb, p };
-  });
-  por(pia(CENA.pia), PIA_POS);
+  let aoArrastarPhi: (passos: number) => void = () => {};
+  const res = residuos({ bombonas: BOMB, pia: { dados: CENA.pia, pos: PIA_POS }, gestos: { 'reservatorio-b': gestoPassos((passos) => aoArrastarPhi(passos)) } });
   const resEf = bequer(co.bequer_50mL);
   resEf.grupo.scale.setScalar(1.5);
   resEf.grupo.position.copy(POS.resEfluente);
@@ -174,7 +146,6 @@ export function criarCenaClae(container: HTMLElement) {
   f.raioFixo.add('reservatorio-b').add('valvula').add('reservatorio-a');
 
   // ---------------- câmera ----------------
-  const mobile = () => container.clientWidth < 700;
   f.registrarVisao('geral', () => (mobile() ? V([-14, 95, 245], [-14, 20, -2]) : V([-14, 85, 220], [-14, 20, -2])));
   f.registrarVisao('quadros', () => (mobile() ? V([-30, 80, 190], [-30, 56, -40]) : V([-30, 70, 190], [-30, 56, -40])));
   f.registrarVisao('preparo', () => V([-100, 52, 82], [-100, 8, 12]));
@@ -192,85 +163,9 @@ export function criarCenaClae(container: HTMLElement) {
   f.controls.maxDistance = 420;
   f.iniciarCamera();
 
-  // ---------------- gestos: girar o botão de φ; arrastar resíduos ----------------
-  let aoArrastarPhi: (passos: number) => void = () => {};
-  let arr = { x: 0, ultimo: 0 };
-  const arrastaveis = new Set<string>();
-  let aoSoltar: (item: string, destino: string) => void = () => {};
-  const ray = new THREE.Raycaster();
-  const ndc = new THREE.Vector2();
-  const plano = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  let modoGesto: 'nenhum' | 'phi' | 'residuo' = 'nenhum';
-  let item: { nome: string; obj: THREE.Object3D; origem: THREE.Vector3 } | null = null;
-  const pontoNoPlano = (ev: PointerEvent, y: number) => {
-    const rect = f.container.querySelector('canvas')!.getBoundingClientRect();
-    ndc.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
-    ray.setFromCamera(ndc, f.camera);
-    plano.constant = -y;
-    const p = new THREE.Vector3();
-    return ray.ray.intersectPlane(plano, p) ? p : null;
-  };
-  const alvosBomb = bombonas.map((x) => ({ id: x.id, pos: new THREE.Vector3(x.x, 0, -12) }));
-  f.definirGancho({
-    down(alvo, e) {
-      if (alvo === 'reservatorio-b') {
-        modoGesto = 'phi';
-        arr = { x: e.clientX, ultimo: 0 };
-        return true;
-      }
-      if (alvo && arrastaveis.has(alvo)) {
-        const obj = f.objetos[alvo];
-        modoGesto = 'residuo';
-        item = { nome: alvo, obj, origem: obj.position.clone() };
-        return true;
-      }
-      modoGesto = 'nenhum';
-      return false;
-    },
-    move(e) {
-      if (modoGesto === 'phi') {
-        const passos = Math.round((e.clientX - arr.x) / 14); // 14 px = 5 pontos percentuais
-        if (passos !== arr.ultimo) {
-          aoArrastarPhi(passos - arr.ultimo);
-          arr.ultimo = passos;
-        }
-      } else if (modoGesto === 'residuo' && item) {
-        const p = pontoNoPlano(e, item.origem.y + 3);
-        if (p) item.obj.position.set(p.x, item.origem.y + 3, p.z);
-      }
-    },
-    up(_e, dist) {
-      if (modoGesto === 'phi') {
-        if (dist >= 6) f.emitirToque('reservatorio-b');
-      } else if (modoGesto === 'residuo' && item) {
-        const it = item;
-        item = null;
-        if (dist < 6) {
-          it.obj.position.copy(it.origem);
-          return;
-        }
-        let melhor: { id: string; d: number } | null = null;
-        for (const bb of alvosBomb) {
-          const dd = Math.hypot(it.obj.position.x - bb.pos.x, it.obj.position.z - bb.pos.z);
-          if (dd < 12 && (!melhor || dd < melhor.d)) melhor = { id: bb.id, d: dd };
-        }
-        const dPia = Math.hypot(it.obj.position.x - PIA_POS.x, it.obj.position.z - PIA_POS.z);
-        if (dPia < 22 && (!melhor || dPia < melhor.d)) melhor = { id: 'pia', d: dPia };
-        if (melhor) {
-          it.obj.position.copy(it.origem);
-          aoSoltar(it.nome, melhor.id);
-        } else {
-          const de = it.obj.position.clone();
-          T(0.3, (k) => it.obj.position.lerpVectors(de, it.origem, easeIO(k)));
-        }
-      }
-      modoGesto = 'nenhum';
-    },
-  });
 
   // ---------------- aplicar o estado do motor ----------------
   let phiAnt = -1;
-  const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',');
   function aplicar(e: EstadoCena) {
     frAcn.setNivel(e.frascos.acn);
     frTampao.setNivel(e.frascos.tampao);
@@ -295,35 +190,21 @@ export function criarCenaClae(container: HTMLElement) {
     mon.desenhar(e.monitor);
     resEf.grupo.visible = e.residuos.efluente;
     resCart.visible = e.residuos.cartucho;
-    bombonas.forEach((bb) => bb.p.setNivel(e.niveisBombonas[bb.id] ?? 0.1));
+    res.setNiveis(e.niveisBombonas);
   }
 
   return {
+    ...comum.api,
     aplicar,
     ancoraLupa,
-    aoTocar: (cb: (alvo: string) => void) => f.aoTocar(cb),
     aoArrastarPhi(cb: (passos: number) => void) { aoArrastarPhi = cb; },
-    aoSoltarResiduo(cb: (item: string, destino: string) => void) { aoSoltar = cb; },
-    definirArrastaveis(ids: string[]) {
-      arrastaveis.clear();
-      ids.forEach((i) => arrastaveis.add(i));
-    },
-    destacar: (n: string | null) => f.destacar(n),
-    focar: (n: string, dur?: number) => f.focar(n, dur),
     focarObjeto: (n: string, margem = 1.25) => f.focarObjeto(n, { margem }),
-    liberarTransparencias: () => f.liberarTransparencias(),
-    posicaoJanelaAcoes: (n: string, janela?: { w: number; h: number }) => f.posicaoJanelaAcoes(n, janela),
-    anticolisaoRotulos: (ativos: string[]) => f.anticolisaoRotulos(ativos),
-    nomes: () => Object.keys(f.objetos),
-    tem: (n: string) => !!f.objetos[n],
-    emitirToque: (n: string) => f.emitirToque(n),
     mostrarRotulos(ids: string[] | null) {
       const ver = (id: string) => !ids || ids.includes(id);
       const alt = (el: HTMLElement, id: string) => el.classList.toggle('rot-off', !ver(id));
       alt(rotBal, 'balanca'); alt(rotBalao, 'balao'); alt(rotSpe, 'spe'); alt(rotFiltro, 'filtro'); alt(rotVials, 'vials'); alt(rotMon, 'monitor');
     },
     mostrarLupa(on: boolean) { objLupa.visible = on; },
-    destruir() { f.destruir(); },
   };
 }
 

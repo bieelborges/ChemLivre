@@ -8,6 +8,7 @@
 // ============================================================
 import d from '../../data/lab/oxalato-aluminato-bancada.json';
 import { geradorAleatorio, normal } from '../modelos/instrumento';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   MM, PESOS, massaMolarSal, rendimento, teoricoSintese,
 } from '../modelos/oxalato-sintese';
@@ -20,7 +21,6 @@ import {
   fracaoOxalatoPrevista, sequenciaSecagem,
 } from '../modelos/formula-hidratacao';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export type TipoTitulacao = 'padrao' | 'amostra';
 /** onde está um recipiente móvel (béquer da síntese, Erlenmeyer da titulação) */
 export type Local = 'mesa' | 'chapa' | 'gelo' | 'bureta';
@@ -33,7 +33,6 @@ export const FICHAS = ['Al', 'KOH', 'acido', 'oxalatoNa', 'kmno4', 'h2so4', 'eta
 export const ALVO_PESO: Record<Reagente, number> = { Al: d.sintese.reagentes[0].massa_g!, KOH: d.sintese.reagentes[1].massa_g!, acido: d.sintese.reagentes[2].massa_g! };
 void PESOS;
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'sintese', titulo: 'Síntese', instrucao: 'Marque os passos da síntese na ordem certa: dissolver o Al em base, filtrar a quente, juntar o ácido oxálico, resfriar com etanol, filtrar e lavar, secar.' },
   { id: 'rendimento', titulo: 'Rendimento', instrucao: 'Pese o produto seco na balança e veja o rendimento frente ao teórico (reagente limitante).' },
@@ -64,12 +63,8 @@ export const TEORICO = teoricoSintese(ENTRADA);
 
 interface Titulacao { tipo: TipoTitulacao; massa_g: number; vol_mL: number; aquecido: boolean; T: number; acido: boolean; veqVerdadeiro_mL: number }
 
-export class BancadaOxalato {
-  modo = $state<Modo>('tutorial');
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaOxalato extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   passosFeitos = $state<string[]>([]);
   massaProduto = $state<number | null>(null);
@@ -102,11 +97,9 @@ export class BancadaOxalato {
   fichasAbertas = $state<string[]>([]);
 
   private aleatorio: () => number;
-  constructor(semente = 2026) { this.aleatorio = geradorAleatorio(semente); }
+  constructor(semente = 2026) { super(); this.aleatorio = geradorAleatorio(semente); }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'sintese': return this.passosFeitos.length === ORDEM_SINTESE.length;
@@ -120,13 +113,6 @@ export class BancadaOxalato {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
 
   // ---------- síntese e rendimento ----------
   fazerPasso(id: string) {

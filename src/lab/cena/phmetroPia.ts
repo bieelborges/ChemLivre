@@ -1,17 +1,17 @@
 // ============================================================
-// pecasAlAcac.ts — peças 3D específicas da bancada [Al(acac)3]:
+// phmetroPia.ts — peças 3D comuns às bancadas (nasceram na do [Al(acac)3]):
 //  • pHmetro de bancada com eletrodo combinado de vidro num suporte
 //    (visor com pH vivo, calibração em 2 pontos, eletrodo que sobe e desce);
 //  • pia (destino ERRADO de resíduo).
 // Medidas: src/data/lab/al-acac3-bancada.json (seção "cena"), proporção
 // aproximada [PENDENTE_FONTE]. Unidade: cm; base em y = 0; frente = +z.
 // Origem do pHmetro = eixo do eletrodo no nível do tampo.
-// Se outra bancada precisar de pHmetro, esta peça pode ser promovida a compartilhada.
+// Usadas por bancadaComum.ts (pia) e pelas cenas com pHmetro.
 // ============================================================
 import * as THREE from 'three';
 import { caixaArred, canvasTex, cilindroEntre, fosco, metal, vidro } from './base';
 import type { Peca } from './fabrica';
-import { formatarPh } from './pecasAlAcacLogica';
+import { formatarPh } from './titulacaoLogica';
 
 export interface DadosPhmetro {
   corpo_cm: [number, number, number];

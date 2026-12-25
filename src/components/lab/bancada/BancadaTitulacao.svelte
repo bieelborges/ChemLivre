@@ -8,7 +8,11 @@
   // ============================================================
   import 'katex/dist/katex.min.css';
   import dados from '../../../data/lab/titulacao-acido-base.json';
-  import { BancadaTitulacao, ETAPAS, M_KHP, N_REPLICAS, NOMES_ERROS, SIM, V1_TEORICO, V2_TEORICO, type Modo } from '../../../lab/motor/titulacao-acido-base.svelte';
+  import { MODOS, type Modo } from '../../../lab/motor/base.svelte';
+  import { fmt, tex } from '../../../lab/formato';
+  import { baixarCSV } from '../../../lab/tela/csv';
+  import { QuadrosDaParede } from '../../../lab/tela/quadros.svelte';
+  import { BancadaTitulacao, ETAPAS, M_KHP, N_REPLICAS, NOMES_ERROS, SIM, V1_TEORICO, V2_TEORICO } from '../../../lab/motor/titulacao-acido-base.svelte';
   import { derivadas, mediaDesvio } from '../../../lab/modelos/titulacao-acido-base';
   import FluxogramaMetodo, { type EtapaFluxo } from './FluxogramaMetodo.svelte';
   import FormulaPopover from './FormulaPopover.svelte';
@@ -17,15 +21,7 @@
   import QuadroAmpliado from './QuadroAmpliado.svelte';
 
   const b = new BancadaTitulacao(2026);
-  const fmt = (x: number, casas: number) => x.toFixed(casas).replace('.', ',').replace('-', '−');
-  const tex = (x: number, casas: number) => x.toFixed(casas).replace('.', '{,}').replace('-', '-');
 
-  const modos: { id: Modo; nome: string }[] = [
-    { id: 'tutorial', nome: 'Com tutorial' },
-    { id: 'sozinho', nome: 'Sozinho' },
-    { id: 'livre', nome: 'Bancada livre' },
-    { id: 'demonstracao', nome: 'Demonstração' },
-  ];
 
   // ---------- bancada 3D (pesada): só carrega quando o aluno entra ----------
   let cena3D = $state<Promise<typeof import('./Bancada3DTitulacao.svelte')> | null>(null);
@@ -41,24 +37,12 @@
   }
 
   // ---------- quadros da parede (texto inteiro) ----------
-  let quadroAberto = $state(false);
-  let quadroAtual = $state(0);
-  const quadros = dados.quadros.itens;
-  function abrirQuadro(alvo: string) {
-    quadroAtual = Math.max(0, quadros.findIndex((q) => q.alvo === alvo));
-    quadroAberto = true;
-  }
-  const quadroTexto = $derived(`${quadros[quadroAtual].texto}\nFonte: ${quadros[quadroAtual].fonte}`);
+  const quadros = new QuadrosDaParede(dados.quadros.itens);
 
   // ---------- caderno: exportar CSV ----------
   function exportarCSV() {
     const linhas = ['V NaOH (mL);pH (pHmetro)', ...b.pontos.map((p) => `${fmt(p.v, 2)};${fmt(p.pH, 2)}`)];
-    const url = URL.createObjectURL(new Blob([linhas.join('\n')], { type: 'text/csv' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'caderno-titulacao-acido-base.csv';
-    a.click();
-    URL.revokeObjectURL(url);
+    baixarCSV('caderno-titulacao-acido-base', linhas);
   }
 
   // ---------- segurança: uma linha por reagente ----------
@@ -126,7 +110,7 @@
   <!-- cabeçalho: modos e progresso -->
   <div class="topo">
     <div class="modos" role="group" aria-label="Modo do experimento">
-      {#each modos as m}
+      {#each MODOS as m}
         <button type="button" class="botao botao-secundario" aria-pressed={b.modo === m.id} onclick={() => escolherModo(m.id)}>{m.nome}</button>
       {/each}
     </div>
@@ -162,8 +146,8 @@
         <button type="button" class="botao botao-principal" onclick={entrar3D}>Entrar na bancada 3D</button>
         <p class="legenda">Carrega o 3D (cerca de 700 KB além do que a página já tem). Os quatro quadros ficam nas paredes da sala; aqui também:</p>
         <div class="lousas" role="group" aria-label="Quadros da sala">
-          {#each quadros as q}
-            <button type="button" class="botao botao-secundario" onclick={() => abrirQuadro(q.alvo)}>{q.titulo}</button>
+          {#each quadros.itens as q}
+            <button type="button" class="botao botao-secundario" onclick={() => quadros.abrir(q.alvo)}>{q.titulo}</button>
           {/each}
         </div>
       </div>
@@ -171,12 +155,12 @@
       {#await cena3D}
         <p class="legenda" role="status">Carregando a bancada…</p>
       {:then mod}
-        <mod.default {b} aoQuadro={abrirQuadro} />
+        <mod.default {b} aoQuadro={quadros.abrir} />
       {:catch}
         <p class="legenda" role="status">O 3D não carregou neste aparelho (WebGL). O fluxograma, as contas e a discussão abaixo continuam valendo.</p>
         <div class="lousas" role="group" aria-label="Quadros">
-          {#each quadros as q}
-            <button type="button" class="botao botao-secundario" onclick={() => abrirQuadro(q.alvo)}>{q.titulo}</button>
+          {#each quadros.itens as q}
+            <button type="button" class="botao botao-secundario" onclick={() => quadros.abrir(q.alvo)}>{q.titulo}</button>
           {/each}
         </div>
       {/await}
@@ -275,7 +259,7 @@
   <button type="button" class="botao botao-secundario recomecar" onclick={() => b.recomecar()}>Recomeçar o experimento</button>
 </div>
 
-<QuadroAmpliado titulo={quadros[quadroAtual].titulo} texto={quadroTexto} bind:aberto={quadroAberto} />
+<QuadroAmpliado titulo={quadros.atual.titulo} texto={quadros.texto} bind:aberto={quadros.aberto} />
 
 <style>
   .bancada {

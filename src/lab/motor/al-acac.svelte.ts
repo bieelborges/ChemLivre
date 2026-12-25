@@ -11,11 +11,10 @@ import { geradorAleatorio, normal } from '../modelos/instrumento';
 import { MM, recristalizar, rendimento, teoricoSintese, volumeBaseEquivalente } from '../modelos/al-acac-sintese';
 import { fracaoComplexo, phComBase, phParaFracao, volumeDoSalto, type ParamsBase } from '../modelos/al-acac-equilibrio';
 import { COMPARACAO } from '../modelos/al-acac-comparacao';
+import { MotorBancada, type Etapa } from './base.svelte';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export const SIM = d.simulacao;
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança', instrucao: 'Antes de abrir qualquer frasco: leia as fichas (links do PubChem nos rótulos) e confirme óculos, jaleco, luvas e capela.' },
   { id: 'calibrar', titulo: 'Calibrar o pHmetro', instrucao: 'O eletrodo de vidro só dá o pH certo depois de calibrado com tampões (4,00 e 7,00). Sem isso a leitura sai deslocada.' },
@@ -82,14 +81,8 @@ export function phSalDeAl(nAl_mol: number): number {
 
 export type Previsao = 'sobe' | 'cai' | 'igual';
 
-export class BancadaAlAcac {
-  modo = $state<Modo>('tutorial');
-  /** sobe a cada recomeço (a cena 3D se reinicia) */
-  geracao = $state(0);
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaAlAcac extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
   // pHmetro
@@ -125,6 +118,7 @@ export class BancadaAlAcac {
 
   private aleatorio: () => number;
   constructor(semente = 2026) {
+    super();
     this.aleatorio = geradorAleatorio(semente);
   }
 
@@ -161,8 +155,6 @@ export class BancadaAlAcac {
   }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -178,13 +170,6 @@ export class BancadaAlAcac {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
   private guiado() { return this.modo !== 'livre'; }
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
 

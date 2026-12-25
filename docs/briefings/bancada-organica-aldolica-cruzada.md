@@ -3,7 +3,7 @@
 **Rota:** `/laboratorio/aldolica-cruzada` · **Revisão:** `"revisao": "ia"` · Encurtado em 19/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Bancada O-3, seguindo `docs/briefings/bancada-organica-aldolica-cruzada.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `pecasAlAcacLogica.ts`; reutilize `balanca.ts`, `chapa.ts` (agitador à temperatura ambiente; aquecimento só na recristalização), `erlenmeyer.ts`, `funilBuchner.ts` (+ kitassato), `frascoReagente.ts`, `recipienteResiduo.ts`, e a cuba de CCD e o aparelho de PF da O-1. Peças novas: seringa/pipeta de adição lenta e tubo de RMN de 5 mm, com ponte para `/equipamentos/rmn-supercondutor`. Modelo puro novo: `src/lib/organica-aldolica-cruzada.ts` (razão benzaldeído:acetona, limitante, rendimento, mistura benzalacetona/DBA, espectro RMN sintético). Testes e build só no fim; só diga o que mudou.
+> Bancada O-3, seguindo `docs/briefings/bancada-organica-aldolica-cruzada.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `titulacaoLogica.ts`; reutilize `balanca.ts`, `chapa.ts` (agitador à temperatura ambiente; aquecimento só na recristalização), `erlenmeyer.ts`, `funilBuchner.ts` (+ kitassato), `frascoReagente.ts`, `recipienteResiduo.ts`, e a cuba de CCD e o aparelho de PF da O-1. Peças novas: seringa/pipeta de adição lenta e tubo de RMN de 5 mm, com ponte para `/equipamentos/rmn-supercondutor`. Modelo puro novo: `src/lib/organica-aldolica-cruzada.ts` (razão benzaldeído:acetona, limitante, rendimento, mistura benzalacetona/DBA, espectro RMN sintético). Testes e build só no fim; só diga o que mudou.
 
 Regras de cena, quadros, demonstração e acessibilidade: `CONTRATO_BANCADA_3D.md` e `PADRAO_DIDATICO_BANCADAS.md` (não repetir aqui).
 

@@ -11,8 +11,8 @@ import { epsilonEm } from '../modelos/cor';
 import { concentracaoPelaCurva, regressaoLinear, type Reta } from '../modelos/espectro';
 import { geradorAleatorio, ler, type Leitura } from '../modelos/instrumento';
 import { massaMolar, mols } from '../modelos/sintese';
+import { MotorBancada, type Etapa as EtapaBase } from './base.svelte';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export type Cubeta = { tipo: 'vazia' } | { tipo: 'branco' } | { tipo: 'padrao'; k: number } | { tipo: 'amostra' };
 
 const pesos = b.massas_atomicas as unknown as Record<string, number>;
@@ -31,11 +31,7 @@ const instr = {
 /** Amostra do produto: massa dissolvida e volume do balão (escolha didática, não do artigo). */
 export const AMOSTRA = { massa_mg: 25.0, volume_mL: 25.0 };
 
-export interface Etapa {
-  id: string;
-  titulo: string;
-  /** o que fazer (texto do tutorial) */
-  instrucao: string;
+export interface Etapa extends EtapaBase {
   /** aparelho a destacar na cena */
   foco?: 'fichas' | 'calculadora' | 'baloes' | 'seletor' | 'bloqueador' | 'cubeta' | 'caderno';
 }
@@ -52,12 +48,8 @@ export const ETAPAS: Etapa[] = [
   { id: 'amostra', titulo: 'Medir o produto', instrucao: `Dissolva ${AMOSTRA.massa_mg} mg do produto em ${AMOSTRA.volume_mL} mL de etanol, meça e calcule a concentração pela curva.`, foco: 'cubeta' },
 ];
 
-export class Bancada {
-  modo = $state<Modo>('tutorial');
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class Bancada extends MotorBancada<Etapa> {
+  protected readonly etapas = ETAPAS;
 
   // pré-laboratório e síntese
   segurancaOk = $state(false);
@@ -79,16 +71,11 @@ export class Bancada {
   private aleatorio: () => number;
 
   constructor(semente = 2026) {
+    super();
     this.aleatorio = geradorAleatorio(semente);
   }
 
   // ---------- etapas ----------
-  get atual(): Etapa {
-    return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)];
-  }
-  get concluido() {
-    return this.etapa >= ETAPAS.length;
-  }
   /** A condição de cada etapa, lida do estado (o passo só avança quando é cumprida). */
   cumprida(id: string): boolean {
     switch (id) {
@@ -103,26 +90,6 @@ export class Bancada {
       case 'amostra': return this.leituraAmostra !== null;
       default: return false;
     }
-  }
-  /** Avança automaticamente enquanto as etapas estiverem cumpridas (nos modos guiados). */
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) {
-      this.etapa++;
-      this.ajudaVisivel = false;
-    }
-  }
-  pedirAjuda() {
-    this.ajudas++;
-    this.ajudaVisivel = true;
-  }
-  /** ★★★ sem ajuda, ★★ com até 2 ajudas, ★ com mais (docs/arquivo/LABORATORIO.md, seção 9). */
-  get estrelas() {
-    return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1;
-  }
-  trocarModo(m: Modo) {
-    this.modo = m;
-    this.ajudaVisivel = m === 'tutorial';
   }
 
   // ---------- pré-laboratório ----------

@@ -5,19 +5,23 @@
   // O aluno toca num objeto e a barra de ações mostra o que dá para fazer com ele; tudo também
   // funciona pela lista de objetos (teclado e leitor de tela). Só é baixado no clique.
   // ============================================================
-  import { mount, onMount, tick, unmount, untrack } from 'svelte';
+  import { mount, onMount, unmount, untrack } from 'svelte';
   import dados from '../../../data/lab/ferro-fenantrolina.json';
   import { criarCenaFerro, type BalaoVis, type CenaFerro, type EstadoCena } from '../../../lab/cena/cenaFerro';
   import { corDaSolucao, corDoComprimentoDeOnda, hex } from '../../../lab/modelos/cor';
   import { curvaDeCor, feComplexado, mgLParaMolL } from '../../../lab/modelos/ferro-fenantrolina';
   import { FAIXA_NM, SIM, TRATAMENTOS, type BancadaFerro, type Cubeta, type Previsao } from '../../../lab/motor/ferro-fenantrolina.svelte';
   import LupaFerro from './LupaFerro.svelte';
+  import './bancada3d.css';
+  import { fmt } from '../../../lab/formato';
+  import { JanelaAcoes } from '../../../lab/tela/janelaAcoes.svelte';
+  import { Demonstracao } from '../../../lab/tela/demonstracao';
+  import JanelaDoObjeto from './JanelaDoObjeto.svelte';
   import ReprodutorDemonstracao from './ReprodutorDemonstracao.svelte';
 
   // aoQuadro: a tela-mãe abre o quadro ampliado (alvo 'quadro-1'…'quadro-4')
   let { b, aoQuadro }: { b: BancadaFerro; aoQuadro: (alvo: string) => void } = $props();
 
-  const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',').replace('-', '−');
   const reduz = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const esperar = (ms: number) => new Promise<void>((r) => setTimeout(r, reduz ? 40 : ms));
   const links = dados.reagentes_seguranca.lista;
@@ -29,13 +33,20 @@
   let palco: HTMLDivElement;
   let raiz: HTMLDivElement;
   let cena = $state<CenaFerro | null>(null);
+  const jan = new JanelaAcoes({
+    cena: () => cena,
+    palco: () => palco,
+    nomeNaCena: (a) => cenaNome(a),
+    margem: (nome) => margemDe(nome),
+    aoQuadro: (a) => aoQuadro(a),
+    semJanela: () => b.modo === 'demonstracao',
+    ajuste: 'recuar',
+  });
+  const sel = $derived(jan.sel);
   let erro = $state('');
-  let sel = $state<string | null>(null);
   let raioX = $state(false);
   let lupa = $state(false);
   let emLote = $state(false);
-  let janelaEl = $state<HTMLDivElement | null>(null);
-  let janela = $state<{ left: number; top: number; maxH: number; maxW: number } | null>(null);
   let rep: { parar: (reiniciar?: boolean) => void } | undefined = $state();
 
   const noAparelho = $derived(b.cubeta.tipo !== 'vazia');
@@ -121,7 +132,7 @@
     const g = b.geracao;
     if (g === geracaoVista) return;
     geracaoVista = g;
-    lupa = false; sel = null; raioX = false;
+    lupa = false; jan.limpar(); raioX = false;
   });
 
   // ---------- tutorial: o objeto da vez ganha a seta ----------
@@ -203,61 +214,11 @@
   // ---------- seleção: a câmera enquadra ESSE objeto; a janela de ações fica ao lado dele ----------
   const VISOES = ['geral', 'aparelho', 'dentro', 'painel', 'compartimento', 'lambda', 'estantes', 'quadros', 'cubeta'];
   const MARGEM: Record<string, number> = { aparelho: 1.5, lambda: 7, zero: 6, cem: 6, mostrador: 2.6, compartimento: 3.4, cubeta: 5, agua: 3.5, 'estante-ext': 1.4, 'estante-adi': 1.4, pia: 2.2, 'res-medidas': 3, 'residuo-metais pesados': 2.4 };
-  const margemDe = (nome: string) => (/^(ext|adi)-\d+$/.test(nome) ? 4 : nome.startsWith('frasco-') ? 3 : (MARGEM[nome] ?? 2.5)) * (palco.clientWidth < 700 ? 1.3 : 1);
+  const margemDe = (nome: string) => /^(ext|adi)-\d+$/.test(nome) ? 4 : nome.startsWith('frasco-') ? 3 : (MARGEM[nome] ?? 2.5);
   const cenaNome = (a: string) => (a === 'bombonas' ? 'residuo-metais pesados' : a);
-  let fichaSel = 0;
-  /** acha o lugar da janela ao lado do objeto; `minimo` = menor fração da altura natural aceita */
-  async function posicionarJanela(nome: string, minimo: number): Promise<boolean> {
-    await tick();
-    if (!cena || !janelaEl) return true;
-    const nat = { w: Math.min(Math.ceil(janelaEl.getBoundingClientRect().width) + 2, palco.clientWidth - 16, 460), h: janelaEl.scrollHeight };
-    for (const f of [1, 0.7, 0.55, 0.4]) {
-      if (f < minimo) break;
-      const alt = Math.max(120, Math.round(nat.h * f) + 6);
-      const p = cena.posicaoJanelaAcoes(nome, { w: nat.w, h: alt });
-      if (p && !p.cobre) {
-        janela = { left: p.left, top: p.top, maxH: alt, maxW: nat.w };
-        return true;
-      }
-    }
-    return false;
-  }
-  async function escolher(a: string | null) {
-    if (a?.startsWith('quadro-')) {
-      aoQuadro(a);
-      return;
-    }
-    const minha = ++fichaSel;
-    sel = a;
-    janela = null;
-    if (!cena || !a) {
-      cena?.liberarTransparencias();
-      cena?.anticolisaoRotulos([]);
-      return;
-    }
-    const nome = cenaNome(a === 'bombonas' ? a : a);
-    cena.anticolisaoRotulos([nome]);
-    let m = margemDe(nome);
-    for (let t = 0; t < 4; t++) {
-      await cena.focarObjeto(nome, m);
-      if (minha !== fichaSel || b.modo === 'demonstracao') return;
-      if (await posicionarJanela(nome, t < 3 ? 1 : 0.4)) return;
-      if (minha !== fichaSel) return;
-      m *= 1.35;
-    }
-    if (janelaEl) janela = { left: 8, top: 8, maxH: Math.round(palco.clientHeight * 0.5), maxW: Math.min(460, palco.clientWidth - 16) };
-  }
-  function fecharJanela() {
-    fichaSel++;
-    sel = null;
-    janela = null;
-    cena?.liberarTransparencias();
-    cena?.anticolisaoRotulos([]);
-  }
-  function visaoGeral() {
-    fecharJanela();
-    cena?.focar('geral');
-  }
+  const escolher = jan.escolher;
+  const fecharJanela = jan.fechar;
+  const visaoGeral = () => jan.verVisao('geral');
 
   // rótulos vivos só dos objetos da etapa (e do que está selecionado)
   const ROT_ETAPA: Record<string, string[]> = {
@@ -274,29 +235,11 @@
 
   // ---------- demonstração narrada (ReprodutorDemonstracao) ----------
   const DEMO = dados.demonstracao.passos as Record<string, { camera: string; legenda: string }>;
-  let maxFeito = -1;
-  const passosDemo = $derived(
-    b.roteiroNarrado().map((g, k) => ({
-      legenda: DEMO[g.id]?.legenda ?? g.id,
-      camera: DEMO[g.id]?.camera,
-      executar() {
-        // voltar ao passo 1 recomeça o experimento; nos demais, o que já foi feito não se desfaz
-        if (k === 0 && maxFeito > 0) {
-          b.recomecar();
-          b.trocarModo('demonstracao');
-          maxFeito = -1;
-        }
-        if (k > maxFeito) {
-          maxFeito = k;
-          g.executar();
-        }
-      },
-    })),
-  );
+  const demo = new Demonstracao(b, DEMO);
+  const passosDemo = $derived(demo.passos());
   function cameraDemo(nome: string) {
     if (!cena) return;
-    sel = null;
-    janela = null;
+    jan.limpar();
     cena.liberarTransparencias();
     if (VISOES.includes(nome)) {
       cena.anticolisaoRotulos([]);
@@ -308,7 +251,7 @@
   }
   $effect(() => {
     if (b.modo !== 'demonstracao') {
-      maxFeito = -1;
+      demo.zerar();
       rep?.parar();
     }
   });
@@ -385,8 +328,8 @@
       {/if}
       <div class="cantos" role="group" aria-label="Câmera e aparelho">
         <button type="button" class="mini" onclick={visaoGeral}>Visão geral</button>
-        <button type="button" class="mini" onclick={() => { fecharJanela(); cena?.focar('quadros'); }}>Quadros</button>
-        <button type="button" class="mini" onclick={() => { fecharJanela(); cena?.focar('estantes'); }}>Estantes</button>
+        <button type="button" class="mini" onclick={() => jan.verVisao('quadros')}>Quadros</button>
+        <button type="button" class="mini" onclick={() => jan.verVisao('estantes')}>Estantes</button>
         <button type="button" class="mini" aria-pressed={raioX} onclick={() => { raioX = !raioX; if (raioX) cena?.focar('dentro'); }}>
           {raioX ? 'Fechar' : 'Por dentro'}
         </button>
@@ -414,19 +357,7 @@
     <!-- barra de ações do objeto tocado -->
     {#if objetoSel && b.modo !== 'demonstracao'}
       {@const id = objetoSel.id}
-      <div
-        class="acoes"
-        class:medindo={!janela}
-        bind:this={janelaEl}
-        style={janela ? `left:${janela.left}px; top:${janela.top}px; max-height:${janela.maxH}px; max-width:${janela.maxW}px` : ''}
-        role="region"
-        aria-label={`Ações: ${objetoSel.nome}`}
-      >
-        <div class="acoes-topo">
-          <strong>{balaoSel ? `Balão: ${b.nomeBalao(balaoSel.serie, balaoSel.k)}` : objetoSel.nome}</strong>
-          <button type="button" class="fechar" aria-label="Fechar ações" onclick={fecharJanela}>×</button>
-        </div>
-        <p class="legenda">{objetoSel.sobre}</p>
+      <JanelaDoObjeto {jan} objeto={objetoSel}>
         {#if ficha[id] !== undefined}
           <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial; CID [PENDENTE_FONTE]); a FISPQ do fornecedor é o documento que vale.</p>
         {/if}
@@ -526,7 +457,7 @@
             {/each}
           </div>
         {/if}
-      </div>
+      </JanelaDoObjeto>
     {/if}
   </div>
 
@@ -548,260 +479,3 @@
     Arraste para girar a câmera; o botão de λ também gira arrastando; arraste os resíduos até as bombonas.
   </p>
 </div>
-
-<style>
-  .bancada3d {
-    display: grid;
-    gap: var(--espaco-2);
-  }
-  .palco {
-    position: relative;
-    width: 100%;
-    height: min(62vh, 560px);
-    min-height: calc(var(--espaco-6) * 7);
-    border-radius: var(--raio-md);
-    overflow: hidden;
-    background: var(--fundo);
-    touch-action: none;
-  }
-  .palco :global(canvas) {
-    display: block;
-  }
-  .palco :global(.camada-rotulos) {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-  }
-  .palco :global(.rotulo-vivo) {
-    background: var(--superficie);
-    color: var(--texto);
-    border: var(--borda-fina) solid var(--borda);
-    border-radius: var(--raio-pilula);
-    padding: 2px var(--espaco-2);
-    font-family: var(--fonte-texto);
-    font-size: var(--tamanho-legenda);
-    white-space: nowrap;
-    opacity: 0.92;
-  }
-  .palco :global(.rotulo-vivo b) {
-    font-family: var(--fonte-mono);
-    font-weight: 500;
-  }
-  .palco :global(.ancora-lupa) {
-    pointer-events: auto;
-    width: min(290px, 46vw);
-    padding: var(--espaco-2);
-    border-radius: var(--raio-sm);
-    background: var(--superficie);
-    border: var(--borda-fina) solid var(--destaque);
-  }
-  .topo-palco {
-    position: absolute;
-    z-index: 3;
-    top: var(--espaco-2);
-    left: var(--espaco-2);
-    right: var(--espaco-2);
-    display: flex;
-    gap: var(--espaco-2);
-    align-items: start;
-    justify-content: space-between;
-    pointer-events: none;
-  }
-  .topo-palco > * {
-    pointer-events: auto;
-  }
-  .balao {
-    flex: 1 1 auto;
-    min-width: 0;
-    max-width: 440px;
-    max-height: 40%;
-    overflow: auto;
-    padding: var(--espaco-2) var(--espaco-3);
-    border-radius: var(--raio-sm);
-    background: var(--superficie);
-    border: var(--borda-fina) solid var(--borda);
-    display: grid;
-    gap: var(--espaco-1);
-  }
-  .balao p {
-    margin: 0;
-  }
-  .cantos {
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    gap: var(--espaco-1);
-    align-items: end;
-  }
-  .msg {
-    position: absolute;
-    z-index: 3;
-    left: 50%;
-    transform: translateX(-50%);
-    top: calc(var(--espaco-6) * 1.9);
-    margin: 0;
-    max-width: calc(100% - var(--espaco-4));
-    padding: var(--espaco-2) var(--espaco-3);
-    border-radius: var(--raio-sm);
-  }
-  .msg.erro {
-    background: var(--erro-suave);
-    color: var(--erro);
-  }
-  .msg.aviso {
-    background: var(--aviso-suave);
-    color: var(--aviso);
-  }
-  .msg.certo {
-    background: var(--destaque-suave);
-    color: var(--destaque-texto);
-  }
-  .acoes {
-    position: absolute;
-    z-index: 3;
-    left: var(--espaco-2);
-    top: var(--espaco-2);
-    width: max-content;
-    max-width: min(460px, calc(100% - 16px));
-    max-height: 62%;
-    overflow: auto;
-    padding: var(--espaco-2) var(--espaco-3);
-    border-radius: var(--raio-md);
-    background: var(--superficie);
-    border: var(--borda-fina) solid var(--borda);
-    display: grid;
-    gap: var(--espaco-1);
-  }
-  .acoes.medindo {
-    visibility: hidden; /* mede o tamanho natural antes de achar o lugar ao lado do objeto */
-  }
-  .acoes p {
-    margin: 0;
-  }
-  .acoes-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .fechar {
-    min-width: var(--altura-toque);
-    min-height: var(--altura-toque);
-    border: 0;
-    background: none;
-    color: var(--texto-secundario);
-    font-size: var(--tamanho-h3);
-    cursor: pointer;
-  }
-  .botoes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--espaco-2);
-    align-items: center;
-  }
-  .faixa {
-    display: grid;
-    gap: var(--espaco-1);
-    flex: 1 1 220px;
-  }
-  .faixa input {
-    accent-color: var(--destaque);
-  }
-  .lista {
-    display: flex;
-    gap: var(--espaco-1);
-    overflow-x: auto;
-    padding-bottom: var(--espaco-1);
-  }
-  .mini {
-    flex: none;
-    min-height: var(--altura-toque);
-    padding: 0 var(--espaco-3);
-    border: var(--borda-fina) solid var(--borda);
-    border-radius: var(--raio-pilula);
-    background: var(--superficie);
-    color: var(--texto);
-    font: inherit;
-    font-size: var(--tamanho-rotulo);
-    cursor: pointer;
-  }
-  .mini[aria-pressed='true'],
-  .botao[aria-pressed='true'] {
-    outline: var(--contorno-foco) solid var(--destaque);
-  }
-  .mini:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
-  .mini.proximo {
-    border-color: var(--destaque);
-    color: var(--destaque-texto);
-    background: var(--destaque-suave);
-  }
-  .erro-3d {
-    padding: var(--espaco-4);
-  }
-  @media (max-width: 700px) {
-    .palco {
-      height: 68vh;
-    }
-    .balao summary {
-      min-height: var(--altura-toque);
-    }
-  }
-  .palco :global(.rotulo-vivo.rot-off) {
-    display: none !important;
-  }
-  .palco :global(.rotulo-vivo.balao) {
-    padding: 0 var(--espaco-1);
-  }
-  .palco :global(.rotulo-vivo.peca) {
-    min-width: 1.6em;
-    padding: 0 var(--espaco-1);
-    text-align: center;
-    font-family: var(--fonte-mono);
-    background: var(--destaque);
-    color: var(--superficie);
-    border-color: var(--destaque);
-    opacity: 1;
-  }
-  .palco.demo {
-    height: min(50vh, 460px);
-  }
-  .bancada3d {
-    scroll-margin-top: 64px;
-  }
-  .caminho {
-    position: absolute;
-    z-index: 3;
-    left: var(--espaco-2);
-    right: var(--espaco-2);
-    bottom: var(--espaco-2);
-    max-width: 560px;
-    padding: var(--espaco-2) var(--espaco-3);
-    border-radius: var(--raio-md);
-    background: var(--superficie);
-    border: var(--borda-fina) solid var(--borda);
-    display: grid;
-    gap: var(--espaco-1);
-  }
-  .caminho p {
-    margin: 0;
-  }
-  .caminho ol {
-    margin: 0;
-    padding-left: var(--espaco-4);
-    columns: 2;
-    column-gap: var(--espaco-4);
-    font-size: var(--tamanho-rotulo);
-  }
-  @media (max-width: 700px) {
-    .caminho {
-      max-height: 45%;
-      overflow: auto;
-    }
-    .caminho ol {
-      columns: 1;
-    }
-  }
-</style>

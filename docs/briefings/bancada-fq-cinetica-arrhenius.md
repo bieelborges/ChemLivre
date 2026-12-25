@@ -3,7 +3,7 @@
 **Rota:** `/laboratorio/fq-cinetica-arrhenius` · **Revisão:** `"revisao": "ia"` · Encurtado em 19/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Bancada FQ-1, seguindo `docs/briefings/bancada-fq-cinetica-arrhenius.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `pecasAlAcacLogica.ts`; reutilize `frascoReagente.ts`, `erlenmeyer.ts` (béquer), `chapa.ts` (agitador, sem aquecimento), `recipienteResiduo.ts`. Peças novas (medidas `[PENDENTE_FONTE]`): banho termostático com controlador digital (±0,1 °C), cronômetro de bancada e pipetas graduadas. Modelo puro novo: `src/lib/fq-cinetica-arrhenius.ts` (v₀ = [S₂O₃²⁻]₀/(2Δt), ordens parciais, regressões de Arrhenius e Eyring, E_a, A, Δ‡H°, Δ‡S°, efeito salino). Testes e build só no fim; só diga o que mudou.
+> Bancada FQ-1, seguindo `docs/briefings/bancada-fq-cinetica-arrhenius.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `titulacaoLogica.ts`; reutilize `frascoReagente.ts`, `erlenmeyer.ts` (béquer), `chapa.ts` (agitador, sem aquecimento), `recipienteResiduo.ts`. Peças novas (medidas `[PENDENTE_FONTE]`): banho termostático com controlador digital (±0,1 °C), cronômetro de bancada e pipetas graduadas. Modelo puro novo: `src/lib/fq-cinetica-arrhenius.ts` (v₀ = [S₂O₃²⁻]₀/(2Δt), ordens parciais, regressões de Arrhenius e Eyring, E_a, A, Δ‡H°, Δ‡S°, efeito salino). Testes e build só no fim; só diga o que mudou.
 
 Regras de cena, quadros, demonstração e acessibilidade: `CONTRATO_BANCADA_3D.md` e `PADRAO_DIDATICO_BANCADAS.md` (não repetir aqui).
 

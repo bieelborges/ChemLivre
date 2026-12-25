@@ -3,7 +3,7 @@
 **Rota:** `/laboratorio/extracao-acido-base` · **Revisão:** `"revisao": "ia"` · Encurtado em 19/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Bancada O-1, seguindo `docs/briefings/bancada-organica-extracao-acido-base.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `pecasAlAcacLogica.ts`; reutilize `balanca.ts`, `chapa.ts`, `erlenmeyer.ts`, `funilBuchner.ts` (+ kitassato), `frascoReagente.ts`, `quadroParede.ts`, `recipienteResiduo.ts`. Peças novas: `funilSeparacao.ts` (125 mL, anel e suporte), cuba de CCD com UV 254 nm e aparelho de ponto de fusão. Modelo puro novo: `src/lib/organica-extracao.ts` (Henderson–Hasselbalch, estágios q^n, rendimento, depressão do PF). Testes e build só no fim; só diga o que mudou.
+> Bancada O-1, seguindo `docs/briefings/bancada-organica-extracao-acido-base.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `titulacaoLogica.ts`; reutilize `balanca.ts`, `chapa.ts`, `erlenmeyer.ts`, `funilBuchner.ts` (+ kitassato), `frascoReagente.ts`, `quadroParede.ts`, `recipienteResiduo.ts`. Peças novas: `funilSeparacao.ts` (125 mL, anel e suporte), cuba de CCD com UV 254 nm e aparelho de ponto de fusão. Modelo puro novo: `src/lib/organica-extracao.ts` (Henderson–Hasselbalch, estágios q^n, rendimento, depressão do PF). Testes e build só no fim; só diga o que mudou.
 
 Regras de cena, quadros e acessibilidade: `CONTRATO_BANCADA_3D.md` e `PADRAO_DIDATICO_BANCADAS.md` (não repetir aqui).
 

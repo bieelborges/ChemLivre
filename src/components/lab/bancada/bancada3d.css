@@ -1,0 +1,230 @@
+/* bancada3d.css — estilos comuns das bancadas 3D (palco, balão do tutorial, mensagens, lista de objetos);
+   a janela de ações tem o estilo em JanelaDoObjeto.svelte.
+   Vale só dentro de .bancada3d. Bancada nova: importe este arquivo e não crie <style> próprio.
+   (A Bancada 1, Co(acac)₃, tem estilos próprios em Bancada3D.svelte; Cobre e Oxalato também.) */
+.bancada3d {
+  display: grid;
+  gap: var(--espaco-2);
+}
+.bancada3d .palco {
+  position: relative;
+  width: 100%;
+  height: min(62vh, 560px);
+  min-height: calc(var(--espaco-6) * 7);
+  border-radius: var(--raio-md);
+  overflow: hidden;
+  background: var(--fundo);
+  touch-action: none;
+}
+.bancada3d .palco canvas {
+  display: block;
+}
+.bancada3d .palco .camada-rotulos {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.bancada3d .palco .rotulo-vivo {
+  background: var(--superficie);
+  color: var(--texto);
+  border: var(--borda-fina) solid var(--borda);
+  border-radius: var(--raio-pilula);
+  padding: 2px var(--espaco-2);
+  font-family: var(--fonte-texto);
+  font-size: var(--tamanho-legenda);
+  white-space: nowrap;
+  opacity: 0.92;
+}
+.bancada3d .palco .rotulo-vivo b {
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+}
+.bancada3d .palco .ancora-lupa {
+  pointer-events: auto;
+  width: var(--largura-painel-preso, min(290px, 46vw));
+  padding: var(--espaco-2);
+  border-radius: var(--raio-sm);
+  background: var(--superficie);
+  border: var(--borda-fina) solid var(--destaque);
+}
+.bancada3d .topo-palco {
+  position: absolute;
+  z-index: 3;
+  top: var(--espaco-2);
+  left: var(--espaco-2);
+  right: var(--espaco-2);
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: start;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.bancada3d .topo-palco > * {
+  pointer-events: auto;
+}
+.bancada3d .topo-palco .balao {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 440px;
+  max-height: 40%;
+  overflow: auto;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-sm);
+  background: var(--superficie);
+  border: var(--borda-fina) solid var(--borda);
+  display: grid;
+  gap: var(--espaco-1);
+}
+.bancada3d .topo-palco .balao p {
+  margin: 0;
+}
+.bancada3d .cantos {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaco-1);
+  align-items: end;
+}
+.bancada3d .msg {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(var(--espaco-6) * 1.9);
+  margin: 0;
+  max-width: calc(100% - var(--espaco-4));
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-sm);
+}
+.bancada3d .msg.erro {
+  background: var(--erro-suave);
+  color: var(--erro);
+}
+.bancada3d .msg.aviso {
+  background: var(--aviso-suave);
+  color: var(--aviso);
+}
+.bancada3d .msg.certo {
+  background: var(--destaque-suave);
+  color: var(--destaque-texto);
+}
+.bancada3d .botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-2);
+  align-items: center;
+}
+.bancada3d .acoes .faixa {
+  display: grid;
+  gap: var(--espaco-1);
+  flex: 1 1 220px;
+}
+.bancada3d .acoes .faixa input {
+  accent-color: var(--destaque);
+}
+.bancada3d .lista {
+  display: flex;
+  gap: var(--espaco-1);
+  overflow-x: auto;
+  padding-bottom: var(--espaco-1);
+}
+.bancada3d .lista[hidden] {
+  display: none;
+}
+.bancada3d button.mini {
+  flex: none;
+  min-height: var(--altura-toque);
+  padding: 0 var(--espaco-3);
+  border: var(--borda-fina) solid var(--borda);
+  border-radius: var(--raio-pilula);
+  background: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-size: var(--tamanho-rotulo);
+  cursor: pointer;
+}
+.bancada3d button.mini[aria-pressed='true'],
+.bancada3d .botao[aria-pressed='true'] {
+  outline: var(--contorno-foco) solid var(--destaque);
+}
+.bancada3d button.mini:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.bancada3d button.mini.proximo {
+  border-color: var(--destaque);
+  color: var(--destaque-texto);
+  background: var(--destaque-suave);
+}
+.bancada3d .erro-3d {
+  padding: var(--espaco-4);
+}
+@media (max-width: 700px) {
+  .bancada3d .palco {
+    height: 68vh;
+  }
+  .bancada3d .topo-palco .balao summary {
+    min-height: var(--altura-toque);
+  }
+}
+.bancada3d .palco .rotulo-vivo.rot-off {
+  display: none !important;
+}
+.bancada3d .palco .rotulo-vivo.balao {
+  padding: 0 var(--espaco-1);
+}
+.bancada3d .palco .rotulo-vivo.peca {
+  min-width: 1.6em;
+  padding: 0 var(--espaco-1);
+  text-align: center;
+  font-family: var(--fonte-mono);
+  background: var(--destaque);
+  color: var(--superficie);
+  border-color: var(--destaque);
+  opacity: 1;
+}
+.bancada3d .palco.demo {
+  height: min(50vh, 460px);
+}
+.bancada3d {
+  scroll-margin-top: 64px;
+}
+.bancada3d .caminho {
+  position: absolute;
+  z-index: 3;
+  left: var(--espaco-2);
+  right: var(--espaco-2);
+  bottom: var(--espaco-2);
+  max-width: 560px;
+  padding: var(--espaco-2) var(--espaco-3);
+  border-radius: var(--raio-md);
+  background: var(--superficie);
+  border: var(--borda-fina) solid var(--borda);
+  display: grid;
+  gap: var(--espaco-1);
+}
+.bancada3d .caminho p {
+  margin: 0;
+}
+.bancada3d .caminho ol {
+  margin: 0;
+  padding-left: var(--espaco-4);
+  columns: 2;
+  column-gap: var(--espaco-4);
+  font-size: var(--tamanho-rotulo);
+}
+@media (max-width: 700px) {
+  .bancada3d .caminho {
+    max-height: 45%;
+    overflow: auto;
+  }
+  .bancada3d .caminho ol {
+    columns: 1;
+  }
+}
+/* régua arrastável dentro da janela (espátula, volume, temperatura) */
+.bancada3d .acoes .regua {
+  flex: 1 1 240px;
+  min-width: 200px;
+}

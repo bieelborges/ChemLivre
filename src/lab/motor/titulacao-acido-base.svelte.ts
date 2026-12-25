@@ -7,11 +7,11 @@
 // ============================================================
 import d from '../../data/lab/titulacao-acido-base.json';
 import { geradorAleatorio, normal } from '../modelos/instrumento';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   BCG, SISTEMA_H3PO4, SISTEMA_KHP, concentracaoNaOH, emJanelaDoBCG, equivalenciasPotenciometricas, mediaDesvio, phNoVolume, rosaVisivel, type PontoPH,
 } from '../modelos/titulacao-acido-base';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export const SIM = d.simulacao;
 export const M_KHP = d.reagentes.khp.massa_molar_g_mol;
 const ALIQ = SIM.volume_alicuota_h3po4_mL;
@@ -24,7 +24,6 @@ export const V1_TEORICO = (ALIQ * SIM.c_h3po4_mol_L) / C0;
 export const V2_TEORICO = 2 * V1_TEORICO;
 export const PH_BCG = BCG.pk_in;
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança', instrucao: 'Antes de abrir qualquer frasco: leia as fichas (links do PubChem nos rótulos) e confirme óculos, jaleco e luvas.' },
   { id: 'calibrar', titulo: 'Calibrar o pHmetro', instrucao: 'Calibre com os tampões 7,00 e 4,01: sem isso o visor sai deslocado em relação ao pH real.' },
@@ -59,13 +58,8 @@ export const NOMES_ERROS: Record<string, string> = {
   passou: 'passou do ponto final', semCalibrar: 'pHmetro sem calibrar',
 };
 
-export class BancadaTitulacao {
-  modo = $state<Modo>('tutorial');
-  geracao = $state(0);
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaTitulacao extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
   phmetroCalibrado = $state(false);
@@ -105,6 +99,7 @@ export class BancadaTitulacao {
 
   private aleatorio: () => number;
   constructor(semente = 2026) {
+    super();
     this.aleatorio = geradorAleatorio(semente);
   }
 
@@ -147,8 +142,6 @@ export class BancadaTitulacao {
   get leituraBalanca() { return (this.taraFeita ? 0 : SIM.massa_vidro_relogio_g) + this.massaNaBalanca; }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -167,13 +160,6 @@ export class BancadaTitulacao {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
   private guiado() { return this.modo !== 'livre'; }
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
   private avisar(tipo: 'erro' | 'aviso' | 'certo', texto: string) { this.mensagem = { tipo, texto }; }

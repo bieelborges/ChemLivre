@@ -3,7 +3,7 @@
 **Rota:** `/laboratorio/fq-diagrama-ternario` · **Revisão:** `"revisao": "ia"` · Encurtado em 19/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Bancada FQ-2, seguindo `docs/briefings/bancada-fq-diagrama-ternario.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `pecasAlAcacLogica.ts`; reutilize `balanca.ts`, `bureta.ts`, `erlenmeyer.ts` (com tampa), `frascoReagente.ts`, `chapa.ts` (agitador), `recipienteResiduo.ts`. Peça nova (medidas `[PENDENTE_FONTE]`): funil de decantação de 125 mL com torneira de PTFE e anel de suporte. Modelo puro novo: `src/lib/fq-diagrama-ternario.ts` (coordenadas triangulares, binodal por pontos de turvação, linha de amarração, regra da alavanca). Testes e build só no fim; só diga o que mudou.
+> Bancada FQ-2, seguindo `docs/briefings/bancada-fq-diagrama-ternario.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `titulacaoLogica.ts`; reutilize `balanca.ts`, `bureta.ts`, `erlenmeyer.ts` (com tampa), `frascoReagente.ts`, `chapa.ts` (agitador), `recipienteResiduo.ts`. Peça nova (medidas `[PENDENTE_FONTE]`): funil de decantação de 125 mL com torneira de PTFE e anel de suporte. Modelo puro novo: `src/lib/fq-diagrama-ternario.ts` (coordenadas triangulares, binodal por pontos de turvação, linha de amarração, regra da alavanca). Testes e build só no fim; só diga o que mudou.
 
 Regras de cena, quadros, demonstração e acessibilidade: `CONTRATO_BANCADA_3D.md` e `PADRAO_DIDATICO_BANCADAS.md` (não repetir aqui).
 

@@ -8,13 +8,16 @@
   // Tudo também funciona pela lista de objetos (teclado e leitor de tela).
   // Este arquivo só é baixado quando o aluno entra na bancada 3D.
   // ============================================================
-  import { mount, onMount, tick, unmount, untrack } from 'svelte';
+  import { mount, onMount, unmount, untrack } from 'svelte';
   import dados from '../../../data/lab/co-acac3-bancada.json';
   import co from '../../../data/co-acac3.json';
   import { criarCena, type Cena } from '../../../lab/cena/cena';
   import { corDaSolucao, corDoComprimentoDeOnda, hex } from '../../../lab/modelos/cor';
   import { AMOSTRA, type Bancada, type Cubeta } from '../../../lab/motor/bancada.svelte';
   import Lupa from './Lupa.svelte';
+  import { fmt } from '../../../lab/formato';
+  import { JanelaAcoes } from '../../../lab/tela/janelaAcoes.svelte';
+  import JanelaDoObjeto from './JanelaDoObjeto.svelte';
   import ReprodutorDemonstracao from './ReprodutorDemonstracao.svelte';
 
   // aoQuadro: a tela-mãe abre o quadro ampliado (alvo 'quadro-1'…'quadro-4')
@@ -22,21 +25,27 @@
 
   type Conteudo = Exclude<Cubeta, { tipo: 'vazia' }>;
   const curva = co.curva_visivel_etanol.pontos;
-  const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',');
   const corDe = (cMmol: number) => hex(corDaSolucao(curva, cMmol / 1000, 1));
   const faixa = dados.espectrofotometro.faixa_nm as [number, number];
 
   let palco: HTMLDivElement;
   let raiz: HTMLDivElement;
   let cena = $state<Cena | null>(null);
+  const jan = new JanelaAcoes({
+    cena: () => cena,
+    palco: () => palco,
+    nomeNaCena: (a) => cenaNome(a),
+    margem: (nome) => margemDe(nome),
+    aoQuadro: (a) => aoQuadro(a),
+    semJanela: () => b.modo === 'demonstracao',
+    ajuste: 'recuar',
+  });
+  const sel = $derived(jan.sel);
   let erro = $state('');
-  let sel = $state<string | null>(null);
   let raioX = $state(false);
   let lupa = $state(false);
   let fora = $state<Conteudo | null>(null); // o que há na cubeta quando ela está FORA do aparelho
   let novoPadrao = $state(2);
-  let janelaEl = $state<HTMLDivElement | null>(null);
-  let janela = $state<{ left: number; top: number; maxH: number; maxW: number } | null>(null);
   let rep: { parar: (reiniciar?: boolean) => void } | undefined = $state();
 
   // ---------- o que está na cubeta agora ----------
@@ -138,62 +147,10 @@
   const cenaNome = (a: string) => (a === 'compartimento' ? 'compartimento' : a);
   // quanto "respiro" em volta (maior = câmera mais longe); botões pequenos pedem bem mais
   const MARGEM: Record<string, number> = { aparelho: 1.5, lambda: 7, zero: 6, cem: 6, 'quadro-1': 1.5, mostrador: 2.6, compartimento: 3.4, estante: 1.3, etanol: 3.5, amostra: 3, cubeta: 5, descarte: 3.5 };
-  const margemDe = (nome: string) => (nome.startsWith('padrao-') ? 4 : nome.startsWith('quadro-') ? 1.5 : (MARGEM[nome] ?? 2.5)) * (palco.clientWidth < 700 ? 1.3 : 1);
-  let ficha = 0; // descarta respostas de foco antigas se o aluno tocar em outro objeto no meio do giro
-  /** acha o lugar da janela ao lado do objeto; `minimo` = menor fração da altura natural aceita (senão devolve false) */
-  async function posicionarJanela(nome: string, minimo: number): Promise<boolean> {
-    await tick();
-    if (!cena || !janelaEl) return true;
-    const nat = { w: Math.min(Math.ceil(janelaEl.getBoundingClientRect().width) + 2, palco.clientWidth - 16, 460), h: janelaEl.scrollHeight };
-    for (const f of [1, 0.7, 0.55, 0.4]) {
-      if (f < minimo) break;
-      const alt = Math.max(120, Math.round(nat.h * f) + 6);
-      const p = cena.posicaoJanelaAcoes(nome, { w: nat.w, h: alt });
-      if (p && !p.cobre) {
-        janela = { left: p.left, top: p.top, maxH: alt, maxW: nat.w };
-        return true;
-      }
-    }
-    return false;
-  }
-  async function escolher(a: string | null) {
-    if (a?.startsWith('quadro-')) {
-      aoQuadro(a);
-      return;
-    }
-    const minha = ++ficha;
-    sel = a;
-    janela = null;
-    if (!cena || !a) {
-      cena?.liberarTransparencias();
-      cena?.anticolisaoRotulos([]);
-      return;
-    }
-    const nome = cenaNome(a);
-    cena.anticolisaoRotulos([nome]);
-    // se a janela não cabe sem cobrir o objeto, a câmera recua um pouco e tenta de novo (até 3 vezes)
-    let m = margemDe(nome);
-    for (let t = 0; t < 4; t++) {
-      await cena.focarObjeto(nome, m);
-      if (minha !== ficha || b.modo === 'demonstracao') return;
-      if (await posicionarJanela(nome, t < 3 ? 1 : 0.4)) return;
-      if (minha !== ficha) return;
-      m *= 1.35;
-    }
-    // último recurso: janela encolhida no canto (rola por dentro)
-    if (janelaEl) janela = { left: 8, top: 8, maxH: Math.round(palco.clientHeight * 0.5), maxW: Math.min(460, palco.clientWidth - 16) };
-  }
-  function fecharJanela() {
-    ficha++;
-    sel = null;
-    janela = null;
-    cena?.liberarTransparencias();
-    cena?.anticolisaoRotulos([]);
-  }
-  function visaoGeral() {
-    fecharJanela();
-    cena?.focar('geral');
-  }
+  const margemDe = (nome: string) => nome.startsWith('padrao-') ? 4 : nome.startsWith('quadro-') ? 1.5 : (MARGEM[nome] ?? 2.5);
+  const escolher = jan.escolher;
+  const fecharJanela = jan.fechar;
+  const visaoGeral = () => jan.verVisao('geral');
   // com a bancada recomeçada, a cubeta volta a estar vazia também aqui
   $effect(() => {
     if (b.etapa === 0 && b.padroes.length === 0 && b.cubeta.tipo === 'vazia' && !b.zeroFeito) untrack(() => (fora = null));
@@ -235,8 +192,7 @@
   }));
   function cameraDemo(nome: string) {
     if (!cena) return;
-    sel = null;
-    janela = null;
+    jan.limpar();
     cena.liberarTransparencias();
     if (VISOES.includes(nome)) {
       cena.anticolisaoRotulos([]);
@@ -352,7 +308,7 @@
       <span></span>
       <div class="cantos" role="group" aria-label="Câmera e aparelho">
         <button type="button" class="mini" onclick={visaoGeral}>Visão geral</button>
-        <button type="button" class="mini" onclick={() => { fecharJanela(); cena?.focar('quadros'); }}>Quadros</button>
+        <button type="button" class="mini" onclick={() => jan.verVisao('quadros')}>Quadros</button>
         <button type="button" class="mini" aria-pressed={raioX} onclick={() => { raioX = !raioX; if (raioX) cena?.focar('dentro'); }}>
           {raioX ? 'Fechar' : 'Por dentro'}
         </button>
@@ -380,19 +336,7 @@
 
     <!-- barra de ações do objeto tocado -->
     {#if objetoSel && b.modo !== 'demonstracao'}
-      <div
-        class="acoes"
-        class:medindo={!janela}
-        bind:this={janelaEl}
-        style={janela ? `left:${janela.left}px; top:${janela.top}px; max-height:${janela.maxH}px; max-width:${janela.maxW}px` : ''}
-        role="region"
-        aria-label={`Ações: ${objetoSel.nome}`}
-      >
-        <div class="acoes-topo">
-          <strong>{kSel !== null ? `Padrão ${fmt(b.padroes[kSel] ?? 0, 1)} mmol/L` : objetoSel.nome}</strong>
-          <button type="button" class="fechar" aria-label="Fechar ações" onclick={fecharJanela}>×</button>
-        </div>
-        <p class="legenda">{objetoSel.sobre}</p>
+      <JanelaDoObjeto {jan} objeto={objetoSel}>
         <div class="botoes">
           {#if objetoSel.id === 'estante'}
             {#if b.padroes.length}
@@ -438,7 +382,7 @@
             <button type="button" class="botao botao-principal" aria-pressed={raioX} onclick={() => { raioX = !raioX; if (raioX) cena?.focar('dentro'); }}>{raioX ? 'Fechar o aparelho' : 'Ver por dentro'}</button>
           {/if}
         </div>
-      </div>
+      </JanelaDoObjeto>
     {/if}
   </div>
 
@@ -607,25 +551,6 @@
     background: var(--destaque-suave);
     color: var(--destaque-texto);
   }
-  .acoes {
-    position: absolute;
-    z-index: 3;
-    left: var(--espaco-2);
-    top: var(--espaco-2);
-    width: max-content;
-    max-width: min(460px, calc(100% - 16px));
-    max-height: 62%;
-    overflow: auto;
-    padding: var(--espaco-2) var(--espaco-3);
-    border-radius: var(--raio-md);
-    background: var(--superficie);
-    border: var(--borda-fina) solid var(--borda);
-    display: grid;
-    gap: var(--espaco-1);
-  }
-  .acoes.medindo {
-    visibility: hidden; /* mede o tamanho natural antes de achar o lugar ao lado do objeto */
-  }
   .caminho {
     position: absolute;
     z-index: 3;
@@ -640,23 +565,8 @@
     display: grid;
     gap: var(--espaco-1);
   }
-  .acoes p,
   .caminho p {
     margin: 0;
-  }
-  .acoes-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .fechar {
-    min-width: var(--altura-toque);
-    min-height: var(--altura-toque);
-    border: 0;
-    background: none;
-    color: var(--texto-secundario);
-    font-size: var(--tamanho-h3);
-    cursor: pointer;
   }
   .botoes {
     display: flex;

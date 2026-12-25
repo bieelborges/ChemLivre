@@ -6,16 +6,15 @@
 // ============================================================
 import d from '../../data/lab/metais-asv.json';
 import { geradorAleatorio } from '../modelos/instrumento';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   calcularTeores, medirAlturas, METAIS, o2Depois, SIM, voltamograma, type Corrida, type TeorMetal,
 } from '../modelos/metais-asv';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export { SIM };
 export type Valvula = 'fechada' | 'borbulha' | 'cobertor';
 export type Previsao = 'dobra' | 'igual' | 'menos';
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança', instrucao: 'Leia as fichas (links do PubChem nos rótulos) e confirme óculos, jaleco e luvas. Cd, Pb e Hg são tóxicos: nada vai à pia.' },
   { id: 'previsao', titulo: 'Prever antes de medir', instrucao: 'Se você dobrar o tempo de deposição, o pico dobra, fica igual ou cresce menos?' },
@@ -42,13 +41,8 @@ export const NOMES_ERROS: Record<string, string> = {
 };
 const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',').replace('-', '−');
 
-export class BancadaMetais {
-  modo = $state<Modo>('tutorial');
-  geracao = $state(0);
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaMetais extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
   previsao = $state<Previsao | null>(null);
@@ -71,7 +65,7 @@ export class BancadaMetais {
   erros = $state<string[]>([]);
 
   private aleatorio: () => number;
-  constructor(semente = 2026) { this.aleatorio = geradorAleatorio(semente); }
+  constructor(semente = 2026) { super(); this.aleatorio = geradorAleatorio(semente); }
 
   // ---------- estado derivado ----------
   get celulaPronta() { return this.amostra && this.eletrolito && this.eletrodos; }
@@ -81,8 +75,6 @@ export class BancadaMetais {
   get corridaDaVez() { return this.corridas.some((c) => c.k === this.nAdic); }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -95,13 +87,6 @@ export class BancadaMetais {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
   private avisar(tipo: 'erro' | 'aviso' | 'certo', texto: string) { this.mensagem = { tipo, texto }; }
 

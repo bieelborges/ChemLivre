@@ -11,16 +11,15 @@
 // ============================================================
 import d from '../../data/lab/carboxilatos-cobre-bancada.json';
 import { geradorAleatorio, normal } from '../modelos/instrumento';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   avaliarFormula, cicloMassaConstante, fracaoAguaMedida, fracaoAguaPrevista, fracaoCuOPrevista, fracaoCuPrevista,
   gravimetriaPorReta, massaMolarCitrato, MM as MMC, rendimento, sequenciaSecagem, teoricoSintese, volumeNaOH_mL,
   type PontoCalcinacao,
 } from '../modelos/cobre-carboxilato';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export const SIM = d.simulacao;
 
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança primeiro', instrucao: 'Toque em cada frasco e abra a ficha oficial (PubChem) dele; marque "Li a ficha" nos seis frascos antes de pesar qualquer coisa.' },
   { id: 'estequiometria', titulo: 'Prever a base', instrucao: 'Antes de ver: que volume de NaOH 2 mol/L neutraliza o ácido cítrico que você vai pesar? Lembre que ele tem três grupos COOH.' },
@@ -89,12 +88,8 @@ const estadoInicial = () => ({
 
 export interface PassoNarrado { objeto: string; legenda: string; acoes: (() => void)[] }
 
-export class BancadaCobre {
-  modo = $state<Modo>('tutorial');
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaCobre extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   passosFeitos = $state<string[]>([]);
   previsaoBaseOk = $state(false);
@@ -142,11 +137,9 @@ export class BancadaCobre {
   private aleatorio: () => number;
   private mFinalAgua = 0;
   private semente: number;
-  constructor(semente = 2026) { this.semente = semente; this.aleatorio = geradorAleatorio(semente); }
+  constructor(semente = 2026) { super(); this.semente = semente; this.aleatorio = geradorAleatorio(semente); }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -161,13 +154,6 @@ export class BancadaCobre {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
 
   private aviso(texto: string, tipo: 'erro' | 'aviso' | 'certo' = 'erro') { this.mensagem = { tipo, texto }; }
   /** Registra um erro de bancada (uma vez) para o resumo final. */

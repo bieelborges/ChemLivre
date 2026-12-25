@@ -3,7 +3,7 @@
 **Rota:** `/laboratorio/cinetica-enzimatica` · **Revisão:** `"revisao": "ia"` · Encurtado em 19/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Bancada B-1, seguindo `docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `pecasAlAcacLogica.ts` (bancada com UV-Vis; padrão didático da Bancada 1 Co acac₃); reutilize o espectrofotômetro (`/equipamentos/espectrofotometro`), `frascoReagente.ts`, `recipienteResiduo.ts` e a vidraria (cubetas de 10,0 mm, micropipetas). Peças novas (medidas `[PENDENTE_FONTE]`): bloco frio da enzima, frasco âmbar de pNPP. Modelo puro: `velocidadeMichaelisMenten` e `pontosLineweaverBurk` (contrato `bioquimica-03`), `regressaoLinearMQO` (contrato `analitica-calibracao`), `espectro.ts` para o amarelo. Testes e build só no fim; só diga o que mudou.
+> Bancada B-1, seguindo `docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `titulacaoLogica.ts` (bancada com UV-Vis; padrão didático da Bancada 1 Co acac₃); reutilize o espectrofotômetro (`/equipamentos/espectrofotometro`), `frascoReagente.ts`, `recipienteResiduo.ts` e a vidraria (cubetas de 10,0 mm, micropipetas). Peças novas (medidas `[PENDENTE_FONTE]`): bloco frio da enzima, frasco âmbar de pNPP. Modelo puro: `velocidadeMichaelisMenten` e `pontosLineweaverBurk` (contrato `bioquimica-03`), `regressaoLinearMQO` (contrato `analitica-calibracao`), `espectro.ts` para o amarelo. Testes e build só no fim; só diga o que mudou.
 
 Regras de cena, quadros, demonstração e acessibilidade: `CONTRATO_BANCADA_3D.md` e `PADRAO_DIDATICO_BANCADAS.md` (não repetir aqui).
 

@@ -9,7 +9,10 @@
   // ============================================================
   import 'katex/dist/katex.min.css';
   import dados from '../../../data/lab/carboxilatos-cobre-bancada.json';
-  import { BancadaCobre, ETAPAS, FICHAS_OBRIGATORIAS, M_ACIDO_g, M_COBRE_g, ORDEM_SINTESE, SIM, TEMPO_AQUECER_MIN, V_NAOH_mL, type Modo } from '../../../lab/motor/cobre.svelte';
+  import { MODOS, type Modo } from '../../../lab/motor/base.svelte';
+  import { fmt } from '../../../lab/formato';
+  import { baixarCSV } from '../../../lab/tela/csv';
+  import { BancadaCobre, ETAPAS, FICHAS_OBRIGATORIAS, M_ACIDO_g, M_COBRE_g, ORDEM_SINTESE, SIM, TEMPO_AQUECER_MIN, V_NAOH_mL } from '../../../lab/motor/cobre.svelte';
   import { MM, fatorGravimetrico, fracaoAguaPrevista, massaMolarCitrato } from '../../../lab/modelos/cobre-carboxilato';
   import FluxogramaMetodo from './FluxogramaMetodo.svelte';
   import FormulaPopover from './FormulaPopover.svelte';
@@ -19,13 +22,6 @@
   import './QuadroAmpliado.svelte';
 
   const b = new BancadaCobre(2026);
-  const fmt = (x: number, casas: number) => x.toFixed(casas).replace('.', ',').replace('-', '−');
-  const modos: { id: Modo; nome: string }[] = [
-    { id: 'tutorial', nome: 'Com tutorial' },
-    { id: 'sozinho', nome: 'Sozinho' },
-    { id: 'livre', nome: 'Bancada livre' },
-    { id: 'demonstracao', nome: 'Demonstração' },
-  ];
   const ERROS: Record<string, string> = {
     contaminacao: 'Contaminou o vidro de relógio ou pôs o reagente no erlenmeyer errado.',
     'sem-indicador': 'Titulou sem indicador (sem ver o ponto final).',
@@ -60,12 +56,7 @@
       ...b.pesagens.map((m, k) => `água (estufa);${k};${fmt(m, 4)}`),
       ...b.pontos.map((p) => `CuO (mufla);${fmt(p.amostra_g, 4)};${fmt(p.cuo_g, 4)}`),
     ];
-    const url = URL.createObjectURL(new Blob([linhas.join('\n')], { type: 'text/csv' }));
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'caderno-carboxilato-cobre.csv';
-    a.click();
-    URL.revokeObjectURL(url);
+    baixarCSV('caderno-carboxilato-cobre', linhas);
   }
 
   // ---------- bancada 3D (pesada): só carrega quando o aluno entra ----------
@@ -145,7 +136,7 @@
 <div class="bancada">
   <div class="topo">
     <div class="modos" role="group" aria-label="Modo do experimento">
-      {#each modos as m}
+      {#each MODOS as m}
         <button type="button" class="botao botao-secundario" aria-pressed={b.modo === m.id} onclick={() => escolherModo(m.id)}>{m.nome}</button>
       {/each}
     </div>

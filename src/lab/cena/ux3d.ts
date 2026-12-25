@@ -115,6 +115,15 @@ export function candidatasDeOrbita(pos: THREE.Vector3, alvo: THREE.Vector3, maxG
   return out;
 }
 
+/** Onde o resíduo solto em `p` cai: a bombona mais próxima (até `alcance` cm) ou a pia (até 22 cm); null = lugar nenhum. */
+export function destinoDoResiduo(p: { x: number; z: number }, bombonas: { id: string; x: number; z: number }[], pia: { x: number; z: number }, alcance = 12): string | null {
+  const perto = [
+    ...bombonas.map((b) => ({ id: b.id, d: Math.hypot(p.x - b.x, p.z - b.z), max: alcance })),
+    { id: 'pia', d: Math.hypot(p.x - pia.x, p.z - pia.z), max: 22 },
+  ].filter((c) => c.d < c.max);
+  return perto.sort((a, b) => a.d - b.d)[0]?.id ?? null;
+}
+
 /** Velocidade → milissegundos por passo da demonstração (1× = 6 s no mínimo). */
 export const MS_PASSO_BASE = 6000;
 export const VELOCIDADES = [0.5, 1, 2] as const;

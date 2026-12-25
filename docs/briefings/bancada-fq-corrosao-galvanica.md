@@ -3,7 +3,7 @@
 **Rota:** `/laboratorio/fq-corrosao-galvanica` · **Revisão:** `"revisao": "ia"` · Encurtado em 19/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Bancada FQ-3, seguindo `docs/briefings/bancada-fq-corrosao-galvanica.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `pecasAlAcacLogica.ts`; reutilize `balanca.ts`, `chapa.ts`, `frascoReagente.ts`, `recipienteResiduo.ts`. Peças novas (medidas `[PENDENTE_FONTE]`): placas de Petri de 90 mm, pregos reto e dobrado a 90°, fitas de Zn, Mg e fio de Cu, lixa. Modelo puro novo: `src/lib/fq-corrosao-galvanica.ts` (ordem de nobreza por E°, quem é ânodo/cátodo, cor esperada de cada sítio, cruzamento de Evans/Tafel). Testes e build só no fim; só diga o que mudou.
+> Bancada FQ-3, seguindo `docs/briefings/bancada-fq-corrosao-galvanica.md`. Copie o padrão de `src/lab/cena/cenaAlAcac.ts` + `titulacaoLogica.ts`; reutilize `balanca.ts`, `chapa.ts`, `frascoReagente.ts`, `recipienteResiduo.ts`. Peças novas (medidas `[PENDENTE_FONTE]`): placas de Petri de 90 mm, pregos reto e dobrado a 90°, fitas de Zn, Mg e fio de Cu, lixa. Modelo puro novo: `src/lib/fq-corrosao-galvanica.ts` (ordem de nobreza por E°, quem é ânodo/cátodo, cor esperada de cada sítio, cruzamento de Evans/Tafel). Testes e build só no fim; só diga o que mudou.
 
 Regras de cena, quadros, demonstração e acessibilidade: `CONTRATO_BANCADA_3D.md` e `PADRAO_DIDATICO_BANCADAS.md` (não repetir aqui).
 

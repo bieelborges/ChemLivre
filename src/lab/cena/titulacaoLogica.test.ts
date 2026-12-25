@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { alturaNoBequer, corDoLiquido, fluxoBureta, formatarPh, particulasPrecipitado } from './pecasAlAcacLogica';
+import { alturaNoBequer, corDoLiquido, fluxoBureta, formatarPh, particulasPrecipitado } from './titulacaoLogica';
 
 describe('lógica da cena [Al(acac)3]', () => {
   it('visor do pHmetro', () => {

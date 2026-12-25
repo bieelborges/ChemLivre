@@ -7,18 +7,17 @@
 // ============================================================
 import d from '../../data/lab/clae-analgesicos.json';
 import { geradorAleatorio, normal } from '../modelos/instrumento';
+import { MotorBancada, type Etapa } from './base.svelte';
 import {
   ANALITOS, cNoEluato, cPadrao, integrar, naFrente, posicoes, pressaoBar, PRESSAO_CORTE, resultadoDoAnalito, rsMinimo, SIM, curva, type Condicoes, type IdAnalito, type PicoMedido, type RetaAnalito,
 } from '../modelos/clae-analgesicos';
 
-export type Modo = 'tutorial' | 'sozinho' | 'livre' | 'demonstracao';
 export type FrascoInj = 'p1' | 'p2' | 'p3' | 'amostra';
 export type Previsao = 'cedo' | 'tarde' | 'igual';
 export type EstadoSPE = 'novo' | 'condicionado' | 'aplicado' | 'eluido';
 export { SIM };
 
 export interface Injecao { frasco: FrascoInj; cond: Condicoes; picos: PicoMedido[]; sujo: boolean }
-export interface Etapa { id: string; titulo: string; instrucao: string }
 export const ETAPAS: Etapa[] = [
   { id: 'fichas', titulo: 'Segurança', instrucao: 'Leia as fichas (links do PubChem nos rótulos) e confirme óculos, jaleco e luvas. Acetonitrila e metanol são inflamáveis: nada vai à pia.' },
   { id: 'previsao', titulo: 'Prever antes de ligar', instrucao: 'Se você aumentar a % de acetonitrila na fase móvel, os picos saem mais cedo, mais tarde ou no mesmo tempo?' },
@@ -50,13 +49,8 @@ export const NOME_FRASCO: Record<FrascoInj, string> = { p1: 'padrão 50%', p2: '
 const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',').replace('-', '−');
 const arred = (x: number) => Math.round(x * 10) / 10;
 
-export class BancadaClae {
-  modo = $state<Modo>('tutorial');
-  geracao = $state(0);
-  etapa = $state(0);
-  ajudas = $state(0);
-  ajudaVisivel = $state(false);
-  mensagem = $state<{ tipo: 'erro' | 'aviso' | 'certo'; texto: string } | null>(null);
+export class BancadaClae extends MotorBancada {
+  protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
   previsao = $state<Previsao | null>(null);
@@ -90,7 +84,7 @@ export class BancadaClae {
   erros = $state<string[]>([]);
 
   private aleatorio: () => number;
-  constructor(semente = 2026) { this.aleatorio = geradorAleatorio(semente); }
+  constructor(semente = 2026) { super(); this.aleatorio = geradorAleatorio(semente); }
 
   // ---------- estado derivado ----------
   get leituraBalanca() { return this.taraFeita ? this.massaNaBalanca : this.massaNaBalanca + 38000; } // vidro de relógio ≈ 38 g
@@ -119,8 +113,6 @@ export class BancadaClae {
   get previsaoCerta(): boolean | null { return this.previsao === null || !this.phiTocadoDepois ? null : this.previsao === 'cedo'; }
 
   // ---------- etapas ----------
-  get atual(): Etapa { return ETAPAS[Math.min(this.etapa, ETAPAS.length - 1)]; }
-  get concluido() { return this.etapa >= ETAPAS.length; }
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
@@ -136,13 +128,6 @@ export class BancadaClae {
       default: return false;
     }
   }
-  conferir() {
-    if (this.modo === 'livre') return;
-    while (!this.concluido && this.cumprida(this.atual.id)) { this.etapa++; this.ajudaVisivel = false; }
-  }
-  pedirAjuda() { this.ajudas++; this.ajudaVisivel = true; }
-  get estrelas() { return this.ajudas === 0 ? 3 : this.ajudas <= 2 ? 2 : 1; }
-  trocarModo(m: Modo) { this.modo = m; this.ajudaVisivel = m === 'tutorial'; }
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
   private avisar(tipo: 'erro' | 'aviso' | 'certo', texto: string) { this.mensagem = { tipo, texto }; }
 

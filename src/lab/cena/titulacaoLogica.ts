@@ -1,4 +1,4 @@
-// Lógica pura (sem THREE/DOM) da cena da bancada [Al(acac)3]. Testável em node.
+// Lógica pura (sem THREE/DOM) de béquer, bureta e pHmetro das cenas de titulação. Testável em node.
 
 /** Texto do visor do pHmetro: "pH 7,12"; sem leitura, "pH –.––". */
 export function formatarPh(pH: number | null): string {
