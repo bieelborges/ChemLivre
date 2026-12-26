@@ -16,10 +16,18 @@ interface Props {
   descricao: string;
   /** Barra de navegação inferior no celular (páginas internas). */
   barraInferior?: boolean;
+  /** Fora dos buscadores e sem endereço canônico (ex.: página 404). */
+  naoIndexar?: boolean;
 }
 
-const { titulo, descricao, barraInferior = true } = Astro.props;
+const { titulo, descricao, barraInferior = true, naoIndexar = false } = Astro.props;
 const tituloCompleto = titulo === 'Chem Livre' ? titulo : `${titulo} · Chem Livre`;
+
+// Endereços absolutos da prévia ao compartilhar; a barra final segue as páginas construídas.
+const caminho = Astro.url.pathname.replace(/\/?$/, '/');
+const canonico = new URL(caminho, Astro.site).href;
+const imagem = new URL(`${url('/')}img/og.png`, Astro.site).href;
+const imagemAlt = 'Chem Livre: Química de nível superior, gratuita e visual';
 ---
 
 <!doctype html>
@@ -29,6 +37,18 @@ const tituloCompleto = titulo === 'Chem Livre' ? titulo : `${titulo} · Chem Liv
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
+    {naoIndexar ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonico} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Chem Livre" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    {!naoIndexar && <meta property="og:url" content={canonico} />}
+    <meta property="og:image" content={imagem} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imagemAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href={`${url('/')}favicon.svg`} />
     <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)" />

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/caminhos';
+
+const destinos = [
+  { rotulo: 'Ir para o início', caminho: '/', classe: 'botao-principal' },
+  { rotulo: 'Trilhas', caminho: '/trilhas', classe: 'botao-secundario' },
+  { rotulo: 'Laboratório', caminho: '/laboratorio', classe: 'botao-secundario' },
+  { rotulo: 'Conceitos', caminho: '/conceitos', classe: 'botao-secundario' },
+];
+---
+
+<BaseLayout titulo="Página não encontrada" descricao="Este endereço não existe no Chem Livre." naoIndexar>
+  <div class="container perdida">
+    <p class="codigo mono">Erro 404</p>
+    <h1>Página não encontrada</h1>
+    <p>O endereço pode ter mudado ou ter sido digitado com algum erro.</p>
+    <nav aria-label="Para onde ir">
+      <ul>
+        {destinos.map((d) => (
+          <li><a class={`botao ${d.classe}`} href={url(d.caminho)}>{d.rotulo}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .perdida {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-6);
+    text-align: center;
+  }
+  .codigo {
+    color: var(--texto-secundario);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espaco-2);
+    margin: var(--espaco-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
