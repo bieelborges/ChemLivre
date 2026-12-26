@@ -5,14 +5,19 @@ import ContaAluno from '../components/trilha/ContaAluno.svelte';
 import { url } from '../lib/caminhos';
 ---
 
-<BaseLayout titulo="Conta" descricao="Entre com um link enviado ao seu e-mail para levar seu progresso entre aparelhos. Opcional.">
+<BaseLayout titulo="Conta" descricao="Conta opcional, em preparação, para levar o seu progresso de um aparelho a outro.">
   <div class="container pagina">
-    <h1>Conta</h1>
-    <p>Opcional: serve só para guardar o seu progresso entre aparelhos.</p>
+    <header class="topo">
+      <span class="etiqueta">Em preparação</span>
+      <h1>Seu progresso em qualquer aparelho</h1>
+      <p class="legenda">É o que a conta vai fazer, e ela será sempre opcional. Hoje o progresso fica guardado neste aparelho.</p>
+    </header>
     <ContaAluno client:load privacidade={url('/privacidade')} />
   </div>
 </BaseLayout>
 
 <style>
-  .pagina { display: grid; gap: var(--espaco-3); padding-block: var(--espaco-5); }
+  .pagina { display: grid; gap: var(--espaco-5); padding-block: var(--espaco-6); }
+  .topo { display: grid; gap: var(--espaco-2); justify-items: start; max-width: 40rem; }
+  .topo h1, .topo p { margin: 0; }
 </style>
