@@ -4,7 +4,7 @@
   // O aluno escolhe o cátion (Fe³⁺, Zn²⁺, Ca²⁺, Mg²⁺), o pH e o NH₃ do tampão e vê α4, K' (K'' com NH₃) e o salto de pM × V.
   // Exemplo do livro: 50,0 mL de M 0,00500 M com EDTA 0,0100 M (Skoog et al., 8ª ed., Ex. 17.4, p. 475–477; Recuadro 17.5, p. 481–483).
   // Química: src/lib/analitica-volumetria-complexacao.ts. Só o Zn²⁺ tem constantes de NH₃ no livro (Apêndice 4): nos outros, αM = 1.
-  // Alerta K'' < 10⁶: critério do contrato; o limiar do livro é [PENDENTE_FONTE]. Sem movimento. Props: descricao (obrigatório)
+  // Alerta K'' < 10⁶: critério do contrato; o limiar do livro é sem fonte conferida. Sem movimento. Props: descricao (obrigatório)
   // ============================================================
   import {
     cation, kmy, alfa4Edta, alfaMNh3, constanteCondicional, curvaTitulacaoEdta, pMEmVolume, saltoDePM, nitidezDoSalto, razaoHidroxido, vEquivalencia,

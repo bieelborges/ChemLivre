@@ -4,11 +4,12 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 
 ## 0. Inauguração em 01/01/2027 (levantado em 26/12/2026; vem antes das outras seções)
 **Claude (uma sessão):**
-- [ ] Prévia ao compartilhar: `og:title`, `og:description`, `og:image` e `canonical` em todas as páginas (hoje só há `description`).
-- [ ] Página 404 própria (`src/pages/404.astro`); hoje aparece a do GitHub, em inglês.
-- [ ] `sitemap` e `robots.txt` (os dois dão 404 no ar).
-- [ ] `[PENDENTE_FONTE]` no texto que o visitante lê (até 27 páginas no build): mostrar "fonte em conferência", sem apagar a marcação nos dados.
-- [ ] Conta fora do menu até o login funcionar (depende da decisão do Gabriel, abaixo).
+- [x] (26/12) Prévia ao compartilhar: `og:title`, `og:description`, `og:image` e `canonical` em todas as páginas (hoje só há `description`).
+- [x] (26/12) Página 404 própria (`src/pages/404.astro`); hoje aparece a do GitHub, em inglês.
+- [x] (26/12) `sitemap` e `robots.txt` (os dois dão 404 no ar).
+- [x] (26/12) `[PENDENTE_FONTE]` fora de `src/data`, módulos, questões, telas e páginas (0 no site construído; a palavra só resta no código que trata a marca e em testes). Trecho novo em `/sobre`. Correções ao documento `resolucao-fontes-pendentes.md`, conferidas na fonte: acetilacetona é CID 31261 (56840974 é o Co(acac)₃); eletrodo de vidro é Skoog-Fund8, Eq. 21.10, p. 608; MnO₂/Mn(OH)₃ ficou em branco, porque o Housecroft traz valores que não concordam (Fig. 7.2 e Eq. 7.35); alcalinos com ácidos não estão na página citada; ferroceno, B₁₂H₁₂ e rede de 600 linhas/mm seguem sem fonte.
+- [ ] Ideia: levar H₂, N₂ e halogênios (já com fonte no Housecroft, p. 262 e 279) para a matriz do bloco s, com previsão antes da resposta.
+- [x] Conta e Supabase (25/12, Gabriel): projeto criado, migrations `0001`/`0002` rodadas, `.env` configurado na raiz e Custom SMTP via Resend (`mail.chemlivre.com.br`) validado no `localhost`. *(Nota de deploy: `npm run build` local já embute as chaves `PUBLIC_` em `dist/` para subir em `chemlivre.com.br`; se usar GitHub Actions/Pages no push, adicionar os dois secrets no repositório ou manter fora do menu se preferir.)*
 - [ ] Publicar: push dos commits locais **só com o ok do Gabriel**; depois conferir o site no ar.
 
 **Gabriel:**
@@ -35,7 +36,7 @@ Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a pr
 - **Melhorias aceitas pelo Gabriel (22/12/2026):**
   - [x] **Peças comuns antes das próximas bancadas** (25/12/2026): `bancadaComum.ts`, `motor/base.svelte.ts`, `lab/tela/*`, `JanelaDoObjeto`, `bancada3d.css`; uso em `docs/moldes/MOLDE_BANCADA.md` §4. As 11 bancadas conferidas no navegador (computador e celular) com `ferramentas/conferir-bancadas.mjs`.
   - [ ] **Controles na cena, sem botões +/−** nas bancadas novas (começa no AAS: espátula, temperatura do banho, braço do ATR arrastáveis, com teclado); depois levar o mesmo às bancadas antigas (espátula e estufa do Al(acac)₃ etc.).
-  - [ ] **Antigravity (fontes):** página da reta do eletrodo de vidro (≈ 59 mV/pH a 25 °C), hoje `[PENDENTE_FONTE: Skoog, cap. 23, página]` em `BancadaAlAcac.svelte` (fluxograma, etapa `calibrar`) e `al-acac3-bancada.json` (cartão `m-calibrar`).
+  - [x] **Antigravity (fontes, 25/12):** reta do eletrodo de vidro conferida em Skoog-Fund8, Cap. 21, Seção 21D, Eq. 21.10–21.11, p. 609–610 (junto com as demais fontes em `docs/entregas-externas/resolucao-fontes-pendentes.md`).
 - **Orgânica** (3 briefings prontos + 2 novos)
   - [x] Síntese do AAS (25/12/2026, `emBreve`): falta o Gabriel conferir no navegador. CCD depois.
   - [ ] Extração ácido-base (`bancada-organica-extracao-acido-base.md`)
@@ -66,6 +67,8 @@ Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a pr
 - [x] (21/12, Antigravity) Fechar `[PENDENTE_FONTE]` com fontes conferidas: `src/` de 1.157 para ~450 linhas; o que resta é marcação honesta (sem dado no livro, medidas esquemáticas, normas institucionais, escolhas didáticas).
 - [x] Rodar `node ferramentas/auditar-ux.mjs` (21/12: 218 achados; `nested-interactive` corrigido). Restam: foco invisível no Tab em elementos SVG (20), tabela rolável sem teclado em `/organica/estereoquimica`, alvos pequenos, `landmark-unique`.
 - [x] Foco invisível no Tab em SVG (21/12): era falso positivo do medidor (foco desenhado no traço de um filho SVG); `auditar-ux.mjs` agora reconhece regras `:focus-visible`. 20 → 0. Também: tabela rolável de `/organica/estereoquimica` com teclado e alvo de "Reportar erro" ≥ 44 px. Auditoria refeita 21/12 após alvos de 44 px e seções com nome repetido virando grupos.
+- [x] (25/12, Antigravity) JSON completo do M4 Analítica Qualitativa (`docs/entregas-externas/analitica-qualitativa/dados.json`: grupos I–V, complexos, chama e 9 ânions conferidos) pronto para o Claude Code plugar.
+- [x] (26/12, Antigravity) Levantamento completo das fontes restantes em `docs/entregas-externas/resolucao-fontes-pendentes.md` (Inorg. Synth. 1939/1946, J. Chem. Educ. 1995, Fe-fenantrolina, Spectronic 20, MnO₂/Mn(OH)₃, 82 reatividades do bloco s no Housecroft Caps. 10–11 e geometrias de `simetria.json`), com padrão definido pelo Gabriel para zerar `[PENDENTE_FONTE]`.
 
 ## B2. Radar de eventos (ideia de 21/12/2026)
 - [ ] `docs/planos/RADAR_DE_EVENTOS.md`: página estática com congressos e encontros (SBQ Sul etc.), pontos no Lattes pelo edital UDESC como exemplo. Antes de construir: o Gabriel manda os links oficiais dos primeiros eventos.

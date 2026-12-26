@@ -1,7 +1,7 @@
 // ============================================================
 // funilBuchner.ts — filtração a vácuo: funil de Büchner de porcelana sobre
 // kitassato, com adaptador de borracha, mangueira e bomba simbólica; piseta.
-// Medidas em src/data/lab/pecas-filtracao-estufa.json (todas [PENDENTE_FONTE],
+// Medidas em src/data/lab/pecas-filtracao-estufa.json (todas sem fonte conferida,
 // proporção aproximada). Unidade: cm; base do kitassato em y = 0.
 // ============================================================
 import * as THREE from 'three';

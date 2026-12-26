@@ -69,7 +69,7 @@
   </div>
 
   <p class="leitura" aria-live="polite">{leitura}</p>
-  <p class="rodape">Curvas de balanço de massa exato (Kps do Apêndice 2 do Skoog, p. A-7 e A-8; dados da Fig. 13.6, p. 361). O modelo não inclui coprecipitação: o quanto ela arredonda o 1º degrau não está nos textos locais [PENDENTE_FONTE].</p>
+  <p class="rodape">Curvas de balanço de massa exato (Kps do Apêndice 2 do Skoog, p. A-7 e A-8; dados da Fig. 13.6, p. 361). O modelo não inclui coprecipitação: o quanto ela arredonda o 1º degrau não está nos textos locais.</p>
 </section>
 
 <style>

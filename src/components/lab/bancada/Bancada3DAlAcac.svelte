@@ -273,7 +273,7 @@
     if (a.startsWith('residuo-')) return 'bombonas';
     return a;
   };
-  const objetoSel = $derived(sel ? (OBJETOS.find((o) => o.id === paraObjeto(sel!)) ?? (['res-filtrado', 'recristal', 'capela'].includes(sel) ? { id: sel, nome: sel === 'res-filtrado' ? 'Filtrado' : sel === 'recristal' ? 'Recristalização' : 'Capela', sobre: sel === 'res-filtrado' ? 'Água-mãe da filtração: nitrato de amônio, Hacac residual e base.' : sel === 'recristal' ? 'Frasco com o solvente da recristalização (solvente do artigo: [PENDENTE_FONTE]); só no modo livre.' : 'Exaustão da capela: ligue antes de abrir solvente orgânico.' } : null)) : null);
+  const objetoSel = $derived(sel ? (OBJETOS.find((o) => o.id === paraObjeto(sel!)) ?? (['res-filtrado', 'recristal', 'capela'].includes(sel) ? { id: sel, nome: sel === 'res-filtrado' ? 'Filtrado' : sel === 'recristal' ? 'Recristalização' : 'Capela', sobre: sel === 'res-filtrado' ? 'Água-mãe da filtração: nitrato de amônio, Hacac residual e base.' : sel === 'recristal' ? 'Frasco com o solvente da recristalização (no artigo: benzeno e éter de petróleo); só no modo livre.' : 'Exaustão da capela: ligue antes de abrir solvente orgânico.' } : null)) : null);
 
   // ---------- seleção: a câmera enquadra ESSE objeto; a janela de ações fica ao lado dele ----------
   // quanto "respiro" em volta de cada objeto (maior = câmera mais longe); objetos altos pedem menos
@@ -662,7 +662,7 @@
     <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
   {/if}
   <p class="legenda">
-    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>, várias ainda <code>[PENDENTE_FONTE]</code>).
+    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>).
     Arraste para girar a câmera; arraste a torneira da bureta para abri-la; arraste os resíduos até as bombonas.
   </p>
 </div>

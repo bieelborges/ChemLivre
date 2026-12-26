@@ -1,7 +1,7 @@
 // ============================================================
 // estufa.ts — estufa de secagem de bancada (genérica, sem marca) e
 // recipientes de secagem: cadinho de porcelana, pesa-filtro e dessecador.
-// Medidas em src/data/lab/pecas-filtracao-estufa.json ([PENDENTE_FONTE],
+// Medidas em src/data/lab/pecas-filtracao-estufa.json (sem fonte conferida,
 // proporção aproximada). Unidade: cm; base do aparelho em y = 0.
 // ============================================================
 import * as THREE from 'three';

@@ -4,7 +4,7 @@
 //    (visor com pH vivo, calibração em 2 pontos, eletrodo que sobe e desce);
 //  • pia (destino ERRADO de resíduo).
 // Medidas: src/data/lab/al-acac3-bancada.json (seção "cena"), proporção
-// aproximada [PENDENTE_FONTE]. Unidade: cm; base em y = 0; frente = +z.
+// aproximada sem fonte conferida. Unidade: cm; base em y = 0; frente = +z.
 // Origem do pHmetro = eixo do eletrodo no nível do tampo.
 // Usadas por bancadaComum.ts (pia) e pelas cenas com pHmetro.
 // ============================================================

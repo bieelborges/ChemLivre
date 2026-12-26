@@ -1,6 +1,6 @@
 // Modelo ao vivo do CG-FID: retenção térmica e curva de van Deemter.
 //   ln k = a + b/T    t0 = L/u    tR = t0(1 + k)    H = A + B/u + C·u    u_ót = √(B/C)    N = L/H
-// Coeficientes vêm do JSON (dados.modelo) e são didáticos ([PENDENTE_FONTE] lá).
+// Coeficientes vêm do JSON (dados.modelo) e são didáticos (sem fonte conferida lá).
 import type { Modelo } from './tipos';
 import { fmt } from './formato';
 

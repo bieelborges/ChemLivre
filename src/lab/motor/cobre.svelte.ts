@@ -2,7 +2,7 @@
 // cobre.svelte.ts — o MOTOR da bancada I-3 (carboxilatos de cobre(II): citrato).
 // Guarda o estado, as etapas (condição para avançar), os modos (tutorial, sozinho, livre,
 // demonstração) e as estrelas. A química vem de src/lab/modelos/cobre-carboxilato.ts; os números,
-// de src/data/lab/carboxilatos-cobre-bancada.json (provisórios, [PENDENTE_FONTE]).
+// de src/data/lab/carboxilatos-cobre-bancada.json (didáticos).
 // "Verdade" da simulação (fórmula escondida, rendimento) = bloco `simulacao` do JSON: o aluno só
 // vê as leituras de balança, nunca esses valores.
 // A bancada 3D age sobre OBJETOS (balança, chapa, estufa, mufla...): cada ação física daqui

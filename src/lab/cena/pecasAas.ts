@@ -3,7 +3,7 @@
 //  • estante com 3 tubos de ensaio (teste de FeCl3; cor do líquido viva);
 //  • aparelho de ponto de fusão (bloco aquecido, capilar, visor e lupa);
 //  • FTIR-ATR de bancada (cristal, braço de pressão que desce).
-// Proporção aproximada [PENDENTE_FONTE] (ver "cena.aparelhos" no JSON).
+// Proporção aproximada sem fonte conferida (ver "cena.aparelhos" no JSON).
 // Unidade: cm; base em y = 0; frente = +z.
 // ============================================================
 import * as THREE from 'three';

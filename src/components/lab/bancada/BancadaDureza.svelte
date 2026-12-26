@@ -169,7 +169,7 @@
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
       Padronização do EDTA com CaCO₃ e dureza total na linha do cap. 17 (seção 17D) de Skoog et al., <em>Fundamentos de Química Analítica</em>;
-      as massas e volumes do protocolo (Seção 37E, só no CD-ROM) estão [PENDENTE_FONTE], então usamos quantidades que gastam 8–22 mL de EDTA 0,01 mol/L. Toque numa caixa para ver a conta.
+      as massas e volumes do protocolo (Seção 37E, só no CD-ROM) não estão no nosso acervo, então usamos quantidades que gastam 8–22 mL de EDTA 0,01 mol/L. Toque numa caixa para ver a conta.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">
@@ -195,7 +195,7 @@
       </table>
       {#if b.resultado}
         <p><strong>Dureza:</strong> <span class="mono">{fmt(b.resultado.dureza, 1)} mg/L de CaCO₃</span> · água <strong>{b.resultado.classe}</strong> (verdadeira: {fmt(DUREZA_VERDADEIRA, 1)}; erro {fmt(b.resultado.erroPct, 1)}%)</p>
-        <p class="legenda">Na vida real: as faixas de classificação e o limite da Portaria de potabilidade ainda estão [PENDENTE_FONTE]; só entram depois de conferidos.</p>
+        <p class="legenda">Na vida real: as faixas de classificação e o limite da Portaria de potabilidade ainda não estão no nosso acervo; só entram depois de conferidos.</p>
       {/if}
       <button type="button" class="botao botao-secundario" onclick={exportarCSV} disabled={b.cEdta === null}>Exportar CSV</button>
     </section>

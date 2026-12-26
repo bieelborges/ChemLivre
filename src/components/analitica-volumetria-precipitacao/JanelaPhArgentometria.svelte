@@ -3,7 +3,7 @@
   // JanelaPhArgentometria.svelte — cena 3 do módulo 6 da Analítica (método de Mohr).
   // Barra de pH (1 a 13) e concentração do cromato: mostra a fração de CrO₄²⁻ livre (pKa2 = 6,49, CRC 84ª ed., PDF p. 1240), a [Ag⁺] que o Ag₂CrO₄ exige
   // e o excesso de AgNO₃ que isso custa na titulação de 50,00 mL de NaCl 0,0500 M com AgNO₃ 0,1000 M (Skoog et al., 8ª ed., p. 363: 6,6e-3 M, pH 7–10, branco).
-  // Acima de pH 10 o livro NÃO dá limiar: a barra só marca "Ag₂O marrom" como explicação tradicional ([PENDENTE_FONTE] para o número).
+  // Acima de pH 10 o livro NÃO dá limiar: a barra só marca "Ag₂O marrom" como explicação tradicional (sem fonte conferida para o número).
   // Química: fracaoCromato e erroMetodoMohr (src/lib/analitica-volumetria-precipitacao.ts). Sem movimento. Props: descricao (obrigatório)
   // ============================================================
   import { MOHR, sal, fracaoCromato, erroMetodoMohr, fmt, cientifico } from '../../lib/analitica-volumetria-precipitacao';

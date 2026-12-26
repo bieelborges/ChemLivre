@@ -6,7 +6,7 @@
   //    carga, e o cristal continua neutro.
   //  · Frenkel: um cátion pula para um interstício (o meio de um quadrado de íons) e deixa UM vazio.
   //  Definições: CRC Handbook, glossário ("Defect", p. 2-43); Miessler, 5ª ed., 7.6, p. 237 (vazio e autointersticial).
-  //  Exemplos de sais (AgBr, NaCl) ainda estão [PENDENTE_FONTE] no JSON: por isso a figura NÃO diz qual sal faz qual.
+  //  Exemplos de sais (AgBr, NaCl) ainda estão sem fonte conferida no JSON: por isso a figura NÃO diz qual sal faz qual.
   //
   // Animação curta em laço (antes → depois → antes...), com botão de pausa e botões ‹ Antes / Depois › para ver
   // passo a passo. Quem pediu "reduzir movimento" começa com o laço PARADO e vê as trocas sem deslizamento.

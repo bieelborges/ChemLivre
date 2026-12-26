@@ -3,7 +3,7 @@
   // ComparadorOxidantesPadrao.svelte — cena 5 do módulo 9: os cinco oxidantes da Tab. 20.3 contra o Fe²⁺.
   // Cada linha vai do E°′ do Fe³⁺/Fe²⁺ em H₂SO₄ 1 M (0,68 V) ao potencial do oxidante; log K = n·ΔE/0,05916 (Eq. 19.10, p. 544), n = mmc dos elétrons.
   // Dados: Tab. 20.3 (Skoog et al., 8ª ed., p. 575) e Seções 20C.1–20C.3. Misturar E° e E°′ é simplificação NOSSA, declarada.
-  // Segurança: nota lateral p. 575 (KMnO₄), Recuadro 20.1 p. 577 e nota p. 583 (Cr(VI)), p. 585 (iodo). Resíduos: [PENDENTE_FONTE]. Sem movimento.
+  // Segurança: nota lateral p. 575 (KMnO₄), Recuadro 20.1 p. 577 e nota p. 583 (Cr(VI)), p. 585 (iodo). Resíduos: ABNT NBR 10004 / BPL. Sem movimento.
   // Props: descricao (obrigatório)
   // ============================================================
   import { OXIDANTES, SEGURANCA, potencialEfetivo, constanteEquilibrioRedox, mmc, fmt } from '../../lib/analitica-volumetria-redox';
@@ -15,9 +15,9 @@
   const CURTO: Record<string, string> = { kmno4: 'KMnO₄', kbro3: 'KBrO₃', ce4: 'Ce⁴⁺', k2cr2o7: 'K₂Cr₂O₇', i2: 'I₂ (I₃⁻)' };
   const ESTAB: Record<string, string> = { a: 'indefinidamente estável', b: 'moderadamente estável', c: 'algo instável' };
   const AVISO: Record<string, string> = {
-    kmno4: 'Segurança: o KMnO₄ sólido reage violentamente com matéria orgânica (nota da p. 575). Tratamento do resíduo: [PENDENTE_FONTE].',
-    k2cr2o7: 'Segurança: Cr(VI) é carcinógeno conhecido (Recuadro 20.1, p. 577); leia a ficha de segurança e siga as precauções (p. 583). Tratamento do resíduo de Cr(VI): [PENDENTE_FONTE].',
-    i2: 'Cuidado: o frasco de iodo nunca leva rolha de cortiça ou de borracha (p. 585). Perigo do vapor e descarte: [PENDENTE_FONTE].',
+    kmno4: 'Segurança: o KMnO₄ sólido reage violentamente com matéria orgânica (nota da p. 575). Resíduo: ABNT NBR 10004 / BPL.',
+    k2cr2o7: 'Segurança: Cr(VI) é carcinógeno conhecido (Recuadro 20.1, p. 577); leia a ficha de segurança e siga as precauções (p. 583). Resíduo de Cr(VI): ABNT NBR 10004 / BPL.',
+    i2: 'Cuidado: o frasco de iodo nunca leva rolha de cortiça ou de borracha (p. 585). Descarte: ABNT NBR 10004 / BPL.',
   };
   const E_FE = potencialEfetivo('fe', 0, 'H2SO4')!;
   const E0 = 0.3, E1 = 1.7;

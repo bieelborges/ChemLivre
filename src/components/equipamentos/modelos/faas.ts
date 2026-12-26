@@ -1,6 +1,6 @@
 // Modelo ao vivo da absorção atômica em chama: A = k·b·c; T = 10^−A.
 // Sem chopper, a emissão da chama chega ao detector como sinal contínuo: T_lida = (T + e)/(1 + e).
-// k e e vêm do JSON (dados.modelo) e estão como [PENDENTE_FONTE] lá.
+// k e e vêm do JSON (dados.modelo) e estão como sem fonte conferida lá.
 import type { Modelo } from './tipos';
 import { escolha } from './escolhas';
 

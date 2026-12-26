@@ -1,6 +1,6 @@
 <script lang="ts">
   // LeituraEAlgarismos.svelte — cena 4: o último algarismo da leitura é o duvidoso (casa da incerteza) e a paralaxe.
-  // Incertezas: [PENDENTE_FONTE] (ISO 385/648/4788; valores do contrato). Algarismos: Russell, vol. 1, p. 38–43. Esquemático.
+  // Incertezas: sem fonte conferida (ISO 385/648/4788; valores do contrato). Algarismos: Russell, vol. 1, p. 38–43. Esquemático.
   import dados from '../../data/quimica-geral-01-materia-medidas-ghs.json';
   import FichaSvg from '../visuais/FichaSvg.svelte';
   import { registrarLeitura } from '../../lib/quimica-geral-01-materia-medidas-ghs';

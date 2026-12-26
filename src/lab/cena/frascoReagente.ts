@@ -2,7 +2,7 @@
 // frascoReagente.ts — frasco de reagente (sólido, líquido, conta-gotas),
 // espátula e vidro de relógio, em escala (cm; base em y = 0).
 // Medidas e fontes: src/data/lab/pecas-balanca-frascos.json
-// (proporção aproximada, [PENDENTE_FONTE]). Rótulo e pictogramas GHS
+// (proporção aproximada, sem fonte conferida). Rótulo e pictogramas GHS
 // desenhados à mão em canvas (formas simples, sem copiar figura de terceiros).
 // ============================================================
 import * as THREE from 'three';

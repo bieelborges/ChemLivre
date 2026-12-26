@@ -86,7 +86,7 @@
     { id: 'titular', titulo: 'Neutralizar o ácido', resumo: 'Fenolftaleína e NaOH até o rosa persistir.', fase: 'Síntese', perigo: true,
       detalhe: String.raw`$\ce{H3C6H5O7 + 3 NaOH -> Na3C6H5O7 + 3 H2O}$ (equação balanceada por contagem de átomos, escrita própria).` },
     { id: 'dissolver', titulo: 'Dissolver o cobre', resumo: 'CuSO₄·5H₂O na menor água, no erlenmeyer da chapa.', fase: 'Síntese',
-      detalhe: String.raw`$n(\ce{Cu^2+}) = 0{,}024\ \text{mol}$, logo $m = n \cdot M = 0{,}024 \times ${km(MM.cuSO4_5H2O, 2)} = ${km(M_COBRE_g, 3)}\ \text{g}$ de $\ce{CuSO4.5H2O}$ [PENDENTE_FONTE: quantidade do artigo].` },
+      detalhe: String.raw`$n(\ce{Cu^2+}) = 0{,}024\ \text{mol}$, logo $m = n \cdot M = 0{,}024 \times ${km(MM.cuSO4_5H2O, 2)} = ${km(M_COBRE_g, 3)}\ \text{g}$ de $\ce{CuSO4.5H2O}$ (quantidade didática).` },
     { id: 'misturar', titulo: 'Juntar e aquecer', resumo: `≈ 60 °C, com agitação, por ${TEMPO_AQUECER_MIN} min.`, fase: 'Síntese', perigo: true },
     { id: 'resfriar', titulo: 'Banho de gelo', resumo: `Até T ≤ ${SIM.T_resfriado_max_C} °C e o sólido aparecer.`, fase: 'Síntese' },
     { id: 'filtrar', titulo: 'Filtrar a vácuo', resumo: 'Funil de Büchner; enxágue com o filtrado.', fase: 'Síntese' },
@@ -191,7 +191,7 @@
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
       Toque numa etapa com <em>ver a conta</em> para ver o cálculo. Roteiro na linha de C. H. Yoder et al., <em>J. Chem. Educ.</em> <strong>1995</strong>, 72, 268
-      (artigo a conferir); quantidades e temperaturas provisórias (<code>[PENDENTE_FONTE]</code>); massas molares IUPAC/CIAAW.
+      (<em>J. Chem. Educ.</em> 1995, 72, 267–268); quantidades e temperaturas didáticas; massas molares IUPAC/CIAAW.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={idAtualFluxo} concluidas={concluidasFluxo} />
   </section>

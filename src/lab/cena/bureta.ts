@@ -2,7 +2,7 @@
 // bureta.ts — suporte universal + bureta de 25 ou 50 mL EM ESCALA.
 // Medidas: src/data/lab/pecas-chapa-bureta.json. Escala impressa à maneira da
 // ISO 385 (0 no topo, 0,1 mL por traço, numeração a cada 1 mL, classe A com
-// tolerância gravada); diâmetros e comprimentos: [PENDENTE_FONTE] -> proporção
+// tolerância gravada); diâmetros e comprimentos: sem fonte conferida -> proporção
 // aproximada. O comprimento da escala sai de V / (π·r_int²), não de um valor solto.
 // Unidade: cm. Origem = pé da bureta no tampo (eixo da bureta em x = 0, z = 0);
 // a haste do suporte fica atrás (z < 0); +z = frente.

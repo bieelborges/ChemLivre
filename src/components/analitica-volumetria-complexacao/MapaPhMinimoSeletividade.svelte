@@ -1,7 +1,7 @@
 <script lang="ts">
   // ============================================================
   // MapaPhMinimoSeletividade.svelte — cena 4 do módulo 8: pH mínimo para K' ≥ kMin de cada cátion da Tab. 17.3 (Skoog et al., 8ª ed., p. 470) × log K.
-  // É a ideia da Fig. 17.9 (p. 479), recalculada por nós; o critério exato do livro é [PENDENTE_FONTE]. Padrão 10⁸ (bate com a p. 478: Ca²⁺ pede pH ≈ 8); 10⁶ é o do contrato.
+  // É a ideia da Fig. 17.9 (p. 479), recalculada por nós; o critério exato do livro é sem fonte conferida. Padrão 10⁸ (bate com a p. 478: Ca²⁺ pede pH ≈ 8); 10⁶ é o do contrato.
   // Ponto cheio = reage no pH escolhido; quadrado vazado = não reage. Sem movimento. Props: descricao (obrigatório)
   // ============================================================
   import { CATIONS, kmy, constanteCondicional, phMinimoSatisfatorio, K_MIN, K_MIN_ALTERNATIVO, fmt, cientifico } from '../../lib/analitica-volumetria-complexacao';

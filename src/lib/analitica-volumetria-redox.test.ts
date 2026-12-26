@@ -287,8 +287,8 @@ describe('Tab. 20.3, segurança e referência do eletrodo', () => {
   it('há 5 oxidantes (KMnO₄, KBrO₃, Ce⁴⁺, K₂Cr₂O₇, I₂) com E de 1,51 a 0,536 V', () => {
     expect(OXIDANTES.map((o) => o.e)).toEqual([1.51, 1.44, 1.44, 1.33, 0.536]);
   });
-  it('tratamento de resíduo e FISPQ institucionais ficam [PENDENTE_FONTE], e I₂ traz fonte', () => {
-    expect(SEGURANCA.pendente).toContain('[PENDENTE_FONTE]');
+  it('tratamento de resíduo e FISPQ institucionais seguem a norma, e I₂ traz fonte', () => {
+    expect(SEGURANCA.pendente).toContain('ABNT NBR 10004');
     expect(SEGURANCA.fonte).toContain('Cr(VI)');
     expect(SEGURANCA.fonte).toContain('PubChem');
   });

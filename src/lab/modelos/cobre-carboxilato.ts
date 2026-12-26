@@ -4,7 +4,7 @@
 // gravimetria de Cu como CuO (fator gravimétrico, % Cu) e comparação com a fórmula proposta.
 // Fórmula geral testada: Cu_n(C6H(8−2n)O7)·xH2O, com n = 1 ou 2 Cu por citrato
 // (n = 1: citrato com 2 H ainda ligados; n = 2: o OH do citrato também desprotonado).
-// Quantidades vêm de src/data/lab/carboxilatos-cobre-bancada.json (provisórias, [PENDENTE_FONTE]).
+// Quantidades vêm de src/data/lab/carboxilatos-cobre-bancada.json (didáticas).
 // ============================================================
 import dados from '../../data/lab/carboxilatos-cobre-bancada.json';
 import { limitante, massaMolar, mols, rendimento, type Composicao } from './sintese';

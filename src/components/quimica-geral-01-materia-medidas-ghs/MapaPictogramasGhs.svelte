@@ -1,6 +1,6 @@
 <script lang="ts">
   // MapaPictogramasGhs.svelte — cena 5: os 9 pictogramas GHS em grade 3×3; a ficha abre logo abaixo da linha do item.
-  // Pictogramas: arquivos originais da UNECE (GHS), CC0 1.0, via Bioicons (public/img/ghs). Classificação: [PENDENTE_FONTE] (UN GHS / ABNT NBR 14725).
+  // Pictogramas: arquivos originais da UNECE (GHS), CC0 1.0, via Bioicons (public/img/ghs). Classificação: sem fonte conferida (UN GHS / ABNT NBR 14725).
   const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
   import dados from '../../data/quimica-geral-01-materia-medidas-ghs.json';
 

@@ -61,12 +61,12 @@ describe('JSON de medidas', () => {
     else for (const [k, v] of Object.entries(o)) if (v && typeof v === 'object') coletar(v as Record<string, unknown>, k);
   };
   coletar(dados as unknown as Record<string, unknown>, 'raiz');
-  it('toda peça tem fonte, revisão ia e declara proporção aproximada se [PENDENTE_FONTE]', () => {
+  it('toda peça tem fonte, revisão ia e declara proporção aproximada quando a fonte diz isso', () => {
     expect(ramos.length).toBeGreaterThanOrEqual(7);
     for (const [nome, r] of ramos) {
       expect(String(r.fonte).length, nome).toBeGreaterThan(10);
       expect(r.revisao, nome).toBe('ia');
-      if (String(r.fonte).includes('[PENDENTE_FONTE]')) expect(r.proporcao_aproximada, nome).toBe(true);
+      if (/proporção aproximada|catálogo/.test(String(r.fonte))) expect(r.proporcao_aproximada, nome).toBe(true);
     }
   });
 });

@@ -166,7 +166,7 @@
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
       Redissolução anódica na linha de Skoog et al., <em>Princípios de Análise Instrumental</em>, cap. 25 (Seção 25F), e <em>Fundamentos</em>, cap. 23 (Seção 23E);
-      o protocolo exato (eletrólito, filme de Hg, Seção 37M, só no CD-ROM) está [PENDENTE_FONTE]. Toque numa caixa para ver a conta.
+      o protocolo exato (eletrólito, filme de Hg, Seção 37M, só no CD-ROM) não está no nosso acervo. Toque numa caixa para ver a conta.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">

@@ -173,7 +173,7 @@
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
       Ferro com 1,10-fenantrolina na linha do cap. 26 (seção 26A) de Skoog et al., <em>Fundamentos de Química Analítica</em>, e adição de padrão do cap. 8;
-      os volumes e o tempo do protocolo (Seção 37N-2, só no CD-ROM) estão [PENDENTE_FONTE]. Toque numa caixa para ver a conta.
+      os volumes e o tempo do protocolo (Seção 37N-2, só no CD-ROM) não estão no nosso acervo. Toque numa caixa para ver a conta.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">

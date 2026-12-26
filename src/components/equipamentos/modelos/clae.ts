@@ -1,6 +1,6 @@
 // Modelo ao vivo do CLAE: vazão, composição da fase móvel, pressão e retenção de uma substância hipotética.
 //   t0 = Vm/F    log k = log kw − S·φ    tR = t0·(1 + k)    ΔP = ΔP_ref·(η(φ)/η_ref)·(F/F_ref)
-// Todos os parâmetros vêm do JSON (dados.modelo) e são didáticos ([PENDENTE_FONTE] lá).
+// Todos os parâmetros vêm do JSON (dados.modelo) e são didáticos (sem fonte conferida lá).
 import type { Modelo } from './tipos';
 import { fmt } from './formato';
 import { escolha } from './escolhas';

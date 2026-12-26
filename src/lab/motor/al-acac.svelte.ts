@@ -2,7 +2,7 @@
 // al-acac.svelte.ts — o MOTOR da bancada I-1 ([Al(acac)3]) em 3D.
 // Estado, etapas, modos (tutorial, sozinho, livre, demonstração) e estrelas.
 // A química vem de src/lab/modelos/al-acac-*.ts; os números, de
-// src/data/lab/al-acac3-bancada.json (provisórios, [PENDENTE_FONTE]).
+// src/data/lab/al-acac3-bancada.json (didáticos).
 // O pH vem de um pHmetro simulado (resolução 0,01; desvio se não calibrado).
 // As quantidades pesadas e medidas pelo aluno entram nas contas (limitante real).
 // ============================================================
@@ -366,7 +366,7 @@ export class BancadaAlAcac extends MotorBancada {
     this.conferir();
   }
   ligarCapela(sim: boolean) { this.capelaLigada = sim; }
-  /** Só no modo livre: recristalização (solvente do artigo [PENDENTE_FONTE]; recuperação didática). */
+  /** Só no modo livre: recristalização (solvente do artigo sem fonte conferida; recuperação didática). */
   recristalizarProduto() {
     if (this.modo !== 'livre') return;
     if (this.massaProduto === null) { this.mensagem = { tipo: 'erro', texto: 'Obtenha e pese o produto antes de recristalizar.' }; return; }

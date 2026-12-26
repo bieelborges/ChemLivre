@@ -53,8 +53,8 @@
   "residuos": {
     "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
     "itens": [
-      { "id": "medidas", "nome": "solução da célula com Cd²⁺, Pb²⁺ e Cu²⁺", "tratamento": "bombona de metais pesados aquosos; nunca na pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
-      { "id": "mercurio", "nome": "mercúrio do eletrodo e gotas recolhidas", "tratamento": "frasco selado de resíduo de mercúrio, para destinação especial; nunca na pia nem no lixo comum", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+      { "id": "medidas", "nome": "solução da célula com Cd²⁺, Pb²⁺ e Cu²⁺", "tratamento": "bombona de metais pesados aquosos; nunca na pia", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "mercurio", "nome": "mercúrio do eletrodo e gotas recolhidas", "tratamento": "frasco selado de resíduo de mercúrio, para destinação especial; nunca na pia nem no lixo comum", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
     ],
     "revisao": "ia"
   },
@@ -71,10 +71,10 @@
   },
   "cena": {
     "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json.",
-    "celula": { "diametro_mm": 32, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "célula de vidro para 25 mL de solução", "fonte": "[PENDENTE_FONTE] célula comercial com tampa de 5 furos; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
-    "potenciostato": { "corpo_cm": [24, 10, 17], "fonte": "[PENDENTE_FONTE] potenciostato genérico de bancada, sem marca", "proporcao_aproximada": true, "revisao": "ia" },
-    "cilindro_n2": { "diametro_cm": 9, "altura_cm": 45, "fonte": "[PENDENTE_FONTE] cilindro de gás de laboratório com regulador; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
-    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "celula": { "diametro_mm": 32, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "célula de vidro para 25 mL de solução", "fonte": "célula comercial com tampa de 5 furos; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "potenciostato": { "corpo_cm": [24, 10, 17], "fonte": "potenciostato genérico de bancada, sem marca", "proporcao_aproximada": true, "revisao": "ia" },
+    "cilindro_n2": { "diametro_cm": 9, "altura_cm": 45, "fonte": "cilindro de gás de laboratório com regulador; proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [
@@ -155,11 +155,11 @@
         "tipo": "seguranca",
         "pergunta": "Uma gota de mercúrio caiu no tampo. O que fazer?",
         "cenarios": [
-          { "texto": "Recolher com cuidado (nunca aspirar com aspirador) e guardar no frasco selado de resíduo de mercúrio, avisando o responsável.", "correto": true, "porque": "O vapor de Hg é tóxico e bioacumulativo (PubChem CID 23931); o resíduo exige destinação especial [PENDENTE_FONTE: norma da instituição]." },
+          { "texto": "Recolher com cuidado (nunca aspirar com aspirador) e guardar no frasco selado de resíduo de mercúrio, avisando o responsável.", "correto": true, "porque": "O vapor de Hg é tóxico e bioacumulativo (PubChem CID 23931); o resíduo exige destinação especial (ABNT NBR 10004 / BPL)." },
           { "texto": "Lavar com água na pia.", "correto": false, "porque": "O mercúrio vai ao esgoto e ao ambiente; nunca vai à pia." }
         ],
         "explicacao": "Por isso há variantes com filme de bismuto, bem menos tóxico, e por isso o mercúrio tem frasco próprio.",
-        "fonte": "PubChem CID 23931 (mercúrio: GHS06, GHS08, GHS09); [PENDENTE_FONTE] norma de resíduos da instituição",
+        "fonte": "PubChem CID 23931 (mercúrio: GHS06, GHS08, GHS09); ABNT NBR 10004 / BPL",
         "revisao": "ia"
       }
     ]

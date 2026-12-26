@@ -270,7 +270,7 @@
       {@const id = objetoSel.id}
       <JanelaDoObjeto {jan} objeto={objetoSel}>
         {#if ficha[id] !== undefined}
-          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial; CID [PENDENTE_FONTE]); a FISPQ do fornecedor é o documento que vale.</p>
+          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial); a FISPQ do fornecedor é o documento que vale.</p>
         {/if}
         <div class="botoes">
           {#if id === 'frasco-caco3'}
@@ -374,7 +374,7 @@
     <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
   {/if}
   <p class="legenda">
-    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>, várias ainda <code>[PENDENTE_FONTE]</code>; a pipeta volumétrica não é desenhada: pipetar é uma ação no balão e no frasco da água).
+    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>; a pipeta volumétrica não é desenhada: pipetar é uma ação no balão e no frasco da água).
     Arraste para girar a câmera; arraste a torneira da bureta para abri-la; arraste os resíduos até as bombonas.
   </p>
 </div>

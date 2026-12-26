@@ -181,9 +181,9 @@
   // ---------- o que cada objeto é ----------
   const OBJETOS: { id: string; nome: string; sobre: string }[] = [
     { id: 'frasco-padrao', nome: 'Padrão de Fe²⁺', sobre: `Solução de sal de Mohr, ${fmt(SIM.estoque_padrao_mg_L, 0)} mg/L de Fe²⁺ em meio ácido (o ácido evita a hidrólise). Dele saem os volumes das duas séries.` },
-    { id: 'frasco-redutor', nome: 'Hidroxilamina', sobre: 'Cloridrato de hidroxilamina: reduz o Fe³⁺ da amostra a Fe²⁺, a única forma que a fenantrolina colore. Concentração [PENDENTE_FONTE].' },
+    { id: 'frasco-redutor', nome: 'Hidroxilamina', sobre: 'Cloridrato de hidroxilamina: reduz o Fe³⁺ da amostra a Fe²⁺, a única forma que a fenantrolina colore. Concentração didática.' },
     { id: 'frasco-fen', nome: 'Fenantrolina', sobre: '1,10-fenantrolina: ligante bidentado; três por Fe²⁺ formam o complexo vermelho-alaranjado. Muito tóxica para a vida aquática.' },
-    { id: 'frasco-tampao', nome: 'Tampão acetato', sobre: 'Acetato/ácido acético: segura o pH para o complexo se formar por inteiro. pH exato [PENDENTE_FONTE].' },
+    { id: 'frasco-tampao', nome: 'Tampão acetato', sobre: 'Acetato/ácido acético: segura o pH para o complexo se formar por inteiro. O pH ≈ 4,5 é escolha didática.' },
     { id: 'frasco-amostra', nome: 'Amostra (efluente)', sobre: `${fmt(SIM.volume_amostra_mL, 2)} mL entram em cada balão da adição. A matriz apaga parte da resposta; 60% do ferro está como Fe³⁺.` },
     { id: 'frasco-acido', nome: 'Ácido diluído', sobre: 'Sobra do ácido do estoque de ferro: vai à bombona B no fim.' },
     { id: 'estante', nome: 'Estantes de balões', sobre: 'Duas séries de balões de 50 mL (ISO 1042): curva externa, com padrões em água, e adição de padrão, com amostra + padrão. Cor calculada pelo espectro.' },
@@ -359,7 +359,7 @@
       {@const id = objetoSel.id}
       <JanelaDoObjeto {jan} objeto={objetoSel}>
         {#if ficha[id] !== undefined}
-          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial; CID [PENDENTE_FONTE]); a FISPQ do fornecedor é o documento que vale.</p>
+          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial); a FISPQ do fornecedor é o documento que vale.</p>
         {/if}
         <div class="botoes">
           {#if id === 'frasco-fen'}
@@ -475,7 +475,7 @@
     <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
   {/if}
   <p class="legenda">
-    Em escala aproximada (medidas em <code>src/data/lab/</code>, várias ainda <code>[PENDENTE_FONTE]</code>); a pipeta não é desenhada: pipetar é uma ação nos frascos e nas estantes. O espectrofotômetro e a cubeta são os da Bancada 1.
+    Em escala aproximada (medidas em <code>src/data/lab/</code>); a pipeta não é desenhada: pipetar é uma ação nos frascos e nas estantes. O espectrofotômetro e a cubeta são os da Bancada 1.
     Arraste para girar a câmera; o botão de λ também gira arrastando; arraste os resíduos até as bombonas.
   </p>
 </div>

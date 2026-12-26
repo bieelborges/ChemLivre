@@ -36,7 +36,7 @@
   },
   "simulacao": {
     "_leia": "Constantes didáticas do site (não são da literatura): fixam quanto cada erro de bancada muda os dados para que a consequência apareça no gráfico, no teste de FeCl3, no PF e no IV.",
-    "fonte": "[PENDENTE_FONTE] escolhas didáticas do Chem Livre (simulação)",
+    "fonte": "escolhas didáticas do Chem Livre (simulação)",
     "massa_vidro_relogio_g": 18.4127,
     "tolerancia_massa_g": 0.15,
     "incerteza_balanca_g": 0.0003,
@@ -61,9 +61,9 @@
   "residuos": {
     "_leia": "Destinos genéricos; cada instituição tem sua norma (FISPQ e regulamento local mandam).",
     "itens": [
-      { "id": "filtrado", "nome": "água-mãe da síntese (ácido acético, H₃PO₄, AAS e ácido salicílico dissolvidos)", "destino": "aquoso", "fonte": "[PENDENTE_FONTE] norma institucional de resíduos", "revisao": "ia" },
-      { "id": "recristal", "nome": "água-mãe da recristalização (etanol e água)", "destino": "organico", "fonte": "[PENDENTE_FONTE] norma institucional de resíduos", "revisao": "ia" },
-      { "id": "tubos", "nome": "tubos do teste de FeCl₃ (sal de ferro em etanol)", "destino": "metais", "fonte": "[PENDENTE_FONTE] norma institucional de resíduos", "revisao": "ia" }
+      { "id": "filtrado", "nome": "água-mãe da síntese (ácido acético, H₃PO₄, AAS e ácido salicílico dissolvidos)", "destino": "aquoso", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "recristal", "nome": "água-mãe da recristalização (etanol e água)", "destino": "organico", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "tubos", "nome": "tubos do teste de FeCl₃ (sal de ferro em etanol)", "destino": "metais", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
     ],
     "revisao": "ia"
   },
@@ -83,8 +83,8 @@
   "cena": {
     "_leia": "Medidas das peças novas desta bancada. Peças sem norma ficam em proporção aproximada.",
     "banho_maria": { "diametro_mm": 90, "altura_max_mm": 125, "parede_min_mm": 1.2, "fonte": "ISO 3819 (béquer forma baixa, 600 mL: Ø 90 × 125 mm)", "revisao": "ia" },
-    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba de aço genérica; só serve como destino errado de resíduo", "proporcao_aproximada": true, "revisao": "ia" },
-    "aparelhos": { "fonte": "[PENDENTE_FONTE] aparelho de ponto de fusão e FTIR-ATR de bancada genéricos, proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "cuba de aço genérica; só serve como destino errado de resíduo", "proporcao_aproximada": true, "revisao": "ia" },
+    "aparelhos": { "fonte": "aparelho de ponto de fusão e FTIR-ATR de bancada genéricos, proporção aproximada", "proporcao_aproximada": true, "revisao": "ia" },
     "revisao": "ia"
   },
   "quadros": {

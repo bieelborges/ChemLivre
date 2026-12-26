@@ -1,7 +1,7 @@
 // ============================================================
 // erlenmeyer.ts — Erlenmeyer de boca estreita (125/250 mL) e proveta graduada.
 // Medidas: src/data/lab/pecas-chapa-bureta.json (DIN 12380 / ISO 1773 e
-// ISO 4788; dimensões [PENDENTE_FONTE] -> proporção aproximada). As marcas de
+// ISO 4788; dimensões sem fonte conferida -> proporção aproximada). As marcas de
 // volume saem da GEOMETRIA (volume do tronco de cone), não de alturas soltas.
 // Unidade: cm. Base em y = 0. `setNivel(f)`: f = fração do VOLUME NOMINAL
 // (Erlenmeyer, que é cônico) ou da escala (proveta, linear). Alvos: 'erlenmeyer', 'proveta'.

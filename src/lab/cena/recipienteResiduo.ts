@@ -2,7 +2,7 @@
 // recipienteResiduo.ts — galão (bombona) de resíduo de laboratório, 5 L,
 // polietileno translúcido com faixa colorida, rótulo e tampa de rosca.
 // Medidas: src/data/lab/pecas-balanca-frascos.json (proporção aproximada,
-// [PENDENTE_FONTE]). Unidade: cm; base em y = 0; frente = +z.
+// sem fonte conferida). Unidade: cm; base em y = 0; frente = +z.
 // ============================================================
 import * as THREE from 'three';
 import { canvasTex, caixaArred, fosco, liquidoMat } from './base';

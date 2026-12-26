@@ -9,14 +9,14 @@ const caixa = (o: THREE.Object3D) => new THREE.Box3().setFromObject(o).getSize(n
 const perto = (v: number, esperado: number, tol = 0.05) => expect(Math.abs(v - esperado) / esperado).toBeLessThanOrEqual(tol);
 
 describe('JSON das peças', () => {
-  it('tem revisão ia e fonte (ou [PENDENTE_FONTE]) em cada peça', () => {
+  it('tem revisão ia e fonte (norma, catálogo ou proporção aproximada declarada) em cada peça', () => {
     expect(dados.revisao).toBe('ia');
     expect(dados.fonte.length).toBeGreaterThan(10);
     for (const [k, v] of Object.entries(dados)) {
       if (typeof v !== 'object') continue;
       const f = (v as { fonte?: string }).fonte;
       expect(f, k).toBeTruthy();
-      expect(f!.startsWith('[PENDENTE_FONTE]') || /ISO|DIN|catálogo/i.test(f!), k).toBe(true);
+      expect(/ISO|DIN|catálogo|proporção aproximada/i.test(f!), k).toBe(true);
     }
   });
 });

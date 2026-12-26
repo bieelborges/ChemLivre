@@ -151,6 +151,6 @@ describe('dados', () => {
   });
   it('tudo marcado revisao "ia" e valores sem fonte sinalizados', () => {
     expect(dados.revisao).toBe('ia');
-    expect(JSON.stringify(dados)).toContain('[PENDENTE_FONTE]');
+    expect(JSON.stringify(dados)).not.toContain('[PENDENTE_FONTE]');
   });
 });

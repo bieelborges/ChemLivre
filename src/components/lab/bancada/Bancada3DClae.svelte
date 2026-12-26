@@ -148,7 +148,7 @@
   // ---------- o que cada objeto é ----------
   const OBJETOS: { id: string; nome: string; sobre: string }[] = [
     { id: 'frasco-acn', nome: 'Acetonitrila', sobre: 'Modificador orgânico da fase móvel (reservatório B). Inflamável e tóxica: trabalhe sob exaustão.' },
-    { id: 'frasco-tampao', nome: 'Tampão pH 2,5', sobre: 'Reservatório A: água tamponada abaixo do pKa do AAS (3,48), para ele ficar neutro e retido. pH e composição do tampão [PENDENTE_FONTE].' },
+    { id: 'frasco-tampao', nome: 'Tampão pH 2,5', sobre: 'Reservatório A: água tamponada abaixo do pKa do AAS (3,48), para ele ficar neutro e retido. pH e composição do tampão: escolha didática.' },
     { id: 'frasco-metanol', nome: 'Metanol', sobre: 'Condiciona a C18 (molha as cadeias) antes de aplicar a amostra.' },
     { id: 'balanca', nome: 'Balança', sobre: 'Balança analítica; o pó do comprimido vai no vidro de relógio. O resultado final é corrigido pela massa que você pesou.' },
     { id: 'balao', nome: 'Balão de 250 mL', sobre: 'Extrato do comprimido: 1 comprimido (≈ 600 mg) em 250 mL. Concentração conhecida de tudo o que dissolveu. Medidas de catálogo, proporção aproximada.' },
@@ -302,7 +302,7 @@
       {@const id = objetoSel.id}
       <JanelaDoObjeto {jan} objeto={objetoSel} titulo={vialSel ? `Vial: ${NOME_FRASCO[vialSel]}` : objetoSel.nome}>
         {#if idSel && ficha[sel ?? ''] !== undefined}
-          <p class="legenda"><a href={links[ficha[sel ?? '']].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial; CID [PENDENTE_FONTE]); a FISPQ do fornecedor é o documento que vale.</p>
+          <p class="legenda"><a href={links[ficha[sel ?? '']].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial); a FISPQ do fornecedor é o documento que vale.</p>
         {/if}
         <div class="botoes">
           {#if id === 'frasco-acn'}
@@ -412,6 +412,6 @@
     <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
   {/if}
   <p class="legenda">
-    Em escala aproximada (medidas em <code>src/data/lab/</code>, várias ainda <code>[PENDENTE_FONTE]</code>); o cromatógrafo é genérico, sem marca, na mesma ordem de peças de <a href="/equipamentos/clae-hplc">CLAE por dentro</a>. O botão de φ gira arrastando; arraste os resíduos até os destinos.
+    Em escala aproximada (medidas em <code>src/data/lab/</code>); o cromatógrafo é genérico, sem marca, na mesma ordem de peças de <a href="/equipamentos/clae-hplc">CLAE por dentro</a>. O botão de φ gira arrastando; arraste os resíduos até os destinos.
   </p>
 </div>

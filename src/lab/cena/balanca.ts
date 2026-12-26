@@ -1,7 +1,7 @@
 // ============================================================
 // balanca.ts — balança analítica genérica (4 casas, 0,0001 g) em escala.
 // Medidas em src/data/lab/pecas-balanca-frascos.json (proporção aproximada,
-// [PENDENTE_FONTE]). Unidade: cm; origem no centro da base; +z = frente.
+// sem fonte conferida). Unidade: cm; origem no centro da base; +z = frente.
 // Corta-vento de vidro com porta lateral deslizante, prato de aço,
 // display em canvas e tecla TARA.
 // ============================================================

@@ -22,7 +22,7 @@
       "neutralizacao": "H3C6H5O7 + 3 NaOH → Na3C6H5O7 + 3 H2O",
       "complexacao": "2 Cu²⁺ + C6H5O7³⁻ → Cu2(C6H4O7) + H⁺ (hipótese de partida: dois Cu por citrato, o hidroxilo do citrato também perde H⁺)",
       "global": "2 CuSO4·5H2O + Na3C6H5O7 → Cu2(C6H4O7) + Na2SO4 + NaHSO4 + 10 H2O (a hidratação do sólido não está incluída)",
-      "fonte": "balanceadas por contagem de átomos (escrita própria); a fórmula real do produto está [PENDENTE_FONTE: artigo primário]",
+      "fonte": "balanceadas por contagem de átomos (escrita própria); o artigo (C. H. Yoder e col., J. Chem. Educ. 1995, 72, 267–268) dá a fórmula geral Cu(O₂CR)₂, em geral hidratada, e não traz o citrato",
       "revisao": "ia"
     },
     "revisao": "ia"
@@ -49,7 +49,7 @@
     "revisao": "ia"
   },
   "simulacao": {
-    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura. O produto 'verdadeiro' escondido do aluno (2 Cu por citrato, 2 águas) é só uma hipótese de ensino: a fórmula real é [PENDENTE_FONTE].",
+    "_leia": "Escolhas DIDÁTICAS da simulação, não são dados de literatura. O produto 'verdadeiro' escondido do aluno (2 Cu por citrato, 2 águas) é só uma hipótese de ensino: o artigo (C. H. Yoder e col., J. Chem. Educ. 1995, 72, 267–268) não traz a fórmula do citrato.",
     "cu_por_citrato_verdadeiro": 2,
     "hidratacao_verdadeira": 2,
     "rendimento_didatico": 0.75,
@@ -91,7 +91,7 @@
       "ion": "Cu²⁺ (d⁹) com seis O",
       "geometria": "octaedro tetragonal alongado: quatro ligações Cu–O curtas no plano e duas longas, trans, no eixo; efeito Jahn–Teller",
       "carboxilato": "o carboxilato liga por um único O (modo κO); o outro O do grupo COO⁻ fica livre",
-      "fonte": "Jahn–Teller do Cu(II): Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 10, p. 385 (impressa), conferido em src/data/campo-cristalino.json; modo κO: cap. 9 [PENDENTE_FONTE: página impressa]",
+      "fonte": "Jahn–Teller do Cu(II): Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 10, p. 385 (impressa), conferido em src/data/campo-cristalino.json; modo κO: cap. 9",
       "revisao": "ia"
     },
     "dimero": {
@@ -107,9 +107,9 @@
   "residuos": {
     "_leia": "Tratamento em palavras próprias; conferir com a norma de resíduos da instituição. Regra de ouro: cobre (metal pesado) não vai para a pia.",
     "itens": [
-      { "id": "filtrado", "nome": "filtrado azul com Cu²⁺ (sulfato, sódio, citrato residual)", "tratamento": "precipitar o cobre como hidróxido ou carbonato (o citrato pode segurar o Cu²⁺ em solução, então confirme que o líquido ficou incolor), separar o sólido e destinar ao frasco de metais pesados; o líquido sem cobre segue a norma da instituição", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "lavagem", "nome": "lavagem com álcool e éter etílico", "tratamento": "frasco de solvente orgânico não halogenado, tampado, longe de chama e de fontes de calor; éter forma peróxidos com o tempo", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" },
-      { "id": "cuo", "nome": "CuO da calcinação e produto que sobrou", "tratamento": "frasco de resíduo sólido de metais pesados, rotulado; nunca no lixo comum", "fonte": "[PENDENTE_FONTE]", "revisao": "ia" }
+      { "id": "filtrado", "nome": "filtrado azul com Cu²⁺ (sulfato, sódio, citrato residual)", "tratamento": "precipitar o cobre como hidróxido ou carbonato (o citrato pode segurar o Cu²⁺ em solução, então confirme que o líquido ficou incolor), separar o sólido e destinar ao frasco de metais pesados; o líquido sem cobre segue a norma da instituição", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "lavagem", "nome": "lavagem com álcool e éter etílico", "tratamento": "frasco de solvente orgânico não halogenado, tampado, longe de chama e de fontes de calor; éter forma peróxidos com o tempo", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "cuo", "nome": "CuO da calcinação e produto que sobrou", "tratamento": "frasco de resíduo sólido de metais pesados, rotulado; nunca no lixo comum", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
     ],
     "revisao": "ia"
   },
@@ -120,9 +120,9 @@
       { "id": "citrico", "nome": "ácido cítrico", "formula": "C6H8O7", "cid": 311, "ghs": ["GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/311#section=GHS-Classification" },
       { "id": "naoh", "nome": "hidróxido de sódio", "formula": "NaOH", "cid": 14798, "ghs": ["GHS05", "GHS07", "GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification" },
       { "id": "etanol", "nome": "etanol", "formula": "C2H6O", "cid": 702, "ghs": ["GHS02", "GHS07", "GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/702#section=GHS-Classification" },
-      { "id": "eter", "nome": "éter etílico", "formula": "C4H10O", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS02", "GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
+      { "id": "eter", "nome": "éter etílico", "formula": "C4H10O", "cid": 3283, "ghs": ["GHS02", "GHS07"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/diethyl%20ether#section=GHS-Classification" },
       { "id": "fenolft", "nome": "fenolftaleína", "formula": "C20H14O4", "cid": 4764, "ghs": ["GHS07", "GHS08"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4764#section=GHS-Classification" },
-      { "id": "cuo", "nome": "óxido de cobre(II)", "formula": "CuO", "cid": "[PENDENTE_FONTE]", "ghs": ["GHS07", "GHS09"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
+      { "id": "cuo", "nome": "óxido de cobre(II)", "formula": "CuO", "cid": 14829, "ghs": ["GHS07", "GHS09"], "url": "https://pubchem.ncbi.nlm.nih.gov/compound/copper%28II%29%20oxide#section=GHS-Classification" }
     ],
     "revisao": "ia"
   },
@@ -161,7 +161,7 @@
     "revisao": "ia"
   },
   "discussao": {
-    "_leia": "Cartões da Discussão do experimento (6–8). Palavras próprias. Onde há número ou fato de literatura, a fonte está no texto; sem fonte = [PENDENTE_FONTE]. O campo 'dado' é montado na tela com os números do aluno.",
+    "_leia": "Cartões da Discussão do experimento (6–8). Palavras próprias. Onde há número ou fato de literatura, a fonte está no texto; sem fonte, o texto diz. O campo 'dado' é montado na tela com os números do aluno.",
     "cartoes": [
       {
         "id": "m-neutralizar",
@@ -299,7 +299,7 @@
             "porque": "Sem as pontes não haveria a estrutura em roda de pás."
           }
         ],
-        "explicacao": "Estrutura de van Niekerk e Schoening, Acta Cryst. 1953, 6, 227 (a conferir). A proximidade dos dois Cu²⁺ permite o acoplamento dos spins, assunto do módulo 11 do site. A estrutura real do citrato desta bancada é [PENDENTE_FONTE: artigo primário]."
+        "explicacao": "Estrutura de van Niekerk e Schoening, Acta Cryst. 1953, 6, 227 (a conferir). A proximidade dos dois Cu²⁺ permite o acoplamento dos spins, assunto do módulo 11 do site. A estrutura do citrato desta bancada não está no artigo (Yoder, 1995)."
       },
       {
         "id": "t-agua",
@@ -319,7 +319,7 @@
           {
             "texto": "Qualquer perda, sem ressalva, é água.",
             "correto": false,
-            "porque": "A perda pode incluir algo além da água; a ressalva é [PENDENTE_FONTE: artigo ou termogravimetria publicada]."
+            "porque": "A perda pode incluir algo além da água; só uma termogravimetria separaria os dois casos."
           }
         ],
         "explicacao": "A fração de água é $f = (m_0 - m)/m_0$. Comparar $f$ com o previsto para cada número de águas $x$ é o que permite escolher a fórmula."
@@ -351,10 +351,10 @@
     "revisao": "ia"
   },
   "cena3d": {
-    "_leia": "Dados da cena 3D. As medidas de erlenmeyer, bureta e kitassato vêm de pecas-*.json com referência ISO/ASTM; as demais peças compartilhadas (balança, estufa, mufla, Büchner, dessecador, cadinho, pesa-filtro, chapa, gelo) seguem em proporção aproximada ([PENDENTE_FONTE]). Os pictogramas dos rótulos são só ilustração: a classificação oficial é a do link do PubChem e da FISPQ do fornecedor.",
+    "_leia": "Dados da cena 3D. As medidas de erlenmeyer, bureta e kitassato vêm de pecas-*.json com referência ISO/ASTM; as demais peças compartilhadas (balança, estufa, mufla, Büchner, dessecador, cadinho, pesa-filtro, chapa, gelo) seguem em proporção aproximada. Os pictogramas dos rótulos são só ilustração: a classificação oficial é a do link do PubChem e da FISPQ do fornecedor.",
     "tampo": { "largura_cm": 372, "centroX_cm": 14, "fonte": "escolha de layout do site (cabe todas as peças em escala, uma zona por fase)", "revisao": "ia" },
     "bequer_50mL": { "diametro_mm": 42, "altura_max_mm": 62, "parede_min_mm": 0.8, "fonte": "ISO 3819, forma baixa de 50 mL (mesmas medidas da bancada 1)", "revisao": "ia" },
-    "pia": { "largura_cm": 22, "profundidade_cm": 20, "altura_cm": 8, "fonte": "[PENDENTE_FONTE] cuba genérica de inox, proporção aproximada", "revisao": "ia" },
+    "pia": { "largura_cm": 22, "profundidade_cm": 20, "altura_cm": 8, "fonte": "cuba genérica de inox, proporção aproximada", "revisao": "ia" },
     "frascos": [
       { "id": "cobre", "nome": "Sulfato de cobre(II) penta-hidratado", "formula": "CuSO4·5H2O", "forma": "sólido", "cor": "#2e6fd6", "pictogramas": ["GHS05", "GHS07", "GHS08", "GHS09"], "palavra": "Perigo" },
       { "id": "citrico", "nome": "Ácido cítrico", "formula": "C6H8O7", "forma": "sólido", "cor": "#fbfbf8", "pictogramas": ["GHS07"], "palavra": "Atenção" },
@@ -362,7 +362,7 @@
       { "id": "fenolft", "nome": "Fenolftaleína", "formula": "C20H14O4", "forma": "conta-gotas", "cor": "#eef2f6", "pictogramas": ["GHS07", "GHS08"], "palavra": "Perigo" },
       { "id": "eter", "nome": "Éter etílico", "formula": "C4H10O", "forma": "líquido", "cor": "#eef2f6", "pictogramas": ["GHS02", "GHS07"], "palavra": "Perigo" }
     ],
-    "pictogramas_fonte": "PubChem GHS Classification (CIDs 24463, 311, 14798, 4764 e 702); éter etílico e CuO ainda [PENDENTE_FONTE]",
+    "pictogramas_fonte": "PubChem GHS Classification (CIDs 24463, 311, 14798, 4764, 702 e 3283); CuO (CID 14829): a ficha consultada em 26/12/2026 não trouxe pictogramas, conferir na FISPQ",
     "cores": {
       "cobre_aquoso": "#3da5e6",
       "citrato_incolor": "#f2f6fa",

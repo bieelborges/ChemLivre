@@ -2,7 +2,7 @@
   // ============================================================
   // MatrizMetodosPrata.svelte — cena 6 do módulo 6 da Analítica.
   // Grade Mohr × Fajans × Volhard (titulante, indicador, meio, analitos, cuidado) com as páginas do Skoog et al., 8ª ed., p. 363–366; o aluno escolhe a
-  // condição da amostra e a grade destaca o método indicado. Abaixo, a trilha dos resíduos (regra transversal do projeto; protocolo de recuperação [PENDENTE_FONTE]).
+  // condição da amostra e a grade destaca o método indicado. Abaixo, a trilha dos resíduos (regra transversal do projeto; protocolo de recuperação não consta).
   // Dados: src/data/analitica-volumetria-precipitacao.json (escolha, residuos). Sem movimento. Props: descricao (obrigatório)
   // ============================================================
   import { METODOS } from '../../lib/analitica-volumetria-precipitacao';
@@ -69,7 +69,7 @@
   <ol class="trilha" aria-label="Destino dos resíduos">
     <li><strong>1. Segregar.</strong> Ag⁺ dissolvido e sólidos de AgCl, AgBr, AgI ou AgSCN vão para um frasco próprio de resíduo de prata, nunca para a pia.</li>
     <li><strong>2. Separar o Cr(VI).</strong> O resíduo do Mohr tem destinação própria: o Cr(VI) é cancerígeno (Skoog, p. 363).</li>
-    <li><strong>3. Recuperar.</strong> A prata segue para recuperação química; o protocolo é [PENDENTE_FONTE] (nenhum texto local o descreve).</li>
+    <li><strong>3. Recuperar.</strong> A prata segue para recuperação química; o protocolo não consta dos nossos livros (ABNT NBR 10004 / BPL).</li>
   </ol>
   <p class="rodape">Regra transversal do projeto (docs/planos/PLANO_ANALITICA.md): toda prática termina na segregação e no tratamento do resíduo.</p>
 </section>

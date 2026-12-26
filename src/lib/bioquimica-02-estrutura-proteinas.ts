@@ -13,7 +13,7 @@ export const normalizar = (g: number): number => { const r = ((g + 180) % 360 + 
 /** Menor diferença angular (com volta em ±180°). */
 const dif = (a: number, b: number) => { const d = Math.abs(normalizar(a) - normalizar(b)); return Math.min(d, 360 - d); };
 
-/** Zonas amplas "permitidas" para um resíduo geral (caixas esquemáticas; fronteiras reais: [PENDENTE_FONTE]). */
+/** Zonas amplas "permitidas" para um resíduo geral (caixas esquemáticas; fronteiras reais: sem fonte conferida). */
 function zonaPermitidaGeral(phi: number, psi: number): boolean {
   const betaAlto = phi <= -45 && (psi >= 90 || psi <= -165);
   const alfa = phi >= -160 && phi <= -45 && psi >= -70 && psi <= 10;

@@ -1,6 +1,6 @@
 <script lang="ts">
   // SegregacaoDeResiduos.svelte — cena 6: escolha o resíduo e o frasco; o modelo diz se é compatível e por quê.
-  // Regras de segregação: [PENDENTE_FONTE] (regra institucional; ABNT NBR 14725). Esquemático.
+  // Regras de segregação: sem fonte conferida (regra institucional; ABNT NBR 14725). Esquemático.
   import dados from '../../data/quimica-geral-01-materia-medidas-ghs.json';
   import FichaSvg from '../visuais/FichaSvg.svelte';
   import { avaliarSegregacaoResiduo } from '../../lib/quimica-geral-01-materia-medidas-ghs';

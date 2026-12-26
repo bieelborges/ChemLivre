@@ -58,7 +58,7 @@ export const concentracaoEdta = (mCaCO3_g: number, vBalao_mL: number, vAliq_mL: 
   ((mCaCO3_g / M) * (vAliq_mL / vBalao_mL)) / (V_mL / 1000);
 
 export type ClasseDureza = 'mole' | 'moderada' | 'dura' | 'muito dura';
-/** Faixas usuais em mg/L de CaCO₃ (0–60–120–180). [PENDENTE_FONTE]: conferir na Portaria/OMS antes de publicar. */
+/** Faixas usuais em mg/L de CaCO₃ (0–60–120–180). sem fonte conferida: conferir na Portaria/OMS antes de publicar. */
 export function classeDeDureza(mgL: number): ClasseDureza {
   return mgL < 60 ? 'mole' : mgL < 120 ? 'moderada' : mgL < 180 ? 'dura' : 'muito dura';
 }

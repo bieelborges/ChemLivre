@@ -3,7 +3,7 @@
 // Reaproveita massaMolar/mols/limitante/rendimento de sintese.ts.
 // Equação global (balanceada por contagem de átomos):
 //   Al + 3 KOH + 3 H2C2O4 → K3[Al(C2O4)3] + 3/2 H2 + 3 H2O
-// Quantidades vêm de src/data/lab/oxalato-aluminato-bancada.json (provisórias, [PENDENTE_FONTE]).
+// Quantidades vêm de src/data/lab/oxalato-aluminato-bancada.json (didáticas).
 // ============================================================
 import dados from '../../data/lab/oxalato-aluminato-bancada.json';
 import { limitante, massaMolar, mols, rendimento, type Composicao } from './sintese';
@@ -32,7 +32,7 @@ export interface EntradaSintese {
   mAl_g: number;
   mKOH_g: number;
   mAcido_g: number;
-  /** o ácido pesado é o di-hidratado? (a forma do artigo está [PENDENTE_FONTE]) */
+  /** o ácido pesado é o di-hidratado? (a forma do artigo está sem fonte conferida) */
   acidoDiHidratado: boolean;
   /** pureza do KOH (fração); 1 = puro */
   purezaKOH?: number;

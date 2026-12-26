@@ -18,7 +18,7 @@ export function E0MnO4(): number {
   if (e === null) throw new Error('Sem E° para MnO4⁻/Mn²⁺ no redox.json');
   return e;
 }
-/** E° (V) de CO2/H2C2O4 (pressão de CO2 = 1 atm, simplificação); [PENDENTE_FONTE]. */
+/** E° (V) de CO2/H2C2O4 (pressão de CO2 = 1 atm, simplificação); sem fonte conferida. */
 export const E0_OXALATO = dados.permanganometria.E0_CO2_H2C2O4_V.valor;
 
 /** Volume equivalente (mL) para uma massa de oxalato de sódio e uma concentração de KMnO4. */

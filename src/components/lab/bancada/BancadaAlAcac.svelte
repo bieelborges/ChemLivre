@@ -65,8 +65,8 @@
   const nAlmmol = TEORICO.nAl * 1000;
   const etapasFluxo: EtapaFluxo[] = [
     { id: 'fichas', fase: 'Preparo', titulo: 'Segurança', resumo: 'Ler as fichas, EPI e capela.' },
-    { id: 'calibrar', fase: 'Preparo', titulo: 'Calibrar o pHmetro', resumo: 'Tampões 4,00 e 7,00.', detalhe: `O eletrodo de vidro responde de forma linear: $E = E_0 - 0{,}059\\,\\text{pH}$ a 25 °C (≈ 59 mV por unidade) [PENDENTE_FONTE: Skoog, cap. 23, página]. Dois tampões fixam $E_0$ e a inclinação do eletrodo real.` },
-    { id: 'pesar', fase: 'Preparo', titulo: 'Pesar o sal', resumo: `≈ ${fmt(ENTRADA.mSal_g, 1)} g de Al(NO₃)₃·9H₂O.`, detalhe: `$n(\\text{Al}) = \\dfrac{m}{M} = \\dfrac{${tex(ENTRADA.mSal_g, 1)}\\ \\text{g}}{${tex(MM.nitratoNona, 2)}\\ \\text{g/mol}} = ${tex(nAlmmol, 2)}\\ \\text{mmol}$ (massas atômicas IUPAC/CIAAW). A quantidade do roteiro é provisória [PENDENTE_FONTE].` },
+    { id: 'calibrar', fase: 'Preparo', titulo: 'Calibrar o pHmetro', resumo: 'Tampões 4,00 e 7,00.', detalhe: `O eletrodo de vidro responde de forma linear: $E = E_0 - 0{,}059\\,\\text{pH}$ a 25 °C (≈ 59 mV por unidade) (Skoog, Fundamentos, 8ª ed., p. 608). Dois tampões fixam $E_0$ e a inclinação do eletrodo real.` },
+    { id: 'pesar', fase: 'Preparo', titulo: 'Pesar o sal', resumo: `≈ ${fmt(ENTRADA.mSal_g, 1)} g de Al(NO₃)₃·9H₂O.`, detalhe: `$n(\\text{Al}) = \\dfrac{m}{M} = \\dfrac{${tex(ENTRADA.mSal_g, 1)}\\ \\text{g}}{${tex(MM.nitratoNona, 2)}\\ \\text{g/mol}} = ${tex(nAlmmol, 2)}\\ \\text{mmol}$ (massas atômicas IUPAC/CIAAW). A quantidade é uma escolha didática do Chem Livre.` },
     { id: 'dissolver', fase: 'Preparo', titulo: 'Dissolver', resumo: '30 mL de água, agitação.' },
     { id: 'previsao', fase: 'Reação', titulo: 'Prever o pH', resumo: 'Subir, cair ou ficar igual?' },
     { id: 'hacac', fase: 'Reação', titulo: 'Juntar o Hacac', resumo: `≈ ${fmt(ENTRADA.vHacac_mL, 1)} mL sob agitação.`, perigo: true, detalhe: `$n(\\text{Hacac}) = \\dfrac{V\\,\\rho}{M} = \\dfrac{${tex(ENTRADA.vHacac_mL, 1)}\\ \\text{mL} \\times 0{,}975\\ \\text{g/mL}}{${tex(MM.Hacac, 2)}\\ \\text{g/mol}} = ${tex(TEORICO.nHacac * 1000, 1)}\\ \\text{mmol}$, cerca de ${tex(TEORICO.razaoHacacPorAl, 2)} por Al (a reação pede 3).` },
@@ -75,7 +75,7 @@
     { id: 'resfriar', fase: 'Isolamento', titulo: 'Resfriar', resumo: 'Banho de gelo.' },
     { id: 'filtrar', fase: 'Isolamento', titulo: 'Filtrar a vácuo', resumo: 'Funil de Büchner.' },
     { id: 'lavar', fase: 'Isolamento', titulo: 'Lavar', resumo: '10 mL de água gelada.' },
-    { id: 'secar', fase: 'Isolamento', titulo: 'Secar na estufa', resumo: `≈ ${SIM.secagem_C_roteiro} °C, abaixo de ${SIM.limite_secagem_C} °C.`, detalhe: `Acima de ${SIM.limite_secagem_C} °C o complexo molecular sublima e a massa cai (limite didático do site; temperatura real: [PENDENTE_FONTE]).` },
+    { id: 'secar', fase: 'Isolamento', titulo: 'Secar na estufa', resumo: `≈ ${SIM.secagem_C_roteiro} °C, abaixo de ${SIM.limite_secagem_C} °C.`, detalhe: `Acima de ${SIM.limite_secagem_C} °C o complexo molecular sublima e a massa cai (limite didático do site; no artigo, a 1 mmHg, a sublimação é rápida a 156 °C).` },
     { id: 'rendimento', fase: 'Resultado', titulo: 'Rendimento', resumo: 'Massa obtida ÷ teórica.', detalhe: `Limitante: ${TEORICO.limitante}. $m_\\text{teórica} = n \\times M = ${tex(TEORICO.nProduto * 1000, 2)}\\ \\text{mmol} \\times ${tex(MM.AlAcac3, 2)}\\ \\text{g/mol} = ${tex(TEORICO.teorico_g, 2)}\\ \\text{g}$\n$\\eta = \\dfrac{m_\\text{obtida}}{m_\\text{teórica}} \\times 100$` },
     { id: 'ph', fase: 'Resultado', titulo: 'pH do complexo', resumo: 'Onde 99% do Al é complexo.', detalhe: `$\\ce{Al^3+ + 3 Hacac <=> [Al(acac)3] + 3 H+}$: só com pH alto sobra acac⁻ para o Al³⁺ (Hacac é ácido fraco).` },
     { id: 'comparacao', fase: 'Resultado', titulo: 'd⁰ × d⁶', resumo: 'Al(III) × Co(III).', detalhe: `$\\text{EECC} = -0{,}4\\,n(t_{2g}) + 0{,}6\\,n(e_g)$ em $\\Delta_o$: Co(III) d⁶ de baixo spin dá $-2{,}4\\,\\Delta_o$; Al(III) d⁰ dá $0$.` },
@@ -190,7 +190,7 @@
   <section class="cartao" aria-labelledby="t-sin">
     <h3 id="t-sin">Metodologia</h3>
     <p class="legenda">
-      Síntese na linha de A. C. Boita e E. M. Jones, <em>Inorganic Syntheses</em>, vol. 2, p. 25 [PENDENTE_FONTE: conferir ano, volume e quantidades];
+      Síntese na linha de R. C. Young, <em>Inorganic Syntheses</em>, 1946, vol. 2, p. 25–26 (o artigo parte do sulfato de alumínio);
       quantidades provisórias, descritas com palavras próprias. Toque numa caixa com “ver a conta” para ver o cálculo.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />

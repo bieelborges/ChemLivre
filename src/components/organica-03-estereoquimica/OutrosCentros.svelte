@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Cena 6: quiralidade fora do carbono (N, P, S) e eixo quiral. Só qualitativo: barreiras [PENDENTE_FONTE].
+  // Cena 6: quiralidade fora do carbono (N, P, S) e eixo quiral. Só qualitativo: barreiras sem fonte conferida.
   // Desenho: molécula e reflexo; na amina o "guarda-chuva" vira sozinho depois da previsão.
   import { onDestroy } from 'svelte';
   import dados from '../../data/organica-03-estereoquimica.json';

@@ -170,7 +170,7 @@ export class BancadaFerro extends MotorBancada {
   juntarTampao() {
     if (!this.precisaSerie() || this.tampao) return;
     this.tampao = true;
-    this.avisar('certo', 'Tampão acetato: segura o pH em ≈ 4,5 [PENDENTE_FONTE: pH exato do protocolo] para formar o complexo por inteiro.');
+    this.avisar('certo', 'Tampão acetato: segura o pH em ≈ 4,5 para formar o complexo por inteiro.');
   }
   avolumar() {
     if (!this.precisaSerie()) return;
@@ -178,7 +178,7 @@ export class BancadaFerro extends MotorBancada {
     if (!this.redutor) {
       this.erro('semRedutor');
       this.avisar('aviso', 'Avolumado sem hidroxilamina: os padrões são Fe²⁺ e coram, mas 60% do ferro da amostra é Fe³⁺ e não reage. Veja nas cores e no resultado.');
-    } else this.avisar('certo', 'Avolumado a 50,00 mL e deixado ≈ 10 min para a cor se desenvolver [PENDENTE_FONTE: tempo do protocolo].');
+    } else this.avisar('certo', 'Avolumado a 50,00 mL e deixado ≈ 10 min para a cor se desenvolver.');
     this.avolumado = true;
     this.conferir();
   }

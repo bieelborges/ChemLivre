@@ -144,7 +144,7 @@
     { id: 'frasco-p01', nome: 'Padrão 0,1 mg/L', sobre: 'Padrão de F⁻ (NaF) de 0,1 mg/L, o mais diluído. Ficha GHS no link.' },
     { id: 'frasco-p1', nome: 'Padrão 1,0 mg/L', sobre: 'Padrão de F⁻ (NaF) de 1,0 mg/L.' },
     { id: 'frasco-p10', nome: 'Padrão 10 mg/L', sobre: 'Padrão de F⁻ (NaF) de 10 mg/L, o mais concentrado. O sal é tóxico.' },
-    { id: 'frasco-tisab', nome: 'TISAB', sobre: 'Tampão de ajuste de força iônica: NaCl em excesso, acetato e citrato/CDTA. Receita exata [PENDENTE_FONTE].' },
+    { id: 'frasco-tisab', nome: 'TISAB', sobre: 'Tampão de ajuste de força iônica: NaCl em excesso, acetato e citrato/CDTA. A receita exata não foi conferida.' },
     { id: 'frasco-amostra', nome: 'Amostra (água de poço)', sobre: 'Água com F⁻ e Al³⁺ dissolvido: o Al³⁺ prende o F⁻ se não houver TISAB.' },
     { id: 'frasco-acido', nome: 'HNO₃ 0,1 mol/L', sobre: 'Para baixar o pH de propósito e ver o F⁻ virar HF. A sobra vai à bombona de aquosos.' },
     { id: 'frasco-base', nome: 'NaOH 0,1 mol/L', sobre: 'Para subir o pH de propósito e ver o OH⁻ interferir no cristal.' },
@@ -238,7 +238,7 @@
       {@const id = objetoSel.id}
       <JanelaDoObjeto {jan} objeto={objetoSel}>
         {#if ficha[id] !== undefined}
-          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial; CID [PENDENTE_FONTE]); a FISPQ do fornecedor é o documento que vale.</p>
+          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial); a FISPQ do fornecedor é o documento que vale.</p>
         {/if}
         <div class="botoes">
           {#if id === 'frasco-p10' || id === 'frasco-p1' || id === 'frasco-p01' || id === 'frasco-amostra'}
@@ -317,7 +317,7 @@
     <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
   {/if}
   <p class="legenda">
-    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>, várias ainda <code>[PENDENTE_FONTE]</code>).
+    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>).
     Arraste para girar a câmera; arraste os resíduos até as bombonas.
   </p>
 </div>

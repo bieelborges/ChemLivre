@@ -1,5 +1,5 @@
 {
-  "_leia": "Dados do módulo 6 da trilha Analítica (Volumetria de precipitação, argentometria). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 13 e Apêndices 2 e 3 (a cópia do acervo é a edição em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia); [CRC84] Lide (ed.), CRC Handbook of Chemistry and Physics, 84ª ed. / ed. eletrônica © 2000 (texto local; só para COMPARAÇÃO: as tabelas eletrônicas sem numeração impressa no rodapé citam Seção + página do PDF). DIVERGÊNCIAS DO CONTRATO: (1) o Kps vem do Skoog (Apêndice 2, p. A-7 e A-8), com o CRC só em comparação; (2) o Recuadro 13.3 (p. 365) é do método de VOLHARD, não do de Mohr; o cálculo do Mohr (6,6 × 10⁻³ M) está no texto da p. 363; (3) as páginas do contrato (Tab. 13.2 na p. 358, Mohr na p. 365) foram refeitas pelos cabeçalhos da cópia: Tab. 13.2 = p. 358, Mohr e Fajans = p. 363–364, Volhard = p. 364–366; (4) o livro NÃO traz faixas de pH de fluoresceína, diclorofluoresceína e eosina, nem detalha o teto de pH 10 por Ag2O nem a concentração prática de cromato de 2,5 × 10⁻³ M (sem_dado_no_livro no Skoog): faixas de pH de Fajans e razão de pH > 10 do Mohr (Ag2O/AgOH) foram conferidas via Chemistry LibreTexts, e 2,5 × 10⁻³ M permanece como exemplo nosso. Valores marcados 'exemplo_nosso' são NOSSOS, para o desenho.",
+  "_leia": "Dados do módulo 6 da trilha Analítica (Volumetria de precipitação, argentometria). Fontes: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), Cap. 13 e Apêndices 2 e 3 (a cópia do acervo é a edição em ESPANHOL com OCR; as páginas são as dos cabeçalhos dessa cópia); [CRC84] Lide (ed.), CRC Handbook of Chemistry and Physics, 84ª ed. / ed. eletrônica © 2000 (texto local; só para COMPARAÇÃO: as tabelas eletrônicas sem numeração impressa no rodapé citam Seção + página do PDF). DIVERGÊNCIAS DO CONTRATO: (1) o Kps vem do Skoog (Apêndice 2, p. A-7 e A-8), com o CRC só em comparação; (2) o Recuadro 13.3 (p. 365) é do método de VOLHARD, não do de Mohr; o cálculo do Mohr (6,6 × 10⁻³ M) está no texto da p. 363; (3) as páginas do contrato (Tab. 13.2 na p. 358, Mohr na p. 365) foram refeitas pelos cabeçalhos da cópia: Tab. 13.2 = p. 358, Mohr e Fajans = p. 363–364, Volhard = p. 364–366; (4) o livro NÃO traz faixas de pH de fluoresceína, diclorofluoresceína e eosina, nem detalha o teto de pH 10 por Ag2O nem a concentração prática de cromato de 2,5 × 10⁻³ M (não consta do livro no Skoog): faixas de pH de Fajans e razão de pH > 10 do Mohr (Ag2O/AgOH) foram conferidas via Chemistry LibreTexts, e 2,5 × 10⁻³ M permanece como exemplo nosso. Valores marcados 'exemplo_nosso' são NOSSOS, para o desenho.",
   "saltos_prata": [
     {
       "id": "AgCl",
@@ -140,8 +140,8 @@
     "ph_min": 7,
     "ph_max": 10,
     "pka2_cromico": 6.49,
-    "pka2_fonte": "CRC84, Seção 8 ('Dissociation Constants of Inorganic Acids and Bases', ed. eletrônica © 2000, sem numeração impressa no rodapé; 'Chromic acid' passo 2, 25 °C), PDF p. 1240; o Skoog não traz esta constante (sem_dado_no_livro)",
-    "limite_superior": "Chemistry LibreTexts ('Precipitation Titrations'): acima de pH 10, Ag⁺ precipita prematuramente como Ag₂O/AgOH, consumindo titulante; CRC84 (Seção 4, nº 2055, sem numeração impressa no rodapé, PDF p. 779) confirma que Ag₂O é sólido marrom-preto pouco solúvel em água; não detalhado no Skoog (sem_dado_no_livro)",
+    "pka2_fonte": "CRC84, Seção 8 ('Dissociation Constants of Inorganic Acids and Bases', ed. eletrônica © 2000, sem numeração impressa no rodapé; 'Chromic acid' passo 2, 25 °C), PDF p. 1240; o Skoog não traz esta constante (não consta do livro)",
+    "limite_superior": "Chemistry LibreTexts ('Precipitation Titrations'): acima de pH 10, Ag⁺ precipita prematuramente como Ag₂O/AgOH, consumindo titulante; CRC84 (Seção 4, nº 2055, sem numeração impressa no rodapé, PDF p. 779) confirma que Ag₂O é sólido marrom-preto pouco solúvel em água; não detalhado no Skoog (não consta do livro)",
     "branco": "Fund8, p. 363: titulação em branco de CaCO3 sem cloreto, ou padronização do AgNO3 com NaCl nas mesmas condições",
     "toxicidade": "Fund8, margem da p. 363: o Cr(VI) é cancerígeno e por isso o método é pouco usado hoje",
     "revisao": "ia"
@@ -149,7 +149,7 @@
   "fajans": {
     "fonte": "Fund8, Seção 13F.3, p. 363–364",
     "fluoresceina": "ácido fraco que se dissocia parcialmente em fluoresceinato, verde-amarelado (p. 364); o sal de prata é vermelho intenso, mas nunca precipita, porque a concentração do corante é baixa (p. 364)",
-    "faixas_ph": "Chemistry LibreTexts ('Precipitation Titrations' / Fajans): fluoresceína pH ~7–10 (para Cl⁻); 2,7-diclorofluoresceína pH ~4–10 (para Cl⁻, Br⁻); eosina pH ~2–10 (para Br⁻, I⁻, SCN⁻); sem faixas no Skoog local (sem_dado_no_livro)",
+    "faixas_ph": "Chemistry LibreTexts ('Precipitation Titrations' / Fajans): fluoresceína pH ~7–10 (para Cl⁻); 2,7-diclorofluoresceína pH ~4–10 (para Cl⁻, Br⁻); eosina pH ~2–10 (para Br⁻, I⁻, SCN⁻); sem faixas no Skoog local (não consta do livro)",
     "revisao": "ia"
   },
   "volhard": {
@@ -165,7 +165,7 @@
     "ferro_acima_do_qual_a_cor_atrapalha_M": 0.2,
     "ferro_pratica_M": 0.01,
     "scn_zero_erro_M": 1.7e-07,
-    "meio_acido": "Fund8, p. 365: meio ácido evita a precipitação do Fe(III) como óxido hidratado; p. 366: carbonato, oxalato e arsenato não interferem em meio ácido; Chemistry LibreTexts ('Precipitation Titrations'): usa-se HNO₃ (~1 M) para acidificar (o Skoog local não nomeia o ácido: sem_dado_no_livro)",
+    "meio_acido": "Fund8, p. 365: meio ácido evita a precipitação do Fe(III) como óxido hidratado; p. 366: carbonato, oxalato e arsenato não interferem em meio ácido; Chemistry LibreTexts ('Precipitation Titrations'): usa-se HNO₃ (~1 M) para acidificar (o Skoog local não nomeia o ácido: não consta do livro)",
     "filtrar_agcl": "Fund8, p. 366: o AgCl é mais solúvel que o AgSCN; sem filtrar, a reação AgCl + SCN- → AgSCN + Cl- desvanece o ponto final e dá valores baixos de cloreto; para os demais haletos a filtração é desnecessária",
     "revisao": "ia"
   },
@@ -207,7 +207,7 @@
   },
   "residuos": {
     "regra": "Regra transversal do projeto (docs/planos/PLANO_ANALITICA.md): toda prática termina na segregação e no tratamento do resíduo; para a prata, recuperação.",
-    "protocolo": "norma institucional de descarte e recuperação da prata (sem_dado_no_livro; [PENDENTE_FONTE]: nenhum texto local descreve o procedimento de recuperação da prata; o módulo só afirma a segregação em frasco próprio e a recuperação)",
+    "protocolo": "norma institucional de descarte e recuperação da prata (ABNT NBR 10004 / BPL; nenhum texto local descreve o procedimento de recuperação da prata; o módulo só afirma a segregação em frasco próprio e a recuperação)",
     "cromo_vi": "Fund8, margem da p. 363: Cr(VI) cancerígeno (resíduo do Mohr também exige destinação própria)",
     "revisao": "ia",
     "fonte": "docs/planos/PLANO_ANALITICA.md (regra transversal); Fund8, margem da p. 363 (Cr(VI))"

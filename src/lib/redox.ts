@@ -34,7 +34,7 @@ export interface Etapa {
   para: string;
   /** elétrons por átomo do elemento = variação do estado de oxidação */
   n: number;
-  /** E° em volts; uma etapa sem fonte ("lacuna") vem como texto "[PENDENTE_FONTE]" no JSON e vira null aqui */
+  /** E° em volts; uma etapa sem fonte ("lacuna") vem como null no JSON */
   E: number | null;
   tipo: 'direta' | 'derivada' | 'lacuna';
   semirreacao: string;

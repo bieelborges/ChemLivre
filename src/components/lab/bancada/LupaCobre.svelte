@@ -7,8 +7,8 @@
   // As águas axiais ligadas ao Cu aparecem primeiro (até 2); as demais
   // ficam soltas na rede do cristal. Esquemático: sem distâncias nem ângulos.
   // O dímero em roda de pás é o do acetato de cobre(II) (van Niekerk e
-  // Schoening, Acta Cryst. 1953, 6, 227 [PENDENTE_FONTE: conferir]); a estrutura
-  // real do citrato desta síntese é [PENDENTE_FONTE: artigo primário].
+  // Schoening, Acta Cryst. 1953, 6, 227); a estrutura
+  // real do citrato desta síntese não está no artigo (Yoder, 1995).
   // ============================================================
   interface Props {
     nCu: number;
@@ -88,7 +88,7 @@
   <figcaption class="legenda">
     {#if nCu === 2}
       <strong>Dímero em roda de pás</strong> (modelo do acetato): quatro carboxilatos em ponte unem os dois Cu²⁺ (d⁹), que ficam
-      próximos o bastante para acoplar os spins (módulo 11). Distância Cu···Cu: [PENDENTE_FONTE].
+      próximos o bastante para acoplar os spins (módulo 11). Distância Cu···Cu no acetato: 264 pm (van Niekerk e Schoening, 1953).
     {:else}
       <strong>Cu²⁺ isolado</strong>: cada carboxilato liga por um só oxigênio (κO); o outro O do grupo COO⁻ fica livre.
     {/if}

@@ -19,12 +19,12 @@ beforeAll(() => {
 
 describe('JSON das peças', () => {
   const folhas: [string, any][] = [['bureta', D.bureta], ['erlenmeyer', D.erlenmeyer], ['proveta', D.proveta], ['chapa', D.chapa], ['termometro', D.termometro], ['banho_de_gelo', D.banho_de_gelo]];
-  it('revisão "ia" e toda peça com fonte (ou [PENDENTE_FONTE])', () => {
+  it('revisão "ia" e toda peça com fonte (norma, catálogo ou proporção aproximada declarada)', () => {
     expect(D.revisao).toBe('ia');
     for (const [nome, v] of folhas) {
       expect(typeof v.fonte, nome).toBe('string');
       expect(v.fonte.length, nome).toBeGreaterThan(10);
-      if (v.aproximado) expect(v.fonte, nome).toMatch(/PENDENTE_FONTE|ISO|DIN/);
+      if (v.aproximado) expect(v.fonte, nome).toMatch(/catálogo|genéric|aproximada|ISO|DIN/);
     }
   });
   it('bureta cita a ISO 385 e a tolerância classe A de 25/50 mL', () => {

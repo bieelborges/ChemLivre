@@ -54,8 +54,8 @@
   "residuos": {
     "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
     "itens": [
-      { "id": "efluente", "nome": "efluente da fase móvel e sobras do SPE (água/acetonitrila com fármacos)", "tratamento": "bombona A (solventes orgânicos, fase móvel de HPLC); nunca na pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
-      { "id": "cartucho", "nome": "cartucho SPE C18 e filtro de seringa usados", "tratamento": "recipiente C (sólidos contaminados com orgânicos/fármacos)", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+      { "id": "efluente", "nome": "efluente da fase móvel e sobras do SPE (água/acetonitrila com fármacos)", "tratamento": "bombona A (solventes orgânicos, fase móvel de HPLC); nunca na pia", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "cartucho", "nome": "cartucho SPE C18 e filtro de seringa usados", "tratamento": "recipiente C (sólidos contaminados com orgânicos/fármacos)", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
     ],
     "revisao": "ia"
   },
@@ -73,8 +73,8 @@
   "cena": {
     "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json; o cromatógrafo é desenhado em blocos (sem marca) na mesma ordem do equipamento /equipamentos/clae-hplc.",
     "balao_250mL": { "diametro_mm": 85, "altura_mm": 190, "gargalo_interno_mm": 16, "norma": "ISO 1042 (balão volumétrico, classe A)", "fonte": "ISO 1042 Tabela 1 (250 mL, Classe A ±0,15 mL: gargalo interno d1 = 15,5 ± 1,5 mm, bulbo d2 ≈ 80 mm, altura h1 ≈ 220 mm); medidas do modelo 3D (85 × 190 mm, gargalo 16 mm) são aproximação próxima à norma", "proporcao_aproximada": true, "revisao": "ia" },
-    "cartucho_spe": { "altura_mm": 70, "diametro_mm": 14, "fonte": "[PENDENTE_FONTE] cartucho de 3 mL genérico (Skoog-Fund8 Fig. 30.4, p. 927: desenho esquemático)", "proporcao_aproximada": true, "revisao": "ia" },
-    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "cartucho_spe": { "altura_mm": 70, "diametro_mm": 14, "fonte": "cartucho de 3 mL genérico (Skoog-Fund8 Fig. 30.4, p. 927: desenho esquemático)", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [

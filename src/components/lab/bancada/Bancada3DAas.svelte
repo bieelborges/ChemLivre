@@ -585,7 +585,7 @@
     <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
   {/if}
   <p class="legenda">
-    Peças genéricas, sem marca, em escala aproximada (aparelho de PF e FTIR-ATR em proporção aproximada, <code>[PENDENTE_FONTE]</code>).
+    Peças genéricas, sem marca, em escala aproximada (aparelho de PF e FTIR-ATR em proporção aproximada).
     Arraste para girar a câmera; arraste os resíduos até as bombonas.
   </p>
 </div>

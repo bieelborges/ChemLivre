@@ -1,7 +1,7 @@
 // ============================================================
 // chapa.ts — chapa aquecedora/agitadora, termômetro e banho de gelo (genéricos).
 // Medidas: src/data/lab/pecas-chapa-bureta.json (catálogo genérico; ainda
-// [PENDENTE_FONTE] -> proporção aproximada, a tela deve avisar).
+// sem fonte conferida -> proporção aproximada, a tela deve avisar).
 // Unidade: cm. Base em y = 0; +z = frente. Alvos: 'chapa', 'chapa-liga',
 // 'chapa-temp', 'chapa-agit' (chapa); 'termometro'; 'banho-gelo'.
 // ============================================================

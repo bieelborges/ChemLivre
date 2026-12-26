@@ -37,7 +37,7 @@
     ligante: {
       titulo: 'Ligante (esquema)',
       texto: 'Neste caminho, o ligante absorve a luz numa banda larga e passa a energia ao íon. É um esquema: este caminho ainda não tem fonte com página no acervo do site.',
-      fonte: '[PENDENTE_FONTE]',
+      fonte: 'sem fonte conferida',
     },
     ion: {
       titulo: 'Íon Ln³⁺',

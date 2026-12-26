@@ -5,7 +5,7 @@
   // (escala da família Elementos, até 100% com texto invertido) e o VALOR escrito. Cada um pode ser uma
   // propriedade diferente: ex.: tamanho = raio do íon, cor = 1ª energia de ionização.
   // Tocar num elemento abre o cartão colado a ele, com todos os valores e a página de cada um.
-  // Valor sem fonte ([PENDENTE_FONTE]): quadrado TRACEJADO "sem fonte", nunca zero, e a tendência diz "dados insuficientes".
+  // Valor sem fonte: quadrado TRACEJADO "sem fonte", nunca zero, e a tendência diz "dados insuficientes".
   // Eletronegatividade: escala de ALLEN (a do Miessler), escrito na legenda.
   // Toda a química vem do modelo (src/lib/blocos-s-e-p-a.ts).
   //

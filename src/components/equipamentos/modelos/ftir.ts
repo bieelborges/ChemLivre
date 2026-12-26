@@ -1,6 +1,6 @@
 // Modelo ao vivo do FTIR: interferômetro de Michelson.
 //   δ = 2Δx (retardo)   e   I/I₀ = [1 + cos(2π·ν̃·δ)] / 2   (um só ν̃; no modo multifrequência, média de vários ν̃)
-// Os números de onda e o curso vêm do JSON (dados.modelo); são escolhas didáticas ([PENDENTE_FONTE] no JSON).
+// Os números de onda e o curso vêm do JSON (dados.modelo); são escolhas didáticas (sem fonte conferida no JSON).
 import type { Modelo } from './tipos';
 import { fmt } from './formato';
 import { escolha } from './escolhas';

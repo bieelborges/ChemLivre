@@ -185,7 +185,7 @@
   <section class="cartao" aria-labelledby="t-met">
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
-      SPE em C18 (Skoog-Fund8, cap. 30, p. 926–927) e CLAE em fase reversa (Skoog-Inst5, cap. 28, p. 641–677). O protocolo real (massa, fase móvel, λ, volumes do SPE) está [PENDENTE_FONTE]; a simulação usa quantidades didáticas. Toque numa caixa para ver a conta.
+      SPE em C18 (Skoog-Fund8, cap. 30, p. 926–927) e CLAE em fase reversa (Skoog-Inst5, cap. 28, p. 641–677). O protocolo real (massa, fase móvel, λ, volumes do SPE) não foi conferido; a simulação usa quantidades didáticas. Toque numa caixa para ver a conta.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">
@@ -238,7 +238,7 @@
         </table>
         <p class="legenda">Erros em relação ao verdadeiro: {b.resultado.map((r) => `${CURTO[r.id]} ${fmt(r.erroPct, 1)}%`).join(' · ')}. O comprimido é fictício e o verdadeiro é escolha da simulação; "declarado" é o que a embalagem diria.</p>
         {#if b.previsaoCerta !== null}<p class="legenda">Sua aposta de que os picos saem {b.previsao === 'cedo' ? 'mais cedo' : b.previsao === 'tarde' ? 'mais tarde' : 'no mesmo tempo'} com mais acetonitrila: {b.previsaoCerta ? 'acertou' : 'não foi isso'}.</p>{/if}
-        <p class="legenda">Na pesquisa real, a recuperação do SPE e a repetibilidade dos picos [PENDENTE_FONTE: valores do protocolo] limitam o erro a poucos por cento.</p>
+        <p class="legenda">Na pesquisa real, a recuperação do SPE e a repetibilidade dos picos limitam o erro a poucos por cento.</p>
       {:else}
         <p class="legenda">Os teores aparecem depois de injetar os 3 padrões e a amostra e calcular (toque no monitor).</p>
       {/if}

@@ -5,7 +5,7 @@
 // (Snap) e chama cena.aplicar(snap); aqui as peças se movem, esquentam,
 // enchem e esvaziam. Peças compartilhadas: balança, frascos, bombonas,
 // chapa, erlenmeyer, Büchner, estufa, mufla (medidas em pecas-*.json,
-// todas proporção aproximada, [PENDENTE_FONTE]).
+// todas proporção aproximada, sem fonte conferida).
 // Unidade: cm. Tampo da bancada em y = 0.
 // ============================================================
 import * as THREE from 'three';

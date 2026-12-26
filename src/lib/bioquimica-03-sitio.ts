@@ -1,6 +1,6 @@
 // Modelo puro do sítio ativo da quimotripsina (cena 4, Bioquímica 3): estado de cada passo e setas de elétrons.
 // Esquema qualitativo (sem escala): ordem dos passos e papéis dos resíduos segundo Lehninger, Seção 6.3 (Fig. 6-23, p. 217–219;
-// página exata [PENDENTE_FONTE]). Posições do desenho são nossas.
+// página exata sem fonte conferida). Posições do desenho são nossas.
 
 export type Ponto = [number, number];
 export const LARGURA = 460;

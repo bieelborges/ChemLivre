@@ -1,7 +1,7 @@
 // ============================================================
 // al-acac-sintese.ts — estequiometria e rendimento do [Al(acac)3] (funções puras).
 //   Al(NO3)3·9H2O + 3 Hacac + 3 NH3 → [Al(acac)3] + 3 NH4NO3 + 9 H2O
-// Quantidades: src/data/lab/al-acac3-bancada.json (provisórias, [PENDENTE_FONTE]).
+// Quantidades: src/data/lab/al-acac3-bancada.json (didáticas).
 // ============================================================
 import dados from '../../data/lab/al-acac3-bancada.json';
 import { limitante, massaMolar, mols, rendimento } from './sintese';

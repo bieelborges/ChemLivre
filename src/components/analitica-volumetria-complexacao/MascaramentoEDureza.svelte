@@ -2,7 +2,7 @@
   // ============================================================
   // MascaramentoEDureza.svelte — cena 6 do módulo 8: mascaramento com CN⁻ (Skoog et al., 8ª ed., Seção 17D.8 e Recuadro 17.6, p. 488–489) e dureza da água (Seção 17D.9, p. 489–490).
   // Duas abas: "Mascarar" (as três titulações do Recuadro 17.6: Pb²⁺, Mg²⁺ e Zn²⁺) e "Dureza" (EDTA gasto → mg/L de CaCO₃; 100,0 mL e 0,01240 M são exemplo nosso).
-  // SEGURANÇA: cianeto é muito tóxico; o procedimento de destinação não está nos textos locais [PENDENTE_FONTE]. Sem movimento. Props: descricao (obrigatório)
+  // SEGURANÇA: cianeto é muito tóxico; o procedimento de destinação não está nos textos locais. Sem movimento. Props: descricao (obrigatório)
   // ============================================================
   import { mascaramentoSequencial, MASCARAMENTO, durezaMgCaCO3PorLitro, MM_CACO3, DUREZA, fmt } from '../../lib/analitica-volumetria-complexacao';
   import Passo from '../analitica-estatistica/Passo.svelte';
@@ -58,7 +58,7 @@
       Ca²⁺ + Mg²⁺ reagem 1:1 com o EDTA em pH 10: dureza = V × c × {fmt(MM_CACO3, 2)} g/mol ÷ V(amostra). Com {fmt(v, 2)} mL de EDTA {fmt(DUREZA.exemplo_nosso.cEdta, 5)} M em {fmt(DUREZA.exemplo_nosso.vAmostra_mL, 1)} mL de água: {fmt(d, 1)} mg/L.
     </p>
   {/if}
-  <p class="rodape">Fonte: Skoog, Seções 17D.8–17D.9 e Recuadro 17.6. F⁻, trietanolamina e tioglicolato como mascarantes: [PENDENTE_FONTE] (não constam do Cap. 17 local).</p>
+  <p class="rodape">Fonte: Skoog, Seções 17D.8–17D.9 e Recuadro 17.6. F⁻, trietanolamina e tioglicolato como mascarantes: não constam do Cap. 17 do livro.</p>
 </section>
 
 <style>

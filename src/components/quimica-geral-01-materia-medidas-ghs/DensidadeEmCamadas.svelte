@@ -1,6 +1,6 @@
 <script lang="ts">
   // DensidadeEmCamadas.svelte — cena 2: densidade como razão invariante e posição em relação à água.
-  // Valores: Al e Cu (Brady, vol. 1, p. 16); água, etanol e CH₂Cl₂ [PENDENTE_FONTE] (CRC 84ª ed.). Desenho esquemático.
+  // Valores: Al e Cu (Brady, vol. 1, p. 16); água, etanol e CH₂Cl₂ sem fonte conferida (CRC 84ª ed.). Desenho esquemático.
   import dados from '../../data/quimica-geral-01-materia-medidas-ghs.json';
   import FichaSvg from '../visuais/FichaSvg.svelte';
   import { calcularDensidadeOuVolume, posicaoNaAgua } from '../../lib/quimica-geral-01-materia-medidas-ghs';

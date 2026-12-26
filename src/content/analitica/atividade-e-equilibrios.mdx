@@ -13,7 +13,7 @@ formato: visual
   Fonte: [Fund8] Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (2005), cap. 10 e 11 (cópia local em ESPANHOL, com OCR;
   as páginas citadas são as dos cabeçalhos dessa cópia: Eq. 10.1 = p. 273, Tab. 10.1 = p. 274, Eq. 10.5 = p. 277, Tab. 10.2 = p. 278,
   Exemplo 10.4 = p. 279–280, Exemplo 11.7 = p. 296–297, Recuadro 11.1 = p. 298, Exemplo 11.10 = p. 304–305, Apêndices 2 e 3 = p. A-7 a A-9).
-  O CRC Handbook (arquivo local) só tem página de PDF conhecida; a página impressa fica [PENDENTE_FONTE].
+  O CRC Handbook (arquivo local) só tem página de PDF conhecida; a cópia não traz número impresso.
   Números: src/data/analitica-atividade.json. Modelo: src/lib/analitica-atividade.ts.
   DIVERGÊNCIAS DO CONTRATO: (1) o Kps usado é o do Apêndice 2 do Skoog (reproduz o Exemplo 10.4); o CRC fica ao lado como comparação e só
   entra no La(IO3)3 e no Ni(OH)2, onde o expoente do Skoog é ilegível no OCR. (2) A cena 6 trata só de solubilidade × pH e de janelas de
@@ -109,7 +109,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Quando importa.** O erro é pequeno para íons +1 em μ muito baixa e fica grande com μ ≥ 0,01 M ou íons multivalentes *(p. 282)*. Com íon comum, a queda de solubilidade prevista pelo princípio de Le Chatelier *(cap. 9, p. 243–244)* é parcialmente compensada pelo aumento de μ *(p. 282)*.
 
-    **Valores de referência.** Compilações diferem: para o Ba(IO₃)₂, o Fund8 dá 1,57 × 10⁻⁹ *(p. A-8)* e o CRC Handbook dá 4,01 × 10⁻⁹ (anidro) e 1,67 × 10⁻⁹ (monoidratado) (PDF p. 1313; página impressa [PENDENTE_FONTE]); para o PbSO₄, 1,6 × 10⁻⁸ *(p. A-8)* contra 2,53 × 10⁻⁸ no CRC. Em qualquer conta, fique com uma fonte só. O 0,010 M de íon comum do painel é exemplo nosso.
+    **Valores de referência.** Compilações diferem: para o Ba(IO₃)₂, o Fund8 dá 1,57 × 10⁻⁹ *(p. A-8)* e o CRC Handbook dá 4,01 × 10⁻⁹ (anidro) e 1,67 × 10⁻⁹ (monoidratado) (PDF p. 1313; sem número impresso na cópia); para o PbSO₄, 1,6 × 10⁻⁸ *(p. A-8)* contra 2,53 × 10⁻⁸ no CRC. Em qualquer conta, fique com uma fonte só. O 0,010 M de íon comum do painel é exemplo nosso.
   </EntendaMelhor>
 </Cena>
 
@@ -148,7 +148,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **E sem tampão?** Em água pura, [H₃O⁺] e [OH⁻] viram incógnitas e o problema tem seis equações e seis incógnitas *(Recuadro 11.1, p. 298)*; é o caso da cena anterior. Para hidróxidos, o painel usa [OH⁻] fixo pelo pH: S = Kps ÷ [OH⁻]ⁿ, sem complexos de hidroxo, e a conta é cortada em 1 M.
 
-    **Outra fonte.** O CRC Handbook traz Kps = 2,32 × 10⁻⁹ para o CaC₂O₄·H₂O (PDF p. 1313; página impressa [PENDENTE_FONTE]), diferente do 1,7 × 10⁻⁹ do livro; o painel usa o do livro.
+    **Outra fonte.** O CRC Handbook traz Kps = 2,32 × 10⁻⁹ para o CaC₂O₄·H₂O (PDF p. 1313; sem número impresso na cópia), diferente do 1,7 × 10⁻⁹ do livro; o painel usa o do livro.
   </EntendaMelhor>
 </Cena>
 
@@ -166,7 +166,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Exemplo 11.10.** Fe³⁺ (Kps do Fe(OH)₃ = 2 × 10⁻³⁹) e Mg²⁺ (Kps do Mg(OH)₂ = 7,1 × 10⁻¹²), ambos a 0,10 M. Para reduzir o Fe³⁺ a 1,0 × 10⁻⁴ M é preciso [OH⁻] ≈ 3 × 10⁻¹² M, meio claramente ácido; o Mg(OH)₂ só começa a precipitar com [OH⁻] > 8,4 × 10⁻⁶ M *(p. 304–305)*. Em pH, a janela vai de cerca de 2,4 a 8,9. Na prática, o livro diz que se mantém [OH⁻] o mais baixo possível, perto de 10⁻¹⁰ M *(p. 305)*.
 
-    **Os outros pares.** Fe/Ni e Ni/Mg usam o mesmo método e são exemplos nossos; o Kps do Ni(OH)₂ (5,48 × 10⁻¹⁶) é do CRC Handbook (PDF p. 1315; página impressa [PENDENTE_FONTE]), porque o expoente do Skoog é ilegível na cópia. O par Ni/Mg tem janela estreita (cerca de 0,6 unidade de pH com 99,9%) e deixa de ter com 99,999%: no limite, o modelo mostra que a teoria permite, mas a prática pede tampão bem controlado.
+    **Os outros pares.** Fe/Ni e Ni/Mg usam o mesmo método e são exemplos nossos; o Kps do Ni(OH)₂ (5,48 × 10⁻¹⁶) é do CRC Handbook (PDF p. 1315; sem número impresso na cópia), porque o expoente do Skoog é ilegível na cópia. O par Ni/Mg tem janela estreita (cerca de 0,6 unidade de pH com 99,9%) e deixa de ter com 99,999%: no limite, o modelo mostra que a teoria permite, mas a prática pede tampão bem controlado.
 
     **Limites.** O modelo despreza a atividade e os complexos de hidroxo, como o exemplo do livro. Coprecipitação e formação de coloides podem sujar o sólido mesmo quando o Kps prevê a separação. Esta cena não trata da marcha sistemática de cátions; ela é o tema do módulo de análise qualitativa.
   </EntendaMelhor>

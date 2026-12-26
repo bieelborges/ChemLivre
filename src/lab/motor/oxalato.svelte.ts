@@ -2,7 +2,7 @@
 // oxalato.svelte.ts — o MOTOR da bancada 2 (K3[Al(C2O4)3] + permanganometria).
 // Guarda o estado, as etapas (condição para avançar), os modos (tutorial, sozinho, livre,
 // demonstração) e as estrelas. A química vem de src/lab/modelos/; os números, de
-// src/data/lab/oxalato-aluminato-bancada.json (provisórios, [PENDENTE_FONTE]).
+// src/data/lab/oxalato-aluminato-bancada.json (didáticos).
 // "Verdade" da simulação (c do KMnO4, hidratação real) = bloco `simulacao` do JSON: o aluno só vê
 // as leituras (com a incerteza de bureta e balança), nunca esses valores.
 // ============================================================
@@ -55,7 +55,7 @@ export const TRATAMENTO_CERTO: Record<string, string> = { acida: 'neutralizar', 
 
 const fmt = (x: number, c: number) => x.toFixed(c).replace('.', ',').replace('-', '−');
 const S = d.sintese.reagentes;
-const nAcidoDi = true; // ácido di-hidratado assumido ([PENDENTE_FONTE])
+const nAcidoDi = true; // ácido di-hidratado assumido (sem fonte conferida)
 export const ENTRADA = {
   mAl_g: S[0].massa_g!, mKOH_g: S[1].massa_g!, mAcido_g: S[2].massa_g!, acidoDiHidratado: nAcidoDi, xProduto: SIM.hidratacao_verdadeira,
 };

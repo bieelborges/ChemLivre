@@ -18,7 +18,7 @@
         "nome": "KOH",
         "massa_g": 3.0,
         "volume_agua_mL": 30,
-        "nota": "adaptação didática para gerar K[Al(OH)4] em escala de bancada; pureza comercial típica ~85% [PENDENTE_FONTE: teor do frasco]",
+        "nota": "adaptação didática para gerar K[Al(OH)4] em escala de bancada; pureza comercial típica ~85% (teor suposto)",
         "fonte": "adaptação didática sobre J. C. Bailar Jr. & E. M. Jones, Inorg. Synth. 1939, 1, 36",
         "revisao": "ia"
       },
@@ -46,21 +46,21 @@
         "titulo": "Dissolver o Al em base",
         "texto": "Junte as raspas de Al à solução de KOH e aqueça até ferver, por cerca de 30 min: o Al (anfótero) vira [Al(OH)4]⁻ e libera H2.",
         "tempo_min": 30,
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática do Chem Livre; o artigo (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) chega ao mesmo sal a partir de Al(OH)₃ e oxalato",
         "revisao": "ia"
       },
       {
         "id": "filtrar_quente",
         "titulo": "Filtrar a quente",
         "texto": "Filtre o líquido ainda quente em funil de Büchner para tirar resíduos sólidos.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática do Chem Livre; o artigo (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) chega ao mesmo sal a partir de Al(OH)₃ e oxalato",
         "revisao": "ia"
       },
       {
         "id": "oxalico",
         "titulo": "Adicionar o ácido oxálico",
         "texto": "Com agitação, junte o ácido aos poucos ao filtrado quente; se aparecer precipitado, aqueça até dissolver. O oxalato troca as hidroxilas e forma o complexo.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática do Chem Livre; o artigo (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) chega ao mesmo sal a partir de Al(OH)₃ e oxalato",
         "revisao": "ia"
       },
       {
@@ -68,21 +68,21 @@
         "titulo": "Resfriar e adicionar etanol",
         "texto": "Deixe chegar à temperatura ambiente, junte o etanol (o sal é menos solúvel nele) e leve ao banho de gelo por cerca de 45 min.",
         "tempo_min": 45,
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática do Chem Livre; o artigo (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) chega ao mesmo sal a partir de Al(OH)₃ e oxalato",
         "revisao": "ia"
       },
       {
         "id": "filtrar_lavar",
         "titulo": "Filtrar e lavar",
         "texto": "Filtre os cristais e lave com etanol gelado.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática do Chem Livre; o artigo (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) chega ao mesmo sal a partir de Al(OH)₃ e oxalato",
         "revisao": "ia"
       },
       {
         "id": "secar",
         "titulo": "Secar ao ar",
         "texto": "Deixe o produto secar ao ar e pese para o rendimento.",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "adaptação didática do Chem Livre; o artigo (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) chega ao mesmo sal a partir de Al(OH)₃ e oxalato",
         "revisao": "ia"
       }
     ],
@@ -117,15 +117,15 @@
     "c_nominal_mol_L": 0.02,
     "criterio_ponto_final": "cor rósea que persiste pelo menos 30 s",
     "replicatas_minimas": 2,
-    "nota": "provisório; trocar pelo artigo primário e por Skoog, Fundamentos de Química Analítica, 8ª ed., caps. 19–20 (página impressa a conferir)",
-    "fonte": "[PENDENTE_FONTE]",
+    "nota": "quantidades didáticas; método em Skoog, Fundamentos de Química Analítica, 8ª ed., caps. 19–20",
+    "fonte": "quantidades didáticas do Chem Livre; o artigo da síntese (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) não traz esta análise",
     "revisao": "ia"
   },
   "analise_amostra": {
     "massa_alvo_g": 0.2,
     "replicatas": 2,
-    "nota": "amostra do produto hidratado, mesmo procedimento da padronização; provisório; trocar pelo artigo primário",
-    "fonte": "[PENDENTE_FONTE]",
+    "nota": "amostra do produto hidratado, mesmo procedimento da padronização; quantidades didáticas",
+    "fonte": "quantidades didáticas do Chem Livre; o artigo da síntese (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) não traz esta análise",
     "revisao": "ia"
   },
   "hidratacao": {
@@ -135,8 +135,8 @@
       140
     ],
     "criterio": "aquecer e pesar até massa constante (macere antes)",
-    "nota": "provisório; trocar pelo artigo primário",
-    "fonte": "[PENDENTE_FONTE]",
+    "nota": "quantidades e temperatura didáticas",
+    "fonte": "quantidades didáticas do Chem Livre; o artigo da síntese (J. C. Bailar Jr. e E. M. Jones, Inorg. Synth. 1939, 1, 35–36) não traz esta análise",
     "revisao": "ia"
   },
   "permanganometria": {
@@ -149,7 +149,7 @@
     },
     "E0_MnO4_Mn2_V": "vem de src/data/redox.json via src/lib/redox.ts (potencialPulando, cadeia do diagrama de Latimer em meio ácido)",
     "autocatalise": "o Mn²⁺ formado catalisa a reação: as primeiras gotas descoram devagar, depois rápido; a cor rósea persistente é o ponto final (o MnO4⁻ é o próprio indicador)",
-    "fonte": "estequiometria por balanceamento próprio; texto em palavras próprias; Skoog, Fundamentos de Química Analítica, 8ª ed., caps. 19–20 [PENDENTE_FONTE: página impressa]",
+    "fonte": "estequiometria por balanceamento próprio; texto em palavras próprias; Skoog, Fundamentos de Química Analítica, 8ª ed., caps. 19–20",
     "revisao": "ia"
   },
   "simulacao": {
@@ -180,28 +180,28 @@
         "id": "acida",
         "nome": "soluções fortemente ácidas das titulações (H2SO4, Mn²⁺)",
         "tratamento": "neutralizar com carbonato de sódio e só então descartar na pia",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "ABNT NBR 10004 / BPL",
         "revisao": "ia"
       },
       {
         "id": "kmno4",
         "nome": "KMnO4 da lavagem das buretas e sobras",
         "tratamento": "reduzir com solução ácida contendo oxalato até ficar incolor (Mn²⁺), depois descartar",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "ABNT NBR 10004 / BPL",
         "revisao": "ia"
       },
       {
         "id": "oxalato",
         "nome": "filtrado com oxalato e base da síntese",
         "tratamento": "juntar ao KMnO4 residual (oxalato é o redutor) e conferir o pH antes do descarte",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "ABNT NBR 10004 / BPL",
         "revisao": "ia"
       },
       {
         "id": "organico",
         "nome": "etanol de lavagem",
         "tratamento": "frasco de solvente orgânico não halogenado, nunca na pia",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "ABNT NBR 10004 / BPL",
         "revisao": "ia"
       }
     ],

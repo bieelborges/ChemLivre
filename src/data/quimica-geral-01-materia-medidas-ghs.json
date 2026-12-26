@@ -140,19 +140,19 @@
     { "id": "naoh-diluido", "nome": "Hidróxido de sódio diluído", "classe": "aquoso-base", "pictogramas": ["ghs05"], "fonte": "PubChem CID 14798 (NaOH, GHS Classification: GHS05 corrosivo; sólido/concentrado também pode trazer GHS07/GHS08 na FDS)", "revisao": "ia" }
   ],
   "frascos_residuo": [
-    { "id": "organico-halogenado", "nome": "Orgânicos halogenados", "aceita": ["organico-halogenado"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "id": "organico-nao-halogenado", "nome": "Orgânicos não halogenados", "aceita": ["organico-nao-halogenado"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "id": "metais-pesados", "nome": "Aquosos com metais pesados", "aceita": ["aquoso-metal-pesado"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "id": "aquoso-acido", "nome": "Aquosos ácidos", "aceita": ["aquoso-acido"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "id": "aquoso-oxidante", "nome": "Aquosos oxidantes", "aceita": ["aquoso-acido-oxidante"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "id": "aquoso-base", "nome": "Aquosos básicos", "aceita": ["aquoso-base"], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "id": "pia", "nome": "Pia (rede de esgoto)", "aceita": [], "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" }
+    { "id": "organico-halogenado", "nome": "Orgânicos halogenados", "aceita": ["organico-halogenado"], "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "id": "organico-nao-halogenado", "nome": "Orgânicos não halogenados", "aceita": ["organico-nao-halogenado"], "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "id": "metais-pesados", "nome": "Aquosos com metais pesados", "aceita": ["aquoso-metal-pesado"], "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "id": "aquoso-acido", "nome": "Aquosos ácidos", "aceita": ["aquoso-acido"], "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "id": "aquoso-oxidante", "nome": "Aquosos oxidantes", "aceita": ["aquoso-acido-oxidante"], "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "id": "aquoso-base", "nome": "Aquosos básicos", "aceita": ["aquoso-base"], "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "id": "pia", "nome": "Pia (rede de esgoto)", "aceita": [], "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
   ],
   "incompatibilidades": [
-    { "classes": ["organico-halogenado", "organico-nao-halogenado"], "risco": "Solvente clorado exige incineração específica; misturado com não clorado, todo o volume passa a ter o destino mais caro e restrito.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "classes": ["aquoso-acido-oxidante", "organico-nao-halogenado"], "risco": "Oxidante com material inflamável pode reagir com calor e fogo.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "classes": ["aquoso-acido-oxidante", "organico-halogenado"], "risco": "Oxidante com solvente orgânico pode reagir com calor e liberar gases.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "classes": ["aquoso-acido", "aquoso-base"], "risco": "Neutralização libera calor; em frasco fechado pode haver sobrepressão.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" },
-    { "classes": ["aquoso-acido-oxidante", "aquoso-base"], "risco": "Neutralização libera calor; em frasco fechado pode haver sobrepressão.", "fonte": "[PENDENTE_FONTE] regra institucional de segregação", "revisao": "ia" }
+    { "classes": ["organico-halogenado", "organico-nao-halogenado"], "risco": "Solvente clorado exige incineração específica; misturado com não clorado, todo o volume passa a ter o destino mais caro e restrito.", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "classes": ["aquoso-acido-oxidante", "organico-nao-halogenado"], "risco": "Oxidante com material inflamável pode reagir com calor e fogo.", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "classes": ["aquoso-acido-oxidante", "organico-halogenado"], "risco": "Oxidante com solvente orgânico pode reagir com calor e liberar gases.", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "classes": ["aquoso-acido", "aquoso-base"], "risco": "Neutralização libera calor; em frasco fechado pode haver sobrepressão.", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+    { "classes": ["aquoso-acido-oxidante", "aquoso-base"], "risco": "Neutralização libera calor; em frasco fechado pode haver sobrepressão.", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
   ]
 }

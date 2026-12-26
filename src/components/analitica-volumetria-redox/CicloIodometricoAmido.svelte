@@ -27,7 +27,7 @@
     { id: 'o2', rot: 'O₂ dissolvido (Tab. 20.2)', etapas: [
       { titulo: '1. O₂ oxida o Mn(II)', eq: 'O₂ + 4 Mn(OH)₂(s) + 2 H₂O → 4 Mn(OH)₃(s) (meio básico)', cor: 'turvo', cor_txt: 'precipitado turvo', amido: false, nota: 'Cada O₂ fixa 4 Mn(III) (Tab. 20.2, p. 574).' },
       { titulo: '2. Em ácido, o Mn(III) libera iodo', eq: 'Mn(OH)₃ + 3 H⁺ + e⁻ → Mn²⁺ + 3 H₂O; I⁻ em excesso → I₂', cor: 'marrom', cor_txt: 'marrom-avermelhado', amido: false, nota: 'O I⁻ do excesso é oxidado a I₂ pelo Mn(III) (conta nossa a partir da tabela).' },
-      { titulo: '3. Titula-se como no hipoclorito', eq: `1 O₂ ≡ 4 Mn(III) ≡ 2 I₂ ≡ 4 S₂O₃²⁻; exemplo nosso: 10,00 mL de 0,0100 M em 100 mL → ${fmt(mgO2, 1)} mg de O₂ por litro`, cor: 'amarelo', cor_txt: 'amarelo, depois azul com amido, depois incolor', amido: true, nota: 'O nome do método não consta do livro local: [PENDENTE_FONTE].' },
+      { titulo: '3. Titula-se como no hipoclorito', eq: `1 O₂ ≡ 4 Mn(III) ≡ 2 I₂ ≡ 4 S₂O₃²⁻; exemplo nosso: 10,00 mL de 0,0100 M em 100 mL → ${fmt(mgO2, 1)} mg de O₂ por litro`, cor: 'amarelo', cor_txt: 'amarelo, depois azul com amido, depois incolor', amido: true, nota: 'O nome do método não consta do livro.' },
     ] },
     { id: 'direta', rot: 'Ácido ascórbico (iodimetria)', etapas: [
       { titulo: '1. Amostra com amido desde o início', eq: 'amido + amostra com C₆H₈O₆ (redutor)', cor: 'incolor', cor_txt: 'incolor', amido: true, nota: 'Ao titular direto com iodo, o amido pode entrar no começo (p. 573).' },
@@ -73,7 +73,7 @@
     </div>
   </div>
   <p class="leitura" aria-live="polite">{leitura}</p>
-  <p class="rodape">Seção 20B.2 (p. 572–574), Tab. 20.2 (p. 574), Tab. 20.6 (p. 585). Exemplos numéricos nossos. Segurança: o frasco de iodo não leva rolha de cortiça ou borracha (p. 585); perigo do iodo e descarte: [PENDENTE_FONTE].</p>
+  <p class="rodape">Seção 20B.2 (p. 572–574), Tab. 20.2 (p. 574), Tab. 20.6 (p. 585). Exemplos numéricos nossos. Segurança: o frasco de iodo não leva rolha de cortiça ou borracha (p. 585); descarte: ABNT NBR 10004 / BPL.</p>
 </section>
 
 <style>

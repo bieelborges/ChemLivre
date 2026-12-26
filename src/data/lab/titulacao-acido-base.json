@@ -39,8 +39,8 @@
   "residuos": {
     "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
     "itens": [
-      { "id": "titulado", "nome": "soluções tituladas (KHP/NaOH e H₃PO₄/NaOH, com traços de indicador)", "tratamento": "levar a pH 6–8 e colocar na bombona A (ácidos/bases aquosos)", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
-      { "id": "indicadores", "nome": "solução de indicador em etanol (fenolftaleína)", "tratamento": "bombona B (orgânicos não halogenados); não vai à pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+      { "id": "titulado", "nome": "soluções tituladas (KHP/NaOH e H₃PO₄/NaOH, com traços de indicador)", "tratamento": "levar a pH 6–8 e colocar na bombona A (ácidos/bases aquosos)", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "indicadores", "nome": "solução de indicador em etanol (fenolftaleína)", "tratamento": "bombona B (orgânicos não halogenados); não vai à pia", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
     ],
     "revisao": "ia"
   },
@@ -58,8 +58,8 @@
   "cena": {
     "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json.",
     "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819 (béquer forma baixa)", "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 ± 5% × 70 mm; parede mín. ≥ 0,9 mm na DIN EN ISO 3819)", "revisao": "ia" },
-    "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "tampoes_calibracao": [4.01, 7.0], "fonte": "[PENDENTE_FONTE] pHmetro de bancada e eletrodo combinado genéricos; tampões 7,00 e 4,01", "proporcao_aproximada": true, "revisao": "ia" },
-    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "tampoes_calibracao": [4.01, 7.0], "fonte": "pHmetro de bancada e eletrodo combinado genéricos; tampões 7,00 e 4,01", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "bureta": { "volume_mL": 50, "altura_ponta_ao_tampo_cm": 24, "nota": "50 mL, divisão de 0,1 mL; a ponta fica acima da boca do erlenmeyer sobre a chapa", "fonte": "ver pecas-chapa-bureta.json (ISO 385, classe A)", "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",

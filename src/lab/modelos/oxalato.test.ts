@@ -94,8 +94,8 @@ describe('fórmula e água de hidratação', () => {
 describe('dados', () => {
   it('fontes da síntese conferidas em Bailar & Jones (1939) e revisao ia', () => {
     for (const r of dados.sintese.reagentes) { expect(r.fonte).toContain('Bailar'); expect(r.revisao).toBe('ia'); }
-    expect(dados.padronizacao_kmno4.fonte).toContain('PENDENTE_FONTE');
-    expect(dados.hidratacao.fonte).toContain('PENDENTE_FONTE');
+    expect(dados.padronizacao_kmno4.fonte).toMatch(/quantidades didáticas/);
+    expect(dados.hidratacao.fonte).toMatch(/quantidades didáticas/);
   });
   it('o site não cita a disciplina', () => {
     expect(JSON.stringify(dados)).not.toMatch(/UFSC|QMC|5136/);

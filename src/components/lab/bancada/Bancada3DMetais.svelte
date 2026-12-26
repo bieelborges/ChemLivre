@@ -216,7 +216,7 @@
       {@const id = objetoSel.id}
       <JanelaDoObjeto {jan} objeto={objetoSel}>
         {#if ficha[id] !== undefined}
-          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial; CID [PENDENTE_FONTE]); a FISPQ do fornecedor é o documento que vale.</p>
+          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">Ficha GHS no PubChem</a> (busca oficial); a FISPQ do fornecedor é o documento que vale.</p>
         {/if}
         <div class="botoes">
           {#if id === 'frasco-amostra'}
@@ -302,7 +302,7 @@
     <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
   {/if}
   <p class="legenda">
-    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code> e <code>metais-asv.json</code>, várias ainda <code>[PENDENTE_FONTE]</code>).
+    Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code> e <code>metais-asv.json</code>).
     Arraste para girar a câmera; arraste os resíduos até as bombonas.
   </p>
 </div>

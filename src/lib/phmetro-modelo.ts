@@ -11,7 +11,7 @@ export type Solucao = {
   id: string;
   rotulo: string;
   ph: number;
-  /** condutividade a 25 °C em µS/cm; null = sem fonte ([PENDENTE_FONTE]) */
+  /** condutividade a 25 °C em µS/cm; null = sem fonte conferida */
   kappa: number | null;
   /** íons desenhados na lupa (contagem didática, sem escala) */
   lupa: { H: number; Na: number };

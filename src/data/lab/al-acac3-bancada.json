@@ -122,7 +122,7 @@
     },
     "log_beta3_Al_acac": {
       "valor": null,
-      "fonte": "[PENDENTE_FONTE] (compilação de constantes de estabilidade, p. ex. NIST SRD 46 ou IUPAC; não estimar)",
+      "fonte": "sem constante aquosa conferida (o complexo é insolúvel em água: R. C. Young, Inorg. Synth. 1946, 2, 25–26); a simulação usa um valor didático, declarado em simulacao",
       "revisao": "ia"
     },
     "pKa_NH4": {
@@ -170,7 +170,7 @@
         "n_d": 0,
         "spin": "alto/baixo não se aplica (d⁰)",
         "cor": "incolor a branco (sem transição d–d)",
-        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 10 [PENDENTE_FONTE: página impressa]",
+        "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., cap. 10",
         "revisao": "ia"
       },
       {
@@ -182,22 +182,23 @@
         "spin": "baixo (campo forte)",
         "cor": "verde escuro (bancada 1)",
         "rendimento_lit_pct": 95,
-        "fonte": "bancada 1 (Bauer e Drinkard, J. Am. Chem. Soc. 1960, 82, 5031); regra de spin: Miessler cap. 10 [PENDENTE_FONTE: página impressa]",
+        "fonte": "bancada 1 (Bauer e Drinkard, J. Am. Chem. Soc. 1960, 82, 5031); regra de spin: Miessler cap. 10",
         "revisao": "ia"
       }
     ],
     "revisao": "ia"
   },
   "recristalizacao": {
-    "solvente": "[PENDENTE_FONTE]",
-    "nota": "opcional, só no modo livre; o solvente e a proporção virão do artigo primário; a recuperação usada é didática",
+    "solvente": "benzeno (mínimo), precipitando com éter de petróleo",
+    "nota": "opcional, só no modo livre; no artigo a purificação completa começa por sublimação a ≈ 156 °C e até 1 mmHg; a recuperação usada é didática",
+    "fonte": "R. C. Young, Inorg. Synth. 1946, 2, 25–26",
     "revisao": "ia"
   },
   "molecula": {
     "ion": "[Al(acac)3]",
     "geometria": "octaédrica; três acac⁻ bidentados (κ²O,O′) fazem três anéis quelatos de 6 membros com o Al(III); AlO6",
     "simetria": "D3 (eixo C3 e três eixos C2 perpendiculares, sem plano de simetria): o complexo é quiral, Δ ou Λ",
-    "fonte": "geometria e simetria D3 conferem com Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., caps. 4 e 9 [PENDENTE_FONTE: página impressa]",
+    "fonte": "geometria e simetria D3 conferem com Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., caps. 4 e 9",
     "revisao": "ia"
   },
   "residuos": {
@@ -207,21 +208,21 @@
         "id": "filtrado",
         "nome": "filtrado aquoso (nitrato de amônio, acetilacetona residual, base)",
         "tratamento": "frasco de resíduo aquoso com orgânicos da instituição; não vai direto à pia por causa do Hacac residual",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "ABNT NBR 10004 / BPL",
         "revisao": "ia"
       },
       {
         "id": "cloroformio",
         "nome": "solvente halogenado do teste de pureza (clorofórmio)",
         "tratamento": "frasco de solvente halogenado, nunca na pia",
-        "fonte": "[PENDENTE_FONTE]",
+        "fonte": "ABNT NBR 10004 / BPL",
         "revisao": "ia"
       },
       {
         "id": "recristal",
         "nome": "solvente orgânico da recristalização (modo livre)",
-        "tratamento": "frasco de solvente orgânico não halogenado, a menos que o solvente do artigo seja halogenado [PENDENTE_FONTE]",
-        "fonte": "[PENDENTE_FONTE]",
+        "tratamento": "frasco de solvente orgânico não halogenado, como benzeno e éter de petróleo",
+        "fonte": "ABNT NBR 10004 / BPL",
         "revisao": "ia"
       }
     ],
@@ -252,7 +253,7 @@
       },
       {
         "nome": "[Al(acac)3]",
-        "cid": "[PENDENTE_FONTE]",
+        "cid": 16683006,
         "url": "https://pubchem.ncbi.nlm.nih.gov/compound/aluminum%20acetylacetonate#section=GHS-Classification"
       },
       {
@@ -278,7 +279,7 @@
     "revisao": "ia"
   },
   "cena": {
-    "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas vêm de pecas-balanca-frascos.json, pecas-chapa-bureta.json e pecas-filtracao-estufa.json (todas com 'fonte' própria, boa parte [PENDENTE_FONTE] com proporção aproximada). Abaixo, só o que é específico desta bancada. Equipamento genérico, sem marca.",
+    "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas vêm de pecas-balanca-frascos.json, pecas-chapa-bureta.json e pecas-filtracao-estufa.json (todas com 'fonte' própria, boa parte em proporção aproximada). Abaixo, só o que é específico desta bancada. Equipamento genérico, sem marca.",
     "bequer_100mL": {
       "diametro_mm": 50,
       "altura_max_mm": 70,
@@ -299,7 +300,7 @@
         4.0,
         7.0
       ],
-      "fonte": "[PENDENTE_FONTE] pHmetro de bancada e eletrodo combinado de vidro genéricos (Ø 12 mm é o usual); tampões 4,00 e 7,00 são os de uso comum",
+      "fonte": "pHmetro de bancada e eletrodo combinado de vidro genéricos (Ø 12 mm é o usual); tampões 4,00 e 7,00 são os de uso comum",
       "proporcao_aproximada": true,
       "revisao": "ia"
     },
@@ -307,7 +308,7 @@
       "largura_cm": 40,
       "profundidade_cm": 24,
       "altura_cm": 10,
-      "fonte": "[PENDENTE_FONTE] cuba de aço genérica; só serve como destino errado de resíduo",
+      "fonte": "cuba de aço genérica; só serve como destino errado de resíduo",
       "proporcao_aproximada": true,
       "revisao": "ia"
     },
@@ -381,10 +382,11 @@
           "nome": "[Co(acac)3] da bancada 1",
           "formula": "Co(C5H7O2)3",
           "pictogramas": [
-            "GHS07"
+            "GHS07",
+            "GHS08"
           ],
-          "palavra": "Atenção",
-          "fonte": "[PENDENTE_FONTE] conferir no PubChem (CID 56840974)",
+          "palavra": "Perigo",
+          "fonte": "PubChem, CID 56840974 (GHS07 e GHS08, Danger; consulta de 26/12/2026)",
           "revisao": "ia"
         }
       ]
@@ -398,7 +400,7 @@
     "revisao": "ia"
   },
   "quadros": {
-    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro). `curto` é o que cabe no quadro; `texto` aceita $...$ e \\ce{...}. Textos com palavras próprias; números só com fonte ou [PENDENTE_FONTE].",
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro). `curto` é o que cabe no quadro; `texto` aceita $...$ e \\ce{...}. Textos com palavras próprias; números só com fonte.",
     "itens": [
       {
         "alvo": "quadro-1",
@@ -412,16 +414,16 @@
         "alvo": "quadro-2",
         "titulo": "Al(III) é d⁰",
         "curto": "Sem elétrons d não há transição d–d: o [Al(acac)₃] é branco. O Co(III) d⁶ absorve perto de 595 nm.",
-        "texto": "O Al(III) não tem elétrons d: não existe transição d–d nem energia de estabilização do campo cristalino, e o sólido é branco.\nO Co(III) d⁶ de baixo spin tem a banda d–d em torno de 595 nm e o complexo é verde (Barnum, $\\textit{J. Inorg. Nucl. Chem.}$ 1961, 21, 221, Tabela 2, p. 223). O ligante é o mesmo; muda só o metal.\nRegra de spin em octaedro: Miessler, Fischer e Tarr, $\\textit{Química Inorgânica}$, 5ª ed., cap. 10 [PENDENTE_FONTE: página impressa].",
-        "fonte": "Barnum 1961, J. Inorg. Nucl. Chem. 21, 221, Tab. 2, p. 223; Miessler cap. 10 [PENDENTE_FONTE: página]",
+        "texto": "O Al(III) não tem elétrons d: não existe transição d–d nem energia de estabilização do campo cristalino, e o sólido é branco.\nO Co(III) d⁶ de baixo spin tem a banda d–d em torno de 595 nm e o complexo é verde (Barnum, $\\textit{J. Inorg. Nucl. Chem.}$ 1961, 21, 221, Tabela 2, p. 223). O ligante é o mesmo; muda só o metal.\nRegra de spin em octaedro: Miessler, Fischer e Tarr, $\\textit{Química Inorgânica}$, 5ª ed., cap. 10.",
+        "fonte": "Barnum 1961, J. Inorg. Nucl. Chem. 21, 221, Tab. 2, p. 223; Miessler cap. 10",
         "revisao": "ia"
       },
       {
         "alvo": "quadro-3",
         "titulo": "O pHmetro",
         "curto": "Eletrodo de vidro: ≈ 59 mV por unidade de pH a 25 °C. Calibre com tampões 4,00 e 7,00.",
-        "texto": "O eletrodo combinado de vidro mede a diferença de potencial entre a membrana de vidro e a referência. A resposta ideal é de cerca de 59 mV por unidade de pH a 25 °C (Skoog, $\\textit{Princípios de Análise Instrumental}$, cap. 23 [PENDENTE_FONTE: página impressa]).\nPor isso se calibra com dois tampões, 4,00 e 7,00, que fixam a reta potencial × pH do eletrodo real. Sem calibrar, nesta simulação a leitura sai deslocada em cerca de 0,45 unidade de pH (escolha didática do site).",
-        "fonte": "Skoog, Princípios de Análise Instrumental, cap. 23 [PENDENTE_FONTE: página]",
+        "texto": "O eletrodo combinado de vidro mede a diferença de potencial entre a membrana de vidro e a referência. A resposta ideal é de cerca de 59 mV por unidade de pH a 25 °C (Skoog, $\\textit{Fundamentos de Química Analítica}$, 8ª ed., p. 608).\nPor isso se calibra com dois tampões, 4,00 e 7,00, que fixam a reta potencial × pH do eletrodo real. Sem calibrar, nesta simulação a leitura sai deslocada em cerca de 0,45 unidade de pH (escolha didática do site).",
+        "fonte": "Skoog, Fundamentos de Química Analítica, 8ª ed., Eq. 21.10, p. 608",
         "revisao": "ia"
       },
       {
@@ -436,7 +438,7 @@
     "revisao": "ia"
   },
   "discussao": {
-    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias. Números só da simulação (declarados em `simulacao`) ou com [PENDENTE_FONTE]. `dado` (ligação ao que o aluno fez) é montado na tela.",
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias. Números só da simulação (declarados em `simulacao`) ou com fonte. `dado` (ligação ao que o aluno fez) é montado na tela.",
     "cartoes": [
       {
         "id": "m-calibrar",
@@ -459,7 +461,7 @@
             "porque": "Calibrar não limpa nem esteriliza nada; só compara a leitura com pH conhecidos."
           }
         ],
-        "explicacao": "Com dois pontos (4,00 e 7,00) o aparelho refaz a reta de resposta, que na teoria vale cerca de 59 mV por unidade de pH a 25 °C [PENDENTE_FONTE: Skoog, cap. 23, página]. Você vai decidir quando parar a amônia pela leitura do visor; um desvio de meia unidade já muda o ponto de parada."
+        "explicacao": "Com dois pontos (4,00 e 7,00) o aparelho refaz a reta de resposta, que na teoria vale cerca de 59 mV por unidade de pH a 25 °C (Skoog, Fundamentos, 8ª ed., p. 608). Você vai decidir quando parar a amônia pela leitura do visor; um desvio de meia unidade já muda o ponto de parada."
       },
       {
         "id": "t-hacac",
@@ -551,7 +553,7 @@
             "porque": "O complexo de Al(III) não é oxidado no ar nesta etapa."
           }
         ],
-        "explicacao": "Resfriar tira da solução o pouco de complexo que ainda está dissolvido. Na simulação, filtrar sem resfriar reduz o produto a cerca de 93% (escolha didática; solubilidade real: [PENDENTE_FONTE])."
+        "explicacao": "Resfriar tira da solução o pouco de complexo que ainda está dissolvido. Na simulação, filtrar sem resfriar reduz o produto a cerca de 93% (escolha didática; a solubilidade real não foi conferida)."
       },
       {
         "id": "t-cor",

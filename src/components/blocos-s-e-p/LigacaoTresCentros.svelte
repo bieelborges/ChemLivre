@@ -13,7 +13,7 @@
   // ligações B–H separadas), porque duas linhas sugeririam 4 elétrons por ponte, o erro que a figura quer evitar.
   // A faixa ENVOLVE o H em ponte (passa por fora dele e volta por dentro, longe do eixo B–B): se passasse entre os
   // boros com o H de fora, pareceria uma ligação B–B curva. A geometria mora no modelo (faixaDaPonte) e é testada.
-  // SEM comprimentos e ângulos: não estão no texto do livro ([PENDENTE_FONTE]); o desenho é fora de escala.
+  // SEM comprimentos e ângulos: não estão no texto do livro (sem fonte conferida); o desenho é fora de escala.
   // Sem 3D (o B₂H₆ não está em moleculas3d.json).
   //
   // Props:

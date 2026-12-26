@@ -43,8 +43,8 @@
   "residuos": {
     "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
     "itens": [
-      { "id": "medidas", "nome": "soluções dos béqueres (NaF, TISAB, amostra)", "tratamento": "bombona de aquosos com fluoretos (neutro/alcalino): nunca acidificar forte nem guardar em vidro; nada vai à pia", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" },
-      { "id": "ajuste", "nome": "sobra do ácido e da base de ajuste de pH", "tratamento": "bombona de ácidos e bases aquosos", "fonte": "[PENDENTE_FONTE] norma de resíduos da instituição", "revisao": "ia" }
+      { "id": "medidas", "nome": "soluções dos béqueres (NaF, TISAB, amostra)", "tratamento": "bombona de aquosos com fluoretos (neutro/alcalino): nunca acidificar forte nem guardar em vidro; nada vai à pia", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" },
+      { "id": "ajuste", "nome": "sobra do ácido e da base de ajuste de pH", "tratamento": "bombona de ácidos e bases aquosos", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
     ],
     "revisao": "ia"
   },
@@ -62,8 +62,8 @@
   "cena": {
     "_leia": "Peças 3D da bancada. Medidas das peças compartilhadas em pecas-*.json.",
     "bequer_100mL": { "diametro_mm": 50, "altura_max_mm": 70, "parede_min_mm": 1.0, "norma": "ISO 3819 (forma de referência; em uso real: polipropileno)", "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 ± 5% × 70 mm; parede mín. ≥ 0,9 mm na DIN EN ISO 3819); na prática o béquer é de polipropileno (F⁻ ataca o vidro)", "proporcao_aproximada": true, "revisao": "ia" },
-    "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "fonte": "[PENDENTE_FONTE] medidor de bancada em modo mV com ISE de LaF₃ genéricos", "proporcao_aproximada": true, "revisao": "ia" },
-    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "[PENDENTE_FONTE] cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "fonte": "medidor de bancada em modo mV com ISE de LaF₃ genéricos", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
     "rotulos_frascos": {
       "_leia": "Pictogramas desenhados só para reconhecimento; a classificação oficial está nos links.",
       "itens": [

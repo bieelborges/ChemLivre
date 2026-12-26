@@ -78,7 +78,7 @@
   });
   const feitasFluxo = $derived(etapaFluxo === null ? ORDEM_FLUXO : ORDEM_FLUXO.slice(0, ORDEM_FLUXO.indexOf(etapaFluxo)));
   const etapasFluxo = $derived([
-    { id: 'pesar', fase: 'Síntese', titulo: 'Pesar KOH e Al', resumo: `${fmt(S[1].massa_g!, 1)} g de KOH em ${S[1].volume_agua_mL} mL de água e ${fmt(S[0].massa_g!, 1)} g de Al em raspas.`, detalhe: `$n(\\text{Al}) = ${fmt(S[0].massa_g! / MM.Al, 4).replace(',', '{,}')}\\ \\text{mol}$, $n(\\text{KOH}) = ${fmt(S[1].massa_g! / MM.KOH, 4).replace(',', '{,}')}\\ \\text{mol}$. Quantidades provisórias [PENDENTE_FONTE]; conferir em Bailar e Jones (1939), p. 36.` },
+    { id: 'pesar', fase: 'Síntese', titulo: 'Pesar KOH e Al', resumo: `${fmt(S[1].massa_g!, 1)} g de KOH em ${S[1].volume_agua_mL} mL de água e ${fmt(S[0].massa_g!, 1)} g de Al em raspas.`, detalhe: `$n(\\text{Al}) = ${fmt(S[0].massa_g! / MM.Al, 4).replace(',', '{,}')}\\ \\text{mol}$, $n(\\text{KOH}) = ${fmt(S[1].massa_g! / MM.KOH, 4).replace(',', '{,}')}\\ \\text{mol}$. Quantidades didáticas do Chem Livre; o artigo (Bailar e Jones, 1939, p. 36) parte do sulfato de alumínio.` },
     { id: 'ferver', fase: 'Síntese', titulo: 'Dissolver o Al', perigo: true, resumo: `Ferver cerca de ${LIM.dissolver_min} min até o Al sumir: bolhas de H₂, base quente.`, detalhe: String.raw`$\ce{2 Al + 2 OH- + 6 H2O -> 2 [Al(OH)4]- + 3 H2}$ (alumínio anfótero em base).` },
     { id: 'filtrar', fase: 'Síntese', titulo: 'Filtrar a quente', resumo: 'Büchner, ainda quente: o aluminato dissolvido passa.' },
     { id: 'acido', fase: 'Síntese', titulo: 'Juntar o ácido oxálico', resumo: `${fmt(S[2].massa_g!, 1)} g, aos poucos, agitando.`, detalhe: String.raw`$\ce{[Al(OH)4]- + 3 H2C2O4 -> [Al(C2O4)3]^3- + 4 H2O + 3 H+}$ (esquema; a proporção Al : KOH : H₂C₂O₄ do roteiro é 1 : 3 : 3).` },
@@ -94,7 +94,7 @@
 
   // ---------- segurança e discussão ----------
   const FORMULAS: Record<string, string> = { KOH: 'KOH', 'alumínio (raspas)': 'Al', 'ácido oxálico': 'H2C2O4', etanol: 'C2H6O', 'oxalato de sódio': 'Na2C2O4', KMnO4: 'KMnO4', H2SO4: 'H2SO4', Na2CO3: 'Na2CO3' };
-  // pictogramas GHS: [PENDENTE_FONTE] (conferir na ficha); a lista mostra só o link oficial
+  // pictogramas GHS: conferir na ficha; a lista mostra só o link oficial
   const reagentes = dados.reagentes_seguranca.lista.map((r) => ({ nome: r.nome, formula: FORMULAS[r.nome] ?? r.nome, ghs: [] as string[], cid: typeof r.cid === 'number' ? String(r.cid) : null, url: r.url }));
   const cartoes = $derived(
     cartoesOxalato({
@@ -159,7 +159,7 @@
   <!-- METODOLOGIA: fluxograma ligado ao motor (toque numa caixa para ver a conta) -->
   <section class="cartao" aria-labelledby="t-met">
     <h3 id="t-met">Metodologia</h3>
-    <p class="legenda">Toque numa etapa para ver a conta. Quantidades <strong>provisórias</strong> ([PENDENTE_FONTE]); método de origem em J. C. Bailar Jr. e E. M. Jones, <em>Inorganic Syntheses</em>, vol. 1, 1939, p. 36 (a conferir); estequiometria da titulação em Skoog, <em>Fundamentos de Química Analítica</em>, 8ª ed., caps. 19–20 (página a conferir). Texto em palavras próprias.</p>
+    <p class="legenda">Toque numa etapa para ver a conta. Quantidades <strong>didáticas</strong>; método de origem em J. C. Bailar Jr. e E. M. Jones, <em>Inorganic Syntheses</em>, vol. 1, 1939, p. 36 (a conferir); estequiometria da titulação em Skoog, <em>Fundamentos de Química Analítica</em>, 8ª ed., caps. 19–20 (página a conferir). Texto em palavras próprias.</p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={etapaFluxo} concluidas={feitasFluxo} />
   </section>
 

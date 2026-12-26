@@ -3,7 +3,7 @@
   // EscolhaDeIndicador.svelte — cena 2 do módulo 7 da Analítica.
   // Quatro titulações (HCl 0,0500 M, HCl 0,000500 M, ácido acético 0,1 M, NH₃ 0,1 M), oito indicadores da Tab. 14.1 (Skoog et al., 8ª ed., p. 377).
   // O aluno escolhe a titulação e o indicador; o gráfico mostra a faixa de viragem sobre a curva e o erro de volume ao parar na cor do indicador.
-  // A cor é ILUSTRAÇÃO nossa (mistura das duas cores nomeadas pela razão da Eq. 14.2); o espectro real por CIE é [PENDENTE_FONTE].
+  // A cor é ILUSTRAÇÃO nossa (mistura das duas cores nomeadas pela razão da Eq. 14.2); o espectro real por CIE não consta dos livros.
   // Sem movimento. Props: descricao (obrigatório)
   // ============================================================
   import {
@@ -92,7 +92,7 @@
 
   <p class="leitura" aria-live="polite">{leitura}</p>
   <p class="rodape">
-    Faixas: Tab. 14.1 do Skoog (p. 377); {caso.fonte}. O critério de ±0,5 % e a cor do desenho são nossos (cor real por CIE: [PENDENTE_FONTE]).
+    Faixas: Tab. 14.1 do Skoog (p. 377); {caso.fonte}. O critério de ±0,5 % e a cor do desenho são nossos.
   </p>
 </section>
 

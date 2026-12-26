@@ -4,7 +4,7 @@
 //   Al³⁺ + 3 acac⁻ ⇌ [Al(acac)3]  (β3)
 // Modelo de duas espécies de Al (Al³⁺ livre e ML3): ignora hidrólise do Al³⁺,
 // Al(OH)3 e complexos ML e ML2. Serve para a tendência (pH sobe → complexo se forma).
-// Constantes: PENDENTE_FONTE; os valores usados vêm do bloco `simulacao` do JSON (didáticos).
+// Constantes: sem fonte conferida; os valores usados vêm do bloco `simulacao` do JSON (didáticos).
 // ============================================================
 
 export interface ParamsEq {

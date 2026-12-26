@@ -1,6 +1,6 @@
 // Modelo puro da bancada A-4: ferro(II) com 1,10-fenantrolina a 510 nm (curva externa × adição de padrão).
 // Beer–Lambert, efeito de matriz na inclinação, luz espúria e as duas regressões. Os números vêm de
-// src/data/lab/ferro-fenantrolina.json (escolhas didáticas marcadas lá); ε exato está [PENDENTE_FONTE].
+// src/data/lab/ferro-fenantrolina.json (escolhas didáticas marcadas lá); ε exato está sem fonte conferida.
 import d from '../../data/lab/ferro-fenantrolina.json';
 import { adicaoDePadraoVolumeFixo, interpolarConcentracao, regressaoLinearMQO } from '../../lib/analitica-calibracao';
 import type { PontoEspectro } from './cor';

@@ -722,8 +722,7 @@
     {/each}
   </div>
   <p class="legenda">
-    Peças genéricas, sem marca, de proporção aproximada (as medidas estão em <code>src/data/lab/</code>; o que falta conferir em norma ou catálogo está marcado
-    <code>[PENDENTE_FONTE]</code>). Arraste para girar a câmera; arraste a torneira da bureta para abri-la. O relógio é acelerado: 1 s ≈ 2 min (×5 com "Acelerar").
+    Peças genéricas, sem marca, de proporção aproximada (as medidas estão em <code>src/data/lab/</code>). Arraste para girar a câmera; arraste a torneira da bureta para abri-la. O relógio é acelerado: 1 s ≈ 2 min (×5 com "Acelerar").
   </p>
 </div>
 

@@ -4,7 +4,7 @@
   // A molécula e a sua imagem no espelho, lado a lado (a reflexão é calculada, não desenhada à mão).
   // Regra do livro (Miessler, 4.4.1, p. 100–101): a molécula é QUIRAL quando o grupo só tem rotações próprias,
   // ou seja, nenhuma σ, i ou Sₙ. A tabela embaixo mostra o que o modelo achou para cada molécula.
-  // A camada "polaridade" NÃO está aqui: falta fonte com página ([PENDENTE_FONTE] em docs/figuras/simetria.md).
+  // A camada "polaridade" NÃO está aqui: falta fonte com página (sem fonte conferida em docs/figuras/simetria.md).
   // ============================================================
   import { formulaUnicode } from '../../lib/formula-unicode';
   import { elementosDeSimetria, molecula as buscar, rotulosDosAtomos, type Vec } from '../../lib/simetria';

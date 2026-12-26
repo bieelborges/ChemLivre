@@ -49,6 +49,17 @@ atômica à bioinorgânica. As outras áreas vêm depois, uma de cada vez.
 - Os textos são escritos com palavras próprias. O site não publica cópias de
   livros, apostilas ou figuras de terceiros.
 
+### O que é medida e o que é desenho
+
+- **Aparelhos e vidraria em 3D** são genéricos, sem marca. Onde há norma ou
+  catálogo, a medida vem de lá; no resto, a proporção é aproximada.
+- **Simulações** usam alguns valores escolhidos para ensinar, como o tempo de
+  resposta de um aparelho ou o rendimento de uma síntese. Eles não são dados da
+  literatura.
+- **Descarte de resíduos** segue a ideia geral da ABNT NBR 10004 e das boas
+  práticas de laboratório (BPL). No laboratório de verdade, vale a norma da sua
+  instituição.
+
 ## Quem faz
 
 Sou o **Gabriel Borges**, professor de Química, licenciado pela Universidade

@@ -895,10 +895,10 @@
        "de": "MnO2",
        "para": "MnOH3",
        "n": 1,
-       "E_V": "[PENDENTE_FONTE]",
-       "semirreacao": "[PENDENTE_FONTE]",
+       "E_V": null,
+       "semirreacao": "\\ce{MnO2 + 2H2O + e- -> Mn(OH)3 + OH-}",
        "tipo": "lacuna",
-       "fonte": "[PENDENTE_FONTE] o CRC local não traz MnO₂/Mn(OH)₃ nem MnO₂/Mn(OH)₂; mantido como lacuna didática no diagrama de Frost (na literatura externa, Bard/Bratsch dão MnO₂/Mn(OH)₂ ≈ −0,05 V e Mn(OH)₃/Mn(OH)₂ ≈ +0,15 V, logo MnO₂/Mn(OH)₃ ≈ −0,25 V)",
+       "fonte": "o CRC local não traz esta etapa e as fontes não concordam: Housecroft e Sharpe, 2ª ed., Fig. 7.2 (p. 204–205) dá MnO₂/Mn₂O₃ = +0,15 V e Mn₂O₃/Mn(OH)₂ = −0,23 V; a Eq. 7.35 do mesmo livro dá Mn(OH)₃/Mn(OH)₂ = +0,15 V. Por isso o valor fica em branco e o diagrama, partido",
        "revisao": "ia"
       },
       {
@@ -928,7 +928,7 @@
        "estado_de_oxidacao": 7,
        "nE_V": 1.758,
        "segmento": "A (referência MnO2)",
-       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: as fontes não concordam)",
        "revisao": "ia"
       },
       {
@@ -936,7 +936,7 @@
        "estado_de_oxidacao": 6,
        "nE_V": 1.2,
        "segmento": "A (referência MnO2)",
-       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: as fontes não concordam)",
        "revisao": "ia"
       },
       {
@@ -944,7 +944,7 @@
        "estado_de_oxidacao": 4,
        "nE_V": 0.0,
        "segmento": "A (referência MnO2)",
-       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: as fontes não concordam)",
        "revisao": "ia"
       },
       {
@@ -952,7 +952,7 @@
        "estado_de_oxidacao": 3,
        "nE_V": -2.97,
        "segmento": "B (referência Mn)",
-       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: as fontes não concordam)",
        "revisao": "ia"
       },
       {
@@ -960,7 +960,7 @@
        "estado_de_oxidacao": 2,
        "nE_V": -3.12,
        "segmento": "B (referência Mn)",
-       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: as fontes não concordam)",
        "revisao": "ia"
       },
       {
@@ -968,13 +968,13 @@
        "estado_de_oxidacao": 0,
        "nE_V": 0.0,
        "segmento": "B (referência Mn)",
-       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: [PENDENTE_FONTE])",
+       "fonte": "calculado das etapas diretas; os dois segmentos NÃO estão no mesmo eixo (falta MnO₂/Mn(OH)₃: as fontes não concordam)",
        "revisao": "ia"
       }
      ],
      "lacuna": {
       "descricao": "Falta a etapa MnO₂/Mn(OH)₃ (ou MnO₂/Mn(OH)₂) em meio básico no CRC local, então o diagrama de Frost do Mn em base não fecha num só eixo.",
-      "fonte": "[PENDENTE_FONTE]",
+      "fonte": "o CRC local não traz esta etapa e as fontes não concordam: Housecroft e Sharpe, 2ª ed., Fig. 7.2 (p. 204–205) dá MnO₂/Mn₂O₃ = +0,15 V e Mn₂O₃/Mn(OH)₂ = −0,23 V; a Eq. 7.35 do mesmo livro dá Mn(OH)₃/Mn(OH)₂ = +0,15 V. Por isso o valor fica em branco e o diagrama, partido",
       "revisao": "ia",
       "proposta": "trocar o Mn por Cr nas telas de meio básico (bloco 'alternativa_cromo', completo em ácido e base) ou localizar Miessler Apêndice B-7 / Bard, Parsons e Jordan 1985."
      }

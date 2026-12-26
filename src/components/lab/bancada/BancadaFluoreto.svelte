@@ -168,7 +168,7 @@
     <h3 id="t-met">Metodologia</h3>
     <p class="legenda">
       Eletrodo íon-seletivo de LaF₃ com TISAB na linha de Skoog et al., <em>Princípios de Análise Instrumental</em>, cap. 23, e <em>Fundamentos</em>, cap. 21;
-      a receita exata do TISAB (Seção 37J, só no CD-ROM) está [PENDENTE_FONTE]. Toque numa caixa para ver a conta.
+      a receita exata do TISAB (Seção 37J, só no CD-ROM) não está no nosso acervo. Toque numa caixa para ver a conta.
     </p>
     <FluxogramaMetodo etapas={etapasFluxo} atual={atualId} {concluidas} />
     <p class="contas">

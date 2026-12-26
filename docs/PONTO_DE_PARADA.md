@@ -4,7 +4,7 @@
 
 ## Estado atual
 - Site no ar em https://chemlivre.com.br (base '/', CNAME). Inorgânica: 16 módulos e bancadas 1–4 publicados e aprovados.
-- **Decisão 21/12 (Gabriel):** os 35 módulos das trilhas novas (Analítica 8, Instrumental 12, QG 4, Orgânica 4, FQ 4, Bioquímica 3) estão `estado: disponivel`; a conferência vem depois, com sugestões dos estudantes (não segurar por falta de conferência). Bancadas e equipamentos seguem `em-breve`, em sessões separadas. Fontes `[PENDENTE_FONTE]` (460 linhas em `src/`, 266 em `src/data/`): Antigravity.
+- **Decisão 21/12 (Gabriel):** os 35 módulos das trilhas novas (Analítica 8, Instrumental 12, QG 4, Orgânica 4, FQ 4, Bioquímica 3) estão `estado: disponivel`; a conferência vem depois, com sugestões dos estudantes (não segurar por falta de conferência). Bancadas e equipamentos seguem `em-breve`, em sessões separadas. Fontes `[PENDENTE_FONTE]`: zeradas nos dados e no site em 26/12.
 - **Trilhas novas:** Química Geral, Orgânica, Físico-Química, Bioquímica. Cores: QG `solidos`, Orgânica `estrutura`, FQ `redox`, Bioquímica `acidos`, Inorgânica `coordenacao`, Analítica `quimiometria`, Instrumental `elementos`.
 
 ## Sessão única (20/12/2026): plano em `docs/planos/SESSAO_UNICA.md` (marcações `[x]`/`[!]` ali; um commit local por tarefa, sem push)
@@ -13,7 +13,7 @@
 - **Blocos 2–4 feitos:** Termo ≥44 px; `status-projeto` lê as 7 trilhas; auditoria + `Regua.svelte`; pilotos Bioquímica 3, Orgânica 4, QG 2, CG. Molde: `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`.
 
 ## Próximo passo exato
-- **Próxima tarefa (sessão nova): inauguração em 01/01/2027**, `docs/planos/PROXIMAS_TAREFAS.md` seção 0. **Depois dela: bancada de extração ácido-base** (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a AAS sobre as peças comuns (`docs/moldes/MOLDE_BANCADA.md` §3–4).
+- **Inauguração em 01/01/2027** (`docs/planos/PROXIMAS_TAREFAS.md`, seção 0): itens do Claude feitos em 26/12, em commits locais; faltam o ok do Gabriel para o push e as conferências dele. **Depois dela: bancada de extração ácido-base** (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a AAS sobre as peças comuns (`docs/moldes/MOLDE_BANCADA.md` §3–4).
 - **Peças comuns das bancadas (25/12, commit local sem push):** cena, motor, janela, demonstração, quadros, CSV e CSS num lugar só (≈ 3 mil linhas a menos); `pecasAlAcac*` → `phmetroPia.ts`/`titulacaoLogica.ts`. 3130 testes e build ok; janelas e rótulos iguais aos de antes nas 11 bancadas. **Bancada O-2 AAS (25/12, commit local sem push)**, 19 etapas, `emBreve`: **Gabriel conferir** no navegador. CCD depois.
 - **Refeitos pelo molde (20–21/12), sem push:** Orgânica 1 (`Estrutura.astro`/ReShiki), 2 (`IsomerosENomes`), 3; QG 1, 3, 4; FQ 1–4; Bioquímica 1–2; Instrumental (voltametria, CLAE, AA). Peças: `FichaSvg`, `TermometroSvg`, `PistaoSvg`. Auditoria UX 21/12 (`docs/revisoes/auditoria-ux.md`, 198 achados): `nested-interactive`, foco SVG, tabela rolável e alvos corrigidos. Lista: `docs/planos/PROXIMAS_TAREFAS.md`.
 - **Fontes (21/12, placar final):** resolução reduziu `[PENDENTE_FONTE]` de 1.157 para **460 linhas em `src/`** (-697; 172 arquivos, 88 zerados) e de 726 para **266 linhas em `src/data/`** (-460; 42 arquivos, 23 zerados), mais desbloqueio do M4. **3070/3070 testes passando** (107 arquivos).

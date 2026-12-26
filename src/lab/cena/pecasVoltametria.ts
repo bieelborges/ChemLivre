@@ -3,7 +3,7 @@
 //  • tampa da célula com os 3 eletrodos (trabalho de Hg, referência Ag/AgCl, contra-eletrodo de Pt) e o capilar de N₂ (com bolhas);
 //  • potenciostato genérico com tela que desenha o voltamograma i × E;
 //  • cilindro de N₂ com regulador e válvula de 3 posições.
-// Medidas em src/data/lab/metais-asv.json (seção "cena"), proporção aproximada [PENDENTE_FONTE]. Unidade: cm; base em y = 0; frente = +z.
+// Medidas em src/data/lab/metais-asv.json (seção "cena"), proporção aproximada sem fonte conferida. Unidade: cm; base em y = 0; frente = +z.
 // ============================================================
 import * as THREE from 'three';
 import { caixaArred, canvasTex, fosco, metal } from './base';
