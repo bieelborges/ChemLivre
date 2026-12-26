@@ -40,7 +40,7 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 - **Próximo passo sugerido:** uma prova de conceito com o headless renderizando 3 moléculas de um módulo (por exemplo o VSEPR). Medir o tamanho do WASM no build e comparar com as figuras atuais.
 
 ### Resultado da prova de conceito (20/12/2026)
-- **Versão testada:** `@ameyanagi/reshiki-headless` 0.18.0, rodando em Node, fora do projeto. Script de teste: `ferramentas/prova-reshiki.mjs`.
+- **Versão testada:** `@ameyanagi/reshiki-headless` 0.18.0, rodando em Node, fora do projeto. O script de teste ficou só no Mac.
 - **Como gerar:** SMILES → `convert(…, 'mol')` → `renderSvg`.
 - **Teste:** 5 estruturas (acetilacetona, ácido acético, cafeína, fenol e nitrato) em 6 a 106 ms cada, com **SVG de 2,7 a 7 KB**. Os rótulos saem como contorno vetorial, então não dependem de fonte.
 - **Ajuste necessário:** a cor vem fixa em `#000000`, inclusive com `theme: 'dark'`. Trocar por `currentColor` faz a figura seguir a cor da trilha no tema claro e no escuro (testado no navegador).

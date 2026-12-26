@@ -16,7 +16,6 @@ Antes de desenhar, a sessão deve ter **olhado**, e anotado no briefing, na seç
 1. **Foto do aparelho fechado** e **imagem em corte ou com portas abertas**: foto de catálogo de fabricante (só olhar, sem marca no site) ou Commons (tabela em `INSPIRACOES.md` seção 2). Abrir pelo navegador (ferramenta de Chrome) e **olhar a imagem**; registrar URL, o que ela mostra e que ela só orienta.
 2. **Figura do Skoog** (fig. + página impressa) para a ordem das peças.
 3. **Manual** (`referencias/manuais/`) para proporção e posição das peças.
-4. **Esquema isométrico pronto** do lote 5, só para olhar: `docs/ilustracoes/lotes/2026-12-14-lote5-equipamentos/` (CG `regB-eq09`, CLAE `eq10`, FTIR `eq06`, AA `eq07`, pHmetro `eq01`).
 Sem os itens 1 e 2 anotados, **parar e avisar o Gabriel** (ele fornece ou aprova a referência). Imagens baixadas ficam em `referencias/` (fora do Git); nada é copiado nem traçado por cima.
 
 ## Recursos novos disponíveis

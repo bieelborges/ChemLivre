@@ -2,7 +2,6 @@
 
 > **Slug:** `/equipamentos/clae-hplc` · **Onda:** 1  
 > **Arquivos a criar/atualizar:** `src/data/equipamentos/clae-hplc.json`, `ferramentas/gerar-clae.mjs`, `src/pages/equipamentos/clae-hplc.astro`  
-> **Referência visual isométrica pronta (Lote 5):** `docs/ilustracoes/lotes/2026-12-14-lote5-equipamentos/regB-eq10-clae-hplc.svg`
 
 ---
 

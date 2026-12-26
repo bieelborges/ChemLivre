@@ -9,9 +9,9 @@
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
 - Conta: entra, sai e apaga; a sincronização do progresso ainda não existe.
-- Ilustrações: 68 redesenhadas esperam o OK do Gabriel; nenhuma está no site.
+- Ilustrações: 48 aprovadas em 26/12 e ainda fora do site; equipamentos do lote 5 apagados; pictogramas GHS só os oficiais, sem alterar.
 - Documentos reorganizados em 26/12: `COMECE_AQUI.md` (Gabriel), uma lista só de tarefas, prontos em `docs/arquivo/`.
 
 ## Próximo passo exato
-- Bancada de extração ácido-base (Orgânica): `docs/briefings/bancada-organica-extracao-acido-base.md`, copiando a do AAS sobre as peças comuns (`docs/moldes/MOLDE_BANCADA.md` §3–4).
-- Depois, seguir `docs/planos/PROXIMAS_TAREFAS.md` na ordem.
+- Pôr no site as ilustrações aprovadas, começando pelas vidrarias (`docs/ilustracoes/lotes/`, primeira tarefa de `docs/planos/PROXIMAS_TAREFAS.md`).
+- Com o Gabriel por perto: conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`).

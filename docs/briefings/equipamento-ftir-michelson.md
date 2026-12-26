@@ -2,7 +2,6 @@
 
 > **Slug:** `/equipamentos/ftir-michelson` · **Onda:** 1  
 > **Arquivos a criar/atualizar:** `src/data/equipamentos/ftir-michelson.json`, `ferramentas/gerar-ftir.mjs`, `src/pages/equipamentos/ftir-michelson.astro`  
-> **Referência visual isométrica pronta (Lote 5):** `docs/ilustracoes/lotes/2026-12-14-lote5-equipamentos/regB-eq06-ftir-michelson.svg`
 
 ---
 

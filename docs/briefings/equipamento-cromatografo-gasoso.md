@@ -2,7 +2,6 @@
 
 > **Slug:** `/equipamentos/cromatografo-gasoso` · **Onda:** 2  
 > **Arquivos a criar/atualizar:** `src/data/equipamentos/cromatografo-gasoso.json`, `ferramentas/gerar-cg.mjs`, `src/pages/equipamentos/cromatografo-gasoso.astro`  
-> **Referência visual isométrica pronta (Lote 5):** `docs/ilustracoes/lotes/2026-12-14-lote5-equipamentos/regB-eq09-cromatografo-gasoso.svg`
 
 ---
 

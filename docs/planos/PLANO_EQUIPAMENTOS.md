@@ -16,7 +16,7 @@ Hoje [src/pages/equipamentos.astro](file:///Users/bieelborges/ChemLivre/src/page
 3. **Componente único compartilhado (`EquipamentoPorDentro.astro`):**
    - Generalizar [EspectrofotometroPorDentro.astro](file:///Users/bieelborges/ChemLivre/src/components/equipamentos/EspectrofotometroPorDentro.astro) para receber qualquer `<slug>.json` + `<slug>-por-dentro.svg` + `modelo` de leitura ao vivo (Beer–Lambert, Nernst, interferograma FTIR, van Deemter/retenção CLAE/CG, Larmor RMN, $m/z$ EM).
    - **Economia:** em vez de o agente reescrever ~38 KB de Astro/JS por aparelho, ele escreve apenas o gerador `ferramentas/gerar-<slug>.mjs` (usando `ferramentas/anatomia-kit/`), o `src/data/equipamentos/<slug>.json` e um adaptador curto de leitura ao vivo!
-   - **Base visual já prototipada:** os 11 SVGs isométricos do **Lote 5** em `docs/ilustracoes/lotes/2026-12-14-lote5-equipamentos/` já trazem a composição, as cores nos tokens da marca e a geometria aprovada no padrão `anatomia-kit`.
+   - **Base visual:** foto e corte do aparelho real (`docs/planos/REFAZER_EQUIPAMENTOS.md`); os 11 esquemas do lote 5 foram apagados em 26/12/2026 por não serem fiéis.
 
 ---
 

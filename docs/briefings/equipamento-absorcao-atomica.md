@@ -2,7 +2,6 @@
 
 > **Slug:** `/equipamentos/absorcao-atomica` · **Onda:** 2  
 > **Arquivos a criar/atualizar:** `src/data/equipamentos/absorcao-atomica.json`, `ferramentas/gerar-faas.mjs`, `src/pages/equipamentos/absorcao-atomica.astro`  
-> **Referência visual isométrica pronta (Lote 5):** `docs/ilustracoes/lotes/2026-12-14-lote5-equipamentos/regB-eq07-absorcao-atomica-faas.svg`
 
 ---
 

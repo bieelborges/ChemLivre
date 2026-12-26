@@ -6,6 +6,8 @@
 
 ---
 
+> **Situação em 26/12/2026 (Gabriel):** vidrarias, inorgânica e diagramas analíticos aprovados para o site. Os 11 equipamentos foram apagados por não serem fiéis ao aparelho real. **Pictogramas GHS não se redesenham nem se alteram:** usar os oficiais da UNECE em `public/img/ghs/`.
+
 ## 1. Princípios inegociáveis (Identidade Visual + Direitos Autorais)
 
 1. **Estética Apple HIG + Dieter Rams ("menos, mas melhor"):** traço uniforme, amplo respiro visual, hierarquia imediata e **zero cara de IA** (proibidos degradês decorativos `<linearGradient>`/`<radialGradient>`, brilhos *glossy*, sombras borradas, partículas decorativas ou hexágonos de fundo).

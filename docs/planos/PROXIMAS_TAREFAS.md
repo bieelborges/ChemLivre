@@ -8,6 +8,11 @@
 
 ## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
 <!-- fila:inicio -->
+**Visual e biblioteca**
+- [ ] Ilustrações aprovadas no site, um lote por sessão (`docs/ilustracoes/lotes/`, 48 com `"status": "aprovada"` na `FILA_ILUSTRACOES.json`): começar pelas vidrarias; trocar ou completar figuras nos módulos certos, conferindo a química. Pictogramas GHS: só os oficiais, sem alterar
+- [ ] Imagens livres (`biblioteca-imagens/selecionadas/`, 81): ícones direto, as demais no estilo do site, com crédito em `/creditos`. Pular os pictogramas (usar os oficiais) e os equipamentos (precisam do aparelho real como referência)
+- [ ] Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
+
 **Bancadas com briefing pronto**
 - [ ] Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
 - [ ] Orgânica: condensação aldólica cruzada (`docs/briefings/bancada-organica-aldolica-cruzada.md`)
@@ -39,15 +44,28 @@
 - [ ] Trilha por ementa: sinônimos, conceitos de todas as trilhas e datas de prova virando agenda de revisão
 - [ ] Busca no site inteiro (Pagefind e atalho ⌘K): módulo, bancada, equipamento e termo
 - [ ] Módulos seguintes das trilhas de Orgânica, Físico-Química, Química Geral e Bioquímica, um por sessão (`docs/planos/PLANO_*.md`)
+
+**Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
+- [ ] Dica socrática como primeiro passo das dicas
+- [ ] Questões dos tipos `flashcard` e `lacuna`
+- [ ] Caderno de erros / "Minha revisão" em `/progresso`
+- [ ] Selo "Cai em prova", com fonte e revisão
+
+**Depois da inauguração: exploração** (`docs/briefings/plataforma-exploracao-e-conteudo.md`, uma por sessão)
+- [ ] Prévia jogável do Montador de geometria na página inicial
+- [ ] Formulário de equações por trilha
+- [ ] Espectro de emissão na tabela periódica (NIST ASD)
+- [ ] Galeria própria de grupos de ponto (simetria)
+- [ ] Página "Para além da sala de aula"
 <!-- fila:fim -->
 
 ## 2. Com o Gabriel por perto (o script não faz)
-- [ ] Conta: sincronizar o progresso entre navegador e conta, sem perder nada, e a revisão espaçada; depois pôr as chaves `PUBLIC_SUPABASE_*` como secrets e no build (`.github/workflows/publicar.yml`). Guia: `docs/planos/SUPABASE.md`
+- [ ] Conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): migration `0003` dos dias de estudo, sincronização, código de 6 dígitos, contato privado em `/privacidade` e, por último, as chaves no build
+- [ ] Conta, parte 2 (mesmo briefing): trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
 - [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
 - [ ] Teste manual com leitor de tela
 
 ## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
-- [ ] Pôr no site as ilustrações redesenhadas que ele aprovar (68 prontas em `docs/ilustracoes/lotes/`, nenhuma em uso) e aproveitar as 81 imagens livres (`biblioteca-imagens/selecionadas/`), com crédito em `/creditos`
 - [ ] Mudar para `disponivel` as bancadas e os equipamentos liberados
 - [ ] Defeitos pequenos anotados sem descrição: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demonstração do Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada do Co(acac)₃
 - [ ] Calibração com padrões arrastáveis
@@ -55,16 +73,6 @@
 - [ ] Curadoria de pesquisas recentes (`docs/planos/CURADORIA_PESQUISAS.md`): falta o nome da página
 
 ## 4. Ideias (só com o OK do Gabriel)
-- [ ] "Cai em prova": frequência de cada tema em provas públicas, contada por nós, com fonte
-- [ ] Questões: cartão "lembrei / não lembrei" e de omitir palavra (nomenclatura)
-- [ ] Caderno de erros / "Minha revisão"
-- [ ] Dica socrática como primeiro passo das dicas
-- [ ] Formulário de equações por trilha, com fonte e link para o módulo
-- [ ] Prévia jogável na página inicial (pedaço do Montador de geometria)
-- [ ] Filtros da estante e da trilha no endereço (`?modulo=10`)
-- [ ] Galeria própria de grupos de ponto (coordenadas do PubChem/CCCBDB)
-- [ ] Espectro de emissão do elemento clicado na tabela (NIST ASD)
-- [ ] Página "Para além da sala de aula": iniciação científica, provas, programas e comunidade
 - [ ] Avaliar o BondSmith (MIT) para desenhar moléculas
 - [ ] Perfil de professor (e-mail institucional, Lattes/ORCID) e materiais CC BY
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta

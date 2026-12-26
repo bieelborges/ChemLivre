@@ -2,7 +2,6 @@
 
 > **Slug:** `/equipamentos/phmetro-e-eletrodo-vidro` · **Onda:** 1  
 > **Arquivos a criar/atualizar:** `src/data/equipamentos/phmetro-e-eletrodo-vidro.json`, `ferramentas/gerar-phmetro.mjs`, `src/pages/equipamentos/phmetro-e-eletrodo-vidro.astro`  
-> **Referência visual isométrica pronta (Lote 5):** `docs/ilustracoes/lotes/2026-12-14-lote5-equipamentos/regB-eq01-phmetro-eletrodo.svg`
 
 ---
 

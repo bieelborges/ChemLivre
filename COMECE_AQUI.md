@@ -7,19 +7,22 @@
 - [ ] Divulgação: perfis, bio com link e post de abertura em 01/01; campanha na segunda, 04/01
 - [ ] Esvaziar da Lixeira a pasta "ChemLivre - para apagar (26-12-2026)", se estiver de acordo
 
+- [ ] Conta, no Supabase: pôr `{{ .Token }}` no modelo do e-mail de Magic Link (Authentication → Email Templates)
+
 ## Conferir no navegador
 - [ ] Bancadas em breve: [síntese do AAS](https://chemlivre.com.br/laboratorio/sintese-aas), [titulação ácido-base](https://chemlivre.com.br/laboratorio/titulacao-acido-base), [dureza da água](https://chemlivre.com.br/laboratorio/dureza-edta), [ferro](https://chemlivre.com.br/laboratorio/ferro-fenantrolina), [analgésicos](https://chemlivre.com.br/laboratorio/clae-analgesicos), [fluoreto](https://chemlivre.com.br/laboratorio/fluoreto-ise), [metais-traço](https://chemlivre.com.br/laboratorio/metais-asv)
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
 - [ ] Páginas: [meu progresso](https://chemlivre.com.br/progresso), [trilha por ementa](https://chemlivre.com.br/trilha-por-ementa) com um PDF real, [conta](https://chemlivre.com.br/conta) e [privacidade](https://chemlivre.com.br/privacidade)
-- [ ] Ilustrações redesenhadas: abrir no navegador [docs/ilustracoes/INDICE_GALERIAS.html](docs/ilustracoes/INDICE_GALERIAS.html) e dizer quais entram
 - [ ] Dúvidas de química que sobraram: [roteiro de conferência](docs/revisoes/ROTEIRO_CONFERENCIA.md)
 
 ## Decidir
+- Qual e-mail privado vai na página de privacidade (ex.: `privacidade@chemlivre.com.br`)?
+- Questão de completar palavra: escolher entre fichas (como o resto do site) ou digitar?
 - As bancadas e os equipamentos em breve já podem ficar disponíveis?
 - A Calibração ganha padrões que se arrastam no gráfico?
 - Defeitos pequenos anotados sem descrição (seção 3 da lista do Claude): você ainda vê algum?
 - Radar de eventos: quais os links oficiais dos primeiros? Curadoria de pesquisas: qual o nome da página?
-- Quais ideias da seção 4 da lista do Claude valem a pena? Quando fazer a rodada com estudantes?
+- Alguma ideia da seção 4 da lista do Claude vale a pena? Quando fazer a rodada com estudantes?
 
 ## Onde está cada coisa
 - **O que o Claude vai fazer:** `docs/planos/PROXIMAS_TAREFAS.md` · **deixar rodando sozinho:** `docs/planos/COMO_RODAR_A_FILA.md`
