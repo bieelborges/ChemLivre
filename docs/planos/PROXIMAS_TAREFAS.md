@@ -2,6 +2,22 @@
 
 Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`; testes + build no fim; commit local, sem push. Conferir no navegador (Playwright, `playwright-core` + Chromium do cache) antes de commitar.
 
+## 0. Inauguração em 01/01/2027 (levantado em 26/12/2026; vem antes das outras seções)
+**Claude (uma sessão):**
+- [ ] Prévia ao compartilhar: `og:title`, `og:description`, `og:image` e `canonical` em todas as páginas (hoje só há `description`).
+- [ ] Página 404 própria (`src/pages/404.astro`); hoje aparece a do GitHub, em inglês.
+- [ ] `sitemap` e `robots.txt` (os dois dão 404 no ar).
+- [ ] `[PENDENTE_FONTE]` no texto que o visitante lê (até 27 páginas no build): mostrar "fonte em conferência", sem apagar a marcação nos dados.
+- [ ] Conta fora do menu até o login funcionar (depende da decisão do Gabriel, abaixo).
+- [ ] Publicar: push dos commits locais **só com o ok do Gabriel**; depois conferir o site no ar.
+
+**Gabriel:**
+- [ ] Olhar no celular: página inicial, um módulo de cada trilha e a Análise qualitativa.
+- [ ] Decidir a página Conta: a publicação não recebe as chaves do Supabase, então o login não funciona no ar. Sugestão: inaugurar sem ela no menu. Há mudanças sem commit em `ContaAluno.svelte` e `conta.astro`.
+- [ ] Divulgação: perfis, bio com link e post de abertura. Sugestão: post simples em 01/01 (feriado) e campanha na segunda, 04/01.
+
+**Depois da inauguração:** bancadas `em-breve` (7, conforme a conferência), bancadas novas (seção A2), login e sincronização do progresso, fontes restantes, teste com leitor de tela e rodada com estudantes.
+
 ## A. Refazer módulos pelo molde (do pior para o melhor, segundo `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md`)
 - [x] Orgânica 2: Newman (arrasto), anéis, cadeira e `IsomerosENomes` (21/12: esqueletos desenhados no SVG, tocar nas pontas da cadeia e na ponta da numeração; régua de n).
 - [x] Orgânica 3 (slider + input): [x] `PolarimetroVivo` feito 20/12 (frascos, fichas de concentração, ponta do tubo e alça de proporção no desenho; previsão no balão), [x] `CentroQuiral` feito 20/12 (arrasto gira, toque nos grupos ordena, fichas no desenho), [x] `OutrosCentros` feito 20/12 (molécula e reflexo desenhados, guarda-chuva da amina vira), [x] `MatrizEstereoisomeros` feito 20/12 (quadrado de projeções de Fischer, relação acende na linha).
