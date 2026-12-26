@@ -1,7 +1,7 @@
 # Revisão independente: módulo 1, Estrutura atômica, versão "visual primeiro" (onda A)
 
 > Revisor independente · 09/12/2026. Não escrevi o conteúdo e não corrigi nada: só relato.
-> Revisão anterior (texto primeiro, 28/11): `docs/revisoes/estrutura-atomica.md`. A seção 5 diz o que dela foi corrigido.
+> Revisão anterior (texto primeiro, 28/11): `docs/arquivo/revisoes/estrutura-atomica.md`. A seção 5 diz o que dela foi corrigido.
 > Páginas lidas **na imagem** (renderizadas do PDF, não só OCR): CRC 84ª p. 10-178 (PDF 1536) e 10-180 (PDF 1538); Miessler 5ª p. 20 (PDF 35, Tab. 2.4) e p. 22 (PDF 37, Fig. 2.7). Lidas por OCR com conferência de trecho: Miessler p. 11, 14, 21–38 e 57–59 (PDF = impressa + 15).
 > IA conferindo IA tem pontos cegos parecidos: veja "O que o Gabriel deve ver primeiro" no fim.
 

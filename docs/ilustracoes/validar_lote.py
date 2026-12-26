@@ -152,7 +152,7 @@ def validate_svg(svg_path: Path):
         warnings.append("Recomendado aria-label descritivo no <svg>.")
 
     if re.search(r"<(linearGradient|radialGradient)\b", raw):
-        errors.append("Proibido usar linearGradient/radialGradient (PROMPT_ESTILO_ILUSTRACAO Secao 1 e 6).")
+        errors.append("Proibido usar linearGradient/radialGradient (ESTILO_ILUSTRACAO Secao 1 e 6).")
 
     text_boxes = []
     segments = []

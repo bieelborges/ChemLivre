@@ -76,16 +76,6 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 - **3. Processos seletivos** (`45e330e`): `/processos-seletivos` estática, com pós-graduação, EUQ e concursos, trilhas relacionadas e fonte oficial. Link do EUQ e nº de questões em `[PENDENTE_FONTE]`.
 - **Não feitos (exigem backend e decisão):** itens 4, 5 e 6 abaixo.
 
-## Novas tarefas
-1. Conferir no navegador o menu retrátil (foco, Esc, tema escuro) e rodar `auditar-ux.mjs` com `astro preview`.
-2. [parcial 21/12] Link oficial do EUQ (https://euq.sbq.org.br) posto, além de duas provas de concurso de exemplo (FGV e CEV/UECE), dados pelo Gabriel; os editais de pós usam o EUQ e prova de títulos. Faltam editais reais de 2–3 programas de pós. Demo do ReShiki para consulta: https://reshiki.com/demo/.
-3. Decidir o backend (ex.: Supabase ou Cloudflare D1 + login) antes do painel do aluno; definir o que fica só no navegador (`localStorage`) como versão 0 de `/painel`, sem conta.
-4. `/painel` v0 sem conta: módulo em andamento e sequência de dias a partir do `progresso` atual.
-5. Texto de privacidade/LGPD antes de qualquer upload de documento do aluno.
-6. Protótipo da trilha por plano de ensino: leitura do PDF no navegador, lista tópico → módulo com botão de remover.
-7. Estudo de credenciamento de professor (CAFe, gov.br, Lattes/ORCID) e fila de materiais com licença CC BY.
-8. Anotar o estilo ReShiki (bola e bastão, vidraria em traço fino) em `docs/regras/ESTILO_ILUSTRACAO.md`.
-
 ## Decisões de 21/12/2026 (Gabriel)
 - **Backend: Supabase** (detalhes e passos em `docs/planos/SUPABASE.md`). Esquema e cliente prontos; falta criar o projeto e pôr as chaves no `.env`.
 - **Item 6 (trilha por ementa/edital):** não cria módulo novo. A ementa, o plano de ensino ou o edital só **seleciona e ordena os módulos que já existem** no site; tópico sem módulo aparece como "ainda sem módulo" na lista, sem inventar conteúdo. Fica uma trilha adaptada com os materiais prontos.
@@ -98,13 +88,7 @@ Ideia (de um comentário no X, adaptada pelo Gabriel): o aluno envia um document
 - **Conta** (`7819ed2`): `/privacidade` (LGPD), `/conta` (link mágico; única tela com campo de texto, por necessidade), `apagar_minha_conta` no SQL. Inativo até as chaves do Supabase.
 - Estilo ReShiki anotado em `ESTILO_ILUSTRACAO.md` §12.
 
-## Novas tarefas (depois)
-1. **Gabriel:** criar o projeto Supabase, rodar os SQL, pôr as chaves no `.env`, testar o link mágico e apagar conta; revisar o texto de `/privacidade`.
-2. Sincronizar progresso local ↔ conta (mesclar sem perder) e a revisão espaçada em `revisoes`.
-3. `/equipe`: fila de conferência lida do `ROTEIRO_CONFERENCIA` e módulos em revisão, só para `papel = equipe`.
-4. Trilha por ementa: melhorar o casamento (sinônimos, conceitos dos módulos fora da Inorgânica, datas de prova → agenda de revisão); testar com ementas reais da UFSC; PDF escaneado (OCR) fica fora.
-5. [feito 21/12] Trilha por edital: botão em cada cartão de `/processos-seletivos` abre `/trilha-por-ementa?processo=…` com o tipo de seleção e as trilhas sugeridas.
-6. Perfil de professor (e-mail institucional + Lattes/ORCID, verificação manual) e fila de materiais CC BY.
-7. Preencher `[PENDENTE_FONTE]` de `/processos-seletivos` (link do EUQ, editais reais) e conferir os links oficiais.
-8. Conferir no navegador: menu retrátil (foco, Esc, tema escuro), `/progresso`, `/trilha-por-ementa` com PDF real, `/conta`; rodar `auditar-ux.mjs`.
-9. Vídeo curto por módulo com comentários moderados (print 6 do plano), depois da conta.
+## Comunidade (ideia do prompt inicial, fase futura)
+Espaço em que usuários publicam trabalhos próprios (relatórios, resumos, projetos) e outros comentam e fazem uma revisão por pares simples: critérios de avaliação, sugestões de melhoria e selo de "revisado".
+
+> As tarefas abertas deste plano estão em `docs/planos/PROXIMAS_TAREFAS.md`.

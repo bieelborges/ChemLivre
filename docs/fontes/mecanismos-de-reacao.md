@@ -57,3 +57,6 @@ lábil / inerte: Miessler 432 · estável × instável (termodinâmico): 432 · 
 ## Pendências
 - `[PENDENTE_FONTE]`: fotoquímica (bandas d–d e de transferência de carga).
 - Tab. 12.14 e Tab. 12.11 (OCR, não conferidas na imagem); Tab. 12.12 e 12.13 ficaram fora do JSON.
+
+## Cuidados (vindos do briefing de 13/12/2026)
+- k_obs = k₂K₁[Y]/(1+K₁[Y]) é forma derivada: o Miessler não a escreve assim. As Tab. 12.11 e 12.14 não foram conferidas na imagem: não usar números delas.

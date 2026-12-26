@@ -1,6 +1,6 @@
 # Mapa de fontes: módulo 1, Estrutura atômica e tendências periódicas (`estrutura-atomica`)
 
-> Bibliógrafo · 28/11/2026 · contrato: `docs/contratos/estrutura-atomica.md` · dados: `src/data/estrutura-atomica.json` e `src/data/slater.json`
+> Bibliógrafo · 28/11/2026 · contrato: `docs/contratos/estrutura-atomica-contrato.md` · dados: `src/data/estrutura-atomica.json` e `src/data/slater.json`
 > Estado dos dados: `"revisao": "ia"` (conferido com a fonte indicada; nenhum dado é `comunidade` nem `autor`).
 
 ## Conversões de página

@@ -29,7 +29,7 @@
 | Construtor de nomes IUPAC (peças) | 9 | 12, 14 |
 
 ## 4. Plano curto de cada módulo
-**6. Sólidos e bandas** — ver o contrato. Estimativa: ≈ custo do módulo 5. Questões 1, 3, 4 e 5 podem ser rascunhadas por modelo externo (`docs/briefings/solidos-ionicos-questoes.md`).
+**6. Sólidos e bandas** — ver o contrato. Estimativa: ≈ custo do módulo 5. Questões 1, 3, 4 e 5 podem ser rascunhadas por modelo externo (feito; briefing apagado em 26/12/2026).
 
 **7. Redox (Latimer e Frost).**
 - Dados: potenciais padrão em meio ácido e básico para 3 a 4 elementos (N, Mn, Cl, Fe ou Cr), **cada valor com página** (CRC e Miessler); controle de que Latimer ↔ Frost é consistente (nE° = soma dos ΔG/F).

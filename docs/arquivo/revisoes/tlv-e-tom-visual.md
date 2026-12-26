@@ -1,7 +1,7 @@
 # Revisão independente: módulo 4 (`tlv-e-tom`), versão "visual primeiro" (onda A)
 
 > Revisor de fontes · 09/12/2026. Quem revisa não escreveu o conteúdo e não corrigiu nada. Fórmula usada: "conferido com a fonte" (nunca "correto"). IA conferindo IA tem pontos cegos parecidos; veja "O que o Gabriel deve ver primeiro" no fim.
-> Revisão anterior (28/11/2026, versão texto): `docs/revisoes/tlv-e-tom.md`, mantida intacta.
+> Revisão anterior (28/11/2026, versão texto): `docs/arquivo/revisoes/tlv-e-tom.md`, mantida intacta.
 > Método: Miessler 5ª ed. (impressa = PDF − 15) por OCR nas p. 117–137, 139–140, 158–163, 46, 196, 305, 311, e **vistas como imagem** as p. 117, 118 e 136; CRC 84ª ed. p. 9-82 e 9-83 **vistas como imagem**. `npm run testar` (19 arquivos, 512 testes, tudo passa) mais 14 mutações em cópia isolada fora do repositório (`tom-figuras.test.ts`, depois `src/lib/` inteiro). Navegador sem cabeça (Chromium) no servidor local já em execução: 390 px escuro com toque, 1280 px claro, teclado, Esc, tecla M, "Montar no diagrama", console.
 
 ## 1. A revisão anterior: o que foi corrigido

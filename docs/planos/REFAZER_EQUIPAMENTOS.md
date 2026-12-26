@@ -9,7 +9,7 @@
 | `docs/briefings/equipamento-*.md` | Cada um ganhou "Referência física": figura do Skoog com página, carcaça (dimensões do manual), posição das peças, controles. **Faltava a foto/imagem do aparelho**; era só texto. |
 | `docs/regras/INSPIRACOES.md` seção 2 | Tabela de imagens de referência (Commons, catálogos) e regra de recriar do zero (2.1). Seção 1: manuais baixados em `referencias/manuais/`. |
 | `docs/regras/UX_VISUAL.md` regras 12–14 | Controle no próprio objeto (sem slider solto), página enxuta (ressalva em "Sobre este desenho"), estilo minimalista. |
-| `docs/planos/FILA_DE_TAREFAS.md` bloco 1 | Fila dos equipamentos; 1.1 (CG) feito. |
+| `docs/arquivo/planos/FILA_DE_TAREFAS.md` bloco 1 | Fila antiga dos equipamentos (todos refeitos em 20/12; falta a conferência do Gabriel). |
 
 ## Referência visual obrigatória (nunca mais começar sem ela)
 Antes de desenhar, a sessão deve ter **olhado**, e anotado no briefing, na seção "Referência física":

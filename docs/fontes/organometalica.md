@@ -1,6 +1,6 @@
 # Mapa de fontes: módulo 14, Bloco d e organometálica (14a `bloco-d-e-organometalica`, 14b `catalise-organometalica`)
 
-Data: 13/12/2026 · Dados: `src/data/organometalica.json` (tudo `"revisao": "ia"`) · Contrato: `docs/contratos/bloco-d-e-organometalica.md`.
+Data: 13/12/2026 · Dados: `src/data/organometalica.json` (tudo `"revisao": "ia"`) · Contrato: `docs/arquivo/contratos/bloco-d-e-organometalica.md`.
 Conversões: **Miessler 5ª ed. (pt-BR): impressa = PDF − 15** (conferido: PDF 488 mostra "473"; PDF 565 "550"). **Housecroft 2ª ed.: impressa = PDF − 37** (PDF 840 traz "803"). Cotton & Wilkinson: não usado (sem página impressa conferida).
 Conferido **na imagem da página** (PDF renderizado): Tab. 13.1 (p. 473–474), Ex. 13.2 (p. 474), lista dos 5 hexacarbonilas (p. 480), Tab. 13.2 e Fig. 13.14 (p. 481), Tab. 13.3 (p. 485), Fig. 13.18 e 13.19 (p. 486), Fig. 13.8 (p. 475), Fig. 13.28 (p. 496), Tab. 13.4 (p. 497), Tab. 13.9 (p. 512), Tab. 13.11 (p. 516), Fig. 14.17 (p. 546), 14.18 (p. 547), 14.20 (p. 550), 14.21 (p. 551), 14.22 (p. 552), 14.24 (p. 555) e Tab. 14.7 (p. 559). **Só texto (OCR)**: Tab. 13.10, Fig. 13.16, 14.36 (p. 560), 14.30 a 14.35, 14.1, reforma a vapor e deslocamento água–gás (p. 560–561), 15.2.
 

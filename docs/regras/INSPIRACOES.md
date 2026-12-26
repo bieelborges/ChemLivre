@@ -64,6 +64,23 @@ Servem para a proporção da carcaça, o painel, as portas e a posição das pe�
 - Three.js / Threlte (já no projeto). Texturas e iluminação CC0: [Poly Haven](https://polyhaven.com) e [ambientCG](https://ambientcg.com). Modelos do Sketchfab só se CC BY ou CC0, registrados em `/creditos`.
 - Skills disponíveis: `anatomy` (figuras isométricas de aparelho; foi a que deu certo), `motion-ui`, `three-quarks` (chama, vapor e bolhas), `jolt-physics` (gotas e sólidos caindo, se preciso).
 
+## 5b. Sites, ferramentas e artigos vistos em 26/11–25/12/2026 (olhar, não copiar)
+| Referência | O que aproveitar | Licença / cuidado |
+|---|---|---|
+| [Provy](https://provyapp.com/) | "O que mais cai", caderno de erros, flashcards de omitir palavra, prévia antes do cadastro | Proprietário |
+| [PossieChem](https://possiechem.com/) | Uma ideia por página, pré-requisitos no topo, "Key idea"/"Watch out", IA presa ao próprio conteúdo | Todos os direitos reservados |
+| [Materia MSE](https://www.materiamse.com/) | Modelos de projeto, experimentos caseiros, mapa de materiais do carro | Todos os direitos reservados |
+| [Otterbein Symmetry](https://symotter.org/gallery) | Galeria de grupos de ponto e fluxograma | Sem licença informada: só linkar |
+| [StudyFetch](https://www.studyfetch.com/features/sparke-visuals) | Estilos de tutor (socrático) | Comercial |
+| [Jogo de RMN 同定職人](https://nmr-kantei-lab73.plaidgrackle4.chatgpt.site/) | Níveis por formação, zoom no pico, aviso de espectro simulado | Sem licença informada |
+| [BondSmith](https://github.com/jameshyojaelee/BondSmith) | Desenho de estruturas (SVG), RMN 1D, servidor MCP | MIT; projeto novo (v0.4.0) |
+| [Liquid Glass UI](https://github.com/bilalgursen/liquid-glass) | Física de mola (refazer em Svelte) | MIT; React + WebGL, pesado |
+| [pgf-PeriodicTable](https://ctan.org/pkg/pgf-periodictable), [pgf-spectra](https://ctan.org/pkg/pgf-spectra) | Materiais em PDF; ideia de espectros | LPPL 1.3 |
+| [NIST ASD](https://physics.nist.gov/asd), [PubChem](https://pubchem.ncbi.nlm.nih.gov) | Dados de linhas espectrais e coordenadas 3D | Dados públicos; citar |
+| [DeepChem](https://deepchem.io/tutorials/the-basic-tools-of-the-deep-life-sciences/), [Omni-Mol](https://arxiv.org/abs/2502.01074), [SpecDeck](https://arxiv.org/abs/2612.13505), [Google RMN](https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/) | IA na Química: para a curadoria e "Para além da sala de aula" | Previsões nunca viram dado do site |
+| [aula-interativa, ui-humanizer](https://github.com/gabrielgreco1/skills); [marketingskills](https://github.com/coreyhaines31/marketingskills) (seo-audit, schema, ai-seo, content-strategy, social, copywriting) | Skills úteis; ler o `SKILL.md` antes de instalar | webscraping-expert/agentbox: não usar |
+| Geradores de imagem por IA (Figpad, GPAI) | Só rascunho de composição; o final é SVG próprio | Conferir termos de uso |
+
 ## 6. Como usar nas próximas tarefas
 1. **Equipamento:** seções 1 e 2 vão para o briefing, com a figura e a página do livro, antes de codar. Depois, Ciechanowski e PhET para a interação.
 2. **Página ou landing:** seção 4. Rodar `ai-design-check` no fim.

@@ -1,93 +1,70 @@
-# Próximas tarefas (criado em 20/12/2026, ao fim da Orgânica 2)
+# Próximas tarefas do Claude (lista única, em ordem)
 
-Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`; testes + build no fim; commit local, sem push. Conferir no navegador (Playwright, `playwright-core` + Chromium do cache) antes de commitar.
+> Um item por sessão; ajustes pequenos podem ir em sequência. O que depende do Gabriel está em `COMECE_AQUI.md`.
+> Marcas: `[ ]` aberta · `[~]` em andamento (com nota) · `[x]` feita (com o commit) · `[!]` travada (com o motivo).
+> O que já foi feito até 26/12/2026: `docs/arquivo/planos/proximas-tarefas-ate-2026-12-26.md`.
+> Bancadas: `docs/moldes/MOLDE_BANCADA.md` e `docs/regras/PADRAO_DIDATICO_BANCADAS.md`; controles na própria cena (arrastar, com teclado), sem botões +/−; entram `em-breve`. Sem briefing? Escrever antes, por `docs/briefings/_modelo.md`, com livro e página.
+> Módulos: `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`.
 
-## 0. Inauguração em 01/01/2027 (levantado em 26/12/2026; vem antes das outras seções)
-**Claude (uma sessão):**
-- [x] (26/12) Prévia ao compartilhar: `og:title`, `og:description`, `og:image` e `canonical` em todas as páginas (hoje só há `description`).
-- [x] (26/12) Página 404 própria (`src/pages/404.astro`); hoje aparece a do GitHub, em inglês.
-- [x] (26/12) `sitemap` e `robots.txt` (os dois dão 404 no ar).
-- [x] (26/12) `[PENDENTE_FONTE]` fora de `src/data`, módulos, questões, telas e páginas (0 no site construído; a palavra só resta no código que trata a marca e em testes). Trecho novo em `/sobre`. Correções ao documento `resolucao-fontes-pendentes.md`, conferidas na fonte: acetilacetona é CID 31261 (56840974 é o Co(acac)₃); eletrodo de vidro é Skoog-Fund8, Eq. 21.10, p. 608; MnO₂/Mn(OH)₃ ficou em branco, porque o Housecroft traz valores que não concordam (Fig. 7.2 e Eq. 7.35); alcalinos com ácidos não estão na página citada; ferroceno, B₁₂H₁₂ e rede de 600 linhas/mm seguem sem fonte.
-- [x] (26/12) Matriz do bloco s com H₂, N₂, halogênios e O₂ do grupo 2 (31 células novas, Housecroft p. 262 e 279).
-- [x] Conta e Supabase (25/12, Gabriel): projeto criado, migrations `0001`/`0002` rodadas, `.env` configurado na raiz e Custom SMTP via Resend (`mail.chemlivre.com.br`) validado no `localhost`. *(Nota de deploy: `npm run build` local já embute as chaves `PUBLIC_` em `dist/` para subir em `chemlivre.com.br`; se usar GitHub Actions/Pages no push, adicionar os dois secrets no repositório ou manter fora do menu se preferir.)*
-- [x] (26/12) Publicado com o ok do Gabriel.
-- [ ] Conta: falta programar a sincronização do progresso (hoje só entra, sai e apaga; a página diz "em preparação"). Depois, pôr as chaves `PUBLIC_SUPABASE_*` como secrets e passá-las ao build em `.github/workflows/publicar.yml`.
+## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
+<!-- fila:inicio -->
+**Bancadas com briefing pronto**
+- [ ] Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
+- [ ] Orgânica: condensação aldólica cruzada (`docs/briefings/bancada-organica-aldolica-cruzada.md`)
+- [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
+- [ ] Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)
+- [ ] Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
+- [ ] Bioquímica: cinética enzimática (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
 
-**Gabriel:**
-- [ ] Olhar no celular: página inicial, um módulo de cada trilha e a Análise qualitativa.
-- [ ] Divulgação: perfis, bio com link e post de abertura. Sugestão: post simples em 01/01 (feriado) e campanha na segunda, 04/01.
+**Bancadas que ainda precisam de briefing** (meta: 5 por trilha)
+- [ ] Química Geral: medidas, algarismos significativos e densidade
+- [ ] Química Geral: ciclo do cobre (estequiometria e rendimento)
+- [ ] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂)
+- [ ] Química Geral: reações em solução (precipitação e condutividade)
+- [ ] Química Geral: teste de chama e espectros de linhas
+- [ ] Orgânica: esterificação de Fischer (acetato de isoamila), refluxo e destilação
+- [ ] Orgânica: recristalização da acetanilida e ponto de fusão
+- [ ] Orgânica: cromatografia em camada delgada (CCD) na bancada do AAS
+- [ ] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização)
+- [ ] Físico-Química: crioscopia (massa molar)
+- [ ] Bioquímica: titulação da glicina (pKa e pI)
+- [ ] Bioquímica: isolamento da caseína do leite no ponto isoelétrico
+- [ ] Bioquímica: dosagem de proteínas (biureto ou Bradford) com curva de calibração
+- [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina
 
-**Depois da inauguração:** bancadas `em-breve` (7, conforme a conferência), bancadas novas (seção A2), login e sincronização do progresso, fontes restantes, teste com leitor de tela e rodada com estudantes.
+**Melhorias no que já existe**
+- [ ] Controles na cena também nas bancadas antigas (espátula e estufa do Al(acac)₃ etc.)
+- [ ] Alvos de toque pequenos (387 itens) e avisos moderados de `docs/revisoes/auditoria-ux.md`
+- [ ] Análise qualitativa: achar a fonte da cor do FeS
+- [ ] Trilha por ementa: sinônimos, conceitos de todas as trilhas e datas de prova virando agenda de revisão
+- [ ] Busca no site inteiro (Pagefind e atalho ⌘K): módulo, bancada, equipamento e termo
+- [ ] Módulos seguintes das trilhas de Orgânica, Físico-Química, Química Geral e Bioquímica, um por sessão (`docs/planos/PLANO_*.md`)
+<!-- fila:fim -->
 
-## A. Refazer módulos pelo molde (do pior para o melhor, segundo `docs/revisoes/AUDITORIA_MODULOS_NOVOS.md`)
-- [x] Orgânica 2: Newman (arrasto), anéis, cadeira e `IsomerosENomes` (21/12: esqueletos desenhados no SVG, tocar nas pontas da cadeia e na ponta da numeração; régua de n).
-- [x] Orgânica 3 (slider + input): [x] `PolarimetroVivo` feito 20/12 (frascos, fichas de concentração, ponta do tubo e alça de proporção no desenho; previsão no balão), [x] `CentroQuiral` feito 20/12 (arrasto gira, toque nos grupos ordena, fichas no desenho), [x] `OutrosCentros` feito 20/12 (molécula e reflexo desenhados, guarda-chuva da amina vira), [x] `MatrizEstereoisomeros` feito 20/12 (quadrado de projeções de Fischer, relação acende na linha).
-- [x] Orgânica 1 refeita 20/12: hibridização, carga formal, ressonância, setas curvas e pKa desenhados, com toques e arrastos no próprio desenho; fórmulas estruturais com `Estrutura.astro` (ReShiki no build).
-- [x] Analítica `estatistica-analitica`: gradiente listrado trocado por contorno tracejado (20/12; não havia `<select>` real). Ainda tem linhas de botões e `Passo` (− valor +) a levar para o desenho.
-- [x] Instrumental `condutimetria-e-coulometria`: gradiente listrado trocado por cor sólida com contorno tracejado (20/12).
-- [x] Química Geral 1, 3, 4; Físico-Química 1–4; Bioquímica 1 e 2: trocar linhas de botões por controle no objeto.
-  - [x] QG 1, QG 3, QG 4, FQ 1 e FQ 2 (20/12/2026; peças comuns `visuais/FichaSvg`, `TermometroSvg`, `PistaoSvg`). FQ 3, FQ 4, Bioquímica 1 e 2 também (20/12/2026), com auditoria ai-design-check sem pendências. Conferido só na largura de computador; falta olhar no celular.
-- [x] Instrumental: demais módulos com muitos botões (CLAE 13, voltametria 18, AA 16).
-  - [x] Voltametria, âncora `VoltamogramaCiclicoEDifusao` (21/12): ponto arrastável no voltamograma (setas no teclado), régua de velocidade, fichas de cinética e Traçar no desenho. `CelulaTresEletrodosECapacitancia` e `OxigenioEUltramicroeletrodos` também (21/12: toque nas peças, linha de amostragem arrastável, régua, fichas no desenho). `OndaVoltametricaEstacionaria` e `EtapasRedissolucaoASV` também: voltametria completa (21/12). CLAE (21/12): régua no lugar de Passo, fichas no desenho, blocos tocáveis (Mapa decisório e Modos ficaram: já são cartões). AA (21/12): réguas e fichas no desenho, etapas do forno tocáveis; item concluído (falta só conferir no celular).
+## 2. Com o Gabriel por perto (o script não faz)
+- [ ] Conta: sincronizar o progresso entre navegador e conta, sem perder nada, e a revisão espaçada; depois pôr as chaves `PUBLIC_SUPABASE_*` como secrets e no build (`.github/workflows/publicar.yml`). Guia: `docs/planos/SUPABASE.md`
+- [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
+- [ ] Teste manual com leitor de tela
 
-## A2. Bancadas das trilhas novas (pedido de 21/12/2026; depois da seção A)
-Seguir `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (referência: Bancada 1, Co(acac)₃ + UV-Vis) e a manipulação direta do molde (`CarnotMaquina.svelte`). Uma bancada por sessão; escopo e dados com fonte antes de construir.
-Meta do Gabriel: **pelo menos 5 bancadas por trilha.** Os nomes abaixo são a proposta inicial (experimentos clássicos de graduação ligados aos módulos); cada um ainda precisa de briefing em `docs/briefings/` (molde `_modelo.md`) com dados de livro e página.
-- **Melhorias aceitas pelo Gabriel (22/12/2026):**
-  - [x] **Peças comuns antes das próximas bancadas** (25/12/2026): `bancadaComum.ts`, `motor/base.svelte.ts`, `lab/tela/*`, `JanelaDoObjeto`, `bancada3d.css`; uso em `docs/moldes/MOLDE_BANCADA.md` §4. As 11 bancadas conferidas no navegador (computador e celular) com `ferramentas/conferir-bancadas.mjs`.
-  - [ ] **Controles na cena, sem botões +/−** nas bancadas novas (começa no AAS: espátula, temperatura do banho, braço do ATR arrastáveis, com teclado); depois levar o mesmo às bancadas antigas (espátula e estufa do Al(acac)₃ etc.).
-  - [x] **Antigravity (fontes, 25/12):** reta do eletrodo de vidro conferida em Skoog-Fund8, Cap. 21, Seção 21D, Eq. 21.10–21.11, p. 609–610 (junto com as demais fontes em `docs/entregas-externas/resolucao-fontes-pendentes.md`).
-- **Orgânica** (3 briefings prontos + 2 novos)
-  - [x] Síntese do AAS (25/12/2026, `emBreve`): falta o Gabriel conferir no navegador. CCD depois.
-  - [ ] Extração ácido-base (`bancada-organica-extracao-acido-base.md`)
-  - [ ] Condensação aldólica cruzada (`bancada-organica-aldolica-cruzada.md`)
-  - [ ] Novo: esterificação de Fischer (acetato de isoamila), refluxo e destilação
-  - [ ] Novo: recristalização da acetanilida e ponto de fusão (pureza)
-- **Físico-Química** (3 prontos + 2 novos)
-  - [ ] Cinética e Arrhenius (`bancada-fq-cinetica-arrhenius.md`)
-  - [ ] Corrosão galvânica (`bancada-fq-corrosao-galvanica.md`)
-  - [ ] Diagrama ternário (`bancada-fq-diagrama-ternario.md`)
-  - [ ] Novo: calorimetria (constante do calorímetro e entalpia de neutralização)
-  - [ ] Novo: crioscopia (massa molar pelo abaixamento do ponto de congelamento)
-- **Química Geral** (5 novos)
-  - [ ] Medidas, algarismos significativos e densidade (liga QG 1)
-  - [ ] Ciclo do cobre: estequiometria e rendimento
-  - [ ] Volume molar de gás: Mg + HCl com coleta de H₂ (liga QG 4)
-  - [ ] Reações em solução: precipitação e condutividade (liga QG 3)
-  - [ ] Teste de chama e espectros de linhas
-- **Bioquímica** (1 pronto + 4 novos)
-  - [ ] Cinética enzimática (`bancada-bioquimica-cinetica-enzimatica.md`)
-  - [ ] Novo: titulação da glicina (pKa e pI; liga Bioquímica 1)
-  - [ ] Novo: isolamento da caseína do leite no ponto isoelétrico
-  - [ ] Novo: dosagem de proteínas (biureto ou Bradford) com curva de calibração
-  - [ ] Novo: cromatografia de aminoácidos em papel com ninidrina
+## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
+- [ ] Pôr no site as ilustrações redesenhadas que ele aprovar (68 prontas em `docs/ilustracoes/lotes/`, nenhuma em uso) e aproveitar as 81 imagens livres (`biblioteca-imagens/selecionadas/`), com crédito em `/creditos`
+- [ ] Mudar para `disponivel` as bancadas e os equipamentos liberados
+- [ ] Defeitos pequenos anotados sem descrição: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demonstração do Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada do Co(acac)₃
+- [ ] Calibração com padrões arrastáveis
+- [ ] Radar de eventos (`docs/planos/RADAR_DE_EVENTOS.md`): faltam os links oficiais
+- [ ] Curadoria de pesquisas recentes (`docs/planos/CURADORIA_PESQUISAS.md`): falta o nome da página
 
-## B. Qualidade e conteúdo
-- [x] (20/12, sessão do app) Trocar `data-area` emprestado pelas cores de área definidas pelo Gabriel (se existirem em `tokens.css`; ver item 0.2 de `SESSAO_UNICA.md`).
-- [x] (21/12, Antigravity) Fechar `[PENDENTE_FONTE]` com fontes conferidas: `src/` de 1.157 para ~450 linhas; o que resta é marcação honesta (sem dado no livro, medidas esquemáticas, normas institucionais, escolhas didáticas).
-- [x] Rodar `node ferramentas/auditar-ux.mjs` (21/12: 218 achados; `nested-interactive` corrigido). Restam: foco invisível no Tab em elementos SVG (20), tabela rolável sem teclado em `/organica/estereoquimica`, alvos pequenos, `landmark-unique`.
-- [x] Foco invisível no Tab em SVG (21/12): era falso positivo do medidor (foco desenhado no traço de um filho SVG); `auditar-ux.mjs` agora reconhece regras `:focus-visible`. 20 → 0. Também: tabela rolável de `/organica/estereoquimica` com teclado e alvo de "Reportar erro" ≥ 44 px. Auditoria refeita 21/12 após alvos de 44 px e seções com nome repetido virando grupos.
-- [x] (25/12, Antigravity) JSON completo do M4 Analítica Qualitativa (`docs/entregas-externas/analitica-qualitativa/dados.json`: grupos I–V, complexos, chama e 9 ânions conferidos) pronto para o Claude Code plugar.
-- [x] (26/12, Antigravity) Levantamento completo das fontes restantes em `docs/entregas-externas/resolucao-fontes-pendentes.md` (Inorg. Synth. 1939/1946, J. Chem. Educ. 1995, Fe-fenantrolina, Spectronic 20, MnO₂/Mn(OH)₃, 82 reatividades do bloco s no Housecroft Caps. 10–11 e geometrias de `simetria.json`), com padrão definido pelo Gabriel para zerar `[PENDENTE_FONTE]`.
-
-## B2. Radar de eventos (ideia de 21/12/2026)
-- [ ] `docs/planos/RADAR_DE_EVENTOS.md`: página estática com congressos e encontros (SBQ Sul etc.), pontos no Lattes pelo edital UDESC como exemplo. Antes de construir: o Gabriel manda os links oficiais dos primeiros eventos.
-
-## B3. Ideias de 22–25/12/2026 (só plano; o Gabriel aprova antes)
-- [ ] Curadoria de pesquisas recentes: `docs/planos/CURADORIA_PESQUISAS.md` (nome da página a decidir).
-- [ ] "Cai em prova": frequência de cada tema em provas públicas (EUQ, concursos de químico), contada por nós, com `fonte` e `revisado` (inspiração: Provy).
-- [ ] Novos tipos no motor de questões: flashcard "lembrei / não lembrei" e de omitir palavra (nomenclatura IUPAC).
-- [ ] Caderno de erros / "Minha revisão" (primeiro no navegador; completo com login).
-- [ ] Dica socrática como primeiro passo das `dicas` (uma pergunta que faz olhar o modelo antes de explicar).
-- [ ] Formulário de equações por trilha, em KaTeX, cada uma com fonte e link para o módulo.
-- [ ] Prévia jogável na página inicial (pedaço do Montador de geometria).
-- [ ] Filtros da estante e da trilha no endereço (`?modulo=10`).
-- [ ] Galeria própria de grupos de ponto (simetria): coordenadas do PubChem/CCCBDB, aplicar a operação e ver os átomos trocarem; Otterbein só como link.
-- [ ] Espectro de emissão do elemento clicado na tabela, com dados do NIST ASD.
-- [ ] Página "Para além da sala de aula": pesquisa (IC), provas, programas, ferramentas, comunidade; cada item com link oficial e data de conferência.
-- [ ] Avaliar o BondSmith (MIT, desenho de estruturas e RMN, servidor MCP) para as ilustrações de moléculas.
-
-## C. Dependem do Gabriel
-- Conferir no navegador os pilotos e equipamentos (lista no `PONTO_DE_PARADA.md`).
-- Decidir o livro da M4 Qualitativa; decidir se a Calibração ganha padrões arrastáveis.
-- Decidir se `docs/divulgacao/` sai do rastreamento (`git rm -r --cached`).
+## 4. Ideias (só com o OK do Gabriel)
+- [ ] "Cai em prova": frequência de cada tema em provas públicas, contada por nós, com fonte
+- [ ] Questões: cartão "lembrei / não lembrei" e de omitir palavra (nomenclatura)
+- [ ] Caderno de erros / "Minha revisão"
+- [ ] Dica socrática como primeiro passo das dicas
+- [ ] Formulário de equações por trilha, com fonte e link para o módulo
+- [ ] Prévia jogável na página inicial (pedaço do Montador de geometria)
+- [ ] Filtros da estante e da trilha no endereço (`?modulo=10`)
+- [ ] Galeria própria de grupos de ponto (coordenadas do PubChem/CCCBDB)
+- [ ] Espectro de emissão do elemento clicado na tabela (NIST ASD)
+- [ ] Página "Para além da sala de aula": iniciação científica, provas, programas e comunidade
+- [ ] Avaliar o BondSmith (MIT) para desenhar moléculas
+- [ ] Perfil de professor (e-mail institucional, Lattes/ORCID) e materiais CC BY
+- [ ] Vídeo curto por módulo com comentários moderados, depois da conta

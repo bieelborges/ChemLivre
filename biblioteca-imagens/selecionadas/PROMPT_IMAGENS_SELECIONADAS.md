@@ -1,7 +1,7 @@
 # Prompt — Adaptar as imagens selecionadas ao estilo do Chem Livre
 
-> Cole no Claude Code depois de aplicar o PROMPT_IDENTIDADE_INTERFACE.md e o
-> PROMPT_ESTILO_ILUSTRACAO.md. As imagens estão em
+> Cole no Claude Code depois de aplicar o docs/regras/UX_VISUAL.md e o
+> docs/regras/ESTILO_ILUSTRACAO.md. As imagens estão em
 > `biblioteca-imagens/selecionadas/`.
 
 ---
@@ -37,7 +37,7 @@ Estilo realista com brilhos, que destoa da marca. NÃO use os arquivos no site.
 - Use-os só como referência de forma e proporção para criar os componentes da
   biblioteca de ilustração (béquer, erlenmeyer, balão, bureta, funil de
   separação, condensador, funil de Büchner, cubeta, espectrofotômetro etc.).
-- Desenhe do zero, seguindo o PROMPT_ESTILO_ILUSTRACAO.md, com nível e cor do
+- Desenhe do zero, seguindo o docs/regras/ESTILO_ILUSTRACAO.md, com nível e cor do
   líquido configuráveis.
 - Se o resultado ficar muito próximo de um original, registre o crédito
   (Servier Medical Art, CC BY 3.0) por segurança.

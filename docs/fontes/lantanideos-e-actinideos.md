@@ -1,6 +1,6 @@
 # Mapa de fontes: módulo 15, Lantanídeos e actinídeos (`lantanideos-e-actinideos`)
 
-Data: 13/12/2026 · Dados: `src/data/lantanideos.json` · Contrato: `docs/contratos/lantanideos-e-actinideos.md`
+Data: 13/12/2026 · Dados: `src/data/lantanideos.json` · Contrato: `docs/arquivo/contratos/lantanideos-e-actinideos.md`
 
 ## Conversões de página (conferidas no cabeçalho)
 - **Housecroft & Sharpe, 2ª ed. (2005)**, texto em inglês: **impressa = PDF − 37** (PDF 779 traz "742 Chapter 24"). Capítulo 24 = impressas 741–770.

@@ -1,6 +1,6 @@
 # Briefing: construir o M4 da Analítica (`analise-qualitativa`)
 
-> 25/12/2026. Complementa `docs/contratos/analitica-qualitativa.md`; onde divergir, vale este arquivo. Nada foi construído ainda além de `src/data/analitica-qualitativa.json` e `src/lib/analitica-qualitativa.ts` (sulfetos, 7 testes).
+> 25/12/2026. Complementa `docs/contratos/analitica-qualitativa-contrato.md`; onde divergir, vale este arquivo. Nada foi construído ainda além de `src/data/analitica-qualitativa.json` e `src/lib/analitica-qualitativa.ts` (sulfetos, 7 testes).
 > Base do texto, questões e conceitos: `docs/entregas-externas/analitica-qualitativa/` (aproveitável, com as correções abaixo).
 
 ## Correções ao rascunho (conferidas na fonte)

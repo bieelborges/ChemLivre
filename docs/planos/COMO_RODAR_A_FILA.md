@@ -6,7 +6,7 @@ Num terminal, na pasta do projeto:
 cd ~/ChemLivre
 ./ferramentas/rodar-fila.sh
 ```
-- O script chama `claude -p` com `docs/planos/PROMPT_FILA.md`, uma tarefa por vez, até não haver mais `[ ]` ou `[~]` na seção "FILA AUTÔNOMA" de `docs/planos/FILA_DE_TAREFAS.md`.
+- O script chama `claude -p` com `docs/planos/PROMPT_FILA.md`, uma tarefa por vez, até não haver mais `[ ]` ou `[~]` na seção 1 de `docs/planos/PROXIMAS_TAREFAS.md` (entre as marcas `fila:inicio` e `fila:fim`).
 - **Limite de uso acabou?** Ele espera 30 min e tenta de novo, sozinho. Para mudar a espera: `ESPERA_LIMITE=3600 ./ferramentas/rodar-fila.sh`.
 - **Modo de permissão:** `auto`. O Claude age sem perguntar e um classificador barra o que parecer perigoso. O prompt proíbe push, downloads e instalações.
 - **Mac acordado:** para ele não dormir durante a fila, rode com `caffeinate -i ./ferramentas/rodar-fila.sh`.
@@ -19,7 +19,7 @@ cd ~/ChemLivre
 ## Parar e retomar
 - **Parar:** `Ctrl+C`. A tarefa em andamento fica `[~]`.
 - **Retomar:** rode o script de novo; ele continua da tarefa `[~]`.
-- **Pular uma tarefa:** troque a marca dela para `[!]` no arquivo da fila.
+- **Pular uma tarefa:** troque a marca dela para `[!]` em `PROXIMAS_TAREFAS.md`. Para mudar a ordem, mova a linha.
 
 ## Ao voltar
 1. Leia o resumo em `docs/PONTO_DE_PARADA.md` e os `[!]`.

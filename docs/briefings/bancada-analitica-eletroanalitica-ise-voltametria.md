@@ -76,7 +76,7 @@ Integrar os dois grandes eixos da eletroanalítica quantitativa de traços em á
 | Faixa típica de detecção e parâmetros ASV / DPASV | $10^{-6}\text{ a }10^{-9}\text{ mol L}^{-1}$ (ex.: $25\text{ ppb}$ na Fig. 25-33); pausa de $30\text{ s}$ entre deposição e varredura; deposição de $1\text{ min}$ ($10^{-7}\text{ M}$) a $30\text{ min}$ ($10^{-9}\text{ M}$) | **Skoog-Fund8**, Cap. 23, p. 710–712 (Fig. 23.26–23.27); **Skoog-Inst5**, Cap. 25, p. 590–592 (Fig. 25-33) |
 | Protocolo detalhado de preparo do TISAB (molaridades exatas / CDTA) e concentrações (Seção 37J do Fund8, só no CD-ROM) + protocolo completo de eletrólito suporte e potencial exato vs $\text{Ag/AgCl}$ da DPASV | `[PENDENTE_FONTE]` *(as Seções 37J e 37M do Skoog-Fund8 residem no CD-ROM; confirmar receita completa de TISAB e parâmetros experimentais de DPASV em norma EPA/APHA ou artigo *J. Chem. Educ.* antes de fechar o JSON)* | **Skoog-Fund8**, Seção 37H `[PENDENTE_FONTE]` |
 
-- **Motores matemáticos a reutilizar/ligar:** `potencialNikolskyEisenman` (de `docs/contratos/instrumental-potenciometria.md`) e `picoRedissolucaoAnodica` (de `docs/contratos/instrumental-voltametria.md`).
+- **Motores matemáticos a reutilizar/ligar:** `potencialNikolskyEisenman` (de `docs/contratos/instrumental-potenciometria-contrato.md`) e `picoRedissolucaoAnodica` (de `docs/contratos/instrumental-voltametria-contrato.md`).
 
 ---
 

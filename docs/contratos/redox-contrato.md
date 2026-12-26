@@ -1,6 +1,6 @@
 # Contrato do módulo 7: Redox, diagramas de Latimer e de Frost (`redox`)
 
-> Escrito em 10/12/2026 pelo Claude principal; decisões já aprovadas no plano das ondas B e C (`docs/planos/ondas-b-c.md`, seção 6: **Ellingham só como menção em "Entenda melhor"**, fonte Miessler + CRC). Formato `visual`, família de cor **Redox (roxo)**.
+> Escrito em 10/12/2026 pelo Claude principal; decisões já aprovadas no plano das ondas B e C (`docs/arquivo/planos/inorganica-modulos-5-a-10-plano.md`, seção 6: **Ellingham só como menção em "Entenda melhor"**, fonte Miessler + CRC). Formato `visual`, família de cor **Redox (roxo)**.
 > Valem as regras de `docs/regras/UX_VISUAL.md` e as **12 regras de acessibilidade** do módulo 6 (todo botão com nome; sem controle dentro de `svg role="img"`; alvos ≥ 24 px no desktop e ≥ 44 px no celular; texto ≥ 12 px; foco visível; sem `aria-hidden` sobre foco; tabela rolável com `tabindex` e `role="region"`; sem laço de `$effect` (use `untrack`/`$derived`); nada de `-Infinity`/NaN em SVG; sem rolagem lateral em 390 px; sem `<select>` nem campo de digitar; cores só por tokens, contraste ≥ 4,5:1). Depois de pronto: `npm run build && node ferramentas/auditar-ux.mjs redox`.
 
 ## 0. Fontes já localizadas (não procurar de novo)

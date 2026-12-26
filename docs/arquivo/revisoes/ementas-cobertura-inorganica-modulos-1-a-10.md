@@ -42,7 +42,7 @@ O módulo é uma **introdução**; a ementa de Estado Sólido é uma disciplina 
 - ✓ Propriedades, solvatação, raios, peróxidos/superóxidos, boranos.
 
 ## Módulo 8b (contrato, ainda não construído)
-A ementa de Inorgânica I pede, além do contrato: compostos C–O e C–N; hidretos e óxidos de N; haletos, oxoaletos e oxoácidos de P; compostos de S (hidretos, haletos, oxoácidos); oxoácidos dos halogênios; **N, P, O e S como ligantes de metais de transição**; química do xenônio. **Acrescentado ao contrato `docs/contratos/blocos-s-e-p-b.md`.**
+A ementa de Inorgânica I pede, além do contrato: compostos C–O e C–N; hidretos e óxidos de N; haletos, oxoaletos e oxoácidos de P; compostos de S (hidretos, haletos, oxoácidos); oxoácidos dos halogênios; **N, P, O e S como ligantes de metais de transição**; química do xenônio. **Acrescentado ao contrato `docs/contratos/blocos-s-e-p-b-contrato.md`.**
 
 ## Módulo 9, Coordenação e isomeria
 - **B — Rotação óptica e configuração absoluta**: a ementa pede "propriedades físicas, rotação ótica, configuração absoluta"; o módulo tem Δ/Λ mas não fala de atividade óptica. Proposta: uma frase e um conceito no glossário (atividade óptica), se o Miessler trouxer com página.
@@ -84,6 +84,6 @@ Testes 998/998 e build (28 páginas) passam. Para o Gabriel revisar: as páginas
 - **Módulo 10:** as correções da revisão `campo-cristalino-e-campo-ligante-visual.md` + `CampoLiganteOM` com os GOL (Γσ, Γπ, Fig. 10.5) e `Baricentro`.
 - **Módulo 6:** cena "empacotamento" (`EmpacotamentoCompacto`, hcp × ccp, cavidades; p. 216–218).
 - **Módulo 4:** eteno e etino em `Hibridizacao` (regras p. 159–162).
-- Revisão independente: `docs/revisoes/itens-a-ementas.md` (nada a corrigir antes de publicar; D1–D4 corrigidos pelo coordenador; termos novos no glossário: representação redutível, empacotamento compacto, cavidade intersticial). Testes 1052/1052, build 28 páginas, auditoria sem achado novo.
+- Revisão independente: `docs/arquivo/revisoes/ementas-acrescimos-revisao.md` (nada a corrigir antes de publicar; D1–D4 corrigidos pelo coordenador; termos novos no glossário: representação redutível, empacotamento compacto, cavidade intersticial). Testes 1052/1052, build 28 páginas, auditoria sem achado novo.
 - **Para o Gabriel:** G1 (p. 385, "Cr(II) de spin baixo" — erro de tradução?), G2 (t1g/t2u não desenhados no modo π), Raman da água deduzido (p. 110 + p. 626), eteno/etino montados pelas regras do livro (sem figura própria no Miessler).
 - Achados antigos que seguem: `landmark-unique` e `scrollable-region-focusable` (provável falso positivo) no módulo 3; foco nos pontos do `GraficoSVG` (falso positivo); foco nos lóbulos sp³ no celular.

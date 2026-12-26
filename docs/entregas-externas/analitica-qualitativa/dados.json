@@ -1,0 +1,590 @@
+{
+  "_leia": "Dados completos do módulo 4 da trilha Analítica (Análise qualitativa: marcha sistemática de cátions I–V e ânions). Mantém intactos os blocos 'sulfeto', 'sulfetos', 'ph_de_grupo' e 'limite_precipitacao_quantitativa' já consumidos por src/lib/analitica-qualitativa.ts, e adiciona grupos I–V completos, complexos/anfoterismo, ensaio de chama, matriz de ânions e amostras de marcha. Fontes conferidas: Skoog-Fund8 (2005), CRC Handbook © 2000 (PDF p. 1240–1241, 1311, 1313–1319), Chemistry LibreTexts (Malik, Birk e Exp. 8), Housecroft 2ª ed., Miessler 5ª ed., Atkins & Jones e NIST ASD.",
+  "sulfeto": {
+    "fonte": "Skoog-Fund8, Seção 11C.2 e Eq. 11.42, p. 304–307 (H2S saturado 0,10 mol/L; K1·K2 = 1,2×10⁻²¹; aproximação válida em meio ácido/neutro e menos precisa em pH alto)",
+    "revisao": "ia",
+    "k1k2": 1.2e-21,
+    "c_h2s": 0.1
+  },
+  "sulfetos": {
+    "fonte": "Skoog-Fund8, Ap. 2, p. A-8 (Kps clássicos, 25 °C; ZnS na forma β; MnS rosa); CdS reconferido no Cap. 11. Nota: CRC © 2000 (PDF p. 1316) usa Kspa = [M²⁺][H⁺]²/[H2S] (CuS 6×10⁻¹⁶, CdS 8×10⁻⁷, PbS 3×10⁻⁷, ZnS-α 2×10⁻⁴, FeS 6×10², MnS 3×10⁷).",
+    "revisao": "ia",
+    "itens": [
+      { "id": "CuS", "cation": "Cu²⁺", "ksp": 8e-37, "grupo": "II", "cor": "preto" },
+      { "id": "PbS", "cation": "Pb²⁺", "ksp": 3e-28, "grupo": "II", "cor": "preto" },
+      { "id": "CdS", "cation": "Cd²⁺", "ksp": 1e-27, "grupo": "II", "cor": "amarelo" },
+      { "id": "ZnS", "cation": "Zn²⁺", "ksp": 3e-23, "grupo": "III", "cor": "branco" },
+      { "id": "FeS", "cation": "Fe²⁺", "ksp": 8e-19, "grupo": "III", "cor": "preto" },
+      { "id": "MnS", "cation": "Mn²⁺", "ksp": 3e-11, "grupo": "III", "cor": "rosa" }
+    ]
+  },
+  "ph_de_grupo": {
+    "fonte": "Skoog-Fund8, Seção 11C.2, p. 305–307 e Tab. 30.3, p. 920 (marcha clássica: pH 0,5 para o grupo II e pH 9 para o grupo III)",
+    "revisao": "ia",
+    "grupo_II": 0.5,
+    "grupo_III": 9
+  },
+  "limite_precipitacao_quantitativa": {
+    "fonte": "Convenção didática nossa: 99,9 % do cátion retirado da solução (sobra ≤ 0,1 %); o livro não fixa um número único",
+    "revisao": "ia",
+    "fracao": 0.999
+  },
+  "grupos_cations": {
+    "fonte": "Marcha sistemática: LibreTexts Malik (Caps. 1, 3–6), Petrucci 18.9 e Skoog-Fund8 (Seção 30A, p. 918–921; Tab. 30.2–30.3); Kps em Skoog-Fund8 Ap. 2 (p. A-7–A-8) e CRC © 2000 (PDF p. 1313–1316); cores em CRC, Housecroft 2ª ed. e LibreTexts Birk (Tab. 30.2/30.3 do Skoog não trazem cores).",
+    "revisao": "ia",
+    "grupos": [
+      {
+        "grupo": "I",
+        "nome": "Grupo I — Cloretos insolúveis",
+        "reagente_grupo": "HCl 6 mol/L (frio)",
+        "condicao": "Meio ácido com excesso moderado de Cl⁻ (evitar excesso exagerado que forma [PbCl₄]²⁻ ou [AgCl₂]⁻)",
+        "cations": [
+          {
+            "cation": "Ag⁺",
+            "precipitado": "AgCl(s)",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco coalhado (escurece lentamente sob luz intensa)",
+            "ksp_skoog": 1.82e-10,
+            "ksp_crc": 1.77e-10,
+            "reacao_precipitacao": "Ag⁺(aq) + Cl⁻(aq) ⇌ AgCl(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Água quente (~100 °C)",
+                "resultado": "Não dissolve significativamente (permanece sólido com Hg₂Cl₂)",
+                "reacao": "AgCl(s) — insolúvel em água quente",
+                "fonte": "LibreTexts Malik 3.1–3.2"
+              },
+              {
+                "etapa": "NH₃(aq) 6 mol/L",
+                "resultado": "Dissolve formando o complexo diaminoargento(I) incolor",
+                "reacao": "AgCl(s) + 2 NH₃(aq) ⇌ [Ag(NH₃)₂]⁺(aq) + Cl⁻(aq)",
+                "fonte": "Housecroft Seção 6.12, p. 179; Skoog-Fund8 Ap. 4, p. A-11 (log β₂ = 7,22)"
+              },
+              {
+                "etapa": "Acidificação com HNO₃ 6 mol/L (confirmatório)",
+                "resultado": "Consome NH₃ como NH₄⁺ e reprecipita AgCl branco",
+                "reacao": "[Ag(NH₃)₂]⁺(aq) + 2 H⁺(aq) + Cl⁻(aq) ⇌ AgCl(s) + 2 NH₄⁺(aq)",
+                "fonte": "LibreTexts Malik 3.2; Birk Confirmatory_Tests"
+              }
+            ],
+            "fonte": "Kps: Skoog p. A-7 / CRC PDF p. 1315; cor branca: CRC / Housecroft p. 692; marcha: LibreTexts Malik Cap. 3"
+          },
+          {
+            "cation": "Pb²⁺",
+            "precipitado": "PbCl₂(s)",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco cristalino (agulhas finas ao recristalizar no resfriamento)",
+            "ksp_skoog": 1.7e-5,
+            "ksp_crc": 1.70e-5,
+            "reacao_precipitacao": "Pb²⁺(aq) + 2 Cl⁻(aq) ⇌ PbCl₂(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Água quente (~100 °C)",
+                "resultado": "Redissolve no sobrenadante quente (solubilidade sobe de 0,66 % m/m a 0 °C para 3,42 % m/m a 100 °C); nota: parte do Pb²⁺ pode passar ao Grupo II se o resfriamento for incompleto",
+                "reacao": "PbCl₂(s) ⇌ Pb²⁺(aq) + 2 Cl⁻(aq)  (ΔH > 0)",
+                "fonte": "CRC p. 8-117 (PDF p. 1311); LibreTexts Malik 3.1"
+              },
+              {
+                "etapa": "K₂CrO₄(aq) no extrato quente (confirmatório)",
+                "resultado": "Precipitado amarelo-vivo a amarelo-alaranjado de cromato de chumbo(II)",
+                "reacao": "Pb²⁺(aq) + CrO₄²⁻(aq) ⇌ PbCrO₄(s)",
+                "fonte": "Skoog-Fund8 Ap. 2, p. A-7 (Kps = 3×10⁻¹³); cor amarelo-alaranjado: CRC; LibreTexts Malik 3.2"
+              }
+            ],
+            "fonte": "Kps: Skoog p. A-7 e CRC PDF p. 1314; solubilidade térmica: CRC p. 8-117 (PDF p. 1311)"
+          },
+          {
+            "cation": "Hg₂²⁺",
+            "precipitado": "Hg₂Cl₂(s)",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco pesado (calomelano)",
+            "ksp_skoog": 1.2e-18,
+            "ksp_crc": 1.43e-18,
+            "reacao_precipitacao": "Hg₂²⁺(aq) + 2 Cl⁻(aq) ⇌ Hg₂Cl₂(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "NH₃(aq) 6 mol/L (confirmatório)",
+                "resultado": "Desproporcionamento redox: mistura cinza-escura/preta de mercúrio metálico finamente dividido + amidocloreto de mercúrio(II) branco",
+                "reacao": "Hg₂Cl₂(s) + 2 NH₃(aq) → Hg(l) + HgNH₂Cl(s) + NH₄⁺(aq) + Cl⁻(aq)",
+                "fonte": "LibreTexts Malik 3.2 e Birk Characteristic_Reactions (Hg); cor branca do Hg₂Cl₂: CRC"
+              }
+            ],
+            "fonte": "Kps: Skoog p. A-7 / CRC PDF p. 1315; reação com NH₃: LibreTexts Malik 3.2"
+          }
+        ]
+      },
+      {
+        "grupo": "II",
+        "nome": "Grupo II — Sulfetos insolúveis em ácido",
+        "reagente_grupo": "H₂S(aq) ou tioacetamida (CH₃CSNH₂) aquecida em HCl 0,3 mol/L",
+        "condicao": "pH ≈ 0,5 ([S²⁻] ≈ 1,2×10⁻²¹ mol/L para H₂S saturado 0,10 mol/L)",
+        "nota_seguranca_didatica": "Em laboratório de ensino moderno, H₂S gasoso (letal a 100 ppm, Skoog p. 307) é substituído pela hidrólise a quente da tioacetamida em escala semimicro (Skoog Tab. 12.1, p. 328; LibreTexts Birk Separations_with_Thioacetamide).",
+        "cations": [
+          {
+            "cation": "Cu²⁺",
+            "precipitado": "CuS(s)",
+            "cor": "preto",
+            "descricao_visual": "Precipitado preto fino",
+            "ksp_skoog": 8e-37,
+            "kspa_crc": 6e-16,
+            "reacao_precipitacao": "Cu²⁺(aq) + H₂S(aq) ⇌ CuS(s) + 2 H⁺(aq)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Redissolução em HNO₃ quente + excesso de NH₃(aq) (confirmatório)",
+                "resultado": "Forma solução azul-intensa do complexo tetraaminocobre(II)",
+                "reacao": "Cu²⁺(aq) + 4 NH₃(aq) ⇌ [Cu(NH₃)₄]²⁺(aq)",
+                "fonte": "Housecroft Seção 21.12, p. 674 (PDF); Miessler p. 349; Skoog Ap. 4 p. A-11 (log β₄ = 11,75)"
+              }
+            ],
+            "fonte": "Skoog-Fund8 Ap. 2 p. A-8 e Seção 11C.2 p. 305–307; LibreTexts Malik Cap. 4"
+          },
+          {
+            "cation": "Cd²⁺",
+            "precipitado": "CdS(s)",
+            "cor": "amarelo",
+            "descricao_visual": "Precipitado amarelo brilhante",
+            "ksp_skoog": 1e-27,
+            "kspa_crc": 8e-7,
+            "reacao_precipitacao": "Cd²⁺(aq) + H₂S(aq) ⇌ CdS(s) + 2 H⁺(aq)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Mascaramento de Cu²⁺ ou separação com NH₃ + H₂S",
+                "resultado": "Permite confirmar CdS amarelo sem interferência do CuS preto",
+                "reacao": "[Cd(NH₃)₄]²⁺(aq) + S²⁻(aq) ⇌ CdS(s) + 4 NH₃(aq)",
+                "fonte": "LibreTexts Malik Cap. 4 (4.2); Skoog Cap. 11"
+              }
+            ],
+            "fonte": "Skoog-Fund8 Cap. 11 e Ap. 2 p. A-8; LibreTexts Malik Cap. 4"
+          },
+          {
+            "cation": "Pb²⁺ (residual do Grupo I)",
+            "precipitado": "PbS(s)",
+            "cor": "preto",
+            "descricao_visual": "Precipitado preto",
+            "ksp_skoog": 3e-28,
+            "kspa_crc": 3e-7,
+            "reacao_precipitacao": "Pb²⁺(aq) + H₂S(aq) ⇌ PbS(s) + 2 H⁺(aq)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Oxidação com HNO₃ + H₂SO₄",
+                "resultado": "Separa como PbSO₄(s) branco antes da confirmação de Cu²⁺/Cd²⁺",
+                "reacao": "Pb²⁺(aq) + SO₄²⁻(aq) ⇌ PbSO₄(s)",
+                "fonte": "LibreTexts Malik 4.1–4.2; Skoog Ap. 2 p. A-8 (Kps = 1,6×10⁻⁸)"
+              }
+            ],
+            "fonte": "Skoog-Fund8 Ap. 2 p. A-8; LibreTexts Malik Cap. 4"
+          }
+        ]
+      },
+      {
+        "grupo": "III",
+        "nome": "Grupo III — Sulfetos e hidróxidos em meio básico tamponado",
+        "reagente_grupo": "H₂S / tioacetamida em tampão NH₃ / NH₄⁺ (ou NH₃/NH₄Cl para hidróxidos sem sulfeto)",
+        "condicao": "pH ≈ 9 ([S²⁻] sobe ~17 ordens de grandeza em relação a pH 0,5)",
+        "nota_ferro_critica": "Com sulfeto presente no Grupo III, Fe³⁺ é reduzido a Fe²⁺ e precipita como FeS preto (LibreTexts, Petrucci 18.9). Fe(OH)₃ marrom-avermelhado gelatinoso só precipita quando a separação é feita com tampão NH₃/NH₄Cl sem sulfeto (Skoog Tab. 30.2, p. 919; Housecroft Seção 21.9, p. 656 PDF).",
+        "cations": [
+          {
+            "cation": "Zn²⁺",
+            "precipitado": "ZnS(s)",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco",
+            "ksp_skoog": 3e-23,
+            "kspa_crc": 2e-4,
+            "reacao_precipitacao": "Zn²⁺(aq) + S²⁻(aq) ⇌ ZnS(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Redissolução em ácido + excesso de NaOH (anfoterismo)",
+                "resultado": "Forma íon tetrahidroxozincato(II) incolor solúvel, separando de Fe(OH)₃",
+                "reacao": "Zn(OH)₂(s) + 2 OH⁻(aq) ⇌ [Zn(OH)₄]²⁻(aq)",
+                "fonte": "Skoog-Fund8 Ap. 4 p. A-12 (log β₄ = 15,5); LibreTexts Birk (Zn)"
+              }
+            ],
+            "fonte": "Skoog-Fund8 Ap. 2 p. A-8 (ZnS-β) e Tab. 30.3 p. 920"
+          },
+          {
+            "cation": "Fe²⁺ / Fe³⁺",
+            "precipitado": "FeS(s) em meio com sulfeto; Fe(OH)₃(s) em NH₃/NH₄Cl sem sulfeto",
+            "cor": "preto (FeS) ou marrom-avermelhado gelatinoso (Fe(OH)₃ / Fe₂O₃·H₂O)",
+            "descricao_visual": "FeS preto em marcha com H₂S; após dissolução em ácido oxidante (HNO₃) e adição de NaOH, forma Fe(OH)₃ marrom-avermelhado gelatinoso",
+            "ksp_skoog": 8e-19,
+            "ksp_hidroxido_fe3": 2e-39,
+            "reacao_precipitacao": "Fe²⁺(aq) + S²⁻(aq) ⇌ FeS(s)  |  2 Fe³⁺(aq) + 3 S²⁻(aq) → 2 FeS(s) + S(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Excesso de NaOH(aq) após oxidação a Fe³⁺",
+                "resultado": "Permanece precipitado como Fe(OH)₃ marrom-avermelhado gelatinoso (não anfótero), separando de Al³⁺ e Zn²⁺",
+                "reacao": "Fe³⁺(aq) + 3 OH⁻(aq) ⇌ Fe(OH)₃(s)",
+                "fonte": "Housecroft Seção 21.9, p. 656 (PDF); Skoog Tab. 30.2 p. 919"
+              },
+              {
+                "etapa": "KSCN(aq) em meio ácido (confirmatório)",
+                "resultado": "Coloração vermelho-sangue intensa do complexo pentaaquatiocianatoferro(III)",
+                "reacao": "[Fe(H₂O)₆]³⁺(aq) + SCN⁻(aq) ⇌ [Fe(H₂O)₅(SCN)]²⁺(aq) + H₂O(l)",
+                "fonte": "Housecroft Seção 21.9, p. 658 (PDF); Skoog Seção 13F p. 364 (Kf = 1,05×10³)"
+              }
+            ],
+            "fonte": "Petrucci 18.9 (LibreTexts); Skoog Ap. 2 p. A-8 e Seção 13F; Housecroft Seção 21.9"
+          },
+          {
+            "cation": "Mn²⁺",
+            "precipitado": "MnS(s)",
+            "cor": "rosa",
+            "descricao_visual": "Precipitado rosa-pálido (escurece ao ar por oxidação)",
+            "ksp_skoog": 3e-11,
+            "kspa_crc": 3e7,
+            "reacao_precipitacao": "Mn²⁺(aq) + S²⁻(aq) ⇌ MnS(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Oxidação com NaBiO₃ em HNO₃ (confirmatório clássico)",
+                "resultado": "Solução púrpura/violeta de íon permanganato MnO₄⁻",
+                "reacao": "2 Mn²⁺(aq) + 5 BiO₃⁻(aq) + 14 H⁺(aq) → 2 MnO₄⁻(aq) + 5 Bi³⁺(aq) + 7 H₂O(l)",
+                "fonte": "LibreTexts Malik Cap. 5 (5.3)"
+              }
+            ],
+            "fonte": "Skoog-Fund8 Ap. 2 p. A-8; LibreTexts Malik Cap. 5"
+          },
+          {
+            "cation": "Al³⁺",
+            "precipitado": "Al(OH)₃(s)",
+            "cor": "branco gelatinoso",
+            "descricao_visual": "Precipitado branco gelatinoso (hidróxido anfótero)",
+            "ksp_skoog": 3e-34,
+            "reacao_precipitacao": "Al³⁺(aq) + 3 NH₃(aq) + 3 H₂O(l) ⇌ Al(OH)₃(s) + 3 NH₄⁺(aq)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Excesso de NaOH(aq) (anfoterismo)",
+                "resultado": "Dissolve completamente formando [Al(OH)₄]⁻ incolor, separando de Fe(OH)₃",
+                "reacao": "Al(OH)₃(s) + OH⁻(aq) ⇌ [Al(OH)₄]⁻(aq)",
+                "fonte": "Skoog-Fund8 Ap. 4 p. A-11 (log β₄ = 33,4); LibreTexts Birk (Al)"
+              }
+            ],
+            "fonte": "Skoog-Fund8 Ap. 2 p. A-7 e Ap. 4 p. A-11; LibreTexts Malik Cap. 5"
+          }
+        ]
+      },
+      {
+        "grupo": "IV",
+        "nome": "Grupo IV — Carbonatos alcalino-terrosos",
+        "reagente_grupo": "(NH₄)₂CO₃ em tampão NH₃ / NH₄Cl",
+        "condicao": "pH ~9–9,5 tamponado com NH₄⁺ para suprimir [OH⁻] e evitar precipitação prematura de Mg(OH)₂",
+        "nota_seletividade": "Carbonato NÃO é seletivo se aplicado como primeiro reagente da mistura bruta: precipitaria também Ag₂CO₃ (amarelo, Kps = 8,1×10⁻¹²), PbCO₃, ZnCO₃ (branco, Kps = 1,0×10⁻¹⁰) e hidróxidos de Fe³⁺/Al³⁺ (Skoog Tab. 30.3, p. 920).",
+        "cations": [
+          {
+            "cation": "Ba²⁺",
+            "precipitado": "BaCO₃(s)",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco fino",
+            "ksp_skoog": 5.0e-9,
+            "ksp_crc": 2.58e-9,
+            "reacao_precipitacao": "Ba²⁺(aq) + CO₃²⁻(aq) ⇌ BaCO₃(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Dissolução em CH₃COOH + K₂CrO₄(aq) (confirmatório)",
+                "resultado": "Precipitado amarelo de cromato de bário BaCrO₄ (Kps = 2,1×10⁻¹⁰)",
+                "reacao": "Ba²⁺(aq) + CrO₄²⁻(aq) ⇌ BaCrO₄(s)",
+                "fonte": "LibreTexts Malik Cap. 6 (6.1); Skoog Ap. 2 p. A-7"
+              }
+            ],
+            "fonte": "Skoog Ap. 2 p. A-7 / CRC PDF p. 1313; cor branca: CRC"
+          },
+          {
+            "cation": "Sr²⁺",
+            "precipitado": "SrCO₃(s)",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco",
+            "ksp_skoog": 9.3e-10,
+            "ksp_crc": 5.60e-10,
+            "reacao_precipitacao": "Sr²⁺(aq) + CO₃²⁻(aq) ⇌ SrCO₃(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Ensaio de chama (confirmatório)",
+                "resultado": "Chama vermelho-carmesim característica",
+                "reacao": "Excitação térmica de Sr na chama",
+                "fonte": "Housecroft Seção 11.3, p. 279; LibreTexts Malik 6.1"
+              }
+            ],
+            "fonte": "Skoog Ap. 2 p. A-8 / CRC PDF p. 1315"
+          },
+          {
+            "cation": "Ca²⁺",
+            "precipitado": "CaCO₃(s)",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco",
+            "ksp_skoog": 4.5e-9,
+            "ksp_crc": 3.36e-9,
+            "reacao_precipitacao": "Ca²⁺(aq) + CO₃²⁻(aq) ⇌ CaCO₃(s) (calcita)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Oxalato de amônio (NH₄)₂C₂O₄(aq) (confirmatório)",
+                "resultado": "Precipitado branco de oxalato de cálcio CaC₂O₄·H₂O",
+                "reacao": "Ca²⁺(aq) + C₂O₄²⁻(aq) ⇌ CaC₂O₄(s)",
+                "fonte": "LibreTexts Malik 6.1; Skoog Ap. 2 p. A-7"
+              }
+            ],
+            "fonte": "Skoog Ap. 2 p. A-7 / CRC PDF p. 1313"
+          }
+        ]
+      },
+      {
+        "grupo": "V",
+        "nome": "Grupo V — Cátions solúveis",
+        "reagente_grupo": "Nenhum reagente precipitante comum (permanecem no sobrenadante final)",
+        "condicao": "Identificação por ensaio de chama (Na⁺, K⁺), precipitação específica (Mg²⁺ como MgNH₄PO₄ ou Mg(OH)₂) e volatilização de NH₃ em meio básico (NH₄⁺)",
+        "cations": [
+          {
+            "cation": "Na⁺",
+            "precipitado": "Nenhum na marcha",
+            "cor": "solução incolor; chama amarelo-intensa",
+            "descricao_visual": "Solução incolor; no ensaio de chama produz brilho amarelo intenso persistente",
+            "reacao_precipitacao": "Não precipita com HCl, H₂S, NH₃/S²⁻ ou (NH₄)₂CO₃",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Ensaio de chama (confirmatório)",
+                "resultado": "Chama amarelo-intensa (dubleto Na I 588,995 / 589,592 nm)",
+                "reacao": "Na* → Na + hν (589 nm)",
+                "fonte": "Housecroft Seção 10.3, p. 261; NIST ASD"
+              }
+            ],
+            "fonte": "LibreTexts Malik Cap. 6 (6.2); Housecroft p. 261; NIST ASD"
+          },
+          {
+            "cation": "K⁺",
+            "precipitado": "Nenhum na marcha",
+            "cor": "solução incolor; chama lilás",
+            "descricao_visual": "Chama lilás/violeta pálida (observada com vidro de cobalto para filtrar o Na⁺)",
+            "reacao_precipitacao": "Não precipita na marcha sistemática",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Ensaio de chama com vidro de cobalto",
+                "resultado": "Chama lilás (linhas K I 766,49 / 769,90 nm e 404,41 nm)",
+                "reacao": "K* → K + hν",
+                "fonte": "Housecroft Seção 10.3, p. 261; NIST ASD"
+              }
+            ],
+            "fonte": "LibreTexts Malik Cap. 6 (6.2); Housecroft p. 261; NIST ASD"
+          },
+          {
+            "cation": "NH₄⁺",
+            "precipitado": "Nenhum na marcha (testar na amostra original!)",
+            "cor": "gás incolor com odor amoniacal; azul no papel tornassol vermelho umedecido",
+            "descricao_visual": "Testar na amostra original antes de adicionar NH₃/NH₄Cl nos Grupos III e IV",
+            "reacao_precipitacao": "NH₄⁺(aq) + OH⁻(aq) —(Δ)→ NH₃(g)↑ + H₂O(l)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "NaOH(aq) 6 mol/L + aquecimento brando na amostra original",
+                "resultado": "Desprende NH₃(g) que torna azul o papel tornassol vermelho umedecido",
+                "reacao": "NH₃(g) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)",
+                "fonte": "LibreTexts Birk (NH4+); Malik 6.2; CRC pKa(NH₄⁺) = 9,25 (p. 8-43, PDF p. 1240)"
+              }
+            ],
+            "fonte": "LibreTexts Malik 6.2 e Birk; CRC PDF p. 1240"
+          },
+          {
+            "cation": "Mg²⁺",
+            "precipitado": "Não precipita em Grupo IV graças ao tampão NH₄⁺; precipita fora do tampão como Mg(OH)₂",
+            "cor": "branco",
+            "descricao_visual": "Precipitado branco cristalino de MgNH₄PO₄ ou gelatinoso de Mg(OH)₂",
+            "ksp_mg_oh2_skoog": 7.1e-12,
+            "ksp_mg_oh2_crc": 5.61e-12,
+            "reacao_precipitacao": "Mg²⁺(aq) + NH₄⁺(aq) + PO₄³⁻(aq) ⇌ MgNH₄PO₄(s)",
+            "separacao_e_confirmacao": [
+              {
+                "etapa": "Na₂HPO₄ em meio amoniacal após remoção do Grupo IV",
+                "resultado": "Precipitado branco cristalino de fosfato de amônio e magnésio",
+                "reacao": "Mg²⁺(aq) + NH₄⁺(aq) + HPO₄²⁻(aq) + NH₃(aq) ⇌ MgNH₄PO₄(s) + NH₄⁺(aq)",
+                "fonte": "LibreTexts Malik 6.2; Skoog Ap. 2 p. A-7"
+              }
+            ],
+            "fonte": "LibreTexts Malik 6.2; Skoog Ap. 2 p. A-7; CRC PDF p. 1314"
+          }
+        ]
+      }
+    ]
+  },
+  "complexos_e_anfoterismo": {
+    "fonte": "Skoog-Fund8 Ap. 4 (p. A-11–A-12) e Seção 13F (p. 364); constantes globais βn e K1 a 25 °C",
+    "revisao": "ia",
+    "itens": [
+      { "especie": "[Ag(NH₃)₂]⁺", "log_beta": 7.22, "ordem": "β₂", "cor_solucao": "incolor", "papel_na_marcha": "Dissolve AgCl(s) no Grupo I e distingue Cl⁻ de Br⁻/I⁻ nos ânions" },
+      { "especie": "[Al(OH)₄]⁻", "log_beta": 33.4, "ordem": "β₄", "cor_solucao": "incolor", "papel_na_marcha": "Anfoterismo: redissolve Al(OH)₃(s) em excesso de NaOH separando de Fe(OH)₃" },
+      { "especie": "[Zn(OH)₄]²⁻", "log_beta": 15.5, "ordem": "β₄", "cor_solucao": "incolor", "papel_na_marcha": "Anfoterismo: redissolve Zn(OH)₂(s) em excesso de NaOH" },
+      { "especie": "[Cu(NH₃)₄]²⁺", "log_beta": 11.75, "ordem": "β₄", "cor_solucao": "azul-intenso", "papel_na_marcha": "Confirma Cu²⁺ (dissolve Cu(OH)₂ azul) e mascara Cu²⁺" },
+      { "especie": "[Ni(NH₃)₆]²⁺", "log_beta": 8.31, "ordem": "β₆", "cor_solucao": "azul-violeta", "papel_na_marcha": "Mascara Ni²⁺ em meio amoniacal" },
+      { "especie": "[Zn(NH₃)₄]²⁺", "log_beta": 8.89, "ordem": "β₄", "cor_solucao": "incolor", "papel_na_marcha": "Mantém Zn²⁺ solúvel em excesso de NH₃ na ausência de S²⁻" },
+      { "especie": "[Fe(SCN)]²⁺", "log_beta": 3.02, "ordem": "K₁ (Kf = 1,05×10³)", "cor_solucao": "vermelho-sangue", "papel_na_marcha": "Confirma Fe³⁺ em meio ácido" }
+    ]
+  },
+  "ensaio_de_chama": {
+    "fonte": "Cores de chama: Housecroft 2ª ed., Seções 10.3 (p. 261) e 11.3 (p. 279); linhas de emissão atômica: NIST ASD (sem bandas moleculares)",
+    "revisao": "ia",
+    "itens": [
+      { "cation": "Na⁺", "cor_chama": "amarelo", "descricao_visual": "Chama amarelo-intensa persistente", "linhas_nist_nm": [588.995, 589.592], "elemento_nist": "Na I" },
+      { "cation": "K⁺", "cor_chama": "lilás", "descricao_visual": "Chama lilás pálida (usar vidro de cobalto se houver Na⁺)", "linhas_nist_nm": [766.49, 769.90, 404.41], "elemento_nist": "K I" },
+      { "cation": "Ca²⁺", "cor_chama": "vermelho-alaranjado", "descricao_visual": "Chama vermelho-alaranjada (tijolo)", "linhas_nist_nm": [422.67], "elemento_nist": "Ca I" },
+      { "cation": "Sr²⁺", "cor_chama": "carmesim", "descricao_visual": "Chama vermelho-carmesim intensa", "linhas_nist_nm": [460.73], "elemento_nist": "Sr I" },
+      { "cation": "Ba²⁺", "cor_chama": "verde-maçã", "descricao_visual": "Chama verde-amarelada (verde-maçã)", "linhas_nist_nm": [553.55], "elemento_nist": "Ba I" }
+    ]
+  },
+  "testes_anions": {
+    "fonte": "LibreTexts Birk (Properties_of_Select_Nonmetal_Ions: CO₃²⁻, SO₃²⁻, S²⁻, SO₄²⁻, PO₄³⁻, Cl⁻/Br⁻/I⁻ com NH₃ 6 M vs 15 M) e Chem 12 Exp. 8 (Spot Plates); CRC © 2000 (pKa p. 8-43–8-44 PDF p. 1240–1241; Kps PDF p. 1313–1315); Housecroft Seção 14.8 p. 412 (anel marrom) e Seção 22.13 p. 692 (haletos); Skoog Ap. 2 p. A-7–A-8",
+    "revisao": "ia",
+    "ensaios_padrao": [
+      { "id": "hcl_diluido", "nome": "HCl 6 mol/L (desprendimento de gás)" },
+      { "id": "bacl2_neutro_acido", "nome": "BaCl₂(aq) em meio neutro seguido de HNO₃ 6 mol/L" },
+      { "id": "agno3_nh3", "nome": "AgNO₃(aq) em HNO₃ 6 mol/L seguido de NH₃ 6 mol/L e NH₃ 15 mol/L" },
+      { "id": "anel_marrom", "nome": "Teste do anel marrom: FeSO₄(aq) saturado + H₂SO₄ concentrado pelas paredes" }
+    ],
+    "anions": [
+      {
+        "anion": "CO₃²⁻",
+        "nome": "Carbonato",
+        "pka_conjugado": "H₂CO₃: pKa1 = 6,35; pKa2 = 10,33 (CRC PDF p. 1240)",
+        "hcl_diluido": {
+          "positivo": true,
+          "observacao": "Efervescência imediata: gás incolor e inodoro (CO₂) que turva água de cal Ca(OH)₂",
+          "reacao": "CO₃²⁻(aq) + 2 H⁺(aq) → CO₂(g)↑ + H₂O(l)"
+        },
+        "bacl2_neutro": { "precipita": true, "cor": "branco", "solido": "BaCO₃(s)", "dissolve_em_hno3": true, "reacao": "Ba²⁺(aq) + CO₃²⁻(aq) ⇌ BaCO₃(s)  (dissolve em HNO₃ liberando CO₂)" },
+        "agno3_hno3": { "precipita": false, "observacao": "Ag₂CO₃ (amarelo, Kps = 8,1×10⁻¹²) não permanece em HNO₃ 6 mol/L" },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo" }
+      },
+      {
+        "anion": "SO₃²⁻",
+        "nome": "Sulfito",
+        "pka_conjugado": "H₂SO₃: pKa1 ≈ 1,85; pKa2 ≈ 7,2 (CRC)",
+        "hcl_diluido": {
+          "positivo": true,
+          "observacao": "Libera gás incolor de odor picante (SO₂, cheiro de fósforo queimado) sem turvar enxofre coloidal",
+          "reacao": "SO₃²⁻(aq) + 2 H⁺(aq) → SO₂(g)↑ + H₂O(l)"
+        },
+        "bacl2_neutro": { "precipita": true, "cor": "branco", "solido": "BaSO₃(s)", "dissolve_em_hno3": true, "reacao": "Ba²⁺(aq) + SO₃²⁻(aq) ⇌ BaSO₃(s)  (dissolve em ácido não oxidante; HNO₃ quente pode oxidar parte a BaSO₄)" },
+        "agno3_hno3": { "precipita": false, "observacao": "Não precipita em meio fortemente ácido com HNO₃" },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo" }
+      },
+      {
+        "anion": "S²⁻",
+        "nome": "Sulfeto",
+        "pka_conjugado": "H₂S: pKa1 = 7,05; pKa2 = 19 (CRC PDF p. 1240)",
+        "hcl_diluido": {
+          "positivo": true,
+          "observacao": "Libera gás incolor com odor característico de ovo podre (H₂S) que escurece papel de acetato de chumbo(II) formando PbS preto",
+          "reacao": "S²⁻(aq) + 2 H⁺(aq) → H₂S(g)↑"
+        },
+        "bacl2_neutro": { "precipita": false, "cor": null, "solido": null, "dissolve_em_hno3": null, "reacao": "BaS é solúvel em água" },
+        "agno3_hno3": { "precipita": true, "observacao": "Forma Ag₂S preto (Kps = 8×10⁻⁵¹); deve-se eliminar H₂S antes do teste de haletos" },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo" }
+      },
+      {
+        "anion": "SO₄²⁻",
+        "nome": "Sulfato",
+        "pka_conjugado": "H₂SO₄: pKa2 = 1,99 (CRC PDF p. 1241)",
+        "hcl_diluido": { "positivo": false, "observacao": "Sem desprendimento de gás" },
+        "bacl2_neutro": {
+          "precipita": true,
+          "cor": "branco",
+          "solido": "BaSO₄(s)",
+          "dissolve_em_hno3": false,
+          "ksp_skoog": 1.1e-10,
+          "ksp_crc": 1.08e-10,
+          "reacao": "Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s)  (insolúvel em HNO₃ 6 mol/L)"
+        },
+        "agno3_hno3": { "precipita": false, "observacao": "Não precipita" },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo" }
+      },
+      {
+        "anion": "PO₄³⁻",
+        "nome": "Fosfato",
+        "pka_conjugado": "H₃PO₄: pKa1 = 2,16; pKa2 = 7,21; pKa3 = 12,32 (CRC PDF p. 1241)",
+        "hcl_diluido": { "positivo": false, "observacao": "Sem desprendimento de gás" },
+        "bacl2_neutro": {
+          "precipita": true,
+          "cor": "branco",
+          "solido": "Ba₃(PO₄)₂(s) / BaHPO₄(s)",
+          "dissolve_em_hno3": true,
+          "reacao": "BaHPO₄(s) + H⁺(aq) → Ba²⁺(aq) + H₂PO₄⁻(aq)  (dissolve totalmente em HNO₃ 6 mol/L)"
+        },
+        "agno3_hno3": { "precipita": false, "observacao": "Ag₃PO₄ amarelo só precipita em meio neutro/alcalino; dissolve em HNO₃ 6 mol/L" },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo" }
+      },
+      {
+        "anion": "Cl⁻",
+        "nome": "Cloreto",
+        "pka_conjugado": "HCl (ácido forte)",
+        "hcl_diluido": { "positivo": false, "observacao": "Sem reação" },
+        "bacl2_neutro": { "precipita": false, "cor": null, "solido": null, "dissolve_em_hno3": null, "reacao": "BaCl₂ é solúvel" },
+        "agno3_hno3": {
+          "precipita": true,
+          "cor": "branco",
+          "solido": "AgCl(s)",
+          "ksp_skoog": 1.82e-10,
+          "ksp_crc": 1.77e-10,
+          "solubilidade_nh3_6M": "dissolve completamente formando [Ag(NH₃)₂]⁺",
+          "solubilidade_nh3_15M": "dissolve completamente",
+          "reacao": "Ag⁺(aq) + Cl⁻(aq) ⇌ AgCl(s)  |  AgCl(s) + 2 NH₃(6 M) ⇌ [Ag(NH₃)₂]⁺ + Cl⁻"
+        },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo" }
+      },
+      {
+        "anion": "Br⁻",
+        "nome": "Brometo",
+        "pka_conjugado": "HBr (ácido forte)",
+        "hcl_diluido": { "positivo": false, "observacao": "Sem reação" },
+        "bacl2_neutro": { "precipita": false, "cor": null, "solido": null, "dissolve_em_hno3": null, "reacao": "BaBr₂ é solúvel" },
+        "agno3_hno3": {
+          "precipita": true,
+          "cor": "amarelo-pálido (creme)",
+          "solido": "AgBr(s)",
+          "ksp_skoog": 5.0e-13,
+          "ksp_crc": 5.35e-13,
+          "solubilidade_nh3_6M": "pouco solúvel / praticamente insolúvel em NH₃ 6 mol/L",
+          "solubilidade_nh3_15M": "dissolve em NH₃ concentrada (15 mol/L)",
+          "reacao": "Ag⁺(aq) + Br⁻(aq) ⇌ AgBr(s)  |  AgBr(s) + 2 NH₃(15 M) ⇌ [Ag(NH₃)₂]⁺ + Br⁻"
+        },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo (Br⁻/I⁻ interferem oxidando-se com H₂SO₄ se não removidos antes)" }
+      },
+      {
+        "anion": "I⁻",
+        "nome": "Iodeto",
+        "pka_conjugado": "HI (ácido forte)",
+        "hcl_diluido": { "positivo": false, "observacao": "Sem reação" },
+        "bacl2_neutro": { "precipita": false, "cor": null, "solido": null, "dissolve_em_hno3": null, "reacao": "BaI₂ é solúvel" },
+        "agno3_hno3": {
+          "precipita": true,
+          "cor": "amarelo",
+          "solido": "AgI(s)",
+          "ksp_skoog": 8.3e-17,
+          "ksp_crc": 8.52e-17,
+          "solubilidade_nh3_6M": "insolúvel em NH₃ 6 mol/L",
+          "solubilidade_nh3_15M": "insolúvel mesmo em NH₃ concentrada (15 mol/L)",
+          "reacao": "Ag⁺(aq) + I⁻(aq) ⇌ AgI(s)"
+        },
+        "anel_marrom": { "positivo": false, "observacao": "Negativo" }
+      },
+      {
+        "anion": "NO₃⁻",
+        "nome": "Nitrato",
+        "pka_conjugado": "HNO₃ (ácido forte)",
+        "hcl_diluido": { "positivo": false, "observacao": "Sem reação" },
+        "bacl2_neutro": { "precipita": false, "cor": null, "solido": null, "dissolve_em_hno3": null, "reacao": "Ba(NO₃)₂ é solúvel (Kps ≈ 4,64×10⁻³ em CRC PDF p. 1313, só precipita em excesso muito concentrado)" },
+        "agno3_hno3": { "precipita": false, "observacao": "AgNO₃ é muito solúvel" },
+        "anel_marrom": {
+          "positivo": true,
+          "observacao": "Anel marrom na interface entre a fase aquosa (FeSO₄) e a camada densa de H₂SO₄ concentrado (complexo nitrosilo de ferro)",
+          "reacao": "NO₃⁻(aq) + 3 Fe²⁺(aq) + 4 H⁺(aq) → NO(aq) + 3 Fe³⁺(aq) + 2 H₂O(l)  |  [Fe(H₂O)₆]²⁺(aq) + NO(aq) ⇌ [Fe(NO)(H₂O)₅]²⁺(aq) + H₂O(l)",
+          "fonte": "Housecroft 2ª ed., Seção 14.8, p. 412; LibreTexts Exp. 8"
+        }
+      }
+    ]
+  },
+  "marcha_incognita": {
+    "fonte": "Briefing docs/briefings/modulo-analise-qualitativa-construcao.md (25/12/2026); Atkins & Jones p. 593–595; Skoog-Fund8 Tab. 30.3 p. 920",
+    "revisao": "ia",
+    "amostra_padrao": ["Ag⁺", "Cu²⁺", "Zn²⁺", "Ba²⁺", "Na⁺"],
+    "ordem_reagentes": ["HCl 6 M", "H2S / tioacetamida (pH 0,5)", "H2S / NH3 / NH4+ (pH 9)", "(NH4)2CO3 (tampão NH3/NH4+)", "Ensaio de chama"],
+    "erro_fora_de_ordem": {
+      "reagente": "(NH4)2CO3",
+      "antes_de": ["HCl 6 M", "H2S / tioacetamida (pH 0,5)", "H2S / NH3 / NH4+ (pH 9)"],
+      "consequencia": "Coprecipitação caótica: além de BaCO₃, carbonato também precipita Ag₂CO₃ (amarelo, Kps = 8,1×10⁻¹²) e ZnCO₃ (branco, Kps = 1,0×10⁻¹⁰), inviabilizando a separação por grupos (Skoog Tab. 30.3, p. 920)."
+    }
+  }
+}

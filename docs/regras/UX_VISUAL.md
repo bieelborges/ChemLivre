@@ -16,3 +16,11 @@
 12. **Interagir como na vida real (Gabriel, 19/12/2026).** O controle fica **no próprio objeto**: girar o termostato faz o termômetro subir; pôr mais soluto muda o pH no pHmetro; girar o botão de λ no painel. Evitar sliders soltos e grupos de botões "escolha A/B" fora da figura; nunca caixas de número.
 13. **Página enxuta (19/12/2026).** Títulos sem repetição; ressalvas e explicações longas (ex.: "Aproximado: …") vão para popover ("Sobre este desenho"), com link para módulo, laboratório ou glossário. Listas de cartões: grade compacta agrupada por área, cartão inteiro clicável, uma linha de texto, sem botão grande repetido.
 14. **Estilo:** minimalista, pouco ruído, hierarquia clara, tipografia sóbria, superfície limpa; complexo o suficiente para o trabalho e claro o suficiente para não cansar.
+
+## Tamanhos de tela e critérios de aceite (vindos do prompt de identidade, 17/11/2026)
+
+- **Celular (até 767 px):** uma coluna; botões na largura toda; barra inferior fixa com 4 itens; área de toque ≥ 44 px; a simulação vem logo após o primeiro bloco de texto.
+- **Tablet (768–1023 px):** 2 colunas nos módulos; menu completo no topo, sem barra inferior. **Computador (1024 px ou mais):** container de até 1200 px.
+- **Botões:** pílula; um botão principal por tela (`--destaque`); secundário em `--destaque-suave`. Cartões com contorno de 1 px, sem sombra forte.
+- **Tema:** a escolha manual vence a do sistema nos dois sentidos; o escuro tem valores próprios, nunca é o claro invertido.
+- **Aceite:** trocar o tema não quebra contraste (≥ 4,5:1); Lighthouse ≥ 90 em desempenho e acessibilidade na página inicial no celular; nenhuma cor ou tamanho fora dos tokens; a página inicial funciona sem JavaScript.

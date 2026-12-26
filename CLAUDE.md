@@ -11,7 +11,9 @@
 - **Modo professor sob demanda:** não escreva 2–3 frases explicativas antes de cada passo nem cabeçalhos longos em código. Explique didaticamente **só no resumo final da entrega** ou quando o Gabriel pedir (*"me explica"*). Comentários de código apenas onde a química/matemática não for óbvia.
 - **Leitura econômica:** nunca leia `DIARIO.md`, `PLANO_MODULOS.md`, `src/data/conceitos.json` nem arquivos de `referencias-texto/` inteiros — use `grep` e leituras fatiadas (`offset`/`limit`).
 - **Testes enxutos:** prefira `npm run testar:curto` (`vitest run --reporter=dot`) ou filtre pelo módulo (`npx vitest run --reporter=dot src/lib/<modulo>`) para não encher o contexto.
-- **Passagem de bastão:** ao iniciar sessão nova, leia `docs/PONTO_DE_PARADA.md` (e `docs/LEIA_PRIMEIRO.md` para saber o que abrir) e rode `npm run status`; ao encerrar, atualize `docs/PONTO_DE_PARADA.md` (≤ 30 linhas).
+- **Passagem de bastão:** ao iniciar sessão nova, leia `docs/PONTO_DE_PARADA.md` (e `docs/LEIA_PRIMEIRO.md` para saber o que abrir) e rode `npm run status`; ao encerrar, atualize `docs/PONTO_DE_PARADA.md` (≤ 30 linhas curtas e 3 KB, só estado atual e próximo passo). Tarefas do Claude: só em `docs/planos/PROXIMAS_TAREFAS.md`.
+- **Ao terminar um item:** arquive os documentos dele (`git mv` para `docs/arquivo/<tipo>/`; fica no lugar o que `src` ou `ferramentas` citarem), corrija os links e atualize `COMECE_AQUI.md` (o que depende do Gabriel, ≤ 40 linhas).
+- **Nomes claros:** com o Gabriel e em documentos novos, use o nome do módulo ou da bancada, nunca só o código (M4, A-3, B1).
 - **Sessões curtas:** a prioridade é **uma tarefa por sessão**; sugira `/clear` ao encerrar ou trocar de módulo. **Ajustes e correções** (itens pequenos de uma lista, retoques, bugs) podem ser feitos **em sequência na mesma sessão**. Só as tarefas que exigem mais detalhe e melhor resultado (equipamento, bancada, módulo novo ou refeito) ficam sozinhas numa sessão nova.
 - **Equipamentos e bancadas:** um item por sessão (tarefa de detalhe), depois `/clear`. Equipamento novo ou refeito segue `docs/moldes/MOLDE_EQUIPAMENTO.md` (seção 6: referência do livro, carcaça real, peças no lugar físico, controles no aparelho) e é conferido no navegador antes de pronto.
 - **Sem subagente por padrão** (só para pesquisa ampla): o item é feito na própria sessão. Verificação (testes + build) **uma vez, no fim do item**.
@@ -36,4 +38,5 @@
 - `npm run testar:curto` · `ASTRO_TELEMETRY_DISABLED=1 npm run build` · `node ferramentas/auditar-ux.mjs [slug]` · `git status`.
 
 ## 6. Documentação sob demanda (índice: `docs/LEIA_PRIMEIRO.md`; `docs/arquivo/` só com pedido)
+- `COMECE_AQUI.md` (Gabriel) · `docs/planos/PROXIMAS_TAREFAS.md` (tarefas) · `referencias/INDICE.md` (livros, fora do Git)
 - `docs/arquivo/HISTORICO_DECISOES.md` (decisões Fases 0–5) · `docs/arquivo/DIARIO_ARQUIVO.md` (diário antigo) · `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (bancadas) · `docs/regras/AGENTES.md` · `docs/regras/COLABORACAO_EXTERNA.md` · `docs/moldes/MODELO_DE_MODULO.md` · `docs/regras/UX_VISUAL.md` · `docs/regras/ESTILO_ILUSTRACAO.md` · `docs/regras/REFERENCIAS.md` · `PLANO_MODULOS.md`.

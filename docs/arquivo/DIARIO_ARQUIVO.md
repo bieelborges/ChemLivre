@@ -611,7 +611,7 @@ Operações de simetria (eixos de rotação, planos especulares, ...) seria a mo
 
 ## 11/12/2026 — Ementas: itens A e as 5 sugestões da revisão
 
-**O que fizemos.** Comparamos os módulos 1–10 com os planos de ensino de graduação do acervo (`docs/revisoes/cobertura-ementas-1-10.md`) e aplicamos os reforços B (texto nas janelas) e os itens A: redução de representações (módulo 3), grupos de orbitais dos ligantes pela simetria no campo ligante (módulo 10, com as correções da revisão), empacotamento compacto (módulo 6), eteno e etino (módulo 4). Um revisor conferiu tudo (`docs/revisoes/itens-a-ementas.md`); depois aplicamos as 5 sugestões, com a explicação registrada no fim desse relatório.
+**O que fizemos.** Comparamos os módulos 1–10 com os planos de ensino de graduação do acervo (`docs/arquivo/revisoes/ementas-cobertura-inorganica-modulos-1-a-10.md`) e aplicamos os reforços B (texto nas janelas) e os itens A: redução de representações (módulo 3), grupos de orbitais dos ligantes pela simetria no campo ligante (módulo 10, com as correções da revisão), empacotamento compacto (módulo 6), eteno e etino (módulo 4). Um revisor conferiu tudo (`docs/arquivo/revisoes/ementas-acrescimos-revisao.md`); depois aplicamos as 5 sugestões, com a explicação registrada no fim desse relatório.
 
 **O que aprendi (conceito novo: especificidade do CSS).** Quando duas regras de estilo disputam o mesmo elemento, vence a mais **específica**, não a mais recente: como numa hierarquia de instruções, "toda tabela do texto rola" (regra da página) valia mais que "esta tabela não rola" (regra do componente), até o componente escrever uma regra mais precisa. Por isso a auditoria acusava a tabela do espelho quiral.
 

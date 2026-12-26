@@ -67,7 +67,7 @@ Determinar o teor de ferro total em água ou matriz real complexa (por redução
 | Janela ótima de erro fotométrico relativo $\sigma_c/c$ | $A \approx 0{,}1\text{–}1{,}0$ (Caso I, $\sigma_T$ constante, mínimo em $A = 0{,}434$) e até $A \approx 2{,}0$ em PMT (Caso II) | **Skoog-Fund8**, Cap. 26, Eq. 26.7–26.8, p. 808–809; **Skoog-Inst5**, Cap. 13, Tab. 13-1 e Fig. 13-4, p. 282–284 |
 | Volumes/massas exatas de hidroxilamina, tampão acetato, solução de 1,10-fenantrolina e tempo de reação | `[PENDENTE_FONTE]` *(conferir PDF da Seção 37N-2 do Skoog 8ª ed. ou norma APHA 3500-Fe B antes de gerar `ferro-fenantrolina-bancada.json`)* | **Skoog-Fund8**, Seção 37N-2 `[PENDENTE_FONTE]` |
 
-- **Motor matemático a reutilizar/ligar:** `regressaoLinearMQO`, `interpolarConcentracao` e `adicaoDePadraoVolumeFixo` (de `docs/contratos/analitica-calibracao.md`), além do cálculo de espectro $A(\lambda) \to \text{cor CIE 1931}$ já existente da Bancada 1 (`src/lab/modelos/espectro.ts`).
+- **Motor matemático a reutilizar/ligar:** `regressaoLinearMQO`, `interpolarConcentracao` e `adicaoDePadraoVolumeFixo` (de `docs/contratos/analitica-calibracao-contrato.md`), além do cálculo de espectro $A(\lambda) \to \text{cor CIE 1931}$ já existente da Bancada 1 (`src/lab/modelos/espectro.ts`).
 
 ---
 

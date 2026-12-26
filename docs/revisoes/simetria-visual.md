@@ -2,7 +2,7 @@
 
 > Revisor independente · 09/12/2026 · não escrevi o módulo e não corrigi nada: só relato.
 > Convenção: "conferido com a fonte" = lido na **imagem** da página impressa (Miessler 5ª ed.: PDF − 15; CRC 84ª: PDF = 1333 + n). Nunca "correto".
-> Revisão anterior (28/11/2026, versão texto): `docs/revisoes/simetria.md`. Aqui marco o que dela já foi resolvido e o que segue aberto.
+> Revisão anterior (28/11/2026, versão texto): `docs/arquivo/revisoes/simetria.md`. Aqui marco o que dela já foi resolvido e o que segue aberto.
 > Aviso de pontos cegos: IA conferindo IA. O que protege o leitor é a página citada; o Gabriel deve ver primeiro a lista do fim.
 
 ## Resultado em uma frase

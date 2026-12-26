@@ -1,14 +1,14 @@
 #!/bin/zsh
-# rodar-fila.sh — roda a FILA AUTÔNOMA do Chem Livre no terminal, uma tarefa por vez, até acabar.
+# rodar-fila.sh — roda a fila do Chem Livre (seção 1 de PROXIMAS_TAREFAS.md) no terminal, uma tarefa por vez, até acabar.
 # Uso: ./ferramentas/rodar-fila.sh      (parar: Ctrl+C)
 # Quando o limite de uso acabar, espera e tenta de novo sozinho.
 cd "$(dirname "$0")/.." || exit 1
-FILA=docs/planos/FILA_DE_TAREFAS.md
+FILA=docs/planos/PROXIMAS_TAREFAS.md
 PROMPT=docs/planos/PROMPT_FILA.md
 ESPERA_LIMITE=${ESPERA_LIMITE:-1800}   # 30 min entre tentativas quando o limite acabar
 mkdir -p .fila-logs
 
-pendentes() { sed -n '/^# FILA AUTÔNOMA/,$p' "$FILA" | grep -cE '^- \[( |~)\]'; }
+pendentes() { sed -n '/^<!-- fila:inicio -->/,/^<!-- fila:fim -->/p' "$FILA" | grep -cE '^- \[( |~)\]'; }
 
 while [ "$(pendentes)" -gt 0 ]; do
   rm -f .fila-autonoma.lock   # uma rodada por vez neste terminal: a trava antiga não vale

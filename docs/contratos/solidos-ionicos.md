@@ -41,7 +41,7 @@ Convenções a declarar na tela: energia de rede como **energia liberada ao form
 Conceitos novos no glossário (≈ 10): célula unitária, número de coordenação, constante de Madelung, energia de rede, ciclo de Born–Haber, banda de valência, banda de condução, lacuna, defeito de Schottky, defeito de Frenkel. Reaproveitar os de `conceitos.json` (ex.: HSAB, orbital molecular, raio iônico).
 
 ## 5. Questões (`banco-de-questoes`, 5, enunciados novos)
-(1) arrastar: contar a fração de cada posição e obter a fórmula · (2) ordenar etapas do ciclo de Born–Haber · (3) slider/leitura: com N crescente, o que acontece com a largura da banda · (4) múltipla: Schottky × Frenkel (qual aparece em AgBr, qual em NaCl) · (5) múltipla: condutor × semicondutor × isolante pela ocupação das bandas. Questões 1, 3, 4, 5 **não dependem de número de livro** (só de contagem e de conceito): são as indicadas para rascunho externo (ver `docs/briefings/solidos-ionicos-questoes.md`).
+(1) arrastar: contar a fração de cada posição e obter a fórmula · (2) ordenar etapas do ciclo de Born–Haber · (3) slider/leitura: com N crescente, o que acontece com a largura da banda · (4) múltipla: Schottky × Frenkel (qual aparece em AgBr, qual em NaCl) · (5) múltipla: condutor × semicondutor × isolante pela ocupação das bandas. Questões 1, 3, 4, 5 **não dependem de número de livro** (só de contagem e de conceito): são as indicadas para rascunho externo (ver briefing apagado em 26/12/2026, questões prontas).
 
 ## 6. Decisões (aprovadas em 10/12/2026: "seguir com sugestões", ou seja, o primeiro item de cada)
 1. **Estruturas no plano:** NaCl, CsCl, ZnS e CaF₂ (as quatro do Miessler 7.1.2) + rutilo só em "Entenda melhor"? *(recomendado; perovskita e silicatos ficam para depois)* · ou incluir a perovskita.

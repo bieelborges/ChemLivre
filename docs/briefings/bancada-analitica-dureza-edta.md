@@ -68,7 +68,7 @@ Preparar e padronizar uma solução titulante de EDTA ($\text{Na}_2\text{H}_2\te
 | Umidade em excesso no $\text{Na}_2\text{H}_2\text{Y}\cdot 2\text{H}_2\text{O}$ | $\approx 0{,}3\%$ acima da estequiometria em condições atmosféricas normais (ou secagem a $80\,^\circ\text{C}$ / ácido livre $\text{H}_4\text{Y}$ a $130\text{–}145\,^\circ\text{C}$) | **Skoog-Fund8**, Cap. 17, p. 467 |
 | Protocolo completo da Seção 37E (massas de $\text{Na}_2\text{H}_2\text{Y}\cdot 2\text{H}_2\text{O}$ e $\text{CaCO}_3$, volumes de tampão $\text{NH}_3/\text{NH}_4\text{Cl}$ e alíquota de água) | `[PENDENTE_FONTE]` *(Seção 37E do Skoog-Fund8 está apenas no CD-ROM; conferir também APHA Standard Methods 2340 C antes de fixar volumes finais no JSON)* | **Skoog-Fund8**, Seção 37F `[PENDENTE_FONTE]` |
 
-- **Motor matemático a reutilizar/ligar:** `alfa4Edta`, `constanteCondicional`, `curvaTitulacaoEdta` e `durezaMgCaCO3PorLitro` (previstos em `docs/contratos/analitica-volumetria-complexacao.md`).
+- **Motor matemático a reutilizar/ligar:** `alfa4Edta`, `constanteCondicional`, `curvaTitulacaoEdta` e `durezaMgCaCO3PorLitro` (previstos em `docs/contratos/analitica-volumetria-complexacao-contrato.md`).
 
 ---
 

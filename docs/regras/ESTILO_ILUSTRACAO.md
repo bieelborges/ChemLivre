@@ -1,7 +1,7 @@
 # Guia de estilo de ilustração do Chem Livre
 
 > Guia permanente do projeto (citado no `CLAUDE.md`). Toda ilustração nova segue estas regras.
-> Origem: `PROMPT_ESTILO_ILUSTRACAO.md` (v2, 18/11/2026), escrito pelo Gabriel a partir das 81 imagens
+> Origem: prompt de estilo (v2, 18/11/2026), escrito pelo Gabriel a partir das 81 imagens
 > escolhidas (`biblioteca-imagens/selecionadas/`) e do teste "Equipamentos por dentro" (`testes/`).
 > **Aplicação por fase** (decisão de 18/11/2026): cada registro é construído na fase que precisa dele;
 > ver a seção 11 no fim deste arquivo.

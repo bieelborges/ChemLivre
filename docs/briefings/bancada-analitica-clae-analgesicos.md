@@ -69,7 +69,7 @@ Realizar o preparo limpo de amostra de comprimido farmacêutico combinado (conte
 | Limite máximo de $\text{pH}$ em coluna $\text{C}_{18}$ baseada em sílica | $\text{pH} \le 7{,}5$ (acima ocorre hidrólise de siloxanos) | **Skoog-Inst5**, Cap. 28, Seção 28D-1, p. 655 |
 | Protocolo experimental completo de separação de analgésicos por CLAE-UV + SPE (massa do comprimido, gradiente/composição exata $\text{H}_2\text{O/ACN/tampão}$, $\lambda_{\text{UV}}$, valores de $\log k_w$, $S$ e $t_R$ reais) | `[PENDENTE_FONTE]` *(selecionar artigo aberto do *J. Chem. Educ.* ou protocolo farmacopeico na etapa de construção do JSON)* | `[PENDENTE_FONTE]` *(escope baseado em **Skoog-Inst5** Cap. 28 e **Skoog-Fund8** Cap. 32 Tab. 32.1 p. 991; a Fig. 33.15b citada antes não foi localizada: conferir)* |
 
-- **Motor matemático a reutilizar/ligar:** `retencaoFaseReversa`, `simularIsocraticoVsGradiente` (de `docs/contratos/instrumental-clae-eletroforese-e-hifenados.md`) e `resolucaoCromatografica` (de `docs/contratos/instrumental-preparo-e-teoria-cromatografica.md`).
+- **Motor matemático a reutilizar/ligar:** `retencaoFaseReversa`, `simularIsocraticoVsGradiente` (de `docs/contratos/instrumental-clae-eletroforese-e-hifenados-contrato.md`) e `resolucaoCromatografica` (de `docs/contratos/instrumental-preparo-e-teoria-cromatografica-contrato.md`).
 
 ---
 

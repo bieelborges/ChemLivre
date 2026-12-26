@@ -1,6 +1,6 @@
 # Mapa e Pipeline de Ilustrações Científicas — Chem Livre
 
-> **Fonte normativa de estilo:** [PROMPT_ESTILO_ILUSTRACAO.md](../../PROMPT_ESTILO_ILUSTRACAO.md) e [PROMPT_IDENTIDADE_INTERFACE.md](../../PROMPT_IDENTIDADE_INTERFACE.md)  
+> **Fonte normativa de estilo:** [ESTILO_ILUSTRACAO.md](../regras/ESTILO_ILUSTRACAO.md) e [UX_VISUAL.md](../regras/UX_VISUAL.md)  
 > **Fila ativa da automação diária:** [FILA_ILUSTRACOES.json](./FILA_ILUSTRACOES.json)  
 > **Validador e gerador de galeria:** [validar_lote.py](./validar_lote.py)
 

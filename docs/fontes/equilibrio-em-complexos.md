@@ -61,3 +61,8 @@ Conversão: **Miessler 5ª ed. (pt-BR): página impressa = página do PDF − 15
 ## Pendências
 - Definição de β, função de formação n̄, efeito macrocíclico e explicação estatística/eletrostática de K₁ > K₂: sem fonte N3 com página ainda (ver decisões 2 e 3).
 - Figura livre para o béquer de efeito quelato (opcional).
+
+## Fontes achadas depois (vindas do briefing de 13/12/2026)
+- **Housecroft e Sharpe, 2ª ed.:** p. 181–182 (K por etapa, β e tendência); p. 186 (efeito macrocíclico, log K₁ = 23,9 × 28,0).
+- **Cotton e Wilkinson, cap. 21:** fator estatístico Kₙ₊₁/Kₙ = (N−n)/(n+1), Tab. 21-3, Ni²⁺/NH₃; página impressa não anotada.
+- O K₁ do Cu²⁺/NH₃ diverge no Miessler: 20 000 (p. 385) × 17 000 (Tab. 10.1); a Tab. 10.2 (p. 351) tem erros de impressão corrigidos no JSON.
