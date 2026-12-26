@@ -6,14 +6,14 @@
   //   1. o aluno toca num cruzamento (ex.: Na × O₂);
   //   2. se o livro traz a reação, aparecem botões com produtos possíveis; ele escolhe um;
   //   3. só então aparecem a equação balanceada, o porquê (certo ou errado) e a fonte com página.
-  // Célula sem dado no livro: borda TRACEJADA e o motivo (nunca "não reage").
+  // Célula sem dado nos livros: borda TRACEJADA e o motivo (nunca "não reage").
   // Equação generalizada (o livro escreve para um elemento e afirma para o grupo): selo "generalizada".
   // Equação dos óxidos (o livro dá só o produto, p. 256): selo "balanceada", para não parecer citada do livro.
   // Be + H⁺ fica fora (o livro diz que o Be é diferente, p. 260). Li e Be (2º período): linha com contorno.
   //
   // Toda a química vem do modelo (src/lib/blocos-s-e-p-a.ts); aqui só se desenha.
   // Teclado: Tab entra na matriz (um ponto de parada); setas andam pelas células; Enter/espaço escolhe.
-  // Celular (largura < 560 px): vira lista "escolha o elemento → escolha o reagente".
+  // Celular (largura < 720 px): vira lista "escolha o elemento → escolha o reagente".
   //
   // Props:
   //   descricao (obrigatório) frase para leitor de tela
@@ -40,8 +40,8 @@
   }
   let { descricao }: Props = $props();
 
-  const ROTULO: Record<string, string> = { O2: 'O₂ (ar)', H2O: 'H₂O', acidos: 'ácidos (H⁺)', NH3: 'NH₃ líquida' };
-  const NOME_REAGENTE: Record<string, string> = { O2: 'oxigênio do ar', H2O: 'água', acidos: 'ácidos (H⁺)', NH3: 'amônia líquida' };
+  const ROTULO: Record<string, string> = { O2: 'O₂', H2O: 'H₂O', acidos: 'ácidos (H⁺)', NH3: 'NH₃ líquida', H2: 'H₂', N2: 'N₂', halogenios: 'X₂ (halog.)' };
+  const NOME_REAGENTE: Record<string, string> = { O2: 'oxigênio', H2O: 'água', acidos: 'ácidos (H⁺)', NH3: 'amônia líquida', H2: 'hidrogênio', N2: 'nitrogênio', halogenios: 'halogênio (X₂)' };
   const SEGUNDO_PERIODO = ['Li', 'Be'];
   const linhas = [...LINHAS_DA_MATRIZ] as string[];
   const colunas = [...COLUNAS_DA_MATRIZ] as IdReagente[];
@@ -92,14 +92,14 @@
   function rotuloDaCelula(el: string, rg: IdReagente): string {
     const c = celulaDaMatriz(el, rg);
     const base = `${nomeDe(el)} com ${NOME_REAGENTE[rg]}`;
-    if (!c || c.estado === 'sem_dado_no_livro') return `${base}: sem dado no livro`;
+    if (!c || c.estado === 'sem_dado_no_livro') return `${base}: sem dado nos livros`;
     const e = estadoDaCelula(el, rg);
     const selos = `${c.estado === 'generalizado_do_exemplo' ? ', generalizada do exemplo do livro' : ''}${c.balanceadaPorNos ? ', equação balanceada por nós a partir do produto do livro' : ''}`;
     return e === 'vista' ? `${base}: ${curto(el, rg)}${selos}` : `${base}: preveja o produto`;
   }
 
   // ---------- teclado: setas andam na grade (tabindex móvel) ----------
-  let foco = $state({ l: 0, c: 0 }); // c = 0 é o cabeçalho da linha; 1..4 as colunas
+  let foco = $state({ l: 0, c: 0 }); // c = 0 é o cabeçalho da linha; 1..7 as colunas
   let raiz: HTMLElement | undefined = $state();
   async function mover(ev: KeyboardEvent) {
     let { l, c } = foco;
@@ -127,8 +127,8 @@
 
   // ---------- largura ----------
   let largura = $state(0);
-  const lista = $derived(largura > 0 && largura < 560);
-  const lado = $derived(largura >= 820);
+  const lista = $derived(largura > 0 && largura < 720);
+  const lado = $derived(largura >= 960);
 </script>
 
 <section class="matriz cartao" data-area="elementos" aria-label={descricao} bind:clientWidth={largura}>
@@ -243,7 +243,7 @@
         <p class="titulo-painel"><strong>{nomeDe(sel.el)} + {NOME_REAGENTE[sel.rg]}</strong></p>
         {#if celula.estado === 'sem_dado_no_livro'}
           <div class="sem-dado">
-            <p><strong>Sem dado no livro.</strong> {motivoNaTela(celula.motivo ?? '')}</p>
+            <p><strong>Sem equação nos livros do módulo.</strong> {motivoNaTela(celula.motivo ?? '')}</p>
             <p class="nota">Isso não quer dizer que não reage: o módulo só mostra o que a fonte traz.</p>
           </div>
         {:else if !revelado}
@@ -267,7 +267,7 @@
               <p class="selo-texto"><span class="selo">generalizada</span> O livro escreve esta equação para outro elemento do grupo e afirma o mesmo comportamento para os demais.</p>
             {/if}
             {#if celula.balanceadaPorNos}
-              <p class="selo-texto"><span class="selo">balanceada</span> Equação balanceada por nós a partir do produto do livro (Miessler, p. 256). O livro dá só o produto, não a equação.</p>
+              <p class="selo-texto"><span class="selo">balanceada</span> Equação balanceada por nós: o livro dá só o produto.</p>
             {/if}
             {#if sel.rg === 'O2' && celula.tipoOxido}
               <p class="nota">
@@ -276,6 +276,7 @@
                 (O₂: {String(distanciaOO('dioxigênio')).replace('.', ',')} pm; Miessler, p. 287.)
               </p>
             {/if}
+            {#if sel.rg === 'halogenios'}<p class="nota">X = F, Cl, Br ou I.</p>{/if}
             {#if celula.condicao}<p class="nota">Condição: {celula.condicao}.</p>{/if}
             {#if sel.rg === 'NH3'}<p class="nota">Antes, o metal se dissolve e a solução fica azul (elétrons solvatados); a amida se forma devagar (Miessler, p. 256).</p>{/if}
             <p class="fonte">{textoFonte(celula.fonte)}</p>
@@ -287,10 +288,10 @@
   </div>
 
   <p class="nota legenda-matriz">
-    <span class="amostra tracejada" aria-hidden="true"></span> tracejado: sem dado no livro ·
+    <span class="amostra tracejada" aria-hidden="true"></span> tracejado: sem dado nos livros ·
     <span class="amostra contorno" aria-hidden="true"></span> contorno: 2º período (Li, Be) ·
     <span class="selo">generalizada</span>: estendida do exemplo do livro ·
-    <span class="selo">balanceada</span>: equação balanceada por nós a partir do produto do livro. A combustão do livro é no ar, não em O₂ puro (Miessler, p. 256).
+    <span class="selo">balanceada</span>: equação balanceada por nós a partir do produto do livro. O₂: no grupo 1, combustão no ar (Miessler, p. 256); no grupo 2, metal aquecido em O₂ (Housecroft, p. 279). X = F, Cl, Br ou I.
   </p>
 
   <CartaoItem bind:this={cartao} rotulo={`Ficha: ${nomeDe(fichaEl)}`} titulo={`${fichaEl}: ${nomeDe(fichaEl)} (grupo ${grupoDe(fichaEl)})`}>
@@ -326,7 +327,7 @@
   }
   .grade {
     display: grid;
-    grid-template-columns: 4.5rem repeat(4, minmax(5.5rem, 1fr));
+    grid-template-columns: 4.5rem repeat(7, minmax(5rem, 1fr));
     gap: var(--espaco-1);
   }
   .cab-col {

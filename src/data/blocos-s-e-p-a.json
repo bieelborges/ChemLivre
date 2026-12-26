@@ -1,5 +1,5 @@
 {
- "_leia": "Dados do módulo 8a (Blocos s e p, parte A: grupos 1, 2 e 13). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8 (p. 245–270). Página IMPRESSA = página do PDF − 15. Só entra o que o livro traz; reação sem texto fica com sem_dado_no_livro (NUNCA significa 'não reage'). Equações balanceadas a partir dos produtos do livro; cada espécie traz átomos e carga para o teste de balanço. generalizado_do_exemplo = o livro escreve a equação para um elemento e afirma o comportamento para o grupo. Mapa de fontes: docs/fontes/blocos-s-e-p-a.md. Estado de revisão: 'ia'.",
+ "_leia": "Dados do módulo 8a (Blocos s e p, parte A: grupos 1, 2 e 13). Fonte principal: Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8 (p. 245–270). Página IMPRESSA = página do PDF − 15. Reações com H₂, N₂, halogênios e O₂ (grupo 2) vêm de Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 262 e 279; X = F, Cl, Br ou I. Só entra o que os livros trazem; reação sem texto fica com sem_dado_no_livro (NUNCA significa 'não reage'). Equações balanceadas a partir dos produtos do livro; cada espécie traz átomos e carga para o teste de balanço. generalizado_do_exemplo = o livro escreve a equação para um elemento e afirma o comportamento para o grupo. Mapa de fontes: docs/fontes/blocos-s-e-p-a.md. Estado de revisão: 'ia'.",
  "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, cap. 8, p. 245–270",
  "revisao": "ia",
  "elementos": [
@@ -1339,7 +1339,7 @@
    },
    "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., Pearson, 2014, p. 260",
    "observacao": "O livro escreve a equação para o Mg e diz que todos os alcalino-terrosos reagem com ácidos gerando H2, mas também que o Be é visivelmente diferente dos demais (p. 260). Decisão: a equação fica registrada aqui como generalização, mas a matriz NÃO a mostra (ver fora_da_matriz).",
-   "fora_da_matriz": "O livro escreve a equação só para o Mg e diz que o Be é bem diferente dos outros alcalino-terrosos (Miessler, p. 260). Estender a equação ao Be seria ir além do livro.",
+   "fora_da_matriz": "O livro escreve a equação só para o Mg e diz que o Be é bem diferente dos outros alcalino-terrosos (Miessler, p. 260). Estender a equação ao Be seria ir além do livro. O Housecroft (p. 279) diz que o Be se dissolve em ácidos não oxidantes e que o HNO₃ concentrado o passiva, sem escrever a equação.",
    "generalizado_do_exemplo": true
   },
   {
@@ -1791,26 +1791,122 @@
   {
    "elemento": "Li",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: ao aquecer, forma o hidreto: 2 Li + H₂ → 2 LiH.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262"
+   "estado": "com_dado",
+   "produto": "LiH",
+   "equacao": "\\ce{2 Li + H2 -> 2 LiH}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Li",
+      "carga": 0,
+      "atomos": {
+       "Li": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "LiH",
+      "carga": 0,
+      "atomos": {
+       "Li": 1,
+       "H": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Li",
    "reagente": "N2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: reage já a 298 K: 6 Li + N₂ → 2 Li₃N.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.6, p. 262"
+   "estado": "com_dado",
+   "produto": "Li3N",
+   "equacao": "\\ce{6 Li + N2 -> 2 Li3N}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 6,
+      "formula": "Li",
+      "carga": 0,
+      "atomos": {
+       "Li": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "N2",
+      "carga": 0,
+      "atomos": {
+       "N": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "Li3N",
+      "carga": 0,
+      "atomos": {
+       "Li": 3,
+       "N": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.6, p. 262",
+   "condicao": "já a 298 K"
   },
   {
    "elemento": "Li",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: reage ao aquecer e forma o haleto: 2 Li + X₂ → 2 LiX.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262"
+   "estado": "com_dado",
+   "produto": "LiX",
+   "equacao": "\\ce{2 Li + X2 -> 2 LiX}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Li",
+      "carga": 0,
+      "atomos": {
+       "Li": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "LiX",
+      "carga": 0,
+      "atomos": {
+       "Li": 1,
+       "X": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Li",
@@ -1823,10 +1919,42 @@
   {
    "elemento": "Na",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: ao aquecer, forma o hidreto: 2 Na + H₂ → 2 NaH.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262"
+   "estado": "com_dado",
+   "produto": "NaH",
+   "equacao": "\\ce{2 Na + H2 -> 2 NaH}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Na",
+      "carga": 0,
+      "atomos": {
+       "Na": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "NaH",
+      "carga": 0,
+      "atomos": {
+       "Na": 1,
+       "H": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Na",
@@ -1839,10 +1967,42 @@
   {
    "elemento": "Na",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: reage ao aquecer e forma o haleto: 2 Na + X₂ → 2 NaX.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262"
+   "estado": "com_dado",
+   "produto": "NaX",
+   "equacao": "\\ce{2 Na + X2 -> 2 NaX}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Na",
+      "carga": 0,
+      "atomos": {
+       "Na": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "NaX",
+      "carga": 0,
+      "atomos": {
+       "Na": 1,
+       "X": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Na",
@@ -1855,10 +2015,42 @@
   {
    "elemento": "K",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: ao aquecer, forma o hidreto: 2 K + H₂ → 2 KH.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262"
+   "estado": "com_dado",
+   "produto": "KH",
+   "equacao": "\\ce{2 K + H2 -> 2 KH}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "K",
+      "carga": 0,
+      "atomos": {
+       "K": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "KH",
+      "carga": 0,
+      "atomos": {
+       "K": 1,
+       "H": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "K",
@@ -1871,10 +2063,42 @@
   {
    "elemento": "K",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: reage ao aquecer e forma o haleto: 2 K + X₂ → 2 KX.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262"
+   "estado": "com_dado",
+   "produto": "KX",
+   "equacao": "\\ce{2 K + X2 -> 2 KX}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "K",
+      "carga": 0,
+      "atomos": {
+       "K": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "KX",
+      "carga": 0,
+      "atomos": {
+       "K": 1,
+       "X": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "K",
@@ -1887,10 +2111,42 @@
   {
    "elemento": "Rb",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: ao aquecer, forma o hidreto: 2 Rb + H₂ → 2 RbH.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262"
+   "estado": "com_dado",
+   "produto": "RbH",
+   "equacao": "\\ce{2 Rb + H2 -> 2 RbH}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Rb",
+      "carga": 0,
+      "atomos": {
+       "Rb": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "RbH",
+      "carga": 0,
+      "atomos": {
+       "Rb": 1,
+       "H": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Rb",
@@ -1903,10 +2159,42 @@
   {
    "elemento": "Rb",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: reage ao aquecer e forma o haleto: 2 Rb + X₂ → 2 RbX.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262"
+   "estado": "com_dado",
+   "produto": "RbX",
+   "equacao": "\\ce{2 Rb + X2 -> 2 RbX}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Rb",
+      "carga": 0,
+      "atomos": {
+       "Rb": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "RbX",
+      "carga": 0,
+      "atomos": {
+       "Rb": 1,
+       "X": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Rb",
@@ -1919,10 +2207,42 @@
   {
    "elemento": "Cs",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: ao aquecer, forma o hidreto: 2 Cs + H₂ → 2 CsH.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262"
+   "estado": "com_dado",
+   "produto": "CsH",
+   "equacao": "\\ce{2 Cs + H2 -> 2 CsH}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Cs",
+      "carga": 0,
+      "atomos": {
+       "Cs": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "CsH",
+      "carga": 0,
+      "atomos": {
+       "Cs": 1,
+       "H": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.5, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Cs",
@@ -1935,10 +2255,42 @@
   {
    "elemento": "Cs",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 262) descreve: reage ao aquecer e forma o haleto: 2 Cs + X₂ → 2 CsX.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262"
+   "estado": "com_dado",
+   "produto": "CsX",
+   "equacao": "\\ce{2 Cs + X2 -> 2 CsX}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Cs",
+      "carga": 0,
+      "atomos": {
+       "Cs": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "CsX",
+      "carga": 0,
+      "atomos": {
+       "Cs": 1,
+       "X": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 10.4, p. 262",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Cs",
@@ -1951,10 +2303,43 @@
   {
    "elemento": "Be",
    "reagente": "O2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: à temperatura ambiente uma película de óxido protege o metal; ao aquecer, forma o óxido: 2 Be + O₂ → 2 BeO.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279"
+   "estado": "com_dado",
+   "produto": "BeO",
+   "equacao": "\\ce{2 Be + O2 -> 2 BeO}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Be",
+      "carga": 0,
+      "atomos": {
+       "Be": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "O2",
+      "carga": 0,
+      "atomos": {
+       "O": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "BeO",
+      "carga": 0,
+      "atomos": {
+       "Be": 1,
+       "O": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279",
+   "condicao": "aquecido em O₂; à temperatura ambiente, a película de óxido protege o metal",
+   "tipo_oxido": "óxido"
   },
   {
    "elemento": "Be",
@@ -1977,19 +2362,82 @@
   {
    "elemento": "Be",
    "reagente": "N2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o nitreto: 3 Be + N₂ → Be₃N₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279"
+   "estado": "com_dado",
+   "produto": "Be3N2",
+   "equacao": "\\ce{3 Be + N2 -> Be3N2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 3,
+      "formula": "Be",
+      "carga": 0,
+      "atomos": {
+       "Be": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "N2",
+      "carga": 0,
+      "atomos": {
+       "N": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "Be3N2",
+      "carga": 0,
+      "atomos": {
+       "Be": 3,
+       "N": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Be",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o haleto: Be + X₂ → BeX₂.",
+   "estado": "com_dado",
+   "produto": "BeX2",
+   "equacao": "\\ce{Be + X2 -> BeX2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Be",
+      "carga": 0,
+      "atomos": {
+       "Be": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "BeX2",
+      "carga": 0,
+      "atomos": {
+       "Be": 1,
+       "X": 2
+      }
+     }
+    ]
+   },
    "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279",
-   "observacao": "O livro cita BeX2 (p. 260) e o Be em Al2X6/BX3 (p. 264), mas não a reação de formação."
+   "condicao": "aquecido"
   },
   {
    "elemento": "Be",
@@ -2002,43 +2450,215 @@
   {
    "elemento": "Mg",
    "reagente": "O2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: à temperatura ambiente uma película de óxido protege o metal; ao aquecer, forma o óxido: 2 Mg + O₂ → 2 MgO.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279"
+   "estado": "com_dado",
+   "produto": "MgO",
+   "equacao": "\\ce{2 Mg + O2 -> 2 MgO}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Mg",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "O2",
+      "carga": 0,
+      "atomos": {
+       "O": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "MgO",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1,
+       "O": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279",
+   "condicao": "aquecido em O₂; à temperatura ambiente, a película de óxido protege o metal",
+   "tipo_oxido": "óxido"
   },
   {
    "elemento": "Mg",
    "reagente": "H2O",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: reage com vapor ou água quente: Mg + 2 H₂O → Mg(OH)₂ + H₂.",
+   "estado": "com_dado",
+   "produto": "Mg(OH)2 + H2",
+   "equacao": "\\ce{Mg + 2 H2O -> Mg(OH)2 + H2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Mg",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1
+      }
+     },
+     {
+      "coef": 2,
+      "formula": "H2O",
+      "carga": 0,
+      "atomos": {
+       "H": 2,
+       "O": 1
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "Mg(OH)2",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1,
+       "O": 2,
+       "H": 2
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ]
+   },
    "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.8, p. 279",
-   "observacao": "O livro não descreve a reação do Mg com água."
+   "condicao": "vapor ou água quente"
   },
   {
    "elemento": "Mg",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: só reage sob alta pressão.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279"
+   "estado": "com_dado",
+   "produto": "MgH2",
+   "equacao": "\\ce{Mg + H2 -> MgH2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Mg",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "MgH2",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1,
+       "H": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279",
+   "condicao": "sob alta pressão",
+   "balanceada_por_nos": true,
+   "observacao": "O livro dá só o produto (MH₂); a equação foi balanceada a partir dele."
   },
   {
    "elemento": "Mg",
    "reagente": "N2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o nitreto: 3 Mg + N₂ → Mg₃N₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279"
+   "estado": "com_dado",
+   "produto": "Mg3N2",
+   "equacao": "\\ce{3 Mg + N2 -> Mg3N2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 3,
+      "formula": "Mg",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "N2",
+      "carga": 0,
+      "atomos": {
+       "N": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "Mg3N2",
+      "carga": 0,
+      "atomos": {
+       "Mg": 3,
+       "N": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Mg",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o haleto: Mg + X₂ → MgX₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279"
+   "estado": "com_dado",
+   "produto": "MgX2",
+   "equacao": "\\ce{Mg + X2 -> MgX2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Mg",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "MgX2",
+      "carga": 0,
+      "atomos": {
+       "Mg": 1,
+       "X": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Mg",
@@ -2051,34 +2671,165 @@
   {
    "elemento": "Ca",
    "reagente": "O2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o óxido: 2 Ca + O₂ → 2 CaO.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279"
+   "estado": "com_dado",
+   "produto": "CaO",
+   "equacao": "\\ce{2 Ca + O2 -> 2 CaO}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Ca",
+      "carga": 0,
+      "atomos": {
+       "Ca": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "O2",
+      "carga": 0,
+      "atomos": {
+       "O": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "CaO",
+      "carga": 0,
+      "atomos": {
+       "Ca": 1,
+       "O": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279",
+   "condicao": "aquecido em O₂",
+   "tipo_oxido": "óxido"
   },
   {
    "elemento": "Ca",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o hidreto: Ca + H₂ → CaH₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279"
+   "estado": "com_dado",
+   "produto": "CaH2",
+   "equacao": "\\ce{Ca + H2 -> CaH2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Ca",
+      "carga": 0,
+      "atomos": {
+       "Ca": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "CaH2",
+      "carga": 0,
+      "atomos": {
+       "Ca": 1,
+       "H": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279",
+   "condicao": "aquecido",
+   "balanceada_por_nos": true,
+   "observacao": "O livro dá só o produto (MH₂); a equação foi balanceada a partir dele."
   },
   {
    "elemento": "Ca",
    "reagente": "N2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o nitreto: 3 Ca + N₂ → Ca₃N₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279"
+   "estado": "com_dado",
+   "produto": "Ca3N2",
+   "equacao": "\\ce{3 Ca + N2 -> Ca3N2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 3,
+      "formula": "Ca",
+      "carga": 0,
+      "atomos": {
+       "Ca": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "N2",
+      "carga": 0,
+      "atomos": {
+       "N": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "Ca3N2",
+      "carga": 0,
+      "atomos": {
+       "Ca": 3,
+       "N": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Ca",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o haleto: Ca + X₂ → CaX₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279"
+   "estado": "com_dado",
+   "produto": "CaX2",
+   "equacao": "\\ce{Ca + X2 -> CaX2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Ca",
+      "carga": 0,
+      "atomos": {
+       "Ca": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "CaX2",
+      "carga": 0,
+      "atomos": {
+       "Ca": 1,
+       "X": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Ca",
@@ -2092,34 +2843,165 @@
   {
    "elemento": "Sr",
    "reagente": "O2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o óxido: 2 Sr + O₂ → 2 SrO.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279"
+   "estado": "com_dado",
+   "produto": "SrO",
+   "equacao": "\\ce{2 Sr + O2 -> 2 SrO}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Sr",
+      "carga": 0,
+      "atomos": {
+       "Sr": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "O2",
+      "carga": 0,
+      "atomos": {
+       "O": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "SrO",
+      "carga": 0,
+      "atomos": {
+       "Sr": 1,
+       "O": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279",
+   "condicao": "aquecido em O₂",
+   "tipo_oxido": "óxido"
   },
   {
    "elemento": "Sr",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o hidreto: Sr + H₂ → SrH₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279"
+   "estado": "com_dado",
+   "produto": "SrH2",
+   "equacao": "\\ce{Sr + H2 -> SrH2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Sr",
+      "carga": 0,
+      "atomos": {
+       "Sr": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "SrH2",
+      "carga": 0,
+      "atomos": {
+       "Sr": 1,
+       "H": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279",
+   "condicao": "aquecido",
+   "balanceada_por_nos": true,
+   "observacao": "O livro dá só o produto (MH₂); a equação foi balanceada a partir dele."
   },
   {
    "elemento": "Sr",
    "reagente": "N2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o nitreto: 3 Sr + N₂ → Sr₃N₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279"
+   "estado": "com_dado",
+   "produto": "Sr3N2",
+   "equacao": "\\ce{3 Sr + N2 -> Sr3N2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 3,
+      "formula": "Sr",
+      "carga": 0,
+      "atomos": {
+       "Sr": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "N2",
+      "carga": 0,
+      "atomos": {
+       "N": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "Sr3N2",
+      "carga": 0,
+      "atomos": {
+       "Sr": 3,
+       "N": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Sr",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o haleto: Sr + X₂ → SrX₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279"
+   "estado": "com_dado",
+   "produto": "SrX2",
+   "equacao": "\\ce{Sr + X2 -> SrX2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Sr",
+      "carga": 0,
+      "atomos": {
+       "Sr": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "SrX2",
+      "carga": 0,
+      "atomos": {
+       "Sr": 1,
+       "X": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Sr",
@@ -2133,34 +3015,165 @@
   {
    "elemento": "Ba",
    "reagente": "O2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o óxido: 2 Ba + O₂ → 2 BaO.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279"
+   "estado": "com_dado",
+   "produto": "BaO",
+   "equacao": "\\ce{2 Ba + O2 -> 2 BaO}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 2,
+      "formula": "Ba",
+      "carga": 0,
+      "atomos": {
+       "Ba": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "O2",
+      "carga": 0,
+      "atomos": {
+       "O": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 2,
+      "formula": "BaO",
+      "carga": 0,
+      "atomos": {
+       "Ba": 1,
+       "O": 1
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.10, p. 279",
+   "condicao": "aquecido em O₂",
+   "tipo_oxido": "óxido"
   },
   {
    "elemento": "Ba",
    "reagente": "H2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o hidreto: Ba + H₂ → BaH₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279"
+   "estado": "com_dado",
+   "produto": "BaH2",
+   "equacao": "\\ce{Ba + H2 -> BaH2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Ba",
+      "carga": 0,
+      "atomos": {
+       "Ba": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "H2",
+      "carga": 0,
+      "atomos": {
+       "H": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "BaH2",
+      "carga": 0,
+      "atomos": {
+       "Ba": 1,
+       "H": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., p. 279",
+   "condicao": "aquecido",
+   "balanceada_por_nos": true,
+   "observacao": "O livro dá só o produto (MH₂); a equação foi balanceada a partir dele."
   },
   {
    "elemento": "Ba",
    "reagente": "N2",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o nitreto: 3 Ba + N₂ → Ba₃N₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279"
+   "estado": "com_dado",
+   "produto": "Ba3N2",
+   "equacao": "\\ce{3 Ba + N2 -> Ba3N2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 3,
+      "formula": "Ba",
+      "carga": 0,
+      "atomos": {
+       "Ba": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "N2",
+      "carga": 0,
+      "atomos": {
+       "N": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "Ba3N2",
+      "carga": 0,
+      "atomos": {
+       "Ba": 3,
+       "N": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.11, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Ba",
    "reagente": "halogenios",
-   "estado": "sem_dado_no_livro",
-   "sem_dado_no_livro": true,
-   "motivo": "o livro não descreve esta reação. O Housecroft (p. 279) descreve: ao aquecer, forma o haleto: Ba + X₂ → BaX₂.",
-   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279"
+   "estado": "com_dado",
+   "produto": "BaX2",
+   "equacao": "\\ce{Ba + X2 -> BaX2}",
+   "especies": {
+    "reagentes": [
+     {
+      "coef": 1,
+      "formula": "Ba",
+      "carga": 0,
+      "atomos": {
+       "Ba": 1
+      }
+     },
+     {
+      "coef": 1,
+      "formula": "X2",
+      "carga": 0,
+      "atomos": {
+       "X": 2
+      }
+     }
+    ],
+    "produtos": [
+     {
+      "coef": 1,
+      "formula": "BaX2",
+      "carga": 0,
+      "atomos": {
+       "Ba": 1,
+       "X": 2
+      }
+     }
+    ]
+   },
+   "fonte": "Housecroft e Sharpe, Inorganic Chemistry, 2ª ed., Eq. 11.13, p. 279",
+   "condicao": "aquecido"
   },
   {
    "elemento": "Ba",

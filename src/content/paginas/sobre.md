@@ -25,7 +25,7 @@ Conhecimento químico e acadêmico não deveria ficar restrito a quem já tem ac
 
 ### Como funciona
 
-A plataforma será dividida em diferentes recursos:
+A plataforma é dividida em diferentes recursos:
 
 - **Trilha acadêmica:** conteúdos de Química separados por áreas, inspirados em um currículo universitário e na sua bibliografia recomendada. Cada área é dividida em módulos com recursos interativos, questões no estilo do Exame Unificado de Química (EUQ), flashcards, gráficos e fórmulas.
 
@@ -35,10 +35,11 @@ A plataforma será dividida em diferentes recursos:
 
 - **Bibliografia recomendada:** uma estante virtual de livros e artigos, com acesso livre quando são de domínio público, pelo DOI no caso de artigos, ou com indicação para compra ou empréstimo.
 
-- **Fórum da comunidade:** espaço livre para compartilhar artigos, trabalhos, eventos, cursos, congressos, reflexões e dúvidas.
+- **Fórum da comunidade (em breve):** espaço livre para compartilhar artigos, trabalhos, eventos, cursos, congressos, reflexões e dúvidas.
 
-A primeira trilha é a de **Química Inorgânica**: 16 módulos, da estrutura
-atômica à bioinorgânica. As outras áreas vêm depois, uma de cada vez.
+São sete trilhas: **Inorgânica** (a primeira, com 16 módulos, da estrutura atômica
+à bioinorgânica), **Analítica**, **Análise Instrumental**, **Química Geral**, **Orgânica**,
+**Físico-Química** e **Bioquímica**. Elas continuam crescendo e sendo revisadas em público.
 
 ### Rigor antes de tudo
 
@@ -82,7 +83,7 @@ Se encontrar qualquer erro, me avise.
 - **Código** aberto, sob a licença MIT, no
   [GitHub](https://github.com/bieelborges/ChemLivre).
 - **Imagens de terceiros** usadas no site têm licença livre e estão listadas na
-  página de créditos (em breve).
+  [página de créditos](/creditos/).
 - O Chem Livre é e vai continuar gratuito.
 
 ## Como participar

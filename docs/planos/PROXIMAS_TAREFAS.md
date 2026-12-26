@@ -8,13 +8,13 @@ Regra: um item por sessão, pelo molde `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`
 - [x] (26/12) Página 404 própria (`src/pages/404.astro`); hoje aparece a do GitHub, em inglês.
 - [x] (26/12) `sitemap` e `robots.txt` (os dois dão 404 no ar).
 - [x] (26/12) `[PENDENTE_FONTE]` fora de `src/data`, módulos, questões, telas e páginas (0 no site construído; a palavra só resta no código que trata a marca e em testes). Trecho novo em `/sobre`. Correções ao documento `resolucao-fontes-pendentes.md`, conferidas na fonte: acetilacetona é CID 31261 (56840974 é o Co(acac)₃); eletrodo de vidro é Skoog-Fund8, Eq. 21.10, p. 608; MnO₂/Mn(OH)₃ ficou em branco, porque o Housecroft traz valores que não concordam (Fig. 7.2 e Eq. 7.35); alcalinos com ácidos não estão na página citada; ferroceno, B₁₂H₁₂ e rede de 600 linhas/mm seguem sem fonte.
-- [ ] Ideia: levar H₂, N₂ e halogênios (já com fonte no Housecroft, p. 262 e 279) para a matriz do bloco s, com previsão antes da resposta.
+- [x] (26/12) Matriz do bloco s com H₂, N₂, halogênios e O₂ do grupo 2 (31 células novas, Housecroft p. 262 e 279).
 - [x] Conta e Supabase (25/12, Gabriel): projeto criado, migrations `0001`/`0002` rodadas, `.env` configurado na raiz e Custom SMTP via Resend (`mail.chemlivre.com.br`) validado no `localhost`. *(Nota de deploy: `npm run build` local já embute as chaves `PUBLIC_` em `dist/` para subir em `chemlivre.com.br`; se usar GitHub Actions/Pages no push, adicionar os dois secrets no repositório ou manter fora do menu se preferir.)*
-- [ ] Publicar: push dos commits locais **só com o ok do Gabriel**; depois conferir o site no ar.
+- [x] (26/12) Publicado com o ok do Gabriel.
+- [ ] Conta: falta programar a sincronização do progresso (hoje só entra, sai e apaga; a página diz "em preparação"). Depois, pôr as chaves `PUBLIC_SUPABASE_*` como secrets e passá-las ao build em `.github/workflows/publicar.yml`.
 
 **Gabriel:**
 - [ ] Olhar no celular: página inicial, um módulo de cada trilha e a Análise qualitativa.
-- [ ] Decidir a página Conta: a publicação não recebe as chaves do Supabase, então o login não funciona no ar. Sugestão: inaugurar sem ela no menu. Há mudanças sem commit em `ContaAluno.svelte` e `conta.astro`.
 - [ ] Divulgação: perfis, bio com link e post de abertura. Sugestão: post simples em 01/01 (feriado) e campanha na segunda, 04/01.
 
 **Depois da inauguração:** bancadas `em-breve` (7, conforme a conferência), bancadas novas (seção A2), login e sincronização do progresso, fontes restantes, teste com leitor de tela e rodada com estudantes.

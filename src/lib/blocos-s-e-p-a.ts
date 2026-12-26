@@ -155,8 +155,8 @@ export function todasAsReacoes(): Reacao[] {
 // ---------- a matriz da âncora ----------
 /** Linhas da matriz: os elementos dos grupos 1 e 2 (o grupo 13 não tem nenhuma reação no livro). */
 export const LINHAS_DA_MATRIZ = ['Li', 'Na', 'K', 'Rb', 'Cs', 'Be', 'Mg', 'Ca', 'Sr', 'Ba'] as const;
-/** Colunas da matriz: só os reagentes em que o livro traz pelo menos uma reação dos grupos 1 e 2. */
-export const COLUNAS_DA_MATRIZ: readonly IdReagente[] = ['O2', 'H2O', 'acidos', 'NH3'];
+/** Colunas da matriz: as quatro do Miessler e, depois, H₂, N₂ e halogênios (Housecroft, p. 262 e 279). */
+export const COLUNAS_DA_MATRIZ: readonly IdReagente[] = ['O2', 'H2O', 'acidos', 'NH3', 'H2', 'N2', 'halogenios'];
 
 /**
  * Cruzamentos que a MATRIZ deixa de fora, mesmo havendo equação generalizada no JSON (decisão do contrato).
@@ -426,6 +426,23 @@ function opcoesBrutas(M: string, g: Grupo, reagente: IdReagente): { id: string; 
       { id: 'peroxido', produto: `${M}2O2`, rotulo: `peróxido, ${f(`${M}2O2`)}` },
       { id: 'superoxido', produto: `${M}O2`, rotulo: `superóxido, ${f(`${M}O2`)}` },
     ];
+  if (reagente === 'O2' && g === 2)
+    return [
+      { id: 'oxido', produto: `${M}O`, rotulo: `óxido, ${f(`${M}O`)}` },
+      { id: 'peroxido', produto: `${M}O2`, rotulo: `peróxido, ${f(`${M}O2`)}` },
+    ];
+  if (reagente === 'H2' || reagente === 'halogenios') {
+    const [a, nome] = reagente === 'H2' ? ['H', 'hidreto'] : ['X', 'haleto'];
+    return [
+      { id: 'um', produto: `${M}${a}`, rotulo: `${nome}, ${f(`${M}${a}`)}` },
+      { id: 'dois', produto: `${M}${a}2`, rotulo: `${nome}, ${f(`${M}${a}2`)}` },
+    ];
+  }
+  if (reagente === 'N2')
+    return [
+      { id: 'nitreto', produto: g === 1 ? `${M}3N` : `${M}3N2`, rotulo: `nitreto, ${f(g === 1 ? `${M}3N` : `${M}3N2`)}` },
+      { id: 'um-a-um', produto: `${M}N`, rotulo: `nitreto, ${f(`${M}N`)}` },
+    ];
   if (reagente === 'H2O' && g === 1)
     return [
       { id: 'hidroxido', produto: `${M}OH + H2`, rotulo: `hidróxido + H₂, ${f(`${M}OH + H2`)}` },
@@ -452,12 +469,19 @@ function opcoesBrutas(M: string, g: Grupo, reagente: IdReagente): { id: string; 
 /** Explicação de uma opção errada: o que o livro diz, sem afirmar nada além dele. */
 function porqueErrada(r: Reacao, id: string, g: Grupo): string {
   const certo = produtoEmTexto(r.produto!);
+  if (r.reagente === 'O2' && g === 2)
+    return `Aquecido em O₂, o metal do grupo 2 perde 2 elétrons para o O²⁻ e forma ${certo} (Housecroft, p. 279). Peróxidos MO₂ existem para Mg, Ca, Sr e Ba, mas o livro não os dá como produto desta reação.`;
+  if (r.reagente === 'H2' || r.reagente === 'halogenios' || r.reagente === 'N2') {
+    const ion = r.reagente === 'H2' ? 'hidreto, H⁻' : r.reagente === 'N2' ? 'nitreto, N³⁻' : 'haleto, X⁻';
+    return `Conte as cargas: o metal do grupo ${g} vira ${g === 1 ? 'M⁺' : 'M²⁺'} e o ânion é o ${ion}. A fórmula neutra é ${certo} (Housecroft, p. ${g === 1 ? 262 : 279}).`;
+  }
   if (r.reagente === 'O2') {
     if (r.produtoMenor && produtoEmTexto(r.produtoMenor) === produtoEmTexto(opcaoProduto(r.elemento, g, 'O2', id)))
       return `Quase: ${produtoEmTexto(r.produtoMenor)} aparece, mas só como produto menor. No ar, o principal é ${certo} (${PAG_O2}).`;
     return `No ar, o ${nomeDe(r.elemento)} forma ${certo} (${r.tipoOxido}), segundo a tabela da combustão (${PAG_O2}).`;
   }
   if (r.reagente === 'H2O' && g === 1) return `O livro escreve a reação do sódio com água dando NaOH e H₂ (Miessler, p. 255): o metal termina como hidróxido, ${certo}.`;
+  if (r.elemento === 'Mg' && r.reagente === 'H2O') return `O Mg perde 2 elétrons e vira Mg²⁺: são precisos dois OH⁻ para cada íon, ${certo} (Housecroft, p. 279).`;
   if (r.reagente === 'H2O' && g === 2)
     return `O metal do grupo 2 perde 2 elétrons e vira M²⁺: são precisos dois OH⁻ para cada íon, ${certo} (equação do Ca no Miessler, p. 260).`;
   if (r.reagente === 'acidos') return `Os metais do grupo 2 perdem os dois elétrons s e formam íons 2+; a equação do Mg no livro dá Mg²⁺ e H₂ (Miessler, p. 260).`;

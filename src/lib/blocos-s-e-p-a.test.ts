@@ -39,6 +39,7 @@ import {
   todasAsReacoes,
   valorDe,
   type Equacao,
+  grupoDe,
 } from './blocos-s-e-p-a';
 
 // ---------- constantes do livro (escritas à mão) ----------
@@ -116,12 +117,12 @@ describe('oxidoDoAlcalino: combustão no ar (Miessler, p. 256)', () => {
     // e o JSON de verdade (não a cópia) segue batendo com o livro
     expect(Object.entries(LIVRO_COMBUSTAO).filter(([M, p]) => oxidoDoAlcalino(M)!.principal !== p)).toEqual([]);
   });
-  it('as cinco equações dos óxidos são marcadas "balanceada por nós" (o livro dá só o produto, p. 256); as demais não', () => {
+  it('só levam "balanceada por nós" os óxidos dos alcalinos (Miessler, p. 256) e os hidretos MH₂ (Housecroft, p. 279)', () => {
     for (const r of todasAsReacoes()) {
-      const deveSer = r.reagente === 'O2' && r.estado !== 'sem_dado_no_livro';
+      const deveSer = r.estado !== 'sem_dado_no_livro' && ((r.reagente === 'O2' && grupoDe(r.elemento) === 1) || (r.reagente === 'H2' && grupoDe(r.elemento) === 2));
       expect(r.balanceadaPorNos, `${r.elemento}+${r.reagente}`).toBe(deveSer);
     }
-    expect(todasAsReacoes().filter((r) => r.balanceadaPorNos).map((r) => r.elemento)).toEqual(['Li', 'Na', 'K', 'Rb', 'Cs']);
+    expect(todasAsReacoes().filter((r) => r.balanceadaPorNos && r.reagente === 'O2').map((r) => r.elemento)).toEqual(['Li', 'Na', 'K', 'Rb', 'Cs']);
   });
 });
 
@@ -137,7 +138,7 @@ describe('balanceada: átomos e carga', () => {
       }
     }
     expect(falhas).toEqual([]);
-    expect(n).toBe(23 + 2); // 23 células com dado (docs/fontes/blocos-s-e-p-a.md) + 2 produtos menores (Li, Na)
+    expect(n).toBe(23 + 31 + 2); // 23 do Miessler (docs/fontes/blocos-s-e-p-a.md) + 31 do Housecroft (p. 262 e 279) + 2 produtos menores (Li, Na)
   });
   it('os átomos guardados no JSON batem com a própria fórmula (dupla conferência)', () => {
     for (const r of todasAsReacoes()) {
@@ -210,9 +211,10 @@ describe('reacao: estados da matriz', () => {
       expect(r.motivo).toMatch(/não afirmar|não descreve/);
     }
   });
-  it('a matriz tem 23 células com dado no JSON, mas Be + H⁺ fica fora (o livro diz que o Be é diferente, p. 260)', () => {
+  it('a matriz tem 54 células com dado no JSON (23 do Miessler, 31 do Housecroft), mas Be + H⁺ fica fora (o livro diz que o Be é diferente, p. 260)', () => {
     const comDado = todasAsReacoes().filter((r) => r.estado !== 'sem_dado_no_livro');
-    expect(comDado.length).toBe(23);
+    expect(comDado.length).toBe(54);
+    expect(comDado.filter((r) => r.fonte.startsWith('Housecroft')).length).toBe(31);
     expect(reacao('Be', 'acidos')!.estado).toBe('generalizado_do_exemplo');
     const be = celulaDaMatriz('Be', 'acidos')!;
     expect(be.estado).toBe('sem_dado_no_livro');
@@ -223,7 +225,7 @@ describe('reacao: estados da matriz', () => {
     expect(noJson.fora_da_matriz).toMatch(/p\. 260/);
     expect(Object.keys(FORA_DA_MATRIZ)).toEqual(['Be|acidos']);
   });
-  it('todas as células com dado ficam nas colunas da matriz (O₂, H₂O, ácidos, NH₃) e nas linhas dos grupos 1 e 2', () => {
+  it('todas as células com dado ficam nas colunas da matriz e nas linhas dos grupos 1 e 2', () => {
     for (const r of todasAsReacoes().filter((x) => x.estado !== 'sem_dado_no_livro')) {
       expect(COLUNAS_DA_MATRIZ).toContain(r.reagente);
       expect(LINHAS_DA_MATRIZ as readonly string[]).toContain(r.elemento);
@@ -253,6 +255,18 @@ describe('opcoesDePrevisao: prever antes de ver', () => {
     expect(errada.correta).toBe(false);
     expect(errada.porque).toMatch(/produto menor/);
     expect(errada.porque).toMatch(/Na₂O₂/);
+  });
+  it('H₂, N₂ e halogênios: a certa é a fórmula neutra, e a errada manda contar as cargas', () => {
+    const certa = (el: string, rg: 'H2' | 'N2' | 'halogenios' | 'O2') => opcoesDePrevisao(el, rg).find((o) => o.correta)!.porque;
+    expect(certa('Na', 'H2')).toMatch(/NaH\./);
+    expect(certa('Ca', 'H2')).toMatch(/CaH₂/);
+    expect(certa('Li', 'N2')).toMatch(/Li₃N/);
+    expect(certa('Mg', 'N2')).toMatch(/Mg₃N₂/);
+    expect(certa('K', 'halogenios')).toMatch(/KX\./);
+    expect(certa('Ba', 'halogenios')).toMatch(/BaX₂/);
+    expect(certa('Mg', 'O2')).toMatch(/MgO\./);
+    expect(opcoesDePrevisao('Ca', 'halogenios').find((o) => !o.correta)!.porque).toMatch(/Conte as cargas/);
+    for (const [el, rg] of [['Na', 'N2'], ['Be', 'H2'], ['Be', 'H2O']] as const) expect(reacao(el, rg)!.estado).toBe('sem_dado_no_livro');
   });
   it('K + O₂: a certa é o superóxido', () => {
     expect(opcoesDePrevisao('K', 'O2').find((o) => o.correta)!.id).toBe('superoxido');
