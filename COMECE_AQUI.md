@@ -9,13 +9,12 @@
 - [ ] **Ligar a conta:** os 7 passos de `docs/planos/SUPABASE.md`, na ordem
 
 ## Conferir no navegador
-- [ ] As 9 bancadas liberadas em 28/12: olhar com calma quando puder; a extração ácido-base e a titulação da glicina só aparecem no site depois do próximo push
+- [ ] As 9 bancadas liberadas em 28/12: olhar com calma quando puder
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
 - [ ] Páginas: [meu progresso](https://chemlivre.com.br/progresso), [trilha por ementa](https://chemlivre.com.br/trilha-por-ementa) com um PDF real, [conta](https://chemlivre.com.br/conta) e [privacidade](https://chemlivre.com.br/privacidade)
 - [ ] Dúvidas de química que sobraram: [roteiro de conferência](docs/revisoes/ROTEIRO_CONFERENCIA.md)
 
 ## Decidir
-- Enviar os commits ao GitHub (push) e atualizar o site?
 - Tem um livro de análise qualitativa (Vogel, por exemplo)? Serve de fonte para a cor do FeS
 - A página de privacidade usa `contato@chemlivre.com.br`: fica assim ou prefere uma caixa só para isso?
 - Questão de completar palavra: escolher entre fichas (como o resto do site) ou digitar?

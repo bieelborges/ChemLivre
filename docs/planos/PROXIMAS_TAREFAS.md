@@ -73,7 +73,6 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Teste manual com leitor de tela
 
 ## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
-- [ ] Push dos commits locais: leva ao site a correção da lei de Charles em Gases e TCM (a figura quebra no site publicado), a estante, os alvos de toque e a extração ácido-base em breve
 - [ ] Mudar para `disponivel` os equipamentos, quando o Gabriel liberar (bancadas liberadas em 28/12)
 - [ ] Defeitos pequenos anotados sem descrição: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demonstração do Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada do Co(acac)₃
 - [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada; faltam os Rf do AAS e do ácido salicílico (procurados de novo em 28/12: só relatórios de aluno; PMC6320878 não abriu). A cuba, a placa e a lâmpada UV já existem (`src/lab/cena/funilSeparacao.ts` e `PlacaCcd.svelte`)
@@ -88,6 +87,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Push de 28/12 (`8c53fa3`): site atualizado com a busca, a estante, as bancadas liberadas e a correção da lei de Charles
 - [x] Nove bancadas liberadas pelo Gabriel (28/12)
 - [x] Réguas arrastáveis e controles na cena no Al(acac)₃ e nos carboxilatos de cobre (28/12)
 - [x] Alvos de toque (28/12): nos módulos, `src/lib/toque-proximo.ts` aciona o botão mais próximo a até 22 px do dedo; a auditoria ainda lista esses botões porque mede só o desenho. Ficam estreitas as metades de caixa de orbital (26 px) e as casas do mapa do par inerte (24 px)

@@ -16,4 +16,4 @@
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Próxima bancada da lista: reações em solução, precipitação e condutividade (peça nova: condutivímetro). Nada foi enviado ao GitHub: o push depende do Gabriel.
+- Próxima bancada da lista: reações em solução, precipitação e condutividade (peça nova: condutivímetro). Último push: 28/12 (`8c53fa3`); os próximos dependem do OK do Gabriel.
