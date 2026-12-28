@@ -21,21 +21,20 @@
 - [ ] Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
 - [ ] Bioquímica: cinética enzimática (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
 
-**Bancadas que ainda precisam de briefing** (meta: 5 por trilha)
-- [ ] Química Geral: medidas, algarismos significativos e densidade
-- [ ] Química Geral: ciclo do cobre (estequiometria e rendimento)
-- [ ] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂)
-- [ ] Química Geral: reações em solução (precipitação e condutividade)
-- [ ] Química Geral: teste de chama e espectros de linhas
-- [ ] Orgânica: esterificação de Fischer (acetato de isoamila), refluxo e destilação
-- [ ] Orgânica: recristalização da acetanilida e ponto de fusão
-- [ ] Orgânica: cromatografia em camada delgada (CCD) na bancada do AAS
-- [ ] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização)
-- [ ] Físico-Química: crioscopia (massa molar)
-- [ ] Bioquímica: titulação da glicina (pKa e pI)
-- [ ] Bioquímica: isolamento da caseína do leite no ponto isoelétrico
-- [ ] Bioquímica: dosagem de proteínas (biureto ou Bradford) com curva de calibração
-- [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina
+**Bancadas com briefing de 28/12** (meta: 5 por trilha; resolver antes a seção "Pendente de fonte" de cada um)
+- [ ] Bioquímica: titulação da glicina (pKa e pI) (`docs/briefings/bancada-bioquimica-titulacao-da-glicina.md`)
+- [ ] Química Geral: medidas, algarismos significativos e densidade (`docs/briefings/bancada-quimica-geral-medidas-e-densidade.md`)
+- [ ] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂) (`docs/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
+- [ ] Química Geral: ciclo do cobre (estequiometria e rendimento) (`docs/briefings/bancada-quimica-geral-ciclo-do-cobre.md`)
+- [ ] Química Geral: reações em solução (precipitação e condutividade) (`docs/briefings/bancada-quimica-geral-precipitacao-e-condutividade.md`)
+- [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
+- [ ] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização) (`docs/briefings/bancada-fq-calorimetria-de-neutralizacao.md`)
+- [ ] Físico-Química: crioscopia (massa molar), depois da calorimetria (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
+- [ ] Orgânica: recristalização da acetanilida e ponto de fusão (`docs/briefings/bancada-organica-recristalizacao-da-acetanilida.md`)
+- [ ] Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
+- [ ] Bioquímica: isolamento da caseína do leite no ponto isoelétrico, depois da glicina (`docs/briefings/bancada-bioquimica-caseina-do-leite.md`)
+- [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
+- [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`)
 
 **Melhorias no que já existe**
 - [ ] Controles na cena também nas bancadas antigas (espátula e estufa do Al(acac)₃ etc.)
@@ -68,6 +67,7 @@
 ## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
 - [ ] Mudar para `disponivel` as bancadas e os equipamentos liberados
 - [ ] Defeitos pequenos anotados sem descrição: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demonstração do Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada do Co(acac)₃
+- [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada
 - [ ] Calibração com padrões arrastáveis
 - [ ] Radar de eventos (`docs/planos/RADAR_DE_EVENTOS.md`): faltam os links oficiais
 - [ ] Curadoria de pesquisas recentes (`docs/planos/CURADORIA_PESQUISAS.md`): falta o nome da página
