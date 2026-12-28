@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { lerProgresso, sequenciaDeDias } from '../../lib/progresso';
+  import { sincronizar, type EstadoSinc } from '../../lib/sincronizacao';
+  import { contaDisponivel, temSessaoGuardada } from '../../lib/supabase';
 
   interface Mod { chave: string; rota: string; id: string; numero: number; titulo: string }
   interface Trilha { rota: string; nome: string; area: string; href: string; modulos: Mod[] }
@@ -8,9 +10,17 @@
 
   let feitos = $state<Set<string>>(new Set());
   let dias = $state(0);
-  onMount(() => {
+  let sinc = $state<EstadoSinc | 'enviando'>('sem-sessao');
+  function mostrar() {
     feitos = new Set(lerProgresso().filter((p) => p.concluido).map((p) => p.modulo));
     dias = sequenciaDeDias();
+  }
+  onMount(async () => {
+    mostrar();
+    if (!temSessaoGuardada()) return;
+    sinc = 'enviando';
+    sinc = await sincronizar();
+    mostrar();
   });
 
   const resumo = $derived(
@@ -70,7 +80,12 @@
     </li>
   {/each}
 </ul>
-<p class="legenda">O progresso fica guardado só neste aparelho. Com conta, ele poderá ser sincronizado.</p>
+<p class="legenda" role="status">
+  {#if sinc === 'enviando'}Atualizando com a sua conta…
+  {:else if sinc === 'ok'}Sincronizado com a sua <a href={`${base}conta/`}>conta</a>.
+  {:else if sinc === 'parcial' || sinc === 'falhou'}Parte do progresso ainda não chegou à sua <a href={`${base}conta/`}>conta</a>. Ele está guardado neste aparelho e vai na próxima visita.
+  {:else}O progresso fica guardado só neste aparelho.{#if contaDisponivel()}{' '}Para levá-lo a outros, entre na sua <a href={`${base}conta/`}>conta</a>.{/if}{/if}
+</p>
 
 <style>
   .numeros { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); }

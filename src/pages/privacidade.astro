@@ -2,6 +2,10 @@
 // privacidade.astro — o que o site guarda e como apagar. Texto próprio, em linguagem simples (LGPD, Lei 13.709/2018).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
+import { EMAIL_PRIVACIDADE } from '../lib/reportar';
+import { contaDisponivel } from '../lib/supabase';
+
+const assunto = encodeURIComponent('Chem Livre: meus dados');
 ---
 
 <BaseLayout titulo="Privacidade" descricao="O que o Chem Livre guarda sobre você, onde fica e como apagar tudo.">
@@ -11,26 +15,34 @@ import { url } from '../lib/caminhos';
 
     <h2>Sem conta</h2>
     <p>
-      Neste aparelho ficam guardados, no próprio navegador: o tema (claro ou escuro), os módulos que você marcou como estudados e os dias
-      de estudo. Nada disso é enviado a servidor. Limpar os dados do site no navegador apaga tudo.
+      Neste aparelho ficam guardados, no próprio navegador: o tema (claro ou escuro), os módulos que você marcou ou desmarcou como estudados
+      e quando, os dias de estudo (dias em que marcou algum módulo) e a última trilha que você salvou a partir de uma ementa. Nada disso é
+      enviado a servidor. Limpar os dados do site no navegador apaga tudo.
     </p>
 
     <h2>Com conta</h2>
+    {!contaDisponivel() && <p>A conta ainda não está ativa. Quando estiver, vai funcionar assim:</p>}
     <ul>
-      <li><strong>O que guardamos:</strong> seu e-mail (para o link de acesso), os módulos estudados, a agenda de revisão e as listas de módulos que você salvar.</li>
-      <li><strong>Onde:</strong> em um banco de dados do serviço Supabase. Cada pessoa só consegue ler e alterar as próprias linhas.</li>
-      <li><strong>Para quê:</strong> só para mostrar o seu painel. Não vendemos nem compartilhamos dados, e não há anúncios.</li>
-      <li><strong>Apagar:</strong> na página <a href={url('/conta')}>Conta</a> há o botão “Apagar conta e dados”. A exclusão remove tudo.</li>
+      <li><strong>O que guardamos:</strong> seu e-mail (para enviar o código e o link de acesso), a data de criação da conta, os módulos marcados ou desmarcados com a data e a hora, e os dias de estudo (só a data). Para manter a sessão, o serviço de contas também registra data, endereço IP e navegador de cada acesso.</li>
+      <li><strong>O que não vai para a conta:</strong> o tema e a trilha feita a partir de uma ementa ficam só no aparelho.</li>
+      <li><strong>Onde:</strong> em um banco de dados do serviço Supabase; os e-mails de acesso são enviados pelo serviço Resend. Cada pessoa só consegue ler e alterar o próprio progresso.</li>
+      <li><strong>Neste aparelho:</strong> enquanto você está conectado, a sua sessão (com o e-mail) fica guardada neste navegador. Ao entrar, o progresso que já estava aqui passa para a sua conta. Ao sair, ele é retirado do aparelho; se algo ainda não tiver chegado à conta, fica guardado aqui até você entrar de novo. O progresso de duas contas nunca é misturado.</li>
+      <li><strong>Para quê:</strong> só para você entrar e ver o seu progresso em qualquer aparelho. Não vendemos dados, não os usamos para outra coisa, e não há anúncios.</li>
+      <li><strong>Apagar:</strong> na página <a href={url('/conta')}>Conta</a> há o botão “Apagar conta e dados”. A exclusão remove na hora a conta, os módulos e os dias de estudo do banco; registros técnicos e cópias de segurança dos dois serviços seguem o prazo deles. O progresso guardado neste aparelho continua aqui.</li>
     </ul>
 
     <h2>Documentos que você escolhe (ementa, plano de ensino, edital)</h2>
     <p>
-      O arquivo é lido dentro do seu navegador e <strong>nunca é enviado</strong> nem guardado. Só a lista de módulos escolhida pode ser salva, e
-      apenas se você pedir. Não envie histórico escolar nem dados pessoais de terceiros.
+      O arquivo é lido dentro do seu navegador e <strong>nunca é enviado</strong> nem guardado. Só a lista de módulos escolhida pode ser salva, neste
+      aparelho e apenas se você pedir. Não envie histórico escolar nem dados pessoais de terceiros.
     </p>
 
     <h2>Contato</h2>
-    <p>Dúvidas ou pedidos sobre seus dados: use “Reportar erro” no rodapé do site.</p>
+    <p>
+      Dúvidas ou pedidos sobre seus dados (ver, corrigir, receber uma cópia ou apagar): escreva para{' '}
+      <a href={`mailto:${EMAIL_PRIVACIDADE}?subject=${assunto}`}>{EMAIL_PRIVACIDADE}</a>. A mensagem chega só ao autor do site. Não use a opção
+      “Abrir no GitHub” do “Reportar erro” para isso: ela é pública.
+    </p>
   </div>
 </BaseLayout>
 

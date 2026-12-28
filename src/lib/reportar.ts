@@ -10,6 +10,11 @@
 
 export const REPOSITORIO = 'https://github.com/bieelborges/ChemLivre';
 export const EMAIL_CONTATO = 'contato@chemlivre.com.br';
+/**
+ * Pedidos sobre dados pessoais (/privacidade). Sempre um e-mail, nunca issue pública.
+ * Enquanto não houver uma caixa própria, usa o contato que já existe; para trocar, mude só esta linha.
+ */
+export const EMAIL_PRIVACIDADE: string = EMAIL_CONTATO;
 
 export const CATEGORIAS = [
   { id: 'conteudo', rotulo: 'Erro de conteúdo (química, valor, fórmula)', curto: 'Conteúdo' },

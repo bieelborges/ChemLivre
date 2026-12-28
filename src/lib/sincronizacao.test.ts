@@ -1,0 +1,142 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { estaConcluido, lerDias, lerProgresso, marcarConcluido, type ProgressoModulo } from './progresso';
+import { CHAVE_GAVETA, donoAtual, encerrarDono, sincronizar, sincronizarCom, type Servidor } from './sincronizacao';
+
+function armazem() {
+  const m = new Map<string, string>();
+  return {
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => void m.set(k, v),
+    removeItem: (k: string) => void m.delete(k),
+  };
+}
+
+/** Banco de uma conta, em memória; `cai` simula falha por tabela. */
+function servidor() {
+  const progresso = new Map<string, ProgressoModulo>();
+  const dias = new Set<string>();
+  const cai = { progresso: false, dias: false };
+  const ou = (f: boolean) => { if (f) throw new Error('falha simulada'); };
+  const s: Servidor = {
+    async lerProgresso() { ou(cai.progresso); return [...progresso.values()]; },
+    async gravarProgresso(p) { ou(cai.progresso); p.forEach((x) => progresso.set(x.modulo, x)); },
+    async lerDias() { ou(cai.dias); return [...dias]; },
+    async gravarDias(d) { ou(cai.dias); d.forEach((x) => dias.add(x)); },
+  };
+  return { s, progresso, dias, cai };
+}
+
+const dia = (d: number) => new Date(2026, 11, d, 12);
+
+beforeEach(() => void vi.spyOn(console, 'warn').mockImplementation(() => {}));
+afterEach(() => vi.restoreAllMocks());
+
+describe('sincronização', () => {
+  it('dois aparelhos da mesma conta terminam iguais', async () => {
+    const [pc, celular, conta] = [armazem(), armazem(), servidor()];
+    marcarConcluido('a', true, pc, dia(27));
+    marcarConcluido('b', true, celular, dia(28));
+    expect(await sincronizarCom(conta.s, 'ana', pc)).toBe('ok');
+    expect(await sincronizarCom(conta.s, 'ana', celular)).toBe('ok');
+    await sincronizarCom(conta.s, 'ana', pc);
+    for (const a of [pc, celular]) {
+      expect(estaConcluido('a', a) && estaConcluido('b', a)).toBe(true);
+      expect(lerDias(a)).toEqual(['2026-12-27', '2026-12-28']);
+    }
+  });
+
+  it('desmarcar em um aparelho vale no outro', async () => {
+    const [pc, celular, conta] = [armazem(), armazem(), servidor()];
+    marcarConcluido('a', true, pc, dia(26));
+    await sincronizarCom(conta.s, 'ana', pc);
+    await sincronizarCom(conta.s, 'ana', celular);
+    marcarConcluido('a', false, celular, dia(27));
+    await sincronizarCom(conta.s, 'ana', celular);
+    await sincronizarCom(conta.s, 'ana', pc);
+    expect(estaConcluido('a', pc)).toBe(false);
+  });
+
+  it('falha de rede não apaga nada e a próxima tentativa envia', async () => {
+    const [a, conta] = [armazem(), servidor()];
+    marcarConcluido('a', true, a, dia(28));
+    conta.cai.progresso = conta.cai.dias = true;
+    expect(await sincronizarCom(conta.s, 'ana', a)).toBe('falhou');
+    expect(estaConcluido('a', a)).toBe(true);
+    expect(lerDias(a)).toHaveLength(1);
+    conta.cai.progresso = conta.cai.dias = false;
+    expect(await sincronizarCom(conta.s, 'ana', a)).toBe('ok');
+    expect(conta.progresso.has('a')).toBe(true);
+  });
+
+  it('sem a tabela dias_estudo, os módulos sincronizam mesmo assim', async () => {
+    const [a, conta] = [armazem(), servidor()];
+    marcarConcluido('a', true, a, dia(28));
+    conta.cai.dias = true;
+    expect(await sincronizarCom(conta.s, 'ana', a)).toBe('parcial');
+    expect(conta.progresso.has('a')).toBe(true);
+    expect(lerDias(a)).toEqual(['2026-12-28']);
+  });
+
+  it('o que é marcado durante a espera não se perde', async () => {
+    const [a, conta] = [armazem(), servidor()];
+    const ler = conta.s.lerProgresso;
+    conta.s.lerProgresso = async () => { const r = await ler(); marcarConcluido('novo', true, a, dia(28)); return r; };
+    await sincronizarCom(conta.s, 'ana', a);
+    expect(estaConcluido('novo', a)).toBe(true);
+    expect(conta.progresso.has('novo')).toBe(true);
+  });
+
+  it('sem chaves, sincronizar() não faz nada', async () => {
+    expect(await sincronizar()).toBe('sem-sessao');
+  });
+});
+
+describe('duas pessoas no mesmo navegador', () => {
+  it('entrar com outra conta sem sair da primeira não mistura; a primeira recupera o que faltava enviar', async () => {
+    const [a, ana, bia] = [armazem(), servidor(), servidor()];
+    await sincronizarCom(ana.s, 'ana', a);
+    marcarConcluido('da-ana', true, a, dia(28)); // ainda não enviado
+    await sincronizarCom(bia.s, 'bia', a);
+    expect(lerProgresso(a)).toEqual([]);
+    expect(bia.progresso.size + bia.dias.size).toBe(0);
+    marcarConcluido('da-bia', true, a, dia(29));
+    await sincronizarCom(ana.s, 'ana', a);
+    expect([...ana.progresso.keys()]).toEqual(['da-ana']);
+    expect(estaConcluido('da-bia', a)).toBe(false);
+    expect(a.getItem(CHAVE_GAVETA + 'ana')).toBeNull();
+  });
+
+  it('sair limpa o aparelho; só guarda na gaveta o que não chegou à conta', async () => {
+    const [a, ana] = [armazem(), servidor()];
+    marcarConcluido('x', true, a, dia(28));
+    await sincronizarCom(ana.s, 'ana', a);
+    encerrarDono('ana', a, true);
+    expect([lerProgresso(a), lerDias(a), donoAtual(a), a.getItem(CHAVE_GAVETA + 'ana')]).toEqual([[], [], null, null]);
+
+    await sincronizarCom(ana.s, 'ana', a);
+    marcarConcluido('y', true, a, dia(28));
+    encerrarDono('ana', a, false);
+    expect(lerProgresso(a)).toEqual([]);
+    await sincronizarCom(ana.s, 'ana', a);
+    expect(ana.progresso.has('y')).toBe(true);
+  });
+
+  it('se a pessoa sai durante a espera, a resposta não volta para o aparelho', async () => {
+    const [a, ana] = [armazem(), servidor()];
+    ana.progresso.set('x', { modulo: 'x', concluido: true, em: '2026-12-01T00:00:00Z' });
+    const ler = ana.s.lerProgresso;
+    ana.s.lerProgresso = async () => { const r = await ler(); encerrarDono('ana', a, true); return r; };
+    await sincronizarCom(ana.s, 'ana', a);
+    expect(lerProgresso(a)).toEqual([]);
+  });
+
+  it('se a gaveta não couber, nada é apagado', async () => {
+    const [a, ana, bia] = [armazem(), servidor(), servidor()];
+    marcarConcluido('x', true, a, dia(28));
+    await sincronizarCom(ana.s, 'ana', a);
+    const cheio = { ...a, setItem: (k: string, v: string) => { if (k.startsWith(CHAVE_GAVETA)) throw new Error('cheio'); a.setItem(k, v); } };
+    expect(await sincronizarCom(bia.s, 'bia', cheio)).toBe('falhou');
+    expect(estaConcluido('x', a)).toBe(true);
+    expect(donoAtual(a)).toBe('ana');
+  });
+});

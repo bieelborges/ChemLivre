@@ -1,18 +1,26 @@
 ---
-// conta.astro — entrada por link mágico (Supabase). Única tela com campo de texto (e-mail): não há outro jeito de enviar o link.
+// conta.astro — entrada sem senha (Supabase), por código de 6 números ou link. Única tela com campos de texto: e-mail e código.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContaAluno from '../components/trilha/ContaAluno.svelte';
 import { url } from '../lib/caminhos';
+import { EMAIL_PRIVACIDADE } from '../lib/reportar';
+import { contaDisponivel } from '../lib/supabase';
+
+const ligada = contaDisponivel();
 ---
 
-<BaseLayout titulo="Conta" descricao="Conta opcional, em preparação, para levar o seu progresso de um aparelho a outro.">
+<BaseLayout titulo="Conta" descricao={ligada ? 'Conta opcional para levar o seu progresso de um aparelho a outro.' : 'Conta opcional, em preparação, para levar o seu progresso de um aparelho a outro.'}>
   <div class="container pagina">
     <header class="topo">
-      <span class="etiqueta">Em preparação</span>
+      <span class="etiqueta">{ligada ? 'Opcional' : 'Em preparação'}</span>
       <h1>Seu progresso em qualquer aparelho</h1>
-      <p class="legenda">É o que a conta vai fazer, e ela será sempre opcional. Hoje o progresso fica guardado neste aparelho.</p>
+      <p class="legenda">
+        {ligada
+          ? 'Sem conta, o site funciona igual e o progresso fica só neste aparelho.'
+          : 'É o que a conta vai fazer, e ela será sempre opcional. Hoje o progresso fica guardado neste aparelho.'}
+      </p>
     </header>
-    <ContaAluno client:load privacidade={url('/privacidade')} />
+    <ContaAluno client:load privacidade={url('/privacidade')} progresso={url('/progresso')} emailPrivado={EMAIL_PRIVACIDADE} />
   </div>
 </BaseLayout>
 

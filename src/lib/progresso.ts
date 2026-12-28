@@ -1,17 +1,21 @@
 // progresso.ts — progresso do aluno guardado neste aparelho (localStorage).
-// Com conta (Supabase), a sincronização entra por cima; a interface destas funções não muda.
+// Com conta (Supabase), a sincronização entra por cima (ver sincronizacao.ts); aqui nada depende de rede.
 
 export interface ProgressoModulo {
   modulo: string; // 'rota/id', ex.: 'organica/organica-01-estrutura-e-ressonancia'
   concluido: boolean;
+  /** Quando foi marcado ou desmarcado (ISO). Falta no que foi guardado antes da conta existir. */
+  em?: string;
 }
 
 export const CHAVE_PROGRESSO = 'chemlivre:progresso';
 export const CHAVE_DIAS = 'chemlivre:dias';
+/** Dias guardados no aparelho (pouco mais de um ano). */
+export const MAX_DIAS = 400;
 
-type Armazem = Pick<Storage, 'getItem' | 'setItem'>;
+export type Armazem = Pick<Storage, 'getItem' | 'setItem'>;
 
-function armazemPadrao(): Armazem | null {
+export function armazemPadrao(): Storage | null {
   try {
     return typeof localStorage === 'undefined' ? null : localStorage;
   } catch {
@@ -28,13 +32,20 @@ function ler<T>(chave: string, vazio: T, a: Armazem | null): T {
   }
 }
 
-function gravar(chave: string, valor: unknown, a: Armazem | null): void {
+/** Devolve false se o armazenamento estiver bloqueado ou cheio: o site segue sem guardar. */
+function gravar(chave: string, valor: unknown, a: Armazem | null): boolean {
   try {
     a?.setItem(chave, JSON.stringify(valor));
+    return a !== null;
   } catch {
-    // armazenamento bloqueado: segue sem guardar
+    return false;
   }
 }
+
+export const gravarProgresso = (lista: ProgressoModulo[], a: Armazem | null = armazemPadrao()): boolean =>
+  gravar(CHAVE_PROGRESSO, lista, a);
+
+export const gravarDias = (dias: string[], a: Armazem | null = armazemPadrao()): boolean => gravar(CHAVE_DIAS, dias, a);
 
 export function lerProgresso(a: Armazem | null = armazemPadrao()): ProgressoModulo[] {
   const lista = ler<ProgressoModulo[]>(CHAVE_PROGRESSO, [], a);
@@ -47,8 +58,11 @@ export function estaConcluido(modulo: string, a: Armazem | null = armazemPadrao(
 
 /** Marca (ou desmarca) um módulo e registra o dia de hoje na sequência. */
 export function marcarConcluido(modulo: string, concluido = true, a: Armazem | null = armazemPadrao(), hoje = new Date()): void {
-  const resto = lerProgresso(a).filter((p) => p.modulo !== modulo);
-  gravar(CHAVE_PROGRESSO, [...resto, { modulo, concluido }], a);
+  const lista = lerProgresso(a);
+  // A última ação do aluno sempre fica com a data mais nova, mesmo se o relógio do aparelho tiver voltado.
+  const anterior = Date.parse(lista.find((p) => p.modulo === modulo)?.em ?? '') || 0;
+  const em = new Date(Math.max(hoje.getTime(), anterior + 1)).toISOString();
+  gravarProgresso([...lista.filter((p) => p.modulo !== modulo), { modulo, concluido, em }], a);
   if (concluido) registrarDia(a, hoje);
 }
 
@@ -59,15 +73,22 @@ export function chaveDoDia(d: Date): string {
   return `${d.getFullYear()}-${m}-${dia}`;
 }
 
-export function registrarDia(a: Armazem | null = armazemPadrao(), hoje = new Date()): void {
+const EH_DIA = /^\d{4}-\d{2}-\d{2}$/;
+
+export function lerDias(a: Armazem | null = armazemPadrao()): string[] {
   const dias = ler<string[]>(CHAVE_DIAS, [], a);
+  return Array.isArray(dias) ? dias.filter((d) => typeof d === 'string' && EH_DIA.test(d) && !Number.isNaN(Date.parse(d))) : [];
+}
+
+export function registrarDia(a: Armazem | null = armazemPadrao(), hoje = new Date()): void {
+  const dias = lerDias(a);
   const k = chaveDoDia(hoje);
-  if (!dias.includes(k)) gravar(CHAVE_DIAS, [...dias, k].sort().slice(-400), a);
+  if (!dias.includes(k)) gravarDias([...dias, k].sort().slice(-MAX_DIAS), a);
 }
 
 /** Dias seguidos até hoje (ou até ontem, se hoje ainda não teve atividade). */
 export function sequenciaDeDias(a: Armazem | null = armazemPadrao(), hoje = new Date()): number {
-  const dias = new Set(ler<string[]>(CHAVE_DIAS, [], a));
+  const dias = new Set(lerDias(a));
   const d = new Date(hoje);
   if (!dias.has(chaveDoDia(d))) d.setDate(d.getDate() - 1);
   let n = 0;
