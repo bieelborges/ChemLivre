@@ -34,6 +34,7 @@ import TransferenciaDeCarga from '../../components/espectroscopia/TransferenciaD
 import MomentoMagnetico from '../../components/espectroscopia/MomentoMagnetico.svelte';
 import LeiDeCurie from '../../components/espectroscopia/LeiDeCurie.svelte';
 import { url as caminho } from '../../lib/caminhos';
+import EsquemasInorganica from '../../components/ilustracoes/EsquemasInorganica.astro';
 import Questao from '../../components/questoes/Questao.astro';
 
 <Cena id="tanabe-sugano" titulo="Ache o Δo/B em que a razão entre as bandas bate com o espectro" ancora>
@@ -98,6 +99,8 @@ import Questao from '../../components/questoes/Questao.astro';
     Escolha o tipo de transição, o spin e a simetria: a faixa realçada mostra o ε esperado. Toque nas faixas para ver o exemplo. Os livros divergem nos valores de d–d; a figura usa o Housecroft.
   </Legenda>
   <EntendaMelhor titulo="As duas regras, como elas se relaxam e onde os livros divergem">
+    <EsquemasInorganica tipo="vibronico" descricao="Dois octaedros ML₆. No primeiro o metal está no centro, e há centro de inversão. No segundo o metal está deslocado para um lado pela vibração, e o centro de inversão some." legenda="Acoplamento vibrônico: por um instante, a vibração tira o metal do centro. O deslocamento está exagerado." />
+
     **As regras.** A <Termo id="regra-de-laporte">regra de Laporte</Termo> proíbe transições entre estados de mesma paridade, e as d–d são g → g; a <Termo id="regra-de-spin">regra do spin</Termo> proíbe transições entre estados de multiplicidades diferentes *(Miessler, 5ª ed., p. 405)*.
 
     **Como são relaxadas.** O acoplamento vibrônico tira por instantes o centro de simetria, e as bandas d–d aparecem com ε da ordem de 5 a 50; sem centro (Td), a mistura d–p deixa as bandas mais intensas; o acoplamento spin–órbita relaxa a regra do spin, e na primeira série as bandas proibidas pelo spin têm ε < 1 *(p. 406 e 420)*.

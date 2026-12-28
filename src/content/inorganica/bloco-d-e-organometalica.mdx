@@ -28,6 +28,7 @@ import EspectroCO from '../../components/organometalica/EspectroCO.svelte';
 import FerrocenoOM from '../../components/organometalica/FerrocenoOM.svelte';
 import ExcecoesA18 from '../../components/organometalica/ExcecoesA18.svelte';
 import { url as caminho } from '../../lib/caminhos';
+import EsquemasInorganica from '../../components/ilustracoes/EsquemasInorganica.astro';
 import Questao from '../../components/questoes/Questao.astro';
 
 <Cena id="contador" titulo="Este complexo chega a 18 elétrons? Preveja e confira" ancora>
@@ -115,6 +116,8 @@ import Questao from '../../components/questoes/Questao.astro';
     Escolha um grupo de orbitais dos anéis e veja com quais orbitais do Fe ele se combina; os 6 elétrons d do Fe(II) completam 18.
   </Legenda>
   <EntendaMelhor titulo="Como ler o diagrama e o que é qualitativo">
+    <EsquemasInorganica tipo="ferroceno" descricao="Um íon Fe²⁺ entre dois anéis C₅H₅ paralelos, um acima e outro abaixo; cada anel contribui com 6 elétrons π e o ferro com 6 elétrons d, somando 18." legenda="A forma de sanduíche do ferroceno: o Fe fica entre os dois anéis, à mesma distância dos cinco C de cada um. Esquema sem escala." />
+
     **Os grupos.** Os dois anéis Cp formam grupos de orbitais com 0, 1 e 2 nodos. Os de 0 nodo interagem com dz², s e pz do ferro; os de 1 nodo, com dxz, dyz, px e py; os de 2 nodos, com dxy e dx²−y² *(Miessler, 5ª ed., p. 494–496, Fig. 13.27)*. Os doze elétrons dos anéis ocupam os OM de caráter de ligante *(p. 496)*.
 
     **Os orbitais d.** No Fe(II), d⁶, os seis elétrons ocupam o par (dxy, dx²−y²), levemente ligante, e o dz², essencialmente não ligante; o par (dxz, dyz), com caráter antiligante, fica vazio. Total: 18 *(p. 495–496, Fig. 13.28 e 13.29)*. O ferroceno é um <Termo id="metaloceno">metaloceno</Termo> de 18 elétrons e, por isso, o mais estável da série *(p. 497, Tab. 13.4)*.

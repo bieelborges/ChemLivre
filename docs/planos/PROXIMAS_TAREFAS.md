@@ -9,7 +9,7 @@
 ## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
 <!-- fila:inicio -->
 **Visual e biblioteca**
-- [~] Ilustrações aprovadas no site, um lote por sessão (`docs/ilustracoes/lotes/`, 48 com `"status": "aprovada"` na `FILA_ILUSTRACOES.json`): vidrarias feitas em 28/12 (peças `visuais/VidrariaSvg` e `BequerSvg`, em 12 figuras; Büchner, Liebig, balão de fundo redondo, estante de tubos e frasco esperam uma figura que os use); seguir com o lote 3, Inorgânica (estrutura atômica a redox); trocar ou completar figuras nos módulos certos, conferindo a química. Pictogramas GHS: só os oficiais, sem alterar
+- [x] Ilustrações aprovadas no site (28/12): vidrarias em 12 figuras (`visuais/VidrariaSvg`, `BequerSvg`) e quatro esquemas de Inorgânica (`ilustracoes/EsquemasInorganica`: duro × mole, macrociclos, ferroceno, acoplamento vibrônico). As outras pranchas repetem figuras interativas que já estão nos módulos e não as substituem. Sem figura que os use ainda: Büchner, Liebig, balão de fundo redondo, estante de tubos e frasco
 - [ ] Imagens livres (`biblioteca-imagens/selecionadas/`, 81): ícones direto, as demais no estilo do site, com crédito em `/creditos`. Pular os pictogramas (usar os oficiais) e os equipamentos (precisam do aparelho real como referência)
 - [ ] Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
 

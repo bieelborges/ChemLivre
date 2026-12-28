@@ -1,0 +1,153 @@
+---
+// EsquemasInorganica.astro — quatro esquemas parados que completam as janelas "Entenda melhor" da Inorgânica.
+// Redesenhados a partir das pranchas aprovadas em 26/12/2026 (docs/ilustracoes/lotes), sem escala; as páginas citadas ficam no texto da cena.
+interface Props { tipo: 'duro-mole' | 'macrociclos' | 'ferroceno' | 'vibronico'; descricao: string; legenda: string }
+const { tipo, descricao, legenda } = Astro.props;
+const ALTURA = { 'duro-mole': 172, 'macrociclos': 306, 'ferroceno': 212, 'vibronico': 184 };
+---
+
+<figure class="esquema">
+  <svg viewBox={`0 0 360 ${ALTURA[tipo]}`} role="img" aria-label={descricao}>
+    {tipo === 'duro-mole' && (<g>
+    <text x="90" y="14" text-anchor="middle" class="tit">Duro com duro: LiF</text>
+    <circle cx="54" cy="80" r="19" class="n" /><text x="54" y="84" text-anchor="middle" class="ion">Li⁺</text>
+    <circle cx="118" cy="80" r="31" class="f" /><text x="118" y="84" text-anchor="middle" class="ion">F⁻</text>
+    <text x="90" y="150" text-anchor="middle" class="rot">nuvens compactas, pouco</text><text x="90" y="163" text-anchor="middle" class="rot">deformadas: atração de cargas</text>
+    <text x="270" y="14" text-anchor="middle" class="tit">Mole com mole: AgI</text>
+    <path d="M254 80 C254 42 344 34 344 80 C344 126 254 118 254 80 Z" class="s" />
+    <path d="M202 80 C202 50 270 54 278 80 C270 106 202 110 202 80 Z" class="o" />
+    <text x="230" y="84" text-anchor="middle" class="ion">Ag⁺</text><text x="306" y="84" text-anchor="middle" class="ion">I⁻</text>
+    <text x="270" y="150" text-anchor="middle" class="rot">nuvens deformáveis que se</text><text x="270" y="163" text-anchor="middle" class="rot">sobrepõem: caráter covalente</text>
+    </g>)}
+    {tipo === 'macrociclos' && (<g>
+    <text x="90" y="20" text-anchor="middle" class="tit">Quatro ligantes soltos</text><text x="90" y="146" text-anchor="middle" class="rot">4 NH₃, sem anel</text>
+    <line x1="90.0" y1="80.0" x2="58.0" y2="48.0" class="lig" />
+    <line x1="90.0" y1="80.0" x2="122.0" y2="48.0" class="lig" />
+    <line x1="90.0" y1="80.0" x2="122.0" y2="112.0" class="lig" />
+    <line x1="90.0" y1="80.0" x2="58.0" y2="112.0" class="lig" />
+    <circle cx="58.0" cy="48.0" r="11" class="n" /><text x="58.0" y="51.4" text-anchor="middle" class="at">N</text>
+    <circle cx="122.0" cy="48.0" r="11" class="n" /><text x="122.0" y="51.4" text-anchor="middle" class="at">N</text>
+    <circle cx="122.0" cy="112.0" r="11" class="n" /><text x="122.0" y="115.4" text-anchor="middle" class="at">N</text>
+    <circle cx="58.0" cy="112.0" r="11" class="n" /><text x="58.0" y="115.4" text-anchor="middle" class="at">N</text>
+    <circle cx="90.0" cy="80.0" r="14" class="m" /><text x="90.0" y="83.4" text-anchor="middle" class="at">M</text>
+    <text x="270" y="20" text-anchor="middle" class="tit">Quelato</text><text x="270" y="146" text-anchor="middle" class="rot">2 en: cada um prende por 2 N</text>
+    <line x1="270.0" y1="80.0" x2="238.0" y2="48.0" class="lig" />
+    <line x1="270.0" y1="80.0" x2="302.0" y2="48.0" class="lig" />
+    <line x1="270.0" y1="80.0" x2="302.0" y2="112.0" class="lig" />
+    <line x1="270.0" y1="80.0" x2="238.0" y2="112.0" class="lig" />
+    <path d="M238 48 L210 66 V94 L238 112" class="cad" />
+    <path d="M302 48 L330 66 V94 L302 112" class="cad" />
+    <circle cx="238.0" cy="48.0" r="11" class="n" /><text x="238.0" y="51.4" text-anchor="middle" class="at">N</text>
+    <circle cx="302.0" cy="48.0" r="11" class="n" /><text x="302.0" y="51.4" text-anchor="middle" class="at">N</text>
+    <circle cx="302.0" cy="112.0" r="11" class="n" /><text x="302.0" y="115.4" text-anchor="middle" class="at">N</text>
+    <circle cx="238.0" cy="112.0" r="11" class="n" /><text x="238.0" y="115.4" text-anchor="middle" class="at">N</text>
+    <circle cx="270.0" cy="80.0" r="14" class="m" /><text x="270.0" y="83.4" text-anchor="middle" class="at">M</text>
+    <text x="90" y="172" text-anchor="middle" class="tit">Macrociclo: 18-coroa-6</text><text x="90" y="298" text-anchor="middle" class="rot">um anel com 6 O</text>
+    <path d="M124.6 252.0 L119.6 269.2 L107.4 276.2 L90.0 272.0" class="cad" />
+    <path d="M90.0 272.0 L72.6 276.2 L60.4 269.2 L55.4 252.0" class="cad" />
+    <path d="M55.4 252.0 L43.0 239.0 L43.0 225.0 L55.4 212.0" class="cad" />
+    <path d="M55.4 212.0 L60.4 194.8 L72.6 187.8 L90.0 192.0" class="cad" />
+    <path d="M90.0 192.0 L107.4 187.8 L119.6 194.8 L124.6 212.0" class="cad" />
+    <path d="M124.6 212.0 L137.0 225.0 L137.0 239.0 L124.6 252.0" class="cad" />
+    <line x1="90.0" y1="232.0" x2="124.6" y2="252.0" class="coord" />
+    <line x1="90.0" y1="232.0" x2="90.0" y2="272.0" class="coord" />
+    <line x1="90.0" y1="232.0" x2="55.4" y2="252.0" class="coord" />
+    <line x1="90.0" y1="232.0" x2="55.4" y2="212.0" class="coord" />
+    <line x1="90.0" y1="232.0" x2="90.0" y2="192.0" class="coord" />
+    <line x1="90.0" y1="232.0" x2="124.6" y2="212.0" class="coord" />
+    <circle cx="124.6" cy="252.0" r="9" class="o" /><text x="124.6" y="255.4" text-anchor="middle" class="at">O</text>
+    <circle cx="90.0" cy="272.0" r="9" class="o" /><text x="90.0" y="275.4" text-anchor="middle" class="at">O</text>
+    <circle cx="55.4" cy="252.0" r="9" class="o" /><text x="55.4" y="255.4" text-anchor="middle" class="at">O</text>
+    <circle cx="55.4" cy="212.0" r="9" class="o" /><text x="55.4" y="215.4" text-anchor="middle" class="at">O</text>
+    <circle cx="90.0" cy="192.0" r="9" class="o" /><text x="90.0" y="195.4" text-anchor="middle" class="at">O</text>
+    <circle cx="124.6" cy="212.0" r="9" class="o" /><text x="124.6" y="215.4" text-anchor="middle" class="at">O</text>
+    <circle cx="90.0" cy="232.0" r="14" class="m" /><text x="90.0" y="235.4" text-anchor="middle" class="at">K⁺</text>
+    <text x="270" y="172" text-anchor="middle" class="tit">Criptando [2.2.2]</text><text x="270" y="298" text-anchor="middle" class="rot">três braços entre 2 N: gaiola</text>
+    <path d="M214 232 L250 192 H290 L326 232" class="cad" />
+    <path d="M214 232 L250 272 H290 L326 232" class="cad" />
+    <path d="M214 232 L246 249 H294 L326 232" class="cad frente" />
+    <line x1="270.0" y1="232.0" x2="250.0" y2="192.0" class="coord" />
+    <line x1="270.0" y1="232.0" x2="290.0" y2="192.0" class="coord" />
+    <line x1="270.0" y1="232.0" x2="250.0" y2="272.0" class="coord" />
+    <line x1="270.0" y1="232.0" x2="290.0" y2="272.0" class="coord" />
+    <line x1="270.0" y1="232.0" x2="214.0" y2="232.0" class="coord" />
+    <line x1="270.0" y1="232.0" x2="326.0" y2="232.0" class="coord" />
+    <circle cx="270.0" cy="232.0" r="14" class="m" /><text x="270.0" y="235.4" text-anchor="middle" class="at">K⁺</text>
+    <circle cx="250.0" cy="192.0" r="9" class="o" /><text x="250.0" y="195.4" text-anchor="middle" class="at">O</text>
+    <circle cx="290.0" cy="192.0" r="9" class="o" /><text x="290.0" y="195.4" text-anchor="middle" class="at">O</text>
+    <circle cx="250.0" cy="272.0" r="9" class="o" /><text x="250.0" y="275.4" text-anchor="middle" class="at">O</text>
+    <circle cx="290.0" cy="272.0" r="9" class="o" /><text x="290.0" y="275.4" text-anchor="middle" class="at">O</text>
+    <circle cx="246.0" cy="249.0" r="9" class="o" /><text x="246.0" y="252.4" text-anchor="middle" class="at">O</text>
+    <circle cx="294.0" cy="249.0" r="9" class="o" /><text x="294.0" y="252.4" text-anchor="middle" class="at">O</text>
+    <circle cx="214.0" cy="232.0" r="11" class="n" /><text x="214.0" y="235.4" text-anchor="middle" class="at">N</text>
+    <circle cx="326.0" cy="232.0" r="11" class="n" /><text x="326.0" y="235.4" text-anchor="middle" class="at">N</text>
+    </g>)}
+    {tipo === 'ferroceno' && (<g>
+    <polygon points="180.0,143.0 239.0,154.7 216.4,173.8 143.6,173.8 121.0,154.7" class="anel" /><ellipse cx="180" cy="160" rx="32" ry="8" class="nuvem" />
+    <line x1="180" y1="62" x2="180" y2="150" class="coord" />
+    <circle cx="180.0" cy="103.0" r="19" class="m" /><text x="180.0" y="106.4" text-anchor="middle" class="at">Fe²⁺</text>
+    <polygon points="180.0,29.0 239.0,40.7 216.4,59.8 143.6,59.8 121.0,40.7" class="anel" /><ellipse cx="180" cy="46" rx="32" ry="8" class="nuvem" />
+    <text x="252" y="44" class="rot">C₅H₅⁻: 6 e⁻ π</text><text x="252" y="107" class="rot">6 e⁻ d</text><text x="252" y="164" class="rot">C₅H₅⁻: 6 e⁻ π</text>
+    <text x="180" y="202" text-anchor="middle" class="tit">6 + 6 + 6 = 18 elétrons</text>
+    </g>)}
+    {tipo === 'vibronico' && (<g>
+    <text x="90" y="14" text-anchor="middle" class="tit">Em repouso: há centro (i)</text>
+    <line x1="90.0" y1="86.0" x2="90.0" y2="34.0" class="lig" />
+    <line x1="90.0" y1="86.0" x2="90.0" y2="138.0" class="lig" />
+    <line x1="90.0" y1="86.0" x2="36.0" y2="86.0" class="lig" />
+    <line x1="90.0" y1="86.0" x2="144.0" y2="86.0" class="lig" />
+    <line x1="90.0" y1="86.0" x2="64.0" y2="106.0" class="lig" />
+    <line x1="90.0" y1="86.0" x2="116.0" y2="66.0" class="lig" />
+    <circle cx="116.0" cy="66.0" r="10" class="l" /><text x="116.0" y="69.4" text-anchor="middle" class="at">L</text>
+    <circle cx="90.0" cy="34.0" r="11" class="l" /><text x="90.0" y="37.4" text-anchor="middle" class="at">L</text>
+    <circle cx="90.0" cy="138.0" r="11" class="l" /><text x="90.0" y="141.4" text-anchor="middle" class="at">L</text>
+    <circle cx="36.0" cy="86.0" r="11" class="l" /><text x="36.0" y="89.4" text-anchor="middle" class="at">L</text>
+    <circle cx="144.0" cy="86.0" r="11" class="l" /><text x="144.0" y="89.4" text-anchor="middle" class="at">L</text>
+    <circle cx="90.0" cy="86.0" r="14" class="m" /><text x="90.0" y="89.4" text-anchor="middle" class="at">M</text>
+    <circle cx="64.0" cy="106.0" r="12" class="l" /><text x="64.0" y="109.4" text-anchor="middle" class="at">L</text>
+    <text x="90" y="170" text-anchor="middle" class="rot">d–d proibida por Laporte</text>
+    <text x="270" y="14" text-anchor="middle" class="tit">Vibrando: o centro some</text>
+    <line x1="283.0" y1="86.0" x2="270.0" y2="34.0" class="lig" />
+    <line x1="283.0" y1="86.0" x2="270.0" y2="138.0" class="lig" />
+    <line x1="283.0" y1="86.0" x2="216.0" y2="86.0" class="lig" />
+    <line x1="283.0" y1="86.0" x2="324.0" y2="86.0" class="lig" />
+    <line x1="283.0" y1="86.0" x2="244.0" y2="106.0" class="lig" />
+    <line x1="283.0" y1="86.0" x2="296.0" y2="66.0" class="lig" />
+    <circle cx="296.0" cy="66.0" r="10" class="l" /><text x="296.0" y="69.4" text-anchor="middle" class="at">L</text>
+    <circle cx="270.0" cy="34.0" r="11" class="l" /><text x="270.0" y="37.4" text-anchor="middle" class="at">L</text>
+    <circle cx="270.0" cy="138.0" r="11" class="l" /><text x="270.0" y="141.4" text-anchor="middle" class="at">L</text>
+    <circle cx="216.0" cy="86.0" r="11" class="l" /><text x="216.0" y="89.4" text-anchor="middle" class="at">L</text>
+    <circle cx="324.0" cy="86.0" r="11" class="l" /><text x="324.0" y="89.4" text-anchor="middle" class="at">L</text>
+    <circle cx="283.0" cy="86.0" r="14" class="m" /><text x="283.0" y="89.4" text-anchor="middle" class="at">M</text>
+    <circle cx="244.0" cy="106.0" r="12" class="l" /><text x="244.0" y="109.4" text-anchor="middle" class="at">L</text>
+    <path d="M240 158 H300 M247 153 L240 158 L247 163 M293 153 L300 158 L293 163" class="seta" />
+    <text x="270" y="176" text-anchor="middle" class="rot">d–d aparece, fraca</text>
+    </g>)}
+  </svg>
+  <figcaption>{legenda}</figcaption>
+</figure>
+
+<style>
+  .esquema { margin: var(--espaco-3) 0; display: grid; gap: var(--espaco-2); }
+  svg { width: 100%; max-width: 30rem; height: auto; }
+  figcaption { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
+  .tit { font-size: 12px; font-weight: 600; fill: var(--texto); }
+  .rot { font-size: 11px; fill: var(--texto-secundario); }
+  .at { font-size: 9.5px; font-weight: 600; fill: var(--texto); }
+  .ion { font-size: 13px; font-weight: 600; fill: var(--texto); }
+  .m, .n, .o, .l, .f, .s { stroke-width: 1.8; }
+  .m { fill: var(--redox-suave); stroke: var(--redox); }
+  .n { fill: var(--destaque-suave); stroke: var(--destaque); }
+  .o { fill: var(--coordenacao-suave); stroke: var(--coordenacao); }
+  .f { fill: var(--acidos-suave); stroke: var(--acidos); }
+  .s { fill: var(--solidos-suave); stroke: var(--solidos); }
+  .l { fill: var(--superficie); stroke: var(--texto); }
+  path.o { fill-opacity: 0.75; }
+  .lig { stroke: var(--texto); stroke-width: 2; }
+  .coord { stroke: var(--texto-secundario); stroke-width: 1.4; stroke-dasharray: 3 3; }
+  .cad { fill: none; stroke: var(--texto); stroke-width: 2; stroke-linejoin: round; }
+  .frente { stroke-width: 3; }
+  .anel { fill: var(--elementos-suave); stroke: var(--elementos); stroke-width: 2; stroke-linejoin: round; }
+  .nuvem { fill: none; stroke: var(--elementos); stroke-width: 1.4; stroke-dasharray: 3 2; }
+  .seta { fill: none; stroke: var(--destaque); stroke-width: 2; }
+</style>

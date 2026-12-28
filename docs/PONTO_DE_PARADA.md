@@ -9,9 +9,9 @@
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
 - Conta: entra, sai e apaga; a sincronização do progresso ainda não existe.
-- Ilustrações: vidrarias no site (28/12), como peça comum `visuais/VidrariaSvg` em 12 figuras; faltam as de Inorgânica e os diagramas analíticos; equipamentos do lote 5 apagados; pictogramas GHS só os oficiais, sem alterar.
+- Ilustrações aprovadas: aproveitadas em 28/12 (vidrarias em 12 figuras e quatro esquemas de Inorgânica); as demais repetem figuras interativas que já existem. Pictogramas GHS só os oficiais.
 - Documentos reorganizados em 26/12: `COMECE_AQUI.md` (Gabriel), uma lista só de tarefas, prontos em `docs/arquivo/`.
 
 ## Próximo passo exato
-- Pôr no site as ilustrações do lote 3, Inorgânica (`docs/ilustracoes/lotes/2026-12-14-lote3-inorganica-m01-m07/`, primeira tarefa de `docs/planos/PROXIMAS_TAREFAS.md`).
+- Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
 - Com o Gabriel por perto: conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`).

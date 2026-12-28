@@ -24,6 +24,7 @@ formato: visual
 import PareamentoHsab from '../../components/acidos-e-bases/PareamentoHsab.svelte';
 import EscalaPKa from '../../components/acidos-e-bases/EscalaPKa.svelte';
 import SetasLewis from '../../components/acidos-e-bases/SetasLewis.svelte';
+import EsquemasInorganica from '../../components/ilustracoes/EsquemasInorganica.astro';
 import Questao from '../../components/questoes/Questao.astro';
 import { url as caminho } from '../../lib/caminhos';
 
@@ -36,6 +37,8 @@ import { url as caminho } from '../../lib/caminhos';
     Forme pares: <Termo id="hsab">duro com duro</Termo>, mole com mole. É tendência, e a fronteira "depende".
   </Legenda>
   <EntendaMelhor titulo="HSAB: a regra, os exemplos e a classificação">
+    <EsquemasInorganica tipo="duro-mole" descricao="À esquerda, Li⁺ e F⁻, dois círculos pequenos que se encostam sem se deformar. À direita, Ag⁺ e I⁻, duas nuvens grandes e deformadas que se sobrepõem." legenda="Esquema sem escala: espécies duras quase não se deformam; as moles deformam a nuvem uma da outra." />
+
     A ideia central é qualitativa: espécies polarizáveis ("moles") tendem a se ligar a parceiras também moles, e espécies pequenas e pouco polarizáveis ("duras") tendem a se ligar a duras *(Miessler, 5ª ed., p. 199–202)*.
 
     **O que motivou a regra.** Os haletos de prata ficam menos solúveis em água de AgF a AgI (Ksp 205; 1,8 × 10⁻¹⁰; 5,2 × 10⁻¹³; 8,3 × 10⁻¹⁷), enquanto nos haletos de lítio a tendência é quase a inversa, com LiF o menos solúvel *(p. 199–200)*. O SCN⁻ se liga por S aos metais moles (Hg²⁺, Pd²⁺, Pt²⁺) e por N a Zn²⁺, Ni²⁺ e Cu²⁺ *(p. 201)*.
