@@ -15,27 +15,27 @@ export const gruposLaboratorio = [
     area: 'Química Analítica',
     cor: 'quimiometria',
     bancadas: [
-      { slug: 'titulacao-acido-base', fig: 'bureta', titulo: 'Titulação ácido-base', resumo: 'Padronize o NaOH e titule o H₃PO₄ vendo V₁ e V₂.', usa: 'Bureta, pHmetro', emBreve: true },
-      { slug: 'dureza-edta', fig: 'sintese', titulo: 'Dureza da água com EDTA', resumo: 'Titule a água de torneira até o EBT virar azul.', usa: 'Bureta', emBreve: true },
-      { slug: 'ferro-fenantrolina', fig: 'espectrofotometro', titulo: 'Ferro com fenantrolina', resumo: 'Curva externa e adição de padrão no mesmo gráfico.', usa: 'Espectrofotômetro', emBreve: true },
-      { slug: 'clae-analgesicos', fig: 'clae', titulo: 'Analgésicos por SPE e CLAE', resumo: 'Mude a % de acetonitrila e veja os picos andarem.', usa: 'CLAE', emBreve: true },
-      { slug: 'fluoreto-ise', fig: 'eletrodo', titulo: 'Fluoreto com eletrodo seletivo', resumo: 'Descubra por que o TISAB faz parte do método.', usa: 'Eletrodo de LaF₃', emBreve: true },
-      { slug: 'metais-asv', fig: 'voltametria', titulo: 'Metais-traço por voltametria', resumo: 'Deposite Cd, Pb e Cu e veja os picos a cada adição.', usa: 'Potenciostato', emBreve: true },
+      { slug: 'titulacao-acido-base', fig: 'bureta', titulo: 'Titulação ácido-base', resumo: 'Padronize o NaOH e titule o H₃PO₄ vendo V₁ e V₂.', usa: 'Bureta, pHmetro' },
+      { slug: 'dureza-edta', fig: 'sintese', titulo: 'Dureza da água com EDTA', resumo: 'Titule a água de torneira até o EBT virar azul.', usa: 'Bureta' },
+      { slug: 'ferro-fenantrolina', fig: 'espectrofotometro', titulo: 'Ferro com fenantrolina', resumo: 'Curva externa e adição de padrão no mesmo gráfico.', usa: 'Espectrofotômetro' },
+      { slug: 'clae-analgesicos', fig: 'clae', titulo: 'Analgésicos por SPE e CLAE', resumo: 'Mude a % de acetonitrila e veja os picos andarem.', usa: 'CLAE' },
+      { slug: 'fluoreto-ise', fig: 'eletrodo', titulo: 'Fluoreto com eletrodo seletivo', resumo: 'Descubra por que o TISAB faz parte do método.', usa: 'Eletrodo de LaF₃' },
+      { slug: 'metais-asv', fig: 'voltametria', titulo: 'Metais-traço por voltametria', resumo: 'Deposite Cd, Pb e Cu e veja os picos a cada adição.', usa: 'Potenciostato' },
     ],
   },
   {
     area: 'Química Orgânica',
     cor: 'estrutura',
     bancadas: [
-      { slug: 'sintese-aas', fig: 'ftir', titulo: 'Síntese do AAS', resumo: 'Acetile, recristalize e prove a pureza com FeCl₃, PF e IV.', usa: 'Banho-maria, PF, FTIR-ATR', emBreve: true },
-      { slug: 'extracao-acido-base', fig: 'sintese', titulo: 'Extração ácido-base', resumo: 'Separe três sólidos no funil mudando o pH da água.', usa: 'Funil de separação, CCD, PF', emBreve: true },
+      { slug: 'sintese-aas', fig: 'ftir', titulo: 'Síntese do AAS', resumo: 'Acetile, recristalize e prove a pureza com FeCl₃, PF e IV.', usa: 'Banho-maria, PF, FTIR-ATR' },
+      { slug: 'extracao-acido-base', fig: 'sintese', titulo: 'Extração ácido-base', resumo: 'Separe três sólidos no funil mudando o pH da água.', usa: 'Funil de separação, CCD, PF' },
     ],
   },
   {
     area: 'Bioquímica',
     cor: 'acidos',
     bancadas: [
-      { slug: 'titulacao-glicina', fig: 'phmetro', titulo: 'Titulação da glicina', resumo: 'Ache os dois pKa e o pH em que a carga some.', usa: 'Bureta, pHmetro, eletroforese', emBreve: true },
+      { slug: 'titulacao-glicina', fig: 'phmetro', titulo: 'Titulação da glicina', resumo: 'Ache os dois pKa e o pH em que a carga some.', usa: 'Bureta, pHmetro, eletroforese' },
     ],
   },
 ];

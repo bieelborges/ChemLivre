@@ -2,7 +2,7 @@
 // clae-analgesicos.astro — Bancada A-5 do laboratório virtual:
 // cafeína, paracetamol e ácido acetilsalicílico num comprimido, por SPE C18 e CLAE-UV isocrática.
 // A bancada 3D vem logo depois do título; os 4 quadros moram nas paredes da cena
-// (ilha BancadaClae, carrega ao aparecer na tela). Estado: em breve (conferência pendente).
+// (ilha BancadaClae, carrega ao aparecer na tela). Estado: disponível (liberada em 28/12/2026).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaClae from '../../components/lab/bancada/BancadaClae.svelte';
 import { url } from '../../lib/caminhos';
@@ -12,7 +12,7 @@ import AvisoRevisao from '../../components/AvisoRevisao.astro';
 <BaseLayout titulo="Analgésicos por CLAE: SPE e cromatograma" descricao="Limpe o extrato de um comprimido num cartucho C18, injete no cromatógrafo e mexa na porcentagem de acetonitrila para ver paracetamol, cafeína e ácido acetilsalicílico andarem e se juntarem.">
   <div class="container pagina">
   <h1>Analgésicos num comprimido: SPE e CLAE-UV</h1>
-  <p class="texto"><span class="etiqueta-em-breve">Em breve: aguardando conferência</span> Quanto de cafeína e de analgésico há num comprimido? Como separar substâncias que saem juntas? Prepare o extrato, limpe no cartucho C18 e mexa na fase móvel para ver os picos andarem.</p>
+  <p class="texto">Quanto de cafeína e de analgésico há num comprimido? Como separar substâncias que saem juntas? Prepare o extrato, limpe no cartucho C18 e mexa na fase móvel para ver os picos andarem.</p>
 
   <section class="largura" aria-label="Bancada">
     <BancadaClae client:visible />
@@ -35,15 +35,5 @@ import AvisoRevisao from '../../components/AvisoRevisao.astro';
   }
   .largura {
     width: 100%;
-  }
-  .etiqueta-em-breve {
-    display: inline-block;
-    margin-right: var(--espaco-2);
-    padding: 2px var(--espaco-3);
-    border-radius: var(--raio-pilula);
-    background: var(--aviso-suave);
-    color: var(--aviso);
-    font-size: var(--tamanho-legenda);
-    font-weight: 600;
   }
 </style>

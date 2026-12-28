@@ -22,7 +22,7 @@ const grupos = gruposLaboratorio;
     {grupos.map((g) => (
       <Fileira titulo={g.area} id={chaveDe(g.area)}>
           {g.bancadas.map((b) => (
-            <CartaoCatalogo href={url(`/laboratorio/${b.slug}`)} titulo={b.titulo} resumo={b.resumo} rodape={`Usa: ${b.usa}`} emBreve={'emBreve' in b && b.emBreve} area={g.cor}>
+            <CartaoCatalogo href={url(`/laboratorio/${b.slug}`)} titulo={b.titulo} resumo={b.resumo} rodape={`Usa: ${b.usa}`} emBreve={'emBreve' in b && !!b.emBreve} area={g.cor}>
               <IlustracaoEquipamento slot="figura" tipo={b.fig as any} />
             </CartaoCatalogo>
           ))}
