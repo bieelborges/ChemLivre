@@ -82,6 +82,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [!] (28/12: nenhuma tela pede hoje; vidrarias já redesenhadas, equipamentos e pictogramas fora; usar quando uma figura precisar) Imagens livres (`biblioteca-imagens/selecionadas/`, 81): ícones direto, as demais no estilo do site, com crédito em `/creditos`. Pular os pictogramas (usar os oficiais) e os equipamentos (precisam do aparelho real como referência)
 
 ## 4. Ideias (só com o OK do Gabriel)
+- [ ] Praticar, desempenho e percurso, inspirados no OK, passei! (`docs/briefings/plataforma-praticar-e-desempenho.md`, 8 entregas; a 1ª, guardar as respostas, é a base das outras)
 - [ ] Avaliar o BondSmith (MIT) para desenhar moléculas
 - [ ] Perfil de professor (e-mail institucional, Lattes/ORCID) e materiais CC BY
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
