@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PainelProgresso from '../components/trilha/PainelProgresso.svelte';
 import { url } from '../lib/caminhos';
+import { indiceQuestoes } from '../lib/indice-questoes';
 
 const defs = [
   ['quimica-geral', 'Química Geral', 'solidos'],
@@ -31,7 +32,7 @@ const trilhas = await Promise.all(
   <div class="container pagina">
     <h1>Meu progresso</h1>
     <p class="intro">Seu painel de estudo: o que você já estudou, quantos dias seguidos e por onde continuar.</p>
-    <PainelProgresso client:load {trilhas} base={url('/')} />
+    <PainelProgresso client:load {trilhas} questoes={await indiceQuestoes()} base={url('/')} />
   </div>
 </BaseLayout>
 

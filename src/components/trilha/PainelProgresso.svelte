@@ -1,12 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { lerProgresso, sequenciaDeDias } from '../../lib/progresso';
+  import type { ItemQuestao } from '../../lib/respostas';
+  import DesempenhoQuestoes from './DesempenhoQuestoes.svelte';
   import { sincronizar, type EstadoSinc } from '../../lib/sincronizacao';
   import { contaDisponivel, temSessaoGuardada } from '../../lib/supabase';
 
   interface Mod { chave: string; rota: string; id: string; numero: number; titulo: string }
   interface Trilha { rota: string; nome: string; area: string; href: string; modulos: Mod[] }
-  let { trilhas, base }: { trilhas: Trilha[]; base: string } = $props();
+  let { trilhas, questoes, base }: { trilhas: Trilha[]; questoes: ItemQuestao[]; base: string } = $props();
 
   let feitos = $state<Set<string>>(new Set());
   let dias = $state(0);
@@ -55,12 +57,15 @@
   {/if}
 </section>
 
+<DesempenhoQuestoes {questoes} {trilhas} {base} />
+
+<h2 class="secao">Módulos por trilha</h2>
 <ul class="trilhas">
   {#each resumo as t}
     {@const pct = t.modulos.length ? Math.round((100 * t.feitos) / t.modulos.length) : 0}
     <li class="cartao" data-area={t.area}>
       <div class="cab">
-        <h2><a href={t.href}>{t.nome}</a></h2>
+        <h3><a href={t.href}>{t.nome}</a></h3>
         <span class="pct">{pct}%</span>
       </div>
       <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax={t.modulos.length} aria-valuenow={t.feitos} aria-label={`${t.nome}: ${t.feitos} de ${t.modulos.length} módulos`}>
@@ -81,7 +86,7 @@
 </ul>
 <p class="legenda" role="status">
   {#if sinc === 'enviando'}Atualizando com a sua conta…
-  {:else if sinc === 'ok'}Sincronizado com a sua <a href={`${base}conta/`}>conta</a>.
+  {:else if sinc === 'ok'}Módulos e dias sincronizados com a sua <a href={`${base}conta/`}>conta</a>; as respostas das questões ficam só neste aparelho.
   {:else if sinc === 'parcial' || sinc === 'falhou'}Parte do progresso ainda não chegou à sua <a href={`${base}conta/`}>conta</a>. Ele está guardado neste aparelho e vai na próxima visita.
   {:else}O progresso fica guardado só neste aparelho.{#if contaDisponivel()}{' '}Para levá-lo a outros, entre na sua <a href={`${base}conta/`}>conta</a>.{/if}{/if}
 </p>
@@ -102,9 +107,10 @@
   .trilhas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
   .cartao { display: grid; gap: var(--espaco-2); align-content: start; padding: var(--espaco-4); background: var(--superficie); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-md); }
   .cab { display: flex; justify-content: space-between; align-items: baseline; gap: var(--espaco-2); }
-  h2 { margin: 0; font-size: var(--tamanho-h3); }
-  h2 a { color: var(--texto); text-decoration: none; }
-  h2 a:hover { text-decoration: underline; }
+  .secao { margin: 0; }
+  h3 { margin: 0; font-size: var(--tamanho-h3); }
+  h3 a { color: var(--texto); text-decoration: none; }
+  h3 a:hover { text-decoration: underline; }
   .pct { font-weight: 600; color: var(--area, var(--texto-secundario)); }
   .barra { height: 0.5rem; background: var(--area-suave, var(--borda)); border-radius: var(--raio-pilula); overflow: hidden; }
   .barra span { display: block; height: 100%; background: var(--area, var(--destaque)); border-radius: inherit; }
