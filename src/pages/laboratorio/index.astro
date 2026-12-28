@@ -3,6 +3,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CartaoCatalogo from '../../components/CartaoCatalogo.astro';
 import IlustracaoEquipamento from '../../components/IlustracaoEquipamento.astro';
+import { chaveDe } from '../../lib/biblioteca-estante';
 import { gruposLaboratorio } from '../../lib/catalogo-laboratorio';
 import { url } from '../../lib/caminhos';
 
@@ -18,7 +19,7 @@ const grupos = gruposLaboratorio;
       <p class="intro">{descricao}</p>
     </header>
     {grupos.map((g) => (
-      <section class="grupo" aria-label={g.area}>
+      <section class="grupo" id={chaveDe(g.area)} aria-label={g.area}>
         <h2 class="rotulo-grupo">{g.area}</h2>
         <ul class="grade">
           {g.bancadas.map((b) => (

@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrilhaPorEmenta from '../components/trilha/TrilhaPorEmenta.svelte';
 import { url } from '../lib/caminhos';
+import { linkDaFicha, obrasDoModulo } from '../../ferramentas/links-biblioteca.mjs';
 import conceitos from '../data/conceitos.json';
 
 const ordem = ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'bioquimica', 'analitica', 'instrumental'];
@@ -23,6 +24,7 @@ const indice = (
         resumo: m.data.resumo,
         disponivel: m.data.estado === 'disponivel',
         termos: termosPor.get(m.id) ?? [],
+        obras: obrasDoModulo(m.body ?? '').map((o) => ({ nome: o.nome, href: linkDaFicha(o.chave, url('/')) })),
       })),
     ),
   )

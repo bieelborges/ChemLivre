@@ -99,6 +99,9 @@
         <li>
           <a href={`${base}${m.rota}/${m.id}`}>{m.titulo}</a>
           {#if !m.disponivel}<span class="legenda"> · em preparação</span>{/if}
+          {#if m.obras?.length}
+            <span class="obras">Na Biblioteca: {#each m.obras as o, i (o.href)}{i > 0 ? ' · ' : ''}<a href={o.href}>{o.nome}</a>{/each}</span>
+          {/if}
         </li>
       {/each}
     </ol>
@@ -127,6 +130,7 @@
   .arquivo input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .arquivo:focus-within { outline: 3px solid var(--destaque); outline-offset: 2px; }
   .trilha { display: grid; gap: var(--espaco-1); }
+  .obras { display: block; font-size: var(--tamanho-rotulo); line-height: 1.9; color: var(--texto-secundario); }
   .topicos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); }
   .topicos li { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--espaco-2); align-items: center; padding-block: var(--espaco-1); border-bottom: 1px solid var(--borda); }
   .destino { color: var(--texto-secundario); }

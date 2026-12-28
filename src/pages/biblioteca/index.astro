@@ -23,7 +23,7 @@ const totalUfsc = itensUfsc().length;
       <p class="chamada">De Aristóteles a Lewis: {obras.length} obras que mudaram o modo de pensar a matéria, traduzidas para o português a partir de edições em domínio público. Nas outras abas, os {estanteTrilha.length} livros e artigos que as disciplinas de Inorgânica e de Química Geral indicam e as {totalUfsc} obras das bibliografias do Departamento de Química da UFSC. Toque num livro para abrir a ficha.</p>
     </header>
   </div>
-  <EstanteBiblioteca client:visible {comTexto} {modulos} />
+  <EstanteBiblioteca client:load {comTexto} {modulos} />
 </BaseLayout>
 
 <style>

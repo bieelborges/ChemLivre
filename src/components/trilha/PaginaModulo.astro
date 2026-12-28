@@ -146,6 +146,15 @@ const estadoRevisao = estado === 'em-breve' ? undefined : estadoDoConjunto(['ia'
   .texto :global(em) {
     color: var(--texto-secundario);
   }
+  /* referência que tem ficha na Biblioteca (link posto por ferramentas/links-biblioteca.mjs) */
+  .texto :global(a.na-biblioteca) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-toque, 44px);
+    margin-right: var(--espaco-2);
+    font-size: var(--tamanho-rotulo);
+    font-weight: 600;
+  }
   .vizinhos {
     display: flex;
     flex-wrap: wrap;

@@ -10,6 +10,7 @@ export interface ModuloIndexado {
   resumo: string;
   disponivel: boolean;
   termos: string[]; // nomes de conceitos do módulo
+  obras?: { nome: string; href: string }[]; // livros das referências do módulo, com a ficha na Biblioteca
 }
 
 const PARADAS = new Set(

@@ -1,0 +1,411 @@
+---
+// Busca.astro — a lupa do cabeçalho e a janela de busca do site (⌘K ou Ctrl+K).
+// A lupa se abre numa barra de vidro no topo do site; as sugestões e os resultados descem dela conforme se digita.
+// O índice (/busca.json) e a lógica (src/lib/busca.ts) só são baixados quando a janela abre.
+import { url } from '../lib/caminhos';
+
+const indice = url('/busca.json').replace(/\/$/, '');
+---
+
+<button type="button" class="lupa" data-abrir-busca hidden aria-label="Buscar no site" aria-haspopup="dialog" aria-keyshortcuts="Meta+K Control+K" title="Buscar no site (⌘K ou Ctrl+K)">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+</button>
+
+<dialog class="busca-site" data-busca data-indice={indice} aria-label="Buscar no site">
+  <!-- Lente do vidro: desloca o fundo perto da borda, como uma gota (só nos navegadores Chromium; nos outros fica o desfoque). -->
+  <svg class="lente" width="0" height="0" aria-hidden="true">
+    <filter id="lente-vidro" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feImage data-mapa result="mapa" x="0" y="0" preserveAspectRatio="none" />
+      <feDisplacementMap in="SourceGraphic" in2="mapa" scale="48" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+  <div class="caixa">
+    <div class="topo vidro" data-barra>
+      <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+      <input type="search" data-campo autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"
+        aria-label="Buscar conceitos, módulos, bancadas, equipamentos e livros" placeholder="Conceito, bancada, livro" />
+      <button type="button" class="fechar" data-fechar>Fechar</button>
+    </div>
+    <p class="so-leitor" role="status" data-contagem></p>
+    <div class="corpo vidro" data-corpo hidden>
+      <ul class="sugestoes" data-sugestoes aria-label="Sugestões para completar"></ul>
+      <p class="nota" data-aviso hidden></p>
+      <p class="nota" data-vazio hidden>
+        Nada encontrado. Tente outra palavra ou veja <a href={url('/conceitos')}>todos os conceitos</a> e <a href={url('/trilhas')}>todas as trilhas</a>.
+      </p>
+      <div data-resultados></div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import type { GrupoBusca, Historico, ItemBusca } from '../lib/busca';
+
+  const POR_TIPO = 3;
+  const CHAVE = 'chemlivre:buscas'; // termos já procurados neste aparelho; não sai daqui
+  const janela = document.querySelector<HTMLDialogElement>('[data-busca]')!;
+  const botao = document.querySelector<HTMLButtonElement>('[data-abrir-busca]')!;
+  const um = <T extends HTMLElement>(s: string) => janela.querySelector<T>(s)!;
+  const campo = um<HTMLInputElement>('[data-campo]');
+  const corpo = um('[data-corpo]');
+  const barra = um('[data-barra]');
+  const sugestoes = um('[data-sugestoes]');
+  const aviso = um('[data-aviso]');
+  const vazio = um('[data-vazio]');
+  const resultados = um('[data-resultados]');
+  const contagem = um('[data-contagem]');
+
+  let buscar: ((q: string) => GrupoBusca[]) | undefined;
+  let sugerir: ((q: string, h?: Historico) => string[]) | undefined;
+  let limpar: (t: string) => string;
+  let baixando: Promise<void> | undefined;
+
+  function baixar() {
+    baixando ??= (async () => {
+      const [logica, r] = await Promise.all([import('../lib/busca'), fetch(janela.dataset.indice!)]);
+      if (!r.ok) throw new Error(String(r.status));
+      const itens = (await r.json()) as ItemBusca[];
+      limpar = logica.limpar;
+      sugerir = logica.criarSugestoes(itens);
+      buscar = logica.criarBusca(itens);
+    })().catch((e) => {
+      baixando = undefined; // deixa tentar de novo
+      throw e;
+    });
+    return baixando;
+  }
+
+  function lerHistorico(): Historico {
+    try {
+      return JSON.parse(localStorage.getItem(CHAVE) ?? '{}') as Historico;
+    } catch {
+      return {};
+    }
+  }
+  /** Conta o termo quando a pessoa escolhe uma sugestão ou abre um resultado; guarda os 50 mais usados. */
+  function lembrar(q: string) {
+    const termo = limpar(q);
+    if (!termo) return;
+    const h = lerHistorico();
+    h[termo] = (h[termo] ?? 0) + 1;
+    try {
+      localStorage.setItem(CHAVE, JSON.stringify(Object.fromEntries(Object.entries(h).sort((a, b) => b[1] - a[1]).slice(0, 50))));
+    } catch {}
+  }
+
+  function desenharSugestoes(q: string) {
+    sugestoes.replaceChildren(
+      ...(q ? sugerir!(q, lerHistorico()) : []).map((termo) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.sugestao = '';
+        b.textContent = termo;
+        li.append(b);
+        return li;
+      }),
+    );
+  }
+
+  function linha(i: ItemBusca) {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = i.u;
+    const nome = document.createElement('span');
+    nome.className = 'nome';
+    nome.textContent = i.n;
+    const onde = document.createElement('span');
+    onde.className = 'onde';
+    onde.textContent = i.c;
+    a.append(nome, onde);
+    li.append(a);
+    return li;
+  }
+
+  function desenhar(grupos: GrupoBusca[]) {
+    resultados.replaceChildren(
+      ...grupos.map((g) => {
+        const secao = document.createElement('section');
+        const titulo = document.createElement('h2');
+        titulo.textContent = g.nome;
+        const lista = document.createElement('ul');
+        lista.append(...g.itens.slice(0, POR_TIPO).map(linha));
+        secao.append(titulo, lista);
+        const resto = g.itens.slice(POR_TIPO);
+        if (resto.length) {
+          const mais = document.createElement('button');
+          mais.type = 'button';
+          mais.textContent = `Mostrar mais ${resto.length}`;
+          mais.setAttribute('aria-label', `Mostrar mais ${resto.length} em ${g.nome}`);
+          mais.addEventListener('click', () => {
+            const novas = resto.map(linha);
+            lista.append(...novas);
+            mais.remove();
+            novas[0].querySelector('a')!.focus();
+          });
+          secao.append(mais);
+        }
+        return secao;
+      }),
+    );
+  }
+
+  async function atualizar() {
+    const q = campo.value.trim();
+    corpo.hidden = !q;
+    aviso.hidden = true;
+    if (!buscar) {
+      aviso.textContent = 'Carregando…';
+      aviso.hidden = !q;
+      try {
+        await baixar();
+      } catch {
+        aviso.textContent = 'Não consegui carregar a busca. Verifique a conexão e digite de novo.';
+        aviso.hidden = false;
+        return;
+      }
+      return atualizar(); // o texto pode ter mudado durante o carregamento
+    }
+    const grupos = q ? buscar(q) : [];
+    const total = grupos.reduce((n, g) => n + g.itens.length, 0);
+    vazio.hidden = !q || total > 0;
+    contagem.textContent = !q ? '' : total === 1 ? '1 resultado' : `${total} resultados`;
+    desenharSugestoes(q);
+    desenhar(grupos);
+    corpo.scrollTop = 0;
+  }
+
+  const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /** Põe a barra no lugar do cabeçalho, com a ponta direita alinhada à dos botões do topo. */
+  function posicionar() {
+    const topo = botao.closest('.barra')!.getBoundingClientRect();
+    const fim = botao.parentElement!.getBoundingClientRect().right;
+    const largura = document.documentElement.clientWidth;
+    const altura = barra.offsetHeight || 56;
+    janela.style.right = `${Math.max(8, largura - fim)}px`;
+    janela.style.width = `${Math.min(fim - Math.max(8, largura - fim), 720)}px`;
+    janela.style.top = `${Math.max(8, topo.top + (topo.height - altura) / 2)}px`;
+  }
+
+  /** Desenha o mapa da lente no tamanho da barra: cinza no miolo (nada muda) e degradê na borda (a luz dobra). */
+  function lente() {
+    if (!('userAgentData' in navigator)) return;
+    const [w, h] = [barra.offsetWidth, barra.offsetHeight];
+    const mapa = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs>
+      <linearGradient id="x"><stop stop-color="#f00"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <linearGradient id="y" x2="0" y2="1"><stop stop-color="#0f0"/><stop offset="1" stop-color="#000"/></linearGradient>
+      <filter id="d"><feGaussianBlur stdDeviation="7"/></filter></defs>
+      <rect width="${w}" height="${h}" fill="url(#x)"/><rect width="${w}" height="${h}" fill="url(#y)" style="mix-blend-mode:screen"/>
+      <rect x="10" y="10" width="${w - 20}" height="${h - 20}" rx="${h / 2 - 10}" fill="#808000" filter="url(#d)"/></svg>`;
+    const imagem = janela.querySelector('[data-mapa]')!;
+    imagem.setAttribute('href', `data:image/svg+xml,${encodeURIComponent(mapa)}`);
+    imagem.setAttribute('width', String(w));
+    imagem.setAttribute('height', String(h));
+    barra.classList.add('com-lente');
+  }
+
+  /** A gota: da lupa até a barra inteira (e de volta ao fechar). */
+  function gota(abrindo: boolean) {
+    const b = botao.getBoundingClientRect();
+    const v = barra.getBoundingClientRect();
+    const visivel = b.bottom > 0; // com a página rolada, a gota nasce no canto da barra
+    const cy = visivel ? Math.max(0, b.top - v.top) : v.height / 2 - b.height / 2;
+    const lupa = `inset(${cy}px ${Math.max(0, v.right - b.right)}px ${Math.max(0, v.height - cy - b.height)}px ${Math.max(0, b.left - v.left)}px round 28px)`;
+    const inteira = 'inset(0px 0px 0px 0px round 28px)';
+    const conteudo = [...barra.children].map((el) =>
+      el.animate(abrindo ? { opacity: [0, 0, 1] } : { opacity: [1, 0] }, { duration: abrindo ? 300 : 120, fill: abrindo ? 'none' : 'forwards' }),
+    );
+    // estica um pouco além e volta, como um líquido
+    if (abrindo) barra.animate({ transform: ['scale(0.98, 1.08)', 'scale(1.012, 0.95)', 'scale(1)'] }, { duration: 460, easing: 'ease-out' });
+    const recorte = barra.animate(
+      { clipPath: abrindo ? [lupa, inteira] : [inteira, lupa] },
+      { duration: abrindo ? 290 : 190, easing: abrindo ? 'cubic-bezier(0.2, 0.9, 0.25, 1)' : 'cubic-bezier(0.5, 0, 0.8, 0.4)' },
+    );
+    return { fim: recorte.finished, limpar: () => conteudo.forEach((a) => a.cancel()) };
+  }
+
+  function abrir() {
+    if (janela.open) return;
+    janela.showModal();
+    posicionar();
+    lente();
+    if (!semMovimento.matches) gota(true);
+    campo.focus({ preventScroll: true });
+    campo.select();
+    void atualizar();
+  }
+
+  let fechando = false;
+  async function fechar() {
+    if (!janela.open || fechando) return;
+    if (!semMovimento.matches) {
+      fechando = true;
+      corpo.hidden = true;
+      const g = gota(false);
+      await g.fim.catch(() => {});
+      janela.close();
+      g.limpar();
+      fechando = false;
+    } else janela.close();
+  }
+  window.addEventListener('resize', () => {
+    if (!janela.open) return;
+    posicionar();
+    lente();
+  });
+  janela.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    void fechar();
+  });
+
+  botao.hidden = false;
+  botao.addEventListener('click', abrir);
+  document.addEventListener('keydown', (e) => {
+    if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey) || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    if (janela.open) void fechar();
+    else if (!document.querySelector('dialog[open]')) abrir();
+  });
+
+  campo.addEventListener('input', () => void atualizar());
+  janela.addEventListener('click', (e) => {
+    const alvo = e.target as HTMLElement;
+    if (alvo.closest('[data-resultados] a')) lembrar(campo.value);
+    if (alvo.closest('a')) janela.close(); // vai mudar de página: fecha na hora
+    else if (alvo === janela || alvo.classList.contains('caixa') || alvo.closest('[data-fechar]')) void fechar();
+    const sugestao = alvo.closest('[data-sugestao]');
+    if (sugestao) {
+      campo.value = sugestao.textContent!;
+      lembrar(campo.value);
+      campo.focus();
+      void atualizar();
+    }
+  });
+  // Setas andam pelas sugestões e pelos resultados; Enter no campo abre o primeiro resultado.
+  janela.addEventListener('keydown', (e) => {
+    const links = [...corpo.querySelectorAll<HTMLElement>('[data-sugestao], [data-resultados] a')];
+    if (e.key === 'Enter' && e.target === campo && !e.isComposing) {
+      e.preventDefault();
+      resultados.querySelector('a')?.click();
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const aqui = links.indexOf(document.activeElement as HTMLElement);
+    if (aqui < 0 && (document.activeElement !== campo || e.key === 'ArrowUp')) return;
+    e.preventDefault();
+    (links[aqui + (e.key === 'ArrowDown' ? 1 : -1)] ?? (e.key === 'ArrowUp' ? campo : links[aqui]))?.focus();
+  });
+</script>
+
+<style>
+  .lupa {
+    display: inline-grid;
+    place-items: center;
+    width: var(--altura-toque);
+    height: var(--altura-toque);
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-pilula);
+    background: var(--superficie);
+    color: var(--texto);
+    cursor: pointer;
+  }
+  .lupa[hidden] { display: none; }
+  .lupa svg { width: var(--espaco-4); height: var(--espaco-4); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  /* A janela é só o suporte, sem fundo: o vidro está na barra e no painel. */
+  .busca-site {
+    position: fixed;
+    inset: 8px 8px auto auto;
+    width: calc(100vw - 16px);
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--texto-corpo);
+    overflow: visible;
+  }
+  .busca-site::backdrop { background: rgb(0 0 0 / 0.08); }
+  .lente { position: absolute; }
+  .caixa { display: grid; gap: var(--espaco-2); }
+  .vidro {
+    --vidro: color-mix(in srgb, var(--superficie) 46%, transparent);
+    background: linear-gradient(160deg, color-mix(in srgb, var(--superficie) 74%, transparent), var(--vidro) 45%, color-mix(in srgb, var(--superficie) 62%, transparent));
+    -webkit-backdrop-filter: blur(14px) saturate(1.7);
+    backdrop-filter: blur(14px) saturate(1.7);
+    border: var(--borda-fina) solid color-mix(in srgb, var(--texto) 16%, transparent);
+    /* fio de luz na borda de cima e sombra curta: a espessura do vidro */
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.35), inset 0 -1px 1px rgb(255 255 255 / 0.12), 0 10px 30px rgb(0 0 0 / 0.18);
+  }
+  .com-lente { backdrop-filter: url(#lente-vidro) blur(5px) saturate(1.7); }
+  .topo { display: flex; align-items: center; gap: var(--espaco-2); min-height: 56px; padding: 0 6px 0 var(--espaco-3); border-radius: 28px; }
+  .topo:focus-within { outline: 2px solid var(--destaque); outline-offset: 1px; }
+  .icone { flex: none; width: var(--espaco-4); height: var(--espaco-4); fill: none; stroke: var(--texto); stroke-width: 2; stroke-linecap: round; }
+  input {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--altura-toque);
+    padding: 0 var(--espaco-1);
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+    background: transparent;
+    border: 0;
+    outline: none; /* o anel de foco fica na barra inteira (.topo:focus-within) */
+  }
+  input::placeholder { color: var(--texto-corpo); opacity: 1; }
+  .busca-site :global(button) {
+    min-height: var(--altura-toque);
+    padding: 0 var(--espaco-3);
+    font: inherit;
+    font-size: var(--tamanho-rotulo);
+    font-weight: 600;
+    color: var(--destaque-texto);
+    background: transparent;
+    border: 0;
+    border-radius: var(--raio-pilula);
+    cursor: pointer;
+  }
+  /* O painel é mais opaco que a barra, para o texto dos resultados ficar legível sobre qualquer página. */
+  .corpo {
+    max-height: min(34rem, calc(100vh - 96px));
+    max-height: min(34rem, calc(100dvh - 96px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--borda) transparent;
+    padding: var(--espaco-3);
+    background: color-mix(in srgb, var(--superficie) 92%, transparent);
+    border-radius: var(--raio-md);
+    animation: descer 0.24s cubic-bezier(0.2, 0.9, 0.25, 1);
+  }
+  @keyframes descer { from { translate: 0 -12px; clip-path: inset(0 0 60% 0 round 20px); } to { translate: 0 0; clip-path: inset(0 0 0 0 round 20px); } }
+  .topo [data-fechar] { color: var(--texto); }
+  .corpo[hidden] { display: none; }
+  .corpo .sugestoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); margin-bottom: var(--espaco-3); }
+  .corpo .sugestoes:empty { display: none; }
+  .sugestoes :global(button) { color: var(--texto-corpo); font-weight: 400; border: var(--borda-fina) solid var(--borda); }
+  .sugestoes :global(button:hover) { border-color: var(--texto-secundario); }
+  .nota { margin: 0 0 var(--espaco-2); color: var(--texto-secundario); }
+  .corpo :global(h2) { margin: 0; padding-inline: var(--espaco-2); font-size: var(--tamanho-rotulo); line-height: 1.5; color: var(--texto-secundario); }
+  .corpo :global(section + section) { margin-top: var(--espaco-3); }
+  .corpo :global(ul) { list-style: none; margin: 0; padding: 0; }
+  .corpo :global(li a) { display: grid; align-content: center; min-height: var(--altura-toque); padding: var(--espaco-2); border-radius: var(--raio-sm); color: var(--texto); text-decoration: none; overflow-wrap: anywhere; }
+  .corpo :global(li a:hover), .corpo :global(li a:focus-visible) { background: var(--destaque-suave); }
+  .corpo :global(li a:focus-visible) { outline: 3px solid var(--destaque); outline-offset: -3px; }
+  .corpo :global(.nome) { font-weight: 600; line-height: 1.35; }
+  .corpo :global(.onde) { font-size: var(--tamanho-legenda); line-height: 1.4; color: var(--texto-secundario); }
+
+  @media (max-width: 767px) {
+    /* no celular as sugestões ficam numa linha que desliza de lado */
+    .corpo .sugestoes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--espaco-3)); padding: 4px var(--espaco-3); }
+    .sugestoes :global(button) { white-space: nowrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .corpo { animation: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .vidro, .corpo { background: var(--superficie); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+</style>

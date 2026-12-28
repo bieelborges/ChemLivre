@@ -1,5 +1,6 @@
 ---
-// ItemLateral.astro — um item do menu lateral; se tiver filhos, vira um grupo que abre e fecha (<details>, sem JS).
+// ItemLateral.astro — um item do menu lateral; o nome leva à página da seção e,
+// se houver subtópicos, a seta ao lado abre e fecha a lista (<details>, sem JS).
 // Abre sozinho quando a página atual está dentro dele. Chama a si mesmo para os níveis seguintes.
 import type { ItemMenu } from '../lib/navegacao';
 import { url, estaEm } from '../lib/caminhos';
@@ -13,6 +14,7 @@ const { item, atual } = Astro.props;
 const caminhos = (i: ItemMenu): string[] => [...(i.semGeral ? [] : [i.caminho, ...(i.tambem ?? [])]), ...(i.filhos ?? []).flatMap(caminhos)];
 const noRamo = caminhos(item).some((c) => estaEm(atual, c));
 const aqui = !item.semGeral && [item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c));
+const nestaPagina = !item.semGeral && atual.replace(/\/$/, '') === url(item.caminho).replace(/\/$/, '');
 const filhos = item.filhos ?? [];
 ---
 
@@ -20,23 +22,22 @@ const filhos = item.filhos ?? [];
   filhos.length === 0 ? (
     <a href={url(item.caminho)} aria-current={aqui ? 'page' : undefined}>{item.rotulo}</a>
   ) : (
-    <details open={noRamo}>
-      <summary>{item.rotulo}</summary>
-      <ul>
-        {!item.semGeral && (
-          <li><a class="geral" href={url(item.caminho)} aria-current={atual.replace(/\/$/, '') === url(item.caminho).replace(/\/$/, '') ? 'page' : undefined}>Visão geral</a></li>
-        )}
-        {filhos.map((f) => (
-          <li><Astro.self item={f} atual={atual} /></li>
-        ))}
-      </ul>
-    </details>
+    <div class="ramo">
+      <a href={`${url(item.caminho)}${item.ancora ? `#${item.ancora}` : ''}`} aria-current={nestaPagina ? 'page' : undefined}>{item.rotulo}</a>
+      <details open={noRamo}>
+        <summary><span class="so-leitor">Subtópicos de {item.rotulo}</span></summary>
+        <ul>
+          {filhos.map((f) => (
+            <li><Astro.self item={f} atual={atual} /></li>
+          ))}
+        </ul>
+      </details>
+    </div>
   )
 }
 
 <style>
-  a,
-  summary {
+  a {
     display: flex;
     align-items: center;
     min-height: var(--altura-toque);
@@ -46,22 +47,34 @@ const filhos = item.filhos ?? [];
     font-size: var(--tamanho-rotulo);
     font-weight: 600;
     text-decoration: none;
+  }
+  .ramo { position: relative; }
+  .ramo > a { margin-right: calc(var(--altura-toque) + var(--espaco-1)); }
+  summary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: var(--altura-toque);
+    height: var(--altura-toque);
+    border-radius: var(--raio-pilula);
+    color: var(--texto-secundario);
+    list-style: none;
     cursor: pointer;
   }
-  summary { list-style: none; justify-content: space-between; gap: var(--espaco-2); }
   summary::-webkit-details-marker { display: none; }
   summary::after {
     content: '';
-    width: 0.5rem; height: 0.5rem; flex: none;
+    width: 0.5rem; height: 0.5rem;
     border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
     transform: rotate(-45deg);
   }
   details[open] > summary::after { transform: rotate(45deg); }
   @media (prefers-reduced-motion: no-preference) { summary::after { transition: transform 150ms ease; } }
   a:hover, summary:hover { color: var(--texto); }
+  summary:hover { background: var(--destaque-suave); }
   a[aria-current='page'] { background: var(--destaque-suave); color: var(--destaque-texto); }
-  details[open] > summary { color: var(--texto); }
   ul { list-style: none; margin: 0 0 var(--espaco-1) var(--espaco-3); padding: 0 0 0 var(--espaco-2); border-left: var(--borda-fina) solid var(--borda); }
-  ul a, ul summary { font-weight: 500; min-height: 2.25rem; }
-  .geral { font-style: italic; }
+  ul a { font-weight: 500; }
 </style>

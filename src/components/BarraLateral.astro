@@ -5,7 +5,9 @@ import { getCollection } from 'astro:content';
 import { menuLateral, type ItemMenu } from '../lib/navegacao';
 import { gruposLaboratorio } from '../lib/catalogo-laboratorio';
 import { equipamentos } from '../lib/catalogo-equipamentos';
+import BotaoTema from './BotaoTema.astro';
 import ItemLateral from './ItemLateral.astro';
+import { chaveDe } from '../lib/biblioteca-estante';
 import { url } from '../lib/caminhos';
 
 const atual = Astro.url.pathname;
@@ -34,6 +36,7 @@ const filhosDe: Record<string, ItemMenu[]> = {
     rotulo: g.area,
     caminho: '/laboratorio',
     semGeral: true,
+    ancora: chaveDe(g.area),
     filhos: g.bancadas.map((b) => ({ rotulo: b.titulo, caminho: `/laboratorio/${b.slug}` })),
   })),
   '/equipamentos': equipamentos.map((e) => ({ rotulo: e.nome, caminho: `/equipamentos/${e.slug}` })),
@@ -50,7 +53,10 @@ const grupos = menuLateral.map((g) => ({
 </button>
 <div class="fundo" data-fechar-lateral hidden></div>
 <nav class="lateral" id="menu-lateral" aria-label="Seções do site" hidden>
-  <button class="fechar" type="button" data-fechar-lateral>Fechar</button>
+  <div class="topo-lateral">
+    <button class="fechar" type="button" data-fechar-lateral>Fechar</button>
+    <BotaoTema />
+  </div>
   {
     grupos.map((grupo) => (
       <section>
@@ -79,6 +85,12 @@ const grupos = menuLateral.map((g) => ({
   }
   abrir?.addEventListener('click', () => alternar(painel?.hidden ?? true));
   document.querySelectorAll('[data-fechar-lateral]').forEach((el) => el.addEventListener('click', () => alternar(false)));
+  // Link para um trecho da própria página (as áreas do laboratório): sai da frente sem mexer no foco.
+  painel?.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('a') || !fundo || !abrir) return;
+    painel.hidden = fundo.hidden = true;
+    abrir.setAttribute('aria-expanded', 'false');
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && painel && !painel.hidden) alternar(false);
   });
@@ -93,6 +105,7 @@ const grupos = menuLateral.map((g) => ({
   @media (min-width: 768px) {
     .abrir {
       display: grid;
+      flex: none;
       place-items: center;
       width: var(--altura-toque);
       height: var(--altura-toque);
@@ -129,9 +142,15 @@ const grupos = menuLateral.map((g) => ({
       border-right: var(--borda-fina) solid var(--borda);
     }
   }
+  .topo-lateral {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-3);
+  }
   .fechar {
     min-height: var(--altura-toque);
-    margin-bottom: var(--espaco-3);
     padding: 0 var(--espaco-3);
     border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-pilula);

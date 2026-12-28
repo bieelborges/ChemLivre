@@ -5,7 +5,7 @@
 // simplesmente segue o tema do sistema.
 ---
 
-<button type="button" class="botao-tema" data-botao-tema hidden aria-label="Mudar o tema">
+<button type="button" class="botao-tema" data-botao-tema hidden>
   <!-- Sol: aparece no tema escuro (clicar leva ao claro) -->
   <svg class="icone icone-sol" viewBox="0 0 24 24" aria-hidden="true">
     <circle cx="12" cy="12" r="4" />
@@ -15,6 +15,7 @@
   <svg class="icone icone-lua" viewBox="0 0 24 24" aria-hidden="true">
     <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
   </svg>
+  <span data-texto-tema>Mudar o tema</span>
 </button>
 
 <script>
@@ -27,10 +28,7 @@
     const tema = temaAtual();
     botoes.forEach((botao) => {
       botao.dataset.mostra = tema;
-      botao.setAttribute(
-        'aria-label',
-        tema === 'escuro' ? 'Mudar para o tema claro' : 'Mudar para o tema escuro',
-      );
+      botao.querySelector('[data-texto-tema]')!.textContent = tema === 'escuro' ? 'Usar o tema claro' : 'Usar o tema escuro';
     });
   }
 
@@ -49,10 +47,15 @@
 
 <style>
   .botao-tema {
-    display: inline-grid;
-    place-items: center;
-    width: var(--altura-toque);
-    height: var(--altura-toque);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-toque);
+    padding: 0 var(--espaco-3);
+    font: inherit;
+    font-size: var(--tamanho-rotulo);
+    font-weight: 600;
+    white-space: nowrap;
     border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-pilula);
     background: var(--superficie);
@@ -63,6 +66,7 @@
     display: none;
   }
   .icone {
+    flex: none;
     width: var(--espaco-4);
     height: var(--espaco-4);
     fill: none;

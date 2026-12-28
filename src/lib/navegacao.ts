@@ -10,8 +10,10 @@ export interface ItemMenu {
   tambem?: string[];
   /** Subtópicos (menu lateral): abrem sob o item. */
   filhos?: ItemMenu[];
-  /** Grupo sem página própria: sem "Visão geral" e só abre pelos filhos. */
+  /** Grupo sem página própria: o nome leva à página da seção de cima e não fica marcado como página atual. */
   semGeral?: boolean;
+  /** Id do trecho da página para onde o nome leva (ex.: a área dentro de /laboratorio). */
+  ancora?: string;
 }
 
 const TRILHAS = ['/inorganica', '/analitica', '/instrumental', '/quimica-geral', '/organica', '/fisico-quimica', '/bioquimica'];

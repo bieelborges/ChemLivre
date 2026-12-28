@@ -1,9 +1,10 @@
 ---
-// Cabecalho.astro — barra do topo: símbolo + nome, menu e botão de tema.
+// Cabecalho.astro — barra do topo: símbolo + nome, menu e busca (o tema fica na barra lateral e, no celular, no menu).
 // No celular, o menu vira um botão "Menu" feito com <details>, que
 // abre e fecha SEM JavaScript (funciona até com internet ruim).
 import Simbolo from './Simbolo.astro';
 import BotaoTema from './BotaoTema.astro';
+import Busca from './Busca.astro';
 import BarraLateral from './BarraLateral.astro';
 import { menuPrincipal } from '../lib/navegacao';
 import { url, estaEm } from '../lib/caminhos';
@@ -37,7 +38,7 @@ const atual = Astro.url.pathname;
     </nav>
 
     <div class="acoes">
-      <BotaoTema />
+      <Busca />
       <details class="menu-celular">
         <summary>
           <span class="so-leitor">Abrir o menu</span>
@@ -58,6 +59,7 @@ const atual = Astro.url.pathname;
               ))
             }
           </ul>
+          <div class="tema"><BotaoTema /></div>
         </nav>
       </details>
     </div>
@@ -163,9 +165,13 @@ const atual = Astro.url.pathname;
   .menu-celular nav a {
     display: flex;
   }
+  .tema {
+    margin-top: var(--espaco-2);
+  }
 
-  /* Até 767px: menu recolhido. A partir de 768px: menu completo. */
-  @media (max-width: 767px) {
+  /* Até 767px: menu recolhido. De 768 a 1119px o menu inteiro não cabe: as seções ficam no botão lateral.
+     A partir de 1120px: menu completo. */
+  @media (max-width: 1119px) {
     .menu-largo {
       display: none;
     }
@@ -176,6 +182,21 @@ const atual = Astro.url.pathname;
   @media (min-width: 768px) {
     .menu-celular {
       display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .barra {
+      gap: var(--espaco-2);
+    }
+  }
+  /* Telas muito estreitas: só o símbolo (o nome continua para leitores de tela). */
+  @media (max-width: 345px) {
+    .marca span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 </style>

@@ -26,9 +26,22 @@
       : [],
   );
 
-  onMount(() => { estado = lerEndereco(location.search); pronto = true; });
+  onMount(async () => {
+    estado = lerEndereco(location.search);
+    // ?ficha=<chave> (busca do site, referências dos módulos, trilha por ementa): abre direto a ficha da obra.
+    const ficha = new URLSearchParams(location.search).get('ficha');
+    const aba = ABAS.find((a) => listas[a.id].some((i) => i.chave === ficha));
+    if (ficha && aba) {
+      estado = estadoInicial(aba.id);
+      await tick();
+      await abrir(ficha);
+    }
+    pronto = true;
+  });
   $effect(() => {
-    const busca = escreverEndereco(estado);
+    const p = new URLSearchParams(escreverEndereco(estado));
+    if (aberta) p.set('ficha', aberta);
+    const busca = p.size ? `?${p}` : '';
     if (pronto) history.replaceState(history.state, '', location.pathname + busca + location.hash);
   });
 

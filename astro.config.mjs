@@ -16,6 +16,7 @@ import rehypeKatex from 'rehype-katex'; // transforma a matemática em HTML
 // Por isso o katex está fixado numa versão só (0.19.1) pelo "overrides" do package.json.
 import 'katex/contrib/mhchem';
 import sitemap from './ferramentas/sitemap.mjs'; // gera o sitemap.xml no build
+import { rehypeBiblioteca } from './ferramentas/links-biblioteca.mjs'; // liga as referências às fichas da Biblioteca
 
 export default defineConfig({
   // Endereço público: domínio próprio, site na raiz (base '/').
@@ -29,7 +30,7 @@ export default defineConfig({
       remarkPlugins: [remarkMath],
       // 'htmlAndMathml': gera o desenho (HTML) e uma versão MathML escondida,
       // que os leitores de tela sabem ler em voz alta (acessibilidade).
-      rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', strict: 'ignore' }]],
+      rehypePlugins: [[rehypeKatex, { output: 'htmlAndMathml', strict: 'ignore' }], rehypeBiblioteca],
     }),
   },
 });
