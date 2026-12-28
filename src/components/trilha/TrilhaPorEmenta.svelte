@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { casar, extrairTopicos, montarTrilha, type Casamento, type ModuloIndexado } from '../../lib/trilha-por-ementa';
+  import { casar, extrairProvas, extrairTopicos, montarAgenda, montarTrilha, type Casamento, type ModuloIndexado, type Prova } from '../../lib/trilha-por-ementa';
 
   type Processo = { id: string; nome: string; trilhas: string[] };
   let { indice, ordem, base, processos = [], nomesTrilhas = {} }: { indice: ModuloIndexado[]; ordem: string[]; base: string; processos?: Processo[]; nomesTrilhas?: Record<string, string> } = $props();
@@ -15,8 +15,11 @@
   let casamentos = $state<Casamento[]>([]);
   let estado = $state<'inicio' | 'lendo' | 'pronto' | 'erro'>('inicio');
   let salvo = $state(false);
+  let provas = $state<Prova[]>([]);
 
   const trilha = $derived(montarTrilha(casamentos, ordem));
+  const agenda = $derived(montarAgenda(trilha, provas));
+  const dia = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
   const semModulo = $derived(casamentos.filter((c) => c.modulos.length === 0).length);
 
   async function textoDoArquivo(arq: File): Promise<string> {
@@ -47,7 +50,9 @@
     estado = 'lendo';
     try {
       // O arquivo é lido aqui, no navegador; nada é enviado nem guardado.
-      casamentos = casar(extrairTopicos(await textoDoArquivo(arq)), indice);
+      const texto = await textoDoArquivo(arq);
+      casamentos = casar(extrairTopicos(texto), indice);
+      provas = extrairProvas(texto);
       estado = 'pronto';
       salvo = false;
     } catch {
@@ -108,6 +113,24 @@
     <button class="botao botao-secundario" type="button" onclick={salvar}>{salvo ? '✓ Salvo neste aparelho' : 'Salvar só esta lista de módulos'}</button>
   {/if}
 
+  {#if agenda.length}
+    <h2>Agenda até {provas.length === 1 ? 'a prova' : 'as provas'}</h2>
+    <p class="legenda">Datas lidas do arquivo: confira com o professor. Os módulos foram divididos por igual entre as provas, na ordem da trilha.</p>
+    <ol class="agenda">
+      {#each agenda as d (d.data + d.tipo)}
+        <li class={d.tipo}>
+          <time datetime={d.data}>{dia(d.data)}</time>
+          <span>
+            <strong>{d.tipo === 'prova' ? d.nome : d.tipo === 'revisar' ? 'Rever' : 'Estudar'}</strong>
+            {#each d.modulos as m, i (m.chave)}{i > 0 ? ' · ' : ' '}<a href={`${base}${m.rota}/${m.id}`}>{m.titulo}</a>{/each}
+          </span>
+        </li>
+      {/each}
+    </ol>
+  {:else if trilha.length}
+    <p class="legenda">Nenhuma data de prova futura apareceu no arquivo. Quando houver (por exemplo, “12/03 Prova 1”), a agenda de estudo aparece aqui.</p>
+  {/if}
+
   <h2>Tópicos encontrados</h2>
   <p class="legenda">Confira: remova o que não faz sentido. {semModulo} sem módulo no site.</p>
   <ul class="topicos">
@@ -131,6 +154,10 @@
   .arquivo:focus-within { outline: 3px solid var(--destaque); outline-offset: 2px; }
   .trilha { display: grid; gap: var(--espaco-1); }
   .obras { display: block; font-size: var(--tamanho-rotulo); line-height: 1.9; color: var(--texto-secundario); }
+  .agenda { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); }
+  .agenda li { display: grid; grid-template-columns: 7.5rem 1fr; gap: var(--espaco-2); padding: var(--espaco-2); border-bottom: 1px solid var(--borda); line-height: 1.9; }
+  .agenda time { color: var(--texto-secundario); }
+  .agenda .prova { background: var(--destaque-suave); border-radius: var(--raio-sm); }
   .topicos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-1); }
   .topicos li { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--espaco-2); align-items: center; padding-block: var(--espaco-1); border-bottom: 1px solid var(--borda); }
   .destino { color: var(--texto-secundario); }
