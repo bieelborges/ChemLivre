@@ -18,8 +18,8 @@ _2. Espectrofotômetro, cubetas e micropipeta (prontos: `src/lab/cena/micropipet
 
 _3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e reaproveitado; depois o banho termostático)_
 - [x] Bancada de calorimetria, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas `src/lab/cena/termometroDigital.ts` (com gráfico ao vivo, para a crioscopia) e `calorimetro.ts`
-- [~] Físico-Química: crioscopia (massa molar), depois da calorimetria (em andamento no terminal, 28/12) (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
-- [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
+- [x] Bancada de crioscopia, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas `src/lab/cena/tuboCrioscopia.ts` e `capela.ts`
+- [~] (em andamento no terminal, 28/12) Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
 
 _4. Filtração a vácuo, estufa e ponto de fusão (já prontos; novo: funil com papel pregueado e capela)_
 - [ ] Orgânica: recristalização da acetanilida e ponto de fusão (`docs/briefings/bancada-organica-recristalizacao-da-acetanilida.md`)

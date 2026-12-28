@@ -1,0 +1,36 @@
+---
+// crioscopia.astro — bancada de Físico-Química: massa molar pelo ponto de congelamento.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCrioscopia from '../../components/lab/bancada/BancadaCrioscopia.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Crioscopia: massa molar pelo congelamento" descricao="Congele o cicloexano puro e com um soluto, meça a queda do ponto de congelamento e calcule a massa molar.">
+  <div class="container pagina">
+  <h1>Crioscopia: massa molar pelo congelamento</h1>
+  <p class="texto">Um soluto faz o solvente congelar mais frio. O tamanho da queda conta quantas moléculas há ali, e daí sai a massa de cada mol.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCrioscopia client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/crioscopia.json</code> (<code>revisao: ia</code>): constantes crioscópicas, massas molares e ponto de fusão do CRC Handbook, calor de fusão do NIST WebBook, lei ΔT = K<sub>f</sub>·b de Atkins (8ª ed., p. 153). O ritmo do resfriamento, a sobrefusão, o ruído e o erro da sonda são simulados, com valores escolhidos pelo site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

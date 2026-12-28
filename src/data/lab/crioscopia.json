@@ -1,0 +1,324 @@
+{
+  "_leia": "Dados da bancada de crioscopia: massa molar do naftaleno e de um sólido desconhecido pela queda do ponto de congelamento do cicloexano.",
+  "fonte_geral": "CRC Handbook, 84ª ed.; Atkins e de Paula, Physical Chemistry, 8ª ed., Eq. 5.36 e 5.37, p. 153; NIST WebBook; IUPAC Solubility Data Series, vol. 58; roteiros do Triton College e da Indiana University East",
+  "revisao": "ia",
+  "literatura": {
+    "Kf_cicloexano": {
+      "valor_K_kg_mol": 20.8,
+      "fonte": "CRC Handbook, 84ª ed., p. 2272 do PDF (15-21)",
+      "revisao": "ia"
+    },
+    "Kf_agua": {
+      "valor_K_kg_mol": 1.86,
+      "fonte": "CRC Handbook, 84ª ed., p. 2272 do PDF (15-21)",
+      "revisao": "ia"
+    },
+    "cicloexano": {
+      "M_g_mol": 84.159,
+      "PF_C": 6.7,
+      "fonte": "CRC, propriedades de compostos orgânicos, nº 2565 (a tabela da p. 1022 do PDF da 84ª ed. dá 6,6 °C)",
+      "revisao": "ia"
+    },
+    "dHfus_cicloexano": {
+      "valor_kJ_mol": 2.68,
+      "fonte": "NIST WebBook, cicloexano (Domalski e Hearing, 1996): https://webbook.nist.gov/cgi/cbook.cgi?ID=C110827&Mask=6",
+      "revisao": "ia"
+    },
+    "cp_cicloexano": {
+      "valor_J_mol_K": 156.0,
+      "condicao": "líquido, 298,15 K",
+      "fonte": "NIST WebBook, cicloexano (Trejo e col., 1991): https://webbook.nist.gov/cgi/cbook.cgi?ID=C110827&Mask=6",
+      "revisao": "ia"
+    },
+    "naftaleno": {
+      "M_g_mol": 128.171,
+      "fonte": "CRC, propriedades de compostos orgânicos, nº 7928",
+      "revisao": "ia"
+    },
+    "solubilidade_bifenila": {
+      "fracao_molar_298K": 0.1921,
+      "fonte": "IUPAC Solubility Data Series, vol. 58 (Acree), p. 169, bifenila em cicloexano: https://srdata.nist.gov/solubility/IUPAC/SDS-58/SDS-58.pdf",
+      "revisao": "ia"
+    },
+    "dimero": {
+      "texto": "ácido benzoico em benzeno: massa molar experimental de 241,98 g/mol, contra 122 g/mol da fórmula; 99,2% associado",
+      "fonte": "NCERT, Chemistry, Class XII, unidade 1, p. 24–25 e exemplo 1.12: https://ncert.nic.in/textbook/pdf/lech101.pdf",
+      "revisao": "ia"
+    },
+    "leitura_da_curva": {
+      "texto": "solvente puro: patamar; solução: ponto em que a inclinação muda",
+      "fonte": "LibreTexts, Triton College, CHM 140, 12.1: https://chem.libretexts.org/Courses/Triton_College/CHM_140%3A_General_Chemistry_I_Lab_Manual/12%3A_Molar_Mass_Determination_Using_Freezing_Point_Depression/12.01%3A_Molar_Mass_Determination_Using_Freezing_Point_Depression_-_Experiment",
+      "revisao": "ia"
+    }
+  },
+  "candidatos_fonte": "massas molares: CRC, propriedades de compostos orgânicos, nº 876 (bifenila) e nº 7928 (naftaleno); fenantreno pela fórmula C14H10, a mesma do antraceno (nº 479)",
+  "candidatos": [
+    {
+      "id": "naftaleno",
+      "nome": "Naftaleno",
+      "formula": "C10H8",
+      "M_g_mol": 128.171
+    },
+    {
+      "id": "bifenila",
+      "nome": "Bifenila",
+      "formula": "C12H10",
+      "M_g_mol": 154.207
+    },
+    {
+      "id": "fenantreno",
+      "nome": "Fenantreno",
+      "formula": "C14H10",
+      "M_g_mol": 178.229
+    }
+  ],
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: massas, ritmo de resfriamento, sobrefusão, ruído, erro fixo da sonda e fração de sólido que gruda na parede. O desconhecido é bifenila.",
+    "fonte": "escolhas do site sobre roteiros de crioscopia",
+    "revisao": "ia",
+    "desconhecido": "bifenila",
+    "solvente_g": 20.0,
+    "solvente_var_g": 0.15,
+    "soluto_min_g": 0,
+    "soluto_max_g": 1.0,
+    "soluto_bom_min_g": 0.15,
+    "soluto_bom_max_g": 0.3,
+    "soluto_demo_g": 0.2,
+    "T_banho_C": 0.0,
+    "T_inicio_C": 12.0,
+    "k_s": 0.0045,
+    "fim_s": 480,
+    "passo_s": 3,
+    "sobrefusao_agitando_C": [
+      0.3,
+      0.6
+    ],
+    "sobrefusao_parado_C": [
+      3.0,
+      3.4
+    ],
+    "volta_s": 4,
+    "ruido_C": 0.005,
+    "desvio_sonda_max_C": 0.3,
+    "parede_fracao": 0.25,
+    "janela_s": 28,
+    "marca_a_s": 20,
+    "marca_b_s": 90,
+    "tolerancia_puro_C": 0.06,
+    "tolerancia_solucao_C": 0.06
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "solucao",
+        "nome": "cicloexano com naftaleno ou com o desconhecido",
+        "tratamento": "bombona de orgânicos não halogenados, bem fechada e longe de chama",
+        "fonte": "H225 e H410 do cicloexano (PubChem, CID 8078)",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Cicloexano",
+        "formula": "C6H12",
+        "cid": 8078,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8078#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS07",
+          "GHS08",
+          "GHS09"
+        ],
+        "palavra": "Perigo",
+        "frases": "H225 (muito inflamável), H304, H315, H336 e H410"
+      },
+      {
+        "nome": "Naftaleno",
+        "formula": "C10H8",
+        "cid": 931,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/931#section=GHS-Classification",
+        "pictogramas": [
+          "GHS07",
+          "GHS08",
+          "GHS09"
+        ],
+        "palavra": "Atenção",
+        "frases": "H302, H351 (suspeito de causar câncer) e H410"
+      },
+      {
+        "nome": "Desconhecido",
+        "formula": "?",
+        "cid": 7095,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7095#section=GHS-Classification",
+        "pictogramas": [
+          "GHS07",
+          "GHS09"
+        ],
+        "palavra": "Atenção",
+        "frases": "H315, H319, H335 e H410"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/tuboCrioscopia.ts e capela.ts). As compartilhadas ficam em pecas-*.json.",
+    "revisao": "ia",
+    "tubo": {
+      "diametro_cm": 2.5,
+      "altura_cm": 15,
+      "fonte": "tubo de ensaio 25 × 150 mm do roteiro do Triton College",
+      "revisao": "ia"
+    },
+    "camisa": {
+      "diametro_cm": 3.8,
+      "altura_cm": 13,
+      "fonte": "tubo externo genérico, que deixa ar em volta do tubo de dentro",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "capela": {
+      "largura_cm": 62,
+      "profundidade_cm": 36,
+      "altura_cm": 46,
+      "fonte": "capela de exaustão genérica, de bancada",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "termometro_digital": {
+      "corpo_cm": [
+        17,
+        12,
+        6
+      ],
+      "fonte": "registrador de temperatura genérico, com sonda de aço",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Por que congela mais frio",
+        "curto": "O soluto baixa o μ do líquido. O sólido, puro, não muda.",
+        "texto": "No ponto de congelamento, sólido e líquido têm o mesmo potencial químico. O soluto se espalha no líquido e baixa o potencial do solvente:\n$$\\mu_A(l) = \\mu_A^*(l) + RT \\ln x_A$$\nO sólido que se forma é só de solvente, e o potencial dele fica igual. As duas linhas passam a se cruzar numa temperatura menor.",
+        "fonte": "Atkins, Physical Chemistry, 8ª ed., seção 5.5, p. 150–153",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "A curva de resfriamento",
+        "curto": "Cai, passa do ponto, volta e segue: patamar no puro, descida na solução.",
+        "texto": "O líquido costuma esfriar um pouco além do ponto antes do primeiro cristal: é a **sobrefusão**. Quando o cristal nasce, solta calor e a temperatura volta.\nSolvente puro: a temperatura fica parada enquanto congela.\nSolução: só o solvente vira sólido, o líquido que resta fica mais concentrado, e a temperatura segue caindo. O ponto de congelamento está onde a segunda reta encontra a primeira.",
+        "fonte": "LibreTexts, Triton College, CHM 140, 12.1",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Molalidade, não molaridade",
+        "curto": "b = mols de soluto por kg de solvente. Não muda com a temperatura.",
+        "texto": "O volume da solução encolhe quando ela esfria; a massa, não. Por isso a lei usa a molalidade:\n$$b = \\frac{n_{soluto}}{m_{solvente}\\,(\\text{kg})}$$\nCom $\\Delta T = K_f\\,b$ e $n = m/M$:\n$$M = \\frac{K_f\\; m_{soluto}}{\\Delta T\\; m_{solvente}}$$\nVale para solução diluída.",
+        "fonte": "Atkins, Physical Chemistry, 8ª ed., Eq. 5.37, p. 153",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "A constante é do solvente",
+        "curto": "Cicloexano 20,8; naftaleno 7,45; água 1,86 K·kg/mol.",
+        "texto": "A constante crioscópica diz quantos graus o ponto cai para 1 mol de partículas em 1 kg de solvente. Ela não depende de quem é o soluto:\n- cicloexano: $20{,}8\\ \\text{K kg mol}^{-1}$\n- naftaleno: $7{,}45\\ \\text{K kg mol}^{-1}$\n- água: $1{,}86\\ \\text{K kg mol}^{-1}$\nCom o cicloexano, pouco soluto já dá uma queda fácil de ler.",
+        "fonte": "CRC Handbook, 84ª ed., p. 2272 do PDF (15-21)",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-dobro",
+        "tipo": "teoria",
+        "pergunta": "Mesma massa de um soluto com o dobro da massa molar. E o ΔT?",
+        "cenarios": [
+          {
+            "texto": "Cai à metade.",
+            "correto": true,
+            "porque": "A mesma massa tem metade dos mols, e o ponto de congelamento só conta partículas."
+          },
+          {
+            "texto": "Dobra.",
+            "correto": false,
+            "porque": "Molécula mais pesada não puxa mais. O que conta é o número delas, que caiu."
+          },
+          {
+            "texto": "Fica igual, porque a massa é a mesma.",
+            "correto": false,
+            "porque": "A lei usa mols por quilo de solvente, não gramas."
+          }
+        ],
+        "explicacao": "ΔT = Kf·b, e b usa n = m/M. Por isso um termômetro consegue pesar moléculas: ele conta quantas há naquela massa."
+      },
+      {
+        "id": "t-dimero",
+        "tipo": "teoria",
+        "pergunta": "Um soluto que forma pares na solução parece mais leve ou mais pesado?",
+        "cenarios": [
+          {
+            "texto": "Mais pesado.",
+            "correto": true,
+            "porque": "Dois a dois, sobram menos partículas. O ΔT encolhe e a conta devolve uma massa molar maior."
+          },
+          {
+            "texto": "Mais leve.",
+            "correto": false,
+            "porque": "Isso acontece quando o soluto se parte em íons: mais partículas, ΔT maior."
+          },
+          {
+            "texto": "Igual, porque a massa não mudou.",
+            "correto": false,
+            "porque": "A massa é a mesma, mas o número de partículas soltas caiu."
+          }
+        ],
+        "explicacao": "Exemplo real: o ácido benzoico em benzeno dá cerca de 242 g/mol, quase o dobro dos 122 da fórmula. As moléculas se prendem duas a duas por ligações de hidrogênio."
+      },
+      {
+        "id": "m-agua",
+        "tipo": "metodologia",
+        "pergunta": "Por que a água seria pior para este experimento?",
+        "cenarios": [
+          {
+            "texto": "A queda seria pequena demais para ler bem.",
+            "correto": true,
+            "porque": "A constante da água é 1,86, onze vezes menor. O mesmo erro do termômetro pesaria onze vezes mais."
+          },
+          {
+            "texto": "Porque a água não sofre abaixamento.",
+            "correto": false,
+            "porque": "Sofre, sim: é por isso que sal derrete gelo. Só que a constante é pequena."
+          },
+          {
+            "texto": "Porque a água congela em temperatura mais baixa.",
+            "correto": false,
+            "porque": "O ponto em si não atrapalha. Importa quanto ele se move com o soluto."
+          }
+        ],
+        "explicacao": "Além da constante pequena, o naftaleno quase não se dissolve em água. Com ΔT de 1,6 K, errar 0,1 K muda a massa molar em 6%."
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "bancada-fq-crio-q01",
+    "tipo": "multipla",
+    "modulo": "potencial-quimico-e-fases-puras",
+    "enunciado": "Dissolver 0,300 g de um sólido em 20,0 g de cicloexano (Kf = 20,8 K·kg/mol) baixou o ponto de congelamento em 2,00 K. Qual é a massa molar?",
+    "alternativas": [
+      {
+        "texto": "156 g/mol",
+        "correta": true,
+        "porque": "20,8 × 0,300 / (2,00 × 0,0200) = 156 g/mol."
+      },
+      {
+        "texto": "0,156 g/mol",
+        "correta": false,
+        "porque": "A massa do solvente entrou em gramas. A constante pede quilogramas."
+      },
+      {
+        "texto": "624 g/mol",
+        "correta": false,
+        "porque": "O ΔT entrou multiplicando. Queda maior quer dizer mais mols, portanto M menor."
+      },
+      {
+        "texto": "3,12 g/mol",
+        "correta": false,
+        "porque": "Faltou dividir pela massa do solvente, 0,0200 kg."
+      }
+    ],
+    "dicas": [
+      "Escreva a molalidade com n = m/M.",
+      "Em que unidade a constante pede a massa do solvente?"
+    ],
+    "resolucao": "b = ΔT/Kf = 2,00/20,8 = 0,0962 mol/kg. Em 0,0200 kg há 0,00192 mol. M = 0,300/0,00192 = 156 g/mol.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins e de Paula, Physical Chemistry, 8ª ed., Eq. 5.37, p. 153; CRC Handbook, 84ª ed., p. 2272 do PDF (constantes crioscópicas)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq-crio-q02",
+    "tipo": "multipla",
+    "modulo": "potencial-quimico-e-fases-puras",
+    "enunciado": "Numa medida, parte do soluto pesado ficou seca na parede do tubo. A massa molar calculada sai…",
+    "alternativas": [
+      {
+        "texto": "maior que a real",
+        "correta": true,
+        "porque": "Menos soluto dissolvido, queda menor. Como ΔT está embaixo na fração, M sobe."
+      },
+      {
+        "texto": "menor que a real",
+        "correta": false,
+        "porque": "Seria assim com partículas a mais, por exemplo com um soluto que se separa em íons."
+      },
+      {
+        "texto": "igual à real, porque a massa pesada é a mesma",
+        "correta": false,
+        "porque": "A conta usa a massa pesada, mas o termômetro só sente o que se dissolveu."
+      }
+    ],
+    "dicas": [
+      "O que acontece com o ΔT?",
+      "Onde o ΔT aparece na conta de M?"
+    ],
+    "resolucao": "M = Kf·m/(ΔT·m do solvente). A massa m é a pesada, mas ΔT vem só da parte dissolvida. Com ΔT menor, M fica maior.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins e de Paula, Physical Chemistry, 8ª ed., Eq. 5.37, p. 153; CRC Handbook, 84ª ed., p. 2272 do PDF (constantes crioscópicas)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq-crio-q03",
+    "tipo": "multipla",
+    "modulo": "potencial-quimico-e-fases-puras",
+    "enunciado": "A curva de resfriamento da solução não tem patamar, e a do solvente puro tem. Por quê?",
+    "alternativas": [
+      {
+        "texto": "Só o solvente vira sólido, e o líquido que resta fica mais concentrado",
+        "correta": true,
+        "porque": "A cada instante a solução é outra, com ponto de congelamento menor."
+      },
+      {
+        "texto": "O soluto congela junto e esfria o sólido",
+        "correta": false,
+        "porque": "O cristal que se forma é de solvente puro. O soluto fica no líquido."
+      },
+      {
+        "texto": "A solução perde calor mais devagar",
+        "correta": false,
+        "porque": "O ritmo de perda depende do banho. O que muda é a temperatura de equilíbrio."
+      }
+    ],
+    "dicas": [
+      "Quem forma o cristal?",
+      "O que acontece com a molalidade do líquido durante o congelamento?"
+    ],
+    "resolucao": "O cristal leva só solvente. A molalidade do líquido cresce, e o ponto de congelamento dele cai sem parar. Por isso se lê a quebra, no começo do congelamento.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins e de Paula, Physical Chemistry, 8ª ed., seção 5.5, p. 150–153; LibreTexts, Triton College, CHM 140, 12.1"
+    },
+    "revisao": "ia"
+  }
+]
