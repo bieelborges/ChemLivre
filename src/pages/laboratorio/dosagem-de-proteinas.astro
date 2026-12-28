@@ -1,0 +1,36 @@
+---
+// dosagem-de-proteinas.astro — bancada de Bioquímica: método de Bradford com padrões de BSA.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaBradford from '../../components/lab/bancada/BancadaBradford.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Dosagem de proteínas por Bradford" descricao="Monte padrões de BSA, leia a cor em 595 nm e descubra quanta proteína há na amostra.">
+  <div class="container pagina">
+  <h1>Dosagem de proteínas por Bradford</h1>
+  <p class="texto">Um corante castanho fica azul ao se prender à proteína. Com uma reta de padrões, a cor vira concentração.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaBradford client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/dosagem-de-proteinas.json</code> (<code>revisao: ia</code>): volumes, tempo e faixa do protocolo da Georgia Tech; formas do corante e escolha do padrão do manual da Bio-Rad; onde ele se prende, de Compton e Jones (1985). Intensidade e velocidade da cor, resto na ponteira, ruído e a amostra são escolhas didáticas do site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

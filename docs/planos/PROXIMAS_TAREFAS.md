@@ -14,11 +14,11 @@
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
 _2. Espectrofotômetro, cubetas e micropipeta (prontos: `src/lab/cena/micropipeta.ts` traz micropipetas, estante de cubetas e bloco frio)_
-- [~] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (em andamento no terminal, 28/12) (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
+- [x] Bancada de dosagem de proteínas por Bradford, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasBradford.ts` (ponteiras, microtubos, cronômetro)
 
 _3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e reaproveitado; depois o banho termostático)_
 - [x] Bancada de calorimetria, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas `src/lab/cena/termometroDigital.ts` (com gráfico ao vivo, para a crioscopia) e `calorimetro.ts`
-- [ ] Físico-Química: crioscopia (massa molar), depois da calorimetria (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
+- [~] Físico-Química: crioscopia (massa molar), depois da calorimetria (em andamento no terminal, 28/12) (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
 - [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
 
 _4. Filtração a vácuo, estufa e ponto de fusão (já prontos; novo: funil com papel pregueado e capela)_

@@ -1,0 +1,317 @@
+{
+  "_leia": "Dados da bancada de dosagem de proteínas pelo método de Bradford, com BSA como padrão.",
+  "fonte_geral": "Georgia Tech, Bradford Protein Concentration Assay (williams.chemistry.gatech.edu/course_Information/4581/techniques/bradford/bradford.html), lido em 28/12/2026; Bio-Rad, Quick Start Bradford Protein Assay, manual de instruções (cópia da Univ. de Warwick), seções 1.1 e 1.2, lido em 28/12/2026",
+  "revisao": "ia",
+  "literatura": {
+    "leitura": {
+      "lambda_nm": 595,
+      "espera_min": 10,
+      "espera_max": 30,
+      "fonte": "Georgia Tech, Bradford Protein Concentration Assay (williams.chemistry.gatech.edu/course_Information/4581/techniques/bradford/bradford.html), lido em 28/12/2026",
+      "revisao": "ia"
+    },
+    "faixa": {
+      "c_min_ug_mL": 5,
+      "c_max_ug_mL": 25,
+      "a_min": 0.2,
+      "a_max": 0.8,
+      "fonte": "Georgia Tech, Bradford Protein Concentration Assay (williams.chemistry.gatech.edu/course_Information/4581/techniques/bradford/bradford.html), lido em 28/12/2026",
+      "revisao": "ia"
+    },
+    "volumes": {
+      "texto": "BSA 0,5 mg/mL (50 µL de 2 mg/mL + 150 µL de água); 0 a 50 µL de padrão, água até 800 µL e 200 µL de reagente; amostra: 50 µL",
+      "fonte": "Georgia Tech, Bradford Protein Concentration Assay (williams.chemistry.gatech.edu/course_Information/4581/techniques/bradford/bradford.html), lido em 28/12/2026, Tabela 1",
+      "revisao": "ia"
+    },
+    "corante": {
+      "texto": "catiônica vermelha (470 nm), neutra verde (650 nm) e aniônica azul (595 nm); a azul é a que fica presa à proteína",
+      "fonte": "Bio-Rad, Quick Start Bradford Protein Assay, manual de instruções (cópia da Univ. de Warwick), seções 1.1 e 1.2, lido em 28/12/2026; Compton e Jones, Anal. Biochem. 1985, 151, 369 (resumo, PubMed 4096375)",
+      "revisao": "ia"
+    },
+    "residuos": {
+      "texto": "o corante se prende sobretudo à arginina; histidina, lisina, triptofano, tirosina e fenilalanina respondem pouco",
+      "fonte": "Compton e Jones, Anal. Biochem. 1985, 151, 369 (resumo, PubMed 4096375)",
+      "revisao": "ia"
+    },
+    "bsa": {
+      "texto": "a cor com BSA é bem mais forte que com a maioria das outras proteínas",
+      "fonte": "Bio-Rad, Quick Start Bradford Protein Assay, manual de instruções (cópia da Univ. de Warwick), seções 1.1 e 1.2, lido em 28/12/2026",
+      "revisao": "ia"
+    },
+    "detergente": {
+      "texto": "detergentes e bases deslocam o equilíbrio entre as três formas do corante",
+      "fonte": "Compton e Jones, Anal. Biochem. 1985, 151, 369 (resumo, PubMed 4096375); Bio-Rad, Quick Start Bradford Protein Assay, manual de instruções (cópia da Univ. de Warwick), seções 1.1 e 1.2, lido em 28/12/2026",
+      "revisao": "ia"
+    },
+    "curvatura": {
+      "texto": "a resposta em 595 nm não é linear de verdade; a ação das massas explica a curva",
+      "fonte": "Zor e Selinger, Anal. Biochem. 1996, 236, 302 (resumo, PubMed 8660509)",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: capacidade e afinidade do corante, tempo da cor, cor do branco, resto na ponteira, erro de pipetagem e concentração da amostra. Só respeitam a faixa da fonte (0,2 a 0,8 entre 5 e 25 µg/mL).",
+    "fonte": "escolhas do site sobre o protocolo da Georgia Tech; ruído de 0,3% T: Skoog, Análise Instrumental, cap. 13, p. 283",
+    "revisao": "ia",
+    "volume_total_uL": 1000,
+    "volume_reagente_uL": 200,
+    "volume_amostra_uL": 50,
+    "tubo_uL": 200,
+    "bsa_estoque_mg_mL": 2,
+    "bsa_padrao_mg_mL": 0.5,
+    "diluir_uL": 50,
+    "padroes_uL": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "volume_min_uL": 10,
+    "volume_max_uL": 200,
+    "passo_uL": 5,
+    "capacidade_ug_mL": 50,
+    "afinidade_ug_mL": 4,
+    "a_em_25": 0.8,
+    "tau_min": 2.5,
+    "a_branco_agua": 0.35,
+    "resto_ponteira_uL": 2,
+    "erro_pipeta": 0.006,
+    "amostra_mg_mL": 1.2,
+    "variacao_amostra": 0.1,
+    "lambda_nm": 595,
+    "sT": 0.003,
+    "perda_reflexao": 0.085,
+    "tempo_max_min": 30,
+    "passo_tempo_min": 1,
+    "tolerancia_reta": 0.05,
+    "tolerancia_leitura_A": 0.02,
+    "r2_min": 0.99,
+    "corantes_lupa": 18
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "cubetas",
+        "nome": "cubetas com corante, ácido fosfórico, um pouco de metanol e proteína",
+        "tratamento": "recolher na bombona de ácidos e bases aquosos, nunca na pia",
+        "fonte": "Bio-Rad, Quick Start Bradford Protein Assay, manual de instruções (cópia da Univ. de Warwick), seções 1.1 e 1.2, lido em 28/12/2026 (composição do reagente); destino escolhido pelo site",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação das substâncias puras, conferida no PubChem (seção GHS) em 28/12/2026; no reagente elas estão diluídas. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Reagente: ácido fosfórico",
+        "formula": "H3PO4",
+        "cid": 1004,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "puro: H314 (queimadura grave na pele e lesão nos olhos)"
+      },
+      {
+        "nome": "Reagente: metanol",
+        "formula": "CH3OH",
+        "cid": 887,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/887#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS06",
+          "GHS08"
+        ],
+        "palavra": "Perigo",
+        "frases": "puro: H225, H301, H311, H331 e H370 (inflamável e tóxico)"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D. As medidas das peças compartilhadas ficam em pecas-*.json e co-acac3-bancada.json.",
+    "revisao": "ia",
+    "frascos": {
+      "fonte": "frascos genéricos; pictogramas do reagente pela classificação das substâncias puras",
+      "revisao": "ia",
+      "itens": [
+        {
+          "alvo": "frasco-bsa",
+          "nome": "BSA 2 mg/mL",
+          "formula": "",
+          "pictogramas": [],
+          "palavra": ""
+        },
+        {
+          "alvo": "frasco-agua",
+          "nome": "Água destilada",
+          "formula": "H2O",
+          "pictogramas": [],
+          "palavra": ""
+        },
+        {
+          "alvo": "frasco-amostra",
+          "nome": "Amostra",
+          "formula": "",
+          "pictogramas": [],
+          "palavra": ""
+        },
+        {
+          "alvo": "frasco-reagente",
+          "nome": "Reagente de Bradford",
+          "formula": "",
+          "pictogramas": [
+            "GHS05",
+            "GHS06"
+          ],
+          "palavra": "Perigo"
+        }
+      ]
+    },
+    "ponteiras": {
+      "medidas_cm": [
+        9,
+        5,
+        7
+      ],
+      "fonte": "caixa de ponteiras genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "cronometro": {
+      "medidas_cm": [
+        8,
+        6,
+        2.4
+      ],
+      "fonte": "cronômetro de mesa genérico",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica; só serve como destino errado",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Por que fica azul",
+        "curto": "Solto no ácido, o corante é castanho. Preso à proteína, azul.",
+        "texto": "O azul de Coomassie G-250 existe em três formas. No reagente ácido manda a **catiônica**, avermelhada (470 nm). Há também a neutra, verde (650 nm), e a **aniônica**, azul (595 nm).\nA proteína segura a forma azul, principalmente nas **argininas**, e assim puxa o equilíbrio para ela. Lemos em 595 nm porque ali só o corante preso conta bem.",
+        "fonte": "Compton e Jones, Anal. Biochem. 1985, 151, 369 (resumo, PubMed 4096375); Bio-Rad, Quick Start Bradford Protein Assay, manual de instruções (cópia da Univ. de Warwick), seções 1.1 e 1.2, lido em 28/12/2026",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Branco e curva",
+        "curto": "O branco tem tudo, menos proteína. A reta liga cor e massa.",
+        "texto": "O reagente já tem cor. O **branco**, com água e reagente, desconta essa parte.\nDepois, padrões de concentração conhecida dão a reta:\n$$A = a + b\\,c$$\nCom a absorbância da amostra, voltamos a $c$. Ela vale para a cubeta, e a conta de volta ao frasco leva as diluições:\n$$c_{\\text{frasco}} = \\dfrac{A - a}{b} \\times \\dfrac{1000}{50} \\times \\text{diluição}$$\nA reta só vale entre o menor e o maior padrão.",
+        "fonte": "Georgia Tech, Bradford Protein Concentration Assay (williams.chemistry.gatech.edu/course_Information/4581/techniques/bradford/bradford.html), lido em 28/12/2026",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Três métodos",
+        "curto": "Bradford, biureto e 280 nm: cada um enxerga uma parte da proteína.",
+        "texto": "**Bradford:** o corante se prende sobretudo à arginina. Gasta pouca amostra.\n**Biureto:** o Cu²⁺ forma um complexo violeta com as ligações peptídicas, que toda proteína tem.\n**280 nm:** triptofano e tirosina absorvem no ultravioleta, sem reagente nenhum. Proteína pobre nesses dois quase não aparece.",
+        "fonte": "Compton e Jones, Anal. Biochem. 1985, 151, 369 (resumo, PubMed 4096375); Skoog, Fundamentos de Química Analítica, 8ª ed. (espanhol), p. 443; Lehninger-7 (espanhol), Recuadro 3-1, p. 80",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "A BSA pode enganar",
+        "curto": "Ela dá mais cor que a maioria das proteínas.",
+        "texto": "A albumina bovina (BSA) é barata e pura, por isso virou padrão. Mas ela dá **mais cor** por micrograma do que a maioria das proteínas.\nSe a sua proteína prende menos corante, a reta da BSA devolve um valor **menor** que o real. O melhor padrão é a própria proteína purificada. Sem ela, escolha um padrão que dê cor parecida, como a gamaglobulina.\nNesta bancada a amostra é de albumina, e o problema não aparece.",
+        "fonte": "Bio-Rad, Quick Start Bradford Protein Assay, manual de instruções (cópia da Univ. de Warwick), seções 1.1 e 1.2, lido em 28/12/2026",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-bsa",
+        "tipo": "teoria",
+        "pergunta": "A sua proteína prende menos corante que a BSA. O resultado sai alto ou baixo?",
+        "cenarios": [
+          {
+            "texto": "Baixo.",
+            "correto": true,
+            "porque": "Menos cor por micrograma parece menos proteína quando a reta é a da BSA."
+          },
+          {
+            "texto": "Alto.",
+            "correto": false,
+            "porque": "Seria alto se ela desse mais cor que o padrão, como uma proteína muito rica em arginina."
+          },
+          {
+            "texto": "Igual, porque o branco corrige.",
+            "correto": false,
+            "porque": "O branco desconta a cor do reagente. Ele não sabe quanto corante cada proteína prende."
+          }
+        ],
+        "explicacao": "O método mede cor, não massa. Por isso o relatório deve dizer qual foi o padrão: “em equivalentes de BSA”."
+      },
+      {
+        "id": "m-alta",
+        "tipo": "metodologia",
+        "pergunta": "Uma amostra deu absorbância 1,4. Vale a leitura?",
+        "cenarios": [
+          {
+            "texto": "Não. Diluir a amostra e ler de novo.",
+            "correto": true,
+            "porque": "Acima do último padrão falta corante livre e a curva deita. Diluída, a amostra volta ao trecho testado."
+          },
+          {
+            "texto": "Sim, é só continuar a reta.",
+            "correto": false,
+            "porque": "A reta seguiria subindo, mas a cor não. O resultado sairia menor que o real."
+          },
+          {
+            "texto": "Sim, se eu diluir a cubeta já azul com água.",
+            "correto": false,
+            "porque": "Isso muda também o corante e o ácido. Quem se dilui é a amostra, antes do reagente."
+          }
+        ],
+        "explicacao": "Duas coisas pioram no alto: o corante vai acabando e chega pouca luz ao detector."
+      },
+      {
+        "id": "m-detergente",
+        "tipo": "metodologia",
+        "pergunta": "O detergente do tampão deixou o branco azulado. E agora?",
+        "cenarios": [
+          {
+            "texto": "Pôr a mesma quantidade de detergente no branco e nos padrões, ou diluí-lo até não atrapalhar.",
+            "correto": true,
+            "porque": "Aí todas as cubetas carregam o mesmo desvio. Se ele for grande demais, só removendo o detergente ou trocando de método."
+          },
+          {
+            "texto": "Zerar com água pura.",
+            "correto": false,
+            "porque": "Isso esconde o problema: a cor do detergente entraria na conta como se fosse proteína."
+          },
+          {
+            "texto": "Esperar mais tempo.",
+            "correto": false,
+            "porque": "O tempo completa a cor da proteína, mas não desfaz o efeito do detergente."
+          }
+        ],
+        "explicacao": "O detergente mexe no equilíbrio entre as formas do corante, mesmo sem proteína."
+      }
+    ]
+  }
+}

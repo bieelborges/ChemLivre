@@ -1,0 +1,111 @@
+[
+  {
+    "id": "bancada-bioq-brad-q01",
+    "tipo": "multipla",
+    "modulo": "estrutura-proteinas",
+    "enunciado": "Você mede uma proteína pobre em arginina pelo método de Bradford, com uma curva de BSA. O valor obtido tende a ser…",
+    "alternativas": [
+      {
+        "texto": "menor que o real",
+        "correta": true,
+        "porque": "Ela prende menos corante que a BSA e dá menos cor por micrograma. A reta da BSA traduz pouca cor como pouca proteína."
+      },
+      {
+        "texto": "maior que o real",
+        "correta": false,
+        "porque": "Seria assim se ela desse mais cor que o padrão."
+      },
+      {
+        "texto": "igual ao real, porque o branco corrige",
+        "correta": false,
+        "porque": "O branco desconta a cor do reagente, não a diferença entre proteínas."
+      }
+    ],
+    "dicas": [
+      "Onde o corante mais se prende?",
+      "A reta liga cor e massa de qual proteína?"
+    ],
+    "resolucao": "O corante se prende sobretudo à arginina, e a BSA dá mais cor que a maioria das proteínas. Com menos cor por micrograma, a leitura cai e a concentração sai menor.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Bio-Rad, Quick Start Bradford Protein Assay, manual, seções 1.1 e 1.2; Compton e Jones, Anal. Biochem. 1985, 151, 369 (resumo)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-bioq-brad-q02",
+    "tipo": "multipla",
+    "modulo": "estrutura-proteinas",
+    "enunciado": "Uma amostra foi diluída 4 vezes. Depois, 50 µL dela foram para uma cubeta de 1000 µL, e a reta deu 15 µg/mL. Qual é a concentração no frasco original?",
+    "alternativas": [
+      {
+        "texto": "1,2 mg/mL",
+        "correta": true,
+        "porque": "15 × (1000/50) × 4 = 1200 µg/mL, ou 1,2 mg/mL."
+      },
+      {
+        "texto": "0,30 mg/mL",
+        "correta": false,
+        "porque": "Faltou desfazer a diluição de 4 vezes: 15 × 20 = 300 µg/mL é o tubo diluído."
+      },
+      {
+        "texto": "0,060 mg/mL",
+        "correta": false,
+        "porque": "Aqui só entrou o fator 4. Falta o da cubeta, 1000/50 = 20."
+      },
+      {
+        "texto": "0,075 mg/mL",
+        "correta": false,
+        "porque": "A diluição foi dividida, mas para voltar ao frasco se multiplica."
+      }
+    ],
+    "dicas": [
+      "Quantas vezes a amostra foi diluída ao entrar na cubeta?",
+      "São duas diluições, uma depois da outra."
+    ],
+    "resolucao": "Fator da cubeta: 1000/50 = 20. Fator total: 20 × 4 = 80. Então 15 × 80 = 1200 µg/mL = 1,2 mg/mL.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Georgia Tech, Bradford Protein Concentration Assay, Tabela 1 (volumes)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-bioq-brad-q03",
+    "tipo": "multipla",
+    "modulo": "estrutura-proteinas",
+    "enunciado": "A curva de BSA vai de 5 a 25 µg/mL, com A entre 0,2 e 0,8. A amostra leu 1,4. O que fazer?",
+    "alternativas": [
+      {
+        "texto": "Diluir a amostra, juntar corante de novo e reler",
+        "correta": true,
+        "porque": "A nova cubeta cai entre os padrões, onde a reta foi testada."
+      },
+      {
+        "texto": "Prolongar a reta até 1,4",
+        "correta": false,
+        "porque": "Acima da faixa a curva deita, e a conta daria menos proteína do que há."
+      },
+      {
+        "texto": "Diluir com água a cubeta que já está azul",
+        "correta": false,
+        "porque": "Isso dilui também o corante e o ácido, e a cubeta deixa de ser comparável aos padrões."
+      },
+      {
+        "texto": "Esperar mais 10 minutos",
+        "correta": false,
+        "porque": "O tempo completa a cor. Ele não traz a amostra para a faixa."
+      }
+    ],
+    "dicas": [
+      "A reta foi testada em 1,4?",
+      "O corante disponível é limitado."
+    ],
+    "resolucao": "Só se lê entre o menor e o maior padrão. Fora dali, dilui-se a amostra antes do reagente e se corrige pelo fator.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Georgia Tech, Bradford Protein Concentration Assay; Zor e Selinger, Anal. Biochem. 1996, 236, 302 (resumo)"
+    },
+    "revisao": "ia"
+  }
+]
