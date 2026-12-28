@@ -16,4 +16,4 @@
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Próxima bancada da lista: cinética enzimática (peça nova: micropipeta, que serve também à de Bradford). Último push: 28/12 (`8c53fa3`); os próximos dependem do OK do Gabriel.
+- Próxima bancada da lista: cinética enzimática (peça nova: micropipeta, que serve também à de Bradford). Último push: 28/12 (`85087b6`); os próximos dependem do OK do Gabriel.

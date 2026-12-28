@@ -12,7 +12,7 @@
 - [ ] Bancada nova, só no seu Mac até o próximo push: `/laboratorio/precipitacao-condutividade`
 - [ ] As 9 bancadas liberadas em 28/12: olhar com calma quando puder
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
-- [ ] No Mac, até o próximo envio: praticar em `/questoes` e os acertos em `/progresso`
+- [ ] Praticar em [Questões](https://chemlivre.com.br/questoes) e ver os acertos em [meu progresso](https://chemlivre.com.br/progresso)
 - [ ] Páginas: [meu progresso](https://chemlivre.com.br/progresso), [trilha por ementa](https://chemlivre.com.br/trilha-por-ementa) com um PDF real, [conta](https://chemlivre.com.br/conta) e [privacidade](https://chemlivre.com.br/privacidade)
 - [ ] Dúvidas de química que sobraram: [roteiro de conferência](docs/revisoes/ROTEIRO_CONFERENCIA.md)
 
