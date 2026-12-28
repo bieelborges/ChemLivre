@@ -5,6 +5,7 @@
   // ============================================================
   import 'katex/dist/katex.min.css';
   import dados from '../../../data/lab/precipitacao-condutividade.json';
+  import { url } from '../../../lib/caminhos';
   import { MODOS, type Modo } from '../../../lab/motor/base.svelte';
   import { fmt, tex } from '../../../lab/formato';
   import { baixarCSV } from '../../../lab/tela/csv';
@@ -150,7 +151,7 @@
       {#if b.tubos.length}<p class="mono">previsões certas: {acertos} de {b.tubos.length}</p>{/if}
       <p class="contas"><FormulaPopover rotulo="conta da concentração" calculo={calcC} /> <FormulaPopover rotulo="correção da diluição" calculo={calcDil} /></p>
       {#if b.erros.length}<p class="msg aviso">Erros de bancada desta execução: {b.erros.map((e) => NOMES_ERROS[e] ?? e).join('; ')}.</p>{/if}
-      <p class="legenda">Os valores esperados somam os íons à diluição infinita. Numa medida real, a 0,01 mol/L, a leitura fica alguns por cento abaixo.</p>
+      <p class="legenda">Os valores esperados somam os íons à diluição infinita. Numa medida real, a 0,01 mol/L, a leitura fica alguns por cento abaixo. Teoria: <a href={url('/quimica-geral/reacoes-em-solucao')}>reações em solução</a>.</p>
     </section>
   </div>
 
