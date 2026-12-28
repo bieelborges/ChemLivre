@@ -15,7 +15,7 @@
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
 _2. Espectrofotômetro e cubetas (já prontos; novo: micropipeta, que serve às duas)_
-- [ ] Bioquímica: cinética enzimática (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
+- [~] Bioquímica: cinética enzimática (em andamento no terminal, 28/12) (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
 - [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
 
 _3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e reaproveitado; depois o banho termostático)_
@@ -43,14 +43,14 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**
-- [ ] Orgânica: levar ao site a questão pronta da extração ácido-base (`docs/briefings/questoes/organica-extracao-acido-base.json`); a densidade do enunciado (0,902) difere do CRC (0,9003)
+- [~] (no app, 28/12) Orgânica: levar ao site a questão pronta da extração ácido-base (`docs/briefings/questoes/organica-extracao-acido-base.json`); a densidade do enunciado (0,902) difere do CRC (0,9003)
 - [!] Análise qualitativa: fonte da cor do FeS (preto). Procurado em 28/12 sem achar: CRC 84ª ed. só diz “col hex or tetr cry”; LibreTexts (Sulfide Ion; Separations with Thioacetamide) e Chemguide não dizem a cor. Falta um livro de análise qualitativa, como o Vogel
 - [ ] Módulos seguintes das trilhas de Orgânica, Físico-Química, Química Geral e Bioquímica, um por sessão (`docs/planos/PLANO_*.md`)
 
-**Depois da inauguração: praticar e desempenho** (`docs/briefings/plataforma-praticar-e-desempenho.md`, uma por sessão, nesta ordem; OK do Gabriel em 28/12)
-- [ ] Guardar as respostas das questões (entrega 1; responder passa a contar como dia de estudo)
-- [ ] Página Questões: resolver ali mesmo, com Salvas, Não vistas, Erros e "Treinar 10" (entrega 2)
-- [ ] Desempenho em `/progresso`: acertos por trilha e pontos a rever (entrega 3)
+**Praticar e desempenho, adiantado em 28/12** (`docs/briefings/plataforma-praticar-e-desempenho.md`, uma por sessão, nesta ordem; OK do Gabriel em 28/12)
+- [~] (no app, 28/12) Guardar as respostas das questões (entrega 1; responder passa a contar como dia de estudo)
+- [~] (no app, 28/12) Página Questões: resolver ali mesmo, com Salvas, Não vistas, Erros e "Treinar 10" (entrega 2)
+- [~] (no app, 28/12) Desempenho em `/progresso`: acertos por trilha e pontos a rever (entrega 3)
 
 **Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
 - [ ] Dica socrática como primeiro passo das dicas
