@@ -68,7 +68,7 @@ O plano geral (`docs/planos/PLANO_BIOQUIMICA.md`) prevê **12 módulos temático
 
 | Briefing (`docs/briefings/`) | Rota prevista | Ligações curriculares | Fontes conferidas |
 |---|---|---|---|
-| [`bancada-bioquimica-cinetica-enzimatica.md`](../briefings/bancada-bioquimica-cinetica-enzimatica.md) | `/laboratorio/cinetica-enzimatica` | Bioquímica Bloco I (`bioquimica-03-enzimas-michaelis-menten`) + Bloco I (`bioquimica-01`, pH ótimo e tampões) + Química Analítica M2 (regressão MQO) + Análise Instrumental M5 (UV-Vis / Lei de Beer) + `/equipamentos/espectrofotometro` | **Skoog-Fund8** Cap. 29 (p. 889–901, Tab. 29.1 $K_m = 0{,}1\text{ mM}$ para fosfatase alcalina + *p*-nitrofenilfosfato); **Lehninger-7** Cap. 2 Fig. 2-22 (p. 67, perfil de pH da fosfatase alcalina) e Cap. 6 (p. 201–214, cinética de Michaelis–Menten, Lineweaver–Burk e inibição competitiva); parâmetros experimentais do tampão e $\varepsilon_{405}$ marcados `[PENDENTE_FONTE]`. |
+| [`bancada-bioquimica-cinetica-enzimatica.md`](../arquivo/briefings/bancada-bioquimica-cinetica-enzimatica.md) | `/laboratorio/cinetica-enzimatica` | Bioquímica Bloco I (`bioquimica-03-enzimas-michaelis-menten`) + Bloco I (`bioquimica-01`, pH ótimo e tampões) + Química Analítica M2 (regressão MQO) + Análise Instrumental M5 (UV-Vis / Lei de Beer) + `/equipamentos/espectrofotometro` | **Skoog-Fund8** Cap. 29 (p. 889–901, Tab. 29.1 $K_m = 0{,}1\text{ mM}$ para fosfatase alcalina + *p*-nitrofenilfosfato); **Lehninger-7** Cap. 2 Fig. 2-22 (p. 67, perfil de pH da fosfatase alcalina) e Cap. 6 (p. 201–214, cinética de Michaelis–Menten, Lineweaver–Burk e inibição competitiva); parâmetros experimentais do tampão e $\varepsilon_{405}$ marcados `[PENDENTE_FONTE]`. |
 
 ---
 

@@ -1,6 +1,6 @@
 # Contrato do módulo 3 (Bioquímica): Enzimas, Cinética de Michaelis–Menten e Inibição (`enzimas-michaelis-menten`)
 
-> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/planos/PLANO_BIOQUIMICA.md` (Módulo 5 `cinetica-mecanismos-e-inibicao-enzimatica`). Liga diretamente com a bancada [`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`](../briefings/bancada-bioquimica-cinetica-enzimatica.md).
+> Escrito em 14/12/2026 (`revisao: "ia"`), **sem construção** em `src/` até aprovação do mapa mestre e fechamento das trilhas anteriores. Formato `visual`. Valem `docs/regras/UX_VISUAL.md` e as 12 regras de acessibilidade. Mapa de fontes: [`docs/fontes/trilha-bioquimica-mapa-mestre.md`](../fontes/trilha-bioquimica-mapa-mestre.md). Plano: `docs/planos/PLANO_BIOQUIMICA.md` (Módulo 5 `cinetica-mecanismos-e-inibicao-enzimatica`). Liga diretamente com a bancada [`docs/arquivo/briefings/bancada-bioquimica-cinetica-enzimatica.md`](../arquivo/briefings/bancada-bioquimica-cinetica-enzimatica.md).
 
 ---
 
@@ -182,7 +182,7 @@ Toda entrada deve conter `fonte` (obra + página impressa conferida) e `"revisao
 ## 6. Decisões recomendadas para o Gabriel antes de construir
 
 1. **Tabelas 6-6 e 6-8 do Lehninger-7:** conferir visualmente no PDF a linha faltante da Tab. 6-6 (treonina desidratase, p. 204) e os valores numéricos exatos da Tab. 6-8 (p. 206) antes de gerar `src/data/bioquimica-enzimas-michaelis-menten.json` (`[PENDENTE_FONTE]`). **Recomendo aprovar.**
-2. **Modelo de ajuste não linear vs Lineweaver–Burk:** expor os dois no componente âncora ou usar apenas o duplo-recíproco visual com aviso didático sobre distorção de erro em $1/[S]$ alto? **Recomendo incluir a curva de Michaelis–Menten exata ao lado do gráfico duplo-recíproco de Lineweaver–Burk**, preparando terreno direto para a **Bancada de Cinética Enzimática** (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`).
+2. **Modelo de ajuste não linear vs Lineweaver–Burk:** expor os dois no componente âncora ou usar apenas o duplo-recíproco visual com aviso didático sobre distorção de erro em $1/[S]$ alto? **Recomendo incluir a curva de Michaelis–Menten exata ao lado do gráfico duplo-recíproco de Lineweaver–Burk**, preparando terreno direto para a **Bancada de Cinética Enzimática** (`docs/arquivo/briefings/bancada-bioquimica-cinetica-enzimatica.md`).
 
 ---
 

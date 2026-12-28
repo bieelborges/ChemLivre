@@ -14,8 +14,7 @@
 
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
-_2. Espectrofotômetro e cubetas (já prontos; novo: micropipeta, que serve às duas)_
-- [~] Bioquímica: cinética enzimática (em andamento no terminal, 28/12) (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
+_2. Espectrofotômetro, cubetas e micropipeta (prontos: `src/lab/cena/micropipeta.ts` traz micropipetas, estante de cubetas e bloco frio)_
 - [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
 
 _3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e reaproveitado; depois o banho termostático)_
@@ -84,6 +83,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Bancada de cinética enzimática, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peça nova `src/lab/cena/micropipeta.ts`
 - [x] Praticar e desempenho (28/12, entregas 1 a 3 de `docs/briefings/plataforma-praticar-e-desempenho.md`): `src/lib/respostas.ts`, `/questoes` com treino de 10, acertos e "Vale rever" em `/progresso`. As respostas ainda não vão para a conta (parte 2)
 - [x] Ordem das alternativas embaralhada na construção, `src/lib/embaralhar.ts` (28/12): a certa era a primeira em 115 de 129
 - [x] Questão da extração ácido-base no módulo de estrutura e ressonância (28/12), com fenol no lugar do 4-clorofenol, cujo pKa não foi confirmado no acervo

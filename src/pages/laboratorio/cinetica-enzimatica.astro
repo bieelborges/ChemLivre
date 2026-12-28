@@ -1,0 +1,36 @@
+---
+// cinetica-enzimatica.astro — bancada de Bioquímica: fosfatase alcalina, Km, Vmáx e inibição por fosfato.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCinetica from '../../components/lab/bancada/BancadaCinetica.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Cinética enzimática: Kₘ, Vmáx e inibição" descricao="Solte a fosfatase alcalina na cubeta, siga a cor amarela e meça Kₘ, Vmáx e o efeito do fosfato.">
+  <div class="container pagina">
+  <h1>Cinética enzimática: Kₘ, Vmáx e inibição</h1>
+  <p class="texto">A enzima transforma um substrato incolor num produto amarelo. A pressa com que a cor aparece mostra como ela trabalha.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCinetica client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/cinetica-enzimatica.json</code> (<code>revisao: ia</code>): ε de artigo aberto (PMC7569297), pKa do CRC Handbook, Kₘ e tampão de fichas da Sigma-Aldrich, Kᵢ de Le-Vinh e col. (2022). Kₘ, tampão e Kᵢ ainda esperam conferência no documento original. Volumes, quantidade de enzima, ruído e perdas de atividade são escolhas didáticas do site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

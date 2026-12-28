@@ -51,3 +51,6 @@ Questões prontas (3, com `porque`): `questoes/bioquimica-cinetica-enzimatica.js
 
 ## Pronto quando
 Demonstração testada (ajuste inicial R² > 0,995 e recuperação de Kₘ e Vmáx em < 5 %) · passos por toque e teclado · `npm run testar:curto` e build sem erro · página `estado: em-breve`.
+
+## Resolução das pendências de fonte (28/12/2026)
+Bancada construída. Valores e fontes em `src/data/lab/cinetica-enzimatica.json`; Kₘ, tampão e Kᵢ vieram de trechos de busca e esperam conferência no documento original (`docs/revisoes/ROTEIRO_CONFERENCIA.md`). A lupa é esquemática, sem código PDB. As questões de `docs/briefings/questoes/bioquimica-cinetica-enzimatica.json` usam outros números (Kₘ 0,10 e Kᵢ 0,40 mmol/L).

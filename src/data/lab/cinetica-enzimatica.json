@@ -1,0 +1,294 @@
+{
+  "_leia": "Dados da bancada de cinética enzimática: fosfatase alcalina intestinal, pNPP a 405 nm, sem e com fosfato.",
+  "fonte_geral": "Lehninger-7 (Nelson e Cox, Principios de Bioquímica, 7ª ed.), cap. 6; Skoog, Fundamentos de Química Analítica, 8ª ed. (espanhol), p. 899–901; fichas da Sigma-Aldrich",
+  "revisao": "ia",
+  "literatura": {
+    "epsilon_405": {
+      "valor_mM_cm": 18.5,
+      "fonte": "X-ray crystal structure of Vibrio alkaline phosphatase with the non-competitive inhibitor cyclohexylamine, Biochem. Biophys. Rep. 2020, 100830 (PMC7569297), métodos: 18,5 mM⁻¹ cm⁻¹ a 405 nm",
+      "revisao": "ia"
+    },
+    "pKa_p_nitrofenol": {
+      "valor": 7.15,
+      "fonte": "CRC Handbook, 84ª ed., Dissociation Constants of Organic Acids and Bases (4-nitrofenol, 25 °C)",
+      "revisao": "ia"
+    },
+    "km_pnpp": {
+      "valor_mM": 1.5,
+      "condicao": "enzima intestinal bovina, dietanolamina, pH 9,8",
+      "fonte": "Sigma-Aldrich, ficha P5778; valor lido no trecho mostrado pela busca em 28/12/2026; o documento não abriu, conferir no original",
+      "revisao": "ia"
+    },
+    "km_skoog": {
+      "valor_mM": 0.1,
+      "fonte": "Skoog, Fundamentos de Química Analítica, 8ª ed. (espanhol), Tab. 29.1, p. 901 (sem pH nem tampão na tabela)",
+      "revisao": "ia"
+    },
+    "ki_fosfato": {
+      "valor_mM": 1.8,
+      "condicao": "fosfatase intestinal",
+      "fonte": "Le-Vinh e col., Adv. Therapeutics 2022, 2100219; valor lido no trecho mostrado pela busca em 28/12/2026; o documento não abriu, conferir no original",
+      "revisao": "ia"
+    },
+    "tipo_de_inibicao": {
+      "texto": "na enzima de bezerro a inibição por fosfato é mista, com a parte competitiva muito mais forte; aqui o modelo é só competitivo",
+      "fonte": "Fernley e Walker, Biochem. J. 1967, 104, 1011 (resumo, PMC1271245)",
+      "revisao": "ia"
+    },
+    "tampao": {
+      "texto": "dietanolamina 1 mol/L, pH 9,8, MgCl₂ 0,5 mmol/L, 37 °C, 3,00 mL na cubeta",
+      "fonte": "Sigma-Aldrich, Enzymatic Assay of Alkaline Phosphatase, Diethanolamine Assay; valor lido no trecho mostrado pela busca em 28/12/2026; o documento não abriu, conferir no original",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: volumes, quantidade de enzima, perda de atividade fora do bloco frio e atividade nula em pH 6.",
+    "fonte": "escolhas do site sobre o ensaio em dietanolamina da Sigma-Aldrich; ruído de 0,3% T: Skoog, Análise Instrumental, cap. 13, p. 283",
+    "revisao": "ia",
+    "volume_total_uL": 3000,
+    "volume_enzima_uL": 50,
+    "volume_fosfato_uL": 108,
+    "estoque_pnpp_mM": 50,
+    "estoque_fosfato_mM": 100,
+    "volumes_a_uL": [
+      20,
+      40,
+      80,
+      160,
+      400,
+      900
+    ],
+    "volumes_b_uL": [
+      40,
+      80,
+      160,
+      400,
+      900
+    ],
+    "volume_min_uL": 20,
+    "volume_max_uL": 1000,
+    "passo_uL": 10,
+    "troca_de_pipeta_uL": 200,
+    "vmax_uM_min": 40,
+    "caminho_cm": 1,
+    "lambda_nm": 405,
+    "pH": 9.8,
+    "pH_errado": 6,
+    "sT": 0.003,
+    "perda_reflexao": 0.085,
+    "tempo_curto_s": 60,
+    "passo_curto_s": 2,
+    "tempo_longo_s": 900,
+    "passo_longo_s": 15,
+    "janela_max_s": 120,
+    "janela_min_s": 30,
+    "tolerancia_km": 0.12,
+    "tolerancia_cruzamento_1_mM": 0.06,
+    "atividade_fora_do_gelo": 0.8,
+    "s_baixo_max_km": 2,
+    "n_enzimas_lupa": 12
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "cubetas",
+        "nome": "cubetas com p-nitrofenolato, pNPP e dietanolamina",
+        "tratamento": "recolher na bombona de orgânicos não halogenados, nunca na pia",
+        "fonte": "PubChem CID 980 (H412: nocivo para organismos aquáticos); destino escolhido pelo site",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação da substância pura, conferida no PubChem (seção GHS) em 28/12/2026; as soluções são diluídas. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Tampão dietanolamina pH 9,8",
+        "formula": "C4H11NO2",
+        "cid": 8113,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8113#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05",
+          "GHS07",
+          "GHS08"
+        ],
+        "palavra": "Perigo",
+        "frases": "pura: H302, H315, H318 e H373 (lesão ocular grave)"
+      },
+      {
+        "nome": "pNPP 50 mmol/L",
+        "formula": "C6H4NNa2O6P",
+        "cid": 77949,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/77949#section=GHS-Classification",
+        "pictogramas": [
+          "GHS07"
+        ],
+        "palavra": "Atenção",
+        "frases": "sal dissódico: H302 (nocivo se ingerido)"
+      },
+      {
+        "nome": "Na₂HPO₄ 0,100 mol/L",
+        "formula": "Na2HPO4",
+        "cid": 24203,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24203#section=GHS-Classification",
+        "pictogramas": [],
+        "palavra": "",
+        "frases": "não classificado pela maioria das notificações"
+      },
+      {
+        "nome": "p-nitrofenol (produto)",
+        "formula": "C6H5NO3",
+        "cid": 980,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/980#section=GHS-Classification",
+        "pictogramas": [
+          "GHS06",
+          "GHS08"
+        ],
+        "palavra": "Perigo",
+        "frases": "puro: H301, H312, H332, H373 e H412"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D. As medidas das peças compartilhadas ficam em pecas-*.json e co-acac3-bancada.json.",
+    "revisao": "ia",
+    "micropipetas": {
+      "comprimento_cm": 24,
+      "fonte": "micropipetas genéricas de volume ajustável",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica; só serve como destino errado",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "tampao_errado": {
+      "nome": "Tampão pH 6,0",
+      "formula": "",
+      "pictogramas": [],
+      "palavra": "",
+      "fonte": "frasco trocado, para o erro de pH",
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "A cor conta moléculas",
+        "curto": "pNPP é incolor. Sem o fosfato, vira p-nitrofenolato, amarelo.",
+        "texto": "A fosfatase alcalina corta o fosfato do pNPP:\n$$\\ce{O2N-C6H4-OPO3^2- + H2O ->[fosfatase] O2N-C6H4-O- + HPO4^2- + H+}$$\nO p-nitrofenolato absorve em 405 nm, e o pNPP quase não. Cada micromol por litro soma 0,0185 na absorbância:\n$$v = \\frac{\\Delta A/\\Delta t}{\\varepsilon\\, b}$$\nEm pH 9,8 o produto está todo na forma amarela, porque o p$K_a$ do p-nitrofenol é 7,15.",
+        "fonte": "ε: PMC7569297; pKa: CRC-84",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Michaelis–Menten",
+        "curto": "Muito substrato: a enzima satura. Kₘ é o [S] da metade de Vmáx.",
+        "texto": "Com pouco substrato, dobrar $[S]$ quase dobra a velocidade. Com muito, todos os sítios já estão ocupados:\n$$v_0 = \\frac{V_{máx}[S]}{K_m + [S]}$$\nQuando $[S] = K_m$, a conta dá $v_0 = V_{máx}/2$. É assim que se lê $K_m$ na curva.",
+        "fonte": "Lehninger-7, p. 202–204",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Duplo recíproco",
+        "curto": "1/v₀ contra 1/[S] vira reta. No eixo vertical, ela marca 1/Vmáx.",
+        "texto": "Invertendo os dois lados da equação:\n$$\\frac{1}{v_0} = \\frac{K_m}{V_{máx}}\\,\\frac{1}{[S]} + \\frac{1}{V_{máx}}$$\nÉ o gráfico de Lineweaver–Burk. Bom para comparar inibidores no olho, mas ruim para ajustar: os pontos de $[S]$ baixo, os mais incertos, mandam na reta. Por isso aqui os valores saem do ajuste na hipérbole.",
+        "fonte": "Lehninger-7, Recuadro 6-1, p. 204",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Inibidor competitivo",
+        "curto": "Disputa o mesmo sítio. Kₘ aparente sobe; Vmáx fica.",
+        "texto": "O fosfato ocupa o lugar do substrato e sai de novo:\n$$v_0 = \\frac{V_{máx}[S]}{\\alpha K_m + [S]} \\qquad \\alpha = 1 + \\frac{[I]}{K_I}$$\nCom muito $[S]$, o substrato ganha a disputa e a velocidade chega ao mesmo $V_{máx}$. No duplo recíproco, as retas se cruzam no eixo vertical.\nNa enzima real o fosfato tem também um pequeno efeito em $V_{máx}$; aqui ele não entra.",
+        "fonte": "Lehninger-7, p. 210–212; Fernley e Walker, Biochem. J. 1967, 104, 1011 (resumo)",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-inicio",
+        "tipo": "metodologia",
+        "pergunta": "Por que usar só o começo do traço para tirar a velocidade?",
+        "cenarios": [
+          {
+            "texto": "Porque só no começo [S] ainda é o que você pipetou.",
+            "correto": true,
+            "porque": "Depois, o substrato cai e a reação perde velocidade. O fosfato que se forma também atrapalha um pouco."
+          },
+          {
+            "texto": "Porque a enzima se gasta ao reagir.",
+            "correto": false,
+            "porque": "Enzima é catalisador: sai igual de cada volta. O que se gasta é o substrato."
+          },
+          {
+            "texto": "Porque o aparelho só mede bem no primeiro minuto.",
+            "correto": false,
+            "porque": "O aparelho lê a qualquer hora. A limitação dele é a absorbância alta, não o tempo."
+          }
+        ],
+        "explicacao": "A equação de Michaelis–Menten liga v₀ ao [S] inicial. Se o trecho escolhido for longo, a inclinação já é a de um [S] menor."
+      },
+      {
+        "id": "t-cruzam",
+        "tipo": "teoria",
+        "pergunta": "Por que as duas retas do duplo recíproco se cruzam no eixo vertical?",
+        "cenarios": [
+          {
+            "texto": "Com [S] sem limite, o substrato ocupa todos os sítios, com ou sem fosfato.",
+            "correto": true,
+            "porque": "O eixo vertical é 1/[S] = 0, ou seja, [S] infinito. Ali as duas séries têm o mesmo Vmáx."
+          },
+          {
+            "texto": "O fosfato destrói parte da enzima.",
+            "correto": false,
+            "porque": "Aí Vmáx cairia e as retas cortariam o eixo em alturas diferentes."
+          },
+          {
+            "texto": "É coincidência deste conjunto de volumes.",
+            "correto": false,
+            "porque": "Mude os volumes e o cruzamento continua lá. Ele vem de a disputa ser pelo mesmo sítio."
+          }
+        ],
+        "explicacao": "Mesmo Vmáx e Kₘ aparente maior: é a assinatura da inibição competitiva."
+      },
+      {
+        "id": "m-baixo",
+        "tipo": "metodologia",
+        "pergunta": "E se todas as cubetas tivessem [S] bem acima de Kₘ?",
+        "cenarios": [
+          {
+            "texto": "Vmáx sairia bem, mas Kₘ ficaria no escuro.",
+            "correto": true,
+            "porque": "Nesse trecho a curva é quase um patamar. Muitos valores de Kₘ passam igualmente bem pelos pontos."
+          },
+          {
+            "texto": "Melhor ainda: velocidades maiores, menos erro.",
+            "correto": false,
+            "porque": "Cada ponto fica preciso, mas todos dizem a mesma coisa. Falta a parte da curva que muda."
+          },
+          {
+            "texto": "Nada muda, porque Kₘ é uma constante.",
+            "correto": false,
+            "porque": "A constante não muda, mas a sua chance de medi-la sim."
+          }
+        ],
+        "explicacao": "Para achar Kₘ é preciso ter pontos dos dois lados dele. Por isso a série vai de cerca de 0,2 a 10 vezes Kₘ."
+      }
+    ]
+  }
+}

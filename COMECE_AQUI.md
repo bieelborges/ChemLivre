@@ -9,7 +9,7 @@
 - [ ] **Ligar a conta:** os 7 passos de `docs/planos/SUPABASE.md`, na ordem
 
 ## Conferir no navegador
-- [ ] Bancada nova, só no seu Mac até o próximo push: `/laboratorio/precipitacao-condutividade`
+- [ ] Bancadas novas, só no seu Mac até o próximo push: `/laboratorio/precipitacao-condutividade` e `/laboratorio/cinetica-enzimatica`
 - [ ] As 9 bancadas liberadas em 28/12: olhar com calma quando puder
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
 - [ ] Praticar em [Questões](https://chemlivre.com.br/questoes) e ver os acertos em [meu progresso](https://chemlivre.com.br/progresso)

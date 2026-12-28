@@ -36,6 +36,7 @@ export const gruposLaboratorio = [
     cor: 'acidos',
     bancadas: [
       { slug: 'titulacao-glicina', fig: 'phmetro', titulo: 'Titulação da glicina', resumo: 'Ache os dois pKa e o pH em que a carga some.', usa: 'Bureta, pHmetro, eletroforese' },
+      { slug: 'cinetica-enzimatica', fig: 'espectrofotometro', titulo: 'Cinética enzimática', resumo: 'Siga a cor amarela e meça Kₘ, Vmáx e o efeito do fosfato.', usa: 'Espectrofotômetro, micropipeta', emBreve: true },
     ],
   },
   {
