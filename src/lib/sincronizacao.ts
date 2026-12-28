@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { mesclarDias, mesclarProgresso } from './mescla-progresso';
 import { CHAVE_DIAS, CHAVE_PROGRESSO, armazemPadrao, gravarDias, gravarProgresso, lerDias, lerProgresso, MAX_DIAS, type ProgressoModulo } from './progresso';
+import { CHAVE_RESPOSTAS, gravarRespostas, lerRespostas, mesclarRespostas, normalizar } from './respostas';
 import { supabase, temSessaoGuardada } from './supabase';
 
 export const CHAVE_DONO = 'chemlivre:dono';
@@ -35,12 +36,13 @@ export function donoAtual(a: Armazem | null = armazemPadrao()): string | null {
 function limpar(a: Armazem): void {
   a.removeItem(CHAVE_PROGRESSO);
   a.removeItem(CHAVE_DIAS);
+  a.removeItem(CHAVE_RESPOSTAS);
   a.removeItem(CHAVE_DONO);
 }
 
 /** Lança se não couber: nesse caso nada é apagado. */
 function guardarNaGaveta(uid: string, a: Armazem): void {
-  a.setItem(CHAVE_GAVETA + uid, JSON.stringify({ progresso: lerProgresso(a), dias: lerDias(a) }));
+  a.setItem(CHAVE_GAVETA + uid, JSON.stringify({ progresso: lerProgresso(a), dias: lerDias(a), respostas: lerRespostas(a) }));
 }
 
 /** Deixa no aparelho só o progresso de `uid`. O que ainda não tinha dono passa a ser dele. */
@@ -53,7 +55,7 @@ export function assumirDono(uid: string, a: Armazem): void {
   }
   const bruto = a.getItem(CHAVE_GAVETA + uid);
   if (bruto) {
-    let g: { progresso?: ProgressoModulo[]; dias?: string[] } = {};
+    let g: { progresso?: ProgressoModulo[]; dias?: string[]; respostas?: unknown } = {};
     try {
       g = JSON.parse(bruto) ?? {};
     } catch {
@@ -61,7 +63,7 @@ export function assumirDono(uid: string, a: Armazem): void {
     }
     const p = Array.isArray(g.progresso) ? g.progresso : [];
     const d = Array.isArray(g.dias) ? g.dias : [];
-    const guardou = gravarProgresso(mesclarProgresso(lerProgresso(a), p).lista, a) && gravarDias(mesclarDias(lerDias(a), d).lista, a);
+    const guardou = gravarProgresso(mesclarProgresso(lerProgresso(a), p).lista, a) && gravarDias(mesclarDias(lerDias(a), d).lista, a) && gravarRespostas(mesclarRespostas(lerRespostas(a), normalizar(g.respostas)), a);
     if (!guardou) throw new Error('armazenamento cheio');
   }
   a.setItem(CHAVE_DONO, uid);
@@ -71,7 +73,9 @@ export function assumirDono(uid: string, a: Armazem): void {
 /** Ao sair: tira o progresso da conta deste aparelho. O que não chegou ao servidor fica na gaveta do dono. */
 export function encerrarDono(uid: string, a: Armazem, tudoNaConta: boolean): void {
   if (donoAtual(a) !== uid) return;
-  if (!tudoNaConta) guardarNaGaveta(uid, a);
+  // As respostas das questões ainda não vão para a conta: sem a gaveta, sair apagaria todas.
+  const { log, salvas } = lerRespostas(a);
+  if (!tudoNaConta || log.length || salvas.length) guardarNaGaveta(uid, a);
   limpar(a);
 }
 

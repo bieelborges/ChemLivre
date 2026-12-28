@@ -16,7 +16,7 @@ const assunto = encodeURIComponent('Chem Livre: meus dados');
     <h2>Sem conta</h2>
     <p>
       Neste aparelho ficam guardados, no próprio navegador: o tema (claro ou escuro), os módulos que você marcou ou desmarcou como estudados
-      e quando, os dias de estudo (dias em que marcou algum módulo), a última trilha que você salvou a partir de uma ementa e as palavras que você
+      e quando, os dias de estudo (dias em que marcou um módulo ou respondeu a uma questão), as respostas das questões (certa ou errada, quando e com quantas dicas) e as questões salvas, a última trilha que você salvou a partir de uma ementa e as palavras que você
       mais usa na busca do site (para sugerir primeiro). Nada disso é
       enviado a servidor. Limpar os dados do site no navegador apaga tudo.
     </p>
@@ -25,7 +25,7 @@ const assunto = encodeURIComponent('Chem Livre: meus dados');
     {!contaDisponivel() && <p>A conta ainda não está ativa. Quando estiver, vai funcionar assim:</p>}
     <ul>
       <li><strong>O que guardamos:</strong> seu e-mail (para enviar o código e o link de acesso), a data de criação da conta, os módulos marcados ou desmarcados com a data e a hora, e os dias de estudo (só a data). Para manter a sessão, o serviço de contas também registra data, endereço IP e navegador de cada acesso.</li>
-      <li><strong>O que não vai para a conta:</strong> o tema, as buscas e a trilha feita a partir de uma ementa ficam só no aparelho.</li>
+      <li><strong>O que não vai para a conta:</strong> o tema, as buscas, as respostas das questões, as questões salvas e a trilha feita a partir de uma ementa ficam só no aparelho.</li>
       <li><strong>Onde:</strong> em um banco de dados do serviço Supabase; os e-mails de acesso são enviados pelo serviço Resend. Cada pessoa só consegue ler e alterar o próprio progresso.</li>
       <li><strong>Neste aparelho:</strong> enquanto você está conectado, a sua sessão (com o e-mail) fica guardada neste navegador. Ao entrar, o progresso que já estava aqui passa para a sua conta. Ao sair, ele é retirado do aparelho; se algo ainda não tiver chegado à conta, fica guardado aqui até você entrar de novo. O progresso de duas contas nunca é misturado.</li>
       <li><strong>Para quê:</strong> só para você entrar e ver o seu progresso em qualquer aparelho. Não vendemos dados, não os usamos para outra coisa, e não há anúncios.</li>

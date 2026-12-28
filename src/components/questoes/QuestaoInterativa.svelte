@@ -5,6 +5,8 @@
   // cuida só da interação: responder, verificar, dicas e resolução.
   // As dicas vêm do tutor (src/lib/tutor.ts), uma de cada vez.
   // ============================================================
+  import { onMount } from 'svelte';
+  import { alternarSalva, estaSalva, registrarResposta } from '../../lib/respostas';
   import { proximaDica } from '../../lib/tutor';
 
   type Alt = { html: string; correta: boolean; porque: string };
@@ -20,8 +22,10 @@
     numero?: number;
     html: { enunciado: string; dicas: string[]; resolucao: string };
     detalhes: Detalhes;
+    /** Avisa o resultado da primeira tentativa (página de praticar). */
+    aoResponder?: (certa: boolean) => void;
   }
-  let { id, numero, html, detalhes }: Props = $props();
+  let { id, numero, html, detalhes, aoResponder }: Props = $props();
 
   // ---------- estado comum ----------
   let resultado = $state<'certo' | 'errado' | null>(null);
@@ -29,6 +33,17 @@
   let explicacao = $state(''); // HTML: por que errou (ou acertou)
   let dicasVistas = $state<string[]>([]);
   let verResolucao = $state(false);
+  let salva = $state(false);
+  onMount(() => void (salva = estaSalva(id)));
+  // Só a primeira tentativa entra no histórico; quem abriu a resolução antes já sabia a resposta.
+  let jaContou = false;
+  let viuResolucao = false;
+  function contar(certa: boolean) {
+    if (jaContou || viuResolucao) return;
+    jaContou = true;
+    registrarResposta(id, certa, dicasVistas.length);
+    aoResponder?.(certa);
+  }
   // svelte-ignore state_referenced_locally
   const tutor = { id, dicas: html.dicas };
   function pedirDica() {
@@ -95,6 +110,7 @@
       resultado = errados === 0 ? 'certo' : 'errado';
       explicacao = errados === 0 ? '' : `${errados} lacuna(s) ainda não estão certas.`;
     }
+    contar(resultado === 'certo');
   }
   const podeVerificar = $derived(
     detalhes.tipo === 'multipla'
@@ -207,9 +223,10 @@
     <button type="button" class="botao botao-secundario" onclick={pedirDica} disabled={acabaramDicas}>
       {dicasVistas.length === 0 ? 'Pedir uma dica' : acabaramDicas ? 'Sem mais dicas' : 'Outra dica'}
     </button>
-    <button type="button" class="botao botao-secundario" onclick={() => (verResolucao = !verResolucao)}>
+    <button type="button" class="botao botao-secundario" onclick={() => ((verResolucao = !verResolucao), (viuResolucao = true))}>
       {verResolucao ? 'Esconder resolução' : 'Ver resolução'}
     </button>
+    <button type="button" class="botao botao-secundario" aria-pressed={salva} onclick={() => (salva = alternarSalva(id))}>{salva ? '✓ Salva' : 'Salvar'}</button>
   </div>
 
   <div aria-live="polite">

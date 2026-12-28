@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { alternarSalva, lerRespostas, registrarResposta } from './respostas';
 import { estaConcluido, lerDias, lerProgresso, marcarConcluido, type ProgressoModulo } from './progresso';
 import { CHAVE_GAVETA, donoAtual, encerrarDono, sincronizar, sincronizarCom, type Servidor } from './sincronizacao';
 
@@ -138,5 +139,22 @@ describe('duas pessoas no mesmo navegador', () => {
     expect(await sincronizarCom(bia.s, 'bia', cheio)).toBe('falhou');
     expect(estaConcluido('x', a)).toBe(true);
     expect(donoAtual(a)).toBe('ana');
+  });
+});
+
+describe('respostas das questões e troca de conta', () => {
+  it('ao sair, as respostas somem do aparelho e voltam só para a mesma pessoa', async () => {
+    const [a, ana, bia] = [armazem(), servidor(), servidor()];
+    registrarResposta('q1', false, 0, a, dia(27));
+    alternarSalva('q1', a);
+    expect(await sincronizarCom(ana.s, 'ana', a)).toBe('ok');
+    encerrarDono('ana', a, true);
+    expect(lerRespostas(a)).toEqual({ log: [], salvas: [] });
+    await sincronizarCom(bia.s, 'bia', a);
+    expect(lerRespostas(a).log).toEqual([]);
+    registrarResposta('q2', true, 0, a, dia(28));
+    await sincronizarCom(ana.s, 'ana', a);
+    expect(lerRespostas(a).log.map((r) => r.q)).toEqual(['q1']);
+    expect(lerRespostas(a).salvas).toEqual(['q1']);
   });
 });
