@@ -76,7 +76,6 @@
           </li>
         {/each}
       </ul>
-      <p class="legenda">{t.feitos} de {t.modulos.length} módulos</p>
     </li>
   {/each}
 </ul>
@@ -113,6 +112,5 @@
   .quadros a { display: grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 var(--espaco-1); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-sm, 6px); font-size: var(--tamanho-legenda); font-weight: 600; color: var(--texto-secundario); text-decoration: none; }
   .quadros a:hover { border-color: var(--area, var(--destaque)); }
   .quadros a.feito { background: var(--area, var(--destaque)); border-color: var(--area, var(--destaque)); color: var(--superficie); }
-  .cartao .legenda { margin: 0; }
   @media (prefers-reduced-motion: no-preference) { .barra span { transition: width 300ms ease; } }
 </style>

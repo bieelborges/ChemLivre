@@ -31,8 +31,8 @@ const chaves = modulos.map((m) => `${rota}/${m.id}`);
         {disponiveis === 0 ? ' Os primeiros estão em preparação.' : ` ${disponiveis} já disponíveis.`}
       </p>
       <div class="progresso" data-progresso={JSON.stringify(chaves)}>
-        <div class="trilho" role="progressbar" aria-label="Seu progresso nesta trilha" aria-valuemin="0" aria-valuemax={modulos.length} aria-valuenow="0"><span></span></div>
-        <p class="legenda" data-texto-progresso>0 de {modulos.length} estudados</p>
+        <div class="trilho" role="progressbar" aria-label="Seu progresso nesta trilha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        <p class="legenda" data-texto-progresso>0% estudado</p>
       </div>
     </header>
 
@@ -62,9 +62,10 @@ const chaves = modulos.map((m) => `${rota}/${m.id}`);
     const feitos = new Set(lerProgresso().filter((p) => p.concluido).map((p) => p.modulo));
     const n = chaves.filter((c) => feitos.has(c)).length;
     const barra = caixa.querySelector<HTMLElement>('[role=progressbar]')!;
-    barra.setAttribute('aria-valuenow', String(n));
-    barra.querySelector<HTMLElement>('span')!.style.width = `${(100 * n) / chaves.length}%`;
-    caixa.querySelector('[data-texto-progresso]')!.textContent = `${n} de ${chaves.length} estudados`;
+    const pct = Math.round((100 * n) / chaves.length);
+    barra.setAttribute('aria-valuenow', String(pct));
+    barra.querySelector<HTMLElement>('span')!.style.width = `${pct}%`;
+    caixa.querySelector('[data-texto-progresso]')!.textContent = `${pct}% estudado`;
   }
   mostrar();
   window.addEventListener('pageshow', mostrar); // voltou de um módulo pelo botão do navegador
