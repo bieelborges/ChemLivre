@@ -1,0 +1,310 @@
+{
+  "_leia": "Dados da bancada de cinética: relógio iodeto–persulfato, ordens de reação, energia de ativação (Arrhenius) e parâmetros de Eyring.",
+  "fonte_geral": "roteiro do MIT (LibreTexts); Ahmed e col., 1979; B. Burns, tese, Oregon State University, 1965; Atkins e de Paula, Physical Chemistry, 8ª ed., cap. 22 e 24",
+  "revisao": "ia",
+  "literatura": {
+    "k0": {
+      "valor_L_mol_s": 0.00128,
+      "faixa": [
+        0.00126,
+        0.0013
+      ],
+      "condicao": "em água, extrapolado a força iônica zero",
+      "fonte": "B. Burns, tese de mestrado, Oregon State University, 1965, p. 55 (reúne quatro trabalhos): https://ir.library.oregonstate.edu/downloads/xk81jp68m",
+      "revisao": "ia"
+    },
+    "Ea": {
+      "valor_kJ_mol": 51.39,
+      "condicao": "força iônica 0,215",
+      "fonte": "Ahmed, Uddin e Jafri, Pakistan J. Sci. Ind. Res. 1979, 22 (3), 128–130, Tabela 3: https://pjsir.org/multidisciplinary-archive/Volume%2022%201979/Issue%203/Article%203%20Vol%2022%20Issue%203%201978.pdf",
+      "revisao": "ia"
+    },
+    "dH_ativacao": {
+      "valor_kJ_mol": 48.91,
+      "condicao": "força iônica 0,215",
+      "fonte": "Ahmed, Uddin e Jafri, Pakistan J. Sci. Ind. Res. 1979, 22 (3), 128–130, Tabela 3: https://pjsir.org/multidisciplinary-archive/Volume%2022%201979/Issue%203/Article%203%20Vol%2022%20Issue%203%201978.pdf",
+      "revisao": "ia"
+    },
+    "efeito_salino": {
+      "coeficiente": 1.02,
+      "texto": "log k = log k₀ + 1,02·z_A·z_B·√μ (lei-limite); a simulação usa √μ/(1+√μ), que vale até forças iônicas maiores",
+      "fonte": "Ahmed e col., 1979, Eq. 1; Atkins, Physical Chemistry, 8ª ed., cap. 24",
+      "revisao": "ia"
+    },
+    "constantes": {
+      "R": 8.31447,
+      "kB": 1.38065e-23,
+      "h": 6.62607e-34,
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., Tab. 1.2, p. 9",
+      "revisao": "ia"
+    },
+    "E0_persulfato": {
+      "valor_V": 2.01,
+      "fonte": "CRC Handbook, 84ª ed., p. 1221 do PDF",
+      "revisao": "ia"
+    },
+    "solucoes": {
+      "texto": "KI 0,2 mol/L; KCl 0,2 mol/L; K₂S₂O₈ 0,1 mol/L; K₂SO₄ 0,1 mol/L; Na₂S₂O₃ 4,0×10⁻³ mol/L; 25 mL no total, com 5 mL de tiossulfato",
+      "fonte": "LibreTexts, MIT Labs, Lab 3, 1 (The Iodine Clock Reaction): https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/MIT_Labs/Lab_3%3A_Chemical_Kinetics/1_-_The_Iodine_Clock_Reaction",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: ritmo do banho, incerteza do tempo, atraso da mão e tempo de tela de cada corrida.",
+    "fonte": "escolhas do site sobre o roteiro do MIT",
+    "revisao": "ia",
+    "C_KI": 0.2,
+    "C_K2S2O8": 0.1,
+    "C_tio": 0.004,
+    "V_total_mL": 25,
+    "V_parte_mL": 10,
+    "V_tio_mL": 5,
+    "V_opcoes_mL": [
+      2.5,
+      5,
+      7.5,
+      10
+    ],
+    "V_padrao_mL": 5,
+    "T_sala_C": 22,
+    "T_min_C": 10,
+    "T_max_C": 50,
+    "dif_T_max_C": 0.2,
+    "ruido_tempo": 0.008,
+    "atraso_mao_s": [
+      0.1,
+      0.35
+    ],
+    "tau_s": 1.2,
+    "folga_ms": 4000,
+    "tela_base_ms": 2600,
+    "tela_por_s_ms": 28,
+    "tela_max_ms": 12000,
+    "T_pedidas_C": [
+      22,
+      15,
+      30,
+      37,
+      45
+    ],
+    "n_temperaturas": 5,
+    "faixa_minima_C": 25,
+    "tolerancia_reta": 0.06,
+    "tolerancia_altura": 0.1
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "azul",
+        "nome": "iodo com amido e sobra de persulfato",
+        "tratamento": "gotejar tiossulfato até o azul sumir; depois, bombona de aquosos inorgânicos",
+        "fonte": "redução de I₂ por S₂O₃²⁻; destino escolhido pelo site",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação da substância pura, conferida no PubChem (seção GHS) em 28/12/2026; as soluções são diluídas. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "KI 0,2 mol/L",
+        "formula": "KI",
+        "cid": 4875,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4875#section=GHS-Classification",
+        "pictogramas": [
+          "GHS08"
+        ],
+        "palavra": "Perigo",
+        "frases": "sólido: H372 em parte dos registros (exposição repetida)"
+      },
+      {
+        "nome": "K₂S₂O₈ 0,1 mol/L",
+        "formula": "K2S2O8",
+        "cid": 24412,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24412#section=GHS-Classification",
+        "pictogramas": [
+          "GHS03",
+          "GHS07",
+          "GHS08"
+        ],
+        "palavra": "Perigo",
+        "frases": "sólido: H272 (oxidante), H302, H315, H317, H319, H334 e H335"
+      },
+      {
+        "nome": "Na₂S₂O₃ 0,0040 mol/L",
+        "formula": "Na2S2O3",
+        "cid": 24477,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24477#section=GHS-Classification",
+        "pictogramas": [],
+        "palavra": "",
+        "frases": "sem classificação na maioria dos registros"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/banhoTermostatico.ts).",
+    "revisao": "ia",
+    "sais": {
+      "nome": "KCl e K₂SO₄",
+      "formula": "sais inertes",
+      "pictogramas": [],
+      "palavra": "",
+      "fonte": "frasco genérico",
+      "revisao": "ia"
+    },
+    "amido": {
+      "nome": "Amido 1%",
+      "formula": "(C6H10O5)n",
+      "pictogramas": [],
+      "palavra": "",
+      "fonte": "frasco genérico",
+      "revisao": "ia"
+    },
+    "banho": {
+      "largura_cm": 34,
+      "profundidade_cm": 22,
+      "altura_cm": 15,
+      "fonte": "banho termostático genérico, com controlador digital",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "bequer": {
+      "diametro_mm": 42,
+      "altura_max_mm": 60,
+      "parede_min_mm": 0.8,
+      "fonte": "ISO 3819 (béquer forma baixa, 50 mL)",
+      "revisao": "ia"
+    },
+    "residuo": {
+      "diametro_mm": 90,
+      "altura_max_mm": 125,
+      "parede_min_mm": 1.3,
+      "fonte": "ISO 3819 (béquer forma baixa, 600 mL)",
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "O que o relógio mede",
+        "curto": "O azul só aparece quando o tiossulfato acaba. Menos tempo, mais velocidade.",
+        "texto": "Duas reações correm juntas. A lenta forma iodo:\n$$\\ce{S2O8^2- + 2 I- -> 2 SO4^2- + I2}$$\nA rápida consome esse iodo na hora:\n$$\\ce{I2 + 2 S2O3^2- -> 2 I- + S4O6^2-}$$\nQuando o tiossulfato acaba, o iodo sobra e o amido fica azul. Como a dose de tiossulfato é sempre a mesma:\n$$v = \\frac{[\\ce{S2O3^2-}]_0}{2\\,\\Delta t}$$",
+        "fonte": "LibreTexts, MIT Labs, Lab 3",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "A reta de Arrhenius",
+        "curto": "ln k contra 1/T: a inclinação dá a energia de ativação.",
+        "texto": "A constante de velocidade cresce depressa com a temperatura:\n$$\\ln k = \\ln A - \\frac{E_a}{R}\\,\\frac{1}{T}$$\nNo gráfico de $\\ln k$ contra $1/T$, a inclinação é $-E_a/R$. Reta íngreme quer dizer barreira alta: a reação sente mais a temperatura.",
+        "fonte": "Atkins, Physical Chemistry, 8ª ed., Eq. 22.29, p. 807",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "A reta de Eyring",
+        "curto": "ln(k/T) contra 1/T: entalpia e entropia para chegar ao topo.",
+        "texto": "A teoria do estado de transição separa a barreira em duas partes:\n$$\\ln\\frac{k}{T} = \\ln\\frac{k_B}{h} + \\frac{\\Delta^\\ddagger S^\\circ}{R} - \\frac{\\Delta^\\ddagger H^\\circ}{R}\\,\\frac{1}{T}$$\nA inclinação dá $\\Delta^\\ddagger H^\\circ$; o ponto onde a reta corta o eixo dá $\\Delta^\\ddagger S^\\circ$. Em solução, $E_a = \\Delta^\\ddagger H^\\circ + RT$.",
+        "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 882–884",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Força iônica",
+        "curto": "Dois ânions se repelem. Mais sal em volta, menos repulsão, reação mais rápida.",
+        "texto": "$\\ce{S2O8^2-}$ e $\\ce{I-}$ têm cargas de mesmo sinal. Íons de sal em volta blindam essa repulsão e aceleram a reação:\n$$\\log k = \\log k_0 + 1{,}02\\,z_A z_B \\sqrt{\\mu}$$\nPor isso, quando sai KI entra KCl, e quando sai $\\ce{K2S2O8}$ entra $\\ce{K2SO4}$: a força iônica fica igual em todas as corridas.",
+        "fonte": "Ahmed e col., Pakistan J. Sci. Ind. Res. 1979, 22, 128, Eq. 1",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-tio",
+        "tipo": "metodologia",
+        "pergunta": "Por que a dose de tiossulfato é pequena e sempre igual?",
+        "cenarios": [
+          {
+            "texto": "Para o azul marcar sempre o mesmo avanço da reação.",
+            "correto": true,
+            "porque": "Em toda corrida, o relógio para quando a mesma quantidade de iodo se formou. Aí o tempo compara velocidades."
+          },
+          {
+            "texto": "Para a reação ficar mais lenta.",
+            "correto": false,
+            "porque": "O tiossulfato não entra na etapa lenta. Ele só recolhe o iodo."
+          },
+          {
+            "texto": "Para o azul ficar mais forte.",
+            "correto": false,
+            "porque": "A cor depende do amido e do iodo que sobra, não da dose de tiossulfato."
+          }
+        ],
+        "explicacao": "Aqui, até o azul, só 2% do persulfato se gasta na mistura padrão. As concentrações quase não mudam, e a velocidade medida é a do início."
+      },
+      {
+        "id": "t-entropia",
+        "tipo": "teoria",
+        "pergunta": "Dois ânions se juntam no estado de transição. O Δ‡S° é positivo ou negativo?",
+        "cenarios": [
+          {
+            "texto": "Negativo.",
+            "correto": true,
+            "porque": "Duas espécies viram uma, e a carga 3− junta organiza mais a água em volta."
+          },
+          {
+            "texto": "Positivo.",
+            "correto": false,
+            "porque": "Seria assim se algo se soltasse no topo da barreira. Aqui as espécies se unem."
+          },
+          {
+            "texto": "Zero, porque a carga total não muda.",
+            "correto": false,
+            "porque": "A carga total é a mesma, mas concentrada num só lugar ela prende mais a água."
+          }
+        ],
+        "explicacao": "Os valores usados aqui dão Δ‡S° perto de −124 J K⁻¹ mol⁻¹. É parte do motivo de a reação ser lenta, mesmo com barreira moderada."
+      },
+      {
+        "id": "m-frio",
+        "tipo": "metodologia",
+        "pergunta": "Você marca 45 °C, mas as soluções ainda estão a 28 °C. O que acontece com a energia de ativação?",
+        "cenarios": [
+          {
+            "texto": "Sai menor que a real.",
+            "correto": true,
+            "porque": "O ponto mais quente fica baixo demais, a reta deita e a inclinação encolhe."
+          },
+          {
+            "texto": "Sai maior que a real.",
+            "correto": false,
+            "porque": "Isso aconteceria se o ponto frio é que estivesse baixo demais."
+          },
+          {
+            "texto": "Não muda, só o A muda.",
+            "correto": false,
+            "porque": "O A mudaria sozinho se todos os pontos descessem juntos. Aqui desce só um."
+          }
+        ],
+        "explicacao": "Um ponto na ponta da reta puxa muito a inclinação. Por isso vale esperar o termômetro da solução, não o do banho."
+      }
+    ]
+  }
+}

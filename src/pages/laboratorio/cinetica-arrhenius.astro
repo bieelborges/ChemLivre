@@ -1,0 +1,36 @@
+---
+// cinetica-arrhenius.astro — bancada de Físico-Química: relógio iodeto–persulfato, ordens e energia de ativação.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaArrhenius from '../../components/lab/bancada/BancadaArrhenius.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Cinética: o relógio de iodo e a energia de ativação" descricao="Meça o tempo até o azul em várias misturas e temperaturas, ache as ordens de reação e a energia de ativação.">
+  <div class="container pagina">
+  <h1>Cinética: o relógio de iodo e a energia de ativação</h1>
+  <p class="texto">A mistura fica incolor e, de repente, azul. O tempo até a virada mede a velocidade; repetido em cinco temperaturas, mede a barreira que a reação precisa vencer.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaArrhenius client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/cinetica-arrhenius.json</code> (<code>revisao: ia</code>): energia de ativação de Ahmed e col. (1979), constante de velocidade em água reunida por Burns (1965), soluções do roteiro do MIT no LibreTexts, equações de Atkins (8ª ed., cap. 22 e 24). O ritmo do banho, a incerteza dos tempos e o atraso da mão são simulados, com valores escolhidos pelo site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

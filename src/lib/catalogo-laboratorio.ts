@@ -46,6 +46,7 @@ export const gruposLaboratorio = [
     bancadas: [
       { slug: 'calorimetria-neutralizacao', fig: 'calorimetro', titulo: 'Calor da neutralização', resumo: 'Meça o que o copo absorve e o calor por mol de dois ácidos.', usa: 'Calorímetro de copos, termômetro', emBreve: true },
       { slug: 'crioscopia', fig: 'calorimetro', titulo: 'Crioscopia', resumo: 'Congele um solvente com e sem soluto e ache a massa molar.', usa: 'Termômetro digital, balança, banho de gelo', emBreve: true },
+      { slug: 'cinetica-arrhenius', fig: 'sintese', titulo: 'Relógio de iodo', resumo: 'Pare o cronômetro no azul e ache as ordens e a energia de ativação.', usa: 'Banho termostático, cronômetro', emBreve: true },
     ],
   },
   {

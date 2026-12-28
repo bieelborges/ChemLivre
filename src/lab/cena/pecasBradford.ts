@@ -43,7 +43,7 @@ export function microtubos(): Peca & { setCheios(c: [boolean, boolean]): void } 
 }
 
 /** Cronômetro de mesa, com o mostrador em minutos. */
-export function cronometro([L, H, P]: number[]): Peca & { setMinutos(m: number | null): void } {
+export function cronometro([L, H, P]: number[]): Peca & { setMinutos(m: number | null): void; setTexto(t: string): void } {
   const grupo = new THREE.Group();
   const corpo = new THREE.Mesh(caixaArred(L, H, P, 0.7, 0.2), fosco('#f1f3f6', 0.45));
   const t = canvasTex(256, 128, () => {});
@@ -56,16 +56,17 @@ export function cronometro([L, H, P]: number[]): Peca & { setMinutos(m: number |
     grupo.add(b);
   });
   grupo.rotation.x = -0.14;
-  let visto: number | null | undefined;
-  const setMinutos = (m: number | null) => {
-    if (m === visto) return;
-    visto = m;
+  let visto = '';
+  const setTexto = (texto: string) => {
+    if (texto === visto) return;
+    visto = texto;
     const c = t.ctx;
     c.fillStyle = '#c9d6c4'; c.fillRect(0, 0, 256, 128);
     c.fillStyle = '#1c241d'; c.font = '700 76px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText(m === null ? '--:--' : `${String(m).padStart(2, '0')}:00`, 128, 68);
+    c.fillText(texto, 128, 68);
     t.tex.needsUpdate = true;
   };
+  const setMinutos = (m: number | null) => setTexto(m === null ? '--:--' : `${String(m).padStart(2, '0')}:00`);
   setMinutos(null);
-  return { grupo, alvos: { cronometro: grupo }, setMinutos };
+  return { grupo, alvos: { cronometro: grupo }, setMinutos, setTexto };
 }

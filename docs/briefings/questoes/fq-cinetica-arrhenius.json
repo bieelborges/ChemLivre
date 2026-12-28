@@ -74,5 +74,43 @@
       "referencia": "Atkins-FQ8 Cap. 22 p. 807–808 e Cap. 24 p. 883–884"
     },
     "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq1-q03",
+    "tipo": "multipla",
+    "modulo": "dinamica-de-reacao-eyring-e-catalise",
+    "enunciado": "Na bancada do relógio de iodo, um estudante mede k em cinco temperaturas, mas verte a mistura de 45 °C quando as soluções ainda estão a 28 °C. Ele marca o ponto em 45 °C. O que acontece com a energia de ativação lida no gráfico de ln k contra 1/T?",
+    "alternativas": [
+      {
+        "texto": "Sai menor que a real.",
+        "correta": true,
+        "porque": "Correta: a 28 °C a reação é mais lenta, então o ponto marcado em 45 °C fica baixo demais. Ele está na ponta quente da reta, que deita; a inclinação encolhe, e a energia de ativação com ela."
+      },
+      {
+        "texto": "Sai maior que a real.",
+        "correta": false,
+        "porque": "Incorreta: para a reta ficar mais em pé, o ponto quente teria de estar alto demais, ou o ponto frio baixo demais."
+      },
+      {
+        "texto": "Não muda; só o fator pré-exponencial A muda.",
+        "correta": false,
+        "porque": "Incorreta: isso valeria se todos os pontos descessem juntos, na mesma distância. Aqui desce um só, na ponta da reta."
+      },
+      {
+        "texto": "Não muda, porque a energia de ativação não depende da temperatura.",
+        "correta": false,
+        "porque": "Incorreta: a barreira é mesmo a mesma, mas o que se lê é a inclinação da reta, e ela foi traçada com uma temperatura errada."
+      }
+    ],
+    "dicas": [
+      "Multiplique o módulo da inclinação (6,25 × 10³ K) por R = 8,3145 J K⁻¹ mol⁻¹.",
+      "Lembre da diferença entre ln k e ln(k/T) ao derivar em relação a 1/T."
+    ],
+    "resolucao": "Da reta ln k × (10³ K/T), E_a = 6,25 × 8,3145 kJ mol⁻¹ = 52,0 kJ mol⁻¹. Pela relação de Eyring em solução, Δ‡H° = E_a − RT = 52,0 − 2,48 = 49,5 kJ mol⁻¹ (Atkins-FQ8 Cap. 22.5 p. 808 e Cap. 24.5 p. 884).",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins-FQ8 Cap. 22 p. 807–808 e Cap. 24 p. 883–884"
+    },
+    "revisao": "ia"
   }
 ]
