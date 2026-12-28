@@ -56,7 +56,10 @@
         <line x1={262 + 5} y1={ym} x2={262 + 12} y2={ym} class="marca" />
         <rect x={262 + 14} y={ym - 10} width="48" height="20" rx="5" class={tc === m ? 'marca-on' : 'marca-off'} />
         <text x={262 + 38} y={ym + 4} text-anchor="middle" class="rot forte">{m} °C</text>
-        <rect x={262 - 10} y={ym - 13} width="76" height="26" class="toque" role="button" tabindex="0" aria-label={`Temperatura da água ${m} °C`} aria-pressed={tc === m} onclick={() => (setTc(m))} onkeydown={(ev) => ativar(ev, () => setTc(m))} />
+        <!-- toque: vão entre marcas; as pontas crescem para fora -->
+        {@const meio = (120 - 8) / TCS.length / 2}
+        {@const cima = k === TCS.length - 1 ? 31 : meio}
+        <rect x={262 - 10} y={ym - cima} width="76" height={cima + (k === 0 ? 31 : meio)} class="toque" role="button" tabindex="0" aria-label={`Temperatura da água ${m} °C`} aria-pressed={tc === m} onclick={() => (setTc(m))} onkeydown={(ev) => ativar(ev, () => setTc(m))} />
       {/each}
     </g>
     </svg>
@@ -75,7 +78,7 @@
       <rect x={PX(v)} y="44" width="8" height="60" class="pist" />
       <line x1={PX(v) + 8} y1="74" x2="300" y2="74" class="hst" />
       {#each VS as x (x)}<text x={PX(x)} y="116" text-anchor="middle" class="rot">{fmt(x, 1)} L</text>{/each}
-      <rect x={PX(v) - 14} y="40" width="36" height="68" class="toque" role="slider" tabindex="0" aria-label="Pistão: volume de 1 mol a 300 K" aria-valuemin={0.1} aria-valuemax={2} aria-valuenow={v} aria-valuetext={`${fmt(v, 1)} L`} onpointerdown={(e) => { preso = true; svgN?.setPointerCapture(e.pointerId); }} onkeydown={setas} />
+      <rect x={PX(v) - 17} y="40" width="43" height="68" class="toque" role="slider" tabindex="0" aria-label="Pistão: volume de 1 mol a 300 K" aria-valuemin={0.1} aria-valuemax={2} aria-valuenow={v} aria-valuetext={`${fmt(v, 1)} L`} onpointerdown={(e) => { preso = true; svgN?.setPointerCapture(e.pointerId); }} onkeydown={setas} />
       <!-- régua de Z -->
       <line x1="20" y1="160" x2="320" y2="160" class="regua" />
       <rect x="20" y="150" width={(largura / 100) * 300} height="20" class="zbar" />
@@ -92,7 +95,7 @@
 
 <style>
   .cs { display: grid; gap: var(--espaco-3); min-width: 0; }
-  .fig { width: 100%; max-width: 38rem; height: auto; touch-action: none; user-select: none; }
+  .fig { overflow: visible; width: 100%; max-width: 38rem; height: auto; touch-action: none; user-select: none; }
   .vidro { fill: var(--superficie); stroke: var(--texto); stroke-width: 1.5; }
   .bulbo { fill: var(--area); }
   .coluna { fill: var(--area); }

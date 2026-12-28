@@ -31,6 +31,7 @@
   .msg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .linha { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 3.5rem 1fr 3.5rem; gap: var(--espaco-2); align-items: center; font-size: var(--tamanho-rotulo); cursor: pointer; padding: 4px 0; min-height: 28px; }
+  @media (pointer: coarse) { .linha { min-height: 44px; } }
   .linha:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .linha[aria-pressed="true"] .preench { background: var(--destaque); }
   .trilho { position: relative; display: block; background: var(--area-suave); border-radius: 4px; height: 16px; }

@@ -69,7 +69,7 @@
       <rect x={10 + larguraCaixa} y="4" width="8" height={H - 8} class="pistao" />
       <line x1={18 + larguraCaixa} y1={H / 2} x2="296" y2={H / 2} class="haste" />
       {#each VOLS as x (x)}<text x={10 + (x / 40) * (W - 20)} y={H + 8} text-anchor="middle" class="rot">{x} L</text>{/each}
-      <rect x={larguraCaixa - 6} y="4" width="32" height={H - 8} class="toque" role="slider" tabindex="0" aria-label="Pistão: volume da câmara com 1,00 mol de gás" aria-valuemin={10} aria-valuemax={40} aria-valuenow={v} aria-valuetext={`${v} L`} onpointerdown={(e) => { preso = true; svgN.setPointerCapture(e.pointerId); }} onkeydown={setas} />
+      <rect x={Math.min(larguraCaixa - 18, 250)} y="4" width="56" height={H - 8} class="toque" role="slider" tabindex="0" aria-label="Pistão: volume da câmara com 1,00 mol de gás" aria-valuemin={10} aria-valuemax={40} aria-valuenow={v} aria-valuetext={`${v} L`} onpointerdown={(e) => { preso = true; svgN.setPointerCapture(e.pointerId); }} onkeydown={setas} />
     </g>
     <g>
       <rect x={316 - 5} y={40} width="10" height={130} rx="5" class="vidro" />
@@ -80,7 +80,10 @@
         <line x1={316 + 5} y1={ym} x2={316 + 12} y2={ym} class="marca" />
         <rect x={316 + 14} y={ym - 10} width="48" height="20" rx="5" class={t === m ? 'marca-on' : 'marca-off'} />
         <text x={316 + 38} y={ym + 4} text-anchor="middle" class="rot forte">{m} K</text>
-        <rect x={316 - 10} y={ym - 13} width="76" height="26" class="toque" role="button" tabindex="0" aria-label={`Temperatura ${m} K`} aria-pressed={t === m} onclick={() => (setT(m))} onkeydown={(ev) => ativar(ev, () => setT(m))} />
+        <!-- toque: vão entre marcas; as pontas crescem para fora -->
+        {@const meio = (130 - 8) / TEMPS.length / 2}
+        {@const cima = k === TEMPS.length - 1 ? 34 : meio}
+        <rect x={316 - 10} y={ym - cima} width="76" height={cima + (k === 0 ? 34 : meio)} class="toque" role="button" tabindex="0" aria-label={`Temperatura ${m} K`} aria-pressed={t === m} onclick={() => (setT(m))} onkeydown={(ev) => ativar(ev, () => setT(m))} />
       {/each}
     </g>
     <text x="10" y="228" class="rot">arraste o pistão ↔ · toque no termômetro</text>

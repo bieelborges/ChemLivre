@@ -76,9 +76,9 @@
       <rect x="40" y={Y(0)} width="118" height={Y(14) - Y(0)} class="faixa" />
       <line x1="36" y1={Y(pH)} x2="160" y2={Y(pH)} class="linha-ph" />
       <text x="162" y={Y(pH) + 3} class="mini forte">pH {n2(pH)}</text>
-      <rect x="36" y={Y(pH) - 10} width="160" height="20" class="toque" role="slider" tabindex="0" aria-label="Linha de pH: arraste ou use as setas" aria-valuemin={0} aria-valuemax={14} aria-valuenow={pH} aria-valuetext={`pH ${n2(pH)}`} onpointerdown={baixo} onkeydown={setas} />
+      <rect x="36" y={Y(pH) - 22.5} width="160" height="45" class="toque" role="slider" tabindex="0" aria-label="Linha de pH: arraste ou use as setas" aria-valuemin={0} aria-valuemax={14} aria-valuenow={pH} aria-valuetext={`pH ${n2(pH)}`} onpointerdown={baixo} onkeydown={setas} />
     {/if}
-    {#each ROT as x}
+    {#each ROT as x, i}
       {@const m = marcado(x.id)}
       <circle cx="40" cy={x.yp} r="4" class="ponto" class:on={!!m} />
       <line x1="44" y1={x.yp} x2="58" y2={x.yr} class="guia" />
@@ -89,7 +89,10 @@
       </g>
       {#if m}<text x="156" y={x.yr + 4} class="mini forte">{m}</text>{/if}
       {#if modo === 'equilibrio'}
-        <rect x="58" y={x.yr - 8} width="96" height="16" class="toque" role="button" tabindex="0" aria-label={`${x.texto}, pKa ${n2(x.pka)}${m ? `, marcado como ${m}` : ''}`} onclick={() => tocar(x.id)} onkeydown={(e) => ativar(e, () => tocar(x.id))} />
+        <!-- toque: metade do vão até cada rótulo vizinho (no máximo 44 px) -->
+        {@const topo = Math.max(x.yr - 22.5, i ? (ROT[i - 1].yr + x.yr) / 2 : 0)}
+        {@const fim = Math.min(x.yr + 22.5, i < ROT.length - 1 ? (x.yr + ROT[i + 1].yr) / 2 : 300)}
+        <rect x="58" y={topo} width="96" height={fim - topo} class="toque" role="button" tabindex="0" aria-label={`${x.texto}, pKa ${n2(x.pka)}${m ? `, marcado como ${m}` : ''}`} onclick={() => tocar(x.id)} onkeydown={(e) => ativar(e, () => tocar(x.id))} />
       {/if}
     {/each}
 
@@ -114,7 +117,7 @@
         <text x="272" y="214" text-anchor="middle" class="mini forte">O equilíbrio favorece…</text>
         {#each [[true, 'Produtos'], [false, 'Reagentes']] as [v, t], j}
           <g><rect x={202 + j * 72} y="222" width="66" height="26" rx="6" class="ficha grande" /><text x={235 + j * 72} y="239" text-anchor="middle" class="mini forte">{t}</text></g>
-          <rect x={200 + j * 72} y="216" width="70" height="38" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => (palpite = v as boolean)} onkeydown={(e) => ativar(e, () => (palpite = v as boolean))} />
+          <rect x={200 + j * 72} y="214" width="70" height="45" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => (palpite = v as boolean)} onkeydown={(e) => ativar(e, () => (palpite = v as boolean))} />
         {/each}
       {:else if eq}
         <text x="272" y="216" text-anchor="middle" class="mini forte">ΔpKa = {n2(eq.deltaPka)} · Keq = {sci(eq.keq)}</text>
@@ -123,7 +126,7 @@
     {:else}
       {#each PARES as x, k}
         <g class:marcada={p === k}><rect x="200" y={30 + k * 40} width="152" height="32" rx="6" class="ficha grande" /><text x="276" y={50 + k * 40} text-anchor="middle" class="mini forte">{x.rotulo.replace(' da base conjugada', '').replace(' que carrega a carga', ' com a carga')}</text></g>
-        <rect x="198" y={26 + k * 40} width="156" height="40" class="toque" role="button" tabindex="0" aria-label={`Critério: ${x.rotulo}`} aria-pressed={p === k} onclick={() => (p = k)} onkeydown={(e) => ativar(e, () => (p = k))} />
+        <rect x="198" y={k === 0 ? 22 : 26 + k * 40} width="156" height={k === 0 || k === PARES.length - 1 ? 45 : 40} class="toque" role="button" tabindex="0" aria-label={`Critério: ${x.rotulo}`} aria-pressed={p === k} onclick={() => (p = k)} onkeydown={(e) => ativar(e, () => (p = k))} />
       {/each}
       {#if forte && fraco}
         <text x="276" y="212" text-anchor="middle" class="mini forte">{forte.texto} é {sci(Math.pow(10, fraco.pka - forte.pka))} vezes</text>

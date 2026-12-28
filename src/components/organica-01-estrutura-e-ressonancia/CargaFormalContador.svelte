@@ -83,7 +83,7 @@
   <svg viewBox="0 0 360 290" role="group" aria-label={descricao}>
     {#each EX as x, k}
       <g class:marcada={e === k}><rect x={6 + k * 88} y="4" width="84" height="28" rx="6" class="ficha" /><text x={48 + k * 88} y="22" text-anchor="middle" class="rot">{CURTO[x.id] ?? x.texto}</text></g>
-      <rect x={6 + k * 88} y="0" width="84" height="36" class="toque" role="button" tabindex="0" aria-label={`Espécie ${x.texto}`} aria-pressed={e === k} onclick={() => escolher(k)} onkeydown={(ev) => ativar(ev, () => escolher(k))} />
+      <rect x={6 + k * 88} y="-4" width="84" height="46" class="toque" role="button" tabindex="0" aria-label={`Espécie ${x.texto}`} aria-pressed={e === k} onclick={() => escolher(k)} onkeydown={(ev) => ativar(ev, () => escolher(k))} />
     {/each}
 
     <rect x="2" y="42" width="356" height="178" rx="8" class="palco" />
@@ -115,14 +115,14 @@
         <circle cx={a.x + 14} cy={a.y - 14} r="9" class="selo" /><text x={a.x + 14} y={a.y - 10} text-anchor="middle" class="mini claro">{sinal(f)}</text>
       {/if}
       {#if pode}
-        <circle cx={a.x} cy={a.y} r="20" class="toque" role="button" tabindex="0" aria-label={`Átomo ${a.el}${k === sel ? ', escolhido' : ''}`} aria-pressed={k === sel} onclick={() => marcar(k)} onkeydown={(ev) => ativar(ev, () => marcar(k))} />
+        <circle cx={a.x} cy={a.y} r="22.5" class="toque" role="button" tabindex="0" aria-label={`Átomo ${a.el}${k === sel ? ', escolhido' : ''}`} aria-pressed={k === sel} onclick={() => marcar(k)} onkeydown={(ev) => ativar(ev, () => marcar(k))} />
       {/if}
     {/each}
 
     <text x="10" y="252" class="mini">Carga formal do {lw.atomos[sel].el} marcado?</text>
     {#each OPCOES as o, j}
       <g class:marcada={previu === o}><rect x={196 + j * 54} y="236" width="48" height="28" rx="6" class="ficha" /><text x={220 + j * 54} y="255" text-anchor="middle" class="rot">{sinal(o)}</text></g>
-      <rect x={194 + j * 54} y="230" width="52" height="40" class="toque" role="button" tabindex="0" aria-label={`Prever carga ${sinal(o)}`} aria-pressed={previu === o} onclick={() => (previu = o)} onkeydown={(ev) => ativar(ev, () => (previu = o))} />
+      <rect x={194 + j * 54} y="227" width="52" height="46" class="toque" role="button" tabindex="0" aria-label={`Prever carga ${sinal(o)}`} aria-pressed={previu === o} onclick={() => (previu = o)} onkeydown={(ev) => ativar(ev, () => (previu = o))} />
     {/each}
   </svg>
 
@@ -139,7 +139,7 @@
 
 <style>
   .cf { display: grid; gap: var(--espaco-3); min-width: 0; }
-  svg { width: 100%; height: auto; max-height: 440px; user-select: none; }
+  svg { overflow: visible; width: 100%; height: auto; max-height: 440px; user-select: none; }
   .palco { fill: var(--area-suave); stroke: var(--area); stroke-width: 2; }
   .lig { stroke: var(--texto); stroke-width: 2.5; }
   .lig.metade { stroke: var(--area); stroke-width: 5; stroke-linecap: round; }

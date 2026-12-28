@@ -113,7 +113,7 @@
           {@const ativa = pontaA === id}
           {@const util = cadeia ? id === cadeia[0] || id === cadeia[cadeia.length - 1] : true}
           <circle cx={a.x} cy={a.y} r="6" class={ativa ? 'ponto ativo' : util ? 'ponto' : 'ponto apagado'} />
-          <circle cx={a.x} cy={a.y} r="18" class="toque" role="button" tabindex="0" aria-label={`Ponta da cadeia, carbono terminal ${pontas.indexOf(id) + 1}`} aria-pressed={ativa}
+          <circle cx={a.x} cy={a.y} r="19" class="toque" role="button" tabindex="0" aria-label={`Ponta da cadeia, carbono terminal ${pontas.indexOf(id) + 1}`} aria-pressed={ativa}
             onclick={() => tocarPonta(id)} onkeydown={(ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); tocarPonta(id); } }} />
         {/each}
       </g>

@@ -109,7 +109,7 @@
         <rect x={258 + j * 30} y="172" width="26" height="26" rx="5" class="ficha" />
         <text x={271 + j * 30} y="189" text-anchor="middle" class="mini">{n(x)}</text>
       </g>
-      <rect x={256 + j * 30} y="158" width="30" height="44" class="toque" role="button" tabindex="0" aria-label={`Concentração ${n(x)} grama por mililitro`} aria-pressed={c === x} onclick={() => (c = x)} onkeydown={(e) => tecla(e, () => (c = x))} />
+      <rect x={[251, 286, 316][j]} y="158" width={[35, 30, 44][j]} height="45" class="toque" role="button" tabindex="0" aria-label={`Concentração ${n(x)} grama por mililitro`} aria-pressed={c === x} onclick={() => (c = x)} onkeydown={(e) => tecla(e, () => (c = x))} />
     {/each}
 
     <!-- proporção dos enantiômeros -->
@@ -122,12 +122,12 @@
     <circle cx={xBola} cy="232" r="9" class="alca" />
 
     <!-- áreas de toque das alças, depois do desenho -->
-    <circle cx={xTubo} cy="92" r="16" class="toque" class:preso={arrasto === 'tubo'}
+    <circle cx={xTubo} cy="92" r="22.5" class="toque" class:preso={arrasto === 'tubo'}
       role="slider" tabindex="0" aria-label="Comprimento do tubo: arraste a ponta ou use as setas"
       aria-valuemin={0.5} aria-valuemax={2} aria-valuenow={l} aria-valuetext={`${n(l)} decímetro`}
       onpointerdown={(e) => baixo(e, 'tubo')} onkeydown={(e) => setas(e, 'tubo')} />
     <circle cx={xTubo} cy="92" r="5" class="alca pequena" />
-    <circle cx={xBola} cy="232" r="18" class="toque"
+    <circle cx={xBola} cy="232" r="22.5" class="toque"
       role="slider" tabindex="0" aria-label="Proporção do enantiômero da tabela: arraste ou use as setas"
       aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-valuetext={`${pct} por cento do enantiômero da tabela e ${100 - pct} por cento do outro`}
       onpointerdown={(e) => baixo(e, 'prop')} onkeydown={(e) => setas(e, 'prop')} />
@@ -139,7 +139,7 @@
         {#each [['sim', 'Desvia'], ['nao', 'Não desvia']] as [k, t], j}
           <rect x={176 + j * 90} y="22" width="82" height="24" rx="5" class="ficha" />
           <text x={217 + j * 90} y="38" text-anchor="middle" class="rot">{t}</text>
-          <rect x={174 + j * 90} y="20" width="86" height="28" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => (previu = k as 'sim' | 'nao')} onkeydown={(e) => tecla(e, () => (previu = k as 'sim' | 'nao'))} />
+          <rect x={174 + j * 90} y="5" width="86" height="45" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => (previu = k as 'sim' | 'nao')} onkeydown={(e) => tecla(e, () => (previu = k as 'sim' | 'nao'))} />
         {/each}
       </g>
     {/if}

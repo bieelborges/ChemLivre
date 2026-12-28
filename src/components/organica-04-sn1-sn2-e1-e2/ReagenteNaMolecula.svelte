@@ -39,6 +39,8 @@
     {#each REAG as r, k}
       <g role="button" tabindex="0" class="ficha reag" class:sel={reagente === r} aria-label={`Reagente ${DR[r].rotulo}: arraste até a molécula ou aperte Enter`} onpointerdown={(e) => pegar(e, r)} onkeydown={(e) => tecla(e, () => (reagente = r))}>
         <rect x="10" y={34 + k * 46} width="104" height="38" rx="19" /><text x="62" y={58 + k * 46} text-anchor="middle">{DR[r].rotulo}</text>
+        <!-- toque: vão entre fichas; as pontas crescem para fora -->
+        <rect x="10" y={k === 0 ? 11 : 30 + k * 46} width="104" height={k === 0 || k === REAG.length - 1 ? 65 : 46} class="toque" />
       </g>
     {/each}
 
@@ -84,17 +86,17 @@
     <!-- fichas de substrato -->
     {#each SUBS as s, k}
       <g role="button" tabindex="0" class="ficha" class:sel={substrato === s} aria-pressed={substrato === s} aria-label={`Substrato ${DS[s].nome}`} onclick={() => trocar(() => (substrato = s))} onkeydown={(e) => tecla(e, () => trocar(() => (substrato = s)))}>
-        <rect x={10 + k * 66} y="268" width="62" height="24" rx="12" /><text x={41 + k * 66} y="284" text-anchor="middle" class="mini">{CURTO[s]}</text>
+        <rect x={10 + k * 66} y="268" width="62" height="24" rx="12" /><rect x={8 + k * 66} y="233" width="66" height="65" class="toque" /><text x={41 + k * 66} y="284" text-anchor="middle" class="mini">{CURTO[s]}</text>
       </g>
     {/each}
     <!-- solvente: dois banhos; calor: chama -->
     {#each [['aprotico-polar', 'aprótico (DMSO)'], ['protico-polar', 'prótico (H₂O, ROH)']] as [v, n], k}
       <g role="button" tabindex="0" class="ficha banho" class:sel={solvente === v} aria-pressed={solvente === v} aria-label={`Solvente ${n}`} onclick={() => trocar(() => (solvente = v as Solvente))} onkeydown={(e) => tecla(e, () => trocar(() => (solvente = v as Solvente)))}>
-        <rect x={10 + k * 150} y="300" width="144" height="24" rx="4" /><text x={82 + k * 150} y="316" text-anchor="middle" class="mini">{n}</text>
+        <rect x={10 + k * 150} y="300" width="144" height="24" rx="4" /><rect x={10 + k * 150} y="298" width="144" height="65" class="toque" /><text x={82 + k * 150} y="316" text-anchor="middle" class="mini">{n}</text>
       </g>
     {/each}
     <g role="button" tabindex="0" class="ficha chama" class:sel={quente} aria-pressed={quente} aria-label="Aquecer" onclick={() => trocar(() => (temperatura = quente ? 'ambiente' : 'aquecimento'))} onkeydown={(e) => tecla(e, () => trocar(() => (temperatura = quente ? 'ambiente' : 'aquecimento')))}>
-      <rect x="320" y="300" width="150" height="24" rx="12" /><text x="395" y="316" text-anchor="middle" class="mini">{quente ? 'aquecendo (Δ)' : 'temperatura ambiente'}</text>
+      <rect x="320" y="300" width="150" height="24" rx="12" /><rect x="320" y="298" width="150" height="65" class="toque" /><text x="395" y="316" text-anchor="middle" class="mini">{quente ? 'aquecendo (Δ)' : 'temperatura ambiente'}</text>
     </g>
 
     {#if arrasto}<g class="fantasma" transform={`translate(${arrasto.x} ${arrasto.y})`}><rect x="-52" y="-19" width="104" height="38" rx="19" /><text text-anchor="middle" y="5">{DR[arrasto.r].rotulo}</text></g>{/if}
@@ -113,7 +115,8 @@
 
 <style>
   .rm { display: grid; gap: var(--espaco-3); min-width: 0; }
-  svg { width: 100%; height: auto; touch-action: none; user-select: none; }
+  svg { overflow: visible; width: 100%; height: auto; touch-action: none; user-select: none; }
+  @media (max-width: 520px) { svg { margin-bottom: 10px; } } /* espaço para o toque das fichas de baixo */
   .rot { font-size: 11px; fill: var(--texto-secundario); }
   .peq { font-size: 10px; fill: var(--texto-secundario); }
   .at { font-size: 15px; font-weight: 600; fill: var(--texto); }
@@ -128,6 +131,7 @@
   .ficha .mini { font-size: 10px; }
   .ficha.sel rect { fill: var(--area-suave); stroke: var(--area); stroke-width: 2.5; }
   .ficha:focus-visible rect { outline: 2px solid var(--destaque); outline-offset: 2px; }
+  .ficha rect.toque { fill: transparent; stroke: none; outline: none; }
   .fantasma rect { fill: var(--area-suave); stroke: var(--area); stroke-width: 2.5; }
   .fantasma text { font-size: 12px; fill: var(--texto); pointer-events: none; }
   .resultado { display: grid; gap: 6px; padding: var(--espaco-3); border: 2px solid var(--area); background: var(--area-suave); border-radius: var(--raio-md); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); justify-items: start; }

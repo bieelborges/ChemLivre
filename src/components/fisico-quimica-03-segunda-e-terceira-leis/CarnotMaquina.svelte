@@ -165,10 +165,10 @@
       <text x={cx} y="28" text-anchor="middle" class="rot-b">{fmt(T, 0)} K</text>
     </g>
     <!-- áreas de toque (depois do desenho) -->
-    <rect x={cx - 26} y={yPistao(V) + 2} width="52" height={Math.max(10, BASE - yPistao(V) - 2)} class="toque arrasta-h" role="slider" tabindex="0"
+    <rect x={cx - 28} y={yPistao(V)} width="56" height={Math.max(55, BASE - yPistao(V))} class="toque arrasta-h" role="slider" tabindex="0"
       aria-label="Cilindro: mover entre reservatório quente, base isolante e reservatório frio (setas ← →)" aria-valuemin={0} aria-valuemax={2} aria-valuenow={pos} aria-valuetext={LUGAR[pos].nome}
       onpointerdown={(e) => pegar('cil', e)} onkeydown={teclaCil} />
-    <rect x={cx - 26} y={yPistao(V) - 34} width="52" height="34" class="toque arrasta-v" role="slider" tabindex="0"
+    <rect x={cx - 28} y={yPistao(V) - 55} width="56" height="55" class="toque arrasta-v" role="slider" tabindex="0"
       aria-label="Pistão: volume do gás (setas ↑ ↓)" aria-valuemin={VMIN} aria-valuemax={VMAX} aria-valuenow={Math.round(V)} aria-valuetext={`${fmt(V, 1)} dm³, ${fmt(p, 0)} kPa`}
       onpointerdown={(e) => pegar('pistao', e)} onkeydown={teclaPistao} />
 
@@ -189,7 +189,7 @@
     {#each [0, 0.5, 1] as t (t)}<text x={GX0 + t * (GX1 - GX0)} y="282" text-anchor={t === 1 ? 'end' : t === 0 ? 'start' : 'middle'} class="rot-p">{fmt(t * 100, 0)} %</text>{/each}
     {#if fechou && chute !== null}<line x1={GX0 + eta * (GX1 - GX0)} y1="258" x2={GX0 + eta * (GX1 - GX0)} y2="274" class="real" />{/if}
     <circle cx={GX0 + (chute ?? 0) * (GX1 - GX0)} cy="266" r="6" class="marcador" class:vazio={chute === null} />
-    <rect x={GX0 - 8} y="252" width={GX1 - GX0 + 16} height="28" class="toque arrasta-h" role="slider" tabindex="0" aria-label="Previsão do rendimento (setas)" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((chute ?? 0) * 100)}
+    <rect x={GX0 - 8} y="233" width={GX1 - GX0 + 16} height="55" class="toque arrasta-h" role="slider" tabindex="0" aria-label="Previsão do rendimento (setas)" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round((chute ?? 0) * 100)}
       onpointerdown={(e) => pegar('chute', e)} onkeydown={teclaChute} />
     <text x="4" y="276" class="rot-p">arraste o cilindro ↔ · puxe o pistão ↕</text>
   </svg>
@@ -212,7 +212,7 @@
 </section>
 
 <style>
-  .carnot { max-width: 40rem; user-select: none; touch-action: none; }
+  .carnot { overflow: visible; max-width: 40rem; user-select: none; touch-action: none; }
   .bloco-quente { fill: var(--erro); opacity: 0.85; }
   .bloco-frio { fill: var(--quimiometria); opacity: 0.85; }
   .bloco-isol { fill: var(--superficie); stroke: var(--texto-secundario); stroke-dasharray: 3 2; }

@@ -46,6 +46,7 @@
   .msg { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   .barra { display: grid; grid-template-columns: 6.5rem 1fr auto; gap: var(--espaco-2); align-items: center; width: 100%; background: transparent; border: 0; padding: 4px; text-align: left; cursor: pointer; font: inherit; color: var(--texto); border-radius: var(--raio-md); min-height: 36px; }
+  @media (pointer: coarse) { .barras { gap: 0; } .barra { min-height: 44px; } }
   .barra[aria-pressed="true"] { outline: 2px solid var(--area); }
   .barra:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .nome { font-size: var(--tamanho-rotulo); }

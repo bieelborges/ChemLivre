@@ -31,7 +31,7 @@
     const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
     return [q.x, q.y];
   };
-  const perto = (p: [number, number]) => SITIOS.find((s) => Math.hypot(s.x - p[0], s.y - p[1]) < 20);
+  const perto = (p: [number, number]) => SITIOS.find((s) => Math.hypot(s.x - p[0], s.y - p[1]) < 22.5);
   function baixo(e: PointerEvent, id: string) { de = id; para = null; ponta = pSvg(e); svgN.setPointerCapture(e.pointerId); }
   const move = (e: PointerEvent) => { if (ponta) ponta = pSvg(e); };
   function solta(e: PointerEvent) {
@@ -96,15 +96,17 @@
       <path d={curva([sd.x, sd.y], alvo)} class="curva" class:ok={v?.valida} class:erro={v && !v.valida} marker-end="url(#ponta-seta)" />
     {/if}
     {#each SITIOS as s}
-      <circle cx={s.x} cy={s.y} r="16" class="sitio" class:de={de === s.id} class:para={para === s.id}
-        role="button" tabindex="0" aria-label={`${s.texto}${de === s.id ? ', início da seta' : para === s.id ? ', fim da seta' : ''}`}
-        onpointerdown={(e) => baixo(e, s.id)} onkeydown={(e) => tecla(e, s.id)} />
+      <g class="alvo" role="button" tabindex="0" aria-label={`${s.texto}${de === s.id ? ', início da seta' : para === s.id ? ', fim da seta' : ''}`}
+        onpointerdown={(e) => baixo(e, s.id)} onkeydown={(e) => tecla(e, s.id)}>
+        <circle cx={s.x} cy={s.y} r="22.5" fill="transparent" />
+        <circle cx={s.x} cy={s.y} r="16" class="sitio" class:de={de === s.id} class:para={para === s.id} />
+      </g>
     {/each}
 
     <text x="10" y="240" class="mini">Arraste do par de elétrons até o destino.</text>
     <text x="10" y="254" class="mini">Teclado: Enter no início e Enter no fim.</text>
     <g class:apagada={!de || !para}><rect x="262" y="228" width="92" height="28" rx="6" class="ficha" /><text x="308" y="246" text-anchor="middle" class="mini forte">Inverter a seta</text></g>
-    <rect x="260" y="222" width="96" height="40" class="toque" role="button" tabindex="0" aria-label="Inverter a seta" aria-disabled={!de || !para} onclick={trocar} onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), trocar())} />
+    <rect x="260" y="217" width="96" height="45" class="toque" role="button" tabindex="0" aria-label="Inverter a seta" aria-disabled={!de || !para} onclick={trocar} onkeydown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), trocar())} />
   </svg>
 
   <div class="resultado" role="status" aria-live="polite">
@@ -134,7 +136,8 @@
   .forte { font-weight: 600; fill: var(--texto); }
   .sitio { fill: transparent; stroke: var(--area); stroke-width: 1.5; stroke-dasharray: 2 3; cursor: grab; }
   .sitio.de, .sitio.para { stroke-width: 3; stroke-dasharray: none; }
-  .sitio:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); }
+  .alvo { outline: none; cursor: grab; }
+  .alvo:focus-visible .sitio { outline: var(--contorno-foco, 2px) solid var(--destaque); }
   .curva { fill: none; stroke: var(--texto-secundario); stroke-width: 3; pointer-events: none; }
   .curva.ok { stroke: var(--area); }
   .curva.erro { stroke-dasharray: 6 4; }

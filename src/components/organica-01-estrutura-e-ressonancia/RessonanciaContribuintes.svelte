@@ -65,7 +65,7 @@
   <svg viewBox="0 0 360 262" role="group" aria-label={descricao}>
     {#each CASOS as x, n}
       <g class:marcada={c === n}><rect x={6 + n * 88} y="4" width="84" height="28" rx="6" class="ficha" /><text x={48 + n * 88} y="22" text-anchor="middle" class="mini forte">{CURTO[x.id] ?? x.nome}</text></g>
-      <rect x={6 + n * 88} y="0" width="84" height="36" class="toque" role="button" tabindex="0" aria-label={x.nome} aria-pressed={c === n} onclick={() => trocarCaso(n)} onkeydown={(e) => ativar(e, () => trocarCaso(n))} />
+      <rect x={6 + n * 88} y="-4" width="84" height="46" class="toque" role="button" tabindex="0" aria-label={x.nome} aria-pressed={c === n} onclick={() => trocarCaso(n)} onkeydown={(e) => ativar(e, () => trocarCaso(n))} />
     {/each}
     <rect x="2" y="42" width="356" height="160" rx="8" class="palco" />
     <text x="180" y="128" text-anchor="middle" class="seta">↔</text>
@@ -88,12 +88,12 @@
       <text x="10" y="232" class="mini">A candidata é contribuinte válido?</text>
       {#each [[true, 'É válido'], [false, 'Não é válido']] as [v, t], j}
         <rect x={190 + j * 86} y="216" width="80" height="28" rx="6" class="ficha" /><text x={230 + j * 86} y="234" text-anchor="middle" class="mini forte">{t}</text>
-        <rect x={188 + j * 86} y="210" width="84" height="40" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => (palpite = v as boolean)} onkeydown={(e) => ativar(e, () => (palpite = v as boolean))} />
+        <rect x={188 + j * 86} y="207" width="84" height="46" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => (palpite = v as boolean)} onkeydown={(e) => ativar(e, () => (palpite = v as boolean))} />
       {/each}
     {:else}
       <text x="10" y="232" class="mini">{r.valida ? 'Válido: só os elétrons andaram.' : 'Inválido: veja o átomo marcado.'}</text>
       <g class="marcada"><rect x="232" y="216" width="120" height="28" rx="6" class="ficha" /><text x="292" y="234" text-anchor="middle" class="mini forte">Próxima candidata</text></g>
-      <rect x="230" y="210" width="124" height="40" class="toque" role="button" tabindex="0" aria-label="Próxima candidata" onclick={proximo} onkeydown={(e) => ativar(e, proximo)} />
+      <rect x="230" y="207" width="124" height="46" class="toque" role="button" tabindex="0" aria-label="Próxima candidata" onclick={proximo} onkeydown={(e) => ativar(e, proximo)} />
     {/if}
   </svg>
 
@@ -110,7 +110,7 @@
 
 <style>
   .res { display: grid; gap: var(--espaco-3); min-width: 0; }
-  svg { width: 100%; height: auto; max-height: 420px; user-select: none; }
+  svg { overflow: visible; width: 100%; height: auto; max-height: 420px; user-select: none; }
   .palco { fill: var(--area-suave); stroke: var(--area); stroke-width: 2; }
   .lig { stroke: var(--texto); stroke-width: 2.5; }
   .el { fill: var(--texto); }

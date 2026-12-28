@@ -61,7 +61,10 @@
         <line x1={160 + 5} y1={ym} x2={160 + 12} y2={ym} class="marca" />
         <rect x={160 + 14} y={ym - 10} width="48" height="20" rx="5" class={tc === m ? 'marca-on' : 'marca-off'} />
         <text x={160 + 38} y={ym + 4} text-anchor="middle" class="rot forte">{m} °C</text>
-        <rect x={160 - 10} y={ym - 13} width="76" height="26" class="toque" role="button" tabindex="0" aria-label={`Temperatura ${m} °C`} aria-pressed={tc === m} onclick={() => (setTc(m))} onkeydown={(ev) => ativar(ev, () => setTc(m))} />
+        <!-- toque: vão entre marcas; as pontas crescem para fora -->
+        {@const meio = (120 - 8) / TS.length / 2}
+        {@const cima = k === TS.length - 1 ? 22 : meio}
+        <rect x={160 - 10} y={ym - cima} width="76" height={cima + (k === 0 ? 31 : meio)} class="toque" role="button" tabindex="0" aria-label={`Temperatura ${m} °C`} aria-pressed={tc === m} onclick={() => (setTc(m))} onkeydown={(ev) => ativar(ev, () => setTc(m))} />
       {/each}
     </g>
       <!-- manômetro: toque numa pressão -->
@@ -72,7 +75,7 @@
         {@const my = 124 - Math.sin(ang) * 46}
         <rect x={mx - 22} y={my - 10} width="44" height="20" rx="5" class={p === x ? 'marca-on' : 'marca-off'} />
         <text x={mx} y={my + 4} text-anchor="middle" class="rot forte">{fmt(x, 1)} atm</text>
-        <rect x={mx - 24} y={my - 14} width="48" height="28" class="toque" role="button" tabindex="0" aria-label={`Pressão ${fmt(x, 1)} atm`} aria-pressed={p === x} onclick={() => setP(x)} onkeydown={(ev) => ativar(ev, () => setP(x))} />
+        <rect x={mx - 25} y={k === 1 ? 40 : 89.5} width="50" height={k === 1 ? 49.5 : 50} class="toque" role="button" tabindex="0" aria-label={`Pressão ${fmt(x, 1)} atm`} aria-pressed={p === x} onclick={() => setP(x)} onkeydown={(ev) => ativar(ev, () => setP(x))} />
       {/each}
       <line x1="320" y1="124" x2={320 + Math.cos(Math.PI * (1 - (PS.indexOf(p) + 0.5) / 3)) * 20} y2={124 - Math.sin(Math.PI * (1 - (PS.indexOf(p) + 0.5) / 3)) * 20} class="ponteiro" />
       <circle cx="320" cy="124" r="4" class="bulbo" />
@@ -97,7 +100,7 @@
         <text x={sx + 20} y="204" text-anchor="middle" class="rot forte">{k}</text>
         <text x={sx + 20} y="218" text-anchor="middle" class="rot">{fmt(x, 1)} L</text>
       {/each}
-      <rect x="22" y={YB(base) - 16} width="56" height="30" class="toque" role="slider" tabindex="0" aria-label={`Êmbolo: volume de ${reacao.reagentes[0].id}`} aria-valuemin={5} aria-valuemax={20} aria-valuenow={base} aria-valuetext={`${base} L`} onpointerdown={(e) => { preso = true; svgN?.setPointerCapture(e.pointerId); }} onkeydown={setas} />
+      <rect x="22" y={YB(base) - 25} width="56" height="50" class="toque" role="slider" tabindex="0" aria-label={`Êmbolo: volume de ${reacao.reagentes[0].id}`} aria-valuemin={5} aria-valuemax={20} aria-valuenow={base} aria-valuetext={`${base} L`} onpointerdown={(e) => { preso = true; svgN?.setPointerCapture(e.pointerId); }} onkeydown={setas} />
       <text x="4" y="52" class="rot">100 L</text>
       <text x="4" y="236" class="rot">arraste o êmbolo da 1ª seringa ↕ (5, 10 ou 20 L); as outras seguem os coeficientes</text>
     </svg>

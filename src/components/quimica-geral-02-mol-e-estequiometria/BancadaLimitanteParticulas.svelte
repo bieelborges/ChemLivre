@@ -88,6 +88,7 @@
                 onpointerdown={(e) => iniciar(q.lado as 'A' | 'B', e)} onpointermove={mover} onpointerup={soltar}>
                 <circle cx={q.cx} cy="116" r="12" fill="transparent" />
                 {#if q.f === 0}<circle cx={q.cx} cy="116" r="7" fill="var(--area)" />{:else}<circle cx={q.cx} cy="116" r="6" fill="none" stroke="var(--texto-secundario)" stroke-width="2.5" />{/if}
+                <rect x={q.cx - 16} y="99" width="32" height="31" fill="transparent" />
               </g>
             {/each}
             <text x="86" y="120" font-size="9" fill="var(--texto-secundario)">arraste p/ cima · toque para tirar</text>

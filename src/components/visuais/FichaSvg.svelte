@@ -25,6 +25,22 @@
   // área de toque: 36 no computador; no celular o svg encolhe (~0,83×), então 60 unidades chegam a 44 px
   const ah = $derived(celular ? 60 : 36);
   const aw = $derived(celular ? 60 : 0);
+  // As áreas ampliadas de fichas próximas se sobrepõem: o toque vale para a ficha desenhada mais perto do dedo.
+  let toque: SVGRectElement | undefined = $state();
+  function tocar(e: MouseEvent) {
+    if (e.detail === 0) return onescolher(); // teclado, leitor de tela ou repasse de outra ficha
+    const dist = (r: Element) => {
+      const c = r.getBoundingClientRect();
+      return Math.hypot(Math.max(c.left - e.clientX, 0, e.clientX - c.right), Math.max(c.top - e.clientY, 0, e.clientY - c.bottom));
+    };
+    let [alvo, menor] = [toque, dist(toque!.parentElement!.querySelector('.fundo')!)];
+    for (const g of toque!.ownerSVGElement?.querySelectorAll('.ficha-svg') ?? []) {
+      const d = dist(g.querySelector('.fundo')!);
+      if (d < menor) [alvo, menor] = [g.querySelector<SVGRectElement>('.toque')!, d];
+    }
+    if (alvo === toque) onescolher();
+    else alvo!.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  }
   const tecla = (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onescolher(); } };
 </script>
 
@@ -32,7 +48,7 @@
   <rect {x} {y} width={w} height={h} rx="6" class="fundo" />
   <text bind:this={el} x={x + w / 2} y={y + (sub ? h / 2 - 1 : h / 2 + tam * 0.36)} text-anchor="middle" class="rot" style={`font-size:${tam}px`} textLength={ajuste || undefined} lengthAdjust={ajuste ? 'spacingAndGlyphs' : undefined}>{rotulo}</text>
   {#if sub}<text x={x + w / 2} y={y + h / 2 + fonte} text-anchor="middle" class="sub" style={`font-size:${fonte - 1}px`}>{sub}</text>{/if}
-  <rect x={x - Math.max(2, (aw - w) / 2)} y={y - Math.max(0, (ah - h) / 2)} width={Math.max(w + 4, aw)} height={Math.max(h, ah)} class="toque" role="button" tabindex="0" aria-label={aria || rotulo} aria-pressed={ativa} onclick={onescolher} onkeydown={tecla} />
+  <rect bind:this={toque} x={x - Math.max(2, (aw - w) / 2)} y={y - Math.max(0, (ah - h) / 2)} width={Math.max(w + 4, aw)} height={Math.max(h, ah)} class="toque" role="button" tabindex="0" aria-label={aria || rotulo} aria-pressed={ativa} onclick={tocar} onkeydown={tecla} />
 </g>
 
 <style>

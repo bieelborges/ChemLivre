@@ -11,7 +11,8 @@
   const W = 300, H = 180, ml = 36, mb = 24, TOPO = 40; // gráfico deslocado para baixo das fichas
   const fmt = (x: number, c = 1) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
   const pB = (v: number) => leiGasIdeal({ v_L: v, n_mol: 1, t_K: 300 }).p_atm;
-  const vC = (tc: number) => leiGasIdeal({ p_atm: 1, n_mol: 1, t_K: tc + ZERO_C }).v_L;
+  // a reta de Charles é extrapolada até V = 0 em 0 K, onde pV = nRT não se resolve
+  const vC = (tc: number) => tc <= -ZERO_C ? 0 : leiGasIdeal({ p_atm: 1, n_mol: 1, t_K: tc + ZERO_C }).v_L;
   const eixo = $derived(lei === 'boyle'
     ? { x0: 0, x1: 55, y1: 5, xr: 'V (L)', yr: 'p (atm)' }
     : { x0: -280, x1: 210, y1: 45, xr: 't (°C)', yr: 'V (L)' });
@@ -56,7 +57,7 @@
       <text x={W - 8} y={H - 6} text-anchor="end" class="rot forte">{eixo.xr}</text>
       <text x="4" y="12" class="rot forte">{eixo.yr}</text>
       <text x={ml + 4} y={H - mb - 6} class="rot">arraste o ponto ↔</text>
-      <circle cx={px(ponto.x)} cy={py(ponto.y)} r="20" class="toque" role="slider" tabindex="0" aria-label={lei === 'boyle' ? 'Volume do gás' : 'Temperatura do gás'} aria-valuemin={0} aria-valuemax={7} aria-valuenow={i} aria-valuetext={lei === 'boyle' ? `${fmt(ponto.x)} L` : `${ponto.x} °C`} onpointerdown={(e) => { preso = true; svgN.setPointerCapture(e.pointerId); }} onkeydown={setas} />
+      <circle cx={px(ponto.x)} cy={py(ponto.y)} r="25" class="toque" role="slider" tabindex="0" aria-label={lei === 'boyle' ? 'Volume do gás' : 'Temperatura do gás'} aria-valuemin={0} aria-valuemax={7} aria-valuenow={i} aria-valuetext={lei === 'boyle' ? `${fmt(ponto.x)} L` : `${ponto.x} °C`} onpointerdown={(e) => { preso = true; svgN.setPointerCapture(e.pointerId); }} onkeydown={setas} />
     </g>
     <!-- cilindro com pistão: o gás ocupa o volume do ponto -->
     <g transform="translate(318 50)">

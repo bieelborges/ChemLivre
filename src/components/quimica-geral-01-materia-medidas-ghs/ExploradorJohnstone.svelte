@@ -76,7 +76,7 @@
     </g>
     <rect x="8" y="86" width="154" height="112" class="toque" role="button" tabindex="0" aria-label="Ler o nível macroscópico" aria-pressed={nivel === 'macro'} onclick={() => (nivel = 'macro')} onkeydown={(e) => ativar(e, () => (nivel = 'macro'))} />
     <circle cx="262" cy="130" r="84" class="toque" role="button" tabindex="0" aria-label="Ler o nível submicroscópico" aria-pressed={nivel === 'sub'} onclick={() => (nivel = 'sub')} onkeydown={(e) => ativar(e, () => (nivel = 'sub'))} />
-    <rect x="40" y="240" width="280" height="44" class="toque" role="button" tabindex="0" aria-label="Ler o nível simbólico" aria-pressed={nivel === 'simb'} onclick={() => (nivel = 'simb')} onkeydown={(e) => ativar(e, () => (nivel = 'simb'))} />
+    <rect x="40" y="238" width="280" height="50" class="toque" role="button" tabindex="0" aria-label="Ler o nível simbólico" aria-pressed={nivel === 'simb'} onclick={() => (nivel = 'simb')} onkeydown={(e) => ativar(e, () => (nivel = 'simb'))} />
   </svg>
 
   <p class="leitura" aria-live="polite">{texto}</p>

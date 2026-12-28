@@ -48,7 +48,7 @@
   <svg viewBox="0 0 360 262" role="group" aria-label={descricao}>
     {#each ITENS as y, k}
       <g class:marcada={i === k}><rect x={6 + k * 88} y="4" width="84" height="28" rx="6" class="ficha" /><text x={48 + k * 88} y="22" text-anchor="middle" class="mini forte">{CURTO[y.id] ?? y.nome}</text></g>
-      <rect x={6 + k * 88} y="0" width="84" height="36" class="toque" role="button" tabindex="0" aria-label={y.nome} aria-pressed={i === k} onclick={() => escolher(k)} onkeydown={(e) => ativar(e, () => escolher(k))} />
+      <rect x={6 + k * 88} y="-4" width="84" height="46" class="toque" role="button" tabindex="0" aria-label={y.nome} aria-pressed={i === k} onclick={() => escolher(k)} onkeydown={(e) => ativar(e, () => escolher(k))} />
     {/each}
 
     <rect x="2" y="42" width="356" height="178" rx="8" class="palco" />
@@ -100,7 +100,7 @@
       <text x="10" y="250" class="mini">Dá para isolar um dos dois?</text>
       {#each [[true, 'Sim, isola'], [false, 'Não isola']] as [k, t], j}
         <rect x={190 + j * 86} y="234" width="80" height="26" rx="6" class="ficha" /><text x={230 + j * 86} y="251" text-anchor="middle" class="mini forte">{t}</text>
-        <rect x={188 + j * 86} y="226" width="84" height="36" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => prever(k as boolean)} onkeydown={(e) => ativar(e, () => prever(k as boolean))} />
+        <rect x={188 + j * 86} y="220" width="84" height="46" class="toque" role="button" tabindex="0" aria-label={`Prever: ${t}`} onclick={() => prever(k as boolean)} onkeydown={(e) => ativar(e, () => prever(k as boolean))} />
       {/each}
     {/if}
   </svg>
@@ -118,7 +118,7 @@
 
 <style>
   .oc { display: grid; gap: var(--espaco-3); min-width: 0; }
-  svg { width: 100%; height: auto; max-height: 440px; user-select: none; }
+  svg { overflow: visible; width: 100%; height: auto; max-height: 440px; user-select: none; }
   .palco { fill: var(--area-suave); stroke: var(--area); stroke-width: 2; }
   .espelho { stroke: var(--texto-secundario); stroke-width: 2; stroke-dasharray: 2 5; }
   .eixo { stroke: var(--area); stroke-width: 1.5; stroke-dasharray: 6 4; }

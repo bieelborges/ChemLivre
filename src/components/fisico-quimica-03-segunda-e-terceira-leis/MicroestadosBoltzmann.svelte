@@ -31,11 +31,11 @@
     <text x="86" y="132" text-anchor="middle" class="rot">esquerda: {nA}</text><text x="246" y="132" text-anchor="middle" class="rot">direita: {N - nA}</text>
     {#each esquerda as i (i)}{@const q = pos(i, 0)}
       <circle cx={q.x} cy={q.y} r="8" class="bola" />
-      <circle cx={q.x} cy={q.y} r="12" class="toque" role="button" tabindex={i === 0 ? 0 : -1} aria-label="Passar uma partícula para a direita" onclick={() => mover(-1)} onkeydown={(ev) => ativar(ev, () => mover(-1))} />
+      <circle cx={q.x} cy={q.y} r="20" class="toque" role="button" tabindex={i === 0 ? 0 : -1} aria-label="Passar uma partícula para a direita" onclick={() => mover(-1)} onkeydown={(ev) => ativar(ev, () => mover(-1))} />
     {/each}
     {#each direita as i (i)}{@const q = pos(i, 1)}
       <circle cx={q.x} cy={q.y} r="8" class="bola" />
-      <circle cx={q.x} cy={q.y} r="12" class="toque" role="button" tabindex={i === 0 ? 0 : -1} aria-label="Passar uma partícula para a esquerda" onclick={() => mover(1)} onkeydown={(ev) => ativar(ev, () => mover(1))} />
+      <circle cx={q.x} cy={q.y} r="20" class="toque" role="button" tabindex={i === 0 ? 0 : -1} aria-label="Passar uma partícula para a esquerda" onclick={() => mover(1)} onkeydown={(ev) => ativar(ev, () => mover(1))} />
     {/each}
     <g transform="translate(0 140)">
     <line x1="10" y1={base} x2={W - 10} y2={base} class="eixo" />
