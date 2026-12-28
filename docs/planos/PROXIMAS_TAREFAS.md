@@ -14,27 +14,41 @@
 - [x] (28/12; faltam os links que apontam para ela, vindos dos módulos e da trilha por ementa) Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
 - [~] (28/12, em segundo plano: trilhas novas) Alvos de toque pequenos (387 itens) e avisos moderados de `docs/revisoes/auditoria-ux.md`
 
-**Bancadas, nesta ordem** (uma por sessão; resolver antes a seção "Pendente de fonte" do briefing)
-- [~] (28/12) Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
-- [ ] Bioquímica: titulação da glicina (pKa e pI) (`docs/briefings/bancada-bioquimica-titulacao-da-glicina.md`)
-- [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
-- [ ] Bioquímica: cinética enzimática (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
-- [ ] Química Geral: medidas, algarismos significativos e densidade (`docs/briefings/bancada-quimica-geral-medidas-e-densidade.md`)
-- [ ] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂) (`docs/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
-- [ ] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização) (`docs/briefings/bancada-fq-calorimetria-de-neutralizacao.md`)
-- [ ] Química Geral: ciclo do cobre (estequiometria e rendimento) (`docs/briefings/bancada-quimica-geral-ciclo-do-cobre.md`)
-- [ ] Química Geral: reações em solução (precipitação e condutividade) (`docs/briefings/bancada-quimica-geral-precipitacao-e-condutividade.md`)
-- [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
-- [ ] Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)
-- [ ] Físico-Química: crioscopia (massa molar), depois da calorimetria (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
-- [ ] Orgânica: condensação aldólica cruzada (`docs/briefings/bancada-organica-aldolica-cruzada.md`)
-- [ ] Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
-- [ ] Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
+**Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
-**Bancadas com a fonte do dado central achada em 28/12** (ler os avisos do briefing sobre o limite de cada dado)
+_Em andamento_
+- [~] (28/12) Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
+
+_1. Bureta, agitador e pHmetro (já prontos; novo: condutivímetro)_
+- [ ] Bioquímica: titulação da glicina (pKa e pI) (`docs/briefings/bancada-bioquimica-titulacao-da-glicina.md`)
+- [ ] Química Geral: reações em solução (precipitação e condutividade) (`docs/briefings/bancada-quimica-geral-precipitacao-e-condutividade.md`)
+
+_2. Espectrofotômetro e cubetas (já prontos; novo: micropipeta, que serve às duas)_
+- [ ] Bioquímica: cinética enzimática (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
+- [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
+
+_3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e reaproveitado; depois o banho termostático)_
+- [ ] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização) (`docs/briefings/bancada-fq-calorimetria-de-neutralizacao.md`)
+- [ ] Físico-Química: crioscopia (massa molar), depois da calorimetria (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
+- [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
+
+_4. Filtração a vácuo, estufa e ponto de fusão (já prontos; novo: funil com papel pregueado e capela)_
 - [ ] Orgânica: recristalização da acetanilida e ponto de fusão (`docs/briefings/bancada-organica-recristalizacao-da-acetanilida.md`)
 - [ ] Bioquímica: isolamento da caseína do leite no ponto isoelétrico, depois da glicina (`docs/briefings/bancada-bioquimica-caseina-do-leite.md`)
+- [ ] Orgânica: condensação aldólica cruzada (`docs/briefings/bancada-organica-aldolica-cruzada.md`)
+- [ ] Química Geral: ciclo do cobre (estequiometria e rendimento) (`docs/briefings/bancada-quimica-geral-ciclo-do-cobre.md`)
+
+_5. Funil de separação e cuba de cromatografia (vêm da extração ácido-base; novo: montagem de refluxo e destilação)_
 - [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`)
+- [ ] Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
+- [ ] Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
+
+_6. Proveta e leitura de volume (novo: proveta e, depois, o tubo de coleta de gás)_
+- [ ] Química Geral: medidas, algarismos significativos e densidade (`docs/briefings/bancada-quimica-geral-medidas-e-densidade.md`)
+- [ ] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂) (`docs/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
+
+_7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e espectroscópio)_
+- [ ] Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)
 - [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**
