@@ -1,0 +1,36 @@
+---
+// calorimetria-neutralizacao.astro — bancada de Físico-Química: constante do calorímetro e entalpia de neutralização.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCalorimetria from '../../components/lab/bancada/BancadaCalorimetria.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Calorimetria: o calor da neutralização" descricao="Meça a constante de um copo de isopor, misture ácido e base e descubra o calor liberado por mol.">
+  <div class="container pagina">
+  <h1>Calorimetria: o calor da neutralização</h1>
+  <p class="texto">Um copo de isopor e um termômetro bastam para medir o calor de uma reação, desde que você saiba quanto o próprio copo absorve.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCalorimetria client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/calorimetria-neutralizacao.json</code> (<code>revisao: ia</code>): entalpias e capacidade calorífica do CRC Handbook (84ª ed.), volumes do roteiro da UCCS, etapa da constante do Triton College (LibreTexts). A constante do copo, a perda de calor, o atraso da sonda e o ruído são simulados, com valores escolhidos pelo site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

@@ -3,7 +3,7 @@
 // Esquemas simplificados para cartões; o desenho técnico detalhado fica na página de cada equipamento.
 export type TipoIlustracao =
   | 'espectrofotometro' | 'phmetro' | 'absorcao' | 'ftir' | 'clae' | 'cg' | 'massas' | 'rmn'
-  | 'bureta' | 'sintese' | 'mufla' | 'eletrodo' | 'voltametria';
+  | 'bureta' | 'sintese' | 'mufla' | 'eletrodo' | 'voltametria' | 'calorimetro';
 interface Props {
   tipo: TipoIlustracao;
 }
@@ -151,6 +151,19 @@ const { tipo } = Astro.props;
       <path d="M112 60 L112 112 L170 112 L170 60" /><path d="M112 88 L170 88" opacity="0.5" />
       <line x1="186" y1="104" x2="232" y2="34" opacity="0.7" />
       <circle cx="196" cy="89" r="3" fill="currentColor" /><circle cx="212" cy="65" r="3" fill="currentColor" /><circle cx="226" cy="44" r="3" fill="currentColor" />
+    </g>
+  )}
+  {tipo === 'calorimetro' && (
+    <g>
+      <path d="M52 40 L52 106 L112 106 L112 40" opacity="0.5" />
+      <path d="M56 32 L64 100 L100 100 L108 32" />
+      <path d="M60 66 L64 100 L100 100 L104 66 Z" fill="currentColor" fill-opacity="0.2" />
+      <rect x="50" y="24" width="64" height="8" rx="2" />
+      <line x1="76" y1="10" x2="76" y2="88" />
+      <path d="M94 12 L94 90 M86 92 L102 92" opacity="0.6" />
+      <path d="M76 10 C110 2 124 40 140 50" />
+      <rect x="140" y="34" width="78" height="58" rx="5" />
+      <path d="M150 82 L166 82 L170 50 L208 60" />
     </g>
   )}
   {tipo === 'voltametria' && (

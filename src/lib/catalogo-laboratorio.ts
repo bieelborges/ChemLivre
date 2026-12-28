@@ -40,6 +40,13 @@ export const gruposLaboratorio = [
     ],
   },
   {
+    area: 'Físico-Química',
+    cor: 'redox',
+    bancadas: [
+      { slug: 'calorimetria-neutralizacao', fig: 'calorimetro', titulo: 'Calor da neutralização', resumo: 'Meça o que o copo absorve e o calor por mol de dois ácidos.', usa: 'Calorímetro de copos, termômetro', emBreve: true },
+    ],
+  },
+  {
     area: 'Química Geral',
     cor: 'elementos',
     bancadas: [

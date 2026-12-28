@@ -1,0 +1,106 @@
+[
+  {
+    "id": "bancada-fq-cal-q01",
+    "tipo": "multipla",
+    "modulo": "primeira-lei-e-termoquimica",
+    "enunciado": "Num copo de isopor, 50 mL de NaOH 1,0 mol/L e 50 mL de HCl 1,1 mol/L dão ΔT ≈ 6,1 °C. Repetindo no mesmo copo com 100 mL de cada solução, o que acontece com o ΔT?",
+    "alternativas": [
+      {
+        "texto": "Fica quase igual, um pouco maior.",
+        "correta": true,
+        "porque": "O calor e a massa de solução dobram juntos. A pequena subida vem do copo, que é o mesmo e pesa menos na conta."
+      },
+      {
+        "texto": "Dobra, porque o calor liberado dobra.",
+        "correta": false,
+        "porque": "O calor dobra, mas agora aquece 200 g de solução em vez de 100 g."
+      },
+      {
+        "texto": "Cai pela metade, porque há o dobro de água.",
+        "correta": false,
+        "porque": "Cairia se só a água dobrasse. Aqui os mols que reagem também dobram."
+      }
+    ],
+    "dicas": [
+      "Escreva ΔT = q/(m·c + C).",
+      "O que dobra no numerador e no denominador?"
+    ],
+    "resolucao": "Com C = 40 J/K: 2791/(418 + 40) ≈ 6,1 °C e 5582/(836 + 40) ≈ 6,4 °C.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., seção 2.4, p. 38; ΔfH° e Cp do CRC Handbook, 84ª ed. (p. 839, 840 e 855 do PDF)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq-cal-q02",
+    "tipo": "multipla",
+    "modulo": "primeira-lei-e-termoquimica",
+    "enunciado": "A 25 °C, H⁺ + OH⁻ → H₂O tem ΔH° = −55,8 kJ/mol, e a ionização do ácido acético tem ΔH° = −0,41 kJ/mol. Qual é o ΔH° da neutralização do ácido acético por NaOH?",
+    "alternativas": [
+      {
+        "texto": "−56,2 kJ/mol",
+        "correta": true,
+        "porque": "Pela lei de Hess, as etapas se somam: −0,41 + (−55,8)."
+      },
+      {
+        "texto": "−55,4 kJ/mol",
+        "correta": false,
+        "porque": "Aqui a ionização foi subtraída. Ela acontece no mesmo sentido da reação total, então se soma."
+      },
+      {
+        "texto": "−55,8 kJ/mol, pois a água formada é a mesma",
+        "correta": false,
+        "porque": "A etapa em que o ácido solta o H⁺ também conta, ainda que seja pequena."
+      },
+      {
+        "texto": "Bem menor em módulo, pois só uma fração do ácido está ionizada",
+        "correta": false,
+        "porque": "O OH⁻ consome o H⁺ e puxa a ionização até o fim. Toda a base reage."
+      }
+    ],
+    "dicas": [
+      "Separe em duas etapas: soltar o H⁺ e formar a água.",
+      "Some os ΔH° das etapas."
+    ],
+    "resolucao": "CH₃COOH → CH₃COO⁻ + H⁺ (−0,41) mais H⁺ + OH⁻ → H₂O (−55,8) dá −56,2 kJ/mol.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "CRC Handbook, 84ª ed., p. 839, 840 e 1193 do PDF"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq-cal-q03",
+    "tipo": "multipla",
+    "modulo": "primeira-lei-e-termoquimica",
+    "enunciado": "Um grupo calculou −51 kJ/mol para HCl com NaOH, contra −55,8 da tabela. O copo estava tampado, a reta foi levada até a mistura e a divisão foi pelo NaOH, o limitante. Qual esquecimento explica melhor a diferença?",
+    "alternativas": [
+      {
+        "texto": "A constante do calorímetro",
+        "correta": true,
+        "porque": "Sem o calor absorvido pelo copo, q sai baixo. Com C ≈ 40 J/K, a falta é de cerca de 9%, como no resultado do grupo."
+      },
+      {
+        "texto": "A diluição infinita suposta na tabela",
+        "correta": false,
+        "porque": "Esse efeito existe, mas é bem menor que 9% nestas concentrações, e não é um esquecimento de conta."
+      },
+      {
+        "texto": "O ácido que sobrou sem reagir",
+        "correta": false,
+        "porque": "A conta já usa os mols de NaOH. O excesso de ácido não libera calor."
+      }
+    ],
+    "dicas": [
+      "Quem mais esquentou junto com a solução?",
+      "Compare 418 J/K com 418 + 40 J/K."
+    ],
+    "resolucao": "418/(418 + 40) ≈ 0,91, e 0,91 × 55,8 ≈ 51 kJ/mol.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Atkins & de Paula, Physical Chemistry, 8ª ed., seção 2.4, p. 38; UCCS, Chem 103, Exp. 6; C do copo é um valor simulado"
+    },
+    "revisao": "ia"
+  }
+]

@@ -29,7 +29,7 @@ export function copoIsopor(d: DadosCopo, dBequer: { diametro_mm: number; altura_
   fora.setNivel(0);
   grupo.add(fora.grupo);
   const { raio_base_cm: rb, raio_boca_cm: rt, altura_cm: H, parede_cm: e } = d;
-  const isopor = new THREE.MeshStandardMaterial({ color: '#f7f7f3', roughness: 0.95, side: THREE.DoubleSide });
+  const isopor = new THREE.MeshStandardMaterial({ color: '#efeee6', roughness: 1, side: THREE.DoubleSide });
   const perfil = ([[0.001, 0], [rb, 0], [rt, H], [rt + 0.18, H + 0.08], [rt + 0.18, H + 0.32], [rt - e, H + 0.32], [rt - e, H], [rb - e, e], [0.001, e], [0.001, 0]] as [number, number][]).map(([x, y]) => new THREE.Vector2(x, y));
   const inteiro = new THREE.Mesh(new THREE.LatheGeometry(perfil, 56), isopor);
   // corte: falta uma fatia de 110° na frente; as faces do corte são o próprio perfil
@@ -38,7 +38,7 @@ export function copoIsopor(d: DadosCopo, dBequer: { diametro_mm: number; altura_
   cortado.add(new THREE.Mesh(new THREE.LatheGeometry(perfil, 48, meio + fatia / 2, Math.PI * 2 - fatia), isopor));
   const face = new THREE.ShapeGeometry(new THREE.Shape(perfil));
   for (const phi of [meio + fatia / 2, meio - fatia / 2]) {
-    const f = new THREE.Mesh(face, new THREE.MeshStandardMaterial({ color: '#dfe3df', roughness: 1, side: THREE.DoubleSide }));
+    const f = new THREE.Mesh(face, new THREE.MeshStandardMaterial({ color: '#b9bdb6', roughness: 1, side: THREE.DoubleSide }));
     f.rotation.y = phi - Math.PI / 2;
     cortado.add(f);
   }
@@ -46,14 +46,14 @@ export function copoIsopor(d: DadosCopo, dBequer: { diametro_mm: number; altura_
   const borda = new THREE.Mesh(new THREE.TorusGeometry(rt + 0.12, 0.14, 8, 48).rotateX(Math.PI / 2), isopor);
   borda.position.y = H - 0.55;
   const cheio = alturaNoCopo(d, 100), r0 = rb - e;
-  const liq = new THREE.Mesh(new THREE.CylinderGeometry(r0 + ((rt - rb) / H) * cheio - 0.03, r0 - 0.03, 1, 40).translate(0, 0.5, 0), liquidoMat('#cfe6f7', 0.55));
+  const liq = new THREE.Mesh(new THREE.CylinderGeometry(r0 + ((rt - rb) / H) * cheio - 0.03, r0 - 0.03, 1, 40).translate(0, 0.5, 0), liquidoMat('#6fb4e6', 0.8));
   liq.position.y = e + 0.01;
   liq.renderOrder = 3;
   const copo = new THREE.Group();
   copo.position.y = Y_COPO;
   copo.add(inteiro, cortado, borda, liq);
   grupo.add(copo);
-  const setPorDentro = (on: boolean) => { inteiro.visible = borda.visible = !on; cortado.visible = on; };
+  const setPorDentro = (on: boolean) => { inteiro.visible = borda.visible = !on; cortado.visible = on; fora.grupo.visible = !on; };
   setPorDentro(false);
   return {
     grupo,

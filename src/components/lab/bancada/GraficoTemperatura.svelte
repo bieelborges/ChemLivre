@@ -14,7 +14,7 @@
   const e = $derived(tipo ? (b.ensaios[tipo] ?? null) : null);
   const correndo = $derived(!!b.corrida && b.ultimo === tipo);
   const pts = $derived(e ? (correndo ? b.curvaVisivel : e.curva) : []);
-  /** outra neutralização, ao fundo, para comparar */
+  /** outra neutralização, pontilhada, para comparar */
   const outra = $derived(tipo && tipo !== 'agua' && !correndo ? (feitos.filter((t) => t !== 'agua' && t !== tipo).map((t) => b.ensaios[t]!)[0] ?? null) : null);
 
   const G = { L: 320, H: 206, e: 32, d: 10, t: 22, b: 32 };
@@ -70,9 +70,9 @@
       <text class="marca" x={x(180)} y={G.H / 2} text-anchor="middle">a curva aparece com a mistura</text>
     {:else}
       <line class="mistura" x1={x(SIM.mistura_s)} x2={x(SIM.mistura_s)} y1={G.t} y2={G.H - G.b} />
-      <text class="marca" x={x(SIM.mistura_s) - 4} y={G.t + 8} text-anchor="end">mistura</text>
-      {#if outra}<path class="outra" d={linha(outra.curva)} />{/if}
+      <text class="marca" x={x(SIM.mistura_s) + 5} y={G.H - G.b - 3}>mistura</text>
       <path class="linha" d={linha(pts)} />
+      {#if outra}<path class="outra" d={linha(outra.curva)} />{/if}
       {#if reta && chao !== null}
         <line class="reta" x1={G.e} x2={x(marca)} y1={y(chao)} y2={y(chao)} />
         <path class="reta forte" d={linha([{ t: marca, T: Tmarca }, { t: SIM.fim_s, T: naReta(reta, SIM.fim_s) }])} />
@@ -88,7 +88,7 @@
       <text class="nome" x={G.L - G.d} y={11} text-anchor="end">{fmt(Tmarca, 2)} °C · ΔT = {fmt(Tmarca - chao, 2)}</text>
     {/if}
   </svg>
-  {#if outra}<p class="legenda">Ao fundo, a curva com {nomeDe(outra.tipo)}.</p>{/if}
+  {#if outra}<p class="legenda">Pontilhada, a curva com {nomeDe(outra.tipo)}.</p>{/if}
   {#if livre}<button type="button" class="botao botao-principal" onclick={() => b.marcar()}>A mistura foi aqui</button>{/if}
 </div>
 
@@ -104,7 +104,7 @@
   .marca { fill: var(--texto-secundario); font-family: var(--fonte-mono); font-size: 11px; }
   .nome { fill: var(--texto); font-family: var(--fonte-mono); font-size: 12px; font-weight: 600; }
   .linha { fill: none; stroke: var(--destaque); stroke-width: 2.4; stroke-linejoin: round; }
-  .outra { fill: none; stroke: var(--erro); stroke-width: 1.6; opacity: 0.6; }
+  .outra { fill: none; stroke: var(--erro); stroke-width: 1.8; stroke-dasharray: 2 5; }
   .reta { fill: none; stroke: var(--texto-secundario); stroke-width: 1.4; stroke-dasharray: 5 4; }
   .reta.forte { stroke: var(--texto); stroke-width: 1.8; }
   .mistura { stroke: var(--borda); stroke-width: 1.4; }

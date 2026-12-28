@@ -22,7 +22,7 @@ const COPO = new THREE.Vector3(12, 0, 8);
 const CHAPA = new THREE.Vector3(-22, 0, -6);
 const LUGAR = { chapa: new THREE.Vector3(CHAPA.x, 9.7, CHAPA.z - 3.8), mesa: new THREE.Vector3(-3, 0, 14) };
 const PROVETA = new THREE.Vector3(-41, 0, 6);
-const DESCANSO = new THREE.Vector3(27, 0, 15);
+const DESCANSO = new THREE.Vector3(25, 0, 21);
 const PORCAO_mL = dados.simulacao.volume_mL;
 
 export interface EstadoCena {
@@ -78,7 +78,7 @@ export function criarCenaCalorimetria(container: HTMLElement) {
   const tampaNoCopo = COPO.clone().setY(copo.topo);
   por(tampa, tampaCasa);
   // a ponta da sonda fica no líquido mesmo com só 50 mL
-  const termo = por(termometroDigital({ corpo_cm: CENA.termometro_digital.corpo_cm, posCorpo: [27, -14], yDentro: 2.5, yFora: 15.5, comprimento: 23 }), [COPO.x, 0, COPO.z - 0.9]);
+  const termo = por(termometroDigital({ corpo_cm: CENA.termometro_digital.corpo_cm, posCorpo: [33, -10], yDentro: 2.5, yFora: 15.5, comprimento: 23 }), [COPO.x, 0, COPO.z - 0.9]);
 
   // ---------------- resíduos e gestos ----------------
   let aoAquecer: (passos: number) => void = () => {};
@@ -114,6 +114,7 @@ export function criarCenaCalorimetria(container: HTMLElement) {
   });
   f.registrarVisao('geral', () => (mobile() ? V([6, 78, 180], [6, 26, -8]) : V([6, 82, 188], [6, 29, -8])));
   f.registrarVisao('quadros', () => (mobile() ? V([-6, 80, 190], [-6, 58, -40]) : V([-6, 70, 170], [-6, 58, -40])));
+  f.registrarVisao('mistura', () => (mobile() ? V([10, 36, 88], [10, 10, 0]) : V([18, 32, 74], [18, 13, 0])));
   f.controls.maxDistance = 400;
   f.iniciarCamera();
 
