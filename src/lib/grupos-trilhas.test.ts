@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { agrupar, GRUPOS_TRILHAS } from './grupos-trilhas';
+import { agrupar, GRUPOS_TRILHAS, SUBTITULOS } from './grupos-trilhas';
 
 const textos = import.meta.glob<string>('../content/*/*.mdx', { query: '?raw', import: 'default', eager: true });
 const numeros = (rota: string) =>
@@ -17,5 +17,9 @@ describe('grupos das trilhas', () => {
   it('trilha sem grupos vira uma fileira só e módulo novo não some', () => {
     expect(agrupar('organica', [1, 2], (x) => x)).toEqual([{ nome: '', modulos: [1, 2] }]);
     expect(agrupar('analitica', [9, 10], (x) => x).at(-1)).toEqual({ nome: 'Outros módulos', modulos: [10] });
+  });
+  it('toda trilha tem subtítulo', () => {
+    const rotas = new Set(Object.keys(textos).map((c) => c.split('/')[2]));
+    expect(Object.keys(SUBTITULOS).sort()).toEqual([...rotas].sort());
   });
 });

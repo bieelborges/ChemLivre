@@ -28,3 +28,14 @@ export function agrupar<T>(rota: string, modulos: T[], numero: (m: T) => number)
   if (resto.length) grupos.push({ nome: grupos.length ? 'Outros módulos' : '', modulos: resto });
   return grupos.filter((g) => g.modulos.length);
 }
+
+/** Subtítulo de cada trilha: do primeiro ao último assunto dos módulos. */
+export const SUBTITULOS: Record<string, string> = {
+  'quimica-geral': 'Das escalas da matéria e do mol às reações em solução e ao comportamento dos gases.',
+  inorganica: 'Da estrutura atômica e das teorias de ligação aos compostos de coordenação, à organometálica e à bioinorgânica.',
+  organica: 'Da ressonância e da conformação das moléculas à estereoquímica e aos mecanismos de substituição e eliminação.',
+  'fisico-quimica': 'Dos gases reais e das leis da termodinâmica ao potencial químico e ao equilíbrio de fases.',
+  bioquimica: 'Da água, dos tampões e dos aminoácidos à estrutura das proteínas e à cinética das enzimas.',
+  analitica: 'Da estatística e da calibração aos equilíbrios em solução, à gravimetria e às volumetrias.',
+  instrumental: 'Dos métodos eletroanalíticos à espectroscopia molecular e atômica e às separações por cromatografia e eletroforese.',
+};

@@ -6,13 +6,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CartaoModulo from '../../components/CartaoModulo.astro';
 import Fileira from '../../components/Fileira.astro';
 import IlustracaoTrilha from '../../components/IlustracaoTrilha.astro';
-import { agrupar } from '../../lib/grupos-trilhas';
+import { agrupar, SUBTITULOS } from '../../lib/grupos-trilhas';
 
 const COR = { inorganica: 'coordenacao', analitica: 'quimiometria', instrumental: 'elementos', 'quimica-geral': 'solidos', organica: 'estrutura', 'fisico-quimica': 'redox', bioquimica: 'acidos' } as const;
 
 const { colecao, rota, nomeTrilha, descricao } = Astro.props;
 const modulos = (await getCollection(colecao as 'inorganica')).sort((a, b) => a.data.numero - b.data.numero || a.id.localeCompare(b.id)); // 8 e 14 têm duas partes
-const disponiveis = modulos.filter((m) => m.data.estado === 'disponivel').length;
 const grupos = agrupar(rota, modulos, (m) => m.data.numero);
 const chaves = modulos.map((m) => `${rota}/${m.id}`);
 ---
@@ -26,10 +25,7 @@ const chaves = modulos.map((m) => `${rota}/${m.id}`);
       <div class="figura-trilha"><IlustracaoTrilha trilha={rota} /></div>
       <p class="rotulo sobretitulo">Trilha</p>
       <h1>{nomeTrilha}</h1>
-      <p class="intro">
-        {modulos.length} módulos, na ordem em que um conceito apoia o próximo.
-        {disponiveis === 0 ? ' Os primeiros estão em preparação.' : ` ${disponiveis} já disponíveis.`}
-      </p>
+      <p class="intro">{SUBTITULOS[rota]}</p>
       <div class="progresso" data-progresso={JSON.stringify(chaves)}>
         <div class="trilho" role="progressbar" aria-label="Seu progresso nesta trilha" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
         <p class="legenda" data-texto-progresso>0% estudado</p>
