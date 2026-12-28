@@ -1,19 +1,15 @@
 ---
-// questoes.astro — índice das questões, agrupadas por trilha e módulo (as questões moram dentro de cada módulo).
+// questoes.astro — índice das questões, com a área de praticar e a lista por trilha e módulo.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
+import 'katex/dist/katex.min.css';
 import CartaoCatalogo from '../components/CartaoCatalogo.astro';
+import Praticar from '../components/questoes/Praticar.svelte';
+import { TRILHAS_QUESTOES, indiceQuestoes } from '../lib/indice-questoes';
 
-const trilhas = [
-  { rota: 'quimica-geral', nome: 'Química Geral', area: 'solidos' },
-  { rota: 'organica', nome: 'Química Orgânica', area: 'estrutura' },
-  { rota: 'fisico-quimica', nome: 'Físico-Química', area: 'redox' },
-  { rota: 'bioquimica', nome: 'Bioquímica', area: 'acidos' },
-  { rota: 'inorganica', nome: 'Química Inorgânica', area: 'coordenacao' },
-  { rota: 'analitica', nome: 'Química Analítica', area: 'quimiometria' },
-  { rota: 'instrumental', nome: 'Análise Instrumental', area: 'elementos' },
-] as const;
+const trilhas = TRILHAS_QUESTOES;
+const itens = await indiceQuestoes();
 const questoes = await getCollection('questoes');
 const contagem = new Map<string, number>();
 for (const q of questoes) contagem.set(q.data.modulo, (contagem.get(q.data.modulo) ?? 0) + 1);
@@ -23,6 +19,7 @@ const grupos = await Promise.all(
     return { ...t, mods, total: mods.reduce((n, m) => n + (contagem.get(m.id) ?? 0), 0) };
   }),
 );
+const titulos = Object.fromEntries(grupos.flatMap((g) => g.mods.map((m) => [m.id, m.data.titulo])));
 const comQuestoes = grupos.filter((g) => g.mods.length);
 ---
 
@@ -30,25 +27,27 @@ const comQuestoes = grupos.filter((g) => g.mods.length);
   <div class="container pagina">
     <header class="topo">
       <h1>Questões</h1>
-      <p class="intro">Questões comentadas, com dicas em passos. Cada uma mora no módulo que a explica: escolha um módulo para praticar.</p>
+      <p class="intro">Questões comentadas, com dicas em passos. Treine aqui misturando assuntos ou vá direto ao módulo que explica cada uma.</p>
       <ul class="resumo" aria-label="Resumo">
         <li><strong>{questoes.length}</strong> questões</li>
         <li><strong>{comQuestoes.reduce((n, g) => n + g.mods.length, 0)}</strong> módulos</li>
         <li><strong>{comQuestoes.length}</strong> trilhas</li>
       </ul>
-      <nav class="atalhos" aria-label="Ir para a trilha">
+    </header>
+    <Praticar client:load itens={itens} trilhas={comQuestoes.map(({ rota, nome, area }) => ({ rota, nome, area }))} titulos={titulos} base={url('/')} />
+    <h2 class="por-modulo">Por módulo</h2>
+    <nav class="atalhos" aria-label="Ir para a trilha">
         {comQuestoes.map((g) => (
           <a href={`#q-${g.rota}`} data-area={g.area}><span class="ponto" aria-hidden="true"></span>{g.nome} <span class="n">{g.total}</span></a>
         ))}
       </nav>
-    </header>
     {
       comQuestoes.map((g) => (
         <section aria-labelledby={`q-${g.rota}`} data-area={g.area}>
-          <h2 id={`q-${g.rota}`}>
+          <h3 id={`q-${g.rota}`}>
             <span class="ponto" aria-hidden="true"></span>{g.nome}
             <span class="contagem">{g.total} questões</span>
-          </h2>
+          </h3>
           <ul class="grade">
             {g.mods.map((m) => (
               <CartaoCatalogo
@@ -84,7 +83,8 @@ const comQuestoes = grupos.filter((g) => g.mods.length);
   .atalhos .n { color: var(--texto-secundario); font-weight: 500; }
   .ponto { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--area, var(--destaque)); flex: none; }
   section { display: grid; gap: var(--espaco-3); scroll-margin-top: var(--espaco-4); }
-  h2 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; font-size: var(--tamanho-h2); }
+  .por-modulo { margin: 0; padding-top: var(--espaco-4); border-top: var(--borda-fina) solid var(--borda); }
+  h3 { display: flex; align-items: center; gap: var(--espaco-2); margin: 0; font-size: var(--tamanho-h3); }
   .contagem { margin-inline-start: auto; font-size: var(--tamanho-rotulo); font-weight: 500; color: var(--texto-secundario); }
   .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
