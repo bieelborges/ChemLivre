@@ -12,12 +12,12 @@
 **Até a inauguração (01/01/2027)**: a conta, parte 1, vem antes de tudo, com o Gabriel (seção 2)
 - [ ] Busca no site inteiro, com índice próprio e leve feito no build (sem Pagefind por enquanto): conceitos, cenas, módulos, bancadas, equipamentos, Biblioteca e processos seletivos. Lupa no cabeçalho (no celular, tela cheia) e atalho ⌘K/Ctrl+K; resultados por tipo, com link direto para a cena; aceita falta de acento, erros pequenos e sinônimos (HPLC/CLAE, aspirina/AAS, Kps). O índice só carrega ao abrir a busca
 - [x] (28/12; faltam os links que apontam para ela, vindos dos módulos e da trilha por ementa) Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
-- [~] (28/12, em segundo plano: trilhas novas) Alvos de toque pequenos (387 itens) e avisos moderados de `docs/revisoes/auditoria-ux.md`
+- [~] Alvos de toque pequenos e avisos moderados de `docs/revisoes/auditoria-ux.md`: trilhas de Química Geral, Orgânica, Físico-Química e Bioquímica feitas em 28/12 (de 201 para 76); faltam as peças comuns `TermometroSvg` e `PistaoSvg` (a maioria do que sobrou), as demais trilhas e os avisos moderados
 
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
 _Em andamento_
-- [~] (28/12) Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
+- [x] (28/12; `em-breve`, falta a conferência do Gabriel) Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
 
 _1. Bureta, agitador e pHmetro (já prontos; novo: condutivímetro)_
 - [ ] Bioquímica: titulação da glicina (pKa e pI) (`docs/briefings/bancada-bioquimica-titulacao-da-glicina.md`)
@@ -72,7 +72,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 <!-- fila:fim -->
 
 ## 2. Com o Gabriel por perto (o script não faz)
-- [ ] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): migration `0003` dos dias de estudo, sincronização, código de 6 dígitos, contato privado em `/privacidade` e, por último, as chaves no build
+- [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12 (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `COMECE_AQUI.md` e, por último, as chaves no build
 - [ ] Conta, parte 2 (mesmo briefing): trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
 - [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
 - [ ] Teste manual com leitor de tela
