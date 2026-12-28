@@ -10,7 +10,8 @@ import conceitos from '../data/conceitos.json';
 const ordem = ['quimica-geral', 'inorganica', 'organica', 'fisico-quimica', 'bioquimica', 'analitica', 'instrumental'];
 const termosPor = new Map<string, string[]>();
 for (const c of (conceitos as any).conceitos) {
-  for (const id of [c.modulo_principal, ...(c.tambem_em ?? [])]) termosPor.set(id, [...(termosPor.get(id) ?? []), c.nome]);
+  const ids = new Set<string>([c.modulo_principal, ...(c.tambem_em ?? []).map((l: { modulo: string }) => l.modulo)]);
+  for (const id of ids) termosPor.set(id, [...(termosPor.get(id) ?? []), c.nome]);
 }
 const indice = (
   await Promise.all(

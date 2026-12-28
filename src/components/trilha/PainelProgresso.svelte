@@ -36,7 +36,7 @@
 </script>
 
 <ul class="numeros" aria-label="Resumo">
-  <li><strong>{total}</strong><span>de {todos} módulos estudados</span></li>
+  <li><strong>{todos ? Math.round((100 * total) / todos) : 0}%</strong><span>de todos os módulos</span></li>
   <li><strong>{dias}</strong><span>{dias === 1 ? 'dia seguido' : 'dias seguidos'}</span></li>
   <li><strong>{trilhasIniciadas}</strong><span>{trilhasIniciadas === 1 ? 'trilha iniciada' : 'trilhas iniciadas'}</span></li>
 </ul>
