@@ -15,5 +15,7 @@
 - Documentos reorganizados em 26/12: `COMECE_AQUI.md` (Gabriel), uma lista só de tarefas, prontos em `docs/arquivo/`.
 
 ## Próximo passo exato
+- **Calorimetria, pela metade (28/12):** feitos dados, modelo, motor, peças 3D (`calorimetro.ts`, `termometroDigital.ts`), `cenaCalorimetria.ts`, `GraficoTemperatura`, `BalancoCalor` e `LupaCalorimetria`. Cena e telas nunca foram abertas no navegador nem passaram pelo build.
+- Falta: `Bancada3DCalorimetria.svelte` e `BancadaCalorimetria.svelte` (copiar as da cinética enzimática), página `calorimetria-neutralizacao.astro`, catálogo (`emBreve`), link no módulo, 3 questões, roteiro de conferência, build e navegador.
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
 - Próxima bancada da lista: dosagem de proteínas por Bradford (importa `src/lab/cena/micropipeta.ts` e copia o padrão da cinética enzimática). Último push: 28/12 (`85087b6`); os próximos dependem do OK do Gabriel.

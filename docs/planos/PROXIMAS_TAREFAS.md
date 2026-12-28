@@ -17,7 +17,7 @@ _2. Espectrofotômetro, cubetas e micropipeta (prontos: `src/lab/cena/micropipet
 - [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
 
 _3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e reaproveitado; depois o banho termostático)_
-- [~] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização) (em andamento no terminal, 28/12) (`docs/briefings/bancada-fq-calorimetria-de-neutralizacao.md`)
+- [~] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização) (pela metade, 28/12: retomar por `docs/PONTO_DE_PARADA.md`) (`docs/briefings/bancada-fq-calorimetria-de-neutralizacao.md`)
 - [ ] Físico-Química: crioscopia (massa molar), depois da calorimetria (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
 - [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
 

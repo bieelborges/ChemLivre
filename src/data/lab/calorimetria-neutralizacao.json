@@ -1,0 +1,309 @@
+{
+  "_leia": "Dados da bancada de calorimetria: constante do copo de isopor e entalpia de neutralização de ácidos com NaOH.",
+  "fonte_geral": "CRC Handbook, 84ª ed.; Atkins e de Paula, Physical Chemistry, 8ª ed., seção 2.4, p. 38; Russell, Química Geral, vol. 1, p. 142–143; roteiros da UCCS e do Triton College",
+  "revisao": "ia",
+  "literatura": {
+    "dHf_agua": {
+      "valor_kJ_mol": -285.83,
+      "fonte": "CRC Handbook, 84ª ed., p. 839 do PDF",
+      "revisao": "ia"
+    },
+    "dHf_hidroxido": {
+      "valor_kJ_mol": -230.015,
+      "fonte": "CRC Handbook, 84ª ed., p. 840 do PDF",
+      "revisao": "ia"
+    },
+    "cp_agua": {
+      "valor_J_mol_K": 75.3,
+      "fonte": "CRC Handbook, 84ª ed., p. 855 do PDF",
+      "revisao": "ia"
+    },
+    "dH_ionizacao_acetico": {
+      "valor_kJ_mol": -0.41,
+      "condicao": "25 °C, força iônica zero",
+      "fonte": "CRC Handbook, 84ª ed., p. 1193 do PDF (Thermodynamic Quantities for the Ionization Reactions of Buffers in Water)",
+      "revisao": "ia"
+    },
+    "volumes": {
+      "texto": "50 mL de NaOH 1,0 mol/L + 50 mL de HCl 1,1 mol/L; densidade tomada como 1,00 g/mL; dois copos de isopor encaixados num béquer de 400 mL; 15 s de linha de base e leitura a cada 3 s",
+      "fonte": "UCCS, Chem 103, Exp. 6 (Coffee-cup Calorimetry): https://chemistry.uccs.edu/sites/g/files/kjihxj2366/files/inline-files/Calorimetry.pdf",
+      "revisao": "ia"
+    },
+    "etapa_da_constante": {
+      "texto": "água fria no copo e água 15 a 20 °C mais quente; soluções com a mesma temperatura inicial, em até 0,5 °C",
+      "fonte": "LibreTexts, Triton College, CHM 140, 10.1: https://chem.libretexts.org/Courses/Triton_College/CHM_140%3A_General_Chemistry_I_Lab_Manual/10%3A_Enthalpy_of_Neutralization/10.01%3A_Enthalpy_of_Neutralization_-_Experiment",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: capacidade do copo (sorteada), perda de calor, atraso da sonda, ruído, temperaturas de partida e tempo de espera. Não há fonte para um copo de isopor específico: por isso ele é medido na bancada.",
+    "fonte": "escolhas do site sobre os roteiros da UCCS e do Triton College",
+    "revisao": "ia",
+    "volume_mL": 50,
+    "densidade_g_mL": 1.0,
+    "massa_molar_agua_g_mol": 18.015,
+    "naoh_mol_L": 1.0,
+    "acido_mol_L": 1.1,
+    "copo_min_J_K": 30,
+    "copo_max_J_K": 50,
+    "T_sala_C": 22,
+    "T_acido_C": 26,
+    "espera_tau_min": 5,
+    "espera_max_min": 25,
+    "T_quente_min_C": 22,
+    "T_quente_max_C": 60,
+    "T_quente_demo_C": 40,
+    "dif_quente_min_C": 15,
+    "dif_quente_max_C": 20,
+    "dif_solucoes_max_C": 0.5,
+    "perda_com_tampa_min": 0.02,
+    "perda_sem_tampa_min": 0.15,
+    "atraso_sonda_s": 10,
+    "ruido_C": 0.015,
+    "mistura_s": 60,
+    "fim_s": 360,
+    "passo_s": 3,
+    "inicio_reta_s": 60,
+    "tolerancia_mistura_s": 6,
+    "marca_inicial_s": 240
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "copo",
+        "nome": "sal com 5 mmol de ácido em excesso, em 100 mL (pH perto de 1,3)",
+        "tratamento": "recolher na bombona de ácidos e bases aquosos; a pia só serviria depois de neutralizar o excesso",
+        "fonte": "conta com os volumes do roteiro; destino escolhido pelo site",
+        "revisao": "ia"
+      },
+      {
+        "id": "agua",
+        "nome": "água da etapa da constante",
+        "tratamento": "pia",
+        "fonte": "é só água",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação da substância pura ou concentrada, conferida no PubChem (seção GHS) em 28/12/2026; as soluções são diluídas. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "NaOH 1,0 mol/L",
+        "formula": "NaOH",
+        "cid": 14798,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H290 e H314 (queimaduras graves; atenção aos olhos)"
+      },
+      {
+        "nome": "HCl 1,1 mol/L",
+        "formula": "HCl",
+        "cid": 313,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Atenção",
+        "frases": "H290 (corrosivo para metais); concentrado: H314 e H335"
+      },
+      {
+        "nome": "HNO₃ 1,1 mol/L",
+        "formula": "HNO3",
+        "cid": 944,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944#section=GHS-Classification",
+        "pictogramas": [
+          "GHS03",
+          "GHS05",
+          "GHS06"
+        ],
+        "palavra": "Perigo",
+        "frases": "concentrado: H272, H314 e H331"
+      },
+      {
+        "nome": "Ácido acético 1,1 mol/L",
+        "formula": "C2H4O2",
+        "cid": 176,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "puro: H226 e H314"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/calorimetro.ts e termometroDigital.ts). As compartilhadas ficam em pecas-*.json.",
+    "revisao": "ia",
+    "agua": {
+      "nome": "Água destilada",
+      "formula": "H2O",
+      "pictogramas": [],
+      "palavra": "",
+      "fonte": "frasco genérico",
+      "revisao": "ia"
+    },
+    "bequer_calorimetro": {
+      "diametro_mm": 80,
+      "altura_max_mm": 110,
+      "parede_min_mm": 1.2,
+      "fonte": "ISO 3819 (béquer forma baixa, 400 mL: Ø 80 × 110 mm)",
+      "revisao": "ia"
+    },
+    "bequer_porcao": {
+      "diametro_mm": 50,
+      "altura_max_mm": 70,
+      "parede_min_mm": 0.9,
+      "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 × 70 mm)",
+      "revisao": "ia"
+    },
+    "copo": {
+      "raio_base_cm": 2.6,
+      "raio_boca_cm": 4.1,
+      "altura_cm": 11,
+      "parede_cm": 0.22,
+      "fonte": "copos de isopor genéricos, encaixados",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "termometro_digital": {
+      "corpo_cm": [
+        17,
+        12,
+        6
+      ],
+      "fonte": "registrador de temperatura genérico, com sonda de aço",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Para onde vai o calor",
+        "curto": "Calor da reação = calor ganho pela água + calor ganho pelo copo.",
+        "texto": "Num copo bem tampado, quase todo o calor fica dentro dele. A água esquenta, e o copo também:\n$$q = (m\\,c + C)\\,\\Delta T$$\n$C$ é a constante do calorímetro, em joules por grau. Ela muda de copo para copo, então se mede antes: água quente e água fria, sem reação nenhuma.\n$$\\underbrace{m\\,c\\,(T_q - T_m)}_{\\text{perdido}} = \\underbrace{(m\\,c + C)(T_m - T_f)}_{\\text{ganho}}$$",
+        "fonte": "Atkins, Physical Chemistry, 8ª ed., seção 2.4, p. 38; Russell, vol. 1, p. 142–143",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Por que esticar a reta",
+        "curto": "A sonda demora e o copo esfria. A reta leva de volta ao instante da mistura.",
+        "texto": "Se nada se perdesse, a temperatura daria um salto e ficaria parada. No copo real, a sonda leva alguns segundos para acompanhar e, nesse meio-tempo, o calor já escapa para a sala:\n$$\\frac{dT}{dt} = -k\\,(T - T_{sala})$$\nPor isso o ponto mais alto do gráfico fica abaixo do salto verdadeiro. A saída é ajustar uma reta ao resfriamento e esticá-la para trás, até o instante da mistura.",
+        "fonte": "lei do resfriamento de Newton; k é parâmetro didático do site",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "O valor das tabelas",
+        "curto": "−285,83 − (−230,015) = −55,8 kJ por mol de água formada.",
+        "texto": "Pelas entalpias de formação, com $\\Delta_f H^\\circ = 0$ para o $\\ce{H+}$ aquoso:\n$$\\Delta_r H^\\circ = \\Delta_f H^\\circ(\\ce{H2O}) - \\Delta_f H^\\circ(\\ce{OH-})$$\n$$\\Delta_r H^\\circ = -285{,}83 - (-230{,}015) = -55{,}8\\ \\text{kJ/mol}$$\nVale a 25 °C e para íons muito diluídos.",
+        "fonte": "CRC Handbook, 84ª ed., p. 839–840 do PDF",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Quem reage de verdade",
+        "curto": "H⁺ + OH⁻ → H₂O. Sódio e cloreto só assistem.",
+        "texto": "HCl, HNO₃ e NaOH já estão separados em íons na água. Quando se misturam, só dois deles reagem:\n$$\\ce{H+(aq) + OH-(aq) -> H2O(l)}$$\n$\\ce{Na+}$, $\\ce{Cl-}$ e $\\ce{NO3-}$ entram e saem iguais. Mesma reação, mesmo calor por mol.",
+        "fonte": "UCCS, Chem 103, Exp. 6, p. 6-5",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-dobro",
+        "tipo": "teoria",
+        "pergunta": "E se você dobrasse os dois volumes, 100 mL de cada?",
+        "cenarios": [
+          {
+            "texto": "O ΔT ficaria quase igual.",
+            "correto": true,
+            "porque": "O calor dobra, mas a massa de água que ele aquece também dobra."
+          },
+          {
+            "texto": "O ΔT dobraria.",
+            "correto": false,
+            "porque": "O calor dobra mesmo. Só que agora ele se espalha por 200 g de solução, não por 100 g."
+          },
+          {
+            "texto": "O ΔT cairia pela metade.",
+            "correto": false,
+            "porque": "Isso aconteceria com o dobro de água e a mesma quantidade de ácido e base."
+          }
+        ],
+        "explicacao": "Sobe só um pouco, de cerca de 6,1 para 6,4 °C num copo de 40 J/K, porque o copo é o mesmo e pesa menos na conta. O calor por mol não muda."
+      },
+      {
+        "id": "t-acetico",
+        "tipo": "teoria",
+        "pergunta": "Com ácido acético, que é fraco, o calor por mol muda?",
+        "cenarios": [
+          {
+            "texto": "Quase nada: ionizar esse ácido custa muito pouco.",
+            "correto": true,
+            "porque": "A 25 °C a ionização do ácido acético envolve só −0,41 kJ/mol. A soma dá −56,2 kJ/mol."
+          },
+          {
+            "texto": "Cai pela metade, porque o ácido está quase todo sem ionizar.",
+            "correto": false,
+            "porque": "O OH⁻ vai consumindo o H⁺ e puxa a ionização até o fim. Toda a base reage."
+          },
+          {
+            "texto": "Fica exatamente igual, porque a água formada é a mesma.",
+            "correto": false,
+            "porque": "Há uma etapa a mais, soltar o H⁺ do ácido, e ela também conta. Aqui ela é pequena."
+          }
+        ],
+        "explicacao": "Pela lei de Hess: ionizar (−0,41) mais neutralizar (−55,8) dá −56,2 kJ/mol. A diferença é menor que o erro deste copo. Em outros ácidos fracos, a ionização pode pesar bem mais."
+      },
+      {
+        "id": "m-tabela",
+        "tipo": "metodologia",
+        "pergunta": "Por que o seu valor não é idêntico ao da tabela?",
+        "cenarios": [
+          {
+            "texto": "A tabela vale para íons muito diluídos, e o copo tem seus erros.",
+            "correto": true,
+            "porque": "A 1 mol/L os íons se atraem e isso muda um pouco a entalpia. Some a leitura, a reta e a constante do copo."
+          },
+          {
+            "texto": "Porque o calor de reação depende de quem mede.",
+            "correto": false,
+            "porque": "Nas mesmas condições, o calor por mol é o mesmo. O que varia é o erro de cada medida."
+          },
+          {
+            "texto": "Porque sobrou ácido sem reagir.",
+            "correto": false,
+            "porque": "A conta já divide pelo NaOH, que acaba primeiro. O ácido que sobra não libera calor."
+          }
+        ],
+        "explicacao": "O valor de tabela é o limite de diluição infinita. Nesta bancada a simulação usa o valor da tabela, então a sua diferença vem só das leituras."
+      }
+    ]
+  }
+}
