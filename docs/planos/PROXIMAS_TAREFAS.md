@@ -43,16 +43,11 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**
-- [~] (no app, 28/12) Orgânica: levar ao site a questão pronta da extração ácido-base (`docs/briefings/questoes/organica-extracao-acido-base.json`); a densidade do enunciado (0,902) difere do CRC (0,9003)
 - [!] Análise qualitativa: fonte da cor do FeS (preto). Procurado em 28/12 sem achar: CRC 84ª ed. só diz “col hex or tetr cry”; LibreTexts (Sulfide Ion; Separations with Thioacetamide) e Chemguide não dizem a cor. Falta um livro de análise qualitativa, como o Vogel
 - [ ] Módulos seguintes das trilhas de Orgânica, Físico-Química, Química Geral e Bioquímica, um por sessão (`docs/planos/PLANO_*.md`)
 
-**Praticar e desempenho, adiantado em 28/12** (`docs/briefings/plataforma-praticar-e-desempenho.md`, uma por sessão, nesta ordem; OK do Gabriel em 28/12)
-- [~] (no app, 28/12) Guardar as respostas das questões (entrega 1; responder passa a contar como dia de estudo)
-- [~] (no app, 28/12) Página Questões: resolver ali mesmo, com Salvas, Não vistas, Erros e "Treinar 10" (entrega 2)
-- [~] (no app, 28/12) Desempenho em `/progresso`: acertos por trilha e pontos a rever (entrega 3)
-
 **Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
+- [ ] Questões do tipo diagrama (43): trocar o `<select>` por fichas, para seguir a regra de nada de formulário
 - [ ] Dica socrática como primeiro passo das dicas
 - [ ] Questões dos tipos `flashcard` e `lacuna`
 - [ ] Caderno de erros / "Minha revisão" em `/progresso`: só o espaçamento 1, 3, 7 e 14 dias, sobre as respostas já guardadas
@@ -69,7 +64,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 ## 2. Com o Gabriel por perto (o script não faz)
 - [ ] Auditoria de UX do site inteiro (`ferramentas/auditar-ux.mjs`): só no fim, com todas as tarefas prontas (decisão do Gabriel, 28/12)
 - [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12, `ab2a8f4` (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `docs/planos/SUPABASE.md` e, por último, as chaves no build
-- [ ] Conta, parte 2 (mesmo briefing): trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
+- [ ] Conta, parte 2 (mesmo briefing): respostas das questões e questões salvas, trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
 - [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
 - [ ] Teste manual com leitor de tela
 
@@ -89,6 +84,9 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Praticar e desempenho (28/12, entregas 1 a 3 de `docs/briefings/plataforma-praticar-e-desempenho.md`): `src/lib/respostas.ts`, `/questoes` com treino de 10, acertos e "Vale rever" em `/progresso`. As respostas ainda não vão para a conta (parte 2)
+- [x] Ordem das alternativas embaralhada na construção, `src/lib/embaralhar.ts` (28/12): a certa era a primeira em 115 de 129
+- [x] Questão da extração ácido-base no módulo de estrutura e ressonância (28/12), com fenol no lugar do 4-clorofenol, cujo pKa não foi confirmado no acervo
 - [x] Bancada de precipitação e condutividade, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peça nova `src/lab/cena/condutivimetro.ts`
 - [x] Push de 28/12 (`8c53fa3`): site atualizado com a busca, a estante, as bancadas liberadas e a correção da lei de Charles
 - [x] Nove bancadas liberadas pelo Gabriel (28/12)
