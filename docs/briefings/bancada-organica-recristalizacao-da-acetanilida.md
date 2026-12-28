@@ -19,11 +19,13 @@ Regras de cena, quadros, demonstração e acessibilidade: `docs/moldes/MOLDE_BAN
 | Acetanilida | M 135,163; PF 114,35 °C; pouco solúvel em água, muito em etanol | CRC-Org #18 |
 | Procedimento | menor volume de água quente; carvão ativo ≈ 2 % da massa, nunca na solução fervendo; filtrar a quente em papel pregueado; esfriar devagar; Büchner | Apostila QMC5230 UFSC (2013), Exp. 1, p. 10 |
 | Critério de pureza | faixa de fusão estreita (< 2 °C) | Apostila QMC5230 UFSC (2013), Exp. 1, p. 8 |
-| Solubilidade em água | ≈ 0,5 g/100 mL a frio e ≈ 5,5 g/100 mL a 100 °C | `[PENDENTE_FONTE]`: valores vistos só no resumo de uma busca (roteiros da UCSC e da UMass); as páginas não abriram |
+| Solubilidade em água a 20 °C | 0,52 % em massa (≈ 0,52 g/100 mL) | CRC-84 PDF p. 1299 |
+| Solubilidade em água a 100 °C | 5,50 g/100 mL (o roteiro dá também 0,53 a 0 °C) | UC Santa Cruz, CHEM 8L, Exp. 1: https://cpb-us-e1.wpmucdn.com/sites.ucsc.edu/dist/9/291/files/2022/10/Experiment-1-Recrystallization-of-Acetanilide.pdf |
 
 ## Contas de conferência (o modelo tem de reproduzir)
 - Com 5,5 g/100 mL, 5,0 g pedem ≈ 91 mL de água fervente.
-- Com 0,5 g/100 mL a frio, 91 mL retêm ≈ 0,45 g: recuperação máxima ≈ 91 %. Com 200 mL, ≈ 80 %.
+- A 20 °C, 91 mL retêm ≈ 0,47 g: recuperação máxima ≈ 91 %. Com 200 mL, ≈ 79 %.
+- Só há dois pontos firmes (20 e 100 °C). O 0,53 a 0 °C da UCSC é quase igual ao 0,52 a 20 °C do CRC, o que não combina com a queda esperada: não usar o de 0 °C nem prometer ganho com o gelo.
 - 2 % de 5,0 g = 0,10 g de carvão. O roteiro fala em 0,4 g para o lote dele; não copiar esse número.
 
 ## Passos (ações nos objetos)
@@ -50,7 +52,7 @@ Lupa no Erlenmeyer: moléculas de acetanilida se encaixando na rede por ligaçõ
 Questões: escrever 3, com `porque` em cada alternativa, a partir dos cartões.
 
 ## Pendente de fonte (resolver antes de pôr no JSON)
-- Solubilidade em duas temperaturas, com fonte que se possa abrir. Sem ela, a curva não entra.
+- Pontos entre 20 e 100 °C: sem eles, desenhar a curva tracejada, marcar os dois pontos medidos e dizer que o traço é ilustrativo.
 - A apostila é fonte interna: no site, citar só dados de livro ou URL pública e nunca a disciplina.
 
 ## Pronto quando

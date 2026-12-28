@@ -18,13 +18,15 @@ Regras de cena, quadros, demonstração e acessibilidade: `docs/moldes/MOLDE_BAN
 |---|---|---|
 | Procedimento | 100 mL de leite desnatado; 40 °C; 5 mL de ácido acético 5 % e depois gotas até pH 4,6; repouso de 5 min; gelo por 10 min; Büchner; lavar com água gelada; secar e pesar | LibreTexts, Triton College, Lab 12 (CC BY): https://chem.libretexts.org/Courses/Triton_College/Elementary_Organic_Chemistry_(Lab_Manual)/12:_LAB_12_-_ISOLATION_OF_MILK_PROTEIN_(CASEIN) |
 | pH do leite e pI da caseína | ≈ 6,6 e ≈ 4,6 | mesma fonte; o pH do leite também em McMaster, Exp. 7: https://ecampusontario.pressbooks.pub/maclevel1chemistrylabmanuals/chapter/experiment-7-determination-of-the-isoelectric-point-of-casein/ |
-| Parte da proteína do leite que é caseína | ≈ 80 % | LibreTexts, mesma página |
+| Parte da proteína do leite que é caseína | ≈ 80 % (variação de 70 a 82 %) | LibreTexts, mesma página; UFRGS, tabela 20 |
+| Teor no leite cru | caseína 2,44 g/100 mL (1,64 a 3,12); proteína bruta 3,05 (2,52 a 3,90); pH 6,70 | UFRGS, LacVet, "Fatores que afetam a composição e as características físico-químicas do leite" (seminário, 2001), tabela 20: https://www.ufrgs.br/lacvet/site/wp-content/uploads/2020/11/quimica_leite.pdf |
 | Por que precipita | sem carga líquida, as moléculas se repelem menos | McMaster, Exp. 7 |
 | Caseína é fosfoproteína | tabela de proteínas conjugadas | Lehninger-7 (espanhol), p. 89 (conferir) |
 
 ## Contas de conferência (o modelo tem de reproduzir)
 - Curva de solubilidade em forma de U, com mínimo em pH 4,6: a forma é didática e isso fica escrito na tela.
-- Massa esperada = proteína do rótulo × 0,80 × volume. Exemplo só depois de ter o teor com fonte.
+- 100 mL com 2,44 g/100 mL dão no máximo ≈ 2,4 g de caseína seca; pela faixa da tabela, de 1,6 a 3,1 g.
+- O teor é de leite cru; o roteiro usa desnatado. Dizer isso na tela e tratar o valor como referência, não como o do pacote.
 
 ## Passos (ações nos objetos)
 1. Medir o leite e aquecer a 40 °C, sem passar.
@@ -50,7 +52,7 @@ Lupa no béquer: a superfície da micela perde a carga negativa e elas se juntam
 Questões: escrever 3, com `porque` em cada alternativa, a partir dos cartões.
 
 ## Pendente de fonte (resolver antes de pôr no JSON)
-- Teor de proteína do leite desnatado: tabela oficial brasileira (TACO) ou rótulo.
+- Teor do leite desnatado líquido: a TACO (2ª ed., 2006) deixa essa linha em branco; só traz o leite em pó. Opcional: rótulo de um produto.
 - Cartão 3 (coalho): livro e página antes de responder.
 - Dado de solubilidade × pH para trocar a curva didática por uma real.
 

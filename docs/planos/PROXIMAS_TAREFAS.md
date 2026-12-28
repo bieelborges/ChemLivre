@@ -31,11 +31,11 @@
 - [ ] Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
 - [ ] Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
 
-**Bancadas em que falta a fonte de um dado central** (achar a fonte primeiro; sem ela, marcar `[!]`)
-- [ ] Orgânica: recristalização da acetanilida e ponto de fusão (`docs/briefings/bancada-organica-recristalizacao-da-acetanilida.md`): falta a solubilidade em água
-- [ ] Bioquímica: isolamento da caseína do leite no ponto isoelétrico, depois da glicina (`docs/briefings/bancada-bioquimica-caseina-do-leite.md`): falta o teor de proteína do leite
-- [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`): faltam os valores de Rf
-- [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`): faltam as cores de Ca, Sr, Ba e Cu
+**Bancadas com a fonte do dado central achada em 28/12** (ler os avisos do briefing sobre o limite de cada dado)
+- [ ] Orgânica: recristalização da acetanilida e ponto de fusão (`docs/briefings/bancada-organica-recristalizacao-da-acetanilida.md`)
+- [ ] Bioquímica: isolamento da caseína do leite no ponto isoelétrico, depois da glicina (`docs/briefings/bancada-bioquimica-caseina-do-leite.md`)
+- [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`)
+- [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**
 - [ ] Controles na cena também nas bancadas antigas (espátula e estufa do Al(acac)₃ etc.)
@@ -66,7 +66,7 @@
 ## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
 - [ ] Mudar para `disponivel` as bancadas e os equipamentos liberados
 - [ ] Defeitos pequenos anotados sem descrição: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demonstração do Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada do Co(acac)₃
-- [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada
+- [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada; faltam os Rf do AAS e do ácido salicílico
 - [ ] Calibração com padrões arrastáveis
 - [ ] Radar de eventos (`docs/planos/RADAR_DE_EVENTOS.md`): faltam os links oficiais
 - [ ] Curadoria de pesquisas recentes (`docs/planos/CURADORIA_PESQUISAS.md`): falta o nome da página

@@ -20,7 +20,9 @@ Regras de cena, quadros, demonstração e acessibilidade: `docs/moldes/MOLDE_BAN
 | Técnica | manchas a ≈ 1 cm da base; nível do eluente abaixo delas; cuba tampada | Apostila QMC5230 UFSC (2013), Exp. 4, p. 31 |
 | Revelação | iodo (manchas amarelas ou castanhas) ou UV em placa com indicador | Apostila QMC5230 UFSC (2013), Exp. 4, p. 30; LibreTexts: https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Experiments/4%3A_Thin_Layer_Chromatography_(Experiment) |
 | Cromatografia planar | fundamentos e detecção | Skoog-Inst5 (PDF p. 340–341; impressa = 2 × PDF − 6 ou − 5) |
-| Eluente e Rf de AAS e ácido salicílico | `[PENDENTE_FONTE]` | — |
+| Eluente que separa AAS de ácido salicílico | n-hexano, éter dietílico e ácido acético 80 % (7:2:1), em sílica gel 60 F254 | Molecules 2018, 23, 3115, que cita Bocheńska e Pyka (2012): https://pmc.ncbi.nlm.nih.gov/articles/PMC6320878/ |
+| Eluente que quase não separa | acetato de etila e ácido acético (10:1): Rf muito próximos | Univ. of Calgary, Chem 351, Exp. 9: https://www.chem.ucalgary.ca/courses/351/laboratory/351expt_09_TLC_exp.pdf |
+| Rf de AAS e de ácido salicílico nesse eluente | `[PENDENTE_FONTE]` | provável: Bocheńska e Pyka, J. Liq. Chromatogr. Relat. Technol. 35 (2012), 1346–1363 (acesso pago) |
 
 ## Contas de conferência (o modelo tem de reproduzir)
 - Rf sempre entre 0 e 1; mesma substância, mesmo Rf na mesma placa.
@@ -50,7 +52,7 @@ Lupa na placa: moléculas alternando entre a superfície com Si–OH e o eluente
 Questões: escrever 3, com `porque` em cada alternativa, a partir dos cartões.
 
 ## Pendente de fonte (resolver antes de pôr no JSON)
-- Eluente e os dois Rf, medidos na mesma placa, em fonte aberta. Sem isso, mostrar as manchas sem número e dizer que o valor é ilustrativo.
+- Os dois Rf, medidos na mesma placa (o eluente já tem fonte). Sem isso, mostrar as manchas sem número e dizer que o valor é ilustrativo.
 - A ordem das manchas também precisa de fonte: não deduzir só pela polaridade.
 - A apostila é fonte interna: no site, citar só dados de livro ou URL pública e nunca a disciplina.
 
