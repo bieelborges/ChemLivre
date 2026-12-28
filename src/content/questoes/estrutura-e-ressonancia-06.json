@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Uma mistura sólida de ácido benzoico (pKa 4,20), fenol (pKa 9,99) e naftaleno (neutro) foi dissolvida em acetato de etila (0,900 g/mL). Você quer levar só o ácido benzoico para a água na primeira extração. Qual solução usar, e em que camada do funil fica o benzoato?",
+  "alternativas": [
+    {
+      "texto": "\\ce{NaHCO3} aquoso; o benzoato fica na camada de baixo.",
+      "correta": true,
+      "porque": "O ácido conjugado do bicarbonato tem pKa 6,35: forma-se a partir do ácido benzoico (4,20), mas quase nada a partir do fenol (9,99). A água é mais densa que o acetato de etila e fica embaixo, com o benzoato."
+    },
+    {
+      "texto": "\\ce{NaOH} 2 mol/L; o benzoato fica na camada de baixo.",
+      "correta": false,
+      "porque": "A camada está certa, mas o \\ce{NaOH} desprotona também o fenol (pKa 9,99), e os dois saem juntos na água."
+    },
+    {
+      "texto": "\\ce{HCl} 3 mol/L; o ácido benzoico protonado desce para a água.",
+      "correta": false,
+      "porque": "O ácido benzoico não é básico o bastante para virar cátion em \\ce{HCl} aquoso: continua neutro e fica no acetato de etila."
+    },
+    {
+      "texto": "\\ce{NaHCO3} aquoso; o benzoato fica na camada de cima.",
+      "correta": false,
+      "porque": "A base está certa. Mas o benzoato é um sal e vai para a água, que é mais densa que o acetato de etila (0,900 g/mL) e fica embaixo."
+    }
+  ],
+  "dicas": [
+    "Compare o pKa do ácido carbônico (6,35) com o do ácido benzoico e o do fenol.",
+    "Quem fica por cima: a água ou um solvente de 0,900 g/mL?"
+  ],
+  "resolucao": "A base precisa tirar \\ce{H+} do ácido benzoico e poupar o fenol. O bicarbonato faz isso, porque o pKa do seu ácido conjugado (6,35) fica entre 4,20 e 9,99. O benzoato, iônico, passa para a água, que é a camada de baixo. O fenol e o naftaleno continuam no acetato de etila; depois, \\ce{NaOH} separaria o fenol.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "dados do CRC Handbook of Chemistry and Physics, 84ª ed.",
+    "dados": "pKa p. 8-44 (ácido carbônico) e p. 8-57 (ácido benzoico); densidade do acetato de etila a 20 °C p. 15-16"
+  },
+  "modulo": "estrutura-e-ressonancia",
+  "revisao": "ia"
+}
