@@ -1,7 +1,7 @@
 # Briefing: praticar, desempenho e percurso (inspirado no OK, passei!)
 
 > 28/12/2026. Visita ao site com a conta do Gabriel, só leitura (nenhum treino foi começado, então a tela de resolver e o resultado não foram vistos).
-> **Proposta: só construir com o OK do Gabriel.** Copiar a ideia, nunca texto, desenho ou questão.
+> **Entregas 1 a 3 aprovadas pelo Gabriel em 28/12 (na fila); 4 a 8 só com o OK dele.** Copiar a ideia, nunca texto, desenho ou questão.
 > Completa `plataforma-revisao-e-questoes.md` (caderno de erros, cartões, "Cai em prova"); não repete.
 
 ## O que existe hoje no Chem Livre

@@ -50,10 +50,15 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [!] Análise qualitativa: fonte da cor do FeS (preto). Procurado em 28/12 sem achar: CRC 84ª ed. só diz “col hex or tetr cry”; LibreTexts (Sulfide Ion; Separations with Thioacetamide) e Chemguide não dizem a cor. Falta um livro de análise qualitativa, como o Vogel
 - [ ] Módulos seguintes das trilhas de Orgânica, Físico-Química, Química Geral e Bioquímica, um por sessão (`docs/planos/PLANO_*.md`)
 
+**Depois da inauguração: praticar e desempenho** (`docs/briefings/plataforma-praticar-e-desempenho.md`, uma por sessão, nesta ordem; OK do Gabriel em 28/12)
+- [ ] Guardar as respostas das questões (entrega 1; responder passa a contar como dia de estudo)
+- [ ] Página Questões: resolver ali mesmo, com Salvas, Não vistas, Erros e "Treinar 10" (entrega 2)
+- [ ] Desempenho em `/progresso`: acertos por trilha e pontos a rever (entrega 3)
+
 **Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
 - [ ] Dica socrática como primeiro passo das dicas
 - [ ] Questões dos tipos `flashcard` e `lacuna`
-- [ ] Caderno de erros / "Minha revisão" em `/progresso`
+- [ ] Caderno de erros / "Minha revisão" em `/progresso`: só o espaçamento 1, 3, 7 e 14 dias, sobre as respostas já guardadas
 - [ ] Selo "Cai em prova", com fonte e revisão
 
 **Depois da inauguração: exploração** (`docs/briefings/plataforma-exploracao-e-conteudo.md`, uma por sessão)
@@ -68,7 +73,6 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Auditoria de UX do site inteiro (`ferramentas/auditar-ux.mjs`): só no fim, com todas as tarefas prontas (decisão do Gabriel, 28/12)
 - [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12, `ab2a8f4` (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `docs/planos/SUPABASE.md` e, por último, as chaves no build
 - [ ] Conta, parte 2 (mesmo briefing): trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
-- [ ] Dia de estudo contar também ao responder questão (hoje só conta ao marcar um módulo)
 - [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
 - [ ] Teste manual com leitor de tela
 
@@ -82,7 +86,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [!] (28/12: nenhuma tela pede hoje; vidrarias já redesenhadas, equipamentos e pictogramas fora; usar quando uma figura precisar) Imagens livres (`biblioteca-imagens/selecionadas/`, 81): ícones direto, as demais no estilo do site, com crédito em `/creditos`. Pular os pictogramas (usar os oficiais) e os equipamentos (precisam do aparelho real como referência)
 
 ## 4. Ideias (só com o OK do Gabriel)
-- [ ] Praticar, desempenho e percurso, inspirados no OK, passei! (`docs/briefings/plataforma-praticar-e-desempenho.md`, 8 entregas; a 1ª, guardar as respostas, é a base das outras)
+- [ ] Entregas 4 a 8 de `docs/briefings/plataforma-praticar-e-desempenho.md`: meta do dia, estudar em cartões, percurso da trilha, folha para imprimir e processos seletivos com conteúdo
 - [ ] Avaliar o BondSmith (MIT) para desenhar moléculas
 - [ ] Perfil de professor (e-mail institucional, Lattes/ORCID) e materiais CC BY
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
