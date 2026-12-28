@@ -1,8 +1,10 @@
 <script lang="ts">
-  // Cena 3: preparo por diluição — os mols de soluto na pipeta e no balão são os mesmos.
+  // Cena 3: preparo por diluição — os mols de soluto que saem da bureta e os do balão são os mesmos.
+  // Bureta de 50 mL, e não pipeta volumétrica: V₁ é um volume qualquer (até 31,25 mL), não uma alíquota fixa.
   import dados from '../../data/quimica-geral-03-reacoes-em-solucao.json';
   import FichaSvg from '../visuais/FichaSvg.svelte';
   import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
+  import { PECAS, yDoVolume } from '../../lib/vidraria-svg';
   import { resolverDiluicao } from '../../lib/quimica-geral-03-reacoes-em-solucao';
 
   let { descricao }: { descricao: string } = $props();
@@ -13,7 +15,8 @@
   const mols = $derived((r.c1 * r.v1_mL) / 1000);
   const escDe = (mL: number) => 0.5 * Math.cbrt(mL / 500); // tamanho proporcional à raiz cúbica do volume
   const ativar = (ev: KeyboardEvent, f: () => void) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); f(); } };
-  const nivelPipeta = $derived(70 * (r.v1_mL / vFinal) ** 0.5 + 6);
+  const ESC = 0.5, PE = 188; // bureta: parte do zero e para em V₁
+  const yBur = (mL: number) => PE + (yDoVolume('bureta', mL) - PECAS.bureta.base) * ESC;
 </script>
 
 <section role="group" class="bal" data-area="solidos" aria-label="Diluição em balão volumétrico">
@@ -22,11 +25,12 @@
     {#each dados.diluicao.concentracoes_finais_mol_L as c, k (c)}
       <FichaSvg x={6 + k * 76} y={20} w={72} h={28} rotulo={`${fmt(c, 2)} mol L⁻¹`} fonte={9.5} ativa={cFinal === c} onescolher={() => (cFinal = c)} />
     {/each}
-    <path d="M32 70 H50 V176 L43 192 H39 L32 176 Z" class="vidro-a" />
-    <path d={`M33 ${176 - nivelPipeta} H49 V176 L42.5 191 H39.5 L33 176 Z`} class="cheio" />
-    <text x="41" y="204" text-anchor="middle" class="rot">pipeta</text>
+    <VidrariaSvg tipo="bureta" x={41} y={PE} escala={ESC} volume={r.v1_mL} numeros numerosEsquerda fonte={8} />
+    <path d={`M52 ${yBur(0)} H57 V${yBur(r.v1_mL)} H52`} class="escoado" />
+    <text x="61" y={(yBur(0) + yBur(r.v1_mL)) / 2 + 3} class="rot">V₁</text>
+    <text x="41" y="204" text-anchor="middle" class="rot">bureta: V₁</text>
     <text x="41" y="216" text-anchor="middle" class="rot forte">{fmt(r.v1_mL, 2)} mL</text>
-    <path d="M62 130 h26" class="seta" marker-end="url(#seta-bal)" />
+    <path d="M64 150 h24" class="seta" marker-end="url(#seta-bal)" />
     <defs><marker id="seta-bal" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="ponta" /></marker></defs>
     {#each dados.diluicao.volumes_finais_mL as vol, k (vol)}
       {@const cx = 130 + k * 72}
@@ -38,8 +42,8 @@
     <text x="6" y="240" class="rot">estoque: {fmt(dados.diluicao.estoque_mol_L, 2)} mol L⁻¹ · toque no balão que vai usar; traço = aferição</text>
   </svg>
   <div class="resultado" role="status" aria-live="polite">
-    <strong>Pipetar {fmt(r.v1_mL, 2)} mL do estoque e completar até {vFinal} mL.</strong>
-    <span>Solvente acrescentado: cerca de {fmt(r.volumeSolventeAdicionado_mL, 1)} mL (fator de diluição {fmt(r.fatorDiluicao, 1)}). Soluto na pipeta e no balão: {fmt(mols * 1000, 2)} mmol, o mesmo nos dois: C₁V₁ = C₂V₂.</span>
+    <strong>Escoar {fmt(r.v1_mL, 2)} mL do estoque pela bureta e completar até {vFinal} mL.</strong>
+    <span>Solvente acrescentado: cerca de {fmt(r.volumeSolventeAdicionado_mL, 1)} mL (fator de diluição {fmt(r.fatorDiluicao, 1)}). Soluto no volume escoado e no balão: {fmt(mols * 1000, 2)} mmol, o mesmo nos dois: C₁V₁ = C₂V₂.</span>
   </div>
 </section>
 
@@ -47,8 +51,7 @@
   .bal { display: grid; gap: var(--espaco-3); min-width: 0; }
   .dado { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
   .fig { max-width: 36rem; height: auto; }
-  .vidro-a { fill: none; stroke: var(--texto); stroke-width: 1.5; stroke-linejoin: round; }
-  .cheio { fill: var(--area); fill-opacity: 0.75; }
+  .escoado { fill: none; stroke: var(--area); stroke-width: 1.5; }
   .seta { stroke: var(--texto-secundario); stroke-width: 2.5; }
   .ponta { fill: var(--texto-secundario); }
   .rot { font-size: 9px; fill: var(--texto-secundario); }

@@ -47,10 +47,10 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="preparo" titulo="Concentração molar: quanto soluto em cada litro">
   <BalaoVolumetricoEDiluicao
     client:visible
-    descricao="Fichas no rótulo escolhem a concentração final; três balões volumétricos (100, 250 e 500 mL) desenhados lado a lado: toque no que vai usar. A pipeta à esquerda mostra quantos mililitros do estoque de 2,40 mol/L pipetar, e o quadro abaixo dá o solvente acrescentado e os milimols, iguais na pipeta e no balão."
+    descricao="Fichas no rótulo escolhem a concentração final; três balões volumétricos (100, 250 e 500 mL) desenhados lado a lado: toque no que vai usar. A bureta à esquerda mostra quantos mililitros do estoque de 2,40 mol/L escoar, do zero até a leitura V₁, e o quadro abaixo dá o solvente acrescentado e os milimols, iguais no volume escoado e no balão."
   />
   <Legenda>
-    A <Termo id="concentracao-molar">concentração molar</Termo> é C = n/V, em mol L⁻¹. Ela não depende do tamanho da amostra. Para preparar, pipeta-se o estoque e completa-se com solvente até o menisco do balão.
+    A <Termo id="concentracao-molar">concentração molar</Termo> é C = n/V, em mol L⁻¹. Ela não depende do tamanho da amostra. Para preparar, mede-se o estoque (aqui, com a bureta) e completa-se com solvente até o menisco do balão.
   </Legenda>
   <EntendaMelhor titulo="Preparar em balão volumétrico">
     **Definição.** Quantidade de matéria do soluto dividida pelo volume da solução inteira, não do solvente *(Bra1, Seção 2.11, p. 55 em diante; Rus1, Seção 2.8, p. 101–109)*.
@@ -64,7 +64,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="diluicao" titulo="Diluir muda a concentração, não a quantidade de soluto">
   <BalaoVolumetricoEDiluicao
     client:visible
-    descricao="Mesmo painel de diluição da cena anterior, agora para observar a conservação dos mols. Botões de concentração e de volume do balão; o quadro mostra que o número de milimols na pipeta é igual ao do balão e o fator de diluição."
+    descricao="Mesmo painel de diluição da cena anterior, agora para observar a conservação dos mols. Botões de concentração e de volume do balão; o quadro mostra que o número de milimols no volume escoado da bureta é igual ao do balão e o fator de diluição."
   />
   <Legenda>
     Na <Termo id="diluicao">diluição</Termo> o soluto é o mesmo: C₁V₁ = C₂V₂. Como só se acrescenta solvente, V₂ ≥ V₁ e C₂ ≤ C₁. Um resultado fora disso mostra erro de conta.
