@@ -51,8 +51,15 @@ Lupa no topo do tubo: moléculas de H₂ e de H₂O batendo na parede, com a fra
 
 Questões: escrever 3, com `porque` em cada alternativa, a partir dos cartões.
 
-## Pendente de fonte (resolver antes de pôr no JSON)
-- Segurança do H₂ (inflamável): frase H no PubChem.
+## Conferido nas fontes (28/12/2026)
+- **PubChem, classificação GHS:** H₂ (CID 783): H220, perigo, GHS02 e GHS04. HCl (CID 313): H314 e H331, perigo, GHS04, GHS05 e GHS06; vale para o gás ou o concentrado, a solução é diluída. Mg (CID 5462224): as notificações variam com a forma (H228, 45 %; H250, 37 %; H260, 37 %; H261, 45 %; 18 % não classificam), GHS02.
+- **Roteiro LibreTexts 2514, lido por inteiro:** Mg em alça de cobre presa à rolha de um furo; ≈ 10 mL de HCl 6 mol/L pelo funil; água por cima com o tubo a ≈ 45°, até encher; tapar o furo com o dedo e inverter no béquer; bater no tubo; levar tapado à proveta alta, nivelar e ler; T é a da água da proveta; 3 medidas.
+- **Se não der para nivelar:** corrigir a pressão pela altura da coluna, h(mm de água)/13,59 = mmHg.
+- **Resíduo:** o roteiro manda a solução final (ácido diluído e MgCl₂) para a pia com muita água. A bancada mantém a bombona de aquoso ácido-base; dizer isso no texto. O fio de cobre volta para uso.
+- Ainda não reconferidos no CRC: pressões de vapor e massa molar da tabela acima.
+
+## Padrão mais recente para copiar
+Bancada de precipitação e condutividade (`cenaCondutividade.ts`, `precipitacao-condutividade.svelte.ts`, `Bancada3DCondutividade.svelte`, `BancadaCondutividade.svelte`), já nas peças comuns.
 
 ## Pronto quando
 Demonstração testada, com volume molar a menos de 2 % do ideal sem erros e ≈ 3 % alto sem o desconto do vapor · passos por toque e teclado · `npm run testar:curto` e build sem erro · conferida no navegador (computador e celular) · página `estado: em-breve`.
