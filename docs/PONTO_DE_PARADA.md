@@ -5,7 +5,7 @@
 ## Estado atual
 - Site no ar em https://chemlivre.com.br; inauguração em 01/01/2027.
 - Módulos: todas as 7 trilhas `disponivel`. A melhoria segue em público, com o uso e as sugestões (decisão do Gabriel).
-- Bancadas: as 4 de Inorgânica publicadas; 6 de Analítica, a síntese do AAS, a extração ácido-base e a titulação da glicina `em-breve`.
+- Bancadas: todas as 13 liberadas pelo Gabriel em 28/12 (as novas continuam entrando `em-breve` até ele conferir).
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
 - Conta: parte 1 pronta em 28/12, testada só com servidor simulado; falta aplicar a migration `0003` e ligar as chaves (passos em `docs/planos/SUPABASE.md`).

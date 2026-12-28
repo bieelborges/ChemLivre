@@ -10,7 +10,6 @@
 ## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
 <!-- fila:inicio -->
 **Até a inauguração (01/01/2027)**: a conta, parte 1, já tem o código pronto e espera os passos do Gabriel (seção 2); a fila segue daqui
-- [~] Alvos de toque pequenos (trilhas de Química Geral, Orgânica, Físico-Química e Bioquímica feitas em 28/12, de 201 para 76). Falta: peças comuns `TermometroSvg` (marcas se sobrepõem um pouco) e `PistaoSvg` (32 px), que são a maioria do que sobrou; depois Inorgânica e as demais trilhas
 - [ ] Avisos moderados de `docs/revisoes/auditoria-ux.md` (o relatório é de 21/12: rodar a auditoria inteira de novo antes) e incluir as páginas das bancadas e a Biblioteca em `ferramentas/auditar-ux.mjs`, que hoje não as audita
 
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
@@ -47,10 +46,8 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**
-- [ ] Controles na cena também nas bancadas antigas (espátula e estufa do Al(acac)₃ etc.)
 - [ ] Orgânica: levar ao site a questão pronta da extração ácido-base (`docs/briefings/questoes/organica-extracao-acido-base.json`); a densidade do enunciado (0,902) difere do CRC (0,9003)
-- [ ] Análise qualitativa: achar a fonte da cor do FeS
-- [ ] Trilha por ementa: sinônimos, conceitos de todas as trilhas e datas de prova virando agenda de revisão
+- [!] Análise qualitativa: fonte da cor do FeS (preto). Procurado em 28/12 sem achar: CRC 84ª ed. só diz “col hex or tetr cry”; LibreTexts (Sulfide Ion; Separations with Thioacetamide) e Chemguide não dizem a cor. Falta um livro de análise qualitativa, como o Vogel
 - [ ] Módulos seguintes das trilhas de Orgânica, Físico-Química, Química Geral e Bioquímica, um por sessão (`docs/planos/PLANO_*.md`)
 
 **Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
@@ -77,9 +74,9 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 
 ## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
 - [ ] Push dos commits locais: leva ao site a correção da lei de Charles em Gases e TCM (a figura quebra no site publicado), a estante, os alvos de toque e a extração ácido-base em breve
-- [ ] Mudar para `disponivel` as bancadas e os equipamentos liberados
+- [ ] Mudar para `disponivel` os equipamentos, quando o Gabriel liberar (bancadas liberadas em 28/12)
 - [ ] Defeitos pequenos anotados sem descrição: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demonstração do Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada do Co(acac)₃
-- [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada; faltam os Rf do AAS e do ácido salicílico. A cuba, a placa e a lâmpada UV já existem (`src/lab/cena/funilSeparacao.ts` e `PlacaCcd.svelte`)
+- [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada; faltam os Rf do AAS e do ácido salicílico (procurados de novo em 28/12: só relatórios de aluno; PMC6320878 não abriu). A cuba, a placa e a lâmpada UV já existem (`src/lab/cena/funilSeparacao.ts` e `PlacaCcd.svelte`)
 - [ ] Calibração com padrões arrastáveis
 - [ ] Radar de eventos (`docs/planos/RADAR_DE_EVENTOS.md`): faltam os links oficiais
 - [ ] Curadoria de pesquisas recentes (`docs/planos/CURADORIA_PESQUISAS.md`): falta o nome da página
@@ -91,6 +88,10 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Nove bancadas liberadas pelo Gabriel (28/12)
+- [x] Réguas arrastáveis e controles na cena no Al(acac)₃ e nos carboxilatos de cobre (28/12)
+- [x] Alvos de toque (28/12): nos módulos, `src/lib/toque-proximo.ts` aciona o botão mais próximo a até 22 px do dedo; a auditoria ainda lista esses botões porque mede só o desenho. Ficam estreitas as metades de caixa de orbital (26 px) e as casas do mapa do par inerte (24 px)
+- [x] Trilha por ementa (28/12): sinônimos e agenda até as provas, com véspera de revisão
 - [x] Busca no site inteiro (28/12): barra de vidro no topo que nasce da lupa (⌘K/Ctrl+K), sugestões, sinônimos e erros de digitação; índice `src/pages/busca.json.ts`, lógica `src/lib/busca.ts`
 - [x] Referências dos módulos e trilha por ementa ligadas à ficha da obra na Biblioteca (28/12, `ferramentas/links-biblioteca.mjs`)
 - [x] Barra lateral: o nome abre a página da seção e só a seta expande; tema dentro dela. Trilhas e laboratório em fileiras que deslizam (`src/components/Fileira.astro`), com o progresso abaixo do título (28/12)

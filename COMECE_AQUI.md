@@ -9,16 +9,17 @@
 - [ ] **Ligar a conta:** os 7 passos de `docs/planos/SUPABASE.md`, na ordem
 
 ## Conferir no navegador
-- [ ] Bancadas novas, só no seu Mac até o próximo push: `/laboratorio/extracao-acido-base` e `/laboratorio/titulacao-glicina`
-- [ ] Bancadas em breve: [síntese do AAS](https://chemlivre.com.br/laboratorio/sintese-aas), [titulação ácido-base](https://chemlivre.com.br/laboratorio/titulacao-acido-base), [dureza da água](https://chemlivre.com.br/laboratorio/dureza-edta), [ferro](https://chemlivre.com.br/laboratorio/ferro-fenantrolina), [analgésicos](https://chemlivre.com.br/laboratorio/clae-analgesicos), [fluoreto](https://chemlivre.com.br/laboratorio/fluoreto-ise), [metais-traço](https://chemlivre.com.br/laboratorio/metais-asv)
+- [ ] As 9 bancadas liberadas em 28/12: olhar com calma quando puder; a extração ácido-base e a titulação da glicina só aparecem no site depois do próximo push
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
 - [ ] Páginas: [meu progresso](https://chemlivre.com.br/progresso), [trilha por ementa](https://chemlivre.com.br/trilha-por-ementa) com um PDF real, [conta](https://chemlivre.com.br/conta) e [privacidade](https://chemlivre.com.br/privacidade)
 - [ ] Dúvidas de química que sobraram: [roteiro de conferência](docs/revisoes/ROTEIRO_CONFERENCIA.md)
 
 ## Decidir
+- Enviar os commits ao GitHub (push) e atualizar o site?
+- Tem um livro de análise qualitativa (Vogel, por exemplo)? Serve de fonte para a cor do FeS
 - A página de privacidade usa `contato@chemlivre.com.br`: fica assim ou prefere uma caixa só para isso?
 - Questão de completar palavra: escolher entre fichas (como o resto do site) ou digitar?
-- As bancadas e os equipamentos em breve já podem ficar disponíveis?
+- Os 7 equipamentos em breve já podem ficar disponíveis?
 - A Calibração ganha padrões que se arrastam no gráfico?
 - Defeitos pequenos anotados sem descrição (seção 3 da lista do Claude): você ainda vê algum?
 - Radar de eventos: quais os links oficiais dos primeiros? Curadoria de pesquisas: qual o nome da página?
