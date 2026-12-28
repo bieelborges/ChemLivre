@@ -50,7 +50,7 @@ Lupa no béquer: cada SO₄²⁻ que entra tira um Ba²⁺, e o H⁺ tira um OH�
 
 Questões: escrever 3, com `porque` em cada alternativa, a partir dos cartões.
 
-## Pendente de fonte (resolver antes de pôr no JSON)
+## Pendente de fonte (resolvido em 28/12/2026: ½ SO₄²⁻ 80,0 e NO₃⁻ 71,42, CRC-84 PDF p. 932; regras de solubilidade, Brady e Humiston vol. 1, p. 194–195)
 - Valores de ½ SO₄²⁻ e NO₃⁻ na página do CRC.
 - Regras de solubilidade: livro e página (Brady ou Atkins).
 

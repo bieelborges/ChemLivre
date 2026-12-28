@@ -1,0 +1,36 @@
+---
+// precipitacao-condutividade.astro — bancada de Química Geral: precipitação em tubos e Ba(OH)2 + H2SO4 pela condutividade.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCondutividade from '../../components/lab/bancada/BancadaCondutividade.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Reações em solução: precipitação e condutividade" descricao="Preveja quais misturas formam sólido, junte ácido sulfúrico a hidróxido de bário e veja a lâmpada apagar quando os íons acabam.">
+  <div class="container pagina">
+  <h1>Reações em solução: precipitação e condutividade</h1>
+  <p class="texto">Quem conduz corrente na água são os íons. Quando eles viram sólido ou água, a lâmpada apaga.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCondutividade client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/precipitacao-condutividade.json</code> (<code>revisao: ia</code>): condutividades iônicas, Kps e pKa₂ do CRC Handbook, 84ª ed.; regras de solubilidade de Brady e Humiston, vol. 1, p. 194–195. A condutividade é a soma dos íons à diluição infinita, por isso as soluções são diluídas. Concentrações, ruído, lâmpada e efeito da célula suja são escolhas didáticas do site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

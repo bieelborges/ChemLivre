@@ -1,0 +1,170 @@
+{
+  "_leia": "Dados da bancada de reações em solução: precipitação em tubos (Q contra Kps) e Ba(OH)2 + H2SO4 seguido pela condutividade.",
+  "fonte_geral": "CRC Handbook, 84ª ed.; Brady e Humiston, Química Geral, vol. 1; demonstração de base: University of Colorado Boulder, E790",
+  "revisao": "ia",
+  "literatura": {
+    "condutividade_ionica": {
+      "_leia": "λ a 25 °C e diluição infinita, em 10⁻⁴ m² S mol⁻¹ (= S cm² por mol de carga). Ba, SO4: valores de ½ Ba²⁺ e ½ SO4²⁻.",
+      "valores": { "H": 349.65, "OH": 198, "Ba": 63.6, "SO4": 80.0, "HSO4": 52, "Na": 50.08, "K": 73.48, "Ag": 61.9, "Cl": 76.31, "NO3": 71.42 },
+      "fonte": "CRC-84, Ionic Conductivity and Diffusion at Infinite Dilution, PDF p. 931–932",
+      "revisao": "ia"
+    },
+    "padrao_kcl": { "k_mS_cm": 1.408, "molalidade": 0.01, "fonte": "CRC-84, Standard KCl Solutions for Calibrating Conductivity Cells, PDF p. 929 (0,01 mol/kg, 25 °C: 1408,23 µS/cm)", "revisao": "ia" },
+    "efeito_da_concentracao": { "kcl_infinita": 149.79, "kcl_0_01": 141.2, "fonte": "CRC-84, Equivalent Conductivity of Electrolytes, PDF p. 930", "revisao": "ia" },
+    "pKa2_acido_sulfurico": { "valor": 1.99, "fonte": "CRC-84, Dissociation Constants of Inorganic Acids and Bases, PDF p. 1241", "revisao": "ia" },
+    "kps": {
+      "_leia": "Q = [cátion]^a [ânion]^b, comparado com o Kps a 25 °C.",
+      "itens": [
+        { "id": "agcl", "formula": "AgCl", "cation": "ag", "anion": "cl", "a": 1, "b": 1, "valor": 1.77e-10, "equacao": "\\ce{Ag+(aq) + Cl-(aq) -> AgCl(s)}", "fonte": "CRC-84, PDF p. 1315", "revisao": "ia" },
+        { "id": "baso4", "formula": "BaSO₄", "cation": "ba", "anion": "so4", "a": 1, "b": 1, "valor": 1.08e-10, "equacao": "\\ce{Ba^2+(aq) + SO4^2-(aq) -> BaSO4(s)}", "fonte": "CRC-84, PDF p. 1313", "revisao": "ia" },
+        { "id": "ag2so4", "formula": "Ag₂SO₄", "cation": "ag", "anion": "so4", "a": 2, "b": 1, "valor": 1.2e-5, "equacao": "\\ce{2 Ag+(aq) + SO4^2-(aq) -> Ag2SO4(s)}", "fonte": "CRC-84, PDF p. 1315", "revisao": "ia" },
+        { "id": "bano32", "formula": "Ba(NO₃)₂", "cation": "ba", "anion": "no3", "a": 1, "b": 2, "valor": 4.64e-3, "equacao": "\\ce{Ba^2+(aq) + 2 NO3-(aq) -> Ba(NO3)2(s)}", "fonte": "CRC-84, PDF p. 1313", "revisao": "ia" }
+      ]
+    }
+  },
+  "solucoes": {
+    "_leia": "As cinco soluções da estante. n = quantos íons por fórmula.",
+    "fonte": "fórmulas; sais solúveis pelas regras de Brady e Humiston, vol. 1, p. 194–195",
+    "revisao": "ia",
+    "itens": [
+      { "id": "agno3", "formula": "AgNO₃", "cation": { "id": "ag", "txt": "Ag⁺", "z": 1, "n": 1 }, "anion": { "id": "no3", "txt": "NO₃⁻", "z": -1, "n": 1 } },
+      { "id": "nacl", "formula": "NaCl", "cation": { "id": "na", "txt": "Na⁺", "z": 1, "n": 1 }, "anion": { "id": "cl", "txt": "Cl⁻", "z": -1, "n": 1 } },
+      { "id": "bacl2", "formula": "BaCl₂", "cation": { "id": "ba", "txt": "Ba²⁺", "z": 2, "n": 1 }, "anion": { "id": "cl", "txt": "Cl⁻", "z": -1, "n": 2 } },
+      { "id": "na2so4", "formula": "Na₂SO₄", "cation": { "id": "na", "txt": "Na⁺", "z": 1, "n": 2 }, "anion": { "id": "so4", "txt": "SO₄²⁻", "z": -2, "n": 1 } },
+      { "id": "kno3", "formula": "KNO₃", "cation": { "id": "k", "txt": "K⁺", "z": 1, "n": 1 }, "anion": { "id": "no3", "txt": "NO₃⁻", "z": -1, "n": 1 } }
+    ]
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação. A demonstração de base usa 2 g de Ba(OH)2·8H2O e H2SO4 0,25 mol/L; aqui tudo é mais diluído, para a soma dos íons à diluição infinita ser razoável.",
+    "fonte": "adaptação do site sobre a demonstração E790 da University of Colorado Boulder (https://www.colorado.edu/lab/lecture-demo-manual/e790-prep-notes)",
+    "revisao": "ia",
+    "c_tubos_mol_L": 0.01,
+    "pares_pedidos": [["agno3", "nacl"], ["bacl2", "na2so4"], ["nacl", "kno3"]],
+    "volume_baoh2_mL": 100,
+    "c_baoh2_mol_L": 0.01,
+    "c_h2so4_mol_L": 0.1,
+    "volume_bureta_mL": 25,
+    "volume_gota_mL": 0.05,
+    "jorro_acima_de_abertura": 0.6,
+    "passo_jorro_mL": 1,
+    "passo_gotas_mL": 0.2,
+    "passo_minimo_mL": 0.05,
+    "k_perto_do_minimo_mS_cm": 0.8,
+    "passou_do_minimo_mL": 0.3,
+    "volume_final_mL": 14,
+    "volume_limite_mL": 16,
+    "folga_minimo_mL": 0.4,
+    "faixa_depois_mL": 1.8,
+    "tolerancia_marca_mL": 0.2,
+    "ruido_relativo": 0.002,
+    "kcl_na_celula_mmol": 0.1,
+    "lampada_apaga_mS_cm": 0.05,
+    "lampada_cheia_mS_cm": 5.2
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "bario", "nome": "suspensão de BaSO₄ com excesso de H₂SO₄ e tubos com prata e bário", "tratamento": "recolher sólido e líquido na bombona de metais, nunca na pia", "fonte": "University of Colorado Boulder, E790 (recipiente próprio para resíduo de bário)", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação da substância pura ou concentrada, conferida no PubChem (seção GHS) em 28/12/2026; as soluções da bancada são diluídas. A ficha do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "Ba(OH)₂ 0,0100 mol/L", "formula": "Ba(OH)2", "cid": 6093286, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6093286#section=GHS-Classification", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "frases": "sólido: H302, H314 e H332 (nocivo, corrosivo)" },
+      { "nome": "H₂SO₄ 0,1000 mol/L", "formula": "H2SO4", "cid": 1118, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1118#section=GHS-Classification", "pictogramas": ["GHS05"], "palavra": "Perigo", "frases": "concentrado: H314 (queimaduras graves)" },
+      { "nome": "KCl 0,01 mol/kg (padrão)", "formula": "KCl", "cid": 4873, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4873#section=GHS-Classification", "pictogramas": [], "palavra": "", "frases": "não classificado como perigoso pela maioria das notificações" },
+      { "nome": "AgNO₃ 0,010 mol/L", "formula": "AgNO3", "cid": 24470, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24470#section=GHS-Classification", "pictogramas": ["GHS03", "GHS05", "GHS09"], "palavra": "Perigo", "frases": "sólido: H272, H314 e H410; mancha a pele" },
+      { "nome": "BaCl₂ 0,010 mol/L", "formula": "BaCl2", "cid": 25204, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25204#section=GHS-Classification", "pictogramas": ["GHS06"], "palavra": "Perigo", "frases": "sólido: H301 e H332 (tóxico se ingerido)" },
+      { "nome": "KNO₃ 0,010 mol/L", "formula": "KNO3", "cid": 24434, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24434#section=GHS-Classification", "pictogramas": ["GHS03", "GHS07"], "palavra": "Perigo", "frases": "sólido: H272, H315, H319 e H335" },
+      { "nome": "NaCl 0,010 mol/L", "formula": "NaCl", "cid": 5234, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5234#section=GHS-Classification", "pictogramas": [], "palavra": "", "frases": "não classificado como perigoso pela maioria das notificações" },
+      { "nome": "Na₂SO₄ 0,010 mol/L", "formula": "Na2SO4", "cid": 24436, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24436#section=GHS-Classification", "pictogramas": [], "palavra": "", "frases": "não classificado como perigoso pela maioria das notificações" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json.",
+    "bequer_250mL": { "diametro_mm": 70, "altura_max_mm": 95, "parede_min_mm": 1.0, "norma": "ISO 3819 (béquer forma baixa)", "fonte": "ISO 3819 (béquer forma baixa, 250 mL: Ø 70 × 95 mm)", "revisao": "ia" },
+    "condutivimetro": { "corpo_cm": [18, 9, 14], "celula_diametro_mm": 12, "celula_comprimento_cm": 14, "fonte": "condutivímetro de bancada e célula de duas placas genéricos; a lâmpada em série é peça didática", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "bureta": { "volume_mL": 25, "altura_ponta_ao_tampo_cm": 24, "fonte": "ver pecas-chapa-bureta.json (ISO 385, classe A)", "revisao": "ia" },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Equação iônica simplificada",
+        "curto": "Escreva só quem reage: Ag⁺ + Cl⁻ → AgCl. Na⁺ e NO₃⁻ só assistem.",
+        "texto": "Em água, os sais solúveis já estão separados em íons. Quando $\\ce{AgNO3}$ encontra $\\ce{NaCl}$, só dois deles se juntam:\n$$\\ce{Ag+(aq) + Cl-(aq) -> AgCl(s)}$$\n$\\ce{Na+}$ e $\\ce{NO3-}$ estão iguais antes e depois: são íons espectadores.\nA equação iônica simplificada deixa os espectadores de fora e mostra a reação que ocorre de fato.",
+        "fonte": "Brady e Humiston, vol. 1, p. 195 (equação iônica e íons espectadores)",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Q contra Kps",
+        "curto": "Q maior que Kps: forma sólido. Q menor: continua límpido.",
+        "texto": "Misture e calcule $Q$ com as concentrações do instante da mistura. No $\\ce{AgCl}$:\n$$Q = [\\ce{Ag+}][\\ce{Cl-}] = (5{,}0\\times10^{-3})^2 = 2{,}5\\times10^{-5}$$\nO $K_{ps}$ é $1{,}77\\times10^{-10}$. $Q$ é mais de cem mil vezes maior, e o sólido se forma até o produto cair ao valor do $K_{ps}$.\nAs regras de solubilidade resumem isso: cloretos são solúveis, menos os de $\\ce{Ag+}$, $\\ce{Pb^2+}$ e $\\ce{Hg2^2+}$; sulfatos também, menos os de $\\ce{Ba^2+}$, $\\ce{Sr^2+}$ e $\\ce{Pb^2+}$.",
+        "fonte": "Kps: CRC-84, PDF p. 1313–1315; regras: Brady e Humiston, vol. 1, p. 194–195; critério Q e Kps: Atkins, Princípios de Química, seção 11.12, p. 588",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Condutividade é soma",
+        "curto": "Cada íon leva sua parte da corrente. Menos íons livres, menos corrente.",
+        "texto": "Em solução, quem leva a corrente são os íons. Em solução diluída, cada um contribui por conta própria:\n$$\\kappa = \\sum_i \\lambda_i\\,|z_i|\\,c_i$$\nNo começo, $\\ce{Ba(OH)2}$ 0,0100 mol/L:\n$$\\kappa = 0{,}0200 \\times (63{,}6 + 198) = 5{,}2\\ \\text{mS/cm}$$\nOs $\\lambda$ são de diluição infinita. Em 0,01 mol/L os íons já se atrapalham um pouco: no $\\ce{KCl}$, a condutividade real é cerca de 6% menor. Aqui esse desconto não é feito.",
+        "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 763; λ: CRC-84, PDF p. 930–932",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Por que H⁺ e OH⁻ conduzem tanto?",
+        "curto": "H⁺: 350. OH⁻: 198. Os outros íons: 50 a 80. A carga salta de molécula em molécula.",
+        "texto": "Um íon comum atravessa a água arrastando moléculas em volta. O $\\ce{H+}$ não precisa ir inteiro: um próton passa para a molécula vizinha, que solta outro do lado oposto, e a carga avança mais rápido que qualquer átomo.\nÉ o mecanismo de Grotthuss; o $\\ce{OH-}$ se beneficia de um salto parecido. Os detalhes ainda são discutidos.\nPor isso a curva cai tanto quando o $\\ce{OH-}$ some e sobe tão depressa quando sobra $\\ce{H+}$.",
+        "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 766; λ: CRC-84, PDF p. 931–932",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias; contas feitas com os λ do CRC-84, descontada a diluição.",
+    "cartoes": [
+      {
+        "id": "t-hcl",
+        "tipo": "teoria",
+        "pergunta": "Se você trocar o H₂SO₄ por HCl, a lâmpada apaga na equivalência?",
+        "cenarios": [
+          { "texto": "Não: ela enfraquece, mas continua acesa.", "correto": true, "porque": "O OH⁻ vira água, mas o BaCl₂ é solúvel: Ba²⁺ e Cl⁻ continuam livres. Sobra perto de 53% da condutividade do começo." },
+          { "texto": "Sim: ácido e base se neutralizam e não sobra nada.", "correto": false, "porque": "Neutralizar tira o H⁺ e o OH⁻. Os outros dois íons ficam, a não ser que formem um sólido." },
+          { "texto": "Ela brilha mais, porque o HCl é um ácido forte.", "correto": false, "porque": "Antes da equivalência, cada H⁺ que entra encontra um OH⁻ e vira água. O Cl⁻ fica no lugar do OH⁻ e conduz menos: 76 contra 198." }
+        ],
+        "explicacao": "Com H₂SO₄ há duas reações ao mesmo tempo, e as duas tiram íons da água: BaSO₄(s) e H₂O."
+      },
+      {
+        "id": "t-na2so4",
+        "tipo": "teoria",
+        "pergunta": "E com Na₂SO₄ no lugar do ácido? O BaSO₄ se forma do mesmo jeito.",
+        "cenarios": [
+          { "texto": "A lâmpada quase não muda.", "correto": true, "porque": "Sai o Ba²⁺, entram dois Na⁺, e o OH⁻ fica todo lá. Na equivalência resta perto de 95% da condutividade do começo." },
+          { "texto": "Apaga, porque o bário precipita todo.", "correto": false, "porque": "O bário levava só um quarto da corrente. O OH⁻, que levava o resto, continua livre." },
+          { "texto": "Cai pela metade, porque só uma das reações ocorre.", "correto": false, "porque": "As duas reações não pesam igual. Conta quanto cada íon conduz, e o Na⁺ ocupa o lugar do Ba²⁺." }
+        ],
+        "explicacao": "Formar sólido não basta para a condutividade cair: importa quais íons sobram na água."
+      },
+      {
+        "id": "m-nada",
+        "tipo": "metodologia",
+        "pergunta": "Você misturou NaCl com KNO₃ e nada mudou. Houve reação?",
+        "cenarios": [
+          { "texto": "Não: os quatro íons continuam livres, como antes.", "correto": true, "porque": "Nenhum par forma sólido, gás ou molécula. Na equação iônica todos seriam espectadores, e não sobra nada para escrever." },
+          { "texto": "Sim: formaram-se NaNO₃ e KCl.", "correto": false, "porque": "Esses sais também são solúveis. No papel dá para trocar os pares; na água, os íons já estavam soltos e continuam soltos." },
+          { "texto": "Sim, mas o produto é incolor.", "correto": false, "porque": "Não é falta de cor: não há produto. Um condutivímetro mostraria a soma dos mesmos quatro íons." }
+        ],
+        "explicacao": "Não ver mudança não prova que nada ocorreu: ácido com base também fica límpido. Aqui a prova é que nenhum par de íons tem com o que se juntar."
+      }
+    ],
+    "revisao": "ia"
+  }
+}

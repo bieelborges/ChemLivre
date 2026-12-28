@@ -38,4 +38,11 @@ export const gruposLaboratorio = [
       { slug: 'titulacao-glicina', fig: 'phmetro', titulo: 'Titulação da glicina', resumo: 'Ache os dois pKa e o pH em que a carga some.', usa: 'Bureta, pHmetro, eletroforese' },
     ],
   },
+  {
+    area: 'Química Geral',
+    cor: 'elementos',
+    bancadas: [
+      { slug: 'precipitacao-condutividade', fig: 'bureta', titulo: 'Precipitação e condutividade', resumo: 'Junte ácido e base e veja a lâmpada apagar.', usa: 'Condutivímetro, bureta', emBreve: true },
+    ],
+  },
 ];

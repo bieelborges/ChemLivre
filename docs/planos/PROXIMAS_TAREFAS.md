@@ -14,9 +14,6 @@
 
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
-_1. Bureta, agitador e pHmetro (já prontos; novo: condutivímetro)_
-- [ ] Química Geral: reações em solução (precipitação e condutividade) (`docs/briefings/bancada-quimica-geral-precipitacao-e-condutividade.md`)
-
 _2. Espectrofotômetro e cubetas (já prontos; novo: micropipeta, que serve às duas)_
 - [ ] Bioquímica: cinética enzimática (`docs/briefings/bancada-bioquimica-cinetica-enzimatica.md`)
 - [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
@@ -92,6 +89,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Bancada de precipitação e condutividade, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peça nova `src/lab/cena/condutivimetro.ts`
 - [x] Push de 28/12 (`8c53fa3`): site atualizado com a busca, a estante, as bancadas liberadas e a correção da lei de Charles
 - [x] Nove bancadas liberadas pelo Gabriel (28/12)
 - [x] Réguas arrastáveis e controles na cena no Al(acac)₃ e nos carboxilatos de cobre (28/12)
