@@ -10,8 +10,8 @@
 ## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
 <!-- fila:inicio -->
 **Até a inauguração (01/01/2027)**: a conta, parte 1, já tem o código pronto e espera os passos do Gabriel (seção 2); a fila segue daqui
-- [ ] Busca no site inteiro, com índice próprio e leve feito no build (sem Pagefind por enquanto): conceitos, cenas, módulos, bancadas, equipamentos, Biblioteca e processos seletivos. Lupa no cabeçalho (no celular, tela cheia) e atalho ⌘K/Ctrl+K; resultados por tipo, com link direto para a cena; aceita falta de acento, erros pequenos e sinônimos (HPLC/CLAE, aspirina/AAS, Kps). O índice só carrega ao abrir a busca
-- [ ] Links para a estante virtual: dos módulos (referências) e da trilha por ementa para a ficha da obra na Biblioteca
+- [~] (28/12, na conversa do app) Busca no site inteiro, com índice próprio e leve feito no build (sem Pagefind por enquanto): conceitos, cenas, módulos, bancadas, equipamentos, Biblioteca e processos seletivos. Lupa no cabeçalho (no celular, tela cheia) e atalho ⌘K/Ctrl+K; resultados por tipo, com link direto para a cena; aceita falta de acento, erros pequenos e sinônimos (HPLC/CLAE, aspirina/AAS, Kps). O índice só carrega ao abrir a busca
+- [~] (28/12, na conversa do app) Links para a estante virtual: dos módulos (referências) e da trilha por ementa para a ficha da obra na Biblioteca
 - [~] Alvos de toque pequenos (trilhas de Química Geral, Orgânica, Físico-Química e Bioquímica feitas em 28/12, de 201 para 76). Falta: peças comuns `TermometroSvg` (marcas se sobrepõem um pouco) e `PistaoSvg` (32 px), que são a maioria do que sobrou; depois Inorgânica e as demais trilhas
 - [ ] Avisos moderados de `docs/revisoes/auditoria-ux.md` (o relatório é de 21/12: rodar a auditoria inteira de novo antes) e incluir as páginas das bancadas e a Biblioteca em `ferramentas/auditar-ux.mjs`, que hoje não as audita
 
