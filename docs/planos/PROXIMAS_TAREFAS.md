@@ -4,20 +4,18 @@
 > Um item por sessão; ajustes pequenos podem ir em sequência. O que depende do Gabriel está em `COMECE_AQUI.md`.
 > Marcas: `[ ]` aberta · `[~]` em andamento (com nota) · `[x]` feita (com o commit) · `[!]` travada (com o motivo).
 > O que já foi feito até 26/12/2026: `docs/arquivo/planos/proximas-tarefas-ate-2026-12-26.md`.
-> Bancadas: `docs/moldes/MOLDE_BANCADA.md` e `docs/regras/PADRAO_DIDATICO_BANCADAS.md`; controles na própria cena (arrastar, com teclado), sem botões +/−; entram `em-breve`. Sem briefing? Escrever antes, por `docs/briefings/_modelo.md`, com livro e página.
+> Bancadas: `docs/moldes/MOLDE_BANCADA.md` e `docs/regras/PADRAO_DIDATICO_BANCADAS.md`; controles na própria cena (arrastar, com teclado), sem botões +/−; entram `em-breve`. Os briefings são escritos pelo Gabriel no app; sem briefing, passar ao item seguinte.
 > Módulos: `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`.
 
 ## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
 <!-- fila:inicio -->
-**Até a inauguração (01/01/2027)**: a conta, parte 1, vem antes de tudo, com o Gabriel (seção 2)
+**Até a inauguração (01/01/2027)**: a conta, parte 1, já tem o código pronto e espera os passos do Gabriel (seção 2); a fila segue daqui
 - [ ] Busca no site inteiro, com índice próprio e leve feito no build (sem Pagefind por enquanto): conceitos, cenas, módulos, bancadas, equipamentos, Biblioteca e processos seletivos. Lupa no cabeçalho (no celular, tela cheia) e atalho ⌘K/Ctrl+K; resultados por tipo, com link direto para a cena; aceita falta de acento, erros pequenos e sinônimos (HPLC/CLAE, aspirina/AAS, Kps). O índice só carrega ao abrir a busca
-- [x] (28/12; faltam os links que apontam para ela, vindos dos módulos e da trilha por ementa) Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
-- [~] Alvos de toque pequenos e avisos moderados de `docs/revisoes/auditoria-ux.md`: trilhas de Química Geral, Orgânica, Físico-Química e Bioquímica feitas em 28/12 (de 201 para 76); faltam as peças comuns `TermometroSvg` e `PistaoSvg` (a maioria do que sobrou), as demais trilhas e os avisos moderados
+- [ ] Links para a estante virtual: dos módulos (referências) e da trilha por ementa para a ficha da obra na Biblioteca
+- [~] Alvos de toque pequenos (trilhas de Química Geral, Orgânica, Físico-Química e Bioquímica feitas em 28/12, de 201 para 76). Falta: peças comuns `TermometroSvg` (marcas se sobrepõem um pouco) e `PistaoSvg` (32 px), que são a maioria do que sobrou; depois Inorgânica e as demais trilhas
+- [ ] Avisos moderados de `docs/revisoes/auditoria-ux.md` (o relatório é de 21/12: rodar a auditoria inteira de novo antes) e incluir as páginas das bancadas e a Biblioteca em `ferramentas/auditar-ux.mjs`, que hoje não as audita
 
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
-
-_Em andamento_
-- [x] (28/12; `em-breve`, falta a conferência do Gabriel) Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
 
 _1. Bureta, agitador e pHmetro (já prontos; novo: condutivímetro)_
 - [ ] Bioquímica: titulação da glicina (pKa e pI) (`docs/briefings/bancada-bioquimica-titulacao-da-glicina.md`)
@@ -53,6 +51,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 
 **Melhorias no que já existe**
 - [ ] Controles na cena também nas bancadas antigas (espátula e estufa do Al(acac)₃ etc.)
+- [ ] Orgânica: levar ao site a questão pronta da extração ácido-base (`docs/briefings/questoes/organica-extracao-acido-base.json`); a densidade do enunciado (0,902) difere do CRC (0,9003)
 - [ ] Análise qualitativa: achar a fonte da cor do FeS
 - [ ] Trilha por ementa: sinônimos, conceitos de todas as trilhas e datas de prova virando agenda de revisão
 - [ ] Módulos seguintes das trilhas de Orgânica, Físico-Química, Química Geral e Bioquímica, um por sessão (`docs/planos/PLANO_*.md`)
@@ -72,15 +71,17 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 <!-- fila:fim -->
 
 ## 2. Com o Gabriel por perto (o script não faz)
-- [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12 (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `COMECE_AQUI.md` e, por último, as chaves no build
+- [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12, `ab2a8f4` (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `docs/planos/SUPABASE.md` e, por último, as chaves no build
 - [ ] Conta, parte 2 (mesmo briefing): trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
+- [ ] Dia de estudo contar também ao responder questão (hoje só conta ao marcar um módulo)
 - [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
 - [ ] Teste manual com leitor de tela
 
 ## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
+- [ ] Push dos commits locais: leva ao site a correção da lei de Charles em Gases e TCM (a figura quebra no site publicado), a estante, os alvos de toque e a extração ácido-base em breve
 - [ ] Mudar para `disponivel` as bancadas e os equipamentos liberados
 - [ ] Defeitos pequenos anotados sem descrição: fluxograma, `QuadroAmpliado`, 4º quadro no celular, CSS do `ReprodutorDemonstracao`, "Voltar" da demonstração do Al(acac)₃, `banhoDeGelo`, aviso duplicado na bancada do Co(acac)₃
-- [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada; faltam os Rf do AAS e do ácido salicílico
+- [ ] Orgânica: cromatografia em camada delgada na bancada do AAS (`docs/briefings/complemento-bancada-aas-camada-delgada.md`): espera a conferência dessa bancada; faltam os Rf do AAS e do ácido salicílico. A cuba, a placa e a lâmpada UV já existem (`src/lab/cena/funilSeparacao.ts` e `PlacaCcd.svelte`)
 - [ ] Calibração com padrões arrastáveis
 - [ ] Radar de eventos (`docs/planos/RADAR_DE_EVENTOS.md`): faltam os links oficiais
 - [ ] Curadoria de pesquisas recentes (`docs/planos/CURADORIA_PESQUISAS.md`): falta o nome da página
@@ -92,4 +93,8 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Conta, parte 1, só o código (28/12, `ab2a8f4`)
+- [x] Bancada da extração ácido-base, em breve (28/12, `dad2db2`): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`)
+- [x] Ficha das figuras responde ao toque mais próximo, lei de Charles não quebra mais a figura e ferramenta que toca nos controles de todos os módulos, `ferramentas/tocar-em-tudo.mjs` (28/12, `7eb4330`)
+- [x] Biblioteca: estante virtual com abas, busca, filtros, grade e ficha (28/12, `21c758b`)
 - [x] Ilustrações aprovadas no site (28/12): vidrarias em 12 figuras (`visuais/VidrariaSvg`, `BequerSvg`) e quatro esquemas de Inorgânica (`ilustracoes/EsquemasInorganica`: duro × mole, macrociclos, ferroceno, acoplamento vibrônico). As outras pranchas repetem figuras interativas que já estão nos módulos e não as substituem. Sem figura que os use ainda: Büchner, Liebig, balão de fundo redondo, estante de tubos e frasco
