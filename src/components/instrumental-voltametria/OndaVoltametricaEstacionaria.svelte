@@ -92,7 +92,7 @@
         <line x1={X0} x2={X1} y1={yi(ilAtual)} y2={yi(ilAtual)} class="ref" />
         <text x={X1} y={yi(ilAtual) - 4} text-anchor="end" class="t">i_l</text>
         <circle cx={xe(E)} cy={yi(iAtual)} r="6.5" class="ponto" />
-        <circle cx={xe(E)} cy={yi(iAtual)} r="18" class="toque" role="slider" tabindex="0" aria-label="Potencial aplicado" aria-valuemin={0} aria-valuemax={N_E - 1} aria-valuenow={iE} aria-valuetext={`${fmt(E, 2)} volts`} onkeydown={teclaE}
+        <circle cx={xe(E)} cy={yi(iAtual)} r="21" class="toque" role="slider" tabindex="0" aria-label="Potencial aplicado" aria-valuemin={0} aria-valuemax={N_E - 1} aria-valuenow={iE} aria-valuetext={`${fmt(E, 2)} volts`} onkeydown={teclaE}
           onpointerdown={(ev) => { arr = true; (ev.currentTarget as SVGCircleElement).setPointerCapture(ev.pointerId); doPonteiro(ev); }} onpointermove={(ev) => arr && doPonteiro(ev)} onpointerup={() => (arr = false)} onpointercancel={() => (arr = false)} />
         <text x={X1} y={Y0 + 14} text-anchor="end" class="t">E (V contra o ECS) →</text>
         <text x={X0 + 4} y={H - 6} class="t">corrente catódica (µA) ↓</text>

@@ -170,6 +170,7 @@
     border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-sm);
     cursor: pointer;
+    min-width: 44px;
   }
   .esp:hover {
     border-color: var(--area);

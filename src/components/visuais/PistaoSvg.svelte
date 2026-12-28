@@ -31,7 +31,7 @@
   <rect x={px(iA)} y={y - 3} width="8" height={h + 6} class="embolo" />
   <line x1={px(iA) + 8} y1={y + h / 2} x2={x + w + 24} y2={y + h / 2} class="haste" />
   {#each valores as v, k (v)}<text x={px(k) + 4} y={y + h + 14} text-anchor="middle" class="rot" class:on={k === iA}>{rotulo(v)}</text>{/each}
-  <rect x={px(iA) - 14} y={y - 6} width="36" height={h + 12} class="toque" role="slider" tabindex="0" aria-label={aria} aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={iA} aria-valuetext={rotulo(atual)} onpointerdown={(e) => { preso = true; (e.currentTarget as Element).setPointerCapture(e.pointerId); }} onpointermove={mover} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)} onkeydown={tecla} />
+  <rect x={px(iA) - 24} y={y + h / 2 - Math.max(56, h + 12) / 2} width="56" height={Math.max(56, h + 12)} class="toque" role="slider" tabindex="0" aria-label={aria} aria-valuemin={0} aria-valuemax={n - 1} aria-valuenow={iA} aria-valuetext={rotulo(atual)} onpointerdown={(e) => { preso = true; (e.currentTarget as Element).setPointerCapture(e.pointerId); }} onpointermove={mover} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)} onkeydown={tecla} />
 </g>
 
 <style>

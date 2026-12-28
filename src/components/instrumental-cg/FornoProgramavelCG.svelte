@@ -102,10 +102,10 @@
       <path d={perfil} class="temp" />
       {#if ehRampa}
         <g class="alca" role="slider" tabindex="0" aria-label="Temperatura inicial do forno" aria-valuemin={F.rampa.passos_t_inicial_c[0]} aria-valuemax={F.rampa.passos_t_inicial_c[F.rampa.passos_t_inicial_c.length - 1]} aria-valuenow={t0} aria-valuetext={`${t0} graus Celsius`} onpointerdown={(e) => pegar(e, 'T0')} onkeydown={(e) => tecla(e, 'T0')}>
-          <circle cx={X0} cy={ty(t0)} r="14" fill="transparent" /><circle cx={X0} cy={ty(t0)} r="6" />
+          <circle cx={X0} cy={ty(t0)} r="23" fill="transparent" /><circle cx={X0} cy={ty(t0)} r="6" />
         </g>
         <g class="alca" role="slider" tabindex="0" aria-label="Taxa da rampa: fim da rampa no tempo" aria-valuemin={F.rampa.passos_taxa_c_min[0]} aria-valuemax={F.rampa.passos_taxa_c_min[F.rampa.passos_taxa_c_min.length - 1]} aria-valuenow={taxa} aria-valuetext={`${taxa} graus por minuto`} onpointerdown={(e) => pegar(e, 'taxa')} onkeydown={(e) => tecla(e, 'taxa')}>
-          <circle cx={xs(Math.min(tFim, xMaxEf))} cy={ty(TF)} r="14" fill="transparent" /><circle cx={xs(Math.min(tFim, xMaxEf))} cy={ty(TF)} r="6" />
+          <circle cx={xs(Math.min(tFim, xMaxEf))} cy={ty(TF)} r="23" fill="transparent" /><circle cx={xs(Math.min(tFim, xMaxEf))} cy={ty(TF)} r="6" />
         </g>
         <text x={X0 + 12} y={ty(t0) + 26} class="rot forte">{t0} °C · {taxa} °C/min</text>
       {/if}

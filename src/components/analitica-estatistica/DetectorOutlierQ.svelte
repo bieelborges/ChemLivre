@@ -106,8 +106,8 @@
         type="button"
         class="alvo-toque"
         class:escolhido={lado === b.l}
-        style:left={`${x(b.v) - 16}px`}
-        style:top={`${Y_REGUA - 16}px`}
+        style:left={`${x(b.v) - 22}px`}
+        style:top={`${Y_REGUA - 22}px`}
         aria-pressed={lado === b.l}
         aria-label={`Testar o ${b.nome} valor, ${fmt(b.v, 2)}`}
         onclick={() => escolher(b.l)}
@@ -185,6 +185,8 @@
     border: 2px dashed var(--texto-secundario);
     border-radius: 50%;
     cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
   }
   .alvo-toque.escolhido {
     border: 3px solid var(--texto);

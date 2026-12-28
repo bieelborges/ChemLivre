@@ -131,7 +131,7 @@
         <text x={xe(sim.epc) - 4} y={yi(-sim.ipc) + 12} text-anchor="end" class="t">E_pc</text>
         <text x={xe(sim.epa) + 4} y={yi(Math.max(...sim.corrente.slice(sim.indiceInversao))) - 4} class="t">E_pa</text>
         <circle cx={xe(sim.potencial[idx])} cy={yi(sim.corrente[idx])} r="6.5" class="ponto" />
-        <circle cx={xe(sim.potencial[idx])} cy={yi(sim.corrente[idx])} r="16" class="toque" role="slider" tabindex="0" aria-label="Posição no ciclo" aria-valuemin={0} aria-valuemax={NPOS - 1} aria-valuenow={pos} aria-valuetext={`${fase}, ${Math.round((100 * pos) / (NPOS - 1))}% do ciclo, E = ${fmt(sim.potencial[idx], 3)} V`} onkeydown={tecla}
+        <circle cx={xe(sim.potencial[idx])} cy={yi(sim.corrente[idx])} r="23" class="toque" role="slider" tabindex="0" aria-label="Posição no ciclo" aria-valuemin={0} aria-valuemax={NPOS - 1} aria-valuenow={pos} aria-valuetext={`${fase}, ${Math.round((100 * pos) / (NPOS - 1))}% do ciclo, E = ${fmt(sim.potencial[idx], 3)} V`} onkeydown={tecla}
           onpointerdown={(e) => { arrastando = true; (e.currentTarget as SVGCircleElement).setPointerCapture(e.pointerId); doPonteiro(e); }}
           onpointermove={(e) => arrastando && doPonteiro(e)} onpointerup={() => (arrastando = false)} onpointercancel={() => (arrastando = false)} />
         <text x={X1} y={H + 6} text-anchor="end" class="t">E (V contra o ECS) →</text>

@@ -140,7 +140,7 @@
       <line x1={xl(Math.log10(TEMPOS[iT]))} x2={xl(Math.log10(TEMPOS[iT]))} y1={Y1} y2={Y0} class="amostra" />
       <circle cx={xl(Math.log10(TEMPOS[iT]))} cy={yl(Math.max(I_MIN, Math.log10(Math.max(amostra.faradaica, 1e-30))))} r="5" class="ponto" />
       <circle cx={xl(Math.log10(TEMPOS[iT]))} cy={Y0 - 16} r="9" class="alca" />
-      <circle cx={xl(Math.log10(TEMPOS[iT]))} cy={Y0 - 16} r="20" class="toque" role="slider" tabindex="0" aria-label="Tempo de amostragem" aria-valuemin={0} aria-valuemax={TEMPOS.length - 1} aria-valuenow={iT} aria-valuetext={`${TEMPOS[iT]} milissegundos`} onkeydown={teclaT}
+      <circle cx={xl(Math.log10(TEMPOS[iT]))} cy={Y0 - 16} r="21" class="toque" role="slider" tabindex="0" aria-label="Tempo de amostragem" aria-valuemin={0} aria-valuemax={TEMPOS.length - 1} aria-valuenow={iT} aria-valuetext={`${TEMPOS[iT]} milissegundos`} onkeydown={teclaT}
         onpointerdown={(e) => { arr = true; (e.currentTarget as SVGCircleElement).setPointerCapture(e.pointerId); doPonteiro(e); }} onpointermove={(e) => arr && doPonteiro(e)} onpointerup={() => (arr = false)} onpointercancel={() => (arr = false)} />
       <text x={X1} y={Y1 + 8} text-anchor="end" class="t">——— faradaica</text>
       <text x={X1} y={Y1 + 22} text-anchor="end" class="t">— — capacitiva</text>

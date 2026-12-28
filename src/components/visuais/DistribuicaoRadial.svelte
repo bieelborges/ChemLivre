@@ -256,7 +256,7 @@
       aria-valuetext={`r = ${a0(r)}. ${leituras.map((l) => `${nomeNaTela(l.c, lista.indexOf(l.c))}: ${pct(l.dentro)} dentro de r`).join('; ')}`}
       onkeydown={teclaMarcador}
     >
-      <circle r="16" class="alvo-toque" />
+      <circle r="23" class="alvo-toque" />
       <path d="M0 -2L-8 10H8Z" class="seta-alca" />
     </g>
     {#if !estreito}

@@ -213,7 +213,8 @@
             <text class="rot" x={FIM_NIVEIS + 4} y={yT2g + 16} text-anchor="end">t<tspan dy="3">2g</tspan></text>
             <text class="rot" x={FIM_NIVEIS + 4} y={yEg - 8} text-anchor="end">e<tspan dy="3">g</tspan></text>
             <!-- alça: arraste o nível e_g para cima ou para baixo para mudar Δo -->
-            <rect class="alca-eg" x={xEg(0) - 4} y={yEg - 12} width={2 * ORB + VAO + 8} height="24" rx="6" role="slider" tabindex="0" aria-label="Nível eg: arraste ou use as setas para mudar Δo"
+            <rect class="alca-eg" x={xEg(0) - 4} y={yEg - 12} width={2 * ORB + VAO + 8} height="24" rx="6" />
+            <rect class="pega-eg" x={xEg(0) - 4} y={yEg - 26} width={2 * ORB + VAO + 8} height="52" rx="6" role="slider" tabindex="0" aria-label="Nível eg: arraste ou use as setas para mudar Δo"
               aria-valuemin={D_MIN} aria-valuemax={D_MAX} aria-valuenow={delta} aria-valuetext={`${cm(delta)} centímetros recíprocos`}
               onpointerdown={(e) => { (e.currentTarget as Element).setPointerCapture(e.pointerId); arrastarEg(e); }} onpointermove={(e) => { if (e.buttons) arrastarEg(e); }} onkeydown={tecladoEg} />
             <!-- elétrons: ↑ à esquerda, ↓ à direita do centro do orbital -->
@@ -553,8 +554,9 @@
     cursor: not-allowed;
   }
   .botao:focus-visible,
-  .alca-eg { fill: var(--coordenacao-suave); fill-opacity: 0.6; stroke: var(--coordenacao); stroke-dasharray: 4 3; cursor: ns-resize; touch-action: none; }
-  .alca-eg:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
+  .alca-eg { fill: var(--coordenacao-suave); fill-opacity: 0.6; stroke: var(--coordenacao); stroke-dasharray: 4 3; }
+  .pega-eg { fill: transparent; cursor: ns-resize; touch-action: none; }
+  .pega-eg:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: 2px; }
   .faixa:focus-visible {
     outline: var(--contorno-foco) solid var(--destaque);
     outline-offset: 2px;

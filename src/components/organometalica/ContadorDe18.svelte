@@ -347,6 +347,7 @@
   .metal,
   .botao-mini,
   .alterna {
+    min-width: var(--altura-toque);
     min-height: var(--altura-toque);
     padding: 0 var(--espaco-3);
     font-size: var(--tamanho-rotulo);

@@ -502,6 +502,8 @@
     color: var(--destaque-texto);
     font-size: var(--tamanho-legenda);
     cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
   }
   .funcao:hover,
   .funcao:focus-visible {
@@ -520,6 +522,7 @@
     font: inherit;
     font-weight: 700;
     cursor: pointer;
+    min-width: 44px;
   }
   .legendas {
     display: flex;
