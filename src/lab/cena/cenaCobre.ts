@@ -15,6 +15,7 @@ import { caixaArred, fosco, metal } from './base';
 import { balancaAnalitica } from './balanca';
 import { frascoReagente, vidroDeRelogio } from './frascoReagente';
 import { bombonaResiduo } from './recipienteResiduo';
+import { gestoPassos, type GestoDeObjeto } from './bancadaComum';
 import { banhoDeGelo, chapaAgitadora } from './chapa';
 import { alturaParaVolume, erlenmeyer, raioInterno } from './erlenmeyer';
 import { conjuntoBuchner, pissetaEtanol } from './funilBuchner';
@@ -392,8 +393,16 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
     raio.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), f.camera);
     return raio.ray.intersectPlane(plano, ponto) ? ponto : null;
   }
+  let aoArrastarControle: (alvo: string, passos: number) => void = () => {};
+  const controles: Record<string, GestoDeObjeto> = Object.fromEntries(['chapa-temp', 'estufa-display', 'mufla-display'].map((n) => [n, gestoPassos((p) => aoArrastarControle(n, p))]));
+  let controle: string | null = null;
   f.definirGancho({
-    down(alvo) {
+    down(alvo, ev) {
+      controle = alvo && controles[alvo] ? alvo : null;
+      if (controle) {
+        controles[controle].down(ev);
+        return true;
+      }
       const x = alvo ? arrastaveis.get(alvo) : undefined;
       if (!x) return false;
       alvoArraste = x;
@@ -401,12 +410,18 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
       return true;
     },
     move(ev) {
+      if (controle) return controles[controle].move(ev);
       const p = noPlano(ev);
       if (!p || !alvoArraste) return;
       fantasma.grupo.visible = true;
       fantasma.grupo.position.set(p.x, 14, p.z);
     },
     up(ev, dist) {
+      if (controle) {
+        if (dist >= 6) f.emitirToque(controle);
+        controle = null;
+        return;
+      }
       fantasma.grupo.visible = false;
       const x = alvoArraste;
       alvoArraste = null;
@@ -603,6 +618,8 @@ export function criarCenaCobre(container: HTMLElement, d: { a: any; b: any; c: a
       arrastaveis.clear();
       for (const [k, v] of Object.entries(m)) arrastaveis.set(k, v);
     },
+    /** arrastar o botão da chapa ou o visor dos fornos: passos inteiros (+ para a direita) */
+    aoArrastarControle(cb: (alvo: string, passos: number) => void) { aoArrastarControle = cb; },
     aoSoltar(cb: (id: string, sobre: string | null) => void) { aoSoltar = cb; },
     destruir() { f.destruir(); },
   };

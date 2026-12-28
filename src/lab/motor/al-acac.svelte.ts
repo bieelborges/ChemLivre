@@ -199,7 +199,7 @@ export class BancadaAlAcac extends MotorBancada {
     this.massaNaBalanca = Math.max(0, Math.round((this.massaNaBalanca + delta) * 1e4) / 1e4);
     const alvo = SIM.massa_alvo_sal_g;
     this.mensagem = this.massaNaBalanca > alvo + SIM.tolerancia_massa_sal_g
-      ? { tipo: 'aviso', texto: `Passou de ${fmt(alvo, 1)} g: retire um pouco (−) ou continue sabendo que o limitante vai mudar.` }
+      ? { tipo: 'aviso', texto: `Passou de ${fmt(alvo, 1)} g: devolva um pouco com a espátula ou continue sabendo que o limitante vai mudar.` }
       : null;
   }
   transferirSal() {

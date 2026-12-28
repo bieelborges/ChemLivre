@@ -12,6 +12,7 @@
   import { C_NH3, PH_99, SIM, TRATAMENTOS, V_BURETA_mL, type BancadaAlAcac } from '../../../lab/motor/al-acac.svelte';
   import LupaAlAcac from './LupaAlAcac.svelte';
   import './bancada3d.css';
+  import Regua from '../../visuais/Regua.svelte';
   import { fmt } from '../../../lab/formato';
   import { JanelaAcoes, rotulosDaVez } from '../../../lab/tela/janelaAcoes.svelte';
   import { Demonstracao } from '../../../lab/tela/demonstracao';
@@ -62,6 +63,8 @@
   // água que sobrou na proveta (50 mL): 30 mL dissolvem, 10 mL lavam
   const agua = $derived(50 - (b.aguaAdicionada ? 30 : 0) - (lavado ? 10 : 0));
 
+  const mudarEstufa = (t: number) => { if (!ocupado) setpoint = Math.min(150, Math.max(40, t)); };
+
   // ---------- montagem da cena ----------
   onMount(() => {
     try {
@@ -75,6 +78,8 @@
     c.anticolisaoRotulos([]);
     c.aoDosar((mL, jorro) => dosar(mL, jorro));
     c.aoGirarTorneira((a) => (abertura = a));
+    c.aoArrastarEspatula((p) => b.colherSal(p * 0.05));
+    c.aoArrastarEstufa((p) => mudarEstufa(setpoint + p * 5));
     c.aoSoltarResiduo((item, destino) => soltarResiduo(item, destino));
     const lupaInst = mount(LupaAlAcac, { target: c.ancoraLupa, props: { b } });
     return () => {
@@ -517,11 +522,8 @@
             <button type="button" class="botao botao-principal" disabled={b.fichasLidas} onclick={() => b.lerFichas()}>{b.fichasLidas ? 'Fichas lidas ✓' : 'Li as fichas e vou usar EPI e capela'}</button>
           {:else if id === 'frasco-hacac'}
             <div class="botoes" role="group" aria-label="Volume de Hacac a pipetar">
-              <button type="button" class="mini" disabled={b.vHacacAdic !== null} onclick={() => b.ajustarHacac(-0.5)}>−0,5</button>
-              <button type="button" class="mini" disabled={b.vHacacAdic !== null} onclick={() => b.ajustarHacac(-0.1)}>−0,1</button>
               <span class="mono">{fmt(b.vHacacAdic ?? b.vHacacSel, 1)} mL</span>
-              <button type="button" class="mini" disabled={b.vHacacAdic !== null} onclick={() => b.ajustarHacac(0.1)}>+0,1</button>
-              <button type="button" class="mini" disabled={b.vHacacAdic !== null} onclick={() => b.ajustarHacac(0.5)}>+0,5</button>
+              <div class="regua"><Regua bind:valor={() => b.vHacacSel, (v) => b.ajustarHacac(v - b.vHacacSel)} min={0.5} max={5} passo={0.1} rotulo="Volume de Hacac" falado={(v) => `${fmt(v, 1)} mililitros`} desativado={b.vHacacAdic !== null} /></div>
             </div>
             <button type="button" class="botao botao-principal" disabled={b.vHacacAdic !== null} onclick={() => b.juntarHacac()}>{b.vHacacAdic !== null ? 'Hacac junto ✓' : 'Juntar ao béquer'}</button>
           {:else if id === 'frasco-nh3'}
@@ -536,13 +538,7 @@
             <button type="button" class="botao botao-principal" disabled={b.testePureza !== null} onclick={() => b.testarPureza()}>{b.testePureza === null ? 'Testar a pureza (≈ 50 mg do produto)' : b.testePureza ? 'Pureza: dissolveu por inteiro ✓' : 'Pureza: ficou turvo ✗'}</button>
           {:else if id === 'espatula'}
             <p class="mono">no vidro: {fmt(b.massaNaBalanca, 4)} g (alvo ≈ {fmt(SIM.massa_alvo_sal_g, 1)} g)</p>
-            <div class="botoes" role="group" aria-label="Tirar sal com a espátula">
-              <button type="button" class="mini" disabled={b.salPesado !== null} onclick={() => b.colherSal(1)}>+1 g</button>
-              <button type="button" class="mini" disabled={b.salPesado !== null} onclick={() => b.colherSal(0.1)}>+0,1 g</button>
-              <button type="button" class="mini" disabled={b.salPesado !== null} onclick={() => b.colherSal(0.01)}>+0,01 g</button>
-              <button type="button" class="mini" disabled={b.salPesado !== null} onclick={() => b.colherSal(-0.01)}>−0,01 g</button>
-              <button type="button" class="mini" disabled={b.salPesado !== null} onclick={() => b.colherSal(-0.1)}>−0,1 g</button>
-            </div>
+            <div class="regua"><Regua bind:valor={() => b.massaNaBalanca, (v) => b.colherSal(v - b.massaNaBalanca)} min={0} max={5} passo={0.01} marcas={[SIM.massa_alvo_sal_g]} rotulo="Massa de sal no vidro de relógio" falado={(v) => `${fmt(v, 2)} gramas`} desativado={b.salPesado !== null} /></div>
           {:else if id === 'balanca'}
             <p class="mono">visor: {fmt(localProd === 'balanca' ? (b.massaProduto ?? 0) : b.salPesado !== null ? 0 : b.leituraBalanca, 4)} g</p>
             <button type="button" class="botao botao-principal" onclick={() => b.tararBalanca()} disabled={localProd === 'balanca'}>Tarar (vidro de relógio vazio)</button>
@@ -570,11 +566,8 @@
             {#if b.passosFeitos.includes('hacac')}
               <div class="botoes" role="group" aria-label="Marcador de pH do modelo">
                 <span class="legenda">Em que pH 99% do Al é complexo?</span>
-                <button type="button" class="mini" onclick={() => (phMarca = Math.max(0, Math.round((phMarca - 0.5) * 10) / 10))}>−0,5</button>
-                <button type="button" class="mini" onclick={() => (phMarca = Math.max(0, Math.round((phMarca - 0.1) * 10) / 10))}>−0,1</button>
                 <span class="mono">pH {fmt(phMarca, 1)} → {fmt(b.fracaoEmPh(phMarca) * 100, 0)}%</span>
-                <button type="button" class="mini" onclick={() => (phMarca = Math.min(10, Math.round((phMarca + 0.1) * 10) / 10))}>+0,1</button>
-                <button type="button" class="mini" onclick={() => (phMarca = Math.min(10, Math.round((phMarca + 0.5) * 10) / 10))}>+0,5</button>
+                <div class="regua"><Regua bind:valor={phMarca} min={0} max={10} passo={0.1} rotulo="Marcador de pH" falado={(v) => `pH ${fmt(v, 1)}`} desativado={b.phOk} /></div>
                 <button type="button" class="botao botao-principal" disabled={b.phOk} onclick={() => b.marcarPh(phMarca)}>{b.phOk ? 'pH marcado ✓' : 'Marcar este pH'}</button>
               </div>
             {/if}
@@ -617,11 +610,7 @@
             <button type="button" class="botao botao-secundario" disabled={ocupado || localProd === 'bancada'} onclick={() => levar('bancada')}>Deixar na bancada</button>
           {:else if id === 'estufa'}
             <p class="mono">setpoint {fmt(setpoint, 0)} °C · produto {localProd === 'estufa' ? 'dentro' : 'fora'}</p>
-            <div class="botoes" role="group" aria-label="Temperatura da estufa">
-              <button type="button" class="mini" disabled={ocupado} onclick={() => (setpoint = Math.max(40, setpoint - 5))}>−5 °C</button>
-              <span class="mono">{fmt(setpoint, 0)} °C</span>
-              <button type="button" class="mini" disabled={ocupado} onclick={() => (setpoint = Math.min(150, setpoint + 5))}>+5 °C</button>
-            </div>
+            <div class="regua"><Regua bind:valor={() => setpoint, mudarEstufa} min={40} max={150} passo={5} rotulo="Temperatura da estufa" falado={(v) => `${v} graus Celsius`} desativado={ocupado} /></div>
             <p class="legenda">O roteiro pede ≈ {SIM.secagem_C_roteiro} °C; este equipamento vem ajustado para 105 °C.</p>
             <button type="button" class="botao botao-principal" disabled={ocupado || localProd !== 'estufa' || produtoSeco} onclick={secar}>{produtoSeco ? 'Produto seco ✓' : 'Ligar e secar (≈ 1 h)'}</button>
             <button type="button" class="botao botao-secundario" disabled={ocupado || localProd !== 'estufa'} onclick={retirarDaEstufa}>Retirar o produto</button>
@@ -663,6 +652,6 @@
   {/if}
   <p class="legenda">
     Peças genéricas, sem marca, em escala aproximada (medidas em <code>src/data/lab/pecas-*.json</code>).
-    Arraste para girar a câmera; arraste a torneira da bureta para abri-la; arraste os resíduos até as bombonas.
+    Arraste para girar a câmera; arraste a torneira da bureta para abri-la, a espátula para pesar e o visor da estufa para mudar a temperatura; arraste os resíduos até as bombonas.
   </p>
 </div>

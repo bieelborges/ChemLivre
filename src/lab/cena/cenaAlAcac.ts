@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { easeIO, fosco, canvasTex } from './base';
 import { V } from './fabrica';
 import { fmt } from '../formato';
-import { criarBancadaComum, gestoTorneira } from './bancadaComum';
+import { criarBancadaComum, gestoPassos, gestoTorneira } from './bancadaComum';
 import { bequer } from './vidraria';
 import { balancaAnalitica } from './balanca';
 import { espatula, vidroDeRelogio } from './frascoReagente';
@@ -177,7 +177,13 @@ export function criarCenaAlAcac(container: HTMLElement) {
   ];
   const PIA_POS = new THREE.Vector3(102, 0, 20);
   let aoGirarTorneira: (a: number) => void = () => {};
-  const res = residuos({ bombonas: BOMB, pia: { dados: CENA.pia, pos: PIA_POS }, alcance: 15, gestos: { torneira: gestoTorneira(() => abertura, (a) => aoGirarTorneira(a)) } });
+  let aoArrastarEspatula: (passos: number) => void = () => {};
+  let aoArrastarEstufa: (passos: number) => void = () => {};
+  const res = residuos({ bombonas: BOMB, pia: { dados: CENA.pia, pos: PIA_POS }, alcance: 15, gestos: {
+    torneira: gestoTorneira(() => abertura, (a) => aoGirarTorneira(a)),
+    espatula: gestoPassos((p) => aoArrastarEspatula(p)),
+    'estufa-display': gestoPassos((p) => aoArrastarEstufa(p)),
+  } });
   const erl = (nome: string, pos: [number, number, number], nivel: number, cor: string, op: number) => {
     const e = erlenmeyer({ volume_mL: 125 });
     e.setNivel(nivel);
@@ -511,6 +517,13 @@ export function criarCenaAlAcac(container: HTMLElement) {
     },
     aoGirarTorneira(cb: (a: number) => void) {
       aoGirarTorneira = cb;
+    },
+    /** arrastar a espátula ou o visor da estufa: devolve passos inteiros (+ para a direita) */
+    aoArrastarEspatula(cb: (passos: number) => void) {
+      aoArrastarEspatula = cb;
+    },
+    aoArrastarEstufa(cb: (passos: number) => void) {
+      aoArrastarEstufa = cb;
     },
     mostrarLupa(on: boolean) {
       objLupa.visible = on;

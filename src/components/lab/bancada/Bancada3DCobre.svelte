@@ -15,6 +15,7 @@
   import { FICHAS_OBRIGATORIAS, M_ACIDO_g, M_COBRE_g, ORDEM_SINTESE, SIM, TEMPO_AQUECER_MIN, V_NAOH_mL, type BancadaCobre, type LugarResiduo } from '../../../lab/motor/cobre.svelte';
   import { fracaoAguaPrevista, fracaoCuPrevista } from '../../../lab/modelos/cobre-carboxilato';
   import { escolherLadoJanela, type Ret } from '../../../lab/cena/ux3d';
+  import Regua from '../../visuais/Regua.svelte';
   import LupaCobre from './LupaCobre.svelte';
   import QuadroAmpliado from './QuadroAmpliado.svelte';
   import ReprodutorDemonstracao from './ReprodutorDemonstracao.svelte';
@@ -157,6 +158,11 @@
     }
     const c = cena;
     c.aoTocar((a) => escolher(normalizar(a)));
+    c.aoArrastarControle((alvo, p) => {
+      if (alvo === 'chapa-temp') b.ajustarChapa({ setpoint: b.chapa.setpoint + p * 10 });
+      else if (alvo === 'estufa-display') b.ajustarForno('estufa', { set: b.fornos.estufa.set + p * 10 });
+      else b.ajustarForno('mufla', { set: b.fornos.mufla.set + p * 50 });
+    });
     c.aoSoltar((id, sobre) => {
       const n = sobre ? normalizar(sobre) : null;
       if (n && LUGAR[n]) b.descartar(id, LUGAR[n]);
@@ -404,7 +410,8 @@
 
   // ---------- as ações de cada objeto ----------
   interface Acao { rot: string; fn: () => void; off?: boolean; prim?: boolean; marcado?: boolean }
-  interface Linha { titulo?: string; botoes: Acao[]; texto?: string }
+  interface ReguaLinha { rotulo: string; valor: number; min: number; max: number; passo: number; marcas?: number[]; falado: (v: number) => string; mudar: (v: number) => void }
+  interface Linha { titulo?: string; botoes: Acao[]; texto?: string; regua?: ReguaLinha }
   interface Objeto { id: string; nome: string; sobre: string; ficha?: string }
   const OBJETOS: Objeto[] = [
     ...QUADROS.map((q, k) => ({ id: q.id, nome: `Quadro ${k + 1}: ${q.titulo}`, sobre: q.curto })),
@@ -439,7 +446,14 @@
   const fichaDe = (id: string) => dados.reagentes_seguranca.lista.find((r) => r.id === id);
   const nomePrato = $derived(b.balanca.conteudo === 'citrico' ? 'ácido cítrico' : b.balanca.conteudo === 'cobre' ? 'sulfato de cobre' : b.balanca.conteudo === 'produto' ? 'produto seco' : b.balanca.conteudo === 'amostra' ? `amostra (${b.amostraTipo === 'agua' ? 'água' : 'CuO'})` : b.balanca.conteudo === 'item' ? (b.item?.tipo === 'agua' ? 'pesa-filtro' : 'cadinho') : 'nada');
 
-  const passosMassa = (): Acao[] => [-1, -0.1, -0.01, 0.01, 0.1, 1].map((d) => ({ rot: `${d > 0 ? '+' : '−'}${fmt(Math.abs(d), Math.abs(d) < 0.1 ? 2 : Math.abs(d) < 1 ? 1 : 0)} g`, fn: () => b.ajustarMassa(d) }));
+  const graus = (v: number) => `${v} graus Celsius`;
+  const reguaMassa = (max: number, marcas: number[] = []): ReguaLinha => ({ rotulo: 'Massa no prato', valor: b.balanca.massa, min: 0, max, passo: 0.01, marcas, falado: (v) => `${fmt(v, 2)} gramas`, mudar: (v) => b.ajustarMassa(v - b.balanca.massa) });
+  // a base só entra: a alça anda para a frente, aos poucos e mais devagar perto do ponto final
+  const verterNaOH = (v: number) => {
+    const falta = V_NAOH_mL - b.naoh_mL;
+    const d = Math.min(v - b.naoh_mL, falta < 1.5 ? 0.1 : 0.5);
+    if (d > 0) b.adicionarNaOH(d);
+  };
   const aguardar = (mins: number[]): Acao[] => mins.map((m) => ({ rot: `Aguardar ${m} min`, fn: () => b.esperar(m) }));
 
   function linhasDe(id: string): Linha[] {
@@ -455,16 +469,12 @@
       }
       case 'frasco-naoh': {
         if (!b.previsaoBaseOk) {
-          L.push({ titulo: 'Previsão (antes de adicionar)', texto: `Seu palpite: V = ${fmt(previsao, 1)} mL de NaOH 2 mol/L`, botoes: [
-            { rot: '−1 mL', fn: () => (previsao = Math.max(0, previsao - 1)) }, { rot: '−0,1 mL', fn: () => (previsao = Math.max(0, Math.round((previsao - 0.1) * 10) / 10)) },
-            { rot: '+0,1 mL', fn: () => (previsao = Math.round((previsao + 0.1) * 10) / 10) }, { rot: '+1 mL', fn: () => (previsao = previsao + 1) },
+          L.push({ titulo: 'Previsão (antes de adicionar)', texto: `Seu palpite: V = ${fmt(previsao, 1)} mL de NaOH 2 mol/L`, regua: { rotulo: 'Volume previsto de NaOH', valor: previsao, min: 0, max: Math.ceil(V_NAOH_mL * 2), passo: 0.1, falado: (v) => `${fmt(v, 1)} mililitros`, mudar: (v) => (previsao = v) }, botoes: [
             { rot: 'Conferir a previsão', prim: true, fn: () => b.registrarPrevisaoBase(previsao) },
           ] });
         }
-        const falta = V_NAOH_mL - b.naoh_mL;
-        L.push({ titulo: 'Adicionar ao erlenmeyer do ácido', texto: `V adicionado: ${fmt(b.naoh_mL, 2)} mL${b.indicador ? '' : ' (sem indicador você não vê o ponto final)'}`, botoes: [
-          { rot: '+5 mL', fn: () => b.adicionarNaOH(5), off: falta < 6 }, { rot: '+1 mL', fn: () => b.adicionarNaOH(1), off: falta < 1.5 },
-          { rot: '+0,1 mL', fn: () => b.adicionarNaOH(0.1) }, { rot: '1 gota (0,05 mL)', fn: () => b.adicionarNaOH(SIM.volume_gota_mL), prim: true },
+        L.push({ titulo: 'Adicionar ao erlenmeyer do ácido', texto: `V adicionado: ${fmt(b.naoh_mL, 2)} mL${b.indicador ? '' : ' (sem indicador você não vê o ponto final)'}`, regua: { rotulo: 'Volume de NaOH adicionado', valor: b.naoh_mL, min: 0, max: Math.ceil(V_NAOH_mL * 1.5), passo: 0.1, falado: (v) => `${fmt(v, 1)} mililitros`, mudar: verterNaOH }, botoes: [
+          { rot: '1 gota (0,05 mL)', fn: () => b.adicionarNaOH(SIM.volume_gota_mL), prim: true },
         ] });
         break;
       }
@@ -481,13 +491,13 @@
         const bl = b.balanca;
         L.push({ texto: `No prato: ${nomePrato}${bl.conteudo !== 'nada' ? ` · ${fmt(b.leituraBalanca.g ?? 0, 4)} g${b.leituraBalanca.estavel ? '' : ' (leitura oscilando)'}` : ''}`, botoes: [{ rot: bl.porta ? 'Fechar a porta' : 'Abrir a porta', fn: () => b.abrirBalanca(!bl.porta), marcado: bl.porta }] });
         if (bl.conteudo === 'citrico' || bl.conteudo === 'cobre') {
-          L.push({ titulo: `Ajustar a massa (pedido: ${fmt(bl.conteudo === 'citrico' ? M_ACIDO_g : M_COBRE_g, 2)} g)`, botoes: passosMassa() });
+          L.push({ titulo: `Ajustar a massa (pedido: ${fmt(bl.conteudo === 'citrico' ? M_ACIDO_g : M_COBRE_g, 2)} g)`, regua: reguaMassa(Math.ceil((bl.conteudo === 'citrico' ? M_ACIDO_g : M_COBRE_g) * 2), [bl.conteudo === 'citrico' ? M_ACIDO_g : M_COBRE_g]), botoes: [] });
           L.push({ botoes: [
             { rot: bl.conteudo === 'citrico' ? 'Passar ao erlenmeyer do ácido' : 'Passar ao erlenmeyer da reação (chapa)', prim: true, fn: () => b.transferir(bl.conteudo === 'citrico' ? 'citrato' : 'reacao') },
             { rot: 'Esvaziar o prato', fn: () => b.esvaziarPrato() },
           ] });
         } else if (bl.conteudo === 'amostra') {
-          L.push({ titulo: `Ajustar a massa da amostra (estoque: ${fmt(b.estoque_g, 3)} g)`, botoes: passosMassa() });
+          L.push({ titulo: `Ajustar a massa da amostra (estoque: ${fmt(b.estoque_g, 3)} g)`, regua: reguaMassa(Math.max(0.01, Math.floor(b.estoque_g * 100) / 100)), botoes: [] });
           L.push({ botoes: [{ rot: 'Confirmar a massa da amostra', prim: true, fn: () => b.confirmarAmostra() }, { rot: 'Esvaziar o prato', fn: () => b.esvaziarPrato() }] });
         } else if (bl.conteudo === 'item') {
           L.push({ botoes: [{ rot: 'Ler a massa (registrar o ciclo)', prim: true, fn: () => b.pesarItem() }, { rot: 'Tirar o item do prato', fn: () => b.esvaziarPrato() }] });
@@ -523,9 +533,8 @@
             { rot: 'Enxaguar o erlenmeyer com o filtrado', fn: () => b.enxaguarErlen(), off: !b.funil.despejado || b.enxaguou },
           ] });
         }
-        L.push({ titulo: 'Chapa', botoes: [
+        L.push({ titulo: 'Chapa', texto: `alvo ${b.chapa.setpoint} °C`, regua: { rotulo: 'Temperatura da chapa', valor: b.chapa.setpoint, min: 30, max: 200, passo: 10, falado: graus, mudar: (v) => b.ajustarChapa({ setpoint: v }) }, botoes: [
           { rot: b.chapa.ligada ? 'Desligar' : 'Ligar', prim: true, fn: () => b.ajustarChapa({ ligada: !b.chapa.ligada }), marcado: b.chapa.ligada },
-          { rot: `−10 °C`, fn: () => b.ajustarChapa({ setpoint: b.chapa.setpoint - 10 }) }, { rot: `+10 °C (alvo ${b.chapa.setpoint})`, fn: () => b.ajustarChapa({ setpoint: b.chapa.setpoint + 10 }) },
           { rot: 'Agitação 0', fn: () => b.ajustarChapa({ rpm: 0 }), marcado: b.chapa.rpm === 0 }, { rot: '400 rpm', fn: () => b.ajustarChapa({ rpm: 400 }), marcado: b.chapa.rpm === 400 },
         ] });
         L.push({ botoes: aguardar([1, 5, 10]) });
@@ -557,9 +566,8 @@
       case 'mufla': {
         const F = b.fornos[id];
         const passo = id === 'estufa' ? 10 : 50;
-        L.push({ texto: `T = ${fmt(F.T, 0)} °C · alvo ${F.set} °C · ${F.ligada ? 'ligada' : 'desligada'} · porta ${F.porta ? 'aberta' : 'fechada'}`, botoes: [
+        L.push({ texto: `T = ${fmt(F.T, 0)} °C · alvo ${F.set} °C · ${F.ligada ? 'ligada' : 'desligada'} · porta ${F.porta ? 'aberta' : 'fechada'}`, regua: { rotulo: `Temperatura da ${id}`, valor: F.set, min: 50, max: id === 'estufa' ? 250 : 1100, passo, falado: graus, mudar: (v) => b.ajustarForno(id, { set: v }) }, botoes: [
           { rot: F.ligada ? 'Desligar' : 'Ligar', prim: true, fn: () => b.ajustarForno(id, { ligada: !F.ligada }), marcado: F.ligada },
-          { rot: `−${passo} °C`, fn: () => b.ajustarForno(id, { set: F.set - passo }) }, { rot: `+${passo} °C`, fn: () => b.ajustarForno(id, { set: F.set + passo }) },
           { rot: F.porta ? 'Fechar a porta' : 'Abrir a porta', fn: () => b.portaForno(id, !F.porta), marcado: F.porta },
         ] });
         L.push({ botoes: [{ rot: 'Rodar um ciclo de 2 h', prim: true, fn: () => b.rodarCiclo() }, ...aguardar([5, 15]), { rot: raioX ? 'Fechar por dentro' : 'Ver por dentro', fn: () => poPorDentro(id), marcado: raioX }] });
@@ -576,9 +584,8 @@
       case 'produto': {
         const wCu = b.wCuMedida, fa = b.fAguaMedida;
         L.push({ botoes: [{ rot: lupa ? 'Fechar a lupa' : 'Lupa molecular', fn: verLupa, marcado: lupa }] });
-        L.push({ titulo: 'Propor a fórmula', texto: `Cu${b.nCu === 2 ? '₂' : ''}(citrato)·${b.xAgua} H₂O → Cu ${fmt(100 * fracaoCuPrevista(b.nCu, b.xAgua), 1)}% · água ${fmt(100 * fracaoAguaPrevista(b.nCu, b.xAgua), 1)}%${wCu !== null && fa !== null ? ` | medido: Cu ${fmt(100 * wCu, 1)}% · água ${fmt(100 * fa, 1)}%` : ' | faltam medidas'}`, botoes: [
+        L.push({ titulo: 'Propor a fórmula', texto: `Cu${b.nCu === 2 ? '₂' : ''}(citrato)·${b.xAgua} H₂O → Cu ${fmt(100 * fracaoCuPrevista(b.nCu, b.xAgua), 1)}% · água ${fmt(100 * fracaoAguaPrevista(b.nCu, b.xAgua), 1)}%${wCu !== null && fa !== null ? ` | medido: Cu ${fmt(100 * wCu, 1)}% · água ${fmt(100 * fa, 1)}%` : ' | faltam medidas'}`, regua: { rotulo: 'Águas de hidratação, x', valor: b.xAgua, min: 0, max: 8, passo: 1, falado: (v) => `x igual a ${v}`, mudar: (v) => (b.xAgua = v) }, botoes: [
           { rot: '1 Cu', fn: () => (b.nCu = 1), marcado: b.nCu === 1 }, { rot: '2 Cu', fn: () => (b.nCu = 2), marcado: b.nCu === 2 },
-          { rot: 'x −1', fn: () => (b.xAgua = Math.max(0, b.xAgua - 1)) }, { rot: 'x +1', fn: () => (b.xAgua = Math.min(8, b.xAgua + 1)) },
           { rot: 'Conferir a fórmula', prim: true, fn: () => b.conferirFormula() },
         ] });
         L.push({ botoes: [{ rot: 'Calcular o rendimento', prim: true, fn: () => b.calcularRendimento(), off: !b.formulaOk }] });
@@ -678,6 +685,7 @@
           <div class="linha">
             {#if l.titulo}<span class="legenda">{l.titulo}</span>{/if}
             {#if l.texto}<span class="mono txt">{l.texto}</span>{/if}
+            {#if l.regua}{@const r = l.regua}<Regua bind:valor={() => r.valor, r.mudar} min={r.min} max={r.max} passo={r.passo} marcas={r.marcas} rotulo={r.rotulo} falado={r.falado} />{/if}
             {#if l.botoes.length}
               <div class="botoes">
                 {#each l.botoes as a}
@@ -701,7 +709,7 @@
     {/each}
   </div>
   <p class="legenda">
-    Peças em escala aproximada (medidas de catálogo ainda a conferir). Arraste para girar a câmera; para levar um resíduo, arraste-o até a
+    Peças em escala aproximada (medidas de catálogo ainda a conferir). Arraste para girar a câmera; arraste o botão de temperatura da chapa ou o visor da estufa e da mufla para mudar a temperatura; para levar um resíduo, arraste-o até a
     bombona ou toque nele e depois na bombona. Tempos e temperaturas da simulação são didáticos (valores provisórios).
   </p>
 </div>
