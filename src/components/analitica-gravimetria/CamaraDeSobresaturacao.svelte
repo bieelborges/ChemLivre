@@ -7,6 +7,8 @@
   // Valores de Q, S e fração do excesso são ESQUEMÁTICOS (src/data/analitica-gravimetria.json). Modelo: src/lib/analitica-gravimetria.ts.
   // Sem movimento. Props: descricao (obrigatório)
   // ============================================================
+  import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
+  import BequerSvg from '../visuais/BequerSvg.svelte';
   import { MODOS, NIVEIS_Q, NIVEIS_S, fmt, particulasDoDesenho, ssrDoExperimento } from '../../lib/analitica-gravimetria';
   import Passo from '../analitica-estatistica/Passo.svelte';
 
@@ -66,9 +68,7 @@
 
   <svg viewBox="0 0 360 330" width="100%" role="img" aria-label={`${descricao} Agora: ${leitura}`} class="fig">
     <!-- béquer -->
-    <path d="M 14 44 L 14 196 Q 14 206 24 206 L 176 206 Q 186 206 186 196 L 186 44" class="vidro" />
-    <rect x="15" y="60" width="170" height="145" class="liquido" />
-    <line x1="10" y1="44" x2="190" y2="44" class="vidro" />
+    <BequerSvg x={14} y={44} w={172} h={162} nivel={0.9} marcas={false} />
     {#each visiveis as p, i (i)}
       {#if quadrado(i)}
         <rect x={p.x - des.raio} y={p.y - des.raio} width={des.raio * 2} height={des.raio * 2} class="cristal" transform={`rotate(${(i * 37) % 60} ${p.x} ${p.y})`} />
@@ -79,20 +79,19 @@
     <text x="100" y="232" text-anchor="middle" class="rotulo">béquer ({des.n > 60 ? 'muitas' : des.n > 25 ? 'algumas' : 'poucas'} partículas)</text>
 
     <!-- filtro -->
-    <path d="M 222 62 L 336 62 L 296 120 L 262 120 Z" class="vidro" />
-    <line x1="262" y1="120" x2="296" y2="120" class="filtro" />
+    <VidrariaSvg tipo="funil" x={279} y={166} escala={0.42} />
     {#if exp.regime === 'coloidal'}
       {#each [268, 279, 290] as x (x)}
-        <circle cx={x} cy="108" r="1.6" class="coloide" />
-        <line x1={x} y1="124" x2={x} y2="152" class="seta" />
-        <circle cx={x} cy="158" r="1.6" class="coloide" />
+        <circle cx={x} cy="96" r="1.6" class="coloide" />
+        <circle cx={279 + (x - 279) / 4} cy={130 + (x - 268)} r="1.6" class="coloide" />
+        <circle cx={279 + (x - 279) / 3} cy={172 + (x - 268) / 3} r="1.6" class="coloide" />
       {/each}
     {:else}
-      <rect x="266" y="110" width="10" height="10" class="cristal" />
-      <rect x="280" y="112" width="8" height="8" class="cristal" />
+      <rect x="270" y="90" width="10" height="10" class="cristal" />
+      <rect x="280" y="95" width="8" height="8" class="cristal" />
     {/if}
-    <text x="279" y="52" text-anchor="middle" class="rotulo">filtro</text>
-    <text x="279" y="180" text-anchor="middle" class="rotulo">{exp.regime === 'coloidal' ? 'passa (turvo)' : exp.regime === 'cristalino' ? 'fica retido' : 'parte passa'}</text>
+    <text x="279" y="52" text-anchor="middle" class="rotulo">funil com papel de filtro</text>
+    <text x="279" y="194" text-anchor="middle" class="rotulo">{exp.regime === 'coloidal' ? 'passa (turvo)' : exp.regime === 'cristalino' ? 'fica retido' : 'parte passa'}</text>
 
     <!-- medidor logarítmico -->
     <text x="12" y="262" class="rotulo">(Q − S)/S, escala logarítmica (valores esquemáticos)</text>
@@ -124,14 +123,6 @@
     height: auto;
     overflow: visible;
   }
-  .vidro {
-    fill: none;
-    stroke: var(--texto-secundario);
-    stroke-width: 2;
-  }
-  .liquido {
-    fill: var(--area-suave);
-  }
   .cristal {
     fill: var(--area);
     stroke: var(--texto);
@@ -140,16 +131,6 @@
   .coloide {
     fill: var(--texto-secundario);
     fill-opacity: 0.75;
-  }
-  .filtro {
-    stroke: var(--texto);
-    stroke-width: 2;
-    stroke-dasharray: 3 2;
-  }
-  .seta {
-    stroke: var(--texto-secundario);
-    stroke-width: 1;
-    stroke-dasharray: 2 2;
   }
   .rotulo {
     font-size: 11px;

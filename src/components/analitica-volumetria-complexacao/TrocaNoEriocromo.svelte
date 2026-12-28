@@ -5,6 +5,7 @@
   // A fração vermelha vem de K2 e Kf do Ex. 17.5; a cor do frasco é ILUSTRAÇÃO nossa (vinho/azul), com o nome escrito. A dose de MgY²⁻ (0,2 mM) é exemplo nosso.
   // Química: src/lib/analitica-volumetria-complexacao.ts. Sem movimento. Props: descricao (obrigatório)
   // ============================================================
+  import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
   import { kmy, constanteCondicional, curvaTitulacaoEdta, pMEmVolume, metaisLivresNaMistura, coresEriocromo, vEquivalencia, fmt } from '../../lib/analitica-volumetria-complexacao';
   import Passo from '../analitica-estatistica/Passo.svelte';
   import CurvaPM from './CurvaPM.svelte';
@@ -63,9 +64,8 @@
     <CurvaPM series={serie} xMax={1.6 * vEq} veqs={[vEq]} {vFinal} {faixa} yRotuloEixo={`p${info.metal}`} {descricao} />
     <figure class="frasco">
       <svg viewBox="0 0 160 150" width="100%" role="img" aria-label={`Frasco: ${nome}`}>
-        <path d="M 40 10 L 40 40 L 14 130 Q 10 142 24 142 L 136 142 Q 150 142 146 130 L 120 40 L 120 10" class="vidro" />
-        <path d="M 30 80 L 130 80 L 146 130 Q 150 142 136 142 L 24 142 Q 10 142 14 130 Z" class={vinho ? 'liq vinho' : 'liq azul'} />
-        <text x="80" y="118" text-anchor="middle" class="rot-frasco">{vinho ? 'vinho' : 'azul'}</text>
+        <VidrariaSvg tipo="erlenmeyer" x={80} y={146} escala={0.58} volume={150} cor={vinho ? 'var(--erro)' : 'var(--destaque)'} opacidade={0.4} marcas={false} />
+        <text x="80" y="136" text-anchor="middle" class="rot-frasco">{vinho ? 'vinho' : 'azul'}</text>
       </svg>
       <figcaption class="legenda-frasco">
         {vinho ? 'MIn⁻ (vermelho)' : 'HIn²⁻ (azul)'}: {fmt(100 * (vinho ? cor.vermelho : cor.azul), 0)} % do indicador
@@ -89,9 +89,6 @@
   .duas { display: grid; gap: var(--espaco-3); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 760px) { .duas { grid-template-columns: minmax(0, 1fr) 11rem; } }
   .frasco { margin: 0; display: grid; gap: var(--espaco-2); }
-  .vidro { fill: none; stroke: var(--texto-secundario); stroke-width: 2; }
-  .liq.vinho { fill: var(--erro-suave); stroke: var(--erro); stroke-width: 1.5; }
-  .liq.azul { fill: var(--acidos-suave); stroke: var(--acidos); stroke-width: 1.5; stroke-dasharray: 5 3; }
   .rot-frasco { font-size: 13px; font-weight: 700; fill: var(--texto); }
   .legenda-frasco, .leitura, .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
   .leitura { min-height: 4.5em; }

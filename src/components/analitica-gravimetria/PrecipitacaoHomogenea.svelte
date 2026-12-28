@@ -6,6 +6,7 @@
   // Os desenhos são esquemáticos (número de pontos e tamanho dos sólidos são ilustração, não medida). Sem movimento.
   // Props: descricao (obrigatório)
   // ============================================================
+  import BequerSvg from '../visuais/BequerSvg.svelte';
   import { TAB_12_1 } from '../../lib/analitica-gravimetria';
   import Passo from '../analitica-estatistica/Passo.svelte';
 
@@ -46,8 +47,7 @@
 
   <svg viewBox="0 0 360 230" width="100%" role="img" aria-label={`${descricao} Agora: ${leitura}`} class="fig">
     <!-- adição direta -->
-    <path d="M 12 40 L 12 196 Q 12 204 20 204 L 156 204 Q 164 204 164 196 L 164 40" class="vidro" />
-    <rect x="13" y="56" width="150" height="147" class="liquido" />
+    <BequerSvg x={12} y={40} w={152} h={164} nivel={0.9} marcas={false} />
     <path d="M 46 8 L 46 38" class="gota" />
     <path d="M 40 36 L 46 46 L 52 36 Z" class="gota-ponta" />
     <text x="46" y="24" class="rotulo">NH₃ (aq)</text>
@@ -60,8 +60,7 @@
     <text x="88" y="222" text-anchor="middle" class="legenda">adição direta: excesso local</text>
 
     <!-- ureia -->
-    <path d="M 196 40 L 196 196 Q 196 204 204 204 L 340 204 Q 348 204 348 196 L 348 40" class="vidro" />
-    <rect x="197" y="56" width="150" height="147" class="liquido" />
+    <BequerSvg x={196} y={40} w={152} h={164} nivel={0.9} marcas={false} />
     <text x="272" y="28" text-anchor="middle" class="rotulo">ureia + H₂O, ≈ 100 °C</text>
     {#each dotsUnif as p, k (k)}
       <circle cx={p.x} cy={p.y} r="2.2" class="uni" />
@@ -111,14 +110,6 @@
     max-width: 34rem;
     height: auto;
     overflow: visible;
-  }
-  .vidro {
-    fill: none;
-    stroke: var(--texto-secundario);
-    stroke-width: 2;
-  }
-  .liquido {
-    fill: var(--area-suave);
   }
   .gota {
     stroke: var(--texto);

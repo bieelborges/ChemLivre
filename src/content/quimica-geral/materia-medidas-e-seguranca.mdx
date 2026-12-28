@@ -48,7 +48,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="densidade" titulo="Densidade: uma razão que não muda com o tamanho da amostra">
   <DensidadeEmCamadas
     client:visible
-    descricao="Quatro amostras de 10 cm³ (alumínio, cobre, etanol e diclorometano) ficam numa prateleira com a densidade de cada uma. Toque numa: ela fica sobre a proveta com água e você prevê se afunda, flutua ou se mistura; depois ela desce até o fundo, fica na superfície ou some na água, e o texto dá massa e densidade."
+    descricao="Quatro amostras de 10 cm³ (alumínio, cobre, etanol e diclorometano) ficam numa prateleira com a densidade de cada uma. Toque numa: ela fica sobre a proveta com água e você prevê se afunda, flutua ou se mistura; depois ela desce até o fundo, fica na superfície ou some na água (se afunda, o nível sobe de 60 para 70 mL), e o texto dá massa e densidade."
   />
   <Legenda>
     A <Termo id="densidade">densidade</Termo> é massa dividida por volume e não depende da quantidade: é propriedade intensiva. Mais densa que a água e sem se misturar, a amostra afunda.
@@ -82,7 +82,7 @@ import Questao from '../../components/questoes/Questao.astro';
 <Cena id="leitura-e-algarismos" titulo="Todo número medido termina num algarismo duvidoso">
   <LeituraEAlgarismos
     client:visible
-    descricao="Fichas escolhem o instrumento (proveta, bureta, pipeta ou balança) com a incerteza de cada um. Ao lado, um tubo com menisco e um olho com a linha de visada: arraste o olho para cima ou para baixo (ou use as setas) e veja o erro de paralaxe. A leitura aparece grande, com o algarismo duvidoso sublinhado."
+    descricao="Fichas escolhem o instrumento (proveta, bureta, pipeta ou balança) com a incerteza de cada um. Ao lado, a vidraria inteira e, ampliado, o trecho do menisco com as marcas, um olho e a linha de visada: arraste o olho para cima ou para baixo (ou use as setas) e veja o erro de paralaxe. A leitura aparece grande, com o algarismo duvidoso sublinhado."
   />
   <Legenda>
     O último algarismo da leitura é estimado e marca a incerteza do instrumento. Olhar de lado causa <Termo id="erro-sistematico">erro sistemático</Termo> de paralaxe; a leitura fica menos <Termo id="exatidao-e-precisao">exata</Termo>, ainda que repetível.
@@ -92,7 +92,9 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Operações.** Na soma e na subtração, vale o menor número de casas decimais (12,4 + 0,58 = 13,0). Na multiplicação e na divisão, vale o menor número de algarismos significativos (7,85 × 12,4 = 97,3) *(Rus1, p. 38–43)*. Fatores exatos, como 1 kg = 1000 g, não limitam o resultado.
 
-    **Vidraria.** As incertezas do painel seguem o contrato didático do módulo e conferem com as normas ISO 4788 (proveta Classe A de 50/100 mL: ±0,50 mL), ISO 385 (bureta Classe A de 50 mL: ±0,050 mL; Skoog 8ª ed., p. 41), ISO 648 (pipeta Classe A de 10 mL: ±0,02 mL; a de 25 mL é ±0,03 mL, Skoog p. 40) e com o desvio típico de balança analítica (±0,1 mg = ±0,0001 g; Skoog 8ª ed., p. 22; resolução exata depende do modelo). As leituras são exemplos nossos, e o efeito da paralaxe é só qualitativo.
+    **Vidraria.** As incertezas do painel seguem o contrato didático do módulo e conferem com as normas ISO 4788 (proveta Classe A de 50/100 mL: ±0,50 mL), ISO 385 (bureta Classe A de 50 mL: ±0,050 mL; Skoog 8ª ed., p. 41), ISO 648 (pipeta Classe A de 25 mL: ±0,03 mL; Skoog p. 40) e com o desvio típico de balança analítica (±0,1 mg = ±0,0001 g; Skoog 8ª ed., p. 22; resolução exata depende do modelo). As leituras são exemplos nossos.
+
+    **Paralaxe.** Com o olho alto, a linha de visada cruza uma marca acima do menisco. Na proveta, isso aumenta a leitura; na bureta, em que o zero fica em cima, diminui *(Skoog 8ª ed., Fig. 2.21, p. 43)*. No desenho o desvio é só qualitativo.
   </EntendaMelhor>
 </Cena>
 

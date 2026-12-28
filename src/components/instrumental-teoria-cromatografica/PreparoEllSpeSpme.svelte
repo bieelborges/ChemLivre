@@ -5,6 +5,7 @@
   //   (Arthur e Pawliszyn, Anal. Chem. 1990, 62, 2145–2148): Chemistry LibreTexts. Fator de pré-concentração: exemplo nosso.
   // Interação: três botões de método e um passo de etapa. Sem formulário. Props: descricao.
   // ============================================================
+  import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
   import Passo from '../analitica-estatistica/Passo.svelte';
   import { DADOS, fmt, fatorPreConcentracao } from '../../lib/instrumental-teoria-cromatografica';
 
@@ -46,21 +47,15 @@
   <figure>
     <svg viewBox="0 0 330 196" role="img" aria-label={`Desenho esquemático: ${leitura}`}>
       {#if metodo === 'ell'}
-        <defs><clipPath id={`${uid}-funil`}><polygon points={pts([[120, 40], [210, 40], [194, 120], [176, 148], [154, 148], [136, 120]])} /></clipPath></defs>
-        <rect x="157" y="14" width="16" height="10" class="traco cheio" />
-        <rect x="159" y="24" width="12" height="16" class="vidro" />
-        <g clip-path={`url(#${uid}-funil)`}>
-          <rect x="110" y="40" width="110" height="52" class="orgFase" />
-          <rect x="110" y="92" width="110" height="60" class="aqFase" />
-        </g>
-        <polygon points={pts([[120, 40], [210, 40], [194, 120], [176, 148], [154, 148], [136, 120]])} class="vidro" />
-        <line x1="115" x2="215" y1="92" y2="92" class="inter" />
-        <rect x="157" y="148" width="16" height="6" class="traco cheio" /><line x1="140" x2="190" y1="154" y2="154" class="traco" />
-        <rect x="160" y="160" width="10" height="12" class="vidro" />
+        <VidrariaSvg tipo="funil-separacao" x={165} y={180} escala={0.62}>
+          <rect x="130" y="160" width="164" height="46" class="orgFase" />
+          <rect x="130" y="206" width="164" height="82" class="aqFase" />
+          <line x1="140" x2="284" y1="206" y2="206" class="inter" />
+        </VidrariaSvg>
         <text x="226" y="62" class="rot">fase orgânica</text><text x="226" y="76" class="rot">(solvente)</text>
         <text x="226" y="120" class="rot">fase aquosa</text><text x="226" y="134" class="rot">(amostra)</text>
         <text x="8" y="96" class="rot">emulsão pode</text><text x="8" y="110" class="rot">se formar aqui</text>
-        <line x1="86" x2="118" y1="98" y2="92" class="ref" />
+        <line x1="86" x2="126" y1="98" y2="91" class="ref" />
       {:else if metodo === 'spe'}
         <rect x="124" y="30" width="66" height="104" class="vidro" rx="3" />
         <rect x="138" y="8" width="38" height="22" class="traco cheio" /><rect x="152" y="2" width="10" height="8" class="vidro" />
@@ -71,7 +66,7 @@
           <text x="205" y="52" class="rot">solvente</text><text x="205" y="66" class="rot">molhando a fase</text>
         {:else if iEfetivo === 1}
           <rect x="14" y="68" width="60" height="84" class="vidro" /><rect x="14" y="80" width="60" height="72" class="aqFase" />
-          <text x="44" y="170" text-anchor="middle" class="rot">100 mL de amostra</text>
+          <text x="6" y="170" class="rot">100 mL de amostra</text>
           <path d="M76 90 L124 70" class="seta" /><polygon points="124,70 114,70 118,79" class="cheio" />
           {#each [0, 1, 2, 3, 4, 5] as i (i)}<circle cx={132 + (i % 3) * 20} cy={102 + Math.floor(i / 3) * 12} r="3.4" class="mol" />{/each}
           {#each [0, 1] as i (i)}<ellipse cx="157" cy={160 + i * 12} rx="3" ry="4.4" class="gota" />{/each}

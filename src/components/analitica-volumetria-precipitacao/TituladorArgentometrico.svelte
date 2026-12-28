@@ -8,6 +8,7 @@
   // O mecanismo de cada viragem (cromato, dupla camada, FeSCN²⁺) fica nas cenas 3, 4 e 5. Cromato de 2,5e-3 M e Fe³⁺ 0,01 M: exemplos (p. 363 e 365).
   // Sem movimento. Props: descricao (obrigatório)
   // ============================================================
+  import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
   import {
     MISTURA, MOHR, sal, curvaArgentometrica, curvaMisturaDoisHaletos, curvaVolhard, pAgEmVolume, volumesDeLeitura, leituraLocal, erroMetodoMohr,
     excessoVolhardMl, estadoDoFrasco, fmt, cientifico, type MetodoId,
@@ -174,17 +175,18 @@
 
     <figure class="frasco">
       <svg viewBox="0 0 220 190" width="100%" role="img" aria-label={`Frasco: líquido ${frasco.liquido}; sólido ${frasco.solido}. ${frasco.sinal}.`}>
-        <path d="M 40 20 L 40 160 Q 40 172 52 172 L 168 172 Q 180 172 180 160 L 180 20" class="vidro" />
-        <rect x="41" y="52" width="138" height="119" class={`liquido ${metodo} ${frasco.viragem ? 'virou' : ''}`} />
-        <path d="M 41 52 L 179 52" class="nivel" />
-        <path d="M 41 150 Q 110 138 179 150 L 179 170 Q 179 171 168 171 L 52 171 Q 41 171 41 160 Z" class={`solido ${sal(volhard ? 'AgSCN' : infoAnalito.sal).cor === 'amarelo' ? 'amarelo' : 'branco'} ${metodo === 'fajans' && frasco.viragem ? 'rosa' : ''}`} />
-        {#if metodo === 'mohr' && frasco.viragem}
-          {#each [0, 1, 2, 3, 4, 5] as k (k)}
-            <rect x={60 + k * 20} y={156 + (k % 2) * 5} width="9" height="9" class="tijolo" />
-          {/each}
-        {/if}
+        <VidrariaSvg tipo="erlenmeyer" x={110} y={184} escala={0.67} marcas={false}>
+          <rect x="140" y="256" width="240" height="94" class={`liquido ${metodo} ${frasco.viragem ? 'virou' : ''}`} />
+          <path d="M140 256 H380" class="nivel" />
+          <path d="M140 328 Q260 314 380 328 V352 H140 Z" class={`solido ${sal(volhard ? 'AgSCN' : infoAnalito.sal).cor === 'amarelo' ? 'amarelo' : 'branco'} ${metodo === 'fajans' && frasco.viragem ? 'rosa' : ''}`} />
+          {#if metodo === 'mohr' && frasco.viragem}
+            {#each [0, 1, 2, 3, 4, 5] as k (k)}
+              <rect x={182 + k * 28} y={326 + (k % 2) * 7} width="12" height="12" class="tijolo" />
+            {/each}
+          {/if}
+        </VidrariaSvg>
         {#if metodo === 'volhard' && frasco.viragem}
-          <text x="110" y="100" text-anchor="middle" class="rot-frasco">FeSCN²⁺</text>
+          <text x="110" y="148" text-anchor="middle" class="rot-frasco">FeSCN²⁺</text>
         {/if}
         <text x="110" y="14" text-anchor="middle" class="rot-frasco">{metodo === 'mohr' ? 'Mohr' : metodo === 'fajans' ? 'Fajans' : 'Volhard'}</text>
       </svg>
@@ -211,7 +213,6 @@
   .duas { display: grid; gap: var(--espaco-3); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 760px) { .duas { grid-template-columns: minmax(0, 1fr) 15rem; } }
   .frasco { margin: 0; display: grid; gap: var(--espaco-2); }
-  .vidro { fill: none; stroke: var(--texto-secundario); stroke-width: 2; }
   .liquido { fill: var(--superficie); }
   .liquido.mohr { fill: var(--aviso-suave); }
   .liquido.fajans { fill: var(--acidos-suave); }

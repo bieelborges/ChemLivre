@@ -2,6 +2,7 @@
   // Cena 6: titulação com NaOH 0,1000 mol/L; compara os mols adicionados com os necessários.
   import dados from '../../data/quimica-geral-03-reacoes-em-solucao.json';
   import FichaSvg from '../visuais/FichaSvg.svelte';
+  import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
   import { estadoTitulacao } from '../../lib/quimica-geral-03-reacoes-em-solucao';
 
   let { descricao }: { descricao: string } = $props();
@@ -16,7 +17,7 @@
     : e.estado === 'equivalencia' ? 'Ponto de equivalência: a base adicionada reage exatamente com todo o ácido.'
     : `Passou: sobram ${fmt(e.excesso_mol * 1000)} mmol de NaOH sem reagir.`,
   );
-  const VMAX = 50, Y0 = 30, H = 170; // bureta de 50 mL desenhada de Y0 a Y0+H
+  const VMAX = 50, Y0 = 30, H = 170, ESC = H / 175; // bureta de 50 mL: zero em Y0, 50 mL em Y0+H
   function somar(d: number) { v = Math.max(0, Math.min(VMAX, Math.round((v + d) * 100) / 100)); }
   let svgN: SVGSVGElement;
   let preso = false;
@@ -34,27 +35,19 @@
 </script>
 
 <section role="group" class="tit" data-area="solidos" aria-label="Titulação até o ponto de equivalência">
-  <svg bind:this={svgN} viewBox="0 0 340 300" width="100%" role="group" aria-label={descricao} class="fig" onpointermove={arrastar} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)}>
+  <svg bind:this={svgN} viewBox="0 0 340 350" width="100%" role="group" aria-label={descricao} class="fig" onpointermove={arrastar} onpointerup={() => (preso = false)} onpointercancel={() => (preso = false)}>
     <text x="6" y="16" class="rot">no erlenmeyer</text>
     {#each dados.titulacoes as x, k (x.id)}
       <FichaSvg x={6} y={24 + k * 40} w={96} h={32} rotulo={x.analito} sub={`${fmt(x.v_analito_mL, 0)} mL`} aria={x.nome} ativa={id === x.id} onescolher={() => { id = x.id; v = 0; }} />
     {/each}
     <!-- bureta: graduação de 0 (alto) a 50 mL (baixo) -->
-    <rect x="150" y={Y0} width="22" height={H} class="vidro" />
-    <rect x="151" y={yMen} width="20" height={Y0 + H - yMen} class="base" />
-    {#each Array(11) as _, k (k)}
-      <line x1="150" y1={Y0 + (k * H) / 10} x2={k % 2 ? 158 : 162} y2={Y0 + (k * H) / 10} class="marca" />
-      {#if k % 2 === 0}<text x="146" y={Y0 + (k * H) / 10 + 3} text-anchor="end" class="rot">{k * 5}</text>{/if}
-    {/each}
+    <VidrariaSvg tipo="bureta" x={161} y={Y0 + 242 * ESC} escala={ESC} volume={v} cor="var(--destaque)" opacidade={0.22} numeros numerosEsquerda />
     <line x1="172" y1={yEq} x2="186" y2={yEq} class="eq" /><text x="188" y={yEq + 3} class="rot">eq.</text>
-    <path d={`M151 ${yMen} q10 5 20 0`} class="menisco" />
-    <rect x="156" y={Y0 + H} width="10" height="14" class="vidro" />
-    <rect x="146" y={Y0 + H + 4} width="30" height="7" rx="3" class="torneira" />
-    <path d={`M161 ${Y0 + H + 14} v10`} class="vidro" />
     <!-- erlenmeyer -->
-    <path d="M150 238 h22 v12 l26 40 h-74 l26 -40 z" class="vidro" />
-    <path d="M136 268 h50 l12 22 h-74 z" class:passou={e.estado === 'depois'} class:ok={e.estado === 'equivalencia'} class="analito" />
-    <text x="161" y="284" text-anchor="middle" class="rot forte">{t.analito}</text>
+    <VidrariaSvg tipo="erlenmeyer" x={161} y={342} escala={0.35} volume={t.v_analito_mL + v} marcas={false}
+      cor={e.estado === 'depois' ? 'var(--texto-secundario)' : 'var(--area)'} opacidade={e.estado === 'antes' ? 0.25 : 0.5} />
+    <text x="204" y="330" class="rot forte">{t.analito}</text>
+    <text x="204" y="342" class="rot">{fmt(t.v_analito_mL + v)} mL no frasco</text>
     <!-- leitura da bureta -->
     <text x="220" y="70" class="num">{fmt(v)} mL</text>
     <text x="220" y="86" class="rot">NaOH {fmt(dados.c_titulante_mol_L, 4)} mol L⁻¹</text>
@@ -64,8 +57,8 @@
     <text x="220" y="156" class="rot">arraste o menisco ↕</text>
     <text x="220" y="168" class="rot">setas: 0,1 mL · Shift: 1 mL</text>
     <text x="220" y="180" class="rot">torneira: 1 gota (0,05 mL)</text>
-    <rect x="140" y={yMen - 16} width="42" height="32" class="toque" role="slider" tabindex="0" aria-label="Volume de NaOH escoado da bureta" aria-valuemin={0} aria-valuemax={VMAX} aria-valuenow={v} aria-valuetext={`${fmt(v)} mL`} onpointerdown={(ev) => { preso = true; svgN.setPointerCapture(ev.pointerId); }} onkeydown={setas} />
-    <rect x="136" y={Y0 + H + 1} width="50" height="20" class="toque" role="button" tabindex="0" aria-label="Abrir a torneira por uma gota (0,05 mL)" onclick={() => somar(0.05)} onkeydown={(ev) => ativar(ev, () => somar(0.05))} />
+    <rect x="139" y={yMen - 22} width="44" height="44" class="toque" role="slider" tabindex="0" aria-label="Volume de NaOH escoado da bureta" aria-valuemin={0} aria-valuemax={VMAX} aria-valuenow={v} aria-valuetext={`${fmt(v)} mL`} onpointerdown={(ev) => { preso = true; svgN.setPointerCapture(ev.pointerId); }} onkeydown={setas} />
+    <rect x="136" y={Y0 + H + 23} width="60" height="44" class="toque" role="button" tabindex="0" aria-label="Abrir a torneira por uma gota (0,05 mL)" onclick={() => somar(0.05)} onkeydown={(ev) => ativar(ev, () => somar(0.05))} />
   </svg>
   <div class="resultado" role="status" aria-live="polite">
     <strong>Adicionado: {fmt(v)} mL ({fmt(e.molsTitulante * 1000)} mmol de NaOH; necessários {fmt(e.molsTitulanteNecessarios * 1000)} mmol).</strong>
@@ -77,15 +70,7 @@
   .tit { display: grid; gap: var(--espaco-3); min-width: 0; }
   .dado { margin: 0; font-size: var(--tamanho-rotulo); color: var(--texto-secundario); }
 .fig { max-width: 36rem; height: auto; touch-action: none; user-select: none; }
-  .vidro { fill: var(--superficie); stroke: var(--texto); stroke-width: 1.5; }
-  .base { fill: var(--area-suave); }
-  .menisco { fill: none; stroke: var(--area); stroke-width: 2.5; }
-  .marca { stroke: var(--texto); stroke-width: 1; }
   .eq { stroke: var(--area); stroke-width: 2; stroke-dasharray: 3 2; }
-  .torneira { fill: var(--texto-secundario); stroke: var(--texto); stroke-width: 1; }
-  .analito { fill: var(--area-suave); stroke: none; }
-  .analito.ok { fill: var(--area); fill-opacity: 0.5; }
-  .analito.passou { fill: var(--texto-secundario); fill-opacity: 0.5; }
   .trilho { fill: none; stroke: var(--area); stroke-width: 1.5; }
   .cheio { fill: var(--area); fill-opacity: 0.55; }
   .cheio.ok { fill-opacity: 1; }

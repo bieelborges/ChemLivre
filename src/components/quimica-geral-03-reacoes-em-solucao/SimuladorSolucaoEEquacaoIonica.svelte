@@ -2,6 +2,7 @@
   // Âncora da cena 1: duas vistas acopladas — condutividade (eletrólitos) e mistura (íons espectadores).
   import dados from '../../data/quimica-geral-03-reacoes-em-solucao.json';
   import FichaSvg from '../visuais/FichaSvg.svelte';
+  import BequerSvg from '../visuais/BequerSvg.svelte';
   import { brilhoRelativo, ion, ionsDepois, textoDe } from '../../lib/quimica-geral-03-reacoes-em-solucao';
 
   let { descricao }: { descricao: string } = $props();
@@ -43,7 +44,7 @@
         <FichaSvg x={6} y={58 + k * 38} w={78} h={30} rotulo={CURTOS[s.id] ?? s.nome} aria={s.nome} ativa={soluto === s.id} onescolher={() => { soluto = s.id; previu = null; }} />
       {/each}
       <g transform="translate(92 60) scale(0.88)">
-        <rect x="6" y="40" width="228" height="104" rx="6" class="bequer" />
+        <BequerSvg x={6} y={34} w={228} h={110} nivel={0.93} marcas={false} />
         {#each Array.from({ length: N }) as _, i (i)}
           {#if atual.classe === 'forte'}
             <circle cx={pos(i).x} cy={pos(i).y + 40} r="7" class="cation" />
@@ -71,7 +72,7 @@
       {#each dados.reacoes as r, k (r.id)}
         <FichaSvg x={6 + (k % 3) * 112} y={42 + Math.floor(k / 3) * 34} w={106} h={28} rotulo={CURTO[r.id] ?? r.nome} fonte={9.5} aria={r.nome} ativa={reacaoId === r.id} onescolher={() => { reacaoId = r.id; depois = false; }} />
       {/each}
-      <rect x="20" y="114" width="300" height="118" rx="8" class="bequer" />
+      <BequerSvg x={20} y={112} w={300} h={120} nivel={0.93} marcas={false} />
       {#each fichas as f, i (f.id + i)}
         {@const x = 32 + (i % 5) * 57}
         {@const y = 128 + Math.floor(i / 5) * 34}
@@ -108,7 +109,6 @@
 <style>
   .sim { display: grid; gap: var(--espaco-3); min-width: 0; }
   .fig { max-width: 36rem; height: auto; user-select: none; }
-  .bequer { fill: var(--area-suave); stroke: var(--area); stroke-width: 2.5; }
   .cation { fill: var(--area); }
   .anion { fill: none; stroke: var(--area); stroke-width: 2.5; }
   .molecula { fill: none; stroke: var(--texto-secundario); stroke-width: 2; }

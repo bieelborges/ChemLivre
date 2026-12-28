@@ -6,6 +6,7 @@
   // A cor é ILUSTRAÇÃO nossa (mistura das duas cores nomeadas pela razão da Eq. 14.2); o espectro real por CIE não consta dos livros.
   // Sem movimento. Props: descricao (obrigatório)
   // ============================================================
+  import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
   import {
     INDICADORES, curvaTitulacaoExata, sistemaHCl, sistemaDeFamilia, sistemaNH3, erroIndicador, faixaDoSalto, indicadorServe, corDoIndicador, fmt,
     type Sistema,
@@ -77,11 +78,10 @@
       descricao={`${descricao} Agora: ${leitura}`}
     />
     <figure class="frasco">
-      <svg viewBox="0 0 220 120" width="100%" role="img" aria-label={`Cor ilustrativa do ${ind.nome} em pH ${fmt(phPe, 1)}: ${corPh.rotulo}`}>
-        <rect x="20" y="12" width="180" height="62" rx="4" class="vidro" />
-        <rect x="21" y="13" width="178" height="60" rx="3" fill={corPh.hex} fill-opacity={corPh.opacidade} />
-        <text x="110" y="100" text-anchor="middle" class="rot">pH {fmt(phPe, 1)}: {corPh.rotulo}</text>
-        <text x="110" y="116" text-anchor="middle" class="rot-sec">ilustração; sem espectro</text>
+      <svg viewBox="0 0 220 186" width="100%" role="img" aria-label={`Cor ilustrativa do ${ind.nome} em pH ${fmt(phPe, 1)}: ${corPh.rotulo}`}>
+        <VidrariaSvg tipo="erlenmeyer" x={110} y={144} escala={0.56} volume={150} cor={corPh.hex} opacidade={corPh.opacidade} marcas={false} />
+        <text x="110" y="164" text-anchor="middle" class="rot">pH {fmt(phPe, 1)}: {corPh.rotulo}</text>
+        <text x="110" y="180" text-anchor="middle" class="rot-sec">ilustração; sem espectro</text>
       </svg>
       <figcaption class="legenda-frasco">
         <strong>{serve ? 'Serve.' : 'Não serve.'}</strong>
@@ -106,7 +106,6 @@
   .duas { display: grid; gap: var(--espaco-3); grid-template-columns: minmax(0, 1fr); align-items: start; }
   @media (min-width: 760px) { .duas { grid-template-columns: minmax(0, 1fr) 14rem; } }
   .frasco { margin: 0; display: grid; gap: var(--espaco-2); }
-  .vidro { fill: var(--superficie); stroke: var(--texto-secundario); stroke-width: 2; }
   .rot { font-size: 12px; fill: var(--texto); font-weight: 700; }
   .rot-sec { font-size: 12px; fill: var(--texto-secundario); }
   .legenda-frasco, .leitura, .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }

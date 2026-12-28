@@ -5,6 +5,7 @@
   // A cor do frasco vem sempre escrita ao lado (cor nunca é a única pista). Os números dos exemplos são NOSSOS; as razões molares vêm do modelo.
   // Props: descricao (obrigatório). Sem movimento.
   // ============================================================
+  import VidrariaSvg from '../visuais/VidrariaSvg.svelte';
   import { hipocloritoPorTiossulfato, oxigenioPorTiossulfato, ascorbicoPorIodo, MM_O2, fmt } from '../../lib/analitica-volumetria-redox';
   import Passo from './../analitica-estatistica/Passo.svelte';
 
@@ -55,15 +56,13 @@
   <div class="cena">
     <svg viewBox="0 0 120 130" width="150" height="162" role="img" aria-label={`Frasco: ${et.cor_txt}; amido ${et.amido ? 'presente' : 'ausente'}`}>
       <defs>
-        <clipPath id="frasco-redox"><path d="M46 8 H74 V44 L108 112 Q112 122 100 122 H20 Q8 122 12 112 L46 44 Z" /></clipPath>
-        <pattern id="hachura-redox" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hach" /></pattern>
+        <pattern id="hachura-redox" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" class="hach" /></pattern>
       </defs>
-      <g clip-path="url(#frasco-redox)">
-        <rect x="0" y="62" width="120" height="70" class={`liq ${et.cor}`} />
-        {#if et.cor === 'azul'}<rect x="0" y="62" width="120" height="70" fill="url(#hachura-redox)" />{/if}
-        {#if et.cor === 'turvo'}<circle cx="40" cy="108" r="3" class="pt" /><circle cx="60" cy="100" r="3" class="pt" /><circle cx="78" cy="110" r="3" class="pt" /><circle cx="52" cy="114" r="3" class="pt" />{/if}
-      </g>
-      <path d="M46 8 H74 V44 L108 112 Q112 122 100 122 H20 Q8 122 12 112 L46 44 Z" class="vidro" />
+      <VidrariaSvg tipo="erlenmeyer" x={60} y={126} escala={0.5} marcas={false}>
+        <rect x="140" y="270" width="240" height="80" class={`liq ${et.cor}`} />
+        {#if et.cor === 'azul'}<rect x="140" y="270" width="240" height="80" fill="url(#hachura-redox)" />{/if}
+        {#if et.cor === 'turvo'}<circle cx="215" cy="318" r="6" class="pt" /><circle cx="258" cy="300" r="6" class="pt" /><circle cx="300" cy="322" r="6" class="pt" /><circle cx="244" cy="334" r="6" class="pt" />{/if}
+      </VidrariaSvg>
     </svg>
     <div class="texto">
       <p class="titulo">{et.titulo}</p>
@@ -87,14 +86,13 @@
   .titulo { font-weight: 700; color: var(--texto); }
   .eq { font-family: var(--fonte-mono); color: var(--texto); }
   .nota { color: var(--texto-secundario); }
-  .vidro { fill: none; stroke: var(--texto); stroke-width: 2; }
   .liq.marrom { fill: var(--elementos); fill-opacity: 0.55; }
   .liq.amarelo { fill: var(--solidos); fill-opacity: 0.35; }
   .liq.azul { fill: var(--destaque); fill-opacity: 0.8; }
   .liq.incolor { fill: var(--superficie); fill-opacity: 0.2; }
   .liq.turvo { fill: var(--texto-secundario); fill-opacity: 0.25; }
   .pt { fill: var(--texto-secundario); }
-  .hach { stroke: var(--superficie); stroke-width: 1.5; }
+  .hach { stroke: var(--superficie); stroke-width: 3; }
   .leitura, .rodape { margin: 0; font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
   .leitura { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .rodape { color: var(--texto-secundario); }

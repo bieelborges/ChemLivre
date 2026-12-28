@@ -108,10 +108,14 @@
   <div class="duas">
     <figure>
       <svg viewBox="0 0 330 150" role="img" aria-label={`Feixe de luz atravessando a cubeta: entra com 100 por cento e sai com ${fmt(100 * T, 1)} por cento; absorbância ${fmt(A, 2)}.`}>
-        <rect x="8" y={75 - 18} width="96" height="36" class="entra" /><text x="56" y="30" text-anchor="middle" class="t">P₀ (100 %)</text>
-        <rect x="104" y="30" width="110" height="90" class="cubeta" /><rect x="106" y={Math.max(32, 120 - 86 * (0.3 + 0.7 * (1 - T)))} width="106" height={Math.min(86, 86 * (0.3 + 0.7 * (1 - T)))} class="liquido" style={`opacity:${0.25 + 0.5 * (1 - T)}`} />
+        <rect x="8" y={75 - 18} width="120" height="36" class="entra" /><text x="56" y="30" text-anchor="middle" class="t">P₀ (100 %)</text>
+        <!-- cubeta de quartzo: a cor escurece com a absorbância, o nível não muda -->
+        <path d="M128 24 L138 17 H202 V115 L192 122 H128 Z" class="quartzo" />
+        <path d="M134 44 L143 38 H195 V112 L186 118 H134 Z" class="liquido" style={`opacity:${0.15 + 0.65 * (1 - T)}`} />
+        <path d="M134 24 V118 H186 V24" class="parede" />
+        <path d="M128 24 H192 V122 H128 Z M128 24 L138 17 H202 V115 L192 122 M192 24 L202 17" class="cubeta" />
         <text x="159" y="140" text-anchor="middle" class="t">cubeta, b = {fmt(B, 1)} cm</text>
-        <rect x="214" y={75 - espessuraSaida / 2} width="108" height={espessuraSaida} class="sai" /><text x="268" y="30" text-anchor="middle" class="t">P = {fmt(100 * T, T < 0.1 ? 2 : 0)} %</text>
+        <rect x="202" y={75 - espessuraSaida / 2} width="120" height={espessuraSaida} class="sai" /><text x="268" y="30" text-anchor="middle" class="t">P = {fmt(100 * T, T < 0.1 ? 2 : 0)} %</text>
         <text x="268" y="138" text-anchor="middle" class="t">A = −log T = {fmt(A, 2)}</text>
       </svg>
       <figcaption>A espessura do feixe que sai é a transmitância T; a absorbância é o logaritmo dela com sinal trocado.</figcaption>
@@ -150,7 +154,9 @@
   .t { font-size: 11.5px; fill: var(--texto); }
   .entra { fill: var(--texto-secundario); opacity: 0.55; }
   .sai { fill: var(--area); }
-  .cubeta { fill: none; stroke: var(--texto); stroke-width: 2; }
+  .cubeta { fill: none; stroke: var(--texto); stroke-width: 2; stroke-linejoin: round; }
+  .quartzo { fill: var(--destaque-suave); fill-opacity: 0.35; }
+  .parede { fill: none; stroke: var(--texto-secundario); stroke-width: 1; stroke-dasharray: 3 2; }
   .liquido { fill: var(--area); }
   .linha { fill: none; stroke: var(--area); stroke-width: 3; }
   .ref { fill: none; stroke: var(--texto-secundario); stroke-width: 1.6; stroke-dasharray: 5 4; }
