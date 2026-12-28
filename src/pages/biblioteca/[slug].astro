@@ -1,9 +1,9 @@
 ---
 // /biblioteca/<obra> — ficha da obra e leitor do texto traduzido (src/content/biblioteca/<slug>.md, quando existir).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Capa from '../../components/biblioteca/Capa.astro';
+import Capa from '../../components/biblioteca/Capa.svelte';
 import { getCollection, render } from 'astro:content';
-import { estadoDeLeitura, obrasPorPeriodo, type Obra } from '../../lib/biblioteca';
+import { estadoDeLeitura, obrasPorPeriodo, periodos, type Obra } from '../../lib/biblioteca';
 import { url } from '../../lib/caminhos';
 
 export function getStaticPaths() {
@@ -29,7 +29,7 @@ const notaFormatos = texto
   <article class="container obra">
     <a class="voltar" href={url('/biblioteca')}>← Biblioteca</a>
     <div class="cabeca">
-      <div class="coluna-capa"><Capa obra={obra} grande /></div>
+      <div class="coluna-capa"><Capa titulo={obra.titulo} autor={obra.autor.split(',')[0]} rotulo={`Nº ${obra.n}`} tecido={periodos.indexOf(obra.periodo)} grande /></div>
       <div class="dados">
         <p class="meta">Nº {obra.n} de 37 · {obra.periodo}</p>
         <h1>{obra.titulo}</h1>

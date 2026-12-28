@@ -11,7 +11,7 @@
 <!-- fila:inicio -->
 **Até a inauguração (01/01/2027)**: a conta, parte 1, vem antes de tudo, com o Gabriel (seção 2)
 - [ ] Busca no site inteiro, com índice próprio e leve feito no build (sem Pagefind por enquanto): conceitos, cenas, módulos, bancadas, equipamentos, Biblioteca e processos seletivos. Lupa no cabeçalho (no celular, tela cheia) e atalho ⌘K/Ctrl+K; resultados por tipo, com link direto para a cena; aceita falta de acento, erros pequenos e sinônimos (HPLC/CLAE, aspirina/AAS, Kps). O índice só carrega ao abrir a busca
-- [~] (28/12, em segundo plano) Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
+- [x] (28/12; faltam os links que apontam para ela, vindos dos módulos e da trilha por ementa) Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
 - [~] (28/12, em segundo plano: trilhas novas) Alvos de toque pequenos (387 itens) e avisos moderados de `docs/revisoes/auditoria-ux.md`
 
 **Bancadas, nesta ordem** (uma por sessão; resolver antes a seção "Pendente de fonte" do briefing)
