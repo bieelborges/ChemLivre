@@ -1,16 +1,20 @@
 ---
 // IndiceTrilha.astro — índice de uma trilha (compartilhado por inorganica, analitica, instrumental).
-// O painel de progresso é só um ESPAÇO RESERVADO até a Fase 7 (login).
+// Módulos reunidos por assunto em fileiras que deslizam; o progresso é uma barra fina abaixo do título.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CartaoModulo from '../../components/CartaoModulo.astro';
+import Fileira from '../../components/Fileira.astro';
 import IlustracaoTrilha from '../../components/IlustracaoTrilha.astro';
+import { agrupar } from '../../lib/grupos-trilhas';
 
 const COR = { inorganica: 'coordenacao', analitica: 'quimiometria', instrumental: 'elementos', 'quimica-geral': 'solidos', organica: 'estrutura', 'fisico-quimica': 'redox', bioquimica: 'acidos' } as const;
 
 const { colecao, rota, nomeTrilha, descricao } = Astro.props;
-const modulos = (await getCollection(colecao)).sort((a, b) => a.data.numero - b.data.numero);
+const modulos = (await getCollection(colecao as 'inorganica')).sort((a, b) => a.data.numero - b.data.numero || a.id.localeCompare(b.id)); // 8 e 14 têm duas partes
 const disponiveis = modulos.filter((m) => m.data.estado === 'disponivel').length;
+const grupos = agrupar(rota, modulos, (m) => m.data.numero);
+const chaves = modulos.map((m) => `${rota}/${m.id}`);
 ---
 
 <BaseLayout
@@ -26,31 +30,50 @@ const disponiveis = modulos.filter((m) => m.data.estado === 'disponivel').length
         {modulos.length} módulos, na ordem em que um conceito apoia o próximo.
         {disponiveis === 0 ? ' Os primeiros estão em preparação.' : ` ${disponiveis} já disponíveis.`}
       </p>
+      <div class="progresso" data-progresso={JSON.stringify(chaves)}>
+        <div class="trilho" role="progressbar" aria-label="Seu progresso nesta trilha" aria-valuemin="0" aria-valuemax={modulos.length} aria-valuenow="0"><span></span></div>
+        <p class="legenda" data-texto-progresso>0 de {modulos.length} estudados</p>
+      </div>
     </header>
 
-    <aside class="cartao reservado" aria-labelledby="titulo-progresso">
-      <h2 id="titulo-progresso" class="rotulo">Seu progresso</h2>
-      <p class="legenda">
-        Seu progresso chega com a criação de conta: módulos concluídos, sequência de dias e revisão
-        espaçada.
-      </p>
-    </aside>
-
-    <ol class="lista">
+    <div class="grupos">
       {
-        modulos.map((modulo) => (
-          <li>
-            <CartaoModulo modulo={modulo} nivel="h2" rota={rota} />
-          </li>
+        grupos.map((g) => (
+          <Fileira titulo={g.nome} rotulo={`Módulos de ${nomeTrilha}`}>
+            {g.modulos.map((modulo) => (
+              <li>
+                <CartaoModulo modulo={modulo} nivel={g.nome ? 'h3' : 'h2'} rota={rota} />
+              </li>
+            ))}
+          </Fileira>
         ))
       }
-    </ol>
+    </div>
   </div>
 </BaseLayout>
+
+<script>
+  import { lerProgresso } from '../../lib/progresso';
+
+  // O progresso está guardado neste aparelho; com conta, a página /progresso é quem sincroniza.
+  const caixa = document.querySelector<HTMLElement>('[data-progresso]')!;
+  function mostrar() {
+    const chaves = JSON.parse(caixa.dataset.progresso!) as string[];
+    const feitos = new Set(lerProgresso().filter((p) => p.concluido).map((p) => p.modulo));
+    const n = chaves.filter((c) => feitos.has(c)).length;
+    const barra = caixa.querySelector<HTMLElement>('[role=progressbar]')!;
+    barra.setAttribute('aria-valuenow', String(n));
+    barra.querySelector<HTMLElement>('span')!.style.width = `${(100 * n) / chaves.length}%`;
+    caixa.querySelector('[data-texto-progresso]')!.textContent = `${n} de ${chaves.length} estudados`;
+  }
+  mostrar();
+  window.addEventListener('pageshow', mostrar); // voltou de um módulo pelo botão do navegador
+</script>
 
 <style>
   .pagina {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--espaco-5);
     padding-block: var(--espaco-5);
   }
@@ -70,42 +93,22 @@ const disponiveis = modulos.filter((m) => m.data.estado === 'disponivel').length
   }
   .cabeca > :not(.figura-trilha) { margin: 0; }
   .figura-trilha { width: 100%; max-width: 300px; }
+  @media (max-width: 759px) {
+    .cabeca { padding: var(--espaco-4); gap: var(--espaco-2); }
+    .figura-trilha { max-width: 180px; }
+  }
   @media (min-width: 760px) {
     .cabeca { grid-template-columns: minmax(0, 1fr) 300px; column-gap: var(--espaco-5); }
     .cabeca > :not(.figura-trilha) { grid-column: 1; }
-    .figura-trilha { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+    .figura-trilha { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
   }
   .intro {
     max-width: var(--largura-leitura);
   }
-  .reservado {
-    display: grid;
-    gap: var(--espaco-2);
-    border-style: dashed;
-  }
-  .lista {
-    display: grid;
-    gap: var(--espaco-3);
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  /* Celular e tablet: o espaço reservado do progresso não ocupa lugar. */
-  .reservado { display: none; }
-  /* Desktop: progresso numa coluna lateral, módulos na principal. */
-  @media (min-width: 1024px) {
-    .pagina {
-      grid-template-columns: 1fr minmax(0, 2fr);
-      align-items: start;
-    }
-    .cabeca {
-      grid-column: 1 / -1;
-    }
-    .reservado {
-      display: block;
-      position: sticky;
-      top: var(--espaco-4);
-    }
-  }
+  .progresso { display: flex; align-items: center; gap: var(--espaco-3); max-width: var(--largura-leitura); }
+  .progresso p { margin: 0; white-space: nowrap; }
+  .trilho { flex: 1; height: 0.5rem; border-radius: var(--raio-pilula); background: color-mix(in srgb, var(--area, var(--destaque)) 22%, var(--superficie)); overflow: hidden; }
+  .trilho span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--area, var(--destaque)); }
+  @media (prefers-reduced-motion: no-preference) { .trilho span { transition: width 280ms ease; } }
+  .grupos { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); }
 </style>

@@ -1,7 +1,8 @@
 ---
-// laboratorio/index.astro — catálogo das bancadas, em grade por área. O detalhe de cada bancada está na própria página.
+// laboratorio/index.astro — catálogo das bancadas, numa fileira que desliza por área. O detalhe de cada bancada está na própria página.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CartaoCatalogo from '../../components/CartaoCatalogo.astro';
+import Fileira from '../../components/Fileira.astro';
 import IlustracaoEquipamento from '../../components/IlustracaoEquipamento.astro';
 import { chaveDe } from '../../lib/biblioteca-estante';
 import { gruposLaboratorio } from '../../lib/catalogo-laboratorio';
@@ -19,27 +20,21 @@ const grupos = gruposLaboratorio;
       <p class="intro">{descricao}</p>
     </header>
     {grupos.map((g) => (
-      <section class="grupo" id={chaveDe(g.area)} aria-label={g.area}>
-        <h2 class="rotulo-grupo">{g.area}</h2>
-        <ul class="grade">
+      <Fileira titulo={g.area} id={chaveDe(g.area)}>
           {g.bancadas.map((b) => (
             <CartaoCatalogo href={url(`/laboratorio/${b.slug}`)} titulo={b.titulo} resumo={b.resumo} rodape={`Usa: ${b.usa}`} emBreve={'emBreve' in b && b.emBreve} area={g.cor}>
               <IlustracaoEquipamento slot="figura" tipo={b.fig as any} />
             </CartaoCatalogo>
           ))}
-        </ul>
-      </section>
+      </Fileira>
     ))}
     <p class="legenda">Quer ver um aparelho por dentro? <a href={url('/equipamentos')}>Equipamentos</a>.</p>
   </div>
 </BaseLayout>
 
 <style>
-  .pagina { display: grid; gap: var(--espaco-5); padding-block: var(--espaco-5); }
+  .pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-5); padding-block: var(--espaco-5); }
   .cabeca { display: grid; gap: var(--espaco-2); }
   .cabeca h1, .intro { margin: 0; }
   .intro { max-width: var(--largura-leitura); color: var(--texto-secundario); }
-  .grupo { display: grid; gap: var(--espaco-3); }
-  .rotulo-grupo { margin: 0; font-size: var(--tamanho-rotulo); letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-secundario); }
-  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 </style>

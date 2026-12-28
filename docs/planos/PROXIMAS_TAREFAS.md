@@ -10,8 +10,6 @@
 ## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
 <!-- fila:inicio -->
 **Até a inauguração (01/01/2027)**: a conta, parte 1, já tem o código pronto e espera os passos do Gabriel (seção 2); a fila segue daqui
-- [~] (28/12, na conversa do app) Busca no site inteiro, com índice próprio e leve feito no build (sem Pagefind por enquanto): conceitos, cenas, módulos, bancadas, equipamentos, Biblioteca e processos seletivos. Lupa no cabeçalho (no celular, tela cheia) e atalho ⌘K/Ctrl+K; resultados por tipo, com link direto para a cena; aceita falta de acento, erros pequenos e sinônimos (HPLC/CLAE, aspirina/AAS, Kps). O índice só carrega ao abrir a busca
-- [~] (28/12, na conversa do app) Links para a estante virtual: dos módulos (referências) e da trilha por ementa para a ficha da obra na Biblioteca
 - [~] Alvos de toque pequenos (trilhas de Química Geral, Orgânica, Físico-Química e Bioquímica feitas em 28/12, de 201 para 76). Falta: peças comuns `TermometroSvg` (marcas se sobrepõem um pouco) e `PistaoSvg` (32 px), que são a maioria do que sobrou; depois Inorgânica e as demais trilhas
 - [ ] Avisos moderados de `docs/revisoes/auditoria-ux.md` (o relatório é de 21/12: rodar a auditoria inteira de novo antes) e incluir as páginas das bancadas e a Biblioteca em `ferramentas/auditar-ux.mjs`, que hoje não as audita
 
@@ -70,6 +68,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 <!-- fila:fim -->
 
 ## 2. Com o Gabriel por perto (o script não faz)
+- [ ] Auditoria de UX do site inteiro (`ferramentas/auditar-ux.mjs`): só no fim, com todas as tarefas prontas (decisão do Gabriel, 28/12)
 - [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12, `ab2a8f4` (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `docs/planos/SUPABASE.md` e, por último, as chaves no build
 - [ ] Conta, parte 2 (mesmo briefing): trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
 - [ ] Dia de estudo contar também ao responder questão (hoje só conta ao marcar um módulo)
@@ -92,6 +91,9 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Busca no site inteiro (28/12): barra de vidro no topo que nasce da lupa (⌘K/Ctrl+K), sugestões, sinônimos e erros de digitação; índice `src/pages/busca.json.ts`, lógica `src/lib/busca.ts`
+- [x] Referências dos módulos e trilha por ementa ligadas à ficha da obra na Biblioteca (28/12, `ferramentas/links-biblioteca.mjs`)
+- [x] Barra lateral: o nome abre a página da seção e só a seta expande; tema dentro dela. Trilhas e laboratório em fileiras que deslizam (`src/components/Fileira.astro`), com o progresso abaixo do título (28/12)
 - [x] Bancada da titulação da glicina, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peça nova `src/lab/cena/cubaEletroforese.ts`
 - [x] Conta, parte 1, só o código (28/12, `ab2a8f4`)
 - [x] Bancada da extração ácido-base, em breve (28/12, `dad2db2`): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`)

@@ -1,0 +1,109 @@
+---
+// Fileira.astro — cartões lado a lado que deslizam: dedo no celular, arrastar ou setas no computador.
+// O conteúdo são os <li> dos cartões. Sem JavaScript continua rolando de lado.
+interface Props {
+  /** Título do grupo; vazio = fileira sem título. */
+  titulo?: string;
+  id?: string;
+  /** Nome para leitores de tela quando não há título. */
+  rotulo?: string;
+}
+const { titulo, id, rotulo } = Astro.props;
+const nome = titulo || rotulo;
+---
+
+<section class="fileira" id={id} aria-label={nome} data-fileira>
+  <div class="cabeca-fileira">
+    {titulo && <h2>{titulo}</h2>}
+    <div class="setas" data-setas hidden>
+      <button type="button" data-passo="-1" aria-label={`Cartões anteriores: ${nome}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <button type="button" data-passo="1" aria-label={`Próximos cartões: ${nome}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+    </div>
+  </div>
+  <ul data-trilho role="list"><slot /></ul>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fileira]').forEach((f) => {
+    const trilho = f.querySelector<HTMLElement>('[data-trilho]')!;
+    const setas = f.querySelector<HTMLElement>('[data-setas]')!;
+    const botoes = [...setas.querySelectorAll<HTMLButtonElement>('button')];
+    const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function atualizar() {
+      const fim = trilho.scrollWidth - trilho.clientWidth;
+      setas.hidden = fim <= 4;
+      botoes[0].setAttribute('aria-disabled', String(trilho.scrollLeft <= 4));
+      botoes[1].setAttribute('aria-disabled', String(trilho.scrollLeft >= fim - 4));
+    }
+    botoes.forEach((b) =>
+      b.addEventListener('click', () =>
+        trilho.scrollBy({ left: Number(b.dataset.passo) * trilho.clientWidth * 0.8, behavior: calmo.matches ? 'auto' : 'smooth' }),
+      ),
+    );
+    trilho.addEventListener('scroll', atualizar, { passive: true });
+    new ResizeObserver(atualizar).observe(trilho);
+
+    // Arrastar com o mouse (o dedo já desliza sozinho). Só vira arraste depois de 6 px, para o clique continuar valendo.
+    let inicio: { x: number; rolagem: number } | null = null;
+    let arrastou = false;
+    trilho.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      inicio = { x: e.clientX, rolagem: trilho.scrollLeft };
+      arrastou = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!inicio) return;
+      const d = e.clientX - inicio.x;
+      if (!arrastou && Math.abs(d) < 6) return;
+      arrastou = true;
+      trilho.classList.add('arrastando');
+      trilho.scrollLeft = inicio.rolagem - d;
+    });
+    const soltar = () => {
+      inicio = null;
+      trilho.classList.remove('arrastando');
+    };
+    window.addEventListener('pointerup', soltar);
+    window.addEventListener('pointercancel', soltar);
+    trilho.addEventListener('dragstart', (e) => e.preventDefault());
+    trilho.addEventListener('click', (e) => {
+      if (!arrastou) return;
+      e.preventDefault(); // era um arraste, não um clique no cartão
+      arrastou = false;
+    }, true);
+  });
+</script>
+
+<style>
+  .fileira { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-2); min-width: 0; scroll-margin-top: var(--espaco-4); }
+  .cabeca-fileira { display: flex; align-items: center; justify-content: space-between; gap: var(--espaco-3); }
+  h2 { margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  .setas { display: flex; gap: var(--espaco-2); margin-left: auto; }
+  .setas[hidden] { display: none; }
+  button { display: grid; place-items: center; width: var(--altura-toque); height: var(--altura-toque); padding: 0; color: var(--texto); background: var(--superficie); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-pilula); cursor: pointer; }
+  button:hover { border-color: var(--texto-secundario); }
+  button[aria-disabled='true'] { opacity: 0.4; cursor: default; }
+  svg { width: var(--espaco-4); height: var(--espaco-4); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  ul {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 290px); /* menor que a tela: o cartão seguinte aparece e convida a deslizar */
+    gap: var(--espaco-3);
+    margin: 0;
+    padding: 4px 4px var(--espaco-3); /* espaço para o anel de foco */
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--borda) transparent;
+  }
+  ul > :global(li) { min-width: 0; scroll-snap-align: start; }
+  ul > :global(li > article) { height: 100%; }
+  ul:global(.arrastando) { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  @media (max-width: 767px) {
+    .setas { display: none; }
+  }
+</style>
