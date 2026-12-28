@@ -31,4 +31,11 @@ export const gruposLaboratorio = [
       { slug: 'extracao-acido-base', fig: 'sintese', titulo: 'Extração ácido-base', resumo: 'Separe três sólidos no funil mudando o pH da água.', usa: 'Funil de separação, CCD, PF', emBreve: true },
     ],
   },
+  {
+    area: 'Bioquímica',
+    cor: 'acidos',
+    bancadas: [
+      { slug: 'titulacao-glicina', fig: 'phmetro', titulo: 'Titulação da glicina', resumo: 'Ache os dois pKa e o pH em que a carga some.', usa: 'Bureta, pHmetro, eletroforese', emBreve: true },
+    ],
+  },
 ];

@@ -18,7 +18,6 @@
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
 _1. Bureta, agitador e pHmetro (já prontos; novo: condutivímetro)_
-- [ ] Bioquímica: titulação da glicina (pKa e pI) (`docs/briefings/bancada-bioquimica-titulacao-da-glicina.md`)
 - [ ] Química Geral: reações em solução (precipitação e condutividade) (`docs/briefings/bancada-quimica-geral-precipitacao-e-condutividade.md`)
 
 _2. Espectrofotômetro e cubetas (já prontos; novo: micropipeta, que serve às duas)_
@@ -93,6 +92,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Bancada da titulação da glicina, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peça nova `src/lab/cena/cubaEletroforese.ts`
 - [x] Conta, parte 1, só o código (28/12, `ab2a8f4`)
 - [x] Bancada da extração ácido-base, em breve (28/12, `dad2db2`): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`)
 - [x] Ficha das figuras responde ao toque mais próximo, lei de Charles não quebra mais a figura e ferramenta que toca nos controles de todos os módulos, `ferramentas/tocar-em-tudo.mjs` (28/12, `7eb4330`)

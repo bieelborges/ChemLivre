@@ -1,0 +1,143 @@
+{
+  "_leia": "Dados da bancada da titulação da glicina (pKa, ponto isoelétrico e fita de eletroforese). Os pKa que o modelo usa vêm de src/data/bioquimica-01-agua-tampoes-aminoacidos.json (Lehninger); aqui ficam os valores de comparação, as escolhas da simulação, os textos e as peças.",
+  "fonte_geral": "Lehninger, Princípios de Bioquímica, 7ª ed. (espanhol), p. 82–84; CRC Handbook, 84ª ed., p. 7-1; roteiro de base: Virtual Labs, IIT Kanpur",
+  "revisao": "ia",
+  "literatura": {
+    "lehninger": { "pK1": 2.34, "pK2": 9.6, "pI": 5.97, "fonte": "Lehninger-7, Tab. 3-1 (p. 77) e Fig. 3-10 (p. 83)", "revisao": "ia" },
+    "crc": { "pK1": 2.34, "pK2": 9.58, "pI": 5.97, "massa_molar_g_mol": 75.07, "fonte": "CRC-84 p. 7-1", "revisao": "ia" },
+    "comparacao": { "acido_acetico": 4.76, "metilamina": 10.6, "fonte": "Lehninger-7, p. 83 (ácido acético, 4,76) e Fig. 3-11, p. 84 (metilamina, ≈ 10,6)", "revisao": "ia" },
+    "lisina": { "pK1": 2.18, "pK2": 8.95, "pKR": 10.53, "pI": 9.74, "fonte": "Lehninger-7, Tab. 3-1 (p. 77); pI 9,74 também no CRC-84 p. 7-1", "revisao": "ia" }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS da simulação. O roteiro de base titula 25 mL de glicina 0,1 mol/L com NaOH 0,1 mol/L; aqui a glicina começa protonada com HCl e o NaOH é 0,2 mol/L, para a curva inteira caber em 25 mL.",
+    "fonte": "adaptação do site sobre o roteiro do Virtual Labs, IIT Kanpur (https://bc2-iitk.vlabs.ac.in/exp/potentiometric-method/procedure.html)",
+    "revisao": "ia",
+    "volume_glicina_mL": 25,
+    "c_glicina_mol_L": 0.1,
+    "volume_hcl_mL": 25,
+    "c_hcl_mol_L": 0.1,
+    "c_naoh_mol_L": 0.2,
+    "pKw": 14,
+    "volume_bureta_mL": 50,
+    "volume_gota_mL": 0.05,
+    "jorro_acima_de_abertura": 0.6,
+    "passo_jorro_mL": 1,
+    "passo_gotas_mL": 0.2,
+    "passo_pH": 0.1,
+    "salto_maximo_pH": 2.3,
+    "pH_fim_patamar1": 3.3,
+    "pH_depois_do_salto": 8,
+    "pH_final": 11,
+    "pH_limite": 11.5,
+    "desvio_phmetro_sem_calibrar": 0.45,
+    "ruido_phmetro": 0.012,
+    "ruido_bolha": 0.18,
+    "tampoes_calibracao": [7.0, 4.01, 10.01],
+    "hcl_neutralizar_max_mL": 30,
+    "ph_residuo_min": 6,
+    "ph_residuo_max": 8,
+    "fita_pH": [1, 6, 11]
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "itens": [
+      { "id": "titulado", "nome": "solução titulada (glicinato e cloreto de sódio, com NaOH em excesso)", "tratamento": "levar a pH 6–8 com HCl e colocar na bombona de ácidos/bases aquosos", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026; a ficha do fornecedor é o documento que vale.",
+    "lista": [
+      { "nome": "Glicina 0,1000 mol/L", "formula": "C2H5NO2", "cid": 750, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/750#section=GHS-Classification", "pictogramas": [], "palavra": "", "frases": "não classificada como perigosa pela maioria das notificações" },
+      { "nome": "HCl 0,1000 mol/L", "formula": "HCl", "cid": 313, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification", "pictogramas": ["GHS05"], "palavra": "Atenção", "frases": "H290 (corrosivo para metais); concentrado: H314" },
+      { "nome": "NaOH 0,2000 mol/L", "formula": "NaOH", "cid": 14798, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification", "pictogramas": ["GHS05"], "palavra": "Atenção", "frases": "H290 (corrosivo para metais); concentrado: H314" }
+    ],
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Peças 3D da bancada. As medidas das peças compartilhadas ficam em pecas-*.json.",
+    "bequer_150mL": { "diametro_mm": 60, "altura_max_mm": 80, "parede_min_mm": 1.0, "norma": "ISO 3819 (béquer forma baixa)", "fonte": "ISO 3819 (béquer forma baixa, 150 mL: Ø 60 × 80 mm)", "revisao": "ia" },
+    "phmetro": { "corpo_cm": [18, 9, 14], "eletrodo_diametro_mm": 12, "eletrodo_comprimento_cm": 14, "fonte": "pHmetro de bancada e eletrodo combinado genéricos", "proporcao_aproximada": true, "revisao": "ia" },
+    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "fonte": "cuba genérica; só serve como destino errado", "proporcao_aproximada": true, "revisao": "ia" },
+    "bureta": { "volume_mL": 50, "altura_ponta_ao_tampo_cm": 24, "fonte": "ver pecas-chapa-bureta.json (ISO 385, classe A)", "revisao": "ia" },
+    "cuba_eletroforese": { "largura_cm": 30, "profundidade_cm": 12, "altura_cm": 7, "fonte": "cuba horizontal genérica para fita de papel, com dois reservatórios de tampão", "proporcao_aproximada": true, "revisao": "ia" },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Quadros da parede da bancada 3D (tocar abre o texto inteiro).",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Três formas da glicina",
+        "curto": "Ácido: carga +1. No meio: + e − na mesma molécula (zwitterion). Básico: carga −1.",
+        "texto": "Em meio bem ácido, a glicina tem os dois grupos protonados: $\\ce{^{+}H3N-CH2-COOH}$, carga $+1$.\nA base tira primeiro o próton do carboxilo e forma o zwitterion, $\\ce{^{+}H3N-CH2-COO-}$: uma carga positiva e uma negativa, soma zero.\nDepois sai o próton do nitrogênio e sobra $\\ce{H2N-CH2-COO-}$, carga $-1$.\nA forma sem nenhuma carga, $\\ce{H2N-CH2-COOH}$, praticamente não existe em água.",
+        "fonte": "Lehninger-7, p. 82–84 e Figs. 3-9 e 3-10",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Onde ela é tampão",
+        "curto": "Perto de pH 2,34 e de pH 9,60. No pI, não: ali uma gota muda tudo.",
+        "texto": "Um tampão precisa das duas formas de um par ácido-base em quantidades parecidas. Isso acontece em volta de cada $\\mathrm{p}K_a$: 2,34 e 9,60, cerca de uma unidade de pH para cada lado.\nNo pI, em pH 5,97, quase tudo é zwitterion. Faltam os pares, e o pH dispara a cada gota.\nPor isso a glicina também não segura o pH do sangue, perto de 7,4.",
+        "fonte": "Lehninger-7, p. 83",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "pI é a média dos pKa",
+        "curto": "pI = (pK₁ + pK₂) / 2 = (2,34 + 9,60) / 2 = 5,97.",
+        "texto": "Ponto isoelétrico é o pH em que a carga média da molécula é zero.\nNa glicina, isso ocorre onde a sobra de $+1$ empata com a de $-1$: no meio do caminho entre os dois $\\mathrm{p}K_a$.\n$$\\mathrm{pI} = \\dfrac{2{,}34 + 9{,}60}{2} = 5{,}97$$\nAbaixo do pI a carga é positiva e a glicina vai para o eletrodo negativo (cátodo); acima, é negativa e vai para o positivo (ânodo).",
+        "fonte": "Lehninger-7, p. 84",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Por que pK₁ é tão baixo?",
+        "curto": "Ácido acético: 4,76. Glicina: 2,34. O –NH₃⁺ vizinho ajuda o próton a sair.",
+        "texto": "O carboxilo do ácido acético tem $\\mathrm{p}K_a = 4{,}76$; o da glicina, 2,34: mais de cem vezes mais ácido.\nO grupo $\\ce{-NH3+}$, logo ao lado, puxa elétrons e estabiliza o $\\ce{-COO-}$ que se forma, com carga oposta.\nO nitrogênio também sente o vizinho: 9,60, contra cerca de 10,6 na metilamina. Os oxigênios do carboxilato puxam elétrons, e o próton sai com mais facilidade.",
+        "fonte": "Lehninger-7, p. 83 e Fig. 3-11 (p. 84)",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão (metodologia e teoria). Palavras próprias; contas feitas com os pKa do Lehninger-7.",
+    "cartoes": [
+      {
+        "id": "t-cargas",
+        "tipo": "teoria",
+        "pergunta": "No ponto isoelétrico, a glicina não tem cargas ou as cargas se anulam?",
+        "cenarios": [
+          { "texto": "As cargas se anulam: há uma positiva e uma negativa na mesma molécula.", "correto": true, "porque": "É o zwitterion: –NH₃⁺ de um lado, –COO⁻ do outro. A soma é zero, e a molécula não anda no campo elétrico." },
+          { "texto": "Não há carga nenhuma: ela é H₂N–CH₂–COOH.", "correto": false, "porque": "Essa forma quase não existe em água. Em pH 5,97 o carboxilo já perdeu o próton e o nitrogênio ainda tem o dele." },
+          { "texto": "Metade das moléculas é +1 e metade é −1.", "correto": false, "porque": "A soma também daria zero, mas não é o que ocorre: no pI, cerca de uma molécula em 4 mil é +1 e outra em 4 mil é −1. O resto é zwitterion." }
+        ],
+        "explicacao": "Carga líquida zero não quer dizer ausência de cargas (Lehninger-7, p. 82–84)."
+      },
+      {
+        "id": "m-tampao",
+        "tipo": "metodologia",
+        "pergunta": "Você precisa de um tampão e só tem glicina. Em qual pH ela funciona: 6 ou 9,6?",
+        "cenarios": [
+          { "texto": "Em 9,6.", "correto": true, "porque": "É o pK₂: metade das moléculas pode doar H⁺ e metade pode receber. Na curva, é o trecho quase plano." },
+          { "texto": "Em 6, porque ali a carga é zero.", "correto": false, "porque": "Carga zero não segura pH. Em 6 quase tudo é zwitterion e a curva é quase vertical: cada gota muda o pH em cerca de uma unidade." },
+          { "texto": "Nos dois, porque é a mesma molécula.", "correto": false, "porque": "O que importa é a proporção entre as formas do par, e ela muda com o pH." }
+        ],
+        "explicacao": "Um tampão funciona cerca de uma unidade de pH para cada lado do pKa (Lehninger-7, p. 83)."
+      },
+      {
+        "id": "t-lisina",
+        "tipo": "teoria",
+        "pergunta": "A lisina tem três pKa: 2,18; 8,95; 10,53. Quais dois entram na média do pI?",
+        "cenarios": [
+          { "texto": "8,95 e 10,53.", "correto": true, "porque": "Toda protonada, a lisina tem carga +2. Ela passa por +1 depois de 2,18, por 0 depois de 8,95 e por −1 depois de 10,53. Os dois pKa em volta da forma neutra são esses: pI = 9,74." },
+          { "texto": "2,18 e 8,95, como na glicina.", "correto": false, "porque": "Entre esses dois valores a lisina ainda tem carga +1, por causa do segundo grupo amino." },
+          { "texto": "Os três: o pI é a média de todos.", "correto": false, "porque": "A média dos três daria 7,22, e nesse pH a carga ainda é quase +1." }
+        ],
+        "explicacao": "A regra é achar a forma de carga zero e fazer a média dos pKa que ficam de cada lado dela (valores: Lehninger-7, Tab. 3-1, p. 77)."
+      }
+    ],
+    "revisao": "ia"
+  }
+}

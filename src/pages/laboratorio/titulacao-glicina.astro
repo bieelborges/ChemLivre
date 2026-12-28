@@ -1,0 +1,36 @@
+---
+// titulacao-glicina.astro — bancada de Bioquímica: pKa e ponto isoelétrico da glicina por titulação com NaOH.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaGlicina from '../../components/lab/bancada/BancadaGlicina.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Titulação da glicina: pKa e ponto isoelétrico" descricao="Titule a glicina com NaOH, leia os dois pKa na curva, ache o ponto isoelétrico e confira a carga numa fita de eletroforese.">
+  <div class="container pagina">
+  <h1>Titulação da glicina: pKa e ponto isoelétrico</h1>
+  <p class="texto">Um aminoácido perde dois prótons, um de cada vez. A curva mostra quando a carga dele chega a zero.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaGlicina client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/titulacao-glicina.json</code> (<code>revisao: ia</code>): pKa e pI do Lehninger, 7ª ed., p. 77–84, com o CRC Handbook, 84ª ed., p. 7-1, para comparar. O pH sai do balanço de carga completo, sem coeficientes de atividade. Concentrações, ruído do pHmetro e efeito da bolha são escolhas didáticas do site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

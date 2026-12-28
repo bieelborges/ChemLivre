@@ -9,7 +9,7 @@
 - [ ] **Ligar a conta:** os 7 passos de `docs/planos/SUPABASE.md`, na ordem
 
 ## Conferir no navegador
-- [ ] Bancada nova, só no seu Mac até o próximo push: `/laboratorio/extracao-acido-base`
+- [ ] Bancadas novas, só no seu Mac até o próximo push: `/laboratorio/extracao-acido-base` e `/laboratorio/titulacao-glicina`
 - [ ] Bancadas em breve: [síntese do AAS](https://chemlivre.com.br/laboratorio/sintese-aas), [titulação ácido-base](https://chemlivre.com.br/laboratorio/titulacao-acido-base), [dureza da água](https://chemlivre.com.br/laboratorio/dureza-edta), [ferro](https://chemlivre.com.br/laboratorio/ferro-fenantrolina), [analgésicos](https://chemlivre.com.br/laboratorio/clae-analgesicos), [fluoreto](https://chemlivre.com.br/laboratorio/fluoreto-ise), [metais-traço](https://chemlivre.com.br/laboratorio/metais-asv)
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
 - [ ] Páginas: [meu progresso](https://chemlivre.com.br/progresso), [trilha por ementa](https://chemlivre.com.br/trilha-por-ementa) com um PDF real, [conta](https://chemlivre.com.br/conta) e [privacidade](https://chemlivre.com.br/privacidade)

@@ -49,7 +49,7 @@ Lupa no béquer: ⁺H₃N–CH₂–COOH, o zwitterion e H₂N–CH₂–COO⁻,
 
 Questões: escrever 3, com `porque` em cada alternativa, a partir dos cartões.
 
-## Pendente de fonte (resolver antes de pôr no JSON)
+## Pendente de fonte (resolvido em 28/12/2026: ácido acético 4,76 e metilamina ≈ 10,6, Lehninger-7, p. 83–84)
 - pKa do ácido acético ou de amina simples para comparar, com página.
 
 ## Pronto quando
