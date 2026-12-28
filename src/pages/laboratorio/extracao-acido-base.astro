@@ -1,0 +1,36 @@
+---
+// extracao-acido-base.astro — bancada de Química Orgânica: separar ácido, base e neutro no funil de separação.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaExtracao from '../../components/lab/bancada/BancadaExtracao.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Extração ácido-base: separar três sólidos" descricao="Separe ácido benzoico, 4-nitroanilina e naftaleno no funil de separação e confira a pureza por CCD e ponto de fusão.">
+  <div class="container pagina">
+  <h1>Extração ácido-base: separar três sólidos</h1>
+  <p class="texto">Um ácido, uma base e um neutro no mesmo pó. O pH da água decide quem sai do solvente.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaExtracao client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/extracao-acido-base.json</code> (<code>revisao: ia</code>): pKa, solubilidade, densidade e fusão do CRC Handbook, 84ª ed.; extração em porções do Skoog, 8ª ed., p. 923–924. A distribuição entre as fases usa o log P octanol–água no lugar do solvente real; perdas e Rf são escolhas didáticas do site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

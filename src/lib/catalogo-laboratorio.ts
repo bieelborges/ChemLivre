@@ -28,6 +28,7 @@ export const gruposLaboratorio = [
     cor: 'estrutura',
     bancadas: [
       { slug: 'sintese-aas', fig: 'ftir', titulo: 'Síntese do AAS', resumo: 'Acetile, recristalize e prove a pureza com FeCl₃, PF e IV.', usa: 'Banho-maria, PF, FTIR-ATR', emBreve: true },
+      { slug: 'extracao-acido-base', fig: 'sintese', titulo: 'Extração ácido-base', resumo: 'Separe três sólidos no funil mudando o pH da água.', usa: 'Funil de separação, CCD, PF', emBreve: true },
     ],
   },
 ];

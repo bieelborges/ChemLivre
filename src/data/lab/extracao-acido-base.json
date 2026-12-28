@@ -1,0 +1,403 @@
+{
+  "_leia": "Dados da bancada de extração ácido-base (ácido benzoico + 4-nitroanilina + naftaleno). Propriedades do CRC; sequência de trabalho inspirada na apostila da UFSC, escrita com palavras próprias. 'simulacao' e as quantidades marcadas como didáticas são escolhas do site, não dados da literatura.",
+  "fonte_geral": "UFSC, Apostila de Química Orgânica Experimental QMC5230 (2013), Experimento 5 (separação da \"Panacetina\"), p. 38–39",
+  "revisao": "ia",
+  "compostos": {
+    "ab": {
+      "nome": "ácido benzoico",
+      "formula": "C7H6O2",
+      "M_g_mol": 122.122,
+      "pKa": 4.204,
+      "pf_C": 122.35,
+      "dHfus_kJ_mol": 18.02,
+      "logP": 1.88,
+      "solub_g_100g": 0.34,
+      "cor": "#fbfbf6",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed.: M e densidade p. 3-43; pKa p. 8-57; ponto e entalpia de fusão p. 6-134; log P (octanol–água) p. 16-47; solubilidade em água a 25 °C p. 8-103",
+      "revisao": "ia"
+    },
+    "na": {
+      "nome": "4-nitroanilina",
+      "formula": "C6H6N2O2",
+      "M_g_mol": 138.124,
+      "pKa": 1.02,
+      "pf_C": 147.5,
+      "dHfus_kJ_mol": 21.2,
+      "logP": 1.39,
+      "solub_g_100g": 0.073,
+      "cor": "#e8c02a",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed.: M e cor p. 3-425; pKa do íon 4-nitroanilínio p. 8-57; ponto e entalpia de fusão p. 6-133; solubilidade em água a 30 °C p. 8-101. log P: Hansch, Leo e Hoekman (1995), p. 19, no HSDB/PubChem (CID 7475)",
+      "revisao": "ia"
+    },
+    "nf": {
+      "nome": "naftaleno",
+      "formula": "C10H8",
+      "M_g_mol": 128.171,
+      "pf_C": 80.26,
+      "dHfus_kJ_mol": 19.01,
+      "logP": 3.34,
+      "solub_g_100g": 0.0019,
+      "cor": "#f7f8fa",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed.: M p. 3-419; ponto e entalpia de fusão p. 6-136; log P p. 16-47; solubilidade em água a 10 °C p. 8-106",
+      "revisao": "ia"
+    },
+    "anilina": {
+      "pKa": 4.87,
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 8-57 (íon anilínio, 25 °C)",
+      "revisao": "ia"
+    },
+    "fenol": {
+      "pKa": 9.99,
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 8-57 (25 °C)",
+      "revisao": "ia"
+    }
+  },
+  "solventes": {
+    "acetato": {
+      "nome": "acetato de etila",
+      "formula": "CH3CO2C2H5",
+      "densidade_g_mL": 0.9003,
+      "pe_C": 77,
+      "residuo": "organico",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., propriedades de solventes de laboratório, p. 15-16 (densidade a 20 °C)",
+      "revisao": "ia"
+    },
+    "dcm": {
+      "nome": "diclorometano",
+      "formula": "CH2Cl2",
+      "densidade_g_mL": 1.3266,
+      "pe_C": 40,
+      "residuo": "halogenado",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., propriedades de solventes de laboratório, p. 15-16 (densidade a 20 °C)",
+      "revisao": "ia"
+    }
+  },
+  "carbonato": {
+    "pKa1": 6.35,
+    "pKa2": 10.33,
+    "co2_saturado_mol_L": 0.034,
+    "M_NaHCO3_g_mol": 84.007,
+    "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed.: pKa do ácido carbônico (25 °C) p. 8-44; CO2 na água a 25 °C e 100 kPa, fração molar 6,14 × 10⁻⁴, p. 8-90",
+    "revisao": "ia"
+  },
+  "protocolo": {
+    "massa_mistura_g": 3.0,
+    "volume_solvente_mL": 30,
+    "porcao_mL": 25,
+    "bicarbonato_pct": 5,
+    "hcl_forte_mol_L": 6,
+    "hcl_fraco_mol_L": 1,
+    "naoh_mol_L": 6,
+    "porcoes_bicarbonato": 2,
+    "porcoes_hcl": 3,
+    "pH_acidificar_max": 2,
+    "pH_basificar_min": 10,
+    "pH_max_visor": 14,
+    "fonte": "UFSC, Apostila de Química Orgânica Experimental QMC5230 (2013), Experimento 5 (separação da \"Panacetina\"), p. 38–39: 3,0 g de mistura, porções aquosas de 25 mL, HCl 6 mol/L até pH ≤ 2, gelo, filtração a vácuo, Na2SO4 e evaporação. NaHCO3 a 5%: mesma apostila, p. 22–23. O volume de 30 mL de solvente, as 3 porções de HCl e o NaOH 6 mol/L são escolha didática do Chem Livre (simulação)",
+    "revisao": "ia"
+  },
+  "simulacao": {
+    "_leia": "Constantes didáticas. A distribuição entre as fases usa o log P octanol–água no lugar do acetato de etila e do diclorometano (faltam constantes próprias), com concentrações no lugar de atividades.",
+    "fonte": "escolha didática do Chem Livre (simulação)",
+    "massa_vidro_relogio_g": 18.4127,
+    "tolerancia_massa_g": 0.15,
+    "incerteza_balanca_g": 0.0003,
+    "fator_solubilidade_gelo": 0.5,
+    "mistura_sem_agitar": 0.15,
+    "perda_torneira_aberta": 0.12,
+    "perda_sem_alivio": 0.15,
+    "recuperacao_filtracao": 0.96,
+    "agua_sem_secante_fracao": 0.06,
+    "banho_max_C": 90,
+    "perda_naftaleno_quente": 0.2,
+    "faixa_pf_base_C": 1.0,
+    "faixa_pf_C_por_pct": 0.5,
+    "amarelo_mol_L": 0.03,
+    "vazao_mL_s": 7,
+    "limiar_mancha": 0.04,
+    "limiar_camada_mL": 1,
+    "gas_sem_alivio_mmol": 2,
+    "rf": {
+      "nf": 0.85,
+      "na": 0.42,
+      "ab": 0.24
+    },
+    "rf_nota": "Rf ilustrativos: só a ordem importa (o menos polar sobe mais)",
+    "revisao": "ia"
+  },
+  "residuos": {
+    "_leia": "Destinos genéricos; cada instituição tem sua norma (FISPQ e regulamento local mandam).",
+    "itens": [
+      {
+        "id": "aguas",
+        "nome": "águas-mães das duas filtrações (sais, ácido e base), misturadas até pH 6–8",
+        "destino": "aquoso",
+        "fonte": "ABNT NBR 10004 / BPL",
+        "revisao": "ia"
+      },
+      {
+        "id": "solvente",
+        "nome": "solvente orgânico condensado na evaporação",
+        "destino": "solvente",
+        "fonte": "ABNT NBR 10004 / BPL",
+        "revisao": "ia"
+      },
+      {
+        "id": "solidos",
+        "nome": "Na₂SO₄ usado, papel de filtro e placa de sílica",
+        "destino": "solidos",
+        "fonte": "ABNT NBR 10004 / BPL",
+        "revisao": "ia"
+      }
+    ],
+    "revisao": "ia"
+  },
+  "reagentes_seguranca": {
+    "_leia": "Pictogramas do primeiro registro GHS de cada CID no PubChem (consulta em 28/12/2026); HCl conforme a solução aquosa. A FISPQ do fornecedor é o documento que vale.",
+    "lista": [
+      {
+        "nome": "mistura: ácido benzoico",
+        "formula": "C7H6O2",
+        "cid": 243,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/243#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05",
+          "GHS08"
+        ],
+        "palavra": "Perigo"
+      },
+      {
+        "nome": "mistura: 4-nitroanilina",
+        "formula": "C6H6N2O2",
+        "cid": 7475,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/7475#section=GHS-Classification",
+        "pictogramas": [
+          "GHS06",
+          "GHS08"
+        ],
+        "palavra": "Perigo"
+      },
+      {
+        "nome": "mistura: naftaleno",
+        "formula": "C10H8",
+        "cid": 931,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/931#section=GHS-Classification",
+        "pictogramas": [
+          "GHS07",
+          "GHS08",
+          "GHS09"
+        ],
+        "palavra": "Atenção"
+      },
+      {
+        "nome": "acetato de etila",
+        "formula": "C4H8O2",
+        "cid": 8857,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8857#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS07"
+        ],
+        "palavra": "Perigo"
+      },
+      {
+        "nome": "diclorometano",
+        "formula": "CH2Cl2",
+        "cid": 6344,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/6344#section=GHS-Classification",
+        "pictogramas": [
+          "GHS08"
+        ],
+        "palavra": "Atenção"
+      },
+      {
+        "nome": "NaHCO₃ 5%",
+        "formula": "NaHCO3",
+        "cid": 516892,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/516892#section=GHS-Classification",
+        "pictogramas": [],
+        "palavra": ""
+      },
+      {
+        "nome": "HCl 6 mol/L",
+        "formula": "HCl",
+        "cid": 313,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05",
+          "GHS07"
+        ],
+        "palavra": "Perigo"
+      },
+      {
+        "nome": "NaOH 6 mol/L",
+        "formula": "NaOH",
+        "cid": 14798,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo"
+      },
+      {
+        "nome": "Na₂SO₄ anidro",
+        "formula": "Na2SO4",
+        "cid": 24436,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24436#section=GHS-Classification",
+        "pictogramas": [],
+        "palavra": ""
+      }
+    ],
+    "fonte": "PubChem (GHS Classification de cada CID)",
+    "revisao": "ia"
+  },
+  "cena": {
+    "_leia": "Medidas das peças novas. Peças sem norma ficam em proporção aproximada.",
+    "bequer_250": {
+      "diametro_mm": 70,
+      "altura_max_mm": 95,
+      "parede_min_mm": 1.2,
+      "fonte": "ISO 3819 (béquer forma baixa, 250 mL: Ø 70 × 95 mm)",
+      "revisao": "ia"
+    },
+    "banho_maria": {
+      "diametro_mm": 125,
+      "altura_max_mm": 80,
+      "parede_min_mm": 1.4,
+      "fonte": "cristalizador genérico, proporção aproximada",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba de aço genérica; só serve como destino errado de resíduo",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "aparelhos": {
+      "fonte": "funil de separação de 125 mL em pera, cuba de CCD, lâmpada UV e aparelho de ponto de fusão genéricos, proporção aproximada",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "revisao": "ia"
+  },
+  "quadros": {
+    "_leia": "Os 4 quadros da parede: curto na cena, texto inteiro ao tocar.",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Íon vai para a água",
+        "curto": "Neutro fica no solvente orgânico; íon vai para a água. Mudar o pH é escolher quem vira íon.",
+        "texto": "O ácido benzoico (pKa 4,20) perde H⁺ para o bicarbonato e vira benzoato. A 4-nitroanilina ganha H⁺ do HCl e vira um íon amônio. O naftaleno não reage com nenhum dos dois.\nCada íon passa para a água; quem continua neutro fica no solvente orgânico.\nDepois basta desfazer: $\\ce{H+}$ devolve o ácido e $\\ce{OH-}$ devolve a amina, que saem da água como sólidos.",
+        "fonte": "McMurry, Química Orgânica, 7ª ed., p. 923–924; CRC Handbook, 84ª ed., p. 8-57"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Quem fica em cima?",
+        "curto": "A densidade decide. Acetato de etila (0,90) boia na água; diclorometano (1,33) afunda.",
+        "texto": "A camada mais densa fica embaixo, perto da torneira.\nAcetato de etila: 0,9003 g/mL, em cima da água. Diclorometano: 1,3266 g/mL, embaixo.\nNa dúvida, pingue água no funil e veja em que camada a gota some. E não descarte nenhuma camada antes do fim.",
+        "fonte": "CRC Handbook, 84ª ed., p. 15-16"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Alivie o CO₂",
+        "curto": "1 g de ácido benzoico solta 8 mmol de CO₂: cerca de 0,2 L de gás. Inverta e abra a torneira, para cima.",
+        "texto": "$\\ce{C6H5CO2H + HCO3- -> C6H5CO2- + H2O + CO2 ^}$\n1,0 g de ácido benzoico são 8,2 mmol, e cada mol de $\\ce{CO2}$ ocupa cerca de 24 L a 25 °C: perto de 0,2 L de gás.\nPreso no espaço livre do funil, esse gás passa de 1 atm de pressão extra e expulsa a rolha. Por isso se inverte devagar e se abre a torneira, virada para cima e para longe do rosto, dentro da capela.",
+        "fonte": "conta de gás ideal com os dados desta bancada"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Várias porções pequenas",
+        "curto": "Três porções de 25 mL tiram mais que uma de 75 mL.",
+        "texto": "A cada porção, resta na fase orgânica a fração $q = \\dfrac{D V_\\text{org}}{D V_\\text{org} + V_\\text{aq}}$. Depois de $n$ porções, resta $q^n$.\n$D$ é a razão entre as concentrações nas duas fases. Para a 4-nitroanilina, $D$ só fica pequeno em ácido bem forte, porque o pKa do íon dela é 1,02.",
+        "fonte": "Skoog, West, Holler e Crouch, Fundamentos de Química Analítica, 8ª ed. (espanhol), p. 923–924"
+      }
+    ],
+    "fonte": "citada em cada quadro",
+    "revisao": "ia"
+  },
+  "discussao": {
+    "_leia": "Cartões de prever: 2 de metodologia e 1 de teoria.",
+    "cartoes": [
+      {
+        "id": "m-fenol",
+        "tipo": "metodologia",
+        "pergunta": "Se a mistura tivesse também fenol (pKa 9,99), por que não trocar o NaHCO₃ por NaOH?",
+        "cenarios": [
+          {
+            "texto": "O NaOH não reage com o ácido benzoico.",
+            "correto": false,
+            "porque": "Reage, e muito bem: é base mais forte que o bicarbonato."
+          },
+          {
+            "texto": "O NaOH levaria o fenol junto com o ácido para a água.",
+            "correto": true,
+            "porque": "Os dois virariam íons, e a separação se perderia."
+          },
+          {
+            "texto": "O NaOH deixaria o naftaleno solúvel em água.",
+            "correto": false,
+            "porque": "O naftaleno não tem hidrogênio ácido: não reage com o NaOH."
+          }
+        ],
+        "explicacao": "O ácido conjugado do bicarbonato tem pKa 6,35: ele tira H⁺ do ácido benzoico (4,20), mas quase nada do fenol (9,99). O NaOH desprotona os dois. Com NaHCO₃ primeiro e NaOH depois, cada um sai na sua porção. Fonte: CRC, 84ª ed., p. 8-44 e 8-57.",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 8-44 e 8-57",
+        "revisao": "ia"
+      },
+      {
+        "id": "m-secante",
+        "tipo": "metodologia",
+        "pergunta": "O que acontece com o ponto de fusão do naftaleno se você pular o Na₂SO₄?",
+        "cenarios": [
+          {
+            "texto": "Nada: a água não é uma impureza.",
+            "correto": false,
+            "porque": "É: qualquer coisa dissolvida no sólido fundido baixa a fusão."
+          },
+          {
+            "texto": "Sobe, porque a água ferve a 100 °C.",
+            "correto": false,
+            "porque": "O ponto de ebulição da água não importa aqui; ela atrapalha o cristal."
+          },
+          {
+            "texto": "Cai, e a faixa fica mais larga.",
+            "correto": true,
+            "porque": "A água que sobra age como impureza."
+          }
+        ],
+        "explicacao": "A fase orgânica sai do funil com um pouco de água dissolvida. O Na₂SO₄ anidro captura essa água antes da evaporação. No modelo, a queda segue 1/T = 1/Tf − R ln x/ΔHfus, com ΔHfus = 19,01 kJ/mol para o naftaleno (CRC, 84ª ed., p. 6-136).",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 6-136; secagem com Na₂SO₄: apostila QMC5230 da UFSC (2013), p. 38",
+        "revisao": "ia"
+      },
+      {
+        "id": "t-nitro",
+        "tipo": "teoria",
+        "pergunta": "A anilina passa para a água com HCl diluído. Por que a 4-nitroanilina pede HCl 6 mol/L?",
+        "cenarios": [
+          {
+            "texto": "O –NO₂ puxa o par de elétrons do N, que segura pior o H⁺.",
+            "correto": true,
+            "porque": "O par fica espalhado pelo anel e pelo –NO₂: a amina é uma base muito mais fraca."
+          },
+          {
+            "texto": "O –NO₂ reage com o HCl antes do –NH₂.",
+            "correto": false,
+            "porque": "O grupo nitro não reage com HCl nessas condições."
+          },
+          {
+            "texto": "A 4-nitroanilina é pesada demais para entrar na água.",
+            "correto": false,
+            "porque": "O íon dela entra na água; o difícil é formar o íon."
+          }
+        ],
+        "explicacao": "O íon anilínio tem pKa 4,87; o 4-nitroanilínio, 1,02. Em HCl 1 mol/L (pH 0) ainda resta uma parte neutra para cada dez protonadas, e essa parte prefere o solvente orgânico. Em ácido 6 mol/L ela cai para menos de duas em cem. Fontes: CRC, 84ª ed., p. 8-57; McMurry, 7ª ed., p. 924.",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 8-57; McMurry, Química Orgânica, 7ª ed., p. 924",
+        "revisao": "ia"
+      }
+    ],
+    "fonte": "citada em cada cartão",
+    "revisao": "ia"
+  }
+}
