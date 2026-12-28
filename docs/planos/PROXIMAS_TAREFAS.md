@@ -10,11 +10,11 @@
 <!-- fila:inicio -->
 **Visual e biblioteca**
 - [x] Ilustrações aprovadas no site (28/12): vidrarias em 12 figuras (`visuais/VidrariaSvg`, `BequerSvg`) e quatro esquemas de Inorgânica (`ilustracoes/EsquemasInorganica`: duro × mole, macrociclos, ferroceno, acoplamento vibrônico). As outras pranchas repetem figuras interativas que já estão nos módulos e não as substituem. Sem figura que os use ainda: Büchner, Liebig, balão de fundo redondo, estante de tubos e frasco
-- [ ] Imagens livres (`biblioteca-imagens/selecionadas/`, 81): ícones direto, as demais no estilo do site, com crédito em `/creditos`. Pular os pictogramas (usar os oficiais) e os equipamentos (precisam do aparelho real como referência)
-- [ ] Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
+- [!] (28/12: nenhuma tela pede hoje; vidrarias já redesenhadas, equipamentos e pictogramas fora; usar quando uma figura precisar) Imagens livres (`biblioteca-imagens/selecionadas/`, 81): ícones direto, as demais no estilo do site, com crédito em `/creditos`. Pular os pictogramas (usar os oficiais) e os equipamentos (precisam do aparelho real como referência)
+- [~] (28/12, em segundo plano) Estante virtual com abas, busca, filtros, grade e filtros no endereço (`docs/briefings/plataforma-estante-virtual.md`)
 
 **Bancadas com briefing pronto**
-- [ ] Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
+- [~] (28/12) Orgânica: extração ácido-base (`docs/briefings/bancada-organica-extracao-acido-base.md`), copiando a da síntese do AAS
 - [ ] Orgânica: condensação aldólica cruzada (`docs/briefings/bancada-organica-aldolica-cruzada.md`)
 - [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
 - [ ] Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)
@@ -38,7 +38,7 @@
 
 **Melhorias no que já existe**
 - [ ] Controles na cena também nas bancadas antigas (espátula e estufa do Al(acac)₃ etc.)
-- [ ] Alvos de toque pequenos (387 itens) e avisos moderados de `docs/revisoes/auditoria-ux.md`
+- [~] (28/12, em segundo plano: trilhas novas) Alvos de toque pequenos (387 itens) e avisos moderados de `docs/revisoes/auditoria-ux.md`
 - [ ] Análise qualitativa: achar a fonte da cor do FeS
 - [ ] Trilha por ementa: sinônimos, conceitos de todas as trilhas e datas de prova virando agenda de revisão
 - [ ] Busca no site inteiro (Pagefind e atalho ⌘K): módulo, bancada, equipamento e termo
