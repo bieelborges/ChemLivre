@@ -15,7 +15,9 @@
 // Uso:   npm run build && node ferramentas/auditar-ux.mjs [filtro-de-url] [--tela]
 //   filtro-de-url: audita só as páginas cujo caminho contém o texto (ex.: acidos)
 //   --tela: também salva capturas de tela em <scratchpad>/auditoria-ux/ (para olhar os piores casos)
-// Saída: relatório em Markdown em docs/revisoes/auditoria-ux.md (e resumo no terminal).
+//   Várias páginas são abertas ao mesmo tempo (AUDITORIA_PARALELO, padrão 5).
+//   Cada bancada é medida duas vezes: na chegada e depois de "Entrar na bancada 3D" (linha "… 3D").
+// Saída: auditoria inteira -> docs/revisoes/auditoria-ux.md; com filtro, só o terminal (não apaga o relatório inteiro).
 import { chromium } from 'playwright-core';
 import { createRequire } from 'node:module';
 import { spawn } from 'node:child_process';
@@ -43,9 +45,15 @@ const modulosComCenas = TRILHAS.flatMap((trilha) =>
         .filter((f) => readFileSync(join(`src/content/${trilha}`, f), 'utf8').includes('<Cena'))
         .map((f) => `/${trilha}/${f.replace(/\.mdx$/, '')}/`),
 );
+const nomesEm = (pasta, ext) => (existsSync(pasta) ? readdirSync(pasta).filter((f) => f.endsWith(ext) && !/^(index|\[)/.test(f)).map((f) => f.slice(0, -ext.length)) : []);
+const bancadas = nomesEm('src/pages/laboratorio', '.astro').map((b) => `/laboratorio/${b}/`);
+// Biblioteca: a estante, toda obra com texto para ler e uma ficha sem texto (as outras usam a mesma página).
+const comTexto = nomesEm('src/content/biblioteca', '.md');
+const semTexto = JSON.parse(readFileSync('src/data/biblioteca.json', 'utf8')).obras.find((o) => !comTexto.includes(o.slug));
+const obras = [...comTexto, ...(semTexto ? [semTexto.slug] : [])].map((o) => `/biblioteca/${o}/`);
 const PAGINAS = [
-  '/', '/inorganica/', '/conceitos/', '/questoes/', '/equipamentos/', '/laboratorio/',
-  ...modulosComCenas,
+  '/', '/inorganica/', '/conceitos/', '/questoes/', '/equipamentos/', '/laboratorio/', '/biblioteca/',
+  ...modulosComCenas, ...bancadas, ...obras,
 ].filter((p) => p.includes(filtro));
 if (PAGINAS.length === 0) { console.error(`Nenhuma página casa com o filtro "${filtro}". Nada foi auditado (relatório anterior preservado).`); process.exit(1); }
 
@@ -130,6 +138,20 @@ function medirNaPagina({ toque }) {
   saida.totalSobrepostos = sobrepostos.length;
 
   // 4. Alvos de toque pequenos (só controles que não são link dentro de texto corrido)
+  // No celular, src/lib/toque-proximo.ts entrega o toque a até 22 px de um botão de figura ao mais próximo: o alvo real vai
+  // da borda do botão até 22 px dela ou até o meio do caminho para o vizinho, o que vier antes.
+  const ajudados = toque && document.querySelector('[data-cena]') ? [...document.querySelectorAll('astro-island svg [role="button"], astro-island svg [role="radio"]')].filter(visivel) : [];
+  const alvoAjudado = (el, r) => {
+    const vizinhos = ajudados.filter((v) => v !== el && v.closest('svg') === el.closest('svg') && !v.contains(el) && !el.contains(v)).map((v) => v.getBoundingClientRect());
+    const folga = (dist) => Math.min(22, Math.max(0, dist) / 2);
+    const lado = (naLinha, dist) => vizinhos.filter(naLinha).reduce((m, v) => (dist(v) >= -1 ? Math.min(m, folga(dist(v))) : m), 22);
+    const mesmaLinha = (v) => v.top < r.bottom && v.bottom > r.top;
+    const mesmaColuna = (v) => v.left < r.right && v.right > r.left;
+    return [
+      r.width + lado(mesmaLinha, (v) => r.left - v.right) + lado(mesmaLinha, (v) => v.left - r.right),
+      r.height + lado(mesmaColuna, (v) => r.top - v.bottom) + lado(mesmaColuna, (v) => v.top - r.bottom),
+    ];
+  };
   const minimo = toque ? 43.5 : 24; // 43,5: tolera o arredondamento de SVG escalado (44 px nominais)
   const pequenos = controles.filter((el) => {
     if (el.tagName === 'A' && el.closest('p, li, figcaption')) return false;
@@ -138,6 +160,7 @@ function medirNaPagina({ toque }) {
     const r = alvo.getBoundingClientRect();
     // o glossário (.termo-botao) tem um ::after que amplia a área de toque em 11 px acima e abaixo (Termo.astro)
     const ext = el.classList.contains('termo-botao');
+    if (ajudados.includes(el)) return Math.min(...alvoAjudado(el, r)) < minimo;
     return Math.min(ext ? r.width + 28 : r.width, ext ? r.height + 22 : r.height) < minimo;
   });
   saida.alvosPequenos = pequenos.slice(0, 10).map((el) => {
@@ -209,62 +232,75 @@ async function medirFoco(page) {
 }
 
 const servidor = await subirServidor();
-const navegador = await chromium.launch({ executablePath: acharChromium() });
+const navegador = await chromium.launch({ executablePath: acharChromium(), args: ['--use-gl=angle', '--enable-unsafe-swiftshader'] });
 const achados = [];
-let nExecucoes = 0;
+const falhas = [];
 
-try {
-  for (const rota of PAGINAS) {
-    for (const tela of TELAS) {
-      for (const tema of TEMAS) {
-        const ctx = await navegador.newContext({
-          viewport: { width: tela.largura, height: tela.altura },
-          colorScheme: tema,
-          hasTouch: tela.toque,
-          isMobile: tela.toque,
-        });
-        const page = await ctx.newPage();
-        const erros = [];
-        page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text().slice(0, 140)); });
-        page.on('pageerror', (e) => erros.push(String(e).slice(0, 140)));
-        await page.goto(BASE + rota, { waitUntil: 'networkidle' });
-        // Rola a página inteira para disparar as ilhas "client:visible" e carregar tudo que é visível.
-        await page.evaluate(async () => {
-          for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
-          window.scrollTo(0, 0);
-        });
-        await page.waitForTimeout(400);
-
-        await page.evaluate(axeFonte);
-        const axe = await page.evaluate(async () => {
-          const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] } });
-          return r.violations.map((v) => ({ id: v.id, impacto: v.impact, ajuda: v.help, n: v.nodes.length, exemplo: v.nodes[0]?.target?.join(' ') ?? '' }));
-        });
-        const m = await page.evaluate(medirNaPagina, { toque: tela.toque });
-        const foco = await medirFoco(page);
-
-        if (comTela) {
-          mkdirSync(pastaTelas, { recursive: true });
-          const arq = `${rota.replace(/\W+/g, '_') || 'home'}-${tela.nome}-${tema}.png`;
-          await page.screenshot({ path: join(pastaTelas, arq), fullPage: true });
-        }
-        achados.push({ rota, tela: tela.nome, tema, axe, m, foco, erros });
-        nExecucoes++;
-        await ctx.close();
-      }
-    }
+async function medir(page, rota, tela, tema, erros) {
+  await page.evaluate(axeFonte);
+  const axe = await page.evaluate(async () => {
+    const r = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] } });
+    return r.violations.map((v) => ({ id: v.id, impacto: v.impact, ajuda: v.help, n: v.nodes.length, exemplo: v.nodes[0]?.target?.join(' ') ?? '' }));
+  });
+  const m = await page.evaluate(medirNaPagina, { toque: tela.toque });
+  const foco = await medirFoco(page);
+  if (comTela) {
+    mkdirSync(pastaTelas, { recursive: true });
+    const arq = `${rota.replace(/\W+/g, '_') || 'home'}-${tela.nome}-${tema}.png`;
+    await page.screenshot({ path: join(pastaTelas, arq), fullPage: true });
   }
+  achados.push({ rota, tela: tela.nome, tema, axe, m, foco, erros: [...erros] });
+}
+
+async function auditar({ rota, tela, tema }) {
+  const ctx = await navegador.newContext({ viewport: { width: tela.largura, height: tela.altura }, colorScheme: tema, hasTouch: tela.toque, isMobile: tela.toque });
+  try {
+    const page = await ctx.newPage();
+    const erros = [];
+    page.on('console', (m) => { if (m.type() === 'error') erros.push(m.text().slice(0, 140)); });
+    page.on('pageerror', (e) => erros.push(String(e).slice(0, 140)));
+    await page.goto(BASE + rota, { waitUntil: 'networkidle' });
+    // Rola a página inteira para disparar as ilhas "client:visible" e carregar tudo que é visível.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 500) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+      window.scrollTo(0, 0);
+    });
+    await page.waitForTimeout(400);
+    await medir(page, rota, tela, tema, erros);
+    if (bancadas.includes(rota)) {
+      erros.length = 0;
+      await page.getByRole('button', { name: /^Entrar na (bancada|sala)/ }).first().click();
+      await page.waitForSelector('.palco canvas', { timeout: 30_000 });
+      await page.waitForTimeout(1500);
+      await medir(page, `${rota} 3D`, tela, tema, erros);
+    }
+  } catch (e) {
+    falhas.push(`${rota} (${tela.nome}/${tema}): ${String(e).split('\n')[0].slice(0, 160)}`);
+  } finally {
+    await ctx.close();
+  }
+}
+
+const fila = PAGINAS.flatMap((rota) => TELAS.flatMap((tela) => TEMAS.map((tema) => ({ rota, tela, tema }))));
+try {
+  await Promise.all(Array.from({ length: Number(process.env.AUDITORIA_PARALELO ?? 5) }, async () => { for (let f; (f = fila.shift()); ) await auditar(f); }));
 } finally {
   await navegador.close();
   servidor.kill();
 }
+const nExecucoes = achados.length;
+// Em paralelo, as medições chegam fora de ordem: volta à ordem das páginas, telas e temas.
+const posto = (a) => PAGINAS.indexOf(a.rota.replace(/ 3D$/, '')) * 100 + (a.rota.endsWith(' 3D') ? 10 : 0) + TELAS.findIndex((t) => t.nome === a.tela) * 2 + TEMAS.indexOf(a.tema);
+achados.sort((a, b) => posto(a) - posto(b));
 
 // ---------- Relatório ----------
 const L = [];
 L.push('# Auditoria automática de UX e acessibilidade');
 L.push('');
-L.push(`> Gerada por \`ferramentas/auditar-ux.mjs\` em ${new Date().toISOString().slice(0, 10)}: ${PAGINAS.length} páginas × 2 telas × 2 temas = ${nExecucoes} execuções. Mede (não opina): axe-core, rolagem lateral, sobreposição, alvos de toque, texto miúdo, foco do teclado, palavras por cena.`);
+L.push(`> Gerada por \`ferramentas/auditar-ux.mjs\` em ${new Date().toISOString().slice(0, 10)}: ${PAGINAS.length} páginas × 2 telas × 2 temas, com as bancadas medidas também dentro do 3D = ${nExecucoes} medições. Mede (não opina): axe-core, rolagem lateral, sobreposição, alvos de toque, texto miúdo, foco do teclado, palavras por cena.`);
 L.push('');
+
+if (falhas.length) L.push('## Não medidas', ...falhas.map((f) => `- **Falhou:** ${f}`), '');
 
 // Agrupa por problema para o relatório ficar curto.
 const porRota = {};
@@ -296,7 +332,11 @@ for (const [rota, lista] of Object.entries(porRota)) {
   L.push(...(linhas.length ? linhas : ['- nada encontrado']));
   L.push('');
 }
-mkdirSync('docs/revisoes', { recursive: true });
-writeFileSync('docs/revisoes/auditoria-ux.md', L.join('\n'));
+if (filtro) console.log(L.join('\n'));
+else {
+  mkdirSync('docs/revisoes', { recursive: true });
+  writeFileSync('docs/revisoes/auditoria-ux.md', L.join('\n'));
+}
 const nProb = L.filter((l) => l.startsWith('- **')).length;
-console.log(`Auditoria concluída: ${nProb} achados em ${PAGINAS.length} páginas. Relatório: docs/revisoes/auditoria-ux.md`);
+console.log(`Auditoria concluída: ${nProb} achados em ${PAGINAS.length} páginas.${filtro ? '' : ' Relatório: docs/revisoes/auditoria-ux.md'}`);
+if (falhas.length) process.exitCode = 1;

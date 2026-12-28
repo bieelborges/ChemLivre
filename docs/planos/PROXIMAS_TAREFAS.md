@@ -10,7 +10,6 @@
 ## 1. Fila (o script `ferramentas/rodar-fila.sh` lê só esta seção, de cima para baixo)
 <!-- fila:inicio -->
 **Até a inauguração (01/01/2027)**: a conta, parte 1, já tem o código pronto e espera os passos do Gabriel (seção 2); a fila segue daqui
-- [ ] Avisos moderados de `docs/revisoes/auditoria-ux.md` (o relatório é de 21/12: rodar a auditoria inteira de novo antes) e incluir as páginas das bancadas e a Biblioteca em `ferramentas/auditar-ux.mjs`, que hoje não as audita
 
 **Bancadas, por equipamento em comum** (uma por sessão, nesta ordem; a primeira de cada grupo faz a peça nova num arquivo próprio de `src/lab/cena/`, e as seguintes só a importam; resolver antes a seção "Pendente de fonte" do briefing)
 
@@ -18,7 +17,7 @@ _2. Espectrofotômetro, cubetas e micropipeta (prontos: `src/lab/cena/micropipet
 - [ ] Bioquímica: dosagem de proteínas por Bradford com curva de calibração (`docs/briefings/bancada-bioquimica-dosagem-de-proteinas-bradford.md`)
 
 _3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e reaproveitado; depois o banho termostático)_
-- [ ] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização) (`docs/briefings/bancada-fq-calorimetria-de-neutralizacao.md`)
+- [~] Físico-Química: calorimetria (constante do calorímetro e entalpia de neutralização) (em andamento no terminal, 28/12) (`docs/briefings/bancada-fq-calorimetria-de-neutralizacao.md`)
 - [ ] Físico-Química: crioscopia (massa molar), depois da calorimetria (`docs/briefings/bancada-fq-crioscopia-massa-molar.md`)
 - [ ] Físico-Química: cinética e Arrhenius (`docs/briefings/bancada-fq-cinetica-arrhenius.md`)
 
@@ -61,7 +60,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 <!-- fila:fim -->
 
 ## 2. Com o Gabriel por perto (o script não faz)
-- [ ] Auditoria de UX do site inteiro (`ferramentas/auditar-ux.mjs`): só no fim, com todas as tarefas prontas (decisão do Gabriel, 28/12)
+- [ ] Auditoria de UX do site inteiro e correção dos avisos moderados: só no fim, com todas as tarefas prontas (decisão do Gabriel, repetida em 28/12). A ferramenta já inclui as bancadas (antes e dentro do 3D) e a Biblioteca. Já visto na bancada da dureza: ordem dos títulos (`#t-met`), duas regiões com o mesmo nome ("Discussão do experimento") e botões de fórmula com 30 px no celular
 - [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12, `ab2a8f4` (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `docs/planos/SUPABASE.md` e, por último, as chaves no build
 - [ ] Conta, parte 2 (mesmo briefing): respostas das questões e questões salvas, trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
 - [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
