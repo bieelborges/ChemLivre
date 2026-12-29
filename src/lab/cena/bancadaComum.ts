@@ -144,6 +144,11 @@ export function criarBancadaComum(container: HTMLElement, opcoes: OpcoesFabrica)
       plano.constant = -y;
       return ray.ray.intersectPlane(plano, new THREE.Vector3());
     };
+    /** soltar sobre o corpo da bombona vale, mesmo que o ponto no tampo caia atrás dela */
+    const bombonaSob = (ev: PointerEvent) => {
+      pontoNoPlano(ev, 0);
+      return lista.find((b) => ray.intersectObject(b.p.grupo, true).length > 0)?.id ?? null;
+    };
     let gesto: { alvo: string; g: GestoDeObjeto } | null = null;
     let item: { nome: string; obj: THREE.Object3D; origem: THREE.Vector3 } | null = null;
     f.definirGancho({
@@ -165,7 +170,7 @@ export function criarBancadaComum(container: HTMLElement, opcoes: OpcoesFabrica)
         const p = item && pontoNoPlano(e, item.origem.y + 3);
         if (item && p) item.obj.position.set(p.x, item.origem.y + 3, p.z);
       },
-      up(_e, dist) {
+      up(e, dist) {
         if (gesto) {
           if (gesto.g.up && dist >= 6) gesto.g.up();
           else if (dist >= 6) f.emitirToque(gesto.alvo); // o arraste também seleciona; o toque simples a fábrica já emite
@@ -175,7 +180,7 @@ export function criarBancadaComum(container: HTMLElement, opcoes: OpcoesFabrica)
         if (!item) return;
         const { nome, obj, origem } = item;
         item = null;
-        const destino = dist < 6 ? null : destinoDoResiduo(obj.position, lista, o.pia.pos, o.alcance);
+        const destino = dist < 6 ? null : destinoDoResiduo(obj.position, lista, o.pia.pos, o.alcance) ?? bombonaSob(e);
         if (dist < 6 || destino) {
           obj.position.copy(origem);
           if (destino) aoSoltar(nome, destino);

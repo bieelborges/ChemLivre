@@ -1,0 +1,36 @@
+---
+// ciclo-do-cobre.astro — bancada de Química Geral: cinco reações, o mesmo cobre e a recuperação.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCiclo from '../../components/lab/bancada/BancadaCiclo.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Ciclo do cobre" descricao="Dissolva um fio de cobre, veja azul, preto e azul de novo, traga o metal de volta e calcule quanto recuperou.">
+  <div class="container pagina">
+  <h1>Ciclo do cobre</h1>
+  <p class="texto">Um fio de cobre passa por cinco reações e volta a ser metal. Preveja a cor antes de cada uma, verta sem perder sólido e compare a massa do fim com a do começo.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCiclo client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/ciclo-do-cobre.json</code> (<code>revisao: ia</code>): quantidades e passos do roteiro da McMaster University (Experiment 2, Cycles of Copper); ácido nítrico 16 mol/L, gás NO₂ e equação do roteiro do Cerritos College (Reactions of Copper); massas molares do CRC Handbook, 84ª ed. O ritmo das reações, o tempo de assentar e as perdas são simulados, com valores escolhidos pelo site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

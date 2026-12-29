@@ -1,0 +1,305 @@
+{
+  "_leia": "Dados da bancada do ciclo do cobre.",
+  "fonte_geral": "McMaster University, Experiment 2; Cerritos College, Reactions of Copper; Russell, Química Geral, vol. 1",
+  "revisao": "ia",
+  "literatura": {
+    "quantidades": {
+      "Cu_g": 0.25,
+      "HNO3_mL": 3,
+      "agua_mL": 100,
+      "NaOH_mL": 20,
+      "NaOH_mol_L": 3.0,
+      "H2SO4_mL": 10,
+      "H2SO4_mol_L": 6.0,
+      "Zn_g": 2.0,
+      "HCl_mL": 10,
+      "espera_HNO3_min": [
+        8,
+        10
+      ],
+      "decantar_min": 5,
+      "fonte": "McMaster University, Experiment 2: Cycles of Copper: https://ecampusontario.pressbooks.pub/maclevel1chemistrylabmanuals/chapter/experiment-2-cycles-of-copper/",
+      "revisao": "ia"
+    },
+    "HNO3": {
+      "mol_L": 16,
+      "gas": "NO2",
+      "fonte": "Cerritos College, Reactions of Copper: https://www.cerritos.edu/chemistry/_includes/docs/Reactions_of_Copper_Experiment_2017_ua.pdf",
+      "nota": "ácido concentrado: Cu + 4 HNO₃ → Cu(NO₃)₂ + 2 NO₂ + 2 H₂O; NO₂ é o gás castanho",
+      "revisao": "ia"
+    },
+    "massas": {
+      "Cu": 63.546,
+      "Zn": 65.39,
+      "CuO": 79.545,
+      "CuOH2": 97.561,
+      "fonte": "CRC Handbook, 84ª ed., seção 1 e seção 4",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: massa inicial do fio, ritmo de cada reação, tempo de assentar, vazão e perda ao verter, perda por projeção, água e zinco que sobram no cobre.",
+    "fonte": "escolhas do site sobre o roteiro da McMaster University",
+    "revisao": "ia",
+    "Cu_g": 0.2514,
+    "min_por_s": 3,
+    "HNO3_min": 9,
+    "T_sala_C": 22,
+    "T_chapa_C": 95,
+    "tau_T_s": 1.4,
+    "T_oxido_C": 70,
+    "oxido_s": 2.2,
+    "projecao": 0.07,
+    "assentar_tau_s": 1.3,
+    "susp_ok": 0.12,
+    "vazao_mL_s": 45,
+    "tilt_min": 0.25,
+    "tilt_risco": 0.68,
+    "V_fundo_mL": 5,
+    "V_lava_mL": 100,
+    "V_enxague_mL": 10,
+    "zn_s": 2.6,
+    "hcl_s": 2.4,
+    "zn_preso": 0.12,
+    "agua_molhado": 0.55,
+    "perda_transferencia": 0.012
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "liquidos",
+        "nome": "líquidos vertidos: ácido, sódio, zinco e um pouco de cobre",
+        "tratamento": "bombona de metais pesados, sem jogar na pia",
+        "fonte": "PubChem: zinco e cobre em água são muito tóxicos para a vida aquática (H410)",
+        "revisao": "ia"
+      },
+      {
+        "id": "cobre",
+        "nome": "cobre recuperado",
+        "tratamento": "recipiente de sólidos",
+        "fonte": "McMaster University, Experiment 2: Cycles of Copper: https://ecampusontario.pressbooks.pub/maclevel1chemistrylabmanuals/chapter/experiment-2-cycles-of-copper/",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "HNO3 concentrado",
+        "formula": "HNO3",
+        "cid": 944,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/944#section=GHS-Classification",
+        "pictogramas": [
+          "GHS03",
+          "GHS05",
+          "GHS06"
+        ],
+        "palavra": "Perigo",
+        "frases": "H272, H314, H331 (oxidante; queima a pele; tóxico se inalado)"
+      },
+      {
+        "nome": "HCl concentrado",
+        "formula": "HCl",
+        "cid": 313,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "frases": "H314, H335 (queima a pele; irrita as vias respiratórias)"
+      },
+      {
+        "nome": "NaOH 3 mol/L",
+        "formula": "NaOH",
+        "cid": 14798,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H290, H314 (corrosivo; queima a pele)"
+      },
+      {
+        "nome": "H2SO4 6 mol/L",
+        "formula": "H2SO4",
+        "cid": 1118,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1118#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H290, H314 (corrosivo; queima a pele)"
+      },
+      {
+        "nome": "Zinco em grânulos",
+        "formula": "Zn",
+        "cid": 23994,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/23994#section=GHS-Classification",
+        "pictogramas": [
+          "GHS09"
+        ],
+        "palavra": "Atenção",
+        "frases": "H410 (muito tóxico para a vida aquática); em pó, também pega fogo"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/pecasCicloCobre.ts).",
+    "revisao": "ia",
+    "capela": {
+      "largura_cm": 92,
+      "profundidade_cm": 44,
+      "altura_cm": 60,
+      "fonte": "capela de bancada genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "bequer": {
+      "diametro_mm": 70,
+      "altura_max_mm": 95,
+      "parede_min_mm": 1.2,
+      "fonte": "ISO 3819 (béquer forma baixa, 250 mL: Ø 70 × 95 mm)",
+      "revisao": "ia"
+    },
+    "coletor": {
+      "diametro_mm": 80,
+      "altura_max_mm": 110,
+      "parede_min_mm": 1.3,
+      "fonte": "ISO 3819 (béquer forma baixa, 400 mL: Ø 80 × 110 mm)",
+      "revisao": "ia"
+    },
+    "chaleira": {
+      "altura_cm": 17,
+      "diametro_cm": 13,
+      "fonte": "chaleira elétrica genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "O cobre não some",
+        "curto": "Muda de forma cinco vezes. A quantidade é a mesma.",
+        "texto": "Dissolvido, azul, preto ou metálico, é o mesmo cobre. Se nada se perde, os mols do começo são os do fim:\n$$n = \\frac{0{,}2514}{63{,}55} = 3{,}96\\ \\text{mmol}$$\nO que falta na balança ficou pelo caminho: num béquer, no bastão ou no líquido que você verteu.",
+        "fonte": "McMaster University, Experiment 2; CRC Handbook, 84ª ed.",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Onde há troca de elétrons",
+        "curto": "Na primeira e na última. No meio, não.",
+        "texto": "Com o ácido nítrico, o cobre **perde** 2 elétrons. Com o zinco, ele os **recebe** de volta:\n$$\\ce{Cu^2+ + Zn -> Cu + Zn^2+}$$\nNas três do meio, o cobre continua Cu²⁺: só troca de par.",
+        "fonte": "Cerritos College, Reactions of Copper",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Preto sem pôr nada",
+        "curto": "O calor tira água do hidróxido.",
+        "texto": "O azul fica preto só com calor:\n$$\\ce{Cu(OH)2 ->[\\Delta] CuO + H2O}$$\nMexer é obrigatório. Parado, o fundo superaquece, uma bolha grande sobe de uma vez e joga sólido para fora.",
+        "fonte": "McMaster University, Experiment 2; Cerritos College, Reactions of Copper",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Quanto voltou",
+        "curto": "Massa final sobre massa inicial.",
+        "texto": "$$\\text{recuperação} = \\frac{m_\\text{final}}{m_\\text{inicial}} \\times 100\\%$$\nAbaixo de 100%, cobre se perdeu. Acima, há outra coisa junto: água ou zinco. Nunca foi cobre a mais.",
+        "fonte": "McMaster University, Experiment 2",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-112",
+        "tipo": "metodologia",
+        "pergunta": "Um grupo recuperou 112% do cobre. O que aconteceu?",
+        "cenarios": [
+          {
+            "texto": "O sólido estava úmido ou ainda tinha zinco.",
+            "correto": true,
+            "porque": "O cobre não se cria. Massa a mais é de outra coisa."
+          },
+          {
+            "texto": "O grupo trabalhou muito bem.",
+            "correto": false,
+            "porque": "O máximo é 100%. Acima disso há contaminação."
+          },
+          {
+            "texto": "O cobre ganhou oxigênio na solução.",
+            "correto": false,
+            "porque": "No fim, ele volta a ser metal. O que pesa a mais é água ou zinco."
+          }
+        ],
+        "explicacao": "Secar até a massa parar de cair e esperar o zinco parar de borbulhar resolvem os dois casos."
+      },
+      {
+        "id": "t-redox",
+        "tipo": "teoria",
+        "pergunta": "Quais das cinco reações não são de oxirredução?",
+        "cenarios": [
+          {
+            "texto": "As três do meio: hidróxido, óxido e sulfato.",
+            "correto": true,
+            "porque": "Nelas o cobre entra e sai como Cu²⁺. Uma é precipitação, outra é decomposição, a terceira é ácido com base."
+          },
+          {
+            "texto": "Só a do aquecimento.",
+            "correto": false,
+            "porque": "Com NaOH e com H₂SO₄ o cobre também continua Cu²⁺."
+          },
+          {
+            "texto": "Nenhuma: todas mudam de cor.",
+            "correto": false,
+            "porque": "Cor muda também quando só os vizinhos do íon mudam."
+          }
+        ],
+        "explicacao": "Compare o número de oxidação antes e depois: 0 → +2 → +2 → +2 → +2 → 0."
+      },
+      {
+        "id": "t-zinco",
+        "tipo": "teoria",
+        "pergunta": "Por que juntar 2 g de zinco, se 0,26 g já bastaria para o cobre?",
+        "cenarios": [
+          {
+            "texto": "Porque o ácido que sobrou também gasta zinco.",
+            "correto": true,
+            "porque": "O zinco reage com o H₂SO₄ e solta H₂. Sem excesso, faltaria para o cobre."
+          },
+          {
+            "texto": "Porque o zinco pesa menos que o cobre.",
+            "correto": false,
+            "porque": "As massas molares são quase iguais: 65,4 e 63,5 g/mol."
+          },
+          {
+            "texto": "Para o cobre recuperado pesar mais.",
+            "correto": false,
+            "porque": "O excesso atrapalha a massa: por isso o HCl o retira no fim."
+          }
+        ],
+        "explicacao": "3,96 mmol de cobre pedem 3,96 mmol de zinco. O resto é para o ácido."
+      }
+    ]
+  }
+}

@@ -64,10 +64,11 @@ export function contaGotas(): Peca & { setFluxo(modo: 'fio' | 'gotas' | null, qu
 }
 
 /** flocos no béquer: crescem com a fração sólida, giram com a agitação e assentam quando ela para */
-export function flocos(R: number, fundo: number, cor = '#fff3cf'): Peca & { set(fracao: number, altura: number, agitando: boolean): void } {
+export function flocos(R: number, fundo: number, cor = '#fff3cf', repouso = 0.5): Peca & { set(fracao: number, altura: number, agitando: boolean): void; setCor(hex: string): void } {
   const N = 170;
   const grupo = new THREE.Group();
-  const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.3, 1), fosco(cor, 0.95), N);
+  const mat = fosco(cor, 0.95);
+  const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.3, 1), mat, N);
   mesh.renderOrder = 4;
   mesh.count = 0;
   grupo.add(mesh);
@@ -90,8 +91,9 @@ export function flocos(R: number, fundo: number, cor = '#fff3cf'): Peca & { set(
       mesh.count = n;
       mesh.instanceMatrix.needsUpdate = true;
     },
+    setCor(hex) { mat.color.set(hex); },
     atualizar(dt) {
-      espalha += ((agita ? 1 : 0.5) - espalha) * Math.min(1, dt * 1.2);
+      espalha += ((agita ? 1 : repouso) - espalha) * Math.min(1, dt * 1.2);
       grupo.scale.y = Math.max(0.3, alt * espalha);
       if (agita) grupo.rotation.y += dt * 1.6;
     },

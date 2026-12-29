@@ -25,10 +25,10 @@ _4. Filtração a vácuo, estufa e ponto de fusão (já prontos; novo: funil com
 - [x] Bancada de recristalização da acetanilida, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/funilPregueado.ts` (funil com papel pregueado, chaleira, bastão)
 - [x] Bancada da caseína do leite, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasCaseina.ts` (caixa, conta-gotas, flocos)
 - [x] Bancada da condensação aldólica cruzada, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasAldolica.ts` (seringa, tubo de RMN, papel indicador)
-- [~] (em andamento no terminal, 28/12) Química Geral: ciclo do cobre (estequiometria e rendimento) (`docs/briefings/bancada-quimica-geral-ciclo-do-cobre.md`)
+- [x] Bancada do ciclo do cobre, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasCicloCobre.ts` (fio, NO₂, bolhas)
 
 _5. Funil de separação e cuba de cromatografia (vêm da extração ácido-base; novo: montagem de refluxo e destilação)_
-- [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`)
+- [~] (em andamento no terminal, 28/12) Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`)
 - [ ] Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
 - [ ] Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
 

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "bancada-ciclo-cobre-q01",
+    "tipo": "multipla",
+    "modulo": "mol-e-estequiometria",
+    "enunciado": "Um grupo começou o ciclo com 0,250 g de cobre e, no fim, pesou 0,280 g. O que explica melhor o resultado?",
+    "alternativas": [
+      {
+        "texto": "O sólido pesado tinha água ou zinco além do cobre.",
+        "correta": true,
+        "porque": "0,280/0,250 = 112%. O cobre não pode aumentar, então a massa a mais é de outra coisa."
+      },
+      {
+        "texto": "Parte do cobre foi vertida com o líquido.",
+        "correta": false,
+        "porque": "Perder sólido faz a massa diminuir, não aumentar."
+      },
+      {
+        "texto": "O zinco virou cobre durante a reação.",
+        "correta": false,
+        "porque": "O zinco vai para a solução como Zn²⁺. Um elemento não vira outro numa reação química."
+      },
+      {
+        "texto": "O ácido nítrico foi usado em excesso.",
+        "correta": false,
+        "porque": "O excesso de ácido fica no líquido e não cria cobre."
+      }
+    ],
+    "dicas": [
+      "Calcule a recuperação em %.",
+      "O número de mols de cobre pode aumentar?"
+    ],
+    "resolucao": "Recuperação = 0,280/0,250 × 100 = 112%. Acima de 100%, o sólido não é só cobre: falta secar ou falta tirar o zinco com HCl.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "McMaster University, Experiment 2 (Cycles of Copper); CRC Handbook, 84ª ed."
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-ciclo-cobre-q02",
+    "tipo": "multipla",
+    "modulo": "reacoes-em-solucao",
+    "enunciado": "Quais etapas do ciclo Cu → Cu(NO₃)₂ → Cu(OH)₂ → CuO → CuSO₄ → Cu são de oxirredução?",
+    "alternativas": [
+      {
+        "texto": "Só a primeira e a última.",
+        "correta": true,
+        "porque": "O cobre vai de 0 a +2 na primeira e volta a 0 na última. Nas outras, fica em +2."
+      },
+      {
+        "texto": "Todas, porque a cor muda em todas.",
+        "correta": false,
+        "porque": "A cor muda também quando só os vizinhos do Cu²⁺ mudam."
+      },
+      {
+        "texto": "Só a do aquecimento, porque recebe calor.",
+        "correta": false,
+        "porque": "Cu(OH)₂ → CuO + H₂O não muda nenhum número de oxidação."
+      },
+      {
+        "texto": "As três do meio.",
+        "correta": false,
+        "porque": "São precipitação, decomposição e ácido com base, sem troca de elétrons."
+      }
+    ],
+    "dicas": [
+      "Escreva o número de oxidação do cobre em cada fórmula."
+    ],
+    "resolucao": "Números de oxidação do cobre: 0, +2, +2, +2, +2, 0. Só há troca de elétrons onde o número muda.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Cerritos College, Reactions of Copper"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-ciclo-cobre-q03",
+    "tipo": "multipla",
+    "modulo": "mol-e-estequiometria",
+    "enunciado": "Partindo de 0,250 g de cobre (63,55 g/mol), qual massa de CuO (79,55 g/mol) se forma se nada se perde?",
+    "alternativas": [
+      {
+        "texto": "0,313 g",
+        "correta": true,
+        "porque": "0,250/63,55 = 3,93 mmol de Cu, que dão 3,93 mmol de CuO: 3,93 × 79,55 = 313 mg."
+      },
+      {
+        "texto": "0,250 g",
+        "correta": false,
+        "porque": "O número de mols se conserva, não a massa do sólido: o CuO tem também oxigênio."
+      },
+      {
+        "texto": "0,200 g",
+        "correta": false,
+        "porque": "Aqui a razão entre as massas molares foi invertida."
+      },
+      {
+        "texto": "0,384 g",
+        "correta": false,
+        "porque": "Essa é a massa de Cu(OH)₂, antes de perder água."
+      }
+    ],
+    "dicas": [
+      "Passe a massa de cobre para mols.",
+      "Cada Cu dá um CuO."
+    ],
+    "resolucao": "n(Cu) = 0,250/63,55 = 3,93 × 10⁻³ mol = n(CuO). m = 3,93 × 10⁻³ × 79,55 = 0,313 g.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "McMaster University, Experiment 2 (Cycles of Copper); CRC Handbook, 84ª ed."
+    },
+    "revisao": "ia"
+  }
+]

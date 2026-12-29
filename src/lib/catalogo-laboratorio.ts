@@ -57,6 +57,7 @@ export const gruposLaboratorio = [
     cor: 'elementos',
     bancadas: [
       { slug: 'precipitacao-condutividade', fig: 'bureta', titulo: 'Precipitação e condutividade', resumo: 'Junte ácido e base e veja a lâmpada apagar.', usa: 'Condutivímetro, bureta', emBreve: true },
+      { slug: 'ciclo-do-cobre', fig: 'sintese', titulo: 'Ciclo do cobre', resumo: 'O cobre some, fica azul, vira pó preto e volta: quanto você recupera?', usa: 'Capela, chapa, balança', emBreve: true },
     ],
   },
 ];
