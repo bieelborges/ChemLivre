@@ -1,0 +1,15 @@
+{
+  "_leia": "Dados do módulo 9 de Química Geral (cinetica-quimica-introdutoria). Modelo: src/lib/quimica-geral-09-cinetica.ts. Contrato: docs/contratos/quimica-geral-09-cinetica.md.",
+  "fonte_geral": "Atkins e Jones, Princípios de Química, Cap. 13, p. 643–679",
+  "revisao": "ia",
+  "R": { "valor_J_K_mol": 8.314462618, "fonte": "SI" },
+  "bromato": {
+    "k_L3_mol3_s": 12,
+    "ensaios": [ { "bro3": 0.1, "br": 0.1, "h": 0.1, "v": 0.0012 }, { "bro3": 0.2, "br": 0.1, "h": 0.1, "v": 0.0024 }, { "bro3": 0.1, "br": 0.3, "h": 0.1, "v": 0.0035 }, { "bro3": 0.2, "br": 0.1, "h": 0.15, "v": 0.0054 } ],
+    "fonte": "Atkins e Jones, exemplo 13.1, p. 651–652; k calculado do ensaio 1"
+  },
+  "bromoetano": { "T_C": [25, 30, 35, 40, 45, 50], "k": [8.8e-5, 1.6e-4, 2.8e-4, 5.0e-4, 8.5e-4, 1.4e-3], "Ea_kJ": 84, "Ea_ajuste_kJ": 89, "nota": "84 é a leitura do gráfico no livro; o ajuste por mínimos quadrados dos seis pontos dá 89", "fonte": "Atkins e Jones, exemplo 13.6, p. 660" },
+  "mercurio": { "meia_vida_dias": 6, "dias": 30, "fonte": "Atkins e Jones, exemplo 13.5, p. 657" },
+  "peroxido": { "Ea_kJ": { "nada": 76, "iodeto": 57 }, "fator_iodeto": 2000, "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 839" },
+  "colisao": { "aumento_10K": 1.02, "cone_graus": 40, "fonte": "Atkins e Jones, p. 662–664; a abertura do cone é escolha do desenho" }
+}

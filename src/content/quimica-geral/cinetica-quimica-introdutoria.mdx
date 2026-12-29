@@ -1,0 +1,157 @@
+---
+numero: 9
+titulo: "Cinética: o que apressa uma reação"
+area: solidos
+resumo: "Lance átomos como num estilingue, esquente um pouco e veja a reação disparar, descubra quem manda na velocidade, conte meias-vidas, pique um sólido e encha balões com um catalisador."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 9 da trilha Química Geral, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins e Jones, Princípios de Química, Cap. 13, p. 643–679; [FQ] Atkins e de Paula, Physical Chemistry, 8ª ed. em inglês, p. 839, lidas em 29/12/2026.
+  Números: src/data/quimica-geral-09-cinetica.json. Modelo: src/lib/quimica-geral-09-cinetica.ts. Contrato e decisões: docs/contratos/quimica-geral-09-cinetica.md.
+*/}
+
+import MirarEBater from '../../components/quimica-geral-09-cinetica/MirarEBater.svelte';
+import EsquentarUmPouco from '../../components/quimica-geral-09-cinetica/EsquentarUmPouco.svelte';
+import QuemManda from '../../components/quimica-geral-09-cinetica/QuemManda.svelte';
+import SempreAMetade from '../../components/quimica-geral-09-cinetica/SempreAMetade.svelte';
+import PartirOCubo from '../../components/quimica-geral-09-cinetica/PartirOCubo.svelte';
+import AtalhoDoCatalisador from '../../components/quimica-geral-09-cinetica/AtalhoDoCatalisador.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="mira" titulo="Mirar e bater" ancora>
+  <MirarEBater
+    client:visible
+    descricao="Uma molécula de HI no centro e um átomo de cloro que se puxa para trás como num estilingue. Mais longe, mais energia; uma barra mostra a energia mínima. Só há reação quando ele bate forte e do lado do hidrogênio. Senão, ricocheteia."
+  />
+  <Legenda>
+    Lance o cloro. Na <Termo id="teoria-das-colisoes">teoria das colisões</Termo>, bater não basta.
+  </Legenda>
+  <EntendaMelhor titulo="Força e lado">
+    **A reação:** HI + Cl → HCl + I. Só chegadas dentro de um cone funcionam *(Atk, p. 664)*.
+
+    **Fator de lado.** Entre moléculas grandes, a orientação certa é rara. Em 2 NOCl, só 0,16 das batidas fortes serve *(Atk, p. 664)*.
+
+    **Sobre este desenho.** O cone tem 40° para cada lado e a escala de energia é relativa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="calor" titulo="Esquentar um pouco">
+  <EsquentarUmPouco
+    client:visible
+    descricao="Um termômetro de 25 a 50 graus ao lado de dois quadros. No de cima, as batidas quase não aumentam. No de baixo, as reações passam de três estrelas a quase cinquenta."
+  />
+  <Legenda>
+    Aqueça e compare. A <Termo id="energia-de-ativacao">energia de ativação</Termo> explica o disparo, e a <Termo id="equacao-de-arrhenius">equação de Arrhenius</Termo> faz a conta.
+  </Legenda>
+  <EntendaMelhor titulo="A conta do disparo">
+    **Dados reais.** *k* vai de 8,8 × 10⁻⁵ a 1,4 × 10⁻³ L/(mol·s) entre 25 e 50 °C; *E*<sub>a</sub> = 84 kJ/mol lida no gráfico do livro *(Atk, p. 660)*; ajustando os seis pontos, 89.
+
+    **Batidas.** Crescem com √*T*: só 2% em 10 °C *(Atk, p. 663)*.
+
+    **Batidas fortes.** Crescem com e<sup>−*E*a/*RT*</sup> *(Atk, p. 664)*.
+
+    **“10 °C dobram a velocidade”** vale para barreiras perto de 50 kJ/mol; aqui, triplicam.
+
+    **Mais sobre moléculas rápidas e lentas:** [gases](/quimica-geral/gases-e-tcm).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ordem" titulo="Quem manda na velocidade">
+  <QuemManda
+    client:visible
+    descricao="Três tubos, com íons bromato, brometo e hidrogênio, e um velocímetro. Dobrar bromato ou brometo dobra a velocidade. Dobrar o hidrogênio a quadruplica. Mudar mais de um por vez confunde a conta."
+  />
+  <Legenda>
+    Mude um de cada vez e ache a <Termo id="lei-de-velocidade">lei de velocidade</Termo>. O expoente é a <Termo id="ordem-de-reacao">ordem</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que medir">
+    **A reação:** BrO₃⁻ + 5 Br⁻ + 6 H⁺ → 3 Br₂ + 3 H₂O *(Atk, p. 651)*.
+
+    **Os coeficientes enganam.** São 1, 5 e 6; as ordens são 1, 1 e 2 *(Atk, p. 651–652)*. A lei conta a história das etapas, não a do balanço.
+
+    **Constante.** *k* = 12 L³/(mol³·s) *(Atk, p. 651–652)*.
+
+    **Ordem pode ser fração, zero ou negativa** *(Atk, p. 650–651)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metade" titulo="Sempre a metade">
+  <SempreAMetade
+    client:visible
+    descricao="O contorno de uma pessoa com 64 pontos de mercúrio e um gráfico em queda. A cada seis dias resta metade: 32, 16, 8 pontos. Uma reta encostada na curva mostra a velocidade em cada instante e vai se deitando."
+  />
+  <Legenda>
+    Arraste os dias. A <Termo id="meia-vida">meia-vida</Termo> é fixa, mas a <Termo id="velocidade-de-reacao">velocidade</Termo> cai junto com o que resta.
+  </Legenda>
+  <EntendaMelhor titulo="Primeira ordem">
+    **Caso real.** Grãos contaminados com mercúrio(II); meia-vida de 6 dias; 3% depois de 30 dias *(Atk, p. 657)*.
+
+    **Fórmula.** *t*<sub>½</sub> = ln 2/*k*, sem depender da quantidade inicial *(Atk, p. 656)*.
+
+    **Segunda ordem é diferente:** a meia-vida cresce à medida que resta menos *(Atk, p. 659)*.
+
+    **Também funciona assim:** o decaimento de núcleos radioativos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="superficie" titulo="Partir o cubo">
+  <PartirOCubo
+    client:visible
+    descricao="Um cubo de mármore mergulhado em ácido solta bolhas. Partido em oito, vinte e sete ou sessenta e quatro cubinhos, a massa é a mesma, mas a área exposta dobra, triplica e quadruplica, e as bolhas também."
+  />
+  <Legenda>
+    Pique o sólido. Quando um reagente é sólido, só a superfície reage.
+  </Legenda>
+  <EntendaMelhor titulo="Área sem mudar a massa">
+    **A conta.** Cortar cada aresta em *n* partes multiplica a área por *n*.
+
+    **No dia a dia.** Gravetos queimam antes da tora; sal fino dissolve antes do grosso.
+
+    **Sobre este desenho.** O número de bolhas segue a área. A reação: CaCO₃ + 2 H⁺ → Ca²⁺ + CO₂ + H₂O.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="atalho" titulo="O atalho do catalisador">
+  <AtalhoDoCatalisador
+    client:visible
+    descricao="Dois frascos iguais de água oxigenada com balões na boca. Uma pitada de iodeto num deles enche o balão em segundos. Pondo iodeto no outro, os dois balões acabam do mesmo tamanho. Embaixo, um segundo morro, mais baixo, aparece ao lado do primeiro."
+  />
+  <Legenda>
+    Ponha o KI. O <Termo id="catalisador">catalisador</Termo> abre outro caminho.
+  </Legenda>
+  <EntendaMelhor titulo="Mais rápido, não mais">
+    **Os números.** 76 kJ/mol sem nada, 57 com iodeto: cerca de 2000 vezes mais rápido *(FQ, p. 839)*.
+
+    **Não gasta.** O catalisador entra numa etapa e sai em outra *(Atk, p. 677–678)*.
+
+    **Não muda o equilíbrio.** Ida e volta aceleram igual *(Atk, p. 678)*.
+
+    **Vivos também usam:** a [catalase](/bioquimica/enzimas-michaelis-menten) baixa a mesma barreira para 8 kJ/mol *(FQ, p. 839)*.
+
+    **Sobre este desenho.** O tempo do frasco sem iodeto foi muito encurtado.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Quanto calor a reação solta:** [termoquímica](/quimica-geral/introducao-a-termoquimica).
+- **Catalisadores com metais:** [catálise organometálica](/inorganica/catalise-organometalica).
+- **Energia de ativação em reações orgânicas:** [substituição e eliminação](/organica/substituicao-e-eliminacao).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="cinetica-quimica-introdutoria-01" numero={1} />
+<Questao id="cinetica-quimica-introdutoria-02" numero={2} />
+<Questao id="cinetica-quimica-introdutoria-03" numero={3} />
+<Questao id="cinetica-quimica-introdutoria-04" numero={4} />
+<Questao id="cinetica-quimica-introdutoria-05" numero={5} />
+
+## Referências
+
+- Atkins e Jones, *Princípios de Química*, Cap. 13, p. 643–679.
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed. (em inglês), p. 839 (barreiras da água oxigenada).
