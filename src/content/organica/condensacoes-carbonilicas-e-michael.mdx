@@ -1,0 +1,154 @@
+---
+numero: 14
+titulo: "Condensações e adição de Michael"
+area: estrutura
+resumo: "Faça uma carbonila atacar outra, escolha o par que dá um produto só, feche cadeias em anel, trave uma reação que quer voltar e ache a solda numa molécula pronta."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 14 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Cap. 23, p. 877–905, lidas em 29/12/2026.
+  Números: src/data/organica-14-condensacoes-e-michael.json. Modelo: src/lib/organica-14-condensacoes-e-michael.ts. Contrato e decisões: docs/contratos/organica-14-condensacoes-e-michael.md.
+*/}
+
+import DoaERecebe from '../../components/organica-14-condensacoes-e-michael/DoaERecebe.svelte';
+import QuantosProdutos from '../../components/organica-14-condensacoes-e-michael/QuantosProdutos.svelte';
+import AMordidaDaCobra from '../../components/organica-14-condensacoes-e-michael/AMordidaDaCobra.svelte';
+import ATrava from '../../components/organica-14-condensacoes-e-michael/ATrava.svelte';
+import SeisCarbonosUmAnel from '../../components/organica-14-condensacoes-e-michael/SeisCarbonosUmAnel.svelte';
+import OndeFoiASolda from '../../components/organica-14-condensacoes-e-michael/OndeFoiASolda.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="aldol" titulo="Uma doa, a outra recebe" ancora>
+  <DoaERecebe
+    client:visible
+    descricao="Duas moléculas de acetaldeído. A base tira um H do carbono vizinho à carbonila de uma, e esse carbono ataca a carbonila da outra. Forma-se o 3-hidroxibutanal. Com calor sai água e resta o 2-butenal."
+  />
+  <Legenda>
+    Tire o H, ataque e aqueça. É a <Termo id="reacao-aldolica">reação aldólica</Termo>; com perda de água, <Termo id="condensacao-aldolica">condensação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Dois papéis para a mesma carbonila">
+    **Vizinho doa, carbonila recebe** *(McM, p. 878)*. É a primeira ligação C–C que se aprende a fazer sem metal.
+
+    **Tem volta.** Com aldeídos simples o produto vence; com a maioria das cetonas, não *(McM, p. 879)*.
+
+    **Tirar água** completa a reação: a dupla conjugada é mais estável *(McM, p. 882)*.
+
+    **Como fazer só enolato, sem condensar?** LDA a frio, em quantidade igual: [enóis e enolatos](/organica/enois-enolatos-e-alquilacao-alfa#lados) *(McM, p. 881)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="quatro" titulo="Quantos produtos?">
+  <QuantosProdutos
+    client:visible
+    descricao="Um frasco recebe duas de quatro carbonilas. Acetaldeído com propanal dá quatro produtos. Benzaldeído com propanal dá dois. Benzaldeído com 2-metilciclo-hexanona dá um só, porque o primeiro apenas recebe e a segunda apenas doa."
+  />
+  <Legenda>
+    Ache o par de um produto só. É uma <Termo id="aldolica-mista">aldólica mista</Termo> bem planejada.
+  </Legenda>
+  <EntendaMelhor titulo="Dividir os papéis">
+    **Só recebe:** quem não tem H vizinho, como benzaldeído e formaldeído *(McM, p. 885)*.
+
+    **Doa muito melhor:** quem tem duas carbonilas, como o acetoacetato *(McM, p. 886)*.
+
+    **Simplificação:** tratamos a cetona como quem nunca recebe. Na verdade recebe mal.
+
+    **Na bancada:** [aldólica cruzada](/laboratorio/aldolica-cruzada).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="anel" titulo="A cadeia que morde o rabo">
+  <AMordidaDaCobra
+    client:visible
+    descricao="A 2,5-hexanodiona pode fechar com três ou com cinco lados. O de três se abre de novo; o de cinco perde água e fica. A 2,6-heptanodiona escolhe seis lados, e não quatro."
+  />
+  <Legenda>
+    Feche dos dois jeitos. A reação tem volta, e por isso o anel folgado vence.
+  </Legenda>
+  <EntendaMelhor titulo="Por que cinco e seis">
+    **Tudo reversível:** a mistura acaba no produto mais estável *(McM, p. 887–888)*.
+
+    **Regra prática:** 1,4-dicetona dá anel de cinco; 1,5-dicetona, de seis *(McM, p. 887)*.
+
+    **Com ésteres** o mesmo truque chama-se ciclização de Dieckmann *(McM, p. 892)*.
+
+    **Tensão de anel:** [alcanos e conformação](/organica/alcanos-e-conformacao).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="trava" titulo="A trava">
+  <ATrava
+    client:visible
+    descricao="O enolato de um éster ataca outro éster e expulsa etóxido. O produto se desfaz se nada for feito. Quando o etóxido tira o H entre as duas carbonilas, a reação trava. Ácido no final devolve o H."
+  />
+  <Legenda>
+    Junte e trave. É a <Termo id="condensacao-de-claisen">condensação de Claisen</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma reação puxada pelo fim">
+    **Igual à aldólica no começo, diferente no fim:** o éster tem quem expulsar *(McM, p. 888)*.
+
+    **Se o produto não tiver H no meio,** não há trava, e a reação rende mal *(McM, p. 889)*.
+
+    **O relógio da cena é um recurso:** no frasco, ida e volta acontecem ao mesmo tempo.
+
+    **Na célula** a trava é outra, a perda de CO₂: [metabolismo de lipídeos](/bioquimica/metabolismo-de-lipideos-nitrogenio-e-integracao).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="robinson" titulo="Seis carbonos, um anel">
+  <SeisCarbonosUmAnel
+    client:visible
+    descricao="O acetoacetato ataca a ponta da dupla da 3-buten-2-ona. Surgem duas carbonilas com três carbonos entre elas. A ponta livre ataca a outra carbonila, sai água e forma-se um anel de seis com dupla conjugada."
+  />
+  <Legenda>
+    Ataque e feche: <Termo id="reacao-de-michael">Michael</Termo> e aldólica, juntas, são a <Termo id="anelacao-de-robinson">anelação de Robinson</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Construir anéis">
+    **Por que a ponta?** Enolatos estáveis entram e saem da C=O; na ponta, ficam *(McM, p. 894)*. A escolha está em [dois alvos na enona](/organica/aldeidos-e-cetonas-adicao-nucleofilica#enona).
+
+    **Bons ataques de Michael:** duas carbonilas no doador, uma dupla conjugada no receptor *(McM, p. 895)*.
+
+    **Uma enamina** faz o papel do enolato para uma cetona simples: reação de Stork *(McM, p. 896–898)*.
+
+    **Uso real:** produção da estrona *(McM, p. 900)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="solda" titulo="Onde foi a solda?">
+  <OndeFoiASolda
+    client:visible
+    descricao="Quatro moléculas prontas. Em cada uma, a ligação formada parte do carbono vizinho de uma carbonila. Um carbono entre os oxigênios indica aldólica ou Claisen; três indicam Michael."
+  />
+  <Legenda>
+    Leia de trás para a frente. Onde a molécula foi soldada, ela pode ser planejada.
+  </Legenda>
+  <EntendaMelhor titulo="Pensar ao contrário">
+    **Procure o padrão,** corte a ligação e veja que duas peças sobram *(McM, p. 884)*.
+
+    **A dupla conjugada** já foi um OH: devolva a água antes de cortar.
+
+    **2-etil-2-hexenal** vem de duas moléculas de butanal e dá origem a um plastificante *(McM, p. 884)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **O doador:** [enóis e enolatos](/organica/enois-enolatos-e-alquilacao-alfa).
+- **O receptor:** [aldeídos e cetonas](/organica/aldeidos-e-cetonas-adicao-nucleofilica).
+- **Uma aldólica ao contrário, no seu músculo:** [glicólise](/bioquimica/glicolise-gliconeogenese-e-pentoses#corte).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="condensacoes-carbonilicas-e-michael-01" numero={1} />
+<Questao id="condensacoes-carbonilicas-e-michael-02" numero={2} />
+<Questao id="condensacoes-carbonilicas-e-michael-03" numero={3} />
+<Questao id="condensacoes-carbonilicas-e-michael-04" numero={4} />
+<Questao id="condensacoes-carbonilicas-e-michael-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), Cap. 23, p. 877–905.
