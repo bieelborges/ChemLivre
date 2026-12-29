@@ -1,0 +1,148 @@
+---
+numero: 12
+titulo: "Estrutura eletrônica molecular"
+area: estrutura
+resumo: "Aproxime dois prótons até o fundo do poço, compare o passo do núcleo com o do elétron, descubra onde um elétron une e onde separa e feche cadeias de carbono em anéis."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 12 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins & de Paula, Physical Chemistry, 8ª ed. em inglês, Cap. 11, p. 362–403, lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-12-estrutura-eletronica-molecular.json. Modelo: src/lib/fisico-quimica-12-estrutura-eletronica-molecular.ts. Contrato e decisões: docs/contratos/fisico-quimica-12-estrutura-eletronica-molecular.md.
+*/}
+
+import OPoco from '../../components/fisico-quimica-12-estrutura-eletronica-molecular/OPoco.svelte';
+import UmPicometro from '../../components/fisico-quimica-12-estrutura-eletronica-molecular/UmPicometro.svelte';
+import OndeCola from '../../components/fisico-quimica-12-estrutura-eletronica-molecular/OndeCola.svelte';
+import OPalpite from '../../components/fisico-quimica-12-estrutura-eletronica-molecular/OPalpite.svelte';
+import QuatroSinais from '../../components/fisico-quimica-12-estrutura-eletronica-molecular/QuatroSinais.svelte';
+import FecharOuNao from '../../components/fisico-quimica-12-estrutura-eletronica-molecular/FecharOuNao.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="poco" titulo="O poço da ligação" ancora>
+  <OPoco
+    client:visible
+    descricao="Dois prótons e uma nuvem de um elétron. Ao aproximar, a nuvem se junta entre eles e a energia cai até um mínimo calculado perto de 130 picometros e 1,77 elétron-volt. Mais perto, a energia dispara. O valor medido é 106 picometros e 2,6 elétron-volts."
+  />
+  <Legenda>
+    Traga o próton da direita. O desenho de baixo é a <Termo id="curva-de-energia-potencial-molecular">curva de energia</Termo> da molécula.
+  </Legenda>
+  <EntendaMelhor titulo="De onde sai a curva">
+    **A receita:** um orbital de cada átomo, somados: é a <Termo id="combinacao-linear-de-orbitais-atomicos">combinação linear de orbitais atômicos</Termo>, $\psi = N(A+B)$ *(Atk, p. 369)*.
+
+    **A energia** depende de quanto os orbitais se cobrem, a <Termo id="integral-de-sobreposicao">integral de sobreposição</Termo>. Em 106 pm, $S \approx 0{,}59$ *(Atk, p. 369)*.
+
+    **Subtraindo,** surge um nó entre os núcleos: o antiligante, que sobe mais do que o ligante desce *(Atk, p. 371–372)*.
+
+    **Outros átomos:** [orbitais moleculares](/inorganica/tlv-e-tom).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tartaruga" titulo="Um picometro">
+  <UmPicometro
+    client:visible
+    descricao="Duas pistas na mesma escala. O elétron percorre 1000 picometros e o núcleo, 1. O deslocamento do núcleo só aparece numa lupa."
+  />
+  <Legenda>
+    Marque o palpite e corra com o elétron. Por isso se usa a <Termo id="aproximacao-de-born-oppenheimer">aproximação de Born–Oppenheimer</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma foto de cada vez">
+    **Como se usa:** núcleos fixos, resolve-se o elétron, muda-se a distância e repete-se. Assim se faz a curva da cena anterior *(Atk, p. 363)*.
+
+    **Quando falha:** alguns estados excitados de moléculas maiores e certos cátions *(Atk, p. 363)*.
+
+    **Com a curva pronta,** os núcleos voltam a se mover nela: [vibração](/fisico-quimica/oscilador-harmonico-rotor-e-rovibracional#morse).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cola" titulo="Onde o elétron cola">
+  <OndeCola
+    client:visible
+    descricao="Dois prótons fixos e um elétron móvel. Entre os prótons, o elétron puxa os dois para o meio e vence a repulsão. Atrás de um deles, puxa muito o vizinho e pouco o outro, e os separa. Longe, a repulsão vence."
+  />
+  <Legenda>
+    Pinte o mapa com o elétron. Atração e repulsão são só cargas elétricas.
+  </Legenda>
+  <EntendaMelhor titulo="Ligante e antiligante, em forças">
+    **Ligante:** acumula nuvem na zona que junta. **Antiligante:** joga a nuvem para fora dela *(Atk, p. 372)*.
+
+    **Não é toda a história:** no H₂⁺, o elétron também fica mais perto de cada núcleo, e isso conta muito para a queda da energia *(Atk, p. 370)*.
+
+    **Aqui o elétron é um ponto.** Na molécula ele é uma nuvem, e as forças se somam por toda ela.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="palpite" titulo="O palpite que nunca passa do fundo">
+  <OPalpite
+    client:visible
+    descricao="A nuvem do par se divide entre hidrogênio e flúor. Meio a meio, a energia é alta. Com cerca de 95 por cento no flúor, chega ao mínimo, perto de menos 18,8 elétron-volts. Nenhuma divisão fica abaixo dele."
+  />
+  <Legenda>
+    Procure a divisão de menor energia. É o <Termo id="principio-variacional">princípio variacional</Termo> em uso.
+  </Legenda>
+  <EntendaMelhor titulo="A base das contas modernas">
+    **A regra:** palpite nenhum fica abaixo do valor verdadeiro. Logo, abaixar é sempre melhorar *(Atk, p. 380)*.
+
+    **Aqui:** orbital do H a −13,6 eV, do F a −18,6 eV e troca de −1,0 eV *(Atk, p. 379 e 383)*.
+
+    **No computador:** muitos orbitais de palpite, ajustados em turnos até pararem de mudar, como no [campo médio dos átomos](/fisico-quimica/atomos-multieletronicos-spin-e-termos#acordo). Outra família de métodos usa a densidade em vez da função de onda *(Atk, p. 393–395)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="sinais" titulo="Quatro sinais">
+  <QuatroSinais
+    client:visible
+    descricao="Quatro orbitais p em fila. Todos iguais dão o nível mais baixo, sem nó. Virando dois de um lado, um nó no meio. Virando os dois centrais, dois nós. Alternando, três nós e o nível mais alto."
+  />
+  <Legenda>
+    Toque para virar. Os níveis vêm da <Termo id="aproximacao-de-huckel">aproximação de Hückel</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="α, β e uma matriz">
+    **As regras:** cada carbono tem energia α; vizinhos trocam β, que é negativo; os outros não se veem *(Atk, p. 387)*.
+
+    **A matriz:** α na diagonal, β ao lado. Diagonalizar dá $\alpha \pm 1{,}62\beta$ e $\alpha \pm 0{,}62\beta$ *(Atk, p. 389)*.
+
+    **Fronteira:** o segundo é o ocupado mais alto, o terceiro é o vazio mais baixo. Entre eles acontece a [cor](/organica/conjugacao-e-aromaticidade#cor) *(Atk, p. 390)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fechar" titulo="Fechar ou não fechar">
+  <FecharOuNao
+    client:visible
+    descricao="Uma cadeia de quatro carbonos ganha cerca de 110 quilojoules por mol por espalhar seus elétrons. Ao fechar o anel, o ganho cai a zero. A cadeia de seis ganha cerca de 230; fechada, 460. Os níveis se movem com o fechamento."
+  />
+  <Legenda>
+    Puxe a ponta e acompanhe a <Termo id="energia-de-deslocalizacao">energia de deslocalização</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que seis e não quatro">
+    **Quatro:** o anel cria dois níveis iguais no meio, com um elétron em cada *(Atk, p. 391)*.
+
+    **Seis:** níveis em $\alpha \pm 2\beta$ e $\alpha \pm \beta$ (duas vezes); só os de baixo se enchem *(Atk, p. 391–392)*.
+
+    **Durante a dobra,** a força entre as pontas é um modelo nosso. Os extremos são os do livro.
+
+    **Contando elétrons:** [o anel que só fecha com o número certo](/organica/conjugacao-e-aromaticidade#anel).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Antes da molécula, o átomo:** [átomos multieletrônicos](/fisico-quimica/atomos-multieletronicos-spin-e-termos).
+- **Moléculas pela simetria:** [simetria](/inorganica/simetria).
+- **Uma caixa em vez de Hückel:** [partícula na caixa](/fisico-quimica/particula-na-caixa-e-tunelamento).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="estrutura-eletronica-molecular-quantica-01" numero={1} />
+<Questao id="estrutura-eletronica-molecular-quantica-02" numero={2} />
+<Questao id="estrutura-eletronica-molecular-quantica-03" numero={3} />
+<Questao id="estrutura-eletronica-molecular-quantica-04" numero={4} />
+<Questao id="estrutura-eletronica-molecular-quantica-05" numero={5} />
+
+## Referências
+
+- Atkins, P.; de Paula, J. *Physical Chemistry*, 8ª ed. (em inglês), Cap. 11, p. 362–403.
