@@ -1,0 +1,160 @@
+---
+numero: 5
+titulo: "Alcenos e adição eletrofílica"
+area: estrutura
+resumo: "A dupla ligação entrega elétrons: leve o próton ao carbono certo, veja a carga pular, feche o íon bromônio e escolha onde a água entra."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 5 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fonte: [McM] McMurry, Química Orgânica, 7ª ed., Cap. 6 (p. 186–201) e Cap. 7 (p. 215–237).
+  Números: src/data/organica-05-alquenos.json. Modelo: src/lib/organica-05-alquenos.ts.
+  Contrato: docs/contratos/organica-05-alquenos-e-adicao-eletrofilica.md.
+  DECISÕES: (1) HBr com peróxidos fica para o módulo de radicais. (2) O texto da p. 187 atribui −126 kJ/mol ao 1-buteno e a Tabela 6.2,
+  ao propeno: seguimos a tabela. (3) Perfis de energia sem escala: só a ordem dos cátions. (4) No mapa, os produtos do 1-metilciclopenteno
+  sem rendimento foram deduzidos da regra de cada reação; o exemplo do livro vem escrito ao lado.
+*/}
+
+import OndeEntraOProton from '../../components/organica-05-alquenos/OndeEntraOProton.svelte';
+import CalorDaHidrogenacao from '../../components/organica-05-alquenos/CalorDaHidrogenacao.svelte';
+import RearranjoDoCation from '../../components/organica-05-alquenos/RearranjoDoCation.svelte';
+import BromonioDuasFaces from '../../components/organica-05-alquenos/BromonioDuasFaces.svelte';
+import MesmaAguaDoisAlcoois from '../../components/organica-05-alquenos/MesmaAguaDoisAlcoois.svelte';
+import MapaDeReacoes from '../../components/organica-05-alquenos/MapaDeReacoes.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="onde-entra" titulo="Onde o próton entra?" ancora>
+  <OndeEntraOProton
+    client:visible
+    descricao="Um alceno visto de lado, com a nuvem π acima e abaixo do plano. Leve a etiqueta Cl? ao carbono da previsão, solte o H⁺ num dos dois carbonos da dupla e depois o Cl⁻ no orbital p vazio do outro. Ao lado, o gráfico de energia mostra a altura de cada caminho. Começa com o propeno; trocar um H por CH₃ dá o 2-metilpropeno."
+  />
+  <Legenda>
+    Preveja, solte o H⁺ num carbono da dupla e depois o Cl⁻. A <Termo id="adicao-eletrofilica">adição</Termo> prefere o caminho do <Termo id="carbocation">carbocátion</Termo> mais estável: é daí que sai a <Termo id="regra-de-markovnikov">regra de Markovnikov</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o cátion decide">
+    **Alcenos (ou alquenos)** têm uma ligação dupla C=C. O par da ligação π fica exposto e ataca espécies com falta de elétrons, como o H⁺.
+
+    **Estabilidade.** Terciário > secundário > primário > metila. O carbono positivo é plano, com um p vazio que recebe um pouco dos elétrons dos grupos vizinhos *(McM, p. 195–196)*.
+
+    **Estabilidade vira rapidez.** Formar o cátion é a subida mais alta. O estado de transição se parece com ele, então o que estabiliza o cátion também abaixa a barreira: é o <Termo id="postulado-de-hammond">postulado de Hammond</Termo> *(McM, p. 197–199)*.
+
+    **Sobre este desenho.** As alturas do gráfico só mostram a ordem. A regra não é “o H vai onde já há mais H”: isso é a consequência.
+
+    HBr com peróxidos segue outro caminho, por radicais, e fica para outro módulo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="calor" titulo="Qual alceno guarda mais energia?">
+  <CalorDaHidrogenacao
+    client:visible
+    descricao="Seis alcenos em cartões sobre uma prateleira. Arraste os cartões para ordenar do que guarda mais energia ao mais estável e puxe a alavanca do catalisador, à direita. Cada um desce até a linha do alcano, e o tamanho da seta é o calor liberado, em quilojoules por mol."
+  />
+  <Legenda>
+    Ordene os cartões e puxe a alavanca. Quem solta menos calor já era mais estável, e isso acompanha o número de carbonos presos à dupla.
+  </Legenda>
+  <EntendaMelhor titulo="O que essa comparação permite dizer">
+    **Cis e trans.** Os dois 2-butenos viram o mesmo butano. O cis libera 120 kJ/mol e o trans, 116: a diferença de 4 kJ/mol está toda no alceno *(McM, Tab. 6.2, p. 187)*. No cis, as duas metilas se apertam do mesmo lado.
+
+    **Outro número.** Pelo equilíbrio entre os dois, a diferença medida é 2,8 kJ/mol *(McM, p. 186)*. São experimentos diferentes, em condições diferentes.
+
+    **Cuidado.** Entre alcenos que dão alcanos diferentes, como o propeno e o 2-metil-2-buteno, a comparação mostra uma tendência, não uma medida direta.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="rearranjo" titulo="O grupo que pula">
+  <RearranjoDoCation
+    client:visible
+    descricao="Um carbocátion secundário com o p vazio desenhado. Arraste um H ou um CH₃ vizinho até o p vazio: se o novo cátion for mais estável, o grupo fica e a carga troca de lugar; se não for, ele volta. Depois solte o Cl⁻ no carbono positivo. Os dois cloretos possíveis ficam guardados embaixo. O segundo caso troca o H por CH₃."
+  />
+  <Legenda>
+    Puxe um grupo vizinho para o p vazio. No <Termo id="rearranjo-de-carbocation">rearranjo</Termo>, ele leva o par de elétrons, e a carga fica no carbono de onde saiu.
+  </Legenda>
+  <EntendaMelhor titulo="Quando esperar um rearranjo">
+    **Hidreto.** O 3-metil-1-buteno com HCl dá dois cloretos, cerca de 50 % de cada *(McM, p. 200)*.
+
+    **Metila.** No 3,3-dimetil-1-buteno, o carbono vizinho não tem H. Quem pula é um CH₃ *(McM, p. 201)*.
+
+    **A regra do salto.** Só o carbono vizinho participa, e só compensa se a carga cair num carbono com mais grupos. O cátion terc-butila, já terciário, não rearranja.
+
+    É o mesmo tipo de cátion da SN1, em [substituição e eliminação](/organica/substituicao-e-eliminacao).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="bromonio" titulo="Bromo: um lado fica fechado">
+  <BromonioDuasFaces
+    client:visible
+    descricao="Um anel de ciclopenteno em perspectiva, que gira com a alça de baixo. Leve o Br₂ até a dupla, por cima ou por baixo: forma-se o íon bromônio, que fecha essa face. Depois leve o Br⁻ ou a água até um carbono. Pela face do bromo o grupo é barrado; pela oposta, entra, e o produto é trans. Uma metila solta deixa o alceno assimétrico."
+  />
+  <Legenda>
+    Feche o <Termo id="ion-halonio-ciclico">íon bromônio</Termo> e tente entrar pelos dois lados. Só a face oposta funciona: a adição é anti, e o produto é trans. Gire o anel para conferir.
+  </Legenda>
+  <EntendaMelhor titulo="Sin, anti, cis e trans">
+    **Sin e anti** dizem como os grupos entram: pela mesma face ou por faces opostas. **Cis e trans** descrevem o produto pronto.
+
+    **Não é um cátion aberto.** Se fosse, o Br⁻ entraria pelos dois lados e daria mistura. Só o trans-1,2-dibromociclopentano aparece *(McM, p. 216–217)*.
+
+    **Com água.** Ela disputa o íon com o Br⁻ e, em excesso, ganha: forma-se a bromoidrina, com OH e Br em carbonos vizinhos *(McM, p. 219–220)*.
+
+    As faces de uma molécula são o assunto de [estereoquímica](/organica/estereoquimica).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="dois-alcoois" titulo="Mesma água, dois álcoois">
+  <MesmaAguaDoisAlcoois
+    client:visible
+    descricao="Dois béqueres com o mesmo 1-metilciclopenteno e quatro frascos embaixo: acetato de mercúrio em água, boro-hidreto de sódio, borano e peróxido de hidrogênio em base. Marque a previsão em cada anel e verta os frascos na ordem certa. Num béquer o OH fica no carbono com a metila; no outro, no vizinho, do lado oposto ao da metila."
+  />
+  <Legenda>
+    Marque onde espera o OH e verta os frascos. Com mercúrio, ele vai para o carbono mais substituído. Com a <Termo id="hidroboracao-oxidacao">hidroboração</Termo>, para o outro.
+  </Legenda>
+  <EntendaMelhor titulo="Por que os dois caminhos diferem">
+    **Mercúrio.** O íon segura os dois carbonos da dupla, e a água abre a ponte no carbono com mais grupos. O NaBH₄ troca o mercúrio por H: 92 % de 1-metilciclopentanol *(McM, p. 222)*.
+
+    **Boro.** B e H entram juntos, num estado de transição de quatro centros. O boro, volumoso, fica no carbono com menos grupos. A oxidação põe OH no lugar dele, na mesma face: 85 % de trans-2-metilciclopentanol *(McM, p. 224–225)*.
+
+    **Sem cátion livre, sem rearranjo.** Anti-Markovnikov diz em que carbono o grupo fica; não quer dizer adição anti.
+
+    **Sobre este desenho.** É um esquema das reações, não um roteiro de laboratório: sais de mercúrio e borano são perigosos. Só um dos dois enantiômeros foi desenhado.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mapa" titulo="Dez caminhos saindo da mesma dupla">
+  <MapaDeReacoes
+    client:visible
+    descricao="O 1-metilciclopenteno no centro e dez reagentes em volta. Arraste o alceno até um deles para ver o produto, com cunhas e traços mostrando as faces. Tocar num produto mostra onde cada grupo entrou, por qual face, o intermediário e a página do livro."
+  />
+  <Legenda>
+    Leve o alceno a cada reagente. Para cada caminho, responda duas perguntas: em qual carbono o grupo entra, e por qual face.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler o mapa">
+    **Cunha e traço.** A cunha vem na sua direção; o traço vai para trás da tela.
+
+    **Mesma face:** H₂ com metal, borano, peroxiácido e OsO₄. **Faces opostas:** Br₂, com ou sem água.
+
+    **Epóxido.** Em ácido aquoso ele abre e dá um diol trans; o ciclo-hexeno chega ao trans-1,2-ciclo-hexanodiol com 86 % *(McM, p. 235)*. O OsO₄ dá o diol cis.
+
+    **Ozônio.** Corta a dupla: cada carbono vira C=O. Num anel, o produto é uma cadeia aberta com as duas pontas oxidadas *(McM, p. 237)*. No desenho, a cadeia mantém a forma do anel para você ver onde ele abriu.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Faces, cunhas e enantiômeros:** [estereoquímica](/organica/estereoquimica).
+- **O carbocátion em outra reação:** [substituição e eliminação](/organica/substituicao-e-eliminacao).
+- **Setas curvas e pares de elétrons:** [estrutura e ressonância](/organica/estrutura-e-ressonancia).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="alquenos-e-adicao-eletrofilica-01" numero={1} />
+<Questao id="alquenos-e-adicao-eletrofilica-02" numero={2} />
+<Questao id="alquenos-e-adicao-eletrofilica-03" numero={3} />
+<Questao id="alquenos-e-adicao-eletrofilica-04" numero={4} />
+<Questao id="alquenos-e-adicao-eletrofilica-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed., Cap. 6, p. 186–201, e Cap. 7, p. 215–237.

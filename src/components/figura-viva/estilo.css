@@ -1,0 +1,29 @@
+.fv.bloco { display: grid; gap: var(--espaco-3); min-width: 0; }
+.fv .cena-svg { width: 100%; height: auto; max-width: 46rem; margin-inline: auto; display: block; user-select: none; -webkit-user-select: none; overflow: visible; }
+.fv .rot { font-size: 11px; fill: var(--texto-secundario); pointer-events: none; }
+.fv .rot-b { font-size: 12px; font-weight: 600; fill: var(--texto); pointer-events: none; }
+.fv .toque { fill: transparent; touch-action: none; cursor: grab; }
+.fv .toque:active { cursor: grabbing; }
+.fv .toque:focus { outline: none; }
+.fv .toque:focus-visible { outline: var(--contorno-foco, 2px) solid var(--destaque); outline-offset: -1px; }
+.fv .alca { fill: var(--destaque); stroke: var(--superficie); stroke-width: 1.5; pointer-events: none; }
+.fv .alca.vazia { fill: var(--superficie); stroke: var(--destaque); stroke-width: 2; }
+.fv .msg { margin: 0; font-size: var(--tamanho-rotulo); min-height: 3.2em; }
+.fv .recomecar { justify-self: start; min-height: 44px; padding: 0 var(--espaco-3); background: none; border: 1px solid var(--borda); border-radius: var(--raio-pilula); color: var(--texto-secundario); font: inherit; font-size: var(--tamanho-rotulo); cursor: pointer; }
+.fv .recomecar:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+@media (max-width: 520px) { .fv .rot { font-size: 13px; } .fv .rot-b { font-size: 14px; } }
+/* figura principal + gráfico que a acompanha: lado a lado no computador, gráfico embaixo no celular */
+.fv .par { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--espaco-3); align-items: center; }
+@media (max-width: 700px) { .fv .par { grid-template-columns: minmax(0, 1fr); } .fv .par .grafico { max-width: 22rem; } }
+.fv .eixo { stroke: var(--texto-secundario); stroke-width: 1.2; fill: none; }
+.fv .lig { stroke: var(--texto); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.fv .cunha { fill: var(--texto); }
+.fv .traco { stroke: var(--texto); stroke-width: 5; stroke-dasharray: 1.4 2.4; fill: none; }
+.fv .curva-e { fill: none; stroke: var(--destaque); stroke-width: 2.2; }
+.fv .lugar { fill: none; stroke: var(--destaque); stroke-width: 1.6; stroke-dasharray: 4 3; opacity: 0.35; pointer-events: none; }
+.fv .lugar.vivo { opacity: 1; stroke-width: 2.6; }
+.fv .peca { pointer-events: none; }
+.fv .peca.solta { transition: transform 0.28s ease-out; }
+.fv .bola { stroke: var(--texto); stroke-width: 1.4; }
+.fv .bola-t { font-size: 11px; font-weight: 600; fill: var(--texto); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .fv .peca.solta { transition: none; } }

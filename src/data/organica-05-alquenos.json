@@ -1,0 +1,602 @@
+{
+ "_leia": "Dados do módulo 5 de Orgânica (alquenos-e-adicao-eletrofilica). Modelo: src/lib/organica-05-alquenos.ts. Contrato: docs/contratos/organica-05-alquenos-e-adicao-eletrofilica.md.",
+ "fonte_geral": "McMurry, Química Orgânica, 7ª ed., Cap. 6, p. 186–201, e Cap. 7, p. 217–237",
+ "revisao": "ia",
+ "calores_hidrogenacao": [
+  {
+   "id": "eteno",
+   "nome": "eteno (etileno)",
+   "substituicao": 0,
+   "dH_kJ_mol": -137,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 6.2, p. 187"
+  },
+  {
+   "id": "propeno",
+   "nome": "propeno",
+   "substituicao": 1,
+   "dH_kJ_mol": -126,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 6.2, p. 187"
+  },
+  {
+   "id": "cis-2-buteno",
+   "nome": "cis-2-buteno",
+   "substituicao": 2,
+   "dH_kJ_mol": -120,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 6.2, p. 187"
+  },
+  {
+   "id": "2-metilpropeno",
+   "nome": "2-metilpropeno",
+   "substituicao": 2,
+   "dH_kJ_mol": -119,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 6.2, p. 187"
+  },
+  {
+   "id": "trans-2-buteno",
+   "nome": "trans-2-buteno",
+   "substituicao": 2,
+   "dH_kJ_mol": -116,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 6.2, p. 187"
+  },
+  {
+   "id": "2-metil-2-buteno",
+   "nome": "2-metil-2-buteno",
+   "substituicao": 3,
+   "dH_kJ_mol": -113,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 6.2, p. 187"
+  },
+  {
+   "id": "2,3-dimetil-2-buteno",
+   "nome": "2,3-dimetil-2-buteno",
+   "substituicao": 4,
+   "dH_kJ_mol": -111,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., Tab. 6.2, p. 187"
+  }
+ ],
+ "moleculas": [
+  {
+   "id": "propeno",
+   "atomos": [
+    [
+     0,
+     0
+    ],
+    [
+     20,
+     -12
+    ],
+    [
+     40,
+     0
+    ]
+   ],
+   "ligacoes": [
+    [
+     1,
+     2
+    ]
+   ],
+   "dupla": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "cis-2-buteno",
+   "atomos": [
+    [
+     0,
+     12
+    ],
+    [
+     10,
+     -6
+    ],
+    [
+     32,
+     -6
+    ],
+    [
+     42,
+     12
+    ]
+   ],
+   "ligacoes": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "dupla": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "2-metilpropeno",
+   "atomos": [
+    [
+     20,
+     -22
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     39,
+     12
+    ]
+   ],
+   "ligacoes": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "dupla": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "trans-2-buteno",
+   "atomos": [
+    [
+     0,
+     8
+    ],
+    [
+     14,
+     -6
+    ],
+    [
+     30,
+     6
+    ],
+    [
+     44,
+     -8
+    ]
+   ],
+   "ligacoes": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "dupla": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "2-metil-2-buteno",
+   "atomos": [
+    [
+     0,
+     16
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     0,
+     -16
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     42,
+     16
+    ]
+   ],
+   "ligacoes": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "dupla": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "2,3-dimetil-2-buteno",
+   "atomos": [
+    [
+     0,
+     16
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     0,
+     -16
+    ],
+    [
+     32,
+     0
+    ],
+    [
+     42,
+     16
+    ],
+    [
+     42,
+     -16
+    ]
+   ],
+   "ligacoes": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "dupla": [
+    1,
+    3
+   ]
+  }
+ ],
+ "alcenos": [
+  {
+   "id": "propeno",
+   "nome": "propeno",
+   "n": 3,
+   "ligacoes": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "dupla": [
+    1,
+    2
+   ],
+   "produtos_hcl": {
+    "2": "2-cloropropano",
+    "1": "1-cloropropano"
+   },
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 191–195"
+  },
+  {
+   "id": "2-metilpropeno",
+   "nome": "2-metilpropeno",
+   "n": 4,
+   "ligacoes": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "dupla": [
+    1,
+    2
+   ],
+   "produtos_hcl": {
+    "2": "2-cloro-2-metilpropano",
+    "1": "1-cloro-2-metilpropano"
+   },
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 195"
+  },
+  {
+   "id": "3-metil-1-buteno",
+   "nome": "3-metil-1-buteno",
+   "n": 5,
+   "ligacoes": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ]
+   ],
+   "dupla": [
+    1,
+    2
+   ],
+   "produtos_hcl": {
+    "2": "2-cloro-3-metilbutano",
+    "3": "2-cloro-2-metilbutano"
+   },
+   "proporcao": "cerca de 50 % de cada",
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 200"
+  },
+  {
+   "id": "3,3-dimetil-1-buteno",
+   "nome": "3,3-dimetil-1-buteno",
+   "n": 6,
+   "ligacoes": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     3,
+     6
+    ]
+   ],
+   "dupla": [
+    1,
+    2
+   ],
+   "produtos_hcl": {
+    "2": "2-cloro-3,3-dimetilbutano",
+    "3": "2-cloro-2,3-dimetilbutano"
+   },
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 201"
+  }
+ ],
+ "reacoes": [
+  {
+   "id": "hx",
+   "rotulo": "HCl",
+   "reagentes": [
+    "HCl"
+   ],
+   "regio": "markovnikov",
+   "estereo": "sem",
+   "intermediario": "carbocátion",
+   "rearranja": true,
+   "entra": {
+    "mais_substituido": "Cl",
+    "menos_substituido": "H"
+   },
+   "produto_do_1_metilciclopenteno": "1-cloro-1-metilciclopentano",
+   "exemplo": "1-etilciclopenteno → 1-cloro-1-etilciclopentano",
+   "rendimento_pct": null,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 191–195 (exemplo: p. 193)"
+  },
+  {
+   "id": "hidratacao",
+   "rotulo": "H₂O, H⁺",
+   "reagentes": [
+    "H₂O com ácido"
+   ],
+   "regio": "markovnikov",
+   "estereo": "sem",
+   "intermediario": "carbocátion",
+   "rearranja": true,
+   "entra": {
+    "mais_substituido": "OH",
+    "menos_substituido": "H"
+   },
+   "produto_do_1_metilciclopenteno": "1-metilciclopentanol",
+   "exemplo": "mesmo caminho do HX: o cátion mais estável recebe a água",
+   "rendimento_pct": null,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 220–221"
+  },
+  {
+   "id": "br2",
+   "rotulo": "Br₂",
+   "reagentes": [
+    "Br₂"
+   ],
+   "regio": "sem",
+   "estereo": "anti",
+   "intermediario": "íon bromônio",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "Br",
+    "menos_substituido": "Br"
+   },
+   "produto_do_1_metilciclopenteno": "trans-1,2-dibromo-1-metilciclopentano",
+   "exemplo": "ciclopenteno → trans-1,2-dibromociclopentano",
+   "rendimento_pct": null,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 217"
+  },
+  {
+   "id": "haloidrina",
+   "rotulo": "Br₂, H₂O",
+   "reagentes": [
+    "Br₂ em água"
+   ],
+   "regio": "markovnikov",
+   "estereo": "anti",
+   "intermediario": "íon bromônio",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "OH",
+    "menos_substituido": "Br"
+   },
+   "produto_do_1_metilciclopenteno": "trans-2-bromo-1-metilciclopentanol",
+   "exemplo": "a água, em excesso, chega antes do Br⁻",
+   "rendimento_pct": null,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 219–220"
+  },
+  {
+   "id": "oximercuracao",
+   "rotulo": "1. Hg(OAc)₂; 2. NaBH₄",
+   "reagentes": [
+    "Hg(OAc)₂ em água",
+    "NaBH₄"
+   ],
+   "regio": "markovnikov",
+   "estereo": "sem",
+   "intermediario": "íon mercurínio",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "OH",
+    "menos_substituido": "H"
+   },
+   "produto_do_1_metilciclopenteno": "1-metilciclopentanol",
+   "exemplo": "1-metilciclopenteno → 1-metilciclopentanol",
+   "rendimento_pct": 92,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 222"
+  },
+  {
+   "id": "hidroboracao",
+   "rotulo": "1. BH₃; 2. H₂O₂, OH⁻",
+   "reagentes": [
+    "BH₃",
+    "H₂O₂ em OH⁻"
+   ],
+   "regio": "anti-markovnikov",
+   "estereo": "sin",
+   "intermediario": "nenhum: um passo só",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "H",
+    "menos_substituido": "OH"
+   },
+   "produto_do_1_metilciclopenteno": "trans-2-metilciclopentanol",
+   "exemplo": "1-metilciclopenteno → trans-2-metilciclopentanol",
+   "rendimento_pct": 85,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 224–225"
+  },
+  {
+   "id": "hidrogenacao",
+   "rotulo": "H₂, metal",
+   "reagentes": [
+    "H₂ com Pd ou Pt"
+   ],
+   "regio": "sem",
+   "estereo": "sin",
+   "intermediario": "alceno preso ao metal",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "H",
+    "menos_substituido": "H"
+   },
+   "produto_do_1_metilciclopenteno": "metilciclopentano",
+   "exemplo": "os dois H saem da superfície do metal",
+   "rendimento_pct": null,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 231"
+  },
+  {
+   "id": "epoxidacao",
+   "rotulo": "RCO₃H",
+   "reagentes": [
+    "peroxiácido"
+   ],
+   "regio": "sem",
+   "estereo": "sin",
+   "intermediario": "nenhum: um passo só",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "O",
+    "menos_substituido": "O"
+   },
+   "produto_do_1_metilciclopenteno": "epóxido do 1-metilciclopenteno",
+   "exemplo": "em ácido aquoso, o epóxido abre e dá diol trans",
+   "rendimento_pct": null,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 234–235"
+  },
+  {
+   "id": "dihidroxilacao",
+   "rotulo": "OsO₄, NMO",
+   "reagentes": [
+    "OsO₄ catalítico com NMO"
+   ],
+   "regio": "sem",
+   "estereo": "sin",
+   "intermediario": "osmato cíclico",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "OH",
+    "menos_substituido": "OH"
+   },
+   "produto_do_1_metilciclopenteno": "cis-1-metil-1,2-ciclopentanodiol",
+   "exemplo": "1,2-dimetilciclopenteno → diol cis",
+   "rendimento_pct": 87,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 235"
+  },
+  {
+   "id": "ozonolise",
+   "rotulo": "1. O₃; 2. Zn, H⁺",
+   "reagentes": [
+    "O₃",
+    "Zn em ácido"
+   ],
+   "regio": "sem",
+   "estereo": "quebra",
+   "intermediario": "ozonídeo",
+   "rearranja": false,
+   "entra": {
+    "mais_substituido": "=O",
+    "menos_substituido": "=O"
+   },
+   "produto_do_1_metilciclopenteno": "5-oxo-hexanal",
+   "exemplo": "isopropilideno-ciclo-hexano → ciclo-hexanona e acetona",
+   "rendimento_pct": 84,
+   "fonte": "McMurry, Química Orgânica, 7ª ed., p. 237"
+  }
+ ]
+}
