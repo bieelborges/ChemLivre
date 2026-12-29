@@ -23,6 +23,8 @@ type PecaSolta = { grupo: THREE.Group; alvos?: Record<string, THREE.Object3D> };
 export interface GestoDeObjeto {
   down(e: PointerEvent): void;
   move(e: PointerEvent): void;
+  /** fim do arraste; quem define isto não abre a janela do objeto ao soltar */
+  up?(): void;
 }
 export interface Bombona { tipo: TipoResiduo; id: string; x: number; cor: string }
 export interface DadosFrasco { alvo?: string; nome: string; formula: string; pictogramas: string[]; palavra: string }
@@ -165,7 +167,8 @@ export function criarBancadaComum(container: HTMLElement, opcoes: OpcoesFabrica)
       },
       up(_e, dist) {
         if (gesto) {
-          if (dist >= 6) f.emitirToque(gesto.alvo); // o arraste também seleciona; o toque simples a fábrica já emite
+          if (gesto.g.up && dist >= 6) gesto.g.up();
+          else if (dist >= 6) f.emitirToque(gesto.alvo); // o arraste também seleciona; o toque simples a fábrica já emite
           gesto = null;
           return;
         }

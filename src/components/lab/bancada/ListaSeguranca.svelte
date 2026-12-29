@@ -37,7 +37,7 @@
 
 <details class="seguranca">
   <summary>
-    <span class="escudo" aria-hidden="true">⛑</span> Segurança ({reagentes.length} reagentes)
+    <span class="escudo" aria-hidden="true">⛑</span> Segurança ({reagentes.length} {reagentes.length === 1 ? "reagente" : "reagentes"})
     {#if confirmado}<span class="ok">✓ fichas vistas</span>{/if}
   </summary>
   <ul class="lista">

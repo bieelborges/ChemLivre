@@ -1,0 +1,253 @@
+{
+  "_leia": "Dados da bancada de recristalização da acetanilida em água, com ponto de fusão antes e depois.",
+  "fonte_geral": "CRC Handbook, 84ª ed.; roteiro público da UC Santa Cruz (CHEM 8L, Experiment 1)",
+  "revisao": "ia",
+  "literatura": {
+    "acetanilida": {
+      "M_g_mol": 135.163,
+      "PF_C": 114.35,
+      "fonte": "CRC Handbook, 84ª ed., constantes físicas de compostos orgânicos, nº 18",
+      "revisao": "ia"
+    },
+    "solubilidade": {
+      "T_C": [
+        20,
+        100
+      ],
+      "g_100mL": [
+        0.52,
+        5.5
+      ],
+      "fonte": "20 °C: CRC Handbook, 84ª ed., p. 1299 do PDF (0,52% em massa); 100 °C: UC Santa Cruz, CHEM 8L, Experiment 1: https://cpb-us-e1.wpmucdn.com/sites.ucsc.edu/dist/9/291/files/2022/10/Experiment-1-Recrystallization-of-Acetanilide.pdf",
+      "nota": "Entre os dois pontos, a curva é ilustrativa (ln S reto contra 1/T). O valor a 0 °C do roteiro (0,53) é quase igual ao de 20 °C e não foi usado.",
+      "revisao": "ia"
+    },
+    "procedimento": {
+      "texto": "menor volume de água fervente; tirar do fogo antes do carvão; funil aquecido com papel pregueado; esfriar devagar e depois no gelo; raspar o vidro se nada cristalizar; Büchner e água gelada; ponto de fusão",
+      "fonte": "UC Santa Cruz, CHEM 8L, Experiment 1: https://cpb-us-e1.wpmucdn.com/sites.ucsc.edu/dist/9/291/files/2022/10/Experiment-1-Recrystallization-of-Acetanilide.pdf",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: composição do bruto, vazão, ritmo de aquecer e esfriar, perdas e efeito de cada erro no ponto de fusão.",
+    "fonte": "escolhas do site sobre o roteiro da UC Santa Cruz",
+    "revisao": "ia",
+    "bruto_g": 5.0,
+    "acetanilida_g": 4.75,
+    "insoluvel_g": 0.15,
+    "corante_g": 0.1,
+    "carvao_g": 0.1,
+    "V_max_mL": 250,
+    "vazao_mL_s": 14,
+    "tau_s": 1.4,
+    "T_funil_quente_C": 94,
+    "T_funil_frio_C": 70,
+    "T_segura_carvao_C": 92,
+    "T_sala_C": 20,
+    "perda_fervura": 0.25,
+    "perda_manual": 0.03,
+    "lavagem_mL": 5,
+    "lavagem_quente_mL": 10,
+    "agua_no_solido": 0.6,
+    "impureza_pct": {
+      "base": 0.2,
+      "sem_carvao": 1.5,
+      "rapido": 1.2,
+      "sem_lavar": 0.8,
+      "bruto": 5.0
+    },
+    "pf": {
+      "_leia": "fim = PF − 0,6·%; largura = 0,6 + 1,2·%; úmido alarga mais 12 °C",
+      "queda_por_pct": 0.6,
+      "largura_base": 0.6,
+      "largura_por_pct": 1.2,
+      "umido": 12
+    },
+    "V_demo_mL": 103
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "papel",
+        "nome": "papel com carvão e impurezas",
+        "tratamento": "seco, em recipiente de sólidos",
+        "fonte": "UC Santa Cruz, CHEM 8L, Experiment 1: https://cpb-us-e1.wpmucdn.com/sites.ucsc.edu/dist/9/291/files/2022/10/Experiment-1-Recrystallization-of-Acetanilide.pdf",
+        "revisao": "ia"
+      },
+      {
+        "id": "mae",
+        "nome": "água-mãe com um pouco de acetanilida",
+        "tratamento": "bombona de aquosos",
+        "fonte": "destino escolhido pelo site",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Acetanilida bruta",
+        "formula": "C8H9NO",
+        "cid": 904,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/904#section=GHS-Classification",
+        "pictogramas": [
+          "GHS07"
+        ],
+        "palavra": "Atenção",
+        "frases": "H302 (nocivo se ingerido)"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/funilPregueado.ts).",
+    "revisao": "ia",
+    "carvao": {
+      "nome": "Carvão ativo",
+      "formula": "C",
+      "pictogramas": [],
+      "palavra": "",
+      "fonte": "frasco genérico",
+      "revisao": "ia"
+    },
+    "funil": {
+      "diametro_mm": 75,
+      "angulo_graus": 60,
+      "haste_mm": 45,
+      "fonte": "funil de vidro de 60°, 75 mm, genérico",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "chaleira": {
+      "altura_cm": 17,
+      "diametro_cm": 13,
+      "fonte": "chaleira elétrica genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Quente dissolve, frio devolve",
+        "curto": "Em água fervente cabem 5,5 g em 100 mL. A 20 °C, só 0,52 g.",
+        "texto": "A acetanilida se dissolve dez vezes mais na água fervente do que na água a 20 °C:\n$$S_{100} = 5{,}5\\ \\text{g/100 mL} \\qquad S_{20} = 0{,}52\\ \\text{g/100 mL}$$\nO que não cabe na água fria volta como cristal. Cada mL a mais de água leva embora um pouco do produto.",
+        "fonte": "CRC Handbook, 84ª ed.; UC Santa Cruz, CHEM 8L",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Para que serve o carvão",
+        "curto": "Prende o corante na superfície. Nunca em líquido fervendo: transborda.",
+        "texto": "O carvão ativo tem uma superfície enorme e pouco polar. As moléculas coloridas, também pouco polares, grudam nela e saem junto com o papel.\nCada grão serve de ponto de partida para bolhas de vapor. Em um líquido no ponto de ebulição, todas nascem de uma vez, e a solução sobe pelo gargalo.",
+        "fonte": "UC Santa Cruz, CHEM 8L",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Por que devagar",
+        "curto": "Cristal que cresce devagar escolhe quem entra.",
+        "texto": "Na superfície do cristal, moléculas entram e saem o tempo todo. Uma impureza não encaixa bem e volta para a água.\nSe o frio vem de repente, nascem muitos cristais pequenos ao mesmo tempo. A impureza fica presa entre eles.",
+        "fonte": "UC Santa Cruz, CHEM 8L",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "O ponto de fusão conta",
+        "curto": "Puro: funde a 114 °C, numa faixa estreita. Impuro: antes, e aos poucos.",
+        "texto": "A acetanilida pura funde a $114{,}35\\ ^\\circ\\text{C}$. Uma impureza dissolvida no sólido que funde baixa essa temperatura e alarga a faixa.\nPor isso se anotam dois números: quando aparece a primeira gota e quando some o último cristal.",
+        "fonte": "CRC Handbook, 84ª ed.; UC Santa Cruz, CHEM 8L",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-nada",
+        "tipo": "metodologia",
+        "pergunta": "A solução esfriou e nada cristalizou. O que tentar primeiro?",
+        "cenarios": [
+          {
+            "texto": "Raspar o vidro por dentro com um bastão.",
+            "correto": true,
+            "porque": "Os riscos e as lascas dão um lugar para o primeiro cristal se formar."
+          },
+          {
+            "texto": "Juntar mais água.",
+            "correto": false,
+            "porque": "Com mais água cabe mais sólido, e fica ainda mais difícil cristalizar."
+          },
+          {
+            "texto": "Jogar fora e começar de novo.",
+            "correto": false,
+            "porque": "O produto está todo ali, dissolvido. Se raspar não bastar, dá para ferver e tirar parte da água."
+          }
+        ],
+        "explicacao": "A solução estava supersaturada: tinha mais sólido do que cabe naquela temperatura, mas faltava um ponto de partida."
+      },
+      {
+        "id": "t-rend",
+        "tipo": "teoria",
+        "pergunta": "Recuperação de 60% e ponto de fusão perfeito: foi um fracasso?",
+        "cenarios": [
+          {
+            "texto": "Não. O sólido está puro, e o resto ficou na água e no papel.",
+            "correto": true,
+            "porque": "Recristalizar é trocar um pouco de massa por pureza."
+          },
+          {
+            "texto": "Sim. O certo seria recuperar 100%.",
+            "correto": false,
+            "porque": "Mesmo sem nenhum erro, a água fria segura uma parte."
+          },
+          {
+            "texto": "Sim. Com 60%, o sólido só pode estar impuro.",
+            "correto": false,
+            "porque": "Quem fala de pureza é o ponto de fusão, não a massa."
+          }
+        ],
+        "explicacao": "Massa recuperada e pureza são duas perguntas. A balança responde uma, o ponto de fusão responde a outra."
+      },
+      {
+        "id": "t-solv",
+        "tipo": "teoria",
+        "pergunta": "Qual destes solventes serve para recristalizar?",
+        "cenarios": [
+          {
+            "texto": "Um que dissolve muito a quente e pouco a frio.",
+            "correto": true,
+            "porque": "A diferença entre os dois é o que volta como cristal."
+          },
+          {
+            "texto": "Um que dissolve muito já a frio.",
+            "correto": false,
+            "porque": "O sólido ficaria na solução. Por isso o etanol puro é ruim para a acetanilida."
+          },
+          {
+            "texto": "Um que não dissolve nem fervendo.",
+            "correto": false,
+            "porque": "Sem dissolver, a impureza presa no sólido não sai."
+          }
+        ],
+        "explicacao": "Com a água, a acetanilida passa de 5,5 para 0,52 g em 100 mL. É essa queda que trabalha por você."
+      }
+    ]
+  }
+}

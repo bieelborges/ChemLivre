@@ -1,0 +1,36 @@
+---
+// recristalizacao-acetanilida.astro — bancada de Orgânica: recristalização em água, com ponto de fusão antes e depois.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaRecristalizacao from '../../components/lab/bancada/BancadaRecristalizacao.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Recristalização da acetanilida" descricao="Dissolva a quente, filtre, deixe cristalizar e prove pelo ponto de fusão que o sólido ficou puro.">
+  <div class="container pagina">
+  <h1>Recristalização da acetanilida</h1>
+  <p class="texto">Um sólido bege, que funde antes da hora, sai do frasco em cristais brancos. Nenhuma ligação muda: só a água, a temperatura e um pouco de paciência.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaRecristalizacao client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/recristalizacao-acetanilida.json</code> (<code>revisao: ia</code>): ponto de fusão e solubilidade a 20 °C do CRC Handbook (84ª ed.); solubilidade a 100 °C e procedimento do roteiro da UC Santa Cruz (CHEM 8L, Experiment 1). A curva entre os dois pontos, as perdas e o efeito das impurezas na fusão são simulados, com valores escolhidos pelo site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>
