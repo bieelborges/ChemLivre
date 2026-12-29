@@ -1,0 +1,116 @@
+[
+  {
+    "id": "bancada-medidas-q01",
+    "tipo": "multipla",
+    "modulo": "materia-medidas-e-seguranca",
+    "enunciado": "Um cilindro de 54,0137 g faz o nível de uma proveta subir de 25,0 para 31,9 mL. Como a densidade deve ser escrita?",
+    "alternativas": [
+      {
+        "texto": "7,8 g/mL",
+        "correta": true,
+        "porque": "31,9 − 25,0 = 6,9 mL, com dois algarismos. A divisão herda o número de algarismos do fator mais pobre."
+      },
+      {
+        "texto": "7,83 g/mL",
+        "correta": false,
+        "porque": "As leituras têm três algarismos, mas a diferença entre elas tem só dois: 6,9 mL."
+      },
+      {
+        "texto": "7,82807 g/mL",
+        "correta": false,
+        "porque": "Seis algarismos é o que a massa tem. O volume não acompanha."
+      },
+      {
+        "texto": "8 g/mL",
+        "correta": false,
+        "porque": "Arredondou demais: 6,9 mL permite dois algarismos."
+      }
+    ],
+    "dicas": [
+      "Faça primeiro a subtração. Quantas casas decimais ela tem?",
+      "Quantos algarismos significativos há em 6,9?"
+    ],
+    "resolucao": "ΔV = 6,9 mL (uma casa, dois algarismos). ρ = 54,0137/6,9 = 7,828…, escrito 7,8 g/mL. Compatível com o ferro, 7,87 g/cm³.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 36–43 e 52; CRC Handbook, 84ª ed., p. 12-219"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-medidas-q02",
+    "tipo": "multipla",
+    "modulo": "materia-medidas-e-seguranca",
+    "enunciado": "Uma pessoa mede três vezes o volume de um líquido, sempre olhando o menisco de cima, e obtém 25,7; 25,7 e 25,6 mL. O valor verdadeiro é 25,0 mL. Como descrever o resultado?",
+    "alternativas": [
+      {
+        "texto": "Preciso, mas pouco exato.",
+        "correta": true,
+        "porque": "As medidas concordam entre si e estão todas deslocadas para o mesmo lado: o erro é sistemático."
+      },
+      {
+        "texto": "Exato, mas pouco preciso.",
+        "correta": false,
+        "porque": "É o contrário: elas estão juntas, e longe do valor verdadeiro."
+      },
+      {
+        "texto": "Exato e preciso.",
+        "correta": false,
+        "porque": "A concordância entre as medidas não garante que estejam perto do valor verdadeiro."
+      },
+      {
+        "texto": "Nem exato nem preciso.",
+        "correta": false,
+        "porque": "A precisão é boa: as medidas diferem em 0,1 mL."
+      }
+    ],
+    "dicas": [
+      "As três medidas concordam entre si?",
+      "A média está perto de 25,0?"
+    ],
+    "resolucao": "Espalhamento de 0,1 mL: preciso. Desvio de cerca de 0,7 mL, sempre para cima: pouco exato. A paralaxe se repete igual, e repetir a medida não a corrige.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 36–43 e 52"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-medidas-q03",
+    "tipo": "multipla",
+    "modulo": "materia-medidas-e-seguranca",
+    "enunciado": "Um cilindro de metal é mergulhado na proveta com uma bolha de ar presa a ele. O que acontece com a densidade calculada?",
+    "alternativas": [
+      {
+        "texto": "Sai menor que a verdadeira.",
+        "correta": true,
+        "porque": "A bolha também desloca água: o volume lido fica maior, e a massa quase não muda. Dividir por mais dá menos."
+      },
+      {
+        "texto": "Sai maior que a verdadeira.",
+        "correta": false,
+        "porque": "Isso aconteceria se o volume lido fosse menor, como quando água respinga para fora."
+      },
+      {
+        "texto": "Não muda, porque o ar quase não tem massa.",
+        "correta": false,
+        "porque": "O ar pesa pouco, mas ocupa lugar. É o volume que sai errado."
+      },
+      {
+        "texto": "Fica igual à do ar.",
+        "correta": false,
+        "porque": "A bolha é pequena perto do cilindro: ela só desloca um pouco o resultado."
+      }
+    ],
+    "dicas": [
+      "A bolha muda a massa ou o volume?",
+      "ρ = m/V: o que faz um V maior?"
+    ],
+    "resolucao": "O nível sobe pelo metal e pela bolha. Com V maior e m igual, ρ = m/V sai menor. Bater de leve na proveta solta a bolha.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 36–43 e 52"
+    },
+    "revisao": "ia"
+  }
+]

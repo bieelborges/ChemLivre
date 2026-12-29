@@ -61,6 +61,7 @@ export const gruposLaboratorio = [
     bancadas: [
       { slug: 'precipitacao-condutividade', fig: 'bureta', titulo: 'Precipitação e condutividade', resumo: 'Junte ácido e base e veja a lâmpada apagar.', usa: 'Condutivímetro, bureta', emBreve: true },
       { slug: 'ciclo-do-cobre', fig: 'sintese', titulo: 'Ciclo do cobre', resumo: 'O cobre some, fica azul, vira pó preto e volta: quanto você recupera?', usa: 'Capela, chapa, balança', emBreve: true },
+      { slug: 'medidas-e-densidade', fig: 'bureta', titulo: 'Medidas e densidade', resumo: 'Três cilindros, quase a mesma massa: descubra o metal lendo o menisco na altura certa.', usa: 'Pipeta, proveta, balança', emBreve: true },
     ],
   },
 ];

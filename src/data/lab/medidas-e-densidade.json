@@ -1,0 +1,319 @@
+{
+  "_leia": "Dados da bancada de medidas, algarismos significativos e densidade.",
+  "fonte_geral": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 36–43 e 52; CRC Handbook of Chemistry and Physics, 84ª ed., p. 6-5 e 12-219; roteiro de comparação: Skyline College, Chemistry 410, LibreTexts: https://chem.libretexts.org/Courses/Skyline_College/Chemistry_410%3A_Chemistry_for_Health_Sciences_Laboratory_Manual/02%3A_Density_of_Liquids_and_Solids",
+  "revisao": "ia",
+  "literatura": {
+    "agua": {
+      "T_C": 20,
+      "rho": 0.9982063,
+      "rho_25": 0.997048,
+      "unidade": "g/mL",
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 6-5",
+      "revisao": "ia"
+    },
+    "metais": [
+      {
+        "id": "Fe",
+        "nome": "Ferro",
+        "rho": 7.87
+      },
+      {
+        "id": "Al",
+        "nome": "Alumínio",
+        "rho": 2.7
+      },
+      {
+        "id": "Cu",
+        "nome": "Cobre",
+        "rho": 8.96
+      }
+    ],
+    "metais_fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 12-219",
+    "rede": [
+      {
+        "id": "Al",
+        "a_pm": 404.9,
+        "M": 26.98,
+        "Z": 4,
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 4-157 (a) e 12-219 (M)",
+        "revisao": "ia"
+      },
+      {
+        "id": "Cu",
+        "a_pm": 361.5,
+        "M": 63.55,
+        "Z": 4,
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 4-158 (a) e 12-219 (M)",
+        "revisao": "ia"
+      }
+    ],
+    "vidrarias": [
+      {
+        "id": "bequer",
+        "nome": "Béquer",
+        "tol_mL": 0.5,
+        "casas": 0,
+        "nota": "±5% do volume. Valor de catálogo de béquer graduado de 50 mL; muitos fabricantes só dizem 'aproximado'.",
+        "fonte": "Bel-Art, béquer Griffin de 50 mL (catálogo Fisher Scientific): https://www.fishersci.com/shop/products/bel-art-scienceware-graduated-low-form-griffin-beakers-2/16800550",
+        "revisao": "ia"
+      },
+      {
+        "id": "proveta",
+        "nome": "Proveta",
+        "tol_mL": 0.1,
+        "casas": 1,
+        "nota": "Proveta de 10 mL, classe A.",
+        "fonte": "DIN EN ISO 4788, citada no catálogo Fisher Scientific: https://www.fishersci.com/shop/products/graduated-measuring-cylinder/S24502",
+        "revisao": "ia"
+      },
+      {
+        "id": "pipeta",
+        "nome": "Pipeta volumétrica",
+        "tol_mL": 0.02,
+        "casas": 2,
+        "nota": "Pipeta de 10 mL, classe A.",
+        "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., p. 40",
+        "revisao": "ia"
+      }
+    ],
+    "algarismos": {
+      "nota": "Na soma e na subtração valem as casas decimais; na multiplicação e na divisão, o número de algarismos.",
+      "fonte": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 36–43",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: massas dos cilindros, desvios de cada transferência (sempre dentro da tolerância da vidraria), volume da bolha e do respingo, distância dos olhos.",
+    "fonte": "escolhas do site",
+    "revisao": "ia",
+    "massa_bequer_g": 47.3182,
+    "desvios": [
+      [
+        -0.85,
+        0.7,
+        0.35
+      ],
+      [
+        0.8,
+        -0.75,
+        0.2
+      ],
+      [
+        0.3,
+        0.9,
+        -0.8
+      ],
+      [
+        -0.4,
+        -0.9,
+        0.8
+      ]
+    ],
+    "cilindros": [
+      {
+        "id": "A",
+        "metal": "Fe",
+        "massa_g": 54.0137
+      },
+      {
+        "id": "B",
+        "metal": "Al",
+        "massa_g": 54.0261
+      },
+      {
+        "id": "C",
+        "metal": "Cu",
+        "massa_g": 53.9718
+      }
+    ],
+    "niveis_mL": [
+      [
+        25.0,
+        24.4,
+        25.6
+      ],
+      [
+        24.7,
+        25.2,
+        24.1
+      ],
+      [
+        25.3,
+        24.6,
+        25.1
+      ]
+    ],
+    "bolha_mL": 0.6,
+    "respingo_mL": 1.3,
+    "raio_proveta_cm": 1.1,
+    "distancia_olho_cm": 25,
+    "olho_max_cm": 6,
+    "olho_ok_cm": 0.4,
+    "inclina_min": 25
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "agua",
+        "nome": "água destilada que só tocou vidro e metal limpo",
+        "tratamento": "pia",
+        "fonte": "escolha do site: água sem reagente",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças novas em pecasMedidas.ts: proveta com menisco, pipeta volumétrica no suporte, cilindros de metal.",
+    "revisao": "ia",
+    "bequer_50": {
+      "diametro_mm": 42,
+      "altura_max_mm": 62,
+      "parede_min_mm": 0.8,
+      "fonte": "ISO 3819 (béquer forma baixa, 50 mL: Ø 42 × 62 mm)",
+      "revisao": "ia"
+    },
+    "bequer_100": {
+      "diametro_mm": 50,
+      "altura_max_mm": 70,
+      "parede_min_mm": 1.0,
+      "fonte": "ISO 3819 (béquer forma baixa, 100 mL: Ø 50 × 70 mm)",
+      "revisao": "ia"
+    },
+    "bequer_250": {
+      "diametro_mm": 70,
+      "altura_max_mm": 95,
+      "parede_min_mm": 1.2,
+      "fonte": "ISO 3819 (béquer forma baixa, 250 mL: Ø 70 × 95 mm)",
+      "revisao": "ia"
+    },
+    "proveta": {
+      "nota": "Proveta de 50 mL, diâmetro interno 2,2 cm: a altura da escala sai da geometria.",
+      "proporcao_aproximada": true,
+      "fonte": "geometria do cilindro",
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Exato ou preciso?",
+        "curto": "Preciso: pontos juntos. Exato: pontos em volta do valor certo.",
+        "texto": "**Precisão** é a concordância entre as repetições. **Exatidão** é a proximidade do valor verdadeiro. Um resultado pode ter uma e não ter a outra: repetir muitas vezes mostra a precisão, mas não corrige um erro que se repete igual.",
+        "fonte": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 36–43",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Como ler o menisco",
+        "curto": "Olho na altura do fundo da curva.",
+        "texto": "A água molha o vidro e sobe na borda. Lê-se o **fundo** da curva, com os olhos na mesma altura.\n\nDe cima, o olhar cruza a escala acima do líquido e a leitura sai maior. De baixo, sai menor. Isso é **paralaxe**. Quando as voltas da escala viram linhas retas, o olho está no lugar.",
+        "fonte": "geometria da visada (conta do site)",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Quantos algarismos?",
+        "curto": "Soma: casas decimais. Divisão: número de algarismos.",
+        "texto": "Anote todos os algarismos certos e **um** estimado.\n\n- Soma e subtração: vale a parcela com menos **casas decimais**. $31{,}9 - 25{,}0 = 6{,}9$ mL.\n- Multiplicação e divisão: vale o fator com menos **algarismos**. $54{,}0137 \\div 6{,}9 = 7{,}8$ g/mL.\n\nA balança deu seis algarismos. A proveta deixou dois.",
+        "fonte": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 36–43",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Densidade e temperatura",
+        "curto": "A água a 20 °C: 0,9982 g/mL. A 25 °C: 0,9970.",
+        "texto": "$$\\rho = \\dfrac{m}{V}$$\nA razão não depende do tamanho da amostra: por isso identifica o material. Mas depende da temperatura. De 20 para 25 °C, a água passa de 0,9982 para 0,9970 g/mL. É pouco: só a pipeta e a balança percebem.",
+        "fonte": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 52; CRC Handbook of Chemistry and Physics, 84ª ed., p. 6-5",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-parcela",
+        "tipo": "teoria",
+        "pergunta": "Quem limita os algarismos da densidade do metal?",
+        "cenarios": [
+          {
+            "texto": "O volume.",
+            "correto": true,
+            "porque": "A massa tem seis algarismos. O volume é a diferença de duas leituras com uma casa: sobram dois ou três."
+          },
+          {
+            "texto": "A massa.",
+            "correto": false,
+            "porque": "A balança lê décimos de miligrama em 54 g. Ela é a parte mais segura da conta."
+          },
+          {
+            "texto": "A calculadora.",
+            "correto": false,
+            "porque": "Ela mostra dez algarismos, mas não mede nada. Quem decide é o instrumento."
+          }
+        ],
+        "explicacao": "Para melhorar o resultado, troque a proveta, não a balança. Ou use um cilindro maior."
+      },
+      {
+        "id": "t-quente",
+        "tipo": "teoria",
+        "pergunta": "E se a água estiver morna e você usar a densidade de 20 °C?",
+        "cenarios": [
+          {
+            "texto": "O volume calculado sai um pouco menor que o real.",
+            "correto": true,
+            "porque": "Água morna é menos densa: a mesma massa ocupa mais volume. Dividir por uma densidade alta demais dá volume de menos."
+          },
+          {
+            "texto": "O volume calculado sai maior.",
+            "correto": false,
+            "porque": "Dividir por um número maior dá resultado menor."
+          },
+          {
+            "texto": "A massa medida muda, e o volume não.",
+            "correto": false,
+            "porque": "A massa daquela porção é a mesma. O que muda é o espaço que ela ocupa."
+          }
+        ],
+        "explicacao": "O erro se repete igual em todas as medidas: o resultado fica preciso e errado."
+      },
+      {
+        "id": "m-tara",
+        "tipo": "metodologia",
+        "pergunta": "Três resultados quase iguais, todos longe do valor certo. O que houve?",
+        "cenarios": [
+          {
+            "texto": "Um erro que se repete, como ler sempre o menisco de cima.",
+            "correto": true,
+            "porque": "Ele empurra todas as medidas para o mesmo lado. Repetir não o revela; comparar com uma referência, sim."
+          },
+          {
+            "texto": "Pouco cuidado, cada vez de um jeito.",
+            "correto": false,
+            "porque": "Isso espalharia os resultados. Aqui eles estão juntos."
+          },
+          {
+            "texto": "Poucas repetições.",
+            "correto": false,
+            "porque": "Mais repetições dariam o mesmo valor errado, com mais certeza."
+          }
+        ],
+        "explicacao": "Espalhamento é erro aleatório. Deslocamento é erro sistemático."
+      }
+    ]
+  }
+}

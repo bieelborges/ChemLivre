@@ -33,8 +33,8 @@ _5. Funil de separação e cuba de cromatografia (vêm da extração ácido-base
 - [x] Orgânica: esterificação de Fischer (acetato de isoamila), 28/12 (`docs/arquivo/briefings/bancada-organica-esterificacao-de-fischer.md`)
 
 _6. Proveta e leitura de volume (novo: proveta e, depois, o tubo de coleta de gás)_
-- [~] (em andamento no terminal, 28/12) Química Geral: medidas, algarismos significativos e densidade (`docs/briefings/bancada-quimica-geral-medidas-e-densidade.md`)
-- [ ] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂) (fontes conferidas em 28/12, falta construir) (`docs/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
+- [x] Química Geral: medidas, algarismos significativos e densidade, 28/12 (`docs/arquivo/briefings/bancada-quimica-geral-medidas-e-densidade.md`)
+- [~] (em andamento no terminal, 28/12) Química Geral: volume molar de gás (Mg + HCl com coleta de H₂) (fontes conferidas em 28/12, falta construir) (`docs/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
 
 _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e espectroscópio)_
 - [ ] Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)

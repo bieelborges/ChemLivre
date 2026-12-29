@@ -1,0 +1,36 @@
+---
+// medidas-e-densidade.astro — bancada de Química Geral: medidas, algarismos significativos e densidade.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaMedidas from '../../components/lab/bancada/BancadaMedidas.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Medidas, algarismos significativos e densidade" descricao="Compare béquer, proveta e pipeta, leia o menisco na altura certa e descubra o metal de três cilindros pela densidade.">
+  <div class="container pagina">
+  <h1>Medidas, algarismos significativos e densidade</h1>
+  <p class="texto">Três cilindros têm quase a mesma massa e são de metais diferentes. Descubra em qual vidraria confiar, leia o nível da água na altura certa e dê nome a cada um.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaMedidas client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/medidas-e-densidade.json</code> (<code>revisao: ia</code>): densidades e células do CRC Handbook, 84ª ed., p. 4-157, 4-158, 6-5 e 12-219; algarismos e densidade em Russell, Química Geral, vol. 1, p. 36–43 e 52; tolerância da pipeta em Skoog, 8ª ed., p. 40; da <a href="https://www.fishersci.com/shop/products/graduated-measuring-cylinder/S24502" rel="noopener">proveta</a> e do <a href="https://www.fishersci.com/shop/products/bel-art-scienceware-graduated-low-form-griffin-beakers-2/16800550" rel="noopener">béquer</a> em catálogo; roteiro de comparação do <a href="https://chem.libretexts.org/Courses/Skyline_College/Chemistry_410%3A_Chemistry_for_Health_Sciences_Laboratory_Manual/02%3A_Density_of_Liquids_and_Solids" rel="noopener">Skyline College</a> (LibreTexts). Os desvios, a bolha e o respingo são simulados.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>
