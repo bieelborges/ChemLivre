@@ -1,0 +1,154 @@
+---
+numero: 10
+titulo: "Lipídeos, nitrogênio e integração"
+area: acidos
+resumo: "Corte uma gordura de dois em dois carbonos, troque o passaporte dela, passe o nitrogênio de mão em mão, monte ureia, controle o açúcar do sangue e veja a despensa do corpo esvaziar."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 10 da trilha Bioquímica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Leh] Lehninger, Principios de Bioquímica, 7ª ed. em espanhol, Cap. 17, p. 650–668; Cap. 18, p. 677–688; Cap. 23, p. 920–930, lidas em 29/12/2026.
+  Números: src/data/bioquimica-10-lipideos-nitrogenio-e-integracao.json. Modelo: src/lib/bioquimica-10-lipideos-nitrogenio-e-integracao.ts. Contrato e decisões: docs/contratos/bioquimica-10-lipideos-nitrogenio-e-integracao.md.
+*/}
+
+import CorteDeDoisEmDois from '../../components/bioquimica-10-lipideos-nitrogenio-e-integracao/CorteDeDoisEmDois.svelte';
+import PassaporteCarnitina from '../../components/bioquimica-10-lipideos-nitrogenio-e-integracao/PassaporteCarnitina.svelte';
+import GanchoDeNitrogenio from '../../components/bioquimica-10-lipideos-nitrogenio-e-integracao/GanchoDeNitrogenio.svelte';
+import MontarUreia from '../../components/bioquimica-10-lipideos-nitrogenio-e-integracao/MontarUreia.svelte';
+import DoisHormonios from '../../components/bioquimica-10-lipideos-nitrogenio-e-integracao/DoisHormonios.svelte';
+import DespensaDoCorpo from '../../components/bioquimica-10-lipideos-nitrogenio-e-integracao/DespensaDoCorpo.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="cortes" titulo="Cortes de dois em dois" ancora>
+  <CorteDeDoisEmDois
+    client:visible
+    descricao="Uma cadeia de 16 carbonos presa ao CoA, com o carbono 3 marcado. Quatro ajudantes agem nele em ordem: FAD cria uma dupla, a água põe um OH, o NAD⁺ faz um C=O e o CoA corta. Sete cortes dão oito acetil-CoA e 108 ATP."
+  />
+  <Legenda>
+    Faça o primeiro corte à mão, depois puxe. É a <Termo id="beta-oxidacao">β-oxidação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Preparar para quebrar">
+    **O truque.** Uma ligação entre CH₂ é teimosa; com um C=O de cada lado, cede *(Leh, p. 654)*.
+
+    **Química conhecida.** O enxofre do CoA ataca uma carbonila, como em [aldeídos e cetonas](/organica/aldeidos-e-cetonas-adicao-nucleofilica).
+
+    **A conta.** 7 × 4 + 8 × 10 = 108 ATP; ativar a gordura custou o equivalente a 2 *(Leh, p. 651, 655 e 657)*.
+
+    **Urso em hibernação** vive meses só disso, e ainda tira água da gordura *(Leh, p. 656)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="passaporte" titulo="O passaporte">
+  <PassaporteCarnitina
+    client:visible
+    descricao="Um ácido graxo preso ao CoA não atravessa a membrana da mitocôndria. Trocando o CoA por carnitina, passa pela porta e lá dentro recebe outro CoA. Numa segunda rodada, o malonil-CoA ocupa a enzima da troca e nada mais entra."
+  />
+  <Legenda>
+    Leve a cadeia para dentro. É a <Termo id="lancadeira-da-carnitina">lançadeira da carnitina</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma trava, duas vias">
+    **Só os longos** precisam: com 12 carbonos ou menos, entram sem ajuda *(Leh, p. 650)*.
+
+    **O passo lento** da queima de gordura é essa entrada *(Leh, p. 652)*.
+
+    **Malonil-CoA** é a primeira peça da fabricação de gordura. Bloqueando a porta, evita fazer e queimar ao mesmo tempo *(Leh, p. 652)*.
+
+    **Membranas:** [transporte biológico](/bioquimica/lipideos-membranas-e-transporte-biologico).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="gancho" titulo="O gancho de nitrogênio">
+  <GanchoDeNitrogenio
+    client:visible
+    descricao="Uma enzima com um gancho, o PLP. A alanina deixa ali o NH₂ e sai como piruvato; o gancho cheio recusa outro aminoácido até o α-cetoglutarato levar o NH₂ e virar glutamato. O mesmo vale para o aspartato, que sai como oxaloacetato."
+  />
+  <Legenda>
+    Colha dois nitrogênios. É a <Termo id="transaminacao">transaminação</Termo>, com o <Termo id="piridoxal-fosfato">PLP</Termo> de gancho.
+  </Legenda>
+  <EntendaMelhor titulo="Por que um gancho">
+    **Base de Schiff.** O NH₂ se prende por uma [imina](/organica/aldeidos-e-cetonas-adicao-nucleofilica#imina), e o anel do PLP acolhe o par de elétrons *(Leh, p. 678–679)*.
+
+    **Vai e volta.** A constante é cerca de 1: quem decide é a sobra de cada lado *(Leh, p. 677)*.
+
+    **No hospital.** Essas enzimas vazam de fígado e coração feridos; medi-las no sangue ajuda no diagnóstico *(Leh, p. 686)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ureia" titulo="Montar ureia">
+  <MontarUreia
+    client:visible
+    descricao="A ornitina é um braço com um nitrogênio na ponta. Recebe um carbono com o nitrogênio da amônia, depois o nitrogênio do aspartato, cujo resto sai como fumarato. A água solta a ureia, e a ornitina fica livre. O custo é de quatro fosfatos de alta energia."
+  />
+  <Legenda>
+    Monte uma ureia. É o <Termo id="ciclo-da-ureia">ciclo da ureia</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Tirar o veneno">
+    **Amônia** em excesso atinge o cérebro *(Leh, p. 681)*. A ureia é neutra e se dissolve bem.
+
+    **Parte do custo volta.** O fumarato segue ao ciclo do ácido cítrico e rende um NADH, até 2,5 ATP *(Leh, p. 686)*.
+
+    **Aqui resumido:** entre citrulina e arginina há um passo a mais, em que o aspartato entra inteiro *(Leh, p. 684)*.
+
+    **Encontro de ciclos:** [ciclo do ácido cítrico](/bioquimica/ciclo-do-acido-citrico-e-fosforilacao-oxidativa#ciclo).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="hormonios" titulo="Dois hormônios">
+  <DoisHormonios
+    client:visible
+    descricao="Um vaso mostra a glicose do sangue, com a faixa normal marcada. A refeição a eleva; as horas sem comer a abaixam. A insulina abre músculo e gordura e faz o fígado guardar; o glucagon faz o fígado soltar glicose. O hormônio trocado piora o quadro."
+  />
+  <Legenda>
+    Conserte uma alta e uma baixa. <Termo id="insulina">Insulina</Termo> guarda, <Termo id="glucagon">glucagon</Termo> solta.
+  </Legenda>
+  <EntendaMelhor titulo="Um sinal, muitos órgãos">
+    **Faixa:** 60 a 90 mg por 100 mL de sangue; a 40, risco grave *(Leh, p. 922)*.
+
+    **O músculo não ouve o glucagon como o fígado:** quem o apressa é a adrenalina *(Leh, p. 929)*.
+
+    **Diabetes** sem tratamento parece jejum com o sangue cheio de açúcar *(Leh, p. 928)*.
+
+    **Modelo por degraus,** só para mostrar o sentido. Dentro do fígado: [o fígado decide](/bioquimica/glicolise-gliconeogenese-e-pentoses#figado).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="despensa" titulo="A despensa do corpo">
+  <DespensaDoCorpo
+    client:visible
+    descricao="Três potes: glicogênio com 900 quilocalorias, proteína com 24 mil e gordura com 140 mil, de um homem de 70 quilos. O glicogênio acaba em cerca de meio dia; a gordura dura uns três meses. O cérebro troca parte da glicose por corpos cetônicos."
+  />
+  <Legenda>
+    Arraste o tempo. No jejum, o fígado fabrica <Termo id="corpos-cetonicos">corpos cetônicos</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Contas do jejum">
+    **Reservas** de um homem de 70 kg, e a duração de três meses *(Leh, p. 927–929)*.
+
+    **Gasto do modelo:** cerca de 1 700 kcal por dia, 90% da gordura, ajustado a esses três meses. A espessura das setas é ilustrativa.
+
+    **Por que cetônicos?** O oxaloacetato vai virar glicose, o ciclo desacelera, e o acetil-CoA sobra *(Leh, p. 668)*.
+
+    **Não é receita de dieta.** Excesso acidifica o sangue; no diabetes pode levar ao coma *(Leh, p. 668)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **De onde vem o ATP:** [cadeia e motor](/bioquimica/ciclo-do-acido-citrico-e-fosforilacao-oxidativa#motor).
+- **Que é uma gordura:** [lipídeos](/bioquimica/lipideos-membranas-e-transporte-biologico).
+- **Aspirina e outros ésteres:** [ácidos carboxílicos e derivados](/organica/acidos-carboxilicos-e-derivados-acilicos).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="metabolismo-de-lipideos-nitrogenio-e-integracao-01" numero={1} />
+<Questao id="metabolismo-de-lipideos-nitrogenio-e-integracao-02" numero={2} />
+<Questao id="metabolismo-de-lipideos-nitrogenio-e-integracao-03" numero={3} />
+<Questao id="metabolismo-de-lipideos-nitrogenio-e-integracao-04" numero={4} />
+<Questao id="metabolismo-de-lipideos-nitrogenio-e-integracao-05" numero={5} />
+
+## Referências
+
+- Nelson e Cox, *Principios de Bioquímica de Lehninger*, 7ª ed. (em espanhol), Cap. 17, p. 650–668; Cap. 18, p. 677–688; Cap. 23, p. 920–930.
