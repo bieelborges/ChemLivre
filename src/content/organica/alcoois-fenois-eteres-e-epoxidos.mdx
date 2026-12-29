@@ -1,0 +1,158 @@
+---
+numero: 9
+titulo: "Álcoois, fenóis, éteres e epóxidos"
+area: estrutura
+resumo: "Abra um anel de três pontas pelo lado certo, separe compostos num funil pelo pH, vire um carbono uma ou duas vezes, oxide três álcoois, corte um éter no papel e vista um íon com uma coroa."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 9 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Cap. 17, p. 599–637, e Cap. 18, p. 652–676, lidas em 29/12/2026.
+  Números: src/data/organica-09-alcoois-e-epoxidos.json. Modelo: src/lib/organica-09-alcoois-e-epoxidos.ts. Contrato e decisões: docs/contratos/organica-09-alcoois-e-epoxidos.md.
+*/}
+
+import AbrirEpoxido from '../../components/organica-09-alcoois-e-epoxidos/AbrirEpoxido.svelte';
+import FunilDeSeparacao from '../../components/organica-09-alcoois-e-epoxidos/FunilDeSeparacao.svelte';
+import GuardaChuva from '../../components/organica-09-alcoois-e-epoxidos/GuardaChuva.svelte';
+import OxidarAlcool from '../../components/organica-09-alcoois-e-epoxidos/OxidarAlcool.svelte';
+import CortarOEter from '../../components/organica-09-alcoois-e-epoxidos/CortarOEter.svelte';
+import CoroaDoIon from '../../components/organica-09-alcoois-e-epoxidos/CoroaDoIon.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="epoxido" titulo="Abrir o anel de três pontas" ancora>
+  <AbrirEpoxido
+    client:visible
+    descricao="Um anel de três pontas com oxigênio em cima e dois carbonos embaixo. Leve cloreto, em meio ácido, ou etóxido até as costas de um dos carbonos. O anel abre, o oxigênio fica no outro carbono e uma barra mostra quanto do produto vem de cada lado."
+  />
+  <Legenda>
+    Ataque o <Termo id="epoxido">epóxido</Termo> nos dois meios e nos dois substratos. A <Termo id="abertura-de-epoxido">abertura</Termo> vem sempre por trás; o meio decide em qual carbono.
+  </Legenda>
+  <EntendaMelhor titulo="Ácido contra base">
+    **Em base.** S<sub>N</sub>2 comum: vence o carbono menos cercado. O 1,2-epoxipropano com etóxido dá só ataque no CH₂ *(McM, p. 665)*.
+
+    **Em ácido.** O oxigênio protonado puxa elétrons, e o carbono terciário aguenta melhor a carga: 60% contra 40% *(McM, p. 663)*. Sem carbono terciário, 90% no CH₂.
+
+    **Sempre anti.** Num anel de seis, os dois grupos saem em lados opostos *(McM, p. 662)*.
+
+    **Sobre este desenho.** As proporções são de HCl em éter. Em base, 0 e 100 querem dizer “só esse produto foi relatado”.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="funil" titulo="Separar no funil">
+  <FunilDeSeparacao
+    client:visible
+    descricao="Um funil de separação com éter em cima e água embaixo. Bolinhas de três compostos estão no éter: p-nitrofenol, fenol e um álcool. Ao subir o pH, o p-nitrofenol desce primeiro, depois o fenol. O álcool fica no éter até o fim."
+  />
+  <Legenda>
+    Suba o pH e veja quem desce. Um <Termo id="fenol">fenol</Termo> cede o próton à soda; um álcool, não.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o fenol é mais ácido">
+    **O ânion tem para onde ir.** No fenóxido, a carga se espalha pelo anel, como em [ressonância](/organica/estrutura-e-ressonancia) *(McM, p. 604–605)*.
+
+    **Valores de pK<sub>a</sub>.** p-nitrofenol 7,15; fenol 9,89; etanol 16,0; terc-butanol 18,0 *(McM, p. 604)*.
+
+    **Para tirar o H de um álcool** usa-se NaH ou sódio, e forma-se um <Termo id="alcoxido">alcóxido</Termo>.
+
+    **Sobre este desenho.** Supõe-se que a forma neutra fica toda no éter e o ânion, todo na água.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tosilato" titulo="Uma ou duas viradas">
+  <GuardaChuva
+    client:visible
+    descricao="Um carbono com três braços e um grupo OH. Leve reagentes até ele. O etóxido sozinho não faz nada. O cloreto de tosila troca o OH por OTos sem virar o carbono. O tribrometo de fósforo vira o carbono como um guarda-chuva. Depois o etóxido vira de novo."
+  />
+  <Legenda>
+    Chegue ao éter pelos dois caminhos. O <Termo id="tosilato">tosilato</Termo> dá uma virada só; o brometo, duas.
+  </Legenda>
+  <EntendaMelhor titulo="Contar inversões">
+    **OH não sai.** Sairia como hidróxido, uma base forte. É preciso transformá-lo antes *(McM, p. 618)*.
+
+    **Tosilato.** Só a ligação O–H se rompe; o carbono fica quieto *(McM, p. 618)*.
+
+    **PBr₃ e SOCl₂.** Dão haletos por S<sub>N</sub>2, com inversão *(McM, p. 618)*.
+
+    **Terciários** seguem por carbocátion, com HCl ou HBr, e perdem a estereoquímica.
+
+    **Revisão:** [a virada de Walden](/organica/substituicao-e-eliminacao).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="oxidar" titulo="Até onde oxida">
+  <OxidarAlcool
+    client:visible
+    descricao="Três tubos com etanol, propan-2-ol e terc-butanol, e dois frascos de oxidante alaranjado. Pingue PCC ou trióxido de cromo em água sobre cada um. Onde há reação, o tubo fica verde e a molécula perde hidrogênios. O terciário continua laranja."
+  />
+  <Legenda>
+    Oxide os três. Na <Termo id="oxidacao-de-alcoois">oxidação</Termo>, conta quantos H há no carbono do OH. O <Termo id="pcc">PCC</Termo> para no aldeído.
+  </Legenda>
+  <EntendaMelhor titulo="O que o cromo faz">
+    **Passo a passo.** O álcool se prende ao cromo; uma base leva o H do carbono; o cromo sai com os elétrons *(McM, p. 625)*.
+
+    **Por que a água importa.** Ela transforma o aldeído em hidrato, que tem outro OH para oxidar *(McM, p. 624)*.
+
+    **Na célula.** Quem recebe o hidreto é o [NAD⁺](/bioquimica/bioenergetica-atp-e-coenzimas#hidreto).
+
+    **Segurança.** Cr(VI) é cancerígeno; hoje se preferem reagentes sem cromo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="eter" titulo="Onde cortar o éter">
+  <CortarOEter
+    client:visible
+    descricao="O éter terc-butil metílico com duas tesouras, uma de cada lado do oxigênio. Toque numa delas para separar a molécula em alcóxido e haleto. Depois arraste o alcóxido até o haleto. Um dos cortes refaz o éter; o outro dá um alqueno."
+  />
+  <Legenda>
+    Corte e refaça. Na <Termo id="sintese-de-williamson">síntese de Williamson</Termo>, o grupo volumoso deve ser o alcóxido, nunca o haleto.
+  </Legenda>
+  <EntendaMelhor titulo="Regra para não errar">
+    **S<sub>N</sub>2 pede espaço.** Alcóxido mais impedido com haleto menos impedido *(McM, p. 655)*.
+
+    **Do outro lado, eliminação.** Metóxido e cloreto de terc-butila dão 2-metilpropeno *(McM, p. 655)*.
+
+    **Desfazer um éter.** HI ou HBr quente quebram a ligação C–O, no carbono menos impedido *(McM, p. 658)*.
+
+    **Éter etílico industrial.** Vem do etanol com ácido sulfúrico; só serve para éteres simétricos *(McM, p. 654)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="coroa" titulo="Uma coroa para cada íon">
+  <CoroaDoIon
+    client:visible
+    descricao="Um anel de oxigênios unidos por pares de carbono, que você estica de quatro a seis oxigênios. Leve lítio, sódio ou potássio ao centro. No encaixe certo, o permanganato, que estava no fundo do frasco, se dissolve no tolueno e o deixa roxo."
+  />
+  <Legenda>
+    Ajuste a coroa ao íon. O <Termo id="eter-coroa">éter coroa</Termo> esconde o cátion e leva o sal para o solvente orgânico.
+  </Legenda>
+  <EntendaMelhor titulo="Um ânion quase nu">
+    **Nome.** 18-coroa-6: 18 átomos no anel, 6 deles oxigênio *(McM, p. 666)*.
+
+    **Pares do livro.** K⁺ com 18-coroa-6, Na⁺ com 15-coroa-5, Li⁺ com 12-coroa-4 *(McM, p. 666)*.
+
+    **Para que serve.** Sem o cátion por perto, o ânion ataca muito mais rápido; o KMnO₄ em tolueno oxida alquenos *(McM, p. 666)*.
+
+    **Sobre este desenho.** Tamanhos relativos, sem escala. O preparo com sódio ou lítio é ilustrativo.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Fazer álcoois a partir de alquenos:** [adição eletrofílica](/organica/alquenos-e-adicao-eletrofilica).
+- **Desidratar:** é uma E1 em ácido; veja [eliminação](/organica/substituicao-e-eliminacao).
+- **Tióis:** os primos com enxofre, de cheiro forte, formam pontes S–S nas [proteínas](/bioquimica/estrutura-proteinas).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="alcoois-fenois-eteres-e-epoxidos-01" numero={1} />
+<Questao id="alcoois-fenois-eteres-e-epoxidos-02" numero={2} />
+<Questao id="alcoois-fenois-eteres-e-epoxidos-03" numero={3} />
+<Questao id="alcoois-fenois-eteres-e-epoxidos-04" numero={4} />
+<Questao id="alcoois-fenois-eteres-e-epoxidos-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), Cap. 17, p. 599–637, e Cap. 18, p. 652–676.

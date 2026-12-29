@@ -1,0 +1,31 @@
+{
+  "_leia": "Dados do módulo 9 de Orgânica (alcoois-fenois-eteres-e-epoxidos). Modelo: src/lib/organica-09-alcoois-e-epoxidos.ts. Contrato: docs/contratos/organica-09-alcoois-e-epoxidos.md.",
+  "fonte_geral": "McMurry, Química Orgánica, 7ª ed. (em espanhol), Caps. 17 e 18, p. 599–676",
+  "revisao": "ia",
+  "epoxidos": {
+    "itens": [
+      { "id": "prop", "nome": "1,2-epoxipropano", "esq": "2º", "acido": { "esq": 10, "dir": 90 }, "base": { "esq": 0, "dir": 100 } },
+      { "id": "isob", "nome": "2-metil-1,2-epoxipropano", "esq": "3º", "acido": { "esq": 60, "dir": 40 }, "base": { "esq": 0, "dir": 100 } }
+    ],
+    "unidade": "% do produto", "fonte": "McMurry, 7ª ed., p. 662–663 (HCl em éter) e p. 665 (base: ataque só no carbono menos impedido)"
+  },
+  "pKa": {
+    "itens": [
+      { "id": "pnp", "nome": "p-nitrofenol", "pKa": 7.15 },
+      { "id": "fen", "nome": "fenol", "pKa": 9.89 },
+      { "id": "alc", "nome": "álcool", "pKa": 16.0 }
+    ],
+    "fonte": "McMurry, 7ª ed., Tabla 17.1, p. 604 (para o álcool, o valor do etanol)"
+  },
+  "inversao": { "fonte": "McMurry, 7ª ed., Figura 17.5, p. 619" },
+  "oxidacao": { "fonte": "McMurry, 7ª ed., p. 623–625" },
+  "williamson": { "fonte": "McMurry, 7ª ed., p. 655" },
+  "coroas": {
+    "itens": [
+      { "n": 4, "nome": "12-coroa-4", "ion": "Li" },
+      { "n": 5, "nome": "15-coroa-5", "ion": "Na" },
+      { "n": 6, "nome": "18-coroa-6", "ion": "K" }
+    ],
+    "fonte": "McMurry, 7ª ed., p. 666"
+  }
+}
