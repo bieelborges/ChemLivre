@@ -1,0 +1,286 @@
+{
+  "_leia": "Dados da bancada da esterificação de Fischer: acetato de isoamila (3-metilbutila).",
+  "fonte_geral": "Chickos, Garin e D'Souza (University of Missouri–St. Louis), LibreTexts, CC BY-NC-SA: https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Experiments/5%3A_Synthesis_of_Isopentyl_Acetate_(Experiment)",
+  "revisao": "ia",
+  "literatura": {
+    "receita": {
+      "alcool_mL": 15,
+      "alcool_g": 12.2,
+      "acido_mL": 20,
+      "h2so4_mL": 4,
+      "refluxo_min": 60,
+      "agua_mL": 65,
+      "bicarbonato_mL": 50,
+      "_nota": "55 mL de água fria e mais 10 mL do enxágue; duas porções de 25 mL de NaHCO3 a 5%, juntadas aqui numa só. O roteiro ainda lava com água e salmoura.",
+      "faixa_C": [
+        134,
+        143
+      ],
+      "fonte": "Chickos, Garin e D'Souza (University of Missouri–St. Louis), LibreTexts, CC BY-NC-SA: https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Experiments/5%3A_Synthesis_of_Isopentyl_Acetate_(Experiment)",
+      "revisao": "ia"
+    },
+    "K": {
+      "valor": 4.0,
+      "nota": "É o K do acetato de etila a 100 °C, usado como aproximação. Para o acetato de isoamila há um valor bem maior (27 a 70 °C), mas é de atividades, com catalisador de resina e modelo UNIFAC.",
+      "fonte": "Atkins e Jones, Princípios de Química, trad. Caracelli e outros, exercício 9.63, p. 507–508 (acetato de etila, 100 °C)",
+      "outro": "Chen e outros, ACS Omega 5, 2020, p. 25810–25818: https://pmc.ncbi.nlm.nih.gov/articles/PMC7558022",
+      "revisao": "ia"
+    },
+    "propriedades": {
+      "alcool": {
+        "M": 88.148,
+        "PE": 130.8,
+        "d": 0.8104
+      },
+      "acido": {
+        "M": 60.052,
+        "PE": 117.9,
+        "d": 1.0446
+      },
+      "ester": {
+        "M": 130.185,
+        "PE": 141.6,
+        "d": 0.876
+      },
+      "agua": {
+        "M": 18.015
+      },
+      "fonte": "CRC Handbook of Chemistry and Physics, Physical Constants of Organic Compounds",
+      "revisao": "ia"
+    },
+    "mecanismo": {
+      "nota": "Todas as etapas são reversíveis; o oxigênio do álcool fica no éster.",
+      "fonte": "McMurry, Química Orgânica, 7ª ed., p. 795–796",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: velocidade da reação (constante de tempo de 10 min), perdas em cada etapa, tamanho e composição da primeira fração, forma da curva de temperatura. O roteiro não informa esses números.",
+    "fonte": "escolhas do site",
+    "revisao": "ia",
+    "tau_min": 10,
+    "min_por_s": 5,
+    "parado_min": 45,
+    "perda_sem_agua": 0.3,
+    "perda_salto": 0.15,
+    "perda_rolha": 0.15,
+    "perda_lavagem": 0.04,
+    "funil_mL_s": 14,
+    "linha_mL": 1.5,
+    "cabeca_extra_mL": 0.8,
+    "cabeca_ester": 0.35,
+    "dest_mL_s": 0.75,
+    "resto_mL": 1.0,
+    "T_ini": 118,
+    "T_troca": 134,
+    "T_max": 143
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "aguas",
+        "nome": "águas de lavagem, com ácido acético e sulfato",
+        "tratamento": "bombona de ácidos e bases aquosos",
+        "fonte": "Chickos, Garin e D'Souza (University of Missouri–St. Louis), LibreTexts, CC BY-NC-SA: https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Experiments/5%3A_Synthesis_of_Isopentyl_Acetate_(Experiment)",
+        "revisao": "ia"
+      },
+      {
+        "id": "cabeca",
+        "nome": "primeira fração, com álcool e éster",
+        "tratamento": "orgânicos sem cloro",
+        "fonte": "PubChem: líquidos inflamáveis (H226)",
+        "revisao": "ia"
+      },
+      {
+        "id": "sal",
+        "nome": "sulfato de magnésio molhado de éster",
+        "tratamento": "sólidos contaminados",
+        "fonte": "Chickos, Garin e D'Souza (University of Missouri–St. Louis), LibreTexts, CC BY-NC-SA: https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Experiments/5%3A_Synthesis_of_Isopentyl_Acetate_(Experiment)",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Álcool isoamílico",
+        "formula": "(CH3)2CHCH2CH2OH",
+        "cid": 31260,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/31260#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS05",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "frases": "H226, H315, H318, H332, H335 (inflamável; irrita a pele e as vias; lesão nos olhos)"
+      },
+      {
+        "nome": "Ácido acético glacial",
+        "formula": "CH3COOH",
+        "cid": 176,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H226, H314 (inflamável; queima a pele)"
+      },
+      {
+        "nome": "H₂SO₄ concentrado",
+        "formula": "H2SO4",
+        "cid": 1118,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1118#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H314 (queima a pele): sempre devagar, sobre a mistura"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças novas em pecasFischer.ts: manta, balão, condensador, cabeça de destilação.",
+    "revisao": "ia",
+    "balao": {
+      "volume_mL": 100,
+      "diametro_cm": 6,
+      "fonte": "balão de fundo redondo de 100 mL: esfera de 100 mL tem 5,8 cm por dentro (geometria)",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "bequer_250": {
+      "diametro_mm": 70,
+      "altura_max_mm": 95,
+      "parede_min_mm": 1.2,
+      "fonte": "ISO 3819 (béquer forma baixa, 250 mL: Ø 70 × 95 mm)",
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Uma troca que volta",
+        "curto": "Ácido + álcool dão éster + água. E o contrário também.",
+        "texto": "$$\\ce{CH3COOH + C5H11OH <=>[H+] CH3COOC5H11 + H2O}$$\nO ácido sulfúrico acelera a ida e a volta. Ele não muda onde a reação para.",
+        "fonte": "McMurry, Química Orgânica, 7ª ed., p. 795–796",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Onde ela para",
+        "curto": "Quatro partes de produto para uma de reagente.",
+        "texto": "$$K = \\frac{[\\text{éster}][\\text{água}]}{[\\text{ácido}][\\text{álcool}]} \\approx 4$$\nSe um reagente sobra, o outro é mais consumido para manter essa razão.",
+        "fonte": "Atkins e Jones, Princípios de Química, trad. Caracelli e outros, exercício 9.63, p. 507–508 (acetato de etila, 100 °C)",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Ferver sem perder",
+        "curto": "O vapor sobe, vira gota e volta.",
+        "texto": "No **refluxo**, a mistura ferve por uma hora, quente e rápida, e nada vai embora: a água fria do condensador devolve o vapor ao balão. As pedras de ebulição dão às bolhas um lugar para nascer.",
+        "fonte": "Chickos, Garin e D'Souza (University of Missouri–St. Louis), LibreTexts, CC BY-NC-SA",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Quem ferve primeiro",
+        "curto": "130,8 °C o álcool, 141,6 °C o éster.",
+        "texto": "Na **destilação**, o líquido de menor ponto de ebulição sai antes. O termômetro avisa a hora de trocar o frasco: entre 134 e 143 °C, é quase só éster. A diferença é pequena, e um pouco de álcool pode vir junto.",
+        "fonte": "CRC Handbook of Chemistry and Physics, Physical Constants of Organic Compounds",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-agua",
+        "tipo": "teoria",
+        "pergunta": "E se a água fosse retirada enquanto se forma?",
+        "cenarios": [
+          {
+            "texto": "Sairia mais éster.",
+            "correto": true,
+            "porque": "Sem um dos produtos, a volta fica lenta e a ida continua. É a outra maneira de vencer o equilíbrio."
+          },
+          {
+            "texto": "Sairia menos éster, por falta de água.",
+            "correto": false,
+            "porque": "A água é produto. Ela não ajuda a formar éster."
+          },
+          {
+            "texto": "Nada mudaria: K é fixo.",
+            "correto": false,
+            "porque": "K é fixo, e justamente por isso a reação anda para repor o produto retirado."
+          }
+        ],
+        "explicacao": "Excesso de ácido ou retirada de água: dois caminhos, o mesmo K."
+      },
+      {
+        "id": "t-oxigenio",
+        "tipo": "teoria",
+        "pergunta": "O oxigênio da água formada veio de quem?",
+        "cenarios": [
+          {
+            "texto": "Do ácido.",
+            "correto": true,
+            "porque": "O OH do ácido, com mais um H, sai como água. O oxigênio do álcool fica no éster."
+          },
+          {
+            "texto": "Do álcool.",
+            "correto": false,
+            "porque": "Marcando o oxigênio do álcool, a marca aparece no éster, não na água."
+          },
+          {
+            "texto": "Do ácido sulfúrico.",
+            "correto": false,
+            "porque": "Ele só empresta e recebe de volta o próton."
+          }
+        ],
+        "explicacao": "O álcool ataca a carbonila com o seu oxigênio, e é esse que fica preso."
+      },
+      {
+        "id": "m-bicarbonato",
+        "tipo": "metodologia",
+        "pergunta": "Por que lavar com bicarbonato, e não com NaOH concentrado?",
+        "cenarios": [
+          {
+            "texto": "O bicarbonato tira o ácido e poupa o éster.",
+            "correto": true,
+            "porque": "É uma base fraca. NaOH quebraria o éster de volta em acetato e álcool, e sem retorno."
+          },
+          {
+            "texto": "Porque o NaOH não reage com ácido acético.",
+            "correto": false,
+            "porque": "Reage, e muito bem. O problema é que ele também ataca o éster."
+          },
+          {
+            "texto": "Porque o bicarbonato seca o éster.",
+            "correto": false,
+            "porque": "Quem seca é o sulfato de magnésio."
+          }
+        ],
+        "explicacao": "O preço do bicarbonato é o gás: por isso o funil é aliviado antes de agitar."
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+---
+// acetato-de-isoamila.astro — bancada de Orgânica: esterificação de Fischer.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaFischer from '../../components/lab/bancada/BancadaFischer.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Esterificação de Fischer: acetato de isoamila" descricao="Escolha o excesso de ácido, faça o refluxo, lave, seque e destile o éster com cheiro de banana. Descubra por que a reação para antes do fim.">
+  <div class="container pagina">
+  <h1>Esterificação de Fischer: acetato de isoamila</h1>
+  <p class="texto">Um ácido e um álcool viram um éster com cheiro de banana, e a reação para no meio do caminho. Escolha quanto ácido usar, preveja onde ela para e leve o produto até a balança.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaFischer client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/acetato-de-isoamila.json</code> (<code>revisao: ia</code>): procedimento de Chickos, Garin e D'Souza, University of Missouri–St. Louis (<a href="https://chem.libretexts.org/Ancillary_Materials/Laboratory_Experiments/Wet_Lab_Experiments/Organic_Chemistry_Labs/Experiments/5%3A_Synthesis_of_Isopentyl_Acetate_(Experiment)" rel="noopener">LibreTexts</a>, CC BY-NC-SA); constante de equilíbrio do acetato de etila em Atkins e Jones, Princípios de Química, p. 507–508; mecanismo em McMurry, 7ª ed., p. 795–796; pontos de ebulição do CRC Handbook. O ritmo da reação, as perdas e a curva da destilação são simulados.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

@@ -29,6 +29,7 @@ export const gruposLaboratorio = [
     bancadas: [
       { slug: 'sintese-aas', fig: 'ftir', titulo: 'Síntese do AAS', resumo: 'Acetile, recristalize e prove a pureza com FeCl₃, PF e IV.', usa: 'Banho-maria, PF, FTIR-ATR' },
       { slug: 'aldolica-cruzada', fig: 'sintese', titulo: 'Aldólica cruzada', resumo: 'Dois líquidos incolores, um sólido amarelo: meça, filtre e prove pelo RMN.', usa: 'Seringas, Büchner, PF, RMN', emBreve: true },
+      { slug: 'acetato-de-isoamila', fig: 'sintese', titulo: 'Esterificação de Fischer', resumo: 'Faça o éster com cheiro de banana e descubra por que a reação para antes do fim.', usa: 'Refluxo, funil, destilação', emBreve: true },
       { slug: 'recristalizacao-acetanilida', fig: 'sintese', titulo: 'Recristalização', resumo: 'Limpe a acetanilida com água quente e paciência, e prove pelo ponto de fusão.', usa: 'Büchner, funil pregueado, PF', emBreve: true },
       { slug: 'extracao-acido-base', fig: 'sintese', titulo: 'Extração ácido-base', resumo: 'Separe três sólidos no funil mudando o pH da água.', usa: 'Funil de separação, CCD, PF' },
     ],

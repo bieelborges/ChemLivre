@@ -1,0 +1,116 @@
+[
+  {
+    "id": "bancada-isoamila-q01",
+    "tipo": "multipla",
+    "modulo": "acidos-carboxilicos-e-derivados-acilicos",
+    "enunciado": "Ácido acético e álcool isoamílico, em quantidades iguais, reagem até o equilíbrio com K ≈ 4. Refazendo com 2,5 mol de ácido para 1 mol de álcool, na mesma temperatura, o que acontece com K e com a fração do álcool que vira éster?",
+    "alternativas": [
+      {
+        "texto": "K não muda; a fração sobe de cerca de 67% para cerca de 88%.",
+        "correta": true,
+        "porque": "K depende só da temperatura. Com ácido sobrando, mais álcool precisa reagir para que a razão volte a 4: x²/[(1 − x)(2,5 − x)] = 4 dá x ≈ 0,88."
+      },
+      {
+        "texto": "K sobe, e por isso a fração também sobe.",
+        "correta": false,
+        "porque": "A fração sobe, mas K não: a composição muda justamente para manter o mesmo K."
+      },
+      {
+        "texto": "K não muda; a fração continua em 67%.",
+        "correta": false,
+        "porque": "O K fixo não fixa a conversão. Ela depende das quantidades iniciais."
+      },
+      {
+        "texto": "K cai pela metade, porque há mais reagente no denominador.",
+        "correta": false,
+        "porque": "Logo após juntar mais ácido, quem cai é o quociente Q. A reação avança até Q voltar a K."
+      }
+    ],
+    "dicas": [
+      "O que faz K mudar?",
+      "Escreva x²/[(1 − x)(r − x)] = 4 com r = 1 e com r = 2,5."
+    ],
+    "resolucao": "r = 1: x/(1 − x) = 2, x = 0,67. r = 2,5: 3x² − 14x + 10 = 0, x = 0,88. K é o mesmo nos dois casos.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Chickos, Garin e D'Souza, University of Missouri–St. Louis (LibreTexts, CC BY-NC-SA); K do acetato de etila em Atkins e Jones, Princípios de Química, p. 507–508"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-isoamila-q02",
+    "tipo": "multipla",
+    "modulo": "acidos-carboxilicos-e-derivados-acilicos",
+    "enunciado": "O álcool isoamílico usado numa esterificação de Fischer tem o seu oxigênio marcado com ¹⁸O. Terminada a reação, onde está a marca?",
+    "alternativas": [
+      {
+        "texto": "No éster, no oxigênio que liga a carbonila à cadeia do álcool.",
+        "correta": true,
+        "porque": "O oxigênio do álcool ataca o carbono da carbonila e fica preso a ele. A água sai com um oxigênio do ácido."
+      },
+      {
+        "texto": "Na água formada.",
+        "correta": false,
+        "porque": "A água leva um oxigênio que era do ácido carboxílico."
+      },
+      {
+        "texto": "Metade no éster e metade na água.",
+        "correta": false,
+        "porque": "O oxigênio do álcool nunca se separa da cadeia dele nesse mecanismo."
+      },
+      {
+        "texto": "No ácido sulfúrico.",
+        "correta": false,
+        "porque": "O catalisador só troca prótons."
+      }
+    ],
+    "dicas": [
+      "Qual átomo ataca a carbonila?",
+      "Que ligação se rompe para a água sair?"
+    ],
+    "resolucao": "O ataque forma a ligação C–O com o oxigênio do álcool. Depois, um OH do ácido recebe H⁺ e sai como água. A marca fica no éster.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "McMurry, Química Orgânica, 7ª ed., p. 795–796"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-isoamila-q03",
+    "tipo": "multipla",
+    "modulo": "acidos-carboxilicos-e-derivados-acilicos",
+    "enunciado": "Depois do refluxo, a mistura com excesso de ácido acético é lavada com água e então com NaHCO₃ a 5% no funil de separação. Por que o funil é invertido e aberto antes de agitar com força?",
+    "alternativas": [
+      {
+        "texto": "O bicarbonato reage com o ácido que restou e forma CO₂, que faz pressão.",
+        "correta": true,
+        "porque": "HCO₃⁻ + CH₃COOH → CH₃COO⁻ + H₂O + CO₂. Preso, o gás empurra a rolha e pode jogar o éster fora."
+      },
+      {
+        "texto": "O éster ferve ao tocar o bicarbonato.",
+        "correta": false,
+        "porque": "O éster ferve a 141,6 °C. A lavagem é feita à temperatura ambiente."
+      },
+      {
+        "texto": "O bicarbonato decompõe o éster em gases.",
+        "correta": false,
+        "porque": "É base fraca: em pouco tempo e a frio, o éster fica intacto. O gás vem do ácido."
+      },
+      {
+        "texto": "Para o ar entrar e a camada de baixo escoar.",
+        "correta": false,
+        "porque": "Isso vale para tirar a rolha na hora de escoar, não para aliviar antes de agitar."
+      }
+    ],
+    "dicas": [
+      "Que gás sai quando um ácido encontra bicarbonato?",
+      "O que acontece com um gás em recipiente fechado?"
+    ],
+    "resolucao": "O ácido que sobrou reage com o bicarbonato e libera CO₂. Aliviar mantém a pressão baixa e a rolha no lugar.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Chickos, Garin e D'Souza, University of Missouri–St. Louis (LibreTexts, CC BY-NC-SA); K do acetato de etila em Atkins e Jones, Princípios de Química, p. 507–508"
+    },
+    "revisao": "ia"
+  }
+]
