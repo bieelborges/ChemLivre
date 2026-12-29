@@ -60,10 +60,9 @@
     {#if !via}
       <Peca casa={{ x: 180, y: 76 }} w={220} h={60} raio={74} alvos={[{ id: 'placa', x: 94, y: 190, nome: 'placa de paládio com hidrogênio' }, { id: 'amonia', x: 274, y: 205, nome: 'cuba de amônia com lítio' }]} rotulo="Molécula de 4-octino" aoencaixar={escolher}>{@render mol(F[0])}</Peca>
     {:else if via === 'amonia' && est < 4}
-      {#key est}
         <Peca casa={{ x: 120, y: 252 }} raio={90} alvos={[{ id: 'e', x: c.x, y: c.y, nome: 'molécula' }]} mostrarLugares={false} rotulo="Elétron do lítio" aoencaixar={() => entregar('e')}><circle r="15" class="bola eletron" /><text y="5" text-anchor="middle" class="bola-t claro">e⁻</text></Peca>
         <Peca casa={{ x: 240, y: 252 }} raio={90} alvos={[{ id: 'h', x: c.x, y: c.y, nome: 'molécula' }]} mostrarLugares={false} rotulo="Próton da amônia" aoencaixar={() => entregar('h')}><circle r="15" class="bola novo" /><text y="5" text-anchor="middle" class="bola-t">H⁺</text></Peca>
-      {/key}
+      
     {/if}
   </svg>
   <p class="msg" role="status" aria-live="polite">

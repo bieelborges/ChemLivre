@@ -1,0 +1,152 @@
+---
+numero: 6
+titulo: "Diagramas de fases binários e ternários"
+area: solidos
+resumo: "Destilar o ar prato a prato, equilibrar líquido e vapor numa viga, esbarrar num azeótropo, fazer duas camadas sumirem, ler a parada de uma solda e misturar três líquidos num triângulo."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 6 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed., p. 174–197; CRC, 84ª ed., p. 15-23; Madeira (2019), lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-06-diagramas.json. Modelo: src/lib/fisico-quimica-06-diagramas.ts.
+  Contrato e decisões (solda com 61,9% de Sn; linhas retas; topo da curva do DMA estimado): docs/contratos/fisico-quimica-06-diagramas-de-fases.md.
+*/}
+
+import ColunaDePratos from '../../components/fisico-quimica-06-diagramas/ColunaDePratos.svelte';
+import AlavancaDasFases from '../../components/fisico-quimica-06-diagramas/AlavancaDasFases.svelte';
+import TopoPreso from '../../components/fisico-quimica-06-diagramas/TopoPreso.svelte';
+import DuasCamadas from '../../components/fisico-quimica-06-diagramas/DuasCamadas.svelte';
+import EsfriarLiga from '../../components/fisico-quimica-06-diagramas/EsfriarLiga.svelte';
+import TresLiquidos from '../../components/fisico-quimica-06-diagramas/TresLiquidos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="pratos" titulo="Subir prato a prato" ancora>
+  <ColunaDePratos
+    client:visible
+    descricao="Coluna de destilação com ar líquido no balão, 18 por cento de nitrogênio. Finque a bandeira no prato em que você espera 98 por cento e arraste a bolha de vapor de prato em prato. A cada subida, o líquido fica mais rico em nitrogênio e a escada do diagrama ganha um degrau."
+  />
+  <Legenda>
+    Finque a bandeira e leve a bolha para cima. Cada ferver e condensar é um <Termo id="prato-teorico">prato teórico</Termo>, e um degrau da escada.
+  </Legenda>
+  <EntendaMelhor titulo="Ler as duas curvas">
+    **Líquido embaixo, vapor em cima.** Na mesma temperatura, uma linha horizontal liga o líquido ao vapor em equilíbrio com ele. O vapor tem sempre mais do componente que ferve antes: aqui, o N₂ *(Atk, p. 182)*.
+
+    **A escada.** Condensar mantém a composição e muda de curva. Ferver de novo anda mais um passo.
+
+    **Dados.** Medidas de nitrogênio e oxigênio a 100 kPa *(Atk, p. 197)*, com linhas retas entre os pontos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="alavanca" titulo="A alavanca das fases">
+  <AlavancaDasFases
+    client:visible
+    descricao="Um vaso fechado com nitrogênio e oxigênio, um termômetro que se puxa e uma viga com o líquido de um lado e o vapor do outro. Aquecendo, o líquido encolhe e o vapor cresce. O apoio da viga é a composição total, e pode ser arrastado."
+  />
+  <Legenda>
+    Puxe o termômetro e depois o apoio. A <Termo id="regra-da-alavanca">regra da alavanca</Termo> diz quanto há de cada fase: a mais próxima do apoio é a maior.
+  </Legenda>
+  <EntendaMelhor titulo="A conta e a regra das fases">
+    **Alavanca.** Com z no total, x no líquido e y no vapor:
+
+    $$n_{\text{líq}}\,(z - x) = n_{\text{vap}}\,(y - z)$$
+
+    **Quantas variáveis sobram?** A <Termo id="regra-das-fases">regra das fases</Termo> é F = C − P + 2 *(Atk, p. 176)*. Com dois componentes, duas fases e a pressão fixa, sobra uma: escolhida a temperatura, x e y já estão decididos. Mover o apoio muda as quantidades, não as composições.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="azeotropo" titulo="O topo que não passa">
+  <TopoPreso
+    client:visible
+    descricao="Coluna com 1-butanol e clorobenzeno. Marque na régua do alto a composição que você espera no topo, escolha a mistura do balão e toque no queimador. A composição do topo anda e para perto de 0,69 de butanol, venha de onde vier."
+  />
+  <Legenda>
+    Preveja o que sai no topo e acenda o fogo. No <Termo id="azeotropo">azeótropo</Termo>, vapor e líquido têm a mesma composição, e a coluna para de separar.
+  </Legenda>
+  <EntendaMelhor titulo="Mínimo e máximo">
+    **Mínimo.** Quando A e B se atraem pouco, a mistura ferve abaixo dos dois puros, e o azeótropo sai no topo. É o caso do etanol com 4% de água, a 78 °C *(Atk, p. 184)*.
+
+    **Máximo.** Quando se atraem muito, o azeótropo ferve mais alto e fica no balão: ácido clorídrico com 80% de água em massa, 108,6 °C *(Atk, p. 184)*.
+
+    **De onde vem o desvio.** Veja a mola de [A com B](/fisico-quimica/misturas-solucoes-reais-e-coligativas#solucoes-reais).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="camadas" titulo="Duas camadas que viram uma">
+  <DuasCamadas
+    client:visible
+    descricao="Um tubo com heptano e N,N-dimetilacetamida, em duas camadas, dentro de um banho com termômetro. Aqueça e as composições das camadas se aproximam até sumir a divisa, perto de 310 kelvin. Pingue mais de um dos líquidos e só a altura das camadas muda."
+  />
+  <Legenda>
+    Aqueça o banho e pingue mais líquido. Acima da <Termo id="temperatura-critica-de-solucao">temperatura crítica de solução</Termo>, os dois se misturam em qualquer proporção.
+  </Legenda>
+  <EntendaMelhor titulo="Nem sempre aquecer mistura">
+    **Topo.** A agitação térmica vence a preferência de cada molécula pelas iguais *(Atk, p. 186)*.
+
+    **Ao contrário.** Água e trietilamina se separam ao aquecer, porque o complexo fraco entre elas se desfaz *(Atk, p. 187)*.
+
+    **Os dois ao mesmo tempo.** Nicotina e água só formam camadas entre 61 e 210 °C *(Atk, p. 187)*.
+
+    **Sobre este desenho.** DMA é a *N,N*-dimetilacetamida. O topo exato, 310 K com metade de cada, é estimado a partir do último ponto medido. A altura das camadas segue a quantidade de matéria.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="eutetico" titulo="A parada da solda">
+  <EsfriarLiga
+    client:visible
+    descricao="Um cadinho no fogo, lingotes de chumbo e de estanho e uma bancada fria. Ponha lingotes, marque no termômetro onde espera o primeiro cristal e tire o cadinho do fogo. A curva de resfriamento se dobra quando nasce o primeiro cristal e para em 183 graus até o líquido acabar."
+  />
+  <Legenda>
+    Monte a liga, preveja o primeiro cristal e tire do fogo. A mistura que congela inteira na temperatura mais baixa é a <Termo id="mistura-eutetica">eutética</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quebra, parada e simplificações">
+    **Quebra.** O primeiro sólido solta calor e a queda fica mais lenta. **Parada.** Com três fases juntas e a pressão fixa, não sobra variável: F = 0 *(Atk, p. 190)*.
+
+    **Por que solda?** Ela derrete a 183 °C; o chumbo puro, a 327; o estanho, a 232 *(CRC, 84ª ed.)*.
+
+    **Sobre este desenho.** As linhas de solidificação são retas e os cristais, puros. Na liga real, cada metal dissolve um pouco do outro no sólido. O tempo não tem escala.
+
+    **Gelo com sal** é outro eutético: [gelo, sal e panela](/fisico-quimica/misturas-solucoes-reais-e-coligativas#gelo-e-panela).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ternario" titulo="Três líquidos num triângulo">
+  <TresLiquidos
+    client:visible
+    descricao="Um funil de separação com água e acetato de etila em duas camadas e três garrafas: ácido acético, água e acetato. Cada garrafa vertida faz o ponto do triângulo andar em direção ao canto daquele líquido. Com ácido suficiente, o ponto sai da região de duas fases e as camadas viram uma."
+  />
+  <Legenda>
+    Verta as garrafas e siga o ponto. No <Termo id="diagrama-ternario">diagrama ternário</Termo>, cada canto é um líquido puro, e a região colorida guarda as misturas que se separam.
+  </Legenda>
+  <EntendaMelhor titulo="Ler o triângulo">
+    **Altura é ácido.** Na base não há nenhum; no alto, só ele. Pôr um líquido leva o ponto em linha reta para o canto dele.
+
+    **Linhas de amarração.** Ligam as duas camadas em equilíbrio. Aqui elas são inclinadas, porque o ácido não se reparte por igual. A regra da alavanca vale sobre elas.
+
+    **Na bancada.** A curva é medida titulando até turvar: [diagrama ternário](/laboratorio/diagrama-ternario).
+
+    **Dados.** Madeira, *Eclética Química* 44 (3), 2019, p. 43–49, a 25 °C. Três linhas foram medidas; as outras seguem a mesma partição.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Uma substância só:** [potencial químico e fases puras](/fisico-quimica/potencial-quimico-e-fases-puras).
+- **Raoult e desvios:** [misturas, soluções reais e coligativas](/fisico-quimica/misturas-solucoes-reais-e-coligativas).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="diagramas-de-fases-binarios-e-ternarios-01" numero={1} />
+<Questao id="diagramas-de-fases-binarios-e-ternarios-02" numero={2} />
+<Questao id="diagramas-de-fases-binarios-e-ternarios-03" numero={3} />
+<Questao id="diagramas-de-fases-binarios-e-ternarios-04" numero={4} />
+<Questao id="diagramas-de-fases-binarios-e-ternarios-05" numero={5} />
+
+## Referências
+
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed., Cap. 6, p. 174–197.
+- *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 15-23 (ligas de baixa fusão).
+- Madeira, [*Eclética Química* 44 (3), 2019, p. 43–49](https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954).

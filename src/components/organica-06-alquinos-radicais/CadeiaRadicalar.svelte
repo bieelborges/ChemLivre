@@ -34,9 +34,9 @@
     <text x="20" y="295" class="rot">{voltas} CH₃Cl com um só fóton</text><text x="340" y="295" text-anchor="end" class="rot">ΔH: {kj(total)} kJ/mol</text>
     {#if fase === 'vivo'}
       <circle cx="180" cy="224" r="17" class="bola outro" /><text x="180" y="229" text-anchor="middle" class="bola-t">Cl•</text>
-      {#key `${rad}${voltas}`}
+      ${voltas}`}
         <Peca casa={{ x: 180, y: 130 }} raio={50} alvos={[{ id: 'ch4', x: 78, y: 120, nome: 'metano' }, { id: 'cl2', x: 282, y: 120, nome: 'cloro, Cl₂' }, { id: 'rad', x: 180, y: 224, nome: 'outro radical' }]} rotulo={`Radical ${rad}`} aoencaixar={bater}><circle r="21" class="bola vivo" /><text y="5" text-anchor="middle" class="bola-t">{rad}•</text></Peca>
-      {/key}
+      
     {:else if fase === 'fim'}<text x="180" y="136" text-anchor="middle" class="simb">{fim}</text><text x="180" y="156" text-anchor="middle" class="rot">fim da cadeia</text>{/if}
   </svg>
   <p class="msg" role="status" aria-live="polite">
