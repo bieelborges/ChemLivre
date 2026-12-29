@@ -1,0 +1,22 @@
+{
+  "tipo": "slider",
+  "enunciado": "Um elétron acelerado por 10 mil volts tem comprimento de onda de 12 pm. Qual será ele com 40 mil volts?",
+  "min": 0,
+  "max": 50,
+  "passo": 1,
+  "unidade": "pm",
+  "resposta": 6,
+  "tolerancia": 0.5,
+  "dicas": [
+    "λ é inversamente proporcional à raiz da tensão.",
+    "A tensão ficou quatro vezes maior; a raiz, duas."
+  ],
+  "resolucao": "λ = h/√(2meV). Tensão quatro vezes maior, onda duas vezes menor: 6 pm.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 253, exemplo 8.2",
+    "dados": "Sem correção relativística"
+  },
+  "modulo": "origens-e-postulados-quanticos",
+  "revisao": "ia"
+}

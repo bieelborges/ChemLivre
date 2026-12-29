@@ -1,0 +1,157 @@
+---
+numero: 8
+titulo: "Origens da mecânica quântica"
+area: estrutura
+resumo: "Conserte a curva de um forno com pacotes de energia, arranque elétrons com a cor certa, veja anéis feitos de matéria, cace um elétron pela onda, aperte-o até ele se agitar e costure uma função de onda."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 8 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed. em inglês, Cap. 8, p. 243–275; [CRC] CRC Handbook of Chemistry and Physics, seções 4 e 12, lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-08-origens-quanticas.json. Modelo: src/lib/fisico-quimica-08-origens-quanticas.ts. Contrato e decisões: docs/contratos/fisico-quimica-08-origens-quanticas.md.
+*/}
+
+import FornoComFuro from '../../components/fisico-quimica-08-origens-quanticas/FornoComFuro.svelte';
+import LuzNaPlaca from '../../components/fisico-quimica-08-origens-quanticas/LuzNaPlaca.svelte';
+import AneisDeEletrons from '../../components/fisico-quimica-08-origens-quanticas/AneisDeEletrons.svelte';
+import CacarOEletron from '../../components/fisico-quimica-08-origens-quanticas/CacarOEletron.svelte';
+import ApertarOPacote from '../../components/fisico-quimica-08-origens-quanticas/ApertarOPacote.svelte';
+import CosturarAOnda from '../../components/fisico-quimica-08-origens-quanticas/CosturarAOnda.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="forno" titulo="O forno que a física não explicava" ancora>
+  <FornoComFuro
+    client:visible
+    descricao="Um forno fechado com um furo que brilha e o gráfico da energia emitida em cada comprimento de onda. A linha tracejada é a medida; a azul, a teoria. Com pacote zero a teoria dispara no ultravioleta. Aumente o pacote até hν e as duas se juntam. Mude a temperatura e a cor do furo muda."
+  />
+  <Legenda>
+    Aumente o pacote de energia até a teoria acertar. O furo é quase um <Termo id="corpo-negro">corpo negro</Termo>; o conserto se chama <Termo id="quantizacao-de-energia">quantização</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="O que Planck mudou">
+    **Antes.** Todo oscilador teria a mesma energia média, *kT*. Como há cada vez mais modos de onda curta, a soma explode *(Atk, p. 245–246)*.
+
+    **Depois.** Um oscilador só aceita múltiplos de *h*ν. Para ν muito alto, um único pacote já é caro, e ele fica parado *(Atk, p. 246–247)*.
+
+    **Onde fica o pico.** λ<sub>máx</sub>*T* ≈ 2,9 mm K. Medidas de 1000 a 3500 °C estão no problema 8.2 *(Atk, p. 275)*.
+
+    **Outro sintoma.** No frio, os sólidos guardam menos calor que 3*R*, pela mesma razão *(Atk, p. 247–248)*.
+
+    **Sobre este desenho.** Cada curva está na escala do próprio pico; a cor do furo é aproximada.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fotoeletrico" titulo="Cor ou força?">
+  <LuzNaPlaca
+    client:visible
+    descricao="Uma lanterna ilumina uma placa de metal. Puxe a cor da luz, do ultravioleta ao vermelho, e a intensidade. Só abaixo de certo comprimento de onda saem elétrons; a intensidade muda quantos saem. O gráfico traça a energia do elétron contra a da luz. Troque a placa por outros metais."
+  />
+  <Legenda>
+    Arranque elétrons do sódio. No <Termo id="efeito-fotoeletrico">efeito fotoelétrico</Termo>, um <Termo id="foton">fóton</Termo> paga a <Termo id="funcao-trabalho">função trabalho</Termo> e o resto vira movimento.
+  </Legenda>
+  <EntendaMelhor titulo="A conta de cada fóton">
+    **Energia do elétron.** *E*<sub>c</sub> = *h*ν − Φ *(Atk, p. 251)*. Por isso as retas têm a mesma inclinação, *h*.
+
+    **Três fatos.** Há um limite de cor; a energia não depende da intensidade; e os elétrons saem na hora *(Atk, p. 250)*.
+
+    **Preço de saída, em eV.** Césio 1,95; potássio 2,29; sódio 2,36; zinco 3,63 *(CRC, seção 12)*.
+
+    **De cor para energia.** *E* (eV) ≈ 1240/λ (nm).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ondas" titulo="Anéis feitos de matéria">
+  <AneisDeEletrons
+    client:visible
+    descricao="Um canhão lança elétrons sobre uma folha fina de ouro, e uma tela mostra anéis. Aumente a tensão: a onda desenhada encurta e os anéis encolhem. Depois leve uma bola de tênis ao lugar do elétron: sobra um ponto só."
+  />
+  <Legenda>
+    Aumente a tensão e meça os anéis. Pela <Termo id="relacao-de-de-broglie">relação de de Broglie</Termo>, λ = h/p: mais rápido, onda mais curta.
+  </Legenda>
+  <EntendaMelhor titulo="Quanto mede a onda">
+    **Elétron.** λ = *h*/√(2*meV*): 6,1 pm a 40 mil volts *(Atk, p. 253)*.
+
+    **Outros.** Nêutron a 300 K, 178 pm; bola de tênis a 80 km/h, 5,2 × 10⁻³⁴ m *(Atk, p. 253)*.
+
+    **História.** Davisson e Germer viram isso num cristal de níquel; G. P. Thomson, numa folha de ouro *(Atk, p. 252)*.
+
+    **Sobre este desenho.** Anéis dos planos 111, 200, 220 e 311 do ouro (*a* = 407,9 pm, CRC), com a tela a 30 cm.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="born" titulo="Caçar um elétron">
+  <CacarOEletron
+    client:visible
+    descricao="Uma onda com um morro positivo e um vale negativo, e um detector que desliza. Escolha onde pôr o detector e meça trezentas vezes: as bolinhas se empilham onde o elétron apareceu. Elas seguem o quadrado da onda, então o vale também recebe elétrons."
+  />
+  <Legenda>
+    Ponha o detector e meça. Pela <Termo id="interpretacao-de-born">interpretação de Born</Termo>, a chance segue ψ², e não ψ.
+  </Legenda>
+  <EntendaMelhor titulo="O que a onda diz e o que não diz">
+    **Diz chances.** ψ²·d*x* é a probabilidade no trecho d*x* *(Atk, p. 256)*.
+
+    **Não diz o próximo resultado.** Cada medida é uma surpresa; o conjunto, não.
+
+    **Para que serve o sinal.** Duas ondas podem se somar ou se cancelar. É assim que nascem ligações e [nós de orbitais](/quimica-geral/ligacoes-quimicas-e-polaridade#covalente) *(Atk, p. 257)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="incerteza" titulo="Apertar agita">
+  <ApertarOPacote
+    client:visible
+    descricao="Um pacote de ondas entre duas paredes e, embaixo, a distribuição das velocidades possíveis. Aperte as paredes: a posição fica mais bem definida e a faixa de velocidades se alarga. Chegue ao tamanho de um átomo de hidrogênio."
+  />
+  <Legenda>
+    Aperte o elétron e olhe a velocidade. O <Termo id="principio-da-incerteza">princípio da incerteza</Termo> não é defeito do aparelho: é da onda.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem o limite">
+    **Uma onda pura** tem λ exato, logo *p* exato, mas ocupa todo o espaço. Para juntá-la num lugar, é preciso somar muitas, cada uma com seu *p* *(Atk, p. 269–270)*.
+
+    **O limite.** Δ*x*·Δ*p* ≥ ħ/2. Para o elétron em 2*a*₀, uns 500 km/s *(Atk, p. 271)*.
+
+    **Só certos pares.** Posição e momento na mesma direção; *x* e *p*<sub>y</sub> podem ser exatos juntos *(Atk, p. 271)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="costura" titulo="Costurar uma função de onda">
+  <CosturarAOnda
+    client:visible
+    descricao="Uma função partida em dois trechos. Primeiro puxe a ponta solta até encontrar a outra, depois gire a haste até sumir a quina e, por fim, mude o tamanho até a área de psi ao quadrado valer 1. Três marcas mostram o que já foi cumprido."
+  />
+  <Legenda>
+    Conserte o salto, a quina e o tamanho. Só assim a curva serve como <Termo id="funcao-de-onda">função de onda</Termo>, com a <Termo id="normalizacao">normalização</Termo> em dia.
+  </Legenda>
+  <EntendaMelhor titulo="As regras do jogo">
+    **1.** Tudo o que se pode saber está em ψ, achada pela equação de Schrödinger: −(ħ²/2*m*) ψ″ + *V*ψ = *E*ψ *(Atk, p. 272)*.
+
+    **2.** ψ² dá as chances *(Atk, p. 272)*.
+
+    **3.** ψ é contínua, lisa, finita e de valor único *(Atk, p. 260)*.
+
+    **4.** Cada grandeza medida tem um operador; os resultados possíveis são seus autovalores *(Atk, p. 272)*.
+
+    **Consequência.** Poucas curvas passam por todas as exigências. Daí vêm os níveis de energia.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Linhas de cor em vez de arco-íris:** [o elétron cai e a cor aparece](/quimica-geral/modelos-atomicos-e-periodicidade#espectro).
+- **Medir a luz que passa:** [espectrofotometria UV-Vis](/instrumental/espectrofotometria-uv-vis).
+- **Calor e temperatura antes dos pacotes:** [primeira lei](/fisico-quimica/primeira-lei-e-termoquimica).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="origens-e-postulados-quanticos-01" numero={1} />
+<Questao id="origens-e-postulados-quanticos-02" numero={2} />
+<Questao id="origens-e-postulados-quanticos-03" numero={3} />
+<Questao id="origens-e-postulados-quanticos-04" numero={4} />
+<Questao id="origens-e-postulados-quanticos-05" numero={5} />
+
+## Referências
+
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed. (em inglês), Cap. 8, p. 243–275.
+- *CRC Handbook of Chemistry and Physics*, seções 4 (parâmetros de rede) e 12 (função trabalho).

@@ -1,0 +1,14 @@
+{
+  "_leia": "Dados do módulo 8 de Físico-Química (origens-e-postulados-quanticos). Modelo: src/lib/fisico-quimica-08-origens-quanticas.ts. Contrato: docs/contratos/fisico-quimica-08-origens-quanticas.md.",
+  "fonte_geral": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), Cap. 8, p. 243–275",
+  "revisao": "ia",
+  "constantes": { "h_Js": 6.62607015e-34, "c_m_s": 299792458, "k_J_K": 1.380649e-23, "e_C": 1.602176634e-19, "me_kg": 9.1093837e-31, "mn_kg": 1.674927e-27, "a0_pm": 52.9, "fonte": "SI (h, c, k, e exatas); massas: CODATA; raio de Bohr: Atkins, 8ª ed., p. 269" },
+  "wien": { "pontos": [[1000, 2181], [1500, 1600], [2000, 1240], [2500, 1035], [3000, 878], [3500, 763]], "unidades": "°C e nm", "fonte": "Atkins, 8ª ed., p. 275, problema 8.2" },
+  "metais": {
+    "itens": [{ "id": "Cs", "nome": "césio", "phi_eV": 1.95 }, { "id": "K", "nome": "potássio", "phi_eV": 2.29 }, { "id": "Na", "nome": "sódio", "phi_eV": 2.36 }, { "id": "Zn", "nome": "zinco", "phi_eV": 3.63 }],
+    "fonte": "CRC Handbook of Chemistry and Physics, seção 12, Electron work function of the elements (amostras policristalinas, efeito fotoelétrico)"
+  },
+  "ouro": { "a_pm": 407.86, "fonte": "CRC Handbook, seção 4, parâmetros de rede; folha de ouro de G. P. Thomson: Atkins, 8ª ed., p. 252" },
+  "comprimentos": { "eletron_40kV_pm": 6.1, "neutron_300K_pm": 178, "bola_de_tenis": { "massa_kg": 0.057, "v_km_h": 80, "lambda_m": 5.2e-34 }, "fonte": "Atkins, 8ª ed., p. 253, exemplo 8.2 e autoteste 8.2" },
+  "incerteza": { "eletron_2a0_km_s": 500, "fonte": "Atkins, 8ª ed., p. 271, autoteste 8.10" }
+}
