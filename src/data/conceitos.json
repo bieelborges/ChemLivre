@@ -7283,7 +7283,16 @@
       "revisao": "ia",
       "modulo_principal": "acidos-carboxilicos-e-derivados-acilicos",
       "trilha": "organica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        },
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
       "cena": "nailon"
     },
     {
@@ -8517,6 +8526,166 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "braco"
+    },
+    {
+      "id": "grau-de-polimerizacao",
+      "nome": "Grau de polimerização",
+      "definicao": "Número médio de monômeros por cadeia. No crescimento em etapas, vale 1/(1 − p), em que p é a fração de pontas unidas.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 836",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "maos"
+    },
+    {
+      "id": "massa-molar-media-em-numero",
+      "nome": "Massa molar média em número",
+      "definicao": "Média em que cada cadeia conta uma vez, seja curta ou longa. Símbolo: M̄ₙ.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 653",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "medias"
+    },
+    {
+      "id": "massa-molar-media-em-massa",
+      "nome": "Massa molar média em massa",
+      "definicao": "Média em que cada cadeia conta conforme a massa que tem. Símbolo: M̄w.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 653",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "medias"
+    },
+    {
+      "id": "dispersidade",
+      "nome": "Dispersidade",
+      "definicao": "Razão entre a média em massa e a média em número. Vale 1 quando todas as cadeias são iguais.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 654–655",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "medias"
+    },
+    {
+      "id": "novelo-aleatorio",
+      "nome": "Novelo aleatório",
+      "definicao": "Forma de uma cadeia flexível sem interações fortes. A distância entre as pontas cresce com a raiz do número de elos.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 668–670",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "novelo"
+    },
+    {
+      "id": "entropia-conformacional",
+      "nome": "Entropia conformacional",
+      "definicao": "Parte da entropia ligada ao número de formas que a cadeia pode assumir. É máxima no novelo.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 671–672",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "borracha"
+    },
+    {
+      "id": "elastomero",
+      "nome": "Elastômero",
+      "definicao": "Polímero amorfo, com poucas ligações cruzadas, que estica e volta à forma original.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1216–1217",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "nos"
+    },
+    {
+      "id": "transicao-vitrea",
+      "nome": "Transição vítrea",
+      "definicao": "Passagem de um polímero rígido, com cadeias presas, para um flexível, com cadeias móveis. Ocorre em torno da temperatura Tg.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 674",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "martelo"
+    },
+    {
+      "id": "ligacao-cruzada",
+      "nome": "Ligação cruzada",
+      "definicao": "Ligação covalente entre duas cadeias de polímero, que impede que elas deslizem.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1216–1218",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "nos"
+    },
+    {
+      "id": "termofixo",
+      "nome": "Termofixo",
+      "definicao": "Polímero com tantas ligações cruzadas que endurece de vez e não derrete.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1217–1218",
+      "revisao": "ia",
+      "modulo_principal": "ciencia-dos-polimeros",
+      "trilha": "fisico-quimica",
+      "tambem_em": [
+        {
+          "modulo": "ciencia-dos-polimeros",
+          "trilha": "fisico-quimica"
+        }
+      ],
+      "cena": "nos"
     }
   ]
 }

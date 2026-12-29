@@ -1,0 +1,157 @@
+---
+numero: 17
+titulo: "Ciência dos polímeros"
+area: estrutura
+resumo: "Una cem peças até formar uma cadeia, compare duas médias, agite um novelo, esquente um elástico, martele plásticos frios e quentes e ponha nós entre cadeias."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 17 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed., Caps. 19 e 23; [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Cap. 31, lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-17-polimeros.json. Modelo: src/lib/fisico-quimica-17-polimeros.ts. Contrato e decisões: docs/contratos/fisico-quimica-17-polimeros.md.
+*/}
+
+import AUltimaMao from '../../components/fisico-quimica-17-polimeros/AUltimaMao.svelte';
+import DuasMedias from '../../components/fisico-quimica-17-polimeros/DuasMedias.svelte';
+import ONovelo from '../../components/fisico-quimica-17-polimeros/ONovelo.svelte';
+import EsquentarEncolhe from '../../components/fisico-quimica-17-polimeros/EsquentarEncolhe.svelte';
+import OMartelo from '../../components/fisico-quimica-17-polimeros/OMartelo.svelte';
+import NosQueSeguram from '../../components/fisico-quimica-17-polimeros/NosQueSeguram.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="maos" titulo="A última mão" ancora>
+  <AUltimaMao
+    client:visible
+    descricao="Cem peças com duas mãos cada. Com metade das mãos unidas, a média é de só duas peças por cadeia. Com 90%, dez. Com 99%, cem. O tamanho dispara no fim."
+  />
+  <Legenda>
+    Aposte antes de arrastar. A média é o <Termo id="grau-de-polimerizacao">grau de polimerização</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o fim é o que importa">
+    $$\\langle n \\rangle = \\dfrac{1}{1-p}$$
+
+    **Conhecida como equação de Carothers.** A dedução está em *(Atk, p. 836)*. Vale para o <Termo id="polimero-de-crescimento-em-etapas">crescimento em etapas</Termo>, em que quaisquer duas pontas podem se unir.
+
+    **No crescimento em cadeia** é diferente: poucas cadeias crescem depressa enquanto o resto espera *(Atk, p. 836–837)*. Veja [alquenos](/organica/alquenos-e-adicao-eletrofilica).
+
+    **A ligação do náilon,** passo a passo: [o fio](/organica/acidos-carboxilicos-e-derivados-acilicos#nailon).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="medias" titulo="Duas médias">
+  <DuasMedias
+    client:visible
+    descricao="Uma amostra com quatro cadeias iguais tem uma só média. Cadeias curtas baixam a média em número. Cadeias longas elevam mais a média em massa. A razão entre elas é a dispersidade."
+  />
+  <Legenda>
+    Faça uma média valer o dobro da outra. Uma <Termo id="massa-molar-media-em-numero">conta cadeias</Termo>; a outra <Termo id="massa-molar-media-em-massa">pesa a massa</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Sorteio de cadeias, sorteio de gramas">
+    $$\\bar M_n = \\dfrac{\\sum N_i M_i}{\\sum N_i} \\qquad \\bar M_w = \\dfrac{\\sum N_i M_i^2}{\\sum N_i M_i}$$
+
+    **A razão** é a <Termo id="dispersidade">dispersidade</Termo>, Đ. Materiais sintéticos típicos ficam perto de 4, e um polietileno comercial pode chegar a 30 *(Atk, p. 655)*.
+
+    **Exemplo do livro:** um PVC com 13 e 16 kg/mol *(Atk, p. 654)*.
+
+    **Como se mede:** pressão osmótica dá a primeira; espalhamento de luz, a segunda *(Atk, p. 653)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="novelo" titulo="O novelo">
+  <ONovelo
+    client:visible
+    descricao="Uma cadeia de elos soltos se enrola ao acaso. Com 100 elos, as pontas ficam em média a uns 10 elos de distância. Com 400, a uns 20. O círculo mostra essa distância típica."
+  />
+  <Legenda>
+    Agite com 100 e com 400 elos. A forma é um <Termo id="novelo-aleatorio">novelo aleatório</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A raiz de N">
+    $$R_{rms} = N^{1/2}\\, l$$
+
+    **De onde vem:** cada elo aponta para qualquer lado, e os passos quase se cancelam *(Atk, p. 669–670)*. A cena é plana, mas a lei é a mesma no espaço.
+
+    **Cadeias reais** são maiores: com ângulos tetraédricos, multiplique por √2 *(Atk, p. 672)*.
+
+    **O solvente conta:** um bom solvente incha o novelo; um ruim o aperta *(Atk, p. 671)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="borracha" titulo="Esquentar encolhe">
+  <EsquentarEncolhe
+    client:visible
+    descricao="Um elástico preso no alto sustenta um peso. Ao esquentar, ele encolhe e levanta o peso. Ao esfriar, cede. Mais peso deixa as cadeias mais retas."
+  />
+  <Legenda>
+    Aposte antes de esquentar. A força vem da <Termo id="entropia-conformacional">entropia conformacional</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma mola feita de acaso">
+    $$F = \\dfrac{kT}{2l}\\ln\\dfrac{1+\\nu}{1-\\nu}$$
+
+    **A força cresce com T** *(Atk, p. 673)*; ν é o quanto a cadeia está esticada, de 0 a 1.
+
+    **Esticar é pôr em ordem:** só há um jeito de ficar reta e muitos de ficar enrolada *(Atk, p. 672)*.
+
+    **Numa mola de aço** a força vem das ligações deformadas, e não da desordem.
+
+    **A ideia por trás:** [contar jeitos](/fisico-quimica/segunda-lei-entropia-e-gibbs). O peso da cena é ilustrativo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="martelo" titulo="O martelo">
+  <OMartelo
+    client:visible
+    descricao="Polipropileno, PET e acrílico. Abaixo de certa temperatura as cadeias ficam presas e a peça trinca. Acima, elas se mexem e a peça amassa. A virada fica perto de −10, 70 e 110 graus Celsius."
+  />
+  <Legenda>
+    Faça cada plástico quebrar e amassar. A virada é a <Termo id="transicao-vitrea">transição vítrea</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Vidro não é só o da janela">
+    **Abaixo da Tg,** cadeias paradas; **acima,** agitadas *(Atk, p. 674)*.
+
+    **Fusão é outra coisa:** só as partes cristalinas fundem, em temperatura maior. O polietileno funde a 414 K, e o náilon-66, a 530 K, por causa das ligações de hidrogênio.
+
+    **Plastificante:** moléculas pequenas entre as cadeias amolecem o PVC *(McM, p. 1216)*.
+
+    **Valores aproximados** da [planilha de Graham, LibreTexts](https://chem.libretexts.org/Ancillary_Materials/Worksheets/Worksheets%3A_Inorganic_Chemistry/Structure_and_Reactivity_in_Organic_Biological_and_Inorganic_Chemistry/11%3A_Macromolecules_and_Supramolecular_Assemblies/11.3%3A_Glass_Transition_and_Reptation_(Worksheet)): mudam com a massa molar e o método. A resposta real ao golpe também depende da espessura e das partes cristalinas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="nos" titulo="Nós que seguram">
+  <NosQueSeguram
+    client:visible
+    descricao="Três cadeias lado a lado. Sem nós, elas escorregam e a peça fica deformada. Com poucos nós, estica e volta. Com muitos, quase não cede."
+  />
+  <Legenda>
+    Descubra os três comportamentos. Cada nó é uma <Termo id="ligacao-cruzada">ligação cruzada</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Plástico, borracha e resina">
+    **Sem nós:** termoplástico, que amolece e se molda *(McM, p. 1216)*.
+
+    **Poucos nós:** <Termo id="elastomero">elastômero</Termo>. Precisa também de Tg baixa *(McM, p. 1216–1217)*.
+
+    **Muitos nós:** <Termo id="termofixo">termofixo</Termo>, como a baquelita, em que a peça é praticamente uma só molécula *(McM, p. 1218)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Cadeias na superfície da água:** [superfícies e coloides](/fisico-quimica/superficies-interfaces-e-coloides).
+- **Polímeros da vida:** [proteínas](/bioquimica/estrutura-proteinas) e [polissacarídeos](/bioquimica/carboidratos-estereoquimica-e-polissacarideos).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="ciencia-dos-polimeros-01" numero={1} />
+<Questao id="ciencia-dos-polimeros-02" numero={2} />
+<Questao id="ciencia-dos-polimeros-03" numero={3} />
+<Questao id="ciencia-dos-polimeros-04" numero={4} />
+<Questao id="ciencia-dos-polimeros-05" numero={5} />
+
+## Referências
+
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed., p. 653–655, 668–674 e 835–837.
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), p. 1207–1218.
+- Graham, K. *Glass Transition and Reptation (Worksheet)*, LibreTexts, CC BY-NC-SA 4.0 (só os valores de Tg).
