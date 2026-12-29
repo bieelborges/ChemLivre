@@ -1,0 +1,14 @@
+{
+  "_leia": "Dados do módulo 16 de Físico-Química (superficies-interfaces-e-coloides). Modelo: src/lib/fisico-quimica-16-superficies-e-coloides.ts. Contrato: docs/contratos/fisico-quimica-16-superficies-e-coloides.md.",
+  "fonte_geral": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 642–645, 682–688",
+  "revisao": "ia",
+  "agua": { "gama_mN_m": 72.75, "eps_r": 78.54, "densidade_kg_m3": 997.1, "massa_molar_kg": 0.018015, "fonte": "Atkins, 8ª ed., p. 642 (tensão a 293 K), 644 (densidade a 25 °C) e Tabela 18.1 (permissividade a 25 °C, conferida no CRC, 84ª ed.)" },
+  "dlvo": { "A_kT": 60, "B_kT_nm": 12, "empurrao_kT": 10, "gota_M": 0.01, "fonte": "Forma das curvas: Atkins, 8ª ed., p. 684 (eqs. 19.44 a 19.47). Alturas A e B, e o limite do empurrão: ilustrativos" },
+  "nuvem": { "S": 1.01, "fonte": "Equação de Kelvin: Atkins, 8ª ed., p. 645. Ar com 1% de vapor em excesso: ilustrativo" },
+  "filme": {
+    "esteárico": [[1, 0], [0.4, 0.3], [0.3, 1], [0.24, 5], [0.21, 20], [0.185, 42.5], [0.1, 42.5]],
+    "cresil": [[1, 2.3], [0.8, 4], [0.68, 5.5], [0.6, 8], [0.5, 9.4], [0.4, 10], [0.1, 10]],
+    "fonte": "Atkins, 8ª ed., p. 688, Fig. 19.45 (valores lidos da figura; o trecho depois do colapso é representado como constante)"
+  },
+  "sabao": { "gama": [72, 60, 49, 41, 36], "adesao": 50, "fonte": "Atkins, 8ª ed., p. 644–645 e 685 (comportamento). Números ilustrativos; o primeiro é a tensão da água" }
+}

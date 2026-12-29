@@ -2571,7 +2571,12 @@
       "revisao": "ia",
       "modulo_principal": "gravimetria",
       "trilha": "analitica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "superficies-interfaces-e-coloides",
+          "trilha": "fisico-quimica"
+        }
+      ],
       "cena": "coloides-peptizacao"
     },
     {
@@ -6032,7 +6037,12 @@
       "revisao": "ia",
       "modulo_principal": "forcas-intermoleculares-e-estados-fisicos",
       "trilha": "quimica-geral",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "superficies-interfaces-e-coloides",
+          "trilha": "fisico-quimica"
+        }
+      ],
       "cena": "superficie"
     },
     {
@@ -8283,6 +8293,127 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "fila"
+    },
+    {
+      "id": "dupla-camada-eletrica",
+      "nome": "Dupla camada elétrica",
+      "definicao": "Camada de íons presa à superfície de uma partícula, mais a nuvem de íons de carga oposta em volta. O sal a torna mais fina.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 683–684",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "rio"
+    },
+    {
+      "id": "potencial-zeta",
+      "nome": "Potencial zeta",
+      "definicao": "Potencial elétrico na borda da camada de íons que anda junto com a partícula, medido em relação ao líquido distante.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 683",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "rio"
+    },
+    {
+      "id": "teoria-dlvo",
+      "nome": "Teoria DLVO",
+      "definicao": "Explica a estabilidade de um coloide pelo balanço entre a repulsão das duplas camadas e a atração de van der Waals.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 684",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "rio"
+    },
+    {
+      "id": "regra-de-schulze-hardy",
+      "nome": "Regra de Schulze–Hardy",
+      "definicao": "Os íons que melhor coagulam um coloide são os de carga oposta à das partículas e de carga alta.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 684",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "gotas"
+    },
+    {
+      "id": "equacao-de-laplace",
+      "nome": "Equação de Laplace",
+      "definicao": "Pressão extra no lado de dentro de uma superfície curva: 2γ/r. Quanto menor o raio, maior a pressão.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 643",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "bolhas"
+    },
+    {
+      "id": "equacao-de-kelvin",
+      "nome": "Equação de Kelvin",
+      "definicao": "Diz quanto a pressão de vapor aumenta quando o líquido está em gotas pequenas.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 645",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "nuvem"
+    },
+    {
+      "id": "monocamada",
+      "nome": "Monocamada",
+      "definicao": "Filme com a espessura de uma molécula, como o de um tensoativo sobre a água.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 687",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "tabuleiro"
+    },
+    {
+      "id": "pressao-superficial",
+      "nome": "Pressão superficial",
+      "definicao": "Diferença entre a tensão superficial do solvente puro e a da superfície com o filme.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 687–688",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "tabuleiro"
+    },
+    {
+      "id": "micela",
+      "nome": "Micela",
+      "definicao": "Agrupamento de moléculas de tensoativo com as caudas para dentro e as cabeças para a água.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 685",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "sabao"
+    },
+    {
+      "id": "concentracao-micelar-critica",
+      "nome": "Concentração micelar crítica",
+      "definicao": "Faixa de concentração a partir da qual o tensoativo passa a formar micelas. Sigla: CMC.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 685",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "sabao"
+    },
+    {
+      "id": "angulo-de-contato",
+      "nome": "Ângulo de contato",
+      "definicao": "Ângulo entre a borda de uma gota e o sólido em que ela está. Pequeno quando o líquido molha bem.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 644–645",
+      "revisao": "ia",
+      "modulo_principal": "superficies-interfaces-e-coloides",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "sabao"
     }
   ]
 }
