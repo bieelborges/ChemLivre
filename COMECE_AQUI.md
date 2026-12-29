@@ -1,6 +1,6 @@
 # Comece aqui, Gabriel
 
-> Atualizado em 28/12/2026. Só o que depende de você. A lista do Claude está em `docs/planos/PROXIMAS_TAREFAS.md`.
+> Atualizado em 29/12/2026. Só o que depende de você. A lista do Claude está em `docs/planos/PROXIMAS_TAREFAS.md`.
 
 ## Fazer agora
 - [ ] Olhar no celular: [página inicial](https://chemlivre.com.br), um módulo de cada [trilha](https://chemlivre.com.br/trilhas) e a [Análise qualitativa](https://chemlivre.com.br/analitica/analise-qualitativa)
@@ -10,6 +10,7 @@
 
 ## Conferir no navegador
 - [ ] Bancadas novas, só no seu Mac até o próximo push: `/laboratorio/precipitacao-condutividade`, `/laboratorio/cinetica-enzimatica`, `/laboratorio/calorimetria-neutralizacao`, `/laboratorio/dosagem-de-proteinas`, `/laboratorio/crioscopia`, `/laboratorio/cinetica-arrhenius`, `/laboratorio/recristalizacao-acetanilida`, `/laboratorio/caseina-do-leite`, `/laboratorio/aldolica-cruzada`, `/laboratorio/ciclo-do-cobre` e `/laboratorio/cromatografia-aminoacidos`, `/laboratorio/diagrama-ternario`, `/laboratorio/acetato-de-isoamila`, `/laboratorio/medidas-e-densidade`, `/laboratorio/volume-molar-gas`, `/laboratorio/corrosao-galvanica`, `/laboratorio/teste-de-chama`
+- [ ] Módulos novos, só no seu Mac até o próximo push: `/organica/alquenos-e-adicao-eletrofilica`, `/fisico-quimica/misturas-solucoes-reais-e-coligativas` e `/bioquimica/carboidratos-estereoquimica-e-polissacarideos`
 - [ ] As 9 bancadas liberadas em 28/12: olhar com calma quando puder
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
 - [ ] Praticar em [Questões](https://chemlivre.com.br/questoes) e ver os acertos em [meu progresso](https://chemlivre.com.br/progresso)

@@ -1,0 +1,160 @@
+---
+numero: 4
+titulo: "Carboidratos: do anel da glicose ao glicogênio"
+area: acidos
+resumo: "Feche o anel da glicose com a mão, troque um OH e mude o açúcar, ligue dois anéis e veja por que a mesma glicose vira amido ou celulose."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 4 da trilha Bioquímica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Leh] Lehninger, Princípios de Bioquímica, 7ª ed., p. 244–259 e 600; [McM] McMurry, Química Orgânica, 7ª ed., p. 982–1000.
+  Números: src/data/bioquimica-04-carboidratos.json. Modelo: src/lib/bioquimica-04-carboidratos.ts.
+  Contrato: docs/contratos/bioquimica-04-carboidratos.md.
+  DECISÕES: (1) Na tela, 37 % de α e 63 % de β (McMurry, p. 985); a conta pela rotação dá 36,3 % e está no popover. (2) A velocidade da
+  mutarrotação é didática. (3) Frasco e conta-gotas são adaptados de imagens livres, com crédito em /creditos.
+*/}
+
+import FecharOAnel from '../../components/bioquimica-04-carboidratos/FecharOAnel.svelte';
+import TrocarUmOH from '../../components/bioquimica-04-carboidratos/TrocarUmOH.svelte';
+import RotacaoQueAnda from '../../components/bioquimica-04-carboidratos/RotacaoQueAnda.svelte';
+import LigarDoisAcucares from '../../components/bioquimica-04-carboidratos/LigarDoisAcucares.svelte';
+import HeliceOuFio from '../../components/bioquimica-04-carboidratos/HeliceOuFio.svelte';
+import PontasLivres from '../../components/bioquimica-04-carboidratos/PontasLivres.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="anel" titulo="Fechar o anel" ancora>
+  <FecharOAnel
+    client:visible
+    descricao="A D-glicose em cadeia aberta, com seis carbonos numerados. Leve a etiqueta de palpite para cima ou para baixo do C1 e depois puxe o OH do C5 até o C1, por cima ou por baixo. O anel se fecha e nasce a forma alfa ou a beta. A alça de baixo gira a figura entre Fischer, Haworth e cadeira. Puxar o oxigênio do anel para longe abre a cadeia."
+  />
+  <Legenda>
+    Puxe o OH do C5 até o C1. O C1 vira o <Termo id="carbono-anomerico">carbono anomérico</Termo>, e a face de chegada decide: OH para baixo é α, para cima é β.
+  </Legenda>
+  <EntendaMelhor titulo="Uma molécula, três desenhos">
+    **O que reage.** O OH do C5 ataca o aldeído do C1 e forma um hemiacetal. Como o C=O é plano, há duas faces, e saem dois produtos *(McM, p. 984)*.
+
+    **De um desenho ao outro.** Na série D, OH à direita em Fischer fica para baixo no anel. Em Haworth, a linha grossa é o lado do leitor, com C1 à direita e o O do anel atrás.
+
+    **A cadeira.** É a forma real do anel. Na β-D-glicopiranose, todos os grupos grandes ficam no equador *(McM, p. 985)*. Reveja em [alcanos e conformação](/organica/alcanos-e-conformacao).
+
+    **α e β não são D e L.** D e L vêm do C5; α e β, do C1.
+
+    **Sobre este desenho.** Os traços finos são hidrogênios, e o H do C1 foi omitido.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="epimeros" titulo="Trocar um OH troca o açúcar">
+  <TrocarUmOH
+    client:visible
+    descricao="Projeção de Fischer de uma aldo-hexose, com os OH dos carbonos 2 a 5 móveis. Passe um OH para o outro lado do eixo e o nome do açúcar muda: C4 dá galactose, C2 dá manose, os quatro juntos dão L-glicose. À direita, a D-glicose fica parada para comparar."
+  />
+  <Legenda>
+    Os seis carbonos são os mesmos em toda aldo-hexose. Na <Termo id="projecao-de-fischer">projeção de Fischer</Termo>, trocar um só OH de lado dá um <Termo id="epimero">epímero</Termo>: outro açúcar.
+  </Legenda>
+  <EntendaMelhor titulo="Dezesseis arranjos, dezesseis nomes">
+    **A conta.** São quatro centros quirais, cada um com dois lados: 2⁴ = 16 <Termo id="monossacarideo">monossacarídeos</Termo>, oito D e oito L *(Leh, p. 244)*.
+
+    **D ou L.** Quem decide é o OH do centro quiral mais longe do C=O, o C5. À direita, D.
+
+    **Epímero, anômero, enantiômero.** Epímeros diferem em um centro. Anômeros são o caso em que esse centro é o carbono anomérico. Enantiômeros têm todos os centros trocados.
+
+    Os nomes R e S e o que é um centro quiral estão em [estereoquímica](/organica/estereoquimica).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mutarrotacao" titulo="A rotação que anda sozinha">
+  <RotacaoQueAnda
+    client:visible
+    descricao="Um tubo de polarímetro e um mostrador. Gire o marcador até onde você acha que a leitura vai parar e arraste o frasco de alfa pura ou de beta pura até o tubo. Os anéis abrem e fecham, a leitura cai ou sobe sozinha e para no mesmo valor. O conta-gotas com ácido acelera sem mudar o fim. O gráfico guarda as curvas."
+  />
+  <Legenda>
+    Encha o tubo com α ou β pura e espere. É a <Termo id="mutarrotacao">mutarrotação</Termo>: em água, as duas chegam à mesma mistura, com cerca de 37 % de α.
+  </Legenda>
+  <EntendaMelhor titulo="Os números por trás da leitura">
+    **Rotações específicas.** α pura: +112,2. β pura: +18,7. No equilíbrio: +52,6 *(McM, p. 985–986)*.
+
+    **Quanto há de cada uma.** O McMurry dá 37,3 % de α e 62,6 % de β. A conta direta pela rotação dá 36,3 %, (52,6 − 18,7)/(112,2 − 18,7). A diferença é pequena, e a forma aberta é muito rara.
+
+    **O que o ácido faz.** Ácido e base catalisam a abertura do anel. O caminho fica mais rápido, e o equilíbrio é o mesmo.
+
+    **Sobre este desenho.** Tubo de 1 dm com 0,1 g/mL, por isso a leitura é um décimo do valor específico. A velocidade foi escolhida por nós: na bancada demora muito mais.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ligacao" titulo="Dois anéis, uma água">
+  <LigarDoisAcucares
+    client:visible
+    descricao="Uma glicose na mesa, com o OH do C1 móvel. Vire-o para baixo ou para cima e traga outra glicose ou uma frutose para perto: sai uma água e nasce maltose, celobiose ou sacarose. Solte o frasco de cobre no anel que você acha que ainda abre. Só a sacarose continua azul. O frasco de ácido separa os dois açúcares."
+  />
+  <Legenda>
+    Escolha o lado do C1 e una os anéis por uma <Termo id="ligacao-glicosidica">ligação glicosídica</Termo>. Depois ache, com o cobre, quem ainda é <Termo id="acucar-redutor">açúcar redutor</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quem fica preso, quem fica livre">
+    **Maltose e celobiose.** O C1 da primeira glicose está preso, mas o da segunda está livre: o anel abre e o aldeído reduz o Cu²⁺ *(McM, p. 998)*. A lactose também é redutora: galactose β(1→4) glicose.
+
+    **Sacarose.** Une os dois carbonos anoméricos e não reduz. Em ácido, vira glicose e frutose, e a rotação específica vai de +66,5 a −22,0. Por isso a mistura se chama açúcar invertido *(McM, p. 999)*.
+
+    **"Não redutor" não é "não reage".** A sacarose queima e se oxida em outras condições. Só não reage neste teste.
+
+    **Sobre este desenho.** A ponte da celobiose aparece dobrada porque os dois anéis estão na mesma posição; de verdade, o segundo está virado. Juntar açúcares na prática pede enzimas ou grupos protetores.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="helice-ou-fio" titulo="Hélice ou fio">
+  <HeliceOuFio
+    client:visible
+    descricao="Duas cadeias de glicose. Puxe a ponta da cadeia alfa e ela se enrola em hélice, com seis glicoses por volta. Puxe a ponta da cadeia beta e ela segue reta. Arraste o iodo: só na hélice ele entra, e a cadeia fica azul. Encoste outro fio na celulose e ligações de hidrogênio prendem os dois."
+  />
+  <Legenda>
+    Puxe as duas pontas. A glicose é a mesma: a ligação α enrola a cadeia e guarda energia no amido; a β estica e sustenta a planta na celulose.
+  </Legenda>
+  <EntendaMelhor titulo="60 graus ou 180 graus">
+    **Amilose.** Cada glicose gira 60° em relação à vizinha: seis por volta. O iodo cabe no canal e dá o azul do teste do amido *(Leh, p. 259)*.
+
+    **Celulose.** Cada uma gira 180°. A cadeia fica reta, com 10 000 a 15 000 glicoses, e se prende às vizinhas *(Leh, p. 257 e 259)*.
+
+    **No prato.** O amido é cerca de um quinto amilose e o resto amilopectina *(McM, p. 1000)*. Nossas enzimas cortam a ligação α, mas não a β.
+
+    **Sobre este desenho.** As cadeias têm poucas unidades, e o tamanho mínimo para o iodo entrar é ilustrativo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pontas" titulo="Ramificar para gastar depressa">
+  <PontasLivres
+    client:visible
+    descricao="Uma cadeia de 36 glicoses. Arraste as seis da ponta para o meio do tronco e elas viram um ramo alfa 1 para 6, com uma ponta nova. Solte as enzimas: cada uma tira uma glicose por rodada em cada ponta. O placar compara quantas rodadas são precisas com uma, duas, três, quatro ou cinco pontas."
+  />
+  <Legenda>
+    Prenda ramos e solte as enzimas. Com as mesmas glicoses, cada ramo cria uma ponta a mais, e a energia sai mais depressa. O glicogênio é o mais ramificado.
+  </Legenda>
+  <EntendaMelhor titulo="Quantos ramos cada um tem">
+    **Espaçamento.** Na amilopectina, um ramo α(1→6) a cada 24 a 30 glicoses. No glicogênio, a cada 8 a 12 *(Leh, p. 256)*. A amilose não tem ramos.
+
+    **Pontas.** Toda a molécula tem uma só ponta redutora. As outras são não redutoras, e é nelas que as enzimas trabalham: ramos + 1.
+
+    **Sobre este desenho.** Na célula, a fosforilase para a quatro glicoses do ramo, e uma enzima desramificadora termina o serviço *(Leh, p. 600)*. Aqui, cada ponta é gasta até o fim.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **A cadeira e as posições axial e equatorial:** [alcanos e conformação](/organica/alcanos-e-conformacao).
+- **Centros quirais e luz polarizada:** [estereoquímica](/organica/estereoquimica).
+- **Quem corta essas ligações:** [enzimas](/bioquimica/enzimas-michaelis-menten).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="carboidratos-01" numero={1} />
+<Questao id="carboidratos-02" numero={2} />
+<Questao id="carboidratos-03" numero={3} />
+<Questao id="carboidratos-04" numero={4} />
+<Questao id="carboidratos-05" numero={5} />
+
+## Referências
+
+- Nelson e Cox, *Princípios de Bioquímica de Lehninger*, 7ª ed., p. 244–259 e 600.
+- McMurry, *Química Orgânica*, 7ª ed., Cap. 25, p. 982–1000.
