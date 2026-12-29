@@ -1,0 +1,24 @@
+{
+  "_leia": "Dados do módulo 11 de Físico-Química (atomos-multieletronicos-spin-e-termos). Modelo: src/lib/fisico-quimica-11-atomos-e-termos.ts. Contrato: docs/contratos/fisico-quimica-11-atomos-e-termos.md.",
+  "fonte_geral": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), Cap. 10, p. 335–357",
+  "revisao": "ia",
+  "helio": {
+    "linhas": [
+      { "de": "3³P", "para": "2³S", "nm": 388.9 },
+      { "de": "3¹P", "para": "2¹S", "nm": 501.6 },
+      { "de": "3³D", "para": "2³P", "nm": 587.6 },
+      { "de": "3¹D", "para": "2¹P", "nm": 667.8 },
+      { "de": "3³S", "para": "2³P", "nm": 706.5 },
+      { "de": "3¹S", "para": "2¹P", "nm": 728.1 }
+    ],
+    "fonte": "Comprimentos de onda no ar: CRC Handbook, 84ª ed., p. 10-105 (NIST, He I), arredondados a 0,1 nm; níveis e regra: Atkins, 8ª ed., Fig. 10.25, p. 348",
+    "ionizacao_kJ": [2372.3, 5250.4],
+    "fonte_ionizacao": "Atkins, 8ª ed., Tab. 10.3, p. 1010"
+  },
+  "sodio": { "j32": { "nm": 589.16, "cm": 16973.4 }, "j12": { "nm": 589.76, "cm": 16956.2 }, "fonte": "Atkins, 8ª ed., p. 351 e Fig. 10.30" },
+  "alcalinos": {
+    "A_cm": [{ "e": "Li", "Z": 3, "A": 0.23 }, { "e": "Na", "Z": 11, "A": 11.5 }, { "e": "K", "Z": 19, "A": 38.5 }, { "e": "Rb", "Z": 37, "A": 158 }, { "e": "Cs", "Z": 55, "A": 370 }],
+    "fonte": "Atkins, 8ª ed., Exemplo 10.5, p. 351. O texto digitalizado traz K como 385; adotado 38,5, único valor compatível com a ordem crescente que o livro afirma"
+  },
+  "constantes": { "hartree_eV": 27.2114, "hartree_kJ": 2625.5, "a0_pm": 52.918, "fonte": "CODATA, via CRC Handbook, 84ª ed., seção 1" }
+}

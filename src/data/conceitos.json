@@ -1866,7 +1866,12 @@
       "revisao": "ia",
       "modulo_principal": "lantanideos-e-actinideos",
       "cena": "magnetismo-ln",
-      "tambem_em": []
+      "tambem_em": [
+        {
+          "modulo": "atomos-multieletronicos-spin-e-termos",
+          "trilha": "fisico-quimica"
+        }
+      ]
     },
     {
       "id": "luminescencia",
@@ -2178,7 +2183,12 @@
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 397–402 (Tabelas 11.2 a 11.4)",
       "revisao": "ia",
       "modulo_principal": "espectroscopia-e-magnetismo",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "atomos-multieletronicos-spin-e-termos",
+          "trilha": "fisico-quimica"
+        }
+      ],
       "cena": "microestados"
     },
     {
@@ -7219,6 +7229,83 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "nailon"
+    },
+    {
+      "id": "correlacao-de-spin",
+      "nome": "Correlação de spin",
+      "definicao": "Elétrons de spins paralelos tendem a ficar longe um do outro, porque a função de onda se anula quando estão no mesmo ponto.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 341",
+      "revisao": "ia",
+      "modulo_principal": "atomos-multieletronicos-spin-e-termos",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "evitar"
+    },
+    {
+      "id": "principio-de-pauli-antissimetria",
+      "nome": "Princípio de Pauli (antissimetria)",
+      "definicao": "Trocar os rótulos de dois elétrons muda o sinal da função de onda total. A exclusão de Pauli é consequência disso.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 338–339",
+      "revisao": "ia",
+      "modulo_principal": "atomos-multieletronicos-spin-e-termos",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "evitar"
+    },
+    {
+      "id": "determinante-de-slater",
+      "nome": "Determinante de Slater",
+      "definicao": "Forma de escrever a função de onda de vários elétrons que já muda de sinal quando dois deles são trocados.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 339",
+      "revisao": "ia",
+      "modulo_principal": "atomos-multieletronicos-spin-e-termos",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "evitar"
+    },
+    {
+      "id": "campo-autoconsistente",
+      "nome": "Campo autoconsistente",
+      "definicao": "Cálculo por voltas: cada elétron se ajusta à nuvem média dos outros, até que nenhum orbital mude mais.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 344–345",
+      "revisao": "ia",
+      "modulo_principal": "atomos-multieletronicos-spin-e-termos",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "acordo"
+    },
+    {
+      "id": "regra-de-selecao-atomica",
+      "nome": "Regras de seleção atômicas",
+      "definicao": "Em átomos leves, ao emitir ou absorver luz: ΔS = 0, um elétron muda l em uma unidade, e J muda em 0 ou ±1.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 335 e 355",
+      "revisao": "ia",
+      "modulo_principal": "atomos-multieletronicos-spin-e-termos",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "helio"
+    },
+    {
+      "id": "acoplamento-spin-orbita",
+      "nome": "Acoplamento spin-órbita",
+      "definicao": "Interação entre o ímã do spin e o ímã do giro na órbita. Separa os níveis de mesmo termo e cresce com o número atômico.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 348–351",
+      "revisao": "ia",
+      "modulo_principal": "atomos-multieletronicos-spin-e-termos",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "amarelo"
+    },
+    {
+      "id": "estrutura-fina",
+      "nome": "Estrutura fina",
+      "definicao": "Divisão pequena das linhas de um espectro, causada pelo acoplamento spin-órbita. O dubleto amarelo do sódio é o exemplo clássico.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed. (em inglês), p. 351",
+      "revisao": "ia",
+      "modulo_principal": "atomos-multieletronicos-spin-e-termos",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "amarelo"
     }
   ]
 }

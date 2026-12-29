@@ -1,0 +1,153 @@
+---
+numero: 11
+titulo: "Átomos multieletrônicos e termos"
+area: estrutura
+resumo: "Some setas até achar os seis termos, veja elétrons que se evitam, faça duas nuvens entrarem em acordo, grave o espectro do hélio e abra o amarelo do sódio em dois."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 11 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed. em inglês, Cap. 10, p. 335–357, lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-11-atomos-e-termos.json. Modelo: src/lib/fisico-quimica-11-atomos-e-termos.ts. Contrato e decisões: docs/contratos/fisico-quimica-11-atomos-e-termos.md.
+*/}
+
+import SomarSetas from '../../components/fisico-quimica-11-atomos-e-termos/SomarSetas.svelte';
+import OsQueSeEvitam from '../../components/fisico-quimica-11-atomos-e-termos/OsQueSeEvitam.svelte';
+import OAcordo from '../../components/fisico-quimica-11-atomos-e-termos/OAcordo.svelte';
+import DoisHelios from '../../components/fisico-quimica-11-atomos-e-termos/DoisHelios.svelte';
+import AmareloDuplo from '../../components/fisico-quimica-11-atomos-e-termos/AmareloDuplo.svelte';
+import AtomosPesados from '../../components/fisico-quimica-11-atomos-e-termos/AtomosPesados.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="somar" titulo="Somar setas" ancora>
+  <SomarSetas
+    client:visible
+    descricao="Duas somas de setas, uma do giro na órbita e outra do spin. A segunda seta de cada soma trava só em alguns ângulos: três para a órbita, que dão as letras D, P e S, e dois para o spin, que dão os índices 3 e 1. As combinações enchem seis gavetas de termos."
+  />
+  <Legenda>
+    Encha as seis gavetas. Cada <Termo id="termo-espectroscopico">termo</Termo> é um jeito de os giros se somarem.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler um termo">
+    **Índice, letra, J.** ³P₂: S = 1, L = 1, J = 2 *(Atk, p. 352–354)*.
+
+    **A ordem de somar,** órbitas com órbitas e spins com spins, é o <Termo id="acoplamento-russell-saunders">acoplamento Russell–Saunders</Termo>. Vale em átomos leves *(Atk, p. 354)*.
+
+    **Na mesma subcamada,** a exclusão de Pauli corta termos: p² fica só com ³P, ¹D e ¹S *(Atk, p. 354)*.
+
+    **Contar um a um:** [microestados](/inorganica/espectroscopia-e-magnetismo#microestados).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="evitar" titulo="Os que se evitam">
+  <OsQueSeEvitam
+    client:visible
+    descricao="Dois elétrons num fio. Uma curva mostra onde o segundo costuma estar, conforme o lugar do primeiro. Com spins opostos, os dois podem ocupar o mesmo ponto. Com spins paralelos, a curva cai a zero exatamente onde está o primeiro."
+  />
+  <Legenda>
+    Vire o spin e arraste. É a <Termo id="correlacao-de-spin">correlação de spin</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem o buraco">
+    **Regra de fundo.** Trocar dois elétrons muda o sinal da função de onda: <Termo id="principio-de-pauli-antissimetria">princípio de Pauli</Termo> *(Atk, p. 338)*.
+
+    **Escrita pronta:** o <Termo id="determinante-de-slater">determinante de Slater</Termo> já obedece *(Atk, p. 339)*.
+
+    **Hund.** Spins paralelos deixam o átomo encolher um pouco, e o núcleo atrai melhor *(Atk, p. 341)*.
+
+    **O modelo daqui** são dois elétrons em [níveis 1 e 2 de uma caixa](/fisico-quimica/particula-na-caixa-e-tunelamento), sem repulsão elétrica.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="acordo" titulo="O acordo">
+  <OAcordo
+    client:visible
+    descricao="Um núcleo de carga 2 mais, com duas nuvens. Cada elétron ajusta o próprio tamanho ao fundo do seu poço de energia, que muda quando o outro se ajusta. Em poucos turnos as duas nuvens param em 47 picômetros, com energia 2 por cento acima da medida."
+  />
+  <Legenda>
+    Um ajuste muda o poço do outro. Repetir até parar é o <Termo id="campo-autoconsistente">campo autoconsistente</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="O que falta nos 2%">
+    **Não há fórmula exata** para dois elétrons que se repelem; por isso, voltas *(Atk, p. 336 e 345)*.
+
+    **Aqui** cada nuvem tem só um botão, o tamanho. Os programas ajustam a forma inteira.
+
+    **O erro que sobra** é a média: elétrons de verdade desviam um do outro a cada instante.
+
+    **Carga efetiva.** O acordo equivale a 1,69 em vez de 2: compare com [Slater](/inorganica/estrutura-atomica#regras-de-slater).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="helio" titulo="Dois hélios em um">
+  <DoisHelios
+    client:visible
+    descricao="Duas escadas de níveis do hélio, uma de spins opostos e outra de spins paralelos. O elétron cai só dentro da mesma escada e para a coluna vizinha. Cada queda visível grava uma linha: 388,9, 501,6, 587,6, 667,8, 706,5 e 728,1 nanômetros."
+  />
+  <Legenda>
+    Grave as seis linhas. As quedas obedecem às <Termo id="regra-de-selecao-atomica">regras de seleção</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que há quedas proibidas">
+    **O fóton leva giro.** Uma unidade, sempre: de s se vai a p, de d a p ou f *(Atk, p. 335)*.
+
+    **Paralelo fica mais baixo.** É a cena anterior em ação *(Atk, p. 347)*.
+
+    **Um só elétron excitado.** Excitar dois custaria mais que arrancar um *(Atk, p. 348)*.
+
+    **Níveis fora de escala;** comprimentos de onda do CRC Handbook, p. 10-105. Em lâmpadas: [o elétron cai e a cor aparece](/quimica-geral/modelos-atomicos-e-periodicidade#espectro).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="amarelo" titulo="O amarelo que são dois">
+  <AmareloDuplo
+    client:visible
+    descricao="Um elétron gira em volta do sódio e faz um ímã; o spin é outro. A favor, o nível 3p sobe; contra, desce. Derrubando o elétron nas duas situações, o filme grava duas linhas amarelas: 589,16 e 589,76 nanômetros."
+  />
+  <Legenda>
+    Grave as duas linhas. A divisão é a <Termo id="estrutura-fina">estrutura fina</Termo>, obra do <Termo id="acoplamento-spin-orbita">acoplamento spin-órbita</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Dois ímãs no mesmo elétron">
+    **Dois níveis.** j = l + ½ ou l − ½; o de j menor fica embaixo *(Atk, p. 349–350)*.
+
+    **Num nível s** não há giro na órbita, e por isso 3s não se divide *(Atk, p. 349)*.
+
+    **Pequeno, mas fácil de ver:** 17,2 em quase 17 000 cm⁻¹ *(Atk, p. 351)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pesados" titulo="Átomos pesados">
+  <AtomosPesados
+    client:visible
+    descricao="Uma coluna com lítio, sódio, potássio, rubídio e césio. A separação entre os dois níveis cresce de 0,35 no lítio a 17 no sódio, 58 no potássio, 237 no rubídio e 555 por centímetro no césio, que é revelado depois de uma aposta."
+  />
+  <Legenda>
+    Desça o grupo e aposte no césio.
+  </Legenda>
+  <EntendaMelhor titulo="Quando a soma muda de ordem">
+    **Vista do elétron,** o núcleo é que gira em volta: mais prótons, mais corrente, ímã mais forte *(Atk, p. 351)*.
+
+    **Em átomos pesados** cada elétron soma primeiro o próprio spin com a própria órbita *(Atk, p. 355)*.
+
+    **S deixa de valer,** e quedas entre tripleto e singleto aparecem *(Atk, p. 356)*. Veja [luminescência](/instrumental/luminescencia-molecular).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Orbitais, blindagem e tabela:** [estrutura atômica](/inorganica/estrutura-atomica).
+- **Termos em complexos:** [espectroscopia e magnetismo](/inorganica/espectroscopia-e-magnetismo).
+- **Linhas que medem metais:** [absorção atômica](/instrumental/absorcao-atomica).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="atomos-multieletronicos-spin-e-termos-01" numero={1} />
+<Questao id="atomos-multieletronicos-spin-e-termos-02" numero={2} />
+<Questao id="atomos-multieletronicos-spin-e-termos-03" numero={3} />
+<Questao id="atomos-multieletronicos-spin-e-termos-04" numero={4} />
+<Questao id="atomos-multieletronicos-spin-e-termos-05" numero={5} />
+
+## Referências
+
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed. (em inglês), Cap. 10, p. 335–357; Tabela 10.3, p. 1010.
+- *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 10-105 (linhas do hélio, NIST).
