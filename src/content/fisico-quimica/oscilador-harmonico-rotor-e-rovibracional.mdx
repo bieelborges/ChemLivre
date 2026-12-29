@@ -1,0 +1,154 @@
+---
+numero: 10
+titulo: "Oscilador, rotor e espectro rovibracional"
+area: estrutura
+resumo: "Tente parar uma ligação, entorte o poço até ela romper, some degraus, meça moléculas sem régua, aqueça uma fila de rotações e monte um espectro linha a linha."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 10 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed. em inglês, Cap. 9, p. 290–299, e Cap. 13, p. 443–459, lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-10-oscilador-e-rotor.json. Modelo: src/lib/fisico-quimica-10-oscilador-e-rotor.ts. Contrato e decisões: docs/contratos/fisico-quimica-10-oscilador-e-rotor.md.
+*/}
+
+import AlemDoLimite from '../../components/fisico-quimica-10-oscilador-e-rotor/AlemDoLimite.svelte';
+import EntortarOPoco from '../../components/fisico-quimica-10-oscilador-e-rotor/EntortarOPoco.svelte';
+import SomarDegraus from '../../components/fisico-quimica-10-oscilador-e-rotor/SomarDegraus.svelte';
+import MedirSemRegua from '../../components/fisico-quimica-10-oscilador-e-rotor/MedirSemRegua.svelte';
+import QuemGiraQuanto from '../../components/fisico-quimica-10-oscilador-e-rotor/QuemGiraQuanto.svelte';
+import DoisRamos from '../../components/fisico-quimica-10-oscilador-e-rotor/DoisRamos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="limite" titulo="Além do limite" ancora>
+  <AlemDoLimite
+    client:visible
+    descricao="Um poço em forma de parábola com sete degraus iguais. Uma bolinha vai e volta entre dois limites; a mancha quântica passa deles. No nível zero ainda há meio degrau de energia, e a chance de estar fora do limite é de dezesseis por cento. No nível seis, sete."
+  />
+  <Legenda>
+    Desça a energia. No <Termo id="oscilador-harmonico">oscilador harmônico</Termo>, nem a energia chega a zero nem o <Termo id="limite-classico">limite clássico</Termo> é respeitado.
+  </Legenda>
+  <EntendaMelhor titulo="A mola quântica">
+    **Degraus iguais.** *E* = (*v* + ½)*h*ν *(Atk, p. 291)*.
+
+    **Fora do limite.** 16% em *v* = 0 e 7% em *v* = 6 *(Atk, p. 296–297)*. Não depende da massa nem da mola.
+
+    **É o mesmo [tunelamento](/fisico-quimica/particula-na-caixa-e-tunelamento#muro)** de uma barreira fina.
+
+    **A cara da mola** e o efeito da massa estão em [infravermelho e Raman](/instrumental/infravermelho-e-raman).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="morse" titulo="Entortar o poço">
+  <EntortarOPoco
+    client:visible
+    descricao="Uma parábola com degraus iguais. Puxando a parede direita para fora, ela se deita até virar a curva real do HCl: os degraus de cima se apertam e o poço termina num patamar, onde os átomos se separam."
+  />
+  <Legenda>
+    Puxe a parede. A <Termo id="curva-de-morse">curva de Morse</Termo> deixa a ligação romper; a <Termo id="anarmonicidade">anarmonicidade</Termo> encolhe os degraus.
+  </Legenda>
+  <EntendaMelhor titulo="O que a mola ideal não explica">
+    **Fórmula.** *V* = *D*(1 − e<sup>−*ax*</sup>)² *(Atk, p. 455)*.
+
+    **HCl.** ν̃ = 2991 cm⁻¹ e *D*₀ = 427,7 kJ/mol *(Atk, p. 1013)*.
+
+    **Harmônicos fracos.** Saltos de dois degraus, proibidos na mola ideal, aparecem de leve *(Atk, p. 456)*.
+
+    **Sobre este desenho.** Níveis calculados pela curva de Morse com esses dois dados; a posição exata dos mais altos é aproximada.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="somar" titulo="Somar os degraus">
+  <SomarDegraus
+    client:visible
+    descricao="Uma escada de quatro degraus cada vez menores para a molécula HgH. A cada subida, a mola entre mercúrio e hidrogênio estica mais e uma barra registra o fóton usado. No quarto degrau a ligação rompe, e a soma dá 35,6 quilojoules por mol."
+  />
+  <Legenda>
+    Suba até romper. A soma dos degraus é a energia da ligação.
+  </Legenda>
+  <EntendaMelhor titulo="Birge e Sponer">
+    **Dados reais.** 1203,7; 965,6; 632,4 e 172 cm⁻¹ *(Atk, p. 457)*.
+
+    **Quando faltam degraus** no espectro, traça-se uma reta e mede-se a área *(Atk, p. 456)*.
+
+    **Compare:** romper o HCl custa doze vezes mais.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="regua" titulo="Medir sem régua">
+  <MedirSemRegua
+    client:visible
+    descricao="Uma molécula de HCl girando e a mesma molécula parada, com o hidrogênio que se puxa para longe ou para perto do cloro. Embaixo, linhas medidas e linhas calculadas. Ligação longa aperta as linhas; curta, afasta. Em 127 picômetros elas coincidem."
+  />
+  <Legenda>
+    Estique até encaixar. No <Termo id="rotor-rigido">rotor rígido</Termo>, a <Termo id="constante-rotacional">constante rotacional</Termo> entrega o comprimento.
+  </Legenda>
+  <EntendaMelhor titulo="Do espaço à distância">
+    **Linhas** em 2*B*, 4*B*, 6*B*... *(Atk, p. 447–448)*.
+
+    ***B* = *h*/(8π²*c*μ*R*²)**, com μ a massa reduzida *(Atk, p. 444)*.
+
+    **HCl.** *B* = 10,593 cm⁻¹ e *R* = 127,45 pm *(Atk, p. 1013)*.
+
+    **Só moléculas polares** mostram rotação pura *(Atk, p. 447)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="lotacao" titulo="Quem gira quanto">
+  <QuemGiraQuanto
+    client:visible
+    descricao="Um termômetro e uma escada de rotações com sessenta moléculas. No frio, elas se juntam nos primeiros níveis. A trezentos kelvin, o nível mais cheio é o terceiro, e não o zero. Mais quente, a fila se espalha para cima."
+  />
+  <Legenda>
+    Aqueça até 300 K. Qual nível fica mais cheio?
+  </Legenda>
+  <EntendaMelhor titulo="Dois efeitos em disputa">
+    **Boltzmann** esvazia os níveis altos.
+
+    **Jeitos de girar.** O nível *J* tem 2*J* + 1 orientações *(Atk, p. 445)*.
+
+    **Vibração é outra história.** A 300 K, *kT* vale cerca de 200 cm⁻¹, contra 2991 do salto: quase todas ficam em *v* = 0 *(Atk, p. 455)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ramos" titulo="Dois ramos e um buraco">
+  <DoisRamos
+    client:visible
+    descricao="Dois andares de níveis de rotação, um para a vibração zero e outro para a vibração um. Uma molécula sobe de um andar ao outro. Só valem saltos para o nível vizinho. Cada um desenha uma linha: à direita, ramo R; à esquerda, ramo P. O centro fica vazio."
+  />
+  <Legenda>
+    Monte o espectro. A <Termo id="regra-de-selecao">regra de seleção</Termo> cria os <Termo id="ramos-p-e-r">ramos P e R</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Lendo o espectro real">
+    **Posições.** Ramo R em ν̃ + 2*B*(*J* + 1); ramo P em ν̃ − 2*BJ* *(Atk, p. 458)*.
+
+    **Alturas** seguem a lotação da cena anterior.
+
+    **Linhas em dupla.** No HCl natural, cada linha tem uma irmã menor, do ³⁷Cl *(Atk, p. 457)*.
+
+    **Refino.** Vibrando, a ligação estica: *B* cai de 10,440 para 10,136 cm⁻¹ *(Atk, p. 459)*.
+
+    **Ramo Q** existe em moléculas como o NO *(Atk, p. 457)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Instrumento que mede isso:** [infravermelho e Raman](/instrumental/infravermelho-e-raman).
+- **Outras partículas presas:** [partícula na caixa](/fisico-quimica/particula-na-caixa-e-tunelamento).
+- **Quais vibrações absorvem:** [simetria](/inorganica/simetria).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="oscilador-harmonico-rotor-e-rovibracional-01" numero={1} />
+<Questao id="oscilador-harmonico-rotor-e-rovibracional-02" numero={2} />
+<Questao id="oscilador-harmonico-rotor-e-rovibracional-03" numero={3} />
+<Questao id="oscilador-harmonico-rotor-e-rovibracional-04" numero={4} />
+<Questao id="oscilador-harmonico-rotor-e-rovibracional-05" numero={5} />
+
+## Referências
+
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed. (em inglês), Cap. 9, p. 290–299; Cap. 13, p. 443–459; Tabela 13.2, p. 1013.
