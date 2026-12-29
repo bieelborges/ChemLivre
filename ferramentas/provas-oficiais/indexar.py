@@ -15,7 +15,7 @@ def texto(rel):
 
 def chave(p):
     """Devolve {número: letra | 'ANULADA'} conforme o formato da banca."""
-    t = texto(p['gabarito']); f = p['formato']; r = {}
+    f = p['formato']; t = '' if f == 'manual' else texto(p['gabarito']); r = {}
     if f == 'cebraspe':
         ls = [l.split() for l in t.splitlines()]
         for a, b in zip(ls, [l for l in ls[1:]] + [[]]):

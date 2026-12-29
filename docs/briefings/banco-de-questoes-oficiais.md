@@ -6,12 +6,22 @@
 Provas que a própria banca publica de graça na internet: Enade (Química), EUQ, seleções de mestrado e doutorado em Química, concursos (perito, docente de IF, Petrobras, Anvisa).
 
 ## Regras da transcrição
-- Enunciado, alternativas e dados **iguais aos da prova**. Nada reescrito, "melhorado" ou completado pela IA. Trecho ilegível: a questão fica fora até alguém conferir o PDF.
+- Enunciado, alternativas e dados **iguais aos da prova**, com uma única exceção: material de terceiros (seção "Questão adaptada"). Nada reescrito, "melhorado" ou completado pela IA. Trecho ilegível: a questão fica fora até alguém conferir o PDF.
 - Créditos em toda questão: banca, prova, ano/edição, cargo ou programa, número da questão, link oficial da prova e do gabarito.
 - Resposta: só a do **gabarito definitivo**. A IA nunca corrige nem deduz o gabarito; se a conta dela não bater, a questão vai para a lista de conferência do Gabriel.
 - O PDF sai só do site oficial da banca e fica em `referencias/provas-oficiais/` (fora do Git).
-- Figura da prova: redesenhar em SVG sem mudar os dados, ou deixar a questão para depois. Foto, tirinha ou texto de terceiros dentro da prova não entra sem licença.
-- Ler a capa do caderno e o edital: se proibirem a reprodução, anotar aqui e levar ao Gabriel antes de publicar.
+- Figura da própria banca (gráfico, estrutura, esquema): redesenhar em SVG sem mudar os dados.
+- Ler a capa do caderno e o edital: se proibirem a reprodução, anotar aqui e levar ao Gabriel antes de publicar. IFRS: a capa proíbe divulgar; o Gabriel decidiu em 29/12/2026 usar, com créditos. Se a instituição pedir, a questão sai do ar.
+
+## Questão adaptada (decisão do Gabriel, 29/12/2026)
+Quando a questão traz **imagem ou texto de terceiros protegido** (foto, tirinha, trecho de livro, artigo ou notícia), ela não fica de fora: é **adaptada**.
+- Trocar, refazer ou editar **só o trecho protegido**; o resto fica igual ao da prova.
+- Imagem: desenho próprio em SVG com os mesmos dados, ou imagem com licença livre. Texto: reescrito com palavras próprias, mantendo todo dado de que a resposta depende e a citação da fonte original.
+- Nunca mudar comando, alternativas nem valores. O gabarito oficial precisa continuar valendo. Se o que se pergunta depende do próprio trecho (interpretar aquele texto ou aquela tirinha), a questão fica fora.
+- O estudante vê "Adaptada de [banca, prova, ano, questão]" e uma linha com o que mudou, ao lado do link da prova original.
+- O trecho adaptado é feito com IA: `"revisao": "ia"`.
+- Anulada: a adaptação não pode tocar na parte que causou a anulação.
+- Obra em domínio público ou com licença livre entra como está, com crédito.
 
 ## Questões anuladas
 Entram numa seção própria, **"Anuladas: o que deu errado?"**, fora do treino e do cálculo de acertos. Cada uma mostra:
@@ -26,13 +36,13 @@ Questões com gabarito alterado ou com duas respostas aceitas seguem a mesma ide
 
 ## Dados e página
 - Coleção nova, separada de `src/content/questoes/`: o esquema atual obriga dicas e o "porquê" de cada alternativa, que a prova não traz.
-- Campos: banca, prova, ano, edição, cargo/programa, número, links, situação (`valida`, `anulada`, `alterada`), enunciado, alternativas, gabarito, temas, módulos ligados, resolução (opcional), motivo da anulação.
-- Teste automático: reprova questão sem crédito completo, sem link ou sem gabarito definitivo, e anulada dentro do treino.
+- Campos: banca, prova, ano, edição, cargo/programa, número, links, situação (`valida`, `anulada`, `alterada`), adaptação (`null` ou o que mudou e o motivo), enunciado, alternativas, gabarito, temas, módulos ligados, resolução (opcional), motivo da anulação.
+- Teste automático: reprova questão sem crédito completo, sem link ou sem gabarito definitivo, anulada dentro do treino e questão adaptada sem dizer o que mudou.
 - Em `/questoes`: duas entradas, "Praticar" (as interativas) e "Provas oficiais", com filtros por prova, ano, tema e situação, em chips, sem `<select>`.
 - Em cada módulo: "Como isso cai em prova", com as questões oficiais do tema.
 
 ## Acervo localizado (29/12/2026)
-**34 provas com gabarito, 1.430 questões objetivas da parte específica (1.375 sem as repetidas), 45 anuladas (36 com o motivo oficial da banca) e 7 com gabarito alterado.** Nem todas são de Química: há itens de ensino, legislação, física e biologia, a separar na transcrição.
+**39 provas com gabarito, 1.580 questões objetivas da parte específica (1.525 sem as repetidas), 52 anuladas (36 com o motivo oficial da banca) e 10 com gabarito alterado.** Nem todas são de Química: há itens de ensino, legislação, física e biologia, a separar na transcrição.
 
 - `ferramentas/provas-oficiais/provas.json`: cada prova, com links oficiais, ressalvas e motivos das anulações.
 - `ferramentas/provas-oficiais/indice.json`: cada questão, com página do PDF, gabarito e situação (sem enunciado). `igualA` marca a repetida.
@@ -74,6 +84,11 @@ Questões com gabarito alterado ou com duas respostas aceitas seguem a mesma ide
 | Fundação Cesgranrio, Eletronuclear 2022: Químico | 35 | 1 |
 | Fundação Cesgranrio, Transpetro 2023: Química do Petróleo (nível médio) | 40 | — |
 | Fundação Cesgranrio, Transpetro 2023: Engenharia Química | 50 | 2 |
+| IFRS, Instituto Federal do Rio Grande do Sul 2014: Técnico de laboratório, área Química (Edital 09/2014) | 30 | — |
+| IFRS, Instituto Federal do Rio Grande do Sul 2015: Professor, Química Analítica (Edital 06/2015) | 30 | 1 |
+| IFRS, Instituto Federal do Rio Grande do Sul 2016: Professor, Química Ambiental (Edital 27/2015) | 30 | 1 |
+| IFRS, Instituto Federal do Rio Grande do Sul 2016: Professor, Engenharia: Termodinâmica e Reatores Químicos (Edital 27/2015) | 30 | — |
+| IFRS, Instituto Federal do Rio Grande do Sul 2018: Técnico de laboratório, Química (Edital 21/2018) | 30 | 5 |
 
 **Caderno comentado pela banca:** os três da Caesb 2024 trazem a justificativa oficial de cada alternativa.
 
@@ -85,7 +100,7 @@ Questões com gabarito alterado ou com duas respostas aceitas seguem a mesma ide
 - **Fundação Cesgranrio, Sema-MT (2026):** Gabarito não encontrado na página.
 - **IFMG, Ouro Preto, Edital 92/2024 (2024):** Gabarito definitivo não encontrado.
 - **IFSP, Edital 233/2015 (2015):** Gabarito definitivo não encontrado.
-- **IFRS, Concursos docentes (2016 a 2018):** A capa proíbe a divulgação ou impressão da prova: decidir com o Gabriel.
+- **IFRS, Editais 11/2013 e 19/2016 (2013 e 2016):** Provas baixadas; gabarito definitivo não localizado.
 - **IQSC-USP, Seleção de pós-graduação (2018 a 2026):** 15 semestres com prova objetiva, sem gabarito publicado encontrado.
 
 ### Discursivas de pós-graduação (fora do piloto)
@@ -98,7 +113,7 @@ Questões com gabarito alterado ou com duas respostas aceitas seguem a mesma ide
 
 ### Cuidados na transcrição
 - O texto do PDF perde índices, expoentes e fórmulas e mistura colunas: transcrever olhando a página, nunca copiar direto.
-- Várias questões citam livro, artigo ou site de terceiros: vale a regra de figuras e textos de terceiros.
+- Várias questões citam livro, artigo ou site de terceiros: vale a seção "Questão adaptada".
 - Enade 2005 e 2008 e Prova Nacional Docente 2025: o gabarito publicado não traz a palavra "definitivo".
 - Polícia Civil da Paraíba 2021 (área Geral): a questão 68 está anulada no gabarito, mas a lista de motivos repete a 67.
 
