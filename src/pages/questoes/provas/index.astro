@@ -1,0 +1,91 @@
+---
+// index.astro — catálogo das provas oficiais, com filtros por banca e por ano.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CartaoCatalogo from '../../../components/CartaoCatalogo.astro';
+import { url } from '../../../lib/caminhos';
+import { carregarProvas } from '../../../lib/provas-carregadas';
+import { nomeDaProva } from '../../../lib/provas-oficiais';
+
+const provas = (await carregarProvas())
+  .map(({ p, questoes }) => ({ p, total: questoes.length, prontas: questoes.filter((q) => q.situacao !== 'anulada' && !q.espera).length, anuladas: questoes.filter((q) => q.situacao === 'anulada').length }))
+  .sort((a, b) => b.p.ano - a.p.ano);
+const bancas = [...new Set(provas.map(({ p }) => p.banca))].sort();
+const anos = [...new Set(provas.map(({ p }) => p.ano))].sort((a, b) => b - a);
+const prontas = provas.reduce((n, x) => n + x.prontas, 0);
+const anuladas = provas.reduce((n, x) => n + x.anuladas, 0);
+---
+
+<BaseLayout titulo="Provas oficiais" descricao="Questões oficiais de Enade, Prova Nacional Docente e concursos de Química, com o gabarito definitivo da banca.">
+  <div class="container pagina">
+    <header class="topo">
+      <h1>Provas oficiais</h1>
+      <p class="intro">Enade, Prova Nacional Docente e concursos de Química. Questões como saíram na prova, com o gabarito definitivo da banca.</p>
+      <ul class="resumo" aria-label="Resumo">
+        <li><strong>{prontas.toLocaleString('pt-BR')}</strong> questões</li>
+        <li><strong>{provas.length}</strong> provas</li>
+      </ul>
+      <nav class="abas" aria-label="Tipos de questão">
+        <a href={url('/questoes')}>Praticar</a>
+        <a href={url('/questoes/provas')} aria-current="page">Provas oficiais</a>
+      </nav>
+    </header>
+    <div class="filtros" id="filtros" hidden>
+      <div class="fichas" role="group" aria-label="Banca" data-filtro="banca">
+        <button type="button" data-valor="" aria-pressed="true">Todas as bancas</button>
+        {bancas.map((b) => <button type="button" data-valor={b} aria-pressed="false">{b.replace('Fundação ', '')}</button>)}
+      </div>
+      <div class="fichas" role="group" aria-label="Ano" data-filtro="ano">
+        <button type="button" data-valor="" aria-pressed="true">Todos os anos</button>
+        {anos.map((a) => <button type="button" data-valor={String(a)} aria-pressed="false">{a}</button>)}
+      </div>
+    </div>
+    <p id="vazio" role="status" hidden>Nenhuma prova dessa banca nesse ano.</p>
+    <ul class="grade">
+      {provas.map(({ p, prontas, total }) => (
+        <CartaoCatalogo data-banca={p.banca} data-ano={p.ano} href={url(`/questoes/provas/${p.id}`)} titulo={nomeDaProva(p)} etiqueta={p.banca} resumo={p.cargo} rodape={prontas === total ? `${total} questões` : `${prontas} de ${total} questões prontas`} />
+      ))}
+    </ul>
+    <a class="anuladas" href={url('/questoes/provas/anuladas')}><strong>Anuladas: o que deu errado?</strong><span>{anuladas} questões que a banca anulou, com o motivo oficial quando ele foi publicado.</span></a>
+  </div>
+</BaseLayout>
+
+<script>
+  const filtros = document.getElementById('filtros')!;
+  const vazio = document.getElementById('vazio')!;
+  const itens = [...document.querySelectorAll<HTMLElement>('.grade > li')];
+  const escolha: Record<string, string> = { banca: '', ano: '' };
+  filtros.hidden = false;
+  filtros.addEventListener('click', (e) => {
+    const botao = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
+    const grupo = botao?.parentElement;
+    if (!botao || !grupo?.dataset.filtro) return;
+    escolha[grupo.dataset.filtro] = botao.dataset.valor ?? '';
+    for (const b of grupo.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b === botao));
+    for (const i of itens) i.hidden = Boolean((escolha.banca && i.dataset.banca !== escolha.banca) || (escolha.ano && i.dataset.ano !== escolha.ano));
+    vazio.hidden = itens.some((i) => !i.hidden);
+  });
+</script>
+
+<style>
+  .pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .topo, .filtros { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-2); }
+  .filtros[hidden], .grade > :global(li[hidden]) { display: none; }
+  h1, p { margin: 0; }
+  .abas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .abas a { display: inline-flex; align-items: center; min-height: var(--altura-toque); padding: 0 var(--espaco-3); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-pilula); background: var(--superficie); color: var(--texto); font-size: var(--tamanho-rotulo); font-weight: 600; text-decoration: none; }
+  .abas a[aria-current='page'] { border-color: var(--destaque); background: var(--destaque-suave); color: var(--destaque-texto); }
+  .intro { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); color: var(--texto-secundario); }
+  .resumo { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--espaco-1) var(--espaco-4); color: var(--texto-secundario); }
+  .resumo strong { font-size: var(--tamanho-h2); color: var(--texto); }
+  .fichas { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+  .fichas button { min-height: var(--altura-toque); padding: 0 var(--espaco-3); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-pilula); background: var(--superficie); color: var(--texto); font: inherit; font-size: var(--tamanho-rotulo); font-weight: 600; cursor: pointer; }
+  .fichas button[aria-pressed='true'] { border-color: var(--destaque); background: var(--destaque-suave); color: var(--destaque-texto); }
+  @media (max-width: 47.99rem) {
+    .fichas { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--espaco-3)); padding: var(--espaco-1) var(--espaco-3); scrollbar-width: none; }
+    .fichas button { flex: none; }
+  }
+  .grade { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--espaco-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+  .anuladas { display: grid; gap: var(--espaco-1); padding: var(--espaco-4); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-md); background: var(--superficie); color: var(--texto); text-decoration: none; }
+  .anuladas:hover { border-color: var(--destaque); }
+  .anuladas span { color: var(--texto-secundario); }
+</style>

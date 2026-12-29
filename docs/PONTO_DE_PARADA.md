@@ -14,7 +14,7 @@
 - Busca do site pronta (28/12), barra lateral e índices das trilhas e do laboratório refeitos. Auditoria de UX só no fim de todas as tarefas.
 - Ilustrações aprovadas: aproveitadas em 28/12 (vidrarias em 12 figuras e quatro esquemas de Inorgânica); as demais repetem figuras interativas que já existem. Pictogramas GHS só os oficiais.
 - Documentos reorganizados em 26/12: `COMECE_AQUI.md` (Gabriel), uma lista só de tarefas, prontos em `docs/arquivo/`.
-- Provas oficiais: 39 provas e 1.580 questões localizadas e indexadas em 29/12 (`ferramentas/provas-oficiais/`); nenhuma transcrita ainda.
+- Provas oficiais: 39 provas e 1.580 questões transcritas em 29/12, com página em `/questoes/provas`. 1.212 para resolver, 45 anuladas à mostra; as demais esperam o desenho da figura (239) ou uma cópia legível (9 do IFF 2018).
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).

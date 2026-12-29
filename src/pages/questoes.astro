@@ -33,6 +33,10 @@ const comQuestoes = grupos.filter((g) => g.mods.length);
         <li><strong>{comQuestoes.reduce((n, g) => n + g.mods.length, 0)}</strong> módulos</li>
         <li><strong>{comQuestoes.length}</strong> trilhas</li>
       </ul>
+      <nav class="atalhos" aria-label="Tipos de questão">
+        <a href={url('/questoes')} aria-current="page">Praticar</a>
+        <a href={url('/questoes/provas')}>Provas oficiais</a>
+      </nav>
     </header>
     <Praticar client:load itens={itens} trilhas={comQuestoes.map(({ rota, nome, area }) => ({ rota, nome, area }))} titulos={titulos} base={url('/')} />
     <h2 class="por-modulo">Por módulo</h2>
@@ -79,6 +83,7 @@ const comQuestoes = grupos.filter((g) => g.mods.length);
     border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-pilula);
     background: var(--superficie); color: var(--texto); font-size: var(--tamanho-rotulo); font-weight: 600; text-decoration: none;
   }
+  .atalhos a[aria-current='page'] { border-color: var(--destaque); background: var(--destaque-suave); color: var(--destaque-texto); }
   .atalhos a:hover { border-color: var(--area, var(--destaque)); }
   .atalhos .n { color: var(--texto-secundario); font-weight: 500; }
   .ponto { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--area, var(--destaque)); flex: none; }

@@ -1,0 +1,88 @@
+---
+// [prova].astro — uma prova oficial inteira, para resolver na ordem. As anuladas ficam em página própria.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import QuestaoOficial from '../../../components/questoes/QuestaoOficial.astro';
+import { url } from '../../../lib/caminhos';
+import { carregarProvas } from '../../../lib/provas-carregadas';
+import { linkDaProva, linkDoGabarito, nomeDaProva, type Prova, type QuestaoOficial as Q } from '../../../lib/provas-oficiais';
+import 'katex/dist/katex.min.css';
+
+export async function getStaticPaths() {
+  return (await carregarProvas()).map(({ p, questoes }) => ({ params: { prova: p.id }, props: { p, questoes } }));
+}
+const { p, questoes } = Astro.props as { p: Prova; questoes: Q[] };
+const treino = questoes.filter((q) => q.situacao !== 'anulada' && !q.espera);
+const numeros = (l: Q[]) => l.map((q) => q.numero).join(', ');
+const semFigura = questoes.filter((q) => q.situacao !== 'anulada' && q.espera === 'figura');
+const semCopia = questoes.filter((q) => q.situacao !== 'anulada' && q.espera === 'copia');
+const anuladas = questoes.filter((q) => q.situacao === 'anulada');
+const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
+---
+
+<BaseLayout titulo={`${nomeDaProva(p)}: ${p.cargo}`} descricao={`Questões oficiais da prova ${nomeDaProva(p)} (${p.banca}), ${p.cargo}, com o gabarito definitivo.`}>
+  <div class="container pagina">
+    <header class="topo">
+      <a class="volta" href={url('/questoes/provas')}>← Provas oficiais</a>
+      <h1>{nomeDaProva(p)}</h1>
+      <p class="intro">{p.cargo}</p>
+      <p class="fonte">Banca: {p.banca}. Questões como saíram na prova. <a href={linkDaProva(p)}>Prova original</a> · <a href={linkDoGabarito(p)}>Gabarito</a>{p.avisoPublico && <><br />{p.avisoPublico}</>}</p>
+      {(semFigura.length > 0 || semCopia.length > 0 || anuladas.length > 0) && (
+        <details>
+          <summary>{plural(semFigura.length + semCopia.length + anuladas.length, 'questão desta prova não está', 'questões desta prova não estão')} aqui</summary>
+          <ul>
+            {semFigura.length > 0 && <li>Falta desenhar a figura: {numeros(semFigura)}.</li>}
+            {semCopia.length > 0 && <li>O arquivo oficial está ilegível em parte: {numeros(semCopia)}.</li>}
+            {anuladas.length > 0 && <li>Anuladas pela banca: {numeros(anuladas)}. Veja <a href={url('/questoes/provas/anuladas')}>o que deu errado</a>.</li>}
+          </ul>
+        </details>
+      )}
+    </header>
+    {treino.length > 0 && <p class="placar" aria-live="polite">Certas: <strong data-certas>0</strong> · Respondidas: <span data-feitas>0</span> de {treino.length}</p>}
+    <section class="lista" aria-label="Questões">
+      {treino.map((q, i) => <QuestaoOficial q={q} p={p} comApoio={q.apoio !== treino[i - 1]?.apoio} />)}
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const certas = document.querySelector('[data-certas]');
+  const feitas = document.querySelector('[data-feitas]');
+  let nCertas = 0;
+  let nFeitas = 0;
+  for (const questao of document.querySelectorAll<HTMLElement>('.oficial[data-gabarito]')) {
+    const botoes = [...questao.querySelectorAll<HTMLButtonElement>('button[data-letra]')];
+    const resultado = questao.querySelector('.resultado');
+    for (const botao of botoes)
+      botao.addEventListener('click', () => {
+        if (botao.getAttribute('aria-disabled') === 'true') return;
+        const gabarito = questao.dataset.gabarito;
+        const certa = botao.dataset.letra === gabarito;
+        botao.setAttribute('aria-pressed', 'true');
+        for (const b of botoes) {
+          b.setAttribute('aria-disabled', 'true');
+          if (b.dataset.letra === gabarito) b.dataset.estado = 'certa';
+          else if (b === botao) b.dataset.estado = 'errada';
+        }
+        const nome = gabarito === 'C' && botoes.length === 2 ? 'Certo' : gabarito === 'E' && botoes.length === 2 ? 'Errado' : gabarito;
+        if (resultado) resultado.textContent = certa ? 'Você acertou.' : `Não é essa. Gabarito definitivo: ${nome}.`;
+        questao.querySelector('.depois')?.removeAttribute('hidden');
+        nFeitas++;
+        if (certa) nCertas++;
+        if (certas) certas.textContent = String(nCertas);
+        if (feitas) feitas.textContent = String(nFeitas);
+      });
+  }
+</script>
+
+<style>
+  .pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .topo { display: grid; gap: var(--espaco-2); }
+  h1, p { margin: 0; }
+  .volta { justify-self: start; display: inline-flex; align-items: center; min-height: var(--altura-toque); }
+  .intro { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); color: var(--texto-secundario); }
+  summary { min-height: var(--altura-toque); display: flex; align-items: center; cursor: pointer; color: var(--destaque-texto); font-weight: 600; }
+  .placar { justify-self: start; order: 3; padding: var(--espaco-2) var(--espaco-3); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-pilula); background: var(--superficie); font-size: var(--tamanho-rotulo); }
+  /* No celular o placar fica no fim: flutuando, cobriria o texto. */
+  @media (min-width: 48rem) { .placar { position: sticky; bottom: var(--espaco-3); z-index: 1; } }
+  .lista { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); }
+</style>

@@ -132,6 +132,35 @@ const questoes = defineCollection({
   ]),
 });
 
+/** Provas oficiais transcritas (uma por arquivo). O crédito e o gabarito definitivo vêm de ferramentas/provas-oficiais. */
+const mapaDeTextos = z.record(z.string(), z.string());
+const provasOficiais = defineCollection({
+  loader: glob({ pattern: "*.json", base: "./src/content/provas-oficiais" }),
+  schema: z.object({
+    prova: z.string(),
+    /** Textos de apoio, usados por mais de uma questão. */
+    textos: mapaDeTextos,
+    questoes: z.array(
+      z.object({
+        numero: z.number().int(),
+        pagina: z.number().int().optional(),
+        grupo: z.string().optional(),
+        enunciado: z.string().optional(),
+        alternativas: z.array(z.object({ letra: z.string(), texto: z.string() })).optional(),
+        /** Justificativa publicada pela própria banca, por alternativa. */
+        comentarioOficial: mapaDeTextos.optional(),
+        /** Motivo para não mostrar (PDF oficial ilegível). */
+        fora: z.string().optional(),
+        /** "prova#numero" da questão idêntica já transcrita. */
+        igualA: z.string().optional(),
+      }),
+    ),
+    figurasPendentes: mapaDeTextos.optional(),
+    adaptacoes: mapaDeTextos.optional(),
+    notas: mapaDeTextos.optional(),
+  }),
+});
+
 /** Biblioteca clássica: um .md por obra traduzida (nome do arquivo = slug de src/data/biblioteca.json). */
 const biblioteca = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/biblioteca" }),
@@ -155,4 +184,5 @@ export const collections = {
   bioquimica,
   paginas,
   questoes,
+  "provas-oficiais": provasOficiais,
 };

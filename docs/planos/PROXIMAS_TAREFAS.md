@@ -87,9 +87,13 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 
 **Banco de questões oficiais** (`docs/briefings/banco-de-questoes-oficiais.md`; as questões interativas atuais continuam)
 - [x] Localizar as provas: 39 com gabarito, 1.580 questões no índice (29/12; `ferramentas/provas-oficiais/`)
-- [ ] Piloto: estrutura, página "Provas oficiais" e cerca de 20 questões do Enade Química, com créditos e gabarito definitivo
-- [ ] EUQ, com a seção de questões anuladas e o motivo da anulação (depois de o Gabriel conferir o piloto)
-- [ ] Seleções de mestrado e concursos, uma banca por vez (depois de o Gabriel conferir o piloto)
+- [x] Transcrever as 39 provas, cada questão comparada com a imagem da página (29/12; `src/content/provas-oficiais/`)
+- [x] Página "Provas oficiais" em `/questoes/provas`, com filtros por banca e ano, página das anuladas e teste automático (29/12, conferida no navegador)
+- [ ] Redesenhar em SVG as 239 figuras que faltam (descrição de cada uma em `figurasPendentes`); as questões entram na página quando a figura fica pronta. Pictogramas GHS só os oficiais
+- [ ] Marcar tema e módulo de cada questão, separar as que não são de Química, criar o filtro por tema e o "Como isso cai em prova" nos módulos
+- [ ] Anuladas: escrever a discussão química, com livro, edição e página
+- [ ] EUQ, com a seção de questões anuladas (falta o caderno das provas)
+- [ ] Seleções de mestrado e mais concursos, uma banca por vez (depois de o Gabriel conferir a página)
 
 **Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
 - [ ] Questões do tipo diagrama (43): trocar o `<select>` por fichas, para seguir a regra de nada de formulário

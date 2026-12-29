@@ -8,12 +8,14 @@ interface Props {
   rodape?: string;
   emBreve?: boolean;
   area?: string;
+  /** Dados extras no <li>, para filtros da página. */
+  [dado: `data-${string}`]: string | number | undefined;
 }
-const { href, titulo, resumo, etiqueta, rodape, emBreve = false, area } = Astro.props;
+const { href, titulo, resumo, etiqueta, rodape, emBreve = false, area, ...dados } = Astro.props;
 const temFigura = Astro.slots.has('figura');
 ---
 
-<li class="cartao-catalogo" data-area={area}>
+<li class="cartao-catalogo" data-area={area} {...dados}>
   {temFigura && <div class="figura"><slot name="figura" /></div>}
   {(etiqueta || emBreve) && (
     <div class="topo">

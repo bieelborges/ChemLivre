@@ -120,11 +120,19 @@ Questões com gabarito alterado ou com duas respostas aceitas seguem a mesma ide
 ### Ainda não procurado a fundo
 UFRJ, UFPA, Unifesspa, Ufes e Ifal (técnicos e docentes), Olimpíada Brasileira de Química, Petrobras e Transpetro de 2010 a 2018 (só achadas em sites de terceiros), outras bancas (FGV, Vunesp, IBFC, Instituto AOCP).
 
-## Etapas (uma por sessão)
-1. **Piloto:** estrutura, teste, página e cerca de 20 questões do Enade Química, com ao menos uma anulada, se houver.
-2. Conferência do Gabriel: transcrição, créditos e formato.
-3. EUQ. Em 29/12 a página https://euq.sbq.org.br/chamadasi.php mostrava os gabaritos por edição (38 de 2025/2 e 33 de 2025/1 anuladas; 39 de 2026/2 e 10 de 2026/1 com duas respostas); o caderno das provas ainda não foi localizado.
-4. Seleções de mestrado e concursos, uma banca por vez.
+## Feito em 29/12/2026
+- As 39 provas transcritas em `src/content/provas-oficiais/` (um arquivo por prova). O crédito, os links e o gabarito não são digitados ali: vêm de `ferramentas/provas-oficiais/`.
+- Marcas do texto: explicadas no início de `src/lib/texto-prova.ts`. Regras do que aparece: `src/lib/provas-oficiais.ts`, com o teste ao lado.
+- Página `/questoes/provas`, uma página por prova e "Anuladas: o que deu errado?".
+- Questão com figura por desenhar (`figurasPendentes`) ou PDF ilegível (`fora`) não aparece; a página da prova lista os números.
+
+## Falta
+1. Redesenhar as figuras em SVG.
+2. Tema e módulo de cada questão, com o filtro por tema e o "Como isso cai em prova".
+3. Discussão química das anuladas, com fonte.
+4. Conferência do Gabriel: transcrição, créditos e formato.
+5. EUQ. Em 29/12 a página https://euq.sbq.org.br/chamadasi.php mostrava os gabaritos por edição (38 de 2025/2 e 33 de 2025/1 anuladas; 39 de 2026/2 e 10 de 2026/1 com duas respostas); o caderno das provas ainda não foi localizado.
+6. Seleções de mestrado e mais concursos, uma banca por vez.
 
 ## Pronto quando
 Cada questão foi comparada com o PDF oficial, o teste passa, o build passa e a página foi conferida no navegador, no computador e no celular.

@@ -1,0 +1,38 @@
+---
+// anuladas.astro — questões anuladas pela banca, com o motivo oficial. Ficam fora do treino e da conta de acertos.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import QuestaoOficial from '../../../components/questoes/QuestaoOficial.astro';
+import { url } from '../../../lib/caminhos';
+import { carregarProvas } from '../../../lib/provas-carregadas';
+import { nomeDaProva } from '../../../lib/provas-oficiais';
+import 'katex/dist/katex.min.css';
+
+const todas = (await carregarProvas()).flatMap(({ p, questoes }) => questoes.filter((q) => q.situacao === 'anulada').map((q) => ({ p, q })));
+const prontas = todas.filter(({ q }) => !q.espera);
+const comMotivo = prontas.filter(({ q }) => q.motivoOficial);
+const semMotivo = prontas.filter(({ q }) => !q.motivoOficial);
+const esperam = todas.filter(({ q }) => q.espera);
+---
+
+<BaseLayout titulo="Anuladas: o que deu errado?" descricao="Questões de Química anuladas em provas oficiais, com o motivo publicado pela banca.">
+  <div class="container pagina">
+    <header class="topo">
+      <a class="volta" href={url('/questoes/provas')}>← Provas oficiais</a>
+      <h1>Anuladas: o que deu errado?</h1>
+      <p class="intro">A questão como saiu na prova e o motivo que a banca publicou. Antes de ler o motivo, tente achar o erro.</p>
+    </header>
+    {comMotivo.map(({ p, q }) => <QuestaoOficial q={q} p={p} comProva />)}
+    {semMotivo.length > 0 && <p class="secao">Nas próximas, a banca anulou sem publicar o motivo.</p>}
+    {semMotivo.map(({ p, q }) => <QuestaoOficial q={q} p={p} comProva />)}
+    {esperam.length > 0 && <p class="secao">Faltam {esperam.length}, à espera do desenho da figura: {esperam.map(({ p, q }) => `${nomeDaProva(p)} (${q.numero})`).join(', ')}.</p>}
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  .topo { display: grid; gap: var(--espaco-2); }
+  h1, p { margin: 0; }
+  .volta { justify-self: start; display: inline-flex; align-items: center; min-height: var(--altura-toque); }
+  .intro { max-width: var(--largura-leitura); font-size: var(--tamanho-h3); line-height: var(--linha-h3); color: var(--texto-secundario); }
+  .secao { max-width: var(--largura-leitura); color: var(--texto-secundario); }
+</style>

@@ -1,0 +1,101 @@
+---
+// QuestaoOficial.astro — uma questão de prova oficial, igual à da banca. As respostas são conferidas pelo script da página da prova.
+import { alternativasDe, linkDaProva, linkDoGabarito, nomeDaProva, type Prova, type QuestaoOficial } from '../../lib/provas-oficiais';
+import { linhaDeProva, textoDeProva } from '../../lib/texto-prova';
+
+interface Props {
+  q: QuestaoOficial;
+  p: Prova;
+  /** Mostra o texto de apoio (a página da prova só o repete quando ele muda). */
+  comApoio?: boolean;
+  /** Na página das anuladas, o título traz a prova. */
+  comProva?: boolean;
+}
+const { q, p, comApoio = true, comProva = false } = Astro.props;
+const anulada = q.situacao === 'anulada';
+const alternativas = alternativasDe(q);
+const id = `${p.id}-${q.numero}`;
+const Titulo = comProva ? 'h2' : 'h3';
+---
+
+{comApoio && q.apoio && <div class="apoio texto-de-prova" set:html={textoDeProva(q.apoio)} />}
+<article class="oficial" id={`q${comProva ? `-${id}` : q.numero}`} aria-labelledby={id} data-gabarito={q.gabarito ?? undefined}>
+  <header>
+    <Titulo id={id}>{comProva ? `${nomeDaProva(p)}, questão ${q.numero}` : `Questão ${q.numero}`}</Titulo>
+    {q.situacao === 'alterada' && <span class="selo">Gabarito alterado</span>}
+    {anulada && !comProva && <span class="selo">Anulada</span>}
+  </header>
+  {q.adaptacoes.map((a) => <p class="aviso"><strong>Adaptada de {p.banca}, {nomeDaProva(p)}, questão {q.numero}.</strong> {a} <span class="ia">Adaptação feita com IA.</span></p>)}
+  <div class="texto-de-prova" set:html={textoDeProva(q.enunciado)} />
+  {
+    anulada ? (
+      <ol class="alternativas parada">
+        {alternativas.map((a) => (
+          <li><span class="letra">{a.letra}</span><span class="texto-de-prova" set:html={linhaDeProva(a.texto)} /></li>
+        ))}
+      </ol>
+    ) : (
+      <div class="alternativas" role="group" aria-label={`Alternativas da questão ${q.numero}`}>
+        {alternativas.map((a) => (
+          <button type="button" data-letra={a.letra} aria-pressed="false"><span class="letra">{a.letra}</span><span class="texto-de-prova" set:html={linhaDeProva(a.texto)} /></button>
+        ))}
+      </div>
+    )
+  }
+  {!anulada && <p class="resultado" role="status" />}
+  {q.notas.map((n) => <p class="aviso">{n}</p>)}
+  {
+    (q.situacao !== 'valida' || q.comentarios) && (
+      <div class="depois" hidden={!anulada}>
+        {q.situacao === 'alterada' && <p>A banca mudou o gabarito{q.gabaritoPreliminar && <> de {q.gabaritoPreliminar}</>} para {q.gabarito}. {q.motivoOficial ? <>Motivo publicado: “<span set:html={linhaDeProva(q.motivoOficial)} />”</> : 'Ela não publicou o motivo.'}</p>}
+        {anulada && <p><strong>Por que a banca anulou:</strong> {q.motivoOficial ? <>“<span set:html={linhaDeProva(q.motivoOficial)} />”</> : 'a banca não publicou o motivo.'} {q.gabaritoPreliminar && <>O gabarito preliminar era {q.gabaritoPreliminar}.</>}</p>}
+        {q.comentarios && (
+          <details>
+            <summary>Justificativa da banca</summary>
+            {Object.entries(q.comentarios).map(([l, c]) => <div class="justificativa"><strong>{l}</strong><div class="texto-de-prova" set:html={textoDeProva(c)} /></div>)}
+          </details>
+        )}
+      </div>
+    )
+  }
+  <p class="credito">
+    {p.banca}, {nomeDaProva(p)}, {p.cargo}, questão {q.numero}. <a href={linkDaProva(p)}>Prova</a> · <a href={linkDoGabarito(p)}>Gabarito</a>{anulada && p.linkJustificativas && <> · <a href={p.linkJustificativas}>Motivos da banca</a></>}
+  </p>
+</article>
+
+<style>
+  .oficial, .apoio { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-3); padding: var(--espaco-4); background: var(--superficie); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-md); scroll-margin-top: calc(var(--espaco-6) + var(--espaco-3)); }
+  .apoio { background: transparent; }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); }
+  h2, h3 { margin: 0; font-size: var(--tamanho-h3); line-height: var(--linha-h3); }
+  p { margin: 0; }
+  .selo { padding: 0 var(--espaco-2); border-radius: var(--raio-pilula); background: var(--aviso-suave); color: var(--aviso); font-size: var(--tamanho-legenda); font-weight: 600; }
+  .aviso { padding: var(--espaco-2) var(--espaco-3); border-radius: var(--raio-sm); background: var(--aviso-suave); color: var(--texto); font-size: var(--tamanho-rotulo); line-height: var(--linha-rotulo); }
+  .ia { color: var(--texto-secundario); }
+  .alternativas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-2); }
+  .alternativas button, .parada li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--espaco-3); align-items: start; width: 100%; min-height: var(--altura-toque); padding: var(--espaco-2) var(--espaco-3); border: var(--borda-fina) solid var(--borda); border-radius: var(--raio-sm); background: transparent; color: var(--texto); font: inherit; text-align: start; }
+  .alternativas button { cursor: pointer; }
+  .alternativas button:hover:not([aria-disabled='true']) { border-color: var(--destaque); }
+  .alternativas button[aria-disabled='true'] { cursor: default; }
+  .letra { font-weight: 700; color: var(--texto-secundario); }
+  .alternativas button[data-estado='certa'] { border-color: var(--destaque); background: var(--destaque-suave); }
+  .alternativas button[data-estado='errada'] { border-color: var(--erro); background: var(--erro-suave); }
+  .resultado { font-weight: 600; }
+  .resultado:empty { display: none; }
+  .depois { display: grid; gap: var(--espaco-2); }
+  .depois[hidden] { display: none; }
+  summary { min-height: var(--altura-toque); display: flex; align-items: center; font-weight: 600; color: var(--destaque-texto); cursor: pointer; }
+  .justificativa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--espaco-2); padding-block: var(--espaco-2); border-top: var(--borda-fina) solid var(--borda); }
+  .credito { font-size: var(--tamanho-legenda); line-height: var(--linha-legenda); color: var(--texto-secundario); }
+
+  .texto-de-prova { overflow-wrap: anywhere; }
+  .texto-de-prova :global(p) { margin: 0 0 var(--espaco-2); max-width: var(--largura-leitura); }
+  .texto-de-prova :global(p:last-child) { margin-bottom: 0; }
+  .texto-de-prova :global(ul) { margin: 0 0 var(--espaco-2); padding-inline-start: var(--espaco-4); }
+  .texto-de-prova :global(sub), .texto-de-prova :global(sup) { line-height: 0; font-size: 0.75em; }
+  .texto-de-prova :global(.katex-display) { overflow-x: auto; overflow-y: hidden; }
+  .texto-de-prova :global(.rolagem) { overflow-x: auto; margin-block: var(--espaco-2); }
+  .texto-de-prova :global(table) { border-collapse: collapse; font-size: var(--tamanho-rotulo); overflow-wrap: normal; }
+  .texto-de-prova :global(th), .texto-de-prova :global(td) { padding: var(--espaco-1) var(--espaco-2); border: var(--borda-fina) solid var(--borda); text-align: start; vertical-align: top; }
+  .texto-de-prova :global(th) { background: var(--fundo); }
+</style>
