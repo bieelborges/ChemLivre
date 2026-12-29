@@ -764,6 +764,10 @@
         {
           "modulo": "conjugacao-e-aromaticidade",
           "trilha": "organica"
+        },
+        {
+          "modulo": "acoplamentos-de-paladio-e-periciclicas",
+          "trilha": "organica"
         }
       ]
     },
@@ -855,6 +859,10 @@
       "tambem_em": [
         {
           "modulo": "bloco-d-e-organometalica"
+        },
+        {
+          "modulo": "acoplamentos-de-paladio-e-periciclicas",
+          "trilha": "organica"
         }
       ],
       "cena": "lewis"
@@ -5807,7 +5815,12 @@
       "revisao": "ia",
       "modulo_principal": "conjugacao-e-aromaticidade",
       "trilha": "organica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "acoplamentos-de-paladio-e-periciclicas",
+          "trilha": "organica"
+        }
+      ],
       "cena": "dieno"
     },
     {
@@ -7975,6 +7988,116 @@
       "trilha": "fisico-quimica",
       "tambem_em": [],
       "cena": "disputa"
+    },
+    {
+      "id": "acoplamento-cruzado",
+      "nome": "Acoplamento cruzado",
+      "definicao": "Reação que une dois fragmentos de carbono diferentes. Um metal, em geral o paládio, recebe os dois e os solta ligados.",
+      "fonte": "K. Shea, Organic Synthesis, LibreTexts, seção 2.2 (CC BY 4.0)",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "mesa"
+    },
+    {
+      "id": "reacao-de-suzuki",
+      "nome": "Reação de Suzuki",
+      "definicao": "Acoplamento de um haleto com um composto de boro, catalisado por paládio. Precisa de uma base que ative o boro.",
+      "fonte": "K. Shea, Organic Synthesis, LibreTexts, seção 2.2 (CC BY 4.0)",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "mesa"
+    },
+    {
+      "id": "transmetalacao",
+      "nome": "Transmetalação",
+      "definicao": "Etapa em que um grupo de carbono passa de um metal, ou do boro, para outro metal, como o paládio.",
+      "fonte": "K. Shea, Organic Synthesis, LibreTexts, seção 2.2 (CC BY 4.0)",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "mesa"
+    },
+    {
+      "id": "reacao-de-heck",
+      "nome": "Reação de Heck",
+      "definicao": "Troca de um H de um alceno por um anel ou grupo vinila que veio de um haleto, com catálise de paládio.",
+      "fonte": "K. Shea, Organic Synthesis, LibreTexts, seção 2.2 (CC BY 4.0)",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "heck"
+    },
+    {
+      "id": "reacao-periciclica",
+      "nome": "Reação pericíclica",
+      "definicao": "Reação em que todas as ligações mudam ao mesmo tempo, num só passo, por um estado de transição em roda.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1178",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "pontas"
+    },
+    {
+      "id": "reacao-eletrociclica",
+      "nome": "Reação eletrocíclica",
+      "definicao": "Uma cadeia conjugada fecha em anel, ou o anel se abre. Uma dupla vira a ligação simples nova.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1181–1186",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "pontas"
+    },
+    {
+      "id": "conrotatorio-e-disrotatorio",
+      "nome": "Conrotatório e disrotatório",
+      "definicao": "No conrotatório as duas pontas giram no mesmo sentido; no disrotatório, em sentidos opostos.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1183",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "pontas"
+    },
+    {
+      "id": "cicloadicao",
+      "nome": "Cicloadição",
+      "definicao": "Duas moléculas com duplas se unem pelas pontas e formam um anel, num só passo.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1186–1190",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "face"
+    },
+    {
+      "id": "endo-e-exo",
+      "nome": "Endo e exo",
+      "definicao": "Posições de um grupo no produto de Diels–Alder em anel. Endo fica do lado da ponte maior; exo, do lado oposto.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 495",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "endo"
+    },
+    {
+      "id": "rearranjo-sigmatropico",
+      "nome": "Rearranjo sigmatrópico",
+      "definicao": "Uma ligação simples muda de lugar ao longo de um sistema de duplas. Cope e Claisen são do tipo [3,3].",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 1191–1194",
+      "revisao": "ia",
+      "modulo_principal": "acoplamentos-de-paladio-e-periciclicas",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "tres"
     }
   ]
 }

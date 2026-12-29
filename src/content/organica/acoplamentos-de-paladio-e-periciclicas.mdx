@@ -1,0 +1,155 @@
+---
+numero: 15
+titulo: "Acoplamentos de paládio e reações pericíclicas"
+area: estrutura
+resumo: "Una dois anéis na mesa do paládio, encaixe um alceno, gire pontas de orbitais com calor ou luz, desça uma molécula sobre a outra e ache a ligação que muda de lugar."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 15 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Caps. 14 e 30; [S] K. Shea, Organic Synthesis, LibreTexts, seção 2.2, CC BY 4.0, lidas em 29/12/2026.
+  Números: src/data/organica-15-acoplamentos-e-periciclicas.json. Modelo: src/lib/organica-15-acoplamentos-e-periciclicas.ts. Contrato e decisões: docs/contratos/organica-15-acoplamentos-e-periciclicas.md.
+*/}
+
+import AMesaDePaladio from '../../components/organica-15-acoplamentos-e-periciclicas/AMesaDePaladio.svelte';
+import AlcenoNaMesa from '../../components/organica-15-acoplamentos-e-periciclicas/AlcenoNaMesa.svelte';
+import GirarAsPontas from '../../components/organica-15-acoplamentos-e-periciclicas/GirarAsPontas.svelte';
+import FaceAFace from '../../components/organica-15-acoplamentos-e-periciclicas/FaceAFace.svelte';
+import PorBaixo from '../../components/organica-15-acoplamentos-e-periciclicas/PorBaixo.svelte';
+import TresETres from '../../components/organica-15-acoplamentos-e-periciclicas/TresETres.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="mesa" titulo="A mesa de paládio" ancora>
+  <AMesaDePaladio
+    client:visible
+    descricao="Um átomo de paládio recebe primeiro o anel do bromobenzeno. A base ativa o composto de boro, que entrega o segundo anel. Os dois se unem em bifenila, e o paládio volta ao estado inicial."
+  />
+  <Legenda>
+    Monte a volta. É o <Termo id="acoplamento-cruzado">acoplamento cruzado</Termo> de <Termo id="reacao-de-suzuki">Suzuki</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Três passos que se repetem">
+    **Entrar:** <Termo id="adicao-oxidativa">adição oxidativa</Termo> da ligação C–Br. **Trocar:** <Termo id="transmetalacao">transmetalação</Termo>. **Sair:** <Termo id="eliminacao-redutiva">eliminação redutiva</Termo> *(S)*.
+
+    **Outros parceiros** *(S)*: estanho, em Stille; zinco, em Negishi; alcino de ponta com cobre e uma amina, em Sonogashira.
+
+    **Simplificação:** o paládio carrega outros ligantes, que não desenhamos.
+
+    **Ciclos com contagem de elétrons:** [catálise organometálica](/inorganica/catalise-organometalica#ciclo).
+
+    **Sem paládio:** cuprato de Gilman com um haleto, 90% de undecano *(McM, p. 347)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="heck" titulo="O alceno entra na mesa">
+  <AlcenoNaMesa
+    client:visible
+    descricao="Um anel ligado ao paládio se soma à dupla de um acrilato: o anel vai para a ponta livre, o paládio para o carbono com o grupo. O paládio leva um H do carbono vizinho e nasce o cinamato com dupla trans."
+  />
+  <Legenda>
+    Encaixe e tire o H. É a <Termo id="reacao-de-heck">reação de Heck</Termo>, sem segundo metal.
+  </Legenda>
+  <EntendaMelhor titulo="Trocar um H por um anel">
+    **Onde vai o anel:** em geral, no carbono menos cheio *(S)*.
+
+    **Por que trans:** o H sai na posição em que os grupos grandes ficam afastados *(S)*.
+
+    **A base** recolhe o H e devolve o Pd(0) *(S)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pontas" titulo="Girar as pontas">
+  <GirarAsPontas
+    client:visible
+    descricao="As pontas de uma cadeia conjugada têm lóbulos de duas cores. Com seis elétrons e calor, as pontas giram em sentidos opostos e as metilas ficam cis. Com luz, giram no mesmo sentido e ficam trans. Com quatro elétrons tudo se inverte."
+  />
+  <Legenda>
+    Feche os quatro casos. É a <Termo id="reacao-eletrociclica">reação eletrocíclica</Termo>, <Termo id="conrotatorio-e-disrotatorio">con ou disrotatória</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A cor manda no giro">
+    **Reação em roda:** é uma <Termo id="reacao-periciclica">reação pericíclica</Termo>, sem intermediário *(McM, p. 1178)*.
+
+    **A luz** sobe um elétron, e o orbital que conta passa a ser o seguinte *(McM, p. 1184–1186)*.
+
+    **No frasco,** o dieno com calor costuma ir ao contrário: o anel de quatro se abre, por causa da tensão *(McM, p. 1184)*.
+
+    **De onde vêm as cores:** [conjugação e aromaticidade](/organica/conjugacao-e-aromaticidade).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="face" titulo="Face a face">
+  <FaceAFace
+    client:visible
+    descricao="O HOMO de um alceno desce sobre o LUMO de um dieno. Com calor, as cores casam nas duas pontas e o anel de seis se forma. Dois alcenos só casam com luz, e formam um anel de quatro."
+  />
+  <Legenda>
+    Teste os quatro encontros. A <Termo id="cicloadicao">cicloadição</Termo> depende dos <Termo id="orbitais-de-fronteira">orbitais de fronteira</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma regra para todas">
+    **HOMO com LUMO:** um traz os elétrons, o outro o espaço *(McM, p. 1188)*. Veja <Termo id="homo-lumo">HOMO e LUMO</Termo>.
+
+    **Conte os pares:** com calor, número ímpar fecha face a face; com luz, número par *(McM, p. 1190)*.
+
+    **A outra saída:** torcer uma molécula para usar lados opostos é permitido, mas difícil em sistemas curtos *(McM, p. 1188)*.
+
+    **Diels–Alder na prática:** [seis carbonos fecham um anel](/organica/conjugacao-e-aromaticidade#dieno).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="endo" titulo="Por baixo ou por fora">
+  <PorBaixo
+    client:visible
+    descricao="Vista lateral: o ciclopentadieno em cima e o anidrido maleico embaixo. Com a carbonila sob o dieno há um contato a mais além das pontas. É a posição endo, a que se forma. Com a carbonila para fora, o produto seria exo."
+  />
+  <Legenda>
+    Vire e suba. <Termo id="endo-e-exo">Endo</Termo> vence na <Termo id="diels-alder">Diels–Alder</Termo> com dieno em anel.
+  </Legenda>
+  <EntendaMelhor titulo="O contato que não vira ligação">
+    **Mais sobreposição** entre as duas peças quando uma fica exatamente sob a outra *(McM, p. 495)*.
+
+    **O contato extra some no produto:** ele só ajuda durante a passagem.
+
+    **No desenho,** cada peça aparece de perfil: a ponta representa dois carbonos, um atrás do outro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tres" titulo="Três e três">
+  <TresETres
+    client:visible
+    descricao="Seis átomos quase em roda, com duplas nas duas pontas. A ligação simples do meio se rompe, as pontas se unem e as duplas mudam de lugar. Com um oxigênio na cadeia, o produto tem uma carbonila."
+  />
+  <Legenda>
+    Ache a ligação e feche a roda. São <Termo id="rearranjo-sigmatropico">rearranjos sigmatrópicos</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Cope e Claisen">
+    **[3,3]:** a ligação nova surge três átomos adiante, contando de cada lado *(McM, p. 1191)*.
+
+    **Três pares de elétrons,** número ímpar: permitido com calor, face a face *(McM, p. 1194)*.
+
+    **Na vida:** bactérias fazem fenilalanina com um rearranjo de Claisen, do corismato ao prefenato *(McM, p. 1194–1195)*.
+
+    **H que viaja:** no pentadieno, um H salta cinco posições; saltar três, com calor, não se conhece *(McM, p. 1193)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **O metal por dentro:** [catálise organometálica](/inorganica/catalise-organometalica).
+- **Outra forma de unir carbonos:** [condensações e adição de Michael](/organica/condensacoes-carbonilicas-e-michael).
+- **Colar em anel sem metal:** [substituição aromática](/organica/substituicao-aromatica#friedel).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="acoplamentos-de-paladio-e-periciclicas-01" numero={1} />
+<Questao id="acoplamentos-de-paladio-e-periciclicas-02" numero={2} />
+<Questao id="acoplamentos-de-paladio-e-periciclicas-03" numero={3} />
+<Questao id="acoplamentos-de-paladio-e-periciclicas-04" numero={4} />
+<Questao id="acoplamentos-de-paladio-e-periciclicas-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), p. 346–348, 492–497 e 1178–1199.
+- Shea, K. *Organic Synthesis*, seção 2.2, Pd-Catalyzed Cross Coupling Reactions. LibreTexts, CC BY 4.0. [Página](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Synthesis_(Shea)/02%3A_Transition_Metal_Catalyzed_Carbon-Carbon_Bond_Forming_Reactions/2.02%3A_Pd-Catalyzed_Cross_Coupling_Reactions).

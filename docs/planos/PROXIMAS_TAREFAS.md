@@ -76,7 +76,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: cinética integrada (`docs/contratos/fisico-quimica-13-cinetica-integrada.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: condensações e adição de Michael (`docs/contratos/organica-14-condensacoes-e-michael.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: dinâmica, Eyring e catálise (`docs/contratos/fisico-quimica-14-dinamica-eyring-e-catalise.md`)
-- [ ] Módulo de Orgânica: paládio e pericíclicas (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: paládio e pericíclicas (`docs/contratos/organica-15-acoplamentos-e-periciclicas.md`)
 - [ ] Módulo de Físico-Química: eletroquímica dinâmica e corrosão (contrato completo antes de construir)
 - [ ] Módulo de Orgânica: grupos protetores e retrossíntese (contrato completo antes de construir)
 - [ ] Módulo de Físico-Química: superfícies e coloides (contrato completo antes de construir)
