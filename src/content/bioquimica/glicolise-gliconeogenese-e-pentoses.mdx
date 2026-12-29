@@ -1,0 +1,156 @@
+---
+numero: 8
+titulo: "Glicólise, gliconeogênese e via das pentoses"
+area: acidos
+resumo: "Corte um açúcar no lugar certo, siga o saldo de ATP, destrave a célula sem oxigênio, suba três cachoeiras, veja o fígado escolher o sentido e troque carbonos entre açúcares."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 8 da trilha Bioquímica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Leh] Lehninger, Principios de Bioquímica, 7ª ed. em espanhol, Cap. 14, p. 533–568, e Cap. 15, p. 591–592, lidas em 29/12/2026.
+  Números: src/data/bioquimica-08-glicolise-e-pentoses.json. Modelo: src/lib/bioquimica-08-glicolise-e-pentoses.ts. Contrato e decisões: docs/contratos/bioquimica-08-glicolise-e-pentoses.md.
+*/}
+
+import CortarOAcucar from '../../components/bioquimica-08-glicolise-e-pentoses/CortarOAcucar.svelte';
+import InvestirEReceber from '../../components/bioquimica-08-glicolise-e-pentoses/InvestirEReceber.svelte';
+import SemOxigenio from '../../components/bioquimica-08-glicolise-e-pentoses/SemOxigenio.svelte';
+import SubirAsCachoeiras from '../../components/bioquimica-08-glicolise-e-pentoses/SubirAsCachoeiras.svelte';
+import OFigadoDecide from '../../components/bioquimica-08-glicolise-e-pentoses/OFigadoDecide.svelte';
+import TrocarPedacos from '../../components/bioquimica-08-glicolise-e-pentoses/TrocarPedacos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="corte" titulo="Preparar o corte" ancora>
+  <CortarOAcucar
+    client:visible
+    descricao="Uma cadeia de seis carbonos com uma dupla ligação a oxigênio no topo e uma tesoura ao lado. A tesoura só corta a um carbono de distância do C=O. Com ele no carbono 1, saem pedaços de dois e quatro. No carbono 2, saem dois de três."
+  />
+  <Legenda>
+    Corte o açúcar. No <Termo id="corte-retroaldolico">corte retroaldólico</Termo>, o lugar do C=O decide onde a cadeia rompe.
+  </Legenda>
+  <EntendaMelhor titulo="Por que ali">
+    **O par precisa de abrigo.** Os elétrons da ligação que rompe vão para o carbono vizinho do C=O, que os espalha até o oxigênio.
+
+    **A enzima ajuda.** Na aldolase dos animais, uma lisina transforma o C=O em imina protonada, que puxa mais *(Leh, p. 540–541)*.
+
+    **Gêmeos.** A di-hidroxiacetona fosfato vira gliceraldeído 3-fosfato num passo rápido *(Leh, p. 540)*.
+
+    **Sobre este desenho.** Os açúcares estão abertos; na célula, quase sempre estão [em anel](/bioquimica/carboidratos-estereoquimica-e-polissacarideos).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="saldo" titulo="Investir e receber">
+  <InvestirEReceber
+    client:visible
+    descricao="Um ponto anda por dez passos sobre o gráfico do saldo de ATP. Ele desce dois degraus, fica plano e sobe quatro. Embaixo, a molécula ganha fosfatos, parte em duas e os devolve. No passo seis aparecem dois NADH."
+  />
+  <Legenda>
+    Percorra a <Termo id="glicolise">glicólise</Termo>. O ATP vem de <Termo id="fosforilacao-no-substrato">fosforilação em nível de substrato</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Para que servem os fosfatos">
+    **Prender.** Com carga, o açúcar não atravessa a membrana *(Leh, p. 537–538)*.
+
+    **Doar.** 1,3-bisfosfoglicerato e fosfoenolpiruvato passam o fosfato ao ADP *(Leh, p. 538)*.
+
+    **Passo 6.** O aldeído é oxidado preso a uma cisteína da enzima, e o fosfato entra no lugar dela *(Leh, p. 541–542)*.
+
+    **Quanto rende.** 2 ATP sem oxigênio, contra 30 ou 32 com oxigênio *(Leh, p. 545)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="semo2" titulo="Sem oxigênio">
+  <SemOxigenio
+    client:visible
+    descricao="Uma célula sem oxigênio com quatro moedas de NAD⁺. Cada glicose rende dois ATP e gasta duas moedas. Sem moedas, a via trava. Levar o piruvato à saída do músculo, como lactato, ou da levedura, como etanol e gás carbônico, devolve as moedas."
+  />
+  <Legenda>
+    Mantenha a célula viva sem oxigênio. É a <Termo id="fermentacao">fermentação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Lactato e etanol">
+    **Lactato.** Vai pelo sangue ao fígado, que o transforma de novo em glicose *(Leh, p. 553)*.
+
+    **Etanol.** O piruvato perde CO₂ com ajuda da vitamina B₁ e depois recebe os elétrons do NADH *(Leh, p. 553–554)*.
+
+    **Sem oxidação líquida.** C₆H₁₂O₆ vira 2 C₃H₆O₃: mesma proporção de H para C *(Leh, p. 553)*.
+
+    **De onde vem o NAD⁺:** [bioenergética](/bioquimica/bioenergetica-atp-e-coenzimas).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="volta" titulo="Subir as cachoeiras">
+  <SubirAsCachoeiras
+    client:visible
+    descricao="Uma escada com três quedas altas, nos passos um, três e dez, e trechos planos entre elas. A molécula está embaixo, como piruvato. Nos trechos planos ela sobe; em cada queda, para até receber um desvio. Um contador mostra os fosfatos gastos."
+  />
+  <Legenda>
+    Faça o caminho de volta. A <Termo id="gliconeogenese">gliconeogênese</Termo> não é a glicólise ao contrário.
+  </Legenda>
+  <EntendaMelhor titulo="Os três desvios">
+    **Altura real.** As quedas usam o ΔG medido em hemácias: −33,4, −22,2 e −16,7 kJ/mol; as outras ficam perto de zero *(Leh, p. 558)*.
+
+    **Piruvato → PEP.** Entra um CO₂ e depois ele sai; custa um ATP e um GTP por piruvato *(Leh, p. 559–561)*.
+
+    **Os outros dois** só cortam o fosfato com água, sem refazer ATP *(Leh, p. 561–562)*.
+
+    **Só fígado, rim e intestino** têm a última enzima e soltam glicose no sangue *(Leh, p. 562)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="figado" titulo="O fígado decide">
+  <OFigadoDecide
+    client:visible
+    descricao="Um vaso de sangue com nível de glicose ajustável ao lado do fígado. Com glicose alta há insulina, sobe a frutose 2,6-bisfosfato, a roda da glicólise acelera e a da gliconeogênese freia. Com glicose baixa há glucagon e tudo se inverte."
+  />
+  <Legenda>
+    Puxe a glicose do sangue. A <Termo id="frutose-2-6-bisfosfato">frutose 2,6-bisfosfato</Termo> evita um <Termo id="ciclo-de-substrato">ciclo de substrato</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Um sinal, dois efeitos">
+    **Na ida.** Ela reduz a *K*<sub>m</sub> da fosfofrutoquinase-1 de 2 para 0,08 mM *(Leh, p. 591)*.
+
+    **Na volta.** Aumenta a *K*<sub>m</sub> da frutose 1,6-bisfosfatase de 5 para mais de 70 µM *(Leh, p. 591)*.
+
+    **Outros sinais.** AMP acelera a ida e freia a volta; ATP e citrato freiam a ida *(Leh, p. 598)*.
+
+    **Sobre este desenho.** As rodas usam essas constantes; entre os extremos, a passagem foi suavizada.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pentoses" titulo="Trocar pedaços">
+  <TrocarPedacos
+    client:visible
+    descricao="Três cadeias de cinco carbonos, duas delas com o C=O no segundo carbono. Do alto dessas se pegam dois ou três carbonos para pôr numa cadeia com o C=O na ponta. A meta é chegar a duas de seis e uma de três."
+  />
+  <Legenda>
+    Monte 6 + 6 + 3. É como a <Termo id="via-das-pentoses">via das pentoses</Termo> recicla o que sobra.
+  </Legenda>
+  <EntendaMelhor titulo="Para que a via existe">
+    **NADPH.** Cada glicose 6-fosfato que entra dá 2 NADPH, 1 CO₂ e uma pentose *(Leh, p. 565)*.
+
+    **Ribose** para nucleotídeos, em células que se dividem muito *(Leh, p. 564)*.
+
+    **Conta cheia.** Seis pentoses viram cinco hexoses *(Leh, p. 565)*.
+
+    **Favas e hemácias.** Sem a primeira enzima, falta NADPH; favas ou certos remédios podem romper as hemácias. Cerca de 400 milhões de pessoas têm essa deficiência *(Leh, p. 566)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Os açúcares em si:** [carboidratos](/bioquimica/carboidratos-estereoquimica-e-polissacarideos).
+- **Por que o ATP empurra reações:** [bioenergética](/bioquimica/bioenergetica-atp-e-coenzimas).
+- **Enzimas reguladas:** [enzimas](/bioquimica/enzimas-michaelis-menten).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="glicolise-gliconeogenese-e-pentoses-01" numero={1} />
+<Questao id="glicolise-gliconeogenese-e-pentoses-02" numero={2} />
+<Questao id="glicolise-gliconeogenese-e-pentoses-03" numero={3} />
+<Questao id="glicolise-gliconeogenese-e-pentoses-04" numero={4} />
+<Questao id="glicolise-gliconeogenese-e-pentoses-05" numero={5} />
+
+## Referências
+
+- Lehninger, *Principios de Bioquímica*, 7ª ed. (em espanhol), Cap. 14, p. 533–568; Cap. 15, p. 591–592 e 598.
