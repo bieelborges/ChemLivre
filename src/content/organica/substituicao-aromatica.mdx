@@ -1,0 +1,152 @@
+---
+numero: 8
+titulo: "Substituição aromática"
+area: estrutura
+resumo: "Ataque um anel que resiste, aposte onde o nitro cai, passeie com a carga positiva, tente alquilar duas vezes, troque um cloro ao contrário e descubra a ordem certa dos frascos."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 8 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgânica, 7ª ed. (espanhol), Cap. 16, p. 547–590, lidas em 29/12/2026.
+  Números: src/data/organica-08-substituicao-aromatica.json. Modelo: src/lib/organica-08-substituicao-aromatica.ts. Contrato e decisões: docs/contratos/organica-08-substituicao-aromatica.md.
+*/}
+
+import AtacarOAnel from '../../components/organica-08-substituicao-aromatica/AtacarOAnel.svelte';
+import OndeCaiONitro from '../../components/organica-08-substituicao-aromatica/OndeCaiONitro.svelte';
+import CargaQuePasseia from '../../components/organica-08-substituicao-aromatica/CargaQuePasseia.svelte';
+import UmaOuVarias from '../../components/organica-08-substituicao-aromatica/UmaOuVarias.svelte';
+import TrocaAoContrario from '../../components/organica-08-substituicao-aromatica/TrocaAoContrario.svelte';
+import OrdemCerta from '../../components/organica-08-substituicao-aromatica/OrdemCerta.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ataque" titulo="O anel que não quer mudar" ancora>
+  <AtacarOAnel
+    client:visible
+    descricao="Um anel de benzeno, uma molécula de bromo, um catalisador e uma escada de energia. O bromo sozinho não reage. Leve-o ao FeBr3 e depois ao anel: forma-se um cátion sem aromaticidade. Escolha entre tirar o hidrogênio ou somar o bromo e compare as energias."
+  />
+  <Legenda>
+    Leve o Br₂ ao anel. A <Termo id="substituicao-eletrofilica-aromatica">substituição eletrofílica</Termo> termina com o anel aromático de novo; a adição, não.
+  </Legenda>
+  <EntendaMelhor titulo="Um mecanismo, muitos eletrófilos">
+    **Os dois passos.** O anel ataca (difícil, perde a aromaticidade) e solta H⁺ (fácil, recupera) *(McM, p. 549–550)*.
+
+    **Muda só quem ataca.** Br₂ e FeBr₃; Cl₂ e FeCl₃; HNO₃ e H₂SO₄, que formam NO₂⁺; H₂SO₄ fumegante, com SO₃ *(McM, p. 550–553)*.
+
+    **Do nitro à anilina.** Ferro e ácido transformam NO₂ em NH₂ *(McM, p. 552)*.
+
+    **Sobre este desenho.** As alturas da escada são ilustrativas; a ordem é a do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="onde-cai" titulo="Onde o nitro cai?">
+  <OndeCaiONitro
+    client:visible
+    descricao="Um anel com um grupo no topo e uma etiqueta de aposta. Leve a etiqueta à posição que você espera e nitre cem anéis: as bolinhas se juntam nas posições orto, meta e para segundo os resultados reais. Troque o grupo por OH, Cl, NO2 ou CHO e compare."
+  />
+  <Legenda>
+    Aposte, nitre cem anéis e troque o grupo. Uns são <Termo id="orientador-orto-para">orientadores orto e para</Termo>; outros, <Termo id="orientador-meta">meta</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Três famílias">
+    **Ativam e mandam para orto e para:** OH, NH₂, OCH₃, CH₃ *(McM, p. 561)*.
+
+    **Desativam e mandam para meta:** NO₂, CN, CHO, COR, CO₂H, SO₃H.
+
+    **Os halogênios são os estranhos:** desativam, mas mandam para orto e para.
+
+    **Rapidez.** Na nitração, o fenol é mil vezes mais rápido que o benzeno; o clorobenzeno, 30 vezes mais lento *(McM, p. 560)*. Veja <Termo id="grupo-ativador-e-desativador">grupo ativador</Termo>.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="carga" titulo="A carga que passeia">
+  <CargaQuePasseia
+    client:visible
+    descricao="Um anel com um grupo no topo e um eletrófilo. Prenda o eletrófilo em orto, meta ou para e arraste a carga positiva pelos três carbonos que ela pode ocupar. Em orto e para ela chega ao carbono do grupo; em meta, nunca. Um gráfico compara a energia dos três cátions."
+  />
+  <Legenda>
+    Puxe a carga pelo <Termo id="complexo-sigma">complexo sigma</Termo>. Quando ela encontra o grupo, ele ajuda ou atrapalha: isso decide a posição.
+  </Legenda>
+  <EntendaMelhor titulo="A regra sem decorar">
+    **CH₃.** O cátion fica terciário, como nos [alcenos](/organica/alquenos-e-adicao-eletrofilica) *(McM, p. 566)*.
+
+    **OH, NH₂, halogênios.** O par livre segura a carga *(McM, p. 566–568)*.
+
+    **NO₂, CHO.** O átomo preso ao anel já é positivo: encontro ruim *(McM, p. 568–569)*.
+
+    **Sobre este desenho.** As alturas dos cátions são ilustrativas; a ordem é a do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="friedel" titulo="Uma vez ou várias?">
+  <UmaOuVarias
+    client:visible
+    descricao="Dois benzenos e um nitrobenzeno, cada um com um halo que mostra quantos elétrons oferece. Leve o cátion terc-butila ou o cátion acílio a um anel e insista. A alquilação aumenta o halo e se repete; a acilação o diminui e para. O nitrobenzeno recusa os dois."
+  />
+  <Legenda>
+    Tente pôr dois grupos iguais no mesmo anel. Na reação de <Termo id="friedel-crafts">Friedel–Crafts</Termo>, alquilar se repete; acilar para na primeira.
+  </Legenda>
+  <EntendaMelhor titulo="Três cuidados com a alquilação">
+    **Não para.** O anel alquilado reage mais fácil. Usa-se muito benzeno para obter só um grupo *(McM, p. 556)*.
+
+    **O cátion se rearranja.** Com 1-clorobutano saem 65% de *sec*-butilbenzeno e só 35% de butilbenzeno *(McM, p. 557)*.
+
+    **A saída.** Acilar e depois reduzir C=O a CH₂: entra um só grupo, e sem rearranjo *(McM, p. 558 e 583–584)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="snar" titulo="A troca ao contrário">
+  <TrocaAoContrario
+    client:visible
+    descricao="Um clorobenzeno, um grupo nitro e um íon hidróxido. Prenda o nitro em orto, meta ou para e leve o hidróxido ao carbono do cloro. Em orto e para a carga negativa chega ao nitro e o intermediário se forma; puxe o cloro para fora. Em meta, nada acontece."
+  />
+  <Legenda>
+    Troque o Cl por OH. A <Termo id="substituicao-nucleofilica-aromatica">substituição nucleofílica aromática</Termo> precisa de um NO₂ em orto ou para.
+  </Legenda>
+  <EntendaMelhor titulo="Quando o anel recebe elétrons">
+    **Tudo invertido.** O intermediário é negativo, então quem tira elétrons ajuda *(McM, p. 574)*.
+
+    **Nem S<sub>N</sub>1, nem S<sub>N</sub>2.** O cátion do anel é instável, e o anel tapa o ataque por trás *(McM, p. 572–573)*.
+
+    **Sem NO₂, só à força.** Uma base muito forte tira HBr e forma <Termo id="benzino">benzino</Termo>. Com ¹⁴C marcado em C1, a marca aparece metade em C1 e metade em C2 *(McM, p. 575)*.
+
+    **Uso.** O reagente de Sanger marca assim a ponta das proteínas *(McM, p. 572)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ordem" titulo="A ordem dos frascos">
+  <OrdemCerta
+    client:visible
+    descricao="Um cartão com a molécula-alvo, um anel de benzeno e três frascos: para pôr CH3, Br ou NO2. Leve os frascos ao anel na ordem que quiser. Cada grupo presente decide onde o próximo entra, e um anel com nitro recusa o CH3. São três alvos."
+  />
+  <Legenda>
+    Monte cada alvo a partir do benzeno. Os mesmos frascos, em outra ordem, dão outra molécula.
+  </Legenda>
+  <EntendaMelhor titulo="Pensar de trás para a frente">
+    **A pergunta.** Qual molécula, com um grupo a menos, mandaria este grupo para o lugar certo? *(McM, p. 581–582)*
+
+    **Dois grupos no anel.** Se concordam, ótimo. Se discordam, manda o ativador mais forte. O espaço entre dois grupos quase nunca é usado *(McM, p. 570–571)*.
+
+    **Simplificação.** Quando sairia mistura de orto e para, a tela mostra só o para, que se separa do outro.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **O que torna o anel tão estável:** [conjugação e aromaticidade](/organica/conjugacao-e-aromaticidade#estabilidade).
+- **A troca nos carbonos comuns:** [substituição e eliminação](/organica/substituicao-e-eliminacao).
+- **Um anel que carrega informação:** [ácidos nucleicos](/bioquimica/acidos-nucleicos-e-quimica-da-informacao).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="substituicao-aromatica-01" numero={1} />
+<Questao id="substituicao-aromatica-02" numero={2} />
+<Questao id="substituicao-aromatica-03" numero={3} />
+<Questao id="substituicao-aromatica-04" numero={4} />
+<Questao id="substituicao-aromatica-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed. (espanhol), Cap. 16, p. 547–590.
