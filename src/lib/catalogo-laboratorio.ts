@@ -40,6 +40,7 @@ export const gruposLaboratorio = [
       { slug: 'titulacao-glicina', fig: 'phmetro', titulo: 'Titulação da glicina', resumo: 'Ache os dois pKa e o pH em que a carga some.', usa: 'Bureta, pHmetro, eletroforese' },
       { slug: 'cinetica-enzimatica', fig: 'espectrofotometro', titulo: 'Cinética enzimática', resumo: 'Siga a cor amarela e meça Kₘ, Vmáx e o efeito do fosfato.', usa: 'Espectrofotômetro, micropipeta', emBreve: true },
       { slug: 'caseina-do-leite', fig: 'phmetro', titulo: 'Caseína do leite', resumo: 'Pingue ácido até o leite talhar, separe a proteína e pese.', usa: 'pHmetro, Büchner, balança', emBreve: true },
+      { slug: 'cromatografia-aminoacidos', fig: 'sintese', titulo: 'Cromatografia de aminoácidos', resumo: 'Seis manchas invisíveis: a ninidrina mostra e você descobre o desconhecido.', usa: 'Papel, cuba, ninidrina', emBreve: true },
       { slug: 'dosagem-de-proteinas', fig: 'espectrofotometro', titulo: 'Dosagem de proteínas', resumo: 'O corante fica azul com a proteína: trace a reta e ache a concentração.', usa: 'Espectrofotômetro, micropipeta', emBreve: true },
     ],
   },

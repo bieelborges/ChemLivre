@@ -1,0 +1,115 @@
+[
+  {
+    "id": "bancada-croma-aa-q01",
+    "tipo": "multipla",
+    "modulo": "agua-tampoes-aminoacidos",
+    "enunciado": "Num papel, o eluente subiu 10,0 cm. O desconhecido parou a 4,4 cm. Na mesma folha, glicina parou a 3,6 cm, alanina a 4,4 cm e tirosina a 5,5 cm. O valor publicado para a alanina é 0,45. Qual é a conclusão?",
+    "alternativas": [
+      {
+        "texto": "É alanina: parou na mesma altura do padrão da folha.",
+        "correta": true,
+        "porque": "Rf = 4,4/10,0 = 0,44 para os dois. A diferença para 0,45 é a variação normal entre folhas."
+      },
+      {
+        "texto": "Não é alanina: 0,44 é diferente de 0,45.",
+        "correta": false,
+        "porque": "O Rf varia cerca de 10% entre corridas. O que vale é o padrão da mesma folha."
+      },
+      {
+        "texto": "É tirosina, porque o Rf dela é o mais próximo de 0,5.",
+        "correta": false,
+        "porque": "O padrão de tirosina parou a 5,5 cm, bem acima do desconhecido."
+      },
+      {
+        "texto": "Não dá para saber sem a massa molar.",
+        "correta": false,
+        "porque": "A identificação aqui é por posição, comparada com os padrões."
+      }
+    ],
+    "dicas": [
+      "Calcule o Rf do desconhecido e o dos padrões.",
+      "Compare primeiro dentro da folha."
+    ],
+    "resolucao": "Rf(desconhecido) = 4,4/10,0 = 0,44, igual ao da alanina na mesma folha.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Giri e Rao, J. Indian Inst. Sci. 35 (1953), p. 345"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-croma-aa-q02",
+    "tipo": "multipla",
+    "modulo": "agua-tampoes-aminoacidos",
+    "enunciado": "Em n-butanol, ácido acético e água, a glicina tem Rf 0,37 e a serina, 0,36. Em piridina e água, 0,44 e 0,51. Como distinguir as duas?",
+    "alternativas": [
+      {
+        "texto": "Correr uma folha em piridina e água.",
+        "correta": true,
+        "porque": "Lá a diferença é de 0,07: em 10 cm, 7 mm entre os centros das manchas."
+      },
+      {
+        "texto": "Correr por mais tempo no eluente com butanol.",
+        "correta": false,
+        "porque": "Com 0,01 de diferença, nem 20 cm de corrida separam as manchas: seriam 2 mm."
+      },
+      {
+        "texto": "Aplicar mais amostra.",
+        "correta": false,
+        "porque": "Manchas maiores se sobrepõem ainda mais."
+      },
+      {
+        "texto": "Aquecer mais a folha depois da ninidrina.",
+        "correta": false,
+        "porque": "O calor dá cor. As manchas não mudam de lugar."
+      }
+    ],
+    "dicas": [
+      "Quantos milímetros separam as manchas em cada eluente, para 10 cm?"
+    ],
+    "resolucao": "No butanol: 0,01 × 100 mm = 1 mm. Na piridina: 0,07 × 100 mm = 7 mm.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Giri e Rao, J. Indian Inst. Sci. 35 (1953), p. 345"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-croma-aa-q03",
+    "tipo": "multipla",
+    "modulo": "agua-tampoes-aminoacidos",
+    "enunciado": "Por que a leucina sobe mais que a lisina num eluente ácido e rico em butanol?",
+    "alternativas": [
+      {
+        "texto": "A cadeia da lisina tem carga positiva e prefere a água presa ao papel.",
+        "correta": true,
+        "porque": "Quanto mais tempo na água, que não anda, menor o Rf. A cadeia da leucina, sem carga, prefere o butanol."
+      },
+      {
+        "texto": "A leucina tem massa menor.",
+        "correta": false,
+        "porque": "Leucina tem 131 g/mol e glicina, 75; mesmo assim a leucina sobe mais que a glicina."
+      },
+      {
+        "texto": "A lisina reage com a ninidrina e para.",
+        "correta": false,
+        "porque": "A ninidrina só entra depois da corrida."
+      },
+      {
+        "texto": "A leucina evapora com o eluente.",
+        "correta": false,
+        "porque": "Aminoácidos são sólidos iônicos e não evaporam nessas condições."
+      }
+    ],
+    "dicas": [
+      "Quem anda: a água presa ao papel ou o eluente?",
+      "Qual cadeia lateral tem carga em meio ácido?"
+    ],
+    "resolucao": "O aminoácido só avança enquanto está no eluente. A lisina, com carga, fica mais na água; a leucina, mais no butanol.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Giri e Rao, J. Indian Inst. Sci. 35 (1953), p. 345; Skyline College (LibreTexts), Chemistry 410, 14.1"
+    },
+    "revisao": "ia"
+  }
+]

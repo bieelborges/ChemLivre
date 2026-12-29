@@ -1,0 +1,316 @@
+{
+  "_leia": "Dados da bancada de cromatografia de aminoácidos em papel.",
+  "fonte_geral": "Skyline College (LibreTexts), Chemistry 410, 14.1; Giri e Rao (1953)",
+  "revisao": "ia",
+  "literatura": {
+    "aminoacidos": {
+      "_leia": "Rf em n-butanol, ácido acético e água (40:10:50), papel circular, 10 cm de corrida. Os autores avisam: guia de posição relativa.",
+      "fonte": "Giri e Rao, J. Indian Inst. Sci. 35 (1953), p. 345, tabela I: https://journal.iisc.ac.in/index.php/iisc/article/download/4040/4108",
+      "revisao": "ia",
+      "itens": [
+        {
+          "id": "lys",
+          "nome": "Lisina",
+          "sigla": "Lys",
+          "rf": 0.28,
+          "lateral": "cadeia com NH₃⁺"
+        },
+        {
+          "id": "gly",
+          "nome": "Glicina",
+          "sigla": "Gly",
+          "rf": 0.37,
+          "lateral": "só um H"
+        },
+        {
+          "id": "ala",
+          "nome": "Alanina",
+          "sigla": "Ala",
+          "rf": 0.45,
+          "lateral": "um CH₃"
+        },
+        {
+          "id": "tyr",
+          "nome": "Tirosina",
+          "sigla": "Tyr",
+          "rf": 0.57,
+          "lateral": "anel com OH"
+        },
+        {
+          "id": "leu",
+          "nome": "Leucina",
+          "sigla": "Leu",
+          "rf": 0.79,
+          "lateral": "quatro carbonos, sem carga"
+        }
+      ]
+    },
+    "serina": {
+      "butanol": 0.36,
+      "piridina": 0.51,
+      "glicina_piridina": 0.44,
+      "fonte": "Giri e Rao, J. Indian Inst. Sci. 35 (1953), p. 345, tabela I: https://journal.iisc.ac.in/index.php/iisc/article/download/4040/4108",
+      "revisao": "ia"
+    },
+    "variacao": {
+      "valor": 0.1,
+      "fonte": "Rao e Giri, parte III da mesma série: https://journal.iisc.ac.in/index.php/iisc/article/download/3996/4049",
+      "revisao": "ia"
+    },
+    "folha": {
+      "base_cm": 1.5,
+      "topo_cm": 2.0,
+      "passo_cm": 1.5,
+      "margem_cm": 2.5,
+      "fonte": "LibreTexts, Skyline College, Chemistry 410, 14.1 (CC BY-SA): https://chem.libretexts.org/Courses/Skyline_College/Chemistry_410%3A_Chemistry_for_Health_Sciences_Laboratory_Manual/14%3A_Paper_Chromatography_of_Amino_Acids/14.01%3A_Paper_Chromatography_of_Amino_Acids_Lab_Procedure",
+      "revisao": "ia"
+    },
+    "revelador": {
+      "percentual": 0.2,
+      "fonte": "LibreTexts, Skyline College, Chemistry 410, 14.1 (CC BY-SA): https://chem.libretexts.org/Courses/Skyline_College/Chemistry_410%3A_Chemistry_for_Health_Sciences_Laboratory_Manual/14%3A_Paper_Chromatography_of_Amino_Acids/14.01%3A_Paper_Chromatography_of_Amino_Acids_Lab_Procedure",
+      "revisao": "ia"
+    },
+    "ninidrina": {
+      "nota": "duas moléculas de ninidrina para cada aminoácido; saem CO₂ e um aldeído; o corante é a púrpura de Ruhemann, a mesma para todas as aminas primárias; só se forma com calor",
+      "fonte": "University of Bristol, Molecule of the Month, abril de 2018: https://www.chm.bris.ac.uk/motm/ninhydrin/ninhydrinh.htm; Molecules 2024, 29, 3262: https://pmc.ncbi.nlm.nih.gov/articles/PMC11278723/",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: corrida de 10 cm em 50 min (o roteiro da Skyline, com outro eluente, leva de 45 a 60), subida com a raiz do tempo, tamanho das manchas, desvio com as bordas encostadas e fator da folha (dentro dos 10% publicados).",
+    "fonte": "escolhas do site",
+    "revisao": "ia",
+    "corrida_cm": 10,
+    "corrida_min": 50,
+    "min_por_s": 5,
+    "nivel_max_cm": 3,
+    "nivel_bom_cm": [
+      0.4,
+      1.3
+    ],
+    "fecho_bom": [
+      0.82,
+      0.96
+    ],
+    "fecho_toca": 0.97,
+    "desvio": 0.24,
+    "calor_s": 2.6,
+    "T_calor_C": 100,
+    "fatores": [
+      0.97,
+      1.04,
+      1.0,
+      0.95,
+      1.02
+    ],
+    "desconhecidos": [
+      2,
+      4,
+      1,
+      3,
+      0
+    ]
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "eluente",
+        "nome": "eluente usado",
+        "tratamento": "orgânicos sem cloro",
+        "fonte": "LibreTexts, Skyline College, Chemistry 410, 14.1 (CC BY-SA): https://chem.libretexts.org/Courses/Skyline_College/Chemistry_410%3A_Chemistry_for_Health_Sciences_Laboratory_Manual/14%3A_Paper_Chromatography_of_Amino_Acids/14.01%3A_Paper_Chromatography_of_Amino_Acids_Lab_Procedure",
+        "revisao": "ia"
+      },
+      {
+        "id": "folha",
+        "nome": "folha com ninidrina",
+        "tratamento": "sólidos contaminados",
+        "fonte": "escolha do site: papel com reagente irritante",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Butanol e ácido acético conferidos no PubChem em 28/12/2026; ninidrina na ficha da Flinn, porque o PubChem não traz a classificação. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Eluente: n-butanol, ácido acético e água",
+        "formula": "C4H9OH",
+        "cid": 263,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/263#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS05",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "frases": "H226, H302, H315, H318, H335, H336 (inflamável; fere os olhos; dá sonolência)"
+      },
+      {
+        "nome": "Ácido acético (no eluente)",
+        "formula": "CH3COOH",
+        "cid": 176,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H226, H314 (inflamável; queima a pele)"
+      },
+      {
+        "nome": "Ninidrina 0,2%",
+        "formula": "C9H6O4",
+        "cid": 10236,
+        "url": "https://employees.delta.edu/facilities/_safety-data-sheets/ninhydrin-flinn.pdf",
+        "pictogramas": [
+          "GHS07"
+        ],
+        "palavra": "Atenção",
+        "frases": "H302, H315, H319, H335 (irrita pele, olhos e vias respiratórias; mancha a pele de roxo)"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/pecasCroma.ts).",
+    "revisao": "ia",
+    "capela": {
+      "largura_cm": 96,
+      "profundidade_cm": 44,
+      "altura_cm": 60,
+      "fonte": "capela de bancada genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "cuba": {
+      "diametro_cm": 11,
+      "altura_cm": 17,
+      "fonte": "cuba cilíndrica com tampa, genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Entre a água e o butanol",
+        "curto": "O papel segura água. O eluente passa por ela.",
+        "texto": "A celulose prende uma camada de água. O eluente, rico em butanol, sobe por cima. Cada aminoácido divide o tempo entre os dois:\n\n- gosta mais da água: fica para trás;\n- gosta mais do butanol: vai com o eluente.",
+        "fonte": "Skyline College, Chemistry 410, 14.1",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "O número da mancha",
+        "curto": "Quanto ela andou, dividido por quanto o eluente andou.",
+        "texto": "$$R_f = \\frac{d_\\text{mancha}}{d_\\text{eluente}}$$\nVai de 0 a 1. As duas distâncias partem da linha de base. Sem marcar até onde o eluente chegou, não há $R_f$.",
+        "fonte": "Skyline College, Chemistry 410, 14.1",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Por que na mesma folha",
+        "curto": "De uma folha para outra, tudo muda um pouco.",
+        "texto": "O $R_f$ varia cerca de 10% entre corridas: papel, temperatura, eluente. Na **mesma** folha, tudo varia junto. Por isso o desconhecido se compara com os padrões ao lado, não com uma tabela.",
+        "fonte": "Rao e Giri (1953); Giri e Rao (1953)",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "O roxo da ninidrina",
+        "curto": "Calor, e o invisível aparece.",
+        "texto": "Duas moléculas de ninidrina pegam o nitrogênio do aminoácido. Saem $\\ce{CO2}$ e um aldeído. Fica um corante, a púrpura de Ruhemann.\n\nSó o nitrogênio vai para o corante: por isso quase todas as manchas têm a mesma cor. A prolina, que não tem $\\ce{NH2}$, é exceção.",
+        "fonte": "University of Bristol (2018); Molecules 2024, 29, 3262",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-serina",
+        "tipo": "metodologia",
+        "pergunta": "Neste eluente, glicina (0,37) e serina (0,36) ficam juntas. Como separar?",
+        "cenarios": [
+          {
+            "texto": "Trocar o eluente.",
+            "correto": true,
+            "porque": "Em piridina e água (80:20), os valores publicados são 0,44 e 0,51."
+          },
+          {
+            "texto": "Deixar correr por mais tempo no mesmo eluente.",
+            "correto": false,
+            "porque": "As duas andam quase igual: mais distância quase não as separa."
+          },
+          {
+            "texto": "Borrifar mais ninidrina.",
+            "correto": false,
+            "porque": "Ela só dá cor. As manchas já estão paradas no papel."
+          }
+        ],
+        "explicacao": "O Rf depende do par água e eluente. Mudou o eluente, muda a ordem."
+      },
+      {
+        "id": "m-digital",
+        "tipo": "metodologia",
+        "pergunta": "Uma impressão digital roxa surgiu no meio da folha. De onde veio?",
+        "cenarios": [
+          {
+            "texto": "Do suor de quem tocou o papel sem luva.",
+            "correto": true,
+            "porque": "O suor tem aminoácidos, e a ninidrina os revela. A polícia usa isso para achar digitais."
+          },
+          {
+            "texto": "Do lápis usado na linha de base.",
+            "correto": false,
+            "porque": "O grafite não reage nem anda com o eluente."
+          },
+          {
+            "texto": "Do butanol que não secou.",
+            "correto": false,
+            "porque": "O butanol não tem nitrogênio: não forma o corante."
+          }
+        ],
+        "explicacao": "Luvas não protegem só você: protegem a folha."
+      },
+      {
+        "id": "t-leucina",
+        "tipo": "teoria",
+        "pergunta": "Por que a leucina anda bem mais que a lisina?",
+        "cenarios": [
+          {
+            "texto": "A cadeia da leucina não tem carga e prefere o butanol; a da lisina tem carga e prefere a água.",
+            "correto": true,
+            "porque": "No meio ácido, a lisina fica com duas cargas positivas. A água presa no papel a segura."
+          },
+          {
+            "texto": "A leucina é mais leve.",
+            "correto": false,
+            "porque": "Leucina, 131 g/mol; glicina, 75 g/mol. A glicina é mais leve e anda menos."
+          },
+          {
+            "texto": "A leucina reage mais com a ninidrina.",
+            "correto": false,
+            "porque": "A ninidrina entra depois, quando tudo já parou."
+          }
+        ],
+        "explicacao": "Não é o peso que manda: é onde cada um prefere ficar."
+      }
+    ]
+  }
+}

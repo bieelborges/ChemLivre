@@ -28,8 +28,8 @@ _4. Filtração a vácuo, estufa e ponto de fusão (já prontos; novo: funil com
 - [x] Bancada do ciclo do cobre, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasCicloCobre.ts` (fio, NO₂, bolhas)
 
 _5. Funil de separação e cuba de cromatografia (vêm da extração ácido-base; novo: montagem de refluxo e destilação)_
-- [~] (em andamento no terminal, 28/12) Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`)
-- [ ] Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
+- [x] Bancada da cromatografia de aminoácidos, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasCroma.ts` (folha que se enrola, cuba, borrifador, secador, luvas)
+- [~] (em andamento no terminal, 28/12) Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
 - [ ] Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
 
 _6. Proveta e leitura de volume (novo: proveta e, depois, o tubo de coleta de gás)_

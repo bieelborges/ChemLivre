@@ -1,0 +1,36 @@
+---
+// cromatografia-aminoacidos.astro — bancada de Bioquímica: aminoácidos em papel, com ninidrina.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCroma from '../../components/lab/bancada/BancadaCroma.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Cromatografia de aminoácidos em papel" descricao="Aplique cinco aminoácidos e um desconhecido no papel, corra o eluente, revele com ninidrina e identifique pela mancha.">
+  <div class="container pagina">
+  <h1>Cromatografia de aminoácidos em papel</h1>
+  <p class="texto">Aminoácidos são incolores. No papel, cada um sobe até uma altura; a ninidrina e o calor mostram onde. Compare as manchas e descubra quem é o desconhecido.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCroma client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/cromatografia-aminoacidos.json</code> (<code>revisao: ia</code>): folha, aplicação e revelação do roteiro do Skyline College (LibreTexts, CC BY-SA); eluente e Rf de Giri e Rao, J. Indian Inst. Sci. 35 (1953), p. 345; reação da ninidrina da University of Bristol (2018) e de Molecules 2024, 29, 3262. O tempo da corrida, o desvio com as bordas encostadas e a variação de folha para folha são simulados.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>
