@@ -1,0 +1,159 @@
+---
+numero: 9
+titulo: "Ciclo do ácido cítrico e fosforilação oxidativa"
+area: acidos
+resumo: "Balance o braço de uma enzima, siga dois carbonos pela roda, puxe elétrons até o oxigênio, ache o entupimento, gire o motor de ATP e queime sem produzir."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 9 da trilha Bioquímica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Leh] Nelson e Cox, Principios de Bioquímica de Lehninger, 7ª ed. em espanhol, Cap. 16, p. 619–636, e Cap. 19, p. 711–741, lidas em 29/12/2026.
+  Números: src/data/bioquimica-09-ciclo-e-fosforilacao-oxidativa.json. Modelo: src/lib/bioquimica-09-ciclo-e-fosforilacao-oxidativa.ts. Contrato e decisões: docs/contratos/bioquimica-09-ciclo-e-fosforilacao-oxidativa.md.
+*/}
+
+import BracoQueBalanca from '../../components/bioquimica-09-ciclo-e-fosforilacao-oxidativa/BracoQueBalanca.svelte';
+import SegueOCarbono from '../../components/bioquimica-09-ciclo-e-fosforilacao-oxidativa/SegueOCarbono.svelte';
+import BombearProtons from '../../components/bioquimica-09-ciclo-e-fosforilacao-oxidativa/BombearProtons.svelte';
+import OndeEntupiu from '../../components/bioquimica-09-ciclo-e-fosforilacao-oxidativa/OndeEntupiu.svelte';
+import MotorDeAtp from '../../components/bioquimica-09-ciclo-e-fosforilacao-oxidativa/MotorDeAtp.svelte';
+import QueimarSemProduzir from '../../components/bioquimica-09-ciclo-e-fosforilacao-oxidativa/QueimarSemProduzir.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="braco" titulo="O braço que balança" ancora>
+  <BracoQueBalanca
+    client:visible
+    descricao="Três enzimas em arco e, no meio, um braço comprido. Na primeira, o piruvato perde um gás carbônico e o braço pega dois carbonos e dois elétrons. Na segunda, entrega os carbonos à coenzima A. Na terceira, entrega os elétrons ao NAD."
+  />
+  <Legenda>
+    Balance o braço. O <Termo id="piruvato-desidrogenase">complexo da piruvato desidrogenase</Termo> liga a glicólise ao ciclo por <Termo id="canalizacao-de-substrato">canalização</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Cinco coenzimas, quatro vitaminas">
+    **Quem ajuda.** Tiamina pirofosfato, lipoato, coenzima A, FAD e NAD⁺ *(Leh, p. 619)*.
+
+    **Sem volta.** Δ*G*′° = −33,4 kJ/mol: animais não refazem piruvato a partir de acetil-CoA *(Leh, p. 619)*.
+
+    **Por que preso ao braço.** Ninguém rouba a carga, e a concentração local fica alta *(Leh, p. 621)*.
+
+    **De onde vem o piruvato:** da [glicólise](/bioquimica/glicolise-gliconeogenese-e-pentoses).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ciclo" titulo="Siga o carbono">
+  <SegueOCarbono
+    client:visible
+    descricao="Uma roda com oito paradas, marcadas com o número de carbonos: quatro, seis, seis, cinco, quatro, quatro, quatro, quatro. No centro, a molécula em bolinhas. Dois carbonos laranja entram. Na primeira volta saem dois carbonos cinza; um laranja só sai na segunda."
+  />
+  <Legenda>
+    Gire e siga os laranja. O <Termo id="ciclo-do-acido-citrico">ciclo do ácido cítrico</Termo> guarda elétrons, não ATP.
+  </Legenda>
+  <EntendaMelhor titulo="A conta e a lógica">
+    **Por volta:** 3 NADH, 1 FADH₂, 1 GTP e 2 CO₂ *(Leh, p. 633)*.
+
+    **Pontas iguais só no papel.** O citrato é simétrico, mas a enzima o segura por três pontos e distingue as pontas *(Leh, p. 632)*.
+
+    **Quem puxa a roda.** O último passo é ladeira acima, +29,7 kJ/mol; o primeiro, −32,2, consome o oxaloacetato *(Leh, p. 624 e 631)*.
+
+    **Encruzilhada.** Intermediários viram aminoácidos e heme; <Termo id="reacao-anaplerotica">reações anapleróticas</Termo> os repõem *(Leh, p. 634)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cadeia" titulo="Bombear prótons">
+  <BombearProtons
+    client:visible
+    descricao="Uma membrana com quatro complexos. Os elétrons do NADH passam pelo primeiro, terceiro e quarto complexos, que bombeiam quatro, quatro e dois prótons. Os do succinato entram pelo segundo, que não bombeia, e somam só seis. No fim, chegam ao oxigênio."
+  />
+  <Legenda>
+    Puxe os dois pares. A <Termo id="cadeia-respiratoria">cadeia respiratória</Termo> troca a queda dos elétrons por uma <Termo id="forca-proton-motriz">força próton-motriz</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quanta energia fica guardada">
+    **Por próton:** 19 kJ/mol, com 0,15 V e 0,75 unidade de pH *(Leh, p. 722)*.
+
+    **Rendimento.** Cerca de 190 dos 220 kJ por mol de NADH ficam no gradiente *(Leh, p. 722)*.
+
+    **Transportadores soltos.** <Termo id="ubiquinona">Ubiquinona</Termo>, dentro da membrana, e citocromo *c*, na face de fora *(Leh, p. 712 e 722)*.
+
+    **A escada de potenciais** está em [bioenergética](/bioquimica/bioenergetica-atp-e-coenzimas#queda).
+
+    **Livros antigos** dão 3 e 2 ATP, em vez de 2,5 e 1,5 *(Leh, p. 734)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="venenos" titulo="Onde entupiu">
+  <OndeEntupiu
+    client:visible
+    descricao="Sete tanques em fila: NADH, ubiquinona, citocromos b, c1, c, a e a3, e oxigênio. Um veneno desconhecido deixou uns cheios de elétrons e outros vazios. A rolha vai onde a cor muda. São três venenos: rotenona, antimicina e cianeto."
+  />
+  <Legenda>
+    Ache o entupimento. Cheio antes, vazio depois.
+  </Legenda>
+  <EntendaMelhor titulo="Como se descobriu a ordem">
+    **A cor denuncia.** Citocromos com e sem elétrons absorvem luz diferente *(Leh, p. 713)*.
+
+    **Outros dois métodos** deram a mesma ordem: potenciais e velocidade de reoxidação *(Leh, p. 713)*.
+
+    **Monóxido de carbono** age no mesmo lugar que o cianeto *(Leh, p. 715)*.
+
+    **Vazamento.** Elétrons que escapam para o O₂ formam superóxido *(Leh, p. 723)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="motor" titulo="O motor de ATP">
+  <MotorDeAtp
+    client:visible
+    descricao="Três bolsos em volta de um eixo torto preso a um anel de oito peças. Cada terço de volta muda os bolsos: o que tinha ADP e fosfato passa a ter ATP, o que tinha ATP o solta, o vazio recebe ADP. Girando ao contrário, o motor gasta ATP."
+  />
+  <Legenda>
+    Gire o eixo. Na <Termo id="atp-sintase">ATP sintase</Termo>, a energia serve para soltar o ATP, não para juntá-lo.
+  </Legenda>
+  <EntendaMelhor titulo="Catálise rotacional">
+    **Dentro do bolso é grátis.** Lá, ADP + Pᵢ ⇌ ATP tem Δ*G*′° perto de zero *(Leh, p. 728)*.
+
+    **Já foi visto girando,** com um filamento fluorescente preso ao eixo *(Leh, p. 731–732)*.
+
+    **O anel muda com a espécie:** 8 peças no boi, 10 na levedura; daí 2,7 ou 2,3 ATP por NADH *(Leh, p. 735)*.
+
+    **Velocidade:** umas 100 voltas por segundo *(Leh, p. 733)*.
+
+    **Conta completa.** Cada ATP custa ainda 1 H⁺ de transporte *(Leh, p. 734)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="camara" titulo="Queimar sem produzir">
+  <QueimarSemProduzir
+    client:visible
+    descricao="Uma câmara com mitocôndrias e duas curvas: oxigênio gasto e ATP feito. Com succinato e ADP, as duas sobem juntas. A oligomicina para as duas. O DNP solta a respiração: o oxigênio é gasto a toda, sem ATP, e a câmara esquenta. O cianeto para tudo."
+  />
+  <Legenda>
+    Quebre o acoplamento. O DNP é um <Termo id="desacoplador">desacoplador</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Fogo sem trabalho">
+    **A prova da teoria.** Um gradiente feito à mão, sem alimento, também produz ATP *(Leh, p. 727)*.
+
+    **Gordura marrom.** Uma proteína abre o atalho dos prótons para aquecer recém-nascidos e animais que hibernam *(Leh, p. 740–741)*.
+
+    **Sobre este desenho.** Curvas só qualitativas, sem escala.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Antes daqui:** [glicólise, gliconeogênese e pentoses](/bioquimica/glicolise-gliconeogenese-e-pentoses).
+- **Por que elétrons caem para o O₂:** [bioenergética](/bioquimica/bioenergetica-atp-e-coenzimas).
+- **Ferro e cobre nas proteínas:** [bioinorgânica](/inorganica/bioinorganica).
+- **Como a membrana segura prótons:** [lipídeos e transporte](/bioquimica/lipideos-membranas-e-transporte-biologico).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="ciclo-do-acido-citrico-e-fosforilacao-oxidativa-01" numero={1} />
+<Questao id="ciclo-do-acido-citrico-e-fosforilacao-oxidativa-02" numero={2} />
+<Questao id="ciclo-do-acido-citrico-e-fosforilacao-oxidativa-03" numero={3} />
+<Questao id="ciclo-do-acido-citrico-e-fosforilacao-oxidativa-04" numero={4} />
+<Questao id="ciclo-do-acido-citrico-e-fosforilacao-oxidativa-05" numero={5} />
+
+## Referências
+
+- Nelson e Cox, *Principios de Bioquímica de Lehninger*, 7ª ed. (em espanhol), Cap. 16, p. 619–636; Cap. 19, p. 711–741.

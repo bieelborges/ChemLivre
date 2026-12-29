@@ -1,0 +1,31 @@
+{
+  "_leia": "Dados do módulo 9 de Bioquímica (ciclo-do-acido-citrico-e-fosforilacao-oxidativa). Modelo: src/lib/bioquimica-09-ciclo-e-fosforilacao-oxidativa.ts. Contrato: docs/contratos/bioquimica-09-ciclo-e-fosforilacao-oxidativa.md.",
+  "fonte_geral": "Nelson e Cox, Principios de Bioquímica de Lehninger, 7ª ed. (em espanhol), Caps. 16 e 19, p. 619–741",
+  "revisao": "ia",
+  "ciclo": {
+    "passos": [
+      { "nome": "citrato", "enzima": "citrato sintase", "ganho": "", "dG": -32.2 },
+      { "nome": "isocitrato", "enzima": "aconitase", "ganho": "", "dG": 13.3 },
+      { "nome": "α-cetoglutarato", "enzima": "isocitrato desidrogenase", "ganho": "NADH", "dG": null },
+      { "nome": "succinil-CoA", "enzima": "α-cetoglutarato desidrogenase", "ganho": "NADH", "dG": -33.5 },
+      { "nome": "succinato", "enzima": "succinil-CoA sintetase", "ganho": "GTP", "dG": -2.9 },
+      { "nome": "fumarato", "enzima": "succinato desidrogenase", "ganho": "FADH₂", "dG": 0 },
+      { "nome": "malato", "enzima": "fumarase", "ganho": "", "dG": -3.8 },
+      { "nome": "oxaloacetato", "enzima": "malato desidrogenase", "ganho": "NADH", "dG": 29.7 }
+    ],
+    "fonte": "Lehninger, 7ª ed., p. 624–631; ΔG′° em kJ/mol"
+  },
+  "cadeia": { "I": 4, "III": 4, "IV": 2, "por_ATP": 4, "fonte": "Lehninger, 7ª ed., p. 721 (4, 4 e 2 H⁺ por par de elétrons) e p. 734 (4 H⁺ por ATP, um deles para o transporte)" },
+  "forca": { "dPsi_V": 0.15, "dpH": 0.75, "dG_kJ": 19, "fonte": "Lehninger, 7ª ed., Exemplo 19-1, p. 722 (37 °C)" },
+  "venenos": {
+    "itens": [
+      { "nome": "rotenona", "depois_de": 0, "onde": "entre o Complexo I e a ubiquinona" },
+      { "nome": "antimicina A", "depois_de": 2, "onde": "entre os citocromos b e c₁" },
+      { "nome": "cianeto", "depois_de": 5, "onde": "no Complexo IV, na entrega ao O₂" }
+    ],
+    "transportadores": ["NADH", "Q", "b", "c₁", "c", "a, a₃", "O₂"],
+    "fonte": "Lehninger, 7ª ed., Fig. 19-6, p. 713, e Tabela 19-4, p. 715"
+  },
+  "motor": { "c_boi": 8, "c_levedura": 10, "ATP_por_volta": 3, "fonte": "Lehninger, 7ª ed., p. 731–735 (Exemplo 19-2)" },
+  "camara": { "fonte": "Lehninger, 7ª ed., Fig. 19-20 e p. 726–727; só o sentido das curvas, sem escala" }
+}
