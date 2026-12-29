@@ -1,0 +1,292 @@
+{
+  "_leia": "Dados da bancada de isolamento da caseína do leite no ponto isoelétrico.",
+  "fonte_geral": "LibreTexts (Triton College, Lab 12); University of Guelph; McMaster University",
+  "revisao": "ia",
+  "literatura": {
+    "leite": {
+      "proteina_pct": 3.4,
+      "fracao_caseina": 0.8,
+      "pH": 6.6,
+      "fonte": "LibreTexts, Triton College, Lab 12 (CC BY 4.0): https://chem.libretexts.org/Courses/Triton_College/Elementary_Organic_Chemistry_(Lab_Manual)/12:_LAB_12_-_ISOLATION_OF_MILK_PROTEIN_(CASEIN)",
+      "nota": "leite desnatado; a parte de caseína também em Guelph (cerca de 80%)",
+      "revisao": "ia"
+    },
+    "pI": {
+      "valor": 4.6,
+      "fonte": "LibreTexts, Triton College, Lab 12 (CC BY 4.0): https://chem.libretexts.org/Courses/Triton_College/Elementary_Organic_Chemistry_(Lab_Manual)/12:_LAB_12_-_ISOLATION_OF_MILK_PROTEIN_(CASEIN) ; University of Guelph, Dairy Science and Technology eBook, Milk Proteins: https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/milk-proteins-caseins-casein-micelles-whey-proteins-enzymes/",
+      "revisao": "ia"
+    },
+    "acidos": {
+      "acetico_pct": 5.0,
+      "M_acetico": 60.05,
+      "pKa": 4.76,
+      "HCl_mol_L": 0.2,
+      "NaOH_mol_L": 0.1,
+      "fonte": "concentrações: LibreTexts, Triton College, Lab 12 (CC BY 4.0): https://chem.libretexts.org/Courses/Triton_College/Elementary_Organic_Chemistry_(Lab_Manual)/12:_LAB_12_-_ISOLATION_OF_MILK_PROTEIN_(CASEIN) ; pKa: CRC Handbook, 84ª ed., p. 1193 do PDF",
+      "revisao": "ia"
+    },
+    "tamponamento": {
+      "pH_do_maximo": 5.2,
+      "texto": "o leite resiste mais à mudança de pH perto de 5: fosfato dissolvido da micela e fosfosserinas da caseína",
+      "fonte": "Salaün, Mietton e Gaucheron, 2007 (resumo): https://agris.fao.org/search/en/records/64738ce268b4c299a3f84d8c ; University of Guelph, Cheese Making Technology eBook, Titratable Acidity: https://books.lib.uoguelph.ca/cheesemakingtechnologyebook/chapter/titratable-acidity/",
+      "revisao": "ia"
+    },
+    "mecanismo": {
+      "texto": "no ponto isoelétrico a carga da micela se anula, o fosfato de cálcio já dissolveu e a caseína precipita; o coalho corta a kappa-caseína na ligação Phe105-Met106 e tira a camada que mantém as micelas afastadas",
+      "fonte": "University of Guelph, Dairy Science and Technology eBook, Milk Proteins: https://books.lib.uoguelph.ca/dairyscienceandtechnologyebook/chapter/milk-proteins-caseins-casein-micelles-whey-proteins-enzymes/",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: forma da curva de sólido contra pH, valor do tamponamento (e, com ele, o volume de ácido), perdas, água no sólido, gordura e proteínas do soro arrastadas.",
+    "fonte": "escolhas do site sobre o roteiro do Triton College",
+    "revisao": "ia",
+    "V_leite_mL": 100,
+    "T_sala_C": 22,
+    "T_alvo_C": 40,
+    "T_folga_C": 4,
+    "T_max_C": 90,
+    "T_soro_C": 65,
+    "tau_s": 2.2,
+    "beta_base": 16,
+    "beta_pico": 14,
+    "beta_largura": 0.6,
+    "solido": {
+      "acima": 0.55,
+      "abaixo": 0.9,
+      "maximo": 0.97
+    },
+    "fio_mL_s": 1.6,
+    "gotas_mL_s": 0.25,
+    "V_acido_max_mL": 70,
+    "faixa_pH": 0.2,
+    "passou_pH": 4.2,
+    "perda_manual": 0.04,
+    "perda_sem_gelo": 0.1,
+    "gordura_g": 2.6,
+    "soro_desnaturado_g": 0.45,
+    "soro_sem_lavar_g": 0.18,
+    "agua_no_solido": 1.4
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "soro",
+        "nome": "soro: água, lactose, sais e proteínas, em pH 4,6",
+        "tratamento": "pia, com bastante água, se a norma local permitir",
+        "fonte": "destino escolhido pelo site",
+        "revisao": "ia"
+      },
+      {
+        "id": "tubos",
+        "nome": "tubos do biureto, com cobre",
+        "tratamento": "bombona de metais pesados",
+        "fonte": "PubChem, sulfato de cobre: H410 (tóxico para a vida aquática)",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Ácido acético 5%",
+        "formula": "CH3COOH",
+        "cid": 176,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176#section=GHS-Classification",
+        "pictogramas": [],
+        "palavra": "",
+        "frases": "a 5% é tão forte quanto vinagre; puro: H226 e H314 (inflamável e corrosivo)"
+      },
+      {
+        "nome": "HCl 0,2 mol/L",
+        "formula": "HCl",
+        "cid": 313,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Atenção",
+        "frases": "H290 (corrosivo para metais); concentrado: H314"
+      },
+      {
+        "nome": "NaOH 0,1 mol/L",
+        "formula": "NaOH",
+        "cid": 14798,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Atenção",
+        "frases": "H290 (corrosivo para metais); concentrado: H314"
+      },
+      {
+        "nome": "Reagente de biureto",
+        "formula": "CuSO4 em NaOH",
+        "cid": 24462,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24462#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05",
+          "GHS07",
+          "GHS09"
+        ],
+        "palavra": "Perigo",
+        "frases": "sulfato de cobre: H302, H315, H319, H410; a base: H314"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/pecasCaseina.ts).",
+    "revisao": "ia",
+    "bequer": {
+      "diametro_mm": 70,
+      "altura_max_mm": 95,
+      "parede_min_mm": 1.2,
+      "fonte": "ISO 3819 (béquer forma baixa, 250 mL: Ø 70 × 95 mm)",
+      "revisao": "ia"
+    },
+    "caixa_leite": {
+      "largura_cm": 7,
+      "altura_cm": 19,
+      "fonte": "embalagem de 1 L genérica, sem marca",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "phmetro": {
+      "corpo_cm": [
+        18,
+        9,
+        14
+      ],
+      "eletrodo_diametro_mm": 12,
+      "eletrodo_comprimento_cm": 14,
+      "fonte": "pHmetro de bancada e eletrodo combinado genéricos",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "O que deixa o leite branco",
+        "curto": "Micelas: bolinhas de caseína com fosfato de cálcio dentro.",
+        "texto": "A caseína não anda sozinha no leite. Milhares de moléculas se juntam, com fosfato de cálcio no meio, numa partícula de cerca de um décimo de micrômetro: a **micela**.\nElas espalham a luz, e por isso o leite é branco. Por fora, têm carga negativa e uma camada de kappa-caseína, que mantém uma longe da outra.",
+        "fonte": "University of Guelph, Dairy Science and Technology eBook",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Ácido tira carga",
+        "curto": "Acima de 4,6, negativa. Abaixo, positiva. Em 4,6, zero.",
+        "texto": "Cada H⁺ que entra anula uma carga negativa da proteína. O pH em que a soma dá zero é o **ponto isoelétrico**:\n$$\\text{pI} \\approx 4{,}6$$\nPassando dele, a carga volta, agora positiva.",
+        "fonte": "LibreTexts, Triton College, Lab 12; McMaster University, Exp. 7",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Sem carga, sem distância",
+        "curto": "Partículas iguais em carga se repelem. Sem carga, grudam.",
+        "texto": "Enquanto todas têm carga do mesmo sinal, as micelas se empurram e ficam suspensas. No ponto isoelétrico, nada mais as separa: elas se juntam em flocos.\nPor isso a proteína é menos solúvel no seu pI, e um pouco mais solúvel dos dois lados.",
+        "fonte": "University of Guelph; McMaster University, Exp. 7",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "O que fica no soro",
+        "curto": "Um quinto da proteína do leite não precipita em 4,6.",
+        "texto": "De cada 100 g de proteína do leite, uns 80 são caseína. Os outros 20, as **proteínas do soro**, continuam dissolvidas em pH 4,6.\nAcima de uns 65 °C elas se desenrolam e podem grudar na caseína. Por isso o leite só é aquecido a 40 °C.",
+        "fonte": "University of Guelph, Dairy Science and Technology eBook",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-soro",
+        "tipo": "metodologia",
+        "pergunta": "O soro que passou pelo filtro ainda tem proteína? Como provar?",
+        "cenarios": [
+          {
+            "texto": "Tem. O biureto fica violeta no soro também.",
+            "correto": true,
+            "porque": "As proteínas do soro não precipitam em pH 4,6. O biureto reage com a cadeia de qualquer proteína."
+          },
+          {
+            "texto": "Não tem: o filtro segurou tudo.",
+            "correto": false,
+            "porque": "O filtro segura flocos. Proteína dissolvida passa."
+          },
+          {
+            "texto": "Tem, e basta olhar: o soro é turvo.",
+            "correto": false,
+            "porque": "A turbidez pode ser gordura ou floco fino. Só um teste químico responde."
+          }
+        ],
+        "explicacao": "Perto de um quinto da proteína do leite fica no soro. É dele que vem o suplemento whey."
+      },
+      {
+        "id": "t-acido",
+        "tipo": "teoria",
+        "pergunta": "E se o pH descer até 2? A caseína continua toda sólida?",
+        "cenarios": [
+          {
+            "texto": "Não. Ela ganha carga positiva e boa parte volta a se dissolver.",
+            "correto": true,
+            "porque": "As partículas voltam a se repelir, agora por cargas positivas."
+          },
+          {
+            "texto": "Sim. Quanto mais ácido, mais sólido.",
+            "correto": false,
+            "porque": "O que junta os flocos é a falta de carga, e ela só falta perto de 4,6."
+          },
+          {
+            "texto": "Sim, mas o sólido vira aminoácidos.",
+            "correto": false,
+            "porque": "Quebrar a cadeia pede ácido forte, calor e horas."
+          }
+        ],
+        "explicacao": "O máximo de sólido fica no ponto isoelétrico. Dos dois lados há carga, e carga afasta."
+      },
+      {
+        "id": "t-coalho",
+        "tipo": "teoria",
+        "pergunta": "Limão e coalho talham o leite pelo mesmo motivo?",
+        "cenarios": [
+          {
+            "texto": "Não. O limão tira a carga; o coalho corta a camada que separa as micelas.",
+            "correto": true,
+            "porque": "A quimosina do coalho corta a kappa-caseína em um ponto só, mesmo sem ácido."
+          },
+          {
+            "texto": "Sim. O coalho é um ácido.",
+            "correto": false,
+            "porque": "O coalho é uma enzima, e funciona sem o leite chegar a pH 4,6."
+          },
+          {
+            "texto": "Sim. Os dois quebram a caseína em pedaços.",
+            "correto": false,
+            "porque": "O limão não quebra nada: só muda a carga."
+          }
+        ],
+        "explicacao": "Dois caminhos para o mesmo fim: micelas que não se afastam mais. Um pela carga, outro pela camada de fora."
+      }
+    ]
+  }
+}

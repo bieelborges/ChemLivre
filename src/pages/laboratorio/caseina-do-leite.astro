@@ -1,0 +1,36 @@
+---
+// caseina-do-leite.astro — bancada de Bioquímica: precipitação isoelétrica da caseína.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCaseina from '../../components/lab/bancada/BancadaCaseina.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Caseína do leite no ponto isoelétrico" descricao="Pingue ácido no leite, veja a caseína talhar em pH 4,6, separe, pese e teste o que ficou no soro.">
+  <div class="container pagina">
+  <h1>Caseína do leite no ponto isoelétrico</h1>
+  <p class="texto">O leite aguenta bastante ácido sem mudar nada e, perto de pH 4,6, talha. É quando a proteína fica sem carga. Dá para separar, pesar e descobrir o que sobrou no soro.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCaseina client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/caseina-do-leite.json</code> (<code>revisao: ia</code>): procedimento, teor de proteína e pH do roteiro do Triton College (LibreTexts, CC BY); mecanismo do livro aberto da University of Guelph; carga e ponto isoelétrico também da McMaster University. A curva de sólido contra pH é didática, com o máximo em 4,6; o volume de ácido e as perdas são simulados, com valores escolhidos pelo site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

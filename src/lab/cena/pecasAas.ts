@@ -79,7 +79,7 @@ export function estanteTubos(nomes: string[]): EstanteTubos {
   });
   return {
     grupo,
-    alvos: { estante: base },
+    alvos: { estante: grupo },
     setTubo(i, cor, op = 0.85) {
       const l = liqs[i];
       if (!l) return;
