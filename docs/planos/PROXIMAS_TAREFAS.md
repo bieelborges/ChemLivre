@@ -66,7 +66,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: oscilador, rotor e espectro rovibracional (`docs/contratos/fisico-quimica-10-oscilador-e-rotor.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Bioquímica: ciclo do ácido cítrico e fosforilação oxidativa (`docs/contratos/bioquimica-09-ciclo-e-fosforilacao-oxidativa.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Química Geral: equilíbrio e pH (`docs/contratos/quimica-geral-10-equilibrio-e-ph.md`)
-- [ ] Módulo de Orgânica: ácidos carboxílicos e derivados (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: ácidos carboxílicos e derivados (`docs/contratos/organica-11-acidos-carboxilicos-e-derivados.md`)
 - [ ] Módulo de Físico-Química: átomos multieletrônicos e termos (contrato completo antes de construir)
 - [ ] Módulo de Bioquímica: metabolismo de lipídeos, nitrogênio e integração (contrato completo antes de construir)
 - [ ] Módulo de Química Geral: pilhas e eletrólise (contrato completo antes de construir)

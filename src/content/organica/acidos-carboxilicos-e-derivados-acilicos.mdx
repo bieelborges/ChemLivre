@@ -1,0 +1,154 @@
+---
+numero: 11
+titulo: "Ácidos carboxílicos e derivados"
+area: estrutura
+resumo: "Tente subir a escada dos derivados, descubra quem sai do intermediário, corte a ligação certa, mova um cloro, tranque enzimas com penicilina e teça náilon."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 11 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Caps. 20 e 21, p. 751–826, lidas em 29/12/2026.
+  Números: src/data/organica-11-acidos-carboxilicos-e-derivados.json. Modelo: src/lib/organica-11-acidos-carboxilicos-e-derivados.ts. Contrato e decisões: docs/contratos/organica-11-acidos-carboxilicos-e-derivados.md.
+*/}
+
+import EscadaDosDerivados from '../../components/organica-11-acidos-carboxilicos-e-derivados/EscadaDosDerivados.svelte';
+import QuemSai from '../../components/organica-11-acidos-carboxilicos-e-derivados/QuemSai.svelte';
+import OndeCorta from '../../components/organica-11-acidos-carboxilicos-e-derivados/OndeCorta.svelte';
+import CloroQueAnda from '../../components/organica-11-acidos-carboxilicos-e-derivados/CloroQueAnda.svelte';
+import AnelApertado from '../../components/organica-11-acidos-carboxilicos-e-derivados/AnelApertado.svelte';
+import FioDeNailon from '../../components/organica-11-acidos-carboxilicos-e-derivados/FioDeNailon.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="escada" titulo="A escada dos derivados" ancora>
+  <EscadaDosDerivados
+    client:visible
+    descricao="Uma escada com cinco degraus: cloreto de acila no alto, depois anidrido, tioéster, éster e amida embaixo. Ao lado, um elevador que parte do ácido, movido por cloreto de tionila. O grupo desce qualquer degrau, mas só sobe virando ácido e tomando o elevador."
+  />
+  <Legenda>
+    Leve a amida até o éster. Entre <Termo id="derivado-de-acido">derivados de ácido</Termo>, só se desce.
+  </Legenda>
+  <EntendaMelhor titulo="Por que há degraus">
+    **Quanto mais Y puxa elétrons, mais alto.** Cl puxa e doa pouco; N doa muito e acalma o C=O *(McM, p. 791)*.
+
+    **O topo.** O <Termo id="cloreto-de-acila">cloreto de acila</Termo> vem do ácido com SOCl₂ *(McM, p. 794–795)*.
+
+    **Na célula** o elevador é o ATP: ativa o ácido e o passa à coenzima A, um tioéster *(McM, p. 800)*.
+
+    **Amidas aguentam.** Por isso proteínas não se desfazem em água *(McM, p. 813)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="sai" titulo="Quem sai">
+  <QuemSai
+    client:visible
+    descricao="Um carbono com quatro grupos: oxigênio negativo e outros três. No primeiro caso, só o cloro aceita sair, e o C=O volta. No segundo, sai o grupo metoxi. No terceiro, um aldeído, ninguém sai, e a água transforma tudo em álcool."
+  />
+  <Legenda>
+    Ache quem sai do <Termo id="intermediario-tetraedrico">intermediário tetraédrico</Termo>. É o segundo tempo da <Termo id="substituicao-nucleofilica-acila">substituição no grupo acila</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Trocar ou somar">
+    **Não é S<sub>N</sub>2.** Aqui são dois passos, com uma parada no meio *(McM, p. 790)*.
+
+    **O passo lento** costuma ser a entrada *(McM, p. 790)*.
+
+    **Aldeídos e cetonas** não têm grupo que saia: veja [adição à carbonila](/organica/aldeidos-e-cetonas-adicao-nucleofilica#angulo).
+
+    **Grignard em éster** troca e depois soma: dá álcool terciário *(McM, p. 813)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="corte" titulo="Onde a tesoura corta">
+  <OndeCorta
+    client:visible
+    descricao="Um éster com um oxigênio marcado e uma tesoura. Cortando do lado do C=O, o oxigênio marcado sai com o álcool, como na experiência. Na segunda rodada, um ácido e metanol marcado formam éster: a marca vai para o éster, e a água sai comum."
+  />
+  <Legenda>
+    Corte certo. Primeiro a <Termo id="saponificacao">saponificação</Termo>, depois a <Termo id="esterificacao-de-fischer">esterificação de Fischer</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Átomos marcados">
+    **As duas experiências** são reais *(McM, p. 797 e 809)*.
+
+    **Mão única.** Em base, o ácido vira carboxilato e não volta *(McM, p. 810)*.
+
+    **Mão dupla.** Em ácido, excesso de álcool favorece o éster; excesso de água, o ácido *(McM, p. 796)*.
+
+    **Faça na bancada:** [acetato de isoamila](/laboratorio/acetato-de-isoamila) e [aspirina](/laboratorio/sintese-aas).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cloro" titulo="O cloro que anda">
+  <CloroQueAnda
+    client:visible
+    descricao="O ácido butanoico com carbonos numerados e um cloro que se pendura em cada um. No carbono quatro, a acidez quase não muda: 4,52. No três, 4,05. No dois, vizinho do grupo ácido, 2,86, cerca de noventa vezes mais ácido."
+  />
+  <Legenda>
+    Pendure o cloro em cada carbono. O puxão enfraquece com a distância.
+  </Legenda>
+  <EntendaMelhor titulo="O que estabiliza o ânion">
+    **Mais cloros, mais ácido.** Acético 4,76; com um cloro 2,85; dois 1,48; três 0,64 *(McM, p. 759)*.
+
+    **Dois oxigênios iguais.** No carboxilato, as duas ligações C–O medem 127 pm: a carga se divide *(McM, p. 757)*. Por isso o ácido acético é muito mais ácido que o etanol.
+
+    **No anel aromático** vale o mesmo: nitro acidifica, metoxi enfraquece *(McM, p. 760)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="anel" titulo="O anel apertado">
+  <AnelApertado
+    client:visible
+    descricao="Três enzimas costuram a parede de uma bactéria. Cada penicilina traz uma amida em anel de quatro pontas. Encostada no OH da enzima, o anel se abre e o pedaço fica preso. Com as três enzimas paradas, a parede se rompe."
+  />
+  <Legenda>
+    Pare as três enzimas. A <Termo id="beta-lactama">β-lactama</Termo> é uma amida que perdeu a calma.
+  </Legenda>
+  <EntendaMelhor titulo="Tensão que reage">
+    **Amidas comuns** estão no último degrau da escada; o anel de quatro pontas empurra a molécula para cima *(McM, p. 825)*.
+
+    **A vítima** é a enzima que constrói e conserta a parede *(McM, p. 825)*.
+
+    **Família grande.** Ampicilina e cefalosporinas têm o mesmo quadrado *(McM, p. 825)*.
+
+    **A descoberta** de Fleming dependeu de mofo e de sorte com a temperatura *(McM, p. 824)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="nailon" titulo="O fio de náilon">
+  <FioDeNailon
+    client:visible
+    descricao="Seis peças: três diácidos verdes e três diaminas azuis, cada uma com duas pontas reativas. Cores diferentes se unem e soltam água; iguais não. Pedaços grandes também se unem entre si, até restar um fio de seis partes."
+  />
+  <Legenda>
+    Faça um fio só. É um <Termo id="polimero-de-crescimento-em-etapas">polímero de crescimento em etapas</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Náilon 66">
+    **O nome** conta carbonos: seis na diamina, seis no diácido *(McM, p. 820)*.
+
+    **Na indústria,** calor a 280 °C *(McM, p. 820)*.
+
+    **Poliésteres** seguem a mesma ideia com dióis *(McM, p. 820)*. Pontos cirúrgicos que somem sozinhos são poliésteres que a água desfaz em cerca de 90 dias *(McM, p. 821)*.
+
+    **Compare** com o crescimento em cadeia dos [alcenos](/organica/alquinos-e-reacoes-radicalares).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Medir a força de ácidos:** [equilíbrio e pH](/quimica-geral/equilibrio-quimico-e-escala-de-ph#forte).
+- **Ésteres de gordura:** [lipídeos](/bioquimica/lipideos-membranas-e-transporte-biologico).
+- **A amida das proteínas:** [estrutura de proteínas](/bioquimica/estrutura-proteinas).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="acidos-carboxilicos-e-derivados-acilicos-01" numero={1} />
+<Questao id="acidos-carboxilicos-e-derivados-acilicos-02" numero={2} />
+<Questao id="acidos-carboxilicos-e-derivados-acilicos-03" numero={3} />
+<Questao id="acidos-carboxilicos-e-derivados-acilicos-04" numero={4} />
+<Questao id="acidos-carboxilicos-e-derivados-acilicos-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), Cap. 20, p. 751–760; Cap. 21, p. 785–826.
