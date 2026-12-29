@@ -1,0 +1,37 @@
+---
+// teste-de-chama.astro — Bancada de Química Geral:
+// teste de chama, linhas atômicas × faixas moleculares (MOH/MCl), Li × Sr e mistura Na + K com vidro azul de cobalto.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaChama from '../../components/lab/bancada/BancadaChama.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Teste de chama e espectros de linhas" descricao="Ajuste a chama do bico de Bunsen, limpe a alça no HCl, compare linhas atômicas e faixas moleculares no espectroscópio e separe Li de Sr e Na de K.">
+  <div class="container pagina">
+    <h1>Teste de chama e espectros de linhas</h1>
+    <p class="texto">Duas chamas vermelhas. É o mesmo metal? A cor engana; as linhas no espectroscópio não.</p>
+
+    <section class="largura" aria-label="Bancada">
+      <BancadaChama client:visible />
+    </section>
+
+    <AvisoRevisao />
+    <p class="legenda">Dados em <code>src/data/lab/teste-de-chama.json</code> (<code>revisao: ia</code>). Linhas atômicas: CRC Handbook 84ª ed. (NIST); cores de chama: Housecroft 2ª ed. (p. 261 e 279); faixas moleculares MOH e MCl: Meyerriecks e Kosanke, <em>J. Pyrotechnics</em> 18 (2003), Tab. 2; técnica: RSC. Ligações: <a href={url('/inorganica/estrutura-atomica')}>estrutura atômica</a> · <a href={url('/instrumental/emissao-atomica-icp-e-preparo')}>emissão atômica</a>.</p>
+    <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

@@ -16,4 +16,4 @@
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Próxima bancada da lista: teste de chama (arquivos já começados por outra sessão, ainda sem commit); Büchner, estufa, capela, chapa e papel indicador já estão prontos em `src/lab/cena/`. Último push: 28/12 (`85087b6`); os próximos dependem do OK do Gabriel.
+- Próxima bancada da lista: teste de chama (construída e commitada, passa nos testes e no build; falta conferir no navegador e registrar no roteiro de conferência); Büchner, estufa, capela, chapa e papel indicador já estão prontos em `src/lab/cena/`. Último push: 28/12 (`85087b6`); os próximos dependem do OK do Gabriel.

@@ -64,6 +64,7 @@ export const gruposLaboratorio = [
       { slug: 'ciclo-do-cobre', fig: 'sintese', titulo: 'Ciclo do cobre', resumo: 'O cobre some, fica azul, vira pó preto e volta: quanto você recupera?', usa: 'Capela, chapa, balança', emBreve: true },
       { slug: 'medidas-e-densidade', fig: 'bureta', titulo: 'Medidas e densidade', resumo: 'Três cilindros, quase a mesma massa: descubra o metal lendo o menisco na altura certa.', usa: 'Pipeta, proveta, balança', emBreve: true },
       { slug: 'volume-molar-gas', fig: 'calorimetro', titulo: 'Volume molar de um gás', resumo: 'Uma fita de magnésio enche um tubo de hidrogênio: quanto espaço ocupa um mol?', usa: 'Tubo graduado, balança', emBreve: true },
+      { slug: 'teste-de-chama', fig: 'espectrofotometro', titulo: 'Teste de chama e espectros de linhas', resumo: 'Duas chamas vermelhas: separe Li de Sr pelas linhas e ache K sob o Na.', usa: 'Bico de Bunsen, espectroscópio, vidro azul', emBreve: true },
     ],
   },
 ];
