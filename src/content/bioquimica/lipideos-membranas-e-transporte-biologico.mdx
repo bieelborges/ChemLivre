@@ -1,0 +1,150 @@
+---
+numero: 5
+titulo: "Lipídeos, membranas e transporte"
+area: estrutura
+resumo: "Moléculas que se juntam sozinhas na água, dobras que transformam gordura em óleo, bactérias que ajustam a membrana ao frio, um filtro que barra o íon menor, uma bomba e uma carona ladeira acima."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 5 da trilha Bioquímica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fonte: [Leh] Lehninger, Princípios de Bioquímica, 7ª ed., p. 359–426, lida no acervo em 29/12/2026.
+  Números: src/data/bioquimica-05-lipideos.json. Modelo: src/lib/bioquimica-05-lipideos.ts.
+  Contrato e decisões: docs/contratos/bioquimica-05-lipideos-e-membranas.md.
+*/}
+
+import JuntarLipideos from '../../components/bioquimica-05-lipideos/JuntarLipideos.svelte';
+import DobrarCauda from '../../components/bioquimica-05-lipideos/DobrarCauda.svelte';
+import MembranaNoFrio from '../../components/bioquimica-05-lipideos/MembranaNoFrio.svelte';
+import FiltroDoPotassio from '../../components/bioquimica-05-lipideos/FiltroDoPotassio.svelte';
+import BombaDeSodio from '../../components/bioquimica-05-lipideos/BombaDeSodio.svelte';
+import CaronaDoSodio from '../../components/bioquimica-05-lipideos/CaronaDoSodio.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="bicapa" titulo="Lipídeos que se juntam sozinhos" ancora>
+  <JuntarLipideos
+    client:visible
+    descricao="Um recipiente com água e dois tipos de lipídeo, de uma cauda e de duas. Solte os de uma cauda: eles fecham uma micela esférica. Troque a água e solte os de duas: eles formam uma lâmina dupla, com bordas expostas, que acaba se fechando numa vesícula com água dentro."
+  />
+  <Legenda>
+    Solte lipídeos na água. A forma da molécula decide: cunhas fecham uma esfera; cilindros montam a <Termo id="bicapa-lipidica">bicapa</Termo> que envolve toda célula.
+  </Legenda>
+  <EntendaMelhor titulo="Por que ninguém precisa montar">
+    **O motor é a água.** As caudas se juntam porque assim menos água fica presa em volta delas: é o [efeito hidrofóbico](/bioquimica/agua-tampoes-aminoacidos#hidrofobico).
+
+    **Cunha e cilindro.** Com uma cauda, a cabeça é mais larga e a superfície curva. Com duas, as larguras se igualam *(Leh, p. 390)*.
+
+    **Andar de lado é fácil; trocar de face, não.** Um lipídeo dá a volta numa hemácia em segundos. Para virar para a outra face, a cabeça teria de cruzar o óleo, e isso pede enzimas, como as flipases, que gastam ATP *(Leh, p. 398–399)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="caudas" titulo="A dobra que derrete">
+  <DobrarCauda
+    client:visible
+    descricao="Uma cadeia de 18 carbonos, uma panela com várias iguais e um termômetro. Encaixe até três dobras cis na cadeia: as vizinhas se afastam e o bloco passa a derreter em temperaturas mais baixas, de 69,6 graus sem dobras a 11 graus negativos com três."
+  />
+  <Legenda>
+    Dobre a cadeia e aqueça a panela. Num <Termo id="acido-graxo">ácido graxo</Termo>, cada ligação dupla *cis* faz um joelho e atrapalha o empacotamento.
+  </Legenda>
+  <EntendaMelhor titulo="Manteiga e óleo">
+    **Mesmo tamanho, outra forma.** Todas têm 18 carbonos. Fundem em 69,6 °C, 13,4 °C, −5 °C e −11 °C, com nenhuma, uma, duas e três duplas *(Leh, p. 384)*.
+
+    **Nome curto.** 18:1 quer dizer 18 carbonos e uma dupla. Ômega-3 conta a posição da dupla a partir da outra ponta *(Leh, p. 361)*.
+
+    **Na cozinha.** Três ácidos graxos presos a um glicerol formam um triacilglicerol, a gordura de reserva. Muitas duplas, óleo; poucas, gordura sólida *(Leh, p. 362)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fluidez" titulo="A membrana no frio">
+  <MembranaNoFrio
+    client:visible
+    descricao="Doze lipídeos de uma membrana de bactéria e um termômetro com quatro temperaturas, de 10 a 40 graus. Toque em cada cauda para dobrá-la ou esticá-la e confira com o que a E. coli faz: nove dobradas de cada doze a 10 graus, três a 40."
+  />
+  <Legenda>
+    Escolha a temperatura, toque nas caudas e confira. A bactéria muda a mistura para manter a <Termo id="fluidez-de-membrana">fluidez</Termo> quase constante.
+  </Legenda>
+  <EntendaMelhor titulo="O que foi medido">
+    **Dados.** Em *E. coli*, a razão entre caudas com e sem dupla cai de 2,9 a 10 °C para 0,38 a 40 °C *(Leh, Tab. 11-2, p. 398)*. A figura converte a razão em caudas de cada doze.
+
+    **Colesterol.** Nos animais, ele amortece os dois extremos: segura as caudas dobradas e atrapalha o empacotamento das retas *(Leh, p. 398)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="canal" titulo="O filtro que barra o menor">
+  <FiltroDoPotassio
+    client:visible
+    descricao="Um íon potássio e um íon sódio, cercados de água, diante de uma bicapa com um canal. Aposte em qual passa e arraste cada um até a bicapa e até o canal. Só o potássio atravessa: os oxigênios do filtro substituem a água dele, mas não alcançam o sódio."
+  />
+  <Legenda>
+    Aposte e arraste os íons. No <Termo id="canal-ionico">canal</Termo> de potássio, o encaixe exato vale mais que o tamanho pequeno.
+  </Legenda>
+  <EntendaMelhor titulo="Pagar para largar a água">
+    **O preço.** Um íon cercado de água está confortável. Entrar no óleo exige largar essa água, e a barreira é enorme *(Leh, p. 406)*.
+
+    **O troco.** No filtro, oxigênios da própria proteína tomam o lugar da água, à distância certa para o K⁺. Para o Na⁺, ficam longe demais *(Leh, p. 426)*.
+
+    **O resultado.** O K⁺ passa cerca de dez mil vezes mais fácil, a uns 10⁸ íons por segundo *(Leh, p. 426)*.
+
+    **Sem gastar nada.** Canal e transportador passivo só deixam descer a ladeira. O GLUT1 faz isso com a glicose nas hemácias.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="bomba" titulo="Três para fora, dois para dentro">
+  <BombaDeSodio
+    client:visible
+    descricao="A bomba de sódio e potássio no meio da membrana. Leve três sódios de dentro, depois o ATP: a proteína vira para fora e solta os sódios. Leve dois potássios de fora: ela volta. A cada volta, as barras de concentração se afastam e o interior fica mais negativo."
+  />
+  <Legenda>
+    Monte uma volta, peça a peça. O <Termo id="transporte-ativo-primario">transporte ativo primário</Termo> gasta ATP para empurrar íons ladeira acima.
+  </Legenda>
+  <EntendaMelhor titulo="Quanto custa">
+    **Duas formas.** Aberta para dentro, a proteína prende Na⁺; com o fosfato do ATP, abre para fora e prefere K⁺ *(Leh, p. 415–416)*.
+
+    **A conta.** Tirar 3 Na⁺ e pôr 2 K⁺ custa cerca de 42 kJ por mol de voltas, com as concentrações da célula *(calculado com Leh, Eq. 11-4 e Fig. 11-36)*.
+
+    **O tamanho da despesa.** Cerca de um quarto da energia que você gasta em repouso *(Leh, p. 416)*.
+
+    **Sobre este desenho.** Cada volta anda um quarto do caminho até os valores da célula: 145 e 12 mM de Na⁺, 4 e 140 mM de K⁺, −50 mV. Na célula são muitíssimas voltas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="carona" titulo="Carona ladeira acima">
+  <CaronaDoSodio
+    client:visible
+    descricao="Uma roldana: de um lado, um gancho para íons sódio; do outro, uma glicose diante de uma escala em quilojoules por mol. Marque até onde espera que ela suba e pendure um ou dois sódios. Com um, 11 quilojoules e cerca de 80 vezes mais glicose dentro; com dois, 22 e cerca de seis mil vezes."
+  />
+  <Legenda>
+    Pendure Na⁺ na roldana. No <Termo id="transporte-ativo-secundario">transporte ativo secundário</Termo>, a descida de um íon ergue outra molécula.
+  </Legenda>
+  <EntendaMelhor titulo="A ladeira tem duas partes">
+    O <Termo id="potencial-eletroquimico-de-membrana">potencial eletroquímico</Termo> soma concentração e voltagem *(Leh, p. 413)*:
+
+    $$\Delta G_t = RT\,\ln\frac{c_2}{c_1} + zF\,\Delta\psi$$
+
+    **Para a glicose**, sem carga, só o primeiro termo conta: subir dez vezes custa 5,7 kJ/mol a 25 °C *(Leh, p. 412)*.
+
+    **Quem paga, no fim?** O ATP, por meio da bomba que mantém o Na⁺ do lado de fora.
+
+    **Máximo teórico.** A razão mostrada é o limite, a 37 °C. Na prática, a glicose sai pelo outro lado da célula e não se acumula tanto.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **A água por trás de tudo:** [água, tampões e aminoácidos](/bioquimica/agua-tampoes-aminoacidos).
+- **De onde vem o termo RT ln c:** [potencial químico e fases puras](/fisico-quimica/potencial-quimico-e-fases-puras).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="lipideos-membranas-e-transporte-biologico-01" numero={1} />
+<Questao id="lipideos-membranas-e-transporte-biologico-02" numero={2} />
+<Questao id="lipideos-membranas-e-transporte-biologico-03" numero={3} />
+<Questao id="lipideos-membranas-e-transporte-biologico-04" numero={4} />
+<Questao id="lipideos-membranas-e-transporte-biologico-05" numero={5} />
+
+## Referências
+
+- Lehninger (Nelson e Cox), *Princípios de Bioquímica*, 7ª ed., Cap. 10, p. 359–384; Cap. 11, p. 387–426.

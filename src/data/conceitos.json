@@ -4811,7 +4811,12 @@
       "revisao": "ia",
       "modulo_principal": "agua-tampoes-aminoacidos",
       "trilha": "bioquimica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "lipideos-membranas-e-transporte-biologico",
+          "trilha": "bioquimica"
+        }
+      ],
       "cena": "hidrofobico"
     },
     {
@@ -5619,6 +5624,83 @@
       "trilha": "fisico-quimica",
       "tambem_em": [],
       "cena": "ternario"
+    },
+    {
+      "id": "bicapa-lipidica",
+      "nome": "Bicapa lipídica",
+      "definicao": "Lâmina de duas camadas de lipídeos, com as cabeças polares na água e as caudas apolares escondidas no meio. É a base de todas as membranas celulares.",
+      "fonte": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 390",
+      "revisao": "ia",
+      "modulo_principal": "lipideos-membranas-e-transporte-biologico",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "bicapa"
+    },
+    {
+      "id": "acido-graxo",
+      "nome": "Ácido graxo",
+      "definicao": "Ácido carboxílico de cadeia longa, em geral de 12 a 24 carbonos. Sem duplas é saturado; com duplas, quase sempre cis, é insaturado e funde mais baixo.",
+      "fonte": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 359–361",
+      "revisao": "ia",
+      "modulo_principal": "lipideos-membranas-e-transporte-biologico",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "caudas"
+    },
+    {
+      "id": "fluidez-de-membrana",
+      "nome": "Fluidez de membrana",
+      "definicao": "Facilidade com que os lipídeos se mexem dentro da bicapa. Aumenta com a temperatura e com caudas curtas ou dobradas.",
+      "fonte": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 397–398",
+      "revisao": "ia",
+      "modulo_principal": "lipideos-membranas-e-transporte-biologico",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "fluidez"
+    },
+    {
+      "id": "canal-ionico",
+      "nome": "Canal iônico",
+      "definicao": "Proteína com um poro que deixa um tipo de íon atravessar a membrana, muito depressa e sempre no sentido em que ele perde energia.",
+      "fonte": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 424–426",
+      "revisao": "ia",
+      "modulo_principal": "lipideos-membranas-e-transporte-biologico",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "canal"
+    },
+    {
+      "id": "transporte-ativo-primario",
+      "nome": "Transporte ativo primário",
+      "definicao": "Passagem de um soluto contra o gradiente paga diretamente por uma reação, em geral a quebra de ATP. Exemplo: a bomba de sódio e potássio.",
+      "fonte": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 411–416",
+      "revisao": "ia",
+      "modulo_principal": "lipideos-membranas-e-transporte-biologico",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "bomba"
+    },
+    {
+      "id": "transporte-ativo-secundario",
+      "nome": "Transporte ativo secundário",
+      "definicao": "Passagem de um soluto contra o gradiente paga pela descida de outro, que uma bomba mantém acumulado. Exemplo: glicose com sódio no intestino.",
+      "fonte": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 411 e 422",
+      "revisao": "ia",
+      "modulo_principal": "lipideos-membranas-e-transporte-biologico",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "carona"
+    },
+    {
+      "id": "potencial-eletroquimico-de-membrana",
+      "nome": "Potencial eletroquímico de membrana",
+      "definicao": "Energia para levar um íon através da membrana: um termo da diferença de concentração mais um da diferença de voltagem.",
+      "fonte": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 412–413",
+      "revisao": "ia",
+      "modulo_principal": "lipideos-membranas-e-transporte-biologico",
+      "trilha": "bioquimica",
+      "tambem_em": [],
+      "cena": "carona"
     }
   ]
 }

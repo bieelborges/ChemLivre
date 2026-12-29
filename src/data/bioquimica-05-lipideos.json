@@ -1,0 +1,25 @@
+{
+  "_leia": "Dados do módulo 5 de Bioquímica (lipideos-membranas-e-transporte-biologico). Modelo: src/lib/bioquimica-05-lipideos.ts. Contrato: docs/contratos/bioquimica-05-lipideos-e-membranas.md.",
+  "fonte_geral": "Lehninger, Princípios de Bioquímica, 7ª ed., Caps. 10 e 11, p. 359–426",
+  "revisao": "ia",
+  "dezoito_carbonos": {
+    "itens": [
+      { "nome": "ácido esteárico", "sigla": "18:0", "fusao_C": 69.6 },
+      { "nome": "ácido oleico", "sigla": "18:1", "fusao_C": 13.4 },
+      { "nome": "ácido linoleico", "sigla": "18:2", "fusao_C": -5 },
+      { "nome": "ácido linolênico", "sigla": "18:3", "fusao_C": -11 }
+    ],
+    "fonte": "Lehninger, 7ª ed., problema 3, p. 384, e Tab. 10-1, p. 360"
+  },
+  "ecoli": {
+    "_leia": "Razão entre ácidos graxos insaturados (16:1 + 18:1) e saturados (14:0 + 16:0) nas membranas de E. coli cultivada em cada temperatura",
+    "pontos": [[10, 2.9], [20, 2.0], [30, 1.6], [40, 0.38]],
+    "fonte": "Lehninger, 7ª ed., Tab. 11-2, p. 398 (dados de Marr e Ingraham, 1962)"
+  },
+  "celula": {
+    "Na_dentro_mM": 12, "Na_fora_mM": 145, "K_dentro_mM": 140, "K_fora_mM": 4, "V_mV": -50, "T_K": 310.15,
+    "fonte": "Lehninger, 7ª ed., Fig. 11-36, p. 415, e exemplo 11-3, p. 422"
+  },
+  "canal_K": { "raio_K_A": 1.33, "raio_Na_A": 0.95, "seletividade": 10000, "ions_por_s": 100000000, "fonte": "Lehninger, 7ª ed., p. 426" },
+  "constantes": { "R": 8.315, "F": 96480, "fonte": "Lehninger, 7ª ed., p. 412–413" }
+}

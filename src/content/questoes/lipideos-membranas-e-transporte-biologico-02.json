@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "A 25 °C, quanta energia custa levar 1 mol de uma molécula sem carga para um lado em que ela está 100 vezes mais concentrada?",
+  "min": 0,
+  "max": 25,
+  "passo": 0.5,
+  "unidade": "kJ/mol",
+  "resposta": 11.5,
+  "tolerancia": 0.5,
+  "dicas": [
+    "Sem carga, só conta o termo RT ln(c₂/c₁).",
+    "Dez vezes custam 5,7 kJ/mol.",
+    "ln 100 é o dobro de ln 10."
+  ],
+  "resolucao": "ΔG = 8,315 × 298 × ln 100 = 11,4 kJ/mol. É o dobro do custo de dez vezes, porque o logaritmo soma.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger, Princípios de Bioquímica, 7ª ed., Eq. 11-3, p. 412",
+    "dados": "R e o custo de dez vezes: p. 412"
+  },
+  "modulo": "lipideos-membranas-e-transporte-biologico",
+  "revisao": "ia"
+}
