@@ -1,16 +1,17 @@
 <script lang="ts">
   // ============================================================
-  // Bancada3DChama.svelte — liga MOTOR (teste-de-chama.svelte.ts) à CENA (cenaChama.ts).
-  // Controles diretos na cena (régua de ar sem botões +/-, toque nos objetos, espectroscópio e lupa).
+  // Bancada3DChama.svelte — a bancada 3D do teste de chama.
+  // Liga o MOTOR (src/lab/motor/teste-de-chama.svelte.ts) à CENA (src/lab/cena/cenaChama.ts).
+  // Gestos centrais: girar o anel de ar, levar o fio ao tubo e à chama, puxar o espectroscópio e o vidro azul.
   // ============================================================
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import dados from '../../../data/lab/teste-de-chama.json';
   import { criarCenaChama, type CenaChama, type EstadoCena } from '../../../lab/cena/cenaChama';
-  import { AMOSTRAS, TRATAMENTOS, type BancadaChama } from '../../../lab/motor/teste-de-chama.svelte';
-  import { ELEMENTOS, composicaoAmostra, elemento, type IdElemento } from '../../../lab/modelos/espectro-chama';
+  import { DESTINOS, INCOGNITAS, PADROES, nomeDe, type BancadaChama } from '../../../lab/motor/teste-de-chama.svelte';
+  import { elemento, type IdAmostra } from '../../../lab/modelos/espectro-chama';
   import { JanelaAcoes, rotulosDaVez } from '../../../lab/tela/janelaAcoes.svelte';
   import { Demonstracao } from '../../../lab/tela/demonstracao';
-  import EspectroChama from './EspectroChama.svelte';
+  import ControlesChama from './ControlesChama.svelte';
   import LupaChama from './LupaChama.svelte';
   import JanelaDoObjeto from './JanelaDoObjeto.svelte';
   import ReprodutorDemonstracao from './ReprodutorDemonstracao.svelte';
@@ -19,309 +20,252 @@
 
   let { b, aoQuadro }: { b: BancadaChama; aoQuadro: (alvo: string) => void } = $props();
 
+  const links = dados.reagentes_seguranca.lista;
+  const ficha: Record<string, number> = { 'tubo-hcl': 0, 'tubo-ba': 1, 'tubo-cu': 2, 'tubo-sr': 3, 'tubo-li': 4, 'tubo-ca': 5, 'tubo-na': 6, 'tubo-k': 7 };
+
   let palco: HTMLDivElement;
   let cena = $state<CenaChama | null>(null);
-  let erro = $state('');
-  let painel = $state<'espectro' | 'desafios' | null>(null);
-  let lupaVisivel = $state(false);
-  let rep: { parar: (reiniciar?: boolean) => void } | undefined = $state();
-
-  // Palpites dos dois desafios
-  let palpiteA = $state<IdElemento>('li');
-  let palpiteB = $state<IdElemento>('sr');
-  let marcaNa = $state(true);
-  let marcaK = $state(false);
-
-  const CENA_NOME: Record<string, string> = {
-    bunsen: 'bunsen',
-    'bunsen-ar': 'bunsen',
-    chama: 'bunsen',
-    alca: 'alca',
-    'frasco-hcl': 'frasco-hcl',
-    estante: 'estante',
-    espectroscopio: 'espectroscopio',
-    cobalto: 'cobalto',
-    residuos: 'residuos',
-  };
-  const OBJETOS = [
-    { id: 'bunsen', nome: 'Bico de Bunsen' },
-    { id: 'alca', nome: 'Alça Ni-Cr' },
-    { id: 'frasco-hcl', nome: 'HCl 6 mol/L' },
-    { id: 'estante', nome: 'Amostras' },
-    { id: 'espectroscopio', nome: 'Espectroscópio' },
-    { id: 'cobalto', nome: 'Vidro azul' },
-    { id: 'residuos', nome: 'Resíduos' },
-  ];
-  const MARGEM: Record<string, number> = { bunsen: 2.8, alca: 3.4, 'frasco-hcl': 3.5, estante: 2.6, espectroscopio: 3.2, cobalto: 3.4, residuos: 2.4 };
-
   const jan = new JanelaAcoes({
     cena: () => cena,
     palco: () => palco,
-    nomeNaCena: (a) => CENA_NOME[a] ?? a,
+    nomeNaCena: (a) => cenaNome(paraObjeto(a)),
     margem: (nome) => MARGEM[nome] ?? 3,
     aoQuadro: (a) => aoQuadro(a),
     semJanela: () => b.modo === 'demonstracao',
   });
   const sel = $derived(jan.sel);
-  const objetoSel = $derived(OBJETOS.find((o) => o.id === (CENA_NOME[sel ?? ''] ?? sel)) ?? null);
+  type Painel = 'etapa' | 'lupa';
+  let erro = $state('');
+  let painel = $state<Painel | null>(null);
+  let rep: { parar: (reiniciar?: boolean) => void } | undefined = $state();
 
   onMount(() => {
     try {
       cena = criarCenaChama(palco);
     } catch {
-      erro = 'Este aparelho não conseguiu abrir o 3D (WebGL). O espectroscópio, o fluxograma e a discussão continuam abaixo.';
+      erro = 'Este aparelho não conseguiu abrir o 3D (WebGL). O roteiro, os quadros e a discussão continuam abaixo.';
       return;
     }
     const c = cena;
-    c.aoTocar((a) => jan.escolher(a));
+    const vale = () => b.modo !== 'demonstracao';
+    c.aoTocar((a) => void jan.escolher(a));
     c.anticolisaoRotulos([]);
-    c.aoSoltarResiduo((_item, destino) => b.destinar(destino));
+    c.aoLevar((a) => { if (vale()) { jan.limpar(); if (a === 'chama') b.levar(); else b.molhar(a as 'hcl' | IdAmostra); } });
+    c.aoGirar((v) => { if (vale()) b.girarAr(v); });
+    c.aoPuxar((o) => { if (vale()) void (o === 'vidro' ? b.porVidro() : o === 'tubo' ? b.aproximarTubo() : b.apontar()); });
+    c.aoSoltarResiduo((_item, destino) => b.descartar(destino));
     return () => c.destruir();
   });
 
-  const amostraInfo = $derived(AMOSTRAS.find((a) => a.id === b.amostraNaAlca) ?? null);
+  // ---------- motor → cena ----------
+  const sobra = $derived(b.resolvida('M') && !b.fora);
   const estado = $derived<EstadoCena>({
-    gasLigado: b.gasLigado,
-    ar: b.ar,
-    corChamaHex: b.corChamaHex,
-    alcaSuja: b.alcaSuja,
-    molhadaHcl: b.molhadaHcl,
-    alcaNaChama: b.alcaNaChama,
-    amostraRotulo: amostraInfo?.rotulo ?? null,
-    espectroscopioApontado: b.espectroscopioApontado,
-    vidroCobalto: b.vidroCobalto,
-    niveisBombonas: { metais: b.destino === 'metais' ? 0.45 : 0.12, aquoso: 0.1 },
+    gas: b.gas, ar: b.ar, cor: b.cor.cor, forca: b.gas && b.azul ? b.cor.forca : 0, lugar: b.lugar, molhado: b.acido || !!b.carga, espectro: b.espectro, vidro: b.vidro,
+    rotFio: b.carga ? `<b>${b.carga.length === 1 && 'ABM'.includes(b.carga) ? `amostra ${b.carga}` : nomeDe(b.carga)}</b>${b.suja ? ' + resto' : ''}` : b.acido ? 'com <b>HCl</b>' : b.suja ? 'fio <b>sujo</b>' : 'fio <b>limpo</b>',
+    rotBico: b.gas ? `ar <b>${Math.round(b.ar * 100)}%</b>` : '', sobras: sobra, niveisBombonas: { metais: b.fora ? 0.3 : 0.16, aquosos: 0.2 },
   });
   $effect(() => cena?.aplicar(estado));
-  $effect(() => cena?.mostrarLupa(lupaVisivel && b.gasLigado));
-  $effect(() => cena?.definirArrastaveis(b.misturaResolvida && !b.destino ? ['estante'] : []));
+  $effect(() => cena?.definirArrastaveis(sobra ? ['res-sais'] : []));
 
-  // Abrir espectroscópio automaticamente quando o aluno aponta para a chama
+  let geracaoVista = 0;
   $effect(() => {
-    if (b.espectroscopioApontado && b.alcaNaChama && painel === null) {
-      painel = 'espectro';
+    if (b.geracao === geracaoVista) return;
+    geracaoVista = b.geracao;
+    painel = null;
+    jan.limpar();
+  });
+  // o painel acompanha a etapa e sai da frente durante os movimentos
+  const painelDaEtapa = () => (painel = b.concluido ? 'etapa' : b.modo === 'livre' ? (b.fichasLidas ? 'etapa' : null) : b.atual.id === 'fichas' ? null : 'etapa');
+  // cada etapa tem o seu lugar na bancada; com o vidro azul, a câmera chega perto da chama
+  const VISAO: Record<string, string> = { chama: 'bico', limpar: 'bancada', padroes: 'bancada', vermelhas: 'bancada', linhas: 'bancada', mistura: 'bancada', residuos: 'fim' };
+  const visao = $derived(b.modo === 'livre' ? (b.fichasLidas ? 'bancada' : null) : b.vidro && b.lugar === 'chama' && b.atual.id !== 'residuos' ? 'chama' : (VISAO[b.atual.id] ?? null));
+  $effect(() => { void b.atual.id; void b.fichasLidas; const v = visao; untrack(() => { painelDaEtapa(); if (b.modo !== 'demonstracao' && !b.concluido && v) jan.verVisao(v); }); });
+
+  // ---------- tutorial: objeto da vez ----------
+  const fazerFio = (a: IdAmostra): string => (b.lugar === 'chama' && b.carga === a ? '' : b.carga === a ? 'chama' : b.acido ? 'chama' : b.suja || b.carga ? 'hcl' : a);
+  /** a amostra que falta em cada etapa */
+  const falta = $derived.by((): IdAmostra | null => {
+    switch (b.atual.id) {
+      case 'padroes': return !b.viuLinhas ? 'li' : 'ba';
+      case 'vermelhas': return !b.vistos.A ? 'A' : !b.vistos.B ? 'B' : null;
+      case 'linhas': return !b.resolvida('A') ? 'A' : 'B';
+      case 'mistura': return 'M';
+      default: return null;
     }
   });
-
-  const ROT_ETAPA: Record<string, string[]> = {
-    chama: ['bunsen'],
-    limpar: ['alca', 'bunsen'],
-    ensaio: ['alca', 'espec'],
-    vermelhas: ['alca', 'espec'],
-    mistura: ['alca', 'espec'],
-    encerrar: ['bunsen'],
-  };
-  const ROT_OBJ: Record<string, string[]> = {
-    bunsen: ['bunsen'],
-    alca: ['alca', 'bunsen'],
-    espectroscopio: ['espec', 'bunsen'],
-  };
-  $effect(() => cena?.mostrarRotulos(rotulosDaVez(b, objetoSel?.id ?? null, ROT_ETAPA, ROT_OBJ)));
-
-  // Dados para a lupa atômica (elemento principal na chama ou Na)
-  const lupaInfo = $derived.by(() => {
-    if (!b.alcaNaChama || !b.amostraNaAlca || b.alcaSuja) return { simbolo: 'Na', nm: 589.59 };
-    const comp = composicaoAmostra(b.amostraNaAlca);
-    const el = elemento(comp[0].id);
-    return { simbolo: el.simbolo, nm: el.linhas[0]?.nm ?? 589.59 };
+  const proximo = $derived.by((): string | null => {
+    if (b.concluido) return null;
+    switch (b.atual.id) {
+      case 'fichas': return 'tubo-hcl';
+      case 'chama': return b.gas ? 'anel' : 'bunsen';
+      case 'limpar': return b.acido ? 'bunsen' : 'tubo-hcl';
+      case 'residuos': return b.fora ? 'bunsen' : 'res-sais';
+    }
+    if ((b.atual.id === 'padroes' || b.atual.id === 'linhas') && !b.espectro) return 'espectroscopio';
+    const p = falta ? fazerFio(falta) : '';
+    return p === 'chama' ? 'bunsen' : p ? `tubo-${p}` : b.atual.id === 'mistura' && !b.vidro && !b.espectro ? 'vidro' : null;
+  });
+  const guiado = $derived(b.modo === 'tutorial' || b.modo === 'demonstracao' || b.ajudaVisivel);
+  $effect(() => cena?.destacar(guiado && proximo ? proximo : null));
+  const dica = $derived.by((): string => {
+    const id = b.atual.id, onde = proximo;
+    if (id === 'fichas') return 'Toque no tubo de HCl e confirme a leitura das fichas.';
+    if (id === 'chama') return b.gas ? 'Amarela. Gire o anel até ficar azul.' : 'Acenda o bico.';
+    if (id === 'limpar') return b.acido ? 'Agora, o fio na chama.' : b.lugar === 'chama' ? 'Ainda há cor. HCl de novo.' : 'Mergulhe o fio no HCl.';
+    if (id === 'residuos') return b.fora ? 'Feche o gás.' : 'Arraste o béquer das sobras até o destino.';
+    if (onde === 'espectroscopio') return 'Puxe o espectroscópio até a chama.';
+    if (onde === 'vidro') return 'Só sódio? Ponha o vidro azul na frente.';
+    if (onde === 'tubo-hcl') return 'Antes de trocar, limpe o fio no HCl.';
+    if (onde === 'bunsen') return b.acido ? 'Queime o que o HCl soltou.' : 'Leve o fio à borda da chama.';
+    if (onde) return id === 'padroes' ? (b.viuLinhas ? 'Agora um metal de faixas: bário, por exemplo.' : 'Molhe o fio num padrão, como o LiCl.') : `Molhe o fio na amostra ${falta}.`;
+    return id === 'vermelhas' ? 'As duas são vermelhas. É o mesmo metal?' : id === 'mistura' ? 'Toque nos dois padrões que casam.' : 'Meça as linhas e toque no padrão que casa.';
   });
 
-  // Demonstração narrada
-  const DEMO = [
-    { titulo: 'Segurança', fala: 'Confirmamos as fichas e o EPI: HCl 6 M é corrosivo e BaCl₂ é tóxico.', cam: 'geral' },
-    { titulo: 'Chama azul', fala: 'Acendemos o bico de Bunsen e abrimos o anel de ar até a chama ficar azul não luminosa.', cam: 'bunsen' },
-    { titulo: 'Limpar a alça', fala: 'Mergulhamos a alça no HCl e flambamos até sumir qualquer brilho amarelo de sódio.', cam: 'alca' },
-    { titulo: 'Padrão de Na', fala: 'Com o espectroscópio apontado, o NaCl mostra o dubleto intenso em 589 nm.', cam: 'bunsen' },
-    { titulo: 'Padrão de Ba', fala: 'O BaCl₂ mostra a linha de Ba I (553,6 nm) e faixas largas de BaOH/BaCl no verde.', cam: 'bunsen' },
-    { titulo: 'Vermelha A', fala: 'Vermelha A tem só linhas finas em 670,8 e 610,4 nm: é lítio.', cam: 'bunsen' },
-    { titulo: 'Vermelha B', fala: 'Vermelha B tem linha azul em 460,7 nm e faixas largas de SrOH/SrCl: é estrôncio.', cam: 'bunsen' },
-    { titulo: 'Distinguir Li × Sr', fala: 'Confirmamos: a cor engana, mas o espectroscópio separa Li⁺ de Sr²⁺ sem dúvida.', cam: 'geral' },
-    { titulo: 'Mistura Na + K', fala: 'O vidro azul de cobalto bloqueia o 589 nm do Na⁺ e revela o lilás do K⁺.', cam: 'bunsen' },
-    { titulo: 'Confirmar mistura', fala: 'Confirmamos Na⁺ e K⁺ presentes na Mistura M.', cam: 'geral' },
-    { titulo: 'Encerramento', fala: 'Fechamos o gás e recolhemos as soluções na bombona de metais pesados.', cam: 'geral' },
+  // ---------- objetos ----------
+  const OBJETOS = [
+    { id: 'bunsen', nome: 'Bico de Bunsen', sobre: 'Gire o anel de baixo: mais ar, chama azul.' },
+    { id: 'fio', nome: 'Fio', sobre: 'Níquel-cromo com argola na ponta. Arraste até um tubo ou até a chama.' },
+    { id: 'tubo-hcl', nome: 'HCl', sobre: '6 mol/L. Transforma os restos em cloretos, que a chama leva embora.' },
+    ...PADROES.map((p) => ({ id: `tubo-${p}`, nome: elemento(p).sal, sobre: `Padrão de ${elemento(p).nome}, em água.${p === 'na' ? ' Difícil de tirar do fio: deixe por último.' : ''}` })),
+    ...INCOGNITAS.map((p) => ({ id: `tubo-${p}`, nome: `Amostra ${p}`, sobre: p === 'M' ? 'Dois metais juntos.' : 'Um metal desconhecido.' })),
+    { id: 'espectroscopio', nome: 'Espectroscópio', sobre: 'Separa a luz da chama por comprimento de onda.' },
+    { id: 'vidro', nome: 'Vidro azul', sobre: 'Vidro de cobalto: segura o amarelo do sódio.' },
+    { id: 'res-sais', nome: 'Sobras', sobre: 'Soluções de sais e HCl. Há bário e cobre.' },
+    { id: 'bombonas', nome: 'Bombonas e pia', sobre: 'Escolha o destino das sobras.' },
   ];
-  const demo = new Demonstracao(b, DEMO);
+  const QUADROS = dados.quadros.itens.map((q) => ({ id: q.alvo, nome: `Quadro: ${q.titulo}` }));
+  const paraObjeto = (a: string): string => (a.startsWith('residuo-') || a === 'pia' ? 'bombonas' : a === 'anel' ? 'bunsen' : a);
+  const cenaNome = (id: string) => (id === 'bombonas' ? 'residuo-metais pesados' : id);
+  const objetoSel = $derived(sel ? (OBJETOS.find((o) => o.id === paraObjeto(sel)) ?? null) : null);
+  const MARGEM: Record<string, number> = { bunsen: 2, fio: 2.4, espectroscopio: 2.2, vidro: 2, 'res-sais': 4, 'residuo-metais pesados': 2.4 };
+  const ROT_ETAPA: Record<string, string[]> = { chama: ['bunsen'], limpar: ['fio'], padroes: ['fio'], vermelhas: ['fio'], linhas: ['fio'], mistura: ['fio'] };
+  const ROT_OBJ: Record<string, string> = { bunsen: 'bunsen', fio: 'fio' };
+  $effect(() => cena?.mostrarRotulos(rotulosDaVez(b, objetoSel?.id, ROT_ETAPA, ROT_OBJ)));
 
-  // Portal da lupa dentro da âncora 3D
-  let lupaEl: HTMLDivElement | undefined = $state();
-  $effect(() => {
-    if (cena && lupaEl) cena.ancoraLupa.replaceChildren(lupaEl);
-  });
+  // ---------- demonstração narrada ----------
+  const DEMO: Record<string, { legenda: string; cam: string }> = {
+    fichas: { cam: 'tubo-hcl', legenda: 'HCl 6 mol/L queima, sal de bário é tóxico: óculos, luvas e cabelo preso.' },
+    acender: { cam: 'bico', legenda: 'Sem ar, a fuligem quente brilha em amarelo e esconde qualquer cor.' },
+    chama: { cam: 'bico', legenda: 'Com o anel aberto, a chama fica azul e quase sem brilho.' },
+    limpar: { cam: 'bancada', legenda: 'HCl e chama, duas vezes: o sódio dos dedos insiste.' },
+    linha: { cam: 'bancada', legenda: 'Potássio: chama lilás e poucas linhas finas. São átomos soltos.' },
+    faixa: { cam: 'bancada', legenda: 'Bário: chama verde e faixas largas. São moléculas de BaOH e BaCl.' },
+    A: { cam: 'bancada', legenda: 'Amostra A, a olho nu: vermelha.' },
+    B: { cam: 'bancada', legenda: 'Amostra B: vermelha também. É o mesmo metal?' },
+    linhas: { cam: 'bancada', legenda: 'Pelo espectro, não: A tem a linha do lítio em 671 nm, e B, as faixas do estrôncio.' },
+    M: { cam: 'bancada', legenda: 'Amostra M: amarelo de sódio. Será só isso?' },
+    mistura: { cam: 'chama', legenda: 'O vidro azul segura o amarelo, e aparece o potássio escondido.' },
+    residuos: { cam: 'fim', legenda: 'Gás fechado, sobras na bombona de metais pesados.' },
+  };
+  const demo = new Demonstracao(b, DEMO);
+  const passosDemo = $derived(demo.passos());
+  function cameraDemo(nome: string) {
+    if (!cena) return;
+    jan.limpar();
+    if (['bico', 'bancada', 'chama', 'fim'].includes(nome)) return void jan.verVisao(nome);
+    const n = cenaNome(nome);
+    cena.anticolisaoRotulos([n]);
+    void cena.focarObjeto(n, MARGEM[n] ?? 2.4);
+  }
+  $effect(() => { if (b.modo !== 'demonstracao') { demo.zerar(); rep?.parar(); } });
+
+  /** ação feita na janela de um objeto: fecha e volta à vista da etapa */
+  const voltar = (fn: () => unknown) => { jan.limpar(); fn(); if (visao) jan.verVisao(visao); };
+  const alternar = (p: Painel) => (painel = painel === p ? null : p);
 </script>
 
-<div class="palco-caixa">
-  {#if erro}
-    <p class="msg aviso" role="status">{erro}</p>
-  {:else}
-    <div class="barra-topo">
-      <div class="atalhos" role="group" aria-label="Objetos da bancada">
-        {#each OBJETOS as o}
-          <button type="button" class="chip" aria-pressed={objetoSel?.id === o.id} onclick={() => jan.escolher(o.id)}>{o.nome}</button>
-        {/each}
-      </div>
-      <div class="acoes-vista">
-        <button type="button" class="chip" aria-pressed={painel === 'espectro'} onclick={() => (painel = painel === 'espectro' ? null : 'espectro')}>Espectroscópio</button>
-        <button type="button" class="chip" aria-pressed={painel === 'desafios'} onclick={() => (painel = painel === 'desafios' ? null : 'desafios')}>Desafios</button>
-        <button type="button" class="chip" aria-pressed={lupaVisivel} onclick={() => (lupaVisivel = !lupaVisivel)}>Lupa 3s–3p</button>
-        <button type="button" class="chip" onclick={() => jan.verVisao('geral')}>Vista geral</button>
+<div class="bancada3d">
+  <div class="moldura">
+  <div class="palco" bind:this={palco}>
+    {#if erro}<p class="erro-3d" role="alert">{erro}</p>{/if}
+
+    <div class="topo-palco">
+      {#if !b.concluido && guiado && !objetoSel && b.modo !== 'demonstracao'}
+        <div class="balao" aria-live="polite">
+          <p><strong>{b.atual.titulo}.</strong> {dica}</p>
+          <details>
+            <summary class="legenda">Por quê?</summary>
+            <p class="legenda">{b.atual.instrucao}</p>
+          </details>
+        </div>
+      {:else}
+        <span></span>
+      {/if}
+      <div class="cantos" role="group" aria-label="Câmera e painéis">
+        <button type="button" class="mini" onclick={() => jan.verVisao('geral')}>Visão geral</button>
+        <button type="button" class="mini" onclick={() => jan.verVisao('quadros')}>Quadros</button>
+        <button type="button" class="mini" aria-pressed={painel === 'etapa'} onclick={() => alternar('etapa')}>Etapa</button>
+        <button type="button" class="mini" aria-pressed={painel === 'lupa'} onclick={() => alternar('lupa')}>Lupa</button>
       </div>
     </div>
 
-    {#if b.mensagem}
-      <p class={`msg-palco ${b.mensagem.tipo}`} role="status">{b.mensagem.texto}</p>
-    {/if}
+    {#if b.mensagem}<p class={`msg ${b.mensagem.tipo}`} class:ao-lado={painel !== null} role="status">{b.mensagem.texto}</p>{/if}
 
-    <div class="palco" bind:this={palco}>
-      {#if b.modo === 'demonstracao'}
-        <ReprodutorDemonstracao
-          bind:this={rep}
-          passos={demo.passos()}
-          aoCamera={(cam) => (cam === 'geral' ? jan.verVisao('geral') : jan.escolher(cam))}
-          aoMudar={() => {}}
-          aoFim={() => {}}
-        />
-      {/if}
-
+    {#if objetoSel && b.modo !== 'demonstracao'}
+      {@const id = objetoSel.id}
       <JanelaDoObjeto {jan} objeto={objetoSel}>
-        {#if objetoSel?.id === 'bunsen'}
-          <div class="acoes-obj">
-            <button type="button" class="botao botao-principal" onclick={() => b.ligarGas(!b.gasLigado)}>
-              {b.gasLigado ? 'Fechar gás' : 'Acender bico de Bunsen'}
-            </button>
-            <div class="regua-bloco">
-              <span class="rot-regua">Anel de ar ({Math.round(b.ar * 100)}%)</span>
-              <Regua min={0} max={1} passo={0.05} valor={b.ar} aoMudar={(v) => b.ajustarAr(v)} rotulo="Abertura do anel de ar" />
-            </div>
-            {#if b.gasLigado}
-              <button type="button" class="botao botao-secundario" onclick={() => b.levarAChama()}>
-                {b.amostraNaAlca ? `Levar ${amostraInfo?.rotulo} à chama` : 'Flambar alça na chama'}
-              </button>
-            {/if}
-          </div>
-        {:else if objetoSel?.id === 'alca'}
-          <div class="acoes-obj">
-            <button type="button" class="botao botao-secundario" onclick={() => b.molharHcl()}>Mergulhar no HCl 6 M</button>
-            <button type="button" class="botao botao-principal" onclick={() => b.flambarAlca()}>Flambar na chama (limpar)</button>
-            {#if b.amostraNaAlca}
-              <button type="button" class="botao botao-principal" onclick={() => b.levarAChama()}>Levar {amostraInfo?.rotulo} à chama</button>
-            {/if}
-          </div>
-        {:else if objetoSel?.id === 'frasco-hcl'}
-          <div class="acoes-obj">
-            <button type="button" class="botao botao-principal" onclick={() => b.molharHcl()}>Molhar a alça no HCl</button>
-            <button type="button" class="botao botao-secundario" onclick={() => b.aproximarFrascoDaChama()}>Aproximar frasco da chama</button>
-            <a class="link-ficha" href={dados.reagentes_seguranca.lista[0].url} target="_blank" rel="noopener">Ficha GHS (PubChem) ↗</a>
-          </div>
-        {:else if objetoSel?.id === 'estante'}
-          <div class="grade-amostras">
-            {#each AMOSTRAS as a}
-              <button
-                type="button"
-                class="botao botao-secundario btn-amostra"
-                aria-pressed={b.amostraNaAlca === a.id}
-                onclick={() => { b.molharAmostra(a.id); if (b.gasLigado) b.levarAChama(); }}
-              >
-                {a.rotulo}
-              </button>
-            {/each}
-          </div>
-        {:else if objetoSel?.id === 'espectroscopio'}
-          <div class="acoes-obj">
-            <button type="button" class="botao botao-principal" onclick={() => { b.apontarEspectroscopio(!b.espectroscopioApontado); if (b.espectroscopioApontado) painel = 'espectro'; }}>
-              {b.espectroscopioApontado ? 'Afastar espectroscópio' : 'Apontar para a chama'}
-            </button>
-            <button type="button" class="botao botao-secundario" onclick={() => (painel = 'espectro')}>Abrir escala 380–780 nm</button>
-          </div>
-        {:else if objetoSel?.id === 'cobalto'}
-          <div class="acoes-obj">
-            <button type="button" class="botao botao-principal" onclick={() => b.usarCobalto(!b.vidroCobalto)}>
-              {b.vidroCobalto ? 'Retirar vidro azul' : 'Posicionar diante da chama'}
-            </button>
-          </div>
-        {:else if objetoSel?.id === 'residuos'}
-          <div class="acoes-obj">
-            {#each TRATAMENTOS as t}
-              <button type="button" class="botao botao-secundario" onclick={() => b.destinar(t.id)}>{t.nome}</button>
-            {/each}
-          </div>
+        {#if ficha[id] !== undefined}
+          <p class="legenda"><a href={links[ficha[id]].url} target="_blank" rel="noopener">{links[ficha[id]].nome}: ficha GHS{links[ficha[id]].url.includes('pubchem') ? ' no PubChem' : ''}</a>. {links[ficha[id]].frases}.</p>
         {/if}
+        <div class="botoes">
+          {#if ficha[id] !== undefined && !b.fichasLidas}
+            <button type="button" class="botao botao-principal" onclick={() => { jan.limpar(); b.lerFichas(); }}>Li as fichas e vou usar EPI</button>
+          {:else if id === 'bunsen'}
+            <button type="button" class="botao botao-principal" onclick={() => b.acender()}>{b.gas ? 'Fechar o gás' : 'Acender'}</button>
+            {#if b.gas}<button type="button" class="botao botao-secundario" onclick={() => voltar(() => b.levar())}>Fio na chama</button>{/if}
+            <div class="ar"><span class="legenda">Anel de ar</span><Regua valor={b.ar} min={0} max={1} passo={0.05} rotulo="Anel de ar na bancada" falado={(v) => `${Math.round(v * 100)}% aberto`} onmudou={(v) => b.girarAr(v)} /></div>
+          {:else if id === 'fio'}
+            <button type="button" class="botao botao-secundario" onclick={() => voltar(() => b.molhar('hcl'))}>Mergulhar no HCl</button>
+            <button type="button" class="botao botao-secundario" onclick={() => voltar(() => b.levar())}>Levar à chama</button>
+          {:else if id.startsWith('tubo-')}
+            <button type="button" class="botao botao-principal" onclick={() => voltar(() => b.molhar(id.slice(5) as 'hcl' | IdAmostra))}>Molhar o fio</button>
+            {#if b.modo === 'livre'}<button type="button" class="botao botao-secundario" onclick={() => b.aproximarTubo()}>Levar o tubo à chama</button>{/if}
+          {:else if id === 'espectroscopio'}
+            <button type="button" class="botao botao-principal" onclick={() => voltar(() => b.apontar())}>{b.espectro ? 'Pôr de lado' : 'Apontar para a chama'}</button>
+          {:else if id === 'vidro'}
+            <button type="button" class="botao botao-principal" onclick={() => voltar(() => b.porVidro())}>{b.vidro ? 'Pôr de lado' : 'Pôr na frente da chama'}</button>
+          {:else if id === 'res-sais'}
+            {#if sobra}
+              <div class="botoes" role="group" aria-label="Destino do resíduo">
+                <span class="legenda">Levar para:</span>
+                {#each DESTINOS as t}<button type="button" class="mini" onclick={() => b.descartar(t.id)}>{t.nome}</button>{/each}
+              </div>
+            {:else}<p class="legenda">Nada para recolher agora.</p>{/if}
+          {:else if id === 'bombonas'}
+            <p class="legenda">No fim, arraste as sobras até o lugar certo.</p>
+          {/if}
+        </div>
       </JanelaDoObjeto>
-
-      {#if painel === 'espectro'}
-        <aside class="painel-flutuante" aria-label="Leitura do espectroscópio">
-          <div class="painel-topo">
-            <span>Leitura espectral</span>
-            <button type="button" class="fechar-painel" aria-label="Fechar espectroscópio" onclick={() => (painel = null)}>×</button>
-          </div>
-          <EspectroChama {b} compacto />
-        </aside>
-      {:else if painel === 'desafios'}
-        <aside class="painel-flutuante" aria-label="Responder desafios">
-          <div class="painel-topo">
-            <span>Desafios da bancada</span>
-            <button type="button" class="fechar-painel" aria-label="Fechar desafios" onclick={() => (painel = null)}>×</button>
-          </div>
-          <div class="desafio-bloco">
-            <strong>1. Duas chamas vermelhas (Li × Sr)</strong>
-            <div class="linha-sel">
-              <label>Vermelha A:
-                <select bind:value={palpiteA}>
-                  {#each ELEMENTOS as el}<option value={el.id}>{el.ion} ({el.nome})</option>{/each}
-                </select>
-              </label>
-              <label>Vermelha B:
-                <select bind:value={palpiteB}>
-                  {#each ELEMENTOS as el}<option value={el.id}>{el.ion} ({el.nome})</option>{/each}
-                </select>
-              </label>
-            </div>
-            <button type="button" class="botao botao-principal" disabled={b.vermelhasResolvidas} onclick={() => b.identificarVermelhas(palpiteA, palpiteB)}>
-              {b.vermelhasResolvidas ? 'Resolvido ✓' : 'Confirmar Vermelha A e B'}
-            </button>
-          </div>
-          <div class="desafio-bloco">
-            <strong>2. Mistura M (quais metais estão presentes?)</strong>
-            <div class="linha-sel">
-              <label><input type="checkbox" bind:checked={marcaNa} /> Na⁺ (589 nm)</label>
-              <label><input type="checkbox" bind:checked={marcaK} /> K⁺ (766 / 404 nm)</label>
-            </div>
-            <button type="button" class="botao botao-principal" disabled={b.misturaResolvida} onclick={() => b.identificarMistura(marcaNa, marcaK)}>
-              {b.misturaResolvida ? 'Resolvido ✓' : 'Confirmar Mistura M'}
-            </button>
-          </div>
-        </aside>
-      {/if}
-    </div>
-
-    <div hidden>
-      <div bind:this={lupaEl}>
-        <LupaChama corHex={b.corChamaHex} lambdaNm={lupaInfo.nm} simbolo={lupaInfo.simbolo} />
-      </div>
+    {/if}
+  </div>
+  {#if painel}
+    <div class="lupa-fixa">
+      {#if painel === 'etapa'}<ControlesChama {b} />{:else}<LupaChama />{/if}
     </div>
   {/if}
+  </div>
+
+  <div class="lista" role="toolbar" aria-label="Objetos da bancada">
+    {#each QUADROS as q}
+      <button type="button" class="mini" onclick={() => jan.escolher(q.id)}>{q.nome}</button>
+    {/each}
+    {#each OBJETOS as o}
+      <button type="button" class="mini" class:proximo={guiado && proximo === o.id} aria-pressed={objetoSel?.id === o.id} onclick={() => jan.escolher(o.id)}>{o.nome}</button>
+    {/each}
+  </div>
+  {#if b.modo === 'demonstracao'}
+    <ReprodutorDemonstracao bind:this={rep} passos={passosDemo} aoCamera={cameraDemo} />
+  {/if}
+  <p class="legenda">Peças genéricas, sem marca, em escala aproximada. Arraste o fio até um tubo e até a chama, gire o anel do bico e puxe o espectroscópio ou o vidro azul. Os dois enxágues com água do roteiro ficaram de fora.</p>
 </div>
 
 <style>
-  .palco-caixa { display: grid; gap: var(--espaco-2); }
-  .barra-topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espaco-2); }
-  .atalhos, .acoes-vista { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip { min-height: 36px; padding: 4px 10px; border-radius: var(--raio-pilula); border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); font: inherit; font-size: var(--tamanho-legenda); cursor: pointer; }
-  .chip[aria-pressed='true'] { background: var(--destaque-suave); border-color: var(--destaque); color: var(--destaque-texto); font-weight: 600; }
-  .msg-palco { margin: 0; padding: var(--espaco-2) var(--espaco-3); border-radius: var(--raio-sm); font-size: var(--tamanho-rotulo); }
-  .msg-palco.certo { background: var(--destaque-suave); color: var(--destaque-texto); }
-  .msg-palco.erro { background: var(--erro-suave); color: var(--erro); }
-  .msg-palco.aviso { background: var(--aviso-suave); color: var(--aviso); }
-  .msg-palco.info { background: var(--fundo); color: var(--texto-secundario); }
-  .acoes-obj { display: grid; gap: 8px; }
-  .regua-bloco { display: grid; gap: 4px; }
-  .rot-regua { font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
-  .grade-amostras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .btn-amostra { padding: 6px 8px; font-size: var(--tamanho-legenda); }
-  .link-ficha { font-size: var(--tamanho-legenda); color: var(--destaque-texto); }
-  .painel-flutuante { position: absolute; right: 12px; bottom: 12px; z-index: 6; width: min(460px, calc(100% - 24px)); background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-md); padding: var(--espaco-3); box-shadow: 0 12px 30px rgb(0 0 0 / 0.25); display: grid; gap: var(--espaco-2); }
-  .painel-topo { display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: var(--tamanho-rotulo); }
-  .fechar-painel { border: 0; background: transparent; color: var(--texto); font-size: 1.25rem; cursor: pointer; width: 32px; height: 32px; }
-  .desafio-bloco { display: grid; gap: 6px; padding-top: 6px; border-top: 1px solid var(--borda); font-size: var(--tamanho-legenda); }
-  .linha-sel { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .linha-sel select { font: inherit; padding: 4px 6px; border: 1px solid var(--borda); border-radius: var(--raio-sm); background: var(--superficie); color: var(--texto); }
+  /* largura fixa e contorno no lugar da borda: medida arredondada quebrava o texto e cortava o botão */
+  .palco :global(.acoes) { width: min(22rem, calc(100% - 16px)); border-width: 0; outline: var(--borda-fina) solid var(--borda); }
+  .palco .msg.msg { top: auto; bottom: var(--espaco-3); left: var(--espaco-2); right: var(--espaco-2); transform: none; width: fit-content; max-width: 34rem; margin-inline: auto; }
+  @media (min-width: 60.01rem) { .palco .msg.ao-lado { left: 20.5rem; margin-inline: 0; } }
+  .ar { flex-basis: 100%; }
+  .moldura { position: relative; }
+  .lupa-fixa { position: absolute; z-index: 2; left: var(--espaco-2); bottom: var(--espaco-2); width: 19rem; padding: var(--espaco-2); background: var(--superficie); border: var(--borda-fina) solid var(--destaque); border-radius: var(--raio-md); }
+  @media (max-width: 60rem) { .lupa-fixa { position: static; width: auto; max-width: 26rem; margin: var(--espaco-2) auto 0; } }
 </style>

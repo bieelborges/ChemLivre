@@ -1,153 +1,80 @@
 // ============================================================
-// espectro-chama.ts — modelo puro da bancada Teste de chama e espectros de linhas.
-// Sem Svelte nem Three.js. Números: src/data/lab/teste-de-chama.json.
-// Física: E = h·c/λ; espectro de emissão = linhas atômicas estreitas + faixas moleculares (MOH/MCl);
-// cor da chama calculada via funções de cor CIE 1931 (src/lab/modelos/cor.ts) e transmitância do vidro de cobalto.
+// espectro-chama.ts — modelo puro do teste de chama: o que a chama emite, o que o vidro deixa passar e a cor que o olho vê.
+// Emissão = linhas atômicas finas + faixas de moléculas (MOH e MCl). Cor = soma com as funções CIE 1931.
+// Números e fontes: src/data/lab/teste-de-chama.json.
 // ============================================================
-import dados from '../../data/lab/teste-de-chama.json';
-import { funcoesDeCor, hex } from './cor';
+import d from '../../data/lab/teste-de-chama.json';
+import { hex } from './cor';
 
 export type IdElemento = 'li' | 'na' | 'k' | 'ca' | 'sr' | 'ba' | 'cu';
-export type IdAmostra = IdElemento | 'vermelha-a' | 'vermelha-b' | 'mistura-na-k';
+export type IdAmostra = IdElemento | 'A' | 'B' | 'M';
+/** quanto de cada elemento está na chama (1 = uma gota da solução padrão) */
+export type Mistura = Partial<Record<IdElemento, number>>;
+export interface Pico { nm: number; I: number; tipo: 'linha' | 'faixa' }
+export interface Elemento { id: IdElemento; simbolo: string; sal: string; nome: string; cor_nome: string; cor_vidro: string | null; linhas: { nm: number; intensidade: number }[]; faixas: { especie: string; picos: number[][] }[]; fonte: string }
 
-export interface LinhaAtomica { nm: number; intensidade: number; especie: string }
-export interface FaixaMolecular { nm: number; largura: number; intensidade: number; especie: string }
-export interface ElementoChama {
-  id: IdElemento;
-  simbolo: string;
-  ion: string;
-  sal: string;
-  nome: string;
-  grupo: number;
-  cor_nome: string;
-  cor_cobalto: string;
-  tem_faixas: boolean;
-  linhas: LinhaAtomica[];
-  faixas: FaixaMolecular[];
-  fonte: string;
+const S = d.simulacao;
+export const ELEMENTOS = d.elementos.itens as Elemento[];
+export const elemento = (id: IdElemento) => ELEMENTOS.find((e) => e.id === id)!;
+export const COMPOSICAO: Record<'A' | 'B' | 'M', Mistura> = { A: { li: 1 }, B: { sr: 1 }, M: { k: 1, na: S.sodio_na_mistura } };
+export const composicao = (a: IdAmostra): Mistura => (a === 'A' || a === 'B' || a === 'M' ? COMPOSICAO[a] : { [a]: 1 });
+
+export function energiaFoton(nm: number) {
+  const { h_J_s, c_m_s, e_C } = d.constantes, J = (h_J_s * c_m_s) / (nm * 1e-9);
+  return { J, eV: J / e_C };
 }
 
-export const ELEMENTOS: ElementoChama[] = dados.elementos.itens as ElementoChama[];
-const POR_ID = new Map<IdElemento, ElementoChama>(ELEMENTOS.map((e) => [e.id, e]));
-
-export function elemento(id: IdElemento): ElementoChama {
-  return POR_ID.get(id)!;
+/** valor numa tabela [x, y…] por interpolação linear, parado nas pontas */
+function ler(t: number[][], x: number, k: number) {
+  if (x <= t[0][0]) return t[0][k];
+  for (let i = 1; i < t.length; i++) if (x <= t[i][0]) return t[i - 1][k] + ((x - t[i - 1][0]) / (t[i][0] - t[i - 1][0])) * (t[i][k] - t[i - 1][k]);
+  return t[t.length - 1][k];
+}
+/** Beer–Lambert: tira a perda por reflexão, multiplica a absorção e devolve a reflexão */
+export function transmitancia(nm: number) {
+  const v = d.vidro_cobalto, r = v.perda_reflexao;
+  return r * Math.min(1, ler(v.curva, nm, 1) / r) ** v.vezes;
 }
 
-/** Energia de um fóton de comprimento de onda lambdaNm (nm): retorna em joules (J), eV e kJ/mol. */
-export function energiaFoton(lambdaNm: number): { joules: number; ev: number; kjMol: number } {
-  const { h_J_s, c_m_s, e_C, na_mol } = dados.constantes;
-  const joules = (h_J_s * c_m_s) / (lambdaNm * 1e-9);
-  return { joules, ev: joules / e_C, kjMol: (joules * na_mol) / 1000 };
-}
-
-/**
- * Transmitância aproximada do vidro azul de cobalto (0 a 1) em função de λ (nm):
- * transmite bem no violeta/azul (380–480 nm) e no vermelho extremo (> 690 nm),
- * bloqueia quase totalmente a faixa amarela (550–620 nm, incluindo Na 589 nm).
- */
-export function transmitanciaCobalto(lambdaNm: number): number {
-  const azul = Math.exp(-0.5 * ((lambdaNm - 430) / 48) ** 2);
-  const verdeFraco = 0.28 * Math.exp(-0.5 * ((lambdaNm - 515) / 28) ** 2);
-  const vermExtremo = 0.72 / (1 + Math.exp(-(lambdaNm - 700) / 16));
-  const bloqueioAmarelo = 1 - 0.992 * Math.exp(-0.5 * ((lambdaNm - 590) / 30) ** 2);
-  return Math.max(0.005, Math.min(1, (azul + verdeFraco + vermExtremo) * bloqueioAmarelo));
-}
-
-export interface EntradaEspectro {
-  elementos: { id: IdElemento; peso: number }[];
-  cobalto?: boolean;
-  ar?: number; // 0 = chama amarela luminosa, 1 = chama azul não luminosa
-  alcaSuja?: boolean;
-}
-
-/** Intensidade relativa de emissão (0 a ~100+) no comprimento de onda lambdaNm (nm). */
-export function intensidadeEm(lambdaNm: number, entrada: EntradaEspectro): number {
-  let soma = 0;
-  const lista = [...entrada.elementos];
-  if (entrada.alcaSuja) lista.push({ id: 'na', peso: dados.simulacao.fator_contaminacao_na });
-
-  for (const { id, peso } of lista) {
-    const el = elemento(id);
-    for (const l of el.linhas) {
-      const d = (lambdaNm - l.nm) / 2.2;
-      soma += peso * l.intensidade * Math.exp(-0.5 * d * d);
-    }
-    for (const f of el.faixas) {
-      const d = (lambdaNm - f.nm) / f.largura;
-      soma += peso * f.intensidade * 0.65 * Math.exp(-0.5 * d * d);
-    }
-  }
-
-  // Chama amarela luminosa (ar fechado): fundo contínuo térmico de fuligem incandescente.
-  const ar = entrada.ar ?? 1;
-  if (ar < dados.simulacao.ar_minimo_azul) {
-    const fuligem = (1 - ar / dados.simulacao.ar_minimo_azul) * 95;
-    const continuo = Math.exp(-0.5 * ((lambdaNm - 605) / 75) ** 2);
-    soma += fuligem * continuo;
-  }
-
-  if (entrada.cobalto) soma *= transmitanciaCobalto(lambdaNm);
-  return soma;
-}
-
-/** Curva espectral de 380 a 780 nm (passo 2 nm) para desenhar no espectroscópio. */
-export function curvaEspectro(entrada: EntradaEspectro): { nm: number; intensidade: number }[] {
-  const out: { nm: number; intensidade: number }[] = [];
-  for (let nm = 380; nm <= 780; nm += 2) {
-    out.push({ nm, intensidade: intensidadeEm(nm, entrada) });
-  }
-  return out;
-}
-
-/** Converte XYZ em sRGB (0–255) com dessaturação mínima e normalização pelo maior canal. */
-function xyzParaHex(X: number, Y: number, Z: number): string {
-  const rgb = [
-    3.2406 * X - 1.5372 * Y - 0.4986 * Z,
-    -0.9689 * X + 1.8758 * Y + 0.0415 * Z,
-    0.0557 * X - 0.204 * Y + 1.057 * Z,
-  ];
-  const menor = Math.min(...rgb);
-  const des = rgb.map((v) => v - Math.min(0, menor));
-  const maior = Math.max(...des);
-  if (maior <= 1e-9) return '#2b6cb0'; // chama azul basal
-  const gama = (c: number) => {
-    const v = Math.min(1, Math.max(0, c));
-    return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
-  };
-  return hex(des.map((v) => Math.round(255 * gama(v / maior))) as [number, number, number]);
-}
-
-/** Cor hexadecimal da chama calculada a partir do espectro (linhas + faixas + filtro de cobalto). */
-export function corDaChama(entrada: EntradaEspectro): string {
-  if (entrada.elementos.length === 0 && !entrada.alcaSuja) {
-    const ar = entrada.ar ?? 1;
-    if (ar >= dados.simulacao.ar_minimo_azul) return entrada.cobalto ? '#1e3a8a' : '#3b82f6';
-    return '#f59e0b';
-  }
-  let X = 0;
-  let Y = 0;
-  let Z = 0;
-  for (let nm = 380; nm <= 780; nm += 2) {
-    const I = intensidadeEm(nm, entrada);
-    if (I <= 1e-4) continue;
-    const [x, y, z] = funcoesDeCor(nm);
-    X += I * x;
-    Y += I * y;
-    Z += I * z;
-  }
-  return xyzParaHex(X, Y, Z);
-}
-
-/** Resolve o conjunto de elementos e pesos de uma amostra (incluindo desafios). */
-export function composicaoAmostra(amostra: IdAmostra): { id: IdElemento; peso: number }[] {
-  if (amostra === 'vermelha-a') return [{ id: 'li', peso: 1 }];
-  if (amostra === 'vermelha-b') return [{ id: 'sr', peso: 1 }];
-  if (amostra === 'mistura-na-k') {
+/** picos de uma mistura: linhas do átomo e faixas das moléculas, com a parte de MCl declarada no JSON */
+export function picos(m: Mistura): Pico[] {
+  return (Object.entries(m) as [IdElemento, number][]).flatMap(([id, q]) => {
+    const e = elemento(id), cl = (S.fracao_MCl as Partial<Record<IdElemento, number>>)[id] ?? 0;
     return [
-      { id: 'na', peso: dados.simulacao.peso_na_mistura },
-      { id: 'k', peso: dados.simulacao.peso_k_mistura },
+      ...e.linhas.map((l): Pico => ({ nm: l.nm, I: q * l.intensidade, tipo: 'linha' })),
+      ...e.faixas.flatMap((f) => f.picos.map(([nm, i]): Pico => ({ nm, I: q * i * (f.especie.endsWith('Cl') ? cl : 1 - cl), tipo: 'faixa' }))),
     ];
-  }
-  return [{ id: amostra, peso: 1 }];
+  });
 }
+type XYZ = [number, number, number];
+/** cada pico pesa pela sua área: a largura é a mesma dentro de cada tipo */
+function xyz(ps: Pico[], vidro: boolean): XYZ {
+  const s: XYZ = [0, 0, 0];
+  for (const p of ps) {
+    const a = p.I * (vidro ? transmitancia(p.nm) : 1) * (p.tipo === 'faixa' ? S.largura_faixa_nm / S.largura_linha_nm : 1);
+    for (let k = 0; k < 3; k++) s[k] += a * ler(d.olho.curva, p.nm, k + 1);
+  }
+  return s;
+}
+/** coordenadas (x, y) da CIE, para comparar com a tabela 3 do artigo */
+export function cromaticidade(ps: Pico[]): [number, number] { const [X, Y, Z] = xyz(ps, false), t = X + Y + Z; return [X / t, Y / t]; }
+
+function rgb([X, Y, Z]: XYZ): string {
+  const l = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z];
+  const c = l.map((v) => v - Math.min(0, ...l)), m = Math.max(...c, 1e-12);
+  return hex(c.map((v) => { const u = v / m; return Math.round(255 * (u <= 0.0031308 ? 12.92 * u : 1.055 * u ** (1 / 2.4) - 0.055)); }) as XYZ);
+}
+/** a chama azul do bico: um azul fraco, que só aparece quando o metal quase não brilha para o olho */
+const AZUL: Pico = { nm: S.azul_nm, I: S.azul_da_chama, tipo: 'linha' };
+
+export interface Vista { cor: string; /** 0 a 1: quanto o metal domina o que o olho vê */ forca: number }
+export function chama(m: Mistura, vidro = false): Vista {
+  const sal = xyz(picos(m), vidro), base = xyz([AZUL], vidro), soma = (v: XYZ) => v[0] + v[1] + v[2];
+  return { cor: rgb([sal[0] + base[0], sal[1] + base[1], sal[2] + base[2]]), forca: soma(sal) / (soma(sal) + soma(base)) };
+}
+export const chamaAzul = (ar: number) => ar >= S.ar_azul;
+/** o que ainda se nota no fio: abaixo do limite, o resto não aparece nem na cor nem no espectro */
+export const notavel = (m: Mistura): Mistura => Object.fromEntries((Object.entries(m) as [IdElemento, number][]).filter(([id, q]) => q > (id === 'na' ? S.limite_sodio : S.limite_outros))) as Mistura;
+export const suja = (m: Mistura) => Object.keys(notavel(m)).length > 0;
+export const somar = (a: Mistura, b: Mistura): Mistura => { const r = { ...a }; for (const [k, q] of Object.entries(b) as [IdElemento, number][]) r[k] = (r[k] ?? 0) + q; return r; };
+export const limpar = (m: Mistura): Mistura => Object.fromEntries(Object.entries(m).map(([k, q]) => [k, q! * S.resto_por_limpeza])) as Mistura;

@@ -1,258 +1,1453 @@
 {
-  "_leia": "Dados da bancada Teste de chama e espectros de linhas (Química Geral). Fontes: CRC-84 (linhas atômicas NIST), Housecroft 2ª ed. (cores de chama, p. 261 e 279), Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 12, Tab. 2 (faixas moleculares MOH e MCl), Russell vol. 1, p. 251, RSC e PubChem (GHS).",
-  "fonte_geral": "CRC Handbook 84ª ed. (NIST); Housecroft 2ª ed. (p. 261, 279); Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), Tab. 2; Russell vol. 1, p. 251",
+ "_leia": "Dados da bancada Teste de chama e espectros de linhas (Química Geral). Cada bloco traz a sua fonte.",
+ "fonte_geral": "CRC Handbook, 84ª ed. (linhas); Housecroft, 2ª ed., p. 261 e 279 (cores); Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), tab. 2 e 3 (faixas); NBS Report 3078 (vidro de cobalto); CIE 1931 (olho); Los Medanos College e Malik, LibreTexts (técnica)",
+ "revisao": "ia",
+ "constantes": {
+  "h_J_s": 6.62607015e-34,
+  "c_m_s": 299792458.0,
+  "e_C": 1.602176634e-19,
+  "na_mol": 6.02214076e+23,
+  "fonte": "SI 2019 (definições exatas) / Atkins-FQ8 Tab. 1.2, p. 9",
+  "revisao": "ia"
+ },
+ "elementos": {
+  "_leia": "Linhas atômicas do CRC. Picos das faixas moleculares e intensidades relativas copiados da tabela 2 do artigo. Intensidade das linhas atômicas: escolha didática, menos a razão 404/767 nm do K, ajustada para dar a cor da tabela 3 do artigo.",
   "revisao": "ia",
-  "constantes": {
-    "h_J_s": 6.62607015e-34,
-    "c_m_s": 2.99792458e8,
-    "e_C": 1.602176634e-19,
-    "na_mol": 6.02214076e23,
-    "fonte": "SI 2019 (definições exatas) / Atkins-FQ8 Tab. 1.2, p. 9",
-    "revisao": "ia"
-  },
-  "elementos": {
-    "_leia": "Linhas atômicas em nm (CRC-84 / NIST) e faixas moleculares em nm (Meyerriecks e Kosanke 2003, Tab. 2). Intensidades relativas (0–100) em chama de propano; proporção MOH/MCl é parâmetro didático declarado.",
-    "fonte": "CRC-84 PDF p. 1452–1493 (NIST); Housecroft p. 261 e 279; Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 12, Tab. 2",
-    "revisao": "ia",
-    "itens": [
-      {
-        "id": "li",
-        "simbolo": "Li",
-        "ion": "Li⁺",
-        "sal": "LiCl",
-        "nome": "Lítio",
-        "grupo": 1,
-        "cor_nome": "carmim",
-        "cor_cobalto": "carmim-escuro",
-        "tem_faixas": false,
-        "linhas": [
-          { "nm": 670.78, "intensidade": 100, "especie": "Li I" },
-          { "nm": 610.36, "intensidade": 22, "especie": "Li I" }
-        ],
-        "faixas": [],
-        "fonte": "CRC-84 PDF p. 1472; Housecroft p. 261"
-      },
-      {
-        "id": "na",
-        "simbolo": "Na",
-        "ion": "Na⁺",
-        "sal": "NaCl",
-        "nome": "Sódio",
-        "grupo": 1,
-        "cor_nome": "amarela intensa",
-        "cor_cobalto": "quase apagada (bloqueada)",
-        "tem_faixas": false,
-        "linhas": [
-          { "nm": 589.59, "intensidade": 100, "especie": "Na I (D₁)" },
-          { "nm": 589.00, "intensidade": 100, "especie": "Na I (D₂)" }
-        ],
-        "faixas": [],
-        "fonte": "CRC-84 PDF p. 1492; Housecroft p. 261"
-      },
-      {
-        "id": "k",
-        "simbolo": "K",
-        "ion": "K⁺",
-        "sal": "KCl",
-        "nome": "Potássio",
-        "grupo": 1,
-        "cor_nome": "lilás",
-        "cor_cobalto": "lilás-violeta",
-        "tem_faixas": false,
-        "linhas": [
-          { "nm": 766.49, "intensidade": 100, "especie": "K I" },
-          { "nm": 769.90, "intensidade": 60, "especie": "K I" },
-          { "nm": 404.41, "intensidade": 28, "especie": "K I" }
-        ],
-        "faixas": [],
-        "fonte": "CRC-84 PDF p. 1488; Housecroft p. 261"
-      },
-      {
-        "id": "ca",
-        "simbolo": "Ca",
-        "ion": "Ca²⁺",
-        "sal": "CaCl₂",
-        "nome": "Cálcio",
-        "grupo": 2,
-        "cor_nome": "vermelho-alaranjada",
-        "cor_cobalto": "verde-clara",
-        "tem_faixas": true,
-        "linhas": [
-          { "nm": 422.67, "intensidade": 25, "especie": "Ca I" }
-        ],
-        "faixas": [
-          { "nm": 555, "largura": 18, "intensidade": 65, "especie": "CaOH" },
-          { "nm": 625, "largura": 22, "intensidade": 100, "especie": "CaOH" },
-          { "nm": 593, "largura": 12, "intensidade": 45, "especie": "CaCl" },
-          { "nm": 619, "largura": 12, "intensidade": 75, "especie": "CaCl" },
-          { "nm": 621, "largura": 12, "intensidade": 80, "especie": "CaCl" }
-        ],
-        "fonte": "CRC-84 PDF p. 1454; Housecroft p. 279; Meyerriecks e Kosanke (2003), Tab. 2"
-      },
-      {
-        "id": "sr",
-        "simbolo": "Sr",
-        "ion": "Sr²⁺",
-        "sal": "SrCl₂",
-        "nome": "Estrôncio",
-        "grupo": 2,
-        "cor_nome": "carmim",
-        "cor_cobalto": "violeta",
-        "tem_faixas": true,
-        "linhas": [
-          { "nm": 460.73, "intensidade": 35, "especie": "Sr I" }
-        ],
-        "faixas": [
-          { "nm": 606, "largura": 18, "intensidade": 80, "especie": "SrOH" },
-          { "nm": 671, "largura": 20, "intensidade": 100, "especie": "SrOH" },
-          { "nm": 682, "largura": 18, "intensidade": 75, "especie": "SrOH" },
-          { "nm": 636, "largura": 12, "intensidade": 65, "especie": "SrCl" },
-          { "nm": 661, "largura": 12, "intensidade": 80, "especie": "SrCl" },
-          { "nm": 674, "largura": 12, "intensidade": 85, "especie": "SrCl" }
-        ],
-        "fonte": "CRC-84 PDF p. 1493; Housecroft p. 279; Meyerriecks e Kosanke (2003), Tab. 2"
-      },
-      {
-        "id": "ba",
-        "simbolo": "Ba",
-        "ion": "Ba²⁺",
-        "sal": "BaCl₂",
-        "nome": "Bário",
-        "grupo": 2,
-        "cor_nome": "verde-maçã",
-        "cor_cobalto": "azul-esverdeada fraca",
-        "tem_faixas": true,
-        "linhas": [
-          { "nm": 553.55, "intensidade": 35, "especie": "Ba I" }
-        ],
-        "faixas": [
-          { "nm": 488, "largura": 18, "intensidade": 45, "especie": "BaOH" },
-          { "nm": 513, "largura": 18, "intensidade": 90, "especie": "BaOH" },
-          { "nm": 524, "largura": 20, "intensidade": 100, "especie": "BaOH" },
-          { "nm": 514, "largura": 12, "intensidade": 70, "especie": "BaCl" },
-          { "nm": 524, "largura": 12, "intensidade": 95, "especie": "BaCl" }
-        ],
-        "fonte": "CRC-84 PDF p. 1452; Housecroft p. 279; Meyerriecks e Kosanke (2003), Tab. 2 (BaOH aproximado pelos autores)"
-      },
-      {
-        "id": "cu",
-        "simbolo": "Cu",
-        "ion": "Cu²⁺",
-        "sal": "CuCl₂",
-        "nome": "Cobre",
-        "grupo": 11,
-        "cor_nome": "verde-azulada",
-        "cor_cobalto": "azul intensa",
-        "tem_faixas": true,
-        "linhas": [
-          { "nm": 510.55, "intensidade": 25, "especie": "Cu I" },
-          { "nm": 515.32, "intensidade": 20, "especie": "Cu I" },
-          { "nm": 521.82, "intensidade": 25, "especie": "Cu I" }
-        ],
-        "faixas": [
-          { "nm": 524, "largura": 16, "intensidade": 80, "especie": "CuOH" },
-          { "nm": 533, "largura": 16, "intensidade": 100, "especie": "CuOH" },
-          { "nm": 546, "largura": 16, "intensidade": 85, "especie": "CuOH" },
-          { "nm": 436, "largura": 14, "intensidade": 65, "especie": "CuCl" },
-          { "nm": 446, "largura": 14, "intensidade": 70, "especie": "CuCl" }
-        ],
-        "fonte": "CRC-84 PDF p. 1461; Meyerriecks e Kosanke (2003), Tabs. 2 e 3"
-      }
-    ]
-  },
-  "simulacao": {
-    "_leia": "Parâmetros didáticos da bancada. Proporção MOH/MCl e ganho de contaminação de Na são escolhas didáticas declaradas.",
-    "ar_minimo_azul": 0.7,
-    "peso_na_mistura": 1.0,
-    "peso_k_mistura": 0.45,
-    "fator_contaminacao_na": 0.9,
-    "revisao": "ia"
-  },
-  "residuos": {
-    "itens": [
-      { "id": "metais", "nome": "soluções de HCl contaminadas e sais de bário, estrôncio e cobre", "tratamento": "recolher na bombona de metais pesados; nunca descartar na pia", "fonte": "ABNT NBR 10004 / BPL", "revisao": "ia" }
+  "itens": [
+   {
+    "id": "li",
+    "simbolo": "Li",
+    "sal": "LiCl",
+    "nome": "lítio",
+    "cor_nome": "carmim",
+    "cor_vidro": null,
+    "linhas": [
+     {
+      "nm": 670.78,
+      "intensidade": 100
+     },
+     {
+      "nm": 610.36,
+      "intensidade": 3
+     }
     ],
-    "revisao": "ia"
-  },
-  "reagentes_seguranca": {
-    "_leia": "Classificação da substância pura/concentrada conferida no PubChem (GHS); soluções de bancada são diluídas.",
-    "lista": [
-      { "nome": "HCl 6 mol/L (limpeza da alça)", "formula": "HCl", "cid": 313, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification", "pictogramas": ["GHS05", "GHS07"], "palavra": "Perigo", "frases": "H314, H335 (corrosivo, irritante respiratório)" },
-      { "nome": "LiCl 0,5 mol/L", "formula": "LiCl", "cid": 433294, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/433294#section=GHS-Classification", "pictogramas": ["GHS07"], "palavra": "Atenção", "frases": "sólido: H302, H315, H319" },
-      { "nome": "NaCl 0,5 mol/L", "formula": "NaCl", "cid": 5234, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5234#section=GHS-Classification", "pictogramas": [], "palavra": "", "frases": "não classificado como perigoso" },
-      { "nome": "KCl 0,5 mol/L", "formula": "KCl", "cid": 4873, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4873#section=GHS-Classification", "pictogramas": [], "palavra": "", "frases": "não classificado como perigoso" },
-      { "nome": "CaCl₂ 0,5 mol/L", "formula": "CaCl2", "cid": 5284359, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5284359#section=GHS-Classification", "pictogramas": ["GHS07"], "palavra": "Atenção", "frases": "sólido: H319 (irritação ocular grave)" },
-      { "nome": "SrCl₂ 0,5 mol/L", "formula": "SrCl2", "cid": 61520, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/61520#section=GHS-Classification", "pictogramas": ["GHS05"], "palavra": "Perigo", "frases": "sólido: H318 (lesões oculares graves)" },
-      { "nome": "BaCl₂ 0,5 mol/L", "formula": "BaCl2", "cid": 25204, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25204#section=GHS-Classification", "pictogramas": ["GHS06"], "palavra": "Perigo", "frases": "sólido: H301, H332 (tóxico se ingerido)" },
-      { "nome": "CuCl₂ 0,5 mol/L", "formula": "CuCl2", "cid": 24014, "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24014#section=GHS-Classification", "pictogramas": ["GHS05", "GHS07", "GHS09"], "palavra": "Perigo", "frases": "sólido: H302, H312, H315, H318, H410" }
+    "faixas": [],
+    "fonte": "CRC Handbook, 84ª ed. (NIST), PDF p. 1472; Housecroft, Inorganic Chemistry, 2ª ed., p. 261"
+   },
+   {
+    "id": "na",
+    "simbolo": "Na",
+    "sal": "NaCl",
+    "nome": "sódio",
+    "cor_nome": "amarela",
+    "cor_vidro": null,
+    "linhas": [
+     {
+      "nm": 589.0,
+      "intensidade": 100
+     },
+     {
+      "nm": 589.59,
+      "intensidade": 60
+     }
     ],
-    "revisao": "ia"
-  },
-  "cena": {
-    "pia": { "largura_cm": 40, "profundidade_cm": 24, "altura_cm": 10, "proporcao_aproximada": true, "revisao": "ia" },
-    "revisao": "ia"
-  },
-  "quadros": {
-    "itens": [
-      {
-        "alvo": "q-salto",
-        "titulo": "Do salto do elétron à cor",
-        "texto": "A chama excita elétrons para níveis mais altos. Ao voltar ao estado fundamental, o átomo libera um fóton de energia fixa: ΔE = hν = hc/λ. Como os níveis são quantizados, cada elemento emite em comprimentos de onda próprios (Russell vol. 1, p. 251)."
-      },
-      {
-        "alvo": "q-faixas",
-        "titulo": "Linhas finas × faixas largas",
-        "texto": "Li, Na e K mostram linhas finas de átomos isolados. Já Ca, Sr, Ba e Cu formam espécies moleculares na chama (MOH e MCl), cujas transições vibracionais/rotacionais produzem faixas largas que dominam a cor vista a olho nu (Meyerriecks e Kosanke, 2003)."
-      },
-      {
-        "alvo": "q-energia",
-        "titulo": "E = hc / λ",
-        "texto": "Quanto menor λ, maior a energia do fóton. Na I em 589,59 nm equivale a 3,369×10⁻¹⁹ J (2,103 eV); Li I em 670,78 nm equivale a 2,961×10⁻¹⁹ J (1,848 eV). Um salto no azul/violeta é muito mais energético que no vermelho."
-      },
-      {
-        "alvo": "q-sodio",
-        "titulo": "Por que o sódio atrapalha",
-        "texto": "O dubleto D do Na (589,00 e 589,59 nm) cai perto do pico de sensibilidade do olho humano e tem emissão fortíssima. Traços de NaCl na alça suja mascaram o lilás do K⁺. O vidro azul de cobalto absorve 589 nm e deixa passar o violeta (404 nm) e o vermelho extremo (766 nm) do K."
-      }
+    "faixas": [],
+    "fonte": "CRC Handbook, 84ª ed. (NIST), PDF p. 1492; Housecroft, Inorganic Chemistry, 2ª ed., p. 261"
+   },
+   {
+    "id": "k",
+    "simbolo": "K",
+    "sal": "KCl",
+    "nome": "potássio",
+    "cor_nome": "lilás",
+    "cor_vidro": null,
+    "linhas": [
+     {
+      "nm": 766.49,
+      "intensidade": 100
+     },
+     {
+      "nm": 769.9,
+      "intensidade": 60
+     },
+     {
+      "nm": 404.41,
+      "intensidade": 0.02
+     }
     ],
-    "revisao": "ia"
-  },
-  "discussao": {
-    "cartoes": [
-      {
-        "id": "k-lilas",
-        "tipo": "teoria",
-        "pergunta": "O potássio emite forte em 766 nm, quase fora do visível. Por que a chama parece lilás?",
-        "cenarios": [
-          { "texto": "Porque 766 nm está no limite do vermelho visível e se soma à linha secundária em 404,4 nm no violeta.", "correto": true, "porque": "A sensibilidade do olho em 766 nm é baixa, então o vermelho fraco mistura-se com a emissão em 404,41 nm no violeta e produz o tom lilás." },
-          { "texto": "Porque o vidro de cobalto muda o comprimento de onda emitido pelo átomo de potássio.", "correto": false, "porque": "O vidro é um filtro óptico passivo: ele só absorve certas faixas (como o 589 nm do Na) sem alterar os níveis eletrônicos do K." },
-          { "texto": "Porque o potássio forma KCl gasoso que emite apenas no verde.", "correto": false, "porque": "Metais alcalinos emitem predominantemente linhas atômicas (K I), e o verde é característico do bário/cobre, não do potássio." }
-        ],
-        "explicacao": "No potássio (K I), o olho enxerga mal o dubleto intenso em 766,49 / 769,90 nm (limite do infravermelho próximo). A combinação desse vermelho fraco com a linha violeta em 404,41 nm gera a percepção de cor lilás."
-      },
-      {
-        "id": "cloreto-nitrato",
-        "tipo": "metodologia",
-        "pergunta": "Trocar o cloreto pelo nitrato do mesmo metal muda a posição das linhas atômicas?",
-        "cenarios": [
-          { "texto": "Não: as linhas atômicas dependem só do cátion metálico, mas o cloreto volatiliza melhor e pode gerar faixas de MCl.", "correto": true, "porque": "Os níveis eletrônicos do átomo metálico não mudam com o contra-íon; usa-se cloreto (e HCl) por ser mais volátil na chama (Housecroft, p. 260) — e em Ca, Sr, Ba e Cu ele também contribui com faixas moleculares MCl." },
-          { "texto": "Sim: cada ânion desloca o dubleto do sódio em dezenas de nanômetros.", "correto": false, "porque": "O dubleto em 589,00/589,59 nm vem de átomos neutros de Na(g) na chama, independentemente de o sal ser NaCl ou NaNO₃." },
-          { "texto": "Sim: nitratos não produzem nenhuma emissão visível na chama.", "correto": false, "porque": "Nitratos também dissociam na chama e emitem as linhas do metal, embora cloretos sejam preferidos pela volatilidade." }
-        ],
-        "explicacao": "As linhas atômicas vêm de transições eletrônicas do átomo metálico isolado na chama e não mudam com o ânion. O HCl e os sais cloretos são escolhidos porque volatilizam facilmente (e, nos metais dos grupos 2 e 11, acrescentam faixas moleculares MCl ao espectro)."
-      },
-      {
-        "id": "lampada-continua",
-        "tipo": "teoria",
-        "pergunta": "Por que o espectro de uma lâmpada incandescente não serve para identificar o elemento do filamento?",
-        "cenarios": [
-          { "texto": "Porque um sólido aquecido emite um espectro contínuo térmico (corpo negro), sem linhas características do elemento.", "correto": true, "porque": "Num sólido denso, os átomos interagem fortemente e as bandas de energia se fundem num contínuo dependente da temperatura, não da identidade atômica." },
-          { "texto": "Porque o tungstênio não possui elétrons de valência excitáveis.", "correto": false, "porque": "O tungstênio vaporizado em plasma (ex.: ICP) tem centenas de linhas atômicas; o contínuo vem do estado sólido incandescente." },
-          { "texto": "Porque o vidro da lâmpada bloqueia toda a luz visível.", "correto": false, "porque": "O vidro comum transmite a faixa visível inteira (400–700 nm)." }
-        ],
-        "explicacao": "Sólidos incandescentes (como o filamento de tungstênio ou a fuligem na chama amarela) emitem um espectro contínuo de radiação térmica. Só átomos gasosos isolados exibem linhas discretas que funcionam como impressão digital do elemento (Russell vol. 1, p. 251)."
-      }
+    "faixas": [],
+    "fonte": "CRC Handbook, 84ª ed. (NIST), PDF p. 1488; Housecroft, Inorganic Chemistry, 2ª ed., p. 261; Meyerriecks e Kosanke (2003), tab. 3"
+   },
+   {
+    "id": "ca",
+    "simbolo": "Ca",
+    "sal": "CaCl₂",
+    "nome": "cálcio",
+    "cor_nome": "vermelho-alaranjada",
+    "cor_vidro": "verde-clara",
+    "linhas": [
+     {
+      "nm": 422.67,
+      "intensidade": 0.3
+     }
     ],
+    "faixas": [
+     {
+      "especie": "CaOH",
+      "picos": [
+       [
+        555,
+        45
+       ],
+       [
+        572,
+        1
+       ],
+       [
+        594,
+        7
+       ],
+       [
+        600,
+        11
+       ],
+       [
+        604,
+        14
+       ],
+       [
+        625,
+        100
+       ],
+       [
+        645,
+        10
+       ],
+       [
+        665,
+        1
+       ]
+      ]
+     },
+     {
+      "especie": "CaCl",
+      "picos": [
+       [
+        581,
+        3
+       ],
+       [
+        593,
+        45
+       ],
+       [
+        605,
+        11
+       ],
+       [
+        608,
+        14
+       ],
+       [
+        619,
+        99
+       ],
+       [
+        621,
+        100
+       ],
+       [
+        633,
+        9
+       ],
+       [
+        635,
+        8
+       ]
+      ]
+     }
+    ],
+    "fonte": "CRC Handbook, 84ª ed. (NIST), PDF p. 1454; Housecroft, Inorganic Chemistry, 2ª ed., p. 279; Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 12, tab. 2: https://www.jpyro.co.uk/wp-content/uploads/j18_1_fglk1.pdf"
+   },
+   {
+    "id": "sr",
+    "simbolo": "Sr",
+    "sal": "SrCl₂",
+    "nome": "estrôncio",
+    "cor_nome": "carmim",
+    "cor_vidro": "violeta",
+    "linhas": [
+     {
+      "nm": 460.73,
+      "intensidade": 4
+     }
+    ],
+    "faixas": [
+     {
+      "especie": "SrOH",
+      "picos": [
+       [
+        606,
+        59
+       ],
+       [
+        620,
+        2
+       ],
+       [
+        626,
+        2
+       ],
+       [
+        649,
+        13
+       ],
+       [
+        659,
+        33
+       ],
+       [
+        671,
+        70
+       ],
+       [
+        682,
+        100
+       ],
+       [
+        707,
+        9
+       ],
+       [
+        722,
+        1
+       ]
+      ]
+     },
+     {
+      "especie": "SrCl",
+      "picos": [
+       [
+        624,
+        11
+       ],
+       [
+        636,
+        55
+       ],
+       [
+        648,
+        21
+       ],
+       [
+        661,
+        90
+       ],
+       [
+        674,
+        100
+       ],
+       [
+        687,
+        11
+       ],
+       [
+        700,
+        1
+       ]
+      ]
+     }
+    ],
+    "fonte": "CRC Handbook, 84ª ed. (NIST), PDF p. 1493; Housecroft, Inorganic Chemistry, 2ª ed., p. 279; Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 12, tab. 2: https://www.jpyro.co.uk/wp-content/uploads/j18_1_fglk1.pdf"
+   },
+   {
+    "id": "ba",
+    "simbolo": "Ba",
+    "sal": "BaCl₂",
+    "nome": "bário",
+    "cor_nome": "verde-maçã",
+    "cor_vidro": null,
+    "linhas": [
+     {
+      "nm": 553.55,
+      "intensidade": 1600
+     }
+    ],
+    "faixas": [
+     {
+      "especie": "BaOH",
+      "picos": [
+       [
+        488,
+        72
+       ],
+       [
+        502,
+        30
+       ],
+       [
+        513,
+        100
+       ],
+       [
+        524,
+        86
+       ],
+       [
+        745,
+        47
+       ]
+      ]
+     },
+     {
+      "especie": "BaCl",
+      "picos": [
+       [
+        507,
+        8
+       ],
+       [
+        514,
+        100
+       ],
+       [
+        517,
+        21
+       ],
+       [
+        521,
+        14
+       ],
+       [
+        524,
+        99
+       ],
+       [
+        532,
+        34
+       ]
+      ]
+     }
+    ],
+    "fonte": "CRC Handbook, 84ª ed. (NIST), PDF p. 1452; Housecroft, Inorganic Chemistry, 2ª ed., p. 279; Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 12, tab. 2: https://www.jpyro.co.uk/wp-content/uploads/j18_1_fglk1.pdf"
+   },
+   {
+    "id": "cu",
+    "simbolo": "Cu",
+    "sal": "CuCl₂",
+    "nome": "cobre",
+    "cor_nome": "verde",
+    "cor_vidro": null,
+    "linhas": [
+     {
+      "nm": 510.55,
+      "intensidade": 4
+     },
+     {
+      "nm": 515.32,
+      "intensidade": 4
+     },
+     {
+      "nm": 521.82,
+      "intensidade": 4
+     }
+    ],
+    "faixas": [
+     {
+      "especie": "CuOH",
+      "picos": [
+       [
+        505,
+        46
+       ],
+       [
+        512,
+        44
+       ],
+       [
+        524,
+        75
+       ],
+       [
+        533,
+        84
+       ],
+       [
+        546,
+        100
+       ],
+       [
+        605,
+        10
+       ]
+      ]
+     },
+     {
+      "especie": "CuCl",
+      "picos": [
+       [
+        412,
+        6
+       ],
+       [
+        415,
+        12
+       ],
+       [
+        419,
+        12
+       ],
+       [
+        421,
+        22
+       ],
+       [
+        426,
+        27
+       ],
+       [
+        428,
+        35
+       ],
+       [
+        431,
+        61
+       ],
+       [
+        435,
+        41
+       ],
+       [
+        436,
+        100
+       ],
+       [
+        443,
+        46
+       ],
+       [
+        446,
+        82
+       ],
+       [
+        449,
+        31
+       ],
+       [
+        452,
+        35
+       ],
+       [
+        460,
+        16
+       ],
+       [
+        465,
+        9
+       ],
+       [
+        469,
+        7
+       ],
+       [
+        476,
+        5
+       ],
+       [
+        479,
+        7
+       ],
+       [
+        482,
+        11
+       ],
+       [
+        485,
+        13
+       ],
+       [
+        489,
+        21
+       ],
+       [
+        496,
+        12
+       ],
+       [
+        498,
+        17
+       ],
+       [
+        509,
+        6
+       ],
+       [
+        512,
+        6
+       ],
+       [
+        515,
+        3
+       ],
+       [
+        526,
+        4
+       ],
+       [
+        538,
+        5
+       ],
+       [
+        552,
+        4
+       ]
+      ]
+     }
+    ],
+    "fonte": "CRC Handbook, 84ª ed. (NIST), PDF p. 1461; Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 12, tab. 2: https://www.jpyro.co.uk/wp-content/uploads/j18_1_fglk1.pdf (cor pela tab. 3)"
+   }
+  ]
+ },
+ "simulacao": {
+  "_leia": "Escolhas didáticas declaradas: nada aqui foi medido.",
+  "ar_azul": 0.7,
+  "ar_inicial": 0.1,
+  "fracao_MCl": {
+   "ca": 0.4,
+   "sr": 0.12,
+   "ba": 0.12,
+   "cu": 0.12
+  },
+  "largura_faixa_nm": 5,
+  "largura_linha_nm": 1.2,
+  "azul_da_chama": 0.045,
+  "azul_nm": 465,
+  "sodio_na_mistura": 0.03,
+  "resto_por_limpeza": 0.003,
+  "limite_sodio": 5e-05,
+  "limite_outros": 0.005,
+  "revisao": "ia"
+ },
+ "residuos": {
+  "_leia": "Conferir com a norma da instituição.",
+  "revisao": "ia",
+  "itens": [
+   {
+    "id": "metais",
+    "nome": "sobras das soluções de sais metálicos e HCl",
+    "tratamento": "frasco de resíduo inorgânico perigoso (aqui, a bombona de metais pesados)",
+    "fonte": "Los Medanos College, Experiment 610: https://chem.libretexts.org/Courses/Los_Medanos_College/Chemistry_6_and_Chemistry_7_Combined_Laboratory_Manual_(Los_Medanos_College)/01%3A_Experiments/1.10%3A_Experiment_610_Line_Emission_Spectra_and_Flame_Tests_1_1_3",
     "revisao": "ia"
-  }
+   }
+  ]
+ },
+ "reagentes_seguranca": {
+  "_leia": "Classificação da substância pura ou concentrada, conferida no PubChem em 29/12/2026. As soluções da bancada são diluídas.",
+  "revisao": "ia",
+  "lista": [
+   {
+    "nome": "HCl 6 mol/L",
+    "formula": "HCl",
+    "cid": 313,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification",
+    "pictogramas": [
+     "GHS05",
+     "GHS07"
+    ],
+    "palavra": "Perigo",
+    "frases": "H314 e H335: queima a pele e os olhos, irrita as vias aéreas"
+   },
+   {
+    "nome": "Cloreto de bário",
+    "formula": "BaCl2",
+    "cid": 25204,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/25204#section=GHS-Classification",
+    "pictogramas": [
+     "GHS06"
+    ],
+    "palavra": "Perigo",
+    "frases": "H301 e H332: tóxico se ingerido, nocivo se inalado"
+   },
+   {
+    "nome": "Cloreto de cobre(II)",
+    "formula": "CuCl2",
+    "cid": 24014,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/24014#section=GHS-Classification",
+    "pictogramas": [
+     "GHS05",
+     "GHS07",
+     "GHS09"
+    ],
+    "palavra": "Perigo",
+    "frases": "H302, H312, H315, H318 e H410"
+   },
+   {
+    "nome": "Cloreto de estrôncio",
+    "formula": "SrCl2",
+    "cid": 5362485,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5362485#section=GHS-Classification",
+    "pictogramas": [
+     "GHS05"
+    ],
+    "palavra": "Perigo",
+    "frases": "H318: lesões oculares graves"
+   },
+   {
+    "nome": "Cloreto de lítio",
+    "formula": "LiCl",
+    "cid": 433294,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/433294#section=GHS-Classification",
+    "pictogramas": [
+     "GHS07"
+    ],
+    "palavra": "Atenção",
+    "frases": "H302, H315 e H319"
+   },
+   {
+    "nome": "Cloreto de cálcio",
+    "formula": "CaCl2",
+    "cid": 5284359,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5284359#section=GHS-Classification",
+    "pictogramas": [
+     "GHS07"
+    ],
+    "palavra": "Atenção",
+    "frases": "H319: irrita os olhos"
+   },
+   {
+    "nome": "Cloreto de sódio",
+    "formula": "NaCl",
+    "cid": 5234,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5234#section=GHS-Classification",
+    "pictogramas": [],
+    "palavra": "",
+    "frases": "sem classificação na maioria das fichas"
+   },
+   {
+    "nome": "Cloreto de potássio",
+    "formula": "KCl",
+    "cid": 4873,
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4873#section=GHS-Classification",
+    "pictogramas": [],
+    "palavra": "",
+    "frases": "não classificado"
+   }
+  ]
+ },
+ "cena": {
+  "_leia": "Peças novas em pecasChama.ts: bico de Bunsen, fio de níquel-cromo, espectroscópio e vidro azul; proporções aproximadas.",
+  "pia": {
+   "largura_cm": 40,
+   "profundidade_cm": 24,
+   "altura_cm": 10,
+   "fonte": "cuba genérica",
+   "proporcao_aproximada": true,
+   "revisao": "ia"
+  },
+  "revisao": "ia"
+ },
+ "quadros": {
+  "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+  "revisao": "ia",
+  "itens": [
+   {
+    "alvo": "quadro-1",
+    "titulo": "Do calor à cor",
+    "curto": "O elétron sobe com o calor e desce soltando luz.",
+    "texto": "O calor da chama leva um elétron do átomo a um nível mais alto. Ele volta logo e solta a diferença como um fóton.\n\n$$\\Delta E = h\\nu = \\dfrac{hc}{\\lambda}$$\nOs níveis são fixos em cada elemento, e por isso as linhas também são.",
+    "fonte": "Malik, LibreTexts, 2.6 Flame test: https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Qualitative_Analysis_of_Common_Cations_in_Water_(Malik)/2%3A_Experimental_techniques/2.6%3A_Flame_test; Russell, Química Geral, vol. 1, p. 258",
+    "revisao": "ia"
+   },
+   {
+    "alvo": "quadro-2",
+    "titulo": "Linhas e faixas",
+    "curto": "Átomo solto: linha fina. Molécula na chama: faixa larga.",
+    "texto": "**Li, Na e K** aparecem como átomos soltos: poucas linhas finas.\n\n**Ca, Sr, Ba e Cu** formam moléculas quentes, como $\\ce{CaOH}$ e $\\ce{CaCl}$. A molécula também vibra e gira, e cada salto vira um feixe de linhas coladas: uma **faixa**. São as faixas que mandam na cor.",
+    "fonte": "Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 12, tab. 2: https://www.jpyro.co.uk/wp-content/uploads/j18_1_fglk1.pdf",
+    "revisao": "ia"
+   },
+   {
+    "alvo": "quadro-3",
+    "titulo": "Quanto vale um fóton",
+    "curto": "589,6 nm → 2,10 eV · 670,8 nm → 1,85 eV",
+    "texto": "| linha | λ (nm) | E (10⁻¹⁹ J) | E (eV) |\n|---|---|---|---|\n| Na | 589,59 | 3,369 | 2,103 |\n| Li | 670,78 | 2,961 | 1,848 |\n\nComprimento de onda menor, fóton com mais energia.",
+    "fonte": "CRC Handbook, 84ª ed., PDF p. 1472 e 1492; constantes do SI de 2019",
+    "revisao": "ia"
+   },
+   {
+    "alvo": "quadro-4",
+    "titulo": "O sódio atrapalha",
+    "curto": "Um traço de sódio já pinta a chama de amarelo.",
+    "texto": "O olho enxerga muito bem em 589 nm e quase nada em 767 nm, onde o potássio brilha. Um pouco de sódio esconde muito potássio.\n\nO **vidro azul de cobalto** corta o amarelo e deixa passar o violeta e o vermelho extremo. Por isso o sódio se testa por último.",
+    "fonte": "Los Medanos College, Experiment 610: https://chem.libretexts.org/Courses/Los_Medanos_College/Chemistry_6_and_Chemistry_7_Combined_Laboratory_Manual_(Los_Medanos_College)/01%3A_Experiments/1.10%3A_Experiment_610_Line_Emission_Spectra_and_Flame_Tests_1_1_3; NBS Report 3078; CIE 1931",
+    "revisao": "ia"
+   }
+  ]
+ },
+ "discussao": {
+  "revisao": "ia",
+  "cartoes": [
+   {
+    "id": "t-potassio",
+    "tipo": "teoria",
+    "pergunta": "A linha forte do potássio está em 767 nm, quase fora do visível. Por que a chama parece lilás?",
+    "cenarios": [
+     {
+      "texto": "O pouco vermelho que o olho capta se mistura ao violeta e ao azul da própria chama.",
+      "correto": true,
+      "porque": "Em 767 nm o olho quase não responde. Sobra um vermelho fraco, com um traço violeta em 404 nm, sobre o azul do bico."
+     },
+     {
+      "texto": "O potássio emite uma linha lilás.",
+      "correto": false,
+      "porque": "Não há linha lilás no espectro dele: há duas no vermelho extremo e uma fraca no violeta."
+     },
+     {
+      "texto": "O vidro azul pinta a chama.",
+      "correto": false,
+      "porque": "A chama já é lilás a olho nu. O vidro só tira o amarelo do sódio da frente."
+     }
+    ],
+    "explicacao": "A cor vista é a soma do que a chama emite com o que o olho consegue captar."
+   },
+   {
+    "id": "m-anion",
+    "tipo": "metodologia",
+    "pergunta": "Se o sal fosse nitrato de lítio em vez de cloreto, a linha em 671 nm mudaria de lugar?",
+    "cenarios": [
+     {
+      "texto": "Não: quem emite é o átomo de lítio.",
+      "correto": true,
+      "porque": "Na chama, o sal se desfaz. Os níveis do átomo não dependem de quem era o par dele."
+     },
+     {
+      "texto": "Sim: cada ânion empurra a linha para um lado.",
+      "correto": false,
+      "porque": "O ânion não está mais junto do átomo que emite."
+     },
+     {
+      "texto": "Sim: nitrato não dá cor.",
+      "correto": false,
+      "porque": "Dá, só que cloretos evaporam com mais facilidade e a cor sai mais forte."
+     }
+    ],
+    "explicacao": "Usa-se cloreto, e HCl na limpeza, porque ele leva o metal para a chama com facilidade. Em Ca, Sr, Ba e Cu, o cloro também forma moléculas que mudam as faixas."
+   },
+   {
+    "id": "t-lampada",
+    "tipo": "teoria",
+    "pergunta": "Dá para descobrir o metal do filamento de uma lâmpada incandescente pelo espectro dela?",
+    "cenarios": [
+     {
+      "texto": "Não: um sólido quente dá um arco-íris contínuo.",
+      "correto": true,
+      "porque": "No sólido os átomos estão colados, e a luz depende da temperatura, não do elemento."
+     },
+     {
+      "texto": "Sim: aparecem as linhas do tungstênio.",
+      "correto": false,
+      "porque": "As linhas só aparecem com átomos soltos, em gás."
+     },
+     {
+      "texto": "Não: o vidro da lâmpada segura a luz.",
+      "correto": false,
+      "porque": "O vidro comum deixa passar o visível inteiro."
+     }
+    ],
+    "explicacao": "É o mesmo efeito da chama amarela do bico com o ar fechado: a fuligem quente brilha em todas as cores."
+   }
+  ]
+ },
+ "cores_do_artigo": {
+  "_leia": "Coordenadas CIE 1931 (x, y) medidas; servem de prova para o modelo.",
+  "fonte": "Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), p. 13, tab. 3",
+  "revisao": "ia",
+  "K": [
+   0.676,
+   0.238
+  ],
+  "Na": [
+   0.576,
+   0.423
+  ],
+  "BaOH": [
+   0.066,
+   0.606
+  ],
+  "BaCl": [
+   0.094,
+   0.811
+  ],
+  "CaOH": [
+   0.63,
+   0.369
+  ],
+  "CaCl": [
+   0.661,
+   0.338
+  ],
+  "SrOH": [
+   0.679,
+   0.321
+  ],
+  "SrCl": [
+   0.72,
+   0.28
+  ],
+  "CuOH": [
+   0.29,
+   0.666
+  ],
+  "CuCl": [
+   0.156,
+   0.073
+  ]
+ },
+ "vidro_cobalto": {
+  "_leia": "Transmitância de uma placa de 1,49 mm de vidro azul de cobalto. O valor de 650 nm está ilegível na cópia e foi deixado de fora. A bancada usa um vidro mais escuro: a mesma curva, com a absorção multiplicada por \"vezes\" (escolha didática).",
+  "fonte": "National Bureau of Standards, NBS Report 3078 (1954), tabela 1: https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport3078.pdf",
+  "perda_reflexao": 0.919,
+  "vezes": 12,
+  "curva": [
+   [
+    400,
+    0.917
+   ],
+   [
+    410,
+    0.914
+   ],
+   [
+    420,
+    0.909
+   ],
+   [
+    430,
+    0.902
+   ],
+   [
+    440,
+    0.893
+   ],
+   [
+    450,
+    0.882
+   ],
+   [
+    460,
+    0.865
+   ],
+   [
+    470,
+    0.835
+   ],
+   [
+    480,
+    0.793
+   ],
+   [
+    490,
+    0.745
+   ],
+   [
+    500,
+    0.703
+   ],
+   [
+    510,
+    0.652
+   ],
+   [
+    520,
+    0.606
+   ],
+   [
+    530,
+    0.571
+   ],
+   [
+    540,
+    0.575
+   ],
+   [
+    550,
+    0.615
+   ],
+   [
+    560,
+    0.636
+   ],
+   [
+    570,
+    0.594
+   ],
+   [
+    580,
+    0.513
+   ],
+   [
+    590,
+    0.451
+   ],
+   [
+    600,
+    0.454
+   ],
+   [
+    610,
+    0.47
+   ],
+   [
+    620,
+    0.479
+   ],
+   [
+    630,
+    0.474
+   ],
+   [
+    640,
+    0.466
+   ],
+   [
+    660,
+    0.506
+   ],
+   [
+    670,
+    0.569
+   ],
+   [
+    680,
+    0.665
+   ],
+   [
+    690,
+    0.764
+   ],
+   [
+    700,
+    0.84
+   ],
+   [
+    710,
+    0.883
+   ],
+   [
+    720,
+    0.903
+   ],
+   [
+    730,
+    0.912
+   ],
+   [
+    740,
+    0.917
+   ],
+   [
+    750,
+    0.919
+   ]
+  ],
+  "revisao": "ia"
+ },
+ "olho": {
+  "_leia": "Funções de cor CIE 1931 (observador 2°), de 5 em 5 nm: λ, x, y, z.",
+  "fonte": "CIE 018:2019, observador padrão de 1931; tabela reproduzida na biblioteca aberta colour-science (cmfs.py)",
+  "curva": [
+   [
+    380,
+    0.001368,
+    3.9e-05,
+    0.006450001
+   ],
+   [
+    385,
+    0.002236,
+    6.4e-05,
+    0.01054999
+   ],
+   [
+    390,
+    0.004243,
+    0.00012,
+    0.02005001
+   ],
+   [
+    395,
+    0.00765,
+    0.000217,
+    0.03621
+   ],
+   [
+    400,
+    0.01431,
+    0.000396,
+    0.06785001
+   ],
+   [
+    405,
+    0.02319,
+    0.00064,
+    0.1102
+   ],
+   [
+    410,
+    0.04351,
+    0.00121,
+    0.2074
+   ],
+   [
+    415,
+    0.07763,
+    0.00218,
+    0.3713
+   ],
+   [
+    420,
+    0.13438,
+    0.004,
+    0.6456
+   ],
+   [
+    425,
+    0.21477,
+    0.0073,
+    1.0390501
+   ],
+   [
+    430,
+    0.2839,
+    0.0116,
+    1.3856
+   ],
+   [
+    435,
+    0.3285,
+    0.01684,
+    1.62296
+   ],
+   [
+    440,
+    0.34828,
+    0.023,
+    1.74706
+   ],
+   [
+    445,
+    0.34806,
+    0.0298,
+    1.7826
+   ],
+   [
+    450,
+    0.3362,
+    0.038,
+    1.77211
+   ],
+   [
+    455,
+    0.3187,
+    0.048,
+    1.7441
+   ],
+   [
+    460,
+    0.2908,
+    0.06,
+    1.6692
+   ],
+   [
+    465,
+    0.2511,
+    0.0739,
+    1.5281
+   ],
+   [
+    470,
+    0.19536,
+    0.09098,
+    1.28764
+   ],
+   [
+    475,
+    0.1421,
+    0.1126,
+    1.0419
+   ],
+   [
+    480,
+    0.09564,
+    0.13902,
+    0.8129501
+   ],
+   [
+    485,
+    0.05795001,
+    0.1693,
+    0.6162
+   ],
+   [
+    490,
+    0.03201,
+    0.20802,
+    0.46518
+   ],
+   [
+    495,
+    0.0147,
+    0.2586,
+    0.3533
+   ],
+   [
+    500,
+    0.0049,
+    0.323,
+    0.272
+   ],
+   [
+    505,
+    0.0024,
+    0.4073,
+    0.2123
+   ],
+   [
+    510,
+    0.0093,
+    0.503,
+    0.1582
+   ],
+   [
+    515,
+    0.0291,
+    0.6082,
+    0.1117
+   ],
+   [
+    520,
+    0.06327,
+    0.71,
+    0.07824999
+   ],
+   [
+    525,
+    0.1096,
+    0.7932,
+    0.05725001
+   ],
+   [
+    530,
+    0.1655,
+    0.862,
+    0.04216
+   ],
+   [
+    535,
+    0.2257499,
+    0.9148501,
+    0.02984
+   ],
+   [
+    540,
+    0.2904,
+    0.954,
+    0.0203
+   ],
+   [
+    545,
+    0.3597,
+    0.9803,
+    0.0134
+   ],
+   [
+    550,
+    0.4334499,
+    0.9949501,
+    0.008749999
+   ],
+   [
+    555,
+    0.5120501,
+    1.0,
+    0.005749999
+   ],
+   [
+    560,
+    0.5945,
+    0.995,
+    0.0039
+   ],
+   [
+    565,
+    0.6784,
+    0.9786,
+    0.002749999
+   ],
+   [
+    570,
+    0.7621,
+    0.952,
+    0.0021
+   ],
+   [
+    575,
+    0.8425,
+    0.9154,
+    0.0018
+   ],
+   [
+    580,
+    0.9163,
+    0.87,
+    0.001650001
+   ],
+   [
+    585,
+    0.9786,
+    0.8163,
+    0.0014
+   ],
+   [
+    590,
+    1.0263,
+    0.757,
+    0.0011
+   ],
+   [
+    595,
+    1.0567,
+    0.6949,
+    0.001
+   ],
+   [
+    600,
+    1.0622,
+    0.631,
+    0.0008
+   ],
+   [
+    605,
+    1.0456,
+    0.5668,
+    0.0006
+   ],
+   [
+    610,
+    1.0026,
+    0.503,
+    0.00034
+   ],
+   [
+    615,
+    0.9384,
+    0.4412,
+    0.00024
+   ],
+   [
+    620,
+    0.8544499,
+    0.381,
+    0.00019
+   ],
+   [
+    625,
+    0.7514,
+    0.321,
+    0.0001
+   ],
+   [
+    630,
+    0.6424,
+    0.265,
+    4.999999e-05
+   ],
+   [
+    635,
+    0.5419,
+    0.217,
+    3e-05
+   ],
+   [
+    640,
+    0.4479,
+    0.175,
+    2e-05
+   ],
+   [
+    645,
+    0.3608,
+    0.1382,
+    1e-05
+   ],
+   [
+    650,
+    0.2835,
+    0.107,
+    0.0
+   ],
+   [
+    655,
+    0.2187,
+    0.0816,
+    0.0
+   ],
+   [
+    660,
+    0.1649,
+    0.061,
+    0.0
+   ],
+   [
+    665,
+    0.1212,
+    0.04458,
+    0.0
+   ],
+   [
+    670,
+    0.0874,
+    0.032,
+    0.0
+   ],
+   [
+    675,
+    0.0636,
+    0.0232,
+    0.0
+   ],
+   [
+    680,
+    0.04677,
+    0.017,
+    0.0
+   ],
+   [
+    685,
+    0.0329,
+    0.01192,
+    0.0
+   ],
+   [
+    690,
+    0.0227,
+    0.00821,
+    0.0
+   ],
+   [
+    695,
+    0.01584,
+    0.005723,
+    0.0
+   ],
+   [
+    700,
+    0.01135916,
+    0.004102,
+    0.0
+   ],
+   [
+    705,
+    0.008110916,
+    0.002929,
+    0.0
+   ],
+   [
+    710,
+    0.005790346,
+    0.002091,
+    0.0
+   ],
+   [
+    715,
+    0.004109457,
+    0.001484,
+    0.0
+   ],
+   [
+    720,
+    0.002899327,
+    0.001047,
+    0.0
+   ],
+   [
+    725,
+    0.00204919,
+    0.00074,
+    0.0
+   ],
+   [
+    730,
+    0.001439971,
+    0.00052,
+    0.0
+   ],
+   [
+    735,
+    0.0009999493,
+    0.0003611,
+    0.0
+   ],
+   [
+    740,
+    0.0006900786,
+    0.0002492,
+    0.0
+   ],
+   [
+    745,
+    0.0004760213,
+    0.0001719,
+    0.0
+   ],
+   [
+    750,
+    0.0003323011,
+    0.00012,
+    0.0
+   ],
+   [
+    755,
+    0.0002348261,
+    8.48e-05,
+    0.0
+   ],
+   [
+    760,
+    0.0001661505,
+    6e-05,
+    0.0
+   ],
+   [
+    765,
+    0.000117413,
+    4.24e-05,
+    0.0
+   ],
+   [
+    770,
+    8.307527e-05,
+    3e-05,
+    0.0
+   ],
+   [
+    775,
+    5.870652e-05,
+    2.12e-05,
+    0.0
+   ],
+   [
+    780,
+    4.150994e-05,
+    1.499e-05,
+    0.0
+   ]
+  ],
+  "revisao": "ia"
+ },
+ "tecnica": {
+  "_leia": "Fio de níquel-cromo, HCl 6 mol/L, chama não luminosa, repetir até não dar cor, sódio por último. Os dois enxágues com água do roteiro ficaram de fora.",
+  "fonte": "Los Medanos College, Experiment 610: https://chem.libretexts.org/Courses/Los_Medanos_College/Chemistry_6_and_Chemistry_7_Combined_Laboratory_Manual_(Los_Medanos_College)/01%3A_Experiments/1.10%3A_Experiment_610_Line_Emission_Spectra_and_Flame_Tests_1_1_3 ; Malik, LibreTexts, 2.6 Flame test: https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Qualitative_Analysis_of_Common_Cations_in_Water_(Malik)/2%3A_Experimental_techniques/2.6%3A_Flame_test",
+  "revisao": "ia"
+ }
 }

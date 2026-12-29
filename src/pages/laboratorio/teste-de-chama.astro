@@ -1,23 +1,25 @@
 ---
-// teste-de-chama.astro — Bancada de Química Geral:
-// teste de chama, linhas atômicas × faixas moleculares (MOH/MCl), Li × Sr e mistura Na + K com vidro azul de cobalto.
+// teste-de-chama.astro — bancada de Química Geral: teste de chama e espectros de linhas.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaChama from '../../components/lab/bancada/BancadaChama.svelte';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+const LT = 'https://chem.libretexts.org/';
+const LMC = LT + 'Courses/Los_Medanos_College/Chemistry_6_and_Chemistry_7_Combined_Laboratory_Manual_(Los_Medanos_College)/01%3A_Experiments/1.10%3A_Experiment_610_Line_Emission_Spectra_and_Flame_Tests_1_1_3';
+const MALIK = LT + 'Bookshelves/Analytical_Chemistry/Qualitative_Analysis_of_Common_Cations_in_Water_(Malik)/2%3A_Experimental_techniques/2.6%3A_Flame_test';
 ---
 
-<BaseLayout titulo="Teste de chama e espectros de linhas" descricao="Ajuste a chama do bico de Bunsen, limpe a alça no HCl, compare linhas atômicas e faixas moleculares no espectroscópio e separe Li de Sr e Na de K.">
+<BaseLayout titulo="Teste de chama e espectros de linhas" descricao="Gire o anel do bico, limpe o fio, leve cada sal à chama e use o espectroscópio e o vidro azul para separar lítio de estrôncio e achar o potássio escondido pelo sódio.">
   <div class="container pagina">
     <h1>Teste de chama e espectros de linhas</h1>
-    <p class="texto">Duas chamas vermelhas. É o mesmo metal? A cor engana; as linhas no espectroscópio não.</p>
+    <p class="texto">Duas chamas vermelhas. É o mesmo metal? A cor engana; as linhas, não.</p>
 
     <section class="largura" aria-label="Bancada">
       <BancadaChama client:visible />
     </section>
 
     <AvisoRevisao />
-    <p class="legenda">Dados em <code>src/data/lab/teste-de-chama.json</code> (<code>revisao: ia</code>). Linhas atômicas: CRC Handbook 84ª ed. (NIST); cores de chama: Housecroft 2ª ed. (p. 261 e 279); faixas moleculares MOH e MCl: Meyerriecks e Kosanke, <em>J. Pyrotechnics</em> 18 (2003), Tab. 2; técnica: RSC. Ligações: <a href={url('/inorganica/estrutura-atomica')}>estrutura atômica</a> · <a href={url('/instrumental/emissao-atomica-icp-e-preparo')}>emissão atômica</a>.</p>
+    <p class="legenda">Dados em <code>src/data/lab/teste-de-chama.json</code> (<code>revisao: ia</code>): linhas do CRC Handbook, 84ª ed.; cores em Housecroft, <em>Inorganic Chemistry</em>, 2ª ed., p. 261 e 279; faixas de <a href="https://www.jpyro.co.uk/wp-content/uploads/j18_1_fglk1.pdf" rel="noopener">Meyerriecks e Kosanke (2003)</a>, tab. 2 e 3; vidro de cobalto do <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/RPT/nbsreport3078.pdf" rel="noopener">NBS Report 3078</a>; técnica do <a href={LMC} rel="noopener">Los Medanos College</a> e de <a href={MALIK} rel="noopener">M. A. Malik</a>. São escolhas didáticas: a proporção entre MOH e MCl, a força das linhas dos metais frente às faixas, o vidro mais escuro que o medido e quanto sobra no fio a cada limpeza. Ligações: <a href={url('/inorganica/estrutura-atomica')}>estrutura atômica</a> · <a href={url('/instrumental/emissao-atomica-icp-e-preparo')}>emissão atômica</a>.</p>
     <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
   </div>
 </BaseLayout>

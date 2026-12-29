@@ -1,0 +1,116 @@
+[
+  {
+    "id": "bancada-teste-de-chama-q01",
+    "tipo": "multipla",
+    "modulo": "modelos-atomicos-e-periodicidade",
+    "enunciado": "Duas amostras dão chama vermelha. No espectroscópio, a primeira mostra uma linha fina em 671 nm. A segunda mostra faixas largas no vermelho e no laranja e uma linha azul em 461 nm. Que metais são?",
+    "alternativas": [
+      {
+        "texto": "Lítio na primeira e estrôncio na segunda.",
+        "correta": true,
+        "porque": "671 nm é a linha do átomo de Li. As faixas são de SrOH e SrCl, e 461 nm é a linha do átomo de Sr."
+      },
+      {
+        "texto": "Lítio nas duas, com concentrações diferentes.",
+        "correta": false,
+        "porque": "A concentração muda o brilho, não o lugar das linhas. O lítio não tem linha forte em 461 nm."
+      },
+      {
+        "texto": "Estrôncio na primeira e lítio na segunda.",
+        "correta": false,
+        "porque": "Está trocado: quem forma moléculas na chama e dá faixas largas é o estrôncio."
+      },
+      {
+        "texto": "Não dá para saber, porque a cor é a mesma.",
+        "correta": false,
+        "porque": "A cor é a soma que o olho faz. O espectroscópio separa essa soma e mostra a diferença."
+      }
+    ],
+    "dicas": [
+      "Quem emite uma linha fina: um átomo solto ou uma molécula?",
+      "Procure a linha azul na lista de padrões."
+    ],
+    "resolucao": "A linha isolada em 671 nm é do átomo de lítio. As faixas largas vêm de moléculas de estrôncio na chama, e a linha em 461 nm confirma o metal.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "CRC Handbook, 84ª ed. (linhas de Li e Sr); Meyerriecks e Kosanke, J. Pyrotechnics 18 (2003), tab. 2"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-teste-de-chama-q02",
+    "tipo": "multipla",
+    "modulo": "modelos-atomicos-e-periodicidade",
+    "enunciado": "A linha amarela do sódio está em 589,6 nm, e a vermelha do lítio, em 670,8 nm. Com hc = 1240 eV·nm, qual fóton tem mais energia, e quanto a mais?",
+    "alternativas": [
+      {
+        "texto": "O do sódio, cerca de 0,25 eV a mais.",
+        "correta": true,
+        "porque": "1240/589,6 = 2,10 eV e 1240/670,8 = 1,85 eV. A diferença é 0,25 eV."
+      },
+      {
+        "texto": "O do lítio, cerca de 0,25 eV a mais.",
+        "correta": false,
+        "porque": "A energia cai quando o comprimento de onda cresce: E = hc/λ."
+      },
+      {
+        "texto": "O do sódio, cerca de 81 eV a mais.",
+        "correta": false,
+        "porque": "81 é a diferença entre os comprimentos de onda, em nm. Falta converter cada um em energia."
+      },
+      {
+        "texto": "Os dois têm a mesma energia, porque a chama é a mesma.",
+        "correta": false,
+        "porque": "A chama só fornece o calor. O tamanho do salto depende dos níveis de cada átomo."
+      }
+    ],
+    "dicas": [
+      "Use E = hc/λ para cada linha.",
+      "λ menor dá E maior ou menor?"
+    ],
+    "resolucao": "E(Na) = 1240/589,6 ≈ 2,10 eV; E(Li) = 1240/670,8 ≈ 1,85 eV. O fóton do sódio leva cerca de 0,25 eV a mais.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "CRC Handbook, 84ª ed. (linhas de Na e Li); constantes do SI de 2019"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-teste-de-chama-q03",
+    "tipo": "multipla",
+    "modulo": "modelos-atomicos-e-periodicidade",
+    "enunciado": "Uma solução dá chama amarela forte. Pelo vidro azul de cobalto, a mesma chama aparece lilás rosada. O que se conclui?",
+    "alternativas": [
+      {
+        "texto": "Há sódio e, escondido por ele, provavelmente potássio.",
+        "correta": true,
+        "porque": "O vidro corta o amarelo em 589 nm e deixa passar o violeta e o vermelho extremo, onde o potássio emite."
+      },
+      {
+        "texto": "Só há sódio, e o vidro tingiu a chama.",
+        "correta": false,
+        "porque": "O vidro não acrescenta luz: só retira. Se restou lilás rosado, essa luz já saía da chama."
+      },
+      {
+        "texto": "Não há sódio, porque o amarelo sumiu.",
+        "correta": false,
+        "porque": "O amarelo foi retido pelo vidro. A olho nu ele estava lá."
+      },
+      {
+        "texto": "O vidro transformou o amarelo em lilás.",
+        "correta": false,
+        "porque": "Um filtro absorve parte da luz, mas não muda o comprimento de onda da que passa."
+      }
+    ],
+    "dicas": [
+      "O que um filtro faz com a luz: soma, troca ou retira?",
+      "Onde estão as linhas do potássio?"
+    ],
+    "resolucao": "O amarelo a olho nu indica sódio. O vidro retira essa luz, e o que sobra combina com o potássio. As linhas perto de 767 nm, no espectroscópio, confirmam.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Los Medanos College, Experiment 610 (LibreTexts); NBS Report 3078; CRC Handbook, 84ª ed. (linhas de K)"
+    },
+    "revisao": "ia"
+  }
+]

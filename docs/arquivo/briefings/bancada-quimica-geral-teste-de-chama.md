@@ -3,7 +3,7 @@
 **Trilha:** Química Geral · **Rota:** `/laboratorio/teste-de-chama` · **Revisão:** `"revisao": "ia"` · Escrito em 28/12/2026.
 
 ## Como pedir (sessão nova, sem subagente)
-> Construa a bancada "Teste de chama e espectros de linhas", seguindo `docs/briefings/bancada-quimica-geral-teste-de-chama.md`. Copie a da síntese do AAS (`cenaAas.ts`, `sintese-aas.svelte.ts`, `Bancada3DAas.svelte`, `BancadaAas.svelte`) sobre as peças comuns. Reutilize `frascoReagente.ts`, a estante de tubos de `pecasAas.ts`, `src/lab/modelos/cor.ts` (cor pelo comprimento de onda) e a peça da chama do módulo de análise qualitativa, se servir. Peças novas: bico de Bunsen com anel de ar, alça de níquel-cromo e espectroscópio de mão. Modelo puro: `src/lab/modelos/espectro-chama.ts`. Testes e build só no fim.
+> Construa a bancada "Teste de chama e espectros de linhas", seguindo `docs/arquivo/briefings/bancada-quimica-geral-teste-de-chama.md`. Copie a da síntese do AAS (`cenaAas.ts`, `sintese-aas.svelte.ts`, `Bancada3DAas.svelte`, `BancadaAas.svelte`) sobre as peças comuns. Reutilize `frascoReagente.ts`, a estante de tubos de `pecasAas.ts`, `src/lab/modelos/cor.ts` (cor pelo comprimento de onda) e a peça da chama do módulo de análise qualitativa, se servir. Peças novas: bico de Bunsen com anel de ar, alça de níquel-cromo e espectroscópio de mão. Modelo puro: `src/lab/modelos/espectro-chama.ts`. Testes e build só no fim.
 
 Regras de cena, quadros, demonstração e acessibilidade: `docs/moldes/MOLDE_BANCADA.md`, `docs/moldes/CONTRATO_BANCADA_3D.md` e `docs/regras/PADRAO_DIDATICO_BANCADAS.md` (não repetir aqui). Controles na própria cena, arrastáveis e com teclado, sem botões de +/−. Pictogramas GHS só os oficiais (`public/img/ghs/`), com códigos H conferidos no PubChem na construção.
 

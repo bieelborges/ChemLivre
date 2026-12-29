@@ -1,125 +1,56 @@
 <script lang="ts">
-  // ============================================================
-  // EspectroChama.svelte — espectroscópio interativo (380–780 nm):
-  // mostra linhas atômicas finas e faixas moleculares largas da amostra na chama,
-  // sobreposição de padrão para identificação e efeito do vidro azul de cobalto.
-  // ============================================================
-  import {
-    ELEMENTOS,
-    composicaoAmostra,
-    elemento,
-    energiaFoton,
-    type IdElemento,
-  } from '../../../lab/modelos/espectro-chama';
-  import { corDoComprimentoDeOnda, hex } from '../../../lab/modelos/cor';
+  // EspectroChama.svelte — o que se vê na ocular: a tira da chama com um fio de medida que se arrasta e, embaixo, os padrões.
+  // Nos desafios, os padrões são tocáveis: toca-se no que casa.
+  import FaixaEspectro from './FaixaEspectro.svelte';
   import { fmt } from '../../../lab/formato';
-  import type { BancadaChama } from '../../../lab/motor/teste-de-chama.svelte';
-
-  let { b, compacto = false }: { b: BancadaChama; compacto?: boolean } = $props();
-  let padrao = $state<IdElemento | ''>('');
-
-  const W = 520;
-  const H = 132;
-  const xDe = (nm: number) => 20 + ((nm - 380) / 400) * (W - 40);
-
-  const curva = $derived(b.curvaAtual);
-  const maxI = $derived(Math.max(100, ...curva.map((p) => p.intensidade)));
-  const elPadrao = $derived(padrao ? elemento(padrao) : null);
-
-  const picosAtivos = $derived.by(() => {
-    if (!b.gasLigado || !b.alcaNaChama || !b.amostraNaAlca) return [];
-    const comp = composicaoAmostra(b.amostraNaAlca);
-    return comp.flatMap(({ id }) => {
-      const el = elemento(id);
-      return [
-        ...el.linhas.map((l) => ({ nm: l.nm, especie: l.especie, tipo: 'linha' as const, ev: energiaFoton(l.nm).ev })),
-        ...el.faixas.slice(0, 2).map((f) => ({ nm: f.nm, especie: f.especie, tipo: 'faixa' as const, ev: energiaFoton(f.nm).ev })),
-      ];
-    });
-  });
-
-  const marcas = [400, 450, 500, 550, 600, 650, 700, 750];
+  import { ELEMENTOS, composicao, energiaFoton, picos } from '../../../lab/modelos/espectro-chama';
+  import { nomeDe, type BancadaChama, type Incognita } from '../../../lab/motor/teste-de-chama.svelte';
+  let { b, alvo = null, padroes = true }: { b: BancadaChama; alvo?: Incognita | null; padroes?: boolean } = $props();
+  const ps = $derived(b.espectro ? picos(b.emite) : []);
+  const a = $derived(b.dominante);
+  const nm = $derived((a && b.leituras[a]) || 589);
+  const pct = $derived(((nm - 395) / 385) * 100);
+  const marcas = [400, 500, 600, 700];
+  let tira = $state<HTMLDivElement>();
+  let ativo = false;
+  /** o fio de medida gruda na linha ou no pico mais perto */
+  function por(v: number) {
+    const lim = Math.min(778, Math.max(397, v)), p = ps.filter((q) => q.I > 0).map((q) => q.nm).sort((x, y) => Math.abs(x - lim) - Math.abs(y - lim))[0];
+    b.ler(p && Math.abs(p - lim) < 3 ? p : Math.round(lim));
+  }
+  const doPonteiro = (e: PointerEvent) => { if (!tira) return; const r = tira.getBoundingClientRect(); por(395 + ((e.clientX - r.left) / r.width) * 385); };
+  const tecla = (e: KeyboardEvent) => { const d = { ArrowRight: 4, ArrowUp: 4, ArrowLeft: -4, ArrowDown: -4, PageUp: 20, PageDown: -20 }[e.key]; if (d) { e.preventDefault(); por(nm + d); } };
+  const certo = (id: string) => !!alvo && !!b.respostas[alvo]?.includes(id as never);
+  const estado = $derived(!b.gas ? 'Bico apagado.' : !b.espectro ? (b.vidro && padroes ? 'Padrões vistos pelo vidro azul.' : 'Espectroscópio de lado.') : !b.azul ? 'Arco-íris inteiro: é a fuligem quente.' : a ? `${nomeDe(a).replace('amostra', 'Amostra')}${b.suja ? ' e resto' : ''}` : b.suja && b.lugar === 'chama' ? 'Sem amostra, mas há linha: resto no fio.' : 'Chama vazia: nenhuma linha.');
 </script>
 
-<div class="espectro-box" class:compacto>
-  <div class="cabeca">
-    <strong>Espectroscópio (380–780 nm)</strong>
-    <div class="controles">
-      <label class="sel-padrao">
-        Comparar padrão:
-        <select bind:value={padrao} aria-label="Sobrepor padrão de elemento">
-          <option value="">nenhum</option>
-          {#each ELEMENTOS as el}
-            <option value={el.id}>{el.simbolo} ({el.cor_nome})</option>
-          {/each}
-        </select>
-      </label>
-      <button type="button" class="botao botao-secundario btn-mini" aria-pressed={b.vidroCobalto} onclick={() => b.usarCobalto(!b.vidroCobalto)}>
-        {b.vidroCobalto ? 'Tirar vidro azul' : 'Vidro azul de cobalto'}
-      </button>
-    </div>
+<div class="esp">
+  <p class="legenda linha"><span>{estado}</span>{#if a && b.espectro}<b class="mono">{fmt(nm, nm % 1 ? 1 : 0)} nm · {fmt(energiaFoton(nm).eV, 2)} eV</b>{/if}</p>
+  {#if b.espectro || !padroes}
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div class="tira" bind:this={tira} role={a && b.espectro ? 'slider' : undefined} tabindex={a && b.espectro ? 0 : undefined} aria-label="Fio de medida" aria-valuemin={397} aria-valuemax={778} aria-valuenow={Math.round(nm)} aria-valuetext={`${fmt(nm, 0)} nanômetros`}
+    onkeydown={tecla} onpointerdown={(e) => { if (!a || !b.espectro) return; ativo = true; tira?.setPointerCapture(e.pointerId); doPonteiro(e); }} onpointermove={(e) => ativo && doPonteiro(e)} onpointerup={() => (ativo = false)} onpointercancel={() => (ativo = false)}>
+    <FaixaEspectro {ps} vidro={b.vidro} continuo={b.espectro && b.gas && !b.azul} rotulo="Espectro da chama agora" />
+    {#if a && b.espectro}<span class="fio" style={`left:${pct}%`}></span>{/if}
   </div>
-
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Espectro de emissão da chama de 380 a 780 nanômetros">
-    <rect x="20" y="10" width={W - 40} height="86" rx="4" fill="#090d16" stroke="#334155" />
-
-    <!-- Faixa espectral medida (linhas finas + faixas moleculares) -->
-    {#each curva as p}
-      {#if p.intensidade > 0.6}
-        {@const h = Math.min(82, (p.intensidade / maxI) * 82)}
-        {@const op = Math.min(1, 0.15 + (p.intensidade / maxI) * 0.85)}
-        <rect
-          x={xDe(p.nm) - 1.3}
-          y={96 - h}
-          width="2.6"
-          height={h}
-          fill={hex(corDoComprimentoDeOnda(p.nm))}
-          opacity={op}
-        />
-      {/if}
-    {/each}
-
-    <!-- Marcação do padrão escolhido (setinhas no topo) -->
-    {#if elPadrao}
-      {#each elPadrao.linhas as l}
-        <line x1={xDe(l.nm)} y1="10" x2={xDe(l.nm)} y2="96" stroke="#ffffff" stroke-dasharray="3 3" stroke-width="1.2" opacity="0.85" />
-        <text x={xDe(l.nm)} y="22" text-anchor="middle" fill="#ffffff" font-size="9" font-family="monospace">{Math.round(l.nm)}</text>
+  <div class="escala" aria-hidden="true">{#each marcas as m}<span style={`left:${((m - 395) / 385) * 100}%`}>{m}</span>{/each}</div>
+  {/if}
+  {#if padroes}
+    <div class="lista-p" role="group" aria-label={alvo ? `Padrões: toque no que casa com a amostra ${alvo}` : 'Padrões'}>
+      {#each ELEMENTOS as e}
+        <button type="button" class:certo={certo(e.id)} disabled={!alvo || certo(e.id)} aria-label={`${e.nome}${certo(e.id) ? ', marcado' : ''}`} onclick={() => alvo && b.casar(alvo, e.id)}><b>{e.simbolo}{certo(e.id) ? ' ✓' : ''}</b><FaixaEspectro ps={picos(composicao(e.id))} vidro={b.vidro} alto={15} rotulo={`Espectro de ${e.nome}`} /></button>
       {/each}
-      {#each elPadrao.faixas as f}
-        <rect x={xDe(f.nm - f.largura * 0.5)} y="10" width={xDe(f.nm + f.largura * 0.5) - xDe(f.nm - f.largura * 0.5)} height="86" fill="none" stroke="#94a3b8" stroke-dasharray="2 2" stroke-width="1" />
-      {/each}
-    {/if}
-
-    <!-- Escala em nm -->
-    {#each marcas as m}
-      <line x1={xDe(m)} y1="96" x2={xDe(m)} y2="102" stroke="#64748b" />
-      <text x={xDe(m)} y="116" text-anchor="middle" fill="currentColor" font-size="10" font-family="monospace">{m}</text>
-    {/each}
-    <text x={W - 18} y="128" text-anchor="end" fill="currentColor" font-size="9">λ (nm)</text>
-  </svg>
-
-  <p class="legenda-espectro" aria-live="polite">
-    {#if !b.gasLigado}
-      Bico apagado. Acenda a chama e leve uma amostra com a alça.
-    {:else if b.ar < 0.7}
-      Fundo contínuo amarelo (ar fechado): abra o anel de ar para revelar as linhas.
-    {:else if b.alcaNaChama && b.alcaSuja}
-      Contaminação por Na⁺: dubleto forte em 589,00 / 589,59 nm escondendo a amostra.
-    {:else if picosAtivos.length > 0}
-      Principais emissões: {picosAtivos.slice(0, 4).map((p) => `${p.especie} ${fmt(p.nm, 1)} nm (${fmt(p.ev, 2)} eV)`).join(' · ')}.
-    {:else}
-      Chama azul pronta (sem amostra na alça).
-    {/if}
-  </p>
+    </div>
+  {/if}
 </div>
 
 <style>
-  .espectro-box { display: grid; gap: var(--espaco-2); }
-  .cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-2); font-size: var(--tamanho-rotulo); }
-  .controles { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-2); }
-  .sel-padrao { display: inline-flex; align-items: center; gap: 6px; font-size: var(--tamanho-legenda); }
-  .sel-padrao select { font: inherit; padding: 4px 8px; border-radius: var(--raio-sm); border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); }
-  .btn-mini { min-height: 34px; padding: 4px 10px; font-size: var(--tamanho-legenda); }
-  svg { width: 100%; height: auto; display: block; color: var(--texto-secundario); }
-  .legenda-espectro { margin: 0; font-size: var(--tamanho-legenda); color: var(--texto-secundario); }
+  .esp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; } .esp p { margin: 0; }
+  .tira { position: relative; touch-action: none; cursor: ew-resize; margin-left: 2.6rem; }
+  .fio { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: #ffffff; outline: 1px solid #1d2430; pointer-events: none; } .fio::after { content: ''; position: absolute; left: -6px; bottom: -8px; width: 14px; height: 10px; border-radius: 4px; background: var(--destaque); }
+  .escala { position: relative; height: 1.1rem; margin-left: 2.6rem; font-size: 0.72rem; color: var(--texto-secundario); } .escala span { position: absolute; transform: translateX(-50%); } .escala span:first-child { transform: none; }
+  .linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; } .linha b { color: var(--texto); white-space: nowrap; }
+  .lista-p { display: grid; gap: 1px; }
+  .lista-p button { display: grid; grid-template-columns: 2.3rem minmax(0, 1fr); gap: 0.3rem; align-items: center; min-height: 24px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--texto); font: inherit; font-size: 0.85rem; text-align: left; }
+  .lista-p button:enabled { cursor: pointer; } .lista-p button:enabled:hover, .lista-p button:focus-visible { background: var(--destaque-suave); } .certo b { color: var(--destaque-texto); }
 </style>

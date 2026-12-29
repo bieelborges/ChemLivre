@@ -38,7 +38,7 @@ _6. Proveta e leitura de volume (novo: proveta e, depois, o tubo de coleta de g�
 
 _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e espectroscópio)_
 - [x] Físico-Química: corrosão galvânica, 28/12 (`docs/arquivo/briefings/bancada-fq-corrosao-galvanica.md`)
-- [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
+- [x] Química Geral: teste de chama e espectros de linhas, 29/12 (`docs/arquivo/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**
 - [!] Análise qualitativa: fonte da cor do FeS (preto). Procurado em 28/12 sem achar: CRC 84ª ed. só diz “col hex or tetr cry”; LibreTexts (Sulfide Ion; Separations with Thioacetamide) e Chemguide não dizem a cor. Falta um livro de análise qualitativa, como o Vogel

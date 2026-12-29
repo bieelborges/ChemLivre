@@ -1,145 +1,126 @@
 // ============================================================
-// cenaChama.ts — CENA 3D da bancada Teste de chama e espectros de linhas (Química Geral).
-// Só desenha e anima; a física e regras ficam em src/lab/motor/teste-de-chama.svelte.ts.
-// Unidade: cm. Tampo em y = 0.
+// cenaChama.ts — a BANCADA 3D do teste de chama. Só desenha e anima; a física é do motor
+// (src/lab/motor/teste-de-chama.svelte.ts). Peças novas: pecasChama.ts. Unidade: cm. Tampo em y = 0.
 // ============================================================
 import * as THREE from 'three';
+import { easeIO } from './base';
 import { V } from './fabrica';
-import { criarBancadaComum } from './bancadaComum';
+import { criarBancadaComum, gestoTorneira, type GestoDeObjeto } from './bancadaComum';
 import { estanteTubos } from './pecasAas';
+import { ARGOLA, anteparo, bicoDeBunsen, descanso, espectroscopio, fioNiquelCromo, vidroAzul } from './pecasChama';
 import { quadroNaParede } from './quadroParede';
-import { alcaNiquelCromo, bicoDeBunsen, espectroscopioDeMao, vidroAzulCobalto } from './pecasChama';
+import { bequer } from './vidraria';
+import type { Lugar } from '../motor/teste-de-chama.svelte';
 import dados from '../../data/lab/teste-de-chama.json';
 
-export interface EstadoCena {
-  gasLigado: boolean;
-  ar: number;
-  corChamaHex: string;
-  alcaSuja: boolean;
-  molhadaHcl: boolean;
-  alcaNaChama: boolean;
-  amostraRotulo: string | null;
-  espectroscopioApontado: boolean;
-  vidroCobalto: boolean;
-  niveisBombonas: Record<string, number>;
-}
+export interface EstadoCena { gas: boolean; ar: number; cor: string; forca: number; lugar: Lugar; molhado: boolean; espectro: boolean; vidro: boolean; rotFio: string; rotBico: string; sobras: boolean; niveisBombonas: Record<string, number> }
 
-const X_BUNSEN = -12;
-const Z_BUNSEN = -4;
+const BICO = new THREE.Vector3(0, 0, -6), Z_EST = 13, DESCANSO = new THREE.Vector3(8, 14.5, 1);
+const E1 = { x: 18.5, ids: ['hcl', 'li', 'na', 'k', 'ca', 'sr', 'ba', 'cu'], nomes: ['HCl', 'Li', 'Na', 'K', 'Ca', 'Sr', 'Ba', 'Cu'] }, E2 = { x: 43, ids: ['A', 'B', 'M'], nomes: ['A', 'B', 'M'] };
 
 export function criarCenaChama(container: HTMLElement) {
-  const comum = criarBancadaComum(container, { tampo: { largura: 244, centroX: 18, centroZ: -6 } });
-  const { f, mobile, por, reg, setRot, residuos, painelPreso } = comum;
-  const { rotulo } = f;
+  const comum = criarBancadaComum(container, { tampo: { largura: 210, centroX: 28, centroZ: -7 } });
+  const { f, T, mobile, por, reg, setRot, residuos } = comum;
 
-  // ---------------- frasco de HCl para limpeza da alça ----------------
-  const seg = dados.reagentes_seguranca.lista;
-  const frHcl = comum.frasco('frasco-hcl', seg[0], -56, 'líquido', '#eef5ff');
-  frHcl.setNivel(0.72);
+  const preto = por(anteparo(), [6, 0, -20]); void preto;
+  const bico = por(bicoDeBunsen(), BICO), fio = por(fioNiquelCromo(), DESCANSO);
+  bico.manga.position.copy(BICO); f.scene.add(bico.manga);
+  por(descanso(DESCANSO.y), [DESCANSO.x, 0, DESCANSO.z]); fio.grupo.rotation.y = Math.PI; // em repouso, o cabo fica para a direita
+  const LONGE = new THREE.Vector3(37, 0, -8), PERTO = new THREE.Vector3(5.2, 0, -6), VLONGE = new THREE.Vector3(27, 0, -13), VPERTO = new THREE.Vector3(0.3, 0, -0.5);
+  const esp = por(espectroscopio(), LONGE), vid = por(vidroAzul(), VLONGE);
 
-  // ---------------- bico de Bunsen + lupa presa à chama ----------------
-  const bunsen = por(bicoDeBunsen(), [X_BUNSEN, 0, Z_BUNSEN]);
-  const rotBunsen = reg('bunsen', rotulo(bunsen.grupo, new THREE.Vector3(0, 24, 0), 'cima'));
-  const lupa = painelPreso(bunsen.grupo, [0, 19, 0]);
-  f.raioFixo.add('bunsen-ar');
+  // ---------------- estantes: cada tubo é um alvo ----------------
+  const boca: Record<string, THREE.Vector3> = {};
+  for (const e of [E1, E2]) {
+    const est = estanteTubos(e.nomes), alvos: Record<string, THREE.Object3D> = {};
+    e.ids.forEach((id, i) => {
+      est.setTubo(i, id === 'cu' ? '#5cc3d6' : '#dfeaf6', id === 'cu' ? 0.8 : 0.5);
+      const x = (i - (e.ids.length - 1) / 2) * 4, m = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 13, 10), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
+      m.position.set(x, 7, 0); est.grupo.add(m); alvos[`tubo-${id}`] = m; boca[id] = new THREE.Vector3(e.x + x, 4.6, Z_EST);
+    });
+    por({ grupo: est.grupo, alvos }, [e.x, 0, Z_EST]);
+  }
+  const chamaEm = BICO.clone().add(ARGOLA);
+  const rotBico = reg('bunsen', f.rotulo(bico.grupo, new THREE.Vector3(0, 0.6, 5), 'baixo')), rotFio = reg('fio', f.rotulo(fio.grupo, new THREE.Vector3(-7, 1.4, 0), 'cima'));
 
-  // ---------------- alça de níquel-cromo ----------------
-  const alca = por(alcaNiquelCromo(), [-34, 1.2, 10]);
-  const rotAlca = reg('alca', rotulo(alca.grupo, new THREE.Vector3(0, 5, 0), 'cima'));
-
-  // ---------------- vidro azul de cobalto ----------------
-  const cobalto = por(vidroAzulCobalto(), [-28, 0, 14]);
-
-  // ---------------- espectroscópio de mão ----------------
-  const espec = por(espectroscopioDeMao(), [18, 0, 12]);
-  const rotEspec = reg('espec', rotulo(espec.grupo, new THREE.Vector3(0, 8, 0), 'cima'));
-
-  // ---------------- estante de amostras (7 padrões + 3 desafios) ----------------
-  const estPadroes = estanteTubos(['Na', 'K', 'Li', 'Ca', 'Sr', 'Ba', 'Cu']);
-  ['#dbeafe', '#e0e7ff', '#fce7f3', '#fef3c7', '#fee2e2', '#dcfce7', '#bae6fd'].forEach((c, i) => estPadroes.setTubo(i, c, 0.48));
-  const estDesafios = estanteTubos(['A', 'B', 'M']);
-  ['#fee2e2', '#fee2e2', '#fef9c3'].forEach((c, i) => estDesafios.setTubo(i, c, 0.5));
-  estDesafios.grupo.position.x = 24;
-  estPadroes.grupo.add(estDesafios.grupo);
-  estPadroes.alvos = { estante: estPadroes.grupo };
-  por(estPadroes, [44, 0, -2]);
-
-  // ---------------- resíduos ----------------
+  // ---------------- gestos ----------------
+  let e0: EstadoCena | null = null, mexendo = false, arrastando = false;
+  let aoLevar: (a: string) => void = () => {}, aoGirar: (a: number) => void = () => {}, aoPuxar: (o: 'espectroscopio' | 'vidro' | 'tubo') => void = () => {};
+  const ray = new THREE.Raycaster(), plano = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), tela = (p: THREE.Vector3) => { const r = container.querySelector('canvas')!.getBoundingClientRect(), q = p.clone().project(f.camera); return { x: r.left + ((q.x + 1) / 2) * r.width, y: r.top + ((1 - q.y) / 2) * r.height }; };
+  /** o fio segue o dedo e gruda no alvo mais perto ao soltar */
+  const pegarFio = (): GestoDeObjeto => {
+    let p = { x: 0, y: 0 };
+    const ate = (x: number, y: number) => Object.entries({ chama: chamaEm, ...Object.fromEntries(Object.entries(boca).map(([k, b]) => [k, b.clone().setY(13)])) }).map(([k, q]) => { const s = tela(q); return { k, d: Math.hypot(s.x - x, s.y - y) }; }).sort((a, b) => a.d - b.d)[0];
+    return {
+      down(e) { p = { x: e.clientX, y: e.clientY }; },
+      move(e) {
+        if (mexendo) return;
+        arrastando = true; p = { x: e.clientX, y: e.clientY };
+        const r = container.querySelector('canvas')!.getBoundingClientRect(), n = new THREE.Vector2(((p.x - r.left) / r.width) * 2 - 1, 1 - ((p.y - r.top) / r.height) * 2);
+        ray.setFromCamera(n, f.camera); plano.constant = -5; const q = ray.ray.intersectPlane(plano, new THREE.Vector3());
+        if (q) { fio.grupo.position.set(q.x, Math.max(1.6, q.y), 5); fio.grupo.rotation.set(0, 0.2, -0.5); }
+      },
+      up() {
+        arrastando = false;
+        const a = ate(p.x, p.y);
+        if (a.d < (mobile() ? 46 : 64)) aoLevar(a.k);
+        if (e0) void mover(e0.lugar); // se o motor recusou, volta para onde estava
+      },
+    };
+  };
+  const puxar = (o: 'espectroscopio' | 'vidro' | 'tubo'): GestoDeObjeto => { let x = { x: 0, y: 0 }, fez = false; return { down: (e) => { x = { x: e.clientX, y: e.clientY }; fez = false; }, move: (e) => { if (!fez && Math.hypot(e.clientX - x.x, e.clientY - x.y) > 34) { fez = true; aoPuxar(o); } }, up() {} }; };
   const res = residuos({
-    bombonas: [
-      { tipo: 'metais pesados', id: 'metais', x: 96, cor: '#7a5bb0' },
-      { tipo: 'ácidos/bases aquosos', id: 'aquoso', x: 112, cor: '#2f7bbf' },
-    ],
-    pia: { dados: dados.cena.pia, pos: new THREE.Vector3(134, 0, 14) },
+    bombonas: [{ tipo: 'metais pesados', id: 'metais', x: 66, cor: '#7a5bb0' }, { tipo: 'ácidos/bases aquosos', id: 'aquosos', x: 88, cor: '#2f7bbf' }], pia: { dados: dados.cena.pia, pos: new THREE.Vector3(112, 0, 10) }, alcance: 20,
+    gestos: { fio: pegarFio(), anel: { ...gestoTorneira(() => e0?.ar ?? 0, (a) => aoGirar(a)), up() {} }, espectroscopio: puxar('espectroscopio'), vidro: puxar('vidro'), ...Object.fromEntries(Object.keys(boca).map((k) => [`tubo-${k}`, puxar('tubo')])) },
   });
+  const bq = bequer({ diametro_mm: 70, altura_max_mm: 95, parede_min_mm: 1.2 }); bq.setNivel(0.45); bq.setCor('#a9dfe6', 0.6);
+  por({ grupo: bq.grupo, alvos: { 'res-sais': bq.grupo } } as any, [56, 0, 16]);
 
   // ---------------- quadros e câmera ----------------
-  const QX = [-64, -14, 34, 82];
-  dados.quadros.itens.forEach((q, i) => {
-    f.adicionarPeca(quadroNaParede({ titulo: q.titulo, texto: q.texto, largura: 36, altura: 24, posicao: [QX[i], 62], alvo: q.alvo, tipo: i % 2 ? 'branco' : 'negro' }));
-  });
-
-  f.registrarVisao('geral', () => (mobile() ? V([6, 72, 180], [6, 24, -6]) : V([14, 68, 174], [14, 26, -6])));
-  f.registrarVisao('quadros', () => (mobile() ? V([8, 74, 180], [8, 56, -40]) : V([8, 66, 162], [8, 56, -40])));
-  f.controls.maxDistance = 380;
+  dados.quadros.itens.forEach((q, i) => f.adicionarPeca(quadroNaParede({ titulo: q.titulo, texto: q.curto, largura: 34, altura: 24, posicao: [-34 + i * 40, 72], alvo: q.alvo, tipo: i % 2 ? 'branco' : 'negro' })));
+  f.registrarVisao('geral', () => (mobile() ? V([18, 72, 200], [18, 26, -6]) : V([22, 74, 176], [22, 30, -8])));
+  f.registrarVisao('quadros', () => (mobile() ? V([26, 84, 195], [26, 68, -40]) : V([26, 78, 146], [26, 67, -40])));
+  f.registrarVisao('bancada', () => (mobile() ? V([21, 38, 82], [21, 11, 2]) : V([10, 34, 67], [10, 13.5, 0])));
+  f.registrarVisao('bico', () => (mobile() ? V([4, 28, 50], [2, 13, -6]) : V([-1, 25, 42], [-4.5, 14, -6])));
+  f.registrarVisao('chama', () => (mobile() ? V([4, 28, 44], [4, 20, -6]) : V([-1, 27, 38], [-3.5, 19.5, -6])));
+  f.registrarVisao('fim', () => (mobile() ? V([76, 46, 116], [76, 8, 2]) : V([68, 46, 92], [68, 10, 2])));
+  f.controls.maxDistance = 400;
   f.iniciarCamera();
+  f.aoQuadro((dt) => bico.animar(dt));
 
-  // ---------------- alvos de posição suave ----------------
-  let est0: EstadoCena | null = null;
-  const posAlcaAlvo = new THREE.Vector3(-34, 1.2, 10);
-  const posEspecAlvo = new THREE.Vector3(18, 0, 12);
-  const posCobAlvo = new THREE.Vector3(-28, 0, 14);
-
-  f.aoQuadro((dt) => {
-    if (!est0) return;
-    bunsen.animar(dt, est0.gasLigado);
-    const k = Math.min(1, dt * 7);
-    alca.grupo.position.lerp(posAlcaAlvo, k);
-    espec.grupo.position.lerp(posEspecAlvo, k);
-    cobalto.grupo.position.lerp(posCobAlvo, k);
-  });
-
+  // ---------------- movimento do fio ----------------
+  let onde: Lugar = 'descanso', vez = 0;
+  const pose = (l: Lugar) => (l === 'chama' ? { p: chamaEm, z: 0, y: 0.45 } : l === 'descanso' ? { p: DESCANSO, z: 0, y: Math.PI } : { p: boca[l], z: -Math.PI / 2, y: 0 });
+  /** sobe, atravessa por cima e desce no lugar */
+  async function mover(l: Lugar) {
+    const minha = ++vez, g = fio.grupo, de = g.position.clone(), rz = g.rotation.z, ry = g.rotation.y, a = pose(l), alto = Math.max(de.y, a.p.y, 21);
+    onde = l; mexendo = true;
+    const c = new THREE.CatmullRomCurve3([de, new THREE.Vector3(de.x, alto, (de.z * 2 + a.p.z) / 3), new THREE.Vector3(a.p.x, alto, (de.z + a.p.z * 2) / 3), a.p.clone()], false, 'centripetal');
+    await T(0.75, (u) => { if (minha !== vez || arrastando) return; const k = easeIO(u); g.position.copy(c.getPoint(k)); g.rotation.z = rz + (a.z - rz) * Math.min(1, k * 1.6); g.rotation.y = ry + (a.y - ry) * k; });
+    if (minha !== vez) return;
+    mexendo = false; g.position.copy(a.p); if (e0) pintar(e0);
+  }
+  const visto = { e: 0, v: 0 };
+  const deslizar = (o: THREE.Object3D, ate: THREE.Vector3, q: 'e' | 'v') => { const n = ++visto[q], de = o.position.clone(); if (de.distanceTo(ate) < 0.1) return; void T(0.7, (u) => { if (n === visto[q]) o.position.lerpVectors(de, ate, easeIO(u)); }); };
+  function pintar(e: EstadoCena) {
+    bico.setChama(e.gas, e.cor, e.forca, e.vidro); fio.setGota(e.molhado && e.lugar !== 'chama' ? '#e8f2ff' : null); fio.setBrasa(e.gas && e.lugar === 'chama' ? 1.4 : 0);
+  }
   function aplicar(e: EstadoCena) {
-    est0 = e;
-    bunsen.setAr(e.ar);
-    bunsen.setChama(e.gasLigado, e.corChamaHex, e.ar);
-
-    // Posição da alça: na chama, no HCl ou em descanso
-    if (e.alcaNaChama) {
-      posAlcaAlvo.set(X_BUNSEN - 10.6, 18.8, Z_BUNSEN);
-    } else if (e.molhadaHcl) {
-      posAlcaAlvo.set(-56, 12.5, 4);
-    } else {
-      posAlcaAlvo.set(-34, 1.2, 10);
-    }
-    alca.setGota(Boolean(e.molhadaHcl || e.amostraRotulo), e.amostraRotulo ? '#f8fafc' : '#bae6fd');
-
-    // Espectroscópio: apontado para a chama ou repousando
-    if (e.espectroscopioApontado) {
-      posEspecAlvo.set(X_BUNSEN + 16, 16.5, Z_BUNSEN);
-    } else {
-      posEspecAlvo.set(18, 0, 12);
-    }
-
-    // Vidro azul de cobalto: na frente da chama ou ao lado
-    if (e.vidroCobalto) {
-      posCobAlvo.set(X_BUNSEN, 14, Z_BUNSEN + 6.5);
-    } else {
-      posCobAlvo.set(-28, 0, 14);
-    }
-
-    setRot(rotBunsen, e.gasLigado ? (e.ar >= 0.7 ? 'chama <b>azul</b>' : 'chama <b>amarela</b> (pouco ar)') : 'gás fechado');
-    setRot(rotAlca, e.amostraRotulo ? `alça: <b>${e.amostraRotulo}</b>` : e.alcaSuja ? 'alça <b>suja (Na⁺)</b>' : 'alça <b>limpa</b>');
-    setRot(rotEspec, e.espectroscopioApontado ? 'espectroscópio <b>apontado</b>' : '');
-    res.setNiveis(e.niveisBombonas);
+    const a = e0; e0 = e;
+    bico.setAr(e.ar);
+    if (e.lugar !== onde) void mover(e.lugar);
+    // a cor nova só aparece quando o fio chega
+    if (!mexendo || !e.gas) pintar(e);
+    if (!a || a.espectro !== e.espectro) deslizar(esp.grupo, e.espectro ? PERTO : LONGE, 'e');
+    if (!a || a.vidro !== e.vidro) deslizar(vid.grupo, e.vidro ? VPERTO : VLONGE, 'v');
+    setRot(rotBico, e.rotBico); setRot(rotFio, e.rotFio);
+    bq.grupo.visible = e.sobras; res.setNiveis(e.niveisBombonas);
   }
 
   return {
     ...comum.api,
-    ancoraLupa: lupa.ancora,
-    mostrarLupa: (v: boolean) => { lupa.obj.visible = v; },
     aplicar,
+    aoLevar(cb: typeof aoLevar) { aoLevar = cb; }, aoGirar(cb: typeof aoGirar) { aoGirar = cb; }, aoPuxar(cb: typeof aoPuxar) { aoPuxar = cb; },
   };
 }
-
 export type CenaChama = ReturnType<typeof criarCenaChama>;

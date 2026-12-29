@@ -1,69 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import {
-  ELEMENTOS,
-  composicaoAmostra,
-  corDaChama,
-  curvaEspectro,
-  elemento,
-  energiaFoton,
-  intensidadeEm,
-  transmitanciaCobalto,
-} from './espectro-chama';
+import d from '../../data/lab/teste-de-chama.json';
+import { ELEMENTOS, chama, composicao, cromaticidade, energiaFoton, limpar, picos, suja, transmitancia } from './espectro-chama';
 
-describe('E = hc/λ (contas de conferência do briefing)', () => {
-  it('589,59 nm (Na I) → 3,369×10⁻¹⁹ J e 2,103 eV', () => {
-    const e = energiaFoton(589.59);
-    expect(e.joules).toBeCloseTo(3.369e-19, 22);
-    expect(e.ev).toBeCloseTo(2.103, 3);
+const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+
+describe('espectro da chama', () => {
+  it('E = hc/λ nas linhas do sódio e do lítio', () => {
+    expect(energiaFoton(589.59).J).toBeCloseTo(3.369e-19, 22);
+    expect(energiaFoton(589.59).eV).toBeCloseTo(2.103, 3);
+    expect(energiaFoton(670.78).eV).toBeCloseTo(1.848, 3);
   });
-
-  it('670,78 nm (Li I) → 2,961×10⁻¹⁹ J e 1,848 eV', () => {
-    const e = energiaFoton(670.78);
-    expect(e.joules).toBeCloseTo(2.961e-19, 22);
-    expect(e.ev).toBeCloseTo(1.848, 3);
-  });
-
-  it('comprimento de onda menor tem energia maior (Ba 553,55 nm > Li 670,78 nm)', () => {
-    expect(energiaFoton(553.55).ev).toBeGreaterThan(energiaFoton(670.78).ev);
-  });
-});
-
-describe('espectro atômico × faixas moleculares', () => {
-  it('Li, Na e K têm só linhas atômicas; Ca, Sr, Ba e Cu têm também faixas moleculares', () => {
-    for (const id of ['li', 'na', 'k'] as const) {
-      expect(elemento(id).faixas.length).toBe(0);
+  it('as faixas da tabela 2 dão as cores medidas da tabela 3 do artigo', () => {
+    const ref = d.cores_do_artigo as unknown as Record<string, number[]>;
+    for (const e of ELEMENTOS) for (const f of e.faixas) {
+      const [x, y] = cromaticidade(f.picos.map(([nm, I]) => ({ nm, I, tipo: 'faixa' as const })));
+      expect(Math.hypot(x - ref[f.especie][0], y - ref[f.especie][1]), f.especie).toBeLessThan(0.13);
     }
-    for (const id of ['ca', 'sr', 'ba', 'cu'] as const) {
-      expect(elemento(id).faixas.length).toBeGreaterThan(0);
+    for (const [id, k] of [['k', 'K'], ['na', 'Na']] as const) {
+      const [x, y] = cromaticidade(picos({ [id]: 1 }));
+      expect(Math.hypot(x - ref[k][0], y - ref[k][1]), k).toBeLessThan(0.02);
     }
-    expect(ELEMENTOS).toHaveLength(7);
   });
-
-  it('Li e Sr se distinguem no espectroscópio (Sr tem 460,73 nm e faixas largas; Li só 670,78 e 610,36 nm)', () => {
-    const li461 = intensidadeEm(460.73, { elementos: composicaoAmostra('vermelha-a') });
-    const sr461 = intensidadeEm(460.73, { elementos: composicaoAmostra('vermelha-b') });
-    expect(sr461).toBeGreaterThan(20);
-    expect(li461).toBeLessThan(0.1);
+  it('pelo vidro azul, cálcio fica esverdeado e estrôncio violeta (Housecroft, p. 279)', () => {
+    const [r, g, b] = rgb(chama({ ca: 1 }, true).cor); expect(g).toBeGreaterThan(r); expect(g).toBeGreaterThan(b);
+    const s = rgb(chama({ sr: 1 }, true).cor); expect(s[2]).toBeGreaterThan(s[1]); expect(s[0]).toBeGreaterThan(s[1]);
   });
-
-  it('vidro azul de cobalto bloqueia o 589 nm do Na e preserva o violeta/vermelho extremo do K', () => {
-    expect(transmitanciaCobalto(589.59)).toBeLessThan(0.05);
-    expect(transmitanciaCobalto(404.41)).toBeGreaterThan(0.7);
-    expect(transmitanciaCobalto(766.49)).toBeGreaterThan(0.6);
-
-    const mistura = composicaoAmostra('mistura-na-k');
-    const semFiltroNa = intensidadeEm(589.59, { elementos: mistura, cobalto: false });
-    const comFiltroNa = intensidadeEm(589.59, { elementos: mistura, cobalto: true });
-    const comFiltroK = intensidadeEm(766.49, { elementos: mistura, cobalto: true });
-    expect(semFiltroNa).toBeGreaterThan(comFiltroK);
-    expect(comFiltroNa).toBeLessThan(comFiltroK * 0.25);
+  it('o vidro corta o sódio muito mais que o potássio', () => { expect(transmitancia(767) / transmitancia(589)).toBeGreaterThan(1000); });
+  it('na mistura, o olho vê o sódio; com o vidro, o potássio', () => {
+    const m = composicao('M'), d2 = (a: string, b: string) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));
+    expect(d2(chama(m).cor, chama({ na: 1 }).cor)).toBeLessThan(20);
+    expect(d2(chama(m, true).cor, chama({ k: 1 }, true).cor)).toBeLessThan(40);
   });
-
-  it('gera curva 380–780 nm e cores hex válidas para todos os elementos', () => {
-    for (const el of ELEMENTOS) {
-      const c = corDaChama({ elementos: [{ id: el.id, peso: 1 }] });
-      expect(c).toMatch(/^#[0-9a-f]{6}$/);
-    }
-    expect(curvaEspectro({ elementos: [{ id: 'na', peso: 1 }] }).length).toBe(201);
+  it('lítio e estrôncio quase têm a mesma cor', () => { const a = rgb(chama({ li: 1 }).cor), b = rgb(chama({ sr: 1 }).cor); expect(Math.hypot(...a.map((v, i) => v - b[i]))).toBeLessThan(60); });
+  it('o sódio só some na segunda limpeza; os outros, na primeira', () => {
+    expect(suja(limpar({ na: 1 }))).toBe(true); expect(suja(limpar(limpar({ na: 1 })))).toBe(false); expect(suja(limpar({ ba: 1 }))).toBe(false);
   });
 });

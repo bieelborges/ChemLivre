@@ -1,381 +1,231 @@
 // ============================================================
-// teste-de-chama.svelte.ts — MOTOR da bancada Teste de chama e espectros de linhas (Química Geral).
-// Química e óptica em src/lab/modelos/espectro-chama.ts; números em src/data/lab/teste-de-chama.json.
+// teste-de-chama.svelte.ts — o MOTOR do teste de chama: ajustar o bico, limpar o fio, levar gotas à chama, apontar o
+// espectroscópio e casar o que se viu com os padrões. Modelo em src/lab/modelos/espectro-chama.ts.
 // ============================================================
 import d from '../../data/lab/teste-de-chama.json';
 import { MotorBancada, type Etapa, type Mensagem } from './base.svelte';
-import {
-  composicaoAmostra,
-  corDaChama,
-  curvaEspectro,
-  elemento,
-  energiaFoton,
-  type IdAmostra,
-  type IdElemento,
-} from '../modelos/espectro-chama';
+import { chama, chamaAzul, composicao, elemento, limpar, notavel, somar, suja, type IdAmostra, type IdElemento, type Mistura } from '../modelos/espectro-chama';
 
 export const SIM = d.simulacao;
-
-export interface AmostraInfo {
-  id: IdAmostra;
-  rotulo: string;
-  subtitulo: string;
-  desafio?: boolean;
-}
-
-export const AMOSTRAS: AmostraInfo[] = [
-  { id: 'na', rotulo: 'NaCl', subtitulo: 'Sódio (padrão)' },
-  { id: 'k', rotulo: 'KCl', subtitulo: 'Potássio (padrão)' },
-  { id: 'li', rotulo: 'LiCl', subtitulo: 'Lítio (padrão)' },
-  { id: 'ca', rotulo: 'CaCl₂', subtitulo: 'Cálcio (padrão)' },
-  { id: 'sr', rotulo: 'SrCl₂', subtitulo: 'Estrôncio (padrão)' },
-  { id: 'ba', rotulo: 'BaCl₂', subtitulo: 'Bário (padrão)' },
-  { id: 'cu', rotulo: 'CuCl₂', subtitulo: 'Cobre (padrão)' },
-  { id: 'vermelha-a', rotulo: 'Vermelha A', subtitulo: 'Incógnita 1', desafio: true },
-  { id: 'vermelha-b', rotulo: 'Vermelha B', subtitulo: 'Incógnita 2', desafio: true },
-  { id: 'mistura-na-k', rotulo: 'Mistura M', subtitulo: 'Desafio Na + K', desafio: true },
-];
-
+export type Incognita = 'A' | 'B' | 'M';
+export type Lugar = 'descanso' | 'hcl' | 'chama' | IdAmostra;
+export const PADROES: IdElemento[] = ['li', 'na', 'k', 'ca', 'sr', 'ba', 'cu'];
+export const INCOGNITAS: Incognita[] = ['A', 'B', 'M'];
+export const nomeDe = (a: IdAmostra) => (a === 'A' || a === 'B' || a === 'M' ? `amostra ${a}` : elemento(a).sal);
 export const ETAPAS: Etapa[] = [
-  { id: 'fichas', titulo: 'Segurança', instrucao: 'Leia as fichas e confirme óculos, jaleco e luvas. HCl 6 mol/L é corrosivo, BaCl₂ é tóxico e o bico usa gás inflamável.' },
-  { id: 'chama', titulo: 'Ajustar a chama', instrucao: 'Acenda o bico de Bunsen e abra o anel de ar até a chama ficar azul não luminosa.' },
-  { id: 'limpar', titulo: 'Limpar a alça', instrucao: 'Mergulhe a alça de níquel-cromo no HCl e flambe na chama até sumir o brilho amarelo de sódio.' },
-  { id: 'ensaio', titulo: 'Ensaio e espectroscópio', instrucao: 'Molhe a alça num padrão, leve à borda da chama e aponte o espectroscópio para ver as linhas (e faixas em Ca, Sr, Ba ou Cu). Faça ao menos dois padrões.' },
-  { id: 'vermelhas', titulo: 'Duas chamas vermelhas', instrucao: 'Teste Vermelha A e Vermelha B com o espectroscópio e identifique qual é Li⁺ e qual é Sr²⁺.' },
-  { id: 'mistura', titulo: 'Mistura Na + K', instrucao: 'Teste a Mistura M na chama. Use o vidro azul de cobalto ou o espectroscópio para provar que há K⁺ escondido sob o Na⁺.' },
-  { id: 'encerrar', titulo: 'Fechar gás e descartar', instrucao: 'Feche o gás do bico de Bunsen e leve os resíduos de sais/HCl à bombona de metais pesados (nunca à pia).' },
+  { id: 'fichas', titulo: 'Segurança', instrucao: 'Leia as fichas: HCl 6 mol/L queima, sal de bário é tóxico. Óculos, luvas e cabelo preso perto do fogo.' },
+  { id: 'chama', titulo: 'Chama azul', instrucao: 'Acenda o bico e gire o anel até entrar ar suficiente. A chama amarela brilha sozinha e esconde a cor do sal.' },
+  { id: 'limpar', titulo: 'Limpar o fio', instrucao: 'Fio no HCl, fio na chama. Repita até a chama não mudar de cor.' },
+  { id: 'padroes', titulo: 'Conhecer dois padrões', instrucao: 'Aponte o espectroscópio e teste um metal do grupo 1 e um entre Ca, Sr, Ba e Cu. Limpe o fio entre um e outro.' },
+  { id: 'vermelhas', titulo: 'Duas chamas vermelhas', instrucao: 'Leve as amostras A e B à chama. É o mesmo metal? Dê o seu palpite.' },
+  { id: 'linhas', titulo: 'Casar as linhas', instrucao: 'Compare o espectro de cada amostra com os padrões e toque no que casa.' },
+  { id: 'mistura', titulo: 'O metal escondido', instrucao: 'A amostra M tem dois metais. A olho nu só se vê um: use o vidro azul ou o espectroscópio.' },
+  { id: 'residuos', titulo: 'Fechar e recolher', instrucao: 'Feche o gás e leve as sobras ao destino certo: há bário e cobre nelas.' },
 ];
-
-export const TRATAMENTOS = [
-  { id: 'metais', nome: 'Metais pesados' },
-  { id: 'aquoso', nome: 'Ácidos/bases aquosos' },
-  { id: 'pia', nome: 'Direto na pia' },
-] as const;
-
 export const NOMES_ERROS: Record<string, string> = {
-  alcaSuja: 'alça sem limpar no HCl (o sódio residual deixou tudo amarelo)',
-  chamaAmarela: 'chama amarela com entrada de ar fechada (a fuligem escondeu a cor)',
-  chuteVermelho: 'tentou distinguir Li e Sr só pela cor, sem usar o espectroscópio',
-  frascoPerto: 'aproximou o frasco de reagente direto da chama',
-  pia: 'sais de bário/cobre descartados na pia',
+  suja: 'fio sujo na leitura (o resto anterior entrou na cor)', amarela: 'chama amarela (a fuligem escondeu o sal)', chute: 'resposta sem olhar as linhas', tubo: 'tubo levado para perto da chama', destino: 'sobras no destino errado',
 };
-
-export interface RegistroEnsaio {
-  amostra: IdAmostra;
-  rotulo: string;
-  corHex: string;
-  cobalto: boolean;
-  espectroscopio: boolean;
-  lambdaPrincipalNm: number | null;
-  energiaEv: number | null;
-}
+export const DESTINOS = [{ id: 'metais', nome: 'Metais pesados' }, { id: 'aquosos', nome: 'Aquosos' }, { id: 'pia', nome: 'Pia' }] as const;
+export interface Visto { cor: string; vidro: string | null; espectro: boolean; suja: boolean }
 
 export class BancadaChama extends MotorBancada {
   protected readonly etapas = ETAPAS;
 
   fichasLidas = $state(false);
-  gasLigado = $state(false);
-  /** abertura do anel de ar do bico de Bunsen (0 = fechado/amarela, 1 = aberto/azul) */
-  ar = $state(0.15);
-  /** alça começa com traço de sódio até passar por HCl + chama */
-  alcaSuja = $state(true);
-  molhadaHcl = $state(false);
-  amostraNaAlca = $state<IdAmostra | null>(null);
-  alcaNaChama = $state(false);
-  espectroscopioApontado = $state(false);
-  vidroCobalto = $state(false);
-
-  /** amostras já observadas com chama azul + alça limpa + espectroscópio */
-  observadasEspectro = $state<IdAmostra[]>([]);
-  /** amostras já vistas na chama */
-  testadas = $state<IdAmostra[]>([]);
-  registros = $state<RegistroEnsaio[]>([]);
-
-  vermelhasResolvidas = $state(false);
-  misturaResolvida = $state(false);
-  destino = $state<string | null>(null);
+  gas = $state(false);
+  /** abertura do anel de ar, 0 a 1 */
+  ar = $state(SIM.ar_inicial);
+  lugar = $state<Lugar>('descanso');
+  acido = $state(false);
+  carga = $state<IdAmostra | null>(null);
+  /** o que ficou grudado no fio: começa com o sódio dos dedos */
+  resto = $state<Mistura>({ na: 1 });
+  espectro = $state(false);
+  vidro = $state(false);
+  vistos = $state<Partial<Record<IdAmostra, Visto>>>({});
+  palpite = $state<'mesmo' | 'outro' | null>(null);
+  respostas = $state<Partial<Record<Incognita, IdElemento[]>>>({});
+  leituras = $state<Partial<Record<IdAmostra, number>>>({});
+  fora = $state(false);
   erros = $state<string[]>([]);
 
   // ---------- estado derivado ----------
-  get chamaAzul() { return this.gasLigado && this.ar >= SIM.ar_minimo_azul; }
-  get elementosAtivos() {
-    if (!this.gasLigado || !this.alcaNaChama) return [];
-    if (!this.amostraNaAlca) return [];
-    return composicaoAmostra(this.amostraNaAlca);
-  }
-  get entradaEspectro() {
-    const suja = this.alcaNaChama && this.alcaSuja;
-    return {
-      elementos: this.elementosAtivos,
-      cobalto: this.vidroCobalto,
-      ar: this.ar,
-      alcaSuja: suja,
-    };
-  }
-  get corChamaHex() {
-    if (!this.gasLigado) return '#1e293b';
-    return corDaChama(this.entradaEspectro);
-  }
-  get curvaAtual() {
-    if (!this.gasLigado) return [];
-    return curvaEspectro(this.entradaEspectro);
-  }
-  get padroesObservados() {
-    return this.observadasEspectro.filter((id) => !['vermelha-a', 'vermelha-b', 'mistura-na-k'].includes(id)).length;
-  }
+  get azul() { return this.gas && chamaAzul(this.ar); }
+  get suja() { return suja(this.resto); }
+  /** o que está queimando agora */
+  get emite(): Mistura { return this.gas && this.lugar === 'chama' ? somar(this.carga ? composicao(this.carga) : {}, notavel(this.resto)) : {}; }
+  get cor() { return chama(this.emite, this.vidro); }
+  get dominante(): IdAmostra | null { return this.lugar === 'chama' ? this.carga : null; }
+  resolvida(a: Incognita) { return Object.keys(composicao(a)).every((id) => this.respostas[a]?.includes(id as IdElemento)); }
+  get viuLinhas() { return (['li', 'na', 'k'] as const).some((a) => this.vistos[a]?.espectro); }
+  get viuFaixas() { return (['ca', 'sr', 'ba', 'cu'] as const).some((a) => this.vistos[a]?.espectro); }
 
   cumprida(id: string): boolean {
     switch (id) {
       case 'fichas': return this.fichasLidas;
-      case 'chama': return this.chamaAzul;
-      case 'limpar': return !this.alcaSuja;
-      case 'ensaio': return this.padroesObservados >= 2;
-      case 'vermelhas': return this.vermelhasResolvidas;
-      case 'mistura': return this.misturaResolvida;
-      case 'encerrar': return !this.gasLigado && this.destino === 'metais';
+      case 'chama': return this.azul;
+      case 'limpar': return !this.suja;
+      case 'padroes': return this.viuLinhas && this.viuFaixas;
+      case 'vermelhas': return this.palpite !== null;
+      case 'linhas': return this.resolvida('A') && this.resolvida('B');
+      case 'mistura': return this.resolvida('M');
+      case 'residuos': return this.fora && !this.gas;
       default: return false;
     }
   }
-
   private erro(id: string) { if (!this.erros.includes(id)) this.erros = [...this.erros, id]; }
   private avisar(tipo: Mensagem['tipo'], texto: string) { this.mensagem = { tipo, texto }; }
+  private nao(texto: string) { this.avisar('aviso', texto); return false; }
+  private feito(texto: string, tipo: Mensagem['tipo'] = 'certo') { this.avisar(tipo, texto); this.conferir(); return true; }
+  private get guiado() { return this.modo !== 'livre'; }
 
-  // ---------- ações ----------
-  lerFichas() {
-    this.fichasLidas = true;
-    this.avisar('certo', 'EPI confirmado. Agora acenda o bico de Bunsen e abra a entrada de ar.');
-    this.conferir();
+  lerFichas() { this.fichasLidas = true; this.conferir(); }
+
+  // ---------- bico ----------
+  acender(): boolean {
+    if (!this.fichasLidas) return this.nao('Antes, leia as fichas.');
+    if (this.gas) {
+      if (this.guiado && this.atual.id !== 'residuos') return this.nao('Ainda vamos usar a chama.');
+      if (this.lugar === 'chama') this.pousar();
+      this.gas = false;
+      return this.feito('Gás fechado.');
+    }
+    if (this.fora) return this.nao('O experimento terminou: deixe o gás fechado.');
+    this.gas = true;
+    return this.feito(this.azul ? 'Chama azul.' : 'Acesa, mas amarela: falta ar. Gire o anel.', this.azul ? 'certo' : 'aviso');
+  }
+  girarAr(v: number) {
+    const antes = this.azul;
+    this.ar = Math.min(1, Math.max(0, v));
+    if (this.azul && !antes) this.feito('Azul e quase sem brilho: agora qualquer cor é do sal.');
+    else if (antes && !this.azul) this.avisar('aviso', 'Sem ar, a fuligem quente brilha em amarelo.');
+    if (this.azul) this.anotar();
   }
 
-  ligarGas(on: boolean) {
-    this.gasLigado = on;
-    if (!on) {
-      this.alcaNaChama = false;
-      this.avisar('info', 'Gás fechado. Chama apagada.');
-    } else if (this.ar < SIM.ar_minimo_azul) {
-      this.avisar('aviso', 'Bico aceso, mas a chama está amarela (falta oxigênio). Abra o anel de ar.');
-    } else {
-      this.avisar('certo', 'Chama azul não luminosa pronta.');
+  // ---------- fio ----------
+  /** ao sair da chama ou trocar de líquido, o que estava na argola vira resto */
+  private assentar() {
+    if (this.carga) { const m = somar(this.resto, composicao(this.carga)); this.resto = Object.fromEntries(Object.entries(m).map(([k, q]) => [k, Math.min(1, q!)])) as Mistura; }
+    this.carga = null;
+  }
+  private pousar() { this.assentar(); this.lugar = 'descanso'; }
+  molhar(em: 'hcl' | IdAmostra): boolean {
+    if (!this.fichasLidas) return this.nao('Antes, leia as fichas.');
+    if (this.guiado && !this.azul) return this.nao('Antes, deixe a chama azul.');
+    if (em === 'hcl') {
+      this.assentar();
+      this.acido = true; this.lugar = 'hcl';
+      return this.feito('O HCl leva o que grudou no fio. Agora, chama.');
     }
-    this.conferir();
+    if (this.guiado) {
+      if (this.suja || this.carga) return this.nao(this.carga ? `O fio já tem ${nomeDe(this.carga)}. ${this.lugar === 'chama' ? 'Limpe antes de trocar.' : 'Leve à chama.'}` : 'Fio sujo. Primeiro HCl e chama.');
+      const vez = ETAPAS.findIndex((e) => e.id === (em === 'M' ? 'mistura' : 'vermelhas'));
+      if ((em === 'A' || em === 'B' || em === 'M') && this.etapa < vez) return this.nao('Essa é um desafio: primeiro conheça os padrões.');
+    }
+    this.assentar();
+    this.acido = false; this.carga = em; this.lugar = em;
+    return this.feito(`Uma gota de ${nomeDe(em)} na argola.`);
+  }
+  levar(): boolean {
+    if (!this.gas) return this.nao('O bico está apagado.');
+    if (this.guiado && !this.azul) return this.nao('Chama amarela esconde a cor. Abra o ar.');
+    if (this.lugar === 'chama') return this.nao(this.carga ? 'Já está na chama.' : 'O fio já está na chama. Para limpar mais, volte ao HCl.');
+    this.lugar = 'chama';
+    if (this.carga) return this.anotar();
+    if (this.acido) {
+      this.acido = false; this.resto = limpar(this.resto);
+      return this.suja ? this.feito('Ainda amarelo: o sódio insiste. HCl de novo.', 'aviso') : this.feito('A chama não mudou de cor. Fio limpo.');
+    }
+    return this.suja ? this.feito('Colorida, sem amostra nenhuma: é resto no fio. Mergulhe no HCl.', 'aviso') : this.feito('Fio limpo, chama azul.');
+  }
+  /** guarda o que está à vista agora: cor a olho, cor pelo vidro e se houve espectro */
+  private anotar(): boolean {
+    const a = this.carga;
+    if (!a || this.lugar !== 'chama' || !this.gas) return true;
+    if (!this.azul) { this.erro('amarela'); return this.feito('Só se vê o amarelo da fuligem. Abra o ar.', 'aviso'); }
+    if (this.suja) this.erro('suja');
+    const v = this.vistos[a];
+    this.vistos = { ...this.vistos, [a]: { cor: chama(this.emite).cor, vidro: this.vidro ? chama(this.emite, true).cor : (v?.vidro ?? null), espectro: this.espectro || !!v?.espectro, suja: this.suja } };
+    if (this.suja) return this.feito('O fio estava sujo: a cor é da amostra mais o resto.', 'aviso');
+    return this.feito(this.falar(a));
+  }
+  private falar(a: IdAmostra): string {
+    if (a === 'M') return this.vidro ? 'Sem o amarelo, aparece um lilás rosado. Quem estava escondido?' : this.espectro ? 'Uma linha no amarelo e um par no vermelho extremo.' : 'Amarelo forte. Será só sódio?';
+    if (a === 'A' || a === 'B') return this.espectro && (this.palpite || !this.guiado) ? (a === 'A' ? 'Vermelho com linhas finas.' : 'Vermelho com faixas largas e uma linha azul.') : 'Chama vermelha.';
+    const e = elemento(a);
+    return `${e.sal}: ${this.vidro ? `chama ${e.cor_nome} a olho nu; pelo vidro, muda` : `chama ${e.cor_nome}`}${this.espectro ? (e.faixas.length ? ', com faixas largas' : ', só linhas finas') : ''}.`;
   }
 
-  ajustarAr(valor: number) {
-    this.ar = Math.max(0, Math.min(1, valor));
-    if (this.gasLigado && this.ar >= SIM.ar_minimo_azul) {
-      this.avisar('certo', 'Entrada de ar aberta: chama azul não luminosa pronta para o teste.');
+  // ---------- olhar ----------
+  apontar(): boolean {
+    if (!this.fichasLidas) return this.nao('Antes, leia as fichas.');
+    this.espectro = !this.espectro;
+    if (this.espectro && this.carga && this.lugar === 'chama') return this.anotar();
+    return this.feito(this.espectro ? 'Fenda apontada para a chama.' : 'Espectroscópio de lado.');
+  }
+  porVidro(): boolean {
+    if (!this.fichasLidas) return this.nao('Antes, leia as fichas.');
+    this.vidro = !this.vidro;
+    if (this.vidro && this.carga && this.lugar === 'chama') return this.anotar();
+    return this.feito(this.vidro ? 'Vidro azul na frente da chama.' : 'Vidro de lado.');
+  }
+  ler(nm: number) { if (this.dominante) this.leituras = { ...this.leituras, [this.dominante]: nm }; }
+
+  // ---------- respostas ----------
+  prever(p: 'mesmo' | 'outro'): boolean {
+    if (!this.vistos.A || !this.vistos.B) return this.nao('Leve A e B à chama antes de responder.');
+    if (this.palpite) return this.nao('Palpite já guardado.');
+    this.palpite = p;
+    return this.feito('Palpite guardado. As linhas vão dizer.');
+  }
+  casar(a: Incognita, id: IdElemento): boolean {
+    const v = this.vistos[a];
+    if (!(v?.espectro || (a === 'M' && v?.vidro))) { this.erro('chute'); return this.nao(a === 'M' ? 'Só pela cor, não dá. Use o vidro azul ou o espectroscópio.' : 'Só pela cor, não dá: aponte o espectroscópio.'); }
+    if (this.respostas[a]?.includes(id)) return this.nao('Esse já está marcado.');
+    if (!(id in composicao(a))) {
+      const e = elemento(id), nm = e.faixas.length ? Math.max(...e.faixas[0].picos.filter((p) => p[1] === 100).map((p) => p[0])) : Math.round(e.linhas[0].nm);
+      return this.nao(`${e.simbolo} mostraria ${e.faixas.length ? 'uma faixa' : 'uma linha'} em ${nm} nm. Compare de novo.`);
     }
-    this.conferir();
+    this.respostas = { ...this.respostas, [a]: [...(this.respostas[a] ?? []), id] };
+    if (a === 'M') return this.feito(this.resolvida('M') ? 'Sódio e potássio. O amarelo escondia o lilás.' : `${elemento(id).simbolo} está lá. Falta um.`);
+    return this.feito(a === 'A' ? 'A é lítio: linha fina em 671 nm.' : 'B é estrôncio: faixas de SrOH e SrCl e a linha azul em 461 nm.');
   }
 
-  molharHcl() {
-    this.molhadaHcl = true;
-    this.amostraNaAlca = null;
-    this.alcaNaChama = false;
-    this.avisar('info', 'Alça mergulhada no HCl 6 mol/L. Agora leve à chama para volatilizar os resíduos.');
+  // ---------- fim ----------
+  aproximarTubo(): boolean { this.erro('tubo'); this.avisar('erro', 'O tubo fica na estante: perto do fogo ele espirra ou quebra. Só o fio vai à chama.'); return false; }
+  descartar(destino: string): boolean {
+    if (this.fora) return this.nao('Já foi recolhido.');
+    if (this.guiado && !this.resolvida('M')) return this.nao('Ainda vamos usar as soluções.');
+    if (destino !== 'metais') { this.erro('destino'); this.avisar('erro', destino === 'pia' ? 'Na pia, não: há bário, tóxico, e cobre, que mata a vida na água.' : 'Tem bário, estrôncio e cobre: vai na bombona de metais.'); return false; }
+    this.fora = true;
+    return this.feito(this.gas ? 'Sobras recolhidas. Falta fechar o gás.' : 'Sobras recolhidas e gás fechado.');
   }
 
-  flambarAlca() {
-    if (!this.gasLigado) {
-      this.avisar('aviso', 'Acenda o bico de Bunsen antes de flambar a alça.');
-      return;
-    }
-    this.alcaNaChama = true;
-    if (!this.molhadaHcl && this.alcaSuja) {
-      this.erro('alcaSuja');
-      this.avisar('erro', 'A alça ainda brilha amarelo de sódio! Mergulhe primeiro no HCl 6 mol/L para formar cloretos voláteis.');
-      return;
-    }
-    this.alcaSuja = false;
-    this.molhadaHcl = false;
-    this.amostraNaAlca = null;
-    this.avisar('certo', 'Alça limpa na chama: sem brilho amarelo residual.');
-    this.conferir();
+  recomecar() {
+    this.geracao++;
+    Object.assign(this, {
+      etapa: 0, ajudas: 0, ajudaVisivel: this.modo === 'tutorial', mensagem: null, fichasLidas: false, gas: false, ar: SIM.ar_inicial, lugar: 'descanso', acido: false, carga: null, resto: { na: 1 }, espectro: false, vidro: false, vistos: {}, palpite: null, respostas: {}, leituras: {}, fora: false, erros: [],
+    });
   }
 
-  molharAmostra(id: IdAmostra) {
-    if (this.amostraNaAlca && this.amostraNaAlca !== id && this.testadas.includes(this.amostraNaAlca)) {
-      // Trocar de amostra sem passar pelo HCl deixa traço de contaminação se a anterior tinha Na
-      if (this.amostraNaAlca === 'na' || this.amostraNaAlca === 'mistura-na-k') {
-        this.alcaSuja = true;
-      }
-    }
-    this.amostraNaAlca = id;
-    this.alcaNaChama = false;
-    const info = AMOSTRAS.find((a) => a.id === id)!;
-    this.avisar('info', `Alça molhada em ${info.rotulo}. Leve à borda externa da chama.`);
-  }
-
-  levarAChama() {
-    if (!this.gasLigado) {
-      this.avisar('aviso', 'Acenda o bico de Bunsen primeiro.');
-      return;
-    }
-    this.alcaNaChama = true;
-    if (!this.amostraNaAlca) {
-      this.flambarAlca();
-      return;
-    }
-    if (this.ar < SIM.ar_minimo_azul) {
-      this.erro('chamaAmarela');
-      this.avisar('erro', 'A chama amarela (ar fechado) mascara a emissão do metal. Abra o anel de ar.');
-      return;
-    }
-    if (this.alcaSuja) {
-      this.erro('alcaSuja');
-      this.avisar('erro', 'Alça contaminada com sódio! Tudo parece amarelo. Limpe a alça no HCl e flambe antes de testar.');
-      return;
-    }
-    const id = this.amostraNaAlca;
-    if (!this.testadas.includes(id)) this.testadas = [...this.testadas, id];
-    if (this.espectroscopioApontado && !this.observadasEspectro.includes(id)) {
-      this.observadasEspectro = [...this.observadasEspectro, id];
-    }
-    this.registrarLeitura(id);
-    const info = AMOSTRAS.find((a) => a.id === id)!;
-    const extra = id === 'mistura-na-k' && !this.vidroCobalto
-      ? ' O amarelo do Na⁺ domina a olho nu — tente o vidro azul de cobalto ou o espectroscópio.'
-      : '';
-    this.avisar('certo', `${info.rotulo} na chama.${extra}`);
-    this.conferir();
-  }
-
-  apontarEspectroscopio(on: boolean) {
-    this.espectroscopioApontado = on;
-    if (on && this.alcaNaChama && this.amostraNaAlca && this.chamaAzul && !this.alcaSuja) {
-      if (!this.observadasEspectro.includes(this.amostraNaAlca)) {
-        this.observadasEspectro = [...this.observadasEspectro, this.amostraNaAlca];
-      }
-      this.registrarLeitura(this.amostraNaAlca);
-      this.avisar('certo', 'Espectroscópio apontado para a chama: compare as linhas atômicas e eventuais faixas largas.');
-    } else if (on) {
-      this.avisar('info', 'Espectroscópio posicionado. Leve uma amostra à chama azul para ler o espectro.');
-    }
-    this.conferir();
-  }
-
-  usarCobalto(on: boolean) {
-    this.vidroCobalto = on;
-    if (on && this.alcaNaChama && this.amostraNaAlca === 'mistura-na-k') {
-      this.avisar('certo', 'Vidro azul de cobalto na frente da chama: o 589 nm do Na⁺ sumiu e o lilás do K⁺ apareceu.');
-    } else if (on) {
-      this.avisar('info', 'Vidro azul de cobalto posicionado diante da chama.');
-    }
-    this.conferir();
-  }
-
-  aproximarFrascoDaChama() {
-    this.erro('frascoPerto');
-    this.avisar('erro', 'Nunca leve o frasco de reagente até a chama! Use sempre a alça de níquel-cromo.');
-  }
-
-  identificarVermelhas(palpiteA: IdElemento, palpiteB: IdElemento) {
-    const viuAmbas = this.observadasEspectro.includes('vermelha-a') && this.observadasEspectro.includes('vermelha-b');
-    if (!viuAmbas) {
-      this.erro('chuteVermelho');
-      this.avisar('erro', 'Olhar só a cor engana: aponte o espectroscópio para Vermelha A e Vermelha B antes de responder.');
-      return;
-    }
-    if (palpiteA === 'li' && palpiteB === 'sr') {
-      this.vermelhasResolvidas = true;
-      this.avisar('certo', 'Certo! Vermelha A é Li⁺ (linhas finas em 670,8 e 610,4 nm) e Vermelha B é Sr²⁺ (460,7 nm + faixas largas de SrOH/SrCl).');
-      this.conferir();
-    } else {
-      this.avisar('erro', 'Confira no espectroscópio: Li⁺ tem só linhas finas (670,8 nm), enquanto Sr²⁺ tem linha azul em 460,7 nm e faixas largas.');
-    }
-  }
-
-  identificarMistura(temNa: boolean, temK: boolean) {
-    const viuMistura = this.testadas.includes('mistura-na-k');
-    if (!viuMistura) {
-      this.avisar('aviso', 'Leve a Mistura M à chama antes de concluir.');
-      return;
-    }
-    if (!this.vidroCobalto && !this.observadasEspectro.includes('mistura-na-k')) {
-      this.avisar('aviso', 'A olho nu só aparece o amarelo. Use o vidro azul de cobalto ou o espectroscópio para checar se há outro metal.');
-      return;
-    }
-    if (temNa && temK) {
-      this.misturaResolvida = true;
-      this.avisar('certo', 'Exato! A Mistura M contém Na⁺ (589 nm) e K⁺ (766,5 / 404,4 nm), revelado pelo vidro de cobalto e pelo espectroscópio.');
-      this.conferir();
-    } else {
-      this.avisar('erro', 'Olhe novamente com o vidro azul de cobalto ou no espectroscópio: há dois metais alcalinos presentes.');
-    }
-  }
-
-  destinar(destino: string) {
-    if (destino === 'pia') {
-      this.erro('pia');
-      this.avisar('erro', 'Nunca na pia! Bário e cobre são metais pesados: leve à bombona de metais.');
-      return;
-    }
-    if (destino !== 'metais') {
-      this.avisar('aviso', 'Há sais de Ba²⁺, Sr²⁺ e Cu²⁺ nas soluções: o destino correto é a bombona de metais pesados.');
-      return;
-    }
-    this.destino = 'metais';
-    this.avisar('certo', this.gasLigado ? 'Resíduos recolhidos na bombona de metais. Falta só fechar o gás.' : 'Resíduos recolhidos e gás fechado. Experimento concluído!');
-    this.conferir();
-  }
-
-  private registrarLeitura(id: IdAmostra) {
-    const info = AMOSTRAS.find((a) => a.id === id)!;
-    const comp = composicaoAmostra(id);
-    const prim = comp.length === 1 ? elemento(comp[0].id).linhas[0]?.nm ?? null : 589.59;
-    const ev = prim ? energiaFoton(prim).ev : null;
-    const reg: RegistroEnsaio = {
-      amostra: id,
-      rotulo: info.rotulo,
-      corHex: this.corChamaHex,
-      cobalto: this.vidroCobalto,
-      espectroscopio: this.espectroscopioApontado,
-      lambdaPrincipalNm: prim,
-      energiaEv: ev,
-    };
-    const idx = this.registros.findIndex((r) => r.amostra === id);
-    if (idx >= 0) {
-      const novo = [...this.registros];
-      novo[idx] = reg;
-      this.registros = novo;
-    } else {
-      this.registros = [...this.registros, reg];
-    }
-  }
-
-  override recomecar() {
-    this.fichasLidas = false;
-    this.gasLigado = false;
-    this.ar = 0.15;
-    this.alcaSuja = true;
-    this.molhadaHcl = false;
-    this.amostraNaAlca = null;
-    this.alcaNaChama = false;
-    this.espectroscopioApontado = false;
-    this.vidroCobalto = false;
-    this.observadasEspectro = [];
-    this.testadas = [];
-    this.registros = [];
-    this.vermelhasResolvidas = false;
-    this.misturaResolvida = false;
-    this.destino = null;
-    this.erros = [];
-    super.recomecar();
-  }
-
-  roteiroDemonstracao(): (() => void)[] {
+  // ---------- demonstração ----------
+  private lavar() { for (let i = 0; i < 4 && (this.suja || this.carga); i++) { this.molhar('hcl'); this.levar(); } }
+  private testar(a: IdAmostra) { this.lavar(); this.molhar(a); this.levar(); }
+  roteiroNarrado(): { id: string; executar: () => void }[] {
     return [
-      () => this.lerFichas(),
-      () => { this.ligarGas(true); this.ajustarAr(1); },
-      () => { this.molharHcl(); this.flambarAlca(); },
-      () => { this.apontarEspectroscopio(true); this.molharAmostra('na'); this.levarAChama(); },
-      () => { this.molharHcl(); this.flambarAlca(); this.molharAmostra('ba'); this.levarAChama(); },
-      () => { this.molharHcl(); this.flambarAlca(); this.molharAmostra('vermelha-a'); this.levarAChama(); },
-      () => { this.molharHcl(); this.flambarAlca(); this.molharAmostra('vermelha-b'); this.levarAChama(); },
-      () => this.identificarVermelhas('li', 'sr'),
-      () => { this.molharHcl(); this.flambarAlca(); this.molharAmostra('mistura-na-k'); this.levarAChama(); this.usarCobalto(true); },
-      () => this.identificarMistura(true, true),
-      () => { this.usarCobalto(false); this.ligarGas(false); this.destinar('metais'); },
+      { id: 'fichas', executar: () => this.lerFichas() },
+      { id: 'acender', executar: () => { this.acender(); } },
+      { id: 'chama', executar: () => this.girarAr(1) },
+      { id: 'limpar', executar: () => this.lavar() },
+      { id: 'linha', executar: () => { this.apontar(); this.testar('k'); } },
+      { id: 'faixa', executar: () => this.testar('ba') },
+      { id: 'A', executar: () => { this.apontar(); this.testar('A'); } },
+      { id: 'B', executar: () => { this.testar('B'); this.prever('outro'); } },
+      { id: 'linhas', executar: () => { this.apontar(); this.testar('A'); this.casar('A', 'li'); this.testar('B'); this.casar('B', 'sr'); } },
+      { id: 'M', executar: () => { this.apontar(); this.testar('M'); } },
+      { id: 'mistura', executar: () => { this.porVidro(); this.casar('M', 'k'); this.casar('M', 'na'); } },
+      { id: 'residuos', executar: () => { this.porVidro(); this.acender(); this.descartar('metais'); } },
     ];
   }
+  roteiroDemonstracao() { return this.roteiroNarrado().map((x) => x.executar); }
 }
