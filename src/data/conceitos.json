@@ -1097,7 +1097,12 @@
       "fonte": "Miessler, Fischer e Tarr, Química Inorgânica, 5ª ed., p. 250 (nota III); CRC Handbook of Chemistry and Physics, ed. eletrônica © 2000, Seção 'Electrochemical Series' (Vanýsek), Tables 1–3, PDF p. 1217–1227 (sem numeração impressa no rodapé na cópia local, entre p. 8-20 e p. 8-35)",
       "revisao": "ia",
       "modulo_principal": "redox",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "eletroquimica-pilhas-e-eletrolise",
+          "trilha": "quimica-geral"
+        }
+      ],
       "cena": "ancora"
     },
     {
@@ -2954,7 +2959,12 @@
       "revisao": "ia",
       "modulo_principal": "condutimetria-e-coulometria",
       "trilha": "instrumental",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "eletroquimica-pilhas-e-eletrolise",
+          "trilha": "quimica-geral"
+        }
+      ],
       "cena": "queda-ohmica-sobrepotencial"
     },
     {
@@ -7394,6 +7404,72 @@
       "trilha": "bioquimica",
       "tambem_em": [],
       "cena": "hormonios"
+    },
+    {
+      "id": "pilha-galvanica",
+      "nome": "Pilha (célula galvânica)",
+      "definicao": "Aparelho em que uma reação espontânea manda elétrons por um fio, porque oxidação e redução acontecem em lugares separados.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 607–608",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-pilhas-e-eletrolise",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "montar"
+    },
+    {
+      "id": "anodo-e-catodo",
+      "nome": "Ânodo e cátodo",
+      "definicao": "Ânodo é o eletrodo da oxidação; cátodo, o da redução. Vale para pilha e eletrólise; o que muda são os sinais.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 607 e 630",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-pilhas-e-eletrolise",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "guerra"
+    },
+    {
+      "id": "ponte-salina",
+      "nome": "Ponte salina",
+      "definicao": "Tubo com sal que deixa os íons passarem entre os dois copos, sem misturar as soluções. Sem ela o circuito não fecha.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 609–610",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-pilhas-e-eletrolise",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "montar"
+    },
+    {
+      "id": "potencial-de-celula",
+      "nome": "Potencial de célula",
+      "definicao": "Medida, em volts, de quanto a reação empurra e puxa elétrons. Na condição-padrão, é o potencial do cátodo menos o do ânodo.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 610 e 614–615",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-pilhas-e-eletrolise",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "guerra"
+    },
+    {
+      "id": "eletrolise",
+      "nome": "Eletrólise",
+      "definicao": "Uso de corrente elétrica para forçar uma reação que não aconteceria sozinha.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 629–630",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-pilhas-e-eletrolise",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "volta"
+    },
+    {
+      "id": "leis-de-faraday-eletrolise",
+      "nome": "Lei de Faraday da eletrólise",
+      "definicao": "A quantidade de produto depende só dos mols de elétrons que passaram e de quantos cada átomo exige.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 632",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-pilhas-e-eletrolise",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "tanques"
     }
   ]
 }

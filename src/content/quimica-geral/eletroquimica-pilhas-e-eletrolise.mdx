@@ -1,0 +1,153 @@
+---
+numero: 11
+titulo: "Pilhas e eletrólise"
+area: solidos
+resumo: "Monte uma pilha e acenda a lâmpada, ponha metais em cabo de guerra, empilhe seis células, empurre a corrente ao contrário, chame os íons em fila e pague átomos com elétrons."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 11 da trilha Química Geral, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins e Jones, Princípios de Química, Cap. 12, p. 607–634; [Bra] Brady e Humiston, Química Geral, vol. 2, p. 632–633, lidas em 29/12/2026.
+  Números: src/data/quimica-geral-11-pilhas-e-eletrolise.json. Modelo: src/lib/quimica-geral-11-pilhas-e-eletrolise.ts. Contrato e decisões: docs/contratos/quimica-geral-11-pilhas-e-eletrolise.md.
+*/}
+
+import MontarPilha from '../../components/quimica-geral-11-pilhas-e-eletrolise/MontarPilha.svelte';
+import CaboDeGuerra from '../../components/quimica-geral-11-pilhas-e-eletrolise/CaboDeGuerra.svelte';
+import SeisEmFila from '../../components/quimica-geral-11-pilhas-e-eletrolise/SeisEmFila.svelte';
+import EmpurrarDeVolta from '../../components/quimica-geral-11-pilhas-e-eletrolise/EmpurrarDeVolta.svelte';
+import FilaDoCatodo from '../../components/quimica-geral-11-pilhas-e-eletrolise/FilaDoCatodo.svelte';
+import TresTanques from '../../components/quimica-geral-11-pilhas-e-eletrolise/TresTanques.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="montar" titulo="Montar a pilha" ancora>
+  <MontarPilha
+    client:visible
+    descricao="Dois copos: zinco em sal de zinco e cobre em sal de cobre. Só com o fio, ou só com a ponte salina, a lâmpada fica apagada. Com os dois, acende: elétrons correm do zinco ao cobre, o zinco afina, o cobre engrossa e a cor azul some."
+  />
+  <Legenda>
+    Acenda a lâmpada desta <Termo id="pilha-galvanica">pilha</Termo>. Repare no que a <Termo id="ponte-salina">ponte salina</Termo> resolve.
+  </Legenda>
+  <EntendaMelhor titulo="Separar para aproveitar">
+    **A mesma reação** acontece jogando zinco no sal de cobre; só que aí os elétrons passam direto, e a energia vira calor *(Atk, p. 608)*.
+
+    **A ideia de Daniell,** em 1836, foi separar as metades e obrigar os elétrons a passar pelo fio *(Atk, p. 607–608)*.
+
+    **Escrita curta:** Zn | Zn²⁺ ‖ Cu²⁺ | Cu *(Atk, p. 609)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="guerra" titulo="Cabo de guerra">
+  <CaboDeGuerra
+    client:visible
+    descricao="Uma régua vertical com seis metais na altura do potencial: magnésio −2,36, zinco −0,76, ferro −0,44, chumbo −0,13, cobre 0,34 e prata 0,80 volt. Dois metais nos copos formam pilha, com tensão igual à distância na régua. Magnésio e prata dão 3,16 volts."
+  />
+  <Legenda>
+    Procure a maior tensão. O <Termo id="potencial-de-celula">potencial de célula</Termo> é a distância entre os <Termo id="potencial-padrao-de-reducao">potenciais</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quem é ânodo">
+    **<Termo id="anodo-e-catodo">Ânodo</Termo> é quem perde elétrons:** o metal mais baixo na régua.
+
+    **O zero é combinado:** o eletrodo de hidrogênio *(Atk, p. 614)*.
+
+    **Tamanho não muda a tensão.** Placa maior dura mais, mas os volts são os mesmos.
+
+    **A régua completa:** [redox](/inorganica/redox).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="empilhar" titulo="Seis em fila">
+  <SeisEmFila
+    client:visible
+    descricao="Um farol de 12 volts e células de 2 volts que se encaixam em fila. A terceira vem virada: com as seis, a soma dá 8, e não 12, porque a virada subtrai. Desvirada, o farol acende por inteiro."
+  />
+  <Legenda>
+    Chegue a 12 V. Cuidado com os sinais.
+  </Legenda>
+  <EntendaMelhor titulo="A bateria do carro">
+    **Chumbo de um lado, óxido de chumbo do outro,** ambos em ácido sulfúrico *(Bra, p. 632)*.
+
+    **Reversível.** O motor recarrega, forçando a reação contrária *(Bra, p. 633)*.
+
+    **O ácido denuncia a carga:** gasta-se no uso, e a densidade do líquido cai *(Bra, p. 633)*.
+
+    **Atenção:** o ácido queima, e a recarga solta hidrogênio, que explode com faísca.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="volta" titulo="Empurrar de volta">
+  <EmpurrarDeVolta
+    client:visible
+    descricao="A mesma pilha de zinco e cobre com uma fonte ligada contra ela. Abaixo de 1,10 volt o zinco se dissolve e a pilha descarrega. Em 1,10 nada anda. Acima, os elétrons invertem, o zinco volta ao metal e o cobre se dissolve."
+  />
+  <Legenda>
+    Passe devagar por 1,10 V. Do lado direito da marca é <Termo id="eletrolise">eletrólise</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Um botão, dois aparelhos">
+    **Pilha:** a reação paga a corrente. **Eletrólise:** a corrente paga a reação *(Atk, p. 629–630)*.
+
+    **No empate** se mede o potencial verdadeiro *(Atk, p. 612)*. É o ponto em que ΔG da troca é zero: veja [termodinâmica do equilíbrio](/fisico-quimica/equilibrio-quimico-termodinamico).
+
+    **Pilhas comuns não gostam disso.** Recarregar uma descartável pode fazê-la vazar ou estourar.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fila" titulo="A fila do cátodo">
+  <FilaDoCatodo
+    client:visible
+    descricao="Uma solução com prata, cobre, chumbo e zinco e um cátodo cujo potencial se abaixa. Deposita-se primeiro a prata, a 0,80 volt; depois o cobre, a 0,34, e o chumbo, a −0,13. Em −0,42 a água solta hidrogênio, antes do zinco, a −0,76."
+  />
+  <Legenda>
+    Abaixe o potencial e chame a fila. A água também tem senha.
+  </Legenda>
+  <EntendaMelhor titulo="Por que se consegue zincar">
+    **Regra:** o maior potencial de redução vai primeiro *(Atk, p. 631)*.
+
+    **Água em pH 7:** −0,42 V para virar H₂; +0,82 V para virar O₂ do outro lado *(Atk, p. 615 e 631)*.
+
+    **<Termo id="sobrepotencial">Sobrepotencial</Termo>.** Gases demoram a sair e pedem volts extras; quebrar água em platina leva perto de 1,8 V em vez de 1,23 *(Atk, p. 631)*. É essa folga que deixa o zinco se depositar.
+
+    **Usado para medir:** [coulometria](/instrumental/condutimetria-e-coulometria).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tanques" titulo="Três tanques">
+  <TresTanques
+    client:visible
+    descricao="Três colheres em banhos de prata, cobre e cromo, ligadas no mesmo fio. Cada átomo de prata custa um elétron, o de cobre dois e o de cromo seis. Com doze centésimos de mol de elétrons, ficam 12 de prata, 6 de cobre e 2 de cromo."
+  />
+  <Legenda>
+    Arraste e conte. É a <Termo id="leis-de-faraday-eletrolise">lei de Faraday</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A conta">
+    **Em ordem:** corrente × tempo dá a carga; dividida por 96 485 C/mol, os mols de elétrons; dividida pelo preço do átomo, os mols de metal *(Atk, p. 632)*.
+
+    **Alumínio** custa três elétrons; por isso gasta tanta energia, e reciclar compensa *(Atk, p. 633)*.
+
+    **Cromar** custa seis *(Atk, p. 634)*.
+
+    **Mol e massa:** [mol e estequiometria](/quimica-geral/mol-e-estequiometria).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Na bancada:** [corrosão galvânica](/laboratorio/corrosao-galvanica).
+- **Medir pH com uma pilha:** [potenciometria](/instrumental/potenciometria).
+- **A pilha das células vivas:** [cadeia respiratória](/bioquimica/ciclo-do-acido-citrico-e-fosforilacao-oxidativa#cadeia).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="eletroquimica-pilhas-e-eletrolise-01" numero={1} />
+<Questao id="eletroquimica-pilhas-e-eletrolise-02" numero={2} />
+<Questao id="eletroquimica-pilhas-e-eletrolise-03" numero={3} />
+<Questao id="eletroquimica-pilhas-e-eletrolise-04" numero={4} />
+<Questao id="eletroquimica-pilhas-e-eletrolise-05" numero={5} />
+
+## Referências
+
+- Atkins e Jones, *Princípios de Química*, Cap. 12, p. 607–634.
+- Brady e Humiston, *Química Geral*, vol. 2, Cap. 17, p. 632–633.

@@ -1,0 +1,28 @@
+{
+  "_leia": "Dados do módulo 11 de Química Geral (eletroquimica-pilhas-e-eletrolise). Modelo: src/lib/quimica-geral-11-pilhas-e-eletrolise.ts. Contrato: docs/contratos/quimica-geral-11-pilhas-e-eletrolise.md.",
+  "fonte_geral": "Atkins e Jones, Princípios de Química, Cap. 12, p. 607–634",
+  "revisao": "ia",
+  "metais": {
+    "lista": [
+      { "e": "Mg", "nome": "magnésio", "E": -2.36 },
+      { "e": "Zn", "nome": "zinco", "E": -0.76 },
+      { "e": "Fe", "nome": "ferro", "E": -0.44 },
+      { "e": "Pb", "nome": "chumbo", "E": -0.13 },
+      { "e": "Cu", "nome": "cobre", "E": 0.34 },
+      { "e": "Ag", "nome": "prata", "E": 0.80 }
+    ],
+    "fonte": "Potenciais-padrão a 25 °C dos pares Mⁿ⁺/M: Atkins e Jones, Tab. 12.1, p. 615"
+  },
+  "daniell_V": { "valor": 1.10, "fonte": "Atkins e Jones, Exemplo 12.4, p. 615" },
+  "agua": { "reducao_pH7": -0.42, "oxidacao_pH7": 0.82, "minimo_V": 1.23, "sobrepotencial_Pt_V": 0.6, "fonte": "Atkins e Jones, p. 615 e 631" },
+  "faraday": { "F": 96485, "fonte": "Atkins e Jones, p. 612 e 632" },
+  "tanques": {
+    "lista": [
+      { "e": "Ag", "ion": "Ag⁺", "n": 1, "M": 107.87 },
+      { "e": "Cu", "ion": "Cu²⁺", "n": 2, "M": 63.55 },
+      { "e": "Cr", "ion": "CrO₃", "n": 6, "M": 52.00 }
+    ],
+    "fonte": "Elétrons por átomo: Atkins e Jones, p. 615, 632 e 634 (cromagem: seis elétrons por átomo); massas molares: IUPAC, valores abreviados"
+  },
+  "chumbo": { "celula_V": 2, "celulas": 6, "fonte": "Brady e Humiston, Química Geral, vol. 2, p. 632–633" }
+}
