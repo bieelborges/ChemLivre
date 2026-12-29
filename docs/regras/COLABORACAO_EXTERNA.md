@@ -16,7 +16,7 @@
 1. **Página citada por outro modelo não vale**: ele não viu o livro. Só o Claude (ou o Gabriel) confere contra a fonte.
 2. **Nada entra no site sem passar pelos testes** (`npm run testar`, `npm run build`). Os testes já reprovam dado sem fonte.
 3. **Só o Claude Code integra e faz commit**. Saída de outro modelo vai para `docs/entregas-externas/<modulo>/`.
-4. Questões: o modelo recebe a regra "enunciado, dados e alternativas novos, nunca cópia de prova ou livro".
+4. Questões: o modelo recebe a regra "enunciado, dados e alternativas novos, nunca cópia de prova ou livro". Isso vale para as questões criadas com IA; as oficiais são transcritas sem alteração, conforme `docs/briefings/banco-de-questoes-oficiais.md`.
 5. Sem imagens geradas por IA no site quando houver alternativa (regra do projeto).
 
 ## Privacidade (importante)

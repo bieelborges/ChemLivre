@@ -22,7 +22,8 @@
 
 ## 3. Rigor químico, acervo e Git (inegociável)
 - **`referencias/` e `referencias-texto/` nunca vão ao Git.** Conferir `git status` antes de qualquer commit.
-- **Nada de copiar** livro, apostila, figura ou questão de prova: escreva com **palavras próprias** e **cite livro, edição e página impressa** (ou URL oficial). Valor sem fonte → `[PENDENTE_FONTE]`, nunca invente.
+- **Nada de copiar** livro, apostila ou figura: escreva com **palavras próprias** e **cite livro, edição e página impressa** (ou URL oficial). Valor sem fonte → `[PENDENTE_FONTE]`, nunca invente.
+- **Questões oficiais são permitidas** (decisão de 29/12/2026): provas de concursos, Enade, EUQ e seleções de pós que a banca divulgou de graça podem ser usadas para treino, **transcritas sem alteração**, com banca, prova, ano, número e link oficial, e o gabarito definitivo. Anuladas entram à parte, com o motivo discutido. As questões interativas feitas com IA continuam. Regras: `docs/briefings/banco-de-questoes-oficiais.md`.
 - **Estado de revisão:** tudo criado por IA recebe `"revisao": "ia"` (nunca `comunidade` nem `autor`). O teste `src/lib/revisao.test.ts` reprova dado sem fonte.
 - **Commits:** sem `Co-Authored-By`, sem rodapé de IA e usando e-mail *noreply* do GitHub.
 - **Áreas protegidas:** `/sobre` é texto do Gabriel (não reescreva sem pedido); **"Reportar erro"** fica **só no rodapé**; módulos novos entram `estado: disponivel` (decisão de 21/12/2026: conferência depois, com sugestões dos estudantes; bancadas e equipamentos seguem `em-breve` até a conferência em `docs/revisoes/ROTEIRO_CONFERENCIA.md`).

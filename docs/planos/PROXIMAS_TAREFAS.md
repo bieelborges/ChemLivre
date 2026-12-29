@@ -48,6 +48,11 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Módulo de Bioquímica: carboidratos (`docs/contratos/bioquimica-04-carboidratos.md`)
 - [ ] Depois desses quatro: escrever os contratos dos módulos seguintes das quatro trilhas (`docs/planos/PLANO_*.md`)
 
+**Banco de questões oficiais** (`docs/briefings/banco-de-questoes-oficiais.md`; as questões interativas atuais continuam)
+- [ ] Piloto: estrutura, página "Provas oficiais" e cerca de 20 questões do Enade Química, com créditos e gabarito definitivo
+- [ ] EUQ, com a seção de questões anuladas e o motivo da anulação (depois de o Gabriel conferir o piloto)
+- [ ] Seleções de mestrado e concursos, uma banca por vez (depois de o Gabriel conferir o piloto)
+
 **Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
 - [ ] Questões do tipo diagrama (43): trocar o `<select>` por fichas, para seguir a regra de nada de formulário
 - [ ] Dica socrática como primeiro passo das dicas
