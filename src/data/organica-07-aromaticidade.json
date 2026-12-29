@@ -1,0 +1,26 @@
+{
+  "_leia": "Dados do módulo 7 de Orgânica (conjugacao-e-aromaticidade). Modelo: src/lib/organica-07-aromaticidade.ts. Contrato: docs/contratos/organica-07-conjugacao-e-aromaticidade.md.",
+  "fonte_geral": "McMurry, Química Orgânica, 7ª ed., Caps. 14 e 15, p. 482–531",
+  "revisao": "ia",
+  "hidrogenacao_kJ_mol": { "ciclo_hexeno": 118, "ciclo_hexadieno": 230, "benzeno": 206, "fonte": "McMurry, 7ª ed., p. 520–521" },
+  "hbr_butadieno": { "frio": { "T_C": 0, "aduto_12": 71, "aduto_14": 29 }, "morno": { "T_C": 40, "aduto_12": 15, "aduto_14": 85 }, "fonte": "McMurry, 7ª ed., p. 490–491" },
+  "lambda_max_nm": {
+    "itens": [{ "duplas": 2, "nome": "1,3-butadieno", "nm": 217 }, { "duplas": 3, "nome": "1,3,5-hexatrieno", "nm": 258 }, { "duplas": 4, "nome": "1,3,5,7-octatetraeno", "nm": 290 }, { "duplas": 11, "nome": "β-caroteno", "nm": 455 }],
+    "fonte": "McMurry, 7ª ed., p. 502–504"
+  },
+  "especies": {
+    "_leia": "n = átomos no anel; e = elétrons π",
+    "itens": [
+      { "n": 4, "e": 4, "nome": "ciclobutadieno", "nota": "tão reativo que só dura no frio" },
+      { "n": 5, "e": 4, "nome": "cátion ciclopentadienila", "nota": "muito reativo, difícil de preparar" },
+      { "n": 5, "e": 5, "nome": "radical ciclopentadienila", "nota": "muito reativo" },
+      { "n": 5, "e": 6, "nome": "ânion ciclopentadienila", "nota": "tão estável que o ciclopentadieno tem pKa 16" },
+      { "n": 6, "e": 6, "nome": "benzeno", "nota": "todas as ligações com 139 pm" },
+      { "n": 7, "e": 6, "nome": "cátion ciclo-heptatrienila", "nota": "um cátion estável" },
+      { "n": 7, "e": 8, "nome": "ânion ciclo-heptatrienila", "nota": "nenhum sinal de estabilidade extra" },
+      { "n": 8, "e": 8, "nome": "ciclo-octatetraeno", "nota": "na prática, foge do problema e entorta como uma banheira" }
+    ],
+    "fonte": "McMurry, 7ª ed., p. 521–527"
+  },
+  "acidez": { "ciclopentadieno_pKa": 16, "piridinio_pKa": 5.25, "fonte": "McMurry, 7ª ed., p. 526 e 949" }
+}

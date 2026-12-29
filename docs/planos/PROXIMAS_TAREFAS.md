@@ -50,7 +50,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: alcinos e reações radicalares (`docs/contratos/organica-06-alquinos-e-reacoes-radicalares.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: diagramas de fases (`docs/contratos/fisico-quimica-06-diagramas-de-fases.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Bioquímica: lipídeos, membranas e transporte (`docs/contratos/bioquimica-05-lipideos-e-membranas.md`)
-- [ ] Módulo de Orgânica: conjugação e aromaticidade (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: conjugação e aromaticidade (`docs/contratos/organica-07-conjugacao-e-aromaticidade.md`)
 - [ ] Módulo de Físico-Química: equilíbrio químico (contrato completo antes de construir)
 - [ ] Módulo de Bioquímica: ácidos nucleicos (contrato completo antes de construir)
 - [ ] Módulo de Química Geral: forças intermoleculares e estados físicos (contrato completo antes de construir)

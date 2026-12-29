@@ -1,0 +1,155 @@
+---
+numero: 7
+titulo: "Conjugação e aromaticidade"
+area: estrutura
+resumo: "Duplas vizinhas que dividem elétrons: um anel que só fecha com o número certo deles, um produto que muda com a temperatura, uma cadeia que ganha cor e um nitrogênio que empresta ou guarda seu par."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 7 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgânica, 7ª ed., p. 483–505, 520–531 e 949, lidas no acervo em 29/12/2026.
+  Números: src/data/organica-07-aromaticidade.json. Modelo: src/lib/organica-07-aromaticidade.ts.
+  Contrato: docs/contratos/organica-07-conjugacao-e-aromaticidade.md.
+*/}
+
+import EncherAnel from '../../components/organica-07-aromaticidade/EncherAnel.svelte';
+import DegrauQueFalta from '../../components/organica-07-aromaticidade/DegrauQueFalta.svelte';
+import DoisVales from '../../components/organica-07-aromaticidade/DoisVales.svelte';
+import GirarODieno from '../../components/organica-07-aromaticidade/GirarODieno.svelte';
+import CorDaCadeia from '../../components/organica-07-aromaticidade/CorDaCadeia.svelte';
+import ParDoNitrogenio from '../../components/organica-07-aromaticidade/ParDoNitrogenio.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="anel" titulo="O anel que só fecha com o número certo" ancora>
+  <EncherAnel
+    client:visible
+    descricao="Um polígono apoiado num vértice, dentro de um círculo. Cada vértice é um andar de energia. Arraste carbonos para aumentar o anel e elétrons para encher os andares, de baixo para cima. Com 2, 6 ou 10 elétrons ninguém fica sozinho e o anel é aromático; com 4 ou 8, sobram dois elétrons sem par."
+  />
+  <Legenda>
+    Ponha elétrons até ninguém ficar sozinho e aumente o anel. O número que fecha não depende do tamanho: é a <Termo id="regra-de-huckel">regra de Hückel</Termo>, 4*n* + 2.
+  </Legenda>
+  <EntendaMelhor titulo="Por que 4n + 2">
+    **Um embaixo, pares acima.** O andar mais baixo é único e leva 2 elétrons. Os seguintes vêm de dois em dois e levam 4 por vez: 2, 6, 10… *(McM, p. 530)*. A altura de cada vértice é a energia calculada pelo método de Hückel.
+
+    **Três condições.** Anel plano, um orbital *p* em cada átomo da volta e 4*n* + 2 elétrons π *(McM, p. 525)*. Se faltar uma, não há <Termo id="aromaticidade">aromaticidade</Termo>.
+
+    **A fuga do anel de oito.** Com 8 elétrons, o ciclo-octatetraeno seria instável plano. Ele entorta, e as duplas ficam isoladas: não é aromático nem antiaromático *(McM, p. 524)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="estabilidade" titulo="O degrau que falta no benzeno">
+  <DegrauQueFalta
+    client:visible
+    descricao="Uma escada de energia com ciclo-hexeno, ciclo-hexadieno e benzeno acima do ciclo-hexano. Leve hidrogênio aos dois primeiros e leia o calor: 118 e 230 quilojoules por mol. Marque com a seta a altura esperada do benzeno e leve hidrogênio a ele: saem só 206, cerca de 150 a menos que três duplas isoladas."
+  />
+  <Legenda>
+    Meça os dois primeiros anéis, marque a altura do benzeno e confira. A diferença entre o esperado e o medido é o que a <Termo id="aromaticidade">aromaticidade</Termo> economiza.
+  </Legenda>
+  <EntendaMelhor titulo="Outras pistas">
+    **Todas as ligações iguais.** No benzeno, 139 pm nas seis: entre a simples, 154, e a dupla, 134 *(McM, p. 521)*.
+
+    **Ele troca, não soma.** O ciclo-hexeno adiciona Br₂ depressa. O benzeno reage devagar e troca um H por Br, para não perder o anel *(McM, p. 520)*.
+
+    **A conta.** 3 × 118 = 354 kJ/mol; o livro usa 356. Menos 206, sobram uns 150.
+
+    **Conjugação simples também ajuda, mas pouco.** Duas duplas vizinhas dão 230, e não 236.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="temperatura" titulo="O vale mais perto e o vale mais fundo">
+  <DoisVales
+    client:visible
+    descricao="Um relevo com um cátion no alto e dois vales, o do produto 1,2, atrás de um morro baixo, e o do produto 1,4, mais fundo e atrás de um morro alto. Leve o frasco ao gelo: 71 por cento ficam no primeiro vale. Leve ao banho morno: as moléculas voltam a subir e 85 por cento terminam no segundo."
+  />
+  <Legenda>
+    Leve o frasco ao gelo e depois ao banho morno. O mesmo par de reagentes dá misturas diferentes: <Termo id="controle-cinetico-e-termodinamico">controle cinético ou termodinâmico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vêm os dois produtos">
+    **Um cátion, duas portas.** O H⁺ entra na ponta do butadieno. A carga fica dividida entre dois carbonos, e o Br⁻ pode atacar qualquer um *(McM, p. 488–489)*.
+
+    **O que foi medido.** A 0 °C, 71:29. A 40 °C, 15:85. Aquecer a mistura fria, com HBr presente, também leva a 15:85 *(McM, p. 490)*.
+
+    **Por que o 1,4 é mais fundo?** Sua dupla está no meio da cadeia, com mais vizinhos de carbono. Reveja a estabilidade dos [alcenos](/organica/alquenos-e-adicao-eletrofilica).
+
+    **Sobre este desenho.** As proporções são as medidas. A altura dos morros é ilustrativa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="dieno" titulo="Seis carbonos fecham um anel">
+  <GirarODieno
+    client:visible
+    descricao="Um butadieno esticado, com quatro carbonos numerados. Puxe o carbono 4 até a ponta ficar do mesmo lado do carbono 1. Depois encoste um alceno com dois grupos R, do mesmo lado ou de lados opostos. Forma-se um anel de seis carbonos em que os grupos guardam a posição que tinham."
+  />
+  <Legenda>
+    Gire o dieno até as pontas se aproximarem e encoste o alceno. Na reação de <Termo id="diels-alder">Diels–Alder</Termo>, o que entra *cis* sai *cis*.
+  </Legenda>
+  <EntendaMelhor titulo="O que faz a reação andar">
+    **Tudo de uma vez.** Três ligações π viram uma π e duas σ, num só passo *(McM, p. 493)*.
+
+    **A forma do dieno.** Só a *s-cis* alcança as duas pontas. O ciclopentadieno já nasce preso nela e reage até consigo mesmo *(McM, p. 496–497)*.
+
+    **O parceiro.** O eteno reage devagar. Um grupo que puxa elétrons, como C=O ou C≡N, acelera *(McM, p. 493)*.
+
+    ***Endo*.** Com dienos em anel, o grupo que puxa elétrons costuma ficar embaixo do dieno *(McM, p. 495)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cor" titulo="A cadeia que ganha cor">
+  <CorDaCadeia
+    client:visible
+    descricao="Uma cadeia de duplas alternadas sobre um espectro que vai do ultravioleta ao vermelho, com um frasco ao lado. Marque onde a próxima cadeia vai absorver e emende mais duplas. A absorção passa de 217 para 258, 290 e, com onze duplas, 455 nanômetros: a solução fica laranja."
+  />
+  <Legenda>
+    Emende duplas e siga o pico. Quanto maior a <Termo id="conjugacao">conjugação</Termo>, menor o salto de energia e mais longa a onda absorvida.
+  </Legenda>
+  <EntendaMelhor titulo="Do salto do elétron à cor">
+    **O salto.** A luz leva um elétron do <Termo id="homo-lumo">HOMO ao LUMO</Termo>. Cada dupla a mais aproxima esses dois níveis *(McM, p. 501–502)*.
+
+    **A cor é o que sobra.** O β-caroteno absorve entre 400 e 500 nm, no azul. O resto da luz branca chega ao olho como amarelo-alaranjado *(McM, p. 504)*.
+
+    **Ver também é isto.** No olho, a luz gira uma dupla do retinal, um pedaço dessa mesma cadeia *(McM, p. 504–505)*.
+
+    **Para medir.** Veja [espectrofotometria UV-Vis](/instrumental/espectrofotometria-uv-vis).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="nitrogenio" titulo="O par que entra e o par que sobra">
+  <ParDoNitrogenio
+    client:visible
+    descricao="Dois anéis com nitrogênio, piridina e pirrol. Arraste o par de elétrons de cada nitrogênio para dentro ou para fora do anel até os dois somarem seis elétrons. Na piridina o par fica fora; no pirrol, entra. Depois leve um próton: só a piridina o aceita."
+  />
+  <Legenda>
+    Arraste cada par até a conta dar 6. Nos <Termo id="heterociclo-aromatico">heterociclos aromáticos</Termo>, o par que sobra fora do anel é o que segura um H⁺.
+  </Legenda>
+  <EntendaMelhor titulo="Como saber onde está o par">
+    **N com dupla no anel.** Ele já dá um elétron à volta. O par fica num orbital *sp*², no plano do anel, fora da conta *(McM, p. 528)*.
+
+    **N sem dupla.** O par está num orbital *p* e entra com 2 elétrons *(McM, p. 529)*.
+
+    **Consequência.** O ácido conjugado da piridina tem pKa 5,25; o pirrol é uma base muito mais fraca *(McM, p. 949)*.
+
+    **Os dois tipos no mesmo anel.** O imidazol, da histidina, tem um de cada. É ele que recebe e entrega prótons em muitas [enzimas](/bioquimica/enzimas-michaelis-menten).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Antes deste:** [alcinos e reações radicalares](/organica/alquinos-e-reacoes-radicalares).
+- **As regras da ressonância:** [estrutura e ressonância](/organica/estrutura-e-ressonancia#ressonancia).
+- **Um ânion aromático preso a um metal:** o ciclopentadienila, em [bloco d e organometálica](/inorganica/bloco-d-e-organometalica), na Inorgânica.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="conjugacao-e-aromaticidade-01" numero={1} />
+<Questao id="conjugacao-e-aromaticidade-02" numero={2} />
+<Questao id="conjugacao-e-aromaticidade-03" numero={3} />
+<Questao id="conjugacao-e-aromaticidade-04" numero={4} />
+<Questao id="conjugacao-e-aromaticidade-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed., Cap. 14, p. 483–505; Cap. 15, p. 520–531; Cap. 24, p. 949.
