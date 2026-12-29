@@ -1,0 +1,136 @@
+{
+ "_leia": "Dados do módulo 5 de Físico-Química (misturas-solucoes-reais-e-coligativas). Modelo: src/lib/fisico-quimica-05-misturas.ts. Contrato: docs/contratos/fisico-quimica-05-misturas-e-coligativas.md.",
+ "fonte_geral": "Atkins e de Paula, Physical Chemistry, 8ª ed., Cap. 5, p. 136–156",
+ "revisao": "ia",
+ "acetona_cloroformio": {
+  "T_C": 35,
+  "pontos": [
+   {
+    "x_cloroformio": 0,
+    "p_cloroformio_kPa": 0,
+    "p_acetona_kPa": 46.3
+   },
+   {
+    "x_cloroformio": 0.2,
+    "p_cloroformio_kPa": 4.7,
+    "p_acetona_kPa": 33.3
+   },
+   {
+    "x_cloroformio": 0.4,
+    "p_cloroformio_kPa": 11,
+    "p_acetona_kPa": 23.3
+   },
+   {
+    "x_cloroformio": 0.6,
+    "p_cloroformio_kPa": 18.9,
+    "p_acetona_kPa": 12.3
+   },
+   {
+    "x_cloroformio": 0.8,
+    "p_cloroformio_kPa": 26.7,
+    "p_acetona_kPa": 4.9
+   },
+   {
+    "x_cloroformio": 1,
+    "p_cloroformio_kPa": 36.4,
+    "p_acetona_kPa": 0
+   }
+  ],
+  "K_henry_kPa": {
+   "cloroformio": 22.0,
+   "acetona": 23.3
+  },
+  "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Exemplo 5.3, p. 146"
+ },
+ "henry_agua_298K": [
+  {
+   "gas": "CO₂",
+   "K_kPa_kg_mol": 3010,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.1, p. 147"
+  },
+  {
+   "gas": "O₂",
+   "K_kPa_kg_mol": 79200,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.1, p. 147"
+  },
+  {
+   "gas": "H₂",
+   "K_kPa_kg_mol": 128000,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.1, p. 147"
+  },
+  {
+   "gas": "N₂",
+   "K_kPa_kg_mol": 156000,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.1, p. 147"
+  }
+ ],
+ "crioebulio": [
+  {
+   "solvente": "água",
+   "Kf": 1.86,
+   "Kb": 0.51,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.2, p. 153"
+  },
+  {
+   "solvente": "benzeno",
+   "Kf": 5.12,
+   "Kb": 2.53,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.2, p. 153"
+  },
+  {
+   "solvente": "fenol",
+   "Kf": 7.27,
+   "Kb": 3.04,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.2, p. 153"
+  },
+  {
+   "solvente": "cânfora",
+   "Kf": 40,
+   "Kb": null,
+   "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 5.2, p. 153",
+   "motivo_sem_Kb": "a tabela não traz K_b para a cânfora"
+  }
+ ],
+ "agua": {
+  "Tf_K": 273.15,
+  "Tb_K": 373.15,
+  "dHfus_kJ": 6.008,
+  "dHvap_kJ": 40.656,
+  "M_g_mol": 18.015,
+  "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Tab. 2.3"
+ },
+ "pvc_ciclohexanona": {
+  "T_K": 298,
+  "rho_g_cm3": 0.98,
+  "pontos": [
+   {
+    "c": 1,
+    "h_sobre_c": 0.28
+   },
+   {
+    "c": 2,
+    "h_sobre_c": 0.36
+   },
+   {
+    "c": 4,
+    "h_sobre_c": 0.503
+   },
+   {
+    "c": 7,
+    "h_sobre_c": 0.729
+   },
+   {
+    "c": 9,
+    "h_sobre_c": 0.889
+   }
+  ],
+  "M_livro_kg_mol": 120,
+  "unidades": "c em g/dm³; h/c em cm g⁻¹ dm³",
+  "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., Exemplo 5.4, p. 155–156"
+ },
+ "par_generico": {
+  "pA_kPa": 40,
+  "pB_kPa": 15,
+  "fonte": "valores escolhidos pelo Chem Livre para um par ideal genérico; não são de substâncias reais"
+ }
+}

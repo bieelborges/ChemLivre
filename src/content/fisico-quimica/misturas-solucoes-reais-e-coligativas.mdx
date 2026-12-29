@@ -1,0 +1,162 @@
+---
+numero: 5
+titulo: "Misturas, soluções reais e propriedades coligativas"
+area: redox
+resumo: "Por que o soluto baixa a pressão de vapor, derrete o gelo e puxa a água: misture líquidos, comprima um gás sobre a água e empurre a osmose de volta."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 5 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fonte: [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed., Cap. 5 (p. 136–159) e Tab. 2.3.
+  Números: src/data/fisico-quimica-05-misturas.json. Modelo: src/lib/fisico-quimica-05-misturas.ts.
+  Contrato: docs/contratos/fisico-quimica-05-misturas-e-coligativas.md.
+  DECISÕES: (1) Atividade de íons fica em Analítica; destilação, azeótropo e eutético, no módulo seguinte. (2) O par A–B de Raoult é genérico, com
+  pressões escolhidas por nós. (3) Acetona e clorofórmio não cabem num β único: os pontos são os da tabela, e β é só do par genérico.
+  (4) As pressões de O₂ no sangue da p. 147 não foram usadas: contrariam o Lehninger, p. 165.
+*/}
+
+import SolutoSeguraSolvente from '../../components/fisico-quimica-05-misturas/SolutoSeguraSolvente.svelte';
+import DoisLiquidosRaoult from '../../components/fisico-quimica-05-misturas/DoisLiquidosRaoult.svelte';
+import ParesQueSeAtraem from '../../components/fisico-quimica-05-misturas/ParesQueSeAtraem.svelte';
+import GarrafaDeGas from '../../components/fisico-quimica-05-misturas/GarrafaDeGas.svelte';
+import GeloSalPanela from '../../components/fisico-quimica-05-misturas/GeloSalPanela.svelte';
+import EmpurrarAOsmose from '../../components/fisico-quimica-05-misturas/EmpurrarAOsmose.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="soluto" titulo="O soluto que segura o solvente" ancora>
+  <SolutoSeguraSolvente
+    client:visible
+    descricao="Um frasco fechado com líquido, vapor e um manômetro. No gráfico ao lado, puxe duas setas para prever se a fusão e a ebulição sobem ou descem. Depois arraste partículas de soluto do pote para o líquido: há menos moléculas no vapor, a coluna do manômetro baixa e só a linha do líquido desce no gráfico, o que afasta os dois pontos de cruzamento."
+  />
+  <Legenda>
+    Preveja com as setas e ponha soluto no líquido. A pressão cai, a fusão desce e a ebulição sobe, tudo pela mesma causa: são as <Termo id="propriedades-coligativas">propriedades coligativas</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma causa, quatro efeitos">
+    **A causa.** O soluto se mistura ao líquido e aumenta a entropia dele. O potencial químico do solvente, μ, cai: μ = μ* + RT ln x. O sólido e o vapor continuam puros, então as linhas deles não mudam *(Atk, p. 150–151)*.
+
+    **Por que a fusão se move mais.** A linha do líquido e a do sólido têm inclinações parecidas. Descer um pouco uma delas desloca bastante o cruzamento. Com o vapor, bem mais inclinado, o deslocamento é menor.
+
+    **Não é uma tampa.** O soluto não tapa a superfície: o efeito aparece até quando ele não fica nela. O que muda é a entropia.
+
+    **Sobre este desenho.** As inclinações e a descida estão exageradas. O soluto não evapora nem entra no sólido.
+
+    As três linhas de μ são as de [potencial químico e fases puras](/fisico-quimica/potencial-quimico-e-fases-puras).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="raoult" titulo="Dois líquidos, um vapor">
+  <DoisLiquidosRaoult
+    client:visible
+    descricao="Um recipiente fechado com os líquidos A e B separados por uma parede móvel. Arraste a parede para escolher a proporção, marque na barra de baixo quanto de A você espera no vapor e erga a parede. As moléculas se misturam, e o vapor sai mais rico em A, o mais volátil. O gráfico mostra as pressões de A, de B e a total."
+  />
+  <Legenda>
+    Escolha a proporção, marque sua previsão e erga a parede. Pela <Termo id="lei-de-raoult">lei de Raoult</Termo>, cada líquido contribui com a sua fração vezes a pressão que teria puro.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o vapor não repete o líquido">
+    **A conta.** Com metade de cada: A contribui com 0,5 × 40 = 20 kPa e B, com 0,5 × 15 = 7,5 kPa. No vapor, A é 20/27,5, ou 73 %.
+
+    **Por que se misturam.** Num par ideal, as atrações entre A e B são iguais às dos puros, e nenhum calor entra ou sai. Meio a meio, a 25 °C, a mistura baixa G em 1,72 kJ/mol só pela entropia.
+
+    **Sobre este desenho.** A e B são genéricos: as pressões de 40 e 15 kPa foram escolhidas por nós. Pares quase ideais são os de moléculas parecidas, como benzeno e metilbenzeno.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="solucoes-reais" titulo="Quando A gosta (ou não) de B">
+  <ParesQueSeAtraem
+    client:visible
+    descricao="Duas moléculas, A e B, ligadas por uma mola. Apertar a mola faz A e B se atraírem mais; esticar faz cada uma preferir as iguais. No frasco embaixo, com a mola bem esticada o líquido se separa em duas camadas, e a curva de energia de Gibbs ao lado ganha dois mínimos. O botão leva a dados reais de acetona e clorofórmio, com duas retas para girar."
+  />
+  <Legenda>
+    Aperte e estique a mola. Na <Termo id="solucao-regular">solução regular</Termo>, um número só, β, conta se A e B se atraem. Acima de 2, o líquido se divide em duas camadas.
+  </Legenda>
+  <EntendaMelhor titulo="Do modelo às medidas">
+    **O modelo.** ΔG = nRT(x_A ln x_A + x_B ln x_B + β x_A x_B). Os dois primeiros termos são a entropia; o último, a energia de juntar A e B *(Atk, p. 149–150)*.
+
+    **Desvios.** β negativo prende as moléculas e baixa a pressão de vapor. β positivo faz o contrário.
+
+    **Acetona e clorofórmio.** O desvio é negativo. Nas pontas diluídas valem retas de Henry, com K = 22,0 kPa para o clorofórmio e 23,3 kPa para a acetona *(Atk, p. 146)*. Nenhum β único descreve os dois lados, por isso usamos os pontos medidos.
+
+    **Atividade.** Para continuar usando μ = μ* + RT ln x em soluções reais, troca-se x pela <Termo id="atividade">atividade</Termo>, a = γx. Para íons, veja [atividade e equilíbrios](/analitica/atividade-e-equilibrios).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="henry" titulo="Henry e a garrafa">
+  <GarrafaDeGas
+    client:visible
+    descricao="Duas garrafas com água, uma com gás carbônico e outra com oxigênio, presas ao mesmo êmbolo. Empurrar o êmbolo aumenta a pressão de 100 até 500 quilopascals e mais gás entra na água; as réguas mostram quanto. Puxar o êmbolo depressa faz o gás carbônico sair em bolhas."
+  />
+  <Legenda>
+    Empurre o êmbolo e solte de uma vez. Pela <Termo id="lei-de-henry">lei de Henry</Termo>, o gás dissolvido cresce junto com a pressão, e cada gás tem a sua constante.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler a constante">
+    **A lei.** p = K × b, com b em mol de gás por quilograma de água. K maior quer dizer que o gás se dissolve menos.
+
+    **Valores a 25 °C, em kPa kg/mol.** CO₂: 3,01 × 10³. O₂: 7,92 × 10⁴. H₂: 1,28 × 10⁵. N₂: 1,56 × 10⁵ *(Atk, Tab. 5.1, p. 147)*.
+
+    **No ar.** O O₂ tem cerca de 21 kPa, e a água guarda 0,27 mmol por quilograma. É com isso que os peixes respiram.
+
+    **Sobre este desenho.** Desprezamos o gás que passa para a água na conta da pressão. O tempo de dissolver é ilustrativo. O CO₂ que reage com a água também ficou de fora.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="gelo-e-panela" titulo="Gelo, sal e panela">
+  <GeloSalPanela
+    client:visible
+    descricao="Um recipiente e um termômetro com duas janelas ampliadas, uma perto da fusão e outra perto da ebulição. Puxe a coluna para congelar ou ferver. Solte moléculas ou sal no líquido e veja as marcas se moverem. Frascos de benzeno e de cânfora trocam o solvente: a mesma dose move a fusão da cânfora muito mais que a da água."
+  />
+  <Legenda>
+    Solte soluto e procure de novo onde congela e onde ferve. Depois troque o solvente: na cânfora, a mesma dose faz um efeito 20 vezes maior que na água.
+  </Legenda>
+  <EntendaMelhor titulo="K_f, K_b e as partículas">
+    **As fórmulas.** ΔT = K_f b na fusão e ΔT = K_b b na ebulição, com b em mol de partículas por quilograma de solvente. Valem para soluções diluídas.
+
+    **De onde vem K.** K = RT²M/ΔH. Na água, 1,86 para a fusão e 0,51 K kg/mol para a ebulição, porque vaporizar custa quase sete vezes mais energia que fundir *(Atk, p. 151–153)*.
+
+    **Sal conta em dobro.** Um NaCl solta dois íons. Sais reais ficam um pouco abaixo disso, pois os íons se atraem.
+
+    **Na cozinha.** Uma colher de sal não esquenta a água: só sobe a ebulição em centésimos de grau.
+
+    **Na bancada (em breve, em conferência):** [crioscopia](/laboratorio/crioscopia).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="osmose" titulo="Empurrar a osmose de volta">
+  <EmpurrarAOsmose
+    client:visible
+    descricao="Um tubo em U com água de um lado, solução do outro e uma membrana no meio, por onde só a água passa. A coluna da solução sobe. Empurre o êmbolo pela alça da direita até o saldo de água parar: essa é a pressão osmótica. Empurrar mais inverte o fluxo. O botão leva a dados de osmometria do PVC, com uma reta de duas pontas móveis que dá a massa molar."
+  />
+  <Legenda>
+    Empurre até a água parar de entrar. Essa pressão é a <Termo id="pressao-osmotica">pressão osmótica</Termo>, Π. Depois use a mesma ideia para medir a massa de um polímero.
+  </Legenda>
+  <EntendaMelhor titulo="Pequena concentração, pressão enorme">
+    **A equação.** Diluída, Π = [B]RT *(Atk, p. 154–155)*. Com 0,10 mol/L a 25 °C, Π = 248 kPa, o peso de uma coluna de água de uns 25 m.
+
+    **Π não está guardada no copo.** Uma solução parada não empurra nada com essa pressão. Π é o que falta aplicar para impedir a entrada de água pura pela membrana.
+
+    **Por que serve para polímeros.** Um polímero tem poucas moléculas por grama: a fusão mal se move, mas a pressão osmótica ainda se mede. Dividindo a altura pela concentração e levando a reta até c = 0, sai M *(Atk, Exemplo 5.4, p. 155–156)*.
+
+    **Sobre este desenho.** Num tubo aberto de verdade, a coluna subiria muito mais do que cabe aqui. O tamanho das partículas é ilustrativo.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **De onde vêm as linhas de μ:** [potencial químico e fases puras](/fisico-quimica/potencial-quimico-e-fases-puras).
+- **Quando o soluto é um íon:** [atividade e equilíbrios](/analitica/atividade-e-equilibrios).
+- **Na bancada (em breve, em conferência):** [crioscopia](/laboratorio/crioscopia) e [diagrama ternário](/laboratorio/diagrama-ternario).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="misturas-solucoes-reais-e-coligativas-01" numero={1} />
+<Questao id="misturas-solucoes-reais-e-coligativas-02" numero={2} />
+<Questao id="misturas-solucoes-reais-e-coligativas-03" numero={3} />
+<Questao id="misturas-solucoes-reais-e-coligativas-04" numero={4} />
+<Questao id="misturas-solucoes-reais-e-coligativas-05" numero={5} />
+
+## Referências
+
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed., Cap. 5, p. 136–159, e Tab. 2.3.
