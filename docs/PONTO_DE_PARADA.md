@@ -5,7 +5,7 @@
 ## Estado atual
 - Site no ar em https://chemlivre.com.br; inauguração em 01/01/2027.
 - Módulos: todas as 7 trilhas `disponivel`. A melhoria segue em público, com o uso e as sugestões (decisão do Gabriel).
-- Prontos em 29/12: átomo de Dalton à tabela periódica (Química Geral), alcenos (Orgânica), misturas e coligativas (Físico-Química) e carboidratos (Bioquímica). Gestos comuns em `src/components/figura-viva/`. Nenhum contrato de módulo ficou por construir.
+- Prontos em 29/12: átomo de Dalton à tabela periódica e ligações químicas (Química Geral), alcenos (Orgânica), misturas e coligativas (Físico-Química) e carboidratos (Bioquímica). Gestos comuns em `src/components/figura-viva/`. Nenhum contrato de módulo ficou por construir.
 - Bancadas: todas as 13 liberadas pelo Gabriel em 28/12 (as novas continuam entrando `em-breve` até ele conferir); precipitação e condutividade, cinética enzimática, calorimetria, dosagem de proteínas, crioscopia, relógio de iodo, recristalização da acetanilida, caseína do leite, aldólica cruzada, ciclo do cobre, cromatografia de aminoácidos, diagrama ternário, esterificação de Fischer, medidas e densidade, volume molar do hidrogênio e corrosão galvânica prontas em 28/12, e teste de chama em 29/12, `em-breve`.
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
@@ -18,4 +18,4 @@
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Próxima tarefa de módulos: escrever os contratos seguintes, a partir de `docs/planos/PLANO_*.md`. Último push: 29/12 (`9e6092d`); os próximos dependem do OK do Gabriel.
+- Próximo módulo: alcinos e reações radicalares (Orgânica), com contrato curto e construção na mesma sessão; depois, diagramas de fases (Físico-Química) e lipídeos (Bioquímica). Último push: 29/12 (`9e6092d`); os próximos dependem do OK do Gabriel.

@@ -1,0 +1,161 @@
+---
+numero: 6
+titulo: "Ligações químicas e polaridade"
+area: estrutura
+resumo: "O que segura os átomos juntos: quem puxa mais o par de elétrons, por que o sal se forma, onde dois hidrogênios param, como fechar octetos, por que o metal dobra e o sal racha, e quando a molécula é polar."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 6 da trilha Química Geral, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Rus1] Russell, Química Geral, vol. 1, Cap. 8 (p. 368–432) e Seção 9.5 (p. 458–462); [CRC] CRC Handbook, 84ª ed., p. 9-18 a 9-20, 9-45, 9-46 e 9-54;
+  [LT] LibreTexts, The Range of Bonding (Nataro). Páginas lidas em 29/12/2026.
+  Números: src/data/quimica-geral-06-ligacoes.json. Modelo: src/lib/quimica-geral-06-ligacoes.ts.
+  Contrato e decisões (valores divergentes do Russell): docs/contratos/quimica-geral-06-ligacoes-quimicas-e-polaridade.md.
+*/}
+
+import QuemPuxaOPar from '../../components/quimica-geral-06-ligacoes/QuemPuxaOPar.svelte';
+import JuntarOsIons from '../../components/quimica-geral-06-ligacoes/JuntarOsIons.svelte';
+import AproximarHidrogenios from '../../components/quimica-geral-06-ligacoes/AproximarHidrogenios.svelte';
+import FecharOctetos from '../../components/quimica-geral-06-ligacoes/FecharOctetos.svelte';
+import EmpurrarCamada from '../../components/quimica-geral-06-ligacoes/EmpurrarCamada.svelte';
+import SetasQueSeSomam from '../../components/quimica-geral-06-ligacoes/SetasQueSeSomam.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="quem-puxa" titulo="Quem puxa mais o par?" ancora>
+  <QuemPuxaOPar
+    client:visible
+    descricao="Dois átomos lado a lado com um par de elétrons entre eles e uma prateleira com oito elementos embaixo. Arraste o par para prever onde ele fica e confira: a nuvem se desloca para o átomo mais eletronegativo, passa quase inteira para ele ou se espalha, se os dois forem metais. Arraste outro átomo da prateleira para um dos lugares e compare. Ao lado, um ponto marca o par no triângulo de ligação."
+  />
+  <Legenda>
+    Preveja, confira e troque os átomos. A diferença de <Termo id="eletronegatividade">eletronegatividade</Termo> diz para onde o par vai; a média separa metal de covalente. É o <Termo id="triangulo-de-ligacao">triângulo de ligação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Três nomes, uma passagem gradual">
+    **Sem fronteira.** Uma ligação iônica pode ser vista como uma covalente muito polar: não há uma linha que separe as duas *(Rus1, p. 398 e 401)*.
+
+    **A regra do 1,7.** Acima dessa diferença, o caráter iônico costuma predominar *(Rus1, p. 399)*. É um guia, e falha: H–F passa de 1,7 e forma moléculas.
+
+    **Por que a média importa.** Na–Na e Cl–Cl têm diferença zero. Dois átomos que puxam pouco soltam os elétrons para o conjunto; dois que puxam muito os seguram entre si *(LibreTexts, The Range of Bonding)*.
+
+    **Medindo.** O dipolo do HCl é 18% do que seria com carga inteira; o do HF, 41%; o do par gasoso NaCl, 79% *(calculado com dipolos e distâncias do CRC, p. 9-18 a 9-20 e 9-45)*.
+
+    **Sobre este desenho.** O deslocamento da nuvem é ilustrativo; a posição no triângulo é calculada.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ionica" titulo="Tirar custa, juntar compensa">
+  <JuntarOsIons
+    client:visible
+    descricao="Um átomo de sódio e um de cloro, longe um do outro. Arraste o elétron de valência do sódio até o cloro: a energia sobe 147 quilojoules por mol. Depois arraste o íon cloreto para perto do íon sódio e acompanhe a energia cair até 412 abaixo dos átomos neutros, a 236 picômetros."
+  />
+  <Legenda>
+    Passe o elétron e depois aproxime os íons. A troca sozinha dá prejuízo; quem paga a <Termo id="ligacao-ionica">ligação iônica</Termo> é a atração entre as cargas.
+  </Legenda>
+  <EntendaMelhor titulo="A conta em kJ/mol">
+    **Tirar e pôr o elétron.** Ionizar o sódio custa 495; o cloro libera 348 ao recebê-lo. Saldo: +147 *(Rus1, p. 378)*.
+
+    **Juntar.** O par gasoso NaCl fica 412 abaixo dos átomos neutros *(CRC, p. 9-54)*. Logo, a aproximação dos íons libera cerca de 559.
+
+    **No sal de cozinha.** Não há pares isolados: cada íon tem seis vizinhos de carga oposta, e a estabilização é maior *(Rus1, p. 379–380)*. A conta completa está na escada de [Born–Haber](/inorganica/solidos-ionicos#born-haber).
+
+    **Sobre este desenho.** A curva junta a atração de Coulomb com uma repulsão de curto alcance ajustada à distância e à energia medidas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="covalente" titulo="Onde dois hidrogênios param">
+  <AproximarHidrogenios
+    client:visible
+    descricao="Dois átomos de hidrogênio, cada um com sua nuvem. Arraste o da direita: as setas mostram se eles se puxam ou se empurram, as nuvens se juntam entre os núcleos e um ponto desce a curva de energia até o fundo, em 74 picômetros. Mais perto que isso, a energia dispara."
+  />
+  <Legenda>
+    Aproxime os átomos até a energia parar de descer. Ali, os dois núcleos puxam o mesmo par: é a <Termo id="ligacao-covalente">ligação covalente</Termo>. Mais perto, eles se empurram.
+  </Legenda>
+  <EntendaMelhor titulo="Ler a curva de energia">
+    **O fundo.** A 74 pm, atração e repulsão empatam. Essa distância é o comprimento da ligação *(Rus1, p. 382–383)*.
+
+    **A profundidade.** O fundo fica 458 kJ/mol abaixo dos átomos separados. Como a molécula nunca para de vibrar, ela já começa 26 acima dele: quebrar a ligação custa 432 *(Rus1, p. 383–384)*.
+
+    **Formar libera, quebrar custa.** Isso vale para toda ligação.
+
+    **Mais fundo ainda.** Por que os dois elétrons cabem ali? Veja [orbitais moleculares](/inorganica/tlv-e-tom#formacao-de-om).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="octeto" titulo="Repartir os pares até fechar">
+  <FecharOctetos
+    client:visible
+    descricao="Os átomos de uma molécula e uma bandeja com todos os pares de elétrons de valência. Arraste cada par para uma ligação, onde ele conta para os dois átomos, ou para cima de um átomo, onde fica como par livre. Toque num par colocado para devolvê-lo. O contador de cada átomo fica verde quando a camada fecha. São três moléculas: água, dióxido de carbono e nitrogênio."
+  />
+  <Legenda>
+    Distribua os pares: o da ligação conta para os dois átomos. Se faltar, transforme um par livre em ligação. Isso é a <Termo id="estrutura-de-lewis-e-octeto">estrutura de Lewis</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Receita e limites">
+    **Receita.** Some os elétrons de valência, ligue os átomos com um par, complete os de fora e, se o do centro ficar com menos de 8, puxe pares livres para as ligações.
+
+    **Guia, não lei.** No BF₃, o boro fica com 6 elétrons *(Rus1, p. 391–395)*. Do terceiro período em diante, alguns átomos passam de 8.
+
+    **Quando um desenho não basta.** O ozônio precisa de dois *(Rus1, p. 393–395)*. Continue em [carga formal e ressonância](/organica/estrutura-e-ressonancia#carga). A forma da molécula sai dos pares: [VSEPR](/inorganica/vsepr).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="camada" titulo="O metal dobra, o sal racha">
+  <EmpurrarCamada
+    client:visible
+    descricao="Dois cristais vistos de lado. Empurre a camada de cima de cada um. No metal, íons positivos num mar de elétrons, a camada desliza e o cristal continua inteiro. No sal, íons positivos e negativos alternados, um passo põe cargas iguais frente a frente e as camadas se separam."
+  />
+  <Legenda>
+    Empurre as duas camadas. Na <Termo id="ligacao-metalica">ligação metálica</Termo>, os elétrons são de todos e acompanham o movimento. No sal, um passo encosta cargas iguais.
+  </Legenda>
+  <EntendaMelhor titulo="O que os elétrons livres explicam">
+    **Dobrar sem quebrar.** Os elétrons continuam entre os íons positivos em qualquer posição *(Rus1, p. 461–462)*.
+
+    **Conduzir.** Eles também andam pelo cristal: por isso o metal conduz corrente *(Rus1, p. 462)*. No sal sólido, os íons estão presos; derretido ou dissolvido, ele conduz.
+
+    **Clivagem.** O sal racha de repente, ao longo de um plano *(Rus1, p. 458)*.
+
+    **Outra leitura.** O mesmo mar visto em níveis de energia: [bandas](/inorganica/solidos-ionicos#bandas).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="polaridade" titulo="Setas que se somam ou se anulam">
+  <SetasQueSeSomam
+    client:visible
+    descricao="Um átomo de oxigênio ligado a dois hidrogênios, com uma seta em cada ligação apontando para o oxigênio. Arraste um hidrogênio para fechar o ângulo: em 180 graus as setas se anulam; em 104,5 graus, o ângulo da água, a soma dá 1,85 debye. Embaixo, três moléculas iguais entre placas carregadas se alinham conforme o dipolo cresce."
+  />
+  <Legenda>
+    Feche o ângulo e veja a seta azul crescer. Ligação polar não basta: a forma decide se sobra <Termo id="momento-dipolar-molecular">momento de dipolo</Termo> na molécula.
+  </Legenda>
+  <EntendaMelhor titulo="Forma e polaridade">
+    **CO₂ e água.** As duas têm ligações polares. O CO₂ é reto e as setas se anulam; a água é angular e elas se somam *(Rus1, p. 421–422)*.
+
+    **BF₃ e NH₃.** Três setas num plano, a 120°, se anulam. Na pirâmide do NH₃ sobra 1,47 D *(Rus1, p. 422–423; CRC, p. 9-46)*.
+
+    **Entre placas.** Moléculas polares se alinham num campo elétrico, e é assim que o dipolo é medido *(Rus1, p. 420)*. Na realidade, a agitação térmica deixa o alinhamento bem menor que o do desenho.
+
+    **Sobre este desenho.** O valor em 104,5° é o medido *(CRC, p. 9-46)*; os outros vêm da soma de duas setas iguais. A água real não fica reta. A seta aponta para o lado negativo.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **A forma das moléculas:** [VSEPR](/inorganica/vsepr), em Inorgânica.
+- **Sólidos iônicos por dentro:** [células, empacotamento e energia de rede](/inorganica/solidos-ionicos).
+- **De onde vem a eletronegatividade:** [estrutura atômica](/inorganica/estrutura-atomica).
+- **O que os íons fazem na água:** [reações em solução](/quimica-geral/reacoes-em-solucao).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="ligacoes-quimicas-e-polaridade-01" numero={1} />
+<Questao id="ligacoes-quimicas-e-polaridade-02" numero={2} />
+<Questao id="ligacoes-quimicas-e-polaridade-03" numero={3} />
+<Questao id="ligacoes-quimicas-e-polaridade-04" numero={4} />
+<Questao id="ligacoes-quimicas-e-polaridade-05" numero={5} />
+
+## Referências
+
+- Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 8, p. 368–432, e Seção 9.5, p. 458–462.
+- Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 9-18 a 9-20 (distâncias), 9-45 e 9-46 (dipolos) e 9-54 (energia do NaCl).
+- LibreTexts, [The Range of Bonding](https://chem.libretexts.org/Courses/Lafayette_College/CHEM_212_213%3A_Inorganic_Chemistry_(Nataro)/02%3A_Molecules/2.06%3A_The_Range_of_Bonding) (Nataro).

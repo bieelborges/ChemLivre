@@ -4047,7 +4047,12 @@
       "revisao": "ia",
       "modulo_principal": "estrutura-e-ressonancia",
       "trilha": "organica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "ligacoes-quimicas-e-polaridade",
+          "trilha": "quimica-geral"
+        }
+      ],
       "cena": "carga"
     },
     {
@@ -5391,6 +5396,81 @@
       "trilha": "bioquimica",
       "tambem_em": [],
       "cena": "ligacao"
+    },
+    {
+      "id": "triangulo-de-ligacao",
+      "nome": "Triângulo de ligação",
+      "definicao": "Mapa de van Arkel e Ketelaar: na horizontal, a média das eletronegatividades dos dois átomos; na vertical, a diferença. Os cantos são a ligação metálica, a covalente e a iônica, e a passagem entre eles é gradual.",
+      "fonte": "LibreTexts, The Range of Bonding (Nataro), https://chem.libretexts.org/Courses/Lafayette_College/CHEM_212_213%3A_Inorganic_Chemistry_(Nataro)/02%3A_Molecules/2.06%3A_The_Range_of_Bonding",
+      "revisao": "ia",
+      "modulo_principal": "ligacoes-quimicas-e-polaridade",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "quem-puxa"
+    },
+    {
+      "id": "ligacao-ionica",
+      "nome": "Ligação iônica",
+      "definicao": "Atração elétrica entre íons de cargas opostas, formados quando um átomo passa elétrons para outro.",
+      "fonte": "Russell, Química Geral, vol. 1, p. 377–381 e 424",
+      "revisao": "ia",
+      "modulo_principal": "ligacoes-quimicas-e-polaridade",
+      "trilha": "quimica-geral",
+      "tambem_em": [
+        {
+          "modulo": "solidos-ionicos"
+        }
+      ],
+      "cena": "ionica"
+    },
+    {
+      "id": "ligacao-covalente",
+      "nome": "Ligação covalente",
+      "definicao": "Ligação em que um par de elétrons é atraído ao mesmo tempo pelos dois núcleos. Se os átomos são diferentes, o par fica mais perto do mais eletronegativo: ligação polar.",
+      "fonte": "Russell, Química Geral, vol. 1, p. 381–384 e 396–398",
+      "revisao": "ia",
+      "modulo_principal": "ligacoes-quimicas-e-polaridade",
+      "trilha": "quimica-geral",
+      "tambem_em": [
+        {
+          "modulo": "tlv-e-tom"
+        }
+      ],
+      "cena": "covalente"
+    },
+    {
+      "id": "estrutura-de-lewis-e-octeto",
+      "nome": "Estrutura de Lewis e octeto",
+      "definicao": "Desenho que reparte os elétrons de valência em pares ligantes e pares livres. O octeto (dois elétrons no hidrogênio) é um bom guia, com exceções como o BF₃.",
+      "fonte": "Russell, Química Geral, vol. 1, p. 369–377 e 391–395",
+      "revisao": "ia",
+      "modulo_principal": "ligacoes-quimicas-e-polaridade",
+      "trilha": "quimica-geral",
+      "tambem_em": [
+        {
+          "modulo": "vsepr"
+        },
+        {
+          "modulo": "estrutura-e-ressonancia",
+          "trilha": "organica"
+        }
+      ],
+      "cena": "octeto"
+    },
+    {
+      "id": "ligacao-metalica",
+      "nome": "Ligação metálica",
+      "definicao": "Atração entre íons positivos e elétrons de valência que se espalham pelo cristal inteiro. Por isso o metal conduz corrente e pode ser deformado sem quebrar.",
+      "fonte": "Russell, Química Geral, vol. 1, p. 461–462",
+      "revisao": "ia",
+      "modulo_principal": "ligacoes-quimicas-e-polaridade",
+      "trilha": "quimica-geral",
+      "tambem_em": [
+        {
+          "modulo": "solidos-ionicos"
+        }
+      ],
+      "cena": "camada"
     }
   ]
 }

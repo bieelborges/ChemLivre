@@ -1,0 +1,26 @@
+{
+  "_leia": "Dados do módulo 6 de Química Geral (ligacoes-quimicas-e-polaridade). Eletronegatividades vêm de src/data/estrutura-atomica.json (não são copiadas aqui). Modelo: src/lib/quimica-geral-06-ligacoes.ts.",
+  "fonte_geral": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 8 (p. 368–432) e Seção 9.5 (p. 458–462); CRC Handbook, 84ª ed., p. 9-18 a 9-20, 9-45, 9-46 e 9-54.",
+  "revisao": "ia",
+  "prateleira": ["Na", "Mg", "Al", "H", "C", "O", "F", "Cl"],
+  "metais": ["Na", "Mg", "Al"],
+  "regra_ionica": { "delta": 1.7, "fonte": "Russell, vol. 1, p. 399 (valor aproximado, a usar com cuidado: p. 401)" },
+  "nacl": {
+    "ionizar_na_kJ": 495, "ganho_cl_kJ": 348, "fonte_eletron": "Russell, vol. 1, p. 378",
+    "energia_ligacao_kJ": 412.1, "fonte_ligacao": "CRC Handbook, 84ª ed., p. 9-54",
+    "distancia_pm": 236.09, "fonte_distancia": "CRC Handbook, 84ª ed., p. 9-20"
+  },
+  "h2": { "distancia_pm": 74, "fundo_kJ": 458, "vibracao_kJ": 26, "ligacao_kJ": 432, "fonte": "Russell, vol. 1, p. 382–384" },
+  "dipolos": {
+    "fonte": "CRC Handbook, 84ª ed., momentos de dipolo p. 9-45 e 9-46; distâncias p. 9-18 a 9-20",
+    "HF": { "mu_D": 1.826178, "r_pm": 91.69 },
+    "HCl": { "mu_D": 1.1086, "r_pm": 127.46 },
+    "NaCl": { "mu_D": 9.00117, "r_pm": 236.09 },
+    "H2O": { "mu_D": 1.8546, "angulo_graus": 104.5 }
+  },
+  "lewis": [
+    { "id": "agua", "formula": "H₂O", "atomos": [{ "el": "H", "valencia": 1 }, { "el": "O", "valencia": 6 }, { "el": "H", "valencia": 1 }], "ligacoes": [[0, 1], [1, 2]] },
+    { "id": "co2", "formula": "CO₂", "atomos": [{ "el": "O", "valencia": 6 }, { "el": "C", "valencia": 4 }, { "el": "O", "valencia": 6 }], "ligacoes": [[0, 1], [1, 2]] },
+    { "id": "n2", "formula": "N₂", "atomos": [{ "el": "N", "valencia": 5 }, { "el": "N", "valencia": 5 }], "ligacoes": [[0, 1]] }
+  ]
+}
