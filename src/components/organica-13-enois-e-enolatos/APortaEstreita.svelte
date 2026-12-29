@@ -2,14 +2,14 @@
   // Cena 4: v = k[cetona][H⁺]. O bromo espera do outro lado da porta; só o ácido muda o tempo.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { tempoHalogenacao } from '../../lib/organica-13-enois-e-enolatos';
   let { descricao }: { descricao: string } = $props();
   const NC = 6, T1 = 4.8;
   let br = $state(1), ac = $state(1), t = $state(-1), hist = $state<{ br: number; ac: number; s: number }[]>([]);
   const T = $derived(T1 * tempoHalogenacao(ac, br)), pass = $derived(t < 0 ? 0 : Math.floor((t / T) * NC + 1e-6)), f = $derived(t < 0 ? 0 : (t / T) * NC - pass);
-  $effect(() => { if (t >= 0 && t < T) return animar((dt) => { t = Math.min(T, t + dt); if (t >= T) hist = [...hist.slice(-3), { br, ac, s: Math.round(60 / ac) }]; }); });
+  $effect(() => { if (t >= 0 && t < T) return correr((dt) => { t = Math.min(T, t + dt); if (t >= T) hist = [...hist.slice(-3), { br, ac, s: Math.round(60 / ac) }]; }); });
   const poe = (q: 'br' | 'ac', v: number) => { if (t >= 0 && t < T) return; t = -1; v = lim(Math.round(v), 1, 3); if (q === 'br') br = v; else ac = v; };
   const u = $derived(hist[hist.length - 1]), p = $derived(hist[hist.length - 2]), corre = $derived(t >= 0 && t < T);
 </script>

@@ -2,7 +2,7 @@
   // Âncora: puxar o átomo de Cl como num estilingue e soltar contra o HI. Só reage com energia e lado certos.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { batida, dados } from '../../lib/quimica-geral-09-cinetica';
   let { descricao }: { descricao: string } = $props();
@@ -12,7 +12,7 @@
   const ux = $derived(Math.cos((ang * Math.PI) / 180)), uy = $derived(Math.sin((ang * Math.PI) / 180));
   const d = $derived(fase === 'mira' ? r : fase === 'vai' ? Math.max(38, r - t * (60 + r * 1.6)) : res === 'reage' ? 38 : 38 + t * (30 + r * 0.6));
   const cl = $derived(fase === 'fim' && res === 'reage' ? { x: O.x - 52 - t * 60, y: O.y + uy * 8 } : { x: O.x + ux * Math.min(d, 150), y: O.y + uy * Math.min(d, 118) });
-  $effect(() => { if (fase === 'vai') return animar((dt) => { t += dt; if (r - t * (60 + r * 1.6) <= 38) { res = batida(E, desvio); fase = 'fim'; t = 0; tent += 1; if (res === 'reage') deu = true; } }); if (fase === 'fim') return animar((dt) => { t = Math.min(1.3, t + dt); }); });
+  $effect(() => { if (fase === 'vai') return correr((dt) => { t += dt; if (r - t * (60 + r * 1.6) <= 38) { res = batida(E, desvio); fase = 'fim'; t = 0; tent += 1; if (res === 'reage') deu = true; } }); if (fase === 'fim') return correr((dt) => { t = Math.min(1.3, t + dt); }); });
   const mira = (p: { x: number; y: number }) => { const dx = p.x - O.x, dy = p.y - O.y; mexeu = true; r = lim(Math.hypot(dx, dy), 48, RM); ang = (Math.atan2(dy, dx) * 180) / Math.PI; if (fase !== 'mira') { fase = 'mira'; t = 0; } dedo = true; };
   let dedo = false, mexeu = $state(false);
   const solta = () => { if (dedo) { dedo = false; atira(); } };

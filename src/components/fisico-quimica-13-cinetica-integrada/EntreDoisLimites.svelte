@@ -2,13 +2,13 @@
   // Cena 5: H₂ + O₂ quente: radicais se multiplicam ou somem, conforme a pressão. Achar a faixa explosiva.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { explode, saldo } from '../../lib/fisico-quimica-13-cinetica-integrada';
   let { descricao }: { descricao: string } = $props();
   let g = $state(0), n = $state(0), t = $state(-1), test = $state<{ g: number; e: boolean }[]>([]);
   const p = $derived(10 ** g), Y = (v: number) => 268 - v * 118, corre = $derived(t >= 0), u = $derived(test[test.length - 1]);
-  $effect(() => { if (t >= 0) return animar((dt) => { t += dt; n = lim(n * Math.exp(saldo(p) * 1.9 * dt), 0, 150); if (n >= 150 || n < 0.5 || t > 6) { const e = explode(p); if (!e) n = 0; test = [...test.filter((x) => Math.abs(x.g - g) > 0.04), { g, e }]; t = -1; } }); });
+  $effect(() => { if (t >= 0) return correr((dt) => { t += dt; n = lim(n * Math.exp(saldo(p) * 1.9 * dt), 0, 150); if (n >= 150 || n < 0.5 || t > 6) { const e = explode(p); if (!e) n = 0; test = [...test.filter((x) => Math.abs(x.g - g) > 0.04), { g, e }]; t = -1; } }); });
   const poe = (v: number) => { if (t >= 0) return; g = lim(Math.round(v * 10) / 10, 0, 2); n = 0; };
   const D = Array.from({ length: 150 }, (_, i) => { const a = i * 2.4, r = 8 + 88 * Math.sqrt(((i * 47) % 150) / 150); return { x: 122 + r * Math.cos(a), y: 140 + r * Math.sin(a) }; });
   const tem = $derived([test.some((x) => !x.e && x.g < 0.8), test.some((x) => x.e), test.some((x) => !x.e && x.g > 1.2)]);

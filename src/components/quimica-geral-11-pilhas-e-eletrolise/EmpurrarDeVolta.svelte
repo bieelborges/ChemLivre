@@ -2,14 +2,14 @@
   // Cena 4: a mesma pilha com uma fonte contra ela. Abaixo de 1,10 V descarrega; acima, recarrega.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { corrente, dados } from '../../lib/quimica-geral-11-pilhas-e-eletrolise';
   let { descricao }: { descricao: string } = $props();
   const E = dados.daniell_V.valor, X = (v: number) => 50 + (v / 2.2) * 260;
   let v = $state(0), z = $state(0.6), t = $state(0), mexeu = $state(false);
   const i = $derived(Math.abs(v - E) < 0.03 ? 0 : corrente(E, v)), anda = $derived((i > 0 && z > 0) || (i < 0 && z < 1));
-  $effect(() => { if (anda && mexeu) return animar((dt) => { t += dt * i; z = lim(z - dt * i * 0.05, 0, 1); }); });
+  $effect(() => { if (anda && mexeu) return correr((dt) => { t += dt * i; z = lim(z - dt * i * 0.05, 0, 1); }); });
   const poe = (x: number) => { v = lim(Math.round(x * 20) / 20, 0, 2.2); mexeu = true; }, f = (x: number) => x.toFixed(2).replace('.', ',');
 </script>
 

@@ -2,14 +2,14 @@
   // Âncora: A → I → P como três tanques. Fechar no instante em que o tanque do meio está mais cheio.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { perfil, tMax } from '../../lib/fisico-quimica-13-cinetica-integrada';
   let { descricao }: { descricao: string } = $props();
   const TF = 14, K = 0.14;
   let v = $state([3, 1]), t = $state(0), on = $state(false), fim = $state(false), mexeu = $state(false), testou = $state(false);
   const ka = $derived(v[0] * K), kb = $derived(v[1] * K), q = $derived(perfil(ka, kb, t)), tm = $derived(tMax(ka, kb)), mx = $derived(perfil(ka, kb, tm).i);
-  $effect(() => { if (on) return animar((dt) => { t = Math.min(TF, t + dt); if (t >= TF) { on = false; fim = true; } }); });
+  $effect(() => { if (on) return correr((dt) => { t = Math.min(TF, t + dt); if (t >= TF) { on = false; fim = true; } }); });
   const TK = $derived([{ n: 'A', x: 62, y: 16, f: q.a, c: 'ta' }, { n: 'I', x: 180, y: 52, f: q.i, c: 'ti' }, { n: 'P', x: 298, y: 88, f: q.p, c: 'tp' }]), H = 74, GX = (s: number) => 40 + (s / TF) * 300, GY = (f: number) => 296 - f * 96;
   const lin = (k: 'a' | 'i' | 'p') => Array.from({ length: Math.floor(t * 5) + 1 }, (_, i) => `${GX(i / 5)},${GY(perfil(ka, kb, i / 5)[k])}`).join(' ');
   const poe = (i: number, n: number) => { if (on) return; t = 0; fim = false; mexeu = true; v[i] = lim(Math.round(n), 1, 6); };

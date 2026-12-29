@@ -2,11 +2,11 @@
   // Âncora: pilha de Daniell. Sem fio ou sem ponte a lâmpada não acende; com os dois, o zinco some e o cobre cresce.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   let { descricao }: { descricao: string } = $props();
   let fio = $state(false), ponte = $state(false), t = $state(0), q = $state(0);
   const on = $derived(fio && ponte && q < 1);
-  $effect(() => { if (on) return animar((dt) => { t += dt; q = Math.min(1, q + dt / 14); }); });
+  $effect(() => { if (on) return correr((dt) => { t += dt; q = Math.min(1, q + dt / 14); }); });
   const FIO = [[95, 92], [95, 42], [265, 42], [265, 92]], noFio = (u: number) => { const s = [50, 170, 50]; let d = u * 270; for (let i = 0; i < 3; i++) { if (d <= s[i]) return { x: FIO[i][0] + ((FIO[i + 1][0] - FIO[i][0]) * d) / s[i], y: FIO[i][1] + ((FIO[i + 1][1] - FIO[i][1]) * d) / s[i] }; d -= s[i]; } return { x: 265, y: 92 }; };
 </script>
 

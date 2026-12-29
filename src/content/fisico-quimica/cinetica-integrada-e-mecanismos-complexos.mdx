@@ -1,0 +1,154 @@
+---
+numero: 13
+titulo: "Cinética integrada e mecanismos"
+area: estrutura
+resumo: "Feche a torneira no pico do intermediário, estique um eixo até a curva virar reta, cutuque um equilíbrio, aperte um gás e ache a faixa em que uma mistura explode."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 13 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Atk] Atkins & de Paula, Physical Chemistry, 8ª ed. em inglês, Caps. 22 e 23, p. 791–850, lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-13-cinetica-integrada.json. Modelo: src/lib/fisico-quimica-13-cinetica-integrada.ts. Contrato e decisões: docs/contratos/fisico-quimica-13-cinetica-integrada.md.
+*/}
+
+import TresTanques from '../../components/fisico-quimica-13-cinetica-integrada/TresTanques.svelte';
+import EndireitarCurva from '../../components/fisico-quimica-13-cinetica-integrada/EndireitarCurva.svelte';
+import OSalto from '../../components/fisico-quimica-13-cinetica-integrada/OSalto.svelte';
+import QuebrarOuEsfriar from '../../components/fisico-quimica-13-cinetica-integrada/QuebrarOuEsfriar.svelte';
+import EntreDoisLimites from '../../components/fisico-quimica-13-cinetica-integrada/EntreDoisLimites.svelte';
+import QuatroSaidas from '../../components/fisico-quimica-13-cinetica-integrada/QuatroSaidas.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="tanques" titulo="Três tanques em fila" ancora>
+  <TresTanques
+    client:visible
+    descricao="Três tanques ligados por duas torneiras: A enche I, I enche P. O nível de I sobe, passa por um máximo e cai. Com a segunda torneira larga, I quase não se acumula."
+  />
+  <Legenda>
+    Colha o máximo de I. Ele é um <Termo id="intermediario-de-reacao">intermediário de reação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A hora certa e o atalho">
+    **O pico:** $t = \ln(k_a/k_b)/(k_a-k_b)$ *(Atk, p. 812)*. Vale para parar uma síntese antes que o produto se estrague.
+
+    **Segunda torneira larga:** I fica pouco e quase constante. É a <Termo id="aproximacao-do-estado-estacionario">aproximação do estado estacionário</Termo>, e o primeiro passo dita o ritmo *(Atk, p. 812–813)*.
+
+    **Se I volta a A depressa,** antes de seguir, há um pré-equilíbrio *(Atk, p. 815)*.
+
+    **Duas saídas para um mesmo reagente:** [depressa ou estável](/organica/enois-enolatos-e-alquilacao-alfa#lados).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="endireitar" titulo="Endireitar a curva">
+  <EndireitarCurva
+    client:visible
+    descricao="Três reações, uma de cada vez. Com o eixo logarítmico, a primeira vira reta: é de ordem um. Com o eixo do inverso, a segunda: ordem dois. Com o eixo normal, a terceira: ordem zero."
+  />
+  <Legenda>
+    Puxe a régua. Cada reta é uma <Termo id="lei-de-velocidade-integrada">lei de velocidade integrada</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="As três retas">
+    **Ordem zero:** $[A] = [A]_0 - kt$. **Um:** $\ln[A] = \ln[A]_0 - kt$. **Dois:** $1/[A] = 1/[A]_0 + kt$ *(Atk, p. 798–803)*.
+
+    **A inclinação dá k,** com o sinal de cada caso.
+
+    **Cuidado:** com poucos pontos, ou só o começo da reação, quase tudo parece reta. É preciso acompanhar boa parte do consumo.
+
+    **De onde vem a ordem:** [quem manda na velocidade](/quimica-geral/cinetica-quimica-introdutoria#ordem).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="salto" titulo="O salto de temperatura">
+  <OSalto
+    client:visible
+    descricao="Dois tanques, A e B, em equilíbrio. Um salto de temperatura muda o equilíbrio e os níveis correm para o novo ponto. O tempo até o meio do caminho é o mesmo para saltos pequenos e grandes."
+  />
+  <Legenda>
+    Compare dois saltos. É um dos <Termo id="metodos-de-relaxacao">métodos de relaxação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Medir o que é rápido demais">
+    **O ritmo da volta:** $1/\tau = k_a + k_b$, ida mais volta *(Atk, p. 805)*. Com a constante de equilíbrio, separam-se as duas.
+
+    **Na prática:** descargas elétricas ou lasers aquecem a água alguns kelvins em microssegundos ou menos *(Atk, p. 805)*.
+
+    **Na cena** supomos que as constantes mudam pouco entre um salto e outro.
+
+    **Por que o equilíbrio muda:** [van ’t Hoff](/fisico-quimica/equilibrio-quimico-termodinamico#van-t-hoff).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="quebrar" titulo="Quebrar ou esfriar">
+  <QuebrarOuEsfriar
+    client:visible
+    descricao="Um gás num êmbolo. Uma molécula que ganhou energia numa batida pode quebrar ou esfriar em outra batida. Em baixa pressão quase todas quebram e a ordem é dois. Em alta pressão quase todas esfriam e a ordem é um."
+  />
+  <Legenda>
+    Vá de um extremo ao outro. É o <Termo id="mecanismo-de-lindemann">mecanismo de Lindemann–Hinshelwood</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma reação, duas ordens">
+    **O enigma:** se a energia vem de batidas entre duas moléculas, como a reação pode ser de primeira ordem? *(Atk, p. 820)*
+
+    **A conta:** $v = \dfrac{k_a k_b [A]^2}{k_b + k_a^{\prime}[A]}$. Muito gás: o denominador cancela um [A]. Pouco gás: sobra $[A]^2$ *(Atk, p. 820–821)*.
+
+    **Falta algo:** a energia precisa ainda chegar à ligação certa, e o modelo simples não acerta os números finos *(Atk, p. 821)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="limites" titulo="Entre dois limites">
+  <EntreDoisLimites
+    client:visible
+    descricao="Um vaso com hidrogênio e oxigênio quentes e seis radicais. Com pouca pressão, os radicais se apagam na parede. Com pressão média, multiplicam-se e a mistura explode. Com mais pressão, viram HO₂ e a mistura volta a ficar calma."
+  />
+  <Legenda>
+    Ache a faixa. O motor é a <Termo id="ramificacao-de-cadeia">ramificação de cadeia</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Mais nem sempre é pior">
+    **Um vira dois:** $\ce{H. + O2 -> .OH + .O.}$ é um passo de ramificação *(Atk, p. 833)*.
+
+    **Limites:** existem acima de cerca de 730 K *(Atk, p. 833)*. Há ainda um terceiro, em pressão mais alta, onde volta a explodir; a cena não o mostra.
+
+    **A escala de pressão aqui é ilustrativa.** Não serve para prever segurança: hidrogênio com ar é perigoso.
+
+    **Cadeia sem ramificação:** [reações radicalares](/organica/alquinos-e-reacoes-radicalares).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="saidas" titulo="Quatro saídas">
+  <QuatroSaidas
+    client:visible
+    descricao="Cem moléculas excitadas saem por quatro portas: brilho, calor, tripleto e reação. A fração de cada uma é a sua largura dividida pela soma. Alargar uma tira das outras; fechar uma favorece as demais e aumenta a duração do estado."
+  />
+  <Legenda>
+    Vença os dois desafios. Cada fração é um <Termo id="rendimento-quantico">rendimento quântico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma corrida entre destinos">
+    **A regra:** $\phi_i = k_i / \sum k$, e a soma dá 1 *(Atk, p. 847–848)*.
+
+    **Tempo importa:** num exemplo do livro, a reação leva 59 µs, a fluorescência 1 ns e a fosforescência 1 ms. Só o tripleto vive o bastante para reagir *(Atk, p. 847)*.
+
+    **Larguras e tempos da cena são ilustrativos.**
+
+    **Onde isso se mede:** [luminescência molecular](/instrumental/luminescencia-molecular).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Antes daqui:** [cinética introdutória](/quimica-geral/cinetica-quimica-introdutoria).
+- **Estado estacionário na vida:** [enzimas](/bioquimica/enzimas-michaelis-menten).
+- **Com dados de bancada:** [cinética e Arrhenius](/laboratorio/cinetica-arrhenius).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="cinetica-integrada-e-mecanismos-complexos-01" numero={1} />
+<Questao id="cinetica-integrada-e-mecanismos-complexos-02" numero={2} />
+<Questao id="cinetica-integrada-e-mecanismos-complexos-03" numero={3} />
+<Questao id="cinetica-integrada-e-mecanismos-complexos-04" numero={4} />
+<Questao id="cinetica-integrada-e-mecanismos-complexos-05" numero={5} />
+
+## Referências
+
+- Atkins, P.; de Paula, J. *Physical Chemistry*, 8ª ed. (em inglês), Caps. 22 e 23, p. 791–850.

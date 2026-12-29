@@ -3,9 +3,11 @@
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
   import { animar } from '../figura-viva/animar';
+  import { semMovimento } from '../figura-viva/gesto';
   let { descricao }: { descricao: string } = $props();
   const EX = [66, 180, 294];
   let pre = $state<number[]>([]), t = $state(0), b = $state(0);
+  $effect(() => { if (semMovimento() && pre.length === 3) b = 1; });
   $effect(() => animar((dt) => { t += dt; if (pre.length === 3 && b < 1) b = Math.min(1, b + dt * 0.5); }));
   const abre = (i: number) => pre.includes(i);
 </script>

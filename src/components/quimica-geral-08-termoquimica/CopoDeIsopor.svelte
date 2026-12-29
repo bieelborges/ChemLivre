@@ -2,13 +2,13 @@
   // Âncora: colheradas de sal num copo isolado; o termômetro sobe ou desce conforme o sinal da dissolução.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { dados, dissolver } from '../../lib/quimica-geral-08-termoquimica';
   let { descricao }: { descricao: string } = $props();
   const SAIS = dados.sais.itens, N = 0.1, MAX = 4;
   let sal = $state(''), n = $state(0), T = $state(25), provados = $state<string[]>([]);
   const it = $derived(SAIS.find((s) => s.id === sal)), alvo = $derived(25 + (it ? dissolver(it.dH, N * n) : 0)), dt = $derived(alvo - 25);
-  $effect(() => { if (Math.abs(alvo - T) > 0.02) return animar((d) => { const k = Math.min(1, d * 3); T = Math.abs(alvo - T) < 0.05 ? alvo : T + (alvo - T) * k; }); });
+  $effect(() => { if (Math.abs(alvo - T) > 0.02) return correr((d) => { const k = Math.min(1, d * 3); T = Math.abs(alvo - T) < 0.05 ? alvo : T + (alvo - T) * k; }); });
   function poe(id: string) { if (id !== sal) { sal = id; n = 1; T = 25; } else if (n < MAX) n++; if (!provados.includes(id)) provados = [...provados, id]; }
   const ty = (t: number) => 236 - ((t - 5) / 45) * 190, num = (v: number) => v.toFixed(1).replace('.', ',').replace('-', '−');
   const GR = Array.from({ length: 24 }, (_, i) => ({ x: 74 + ((i * 0.618034) % 1) * 92, y: 224 - ((i * 0.7548 + 0.3) % 1) * 20 }));

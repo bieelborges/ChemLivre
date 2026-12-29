@@ -2,12 +2,12 @@
   // Cena 4: cetona + 2 ROH ⇌ acetal + H₂O. Sem ácido nada anda; tirar água puxa para o acetal, pôr água devolve a cetona.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { acetal } from '../../lib/organica-10-aldeidos-e-cetonas';
   let { descricao }: { descricao: string } = $props();
   let ac = $state(false), w = $state(2), f = $state(0), foi = $state<string[]>([]), parado = $state(false);
   const alvo = $derived(ac ? acetal(w) : f);
-  $effect(() => { if (Math.abs(alvo - f) > 0.004) return animar((dt) => (f += (alvo - f) * Math.min(1, dt * 2.6))); });
+  $effect(() => { if (Math.abs(alvo - f) > 0.004) return correr((dt) => (f += (alvo - f) * Math.min(1, dt * 2.6))); });
   const n = $derived(Math.round(f * 9)), fora = $derived(4 - w);
   const marca = (k: string) => { if (!foi.includes(k)) foi = [...foi, k]; };
   function acido(id: string) { if (id === 'fr') { ac = true; parado = false; } }

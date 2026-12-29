@@ -3,11 +3,12 @@
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
   import { animar } from '../figura-viva/animar';
-  import { lim } from '../figura-viva/gesto';
+  import { lim, semMovimento } from '../figura-viva/gesto';
   import { fbpase, pfk } from '../../lib/bioquimica-08-glicolise-e-pentoses';
   let { descricao }: { descricao: string } = $props();
   let g = $state(0.5), f = $state(0.5), a = $state(0), b = $state(0), viu = $state<string[]>([]);
   const va = $derived(pfk(f) / 0.85), vb = $derived(fbpase(f) / 0.52);
+  $effect(() => { if (semMovimento()) f = g; });
   $effect(() => animar((dt) => { f += (g - f) * Math.min(1, dt * 2.5); a += va * dt * 150; b += vb * dt * 150; }));
   const Y = $derived(270 - g * 200);
   const muda = (v: number) => { g = lim(v, 0, 1); const z = g > 0.8 ? 'alta' : g < 0.2 ? 'baixa' : ''; if (z && !viu.includes(z)) viu = [...viu, z]; };

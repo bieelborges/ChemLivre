@@ -2,12 +2,12 @@
   // Cena 6: câmara com mitocôndrias e eletrodo de O₂. Cada frasco pingado acrescenta um trecho às duas curvas.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { camara, type Frasco } from '../../lib/bioquimica-09-ciclo-e-fosforilacao-oxidativa';
   let { descricao }: { descricao: string } = $props();
   const F: { id: Frasco; c: string }[] = [{ id: 'succinato', c: 'a' }, { id: 'ADP', c: 'b' }, { id: 'oligomicina', c: 'd' }, { id: 'DNP', c: 'e' }, { id: 'cianeto', c: 'f' }];
   let seq = $state<Frasco[]>([]), t = $state(0);
-  $effect(() => { if (t < seq.length) return animar((dt) => (t = Math.min(seq.length, t + dt * 0.9))); });
+  $effect(() => { if (t < seq.length) return correr((dt) => (t = Math.min(seq.length, t + dt * 0.9))); });
   // pontos acumulados em cada fim de trecho
   const pts = $derived.by(() => { const o = [0], a = [0]; seq.forEach((_, i) => { const v = camara(seq.slice(0, i + 1)); o.push(o[i] + v.o2); a.push(a[i] + v.atp); }); return { o, a }; });
   const X = (q: number) => 30 + q * 41, Y = (q: number) => 176 - q * 32, v = $derived(camara(seq)), ult = $derived(seq[seq.length - 1]);

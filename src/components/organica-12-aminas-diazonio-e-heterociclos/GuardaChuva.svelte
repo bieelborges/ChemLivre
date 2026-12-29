@@ -2,13 +2,13 @@
   // Cena 2: a pirâmide do nitrogênio vira como guarda-chuva ao vento; a do carbono não, porque teria de romper ligação.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { energia } from '../../lib/organica-12-aminas-diazonio-e-heterociclos';
   let { descricao }: { descricao: string } = $props();
   let u = $state(1), solto = $state(false), virou = $state(0), carb = $state(false), bateu = $state(false), lado = 1;
   const Y = (v: number) => 122 - v * 34, G = [{ x: 84, n: 'CH₃', c: 'a' }, { x: 226, n: 'C₂H₅', c: 'b' }, { x: 300, n: 'H', c: 'c' }];
-  $effect(() => { if (solto) return animar((dt) => { const a = u >= 0 ? 1 : -1; u += (a - u) * Math.min(1, dt * 7); if (Math.abs(a - u) < 0.01) { u = a; solto = false; } }); });
+  $effect(() => { if (solto) return correr((dt) => { const a = u >= 0 ? 1 : -1; u += (a - u) * Math.min(1, dt * 7); if (Math.abs(a - u) < 0.01) { u = a; solto = false; } }); });
   const poe = (v: number) => { solto = false; if (carb) { if (v < 0.45) bateu = true; u = lim(v, 0.45, 1); return; } u = lim(v, -1, 1); const l = u > 0.05 ? 1 : u < -0.05 ? -1 : lado; if (l !== lado) { lado = l; virou++; } };
   const EX = (v: number) => 180 + v * 110, EY = (v: number) => 296 - energia(v) * 2.2;
 </script>

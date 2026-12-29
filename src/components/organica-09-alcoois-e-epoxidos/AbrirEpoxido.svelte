@@ -2,13 +2,13 @@
   // Âncora: levar o nucleófilo às costas de um dos carbonos do epóxido, em ácido ou em base, e ver o anel abrir.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { abertura, dados, principal, type Lado } from '../../lib/organica-09-alcoois-e-epoxidos';
   let { descricao }: { descricao: string } = $props();
   const EP = dados.epoxidos.itens;
   let k = $state(0), meio = $state<'acido' | 'base' | ''>(''), lado = $state<Lado>('dir'), p = $state(0), erro = $state<'' | 'frente' | 'impedido'>(''), feitos = $state(0);
   const e = $derived(EP[k]), ab = $derived(meio ? abertura(e.id, meio) : null), maior = $derived(meio ? principal(e.id, meio) : 'dir');
-  $effect(() => { if (meio && p < 1) return animar((dt) => (p = Math.min(1, p + dt * 1.8))); });
+  $effect(() => { if (meio && p < 1) return correr((dt) => (p = Math.min(1, p + dt * 1.8))); });
   function chega(m: 'acido' | 'base', onde: string) {
     if (onde === 'cima') { erro = 'frente'; return; }
     if (abertura(e.id, m)[onde as Lado] === 0) { erro = 'impedido'; return; }

@@ -2,10 +2,10 @@
   // Cena 2: levar um H do carbono ao oxigênio. Na acetona volta logo; na 2,4-pentanodiona parte fica.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   let { descricao }: { descricao: string } = $props();
   let m = $state(0), enol = $state(false), t = $state(0), foi = $state([false, false]);
-  $effect(() => { if (enol && m === 0) return animar((dt) => { t += dt; if (t > 1.3) { enol = false; t = 0; } }); });
+  $effect(() => { if (enol && m === 0) return correr((dt) => { t += dt; if (t > 1.3) { enol = false; t = 0; } }); });
   const poe = () => { enol = true; t = 0; foi[m] = true; };
   const C = $derived(m ? { x: 180, y: 118 } : { x: 236, y: 128 }), O = $derived(m ? { x: 118, y: 46 } : { x: 180, y: 40 });
 </script>

@@ -2,12 +2,12 @@
   // Cena 6: dois frascos de água oxigenada com balão. O iodeto abre outro caminho; o volume final é o mesmo.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { dados } from '../../lib/quimica-geral-09-cinetica';
   let { descricao }: { descricao: string } = $props();
   let pos = $state([false, false]), v = $state([0, 0]), tempo = $state(0), usou = $state(false);
   // tempo do desenho: com iodeto enche em segundos; sem ele, quase nada
-  $effect(() => { if (usou && Math.min(v[0], v[1]) < 0.985) return animar((dt) => { tempo += dt; v = v.map((q, i) => q + (1 - q) * dt * (pos[i] ? 0.9 : 0.012)); }); });
+  $effect(() => { if (usou && Math.min(v[0], v[1]) < 0.985) return correr((dt) => { tempo += dt; v = v.map((q, i) => q + (1 - q) * dt * (pos[i] ? 0.9 : 0.012)); }); });
   const Ea = dados.peroxido.Ea_kJ, hy = (e: number) => 300 - e * 1.02, ambos = $derived(pos[0] && pos[1]);
   const X = [66, 186];
   const poe = (id: string) => { const i = +id; pos = pos.map((q, j) => q || j === i); usou = true; };

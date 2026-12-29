@@ -2,13 +2,13 @@
   // Cena 3: queimar 1 g de cada combustível sob 1 kg de água; por grama, a ordem não é a do calor por mol.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { aquece, dados, porGrama } from '../../lib/quimica-geral-08-termoquimica';
   let { descricao }: { descricao: string } = $props();
   const C = dados.combustiveis.itens;
   let f = $state(''), p = $state(1), feitos = $state<string[]>([]), t = $state(0);
   const it = $derived(C.find((x) => x.id === f)), q = $derived(it ? porGrama(it.dH, it.M) : 0), dT = $derived(aquece(q) * p);
-  $effect(() => { if (it && p < 1) return animar((d) => { t += d; p = Math.min(1, p + d * 0.7); if (p >= 1 && !feitos.includes(f)) feitos = [...feitos, f]; }); });
+  $effect(() => { if (it && p < 1) return correr((d) => { t += d; p = Math.min(1, p + d * 0.7); if (p >= 1 && !feitos.includes(f)) feitos = [...feitos, f]; }); });
   const poe = (id: string) => { f = id; p = 0; }, cx = (k: number) => 40 + k * 70;
 </script>
 

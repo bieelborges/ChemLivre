@@ -2,13 +2,13 @@
   // Cena 3: três alavancas de Haber. Apertar, aquecer na medida e retirar a amônia para encher o tanque.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { fracaoNH3, rapidez } from '../../lib/quimica-geral-10-equilibrio-e-ph';
   let { descricao }: { descricao: string } = $props();
   let P = $state(1), T = $state(400), aberta = $state(false), y = $state(0), tq = $state(0);
   const eq = $derived(fracaoNH3(T, P)), v = $derived(rapidez(T)), prod = $derived(v * eq);
-  $effect(() => { if (tq < 1 && (Math.abs(y - eq) > 0.004 || (aberta && prod > 0.002))) return animar((dt) => { y += (eq - y) * Math.min(1, dt * (0.15 + 4 * v)); if (aberta) tq = Math.min(1, tq + dt * prod * 0.75); }); });
+  $effect(() => { if (tq < 1 && (Math.abs(y - eq) > 0.004 || (aberta && prod > 0.002))) return correr((dt) => { y += (eq - y) * Math.min(1, dt * (0.15 + 4 * v)); if (aberta) tq = Math.min(1, tq + dt * prod * 0.75); }); });
   const py = $derived(62 + (P / 200) * 58), n = $derived(Math.round(y * 24)), ty = $derived(232 - ((T - 400) / 400) * 150);
   const mP = (q: number) => (P = lim(Math.round(q), 1, 200)), mT = (q: number) => (T = lim(Math.round(q / 10) * 10, 400, 800));
 </script>

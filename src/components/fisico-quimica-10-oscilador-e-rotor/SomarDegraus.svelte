@@ -3,11 +3,12 @@
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
   import { animar } from '../figura-viva/animar';
-  import { lim } from '../figura-viva/gesto';
+  import { lim, semMovimento } from '../figura-viva/gesto';
   import { dados, paraKJ } from '../../lib/fisico-quimica-10-oscilador-e-rotor';
   let { descricao }: { descricao: string } = $props();
   const S = dados.hgh.saltos_cm, AC = [0, ...S.map((_, i) => S.slice(0, i + 1).reduce((a, b) => a + b, 0))];
   let k = $state(0), t = $state(0);
+  $effect(() => { if (semMovimento()) voa = k === 4 ? 1 : 0; });
   $effect(() => animar((dt) => { t += dt; if (k === 4) voa = Math.min(1, voa + dt * 0.8); else voa = 0; }));
   let voa = $state(0);
   const Y = (e: number) => 286 - (e / 2973.7) * 236, amp = $derived(5 + k * 6), d = $derived(k === 4 ? 74 + voa * 54 : 58 + k * 4 + amp * Math.sin(t * (9 - k * 1.6)));

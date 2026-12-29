@@ -3,12 +3,12 @@
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   let { descricao }: { descricao: string } = $props();
   const K = 4.6, HA = 30.5 * K, HG = 13.8 * K, CX = 172, CY = 62, r = 22, Rg = (r * 30.5) / 13.8;
   let pino = $state(false), p = $state(0), solto = $state(true), perdeu = $state(false), fez = $state(false);
-  $effect(() => { if (solto && p > 0 && p < 1) return animar((dt) => { p = p > 0.5 ? Math.min(1, p + dt * 1.6) : Math.max(0, p - dt * 1.6); if (p >= 1) fim(); }); });
+  $effect(() => { if (solto && p > 0 && p < 1) return correr((dt) => { p = p > 0.5 ? Math.min(1, p + dt * 1.6) : Math.max(0, p - dt * 1.6); if (p >= 1) fim(); }); });
   const fim = () => { if (pino) fez = true; else perdeu = true; };
   const ya = $derived(118 + p * HA), yg = $derived(272 - (pino ? p * HG : 0)), ang = $derived((p * HA) / Rg * (180 / Math.PI));
   const zera = () => { p = 0; fez = false; };

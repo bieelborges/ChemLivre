@@ -2,12 +2,12 @@
   // Cena 2: o intermediário tetraédrico tem quatro grupos; puxar para fora o que aceita sair, para o C=O voltar.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { CASOS } from '../../lib/organica-11-acidos-carboxilicos-e-derivados';
   let { descricao }: { descricao: string } = $props();
   let r = $state(0), fora = $state(-1), erro = $state(-1), agua = $state(false), p = $state(0);
   const c = $derived(CASOS[r]), G = [{ x: 92, y: 186 }, { x: 180, y: 226 }, { x: 268, y: 186 }], O = { x: 180, y: 74 }, C = { x: 180, y: 146 }, fim = $derived(fora >= 0 || agua);
-  $effect(() => { if (fim && p < 1) return animar((dt) => (p = Math.min(1, p + dt * 1.8))); });
+  $effect(() => { if (fim && p < 1) return correr((dt) => (p = Math.min(1, p + dt * 1.8))); });
   const tira = (i: number) => { if (c.grupos[i] === c.sai) { fora = i; p = 0; erro = -1; } else erro = i; };
   const troca = () => { r = (r + 1) % 3; fora = -1; erro = -1; agua = false; p = 0; };
 </script>

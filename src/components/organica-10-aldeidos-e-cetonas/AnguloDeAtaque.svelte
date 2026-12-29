@@ -2,13 +2,13 @@
   // Âncora: levar o nucleófilo ao carbono da carbonila vista de perfil. Só o caminho por cima (ou por baixo), inclinado para longe do O, dá certo.
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { chegada, dados } from '../../lib/organica-10-aldeidos-e-cetonas';
   let { descricao }: { descricao: string } = $props();
   const C = { x: 172, y: 168 };
   let a = $state(38), r = $state(122), p = $state(0), feito = $state(false), erro = $state(''), dedo = false;
-  $effect(() => { if (feito && p < 1) return animar((dt) => (p = Math.min(1, p + dt * 2))); });
+  $effect(() => { if (feito && p < 1) return correr((dt) => (p = Math.min(1, p + dt * 2))); });
   const s = $derived(a < 0 ? -1 : 1), rad = $derived((a * Math.PI) / 180), alvoA = $derived(s * dados.ataque.angulo_com_CO);
   const rr = $derived(feito ? r + (46 - r) * p : r), aa = $derived(feito ? a + (alvoA - a) * p : a), N = $derived({ x: C.x + rr * Math.cos((aa * Math.PI) / 180), y: C.y - rr * Math.sin((aa * Math.PI) / 180) });
   // ao virar sp³, O e grupos se afastam do nucleófilo

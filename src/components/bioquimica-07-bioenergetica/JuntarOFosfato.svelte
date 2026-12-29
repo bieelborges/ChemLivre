@@ -3,14 +3,14 @@
   import '../figura-viva/estilo.css';
   import Alca from '../figura-viva/Alca.svelte';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { lim } from '../figura-viva/gesto';
   import { repulsao } from '../../lib/bioquimica-07-bioenergetica';
   let { descricao }: { descricao: string } = $props();
   const X0 = 326, X1 = 206;
   let p = $state(0), solto = $state(true), preso = $state(false), abriu = $state(false), voltou = $state(false), pico = $state(0);
   const x = $derived(X0 - p * (X0 - X1)), E = $derived(repulsao(p));
-  $effect(() => { if (solto && !preso && p > 0) return animar((dt) => { p = Math.max(0, p - dt * (0.5 + p * 2.6)); if (p === 0 && !abriu) voltou = true; }); });
+  $effect(() => { if (solto && !preso && p > 0) return correr((dt) => { p = Math.max(0, p - dt * (0.5 + p * 2.6)); if (p === 0 && !abriu) voltou = true; }); });
   const poe = (v: number) => { solto = false; abriu = false; p = lim(v, 0, 1); pico = Math.max(pico, p); if (p > 0.97) { p = 1; preso = true; solto = true; } };
   const curva = Array.from({ length: 61 }, (_, i) => i / 60).map((q) => `${X0 - q * (X0 - X1)},${268 - repulsao(q) * 2.6}`).join(' ');
 </script>

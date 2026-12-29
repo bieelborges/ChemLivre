@@ -2,13 +2,13 @@
   // Cena 2: 100 g de metal a 100 °C em 100 g de água a 20 °C; o calor específico decide quanto a água esquenta.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { dados, mistura } from '../../lib/quimica-geral-08-termoquimica';
   let { descricao }: { descricao: string } = $props();
   const M = dados.metais.itens;
   let m = $state(''), p = $state(1), feitos = $state<Record<string, number>>({});
   const it = $derived(M.find((x) => x.id === m)), Tf = $derived(it ? mistura(it.c, 100, 100, 100, 20) : 20), Ta = $derived(20 + (Tf - 20) * p), Tm = $derived(100 + (Tf - 100) * p);
-  $effect(() => { if (it && p < 1) return animar((d) => { p = Math.min(1, p + d * 0.6); if (p >= 1) feitos = { ...feitos, [m]: Tf }; }); });
+  $effect(() => { if (it && p < 1) return correr((d) => { p = Math.min(1, p + d * 0.6); if (p >= 1) feitos = { ...feitos, [m]: Tf }; }); });
   const poe = (id: string) => { m = id; p = 0; };
   const n1 = (v: number) => v.toFixed(1).replace('.', ','), nf = $derived(Object.keys(feitos).length);
   const TAM: Record<string, number> = { Al: 44, Fe: 30, Cu: 28, Pb: 26 };

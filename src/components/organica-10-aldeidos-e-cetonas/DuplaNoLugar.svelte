@@ -2,11 +2,11 @@
   // Cena 5: trocar O por CH₂. O ilureto põe a dupla exatamente onde estava o C=O; Grignard e desidratação misturam.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { dados } from '../../lib/organica-10-aldeidos-e-cetonas';
   let { descricao }: { descricao: string } = $props();
   let via = $state<'' | 'wit' | 'gri'>(''), p = $state(0), viu = $state<string[]>([]);
-  $effect(() => { if (via && p < 1) return animar((dt) => { p = Math.min(1, p + dt / 2.6); if (p >= 1 && !viu.includes(via)) viu = [...viu, via]; }); });
+  $effect(() => { if (via && p < 1) return correr((dt) => { p = Math.min(1, p + dt / 2.6); if (p >= 1 && !viu.includes(via)) viu = [...viu, via]; }); });
   const f = $derived(via === 'wit' ? (p < 0.3 ? 1 : p < 0.75 ? 2 : 3) : 0), g = dados.metileno.grignard;
   const HEX = (x: number, y: number, r: number) => Array.from({ length: 6 }, (_, i) => `${x + r * Math.sin((i * Math.PI) / 3)},${y - r * Math.cos((i * Math.PI) / 3)}`).join(' ');
 </script>

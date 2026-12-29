@@ -2,12 +2,12 @@
   // Cena 3: do (R)-2-octanol ao éter por tosilato (uma inversão) ou por brometo (duas); o OH sozinho não sai.
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   import { reagir, type Grupo } from '../../lib/organica-09-alcoois-e-epoxidos';
   let { descricao }: { descricao: string } = $props();
   type R = 'TosCl' | 'PBr3' | 'EtO';
   let est = $state<{ g: Grupo; lado: 1 | -1 }>({ g: 'OH', lado: 1 }), l = $state(1), rota = $state<R[]>([]), nao = $state(false), fins = $state<string[]>([]);
-  $effect(() => { if (Math.abs(l - est.lado) > 0.01) return animar((dt) => { const d = est.lado - l; l = Math.abs(d) < dt * 3 ? est.lado : l + Math.sign(d) * dt * 3; }); });
+  $effect(() => { if (Math.abs(l - est.lado) > 0.01) return correr((dt) => { const d = est.lado - l; l = Math.abs(d) < dt * 3 ? est.lado : l + Math.sign(d) * dt * 3; }); });
   function poe(r: R) { const n = reagir(est, r); if (!n) { nao = true; return; } nao = false; est = n; rota = [...rota, r]; if (n.g === 'OEt') fins = [...new Set([...fins, rota[0]])]; }
   const CX = 180, CY = 100, FR: { id: R; t: string; x: number }[] = [{ id: 'TosCl', t: 'TosCl', x: 62 }, { id: 'PBr3', t: 'PBr₃', x: 180 }, { id: 'EtO', t: 'EtO⁻', x: 298 }];
   const br = $derived([[-34, -52, 'CH₃'], [-46, 8, 'H'], [-30, 56, 'C₆H₁₃']].map(([x, y, t]) => ({ x: CX + (x as number) * l, y: CY + (y as number), t: t as string }))), gx = $derived(CX + 78 * est.lado);

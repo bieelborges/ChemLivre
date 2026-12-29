@@ -3,12 +3,12 @@
   import '../figura-viva/estilo.css';
   import Peca from '../figura-viva/Peca.svelte';
   import { vert } from '../figura-viva/Anel.svelte';
-  import { animar } from '../figura-viva/animar';
+  import { correr } from '../figura-viva/animar';
   let { descricao }: { descricao: string } = $props();
   const A = { x: 180, y: 122 }, V = (k: number, r = 50) => vert(A.x, A.y, r, k), pts = [0, 1, 2, 3, 4, 5].map((k) => V(k)).map((p) => `${p.x},${p.y}`).join(' ');
   let base = $state(''), lado = $state(0), t = $state(-1), met = $state(false), bate = $state(false), feitos = $state<number[]>([]);
   // lado: 5 = esquerda (livre), 1 = direita (com CH₃), 0 = ainda cetona
-  $effect(() => { if (t >= 0) return animar((dt) => { t += dt; if (t > 2.4) { lado = 1; t = -1; } else lado = Math.floor(t * 3) % 2 ? 1 : 5; }); });
+  $effect(() => { if (t >= 0) return correr((dt) => { t += dt; if (t > 2.4) { lado = 1; t = -1; } else lado = Math.floor(t * 3) % 2 ? 1 : 5; }); });
   function poe(b: string, k: string) { bate = false; if (b === 'LDA') { if (k === 'd') { bate = true; return; } base = b; lado = 5; } else { base = b; lado = 5; t = 0; } }
   function metila() { met = true; if (!feitos.includes(lado)) feitos = [...feitos, lado]; }
   const zera = () => { base = ''; lado = 0; t = -1; met = false; bate = false; };
