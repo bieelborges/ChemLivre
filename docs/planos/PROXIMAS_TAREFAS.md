@@ -29,8 +29,8 @@ _4. Filtração a vácuo, estufa e ponto de fusão (já prontos; novo: funil com
 
 _5. Funil de separação e cuba de cromatografia (vêm da extração ácido-base; novo: montagem de refluxo e destilação)_
 - [x] Bancada da cromatografia de aminoácidos, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasCroma.ts` (folha que se enrola, cuba, borrifador, secador, luvas)
-- [~] (em andamento no terminal, 28/12) Físico-Química: diagrama ternário (`docs/briefings/bancada-fq-diagrama-ternario.md`)
-- [ ] Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
+- [x] Físico-Química: diagrama ternário, 28/12 (`docs/arquivo/briefings/bancada-fq-diagrama-ternario.md`)
+- [~] (em andamento no terminal, 28/12) Orgânica: esterificação de Fischer (acetato de isoamila), depois da extração ácido-base (`docs/briefings/bancada-organica-esterificacao-de-fischer.md`)
 
 _6. Proveta e leitura de volume (novo: proveta e, depois, o tubo de coleta de gás)_
 - [ ] Química Geral: medidas, algarismos significativos e densidade (`docs/briefings/bancada-quimica-geral-medidas-e-densidade.md`)

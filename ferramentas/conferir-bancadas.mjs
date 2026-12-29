@@ -37,7 +37,7 @@ if (args[0] === '--comparar') {
 const celular = args.includes('--celular');
 const [saida, ...pedidos] = args.filter((x) => x !== '--celular');
 if (!saida) throw new Error('Diga a pasta de saída.');
-const TODAS = ['cromatografia-aminoacidos', 'ciclo-do-cobre', 'aldolica-cruzada', 'caseina-do-leite', 'recristalizacao-acetanilida', 'cinetica-arrhenius', 'crioscopia', 'dosagem-de-proteinas', 'calorimetria-neutralizacao', 'cinetica-enzimatica', 'precipitacao-condutividade', 'titulacao-glicina', 'extracao-acido-base', 'co-acac3', 'carboxilatos-cobre', 'oxalato-aluminato', 'al-acac3', 'titulacao-acido-base', 'dureza-edta', 'ferro-fenantrolina', 'fluoreto-ise', 'metais-asv', 'clae-analgesicos', 'sintese-aas'];
+const TODAS = ['diagrama-ternario', 'cromatografia-aminoacidos', 'ciclo-do-cobre', 'aldolica-cruzada', 'caseina-do-leite', 'recristalizacao-acetanilida', 'cinetica-arrhenius', 'crioscopia', 'dosagem-de-proteinas', 'calorimetria-neutralizacao', 'cinetica-enzimatica', 'precipitacao-condutividade', 'titulacao-glicina', 'extracao-acido-base', 'co-acac3', 'carboxilatos-cobre', 'oxalato-aluminato', 'al-acac3', 'titulacao-acido-base', 'dureza-edta', 'ferro-fenantrolina', 'fluoreto-ise', 'metais-asv', 'clae-analgesicos', 'sintese-aas'];
 fs.mkdirSync(saida, { recursive: true });
 const nav = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] });
 const ERROS = {};

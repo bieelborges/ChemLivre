@@ -9,7 +9,7 @@
 - [ ] **Ligar a conta:** os 7 passos de `docs/planos/SUPABASE.md`, na ordem
 
 ## Conferir no navegador
-- [ ] Bancadas novas, só no seu Mac até o próximo push: `/laboratorio/precipitacao-condutividade`, `/laboratorio/cinetica-enzimatica`, `/laboratorio/calorimetria-neutralizacao`, `/laboratorio/dosagem-de-proteinas`, `/laboratorio/crioscopia`, `/laboratorio/cinetica-arrhenius`, `/laboratorio/recristalizacao-acetanilida`, `/laboratorio/caseina-do-leite`, `/laboratorio/aldolica-cruzada`, `/laboratorio/ciclo-do-cobre` e `/laboratorio/cromatografia-aminoacidos`
+- [ ] Bancadas novas, só no seu Mac até o próximo push: `/laboratorio/precipitacao-condutividade`, `/laboratorio/cinetica-enzimatica`, `/laboratorio/calorimetria-neutralizacao`, `/laboratorio/dosagem-de-proteinas`, `/laboratorio/crioscopia`, `/laboratorio/cinetica-arrhenius`, `/laboratorio/recristalizacao-acetanilida`, `/laboratorio/caseina-do-leite`, `/laboratorio/aldolica-cruzada`, `/laboratorio/ciclo-do-cobre` e `/laboratorio/cromatografia-aminoacidos`, `/laboratorio/diagrama-ternario`
 - [ ] As 9 bancadas liberadas em 28/12: olhar com calma quando puder
 - [ ] Os 7 [equipamentos](https://chemlivre.com.br/equipamentos) em breve: absorção atômica, CLAE, cromatógrafo a gás, massas, FTIR, pHmetro e RMN
 - [ ] Praticar em [Questões](https://chemlivre.com.br/questoes) e ver os acertos em [meu progresso](https://chemlivre.com.br/progresso)

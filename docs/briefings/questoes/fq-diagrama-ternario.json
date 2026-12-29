@@ -2,7 +2,7 @@
   {
     "id": "bancada-fq2-q01",
     "tipo": "multipla",
-    "modulo": "diagramas-de-fases-binarios-e-ternarios",
+    "modulo": "potencial-quimico-e-fases-puras",
     "enunciado": "Num diagrama ternário isotérmico a 25 °C e 1 atm para o sistema água (A) / acetato de etila (B) / ácido acético (C), prepara-se uma mistura global com frações mássicas w_A = 0,45, w_B = 0,40 e w_C = 0,15, localizada dentro da região bifásica. Após separação no funil de decantação, a linha de amarração que passa por esse ponto liga a fase aquosa α (w_A = 0,80; w_B = 0,04; w_C = 0,16) à fase orgânica β (w_A = 0,10; w_B = 0,76; w_C = 0,14). Se a massa total da mistura for 100,0 g, qual afirmação descreve corretamente as massas e composições obtidas?",
     "alternativas": [
       {
@@ -40,7 +40,7 @@
   {
     "id": "bancada-fq2-q02",
     "tipo": "multipla",
-    "modulo": "diagramas-de-fases-binarios-e-ternarios",
+    "modulo": "potencial-quimico-e-fases-puras",
     "enunciado": "Durante a construção da curva binodal a temperatura e pressão constantes num diagrama ternário líquido–líquido, um estudante titula uma mistura homogênea de composição conhecida dentro do campo de 1 fase até detectar a primeira turvação persistente. À luz da Regra das Fases de Gibbs reduzida (F' = C − P), o que muda nos graus de liberdade ao cruzar a curva binodal?",
     "alternativas": [
       {
@@ -72,6 +72,44 @@
     "fonte": {
       "tipo": "autoral",
       "referencia": "Atkins-FQ8 Cap. 6, Seção 6.2, p. 175–176"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-fq2-q03",
+    "tipo": "multipla",
+    "modulo": "potencial-quimico-e-fases-puras",
+    "enunciado": "A 25 °C, uma mistura de água, ácido acético e acetato de etila se separa em uma fase aquosa com 85,6% de água e uma fase orgânica com 6,8% de água. A mistura toda tinha 47,3% de água. Uma segunda mistura, sobre a mesma linha de amarração, tem 65,0% de água no total. O que se espera dela?",
+    "alternativas": [
+      {
+        "texto": "As mesmas composições nas duas fases, com mais fase aquosa: cerca de 74% da massa.",
+        "correta": true,
+        "porque": "As pontas da linha são as mesmas, então as composições não mudam. Pela alavanca, (65,0 − 6,8)/(85,6 − 6,8) = 0,74."
+      },
+      {
+        "texto": "Uma fase aquosa com mais água do que antes e a mesma quantidade de cada fase.",
+        "correta": false,
+        "porque": "É o contrário: na mesma linha, a composição das fases é fixa e o que muda são as quantidades."
+      },
+      {
+        "texto": "As mesmas composições nas duas fases, com menos fase aquosa: cerca de 26% da massa.",
+        "correta": false,
+        "porque": "A fração da fase aquosa vem do braço oposto, o do lado orgânico. 26% é a fração da fase orgânica."
+      },
+      {
+        "texto": "Uma fase só, porque há mais água para dissolver o acetato.",
+        "correta": false,
+        "porque": "Todo ponto entre as pontas da linha de amarração está dentro da região de duas fases."
+      }
+    ],
+    "dicas": [
+      "O que há de igual em duas misturas sobre a mesma linha?",
+      "Faça o balanço de água: total = parte da aquosa + parte da orgânica."
+    ],
+    "resolucao": "Composições iguais às da primeira mistura. Balanço de água: f·85,6 + (1 − f)·6,8 = 65,0, logo f = 0,74. Na primeira mistura, f = (47,3 − 6,8)/(85,6 − 6,8) = 0,51.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Composições da mistura C de Madeira, Eclética Química 44 (3), 2019, p. 43–49, Tabela 6; regra da alavanca em Atkins e de Paula, 8ª ed., p. 182"
     },
     "revisao": "ia"
   }

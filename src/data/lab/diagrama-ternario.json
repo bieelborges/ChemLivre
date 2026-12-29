@@ -1,0 +1,360 @@
+{
+  "_leia": "Dados da bancada do diagrama ternário água, ácido acético e acetato de etila a 25 °C.",
+  "fonte_geral": "Madeira, Eclética Química 44 (3), 2019, p. 43–49: https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954",
+  "revisao": "ia",
+  "literatura": {
+    "densidades": {
+      "agua": 0.997,
+      "acido": 1.052,
+      "ester": 0.901,
+      "unidade": "g/mL, 25 °C",
+      "fonte": "Madeira, Eclética Química 44 (3), 2019, p. 43–49: https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954",
+      "revisao": "ia"
+    },
+    "binodal": {
+      "_leia": "Volumes até a turvação (tabelas 1 e 2). Ramo 'aq': 25,00 mL de água, titulados com acetato de etila. Ramo 'org': 25,00 mL de acetato, titulados com água.",
+      "fonte": "Madeira, Eclética Química 44 (3), 2019, p. 43–49: https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954",
+      "revisao": "ia",
+      "aq": [
+        [
+          0,
+          2.5
+        ],
+        [
+          2,
+          3.5
+        ],
+        [
+          4,
+          4.5
+        ],
+        [
+          6,
+          7.0
+        ],
+        [
+          8,
+          10.4
+        ],
+        [
+          10,
+          15.9
+        ]
+      ],
+      "org": [
+        [
+          0,
+          0.9
+        ],
+        [
+          2,
+          2.4
+        ],
+        [
+          4,
+          4.0
+        ],
+        [
+          6,
+          7.0
+        ],
+        [
+          8,
+          10.6
+        ],
+        [
+          10,
+          16.4
+        ],
+        [
+          12,
+          23.8
+        ]
+      ]
+    },
+    "mistura": {
+      "_leia": "Mistura C das tabelas 3, 4 e 6. É a única das quatro em que NaOH, frações e massas fecham entre si; nas misturas A e B, a fração de ácido na fase orgânica da tabela 6 não sai do volume de NaOH da tabela 4.",
+      "ester_mL": 25,
+      "acido_mL": 2,
+      "agua_mL": 23,
+      "aq": {
+        "mL": 25.0,
+        "g": 24.26,
+        "NaOH_mL": 3.6
+      },
+      "org": {
+        "mL": 25.0,
+        "g": 23.07,
+        "NaOH_mL": 3.3
+      },
+      "aliquota_mL": 5,
+      "NaOH_mol_L": 1.0,
+      "fonte": "Madeira, Eclética Química 44 (3), 2019, p. 43–49: https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954",
+      "revisao": "ia"
+    },
+    "amarracoes": {
+      "_leia": "Linhas publicadas (tabela 6): ácido, água, acetato em cada fase.",
+      "fonte": "Madeira, Eclética Química 44 (3), 2019, p. 43–49: https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954",
+      "revisao": "ia",
+      "itens": [
+        {
+          "id": "B",
+          "aq": [
+            0.1155,
+            0.7652,
+            0.1201
+          ],
+          "org": [
+            0.1018,
+            0.1026,
+            0.7928
+          ]
+        },
+        {
+          "id": "D",
+          "aq": [
+            0.1033,
+            0.7849,
+            0.1126
+          ],
+          "org": [
+            0.0874,
+            0.0907,
+            0.8225
+          ]
+        },
+        {
+          "id": "C",
+          "aq": [
+            0.0446,
+            0.8558,
+            0.0973
+          ],
+          "org": [
+            0.043,
+            0.068,
+            0.889
+          ]
+        }
+      ]
+    },
+    "M_acido": {
+      "valor": 60.052,
+      "fonte": "Madeira, Eclética Química 44 (3), 2019, p. 43–49: https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954",
+      "revisao": "ia"
+    },
+    "fases": {
+      "nota": "F′ = 3 − P com T e p fixos; regra da alavanca",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., cap. 6, p. 174–182",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: vazão da bureta e do funil, turvação passageira antes do ponto, tolerância do ponto final, perda com a rolha solta pela pressão.",
+    "fonte": "escolhas do site",
+    "revisao": "ia",
+    "vazao_mL_s": 3.2,
+    "folga_mL": 0.35,
+    "folga_rel": 0.07,
+    "turva_local": 0.45,
+    "passageira": 0.7,
+    "funil_mL_s": 5,
+    "linha_mL": 0.8,
+    "perda_pressao": 0.18,
+    "tol_acido": 0.006,
+    "T_C": 25
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "organica",
+        "nome": "fase orgânica e frascos turvos",
+        "tratamento": "orgânicos sem cloro",
+        "fonte": "PubChem: acetato de etila é muito inflamável (H225)",
+        "revisao": "ia"
+      },
+      {
+        "id": "aquosa",
+        "nome": "fase aquosa, com acetato dissolvido, já titulada",
+        "tratamento": "bombona de aquosos, não a pia: tem cerca de 10% de acetato de etila",
+        "fonte": "Madeira, Eclética Química 44 (3), 2019, p. 43–49: https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Acetato de etila",
+        "formula": "CH3COOC2H5",
+        "cid": 8857,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8857#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "frases": "H225, H319, H336 (muito inflamável; irrita os olhos; dá sonolência)"
+      },
+      {
+        "nome": "Ácido acético glacial",
+        "formula": "CH3COOH",
+        "cid": 176,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/176#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H226, H314 (inflamável; queima a pele)"
+      },
+      {
+        "nome": "NaOH 1 mol/L",
+        "formula": "NaOH",
+        "cid": 14798,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "H290, H314 (corrosivo; queima a pele)"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Reaproveita bureta, chapa, Erlenmeyer, funil de separação e balança.",
+    "revisao": "ia",
+    "bequer_250": {
+      "diametro_mm": 70,
+      "altura_max_mm": 95,
+      "parede_min_mm": 1.2,
+      "fonte": "ISO 3819 (béquer forma baixa, 250 mL: Ø 70 × 95 mm)",
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Ler o triângulo",
+        "curto": "Cada canto é um líquido puro. Cada ponto, uma mistura.",
+        "texto": "Quanto mais perto de um canto, mais daquele líquido. As três frações somam sempre 1:\n$$w_\\text{água} + w_\\text{ácido} + w_\\text{acetato} = 1$$\nNa base não há ácido. Subir é pôr ácido.",
+        "fonte": "Madeira, Eclética Química 44 (3), 2019, p. 43–49",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Dentro do domo, duas camadas",
+        "curto": "A curva separa turvo de límpido.",
+        "texto": "Fora do domo, uma fase só. Dentro, duas. Com temperatura e pressão fixas, sobram\n$$F' = 3 - P$$\nescolhas livres: 2 fora, 1 dentro. Dentro, basta saber o ácido de uma fase para conhecer tudo das duas.",
+        "fonte": "Atkins e de Paula, 8ª ed., p. 174–176",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "A linha que amarra",
+        "curto": "Suas pontas são as duas camadas.",
+        "texto": "Uma mistura dentro do domo se reparte nas duas pontas da **linha de amarração**. A linha passa pelo ponto da mistura. Outra mistura na mesma linha dá as mesmas camadas, em quantidades diferentes.",
+        "fonte": "Atkins e de Paula, 8ª ed., p. 181–182",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "A alavanca",
+        "curto": "O braço oposto diz a massa.",
+        "texto": "$$m_\\alpha\\, l_\\alpha = m_\\beta\\, l_\\beta$$\nComo numa gangorra: a camada mais pesada fica mais perto do ponto da mistura.",
+        "fonte": "Atkins e de Paula, 8ª ed., p. 182",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-ponte",
+        "tipo": "teoria",
+        "pergunta": "Por que o ácido acético faz água e acetato de etila se misturarem?",
+        "cenarios": [
+          {
+            "texto": "Um lado dele se liga à água; o outro se dá bem com o acetato.",
+            "correto": true,
+            "porque": "O COOH faz ligação de hidrogênio com a água. O CH₃ combina com o éster. Com bastante ácido, as camadas viram uma."
+          },
+          {
+            "texto": "Ele reage com o acetato e o transforma em água.",
+            "correto": false,
+            "porque": "Nada reage aqui: as mesmas moléculas só mudam de vizinhas."
+          },
+          {
+            "texto": "Ele esquenta a mistura até ferver.",
+            "correto": false,
+            "porque": "Tudo acontece a 25 °C."
+          }
+        ],
+        "explicacao": "Quanto mais ácido, mais acetato cabe na água antes de turvar: foi o que a bureta mediu."
+      },
+      {
+        "id": "t-linha",
+        "tipo": "teoria",
+        "pergunta": "Duas misturas diferentes caem na mesma linha de amarração. O que muda entre elas?",
+        "cenarios": [
+          {
+            "texto": "Só a massa de cada camada.",
+            "correto": true,
+            "porque": "As pontas da linha são as mesmas: a composição das camadas não muda."
+          },
+          {
+            "texto": "A composição das duas camadas.",
+            "correto": false,
+            "porque": "A composição está nas pontas, e as pontas são as mesmas."
+          },
+          {
+            "texto": "Nada: são a mesma mistura.",
+            "correto": false,
+            "porque": "O ponto mudou de lugar, e os braços da alavanca também."
+          }
+        ],
+        "explicacao": "Dentro do domo há uma única escolha livre: a linha. Andar sobre ela só muda as quantidades."
+      },
+      {
+        "id": "m-agitar",
+        "tipo": "metodologia",
+        "pergunta": "A gota de acetato turva a água e some depois de alguns segundos agitando. É o ponto final?",
+        "cenarios": [
+          {
+            "texto": "Não: o ponto final é a turvação que fica.",
+            "correto": true,
+            "porque": "Onde a gota cai há acetato demais por um instante. Agitando, ele se espalha e dissolve."
+          },
+          {
+            "texto": "Sim: turvou, acabou.",
+            "correto": false,
+            "porque": "O volume sairia menor que o real, e o ponto cairia fora da curva."
+          },
+          {
+            "texto": "Não dá para saber sem termômetro.",
+            "correto": false,
+            "porque": "A temperatura está fixa. O que decide é a turvação persistir."
+          }
+        ],
+        "explicacao": "Por isso a agitação fica ligada o tempo todo, e as últimas gotas vão devagar."
+      }
+    ]
+  }
+}

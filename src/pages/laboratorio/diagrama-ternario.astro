@@ -1,0 +1,36 @@
+---
+// diagrama-ternario.astro — bancada de Físico-Química: água, ácido acético e acetato de etila.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaTernario from '../../components/lab/bancada/BancadaTernario.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Diagrama ternário: água, ácido e acetato" descricao="Titule até a turvação, desenhe a curva que separa uma fase de duas, separe as camadas e confira a regra da alavanca.">
+  <div class="container pagina">
+  <h1>Diagrama ternário: água, ácido e acetato</h1>
+  <p class="texto">Água e acetato de etila formam duas camadas. Ácido acético se mistura com os dois. Descubra quanto ácido faz as camadas virarem uma só, e preveja a massa de cada camada sem balança.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaTernario client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/diagrama-ternario.json</code> (<code>revisao: ia</code>): volumes de turvação, linha de amarração e densidades a 25 °C de A. A. Madeira, <a href="https://revista.iq.unesp.br/ojs/index.php/ecletica/article/download/1025/954" rel="noopener">Eclética Química 44 (3), 2019, p. 43–49</a>; regra das fases e da alavanca em Atkins e de Paula, 8ª ed., p. 174–182. A velocidade da bureta, a turvação passageira e a perda pela rolha são simuladas.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>
