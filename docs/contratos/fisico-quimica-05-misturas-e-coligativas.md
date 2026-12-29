@@ -56,6 +56,40 @@ O sal não "esquenta" a água ao subir a ebulição; soluto não tapa a superfí
 ## Ligações
 Módulo 4 (μ e fases); bancadas de crioscopia e do diagrama ternário (em breve); Analítica, atividade e equilíbrios.
 
+## Dados: `src/data/fisico-quimica-05-misturas.json`
+- `acetona_cloroformio`: `T_C: 35`, `pontos[]` (`x_cloroformio`, `p_cloroformio_kPa`, `p_acetona_kPa`), `K_henry_kPa`, `fonte`.
+- `henry_agua_298K[]`: `gas`, `K_kPa_kg_mol`, `fonte`.
+- `crioebulio[]`: `solvente`, `Kf`, `Kb` (nulo na cânfora, com motivo), `fonte`.
+- `agua`: `Tf_K`, `Tb_K`, `dHfus_kJ`, `dHvap_kJ`, `M_g_mol`, `fonte`.
+- `pvc_ciclohexanona`: `T_K`, `rho_g_cm3`, `pontos[]` (`c`, `h_sobre_c`), `M_livro_kg_mol`, `fonte`.
+
+## Figuras, uma a uma
+Em todas: par de teclado para cada gesto (Tab até a peça, setas movem, Enter solta), `role="status"` com uma frase do que acabou de acontecer, e "Recomeçar" discreto como única ficha. Em 390 px a figura principal vem primeiro e o gráfico desce para baixo dela. Molde de gesto: `src/components/fisico-quimica-03-segunda-e-terceira-leis/CarnotMaquina.svelte`; regras de arrasto em `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`.
+1. **`SolutoSeguraSolvente.svelte` (âncora).** Frasco fechado com líquido, vapor e manômetro. *Gesto:* arrastar partículas de soluto do pote para o líquido e de volta. As de solvente continuam trocando entre líquido e vapor; com soluto, sobra menos vapor e a coluna do manômetro baixa. Ao lado, as três linhas de μ(T): só a do líquido desce, e os dois cruzamentos deslizam. *Previsão:* levar uma seta para cima ou para baixo em "ponto de ebulição" e em "ponto de fusão". *Limite:* até x = 0,2, com aviso de que a escala das linhas foi ampliada.
+2. **`DoisLiquidosRaoult.svelte`.** Dois líquidos separados por uma divisória móvel e um êmbolo por cima. Puxar a divisória muda a composição sem mudar o total. Retirada a parede, as moléculas se misturam e o vapor mostra outra proporção: mais do volátil. O ponto anda nas retas p_A, p_B e total. Líquidos genéricos A e B, com pressões escolhidas por nós e isso escrito no popover.
+3. **`ParesQueSeAtraem.svelte`.** Em cima, duas moléculas A e B ligadas por uma mola: esticar ou apertar muda β, de −2 a +3. Embaixo, o frasco e a curva ΔmisG. Com β > 2 surgem dois mínimos, o líquido fica turvo e se separa em camadas com as composições calculadas. Um segundo momento, com os pontos reais de acetona e clorofórmio: o aluno gira uma reta presa na origem até tangenciar os primeiros pontos (Henry) e outra até o líquido puro (Raoult).
+4. **`GarrafaDeGas.svelte`.** Garrafa com êmbolo, gás em cima e água embaixo. Empurrar aumenta a pressão e as moléculas entram; a marca de "dissolvido" sobe em proporção. Soltar depressa faz nascer bolhas. Duas garrafas lado a lado, CO₂ e O₂, no mesmo êmbolo: a de CO₂ dissolve cerca de 26 vezes mais.
+5. **`GeloSalPanela.svelte`.** Um recipiente com termômetro, do gelo à fervura. O aluno puxa o termômetro para aquecer ou esfriar e pinga soluto; a água congela e ferve em temperaturas novas. Trocar o frasco (água, benzeno, cânfora) muda o tamanho do efeito. Soltar um cristal de sal faz duas partículas se separarem. O texto lembra que as fórmulas valem para solução diluída.
+6. **`EmpurrarAOsmose.svelte`.** Tubo em U com membrana ao centro. A água atravessa nos dois sentidos, com saldo para a solução, e a coluna sobe. Um êmbolo do lado da solução: empurrar reduz o saldo até zero, e aí a pressão é Π; empurrar mais inverte o fluxo (osmose reversa). Segundo momento: os cinco pontos do PVC e uma reta que o aluno gira e sobe até encaixar; o intercepto vira massa molar.
+
+## Convenções ditas na tela
+x é fração molar no líquido; b é molalidade; K_H em kPa kg mol⁻¹ (quanto maior, menos o gás dissolve); atividade a = γx com referência no líquido puro para o solvente; T em kelvin nas fórmulas.
+
+## Questões escritas (passar para o JSON com as dicas)
+1. **`arrastar`.** Mesma molalidade, limite ideal, da temperatura de congelamento mais alta para a mais baixa: glicose, NaCl, CaCl₂. *Porque:* uma, duas e três partículas por fórmula. Avisar que sais reais se afastam desse limite.
+2. **`slider`.** "Dissolve-se 1,50 g de um soluto não volátil, de massa molar 150 g/mol, em 50,0 g de benzeno. Quanto cai o ponto de fusão?" Resposta 1,02 K; tolerância 0,04; faixa 0 a 5. *Resolução:* b = 0,0100 mol/0,0500 kg = 0,200 mol/kg; ΔT = 5,12 × 0,200.
+3. **`multipla`.** "A pressão de vapor de uma mistura fica abaixo da prevista por Raoult. O que isso sugere?"
+   - ✔ A e B se atraem mais do que A com A e B com B. *Porque:* presas com mais força, menos moléculas escapam.
+   - A e B se repelem. *Porque não:* isso aumentaria a pressão, um desvio positivo.
+   - Os líquidos não se misturam. *Porque não:* a separação aparece com desvio positivo forte.
+   - O vapor virou líquido e a lei deixou de existir. *Porque não:* há sempre troca entre as fases; o que mudou foi a força entre as moléculas.
+4. **`multipla`.** "Na água, por que K_f é maior que K_b?"
+   - ✔ Fundir exige muito menos energia que vaporizar. *Porque:* K = RT²M/ΔH, e a queda de ΔH pesa mais que a de T².
+   - O soluto congela junto com a água. *Porque não:* a dedução supõe que ele fica fora do sólido.
+   - O gelo é menos denso que a água. *Porque não:* a densidade não entra em K_f.
+   - O soluto age mais no frio. *Porque não:* o efeito vem da entropia da mistura, nas duas pontas.
+5. **`slider`.** "Uma solução com 5,00 g/dm³ de um polímero tem pressão osmótica de 0,310 kPa a 298,15 K. Qual a massa molar, em kg/mol, no limite ideal?" Resposta 40; tolerância 1; faixa 0 a 100. *Resolução:* M = cRT/Π = 5,00 × 8,314 × 298,15/310.
+
 ## Regras que valem para todas as cenas
 - **Manipular a própria figura.** O aluno arrasta átomos, êmbolos, moléculas ou níveis. Nada de linha de botões nem de fichas dentro do SVG para escolher casos. Ficha só onde não existe gesto natural.
 - **O gráfico nunca vem sozinho:** ele acompanha o objeto que está sendo mexido, com o ponto andando junto.

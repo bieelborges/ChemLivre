@@ -1,6 +1,6 @@
 # Próximas tarefas do Claude (lista única, em ordem)
 
-> Atualizada em 28/12/2026.
+> Atualizada em 29/12/2026.
 > Um item por sessão; ajustes pequenos podem ir em sequência. O que depende do Gabriel está em `COMECE_AQUI.md`.
 > Marcas: `[ ]` aberta · `[~]` em andamento (com nota) · `[x]` feita (com o commit) · `[!]` travada (com o motivo).
 > O que já foi feito até 26/12/2026: `docs/arquivo/planos/proximas-tarefas-ate-2026-12-26.md`.
