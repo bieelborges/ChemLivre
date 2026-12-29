@@ -4694,7 +4694,12 @@
       "revisao": "ia",
       "modulo_principal": "segunda-lei-entropia-e-gibbs",
       "trilha": "fisico-quimica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "equilibrio-quimico-termodinamico",
+          "trilha": "fisico-quimica"
+        }
+      ],
       "cena": "gibbs-quadrantes"
     },
     {
@@ -5771,6 +5776,72 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "nitrogenio"
+    },
+    {
+      "id": "avanco-de-reacao",
+      "nome": "Avanço de reação",
+      "definicao": "Grandeza ξ, em mol, que diz quanto a reação já andou. Se ξ aumenta 1 mol, cada substância muda tantos mols quanto seu coeficiente.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 201 e 204",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-termodinamico",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "vale"
+    },
+    {
+      "id": "energia-de-gibbs-de-reacao",
+      "nome": "Energia de Gibbs de reação",
+      "definicao": "Inclinação da curva de G contra o avanço, a T e p constantes. Negativa, a reação avança; positiva, volta; zero, está em equilíbrio.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 201–202",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-termodinamico",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "vale"
+    },
+    {
+      "id": "quociente-de-reacao",
+      "nome": "Quociente de reação",
+      "definicao": "Razão Q entre atividades de produtos e reagentes, cada uma elevada ao seu coeficiente, na mistura como ela está agora.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 202–205",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-termodinamico",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "q-e-k"
+    },
+    {
+      "id": "constante-de-equilibrio-termodinamica",
+      "nome": "Constante de equilíbrio termodinâmica",
+      "definicao": "Valor de Q quando a reação está em equilíbrio, escrito com atividades e sem unidade. Depende só da temperatura: ΔrG° = −RT ln K.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 205–206 e 210",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-termodinamico",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "q-e-k"
+    },
+    {
+      "id": "equacao-de-van-t-hoff",
+      "nome": "Equação de van 't Hoff",
+      "definicao": "Diz como K muda com a temperatura. Num gráfico de ln K contra 1/T, a inclinação é −ΔrH°/R.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 212–214",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-termodinamico",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "van-t-hoff"
+    },
+    {
+      "id": "diagrama-de-ellingham",
+      "nome": "Diagrama de Ellingham",
+      "definicao": "Gráfico da energia de Gibbs de formação de óxidos contra a temperatura. Onde a linha do carbono passa abaixo da linha do óxido, o carvão libera o metal.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 215–216",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-termodinamico",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "metais"
     }
   ]
 }

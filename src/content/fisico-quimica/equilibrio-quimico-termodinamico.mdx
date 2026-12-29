@@ -1,0 +1,153 @@
+---
+numero: 7
+titulo: "Equilíbrio químico"
+area: solidos
+resumo: "Por que uma reação para no meio do caminho: uma bola que rola até o fundo de um vale, uma viga que nivela, uma seringa que escurece e clareia, um forno que mede calor de reação e um carvão que arranca metais."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 7 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fonte: [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed., p. 200–216, 235 e 993–999, lidas no acervo em 29/12/2026.
+  Números: src/data/fisico-quimica-07-equilibrio.json. Modelo: src/lib/fisico-quimica-07-equilibrio.ts.
+  Contrato e decisões (Ellingham com valores de 298 K; níveis de energia ilustrativos): docs/contratos/fisico-quimica-07-equilibrio-quimico.md.
+*/}
+
+import ValeDeGibbs from '../../components/fisico-quimica-07-equilibrio/ValeDeGibbs.svelte';
+import QcontraK from '../../components/fisico-quimica-07-equilibrio/QcontraK.svelte';
+import SeringaDeNO2 from '../../components/fisico-quimica-07-equilibrio/SeringaDeNO2.svelte';
+import FornoDePrata from '../../components/fisico-quimica-07-equilibrio/FornoDePrata.svelte';
+import CarvaoEMinerio from '../../components/fisico-quimica-07-equilibrio/CarvaoEMinerio.svelte';
+import DegrausDeEnergia from '../../components/fisico-quimica-07-equilibrio/DegrausDeEnergia.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="vale" titulo="A reação que para no fundo do vale" ancora>
+  <ValeDeGibbs
+    client:visible
+    descricao="Uma caixa com bolinhas A e quadradinhos B separados por uma divisória, sobre um gráfico da energia de Gibbs. Com a divisória, o gráfico é uma reta e a bola rola até uma das pontas. Puxe a divisória: A e B se misturam, a reta vira um vale e a bola para no fundo. A ponta direita sobe e desce."
+  />
+  <Legenda>
+    Solte a bola, puxe a divisória e solte de novo. A inclinação da curva é a <Termo id="energia-de-gibbs-de-reacao">energia de Gibbs de reação</Termo>. No fundo ela vale zero.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem o vale">
+    **O eixo.** O <Termo id="avanco-de-reacao">avanço</Termo> ξ conta quantos mols de A já viraram B *(Atk, p. 201)*.
+
+    **A mistura cava.** Se A e B não se misturassem, G iria em linha reta de um puro ao outro. Misturar soma um termo sempre negativo, e aparece um mínimo *(Atk, p. 203)*.
+
+    **A conta.** Δ<sub>r</sub>G = Δ<sub>r</sub>G° + *RT* ln *Q*. No fundo, *Q* = *K*, e Δ<sub>r</sub>G° = −*RT* ln *K* *(Atk, p. 202–206)*.
+
+    **Δ<sub>r</sub>G° positivo não proíbe nada.** Só põe o fundo do vale mais perto dos reagentes.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="q-e-k" titulo="Quem está sobrando?">
+  <QcontraK
+    client:visible
+    descricao="Três colunas de gás, nitrogênio, hidrogênio e amônia, sobre uma gangorra. Suba ou desça as colunas: a gangorra pende para o lado que está em excesso. Deixe reagir e as pressões mudam até a viga nivelar, com Q igual a K, 0,18 a 500 kelvin."
+  />
+  <Legenda>
+    Mexa nas colunas e deixe reagir. O <Termo id="quociente-de-reacao">quociente *Q*</Termo> descreve a mistura de agora; a <Termo id="constante-de-equilibrio-termodinamica">constante *K*</Termo>, a mistura em equilíbrio.
+  </Legenda>
+  <EntendaMelhor titulo="Ler a comparação">
+    **Regra única.** Δ<sub>r</sub>G = *RT* ln(*Q*/*K*). Com *Q* menor que *K*, o sinal é negativo e a reação avança. Com *Q* maior, ela volta.
+
+    **Expoentes.** Para N₂ + 3 H₂ ⇌ 2 NH₃, *Q* = p(NH₃)² / [p(N₂) p(H₂)³], com pressões divididas por 1 bar *(Atk, p. 206–207)*. O H₂ pesa ao cubo: é a coluna que mais mexe na viga.
+
+    **K muda com a temperatura.** 6,1 × 10⁵ a 298 K; 0,18 a 500 K *(Atk, p. 206 e 214)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="seringa" titulo="Apertar um equilíbrio">
+  <SeringaDeNO2
+    client:visible
+    descricao="Uma seringa com gás castanho, mistura de NO₂ e N₂O₄. Aperte o êmbolo e solte: três amostras de cor mostram antes, na hora e depois. A cor escurece de repente e em seguida clareia um pouco. Injetar argônio no bico não muda nada."
+  />
+  <Legenda>
+    Aperte, solte e compare as três cores. O equilíbrio responde formando menos moléculas, mas *K* não muda com a pressão.
+  </Legenda>
+  <EntendaMelhor titulo="Duas mudanças, dois tempos">
+    **Na hora.** O volume diminui e o NO₂ castanho fica concentrado.
+
+    **Depois.** Cada N₂O₄ vale por dois NO₂. Apertado, o sistema recupera parte do espaço juntando moléculas *(Atk, p. 210–211)*. No fim, a cor ainda é mais escura que a do começo.
+
+    **Gás inerte.** Com volume fixo, o argônio não altera a pressão parcial de ninguém *(Atk, p. 210)*.
+
+    **Dados.** *K* = 0,15 a 298 K *(Atk, p. 207)*. A 1 bar, perto de 19% do N₂O₄ está partido. A cor da tela é ilustrativa. O NO₂ é tóxico: na vida real, só em capela.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="van-t-hoff" titulo="Um termômetro que mede calor de reação">
+  <FornoDePrata
+    client:visible
+    descricao="Quatro fornos, a 350, 400, 450 e 500 kelvin, e um cadinho de carbonato de prata. Em cada forno, leia a pressão de gás carbônico, que é a própria constante de equilíbrio. Os pontos vão para um gráfico, e uma régua ajustada sobre eles mostra cerca de 80 quilojoules por mol."
+  />
+  <Legenda>
+    Meça *K* em quatro temperaturas e deite a régua. Pela <Termo id="equacao-de-van-t-hoff">equação de van 't Hoff</Termo>, a inclinação guarda o calor da reação.
+  </Legenda>
+  <EntendaMelhor titulo="A régua em números">
+    **A reta.** ln *K* contra 1/*T* tem inclinação −Δ<sub>r</sub>H°/*R* *(Atk, p. 212–213)*. Se desce para o lado frio, a reação absorve calor.
+
+    **O sentido.** Aquecer favorece o lado que absorve calor. Na síntese da amônia, que libera, *K* cai *(Atk, p. 211)*.
+
+    **Sólidos fora da conta.** Um sólido puro tem atividade 1. Aqui *K* = p(CO₂)/1 bar.
+
+    **Limite.** A reta supõe que Δ<sub>r</sub>H° não muda na faixa medida.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metais" titulo="O carvão que arranca metais">
+  <CarvaoEMinerio
+    client:visible
+    descricao="Um forno, um termômetro e quatro óxidos misturados com carvão: de cobre, de ferro, de zinco e de alumínio. Leve um ao forno e suba a temperatura. No gráfico, a linha do CO desce; quando cruza a linha do óxido, o metal se solta. O cobre sai primeiro e o alumínio, só acima de 2300 kelvin."
+  />
+  <Legenda>
+    Ponha um óxido e suba o fogo até o metal aparecer. No <Termo id="diagrama-de-ellingham">diagrama de Ellingham</Termo>, isso acontece quando as linhas se cruzam.
+  </Legenda>
+  <EntendaMelhor titulo="Por que a linha do CO desce">
+    **Gás novo, entropia maior.** Um sólido e meio O₂ viram um CO inteiro. Quanto mais quente, mais isso conta, e Δ<sub>r</sub>G° cai *(Atk, p. 215)*.
+
+    **Os óxidos sobem.** Formá-los consome gás. Por isso suas linhas têm inclinações parecidas.
+
+    **E o alumínio?** Precisaria de mais de 2300 K. Na indústria, ele sai por eletrólise.
+
+    **Sobre as temperaturas.** São estimativas: usamos valores de 298 K *(Atk, p. 993–999)* na faixa toda e ignoramos fusão e fervura dos metais.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="degraus" titulo="Mais alto e, mesmo assim, mais cheio">
+  <DegrausDeEnergia
+    client:visible
+    descricao="Duas escadas de níveis de energia, A e B, com quarenta moléculas. A escada B começa mais alto. Suba a temperatura e algumas moléculas chegam a B. Aperte os degraus de B: com mais níveis próximos, B passa a ter mais moléculas que A."
+  />
+  <Legenda>
+    Aqueça e aperte os degraus de B. O equilíbrio é uma disputa entre energia baixa e quantidade de lugares disponíveis.
+  </Legenda>
+  <EntendaMelhor titulo="A mesma disputa, em fórmula">
+    **Dois fatores.** *K* = e<sup>−Δ<sub>r</sub>H°/*RT*</sup> × e<sup>Δ<sub>r</sub>S°/*R*</sup>. O primeiro castiga quem começa mais alto. O segundo premia quem tem mais níveis ao alcance *(Atk, p. 209)*.
+
+    **Por que aquecer ajuda o mais alto.** As moléculas se espalham por mais níveis, e a diferença inicial pesa menos *(Atk, p. 213)*.
+
+    **Sobre este desenho.** Degraus iguais e altura inicial foram escolhidos por nós. Moléculas reais têm escadas de translação, rotação e vibração.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Antes deste:** [segunda lei, entropia e Gibbs](/fisico-quimica/segunda-lei-entropia-e-gibbs#trabalho-maximo).
+- **O potencial químico, que decide tudo:** [potencial químico e fases puras](/fisico-quimica/potencial-quimico-e-fases-puras).
+- **Óxidos e potenciais:** [oxirredução na Inorgânica](/inorganica/redox).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="equilibrio-quimico-termodinamico-01" numero={1} />
+<Questao id="equilibrio-quimico-termodinamico-02" numero={2} />
+<Questao id="equilibrio-quimico-termodinamico-03" numero={3} />
+<Questao id="equilibrio-quimico-termodinamico-04" numero={4} />
+<Questao id="equilibrio-quimico-termodinamico-05" numero={5} />
+
+## Referências
+
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed., Cap. 7, p. 200–216; exercício 7.2(a), p. 235; tabelas, p. 993–999.

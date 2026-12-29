@@ -1,0 +1,22 @@
+{
+  "tipo": "slider",
+  "enunciado": "Uma reação tem ΔrG° = −11,4 kJ/mol a 298 K. Quanto vale log₁₀ K? (RT ln 10 = 5,7 kJ/mol a 298 K)",
+  "min": -6,
+  "max": 6,
+  "passo": 0.5,
+  "unidade": "",
+  "resposta": 2,
+  "tolerancia": 0.25,
+  "dicas": [
+    "log K = −ΔrG° / (RT ln 10).",
+    "Cada 5,7 kJ/mol vale um fator 10 em K."
+  ],
+  "resolucao": "log K = 11,4/5,7 = 2, ou seja, K = 100. Uma diferença pequena de energia já muda K em cem vezes.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins e de Paula, Physical Chemistry, 8ª ed., eq. 7.17, p. 206",
+    "dados": "RT ln 10 calculado com R = 8,3145 J/(K mol)"
+  },
+  "modulo": "equilibrio-quimico-termodinamico",
+  "revisao": "ia"
+}
