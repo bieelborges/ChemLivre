@@ -10,7 +10,7 @@ Liquefação e gás real (gases), camada de metal e de sal (ligações químicas
 ## Fontes conferidas em 29/12/2026
 Russell, vol. 1: sólidos iônicos, moleculares, covalentes e metálicos, p. 458–462; tensão superficial, p. 480; pressão de vapor e ebulição, p. 481–485; curva de aquecimento, p. 498–500; calores da água, p. 161.
 CRC Handbook: pontos de ebulição e fusão, p. 4-40 a 4-94; polarizabilidades, p. 10-164 e 10-165; água de 0 a 100 °C, seção 6; tensão superficial, p. 6-135 a 6-138.
-Atkins, 8ª ed. em inglês: ligação de hidrogênio, p. 632–633; capilaridade, p. 641–643; capacidades caloríficas, p. 995.
+Atkins, 8ª ed. em inglês: ligação de hidrogênio, p. 634–635; capilaridade, p. 643–645; capacidades caloríficas, p. 997.
 
 ## Cenas e gestos
 1. **`EsfriarAteJuntar` (âncora).** Levar uma aposta a um dos seis tubos e baixar a temperatura de 300 K a 2 K. Cada gás desce ao fundo na sua temperatura de ebulição; Ar e HCl, com 18 elétrons, separam dispersão de dipolo.

@@ -8,7 +8,7 @@
 Sinais de ΔH e ΔS e trabalho máximo (módulo da segunda lei); pilhas (Química Geral e eletroquímica dinâmica); potencial padrão bioquímico e acoplamento com ATP (Bioquímica); Le Chatelier qualitativo e pH (Química Geral). Só o link.
 
 ## Fontes conferidas em 29/12/2026
-Atkins e de Paula, 8ª ed. (inglês): avanço e inclinação de G, p. 201; mistura e mínimo, p. 203; Q e K, p. 202–206; NH₃, K = 6,1 × 10⁵ a 298 K e 0,18 a 500 K, p. 206 e 214; N₂O₄, K = 0,15 a 298 K, p. 207; compressão e gás inerte, p. 210–211; Boltzmann e níveis, p. 208–209 e 213; van 't Hoff e Ag₂CO₃, p. 212–213; metais e Ellingham, p. 215–216; entalpias e energias de formação, p. 993–999.
+Atkins e de Paula, 8ª ed. (inglês): avanço e inclinação de G, p. 201; mistura e mínimo, p. 203; Q e K, p. 202–206; NH₃, K = 6,1 × 10⁵ a 298 K e 0,18 a 500 K, p. 206 e 214; N₂O₄, K = 0,15 a 298 K, p. 207; compressão e gás inerte, p. 210–211; Boltzmann e níveis, p. 208–209 e 213; van 't Hoff e Ag₂CO₃, p. 212–213; metais e Ellingham, p. 215–216; entalpias e energias de formação, p. 995–1001.
 
 ## Cenas e gestos
 1. **`ValeDeGibbs` (âncora).** Soltar uma bola na curva G(ξ); puxar a divisória que separa A de B e ver a reta virar vale; levantar ou baixar a ponta (ΔrG°) e o fundo desliza.
