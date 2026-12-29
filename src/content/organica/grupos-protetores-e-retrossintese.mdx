@@ -1,0 +1,149 @@
+---
+numero: 16
+titulo: "Grupos protetores e retrossíntese"
+area: estrutura
+resumo: "Cubra um grupo que atrapalha, ache a chave de cada capuz, planeje de trás para a frente, corte moléculas, case sinais e escolha entre fila e ramos."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 16 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Caps. 8, 10, 17, 19 e 26, lidas em 29/12/2026.
+  Números: src/data/organica-16-protecao-e-retrossintese.json. Modelo: src/lib/organica-16-protecao-e-retrossintese.ts. Contrato e decisões: docs/contratos/organica-16-protecao-e-retrossintese.md.
+*/}
+
+import OCapuz from '../../components/organica-16-protecao-e-retrossintese/OCapuz.svelte';
+import CadaCapuzUmaChave from '../../components/organica-16-protecao-e-retrossintese/CadaCapuzUmaChave.svelte';
+import DeTrasParaAFrente from '../../components/organica-16-protecao-e-retrossintese/DeTrasParaAFrente.svelte';
+import ATesoura from '../../components/organica-16-protecao-e-retrossintese/ATesoura.svelte';
+import OsSinaisCasam from '../../components/organica-16-protecao-e-retrossintese/OsSinaisCasam.svelte';
+import FilaOuRamos from '../../components/organica-16-protecao-e-retrossintese/FilaOuRamos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="capuz" titulo="O capuz" ancora>
+  <OCapuz
+    client:visible
+    descricao="Uma molécula com OH numa ponta e bromo na outra. Se o magnésio vem primeiro, o OH destrói o Grignard. Com um capuz de silício sobre o oxigênio, a reação com acetaldeído funciona, e o ácido devolve o OH no fim."
+  />
+  <Legenda>
+    Ache a ordem. O silício é um <Termo id="grupo-protetor">grupo protetor</Termo>, na forma de <Termo id="eter-silil">éter silílico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Três passos, e o preço deles">
+    **Pôr, reagir, tirar** *(McM, p. 626)*. O exemplo da cena é o do livro *(p. 628)*.
+
+    **Por que o silício?** É maior que o carbono, e a troca é fácil mesmo com três metilas em volta *(McM, p. 627)*.
+
+    **O preço:** duas etapas e resíduos a mais. A química verde pede para evitar proteção quando possível *(McM, p. 396)*.
+
+    **Quem é o Grignard:** [aldeídos e cetonas](/organica/aldeidos-e-cetonas-adicao-nucleofilica).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="chaves" titulo="Cada capuz, uma chave">
+  <CadaCapuzUmaChave
+    client:visible
+    descricao="Quatro grupos cobertos: álcool com silício, cetona como acetal, amina como Boc e ácido como éster metílico. O fluoreto abre só o primeiro, a base só o último, e o ácido forte abre os três primeiros."
+  />
+  <Legenda>
+    Cumpra três tarefas. Capuzes com chaves diferentes dão <Termo id="protecao-ortogonal">proteção ortogonal</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A tabela de chaves">
+    **Silício:** ácido ou fluoreto *(McM, p. 628)*.
+
+    **<Termo id="acetal">Acetal</Termo>:** só ácido; resiste a base, hidreto e Grignard *(McM, p. 719)*.
+
+    **Boc e éster metílico:** usados juntos para montar um peptídeo na ordem certa *(McM, p. 1034–1035)*.
+
+    **Como o acetal se forma:** [aldeídos e cetonas](/organica/aldeidos-e-cetonas-adicao-nucleofilica#acetal).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tras" titulo="De trás para a frente">
+  <DeTrasParaAFrente
+    client:visible
+    descricao="O alvo é o 2-bromopentano. Antes dele vinha o 1-penteno; antes, o 1-pentino; antes, acetileno e 1-bromopropano. No fim, as setas se invertem e mostram a síntese."
+  />
+  <Legenda>
+    Pergunte sempre o que vinha antes. É a <Termo id="retrossintese">retrossíntese</Termo>, com a seta dupla ⇒.
+  </Legenda>
+  <EntendaMelhor titulo="O único truque">
+    **Olhe para o alvo,** e não para o material de partida *(McM, p. 275)*.
+
+    **Cada passo é uma reação conhecida lida ao contrário** *(McM, p. 276–277)*.
+
+    **As reações desta rota:** [alquinos](/organica/alquinos-e-reacoes-radicalares) e [alquenos](/organica/alquenos-e-adicao-eletrofilica).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tesoura" titulo="A tesoura">
+  <ATesoura
+    client:visible
+    descricao="O carbono do OH está ligado a um anel, a um etil e a um metil. Cortar cada uma dessas ligações leva a um par diferente de cetona e reagente de Grignard. O corte no oxigênio não serve."
+  />
+  <Legenda>
+    Corte de três jeitos. Cada corte é uma <Termo id="desconexao">desconexão</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Do corte ao frasco">
+    **Dê os elétrons a um dos lados.** O pedaço negativo vira Grignard; o positivo, carbonila.
+
+    **As três respostas** estão no exemplo do livro *(McM, p. 616)*.
+
+    **Dois anéis unidos?** Corte entre eles: [Suzuki](/organica/acoplamentos-de-paladio-e-periciclicas#mesa).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="sinais" titulo="Os sinais casam?">
+  <OsSinaisCasam
+    client:visible
+    descricao="Uma cadeia com duas carbonilas. Cada uma impõe sinais alternados aos carbonos. Em posição 1,3 e 1,5 as pontas do corte têm sinais opostos. Em posição 1,4 são iguais, e um bromo inverte um deles."
+  />
+  <Legenda>
+    Teste as três distâncias. Em 1,4 é preciso <Termo id="umpolung">inverter a polaridade</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Contar carbonos indica a reação">
+    **1,3 e 1,5:** [condensações e Michael](/organica/condensacoes-carbonilicas-e-michael#solda).
+
+    **1,4 na prática:** um malonato ataca o bromoacetato de etila, e daí sai o ácido aspártico *(McM, p. 1026)*.
+
+    **Inversão mais famosa:** R–Br aceita elétrons; R–MgBr doa *(McM, p. 345)*.
+
+    **Os sinais** são um guia, e não cargas inteiras.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fila" titulo="Fila ou ramos">
+  <FilaOuRamos
+    client:visible
+    descricao="Oito peças unidas por sete ligações. Cortar sempre pela ponta leva a sete etapas em sequência e sobram 21%. Cortar sempre ao meio leva a três etapas em sequência e sobram 51%."
+  />
+  <Legenda>
+    Procure a ordem que perde menos. Em ramos, a síntese é <Termo id="sintese-convergente">convergente</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Perdas que se multiplicam">
+    **A conta:** 0,8 elevado ao número de etapas em sequência. O valor de 80% é nosso, para comparar.
+
+    **O mesmo número de reações** nos dois casos; muda quantas perdas cada peça sofre.
+
+    **Um caso real:** a vitamina B₁₂ exigiu mais de cem pessoas e mais de uma década *(McM, p. 278)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Reações para o seu repertório:** [enóis e enolatos](/organica/enois-enolatos-e-alquilacao-alfa).
+- **Sínteses na bancada:** [aldólica cruzada](/laboratorio/aldolica-cruzada).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="grupos-protetores-e-retrossintese-01" numero={1} />
+<Questao id="grupos-protetores-e-retrossintese-02" numero={2} />
+<Questao id="grupos-protetores-e-retrossintese-03" numero={3} />
+<Questao id="grupos-protetores-e-retrossintese-04" numero={4} />
+<Questao id="grupos-protetores-e-retrossintese-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), p. 275–278, 345, 396, 616, 626–628, 717–719, 1026 e 1034–1035.
