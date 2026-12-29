@@ -1,0 +1,153 @@
+---
+numero: 13
+titulo: "Enóis e enolatos"
+area: estrutura
+resumo: "Arranque H de um lado ou do outro de uma cetona, leve-o do carbono ao oxigênio, abra a porta estreita do enol e monte ácidos e cetonas sob encomenda."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 13 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Cap. 22, p. 841–868 · [Bru] Bruice, Fundamentos de Química Orgánica, 3ª ed. em espanhol, Cap. 13, p. 464–467, lidas em 29/12/2026.
+  Números: src/data/organica-13-enois-e-enolatos.json. Modelo: src/lib/organica-13-enois-e-enolatos.ts. Contrato e decisões: docs/contratos/organica-13-enois-e-enolatos.md.
+*/}
+
+import DoisLados from '../../components/organica-13-enois-e-enolatos/DoisLados.svelte';
+import OHQuePula from '../../components/organica-13-enois-e-enolatos/OHQuePula.svelte';
+import QuemArranca from '../../components/organica-13-enois-e-enolatos/QuemArranca.svelte';
+import APortaEstreita from '../../components/organica-13-enois-e-enolatos/APortaEstreita.svelte';
+import SobEncomenda from '../../components/organica-13-enois-e-enolatos/SobEncomenda.svelte';
+import TresIodos from '../../components/organica-13-enois-e-enolatos/TresIodos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="lados" titulo="Os dois lados" ancora>
+  <DoisLados
+    client:visible
+    descricao="A 2-metilciclo-hexanona tem H dos dois lados da carbonila. A LDA, larga e fria, só alcança o lado livre e forma o enolato cinético. O etóxido, pequeno e morno, deixa o H ir e voltar até o enolato mais estável, do lado com CH₃. Com iodometano, cada enolato dá um produto."
+  />
+  <Legenda>
+    Faça os dois produtos. O intermediário é um <Termo id="ion-enolato">íon enolato</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Depressa ou estável">
+    **<Termo id="enolato-cinetico-e-termodinamico">Cinético</Termo>:** H mais acessível, base forte, frio, sem volta. **Termodinâmico:** dupla mais substituída, reação reversível *(Bru, p. 467)*.
+
+    **O CH₃–I é um [ataque SN2](/organica/substituicao-e-eliminacao):** funciona com CH₃ e cadeias primárias; com terciárias, não *(McM, p. 855)*.
+
+    **Na prática sai mistura.** O livro cita 56% e 6% com LDA *(McM, p. 862)*. A cena mostra o produto principal.
+
+    **Outro caso de depressa ou estável:** [conjugação](/organica/conjugacao-e-aromaticidade#temperatura).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pula" titulo="O H que pula">
+  <OHQuePula
+    client:visible
+    descricao="Na acetona, o H levado ao oxigênio forma o enol, que logo volta a cetona: uma molécula em um bilhão. Na 2,4-pentanodiona em água, 15 em cada 100 são enol, com o H apoiado nos dois oxigênios."
+  />
+  <Legenda>
+    Mova o H. É a <Termo id="tautomeria-ceto-enolica">tautomeria ceto-enólica</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Pouco, mas decisivo">
+    **Não é ressonância:** aqui um átomo muda de lugar *(McM, p. 842)*.
+
+    **Ácido ou base aceleram** a troca, sem mudar a proporção *(McM, p. 843)*.
+
+    **O fenol** é o caso oposto: como enol é aromático, e fica assim *(Bru, p. 465)*.
+
+    **Os números:** acetona *(McM, p. 842)*; pentanodiona *(Bru, p. 484)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="arranca" titulo="Quem arranca o H">
+  <QuemArranca
+    client:visible
+    descricao="Quatro moléculas com zero, uma ou duas carbonilas vizinhas do C–H. No etano nenhuma base tira o H. Na acetona o etóxido tira um traço e a LDA tira todos. Com duas carbonilas, o etóxido já basta."
+  />
+  <Legenda>
+    Teste as bases. O H que sai é o <Termo id="hidrogenio-alfa">hidrogênio alfa</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Onde a carga descansa">
+    **Um salto de $10^{40}$:** pKₐ de 60 para 19,3 com uma só carbonila *(McM, p. 850)*.
+
+    **O H precisa estar de frente:** alinhado aos orbitais p da carbonila *(McM, p. 850)*.
+
+    **Só o carbono vizinho.** Os seguintes não sentem a carbonila *(McM, p. 843)*.
+
+    **A LDA quase não ataca o carbono:** é larga demais *(McM, p. 861)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="porta" titulo="A porta estreita">
+  <APortaEstreita
+    client:visible
+    descricao="Seis cetonas precisam passar por uma porta, que é virar enol. Do outro lado, o bromo reage na hora. Mudar a quantidade de bromo não muda o tempo; dobrar o ácido corta o tempo à metade."
+  />
+  <Legenda>
+    Rode, mude um só e rode de novo. É a <Termo id="halogenacao-alfa">halogenação alfa</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A prova do enol">
+    **A lei:** $v = k[\ce{cetona}][\ce{H+}]$. Cloro, bromo e iodo dão a mesma velocidade *(McM, p. 848)*.
+
+    **Em água pesada ácida,** os H alfa são trocados por deutério nesse mesmo ritmo: o enol é passagem comum *(McM, p. 848)*.
+
+    **Os minutos da cena são ilustrativos.**
+
+    **Passo lento:** [cinética introdutória](/quimica-geral/cinetica-quimica-introdutoria).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="encomenda" titulo="Sob encomenda">
+  <SobEncomenda
+    client:visible
+    descricao="Três pedidos: ácido hexanoico, 2-pentanona e ácido heptanoico. O malonato soma dois carbonos à cadeia e termina em ácido. O acetoacetato soma três e termina em metilcetona. Nos dois casos sai CO₂ no aquecimento."
+  />
+  <Legenda>
+    Atenda os pedidos com a <Termo id="sintese-malonica">síntese malônica</Termo> e a <Termo id="sintese-acetoacetica">acetoacética</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Uma carbonila de aluguel">
+    **Para que o segundo éster?** Facilita tirar o H com base comum. Depois vai embora na <Termo id="descarboxilacao">descarboxilação</Termo> *(McM, p. 856–857)*.
+
+    **Dois encaixes:** sobra um H, e dá para prender outra cadeia *(McM, p. 856)*.
+
+    **Na célula** ocorre o mesmo truque para montar gorduras: [metabolismo de lipídeos](/bioquimica/metabolismo-de-lipideos-nitrogenio-e-integracao).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="iodos" titulo="Três iodos e um sólido amarelo">
+  <TresIodos
+    client:visible
+    descricao="Numa metilcetona em base, cada iodo que entra facilita o seguinte. Com três, o hidróxido expulsa o grupo, que vira iodofórmio, sólido amarelo. Butanona e acetofenona dão o amarelo; 3-pentanona, não."
+  />
+  <Legenda>
+    Tente parar no primeiro iodo. É a <Termo id="reacao-do-halofornio">reação do halofórmio</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que não para">
+    **Bola de neve:** o halogênio puxa elétrons, e o H seguinte fica mais ácido *(McM, p. 854)*. Em ácido isso não acontece, e dá para parar no primeiro.
+
+    **Um grupo que não sairia:** carbono só sai assim porque três halogênios seguram a carga *(McM, p. 855)*.
+
+    **Serve também para sintetizar:** a metilcetona vira ácido com um carbono a menos.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **A carbonila como alvo:** [aldeídos e cetonas](/organica/aldeidos-e-cetonas-adicao-nucleofilica).
+- **De onde vem a acidez:** [estrutura e ressonância](/organica/estrutura-e-ressonancia).
+- **Enolatos no laboratório:** [aldólica cruzada](/laboratorio/aldolica-cruzada).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="enois-enolatos-e-alquilacao-alfa-01" numero={1} />
+<Questao id="enois-enolatos-e-alquilacao-alfa-02" numero={2} />
+<Questao id="enois-enolatos-e-alquilacao-alfa-03" numero={3} />
+<Questao id="enois-enolatos-e-alquilacao-alfa-04" numero={4} />
+<Questao id="enois-enolatos-e-alquilacao-alfa-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), Cap. 22, p. 841–868.
+- Bruice, *Fundamentos de Química Orgánica*, 3ª ed. (em espanhol), Cap. 13, p. 464–467 e 484.

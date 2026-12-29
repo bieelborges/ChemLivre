@@ -72,7 +72,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Química Geral: pilhas e eletrólise (`docs/contratos/quimica-geral-11-pilhas-e-eletrolise.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: aminas, diazônio e heterociclos (`docs/contratos/organica-12-aminas-diazonio-e-heterociclos.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: estrutura eletrônica molecular (`docs/contratos/fisico-quimica-12-estrutura-eletronica-molecular.md`)
-- [ ] Módulo de Orgânica: enóis e enolatos (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: enóis e enolatos (`docs/contratos/organica-13-enois-e-enolatos.md`)
 - [ ] Módulo de Físico-Química: cinética integrada (contrato completo antes de construir)
 - [ ] Módulo de Orgânica: condensações e adição de Michael (contrato completo antes de construir)
 - [ ] Módulo de Físico-Química: dinâmica, Eyring e catálise (contrato completo antes de construir)
