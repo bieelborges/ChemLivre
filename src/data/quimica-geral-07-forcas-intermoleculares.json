@@ -1,0 +1,42 @@
+{
+  "_leia": "Dados do módulo 7 de Química Geral (forcas-intermoleculares-e-estados-fisicos). Modelo: src/lib/quimica-geral-07-forcas-intermoleculares.ts. Contrato: docs/contratos/quimica-geral-07-forcas-intermoleculares.md.",
+  "fonte_geral": "Russell, Química Geral, vol. 1, Caps. 9 e 10; CRC Handbook of Chemistry and Physics (acervo), seções 4 e 6; Atkins e de Paula, Physical Chemistry, 8ª ed.",
+  "revisao": "ia",
+  "gases": {
+    "itens": [
+      { "id": "He", "eletrons": 2, "pe_C": -268.93, "pol_A3": 0.205 },
+      { "id": "Ne", "eletrons": 10, "pe_C": -246.08, "pol_A3": 0.396 },
+      { "id": "Ar", "eletrons": 18, "pe_C": -185.85, "pol_A3": 1.641 },
+      { "id": "Kr", "eletrons": 36, "pe_C": -153.22, "pol_A3": 2.484 },
+      { "id": "Xe", "eletrons": 54, "pe_C": -108.12, "pol_A3": 4.044 },
+      { "id": "HCl", "eletrons": 18, "pe_C": -85, "pol_A3": null }
+    ],
+    "fonte": "pontos de ebulição: CRC Handbook, p. 4-43, 4-60, 4-63, 4-71 e 4-94; polarizabilidades: p. 10-164 e 10-165"
+  },
+  "hidretos": {
+    "familias": [
+      { "grupo": 16, "pontos": [["H₂O", 100.0], ["H₂S", -59.55], ["H₂Se", -41.25], ["H₂Te", -2]] },
+      { "grupo": 17, "pontos": [["HF", 20], ["HCl", -85], ["HBr", -66.38], ["HI", -35.55]] },
+      { "grupo": 15, "pontos": [["NH₃", -33.33], ["PH₃", -87.75], ["AsH₃", -62.5], ["SbH₃", -17]] },
+      { "grupo": 14, "pontos": [["CH₄", -161.48], ["SiH₄", -111.9], ["GeH₄", -88.1], ["SnH₄", -51.8]] }
+    ],
+    "fonte": "CRC Handbook, p. 4-40 a 4-94; metano, seção 6"
+  },
+  "agua_liquida": {
+    "t_C": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+    "p_kPa": [0.6113, 1.2281, 2.3388, 4.2455, 7.3814, 12.344, 19.932, 31.176, 47.373, 70.117, 101.325],
+    "gama_mN_m": [75.64, 74.23, 72.75, 71.2, 69.6, 67.94, 66.24, 64.47, 62.67, 60.82, 58.91],
+    "fonte": "CRC Handbook, seção 6, Properties of water in the range 0–100 °C"
+  },
+  "superficie_25C": { "agua_mN_m": 71.99, "mercurio_mN_m": 485.48, "hexano_mN_m": 17.89, "densidade_agua_kg_m3": 997.1, "fonte": "CRC Handbook, p. 6-135 a 6-138; densidade: Atkins, 8ª ed. em inglês, p. 642" },
+  "aquecimento": { "cp_gelo": 37.99, "cp_agua": 75.291, "cp_vapor": 33.58, "fusao_kJ": 6.01, "vaporizacao_kJ": 40.66, "fonte": "capacidades: Atkins, 8ª ed. em inglês, p. 995; calores: Russell, vol. 1, p. 161" },
+  "solidos": {
+    "itens": [
+      { "id": "nacl", "nome": "NaCl", "tipo": "ionico", "pf_C": 800.7, "pe_C": 1465, "conduz_solido": false, "conduz_liquido": true },
+      { "id": "i2", "nome": "I₂", "tipo": "molecular", "pf_C": 113.7, "pe_C": 184.4, "conduz_solido": false, "conduz_liquido": false },
+      { "id": "sic", "nome": "SiC", "tipo": "covalente", "pf_C": 2830, "pe_C": null, "conduz_solido": false, "conduz_liquido": false },
+      { "id": "cu", "nome": "Cu", "tipo": "metalico", "pf_C": 1084.62, "pe_C": 2562, "conduz_solido": true, "conduz_liquido": true }
+    ],
+    "fonte": "temperaturas: CRC Handbook, p. 4-54, 4-61, 4-82 e 4-84; condução por tipo de sólido: Russell, vol. 1, p. 458–462"
+  }
+}

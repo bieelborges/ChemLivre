@@ -53,7 +53,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: conjugação e aromaticidade (`docs/contratos/organica-07-conjugacao-e-aromaticidade.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: equilíbrio químico (`docs/contratos/fisico-quimica-07-equilibrio-quimico.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Bioquímica: ácidos nucleicos (`docs/contratos/bioquimica-06-acidos-nucleicos.md`)
-- [ ] Módulo de Química Geral: forças intermoleculares e estados físicos (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Química Geral: forças intermoleculares e estados físicos (`docs/contratos/quimica-geral-07-forcas-intermoleculares.md`)
 - [ ] Módulo de Orgânica: substituição aromática (contrato completo antes de construir)
 - [ ] Módulo de Físico-Química: origens da mecânica quântica (contrato completo antes de construir)
 - [ ] Módulo de Bioquímica: bioenergética, ATP e coenzimas (contrato completo antes de construir)

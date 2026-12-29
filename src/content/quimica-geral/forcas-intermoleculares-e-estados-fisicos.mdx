@@ -1,0 +1,158 @@
+---
+numero: 7
+titulo: "Forças intermoleculares e estados físicos"
+area: solidos
+resumo: "Esfrie seis gases até grudarem, veja a água fugir da linha das parentes, aperte um tubo para a água subir, ferva sem fogo, siga o calor do gelo ao vapor e descubra o que segura quatro sólidos."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 7 da trilha Química Geral, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Rus] Russell, Química Geral, vol. 1, p. 458–463 e 479–500; [CRC] CRC Handbook of Chemistry and Physics, seções 4, 6 e 10; [Atk] Atkins e de Paula, Physical Chemistry, 8ª ed. em inglês, p. 632–633, 641–643 e 995, lidas em 29/12/2026.
+  Números: src/data/quimica-geral-07-forcas-intermoleculares.json. Modelo: src/lib/quimica-geral-07-forcas-intermoleculares.ts. Contrato e decisões: docs/contratos/quimica-geral-07-forcas-intermoleculares.md.
+*/}
+
+import EsfriarAteJuntar from '../../components/quimica-geral-07-forcas-intermoleculares/EsfriarAteJuntar.svelte';
+import AguaForaDaLinha from '../../components/quimica-geral-07-forcas-intermoleculares/AguaForaDaLinha.svelte';
+import PeleDaAgua from '../../components/quimica-geral-07-forcas-intermoleculares/PeleDaAgua.svelte';
+import FerverSemFogo from '../../components/quimica-geral-07-forcas-intermoleculares/FerverSemFogo.svelte';
+import DoGeloAoVapor from '../../components/quimica-geral-07-forcas-intermoleculares/DoGeloAoVapor.svelte';
+import QuatroSolidos from '../../components/quimica-geral-07-forcas-intermoleculares/QuatroSolidos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="london" titulo="Quem gruda primeiro no frio?" ancora>
+  <EsfriarAteJuntar
+    client:visible
+    descricao="Seis tubos com hélio, neônio, argônio, criptônio, xenônio e HCl. As nuvens de elétrons balançam o tempo todo. Leve a etiqueta ao gás que você acha que vai virar líquido primeiro e puxe a temperatura para baixo: cada um cai no fundo do tubo na sua temperatura."
+  />
+  <Legenda>
+    Aposte e esfrie. A <Termo id="dispersao-de-london">dispersão de London</Termo> existe em todos; no HCl soma-se a atração <Termo id="interacao-dipolo-dipolo">dipolo–dipolo</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="De onde vem a atração">
+    **Nuvens que balançam.** Por um instante, os elétrons ficam mais de um lado, e o vizinho responde. Os dois se atraem, soltam-se e recomeçam *(Rus, p. 459–460)*.
+
+    **Nuvem maior, mais mole.** A polarizabilidade vai de 0,2 Å³ no hélio a 4,0 Å³ no xenônio *(CRC, p. 10-164)*. A ebulição acompanha: de 4 K a 165 K.
+
+    **Mesmo número de elétrons.** Ar e HCl têm 18. O HCl ferve 101 °C acima porque também tem polos fixos.
+
+    **Gás real.** É a mesma atração que faz o gás [falhar como ideal](/quimica-geral/gases-e-tcm#real).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="hidrogenio" titulo="A água fora da linha">
+  <AguaForaDaLinha
+    client:visible
+    descricao="Gráfico da temperatura de ebulição contra o período, com H2S, H2Se e H2Te marcados. Arraste a bolinha da água até onde a linha aponta e confira: a água real está muito acima. Depois toque em HF, NH3 e CH4 para comparar as famílias."
+  />
+  <Legenda>
+    Arraste a água até onde a linha aponta e confira. A diferença é obra da <Termo id="ligacao-de-hidrogenio">ligação de hidrogênio</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que só N, O e F">
+    **A receita.** Um H preso a um átomo pequeno que puxa muito os elétrons, e um par livre na molécula ao lado *(Atk, p. 632)*.
+
+    **Por que a água ganha do HF.** Cada H₂O tem dois H e dois pares livres: pode se ligar a quatro vizinhas. No HF sobra par livre e falta H.
+
+    **O CH₄ é o controle.** Sem polos e sem par livre, ele segue a linha da família.
+
+    **Dados.** Pontos de ebulição do CRC, seções 4 e 6. A linha é prolongada pelos dois vizinhos mais próximos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="superficie" titulo="A pele da água">
+  <PeleDaAgua
+    client:visible
+    descricao="À esquerda, um copo com uma molécula azul e suas vizinhas: arraste-a até a superfície e ela perde a vizinha de cima e é puxada para dentro. À direita, um tubo mergulhado em água: aperte a parede e a coluna sobe. Troque a água por mercúrio e ela desce."
+  />
+  <Legenda>
+    Leve a molécula à superfície e aperte o tubo. A <Termo id="tensao-superficial">tensão superficial</Termo> ergue a coluna: é a <Termo id="capilaridade">capilaridade</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Contas da coluna">
+    **A altura.** *h* = 2γ/(ρ*gr*). Com raio de 0,20 mm, a água sobe 7,4 cm *(Atk, p. 641–642)*.
+
+    **Quem tem mais pele.** A 25 °C, em mN/m: hexano 18, água 72, mercúrio 485 *(CRC, p. 6-135 a 6-138)*.
+
+    **Subir ou descer.** A água é atraída pelo vidro e sobe pelas paredes. O mercúrio prefere a si mesmo.
+
+    **Sobre este desenho.** A largura do tubo está aumentada, e a descida do mercúrio é ilustrativa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ebulicao" titulo="Ferver sem fogo">
+  <FerverSemFogo
+    client:visible
+    descricao="Um copo de água sob uma campânula ligada a uma bomba de vácuo, um termômetro e o gráfico da pressão de vapor contra a temperatura. Puxe a bomba e a pressão de fora cai. Quando ela fica igual à pressão do vapor, a água ferve, mesmo morna, e vai esfriando."
+  />
+  <Legenda>
+    Faça a água ferver morna, só com a bomba. Ferver é igualar a <Termo id="pressao-de-vapor">pressão de vapor</Termo> à pressão de fora.
+  </Legenda>
+  <EntendaMelhor titulo="Ponto de ebulição não é fixo">
+    **Definição.** O <Termo id="ponto-de-ebulicao">ponto de ebulição</Termo> é a temperatura em que as duas pressões se igualam. O “normal” é o de 1 atm *(Rus, p. 484)*.
+
+    **Números da água.** 2,3 kPa a 20 °C, 19,9 a 60 °C, 47 a 80 °C e 101 a 100 °C *(CRC, seção 6)*.
+
+    **Por que esfria.** Só as moléculas mais rápidas escapam; as que ficam são, em média, mais lentas.
+
+    **A curva em equação.** Veja [pressão de vapor e temperatura](/fisico-quimica/potencial-quimico-e-fases-puras#clausius).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="aquecimento" titulo="Para onde vai o calor?">
+  <DoGeloAoVapor
+    client:visible
+    descricao="Dezoito gramas de gelo a 20 graus negativos num copo, com o gráfico da temperatura contra o calor recebido. Finque a bandeira onde você acha que a última gota some e puxe a alça do calor. O gelo esquenta, derrete, a água esquenta e ferve; nas mudanças de estado a temperatura para."
+  />
+  <Legenda>
+    Finque a bandeira e dê calor. Na <Termo id="curva-de-aquecimento">curva de aquecimento</Termo>, os trechos parados soltam moléculas; os inclinados as agitam.
+  </Legenda>
+  <EntendaMelhor titulo="As contas para 1 mol">
+    **Trecho por trecho.** Gelo 0,8 kJ; derreter 6,0; água de 0 a 100 °C 7,5; ferver 40,7; vapor 0,7. Total: 55,6 kJ *(Rus, p. 161; Atk, p. 995)*.
+
+    **Derreter × ferver.** O gelo só afrouxa os laços entre as moléculas. Ferver desfaz quase todos.
+
+    **Vapor queima mais.** Ao virar líquido na pele, ele devolve os 40,7 kJ por mol.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="solidos" titulo="O que segura quatro sólidos?">
+  <QuatroSolidos
+    client:visible
+    descricao="Um forno com dois fios, uma lâmpada e um termômetro, e quatro sólidos: cloreto de sódio, iodo, carbeto de silício e cobre. Leve cada um ao forno, suba a temperatura e observe quando derrete e se a lâmpada acende. Depois arraste a cada sólido a etiqueta do que o segura."
+  />
+  <Legenda>
+    Teste os quatro no forno e etiquete: íons, mar de elétrons, <Termo id="solido-molecular">moléculas</Termo> ou <Termo id="solido-covalente">rede de ligações</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quatro jeitos de ser sólido">
+    **Íons (NaCl, 801 °C).** Cargas presas no cristal, soltas no líquido *(Rus, p. 458–459)*.
+
+    **Moléculas (I₂, 114 °C).** Entre elas, só atrações fracas *(Rus, p. 459–460)*.
+
+    **Rede (SiC, 2830 °C).** Derreter exige romper ligações covalentes *(Rus, p. 461)*.
+
+    **Metal (Cu, 1085 °C).** Os elétrons livres conduzem sempre *(Rus, p. 461–462)*.
+
+    **Bater em vez de aquecer:** [o metal dobra, o sal racha](/quimica-geral/ligacoes-quimicas-e-polaridade#camada). Temperaturas do CRC, seção 4.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **De onde vêm os polos:** [ligações químicas e polaridade](/quimica-geral/ligacoes-quimicas-e-polaridade#polaridade).
+- **Sólido, líquido e gás num só mapa:** [diagramas de fases puras](/fisico-quimica/potencial-quimico-e-fases-puras#diagramas).
+- **Como os átomos se arrumam no cristal:** [a trilha de Inorgânica](/inorganica).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="forcas-intermoleculares-e-estados-fisicos-01" numero={1} />
+<Questao id="forcas-intermoleculares-e-estados-fisicos-02" numero={2} />
+<Questao id="forcas-intermoleculares-e-estados-fisicos-03" numero={3} />
+<Questao id="forcas-intermoleculares-e-estados-fisicos-04" numero={4} />
+<Questao id="forcas-intermoleculares-e-estados-fisicos-05" numero={5} />
+
+## Referências
+
+- Russell, *Química Geral*, vol. 1, Caps. 9 e 10, p. 458–463 e 479–500.
+- *CRC Handbook of Chemistry and Physics*, seções 4, 6 e 10.
+- Atkins e de Paula, *Physical Chemistry*, 8ª ed. (em inglês), p. 632–633, 641–643 e 995.
