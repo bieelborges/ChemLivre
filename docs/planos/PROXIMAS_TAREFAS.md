@@ -82,7 +82,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: superfícies e coloides (`docs/contratos/fisico-quimica-16-superficies-e-coloides.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: elucidação por UV, IV e massas (`docs/contratos/organica-17-uv-iv-e-massas.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: polímeros (`docs/contratos/fisico-quimica-17-polimeros.md`)
-- [ ] Módulo de Orgânica: elucidação por RMN (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: elucidação por RMN (`docs/contratos/organica-18-rmn.md`)
 - [ ] Módulo de Orgânica: laboratório de elucidação integrada (contrato completo antes de construir)
 
 **Banco de questões oficiais** (`docs/briefings/banco-de-questoes-oficiais.md`; as questões interativas atuais continuam)

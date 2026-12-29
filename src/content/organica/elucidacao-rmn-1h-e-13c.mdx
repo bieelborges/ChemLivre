@@ -1,0 +1,149 @@
+---
+numero: 18
+titulo: "Elucidação por RMN de ¹H e ¹³C"
+area: estrutura
+resumo: "Acenda hidrogênios iguais, troque o vizinho de um CH₃, vire ímãs vizinhos, abra uma árvore de linhas, carimbe carbonos com DEPT e congele a cadeira do ciclo-hexano."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 18 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Cap. 13, lidas em 29/12/2026.
+  Números: src/data/organica-18-rmn.json. Modelo: src/lib/organica-18-rmn.ts. Contrato e decisões: docs/contratos/organica-18-rmn.md.
+*/}
+
+import QuemEIgual from '../../components/organica-18-rmn/QuemEIgual.svelte';
+import VizinhoGuloso from '../../components/organica-18-rmn/VizinhoGuloso.svelte';
+import SetasVizinhas from '../../components/organica-18-rmn/SetasVizinhas.svelte';
+import AArvore from '../../components/organica-18-rmn/AArvore.svelte';
+import TresFiltros from '../../components/organica-18-rmn/TresFiltros.svelte';
+import FotoBorrada from '../../components/organica-18-rmn/FotoBorrada.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="iguais" titulo="Quem é igual a quem" ancora>
+  <QuemEIgual
+    client:visible
+    descricao="Uma molécula e seu espectro vazio. Ao tocar num grupo, os hidrogênios equivalentes se acendem juntos e um sinal sobe. A altura mostra quantos hidrogênios há. Doze hidrogênios podem dar só dois sinais."
+  />
+  <Legenda>
+    Aposte o número de sinais antes de tocar. Contam os <Termo id="hidrogenios-equivalentes">hidrogênios equivalentes</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="O que a máquina vê">
+    **Núcleos de ¹H e ¹³C são pequenos ímãs.** Num campo forte, absorvem ondas de rádio *(McM, p. 441–442)*. É a <Termo id="ressonancia-magnetica-nuclear">RMN</Termo>.
+
+    **A área do sinal** conta hidrogênios: é a <Termo id="integracao-do-sinal">integração</Termo> *(McM, p. 459)*.
+
+    **Na dúvida, troque:** substitua cada hidrogênio por um X. Se o produto for o mesmo, ou a imagem no espelho, eles são equivalentes *(McM, p. 455)*. Se forem diastereômeros, não são *(McM, p. 456)*.
+
+    **Os picos da cena** não mostram as linhas em que cada sinal se abre; isso vem adiante.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="vizinho" titulo="O vizinho guloso">
+  <VizinhoGuloso
+    client:visible
+    descricao="Um CH3 ligado a carbono, carbonila, halogênio ou oxigênio. Quanto mais o vizinho puxa elétrons, mais fina a nuvem em volta dos hidrogênios e mais à esquerda fica o sinal."
+  />
+  <Legenda>
+    Teste os quatro vizinhos. A posição é o <Termo id="deslocamento-quimico">deslocamento químico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="O mapa do espectro">
+    **Elétrons fazem sombra:** sem eles, o núcleo fica <Termo id="nucleo-desprotegido">desprotegido</Termo> *(McM, p. 457)*. A nuvem da cena é um esquema.
+
+    **O zero** é o TMS, e δ é o mesmo em qualquer aparelho *(McM, p. 445–446)*.
+
+    **Outras regiões:** H de alceno entre 4,5 e 6,5; de anel aromático entre 6,5 e 8; de aldeído perto de 10 *(McM, p. 457–458)*.
+
+    **Carbonos** ocupam uma faixa muito maior, de 0 a 220, com as carbonilas de 160 a 220 *(McM, p. 448–449)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="setas" titulo="As setas vizinhas">
+  <SetasVizinhas
+    client:visible
+    descricao="No bromoetano, o CH3 tem dois vizinhos. Cada um pode apontar a favor ou contra o ímã. São quatro combinações em três posições, com contagem 1, 2, 1. Com três vizinhos, 1, 3, 3, 1."
+  />
+  <Legenda>
+    Encontre todas as combinações e depois toque no outro grupo. É a <Termo id="regra-n-mais-1">regra n + 1</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Contar é a explicação inteira">
+    **Combinações com a mesma soma caem na mesma linha,** e por isso o meio é mais alto *(McM, p. 460–461)*.
+
+    **Quem se vê:** em geral, hidrogênios de carbonos vizinhos. Hidrogênios iguais entre si não se desdobram *(McM, p. 462–463)*.
+
+    **O padrão da etila:** tripleto de 3H com quarteto de 2H.
+
+    **Em ¹³C** as linhas saem simples: é raro haver dois ¹³C lado a lado, e o aparelho apaga o efeito dos hidrogênios *(McM, p. 463)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="arvore" titulo="A árvore">
+  <AArvore
+    client:visible
+    descricao="Um hidrogênio com dois vizinhos diferentes. Cada vizinho divide a linha com sua própria distância. Com 12 e 6 hertz surgem quatro linhas. Com distâncias iguais, as do meio se juntam em três."
+  />
+  <Legenda>
+    Case com o sinal medido. A abertura de cada galho é a <Termo id="constante-de-acoplamento">constante de acoplamento</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Cinamaldeído, o cheiro da canela">
+    **O H do meio** vê o do aldeído (6 Hz) e o outro H da ligação dupla (12 Hz) *(McM, p. 466)*.
+
+    **O mesmo J aparece nos dois parceiros,** e isso ajuda a saber quem é vizinho de quem *(McM, p. 462)*.
+
+    **Na vida real,** as linhas voltadas para o parceiro são um pouco mais altas *(McM, p. 467)*. A cena não mostra isso.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="filtros" titulo="Três filtros">
+  <TresFiltros
+    client:visible
+    descricao="O mesmo álcool em três experimentos. O comum mostra os oito carbonos. O DEPT-90 mostra só os CH. O DEPT-135 mostra CH e CH3 para cima e CH2 para baixo. Quem some não tem hidrogênio."
+  />
+  <Legenda>
+    Compare as três linhas e carimbe. A técnica é o <Termo id="dept">DEPT</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Posições lidas da figura do livro">
+    **A molécula:** 6-metil-5-hepten-2-ol *(McM, p. 451, Fig. 13.10)*. Os δ foram lidos da figura e arredondados. Na cena, os sinais estão igualmente espaçados, fora de escala.
+
+    **Por que ¹³C é difícil:** só 1,1% do carbono é ¹³C *(McM, p. 447)*. Somam-se muitas medidas para o sinal vencer o ruído.
+
+    **Altura não conta carbonos** no espectro comum de ¹³C *(McM, p. 449)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="borrada" titulo="A foto borrada">
+  <FotoBorrada
+    client:visible
+    descricao="A cadeira do ciclo-hexano vira sem parar, e cada hidrogênio alterna entre em pé e deitado. A 25 graus há um só sinal. A 90 graus negativos a virada fica lenta e aparecem dois."
+  />
+  <Legenda>
+    Aposte antes de esfriar. A RMN mostra a <Termo id="media-no-tempo-em-rmn">média no tempo</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Medir uma barreira com o termômetro">
+    **A barreira da virada:** 45 kJ/mol *(McM, p. 444)*. O frio deixa poucas moléculas com essa energia.
+
+    **A cadeira por dentro:** [alcanos e conformação](/organica/alcanos-e-conformacao).
+
+    **Ilustrativo:** a distância entre os dois sinais e o fator de frequência do modelo. O ritmo visto na tela é muito menor que o real.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **As outras três técnicas:** [UV, infravermelho e massas](/organica/elucidacao-uv-iv-e-espectrometria-de-massas).
+- **A corrente no anel aromático:** [conjugação e aromaticidade](/organica/conjugacao-e-aromaticidade).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="elucidacao-rmn-1h-e-13c-01" numero={1} />
+<Questao id="elucidacao-rmn-1h-e-13c-02" numero={2} />
+<Questao id="elucidacao-rmn-1h-e-13c-03" numero={3} />
+<Questao id="elucidacao-rmn-1h-e-13c-04" numero={4} />
+<Questao id="elucidacao-rmn-1h-e-13c-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), p. 440–468.
