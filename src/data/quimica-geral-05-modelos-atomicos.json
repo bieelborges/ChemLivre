@@ -1,0 +1,47 @@
+{
+  "_leia": "Dados do módulo 5 de Química Geral (modelos-atomicos-e-periodicidade). Massas atômicas e símbolos vêm de src/data/estrutura-atomica.json (não são copiados aqui). Modelo: src/lib/quimica-geral-05-modelos-atomicos.ts.",
+  "fonte_geral": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), Cap. 5 (p. 227–258) e Seção 7.1 (p. 319–324); CRC Handbook, 84ª ed., p. 1-14 a 1-15 (massas e abundâncias dos nuclídeos).",
+  "revisao": "ia",
+  "modelos": [
+    { "id": "dalton", "nome": "Dalton", "ano": "1803", "o_que_dizia": "Átomo indivisível, imutável e sem partes.", "evidencia": null, "fonte": "Russell, vol. 1, p. 229 e 257" },
+    { "id": "thomson", "nome": "Thomson", "ano": "1898", "o_que_dizia": "Esfera de carga positiva com elétrons incrustados.", "evidencia": "Raios catódicos são partículas negativas presentes em qualquer metal: o átomo tem partes.", "fonte": "Russell, vol. 1, p. 231–235" },
+    { "id": "rutherford", "nome": "Rutherford", "ano": "1911", "o_que_dizia": "Núcleo minúsculo e positivo, com quase toda a massa; elétrons em volta.", "evidencia": "Algumas partículas α voltam da folha de ouro: a carga positiva está concentrada.", "fonte": "Russell, vol. 1, p. 235–238" },
+    { "id": "bohr", "nome": "Bohr", "ano": "1913", "o_que_dizia": "O elétron só pode ter certas energias; na versão original, em órbitas circulares.", "evidencia": "O hidrogênio emite só algumas cores: a energia do elétron vem em degraus.", "fonte": "Russell, vol. 1, p. 249–256" },
+    { "id": "atual", "nome": "Atual", "ano": "hoje", "o_que_dizia": "Núcleo e níveis de energia continuam; as órbitas dão lugar a regiões prováveis.", "evidencia": "As linhas previstas por Bohr não batem nos átomos com mais de um elétron.", "fonte": "Russell, vol. 1, p. 256–258" }
+  ],
+  "isotopos": {
+    "fonte": "CRC Handbook, 84ª ed., 'Atomic Masses and Abundances', p. 1-15 (massa em u; abundância em % de átomos)",
+    "itens": [
+      { "elemento": "Cl", "Z": 17, "A": 35, "massa_u": 34.96885, "abundancia_pct": 75.78 },
+      { "elemento": "Cl", "Z": 17, "A": 37, "massa_u": 36.9659, "abundancia_pct": 24.22 },
+      { "elemento": "Cu", "Z": 29, "A": 63, "massa_u": 62.9296, "abundancia_pct": 69.17 },
+      { "elemento": "Cu", "Z": 29, "A": 65, "massa_u": 64.92779, "abundancia_pct": 30.83 },
+      { "elemento": "Mg", "Z": 12, "A": 24, "massa_u": 23.98504, "abundancia_pct": 78.99 },
+      { "elemento": "Mg", "Z": 12, "A": 25, "massa_u": 24.98584, "abundancia_pct": 10.0 },
+      { "elemento": "Mg", "Z": 12, "A": 26, "massa_u": 25.98259, "abundancia_pct": 11.01 }
+    ]
+  },
+  "nuclideos_naturais": {
+    "fonte": "CRC Handbook, 84ª ed., 'Atomic Masses and Abundances', p. 1-15: nuclídeos com abundância natural tabelada, Z = 1 a 10",
+    "A_por_Z": { "1": [1, 2], "2": [3, 4], "3": [6, 7], "4": [9], "5": [10, 11], "6": [12, 13], "7": [14, 15], "8": [16, 17, 18], "9": [19], "10": [20, 21, 22] }
+  },
+  "hidrogenio": {
+    "R_nm": 0.010974,
+    "hc_eV_nm": 1239.84,
+    "n_max": 6,
+    "fonte": "R: Russell, vol. 1, p. 249–250 (1,0974 × 10⁻² nm⁻¹). hc: SI 2019, produto de constantes exatas, em eV nm"
+  },
+  "fita_mendeleev": {
+    "fonte": "Ordem por massa e vagas de 1871: Russell, vol. 1, p. 319–320 e Tabela 7.1. Hidrogênios na fórmula mais simples do hidreto: CRC Handbook, 84ª ed., Seção 4 (LiH, CaH₂, AlH₃, SiH₄, AsH₃, H₂Se, HBr…); o de boro existe como B₂H₆",
+    "nota": "Os metais do Sc ao Zn ficam fora da fita, para a figura caber: formam o bloco d.",
+    "cartas": [
+      { "simbolo": "Li", "ligacoes": 1 }, { "simbolo": "Be", "ligacoes": 2 }, { "simbolo": "B", "ligacoes": 3 }, { "simbolo": "C", "ligacoes": 4 },
+      { "simbolo": "N", "ligacoes": 3 }, { "simbolo": "O", "ligacoes": 2 }, { "simbolo": "F", "ligacoes": 1 },
+      { "simbolo": "Na", "ligacoes": 1 }, { "simbolo": "Mg", "ligacoes": 2 }, { "simbolo": "Al", "ligacoes": 3 }, { "simbolo": "Si", "ligacoes": 4 },
+      { "simbolo": "P", "ligacoes": 3 }, { "simbolo": "S", "ligacoes": 2 }, { "simbolo": "Cl", "ligacoes": 1 },
+      { "simbolo": "K", "ligacoes": 1 }, { "simbolo": "Ca", "ligacoes": 2 },
+      { "simbolo": "As", "ligacoes": 3 }, { "simbolo": "Se", "ligacoes": 2 }, { "simbolo": "Br", "ligacoes": 1 }
+    ],
+    "vagas": ["Ga", "Ge"]
+  }
+}

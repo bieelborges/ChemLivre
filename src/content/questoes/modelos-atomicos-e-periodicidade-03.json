@@ -1,0 +1,23 @@
+{
+  "tipo": "slider",
+  "enunciado": "Um átomo de hidrogênio passa de n = 7 para n = 2. Qual é o comprimento de onda da luz emitida, em nanômetros? Use R = 0,010974 nm⁻¹.",
+  "min": 300,
+  "max": 700,
+  "passo": 1,
+  "unidade": "nm",
+  "resposta": 397,
+  "tolerancia": 3,
+  "dicas": [
+    "Use 1/λ = R(1/n₁² − 1/n₂²), com n₁ = 2.",
+    "1/4 − 1/49 = 0,22959.",
+    "Depois de achar 1/λ, falta inverter."
+  ],
+  "resolucao": "1/λ = 0,010974 × (1/4 − 1/49) = 0,0025195 nm⁻¹, então λ = 397 nm. Fica no limite do violeta, quase no ultravioleta.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Russell, Química Geral, vol. 1, p. 249–251",
+    "dados": "Transição escolhida por nós"
+  },
+  "modulo": "modelos-atomicos-e-periodicidade",
+  "revisao": "ia"
+}

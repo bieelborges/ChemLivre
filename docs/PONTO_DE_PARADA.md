@@ -1,10 +1,11 @@
 # Ponto de parada — Chem Livre
 
-> Atualizado em 28/12/2026. Só o estado atual e o próximo passo (≤ 30 linhas, ≤ 3 KB). Histórico: `docs/arquivo/planos/ponto-de-parada-ate-2026-12-26.md`.
+> Atualizado em 29/12/2026. Só o estado atual e o próximo passo (≤ 30 linhas, ≤ 3 KB). Histórico: `docs/arquivo/planos/ponto-de-parada-ate-2026-12-26.md`.
 
 ## Estado atual
 - Site no ar em https://chemlivre.com.br; inauguração em 01/01/2027.
 - Módulos: todas as 7 trilhas `disponivel`. A melhoria segue em público, com o uso e as sugestões (decisão do Gabriel).
+- Módulo de Química Geral 5 (do átomo de Dalton à tabela periódica) pronto em 29/12; os próximos, com contrato completo: alcenos, misturas e coligativas, carboidratos.
 - Bancadas: todas as 13 liberadas pelo Gabriel em 28/12 (as novas continuam entrando `em-breve` até ele conferir); precipitação e condutividade, cinética enzimática, calorimetria, dosagem de proteínas, crioscopia, relógio de iodo, recristalização da acetanilida, caseína do leite, aldólica cruzada, ciclo do cobre, cromatografia de aminoácidos, diagrama ternário, esterificação de Fischer, medidas e densidade, volume molar do hidrogênio e corrosão galvânica prontas em 28/12, `em-breve`.
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
@@ -16,4 +17,4 @@
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Próxima bancada da lista: teste de chama (construída e commitada, passa nos testes e no build; falta conferir no navegador e registrar no roteiro de conferência); Büchner, estufa, capela, chapa e papel indicador já estão prontos em `src/lab/cena/`. Último push: 28/12 (`85087b6`); os próximos dependem do OK do Gabriel.
+- Próxima bancada da lista: teste de chama (construída e commitada, passa nos testes e no build; falta conferir no navegador e registrar no roteiro de conferência); Büchner, estufa, capela, chapa e papel indicador já estão prontos em `src/lab/cena/`. Último push: 29/12 (`9e6092d`); os próximos dependem do OK do Gabriel.

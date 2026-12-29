@@ -1,0 +1,156 @@
+---
+numero: 5
+titulo: "Do átomo de Dalton à tabela periódica"
+area: solidos
+resumo: "Os experimentos que mudaram o desenho do átomo: partículas que voltam da folha de ouro, isótopos na balança, as cores do hidrogênio e a fita de elementos que virou tabela periódica."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 5 da trilha Química Geral, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Rus1] Russell, Química Geral, vol. 1, Cap. 5 (p. 227–258) e Seção 7.1 (p. 319–324), páginas lidas no acervo em 29/12/2026;
+  [CRC] CRC Handbook, 84ª ed., p. 1-14 a 1-15 (massas e abundâncias dos nuclídeos) e Seção 4 (fórmulas dos hidretos).
+  Números: src/data/quimica-geral-05-modelos-atomicos.json. Modelo: src/lib/quimica-geral-05-modelos-atomicos.ts.
+  Contrato: docs/contratos/quimica-geral-05-modelos-atomicos-e-periodicidade.md.
+  DECISÕES: (1) Orbitais, configuração, carga nuclear efetiva e tendências ficam na Inorgânica; aqui só o link.
+  (2) Folha de ouro: rastros calculados com repulsão elétrica, tamanho do núcleo exagerado; nenhum ângulo é apresentado como medida.
+  (3) Fita de Mendeleev: sem os metais do Sc ao Zn e sem os gases nobres, dito na janela da cena.
+*/}
+
+import FolhaDeOuro from '../../components/quimica-geral-05-modelos-atomicos/FolhaDeOuro.svelte';
+import AtomoQueMuda from '../../components/quimica-geral-05-modelos-atomicos/AtomoQueMuda.svelte';
+import MontarNucleo from '../../components/quimica-geral-05-modelos-atomicos/MontarNucleo.svelte';
+import BalancaDeIsotopos from '../../components/quimica-geral-05-modelos-atomicos/BalancaDeIsotopos.svelte';
+import EletronEEspectro from '../../components/quimica-geral-05-modelos-atomicos/EletronEEspectro.svelte';
+import CartasDeMendeleev from '../../components/quimica-geral-05-modelos-atomicos/CartasDeMendeleev.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="folha-de-ouro" titulo="Quase tudo passa, algumas voltam" ancora>
+  <FolhaDeOuro
+    client:visible
+    descricao="Uma fonte de partículas alfa, à esquerda, aponta para um átomo de ouro ampliado, cercado por um anteparo circular. Leve o marcador pelo anteparo para prever o maior desvio, toque na tampa azul da fonte para lançar o feixe e arraste a borda da carga positiva: espalhada, ela quase não desvia nada; apertada no centro, faz algumas partículas voltarem. Arrastar o furo da fonte lança uma partícula por vez."
+  />
+  <Legenda>
+    Preveja, dispare e depois aperte a carga positiva com o dedo. Só um <Termo id="atomo-nuclear-de-rutherford">núcleo</Termo> pequeno e concentrado consegue devolver uma partícula α.
+  </Legenda>
+  <EntendaMelhor titulo="O que Rutherford concluiu">
+    **O experimento.** Rutherford, Geiger e Marsden lançaram partículas α, positivas, contra uma folha fina de ouro. Um anteparo de sulfeto de zinco brilhava onde elas batiam. A maioria seguiu quase reto, e poucas se desviaram mais de 90° *(Rus1, p. 236)*.
+
+    **A conclusão, em 1911.** Uma carga espalhada pelo átomo empurra pouco em cada ponto. Para uma α voltar, a carga positiva e quase toda a massa têm de estar juntas num ponto minúsculo *(Rus1, p. 237–238)*.
+
+    **Sobre este desenho.** Os rastros são calculados com a repulsão elétrica, mas o núcleo está muito exagerado. Se ele tivesse o tamanho de uma bola de tênis, o átomo teria cerca de 6 km *(Rus1, p. 238)*, e quase nenhuma partícula desviaria na tela.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="modelos" titulo="Um átomo, cinco desenhos">
+  <AtomoQueMuda
+    client:visible
+    descricao="Um átomo grande sobre uma linha do tempo com cinco paradas: Dalton, Thomson, Rutherford, Bohr e o modelo atual. Arraste o marcador: a esfera cheia ganha elétrons, encolhe até virar núcleo, recebe órbitas e termina como uma nuvem de pontos. Ao lado aparece o experimento que forçou cada mudança."
+  />
+  <Legenda>
+    Arraste a linha do tempo. Cada desenho caiu quando um experimento não coube nele, do átomo indivisível de <Termo id="modelo-de-dalton-e-thomson">Dalton e Thomson</Termo> à nuvem de hoje.
+  </Legenda>
+  <EntendaMelhor titulo="O que sobrou de cada modelo">
+    **Dalton.** Os átomos não se criam nem se destroem numa reação, e isso continua valendo. Só não são indivisíveis *(Rus1, p. 229 e 257)*.
+
+    **Thomson.** Os raios catódicos são partículas negativas, iguais em qualquer metal: os elétrons *(Rus1, p. 231–235)*.
+
+    **Bohr.** A ideia de energias em degraus ficou. As órbitas circulares, não: o elétron não gira em volta do núcleo como um planeta *(Rus1, p. 256–258)*.
+
+    **Hoje.** Os pontos da última figura marcam onde é mais provável achar um elétron. As formas dessas regiões estão em [estrutura atômica](/inorganica/estrutura-atomica).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="nucleo" titulo="Quem manda é o próton">
+  <MontarNucleo
+    client:visible
+    descricao="Três potes com prótons, nêutrons e elétrons ao lado de um átomo que começa como carbono-12. Arraste partículas para dentro ou para fora: mudar prótons troca o elemento, mudar nêutrons troca o isótopo e mudar elétrons muda a carga. O símbolo, com número de massa, número atômico e carga, se escreve sozinho. Vai até o neônio."
+  />
+  <Legenda>
+    Arraste partículas para dentro e para fora. O <Termo id="numero-atomico-e-isotopos">número atômico</Termo> dá o nome do elemento; os nêutrons só mudam a massa, e os elétrons, a carga.
+  </Legenda>
+  <EntendaMelhor titulo="Como ler o símbolo">
+    **Z e A.** Embaixo vai Z, o número de prótons. Em cima vai A, prótons mais nêutrons. Os nêutrons são A − Z *(Rus1, p. 240)*.
+
+    **Isótopos.** Mesmo Z, nêutrons diferentes. O oxigênio natural tem três: 16, 17 e 18 *(Rus1, p. 240)*.
+
+    **Sobre este desenho.** A figura informa quais núcleos têm abundância natural tabelada *(CRC, p. 1-15)*. Os anéis de elétrons servem só para contar.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="isotopos" titulo="A massa que nenhum átomo tem">
+  <BalancaDeIsotopos
+    client:visible
+    descricao="Uma balança com cem átomos no prato, separados por uma divisa entre isótopos leves e pesados. Arraste a divisa até o ponteiro do mostrador chegar à marca da massa atômica da tabela. Dois frascos trocam o elemento, cloro ou cobre."
+  />
+  <Legenda>
+    Mova a divisa até o ponteiro alcançar a massa da tabela. Ela é a média de todos os <Termo id="numero-atomico-e-isotopos">isótopos</Termo>, com peso maior para os mais comuns.
+  </Legenda>
+  <EntendaMelhor titulo="Média ponderada, na conta">
+    **Cloro.** 0,7578 × 34,969 + 0,2422 × 36,966 = 35,453 u *(massas e abundâncias: CRC, p. 1-15)*.
+
+    **Média simples não serve.** Meio a meio daria 35,97 u, porque trataria os dois isótopos como igualmente comuns.
+
+    **Massa não é A.** O número de massa é uma contagem, sempre inteira. A massa em u é medida, com o carbono-12 valendo exatamente 12 u *(Rus1, p. 258)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="espectro" titulo="O elétron cai e a cor aparece">
+  <EletronEEspectro
+    client:visible
+    descricao="Uma escada com os níveis de energia do hidrogênio, de n = 1 a n = 6. Puxe o elétron para cima e depois solte-o num degrau mais baixo: sai uma onda de luz, que cruza um prisma e marca uma linha na tira do espectro. Antes da primeira queda até n = 2, leve o marcador da tira até a cor esperada. As linhas se acumulam no ultravioleta, no visível e no infravermelho."
+  />
+  <Legenda>
+    Puxe o elétron para cima e deixe-o cair. Só existem certos degraus, então só saem certas cores: é o <Termo id="espectro-atomico-e-bohr">espectro de linhas</Termo> do hidrogênio.
+  </Legenda>
+  <EntendaMelhor titulo="Da altura do degrau à cor">
+    **A regra.** 1/λ = R(1/n₁² − 1/n₂²), com R = 1,0974 × 10⁻² nm⁻¹. Quedas até n = 2 dão as quatro linhas visíveis, a série de Balmer; até n = 1, ultravioleta; até n = 3, infravermelho *(Rus1, p. 249–251)*.
+
+    **Queda maior, onda mais curta.** A energia do fóton é a diferença entre os níveis, e E = hc/λ *(Rus1, p. 252–254)*. Arrancar o elétron a partir de n = 1 custa 13,6 eV.
+
+    **Impressão digital.** Cada elemento tem suas próprias linhas *(Rus1, p. 251)*. Veja isso na bancada do [teste de chama](/laboratorio/teste-de-chama), ainda em conferência.
+
+    **Sobre este desenho.** Os degraus de n = 2 a 6 estão em escala; o que vai até n = 1 foi cortado. O tamanho da onda é ilustrativo.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tabela" titulo="Dobrar a fita até ela virar tabela">
+  <CartasDeMendeleev
+    client:visible
+    descricao="Cartas de elementos em ordem de massa, cada uma com ganchos que mostram quantos hidrogênios ela prende. Arraste a borda azul para escolher onde a fita dobra e empurre a carta do arsênio para abrir vagas. Quando todas as colunas têm os mesmos ganchos, sobram duas vagas: preveja numa régua a massa do elemento que falta e vire a carta."
+  />
+  <Legenda>
+    Dobre a fita até os ganchos se repetirem nas colunas. Essa repetição é a <Termo id="lei-periodica-e-blocos">lei periódica</Termo>. As vagas que sobram são elementos ainda não descobertos.
+  </Legenda>
+  <EntendaMelhor titulo="De Mendeleev à tabela de hoje">
+    **As vagas.** Meyer e Mendeleev chegaram à periodicidade separadamente. Mendeleev deixou lugares vazios na versão de 1871 e previu o gálio e o germânio *(Rus1, p. 319–320)*.
+
+    **Massa ou Z?** Eles ordenaram por massa. Hoje a ordem é por número atômico, o que resolve casos como o telúrio (127,6 u, Z = 52), que vem antes do iodo (126,9 u, Z = 53) *(Rus1, p. 320)*.
+
+    **O que ficou de fora.** Os metais do escândio ao zinco, que formam o bloco d, e os gases nobres. O gancho conta hidrogênios na fórmula mais simples; o do boro existe como B₂H₆.
+
+    **Continue.** Na [tabela periódica viva](/inorganica/estrutura-atomica) você vê os quatro blocos e as tendências de raio e energia.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Orbitais, configuração eletrônica e tendências:** [estrutura atômica](/inorganica/estrutura-atomica), em Inorgânica.
+- **Na bancada (em breve, em conferência):** [teste de chama e espectros de linhas](/laboratorio/teste-de-chama).
+- **Da massa atômica ao mol:** [mol e estequiometria](/quimica-geral/mol-e-estequiometria).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="modelos-atomicos-e-periodicidade-01" numero={1} />
+<Questao id="modelos-atomicos-e-periodicidade-02" numero={2} />
+<Questao id="modelos-atomicos-e-periodicidade-03" numero={3} />
+<Questao id="modelos-atomicos-e-periodicidade-04" numero={4} />
+<Questao id="modelos-atomicos-e-periodicidade-05" numero={5} />
+
+## Referências
+
+- Russell, *Química Geral*, vol. 1 (trad. D. Guimarães), Cap. 5, p. 227–258, e Seção 7.1, p. 319–324.
+- Lide (ed.), *CRC Handbook of Chemistry and Physics*, 84ª ed., p. 1-14 a 1-15 (massas e abundâncias) e Seção 4 (compostos inorgânicos).
