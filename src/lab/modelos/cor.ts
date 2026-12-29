@@ -100,7 +100,8 @@ export const hex = (c: [number, number, number]) => '#' + c.map((v) => v.toStrin
  * mínima) e normaliza-se pelo maior canal. É uma cor de tela, não uma medida.
  */
 export function corDoComprimentoDeOnda(lambdaNm: number): [number, number, number] {
-  const rgb = xyzParaRgbLinear(funcoesDeCor(lambdaNm));
+  // acima de 665 nm o ajuste analítico perde precisão e daria laranja: o matiz do vermelho extremo já não muda
+  const rgb = xyzParaRgbLinear(funcoesDeCor(Math.min(lambdaNm, 665)));
   const menor = Math.min(...rgb);
   const des = rgb.map((v) => v - Math.min(0, menor));
   const maior = Math.max(...des) || 1;

@@ -118,6 +118,10 @@
         },
         {
           "modulo": "campo-cristalino-e-campo-ligante"
+        },
+        {
+          "modulo": "particula-na-caixa-e-tunelamento",
+          "trilha": "fisico-quimica"
         }
       ],
       "cena": "ordem-de-preenchimento"
@@ -6517,6 +6521,83 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "coroa"
+    },
+    {
+      "id": "particula-na-caixa",
+      "nome": "Partícula na caixa",
+      "definicao": "Modelo de uma partícula presa entre paredes que ela não vence. Só servem as ondas que chegam a zero nas duas paredes.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 278–280",
+      "revisao": "ia",
+      "modulo_principal": "particula-na-caixa-e-tunelamento",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "caixa"
+    },
+    {
+      "id": "numero-quantico",
+      "nome": "Número quântico",
+      "definicao": "Número inteiro (às vezes semi-inteiro) que rotula o estado de um sistema e permite calcular sua energia.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 280",
+      "revisao": "ia",
+      "modulo_principal": "particula-na-caixa-e-tunelamento",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "caixa"
+    },
+    {
+      "id": "no-da-funcao-de-onda",
+      "nome": "Nó",
+      "definicao": "Ponto em que a função de onda passa por zero, fora das paredes. Mais nós, mais energia.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 280",
+      "revisao": "ia",
+      "modulo_principal": "particula-na-caixa-e-tunelamento",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "caixa"
+    },
+    {
+      "id": "energia-de-ponto-zero",
+      "nome": "Energia de ponto zero",
+      "definicao": "A menor energia que um sistema preso pode ter. Não é nula, e não há como retirá-la.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 281",
+      "revisao": "ia",
+      "modulo_principal": "particula-na-caixa-e-tunelamento",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "cor"
+    },
+    {
+      "id": "principio-da-correspondencia",
+      "nome": "Princípio da correspondência",
+      "definicao": "Em números quânticos altos, a mecânica quântica reproduz os resultados da clássica.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 282",
+      "revisao": "ia",
+      "modulo_principal": "particula-na-caixa-e-tunelamento",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "onde"
+    },
+    {
+      "id": "tunelamento",
+      "nome": "Tunelamento",
+      "definicao": "Passagem de uma partícula por uma barreira mais alta que sua energia. A chance cai de forma exponencial com a espessura e a massa.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 286–287",
+      "revisao": "ia",
+      "modulo_principal": "particula-na-caixa-e-tunelamento",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "muro"
+    },
+    {
+      "id": "microscopia-de-tunelamento",
+      "nome": "Microscopia de tunelamento",
+      "definicao": "Técnica (STM) que varre uma superfície com uma ponta finíssima e lê a corrente de elétrons que atravessam o vazio.",
+      "fonte": "Atkins e de Paula, Physical Chemistry, 8ª ed., p. 289",
+      "revisao": "ia",
+      "modulo_principal": "particula-na-caixa-e-tunelamento",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "agulha"
     }
   ]
 }
