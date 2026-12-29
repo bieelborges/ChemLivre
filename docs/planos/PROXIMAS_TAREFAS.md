@@ -62,7 +62,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: partícula na caixa e tunelamento (`docs/contratos/fisico-quimica-09-caixa-e-tunelamento.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Bioquímica: glicólise, gliconeogênese e pentoses (`docs/contratos/bioquimica-08-glicolise-e-pentoses.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Química Geral: cinética introdutória (`docs/contratos/quimica-geral-09-cinetica.md`)
-- [ ] Módulo de Orgânica: aldeídos e cetonas (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: aldeídos e cetonas (`docs/contratos/organica-10-aldeidos-e-cetonas.md`)
 - [ ] Módulo de Físico-Química: oscilador, rotor e espectro rovibracional (contrato completo antes de construir)
 - [ ] Módulo de Bioquímica: ciclo do ácido cítrico e fosforilação oxidativa (contrato completo antes de construir)
 - [ ] Módulo de Química Geral: equilíbrio e pH (contrato completo antes de construir)

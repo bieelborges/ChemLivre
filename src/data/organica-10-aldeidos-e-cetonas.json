@@ -1,0 +1,18 @@
+{
+  "_leia": "Dados do módulo 10 de Orgânica (aldeidos-e-cetonas-adicao-nucleofilica). Modelo: src/lib/organica-10-aldeidos-e-cetonas.ts. Contrato: docs/contratos/organica-10-aldeidos-e-cetonas.md.",
+  "fonte_geral": "McMurry, Química Orgánica, 7ª ed. (em espanhol), Cap. 19, p. 695–729",
+  "revisao": "ia",
+  "ataque": { "angulo_com_o_plano": 75, "angulo_com_CO": 105, "folga": 15, "fonte": "McMurry, 7ª ed., p. 702 (75° com o plano da carbonila); 105° é o suplemento; a folga é escolha do desenho" },
+  "hidratos": {
+    "itens": [
+      { "id": "hh", "esq": "h", "dir": "h", "nome": "formaldeído", "hidrato": 99.9 },
+      { "id": "mm", "esq": "me", "dir": "me", "nome": "acetona", "hidrato": 0.1 },
+      { "id": "hc", "esq": "h", "dir": "cl", "nome": "cloral", "hidrato": null, "texto": "quase todo" },
+      { "id": "hm", "esq": "h", "dir": "me", "nome": "acetaldeído", "hidrato": null, "texto": "entre os dois" }
+    ],
+    "fonte": "McMurry, 7ª ed., p. 705 (formaldeído e acetona) e p. 707 (cloral); acetaldeído sem número no livro, só a tendência da p. 703–704"
+  },
+  "imina": { "pH_max": 4.5, "pK_amina": 4.2, "pK_saida": 4.8, "fonte": "McMurry, 7ª ed., Fig. 19.9, p. 712 (máximo em 4,5 para acetona + hidroxilamina); os dois pK do modelo não são medidos: foram escolhidos para dar esse máximo e deixar as duas filas visíveis" },
+  "metileno": { "wittig": 100, "grignard": { "dentro": 90, "fora": 10 }, "fonte": "McMurry, 7ª ed., p. 722 (mistura de cerca de 9:1)" },
+  "enona": { "itens": [ { "id": "mg", "nome": "CH₃MgBr", "alvo": "c2" }, { "id": "cu", "nome": "(CH₃)₂CuLi", "alvo": "c4" }, { "id": "am", "nome": "CH₃NH₂", "alvo": "c4" } ], "fonte": "McMurry, 7ª ed., p. 726–728" }
+}

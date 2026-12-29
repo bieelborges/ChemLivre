@@ -1,0 +1,156 @@
+---
+numero: 10
+titulo: "Aldeídos e cetonas: ataque à carbonila"
+area: estrutura
+resumo: "Ache o ângulo do ataque, mergulhe carbonilas na água, acerte o pH da imina, puxe o equilíbrio do acetal, troque O por CH₂ e escolha entre dois alvos."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 10 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Cap. 19, p. 695–729, lidas em 29/12/2026.
+  Números: src/data/organica-10-aldeidos-e-cetonas.json. Modelo: src/lib/organica-10-aldeidos-e-cetonas.ts. Contrato e decisões: docs/contratos/organica-10-aldeidos-e-cetonas.md.
+*/}
+
+import AnguloDeAtaque from '../../components/organica-10-aldeidos-e-cetonas/AnguloDeAtaque.svelte';
+import MergulharNaAgua from '../../components/organica-10-aldeidos-e-cetonas/MergulharNaAgua.svelte';
+import NemAcidoNemBase from '../../components/organica-10-aldeidos-e-cetonas/NemAcidoNemBase.svelte';
+import TirarAAgua from '../../components/organica-10-aldeidos-e-cetonas/TirarAAgua.svelte';
+import DuplaNoLugar from '../../components/organica-10-aldeidos-e-cetonas/DuplaNoLugar.svelte';
+import DoisAlvos from '../../components/organica-10-aldeidos-e-cetonas/DoisAlvos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="angulo" titulo="O ângulo do ataque" ancora>
+  <AnguloDeAtaque
+    client:visible
+    descricao="Uma carbonila vista de perfil, com o oxigênio à direita, dois grupos à esquerda e orbitais vazios acima e abaixo do carbono. Um nucleófilo gira em volta. Pelo oxigênio ele é repelido; por trás, esbarra nos grupos. Por cima, a cerca de 105 graus, entra, e o carbono dobra."
+  />
+  <Legenda>
+    Leve o nucleófilo ao carbono. É o começo de toda <Termo id="adicao-nucleofilica-a-carbonila">adição nucleofílica à carbonila</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que inclinado">
+    **O livro diz 75° com o plano** da carbonila, o mesmo que 105° do oxigênio *(McM, p. 702)*.
+
+    **O orbital vazio** (π*) é maior no carbono e tomba para longe do O.
+
+    **Quem ataca.** H⁻ do NaBH₄ e LiAlH₄, R⁻ de Grignard, CN⁻, água, álcoois, aminas *(McM, p. 702–709)*.
+
+    **Sem volta ou com volta.** Grignard e hidreto não saem mais; água, CN⁻ e álcool saem *(McM, p. 706–709)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="agua" titulo="Mergulhar na água">
+  <MergulharNaAgua
+    client:visible
+    descricao="Uma carbonila com dois vizinhos trocáveis sobre uma amostra de quarenta moléculas em água. Com duas metilas, quase nenhuma vira hidrato. Com dois hidrogênios, quase todas. Com um hidrogênio e um grupo com três cloros, também quase todas."
+  />
+  <Legenda>
+    Troque os vizinhos. O <Termo id="hidrato-de-carbonila">hidrato</Termo> mede como o carbono está exposto e carente.
+  </Legenda>
+  <EntendaMelhor titulo="Dois motivos">
+    **Espaço.** Um H atrapalha menos que uma metila *(McM, p. 703)*.
+
+    **Elétrons.** Metila doa e acalma o carbono; CCl₃ puxa e o irrita *(McM, p. 704 e 707)*.
+
+    **Aldeído também oxida fácil.** O hidrato se comporta como álcool: por isso o reagente de Tollens faz espelho de prata com aldeídos e não com cetonas *(McM, p. 701)*.
+
+    **Sem número no livro:** o acetaldeído aparece só como intermediário.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="imina" titulo="Nem ácido nem base demais">
+  <NemAcidoNemBase
+    client:visible
+    descricao="Duas filas de oito moléculas: aminas, livres ou presas a um próton, e intermediários, com OH ou com água pronta para sair. Arrastando o pH, uma fila melhora quando a outra piora. A velocidade é máxima perto de pH 4,5."
+  />
+  <Legenda>
+    Ache o pH. A <Termo id="imina">imina</Termo> precisa de duas condições que brigam; com amina secundária, sai <Termo id="enamina">enamina</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Os dois passos">
+    **Caso medido:** acetona e hidroxilamina, máximo em pH 4,5 *(McM, p. 712)*.
+
+    **Imina ou enamina.** Com um H no nitrogênio, ele sai e fica C=N. Sem ele, sai um H do carbono vizinho: C=C–N *(McM, p. 713)*.
+
+    **Na vida.** A vitamina B₆ trabalha formando iminas com aminoácidos *(McM, p. 710)*.
+
+    **Sobre este desenho.** Curva calculada com dois p*K* escolhidos para dar o máximo medido.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="acetal" titulo="Tirar a água">
+  <TirarAAgua
+    client:visible
+    descricao="Um balão com nove moléculas de cetona e álcool, gotas de água, ácido e base. Sem ácido, nada anda. Com ácido, tirar a água transforma quase tudo em acetal, e devolver a água refaz a cetona. A base congela a mistura."
+  />
+  <Legenda>
+    Empurre o equilíbrio. O <Termo id="acetal">acetal</Termo> passa antes por um <Termo id="hemiacetal">hemiacetal</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Um disfarce para a carbonila">
+    **Reversível em ácido, inerte em base.** Por isso o acetal protege uma cetona enquanto se mexe no resto *(McM, p. 718–719)*.
+
+    **Na prática** usa-se etilenoglicol, que fecha um anel *(McM, p. 719)*.
+
+    **Açúcares.** Glicose em anel é um hemiacetal; ligada a outra, um acetal. Veja [carboidratos](/bioquimica/carboidratos-estereoquimica-e-polissacarideos).
+
+    **Sobre este desenho.** Proporções calculadas com uma constante igual a 1.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="wittig" titulo="A dupla no lugar certo">
+  <DuplaNoLugar
+    client:visible
+    descricao="Uma ciclo-hexanona e dois reagentes. O ilureto de fósforo fecha um anel de quatro pontas, leva o oxigênio embora e deixa CH₂ preso por uma dupla fora do anel. O caminho por Grignard e desidratação dá nove partes da dupla dentro do anel e uma fora."
+  />
+  <Legenda>
+    Escolha o caminho. A <Termo id="reacao-de-wittig">reação de Wittig</Termo> não erra o endereço da dupla.
+  </Legenda>
+  <EntendaMelhor titulo="O fósforo gosta de oxigênio">
+    **Fazer o ilureto.** Trifenilfosfina ataca um haleto (S<sub>N</sub>2) e uma base forte tira um H *(McM, p. 721)*.
+
+    **O que empurra a reação** é a ligação P=O, muito forte.
+
+    **Limite.** Não faz dupla com quatro substituintes *(McM, p. 722)*.
+
+    **Na indústria:** vitamina A *(McM, p. 722)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="enona" titulo="Dois alvos na enona">
+  <DoisAlvos
+    client:visible
+    descricao="Uma enona com dois carbonos pobres em elétrons, o 2, da carbonila, e o 4, na ponta da dupla. O Grignard vai ao 2 e dá um álcool. O cuprato e a amina vão ao 4, e a carbonila continua lá."
+  />
+  <Legenda>
+    Leve cada reagente ao seu alvo. Ataque à ponta é <Termo id="adicao-conjugada">adição conjugada</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quem escolhe o quê">
+    **Por que o 4 também atrai.** O C=O puxa elétrons por conjugação *(McM, p. 726)*.
+
+    **Aminas.** Os dois ataques são reversíveis; vence o produto mais estável *(McM, p. 727)*.
+
+    **Cupratos** só fazem isso com cetonas, não com aldeídos *(McM, p. 728)*.
+
+    **Mais tarde:** com enolatos, a adição conjugada vira a reação de Michael.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **De onde vêm aldeídos e cetonas:** [oxidação de álcoois](/organica/alcoois-fenois-eteres-e-epoxidos#oxidar).
+- **Controle cinético e termodinâmico:** [conjugação](/organica/conjugacao-e-aromaticidade).
+- **Imina numa enzima:** a aldolase da [glicólise](/bioquimica/glicolise-gliconeogenese-e-pentoses#corte).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="aldeidos-e-cetonas-adicao-nucleofilica-01" numero={1} />
+<Questao id="aldeidos-e-cetonas-adicao-nucleofilica-02" numero={2} />
+<Questao id="aldeidos-e-cetonas-adicao-nucleofilica-03" numero={3} />
+<Questao id="aldeidos-e-cetonas-adicao-nucleofilica-04" numero={4} />
+<Questao id="aldeidos-e-cetonas-adicao-nucleofilica-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), Cap. 19, p. 695–729.
