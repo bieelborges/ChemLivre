@@ -64,10 +64,10 @@ export function contaGotas(): Peca & { setFluxo(modo: 'fio' | 'gotas' | null, qu
 }
 
 /** flocos no béquer: crescem com a fração sólida, giram com a agitação e assentam quando ela para */
-export function flocos(R: number, fundo: number): Peca & { set(fracao: number, altura: number, agitando: boolean): void } {
+export function flocos(R: number, fundo: number, cor = '#fff3cf'): Peca & { set(fracao: number, altura: number, agitando: boolean): void } {
   const N = 170;
   const grupo = new THREE.Group();
-  const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.3, 1), fosco('#fff3cf', 0.95), N);
+  const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.3, 1), fosco(cor, 0.95), N);
   mesh.renderOrder = 4;
   mesh.count = 0;
   grupo.add(mesh);

@@ -24,8 +24,8 @@ _3. Temperatura (novo: termômetro com gráfico ao vivo, feito na calorimetria e
 _4. Filtração a vácuo, estufa e ponto de fusão (já prontos; novo: funil com papel pregueado e capela)_
 - [x] Bancada de recristalização da acetanilida, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/funilPregueado.ts` (funil com papel pregueado, chaleira, bastão)
 - [x] Bancada da caseína do leite, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasCaseina.ts` (caixa, conta-gotas, flocos)
-- [~] (em andamento no terminal, 28/12) Orgânica: condensação aldólica cruzada (`docs/briefings/bancada-organica-aldolica-cruzada.md`)
-- [ ] Química Geral: ciclo do cobre (estequiometria e rendimento) (`docs/briefings/bancada-quimica-geral-ciclo-do-cobre.md`)
+- [x] Bancada da condensação aldólica cruzada, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peças novas em `src/lab/cena/pecasAldolica.ts` (seringa, tubo de RMN, papel indicador)
+- [~] (em andamento no terminal, 28/12) Química Geral: ciclo do cobre (estequiometria e rendimento) (`docs/briefings/bancada-quimica-geral-ciclo-do-cobre.md`)
 
 _5. Funil de separação e cuba de cromatografia (vêm da extração ácido-base; novo: montagem de refluxo e destilação)_
 - [ ] Bioquímica: cromatografia de aminoácidos em papel com ninidrina (`docs/briefings/bancada-bioquimica-cromatografia-de-aminoacidos.md`)

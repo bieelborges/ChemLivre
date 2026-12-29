@@ -1,0 +1,36 @@
+---
+// aldolica-cruzada.astro — bancada de Orgânica: dibenzalacetona por condensação aldólica cruzada.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaAldolica from '../../components/lab/bancada/BancadaAldolica.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Condensação aldólica cruzada" descricao="Meça benzaldeído e acetona, veja dois líquidos incolores virarem um sólido amarelo e confirme o produto pela fusão e pelo RMN.">
+  <div class="container pagina">
+  <h1>Condensação aldólica cruzada</h1>
+  <p class="texto">Benzaldeído e acetona, com base e sem calor, dão a dibenzalacetona: um sólido amarelo. A proporção certa faz a acetona reagir dos dois lados. A fusão e o RMN dizem se deu certo.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaAldolica client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/aldolica-cruzada.json</code> (<code>revisao: ia</code>): receita, rendimento, recristalização e fusão do Organic Syntheses (Coll. Vol. 2, p. 167); RMN das duas cetonas da revista Molecules (2012, 17, 571); massas e densidades do CRC Handbook, 84ª ed. O ritmo da reação, o pH de cada lavagem e o que sai fora da proporção são simulados, com valores escolhidos pelo site.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

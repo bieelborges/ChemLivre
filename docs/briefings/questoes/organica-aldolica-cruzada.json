@@ -36,5 +36,81 @@
       "referencia": "McMurry-7, p. 885; Bruice-3, p. 471–472; CRC-Org #585, #4507"
     },
     "revisao": "ia"
+  },
+  {
+    "id": "bancada-o3-q02",
+    "tipo": "multipla",
+    "modulo": "condensacoes-carbonilicas-e-michael",
+    "enunciado": "Benzaldeído e acetona, com NaOH, dão um produto principal. Etanal e propanal, nas mesmas condições, dão quatro aldóis. Qual é a diferença?",
+    "alternativas": [
+      {
+        "texto": "O benzaldeído não tem H no carbono vizinho à carbonila: só pode ser atacado, nunca atacar.",
+        "correta": true,
+        "porque": "Correta: sem H α não há enolato. Com etanal e propanal, os dois formam enolato e os dois recebem ataque: 2 × 2 = 4 combinações."
+      },
+      {
+        "texto": "O benzaldeído é maior, e o tamanho impede as outras reações.",
+        "correta": false,
+        "porque": "Incorreta: o que decide é quem forma enolato, não o tamanho."
+      },
+      {
+        "texto": "Etanal e propanal reagem sem base, de qualquer jeito.",
+        "correta": false,
+        "porque": "Incorreta: a base também é necessária ali: é ela que forma o enolato."
+      },
+      {
+        "texto": "A acetona não forma enolato, só o benzaldeído.",
+        "correta": false,
+        "porque": "Incorreta: é o contrário: a acetona tem seis H α, e o benzaldeído, nenhum."
+      }
+    ],
+    "dicas": [
+      "Conte os H α de cada reagente.",
+      "Quem não forma enolato só pode fazer um papel."
+    ],
+    "resolucao": "A aldólica cruzada é limpa quando um dos parceiros não tem H α e é mais eletrofílico, como o benzaldeído diante da acetona.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "McMurry, Química Orgânica, 7ª ed., p. 885–886"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-o3-q03",
+    "tipo": "multipla",
+    "modulo": "condensacoes-carbonilicas-e-michael",
+    "enunciado": "No ¹H-RMN da dibenzalacetona a 250 MHz, as duas linhas do dubleto em 7,07 ppm estão a 0,0636 ppm uma da outra. O que isso mostra?",
+    "alternativas": [
+      {
+        "texto": "J ≈ 16 Hz: os dois H da C=C estão em lados opostos (trans).",
+        "correta": true,
+        "porque": "Correta: a 250 MHz, 1 ppm vale 250 Hz: 0,0636 × 250 = 15,9 Hz, perto do valor típico de trans (16 Hz)."
+      },
+      {
+        "texto": "J ≈ 0,06 Hz: os dois H quase não se acoplam.",
+        "correta": false,
+        "porque": "Incorreta: 0,0636 está em ppm. É preciso multiplicar pela frequência do aparelho."
+      },
+      {
+        "texto": "J ≈ 16 Hz: os dois H estão do mesmo lado (cis).",
+        "correta": false,
+        "porque": "Incorreta: o número está certo, mas o valor típico de cis é menor, cerca de 10 Hz."
+      },
+      {
+        "texto": "São dois H diferentes, sem relação entre si.",
+        "correta": false,
+        "porque": "Incorreta: seriam dois singletos. As linhas têm a mesma separação das do dubleto em 7,73 ppm: é o mesmo J."
+      }
+    ],
+    "dicas": [
+      "Quantos Hz vale 1 ppm num aparelho de 250 MHz?",
+      "Compare com os valores típicos: 16 Hz para trans, 10 Hz para cis."
+    ],
+    "resolucao": "J = Δδ × frequência = 0,0636 × 250 = 15,9 Hz. É o acoplamento de uma C=C trans.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Molecules 2012, 17, 571; LibreTexts, NMR of Alkenes"
+    },
+    "revisao": "ia"
   }
 ]

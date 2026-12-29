@@ -1,0 +1,395 @@
+{
+  "_leia": "Dados da bancada de condensação aldólica cruzada (dibenzalacetona).",
+  "fonte_geral": "Organic Syntheses, Coll. Vol. 2, p. 167; Molecules 2012, 17, 571; CRC Handbook, 84ª ed.",
+  "revisao": "ia",
+  "literatura": {
+    "benzaldeido": {
+      "M": 106.122,
+      "d": 1.0401,
+      "fonte": "CRC Handbook, 84ª ed., seção 3 (composto 585)",
+      "revisao": "ia"
+    },
+    "acetona": {
+      "M": 58.079,
+      "d": 0.7845,
+      "PE_C": 56.05,
+      "fonte": "CRC Handbook, 84ª ed., p. 123 do PDF",
+      "revisao": "ia"
+    },
+    "dba": {
+      "nome": "dibenzalacetona",
+      "M": 234.292,
+      "pf_C": [
+        110,
+        111
+      ],
+      "pf_bruto_C": [
+        104,
+        107
+      ],
+      "rend_bruto_pct": [
+        90,
+        94
+      ],
+      "recuperacao_pct": 80,
+      "solvente_mL_g": 2.5,
+      "fonte": "Organic Syntheses, Coll. Vol. 2, p. 167 (1943); Vol. 12, p. 22 (1932): https://orgsyn.org/Content/pdfs/procedures/cv2p0167.pdf",
+      "nota": "M: CRC Handbook, 84ª ed., composto 4507, que registra 100,0 °C com decomposição e diverge do Organic Syntheses; o site usa 110–111 °C, confirmado em Molecules 2012 (109–111 °C)",
+      "revisao": "ia"
+    },
+    "ba": {
+      "nome": "benzalacetona",
+      "M": 146.19,
+      "pf_C": [
+        39,
+        42
+      ],
+      "fonte": "Molecules 2012, 17, 571 (MDPI, CC BY), compostos 6 e 7: https://www.mdpi.com/1420-3049/17/1/571",
+      "revisao": "ia"
+    },
+    "base": {
+      "NaOH_g": 2.5,
+      "agua_mL": 25,
+      "etanol_mL": 20,
+      "T_C": [
+        20,
+        25
+      ],
+      "fonte": "Organic Syntheses, Coll. Vol. 2, p. 167 (1943); Vol. 12, p. 22 (1932): https://orgsyn.org/Content/pdfs/procedures/cv2p0167.pdf",
+      "nota": "escala de 1/40 da receita (100 g de NaOH, 1 L de água e 800 mL de etanol para 1 mol de benzaldeído)",
+      "revisao": "ia"
+    },
+    "rmn": {
+      "MHz": 250,
+      "solvente": "CDCl3",
+      "J_Hz": 15.9,
+      "dba": [
+        {
+          "id": "beta",
+          "ppm": 7.73,
+          "H": 2,
+          "sinal": "d"
+        },
+        {
+          "id": "arila-orto",
+          "ppm": 7.6,
+          "H": 4,
+          "sinal": "m"
+        },
+        {
+          "id": "arila",
+          "ppm": 7.4,
+          "H": 6,
+          "sinal": "m"
+        },
+        {
+          "id": "alfa",
+          "ppm": 7.07,
+          "H": 2,
+          "sinal": "d"
+        }
+      ],
+      "ba": [
+        {
+          "id": "beta",
+          "ppm": 7.5,
+          "H": 1,
+          "sinal": "d"
+        },
+        {
+          "id": "arila-orto",
+          "ppm": 7.53,
+          "H": 2,
+          "sinal": "m"
+        },
+        {
+          "id": "arila",
+          "ppm": 7.38,
+          "H": 3,
+          "sinal": "m"
+        },
+        {
+          "id": "alfa",
+          "ppm": 6.7,
+          "H": 1,
+          "sinal": "d"
+        },
+        {
+          "id": "metila",
+          "ppm": 2.37,
+          "H": 3,
+          "sinal": "s"
+        }
+      ],
+      "fonte": "Molecules 2012, 17, 571 (MDPI, CC BY), compostos 6 e 7: https://www.mdpi.com/1420-3049/17/1/571",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: ritmo da reação, repartição estatística das duas pontas da acetona, quanto de benzalacetona fica preso no sólido, água no sólido, pH de cada lavagem e queda da fusão com a impureza (ajustada para dar 104–107 °C no caso da receita).",
+    "fonte": "escolhas do site sobre a receita do Organic Syntheses",
+    "revisao": "ia",
+    "V_max_mL": 3.0,
+    "passo_mL": 0.05,
+    "alvo_benz_mL": 2.55,
+    "alvo_acet_mL": 0.9,
+    "razao_min": 1.9,
+    "razao_max": 2.15,
+    "razao_pegajoso": 2.3,
+    "T_sala_C": 22,
+    "conv_max": 0.97,
+    "tau_min": 4,
+    "min_por_s": 3,
+    "espera_min": [
+      15,
+      30
+    ],
+    "turva_min": 2.5,
+    "presa": 0.25,
+    "agua_no_solido": 0.9,
+    "perda_filtro": 0.02,
+    "pH_lavagem": [
+      13.2,
+      11.0,
+      9.0,
+      7.4
+    ],
+    "pH_neutro": 8,
+    "imp_base_pct": 2,
+    "queda_C_por_pct": 1.35,
+    "largura_C_por_pct": 0.67,
+    "soda_pct": 3
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "filtrado",
+        "nome": "filtrado: água, etanol e NaOH",
+        "tratamento": "bombona de aquosos, para neutralizar",
+        "fonte": "destino escolhido pelo site",
+        "revisao": "ia"
+      },
+      {
+        "id": "mae",
+        "nome": "água-mãe em acetato de etila",
+        "tratamento": "bombona de orgânicos não halogenados",
+        "fonte": "PubChem, acetato de etila: H225 (muito inflamável)",
+        "revisao": "ia"
+      },
+      {
+        "id": "tubo",
+        "nome": "tubo de RMN com CDCl₃",
+        "tratamento": "bombona de orgânicos halogenados",
+        "fonte": "PubChem, clorofórmio deuterado: H351 (suspeito de causar câncer)",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Benzaldeído",
+        "formula": "C6H5CHO",
+        "cid": 240,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/240#section=GHS-Classification",
+        "pictogramas": [
+          "GHS07"
+        ],
+        "palavra": "Atenção",
+        "frases": "H302, H319, H332 (nocivo; irrita os olhos)"
+      },
+      {
+        "nome": "Acetona",
+        "formula": "CH3COCH3",
+        "cid": 180,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/180#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "frases": "H225, H319 (muito inflamável; irrita os olhos)"
+      },
+      {
+        "nome": "NaOH em água e etanol",
+        "formula": "NaOH",
+        "cid": 14798,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/14798#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS05"
+        ],
+        "palavra": "Perigo",
+        "frases": "NaOH: H314 (queima a pele); etanol: H225 (muito inflamável)"
+      },
+      {
+        "nome": "Acetato de etila",
+        "formula": "CH3CO2C2H5",
+        "cid": 8857,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/8857#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "frases": "H225, H319 (muito inflamável; irrita os olhos)"
+      },
+      {
+        "nome": "Clorofórmio deuterado",
+        "formula": "CDCl3",
+        "cid": 71583,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/71583#section=GHS-Classification",
+        "pictogramas": [
+          "GHS06",
+          "GHS08"
+        ],
+        "palavra": "Perigo",
+        "frases": "H302, H315, H319, H331, H351, H361 (tóxico se inalado; suspeito de causar câncer)"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças 3D próprias desta bancada (src/lab/cena/pecasAldolica.ts).",
+    "revisao": "ia",
+    "seringa": {
+      "volume_mL": 3,
+      "diametro_mm": 10,
+      "comprimento_mm": 85,
+      "fonte": "seringa de 3 mL genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "tubo_rmn": {
+      "diametro_mm": 5,
+      "comprimento_mm": 178,
+      "fonte": "tubo de RMN de 5 mm × 7 pol., genérico",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Quem ataca, quem recebe",
+        "curto": "A acetona perde um H e ataca. O benzaldeído só recebe.",
+        "texto": "A base tira um H⁺ do carbono vizinho à carbonila da acetona e forma o **enolato**, que ataca.\nO benzaldeído não tem H nesse carbono: nunca vira enolato. Como a carbonila de aldeído é mais reativa que a de cetona, é nele que o enolato bate.",
+        "fonte": "McMurry, Química Orgânica, 7ª ed., p. 882–886; Bruice, Fundamentos, 3ª ed., p. 468–472",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "A acetona tem dois lados",
+        "curto": "Um lado só: benzalacetona. Os dois: dibenzalacetona.",
+        "texto": "A acetona tem CH₃ dos dois lados. Cada lado pode prender um benzaldeído:\n$$\\ce{2 C6H5CHO + CH3COCH3 -> (C6H5CH=CH)2CO + 2 H2O}$$\nSe falta benzaldeído, muita acetona para no meio do caminho.",
+        "fonte": "Organic Syntheses, Coll. Vol. 2, p. 167, nota 3",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "De onde vem o amarelo",
+        "curto": "Duplas alternadas de ponta a ponta absorvem luz azul.",
+        "texto": "Os reagentes são incolores. No produto, as duplas dos dois anéis, das duas C=C e da C=O se alternam: é um sistema **conjugado** longo.\nQuanto mais longo, menor a energia para excitar um elétron. Aqui a absorção chega ao violeta e ao azul, e sobra o amarelo.",
+        "fonte": "McMurry, Química Orgânica, 7ª ed., p. 502–503",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Dois H que se enxergam",
+        "curto": "A distância entre as duas linhas diz se é trans.",
+        "texto": "Os dois H da C=C dividem o sinal um do outro em duas linhas. A distância entre elas é a constante **J**:\n$$J = \\Delta\\delta \\times 250\\ \\text{Hz}$$\nNum aparelho de 250 MHz, 1 ppm vale 250 Hz. Em alcenos, o valor típico é 16 Hz para trans e 10 Hz para cis.",
+        "fonte": "Molecules 2012, 17, 571; LibreTexts, Nuclear Magnetic Resonance (NMR) of Alkenes: https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_(Organic_Chemistry)/Alkenes/Properties_of_Alkenes/Nuclear_Magnetic_Resonance_(NMR)_of_Alkenes",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "m-lavar",
+        "tipo": "metodologia",
+        "pergunta": "Por que lavar até o papel indicador parar de azular?",
+        "cenarios": [
+          {
+            "texto": "Porque a soda que fica no sólido vira impureza: pesa na balança e abaixa a fusão.",
+            "correto": true,
+            "porque": "O produto não se dissolve em água, então dá para lavar à vontade. O roteiro aponta os sais de sódio como a principal impureza."
+          },
+          {
+            "texto": "Porque a água lava a benzalacetona.",
+            "correto": false,
+            "porque": "A benzalacetona quase não se dissolve em água. Quem a remove é a recristalização."
+          },
+          {
+            "texto": "Porque a água completa a reação.",
+            "correto": false,
+            "porque": "A reação libera água; mais água não ajuda a formar produto."
+          }
+        ],
+        "explicacao": "Lavar tira o que é solúvel em água. Recristalizar tira o que não é."
+      },
+      {
+        "id": "t-para",
+        "tipo": "teoria",
+        "pergunta": "Depois do ataque forma-se um álcool. Por que a reação não para nele?",
+        "cenarios": [
+          {
+            "texto": "Porque perder água cria uma C=C conjugada com o anel e a carbonila, mais estável.",
+            "correto": true,
+            "porque": "A base tira um H do carbono vizinho à carbonila e o OH⁻ sai em seguida (mecanismo E1cB)."
+          },
+          {
+            "texto": "Porque o etanol arranca a água.",
+            "correto": false,
+            "porque": "O etanol só dissolve os reagentes. A perda de água acontece dentro da molécula, com a base."
+          },
+          {
+            "texto": "Porque o álcool ferve e escapa.",
+            "correto": false,
+            "porque": "A mistura fica entre 20 e 25 °C, e esse álcool não é volátil."
+          }
+        ],
+        "explicacao": "A conjugação paga a conta: por isso a desidratação aqui nem precisa de calor."
+      },
+      {
+        "id": "t-misto",
+        "tipo": "teoria",
+        "pergunta": "E se os dois reagentes tivessem H ao lado da carbonila, como etanal e propanal?",
+        "cenarios": [
+          {
+            "texto": "Sairiam quatro produtos misturados.",
+            "correto": true,
+            "porque": "Cada um pode atacar e ser atacado: duas combinações com ele mesmo e duas cruzadas."
+          },
+          {
+            "texto": "Sairia um só, como aqui.",
+            "correto": false,
+            "porque": "Aqui só há um porque o benzaldeído não forma enolato."
+          },
+          {
+            "texto": "Nada aconteceria.",
+            "correto": false,
+            "porque": "Reagiriam bem. O problema seria separar."
+          }
+        ],
+        "explicacao": "A aldólica cruzada só é limpa quando um dos dois não pode formar enolato."
+      }
+    ]
+  }
+}
