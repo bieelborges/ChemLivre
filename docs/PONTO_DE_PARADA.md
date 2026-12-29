@@ -14,6 +14,7 @@
 - Busca do site pronta (28/12), barra lateral e índices das trilhas e do laboratório refeitos. Auditoria de UX só no fim de todas as tarefas.
 - Ilustrações aprovadas: aproveitadas em 28/12 (vidrarias em 12 figuras e quatro esquemas de Inorgânica); as demais repetem figuras interativas que já existem. Pictogramas GHS só os oficiais.
 - Documentos reorganizados em 26/12: `COMECE_AQUI.md` (Gabriel), uma lista só de tarefas, prontos em `docs/arquivo/`.
+- Provas oficiais: 34 provas e 1.430 questões localizadas e indexadas em 29/12 (`ferramentas/provas-oficiais/`); nenhuma transcrita ainda.
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).

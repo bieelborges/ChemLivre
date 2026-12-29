@@ -21,6 +21,8 @@
 - Tem um livro de análise qualitativa (Vogel, por exemplo)? Serve de fonte para a cor do FeS
 - A página de privacidade usa `contato@chemlivre.com.br`: fica assim ou prefere uma caixa só para isso?
 - Questão de completar palavra: escolher entre fichas (como o resto do site) ou digitar?
+- Provas do IFRS: a capa proíbe divulgar. Ficam fora do banco de questões ou você pede autorização?
+- EUQ: tem o link ou o PDF de algum caderno? Só achei os gabaritos
 - Os 7 equipamentos em breve já podem ficar disponíveis?
 - A Calibração ganha padrões que se arrastam no gráfico?
 - Defeitos pequenos anotados sem descrição (seção 3 da lista do Claude): você ainda vê algum?

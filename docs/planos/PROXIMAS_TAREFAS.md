@@ -49,6 +49,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Depois desses quatro: escrever os contratos dos módulos seguintes das quatro trilhas (`docs/planos/PLANO_*.md`)
 
 **Banco de questões oficiais** (`docs/briefings/banco-de-questoes-oficiais.md`; as questões interativas atuais continuam)
+- [x] Localizar as provas: 34 com gabarito, 1.430 questões no índice (29/12; `ferramentas/provas-oficiais/`)
 - [ ] Piloto: estrutura, página "Provas oficiais" e cerca de 20 questões do Enade Química, com créditos e gabarito definitivo
 - [ ] EUQ, com a seção de questões anuladas e o motivo da anulação (depois de o Gabriel conferir o piloto)
 - [ ] Seleções de mestrado e concursos, uma banca por vez (depois de o Gabriel conferir o piloto)

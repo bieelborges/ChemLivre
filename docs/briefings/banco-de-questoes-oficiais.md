@@ -31,6 +31,80 @@ Questões com gabarito alterado ou com duas respostas aceitas seguem a mesma ide
 - Em `/questoes`: duas entradas, "Praticar" (as interativas) e "Provas oficiais", com filtros por prova, ano, tema e situação, em chips, sem `<select>`.
 - Em cada módulo: "Como isso cai em prova", com as questões oficiais do tema.
 
+## Acervo localizado (29/12/2026)
+**34 provas com gabarito, 1.430 questões objetivas da parte específica (1.375 sem as repetidas), 45 anuladas (36 com o motivo oficial da banca) e 7 com gabarito alterado.** Nem todas são de Química: há itens de ensino, legislação, física e biologia, a separar na transcrição.
+
+- `ferramentas/provas-oficiais/provas.json`: cada prova, com links oficiais, ressalvas e motivos das anulações.
+- `ferramentas/provas-oficiais/indice.json`: cada questão, com página do PDF, gabarito e situação (sem enunciado). `igualA` marca a repetida.
+- `python3 ferramentas/provas-oficiais/indexar.py` refaz o índice a partir dos PDFs (só no Mac do Gabriel).
+
+| Prova | Questões | Anuladas |
+|---|---|---|
+| Inep, Enade 2005: Química (bacharelado, atribuições tecnológicas e licenciatura) | 32 | — |
+| Inep, Enade 2008: Química (bacharelado, atribuições tecnológicas e licenciatura) | 33 | 1 |
+| Inep, Enade 2011: Química (bacharelado, atribuições tecnológicas e licenciatura) | 42 | 2 |
+| Inep, Enade 2014: Química (bacharelado) | 27 | — |
+| Inep, Enade 2014: Química (licenciatura) | 27 | — |
+| Inep, Enade 2014: Engenharia Química | 27 | — |
+| Inep, Enade 2017: Química (bacharelado) | 27 | 1 |
+| Inep, Enade 2017: Química (licenciatura) | 27 | — |
+| Inep, Enade 2021: Química (bacharelado) | 27 | — |
+| Inep, Enade 2021: Química (licenciatura) | 27 | — |
+| Inep, Enade 2023: Engenharia Química | 29 | — |
+| Inep, Prova Nacional Docente (Enade das Licenciaturas) 2025: Química (licenciatura), caderno 1 | 50 | — |
+| Cebraspe, SDS-PE, Polícia Científica 2016: Perito criminal, área 4: Química, Química Industrial ou Engenharia Química | 70 | 3 |
+| Cebraspe, Instituto Federal Fluminense 2018: Professor EBTT, Química I | 30 | — |
+| Cebraspe, Fundação Universidade de Brasília 2019: Técnico de laboratório, área Química | 70 | 3 |
+| Cebraspe, Fundação Universidade de Brasília 2022: Químico | 70 | 2 |
+| Cebraspe, Secretaria de Educação de Alagoas 2021: Professor de Química | 70 | 1 |
+| Cebraspe, Polícia Civil da Paraíba 2021: Perito oficial químico-legal, área Geral | 30 | 5 |
+| Cebraspe, Polícia Civil da Paraíba 2021: Perito oficial químico-legal, área Química | 30 | 4 |
+| Cebraspe, Polícia Científica de Alagoas 2022: Perito criminal, Engenharia Química, Bioquímica, Química ou Química Industrial | 40 | 2 |
+| Cebraspe, Petrobras, nível técnico 2023: Ênfase 14: Química de Petróleo | 60 | 2 |
+| Cebraspe, INPI 2023: Pesquisador P2: Bioquímica, Imunologia, Biologia Celular e Molecular | 70 | 3 |
+| Cebraspe, INPI 2023: Pesquisador P5: instrumentos de medição de grandezas físicas, químicas e biomédicas | 70 | 3 |
+| Cebraspe, Cagepa 2024: Engenheiro químico | 40 | 2 |
+| Cebraspe, Caesb 2024: Engenheiro químico | 40 | 1 |
+| Cebraspe, Caesb 2024: Químico | 40 | 2 |
+| Cebraspe, Caesb 2024: Técnico químico | 40 | 2 |
+| Cebraspe, Ipaam 2025: Analista ambiental, Engenharia Química | 50 | 1 |
+| Cebraspe, Ipaam 2025: Analista ambiental, Química | 50 | 1 |
+| Fundação Cesgranrio, Eletronuclear 2022: Técnico em Química | 25 | — |
+| Fundação Cesgranrio, Eletronuclear 2022: Engenheiro químico | 35 | 1 |
+| Fundação Cesgranrio, Eletronuclear 2022: Químico | 35 | 1 |
+| Fundação Cesgranrio, Transpetro 2023: Química do Petróleo (nível médio) | 40 | — |
+| Fundação Cesgranrio, Transpetro 2023: Engenharia Química | 50 | 2 |
+
+**Caderno comentado pela banca:** os três da Caesb 2024 trazem a justificativa oficial de cada alternativa.
+
+### Em espera
+- **Inep, Enade (2026):** O gabarito publicado é o preliminar.
+- **Inep, Enade (2026):** O gabarito publicado é o preliminar.
+- **Inep, Prova Nacional Docente (2026):** O PDF do gabarito (imagem) não diz se é o definitivo; prova de setembro de 2026.
+- **Fundação Cesgranrio, Transpetro (2026):** Gabarito de 07/12/2026, ainda não definitivo.
+- **Fundação Cesgranrio, Sema-MT (2026):** Gabarito não encontrado na página.
+- **IFMG, Ouro Preto, Edital 92/2024 (2024):** Gabarito definitivo não encontrado.
+- **IFSP, Edital 233/2015 (2015):** Gabarito definitivo não encontrado.
+- **IFRS, Concursos docentes (2016 a 2018):** A capa proíbe a divulgação ou impressão da prova: decidir com o Gabriel.
+- **IQSC-USP, Seleção de pós-graduação (2018 a 2026):** 15 semestres com prova objetiva, sem gabarito publicado encontrado.
+
+### Discursivas de pós-graduação (fora do piloto)
+- **UFC (2014 a 2020):** Discursivas, muitas com gabarito da banca; as folhas suplementares são © IUPAC e ficam de fora.
+- **UFSM (2017 a 2025):** Discursivas; só a de 2025 (3ª janela) tem gabarito.
+- **UEG (2023 a 2026):** Discursivas com gabarito da banca.
+- **UnB (2025):** Discursiva com gabarito; cita exercícios adaptados de livro de terceiros.
+- **Udesc (2016 a 2026):** Discursivas; gabarito só em 2016/2 (somatórias) e 2017/1 (Analítica).
+- **UFMG (2012 a 2021):** Discursivas; espelho de respostas só em 2021.
+
+### Cuidados na transcrição
+- O texto do PDF perde índices, expoentes e fórmulas e mistura colunas: transcrever olhando a página, nunca copiar direto.
+- Várias questões citam livro, artigo ou site de terceiros: vale a regra de figuras e textos de terceiros.
+- Enade 2005 e 2008 e Prova Nacional Docente 2025: o gabarito publicado não traz a palavra "definitivo".
+- Polícia Civil da Paraíba 2021 (área Geral): a questão 68 está anulada no gabarito, mas a lista de motivos repete a 67.
+
+### Ainda não procurado a fundo
+UFRJ, UFPA, Unifesspa, Ufes e Ifal (técnicos e docentes), Olimpíada Brasileira de Química, Petrobras e Transpetro de 2010 a 2018 (só achadas em sites de terceiros), outras bancas (FGV, Vunesp, IBFC, Instituto AOCP).
+
 ## Etapas (uma por sessão)
 1. **Piloto:** estrutura, teste, página e cerca de 20 questões do Enade Química, com ao menos uma anulada, se houver.
 2. Conferência do Gabriel: transcrição, créditos e formato.
