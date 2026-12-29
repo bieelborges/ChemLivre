@@ -47,9 +47,9 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: misturas, soluções reais e propriedades coligativas (`docs/contratos/fisico-quimica-05-misturas-e-coligativas.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Bioquímica: carboidratos (`docs/contratos/bioquimica-04-carboidratos.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Química Geral: ligações químicas e polaridade (`docs/contratos/quimica-geral-06-ligacoes-quimicas-e-polaridade.md`)
-- [ ] Módulo de Orgânica: alcinos e reações radicalares (contrato curto e construção na mesma sessão)
-- [ ] Módulo de Físico-Química: diagramas de fases binários e ternários (contrato curto e construção na mesma sessão)
-- [ ] Módulo de Bioquímica: lipídeos, membranas e transporte (contrato curto e construção na mesma sessão)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: alcinos e reações radicalares (`docs/contratos/organica-06-alquinos-e-reacoes-radicalares.md`)
+- [ ] Módulo de Físico-Química: diagramas de fases binários e ternários (contrato completo e construção na mesma sessão)
+- [ ] Módulo de Bioquímica: lipídeos, membranas e transporte (contrato completo e construção na mesma sessão)
 - [ ] Depois desses: os módulos seguintes das quatro trilhas, um por sessão, com o contrato no começo (`docs/planos/PLANO_*.md`)
 
 **Banco de questões oficiais** (`docs/briefings/banco-de-questoes-oficiais.md`; as questões interativas atuais continuam)

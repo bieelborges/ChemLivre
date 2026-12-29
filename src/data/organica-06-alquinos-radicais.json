@@ -1,0 +1,21 @@
+{
+  "_leia": "Dados do módulo 6 de Orgânica (alquinos-e-reacoes-radicalares). Modelo: src/lib/organica-06-alquinos-radicais.ts. Contrato: docs/contratos/organica-06-alquinos-e-reacoes-radicalares.md.",
+  "fonte_geral": "McMurry, Química Orgânica, 7ª ed., Cap. 8, p. 264–273; Tab. 5.3, p. 156; Cap. 10, p. 335–341",
+  "revisao": "ia",
+  "pka": {
+    "etino": 25,
+    "bases": [
+      { "id": "acetato", "formula": "CH₃COO⁻", "acido": "CH₃COOH", "pka": 4.76, "fonte": "McMurry, 7ª ed., Tab. 2.3, p. 51" },
+      { "id": "hidroxido", "formula": "HO⁻", "acido": "H₂O", "pka": 15.7, "fonte": "McMurry, 7ª ed., p. 272" },
+      { "id": "amideto", "formula": "H₂N⁻", "acido": "NH₃", "pka": 36, "fonte": "McMurry, 7ª ed., Apêndice B" }
+    ],
+    "fonte": "McMurry, 7ª ed., p. 272 (etino)"
+  },
+  "energias_kJ_mol": {
+    "fonte": "McMurry, 7ª ed., Tab. 5.3, p. 156; tipos de C–H do ciclo-hexeno, p. 340",
+    "CH3-H": 438, "H-Cl": 432, "H-Br": 366, "Cl-Cl": 243, "CH3-Cl": 351, "terc-H": 390,
+    "alilico": 360, "alquilico": 400, "vinilico": 445
+  },
+  "reatividade_cloro": { "primario": 1, "secundario": 3.5, "terciario": 5, "fonte": "McMurry, 7ª ed., p. 337" },
+  "isobutano": { "primarios": 9, "terciarios": 1, "cloro_terciario_pct": 35, "bromo_terciario_pct": 99, "fonte": "McMurry, 7ª ed., p. 336–338 (bromo: mais de 99%)" }
+}

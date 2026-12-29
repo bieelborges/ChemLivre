@@ -1,0 +1,150 @@
+---
+numero: 6
+titulo: "Alcinos e reações radicalares"
+area: estrutura
+resumo: "Uma ligação tripla que vira cis ou trans conforme o reagente, um enol que se transforma, um carbono que perde o próton e cresce, e as reações em que os elétrons andam um de cada vez."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 6 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgânica, 7ª ed., p. 156, 264–273 e 335–341, lidas no acervo em 29/12/2026.
+  Números: src/data/organica-06-alquinos-radicais.json. Modelo: src/lib/organica-06-alquinos-radicais.ts.
+  Contrato: docs/contratos/organica-06-alquinos-e-reacoes-radicalares.md.
+*/}
+
+import DuasCascas from '../../components/organica-06-alquinos-radicais/DuasCascas.svelte';
+import EnolVira from '../../components/organica-06-alquinos-radicais/EnolVira.svelte';
+import RoubarProton from '../../components/organica-06-alquinos-radicais/RoubarProton.svelte';
+import CadeiaRadicalar from '../../components/organica-06-alquinos-radicais/CadeiaRadicalar.svelte';
+import QuemPerdeOH from '../../components/organica-06-alquinos-radicais/QuemPerdeOH.svelte';
+import PuxarHidrogenio from '../../components/organica-06-alquinos-radicais/PuxarHidrogenio.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="cis-ou-trans" titulo="Uma tripla, dois alcenos" ancora>
+  <DuasCascas
+    client:visible
+    descricao="Uma molécula de 4-octino entre uma placa de paládio com hidrogênios e uma cuba azul de lítio em amônia líquida. Arraste a molécula até a placa: os dois hidrogênios entram pela mesma face e o alceno é cis. Na cuba, entregue elétron, próton, elétron e próton, nessa ordem, e o alceno é trans."
+  />
+  <Legenda>
+    Leve o alcino a cada lugar. A <Termo id="reducao-de-alcino">redução</Termo> na superfície do metal dá *cis*; com elétrons soltos na amônia, dá *trans*.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o caminho decide a forma">
+    **Lindlar.** É um paládio desativado de propósito. A molécula encosta na superfície e recebe os dois H pelo mesmo lado. Com Pd/C comum, a reação segue até o alcano *(McM, p. 268)*.
+
+    **Lítio em amônia.** O metal se dissolve e solta elétrons no líquido, que fica azul. Entram e⁻, H⁺, e⁻, H⁺. No ânion vinílico, as cadeias ficam em lados opostos, onde se atrapalham menos *(McM, p. 269–270)*.
+
+    **Primeira ligação π, mais calor.** Do etino ao eteno saem 176 kJ/mol; do eteno ao etano, 137 *(McM, p. 268)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="enol" titulo="O enol que não fica">
+  <EnolVira
+    client:visible
+    descricao="Uma molécula de 1-hexino e dois frascos, um com água, ácido e mercúrio(II), outro com borano seguido de peróxido. Leve a etiqueta OH ao carbono previsto e derrame um frasco na tripla. O OH entra no carbono de dentro ou no da ponta. Depois arraste o hidrogênio do oxigênio até o carbono vizinho: o enol vira cetona ou aldeído."
+  />
+  <Legenda>
+    Preveja, derrame um frasco e puxe o H do oxigênio. A <Termo id="tautomeria-ceto-enolica">tautomeria</Termo> transforma o enol em cetona ou aldeído.
+  </Legenda>
+  <EntendaMelhor titulo="Dois frascos, dois produtos">
+    **Com Hg²⁺.** O OH vai para o carbono de dentro, como na regra de [Markovnikov](/organica/alquenos-e-adicao-eletrofilica#onde-entra). O 1-hexino dá 2-hexanona, 78% *(McM, p. 264–265)*.
+
+    **Com borano.** O boro, volumoso, fica na ponta e é trocado por OH: hexanal, 70% *(McM, p. 266–267)*.
+
+    **Enol e cetona são duas moléculas.** Mudam a posição de um H e de uma dupla, e uma vira a outra depressa. Não são estruturas de ressonância. Quase sempre o equilíbrio fica com a carbonila *(McM, p. 264)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="acetileto" titulo="Roubar o próton e crescer">
+  <RoubarProton
+    client:visible
+    descricao="Uma molécula de etino, uma balança de pKa e três bases: acetato, hidróxido e amideto. Arraste uma base até o hidrogênio: só o amideto consegue levá-lo. Sobra um par de elétrons no carbono, que você leva até o 1-bromobutano, onde a cadeia cresce, ou até o bromociclo-hexano, onde sai ciclo-hexeno."
+  />
+  <Legenda>
+    Só uma base mais forte que o <Termo id="acetileto">acetileto</Termo> leva o próton. Depois, o par de elétrons faz uma ligação C–C nova, se o brometo for primário.
+  </Legenda>
+  <EntendaMelhor titulo="Ler a balança">
+    **pKa.** Etino, 25; água, 15,7; amônia, 36 *(McM, p. 272 e Apêndice B)*. O próton fica com a base mais forte. Com amideto, K = 10¹¹; com hidróxido, menos de 10⁻⁹.
+
+    **Por que um C–H tão ácido?** No carbono *sp*, o par fica num orbital com mais caráter *s*, mais perto do núcleo. Veja os [três tipos de carbono](/organica/estrutura-e-ressonancia#hibridos).
+
+    **Limite.** O ataque é uma [SN2](/organica/substituicao-e-eliminacao#sn2). Com haleto secundário ou terciário, a base elimina *(McM, p. 273)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="cadeia" titulo="Um fóton, muitas moléculas">
+  <CadeiaRadicalar
+    client:visible
+    descricao="Uma lâmpada, uma molécula de metano e uma de cloro. Toque na lâmpada: o cloro se parte em dois radicais. Arraste o radical até o metano, depois o metila até o cloro, e repita: cada volta produz um clorometano e devolve um radical. Juntar dois radicais encerra a cadeia."
+  />
+  <Legenda>
+    Acenda a lâmpada e leve o radical de molécula em molécula. Cada volta devolve um radical: é uma <Termo id="reacao-em-cadeia-radicalar">reação em cadeia</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Início, propagação e fim">
+    **Início.** A luz quebra Cl–Cl, 243 kJ/mol, e cada átomo leva um elétron.
+
+    **Propagação.** Tirar o H do metano custa 438 e formar HCl devolve 432: +6 kJ/mol. O segundo passo libera 108. Cada volta rende 102 *(calculado com McM, Tab. 5.3, p. 156)*.
+
+    **Fim.** Dois radicais se encontram e formam par. É raro, porque há poucos radicais de cada vez.
+
+    **Na prática.** A reação não para no CH₃Cl: o produto também perde H e aparecem CH₂Cl₂, CHCl₃ e CCl₄ *(McM, p. 336)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="seletividade" titulo="Cloro apressado, bromo exigente">
+  <QuemPerdeOH
+    client:visible
+    descricao="Uma molécula de 2-metilpropano com nove hidrogênios primários e um terciário. Marque na barra a porcentagem de produto terciário que você espera e arraste um radical cloro ou bromo até ela. Cem bolinhas mostram o resultado: 35 por cento com cloro e mais de 99 por cento com bromo. Ao lado, os dois perfis de energia."
+  />
+  <Legenda>
+    Marque sua previsão e lance os dois radicais. O bromo quase só tira o H terciário: é a <Termo id="seletividade-radicalar">seletividade</Termo> de quem precisa subir uma ladeira.
+  </Legenda>
+  <EntendaMelhor titulo="Da contagem ao postulado de Hammond">
+    **Contar não basta.** Com o cloro, H primário, secundário e terciário reagem na razão 1 : 3,5 : 5 *(McM, p. 337)*. Multiplique pela quantidade de cada um para prever a mistura.
+
+    **Cedo ou tarde.** Tirar o H terciário libera 42 kJ/mol com Cl• e custa 24 com Br•. Com o bromo, o topo da barreira já se parece com o radical, e a estabilidade dele pesa muito *(McM, p. 338)*. É o postulado de Hammond.
+
+    **Sobre este desenho.** O livro dá "mais de 99%"; a figura mostra 99 de cem. A altura final dos perfis é calculada; a das barreiras é ilustrativa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="alilico" titulo="O hidrogênio mais barato">
+  <PuxarHidrogenio
+    client:visible
+    descricao="Um anel de ciclo-hexeno com três tipos de hidrogênio: vinílico, alílico e alquílico. Puxe cada um para fora e veja no medidor quanta energia a ligação aguenta: 445, 360 e 400 quilojoules por mol. Quando sai o alílico, o elétron sozinho se divide entre duas pontas, e o bromo pode entrar em qualquer uma."
+  />
+  <Legenda>
+    Puxe os três tipos de H. O vizinho da dupla sai mais barato, porque o <Termo id="radical-alila">radical alílico</Termo> divide o elétron entre dois carbonos.
+  </Legenda>
+  <EntendaMelhor titulo="Bromar ao lado da dupla">
+    **NBS.** A *N*-bromossuccinimida, com luz, solta Br₂ aos poucos. O ciclo-hexeno dá 3-bromociclo-hexeno, 85%, com a dupla preservada *(McM, p. 339–340)*.
+
+    **Dois lugares, às vezes dois produtos.** O 1-octeno dá 3-bromo-1-octeno e 1-bromo-2-octeno *(McM, p. 341)*.
+
+    **Ressonância.** O elétron não pula de um lado para o outro: está nos dois ao mesmo tempo. Reveja [ressonância](/organica/estrutura-e-ressonancia#ressonancia).
+
+    **Sobre este desenho.** Aqui o H é arrancado sozinho, para medir a ligação. Na reação, quem o leva é um Br•.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Antes deste:** [alcenos e adição eletrofílica](/organica/alquenos-e-adicao-eletrofilica).
+- **O ataque do acetileto em detalhe:** [substituição e eliminação](/organica/substituicao-e-eliminacao).
+- **Radicais e luz:** [luminescência molecular](/instrumental/luminescencia-molecular), em Análise Instrumental.
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="alquinos-e-reacoes-radicalares-01" numero={1} />
+<Questao id="alquinos-e-reacoes-radicalares-02" numero={2} />
+<Questao id="alquinos-e-reacoes-radicalares-03" numero={3} />
+<Questao id="alquinos-e-reacoes-radicalares-04" numero={4} />
+<Questao id="alquinos-e-reacoes-radicalares-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgânica*, 7ª ed., Tab. 5.3, p. 156; Cap. 8, p. 264–273; Cap. 10, p. 335–341; Apêndice B (pKa).
+- Solomons e Fryhle, *Química Orgânica*, vol. 1, 10ª ed., p. 470 (seletividade do cloro).
