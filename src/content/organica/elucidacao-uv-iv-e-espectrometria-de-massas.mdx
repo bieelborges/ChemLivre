@@ -1,0 +1,167 @@
+---
+numero: 17
+titulo: "Elucidação por UV, infravermelho e massas"
+area: estrutura
+resumo: "Quebre uma molécula e pese os pedaços, reconheça cloro e bromo, conte hidrogênios que faltam, ache bandas, afine uma carbonila e separe isômeros com luz."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 17 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Caps. 6, 12 e 14, lidas em 29/12/2026.
+  Números: src/data/organica-17-uv-iv-e-massas.json. Modelo: src/lib/organica-17-uv-iv-e-massas.ts. Contrato e decisões: docs/contratos/organica-17-uv-iv-e-massas.md.
+*/}
+
+import OIma from '../../components/organica-17-uv-iv-e-massas/OIma.svelte';
+import OsPares from '../../components/organica-17-uv-iv-e-massas/OsPares.svelte';
+import FaltamHidrogenios from '../../components/organica-17-uv-iv-e-massas/FaltamHidrogenios.svelte';
+import AProcura from '../../components/organica-17-uv-iv-e-massas/AProcura.svelte';
+import ACarbonilaAfina from '../../components/organica-17-uv-iv-e-massas/ACarbonilaAfina.svelte';
+import OBraco from '../../components/organica-17-uv-iv-e-massas/OBraco.svelte';
+import DuplasJuntas from '../../components/organica-17-uv-iv-e-massas/DuplasJuntas.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="ima" titulo="Quebrar e pesar" ancora>
+  <OIma
+    client:visible
+    descricao="O hexano ionizado pesa 86. Ao quebrar uma ligação, o pedaço com carga faz a curva no ímã e marca um pico em 71, 57, 43 ou 29. O pedaço neutro se perde. O pico de 57 é o mais alto."
+  />
+  <Legenda>
+    Quebre em todos os lugares. O 86 é o <Termo id="ion-molecular">íon molecular</Termo>; o mais alto é o <Termo id="pico-base">pico base</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Do pico ao pedaço">
+    **A máquina:** elétrons arrancam um elétron da molécula, e um ímã separa os íons por m/z *(McM, p. 409–410)*.
+
+    **A carga prefere o lado que a segura melhor.** Um cátion terciário forma-se tão fácil que o íon molecular pode sumir *(McM, p. 411–412)*.
+
+    **O espectro real** tem mais picos: a cena mostra os principais *(McM, p. 413)*.
+
+    **Moléculas grandes** pedem métodos suaves: [electrospray](/instrumental/clae-eletroforese-e-hifenados#electrospray-e-cl-em).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pares" titulo="Os picos vêm em pares">
+  <OsPares
+    client:visible
+    descricao="O contorno mostra os picos M, M+2 e M+4 de um frasco. Um cloro dá alturas de três para um. Um bromo dá dois picos quase iguais. Dois bromos dão um, dois, um."
+  />
+  <Legenda>
+    Descubra os quatro frascos. O desenho dos picos é o <Termo id="padrao-isotopico">padrão isotópico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Átomos que denunciam a si mesmos">
+    **As proporções:** ³⁵Cl 75,8% e ³⁷Cl 24,2%; ⁷⁹Br 50,7% e ⁸¹Br 49,3% *(McM, p. 435)*.
+
+    **M+1** existe por causa do ¹³C, com 1,1% por carbono *(McM, p. 412)*.
+
+    **Massa ímpar?** Pense em nitrogênio, pela <Termo id="regra-do-nitrogenio">regra do nitrogênio</Termo> *(McM, p. 434)*. A piridina pesa 79.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="faltam" titulo="Faltam hidrogênios">
+  <FaltamHidrogenios
+    client:visible
+    descricao="Uma cadeia de seis carbonos segura 14 hidrogênios. Cada ligação a mais, ou o fechamento do anel, tira dois. C₆H₁₀ admite várias estruturas; C₆H₆ sugere o benzeno."
+  />
+  <Legenda>
+    Faça a conta de H bater. O número de pares que faltam é a <Termo id="deficiencia-de-hidrogenio">deficiência de hidrogênio</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A primeira conta a fazer">
+    $$\\frac{2C + 2 + N - H - X}{2}$$
+
+    **Halogênio** conta como H; **oxigênio** não entra; **nitrogênio** traz um H a mais *(McM, p. 175)*.
+
+    **Quatro ou mais** fazem pensar num [anel aromático](/organica/conjugacao-e-aromaticidade#anel).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="vibra" titulo="Onde a ligação vibra">
+  <AProcura
+    client:visible
+    descricao="O espectro começa em branco. Ao soltar o marcador no lugar certo, a banda aparece e a ligação vibra na molécula. A tripla absorve perto de 2180, a carbonila em 1735 e a ligação O–H em 3500."
+  />
+  <Legenda>
+    Preveja antes de soltar. A escala é o <Termo id="numero-de-onda">número de onda</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quatro regiões bastam">
+    **Ligações com H:** 2500 a 4000. **Triplas:** 2000 a 2500. **Duplas:** 1500 a 2000 *(McM, p. 425)*.
+
+    **Abaixo de 1500** fica a <Termo id="regiao-de-impressao-digital">impressão digital</Termo> *(McM, p. 423)*.
+
+    **N–H ou O–H?** A N–H é mais fina e mais fraca *(McM, p. 428)*.
+
+    **Por que a massa e a força importam:** [a ligação como mola](/instrumental/infravermelho-e-raman#lei-de-hooke-molecular-e-isotopos).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="afinar" titulo="Afinar a carbonila">
+  <ACarbonilaAfina
+    client:visible
+    descricao="A banda da C=O muda com os vizinhos. Cetona em 1715, aldeído em 1730 e éster em 1735. Uma dupla ao lado baixa o número em 20 a 25."
+  />
+  <Legenda>
+    Acerte os três alvos. O infravermelho distingue até o tipo de carbonila.
+  </Legenda>
+  <EntendaMelhor titulo="Pequenas mudanças, grande informação">
+    **Valores saturados e conjugados** *(McM, p. 428–429)*: aldeído 1730 e 1705; cetona 1715 e 1690; éster 1735 e 1715.
+
+    **Anel de cinco** com C=O: 1750, por causa do aperto.
+
+    **1715 é ambíguo:** cetona simples ou éster conjugado. Cruze com outro espectro.
+
+    **Quem reage mais?** Veja [derivados de ácido](/organica/acidos-carboxilicos-e-derivados-acilicos#escada).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="braco" titulo="O braço que alcança">
+  <OBraco
+    client:visible
+    descricao="Uma cetona de massa 86. Cortar de um lado da C=O dá 71; do outro, 43. Só o hidrogênio do terceiro carbono alcança o oxigênio, por um anel de seis, e a molécula perde eteno, deixando 58."
+  />
+  <Legenda>
+    Ache os três picos. Os cortes são a <Termo id="clivagem-alfa">clivagem α</Termo>; o salto do H é o <Termo id="rearranjo-de-mclafferty">rearranjo de McLafferty</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quebras com assinatura">
+    **Clivagem α:** o cátion que sobra é estabilizado pelo O. Também ocorre em álcoois e aminas *(McM, p. 415–416)*.
+
+    **McLafferty** exige um H no terceiro carbono depois da C=O *(McM, p. 416)*.
+
+    **Álcoois** costumam perder água, com um pico em M − 18 *(McM, p. 415)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="juntas" titulo="Duplas juntas ou separadas">
+  <DuplasJuntas
+    client:visible
+    descricao="Dois frascos com a mesma fórmula, um anel e duas duplas. Quando as duplas são vizinhas, há uma banda em 256 nm. Quando estão separadas, nada aparece entre 200 e 400 nm."
+  />
+  <Legenda>
+    Massa e fórmula são iguais. O ultravioleta separa os dois, porque só enxerga duplas em sequência.
+  </Legenda>
+  <EntendaMelhor titulo="O que o UV vê">
+    **Só sistemas conjugados** absorvem de 200 a 400 nm *(McM, p. 500)*.
+
+    **Mais duplas em fila, mais longe a banda:** 217, 258 e 290 nm para duas, três e quatro *(McM, p. 502)*. Veja [a cor aparecer](/organica/conjugacao-e-aromaticidade#cor).
+
+    **Cada técnica, uma pergunta:** massas dão a fórmula; infravermelho, os grupos; UV, a conjugação *(McM, p. 500)*.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Medir com UV:** [espectrofotometria](/instrumental/espectrofotometria-uv-vis).
+- **Vibrações na física:** [oscilador harmônico](/fisico-quimica/oscilador-harmonico-rotor-e-rovibracional).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="elucidacao-uv-iv-e-espectrometria-de-massas-01" numero={1} />
+<Questao id="elucidacao-uv-iv-e-espectrometria-de-massas-02" numero={2} />
+<Questao id="elucidacao-uv-iv-e-espectrometria-de-massas-03" numero={3} />
+<Questao id="elucidacao-uv-iv-e-espectrometria-de-massas-04" numero={4} />
+<Questao id="elucidacao-uv-iv-e-espectrometria-de-massas-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), p. 174–175, 409–417, 422–429, 434–435 e 500–503.

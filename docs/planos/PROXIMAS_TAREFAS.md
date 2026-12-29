@@ -80,7 +80,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: eletroquímica dinâmica e corrosão (`docs/contratos/fisico-quimica-15-eletroquimica-e-corrosao.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: grupos protetores e retrossíntese (`docs/contratos/organica-16-protecao-e-retrossintese.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: superfícies e coloides (`docs/contratos/fisico-quimica-16-superficies-e-coloides.md`)
-- [ ] Módulo de Orgânica: elucidação por UV, IV e massas (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: elucidação por UV, IV e massas (`docs/contratos/organica-17-uv-iv-e-massas.md`)
 - [ ] Módulo de Físico-Química: polímeros (contrato completo antes de construir)
 - [ ] Módulo de Orgânica: elucidação por RMN (contrato completo antes de construir)
 - [ ] Módulo de Orgânica: laboratório de elucidação integrada (contrato completo antes de construir)
