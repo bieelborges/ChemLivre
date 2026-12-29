@@ -5826,7 +5826,12 @@
       "revisao": "ia",
       "modulo_principal": "equilibrio-quimico-termodinamico",
       "trilha": "fisico-quimica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "equilibrio-quimico-e-escala-de-ph",
+          "trilha": "quimica-geral"
+        }
+      ],
       "cena": "q-e-k"
     },
     {
@@ -7049,6 +7054,83 @@
       "trilha": "bioquimica",
       "tambem_em": [],
       "cena": "camara"
+    },
+    {
+      "id": "equilibrio-dinamico",
+      "nome": "Equilíbrio dinâmico",
+      "definicao": "Estado em que ida e volta continuam na mesma velocidade, e por isso as quantidades não mudam.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 476–477",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-e-escala-de-ph",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "tanques"
+    },
+    {
+      "id": "constante-de-equilibrio",
+      "nome": "Constante de equilíbrio (K)",
+      "definicao": "Razão entre produtos e reagentes no equilíbrio, com os coeficientes como expoentes. Só muda com a temperatura.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 480–484",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-e-escala-de-ph",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "montar"
+    },
+    {
+      "id": "principio-de-le-chatelier",
+      "nome": "Princípio de Le Chatelier",
+      "definicao": "Mexido, um equilíbrio se desloca no sentido que diminui a perturbação.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 495–500",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-e-escala-de-ph",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "fabrica"
+    },
+    {
+      "id": "escala-de-ph",
+      "nome": "Escala de pH",
+      "definicao": "Régua logarítmica da acidez: pH = −log[H₃O⁺]. Cada unidade vale dez vezes.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 518",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-e-escala-de-ph",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "regua"
+    },
+    {
+      "id": "autoionizacao-da-agua",
+      "nome": "Autoionização da água",
+      "definicao": "Troca de prótons entre moléculas de água, que mantém [H₃O⁺][OH⁻] = 1,0 × 10⁻¹⁴ a 25 °C.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 517–518",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-e-escala-de-ph",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "diluir"
+    },
+    {
+      "id": "acido-forte-e-fraco",
+      "nome": "Ácido forte e ácido fraco",
+      "definicao": "O forte doa praticamente todos os prótons à água; o fraco, só uma parte.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 522 e 532",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-e-escala-de-ph",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "forte"
+    },
+    {
+      "id": "constante-de-acidez",
+      "nome": "Constante de acidez (Kₐ)",
+      "definicao": "Constante de equilíbrio da doação de próton à água. Quanto maior, mais forte o ácido.",
+      "fonte": "Atkins e Jones, Princípios de Química, p. 522–523",
+      "revisao": "ia",
+      "modulo_principal": "equilibrio-quimico-e-escala-de-ph",
+      "trilha": "quimica-geral",
+      "tambem_em": [],
+      "cena": "forte"
     }
   ]
 }

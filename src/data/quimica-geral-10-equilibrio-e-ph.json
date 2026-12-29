@@ -1,0 +1,21 @@
+{
+  "_leia": "Dados do módulo 10 de Química Geral (equilibrio-quimico-e-escala-de-ph). Modelo: src/lib/quimica-geral-10-equilibrio-e-ph.ts. Contrato: docs/contratos/quimica-geral-10-equilibrio-e-ph.md.",
+  "fonte_geral": "Atkins e Jones, Princípios de Química, Cap. 9, p. 475–504, e Cap. 10, p. 513–540",
+  "revisao": "ia",
+  "copos": { "ida": 0.4, "volta": 0.2, "agua": 12, "fonte": "modelo de analogia; as frações são escolha do desenho. Prova com deutério: Atkins e Jones, p. 476" },
+  "amonia": { "K": [ { "T": 298, "K": 680000 }, { "T": 400, "K": 41 }, { "T": 500, "K": 0.0354 } ], "dH_kJ": -92.22, "fonte": "Atkins e Jones, p. 483–484 e 503; acima de 500 K, extrapolado com ΔH° constante" },
+  "liquidos": {
+    "itens": [
+      { "id": "limao", "nome": "suco de limão", "pH": 2.3 },
+      { "id": "urina", "nome": "urina", "pH": 5.0 },
+      { "id": "agua", "nome": "água pura", "pH": 7.0 },
+      { "id": "sangue", "nome": "sangue", "pH": 7.4 },
+      { "id": "leite", "nome": "leite de magnésia", "pH": 10.5 },
+      { "id": "amoniaco", "nome": "amoníaco de limpeza", "pH": 11.5 }
+    ],
+    "corrosivo": [3, 12.5],
+    "fonte": "Atkins e Jones, p. 553 (exercício 10.16), p. 518–520; são valores de amostras, não constantes"
+  },
+  "agua": { "Kw": 1e-14, "fonte": "Atkins e Jones, p. 518 (25 °C)" },
+  "acetico": { "Ka": 1.8e-5, "fonte": "Atkins e Jones, p. 522–523 (25 °C)" }
+}

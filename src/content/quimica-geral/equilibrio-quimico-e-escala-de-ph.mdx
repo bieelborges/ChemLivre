@@ -1,0 +1,156 @@
+---
+numero: 10
+titulo: "Equilíbrio químico e escala de pH"
+area: solidos
+resumo: "Troque água entre tanques, monte uma constante, toque uma fábrica de amônia, dê palpites de pH, dilua ácido até o limite e compare forte com fraco."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 10 da trilha Química Geral, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [AtJ] Atkins e Jones, Princípios de Química, Cap. 9, p. 475–504, e Cap. 10, p. 513–540, lidas em 29/12/2026.
+  Números: src/data/quimica-geral-10-equilibrio-e-ph.json. Modelo: src/lib/quimica-geral-10-equilibrio-e-ph.ts. Contrato e decisões: docs/contratos/quimica-geral-10-equilibrio-e-ph.md.
+*/}
+
+import DoisTanques from '../../components/quimica-geral-10-equilibrio-e-ph/DoisTanques.svelte';
+import MontarK from '../../components/quimica-geral-10-equilibrio-e-ph/MontarK.svelte';
+import FabricaDeAmonia from '../../components/quimica-geral-10-equilibrio-e-ph/FabricaDeAmonia.svelte';
+import ReguaDoCotidiano from '../../components/quimica-geral-10-equilibrio-e-ph/ReguaDoCotidiano.svelte';
+import DezVezesMenos from '../../components/quimica-geral-10-equilibrio-e-ph/DezVezesMenos.svelte';
+import ForteEFraco from '../../components/quimica-geral-10-equilibrio-e-ph/ForteEFraco.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="tanques" titulo="Os dois tanques" ancora>
+  <DoisTanques
+    client:visible
+    descricao="Dois tanques ligados por dois baldes, um grande que leva água para a direita e um pequeno que a traz de volta. Depois de algumas trocas, os níveis param em quatro e oito litros, embora os baldes continuem. Uma gota de corante à esquerda aparece logo à direita."
+  />
+  <Legenda>
+    Balance os baldes. Esse é o <Termo id="equilibrio-dinamico">equilíbrio dinâmico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Como se provou">
+    **Com deutério.** Misturam-se dois equilíbrios da amônia iguais, um com H e outro com D. As quantidades ficam, mas surgem NH₂D e NHD₂ *(AtJ, p. 476)*.
+
+    **De qualquer lado.** Começar só com produto leva ao mesmo ponto *(AtJ, p. 484)*.
+
+    **Níveis diferentes.** Equilíbrio não é metade de cada: aqui, o dobro à direita.
+
+    **Sobre este desenho.** Uma analogia; os tamanhos dos baldes fazem o papel das constantes de velocidade.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="montar" titulo="Montar K">
+  <MontarK
+    client:visible
+    descricao="Um traço de fração com lugar em cima e embaixo, e um canto para o que fica fora. Moléculas de três reações vão ao seu lugar: produtos em cima, reagentes embaixo, sólidos e água solvente fora. O número de moléculas vira expoente."
+  />
+  <Legenda>
+    Monte a <Termo id="constante-de-equilibrio">constante de equilíbrio</Termo> de três reações.
+  </Legenda>
+  <EntendaMelhor titulo="O que K diz">
+    **K grande:** no fim há quase só produto. **K pequena:** quase só reagente.
+
+    **Fora do equilíbrio,** a mesma fração se chama <Termo id="quociente-de-reacao">quociente de reação</Termo>, *Q*. Se *Q* < *K*, forma-se produto; se *Q* > *K*, reagente *(AtJ, p. 479 e 496)*.
+
+    **Só a temperatura muda K** *(AtJ, p. 484)*.
+
+    **Veja *Q* e *K* em ação** em [equilíbrio termodinâmico](/fisico-quimica/equilibrio-quimico-termodinamico#q-e-k).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fabrica" titulo="A fábrica de amônia">
+  <FabricaDeAmonia
+    client:visible
+    descricao="Um cilindro com pistão, um termômetro, uma torneira e um tanque de amônia. A frio, o equilíbrio é ótimo, mas a reação não anda. Muito quente, anda, mas quase nada vira amônia. Apertando e retirando a amônia, o tanque enche."
+  />
+  <Legenda>
+    Encha o tanque. O <Termo id="principio-de-le-chatelier">princípio de Le Chatelier</Termo> diz para onde cada mudança empurra.
+  </Legenda>
+  <EntendaMelhor titulo="A escolha de Haber">
+    **Apertar:** quatro moléculas viram duas *(AtJ, p. 500)*.
+
+    **Aquecer:** a reação libera 92 kJ, e o calor a empurra para trás *(AtJ, p. 500 e 503)*.
+
+    **Retirar o produto** faz a reação repor *(AtJ, p. 503)*.
+
+    **Catalisador** só apressa; não muda o equilíbrio *(AtJ, p. 503)*. Veja [cinética](/quimica-geral/cinetica-quimica-introdutoria).
+
+    **Sobre este desenho.** Composições calculadas, com extrapolação acima de 500 K; a barra de rapidez é ilustrativa.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="regua" titulo="Seis líquidos na régua">
+  <ReguaDoCotidiano
+    client:visible
+    descricao="Uma régua colorida de zero a catorze e seis copos: suco de limão, urina, água pura, sangue, leite de magnésia e amoníaco de limpeza. Cada um recebe um palpite. O medidor mostra 2,3; 5,0; 7,0; 7,4; 10,5 e 11,5."
+  />
+  <Legenda>
+    Dê seu palpite antes de medir. A <Termo id="escala-de-ph">escala de pH</Termo> anda de dez em dez.
+  </Legenda>
+  <EntendaMelhor titulo="Ler a régua">
+    **Valores de amostras,** não constantes: outro limão dá outro pH *(AtJ, p. 520 e 553)*.
+
+    **Corrosivo.** A agência ambiental dos EUA considera corrosivo o resíduo abaixo de 3 ou acima de 12,5 *(AtJ, p. 520)*.
+
+    **Fora de 0 a 14** também existe *(AtJ, p. 518)*.
+
+    **Sangue** não pode sair muito de 7,4: veja [tampões](/bioquimica/agua-tampoes-aminoacidos#sangue).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="diluir" titulo="Dez vezes menos">
+  <DezVezesMenos
+    client:visible
+    descricao="Nove tubos em fila. Cada um recebe uma parte do anterior e nove de água. O pH sobe de um em um até seis; depois para perto de sete. No oitavo tubo é 6,98, e não oito."
+  />
+  <Legenda>
+    Dilua até o fim. Quem segura o pH em 7 é a <Termo id="autoionizacao-da-agua">autoionização da água</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Um ácido nunca vira base">
+    **A água pura tem 10⁻⁷ mol/L de H₃O⁺** a 25 °C *(AtJ, p. 517–518)*.
+
+    **Regra prática:** a água só conta quando o ácido está abaixo de 10⁻⁶ mol/L *(AtJ, p. 538)*.
+
+    **Gangorra.** [H₃O⁺][OH⁻] = 1,0 × 10⁻¹⁴: um sobe, o outro desce *(AtJ, p. 518)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="forte" titulo="Forte e fraco">
+  <ForteEFraco
+    client:visible
+    descricao="Dois copos com a mesma quantidade de ácido clorídrico e de ácido acético, cada um com uma lâmpada. O primeiro está todo separado em íons; o segundo, menos de um por cento. Subindo a água, o segundo se separa cada vez mais, até setenta por cento."
+  />
+  <Legenda>
+    Suba a água. <Termo id="acido-forte-e-fraco">Forte</Termo> não é o mesmo que concentrado.
+  </Legenda>
+  <EntendaMelhor titulo="Diluir ioniza mais">
+    **Ácido acético a 0,10 mol/L:** 1,3% separado, pH 2,9 *(AtJ, p. 532)*.
+
+    **A medida da força** é a <Termo id="constante-de-acidez">constante de acidez</Termo>: 1,8 × 10⁻⁵ *(AtJ, p. 522)*.
+
+    **Le Chatelier de novo:** mais água, mais íons.
+
+    **Por que um ácido é mais forte que outro:** [ácidos e bases](/inorganica/acidos-e-bases#pka).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Equilíbrio e energia livre:** [equilíbrio químico termodinâmico](/fisico-quimica/equilibrio-quimico-termodinamico).
+- **Titulações e indicadores:** [volumetria ácido-base](/analitica/volumetria-acido-base).
+- **Dissolver e precipitar:** [reações em solução](/quimica-geral/reacoes-em-solucao).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="equilibrio-quimico-e-escala-de-ph-01" numero={1} />
+<Questao id="equilibrio-quimico-e-escala-de-ph-02" numero={2} />
+<Questao id="equilibrio-quimico-e-escala-de-ph-03" numero={3} />
+<Questao id="equilibrio-quimico-e-escala-de-ph-04" numero={4} />
+<Questao id="equilibrio-quimico-e-escala-de-ph-05" numero={5} />
+
+## Referências
+
+- Atkins e Jones, *Princípios de Química*, Cap. 9, p. 475–504; Cap. 10, p. 513–540.
