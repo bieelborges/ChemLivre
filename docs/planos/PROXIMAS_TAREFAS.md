@@ -42,7 +42,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 
 **Melhorias no que já existe**
 - [!] Análise qualitativa: fonte da cor do FeS (preto). Procurado em 28/12 sem achar: CRC 84ª ed. só diz “col hex or tetr cry”; LibreTexts (Sulfide Ion; Separations with Thioacetamide) e Chemguide não dizem a cor. Falta um livro de análise qualitativa, como o Vogel
-- [ ] Módulo de Química Geral: do átomo de Dalton à tabela periódica (`docs/contratos/quimica-geral-05-modelos-atomicos-e-periodicidade.md`)
+- [~] (em construção no app desde 29/12) Módulo de Química Geral: do átomo de Dalton à tabela periódica (`docs/contratos/quimica-geral-05-modelos-atomicos-e-periodicidade.md`)
 - [ ] Módulo de Orgânica: alcenos e adição eletrofílica (`docs/contratos/organica-05-alquenos-e-adicao-eletrofilica.md`)
 - [ ] Módulo de Físico-Química: misturas, soluções reais e propriedades coligativas (`docs/contratos/fisico-quimica-05-misturas-e-coligativas.md`)
 - [ ] Módulo de Bioquímica: carboidratos (`docs/contratos/bioquimica-04-carboidratos.md`)
