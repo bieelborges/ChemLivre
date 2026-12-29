@@ -1,0 +1,152 @@
+---
+numero: 6
+titulo: "Ácidos nucleicos"
+area: acidos
+resumo: "Monte a dupla hélice pelos encaixes das bases, derreta o DNA, veja por que o RNA se corta sozinho, copie uma molécula um bilhão de vezes, leia um gel e descubra por que o DNA usa T, e não U."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 6 da trilha Bioquímica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Leh] Lehninger, Princípios de Bioquímica, 7ª ed. (espanhol), p. 285–304 e 980–985; [MD] Marmur e Doty, J. Mol. Biol. 5, 1962, p. 109–118, lidas em 29/12/2026.
+  Números: src/data/bioquimica-06-acidos-nucleicos.json. Modelo: src/lib/bioquimica-06-acidos-nucleicos.ts.
+  Contrato e decisões (largura da transição ilustrativa; PCR sem temperaturas): docs/contratos/bioquimica-06-acidos-nucleicos.md.
+*/}
+
+import MontarHelice from '../../components/bioquimica-06-acidos-nucleicos/MontarHelice.svelte';
+import DerreterODNA from '../../components/bioquimica-06-acidos-nucleicos/DerreterODNA.svelte';
+import OHqueCorta from '../../components/bioquimica-06-acidos-nucleicos/OHqueCorta.svelte';
+import CiclosDePCR from '../../components/bioquimica-06-acidos-nucleicos/CiclosDePCR.svelte';
+import LerOGel from '../../components/bioquimica-06-acidos-nucleicos/LerOGel.svelte';
+import PorQueTimina from '../../components/bioquimica-06-acidos-nucleicos/PorQueTimina.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="helice" titulo="Uma escada que se torce" ancora>
+  <MontarHelice
+    client:visible
+    descricao="Uma fita de DNA com cinco bases e quatro bases soltas embaixo. Cada base tem um tamanho e uma borda com pinos, que doam hidrogênio, e furos, que aceitam. Leve a cada degrau a base que encaixa: A com T, G com C. Com a escada completa, puxe a alça e ela vira uma hélice com um sulco largo e um estreito."
+  />
+  <Legenda>
+    Encaixe uma base em cada degrau e torça a escada. No <Termo id="pareamento-de-bases">pareamento</Termo>, tamanho e ligações de hidrogênio escolhem o par.
+  </Legenda>
+  <EntendaMelhor titulo="O que escolhe e o que segura">
+    **O que escolhe.** Uma base grande com uma pequena, e pinos diante de furos: duas ligações de hidrogênio em A–T, três em G–C *(Leh, p. 288)*. Por isso, em qualquer DNA, A = T e G = C.
+
+    **O que segura.** Principalmente o <Termo id="empilhamento-de-bases">empilhamento das bases</Termo>, como moedas, e os cátions que cercam os fosfatos. As ligações de hidrogênio contam pouco para a estabilidade *(Leh, p. 289)*.
+
+    **Medidas.** Em água, 10,5 pares e 36 Å por volta *(Leh, p. 289)*. Esta é a forma B. Existem também a A, mais larga, e a Z, que gira para a esquerda *(Leh, p. 290)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fusao" titulo="A que temperatura o DNA abre?">
+  <DerreterODNA
+    client:visible
+    descricao="Uma cubeta com uma dupla hélice esticada, um termômetro e um gráfico de absorbância em 260 nanômetros. Finque a bandeira na temperatura prevista e aqueça. Bolhas surgem onde há mais A e T, as fitas se separam e a absorbância sobe. Troque o DNA por outro com mais G e C, ou o tampão por um com pouco sal."
+  />
+  <Legenda>
+    Finque a bandeira, aqueça e compare os DNAs. A <Termo id="temperatura-de-fusao-do-dna">temperatura de fusão</Termo> é aquela em que metade está aberta.
+  </Legenda>
+  <EntendaMelhor titulo="Ler a curva">
+    **Por que a absorbância sobe.** Empilhadas, as bases absorvem menos. Soltas, absorvem mais: é o <Termo id="efeito-hipercromico">efeito hipercrômico</Termo> *(Leh, p. 296–297)*.
+
+    **A reta.** *T*<sub>m</sub> = 69,3 + 0,41 × (% G+C), em NaCl 0,15 M. Em tampão com pouco sal, a reta desce 20 °C *(Marmur e Doty, 1962)*.
+
+    **Bactérias quentes.** De duas bactérias, X com 36% de G+C e Y com 66%, a da fonte termal deve ser Y *(Leh, p. 298)*.
+
+    **Sobre este desenho.** A largura da subida e a altura do salto são ilustrativas.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="oh" titulo="O RNA leva a própria tesoura">
+  <OHqueCorta
+    client:visible
+    descricao="Um pedaço de RNA e um de DNA lado a lado, com açúcares, bases e fosfatos. Leve o íon hidróxido ao OH do carbono 2 do RNA: sobra um oxigênio negativo, que você arrasta até o fósforo vizinho, e a cadeia se parte. No DNA não há esse OH, e nada acontece."
+  />
+  <Legenda>
+    Leve HO⁻ a cada cadeia. Um único oxigênio a mais, no carbono 2′, faz o RNA se partir em meio básico.
+  </Legenda>
+  <EntendaMelhor titulo="Uma substituição dentro da própria molécula">
+    **O mecanismo.** O O⁻ do carbono 2′ ataca o fósforo e expulsa o oxigênio do nucleotídeo seguinte. Forma-se um fosfato cíclico, que a água abre depois *(Leh, p. 285)*.
+
+    **Vantagem da vizinhança.** O atacante já está preso ao lado do alvo. É a mesma ideia de uma [substituição](/organica/substituicao-e-eliminacao#sn2), mas no fósforo.
+
+    **Consequência.** O DNA serve para guardar por muito tempo; o RNA, para mensagens curtas. Os dois se degradam sozinhos, mas o RNA bem mais depressa em base.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="pcr" titulo="De uma molécula a um bilhão">
+  <CiclosDePCR
+    client:visible
+    descricao="Um tubo e três blocos: quente, frio e morno. No quente as fitas se separam, no frio os iniciadores se prendem às pontas e no morno a enzima completa as cópias. A cada ciclo o número de moléculas dobra. Depois de três ciclos, puxe a alça até trinta e veja mais de um bilhão de cópias."
+  />
+  <Legenda>
+    Leve o tubo aos blocos na ordem certa. Cada volta da <Termo id="pcr">PCR</Termo> dobra o DNA. Siga também as duas fitas escuras, as originais.
+  </Legenda>
+  <EntendaMelhor titulo="Copiar como a célula copia">
+    **Uma velha, uma nova.** Cada fita serve de molde para a outra: é a <Termo id="replicacao-semiconservativa">replicação semiconservativa</Termo>, confirmada por Meselson e Stahl com nitrogênio pesado *(Leh, p. 980–981)*.
+
+    **Iniciadores.** A polimerase não começa do zero: só alonga uma ponta 3′ que já existe. São os iniciadores que marcam o trecho copiado *(Leh, p. 300–301)*.
+
+    **A enzima.** A *Taq* vem de uma bactéria de fontes termais e aguenta o bloco quente a cada volta *(Leh, p. 301)*.
+
+    **Contas.** 20 ciclos passam de um milhão; 30, de um bilhão, se nada falhar.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="gel" titulo="Ler o DNA de baixo para cima">
+  <LerOGel
+    client:visible
+    descricao="Um gel com quatro poços, A, C, G e T, e quatro tubos. Leve cada tubo ao seu poço: aparecem faixas em alturas diferentes. Toque nas faixas da mais baixa para a mais alta e a sequência se escreve ao lado, uma letra por vez."
+  />
+  <Legenda>
+    Aplique os tubos e leia as faixas em ordem. No <Termo id="sequenciamento-de-sanger">método de Sanger</Termo>, cada pedaço termina numa letra conhecida.
+  </Legenda>
+  <EntendaMelhor titulo="Por que a cópia para">
+    **Sem OH, sem continuação.** O didesoxinucleotídeo não tem o OH 3′. Quando entra, a cadeia não pode crescer mais *(Leh, p. 304)*.
+
+    **Pouco dele.** Misturado a muito nucleotídeo normal, ele entra ao acaso, e surgem pedaços de todos os tamanhos.
+
+    **No gel.** Todos têm carga negativa e correm para o polo positivo. Os curtos vão mais longe.
+
+    **Hoje.** Quatro corantes, um só tubo e um detector. Genomas inteiros usam métodos que leem milhões de pedaços ao mesmo tempo *(Leh, p. 305–308)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="timina" titulo="Por que o DNA usa T, e não U">
+  <PorQueTimina
+    client:visible
+    descricao="Uma fita de DNA com oito letras e as fórmulas da citosina e da uracila. Leve água a uma citosina: ela perde amônia e vira uracila. Depois leve a enzima de reparo à letra errada. No DNA com T, o U é um intruso fácil de achar. No DNA com U, ele se confunde com os outros."
+  />
+  <Legenda>
+    Estrague uma citosina e mande a enzima achá-la. Depois troque todo T por U e tente de novo.
+  </Legenda>
+  <EntendaMelhor titulo="Um metil que marca o original">
+    **T é U com um CH₃.** O par com A é o mesmo. A marca serve para distinguir a letra legítima da que veio de uma C *(Leh, p. 299)*.
+
+    **Acontece o tempo todo.** Cerca de cem vezes por dia em cada célula de mamífero *(Leh, p. 299)*.
+
+    **Se ninguém corrigisse,** o U faria par com A na cópia seguinte, e um par G–C viraria A–T.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Por que as bases são planas:** [conjugação e aromaticidade](/organica/conjugacao-e-aromaticidade#nitrogenio).
+- **A outra grande macromolécula:** [estrutura de proteínas](/bioquimica/estrutura-proteinas).
+- **Medir em 260 nm:** [espectrofotometria UV-Vis](/instrumental/espectrofotometria-uv-vis).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="acidos-nucleicos-e-quimica-da-informacao-01" numero={1} />
+<Questao id="acidos-nucleicos-e-quimica-da-informacao-02" numero={2} />
+<Questao id="acidos-nucleicos-e-quimica-da-informacao-03" numero={3} />
+<Questao id="acidos-nucleicos-e-quimica-da-informacao-04" numero={4} />
+<Questao id="acidos-nucleicos-e-quimica-da-informacao-05" numero={5} />
+
+## Referências
+
+- Lehninger (Nelson e Cox), *Princípios de Bioquímica*, 7ª ed., Cap. 8, p. 285–308; Cap. 25, p. 980–985.
+- Marmur e Doty, [*J. Mol. Biol.* 5, 1962, p. 109–118](https://computingbiology.github.io/docs/marmur1962.pdf).

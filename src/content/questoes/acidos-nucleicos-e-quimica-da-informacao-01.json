@@ -1,0 +1,38 @@
+{
+  "tipo": "multipla",
+  "enunciado": "Duas bactérias têm DNA com 36% e 66% de G+C. Uma vive numa fonte termal a 64 °C. Qual é a aposta mais razoável?",
+  "alternativas": [
+    {
+      "texto": "A de 66%, porque seu DNA abre em temperatura mais alta",
+      "correta": true,
+      "porque": "Mais G+C, maior a temperatura de fusão: cerca de 96 °C contra 84 °C."
+    },
+    {
+      "texto": "A de 36%, porque A–T tem mais ligações de hidrogênio",
+      "correta": false,
+      "porque": "É o contrário: A–T tem duas e G–C, três."
+    },
+    {
+      "texto": "Tanto faz, porque todo DNA abre a 64 °C",
+      "correta": false,
+      "porque": "Nas condições usuais de sal, os dois ainda estão fechados a 64 °C. Mas um tem mais folga."
+    },
+    {
+      "texto": "A de 36%, porque tem mais bases empilhadas",
+      "correta": false,
+      "porque": "O número de bases empilhadas é o mesmo. Pares G–C se empilham com mais força."
+    }
+  ],
+  "dicas": [
+    "Qual par é mais difícil de separar?",
+    "Use Tm = 69,3 + 0,41 × (% G+C)."
+  ],
+  "resolucao": "Tm: 69,3 + 0,41 × 36 = 84 °C e 69,3 + 0,41 × 66 = 96 °C. A de maior G+C é a candidata. Células de lugares quentes também protegem o DNA de outros modos.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Lehninger, Princípios de Bioquímica, 7ª ed., p. 298, exemplo 8-1",
+    "dados": "Reta de Marmur e Doty (1962)"
+  },
+  "modulo": "acidos-nucleicos-e-quimica-da-informacao",
+  "revisao": "ia"
+}
