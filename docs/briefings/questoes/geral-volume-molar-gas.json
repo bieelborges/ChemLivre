@@ -1,0 +1,116 @@
+[
+  {
+    "id": "bancada-volume-molar-q01",
+    "tipo": "multipla",
+    "modulo": "gases-e-tcm",
+    "enunciado": "Hidrogênio é recolhido sobre água a 24 °C, com os níveis de dentro e de fora do tubo iguais. A pressão da sala é 100,2 kPa, e a pressão de vapor da água, 3,0 kPa. Se o vapor for esquecido na conta de R = PV/(nT), o que acontece?",
+    "alternativas": [
+      {
+        "texto": "R sai cerca de 3% maior.",
+        "correta": true,
+        "porque": "Usa-se 100,2 kPa no lugar de 97,2 kPa. A razão 100,2/97,2 é 1,03."
+      },
+      {
+        "texto": "R sai cerca de 3% menor.",
+        "correta": false,
+        "porque": "A pressão usada foi maior que a do H₂, e R é proporcional a ela."
+      },
+      {
+        "texto": "R não muda, porque o vapor não reage.",
+        "correta": false,
+        "porque": "Ele não reage, mas ocupa lugar no gás e responde por parte da pressão."
+      },
+      {
+        "texto": "R sai 3 kPa maior.",
+        "correta": false,
+        "porque": "kPa é unidade de pressão. O efeito em R é proporcional: uns 3%."
+      }
+    ],
+    "dicas": [
+      "De quem é a pressão total dentro do tubo?",
+      "Compare 100,2 com 97,2."
+    ],
+    "resolucao": "P(H₂) = 100,2 − 3,0 = 97,2 kPa. Sem descontar, R é multiplicado por 100,2/97,2 ≈ 1,03.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 189–190; CRC Handbook, 84ª ed., p. 6-8 e 1-13"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-volume-molar-q02",
+    "tipo": "multipla",
+    "modulo": "gases-e-tcm",
+    "enunciado": "No tubo invertido, a água de dentro está 10 cm acima da água de fora. Em relação à pressão da sala, a pressão total do gás é:",
+    "alternativas": [
+      {
+        "texto": "Cerca de 1 kPa menor.",
+        "correta": true,
+        "porque": "A atmosfera equilibra o gás mais a coluna de água. Dez centímetros de água valem perto de 1 kPa."
+      },
+      {
+        "texto": "Cerca de 1 kPa maior.",
+        "correta": false,
+        "porque": "Se o gás empurrasse mais que a atmosfera, a água de dentro estaria mais baixa."
+      },
+      {
+        "texto": "Igual, porque o tubo está aberto embaixo.",
+        "correta": false,
+        "porque": "A abertura transmite a pressão, mas a coluna de água entre os dois níveis também pesa."
+      },
+      {
+        "texto": "Zero, porque a água subiu.",
+        "correta": false,
+        "porque": "Sem pressão de gás, a água subiria cerca de 10 metros."
+      }
+    ],
+    "dicas": [
+      "Quem sustenta a coluna de água dentro do tubo?",
+      "ρgh, com h = 0,10 m."
+    ],
+    "resolucao": "P(gás) = P(atm) − ρgh. Com ρ ≈ 1000 kg/m³, g ≈ 9,8 m/s² e h = 0,10 m, ρgh ≈ 980 Pa ≈ 1 kPa.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Conta com ρgh; roteiro do Los Medanos College, 2514 (LibreTexts)"
+    },
+    "revisao": "ia"
+  },
+  {
+    "id": "bancada-volume-molar-q03",
+    "tipo": "multipla",
+    "modulo": "gases-e-tcm",
+    "enunciado": "Reagindo com ácido em excesso, 0,036 g de magnésio dá 37 mL de hidrogênio. Nas mesmas condições, 0,036 g de zinco (M = 65,4 g/mol; magnésio, 24,3 g/mol) daria cerca de:",
+    "alternativas": [
+      {
+        "texto": "14 mL",
+        "correta": true,
+        "porque": "Cada átomo de Zn ou de Mg dá uma molécula de H₂. A mesma massa tem 24,3/65,4 = 0,37 vez os átomos: 37 × 0,37 ≈ 14."
+      },
+      {
+        "texto": "37 mL",
+        "correta": false,
+        "porque": "Massas iguais não têm o mesmo número de átomos."
+      },
+      {
+        "texto": "100 mL",
+        "correta": false,
+        "porque": "A razão foi invertida: átomos mais pesados são menos numerosos na mesma massa."
+      },
+      {
+        "texto": "74 mL",
+        "correta": false,
+        "porque": "Os dois metais dão um H₂ por átomo. Não há fator 2 aqui."
+      }
+    ],
+    "dicas": [
+      "Quantos mols há em 0,036 g de cada metal?",
+      "M + 2 H⁺ → M²⁺ + H₂ vale para os dois."
+    ],
+    "resolucao": "n(Mg) = 0,036/24,3 = 1,48 mmol; n(Zn) = 0,036/65,4 = 0,55 mmol. V = 37 × 0,55/1,48 ≈ 14 mL.",
+    "fonte": {
+      "tipo": "autoral",
+      "referencia": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 189–190; CRC Handbook, 84ª ed., p. 6-8 e 1-13"
+    },
+    "revisao": "ia"
+  }
+]

@@ -1,0 +1,289 @@
+{
+  "_leia": "Dados da bancada do volume molar do hidrogênio (magnésio e ácido clorídrico).",
+  "fonte_geral": "Los Medanos College, 2514: Calculating R, LibreTexts: https://chem.libretexts.org/Courses/Los_Medanos_College/General_College_Chemistry_Lab_Manual_(Semester_1)/01%3A_Part_1_Experiments/2514_Calculating_R; Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 189–190; CRC Handbook of Chemistry and Physics, 84ª ed., p. 1-13 e 6-8",
+  "revisao": "ia",
+  "literatura": {
+    "procedimento": {
+      "tubo_mL": 50,
+      "Mg_max_g": 0.04,
+      "HCl_mL": 10,
+      "HCl_mol_L": 6,
+      "repeticoes": 3,
+      "nota": "Fita de Mg numa alça de cobre presa à rolha furada; ácido no fundo, água por cima com o tubo a cerca de 45°, até encher; inverter no béquer; bater no tubo; levar à proveta alta, nivelar e ler.",
+      "fonte": "Los Medanos College, 2514: Calculating R, LibreTexts: https://chem.libretexts.org/Courses/Los_Medanos_College/General_College_Chemistry_Lab_Manual_(Semester_1)/01%3A_Part_1_Experiments/2514_Calculating_R",
+      "revisao": "ia"
+    },
+    "Mg": {
+      "M": 24.305,
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 1-13",
+      "revisao": "ia"
+    },
+    "Zn": {
+      "M": 65.39,
+      "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., seção 1",
+      "revisao": "ia"
+    },
+    "R": {
+      "valor": 8.314462618,
+      "unidade": "J/(mol K)",
+      "fonte": "SI 2019, valor exato por definição (BIPM): https://www.bipm.org/en/measurement-units",
+      "revisao": "ia"
+    },
+    "vapor_agua_kPa": {
+      "10": 1.2281,
+      "18": 2.0644,
+      "19": 2.1978,
+      "20": 2.3388,
+      "21": 2.4877,
+      "22": 2.6447,
+      "23": 2.8104,
+      "24": 2.985,
+      "25": 3.169,
+      "26": 3.3629,
+      "27": 3.567,
+      "28": 3.7818,
+      "29": 4.0078,
+      "30": 4.2455,
+      "31": 4.4953,
+      "32": 4.7578,
+      "33": 5.0335,
+      "34": 5.3229,
+      "35": 5.6267,
+      "36": 5.9453,
+      "37": 6.2795,
+      "38": 6.6298,
+      "39": 6.9969,
+      "40": 7.3814
+    },
+    "vapor_agua_fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., p. 6-8",
+    "coluna": {
+      "kPa_por_cm": 0.0978,
+      "nota": "ρ g h, com ρ = 0,997 g/mL (água a 25 °C) e g = 9,807 m/s².",
+      "fonte": "conta do site com a densidade do CRC Handbook of Chemistry and Physics, 84ª ed., p. 6-5",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: condições da sala, massa por centímetro de fita, fração de óxido, ritmo da reação, aquecimento do gás, bolhas presas, seção do tubo (mais larga que a real, para o tubo caber na cena).",
+    "fonte": "escolhas do site",
+    "revisao": "ia",
+    "salas": [
+      {
+        "T_C": 24,
+        "P_kPa": 100.2
+      },
+      {
+        "T_C": 22,
+        "P_kPa": 101.0
+      },
+      {
+        "T_C": 26,
+        "P_kPa": 99.6
+      }
+    ],
+    "g_por_cm": 0.0095,
+    "oxido": 0.06,
+    "comp_ini_cm": 3.6,
+    "comp_min_cm": 1.5,
+    "comp_max_cm": 5.4,
+    "area_cm2": 2.0,
+    "tau_reacao_s": 2.2,
+    "descida_s": 1.4,
+    "aquece_C": 9,
+    "tau_esfria_s": 3.0,
+    "morno_C": 0.4,
+    "presas_mL": 0.7,
+    "nivel_ok_cm": 0.4,
+    "topo_min_cm": 4,
+    "topo_max_cm": 28,
+    "repetir_g": [
+      0.0301,
+      0.0218
+    ]
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "solucao",
+        "nome": "solução ácida diluída com cloreto de magnésio",
+        "tratamento": "bombona de ácidos e bases aquosos (o roteiro de origem manda para a pia com muita água; aqui vale a regra mais prudente)",
+        "fonte": "Los Medanos College, 2514: Calculating R, LibreTexts: https://chem.libretexts.org/Courses/Los_Medanos_College/General_College_Chemistry_Lab_Manual_(Semester_1)/01%3A_Part_1_Experiments/2514_Calculating_R",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. A do magnésio varia com a forma do metal. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "HCl 6 mol/L",
+        "formula": "HCl",
+        "cid": 313,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/313#section=GHS-Classification",
+        "pictogramas": [
+          "GHS05",
+          "GHS07"
+        ],
+        "palavra": "Perigo",
+        "frases": "H314, H335 (queima a pele; irrita as vias respiratórias)"
+      },
+      {
+        "nome": "Magnésio em fita",
+        "formula": "Mg",
+        "cid": 5462224,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/5462224#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02"
+        ],
+        "palavra": "Perigo",
+        "frases": "H228, H261 (sólido inflamável; com água solta gás inflamável)"
+      },
+      {
+        "nome": "Hidrogênio (o gás formado)",
+        "formula": "H2",
+        "cid": 783,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=GHS-Classification",
+        "pictogramas": [
+          "GHS02"
+        ],
+        "palavra": "Perigo",
+        "frases": "H220 (gás extremamente inflamável): nenhuma chama por perto"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças novas em pecasGas.ts: eudiômetro, proveta alta, estação de temperatura e pressão, fita de magnésio.",
+    "revisao": "ia",
+    "bequer_600": {
+      "diametro_mm": 90,
+      "altura_max_mm": 125,
+      "parede_min_mm": 1.3,
+      "fonte": "ISO 3819 (béquer forma baixa, 600 mL: Ø 90 × 125 mm)",
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Um por um",
+        "curto": "Cada átomo de Mg solta uma molécula de H₂.",
+        "texto": "$$\\ce{Mg(s) + 2 H+(aq) -> Mg^2+(aq) + H2(g)}$$\nPesar o metal é contar o gás: 24,305 g de magnésio dão um mol de hidrogênio. O ácido está em grande excesso, e quem acaba é a fita.",
+        "fonte": "Los Medanos College, 2514: Calculating R, LibreTexts: https://chem.libretexts.org/Courses/Los_Medanos_College/General_College_Chemistry_Lab_Manual_(Semester_1)/01%3A_Part_1_Experiments/2514_Calculating_R",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Gás com companhia",
+        "curto": "Sobre a água, o H₂ vem misturado com vapor.",
+        "texto": "$$P_\\text{gás} = P_{\\ce{H2}} + P_{\\ce{H2O}}$$\nTodo gás recolhido sobre água leva vapor junto. A 24 °C, o vapor responde por 2,985 kPa. Sem descontar, o volume molar sai uns 3% alto.",
+        "fonte": "Russell, Química Geral, vol. 1 (trad. D. Guimarães), p. 189–190; CRC Handbook of Chemistry and Physics, 84ª ed., p. 6-8",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Por que nivelar",
+        "curto": "Níveis iguais: pressão de dentro = pressão de fora.",
+        "texto": "Quando a água de dentro está **mais alta** que a de fora, a atmosfera segura o gás **e** a coluna de água. O gás fica abaixo da pressão da sala:\n\n$$P_\\text{gás} = P_\\text{atm} - \\rho g h$$\nCada centímetro de desnível vale cerca de 0,1 kPa. Com os níveis iguais, $h = 0$ e a conta fica simples.",
+        "fonte": "Los Medanos College, 2514: Calculating R, LibreTexts: https://chem.libretexts.org/Courses/Los_Medanos_College/General_College_Chemistry_Lab_Manual_(Semester_1)/01%3A_Part_1_Experiments/2514_Calculating_R",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "O gás ideal e R",
+        "curto": "P V = n R T. Meça quatro, ache a quinta.",
+        "texto": "$$R = \\dfrac{P_{\\ce{H2}}\\,V}{n\\,T}$$\nO valor aceito é 8,314 J/(mol K). O volume de um mol depende da sala: a 25 °C e 101,325 kPa são 24,47 L.",
+        "fonte": "SI 2019 (BIPM): https://www.bipm.org/en/measurement-units",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-desnivel",
+        "tipo": "teoria",
+        "pergunta": "A água de dentro do tubo está mais alta que a de fora. E a pressão do gás?",
+        "cenarios": [
+          {
+            "texto": "É menor que a atmosférica.",
+            "correto": true,
+            "porque": "A atmosfera sustenta o gás e mais a coluna de água. O que sobra para o gás é menos."
+          },
+          {
+            "texto": "É maior que a atmosférica.",
+            "correto": false,
+            "porque": "Se fosse, o gás empurraria a água para baixo, e o nível de dentro ficaria mais baixo."
+          },
+          {
+            "texto": "É igual: o gás é o mesmo.",
+            "correto": false,
+            "porque": "A quantidade é a mesma, mas a pressão depende da coluna de água."
+          }
+        ],
+        "explicacao": "Descer o tubo até igualar os níveis zera a coluna, e a pressão do gás passa a ser a da sala."
+      },
+      {
+        "id": "t-zinco",
+        "tipo": "teoria",
+        "pergunta": "E se você trocasse o magnésio pela mesma massa de zinco?",
+        "cenarios": [
+          {
+            "texto": "Sairia menos gás.",
+            "correto": true,
+            "porque": "O átomo de zinco pesa 65,39 contra 24,305. A mesma massa tem 2,7 vezes menos átomos, e cada um dá uma molécula de H₂."
+          },
+          {
+            "texto": "Sairia mais gás, porque o zinco é mais pesado.",
+            "correto": false,
+            "porque": "Átomos mais pesados significam menos átomos na mesma massa."
+          },
+          {
+            "texto": "Sairia o mesmo volume.",
+            "correto": false,
+            "porque": "Isso valeria para o mesmo número de mols, não para a mesma massa."
+          }
+        ],
+        "explicacao": "Volume de gás conta partículas. A balança só vira contagem depois de dividir pela massa molar."
+      },
+      {
+        "id": "m-excesso",
+        "tipo": "metodologia",
+        "pergunta": "Por que usar muito mais ácido do que o necessário?",
+        "cenarios": [
+          {
+            "texto": "Para toda a fita reagir.",
+            "correto": true,
+            "porque": "São 60 mmol de HCl para cerca de 3 mmol necessários. Assim, a massa de magnésio sozinha diz quanto gás se formou."
+          },
+          {
+            "texto": "Para formar mais hidrogênio.",
+            "correto": false,
+            "porque": "Quem limita é o magnésio. Mais ácido não cria mais gás."
+          },
+          {
+            "texto": "Para o gás sair mais quente.",
+            "correto": false,
+            "porque": "O calor atrapalha: é preciso esperar o gás voltar à temperatura da sala."
+          }
+        ],
+        "explicacao": "O reagente que acaba é o que se pesa com quatro casas."
+      }
+    ]
+  }
+}

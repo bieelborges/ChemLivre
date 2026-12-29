@@ -1,0 +1,36 @@
+---
+// volume-molar-gas.astro — bancada de Química Geral: volume molar do hidrogênio.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaGas from '../../components/lab/bancada/BancadaGas.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Volume molar de um gás: magnésio e ácido" descricao="Corte uma fita de magnésio, recolha o hidrogênio num tubo invertido, iguale os níveis e descubra quanto espaço ocupa um mol de gás.">
+  <div class="container pagina">
+  <h1>Volume molar de um gás: magnésio e ácido</h1>
+  <p class="texto">Uma fita de magnésio some no ácido e enche um tubo de hidrogênio. Preveja quanto gás sai, iguale os níveis da água e descubra o volume de um mol.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaGas client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/volume-molar-gas.json</code> (<code>revisao: ia</code>): procedimento do <a href="https://chem.libretexts.org/Courses/Los_Medanos_College/General_College_Chemistry_Lab_Manual_(Semester_1)/01%3A_Part_1_Experiments/2514_Calculating_R" rel="noopener">Los Medanos College</a> (LibreTexts); pressão de vapor da água e massa molar do CRC Handbook, 84ª ed., p. 6-8 e 1-13; gás recolhido sobre água em Russell, Química Geral, vol. 1, p. 189–190; R do <a href="https://www.bipm.org/en/measurement-units" rel="noopener">SI</a>. O roteiro de origem descarta a solução na pia com muita água; aqui ela vai para a bombona de aquosos. Condições da sala, óxido, aquecimento e bolhas são simulados.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

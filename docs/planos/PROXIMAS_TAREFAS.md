@@ -34,10 +34,10 @@ _5. Funil de separação e cuba de cromatografia (vêm da extração ácido-base
 
 _6. Proveta e leitura de volume (novo: proveta e, depois, o tubo de coleta de gás)_
 - [x] Química Geral: medidas, algarismos significativos e densidade, 28/12 (`docs/arquivo/briefings/bancada-quimica-geral-medidas-e-densidade.md`)
-- [~] (em andamento no terminal, 28/12) Química Geral: volume molar de gás (Mg + HCl com coleta de H₂) (fontes conferidas em 28/12, falta construir) (`docs/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
+- [x] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂), 28/12 (`docs/arquivo/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
 
 _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e espectroscópio)_
-- [ ] Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)
+- [~] (em andamento no terminal, 28/12) Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)
 - [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**
