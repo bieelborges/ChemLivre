@@ -18,4 +18,4 @@
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Próximo módulo: aminas, diazônio e heterociclos (Orgânica), com contrato completo; depois, os demais da lista, alternando as trilhas (pedido do Gabriel em 29/12: completar todos, um commit local cada). Último push: 29/12 (`9e6092d`); os próximos dependem do OK do Gabriel.
+- Próximo módulo: estrutura eletrônica molecular (Físico-Química), com contrato completo; depois, os demais da lista, alternando as trilhas (pedido do Gabriel em 29/12: completar todos, um commit local cada). Último push: 29/12 (`9e6092d`); os próximos dependem do OK do Gabriel.

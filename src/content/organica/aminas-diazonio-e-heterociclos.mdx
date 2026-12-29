@@ -1,0 +1,152 @@
+---
+numero: 12
+titulo: "Aminas, diazônio e heterociclos"
+area: estrutura
+resumo: "Acidifique a água e veja quem pega o H⁺, vire uma amina do avesso, pare na primeira alquilação, use um NH₂ de andaime, tinja um pano e cace nitrogênios básicos."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 12 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Cap. 24, p. 919–951, lidas em 29/12/2026.
+  Números: src/data/organica-12-aminas-diazonio-e-heterociclos.json. Modelo: src/lib/organica-12-aminas-diazonio-e-heterociclos.ts. Contrato e decisões: docs/contratos/organica-12-aminas-diazonio-e-heterociclos.md.
+*/}
+
+import QuemPegaPrimeiro from '../../components/organica-12-aminas-diazonio-e-heterociclos/QuemPegaPrimeiro.svelte';
+import GuardaChuva from '../../components/organica-12-aminas-diazonio-e-heterociclos/GuardaChuva.svelte';
+import PararNaPrimeira from '../../components/organica-12-aminas-diazonio-e-heterociclos/PararNaPrimeira.svelte';
+import OAndaime from '../../components/organica-12-aminas-diazonio-e-heterociclos/OAndaime.svelte';
+import FazerCorante from '../../components/organica-12-aminas-diazonio-e-heterociclos/FazerCorante.svelte';
+import CacaAosBasicos from '../../components/organica-12-aminas-diazonio-e-heterociclos/CacaAosBasicos.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="quem" titulo="Quem pega o H⁺ primeiro" ancora>
+  <QuemPegaPrimeiro
+    client:visible
+    descricao="Quatro moléculas com o par de elétrons desenhado: metilamina, com par solto; piridina, com par fora do anel; anilina, com par que vaza para o anel; pirrol, com par dentro do anel. Ao baixar o pH, protonam-se nessa ordem, em 10,64, 5,25, 4,63 e 0,4."
+  />
+  <Legenda>
+    Aposte a ordem e abaixe o pH. É a <Termo id="basicidade-de-aminas">basicidade</Termo> das aminas.
+  </Legenda>
+  <EntendaMelhor titulo="Onde está o par">
+    **Solto:** alquilaminas ficam todas entre 10 e 11 *(McM, p. 922)*.
+
+    **Compartilhado:** na anilina o par se espalha pelo anel, e pegar H⁺ desfaz isso *(McM, p. 924–925)*. Na amida é a carbonila que o segura: quase não é base *(McM, p. 922)*.
+
+    **No corpo,** a pH 7,3, aminas simples estão quase todas como íon *(McM, p. 926)*. Por isso remédios com amina vêm como sal e se dissolvem.
+
+    **Separar por pH:** [extração ácido-base](/laboratorio/extracao-acido-base).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="guarda" titulo="Guarda-chuva ao vento">
+  <GuardaChuva
+    client:visible
+    descricao="Um nitrogênio com três grupos diferentes e um par de elétrons forma uma pirâmide baixa. Empurrado, atravessa o plano com 25 quilojoules por mol e vira a sua imagem no espelho. Com um carbono e quatro grupos, a passagem está fechada."
+  />
+  <Legenda>
+    Vire a pirâmide. É a <Termo id="inversao-do-nitrogenio">inversão do nitrogênio</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quiral por um instante">
+    **Barreira baixa:** cerca de duas vezes a de girar uma ligação C–C *(McM, p. 920)*.
+
+    **No meio do caminho** o nitrogênio está plano, com o par metade de cada lado *(McM, p. 919)*.
+
+    **Compare** com o carbono, que só inverte trocando de grupo: [substituição](/organica/substituicao-e-eliminacao) e [estereoquímica](/organica/estereoquimica).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="parar" titulo="Parar na primeira">
+  <PararNaPrimeira
+    client:visible
+    descricao="Dois frascos, um com amônia e outro com azida. Quatro cadeias em cada. Na amônia, duas viram amina primária e duas se juntam numa secundária. Na azida, cada cadeia fica no seu nitrogênio, e o redutor transforma todas em amina primária."
+  />
+  <Legenda>
+    Compare os frascos. Fazer <Termo id="sintese-por-azida">amina por azida</Termo> evita a mistura.
+  </Legenda>
+  <EntendaMelhor titulo="Três caminhos limpos">
+    **Os números:** 45% e 43% a partir de 1-bromo-octano, com amônia em dobro *(McM, p. 929)*.
+
+    **Azidas pequenas explodem.** Exigem cuidado *(McM, p. 929)*.
+
+    **<Termo id="aminacao-redutiva">Aminação redutiva</Termo>:** parte de aldeído ou cetona, passa pela [imina](/organica/aldeidos-e-cetonas-adicao-nucleofilica#imina) *(McM, p. 930–931)*.
+
+    **De uma amida,** com perda de um carbono: rearranjo de Hofmann *(McM, p. 933–934)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="andaime" titulo="O andaime">
+  <OAndaime
+    client:visible
+    descricao="Um anel com CH₃ embaixo e NH₂ em cima. Com bromo, entram dois ao lado do NH₂. Com ácido nitroso, o NH₂ vira N₂ positivo. Com ácido hipofosforoso, o N₂ sai como gás e fica um H. Nessa ordem chega-se à meta; em outra, os bromos erram o lugar."
+  />
+  <Legenda>
+    Chegue à meta em três frascos. O <Termo id="sal-de-diazonio">sal de diazônio</Termo> é o que permite desmontar o andaime.
+  </Legenda>
+  <EntendaMelhor titulo="O grupo que vira qualquer outro">
+    **N₂ é ótimo de sair:** é gás e muito estável.
+
+    **No lugar dele** entram Cl, Br ou CN com cobre(I), a <Termo id="reacao-de-sandmeyer">reação de Sandmeyer</Termo>; I com iodeto; OH; ou H *(McM, p. 942–943)*.
+
+    **Só com anilinas.** Diazônio de cadeia aberta se desfaz na hora *(McM, p. 941)*.
+
+    **Segurança:** esses sais secos podem explodir; usam-se frios e em solução.
+
+    **Quem orienta quem:** [substituição aromática](/organica/substituicao-aromatica).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="corante" titulo="Fazer um corante">
+  <FazerCorante
+    client:visible
+    descricao="Um sal de diazônio e quatro anéis. Com benzeno e nitrobenzeno nada acontece. Com fenol forma-se um composto laranja, e com dimetilanilina, um amarelo. A ponte entre os dois nitrogênios liga os anéis e faz a molécula absorver luz visível."
+  />
+  <Legenda>
+    Tinja o pano. O produto é um <Termo id="composto-azo">composto azo</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Cor feita sob medida">
+    **Eletrófilo fraco:** só reage com anéis muito ricos, em geral na posição oposta *(McM, p. 944)*.
+
+    **Por que cor?** Conjugação longa baixa a energia do salto dos elétrons *(McM, p. 945)*: veja [conjugação](/organica/conjugacao-e-aromaticidade).
+
+    **Cores aproximadas na tela.** Alguns azo foram proibidos em alimentos.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="caca" titulo="Caça aos básicos">
+  <CacaAosBasicos
+    client:visible
+    descricao="Quatro heterociclos em sequência. O imidazol tem um nitrogênio que aceita H⁺ e outro que recusa. A quinolina tem um que aceita. O indol não tem nenhum. A purina tem três que aceitam e um que recusa. Recusa quem já tem hidrogênio e emprestou o par ao anel."
+  />
+  <Legenda>
+    Ache todos em cada molécula. São <Termo id="heterociclo-aromatico">heterociclos aromáticos</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Dois tipos de nitrogênio">
+    **Tipo pirrol:** o par completa os seis elétrons. O anel fica rico e reage fácil *(McM, p. 946–947)*.
+
+    **Tipo piridina:** o par fica fora. O N puxa elétrons, e o anel reage mal *(McM, p. 949)*.
+
+    **Na vida:** imidazol na histidina, indol no triptofano, purina no DNA *(McM, p. 948–951)*. Veja [ácidos nucleicos](/bioquimica/acidos-nucleicos-e-quimica-da-informacao).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Aminoácidos, que são aminas:** [água, tampões e aminoácidos](/bioquimica/agua-tampoes-aminoacidos).
+- **De amina a amida:** [derivados de ácido](/organica/acidos-carboxilicos-e-derivados-acilicos#escada).
+- **Vitamina B₆ em ação:** [o gancho de nitrogênio](/bioquimica/metabolismo-de-lipideos-nitrogenio-e-integracao#gancho).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="aminas-diazonio-e-heterociclos-01" numero={1} />
+<Questao id="aminas-diazonio-e-heterociclos-02" numero={2} />
+<Questao id="aminas-diazonio-e-heterociclos-03" numero={3} />
+<Questao id="aminas-diazonio-e-heterociclos-04" numero={4} />
+<Questao id="aminas-diazonio-e-heterociclos-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), Cap. 24, p. 919–951.
