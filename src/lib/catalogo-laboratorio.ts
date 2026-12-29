@@ -50,6 +50,7 @@ export const gruposLaboratorio = [
     cor: 'redox',
     bancadas: [
       { slug: 'calorimetria-neutralizacao', fig: 'calorimetro', titulo: 'Calor da neutralização', resumo: 'Meça o que o copo absorve e o calor por mol de dois ácidos.', usa: 'Calorímetro de copos, termômetro', emBreve: true },
+      { slug: 'corrosao-galvanica', fig: 'eletrodo', titulo: 'Corrosão galvânica', resumo: 'Três pregos num gel que muda de cor: onde o ferro se perde e o que o protege?', usa: 'Placas de Petri, chapa', emBreve: true },
       { slug: 'crioscopia', fig: 'calorimetro', titulo: 'Crioscopia', resumo: 'Congele um solvente com e sem soluto e ache a massa molar.', usa: 'Termômetro digital, balança, banho de gelo', emBreve: true },
       { slug: 'diagrama-ternario', fig: 'bureta', titulo: 'Diagrama ternário', resumo: 'Titule até turvar, desenhe o domo de duas fases e preveja a massa das camadas.', usa: 'Bureta, funil de separação', emBreve: true },
       { slug: 'cinetica-arrhenius', fig: 'sintese', titulo: 'Relógio de iodo', resumo: 'Pare o cronômetro no azul e ache as ordens e a energia de ativação.', usa: 'Banho termostático, cronômetro', emBreve: true },

@@ -1,0 +1,36 @@
+---
+// corrosao-galvanica.astro — bancada de Físico-Química: corrosão galvânica e proteção por zinco.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BancadaCorrosao from '../../components/lab/bancada/BancadaCorrosao.svelte';
+import { url } from '../../lib/caminhos';
+import AvisoRevisao from '../../components/AvisoRevisao.astro';
+---
+
+<BaseLayout titulo="Corrosão galvânica: três pregos em gel" descricao="Dobre um prego, enrole cobre e zinco nos outros, preveja onde nasce cada cor e veja num gel com indicadores onde o ferro se perde e o que o protege.">
+  <div class="container pagina">
+  <h1>Corrosão galvânica: três pregos em gel</h1>
+  <p class="texto">Azul onde o ferro sai, rosa onde o oxigênio reage. Pinte a sua previsão em três pregos, verta o gel e descubra por que o zinco salva e o cobre condena.</p>
+
+  <section class="largura" aria-label="Bancada">
+    <BancadaCorrosao client:visible />
+  </section>
+
+  <AvisoRevisao />
+  <p class="legenda">Dados em <code>src/data/lab/corrosao-galvanica.json</code> (<code>revisao: ia</code>): procedimento da <a href="https://matse1.matse.illinois.edu/metals/j.html" rel="noopener">Universidade de Illinois</a> e <a href="https://demolab.chem.wisc.edu/electrochemistry-corrosion-of-iron-revealed/" rel="noopener">Universidade de Wisconsin–Madison</a>; potenciais do CRC Handbook, 84ª ed., seção 8; teoria em Atkins e de Paula, Físico-Química, 8ª ed., p. 939 e 948–950. A página de Illinois troca o significado das cores; aqui vale a química: azul é Fe²⁺, rosa é OH⁻. O ritmo das cores, as temperaturas do gel e as retas do gráfico são ilustrativos.</p>
+  <p><a href={url('/laboratorio')}>← Laboratório virtual</a></p>
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina {
+    display: grid;
+    gap: var(--espaco-3);
+    padding-block: var(--espaco-4);
+  }
+  .pagina h1 {
+    margin: 0;
+  }
+  .largura {
+    width: 100%;
+  }
+</style>

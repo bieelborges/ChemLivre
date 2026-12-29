@@ -37,7 +37,7 @@ _6. Proveta e leitura de volume (novo: proveta e, depois, o tubo de coleta de g�
 - [x] Química Geral: volume molar de gás (Mg + HCl com coleta de H₂), 28/12 (`docs/arquivo/briefings/bancada-quimica-geral-volume-molar-do-hidrogenio.md`)
 
 _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e espectroscópio)_
-- [~] (em andamento no terminal, 28/12) Físico-Química: corrosão galvânica (`docs/briefings/bancada-fq-corrosao-galvanica.md`)
+- [x] Físico-Química: corrosão galvânica, 28/12 (`docs/arquivo/briefings/bancada-fq-corrosao-galvanica.md`)
 - [ ] Química Geral: teste de chama e espectros de linhas (`docs/briefings/bancada-quimica-geral-teste-de-chama.md`)
 
 **Melhorias no que já existe**

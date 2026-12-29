@@ -1,0 +1,267 @@
+{
+  "_leia": "Dados da bancada da corrosão galvânica do ferro em gel com indicadores (ferroxil).",
+  "fonte_geral": "University of Illinois, MATSE, Metals, Experiment 7: Corrosion of Iron: https://matse1.matse.illinois.edu/metals/j.html; University of Wisconsin–Madison, Chemistry Demonstration Lab: https://demolab.chem.wisc.edu/electrochemistry-corrosion-of-iron-revealed/; Atkins e de Paula, Físico-Química, 8ª ed., p. 939 e 948–950; CRC Handbook of Chemistry and Physics, 84ª ed., série eletroquímica (seção 8)",
+  "revisao": "ia",
+  "literatura": {
+    "gel": {
+      "agua_mL": 250,
+      "NaCl_g": 7.5,
+      "agar_g": 5.0,
+      "ferricianeto": "5 a 10 gotas a 0,1 mol/L",
+      "fenolftaleina": "5 gotas a 0,1%",
+      "profundidade": "pouco menos de 1 cm",
+      "nota": "Ferver a água com sal, baixar o calor, juntar o ágar mexendo, depois os indicadores; verter nas placas quando começa a firmar. A página de origem deixa reagir de um dia para o outro e troca o significado das cores (diz que o rosa é a oxidação). A química é a contrária: azul = Fe²⁺ com ferricianeto = oxidação; rosa = OH⁻ = redução do oxigênio.",
+      "fonte": "University of Illinois, MATSE, Metals, Experiment 7: Corrosion of Iron: https://matse1.matse.illinois.edu/metals/j.html",
+      "revisao": "ia"
+    },
+    "prego": {
+      "nota": "O azul aparece na cabeça e na dobra do prego.",
+      "fonte": "University of Wisconsin–Madison, Chemistry Demonstration Lab: https://demolab.chem.wisc.edu/electrochemistry-corrosion-of-iron-revealed/",
+      "revisao": "ia"
+    },
+    "potenciais_V": [
+      {
+        "id": "Zn",
+        "meia": "Zn²⁺/Zn",
+        "E": -0.7618
+      },
+      {
+        "id": "Fe",
+        "meia": "Fe²⁺/Fe",
+        "E": -0.447
+      },
+      {
+        "id": "Sn",
+        "meia": "Sn²⁺/Sn",
+        "E": -0.1375
+      },
+      {
+        "id": "Cu",
+        "meia": "Cu²⁺/Cu",
+        "E": 0.3419
+      },
+      {
+        "id": "O2",
+        "meia": "O₂/OH⁻",
+        "E": 0.401
+      }
+    ],
+    "potenciais_fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., série eletroquímica (seção 8)",
+    "teoria": {
+      "nota": "Na corrosão, as correntes de oxidação e de redução se igualam num potencial intermediário; juntar um metal mais nobre acelera, juntar um menos nobre protege.",
+      "fonte": "Atkins e de Paula, Físico-Química, 8ª ed., p. 939 e 948–950",
+      "revisao": "ia"
+    },
+    "fenolftaleina_pH": {
+      "valor": "8,2–8,3",
+      "fonte": "Skoog et al., Fundamentos de Química Analítica, 8ª ed., p. 377",
+      "revisao": "ia"
+    }
+  },
+  "simulacao": {
+    "_leia": "Escolhas DIDÁTICAS: tempos e temperaturas do gel, ritmo dos halos, e as correntes de troca e inclinações do diagrama de correntes (só a ordem dos casos importa, não o valor).",
+    "fonte": "escolhas do site",
+    "revisao": "ia",
+    "T_ferve_C": 98,
+    "T_sala_C": 24,
+    "T_pinga_C": 70,
+    "T_verte_C": 58,
+    "T_firme_C": 38,
+    "tau_esquenta_s": 1.5,
+    "tau_esfria_s": 7,
+    "min_total": 60,
+    "min_por_s": 6,
+    "tau_halo_min": 18,
+    "sem_sal": 0.15,
+    "evans": {
+      "I0_metal": 1e-06,
+      "b_a": 0.045,
+      "b_c": 0.12,
+      "I0_O2": {
+        "Fe": 1e-09,
+        "Cu": 1e-07,
+        "Zn": 1e-09
+      }
+    }
+  },
+  "residuos": {
+    "_leia": "Tratamento em palavras próprias; conferir com a norma da instituição.",
+    "revisao": "ia",
+    "itens": [
+      {
+        "id": "gel",
+        "nome": "gel com ferricianeto e fenolftaleína",
+        "tratamento": "sólidos contaminados, longe de ácidos: complexos de cianeto em meio ácido podem liberar HCN, tóxico",
+        "fonte": "regra de prudência do site; conferir com a norma da instituição e a ficha do fornecedor",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "reagentes_seguranca": {
+    "_leia": "Classificação conferida no PubChem (seção GHS) em 28/12/2026. O NaCl não é classificado pela maioria das notificações. A ficha do fornecedor é o documento que vale.",
+    "revisao": "ia",
+    "lista": [
+      {
+        "nome": "Ferricianeto de potássio",
+        "formula": "K3[Fe(CN)6]",
+        "cid": 26250,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/26250#section=GHS-Classification",
+        "pictogramas": [
+          "GHS07"
+        ],
+        "palavra": "Atenção",
+        "frases": "H302, H319 (nocivo se ingerido; irrita os olhos). Nunca com ácido: pode liberar HCN"
+      },
+      {
+        "nome": "Fenolftaleína 0,1%",
+        "formula": "C20H14O4",
+        "cid": 4764,
+        "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4764#section=GHS-Classification",
+        "pictogramas": [
+          "GHS08"
+        ],
+        "palavra": "Perigo",
+        "frases": "H341, H350, H361 (suspeita de efeito genético; pode provocar câncer; suspeita de afetar a fertilidade). Use luvas"
+      }
+    ]
+  },
+  "cena": {
+    "_leia": "Peças novas em pecasCorrosao.ts: placas de Petri, pregos reto e dobrado, fio de cobre e tira de zinco, halos que crescem.",
+    "revisao": "ia",
+    "bequer_400": {
+      "diametro_mm": 80,
+      "altura_max_mm": 110,
+      "parede_min_mm": 1.3,
+      "fonte": "ISO 3819 (béquer forma baixa, 400 mL: Ø 80 × 110 mm)",
+      "revisao": "ia"
+    },
+    "petri": {
+      "diametro_cm": 9,
+      "altura_cm": 1.5,
+      "proporcao_aproximada": true,
+      "fonte": "placa de Petri comum de 90 mm",
+      "revisao": "ia"
+    },
+    "pia": {
+      "largura_cm": 40,
+      "profundidade_cm": 24,
+      "altura_cm": 10,
+      "fonte": "cuba genérica",
+      "proporcao_aproximada": true,
+      "revisao": "ia"
+    }
+  },
+  "quadros": {
+    "_leia": "Quadros da parede (tocar abre o texto inteiro).",
+    "revisao": "ia",
+    "itens": [
+      {
+        "alvo": "quadro-1",
+        "titulo": "Duas cores, duas reações",
+        "curto": "Azul: o ferro sai. Rosa: o oxigênio vira OH⁻.",
+        "texto": "$$\\ce{Fe -> Fe^2+ + 2 e-}$$\n$$\\ce{O2 + 2 H2O + 4 e- -> 4 OH-}$$\nO ferricianeto fica **azul** onde encontra $\\ce{Fe^2+}$. A fenolftaleína fica **rosa** onde encontra $\\ce{OH-}$. O gel impede que as cores se misturem: cada uma fica onde nasceu.",
+        "fonte": "University of Illinois, MATSE, Metals, Experiment 7: Corrosion of Iron: https://matse1.matse.illinois.edu/metals/j.html; Atkins e de Paula, Físico-Química, 8ª ed., p. 948",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-2",
+        "titulo": "Quem cede primeiro",
+        "curto": "Zn −0,76 · Fe −0,45 · Sn −0,14 · Cu +0,34 V",
+        "texto": "| par | E° (V) |\n|---|---|\n| Zn²⁺/Zn | −0,7618 |\n| Fe²⁺/Fe | −0,447 |\n| Sn²⁺/Sn | −0,1375 |\n| Cu²⁺/Cu | +0,3419 |\n| O₂/OH⁻ | +0,401 |\n\nEm contato, quem tem o E° mais baixo cede elétrons pelo outro.",
+        "fonte": "CRC Handbook of Chemistry and Physics, 84ª ed., série eletroquímica (seção 8)",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-3",
+        "titulo": "Correntes iguais",
+        "curto": "Nenhum elétron se perde: o que um solta, o outro usa.",
+        "texto": "A corrente de oxidação é igual à de redução. O metal se acomoda no potencial em que as duas retas se cruzam.\n\nO cobre facilita a redução do oxigênio: o cruzamento anda para uma corrente **maior**, e o ferro some mais depressa. O zinco puxa o potencial para **baixo** do E° do ferro: o ferro para de sair.",
+        "fonte": "Atkins e de Paula, Físico-Química, 8ª ed., p. 939 e 948–950",
+        "revisao": "ia"
+      },
+      {
+        "alvo": "quadro-4",
+        "titulo": "Lata riscada",
+        "curto": "Zinco riscado ainda protege. Estanho riscado piora.",
+        "texto": "Aço com **zinco**: mesmo com um risco, quem se oxida é o zinco.\n\nAço com **estanho** (lata): inteiro, ele isola. Riscado, o ferro fica exposto e é ele quem cede, com todo o estanho em volta ajudando a reduzir o oxigênio.",
+        "fonte": "Atkins e de Paula, Físico-Química, 8ª ed., p. 950",
+        "revisao": "ia"
+      }
+    ]
+  },
+  "discussao": {
+    "_leia": "Cartões de discussão. Palavras próprias.",
+    "revisao": "ia",
+    "cartoes": [
+      {
+        "id": "t-dobra",
+        "tipo": "teoria",
+        "pergunta": "Por que o azul escolhe a dobra e a cabeça do prego?",
+        "cenarios": [
+          {
+            "texto": "O metal deformado ali cede elétrons com mais facilidade.",
+            "correto": true,
+            "porque": "Dobrar e bater deixam o cristal cheio de defeitos. Esses pontos viram ânodo, e o resto liso do prego vira cátodo."
+          },
+          {
+            "texto": "Ali chega mais oxigênio.",
+            "correto": false,
+            "porque": "Onde o oxigênio reage aparece rosa, não azul."
+          },
+          {
+            "texto": "O gel é mais fundo ali.",
+            "correto": false,
+            "porque": "A camada é a mesma em toda a placa. O que muda é o metal."
+          }
+        ],
+        "explicacao": "Um prego só já é uma pilha: duas regiões do mesmo ferro, ligadas pelo próprio metal."
+      },
+      {
+        "id": "t-lata",
+        "tipo": "teoria",
+        "pergunta": "Uma lata de aço estanhado é riscada. O que acontece no risco?",
+        "cenarios": [
+          {
+            "texto": "O ferro se corrói mais depressa que sem o estanho.",
+            "correto": true,
+            "porque": "O ferro tem E° menor (−0,447 contra −0,1375 V) e cede elétrons, enquanto o estanho em volta serve de cátodo."
+          },
+          {
+            "texto": "O estanho se sacrifica e protege o ferro.",
+            "correto": false,
+            "porque": "Isso faz o zinco, que tem E° menor que o do ferro. O estanho tem E° maior."
+          },
+          {
+            "texto": "Nada: o risco é pequeno.",
+            "correto": false,
+            "porque": "Justamente por ser pequeno, toda a corrente se concentra nele."
+          }
+        ],
+        "explicacao": "O estanho protege como tinta: só enquanto está inteiro. O zinco protege como pilha."
+      },
+      {
+        "id": "m-agar",
+        "tipo": "metodologia",
+        "pergunta": "Para que serve o ágar, se quem reage é o prego?",
+        "cenarios": [
+          {
+            "texto": "Para as cores ficarem onde nasceram.",
+            "correto": true,
+            "porque": "O gel segura a água parada. Em solução líquida, as correntes misturariam azul e rosa."
+          },
+          {
+            "texto": "Para conduzir a eletricidade.",
+            "correto": false,
+            "porque": "Quem conduz são os íons do sal dissolvido."
+          },
+          {
+            "texto": "Para trazer oxigênio.",
+            "correto": false,
+            "porque": "O oxigênio vem do ar e atravessa o gel devagar."
+          }
+        ],
+        "explicacao": "Sal para conduzir, ágar para segurar, dois indicadores para mostrar."
+      }
+    ]
+  }
+}
