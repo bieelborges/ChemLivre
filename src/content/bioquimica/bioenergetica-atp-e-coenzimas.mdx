@@ -1,0 +1,156 @@
+---
+numero: 7
+titulo: "Bioenergética, ATP e coenzimas"
+area: acidos
+resumo: "Trave duas reações no mesmo eixo, gaste a carga de uma hemácia, empurre um fosfato contra o ADP, desça a escada dos fosfatos, passe um hidreto e deixe elétrons caírem até o oxigênio."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 7 da trilha Bioquímica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Leh] Nelson e Cox, Principios de bioquímica de Lehninger, 7ª ed. em espanhol, Cap. 13, p. 495–526, e Cap. 19, p. 720, lidas em 29/12/2026.
+  Números: src/data/bioquimica-07-bioenergetica.json. Modelo: src/lib/bioquimica-07-bioenergetica.ts. Contrato e decisões: docs/contratos/bioquimica-07-bioenergetica.md.
+*/}
+
+import EixoAcoplado from '../../components/bioquimica-07-bioenergetica/EixoAcoplado.svelte';
+import BateriaDaCelula from '../../components/bioquimica-07-bioenergetica/BateriaDaCelula.svelte';
+import JuntarOFosfato from '../../components/bioquimica-07-bioenergetica/JuntarOFosfato.svelte';
+import EscadaDeFosfatos from '../../components/bioquimica-07-bioenergetica/EscadaDeFosfatos.svelte';
+import HidretoNoAnel from '../../components/bioquimica-07-bioenergetica/HidretoNoAnel.svelte';
+import QuedaDeEletrons from '../../components/bioquimica-07-bioenergetica/QuedaDeEletrons.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="eixo" titulo="Ladeira acima, com ajuda" ancora>
+  <EixoAcoplado
+    client:visible
+    descricao="Duas roldanas de tamanhos diferentes no mesmo eixo. Na pequena pende a glicose, embaixo; na grande, um peso de ATP, no alto. Sem o pino do eixo, o ATP cai sozinho e só faz calor. Com o pino, a hexoquinase, a queda do ATP ergue a glicose."
+  />
+  <Legenda>
+    Puxe o ATP e veja se a glicose sobe. O pino é a enzima: ela obriga as duas reações a andar juntas. Isso é <Termo id="acoplamento-de-reacoes">acoplamento</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A soma por trás do eixo">
+    **Duas contas.** Glicose + fosfato: +13,8 kJ/mol. ATP + água: −30,5. Juntas: −16,7 *(Leh, p. 500–501)*.
+
+    **Constantes se multiplicam.** Cerca de 4 × 10⁻³ vezes 2 × 10⁵ dá quase 800 *(Leh, p. 501)*.
+
+    **Na enzima não há hidrólise.** O fosfato passa direto do ATP para a glicose; a água fica de fora.
+
+    **Sobre este desenho.** As alturas estão em escala de energia, e a razão dos raios é 13,8 : 30,5.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="bateria" titulo="A carga de uma célula">
+  <BateriaDaCelula
+    client:visible
+    descricao="Uma hemácia cheia de bolinhas de ATP e ADP, ao lado de um mostrador de energia livre. Puxe a alça para gastar o ATP. O ponteiro quase não se mexe no começo e só chega a zero quando resta um ATP para dezenas de milhões de ADP."
+  />
+  <Legenda>
+    Gaste o ATP. A energia real, o <Termo id="potencial-de-fosforilacao">potencial de fosforilação</Termo>, vem da distância até o equilíbrio, e não só da <Termo id="energia-livre-padrao-bioquimica">tabela</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A conta do ponteiro">
+    **Fórmula.** Δ*G* = Δ*G*′° + *RT* ln([ADP][P<sub>i</sub>]/[ATP]) *(Leh, p. 499)*.
+
+    **Na hemácia.** ATP 2,25; ADP 0,25; P<sub>i</sub> 1,65 mmol/L, a 37 °C: −52 kJ/mol *(Leh, p. 508–509)*.
+
+    **ADP livre é ainda menor.** Boa parte está presa a proteínas; no músculo, a conta com ADP livre dá −64 *(Leh, p. 508)*.
+
+    **Sobre este desenho.** O fosfato fica fixo em 1,65 mmol/L, e a alça anda em escala logarítmica.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mola" titulo="Juntar o que se repele">
+  <JuntarOFosfato
+    client:visible
+    descricao="Um ADP com cargas negativas e um fosfato livre, também negativo. Empurre o fosfato na direção do ADP: a seta de repulsão cresce e a energia sobe. Se soltar antes, ele volta. No fim ele trava e forma ATP. Uma enzima abre a ligação."
+  />
+  <Legenda>
+    Empurre o fosfato até formar <Termo id="atp">ATP</Termo>. A energia não mora “dentro” da ligação: está na diferença entre antes e depois.
+  </Legenda>
+  <EntendaMelhor titulo="Por que a hidrólise libera tanto">
+    **Três razões.** Menos repulsão entre cargas; fosfato livre com a carga espalhada por quatro oxigênios; produtos mais bem hidratados *(Leh, p. 508)*.
+
+    **Favorável, mas lento.** Sem enzima, a barreira é de 200 a 400 kJ/mol *(Leh, p. 513)*.
+
+    **Magnésio.** Na célula, o ATP anda com Mg²⁺, que cobre parte das cargas.
+
+    **Sobre este desenho.** A curva de repulsão é um esquema; só o valor final, 30,5, vem do livro.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="escada" titulo="A escada dos fosfatos">
+  <EscadaDeFosfatos
+    client:visible
+    descricao="Seis degraus com alturas proporcionais à energia de hidrólise: fosfoenolpiruvato no topo, depois 1,3-bisfosfoglicerato, fosfocreatina, ATP no meio, glicose 6-fosfato e glicerol 3-fosfato embaixo. Arraste o fosfato de um a outro. Ele só desce, e o caminho passa pelo ATP."
+  />
+  <Legenda>
+    Leve o fosfato do PEP à glicose. Na <Termo id="transferencia-de-fosforila">transferência de fosforila</Termo>, o ATP recebe de quem está acima e entrega a quem está abaixo.
+  </Legenda>
+  <EntendaMelhor titulo="Por que o ATP fica no meio">
+    **Quem está no topo.** O PEP libera 61,9 kJ/mol porque o piruvato ainda se rearranja para a forma ceto, mais estável *(Leh, p. 509)*.
+
+    **Reserva do músculo.** A fosfocreatina refaz o ATP em segundos *(Leh, p. 516)*.
+
+    **Subir também acontece.** Em repouso há tanto ATP que ele carrega a creatina, mesmo contra o valor padrão.
+
+    **Tioésteres.** O acetil-CoA libera 31,4 kJ/mol, quase igual ao ATP *(Leh, p. 511)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="hidreto" titulo="O hidreto muda de dono">
+  <HidretoNoAnel
+    client:visible
+    descricao="Uma molécula de etanol e o anel de nicotinamida do NAD. Arraste um hidrogênio, com seus dois elétrons, do etanol até o topo do anel. O anel perde a carga positiva, o etanol vira acetaldeído e uma cubeta iluminada em 340 nanômetros escurece."
+  />
+  <Legenda>
+    Leve o hidreto ao anel. A <Termo id="desidrogenase">desidrogenase</Termo> faz isso no <Termo id="nad">NAD⁺</Termo>; outras usam <Termo id="fad">FAD</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Dois elétrons, um próton">
+    **O que entra e o que sobra.** O álcool perde 2 H: um vai como hidreto; o outro, como H⁺, fica na água *(Leh, p. 522)*.
+
+    **Medir pela luz.** ε = 6200 L/(mol·cm) em 340 nm, só no NADH *(Leh, p. 522)*. A conta é a da [lei de Beer](/instrumental/espectrofotometria-uv-vis).
+
+    **Contra a tabela.** Com tudo a 1 mol/L, a volta é que seria favorável, por 23,7 kJ/mol. A célula vence isso com muito NAD⁺ e pouco NADH *(Leh, p. 521–523)*.
+
+    **NADPH.** Quase igual, com um fosfato a mais; serve para construir *(Leh, p. 523)*.
+
+    **Vitaminas.** NAD vem da niacina; sem ela surge a pelagra *(Leh, p. 524)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="queda" titulo="A queda dos elétrons">
+  <QuedaDeEletrons
+    client:visible
+    descricao="Degraus com altura dada pelo potencial de redução em pH 7: NADH no alto, piruvato, ubiquinona, citocromo c e oxigênio embaixo. Arraste o par de elétrons para baixo. Um tubo ao lado mostra as porções de energia. De uma vez, sai um clarão; em degraus, porções menores com o mesmo total."
+  />
+  <Legenda>
+    Desça os elétrons até o O₂. Quanto maior o <Termo id="potencial-de-reducao-bioquimico">potencial</Termo>, mais embaixo. O total não muda; o tamanho das porções, sim.
+  </Legenda>
+  <EntendaMelhor titulo="De volts para energia">
+    **Conta.** Δ*G*′° = −*nF*Δ*E*′°. Para 2 elétrons e 1,14 V: −220 kJ/mol *(Leh, p. 720)*.
+
+    **O resto da história.** Na mitocôndria, os degraus bombeiam prótons, e a volta deles faz ATP.
+
+    **Fora da célula.** Os mesmos potenciais governam as [pilhas](/inorganica/redox-latimer-frost-pourbaix); aqui eles são dados em pH 7, e não em pH 0.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **O que é energia livre:** [segunda lei, entropia e energia de Gibbs](/fisico-quimica/segunda-lei-entropia-e-gibbs).
+- **Quem abaixa a barreira:** [enzimas](/bioquimica/enzimas-michaelis-menten#energia).
+- **O ATP que move íons:** [três para fora, dois para dentro](/bioquimica/lipideos-membranas-e-transporte-biologico#bomba).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="bioenergetica-atp-e-coenzimas-01" numero={1} />
+<Questao id="bioenergetica-atp-e-coenzimas-02" numero={2} />
+<Questao id="bioenergetica-atp-e-coenzimas-03" numero={3} />
+<Questao id="bioenergetica-atp-e-coenzimas-04" numero={4} />
+<Questao id="bioenergetica-atp-e-coenzimas-05" numero={5} />
+
+## Referências
+
+- Nelson e Cox, *Principios de bioquímica de Lehninger*, 7ª ed. (em espanhol), Cap. 13, p. 495–526; Cap. 19, p. 720.

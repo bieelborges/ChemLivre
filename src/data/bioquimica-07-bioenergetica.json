@@ -1,0 +1,30 @@
+{
+  "_leia": "Dados do módulo 7 de Bioquímica (bioenergetica-atp-e-coenzimas). Modelo: src/lib/bioquimica-07-bioenergetica.ts. Contrato: docs/contratos/bioquimica-07-bioenergetica.md.",
+  "fonte_geral": "Nelson e Cox, Principios de bioquímica de Lehninger, 7ª ed. (em espanhol), Cap. 13, p. 495–526",
+  "revisao": "ia",
+  "constantes": { "R": 8.315, "F": 96480, "fonte": "Lehninger, 7ª ed., Tabla 13-1, p. 497" },
+  "fosfatos": {
+    "itens": [
+      { "id": "pep", "sigla": "PEP", "nome": "fosfoenolpiruvato", "sem": "piruvato", "dG": -61.9 },
+      { "id": "bpg", "sigla": "1,3-BPG", "nome": "1,3-bisfosfoglicerato", "sem": "3-fosfoglicerato", "dG": -49.3 },
+      { "id": "pcr", "sigla": "PCr", "nome": "fosfocreatina", "sem": "creatina", "dG": -43.0 },
+      { "id": "atp", "sigla": "ATP", "nome": "ATP", "sem": "ADP", "dG": -30.5 },
+      { "id": "g6p", "sigla": "G6P", "nome": "glicose 6-fosfato", "sem": "glicose", "dG": -13.8 },
+      { "id": "g3p", "sigla": "Gli3P", "nome": "glicerol 3-fosfato", "sem": "glicerol", "dG": -9.2 }
+    ],
+    "unidade": "kJ/mol", "fonte": "Lehninger, 7ª ed., Tabla 13-6, p. 511"
+  },
+  "celula": { "nome": "eritrócito humano", "ATP": 2.25, "ADP": 0.25, "Pi": 1.65, "T": 310, "dG": -52, "unidade": "mmol/L", "fonte": "Lehninger, 7ª ed., Tabla 13-5, p. 508, e exemplo prático 13-2, p. 509" },
+  "ativacao": { "min": 200, "max": 400, "unidade": "kJ/mol", "fonte": "Lehninger, 7ª ed., p. 513" },
+  "nadh": { "epsilon340": 6200, "E": -0.32, "etanol": -0.197, "fonte": "Lehninger, 7ª ed., p. 521 (potenciais) e p. 522 (absorção em 340 nm)" },
+  "redox": {
+    "itens": [
+      { "id": "nad", "sigla": "NADH", "E": -0.32 },
+      { "id": "lac", "sigla": "piruvato", "E": -0.185 },
+      { "id": "uq", "sigla": "ubiquinona", "E": 0.045 },
+      { "id": "cit", "sigla": "citocromo c", "E": 0.254 },
+      { "id": "o2", "sigla": "O₂", "E": 0.816 }
+    ],
+    "unidade": "V, pH 7", "fonte": "Lehninger, 7ª ed., Tabla 13-7, p. 521; O₂/H₂O também na p. 720"
+  }
+}
