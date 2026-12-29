@@ -8695,7 +8695,12 @@
       "revisao": "ia",
       "modulo_principal": "elucidacao-rmn-1h-e-13c",
       "trilha": "organica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "laboratorio-de-elucidacao-integrada",
+          "trilha": "organica"
+        }
+      ],
       "cena": "iguais"
     },
     {
@@ -8750,7 +8755,12 @@
       "revisao": "ia",
       "modulo_principal": "elucidacao-rmn-1h-e-13c",
       "trilha": "organica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "laboratorio-de-elucidacao-integrada",
+          "trilha": "organica"
+        }
+      ],
       "cena": "setas"
     },
     {
@@ -8761,7 +8771,12 @@
       "revisao": "ia",
       "modulo_principal": "elucidacao-rmn-1h-e-13c",
       "trilha": "organica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "laboratorio-de-elucidacao-integrada",
+          "trilha": "organica"
+        }
+      ],
       "cena": "arvore"
     },
     {
@@ -8772,7 +8787,12 @@
       "revisao": "ia",
       "modulo_principal": "elucidacao-rmn-1h-e-13c",
       "trilha": "organica",
-      "tambem_em": [],
+      "tambem_em": [
+        {
+          "modulo": "laboratorio-de-elucidacao-integrada",
+          "trilha": "organica"
+        }
+      ],
       "cena": "filtros"
     },
     {
@@ -8785,6 +8805,61 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "borrada"
+    },
+    {
+      "id": "elucidacao-estrutural",
+      "nome": "Elucidação estrutural",
+      "definicao": "Descoberta da estrutura de uma molécula pela soma de pistas de várias técnicas, até que uma só estrutura explique todas.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 440",
+      "revisao": "ia",
+      "modulo_principal": "laboratorio-de-elucidacao-integrada",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "conta"
+    },
+    {
+      "id": "troca-com-agua-pesada",
+      "nome": "Troca com água pesada",
+      "definicao": "O hidrogênio de um OH ou NH troca com o deutério da D₂O, e seu sinal some do espectro de ¹H.",
+      "fonte": "McMurry, Química Orgánica, 7ª ed. (em espanhol), p. 634",
+      "revisao": "ia",
+      "modulo_principal": "laboratorio-de-elucidacao-integrada",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "gota"
+    },
+    {
+      "id": "cosy",
+      "nome": "COSY",
+      "definicao": "Mapa de RMN com hidrogênios nos dois eixos. Uma mancha fora da diagonal indica dois hidrogênios acoplados.",
+      "fonte": "Solomons e Fryhle, Química Orgânica, vol. 1 (2012), p. 426–427",
+      "revisao": "ia",
+      "modulo_principal": "laboratorio-de-elucidacao-integrada",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "vizinhos"
+    },
+    {
+      "id": "hetcor",
+      "nome": "HETCOR",
+      "definicao": "Mapa de RMN que cruza ¹H com ¹³C. Cada mancha indica um hidrogênio preso àquele carbono. O HSQC dá a mesma informação.",
+      "fonte": "Solomons e Fryhle, Química Orgânica, vol. 1 (2012), p. 426–428",
+      "revisao": "ia",
+      "modulo_principal": "laboratorio-de-elucidacao-integrada",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "casa"
+    },
+    {
+      "id": "pico-de-correlacao",
+      "nome": "Pico de correlação",
+      "definicao": "Mancha de um mapa de RMN que relaciona dois sinais, um de cada eixo.",
+      "fonte": "Solomons e Fryhle, Química Orgânica, vol. 1 (2012), p. 427",
+      "revisao": "ia",
+      "modulo_principal": "laboratorio-de-elucidacao-integrada",
+      "trilha": "organica",
+      "tambem_em": [],
+      "cena": "vizinhos"
     }
   ]
 }

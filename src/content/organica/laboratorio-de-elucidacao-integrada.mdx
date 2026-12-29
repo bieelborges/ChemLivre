@@ -1,0 +1,154 @@
+---
+numero: 19
+titulo: "Laboratório de elucidação integrada"
+area: estrutura
+resumo: "Seis casos com espectros reais: feche a conta de massa, revele um OH com água pesada, leia dois mapas de RMN, separe quatro isômeros e monte a molécula final."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 19 da trilha Orgânica, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [McM] McMurry, Química Orgánica, 7ª ed. em espanhol, Caps. 13, 17 e 19; [Sol] Solomons e Fryhle, Química Orgânica, vol. 1, 2012, Cap. 9, lidas em 29/12/2026.
+  Números: src/data/organica-19-elucidacao-integrada.json. Modelo: src/lib/organica-19-elucidacao-integrada.ts. Contrato e decisões: docs/contratos/organica-19-elucidacao-integrada.md.
+*/}
+
+import AContaFecha from '../../components/organica-19-elucidacao-integrada/AContaFecha.svelte';
+import GotaDeAguaPesada from '../../components/organica-19-elucidacao-integrada/GotaDeAguaPesada.svelte';
+import MapaDeVizinhos from '../../components/organica-19-elucidacao-integrada/MapaDeVizinhos.svelte';
+import CadaHNoSeuCarbono from '../../components/organica-19-elucidacao-integrada/CadaHNoSeuCarbono.svelte';
+import QuatroIrmaos from '../../components/organica-19-elucidacao-integrada/QuatroIrmaos.svelte';
+import CasoFinal from '../../components/organica-19-elucidacao-integrada/CasoFinal.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="conta" titulo="A conta tem que fechar" ancora>
+  <AContaFecha
+    client:visible
+    descricao="Uma molécula pesa 86. A banda em 1715 dá uma carbonila, o simpleto de 3H dá um CH3, e o dubleto com o septeto dão um grupo de três carbonos. As massas 28, 15 e 43 somam 86."
+  />
+  <Legenda>
+    Cada pista vira uma peça. Isso é <Termo id="elucidacao-estrutural">elucidação estrutural</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="O método em quatro passos">
+    **1. Massa e fórmula:** C₅H₁₀O tem uma insaturação.
+
+    **2. Infravermelho:** a C=O já a explica, então não há anel nem outra dupla.
+
+    **3. RMN:** monta os pedaços. Veja a <Termo id="regra-n-mais-1">regra n + 1</Termo>.
+
+    **4. Confira a soma:** nada pode sobrar nem faltar. Os dados são do problema 19.64 *(McM, p. 746)*.
+
+    **Precisa rever?** [UV, infravermelho e massas](/organica/elucidacao-uv-iv-e-espectrometria-de-massas) e [RMN](/organica/elucidacao-rmn-1h-e-13c).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="gota" titulo="A gota de água pesada">
+  <GotaDeAguaPesada
+    client:visible
+    descricao="Um álcool com cinco sinais. Um deles é do OH. Ao pingar água pesada, o hidrogênio do OH é trocado por deutério e o sinal em 3,83 some. Os outros ficam."
+  />
+  <Legenda>
+    Aposte primeiro e pingue depois. É a <Termo id="troca-com-agua-pesada">troca com água pesada</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Um sinal que se denuncia">
+    **Por que é largo e solto:** o H do OH pula de uma molécula a outra o tempo todo, e por isso não se desdobra com os vizinhos *(McM, p. 634)*.
+
+    **Posição pouco confiável:** o OH do álcool aparece entre 2,5 e 5 *(McM, p. 458)*, e muda com a amostra.
+
+    **O NH também troca** *(McM, p. 953)*.
+
+    **A molécula:** 3-metil-2-buten-1-ol; dados do problema 17.61 *(McM, p. 648)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="vizinhos" titulo="O mapa de vizinhos">
+  <MapaDeVizinhos
+    client:visible
+    descricao="O mesmo espectro de hidrogênio nos dois eixos. As manchas da diagonal não trazem novidade. As de fora ligam o CHOH ao CH3 e ao CH2Cl. Não há mancha entre CH3 e CH2Cl."
+  />
+  <Legenda>
+    Procure as manchas fora da diagonal. Cada <Termo id="pico-de-correlacao">pico de correlação</Termo> liga dois vizinhos no <Termo id="cosy">COSY</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Andar pela molécula">
+    **Comece por um sinal óbvio,** como o CH₃, e siga de mancha em mancha *(Sol, p. 427)*.
+
+    **O mapa é simétrico:** metade dele repete a outra.
+
+    **Simplificação:** os dois H do CH₂Cl aparecem em 3,4 e 3,5 e se acoplam entre si *(Sol, p. 427)*. A cena os junta e não mostra o sinal do OH.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="casa" titulo="Cada H no seu carbono">
+  <CadaHNoSeuCarbono
+    client:visible
+    descricao="Hidrogênio num eixo e carbono no outro. Cada mancha une um hidrogênio ao carbono em que está preso. O CH3 leva ao carbono 20, o CH2Cl ao 51 e o CHOH ao 67."
+  />
+  <Legenda>
+    Use os hidrogênios que você já conhece para nomear os carbonos. É o <Termo id="hetcor">HETCOR</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="HETCOR e HSQC">
+    **Mesma pergunta, dois experimentos.** O livro mostra o HETCOR *(Sol, p. 427–428)*; hoje é comum usar o HSQC, que cruza os mesmos pares.
+
+    **Carbono sem hidrogênio não tem mancha,** como uma carbonila de cetona. Para achá-lo, compare com o ¹³C comum ou com o <Termo id="dept">DEPT</Termo>.
+
+    **Nos mapas não há diagonal,** porque os eixos são diferentes.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="irmaos" titulo="Quatro irmãos">
+  <QuatroIrmaos
+    client:visible
+    descricao="Quatro moléculas C5H10O, todas de massa 86: dois aldeídos, uma cetona e um álcool. O espectro de cada uma tem uma marca: o H em 9,7, a banda larga de OH ou o CH2 em 52,8."
+  />
+  <Legenda>
+    Comece pela pista mais forte de cada quadro.
+  </Legenda>
+  <EntendaMelhor titulo="A pista que elimina">
+    **Hidrogênio perto de 10:** só aldeído.
+
+    **Banda larga em 3400:** OH.
+
+    **DEPT decide entre os aldeídos:** um tem CH₂, o outro não.
+
+    **Dados** dos problemas 17.61, 19.63, 19.64 e 19.67 *(McM, p. 648, 746 e 747)*. Alturas ilustram o número de hidrogênios.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="final" titulo="O caso final">
+  <CasoFinal
+    client:visible
+    descricao="Seis carbonos e cinco sinais, logo dois CH3 são iguais. O CH tem três vizinhos. O CH3 em 8 não está junto à carbonila, onde apareceria perto de 29. A resposta é 2-metil-3-pentanona."
+  />
+  <Legenda>
+    Encaixe as peças. Duas montagens parecem boas; só uma explica todos os números.
+  </Legenda>
+  <EntendaMelhor titulo="Por que não a outra cetona">
+    **A concorrente** é a 4-metil-2-pentanona: mesmas peças, com C=O e CH₂ trocados.
+
+    **A prova:** na 2-butanona, o CH₃ junto à C=O está perto de 29, e o da ponta da etila, perto de 8 *(McM, p. 449, lidos da Fig. 13.8)*.
+
+    **Dados** do problema 19.67 *(McM, p. 747)*. A resposta foi deduzida aqui, pelos argumentos da cena.
+
+    **Na dúvida real,** um COSY mostraria a etila, e um HETCOR confirmaria cada carbono.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Como o aparelho de massas funciona:** [CLAE e hifenados](/instrumental/clae-eletroforese-e-hifenados).
+- **Planejar a síntese do que você descobriu:** [retrossíntese](/organica/grupos-protetores-e-retrossintese).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="laboratorio-de-elucidacao-integrada-01" numero={1} />
+<Questao id="laboratorio-de-elucidacao-integrada-02" numero={2} />
+<Questao id="laboratorio-de-elucidacao-integrada-03" numero={3} />
+<Questao id="laboratorio-de-elucidacao-integrada-04" numero={4} />
+<Questao id="laboratorio-de-elucidacao-integrada-05" numero={5} />
+
+## Referências
+
+- McMurry, *Química Orgánica*, 7ª ed. (em espanhol), p. 440, 449, 458, 634, 648, 746–747 e 953.
+- Solomons e Fryhle, *Química Orgânica*, vol. 1, 2012, p. 425–428.
