@@ -1,0 +1,10 @@
+{
+  "_leia": "Dados do módulo 15 de Físico-Química (eletroquimica-dinamica-e-corrosao). Modelo: src/lib/fisico-quimica-15-eletroquimica-e-corrosao.ts. Contrato: docs/contratos/fisico-quimica-15-eletroquimica-e-corrosao.md.",
+  "fonte_geral": "Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 25, p. 932–950",
+  "revisao": "ia",
+  "troca": { "platina_A_cm2": 7.9e-4, "chumbo_A_cm2": 5.0e-12, "alfa": 0.5, "fonte": "Atkins, 8ª ed., p. 938 (0,79 mA/cm² na platina) e Tabela 25.6, p. 940" },
+  "tafel": { "eta_mV": [-50, -100, -150, -200, -250, -300], "I_mA": [0.3, 1.5, 6.4, 27.6, 118.6, 510], "area_cm2": 2.0, "alfa_livro": 0.75, "j0_livro_mA_cm2": 0.041, "fonte": "Atkins, 8ª ed., p. 940 (exercício 25.7)" },
+  "corrosao": { "E_Fe": -0.44, "j0_H2_no_ferro": 1e-6, "j0_O2_no_ferro": 1e-14, "j0_ferro_ilustrativo": 1e-7, "fonte": "Atkins, 8ª ed., p. 948–949; a corrente de troca do próprio ferro é ilustrativa, para a cena" },
+  "potenciais": { "Mg": -2.36, "Zn": -0.76, "Fe": -0.44, "Sn": -0.14, "fonte": "Atkins, 8ª ed., p. 950 e tabela de potenciais-padrão" },
+  "mapa": { "dGf_kJ": { "Fe2+": -78.9, "Fe3+": -4.7, "Fe3O4": -1015.4, "Fe2O3": -742.2, "H2O": -237.1 }, "atividade_ions": 1e-6, "fonte": "CRC Handbook, 84ª ed., seção 5 (ΔfG°); fronteiras calculadas por nós a 25 °C" }
+}

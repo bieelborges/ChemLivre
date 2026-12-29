@@ -2971,6 +2971,10 @@
         {
           "modulo": "eletroquimica-pilhas-e-eletrolise",
           "trilha": "quimica-geral"
+        },
+        {
+          "modulo": "eletroquimica-dinamica-e-corrosao",
+          "trilha": "fisico-quimica"
         }
       ],
       "cena": "queda-ohmica-sobrepotencial"
@@ -8098,6 +8102,105 @@
       "trilha": "organica",
       "tambem_em": [],
       "cena": "tres"
+    },
+    {
+      "id": "corrente-de-troca",
+      "nome": "Densidade de corrente de troca",
+      "definicao": "Corrente que passa em cada sentido num eletrodo em repouso. As duas se anulam, mas a troca de elétrons não para.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 937–940",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "troca"
+    },
+    {
+      "id": "equacao-de-butler-volmer",
+      "nome": "Equação de Butler–Volmer",
+      "definicao": "Dá a corrente de um eletrodo como diferença entre a oxidação e a redução, cada uma crescendo em exponencial com o sobrepotencial.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 938",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "troca"
+    },
+    {
+      "id": "coeficiente-de-transferencia",
+      "nome": "Coeficiente de transferência",
+      "definicao": "Número entre 0 e 1 que reparte o efeito do potencial entre redução e oxidação. Costuma ficar perto de 0,5.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 936",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "barreira"
+    },
+    {
+      "id": "grafico-de-tafel",
+      "nome": "Gráfico de Tafel",
+      "definicao": "Logaritmo da corrente contra o sobrepotencial. A parte reta fornece o coeficiente de transferência e a corrente de troca.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 939",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "tafel"
+    },
+    {
+      "id": "potencial-de-corrosao",
+      "nome": "Potencial de corrosão",
+      "definicao": "Potencial em que um metal solto perde elétrons na mesma rapidez com que outra reação os consome.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 948–949",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "prego"
+    },
+    {
+      "id": "diagrama-de-pourbaix",
+      "nome": "Diagrama de Pourbaix",
+      "definicao": "Mapa que mostra, para cada pH e potencial, a forma mais estável de um elemento em água.",
+      "fonte": "Fronteiras calculadas com ΔfG° do CRC Handbook, 84ª ed., seção 5",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "mapa"
+    },
+    {
+      "id": "passivacao",
+      "nome": "Passivação",
+      "definicao": "Formação de uma casca de óxido aderente que cobre o metal e freia a corrosão.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 950",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "mapa"
+    },
+    {
+      "id": "protecao-catodica",
+      "nome": "Proteção catódica",
+      "definicao": "Fornecer elétrons a um metal para que ele não se oxide, com uma fonte externa ou com outro metal que se gasta.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 950",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "risco"
+    },
+    {
+      "id": "anodo-de-sacrificio",
+      "nome": "Ânodo de sacrifício",
+      "definicao": "Metal de potencial menor ligado ao objeto a proteger. Ele se oxida no lugar do objeto e é trocado de tempos em tempos.",
+      "fonte": "Atkins, Physical Chemistry, 8ª ed., p. 950",
+      "revisao": "ia",
+      "modulo_principal": "eletroquimica-dinamica-e-corrosao",
+      "trilha": "fisico-quimica",
+      "tambem_em": [],
+      "cena": "risco"
     }
   ]
 }

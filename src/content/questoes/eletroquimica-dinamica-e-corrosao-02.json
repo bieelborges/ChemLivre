@@ -1,0 +1,21 @@
+{
+  "tipo": "slider",
+  "enunciado": "Num eletrodo com α = 0,5, o potencial cai 0,12 V, já longe do equilíbrio. Por quanto se multiplica a corrente de redução a 25 °C?",
+  "min": 2,
+  "max": 40,
+  "passo": 1,
+  "unidade": "vezes",
+  "resposta": 10,
+  "tolerancia": 1,
+  "dicas": [
+    "Fator: exp(0,5 × 0,12/0,0257)."
+  ],
+  "resolucao": "exp(2,33) ≈ 10. Cada 0,12 V dá uma década.",
+  "fonte": {
+    "tipo": "autoral",
+    "referencia": "Atkins, Physical Chemistry, 8ª ed., p. 938–939",
+    "dados": "F/RT = 1/(0,0257 V) a 25 °C"
+  },
+  "modulo": "eletroquimica-dinamica-e-corrosao",
+  "revisao": "ia"
+}

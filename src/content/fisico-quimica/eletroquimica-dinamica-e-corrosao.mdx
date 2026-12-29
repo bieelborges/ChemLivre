@@ -1,0 +1,153 @@
+---
+numero: 15
+titulo: "Eletroquímica dinâmica e corrosão"
+area: estrutura
+resumo: "Empurre elétrons por uma placa em repouso, incline a barreira, apoie a régua de Tafel, solte um prego em ácido, salve o ferro no mapa e risque uma chapa protegida."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 15 da trilha Físico-Química, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [A] Atkins & de Paula, Physical Chemistry, 8ª ed., Cap. 25, p. 932–950; [CRC] CRC Handbook, 84ª ed., seção 5, lidas em 29/12/2026.
+  Números: src/data/fisico-quimica-15-eletroquimica-e-corrosao.json. Modelo: src/lib/fisico-quimica-15-eletroquimica-e-corrosao.ts. Contrato e decisões: docs/contratos/fisico-quimica-15-eletroquimica-e-corrosao.md.
+*/}
+
+import ATroca from '../../components/fisico-quimica-15-eletroquimica-e-corrosao/ATroca.svelte';
+import ABarreiraInclina from '../../components/fisico-quimica-15-eletroquimica-e-corrosao/ABarreiraInclina.svelte';
+import AReguaDeTafel from '../../components/fisico-quimica-15-eletroquimica-e-corrosao/AReguaDeTafel.svelte';
+import OPregoDecide from '../../components/fisico-quimica-15-eletroquimica-e-corrosao/OPregoDecide.svelte';
+import OMapaDoFerro from '../../components/fisico-quimica-15-eletroquimica-e-corrosao/OMapaDoFerro.svelte';
+import ORisco from '../../components/fisico-quimica-15-eletroquimica-e-corrosao/ORisco.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="troca" titulo="A troca que não para" ancora>
+  <ATroca
+    client:visible
+    descricao="Uma placa em contato com H⁺ e H₂. Em repouso, elétrons saem e voltam com a mesma rapidez. Um pequeno desvio de potencial faz a corrente disparar na platina. No chumbo é preciso cerca de 1,1 V."
+  />
+  <Legenda>
+    Empurre. A <Termo id="corrente-de-troca">corrente de troca</Termo> decide quanto <Termo id="sobrepotencial">sobrepotencial</Termo> custa.
+  </Legenda>
+  <EntendaMelhor titulo="A equação das duas setas">
+    $$j = j_0\\left[e^{(1-\\alpha)F\\eta/RT} - e^{-\\alpha F\\eta/RT}\\right]$$
+
+    **É a <Termo id="equacao-de-butler-volmer">equação de Butler–Volmer</Termo>** *(A, p. 938)*. Perto de zero ela é quase uma reta, como um resistor.
+
+    **Valores:** 0,79 mA/cm² na platina; 5 × 10⁻⁹ no chumbo *(A, p. 938–940)*.
+
+    **Bom para baterias:** a lentidão do H₂ no chumbo permite recarregar a bateria do carro *(A, p. 947)*.
+
+    **Limite por falta de íons:** veja [voltametria](/instrumental/voltametria).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="barreira" titulo="A barreira que se inclina">
+  <ABarreiraInclina
+    client:visible
+    descricao="Um perfil de energia entre Ox com um elétron e Red. O potencial levanta ou abaixa o lado do produto, e o topo acompanha em parte. Se o topo está perto de Ox, só a volta muda; se está perto de Red, só a ida."
+  />
+  <Legenda>
+    Leve o topo aos extremos. A posição dele é o <Termo id="coeficiente-de-transferencia">coeficiente de transferência</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Por que é exponencial">
+    **O potencial entra na barreira** *(A, p. 936)*, e a barreira entra num expoente.
+
+    **Um volt muda a corrente por um fator de bilhão** *(A, p. 937)*: é como mexer 50 kJ/mol na barreira.
+
+    **Valor comum:** perto de 0,5 *(A, p. 936)*.
+
+    **A mesma ideia sem eletrodo:** [dinâmica e Eyring](/fisico-quimica/dinamica-de-reacao-eyring-e-catalise#passagem).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="tafel" titulo="A régua de Tafel">
+  <AReguaDeTafel
+    client:visible
+    descricao="Seis correntes medidas, em escala logarítmica, contra o sobrepotencial. Cinco se alinham. A régua sobre elas dá α = 0,75 e corrente de troca 0,041 mA/cm². Perto de zero a curva real se afasta da reta."
+  />
+  <Legenda>
+    Ajuste a régua. É o <Termo id="grafico-de-tafel">gráfico de Tafel</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Medir o que não aparece">
+    **A corrente de troca não passa pelo medidor.** Chega-se a ela pelo prolongamento da reta *(A, p. 939)*.
+
+    **Quando vale:** acima de uns 0,12 V, em que a reação contrária já não conta *(A, p. 938–939)*.
+
+    **Três eletrodos:** um trabalha, um fecha o circuito, um só serve de referência *(A, p. 939)*. Veja [potenciometria](/instrumental/potenciometria).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="prego" titulo="O prego decide">
+  <OPregoDecide
+    client:visible
+    descricao="Um prego em ácido perde ferro e produz hidrogênio na mesma superfície. As duas correntes se cruzam num potencial intermediário, em que o prego para sozinho. Com mais ácido, o cruzamento vai para uma corrente maior."
+  />
+  <Legenda>
+    Iguale as correntes ou solte o prego. Esse ponto é o <Termo id="potencial-de-corrosao">potencial de corrosão</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Duas reações num metal só">
+    **Sem fio externo,** toda carga que sai precisa entrar *(A, p. 949)*.
+
+    **H⁺ ou O₂?** O oxigênio tem potencial maior, mas no ferro a troca dele é 10⁸ vezes mais lenta *(A, p. 949)*.
+
+    **Simplificação:** a corrente de troca do próprio ferro é ilustrativa. A tendência vale; o número da corrosão, não.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="mapa" titulo="O mapa do ferro">
+  <OMapaDoFerro
+    client:visible
+    descricao="Mapa do ferro em água. Embaixo o metal é imune. À esquerda ele se dissolve como Fe²⁺ ou Fe³⁺. À direita forma óxidos que o cobrem. As linhas tracejadas limitam a região em que a própria água é estável."
+  />
+  <Legenda>
+    Ache três saídas. É um <Termo id="diagrama-de-pourbaix">diagrama de Pourbaix</Termo>; a casca é a <Termo id="passivacao">passivação</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Como o mapa foi feito">
+    **Para cada ponto,** calculamos qual forma tem a menor energia, com os valores do CRC a 25 °C e íons a 10⁻⁶ mol/L.
+
+    **O que falta:** hidróxidos, carbonatos e cloreto. O cloreto fura a casca, e por isso o mar é tão agressivo.
+
+    **Alumínio** resiste ao ar pela mesma razão, apesar de −1,66 V *(A, p. 950)*.
+
+    **A janela da água:** [redox](/inorganica/redox#agua).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="risco" titulo="O risco">
+  <ORisco
+    client:visible
+    descricao="Uma chapa de aço recebe tinta, zinco, estanho ou um bloco de magnésio. Depois do risco, a tinta deixa o ferro exposto, o estanho acelera o furo, e zinco e magnésio se dissolvem no lugar do ferro."
+  />
+  <Legenda>
+    Escolha e risque. Quem dá elétrons ao ferro faz <Termo id="protecao-catodica">proteção catódica</Termo>, como o <Termo id="anodo-de-sacrificio">ânodo de sacrifício</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="Quem se gasta">
+    **Compare os potenciais:** Mg −2,36; Zn −0,76; Fe −0,44; Sn −0,14 V *(A, p. 950)*.
+
+    **Fonte externa** faz o mesmo papel em tubulações *(A, p. 950)*.
+
+    **No laboratório:** [três pregos em gel](/laboratorio/corrosao-galvanica).
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Pilhas e potenciais-padrão:** [pilhas e eletrólise](/quimica-geral/eletroquimica-pilhas-e-eletrolise).
+- **Células a combustível:** a reação do oxigênio é o gargalo, com troca de cerca de 0,1 nA/cm² *(A, p. 947)*.
+- **Correntes que medem concentração:** [condutimetria e coulometria](/instrumental/condutimetria-e-coulometria).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="eletroquimica-dinamica-e-corrosao-01" numero={1} />
+<Questao id="eletroquimica-dinamica-e-corrosao-02" numero={2} />
+<Questao id="eletroquimica-dinamica-e-corrosao-03" numero={3} />
+<Questao id="eletroquimica-dinamica-e-corrosao-04" numero={4} />
+<Questao id="eletroquimica-dinamica-e-corrosao-05" numero={5} />
+
+## Referências
+
+- Atkins, P.; de Paula, J. *Physical Chemistry*, 8ª ed., Cap. 25, p. 932–950.
+- CRC *Handbook of Chemistry and Physics*, 84ª ed., seção 5, propriedades termodinâmicas.
