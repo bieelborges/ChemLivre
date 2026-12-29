@@ -1,0 +1,158 @@
+---
+numero: 8
+titulo: "Introdução à termoquímica"
+area: solidos
+resumo: "Esfrie um copo com sal, mergulhe metais quentes, queime um grama de cinco combustíveis, ache um degrau que não se mede, desmonte o metano nos elementos e quebre ligações para somar o saldo."
+estado: disponivel
+formato: visual
+---
+
+{/*
+  Módulo 8 da trilha Química Geral, formato "visual primeiro". Palavras próprias; nada copiado.
+  Fontes: [Rus] Russell, Química Geral, vol. 1, Cap. 3, p. 132–161; [AtP] Atkins e Jones, Princípios de Química, Cap. 6, p. 340–385; [CRC] CRC Handbook, seções 4 e 5, lidas em 29/12/2026.
+  Números: src/data/quimica-geral-08-termoquimica.json. Modelo: src/lib/quimica-geral-08-termoquimica.ts. Contrato e decisões: docs/contratos/quimica-geral-08-termoquimica.md.
+*/}
+
+import CopoDeIsopor from '../../components/quimica-geral-08-termoquimica/CopoDeIsopor.svelte';
+import MetalQuente from '../../components/quimica-geral-08-termoquimica/MetalQuente.svelte';
+import UmGramaDeFogo from '../../components/quimica-geral-08-termoquimica/UmGramaDeFogo.svelte';
+import DegrauEscondido from '../../components/quimica-geral-08-termoquimica/DegrauEscondido.svelte';
+import DesmontarNosElementos from '../../components/quimica-geral-08-termoquimica/DesmontarNosElementos.svelte';
+import QuebrarLigacoes from '../../components/quimica-geral-08-termoquimica/QuebrarLigacoes.svelte';
+import Questao from '../../components/questoes/Questao.astro';
+
+<Cena id="copo" titulo="O copo que esfria" ancora>
+  <CopoDeIsopor
+    client:visible
+    descricao="Um copo de isopor com duzentos gramas de água, um termômetro e três colheres: nitrato de amônio, cloreto de lítio e sal de cozinha. Leve uma colherada ao copo. O nitrato esfria a água, o cloreto de lítio esquenta e o sal de cozinha quase não muda nada."
+  />
+  <Legenda>
+    Dissolva cada sal. O copo é um <Termo id="calorimetro">calorímetro</Termo> simples: água fria indica processo <Termo id="exotermico-e-endotermico">endotérmico</Termo>.
+  </Legenda>
+  <EntendaMelhor titulo="A conta do copo">
+    **Calor da água.** *q* = *m*·*c*·Δ*T*, com sinal trocado em relação ao sal *(Rus, p. 144)*.
+
+    **Por colherada.** 0,1 mol. A <Termo id="entalpia-de-dissolucao">entalpia de dissolução</Termo> vale +25,7 (NH₄NO₃), −37,0 (LiCl) e +3,9 kJ/mol (NaCl) *(CRC, p. 5-103)*.
+
+    **Por que o sinal varia.** Separar os íons custa; hidratá-los devolve. O saldo pode ir para qualquer lado.
+
+    **Sobre este desenho.** Só a água conta como aquecida, e os valores são de solução muito diluída. No laboratório, a mudança é um pouco menor.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="metal" titulo="Metal quente na água">
+  <MetalQuente
+    client:visible
+    descricao="Quatro blocos de cem gramas a cem graus: alumínio, ferro, cobre e chumbo. Mergulhe um deles em cem gramas de água a vinte graus. O metal esfria, a água esquenta e os dois se encontram. As barras registram quanto a água subiu com cada um."
+  />
+  <Legenda>
+    Escolha o bloco que mais esquenta a água. O que decide é o <Termo id="calor-especifico">calor específico</Termo>, e não só a temperatura.
+  </Legenda>
+  <EntendaMelhor titulo="Quem perde é igual a quem ganha">
+    **Conta.** *m*<sub>metal</sub>·*c*<sub>metal</sub>·(100 − *T*) = *m*<sub>água</sub>·4,18·(*T* − 20).
+
+    **Valores, em J/(g·°C).** Al 0,897; Fe 0,449; Cu 0,385; Pb 0,129 *(CRC, p. 4-133)*.
+
+    **Por mol, quase empatam.** De 24 a 27 J/(mol·°C). Um grama de chumbo tem poucos átomos, então guarda pouco.
+
+    **Mar e continente.** A água muda devagar de temperatura; por isso o litoral tem clima mais ameno *(AtP, p. 356)*.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="fogo" titulo="Um grama de fogo">
+  <UmGramaDeFogo
+    client:visible
+    descricao="Uma panela com um quilo de água sobre um queimador e cinco pesos de um grama: hidrogênio, metano, octano, etanol e glicose. Leve um deles ao queimador. A água esquenta e uma barra registra os quilojoules por grama, que não seguem a ordem dos valores por mol."
+  />
+  <Legenda>
+    Queime 1 g de cada. A <Termo id="entalpia-de-combustao">entalpia de combustão</Termo> vem por mol; quem carrega o tanque quer saber por grama.
+  </Legenda>
+  <EntendaMelhor titulo="Por mol, por grama, por litro">
+    **De mol para grama.** Divida pela massa molar: 890 ÷ 16,04 = 55 kJ/g para o metano.
+
+    **Valores por mol.** H₂ 286; CH₄ 890; octano 5471; etanol 1368; glicose 2808 *(AtP, p. 373)*.
+
+    **Falta o volume.** 1 g de H₂ ocupa 12 L a 25 °C e 1 atm; 1 g de octano, pouco mais de 1 mL.
+
+    **Sobre este desenho.** Todo o calor vai para a água. Numa cozinha, boa parte aquece o ar.
+
+    **Medir de verdade.** Usa-se uma [bomba calorimétrica](/fisico-quimica/primeira-lei-e-termoquimica#calorimetria).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="degrau" titulo="O degrau escondido">
+  <DegrauEscondido
+    client:visible
+    descricao="Dois caminhos do carbono ao gás carbônico. À esquerda, uma queda única de 393,5 quilojoules. À direita, um degrau desconhecido até o monóxido de carbono e outro, medido, de 283. Mova o patamar do monóxido até os dois caminhos chegarem ao mesmo piso."
+  />
+  <Legenda>
+    Ache o valor de C → CO, que ninguém mede direto. A <Termo id="lei-de-hess">lei de Hess</Termo> garante que os dois caminhos têm a mesma altura total.
+  </Legenda>
+  <EntendaMelhor titulo="Por que funciona">
+    **Altitude.** A <Termo id="entalpia">entalpia</Termo> depende só de onde se está, como a altura numa montanha *(AtP, p. 347)*.
+
+    **Os números.** −393,5 = −110,5 + (−283,0) kJ/mol *(Rus, p. 148)*.
+
+    **Regras de conta.** Inverter a reação troca o sinal; dobrar os mols dobra Δ*H* *(AtP, p. 372)*.
+
+    **Montar reações maiores.** Veja [Hess com três etapas](/fisico-quimica/primeira-lei-e-termoquimica#hess).
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="elementos" titulo="Voltar aos elementos">
+  <DesmontarNosElementos
+    client:visible
+    descricao="Uma molécula de metano logo abaixo de uma linha chamada elementos, no nível zero. Puxe a molécula até a linha e ela se separa em carbono e hidrogênio. Leve cada pedaço à caixa do produto. Um ponteiro ao lado desce a cada passo, de menos 74,8 a menos 965,2."
+  />
+  <Legenda>
+    Suba o metano até o zero e desça até os produtos. Com a <Termo id="entalpia-padrao-de-formacao">entalpia de formação</Termo> de cada composto, calcula-se qualquer reação.
+  </Legenda>
+  <EntendaMelhor titulo="Uma tabela para tudo">
+    **Conta.** Δ*H* = soma dos produtos − soma dos reagentes *(Rus, p. 152)*.
+
+    **Valores, em kJ/mol.** CH₄ −74,8; CO₂ −393,5; H₂O líquida −285,8 *(AtP, p. 377)*.
+
+    **O caminho é de papel.** O metano não passa por carbono e H₂ na chama. Hess permite fingir que sim.
+  </EntendaMelhor>
+</Cena>
+
+<Cena id="ligacoes" titulo="Quebrar para juntar">
+  <QuebrarLigacoes
+    client:visible
+    descricao="Uma molécula de hidrogênio e uma de cloro. Puxe um átomo de cada até a ligação arrebentar: a barra de energia sobe 436 e depois 242. Leve cada hidrogênio solto a um cloro: a barra desce 431 de cada vez e termina em menos 184."
+  />
+  <Legenda>
+    Quebre e depois una. A <Termo id="entalpia-de-ligacao">entalpia de ligação</Termo> é o preço de romper; formar devolve o mesmo valor.
+  </Legenda>
+  <EntendaMelhor titulo="Estimar com ligações">
+    **Conta.** Quebradas − formadas = 436 + 242 − 2 × 431 = −184 kJ *(AtP, p. 382)*.
+
+    **Bate com a tabela.** Duas vezes a formação do HCl dá −184,6 kJ *(AtP, p. 377)*.
+
+    **Em moléculas maiores é estimativa.** Usa-se um valor médio: a ligação O–H vale 492 na água e 437 kJ/mol no metanol *(AtP, p. 381)*.
+
+    **Mito comum.** Quebrar ligação nunca libera energia, nem no ATP. O que libera é o saldo.
+  </EntendaMelhor>
+</Cena>
+
+## Para ir além
+
+- **Trabalho, calor e pressão constante:** [primeira lei](/fisico-quimica/primeira-lei-e-termoquimica).
+- **Calor para mudar de estado:** [forças intermoleculares](/quimica-geral/forcas-intermoleculares-e-estados-fisicos).
+- **O ATP e o saldo de energia:** [bioenergética](/bioquimica/bioenergetica-atp-e-coenzimas#mola).
+
+## Pratique
+
+Cinco questões escritas para este módulo. Tente sozinho antes de pedir uma dica.
+
+<Questao id="introducao-a-termoquimica-01" numero={1} />
+<Questao id="introducao-a-termoquimica-02" numero={2} />
+<Questao id="introducao-a-termoquimica-03" numero={3} />
+<Questao id="introducao-a-termoquimica-04" numero={4} />
+<Questao id="introducao-a-termoquimica-05" numero={5} />
+
+## Referências
+
+- Russell, *Química Geral*, vol. 1, Cap. 3, p. 132–161.
+- Atkins e Jones, *Princípios de Química*, Cap. 6, p. 340–385.
+- *CRC Handbook of Chemistry and Physics*, seções 4 e 5.

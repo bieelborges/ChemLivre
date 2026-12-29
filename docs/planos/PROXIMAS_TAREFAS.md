@@ -57,7 +57,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: substituição aromática (`docs/contratos/organica-08-substituicao-aromatica.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Físico-Química: origens da mecânica quântica (`docs/contratos/fisico-quimica-08-origens-quanticas.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Bioquímica: bioenergética, ATP e coenzimas (`docs/contratos/bioquimica-07-bioenergetica.md`)
-- [ ] Módulo de Química Geral: termoquímica (contrato completo antes de construir)
+- [x] (29/12, `disponivel`, conferido no navegador) Módulo de Química Geral: termoquímica (`docs/contratos/quimica-geral-08-termoquimica.md`)
 - [ ] Módulo de Orgânica: álcoois, fenóis, éteres e epóxidos (contrato completo antes de construir)
 - [ ] Módulo de Físico-Química: partícula na caixa e tunelamento (contrato completo antes de construir)
 - [ ] Módulo de Bioquímica: glicólise, gliconeogênese e pentoses (contrato completo antes de construir)

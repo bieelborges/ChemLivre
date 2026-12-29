@@ -1,0 +1,37 @@
+{
+  "_leia": "Dados do módulo 8 de Química Geral (introducao-a-termoquimica). Modelo: src/lib/quimica-geral-08-termoquimica.ts. Contrato: docs/contratos/quimica-geral-08-termoquimica.md.",
+  "fonte_geral": "Russell, Química Geral, vol. 1, Cap. 3, p. 132–161; Atkins e Jones, Princípios de Química, Cap. 6, p. 340–385",
+  "revisao": "ia",
+  "agua": { "c": 4.184, "unidade": "J/(g·°C)", "fonte": "Russell, vol. 1, p. 142 (1 cal = 4,184 J)" },
+  "sais": {
+    "itens": [
+      { "id": "nh4no3", "formula": "NH₄NO₃", "nome": "nitrato de amônio", "dH": 25.69 },
+      { "id": "licl", "formula": "LiCl", "nome": "cloreto de lítio", "dH": -37.03 },
+      { "id": "nacl", "formula": "NaCl", "nome": "sal de cozinha", "dH": 3.88 }
+    ],
+    "unidade": "kJ/mol, diluição infinita, 25 °C", "fonte": "CRC Handbook, seção 5, Enthalpy of Solution of Electrolytes, p. 5-103"
+  },
+  "metais": {
+    "itens": [
+      { "id": "Al", "nome": "alumínio", "c": 0.897 },
+      { "id": "Fe", "nome": "ferro", "c": 0.449 },
+      { "id": "Cu", "nome": "cobre", "c": 0.385 },
+      { "id": "Pb", "nome": "chumbo", "c": 0.129 }
+    ],
+    "unidade": "J/(g·°C)", "fonte": "CRC Handbook, seção 4, Heat Capacity of the Elements at 25 °C, p. 4-133"
+  },
+  "combustiveis": {
+    "itens": [
+      { "id": "h2", "nome": "hidrogênio", "formula": "H₂", "dH": -286, "M": 2.016 },
+      { "id": "ch4", "nome": "metano", "formula": "CH₄", "dH": -890, "M": 16.04 },
+      { "id": "oct", "nome": "octano", "formula": "C₈H₁₈", "dH": -5471, "M": 114.23 },
+      { "id": "eto", "nome": "etanol", "formula": "C₂H₆O", "dH": -1368, "M": 46.07 },
+      { "id": "gli", "nome": "glicose", "formula": "C₆H₁₂O₆", "dH": -2808, "M": 180.16 }
+    ],
+    "unidade": "kJ/mol, água líquida como produto", "fonte": "Atkins e Jones, Princípios de Química, Tabela 6.3, p. 373"
+  },
+  "carbono": { "total": -393.5, "co_a_co2": -283.0, "c_a_co": -110.5, "unidade": "kJ/mol", "fonte": "Russell, vol. 1, p. 148" },
+  "formacao": { "CH4": -74.81, "CO2": -393.51, "H2O": -285.83, "HCl": -92.31, "unidade": "kJ/mol", "fonte": "Atkins e Jones, Princípios de Química, Tabela 6.4, p. 377" },
+  "ligacoes": { "H2": 436, "Cl2": 242, "HCl": 431, "unidade": "kJ/mol", "fonte": "Atkins e Jones, Princípios de Química, Tabela 6.6, p. 382" },
+  "bomba": { "metanol_g": 0.828, "agua_kg": 1.35, "C_kJ": 1.06, "Ti": 23.1, "Tf": 25.9, "M": 32.0, "fonte": "Russell, vol. 1, p. 146–147, exemplo 3.4" }
+}
