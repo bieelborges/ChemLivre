@@ -94,8 +94,8 @@ _Refazer inteiro_
 - [x] (30/12, conferido no navegador) Química Geral: mol e estequiometria
 - [x] (30/12, conferido no navegador) Físico-Química: primeira lei e termoquímica
 - [x] (30/12, conferido no navegador) Físico-Química: gases reais
-- [ ] Analítica: volumetria ácido-base (sem bureta para manipular)
-- [ ] Analítica: volumetria de precipitação
+- [x] (30/12, conferido no navegador) Analítica: volumetria ácido-base
+- [x] (30/12, conferido no navegador) Analítica: volumetria de precipitação
 - [ ] Analítica: volumetria de complexação
 - [ ] Analítica: volumetria redox
 - [ ] Analítica: gravimetria

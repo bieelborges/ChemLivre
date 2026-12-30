@@ -18,6 +18,6 @@
 - Provas oficiais: 39 provas e 1.580 questões transcritas em 29/12, com página em `/questoes/provas`. 1.212 para resolver, 45 anuladas à mostra; as demais esperam o desenho da figura (239) ou uma cópia legível (9 do IFF 2018).
 
 ## Próximo passo exato
-- Refazer os módulos com recursos genéricos (faltam 29 de 35), na ordem da lista. Feitos em 30/12: as linhas [x] dessa seção; o último foi gases reais. Próximo: Analítica, volumetria ácido-base.
+- Refazer os módulos com recursos genéricos (faltam 27 de 35), na ordem da lista. Feitos em 30/12: as linhas [x] dessa seção; o último foi volumetria de precipitação. Próximo: Analítica, volumetria de complexação.
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
 - Módulos das trilhas: todos construídos em 29/12, um commit local cada. Faltam a conferência com os estudantes e a auditoria de UX final. Último push: 30/12 (`477941d`); os próximos dependem do OK do Gabriel.
