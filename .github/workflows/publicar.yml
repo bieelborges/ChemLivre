@@ -33,6 +33,11 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 24
+        # Chaves públicas da conta (Supabase), guardadas em Settings → Secrets and variables → Actions.
+        # Sem elas o site é construído igual e /conta avisa que a conta não está ativa.
+        env:
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
 
   publicar:
     needs: construir

@@ -1,17 +1,17 @@
 # Supabase no Chem Livre
 
-**Estado (28/12/2026):** o código da conta (parte 1) está pronto e testado com servidor simulado: login por link ou código de 6 números, progresso e dias de estudo sincronizados, sair, apagar conta e `/privacidade`. Falta o que está abaixo. Sem as chaves no build, `/conta` avisa que a conta não está ativa e o site segue estático.
+**Estado (30/12/2026):** código pronto e painel conferido: migrações 0001 a 0003 aplicadas, SMTP próprio (Resend, `mail.chemlivre.com.br`) ligado, endereços certos, código de 6 dígitos válido por 1 hora, até 30 e-mails por hora. Falta o que está abaixo.
 
-## Passos do Gabriel, na ordem
-1. **Tabela nova:** SQL Editor → colar `supabase/migrations/0003_dias_de_estudo.sql` → Run (a `0001` e a `0002` já devem estar aplicadas).
-2. **E-mails:** Authentication → Email Templates. Pôr `Seu código: {{ .Token }}` em **dois** modelos, "Magic Link" e "Confirm signup" (o segundo é o do primeiro acesso), sem tirar o link `{{ .ConfirmationURL }}`. Nas opções do provedor Email, o código deve ter 6 dígitos.
-3. **Endereços:** Authentication → URL Configuration. Site URL `https://chemlivre.com.br`; Redirect URLs `https://chemlivre.com.br/conta`, `https://chemlivre.com.br/conta/`, `http://localhost:4321/conta` e `http://localhost:4321/conta/`.
-4. **Contato:** mandar um e-mail de teste para `contato@chemlivre.com.br`. Para usar outra caixa, trocar `EMAIL_PRIVACIDADE` em `src/lib/reportar.ts`.
-5. **Testar no Mac** (`npm run dev`): entrar pelo código, sair, entrar pelo link, marcar um módulo, conferir em outro navegador e apagar a conta de teste.
-6. **Chaves no GitHub:** Settings → Secrets and variables → Actions → `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_ANON_KEY` (a chave **anon**; nunca a `service_role`).
-7. **Autorizar o Claude** a passar as duas chaves no `env:` do passo "Construir o site com o Astro" de `.github/workflows/publicar.yml` e a fazer o push. Depois, repetir o passo 5 no site publicado e no celular.
+## Falta, na ordem
+1. **Permissões do banco:** SQL Editor → colar `supabase/migrations/0004_permissoes_da_conta.sql` → Run. Sem ela, o progresso não é salvo na conta.
+2. **Chaves no GitHub** (Gabriel): secrets `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_ANON_KEY` (a chave pública; nunca a `service_role`). O `publicar.yml` já lê as duas.
+3. **Push**, para publicar a conta e o símbolo usado nos e-mails (`public/img/email/simbolo.png`).
+4. **E-mails bonitos:** Authentication → Emails → Source: colar `supabase/emails/confirm-sign-up.html` em "Confirm sign up" e `supabase/emails/magic-link.html` em "Magic link or OTP". Fazer depois do push, senão o símbolo não aparece.
+5. **Testar** no site publicado e no celular: entrar pelo código, sair, entrar pelo botão do e-mail, marcar um módulo, conferir em outro navegador e apagar a conta de teste.
+6. **Contato:** mandar um e-mail de teste para `contato@chemlivre.com.br`.
 
 ## Notas
+- Limite de envio: Authentication → Rate Limits (30 por hora hoje). O plano grátis do Resend manda até 100 e-mails por dia e 3.000 por mês (página de preços, 30/12/2026).
 - `.env` na raiz (fora do Git) guarda as chaves para testar no Mac.
 - Para virar equipe: Table Editor → `perfis` → mudar `papel` do seu usuário para `equipe`.
 - O dia de estudo só conta quando o aluno marca um módulo; responder questão ainda não registra o dia.

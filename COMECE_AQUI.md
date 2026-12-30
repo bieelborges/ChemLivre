@@ -6,7 +6,7 @@
 - [ ] Olhar no celular: [página inicial](https://chemlivre.com.br), um módulo de cada [trilha](https://chemlivre.com.br/trilhas) e a [Análise qualitativa](https://chemlivre.com.br/analitica/analise-qualitativa)
 - [ ] Divulgação: perfis, bio com link e post de abertura em 01/01; campanha na segunda, 04/01
 - [ ] Esvaziar da Lixeira a pasta "ChemLivre - para apagar (26-12-2026)", se estiver de acordo
-- [ ] **Ligar a conta:** os 7 passos de `docs/planos/SUPABASE.md`, na ordem
+- [ ] **Ligar a conta:** o que falta em `docs/planos/SUPABASE.md`, na ordem
 
 ## Conferir no navegador
 - [ ] Bancadas novas, só no seu Mac até o próximo push: `/laboratorio/precipitacao-condutividade`, `/laboratorio/cinetica-enzimatica`, `/laboratorio/calorimetria-neutralizacao`, `/laboratorio/dosagem-de-proteinas`, `/laboratorio/crioscopia`, `/laboratorio/cinetica-arrhenius`, `/laboratorio/recristalizacao-acetanilida`, `/laboratorio/caseina-do-leite`, `/laboratorio/aldolica-cruzada`, `/laboratorio/ciclo-do-cobre` e `/laboratorio/cromatografia-aminoacidos`, `/laboratorio/diagrama-ternario`, `/laboratorio/acetato-de-isoamila`, `/laboratorio/medidas-e-densidade`, `/laboratorio/volume-molar-gas`, `/laboratorio/corrosao-galvanica`, `/laboratorio/teste-de-chama`
