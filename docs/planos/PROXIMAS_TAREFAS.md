@@ -88,7 +88,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 **Recursos genéricos: refazer por manipulação direta** (verificação de 30/12, com foto das figuras; pedido do Gabriel: nada genérico)
 Defeito comum: botões e passos − e + acima de um gráfico, com parágrafo embaixo. Modelo a seguir: Análise qualitativa, Carnot (`CarnotMaquina.svelte`) e os módulos de 29/12; regras em `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`. Um módulo por sessão; modelos e dados de `src/lib` e `src/data` ficam, muda a figura.
 _Refazer inteiro_
-- [ ] Bioquímica: água, tampões e aminoácidos (as seis cenas só mostram botões até responder a previsão)
+- [x] (30/12, conferido no navegador) Bioquímica: água, tampões e aminoácidos
 - [ ] Físico-Química: potencial químico e fases puras (idem, sem figura até responder)
 - [ ] Bioquímica: estrutura de proteínas (idem)
 - [ ] Química Geral: mol e estequiometria (tabelas, barras e quadrados; só a âncora tem partículas)

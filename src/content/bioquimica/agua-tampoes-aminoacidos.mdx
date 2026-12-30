@@ -11,23 +11,23 @@ formato: visual
   Módulo 1 da trilha Bioquímica, formato "visual primeiro" (contrato: docs/contratos/bioquimica-01-agua-tampoes-aminoacidos.md).
   Fonte principal: [Lehninger-7] Nelson & Cox, Principios de Bioquímica, 7ª ed. (Omega); apoio: [McMurry-7] Química Orgánica, 7ª ed.; CRC Handbook of Chemistry and Physics, 84ª ed. CONFERIDOS no acervo: Fig. 2-1 e energias de ligação (p. 48), ε ≈ 80 e ≈ 4 (p. 50), ε = 78,5 e 4,6 (p. 51), pK do acetato e do fosfato (p. 62–63), bicarbonato (p. 66–67) e solubilidade de CO₂ (CRC p. 8-90), Tab. 3-1 (p. 77, 17 aminoácidos no array; Asn, Gln, Glu e divergência da Pro no McMurry p. 1018–1019 e CRC p. 7-1), enfoque isoelétrico (p. 94–95), ligação peptídica (t½ ≈ 7 anos, p. 86; plano peptídico p. 118; 1,32 Å, p. 152).
   Números: src/data/bioquimica-01-agua-tampoes-aminoacidos.json. Modelo: src/lib/bioquimica-01-agua-tampoes-aminoacidos.ts.
-  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) Array e seletor mantêm 17 aminoácidos da Tab. 3-1 por compatibilidade com o modelo (8 deles nos botões do titulador); Asn, Gln e Glu conferidos no McMurry-7. (4) Cena da blindagem usa "cerca de 80" e "cerca de 4" do livro (p. 50); 78,5 e 4,6 (benzeno) conferidos na p. 51. (5) kHenry = 1,2/4,8 = 0,25 mM/kPa (p. 67), coerente com CRC p. 8-90. (6) Peptídeo usa os pKa terminais do aminoácido livre (aproximação). (7) Cenas 4 e 5 compartilham o titulador e a eletroforese; a cena do hidrofóbico é só qualitativa (sem ΔH, ΔS). (8) Previsões e controles por botões, sem campo de texto; pH em passos de botão.
+  DECISÕES: (1) cor de área "acidos", emprestada, a definir. (2) Sem TeX no MDX. (3) Array e seletor mantêm 17 aminoácidos da Tab. 3-1 por compatibilidade com o modelo (8 deles na bandeja da maré de pH); Asn, Gln e Glu conferidos no McMurry-7. (4) Cena da blindagem usa "cerca de 80" e "cerca de 4" do livro (p. 50); 78,5 e 4,6 (benzeno) conferidos na p. 51. (5) kHenry = 1,2/4,8 = 0,25 mM/kPa (p. 67), coerente com CRC p. 8-90. (6) Peptídeo usa os pKa terminais do aminoácido livre (aproximação). (7) Figuras refeitas em 30/12/2026 por manipulação direta; contas em src/lib/bioquimica-01-figuras.ts. A cena do hidrofóbico é só qualitativa (sem ΔH, ΔS). (8) Dose de 4 mM por gota, valores de pCO₂ de cada respiração e rapidez no gel são escolhas do desenho.
 */}
 
-import TampaoSangue from '../../components/bioquimica-01-agua-tampoes-aminoacidos/TampaoSangue.svelte';
-import BlindagemEletrostatica from '../../components/bioquimica-01-agua-tampoes-aminoacidos/BlindagemEletrostatica.svelte';
-import GaiolaHidrofobica from '../../components/bioquimica-01-agua-tampoes-aminoacidos/GaiolaHidrofobica.svelte';
-import TituladorAminoacido from '../../components/bioquimica-01-agua-tampoes-aminoacidos/TituladorAminoacido.svelte';
-import EletroforeseAminoacido from '../../components/bioquimica-01-agua-tampoes-aminoacidos/EletroforeseAminoacido.svelte';
-import LigacaoPeptidicaPlana from '../../components/bioquimica-01-agua-tampoes-aminoacidos/LigacaoPeptidicaPlana.svelte';
+import SangueAberto from '../../components/bioquimica-01-agua-tampoes-aminoacidos/SangueAberto.svelte';
+import BalancaDeIons from '../../components/bioquimica-01-agua-tampoes-aminoacidos/BalancaDeIons.svelte';
+import CadeiasNaAgua from '../../components/bioquimica-01-agua-tampoes-aminoacidos/CadeiasNaAgua.svelte';
+import MareDePh from '../../components/bioquimica-01-agua-tampoes-aminoacidos/MareDePh.svelte';
+import CorridaNoGel from '../../components/bioquimica-01-agua-tampoes-aminoacidos/CorridaNoGel.svelte';
+import GirarPeptideo from '../../components/bioquimica-01-agua-tampoes-aminoacidos/GirarPeptideo.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
 **Convenção deste módulo:** concentrações em mM (mmol/L); sequências de peptídeos se leem do N-terminal (esquerda) ao C-terminal (direita); pKa de aminoácidos como na Tab. 3-1 do Lehninger.
 
 <Cena id="sangue" titulo="Como o sangue segura o pH 7,4" ancora>
-  <TampaoSangue
+  <SangueAberto
     client:visible
-    descricao="Fichas no desenho escolhem a pCO₂ (2,4 a 7,2 kPa) e o bicarbonato (12 a 30 mM); antes de ver, preveja se o pH fica abaixo, dentro ou acima da faixa. Uma escala de pH de 6,8 a 7,8 com a faixa do plasma, de 7,35 a 7,4, destacada e um ponto que marca o pH do sangue. Botões escolhem a pressão de dióxido de carbono nos pulmões, de 2,4 a 7,2 quilopascals, e o bicarbonato do plasma, de 12 a 30 milimolar. Antes de ver, você prevê se o pH fica abaixo, dentro ou acima da faixa. Depois o ponto aparece na escala, com a razão bicarbonato sobre dióxido de carbono dissolvido."
+    descricao="Um vaso de sangue com pontos de bicarbonato e de dióxido de carbono, um pulmão com diafragma acima, à esquerda, e um rim à direita. Arraste o diafragma para mudar a respiração, a gota de ácido e o bicarbonato do rim até o sangue. Embaixo, uma régua de pH de 6 a 8, com a faixa do plasma marcada, mostra o pH que resulta."
   />
   <Legenda>
     O sangue é um <Termo id="sistema-tampao-bicarbonato">tampão aberto</Termo>: o pulmão controla o CO₂ e o rim, o bicarbonato. O pH segue a <Termo id="equacao-de-henderson-hasselbalch">equação de Henderson–Hasselbalch</Termo> com a razão entre os dois.
@@ -37,14 +37,18 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **O paradoxo.** O pK do H₂CO₃ é 3,57 a 37 °C, longe de 7,4. Mas o CO₂ dissolvido em equilíbrio com o do pulmão repõe H₂CO₃ sem parar; essa reserva dá o pK combinado de 6,1.
 
-    **Aviso.** A constante 0,25 mM/kPa é a divisão 1,2/4,8 dos números do livro *(Seção 2.3, p. 67)* e confere com a solubilidade de CO₂ em água pura a 37 °C no CRC Handbook *(84ª ed., p. 8-90: X₁ = 0,481×10⁻³ a 35 °C e 0,431×10⁻³ a 40 °C a 100 kPa, dando ≈ 0,25 mM/kPa)*.
+    **O que acontece com a gota.** O H⁺ que entra gasta HCO₃⁻ e vira CO₂, que passa ao ar do pulmão e é exalado *(p. 66–67)*. Com 4 mM de H⁺ num frasco fechado, a razão cai de 20 para 20/5,2, e o pH, para 6,69. Com o pulmão aberto, o CO₂ volta a 1,2 mM, e o pH fica em 7,32.
+
+    **Limites do desenho.** Cada ponto vale 0,2 mM. A gota de 4 mM e a pCO₂ de cada respiração foram escolhidas por nós. O CO₂ que o corpo produz o tempo todo, a hemoglobina e as proteínas do plasma, que também tamponam, ficaram de fora.
+
+    **De onde vem a constante.** O valor 0,25 mM/kPa é a divisão 1,2/4,8 dos números do livro *(Seção 2.3, p. 67)* e confere com a solubilidade de CO₂ em água pura a 37 °C no CRC Handbook *(84ª ed., p. 8-90: X₁ = 0,481×10⁻³ a 35 °C e 0,431×10⁻³ a 40 °C a 100 kPa, dando ≈ 0,25 mM/kPa)*.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="agua" titulo="A água blinda cargas">
-  <BlindagemEletrostatica
+<Cena id="agua" titulo="A mesma atração, vinte vezes mais fraca">
+  <BalancaDeIons
     client:visible
-    descricao="Fichas escolhem água ou interior da proteína; antes de ver, preveja onde a mesma distância atrai mais. Duas barras horizontais comparam a força relativa entre duas cargas opostas à mesma distância, em água e no interior de uma proteína. Botões escolhem o meio. Antes de ver, você prevê em qual meio a atração é maior. Depois aparecem as barras, com a constante dielétrica de cada meio, e a razão entre as forças."
+    descricao="Uma balança de ponteiro corre num trilho com um íon cloreto pendurado. Embaixo há duas cubas, uma com água e outra com o interior de uma proteína, cada uma com um íon sódio que sobe e desce. O ponteiro mostra a força de atração, e as moléculas de água giram conforme as cargas."
   />
   <Legenda>
     A água tem <Termo id="ligacao-de-hidrogenio-biologica">ligações de hidrogênio</Termo> fracas, mas muitos dipolos: sua constante dielétrica alta enfraquece a atração entre íons.
@@ -53,13 +57,15 @@ import Questao from '../../components/questoes/Questao.astro';
     **Água.** Ângulo H–O–H de 104,5°, O–H de 0,0965 nm e O⋯H da ligação de hidrogênio de 0,177 nm *(Fig. 2-1, p. 48)*. Romper uma ligação de H na água líquida custa cerca de 23 kJ/mol, contra 470 kJ/mol da O–H covalente.
 
     **Dielétrica.** ε é cerca de 80 na água e cerca de 4 no interior da proteína *(p. 50)*; a força cai com 1/ε, então vale cerca de 20 vezes mais lá dentro. A 25 °C, o livro também traz ε = 78,5 para a água e ε = 4,6 para o benzeno *(Seção 2.1, p. 51)*.
+
+    **A balança.** O ponteiro marca a força em relação à que existe na água a 0,40 nm e segue 1/(ε·d²). Usar um ε único tão perto dos íons é uma aproximação. As duas cubas e o sódio na proteína são um esquema.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="hidrofobico" titulo="Por que o apolar se junta">
-  <GaiolaHidrofobica
+<Cena id="hidrofobico" titulo="Quem ganha quando o óleo se junta">
+  <CadeiasNaAgua
     client:visible
-    descricao="Duas cadeias apolares desenhadas como cápsulas, cercadas por pontos que representam moléculas de água ordenadas. Duas fichas no desenho alternam entre cadeias separadas e agrupadas; antes de ver, preveja se a entropia da água aumenta ou diminui. Antes de ver, você prevê se a entropia da água aumenta ou diminui quando elas se agrupam. Depois o desenho mostra menos moléculas de água ordenadas quando as cadeias estão juntas."
+    descricao="Quatro cadeias apolares dentro da água, cada uma cercada por uma camada de moléculas de água presas. Arraste as cadeias: onde duas se encostam, a água do meio se solta e passa a andar livre. Uma barra conta as águas soltas e as que estão em gaiola."
   />
   <Legenda>
     O <Termo id="efeito-hidrofobico">efeito hidrofóbico</Termo> não é repulsão: agrupar as cadeias libera água presa em gaiolas, e a entropia da água sobe.
@@ -67,14 +73,14 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="O que o livro diz">
     Moléculas de água muito ordenadas formam gaiolas em volta das cadeias alquílicas; ao agrupá-las, menos água fica ordenada *(Lehninger, Seção 2.1, Figs. 2-7 e 2-8, p. 51–53)*. Compostos com parte polar e parte apolar são anfipáticos e formam micelas pelo mesmo motivo.
 
-    **Aviso.** O desenho é esquemático; não traz valores de ΔH nem de ΔS.
+    **Aviso.** O desenho é esquemático: conta os lugares em volta de cada cadeia, não moléculas reais, e não traz valores de ΔH nem de ΔS.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="aminoacidos" titulo="A carga de um aminoácido depende do pH">
-  <TituladorAminoacido
+<Cena id="aminoacidos" titulo="A maré que arranca H⁺">
+  <MareDePh
     client:visible
-    descricao="Fichas escolhem o aminoácido; antes de ver, preveja a carga em pH 7,4. Depois, arraste o ponto pela curva para mudar o pH (setas: 0,1; Page Up/Down: 1; Home: vai ao pI). Gráfico da carga líquida de um aminoácido contra o pH, de 0 a 14, uma curva descendente com degraus, com marcas nos pKa, uma linha vertical no ponto isoelétrico e um ponto que marca o pH escolhido. Botões escolhem entre oito aminoácidos e movem o pH de 0,5 em 0,5 ou de 1 em 1. Antes de ver, você prevê se a carga em pH 7,4 é positiva, nula ou negativa. Depois aparecem a curva e a fração de cada grupo protonado ou desprotonado."
+    descricao="Um tanque em que a altura do líquido é o pH, de 0 a 14, com uma bolinha na altura do pKa de cada grupo. Ao lado, a curva da carga aparece por onde o nível passa. À direita, a molécula do aminoácido perde os H⁺ um a um. Arraste o nível para mudar o pH e uma das oito cadeias laterais da bandeja para trocar o aminoácido."
   />
   <Legenda>
     Em pH baixo o <Termo id="aminoacido">aminoácido</Termo> é positivo; em pH alto, negativo. No meio, o <Termo id="zwitterion">zwitterion</Termo> tem carga zero no <Termo id="ponto-isoeletrico">ponto isoelétrico</Termo>.
@@ -82,35 +88,41 @@ import Questao from '../../components/questoes/Questao.astro';
   <EntendaMelhor titulo="Como a curva é calculada">
     Cada grupo contribui com a fração protonada 1/(1 + 10^(pH − pKa)); a carga é a soma das bases protonadas menos a dos ácidos desprotonados. Os pKa vêm da Tab. 3-1 *(Lehninger, p. 77)*.
 
-    **pI.** Sem grupo R ionizável, pI = (pK₁ + pK₂)/2; com R, usa-se a média dos dois pKa que cercam a carga zero: Ala 6,01, Asp 2,77, Lys 9,74, His 7,59. Asn, Gln e Glu ficaram fora do seletor desta versão (parcialmente ilegíveis no OCR do Lehninger; conferidos no McMurry, Cap. 26, Tab. 26.1, p. 1018–1019: Asn pI 5,41; Gln pI 5,65; Glu pK₁ 2,19, pK₂ 9,67, pKR 4,25, pI 3,22).
+    **pI.** Sem grupo R ionizável, pI = (pK₁ + pK₂)/2; com R, usa-se a média dos dois pKa que cercam a carga zero: Ala 6,01, Asp 2,77, Lys 9,74, His 7,59. Asn, Gln e Glu ficaram fora da bandeja (parcialmente ilegíveis no OCR do Lehninger; conferidos no McMurry, Cap. 26, Tab. 26.1, p. 1018–1019: Asn pI 5,41; Gln pI 5,65; Glu pK₁ 2,19, pK₂ 9,67, pKR 4,25, pI 3,22).
   </EntendaMelhor>
 </Cena>
 
 <Cena id="eletroforese" titulo="Quem corre para onde no campo elétrico">
-  <EletroforeseAminoacido
+  <CorridaNoGel
     client:visible
-    descricao="Fichas escolhem a molécula e o pH do tampão (3, 7 ou 11); antes de ver, preveja para que eletrodo ela vai. Uma cuba de eletroforese com o cátodo, negativo, à esquerda e o ânodo, positivo, à direita, e um ponto que parte do centro. Botões escolhem a molécula, entre glicina, aspartato, lisina, histidina e o tripeptídeo Asp-His-Lys, e o pH do tampão, 3, 7 ou 11. Antes de ver, você prevê se a molécula vai ao cátodo, ao ânodo ou fica parada. Depois o ponto se move e aparecem a carga e o pI."
+    descricao="Uma tira de gel ácida à esquerda, no polo positivo, e básica à direita, no polo negativo. Cinco moléculas podem ser arrastadas: aspartato, glicina, histidina, o tripeptídeo Asp-His-Lys e lisina. Ao encaixar o plugue na fonte, cada uma anda e para no pH em que sua carga é zero."
   />
   <Legenda>
-    Moléculas positivas vão ao cátodo (−); negativas, ao ânodo (+). Em pH igual ao pI, não saem do lugar: é a base da focalização isoelétrica.
+    Moléculas positivas vão ao cátodo (−); negativas, ao ânodo (+). Num gel em que o pH muda de ponta a ponta, cada uma para no seu <Termo id="ponto-isoeletrico">pI</Termo>: é a focalização isoelétrica.
   </Legenda>
   <EntendaMelhor titulo="Peptídeos">
     A carga de um peptídeo soma a dos terminais e a das cadeias laterais; o pI é o pH em que ela é zero. Para Asp-His-Lys dá 7,78, entre o pKa da His (6,00) e o do N-terminal (9,60). Os pKa terminais são os do aminoácido livre, uma aproximação.
+
+    **Por que a glicina para antes.** Os dois pKa dela, 2,34 e 9,60, estão longe um do outro. Entre pH 4 e 8, menos de 3 % das moléculas têm carga líquida, e o campo quase não as move. Moléculas com um pKa perto do pI param num ponto mais bem definido.
+
+    **O desenho.** O sentido e a carga vêm dos pKa; a rapidez é só ilustrativa.
 
     A separação de proteínas por carga e o enfoque (focalização) isoelétrico são descritos no Cap. 3 do livro *(Seção 3.3, Fig. 3-20, p. 94–95)*.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="peptidica" titulo="A ligação peptídica é plana">
-  <LigacaoPeptidicaPlana
+<Cena id="peptidica" titulo="A ligação que não gira">
+  <GirarPeptideo
     client:visible
-    descricao="Fichas escolhem a forma de ressonância A, B ou o híbrido; antes de ver, preveja o comprimento da C–N. Esquema de uma ligação peptídica entre dois carbonos alfa, com o carbono do carbonil, o oxigênio, o nitrogênio e o hidrogênio, num retângulo que marca o plano. Botões alternam as duas formas de ressonância e o híbrido, e a espessura das ligações C-O e C-N muda. Embaixo, uma régua mostra os comprimentos da C=N, de 1,27 angstrom, do peptídeo, de 1,32, e da C-N simples, de 1,49. Antes de ver, você prevê se a C-N do peptídeo é igual à simples, igual à dupla ou intermediária."
+    descricao="Dois aminoácidos em modelo de bolas. Arraste um até o outro para formar a ligação peptídica e soltar uma água. Depois três anéis, um em cada ligação da cadeia, podem ser puxados: duas ligações giram, e a C–N resiste e volta, com os seis átomos vizinhos numa folha plana."
   />
   <Legenda>
     A <Termo id="ligacao-peptidica">ligação peptídica</Termo> é um híbrido de ressonância: a C–N tem caráter parcial de dupla e fica plana.
   </Legenda>
   <EntendaMelhor titulo="Os números">
     **Comprimento.** C–N do peptídeo: 1,32 Å, entre a simples (1,49 Å) e a dupla (1,27 Å); os átomos do grupo peptídico ficam no mesmo plano *(Pauling e Corey, citados no Lehninger, Cap. 4, Seção 4.1, Fig. 4-2, p. 118, e Problema 1, p. 152)*.
+
+    **O modelo.** A C–N está em escala com os dados; os outros comprimentos e os ângulos são aproximados. Na proteína, φ e ψ também não tomam qualquer valor, porque os grupos R se esbarram: isso é assunto do módulo seguinte.
 
     **Estabilidade.** A hidrólise é exergônica, mas lenta, pela alta energia de ativação: meia-vida de cerca de 7 anos em condições intracelulares *(Seção 3.2, p. 86)*.
   </EntendaMelhor>
