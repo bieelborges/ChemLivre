@@ -90,7 +90,7 @@ Defeito comum: botões e passos − e + acima de um gráfico, com parágrafo emb
 _Refazer inteiro_
 - [x] (30/12, conferido no navegador) Bioquímica: água, tampões e aminoácidos
 - [x] (30/12, conferido no navegador) Físico-Química: potencial químico e fases puras
-- [ ] Bioquímica: estrutura de proteínas (idem)
+- [x] (30/12, conferido no navegador) Bioquímica: estrutura de proteínas
 - [ ] Química Geral: mol e estequiometria (tabelas, barras e quadrados; só a âncora tem partículas)
 - [ ] Físico-Química: primeira lei e termoquímica (o trabalho não tem pistão, só botões e gráfico)
 - [ ] Físico-Química: gases reais (gráficos com botões; barras de Zc)
