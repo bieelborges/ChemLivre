@@ -1,6 +1,6 @@
 # Ponto de parada — Chem Livre
 
-> Atualizado em 29/12/2026. Só o estado atual e o próximo passo (≤ 30 linhas, ≤ 3 KB). Histórico: `docs/arquivo/planos/ponto-de-parada-ate-2026-12-26.md`.
+> Atualizado em 30/12/2026. Só o estado atual e o próximo passo (≤ 30 linhas, ≤ 3 KB). Histórico: `docs/arquivo/planos/ponto-de-parada-ate-2026-12-26.md`.
 
 ## Estado atual
 - Site no ar em https://chemlivre.com.br; inauguração em 01/01/2027.
@@ -10,6 +10,7 @@
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
 - Conta: no ar desde 30/12 (banco, chaves, publicação e e-mails). Falta o teste do Gabriel com uma conta real (`docs/planos/SUPABASE.md`).
+- Questões de diagrama (43): fichas no lugar da caixa de seleção (30/12).
 - Biblioteca: estante virtual pronta e ligada às referências dos módulos e à trilha por ementa.
 - Busca do site pronta (28/12), barra lateral e índices das trilhas e do laboratório refeitos. Auditoria de UX só no fim de todas as tarefas.
 - Ilustrações aprovadas: aproveitadas em 28/12 (vidrarias em 12 figuras e quatro esquemas de Inorgânica); as demais repetem figuras interativas que já existem. Pictogramas GHS só os oficiais.
@@ -18,4 +19,4 @@
 
 ## Próximo passo exato
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Módulos das trilhas: todos construídos em 29/12, um commit local cada. Faltam a conferência com os estudantes e a auditoria de UX final. Último push: 29/12 (`9e6092d`); os próximos dependem do OK do Gabriel.
+- Módulos das trilhas: todos construídos em 29/12, um commit local cada. Faltam a conferência com os estudantes e a auditoria de UX final. Último push: 30/12 (`477941d`); os próximos dependem do OK do Gabriel.

@@ -20,7 +20,7 @@ export function questaoEmHtml({ id, data: d }: Pick<CollectionEntry<'questoes'>,
           }
         : d.tipo === 'slider'
           ? { tipo: d.tipo, min: d.min, max: d.max, passo: d.passo, unidade: d.unidade, resposta: d.resposta, tolerancia: d.tolerancia }
-          : { tipo: d.tipo, lacunas: d.lacunas.map((l, k) => ({ rotulo: comFormulas(l.rotulo), opcoes: ordenarOpcoes(l.opcoes, `${id}-${k}`), correta: l.correta })) };
+          : { tipo: d.tipo, lacunas: d.lacunas.map((l, k) => ({ rotulo: comFormulas(l.rotulo), opcoes: ordenarOpcoes(l.opcoes, `${id}-${k}`).map((o) => ({ valor: o, html: comFormulas(o) })), correta: l.correta })) };
   const referencia = d.fonte.tipo !== 'autoral' && d.fonte.tipo !== 'exemplo' ? ` · ${d.fonte.referencia}` : '';
   const legenda = `${ROTULOS[d.fonte.tipo]}${referencia}${d.fonte.dados ? ` · Dados: ${d.fonte.dados}` : ''}`;
   return { html, detalhes, legenda };

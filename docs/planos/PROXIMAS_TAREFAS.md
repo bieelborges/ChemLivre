@@ -96,7 +96,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [ ] Seleções de mestrado e mais concursos, uma banca por vez (depois de o Gabriel conferir a página)
 
 **Depois da inauguração: questões e revisão** (`docs/briefings/plataforma-revisao-e-questoes.md`)
-- [ ] Questões do tipo diagrama (43): trocar o `<select>` por fichas, para seguir a regra de nada de formulário
+- [x] (30/12, conferido no navegador) Questões do tipo diagrama (43): fichas que se tocam ou se arrastam até a lacuna, no lugar do `<select>`; as fórmulas das opções agora aparecem desenhadas
 - [ ] Dica socrática como primeiro passo das dicas
 - [ ] Questões dos tipos `flashcard` e `lacuna`
 - [ ] Caderno de erros / "Minha revisão" em `/progresso`: só o espaçamento 1, 3, 7 e 14 dias, sobre as respostas já guardadas

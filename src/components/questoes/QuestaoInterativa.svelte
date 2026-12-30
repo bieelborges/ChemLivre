@@ -15,7 +15,7 @@
     | { tipo: 'multipla'; alternativas: Alt[] }
     | { tipo: 'arrastar'; itens: Item[]; alvos: Item[]; resposta: Record<string, string>; respostasEquivalentes?: Record<string, string>[] }
     | { tipo: 'slider'; min: number; max: number; passo: number; unidade: string; resposta: number; tolerancia: number }
-    | { tipo: 'diagrama'; lacunas: { rotulo: string; opcoes: string[]; correta: string }[] };
+    | { tipo: 'diagrama'; lacunas: { rotulo: string; opcoes: { valor: string; html: string }[]; correta: string }[] };
 
   interface Props {
     id: string;
@@ -84,6 +84,38 @@
   // ---------- diagrama (lacunas) ----------
   // svelte-ignore state_referenced_locally
   let preenchido = $state<string[]>(detalhes.tipo === 'diagrama' ? detalhes.lacunas.map(() => '') : []);
+  let arraste = $state<{ k: number; valor: string; x0: number; y0: number; dx: number; dy: number } | null>(null);
+  let vagas = $state<HTMLElement[]>([]);
+  let acabouDeArrastar = false; // o navegador dispara um clique depois de soltar: esse não conta
+  function preencher(k: number, v: string) {
+    preenchido[k] = v;
+    resultado = null;
+  }
+  function pegar(e: PointerEvent, k: number, valor: string) {
+    acabouDeArrastar = false;
+    if (e.pointerType === 'touch' || e.button !== 0) return; // no celular, tocar basta e a página continua rolando
+    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    arraste = { k, valor, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0 };
+  }
+  function mover(e: PointerEvent) {
+    if (!arraste) return;
+    arraste.dx = e.clientX - arraste.x0;
+    arraste.dy = e.clientY - arraste.y0;
+    if (Math.hypot(arraste.dx, arraste.dy) > 6) acabouDeArrastar = true;
+  }
+  function sobreVaga(x: number, y: number, k: number) {
+    const c = vagas[k]?.getBoundingClientRect();
+    const folga = 16;
+    return !!c && x > c.left - folga && x < c.right + folga && y > c.top - folga && y < c.bottom + folga;
+  }
+  function largar(e: PointerEvent) {
+    if (arraste && acabouDeArrastar && sobreVaga(e.clientX, e.clientY, arraste.k)) preencher(arraste.k, arraste.valor);
+    arraste = null;
+  }
+  function tocarFicha(k: number, valor: string) {
+    if (acabouDeArrastar) acabouDeArrastar = false;
+    else preencher(k, preenchido[k] === valor ? '' : valor);
+  }
 
   // ---------- verificar ----------
   function verificar() {
@@ -205,15 +237,37 @@
 
   <!-- PREENCHER DIAGRAMA -->
   {:else}
+    <p class="legenda">Toque na ficha que completa cada lacuna, ou arraste-a até lá com o mouse. Tocar de novo tira a ficha.</p>
     <div class="lacunas">
       {#each detalhes.lacunas as l, k}
-        <label class="lacuna" class:errada={resultado === 'errado' && preenchido[k] !== l.correta}>
-          <span>{@html l.rotulo}</span>
-          <select bind:value={preenchido[k]} onchange={() => (resultado = null)}>
-            <option value="" disabled>escolha…</option>
-            {#each l.opcoes as o}<option value={o}>{o}</option>{/each}
-          </select>
-        </label>
+        {@const posta = l.opcoes.find((o) => o.valor === preenchido[k])}
+        <div class="lacuna" class:errada={resultado === 'errado' && preenchido[k] !== l.correta} role="group" aria-labelledby={`lac-${id}-${k}`}>
+          <div class="frase">
+            <span id={`lac-${id}-${k}`}>{@html l.rotulo}</span>
+            <span class="vaga" class:cheia={posta} class:alvo-ativo={arraste?.k === k} bind:this={vagas[k]}>
+              {#if posta}{@html posta.html}{:else}<span class="so-leitor">lacuna vazia</span>{/if}
+            </span>
+          </div>
+          <div class="opcoes">
+            {#each l.opcoes as o}
+              {@const indo = arraste?.k === k && arraste.valor === o.valor}
+              <button
+                type="button"
+                class="ficha opcao"
+                class:usada={preenchido[k] === o.valor}
+                class:indo
+                style:transform={indo && arraste ? `translate(${arraste.dx}px, ${arraste.dy}px)` : undefined}
+                aria-pressed={preenchido[k] === o.valor}
+                aria-label={o.html.includes('katex') ? rotuloPlano(o.html) : undefined}
+                onpointerdown={(e) => pegar(e, k, o.valor)}
+                onpointermove={mover}
+                onpointerup={largar}
+                onpointercancel={() => (arraste = null)}
+                onclick={() => tocarFicha(k, o.valor)}
+              >{@html o.html}</button>
+            {/each}
+          </div>
+        </div>
       {/each}
     </div>
   {/if}
@@ -252,9 +306,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr); /* uma lacuna com texto longo não alarga o cartão no celular */
     gap: var(--espaco-3);
-  }
-  .q :global(select) {
-    max-width: 100%;
   }
   /* equação de reação longa no enunciado (ex.: \ce{[Cu(H2O)6]^2+ + 4 NH3 <=> ...}): rola dentro do cartão em vez de alargar a página */
   .q :global(.katex-display),
@@ -342,7 +393,7 @@
     cursor: pointer;
   }
   .ficha.errada,
-  .lacuna.errada select {
+  .lacuna.errada .vaga {
     outline: var(--contorno-foco) solid var(--erro);
   }
   .slider {
@@ -364,28 +415,61 @@
   }
   .lacunas {
     display: grid;
-    gap: var(--espaco-2);
-  }
-  .lacuna > span {
-    min-width: 0;
-    max-width: 100%;
-    overflow-x: auto; /* fórmula longa rola dentro da lacuna em vez de alargar a página */
+    gap: var(--espaco-3);
   }
   .lacuna {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espaco-2);
+    padding-bottom: var(--espaco-3);
+    border-bottom: var(--borda-fina) solid var(--borda);
+  }
+  .frase,
+  .opcoes {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: var(--espaco-2);
   }
-  select {
+  .frase > span {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto; /* fórmula longa rola dentro da lacuna em vez de alargar a página */
+    overflow-y: hidden;
+  }
+  .frase > .vaga {
+    display: inline-flex;
+    align-items: center;
+    min-width: min(100%, calc(var(--espaco-6) * 2));
     min-height: var(--altura-toque);
-    padding: 0 var(--espaco-3);
-    border: var(--borda-fina) solid var(--borda);
+    padding: var(--espaco-1) var(--espaco-3);
+    border: var(--borda-fina) dashed var(--texto-secundario);
     border-radius: var(--raio-sm);
-    background: var(--superficie);
-    color: var(--texto);
-    font: inherit;
+  }
+  .vaga.cheia {
+    border-style: solid;
+    border-color: var(--destaque);
+    background: var(--destaque-suave);
+    color: var(--destaque-texto);
+  }
+  .vaga.alvo-ativo {
+    outline: var(--contorno-foco) solid var(--destaque);
+  }
+  .ficha.opcao {
+    max-width: 100%;
+    border-radius: var(--raio-sm);
+    text-align: left;
+    user-select: none;
+  }
+  .ficha.usada {
+    border-style: dashed;
+    border-color: var(--destaque);
+    color: var(--texto-secundario);
+  }
+  .ficha.indo {
+    position: relative;
+    z-index: 2;
+    cursor: grabbing;
   }
   .acoes {
     display: flex;
