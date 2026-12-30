@@ -13,87 +13,91 @@ formato: visual
   Seções 1.1–1.2 (p. 4–9): faixa do contrato.
   Números: src/data/fisico-quimica-01-gases-reais.json. Modelo: src/lib/fisico-quimica-01-gases-reais.ts (a cúbica e a construção de Maxwell são calculadas, não copiadas).
   DECISÕES: (1) cria a trilha "fisico-quimica"; cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Adotei a e b da Tab. 1.6 para o CO₂ (3,610 e 4,29); o Exemplo 1.4 usa 3,592 e 4,267, e os dois são testados.
-  (4) O contrato propunha um simulador de partículas 2D; aqui a cena 5 mostra as duas esferas e as barras de pressão, e o simulador fica para depois. (5) p_c da amônia conferido (111,3 atm na Tab. 1.5, confirmado por Z_c e CRC 84ª ed., p. 6-51); Moore vol. 1: sem fonte conferida (ausente no acervo; arquivo de Moore disponível é apenas o vol. 2).
+  (4) O contrato propunha um simulador de partículas 2D, que fica para depois. (5) p_c da amônia conferido (111,3 atm na Tab. 1.5, confirmado por Z_c e CRC 84ª ed., p. 6-51); Moore vol. 1: sem fonte conferida (ausente no acervo; arquivo de Moore disponível é apenas o vol. 2).
   (6) Páginas exatas conferidas no texto: Seção 1.3 em p. 14–17; constantes críticas por vdW (Eqs. 1.22–1.23) em p. 20–21.
+  Refeito em 30/12/2026 por manipulação direta.
 */}
 
-import SuperficieVanDerWaals from '../../components/fisico-quimica-01-gases-reais/SuperficieVanDerWaals.svelte';
-import CalculadorVm from '../../components/fisico-quimica-01-gases-reais/CalculadorVm.svelte';
-import CurvaZ from '../../components/fisico-quimica-01-gases-reais/CurvaZ.svelte';
-import AtracaoERepulsao from '../../components/fisico-quimica-01-gases-reais/AtracaoERepulsao.svelte';
-import PontoCriticoMaxwell from '../../components/fisico-quimica-01-gases-reais/PontoCriticoMaxwell.svelte';
-import CompararZc from '../../components/fisico-quimica-01-gases-reais/CompararZc.svelte';
+import PrensaDupla from '../../components/fisico-quimica-01-gases-reais/PrensaDupla.svelte';
+import VizinhoMaisPerto from '../../components/fisico-quimica-01-gases-reais/VizinhoMaisPerto.svelte';
+import CaboDeGuerra from '../../components/fisico-quimica-01-gases-reais/CaboDeGuerra.svelte';
+import GangorraDeBoyle from '../../components/fisico-quimica-01-gases-reais/GangorraDeBoyle.svelte';
+import VolumeProibido from '../../components/fisico-quimica-01-gases-reais/VolumeProibido.svelte';
+import MeniscoQueSome from '../../components/fisico-quimica-01-gases-reais/MeniscoQueSome.svelte';
+import EsticarAFolha from '../../components/fisico-quimica-01-gases-reais/EsticarAFolha.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
-<Cena id="visao" titulo="Isotermas reais e o colapso em variáveis reduzidas" ancora>
-  <SuperficieVanDerWaals
+<Cena id="visao" titulo="O gás real e o ideal sob a mesma pressão" ancora>
+  <PrensaDupla
     client:visible
-    descricao="Fichas no alto escolhem o gás (Ar, N₂, CH₄, CO₂ ou H₂O) e a vista (unidades reais ou variáveis reduzidas); o termômetro ao lado tem marcas tocáveis de 1,0 a 3,0 T/Tc. Em unidades reais, à esquerda a isoterma p × Vm (com o ideal tracejado) e à direita Z × p; antes de ver, preveja se o vale de Z < 1 fica mais fundo com a × 1,5. Em variáveis reduzidas as curvas dos cinco gases coincidem."
+    descricao="Dois cilindros lado a lado, um com 1 mol de gás carbônico e outro com 1 mol de gás ideal, ligados ao mesmo manômetro. O êmbolo do gás carbônico se arrasta, e o do ideal vai para o volume que teria naquela pressão. Um termômetro que se arrasta muda a temperatura dos dois. O fator Z aparece em cima."
   />
   <Legenda>
-    Um gás real segue <Termo id="equacao-de-van-der-waals">van der Waals</Termo> melhor do que o <Termo id="gas-ideal">gás ideal</Termo>. Em variáveis reduzidas (dividir por p<sub>c</sub>, V<sub>c</sub>, T<sub>c</sub>) as curvas se sobrepõem: é o <Termo id="principio-dos-estados-correspondentes">princípio dos estados correspondentes</Termo>.
+    Aperte o CO₂ e compare com o <Termo id="gas-ideal">gás ideal</Termo>. O real ocupa menos quando as moléculas se atraem e mais quando ficam sem espaço. A <Termo id="equacao-de-van-der-waals">equação de van der Waals</Termo> descreve os dois casos.
   </Legenda>
   <EntendaMelhor titulo="Como ler a figura">
-    **Escolhas.** O gás dá a e b (Atkins, Tab. 1.6, p. 992); T = T<sub>r</sub>·T<sub>c</sub> usa a T<sub>c</sub> que o próprio modelo calcula (8a/27Rb), não a experimental.
+    **Volumes.** O do CO₂ vem de van der Waals com a e b da Tab. 1.6 *(Atkins, p. 992)*; o do ideal é RT/p, na pressão do manômetro. Z é a razão entre os dois.
 
-    **Cuidado.** No modo reduzido os pontos mostram o Z<sub>c</sub> real de cada gás (Tab. 1.5, p. 991): o colapso é exato no modelo e só aproximado na natureza.
+    **Cuidado.** As moléculas estão muito ampliadas, e a escala do manômetro é logarítmica. A figura fica acima da temperatura crítica, para o CO₂ não virar líquido.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="ideal" titulo="Do gás ideal ao real: um volume molar">
-  <CalculadorVm
+<Cena id="ideal" titulo="Longe do vizinho, todo gás é ideal">
+  <VizinhoMaisPerto
     client:visible
-    descricao="Fichas escolhem o gás (CO₂, Ar, N₂ ou CH₄); arraste o pistão do cilindro para 500, 100, 10 ou 1 atm e toque numa marca do termômetro (300, 500 ou 800 K). Duas barras comparam o volume molar ideal com o de van der Waals, que fica oculto até você prever se é menor, igual ou maior."
+    descricao="Janela de 8 nanômetros cheia de moléculas de argônio, com tamanhos e distâncias na mesma escala. Uma alça de pressão, de 1 a 800 atmosferas, aproxima as moléculas; o texto diz a quantos diâmetros está o vizinho e compara o volume molar com o do gás ideal."
   />
   <Legenda>
-    Em pressão baixa os dois volumes coincidem. Em pressão alta o real se afasta: menor se a atração vence, maior se o <Termo id="volume-excluido">volume excluído</Termo> vence.
+    Aumente a pressão e meça a distância ao vizinho. De longe, os dois volumes molares coincidem. De perto, entram a atração e o <Termo id="volume-excluido">volume excluído</Termo>.
   </Legenda>
   <EntendaMelhor titulo="O exemplo do livro">
-    **Exemplo 1.4.** CO₂ a 500 K e 100 atm: V<sub>m</sub> ideal 0,410 dm³/mol e de vdW 0,366 dm³/mol; com a = 3,592 e b = 4,267×10⁻² *(Atkins, p. 19, conferido)*. Com a e b da Tab. 1.6 o resultado muda pouco (a tela usa a tabela).
+    **A janela.** A distância é a média, (V<sub>m</sub>/N<sub>A</sub>)<sup>1/3</sup>, e o diâmetro sai de b (Justificativa 1.1, p. 18). A figura mostra uma camada só.
+
+    **Exemplo 1.4.** CO₂ a 500 K e 100 atm: V<sub>m</sub> ideal 0,410 dm³/mol e de vdW 0,366 dm³/mol; com a = 3,592 e b = 4,267×10⁻² *(Atkins, p. 19, conferido)*. Com a e b da Tab. 1.6, usados no site, o resultado muda pouco.
 
     **Self-test 1.5.** Argônio a 373,15 K e 100 atm: 0,298 dm³/mol *(p. 19)*. R = 8,31447 J K⁻¹ mol⁻¹ e 1 atm = 101 325 Pa.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="compressibilidade" titulo="Z: o placar entre atração e repulsão">
-  <CurvaZ
+<Cena id="compressibilidade" titulo="Z: cabo de guerra entre atração e tamanho">
+  <CaboDeGuerra
     client:visible
-    modo="z"
-    descricao="Fichas escolhem o gás e o termômetro ao lado tem quatro marcas (0,8 a 3 Tc). O gráfico mostra Z contra a pressão, com a reta Z = 1 do gás ideal; a curva só aparece depois de você prever, no próprio desenho, se Z fica menor, igual ou maior que 1 na pressão mais alta."
+    descricao="Um nó desliza por um gráfico de Z contra pressão e deixa a curva desenhada. Uma seta para baixo mostra a atração e outra para cima o tamanho das moléculas, com espessura proporcional. Um termômetro muda a temperatura e guarda a curva anterior. Um botão troca entre gás carbônico, metano e hidrogênio."
   />
   <Legenda>
-    O <Termo id="fator-de-compressibilidade">fator Z</Termo> vale 1 para o ideal. Começa descendo (atração) e, em pressões altas, sobe (repulsão). A temperatura alta apaga o vale.
+    Arraste o nó. O <Termo id="fator-de-compressibilidade">fator Z</Termo> desce enquanto a atração vence e sobe quando o tamanho manda. Esquente e compare os vales.
   </Legenda>
   <EntendaMelhor titulo="Convenções e limites">
-    **Definição.** Z = pV<sub>m</sub>/RT. Z &lt; 1: o gás é mais compressível que o ideal; Z &gt; 1, menos *(Atkins, Seção 1.3, p. 14–17)*.
+    **Definição.** Z = pV<sub>m</sub>/RT. Z &lt; 1: o gás é mais compressível que o ideal; Z &gt; 1, menos *(Atkins, Seção 1.3, p. 14–17)*. As setas são as duas parcelas de van der Waals: b/(V<sub>m</sub> − b) para cima e a/RTV<sub>m</sub> para baixo.
 
     **Abaixo de T<sub>c</sub>.** A curva para na pressão de vapor, porque ali o gás condensa; veja a cena 6.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="virial" titulo="Virial e temperatura de Boyle">
-  <CurvaZ
+<Cena id="virial" titulo="A gangorra de Boyle">
+  <GangorraDeBoyle
     client:visible
-    modo="virial"
-    descricao="Fichas escolhem o gás e o termômetro traz as temperaturas tabeladas. À esquerda, Z × p de van der Waals e do virial truncado em B(T); à direita, B contra T com os pontos de Atkins e a temperatura de Boyle."
+    descricao="Gangorra com dois sacos: o da atração, que encolhe quando o gás esquenta, e o do tamanho das moléculas, que não muda. Um termômetro se arrasta até a tábua ficar nivelada, na temperatura de Boyle. Um pequeno gráfico mostra a inclinação inicial de Z. Um botão troca entre argônio, nitrogênio e hélio."
   />
   <Legenda>
-    A <Termo id="equacao-virial">equação virial</Termo> escreve Z = 1 + B/V<sub>m</sub> + …. B muda de negativo para positivo na <Termo id="temperatura-de-boyle">temperatura de Boyle</Termo>, onde o gás parece ideal por uma faixa maior de pressões.
+    A <Termo id="equacao-virial">equação virial</Termo> escreve Z = 1 + B/V<sub>m</sub> + …. Esquente até nivelar: B = 0 na <Termo id="temperatura-de-boyle">temperatura de Boyle</Termo>, e o gás parece ideal por uma faixa maior de pressões.
   </Legenda>
   <EntendaMelhor titulo="Os números">
     **Tabela 1.4.** Argônio: B = −187,0; −21,7; −4,2 e +11,9 cm³/mol a 100, 273, 373 e 600 K. Hélio: T<sub>B</sub> = 22,64 K *(Atkins, p. 991, conferida)*.
+
+    **A gangorra.** É só uma imagem da conta b − a/RT: a área de cada saco é proporcional à parcela, não a um peso real.
 
     **Van der Waals.** No limite de baixa densidade, B = b − a/RT, que anula em T = a/Rb ≈ 509 K para o argônio, contra 411,5 K medidos: o modelo acerta a forma, não o valor.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="vdw" titulo="Volume excluído e atração">
-  <AtracaoERepulsao
+<Cena id="vdw" titulo="De onde saem o b e o a">
+  <VolumeProibido
     client:visible
-    descricao="Fichas escolhem o gás (Ar, CO₂ ou H₂O); arraste o pistão para Vm de 1,5 b a 30 b e toque numa marca do termômetro (200, 300 ou 600 K). Duas moléculas com o volume excluído tracejado; preveja no desenho se a pressão fica abaixo, igual ou acima da ideal e veja as barras dos termos ideal, repulsivo e atrativo."
+    descricao="À esquerda, uma molécula que se arrasta em volta de outra, sempre encostada, pinta a zona em que o seu centro não entra, um círculo de raio igual a duas vezes o da molécula. À direita, pares de moléculas se arrastam para junto de uma parede, e linhas tracejadas contam os puxões: 1, 4, 9, 16 e 25."
   />
   <Legenda>
-    Duas correções ao ideal: o <Termo id="volume-excluido">volume excluído</Termo> (b) aumenta a pressão; a atração (a) a diminui, em proporção a 1/V<sub>m</sub>². Cada uma vence numa condição diferente.
+    Dê a volta e junte pares. O <Termo id="volume-excluido">volume excluído</Termo> (b) aumenta a pressão; a atração (a) a diminui, em proporção a 1/V<sub>m</sub>².
   </Legenda>
   <EntendaMelhor titulo="De onde vêm a e b">
     **Justificativa 1.1.** Esferas duras de raio r vetam cerca de 4 vezes o próprio volume por molécula; daí b ≈ 4·V<sub>molécula</sub>·N<sub>A</sub> *(Atkins, p. 18, conferida)*. Para o argônio isso dá um raio de cerca de 150 pm.
@@ -102,20 +106,22 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="critico" titulo="Ponto crítico, Maxwell e Z crítico">
-  <PontoCriticoMaxwell
+<Cena id="critico" titulo="O menisco que some e a folha que estica">
+  <MeniscoQueSome
     client:visible
-    descricao="Fichas escolhem o gás (Ar, CO₂ ou H₂O). A isoterma em 0,8 Tc mostra o patamar de condensação e as duas áreas iguais de Maxwell; preveja no desenho se o patamar fica mais curto, igual ou mais longo em 0,99 Tc. Depois, o termômetro ao lado (0,80 a 0,99 Tc) troca a isoterma."
+    descricao="Cilindro com 1 mol de gás carbônico, êmbolo e termômetro que se arrastam. Ao apertar o vapor aparece líquido com menisco e a pressão para de subir. Ao esquentar, o menisco some no ponto crítico. Um gráfico de pressão por volume mostra a isoterma cortando a cúpula onde líquido e vapor convivem."
   />
-  <CompararZc
+  <EsticarAFolha
     client:visible
-    descricao="Nove barras horizontais mostram o fator Z crítico medido de nove gases, de 0,227 (água) a 0,308 (oxigênio), com uma linha vertical em 0,375, o valor previsto por van der Waals. Tocar uma barra mostra o valor e o desvio."
+    descricao="Três isotermas do gás carbônico num gráfico de pressão por volume e, sobre elas, uma folha transparente com as isotermas de outro gás. O canto da folha se puxa para esticar ou encolher a largura e a altura até as curvas coincidirem; os fatores são as razões dos volumes e das pressões críticas. Um botão troca entre argônio, água e nitrogênio."
   />
   <Legenda>
-    No <Termo id="ponto-critico">ponto crítico</Termo> o patamar de condensação encolhe a um ponto. Van der Waals dá V<sub>c</sub> = 3b e Z<sub>c</sub> = 3/8 para qualquer gás; a medida fica entre 0,23 e 0,31.
+    No <Termo id="ponto-critico">ponto crítico</Termo> líquido e vapor se igualam. Medidas pelos valores críticos, as curvas de todos os gases quase coincidem: é o <Termo id="principio-dos-estados-correspondentes">princípio dos estados correspondentes</Termo>.
   </Legenda>
   <EntendaMelhor titulo="Constantes críticas">
     **Equações.** V<sub>c</sub> = 3b, T<sub>c</sub> = 8a/27Rb, p<sub>c</sub> = a/27b² *(Atkins, Seção 1.4, Eqs. 1.22–1.23, p. 20–21)*; os valores medidos estão na Tab. 1.5 *(p. 991, conferida)*.
+
+    **Z crítico.** O modelo dá Z<sub>c</sub> = 3/8 = 0,375 para todos os gases. Os medidos vão de 0,227 (água) a 0,308 (oxigênio) *(Tab. 1.5, p. 991)*: a folha encaixa exatamente no modelo e só de perto na natureza.
 
     **Maxwell.** A pressão do patamar é a que iguala as duas áreas; o código resolve isso numericamente. Para o CO₂ vdW dá T<sub>c</sub> ≈ 304 K, e p<sub>c</sub> ≈ 72,6 atm, perto dos medidos (304,2 K e 72,85 atm); já V<sub>c</sub> = 3b sai 129 cm³/mol contra 94 medidos.
   </EntendaMelhor>
