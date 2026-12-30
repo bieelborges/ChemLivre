@@ -91,7 +91,7 @@ _Refazer inteiro_
 - [x] (30/12, conferido no navegador) Bioquímica: água, tampões e aminoácidos
 - [x] (30/12, conferido no navegador) Físico-Química: potencial químico e fases puras
 - [x] (30/12, conferido no navegador) Bioquímica: estrutura de proteínas
-- [ ] Química Geral: mol e estequiometria (tabelas, barras e quadrados; só a âncora tem partículas)
+- [x] (30/12, conferido no navegador) Química Geral: mol e estequiometria
 - [ ] Físico-Química: primeira lei e termoquímica (o trabalho não tem pistão, só botões e gráfico)
 - [ ] Físico-Química: gases reais (gráficos com botões; barras de Zc)
 - [ ] Analítica: volumetria ácido-base (sem bureta para manipular)

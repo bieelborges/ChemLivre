@@ -19,40 +19,41 @@ formato: visual
   DECISÕES: (1) cor de área (acidos) emprestada, a definir pelo Gabriel. (2) Sem TeX no MDX: fórmulas em Unicode.
   (3) Na âncora, cada partícula vale 0,1 mol (escala didática); o desenho não está em proporção real. (4) Nomenclatura fica para a trilha Inorgânica.
   (5) Exemplos numéricos (massas, rendimentos, pureza) são nossos.
+  Refeito em 30/12/2026 por manipulação direta.
 */}
 
-import BancadaLimitanteParticulas from '../../components/quimica-geral-02-mol-e-estequiometria/BancadaLimitanteParticulas.svelte';
-import BalanceamentoAtomos from '../../components/quimica-geral-02-mol-e-estequiometria/BalanceamentoAtomos.svelte';
-import ComparadorUmMol from '../../components/quimica-geral-02-mol-e-estequiometria/ComparadorUmMol.svelte';
-import DecodificadorFormulaEmpirica from '../../components/quimica-geral-02-mol-e-estequiometria/DecodificadorFormulaEmpirica.svelte';
-import CadeiaDeConversao from '../../components/quimica-geral-02-mol-e-estequiometria/CadeiaDeConversao.svelte';
-import RendimentoReal from '../../components/quimica-geral-02-mol-e-estequiometria/RendimentoReal.svelte';
+import ReatorDeMoleculas from '../../components/quimica-geral-02-mol-e-estequiometria/ReatorDeMoleculas.svelte';
+import BalancaDeAtomos from '../../components/quimica-geral-02-mol-e-estequiometria/BalancaDeAtomos.svelte';
+import PesarUmMol from '../../components/quimica-geral-02-mol-e-estequiometria/PesarUmMol.svelte';
+import MedidaComum from '../../components/quimica-geral-02-mol-e-estequiometria/MedidaComum.svelte';
+import DeGramasAGramas from '../../components/quimica-geral-02-mol-e-estequiometria/DeGramasAGramas.svelte';
+import RasparOFrasco from '../../components/quimica-geral-02-mol-e-estequiometria/RasparOFrasco.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
 <Cena id="limitante" titulo="Quem acaba primeiro decide quanto se forma" ancora>
-  <BancadaLimitanteParticulas
+  <ReatorDeMoleculas
     client:visible
-    descricao="Cinco botões escolhem a reação. Dois pares de botões, mais e menos, mudam o número de partículas dos dois reagentes; cada partícula vale 0,1 mol e a massa em gramas aparece ao lado. Dois painéis mostram as partículas antes e depois da reação: círculo cheio e círculo vazio são os reagentes, quadrado e losango os produtos. Um quadro diz qual reagente limita e o que sobra. Quatro botões de rendimento real comparam as barras de produto teórico e obtido."
+    descricao="Dois cilindros de gás e um reator. Moléculas se arrastam dos cilindros para o reator; cada uma vale 0,1 mol, e a massa aparece embaixo do cilindro. Uma bandeira se finca no gás que o aluno acha que acaba primeiro, e uma faísca levada ao reator faz os átomos trocarem de par. Ficam os produtos e as moléculas que sobraram. Um botão troca entre amônia, água e queima do propano."
   />
   <Legenda>
-    O <Termo id="reagente-limitante">reagente limitante</Termo> se esgota primeiro e fixa o produto possível. O que sobra do outro é excesso. Mude as quantidades e veja o painel "depois".
+    Encha o reator, finque a bandeira e solte a faísca. O <Termo id="reagente-limitante">reagente limitante</Termo> acaba primeiro e fixa quanto produto se forma; o que sobra do outro é excesso.
   </Legenda>
   <EntendaMelhor titulo="Como achar o limitante e o excesso">
     **Regra.** Divida a quantidade em mols de cada reagente pelo seu coeficiente; o menor quociente indica o limitante *(Rus1, Seção 2.7, p. 91–101)*. No exemplo de 3,65 g de H₂ com 26,7 g de O₂, o O₂ limita *(p. 100)*.
 
-    **Excesso.** O reagente em excesso é o que sobra depois de gastar o necessário para o limitante. O painel mostra as sobras em partículas inteiras e em gramas.
+    **Excesso.** O reagente em excesso é o que sobra depois de gastar o necessário para o limitante. A figura mostra as sobras em mols e em gramas.
 
     **Escala.** Uma partícula vale 0,1 mol só para caber na tela; moléculas reais são incontáveis a olho nu e o desenho não está em proporção.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="leis-ponderais" titulo="Por que toda equação precisa ser balanceada">
-  <BalanceamentoAtomos
+<Cena id="leis-ponderais" titulo="A balança só para com os mesmos átomos">
+  <BalancaDeAtomos
     client:visible
-    descricao="Cinco botões escolhem a reação. Para cada substância há um par de botões, menos e mais, que muda o coeficiente de 1 a 9. A equação aparece escrita e uma tabela conta os átomos de cada elemento nos dois lados, marcando igual ou diferente. Uma frase avisa quando a equação está balanceada."
+    descricao="Balança de dois pratos, com reagentes à esquerda e produtos à direita. Moléculas inteiras se arrastam do estoque para o prato, e o braço pende pelas massas reais. No meio, a contagem de cada elemento dos dois lados. A equação escrita em cima muda junto, e a balança para na horizontal quando os átomos se igualam. Um botão troca entre quatro reações."
   />
   <Legenda>
-    Na transformação química os átomos só se rearranjam: a <Termo id="lei-da-conservacao-das-massas">conservação das massas</Termo> exige o mesmo número de átomos dos dois lados. Ajuste os coeficientes, nunca as fórmulas.
+    Ponha moléculas inteiras até a balança parar. A <Termo id="lei-da-conservacao-das-massas">conservação das massas</Termo> pede os mesmos átomos dos dois lados. Mudam os coeficientes, nunca as fórmulas.
   </Legenda>
   <EntendaMelhor titulo="Conservação, proporções definidas e balanceamento">
     **Conservação.** A massa total antes e depois é a mesma, pois nenhum átomo se perde *(Rus1, Seção 2.6, p. 88–90)*.
@@ -63,13 +64,13 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="mol-e-avogadro" titulo="Um mol: sempre a mesma contagem, nunca a mesma massa">
-  <ComparadorUmMol
+<Cena id="mol-e-avogadro" titulo="Um mol na balança">
+  <PesarUmMol
     client:visible
-    descricao="Cinco cartões com cubos de tamanhos diferentes: ferro, cobre, água, sal de cozinha e açúcar. A aresta de cada cubo é proporcional ao volume de 1 mol da substância. Ao tocar um cartão, um quadro mostra a massa em gramas, o volume em centímetros cúbicos e a densidade usada. Acima, a nota lembra que todos têm 6,02214076 vezes 10 elevado a 23 entidades."
+    descricao="Balança de cozinha com um cubo de água. O canto do cubo se puxa para aumentar a quantidade; o visor mostra a massa e um contador mostra o número de entidades, que trava em 1 mol. Cubos de ferro, cobre, sal e açúcar esperam na prateleira e se arrastam à balança. Os cubos de 1 mol já feitos ficam na prateleira, em escala, com as suas massas."
   />
   <Legenda>
-    Um mol tem sempre 6,02214076 × 10²³ entidades, a <Termo id="constante-de-avogadro-e-mol">constante de Avogadro</Termo>. A <Termo id="massa-molar">massa molar</Termo> é o que muda de uma substância para outra.
+    Puxe o canto até 1 mol e troque o cubo. A contagem é sempre a mesma, a <Termo id="constante-de-avogadro-e-mol">constante de Avogadro</Termo>. O que muda é a <Termo id="massa-molar">massa molar</Termo>.
   </Legenda>
   <EntendaMelhor titulo="Massa atômica, massa molar e o valor de N_A">
     **Em u e em g mol⁻¹.** A <Termo id="unidade-de-massa-atomica">massa atômica</Termo> (u) de um átomo ou molécula tem o mesmo número que a massa molar em g mol⁻¹ *(Rus1, Seções 2.3 e 2.4, p. 73–81)*. As massas atômicas do site vêm do CRC, 84ª ed., p. 1-12 a 1-14.
@@ -80,30 +81,30 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="formula-empirica" titulo="Da análise elementar à fórmula molecular">
-  <DecodificadorFormulaEmpirica
+<Cena id="formula-empirica" titulo="Da análise à fórmula">
+  <MedidaComum
     client:visible
-    descricao="Quatro botões escolhem o composto: clorofórmio, ácido butírico, glicose e benzeno. Cinco botões de passo mostram, numa tabela por elemento, a porcentagem em massa, os mols em 100 gramas, a razão após dividir pelo menor valor, a fórmula empírica e a fórmula molecular. Uma frase abaixo explica cada passo."
+    descricao="Varas coloridas mostram a massa de cada elemento em 100 gramas de um composto. Um contador arrastado até elas troca as massas por mols. Uma medida de tamanho ajustável marca as varas, e o aluno a estica até caber um número inteiro de vezes em todas: é a fórmula empírica. Blocos com essa fórmula se empilham numa balança até a massa molar medida, que dá a fórmula molecular."
   />
   <Legenda>
-    A análise dá porcentagens; os mols relativos dão a proporção dos átomos. A <Termo id="formula-empirica-e-molecular">fórmula empírica</Termo> é a menor razão inteira, e a massa molar medida revela a molecular.
+    Troque gramas por mols e ache a medida que cabe em todas as varas. É a <Termo id="formula-empirica-e-molecular">fórmula empírica</Termo>, a menor razão inteira. A massa molar diz quantas dela há na molécula.
   </Legenda>
-  <EntendaMelhor titulo="Os cinco passos e o exemplo do ácido butírico">
-    **Passos.** Trate a porcentagem como gramas em 100 g; divida pela massa atômica; divida tudo pelo menor valor; se sobrar razão fracionária (1,5 vira 3 : 2), multiplique até ficar inteira *(Rus1, Seção 2.5, p. 81–88)*.
+  <EntendaMelhor titulo="A mesma conta no papel">
+    **No papel.** Trate a porcentagem como gramas em 100 g; divida pela massa atômica; divida tudo pelo menor valor; se sobrar razão fracionária (1,5 vira 3 : 2), multiplique até ficar inteira *(Rus1, Seção 2.5, p. 81–88)*.
 
     **Exemplo.** C₂H₄O tem 44,05 g mol⁻¹; se a massa molar medida é 88,1, o fator é 2 e a fórmula molecular é C₄H₈O₂ *(Rus1, Ex. 2.12, p. 83)*.
 
-    **Conferência.** O clorofórmio (CHCl₃) tem 10,06 % de C, 0,84 % de H e 89,09 % de Cl *(Bra1, Ex. 2.10, p. 44)*; o painel recalcula tudo a partir da fórmula.
+    **Conferência.** O clorofórmio (CHCl₃) tem 10,06 % de C, 0,84 % de H e 89,09 % de Cl *(Bra1, Ex. 2.10, p. 44)*; a figura recalcula tudo a partir da fórmula.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="cadeia-estequiometrica" titulo="Gramas, mols, mols, gramas: a cadeia do cálculo">
-  <CadeiaDeConversao
+<Cena id="cadeia-estequiometrica" titulo="De gramas a gramas, passando pelos mols">
+  <DeGramasAGramas
     client:visible
-    descricao="Cinco botões escolhem a reação e quatro botões escolhem a massa do primeiro reagente: 10, 28, 50 ou 100 gramas. Quando a reação tem dois produtos, botões escolhem qual deles. Uma sequência de caixas mostra a massa do reagente, os mols dele, os mols do produto pela razão dos coeficientes e a massa final do produto, com o fator de cada seta."
+    descricao="Duas balanças, a do reagente à esquerda e a do produto à direita, cada uma com um monte que se puxa para cima ou para baixo. Embaixo, sacos de 1 mol se enchem dos dois lados, ligados pela razão dos coeficientes. Mexer em um monte muda o outro. Um botão troca entre quatro reações."
   />
   <Legenda>
-    Equação balanceada: massa do reagente → mols → mols do produto, pela razão dos coeficientes → massa do produto. A balança mede gramas, a equação conta mols.
+    Puxe um dos montes e siga as setas. A balança mede gramas, a equação conta mols: só no meio do caminho os coeficientes valem.
   </Legenda>
   <EntendaMelhor titulo="Por que a razão é entre mols">
     **Coeficientes contam partículas.** Em N₂ + 3 H₂ → 2 NH₃, cada mol de N₂ pede 3 mols de H₂ e gera 2 mols de NH₃, mas as massas não guardam essa proporção *(Rus1, Seção 2.7, p. 91–101)*.
@@ -112,18 +113,18 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="rendimento" titulo="Rendimento percentual: o que a fórmula promete e o que o frasco entrega">
-  <RendimentoReal
+<Cena id="rendimento" titulo="O que se forma e o que chega à balança">
+  <RasparOFrasco
     client:visible
-    descricao="Amostra de 28 gramas de nitrogênio com excesso de hidrogênio. Três botões escolhem a pureza do nitrogênio, 100, 95 ou 90 por cento, e quatro botões escolhem o rendimento da reação, de 100 a 60 por cento. Três barras comparam a amônia ideal, a teórica para a pureza dada e a obtida. Uma frase calcula o rendimento percentual."
+    descricao="Uma amostra de 17,0 gramas de nitrato de prata, com pureza ajustável, um béquer com o cloreto de prata formado e uma balança. A espátula se arrasta pelo béquer, recolhe os grãos do fundo e das paredes e os leva à balança. Uma régua compara o obtido com o teórico, e o rendimento aparece em porcentagem. Alguns grãos do canto a espátula não alcança."
   />
   <Legenda>
-    O <Termo id="rendimento-percentual">rendimento percentual</Termo> compara o obtido com o teórico. Reagente impuro reduz o teórico; perdas e reações paralelas reduzem o obtido.
+    Raspe o béquer e depois mude a pureza. O <Termo id="rendimento-percentual">rendimento percentual</Termo> compara o obtido com o teórico. Impureza baixa o teórico; perda baixa o obtido.
   </Legenda>
   <EntendaMelhor titulo="Teórico, real e pureza">
     **Definição.** Rendimento percentual = massa obtida ÷ massa teórica × 100 *(Rus1, Seção 2.7, p. 91–101)*. O teórico parte sempre do limitante.
 
-    **Pureza.** Se só 95 % da massa pesada é N₂, só essa parte entra na conta. Os valores de pureza e rendimento do painel são exemplos nossos, sem fonte externa.
+    **Pureza.** Se só 95 % da massa pesada é o reagente, só essa parte entra na conta. Os valores de pureza e de perda da figura são exemplos nossos, sem fonte externa.
 
     **Por que não 100 %.** Produto que fica no recipiente, reações paralelas e reversíveis, e perdas ao purificar.
   </EntendaMelhor>
