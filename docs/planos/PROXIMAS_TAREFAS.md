@@ -85,6 +85,48 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: elucidação por RMN (`docs/contratos/organica-18-rmn.md`)
 - [x] (29/12, `disponivel`, conferido no navegador) Módulo de Orgânica: laboratório de elucidação integrada (`docs/contratos/organica-19-elucidacao-integrada.md`)
 
+**Recursos genéricos: refazer por manipulação direta** (verificação de 30/12, com foto das figuras; pedido do Gabriel: nada genérico)
+Defeito comum: botões e passos − e + acima de um gráfico, com parágrafo embaixo. Modelo a seguir: Análise qualitativa, Carnot (`CarnotMaquina.svelte`) e os módulos de 29/12; regras em `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`. Um módulo por sessão; modelos e dados de `src/lib` e `src/data` ficam, muda a figura.
+_Refazer inteiro_
+- [ ] Bioquímica: água, tampões e aminoácidos (as seis cenas só mostram botões até responder a previsão)
+- [ ] Físico-Química: potencial químico e fases puras (idem, sem figura até responder)
+- [ ] Bioquímica: estrutura de proteínas (idem)
+- [ ] Química Geral: mol e estequiometria (tabelas, barras e quadrados; só a âncora tem partículas)
+- [ ] Físico-Química: primeira lei e termoquímica (o trabalho não tem pistão, só botões e gráfico)
+- [ ] Físico-Química: gases reais (gráficos com botões; barras de Zc)
+- [ ] Analítica: volumetria ácido-base (sem bureta para manipular)
+- [ ] Analítica: volumetria de precipitação
+- [ ] Analítica: volumetria de complexação
+- [ ] Analítica: volumetria redox
+- [ ] Analítica: gravimetria
+- [ ] Analítica: atividade e equilíbrios (γ por cima da figura dos íons)
+- [ ] Analítica: calibração e validação
+- [ ] Analítica: estatística (a âncora arrasta; as outras são gráfico e botão)
+- [ ] Instrumental: absorção atômica (chama e forno viraram retângulos; textos sobrepostos)
+- [ ] Instrumental: emissão atômica, ICP e preparo (tocha e cones simplificados; rótulos cortados na escolha da técnica)
+- [ ] Instrumental: espectrofotometria UV-Vis (aparelho em caixas de texto)
+- [ ] Instrumental: sinais e instrumentação óptica (textos sobrepostos em quatro figuras)
+- [ ] Instrumental: infravermelho e Raman
+- [ ] Instrumental: luminescência molecular
+- [ ] Instrumental: potenciometria (nenhum eletrodo desenhado)
+- [ ] Instrumental: voltametria (rótulos sobrepostos na célula de três eletrodos)
+- [ ] Instrumental: condutimetria e coulometria (equação por cima dos eletrodos no Karl Fischer)
+- [ ] Instrumental: preparo e teoria cromatográfica
+- [ ] Instrumental: cromatografia gasosa (a rampa arrastável fica; textos sobrepostos no injetor)
+- [ ] Instrumental: CLAE, eletroforese e hifenados (pico desenhado por cima do capilar)
+_Refazer em parte_
+- [ ] Orgânica: substituição e eliminação (fica a âncora; saem as barras, a matriz de botões e o cicloexano plano com rótulos sobrepostos)
+- [ ] Físico-Química: segunda lei (fica o Carnot; refazer as outras cinco)
+- [ ] Orgânica: alcanos e conformação (ficam as projeções de Newman; a cadeira está desenhada como losango)
+- [ ] Química Geral: reações em solução (fica a bureta; a figura da diluição aparece duas vezes)
+- [ ] Química Geral: matéria, medidas e segurança (ficam a leitura do menisco e os pictogramas oficiais)
+- [ ] Química Geral: gases (ficam os pistões; trocar botões de temperatura pelo termômetro que se arrasta)
+- [ ] Orgânica: estrutura e ressonância (ficam as setas curvas)
+- [ ] Orgânica: estereoquímica (fica a molécula que gira)
+- [ ] Bioquímica: enzimas (fica a curva que se arrasta; conferir as outras quatro, que não saíram na foto)
+_Conferir com o olho_
+- [ ] Módulos de 29/12 e Inorgânica: medidos pelo código, vistos só por amostra (cinco e três); já notado: rótulo "corrente" sobre a curva em eletroquímica dinâmica e "glicose" sobre o degrau na glicólise
+
 **Banco de questões oficiais** (`docs/briefings/banco-de-questoes-oficiais.md`; as questões interativas atuais continuam)
 - [x] Localizar as provas: 39 com gabarito, 1.580 questões no índice (29/12; `ferramentas/provas-oficiais/`)
 - [x] Transcrever as 39 provas, cada questão comparada com a imagem da página (29/12; `src/content/provas-oficiais/`)
