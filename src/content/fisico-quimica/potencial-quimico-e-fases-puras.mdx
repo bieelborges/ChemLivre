@@ -2,7 +2,7 @@
 numero: 4
 titulo: "Potencial químico e equilíbrio de fases"
 area: redox
-resumo: "O potencial químico decide qual fase vence: leia μ(T), o diagrama p–T, a equação de Clapeyron e a ordem das transições."
+resumo: "Derreta gelo na prensa, contorne o ponto crítico e congele benzeno: o potencial químico decide qual fase vence."
 estado: disponivel
 formato: visual
 ---
@@ -11,86 +11,88 @@ formato: visual
   Módulo 4 da trilha Físico-Química, formato "visual primeiro" (contrato: docs/contratos/fisico-quimica-04-potencial-quimico-e-fases.md).
   Fonte principal: [Atkins-FQ8] Atkins & de Paula, Physical Chemistry, 8ª ed. CONFERIDOS por mim no texto do acervo: Exemplo 4.1 e Self-test 4.1 (p. 124), Justificativa 4.1, Ilustração 4.1 e Self-test 4.2 (p. 125), Exemplo 4.2 (p. 127), Ilustração 4.2 (p. 128–129), Fig. 4.4 do CO₂ (p. 120), Exercício 4.5a e Problema 4.10 (p. 132, 134), Tab. 2.3 (p. 993), Tab. 1.5 (p. 991), Seção 4.7 e Fig. 4.16–4.17; CRC Handbook 84ª ed. (p. 6-129) e Span & Wagner (1996) / NIST WebBook (curva de fusão do CO₂).
   Demais seções por faixa do contrato. Números: src/data/fisico-quimica-04-potencial-quimico-e-fases.json. Modelo: src/lib/fisico-quimica-04-potencial-quimico-e-fases.ts.
-  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Só água, CO₂ e benzeno (os de que li dados); CH₄ e etanol do contrato e o hélio ficam de fora. (4) Fronteira sólido–líquido desenhada com inclinação exagerada e sinal correto; ΔfusH do CO₂ conferida (8,33 kJ/mol na Tab. 2.3, p. 993; 9,02 kJ/mol no CRC 84ª ed., p. 6-129) e inclinação real inicial do CO₂ conferida por Span & Wagner (1996) / NIST (dp/dT ≈ +4,68 MPa/K, dT/dp ≈ +2,14×10⁻⁷ K/Pa). (5) Vaporização do diagrama = reta ln p × 1/T pelo ponto triplo e pelo crítico (interpolação minha); ΔsubH da água = ΔfusH + ΔvapH(373 K), aproximada; ΔsubH do CO₂ ajustado à Fig. 4.4 (não é do livro). (6) Cenas 3 e 4 usam o mesmo estilo de barras; ExploradorClausiusClapeyron usa só o benzeno. (7) Ehrenfest com curvas esquemáticas. (8) Previsões e controles por botões, sem campo de texto.
+  DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Sem TeX no MDX. (3) Só água, CO₂ e benzeno (os de que li dados); CH₄ e etanol do contrato e o hélio ficam de fora. (4) Fronteira sólido–líquido desenhada como reta com a inclinação do início da curva (−7,5 K e +20 K por 1000 bar), sem exagero; ΔfusH do CO₂ conferida (8,33 kJ/mol na Tab. 2.3, p. 993; 9,02 kJ/mol no CRC 84ª ed., p. 6-129) e inclinação real inicial do CO₂ conferida por Span & Wagner (1996) / NIST (dp/dT ≈ +4,68 MPa/K, dT/dp ≈ +2,14×10⁻⁷ K/Pa). (5) Vaporização do diagrama = reta ln p × 1/T pelo ponto triplo e pelo crítico (interpolação minha); ΔsubH da água = ΔfusH + ΔvapH(373 K), aproximada; ΔsubH do CO₂ ajustado à Fig. 4.4 (não é do livro). (6) Refeito em 30/12/2026 por manipulação direta: prensa, passeio no mapa, blocos que boiam ou afundam, pesos na peneira, tubo de benzeno e aquecimento lado a lado. Contas das figuras: src/lib/fisico-quimica-04-figuras.ts. (7) Ehrenfest: curvas esquemáticas; o cristal alongado que vira cubo é o da Fig. 4.18 (p. 131).
 */}
 
-import CurvasMuEDiagramaPT from '../../components/fisico-quimica-04-potencial-quimico-e-fases/CurvasMuEDiagramaPT.svelte';
-import PercursoNoDiagrama from '../../components/fisico-quimica-04-potencial-quimico-e-fases/PercursoNoDiagrama.svelte';
-import EfeitoPressaoPotencial from '../../components/fisico-quimica-04-potencial-quimico-e-fases/EfeitoPressaoPotencial.svelte';
-import PoyntingEClapeyron from '../../components/fisico-quimica-04-potencial-quimico-e-fases/PoyntingEClapeyron.svelte';
-import ExploradorClausiusClapeyron from '../../components/fisico-quimica-04-potencial-quimico-e-fases/ExploradorClausiusClapeyron.svelte';
-import ClassificadorEhrenfest from '../../components/fisico-quimica-04-potencial-quimico-e-fases/ClassificadorEhrenfest.svelte';
+import PrensaDeFases from '../../components/fisico-quimica-04-potencial-quimico-e-fases/PrensaDeFases.svelte';
+import PasseioNoMapa from '../../components/fisico-quimica-04-potencial-quimico-e-fases/PasseioNoMapa.svelte';
+import BoiaOuAfunda from '../../components/fisico-quimica-04-potencial-quimico-e-fases/BoiaOuAfunda.svelte';
+import EspremerLiquido from '../../components/fisico-quimica-04-potencial-quimico-e-fases/EspremerLiquido.svelte';
+import TuboDeBenzeno from '../../components/fisico-quimica-04-potencial-quimico-e-fases/TuboDeBenzeno.svelte';
+import DuasOrdens from '../../components/fisico-quimica-04-potencial-quimico-e-fases/DuasOrdens.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
 **Convenção deste módulo:** numa substância pura, μ = G<sub>m</sub> (J mol⁻¹). Ponto de fusão ou ebulição *normal*: a 1 atm (101,325 kPa); *padrão*: a 1 bar. Δ<sub>trs</sub>H = H<sub>β</sub> − H<sub>α</sub> e Δ<sub>trs</sub>V = V<sub>β</sub> − V<sub>α</sub>.
 
-<Cena id="visao" titulo="A fase estável é a de menor μ" ancora>
-  <CurvasMuEDiagramaPT
+<Cena id="visao" titulo="Derreter gelo sem aquecer" ancora>
+  <PrensaDeFases
     client:visible
-    descricao="Fichas no alto escolhem água ou CO₂; antes de ver, preveja no desenho se a temperatura de fusão sobe, desce ou não muda ao comprimir até 1000 bar; depois um pistão arrastável aplica 1, 500 ou 1000 bar (comprimir = mais pressão). Dois gráficos acoplados. À esquerda, o potencial químico contra a temperatura de sólido, líquido e gás, três retas descendentes, esquemáticas, com o cruzamento de sólido e líquido marcado. À direita, o diagrama de fases pressão contra temperatura, com as linhas de fusão, vaporização e sublimação, o ponto triplo e o ponto crítico. Botões escolhem água ou dióxido de carbono e a pressão aplicada, de 1 a 1000 bar. Antes de ver, você prevê se a temperatura de fusão sobe ou desce com a pressão. Depois o ponto de fusão se move nos dois gráficos."
+    descricao="Prensa com uma amostra de gelo num cilindro. A alavanca à direita se arrasta para baixo e aplica de 1 a 1000 bar; o termômetro à esquerda se arrasta e muda a temperatura. As moléculas passam da rede aberta do gelo ao líquido amontoado quando a amostra derrete. Um frasco de CO₂ líquido pode ser arrastado até a prensa. Ao lado, dois degraus mostram o potencial químico do sólido e do líquido, com a amostra sempre no mais baixo, e um mapa de pressão contra temperatura guarda cada ponto de fusão encontrado."
   />
   <Legenda>
-    A fase de menor <Termo id="potencial-quimico">potencial químico</Termo> é a estável, e as fronteiras do <Termo id="diagrama-de-fases">diagrama de fases</Termo> são onde dois μ se igualam. A água é a exceção: comprimida, funde a temperatura menor.
+    Aperte e veja a amostra passar ao degrau mais baixo. A fase estável é a de menor <Termo id="potencial-quimico">potencial químico</Termo>, μ. Onde os dois μ se igualam passa uma fronteira do <Termo id="diagrama-de-fases">diagrama de fases</Termo>.
   </Legenda>
-  <EntendaMelhor titulo="Como ler a figura">
-    **Inclinações.** (∂μ/∂T)<sub>p</sub> = −S<sub>m</sub>, e S<sub>m</sub>(gás) ≫ S<sub>m</sub>(líquido) &gt; S<sub>m</sub>(sólido): por isso o gás vence a temperatura alta. (∂μ/∂p)<sub>T</sub> = V<sub>m</sub> *(Atkins, Seção 4.5, p. 123–124)*.
+  <EntendaMelhor titulo="Por que os degraus se movem">
+    **Temperatura.** (∂μ/∂T)<sub>p</sub> = −S<sub>m</sub>. Ao aquecer, todo μ desce, e desce mais na fase de maior entropia: S<sub>m</sub>(gás) ≫ S<sub>m</sub>(líquido) &gt; S<sub>m</sub>(sólido). **Pressão.** (∂μ/∂p)<sub>T</sub> = V<sub>m</sub>: ao apertar, todo μ sobe, e sobe mais na fase mais volumosa *(Atkins, Seção 4.5, p. 123–124)*.
 
-    **Água.** O gelo tem V<sub>m</sub> maior que a água líquida; a pressão levanta mais o μ do gelo e o cruzamento anda para a esquerda. **Aviso:** a figura é esquemática; as inclinações e a fusão estão exageradas (na realidade, dp/dT ≈ −13,4 MPa/K na água e ≈ +4,68 MPa/K no ponto triplo do CO₂, segundo Span & Wagner / NIST).
+    **O que é real no desenho.** A distância entre os degraus e a posição da fronteira seguem as contas; a subida conjunta dos dois e a mudança de volume estão fora de escala. A fronteira é uma reta com a inclinação do início da curva: dp/dT ≈ −13,4 MPa/K na água e ≈ +4,68 MPa/K no ponto triplo do CO₂ *(Span & Wagner / NIST)*. Perto de 1000 bar a curva real já se afasta dela.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="diagramas" titulo="Percorrer o diagrama p–T">
-  <PercursoNoDiagrama
+<Cena id="diagramas" titulo="Do líquido ao gás sem ferver">
+  <PasseioNoMapa
     client:visible
-    descricao="Quatro fichas no alto escolhem o caminho no diagrama; antes de ver, preveja no desenho se aparece fase líquida. Diagrama de fases pressão contra temperatura de água ou dióxido de carbono, com um caminho destacado: aquecer a pressão fixa ou comprimir a temperatura fixa. Botões escolhem o caminho. Antes de ver, você prevê se aparece fase líquida. Depois aparece a lista das fases atravessadas, em ordem."
+    descricao="Diagrama de fases de pressão contra temperatura do CO₂, com as linhas de sublimação, fusão e vaporização, o ponto triplo, o ponto crítico e uma linha tracejada em 1 atm. O ponto da amostra se arrasta pelo mapa e deixa um rastro. Ao lado, a janela de uma célula de aço mostra as moléculas naquela condição: rede no sólido, menisco que desce quando o líquido ferve, e nenhuma fronteira quando se contorna o ponto crítico. Um frasco de água pode ser arrastado até a célula."
   />
   <Legenda>
-    No <Termo id="ponto-triplo">ponto triplo</Termo> três fases coexistem. Acima do ponto crítico não há mais distinção entre líquido e vapor: é o <Termo id="fluido-supercritico">fluido supercrítico</Termo>.
+    Passeie com a amostra pelo mapa. No <Termo id="ponto-triplo">ponto triplo</Termo> três fases convivem. Depois do ponto crítico, líquido e gás deixam de ser coisas diferentes: é o <Termo id="fluido-supercritico">fluido supercrítico</Termo>.
   </Legenda>
   <EntendaMelhor titulo="Os pontos do livro">
-    **CO₂.** Triplo: 216,8 K e 5,11 atm; crítico: 304,2 K e 72,9 atm; sublima a 194,7 K sob 1 atm *(Fig. 4.4, p. 120)*. Sem pressão de pelo menos 5,11 atm não existe CO₂ líquido.
+    **CO₂.** Triplo: 216,8 K e 5,11 atm; crítico: 304,2 K e 72,9 atm; sublima a 194,7 K sob 1 atm *(Fig. 4.4, p. 120)*. Abaixo de 5,11 atm não existe CO₂ líquido em equilíbrio.
 
-    **Água.** Triplo: 273,16 K e 611 Pa; crítico: 647,4 K e 218,3 atm *(Seção 4.2; Tab. 1.5, Data section)*. As curvas de vaporização e sublimação são minhas interpolações pelos pontos conhecidos (não valores do livro).
+    **Água.** Triplo: 273,16 K e 611 Pa; crítico: 647,4 K e 218,3 atm *(Seção 4.2; Tab. 1.5, Data section)*. Neste mapa a fronteira de fusão da água parece vertical: ela anda só 7,5 K em 1000 bar.
+
+    **Aproximações.** As curvas de vaporização e sublimação são interpolações pelos pontos conhecidos, e a quantidade de moléculas na janela é ilustrativa.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="pressao-mu" titulo="Pressão e potencial químico">
-  <EfeitoPressaoPotencial
+<Cena id="pressao-mu" titulo="Quem boia, derrete">
+  <BoiaOuAfunda
     client:visible
-    descricao="Fichas escolhem água ou CO₂ e um pistão arrastável dá o aumento de pressão (+1, +10 ou +100 bar); antes de ver, preveja no desenho em que fase μ sobe mais. Duas barras horizontais mostram o aumento do potencial químico do sólido e do líquido quando a pressão sobe 1, 10 ou 100 bar, para a água ou para o dióxido de carbono. Antes de ver, você prevê em qual fase o aumento é maior. Depois aparecem os valores em joules por mol."
+    descricao="Dois recipientes com êmbolo, um com água e outro com CO₂ líquido, cada um no seu ponto de fusão. Os blocos de gelo e de CO₂ sólido se arrastam até o próprio líquido: o gelo boia, com cerca de 92 por cento submerso, e o CO₂ sólido afunda. Uma barra presa aos dois êmbolos se arrasta para baixo e aumenta a pressão em até 100 bar. O gelo diminui, o CO₂ sólido cresce, e barras mostram quanto subiu o potencial químico de cada fase."
   />
   <Legenda>
-    Δμ = V<sub>m</sub>Δp: a fase de maior volume molar sobe mais. Na água é o gelo; no CO₂, o líquido.
+    Solte os blocos e aperte. Boiar é ter volume molar maior, e Δμ = V<sub>m</sub>Δp. Na <Termo id="equacao-de-clapeyron">equação de Clapeyron</Termo>, dp/dT = Δ<sub>trs</sub>H/(TΔ<sub>trs</sub>V), é esse volume que dá o sinal.
   </Legenda>
   <EntendaMelhor titulo="Os números">
-    **Água, 1 → 2 bar a 0 °C.** Gelo +1,97 J/mol e água +1,80 J/mol (ρ = 0,917 e 0,999 g cm⁻³) *(Exemplo 4.1, p. 124)*.
+    **Água, 1 → 2 bar a 0 °C.** Gelo +1,97 J/mol e água +1,80 J/mol (ρ = 0,917 e 0,999 g cm⁻³) *(Exemplo 4.1, p. 124)*. **CO₂.** Líquido +1,87 e sólido +1,76 J/mol por bar (ρ = 2,35 e 2,50 g cm⁻³) *(Self-test 4.1)*. A conta supõe fases incompressíveis; o tamanho final dos blocos é ilustrativo.
 
-    **CO₂.** Líquido +1,87 e sólido +1,76 J/mol por bar (ρ = 2,35 e 2,50 g cm⁻³): o sólido se forma *(Self-test 4.1)*. A conta supõe fases incompressíveis.
+    **Clapeyron.** Na fusão da água, ΔV &lt; 0 dá dp/dT &lt; 0. Na ebulição, ΔV é enorme e a fronteira é pouco inclinada: com Trouton (85 J K⁻¹ mol⁻¹) e V<sub>m</sub>(g) ≈ 2,5·10⁻² m³ mol⁻¹, dp/dT ≈ 3,4 kPa K⁻¹, cerca de 29 K por atm *(Exemplo 4.2, p. 127)*.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="poynting" titulo="Espremer um líquido e a equação de Clapeyron">
-  <PoyntingEClapeyron
+<Cena id="poynting" titulo="Espremer um líquido">
+  <EspremerLiquido
     client:visible
-    descricao="Fichas escolhem água ou benzeno e um pistão arrastável põe +10 ou +100 bar sobre o líquido; antes de ver, preveja no desenho se a pressão de vapor sobe, desce ou não muda. Uma barra mostra a razão entre a pressão de vapor de um líquido comprimido e a pressão de vapor original, para a água ou o benzeno a 25 graus Celsius, com 10 ou 100 bar de pressão extra. Antes de ver, você prevê se a pressão de vapor sobe, desce ou não muda. Depois aparecem a razão, o aumento percentual e a inclinação de Clapeyron na ebulição."
+    descricao="Dois recipientes a 25 graus Celsius, um com água e outro com benzeno. Em cada um, uma peneira aperta o líquido e deixa o vapor passar. Primeiro se arrasta a marca da aposta numa régua central; depois, pesos de 25 bar são arrastados até a barra que empurra as duas peneiras. Moléculas saem do líquido para o vapor, e duas setas na régua mostram o aumento: com 100 bar, perto de 8 por cento na água e 43 por cento no benzeno."
   />
   <Legenda>
-    Comprimir o líquido empurra moléculas para o vapor. A <Termo id="equacao-de-clapeyron">equação de Clapeyron</Termo> dá a inclinação de qualquer fronteira: dp/dT = Δ<sub>trs</sub>H/(TΔ<sub>trs</sub>V).
+    Aposte e ponha os pesos. A pressão sobe o μ do líquido, e mais moléculas escapam para o vapor até os dois μ se igualarem de novo.
   </Legenda>
   <EntendaMelhor titulo="Os números">
-    **Poynting.** p = p* exp(V<sub>m</sub>Δp/RT). Água, +10 bar: p = 1,0073 p* *(Ilustração 4.1, p. 125)*. Benzeno (0,879 g cm⁻³), +100 bar: +43 % *(Self-test 4.2)*.
+    **Conta.** p = p* exp(V<sub>m</sub>Δp/RT), o efeito Poynting. Água, +10 bar: p = 1,0073 p* *(Ilustração 4.1, p. 125)*. Benzeno (0,879 g cm⁻³), +100 bar: +43 % *(Self-test 4.2)*.
 
-    **Clapeyron.** Com Trouton (85 J K⁻¹ mol⁻¹) e V<sub>m</sub>(g) ≈ 2,5·10⁻² m³ mol⁻¹: dp/dT ≈ 3,4 kPa K⁻¹, cerca de 29 K por atm *(Exemplo 4.2, p. 127)*. Na fusão da água, ΔV &lt; 0 dá dp/dT &lt; 0.
+    **Na prática.** Também se aperta o líquido com um gás inerte, mas parte do gás pode se dissolver e atrapalhar a medida *(Seção 4.5)*.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="clausius" titulo="Pressão de vapor e temperatura">
-  <ExploradorClausiusClapeyron
+<Cena id="clausius" titulo="A reta que quebra ao congelar">
+  <TuboDeBenzeno
     client:visible
-    descricao="Fichas trocam entre vaporização e sublimação; antes de ver, preveja no desenho se a reta da sublimação é mais ou menos íngreme. Gráfico do logaritmo da pressão contra o inverso da temperatura do benzeno, com duas retas, a da vaporização e a da sublimação. Botões escolhem qual destacar. Antes de ver, você prevê se a reta da sublimação é mais íngreme, igual ou menos íngreme. Depois aparecem a inclinação e o valor a 293 kelvin."
+    descricao="Tubo fechado com benzeno e o seu vapor, dentro de um banho. O termômetro se arrasta de 250 a 353 kelvin: mais quente, mais moléculas no vapor. Ao lado, o gráfico do logaritmo da pressão contra o inverso da temperatura é desenhado pelo próprio movimento. Uma mira arrastável prevê a continuação da reta abaixo de 279 kelvin. Quando o benzeno congela, a reta fica mais íngreme."
   />
   <Legenda>
-    Para um líquido que vira gás ideal, ln p é linear em 1/T, com inclinação −Δ<sub>vap</sub>H/R: é a <Termo id="equacao-de-clausius-clapeyron">equação de Clausius–Clapeyron</Termo>. A sublimação é mais íngreme.
+    Aqueça, faça a sua mira e congele. Pela <Termo id="equacao-de-clausius-clapeyron">equação de Clausius–Clapeyron</Termo>, ln p é reta em 1/T, com inclinação −ΔH/R: custa mais sair do sólido do que do líquido.
   </Legenda>
   <EntendaMelhor titulo="Os números">
     **Benzeno.** T<sub>b</sub> = 353 K e Δ<sub>vap</sub>H = 30,8 kJ mol⁻¹ dão p ≈ 12 kPa a 293 K; o valor experimental é 10 kPa *(Ilustração 4.2, p. 128–129)*.
@@ -99,18 +101,20 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="ehrenfest" titulo="Ordem das transições de fase">
-  <ClassificadorEhrenfest
+<Cena id="ehrenfest" titulo="Um salto ou só uma mudança de ritmo?">
+  <DuasOrdens
     client:visible
-    descricao="Fichas escolhem a fusão do gelo ou uma transição de segunda ordem esquemática; antes de ver, preveja no desenho se a entropia dá um salto ou segue contínua. Dois gráficos pequenos, entropia molar e capacidade calorífica contra a temperatura, para uma transição de primeira ordem e uma de segunda ordem, escolhidas pelas fichas. Antes de ver, você prevê se a entropia salta. Na primeira ordem a entropia salta e a capacidade calorífica diverge; na segunda a entropia é contínua e a capacidade calorífica tem um degrau."
+    descricao="Gelo e um cristal de célula alongada sobre a mesma placa de aquecimento, cada um com o seu termômetro. Uma chama se arrasta e dá o mesmo calor aos dois. No gelo, o termômetro trava enquanto a rede se desmancha, a entropia sobe na vertical e a capacidade calorífica vai ao infinito. No cristal, a base cresce até a célula virar um cubo, a temperatura nunca para, a entropia só muda de inclinação e a capacidade calorífica desce um degrau."
   />
   <Legenda>
-    Pela <Termo id="classificacao-de-ehrenfest">classificação de Ehrenfest</Termo>, a ordem é a da primeira derivada de μ que deixa de ser contínua. Fusão e vaporização são de primeira ordem.
+    Arraste a chama e vigie os termômetros. Pela <Termo id="classificacao-de-ehrenfest">classificação de Ehrenfest</Termo>, a ordem é a da primeira derivada de μ que dá um salto.
   </Legenda>
   <EntendaMelhor titulo="O que o livro diz">
-    **Primeira ordem:** S<sub>m</sub> e V<sub>m</sub> têm salto (calor latente) e C<sub>p</sub> é infinito na transição. **Segunda ordem:** S<sub>m</sub> e V<sub>m</sub> contínuos, C<sub>p</sub> com degrau *(Seção 4.7, Fig. 4.16, p. 129–131)*.
+    **Primeira ordem:** S<sub>m</sub> e V<sub>m</sub> têm salto (calor latente) e C<sub>p</sub> é infinito na transição. Fusão e vaporização são assim. **Segunda ordem:** S<sub>m</sub> e V<sub>m</sub> contínuos, C<sub>p</sub> com degrau *(Seção 4.7, Fig. 4.16, p. 129–131)*.
 
-    **Exemplo.** A transição λ do hélio líquido tem C<sub>p</sub> que sobe a infinito (Fig. 4.17). As curvas da figura são esquemáticas.
+    **O cristal.** Uma célula tetragonal cujos dois lados menores crescem mais depressa que o maior vira cúbica quando os três se igualam. Os átomos não se rearranjam, e por isso não há calor latente *(Fig. 4.18, p. 131)*. Valores e deformação da figura são esquemáticos.
+
+    **Nem uma nem outra.** Na transição λ do hélio líquido, C<sub>p</sub> sobe ao infinito sem calor latente *(Fig. 4.17)*.
   </EntendaMelhor>
 </Cena>
 

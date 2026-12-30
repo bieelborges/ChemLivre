@@ -89,7 +89,7 @@ _7. Peças próprias, sem reaproveitamento (placas de Petri; bico de Bunsen e es
 Defeito comum: botões e passos − e + acima de um gráfico, com parágrafo embaixo. Modelo a seguir: Análise qualitativa, Carnot (`CarnotMaquina.svelte`) e os módulos de 29/12; regras em `docs/regras/MOLDE_PILOTO_MODULO_NOVO.md`. Um módulo por sessão; modelos e dados de `src/lib` e `src/data` ficam, muda a figura.
 _Refazer inteiro_
 - [x] (30/12, conferido no navegador) Bioquímica: água, tampões e aminoácidos
-- [ ] Físico-Química: potencial químico e fases puras (idem, sem figura até responder)
+- [x] (30/12, conferido no navegador) Físico-Química: potencial químico e fases puras
 - [ ] Bioquímica: estrutura de proteínas (idem)
 - [ ] Química Geral: mol e estequiometria (tabelas, barras e quadrados; só a âncora tem partículas)
 - [ ] Físico-Química: primeira lei e termoquímica (o trabalho não tem pistão, só botões e gráfico)
