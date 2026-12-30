@@ -9,7 +9,7 @@
 - Bancadas: todas as 13 liberadas pelo Gabriel em 28/12 (as novas continuam entrando `em-breve` até ele conferir); precipitação e condutividade, cinética enzimática, calorimetria, dosagem de proteínas, crioscopia, relógio de iodo, recristalização da acetanilida, caseína do leite, aldólica cruzada, ciclo do cobre, cromatografia de aminoácidos, diagrama ternário, esterificação de Fischer, medidas e densidade, volume molar do hidrogênio e corrosão galvânica prontas em 28/12, e teste de chama em 29/12, `em-breve`.
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
-- Conta: painel do Supabase conferido em 30/12. Migração `0004` aplicada. Falta pôr as chaves no GitHub, push, colar os e-mails de `supabase/emails/` e testar (`docs/planos/SUPABASE.md`).
+- Conta: no ar desde 30/12 (banco, chaves, publicação e e-mails). Falta o teste do Gabriel com uma conta real (`docs/planos/SUPABASE.md`).
 - Biblioteca: estante virtual pronta e ligada às referências dos módulos e à trilha por ementa.
 - Busca do site pronta (28/12), barra lateral e índices das trilhas e do laboratório refeitos. Auditoria de UX só no fim de todas as tarefas.
 - Ilustrações aprovadas: aproveitadas em 28/12 (vidrarias em 12 figuras e quatro esquemas de Inorgânica); as demais repetem figuras interativas que já existem. Pictogramas GHS só os oficiais.
