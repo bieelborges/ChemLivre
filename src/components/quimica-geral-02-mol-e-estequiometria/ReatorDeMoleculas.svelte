@@ -4,7 +4,7 @@
   import Peca from '../figura-viva/Peca.svelte';
   import Molecula from './Molecula.svelte';
   import { correr, animar } from '../figura-viva/animar';
-  import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
+  import { num as fmt } from '../figura-viva/num';
   import { REACOES, equacaoTexto, formulaParaTexto, massaMolarDe, reagirParticulas } from '../../lib/quimica-geral-02-mol-e-estequiometria';
   let { descricao }: { descricao: string } = $props();
   const LISTA = ['amonia', 'agua', 'propano'].map((id) => REACOES.find((r) => r.id === id)!), MAX = [6, 12];

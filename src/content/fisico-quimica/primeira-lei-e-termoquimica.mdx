@@ -13,71 +13,74 @@ formato: visual
   Seções 2.1–2.4, 2.7–2.9 e 2.10–2.11 por faixa do contrato. Números: src/data/fisico-quimica-02-primeira-lei.json. Modelo: src/lib/fisico-quimica-02-primeira-lei.ts.
   DECISÕES: (1) cor de área "redox", emprestada, a definir. (2) Convenção IUPAC única (ΔU = q + w). (3) Sem TeX no MDX. (4) Kirchhoff só com espécies da Tab. 2.2 (C grafite, O₂, CO₂), como o contrato recomenda. (5) NH₃(g) da Tab. 2.7 (p. 999) fora dos exemplos; T de inversão experimental conferida na Tab. 2.9 (p. 66 e 1002); Moore vol. 1: sem fonte conferida (ausente no acervo; arquivo de Moore disponível é apenas o vol. 2). (6) Cena 2 reusa o componente da cena 1 em outro modo; a válvula usa a e b de van der Waals do módulo 1.
   (7) O contrato pedia N degraus de 2 a 20 e γ ajustável; aqui são botões (2, 5, 10, 20; γ = 5/3 ou 7/5), sem campo de texto.
+  Refeito em 30/12/2026 por manipulação direta.
 */}
 
-import PistaoPV from '../../components/fisico-quimica-02-primeira-lei/PistaoPV.svelte';
-import Calorimetria from '../../components/fisico-quimica-02-primeira-lei/Calorimetria.svelte';
-import Adiabatica from '../../components/fisico-quimica-02-primeira-lei/Adiabatica.svelte';
-import HessKirchhoff from '../../components/fisico-quimica-02-primeira-lei/HessKirchhoff.svelte';
-import ValvulaJouleThomson from '../../components/fisico-quimica-02-primeira-lei/ValvulaJouleThomson.svelte';
+import ContaDaEnergia from '../../components/fisico-quimica-02-primeira-lei/ContaDaEnergia.svelte';
+import PesosNoEmbolo from '../../components/fisico-quimica-02-primeira-lei/PesosNoEmbolo.svelte';
+import BombaEPistao from '../../components/fisico-quimica-02-primeira-lei/BombaEPistao.svelte';
+import PuxarSemCalor from '../../components/fisico-quimica-02-primeira-lei/PuxarSemCalor.svelte';
+import EscadaDeHess from '../../components/fisico-quimica-02-primeira-lei/EscadaDeHess.svelte';
+import ForjaDeKirchhoff from '../../components/fisico-quimica-02-primeira-lei/ForjaDeKirchhoff.svelte';
+import BarreiraPorosa from '../../components/fisico-quimica-02-primeira-lei/BarreiraPorosa.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
 **Convenção deste módulo (IUPAC):** ΔU = q + w. Calor ou trabalho que *entra* no sistema é positivo; o trabalho de expansão feito pelo gás é negativo.
 
-<Cena id="visao" titulo="Mesmo ponto de partida e de chegada, caminhos diferentes" ancora>
-  <PistaoPV
+<Cena id="visao" titulo="Calor entra, trabalho sai: o que sobra no gás" ancora>
+  <ContaDaEnergia
     client:visible
-    modo="ancora"
-    descricao="Fichas no alto escolhem a trajetória de expansão de 10 para 40 dm³ (livre no vácuo, 1 degrau, isotérmica reversível ou adiabática com γ = 5/3 ou 7/5). O diagrama p–V esconde a área do trabalho até você prever, no próprio desenho, se |w| é menor, igual ou maior que o de 1 degrau; depois aparecem a curva, a área e as barras de q, w, ΔU e ΔH."
+    descricao="Cilindro com 1 mol de gás monoatômico a 300 K e êmbolo. Três peças se arrastam até ele: um banho a 300 K, uma manta isolante e uma câmara de vácuo. A haste do êmbolo se puxa de 10 para 40 decímetros cúbicos. Ao lado, um tanque mostra a energia interna, com um cano de calor que entra e um de trabalho que sai. As três expansões ficam anotadas embaixo."
   />
   <Legenda>
-    O estado inicial e o final são os mesmos, mas <Termo id="trabalho-de-expansao">trabalho</Termo> e calor mudam com o caminho. A <Termo id="energia-interna">energia interna</Termo> é uma <Termo id="funcao-de-estado">função de estado</Termo>: seu ΔU não depende da rota.
+    Expanda o gás dos três jeitos e olhe o tanque. <Termo id="trabalho-de-expansao">Trabalho</Termo> e calor mudam com o caminho; a <Termo id="energia-interna">energia interna</Termo> só depende do estado: é uma <Termo id="funcao-de-estado">função de estado</Termo>.
   </Legenda>
   <EntendaMelhor titulo="Como ler a figura">
-    **Sistema.** 1 mol de gás perfeito, 300 K, de 10 a 40 dm³. A linha tracejada é a isoterma de 300 K.
+    **Sistema.** 1 mol de gás perfeito monoatômico, 300 K, de 10 a 40 dm³. O tanque mostra U contada do zero absoluto, 3nRT/2; no banho e na manta a expansão é reversível.
 
     **Convenção.** w = −p<sub>ext</sub>ΔV, então w &lt; 0 na expansão; no isotérmico ΔU = 0 e q = −w *(Atkins, Seções 2.2–2.3, faixa p. 28–37)*. Alguns textos de Física escrevem ΔU = Q − W, com W o trabalho feito pelo sistema.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="degraus" titulo="Mais degraus, mais trabalho: o limite reversível">
-  <PistaoPV
+<Cena id="degraus" titulo="Partir os pesos rende mais trabalho">
+  <PesosNoEmbolo
     client:visible
-    modo="degraus"
-    descricao="Fichas no alto escolhem a expansão: livre, 1, 2, 5, 10 ou 20 degraus, ou reversível. Antes de ver a área no diagrama p–V, preveja no desenho se |w| é menor, igual ou maior que o de 1 degrau; com mais degraus a área cresce até o limite reversível."
+    descricao="Um peso segura o êmbolo de um cilindro num banho a 300 K. O peso se varre para uma estante ao lado e fica na altura em que saiu; o êmbolo sobe. Um cinzel parte os pesos ao meio, e a expansão se repete com 2, 4, 8 e 16 pesos. Um gráfico de pressão por volume pinta a área do trabalho, que cresce até perto do limite reversível."
   />
   <Legenda>
-    Cada degrau segura o êmbolo contra uma pressão externa um pouco menor. Com infinitos degraus o processo é <Termo id="processo-reversivel">reversível</Termo> e o gás entrega o trabalho máximo: w = −nRT ln(V<sub>f</sub>/V<sub>i</sub>).
+    Varra os pesos, parta-os e repita. Quanto menores os passos, mais alto os pesos ficam. No limite de passos infinitos o processo é <Termo id="processo-reversivel">reversível</Termo>, e w = −nRT ln(V<sub>f</sub>/V<sub>i</sub>).
   </Legenda>
   <EntendaMelhor titulo="Os números">
-    **Aqui.** Os degraus têm o mesmo ΔV; a pressão de cada um é a de equilíbrio no fim dele. O trabalho reversível vale −2,49 kJ × ln 4 ≈ −3,46 kJ.
+    **Aqui.** Os pesos são iguais; a pressão externa de cada passo é a de equilíbrio no fim dele. A atmosfera e o próprio êmbolo respondem pelos 62,4 kPa que sobram. O trabalho reversível vale −2,49 kJ × ln 4 ≈ −3,46 kJ.
 
     **Limite.** Livre (vácuo): w = 0. Um degrau contra p<sub>f</sub> = 62,4 kPa: w = −1,87 kJ *(Atkins, Seção 2.3, faixa p. 33–37)*.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="calorimetria" titulo="Volume constante contra pressão constante">
-  <Calorimetria
+<Cena id="calorimetria" titulo="A mesma queima com o êmbolo preso e solto">
+  <BombaEPistao
     client:visible
-    descricao="Fichas escolhem o combustível (grafite, CH₄, C₃H₈, C₃H₆ ou benzeno). A barra de ΔH (pressão constante) aparece; a de ΔU na bomba (volume constante) fica oculta até você prever, no desenho, se é mais negativa, igual ou menos negativa."
+    descricao="Dois calorímetros de água lado a lado: uma bomba de aço de volume fixo e um cilindro com êmbolo livre. Grafite, benzeno ou propano se arrastam para dentro, e uma faísca inicia a queima. O número de bolinhas de gás muda, o êmbolo desce e o calor recebido pela água aparece embaixo de cada um."
   />
   <Legenda>
-    Na bomba (V constante), q = ΔU. A pressão constante, q = <Termo id="entalpia">ΔH</Termo> = ΔU + Δ(pV). A diferença é Δν<sub>gás</sub>RT: só os mols de gás contam.
+    Queime nos dois. Na bomba, q = ΔU. Com o êmbolo solto, q = <Termo id="entalpia">ΔH</Termo> = ΔU + Δν<sub>gás</sub>RT: só os mols de gás contam.
   </Legenda>
   <EntendaMelhor titulo="O exemplo do livro">
     **Benzeno líquido.** Δ<sub>c</sub>H° = −3268 kJ/mol *(Atkins, Tab. 2.5, p. 993–994, conferida)*; Δν<sub>gás</sub> = 6 − 7,5 = −1,5 e Δ<sub>c</sub>U° ≈ −3264,3 kJ/mol a 298,15 K.
+
+    **A figura.** Duas bolinhas valem 1 mol de gás, e a água líquida formada não aparece.
 
     **Cuidado.** O número de mols de gás é contado com H₂O líquida; se a água ficasse como vapor, Δν mudaria.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="adiabatica" titulo="Sem calor: o gás esfria ao se expandir">
-  <Adiabatica
+<Cena id="adiabatica" titulo="Sem calor, puxar esfria e empurrar esquenta">
+  <PuxarSemCalor
     client:visible
-    descricao="Fichas escolhem gás monoatômico ou diatômico; arraste o pistão do cilindro para 2 ou 4 vezes o volume inicial. O diagrama p–V mostra a isoterma de 300 K; preveja no desenho se a temperatura final sem troca de calor é menor, igual ou maior que 300 K, e a adiabática aparece abaixo da isoterma."
+    descricao="Cilindro forrado por uma manta isolante, com êmbolo de haste móvel e termômetro. Puxar a haste baixa a temperatura e deixa as moléculas mais lentas; empurrar faz o contrário. Um gráfico de pressão por volume traça a adiabática sobre a isoterma de 300 K. Um botão troca o gás de uma bola por outro de duas."
   />
   <Legenda>
-    Num <Termo id="processo-adiabatico">processo adiabático</Termo> reversível, pV<sup>γ</sup> é constante, com γ = C<sub>p</sub>/C<sub>V</sub>. A pressão cai mais que na isoterma porque a temperatura também cai.
+    Num <Termo id="processo-adiabatico">processo adiabático</Termo> reversível, pV<sup>γ</sup> é constante, com γ = C<sub>p</sub>/C<sub>V</sub>. Puxe, empurre e troque o gás.
   </Legenda>
   <EntendaMelhor titulo="Capacidades caloríficas">
     **Gás perfeito.** C<sub>p,m</sub> − C<sub>V,m</sub> = R; monoatômico: C<sub>V,m</sub> = 3R/2 e γ = 5/3; diatômico (rotação ativa): γ = 7/5 *(Atkins, Seção 2.6, p. 47–49, conferida)*.
@@ -86,13 +89,17 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="hess" titulo="Montar uma reação com etapas: Hess e Kirchhoff">
-  <HessKirchhoff
+<Cena id="hess" titulo="Uma escada de etapas: Hess e Kirchhoff">
+  <EscadaDeHess
     client:visible
-    descricao="Três etapas escritas como cartões: toque em cada uma para usá-la, invertê-la ou deixá-la de fora, até a soma dar a combustão do propeno. Abaixo, um termômetro com marcas tocáveis (298,15 a 1000 K) muda a temperatura da formação do CO₂ e mostra o ΔrH° pela lei de Kirchhoff."
+    descricao="Três degraus de entalpia se arrastam para uma escada, e uma seta curva vira cada um ao contrário. Uma faixa mostra a soma das equações. Quando só resta a combustão do propeno, a altura total aparece."
+  />
+  <ForjaDeKirchhoff
+    client:visible
+    descricao="Termômetro que se arrasta de 298 a 1000 K. Dois pisos de entalpia, o de carbono mais oxigênio e o de gás carbônico, sobem quase juntos, e o vão entre eles, com a entalpia da reação, muda só um pouco."
   />
   <Legenda>
-    Como H é função de estado, a <Termo id="lei-de-hess">Lei de Hess</Termo> soma entalpias de etapas. A <Termo id="lei-de-kirchhoff">Lei de Kirchhoff</Termo> leva Δ<sub>r</sub>H° de uma temperatura a outra com os C<sub>p</sub>.
+    H é função de estado: pela <Termo id="lei-de-hess">Lei de Hess</Termo>, as etapas se somam como degraus. A <Termo id="lei-de-kirchhoff">Lei de Kirchhoff</Termo> leva Δ<sub>r</sub>H° a outra temperatura pelos C<sub>p</sub>.
   </Legenda>
   <EntendaMelhor titulo="De onde vêm os números">
     **Exemplo 2.5.** Hidrogenação do propeno −124 e combustão do propano −2220 kJ/mol; com a água líquida (−285,83) o alvo é −2058 *(Atkins, p. 54, conferido)*.
@@ -101,16 +108,18 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="joule-thomson" titulo="Passar por uma barreira porosa: resfria ou aquece?">
-  <ValvulaJouleThomson
+<Cena id="joule-thomson" titulo="Atravessar uma barreira porosa esfria ou esquenta?">
+  <BarreiraPorosa
     client:visible
-    descricao="Fichas escolhem o gás (N₂, H₂ ou He) e o termômetro ao lado tem marcas de 100 a 800 K. O gráfico de μJT contra T fica oculto até você prever, no desenho, se o gás esfria, não muda ou aquece ao passar pela barreira porosa; depois aparecem a curva, o ponto e a temperatura de inversão."
+    descricao="Tubo com uma barreira porosa no meio e um êmbolo que empurra o gás da pressão alta para a baixa. Um termômetro de cada lado; o da entrada se arrasta para mudar a temperatura inicial. Uma faixa embaixo guarda as medidas com setas de frio e de quente, até revelar a temperatura de inversão. Um botão troca entre nitrogênio, hidrogênio e hélio."
   />
   <Legenda>
-    No <Termo id="efeito-joule-thomson">efeito Joule–Thomson</Termo> a entalpia é constante. Abaixo da temperatura de inversão (2a/Rb) o gás esfria; acima, aquece. Por isso H₂ e He aquecem a 298 K.
+    No <Termo id="efeito-joule-thomson">efeito Joule–Thomson</Termo> a entalpia não muda, mas a temperatura sim. Empurre o gás a várias temperaturas e ache onde o sinal troca.
   </Legenda>
   <EntendaMelhor titulo="Aproximação usada">
     **Modelo.** μ ≈ (2a/RT − b)/C<sub>p,m</sub> com a e b de van der Waals *(módulo 1; Atkins, Tab. 1.6, p. 992)*. Dá a forma, não o número: os valores experimentais da T<sub>i</sub> máxima são N₂ = 621 K, H₂ = 202 K e He = 40 K *(Atkins, Synoptic Tab. 2.9, p. 66, e Data section Tab. 2.9, p. 1002)*.
+
+    **A figura.** O termômetro da direita exagera a mudança seis vezes; o número ao lado é o do modelo, para uma queda de 10 bar.
 
     **Seção.** Efeito Joule–Thomson: Seção 2.12 *(p. 63–67, com a Fig. 2.27 da barreira porosa na p. 64 conferida no texto)*; pressão interna: faixa p. 57–63 do contrato.
   </EntendaMelhor>

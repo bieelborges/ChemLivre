@@ -5,7 +5,7 @@
   import Peca from '../figura-viva/Peca.svelte';
   import dados from '../../data/quimica-geral-02-mol-e-estequiometria.json';
   import { calcularMassaMolar, determinarFormulaEmpiricaEMolecular, formulaParaTexto, MASSAS_ATOMICAS, type Formula } from '../../lib/quimica-geral-02-mol-e-estequiometria';
-  import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
+  import { num as fmt } from '../figura-viva/num';
   import { lim } from '../figura-viva/gesto';
   import { correr } from '../figura-viva/animar';
   let { descricao }: { descricao: string } = $props();

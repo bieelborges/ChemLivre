@@ -4,7 +4,7 @@
   import Alca from '../figura-viva/Alca.svelte';
   import { lim } from '../figura-viva/gesto';
   import { REACOES, equacaoTexto, formulaParaTexto, massaMolarDe } from '../../lib/quimica-geral-02-mol-e-estequiometria';
-  import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
+  import { num as fmt } from '../figura-viva/num';
   let { descricao }: { descricao: string } = $props();
   const LISTA = [{ id: 'amonia', b: 0, max: 3 }, { id: 'agua', b: 0, max: 4 }, { id: 'ferro', b: 0, max: 3 }, { id: 'propano', b: 0, max: 2 }];
   let k = $state(0), n = $state(0.5), lado = $state(0);

@@ -5,7 +5,7 @@
   import { noSvg, lim, seta } from '../figura-viva/gesto';
   import { REACOES, massaMolarDe } from '../../lib/quimica-geral-02-mol-e-estequiometria';
   import { sorte } from '../fisico-quimica-05-misturas/particulas.svelte';
-  import { fmt } from '../fisico-quimica-01-gases-reais/grafico';
+  import { num as fmt } from '../figura-viva/num';
   let { descricao }: { descricao: string } = $props();
   const r = REACOES.find((q) => q.id === 'cloreto-de-prata')!, MA = massaMolarDe(r.reagentes[0]!.formula), MB = massaMolarDe(r.produtos[0]!.formula), AM = 17, N = 50, PERDIDO = 3;
   let pureza = $state(1), levou = $state<number[]>([]), esp = $state({ x: 214, y: 86 }), preso = false;

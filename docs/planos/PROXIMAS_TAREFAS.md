@@ -92,7 +92,7 @@ _Refazer inteiro_
 - [x] (30/12, conferido no navegador) Físico-Química: potencial químico e fases puras
 - [x] (30/12, conferido no navegador) Bioquímica: estrutura de proteínas
 - [x] (30/12, conferido no navegador) Química Geral: mol e estequiometria
-- [ ] Físico-Química: primeira lei e termoquímica (o trabalho não tem pistão, só botões e gráfico)
+- [x] (30/12, conferido no navegador) Físico-Química: primeira lei e termoquímica
 - [ ] Físico-Química: gases reais (gráficos com botões; barras de Zc)
 - [ ] Analítica: volumetria ácido-base (sem bureta para manipular)
 - [ ] Analítica: volumetria de precipitação
