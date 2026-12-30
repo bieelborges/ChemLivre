@@ -27,32 +27,33 @@ formato: visual
   (8) o nome "Winkler" (1888) e o perigo do vapor de iodo foram conferidos (Chemistry LibreTexts e PubChem/NIOSH/GHS), enquanto o tratamento de resíduos de Cr(VI), permanganato e iodo segue norma institucional (ABNT NBR 10004 / BPL); (9) o reagente de Karl Fischer fica para o M11
   (coulometria), por decisão do projeto; (10) os oxidantes MnO₄⁻ e Cr₂O₇²⁻ do painel âncora têm concentrações NOSSAS (dão V de equivalência de 25,00 mL).
   Sem TeX no MDX: fórmulas em Unicode.
+  Refeito em 30/12/2026 por manipulação direta.
 */}
 
-import CurvaRedoxNernstViva from '../../components/analitica-volumetria-redox/CurvaRedoxNernstViva.svelte';
-import PotencialFormalMeios from '../../components/analitica-volumetria-redox/PotencialFormalMeios.svelte';
-import IndicadoresRedox from '../../components/analitica-volumetria-redox/IndicadoresRedox.svelte';
-import ComparadorJonesWalden from '../../components/analitica-volumetria-redox/ComparadorJonesWalden.svelte';
-import ComparadorOxidantesPadrao from '../../components/analitica-volumetria-redox/ComparadorOxidantesPadrao.svelte';
-import CicloIodometricoAmido from '../../components/analitica-volumetria-redox/CicloIodometricoAmido.svelte';
+import FioDePlatina from '../../components/analitica-volumetria-redox/FioDePlatina.svelte';
+import AcidoAbracaOFerro from '../../components/analitica-volumetria-redox/AcidoAbracaOFerro.svelte';
+import PingarOIndicador from '../../components/analitica-volumetria-redox/PingarOIndicador.svelte';
+import ColunasQueReduzem from '../../components/analitica-volumetria-redox/ColunasQueReduzem.svelte';
+import DegrausDoEletron from '../../components/analitica-volumetria-redox/DegrausDoEletron.svelte';
+import HoraDoAmido from '../../components/analitica-volumetria-redox/HoraDoAmido.svelte';
 import Questao from '../../components/questoes/Questao.astro';
 
-<Cena id="curva-redox-nernst" titulo="A curva de potencial: independe da diluição, mas não da estequiometria" ancora>
-  <CurvaRedoxNernstViva
+<Cena id="curva-redox-nernst" titulo="O fio de platina desenha a curva do potencial" ancora>
+  <FioDePlatina
     client:visible
-    descricao="Titulador redox com gráfico do potencial E, em volts contra o eletrodo padrão de hidrogênio, contra o volume de titulante, até o dobro do volume de equivalência. Grupos de botões escolhem o analito (ferro II ou urânio IV), o titulante (cério IV, permanganato ou dicromato), o meio (perclórico, sulfúrico ou fosfórico) e um indicador. Controles em passos mudam a diluição, o pH e o volume. Uma linha tracejada marca a média simples dos dois potenciais formais e um quadrado, o ponto de equivalência. A leitura traz o volume de equivalência, o potencial no ponto de equivalência, o desvio da média simples e se a curva é simétrica."
+    descricao="Bureta com torneira, erlenmeyer e um fio de platina ligado a um voltímetro. Quatro reações: ferro dois com cério quatro, a mesma dez vezes mais diluída, urânio quatro com cério quatro e ferro dois com permanganato. As curvas ficam no gráfico para comparar, com a média dos dois potenciais e o ponto de equivalência marcados."
   />
   <Legenda>
-    Troque o oxidante e dilua as soluções: a curva não muda de lugar. Mas se um par troca mais elétrons que o outro, o <Termo id="equacao-de-nernst">Nernst</Termo> faz o ponto de equivalência fugir da média simples e a curva fica assimétrica.
+    Titule, dilua dez vezes e compare: a curva é a mesma. Mas se um par troca mais elétrons que o outro, o <Termo id="equacao-de-nernst">Nernst</Termo> faz a equivalência fugir da média.
   </Legenda>
   <EntendaMelhor titulo="Nernst em cada região, E_PE e a curva assimétrica">
     **O sistema tem um potencial só.** Numa reação rápida e reversível, as duas semirreações estão sempre em equilíbrio, e o eletrodo de platina lê o mesmo E para as duas *(Fund8, Seção 19D.1, p. 547)*. Antes do ponto de equivalência é fácil usar o par do analito (Fe²⁺ e Fe³⁺ vêm direto da estequiometria); depois, o par do titulante em excesso; o E antes da primeira gota fica indefinido *(p. 547–548, 550)*. O volume total aparece em cima e em baixo da razão e se cancela: a curva independe da diluição enquanto as soluções não ficam diluídas demais *(p. 550–552)*.
 
-    **No PE.** Somando as duas equações de Nernst, o termo do logaritmo vira zero, e para Fe²⁺ + Ce⁴⁺ em H₂SO₄ 1 M sai a média simples (0,68 + 1,44)/2 = 1,06 V *(Eq. 19.12, p. 548; Tab. 19.2, p. 551)*. No U⁴⁺ + 2 Ce⁴⁺ o peso é 2:1 e a conta tem [H⁺]⁴: E_PE = (2 × 0,334 + 1,44)/3 = 0,703 V com [H⁺] = 1 *(Ex. 19.11, p. 548–549)*. O painel reproduz a coluna inteira da Tab. 19.2 *(p. 551)*, dentro do arredondamento do livro.
+    **No PE.** Somando as duas equações de Nernst, o termo do logaritmo vira zero, e para Fe²⁺ + Ce⁴⁺ em H₂SO₄ 1 M sai a média simples (0,68 + 1,44)/2 = 1,06 V *(Eq. 19.12, p. 548; Tab. 19.2, p. 551)*. No U⁴⁺ + 2 Ce⁴⁺ o peso é 2:1 e a conta tem [H⁺]⁴: E_PE = (2 × 0,334 + 1,44)/3 = 0,703 V com [H⁺] = 1 *(Ex. 19.11, p. 548–549)*. O modelo reproduz a coluna inteira da Tab. 19.2 *(p. 551)*, dentro do arredondamento do livro.
 
     **Assimetria.** As curvas são simétricas quando analito e titulante reagem 1:1; senão, são assimétricas *(p. 552)*. Para 5 Fe²⁺ + MnO₄⁻ + 8 H⁺ o par do MnO₄⁻ (5 e⁻) pesa cinco vezes: E_PE = (E°′Fe + 5 E°Mn)/6 − (8 × 0,0592/6) pH. Pelo painel, em pH 0 isto dá 1,372 V, contra 1,095 V da média simples, e cai 0,079 V por unidade de pH *(conta nossa, pelo método do Ex. 19.11)*. Com dicromato (2 Cr³⁺ por Cr₂O₇²⁻) o PE depende até da concentração: sobe 0,0085 V a cada diluição de dez vezes *(conta nossa)*.
 
-    **Como o painel calcula.** O livro resolve só o caso 1:1 com a equação mestra *(Recuadro 19.3, p. 555–558)*. O painel iguala os elétrons que o redutor perde aos que o oxidante ganha, com cada fração dada pelo Nernst do seu par; vale para qualquer estequiometria e usa 0,05916 V (o livro arredonda para 0,0592). As concentrações de MnO₄⁻ (0,0200 M) e de Cr₂O₇²⁻ (0,01667 M) do painel são nossas.
+    **Como o modelo calcula.** O livro resolve só o caso 1:1 com a equação mestra *(Recuadro 19.3, p. 555–558)*. O modelo iguala os elétrons que o redutor perde aos que o oxidante ganha, com cada fração dada pelo Nernst do seu par; vale para qualquer estequiometria e usa 0,05916 V (o livro arredonda para 0,0592). A concentração de MnO₄⁻ (0,0200 M) da figura é nossa.
 
     **Constante e cinética.** K é grande quando os E° estão distantes: log K = n(E°ox − E°red)/0,0592 *(Recuadro 19.2, p. 544–545)*; para 2 MnO₄⁻ + 3 Mn²⁺ + 2 H₂O o livro obtém 47,1 *(Ex. 19.10, p. 545–546)*. K alto não basta: o As(III) com Ce(IV) leva horas sem catalisador *(Recuadro 19.4, p. 560)*.
 
@@ -60,53 +61,53 @@ import Questao from '../../components/questoes/Questao.astro';
   </EntendaMelhor>
 </Cena>
 
-<Cena id="potencial-formal" titulo="Por que o mesmo par muda de potencial conforme o ácido">
-  <PotencialFormalMeios
+<Cena id="potencial-formal" titulo="O ácido abraça o ferro e muda o potencial">
+  <AcidoAbracaOFerro
     client:visible
-    descricao="Gráfico com quatro colunas, uma para cada meio: perclórico 1 M, sulfúrico 1 M, clorídrico 1 M e fosfórico 2 M. Em cada coluna, um círculo marca o potencial formal do par ferro III e II, ligado por um traço à linha tracejada do potencial padrão 0,771 volt, e um quadrado marca o do cério IV e III quando o livro traz o valor. Uma barra grossa mostra o salto da titulação do ferro II com cério IV. Um controle em passos destaca uma coluna e a leitura traz os números."
+    descricao="Béquer com Fe³⁺ e Fe²⁺ em partes iguais e quatro frascos de ácido que se arrastam até ele. Os ânions cercam o Fe³⁺, muito no fosfórico e quase nada no perclórico, e uma escada de potenciais marca o par do ferro e o do cério em cada meio, com a distância entre eles."
   />
   <Legenda>
-    O ânion do meio prende o Fe³⁺ mais que o Fe²⁺ e abaixa o potencial. Percorra os meios: o círculo do ferro desce em fosfórico, e o quadrado do cério sobe de sulfúrico para perclórico.
+    Leve cada ácido ao béquer. O ânion prende o Fe³⁺ mais que o Fe²⁺ e abaixa o potencial; o meio também muda o do cério, e com ele o tamanho do salto.
   </Legenda>
   <EntendaMelhor titulo="Potencial padrão × potencial formal">
     **O problema.** O E° vale para atividades unitárias; na prática há força iônica alta, complexação e protonação. Em H₂SO₄ 1 M o Fe³⁺/Fe²⁺ medido é +0,68 V, em HCl 1 M é +0,70 V e em H₃PO₄ 2 M cai a +0,46 V; o livro explica pela maior estabilidade dos complexos do Fe(III) com cloreto, sulfato e fosfato *(Fund8, Seção 18C.7, p. 523–524)*. Em HClO₄ 1 M o valor é cerca de 0,73 V *(p. 523)*.
 
-    **Potencial formal.** É o potencial da semicela quando a razão das concentrações analíticas é 1, com o meio especificado *(Seção 18C.7, p. 524)*. A tabela do Apêndice 5 traz o E° e, em outra coluna, os formais *(p. A-13 a A-15)*. O Ce⁴⁺/Ce³⁺ vale 1,70 V em HClO₄ 1 M, 1,61 V em HNO₃ 1 M e 1,44 V em H₂SO₄ 1 M *(p. A-13 e Seção 20C.1, p. 575)*. O painel usa o valor do HClO₄ para o Fe (0,732 V) tirado do Apêndice 5, lido de uma coluna de OCR: a conferir.
+    **Potencial formal.** É o potencial da semicela quando a razão das concentrações analíticas é 1, com o meio especificado *(Seção 18C.7, p. 524)*. A tabela do Apêndice 5 traz o E° e, em outra coluna, os formais *(p. A-13 a A-15)*. O Ce⁴⁺/Ce³⁺ vale 1,70 V em HClO₄ 1 M, 1,61 V em HNO₃ 1 M e 1,44 V em H₂SO₄ 1 M *(p. A-13 e Seção 20C.1, p. 575)*. O modelo usa o valor do HClO₄ para o Fe (0,732 V) tirado do Apêndice 5, lido de uma coluna de OCR: a conferir.
 
     **O efeito no salto.** Com Ce⁴⁺ o PE passa de 1,06 V (H₂SO₄) para cerca de 1,22 V (HClO₄); este último é conta nossa. Para titular o ferro com MnO₄⁻, o H₃PO₄ abaixa o início do salto de 0,86 para 0,64 V (E de 99,9 % do PE), como no método de Zimmermann–Reinhardt *(definido no Glosário, p. G-13)*; além de reduzir o potencial formal, o H₃PO₄ forma complexo fosfato incolor com Fe³⁺, eliminando a cor amarela dos clorocomplexos de Fe(III) que mascararia o ponto final do MnO₄⁻ *(Chemistry LibreTexts)*. O limite de ±0,1 % do PE para o "salto" é critério nosso.
 
-    **O que não há.** O livro não traz o E°′ do Ce⁴⁺ em HCl ou H₃PO₄, nem formais do MnO₄⁻ ou do Cr₂O₇²⁻ em ácidos 1 M (para o dicromato diz apenas "1,0 a 1,1 V", p. 583); o painel mostra "sem dado" em vez de inventar. O MnO₄⁻ oxida o Cl⁻ lentamente e não serve em HCl sem cuidados *(p. 576)*; o Ce⁴⁺ em H₂SO₄ não oxida o cloreto.
+    **O que não há.** O livro não traz o E°′ do Ce⁴⁺ em HCl ou H₃PO₄, nem formais do MnO₄⁻ ou do Cr₂O₇²⁻ em ácidos 1 M (para o dicromato diz apenas "1,0 a 1,1 V", p. 583); por isso a figura não mostra o cério nesses meios. O MnO₄⁻ oxida o Cl⁻ lentamente e não serve em HCl sem cuidados *(p. 576)*; o Ce⁴⁺ em H₂SO₄ não oxida o cloreto.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="indicadores-redox" titulo="Indicadores redox: a janela de viragem contra o salto">
-  <IndicadoresRedox
+<Cena id="indicadores-redox" titulo="O indicador vira no potencial dele">
+  <PingarOIndicador
     client:visible
-    descricao="Onze linhas, uma para cada indicador redox da tabela do livro, de 1,25 a 0,28 volt. Em cada linha, uma faixa sombreada marca o salto de potencial da titulação escolhida e uma barra pequena marca a janela de viragem do indicador, de mais ou menos 0,03 volt em torno do potencial de transição. À direita, uma palavra e um símbolo dizem se a janela fica dentro, em parte ou fora do salto. Um controle em passos troca a titulação e botões abrem os indicadores específicos: amido, tiocianato e permanganato."
+    descricao="Erlenmeyer com ferro dois sendo titulado com cério quatro, curva de potencial com o salto sombreado e quatro gotas de indicador que se arrastam até o frasco: azul de metileno, difenilamina, ferroína e nitroferroína. Arrastando o ponto pela curva, a cor do frasco muda no potencial de transição de cada um."
   />
   <Legenda>
-    Escolha a titulação e toque num indicador: ele só serve se a janela estreita de viragem cai dentro do salto. A ferroína serve para todas as do ferro; a difenilamina vira cedo demais.
+    Pingue uma gota e arraste o ponto pela curva. O indicador só serve se vira dentro do salto: a ferroína serve; a difenilamina vira cedo demais neste meio.
   </Legenda>
   <EntendaMelhor titulo="Indicadores gerais e específicos (Seção 19E)">
-    **Gerais.** Mudam de cor ao se oxidar ou reduzir, sem depender da química do analito *(Fund8, Seção 19E.1, p. 560–561)*. Com E = E°In − (0,0592/n) log([In_red]/[In_ox]), a cor muda quando a razão varia cerca de 100 vezes, isto é, E°In ± 0,0592/n; com n = 2, basta uma variação de 0,059 V *(Eq. 19.13, p. 561–562)*. Muitos têm n = 2; o painel assume n = 2 para todos *(simplificação nossa)*.
+    **Gerais.** Mudam de cor ao se oxidar ou reduzir, sem depender da química do analito *(Fund8, Seção 19E.1, p. 560–561)*. Com E = E°In − (0,0592/n) log([In_red]/[In_ox]), a cor muda quando a razão varia cerca de 100 vezes, isto é, E°In ± 0,0592/n; com n = 2, basta uma variação de 0,059 V *(Eq. 19.13, p. 561–562)*. Muitos têm n = 2; o modelo assume n = 2 para todos *(simplificação nossa)*.
 
     **A tabela.** São onze indicadores, de +1,25 V (complexo de 5-nitro-1,10-fenantrolina com Fe(II)) a +0,28 V (fenosafranina) *(Tab. 19.3, impressa "19.5" na cópia, p. 562)*. Os nomes e cores foram lidos de OCR de colunas separadas e alinhados pela ordem da tabela: a conferir; o localizante do ácido difenilaminodicarboxílico (2,2′ ou 2,3′) saiu ambíguo. Os prótons participam da reação de muitos indicadores, então a transição depende do pH *(nota lateral, p. 561)*.
 
-    **Ferroína.** O complexo (fen)₃Fe³⁺/(fen)₃Fe²⁺ vai de azul pálido a vermelho; como o azul é fraco, considera-se o fim com cerca de 10 % do indicador na forma Fe(II): transição ≈ +1,11 V em H₂SO₄ 1 M. Reação rápida e reversível, cor intensa, soluções estáveis, forma oxidada inerte frente a oxidantes fortes; decompõe-se acima de 60 °C *(p. 562)*. Com Fe²⁺/Ce⁴⁺ o painel dá erro de volume desprezível.
+    **Ferroína.** O complexo (fen)₃Fe³⁺/(fen)₃Fe²⁺ vai de azul pálido a vermelho; como o azul é fraco, considera-se o fim com cerca de 10 % do indicador na forma Fe(II): transição ≈ +1,11 V em H₂SO₄ 1 M. Reação rápida e reversível, cor intensa, soluções estáveis, forma oxidada inerte frente a oxidantes fortes; decompõe-se acima de 60 °C *(p. 562)*. Com Fe²⁺/Ce⁴⁺ o modelo dá erro de volume desprezível.
 
-    **O que o painel faz.** Compara a janela com o salto de ±0,1 % do PE (critério nosso) e calcula, pela curva exata, o erro de volume da viragem. O ácido difenilaminossulfônico, que o livro recomenda para o dicromato *(p. 583)*, vira com −0,13 % de erro pelo modelo: só em parte dentro do salto, mas aceitável. A Fig. 19.5 do livro *(p. 563)* compara indicadores com outras titulações; não reproduzimos os números dela.
+    **O que o modelo faz.** Compara a janela com o salto de ±0,1 % do PE (critério nosso) e calcula, pela curva exata, o erro de volume da viragem. O ácido difenilaminossulfônico, que o livro recomenda para o dicromato *(p. 583)*, vira com −0,13 % de erro pelo modelo: só em parte dentro do salto, mas aceitável. A Fig. 19.5 do livro *(p. 563)* compara indicadores com outras titulações; não reproduzimos os números dela.
 
     **Específicos.** O amido forma um complexo azul-escuro com o I₃⁻ e indica o fim das titulações que produzem ou consomem iodo; o tiocianato indica o fim da titulação de Fe(III) com Ti(III) pelo sumiço do vermelho *(Seção 19E.2, p. 563)*; o MnO₄⁻ é autoindicador *(p. 576)*.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="redutores-walden-jones" titulo="Colunas de Walden e de Jones: o que cada uma reduz">
-  <ComparadorJonesWalden
+<Cena id="redutores-walden-jones" titulo="Duas colunas, duas forças">
+  <ColunasQueReduzem
     client:visible
-    descricao="Sete botões de íons possíveis na amostra (ferro III, titânio IV, cromo III, urânio VI, vanádio V, molibdênio VI e cobre II), com ferro e titânio marcados no início. Duas colunas lado a lado, a de Walden com prata em ácido clorídrico e a de Jones com amálgama de zinco, listam para cada íon marcado se ele é reduzido, o produto e os elétrons por mol. Embaixo de cada coluna, uma barra mostra a quantidade de permanganato gasta depois da coluna, por milimol de cada íon."
+    descricao="Coluna de Walden, com prata, e de Jones, com amálgama de zinco. Fe³⁺, TiO²⁺, V(V) e Cr³⁺ se arrastam para o topo de uma delas, descem e saem reduzidos ou intactos no béquer de baixo, com o permanganato necessário para titular o que saiu."
   />
   <Legenda>
-    Marque Fe³⁺ e TiO²⁺: o Walden reduz só o ferro; o Jones reduz os dois, e o titânio consome permanganato junto. O Walden, menos redutor, é o mais seletivo.
+    Despeje Fe³⁺ e TiO²⁺ nas duas colunas. O Walden reduz só o ferro; o Jones reduz os dois, e o titânio consome permanganato junto.
   </Legenda>
   <EntendaMelhor titulo="Pré-redução: Tab. 20.1">
     **Por que.** O analito precisa estar num só estado de oxidação; uma amostra de ferro dissolvida traz Fe(II) e Fe(III) misturados, e para titular com oxidante é preciso reduzir tudo a Fe(II) antes. O excesso de redutor auxiliar deve poder ser removido, porque interfere *(Fund8, Seção 20A, p. 569–570)*.
@@ -115,19 +116,19 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **A comparação.** Com os E° do Apêndice 5, a prata (AgCl/Ag, +0,222 V) é muito menos redutora que o zinco (−0,763 V); por isso o Walden não alcança TiO²⁺ (+0,099 V) nem Cr³⁺ (−0,408 V). A regra por E° falha no Cu²⁺ → Cu⁺ (+0,153 V, que o livro lista no Walden): em HCl, o Cl⁻ estabiliza o Cu(I) como CuCl(s) ou cloro-complexos (CuCl₂⁻, *Housecroft, 2ª ed.*), elevando o potencial de Cu²⁺ + Cl⁻ + e⁻ ⇌ CuCl(s) a E° ≈ +0,538 V *(Chemistry LibreTexts)*, bem acima do par AgCl/Ag (+0,22233 V, *CRC Seção 8, PDF p. 1217*). Do Mo(VI) não há E° no Apêndice 5 local *(não consta do livro)*; o CRC lista MoO₃/Mo (+0,075 V, *PDF p. 1219 e 1222*), e tabelas padrão dão H₂MoO₄ + 2 H⁺ + e⁻ ⇌ MoO₂⁺ + 2 H₂O com E° ≈ +0,40 V *(Chemistry LibreTexts)*.
 
-    **A conta do painel.** Cada elétron que a coluna deixa na espécie reduzida é retirado depois pelo MnO₄⁻ (5 e⁻): para 1 mmol de Fe e 1 mmol de Ti, o permanganato gasta 0,2 mmol após o Walden e 0,4 mmol após o Jones. A contagem é nossa, a partir das semirreações da tabela; no Jones o produto do Ti(IV) é Ti³⁺ (o OCR da tabela trouxe Ti²⁺, que não combina com a semirreação de partida). Parte do U vai a U³⁺ no Jones; agitar com ar volta a U⁴⁺ *(nota da tabela, p. 570)*.
+    **A conta da figura.** Cada elétron que a coluna deixa na espécie reduzida é retirado depois pelo MnO₄⁻ (5 e⁻): para 1 mmol de Fe e 1 mmol de Ti, o permanganato gasta 0,2 mmol após o Walden e 0,4 mmol após o Jones. A contagem é nossa, a partir das semirreações da tabela; no Jones o produto do Ti(IV) é Ti³⁺ (o OCR da tabela trouxe Ti²⁺, que não combina com a semirreação de partida). Parte do U vai a U³⁺ no Jones; agitar com ar volta a U⁴⁺ *(nota da tabela, p. 570)*.
 
     **Oxidantes auxiliares.** Para titular com redutor padrão, a solução precisa de pré-oxidação: bismutato de sódio (Mn(II) → MnO₄⁻), peroxidissulfato de amônio (Cr(III) → dicromato, Ce(III) → Ce(IV), com traços de Ag⁺) e peróxido de hidrogênio, cujo excesso se destrói fervendo *(Seção 20A.2, p. 571)*.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="oxidantes-padrao" titulo="Os oxidantes da bancada: força, indicador e cuidado">
-  <ComparadorOxidantesPadrao
+<Cena id="oxidantes-padrao" titulo="Até onde cai o elétron do ferro">
+  <DegrausDoEletron
     client:visible
-    descricao="Cinco linhas, uma para cada oxidante padrão da tabela do livro: permanganato, bromato, cério IV, dicromato e iodo. Em cada linha, uma barra horizontal vai do potencial formal do par ferro III e II, uma linha tracejada, até o potencial do oxidante, com um traço na ponta, e à direita aparece o logaritmo da constante de equilíbrio contra o ferro II. A barra fica vazada quando a reação é incompleta, como no iodo. Tocar numa linha mostra o produto, o padrão primário, o indicador, a estabilidade e o aviso de segurança."
+    descricao="Escada de potenciais em que o valor cresce para baixo. O elétron do Fe²⁺ se arrasta até cinco oxidantes: iodo, dicromato, cério quatro, bromato e permanganato. Quanto maior o potencial, mais fundo ele cai; no iodo ele teria de subir e volta."
   />
   <Legenda>
-    Toque num oxidante e compare quanto ele passa do Fe²⁺: o iodo, fraco, não oxida o ferro por completo. Cada reagente traz um cuidado: permanganato com orgânicos, Cr(VI) cancerígeno, iodo sem rolha de cortiça.
+    Leve o elétron a cada oxidante. Quanto mais fundo ele cai, mais completa a reação. O iodo, fraco, não oxida o ferro por completo, e cada reagente traz um cuidado.
   </Legenda>
   <EntendaMelhor titulo="Permanganato, Ce(IV), dicromato e iodo (Tab. 20.3)">
     **Os cinco.** Os potenciais vão de 0,5 a 1,5 V; a escolha depende da força do analito como redutor, da velocidade da reação, da estabilidade da solução, do custo e do indicador *(Fund8, Tab. 20.3 e Seção 20C, p. 575)*. O bromato fica só na tabela.
@@ -136,19 +137,19 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Dicromato.** Cr₂O₇²⁻ + 14 H⁺ + 6 e⁻ → 2 Cr³⁺ + 7 H₂O, E° = 1,33 V; fervível, estável, não oxida o HCl e é padrão primário, mas tem potencial baixo e reação lenta com alguns redutores; o indicador usual é o ácido difenilaminossulfônico *(Seção 20C.2, p. 583)*. No Ex. 20.6, o etanol de um brandy é oxidado com excesso de dicromato e o resto é retrotitulado com Fe²⁺: 40,4 % (p/v) *(p. 583–584)*, que o modelo reproduz.
 
-    **Iodo.** I₃⁻ + 2 e⁻ → 3 I⁻, E° = 0,536 V; oxidante fraco, útil por ser seletivo a redutores fortes, com amido sensível e reversível; a solução é volátil e instável e se normaliza com frequência *(Seção 20C.3, p. 584–585)*. Contra o Fe²⁺ o log K do painel é negativo: a reação não é completa.
+    **Iodo.** I₃⁻ + 2 e⁻ → 3 I⁻, E° = 0,536 V; oxidante fraco, útil por ser seletivo a redutores fortes, com amido sensível e reversível; a solução é volátil e instável e se normaliza com frequência *(Seção 20C.3, p. 584–585)*. Contra o Fe²⁺ o log K é negativo *(conta nossa)*: a reação não é completa.
 
     **Segurança.** O KMnO₄ sólido reage violentamente com matéria orgânica *(nota lateral, p. 575)*. O Cr(VI) é carcinógeno conhecido *(Recuadro 20.1, p. 577)*, e o livro manda ler a ficha de segurança do dicromato e seguir todas as precauções *(p. 583)*. O frasco de iodo nunca deve levar rolha de cortiça ou borracha *(p. 585)*, e o vapor de I₂ é tóxico e fortemente irritante para vias respiratórias, olhos e pele *(PubChem / NIOSH / GHS: limite teto 0,1 ppm = 1 mg/m³, IDLH 2 ppm)*. O tratamento e o descarte do resíduo de Cr(VI), de permanganato e de iodo não constam dos textos locais e seguem norma institucional de descarte *(ABNT NBR 10004 / BPL)*: segregue em frasco próprio e siga o procedimento da sua instituição; o módulo não dá receita de destruição.
   </EntendaMelhor>
 </Cena>
 
-<Cena id="iodimetria-iodometria" titulo="Iodimetria direta × iodometria indireta: quando entra o amido">
-  <CicloIodometricoAmido
+<Cena id="iodimetria-iodometria" titulo="A hora certa do amido">
+  <HoraDoAmido
     client:visible
-    descricao="Um frasco de Erlenmeyer desenhado ao lado de um texto que descreve cada etapa. Botões escolhem o procedimento: dosagem de hipoclorito por iodometria, oxigênio dissolvido por iodometria, ou ácido ascórbico por iodimetria direta. Um controle em passos avança as etapas e o texto diz a equação, a cor do frasco escrita por extenso (marrom, amarelo, azul-escuro ou incolor) e se o amido já foi adicionado."
+    descricao="Erlenmeyer com hipoclorito, bureta de tiossulfato com torneira, frasco de iodeto de potássio e conta-gotas de amido que se arrastam. O iodo liberado é marrom, clareia até o amarelo, fica azul-escuro com amido e termina incolor. Um botão troca para a dosagem direta de vitamina C com iodo, em que o fim é o azul."
   />
   <Legenda>
-    Na <Termo id="iodimetria-e-iodometria">iodometria</Termo> o iodo é liberado e titulado com tiossulfato; o amido só entra no amarelo, para não se decompor. Na iodimetria direta ele pode entrar logo, e o azul marca o fim.
+    Na <Termo id="iodimetria-e-iodometria">iodometria</Termo> o iodo é liberado e titulado com tiossulfato; o amido só entra no amarelo, para não se decompor. Na iodimetria direta ele entra logo, e o azul marca o fim.
   </Legenda>
   <EntendaMelhor titulo="Tiossulfato, amido e as razões molares">
     **Iodometria.** Junta-se KI em excesso à solução ligeiramente ácida de um oxidante; ele libera I₂ em quantidade equivalente, e o I₂ é titulado com Na₂S₂O₃ padrão. Exemplo do livro: ClO⁻ + 2 I⁻ + 2 H⁺ → Cl⁻ + I₂ + H₂O e depois I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻ *(Fund8, Seção 20B.2, p. 572; Eq. 20.1)*. A conversão quantitativa a tetrationato exige pH menor que 7 *(p. 572)*; em ácido forte o tiossulfato dá enxofre sólido *(p. 573)*. A razão é 1 ClO⁻ = 2 S₂O₃²⁻.
@@ -157,7 +158,7 @@ import Questao from '../../components/questoes/Questao.astro';
 
     **Padronização.** O KIO₃ libera iodo com KI e ácido: 1 IO₃⁻ = 3 I₂ = 6 S₂O₃²⁻; 0,1210 g dão 0,08147 M em 41,64 mL de tiossulfato *(Ex. 20.1, p. 574)*, que o modelo reproduz. A solução de tiossulfato é estável ao ar, mas se decompõe em S e HSO₃⁻, sobretudo em meio ácido, e por bactérias *(p. 573)*.
 
-    **Oxigênio dissolvido.** O O₂ oxida Mn(OH)₂ a Mn(OH)₃ em meio básico; em meio ácido o Mn(III) vira Mn²⁺ *(Tab. 20.2, p. 574)*. Somando com o iodeto, 1 O₂ = 4 Mn(III) = 2 I₂ = 4 S₂O₃²⁻ (soma nossa). Trata-se do método clássico de Winkler *(Lajos Winkler, 1888; Chemistry LibreTexts; no Skoog-Fund8 o nome "Winkler" aparece na p. 448 para mistura carbonato/hidróxido)*. Os exemplos numéricos do painel são nossos: 10,00 mL de tiossulfato 0,1000 M em 25,00 mL de hipoclorito dão 0,0200 M de ClO⁻.
+    **Oxigênio dissolvido.** O O₂ oxida Mn(OH)₂ a Mn(OH)₃ em meio básico; em meio ácido o Mn(III) vira Mn²⁺ *(Tab. 20.2, p. 574)*. Somando com o iodeto, 1 O₂ = 4 Mn(III) = 2 I₂ = 4 S₂O₃²⁻ (soma nossa). Trata-se do método clássico de Winkler *(Lajos Winkler, 1888; Chemistry LibreTexts; no Skoog-Fund8 o nome "Winkler" aparece na p. 448 para mistura carbonato/hidróxido)*. Os exemplos numéricos da figura são nossos: 10,00 mL de tiossulfato 0,1000 M em 25,00 mL de hipoclorito dão 0,0200 M de ClO⁻.
 
     **Iodimetria.** O iodo oxida redutores diretamente (As(III), Sn(II), H₂S, sulfito, hidrazina, ácido ascórbico) *(Tab. 20.6, p. 585)*. O I₂ é pouco solúvel em água (0,001 M): dissolve-se em KI concentrado, formando I₃⁻ *(p. 585)*. Atenção à segurança do iodo: frasco sem rolha de cortiça ou borracha *(p. 585)* e cuidado com o vapor de I₂, irritante severo de vias respiratórias, olhos e pele *(PubChem / NIOSH / GHS; ver cena anterior)*.
   </EntendaMelhor>

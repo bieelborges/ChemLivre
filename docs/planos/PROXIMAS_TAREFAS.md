@@ -97,7 +97,7 @@ _Refazer inteiro_
 - [x] (30/12, conferido no navegador) Analítica: volumetria ácido-base
 - [x] (30/12, conferido no navegador) Analítica: volumetria de precipitação
 - [x] (30/12, conferido no navegador) Analítica: volumetria de complexação
-- [ ] Analítica: volumetria redox
+- [x] (30/12, conferido no navegador) Analítica: volumetria redox
 - [ ] Analítica: gravimetria
 - [ ] Analítica: atividade e equilíbrios (γ por cima da figura dos íons)
 - [ ] Analítica: calibração e validação
