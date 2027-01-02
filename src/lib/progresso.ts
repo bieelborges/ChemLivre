@@ -66,6 +66,21 @@ export function marcarConcluido(modulo: string, concluido = true, a: Armazem | n
   if (concluido) registrarDia(a, hoje);
 }
 
+/**
+ * Onde continuar: o primeiro módulo não estudado depois do último que o aluno marcou, na mesma trilha; se não houver,
+ * o primeiro que falta nela; se a trilha acabou, o mesmo na trilha marcada antes dela. `ordem` traz as chaves em ordem de estudo.
+ */
+export function proximoModulo(ordem: string[], lista: ProgressoModulo[]): string | null {
+  const feitos = lista.filter((p) => p.concluido && ordem.includes(p.modulo)).sort((x, y) => (Date.parse(y.em ?? '') || 0) - (Date.parse(x.em ?? '') || 0));
+  const estudado = new Set(feitos.map((p) => p.modulo));
+  for (const { modulo } of feitos) {
+    const trilha = ordem.filter((m) => m.split('/')[0] === modulo.split('/')[0]);
+    const falta = trilha.slice(trilha.indexOf(modulo)).find((m) => !estudado.has(m)) ?? trilha.find((m) => !estudado.has(m));
+    if (falta) return falta;
+  }
+  return null;
+}
+
 /** Data local AAAA-MM-DD. */
 export function chaveDoDia(d: Date): string {
   const m = String(d.getMonth() + 1).padStart(2, '0');

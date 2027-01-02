@@ -9,7 +9,8 @@
 - Bancadas: todas as 13 liberadas pelo Gabriel em 28/12 (as novas continuam entrando `em-breve` até ele conferir); precipitação e condutividade, cinética enzimática, calorimetria, dosagem de proteínas, crioscopia, relógio de iodo, recristalização da acetanilida, caseína do leite, aldólica cruzada, ciclo do cobre, cromatografia de aminoácidos, diagrama ternário, esterificação de Fischer, medidas e densidade, volume molar do hidrogênio e corrosão galvânica prontas em 28/12, e teste de chama em 29/12, `em-breve`.
 - Equipamentos: espectrofotômetro publicado; os outros 7 `em-breve`.
 - Fontes: nenhuma marca `[PENDENTE_FONTE]` nos dados nem no site; falta a cor do FeS.
-- Conta: no ar e testada pelo Gabriel (02/01). Parte 2, `/equipe` e `/dados-reais` com código pronto e banco pronto (migrações `0005` e `0006` aplicadas em 02/01); falta o push, com o OK dele.
+- Conta, parte 2, `/equipe` e `/dados-reais`: no ar desde 02/01 (`e19666c`). Falta o teste do Gabriel com conta real (`docs/planos/SUPABASE.md`).
+- Navegação e página inicial refeitas em 02/01, commit local **sem push**: lista única em `src/lib/navegacao.ts`.
 - Biblioteca: estante virtual pronta e ligada às referências dos módulos e à trilha por ementa.
 - Busca do site pronta (28/12), barra lateral e índices das trilhas e do laboratório refeitos. Auditoria de UX só no fim de todas as tarefas.
 - Ilustrações aprovadas: aproveitadas em 28/12 (vidrarias em 12 figuras e quatro esquemas de Inorgânica); as demais repetem figuras interativas que já existem. Pictogramas GHS só os oficiais.
@@ -19,4 +20,4 @@
 ## Próximo passo exato
 - Refazer os módulos com recursos genéricos (faltam 24 de 35), na ordem da lista. Feitos em 30/12: as linhas [x] dessa seção; o último foi gravimetria. Próximo: Analítica, atividade e equilíbrios.
 - Seguir a lista de `docs/planos/PROXIMAS_TAREFAS.md` na ordem (28/12: sem pedir aprovação, tarefas simples em segundo plano).
-- Módulos das trilhas: todos construídos em 29/12, um commit local cada. Faltam a conferência com os estudantes e a auditoria de UX final. Último push: 02/01 (`d6d3fce`).
+- Módulos das trilhas: todos construídos em 29/12, um commit local cada. Faltam a conferência com os estudantes e a auditoria de UX final. Último push: 02/01 (`e19666c`).

@@ -3,8 +3,8 @@
 // Mostra só a ideia qualitativa: no campo octaédrico, os 5 orbitais d
 // se separam em 3 de menor energia (t2g) e 2 de maior energia (eg),
 // separados por Δo. Não há nenhum valor numérico aqui.
-// Na Fase 2+ entra a simulação interativa; esta imagem continua como
-// versão sem JavaScript (critério de aceite 4 do prompt da interface).
+// A simulação interativa está no módulo de campo cristalino; a legenda leva até lá.
+import { url } from '../lib/caminhos';
 interface Props {
   descricao: string;
 }
@@ -39,7 +39,7 @@ const { descricao } = Astro.props;
     <text class="simbolo-orbital" x="306" y="120" text-anchor="end" dx="-12">Δ<tspan class="indice" dy="4">o</tspan></text>
   </svg>
   <figcaption class="legenda">
-    Campo octaédrico, modelo qualitativo. A simulação interativa chega com os módulos de coordenação.
+    Campo octaédrico, modelo qualitativo. <a href={url('/inorganica/campo-cristalino-e-campo-ligante')}>Mude Δ<sub>o</sub> e veja os elétrons se moverem</a>.
   </figcaption>
 </figure>
 

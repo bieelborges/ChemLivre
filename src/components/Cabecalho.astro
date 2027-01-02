@@ -1,15 +1,22 @@
 ---
-// Cabecalho.astro — barra do topo: símbolo + nome, menu e busca (o tema fica na barra lateral e, no celular, no menu).
-// No celular, o menu vira um botão "Menu" feito com <details>, que
-// abre e fecha SEM JavaScript (funciona até com internet ruim).
+// Cabecalho.astro — barra do topo: símbolo + nome, seções, busca e perfil (o tema fica na barra lateral e, no celular, no menu).
+// O nome da seção é um link; só a seta ao lado abre a lista. As listas são <details>: abrem SEM JavaScript
+// (funciona até com internet ruim); o script acrescenta Esc, clique fora e uma lista aberta por vez.
 import Simbolo from './Simbolo.astro';
 import BotaoTema from './BotaoTema.astro';
 import Busca from './Busca.astro';
 import BarraLateral from './BarraLateral.astro';
-import { menuPrincipal } from '../lib/navegacao';
-import { url, estaEm } from '../lib/caminhos';
+import IconeSecao from './IconeSecao.astro';
+import ItemLateral from './ItemLateral.astro';
+import { caminhoAtivo, caminhosDe, fimDoMenu, minhaArea, secoes, secoesDeConteudo } from '../lib/navegacao';
+import { url } from '../lib/caminhos';
 
 const atual = Astro.url.pathname;
+const ativo = caminhoAtivo(atual, caminhosDe([...secoes, ...fimDoMenu]));
+const naPagina = (caminho: string) => atual.replace(/\/$/, '') === url(caminho).replace(/\/$/, '');
+const marca = (caminho: string) => (caminho !== ativo ? undefined : naPagina(caminho) ? 'page' : 'true');
+/** A seção inteira: marcada também quando a página é de um dos seus itens. */
+const marcaSecao = (s: (typeof secoes)[number]) => (naPagina(s.caminho) ? 'page' : ativo && caminhosDe([s]).includes(ativo) ? 'true' : undefined);
 ---
 
 <header class="cabecalho">
@@ -23,14 +30,13 @@ const atual = Astro.url.pathname;
     <nav class="menu-largo" aria-label="Menu principal">
       <ul>
         {
-          menuPrincipal.map((item) => (
-            <li>
-              <a
-                href={url(item.caminho)}
-                aria-current={[item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c)) ? 'page' : undefined}
-              >
-                {item.rotulo}
-              </a>
+          secoesDeConteudo.map((s) => (
+            <li class="secao">
+              <a href={url(s.caminho)} aria-current={marcaSecao(s)}>{s.rotulo}</a>
+              <details data-lista-topo>
+                <summary><span class="so-leitor">Páginas de {s.rotulo}</span></summary>
+                <ul>{s.itens.map((i) => <li><a href={url(i.caminho)} aria-current={marca(i.caminho)}>{i.rotulo}</a></li>)}</ul>
+              </details>
             </li>
           ))
         }
@@ -39,25 +45,27 @@ const atual = Astro.url.pathname;
 
     <div class="acoes">
       <Busca />
-      <details class="menu-celular">
+      <nav class="perfil secao" aria-label={minhaArea.rotulo}>
+        <a href={url(minhaArea.caminho)} aria-current={marcaSecao(minhaArea)} title={minhaArea.rotulo}>
+          <IconeSecao icone={minhaArea.icone} />
+          <span class="so-leitor">{minhaArea.rotulo}</span>
+        </a>
+        <details data-lista-topo>
+          <summary><span class="so-leitor">Páginas de {minhaArea.rotulo}</span></summary>
+          <ul>{minhaArea.itens.map((i) => <li><a href={url(i.caminho)} aria-current={marca(i.caminho)}>{i.rotulo}</a></li>)}</ul>
+        </details>
+      </nav>
+      <details class="menu-celular" data-lista-topo>
         <summary>
-          <span class="so-leitor">Abrir o menu</span>
+          <span class="so-leitor">Menu</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </summary>
         <nav aria-label="Menu principal">
           <ul>
-            {
-              menuPrincipal.map((item) => (
-                <li>
-                  <a
-                    href={url(item.caminho)}
-                    aria-current={[item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c)) ? 'page' : undefined}
-                  >
-                    {item.rotulo}
-                  </a>
-                </li>
-              ))
-            }
+            {secoes.map((s) => <li><ItemLateral item={{ rotulo: s.rotulo, caminho: s.caminho, filhos: s.itens }} atual={atual} ativo={ativo} /></li>)}
+          </ul>
+          <ul class="fim">
+            {fimDoMenu.map((i) => <li><ItemLateral item={i} atual={atual} ativo={ativo} /></li>)}
           </ul>
           <div class="tema"><BotaoTema /></div>
         </nav>
@@ -65,6 +73,27 @@ const atual = Astro.url.pathname;
     </div>
   </div>
 </header>
+
+<script>
+  const listas = [...document.querySelectorAll<HTMLDetailsElement>('[data-lista-topo]')];
+  const fechar = (menos?: HTMLDetailsElement) => listas.forEach((d) => d !== menos && (d.open = false));
+  for (const lista of listas) {
+    lista.addEventListener('toggle', () => lista.open && fechar(lista));
+    // Saiu da lista com Tab: ela não fica aberta cobrindo a página.
+    lista.addEventListener('focusout', (e) => {
+      if (e.relatedTarget instanceof Node && !lista.contains(e.relatedTarget)) lista.open = false;
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (!listas.some((d) => d.contains(e.target as Node))) fechar();
+  });
+  document.addEventListener('keydown', (e) => {
+    const aberta = e.key === 'Escape' && listas.find((d) => d.open);
+    if (!aberta) return;
+    aberta.open = false;
+    aberta.querySelector('summary')?.focus();
+  });
+</script>
 
 <style>
   .cabecalho {
@@ -97,11 +126,12 @@ const atual = Astro.url.pathname;
   .menu-largo {
     margin-left: auto;
   }
-  .menu-largo ul {
+  .menu-largo > ul {
     display: flex;
     gap: var(--espaco-1);
   }
-  nav a {
+  .menu-largo a,
+  .perfil a {
     display: inline-flex;
     align-items: center;
     min-height: var(--altura-toque);
@@ -112,12 +142,78 @@ const atual = Astro.url.pathname;
     font-weight: 600;
     text-decoration: none;
   }
-  nav a:hover {
+  .menu-largo a:hover,
+  .perfil a:hover,
+  .secao summary:hover {
     color: var(--texto);
   }
-  nav a[aria-current='page'] {
+  .menu-largo a[aria-current],
+  .perfil a[aria-current] {
     background: var(--destaque-suave);
     color: var(--destaque-texto);
+  }
+  /* Seção: o nome (link) e, colada a ele, a seta que abre a lista. */
+  .secao {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .secao > a {
+    padding-right: var(--espaco-2);
+  }
+  .perfil > a {
+    justify-content: center;
+    width: var(--altura-toque);
+    padding: 0;
+  }
+  .secao summary {
+    display: grid;
+    place-items: center;
+    width: var(--altura-toque);
+    height: var(--altura-toque);
+    margin-left: calc(-1 * var(--espaco-1));
+    border-radius: var(--raio-pilula);
+    color: var(--texto-secundario);
+    list-style: none;
+    cursor: pointer;
+  }
+  .secao summary::-webkit-details-marker {
+    display: none;
+  }
+  .secao summary::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+  .secao details[open] > summary {
+    background: var(--destaque-suave);
+    color: var(--destaque-texto);
+  }
+  .secao details[open] > summary::after {
+    margin-top: 0.25rem;
+    transform: rotate(225deg);
+  }
+  .secao details > ul {
+    position: absolute;
+    top: calc(100% + var(--espaco-2));
+    left: 0;
+    z-index: 35;
+    min-width: 14rem;
+    padding: var(--espaco-2);
+    background: var(--superficie);
+    border: var(--borda-fina) solid var(--borda);
+    border-radius: var(--raio-md);
+  }
+  .perfil details > ul {
+    right: 0;
+    left: auto;
+  }
+  .secao details a {
+    display: flex;
   }
   .acoes {
     display: flex;
@@ -155,15 +251,20 @@ const atual = Astro.url.pathname;
     position: absolute;
     right: 0;
     top: calc(100% + var(--espaco-2));
-    z-index: 20;
-    min-width: calc(var(--espaco-6) * 3);
+    z-index: 35; /* acima da barra inferior */
+    width: min(20rem, calc(100vw - 2 * var(--espaco-3)));
+    max-height: calc(100dvh - var(--altura-toque) - var(--espaco-6));
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--espaco-2);
     background: var(--superficie);
     border: var(--borda-fina) solid var(--borda);
     border-radius: var(--raio-md);
   }
-  .menu-celular nav a {
-    display: flex;
+  .fim {
+    margin-top: var(--espaco-2);
+    padding-top: var(--espaco-2);
+    border-top: var(--borda-fina) solid var(--borda);
   }
   .tema {
     margin-top: var(--espaco-2);
@@ -185,6 +286,9 @@ const atual = Astro.url.pathname;
     }
   }
   @media (max-width: 767px) {
+    .perfil {
+      display: none;
+    }
     .barra {
       gap: var(--espaco-2);
     }

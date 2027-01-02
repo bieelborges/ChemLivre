@@ -8,7 +8,7 @@ import type { ItemBusca } from '../lib/busca';
 import { url } from '../lib/caminhos';
 import { equipamentos } from '../lib/catalogo-equipamentos';
 import { gruposLaboratorio } from '../lib/catalogo-laboratorio';
-import { menuLateral } from '../lib/navegacao';
+import { fimDoMenu, secoes } from '../lib/navegacao';
 import { categorias, nomes } from '../lib/processos-seletivos';
 
 const TRILHAS: Record<string, string> = { ...nomes, bioquimica: 'Bioquímica' };
@@ -53,8 +53,13 @@ export async function GET() {
   for (const c of categorias) {
     itens.push({ t: 'processo', n: c.nome, c: 'Edital oficial e trilhas relacionadas', u: `${url('/processos-seletivos')}#${c.id}`, x: `${c.resumo} ${c.fontes.map((f) => f.rotulo).join(' ')}` });
   }
-  for (const g of menuLateral) for (const i of g.itens) itens.push({ t: 'pagina', n: i.rotulo, c: g.titulo, u: url(i.caminho) });
-  itens.push({ t: 'pagina', n: 'Conceitos', c: 'Índice de todos os conceitos', u: url('/conceitos'), x: 'glossário' });
+  // As áreas já entraram como trilhas. Se a seção e um item são a mesma página (Laboratório e Bancadas), fica uma entrada só.
+  for (const s of secoes) {
+    const mesma = s.itens.find((i) => i.caminho === s.caminho);
+    itens.push({ t: 'pagina', n: s.rotulo, c: mesma?.resumo ?? s.resumo ?? '', u: url(s.caminho), x: mesma?.rotulo });
+    for (const i of s.itens) if (!i.area && i !== mesma) itens.push({ t: 'pagina', n: i.rotulo, c: s.rotulo, u: url(i.caminho), x: i.resumo });
+  }
+  for (const i of fimDoMenu) itens.push({ t: 'pagina', n: i.rotulo, c: 'O projeto', u: url(i.caminho) });
 
   return new Response(JSON.stringify(itens), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 }

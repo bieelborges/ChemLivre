@@ -1,31 +1,27 @@
 ---
-// index.astro — página inicial.
-// Partes: hero (com a prévia do campo cristalino), "Como funciona",
-// as três trilhas e a prática (laboratório, equipamentos, questões).
+// index.astro — página inicial: apresentação, "Continuar de onde parou" (só com progresso salvo),
+// as seções com todos os recursos, as trilhas e "Como funciona". Seções e quantidades vêm de navegacao.ts e contagens.ts.
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CartaoCatalogo from '../components/CartaoCatalogo.astro';
+import IconeSecao from '../components/IconeSecao.astro';
 import IlustracaoTrilha from '../components/IlustracaoTrilha.astro';
 import DiagramaCampoCristalino from '../components/DiagramaCampoCristalino.astro';
 import { url } from '../lib/caminhos';
-import IlustracaoEquipamento from '../components/IlustracaoEquipamento.astro';
+import { contagens } from '../lib/contagens';
+import { AREAS, minhaArea, secoesDeConteudo } from '../lib/navegacao';
 
-const trilhas = [
-  { rota: 'quimica-geral', area: 'solidos', nome: 'Química Geral', resumo: 'Matéria, medidas, mol, reações em solução e gases.' },
-  { rota: 'organica', area: 'estrutura', nome: 'Química Orgânica', resumo: 'Estrutura, ressonância, acidez e mecanismos.' },
-  { rota: 'fisico-quimica', area: 'redox', nome: 'Físico-Química', resumo: 'Gases reais, energia, entropia e equilíbrio de fases.' },
-  { rota: 'bioquimica', area: 'acidos', nome: 'Bioquímica', resumo: 'Água, tampões, aminoácidos, proteínas e enzimas.' },
-  { rota: 'inorganica', area: 'coordenacao', nome: 'Química Inorgânica', resumo: 'Da estrutura atômica à bioinorgânica.' },
-  { rota: 'analitica', area: 'quimiometria', nome: 'Química Analítica', resumo: 'Estatística, calibração, equilíbrios e volumetrias.' },
-  { rota: 'instrumental', area: 'elementos', nome: 'Análise Instrumental', resumo: 'Eletroanalítica, espectrometria e cromatografia.' },
-] as const;
-const totalQuestoes = (await getCollection('questoes')).length;
-const contagens = await Promise.all(
-  trilhas.map(async (t) => {
-    const m = await getCollection(t.rota);
-    return { total: m.length, disponiveis: m.filter((x) => x.data.estado === 'disponivel').length };
-  }),
-);
+const quantos = await contagens();
+// Para o "Continuar": título e número de cada módulo, na ordem de estudo.
+const modulos = (
+  await Promise.all(
+    AREAS.map(async (a) =>
+      (await getCollection(a.rota))
+        .sort((x, y) => x.data.numero - y.data.numero)
+        .map((m) => ({ chave: `${a.rota}/${m.id}`, titulo: m.data.titulo, onde: `${a.nome} · Módulo ${m.data.numero}`, area: a.area, href: url(`/${a.rota}/${m.id}`) })),
+    ),
+  )
+).flat();
 
 const passos = [
   { nome: 'Veja', texto: 'Moléculas, orbitais e diagramas que você gira, amplia e compara.' },
@@ -58,6 +54,65 @@ const passos = [
     </div>
   </section>
 
+  <section class="container" data-continuar aria-labelledby="titulo-continuar" hidden>
+    <a class="continuar" data-continuar-link href={url('/progresso')}>
+      <h2 id="titulo-continuar" class="rotulo">Continuar de onde parou</h2>
+      <strong data-continuar-titulo></strong>
+      <span class="legenda" data-continuar-onde></span>
+    </a>
+    <script type="application/json" data-modulos set:html={JSON.stringify(modulos).replaceAll('<', '\\u003c')} />
+  </section>
+
+  <section class="container secao" aria-labelledby="titulo-secoes">
+    <h2 id="titulo-secoes">O que tem aqui</h2>
+    <ul class="secoes">
+      {
+        secoesDeConteudo.map((s) => (
+          <li class="cartao">
+            <h3><IconeSecao icone={s.icone} /><a href={url(s.caminho)}>{s.rotulo}</a></h3>
+            <ul class="recursos">
+              {s.itens.some((i) => i.area) && (
+                <li>
+                  <a href="#trilhas">
+                    <span><strong>{s.itens.filter((i) => i.area).length} áreas da Química</strong><span class="legenda">{s.resumo}</span></span>
+                    <span class="legenda quantos">{quantos[s.caminho]}</span>
+                  </a>
+                </li>
+              )}
+              {s.itens.filter((i) => !i.area).map((i) => (
+                <li>
+                  <a href={url(i.caminho)}>
+                    <span><strong>{i.rotulo}</strong><span class="legenda">{i.resumo}</span></span>
+                    {quantos[i.caminho] && <span class="legenda quantos">{quantos[i.caminho]}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+      <li class="cartao larga">
+        <h3><IconeSecao icone={minhaArea.icone} />{minhaArea.rotulo}</h3>
+        <ul class="recursos lado-a-lado">
+          {minhaArea.itens.map((i) => (
+            <li><a href={url(i.caminho)}><span><strong>{i.rotulo}</strong><span class="legenda">{i.resumo}</span></span></a></li>
+          ))}
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="container secao" id="trilhas" aria-labelledby="titulo-trilhas">
+    <h2 id="titulo-trilhas">Trilhas</h2>
+    <ul class="grade-cartoes">
+      {AREAS.map((a) => (
+        <CartaoCatalogo href={url(`/${a.rota}`)} titulo={a.nome} resumo={a.resumo} rodape={quantos[`/${a.rota}`]} area={a.area}>
+          <IlustracaoTrilha slot="figura" trilha={a.rota} />
+        </CartaoCatalogo>
+      ))}
+    </ul>
+  </section>
+
   <section class="container secao" id="como-funciona" aria-labelledby="titulo-como">
     <h2 id="titulo-como">Como funciona</h2>
     <ol class="passos">
@@ -72,39 +127,27 @@ const passos = [
       }
     </ol>
   </section>
-
-  <section class="container secao" aria-labelledby="titulo-trilhas">
-    <h2 id="titulo-trilhas">Trilhas</h2>
-    <ul class="grade-cartoes">
-      {trilhas.map((t, i) => (
-        <CartaoCatalogo
-          href={url(`/${t.rota}`)}
-          titulo={t.nome}
-          resumo={t.resumo}
-          rodape={contagens[i].disponiveis === contagens[i].total ? `${contagens[i].total} módulos` : contagens[i].disponiveis === 0 ? `${contagens[i].total} módulos · em preparação` : `${contagens[i].total} módulos · ${contagens[i].disponiveis} disponíveis`}
-        area={t.area}
-        >
-          <IlustracaoTrilha slot="figura" trilha={t.rota} />
-        </CartaoCatalogo>
-      ))}
-    </ul>
-  </section>
-
-  <section class="container secao" aria-labelledby="titulo-pratica">
-    <h2 id="titulo-pratica">Prática</h2>
-    <ul class="grade-cartoes">
-      <CartaoCatalogo href={url('/laboratorio')} titulo="Laboratório virtual" resumo="Bancadas 3D de Inorgânica e Analítica, passo a passo." rodape="10 bancadas" area="coordenacao">
-        <IlustracaoEquipamento slot="figura" tipo="bureta" />
-      </CartaoCatalogo>
-      <CartaoCatalogo href={url('/equipamentos')} titulo="Equipamentos por dentro" resumo="Abra o aparelho e veja cada peça funcionando." rodape="8 equipamentos" area="elementos">
-        <IlustracaoEquipamento slot="figura" tipo="espectrofotometro" />
-      </CartaoCatalogo>
-      <CartaoCatalogo href={url('/questoes')} titulo="Questões" resumo="No estilo de provas e concursos, com dicas em passos." rodape={`${totalQuestoes} questões`} area="redox">
-        <IlustracaoEquipamento slot="figura" tipo="voltametria" />
-      </CartaoCatalogo>
-    </ul>
-  </section>
 </BaseLayout>
+
+<script>
+  import { lerProgresso, proximoModulo } from '../lib/progresso';
+
+  const caixa = document.querySelector<HTMLElement>('[data-continuar]')!;
+  const modulos: { chave: string; titulo: string; onde: string; area: string; href: string }[] = JSON.parse(caixa.querySelector('[data-modulos]')!.textContent!);
+  function mostrar() {
+    const chave = proximoModulo(modulos.map((m) => m.chave), lerProgresso());
+    const m = modulos.find((x) => x.chave === chave);
+    caixa.hidden = !m;
+    if (!m) return;
+    const link = caixa.querySelector<HTMLAnchorElement>('[data-continuar-link]')!;
+    link.href = m.href;
+    link.dataset.area = m.area;
+    caixa.querySelector('[data-continuar-titulo]')!.textContent = `${m.titulo} →`;
+    caixa.querySelector('[data-continuar-onde]')!.textContent = m.onde;
+  }
+  mostrar();
+  window.addEventListener('pageshow', mostrar); // voltou de um módulo pelo botão do navegador
+</script>
 
 <style>
   .hero {
@@ -135,12 +178,78 @@ const passos = [
     gap: var(--espaco-4);
     padding-block: var(--espaco-5);
   }
-  .cabeca-secao {
+  .continuar {
+    display: grid;
+    gap: var(--espaco-1);
+    padding: var(--espaco-4);
+    background: var(--area-suave, var(--destaque-suave));
+    border: var(--borda-fina) solid var(--area, var(--destaque));
+    border-radius: var(--raio-md);
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .continuar h2 {
+    color: var(--area, var(--destaque-texto));
+  }
+  .continuar strong {
+    font-size: var(--tamanho-h3);
+    line-height: var(--linha-h3);
+  }
+  .continuar:hover strong {
+    text-decoration: underline;
+  }
+  .secoes {
+    display: grid;
+    gap: var(--espaco-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .secoes h3 {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espaco-2);
+    min-height: var(--altura-toque);
+  }
+  .secoes h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--altura-toque);
+    color: inherit;
+    text-decoration: none;
+  }
+  .secoes h3 a:hover {
+    text-decoration: underline;
+  }
+  .recursos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .recursos > li {
+    border-top: var(--borda-fina) solid var(--borda);
+  }
+  .recursos a {
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--espaco-3);
+    min-height: var(--altura-toque);
+    padding-block: var(--espaco-2);
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .recursos a > span:first-child {
+    display: grid;
+  }
+  .recursos a:hover strong {
+    color: var(--destaque-texto);
+    text-decoration: underline;
+  }
+  .quantos {
+    flex: none;
+    max-width: 7rem;
+    text-align: right;
   }
   .passos {
     display: grid;
@@ -167,8 +276,13 @@ const passos = [
   }
   .grade-cartoes > :global(li) {
     flex: 1 1 min(100%, 240px);
-    max-width: calc(25% - var(--espaco-3));
+    max-width: calc(25% - 0.75 * var(--espaco-3));
     min-width: min(100%, 240px);
+  }
+  @media (max-width: 767px) {
+    .grade-cartoes > :global(li) {
+      max-width: none;
+    }
   }
 
   /* No celular, os botões ocupam a largura toda. */
@@ -177,8 +291,19 @@ const passos = [
       width: 100%;
     }
   }
-  /* Tablet: 2 colunas de módulos e 3 de "Como funciona". */
+  /* Tablet: seções em 2 colunas e 3 de "Como funciona". */
   @media (min-width: 768px) {
+    .secoes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .larga {
+      grid-column: 1 / -1;
+    }
+    .lado-a-lado {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: var(--espaco-5);
+    }
     .passos {
       grid-template-columns: repeat(3, 1fr);
     }

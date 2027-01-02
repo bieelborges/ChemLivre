@@ -1,34 +1,35 @@
 ---
-// ItemLateral.astro — um item do menu lateral; o nome leva à página da seção e,
+// ItemLateral.astro — um item dos menus em sanfona (lateral e celular); o nome leva à página da seção e,
 // se houver subtópicos, a seta ao lado abre e fecha a lista (<details>, sem JS).
 // Abre sozinho quando a página atual está dentro dele. Chama a si mesmo para os níveis seguintes.
-import type { ItemMenu } from '../lib/navegacao';
-import { url, estaEm } from '../lib/caminhos';
+import { caminhosDe, type ItemMenu } from '../lib/navegacao';
+import { url } from '../lib/caminhos';
 
 interface Props {
   item: ItemMenu;
   atual: string;
+  /** Endereço do menu onde a página está (caminhoAtivo). */
+  ativo?: string;
 }
-const { item, atual } = Astro.props;
+const { item, atual, ativo } = Astro.props;
 
-const caminhos = (i: ItemMenu): string[] => [...(i.semGeral ? [] : [i.caminho, ...(i.tambem ?? [])]), ...(i.filhos ?? []).flatMap(caminhos)];
-const noRamo = caminhos(item).some((c) => estaEm(atual, c));
-const aqui = !item.semGeral && [item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c));
-const nestaPagina = !item.semGeral && atual.replace(/\/$/, '') === url(item.caminho).replace(/\/$/, '');
 const filhos = item.filhos ?? [];
+const noRamo = ativo !== undefined && caminhosDe([item]).includes(ativo);
+// "page" só na própria página; dentro dela (ex.: uma prova), o item fica marcado como "true".
+const marca = item.semGeral || item.caminho !== ativo ? undefined : atual.replace(/\/$/, '') === url(item.caminho).replace(/\/$/, '') ? 'page' : 'true';
 ---
 
 {
   filhos.length === 0 ? (
-    <a href={url(item.caminho)} aria-current={aqui ? 'page' : undefined}>{item.rotulo}</a>
+    <a href={url(item.caminho)} aria-current={marca}>{item.rotulo}</a>
   ) : (
     <div class="ramo">
-      <a href={`${url(item.caminho)}${item.ancora ? `#${item.ancora}` : ''}`} aria-current={nestaPagina ? 'page' : undefined}>{item.rotulo}</a>
+      <a href={`${url(item.caminho)}${item.ancora ? `#${item.ancora}` : ''}`} aria-current={marca}>{item.rotulo}</a>
       <details open={noRamo}>
         <summary><span class="so-leitor">Subtópicos de {item.rotulo}</span></summary>
         <ul>
           {filhos.map((f) => (
-            <li><Astro.self item={f} atual={atual} /></li>
+            <li><Astro.self item={f} atual={atual} ativo={ativo} /></li>
           ))}
         </ul>
       </details>
@@ -74,7 +75,7 @@ const filhos = item.filhos ?? [];
   @media (prefers-reduced-motion: no-preference) { summary::after { transition: transform 150ms ease; } }
   a:hover, summary:hover { color: var(--texto); }
   summary:hover { background: var(--destaque-suave); }
-  a[aria-current='page'] { background: var(--destaque-suave); color: var(--destaque-texto); }
+  a[aria-current] { background: var(--destaque-suave); color: var(--destaque-texto); }
   ul { list-style: none; margin: 0 0 var(--espaco-1) var(--espaco-3); padding: 0 0 0 var(--espaco-2); border-left: var(--borda-fina) solid var(--borda); }
   ul a { font-weight: 500; }
 </style>

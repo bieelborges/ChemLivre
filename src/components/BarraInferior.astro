@@ -1,18 +1,11 @@
 ---
 // BarraInferior.astro — navegação fixa no rodapé da tela, SÓ no celular
 // (até 767px) e só nas páginas internas. 4 itens com ícone + rótulo.
-import { menuCelular } from '../lib/navegacao';
+import IconeSecao from './IconeSecao.astro';
+import { caminhosDe, menuCelular } from '../lib/navegacao';
 import { url, estaEm } from '../lib/caminhos';
 
 const atual = Astro.url.pathname;
-
-// Desenho de cada ícone (traços simples, 24×24).
-const icones = {
-  inicio: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z',
-  trilhas: 'M6 4v16M6 6h12l-3 4 3 4H6',
-  lab: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9',
-  perfil: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
-};
 ---
 
 <nav class="barra-inferior" aria-label="Navegação rápida">
@@ -22,11 +15,9 @@ const icones = {
         <li>
           <a
             href={url(item.caminho)}
-            aria-current={[item.caminho, ...(item.tambem ?? [])].some((c) => estaEm(atual, c)) ? 'page' : undefined}
+            aria-current={caminhosDe([item]).some((c) => estaEm(atual, c)) ? 'page' : undefined}
           >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={icones[item.icone]} />
-            </svg>
+            <IconeSecao icone={item.icone} />
             <span>{item.rotulo}</span>
           </a>
         </li>
@@ -66,15 +57,6 @@ const icones = {
   }
   a[aria-current='page'] {
     color: var(--destaque-texto);
-  }
-  svg {
-    width: var(--espaco-4);
-    height: var(--espaco-4);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
   @media (min-width: 768px) {
     .barra-inferior {

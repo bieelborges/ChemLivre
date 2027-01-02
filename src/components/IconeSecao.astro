@@ -1,0 +1,28 @@
+---
+// IconeSecao.astro — desenho de traço de cada seção (24×24), na cor do texto em volta.
+import type { IconeMenu } from '../lib/navegacao';
+interface Props { icone: IconeMenu }
+const desenhos: Record<IconeMenu, string> = {
+  inicio: 'M4 11 12 4l8 7v9h-5v-6H9v6H4z',
+  trilhas: 'M6 4v16M6 6h12l-3 4 3 4H6',
+  lab: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9',
+  questoes: 'M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M12 6h8M12 12h8M12 18h8',
+  biblioteca: 'M5 4h4v16H5zM9 7h4v13H9zM13.5 6.5l3.8-1 3.7 14-3.8 1z',
+  perfil: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+};
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d={desenhos[Astro.props.icone]} /></svg>
+
+<style>
+  svg {
+    flex: none;
+    width: var(--espaco-4);
+    height: var(--espaco-4);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>

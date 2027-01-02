@@ -153,7 +153,7 @@ _Conferir com o olho_
 
 ## 2. Com o Gabriel por perto (o script não faz)
 - [ ] Auditoria de UX do site inteiro e correção dos avisos moderados: só no fim, com todas as tarefas prontas (decisão do Gabriel, repetida em 28/12). A ferramenta já inclui as bancadas (antes e dentro do 3D) e a Biblioteca. Já visto na bancada da dureza: ordem dos títulos (`#t-met`), duas regiões com o mesmo nome ("Discussão do experimento") e botões de fórmula com 30 px no celular
-- [~] Conta, parte 2, página `/equipe` e dados reais: código pronto em 02/01/2027. Faltam, nesta ordem, as migrações `0005` e `0006` no painel (Gabriel, `docs/planos/SUPABASE.md`) e só depois o push
+- [~] Conta, parte 2, página `/equipe` e dados reais: no ar desde 02/01/2027 (`e19666c`), com as migrações `0005` e `0006`. Falta o teste do Gabriel com conta real e, se ele quiser, ligar a entrada com Google
 - [ ] Dados reais, próximas etapas: ler o relatório (PDF ou DOCX) no navegador para preencher as massas, sem enviar o arquivo; incluir experimentos de titulação e de absorbância (`src/lib/dados-reais.ts`)
 - [ ] Teste manual com leitor de tela
 
@@ -173,6 +173,7 @@ _Conferir com o olho_
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Navegação e página inicial refeitas (02/01/2027): lista única em `src/lib/navegacao.ts`, quantidades em `src/lib/contagens.ts`; `navegacao.test.ts` reprova página principal fora do menu ou da inicial
 - [x] Conta, parte 1, testada pelo Gabriel com uma conta real (02/01/2027)
 - [x] Minha revisão (02/01/2027): questões erradas voltam em 1, 3, 7 e 14 dias, em `/progresso` e no filtro “Revisar hoje” de `/questoes`; calculada das respostas, sem usar a tabela `revisoes`
 - [x] Bancada de cinética enzimática, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peça nova `src/lab/cena/micropipeta.ts`

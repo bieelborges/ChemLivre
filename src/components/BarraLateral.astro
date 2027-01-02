@@ -1,8 +1,8 @@
 ---
-// BarraLateral.astro — menu retrátil por categorias (abre por cima da página, sem mudar o layout).
+// BarraLateral.astro — menu retrátil com todas as seções em sanfona (abre por cima da página, sem mudar o layout).
 // Só a partir de 768px; no celular continuam o menu do topo e a barra inferior.
 import { getCollection } from 'astro:content';
-import { menuLateral, type ItemMenu } from '../lib/navegacao';
+import { caminhoAtivo, caminhosDe, fimDoMenu, secoes, type ItemMenu } from '../lib/navegacao';
 import { gruposLaboratorio } from '../lib/catalogo-laboratorio';
 import { equipamentos } from '../lib/catalogo-equipamentos';
 import BotaoTema from './BotaoTema.astro';
@@ -13,25 +13,11 @@ import { url } from '../lib/caminhos';
 const atual = Astro.url.pathname;
 
 // Subtópicos montados a partir dos catálogos reais: nada é digitado duas vezes.
-const TRILHAS = [
-  ['quimica-geral', 'Química Geral'],
-  ['inorganica', 'Inorgânica'],
-  ['organica', 'Orgânica'],
-  ['fisico-quimica', 'Físico-Química'],
-  ['bioquimica', 'Bioquímica'],
-  ['analitica', 'Analítica'],
-  ['instrumental', 'Instrumental'],
-] as const;
+const modulosDe = async (rota: string): Promise<ItemMenu[]> =>
+  (await getCollection(rota as any))
+    .sort((a: any, b: any) => a.data.numero - b.data.numero)
+    .map((m: any) => ({ rotulo: `${m.data.numero}. ${m.data.titulo}`, caminho: `/${rota}/${m.id}` }));
 const filhosDe: Record<string, ItemMenu[]> = {
-  '/trilhas': await Promise.all(
-    TRILHAS.map(async ([rota, rotulo]) => ({
-      rotulo,
-      caminho: `/${rota}`,
-      filhos: (await getCollection(rota as any))
-        .sort((a: any, b: any) => a.data.numero - b.data.numero)
-        .map((m: any) => ({ rotulo: `${m.data.numero}. ${m.data.titulo}`, caminho: `/${rota}/${m.id}` })),
-    })),
-  ),
   '/laboratorio': gruposLaboratorio.map((g) => ({
     rotulo: g.area,
     caminho: '/laboratorio',
@@ -41,10 +27,14 @@ const filhosDe: Record<string, ItemMenu[]> = {
   })),
   '/equipamentos': equipamentos.map((e) => ({ rotulo: e.nome, caminho: `/equipamentos/${e.slug}` })),
 };
-const grupos = menuLateral.map((g) => ({
-  ...g,
-  itens: g.itens.map((i) => ({ ...i, filhos: filhosDe[i.caminho] })),
-}));
+const arvore: ItemMenu[] = await Promise.all(
+  secoes.map(async (s) => ({
+    rotulo: s.rotulo,
+    caminho: s.caminho,
+    filhos: await Promise.all(s.itens.map(async (i) => ({ ...i, filhos: i.area ? await modulosDe(i.caminho.slice(1)) : filhosDe[i.caminho] }))),
+  })),
+);
+const ativo = caminhoAtivo(atual, caminhosDe([...arvore, ...fimDoMenu]));
 ---
 
 <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-lateral" data-abrir-lateral>
@@ -57,18 +47,12 @@ const grupos = menuLateral.map((g) => ({
     <button class="fechar" type="button" data-fechar-lateral>Fechar</button>
     <BotaoTema />
   </div>
-  {
-    grupos.map((grupo) => (
-      <section>
-        <h2>{grupo.titulo}</h2>
-        <ul>
-          {grupo.itens.map((item) => (
-            <li><ItemLateral item={item} atual={atual} /></li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <ul>
+    {arvore.map((item) => <li><ItemLateral item={item} atual={atual} ativo={ativo} /></li>)}
+  </ul>
+  <ul class="fim">
+    {fimDoMenu.map((item) => <li><ItemLateral item={item} atual={atual} ativo={ativo} /></li>)}
+  </ul>
 </nav>
 
 <script>
@@ -128,7 +112,7 @@ const grupos = menuLateral.map((g) => ({
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgb(0 0 0 / 0.4);
+      background: color-mix(in srgb, var(--fundo) 75%, transparent);
     }
     .lateral:not([hidden]) {
       display: block;
@@ -159,39 +143,14 @@ const grupos = menuLateral.map((g) => ({
     font-weight: 600;
     cursor: pointer;
   }
-  section + section {
-    margin-top: var(--espaco-4);
-  }
-  h2 {
-    margin: 0 0 var(--espaco-1) var(--espaco-3);
-    font-size: var(--tamanho-legenda);
-    line-height: var(--linha-legenda);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--texto-secundario);
-  }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  a {
-    display: flex;
-    align-items: center;
-    min-height: var(--altura-toque);
-    padding: 0 var(--espaco-3);
-    border-radius: var(--raio-md);
-    color: var(--texto-secundario);
-    font-size: var(--tamanho-rotulo);
-    font-weight: 600;
-    text-decoration: none;
-  }
-  a:hover {
-    color: var(--texto);
-  }
-  a[aria-current='page'] {
-    background: var(--destaque-suave);
-    color: var(--destaque-texto);
+  .fim {
+    margin-top: var(--espaco-3);
+    padding-top: var(--espaco-3);
+    border-top: var(--borda-fina) solid var(--borda);
   }
 </style>

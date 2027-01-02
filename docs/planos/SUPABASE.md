@@ -8,7 +8,7 @@ O Gabriel testou a conta no site em 02/01/2027: entrar, marcar um módulo e apag
 
 ## Falta (Gabriel), nesta ordem
 1. **Banco:** feito em 02/01/2027. As migrações 0005 e 0006 rodaram sem erro; não rodar de novo.
-2. **Publicar** (o push depende do OK do Gabriel): o banco já está pronto para o site novo.
+2. **Publicar:** feito em 02/01/2027 (`e19666c`).
 3. **Equipe:** Table Editor → `perfis` → mudar `papel` do seu usuário para `equipe`. Se você apagou a conta no teste, entre de novo antes. O atalho “Fila da equipe” aparece em `/conta`.
 4. **Entrar com Google (opcional):** no Google Cloud, crie um cliente OAuth do tipo Web com o endereço de retorno que aparece no Supabase em Authentication → Providers → Google. Cole lá o Client ID e o Client Secret e ligue o provedor. Por último, no GitHub, Settings → Secrets and variables → Actions → aba Variables, crie `PUBLIC_LOGIN_GOOGLE` com o valor `1`. O botão aparece na publicação seguinte.
 5. **Contato:** mandar um e-mail de teste para `contato@chemlivre.com.br`.
