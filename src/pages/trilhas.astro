@@ -1,65 +1,16 @@
 ---
-// trilhas.astro — porta de entrada das trilhas (Química Geral, Inorgânica, Analítica, Instrumental).
-import { getCollection } from 'astro:content';
+// trilhas.astro — porta de entrada das trilhas. Nomes e resumos vêm de navegacao.ts; quantidades, de contagens.ts.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { url } from '../lib/caminhos';
+import { contagens } from '../lib/contagens';
+import { AREAS } from '../lib/navegacao';
 import CartaoCatalogo from '../components/CartaoCatalogo.astro';
 import IlustracaoTrilha from '../components/IlustracaoTrilha.astro';
 
-const trilhas = [
-  {
-    rota: 'quimica-geral',
-    nome: 'Química Geral',
-    texto: 'Matéria, medidas, mol, reações em solução e gases.',
-    area: 'solidos',
-  },
-  {
-    rota: 'organica',
-    nome: 'Química Orgânica',
-    texto: 'Estrutura, ressonância, acidez e mecanismos.',
-    area: 'estrutura',
-  },
-  {
-    rota: 'fisico-quimica',
-    nome: 'Físico-Química',
-    texto: 'Gases reais, energia, entropia e equilíbrio de fases.',
-    area: 'redox',
-  },
-  {
-    rota: 'bioquimica',
-    nome: 'Bioquímica',
-    texto: 'Água, tampões, aminoácidos, proteínas e enzimas.',
-    area: 'acidos',
-  },
-  {
-    rota: 'inorganica',
-    nome: 'Química Inorgânica',
-    texto: 'Da estrutura atômica à bioinorgânica.',
-    area: 'coordenacao',
-  },
-  {
-    rota: 'analitica',
-    nome: 'Química Analítica',
-    texto: 'Estatística, calibração, equilíbrios e volumetrias.',
-    area: 'quimiometria',
-  },
-  {
-    rota: 'instrumental',
-    nome: 'Análise Instrumental',
-    texto: 'Eletroanalítica, espectrometria e cromatografia.',
-    area: 'elementos',
-  },
-] as const;
-
-const contagens = await Promise.all(
-  trilhas.map(async (t) => {
-    const modulos = await getCollection(t.rota);
-    return { total: modulos.length, disponiveis: modulos.filter((m) => m.data.estado === 'disponivel').length };
-  }),
-);
+const quantos = await contagens();
 ---
 
-<BaseLayout titulo="Trilhas" descricao="As trilhas do Chem Livre: Química Geral, Química Inorgânica, Química Analítica e Análise Instrumental.">
+<BaseLayout titulo="Trilhas" descricao={`As trilhas do Chem Livre: ${new Intl.ListFormat('pt-BR').format(AREAS.map((a) => a.nome))}.`}>
   <div class="container pagina">
     <header class="cabeca">
       <h1>Trilhas</h1>
@@ -67,15 +18,11 @@ const contagens = await Promise.all(
     </header>
 
     <ul class="grade">
-      {trilhas.map((t, i) => {
-        const c = contagens[i];
-        const estado = c.disponiveis === c.total ? `${c.total} módulos` : c.disponiveis === 0 ? `${c.total} módulos · em preparação` : `${c.total} módulos · ${c.disponiveis} disponíveis`;
-        return (
-          <CartaoCatalogo href={url(`/${t.rota}`)} titulo={t.nome} etiqueta={`Trilha ${i + 1}`} resumo={t.texto} rodape={estado} area={t.area}>
-            <IlustracaoTrilha slot="figura" trilha={t.rota} />
-          </CartaoCatalogo>
-        );
-      })}
+      {AREAS.map((a, i) => (
+        <CartaoCatalogo href={url(`/${a.rota}`)} titulo={a.nome} etiqueta={`Trilha ${i + 1}`} resumo={a.resumo} rodape={quantos[`/${a.rota}`]} area={a.area}>
+          <IlustracaoTrilha slot="figura" trilha={a.rota} />
+        </CartaoCatalogo>
+      ))}
     </ul>
 
     <section class="percurso" aria-labelledby="t-percurso">
@@ -93,7 +40,7 @@ const contagens = await Promise.all(
           <a class="no" data-area="acidos" href={url('/bioquimica')}>Bioquímica</a>
         </li>
       </ol>
-      <p class="legenda">Tracejado: em preparação. Cada trilha pede a anterior, mas dá para entrar por qualquer uma.</p>
+      <p class="legenda">Cada trilha pede a anterior, mas dá para entrar por qualquer uma.</p>
     </section>
   </div>
 </BaseLayout>
