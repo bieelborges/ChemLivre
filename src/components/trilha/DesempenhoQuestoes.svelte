@@ -1,15 +1,23 @@
-<!-- DesempenhoQuestoes.svelte — acertos por período e por trilha, e os módulos a rever. Lê só este aparelho. -->
+<!-- DesempenhoQuestoes.svelte — acertos por período e por trilha, as questões a revisar hoje e os módulos a rever. -->
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { MINIMO_PORCENTAGEM, desempenho, lerRespostas, type ItemQuestao, type Resposta } from '../../lib/respostas';
+  import { chaveDoDia } from '../../lib/progresso';
+  import { MINIMO_PORCENTAGEM, agendaDeRevisao, desempenho, lerRespostas, type ItemQuestao, type Resposta } from '../../lib/respostas';
 
   interface Trilha { rota: string; nome: string; area: string; modulos: { chave: string; titulo: string; id: string }[] }
-  let { questoes, trilhas, base }: { questoes: ItemQuestao[]; trilhas: Trilha[]; base: string } = $props();
+  let { questoes, trilhas, base, versao = 0 }: { questoes: ItemQuestao[]; trilhas: Trilha[]; base: string; versao?: number } = $props();
 
   const PERIODOS: [number | null, string][] = [[7, '7 dias'], [30, '30 dias'], [null, 'Tudo']];
   let dias = $state<number | null>(null);
   let log = $state<Resposta[]>([]);
-  onMount(() => void (log = lerRespostas().log));
+  // `versao` muda quando a conta traz respostas de outro aparelho.
+  $effect(() => { void versao; log = lerRespostas().log; });
+
+  const existentes = $derived(new Set(questoes.map((q) => q.id)));
+  const agenda = $derived([...agendaDeRevisao(log)].filter(([q]) => existentes.has(q)).map(([, dia]) => dia).sort());
+  const hoje = chaveDoDia(new Date());
+  const paraHoje = $derived(agenda.filter((d) => d <= hoje).length);
+  const proxima = $derived(agenda.find((d) => d > hoje));
+  const diaCurto = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
 
   const d = $derived(desempenho(questoes, log, dias));
   const porTrilha = $derived(trilhas.flatMap((t) => { const p = d.porTrilha.find((x) => x.chave === t.rota); return p ? [{ ...t, ...p }] : []; }));
@@ -23,6 +31,15 @@
     <p class="texto">Responda a algumas questões para ver seus acertos por trilha e o que vale rever.</p>
     <a class="botao botao-secundario" href={`${base}questoes/`}>Praticar</a>
   {:else}
+    {#if agenda.length}
+      <div class="revisao">
+        <p class="texto">
+          {#if paraHoje}<strong>{paraHoje}</strong> {paraHoje === 1 ? 'questão que você errou volta hoje' : 'questões que você errou voltam hoje'}.
+          {:else if proxima}Nada para revisar hoje. A próxima revisão é em {diaCurto(proxima)}.{/if}
+        </p>
+        {#if paraHoje}<a class="botao botao-principal" href={`${base}questoes/?situacao=revisar`}>Revisar agora</a>{/if}
+      </div>
+    {/if}
     <div class="periodo" role="group" aria-label="Período">
       {#each PERIODOS as [v, nome]}<button type="button" aria-pressed={dias === v} onclick={() => (dias = v)}>{nome}</button>{/each}
     </div>
@@ -55,6 +72,7 @@
 </section>
 
 <style>
+  .revisao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espaco-3); padding: var(--espaco-3) var(--espaco-4); background: var(--destaque-suave); border-radius: var(--raio-md); }
   section { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--espaco-3); }
   h2, h3 { margin: 0; }
   h3 { font-size: var(--tamanho-h3); }

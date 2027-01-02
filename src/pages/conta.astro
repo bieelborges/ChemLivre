@@ -7,6 +7,8 @@ import { EMAIL_PRIVACIDADE } from '../lib/reportar';
 import { contaDisponivel } from '../lib/supabase';
 
 const ligada = contaDisponivel();
+// Só aparece depois de o Google estar ligado no painel do Supabase (docs/planos/SUPABASE.md).
+const google = import.meta.env.PUBLIC_LOGIN_GOOGLE === '1';
 ---
 
 <BaseLayout titulo="Conta" descricao={ligada ? 'Conta opcional para levar o seu progresso de um aparelho a outro.' : 'Conta opcional, em preparação, para levar o seu progresso de um aparelho a outro.'}>
@@ -20,7 +22,7 @@ const ligada = contaDisponivel();
           : 'É o que a conta vai fazer, e ela será sempre opcional. Hoje o progresso fica guardado neste aparelho.'}
       </p>
     </header>
-    <ContaAluno client:load privacidade={url('/privacidade')} progresso={url('/progresso')} emailPrivado={EMAIL_PRIVACIDADE} />
+    <ContaAluno client:load privacidade={url('/privacidade')} progresso={url('/progresso')} emailPrivado={EMAIL_PRIVACIDADE} base={url('/')} {google} />
   </div>
 </BaseLayout>
 

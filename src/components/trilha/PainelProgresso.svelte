@@ -3,6 +3,8 @@
   import { lerProgresso, sequenciaDeDias } from '../../lib/progresso';
   import type { ItemQuestao } from '../../lib/respostas';
   import DesempenhoQuestoes from './DesempenhoQuestoes.svelte';
+  import TrilhasSalvas from './TrilhasSalvas.svelte';
+  import { converterTrilhaAntiga } from '../../lib/trilhas-salvas';
   import { sincronizar, type EstadoSinc } from '../../lib/sincronizacao';
   import { contaDisponivel, temSessaoGuardada } from '../../lib/supabase';
 
@@ -12,12 +14,15 @@
 
   let feitos = $state<Set<string>>(new Set());
   let dias = $state(0);
+  let versao = $state(0);
   let sinc = $state<EstadoSinc | 'enviando'>('sem-sessao');
   function mostrar() {
     feitos = new Set(lerProgresso().filter((p) => p.concluido).map((p) => p.modulo));
     dias = sequenciaDeDias();
+    versao++;
   }
   onMount(async () => {
+    converterTrilhaAntiga();
     mostrar();
     if (!temSessaoGuardada()) return;
     sinc = 'enviando';
@@ -57,7 +62,9 @@
   {/if}
 </section>
 
-<DesempenhoQuestoes {questoes} {trilhas} {base} />
+<DesempenhoQuestoes {questoes} {trilhas} {base} {versao} />
+
+<TrilhasSalvas modulos={trilhas.flatMap((t) => t.modulos)} {base} {versao} />
 
 <h2 class="secao">Módulos por trilha</h2>
 <ul class="trilhas">
@@ -86,7 +93,7 @@
 </ul>
 <p class="legenda" role="status">
   {#if sinc === 'enviando'}Atualizando com a sua conta…
-  {:else if sinc === 'ok'}Módulos e dias sincronizados com a sua <a href={`${base}conta/`}>conta</a>; as respostas das questões ficam só neste aparelho.
+  {:else if sinc === 'ok'}Tudo sincronizado com a sua <a href={`${base}conta/`}>conta</a>.
   {:else if sinc === 'parcial' || sinc === 'falhou'}Parte do progresso ainda não chegou à sua <a href={`${base}conta/`}>conta</a>. Ele está guardado neste aparelho e vai na próxima visita.
   {:else}O progresso fica guardado só neste aparelho.{#if contaDisponivel()}{' '}Para levá-lo a outros, entre na sua <a href={`${base}conta/`}>conta</a>.{/if}{/if}
 </p>

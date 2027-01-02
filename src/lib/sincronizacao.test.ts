@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { alternarSalva, lerRespostas, registrarResposta } from './respostas';
+import { alternarSalva, chaveDaResposta, lerRespostas, registrarResposta, type Resposta } from './respostas';
 import { estaConcluido, lerDias, lerProgresso, marcarConcluido, type ProgressoModulo } from './progresso';
 import { CHAVE_GAVETA, donoAtual, encerrarDono, sincronizar, sincronizarCom, type Servidor } from './sincronizacao';
+import { apagarTrilha, lerTodasAsTrilhas, lerTrilhas, salvarTrilha, type TrilhaSalva } from './trilhas-salvas';
 
 function armazem() {
   const m = new Map<string, string>();
@@ -16,15 +17,24 @@ function armazem() {
 function servidor() {
   const progresso = new Map<string, ProgressoModulo>();
   const dias = new Set<string>();
-  const cai = { progresso: false, dias: false };
+  const respostas = new Map<string, Resposta>();
+  const salvas = new Map<string, ProgressoModulo>();
+  const trilhas = new Map<string, TrilhaSalva>();
+  const cai = { progresso: false, dias: false, resto: false };
   const ou = (f: boolean) => { if (f) throw new Error('falha simulada'); };
   const s: Servidor = {
     async lerProgresso() { ou(cai.progresso); return [...progresso.values()]; },
     async gravarProgresso(p) { ou(cai.progresso); p.forEach((x) => progresso.set(x.modulo, x)); },
     async lerDias() { ou(cai.dias); return [...dias]; },
     async gravarDias(d) { ou(cai.dias); d.forEach((x) => dias.add(x)); },
+    async lerRespostas() { ou(cai.resto); return [...respostas.values()]; },
+    async gravarRespostas(r) { ou(cai.resto); r.forEach((x) => respostas.set(chaveDaResposta(x), x)); },
+    async lerSalvas() { ou(cai.resto); return [...salvas.values()]; },
+    async gravarSalvas(l) { ou(cai.resto); l.forEach((x) => salvas.set(x.modulo, x)); },
+    async lerTrilhas() { ou(cai.resto); return [...trilhas.values()]; },
+    async gravarTrilhas(l) { ou(cai.resto); l.forEach((x) => trilhas.set(x.id, x)); },
   };
-  return { s, progresso, dias, cai };
+  return { s, progresso, dias, respostas, salvas, trilhas, cai };
 }
 
 const dia = (d: number) => new Date(2026, 11, d, 12);
@@ -60,11 +70,11 @@ describe('sincronização', () => {
   it('falha de rede não apaga nada e a próxima tentativa envia', async () => {
     const [a, conta] = [armazem(), servidor()];
     marcarConcluido('a', true, a, dia(28));
-    conta.cai.progresso = conta.cai.dias = true;
+    conta.cai.progresso = conta.cai.dias = conta.cai.resto = true;
     expect(await sincronizarCom(conta.s, 'ana', a)).toBe('falhou');
     expect(estaConcluido('a', a)).toBe(true);
     expect(lerDias(a)).toHaveLength(1);
-    conta.cai.progresso = conta.cai.dias = false;
+    conta.cai.progresso = conta.cai.dias = conta.cai.resto = false;
     expect(await sincronizarCom(conta.s, 'ana', a)).toBe('ok');
     expect(conta.progresso.has('a')).toBe(true);
   });
@@ -156,5 +166,55 @@ describe('respostas das questões e troca de conta', () => {
     await sincronizarCom(ana.s, 'ana', a);
     expect(lerRespostas(a).log.map((r) => r.q)).toEqual(['q1']);
     expect(lerRespostas(a).salvas).toEqual(['q1']);
+  });
+});
+
+describe('conta, parte 2: respostas, questões salvas e trilhas', () => {
+  it('chegam ao outro aparelho, e tirar da lista também', async () => {
+    const [pc, celular, conta] = [armazem(), armazem(), servidor()];
+    registrarResposta('q1', false, 2, pc, dia(27));
+    alternarSalva('q1', pc, dia(27));
+    salvarTrilha('Orgânica', ['organica/a'], pc, dia(27), 't1');
+    await sincronizarCom(conta.s, 'ana', pc);
+    await sincronizarCom(conta.s, 'ana', celular);
+    expect(lerRespostas(celular).log).toMatchObject([{ q: 'q1', c: false, d: 2 }]);
+    expect(lerRespostas(celular).salvas).toEqual(['q1']);
+    expect(lerTrilhas(celular)).toMatchObject([{ id: 't1', modulos: ['organica/a'] }]);
+
+    alternarSalva('q1', celular, dia(28));
+    apagarTrilha('t1', celular, dia(28));
+    await sincronizarCom(conta.s, 'ana', celular);
+    await sincronizarCom(conta.s, 'ana', pc);
+    expect(lerRespostas(pc).salvas).toEqual([]);
+    expect(lerTrilhas(pc)).toEqual([]);
+    expect(lerTodasAsTrilhas(pc)).toMatchObject([{ nome: '', modulos: [], apagada: true }]);
+  });
+
+  it('a data no formato do banco não duplica a resposta', async () => {
+    const [a, conta] = [armazem(), servidor()];
+    registrarResposta('q1', true, 0, a, new Date('2026-12-28T12:00:00.120Z'));
+    conta.respostas.set('x', { q: 'q1', c: true, em: '2026-12-28T12:00:00.12+00:00' });
+    await sincronizarCom(conta.s, 'ana', a);
+    expect(lerRespostas(a).log).toHaveLength(1);
+    expect(conta.respostas.size).toBe(1);
+  });
+
+  it('com tudo na conta, sair não deixa gaveta; com falha, deixa', async () => {
+    const [a, conta] = [armazem(), servidor()];
+    registrarResposta('q1', false, 0, a, dia(27));
+    salvarTrilha('T', ['x/y'], a, dia(27), 't1');
+    await sincronizarCom(conta.s, 'ana', a);
+    encerrarDono('ana', a, true);
+    expect([a.getItem(CHAVE_GAVETA + 'ana'), lerRespostas(a).log, lerTodasAsTrilhas(a)]).toEqual([null, [], []]);
+    await sincronizarCom(conta.s, 'ana', a);
+    expect(lerRespostas(a).log).toHaveLength(1);
+
+    conta.cai.resto = true;
+    salvarTrilha('U', ['x/z'], a, dia(28), 't2');
+    expect(await sincronizarCom(conta.s, 'ana', a)).toBe('parcial');
+    encerrarDono('ana', a, false);
+    conta.cai.resto = false;
+    await sincronizarCom(conta.s, 'ana', a);
+    expect(conta.trilhas.has('t2')).toBe(true);
   });
 });

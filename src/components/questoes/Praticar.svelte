@@ -3,17 +3,20 @@
   import { onMount, tick } from 'svelte';
   import type { QuestaoEmHtml } from '../../lib/questao-html';
   import { filtrarQuestoes, lerRespostas, montarTreino, type Filtro, type ItemQuestao, type Respostas, type Situacao } from '../../lib/respostas';
+  import { sincronizar } from '../../lib/sincronizacao';
+  import { temSessaoGuardada } from '../../lib/supabase';
   import QuestaoInterativa from './QuestaoInterativa.svelte';
 
   interface Trilha { rota: string; nome: string; area: string }
   let { itens, trilhas, titulos, base }: { itens: ItemQuestao[]; trilhas: Trilha[]; titulos: Record<string, string>; base: string } = $props();
 
   const TIPOS = [['multipla', 'Múltipla escolha'], ['arrastar', 'Associar'], ['slider', 'Estimar valor'], ['diagrama', 'Completar']] as const;
-  const SITUACOES: [Situacao, string][] = [['todas', 'Todas'], ['nao-vistas', 'Não vistas'], ['erros', 'Erros'], ['salvas', 'Salvas']];
+  const SITUACOES: [Situacao, string][] = [['todas', 'Todas'], ['nao-vistas', 'Não vistas'], ['revisar', 'Revisar hoje'], ['erros', 'Erros'], ['salvas', 'Salvas']];
   const VAZIO: Record<Situacao, string> = {
     todas: 'Nenhuma questão com esses filtros.',
     'nao-vistas': 'Você já respondeu a todas estas questões.',
     erros: 'Nenhum erro por aqui. As questões erradas aparecem nesta lista até você acertar.',
+    revisar: 'Nada para revisar hoje. Cada questão errada volta em 1 dia e, a cada acerto, em 3, 7 e 14 dias.',
     salvas: 'Nada salvo ainda. Use “Salvar” em uma questão para guardá-la aqui.',
   };
   const TAMANHO = 10;
@@ -36,6 +39,10 @@
     const modulo = p.get('modulo');
     const item = itens.find((i) => i.modulo === modulo);
     if (item) filtro = { ...filtro, trilha: item.trilha, modulo };
+    const situacao = SITUACOES.find(([s]) => s === p.get('situacao'))?.[0];
+    if (situacao) filtro = { ...filtro, situacao };
+    // O que foi respondido em outro aparelho entra nos filtros assim que a conta responde.
+    if (temSessaoGuardada()) void sincronizar().then(() => (respostas = lerRespostas()));
   });
 
   const lista = $derived(filtrarQuestoes(itens, filtro, respostas));

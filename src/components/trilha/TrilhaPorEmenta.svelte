@@ -1,4 +1,9 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import { sincronizar, sincronizarLogo } from '../../lib/sincronizacao';
+  import { temSessaoGuardada } from '../../lib/supabase';
+  import { converterTrilhaAntiga, salvarTrilha } from '../../lib/trilhas-salvas';
+  import TrilhasSalvas from './TrilhasSalvas.svelte';
   import { casar, extrairProvas, extrairTopicos, montarAgenda, montarTrilha, type Casamento, type ModuloIndexado, type Prova } from '../../lib/trilha-por-ementa';
 
   type Processo = { id: string; nome: string; trilhas: string[] };
@@ -11,7 +16,13 @@
     processo = processos.find((p) => p.id === id) ?? null;
   });
 
-  const CHAVE = 'chemlivre:trilha-ementa';
+  let versao = $state(0);
+  let naoSalvou = $state(false);
+  onMount(() => {
+    converterTrilhaAntiga();
+    versao++;
+    if (temSessaoGuardada()) void sincronizar().then(() => versao++);
+  });
   let casamentos = $state<Casamento[]>([]);
   let estado = $state<'inicio' | 'lendo' | 'pronto' | 'erro'>('inicio');
   let salvo = $state(false);
@@ -54,7 +65,7 @@
       casamentos = casar(extrairTopicos(texto), indice);
       provas = extrairProvas(texto);
       estado = 'pronto';
-      salvo = false;
+      salvo = naoSalvou = false;
     } catch {
       estado = 'erro';
     }
@@ -62,13 +73,20 @@
 
   function remover(i: number) {
     casamentos = casamentos.filter((_, k) => k !== i);
+    salvo = false;
   }
 
   function salvar() {
-    try {
-      localStorage.setItem(CHAVE, JSON.stringify(trilha.map((m) => m.chave)));
-      salvo = true;
-    } catch {}
+    if (salvo) return;
+    // Nome feito da área com mais módulos: o nome do arquivo poderia trazer dados da pessoa.
+    const quantos = (rota: string) => trilha.filter((m) => m.rota === rota).length;
+    const [maior, ...resto] = [...new Set(trilha.map((m) => m.rota))].sort((x, y) => quantos(y) - quantos(x));
+    const outras = resto.length;
+    const nome = `${nomesTrilhas[maior] ?? 'Trilha'}${outras ? ` e mais ${outras}` : ''} · ${new Date().toLocaleDateString('pt-BR')}`;
+    salvo = salvarTrilha(nome, trilha.map((m) => m.chave));
+    naoSalvou = !salvo;
+    versao++;
+    sincronizarLogo(500);
   }
 </script>
 
@@ -91,6 +109,8 @@
   <input type="file" accept=".pdf,.txt,text/plain,application/pdf" onchange={aoEscolher} />
 </label>
 
+<TrilhasSalvas modulos={indice} {base} {versao} />
+
 {#if estado === 'lendo'}<p role="status">Lendo o arquivo…</p>{/if}
 {#if estado === 'erro'}<p role="alert">Não consegui ler este arquivo. Se o PDF for imagem escaneada, tente um TXT.</p>{/if}
 
@@ -110,7 +130,8 @@
         </li>
       {/each}
     </ol>
-    <button class="botao botao-secundario" type="button" onclick={salvar}>{salvo ? '✓ Salvo neste aparelho' : 'Salvar só esta lista de módulos'}</button>
+    <button class="botao botao-secundario" type="button" disabled={salvo} onclick={salvar}>{salvo ? '✓ Trilha salva' : 'Salvar só esta lista de módulos'}</button>
+    {#if naoSalvou}<p role="alert">O navegador não deixou guardar a trilha neste aparelho.</p>{/if}
   {/if}
 
   {#if agenda.length}

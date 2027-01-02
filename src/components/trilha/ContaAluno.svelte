@@ -1,11 +1,14 @@
 <script lang="ts">
   import { onMount, onDestroy, tick } from 'svelte';
   import type { SupabaseClient, User } from '@supabase/supabase-js';
+  import PerfilConta from './PerfilConta.svelte';
+  import { lerRespostas } from '../../lib/respostas';
+  import { lerTrilhas } from '../../lib/trilhas-salvas';
   import { lerDias, lerProgresso, sequenciaDeDias } from '../../lib/progresso';
   import { donoAtual, sairDaConta, sincronizar, soltarDono, type EstadoSinc } from '../../lib/sincronizacao';
   import { contaDisponivel, supabase, temSessaoGuardada } from '../../lib/supabase';
 
-  let { privacidade, progresso, emailPrivado }: { privacidade: string; progresso: string; emailPrivado: string } = $props();
+  let { privacidade, progresso, emailPrivado, base, google = false }: { privacidade: string; progresso: string; emailPrivado: string; base: string; google?: boolean } = $props();
   const ligada = contaDisponivel();
   const ESPERA = 60;
   const DIGITOS = 6;
@@ -14,7 +17,9 @@
   const VALIDADE = 3_600_000;
 
   type Etapa = 'pedir' | 'enviando' | 'enviado';
-  let cli: SupabaseClient | null = null;
+  let cli = $state.raw<SupabaseClient | null>(null);
+  let nome = $state('');
+  let questoes = $state(0);
   let uid = $state<string | null>(null);
   let email = $state('');
   let digitado = $state('');
@@ -42,7 +47,8 @@
   function contarLocal() {
     modulos = lerProgresso().filter((p) => p.concluido).length;
     sequencia = sequenciaDeDias();
-    temDados = modulos > 0 || lerDias().length > 0;
+    questoes = lerRespostas().log.length;
+    temDados = modulos > 0 || questoes > 0 || lerDias().length > 0 || lerTrilhas().length > 0;
     deOutraEntrada = donoAtual() !== null;
   }
 
@@ -58,6 +64,7 @@
     const entrouAgora = etapa === 'enviado';
     uid = u?.id ?? null;
     confirmando = false;
+    nome = '';
     if (!uid) { contarLocal(); return; }
     erro = aviso = codigo = '';
     etapa = 'pedir';
@@ -84,7 +91,7 @@
     const retorno = new URLSearchParams(location.hash.slice(1));
     if (retorno.has('error')) {
       etapa = 'pedir';
-      erro = 'Esse link já foi usado ou venceu. Peça outro abaixo.';
+      erro = retorno.get('error_code') === 'otp_expired' ? 'Esse link já foi usado ou venceu. Peça outro abaixo.' : 'A entrada não foi concluída. Tente de novo ou use o código por e-mail.';
       history.replaceState(null, '', location.pathname);
       return;
     }
@@ -169,6 +176,18 @@
     if (reenvio) aviso = 'Enviamos outro e-mail. Use o código mais recente.';
     await tick();
     campoCodigo?.focus();
+  }
+
+  async function entrarComGoogle() {
+    erro = aviso = '';
+    try {
+      const c = await ligar();
+      const r = await c?.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname, queryParams: { prompt: 'select_account' } } });
+      if (r?.error) throw r.error;
+    } catch (x) {
+      console.error('[conta] google:', x);
+      erro = 'Não deu para abrir a entrada do Google agora. Use o código por e-mail.';
+    }
   }
 
   // Aceita colar "123 456": fica só com os números.
@@ -273,7 +292,7 @@
       <circle r="5" class="pulso"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#fio" /></animateMotion></circle>
     </svg>
     <ul class="vantagens">
-      <li>Módulos concluídos e sequência de dias</li>
+      <li>Módulos, questões, trilhas salvas e sequência de dias</li>
       <li>No celular, no computador da escola, em casa</li>
       <li>Sem senha: entra com um código ou link do e-mail</li>
     </ul>
@@ -285,14 +304,15 @@
       <p>O site funciona normalmente sem ela: seu progresso fica guardado neste aparelho.</p>
     {:else if uid}
       <div class="usuario">
-        <span class="inicial" aria-hidden="true">{(email[0] ?? '?').toUpperCase()}</span>
+        <span class="inicial" aria-hidden="true">{(nome[0] ?? email[0] ?? '?').toUpperCase()}</span>
         <div tabindex="-1" bind:this={conectado}>
-          <p class="legenda">Conectado como</p>
+          <p class="legenda">{nome ? `Olá, ${nome}` : 'Conectado como'}</p>
           <p class="endereco">{email}</p>
         </div>
       </div>
       <ul class="resumo" aria-label="Seu progresso">
         <li><strong>{modulos}</strong> {modulos === 1 ? 'módulo estudado' : 'módulos estudados'}</li>
+        <li><strong>{questoes}</strong> {questoes === 1 ? 'questão respondida' : 'questões respondidas'}</li>
         <li><strong>{sequencia}</strong> {sequencia === 1 ? 'dia seguido' : 'dias seguidos'}</li>
       </ul>
       <p class="legenda" role="status">
@@ -310,9 +330,10 @@
           <button class="botao botao-secundario perigo" type="button" onclick={() => (confirmando = true)}>Apagar conta e dados</button>
         {/if}
       </div>
+      {#if cli}{#key uid}<PerfilConta {cli} {uid} {email} {base} bind:nome />{/key}{/if}
       {#if confirmando}
         <div class="confirmar">
-          <p>Isso apaga a conta e todo o progresso guardado nela, sem volta. O progresso deste aparelho continua.</p>
+          <p>Isso apaga a conta e tudo o que está guardado nela, inclusive dados de experimentos que você enviou, sem volta. O progresso deste aparelho continua.</p>
           <div class="linha">
             <button class="botao perigo-cheio" type="button" disabled={ocupado} onclick={apagar}>Apagar tudo</button>
             <button class="botao botao-secundario" type="button" onclick={() => (confirmando = false)}>Cancelar</button>
@@ -353,6 +374,7 @@
           {etapa === 'enviando' ? 'Enviando…' : 'Receber código por e-mail'}
         </button>
       </form>
+      {#if google}<button class="botao botao-secundario" type="button" onclick={entrarComGoogle}>Entrar com Google</button>{/if}
       {#if erro}<p id="erro-conta" class="erro" role="alert">{erro}</p>{/if}
       {#if deOutraEntrada}
         <p class="legenda">O progresso deste aparelho é de uma conta que já entrou aqui. Entre com ela para continuar; com outra conta, os dois ficam separados.</p>

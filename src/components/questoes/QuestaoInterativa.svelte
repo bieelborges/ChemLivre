@@ -7,6 +7,7 @@
   // ============================================================
   import { onMount } from 'svelte';
   import { alternarSalva, estaSalva, registrarResposta } from '../../lib/respostas';
+  import { sincronizarLogo } from '../../lib/sincronizacao';
   import { proximaDica } from '../../lib/tutor';
 
   type Alt = { html: string; correta: boolean; porque: string };
@@ -42,6 +43,7 @@
     if (jaContou || viuResolucao) return;
     jaContou = true;
     registrarResposta(id, certa, dicasVistas.length);
+    sincronizarLogo();
     aoResponder?.(certa);
   }
   // svelte-ignore state_referenced_locally
@@ -280,7 +282,7 @@
     <button type="button" class="botao botao-secundario" onclick={() => ((verResolucao = !verResolucao), (viuResolucao = true))}>
       {verResolucao ? 'Esconder resolução' : 'Ver resolução'}
     </button>
-    <button type="button" class="botao botao-secundario" aria-pressed={salva} onclick={() => (salva = alternarSalva(id))}>{salva ? '✓ Salva' : 'Salvar'}</button>
+    <button type="button" class="botao botao-secundario" aria-pressed={salva} onclick={() => { salva = alternarSalva(id); sincronizarLogo(); }}>{salva ? '✓ Salva' : 'Salvar'}</button>
   </div>
 
   <div aria-live="polite">

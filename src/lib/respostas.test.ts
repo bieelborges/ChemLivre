@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { lerDias } from './progresso';
-import { CHAVE_RESPOSTAS, alternarSalva, desempenho, estaSalva, filtrarQuestoes, gravarRespostas, lerRespostas, mesclarRespostas, montarTreino, registrarResposta, type ItemQuestao } from './respostas';
+import { CHAVE_RESPOSTAS, agendaDeRevisao, alternarSalva, desempenho, estaSalva, filtrarQuestoes, gravarRespostas, lerRespostas, mesclarRespostas, montarTreino, registrarResposta, type ItemQuestao } from './respostas';
 
 const memoria = () => {
   const m = new Map<string, string>();
@@ -68,5 +68,29 @@ describe('desempenho', () => {
   });
   it('só pede para rever módulo com três respostas ou mais e menos de 70% certas', () => {
     expect(desempenho(itens, log, null, hoje).rever.map((p) => p.chave)).toEqual(['organica/a']);
+  });
+});
+
+describe('revisão espaçada', () => {
+  const r = (d: number, c: boolean, h = 15) => ({ q: 'q', c, em: new Date(2027, 0, d, h).toISOString() });
+  const volta = (...log: ReturnType<typeof r>[]) => agendaDeRevisao(log).get('q');
+  it('erro volta em 1 dia e cada acerto na data avança 3, 7 e 14', () => {
+    expect(volta(r(1, false))).toBe('2027-01-02');
+    expect(volta(r(1, false), r(2, true))).toBe('2027-01-05');
+    expect(volta(r(1, false), r(2, true), r(5, true))).toBe('2027-01-12');
+    expect(volta(r(1, false), r(2, true), r(5, true), r(12, true))).toBe('2027-01-26');
+    expect(volta(r(1, false), r(2, true), r(5, true), r(12, true), r(26, true))).toBeUndefined();
+  });
+  it('acertar antes da data não avança, errar recomeça e quem só acerta não entra', () => {
+    expect(volta(r(1, false), r(1, true, 16))).toBe('2027-01-02');
+    expect(volta(r(1, false), r(2, true), r(3, false))).toBe('2027-01-04');
+    expect(volta(r(1, true))).toBeUndefined();
+  });
+  it('o filtro “revisar” traz só o que venceu', () => {
+    const itens: ItemQuestao[] = [{ id: 'q', trilha: 't', modulo: 'm', tipo: 'multipla' }];
+    const f = { trilha: null, tipo: null, modulo: null, situacao: 'revisar' as const };
+    const s = { log: [r(1, false)], salvas: [] };
+    expect(filtrarQuestoes(itens, f, s, new Date(2027, 0, 1, 20))).toHaveLength(0);
+    expect(filtrarQuestoes(itens, f, s, new Date(2027, 0, 2, 8))).toHaveLength(1);
   });
 });
