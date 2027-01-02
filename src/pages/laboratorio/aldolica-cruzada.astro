@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaAldolica from '../../components/lab/bancada/BancadaAldolica.svelte';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import DadosDeTurmas from '../../components/lab/DadosDeTurmas.astro';
 ---
 
 <BaseLayout titulo="Condensação aldólica cruzada" descricao="Meça benzaldeído e acetona, veja dois líquidos incolores virarem um sólido amarelo e confirme o produto pela fusão e pelo RMN.">
@@ -14,6 +15,8 @@ import AvisoRevisao from '../../components/AvisoRevisao.astro';
   <section class="largura" aria-label="Bancada">
     <BancadaAldolica client:visible />
   </section>
+
+  <DadosDeTurmas experimento="aldolica-cruzada" />
 
   <AvisoRevisao />
   <p class="legenda">Dados em <code>src/data/lab/aldolica-cruzada.json</code> (<code>revisao: ia</code>): receita, rendimento, recristalização e fusão do Organic Syntheses (Coll. Vol. 2, p. 167); RMN das duas cetonas da revista Molecules (2012, 17, 571); massas e densidades do CRC Handbook, 84ª ed. O ritmo da reação, o pH de cada lavagem e o que sai fora da proporção são simulados, com valores escolhidos pelo site.</p>

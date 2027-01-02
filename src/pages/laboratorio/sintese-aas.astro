@@ -6,6 +6,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaAas from '../../components/lab/bancada/BancadaAas.svelte';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import DadosDeTurmas from '../../components/lab/DadosDeTurmas.astro';
 ---
 
 <BaseLayout titulo="Síntese do AAS: a aspirina é pura?" descricao="Sintetize o ácido acetilsalicílico, recristalize e prove a pureza com FeCl₃, ponto de fusão e infravermelho (ATR).">
@@ -16,6 +17,8 @@ import AvisoRevisao from '../../components/AvisoRevisao.astro';
   <section class="largura" aria-label="Bancada">
     <BancadaAas client:visible />
   </section>
+
+  <DadosDeTurmas experimento="sintese-aas" />
 
   <AvisoRevisao />
   <p class="legenda">Dados em <code>src/data/lab/sintese-aas-bancada.json</code> (<code>revisao: ia</code>). Receita: apostila QMC5230 da UFSC (2013), Exp. 13, p. 76–77; propriedades: CRC Handbook, 84ª ed. As constantes de conversão, perdas e depressão do PF são escolhas didáticas da simulação, sem fonte externa. Ligações: <a href={url('/equipamentos/ftir-michelson')}>FTIR por dentro</a>.</p>

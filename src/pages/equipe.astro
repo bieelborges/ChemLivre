@@ -1,0 +1,36 @@
+---
+// equipe.astro — fila de conferência. Os itens vêm dos catálogos; o que já foi conferido vem do banco, só para a equipe.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FilaEquipe from '../components/trilha/FilaEquipe.svelte';
+import { url } from '../lib/caminhos';
+import { equipamentos } from '../lib/catalogo-equipamentos';
+import { gruposLaboratorio } from '../lib/catalogo-laboratorio';
+import { TRILHAS_QUESTOES } from '../lib/indice-questoes';
+
+const item = (caminho: string, titulo: string, grupo: string, emBreve: boolean) => ({ id: caminho, titulo, grupo, href: url(`/${caminho}/`), emBreve });
+const modulos = await Promise.all(
+  TRILHAS_QUESTOES.map(async (t) =>
+    (await getCollection(t.rota as any))
+      .sort((a: any, b: any) => a.data.numero - b.data.numero)
+      .map((m: any) => item(`${t.rota}/${m.id}`, m.data.titulo, t.nome, m.data.estado !== 'disponivel')),
+  ),
+);
+const itens = [
+  ...gruposLaboratorio.flatMap((g) => g.bancadas.map((b) => item(`laboratorio/${b.slug}`, b.titulo, 'Bancadas', 'emBreve' in b && Boolean(b.emBreve)))),
+  ...equipamentos.map((e) => item(`equipamentos/${e.slug}`, e.nome, 'Equipamentos', e.estado !== 'disponivel')),
+  ...modulos.flat(),
+];
+---
+
+<BaseLayout titulo="Equipe" descricao="Fila de conferência da equipe do Chem Livre." naoIndexar>
+  <div class="container pagina">
+    <h1>Fila de conferência</h1>
+    <FilaEquipe client:load {itens} base={url('/')} />
+  </div>
+</BaseLayout>
+
+<style>
+  .pagina { display: grid; gap: var(--espaco-4); padding-block: var(--espaco-5); }
+  h1 { margin: 0; }
+</style>

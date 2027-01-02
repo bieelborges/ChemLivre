@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import BancadaRecristalizacao from '../../components/lab/bancada/BancadaRecristalizacao.svelte';
 import { url } from '../../lib/caminhos';
 import AvisoRevisao from '../../components/AvisoRevisao.astro';
+import DadosDeTurmas from '../../components/lab/DadosDeTurmas.astro';
 ---
 
 <BaseLayout titulo="Recristalização da acetanilida" descricao="Dissolva a quente, filtre, deixe cristalizar e prove pelo ponto de fusão que o sólido ficou puro.">
@@ -14,6 +15,8 @@ import AvisoRevisao from '../../components/AvisoRevisao.astro';
   <section class="largura" aria-label="Bancada">
     <BancadaRecristalizacao client:visible />
   </section>
+
+  <DadosDeTurmas experimento="recristalizacao-acetanilida" />
 
   <AvisoRevisao />
   <p class="legenda">Dados em <code>src/data/lab/recristalizacao-acetanilida.json</code> (<code>revisao: ia</code>): ponto de fusão e solubilidade a 20 °C do CRC Handbook (84ª ed.); solubilidade a 100 °C e procedimento do roteiro da UC Santa Cruz (CHEM 8L, Experiment 1). A curva entre os dois pontos, as perdas e o efeito das impurezas na fusão são simulados, com valores escolhidos pelo site.</p>

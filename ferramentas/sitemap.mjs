@@ -2,7 +2,7 @@
 // (inclui as rotas dinâmicas, sem dependência extra).
 import { writeFile } from 'node:fs/promises';
 
-const FORA = new Set(['404/', 'conta/', 'busca.json/']); // páginas que não vão para os buscadores
+const FORA = new Set(['404/', 'conta/', 'equipe/', 'busca.json/']); // páginas que não vão para os buscadores
 
 export default function sitemap() {
   let site;

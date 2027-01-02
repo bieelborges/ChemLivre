@@ -1,0 +1,59 @@
+---
+// DadosDeTurmas.astro — abaixo da bancada: resultados reais de estudantes numa régua, e o convite para enviar o seu.
+import { url } from '../../lib/caminhos';
+import { dadosPublicos } from '../../lib/dados-publicos';
+import { experimentoReal, mediana, resultadosDe } from '../../lib/dados-reais';
+
+interface Props { experimento: string }
+const e = experimentoReal(Astro.props.experimento);
+if (!e) throw new Error(`Experimento sem dados reais: ${Astro.props.experimento}`);
+const lista = resultadosDe(e, await dadosPublicos());
+const pcts = lista.map((d) => d.pct);
+const fim = Math.max(100, Math.ceil(Math.max(0, ...pcts) / 20) * 20);
+const marcas = Array.from({ length: fim / 20 + 1 }, (_, i) => i * 20);
+const x = (p: number) => 20 + (560 * p) / fim;
+// Pontos que cairiam um sobre o outro sobem uma linha.
+const altura = new Map<number, number>();
+const pontos = lista.map((d) => {
+  const casa = Math.round(x(d.pct) / 11);
+  const n = altura.get(casa) ?? 0;
+  altura.set(casa, n + 1);
+  return { ...d, cx: casa * 11, n };
+});
+const topo = Math.max(1, ...altura.values()) * 12 + 8;
+const num = (n: number) => n.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+const creditos = [...new Set(lista.map((d) => d.credito).filter(Boolean))];
+const MINIMO_MEDIANA = 5;
+---
+
+<section class="turmas" aria-labelledby="turmas-t">
+  <h2 id="turmas-t">Na bancada de verdade</h2>
+  {lista.length === 0 ? (
+    <p>Fez este experimento no laboratório? Envie as massas que mediu: com dados de mais pessoas, esta página mostra onde os resultados reais costumam ficar.</p>
+  ) : (
+    <>
+      <p>
+        {e.resultado} de {lista.length} {lista.length === 1 ? 'envio' : 'envios'} de estudantes.
+        {lista.length >= MINIMO_MEDIANA && <> Na ordem do menor para o maior, o do meio é <strong>{num(mediana(pcts))}%</strong>.</>}
+      </p>
+      <svg viewBox={`0 0 600 ${topo + 26}`} role="img" aria-label={`${e.resultado} em cada envio: ${pcts.map((p) => `${num(p)}%`).join(', ')}.`}>
+        <line x1="20" x2="580" y1={topo} y2={topo} class="eixo" />
+        {marcas.map((m) => <><line x1={x(m)} x2={x(m)} y1={topo} y2={topo + 5} class="eixo" /><text x={x(m)} y={topo + 20}>{m}%</text></>)}
+        {pontos.map((p) => <circle cx={p.cx} cy={topo - 7 - p.n * 12} r="5"><title>{`${num(p.pct)}% · ${p.semestre}`}</title></circle>)}
+      </svg>
+      <p class="legenda">
+        Conta: {e.conta}. Dados sob <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" rel="noopener">CC BY 4.0</a>{creditos.length > 0 && <>; agradecemos a {creditos.join(', ')}</>}.
+      </p>
+    </>
+  )}
+  <p><a class="botao botao-secundario" href={`${url('/dados-reais/')}?experimento=${e.slug}`}>Enviar meus dados</a></p>
+</section>
+
+<style>
+  .turmas { display: grid; gap: var(--espaco-2); max-width: var(--largura-leitura); }
+  h2, p { margin: 0; }
+  svg { width: 100%; height: auto; }
+  .eixo { stroke: var(--texto-secundario); stroke-width: 1; }
+  text { fill: var(--texto-secundario); font-size: 13px; text-anchor: middle; }
+  circle { fill: var(--destaque); }
+</style>
