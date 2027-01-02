@@ -141,7 +141,6 @@ _Conferir com o olho_
 - [x] (30/12, conferido no navegador) Questões do tipo diagrama (43): fichas que se tocam ou se arrastam até a lacuna, no lugar do `<select>`; as fórmulas das opções agora aparecem desenhadas
 - [ ] Dica socrática como primeiro passo das dicas
 - [ ] Questões dos tipos `flashcard` e `lacuna`
-- [ ] Caderno de erros / "Minha revisão" em `/progresso`: só o espaçamento 1, 3, 7 e 14 dias, sobre as respostas já guardadas
 - [ ] Selo "Cai em prova", com fonte e revisão
 
 **Depois da inauguração: exploração** (`docs/briefings/plataforma-exploracao-e-conteudo.md`, uma por sessão)
@@ -154,9 +153,8 @@ _Conferir com o olho_
 
 ## 2. Com o Gabriel por perto (o script não faz)
 - [ ] Auditoria de UX do site inteiro e correção dos avisos moderados: só no fim, com todas as tarefas prontas (decisão do Gabriel, repetida em 28/12). A ferramenta já inclui as bancadas (antes e dentro do 3D) e a Biblioteca. Já visto na bancada da dureza: ordem dos títulos (`#t-met`), duas regiões com o mesmo nome ("Discussão do experimento") e botões de fórmula com 30 px no celular
-- [~] **Prioridade até 01/01:** conta, parte 1 (`docs/briefings/plataforma-conta-e-lancamento.md`): código pronto em 28/12, `ab2a8f4` (sincronização, código de 6 dígitos, contato privado, arquivo da migration `0003`); faltam os passos do Gabriel em `docs/planos/SUPABASE.md` e, por último, as chaves no build
-- [ ] Conta, parte 2 (mesmo briefing): respostas das questões e questões salvas, trilhas salvas, revisão espaçada sincronizada, nome de exibição, exportar dados e login com Google
-- [ ] Página `/equipe`: fila de conferência, só para quem tem papel de equipe
+- [~] Conta, parte 2, página `/equipe` e dados reais: código pronto em 02/01/2027. Faltam, nesta ordem, as migrações `0005` e `0006` no painel (Gabriel, `docs/planos/SUPABASE.md`) e só depois o push
+- [ ] Dados reais, próximas etapas: ler o relatório (PDF ou DOCX) no navegador para preencher as massas, sem enviar o arquivo; incluir experimentos de titulação e de absorbância (`src/lib/dados-reais.ts`)
 - [ ] Teste manual com leitor de tela
 
 ## 3. Esperam uma decisão ou um material do Gabriel (ver `COMECE_AQUI.md`)
@@ -175,6 +173,8 @@ _Conferir com o olho_
 - [ ] Vídeo curto por módulo com comentários moderados, depois da conta
 
 ## 5. Feito desde 26/12
+- [x] Conta, parte 1, testada pelo Gabriel com uma conta real (02/01/2027)
+- [x] Minha revisão (02/01/2027): questões erradas voltam em 1, 3, 7 e 14 dias, em `/progresso` e no filtro “Revisar hoje” de `/questoes`; calculada das respostas, sem usar a tabela `revisoes`
 - [x] Bancada de cinética enzimática, em breve (28/12): espera a conferência do Gabriel (`docs/revisoes/ROTEIRO_CONFERENCIA.md`); peça nova `src/lab/cena/micropipeta.ts`
 - [x] Praticar e desempenho (28/12, entregas 1 a 3 de `docs/briefings/plataforma-praticar-e-desempenho.md`): `src/lib/respostas.ts`, `/questoes` com treino de 10, acertos e "Vale rever" em `/progresso`. As respostas ainda não vão para a conta (parte 2)
 - [x] Ordem das alternativas embaralhada na construção, `src/lib/embaralhar.ts` (28/12): a certa era a primeira em 115 de 129
